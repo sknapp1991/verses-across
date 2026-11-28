@@ -243,7 +243,7 @@ function HowGroupsWork() {
       <p className="mb-1 font-semibold text-ink">How groups work</p>
       <ul className="list-disc space-y-0.5 pl-4">
         <li>The group has readings; ★ marks the focus. Tap a book to see everyone&apos;s chapters of it (only on your screen).</li>
-        <li>The owner and the moderators they pick add books and set the focus; when everyone finishes one, it&apos;s marked ✓.</li>
+        <li>The group leader and the co-leaders they pick add books and set the focus; when everyone finishes one, it&apos;s marked ✓.</li>
         <li>Once someone joins, tap 💬 Chat to talk with the group; tap a name to see their scorecard.</li>
         <li>A badge the Verses Across team gave you shows by your name; switch off &ldquo;Show the badges I&apos;ve been given&rdquo; in a group to keep it out of that group.</li>
       </ul>
@@ -530,7 +530,7 @@ function GroupCard({ g }: { g: MyGroup }) {
           {role?.takeover && view?.roles && (
             <div className="rounded-lg border border-accent/50 bg-accent-soft px-3 py-2 text-xs">
               <p className="text-ink">
-                {role.ownerLeft ? "The group's owner has left." : `${nameOf(view.roles.owner)}, the owner, hasn't been here in 30 days.`} You&apos;re next in line
+                {role.ownerLeft ? "The group's leader has left." : `${nameOf(view.roles.owner)}, the group leader, hasn't been here in 30 days.`} You&apos;re next in line
                 to keep the group going.
               </p>
               <button
@@ -539,10 +539,10 @@ function GroupCard({ g }: { g: MyGroup }) {
                   void roleDo(
                     "takeover",
                     undefined,
-                    "You're the group's owner now",
+                    "You're the group leader now",
                     role.ownerLeft
-                      ? `${g.me} is now the group's owner (the last owner left).`
-                      : `${g.me} is now the group's owner (${nameOf(view.roles!.owner)} hasn't been here in 30 days and stays a moderator).`,
+                      ? `${g.me} is now the group's leader (the last leader left).`
+                      : `${g.me} is now the group's leader (${nameOf(view.roles!.owner)} hasn't been here in 30 days and stays a co-leader).`,
                   )
                 }
                 className={`${btn} mt-1.5 w-full bg-accent font-medium text-accent-ink`}
@@ -620,7 +620,7 @@ function GroupCard({ g }: { g: MyGroup }) {
               ) : role?.runs || role?.unclaimed ? (
                 <>No readings yet: open a book, then add it in Settings.</>
               ) : (
-                <>No readings yet: the group&apos;s owner adds them.</>
+                <>No readings yet: the group&apos;s leader adds them.</>
               )}
               </p>
             </details>
@@ -852,14 +852,14 @@ function GroupCard({ g }: { g: MyGroup }) {
                   )}
                 </div>
               )}
-              {view?.roles && !role?.runs && <p className="text-xs text-faint">The group&apos;s owner and moderators choose its readings and focus.</p>}
+              {view?.roles && !role?.runs && <p className="text-xs text-faint">The group leader and co-leaders choose its readings and focus.</p>}
 
               {/* a group made before roles: someone takes it on */}
               {role?.unclaimed && (
                 <div className="rounded-lg border border-line px-2.5 py-2 text-xs text-muted">
-                  <p>This group has no owner yet. The owner (and the moderators they pick) choose the readings and the focus.</p>
-                  <button type="button" onClick={() => void roleDo("claim", undefined, "You're the group's owner", `${g.me} is now the group's owner.`)} className={`${btn} mt-1.5 w-full border border-line text-ink hover:bg-raised`}>
-                    Become this group&apos;s owner
+                  <p>This group has no leader yet. The group leader (and the co-leaders they pick) choose the readings and the focus.</p>
+                  <button type="button" onClick={() => void roleDo("claim", undefined, "You're the group leader", `${g.me} is now the group's leader.`)} className={`${btn} mt-1.5 w-full border border-line text-ink hover:bg-raised`}>
+                    Become this group&apos;s leader
                   </button>
                 </div>
               )}
@@ -876,23 +876,23 @@ function GroupCard({ g }: { g: MyGroup }) {
                         <div key={m.id} className="flex flex-wrap items-center gap-2 text-xs">
                           <span className="min-w-0 flex-1 truncate text-ink">
                             {m.name}
-                            {mod ? " · Moderator" : ""}
+                            {mod ? " · Co-leader" : ""}
                           </span>
                           <button
                             type="button"
-                            onClick={() => void roleDo(mod ? "unmod" : "mod", m.id, mod ? `${m.name} isn't a moderator now` : `${m.name} is a moderator now`, mod ? undefined : `${m.name} is now a moderator: they can add readings and set the focus.`)}
+                            onClick={() => void roleDo(mod ? "unmod" : "mod", m.id, mod ? `${m.name} isn't a co-leader now` : `${m.name} is a co-leader now`, mod ? undefined : `${m.name} is now a co-leader: they can add readings and set the focus.`)}
                             className="text-accent underline-offset-2 hover:underline"
                           >
-                            {mod ? "Remove moderator" : "Make moderator"}
+                            {mod ? "Remove as co-leader" : "Make co-leader"}
                           </button>
                           {askOwner === m.id ? (
                             <>
-                              <span className="basis-full text-muted">Hand the group to {m.name}? You&apos;ll stay on as a moderator.</span>
+                              <span className="basis-full text-muted">Hand the group to {m.name}? You&apos;ll stay on as a co-leader.</span>
                               <button
                                 type="button"
                                 onClick={() => {
                                   setAskOwner(null);
-                                  void roleDo("owner", m.id, `${m.name} is the owner now`, `${g.me} handed the group to ${m.name}, its new owner.`);
+                                  void roleDo("owner", m.id, `${m.name} is the group leader now`, `${g.me} handed the group to ${m.name}, its new leader.`);
                                 }}
                                 className="rounded-full bg-accent px-2.5 py-1 font-medium text-accent-ink"
                               >
@@ -904,7 +904,7 @@ function GroupCard({ g }: { g: MyGroup }) {
                             </>
                           ) : (
                             <button type="button" onClick={() => setAskOwner(m.id)} className="text-muted underline-offset-2 hover:underline">
-                              Make owner
+                              Make group leader
                             </button>
                           )}
                         </div>

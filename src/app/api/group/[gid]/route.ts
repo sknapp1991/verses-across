@@ -38,7 +38,7 @@ export async function PUT(request: Request, ctx: Ctx) {
   if (roles) {
     const key = request.headers.get("x-member-key") ?? "";
     const me = key.length >= 32 ? await sha256hex(key) : "";
-    if (!me || (me !== roles.roles.owner && !(me in roles.roles.mods))) return json({ error: "Only the group's owner and moderators can change its readings." }, 403);
+    if (!me || (me !== roles.roles.owner && !(me in roles.roles.mods))) return json({ error: "Only the group leader and co-leaders can change its readings." }, 403);
   }
   const data = await body(request, 16 * 1024);
   if (data instanceof Response) return data;

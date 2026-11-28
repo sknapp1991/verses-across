@@ -52,18 +52,18 @@ export async function POST(request: Request, ctx: Ctx) {
   };
 
   if (b.action === "claim") {
-    if (cur) return json({ error: "This group already has an owner." }, 409);
+    if (cur) return json({ error: "This group already has a leader." }, 409);
     const res = await write({ owner: me, mods: {}, joined: Object.fromEntries([...all.keys()].map((id) => [id, now])), at: now });
     // two claims at once: both wrote; only the one whose write stands is the owner
     const after = await readRoles(bucket, gid);
-    if (after?.roles.owner !== me) return json({ error: "Someone else became the owner just now." }, 409);
+    if (after?.roles.owner !== me) return json({ error: "Someone else became the group leader just now." }, 409);
     return res;
   }
-  if (!cur) return json({ error: "This group has no owner yet." }, 409);
+  if (!cur) return json({ error: "This group has no leader yet." }, 409);
   const roles = cur.roles;
   const target = typeof b.target === "string" ? b.target : "";
   if (b.action === "mod" || b.action === "unmod" || b.action === "owner") {
-    if (roles.owner !== me) return json({ error: "Only the group's owner can do that." }, 403);
+    if (roles.owner !== me) return json({ error: "Only the group leader can do that." }, 403);
     if (!all.has(target) || target === me) return json({ error: "Pick someone in the group." }, 400);
     const mods = { ...roles.mods };
     if (b.action === "mod") mods[target] = mods[target] ?? now;
@@ -76,8 +76,8 @@ export async function POST(request: Request, ctx: Ctx) {
     return write({ ...roles, mods });
   }
   if (b.action === "takeover") {
-    if (roles.owner === me) return json({ error: "You're already the owner." }, 400);
-    if (active(roles.owner)) return json({ error: "The owner has been here in the last 30 days." }, 403);
+    if (roles.owner === me) return json({ error: "You're already the group leader." }, 400);
+    if (active(roles.owner)) return json({ error: "The group leader has been here in the last 30 days." }, 403);
     // the longest-serving moderator who is still active; else the longest-standing active member
     const activeMods = Object.entries(roles.mods).filter(([id]) => all.has(id) && active(id)).sort((x, y) => x[1] - y[1]);
     const activeMembers = [...all.keys()].filter((id) => active(id) && id !== roles.owner).sort((x, y) => (roles.joined[x] ?? now) - (roles.joined[y] ?? now));

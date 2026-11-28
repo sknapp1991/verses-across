@@ -344,7 +344,7 @@ export function myRole(view: GroupView) {
   }
   return { owner, mod, runs: owner || mod, takeover, unclaimed: !r, ownerLeft: !!r && !view.members.some((m) => m.id === r.owner) };
 }
-export const roleOf = (r: Roles | null, id: string) => (r?.owner === id ? "Owner" : r && id in r.mods ? "Moderator" : null);
+export const roleOf = (r: Roles | null, id: string) => (r?.owner === id ? "Group leader" : r && id in r.mods ? "Co-leader" : null);
 
 const secret = () => hex(crypto.getRandomValues(new Uint8Array(24)).buffer);
 
