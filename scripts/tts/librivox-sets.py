@@ -22,6 +22,13 @@ A file may hold one chapter, several, or a whole small book, and file titles are
 transcribed with Whisper (large-v3-turbo, GPU; cached), matched against the project's books by shared
 three-word runs to find which chapters it holds, then word by word (as scripts/tts/align-librivox.py does for
 the KJV) to time each verse. A book read twice keeps the first reading. Safe to stop and re-run.
+
+Engines (Nov 28): --engine openai (default, openai-whisper fp16) or --engine faster (faster-whisper / CTranslate2,
+int8_float16, same model and decoding settings). Transcripts are cached without the engine's name, so to compare
+engines on a book already done, give --out-root: transcripts, cut chapters, .done marks and lit-report.csv then go
+under that folder in the same layout as .cache-audio (the source MP3s are still read from .cache-audio).
+
+  .venv-tts/Scripts/python -u scripts/tts/librivox-sets.py align --set lit-alices-adventures-in-wonderland --engine faster --out-root .cache-audio/_fw-test
 """
 import argparse
 import difflib
@@ -129,6 +136,8 @@ SETS = {
         "books": ["tob", "wis", "1ma", "2ma", "sus", "bel"],
     },
 }
+ENGINE = "openai"  # --engine: "openai" (openai-whisper) or "faster" (faster-whisper, CTranslate2)
+OUT = CACHE  # --out-root: where transcripts, chapters and reports go (default .cache-audio itself)
 WORK = "bible"  # set per set in main(): the work whose texts are matched
 VERSION = ""  # …and the version (our id)
 
@@ -327,10 +336,38 @@ _model = None
 
 
 def transcribe(mp3: Path, lang: str):
-    cache = mp3.parent.parent / "transcripts" / (mp3.stem + ".json")
+    cache = OUT / mp3.parent.parent.name / "transcripts" / (mp3.stem + ".json")
     if cache.exists():
         return json.loads(cache.read_text(encoding="utf-8"))
     global _model
+    if ENGINE == "faster":
+        if _model is None:
+            if os.name == "nt":
+                # CTranslate2's wheel brings no cuBLAS: use the copy torch already ships (without importing torch)
+                import importlib.util
+
+                tlib = Path(importlib.util.find_spec("torch").submodule_search_locations[0]) / "lib"
+                if tlib.is_dir():
+                    os.add_dll_directory(str(tlib))
+                    os.environ["PATH"] = str(tlib) + os.pathsep + os.environ.get("PATH", "")
+            from faster_whisper import WhisperModel
+
+            _model = WhisperModel("large-v3-turbo", device="cuda", compute_type="int8_float16")
+        # As close to the openai call as faster-whisper allows: greedy (openai's default without beam_size), the
+        # same temperature fallback, no VAD (openai has none), each 30 s window decoded on its own.
+        # Decoded by ffmpeg exactly as openai-whisper does (16 kHz mono s16le): both engines hear the same samples,
+        # and faster-whisper's own PyAV decoder isn't needed (PyAV 19 broke it: "metadata_errors").
+        import numpy as np
+
+        pcm = subprocess.run(["ffmpeg", "-nostdin", "-threads", "0", "-i", str(mp3), "-f", "s16le", "-ac", "1", "-acodec", "pcm_s16le", "-ar", "16000", "-"],
+                             capture_output=True, check=True).stdout
+        audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768.0
+        segs, _info = _model.transcribe(audio, language=lang, beam_size=1, best_of=5, word_timestamps=True,
+                                        condition_on_previous_text=False, vad_filter=False)
+        words = [(w.word, round(w.start, 3), round(w.end, 3)) for s in segs for w in (s.words or [])]
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
+        return words
     if _model is None:
         import whisper
 
@@ -584,7 +621,7 @@ def cut(name, version, out, mp3, chs, words, label):
 
 def lit_report(name, version, out, chs):
     """Per chapter: paragraphs with a heard start (the read-along gate: 85%+ highlights, under plays only)."""
-    rep = CACHE / "lit-report.csv"
+    rep = OUT / "lit-report.csv"
     rows = [r for r in (rep.read_text(encoding="utf-8").splitlines()[1:] if rep.exists() else []) if not r.startswith(name + ",")]
     for b, c in chs:
         h, n = HEARD.get((b, c), [0, 0])
@@ -601,7 +638,8 @@ def align_set(name: str, limit: int):
     WORK = SETS[name].get("work", "bible")
     version = SETS[name].get("version", name)
     src = CACHE / f"librivox-{name}"
-    out = CACHE / version / "librivox"
+    out = OUT / version / "librivox"
+    work_dir = OUT / f"librivox-{name}"  # _trim parts and _joined.mp3 (with --out-root, not next to the sources)
     items = json.loads((src / "items.json").read_text(encoding="utf-8"))
     log = []
     done = 0
@@ -613,7 +651,7 @@ def align_set(name: str, limit: int):
             # Our chapters can be longer than a file (the Enchiridion is one chapter in 8 files) or shorter: join
             # the project's files into one recording and its transcripts into one, then match the whole of it.
             mp3s = [src / it["ia"] / f for f in it["files"]]
-            joined = src / it["ia"] / "_joined.mp3"
+            joined = work_dir / it["ia"] / "_joined.mp3"
             mark = out / ".done" / (it["ia"] + ".txt")
             if mark.exists() or not all(m.exists() for m in mp3s):
                 continue
@@ -630,8 +668,8 @@ def align_set(name: str, limit: int):
                 for blk in difflib.SequenceMatcher(a=ref, b=hyp, autojunk=False).get_matching_blocks():
                     if blk.size >= 3:
                         hit.update(range(blk.b, blk.b + blk.size))
-                trim = src / it["ia"] / "_trim"
-                trim.mkdir(exist_ok=True)
+                trim = work_dir / it["ia"] / "_trim"
+                trim.mkdir(parents=True, exist_ok=True)
                 words, parts, off, base = [], [], 0.0, 0
                 for k, (m, ws) in enumerate(zip(mp3s, per)):
                     idx = [i for i in range(len(ws)) if base + i in hit]
@@ -693,7 +731,13 @@ def main():
     ap.add_argument("--set", default="")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--lit", action="store_true", help="every Library book in scripts/tts/librivox-lit.json")
+    ap.add_argument("--engine", choices=["openai", "faster"], default="openai")
+    ap.add_argument("--out-root", default="", help="write transcripts, chapters and reports here instead of .cache-audio")
     args = ap.parse_args()
+    global ENGINE, OUT
+    ENGINE = args.engine
+    if args.out_root:
+        OUT = Path(args.out_root).resolve()
     if os.name == "nt":  # below-normal priority (ffmpeg inherits it): the paper-trading bots share this PC
         import ctypes
 

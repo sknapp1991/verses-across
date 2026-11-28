@@ -30,7 +30,7 @@ import numpy as np
 import regex
 
 ROOT = Path(__file__).resolve().parents[1].parent
-CACHE = ROOT / ".cache-audio"
+CACHE = Path(os.environ.get("AUDIO_CACHE") or ROOT / ".cache-audio")  # AUDIO_CACHE: a test copy (e.g. .cache-audio/_fw-test)
 spec = importlib.util.spec_from_file_location("lvs", ROOT / "scripts" / "tts" / "librivox-sets.py")
 lvs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lvs)

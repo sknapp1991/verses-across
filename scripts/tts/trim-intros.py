@@ -19,7 +19,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CACHE = ROOT / ".cache-audio"
+CACHE = Path(os.environ.get("AUDIO_CACHE") or ROOT / ".cache-audio")  # AUDIO_CACHE: a test copy (e.g. .cache-audio/_fw-test)
 DONE = CACHE / ".trimmed.json"
 HUMAN = ("armenta", "librivox")
 # "LibriVox" as Whisper writes it in the readers' languages (Latin, Hebrew, Greek letters)

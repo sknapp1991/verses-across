@@ -203,3 +203,6 @@ Same table and style as `ROADMAP-LIBRARY.md` (its Now/Next tables are `| # | Ite
 
 ## Follow-up: try faster-whisper before the big batch (Skylar, Nov 28)
 The pilot's align step (openai-whisper large-v3-turbo, fp16) reserved ~8.7 GB of commit per book and pushed the PC to ~52-54 GB, the house limit. faster-whisper (CTranslate2) can run the same model in int8 or int8_float16 with roughly a third of the memory, and usually faster. Before Phase 3 (the 484 solo books, ~550 GPU hours): install it in .venv-tts, run one pilot book both ways, and compare memory, speed and alignment quality (paragraphs heard, words matched, word-timed share). Switch only if quality holds.
+
+### Result (Nov 28): faster-whisper wins
+Alice (12 chapters, 2:47 h), same audio, same matcher: faster-whisper 1.2.1 int8_float16 took 4.5 min vs ~17 min, peak commit 3.1 GB vs 8.7 GB, working set 1.4 GB vs 3.7 GB, VRAM ~1.35 GB. Quality identical on every gate: paragraphs heard per chapter, 98% words matched, 97% word-timed. Paragraph starts: median 0.04 s apart (6.5% over 0.5 s; spot checks split evenly between the engines). Plan: use `--engine faster` for Phase 3 (~550 GPU hours becomes ~150); keep `--engine openai` as the fallback; test one Hebrew or Greek set before switching scripture sets.
