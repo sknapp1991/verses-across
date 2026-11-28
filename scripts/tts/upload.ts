@@ -5,6 +5,10 @@
  *
  *   npx tsx scripts/tts/upload.ts            # everything new
  *   npx tsx scripts/tts/upload.ts --dry-run
+ *   npx tsx scripts/tts/upload.ts --dry-run --list --only pg74/librivox/   # one book: print each key, "new" or "overwrite"
+ *
+ * --only <prefix> (repeatable): send only keys under these prefixes (index.json still goes last).
+ * --list: print every key it would send, "UPLOAD new <key>" or "UPLOAD overwrite <key>" (sent before, file changed).
  */
 import { spawn } from "node:child_process";
 import { readdir, readFile, stat, writeFile } from "node:fs/promises";
@@ -50,22 +54,26 @@ function put(key: string, file: string, type: string, cache: string): Promise<bo
 
 async function main() {
   const dry = process.argv.includes("--dry-run");
+  const list = process.argv.includes("--list");
+  const only = process.argv.flatMap((a, i, all) => (a === "--only" && all[i + 1] ? [all[i + 1]] : []));
   const done: Record<string, number> = JSON.parse(await readFile(DONE, "utf8").catch(() => "{}"));
   const files: string[] = [];
   const held = await hold();
   for (const v of await readdir(SRC, { withFileTypes: true }))
     // (librivox-*: the raw LibriVox downloads and their transcripts, only cut into chapters here, never served;
-    // tools / *-backup / *-checks: working folders)
-    if (v.isDirectory() && !["hf", "piper", "__pycache__"].includes(v.name) && !/^(librivox|tools)|-(backup|checks)$/.test(v.name))
+    // tools / *-backup / *-checks / _*: working folders, e.g. _fw-test, the engine comparison's copy)
+    if (v.isDirectory() && !["hf", "piper", "__pycache__"].includes(v.name) && !/^(librivox|tools|_)|-(backup|checks)$/.test(v.name))
       await walk(path.join(SRC, v.name), files);
   const todo: { key: string; file: string; mtime: number }[] = [];
   for (const f of files) {
     const key = path.relative(SRC, f).split(path.sep).join("/");
     if (held.some((h) => key.startsWith(`${h}/`))) continue;
+    if (only.length && !only.some((o) => key.startsWith(o))) continue;
     const mtime = (await stat(f)).mtimeMs;
     if (done[key] !== mtime) todo.push({ key, file: f, mtime });
   }
   console.log(`${todo.length} files to upload (${files.length - todo.length} already there)`);
+  if (list) for (const t of todo) console.log(`UPLOAD ${t.key in done ? "overwrite" : "new"} ${t.key}`);
   if (dry) return;
   let i = 0;
   let ok = 0;
