@@ -2,6 +2,7 @@
 //   1. npx wrangler d1 execute va-hub --local --file schema.sql            (in hub/)
 //      npx wrangler d1 execute versesacross-stats --local --file ../data/feedback/schema.sql
 //      npx wrangler d1 execute versesacross-stats --local --file ../data/stats/schema.sql
+//      node test.mjs seed     (a few reading and feedback rows in the local site database, for the Analytics checks)
 //   2. node test.mjs serve        (fake Access signing keys on :8799, and a throwaway badge key in .test-badge.env)
 //   3. npx wrangler dev --local --port 8788 --env-file .dev.vars --env-file .test-badge.env --var CERTS_URL:http://127.0.0.1:8799/certs --var TEAM_EMAILS:owner@example.com,team@example.com --var OWNER_EMAIL:owner@example.com
 //   4. node test.mjs              (runs the checks against :8788)
@@ -47,6 +48,25 @@ function jwt(email, { aud = AUD, iss = `https://${TEAM}`, exp = Math.floor(Date.
   const body = b64(service ? { aud: [aud], common_name: service, iss, exp, iat: Math.floor(Date.now() / 1000), type: "app" } : { aud: [aud], email, iss, exp, iat: Math.floor(Date.now() / 1000) });
   const sig = createSign("RSA-SHA256").update(`${head}.${body}`).sign(k.priv).toString("base64url");
   return `${head}.${body}.${sig}`;
+}
+
+// Test rows for the Analytics tab (local database only): a day of Pali Canon reading, a real feedback message with
+// markup in it (it must come back as plain text), and a spam one (it must never be listed).
+const SEED_XSS = 'Typo on <img src=x onerror="alert(1)"> the page <b>here</b>';
+if (process.argv[2] === "seed") {
+  const today = new Date().toISOString().slice(0, 10), at = new Date().toISOString();
+  const q = (x) => "'" + String(x).replace(/'/g, "''") + "'";
+  const sql = [
+    `INSERT OR REPLACE INTO daily (day, kind, work, version, lang, n) VALUES (${q(today)}, 'view', 'tipitaka', '*', '', 999999)`,
+    `INSERT OR REPLACE INTO feedback_queue (id, received, topic, message, page, r2key, spam, status) VALUES ('7e570001', ${q(at)}, 'bug', ${q(SEED_XSS)}, '/read/bible/psa/23', 'test/7e570001', 0, 'new')`,
+    `INSERT OR REPLACE INTO feedback_queue (id, received, topic, message, page, r2key, spam, spam_reason, status) VALUES ('7e570002', ${q(at)}, 'other', 'BUY CHEAP SPAM NOW', '', 'test/7e570002', 1, 'link', 'new')`,
+  ].join(";\n") + ";\n";
+  const file = fileURLToPath(new URL("./.test-seed.sql", import.meta.url));
+  writeFileSync(file, sql);
+  execFileSync(process.execPath, [fileURLToPath(new URL("../node_modules/wrangler/bin/wrangler.js", import.meta.url)), "d1", "execute", "versesacross-stats", "--local", "--file", file], { cwd: fileURLToPath(new URL(".", import.meta.url)), stdio: "inherit" });
+  unlinkSync(file);
+  console.log("seeded the local site database");
+  process.exit(0);
 }
 
 if (process.argv[2] === "serve") {
@@ -421,6 +441,39 @@ if (process.argv[2] === "serve") {
   check("the GraphQL address only takes 127.0.0.1 besides Cloudflare", raw.includes(String.raw`env.CF_GRAPHQL_URL && /^http:\/\/127\.0\.0\.1:\d+\//.test(env.CF_GRAPHQL_URL) ? env.CF_GRAPHQL_URL : "https://api.cloudflare.com/client/v4/graphql"`) && /fetch\(graphqlUrl\(env\)/.test(src) && !/fetch\([^)]*CF_GRAPHQL_URL/.test(src));
   check("feedback count and the bot-filter date", isN(r.body?.feedback?.month) && isN(r.body?.feedback?.spam) && r.body.botsSkippedSince === "2026-11-27" && isN(r.body.cachedFor));
   check("no emails, IPs, keys or the token in it", !/@|\b\d{1,3}(\.\d{1,3}){3}\b|[a-f0-9]{64}|test-token/.test(JSON.stringify(r.body)));
+  // work names (Nov 28): the site's names, not raw ids ("Pali Canon (Tipiṭaka) · Buddhism", from work-names.json)
+  const tip = (rd.topWorks ?? []).find((w) => w.work === "tipitaka");
+  check("a known work gets its site name, tradition, line and link", !!tip && tip.name === "Pali Canon (Tipiṭaka)" && tip.group === "Buddhism" && !!tip.blurb && tip.url === "https://versesacross.com/read/tipitaka/dn/1", JSON.stringify(tip ?? rd.topWorks).slice(0, 240) + (tip ? "" : " (run `node test.mjs seed` first)"));
+  const names = JSON.parse(readFileSync(new URL("./src/work-names.json", import.meta.url), "utf8"));
+  check("work-names.json: Library books link to libraryacross.com", names["lit-frankenstein"]?.site === "library" && names.bible?.site === "verses" && names.bible.name === "Holy Bible");
+
+  // the feedback list (Nov 28): approvers and Claude only; real messages, newest first, as plain text, nothing identifying
+  check("tester can't see the feedback list", (await call(TESTER, "/api/analytics/feedback")).status === 403);
+  check("outsider can't see the feedback list", (await call("eve@example.com", "/api/analytics/feedback")).status === 403);
+  r = await J(await call(TEAMMATE, "/api/analytics/feedback"));
+  const items = r.body?.items ?? [];
+  check("approver sees the feedback list", r.status === 200 && Array.isArray(items) && items.length <= 50 && typeof r.body.more === "boolean", JSON.stringify(r.body).slice(0, 160));
+  const xss = items.find((f) => f.id === "7e570001");
+  check("the seeded message is listed, word for word", !!xss && xss.message === SEED_XSS && xss.topic === "bug" && xss.page === "/read/bible/psa/23" && xss.status === "new", xss ? "" : "(run `node test.mjs seed` first)");
+  check("spam is left out", !items.some((f) => f.id === "7e570002" || f.message === "BUY CHEAP SPAM NOW"));
+  check("newest first", items.every((f, i) => !i || items[i - 1].received >= f.received));
+  check("only what the visitor typed (no r2 key, spam reason, IP)", items.every((f) => Object.keys(f).sort().join() === "id,message,page,received,status,topic"));
+  check("Claude's token can read the feedback list", (await call(CLAUDE, "/api/analytics/feedback")).status === 200);
+  check("a bad offset is ignored", (await J(await call(OWNER, "/api/analytics/feedback?offset=-5' OR 1"))).status === 200);
+  // the page renders the message with h(), which makes text nodes: run the page's own h() on a tiny fake DOM and check
+  // the "<img onerror>" message becomes one text node and no element; and the page never sets HTML from strings
+  const pageSrc = (await (await call(OWNER, "/")).text());
+  const hSrc = /function h\(tag, props, \.\.\.kids\) \{[\s\S]*?\n\}/.exec(pageSrc)?.[0];
+  class FakeNode {}
+  class FakeText extends FakeNode { constructor(t) { super(); this.text = t; } }
+  class FakeEl extends FakeNode { constructor(tag) { super(); this.tag = tag; this.kids = []; this.attrs = {}; } setAttribute(k, v) { this.attrs[k] = v; } addEventListener() {} append(...k) { this.kids.push(...k); } }
+  const fakeDoc = { createElement: (t) => new FakeEl(t), createTextNode: (t) => new FakeText(t) };
+  let el = null;
+  try { el = new Function("document", "Node", hSrc + "; return h;")(fakeDoc, FakeNode)("div.pre", { style: "margin-top:4px" }, SEED_XSS); } catch (e) { console.log(e.message); }
+  check("the message renders as text only (no <img> element)", !!el && el.kids.length === 1 && el.kids[0] instanceof FakeText && el.kids[0].text === SEED_XSS);
+  check("the page never builds HTML from strings", !!hSrc && !/innerHTML|outerHTML|insertAdjacentHTML|document\.write|DOMParser/.test(pageSrc));
+  check("the feedback list in the page uses h() for the message", /h\("div\.pre", \{ style: "margin-top:4px" \}, f\.message\)/.test(pageSrc));
+
   check("owner sees analytics", (await call(OWNER, "/api/analytics")).status === 200);
   check("Claude's token can read analytics", (await call(CLAUDE, "/api/analytics")).status === 200);
   check("analytics can't be written", (await call(OWNER, "/api/analytics", { method: "POST", body: "{}" })).status === 404);

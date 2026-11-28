@@ -92,11 +92,16 @@ is collected on the site. The answer is kept for 10 minutes.
   7 before), 30 days, per day, top pages, countries and devices. The site is picked by `RUM_SITE_TAG` in
   `wrangler.jsonc`.
 - **Reading**: the site's anonymous daily totals (`daily` in the site's database). `/api/count` skips known crawlers
-  since Nov 27, so earlier days run a little high.
+  since Nov 27, so earlier days run a little high. "Most read" shows each work by the name the site's left list uses,
+  with its tradition or shelf (tap or hover for a line about it and a link). The names come from
+  `src/work-names.json`, made from the site's catalog: **re-run `npx tsx scripts/build-hub-works.mts` (from the repo
+  root) when works are added**, and commit the JSON. A work missing from it shows its raw id.
 - **Study groups**: counted from the LIST of keys in the site's sync bucket (`SYNC` binding: `group/<id>/…` and
   `groupchat/<id>`) and their dates. The hub never opens, writes or deletes anything there; group content is end-to-end
   encrypted.
-- **Website feedback**: messages received in 30 days (and how many the spam check caught).
+- **Website feedback**: messages received in 30 days (and how many the spam check caught), then the last 30 days of
+  real (not spam) messages, newest first, 50 at a time (`/api/analytics/feedback`, same people as the tab): date, topic,
+  message (shown as text only), page and status. Go / No stays on the Approvals tab.
 
 ### Visitor numbers: one-time setup (Skylar)
 

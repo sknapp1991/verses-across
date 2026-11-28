@@ -117,6 +117,13 @@ nav.tabs.many button { font-size:10px; letter-spacing:-.01em; }
 .an-tile .faint { font-size:12px; }
 .an-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .hbar.an { grid-template-columns:minmax(0,1.4fr) 1fr 56px; }
+.an-work { position:relative; }
+.an-work > button.an-name { background:none; border:0; padding:0; margin:0; font:inherit; color:var(--ink); text-align:left; cursor:pointer; min-width:0; }
+.an-work > button.an-name .faint { margin-left:4px; }
+.an-pop { display:none; position:absolute; left:0; right:0; top:100%; z-index:5; margin-top:2px; padding:8px 10px; font-size:13px; background:var(--raised); border:1px solid var(--line); border-radius:10px; }
+.an-work:hover .an-pop, .an-work.open .an-pop { display:block; }
+.an-fb { padding:10px 0; border-top:1px solid var(--line); }
+.an-fb:first-child { border-top:0; padding-top:0; }
 </style>
 </head>
 <body>
@@ -1090,6 +1097,25 @@ async function showAnalytics() {
     return rows.map((r) => h("div.hbar.an", {}, h("span.faint.an-name", { title: r.name }, r.name),
       h("span.track", {}, h("i", { style: "width:" + Math.max(1, Math.round((r.n / max) * 100)) + "%" })), h("span.n", {}, n(r.n))));
   };
+  // the most-read works: the name the site's left list shows, its tradition or shelf; hover or tap for a line about it
+  // and a link to it on the site (names come from the hub's work-names.json, made from the site's catalog)
+  const workBars = (rows) => {
+    const max = Math.max(1, ...rows.map((w) => w.n));
+    return rows.map((w) => {
+      const label = (w.name || w.work) + (w.group ? " · " + w.group : "");
+      const pop = h("div.an-pop", { role: "note" }, w.blurb ? h("div", {}, w.blurb) : null,
+        w.url ? h("a", { href: w.url, target: "_blank", rel: "noopener" }, "Open it on " + (w.url.indexOf("libraryacross") >= 0 ? "Library Across" : "Verses Across")) : h("span.faint", {}, "(id: " + w.work + ")"));
+      const row = h("div.hbar.an.an-work", {},
+        h("button.an-name", { type: "button", title: label + (w.blurb ? ": " + w.blurb : ""), "aria-expanded": "false", onclick: (e) => {
+          const open = !row.classList.contains("open");
+          row.parentNode.querySelectorAll(".an-work.open").forEach((x) => { x.classList.remove("open"); x.firstChild.setAttribute("aria-expanded", "false"); });
+          row.classList.toggle("open", open);
+          e.currentTarget.setAttribute("aria-expanded", String(open));
+        } }, w.name || w.work, w.group ? h("span.faint", {}, "· " + w.group) : null),
+        h("span.track", {}, h("i", { style: "width:" + Math.max(1, Math.round((w.n / max) * 100)) + "%" })), h("span.n", {}, n(w.n)), pop);
+      return row;
+    });
+  };
   const tile = (title, big, small) => h("div.card.an-tile", {}, h("div.faint", {}, title), h("div.num", {}, big), small ? h("div.faint", {}, small) : null);
 
   // 1. Visitors: real people's browsers (Cloudflare Web Analytics)
@@ -1149,14 +1175,15 @@ async function showAnalytics() {
   const pair = (x) => n(x && x.week) + " · " + n(x && x.month);
   const reading = !r.ready ? h("div.card", { style: "border-color:var(--warn)" }, "Couldn't load the reading totals just now. Try again in a few minutes.") : h("div", {},
     h("div.grid2", {},
-      tile("Chapters read", pair(r.chapters), "7 days · 30 days"),
+      tile("Chapters opened", pair(r.chapters), "7 days · 30 days"),
       tile("Read-along plays", pair(r.plays), "7 days · 30 days"),
       tile("Offline downloads", pair(r.downloads), "7 days · 30 days"),
       tile("Articles opened", pair(r.articles), "7 days · 30 days")),
-    r.topWorks && r.topWorks.length ? h("div.card", {}, h("b", {}, "Most read, 30 days (chapters)"), bars(r.topWorks.map((w) => ({ name: w.work, n: w.n })))) : null,
-    r.topArticles && r.topArticles.length ? h("div.card", {}, h("b", {}, "Most opened articles, 30 days"), bars(r.topArticles.map((a) => ({ name: a.slug, n: a.n })))) : null,
-    new Date(Date.now() - 29 * DAY).toISOString().slice(0, 10) < d.botsSkippedSince
-      ? h("div.faint", { style: "margin:0 0 10px" }, "Days before " + dayLabel(d.botsSkippedSince) + " include some crawler counts, so 30-day reading numbers run high until late December.") : null);
+    h("div.faint", { style: "margin:0 0 10px" }, "Chapters opened: each chapter page someone opened. Read-along plays: each time read-aloud was started. Offline downloads: works saved to a phone for reading offline."),
+    r.topWorks && r.topWorks.length ? h("div.card", {}, h("b", {}, "Most read, 30 days (chapters opened)"), workBars(r.topWorks),
+      new Date(Date.now() - 29 * DAY).toISOString().slice(0, 10) < d.botsSkippedSince
+        ? h("div.faint", { style: "margin-top:6px" }, "Totals before " + dayLabel(d.botsSkippedSince) + " include some crawler reads, so these run high until late December.") : null) : null,
+    r.topArticles && r.topArticles.length ? h("div.card", {}, h("b", {}, "Most opened articles, 30 days"), bars(r.topArticles.map((a) => ({ name: a.slug, n: a.n })))) : null);
 
   // 3. Study groups (counted from the storage list only; what's inside is encrypted and never read)
   const g = d.groups || {};
@@ -1169,12 +1196,32 @@ async function showAnalytics() {
     : h("div.card", { style: "border-color:var(--warn)" }, "Couldn't load the study group counts just now. Try again in a few minutes.");
 
   const fb = d.feedback || {};
+  // the last 30 days of real feedback (approvers and Claude only, like this tab); decisions stay on the Approvals tab.
+  // The message is what a visitor typed: h() makes it a text node, never HTML.
+  const FB_STATUS = { new: "New", sheet: "In the sheet", go: "Go", no: "No", ignored: "Ignored" };
+  const fbList = h("div.card", {}, h("p.faint", {}, "Loading the messages…"));
+  const fbRow = (f) => h("div.an-fb", {},
+    h("div.row", {}, h("b", {}, FB_STATUS[f.status] || f.status), h("span.faint.grow", {}, new Date(f.received).toLocaleDateString(undefined, { month: "short", day: "numeric" }) + " · " + f.topic + " · " + (f.page || "no page"))),
+    h("div.pre", { style: "margin-top:4px" }, f.message));
+  const loadFb = async (offset) => {
+    try {
+      const page = await api("/api/analytics/feedback?offset=" + offset);
+      if (!offset) fbList.replaceChildren();
+      fbList.querySelectorAll(".an-more").forEach((b) => b.remove());
+      if (!page.items.length && !offset) fbList.append(h("p.faint", {}, "No messages in the last 30 days."));
+      fbList.append(...page.items.map(fbRow));
+      if (page.more) fbList.append(h("button.btn.small.an-more", { type: "button", style: "margin-top:8px", onclick: (e) => { e.currentTarget.disabled = true; loadFb(page.next); } }, "Show more"));
+    } catch (e) { if (!offset) fbList.replaceChildren(h("p.faint", {}, "Couldn't load the messages just now (" + e.message + ").")); else toast(e.message); }
+  };
+  loadFb(0);
   show(h("h2", {}, "Analytics"),
     h("h3", {}, "People visiting"), people,
     h("h3", {}, "Reading"), reading,
     h("h3", {}, "Study groups"), groupsBox,
     h("h3", {}, "Website feedback"),
     !fb.ready ? h("div.card", { style: "border-color:var(--warn)" }, "Couldn't load the feedback count just now. Try again in a few minutes.") : h("div.card", {}, n(fb.month) + " message" + (fb.month === 1 ? "" : "s") + " in the last 30 days" + (fb.spam ? " (and " + n(fb.spam) + " spam caught)" : "") + "."),
+    h("p.faint", {}, "Newest first, spam left out. Go / No decisions are on the ", h("a", { href: "#approvals" }, "Approvals tab"), "."),
+    fbList,
     h("h3", {}, "About bots"),
     h("p.faint", {}, "Visitor numbers come from Cloudflare's beacon, a small script that runs in the visitor's browser; most bots and scrapers never run it. Reading counts skip known crawlers since " + dayLabel(d.botsSkippedSince) + ", and Meta's AI crawler is blocked since then too. Earlier days are noisier."),
     h("p.faint", {}, "Totals only: no IPs and nothing about any one person. Updated " + when(d.at) + "; refreshed every " + Math.round(d.cachedFor / 60) + " minutes."));

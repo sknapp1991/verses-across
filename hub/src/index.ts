@@ -11,6 +11,8 @@
  * Everything people type is stored and shown as text (never HTML).
  */
 import { PAGE } from "./page";
+// the site's work names, made from its catalog by scripts/build-hub-works.mts (re-run it when works are added)
+import WORK_NAMES from "./work-names.json";
 
 type D1Stmt = { bind(...v: unknown[]): D1Stmt; run(): Promise<unknown>; first<T = Row>(): Promise<T | null>; all<T = Row>(): Promise<{ results: T[] }> };
 type D1 = { prepare(q: string): D1Stmt; batch(s: D1Stmt[]): Promise<unknown> };
@@ -272,6 +274,8 @@ export default {
 
       // Analytics (Nov 28): Skylar and his brother; Claude's token may read it too (read-only). Testers never get here.
       if (path === "/api/analytics" && m === "GET") return approver || me === "claude" ? analytics(env) : bad("Only Skylar or his brother", 403);
+      if (path === "/api/analytics/feedback" && m === "GET")
+        return approver || me === "claude" ? feedbackList(env, Number(url.searchParams.get("offset") ?? 0)) : bad("Only Skylar or his brother", 403);
 
       // Site health, the audit list and backups (HB5, HB6)
       if (path === "/api/health" && m === "GET") return health(env);
@@ -1094,7 +1098,7 @@ async function revokeBadge(env: Env, me: string, id: string) {
  */
 const BOTS_SKIPPED_SINCE = "2026-11-27";
 const ANALYTICS_TTL = 600;
-const ANALYTICS_CACHE = "https://hub.cache/analytics/v1";
+const ANALYTICS_CACHE = "https://hub.cache/analytics/v2"; // v2 (Nov 28): work names in topWorks
 const HEX32 = /^[a-f0-9]{32}$/;
 
 /** Wall-clock parts of a moment in Eastern time (Intl knows the clock changes). */
@@ -1180,6 +1184,16 @@ async function visitors(env: Env): Promise<Visitors> {
   };
 }
 
+type WorkName = { name: string; group: string; site: "verses" | "library"; href: string; blurb?: string };
+const WORKS = WORK_NAMES as Record<string, WorkName>;
+/** A work's name as the site's left list shows it, its tradition or shelf, a one-line note and its address on its site
+ * (an id not in the list, e.g. a work added since the JSON was made, keeps its id as its name). */
+function workName(id: string) {
+  const w = Object.hasOwn(WORKS, id) ? WORKS[id] : null;
+  if (!w) return { name: id, group: "", blurb: "", url: "" };
+  return { name: w.name, group: w.group, blurb: w.blurb ?? "", url: (w.site === "library" ? "https://libraryacross.com" : "https://versesacross.com") + w.href };
+}
+
 /** The site's anonymous reading totals, 7 and 30 days (UTC days, today included). A database error throws. */
 async function reading(env: Env) {
   // the "*" row is the event itself (one per chapter view however many versions were open); articles have no "*" row
@@ -1198,7 +1212,7 @@ async function reading(env: Env) {
     plays: k("play"),
     downloads: k("download"),
     articles: k("article"),
-    topWorks: works.results.map((w) => ({ work: w.work, n: Number(w.n) })),
+    topWorks: works.results.map((w) => ({ work: w.work, n: Number(w.n), ...workName(w.work) })),
     topArticles: articles.results.map((a) => ({ slug: a.slug, n: Number(a.n) })),
   };
 }
@@ -1244,6 +1258,19 @@ async function feedbackCounts(env: Env) {
     "SELECT SUM(CASE WHEN spam = 0 THEN 1 ELSE 0 END) AS real, SUM(CASE WHEN spam = 0 THEN 0 ELSE 1 END) AS spam FROM feedback_queue WHERE received >= strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-30 day')",
   ).first<{ real: number | null; spam: number | null }>();
   return { ready: true as const, month: Number(row?.real ?? 0), spam: Number(row?.spam ?? 0) };
+}
+
+/**
+ * The last 30 days of real (not spam) website feedback, newest first, 50 at a time, for the Analytics tab. Only what
+ * the visitor typed (topic, message, page) and its date and status: never the R2 key or the spam reason. The message
+ * is untrusted public input; the page shows it as text only. Not cached (it changes when someone decides one).
+ */
+async function feedbackList(env: Env, offset: number) {
+  const from = Number.isInteger(offset) && offset > 0 ? Math.min(offset, 10_000) : 0;
+  const { results } = await env.SITE_DB.prepare(
+    "SELECT id, received, topic, message, page, status FROM feedback_queue WHERE spam = 0 AND received >= strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-30 day') ORDER BY received DESC LIMIT 51 OFFSET ?",
+  ).bind(from).all<{ id: string; received: string; topic: string; message: string; page: string; status: string }>();
+  return json({ items: results.slice(0, 50), more: results.length > 50, next: from + 50 });
 }
 
 async function analytics(env: Env) {
