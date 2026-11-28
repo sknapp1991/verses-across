@@ -22,6 +22,7 @@ import { startSync } from "@/lib/sync";
 import { startGroups } from "@/lib/groups";
 import { statsNow } from "@/lib/stats-now";
 import { PanelHeader } from "./panel-header";
+import { KeptBadgeMedals } from "./issued-badge";
 
 type Period = "day" | "yesterday" | "week" | "month" | "year" | "all";
 const PERIODS: { id: Period; label: string }[] = [
@@ -770,6 +771,8 @@ function LevelCard({ stats }: { stats: Stats }) {
           </p>
         </div>
       </div>
+      {/* badges the team gave this reader (signed, not revoked); nothing for everyone else */}
+      <KeptBadgeMedals />
       <div
         role="progressbar"
         aria-label={`Experience toward level ${Math.min(MAX_LEVEL, l.level + 1)}`}

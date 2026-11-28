@@ -6,9 +6,9 @@
  * the team's signature AND the holder's proof for that member verify.
  */
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Modal } from "./modal";
-import { checkLink, groupBadges, issuedOn, keepBadge, savedBadges, tokenId, BADGES_EVENT, type BadgeDef, type Kept, type Verified } from "@/lib/issued-badges";
+import { checkLink, groupBadges, issuedOn, keepBadge, keptVerified, savedBadges, tokenId, BADGES_EVENT, type BadgeDef, type Kept, type Verified } from "@/lib/issued-badges";
 
 /** The short mark, e.g. ⟨Steward⟩, as a solid chip that reads in both themes. */
 export function BadgeChip({ def, big = false }: { def: BadgeDef; big?: boolean }) {
@@ -22,11 +22,204 @@ export function BadgeChip({ def, big = false }: { def: BadgeDef; big?: boolean }
   );
 }
 
+/* ---------------- the gilded medal (inline SVG artwork) ---------------- */
+
+/** Each kind's emblem, drawn as paths (not a font glyph, so it looks the same in every browser), centred on 0,0 and
+ * about 30 units across. */
+function Emblem({ id }: { id: string }) {
+  switch (id) {
+    case "founder": // ◆ a cut gem
+      return (
+        <>
+          <path d="M0 -15 L12 0 L0 15 L-12 0 Z" />
+          <path d="M0 -15 L12 0 L0 0 Z M0 0 L-12 0 L0 15 Z" fill="#000000" fillOpacity={0.18} stroke="none" />
+          <path d="M0 -15 L-12 0 L0 0 Z" fill="#ffffff" fillOpacity={0.22} stroke="none" />
+        </>
+      );
+    case "moderator": // ⚑ a flag on a pole
+      return (
+        <>
+          <rect x={-10} y={-15} width={3} height={30} rx={1.5} />
+          <path d="M-7 -13.5 C-2 -16 3 -10.5 11 -13 L11 1 C3 3.5 -2 -2 -7 0.5 Z" />
+        </>
+      );
+    case "partner": // ❖ four diamonds
+      return (
+        <>
+          {[0, 90, 180, 270].map((r) => (
+            <path key={r} d="M0 -15.5 L6.2 -8.7 L0 -1.9 L-6.2 -8.7 Z" transform={`rotate(${r})`} />
+          ))}
+        </>
+      );
+    case "tester": // ◎ a target
+      return (
+        <>
+          <path fillRule="evenodd" d="M0 -14 A14 14 0 1 1 0 14 A14 14 0 1 1 0 -14 Z M0 -10.2 A10.2 10.2 0 1 0 0 10.2 A10.2 10.2 0 1 0 0 -10.2 Z" />
+          <circle r={5.6} />
+        </>
+      );
+    case "publisher": // ✒ a quill
+      return (
+        <>
+          <path d="M-11 15 L-8.6 9.6 C-7 0 1 -10 13 -15.5 C11 -5.5 4.4 3.4 -5.6 8.6 Z" />
+          <path d="M-8.6 11.6 L11.4 -14 L-6.4 10.2 Z" fill="#000000" fillOpacity={0.3} stroke="none" />
+          <path d="M-4 1.5 L-0.6 -0.6 M-1 -3.8 L2.6 -5.4 M2.4 -8.8 L5.8 -9.8" fill="none" stroke="#000000" strokeOpacity={0.25} strokeWidth={0.9} />
+        </>
+      );
+    default: // ✦ (steward, and kinds this app doesn't know yet) a four-point star
+      return <path d="M0 -16 C1.6 -4.4 4.4 -1.6 16 0 C4.4 1.6 1.6 4.4 0 16 C-1.6 4.4 -4.4 1.6 -16 0 C-4.4 -1.6 -1.6 -4.4 0 -16 Z" />;
+  }
+}
+
+/**
+ * A badge as a gilded medal: a gold rim with a coined edge, the badge's own colour as the field, its emblem in the
+ * middle and a ribbon with its name. Inline SVG, crisp at any size; the colours are the artwork's own, so it reads the
+ * same in light and dark themes. Decorative: whatever holds it gives the name to screen readers.
+ */
+export function BadgeMedal({ def, size = 64 }: { def: BadgeDef; size?: number }) {
+  // gradient ids must be unique on the page (React's ids can hold characters that don't belong in url(#…))
+  const uid = `bm${useId().replace(/[^A-Za-z0-9_-]/g, "")}`;
+  const rim = `${uid}r`;
+  const edge = `${uid}e`;
+  const shine = `${uid}s`;
+  const shade = `${uid}d`;
+  const text = def.mark;
+  const n = Array.from(text).length;
+  // bold serif runs about 0.72 em a letter: sized to fit the band's ~68 units without leaning on textLength (which
+  // some renderers ignore); textLength stays as a backstop for wide fonts
+  const font = Math.min(13, 68 / (Math.max(1, n) * 0.72));
+  const wide = n > 8;
+  return (
+    <svg width={size} height={Math.round((size * 88) / 96)} viewBox="0 0 96 88" aria-hidden focusable="false" className="block shrink-0">
+      <defs>
+        <linearGradient id={rim} x1="0.15" y1="0" x2="0.85" y2="1">
+          <stop offset="0" stopColor="#fff4c7" />
+          <stop offset="0.22" stopColor="#f1c94f" />
+          <stop offset="0.45" stopColor="#a87412" />
+          <stop offset="0.62" stopColor="#e9bc45" />
+          <stop offset="0.8" stopColor="#fbe7a1" />
+          <stop offset="1" stopColor="#8a5c0c" />
+        </linearGradient>
+        <linearGradient id={edge} x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#fff0b0" />
+          <stop offset="0.5" stopColor="#9c6a10" />
+          <stop offset="1" stopColor="#fff6d2" />
+        </linearGradient>
+        <radialGradient id={shine} cx="0.36" cy="0.3" r="0.75">
+          <stop offset="0" stopColor="#ffffff" stopOpacity={0.42} />
+          <stop offset="0.45" stopColor="#ffffff" stopOpacity={0.06} />
+          <stop offset="1" stopColor="#000000" stopOpacity={0.3} />
+        </radialGradient>
+        <linearGradient id={shade} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" stopOpacity={0.3} />
+          <stop offset="0.5" stopColor="#ffffff" stopOpacity={0} />
+          <stop offset="1" stopColor="#000000" stopOpacity={0.25} />
+        </linearGradient>
+      </defs>
+      {/* a soft shadow under the medal */}
+      <ellipse cx={48} cy={64} rx={26} ry={5} fill="#000000" fillOpacity={0.18} />
+      {/* the rim: gold, a coined edge, a dark inner line */}
+      <circle cx={48} cy={33} r={31} fill={`url(#${rim})`} />
+      <circle cx={48} cy={33} r={30.2} fill="none" stroke={`url(#${edge})`} strokeWidth={1.2} />
+      <circle cx={48} cy={33} r={27.6} fill="none" stroke="#7a520c" strokeOpacity={0.55} strokeWidth={1.4} strokeDasharray="1.2 1.9" />
+      <circle cx={48} cy={33} r={24.4} fill="#5e3f07" />
+      {/* the field: the badge's own colour, lit from the top left */}
+      <circle cx={48} cy={33} r={23.4} fill={def.bg} />
+      <circle cx={48} cy={33} r={23.4} fill={`url(#${shine})`} />
+      {/* the emblem, with a little depth */}
+      <g transform="translate(48 34.2)" fill="#000000" fillOpacity={0.28}>
+        <Emblem id={def.id} />
+      </g>
+      <g transform="translate(48 33)" fill={def.ink} stroke={`url(#${rim})`} strokeWidth={0.9} strokeLinejoin="round">
+        <Emblem id={def.id} />
+      </g>
+      {/* a highlight across the top of the rim */}
+      <path d="M24.5 22 A26 26 0 0 1 66 11.5" fill="none" stroke="#ffffff" strokeOpacity={0.55} strokeWidth={1.6} strokeLinecap="round" />
+      {/* the ribbon: tails behind, then the band with the name */}
+      <path d="M4 63 H18 V81 H4 L9 72 Z M92 63 H78 V81 H92 L87 72 Z" fill={def.bg} />
+      <path d="M4 63 H18 V81 H4 L9 72 Z M92 63 H78 V81 H92 L87 72 Z" fill="#000000" fillOpacity={0.32} />
+      <path d="M18 77 L18 81 L13 77 Z M78 77 L78 81 L83 77 Z" fill="#000000" fillOpacity={0.45} />
+      <rect x={12} y={58} width={72} height={19} rx={1.5} fill={def.bg} />
+      <rect x={12} y={58} width={72} height={19} rx={1.5} fill={`url(#${shade})`} />
+      <rect x={12} y={58} width={72} height={19} rx={1.5} fill="none" stroke={`url(#${rim})`} strokeWidth={1.3} />
+      <text
+        x={48}
+        y={72}
+        textAnchor="middle"
+        fill={def.ink}
+        fontSize={font}
+        fontWeight={700}
+        letterSpacing={0.3}
+        className="font-serif"
+        {...(wide ? { textLength: 70, lengthAdjust: "spacingAndGlyphs" } : {})}
+      >
+        {text}
+      </text>
+    </svg>
+  );
+}
+
+/** The badges the team gave this reader, as gilded medals (Progress, after the level and rank). Only kept badges whose
+ * signature checks out and that aren't revoked; nothing at all while checking or when there are none (most readers).
+ * Tap one for what it is. */
+export function KeptBadgeMedals() {
+  const [list, setList] = useState<Verified[]>([]);
+  const [open, setOpen] = useState<Verified | null>(null);
+  useEffect(() => {
+    let live = true;
+    const load = () => {
+      if (!savedBadges().length) {
+        setList([]);
+        return;
+      }
+      void keptVerified().then(
+        (l) => live && setList(l),
+        () => live && setList([]),
+      );
+    };
+    load();
+    window.addEventListener(BADGES_EVENT, load);
+    return () => {
+      live = false;
+      window.removeEventListener(BADGES_EVENT, load);
+    };
+  }, []);
+  if (!list.length) return null;
+  return (
+    <>
+      <ul aria-label="Badges given to you" className="flex flex-wrap gap-2">
+        {list.map((b) => (
+          <li key={b.id}>
+            <button
+              type="button"
+              onClick={() => setOpen(b)}
+              aria-label={`${b.def.label} badge, tap for details`}
+              className="block rounded-lg p-1 hover:bg-panel focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <BadgeMedal def={b.def} size={72} />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <Modal open={!!open} onClose={() => setOpen(null)} variant="card" label="Badge">
+        {open && (
+          <div className="space-y-4 p-5">
+            <BadgeDetails b={open} />
+            <button type="button" onClick={() => setOpen(null)} className="min-h-11 w-full rounded-xl border border-line text-sm font-medium text-ink hover:bg-raised">
+              Close
+            </button>
+          </div>
+        )}
+      </Modal>
+    </>
+  );
+}
+
 /** What a badge is and who gave it. */
 export function BadgeDetails({ b }: { b: Verified }) {
   return (
     <div className="space-y-2">
-      <BadgeChip def={b.def} big />
+      <BadgeMedal def={b.def} size={72} />
       <p className="text-ink">
         <span className="font-semibold">{b.def.label}</span>, issued to <span className="font-semibold">{b.n}</span> on {issuedOn(b.i)}.
       </p>
@@ -169,9 +362,7 @@ export function BadgeView() {
         ) : (
           <section className="space-y-4 rounded-2xl border border-line bg-panel p-6 text-center">
             <div className="flex justify-center">
-              <span className="inline-flex text-5xl leading-none" aria-hidden>
-                {state.badge.def.icon}
-              </span>
+              <BadgeMedal def={state.badge.def} size={112} />
             </div>
             <h2 className="font-serif text-2xl font-semibold text-ink">
               {state.badge.def.label}, issued to {state.badge.n} on {issuedOn(state.badge.i)}

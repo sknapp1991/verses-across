@@ -88,6 +88,15 @@ export const ISSUED_BADGES: BadgeDef[] = [
     ink: "#1c0f2b",
     description: "Tries new parts of the site before everyone else and says what needs fixing.",
   },
+  {
+    id: "publisher",
+    label: "Publisher",
+    mark: "Publisher",
+    icon: "✒",
+    bg: "#1f5f6b",
+    ink: "#f2fbfa",
+    description: "Writes and publishes articles for Verses Across.",
+  },
 ];
 /** A badge issued after this app was built (a kind it doesn't know yet): still checked, shown plainly. */
 const UNKNOWN: Omit<BadgeDef, "id"> = {
