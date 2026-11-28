@@ -508,8 +508,18 @@
       "id": "hadith-ar", "work": "hadith", "abbr": "Arabic", "name": "Hadith collections (Arabic)",
       "language": "ar", "kind": "native", "dir": "rtl", "year": 2021, "yearNote": "Classical Arabic texts, digital edition",
       "translator": "Arabic original",
-      "license": "Public Domain", "licenseNote": "Arabic only: the common English translations are still under copyright.",
+      "license": "Public Domain", "licenseNote": "The common English translations are still under copyright; book 1 of each collection also has an AI translation.",
       "attribution": "Arabic text from the open hadith-api project (fawazahmed0, The Unlicense).",
+      "sourceUrl": "https://github.com/fawazahmed0/hadith-api",
+      "licensed": false, "versification": "hadith"
+    },
+    {
+      "id": "hadith-en-ai", "work": "hadith", "abbr": "AI", "name": "Hadith, first book of each collection (AI translation from the Arabic)",
+      "language": "en", "kind": "ai", "dir": "ltr", "year": 2026,
+      "translator": "AI translation (Claude, Anthropic) from the Arabic",
+      "license": "Verses Across (free to read and share with credit)",
+      "licenseNote": "Book 1 only of each collection (its first 50 hadith where book 1 is longer); not a scholarly translation.",
+      "attribution": "AI translation made for Verses Across from the public-domain Arabic (hadith-api, The Unlicense). Machine translation, not a scholarly translation: compare with the Arabic and with a scholarly translation.",
       "sourceUrl": "https://github.com/fawazahmed0/hadith-api",
       "licensed": false, "versification": "hadith"
     },
@@ -2709,7 +2719,7 @@
       "name": "Islam",
       "collections": [
         { "id": "quran", "name": "Quran", "items": [ { "id": "quran", "name": "The Quran", "work": "quran", "chapters": 114, "chapterName": "Surah" } ] },
-        { "id": "hadith", "name": "Hadith (Arabic)", "items": [
+        { "id": "hadith", "name": "Hadith", "items": [
           {"id": "bukhari", "name": "Sahih al-Bukhari", "work": "hadith", "chapters": 97, "chapterName": "Bukhari, book"},
           {"id": "muslim", "name": "Sahih Muslim", "work": "hadith", "chapters": 56, "chapterName": "Muslim, book"},
           {"id": "abudawud", "name": "Sunan Abi Dawud", "work": "hadith", "chapters": 43, "chapterName": "Abu Dawud, book"},

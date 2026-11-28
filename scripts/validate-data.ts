@@ -94,6 +94,31 @@ async function main() {
     console.log(`${v.abbr.padEnd(10)} ${String(chapters).padStart(5)} chapters ${String(verses).padStart(6)} verses`);
   }
 
+  // The hadith AI translation must keep the Arabic's numbering: each of its hadith has the same number (v) and
+  // running number (n) as a hadith of hadith-ar in that chapter, in the same order.
+  for (const v of catalog.versions.filter((x) => x.work === "hadith" && x.id !== "hadith-ar")) {
+    for (const [book, n] of books.get("hadith") ?? []) {
+      for (let ch = 1; ch <= n; ch++) {
+        let en, ar;
+        try {
+          en = chapterSchema.parse(JSON.parse(await readFile(path.join(ROOT, "data", "texts", "hadith", v.id, book, `${ch}.json`), "utf8")));
+          ar = chapterSchema.parse(JSON.parse(await readFile(path.join(ROOT, "data", "texts", "hadith", "hadith-ar", book, `${ch}.json`), "utf8")));
+        } catch {
+          continue; // missing files are reported above
+        }
+        const arIndex = new Map(ar.verses.map((x, i) => [x.v, i]));
+        let last = -1;
+        for (const x of en.verses) {
+          const i = arIndex.get(x.v);
+          if (i === undefined) errors.push(`${v.id}/${book}/${ch}: hadith ${x.v} is not in hadith-ar`);
+          else if (ar.verses[i].n !== x.n) errors.push(`${v.id}/${book}/${ch}: hadith ${x.v} is ${x.n}, hadith-ar has ${ar.verses[i].n}`);
+          else if (i <= last) errors.push(`${v.id}/${book}/${ch}: hadith ${x.v} out of order`);
+          else last = i;
+        }
+      }
+    }
+  }
+
   // Cross-version report
   for (const [work, w] of counts) {
     const diffs: string[] = [];

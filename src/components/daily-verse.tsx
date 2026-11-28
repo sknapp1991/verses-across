@@ -12,12 +12,15 @@ import { CloseIcon } from "./icons";
 
 const KEY = "gs:daily-hidden:v1";
 
-/** Every book with an English version to show (Arabic- or Pali-only books and empty parts are skipped). */
+/**
+ * Every book with an English version to show (Arabic- or Pali-only books and empty parts are skipped).
+ * AI translations (kind "ai": Mencius, the Popol Vuh, the hadith trial) are left out: this card has no AI badge.
+ */
 const POOL = scriptureShelves.flatMap((r) =>
   r.collections.flatMap((c) =>
     c.items.flatMap((i) => {
       const v = i.work ? getVersion(DEFAULT_VERSIONS[i.work]?.[0] ?? "") : undefined;
-      return i.work && i.chapters && i.status !== "coming-soon" && v?.language === "en" ? [{ work: i.work, book: i.id, chapters: i.chapters }] : [];
+      return i.work && i.chapters && i.status !== "coming-soon" && v?.language === "en" && v.kind !== "ai" ? [{ work: i.work, book: i.id, chapters: i.chapters }] : [];
     }),
   ),
 );

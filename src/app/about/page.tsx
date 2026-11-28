@@ -111,7 +111,7 @@ export default function AboutPage() {
           <p>
             <strong className="text-ink">AI translations.</strong> For a few texts no free English translation exists, or
             only part of one does. For those we made an English version with AI (Claude, by Anthropic), currently{" "}
-            <em>Mencius</em> and the complete <em>Popol Vuh</em>. These are always separate versions, never mixed into a
+            <em>Mencius</em>, the complete <em>Popol Vuh</em>, and the start of each Hadith collection (a trial: book 1, or its first 50 hadith). These are always separate versions, never mixed into a
             human translation: each is named &ldquo;AI translation&rdquo;, carries an <strong className="text-ink">AI</strong>{" "}
             badge above its column, and sits beside the original-language text it was translated from so you can compare.
             They can contain mistakes. We may add more where nothing else exists, always labelled the same way.

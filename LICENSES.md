@@ -161,8 +161,17 @@ each segment labelled "2a:3":
 Nine collections in Arabic — Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami at-Tirmidhi,
 Sunan an-Nasa'i, Sunan Ibn Majah, Muwatta Malik, and the Forty Hadith of an-Nawawi and Qudsi — from
 the open hadith-api project (fawazahmed0, The Unlicense; the classical Arabic itself is public domain)
-(`scripts/import-hadith.ts`). No English: the usual translations (Muhsin Khan, Siddiqui, …) are still
-under copyright; every chapter says so.
+(`scripts/import-hadith.ts`). The usual English translations (Muhsin Khan, Siddiqui, …) are still under
+copyright and are not used; the Arabic chapters say so.
+
+- **Hadith, AI translation (book 1 of each collection; added Nov 2026)** — version `hadith-en-ai`, marked
+  "AI translation" in the reader: book 1 of each collection, in full for Muwatta Malik, al-Nawawi's Forty and
+  the Forty Qudsi, and its first 50 hadith for the six longer collections (each chapter's note says so; the
+  other books show a note and stay Arabic only). AI translation made for this site from the public-domain
+  Arabic; free to share with credit; not a scholarly translation. Translated from the Arabic only, without
+  using the copyrighted English translations. Chains of narrators are shortened to the final narrators, and
+  repeated reports through other chains are summarised. Shown from the version picker (the default is the
+  Arabic alone).
 
 ## Upanishads (Hinduism, added Nov 2026)
 

@@ -1,7 +1,8 @@
 /**
  * Import Hadith collections (Islam) — the Arabic text, from fawazahmed0/hadith-api (The Unlicense; the
- * classical Arabic itself is centuries old). English: none yet — the usual translations (Muhsin Khan,
- * Siddiqui, …) are still under copyright, so each chapter carries a note saying why.
+ * classical Arabic itself is centuries old). The usual English translations (Muhsin Khan, Siddiqui, …) are
+ * still under copyright, so each chapter carries a note saying why. Book 1 of each collection also has an AI
+ * translation made for this site (version hadith-en-ai, data/texts/hadith/hadith-en-ai): this script leaves it alone.
  *
  * Each collection is one book; chapter = its "book" (kitab: Revelation, Belief, …, with that title),
  * verse = the hadith's number within it, labelled with the collection's running number ("#1").
@@ -18,6 +19,15 @@ const RAW = path.join(ROOT, "data", "raw", "hadith");
 const OUT = path.join(ROOT, "data", "texts", "hadith");
 const NOTE =
   "Arabic only: the common English translations of the Hadith are still under copyright, so no English is shown yet. A free translation will be added if one becomes available.";
+/**
+ * Bukhari's book 1 in this edition: hadith with no book reference (book 0 or none) are folded into book 1 below,
+ * so after Revelation (#1-#7) it holds scattered hadith from across the collection. Noted for readers; logic unchanged.
+ */
+const NOTE_BUKHARI1 =
+  " Hadith 1-7 are the Book of Revelation; from hadith 8 on, the source edition puts here hadith with no book of their own (running numbers #299 onward).";
+/** Book 1 has the AI English (hadith-en-ai) beside it. */
+const NOTE_BOOK1 =
+  "The common English translations of the Hadith are still under copyright. For this book, an AI translation made for this site (marked AI) can be added from the version picker.";
 const COLLECTIONS: [string, string, string][] = [
   ["bukhari", "Sahih al-Bukhari", "Bukhari"],
   ["muslim", "Sahih Muslim", "Muslim"],
@@ -48,7 +58,7 @@ async function edition(id: string): Promise<Ed> {
 }
 
 async function main() {
-  await rm(OUT, { recursive: true, force: true });
+  await rm(path.join(OUT, "hadith-ar"), { recursive: true, force: true }); // not hadith-en-ai
   const books: { id: string; name: string; chapters: number; chapterName: string }[] = [];
   for (const [id, name, short] of COLLECTIONS) {
     const ed = await edition(id);
@@ -69,7 +79,7 @@ async function main() {
     for (let b = 1; b <= last; b++) {
       const verses = byBook.get(b) ?? [];
       const title = ed.metadata.sections?.[String(b)]?.trim();
-      const data = chapterSchema.parse({ work: "hadith", version: "hadith-ar", book: id, chapter: b, verses, note: verses.length ? NOTE : "No hadith in this book of the edition.", ...(title ? { title } : {}) });
+      const data = chapterSchema.parse({ work: "hadith", version: "hadith-ar", book: id, chapter: b, verses, note: verses.length ? (b === 1 ? NOTE_BOOK1 + (id === "bukhari" ? NOTE_BUKHARI1 : "") : NOTE) : "No hadith in this book of the edition.", ...(title ? { title } : {}) });
       const dir = path.join(OUT, "hadith-ar", id);
       await mkdir(dir, { recursive: true });
       await writeFile(
