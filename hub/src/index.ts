@@ -759,10 +759,13 @@ async function decideApproval(env: Env, me: string, id: string, b: Row) {
   if (!decision) return bad("Approved or Changes");
   const note = clip(b.note, 2000);
   const t = now();
-  await env.DB.batch([
-    env.DB.prepare("UPDATE approvals SET status = ?, note = ?, decided_by = ?, decided_at = ? WHERE id = ?").bind(decision, note, me, t, id),
-    env.DB.prepare("INSERT INTO decisions (id, what, decision, note, by, at) VALUES (?, ?, ?, ?, ?, ?)").bind(uid(), `approval:${id}`, decision, note, me, t),
-  ]);
+  // Compare-and-set (Client Platform review, Nov 28): Approved is final, so a later or simultaneous decision (or a
+  // double tap) can't overwrite an approval. "Changes" stays open: after a revision the same item can be approved.
+  const res = (await env.DB.prepare("UPDATE approvals SET status = ?, note = ?, decided_by = ?, decided_at = ? WHERE id = ? AND status IN ('Waiting', 'Changes')")
+    .bind(decision, note, me, t, id)
+    .run()) as { meta?: { changes?: number } };
+  if (!res.meta?.changes) return bad("Already decided", 409);
+  await env.DB.prepare("INSERT INTO decisions (id, what, decision, note, by, at) VALUES (?, ?, ?, ?, ?, ?)").bind(uid(), `approval:${id}`, decision, note, me, t).run();
   return json({ ok: true });
 }
 

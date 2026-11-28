@@ -180,6 +180,7 @@ if (process.argv[2] === "serve") {
   // Skylar and his brother approve with equal say (Nov 25)
   check("teammate approves too (equal say)", (await call(TEAMMATE, `/api/approvals/${aid}`, { method: "PATCH", body: JSON.stringify({ decision: "Changes", note: "shorter" }) })).status === 200);
   check("owner approves", (await call(OWNER, `/api/approvals/${aid}`, { method: "PATCH", body: JSON.stringify({ decision: "Approved", note: "Looks good" }) })).status === 200);
+  check("an approved item can't be decided again (compare-and-set)", (await call(TEAMMATE, `/api/approvals/${aid}`, { method: "PATCH", body: JSON.stringify({ decision: "Changes", note: "late" }) })).status === 409);
   r = await J(await call(TEAMMATE, "/api/approvals"));
   const ap = r.body.find((x) => x.id === aid);
   check("decision logged with who + when", ap.status === "Approved" && ap.decided_by === OWNER && !!ap.decided_at);
