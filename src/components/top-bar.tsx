@@ -61,7 +61,9 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
         {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SVG logo */}
         <img src="/icon.svg" alt="" width={28} height={28} className="rounded-md" />
         <span className="hidden font-serif text-lg font-semibold tracking-tight xl:inline">
-          <span className="text-[#b8935f]">{SITE_NAME.split(" ")[0]}</span> <span className="text-[#5f8fc4]">Across</span>
+          {/* each site's two colours (site.ts WORDMARK; whole class names so Tailwind finds them) */}
+          <span className={SITE_SIDE === "library" ? "text-[#b45309]" : "text-[#b8935f]"}>{SITE_NAME.split(" ")[0]}</span>{" "}
+          <span className={SITE_SIDE === "library" ? "text-[#4d8c6f]" : "text-[#5f8fc4]"}>Across</span>
           <sup className="ml-0.5 align-super font-sans text-[9px] font-normal text-faint">™</sup>
         </span>
       </Link>
@@ -126,7 +128,7 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
         <Divider />
         <Group label="More">
           <ThemeToggle />
-          <TopPopover label="Display options" title="Saved setups, words of Jesus in red, swiping, offline and more" icon={<SlidersIcon />}>
+          <TopPopover label="Display options" title={SITE_SIDE === "library" ? "Saved setups, swiping, offline and more" : "Saved setups, words of Jesus in red, swiping, offline and more"} icon={<SlidersIcon />}>
             {/* the whole app's zoom (hub c3ae6ef4) */}
             <div className="flex items-center justify-between gap-3">
               <span className="text-sm font-medium">Zoom</span>

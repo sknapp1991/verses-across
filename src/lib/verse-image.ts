@@ -1,10 +1,10 @@
 "use client";
 /**
  * A shareable picture of a verse: the reference, the verse in each version being read (with its
- * colour), and versesacross.com — drawn on a canvas (1080 px wide, square-ish, good for social posts
+ * colour), and the site's name and address — drawn on a canvas (1080 px wide, square-ish, good for social posts
  * and messages). Shared through the phone's share sheet when it accepts images, else downloaded.
  */
-import { SITE_HOST } from "@/lib/site";
+import { SITE_HOST, SITE_NAME, WORDMARK } from "@/lib/site";
 export type ImageVerse = { abbr: string; language: string; text: string; dir: "ltr" | "rtl"; lang: string; color?: string };
 
 const W = 1080;
@@ -92,12 +92,14 @@ export async function renderVerseImage(opts: { heading: string; reference: strin
 
   ctx.direction = "ltr";
   ctx.textAlign = "left";
-  ctx.fillStyle = accent;
+  // the site's wordmark: "Verses Across" or "Library Across", in its two colours
+  const [first, ...rest] = SITE_NAME.split(" ");
+  ctx.fillStyle = WORDMARK[0];
   ctx.font = `600 30px ${serif}`;
-  ctx.fillText("Verses", PAD, H - 64);
-  const vw = ctx.measureText("Verses ").width;
-  ctx.fillStyle = "#5f8fc4";
-  ctx.fillText("Across", PAD + vw, H - 64);
+  ctx.fillText(first, PAD, H - 64);
+  const vw = ctx.measureText(`${first} `).width;
+  ctx.fillStyle = WORDMARK[1];
+  ctx.fillText(rest.join(" "), PAD + vw, H - 64);
   ctx.fillStyle = muted;
   ctx.font = `400 26px ${sans}`;
   ctx.textAlign = "right";

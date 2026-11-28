@@ -235,6 +235,20 @@ const LIBRARY_WORKS = new Set(
 );
 /** A work's site: the Library for the books on its shelves (Paine's Age of Reason too, though also listed under Philosophy). */
 export const sideOfWork = (work: string): Side => (LIBRARY_WORKS.has(work) ? "library" : "scriptures");
+/**
+ * The works on Verses Across' shelves (~110 ids), and whether a saved tab's work belongs to this site by that list:
+ * the open-books tab bar (tabs.tsx) and the script that keeps its space before the first paint (layout.tsx) use the
+ * same test, so they always agree (an unknown or renamed id counts as a Library book on both).
+ */
+export const SCRIPTURE_WORK_IDS = [
+  ...new Set(
+    catalog.religions
+      .filter((r) => !LIBRARY_SHELVES.has(r.id))
+      .flatMap((r) => r.collections.flatMap((c) => c.items.map((i) => i.work).filter((w): w is string => !!w && !LIBRARY_WORKS.has(w)))),
+  ),
+];
+const SCRIPTURE_WORKS = new Set(SCRIPTURE_WORK_IDS);
+export const tabOnThisSite = (work: string) => SCRIPTURE_WORKS.has(work) === (SITE_SIDE === "scriptures");
 
 /** A chapter's address; a book of the other site gets that site's full address (libraryacross.com / versesacross.com). */
 export function readHref(ref: BookRef, versions?: string[], verse?: string) {
@@ -242,6 +256,12 @@ export function readHref(ref: BookRef, versions?: string[], verse?: string) {
   const path = `/read/${ref.work}/${ref.book}/${ref.chapter}${q}${verse ? `#v${verse}` : ""}`;
   const side = sideOfWork(ref.work);
   return side === SITE_SIDE ? path : ORIGINS[side] + path;
+}
+
+/** A chapter's full address, for sharing and copying: here on this site, or the other site's address as it is. */
+export function fullReadHref(ref: BookRef, versions?: string[], verse?: string) {
+  const href = readHref(ref, versions, verse);
+  return /^https?:\/\//.test(href) ? href : window.location.origin + href;
 }
 
 /** Previous / next chapter, crossing book boundaries (Malachi 4 → Matthew 1). */

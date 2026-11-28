@@ -22,6 +22,12 @@ export const SITE_ORIGIN = ORIGINS[SITE_SIDE];
 export const OTHER_NAME = SITE_NAMES[OTHER_SIDE];
 export const OTHER_ORIGIN = ORIGINS[OTHER_SIDE];
 
+/**
+ * The two-colour wordmark ("Verses" + "Across"): VA's gold and blue; Library Across's from its logo
+ * (brand/library: the amber accent and a lighter shade of its green that reads on light and dark pages).
+ */
+export const WORDMARK: [string, string] = SITE_SIDE === "library" ? ["#b45309", "#4d8c6f"] : ["#b8935f", "#5f8fc4"];
+
 /** What the sister site is, in a few words (the left list's footer line and the home page card, my brother Nov 28). */
 export const OTHER_SHORT = OTHER_SIDE === "library" ? "literature and fiction" : "scriptures of the world's traditions";
 

@@ -11,7 +11,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { chapterTitle, findBook, readHref, sideOfWork, type BookRef } from "@/lib/catalog";
+import { chapterTitle, findBook, readHref, sideOfWork, tabOnThisSite, type BookRef } from "@/lib/catalog";
 import { SITE_SIDE } from "@/lib/site";
 import { getSettings, MAX_TABS, updateSettings, useSettings } from "@/lib/settings";
 import { CloseIcon } from "./icons";
@@ -67,8 +67,9 @@ export function TabBar() {
   useEffect(() => {
     if (client) document.documentElement.removeAttribute("data-tabs");
   }, [client]);
-  // This site's books only (Verses Across / Library Across); the other site's tabs live there.
-  const tabs = saved.filter((t) => sideOfWork(t.split("/")[0]) === SITE_SIDE);
+  // This site's books only (Verses Across / Library Across); the other site's tabs live there. The same test as the
+  // script in layout.tsx that keeps this bar's space before the first paint.
+  const tabs = saved.filter((t) => tabOnThisSite(t.split("/")[0]));
   const router = useRouter();
   const barRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef<HTMLAnchorElement>(null);

@@ -1,14 +1,16 @@
 "use client";
 /**
- * Reading plans: a scripture split into daily readings. Progress is the "studied" mark on each chapter
+ * Reading plans: a scripture (or, on Library Across, a classic novel) split into daily readings. Progress is the "studied" mark on each chapter
  * (the same tick as "Mark as studied" at the end of a chapter, so it shows in My Study and the library).
  * The plans you've started (and when) are kept on this device.
  */
 import { useSyncExternalStore } from "react";
 import { booksOfWork, type BookRef } from "./catalog";
+import { SITE_SIDE, type Side } from "./site";
 import { touch } from "./stamps";
 
-export type PlanDef = { id: string; name: string; blurb: string; days: number; chapters: () => BookRef[]; weights?: () => number[] };
+/** side: the site the plan's texts are on (each site offers only its own plans; scriptures when left out). */
+export type PlanDef = { id: string; name: string; blurb: string; days: number; chapters: () => BookRef[]; weights?: () => number[]; side?: Side };
 
 const QURAN_VERSES = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6]; // prettier-ignore
 
@@ -19,7 +21,8 @@ function chaptersOf(work: string, pick: (b: ReturnType<typeof booksOfWork>[numbe
     .flatMap((b) => Array.from({ length: b.chapters ?? 0 }, (_, i) => ({ work, book: b.id, chapter: i + 1 })));
 }
 
-export const PLANS: PlanDef[] = [
+/** Every plan: a plan started on either site stays visible, stoppable and counted on both (plans-panel, stats-now). */
+export const ALL_PLANS: PlanDef[] = [
   { id: "gospels-30", name: "The Gospels in 30 days", blurb: "Matthew, Mark, Luke and John — about 3 chapters a day.", days: 30, chapters: () => chaptersOf("bible", (b) => ["mat", "mrk", "luk", "jhn"].includes(b.id)) },
   { id: "psalms-30", name: "Psalms in 30 days", blurb: "5 psalms a day.", days: 30, chapters: () => chaptersOf("bible", (b) => b.id === "psa") },
   { id: "nt-90", name: "New Testament in 90 days", blurb: "About 3 chapters a day.", days: 90, chapters: () => chaptersOf("bible", (b) => b.collection.id === "nt") },
@@ -37,7 +40,13 @@ export const PLANS: PlanDef[] = [
   { id: "dhp-26", name: "Dhammapada in 26 days", blurb: "One chapter (vagga) a day.", days: 26, chapters: () => chaptersOf("dhammapada", () => true) },
   { id: "mn-76", name: "Middle Discourses in 76 days", blurb: "Two suttas of the Majjhima Nikāya a day.", days: 76, chapters: () => chaptersOf("tipitaka", (b) => b.id === "mn") },
   { id: "ys-4", name: "Yoga Sutras in 4 days", blurb: "One book a day.", days: 4, chapters: () => chaptersOf("yoga-sutras", () => true) },
+  // Library Across (parity audit, Nov 28): a classic novel at an easy pace
+  { id: "pride-31", name: "Pride and Prejudice in a month", blurb: "Jane Austen's novel, 2 chapters a day for 31 days.", days: 31, chapters: () => chaptersOf("lit-pride-and-prejudice", () => true), side: "library" },
+  { id: "frankenstein-14", name: "Frankenstein in two weeks", blurb: "Mary Shelley's novel, 2 chapters a day.", days: 14, chapters: () => chaptersOf("lit-frankenstein", () => true), side: "library" },
+  { id: "jane-eyre-20", name: "Jane Eyre in 20 days", blurb: "Charlotte Brontë's novel, about 2 chapters a day.", days: 20, chapters: () => chaptersOf("lit-jane-eyre", () => true), side: "library" },
 ];
+/** The plans this site offers to start. */
+export const PLANS: PlanDef[] = ALL_PLANS.filter((p) => (p.side ?? "scriptures") === SITE_SIDE);
 
 /** Split chapters into `days` readings, balancing by weight (verse counts) when given. */
 export function planDays(p: PlanDef): BookRef[][] {

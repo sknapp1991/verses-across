@@ -6,6 +6,7 @@
  */
 import { useSyncExternalStore } from "react";
 import type { StudyBackend, StudyItem, StudyKind, StudyRef } from "./storage";
+import { SITE_NAME } from "./site";
 
 export type { StudyItem, StudyKind, StudyRef };
 
@@ -316,7 +317,7 @@ export function formatStamp(ms: number) {
 /* ---------- backup ---------- */
 
 export function exportJson(): string {
-  return JSON.stringify({ app: "Verses Across", version: 1, exportedAt: new Date().toISOString(), items: [...snap.items.values()] }, null, 1);
+  return JSON.stringify({ app: SITE_NAME, version: 1, exportedAt: new Date().toISOString(), items: [...snap.items.values()] }, null, 1);
 }
 
 const KINDS: StudyKind[] = ["highlight", "favorite", "later", "note", "studied"];

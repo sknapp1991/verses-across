@@ -12,7 +12,12 @@
  */
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { z } from "zod";
-import { ASK_SYSTEM } from "@/lib/ai";
+import { ASK_SYSTEM as ASK_SCRIPTURES, ASK_SYSTEM_LIBRARY } from "@/lib/ai";
+import { SITE_SIDE } from "@/lib/site";
+
+/** Each Worker serves its own site's books: a literature scholar on Library Across, a scripture scholar on Verses Across. */
+const library = SITE_SIDE === "library";
+const ASK_SYSTEM = library ? ASK_SYSTEM_LIBRARY : ASK_SCRIPTURES;
 
 const body = z.object({
   context: z
@@ -155,13 +160,19 @@ export async function POST(request: Request) {
     deep
       ? ASK_SYSTEM.replace(
           "Be concise (under 300 words unless asked for more).",
-          "In-depth mode: give a thorough answer (about 600–1,000 words): the historical and literary context, the key original-language words, how the main traditions and scholars read it, and connections to related passages.",
+          library
+            ? "In-depth mode: give a thorough answer (about 600–1,000 words): the historical and literary context, the author's life and times where they matter, how the main critics read it, and connections to other parts of the book and other works."
+            : "In-depth mode: give a thorough answer (about 600–1,000 words): the historical and literary context, the key original-language words, how the main traditions and scholars read it, and connections to related passages.",
         )
       : ASK_SYSTEM,
-    "Format with short paragraphs; use **bold** sparingly and simple '-' lists when helpful (no tables). Give scripture references in the usual form (e.g. Numbers 21:4–9, Surah 2:255, MN 10).",
+    library
+      ? "Format with short paragraphs; use **bold** sparingly and simple '-' lists when helpful (no tables). Refer to places in the book by chapter (e.g. Chapter 12), not page numbers."
+      : "Format with short paragraphs; use **bold** sparingly and simple '-' lists when helpful (no tables). Give scripture references in the usual form (e.g. Numbers 21:4–9, Surah 2:255, MN 10).",
     // The app shows these in blue with a short Wikipedia card (src/components/entity-link.tsx, ticket 839c4446).
     // Ticket 60bcc33a: follow-ups in a chat that began before this rule copied the unmarked style; deities were left out.
-    "Always (in every answer, including follow-ups, even if earlier answers in this conversation did not) wrap the names of notable people, deities and named figures, and places that a reader might want to look up (e.g. a church father, a philosopher, a king, a goddess, a city, a mountain) in double square brackets with their English Wikipedia article title: [[Irenaeus]], [[Philo]], [[Saraswati]], [[Mount Sinai|Sinai]] (title|text shown, when they differ). Up to fifteen per answer, each the first time it appears; never scripture references, books, concepts, schools of thought, religions or groups, and never in the final 'Next:' line. It can go inside bold: **[[Athanasius of Alexandria|Athanasius]]**.",
+    library
+      ? "Always (in every answer, including follow-ups, even if earlier answers in this conversation did not) wrap the names of notable people, deities and named figures, and places that a reader might want to look up (e.g. an author, a poet, a philosopher, a king, a historical figure, a city, a river) in double square brackets with their English Wikipedia article title: [[Charles Dickens]], [[Lord Byron]], [[Napoleon]], [[Bath, Somerset|Bath]] (title|text shown, when they differ). Up to fifteen per answer, each the first time it appears; never chapter references, books, concepts, schools of thought, movements or groups, and never in the final 'Next:' line. It can go inside bold: **[[Samuel Taylor Coleridge|Coleridge]]**."
+      : "Always (in every answer, including follow-ups, even if earlier answers in this conversation did not) wrap the names of notable people, deities and named figures, and places that a reader might want to look up (e.g. a church father, a philosopher, a king, a goddess, a city, a mountain) in double square brackets with their English Wikipedia article title: [[Irenaeus]], [[Philo]], [[Saraswati]], [[Mount Sinai|Sinai]] (title|text shown, when they differ). Up to fifteen per answer, each the first time it appears; never scripture references, books, concepts, schools of thought, religions or groups, and never in the final 'Next:' line. It can go inside bold: **[[Athanasius of Alexandria|Athanasius]]**.",
     // The app turns this line into tappable suggestion bubbles (src/components/ai-window.tsx).
     "End with one final line in exactly this form: 'Next: <follow-up question> | <follow-up question>' — two short questions (under 12 words each) the reader might like to explore next, written as the reader would ask them.",
   ];
@@ -171,7 +182,7 @@ export async function POST(request: Request) {
       `The reader currently has ${context.reference} (${context.work}) open, in these versions: ${context.versions
         .map((v) => `${v.abbr} (${v.language}, ${v.name})`)
         .join("; ")}.`,
-      "The passage on their screen (verse number, then each version's text):",
+      library ? "The chapter on their screen (paragraph number, then each version's text):" : "The passage on their screen (verse number, then each version's text):",
       context.passage,
     );
   }

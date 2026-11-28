@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Naskh_Arabic, Noto_Serif, Noto_Serif_Hebrew, Source_Serif_4 } from "next/font/google";
 import { STORAGE_KEY, THEME_INIT_SCRIPT } from "@/lib/theme-script";
-import { catalog } from "@/lib/catalog";
-import { LIBRARY_SHELVES } from "@/lib/site";
+import { SCRIPTURE_WORK_IDS } from "@/lib/catalog";
 import { SITE_NAME, SITE_ORIGIN, SITE_SIDE, SITE_TAGLINE } from "@/lib/site";
 import { DomainMove } from "@/components/domain-move";
 import { OfflineSupport } from "@/components/offline";
@@ -55,18 +54,7 @@ export const viewport: Viewport = {
   ],
 };
 
-/**
- * The works on Verses Across' shelves (~110 ids, ~1.3 KB; the Library's ~1,100 would be ~29 KB): the tab-bar script
- * below counts only this site's books, as tabs.tsx does with sideOfWork (a work not on the Library's shelves).
- */
-const LIBRARY_WORKS = new Set(catalog.religions.filter((r) => LIBRARY_SHELVES.has(r.id)).flatMap((r) => r.collections.flatMap((c) => c.items.map((i) => i.work))));
-const SCRIPTURE_WORK_IDS = [
-  ...new Set(
-    catalog.religions
-      .filter((r) => !LIBRARY_SHELVES.has(r.id))
-      .flatMap((r) => r.collections.flatMap((c) => c.items.map((i) => i.work).filter((w): w is string => !!w && !LIBRARY_WORKS.has(w)))),
-  ),
-];
+// The tab-bar script below tests a saved tab with the same list as tabs.tsx (catalog.ts SCRIPTURE_WORK_IDS, tabOnThisSite).
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

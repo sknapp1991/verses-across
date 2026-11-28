@@ -6,6 +6,7 @@
  * - remember when the last backup file was made, so the app can remind people now and then.
  */
 import { exportJson } from "./study";
+import { SITE_HOST } from "./site";
 
 const LAST = "va-last-backup";
 const SNOOZE = "va-backup-snooze";
@@ -31,7 +32,7 @@ export function downloadBackup() {
   const blob = new Blob([exportJson()], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `versesacross-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `${SITE_HOST.split(".")[0]}-backup-${new Date().toISOString().slice(0, 10)}.json`; // versesacross- / libraryacross-
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   write(LAST, Date.now());

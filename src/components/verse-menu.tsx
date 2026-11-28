@@ -4,10 +4,13 @@
  * copy, share link, and "Ask in…" (Gemini / ChatGPT / Claude). Bottom sheet on phones,
  * a centred card on desktop.
  */
-import { SITE_HOST, SITE_NAME } from "@/lib/site";
+import { SITE_HOST, SITE_NAME, SITE_SIDE } from "@/lib/site";
+
+/** What a tapped line is called: a verse, or on Library Across a passage. */
+const UNIT = SITE_SIDE === "library" ? "Passage" : "Verse";
 import { useEffect, useRef, useState } from "react";
 import { ASK_SERVICES, askUrl, buildAskPrompt, type AskTranslation } from "@/lib/ask-in";
-import { catalog, chapterTitle, findBook, readHref } from "@/lib/catalog";
+import { catalog, chapterTitle, findBook, fullReadHref } from "@/lib/catalog";
 import { features } from "@/lib/features";
 import { getItem, highlightColours, saveNote, setHighlight, toggle, useStudy, type StudyRef } from "@/lib/study";
 import { closeVerseMenu, toast, useUi } from "@/lib/ui-store";
@@ -89,7 +92,7 @@ function MenuBody({
   const reference = verseReference(r);
   const texts = textsFor(r.verse);
   const workName = catalog.works.find((w) => w.id === r.work)?.name ?? r.work;
-  const link = () => `${window.location.origin}${readHref(r, versions, r.verse)}`;
+  const link = () => fullReadHref(r, versions, r.verse);
 
   // "Christianity · New Testament · John 3:16" / "Islam · Quran · Surah 2:255"
   const bookEntry = findBook(r.work, r.book);
@@ -107,7 +110,7 @@ function MenuBody({
 
   const copy = async () => {
     const ok = await copyText(shareBody());
-    toast(ok ? "Verse copied" : "Couldn’t copy");
+    toast(ok ? `${UNIT} copied` : "Couldn’t copy");
   };
   const share = async () => {
     if (navigator.share) {
@@ -119,7 +122,7 @@ function MenuBody({
         if ((e as Error).name === "AbortError") return; // cancelled
       }
     }
-    toast((await copyText(shareBody())) ? "Verse and link copied" : "Couldn’t copy");
+    toast((await copyText(shareBody())) ? `${UNIT} and link copied` : "Couldn’t copy");
   };
   // Email: in the email this reader uses (Gmail, Outlook, Yahoo or the mail app), asked once (hub 90d15e23)
   const [askMail, setAskMail] = useState(false);

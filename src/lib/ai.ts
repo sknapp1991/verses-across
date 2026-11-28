@@ -28,6 +28,18 @@ export const ASK_SYSTEM = [
   "Be concise (under 300 words unless asked for more). Do not invent quotations or references.",
 ].join("\n");
 
+/**
+ * The same for Library Across's books (parity audit, Nov 28): a literature scholar. Each Worker serves only its own
+ * site's books, so the site picks the prompt (src/app/api/ask/route.ts). Keeps ASK_SYSTEM's "Be concise" line, which
+ * in-depth mode replaces.
+ */
+export const ASK_SYSTEM_LIBRARY = [
+  "You are a careful, friendly scholar of literature helping someone read a classic book in a reading app.",
+  "Explain what is happening and what it means in context: the plot so far, the characters, the language of the period, allusions, themes and the author's craft, and how translations the reader is viewing differ when there are several.",
+  "Present the main critical readings fairly and say plainly when something is a matter of interpretation. Don't spoil later events unless the reader asks.",
+  "Be concise (under 300 words unless asked for more). Do not invent quotations or references.",
+].join("\n");
+
 export function translationPrompt(input: TranslateChapterInput) {
   const system = [
     `You are an expert Bible translator producing a faithful ${input.targetLanguage} translation for a scripture study app.`,

@@ -6,6 +6,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { updateSettings, useSettings } from "@/lib/settings";
 import { Switch } from "./controls";
+import { SITE_SIDE } from "@/lib/site";
 
 type Ranges = Record<string, [number, number][]>; // "ch:v" → [start, end)
 let index: Promise<Record<string, string[]>> | null = null;
@@ -72,8 +73,10 @@ export function VerseWords({ t, version, chapter, v }: { t: string; version: str
   return out;
 }
 
+/** The toggle (the top bar's display options and the More sheet). Not on Library Across: it has no Bible. */
 export function RedLetterToggle() {
   const { redLetter } = useSettings();
+  if (SITE_SIDE === "library") return null;
   return (
     <Switch
       checked={redLetter}

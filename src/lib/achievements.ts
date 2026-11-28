@@ -6,6 +6,12 @@
  */
 import { dayKey, streaks, totals, type Activity } from "./activity";
 import { findBook, scriptureShelves } from "./catalog";
+import { shelvesOf } from "./side";
+import { SITE_SIDE } from "./site";
+
+/** This site's shelves: the scriptures on Verses Across, the books on Library Across (collections and breadth count these). */
+const siteShelves = shelvesOf(SITE_SIDE);
+const library = SITE_SIDE === "library";
 import type { StudyItem } from "./storage";
 
 export type Stats = {
@@ -27,6 +33,11 @@ export type Stats = {
   booksDone: number;
   collectionsDone: string[];
   traditions: number;
+  /**
+   * The same two counted the one way both sites share (over the scriptures' shelves, as before the split), for the
+   * level and experience only: one reader has the same level on Verses Across and Library Across (levelView).
+   */
+  levelCounts: { collectionsDone: string[]; traditions: number };
   works: number;
   notes: number;
   highlights: number;
@@ -129,17 +140,22 @@ export function computeStats(a: Activity, items: Map<string, StudyItem>, extras:
     const total = findBook(w, b)?.chapters ?? 0;
     if (total > 0 && n >= total) booksReread++;
   }
-  const collectionsDone: string[] = [];
-  for (const rel of scriptureShelves)
-    for (const col of rel.collections) {
-      const books = col.items.filter((i) => i.work && i.chapters && i.status !== "coming-soon");
-      if (books.length > 1 && books.every((i) => finished.has(`${i.work}/${i.id}`))) collectionsDone.push(col.name);
-    }
-  // traditions = religions with any reading, listening or study
   const worksTouched = new Set([...t.works, ...[...perBook.keys()].map((k) => k.split("/")[0])]);
-  const religions = new Set<string>();
-  for (const rel of scriptureShelves)
-    for (const col of rel.collections) for (const i of col.items) if (i.work && worksTouched.has(i.work)) religions.add(rel.id);
+  const breadth = (shelves: typeof siteShelves) => {
+    const collectionsDone: string[] = [];
+    for (const rel of shelves)
+      for (const col of rel.collections) {
+        const books = col.items.filter((i) => i.work && i.chapters && i.status !== "coming-soon");
+        if (books.length > 1 && books.every((i) => finished.has(`${i.work}/${i.id}`))) collectionsDone.push(col.name);
+      }
+    // traditions = religions (on Library Across: shelves) with any reading, listening or study
+    const religions = new Set<string>();
+    for (const rel of shelves)
+      for (const col of rel.collections) for (const i of col.items) if (i.work && worksTouched.has(i.work)) religions.add(rel.id);
+    return { collectionsDone, traditions: religions.size };
+  };
+  const here = breadth(siteShelves);
+  const levelCounts = library ? breadth(scriptureShelves) : here;
   const s = streaks(a, studyDays);
   // Books heard: every chapter of the book listened to (at any time)
   const heardPerBook = new Map<string, number>();
@@ -165,8 +181,9 @@ export function computeStats(a: Activity, items: Map<string, StudyItem>, extras:
     rereads,
     booksReread,
     booksDone: finished.size,
-    collectionsDone,
-    traditions: religions.size,
+    collectionsDone: here.collectionsDone,
+    traditions: here.traditions,
+    levelCounts,
     works: worksTouched.size,
     notes,
     highlights,
@@ -184,7 +201,8 @@ export type Badge = { id: string; icon: string; name: string; how: string; value
 const tier = (id: string, icon: string, name: string, how: string, value: (s: Stats) => number, target: number): Badge => ({ id, icon, name, how, value, target });
 const H = 3600;
 
-export const BADGES: Badge[] = [
+/** Every badge: for the level and experience (the same on both sites) and to name one a group member earned; BADGES below is the list this site shows and celebrates. */
+export const ALL_BADGES: Badge[] = [
   // Chapters
   tier("first-chapter", "📖", "First chapter", "Read a chapter for 30 seconds or more", (s) => s.chaptersRead, 1),
   tier("chapters-10", "📘", "10 chapters", "Read 10 chapters", (s) => s.chaptersRead, 10),
@@ -299,7 +317,32 @@ export const BADGES: Badge[] = [
   tier("group-streak-30", "🏕️", "Group month", "Be in a study group with a 30-day streak", (s) => (s.groups ? s.bestStreak : 0), 30),
 ];
 
+/**
+ * Library Across (parity audit, Nov 28) shows fewer badges: it has no articles, and with only four shelves the 7 and
+ * 12 "traditions" tiers can't be reached there; the scripture comparisons in the wording are dropped. (They still
+ * count toward the level, which is the same on both sites: XP_RULES.)
+ */
+const LIBRARY_HIDDEN = new Set(["article-1", "article-5", "article-15", "article-deep-1", "reflection-1", "reflection-10", "reflection-25", "traditions-7", "traditions-12"]);
+const LIBRARY_HOW: Record<string, string> = {
+  "chapters-1189": "Read 1,189 chapters",
+  "verses-6236": "Read 6,236 verses",
+  "verses-31102": "Read 31,102 verses",
+  "heard-verses-31102": "Listen to 31,102 verses",
+  "heard-chapters-1189": "Listen to 1,189 chapters",
+  "heard-book-66": "Listen to every chapter of 66 books",
+  "collection-1": "Study every book of a collection on the shelves",
+  "traditions-3": "Read on 3 different shelves",
+};
+/** This site's badges (the Progress panel, celebrations, what a group sees). */
+export const BADGES: Badge[] = library
+  ? ALL_BADGES.filter((b) => !LIBRARY_HIDDEN.has(b.id)).map((b) => (LIBRARY_HOW[b.id] ? { ...b, how: LIBRARY_HOW[b.id] } : b))
+  : ALL_BADGES;
+
 export const earned = (b: Badge, s: Stats) => b.value(s) >= b.target;
+/** Stats as both sites count them, for the level: every badge (ALL_BADGES) and collection is judged the same way. */
+export const levelView = (s: Stats): Stats => ({ ...s, ...s.levelCounts });
+/** The badges earned as both sites count them (the level, and the scorecard a study group sees). */
+export const earnedEverywhere = (s: Stats) => ALL_BADGES.filter((b) => earned(b, levelView(s)));
 
 /* ---------- Levels 1–60 ---------- */
 
@@ -315,12 +358,12 @@ export const XP_RULES: { label: string; xp: number; of: (s: Stats) => number }[]
   { label: "each book studied from start to end", xp: 250, of: (s) => s.booksDone },
   { label: "each chapter studied again", xp: 15, of: (s) => s.rereads },
   { label: "each book studied again from start to end", xp: 150, of: (s) => s.booksReread },
-  { label: "each whole collection", xp: 1000, of: (s) => s.collectionsDone.length },
+  { label: "each whole collection", xp: 1000, of: (s) => s.levelCounts.collectionsDone.length },
   { label: "each day of your best streak", xp: 20, of: (s) => s.bestStreak },
   { label: "each note, highlight or favorite", xp: 5, of: (s) => s.notes + s.highlights + s.favorites },
   { label: "each goal reached", xp: 50, of: (s) => s.goalsMet },
   { label: "each reading plan finished", xp: 500, of: (s) => s.plansDone },
-  { label: "each badge", xp: 100, of: (s) => BADGES.filter((b) => earned(b, s)).length },
+  { label: "each badge", xp: 100, of: (s) => earnedEverywhere(s).length },
 ];
 export const xpOf = (s: Stats) => XP_RULES.reduce((n, r) => n + r.xp * r.of(s), 0);
 

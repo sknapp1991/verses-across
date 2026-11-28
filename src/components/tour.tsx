@@ -79,27 +79,37 @@ const STEPS: Step[] = [
   {
     icon: <HeadphonesIcon />,
     title: "Listen as you read",
-    body: "Read-along highlights each verse as it's read. Several versions can take turns, and recorded voices keep playing with the screen locked.",
-    where: "The headphones button at the top. Tap any verse to start from there.",
+    body: SITE_SIDE === "library"
+      ? "Read-along highlights each passage as it's read, and recorded voices keep playing with the screen locked."
+      : "Read-along highlights each verse as it's read. Several versions can take turns, and recorded voices keep playing with the screen locked.",
+    where: SITE_SIDE === "library" ? "The headphones button at the top. Tap any passage to start from there." : "The headphones button at the top. Tap any verse to start from there.",
   },
   {
     icon: <LanguagesIcon />,
-    title: "Tap a word for the original",
-    body: "In Words mode, tap a word to see its Hebrew or Greek original and meaning, with the same word lit up in every version on screen.",
-    where: "The Tap a verse button above the text (on a phone, beside Aa), choose Words, then tap any word.",
+    title: SITE_SIDE === "library" ? "Tap a word for its meaning" : "Tap a word for the original",
+    body: SITE_SIDE === "library"
+      ? "In Words mode, tap a word to see what it means in a dictionary, handy for old or unusual words."
+      : "In Words mode, tap a word to see its Hebrew or Greek original and meaning, with the same word lit up in every version on screen.",
+    where: SITE_SIDE === "library"
+      ? "The Tap a verse button above the text (on a phone, beside Aa; it works on every passage), choose Words, then tap any word."
+      : "The Tap a verse button above the text (on a phone, beside Aa), choose Words, then tap any word.",
   },
   {
     icon: <StarIcon />,
     title: "Favorites, highlights and notes",
-    body: "Tap a verse to highlight it, write a note, save it as a favorite or for later. It all stays on your device, in My Study.",
-    where: "Tap a verse, or open My Study (the bookmark button at the top).",
+    body: SITE_SIDE === "library"
+      ? "Tap a passage to highlight it, write a note, save it as a favorite or for later. It all stays on your device, in My Study."
+      : "Tap a verse to highlight it, write a note, save it as a favorite or for later. It all stays on your device, in My Study.",
+    where: SITE_SIDE === "library" ? "Tap a passage, or open My Study (the bookmark button at the top)." : "Tap a verse, or open My Study (the bookmark button at the top).",
     tryIt: { label: "Open My Study", go: () => openPanel("study") },
   },
   {
     icon: <SparkIcon />,
     title: "Ask AI about a passage",
-    body: "Ask a question about what you're reading and get an answer with verse references you can open. AI can be wrong, so check the text.",
-    where: "The spark button at the top, or Ask AI in a verse's menu.",
+    body: SITE_SIDE === "library"
+      ? "Ask a question about what you're reading: a character, an old word, what a chapter means. AI can be wrong, so check the text."
+      : "Ask a question about what you're reading and get an answer with verse references you can open. AI can be wrong, so check the text.",
+    where: SITE_SIDE === "library" ? "The spark button at the top, or Ask AI in a passage's menu." : "The spark button at the top, or Ask AI in a verse's menu.",
     tryIt: { label: "Open Ask AI", go: openAi },
   },
   {

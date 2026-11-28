@@ -18,6 +18,7 @@ import { useSync } from "@/lib/sync";
 import { useReaderState } from "./use-reader-state";
 import { PanelHeader } from "./panel-header";
 import { ArticlesStudyTab } from "./articles-study-tab";
+import { SITE_SIDE } from "@/lib/site";
 
 const TABS: { kind: StudyKind; label: string; Icon: typeof StarIcon; empty: string }[] = [
   { kind: "favorite", label: "Favorites", Icon: StarIcon, empty: "Tap a verse number to add it to your favorites." },
@@ -28,6 +29,8 @@ const TABS: { kind: StudyKind; label: string; Icon: typeof StarIcon; empty: stri
 ];
 
 let lastTab: StudyKind | "articles" = "favorite";
+/** The articles are on Verses Across only (on Library Across /articles goes there). */
+const ARTICLES = SITE_SIDE === "scriptures";
 type Sort = "new" | "old" | "book";
 let lastView: { religion: string | null; book: string | null; sort: Sort } = { religion: null, book: null, sort: "new" };
 
@@ -130,8 +133,8 @@ export function StudyPanel({ onNavigate }: { onNavigate?: () => void }) {
             {counts[kind] ? <span className="text-xs tabular-nums opacity-75">{counts[kind]}</span> : null}
           </button>
         ))}
-        {/* what was saved from the articles (hub b53fdab9) */}
-        <button
+        {/* what was saved from the articles (hub b53fdab9); Verses Across only, like the articles themselves */}
+        {ARTICLES && <button
           role="tab"
           type="button"
           aria-selected={tab === "articles"}
@@ -142,7 +145,7 @@ export function StudyPanel({ onNavigate }: { onNavigate?: () => void }) {
         >
           <BookIcon width={16} height={16} />
           Articles
-        </button>
+        </button>}
       </div>
       {tab === "highlight" && (counts.highlight ?? 0) > 0 && (
         <div className="flex flex-wrap items-center gap-1 px-3 pt-2" aria-label="Filter by colour">
@@ -211,7 +214,7 @@ export function StudyPanel({ onNavigate }: { onNavigate?: () => void }) {
       )}
 
       <div className="px-2 py-2">
-        {tab === "articles" ? (
+        {tab === "articles" && ARTICLES ? (
           <ArticlesStudyTab onNavigate={onNavigate} />
         ) : !ready ? null : list.length === 0 ? (
           <p className="px-4 py-8 text-center text-sm text-faint">{inTab.length ? "Nothing matches these filters." : TABS.find((t) => t.kind === tab)!.empty}</p>

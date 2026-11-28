@@ -6,7 +6,7 @@
  */
 import Link from "next/link";
 import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
-import { catalog, DEFAULT_VERSIONS, findBook, getVersion, isLiteratureWork, readHref, type BookEntry } from "@/lib/catalog";
+import { catalog, DEFAULT_VERSIONS, findBook, getVersion, readHref, type BookEntry } from "@/lib/catalog";
 import { searchLibrary, type LibraryResult } from "@/lib/library-search";
 import { sideOfWork } from "@/lib/side";
 import { fetchBook, type BookFile } from "@/lib/chapter-store";
@@ -320,7 +320,7 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
                 ? total === 1
                   ? "verse across all texts"
                   : "verses across all texts"
-                : isLiteratureWork(work)
+                : sideOfWork(work) === "library"
                   ? total === 1
                     ? "passage in this book"
                     : "passages in this book"
@@ -362,7 +362,7 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
             )}
             {total === 0 && (
               <p className="px-3 py-6 text-center text-sm text-faint">
-                No {isLiteratureWork(work) ? "passages" : "verses"} contain {result.terms.length > 1 ? "all of these words" : "this word"} {everywhere ? "in any text" : "in the chosen versions"}. Try a
+                No {sideOfWork(work) === "library" ? "passages" : "verses"} contain {result.terms.length > 1 ? "all of these words" : "this word"} {everywhere ? "in any text" : "in the chosen versions"}. Try a
                 trailing * (e.g. <em>{result.terms[0]?.word}*</em>){everywhere ? "." : " or another version."}
               </p>
             )}

@@ -39,7 +39,7 @@ const PLANNED: { title: string; tag?: string; text: string; points?: string[] }[
   },
   {
     title: "Reading plans and questions for books",
-    text: "Plans for the literature shelves, and short questions after a chapter to check your understanding and think about its themes.",
+    text: "More reading plans for the books (the first few are in Plans & Goals on Library Across), and short questions after a chapter to check your understanding and think about its themes.",
   },
   {
     title: "Study guides and lesson plans from the themes",

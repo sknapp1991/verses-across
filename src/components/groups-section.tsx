@@ -37,7 +37,7 @@ import {
   type GroupMeta,
 } from "@/lib/groups";
 import { useGroupsUnread } from "@/lib/group-unread";
-import { BADGES } from "@/lib/achievements";
+import { ALL_BADGES } from "@/lib/achievements";
 import { fmtDuration } from "@/lib/activity";
 import { closePanel, openPanel, toast } from "@/lib/ui-store";
 import { CloseIcon, UsersIcon } from "./icons";
@@ -245,7 +245,7 @@ function HowGroupsWork() {
         <li>The group has readings; ★ marks the focus. Tap a book to see everyone&apos;s chapters of it (only on your screen).</li>
         <li>The group leader and the co-leaders they pick add books and set the focus; when everyone finishes one, it&apos;s marked ✓.</li>
         <li>Once someone joins, tap 💬 Chat to talk with the group; tap a name to see their scorecard.</li>
-        <li>A badge the Verses Across team gave you shows by your name; switch off &ldquo;Show the badges I&apos;ve been given&rdquo; in a group to keep it out of that group.</li>
+        <li>A badge the {SITE_NAME} team gave you shows by your name; switch off &ldquo;Show the badges I&apos;ve been given&rdquo; in a group to keep it out of that group.</li>
       </ul>
       <button
         type="button"
@@ -286,7 +286,7 @@ function Scorecard({ id, m, onClose }: { id: string; m: Member; onClose: () => v
   const [all, setAll] = useState(false);
   // a card comes from someone else's device: take only what has the right shape
   const ids = Array.isArray(p.badges) ? [...new Set(p.badges.filter((b) => typeof b === "string"))] : [];
-  const badges = ids.map((b) => BADGES.find((x) => x.id === b)).filter((b): b is (typeof BADGES)[number] => !!b);
+  const badges = ids.map((b) => ALL_BADGES.find((x) => x.id === b)).filter((b): b is (typeof ALL_BADGES)[number] => !!b);
   const n = (x: unknown) => (typeof x === "number" && Number.isFinite(x) && x >= 0 ? Math.round(x) : 0);
   const show = all ? badges : badges.slice(0, 12);
   const rows: [string, string][] = [
@@ -827,7 +827,7 @@ function GroupCard({ g }: { g: MyGroup }) {
                     }}
                     className="h-4 w-4 accent-[var(--accent)]"
                   />
-                  Show the badges I&apos;ve been given by the Verses Across team
+                  Show the badges I&apos;ve been given by the {SITE_NAME} team
                 </label>
               )}
 

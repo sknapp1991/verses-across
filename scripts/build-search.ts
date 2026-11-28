@@ -12,7 +12,7 @@
  */
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { booksOfWork, catalog } from "../src/lib/catalog";
+import { booksOfWork, catalog, DEFAULT_VERSIONS, sideOfWork } from "../src/lib/catalog";
 import { shardFile, words, type SearchMeta, type SearchShard } from "../src/lib/search-text";
 
 const ROOT = path.resolve(__dirname, "..");
@@ -144,7 +144,7 @@ async function buildVersion(work: string, version: string) {
 /**
  * The Library's search across all its books (public/search/_library/): which chapters of which books contain a
  * word, for "which books mention a whale?". One index for every book on the Library side (each book's main
- * English edition), by chapter (not paragraph, so it stays ~50 MB). Words in more than half of all chapters
+ * English edition, or its work's first default version), by chapter (not paragraph, so it stays ~50 MB). Words in more than half of all chapters
  * ("the", "and"… about 200) are left out and listed in meta.json as `common`, so the search can say so.
  *
  *   meta.json   { books: [work, book, title, chapters][], shards, words, common }   (chapter ordinals run book by
@@ -161,10 +161,26 @@ async function buildLibrary() {
   const postings = new Map<string, number[]>();
   sizes.clear();
   const books: [string, string, string, number][] = [];
+  // Every book on the Library's shelves: the Gutenberg books (literature-catalog.json, each its main edition), then
+  // the shelves' other works from data/catalog.json (Psychology, Paine's Age of Reason on Freethought), each in its
+  // first default (else first stored) version (parity audit, Nov 28: they were missing from "Search all books").
+  const sources: [string, string, string, number, string][] = [];
+  for (const [work, book, title, chapters, eds] of lit.books) if (onLibrary.has(work)) sources.push([work, book, title, chapters, path.join(SRC, work, `pg${eds[0][0]}`, book)]);
+  const litWorks = new Set(sources.map(([w]) => w));
+  for (const w of catalog.works) {
+    if (litWorks.has(w.id) || sideOfWork(w.id) !== "library") continue;
+    const versions = [...(DEFAULT_VERSIONS[w.id] ?? []), ...catalog.versions.filter((v) => v.work === w.id).map((v) => v.id)];
+    let version: string | undefined;
+    for (const v of versions)
+      if (await exists(path.join(SRC, w.id, v))) {
+        version = v;
+        break;
+      }
+    if (!version) continue;
+    for (const b of booksOfWork(w.id)) if (b.chapters) sources.push([w.id, b.id, b.name, b.chapters, path.join(SRC, w.id, version, b.id)]);
+  }
   let ordinal = 0;
-  for (const [work, book, title, chapters, eds] of lit.books) {
-    if (!onLibrary.has(work)) continue;
-    const dir = path.join(SRC, work, `pg${eds[0][0]}`, book);
+  for (const [work, book, title, chapters, dir] of sources) {
     books.push([work, book, title, chapters]);
     for (let ch = 1; ch <= chapters; ch++, ordinal++) {
       let c: Chapter;

@@ -5,7 +5,7 @@
  * Desktop: a pop-up in the top bar (ReadTogether); phone: a tile in the More sheet (useShareHere).
  */
 import { SITE_NAME } from "@/lib/site";
-import { chapterTitle, findBook, readHref } from "@/lib/catalog";
+import { chapterTitle, findBook, fullReadHref } from "@/lib/catalog";
 import { toast } from "@/lib/ui-store";
 import { ChatIcon, ShareIcon } from "./icons";
 import { useReaderState } from "./use-reader-state";
@@ -28,7 +28,7 @@ export function useShareHere() {
   return async () => {
     const v = topVerse();
     // The home page has no chapter: share the site itself.
-    const url = window.location.origin + (home ? "/" : readHref(ref, versions, v && v !== "1" ? v : undefined));
+    const url = home ? window.location.origin + "/" : fullReadHref(ref, versions, v && v !== "1" ? v : undefined);
     const where = `${chapterTitle(findBook(ref.work, ref.book), ref.chapter, ref.book)}${v && v !== "1" ? `:${v}` : ""}`;
     const text = home ? `Read with me on ${SITE_NAME}` : `Read ${where} with me on ${SITE_NAME}`;
     if (navigator.share) {

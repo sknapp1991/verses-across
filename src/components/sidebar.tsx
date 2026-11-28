@@ -64,7 +64,7 @@ function parseJump(q: string): { hit: Hit; chapter: number; verse?: string } | n
   const exact = avail.filter((h) => norm(h.item.name) === name || h.item.id === name.replace(/\s/g, ""));
   const prefix = avail.filter((h) => norm(h.item.name).startsWith(name));
   // "joh 3:16" is John, not "John Splendid" on the Fiction shelf: scripture wins a shared prefix.
-  const scripturePrefix = prefix.filter((h) => !isLiteratureWork(h.item.work!));
+  const scripturePrefix = prefix.filter((h) => sideOfWork(h.item.work!) !== "library");
   const hit = exact[0] ?? (prefix.length === 1 ? prefix[0] : scripturePrefix.length === 1 ? scripturePrefix[0] : undefined);
   if (!hit) return null;
   const chapter = Number(m[2]);

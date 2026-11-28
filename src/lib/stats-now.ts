@@ -4,7 +4,7 @@
  */
 import type { Activity } from "./activity";
 import { computeStats, deviceCounts, goalsMetCount, type DeviceCounts, type Stats } from "./achievements";
-import { finishedPlans, getStartedPlans, planDays, PLANS } from "./plans";
+import { ALL_PLANS, finishedPlans, getStartedPlans, planDays } from "./plans";
 import { getItem } from "./study";
 import type { StudyItem } from "./storage";
 
@@ -17,6 +17,7 @@ export function statsNow(
   counts: DeviceCounts = deviceCounts(),
 ): Stats {
   const done = new Set(finished);
-  for (const p of PLANS) if (started[p.id] && planDays(p).every((d) => d.every((r) => !!getItem("studied", r)))) done.add(`${p.id}@${started[p.id].start}`);
+  // every plan, whichever site it was started on (the level is the same on both)
+  for (const p of ALL_PLANS) if (started[p.id] && planDays(p).every((d) => d.every((r) => !!getItem("studied", r)))) done.add(`${p.id}@${started[p.id].start}`);
   return computeStats(a, items, { plansDone: done.size, goalsMet, counts });
 }

@@ -6,7 +6,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { chapterTitle, DEFAULT_VERSIONS, findBook, readHref, type BookRef } from "@/lib/catalog";
-import { dayIndex, planDays, PLANS, recordFinished, startPlan, stopPlan, useStartedPlans, type PlanDef } from "@/lib/plans";
+import { ALL_PLANS, dayIndex, planDays, PLANS, recordFinished, startPlan, stopPlan, useStartedPlans, type PlanDef } from "@/lib/plans";
 import { getItem, toggle, useStudy } from "@/lib/study";
 import { closePanel, toast } from "@/lib/ui-store";
 import { CalendarIcon } from "./icons";
@@ -18,7 +18,8 @@ const label = (r: BookRef) => chapterTitle(findBook(r.work, r.book), r.chapter, 
 
 export function PlansPanel({ onNavigate }: { onNavigate?: () => void }) {
   const started = useStartedPlans();
-  const active = PLANS.filter((p) => started[p.id]);
+  // a plan started on the other site shows here too (its readings open there); only new ones are this site's
+  const active = ALL_PLANS.filter((p) => started[p.id]);
   const others = PLANS.filter((p) => !started[p.id]);
   return (
     <div className="flex h-full min-h-0 flex-col">

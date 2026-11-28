@@ -8,7 +8,7 @@ import { useSyncExternalStore } from "react";
 import { dayKey, getActivity, periodStart, streaks, totals } from "./activity";
 import { findBook } from "./catalog";
 import { bookProgress } from "./goals";
-import { BADGES, earned, levelOf, xpOf } from "./achievements";
+import { earnedEverywhere, levelOf, xpOf } from "./achievements";
 import { statsNow } from "./stats-now";
 import { deriveKeys, fromBase64, hex, newCode, normalizeCode, open, seal, type CodeKeys } from "./secret-code";
 import { allItems } from "./study";
@@ -53,7 +53,7 @@ export type Card = {
 export type Profile = {
   level: number;
   title: string;
-  /** Earned badge ids (achievements.ts BADGES). */
+  /** Earned badge ids (achievements.ts ALL_BADGES, counted the same on both sites). */
   badges: string[];
   chaptersRead: number;
   chaptersHeard: number;
@@ -245,7 +245,7 @@ async function myCard(g: MyGroup, meta: GroupMeta | null, gid: string, mid: stri
     card.profile = {
       level: lv.level,
       title: lv.title,
-      badges: BADGES.filter((b) => earned(b, s)).map((b) => b.id),
+      badges: earnedEverywhere(s).map((b) => b.id), // as both sites count them, like the level
       chaptersRead: s.chaptersRead,
       chaptersHeard: s.chaptersHeard,
       studied: s.studied,

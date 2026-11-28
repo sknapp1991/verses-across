@@ -1,7 +1,7 @@
 /**
  * Search-engine helpers that need no server APIs (also used by scripts/build-og.tsx).
  */
-import { catalog, chapterTitle, DEFAULT_VERSIONS, findBook, getVersion, versionsForWork, type BookEntry } from "./catalog";
+import { catalog, chapterTitle, DEFAULT_VERSIONS, findBook, getVersion, sideOfWork, versionsForWork, type BookEntry } from "./catalog";
 import type { Version } from "./schema";
 
 import { SITE_ORIGIN } from "./site";
@@ -45,8 +45,8 @@ export function parseChapter(work: string, bookId: string, chapter: string): (Ch
 }
 
 export const chapterPath = (r: ChapterRef) => `/read/${r.work}/${r.book}/${r.chapter}`;
-/** Each scripture book has its own preview picture; the Literature / Fiction books use the site's (not 1,000 more files). */
-export const ogImagePath = (r: { work: string; book: string }) => (r.work.startsWith("lit-") ? "/opengraph-image.png" : `/og/${r.work}/${r.book}.png`);
+/** Each scripture book has its own preview picture; Library Across's books use the site's (not 1,000 more files). */
+export const ogImagePath = (r: { work: string; book: string }) => (sideOfWork(r.work) === "library" ? "/opengraph-image.png" : `/og/${r.work}/${r.book}.png`);
 
 /** First words of a verse for a description: whole words, about `max` characters. */
 export function snippet(text: string, max = 120): string {

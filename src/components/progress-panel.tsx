@@ -12,6 +12,7 @@ import { finishedPlans, useStartedPlans } from "@/lib/plans";
 import { catalog, chapterTitle, DEFAULT_VERSIONS, findBook, readHref, scriptureShelves } from "@/lib/catalog";
 import Link from "next/link";
 import { SITE_SIDE } from "@/lib/site";
+import { shelvesOf } from "@/lib/side";
 import { addGoal, getGoals, goalProgress, METRICS, removeGoal, useGoals, type Metric } from "@/lib/goals";
 import { StreakIcon } from "./streak-icon";
 import { getItem, toggle, useStudy } from "@/lib/study";
@@ -158,7 +159,7 @@ export function ProgressPanel() {
             <Tile label="Chapters in all" value={(t.chapters + t.chaptersHeard).toLocaleString()} total />
             <Tile label="Chapters studied" value={studiedIn.toLocaleString()} />
             <Tile label="Books heard" value={booksIn.heard.toLocaleString()} />
-            <Tile label={period === "day" ? "Traditions today" : "Traditions"} value={String(traditionsIn(t.works))} total />
+            <Tile label={`${TRAD}${period === "day" ? " today" : ""}`} value={String(traditionsIn(t.works))} total />
             <Tile label="Books studied" value={booksIn.studied.toLocaleString()} />
           </div>
           {period !== "day" && period !== "yesterday" && <Chart key={period} a={a} period={period} />}
@@ -214,9 +215,13 @@ export function ProgressPanel() {
 
 const fmtProgress = (v: number) => (v % 1 ? v.toFixed(1) : v.toLocaleString());
 
+/** Breadth: traditions on Verses Across, shelves on Library Across (each counts this site's own shelves). */
+const siteShelves = shelvesOf(SITE_SIDE);
+const TRAD_ONE = SITE_SIDE === "library" ? "Shelf" : "Tradition";
+const TRAD = SITE_SIDE === "library" ? "Shelves" : "Traditions";
 function traditionsIn(works: Set<string>) {
   const rel = new Set<string>();
-  for (const r of scriptureShelves) for (const c of r.collections) for (const i of c.items) if (i.work && works.has(i.work)) rel.add(r.id);
+  for (const r of siteShelves) for (const c of r.collections) for (const i of c.items) if (i.work && works.has(i.work)) rel.add(r.id);
   return rel.size;
 }
 
@@ -343,7 +348,7 @@ function Chart({ a, period }: { a: Activity; period: Exclude<Period, "day" | "ye
             <span aria-hidden>🎧 </span>Listening {fmtDuration(t.listen)} · {t.versesHeard.toLocaleString()} verses · {t.chaptersHeard.toLocaleString()} chapters
           </p>
           <p className="text-muted">
-            Total {fmtDuration(t.read + t.listen)} · {traditionsIn(t.works)} tradition{traditionsIn(t.works) === 1 ? "" : "s"}
+            Total {fmtDuration(t.read + t.listen)} · {traditionsIn(t.works)} {(traditionsIn(t.works) === 1 ? TRAD_ONE : TRAD).toLowerCase()}
           </p>
         </div>
       ) : (
