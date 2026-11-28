@@ -44,6 +44,15 @@ export type BadgeDef = {
 /** The catalogue (the hub keeps the same ids in hub/src/index.ts BADGE_KINDS: add new ones in both places). */
 export const ISSUED_BADGES: BadgeDef[] = [
   {
+    id: "founder",
+    label: "Founder",
+    mark: "Founder",
+    icon: "◆",
+    bg: "#9b2c2c",
+    ink: "#ffffff",
+    description: "One of the people who started Verses Across. A title only.",
+  },
+  {
     id: "steward",
     label: "Steward",
     mark: "Steward",

@@ -983,7 +983,7 @@ async function audit(env: Env) {
  * (badges_issued, and a line in decisions). Revoking writes the id to the site's database (badge_revoked), read by
  * GET /api/badges/revoked.
  */
-const BADGE_KINDS: Record<string, string> = { steward: "Steward", moderator: "Moderator", partner: "Partner", tester: "Tester" };
+const BADGE_KINDS: Record<string, string> = { steward: "Steward", moderator: "Moderator", partner: "Partner", tester: "Tester", founder: "Founder" };
 
 let badgesReady: Promise<unknown> | null = null;
 const ensureBadges = (env: Env) =>
