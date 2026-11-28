@@ -260,7 +260,10 @@ export function HomePage() {
               </button>
             </div>
           )}
-          <GroupsTile />
+          {/* (Advanced only: Simple mode has no study groups, src/lib/mode.ts) */}
+          <div className="adv-only contents">
+            <GroupsTile />
+          </div>
           <SuggestionsTile className="sm:col-span-2" />
           <Tile icon={<RocketIcon width={18} height={18} />} title="Take the tour" onClick={() => openTour()}>
             A short walk through what you can do here, one step at a time.
@@ -283,9 +286,11 @@ export function HomePage() {
               Where the King James and modern translations part ways, verse by verse, and why.
             </Tile>
           )}
-          <Tile icon={<RocketIcon width={18} height={18} />} title="Coming soon" href="/coming-soon">
-            What we&apos;re building next: games, a section for children, a path for teachers and more.
-          </Tile>
+          <div className="adv-only contents">
+            <Tile icon={<RocketIcon width={18} height={18} />} title="Coming soon" href="/coming-soon">
+              What we&apos;re building next: games, a section for children, a path for teachers and more.
+            </Tile>
+          </div>
           <Tile icon={<StarIcon width={18} height={18} />} title={`About ${SITE_NAME}`} href="/about">
             Who made it, where the texts come from, and how your privacy is kept.
           </Tile>

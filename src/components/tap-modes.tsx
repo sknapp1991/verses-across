@@ -24,7 +24,8 @@ const XrefIcon = () => (
 );
 
 export function TapModesButton() {
-  const { highlightMode, wordMode, xrefMode } = useSettings();
+  const { highlightMode, wordMode: wordSetting, xrefMode, uiMode } = useSettings();
+  const wordMode = wordSetting && uiMode !== "simple"; // (Simple mode has no Words mode; the setting is kept)
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState({ top: 0, right: 16 }); // the card: just under the button, lined up with its right edge
   const box = useRef<HTMLDivElement>(null);

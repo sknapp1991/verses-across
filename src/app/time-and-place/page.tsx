@@ -5,7 +5,8 @@ import { TimeAndPlace } from "@/components/time-and-place";
 
 /**
  * Time and place (study lab, my brother's ticket 7a62bb28, Nov 26): the places a Bible chapter names on a map, and
- * when the scriptures were written. Not linked from anywhere, not in the sitemap, not indexed.
+ * when the scriptures were written. Linked from the top bar's Study lab tab (Nov 28); still noindex and not in the
+ * sitemap.
  */
 export const metadata: Metadata = {
   title: "Time and place",

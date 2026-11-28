@@ -48,6 +48,7 @@ import { gestureLock, useChapterSwipe, useScrollIdle, type SwipeHint } from "./u
 import { sideOfWork } from "@/lib/side";
 import { SimilarBooks } from "./similar-books";
 import { FROM_HOME } from "./page-chrome";
+import { ShowNotesButton, VersionNote } from "./version-note";
 
 type Col = { version: Version; entry: ChapterEntry; retry: () => void };
 
@@ -436,7 +437,7 @@ export function ReaderView() {
     openMenu: (v, focus) => openVerseMenu({ ...ref, verse: v, focus }),
     textTap(v, version, p) {
       const r = { ...ref, verse: v };
-      if (settings.wordMode) void pickWord(p.x, p.y, { work: ref.work, book: ref.book, chapter: ref.chapter, v, version });
+      if (settings.wordMode && settings.uiMode !== "simple") void pickWord(p.x, p.y, { work: ref.work, book: ref.book, chapter: ref.chapter, v, version });
       else if (settings.xrefMode) showXref(r);
       else if (settings.highlightMode) {
         const cur = getItem("highlight", r)?.color;
@@ -648,8 +649,9 @@ export function ReaderView() {
     "--reader-align": settings.textAlign,
     "--reader-font": READER_FONTS[settings.readerFont],
     "--reader-leading": settings.lineSpacing,
-    "--verse-pad": `${(0.625 * settings.paraSpacing).toFixed(3)}rem`,
-    "--verse-pad-s": `${(0.75 * settings.paraSpacing).toFixed(3)}rem`,
+    // (× --simple-room: a little more room in Simple mode, set by globals.css from html[data-mode] before the first paint)
+    "--verse-pad": `calc(${(0.625 * settings.paraSpacing).toFixed(3)}rem * var(--simple-room, 1))`,
+    "--verse-pad-s": `calc(${(0.75 * settings.paraSpacing).toFixed(3)}rem * var(--simple-room, 1))`,
   } as CSSProperties;
   const column = view === "column";
 
@@ -834,7 +836,10 @@ function ChapterHeader({
           >
             <span className="flex h-8 max-w-full items-center gap-1.5 rounded-full border border-line bg-raised pl-2.5 pr-2 text-xs font-semibold text-muted">
               <LanguagesIcon width={14} height={14} className="shrink-0 text-accent" />
-              <span className="truncate">{abbrs.join(" · ")}</span>
+              <span className="truncate">
+              {/* (Simple mode shows one version: the others' names are .adv-only, hidden from the first paint) */}
+              {abbrs.map((a, i) => (i ? <span key={a} className="adv-only"> · {a}</span> : a))}
+            </span>
               <ChevronDown width={12} height={12} className="shrink-0 text-faint" />
             </span>
           </button>
@@ -1072,6 +1077,7 @@ function ColumnView({
     <div
       role="table"
       aria-label="Parallel versions"
+      data-columns={n}
       className="grid min-w-full"
       style={{
         // "safe": wider than the screen (3 wide columns), start at the left edge instead of spilling off both sides
@@ -1090,7 +1096,7 @@ function ColumnView({
             key={c.version.id}
             {...(cols.length > 1 ? handlers(i) : {})}
             title={cols.length > 1 ? "Drag to move this column (touch: press and hold, then drag)" : undefined}
-            className={`sticky ${BAR_TOP} z-10 snap-start select-none border-b border-line bg-paper/95 px-4 py-2 text-sm backdrop-blur md:px-5 ${
+            className={`${i > 0 ? "adv-only " : ""}sticky ${BAR_TOP} z-10 snap-start select-none border-b border-line bg-paper/95 px-4 py-2 text-sm backdrop-blur md:px-5 ${
               cols.length > 1 ? "cursor-grab active:cursor-grabbing" : ""
             } ${drag?.from === i ? "opacity-50" : ""} ${drag && drag.over === i && drag.from !== i ? "outline-2 -outline-offset-2 outline-dashed outline-accent" : ""}`}
           >
@@ -1098,17 +1104,17 @@ function ColumnView({
               {cols.length > 1 && <GripIcon width={14} height={14} className="mr-1 shrink-0 text-faint" aria-hidden />}
               <VersionLabel version={c.version} />
               <VersionPlay id={c.version.id} label={c.version.abbr} />
+              {c.entry.status === "ok" && c.entry.data.note && <ShowNotesButton name={c.version.name} />}
             </span>
             {c.entry.status === "error" && <ColumnError col={c} />}
-            {c.entry.status === "ok" && c.entry.data.note && (
-              <p className="mt-1 text-xs font-normal leading-snug text-faint">{c.entry.data.note}</p>
-            )}
+            {/* one line, More / Less, × hides them all (version-note.tsx; my brother, Nov 28: they took 5-9 lines) */}
+            {c.entry.status === "ok" && c.entry.data.note && <VersionNote note={c.entry.data.note} name={c.version.name} ai={c.version.kind === "ai"} />}
           </div>
         ))}
       </div>
       {loading
-        ? cols.map((c) => (
-            <div key={c.version.id} className="px-4 py-3 md:px-5">
+        ? cols.map((c, i) => (
+            <div key={c.version.id} className={`${i > 0 ? "adv-only " : ""}px-4 py-3 md:px-5`}>
               <Skeleton />
             </div>
           ))
@@ -1130,7 +1136,7 @@ const ColumnRow = memo(function ColumnRow({ row, cols, m, chNum }: { row: Aligne
           id={i === 0 ? `v${row.v}` : undefined}
           data-v={row.v}
           style={bg ? { background: bg } : undefined}
-          className="verse-flash snap-start scroll-mt-12 border-b border-line/60 px-3 py-[var(--verse-pad,0.625rem)] md:px-4"
+          className={`${i > 0 ? "adv-only " : ""}verse-flash snap-start scroll-mt-12 border-b border-line/60 px-3 py-[var(--verse-pad,0.625rem)] md:px-4`}
         >
           {cols[i].entry.status === "loading" ? (
             <SkeletonLine />
@@ -1161,9 +1167,13 @@ function StackedView({ cols, rows, marks }: { cols: Col[]; rows: AlignedRow[]; m
       ))}
       {cols.map((c) =>
         c.entry.status === "ok" && c.entry.data.note ? (
-          <p key={`note-${c.version.id}`} className="mb-3 rounded-lg border border-line bg-raised px-3 py-2 text-xs text-muted">
-            <VersionLabel version={c.version} compact /> — {c.entry.data.note}
-          </p>
+          <div key={`note-${c.version.id}`} className="mb-3 rounded-lg border border-line bg-raised px-3 py-2 text-xs text-muted">
+            <span className="flex items-center">
+              <VersionLabel version={c.version} compact />
+              <ShowNotesButton name={c.version.name} />
+            </span>
+            <VersionNote note={c.entry.data.note} name={c.version.name} ai={c.version.kind === "ai"} boxed />
+          </div>
         ) : null,
       )}
       {loading ? (
@@ -1203,7 +1213,7 @@ const StackedRow = memo(function StackedRow({
           const c = cols[i];
           if (c.entry.status === "error") return null;
           return (
-            <div key={c.version.id} className={i > 0 ? "text-ink/85" : ""}>
+            <div key={c.version.id} className={i > 0 ? "adv-only text-ink/85" : ""}>
               {multi && (
                 <div className="mb-0.5 flex items-center text-[11px] uppercase tracking-wide">
                   <VersionLabel version={c.version} compact />

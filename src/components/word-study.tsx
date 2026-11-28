@@ -484,7 +484,8 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
 }
 
 export function WordModeToggle({ full = false, tile = false }: { full?: boolean; tile?: boolean }) {
-  const { wordMode } = useSettings();
+  const { wordMode, uiMode } = useSettings();
+  if (uiMode === "simple") return null; // (no Words mode in Simple mode: src/lib/mode.ts)
   return (
     <button
       type="button"

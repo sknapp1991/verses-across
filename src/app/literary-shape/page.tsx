@@ -5,7 +5,8 @@ import { LiteraryShape } from "@/components/literary-shape";
 
 /**
  * Literary shape (study lab, my brother's ticket 7a62bb28, Nov 26): acrostics, parallel lines and mirrored stories,
- * from curated examples checked against the site's texts. Not linked from anywhere, not in the sitemap, not indexed.
+ * from curated examples checked against the site's texts. Linked from the top bar's Study lab tab (Nov 28); still
+ * noindex and not in the sitemap.
  */
 export const metadata: Metadata = {
   title: "Literary shape",

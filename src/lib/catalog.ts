@@ -250,8 +250,18 @@ export const SCRIPTURE_WORK_IDS = [
 const SCRIPTURE_WORKS = new Set(SCRIPTURE_WORK_IDS);
 export const tabOnThisSite = (work: string) => SCRIPTURE_WORKS.has(work) === (SITE_SIDE === "scriptures");
 
+/**
+ * Simple mode (src/lib/mode.ts) sets this on the client: a chapter link leaves ?v= off when it would only name the
+ * first saved version (lib/mode-versions.ts). Shared addresses (fullReadHref) keep their versions.
+ */
+let linkVersions: ((work: string, versions: string[] | undefined) => string[] | undefined) | null = null;
+export const setLinkVersions = (f: typeof linkVersions) => void (linkVersions = f);
+
 /** A chapter's address; a book of the other site gets that site's full address (libraryacross.com / versesacross.com). */
 export function readHref(ref: BookRef, versions?: string[], verse?: string) {
+  return hrefOf(ref, linkVersions ? linkVersions(ref.work, versions) : versions, verse);
+}
+function hrefOf(ref: BookRef, versions?: string[], verse?: string) {
   const q = versions?.length ? `?v=${versions.join(",")}` : "";
   const path = `/read/${ref.work}/${ref.book}/${ref.chapter}${q}${verse ? `#v${verse}` : ""}`;
   const side = sideOfWork(ref.work);
@@ -260,7 +270,7 @@ export function readHref(ref: BookRef, versions?: string[], verse?: string) {
 
 /** A chapter's full address, for sharing and copying: here on this site, or the other site's address as it is. */
 export function fullReadHref(ref: BookRef, versions?: string[], verse?: string) {
-  const href = readHref(ref, versions, verse);
+  const href = hrefOf(ref, versions, verse);
   return /^https?:\/\//.test(href) ? href : window.location.origin + href;
 }
 

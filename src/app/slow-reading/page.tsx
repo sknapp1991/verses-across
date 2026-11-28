@@ -5,8 +5,8 @@ import { SlowReading } from "@/components/slow-reading";
 
 /**
  * Slow reading (study lab, my brother's ticket 7a62bb28, Nov 26): one short passage read slowly several times, with
- * quiet prompts and a private journal, in the spirit of lectio divina and other contemplative reading. Not linked from
- * anywhere, not in the sitemap, not indexed.
+ * quiet prompts and a private journal, in the spirit of lectio divina and other contemplative reading. Linked from the
+ * top bar's Study lab tab (Nov 28); still noindex and not in the sitemap.
  */
 export const metadata: Metadata = {
   title: "Slow reading",

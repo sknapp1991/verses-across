@@ -3,7 +3,7 @@ import { openTour } from "./tour";
 import Link from "next/link";
 import { openFeedback } from "@/lib/feedback";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { OTHER_NAME, OTHER_ORIGIN, OTHER_SHORT } from "@/lib/site";
+import { OTHER_NAME, OTHER_ORIGIN, OTHER_SHORT, SITE_SIDE } from "@/lib/site";
 import { chooseSide, LIBRARY_SHELVES, SIDE_NAME, shelvesOf, sideOfWork, useSide, type Side } from "@/lib/side";
 import { recentChapters } from "@/lib/reading-position";
 import { getSettings } from "@/lib/settings";
@@ -334,7 +334,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         </button>
       )}
       {!q && (
-        <div className="flex gap-1 border-b border-line px-3 py-1.5">
+        <div className="adv-only flex gap-1 border-b border-line px-3 py-1.5">
           <button
             type="button"
             onClick={() => setAll(true)}
@@ -435,6 +435,16 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               What&rsquo;s new
             </Link>
             {" · "}
+            {/* The Study lab (my brother, Nov 28; its pages stay noindex): Verses Across only, Advanced mode only. The top
+                bar has it from 1024px up; this covers the narrower computer screens (and the phone menu). */}
+            {SITE_SIDE === "scriptures" && (
+              <span className="adv-only">
+                <Link href="/study-lab" onClick={onNavigate} className="underline underline-offset-2 hover:text-muted">
+                  Study lab
+                </Link>
+                {" · "}
+              </span>
+            )}
             <Link href="/about" onClick={onNavigate} className="underline underline-offset-2 hover:text-muted">
               About, terms &amp; privacy
             </Link>

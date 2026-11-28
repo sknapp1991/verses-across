@@ -5,7 +5,7 @@ import { SpeedReader } from "@/components/speed-reader";
 
 /**
  * Speed reader (study lab, my brother's ticket 7a62bb28, Nov 26): any chapter on the site shown one word at a time,
- * from slow to very fast. Not linked from anywhere, not in the sitemap, not indexed.
+ * from slow to very fast. Linked from the top bar's Study lab tab (Nov 28); still noindex and not in the sitemap.
  */
 export const metadata: Metadata = {
   title: "Speed reader",

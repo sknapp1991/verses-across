@@ -1,6 +1,6 @@
 "use client";
 /**
- * Translation lab (a hidden study page): one Bible verse in the site's five English translations, each compared word by
+ * Translation lab (a Study lab page): one Bible verse in the site's five English translations, each compared word by
  * word with a base translation the reader picks; then the original (Hebrew for the Old Testament, Greek for the New),
  * the other languages folded, and the original words one by one with their sounds and English glosses, so a reader can
  * see why the translations part ways. Texts are shown exactly as written; only the marks around words are added.

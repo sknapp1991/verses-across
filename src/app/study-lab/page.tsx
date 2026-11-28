@@ -5,8 +5,9 @@ import { SITE_SIDE } from "@/lib/site";
 import { LabBadgesShelf } from "@/components/lab-badges-shelf";
 
 /**
- * The study lab (my brother's ticket 7a62bb28, Nov 26): the hidden study layers in one place, for him for now. Not
- * linked from anywhere, not in the sitemap, not indexed.
+ * The study lab (my brother's ticket 7a62bb28, Nov 26): the study layers in one place. Linked from the top bar's Study
+ * lab tab since Nov 28 (Verses Across, Advanced mode); still noindex and not in the sitemap: "visible tab but hidden
+ * from search view for now".
  */
 export const metadata: Metadata = {
   title: "Study lab",
@@ -37,7 +38,7 @@ export default function Page() {
         <header className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Study lab</p>
           <h1 className="font-serif text-3xl font-semibold text-ink">Deeper ways in</h1>
-          <p className="text-muted">Study layers being tried out before they join the site. Only people with this address see them.</p>
+          <p className="text-muted">Study layers being tried out before they join the rest of the site.</p>
         </header>
         <ul className="space-y-3">
           {LAYERS.map((l) => (

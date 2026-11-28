@@ -4,9 +4,9 @@ import { SITE_SIDE } from "@/lib/site";
 import { LayersView } from "@/components/layers-view";
 
 /**
- * The hidden layer (my brother's ticket c74b9402, Nov 25): letters as numbers in Hebrew, Greek and Arabic, a verse's
- * "DNA" drawn and played, and puzzles built only from real verses. Not linked from anywhere, not in the sitemap, not
- * indexed: only for people who find it (and my brother, who has the address).
+ * Letters as numbers, the Study lab's first layer (my brother's ticket c74b9402, Nov 25): letters as numbers in
+ * Hebrew, Greek and Arabic, a verse's "DNA" drawn and played, and puzzles built only from real verses. Linked from the
+ * top bar's Study lab tab (Nov 28); still noindex and not in the sitemap.
  */
 export const metadata: Metadata = {
   title: "Aleph · Alpha · Alif",

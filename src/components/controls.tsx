@@ -32,6 +32,8 @@ import { CheckIcon, CloseIcon, ColumnsIcon, GripIcon, MoonIcon, PaletteIcon, Pen
 import { useReaderState } from "./use-reader-state";
 import { LevelMarksControl } from "./reading-levels";
 import { sideOfWork } from "@/lib/side";
+import { setMode, useMode } from "@/lib/mode";
+import { pickOneVersion } from "@/lib/mode-versions";
 
 /** An on/off switch (a sliding pill), used for the yes/no settings. */
 export function Switch({ checked, onChange, label, hint }: { checked: boolean; onChange: (on: boolean) => void; label: React.ReactNode; hint?: React.ReactNode }) {
@@ -399,8 +401,11 @@ function OrderList({ versions, setVersions }: { versions: string[]; setVersions:
   );
 }
 
-/** Saved setups: versions, order, colours, text size, view and widths, one tap to switch. */
+/** Saved setups: versions, order, colours, text size, view and widths, one tap to switch. (Advanced mode only: they are sets of versions.) */
 export function SavedSetups() {
+  return useMode().simple ? null : <SavedSetupsFull />;
+}
+function SavedSetupsFull() {
   const s = useSettings();
   const { ref, versions, setVersions } = useReaderState();
   const [name, setName] = useState("");
@@ -1126,13 +1131,88 @@ function SelectedVersionColors() {
 
 /** Choose which versions/languages appear as columns. Used in the desktop popover and the mobile sheet. */
 export function VersionChooser() {
+  return useMode().simple ? <OneVersionChooser /> : <FullVersionChooser />;
+}
+
+/**
+ * Simple mode: pick the one version to read. The chosen one moves to the front of the saved versions (or joins them
+ * at the front), so the others are still there, in their order, back in Advanced mode.
+ */
+function OneVersionChooser() {
+  const { ref, versions, allVersions, setVersions } = useReaderState();
+  const all = versionsForWork(ref.work);
+  const current = versions[0];
+  return (
+    <div className="space-y-1" role="radiogroup" aria-label="Version">
+      {LANGUAGES.filter((lang) => all.some((v) => v.language === lang.code)).map((lang) => (
+        <section key={lang.code} aria-label={lang.name}>
+          <h3 className="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-faint">{lang.name}</h3>
+          {all
+            .filter((v) => v.language === lang.code)
+            .map((v) => {
+              const on = v.id === current;
+              return (
+                <button
+                  key={v.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  onClick={() => !on && setVersions(pickOneVersion(allVersions, v.id))}
+                  className={`flex min-h-12 w-full items-center gap-3 rounded-lg px-2 text-left hover:bg-raised ${on ? "bg-accent-soft" : ""}`}
+                >
+                  <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${on ? "border-accent bg-accent text-accent-ink" : "border-faint"}`}>
+                    {on && <CheckIcon width={12} height={12} strokeWidth={3} />}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="font-medium">{v.abbr}</span> <span className="text-muted">— {v.name}</span>
+                  </span>
+                </button>
+              );
+            })}
+        </section>
+      ))}
+      <p className="px-2 pt-2 text-xs text-faint">Simple mode shows one version. Advanced mode puts several side by side.</p>
+    </div>
+  );
+}
+
+/** Simple or Advanced (src/lib/mode.ts): in Display options on a computer, at the top of More on a phone. */
+export function ModeControl() {
+  const { mode } = useMode();
+  return (
+    <div className="space-y-1.5">
+      <div role="radiogroup" aria-label="Mode" className="grid grid-cols-2 gap-1 rounded-xl border border-line bg-raised p-1">
+        {(["simple", "advanced"] as const).map((m) => (
+          <button
+            key={m}
+            type="button"
+            role="radio"
+            aria-checked={mode === m}
+            onClick={() => setMode(m)}
+            className={`min-h-10 rounded-lg text-sm ${mode === m ? "bg-panel font-semibold text-ink shadow-sm ring-1 ring-line" : "text-muted hover:text-ink"}`}
+          >
+            {m === "simple" ? "Simple" : "Advanced"}
+          </button>
+        ))}
+      </div>
+      <p className="px-1 text-xs text-faint">
+        {mode === "simple"
+          ? "One version, your notes and highlights, read aloud and reading plans. Nothing is deleted: Advanced shows everything again."
+          : "Everything: versions side by side, word study, Progress, study groups and more."}
+      </p>
+    </div>
+  );
+}
+
+function FullVersionChooser() {
   const { ref, versions, setVersions } = useReaderState();
   const all = versionsForWork(ref.work);
   const selected = new Set(versions);
   const lastOne = versions.length <= 1;
   const toggle = (id: string, on: boolean) => {
     // New versions are added at the end; removing keeps the order of the rest.
-    setVersions(on ? [...versions, id] : versions.filter((v) => v !== id));
+    // (keepSaved: on an address with one version, the saved ones aren't replaced; lib/mode-versions.ts)
+    setVersions(on ? [...versions, id] : versions.filter((v) => v !== id), { keepSaved: true });
   };
 
   return (

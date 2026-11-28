@@ -1,6 +1,6 @@
 "use client";
 /**
- * Learn the alphabets (a hidden study page, reached from /study-lab): a short course in the Hebrew, Greek and Arabic
+ * Learn the alphabets (a Study lab page): a short course in the Hebrew, Greek and Arabic
  * alphabets, five or six letters a lesson (name, sound, number value, the shapes that matter, one real word), a quick
  * quiz after each, and a last lesson that reads Genesis 1:1, John 1:1 or the Quran's first verse word by word.
  * Progress stays on this device (localStorage). The device voice may say Hebrew and Greek letter names and words; the

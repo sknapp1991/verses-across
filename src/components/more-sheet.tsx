@@ -3,7 +3,8 @@
  * Phone: the sheet behind the ⋯ button in the top bar. Two things in one place, so the bar can stay
  * at four buttons:
  *   – the study tools that have no button of their own on a small screen, as tiles at the top
- *     (Progress, Plans & Goals, Study groups, Ask AI, Read together; Cross references is under "Tap a verse");
+ *     (Progress, Plans & Goals, Study groups, Ask AI, Read together, Study lab; Cross references is under "Tap a verse");
+ *     Simple mode (src/lib/mode.ts) keeps Plans & Goals, Themes, Articles and Home;
  *   – every reading setting, in sections: Text, Tap a verse, Reading, Versions & languages, More.
  * openSheet("text") / openSheet("versions") open it scrolled to that section (the Aa button and the
  * versions chip under the chapter name).
@@ -12,7 +13,8 @@ import { ProgressGlyph } from "./trophy-icon";
 import { useEffect } from "react";
 import Link from "next/link";
 import { SITE_SIDE } from "@/lib/site";
-import { ArticlesIcon } from "./icons";
+import { ArticlesIcon, FlaskIcon } from "./icons";
+import { useMode } from "@/lib/mode";
 import { useRouter } from "next/navigation";
 import { closeSheet, openPanel, useUi, type PanelId } from "@/lib/ui-store";
 import { useSettings } from "@/lib/settings";
@@ -34,6 +36,7 @@ import {
   FontSizeControl,
   ZoomControl,
   LanguageColors,
+  ModeControl,
   SavedSetups,
   ThemeToggle,
   VersionChooser,
@@ -100,6 +103,12 @@ function Body({ section }: { section: string }) {
       </div>
       <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-4 pb-6 pt-4">
         {!only && <Tiles />}
+
+        {!only && (
+          <Section id="mode" title="Mode" hint="Simple hides the study tools; Advanced shows everything.">
+            <ModeControl />
+          </Section>
+        )}
 
         {only !== "versions" && (
           <Section id="text" title="Text" hideTitle={only === "text"}>
@@ -243,6 +252,8 @@ function Section({
 
 function Tiles() {
   const router = useRouter();
+  // Simple mode (src/lib/mode.ts): no Progress, Study groups, Ask AI tile (it stays in a verse's menu), Read together or Study lab
+  const { simple } = useMode();
   const ai = useAiChat();
   const { privateMode } = useSettings();
   const share = useShareHere();
@@ -256,18 +267,20 @@ function Tiles() {
       aria-label="Study tools"
       className="grid grid-cols-3 gap-2"
     >
-      <ProgressTile />
+      {!simple && <ProgressTile />}
       <Tile
         icon={<CalendarIcon />}
         label="Plans & Goals"
         onClick={() => go("plans")}
       />
-      <Tile
-        icon={<UsersIcon />}
-        label="Study groups"
-        onClick={() => go("groups")}
-      />
-      {ai.ready && !privateMode && (
+      {!simple && (
+        <Tile
+          icon={<UsersIcon />}
+          label="Study groups"
+          onClick={() => go("groups")}
+        />
+      )}
+      {ai.ready && !privateMode && !simple && (
         <Tile
           icon={<SparkIcon />}
           label="Ask AI"
@@ -277,6 +290,7 @@ function Tiles() {
           }}
         />
       )}
+      {!simple && (
       <Tile
         icon={<ShareIcon />}
         label="Read together"
@@ -286,6 +300,7 @@ function Tiles() {
           void share();
         }}
       />
+      )}
       <Tile
         icon={<StarIcon />}
         label="Themes"
@@ -304,6 +319,18 @@ function Tiles() {
           onClick={() => {
             closeSheet();
             router.push("/articles");
+          }}
+        />
+      )}
+      {/* The Study lab (my brother, Nov 28): Verses Across only; its pages stay noindex */}
+      {SITE_SIDE === "scriptures" && !simple && (
+        <Tile
+          icon={<FlaskIcon />}
+          label="Study lab"
+          title="Study lab: deeper ways into the texts, being tried out"
+          onClick={() => {
+            closeSheet();
+            router.push("/study-lab");
           }}
         />
       )}

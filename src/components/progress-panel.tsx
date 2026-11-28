@@ -24,6 +24,8 @@ import { startGroups } from "@/lib/groups";
 import { statsNow } from "@/lib/stats-now";
 import { PanelHeader } from "./panel-header";
 import { KeptBadgeMedals } from "./issued-badge";
+import { LAB_BADGES, LAB_EVENT, labStatus, type LabStatus } from "@/lib/lab-badges";
+import { useMode } from "@/lib/mode";
 
 type Period = "day" | "yesterday" | "week" | "month" | "year" | "all";
 const PERIODS: { id: Period; label: string }[] = [
@@ -203,6 +205,8 @@ export function ProgressPanel() {
           </ul>
         </section>
 
+        {SITE_SIDE === "scriptures" && <LabBadges />}
+
         <p className="pb-2 text-xs text-faint">
           Counted on your devices only (and shared only with groups you join). Reading time counts while a chapter is open and you’re using it; verses count once
           they’ve been on screen for two seconds. Listening counts each verse the player reaches, and a chapter once every verse in it has played (it can be over several visits); a book is
@@ -214,6 +218,68 @@ export function ProgressPanel() {
 }
 
 const fmtProgress = (v: number) => (v % 1 ? v.toFixed(1) : v.toLocaleString());
+
+/**
+ * The Study lab's badges (lib/lab-badges.ts) as their own group (my brother, Nov 28; Verses Across only, where the lab
+ * is): earned ones bright, the others faint with how to earn them and how far along; each opens its lab page.
+ */
+function LabBadges() {
+  const [status, setStatus] = useState<Record<string, LabStatus> | null>(null);
+  useEffect(() => {
+    let live = true;
+    const load = () => void labStatus().then((x) => live && setStatus(x), () => live && setStatus({}));
+    load();
+    window.addEventListener(LAB_EVENT, load);
+    return () => {
+      live = false;
+      window.removeEventListener(LAB_EVENT, load);
+    };
+  }, []);
+  const got = status ? LAB_BADGES.filter((b) => status[b.id]?.earned).length : 0;
+  return (
+    <section className="space-y-2" aria-label="Study lab badges">
+      <h3 className="flex items-baseline justify-between text-xs font-semibold uppercase tracking-wide text-faint">
+        Study lab {status && <span className="font-normal normal-case tracking-normal">{got} of {LAB_BADGES.length}</span>}
+      </h3>
+      {!status ? (
+        <p role="status" className="text-sm text-faint">
+          Loading…
+        </p>
+      ) : (
+        <ul className="grid grid-cols-2 gap-2 min-[420px]:grid-cols-3">
+          {LAB_BADGES.map((b) => {
+            const st = status[b.id];
+            const on = !!st?.earned;
+            return (
+              <li key={b.id}>
+                <Link
+                  href={b.href}
+                  onClick={() => closePanel()}
+                  title={`${b.name}: ${b.how}${on ? " ✓" : ""}`}
+                  className={`flex h-full flex-col items-center gap-1 rounded-xl border px-1.5 py-2 text-center hover:bg-raised ${on ? "border-accent bg-accent-soft" : "border-line"}`}
+                >
+                  <span className={`text-2xl leading-normal ${on ? "" : "opacity-30 grayscale"}`} aria-hidden>
+                    {b.icon}
+                  </span>
+                  <span className={`text-[11px] leading-tight ${on ? "font-medium text-ink" : "text-faint"}`}>
+                    {b.name}
+                    {on && <span className="sr-only"> (earned)</span>}
+                  </span>
+                  {!on && <span className="text-[10px] leading-tight text-faint">{b.how}</span>}
+                  {!on && st && st.need > 1 && (
+                    <span className="text-[10px] tabular-nums text-faint">
+                      {st.have.toLocaleString()} of {st.need.toLocaleString()}
+                    </span>
+                  )}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}
 
 /** Breadth: traditions on Verses Across, shelves on Library Across (each counts this site's own shelves). */
 const siteShelves = shelvesOf(SITE_SIDE);
@@ -604,6 +670,22 @@ function AddGoal({ onDone }: { onDone: () => void }) {
 /* ---------- running in the background: tracking, celebrations, the top-bar ring ---------- */
 
 const MET = "va-goals-met:v1";
+/** Set once the Study lab badges' XP has been counted into the announced level (no celebration for that). */
+const LAB_XP = "va-lab-xp-counted:v1";
+function labXpCounted() {
+  try {
+    return localStorage.getItem(LAB_XP) === "1";
+  } catch {
+    return true; // storage blocked: nothing is announced anyway
+  }
+}
+function markLabXpCounted() {
+  try {
+    localStorage.setItem(LAB_XP, "1");
+  } catch {
+    /* private mode */
+  }
+}
 
 /** Starts activity tracking and announces new badges and goals met (once each). */
 export function ProgressWatcher() {
@@ -612,6 +694,9 @@ export function ProgressWatcher() {
   const started = useStartedPlans();
   const counts = useSyncExternalStore(subscribeDeviceCounts, deviceCountsKey, () => ""); // (re-check badges when they change)
   const [levelUp, setLevelUp] = useState<{ level: number; title: string; max: boolean } | null>(null);
+  // Simple mode (src/lib/mode.ts): no badges or levels on screen, so none are announced; nothing is marked as seen,
+  // so back in Advanced the ones earned meanwhile are celebrated then. Goals (Plans & Goals stays) still are.
+  const { simple } = useMode();
   useEffect(() => {
     startActivityTracking();
     startSync();
@@ -620,28 +705,40 @@ export function ProgressWatcher() {
   useEffect(() => {
     if (!ready) return;
     const t = setTimeout(() => {
-      const stats = statsNow(a, items, started);
-      const now = BADGES.filter((b) => earned(b, stats)).map((b) => b.id);
-      const seen = seenBadges();
-      const lvl = levelOf(xpOf(stats)).level;
-      const was = seenLevel();
-      if (seen === null || was === null) {
-        // first run: don't announce what was already done
-        markSeen(now);
-        markLevel(lvl);
-        return;
-      }
-      if (lvl > was) {
-        markLevel(lvl);
-        const title = levelOf(xpOf(stats)).title;
-        setLevelUp({ level: lvl, title, max: lvl === MAX_LEVEL });
-        return; // a badge earned at the same moment is announced on the next check, a few seconds later
-      }
-      const fresh = BADGES.filter((b) => now.includes(b.id) && !seen.has(b.id));
-      if (fresh.length) {
-        markSeen(now);
-        toast(`${fresh[0].icon} Badge earned: ${fresh[0].name}${fresh.length > 1 ? ` (+${fresh.length - 1} more)` : ""}`, 5000);
-        return;
+      if (!simple) {
+        const stats = statsNow(a, items, started);
+        const now = BADGES.filter((b) => earned(b, stats)).map((b) => b.id);
+        const seen = seenBadges();
+        const lvl = levelOf(xpOf(stats)).level;
+        const was = seenLevel();
+        if (seen === null || was === null) {
+          // first run: don't announce what was already done
+          markSeen(now);
+          markLevel(lvl);
+          return;
+        }
+        // The Study lab badges' XP (Nov 28) arrives all at once for a reader who already had some: catch the level up
+        // once, quietly, instead of an unexplained "Level up!" on the first visit after it shipped. Later ones celebrate.
+        if (!labXpCounted()) {
+          const withoutLab = levelOf(xpOf(stats) - 100 * stats.labBadges).level;
+          markLabXpCounted();
+          if (lvl > was && withoutLab <= was) {
+            markLevel(lvl);
+            return;
+          }
+        }
+        if (lvl > was) {
+          markLevel(lvl);
+          const title = levelOf(xpOf(stats)).title;
+          setLevelUp({ level: lvl, title, max: lvl === MAX_LEVEL });
+          return; // a badge earned at the same moment is announced on the next check, a few seconds later
+        }
+        const fresh = BADGES.filter((b) => now.includes(b.id) && !seen.has(b.id));
+        if (fresh.length) {
+          markSeen(now);
+          toast(`${fresh[0].icon} Badge earned: ${fresh[0].name}${fresh.length > 1 ? ` (+${fresh.length - 1} more)` : ""}`, 5000);
+          return;
+        }
       }
       let met: Record<string, string> = {};
       try {
@@ -666,8 +763,8 @@ export function ProgressWatcher() {
       }
     }, 1500);
     return () => clearTimeout(t);
-  }, [a, items, ready, started, counts]);
-  return levelUp ? <LevelUpCelebration key={levelUp.level} {...levelUp} onDone={() => setLevelUp(null)} /> : null;
+  }, [a, items, ready, started, counts, simple]);
+  return levelUp && !simple ? <LevelUpCelebration key={levelUp.level} {...levelUp} onDone={() => setLevelUp(null)} /> : null;
 }
 
 /**
@@ -797,7 +894,7 @@ function LevelCard({ stats }: { stats: Stats }) {
       </button>
       {how && (
         <ul className="space-y-0.5 text-xs text-muted">
-          {XP_RULES.map((r) => (
+          {XP_RULES.filter((r) => !r.vaOnly || SITE_SIDE === "scriptures").map((r) => (
             <li key={r.label} className="flex justify-between gap-2">
               <span>{r.label}</span>
               <span className="shrink-0 tabular-nums">+{r.xp.toLocaleString()}</span>

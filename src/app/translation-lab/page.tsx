@@ -4,8 +4,8 @@ import { SITE_SIDE } from "@/lib/site";
 import { TranslationLab } from "@/components/translation-lab";
 
 /**
- * Translation lab (a hidden study page, reached from /study-lab): one Bible verse in many translations side by side,
- * with the differences marked, the original words beneath. Not linked from the site, not in the sitemap, not indexed.
+ * Translation lab (a Study lab page): one Bible verse in many translations side by side, with the differences marked,
+ * the original words beneath. Linked from the top bar's Study lab tab (Nov 28); still noindex and not in the sitemap.
  */
 export const metadata: Metadata = {
   title: "Translation lab",

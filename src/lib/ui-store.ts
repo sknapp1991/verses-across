@@ -65,9 +65,15 @@ export function useUi() {
   );
 }
 
+/** Simple mode (src/lib/mode.ts) has no Progress, Study groups or Interlinear panel: asking for one does nothing. */
+const SIMPLE_HIDDEN: PanelId[] = ["progress", "groups", "interlinear"];
 /** Open a panel (adds it as a tab if needed) and select it. */
-export const openPanel = (panel: PanelId) =>
+export const openPanel = (panel: PanelId) => {
+  if (getSettings().uiMode === "simple" && SIMPLE_HIDDEN.includes(panel)) return;
   set({ panel, tabs: ui.tabs.includes(panel) ? ui.tabs : [...ui.tabs, panel], xrefActive: false, ...asked(panel) });
+};
+/** The current state, outside React. */
+export const getUi = () => ui;
 const asked = (id: PanelId | "xref") => ({ shownN: ui.shownN + 1, shownAt: { ...ui.shownAt, [id]: ui.shownN + 1 } });
 
 /** Close one panel's tab, or (no argument, or on a phone, where only one shows at a time) the whole dock. */

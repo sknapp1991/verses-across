@@ -19,6 +19,7 @@ import { Modal } from "./modal";
 import { openSyncDialog } from "./sync-dialog";
 import { updateSettings } from "@/lib/settings";
 import { toast } from "@/lib/ui-store";
+import { useMode } from "@/lib/mode";
 
 const KEY = "va-tour:v1"; // "done" = don't open by itself again
 const TIPS = "gs:tips:v1"; // the old Quick tips card: shown once, so the tour counts as it
@@ -55,12 +56,14 @@ const put = (k: string, v: string) => {
   }
 };
 
-type Step = { icon: ReactNode; title: string; body: string; where: string; tryIt?: { label: string; go?: () => void; href?: string } };
+/** `advanced`: a step about something Simple mode hides (src/lib/mode.ts); Simple mode's tour skips it. */
+type Step = { icon: ReactNode; title: string; body: string; where: string; tryIt?: { label: string; go?: () => void; href?: string }; advanced?: boolean };
 
-const STEPS: Step[] = [
+const ALL_STEPS: Step[] = [
   {
     icon: <ColumnsIcon />,
     title: SITE_SIDE === "library" ? "Classic books, free" : "Scriptures side by side",
+    advanced: true,
     body:
       SITE_SIDE === "library"
         ? "Novels, poetry, drama, children's books, Freethought and Psychology: over a thousand public-domain classics, and editions side by side where there are several (a translation next to the original)."
@@ -87,6 +90,7 @@ const STEPS: Step[] = [
   {
     icon: <LanguagesIcon />,
     title: SITE_SIDE === "library" ? "Tap a word for its meaning" : "Tap a word for the original",
+    advanced: true,
     body: SITE_SIDE === "library"
       ? "In Words mode, tap a word to see what it means in a dictionary, handy for old or unusual words."
       : "In Words mode, tap a word to see its Hebrew or Greek original and meaning, with the same word lit up in every version on screen.",
@@ -106,6 +110,7 @@ const STEPS: Step[] = [
   {
     icon: <SparkIcon />,
     title: "Ask AI about a passage",
+    advanced: true,
     body: SITE_SIDE === "library"
       ? "Ask a question about what you're reading: a character, an old word, what a chapter means. AI can be wrong, so check the text."
       : "Ask a question about what you're reading and get an answer with verse references you can open. AI can be wrong, so check the text.",
@@ -115,6 +120,7 @@ const STEPS: Step[] = [
   {
     icon: <TrophyIcon />,
     title: "Levels, plans and sync",
+    advanced: true,
     body: "Earn badges and climb from level 1 to 60 as you read, keep a streak, follow a reading plan or set a daily goal, and read with family in a study group. Sync keeps your notes the same on your phone and computer, encrypted, with no account.",
     where: "The trophy at the top (level and badges; tap the trophy in Progress to give it another icon) and the calendar (Plans & Goals). Sync is in My Study.",
     tryIt: { label: "Set up sync", go: openSyncDialog },
@@ -142,6 +148,7 @@ const STEPS: Step[] = [
   {
     icon: <RocketIcon />,
     title: "What's coming",
+    advanced: true,
     body: "Games and quizzes on what you read, with XP and badges. Themes that follow one idea (forgiveness, suffering, creation…) across every tradition and book, turning into study guides and lesson plans. A section made for children, and teaching paths for classes from preschool to university.",
     where: "The Coming soon tile on the home page (the logo at top left, or the house on a phone) opens the full roadmap.",
     tryIt: { label: "See the roadmap", href: "/coming-soon" },
@@ -164,6 +171,8 @@ function useAutoOpen() {
 export function Tour() {
   useAutoOpen();
   const isOpen = useOpen();
+  const { simple } = useMode();
+  const STEPS = simple ? ALL_STEPS.filter((x) => !x.advanced) : ALL_STEPS;
   const [step, setStep] = useState(0);
   const [dontShow, setDontShow] = useState(true);
   const live = useRef<HTMLParagraphElement>(null);
@@ -188,7 +197,7 @@ export function Tour() {
   // Swipe between cards (a horizontal drag; vertical scrolling is left alone).
   const start = useRef<{ x: number; y: number } | null>(null);
 
-  const s = STEPS[step];
+  const s = STEPS[step] ?? STEPS[0]; // (the list is shorter in Simple mode)
   const last = step === STEPS.length - 1;
   return (
     <Modal open={isOpen} onClose={close} variant="card" label={`Tour of ${SITE_NAME}`}>

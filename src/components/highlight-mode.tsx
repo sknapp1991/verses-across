@@ -40,7 +40,8 @@ export function HighlightModeToggle({ full = false, tile = false }: { full?: boo
  * (easy to spot, unlike a small note at the bottom) and turns the mode off. Highlight mode also picks the colour.
  */
 export function ModeBanner() {
-  const { highlightMode, highlightColor, wordMode, highlightExtra } = useSettings();
+  const { highlightMode, highlightColor, wordMode: wordSetting, highlightExtra, uiMode } = useSettings();
+  const wordMode = wordSetting && uiMode !== "simple"; // (no Words mode in Simple mode)
   if (!highlightMode && !wordMode) return null;
   return (
     <>
@@ -145,7 +146,8 @@ function ModeBubbleOnPhone() {
  * mode's icon and name, the colour (tap it for the others) and x to turn the mode off.
  */
 function ModeBubble() {
-  const { highlightMode, highlightColor, wordMode, highlightExtra } = useSettings();
+  const { highlightMode, highlightColor, wordMode: wordSetting, highlightExtra, uiMode } = useSettings();
+  const wordMode = wordSetting && uiMode !== "simple";
   const [colours, setColours] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const bottom = useFreeBottom(box);

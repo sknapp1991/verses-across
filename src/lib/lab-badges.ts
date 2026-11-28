@@ -1,6 +1,7 @@
 "use client";
 /**
- * Study lab badges (hidden: shown only on /study-lab, never on the Progress page or in achievements.ts). Most are
+ * Study lab badges: on the /study-lab shelf and, since Nov 28 (my brother), in Progress as their own "Study lab" group
+ * (Verses Across only), each worth 100 XP like any badge (achievements.ts, XP_RULES; it only adds, so no level drops). Most are
  * worked out from what the study pages already keep on this device; where a page keeps nothing usable, it calls
  * `noteLab` (a word journeyed, a verse compared, an echo pair or a place opened) or `labBest` (the fastest chapter in
  * the speed reader). A badge once earned is remembered (`va-lab-earned:v1`, synced entry by entry as the "lab" area),

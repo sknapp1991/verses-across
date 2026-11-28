@@ -4,12 +4,13 @@ import Link from "next/link";
 import { chapterTitle } from "@/lib/catalog";
 import { useEffect, useRef, useState } from "react";
 import { totalUnread, useGroupsUnread } from "@/lib/group-unread";
-import { ArticlesIcon, CalendarIcon, LanguagesIcon, LibraryIcon, HomeIcon, MenuIcon, MoreIcon, SearchIcon, ShareIcon, SlidersIcon, UsersIcon } from "./icons";
+import { ArticlesIcon, CalendarIcon, FlaskIcon, LanguagesIcon, LibraryIcon, HomeIcon, MenuIcon, MoreIcon, SearchIcon, ShareIcon, SlidersIcon, UsersIcon } from "./icons";
 import { ReadTogether } from "./read-together";
 import { isShowing, openSheet, togglePanel, useUi, type PanelId } from "@/lib/ui-store";
 import { useMediaQuery, useSettings, WIDE_QUERY } from "@/lib/settings";
 import { openSearch } from "./search-panel";
-import { ChapterSwipeControl, PrivacyControl, SavedSetups, ThemeToggle, VersionChooser, ZoomControl } from "./controls";
+import { ChapterSwipeControl, ModeControl, PrivacyControl, SavedSetups, ThemeToggle, VersionChooser, ZoomControl } from "./controls";
+import { ADV, useMode } from "@/lib/mode";
 import { useReaderState } from "./use-reader-state";
 import { AiButton } from "./ai-window";
 import { OfflineDownloadsButton } from "./downloads-dialog";
@@ -38,7 +39,9 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
   return (
     // Phone: menu, where you are, and four buttons (Search, My Study, Listen, More); the rest is in the More
     // sheet. Desktop: every tool has its own button.
-    <header className="flex min-h-14 shrink-0 items-center gap-0 border-b border-line bg-panel px-2 pt-[env(safe-area-inset-top)] desk:gap-2 md:px-4">
+    // Simple mode (src/lib/mode.ts): the buttons marked ADV hide (by CSS, from the first paint), and the rest get a
+    // little more room (globals.css, header[data-top-bar]).
+    <header data-top-bar className="flex min-h-14 shrink-0 items-center gap-0 border-b border-line bg-panel px-2 pt-[env(safe-area-inset-top)] desk:gap-2 md:px-4">
       <button
         type="button"
         onClick={onOpenLibrary}
@@ -97,15 +100,34 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
             <span className="sr-only xl:not-sr-only">Articles</span>
           </Link>
         )}
+        {/* The Study lab (my brother, Nov 28): a visible tab, but its pages stay out of search (noindex, not in the
+            sitemap). Verses Across only (on Library Across the lab's pages don't exist). From 1024px up: at 768-1023
+            the bar is full, so there it's in the left menu's links (sidebar.tsx); on a phone, in the More sheet. */}
+        {SITE_SIDE === "scriptures" && (
+          <Link
+            href="/study-lab"
+            title="Study lab: deeper ways into the texts, being tried out"
+            className={`${ADV} hidden h-11 items-center gap-2 rounded-lg border border-line bg-raised px-3 text-sm text-muted hover:text-ink lg:flex`}
+          >
+            <FlaskIcon width={18} height={18} />
+            <span className="sr-only xl:not-sr-only">Study lab</span>
+          </Link>
+        )}
       </Group>
       <Divider />
       <Group label="Progress, plans, goals and reading together">
-        <ProgressButton />
+        <span className={`${ADV} contents`}>
+          <ProgressButton />
+        </span>
         <PanelButton id="plans" label="Plans and goals" title="Plans & Goals: reading plans and daily goals" icon={<CalendarIcon />} className="hidden desk:flex" />
         {/* Study groups straight to their panel, and Read together (share this spot) on its own button beside it
             (my brother's ticket 62f7e444, Nov 23; they had been one menu since hub 1e79e2c3) */}
-        {wideBar && <GroupsButton />}
-        <span className="hidden desk:flex">
+        {wideBar && (
+          <span className={`${ADV} contents`}>
+            <GroupsButton />
+          </span>
+        )}
+        <span className={`${ADV} hidden desk:flex`}>
           <TopPopover label="Read together: share this page" title="Read together: send a link to this exact spot" icon={<ShareIcon />}>
             <ReadTogether />
           </TopPopover>
@@ -114,7 +136,8 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
       <Divider />
       <Group label="Listen and ask">
         <ListenTopButton />
-        <span className="hidden desk:contents">
+        {/* (Simple mode keeps Ask AI as one button in a verse's menu: "Ask about this verse") */}
+        <span className={`${ADV} hidden desk:contents`}>
           <AiButton />
         </span>
       </Group>
@@ -129,6 +152,7 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
         <Group label="More">
           <ThemeToggle />
           <TopPopover label="Display options" title={SITE_SIDE === "library" ? "Saved setups, swiping, offline and more" : "Saved setups, words of Jesus in red, swiping, offline and more"} icon={<SlidersIcon />}>
+            <ModeControl />
             {/* the whole app's zoom (hub c3ae6ef4) */}
             <div className="flex items-center justify-between gap-3">
               <span className="text-sm font-medium">Zoom</span>
@@ -158,6 +182,10 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
       <MoreSheet />
     </header>
   );
+}
+
+function SetupsHint() {
+  return useMode().simple ? null : <p className="px-2 text-xs text-faint">Saved setups (your favourite sets of versions) are in Display options.</p>;
 }
 
 function Group({ label, children }: { label: string; children: React.ReactNode }) {
@@ -230,7 +258,7 @@ function VersionsPopover({ count }: { count: number }) {
       >
         <LanguagesIcon width={18} height={18} className="text-accent" />
         <span className="hidden xl:inline">Versions</span>
-        <span className="rounded-full bg-accent-soft px-1.5 text-xs font-semibold tabular-nums text-accent">{count}</span>
+        <span className="adv-only rounded-full bg-accent-soft px-1.5 text-xs font-semibold tabular-nums text-accent">{count}</span>
       </button>
       {open && (
         <div
@@ -240,7 +268,7 @@ function VersionsPopover({ count }: { count: number }) {
         >
           <div className="min-h-0 space-y-4 overflow-y-auto overscroll-contain px-3 py-4">
             <VersionChooser />
-            <p className="px-2 text-xs text-faint">Saved setups (your favourite sets of versions) are in Display options.</p>
+            <SetupsHint />
           </div>
           <span aria-hidden className="fade-edge fade-top" />
           <span aria-hidden className="fade-edge fade-bottom" />

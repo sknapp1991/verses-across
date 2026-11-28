@@ -81,6 +81,8 @@ function MenuBody({
   const ai = useAiChat();
   const privateMode = usePrivate(); // no "Ask in ChatGPT / Claude" links either: they send the verse to another site
   const settings = useSettings();
+  // Simple mode (src/lib/mode.ts): no Interlinear, and Ask AI is one button, "Ask about this verse"
+  const simple = settings.uiMode === "simple";
   const highlight = getItem("highlight", r)?.color;
   const myColours = highlightColours(settings.highlightExtra);
   const fav = !!getItem("favorite", r);
@@ -312,7 +314,7 @@ function MenuBody({
           <button type="button" onClick={image} disabled={drawing} className={`${pill} border-line disabled:opacity-60`}>
             <ImageIcon width={18} height={18} /> {drawing ? "Drawing…" : "Picture"}
           </button>
-          {hasInterlinear(r.work, r.book) && (
+          {!simple && hasInterlinear(r.work, r.book) && (
             <button
               type="button"
               onClick={() => {
@@ -347,7 +349,20 @@ function MenuBody({
           />
         </label>
 
-        {features.askInExternal && !privateMode && (
+        {simple && features.askInExternal && !privateMode && ai.ready && (
+          <button
+            type="button"
+            onClick={() => {
+              saveIfChanged();
+              askAboutVerse({ reference, at: { work: r.work, book: r.book, chapter: r.chapter, verse: r.verse }, texts: texts.map(({ abbr, name, language, text }) => ({ abbr, name, language, text })) });
+              closeVerseMenu();
+            }}
+            className={`${pill} w-full border-line font-medium`}
+          >
+            <SparkIcon width={18} height={18} /> Ask about this verse
+          </button>
+        )}
+        {!simple && features.askInExternal && !privateMode && (
           <div className="space-y-2">
             <span className="text-xs font-semibold uppercase tracking-wide text-faint">{ai.ready ? "Ask AI" : "Ask in…"}</span>
             <input

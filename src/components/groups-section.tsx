@@ -40,6 +40,7 @@ import { useGroupsUnread } from "@/lib/group-unread";
 import { ALL_BADGES } from "@/lib/achievements";
 import { fmtDuration } from "@/lib/activity";
 import { closePanel, openPanel, toast } from "@/lib/ui-store";
+import { isSimple, setMode } from "@/lib/mode";
 import { CloseIcon, UsersIcon } from "./icons";
 import { Modal } from "./modal";
 import { Qr } from "./qr";
@@ -183,7 +184,11 @@ function JoinForm({ onDone, code }: { onDone: () => void; code?: string }) {
         const r = await joinGroup(input, me);
         setBusy(false);
         if (r) return setErr(r);
-        toast("You joined the group");
+        // Simple mode has no study groups (src/lib/mode.ts): joining one switches back to Advanced to show it
+        if (isSimple()) {
+          setMode("advanced");
+          toast("You joined the group. Switched to Advanced to show your group.", 5000);
+        } else toast("You joined the group");
         onDone();
         openPanel("groups");
       }}

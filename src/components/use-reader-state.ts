@@ -11,6 +11,8 @@ import {
   type BookRef,
 } from "@/lib/catalog";
 import { updateSettings, useSettings } from "@/lib/settings";
+import { useMode } from "@/lib/mode";
+import { mergeIntoSaved, simpleVersions } from "@/lib/mode-versions";
 
 /**
  * The chapter in the address bar, read directly. Offline, a chapter never opened before is shown by the
@@ -31,7 +33,10 @@ function addressSnapshot(): Loc | null {
 }
 const noSubscribe = () => () => {};
 
-/** Current location (from the URL path) and selected versions (from ?v=, else saved, else defaults). */
+/**
+ * Current location (from the URL path) and selected versions (from ?v=, else saved, else defaults). `versions` are the
+ * ones shown (only the first in Simple mode); `allVersions` every one chosen.
+ */
 export function useReaderState() {
   const routerParams = useParams<{ work?: string; book?: string; chapter?: string }>();
   const routerSearch = useSearchParams();
@@ -59,28 +64,37 @@ export function useReaderState() {
   const vParam = search.get("v");
   const savedForWork = settings.versions[work];
 
-  const versions = useMemo(() => {
+  // Simple mode (src/lib/mode.ts; read from html[data-mode] on the first render, so one column from the start)
+  const { simple } = useMode();
+  const { versions, allVersions } = useMemo(() => {
     // The user's own order (URL, else saved) is kept as-is; only the defaults use catalog order.
     const fromUrl = parseVersionParam(work, vParam);
-    if (fromUrl.length) return fromUrl;
     const saved = parseVersionParam(work, savedForWork?.join(","));
-    if (saved.length) return saved;
-    const defaults = DEFAULT_VERSIONS[work] ?? versionsForWork(work).slice(0, 1).map((v) => v.id);
-    return sortVersions(defaults);
-  }, [work, vParam, savedForWork]);
+    const defaults = sortVersions(DEFAULT_VERSIONS[work] ?? versionsForWork(work).slice(0, 1).map((v) => v.id));
+    // Simple: one version shown, and the full list is the SAVED one (a Simple link's ?v=kjv never stands in for it;
+    // lib/mode-versions.ts). Picking a version there only moves it to the front of that list.
+    if (simple) {
+      const s = simpleVersions(fromUrl, saved, defaults);
+      return { versions: s.shown, allVersions: s.full };
+    }
+    const all = fromUrl.length ? fromUrl : saved.length ? saved : defaults;
+    return { versions: all, allVersions: all };
+  }, [work, vParam, savedForWork, simple]);
 
+  /** `keepSaved`: an edit in the version chooser; an address with one version doesn't replace a longer saved list. */
   const setVersions = useCallback(
-    (ids: string[]) => {
+    (ids: string[], opts?: { keepSaved?: boolean }) => {
       const next = [...new Set(ids)];
       if (!next.length) return;
-      updateSettings({ versions: { ...settings.versions, [work]: next } });
+      const toSave = opts?.keepSaved ? mergeIntoSaved(next, parseVersionParam(work, vParam), parseVersionParam(work, settings.versions[work]?.join(","))) : next;
+      updateSettings({ versions: { ...settings.versions, [work]: toSave } });
       // The address bar's path (offline, the router may describe a stand-in page: see addressSnapshot).
       router.replace(`${differs ? window.location.pathname : pathname}?v=${next.join(",")}${window.location.hash}`, { scroll: false });
     },
-    [router, pathname, differs, settings.versions, work],
+    [router, pathname, differs, settings.versions, work, vParam],
   );
 
   /** The home page (/read, inside the shell): no chapter is open, so nothing may be recorded as read. */
   const home = pathname === "/read" || pathname === "/read/";
-  return { ref, entry, versions, setVersions, home };
+  return { ref, entry, versions, allVersions, setVersions, home };
 }

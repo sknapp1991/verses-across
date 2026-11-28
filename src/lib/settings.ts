@@ -137,7 +137,13 @@ export type Settings = {
   setups: Setup[];
   /** The saved setup last switched to (so changes can be saved back into it). */
   activeSetup: string | null;
+  /**
+   * Simple or Advanced (my brother, Nov 28): Simple hides the study tools (src/lib/mode.ts); nothing is deleted.
+   * Per device (not synced). Read before the first paint too (theme-script.ts sets html[data-mode]).
+   */
+  uiMode: UiMode;
 };
+export type UiMode = "advanced" | "simple";
 
 export const FONT_MIN = 10;
 export const FONT_MAX = 32;
@@ -213,6 +219,7 @@ const DEFAULTS: Settings = {
   textContrast: "normal",
   setups: [],
   activeSetup: null,
+  uiMode: "advanced",
 };
 
 const num = (v: unknown, lo: number, hi: number) =>
@@ -284,6 +291,7 @@ function read(): Settings {
         ? p.setups.filter((x): x is Setup => !!x && typeof x.name === "string" && Array.isArray(x.versions)).slice(0, 30)
         : [],
       activeSetup: typeof p.activeSetup === "string" ? p.activeSetup : null,
+      uiMode: (p as { uiMode?: unknown }).uiMode === "simple" ? "simple" : "advanced",
     };
   } catch {
     return DEFAULTS;

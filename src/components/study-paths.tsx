@@ -1,6 +1,6 @@
 "use client";
 /**
- * Study paths (hidden page /study-paths, part of the Study lab): guided four-week courses that read across
+ * Study paths (/study-paths, part of the Study lab): guided four-week courses that read across
  * traditions. A path shows its weeks and days with ticks, a progress bar, "Start this path" (keeps the start date)
  * and "Today" (the first day not done yet). A day shows its readings (links into the reader), a short note on why
  * they sit together, one reflection question with a private answer box, and a "Done" tick. Each week has a folded

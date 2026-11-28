@@ -4,9 +4,9 @@ import { SITE_SIDE } from "@/lib/site";
 import { LearnAlphabets } from "@/components/learn-alphabets";
 
 /**
- * Learn the alphabets (a hidden study page, reached from /study-lab): a short course in the Hebrew, Greek and Arabic
- * alphabets that ends with reading Genesis 1:1, John 1:1 and the Quran's first verse. Not linked from the site, not in
- * the sitemap, not indexed.
+ * Learn the alphabets (a Study lab page): a short course in the Hebrew, Greek and Arabic alphabets that ends with
+ * reading Genesis 1:1, John 1:1 and the Quran's first verse. Linked from the top bar's Study lab tab (Nov 28); still
+ * noindex and not in the sitemap.
  */
 export const metadata: Metadata = {
   title: "Learn the alphabets",

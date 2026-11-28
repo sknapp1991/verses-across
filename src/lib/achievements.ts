@@ -8,6 +8,7 @@ import { dayKey, streaks, totals, type Activity } from "./activity";
 import { findBook, scriptureShelves } from "./catalog";
 import { shelvesOf } from "./side";
 import { SITE_SIDE } from "./site";
+import { LAB_BADGES, LAB_EARNED, LAB_EVENT } from "./lab-badges";
 
 /** This site's shelves: the scriptures on Verses Across, the books on Library Across (collections and breadth count these). */
 const siteShelves = shelvesOf(SITE_SIDE);
@@ -58,10 +59,12 @@ export type Stats = {
   groups: number;
   /** Books a study group of mine finished together while I was in it (hub a92da77c). */
   groupBooks: number;
+  /** Study lab badges earned (lab-badges.ts; shown in Progress on Verses Across, my brother Nov 28). */
+  labBadges: number;
 };
 
-export type DeviceCounts = { articlesRead: number; articlesDeep: number; reflections: number; groups: number; groupBooks: number };
-const NO_COUNTS: DeviceCounts = { articlesRead: 0, articlesDeep: 0, reflections: 0, groups: 0, groupBooks: 0 };
+export type DeviceCounts = { articlesRead: number; articlesDeep: number; reflections: number; groups: number; groupBooks: number; labBadges: number };
+const NO_COUNTS: DeviceCounts = { articlesRead: 0, articlesDeep: 0, reflections: 0, groups: 0, groupBooks: 0, labBadges: 0 };
 /** Sent when an article is ticked, a reflection saved, or a study group joined or left (badges update at once). */
 export const PROGRESS_EVENT = "va-progress";
 export const progressChanged = () => typeof window !== "undefined" && window.dispatchEvent(new Event(PROGRESS_EVENT));
@@ -69,9 +72,11 @@ export const progressChanged = () => typeof window !== "undefined" && window.dis
 export const deviceCountsKey = () => JSON.stringify(deviceCounts());
 export function subscribeDeviceCounts(f: () => void) {
   window.addEventListener(PROGRESS_EVENT, f);
+  window.addEventListener(LAB_EVENT, f);
   window.addEventListener("storage", f);
   return () => {
     window.removeEventListener(PROGRESS_EVENT, f);
+    window.removeEventListener(LAB_EVENT, f);
     window.removeEventListener("storage", f);
   };
 }
@@ -92,7 +97,11 @@ export function deviceCounts(): DeviceCounts {
   const answers = (read("va-article-answers:v1") ?? {}) as Record<string, string>;
   const groups = read("va-groups:v1");
   const finished = read("va-group-finished:v1"); // (groups.ts records them as it loads each group)
+  // Study lab badges once earned stay earned (lab-badges.ts keeps them, and sync carries them), so this only grows
+  const lab = read(LAB_EARNED);
+  const labEarned = lab && typeof lab === "object" ? (lab as Record<string, unknown>) : {};
   return {
+    labBadges: LAB_BADGES.filter((b) => typeof labEarned[b.id] === "string").length,
     groupBooks: Array.isArray(finished) ? finished.length : 0,
     articlesRead: depths.reduce((a, b) => a + b, 0),
     articlesDeep: depths.filter((n) => n >= 3).length,
@@ -348,7 +357,7 @@ export const earnedEverywhere = (s: Stats) => ALL_BADGES.filter((b) => earned(b,
 
 export const MAX_LEVEL = 60;
 /** Experience for everything counted: reading, listening, studying, notes, badges, plans and goals. */
-export const XP_RULES: { label: string; xp: number; of: (s: Stats) => number }[] = [
+export const XP_RULES: { label: string; xp: number; of: (s: Stats) => number; vaOnly?: boolean }[] = [
   { label: "each verse read", xp: 1, of: (s) => s.verses },
   { label: "each chapter read", xp: 10, of: (s) => s.chaptersRead },
   { label: "each chapter heard", xp: 10, of: (s) => s.chaptersHeard },
@@ -364,6 +373,9 @@ export const XP_RULES: { label: string; xp: number; of: (s: Stats) => number }[]
   { label: "each goal reached", xp: 50, of: (s) => s.goalsMet },
   { label: "each reading plan finished", xp: 500, of: (s) => s.plansDone },
   { label: "each badge", xp: 100, of: (s) => earnedEverywhere(s).length },
+  // The Study lab's badges (Nov 28): the same 100 as any badge. Only adds XP, so no reader's level goes down. Counted
+  // on both sites (the level is the same everywhere); the line shows only on Verses Across, where the lab is.
+  { label: "each Study lab badge", xp: 100, of: (s) => s.labBadges ?? 0, vaOnly: true },
 ];
 export const xpOf = (s: Stats) => XP_RULES.reduce((n, r) => n + r.xp * r.of(s), 0);
 

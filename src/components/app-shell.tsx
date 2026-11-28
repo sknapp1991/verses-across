@@ -25,6 +25,7 @@ import { InterlinearPanel } from "./interlinear-panel";
 import { PlansPanel } from "./plans-panel";
 import { DockPanelContext } from "./panel-header";
 import { CalendarIcon, CloseIcon, LibraryIcon, SearchIcon, UsersIcon } from "./icons";
+import { SIMPLE_HIDDEN_PANELS, useMode, useModeSync } from "@/lib/mode";
 
 /** Keeps the <html> dark class in sync with the saved theme (and the OS when "system"), and the app's Zoom (--zoom). */
 function useThemeSync() {
@@ -47,6 +48,7 @@ function useThemeSync() {
 export function AppShell({ children }: { children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   useThemeSync();
+  useModeSync();
   useTabsSync();
   const { panel, toast, tabs } = useUi();
   const wide = useMediaQuery(WIDE_QUERY, true);
@@ -76,7 +78,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="flex h-app flex-col">
       <BackupNudge />
       <TopBar onOpenLibrary={() => setDrawerOpen(true)} menuOnDesk={listFolded} />
-      {/* (the slot keeps the bar's room until it shows: globals.css, .tabbar-slot) */}
+      {/* (the slot keeps the bar's room until it shows: globals.css, .tabbar-slot; Simple mode hides it: one book at a time) */}
       <div className="tabbar-slot shrink-0">
         <TabBar />
       </div>
@@ -182,6 +184,8 @@ const PANEL_ICON: Record<DockId, React.ReactNode> = {
 type DockId = PanelId | "xref";
 
 function PanelBody({ panel, onNavigate }: { panel: DockId; onNavigate?: () => void }) {
+  const { simple } = useMode();
+  if (simple && (SIMPLE_HIDDEN_PANELS as DockId[]).includes(panel)) return null; // (closed by useModeSync)
   if (panel === "search") return <SearchPanel onNavigate={onNavigate} />;
   if (panel === "progress") return <ProgressPanel />;
   if (panel === "plans") return <PlansPanel onNavigate={onNavigate} />;
@@ -200,13 +204,15 @@ function PanelBody({ panel, onNavigate }: { panel: DockId; onNavigate?: () => vo
 function Dock() {
   const { panel, tabs, split: splitSetting, xrefActive, shownN, shownAt } = useUi();
   const { xrefMode, panelWidth } = useSettings();
+  const { simple } = useMode();
   const huge = useMediaQuery("(min-width: 1800px)", false);
   // Side by side: panels folded up to their title bar (the others share the room).
   // Each folded panel with the count it was folded at: a panel asked to show after that (its button, a
   // search, a verse's cross references) is open again.
   const [foldedAt, setFoldedAt] = useState<Partial<Record<DockId, number>>>({});
   const folded = (Object.keys(foldedAt) as DockId[]).filter((id) => (foldedAt[id] ?? -1) >= (shownAt[id] ?? 0));
-  const all: DockId[] = xrefMode ? [...tabs, "xref"] : tabs;
+  const open = simple ? tabs.filter((t) => !SIMPLE_HIDDEN_PANELS.includes(t)) : tabs;
+  const all: DockId[] = xrefMode ? [...open, "xref"] : open;
   // Side by side needs two panels; with one left it shows as a plain panel (the setting is kept).
   const split = splitSetting && all.length > 1;
   if (!all.length) return null;

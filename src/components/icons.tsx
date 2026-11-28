@@ -57,6 +57,10 @@ export const BookIcon = (p: P) => (
 export const ArticlesIcon = (p: P) => (
   <svg {...base(p)}><path d="M6 3h9l4 4v14H6z" /><path d="M15 3v4h4" /><path d="M9 11h7M9 14.5h7M9 18h4" /></svg>
 );
+/** The Study lab (a flask). */
+export const FlaskIcon = (p: P) => (
+  <svg {...base(p)}><path d="M9.5 3h5M10 3v6.2L4.8 18.4A1.8 1.8 0 0 0 6.4 21h11.2a1.8 1.8 0 0 0 1.6-2.6L14 9.2V3" /><path d="M7.2 15h9.6" /></svg>
+);
 export const CheckIcon = (p: P) => (
   <svg {...base(p)}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
