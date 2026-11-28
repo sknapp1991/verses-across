@@ -34,7 +34,12 @@ type R2 = {
 /** TESTER_EMAILS (secret, comma-separated): testers (hub 94dcc186). They see only their own tickets, Test & chat; what
  * they send waits as Pending until a team member approves it, and Claude builds nothing Pending. */
 /** BADGE_SIGNING_KEY (secret): the private half of the badge key pair, a P-256 JWK as a JSON string (see Badges below). */
-type Env = { DB: D1; SITE_DB: D1; MEDIA: R2; TEAM_DOMAIN: string; POLICY_AUD: string; TEAM_EMAILS?: string; TESTER_EMAILS?: string; OWNER_EMAIL?: string; CLAUDE_TOKEN_ID?: string; REPO: string; SITE: string; CERTS_URL?: string; BADGE_SIGNING_KEY?: string };
+/** CF_ANALYTICS_TOKEN (secret) + CF_ACCOUNT_ID (secret or var): read-only Web Analytics for the Analytics tab (README). */
+type Env = { DB: D1; SITE_DB: D1; MEDIA: R2; TEAM_DOMAIN: string; POLICY_AUD: string; TEAM_EMAILS?: string; TESTER_EMAILS?: string; OWNER_EMAIL?: string; CLAUDE_TOKEN_ID?: string; REPO: string; SITE: string; CERTS_URL?: string; BADGE_SIGNING_KEY?: string;
+  // Analytics (Nov 28): the site's sync bucket, LIST ONLY: never get/put/delete user sync data (study groups are
+  // counted from the key list, never opened); and Web Analytics
+  SYNC?: { list(o: { prefix: string; limit?: number; cursor?: string }): Promise<{ objects: { key: string; uploaded: Date }[]; truncated: boolean; cursor?: string }> };
+  CF_ANALYTICS_TOKEN?: string; CF_ACCOUNT_ID?: string; RUM_SITE_TAG?: string; CF_GRAPHQL_URL?: string };
 
 const TYPES = new Set(["Bug", "Idea", "Content", "Question"]);
 /** Open: New, Seen, Working, Question, Reopened. History: Live (shipped), Done (closed), Roadmap (later).
@@ -264,6 +269,9 @@ export default {
         if (r && m === "POST") return revokeBadge(env, me, r[1]);
         return bad("Not found", 404);
       }
+
+      // Analytics (Nov 28): Skylar and his brother; Claude's token may read it too (read-only). Testers never get here.
+      if (path === "/api/analytics" && m === "GET") return approver || me === "claude" ? analytics(env) : bad("Only Skylar or his brother", 403);
 
       // Site health, the audit list and backups (HB5, HB6)
       if (path === "/api/health" && m === "GET") return health(env);
@@ -983,7 +991,7 @@ async function audit(env: Env) {
  * (badges_issued, and a line in decisions). Revoking writes the id to the site's database (badge_revoked), read by
  * GET /api/badges/revoked.
  */
-const BADGE_KINDS: Record<string, string> = { steward: "Steward", moderator: "Moderator", partner: "Partner", tester: "Tester", founder: "Founder" };
+const BADGE_KINDS: Record<string, string> = { steward: "Steward", moderator: "Moderator", partner: "Partner", tester: "Tester", publisher: "Publisher", founder: "Founder" };
 
 let badgesReady: Promise<unknown> | null = null;
 const ensureBadges = (env: Env) =>
@@ -1067,6 +1075,195 @@ async function revokeBadge(env: Env, me: string, id: string) {
     logged(env, `badge:${id}`, "Revoked", `${BADGE_KINDS[row.badge] ?? row.badge} of ${row.name}`, me, t),
   ]);
   return json({ ok: true, revoked: t });
+}
+
+/* ---------------- Analytics (Nov 28, my brother's ask): how many PEOPLE use the site ---------------- */
+
+/**
+ * Approvers (Skylar and his brother) and Claude's token can read this; testers can't. Aggregates only: no IPs, no
+ * per-person rows, and nothing new is collected on the site. Four sources:
+ *  1. Visitors: Cloudflare Web Analytics (the browser beacon, which most bots don't run), read with the GraphQL
+ *     Analytics API (account-level dataset rumPageloadEventsAdaptiveGroups). Needs CF_ANALYTICS_TOKEN (secret, a token
+ *     with Account > Account Analytics > Read only) and CF_ACCOUNT_ID; RUM_SITE_TAG (a var) picks the site.
+ *     visits = sum.visits, pageviews = count.
+ *  2. Reading: the site's anonymous daily totals (SITE_DB daily). /api/count skips known crawlers since Nov 27.
+ *  3. Study groups: only the LIST of keys in the sync bucket (group/<gid>/<member id>, groupchat/<gid>) and their
+ *     upload times. Nothing is opened: group content is end-to-end encrypted and stays unread.
+ *  4. Website feedback received (feedback_queue), counts only.
+ * The whole answer is cached for 10 minutes (Cache API); a Cloudflare error isn't cached.
+ */
+const BOTS_SKIPPED_SINCE = "2026-11-27";
+const ANALYTICS_TTL = 600;
+const ANALYTICS_CACHE = "https://hub.cache/analytics/v1";
+const HEX32 = /^[a-f0-9]{32}$/;
+
+/** Wall-clock parts of a moment in Eastern time (Intl knows the clock changes). */
+function etParts(at: Date) {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" })
+      .formatToParts(at)
+      .map((x) => [x.type, x.value]),
+  );
+  return { y: +p.year, mo: +p.month, d: +p.day, wall: Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) };
+}
+/** Midnight today in Eastern time (the team's day), right on clock-change days too. */
+function startOfTodayET(at = new Date()) {
+  const { y, mo, d } = etParts(at);
+  const midnightWall = Date.UTC(y, mo - 1, d);
+  // first guess with today's offset, then once more with the offset AT that guess (differs only on a clock-change day)
+  let guess = midnightWall - (etParts(at).wall - Math.floor(at.getTime() / 1000) * 1000);
+  guess = midnightWall - (etParts(new Date(guess)).wall - guess);
+  return new Date(guess);
+}
+
+/** The GraphQL address: Cloudflare's, or a fake one on this PC for local tests (like CERTS_URL). The token is never
+ * sent anywhere else. */
+const graphqlUrl = (env: Env) => (env.CF_GRAPHQL_URL && /^http:\/\/127\.0\.0\.1:\d+\//.test(env.CF_GRAPHQL_URL) ? env.CF_GRAPHQL_URL : "https://api.cloudflare.com/client/v4/graphql");
+
+type RumGroup = { count?: number; sum?: { visits?: number }; dimensions?: Record<string, string> };
+type Visitors =
+  | { ready: false; why: "token" | "account" | "error"; error?: string }
+  | { ready: true; today: Tot; week: Tot; prevWeek: Tot; month: Tot; days: { day: string; visits: number; pageviews: number }[]; pages: Named[]; countries: Named[]; devices: Named[] };
+type Tot = { visits: number; pageviews: number };
+type Named = { name: string; visits: number; pageviews: number };
+/** A section that couldn't be loaded says so (never as zeros), and the answer isn't cached. */
+type Failed = { ready: false; error: string };
+const failed = (what: string, e: unknown): Failed => (console.warn(`analytics: ${what}`, (e as Error)?.message), { ready: false, error: "couldn't load" });
+
+async function visitors(env: Env): Promise<Visitors> {
+  if (!env.CF_ANALYTICS_TOKEN) return { ready: false, why: "token" };
+  const account = (env.CF_ACCOUNT_ID ?? "").trim();
+  const site = (env.RUM_SITE_TAG ?? "").trim();
+  if (!HEX32.test(account) || !HEX32.test(site)) return { ready: false, why: "account" };
+  const t = new Date();
+  const ago = (d: number) => new Date(t.getTime() - d * 86_400_000).toISOString();
+  // values are checked above (hex) or made here (ISO times), so they can sit in the query text.
+  // Bots: the beacon only runs in browsers that run scripts, so most bots never appear. Whether this dataset also has a
+  // bot dimension to filter on isn't documented; check the first live answer (schema introspection) before adding one.
+  const range = (from: string, to = t.toISOString()) => `filter: { AND: [{ datetime_geq: "${from}", datetime_leq: "${to}" }, { siteTag: "${site}" }] }`;
+  const r30 = range(ago(30));
+  const query = `{ viewer { accounts(filter: { accountTag: "${account}" }) {
+    today: rumPageloadEventsAdaptiveGroups(limit: 1, ${range(startOfTodayET(t).toISOString())}) { count sum { visits } }
+    week: rumPageloadEventsAdaptiveGroups(limit: 1, ${range(ago(7))}) { count sum { visits } }
+    prevWeek: rumPageloadEventsAdaptiveGroups(limit: 1, ${range(ago(14), ago(7))}) { count sum { visits } }
+    month: rumPageloadEventsAdaptiveGroups(limit: 1, ${r30}) { count sum { visits } }
+    days: rumPageloadEventsAdaptiveGroups(limit: 40, ${r30}, orderBy: [date_ASC]) { count sum { visits } dimensions { date } }
+    pages: rumPageloadEventsAdaptiveGroups(limit: 10, ${r30}, orderBy: [count_DESC]) { count sum { visits } dimensions { requestPath } }
+    countries: rumPageloadEventsAdaptiveGroups(limit: 5, ${r30}, orderBy: [sum_visits_DESC]) { count sum { visits } dimensions { countryName } }
+    devices: rumPageloadEventsAdaptiveGroups(limit: 5, ${r30}, orderBy: [sum_visits_DESC]) { count sum { visits } dimensions { deviceType } }
+  } } }`;
+  const res = await fetch(graphqlUrl(env), {
+    method: "POST",
+    headers: { authorization: `Bearer ${env.CF_ANALYTICS_TOKEN}`, "content-type": "application/json", accept: "application/json" },
+    body: JSON.stringify({ query }),
+  });
+  const j = (await res.json().catch(() => null)) as { data?: { viewer?: { accounts?: Record<string, RumGroup[]>[] } }; errors?: { message?: string }[] | null } | null;
+  const a = j?.data?.viewer?.accounts?.[0];
+  if (!res.ok || !a || j?.errors?.length) {
+    const error = clip(j?.errors?.[0]?.message ?? `HTTP ${res.status}`, 200);
+    console.warn("analytics: Cloudflare said", error);
+    return { ready: false, why: "error", error };
+  }
+  const tot = (g?: RumGroup[]): Tot => ({ visits: Number(g?.[0]?.sum?.visits ?? 0), pageviews: Number(g?.[0]?.count ?? 0) });
+  const rows = (g: RumGroup[] | undefined, dim: string): Named[] =>
+    (g ?? []).map((x) => ({ name: String(x.dimensions?.[dim] ?? "") || "(unknown)", visits: Number(x.sum?.visits ?? 0), pageviews: Number(x.count ?? 0) }));
+  return {
+    ready: true,
+    today: tot(a.today),
+    week: tot(a.week),
+    prevWeek: tot(a.prevWeek),
+    month: tot(a.month),
+    days: rows(a.days, "date").map((d) => ({ day: d.name, visits: d.visits, pageviews: d.pageviews })),
+    pages: rows(a.pages, "requestPath"),
+    countries: rows(a.countries, "countryName"),
+    devices: rows(a.devices, "deviceType"),
+  };
+}
+
+/** The site's anonymous reading totals, 7 and 30 days (UTC days, today included). A database error throws. */
+async function reading(env: Env) {
+  // the "*" row is the event itself (one per chapter view however many versions were open); articles have no "*" row
+  const [totals, works, articles] = await Promise.all([
+    env.SITE_DB.prepare(
+      "SELECT kind, SUM(CASE WHEN day >= date('now', '-6 day') THEN n ELSE 0 END) AS week, SUM(n) AS month FROM daily WHERE day >= date('now', '-29 day') AND (version = '*' OR kind = 'article') GROUP BY kind",
+    ).all<{ kind: string; week: number; month: number }>(),
+    env.SITE_DB.prepare("SELECT work, SUM(n) AS n FROM daily WHERE kind = 'view' AND version = '*' AND day >= date('now', '-29 day') GROUP BY work ORDER BY n DESC LIMIT 8").all<{ work: string; n: number }>(),
+    env.SITE_DB.prepare("SELECT version AS slug, SUM(n) AS n FROM daily WHERE kind = 'article' AND day >= date('now', '-29 day') GROUP BY version ORDER BY n DESC LIMIT 5").all<{ slug: string; n: number }>(),
+  ]);
+  const by = Object.fromEntries(totals.results.map((r) => [r.kind, { week: Number(r.week ?? 0), month: Number(r.month ?? 0) }]));
+  const k = (kind: string) => by[kind] ?? { week: 0, month: 0 };
+  return {
+    ready: true as const,
+    chapters: k("view"),
+    plays: k("play"),
+    downloads: k("download"),
+    articles: k("article"),
+    topWorks: works.results.map((w) => ({ work: w.work, n: Number(w.n) })),
+    topArticles: articles.results.map((a) => ({ slug: a.slug, n: Number(a.n) })),
+  };
+}
+
+/**
+ * Study groups, counted from the sync bucket's key list and upload times only.
+ * SYNC IS LIST ONLY: never get/put/delete user sync data (it's people's own synced data and end-to-end encrypted
+ * group content). test.mjs checks that env.SYNC is only ever used with .list(.
+ * A group counts once it has at least one member card (group/<gid>/<64-hex member id>).
+ */
+async function groups(env: Env) {
+  if (!env.SYNC) return { ready: false as const, error: "no SYNC binding" };
+  const HEX64 = /^[a-f0-9]{64}$/;
+  const last = new Map<string, number>(); // group id -> its latest change (a member's card, its details, roles or its chat)
+  const people = new Map<string, number>(); // group id -> member cards
+  const walk = async (prefix: string, each: (rest: string, at: number) => void) => {
+    let cursor: string | undefined;
+    for (let page = 0; page < 30; page++) {
+      const r = await env.SYNC!.list({ prefix, limit: 1000, cursor }); // LIST ONLY
+      for (const o of r.objects) each(o.key.slice(prefix.length), new Date(o.uploaded).getTime());
+      if (!r.truncated || !r.cursor) return true;
+      cursor = r.cursor;
+    }
+    return false; // stopped at 30,000 keys
+  };
+  const complete = await walk("group/", (rest, at) => {
+    const [gid, id] = rest.split("/");
+    if (!gid || !HEX64.test(gid)) return;
+    last.set(gid, Math.max(last.get(gid) ?? 0, at));
+    if (id && HEX64.test(id)) people.set(gid, (people.get(gid) ?? 0) + 1);
+  });
+  await walk("groupchat/", (gid, at) => {
+    if (last.has(gid)) last.set(gid, Math.max(last.get(gid) ?? 0, at));
+  });
+  const real = [...people.keys()];
+  const since = (d: number) => real.filter((gid) => (last.get(gid) ?? 0) >= Date.now() - d * 86_400_000).length;
+  return { ready: true as const, groups: real.length, members: [...people.values()].reduce((s, n) => s + n, 0), active7: since(7), active30: since(30), complete };
+}
+
+/** Website feedback received in 30 days (counts only), and how much of it the spam check caught. A database error throws. */
+async function feedbackCounts(env: Env) {
+  const row = await env.SITE_DB.prepare(
+    "SELECT SUM(CASE WHEN spam = 0 THEN 1 ELSE 0 END) AS real, SUM(CASE WHEN spam = 0 THEN 0 ELSE 1 END) AS spam FROM feedback_queue WHERE received >= strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-30 day')",
+  ).first<{ real: number | null; spam: number | null }>();
+  return { ready: true as const, month: Number(row?.real ?? 0), spam: Number(row?.spam ?? 0) };
+}
+
+async function analytics(env: Env) {
+  const cache = (globalThis as unknown as { caches?: { default?: Cache } }).caches?.default;
+  const key = new Request(ANALYTICS_CACHE + (env.CF_ANALYTICS_TOKEN ? "?rum" : ""));
+  const out = (body: BodyInit | null) => new Response(body, { headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  const hit = await cache?.match(key).catch(() => undefined);
+  if (hit) return out(hit.body);
+  const [v, rd, g, fb] = await Promise.all([
+    visitors(env).catch((e): Visitors => ({ ready: false, why: "error", error: clip((e as Error).message, 200) })),
+    reading(env).catch((e) => failed("reading", e)),
+    groups(env).catch((e) => failed("groups", e)),
+    feedbackCounts(env).catch((e) => failed("feedback", e)),
+  ]);
+  const body = JSON.stringify({ at: now(), cachedFor: ANALYTICS_TTL, botsSkippedSince: BOTS_SKIPPED_SINCE, visitors: v, reading: rd, groups: g, feedback: fb });
+  // kept for 10 minutes only when every section loaded (no token is a fine, steady answer; an error is not)
+  const allLoaded = (v.ready || v.why !== "error") && rd.ready && g.ready && fb.ready;
+  if (cache && allLoaded)
+    await cache.put(key, new Response(body, { headers: { "content-type": "application/json", "cache-control": `max-age=${ANALYTICS_TTL}` } })).catch(() => {});
+  return out(body);
 }
 
 /** Weekly (Sundays): every table of the hub's database, plus the site's feedback queue and reading totals, as one

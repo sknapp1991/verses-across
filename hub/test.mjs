@@ -5,6 +5,9 @@
 //   2. node test.mjs serve        (fake Access signing keys on :8799, and a throwaway badge key in .test-badge.env)
 //   3. npx wrangler dev --local --port 8788 --env-file .dev.vars --env-file .test-badge.env --var CERTS_URL:http://127.0.0.1:8799/certs --var TEAM_EMAILS:owner@example.com,team@example.com --var OWNER_EMAIL:owner@example.com
 //   4. node test.mjs              (runs the checks against :8788)
+// Analytics with a fake Cloudflare answer (served by step 2 on :8799/graphql): add to step 3
+//   --var CF_ANALYTICS_TOKEN:test-token --var CF_ACCOUNT_ID:0123456789abcdef0123456789abcdef --var CF_GRAPHQL_URL:http://127.0.0.1:8799/graphql
+// and run step 4 as `HUB_RUM_MOCK=1 node test.mjs`. Without them, the "no token" fallback is checked.
 // The badge key made here is for this test only (never the real one, which only Skylar makes; see README "Badges").
 import { createServer } from "node:http";
 import { generateKeyPairSync, createSign, randomBytes, webcrypto } from "node:crypto";
@@ -51,6 +54,26 @@ if (process.argv[2] === "serve") {
   const k = key();
   createServer((req, res) => {
     res.setHeader("content-type", "application/json");
+    // a fake Cloudflare GraphQL answer for the Analytics tab (Web Analytics, rumPageloadEventsAdaptiveGroups)
+    if (req.url === "/graphql") {
+      let q = "";
+      req.on("data", (c) => (q += c));
+      req.on("end", () => {
+        const query = JSON.parse(q || "{}").query || "";
+        if (req.headers.authorization !== "Bearer test-token" || !query.includes('siteTag: "456fa8c86b42482e93f2a6acbeae65d8"') || !query.includes('accountTag: "0123456789abcdef0123456789abcdef"'))
+          return res.end(JSON.stringify({ data: null, errors: [{ message: "authentication error" }] }));
+        const g = (count, visits, dimensions) => ({ count, sum: { visits }, ...(dimensions ? { dimensions } : {}) });
+        const day = (d) => new Date(Date.now() - d * 86400000).toISOString().slice(0, 10);
+        res.end(JSON.stringify({ data: { viewer: { accounts: [{
+          today: [g(9, 4)], week: [g(140, 70)], prevWeek: [g(100, 50)], month: [g(535, 188)],
+          days: [g(20, 10, { date: day(1) }), g(9, 4, { date: day(0) })],
+          pages: [g(80, 30, { requestPath: "/" }), g(40, 20, { requestPath: "/read/bible/genesis/1" })],
+          countries: [g(300, 120, { countryName: "US" })],
+          devices: [g(200, 100, { deviceType: "mobile" }), g(100, 50, { deviceType: "desktop" })],
+        }] } }, errors: null }));
+      });
+      return;
+    }
     res.end(JSON.stringify({ keys: [{ ...k.pub, kid: k.kid, alg: "RS256", use: "sig" }] }));
   }).listen(8799, () => console.log("fake Access certs on :8799"));
 } else {
@@ -372,6 +395,36 @@ if (process.argv[2] === "serve") {
   check("the list shows it revoked, by whom", r.body.list.some((b) => b.id === bid1 && b.revoked && b.revoked_by === TEAMMATE));
   r = await J(await call(OWNER, "/api/audit"));
   check("issuing and revoking are in the decisions log", r.body.log.some((d) => d.what === `badge:${bid1}` && d.decision === "Issued") && r.body.log.some((d) => d.what === `badge:${bid1}` && d.decision === "Revoked"));
+
+  // Analytics (Nov 28): approvers and Claude's token read it, testers can't; without CF_ANALYTICS_TOKEN the visitor part
+  // says so, and the rest still comes back (counts only). Local runs have no token, so this is the fallback.
+  check("tester can't see analytics", (await call(TESTER, "/api/analytics")).status === 403);
+  check("outsider can't see analytics", (await call("eve@example.com", "/api/analytics")).status === 403);
+  r = await J(await call(TEAMMATE, "/api/analytics"));
+  const isN = (x) => typeof x === "number" && x >= 0;
+  check("teammate sees analytics", r.status === 200, JSON.stringify(r.body).slice(0, 200));
+  const vi = r.body?.visitors ?? {};
+  if (process.env.HUB_RUM_MOCK) {
+    check("visitors from (fake) Cloudflare: today, 7 days, the 7 before, 30 days", vi.ready === true && vi.today.visits === 4 && vi.week.visits === 70 && vi.week.pageviews === 140 && vi.prevWeek.visits === 50 && vi.month.visits === 188, JSON.stringify(vi).slice(0, 200));
+    check("visitors: days, top pages, countries, devices", vi.days?.length === 2 && vi.days[1].visits === 4 && vi.pages?.[0]?.name === "/" && vi.countries?.[0]?.name === "US" && vi.devices?.length === 2);
+  } else check("no token: visitors say they need it", vi.ready === false && vi.why === "token");
+  const rd = r.body?.reading ?? {};
+  check("reading totals: 7 and 30 days per kind", ["chapters", "plays", "downloads", "articles"].every((k) => isN(rd[k]?.week) && isN(rd[k]?.month) && rd[k].week <= rd[k].month) && Array.isArray(rd.topWorks) && Array.isArray(rd.topArticles));
+  const gr = r.body?.groups ?? {};
+  check("study groups counted (numbers only)", gr.ready === true && ["groups", "members", "active7", "active30"].every((k) => isN(gr[k])) && gr.active7 <= gr.active30 && gr.active30 <= gr.groups && gr.groups <= gr.members, JSON.stringify(gr));
+  // the source: the site's sync bucket is LIST ONLY (never get/put/delete people's data), and the Cloudflare token
+  // only ever goes to Cloudflare (or a fake on 127.0.0.1)
+  const src = readFileSync(new URL("./src/index.ts", import.meta.url), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
+  const syncUses = [...src.matchAll(/env\.SYNC([^\s;,]{0,8})/g)].map((x) => x[1]);
+  check("env.SYNC is only ever used with .list(", syncUses.length > 0 && syncUses.every((u) => /^!?\.list\(/.test(u) || u === ")"), JSON.stringify(syncUses));
+  const raw = readFileSync(new URL("./src/index.ts", import.meta.url), "utf8");
+  check("the GraphQL address only takes 127.0.0.1 besides Cloudflare", raw.includes(String.raw`env.CF_GRAPHQL_URL && /^http:\/\/127\.0\.0\.1:\d+\//.test(env.CF_GRAPHQL_URL) ? env.CF_GRAPHQL_URL : "https://api.cloudflare.com/client/v4/graphql"`) && /fetch\(graphqlUrl\(env\)/.test(src) && !/fetch\([^)]*CF_GRAPHQL_URL/.test(src));
+  check("feedback count and the bot-filter date", isN(r.body?.feedback?.month) && isN(r.body?.feedback?.spam) && r.body.botsSkippedSince === "2026-11-27" && isN(r.body.cachedFor));
+  check("no emails, IPs, keys or the token in it", !/@|\b\d{1,3}(\.\d{1,3}){3}\b|[a-f0-9]{64}|test-token/.test(JSON.stringify(r.body)));
+  check("owner sees analytics", (await call(OWNER, "/api/analytics")).status === 200);
+  check("Claude's token can read analytics", (await call(CLAUDE, "/api/analytics")).status === 200);
+  check("analytics can't be written", (await call(OWNER, "/api/analytics", { method: "POST", body: "{}" })).status === 404);
+  check("the page has the Analytics tab", (await (await call(OWNER, "/")).text()).includes('data-tab="analytics"'));
 
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

@@ -18,7 +18,10 @@
     "REPO": "sknapp1991/verses-across",
     "SITE": "https://versesacross.com",
     // Client ID of the Access service token "Claude" (its secret is only on Skylar's PC); empty = Claude can't sign in
-    "CLAUDE_TOKEN_ID": "55b44a41dbbf4ba073216b06d7d9ef53.access"
+    "CLAUDE_TOKEN_ID": "55b44a41dbbf4ba073216b06d7d9ef53.access",
+    // Analytics tab: the Cloudflare Web Analytics site of versesacross.com (not a secret: it's in the site's beacon).
+    // The read-only token and the account ID are secrets: CF_ANALYTICS_TOKEN, CF_ACCOUNT_ID (README "Analytics")
+    "RUM_SITE_TAG": "456fa8c86b42482e93f2a6acbeae65d8"
   },
   "d1_databases": [
     // The hub's own data (reports, comments, approvals…): hub/schema.sql
@@ -28,7 +31,12 @@
   ],
   "r2_buckets": [
     // Photos and videos attached to reports, and clips waiting for approval (private)
-    { "binding": "MEDIA", "bucket_name": "va-hub-media" }
+    { "binding": "MEDIA", "bucket_name": "va-hub-media" },
+    // LIST ONLY: never get/put/delete user sync data.
+    // The public site's sync bucket, for the Analytics tab only: the hub LISTS the keys under group/ and groupchat/
+    // to count study groups and members. It never opens, writes or deletes anything there (content is end-to-end
+    // encrypted; R2 bindings have no read-only mode, so this rule lives in the code: only list() is in the hub's type)
+    { "binding": "SYNC", "bucket_name": "versesacross-sync" }
   ],
   "observability": { "enabled": true },
   // Once a day, 13:07 UTC (8:07 AM Eastern): Live tickets with no reply for 3 days are closed (see autoClose), and on

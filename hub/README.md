@@ -19,7 +19,7 @@ clips and website feedback, see the roadmap and what shipped.
 | A tester's ticket (Pending) | Skylar or his brother | Nothing Pending is built. |
 | Publishing (articles, new texts, content notes), downloads, clips, website feedback Go / No, roadmap calls | Skylar or his brother | Either one's yes is enough; Claude asks on the hub (`ask`). |
 | Heavy jobs on Skylar's PC (rendering, big imports) | Check with the other Claude sessions first | HOUSE-RULES and heavy-jobs.md. |
-| Badges (Steward, Moderator, Partner, Tester): giving and revoking | Skylar or his brother | Badges tab; only people on TEAM_EMAILS. Never Claude (refused whichever way it signs in) or a tester. My brother's own mark is Steward. |
+| Badges (Steward, Moderator, Partner, Tester, Publisher, Founder): giving and revoking | Skylar or his brother | Badges tab; only people on TEAM_EMAILS. Never Claude (refused whichever way it signs in) or a tester. My brother's own mark is Steward. |
 | Money, passwords, keys, accounts | A person does it themselves | Claude never types or spends these. |
 
 ## Statuses
@@ -81,13 +81,43 @@ One-time setup (Skylar, on the PC; Claude never makes or sees the real key):
    never a "d"), commit and push. Keep `badge-private.json` somewhere safe offline, or delete it (a lost key only means
    making a new pair: every badge given so far then stops showing and is given again).
 
+## Analytics (Nov 28)
+
+The Analytics tab shows how many people use the site, with bots left out as far as we can. Skylar and his brother see
+it (Claude's token can read it too); testers can't. Totals only: no IPs, nothing about any one person, and nothing new
+is collected on the site. The answer is kept for 10 minutes.
+
+- **People visiting**: Cloudflare Web Analytics (its browser beacon, which most bots don't run), read through the
+  GraphQL Analytics API (`rumPageloadEventsAdaptiveGroups`). Visits and pageviews today (Eastern), 7 days (against the
+  7 before), 30 days, per day, top pages, countries and devices. The site is picked by `RUM_SITE_TAG` in
+  `wrangler.jsonc`.
+- **Reading**: the site's anonymous daily totals (`daily` in the site's database). `/api/count` skips known crawlers
+  since Nov 27, so earlier days run a little high.
+- **Study groups**: counted from the LIST of keys in the site's sync bucket (`SYNC` binding: `group/<id>/…` and
+  `groupchat/<id>`) and their dates. The hub never opens, writes or deletes anything there; group content is end-to-end
+  encrypted.
+- **Website feedback**: messages received in 30 days (and how many the spam check caught).
+
+### Visitor numbers: one-time setup (Skylar)
+
+Until this is done, the tab says "Visitor numbers need a read-only Cloudflare token" and shows the rest.
+
+1. dash.cloudflare.com → My Profile → API Tokens → Create Token → Custom token. Permissions: **Account → Account
+   Analytics → Read**, and nothing else. Account Resources: **Include → the Verses Across account only**. Create it
+   and copy the token (shown once).
+2. In the project folder: `npx wrangler secret put CF_ANALYTICS_TOKEN --config hub/wrangler.jsonc` and paste it.
+3. Also once: `npx wrangler secret put CF_ACCOUNT_ID --config hub/wrangler.jsonc` with the account ID (the 32
+   letters/numbers in the dashboard's address after `dash.cloudflare.com/`, or on the account's Overview page).
+
+To stop it, delete the token in API Tokens (the tab goes back to the "needs a token" note).
+
 ## Files
 
 - `src/index.ts`: the Worker (API, Access token check, uploads to R2, media with Range).
 - `src/page.ts`: the page (one HTML file; everything typed is shown as text).
 - `schema.sql`: the D1 tables. `test.mjs`: local end-to-end test. `cli.mjs`: Claude's command line.
 - `test-site-verify.mts`: run by `test.mjs`, checks the hub's badge links with the site's own verifier.
-- `wrangler.jsonc`: no secrets. Secrets: `TEAM_EMAILS`, `OWNER_EMAIL`, `TESTER_EMAILS`, `BADGE_SIGNING_KEY` (`npx wrangler secret put … --config hub/wrangler.jsonc`).
+- `wrangler.jsonc`: no secrets. Secrets: `TEAM_EMAILS`, `OWNER_EMAIL`, `TESTER_EMAILS`, `BADGE_SIGNING_KEY`, `CF_ANALYTICS_TOKEN`, `CF_ACCOUNT_ID` (`npx wrangler secret put … --config hub/wrangler.jsonc`).
 
 Deploys on push to `main` when something in `hub/` changes (Workers Builds project "va-hub").
 

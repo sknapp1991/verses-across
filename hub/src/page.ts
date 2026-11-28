@@ -1,5 +1,5 @@
 /**
- * The hub's one page (served by src/index.ts): its tabs, phone first, dark by default. Badges (Nov 26) shows only for
+ * The hub's one page (served by src/index.ts): its tabs, phone first, dark by default. Badges (Nov 26) and Analytics (Nov 28) show only for
  * Skylar and his brother.
  * Everything people type is put on the page with textContent (never innerHTML), so nothing typed can run.
  */
@@ -99,6 +99,24 @@ a { color:var(--accent); }
 .hbar .track { height:10px; background:var(--raised); border-radius:4px; overflow:hidden; }
 .hbar .track > i { display:block; height:100%; background:var(--accent); border-radius:0 4px 4px 0; }
 .hbar .n { text-align:right; font-variant-numeric:tabular-nums; color:var(--muted); }
+/* Analytics (Nov 28) */
+nav.tabs.many button { font-size:10px; letter-spacing:-.01em; }
+.an-hero { font:600 44px/1.1 Georgia, serif; font-variant-numeric:tabular-nums; margin:2px 0; }
+.an-change { font-size:14px; font-weight:600; color:var(--muted); }
+.an-change.up { color:var(--good); } .an-change.down { color:var(--bad); }
+.an-chart { display:flex; gap:2px; align-items:flex-end; height:96px; margin:12px 0 4px; border-bottom:1px solid var(--line); }
+.an-bar { flex:1; min-width:3px; height:100%; display:flex; align-items:flex-end; background:none; border:0; padding:0; margin:0; cursor:pointer; }
+.an-bar i { display:block; width:100%; border-radius:4px 4px 0 0; background:var(--accent); opacity:.4; }
+.an-bar.wk i { opacity:1; }
+.an-bar.on i { opacity:1; outline:2px solid var(--ink); outline-offset:1px; }
+.an-picked { font-size:13px; color:var(--muted); min-height:20px; margin-bottom:4px; }
+.an-axis { display:flex; justify-content:space-between; font-size:11px; margin-bottom:6px; }
+.grid3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.an-tile { margin:0 0 8px; padding:10px 12px; }
+.an-tile .num { font-size:22px; }
+.an-tile .faint { font-size:12px; }
+.an-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.hbar.an { grid-template-columns:minmax(0,1.4fr) 1fr 56px; }
 </style>
 </head>
 <body>
@@ -112,6 +130,7 @@ a { color:var(--accent); }
   <button data-tab="roadmap"><span class="i" aria-hidden="true">➜</span>Roadmap</button>
   <button data-tab="shipped"><span class="i" aria-hidden="true">★</span>Shipped</button>
   <button data-tab="badges"><span class="i" aria-hidden="true">✦</span>Badges</button>
+  <button data-tab="analytics"><span class="i" aria-hidden="true">▤</span>Analytics</button>
 </nav>
 <script>
 "use strict";
@@ -233,7 +252,7 @@ function mediaEl(f) {
 }
 
 /* ---------- tabs ---------- */
-const TABS = { report: showReport, inbox: showInbox, test: showTest, approvals: showApprovals, roadmap: showRoadmap, shipped: showShipped, badges: showBadges };
+const TABS = { report: showReport, inbox: showInbox, test: showTest, approvals: showApprovals, roadmap: showRoadmap, shipped: showShipped, badges: showBadges, analytics: showAnalytics };
 // Back from a ticket to Tickets: return to that ticket (or where the list was), not to the top.
 let here = { tab: "", arg: "" };
 let listY = 0;
@@ -1060,6 +1079,107 @@ async function showBadges() {
   loadList();
 }
 
+/* ---------- Analytics (Nov 28, my brother's ask): how many people use the site, bots left out ---------- */
+async function showAnalytics() {
+  if (!(ME.approver || ME.role === "claude")) return show(h("p.muted", {}, "Only Skylar or his brother see Analytics."));
+  const d = await api("/api/analytics");
+  const n = (x) => Number(x || 0).toLocaleString();
+  const dayLabel = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" });
+  const bars = (rows) => {
+    const max = Math.max(1, ...rows.map((r) => r.n));
+    return rows.map((r) => h("div.hbar.an", {}, h("span.faint.an-name", { title: r.name }, r.name),
+      h("span.track", {}, h("i", { style: "width:" + Math.max(1, Math.round((r.n / max) * 100)) + "%" })), h("span.n", {}, n(r.n))));
+  };
+  const tile = (title, big, small) => h("div.card.an-tile", {}, h("div.faint", {}, title), h("div.num", {}, big), small ? h("div.faint", {}, small) : null);
+
+  // 1. Visitors: real people's browsers (Cloudflare Web Analytics)
+  const v = d.visitors || {};
+  let people;
+  if (!v.ready) {
+    people = h("div.card", { style: "border-color:var(--warn)" },
+      v.why === "token" ? "Visitor numbers need a read-only Cloudflare token: Skylar can add it (steps in the hub README)."
+      : v.why === "account" ? "Visitor numbers need the Cloudflare account ID too (CF_ACCOUNT_ID): steps in the hub README."
+      : "Cloudflare didn't send visitor numbers just now" + (v.error ? " (" + v.error + ")" : "") + ". Try again in a few minutes.");
+  } else {
+    const wk = v.week.visits, prev = v.prevWeek.visits;
+    // the percent and the sentence come from the same numbers: the change in visits, rounded once
+    const pct = prev ? Math.round(((wk - prev) / prev) * 100) : null;
+    const dir = pct == null ? (wk ? "new" : "none") : pct > 0 ? "up" : pct < 0 ? "down" : "same";
+    const perDay = (x) => { const a = x / 7; return a < 10 ? String(Math.round(a * 10) / 10) : n(Math.round(a)); }; // one decimal under 10
+    const change = dir === "new" ? "new this week" : dir === "none" ? "" : dir === "same" ? "same as the 7 days before (" + n(prev) + ")" : (dir === "up" ? "▲ " : "▼ ") + Math.abs(pct) + "% vs the 7 days before (" + n(prev) + ")";
+    const summary = dir === "none" ? "No visits counted in the last two weeks."
+      : "About " + perDay(wk) + " visits a day this week" + (dir === "up" ? ", up " + pct + "% from " + perDay(prev) : dir === "down" ? ", down " + Math.abs(pct) + "% from " + perDay(prev) : dir === "same" ? ", the same as the week before" : "") + ".";
+    // the last 30 days (UTC), with the days nobody came as 0; the last 7 are the bright bars
+    const byDay = Object.fromEntries((v.days || []).map((x) => [x.day, x]));
+    const days = [];
+    for (let i = 29; i >= 0; i--) { const iso = new Date(Date.now() - i * DAY).toISOString().slice(0, 10); days.push(byDay[iso] || { day: iso, visits: 0, pageviews: 0 }); }
+    const max = Math.max(1, ...days.map((x) => x.visits));
+    const dayText = (x) => dayLabel(x.day) + ": " + n(x.visits) + " visit" + (x.visits === 1 ? "" : "s") + ", " + n(x.pageviews) + " pageview" + (x.pageviews === 1 ? "" : "s");
+    const picked = h("div.an-picked", { "aria-live": "polite" }, dayText(days[29]) + " (UTC day)");
+    const chart = h("div", {},
+      h("div.an-chart", { role: "group", "aria-label": "Visits per day, last 30 days" },
+        days.map((x, i) => h("button.an-bar" + (i >= 23 ? ".wk" : ""), { type: "button", title: dayText(x), "aria-label": dayText(x), onclick: (e) => {
+          picked.textContent = dayText(x) + " (UTC day)";
+          e.currentTarget.parentNode.querySelectorAll(".an-bar").forEach((b) => b.classList.toggle("on", b === e.currentTarget));
+        } }, h("i", { style: "height:" + (x.visits ? Math.max(4, Math.round((x.visits / max) * 100)) : 0) + "%" })))),
+      h("div.an-axis.faint", {}, h("span", {}, dayLabel(days[0].day)), h("span", {}, "busiest day: " + n(max)), h("span", {}, "today")),
+      picked);
+    const totalDev = (v.devices || []).reduce((s, x) => s + x.visits, 0) || 1;
+    people = h("div", {},
+      h("div.card", {},
+        h("div.faint", {}, "Visits in the last 7 days"),
+        h("div.an-hero", {}, n(wk)),
+        change ? h("div", { class: "an-change " + (pct == null || pct === 0 ? "" : pct > 0 ? "up" : "down") }, change) : null,
+        h("p", { style: "margin:8px 0 4px" }, summary),
+        chart,
+        h("div.faint", {}, "Visits per day, last 30 days (UTC days; the bright bars are this week). Tap a bar to see its day.")),
+      h("div.grid3", {},
+        tile("Today", n(v.today.visits), n(v.today.pageviews) + " pageviews"),
+        tile("7 days", n(v.week.visits), n(v.week.pageviews) + " pageviews"),
+        tile("30 days", n(v.month.visits), n(v.month.pageviews) + " pageviews")),
+      h("div.faint", { style: "margin:0 0 10px" }, "A visit is one stay on the site (one person can visit several times); a pageview is each page opened."),
+      v.pages && v.pages.length ? h("div.card", {}, h("b", {}, "Most opened pages, 30 days"), bars(v.pages.map((p) => ({ name: p.name, n: p.pageviews })))) : null,
+      v.countries && v.countries.length ? h("div.card", {}, h("b", {}, "Where visits come from, 30 days"), bars(v.countries.map((c) => ({ name: c.name, n: c.visits })))) : null,
+      v.devices && v.devices.length ? h("div.card", {}, h("b", {}, "Devices, 30 days"),
+        h("div.faint", { style: "margin-top:4px" }, v.devices.map((x) => x.name.charAt(0).toUpperCase() + x.name.slice(1) + " " + Math.round((x.visits / totalDev) * 100) + "%").join(" · "))) : null);
+  }
+
+  // 2. Reading (the site's own anonymous totals)
+  const r = d.reading || {};
+  const pair = (x) => n(x && x.week) + " · " + n(x && x.month);
+  const reading = !r.ready ? h("div.card", { style: "border-color:var(--warn)" }, "Couldn't load the reading totals just now. Try again in a few minutes.") : h("div", {},
+    h("div.grid2", {},
+      tile("Chapters read", pair(r.chapters), "7 days · 30 days"),
+      tile("Read-along plays", pair(r.plays), "7 days · 30 days"),
+      tile("Offline downloads", pair(r.downloads), "7 days · 30 days"),
+      tile("Articles opened", pair(r.articles), "7 days · 30 days")),
+    r.topWorks && r.topWorks.length ? h("div.card", {}, h("b", {}, "Most read, 30 days (chapters)"), bars(r.topWorks.map((w) => ({ name: w.work, n: w.n })))) : null,
+    r.topArticles && r.topArticles.length ? h("div.card", {}, h("b", {}, "Most opened articles, 30 days"), bars(r.topArticles.map((a) => ({ name: a.slug, n: a.n })))) : null,
+    new Date(Date.now() - 29 * DAY).toISOString().slice(0, 10) < d.botsSkippedSince
+      ? h("div.faint", { style: "margin:0 0 10px" }, "Days before " + dayLabel(d.botsSkippedSince) + " include some crawler counts, so 30-day reading numbers run high until late December.") : null);
+
+  // 3. Study groups (counted from the storage list only; what's inside is encrypted and never read)
+  const g = d.groups || {};
+  const groupsBox = g.ready
+    ? h("div", {}, h("div.grid2", {},
+        tile("Study groups", n(g.groups), n(g.members) + " member" + (g.members === 1 ? "" : "s")),
+        tile("Active groups", n(g.active7) + " · " + n(g.active30), "7 days · 30 days")),
+      h("div.faint", { style: "margin:0 0 10px" }, "Active means someone joined, changed the group, or chatted. Counted from the storage list only: what's inside is encrypted and never opened." + (g.complete ? "" : " (Counting stopped at 30,000 entries.)")))
+    : g.error === "no SYNC binding" ? h("div.card.faint", {}, "Study group counts aren't available here yet (the hub needs the site's sync storage).")
+    : h("div.card", { style: "border-color:var(--warn)" }, "Couldn't load the study group counts just now. Try again in a few minutes.");
+
+  const fb = d.feedback || {};
+  show(h("h2", {}, "Analytics"),
+    h("h3", {}, "People visiting"), people,
+    h("h3", {}, "Reading"), reading,
+    h("h3", {}, "Study groups"), groupsBox,
+    h("h3", {}, "Website feedback"),
+    !fb.ready ? h("div.card", { style: "border-color:var(--warn)" }, "Couldn't load the feedback count just now. Try again in a few minutes.") : h("div.card", {}, n(fb.month) + " message" + (fb.month === 1 ? "" : "s") + " in the last 30 days" + (fb.spam ? " (and " + n(fb.spam) + " spam caught)" : "") + "."),
+    h("h3", {}, "About bots"),
+    h("p.faint", {}, "Visitor numbers come from Cloudflare's beacon, a small script that runs in the visitor's browser; most bots and scrapers never run it. Reading counts skip known crawlers since " + dayLabel(d.botsSkippedSince) + ", and Meta's AI crawler is blocked since then too. Earlier days are noisier."),
+    h("p.faint", {}, "Totals only: no IPs and nothing about any one person. Updated " + when(d.at) + "; refreshed every " + Math.round(d.cachedFor / 60) + " minutes."));
+}
+
 /* ---------- start ---------- */
 (async () => {
   try { ME = await api("/api/me"); } catch { show(h("p", {}, "Not signed in.")); return; }
@@ -1068,7 +1188,11 @@ async function showBadges() {
   if (isTester()) for (const t of ["approvals", "roadmap", "shipped"]) { $('nav.tabs [data-tab="' + t + '"]').remove(); delete TABS[t]; }
   // Badges: only Skylar and his brother (never Claude or a tester)
   if (!ME.approver) { $('nav.tabs [data-tab="badges"]').remove(); delete TABS.badges; }
-  document.querySelector("nav.tabs").style.setProperty("--tabs", document.querySelectorAll("nav.tabs button").length);
+  // Analytics (Nov 28): Skylar and his brother (Claude may read it with its token); never a tester
+  if (!(ME.approver || ME.role === "claude")) { $('nav.tabs [data-tab="analytics"]').remove(); delete TABS.analytics; }
+  const tabCount = document.querySelectorAll("nav.tabs button").length;
+  document.querySelector("nav.tabs").style.setProperty("--tabs", tabCount);
+  if (tabCount >= 8) document.querySelector("nav.tabs").classList.add("many"); // 8 labels on a phone: a little smaller
   api("/api/reports").then((list) => { if (!lastList) updateTicketsBadge(list); }).catch(() => {});
   if (!isTester()) api("/api/approvals").then((a) => { const n = a.filter((x) => x.status === "Waiting").length; const b = $("#apBadge"); if (n) { b.textContent = n; b.classList.remove("hidden"); } }).catch(() => {});
   const chatBadge = () => api("/api/comments?thread=chat:team").then((m) => { if (!(here.tab === "test" && here.arg === "chat")) updateChatBadge(m); }).catch(() => {});
