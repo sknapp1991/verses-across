@@ -25,7 +25,6 @@ import { InterlinearPanel } from "./interlinear-panel";
 import { PlansPanel } from "./plans-panel";
 import { DockPanelContext } from "./panel-header";
 import { CalendarIcon, CloseIcon, LibraryIcon, SearchIcon, UsersIcon } from "./icons";
-import { SideTip } from "./side-switch";
 
 /** Keeps the <html> dark class in sync with the saved theme (and the OS when "system"), and the app's Zoom (--zoom). */
 function useThemeSync() {
@@ -105,7 +104,6 @@ export function AppShell({ children }: { children: ReactNode }) {
       <Tour />
       <GroupInvite />
       <InstallCard />
-      <SideTip />
 
       {toast && <Toast key={toast.id} text={toast.text} />}
 

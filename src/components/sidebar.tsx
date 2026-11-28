@@ -3,7 +3,7 @@ import { openTour } from "./tour";
 import Link from "next/link";
 import { openFeedback } from "@/lib/feedback";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { OTHER_NAME, OTHER_ORIGIN, OTHER_SIDE } from "@/lib/site";
+import { OTHER_NAME, OTHER_ORIGIN, OTHER_SHORT } from "@/lib/site";
 import { chooseSide, LIBRARY_SHELVES, SIDE_NAME, shelvesOf, sideOfWork, useSide, type Side } from "@/lib/side";
 import { recentChapters } from "@/lib/reading-position";
 import { getSettings } from "@/lib/settings";
@@ -447,16 +447,11 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               Take the tour
             </button>
             <br />
-            {/* The sister site (one day a list of every "…Across" site). Goes there with this site's saved data. */}
-            Also from us:{" "}
-            {/* A plain link: DomainMove opens links to the sister site in a new tab, with the saved data. */}
-            <a
-              href={OTHER_ORIGIN + "/"}
-              className="font-medium text-accent underline underline-offset-2"
-            >
-              {OTHER_NAME} ↗
-            </a>{" "}
-            ({OTHER_SIDE === "library" ? "classic books" : "the world's scriptures"})
+            {/* The sister site (one day a list of every "…Across" site), last in the list (my brother, Nov 28).
+                A plain link: DomainMove opens links to the sister site in a new tab, with the saved data. */}
+            <a href={OTHER_ORIGIN + "/"} className="mt-3 inline-block font-medium text-accent underline underline-offset-2">
+              {OTHER_NAME}: {OTHER_SHORT} →
+            </a>
           </p>
         )}
       </div>

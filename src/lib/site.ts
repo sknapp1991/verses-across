@@ -22,6 +22,9 @@ export const SITE_ORIGIN = ORIGINS[SITE_SIDE];
 export const OTHER_NAME = SITE_NAMES[OTHER_SIDE];
 export const OTHER_ORIGIN = ORIGINS[OTHER_SIDE];
 
+/** What the sister site is, in a few words (the left list's footer line and the home page card, my brother Nov 28). */
+export const OTHER_SHORT = OTHER_SIDE === "library" ? "literature and fiction" : "scriptures of the world's traditions";
+
 /** The shelves that make up Library Across (everything else is on Verses Across). */
 export const LIBRARY_SHELVES = new Set(["literature", "fiction", "freethought", "psychology"]);
 

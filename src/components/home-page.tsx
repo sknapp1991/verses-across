@@ -2,8 +2,8 @@
 /**
  * The home page (/read, inside the reading frame): a grid of tiles, 2 across (1 on a phone). A first visit lands
  * here; the logo at top left opens it. Tiles: Continue reading beside what to study / read next, Suggestions (a short
- * questionnaire, home-suggestions.tsx), the tour, the sister site, Themes,
- * About, Send feedback. Ticket 72cd7cf4 (the brother's idea, Skylar approved, Nov 12): kept simple to
+ * questionnaire, home-suggestions.tsx), the tour, Themes, About, Send feedback, and last a quiet card for the
+ * sister site. Ticket 72cd7cf4 (the brother's idea, Skylar approved, Nov 12): kept simple to
  * build on later.
  */
 import Link from "next/link";
@@ -16,7 +16,7 @@ import { OTHER_NAME, OTHER_ORIGIN, SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { openFeedback } from "@/lib/feedback";
 import { openPanel } from "@/lib/ui-store";
 import { openTour } from "./tour";
-import { BookIcon, CalendarIcon, ColumnsIcon, LibraryIcon, NoteIcon, MailIcon, RocketIcon, SparkIcon, StarIcon, UsersIcon } from "./icons";
+import { BookIcon, CalendarIcon, CloseIcon, ColumnsIcon, LibraryIcon, NoteIcon, MailIcon, RocketIcon, SparkIcon, StarIcon, UsersIcon } from "./icons";
 import { useGroups } from "@/lib/groups";
 import { openGroupChat } from "./groups-section";
 import { useGroupsUnread } from "@/lib/group-unread";
@@ -96,6 +96,63 @@ function GroupsTile() {
       </ul>
       <button type="button" onClick={() => openPanel("groups")} className="self-start text-left text-sm text-muted hover:text-ink hover:underline">
         {groups.length > 4 ? `All ${groups.length} groups, or start a new one →` : "Start or join another group →"}
+      </button>
+    </div>
+  );
+}
+
+/**
+ * The sister site, a quiet card last on the home page (my brother, Nov 28; it replaced the one-time pop-up about
+ * the split). The × hides it for good on this device. Last in the grid, so hiding it (or a reader who hid it
+ * seeing it drop away as the page wakes up) moves nothing below it.
+ */
+const SISTER_HIDDEN = "va-sister-card:hidden";
+const SISTER_TEXT = library
+  ? "scriptures of the world's traditions side by side, with the same reader, highlights and study groups."
+  : "literature and fiction. Classic novels, poetry, philosophy and history, with the same reader, highlights and study groups.";
+let sisterListeners: (() => void)[] = [];
+const sisterHidden = () => {
+  try {
+    return localStorage.getItem(SISTER_HIDDEN) === "1";
+  } catch {
+    return false;
+  }
+};
+const subscribeSister = (fn: () => void) => {
+  sisterListeners.push(fn);
+  return () => {
+    sisterListeners = sisterListeners.filter((f) => f !== fn);
+  };
+};
+
+function SisterCard() {
+  const hidden = useSyncExternalStore(subscribeSister, sisterHidden, () => false);
+  if (hidden) return null;
+  const hide = () => {
+    try {
+      localStorage.setItem(SISTER_HIDDEN, "1");
+    } catch {
+      /* private mode: it shows again next time, which is harmless */
+    }
+    sisterListeners.forEach((f) => f());
+  };
+  return (
+    <div className="relative flex items-start gap-3 rounded-2xl border border-line bg-raised p-3 pr-11 text-sm text-muted sm:col-span-2">
+      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+        <LibraryIcon width={16} height={16} />
+      </span>
+      {/* A plain link: DomainMove opens links to the sister site in a new tab, with the saved data. */}
+      <a href={`${OTHER_ORIGIN}/`} className="min-w-0 flex-1 hover:text-ink">
+        <span className="font-semibold text-ink">{OTHER_NAME}</span>: {SISTER_TEXT} <span className="whitespace-nowrap font-medium text-accent">Visit ↗</span>
+      </a>
+      <button
+        type="button"
+        onClick={hide}
+        aria-label={`Hide the ${OTHER_NAME} card`}
+        title="Hide"
+        className="absolute right-1.5 top-1.5 flex h-8 w-8 items-center justify-center rounded-lg text-faint hover:bg-panel hover:text-ink"
+      >
+        <CloseIcon width={14} height={14} />
       </button>
     </div>
   );
@@ -208,10 +265,6 @@ export function HomePage() {
           <Tile icon={<RocketIcon width={18} height={18} />} title="Take the tour" onClick={() => openTour()}>
             A short walk through what you can do here, one step at a time.
           </Tile>
-          <Tile icon={<LibraryIcon width={18} height={18} />} title={OTHER_NAME} href={`${OTHER_ORIGIN}/`} newTab>
-            {library ? "Our sister site: the world's scriptures side by side." : "Our sister site: classic books, from novels to poetry and children's stories."}
-            <span className="block text-faint">Your places and notes come along.</span>
-          </Tile>
           <Tile icon={<SparkIcon width={18} height={18} />} title="Themes" href={library ? "/themes#library" : "/themes"}>
             {library ? "Story themes across the books: love, war, home, the journey…" : "Big themes across the scriptures, with the passages that speak to them."}
           </Tile>
@@ -239,6 +292,7 @@ export function HomePage() {
           <Tile icon={<MailIcon width={18} height={18} />} title="Send feedback" onClick={() => openFeedback()}>
             Spotted a mistake, or have an idea? Tell us. It reaches a real person.
           </Tile>
+          <SisterCard />
         </div>
       </div>
     </div>
