@@ -2,12 +2,14 @@
 /**
  * How far (Time and place, study lab, hub 7a62bb28): pick two places and see the straight-line (great-circle) distance
  * between them, in kilometres and miles, and roughly how many days that is on foot. Positions are OpenBible.info's
- * best-scored locations from the place index; the line on the map follows the great circle.
+ * best-scored locations from the place index; the line on the map follows the great circle. Inside the Levant, a height
+ * profile along the line (time-and-place-profile.tsx).
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { noteLab } from "@/lib/lab-badges";
 import { kmBetween, project, unproject, type IndexPlace, type MapOutline } from "@/lib/time-and-place";
 import { MapView, WIDE, fitBox, type MapApi, type MapDot, type MapRoute } from "./time-and-place-map";
+import { HeightProfile, inProfileGrid } from "./time-and-place-profile";
 import { Search } from "./time-and-place-search";
 
 /** About how far people walked in a day. */
@@ -17,6 +19,13 @@ const MILES_PER_KM = 0.621371;
 const MILES_A_DAY = Math.round(KM_A_DAY * MILES_PER_KM);
 /** Longer than this, a trip usually went partly by sea or by river and caravan routes: no walking estimate. */
 const LONG_KM = 800;
+
+/** The Dead Sea isn't a named place in the KJV data, so a point at its northern shore stands in for it. */
+const DEAD_SEA_ID = "deadsea";
+const DEAD_SEA: IndexPlace = (() => {
+  const [x, y] = project(35.53, 31.75);
+  return { id: `${DEAD_SEA_ID}/dead-sea`, n: "Dead Sea", m: "its northern shore", x, y, c: 2, b: [], w: 0 };
+})();
 
 /**
  * Quick picks, by OpenBible id. `traditional`: the label says "(traditional)" only while the place's best-scored
@@ -33,6 +42,10 @@ const PICKS: { label: string; a: string; b: string; note?: string; bySea?: true;
     note: "Ur here is southern Ur (Tell el-Muqayyar); 3 other locations have been proposed.",
   },
   { label: "Egypt (Goshen) → Sinai", a: "a60f092", b: "abfba2a", traditional: "Jebel Musa" },
+  // (for the height profile)
+  { label: "Jericho → Jerusalem", a: "a231f80", b: "a15257a" },
+  { label: "Jerusalem → Dead Sea", a: "a15257a", b: DEAD_SEA_ID },
+  { label: "Nazareth → Sea of Galilee", a: "af5884f", b: "a562fcc" },
 ];
 
 const onMap = (p: IndexPlace) => p.x !== undefined;
@@ -90,6 +103,7 @@ export function Distance({
   retry,
   want,
   pick,
+  terrain = false,
 }: {
   outline: MapOutline | null;
   index: IndexPlace[] | null;
@@ -98,12 +112,17 @@ export function Distance({
   want: () => void;
   /** A dot on the map: show the place's card. */
   pick: (id: string) => void;
+  terrain?: boolean;
 }) {
   const [aId, setAId] = useState(PICKS[0].a);
   const [bId, setBId] = useState(PICKS[0].b);
   const control = useRef<MapApi | null>(null);
 
-  const byAid = useMemo(() => new Map((index ?? []).map((p) => [short(p.id), p])), [index]);
+  const byAid = useMemo(() => {
+    const m = new Map((index ?? []).map((p) => [short(p.id), p]));
+    if (index) m.set(DEAD_SEA_ID, DEAD_SEA);
+    return m;
+  }, [index]);
   const a = byAid.get(aId) ?? null;
   const b = byAid.get(bId) ?? null;
   const both = a && b && a.x !== undefined && b.x !== undefined ? ([a, b] as const) : null;
@@ -247,6 +266,22 @@ export function Distance({
                 </p>
                 <Caveats place={both[0]} />
                 <Caveats place={both[1]} />
+                {(() => {
+                  const [lonA, latA] = unproject(both[0].x!, both[0].y!);
+                  const [lonB, latB] = unproject(both[1].x!, both[1].y!);
+                  return inProfileGrid(lonA, latA) && inProfileGrid(lonB, latB) ? (
+                    <HeightProfile
+                      a={{ n: both[0].n, lon: lonA, lat: latA }}
+                      b={{ n: both[1].n, lon: lonB, lat: latB }}
+                      km={km}
+                    />
+                  ) : (
+                    <p className="text-xs text-faint">
+                      A height profile shows when both places are in the land of Israel, Jordan or southern Lebanon (try Jericho to
+                      Jerusalem).
+                    </p>
+                  );
+                })()}
               </>
             )}
           </article>
@@ -263,6 +298,7 @@ export function Distance({
         pick={pick}
         routes={routes}
         controlRef={control}
+        terrain={terrain}
         label={both ? `Map: ${both[0].n} to ${both[1].n}, ${kmLabel} in a straight line` : "Map"}
       />
     </section>

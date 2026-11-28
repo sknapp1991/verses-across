@@ -7,6 +7,7 @@
  */
 import { memo, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MutableRefObject } from "react";
 import { MAP_SIZE, SURE_LABEL, project, type IndexPlace, type MapOutline, type WaterLabel } from "@/lib/time-and-place";
+import { RELIEF, reliefBox } from "@/lib/time-and-place-terrain";
 
 /* ---------------- data loading ---------------- */
 
@@ -61,16 +62,15 @@ export function fitBox(pts: { x?: number; y?: number }[], minW = 160): Box {
 
 /** Closest zoom: about 60 km across. Widest: the whole map. */
 const MIN_W = 60;
-const MAX_W = MAP_SIZE.w;
 /** Below this width (map units across) the detailed outline is used. */
 const DETAIL_W = 2600;
 
 const finite = (b: Box) => Number.isFinite(b.x) && Number.isFinite(b.y) && Number.isFinite(b.w) && b.w > 0;
-function clampView(v: Box): Box {
-  const w = Math.min(MAX_W, Math.max(MIN_W, v.w));
+function clampView(v: Box, size: { w: number; h: number } = MAP_SIZE): Box {
+  const w = Math.min(size.w, Math.max(MIN_W, v.w));
   const h = w / ASPECT;
-  const cx = Math.min(MAP_SIZE.w, Math.max(0, v.x + v.w / 2));
-  const cy = Math.min(MAP_SIZE.h, Math.max(0, v.y + v.h / 2));
+  const cx = Math.min(size.w, Math.max(0, v.x + v.w / 2));
+  const cy = Math.min(size.h, Math.max(0, v.y + v.h / 2));
   return { x: cx - w / 2, y: cy - h / 2, w, h };
 }
 
@@ -133,12 +133,48 @@ export function Legend() {
 type Xf = { s: number; tx: number; ty: number };
 const NO_XF: Xf = { s: 1, tx: 0, ty: 0 };
 
-const Outline = memo(function Outline({ o }: { o: MapOutline }) {
+const Land = memo(function Land({ o }: { o: MapOutline }) {
+  return <path d={o.land} className="fill-paper stroke-line" strokeWidth={1} vectorEffect="non-scaling-stroke" />;
+});
+const Water = memo(function Water({ o }: { o: MapOutline }) {
   return (
     <>
-      <path d={o.land} className="fill-paper stroke-line" strokeWidth={1} vectorEffect="non-scaling-stroke" />
       <path d={o.lakes} className="fill-raised stroke-line" strokeWidth={1} vectorEffect="non-scaling-stroke" />
       <path d={o.rivers} className="fill-none stroke-line" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+    </>
+  );
+});
+
+/**
+ * Shaded relief (public/places/relief-*.png, built by scripts/build-terrain.mts), clipped to the land: the whole map
+ * at 5 arc-minutes, and the Levant at 1 arc-minute once zoomed in (the coarse image is cut away under it).
+ */
+const Terrain = memo(function Terrain({ land, fine, id }: { land: string; fine: boolean; id: string }) {
+  const [wide, levant] = RELIEF.map((r) => ({ ...reliefBox(r.grid), src: r.src }));
+  const big = `M${-MAP_SIZE.w} ${-MAP_SIZE.h}h${MAP_SIZE.w * 3}v${MAP_SIZE.h * 3}h${-MAP_SIZE.w * 3}z`;
+  const hole = `M${levant.x} ${levant.y}h${levant.w}v${levant.h}h${-levant.w}z`;
+  return (
+    <>
+      <defs>
+        <clipPath id={`tp-land-${id}`}>
+          <path d={land} />
+        </clipPath>
+        <clipPath id={`tp-nolevant-${id}`}>
+          <path d={big + hole} clipRule="evenodd" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#tp-land-${id})`} opacity={0.85} pointerEvents="none">
+        <image
+          href={wide.src}
+          x={wide.x}
+          y={wide.y}
+          width={wide.w}
+          height={wide.h}
+          preserveAspectRatio="none"
+          clipPath={fine ? `url(#tp-nolevant-${id})` : undefined}
+        />
+        {fine && <image href={levant.src} x={levant.x} y={levant.y} width={levant.w} height={levant.h} preserveAspectRatio="none" />}
+      </g>
     </>
   );
 });
@@ -170,6 +206,8 @@ export function MapView({
   glows = [],
   controlRef,
   label,
+  terrain = false,
+  world,
 }: {
   outline: MapOutline | null;
   /** Where the map starts when it mounts. */
@@ -188,10 +226,21 @@ export function MapView({
   glows?: MapGlow[];
   controlRef?: MutableRefObject<MapApi | null>;
   label: string;
+  /** Shaded relief under the map (the Bible lands map only). */
+  terrain?: boolean;
+  /**
+   * Another map in another projection (Beyond the Bible): its size in map units, its "All" view, and its detailed
+   * outline (null: none). Fixed for the life of the map.
+   */
+  world?: { size: { w: number; h: number }; wide: Box; detailUrl: string | null };
 }) {
+  const size = world?.size ?? MAP_SIZE;
+  const wideBox = world?.wide ?? WIDE;
+  const detailUrl = world ? world.detailUrl : "/places/map-detail.json";
+  const sizeRef = useRef(size);
   const boxRef = useRef<HTMLDivElement>(null);
   const layerRef = useRef<HTMLDivElement>(null);
-  const [view, setView] = useState<Box>(() => clampView(initial));
+  const [view, setView] = useState<Box>(() => clampView(initial, size));
   const [px, setPx] = useState(640);
   const [detail, setDetail] = useState<MapOutline | null>(null);
   const viewRef = useRef(view);
@@ -234,18 +283,18 @@ export function MapView({
   }, []);
 
   // The detailed outline, once someone zooms in
-  const wantDetail = view.w < DETAIL_W;
+  const wantDetail = view.w < DETAIL_W && !!detailUrl;
   useEffect(() => {
-    if (!wantDetail || detail) return;
+    if (!wantDetail || detail || !detailUrl) return;
     let live = true;
-    loadJson<MapOutline>("/places/map-detail.json").then(
+    loadJson<MapOutline>(detailUrl).then(
       (d) => live && d && setDetail(d),
       () => {}, // (the overview still shows)
     );
     return () => {
       live = false;
     };
-  }, [wantDetail, detail]);
+  }, [wantDetail, detail, detailUrl]);
 
   // Gestures: pointer drag and pinch, wheel and trackpad, Safari's gesture events; and the API for buttons and keys
   useEffect(() => {
@@ -267,11 +316,11 @@ export function MapView({
         paint();
         return;
       }
-      setView(clampView(next)); // (the layout effect clears the transform when it's drawn)
+      setView(clampView(next, sizeRef.current)); // (the layout effect clears the transform when it's drawn)
     };
     const clampS = (s: number) => {
       const w = viewRef.current.w;
-      return Math.min(w / MIN_W, Math.max(w / MAX_W, s));
+      return Math.min(w / MIN_W, Math.max(w / sizeRef.current.w, s));
     };
     /** Zoom by f about screen point (cx, cy), from a starting transform. */
     const zoomFrom = (base: Xf, f: number, cx: number, cy: number) => {
@@ -417,13 +466,13 @@ export function MapView({
     };
     const set = (b: Box) => {
       stopFlight();
-      if (finite(b)) setView(clampView(b));
+      if (finite(b)) setView(clampView(b, sizeRef.current));
     };
     /** Glide to a view with a CSS transition, then commit it. */
     const flyTo = (b0: Box) => {
       if (!finite(b0)) return;
       stopFlight();
-      const b = clampView(b0);
+      const b = clampView(b0, sizeRef.current);
       const v = viewRef.current;
       const u = v.w / pxRef.current;
       const s = v.w / b.w;
@@ -578,6 +627,11 @@ export function MapView({
   }, [shownDots, picked, focus, bg, outline, routes, regions, view, fs, u]);
 
   const shown = wantDetail && detail ? detail : outline;
+  const terrainId = useSvgId();
+  // The 1 arc-minute Levant image: only once zoomed in and looking at the Levant (so it isn't fetched otherwise)
+  const lb = reliefBox(RELIEF[1].grid);
+  const fineTerrain =
+    view.w < DETAIL_W && view.x < lb.x + lb.w && view.x + view.w > lb.x && view.y < lb.y + lb.h && view.y + view.h > lb.y;
   const btn =
     "flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-panel text-base font-semibold text-ink shadow hover:bg-raised";
   const textStyle = { paintOrder: "stroke", stroke: "var(--paper)", strokeWidth: 3 * u, strokeLinejoin: "round" } as const;
@@ -595,8 +649,10 @@ export function MapView({
       >
         <div ref={layerRef} style={{ transformOrigin: "0 0", willChange: "transform" }}>
           <svg viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`} className="block h-auto w-full select-none" aria-hidden>
-            <rect x={-MAP_SIZE.w} y={-MAP_SIZE.h} width={MAP_SIZE.w * 3} height={MAP_SIZE.h * 3} className="fill-raised" />
-            {shown && <Outline o={shown} />}
+            <rect x={-size.w} y={-size.h} width={size.w * 3} height={size.h * 3} className="fill-raised" />
+            {shown && <Land o={shown} />}
+            {shown && terrain && !world && <Terrain land={shown.land} fine={fineTerrain} id={terrainId} />}
+            {shown && <Water o={shown} />}
             {regions.map((g) => (
               <path
                 key={g.id}
@@ -745,7 +801,7 @@ export function MapView({
           className={`${btn} text-[11px]`}
           aria-label="Show the whole region"
           title="Show the whole region"
-          onClick={() => api.current?.set(WIDE)}
+          onClick={() => api.current?.set(wideBox)}
         >
           All
         </button>

@@ -570,8 +570,23 @@ From Project Gutenberg (read from its mirror).
   github.com/nvkelso/natural-earth-vector); public domain ("No permission is needed"). Clipped to the Mediterranean
   and Near East and simplified in two levels into `public/places/map.json` and `map-detail.json`. The page says
   "Made with Natural Earth".
-- **Era shapes** (the rough reach of Egypt, Assyria, Babylon, Persia, the Ptolemies, the Seleucids and Rome): drawn
-  by hand for this site as approximate sketches (`src/lib/time-and-place-eras.ts`); no outside boundary data.
+- **Era shapes** (the rough reach of Egypt, Assyria, Babylon, Persia, the Ptolemies, the Seleucids and Rome):
+  approximate outlines made for this site from the widely known general extent of each power
+  (`src/lib/time-and-place-eras.ts`); no outside boundary data copied.
+- **Terrain: ETOPO1 1 Arc-Minute Global Relief Model** (NOAA National Centers for Environmental Information,
+  doi:10.7289/V5C8276M, https://www.ncei.noaa.gov/products/etopo-global-relief-model); a US Government work, public
+  domain. Downloaded as two small CSV subsets from NOAA's ERDDAP server (dataset `etopo180`; the Levant at 1
+  arc-minute, the whole map at 5 arc-minutes) into `data/raw/terrain/`. `scripts/build-terrain.mts` turns them into
+  shaded-relief images `public/places/relief-wide.png` and `relief-levant.png` and a coarse elevation grid
+  `public/places/elevation.json` (Israel, Jordan, southern Lebanon, 1 arc-minute) for height profiles. Added Nov 28
+  2026; the page footer credits it.
+- **Natural Earth 1:110m land** (public domain, via github.com/nvkelso/natural-earth-vector) for the Globe view
+  (`public/places/globe.json`, Antarctica left out, rounded to 0.1°), and the 1:10m land, lakes and rivers again for
+  the "Beyond the Bible" map (`public/places/beyond-map.json`, Arabia to Bengal, low detail); both built by
+  `scripts/build-world.mts`. Added Nov 28 2026.
+- **Beyond the Bible places** (`src/lib/time-and-place-beyond.ts`): coordinates compiled for this site from
+  well-known public facts (the locations of cities, temples and archaeological sites), rounded to about a kilometre; no
+  outside dataset copied. Notes and route sketches are our own.
 
 ## Recorded audio (audio v2)
 

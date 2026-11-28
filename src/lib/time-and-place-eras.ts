@@ -1,7 +1,8 @@
 /**
  * Eras for the Time and place map (study lab, hub 7a62bb28): broad periods of the biblical story with conservative
  * date ranges, which books and chapters are set in each (to light up the places they name), and the rough reach of
- * the main powers of the time, drawn by hand as simple approximate shapes (no outside boundary data).
+ * the main powers of the time: approximate outlines made for this site from the widely known general
+ * extent of each power (no outside boundary data copied).
  */
 import type { Span } from "./time-and-place";
 

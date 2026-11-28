@@ -1,10 +1,13 @@
 "use client";
 /**
  * Time and place (study lab, my brother's ticket 7a62bb28, Nov 26). Three tabs:
- * - Places: a zoomable map (src/components/time-and-place-map.tsx) in five modes: the places a Bible chapter names,
+ * - Places: a zoomable map (src/components/time-and-place-map.tsx) in seven modes: the places a Bible chapter names,
  *   journeys played stop by stop (time-and-place-journeys.tsx), eras with the rough reach of the powers of the
  *   time (time-and-place-eras.tsx), a heat map of where a book's story happens (time-and-place-heat.tsx), and how far
- *   apart two places are (time-and-place-distance.tsx). A search (time-and-place-search.tsx) finds any place in the
+ *   apart two places are, with a height profile in the Levant (time-and-place-distance.tsx, -profile.tsx). A Terrain
+ *   switch shades the relief (ETOPO1, scripts/build-terrain.mts). Two more views: Beyond the Bible
+ *   (time-and-place-beyond.tsx), the same kind of map for other scriptures' places, and a Globe
+ *   (time-and-place-globe.tsx) that zooms down into the map. A search (time-and-place-search.tsx) finds any place in the
  *   whole Bible; a place page
  *   (time-and-place-page.tsx) lists every verse that names it. Data: OpenBible.info (CC BY 4.0) and Natural Earth,
  *   built by scripts/build-places.mts into public/places/.
@@ -32,8 +35,10 @@ import {
   type Writing,
 } from "@/lib/time-and-place";
 import { TICKS, field, pct, placeFromHash, placePushed, setPlacePushed, squash, tickLabel } from "@/lib/time-and-place-axis";
+import { Beyond } from "./time-and-place-beyond";
 import { Distance } from "./time-and-place-distance";
 import { Eras } from "./time-and-place-eras";
+import { Globe } from "./time-and-place-globe";
 import { Heat } from "./time-and-place-heat";
 import { Journeys } from "./time-and-place-journeys";
 import { Lives } from "./time-and-place-lives";
@@ -48,9 +53,9 @@ const TABS: [Tab, string][] = [
   ["time", "When they were written"],
   ["lives", "When they lived"],
 ];
-type Mode = "chapter" | "journeys" | "eras" | "heat" | "far";
-const MODES: Mode[] = ["chapter", "journeys", "eras", "heat", "far"];
-type Saved = { tab?: Tab; mode?: Mode; book?: string; chapter?: number };
+type Mode = "chapter" | "journeys" | "eras" | "heat" | "far" | "beyond" | "globe";
+const MODES: Mode[] = ["chapter", "journeys", "eras", "heat", "far", "beyond", "globe"];
+type Saved = { tab?: Tab; mode?: Mode; book?: string; chapter?: number; terrain?: boolean; set?: string };
 
 function readSaved(): Saved | null {
   try {
@@ -65,6 +70,8 @@ export function TimeAndPlace() {
   const [mode, setMode] = useState<Mode>("chapter");
   const [book, setBook] = useState("act");
   const [chapter, setChapter] = useState(27);
+  const [terrain, setTerrain] = useState(false);
+  const [beyondSet, setBeyondSet] = useState("buddha");
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -73,6 +80,8 @@ export function TimeAndPlace() {
     setReady(true);
     if (s?.tab === "places" || s?.tab === "time" || s?.tab === "lives") setTab(s.tab);
     if (s?.mode && MODES.indexOf(s.mode) >= 0) setMode(s.mode);
+    if (s?.terrain === true) setTerrain(true);
+    if (typeof s?.set === "string") setBeyondSet(s.set);
     const b = s?.book ? findBook("bible", s.book) : undefined;
     if (b && b.collection.id !== "apocrypha") {
       setBook(b.id);
@@ -82,11 +91,11 @@ export function TimeAndPlace() {
   useEffect(() => {
     if (!ready) return;
     try {
-      localStorage.setItem(STORE, JSON.stringify({ tab, mode, book, chapter }));
+      localStorage.setItem(STORE, JSON.stringify({ tab, mode, book, chapter, terrain, set: beyondSet }));
     } catch {
       // (not kept: fine)
     }
-  }, [ready, tab, mode, book, chapter]);
+  }, [ready, tab, mode, book, chapter, terrain, beyondSet]);
 
   /**
    * Switching tabs closes an open place page first: Back if this visit opened it (so no stray history entry is left),
@@ -180,6 +189,10 @@ export function TimeAndPlace() {
                 setBook(b);
                 setChapter(c);
               }}
+              terrain={terrain}
+              setTerrain={setTerrain}
+              beyondSet={beyondSet}
+              setBeyondSet={setBeyondSet}
             />
           ) : (
             <Timeline />
@@ -204,12 +217,20 @@ function Explorer({
   book,
   chapter,
   go: goTo,
+  terrain,
+  setTerrain,
+  beyondSet,
+  setBeyondSet,
 }: {
   mode: Mode;
   setMode: (m: Mode) => void;
   book: string;
   chapter: number;
   go: (book: string, chapter: number) => void;
+  terrain: boolean;
+  setTerrain: (on: boolean) => void;
+  beyondSet: string;
+  setBeyondSet: (id: string) => void;
 }) {
   // (the places data covers the 66 books of the Protestant canon)
   const books = useMemo(() => booksOfWork("bible").filter((b) => b.collection.id !== "apocrypha"), []);
@@ -303,6 +324,8 @@ function Explorer({
     ["eras", "Eras"],
     ["heat", "Heat map"],
     ["far", "How far"],
+    ["beyond", "Beyond the Bible"],
+    ["globe", "Globe"],
   ];
 
   return (
@@ -351,8 +374,8 @@ function Explorer({
           }}
         />
 
-        <div className="grid grid-cols-6 gap-1 rounded-xl border border-line bg-panel p-1 sm:grid-cols-5" role="tablist" aria-label="Map view">
-          {/* (on a phone: three across, then two wider ones, so no cell is left empty) */}
+        <div className="grid grid-cols-6 gap-1 rounded-xl border border-line bg-panel p-1 sm:grid-cols-7" role="tablist" aria-label="Map view">
+          {/* (on a phone: three across, then two rows of two wider ones, so no cell is left empty) */}
           {modes.map(([id, label], i) => (
             <button
               key={id}
@@ -393,6 +416,8 @@ function Explorer({
             wantIndex={() => setWantIndex(true)}
             attempt={attempt}
             retry={() => setAttempt((a) => a + 1)}
+            terrain={terrain}
+            setTerrain={setTerrain}
           />
         )}
         {mode === "journeys" && <Journeys outline={outline} openPlace={openPage} />}
@@ -416,6 +441,21 @@ function Explorer({
             retry={() => setAttempt((a) => a + 1)}
             want={() => setWantIndex(true)}
             pick={(id) => setFound(id === found ? null : id)}
+            terrain={terrain}
+          />
+        )}
+        {mode === "far" && <TerrainSwitch on={terrain} set={setTerrain} />}
+        {mode === "beyond" && <Beyond set={beyondSet} setSet={setBeyondSet} />}
+        {mode === "globe" && (
+          <Globe
+            books={books}
+            book={book}
+            chapter={chapter}
+            showChapter={(b, c) => go(b, c)}
+            openSet={(id) => {
+              setBeyondSet(id);
+              setMode("beyond");
+            }}
           />
         )}
 
@@ -430,6 +470,16 @@ function Explorer({
         )}
       </div>
     </>
+  );
+}
+
+/** Shaded relief under the map (hills and valleys), on or off. */
+function TerrainSwitch({ on, set }: { on: boolean; set: (on: boolean) => void }) {
+  return (
+    <label className="flex min-h-9 items-center gap-2 text-xs text-ink">
+      <input type="checkbox" checked={on} onChange={(e) => set(e.target.checked)} />
+      Terrain (hills and valleys)
+    </label>
   );
 }
 
@@ -449,6 +499,8 @@ function ChapterMap({
   wantIndex,
   attempt,
   retry,
+  terrain,
+  setTerrain,
 }: {
   books: { id: string; name: string }[];
   book: string;
@@ -463,6 +515,8 @@ function ChapterMap({
   wantIndex: () => void;
   attempt: number;
   retry: () => void;
+  terrain: boolean;
+  setTerrain: (on: boolean) => void;
 }) {
   const entry = findBook("bible", book);
   const chapters = entry?.chapters ?? 1;
@@ -558,6 +612,7 @@ function ChapterMap({
           setPicked(null);
         }}
         controlRef={control}
+        terrain={terrain}
         label={`Map of ${entry?.name ?? book} ${chapter}, ${onMap.length} places`}
       />
 
@@ -574,6 +629,7 @@ function ChapterMap({
           />
           Show every Bible place
         </label>
+        <TerrainSwitch on={terrain} set={setTerrain} />
       </div>
 
       {failed ? (
@@ -1013,6 +1069,22 @@ function Credits() {
         </a>{" "}
         (public domain), simplified. Modern coastlines and rivers: ancient ones were sometimes different. The shapes of the powers in
         &ldquo;Eras&rdquo; are our own rough sketches.
+      </p>
+      <p>
+        Terrain and heights:{" "}
+        <a
+          href="https://doi.org/10.7289/V5C8276M"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-accent hover:underline"
+        >
+          ETOPO1 1 Arc-Minute Global Relief Model
+        </a>
+        , NOAA National Centers for Environmental Information (public domain), shaded here. Globe: Natural Earth 1:110m land.
+      </p>
+      <p>
+        Beyond the Bible: places located by us from well-known public facts (where a city, temple or archaeological site is), each
+        with what its location rests on. The journey lines there are rough sketches of traditional routes.
       </p>
       <p>Bible text: King James Version.</p>
     </footer>
