@@ -1158,13 +1158,13 @@ export function ReadAlongBar({ ra }: { ra: ReadAlong }) {
                   <optgroup label="Recorded · keeps playing with the screen off">
                     {ra.recordings.map((r) => (
                       <option key={r.id} value={`rec:${r.id}`}>
-                        {r.label}
+                        {voiceLabel(r, ra.recordings)}
                         {r.chapters ? " (some chapters)" : ""}
                       </option>
                     ))}
                   </optgroup>
                 )}
-                <optgroup label="This device’s voices">
+                <optgroup label={ra.recordings.some(isHuman) ? "Computer voices · this device" : "This device’s voices"}>
                   {!langVoices.length && <option value="">Browser default</option>}
                   <DeviceVoiceOptions
                     list={langVoices}
@@ -1192,6 +1192,16 @@ export function ReadAlongBar({ ra }: { ra: ReadAlong }) {
                 ))}
               </select>
             </div>
+          )}
+          {!ra.mixed && ra.recording?.url && (
+            // A human reading's credit, as LibriVox asks: the reader and a link to the recording's page.
+            <p className="text-xs text-muted sm:col-span-2">
+              Recording:{" "}
+              <a href={ra.recording.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
+                LibriVox
+              </a>
+              , public domain.{ra.recording.reader ? ` Read by ${ra.recording.reader}, human reader.` : ""}
+            </p>
           )}
           {/* Quick on/off bubbles: keep going after the chapter / book ends, keep the phone awake. */}
           <div className="flex flex-wrap items-center gap-1.5 sm:col-span-2" role="group" aria-label="When the chapter ends">
@@ -1288,6 +1298,10 @@ function VersionBubbles({ ra, more, onMore }: { ra: ReadAlong; more: boolean; on
 /** Picked in a voice list: show every device voice for that language. */
 const MORE_VOICES = "__more__";
 
+const isHuman = (r: Recording) => r.engine === "Human";
+/** "Computer voice" beside a generated voice when a human reading of the same text is on the list too. */
+const voiceLabel = (r: Recording, list: Recording[]) => (!isHuman(r) && list.some(isHuman) ? `${r.label} · computer voice` : r.label);
+
 /** A language's device voices: the best three (a phone can have dozens), then "More voices…" for the rest. */
 function DeviceVoiceOptions({ list, chosen, all, label }: { list: SpeechSynthesisVoice[]; chosen?: string; all: boolean; label: (v: SpeechSynthesisVoice) => string }) {
   const sorted = topVoices(list, chosen, list.length);
@@ -1342,12 +1356,12 @@ function MixVoices({ ra }: { ra: ReadAlong }) {
                   <optgroup label="Recorded · keeps playing with the screen off">
                     {recs.map((r) => (
                       <option key={r.id} value={`rec:${r.id}`}>
-                        {r.label}
+                        {voiceLabel(r, recs)}
                       </option>
                     ))}
                   </optgroup>
                 )}
-                <optgroup label="This device’s voices">
+                <optgroup label={recs.some(isHuman) ? "Computer voices · this device" : "This device’s voices"}>
                   {!list.length && <option value="">Browser default</option>}
                   <DeviceVoiceOptions list={list} chosen={chosen?.voiceURI} all={allFor.includes(lang)} label={(x) => x.name} />
                 </optgroup>

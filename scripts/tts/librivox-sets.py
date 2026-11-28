@@ -9,6 +9,14 @@ Luther 1912, Hebrew (Masoretic text), Greek (Patriarchal / Stephanus New Testame
   .venv-tts/Scripts/python -u scripts/tts/librivox-sets.py fetch [--set rvr1909]   # MP3s from archive.org
   .venv-tts/Scripts/python -u scripts/tts/librivox-sets.py align [--set rvr1909] [--limit N]
 
+Library Across books (Nov 28): scripts/tts/librivox-lit.json lists literature works (data/literature-catalog.json)
+with an explicit LibriVox project id each (titles repeat: Pride and Prejudice has 7 projects). Each becomes a set
+named after the work ("lit-christmas-carol"), cut into .cache-audio/pg<N>/librivox/<book>/. They only run when
+asked for (--set lit-<slug>, or --lit for all of them), never in the default all-sets run.
+
+  .venv-tts/Scripts/python -u scripts/tts/librivox-sets.py fetch --set lit-christmas-carol
+  .venv-tts/Scripts/python -u scripts/tts/librivox-sets.py align --set lit-christmas-carol   # + .cache-audio/lit-report.csv
+
 How: the LibriVox catalogue lists the projects; each project's 64 kbps MP3s come from its archive.org item.
 A file may hold one chapter, several, or a whole small book, and file titles aren't reliable, so each file is
 transcribed with Whisper (large-v3-turbo, GPU; cached), matched against the project's books by shared
@@ -39,6 +47,8 @@ if os.name == "nt":
     subprocess.Popen.__init__ = _no_window
 import urllib.request
 from pathlib import Path
+
+os.environ.setdefault("CUDA_MODULE_LOADING", "LAZY")  # CUDA kernels load when first used: less memory committed
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / ".cache-audio"
@@ -140,6 +150,22 @@ for rel in CATALOG["religions"]:
                 WORK_BOOKS.setdefault(it["work"], {}).setdefault(it["id"], it["chapters"])
 
 
+# Library Across literature works: one book each, one version per Gutenberg edition (as src/lib/catalog.ts expands them).
+LIT = json.loads((ROOT / "data" / "literature-catalog.json").read_text(encoding="utf-8"))
+LIT_VERSION = {}  # work -> "pg<N>" (the first edition)
+for _work, _book, _title, _chs, _eds in LIT["books"]:
+    WORK_BOOKS.setdefault(_work, {}).setdefault(_book, _chs)
+    if _eds:
+        LIT_VERSION[_work] = f"pg{_eds[0][0]}"
+LIT_SETS = {}
+_lit_list = Path(__file__).resolve().parent / "librivox-lit.json"
+for _x in json.loads(_lit_list.read_text(encoding="utf-8")) if _lit_list.exists() else []:
+    _w = _x["work"]
+    LIT_SETS[_w] = {"lv_id": int(_x["lv_id"]), "lang": _x.get("lang", "en"), "work": _w,
+                    "version": _x.get("version") or LIT_VERSION[_w], "books": list(WORK_BOOKS[_w])}
+SETS.update(LIT_SETS)
+
+
 def chapters_of(book: str) -> int:
     return WORK_BOOKS.get(WORK, {}).get(book, CHAPTERS.get(book, 0) if WORK == "bible" else 0)
 NUMS = re.compile(r"\)\s*(NT\s*|AT\s*)?(\d+)(?:\s*-\s*(\d+))?\s*:")
@@ -159,6 +185,19 @@ def get(url: str) -> bytes:
 def projects(name: str):
     """LibriVox projects of a set: [{id, title, ia, books}] (one reading per book)."""
     s = SETS[name]
+    if s.get("lv_id"):
+        # One project, named by its LibriVox id (titles repeat). Readers come from the sections (extended=1).
+        url = "https://librivox.org/api/feed/audiobooks?" + urllib.parse.urlencode({"id": s["lv_id"], "format": "json", "extended": 1})
+        b = json.loads(get(url))["books"][0]
+        ia = re.search(r"archive\.org/(?:compress|download)/([^/]+)", b.get("url_zip_file") or "")
+        if not ia:
+            raise RuntimeError(f"{name}: no archive.org item for LibriVox {s['lv_id']}")
+        readers = []
+        for sec in b.get("sections") or []:
+            for r in sec.get("readers") or []:
+                if r.get("display_name") and r["display_name"] not in readers:
+                    readers.append(r["display_name"])
+        return [{"id": b["id"], "title": b["title"], "ia": ia.group(1), "books": s["books"], "readers": readers, "url": b.get("url_librivox") or ""}]
     queries = s["query"] if isinstance(s["query"], list) else [s["query"]]
     found = {}
     for q in queries:
@@ -296,6 +335,13 @@ def transcribe(mp3: Path, lang: str):
         import whisper
 
         _model = whisper.load_model("large-v3-turbo", device="cuda")
+        # The checkpoint's CPU copy goes now, not whenever Python gets to it (the PC's commit limit is shared)
+        import gc
+
+        import torch
+
+        gc.collect()
+        torch.cuda.empty_cache()
     r = _model.transcribe(str(mp3), language=lang, word_timestamps=True, condition_on_previous_text=False, fp16=True)
     words = [(w["word"], round(w["start"], 3), round(w["end"], 3)) for s in r["segments"] for w in s.get("words", [])]
     cache.parent.mkdir(parents=True, exist_ok=True)
@@ -346,6 +392,9 @@ def which_chapters(version: str, books, words):
     return order[best[0] : best[-1] + 1]
 
 
+HEARD: dict = {}  # (book, chapter) -> [verses with a heard start, verses], from the last align()
+
+
 def align(version: str, chapters, words):
     """Start time of every verse: [((book, ch, v), seconds)], share of words matched, end of the last word heard."""
     ref = ref_words(version, chapters)
@@ -379,6 +428,12 @@ def align(version: str, chapters, words):
     known = [i for i, t in enumerate(times) if t is not None]
     if not known:
         raise RuntimeError("nothing matched")
+    # Verses whose start was heard (not filled in below), per chapter: the read-along gate in the lit report.
+    HEARD.clear()
+    for i, ((b, ch, _v), _j) in enumerate(order):
+        h = HEARD.setdefault((b, ch), [0, 0])
+        h[1] += 1
+        h[0] += times[i] is not None
     pos = [j for _, j in order]
     for i in range(len(times)):  # fill the gaps by word position
         if times[i] is None:
@@ -522,7 +577,22 @@ def cut(name, version, out, mp3, chs, words, label):
             json.dumps({"version": version, "voice": "librivox", "book": b, "chapter": c, "duration": round(e - s, 3), "verses": timing}), encoding="utf-8"
         )
     line = f"{label}: {chs[0][0]} {chs[0][1]}–{chs[-1][0]} {chs[-1][1]}, {matched:.0%} of words matched"
+    if SETS[name].get("lv_id"):
+        lit_report(name, version, out, chs)
     return line
+
+
+def lit_report(name, version, out, chs):
+    """Per chapter: paragraphs with a heard start (the read-along gate: 85%+ highlights, under plays only)."""
+    rep = CACHE / "lit-report.csv"
+    rows = [r for r in (rep.read_text(encoding="utf-8").splitlines()[1:] if rep.exists() else []) if not r.startswith(name + ",")]
+    for b, c in chs:
+        h, n = HEARD.get((b, c), [0, 0])
+        js = out / b / f"{c}.json"
+        dur = json.loads(js.read_text(encoding="utf-8"))["duration"] if js.exists() else 0
+        rows.append(f"{name},{version},{b},{c},{h},{n},{h / max(1, n):.3f},{dur:.1f},{'cut' if js.exists() else 'missing'}")
+        print(f"  {b} {c}: {h}/{n} paragraphs heard ({h / max(1, n):.0%}), {dur / 60:.1f} min", flush=True)
+    rep.write_text("set,version,book,chapter,heard,paragraphs,share,seconds,status\n" + "".join(r + "\n" for r in rows), encoding="utf-8")
 
 
 def align_set(name: str, limit: int):
@@ -622,12 +692,14 @@ def main():
     ap.add_argument("cmd", choices=["fetch", "align"])
     ap.add_argument("--set", default="")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--lit", action="store_true", help="every Library book in scripts/tts/librivox-lit.json")
     args = ap.parse_args()
     if os.name == "nt":  # below-normal priority (ffmpeg inherits it): the paper-trading bots share this PC
         import ctypes
 
         ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)
-    for name in [args.set] if args.set else list(SETS):
+    # (the Library books run only when asked for: the default stays the scripture and classics sets)
+    for name in [args.set] if args.set else list(LIT_SETS) if args.lit else [n for n in SETS if n not in LIT_SETS]:
         if args.cmd == "fetch":
             fetch(name)
         else:

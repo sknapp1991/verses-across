@@ -8,8 +8,19 @@
  */
 import { cp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { booksOfWork, getVersion } from "../../src/lib/catalog";
-type Recording = { id: string; version: string; voice: string; label: string; engine: string; license: string; rev?: string; chapters?: Record<string, number[]> };
+import { booksOfWork, getVersion, versionsForWork } from "../../src/lib/catalog";
+type Recording = {
+  id: string;
+  version: string;
+  voice: string;
+  label: string;
+  engine: string;
+  license: string;
+  url?: string;
+  reader?: string;
+  rev?: string;
+  chapters?: Record<string, number[]>;
+};
 /** Bumped when a voice's files are redone under the same names (browsers keep audio a year): Nov 14, LibriVox intros
  * cut; Nov 18, word times added to the timing files (scripts/tts/word-times.py). */
 const REV: Record<string, string> = { armenta: "3", librivox: "4" }; // librivox 4: every LibriVox voice re-cut Nov 21 (chapter boundaries)
@@ -52,11 +63,25 @@ const PIPER: Record<string, string> = {
   rapunzelina: "Generated with Piper (GPL-3.0 tool), voice el_GR-rapunzelina trained from scratch on a CC0 dataset",
 };
 
+/** Library Across books read by one LibriVox reader (scripts/tts/librivox-lit.json, cut by librivox-sets.py --lit):
+ * version ("pg<N>") → reader and project page, so the picker names the reader and the player links the recording. */
+type LitReading = { work: string; lv_id: number; reader: string; url: string; version?: string };
+async function litReadings(): Promise<Record<string, LitReading>> {
+  const list: LitReading[] = JSON.parse(await readFile(path.join(__dirname, "librivox-lit.json"), "utf8").catch(() => "[]"));
+  const out: Record<string, LitReading> = {};
+  for (const x of list) {
+    const v = x.version ?? versionsForWork(x.work)[0]?.id;
+    if (v) out[v] = x;
+  }
+  return out;
+}
+
 const dirs = async (p: string) => (await readdir(p, { withFileTypes: true }).catch(() => [])).filter((d) => d.isDirectory()).map((d) => d.name);
 
 async function main() {
   const local = process.argv.includes("--local");
   const recs: Recording[] = [];
+  const lit = await litReadings();
   // Voices not to list yet (still being imported or checked): "<version>/<voice>" per line in .cache-audio/hold.txt.
   const held = (await readFile(path.join(SRC, "hold.txt"), "utf8").catch(() => ""))
     .split(/\r?\n/)
@@ -77,13 +102,16 @@ async function main() {
         total += nums.length;
       }
       if (!total) continue;
+      // One named reader (a Library book): "Read by Kara Shallenberg (1969-2023) · human reader (LibriVox)".
+      const one = voice === "librivox" ? lit[version] : undefined;
       recs.push({
         id: `${version}/${voice}`,
         version,
         voice,
-        label: VOICES[voice] ?? voice,
+        label: one ? `Read by ${one.reader} · human reader (LibriVox)` : (VOICES[voice] ?? voice),
         engine: HUMAN[voice] ? "Human" : PIPER[voice] ? "Piper" : "Kokoro-82M",
-        license: HUMAN[voice] ?? PIPER[voice] ?? "Generated with Kokoro-82M (Apache-2.0)",
+        license: one ? `Read by ${one.reader} for LibriVox, public domain` : (HUMAN[voice] ?? PIPER[voice] ?? "Generated with Kokoro-82M (Apache-2.0)"),
+        ...(one ? { url: one.url, reader: one.reader } : {}),
         ...(REV[voice] ? { rev: REV[voice] } : {}),
         ...(all ? {} : { chapters }),
       });
