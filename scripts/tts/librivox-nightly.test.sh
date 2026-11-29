@@ -13,6 +13,11 @@
 #  7. stale "running" entry at start -> re-queued (an interrupt counted)
 #  8. retry cap: the 3rd interrupt marks the book failed (and holds it)
 #  9. the single-instance lock: a live owner blocks a second run; a stale lock is cleared
+# 10. -Children never expands a token whose PID now has another start time (a reused PID); -Prune drops dead tokens
+# 11. an unreadable identity ("ERR ...") is never stored as a token; a step that can't be identified -> 98, and on_exit
+#     keeps the heavy-jobs.md line
+# 12. safe_remove: a read error leaves the file as it was; only our own lines go
+# 13. a low-RAM or quiet-window stop is not counted toward the retry cap
 set -u
 ROOT="/c/Users/sknap/Desktop/Claude Projects/Bible Idea"
 cd "$ROOT" || exit 1
@@ -116,6 +121,51 @@ lock_release; mkdir "$LOCK"; echo "1:1:bash.exe" > "$LOCK/owner"
 lock_take >/dev/null; check "9. a stale lock is cleared and taken" "$LOCKED/$(grep -c "bash.exe" "$LOCK/owner")" "1/1"
 check "9. ...owned by this shell now" "$(cut -d: -f1 "$LOCK/owner")" "$(cat /proc/$$/winpid)"
 lock_release; check "9. released" "$([ -d "$LOCK" ] && echo still || echo gone)" "gone"
+
+# --- 10 ---
+( cd "$TMPD" && SLEEP=60 exec "$VPY" -u scripts/tts/librivox-sets.py align --set lit-test-10 --engine faster ) &
+p=$!; sleep 4
+lt_tok=$(ps1 -Ident "$(cat /proc/$p/winpid)"); lpid=${lt_tok%%:*}
+check "10. the real launcher token finds its python child" "$(ps1 -Children "$lt_tok" | wc -w)" "1"
+check "10. the same PID with another start time (reused) finds nothing" "$(ps1 -Children "$lpid:1000:python.exe" | wc -w)" "0"
+check "10. the same PID and start with another name finds nothing" "$(ps1 -Children "${lt_tok%:*}:other.exe" | wc -w)" "0"
+check "10. -Prune drops a dead token and keeps the live one" "$(ps1 -Prune "1:1:gone.exe $lt_tok")" "$lt_tok"
+STEP_TOKS=""; add_toks "$lt_tok" "4:1:dead.exe"; track_kids
+check "10. track_kids: launcher + child, dead token pruned" "$(echo $STEP_TOKS | wc -w)/$(echo "$STEP_TOKS" | grep -c dead)" "2/0"
+kill_ours >/dev/null; wait $p 2>/dev/null
+
+# --- 11 ---
+STEP_TOKS=""; add_toks "ERR some failure" "12:34" "1:2:ok.exe"
+check "11. only well-formed tokens are stored" "$(echo $STEP_TOKS)" "1:2:ok.exe"
+(
+  eval "real_$(declare -f ps1)"
+  ps1() { if [ "${1:-}" = "-Ident" ]; then echo "ERR CIM quota"; else real_ps1 "$@"; fi; }
+  cd "$TMPD"; UNTRACKED=""
+  SLEEP=30 run_step align "$LOGT" "$VPY" -u scripts/tts/librivox-sets.py align --set lit-test-11 --engine faster; echo "$?" > "$TMPD/rc"
+  echo "$UNTRACKED" > "$TMPD/untracked"
+  DRY=0; CUR=""; STEP_TOKS=""; heavy_add; on_exit > "$TMPD/out11"
+)
+check "11. an unidentifiable step: interrupted" "$(cat "$TMPD/rc")" "98"; echo "     ($(cat "$TMPD/untracked"))"
+check "11. ...and on_exit keeps the heavy-jobs.md line" "$(grep -c "LibriVox nightly" "$TMPD/heavy-jobs.md")" "1"
+sleep 3; check "11. the dummy itself was stopped (our own bash step)" "$(count)" "$base"
+grep -v "LibriVox nightly" "$TMPD/heavy-jobs.md" > "$TMPD/hj" && mv "$TMPD/hj" "$TMPD/heavy-jobs.md"
+
+# --- 12 ---
+printf 'keep one\npg1/librivox   # LibriVox nightly: x\nkeep two\n' > "$TMPD/h12"
+safe_remove "$TMPD/h12" '^pg1/librivox\b'
+check "12. only our line removed" "$(tr '\n' '|' < "$TMPD/h12")" "keep one|keep two|"
+printf 'keep one\nkeep two\n' > "$TMPD/h12"
+safe_remove "$TMPD/h12" 'a\{' >/dev/null   # (an invalid pattern: grep rc 2, like a read error)
+check "12. a grep error leaves the file as it was" "$(tr '\n' '|' < "$TMPD/h12")" "keep one|keep two|"
+check "12. no temp file left behind" "$(ls "$TMPD" | grep -c librivox-nightly)" "0"
+
+# --- 13 ---
+echo '{"books":{}}' > "$TMPD/state.json"; : > "$HOLD"
+for i in 1 2 3 4; do CUR=lit-moby-dick; CUR_V=pg2701; HARD="free RAM 3 GB"; HARD_KIND=system; stop_night >/dev/null; done
+check "13. four low-RAM stops: still queued, none counted" "$(status_of lit-moby-dick)" "queued 0"
+(cd "$TMPD"; LIBRIVOX_TEST_QUIET=1; H() { if [ "$1" = quiet ]; then echo "test window"; else node "$ROOT/scripts/tts/librivox-nightly.mjs" "$@"; fi; }
+ run_step align "$LOGT" "$VPY" -u scripts/tts/librivox-sets.py align --set lit-test-13 --engine faster; echo "$?/$HARD_KIND" > "$TMPD/rc")
+check "13. a quiet window before a step: 99, not the book's fault" "$(cat "$TMPD/rc")" "99/system"
 
 rm -rf "$TMPD"
 [ "$fails" = 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

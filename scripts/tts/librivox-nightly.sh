@@ -82,38 +82,69 @@ heavy_add() {
   # (checked before every book: on Nov 28 the line went missing mid-run, removed by something else)
   grep -qxF "$HJ_LINE" "$HJ" 2>/dev/null || echo "$HJ_LINE" >> "$HJ"
 }
+# Remove our own lines from a shared file: safe_remove <file> <grep options + pattern...>. The rewrite is written next
+# to the file and renamed over it (atomic), and only when grep read the file (rc 0 or 1) and the new file lost exactly
+# the lines matching our pattern and nothing else. Never replaces the file with an empty one because of a read error.
+safe_remove() {
+  local f=$1; shift
+  [ -f "$f" ] || return 0
+  local tmp="$f.librivox-nightly.$$" rc n_all n_ours n_keep
+  grep -v "$@" "$f" > "$tmp"; rc=$?
+  if [ "$rc" -gt 1 ]; then rm -f "$tmp"; say "!!! couldn't read $f (grep rc $rc): left as is"; return 1; fi
+  n_all=$(grep -c '' "$f"); n_ours=$(grep -c "$@" "$f"); n_keep=$(grep -c '' "$tmp")
+  if ! [[ "$n_all" =~ ^[0-9]+$ && "$n_ours" =~ ^[0-9]+$ && "$n_keep" =~ ^[0-9]+$ ]] || [ $((n_all - n_ours)) != "$n_keep" ]; then
+    rm -f "$tmp"; say "!!! rewriting $f would lose other lines ($n_all lines, $n_ours ours, $n_keep left): left as is"; return 1
+  fi
+  [ "$n_ours" = 0 ] && { rm -f "$tmp"; return 0; }
+  mv -f "$tmp" "$f"
+}
 heavy_remove() {
   [ -n "$HJ_LINE" ] || return 0
-  local tmp="$HJ.librivox-nightly.$$"
-  grep -vxF "$HJ_LINE" "$HJ" > "$tmp"; mv -f "$tmp" "$HJ"   # (rename in the same folder: atomic)
-  HJ_LINE=""
+  safe_remove "$HJ" -xF "$HJ_LINE" && HJ_LINE=""
 }
 hold_add() { grep -q "^$1/librivox\b" "$HOLD" 2>/dev/null || echo "$1/librivox   # LibriVox nightly: $2" >> "$HOLD"; }
-hold_remove() { local tmp="$HOLD.nightly.$$"; grep -v "^$1/librivox\b" "$HOLD" > "$tmp"; mv -f "$tmp" "$HOLD"; }
+hold_remove() { safe_remove "$HOLD" "^$1/librivox\b"; }
 
 # --- single-instance lock: a folder holding our identity token; a stale one (its process gone) is cleared ----------
 LOCKED=0
 lock_take() {
-  local me tok alive
+  local me tok alive i age
   me=$(ps1 -Ident "$(cat /proc/$$/winpid 2>/dev/null)")
-  [ -n "$me" ] || { say "lock: can't read this shell's own process identity"; return 1; }
-  if ! mkdir "$LOCK" 2>/dev/null; then
-    tok=$(cat "$LOCK/owner" 2>/dev/null)
-    alive=$( [ -n "$tok" ] && ps1 -Alive "$tok" || echo 0 )
-    if [ "$alive" != "0" ]; then say "lock: another run holds $LOCK ($tok, since $(cat "$LOCK/started" 2>/dev/null)): exiting"; return 1; fi
-    say "lock: clearing a stale lock ($tok)"
+  valid_tok "$me" || { say "lock: can't read this shell's own process identity (${me:-nothing})"; return 1; }
+  if ! mkdir "$LOCK" 2>/dev/null; then   # (mkdir is atomic: of two runs starting together, one wins)
+    # The winner writes its owner file right after its mkdir: wait for it a little (a same-second start).
+    for i in 1 2 3 4 5; do tok=$(cat "$LOCK/owner" 2>/dev/null); valid_tok "$tok" && break; sleep 1; done
+    if ! valid_tok "$tok"; then
+      age=$(( $(date +%s) - $(stat -c %Y "$LOCK" 2>/dev/null || date +%s) ))
+      [ "$age" -lt 120 ] && { say "lock: $LOCK has no owner yet (${age}s old): another run is starting: exiting"; return 1; }
+      alive=0
+    else
+      alive=$(ps1 -Alive "$tok")
+    fi
+    if [ "$alive" != "0" ]; then say "lock: another run holds $LOCK (${tok:-?}, since $(cat "$LOCK/started" 2>/dev/null), alive: $alive): exiting"; return 1; fi
+    say "lock: clearing a stale lock (${tok:-no owner})"
     rm -rf "$LOCK"; mkdir "$LOCK" 2>/dev/null || { say "lock: couldn't take $LOCK"; return 1; }
   fi
-  echo "$me" > "$LOCK/owner"; date '+%F %T' > "$LOCK/started"
+  date '+%F %T' > "$LOCK/started"
+  echo "$me" > "$LOCK/owner.$$" && mv -f "$LOCK/owner.$$" "$LOCK/owner"
   LOCKED=1
 }
 lock_release() { [ "$LOCKED" = 1 ] && rm -rf "$LOCK"; LOCKED=0; }
 
 # --- the step's own processes: identity tokens "<pid>:<start ms>:<name>" (global, so the exit trap can reach them) ---
-STEP_TOKS=""
-add_toks() { local t; for t in "$@"; do case " $STEP_TOKS " in *" $t "*) ;; *) STEP_TOKS="$STEP_TOKS $t" ;; esac; done; }
-# Our launcher's whole tree: the real Python312 process and its ffmpeg children (children of the recorded pythons too).
-track_kids() { [ -n "$STEP_TOKS" ] && add_toks $(ps1 -Children "$STEP_TOKS"); }
+STEP_TOKS=""; UNTRACKED=""   # UNTRACKED: a step whose processes couldn't be identified (then nothing is "clear")
+valid_tok() { [[ "${1:-}" =~ ^[0-9]+:[0-9]+:[^[:space:]:]+$ ]]; }
+add_toks() { local t; for t in "$@"; do valid_tok "$t" || continue; case " $STEP_TOKS " in *" $t "*) ;; *) STEP_TOKS="$STEP_TOKS $t" ;; esac; done; }
+# Our launcher's whole tree: the real Python312 process and its ffmpeg children (children of the recorded pythons too),
+# then the tokens of processes that have ended are dropped (so a reused PID can never be mistaken for one of ours).
+track_kids() {
+  [ -n "$STEP_TOKS" ] || return 0
+  local k p t
+  k=$(ps1 -Children "$STEP_TOKS"); add_toks $k
+  p=$(ps1 -Prune "$STEP_TOKS")
+  case "$p" in ERR*) return 0 ;; esac   # (unsure: keep them all)
+  STEP_TOKS=""; for t in $p; do add_toks "$t"; done
+}
 alive_count() { [ -n "$STEP_TOKS" ] || { echo 0; return; }; local a; a=$(ps1 -Alive "$STEP_TOKS"); [[ "$a" =~ ^[0-9]+$ ]] && echo "$a" || echo "ERR"; }
 # Stop our recorded tree and check it's gone (twice). Prints the number still alive ("ERR" if it can't tell).
 kill_ours() {
@@ -133,12 +164,19 @@ on_exit() {
   trap - EXIT INT TERM HUP
   if [ "$DRY" = 0 ]; then
     a=$(kill_ours)
-    if [ "$a" != "0" ]; then
+    # The line goes only when none of our tracked processes lives AND a fresh count of align processes is 0.
+    read_r
+    if [ -n "$UNTRACKED" ]; then
+      say "!!! $UNTRACKED: the heavy-jobs.md line STAYS until someone checks."
+    elif [ "$a" != "0" ]; then
       say "!!! $a of our own processes are STILL ALIVE ($STEP_TOKS): the heavy-jobs.md line STAYS. Stop them by PID, then remove the line."
+    elif ! r_ok || [ "${r[3]:-1}" != "0" ]; then
+      say "!!! align processes still counted ($(show_r)): the heavy-jobs.md line STAYS until they end."
     else
       heavy_remove
     fi
-    [ -n "$CUR" ] && interrupted "run ended mid-book (rc $rc)"
+    # (a signal is an operator's stop, not the book's fault)
+    [ -n "$CUR" ] && interrupted "run ended mid-book (rc $rc)" "$([ "$rc" -ge 128 ] && echo system || echo book)"
   fi
   lock_release
   say "exit (rc $rc)"
@@ -169,8 +207,14 @@ mem_gate() {
 # outside (a signal rc, a process of the step still alive, or no traceback). For 98/99 our own tree is stopped and HARD
 # says why; the caller ends the night.
 HARD=""
+# Wait for our own background bash step to end, at most $2 s (then kill -9 it).
+wait_step() { local i; for i in $(seq 1 "${2:-30}"); do kill -0 "$1" 2>/dev/null || break; sleep 1; done; kill -0 "$1" 2>/dev/null && kill -9 "$1" 2>/dev/null; wait "$1" 2>/dev/null; }
+HARD_KIND="book"   # "system": low RAM, a quiet window, readings failing, disk (not the book's fault); "book": anything else
 run_step() {
   local name=$1 log=$2; shift 2
+  HARD=""; HARD_KIND="book"
+  local q0; q0=$(H quiet --margin 5)
+  [ -n "$q0" ] && { HARD="quiet window ($q0) before $name"; HARD_KIND="system"; return 99; }
   say "  $name"
   touch "$log"
   local start; start=$(wc -l < "$log")
@@ -180,29 +224,36 @@ run_step() {
   STEP_TOKS=""
   for i in 1 2 3 4 5; do wp=$(cat /proc/$pid/winpid 2>/dev/null); [ -n "$wp" ] && break; sleep 0.2; done
   [ -n "$wp" ] && tok=$(ps1 -Ident "$wp")
-  if [ -z "$tok" ] && kill -0 "$pid" 2>/dev/null; then
-    kill -9 "$pid" 2>/dev/null; wait "$pid" 2>/dev/null
-    HARD="couldn't read the Windows identity of the $name step (pid ${wp:-?}): stopped it"; return 98
+  if ! valid_tok "$tok" && { [ -n "$tok" ] || [ -z "$wp" ] || kill -0 "$pid" 2>/dev/null; }; then
+    # Can't identify the step's processes (an ERR reading, or no Windows PID while it runs): stop our own bash step and
+    # end the night, keeping the heavy-jobs.md line (its python may live on where we can't see it).
+    kill -9 "$pid" 2>/dev/null; wait_step "$pid" 30
+    UNTRACKED="the $name step's processes couldn't be identified (pid ${wp:-?}: ${tok:-no identity})"
+    HARD="$UNTRACKED"; return 98
   fi
-  [ -n "$tok" ] && add_toks "$tok"   # (no token and not running: it already ended; its rc and log decide below)
+  valid_tok "$tok" && add_toks "$tok"   # (no identity and not running: it already ended; its rc and log decide below)
   while kill -0 "$pid" 2>/dev/null; do
     sleep 2; n=$((n + 2))
     # The launcher's Python312 child (and its ffmpeg children) appear within a second or two: record them early.
     if [ "$n" -le 6 ] || [ $((n % WATCH_EVERY)) = 0 ]; then track_kids; fi
     [ $((n % WATCH_EVERY)) -ne 0 ] && continue
-    q=$(H quiet --margin 5)   # (needs no readings: checked even when they fail)
-    read_r
-    if r_ok; then errs=0; else errs=$((errs + 1)); fi
+    q=$(H quiet --margin 5)   # (acted on first, without waiting for the readings)
     if [ -n "$q" ]; then HARD="quiet window ($q)"
-    elif [ "$errs" -ge 3 ]; then HARD="memory/process readings failing ($errs in a row)"
-    elif ! r_ok; then :
-    elif lt "${r[0]:-0}" "$HARD_FREE"; then HARD="free RAM ${r[0]:-?} GB, under $HARD_FREE"
-    elif lt "${r[2]:-0}" 10; then HARD="C: has only ${r[2]:-?} GB free"
+    else
+      read_r
+      if r_ok; then errs=0; else errs=$((errs + 1)); fi
+      if [ "$errs" -ge 3 ]; then HARD="memory/process readings failing ($errs in a row)"
+      elif ! r_ok; then :
+      elif lt "${r[0]:-0}" "$HARD_FREE"; then HARD="free RAM ${r[0]:-?} GB, under $HARD_FREE"
+      elif lt "${r[2]:-0}" 10; then HARD="C: has only ${r[2]:-?} GB free"
+      fi
     fi
     if [ -n "$HARD" ]; then
+      HARD_KIND="system"
       say "  HARD STOP: $HARD; stopping $name (our own tree:$STEP_TOKS)"
-      alive=$(kill_ours "$log"); wait "$pid" 2>/dev/null
-      [ "$alive" != "0" ] && HARD="$HARD; $alive of our processes STILL alive after the kill"
+      alive=$(kill_ours "$log")
+      [ "$alive" != "0" ] && { kill -9 "$pid" 2>/dev/null; HARD="$HARD; $alive of our processes STILL alive after the kill"; }
+      wait_step "$pid" 30
       return 99
     fi
   done
@@ -220,12 +271,19 @@ run_step() {
     alive=$(kill_ours "$log")
     [ "$alive" != "0" ] && HARD="$HARD; $alive STILL alive after the kill ($STEP_TOKS)"
   fi
+  # The kill may have come from a memory reaper: if RAM is low now, it isn't the book's fault.
+  read_r; r_ok && lt "${r[0]:-99}" "$MIN_FREE" && { HARD_KIND="system"; HARD="$HARD (free RAM ${r[0]} GB now)"; }
   return 98
 }
 
 # Killed, interrupted or hard-stopped mid-book: back in the queue (resumable); the 3rd time, the book is marked failed.
 interrupted() {
-  local why=$1 n
+  local why=$1 kind=${2:-book} n
+  if [ "$kind" != "book" ]; then
+    # Low RAM, a quiet window, failing readings or the stop file: not the book's fault, not counted.
+    H record "$CUR" status=queued reason="stopped (not counted): $why" minutes=$(( ($(date +%s) - T0) / 60 ))
+    CUR=""; CUR_V=""; return
+  fi
   n=$(H bump "$CUR" interrupts)
   if [ "${n:-0}" -ge "$MAX_INTERRUPTS" ]; then
     hold_add "$CUR_V" "failed"
@@ -237,7 +295,7 @@ interrupted() {
   fi
   CUR=""; CUR_V=""
 }
-stop_night() { say "  STOPPING THE NIGHT: $HARD"; interrupted "$HARD"; }
+stop_night() { say "  STOPPING THE NIGHT: $HARD"; interrupted "$HARD" "${1:-$HARD_KIND}"; }
 
 # The book failed: keep it held (never published), record why, go on with the next one.
 fail_book() {
@@ -274,18 +332,18 @@ publish() {
   code=$(curl -s --max-time 30 -o /dev/null -w '%{http_code}' -r 0-0 "$CHECK_BASE/${keys[0]}")
   [ "$code" = "404" ] || { PUB_ERR="${keys[0]} is already in R2 (HTTP $code)"; return 1; }
   hold_remove "$v"
-  npx tsx scripts/tts/catalog.ts >> "$log" 2>&1 || { hold_add "$v" "index failed"; PUB_ERR="catalog.ts failed"; return 1; }
-  out=$(npx tsx scripts/tts/upload.ts --dry-run --list 2>&1); echo "$out" | head -5 >> "$log"
+  timeout 600 npx tsx scripts/tts/catalog.ts >> "$log" 2>&1 || { hold_add "$v" "index failed"; PUB_ERR="catalog.ts failed"; return 1; }
+  out=$(timeout 600 npx tsx scripts/tts/upload.ts --dry-run --list 2>&1); echo "$out" | head -5 >> "$log"
   chk=$(echo "$out" | H uploadcheck "$v/librivox/")
   say "  upload check: $chk"
   if [ "${chk%% *}" != "ok" ]; then
     hold_add "$v" "awaiting upload"
-    npx tsx scripts/tts/catalog.ts >> "$log" 2>&1   # take it back out of the local index
+    timeout 600 npx tsx scripts/tts/catalog.ts >> "$log" 2>&1   # take it back out of the local index
     PUB_ERR="upload check: ${chk#abort }"; return 2
   fi
-  npx tsx scripts/tts/upload.ts --only "$v/librivox/" >> "$log" 2>&1 || { PUB_ERR="upload.ts failed"; return 1; }
+  timeout 600 npx tsx scripts/tts/upload.ts --only "$v/librivox/" >> "$log" 2>&1 || { PUB_ERR="upload.ts failed"; return 1; }
   # Verified: nothing of the book left to send, and its first and last chapters and the index are live.
-  out=$(npx tsx scripts/tts/upload.ts --dry-run --only "$v/librivox/" 2>&1)
+  out=$(timeout 600 npx tsx scripts/tts/upload.ts --dry-run --only "$v/librivox/" 2>&1)
   case "$out" in "0 files to upload"*) ;; *) PUB_ERR="after upload: $out"; return 1 ;; esac
   for k in "${keys[@]}"; do
     code=$(curl -s --max-time 30 -o /dev/null -w '%{http_code}' -r 0-0 "$CHECK_BASE/$k")
@@ -315,7 +373,11 @@ fi
 requeue_stale || { [ "$DRY" = 1 ] || exit 0; }
 
 # Books that passed the gate on an earlier run but couldn't be uploaded then: try again (upload only, no GPU).
-if [ "$DRY" = 0 ] && [ "$UPLOAD" = 1 ]; then
+RETRY=1
+[ -e "$STOPFILE" ] && RETRY=0
+q=$(H quiet); [ -n "$q" ] && { say "gate: quiet window ($q): no upload retries now"; RETRY=0; }
+[ -n "$(H heavy "$HJ")" ] && RETRY=0   # (the main loop reports and stops)
+if [ "$DRY" = 0 ] && [ "$UPLOAD" = 1 ] && [ "$RETRY" = 1 ]; then
   while IFS=$'\t' read -r WSET WVER; do
     [ -z "$WSET" ] && continue
     say "retry upload: $WSET ($WVER)"
@@ -377,7 +439,7 @@ while :; do
     echo "  5. gate: 85% of $CHS chapters with 85%+ paragraphs heard (.cache-audio/lit-report.csv)"
     echo "  6. curl $CHECK_BASE/$(H keys "$VER" | cut -d' ' -f1) must be 404; hold.txt -= $VER; npx tsx scripts/tts/catalog.ts"
     echo "  7. npx tsx scripts/tts/upload.ts --dry-run --list: only new keys under $VER/librivox/, else abort"
-    out=$(npx tsx scripts/tts/upload.ts --dry-run --list 2>&1)
+    out=$(timeout 600 npx tsx scripts/tts/upload.ts --dry-run --list 2>&1)
     echo "     (now: $(echo "$out" | head -1); check for this book: $(echo "$out" | H uploadcheck "$VER/librivox/"))"
     echo "  8. npx tsx scripts/tts/upload.ts --only $VER/librivox/, then check: 0 left, first/last chapter live, index.json lists $VER/librivox"
     echo "  9. delete .cache-audio/librivox-$SET/<item>/ (raw MP3s, _trim, _joined.mp3); keep transcripts/, items.json and the cut chapters in .cache-audio/$VER/librivox"
@@ -399,8 +461,8 @@ while :; do
   [ "${NREAD:-0}" != "1" ] && { fail_book "not a solo reading (${NREAD:-?} readers: ${READERS:-?})"; continue; }
 
   # The 8 GB rule right before align (the download can take a while; memory moves).
-  wait_clear 600 || { HARD="align processes alive before align ($(show_r))"; stop_night; exit 0; }
-  mem_gate || { HARD="memory not met before align ($(show_r))"; stop_night; exit 0; }
+  wait_clear 600 || { HARD="align processes alive before align ($(show_r))"; stop_night system; exit 0; }
+  mem_gate || { HARD="memory not met before align ($(show_r))"; stop_night system; exit 0; }
   run_step align "$LOG" "$PY" -u scripts/tts/librivox-sets.py align --set "$SET" --engine faster; rc=$?
   [ $rc -ge 98 ] && { stop_night; exit 0; }
   [ $rc != 0 ] && { fail_book "align failed (rc $rc, Python traceback in the log)"; wait_clear 300 || exit 0; continue; }
