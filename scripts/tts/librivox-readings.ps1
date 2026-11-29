@@ -1,38 +1,95 @@
-# Readings for scripts/tts/librivox-nightly.sh, in one PowerShell start (each start costs ~1 s):
-#   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/tts/librivox-readings.ps1
-#     -> "<free RAM GB> <commit GB> <C: free GB> <align processes>"
-# Align processes: python.exe whose command line runs librivox-sets.py, trim-intros or word-times, plus their python.exe
-# children (the .venv python.exe is only a launcher; the real Python312 process is its child and lives on after it).
-# Matching on Name = python.exe means this PowerShell (whose own command line holds the pattern) never counts itself.
+# Readings and process handling for scripts/tts/librivox-nightly.sh, one PowerShell start per call (~1 s).
 #
-#   ... -Children <windows pid>   -> the PIDs of every process under that one (by ParentProcessId), one per line
-#   ... -KillTree "<pid> <pid> ..." -> taskkill /F /T on each: the runner's own launcher and the children it recorded.
-#   Never stops anything by name or command line (HOUSE-RULES section 1): only trees rooted at PIDs the runner started.
-param([int]$Children = 0, [string]$KillTree = "")
+#   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/tts/librivox-readings.ps1
+#     -> "<free RAM GB> <commit GB> <C: free GB> <align processes>", or "ERR <why>" (exit 1): callers fail closed.
+#   Align processes: python.exe whose command line runs librivox-sets.py, trim-intros or word-times, plus their python.exe
+#   children (the .venv python.exe is a launcher; the real Python312 process is its child). Matching on Name = python.exe
+#   means this PowerShell (whose own command line holds the pattern) never counts itself. Reading only: nothing is ever
+#   stopped by name or command line. A python.exe whose command line can't be read, or one Get-Process sees but the CIM
+#   list doesn't, counts as "maybe ours" (Nov 28: a count of 0 while an align was alive, under memory pressure).
+#
+# Processes are named by identity tokens "<pid>:<start, unix ms>:<name>", so a reused PID is never mistaken for ours:
+#   -Ident <pid>            -> the token of that process (nothing if it doesn't exist)
+#   -Children "<tok> ..."   -> tokens of every process under those (by ParentProcessId, started after their parent)
+#   -Alive "<tok> ..."      -> how many of those still exist with the same start time and name ("ERR" if unsure)
+#   -KillTree "<tok> ..."   -> taskkill /F /T on each token that is still that same process; others are skipped
+param([int]$Ident = 0, [string]$Children = "", [string]$Alive = "", [string]$KillTree = "")
 $inv = [System.Globalization.CultureInfo]::InvariantCulture
-if ($Children -gt 0) {
-  $all = @(Get-CimInstance Win32_Process)
-  $ids = New-Object System.Collections.Generic.List[int]
-  $ids.Add($Children)
-  $grew = $true
-  while ($grew) {
-    $grew = $false
-    foreach ($p in $all) { if ($ids.Contains([int]$p.ParentProcessId) -and -not $ids.Contains([int]$p.ProcessId) -and [int]$p.ProcessId -ne 0) { $ids.Add([int]$p.ProcessId); $grew = $true } }
+$epoch = [datetime]::new(1970, 1, 1, 0, 0, 0, [DateTimeKind]::Utc)
+function StartMs($dt) { [int64](($dt.ToUniversalTime() - $epoch).TotalMilliseconds) }
+function Tok($p) { "{0}:{1}:{2}" -f $p.ProcessId, (StartMs $p.CreationDate), $p.Name }
+function Parse([string]$s) {
+  foreach ($t in ($s -split '\s+')) {
+    if ($t -match '^(\d+):(\d+):(.+)$') { [pscustomobject]@{ Pid = [int]$Matches[1]; Start = [int64]$Matches[2]; Name = $Matches[3] } }
   }
-  $ids | Where-Object { $_ -ne $Children } | ForEach-Object { "$_" }
-  exit 0
 }
-if ($KillTree) {
-  foreach ($t in ($KillTree -split '\s+' | Where-Object { $_ -match '^\d+$' })) { & taskkill.exe /F /T /PID $t 2>$null | Out-Null; "tree $t" }
-  exit 0
+# Is token $t still the same process? $true / $false; throws when it can't tell.
+function Same($t) {
+  $p = Get-CimInstance Win32_Process -Filter "ProcessId=$($t.Pid)" -OperationTimeoutSec 20 -ErrorAction Stop
+  if (-not $p) {
+    # Not in CIM: double-check with Get-Process (a second, independent look) before calling it gone.
+    $g = Get-Process -Id $t.Pid -ErrorAction SilentlyContinue
+    if (-not $g) { return $false }
+    try { $gs = StartMs $g.StartTime } catch { throw "can't read the start time of $($t.Pid)" }
+    return ([math]::Abs($gs - $t.Start) -lt 1500 -and ($g.ProcessName + ".exe") -ieq $t.Name)
+  }
+  return ([math]::Abs((StartMs $p.CreationDate) - $t.Start) -lt 1500 -and $p.Name -ieq $t.Name)
 }
-$o = Get-CimInstance Win32_OperatingSystem
-$d = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'"
-$py = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'")
-$m = @($py | Where-Object { $_.CommandLine -match 'librivox-sets\.py|trim-intros|word-times' })
-$ids = @($m | ForEach-Object { $_.ProcessId })
-$kids = @($py | Where-Object { ($ids -contains $_.ParentProcessId) -and -not ($ids -contains $_.ProcessId) })
-$free = [math]::Round($o.FreePhysicalMemory / 1MB, 1).ToString($inv)
-$commit = [math]::Round(($o.TotalVirtualMemorySize - $o.FreeVirtualMemory) / 1MB, 1).ToString($inv)
-$disk = [math]::Round($d.FreeSpace / 1GB, 1).ToString($inv)
-"$free $commit $disk $($m.Count + $kids.Count)"
+
+try {
+  $ErrorActionPreference = "Stop"
+  if ($Ident -gt 0) {
+    $p = Get-CimInstance Win32_Process -Filter "ProcessId=$Ident" -OperationTimeoutSec 20
+    if ($p) { Tok $p }
+    exit 0
+  }
+  if ($Children) {
+    $all = @(Get-CimInstance Win32_Process -OperationTimeoutSec 20)
+    $roots = @(Parse $Children)
+    $known = @{}
+    foreach ($r in $roots) { $known[$r.Pid] = $r.Start }
+    $grew = $true
+    while ($grew) {
+      $grew = $false
+      foreach ($p in $all) {
+        $pp = [int]$p.ParentProcessId; $id = [int]$p.ProcessId
+        if ($id -eq 0 -or $known.ContainsKey($id) -or -not $known.ContainsKey($pp)) { continue }
+        $s = StartMs $p.CreationDate
+        if ($s -lt $known[$pp] - 1500) { continue }  # older than the parent: the parent's PID was reused, not ours
+        $known[$id] = $s; $grew = $true
+        Tok $p
+      }
+    }
+    exit 0
+  }
+  if ($Alive) {
+    $n = 0
+    foreach ($t in @(Parse $Alive)) { if (Same $t) { $n++ } }
+    "$n"
+    exit 0
+  }
+  if ($KillTree) {
+    foreach ($t in @(Parse $KillTree)) {
+      if (Same $t) { & taskkill.exe /F /T /PID $t.Pid 2>$null | Out-Null; "tree $($t.Pid)" } else { "skip $($t.Pid) (gone or not ours)" }
+    }
+    exit 0
+  }
+  $o = Get-CimInstance Win32_OperatingSystem -OperationTimeoutSec 20
+  $d = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'" -OperationTimeoutSec 20
+  $py = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" -OperationTimeoutSec 20)
+  $gp = @(Get-Process -Name python -ErrorAction SilentlyContinue | ForEach-Object { [int]$_.Id })
+  if ($null -eq $o -or $null -eq $d) { throw "no OS/disk reading" }
+  $m = @($py | Where-Object { $_.CommandLine -match 'librivox-sets\.py|trim-intros|word-times' })
+  $ids = @($m | ForEach-Object { [int]$_.ProcessId })
+  $kids = @($py | Where-Object { ($ids -contains [int]$_.ParentProcessId) -and -not ($ids -contains [int]$_.ProcessId) })
+  $blind = @($py | Where-Object { -not $_.CommandLine })
+  $cim = @($py | ForEach-Object { [int]$_.ProcessId })
+  $unseen = @($gp | Where-Object { $cim -notcontains $_ })
+  $free = [math]::Round($o.FreePhysicalMemory / 1MB, 1).ToString($inv)
+  $commit = [math]::Round(($o.TotalVirtualMemorySize - $o.FreeVirtualMemory) / 1MB, 1).ToString($inv)
+  $disk = [math]::Round($d.FreeSpace / 1GB, 1).ToString($inv)
+  "$free $commit $disk $($m.Count + $kids.Count + $blind.Count + $unseen.Count)"
+} catch {
+  "ERR $(($_.Exception.Message) -replace '\s+', ' ')"
+  exit 1
+}

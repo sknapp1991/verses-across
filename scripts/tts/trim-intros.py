@@ -55,7 +55,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     dry = "--dry-run" in sys.argv
     only = [a for a in sys.argv[1:] if not a.startswith("--")]  # e.g. kjv/armenta/mat
-    if os.name == "nt":  # below-normal priority: the paper-trading bots share this PC
+    if os.name == "nt":  # below-normal priority: other programs share this PC
         import ctypes
 
         ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)

@@ -738,7 +738,7 @@ def main():
     ENGINE = args.engine
     if args.out_root:
         OUT = Path(args.out_root).resolve()
-    if os.name == "nt":  # below-normal priority (ffmpeg inherits it): the paper-trading bots share this PC
+    if os.name == "nt":  # below-normal priority (ffmpeg inherits it): other programs share this PC
         import ctypes
 
         ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x4000)

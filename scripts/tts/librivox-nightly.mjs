@@ -2,6 +2,7 @@
 // Plain Node, no packages. Each command prints one short answer the shell script reads.
 //
 //   node scripts/tts/librivox-nightly.mjs next                    # the next book: set, version, book, title, chapters, hours, lv_id, queue (tab-separated)
+//   node scripts/tts/librivox-nightly.mjs stale                   # books left "running"/"stopped" by a run that died (set, status)
 //   node scripts/tts/librivox-nightly.mjs waiting                 # books that passed the gate but aren't uploaded yet (set, version)
 //   node scripts/tts/librivox-nightly.mjs estimate <set>          # minutes the book should take (measured rate once there is one)
 //   node scripts/tts/librivox-nightly.mjs plan <minutes> <deadline-epoch>   # "go" | "wait <seconds> <why>" | "stop <why>" | "skip <why>"
@@ -13,6 +14,7 @@
 //   node scripts/tts/librivox-nightly.mjs keys <version>          # first and last chapter keys of the book (for the R2 checks)
 //   node scripts/tts/librivox-nightly.mjs items <set>             # archive.org item folders of the raw download (to delete)
 //   node scripts/tts/librivox-nightly.mjs size <version>          # MB of the cut chapters (.cache-audio/<version>/librivox)
+//   node scripts/tts/librivox-nightly.mjs bump <set> <key>        # counter + 1 in the book's state (interrupts); prints it
 //   node scripts/tts/librivox-nightly.mjs record <set> key=value… # merge into data/raw/librivox/nightly-state.json
 //   node scripts/tts/librivox-nightly.mjs log <set>               # append the book's line to data/raw/librivox/nightly-log.md
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync, appendFileSync } from "node:fs";
@@ -22,8 +24,9 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const CACHE = path.join(ROOT, ".cache-audio");
 const LIT = path.join(ROOT, "scripts", "tts", "librivox-lit.json");
-const STATE = path.join(ROOT, "data", "raw", "librivox", "nightly-state.json");
-const LOG = path.join(ROOT, "data", "raw", "librivox", "nightly-log.md");
+// (LIBRIVOX_STATE / LIBRIVOX_LOG: a test copy, used by scripts/tts/librivox-nightly.test.sh)
+const STATE = process.env.LIBRIVOX_STATE || path.join(ROOT, "data", "raw", "librivox", "nightly-state.json");
+const LOG = process.env.LIBRIVOX_LOG || path.join(ROOT, "data", "raw", "librivox", "nightly-log.md");
 const CATALOG = path.join(ROOT, "data", "literature-catalog.json");
 export const OURS = "VA Claude (LibriVox nightly)";
 export const GATE = 0.85; // a chapter passes with 85%+ of its paragraphs heard; a book passes with 85%+ of its chapters passing
@@ -31,10 +34,10 @@ export const GATE = 0.85; // a chapter passes with 85%+ of its paragraphs heard;
 /** Quiet windows (HOUSE-RULES section 3): [day filter, start "HH:MM", end "HH:MM"]. Day: 0 = Sunday. */
 const QUIET = [
   [() => true, "02:45", "04:30", "nightly backups"],
-  [() => true, "20:45", "21:30", "Stock's nightly window"],
-  [(d) => d === 6, "09:00", "12:00", "Stock's Saturday window"],
-  [(d) => d >= 1 && d <= 5, "09:25", "09:35", "market open"],
-  [(d) => d >= 1 && d <= 5, "15:55", "16:05", "market close"],
+  [() => true, "20:45", "21:30", "reserved evening window"],
+  [(d) => d === 6, "09:00", "12:00", "reserved Saturday window"],
+  [(d) => d >= 1 && d <= 5, "09:25", "09:35", "reserved morning window"],
+  [(d) => d >= 1 && d <= 5, "15:55", "16:05", "reserved afternoon window"],
 ];
 
 export const readJSON = (p, fallback) => {
@@ -154,6 +157,9 @@ function main() {
     const x = queue().find((q) => (only ? (q.set ?? q.work) === only : !skip.has(st.books[q.work]?.status)));
     if (!x) return;
     console.log([x.set ?? x.work, x.version, bookOf(x.work) ?? "", x.title, x.chapters, x.hours, x.lv_id, x.queue, st.books[x.work]?.status ?? "queued"].join("\t"));
+  } else if (cmd === "stale") {
+    const st = state();
+    for (const q of queue()) if (["running", "stopped"].includes(st.books[q.work]?.status)) console.log(`${q.set ?? q.work}\t${st.books[q.work].status}`);
   } else if (cmd === "waiting") {
     const st = state();
     for (const q of queue()) if (st.books[q.work]?.status === "awaiting-upload" && st.books[q.work]?.reason !== "--no-upload") console.log(`${q.set ?? q.work}	${q.version}`);
@@ -202,6 +208,15 @@ function main() {
     for (const i of items) if (i.ia && /^[\w.-]+$/.test(i.ia)) console.log(i.ia);
   } else if (cmd === "size") {
     console.log(dirSizeMB(path.join(CACHE, args[0], "librivox")));
+  } else if (cmd === "bump") {
+    // bump <set> <key>: add 1 to a counter in the book's state (e.g. interrupts) and print the new value
+    const x = find(args[0]);
+    const st = state();
+    const b = (st.books[x.work] ??= { title: x.title, version: x.version, lv_id: x.lv_id, reader: x.reader, url: x.url, chapters: x.chapters, hours: x.hours });
+    b[args[1]] = (+b[args[1]] || 0) + 1;
+    b.updated = new Date().toISOString();
+    writeFileSync(STATE, JSON.stringify(st, null, 1));
+    console.log(b[args[1]]);
   } else if (cmd === "record") {
     const x = find(args[0]);
     const st = state();

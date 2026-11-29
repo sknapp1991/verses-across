@@ -13,7 +13,7 @@ const waiting = by("awaiting-upload");
 const tooLong = by("too-long");
 const left = q.filter((x) => !["done", "failed", "awaiting-upload", "too-long"].includes(st.books[x.work]?.status));
 const rate = measuredRate(st);
-// One night: 18:00-02:30 less Stock's 45 minutes = 465 minutes; count 420 to allow for gates and waits.
+// One night: 18:00-02:30 less a 45-minute reserved window = 465 minutes; count 420 to allow for gates and waits.
 const NIGHT = 420;
 const leftMin = sum(left, (x) => estimate(x, st));
 const h = (n) => n.toFixed(1);
