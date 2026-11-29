@@ -19,6 +19,7 @@ import { chapterTitle, DEFAULT_VERSIONS, findBook, getVersion, readHref } from "
 import { fetchBook } from "@/lib/chapter-store";
 import { FINDS, knownFound, useFinds } from "@/lib/finds";
 import {
+  BACKDROPS,
   CANDLES,
   CENTRES,
   cleanTitle,
@@ -41,6 +42,7 @@ import {
   nextCapLevel,
   PIECES,
   pieceOf,
+  previewValue,
   raresAt,
   RIBBONS,
   SAMPLE_FOUND,
@@ -359,7 +361,7 @@ export function GarlandView() {
   const { design: own, preview } = useGarland();
   const level = preview?.level ?? real;
   const sample = !!preview?.sample;
-  const design = sample ? sampleDesign(level) : own;
+  const design = sample ? sampleDesign(level, preview?.backdrop) : own;
   const xp = sample ? Number.MAX_SAFE_INTEGER : preview ? xpForLevel(level) : realXp;
   const viewOnly = preview !== null;
   const s = shown(design, level, xp, sample ? SAMPLE_FOUND : found);
@@ -500,11 +502,12 @@ export function GarlandView() {
           </label>
           <select
             id="garland-preview"
-            value={preview ? `${preview.sample ? "s" : ""}${preview.level}` : ""}
+            value={previewValue(preview)}
             onChange={(e) => {
               setSel(null);
               const v = e.target.value;
-              setPreview(v ? { level: Number(v.replace("s", "")), sample: v.charAt(0) === "s" } : null);
+              const [num, scene] = v.replace("s", "").split("~");
+              setPreview(v ? { level: Number(num), sample: v.charAt(0) === "s", ...(scene ? { backdrop: scene } : {}) } : null);
             }}
             className="min-h-10 rounded-xl border border-line bg-panel px-2 text-ink"
           >
@@ -513,6 +516,13 @@ export function GarlandView() {
               {SAMPLE_LEVELS.map((l) => (
                 <option key={`s${l}`} value={`s${l}`}>
                   A sample at level {l}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label={`Backdrops at level ${MILESTONE.scene}`}>
+              {BACKDROPS.map((b) => (
+                <option key={`b${b.id}`} value={`s${MILESTONE.scene}~${b.id}`}>
+                  {b.name}
                 </option>
               ))}
             </optgroup>
@@ -757,6 +767,13 @@ export function GarlandView() {
                 <div className="space-y-1.5">
                   <Heading>{`Crown or halo (level ${MILESTONE.crown})`}</Heading>
                   <Chips label="Crown or halo" list={CROWNS} value={s.design.crown} level={level} room={(o) => room({ crown: o.id })} onPick={(id) => save({ ...design, crown: id })} />
+                </div>
+                <div className="space-y-1.5">
+                  <Heading>{`Backdrop (level ${MILESTONE.framedScene} in the frame, level ${MILESTONE.scene} the whole page)`}</Heading>
+                  <Chips label="Backdrop" list={BACKDROPS} value={s.design.backdrop} level={level} room={() => true} onPick={(id) => save({ ...design, backdrop: id })} />
+                  {level >= MILESTONE.framedScene && level < MILESTONE.scene && s.design.backdrop !== "plain" && s.design.stand !== "frame" && (
+                    <p className="text-xs text-muted">{`It shows inside the gilded frame until level ${MILESTONE.scene}, when it fills the whole page.`}</p>
+                  )}
                 </div>
                 <Toggle o={MASTERWORK} on={s.design.master} level={level} free={s.free} onChange={(on) => save({ ...design, master: on })} />
                 {level >= MASTERWORK.level && s.design.master && (

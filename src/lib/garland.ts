@@ -9,6 +9,8 @@
  * strand materials and crafts, and the milestones (20 centerpiece, 30 flanking plants, 40 illuminated with a second
  * ring and a stand or frame, 45 candles, 50 lanterns, 55 a crown or halo, 60 the Masterwork border), and raise the caps:
  * places on the vine, verses, rare ornaments and special places for finds (finds.ts). unlockTable() lists it all.
+ * v2.1 (my brother, Nov 29: "level 60 instead of a plain background, you can change the location of backdrop"): a painted
+ * scene behind the garland (BACKDROPS), inside the gilded frame from level 50 and across the whole Masterwork page at 60.
  *
  * Saved on this device (va-garland:v1, the same key as v1: older designs read fine) and synced as the "garland" area
  * (sync.ts reads the key directly). Old Safari safe: no .at, no structuredClone, no groupBy.
@@ -32,10 +34,10 @@ export const SAMPLE_LEVELS = [10, 20, 30, 39, 40, 50, 60];
 
 /** Shown under the table: what grows a little with every level. */
 export const EVERY_LEVEL =
-  "Every 2 levels after 5: one more place on the vine, up to 24 at level 37. From level 40 a second ring: 8 more places, then one more every 2 levels (42 in all at 60).";
+  "Every 2 levels after 5: one more place on the vine, up to 24 at level 37. From level 40 a second ring: 8 more places, then one more every 2 levels (42 in all at 60). And with every level the leaves grow fuller, the strand richer, and from level 8 another gold bead joins the strand.";
 
 /** The milestone levels (garland-art.tsx draws each; the unlock table and the page name them from here). */
-export const MILESTONE = { centre: 20, flanks: 30, illum: 40, candles: 45, lanterns: 50, crown: 55, master: 60 } as const;
+export const MILESTONE = { centre: 20, flanks: 30, illum: 40, candles: 45, lanterns: 50, framedScene: 50, crown: 55, master: 60, scene: 60 } as const;
 const OUTER_MAX = 24;
 /** Slot numbers from here up are on the second ring (level 40). */
 export const INNER_FIRST = OUTER_MAX;
@@ -87,10 +89,36 @@ export const PIECES: Piece[] = [
   ...TRADITIONS.map((t): Piece => ({ id: `season-${t.id}`, kind: "season", name: t.ornament, level: GARLAND_MIN_LEVEL, xp: 100, season: t.id, fixed: true })),
 ];
 export type Option = { id: string; name: string; level: number; xp: number; note?: string };
+/** The garland's shapes (garland-art.tsx FORMS draws each; places run evenly along the whole line). v2.1 added five. */
 export const SHAPES: Option[] = [
   { id: "wreath", name: "Wreath", level: 5, xp: 0 },
   { id: "arch", name: "Arch", level: 10, xp: 500 },
+  { id: "heart", name: "Heart", level: 16, xp: 1500 },
+  { id: "almond", name: "Almond oval", level: 26, xp: 3000, note: "A tall pointed oval" },
+  { id: "gate", name: "Double arch", level: 36, xp: 4500, note: "Two arches side by side, like a gate" },
+  { id: "rosette", name: "Rosette", level: 46, xp: 6000, note: "A ring with eight soft petals" },
+  { id: "knot", name: "Knot ring", level: 52, xp: 8000, note: "Two strands woven over and under, knotwork style" },
 ];
+
+/**
+ * v2.1 progressions: the garland grows a little richer with every level, not only at the milestones. From level 5 to
+ * 60 the leaves along the strand grow denser and a little larger, the strand a little heavier, the filigree finer,
+ * and gold beads appear along the strand (from goldFrom, one more every goldEvery levels).
+ */
+export const PROGRESSION = { leafStep: [1.35, 0.72], leafSize: [0.85, 1.12], strandWeight: [0.9, 1.15], filigreeStep: [1.15, 0.8], goldFrom: 8, goldEvery: 2, goldMax: 26 } as const;
+export function progression(level: number) {
+  const t = Math.max(0, Math.min(1, (level - GARLAND_MIN_LEVEL) / (GARLAND_MAX_LEVEL - GARLAND_MIN_LEVEL)));
+  const lerp = (r: readonly [number, number]) => r[0] + (r[1] - r[0]) * t;
+  const P = PROGRESSION;
+  return {
+    t,
+    leafStep: lerp(P.leafStep),
+    leafSize: lerp(P.leafSize),
+    strandWeight: lerp(P.strandWeight),
+    filigreeStep: lerp(P.filigreeStep),
+    gold: level < P.goldFrom ? 0 : Math.min(P.goldMax, 1 + Math.floor((level - P.goldFrom) / P.goldEvery)),
+  };
+}
 /** The leaves along the strand (v1's "vine"). */
 export const VINES: Option[] = [
   { id: "twine", name: "Sprigs", level: 5, xp: 0 },
@@ -173,6 +201,26 @@ export const CROWNS: Option[] = [
 ];
 /** Level 60: an illuminated-manuscript border and the reader's name lettered like a title page (free, on unless switched off). */
 export const MASTERWORK: Option = { id: "master", name: "Masterwork", level: MILESTONE.master, xp: 0, note: "An illuminated border, with your name lettered like a title page" };
+/**
+ * v2.1: the painted backdrop (garland-art.tsx draws each scene as layered SVG). From level 50 it fills the gilded frame;
+ * at 60 it fills the whole Masterwork page. Free, like the other display milestones; "plain" keeps the dark backing.
+ * Each scene's colours start from the Masterwork's own (lapis, vermilion, gold leaf, cream): `sky` is its main
+ * gradient (top to horizon), `light` its glow (moon, sun, lamp, light shafts), `veil` how much it's darkened so the
+ * garland stays in front.
+ */
+export type Backdrop = Option & { sky: string[]; light: string; veil: number };
+export const BACKDROPS: Backdrop[] = [
+  { id: "plain", name: "Plain", level: MILESTONE.framedScene, xp: 0, sky: ["#1f2f3d"], light: "#ffe6a0", veil: 0 },
+  { id: "grove", name: "Olive grove at dusk", level: MILESTONE.framedScene, xp: 0, note: "Old olive trees, a crescent moon and the evening star", sky: ["#16234a", "#2f3566", "#6a4064", "#c0603e", "#e8a25a"], light: "#f1c94f", veil: 0.16 },
+  { id: "desert", name: "Desert under stars", level: MILESTONE.framedScene, xp: 0, note: "Dunes, palms by a far spring, and the Milky Way", sky: ["#060a20", "#0d1638", "#1c2552", "#3a3566"], light: "#f4ead2", veil: 0.06 },
+  { id: "cloister", name: "Cloister garden", level: MILESTONE.framedScene, xp: 0, note: "A stone arcade round a garden, in the last light", sky: ["#26386a", "#4a5288", "#b77a6a", "#efb56a"], light: "#ffd98a", veil: 0.26 },
+  { id: "lake", name: "Lakeshore at dawn", level: MILESTONE.framedScene, xp: 0, note: "Hills, still water, a fishing boat and the sun coming up", sky: ["#1b2a5c", "#45457c", "#a3566a", "#e48a5a", "#f6cf86"], light: "#fff1c4", veil: 0.22 },
+  { id: "hall", name: "Hall of light", level: MILESTONE.framedScene, xp: 0, note: "Tall columns and light falling from a high window", sky: ["#14121e", "#221d2e", "#2e2638"], light: "#ffe6a0", veil: 0.1 },
+  { id: "library", name: "Reading room by lamplight", level: MILESTONE.framedScene, xp: 0, note: "Shelves of books, a lamp, and the moon at the window", sky: ["#0e1636", "#1d2c62", "#26519c"], light: "#ffcf6b", veil: 0.24 },
+];
+export const backdropOf = (id: string) => BACKDROPS.find((b) => b.id === id) ?? BACKDROPS[0];
+/** The scene a level 60 garland starts with (the reader can choose another, or Plain). */
+export const DEFAULT_BACKDROP = "grove";
 
 /** The palette: the artwork's own colours (they read the same in light and dark themes, like the medals). */
 export const COLOURS: { id: string; name: string; hex: string; level: number }[] = [
@@ -227,6 +275,9 @@ export function unlockTable(): { level: number; items: string[] }[] {
   add(LANTERNS.level, `Milestone: ${LANTERNS.name.toLowerCase()}`);
   add(MILESTONE.crown, "Milestone: a crown or a halo arch over the top");
   add(MASTERWORK.level, `Milestone: the Masterwork, an illuminated border with your name lettered like a title page`);
+  const scenes = BACKDROPS.filter((b) => b.id !== "plain").map((b) => b.name.toLowerCase());
+  add(MILESTONE.framedScene, `Milestone: a painted backdrop in the gilded frame (${scenes.join(", ")})`);
+  add(MILESTONE.scene, "The painted backdrop fills the whole Masterwork page");
   for (let l = 2; l <= GARLAND_MAX_LEVEL; l++) {
     const v = versesAt(l);
     if (v > versesAt(l - 1)) add(l, v === 1 ? "1 pinned verse" : `Room for ${v} pinned verses`);
@@ -268,6 +319,8 @@ export type Design = {
   master: boolean;
   /** The name lettered on the Masterwork (typed or picked by the reader; never filled in for them). */
   title: string;
+  /** v2.1: the painted scene behind it (BACKDROPS; in the frame from 50, the whole page at 60). */
+  backdrop: string;
   /** Finds hung in the special places, by place ("" = empty). */
   finds: string[];
   /** Traditions whose season ornaments the reader wants to see (none by default). */
@@ -298,6 +351,7 @@ export const EMPTY: Design = {
   crown: "none",
   master: true,
   title: "",
+  backdrop: DEFAULT_BACKDROP,
   finds: [],
   seasons: [],
   items: [],
@@ -376,6 +430,7 @@ export function cleanDesign(x: unknown): Design {
     crown: pick(CROWNS, d.crown, "none"),
     master: d.master !== false,
     title: cleanTitle(d.title),
+    backdrop: pick(BACKDROPS, d.backdrop, DEFAULT_BACKDROP),
     finds,
     seasons,
     items,
@@ -400,13 +455,18 @@ export function saveDesign(d: Design) {
   if (typeof window !== "undefined") window.dispatchEvent(new Event(GARLAND_EVENT));
 }
 
-export type Preview = { level: number; sample: boolean };
+/** `backdrop`: a sample shown with that scene ("s60~lake"). */
+export type Preview = { level: number; sample: boolean; backdrop?: string };
 const parsePreview = (raw: string | null): Preview | null => {
   if (!raw) return null;
   const sample = raw.charAt(0) === "s";
-  const n = Number(sample ? raw.slice(1) : raw);
-  return n >= 1 && n <= GARLAND_MAX_LEVEL ? { level: Math.floor(n), sample } : null;
+  const [num, scene] = (sample ? raw.slice(1) : raw).split("~");
+  const n = Number(num);
+  if (!(n >= 1 && n <= GARLAND_MAX_LEVEL)) return null;
+  return { level: Math.floor(n), sample, ...(sample && scene && BACKDROPS.some((b) => b.id === scene) ? { backdrop: scene } : {}) };
 };
+/** The "See it as" value of a preview ("" = me), the same as stored. */
+export const previewValue = (p: Preview | null) => (p ? `${p.sample ? "s" : ""}${p.level}${p.sample && p.backdrop ? `~${p.backdrop}` : ""}` : "");
 /** The preview (null = the reader's own garland). */
 export function readPreview(): Preview | null {
   try {
@@ -418,7 +478,7 @@ export function readPreview(): Preview | null {
 export function setPreview(p: Preview | null) {
   try {
     if (p === null) localStorage.removeItem(PREVIEW_KEY);
-    else localStorage.setItem(PREVIEW_KEY, `${p.sample ? "s" : ""}${p.level}`);
+    else localStorage.setItem(PREVIEW_KEY, previewValue(p));
   } catch {
     /* fine */
   }
@@ -476,6 +536,7 @@ export function shown(d: Design, level: number, xp: number, found: Record<string
     lanterns: d.lanterns && LANTERNS.level <= level,
     crown: allowed(CROWNS, d.crown, "none"),
     master: d.master && MASTERWORK.level <= level,
+    backdrop: allowed(BACKDROPS, d.backdrop, "plain"),
   };
   // a frame that costs more than the XP: drop the extras, the dearest milestones first
   const drops: Partial<Design>[] = [
@@ -543,8 +604,8 @@ export function finishedBooks(items: Iterable<StudyItem>): string[] {
 
 /* ============================ the sample garlands ============================ */
 
-/** A dressed garland for "See it as" and the preview picture: what a reader at this level might make. */
-export function sampleDesign(level: number): Design {
+/** A dressed garland for "See it as" and the preview picture: what a reader at this level might make (`backdrop`: its scene). */
+export function sampleDesign(level: number, backdrop: string = DEFAULT_BACKDROP): Design {
   const best = (list: Option[]) => list.filter((o) => o.level <= level && o.id !== "none").sort((a, b) => b.level - a.level)[0]?.id ?? "none";
   const strands = STRANDS.filter((s) => s.level <= level);
   const strand = strands[strands.length - 1]?.id ?? "thread";
@@ -578,6 +639,7 @@ export function sampleDesign(level: number): Design {
     crown: level >= 55 ? best(CROWNS) : "none",
     master: true,
     title: level >= MASTERWORK.level ? "Your Name" : "",
+    backdrop,
     finds: ["amber-bead", "sea-glass", "dawn-bead", "threefold-cord", "dew-pearl", "lab-key"].slice(0, findHooksAt(level)),
     items,
   });

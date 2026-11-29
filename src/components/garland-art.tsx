@@ -12,26 +12,124 @@
  */
 import { useId, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { FindDefs, FindOrnament } from "./find-art";
-import { colourHex, INNER_FIRST, innerSlotsAt, MILESTONE, outerSlotsAt, pieceOf, type Design, type GarlandItem } from "@/lib/garland";
+import { BackdropScene } from "./garland-backdrop";
+import { backdropOf, colourHex, INNER_FIRST, innerSlotsAt, MILESTONE, outerSlotsAt, pieceOf, progression, type Design, type GarlandItem } from "@/lib/garland";
 import { findOf } from "@/lib/finds";
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
 const rad = (deg: number) => (deg * Math.PI) / 180;
 
-type Geo = { cx: number; cy: number; r: number; from: number; to: number; closed: boolean };
-/** Where the vine runs: a full circle, or the top half of one (the arch). Angles in degrees, SVG style (90 = down). */
+/**
+ * Where the vine runs. `shape` names its form (FORMS); positions along it are given in degrees, SVG style (90 = down):
+ * round shapes run 0-360 with the ribbon at 90 (the bottom), open ones (the arches) 180-360. On the circle a degree is
+ * the angle itself; on the other forms it's a share of the line's length, so places sit evenly along any shape.
+ */
+type Geo = { shape: string; cx: number; cy: number; r: number; from: number; to: number; closed: boolean };
+type Pt = { x: number; y: number };
+/** Each form at unit size (about -1 to 1), traced over its degrees. */
+const FORMS: Record<string, (deg: number) => Pt> = {
+  circle: (d) => ({ x: Math.cos(rad(d)), y: Math.sin(rad(d)) }),
+  // the classic heart curve, point at the bottom (90), the dip at the top (270)
+  heart: (d) => {
+    const t = rad(d - 270);
+    const s = Math.sin(t);
+    return { x: (16 * s * s * s) / 16, y: -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16 - 0.16 };
+  },
+  // two arcs meeting in points at the top and the bottom
+  almond: (d) => {
+    const k = 0.3;
+    const a = Math.acos(k);
+    const right = d <= 90 || d > 270;
+    const off = right ? (d > 270 ? d - 360 : d) : d - 180;
+    const psi = (off / 90) * a + (right ? 0 : Math.PI);
+    return { x: 1.15 * ((right ? -k : k) + Math.cos(psi)), y: 1.15 * Math.sin(psi) };
+  },
+  // two arches side by side, meeting over a middle post
+  gate: (d) => ({ x: Math.cos(rad(d)), y: -(0.55 * Math.abs(Math.sin(rad(d))) + 0.42 * Math.abs(Math.sin(rad(2 * d)))) }),
+  rosette: (d) => {
+    const r = 1 + 0.085 * Math.cos(rad(8 * d + 90));
+    return { x: r * Math.cos(rad(d)), y: r * Math.sin(rad(d)) };
+  },
+};
+const GEOS: Record<string, Geo> = {
+  wreath: { shape: "circle", cx: 200, cy: 196, r: 135, from: 0, to: 360, closed: true },
+  knot: { shape: "circle", cx: 200, cy: 196, r: 135, from: 0, to: 360, closed: true },
+  arch: { shape: "circle", cx: 200, cy: 300, r: 165, from: 180, to: 360, closed: false },
+  heart: { shape: "heart", cx: 200, cy: 196, r: 150, from: 0, to: 360, closed: true },
+  almond: { shape: "almond", cx: 200, cy: 200, r: 142, from: 0, to: 360, closed: true },
+  gate: { shape: "gate", cx: 200, cy: 300, r: 170, from: 180, to: 360, closed: false },
+  rosette: { shape: "rosette", cx: 200, cy: 196, r: 128, from: 0, to: 360, closed: true },
+};
 function geometry(shape: string): Geo {
-  return shape === "arch" ? { cx: 200, cy: 300, r: 165, from: 180, to: 360, closed: false } : { cx: 200, cy: 196, r: 135, from: 0, to: 360, closed: true };
+  return GEOS[shape] ?? GEOS.wreath;
 }
 /** The second ring (level 40): inside the first. */
 const innerOf = (g: Geo): Geo => ({ ...g, r: g.r - (g.closed ? 42 : 46) });
-/** Each place on the vine: the wreath leaves a gap at the bottom for the ribbon; the arch spreads over its span. */
+/** Each place on the vine: the round shapes leave a gap at the bottom for the ribbon; the arches spread over their span. */
 export function slotAngles(shape: string, n: number, offset = 0): number[] {
+  const closed = geometry(shape).closed;
   const out: number[] = [];
-  for (let i = 0; i < n; i++) out.push(shape === "arch" ? 180 + (180 * (i + 0.5 + offset)) / n : 110 + (320 * (i + 0.5 + offset)) / n);
+  for (let i = 0; i < n; i++) out.push(!closed ? 180 + (180 * (i + 0.5 + offset)) / n : 110 + (320 * (i + 0.5 + offset)) / n);
   return out;
 }
-const at = (g: Geo, deg: number, dr = 0) => ({ x: g.cx + (g.r + dr) * Math.cos(rad(deg)), y: g.cy + (g.r + dr) * Math.sin(rad(deg)) });
+/** A form measured along its length (made once per form): sample points and the running length. */
+type Table = { from: number; span: number; pts: Pt[]; len: number[] };
+const TABLES: Record<string, Table> = {};
+function tableOf(g: Geo): Table {
+  const key = `${g.shape}${g.from}`;
+  const hit = TABLES[key];
+  if (hit) return hit;
+  const f = FORMS[g.shape] ?? FORMS.circle;
+  const N = 720;
+  const span = g.to - g.from;
+  const pts: Pt[] = [];
+  const len: number[] = [0];
+  for (let i = 0; i <= N; i++) {
+    pts.push(f(g.from + (span * i) / N));
+    if (i) len.push(len[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+  }
+  return (TABLES[key] = { from: g.from, span, pts, len });
+}
+/** The point at a degree along the line and its outward direction (unit). */
+function frameAt(g: Geo, deg: number): { p: Pt; n: Pt } {
+  if (g.shape === "circle") {
+    const c = Math.cos(rad(deg));
+    const s = Math.sin(rad(deg));
+    return { p: { x: c, y: s }, n: { x: c, y: s } };
+  }
+  const T = tableOf(g);
+  let f = (deg - T.from) / T.span;
+  f = g.closed ? f - Math.floor(f) : Math.max(0, Math.min(1, f));
+  const want = f * T.len[T.len.length - 1];
+  let lo = 0;
+  let hi = T.len.length - 1;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if (T.len[mid] < want) lo = mid;
+    else hi = mid;
+  }
+  const seg = T.len[hi] - T.len[lo] || 1;
+  const u = (want - T.len[lo]) / seg;
+  const a = T.pts[lo];
+  const b = T.pts[hi];
+  // the direction of travel, from a little either side (smooths the points of the heart and the almond)
+  const i0 = Math.max(0, lo - 2);
+  const i1 = Math.min(T.pts.length - 1, hi + 2);
+  const tx = T.pts[i1].x - T.pts[i0].x;
+  const ty = T.pts[i1].y - T.pts[i0].y;
+  const tl = Math.hypot(tx, ty) || 1;
+  return { p: { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u }, n: { x: ty / tl, y: -tx / tl } };
+}
+const at = (g: Geo, deg: number, dr = 0) => {
+  const { p, n } = frameAt(g, deg);
+  return { x: g.cx + g.r * p.x + dr * n.x, y: g.cy + g.r * p.y + dr * n.y };
+};
+/** The outward direction at a degree, as an angle (what the pieces and leaves turn by). */
+const facing = (g: Geo, deg: number) => {
+  if (g.shape === "circle") return deg;
+  const { n } = frameAt(g, deg);
+  return (Math.atan2(n.y, n.x) * 180) / Math.PI;
+};
 
 function vinePath(g: Geo, wave: number, turns: number, phase: number, dr = 0) {
   let d = "";
@@ -42,7 +140,7 @@ function vinePath(g: Geo, wave: number, turns: number, phase: number, dr = 0) {
   return g.closed ? d + "Z" : d;
 }
 
-type Paint = { c: (hex: string) => string; gold: string; goldDark: string; shade: string; shine: string; pearl: string; uid: string; animate: boolean };
+export type Paint = { c: (hex: string) => string; gold: string; goldDark: string; shade: string; shine: string; pearl: string; uid: string; animate: boolean };
 
 /* ---------------- the strand ---------------- */
 
@@ -143,11 +241,36 @@ function Run({ d, look, w, p }: { d: string; look: Look; w: number; p: Paint }) 
 }
 
 /** The whole strand of one ring in its craft: one smooth run, three plaited, or a run with filigree scrollwork. */
-function Strand({ g, strand, craft, p, scale = 1 }: { g: Geo; strand: string; craft: string; p: Paint; scale?: number }) {
+function Strand({ g, strand, craft, p, scale = 1, knot = false, density = 1 }: { g: Geo; strand: string; craft: string; p: Paint; scale?: number; knot?: boolean; density?: number }) {
   const look = lookOf(strand);
   const w = look.w * scale;
   const shiny = look.kind === "metal" || look.kind === "silk";
   const hi = shiny ? <path d={vinePath(g, 0, 0, 0, -w * 0.22)} fill="none" stroke="#ffffff" strokeOpacity={look.kind === "silk" ? 0.45 : 0.6} strokeWidth={Math.max(0.7, w * 0.16)} strokeLinecap="round" /> : null;
+  if (knot) {
+    // the knot ring: two strands crossing twelve times, each going over at every other crossing
+    const amp = w * 1.6 + 5;
+    const turns = 6;
+    const bw = w * 0.8;
+    const over: ReactNode[] = [];
+    for (let k = 0; k < 12; k += 2) {
+      const mid = (k * 180) / turns;
+      const part = { ...g, from: mid - 7, to: mid + 7, closed: false };
+      over.push(
+        <g key={k}>
+          <path d={vinePath(part, amp, turns, 0)} fill="none" stroke="#000000" strokeOpacity={0.28} strokeWidth={bw + 3} strokeLinecap="butt" />
+          <Run d={vinePath(part, amp, turns, 0)} look={look} w={bw} p={p} />
+        </g>,
+      );
+    }
+    return (
+      <g>
+        <Run d={vinePath(g, amp, turns, 0)} look={look} w={bw} p={p} />
+        <Run d={vinePath(g, amp, turns, 180)} look={look} w={bw} p={p} />
+        {over}
+        {shiny && <path d={vinePath(g, amp, turns, 180, -0.6)} fill="none" stroke="#ffffff" strokeOpacity={0.45} strokeWidth={0.7} />}
+      </g>
+    );
+  }
   if (craft === "braided") {
     const turns = g.closed ? 40 : 20;
     const bw = w * 0.62;
@@ -172,12 +295,12 @@ function Strand({ g, strand, craft, p, scale = 1 }: { g: Geo; strand: string; cr
   // filigree: two fine wires twisting along it, curled scrolls on both sides and beads between them
   const fine = look.kind === "metal" ? `url(#${p.uid}m)` : p.c(look.light);
   const wire = { fill: "none", stroke: fine, strokeWidth: Math.max(0.8, 1.1 * scale), strokeLinecap: "round" as const };
-  const step = g.closed ? 12 : 9;
+  const step = (g.closed ? 12 : 9) * density;
   const scrolls: ReactNode[] = [];
   for (let a = g.from + step / 2, i = 0; a < g.to - 1; a += step, i++) {
     const pt = at(g, a);
     scrolls.push(
-      <g key={a} transform={`translate(${r1(pt.x)} ${r1(pt.y)}) rotate(${r1(a + 90)}) scale(${r1(scale * 100) / 100})`}>
+      <g key={a} transform={`translate(${r1(pt.x)} ${r1(pt.y)}) rotate(${r1(facing(g, a) + 90)}) scale(${r1(scale * 100) / 100})`}>
         <path d={`M0 ${-w / 2} C-1 -8 5 -12 9 -9 C12 -7 10 -3 7.5 -4.5 C6 -5.5 7 -7.5 8.5 -7`} {...wire} transform={i % 2 ? "scale(-1 1)" : undefined} />
         <path d={`M0 ${w / 2} C-1 8 5 12 9 9 C12 7 10 3 7.5 4.5 C6 5.5 7 7.5 8.5 7`} {...wire} transform={i % 2 ? undefined : "scale(-1 1)"} />
         <circle cx={0} cy={-w / 2 - 1.6} r={1.2} fill={fine} />
@@ -201,19 +324,28 @@ const OLIVE = "M0 0 C3 -4 3 -11 0 -15 C-3 -11 -3 -4 0 0Z";
 const IVY = "M0 0 C-6 -2 -9 -8 -5 -10 C-6 -14 -2 -16 0 -13 C2 -16 6 -14 5 -10 C9 -8 6 -2 0 0Z";
 const LAUREL = "M0 0 C4.5 -5 4.5 -13 0 -19 C-4.5 -13 -4.5 -5 0 0Z";
 
-function VineLeaves({ g, vine, colour, p, sparse = 1 }: { g: Geo; vine: string; colour: string; p: Paint; sparse?: number }) {
-  const step = (vine === "twine" ? 30 : g.closed ? 14 : 11) * sparse;
+function VineLeaves({ g, vine, colour, p, sparse = 1, grow = 1, size = 1 }: { g: Geo; vine: string; colour: string; p: Paint; sparse?: number; grow?: number; size?: number }) {
+  const step = (vine === "twine" ? 30 : g.closed ? 14 : 11) * sparse * grow;
   const shape = vine === "ivy" ? IVY : vine === "olive" ? OLIVE : LAUREL;
   const fill = vine === "gilded" ? p.gold : p.c(colour);
   const out: ReactNode[] = [];
   let i = 0;
   for (let a = g.from + step / 2; a < g.to; a += step, i++) {
     const pt = at(g, a);
-    const rot = a + (i % 2 ? 135 : -135);
+    const rot = facing(g, a) + (i % 2 ? 135 : -135);
+    const sc = (vine === "twine" ? 0.8 : sparse > 1 ? 0.85 : 1) * size;
     out.push(
-      <g key={a} transform={`translate(${r1(pt.x)} ${r1(pt.y)}) rotate(${r1(rot)}) scale(${vine === "twine" ? 0.8 : sparse > 1 ? 0.85 : 1})`}>
+      <g key={a} transform={`translate(${r1(pt.x)} ${r1(pt.y)}) rotate(${r1(rot)}) scale(${r1(sc * 100) / 100})`}>
         <path d={shape} fill={fill} stroke={vine === "gilded" ? p.goldDark : "#000000"} strokeOpacity={vine === "gilded" ? 0.8 : 0.18} strokeWidth={0.7} />
-        {vine === "laurel" || vine === "gilded" ? <path d={LAUREL} fill={fill} transform="rotate(38) scale(0.8)" stroke="#000000" strokeOpacity={0.15} strokeWidth={0.7} /> : null}
+        {/* the leaf's own light and its midrib */}
+        <path d={shape} fill={`url(#${p.uid}lf)`} />
+        <path d={vine === "ivy" ? "M0 -1 V-11" : vine === "olive" ? "M0 -1 V-13" : "M0 -1 V-17"} stroke="#000000" strokeOpacity={0.2} strokeWidth={0.5} />
+        {vine === "laurel" || vine === "gilded" ? (
+          <g transform="rotate(38) scale(0.8)">
+            <path d={LAUREL} fill={fill} stroke="#000000" strokeOpacity={0.15} strokeWidth={0.7} />
+            <path d={LAUREL} fill={`url(#${p.uid}lf)`} />
+          </g>
+        ) : null}
       </g>,
     );
   }
@@ -270,7 +402,9 @@ function PieceShape({ it, angle, p }: { it: GarlandItem; angle: number; p: Paint
       return (
         <g transform={`rotate(${r1(angle + 90)})`}>
           <path d={LEAF_R} fill={fill} transform="rotate(24)" {...dark} />
+          <path d={LEAF_R} fill={`url(#${p.uid}lf)`} transform="rotate(24)" />
           <path d={LEAF_L} fill={fill} transform="rotate(-24)" {...dark} />
+          <path d={LEAF_L} fill={`url(#${p.uid}lf)`} transform="rotate(-24)" />
           <path d="M0 0 L2.5 -22 M0 0 L-2.5 -22" fill="none" stroke="#000000" strokeOpacity={0.22} strokeWidth={0.8} />
         </g>
       );
@@ -309,7 +443,9 @@ function PieceShape({ it, angle, p }: { it: GarlandItem; angle: number; p: Paint
           {[0, 45, 90, 135, 180, 225, 270, 315].map((r) => (
             <ellipse key={r} cx={0} cy={-9} rx={3.8} ry={9} fill={col} transform={`rotate(${r})`} {...dark} />
           ))}
+          <circle r={17} fill={`url(#${p.shine})`} fillOpacity={0.6} />
           <circle r={5.5} fill={p.c("#f2c23a")} stroke={p.c("#9c6a10")} strokeWidth={0.9} />
+          <circle r={5.5} fill={`url(#${p.shine})`} />
         </g>
       );
     case "bell":
@@ -336,7 +472,10 @@ function PieceShape({ it, angle, p }: { it: GarlandItem; angle: number; p: Paint
         <g transform={`rotate(${r1(angle + 90)})`}>
           <path d={LEAF_R} fill={green} transform="rotate(150) scale(0.55)" {...dark} />
           {[0, 60, 120, 180, 240, 300].map((r) => (
-            <path key={r} d="M0 0 C4 -5 4 -11 0 -15 C-4 -11 -4 -5 0 0Z" fill={col} transform={`rotate(${r})`} {...dark} />
+            <g key={r} transform={`rotate(${r})`}>
+              <path d="M0 0 C4 -5 4 -11 0 -15 C-4 -11 -4 -5 0 0Z" fill={col} {...dark} />
+              <path d="M0 0 C4 -5 4 -11 0 -15 C-4 -11 -4 -5 0 0Z" fill={`url(#${p.uid}lf)`} />
+            </g>
           ))}
           {[0, 60, 120, 180, 240, 300].map((r) => (
             <path key={`s${r}`} d="M0 0 L0 -7" stroke={p.c("#9c6a10")} strokeWidth={0.8} transform={`rotate(${r + 30})`} />
@@ -374,7 +513,12 @@ function PieceShape({ it, angle, p }: { it: GarlandItem; angle: number; p: Paint
         </g>
       );
     case "star":
-      return <path d={STAR} fill={p.gold} stroke={p.goldDark} strokeWidth={0.9} strokeLinejoin="round" />;
+      return (
+        <g>
+          <path d={STAR} fill={p.gold} stroke={p.goldDark} strokeWidth={0.9} strokeLinejoin="round" />
+          <path d={STAR} fill={`url(#${p.shine})`} />
+        </g>
+      );
     case "sun":
       return (
         <g>
@@ -389,6 +533,7 @@ function PieceShape({ it, angle, p }: { it: GarlandItem; angle: number; p: Paint
           <path d="M0 -15 L12 0 L0 15 L-12 0 Z" fill={col} />
           <path d="M0 -15 L12 0 L0 0 Z M0 0 L-12 0 L0 15 Z" fill="#000000" fillOpacity={0.2} stroke="none" />
           <path d="M0 -15 L-12 0 L0 0 Z" fill="#ffffff" fillOpacity={0.28} stroke="none" />
+          <path d="M-5 -6 L-4.2 -4.2 L-2.4 -3.4 L-4.2 -2.6 L-5 -0.8 L-5.8 -2.6 L-7.6 -3.4 L-5.8 -4.2Z" fill="#ffffff" fillOpacity={0.9} stroke="none" />
         </g>
       );
     case "crystal":
@@ -397,6 +542,7 @@ function PieceShape({ it, angle, p }: { it: GarlandItem; angle: number; p: Paint
           <path d="M0 -18 L6 -9 L6 9 L0 15 L-6 9 L-6 -9Z" fill={p.c("#bfe3f2")} stroke={p.c("#4a7f96")} strokeWidth={0.9} />
           <path d="M0 -18 L0 15 M-6 -9 L0 -5 L6 -9" fill="none" stroke={p.c("#4a7f96")} strokeWidth={0.6} />
           <path d="M0 -18 L-6 -9 L-6 9 L0 15Z" fill="#ffffff" fillOpacity={0.35} />
+          <path d="M-3.6 -8 L-3.6 6" stroke="#ffffff" strokeOpacity={0.85} strokeWidth={1.1} strokeLinecap="round" />
         </g>
       );
     case "orb":
@@ -408,6 +554,7 @@ function PieceShape({ it, angle, p }: { it: GarlandItem; angle: number; p: Paint
           {[-7, 0, 7].map((x) => (
             <circle key={x} cx={x} cy={x === 0 ? 3 : 2.2} r={1.6} fill={p.c(x ? "#26519c" : "#b3253a")} />
           ))}
+          <ellipse cx={-4.5} cy={-6} rx={3.6} ry={2} fill="#ffffff" fillOpacity={0.7} transform="rotate(-30 -4.5 -6)" />
         </g>
       );
     /* the season ornaments (seasons.ts) */
@@ -706,6 +853,7 @@ function Candle({ h, p, dur }: { h: number; p: Paint; dur: string }) {
     <g>
       <path d="M-11 0 H11 L8 -5 H-8Z" fill={p.gold} stroke={p.goldDark} strokeWidth={0.7} />
       <rect x={-5.5} y={-5 - h} width={11} height={h} fill={c("#f6efdc")} stroke={c("#c9bfa6")} strokeWidth={0.8} />
+      <rect x={-5.5} y={-5 - h} width={11} height={h} fill={`url(#${p.uid}cy)`} />
       <path d={`M-5.5 ${-5 - h} C-3 ${-1 - h} -1 ${-3 - h} 0 ${-5 - h} C1 ${-2 - h} 3 ${-2 - h} 5.5 ${-5 - h}`} fill={c("#fbf8f0")} />
       <path d={`M0 ${-5 - h} V${-9 - h}`} stroke={c("#2a2a2a")} strokeWidth={0.9} />
       <g transform={`translate(0 ${-8 - h})`}>
@@ -730,6 +878,7 @@ function Lantern({ p, len }: { p: Paint; len: number }) {
         {[0, 1, 2, 3].map((i) => (
           <path key={i} d={`M${-16 + i * 8} 10 H${-8 + i * 8} L${-8 + i * 8 - (i < 2 ? -1 : 1)} 52 H${-16 + i * 8 + (i < 2 ? 2 : 0)}Z`} fill={c(panes[i])} stroke={c("#2a2a2a")} strokeWidth={1} />
         ))}
+        <path d="M-16 10 H16 L15 52 H-15Z" fill={`url(#${p.uid}gl)`} />
         <path d="M-16 24 H16 M-16 38 H16" stroke={c("#2a2a2a")} strokeWidth={1} />
         <path d="M-12 20 L-6 30 M10 16 L4 28" stroke="#ffffff" strokeOpacity={0.5} strokeWidth={1.2} />
         <path d="M-15 52 H15 L10 58 H-10Z" fill={p.gold} stroke={p.goldDark} strokeWidth={0.7} />
@@ -940,6 +1089,8 @@ export function GarlandArt({
   const scaleOuter = Math.max(0.62, Math.min(1.3, span(g) / Math.max(1, nOuter) / 40));
   const scaleInner = Math.max(0.55, Math.min(1, span(gi) / Math.max(1, nInner) / 40));
   const look = lookOf(design.strand);
+  const prog = progression(level);
+  const knot = design.shape === "knot";
   const key = (slot: number) => (e: KeyboardEvent) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -972,6 +1123,18 @@ export function GarlandArt({
   const name = design.title.trim();
   const pad = master ? 34 : 0;
   const box = { x: x0 - pad, y: y0 - pad - (master && name ? 66 : 0), w: x1 - x0 + 2 * pad, h: y1 - y0 + 2 * pad + (master && name ? 66 : 0) };
+  // v2.1: the painted backdrop, in the gilded frame from level 50, across the whole page (inside the border) at 60
+  const frameRect = { x: g.closed ? 10 : 8, y: g.closed ? 8 : top + 4, w: g.closed ? 380 : 384, h: g.closed ? 382 : 346 - top };
+  const scene = design.backdrop !== "plain" && level >= MILESTONE.framedScene && !mono ? backdropOf(design.backdrop) : null;
+  const sceneRect = !scene
+    ? null
+    : level >= MILESTONE.scene
+      ? master
+        ? { x: box.x + 22, y: box.y + 22 + (name ? 66 : 0), w: box.w - 44, h: box.h - 44 - (name ? 66 : 0) }
+        : box
+      : design.stand === "frame"
+        ? frameRect
+        : null;
 
   const slotNode = (slot: number, angle: number, geo: Geo, scale: number) => {
     const it = bySlot.get(slot);
@@ -987,7 +1150,9 @@ export function GarlandArt({
         {tap && <circle r={22} fill="#000000" fillOpacity={0} />}
         {it && piece ? (
           <g transform={`scale(${r1(scale * 100) / 100})`}>
-            <PieceShape it={it} angle={angle} p={p} />
+            {/* a soft shadow below and to the right (the light comes from the upper left) */}
+            <ellipse cx={1.5} cy={3} rx={11} ry={9.5} fill={`url(#${uid}sh)`} />
+            <PieceShape it={it} angle={facing(geo, angle)} p={p} />
           </g>
         ) : editing ? (
           <circle r={9} fill="none" stroke="currentColor" strokeWidth={1.4} strokeDasharray="3 3" className="text-faint" />
@@ -1043,6 +1208,23 @@ export function GarlandArt({
     return <g>{out}</g>;
   };
 
+  // v2.1 progression: gold beads along the inner edge of the strand, one more every couple of levels
+  const goldBeads = () => {
+    if (!prog.gold) return null;
+    const from = g.closed ? 100 : g.from + 2;
+    const to = g.closed ? 440 : g.to - 2;
+    const out: ReactNode[] = [];
+    for (let i = 0; i < prog.gold; i++) {
+      const pt = at(g, from + ((to - from) * (i + 0.5)) / prog.gold, -(look.w * prog.strandWeight) / 2 - (knot ? 12 : 3));
+      out.push(
+        <g key={i} transform={`translate(${r1(pt.x)} ${r1(pt.y)})`}>
+          <circle r={2.3} fill={p.gold} stroke={p.goldDark} strokeWidth={0.4} />
+          <circle cx={-0.7} cy={-0.8} r={0.8} fill="#ffffff" fillOpacity={0.75} />
+        </g>,
+      );
+    }
+    return <g>{out}</g>;
+  };
   const hooks = g.closed ? HOOKS_WREATH : HOOKS_ARCH;
   const findNodes = design.finds.map((id, i) => {
     const f = id ? findOf(id) : undefined;
@@ -1123,6 +1305,27 @@ export function GarlandArt({
           <stop offset="0.5" stopColor={c("#ffcf6b")} stopOpacity={0.25} />
           <stop offset="1" stopColor={c("#ffcf6b")} stopOpacity={0} />
         </radialGradient>
+        {/* v2.1 depth: the leaves' light, glass, the candles' roundness and the soft shadows */}
+        <linearGradient id={`${uid}lf`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffffff" stopOpacity={0.3} />
+          <stop offset="0.5" stopColor="#ffffff" stopOpacity={0} />
+          <stop offset="1" stopColor="#000000" stopOpacity={0.2} />
+        </linearGradient>
+        <linearGradient id={`${uid}gl`} x1="0" y1="0" x2="1" y2="0.4">
+          <stop offset="0" stopColor="#ffffff" stopOpacity={0.5} />
+          <stop offset="0.35" stopColor="#ffffff" stopOpacity={0.08} />
+          <stop offset="0.7" stopColor="#ffffff" stopOpacity={0} />
+          <stop offset="1" stopColor="#000000" stopOpacity={0.25} />
+        </linearGradient>
+        <linearGradient id={`${uid}cy`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#ffffff" stopOpacity={0.35} />
+          <stop offset="0.4" stopColor="#ffffff" stopOpacity={0} />
+          <stop offset="1" stopColor="#000000" stopOpacity={0.22} />
+        </linearGradient>
+        <radialGradient id={`${uid}sh`} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0.3" stopColor="#000000" stopOpacity={0.17} />
+          <stop offset="1" stopColor="#000000" stopOpacity={0} />
+        </radialGradient>
         <StrandDefs look={look} p={p} />
         {illum && sweepDefs(ids.sweep, g)}
         {illum && nInner > 0 && sweepDefs(ids.sweep2, gi)}
@@ -1131,8 +1334,16 @@ export function GarlandArt({
       {background && <rect x={box.x} y={box.y} width={box.w} height={box.h} fill={background} />}
       {master && <rect x={box.x} y={box.y} width={box.w} height={box.h} rx={6} fill={c("#f4ead2")} />}
 
+      {/* v2.1: the painted backdrop */}
+      {scene && sceneRect && <BackdropScene b={scene} rect={sceneRect} p={p} />}
+      {design.stand === "frame" && scene && sceneRect && (
+        <g>
+          <rect x={frameRect.x} y={frameRect.y} width={frameRect.w} height={frameRect.h} rx={4} fill="none" stroke={p.gold} strokeWidth={5} />
+          <rect x={frameRect.x + 3} y={frameRect.y + 3} width={frameRect.w - 6} height={frameRect.h - 6} rx={3} fill="none" stroke={p.goldDark} strokeOpacity={0.7} strokeWidth={0.8} />
+        </g>
+      )}
       {/* level 40's frame: a velvet backing inside a gilded frame */}
-      {design.stand === "frame" && (
+      {design.stand === "frame" && !sceneRect && (
         <g>
           <rect x={g.closed ? 10 : 8} y={g.closed ? 8 : top + 4} width={g.closed ? 380 : 384} height={g.closed ? 382 : 346 - top} rx={4} fill={c("#1f2f3d")} />
           <rect x={g.closed ? 10 : 8} y={g.closed ? 8 : top + 4} width={g.closed ? 380 : 384} height={g.closed ? 382 : 346 - top} rx={4} fill={`url(#${ids.shine})`} fillOpacity={0.35} />
@@ -1171,16 +1382,17 @@ export function GarlandArt({
       )}
 
       {/* the strand, then the leaves on it */}
-      <Strand g={g} strand={design.strand} craft={design.craft} p={p} />
-      {nInner > 0 && <Strand g={gi} strand={design.strand} craft={design.craft} p={p} scale={0.8} />}
+      <Strand g={g} strand={design.strand} craft={design.craft} p={p} scale={prog.strandWeight} knot={knot} density={prog.filigreeStep} />
+      {nInner > 0 && <Strand g={gi} strand={design.strand} craft={design.craft} p={p} scale={0.8 * prog.strandWeight} knot={knot} density={prog.filigreeStep} />}
+      {goldBeads()}
       {illum && (
         <g>
           <g>{flecks(g, 5)}</g>
           {nInner > 0 && <g>{flecks(gi, 7)}</g>}
         </g>
       )}
-      <VineLeaves g={g} vine={design.vine} colour={colourHex(design.vineColour)} p={p} />
-      {nInner > 0 && <VineLeaves g={gi} vine={design.vine} colour={colourHex(design.vineColour)} p={p} sparse={1.6} />}
+      <VineLeaves g={g} vine={design.vine} colour={colourHex(design.vineColour)} p={p} grow={prog.leafStep} size={prog.leafSize} />
+      {nInner > 0 && <VineLeaves g={gi} vine={design.vine} colour={colourHex(design.vineColour)} p={p} sparse={1.6} grow={prog.leafStep} size={prog.leafSize} />}
       {illum && <path d={vinePath(g, 0, 0, 0)} fill="none" stroke={`url(#${ids.sweep})`} strokeWidth={look.w + 7} strokeLinecap="round" />}
       {illum && nInner > 0 && <path d={vinePath(gi, 0, 0, 0)} fill="none" stroke={`url(#${ids.sweep2})`} strokeWidth={look.w + 5} strokeLinecap="round" />}
       {storyBeads()}

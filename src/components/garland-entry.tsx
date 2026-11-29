@@ -33,7 +33,7 @@ export function GarlandEntry({ level: real, xp: realXp }: { level: number; xp: n
       {locked ? (
         <GarlandArt design={SAMPLE} level={GARLAND_MIN_LEVEL} mono />
       ) : preview?.sample ? (
-        <GarlandArt design={shown(sampleDesign(level), level, Number.MAX_SAFE_INTEGER, SAMPLE_FOUND).design} level={level} />
+        <GarlandArt design={shown(sampleDesign(level, preview.backdrop), level, Number.MAX_SAFE_INTEGER, SAMPLE_FOUND).design} level={level} />
       ) : (
         <GarlandArt design={untouched(design) ? SAMPLE : shown(design, level, preview ? xpForLevel(level) : realXp, found).design} level={untouched(design) ? GARLAND_MIN_LEVEL : level} />
       )}
