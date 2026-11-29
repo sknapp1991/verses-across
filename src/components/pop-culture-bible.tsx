@@ -1,0 +1,269 @@
+"use client";
+/**
+ * Pop culture Bible (hidden study page, asked for by my brother, Nov 28): everyday sayings, Bible themes in films,
+ * book titles, films and shows, and songs that come from the Bible, a "Did you know?" strip of sayings people think
+ * are biblical, and deep dives (essay-style readings of one film, starting with Terminator 2). Each entry links to its
+ * verses in the reader (KJV). Data: src/lib/pop-culture.ts and src/lib/deep-dives.ts, every reference checked
+ * against the KJV on disk. First version: more ideas to come.
+ */
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { readHref } from "@/lib/catalog";
+import { POP_SECTIONS, type PopItem, type PopRef } from "@/lib/pop-culture";
+import { DEEP_DIVES, type DeepDive } from "@/lib/deep-dives";
+
+const hrefOf = (r: PopRef) => readHref({ work: "bible", book: r.book, chapter: r.chapter }, ["kjv"], r.verse);
+
+const FACTS = POP_SECTIONS.filter((s) => s.id === "facts")[0];
+const BROWSE = POP_SECTIONS.filter((s) => s.id !== "facts");
+type Tab = string; // a section id, or "dives"
+
+const fold = (s: string) => s.toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]+/g, " ");
+const haystack = (i: PopItem) => fold([i.title, i.by ?? "", i.note, i.kjv ?? "", ...i.refs.map((r) => r.label)].join(" "));
+const diveHaystack = (d: DeepDive) =>
+  fold([d.title, d.by, d.intro, ...d.parts.map((p) => [p.heading, ...p.paragraphs, ...p.refs.map((r) => r.label)].join(" "))].join(" "));
+
+function VerseLinks({ refs }: { refs: PopRef[] }) {
+  if (!refs.length) return null;
+  return (
+    <p className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
+      <span className="text-faint">Read the verse:</span>
+      {refs.map((r) => (
+        <Link key={r.label} href={hrefOf(r)} className="text-accent hover:underline">
+          {r.label}
+        </Link>
+      ))}
+    </p>
+  );
+}
+
+function Basis({ basis }: { basis?: PopItem["basis"] }) {
+  if (!basis) return null;
+  return basis !== "reading" ? (
+    <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">{basis === "author" ? "The author said so" : "The makers said so"}</span>
+  ) : (
+    <span className="rounded-full border border-line px-2 py-0.5 text-xs text-muted">A common reading</span>
+  );
+}
+
+function ItemCard({ item, section }: { item: PopItem; section?: string }) {
+  return (
+    <li className="rounded-2xl border border-line bg-panel p-4">
+      {section && <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-faint">{section}</p>}
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="font-serif text-lg font-semibold text-ink">{item.title}</h3>
+        <Basis basis={item.basis} />
+      </div>
+      {item.by && <p className="text-sm text-muted">{item.by}</p>}
+      <p className="mt-1 text-ink">{item.note}</p>
+      {item.kjv && (
+        <p className="mt-2 border-l-2 border-line pl-3 font-serif text-sm italic text-muted">
+          &ldquo;{item.kjv}&rdquo; <span className="not-italic text-faint">(KJV)</span>
+        </p>
+      )}
+      <VerseLinks refs={item.refs} />
+    </li>
+  );
+}
+
+function FactStrip() {
+  return (
+    <section aria-label="Did you know?" className="space-y-2">
+      <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Did you know?</h2>
+      <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2">
+        {FACTS.items.map((f) => (
+          <li key={f.id} className="w-72 shrink-0 snap-start rounded-2xl border border-line bg-raised p-4">
+            <p className="font-serif font-semibold text-ink">{f.title}</p>
+            <p className="mt-1 text-sm text-muted">{f.note}</p>
+            {f.kjv && (
+              <p className="mt-2 font-serif text-sm italic text-muted">
+                &ldquo;{f.kjv}&rdquo; <span className="not-italic text-faint">(KJV)</span>
+              </p>
+            )}
+            <VerseLinks refs={f.refs} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function DeepDiveView({ dive }: { dive: DeepDive }) {
+  return (
+    <article className="space-y-4 rounded-2xl border border-line bg-panel p-4 sm:p-6">
+      <header className="space-y-1">
+        <h3 className="font-serif text-2xl font-semibold text-ink">{dive.title}</h3>
+        <p className="text-sm text-muted">{dive.by}</p>
+      </header>
+      <p className="text-ink">{dive.intro}</p>
+      {dive.parts.map((p) => (
+        <section key={p.heading} className="space-y-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h4 className="font-serif text-lg font-semibold text-ink">{p.heading}</h4>
+            {p.reading && <span className="rounded-full border border-line px-2 py-0.5 text-xs text-muted">Interpretation</span>}
+          </div>
+          {p.paragraphs.map((t, i) => (
+            <p key={i} className="text-ink">
+              {t}
+            </p>
+          ))}
+          <VerseLinks refs={p.refs} />
+        </section>
+      ))}
+      <p className="border-t border-line pt-3 text-sm text-faint">{dive.note}</p>
+    </article>
+  );
+}
+
+function DeepDives({ dives }: { dives: DeepDive[] }) {
+  const [open, setOpen] = useState(dives.length ? dives[0].id : "");
+  const shown = dives.filter((d) => d.id === open)[0];
+  return (
+    <div className="space-y-4">
+      <p className="text-muted">Longer readings of one film at a time: the Bible themes and motifs in its story, with the verses they echo.</p>
+      {dives.length > 1 && (
+        <div className="flex flex-wrap gap-2">
+          {dives.map((d) => (
+            <button
+              key={d.id}
+              type="button"
+              aria-pressed={open === d.id}
+              onClick={() => setOpen(d.id)}
+              className={`min-h-9 rounded-full border px-3 text-sm ${open === d.id ? "border-accent bg-accent text-accent-ink" : "border-line text-muted hover:bg-raised"}`}
+            >
+              {d.title}
+            </button>
+          ))}
+        </div>
+      )}
+      {shown && <DeepDiveView dive={shown} />}
+      <p className="text-sm text-muted">More deep dives coming. Got a film in mind? Suggest one and it may be next.</p>
+    </div>
+  );
+}
+
+export function PopCultureBible() {
+  const [tab, setTab] = useState<Tab>("sayings");
+  const [q, setQ] = useState("");
+  const query = fold(q).trim();
+
+  const results = useMemo(() => {
+    if (!query) return null;
+    const words = query.split(/\s+/);
+    const hit = (h: string) => words.every((w) => h.indexOf(w) >= 0);
+    const items: { item: PopItem; section: string }[] = [];
+    for (const s of POP_SECTIONS) for (const i of s.items) if (hit(haystack(i))) items.push({ item: i, section: s.name });
+    const dives = DEEP_DIVES.filter((d) => hit(diveHaystack(d)));
+    return { items, dives };
+  }, [query]);
+
+  const section = BROWSE.filter((s) => s.id === tab)[0];
+  const tabs: [Tab, string][] = BROWSE.map((s) => [s.id, s.name] as [Tab, string]).concat([["dives", "Deep dives"]]);
+
+  return (
+    <main className="h-app overflow-y-auto bg-paper">
+      <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
+        <header className="space-y-2">
+          <Link href="/study-lab" className="text-xs text-accent hover:underline">
+            ← Study lab
+          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Pop culture Bible</p>
+            <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">First version: more ideas coming</span>
+          </div>
+          <h1 className="font-serif text-3xl font-semibold text-ink">The Bible in everyday life</h1>
+          <p className="text-muted">
+            Sayings we use without thinking, and books, films and songs that borrow from the Bible. Each one links to the
+            verse it comes from.
+          </p>
+        </header>
+
+        <label className="block">
+          <span className="sr-only">Search</span>
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search sayings, titles, films, songs or verses"
+            className="min-h-11 w-full rounded-xl border border-line bg-panel px-3 text-ink placeholder:text-faint"
+          />
+        </label>
+
+        {results ? (
+          <section className="space-y-3" aria-live="polite">
+            <p className="text-sm text-muted">
+              {results.items.length + results.dives.length === 0
+                ? "Nothing found. Try another word."
+                : `${results.items.length + results.dives.length} found`}
+            </p>
+            <ul className="space-y-3">
+              {results.items.map(({ item, section: s }) => (
+                <ItemCard key={item.id} item={item} section={s} />
+              ))}
+              {results.dives.map((d) => (
+                <li key={d.id} className="rounded-2xl border border-line bg-panel p-4">
+                  <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-faint">Deep dive</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQ("");
+                      setTab("dives");
+                    }}
+                    className="text-left font-serif text-lg font-semibold text-accent hover:underline"
+                  >
+                    {d.title} →
+                  </button>
+                  <p className="text-sm text-muted">{d.by}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : (
+          <>
+            <FactStrip />
+
+            <nav className="flex flex-wrap gap-2" aria-label="Parts of this page">
+              {tabs.map(([k, t]) => (
+                <button
+                  key={k}
+                  type="button"
+                  aria-pressed={tab === k}
+                  onClick={() => setTab(k)}
+                  className={`min-h-9 rounded-full border px-3 text-sm ${tab === k ? "border-accent bg-accent text-accent-ink" : "border-line text-muted hover:bg-raised"}`}
+                >
+                  {t}
+                </button>
+              ))}
+            </nav>
+
+            {tab === "dives" ? (
+              <DeepDives dives={DEEP_DIVES} />
+            ) : section ? (
+              <section className="space-y-3">
+                <p className="text-muted">{section.intro}</p>
+                <ul className="space-y-3">
+                  {section.items.map((i) => (
+                    <ItemCard key={i.id} item={i} />
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+          </>
+        )}
+
+        <footer className="space-y-2 border-t border-line pt-4 text-xs text-faint">
+          <p>
+            Bible text: King James Version (public domain), quoted only in short phrases, exactly as written. Books, films
+            and songs are named and described, not quoted. Where a link to the Bible is a reading by critics or viewers
+            rather than something the makers said, the page says so.
+          </p>
+          <p>
+            <Link href="/" className="text-accent hover:underline">
+              Verses Across
+            </Link>
+          </p>
+        </footer>
+      </div>
+    </main>
+  );
+}
