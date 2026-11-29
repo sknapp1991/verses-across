@@ -76,7 +76,7 @@ try {
   if ($Prune) {
     $keep = @()
     foreach ($t in @(Parse $Prune)) { if (Same $t) { $keep += "{0}:{1}:{2}" -f $t.Pid, $t.Start, $t.Name } }
-    $keep -join " "
+    ("OK " + ($keep -join " ")).TrimEnd()   # "OK" first: an empty or failed answer is never read as "none left"
     exit 0
   }
   if ($Alive) {

@@ -142,7 +142,8 @@ track_kids() {
   local k p t
   k=$(ps1 -Children "$STEP_TOKS"); add_toks $k
   p=$(ps1 -Prune "$STEP_TOKS")
-  case "$p" in ERR*) return 0 ;; esac   # (unsure: keep them all)
+  case "$p" in "OK"|"OK "*) ;; *) return 0 ;; esac   # only a complete answer may drop tokens (empty, ERR or a timeout keeps them all)
+  p=${p#OK}
   STEP_TOKS=""; for t in $p; do add_toks "$t"; done
 }
 alive_count() { [ -n "$STEP_TOKS" ] || { echo 0; return; }; local a; a=$(ps1 -Alive "$STEP_TOKS"); [[ "$a" =~ ^[0-9]+$ ]] && echo "$a" || echo "ERR"; }

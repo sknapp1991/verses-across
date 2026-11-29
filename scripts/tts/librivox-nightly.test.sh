@@ -129,7 +129,7 @@ lt_tok=$(ps1 -Ident "$(cat /proc/$p/winpid)"); lpid=${lt_tok%%:*}
 check "10. the real launcher token finds its python child" "$(ps1 -Children "$lt_tok" | wc -w)" "1"
 check "10. the same PID with another start time (reused) finds nothing" "$(ps1 -Children "$lpid:1000:python.exe" | wc -w)" "0"
 check "10. the same PID and start with another name finds nothing" "$(ps1 -Children "${lt_tok%:*}:other.exe" | wc -w)" "0"
-check "10. -Prune drops a dead token and keeps the live one" "$(ps1 -Prune "1:1:gone.exe $lt_tok")" "$lt_tok"
+check "10. -Prune drops a dead token and keeps the live one" "$(ps1 -Prune "1:1:gone.exe $lt_tok")" "OK $lt_tok"
 STEP_TOKS=""; add_toks "$lt_tok" "4:1:dead.exe"; track_kids
 check "10. track_kids: launcher + child, dead token pruned" "$(echo $STEP_TOKS | wc -w)/$(echo "$STEP_TOKS" | grep -c dead)" "2/0"
 kill_ours >/dev/null; wait $p 2>/dev/null
