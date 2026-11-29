@@ -385,6 +385,17 @@ export async function keptVerified(): Promise<Verified[]> {
   return res.filter((r): r is { ok: true; badge: Verified } => r.ok).map((r) => r.badge);
 }
 
+/** A Founder badge kept on this device: the team's signature checks out, it isn't revoked, and the device holds its
+ * own holder key (so a token copied off someone's card doesn't pass). The private lab's gate (founder-gate.tsx). */
+export async function keptFounder(): Promise<Verified | null> {
+  for (const kb of savedBadges()) {
+    if (parseToken(kb.t)?.b !== "founder") continue;
+    const c = await checkBadge(kb.t);
+    if (c.ok && (await holderFits(c.badge, kb.k))) return c.badge;
+  }
+  return null;
+}
+
 /** "26 November 2026" from the issued date. */
 export function issuedOn(iso: string) {
   const d = new Date(iso);

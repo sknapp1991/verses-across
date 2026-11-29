@@ -24,6 +24,7 @@ import { startGroups } from "@/lib/groups";
 import { statsNow } from "@/lib/stats-now";
 import { PanelHeader } from "./panel-header";
 import { KeptBadgeMedals } from "./issued-badge";
+import { GarlandSlot } from "./founder-gate";
 import { LAB_BADGES, LAB_EVENT, labStatus, type LabStatus } from "@/lib/lab-badges";
 import { useMode } from "@/lib/mode";
 
@@ -106,6 +107,8 @@ export function ProgressPanel() {
 
       <div className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain px-4 py-3">
         <LevelCard stats={stats} />
+        {/* Garland (private preview: only a founder's device sees it until launch; founder-gate.tsx) */}
+        <GarlandSlot level={levelOf(xpOf(stats)).level} xp={xpOf(stats)} />
         <button
           type="button"
           onClick={() => openPanel("plans")}

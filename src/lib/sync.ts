@@ -12,6 +12,7 @@
  * ticket 2d90a8f3, Nov 25). A group joined from two browsers is one member after syncing: the identity holding a role
  * (owner, then mod), else the one that joined first, is kept everywhere, and the other's card is taken out of the group.
  * The study lab's earned badges and badges the team gave (issued tokens) go entry by entry too ("lab", "badges"; Nov 26).
+ * Garland's design (garland.ts, va-garland:v1) is one entry, the newest whole design winning ("garland"; Nov 28).
  */
 import { useSyncExternalStore } from "react";
 import { getOtherActivity, getOwnActivity, setOtherActivity, type Activity } from "./activity";
@@ -42,8 +43,10 @@ type Payload = {
 };
 
 /** lab: the study lab's earned badges (badge id -> day earned); badges: issued badge tokens, by badge id (Nov 26). */
-type Area = "goals" | "plans" | "settings" | "articles" | "groups" | "lab" | "badges";
-const AREAS: Area[] = ["goals", "plans", "settings", "articles", "groups", "lab", "badges"];
+type Area = "goals" | "plans" | "settings" | "articles" | "groups" | "lab" | "badges" | "garland";
+const AREAS: Area[] = ["goals", "plans", "settings", "articles", "groups", "lab", "badges", "garland"];
+/** Garland's storage (garland.ts; read here directly so its code stays out of this bundle). */
+const GARLAND = { key: "va-garland:v1", event: "va-garland" } as const;
 /** Articles' storage on the device (article-study.ts, article-reader.tsx): what's saved, read and answered. */
 const ART = { saved: "va-article-saved:v1", read: "va-article-read:v1", answers: "va-article-answers:v1" } as const;
 const readJson = <T,>(key: string, empty: T): T => {
@@ -121,9 +124,9 @@ function deviceId(fallback?: string): string {
 
 function readEntries(): Record<Area, Entries> {
   try {
-    return { goals: {}, plans: {}, settings: {}, articles: {}, groups: {}, lab: {}, badges: {}, ...(JSON.parse(localStorage.getItem(ENTRIES_KEY) ?? "{}") as Partial<Record<Area, Entries>>) };
+    return { goals: {}, plans: {}, settings: {}, articles: {}, groups: {}, lab: {}, badges: {}, garland: {}, ...(JSON.parse(localStorage.getItem(ENTRIES_KEY) ?? "{}") as Partial<Record<Area, Entries>>) };
   } catch {
-    return { goals: {}, plans: {}, settings: {}, articles: {}, groups: {}, lab: {}, badges: {} };
+    return { goals: {}, plans: {}, settings: {}, articles: {}, groups: {}, lab: {}, badges: {}, garland: {} };
   }
 }
 function writeEntries(e: Record<Area, Entries>) {
@@ -147,6 +150,10 @@ function localValues(area: Area): Record<string, string> {
     for (const [k, v] of Object.entries(readJson<Record<string, string>>(ART.answers, {}))) if (v) out[`a:${k}`] = JSON.stringify(v);
   } else if (area === "groups") for (const g of getGroups()) out[g.code] = JSON.stringify(g);
   else if (area === "lab") for (const [id, day] of Object.entries(readEarned())) out[id] = JSON.stringify(day);
+  else if (area === "garland") {
+    const d = readJson<unknown>(GARLAND.key, null);
+    if (d && typeof d === "object") out.design = JSON.stringify(d);
+  }
   else if (area === "badges")
     // each kept badge (token + its holder key; sync is end-to-end encrypted), kinds this app doesn't know included
     for (const kb of savedBadges()) {
@@ -210,7 +217,7 @@ async function oneIdentityPerGroup(remote: Entries | null): Promise<Entries | nu
 /** Older payloads only have whole blobs: read them as entries all stamped with the blob's time. */
 function legacyEntries(remote: Payload, area: Area): Entries {
   const out: Entries = {};
-  if (area === "articles" || area === "groups" || area === "lab" || area === "badges") return out; // (not in older payloads)
+  if (area === "articles" || area === "groups" || area === "lab" || area === "badges" || area === "garland") return out; // (not in older payloads)
   if (area === "goals") for (const g of remote.goals?.list ?? []) out[g.id] = { at: remote.goals.at, v: JSON.stringify(g) };
   else if (area === "plans") for (const [id, p] of Object.entries(remote.plans?.data ?? {})) out[id] = { at: remote.plans.at, v: JSON.stringify(p) };
   else for (const [k, v] of Object.entries(remote.settings?.data ?? {})) out[k] = { at: remote.settings.at, v: JSON.stringify(v ?? null) };
@@ -265,6 +272,18 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
         if (typeof v === "string") earned[k] = v;
       }
       setEarnedFromSync(earned);
+    } else if (area === "garland") {
+      const d = live.find(([k]) => k === "design");
+      try {
+        // one step back: the design this device had before sync overwrote it
+        const before = localStorage.getItem(GARLAND.key);
+        if (before !== null && before !== (d ? d[1].v : null)) localStorage.setItem(`${GARLAND.key}:prev`, before);
+        if (d) localStorage.setItem(GARLAND.key, d[1].v);
+        else localStorage.removeItem(GARLAND.key);
+      } catch {
+        /* private mode */
+      }
+      window.dispatchEvent(new Event(GARLAND.event));
     } else if (area === "badges") {
       // the newest kept first, as on the device that kept it; each token is checked again wherever it's shown
       const order = savedBadges().map((kb) => tokenId(kb.t));
