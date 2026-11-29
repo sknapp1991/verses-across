@@ -132,4 +132,466 @@ export const DEEP_DIVES: DeepDive[] = [
     ],
     note: "A reading of the film beside the Bible, not a claim about what its makers believe. The film is described in paraphrase; the verses are from the King James Version.",
   },
+  {
+    id: "monte-cristo",
+    title: "The Count of Monte Cristo",
+    by: "A novel by Alexandre Dumas (with Auguste Maquet), published as a serial in 1844 to 1846",
+    intro:
+      "Dumas' novel is one of the great revenge stories, and it is soaked in the Bible's language about justice, Providence and the limits of human vengeance. Its hero believes for most of the book that God has made him an instrument of judgment, and the novel slowly asks whether he is right. The book is in the public domain, so a few of its words are quoted here from the anonymous English translation first published in 1846; the rest is paraphrase.",
+    parts: [
+      {
+        heading: "Betrayed and buried alive",
+        paragraphs: [
+          "Edmond Dantès is a young sailor from Marseille with everything ahead of him: a promotion to captain and a wedding to Mercédès. Three men bring him down. Danglars envies his promotion, Fernand wants his bride, and the neighbour Caderousse watches and says nothing. A letter accusing him of carrying messages for the exiled Napoleon reaches the deputy prosecutor Villefort, who buries the case, and Dantès with it, to protect his own father. Dantès vanishes into the island fortress of the Château d'If without a trial.",
+          "Readers have long seen Joseph in this opening: a favoured young man betrayed by those closest to him, sold off and forgotten in a prison, who rises years later to great power and then holds the fate of his betrayers in his hands. The difference is the heart of the book. Joseph, faced with his brothers, says that they meant it for evil but God meant it for good. Dantès has to travel a long way before he can say anything like it.",
+        ],
+        reading: true,
+        refs: [
+          r("gen", 37, "28", "Genesis 37:28", "sold Joseph to the Ishmeelites for twenty pieces of silver"),
+          r("gen", 50, "20", "Genesis 50:20", "ye thought evil against me; but God meant it unto good"),
+        ],
+      },
+      {
+        heading: "The prisoner and the priest",
+        paragraphs: [
+          "After years alone, Dantès hears scratching in the wall. It is the Abbé Faria, an old Italian priest digging the wrong way out. Faria becomes his teacher and his second father: he gives him languages, science, history and the secret of a hidden treasure on the island of Monte Cristo. He also gives him the key to his own story, working out from the facts exactly who betrayed him.",
+          "That gift cuts both ways. Faria later regrets it, because the knowledge turns Dantès' mind toward revenge. When Faria dies, Dantès takes his place in the burial sack and is thrown into the sea, and comes up a free man. It is a death and a rising, a little like Jonah crying out from the deep, and the novel marks it as the start of a new life: the sailor goes into the water, and the Count comes out.",
+        ],
+        reading: true,
+        refs: [r("jon", 2, "2", "Jonah 2:2", "out of the belly of hell cried I, and thou heardest my voice")],
+      },
+      {
+        heading: "An instrument of Providence",
+        paragraphs: [
+          "Rich beyond measure, Dantès returns as the Count of Monte Cristo, and he does not think of his plan as mere spite. He thanks God for his freedom and his fortune, and he comes to believe that Providence has spared and enriched him for a purpose: to reward the good and punish the wicked. He first rewards. In secret he saves the shipowner Morrel, who had tried to help him, from ruin, even replacing the lost ship that would have saved the firm.",
+          "Then he punishes, patiently and precisely. Fernand, now a count and a peer of France, is exposed for betraying the Greek pasha Ali Tepelini, whose daughter Haydée gives evidence against him. Danglars, now a banker, is ruined. Villefort is exposed in his own courtroom. The Count speaks of himself as one sent by God, and Dumas lets the reader feel the grandeur of it. But the Bible's own word on vengeance is sharp: vengeance belongs to God, and believers are told to leave it to him.",
+        ],
+        reading: false,
+        refs: [
+          r("rom", 12, "19", "Romans 12:19", "Vengeance is mine; I will repay, saith the Lord"),
+          r("deu", 32, "35", "Deuteronomy 32:35", "To me belongeth vengeance, and recompence"),
+        ],
+      },
+      {
+        heading: "The child and the doubt",
+        paragraphs: [
+          "The turning point comes in the Villefort house. The Count has quietly encouraged Madame de Villefort's interest in poisons, and when she is found out she kills herself and takes her young son Édouard with her. The boy had done nothing. Standing over the child, Monte Cristo is shaken to the core: he has gone further than he meant, and an innocent has paid.",
+          "From then on he doubts. He returns to the Château d'If, to the cell and to Faria's old room, searching for a sign that he has not overstepped what God allowed. The Bible's prophets insist that a son does not carry his father's sin. The Count's plan made no room for that, and the novel treats his doubt as the beginning of wisdom rather than a weakness.",
+        ],
+        reading: true,
+        refs: [r("ezk", 18, "20", "Ezekiel 18:20", "The son shall not bear the iniquity of the father")],
+      },
+      {
+        heading: "Mercy at the last",
+        paragraphs: [
+          "The last of his enemies, Danglars, is held by bandits in Rome and charged a fortune for every meal until he is starving and left with almost nothing. Then Monte Cristo reveals himself, forgives him and lets him go. It is a small act after so much, but here the Count chooses mercy over judgment for one of the men who betrayed him.",
+          "Earlier he had also spared Mercédès' son Albert, whom he had planned to kill in a duel, after Mercédès pleaded for him and Albert himself stepped back. The book never says Dantès was wholly wrong, but its arc bends away from vengeance and toward Paul's line about overcoming evil with good.",
+        ],
+        reading: true,
+        refs: [
+          r("rom", 12, "21", "Romans 12:21", "overcome evil with good"),
+          r("mat", 5, "7", "Matthew 5:7", "Blessed are the merciful"),
+        ],
+      },
+      {
+        heading: "Wait and hope",
+        paragraphs: [
+          "The novel ends with a letter. Monte Cristo leaves Maximilien Morrel and Valentine, the woman he loves, the treasure in his grotto and his houses, and sails away with Haydée. The letter gives the book's most famous words: \"all human wisdom is summed up in these two words, 'Wait and hope.'\" (1846 translation). Valentine repeats them in the novel's last line.",
+          "It is a striking end for a revenge story. The man who spent years making justice happen by his own hand ends by advising patience and trust. Lamentations says it is good to hope and quietly wait for the salvation of the LORD, and the psalm says to rest in the LORD and wait patiently, and not to fret over those who do wrong and seem to prosper. That is, in the end, the lesson Edmond Dantès learns the hard way.",
+        ],
+        reading: true,
+        refs: [
+          r("lam", 3, "26", "Lamentations 3:26", "It is good that a man should both hope and quietly wait for the salvation of the LORD"),
+          r("psa", 37, "7", "Psalm 37:7", "Rest in the LORD, and wait patiently for him"),
+        ],
+      },
+    ],
+    note: "The Providence and vengeance themes are Dumas' own: the Count speaks of them throughout the novel. Comparisons to Joseph, Jonah and the verses beside them are readings. Quoted words are from the anonymous 1846 English translation (public domain).",
+  },
+  {
+    id: "matrix",
+    title: "The Matrix",
+    by: "Written and directed by Lana and Lilly Wachowski, 1999",
+    intro:
+      "The Matrix wears its religious names on its sleeve: a saviour called Neo, a woman called Trinity, a last human city called Zion, a ship called the Nebuchadnezzar. The Wachowskis drew on many sources, among them Christian, Gnostic and Buddhist ideas, philosophy and comic books, and they have said little about its religious meaning. So the Bible connections below are readings, set beside the verses they echo, not a key to the film.",
+    parts: [
+      {
+        heading: "A world that is not what it seems",
+        paragraphs: [
+          "Thomas Anderson is a software programmer by day and a hacker called Neo by night, with a sense that something is wrong with the world. He learns that it is: what people take for reality is a computer simulation, the Matrix, built by machines that keep human bodies in pods as a power source. The real world is a ruin.",
+          "This premise is closer to ancient Gnostic ideas than to the Bible: the world we see is a prison made by a lesser power, and freedom comes through hidden knowledge. It also echoes Buddhist teaching on illusion and awakening. Where the Bible comes nearest is Paul's picture of seeing now only dimly, as in a poor mirror, and Jesus' promise that the truth will make people free.",
+        ],
+        reading: true,
+        refs: [
+          r("1co", 13, "12", "1 Corinthians 13:12", "For now we see through a glass, darkly"),
+          r("jhn", 8, "32", "John 8:32", "the truth shall make you free"),
+        ],
+      },
+      {
+        heading: "The names",
+        paragraphs: [
+          "Neo is an anagram of One, the title the rebels give the saviour they wait for. Zion is the biblical name for Jerusalem and God's holy hill, and in the film it is the last free human city. Trinity takes her name from the Christian teaching of one God in three persons, a word that does not itself appear in the Bible.",
+          "The rebels' ship is the Nebuchadnezzar, named after the Babylonian king. In Daniel, Nebuchadnezzar has a troubling dream he cannot remember and demands that his wise men tell him both the dream and its meaning. A ship that carries people out of a dream world under that name is a neat fit. A plate on the ship reads Mark III No 11, which many viewers take as a pointer to Mark 3:11, where unclean spirits fall down before Jesus and call him the Son of God.",
+        ],
+        reading: true,
+        refs: [
+          r("psa", 2, "6", "Psalm 2:6", "upon my holy hill of Zion"),
+          r("dan", 2, "5", "Daniel 2:5", "The thing is gone from me"),
+          r("mrk", 3, "11", "Mark 3:11", "Thou art the Son of God"),
+        ],
+      },
+      {
+        heading: "Born again",
+        paragraphs: [
+          "Neo is offered a choice between two pills: one returns him to his ordinary life, the other shows him the truth. He chooses the truth and wakes in a pod, hairless and weak, then is flushed out and pulled into the rebels' ship. It is filmed like a birth.",
+          "Jesus tells Nicodemus that no one can see the kingdom of God without being born again. The film's version of that new birth is literal and frightening, and like the Gospel's it begins with a choice to believe that the world is other than it appears.",
+          "The choice matters to the film. Neo is offered the choice rather than forced, and one who left, Cypher, comes to regret it. Faith here is not a feeling but a decision taken before the evidence is complete, which is close to how the Gospels describe the first disciples leaving their nets.",
+        ],
+        reading: true,
+        refs: [r("jhn", 3, "3", "John 3:3", "Except a man be born again, he cannot see the kingdom of God")],
+      },
+      {
+        heading: "The herald and the betrayer",
+        paragraphs: [
+          "Morpheus, the rebel captain, has searched for the One for years and believes in him before Neo does. Like John the Baptist, he goes before and points the way. The Oracle, a kindly woman baking cookies in an ordinary apartment, plays the prophet, speaking of what must come in words that only make sense later.",
+          "Cypher is the Judas of the story. Tired of the hard real world, he strikes a deal with the machines to betray his captain in return for being put back into the comfortable illusion, sealing it over a meal. The Gospels tell of Judas agreeing a price for handing Jesus over.",
+        ],
+        reading: true,
+        refs: [
+          r("jhn", 1, "29", "John 1:29", "Behold the Lamb of God"),
+          r("mat", 26, "15", "Matthew 26:15", "they covenanted with him for thirty pieces of silver"),
+        ],
+      },
+      {
+        heading: "Death and rising",
+        paragraphs: [
+          "In the climax Neo is shot by Agent Smith, the machines' enforcer, and dies inside the Matrix. In the real world Trinity speaks to his body, and he wakes. Risen, he sees the Matrix for what it is, as streams of code, stops bullets in mid-air and defeats Smith. In the last shot he flies up into the sky.",
+          "The film moves through death, resurrection and an ascension in its final minutes, in that order. The angel at the empty tomb says simply that he is not here, he is risen; in Acts, Jesus is taken up while his followers watch.",
+          "The order of events is worth noticing. Neo does not rise because he has proved himself; he is first shot and killed, and only then raised, and his new power comes after the death, not before it. Trinity's love calls him back, which some viewers link to the Song of Solomon's line that love is strong as death, and others to older myths of a hero recalled from the underworld.",
+        ],
+        reading: true,
+        refs: [
+          r("mat", 28, "6", "Matthew 28:6", "He is not here: for he is risen"),
+          r("act", 1, "9", "Acts 1:9", "while they beheld, he was taken up"),
+        ],
+      },
+      {
+        heading: "What the film leaves open",
+        paragraphs: [
+          "The Christian reading is strong but not the whole picture. Neo saves by learning to see through the illusion, which is closer to Gnostic or Buddhist enlightenment than to the cross; and the film's violence sits uneasily with the Gospel's saviour. Later films in the series complicate things further, ending in a truce between humans and machines rather than a final victory.",
+          "That mix is likely the point. The Wachowskis built a modern myth from many older ones, and the Bible is one of the richest seams they mined. Reading it beside the verses shows how deeply those stories still shape the way films tell of rescue, sacrifice and waking up.",
+        ],
+        reading: true,
+        refs: [r("ecc", 1, "9", "Ecclesiastes 1:9", "there is no new thing under the sun")],
+      },
+    ],
+    note: "The names are in the film; what they mean is mostly a reading. The film draws on many sources rather than retelling any one faith. The film is described in paraphrase; the verses are from the King James Version.",
+  },
+  {
+    id: "shawshank",
+    title: "The Shawshank Redemption",
+    by: "Written and directed by Frank Darabont, 1994, from Stephen King's 1982 novella Rita Hayworth and Shawshank Redemption",
+    intro:
+      "The word redemption is in the title, and the film is full of Bibles: one is read, one is quoted, one is hollowed out. Underneath its prison story is an old pattern of bondage and deliverance, false piety and real hope. The film is not presented as a religious parable, so the readings below are interpretation.",
+    parts: [
+      {
+        heading: "Into bondage",
+        reading: true,
+        paragraphs: [
+          "In 1947 Andy Dufresne, a quiet banker, is convicted of murdering his wife and her lover, a crime he did not commit, and sent to Shawshank State Prison for two life sentences. The story is told by Red, a long-term prisoner who can get things from outside. Shawshank is brutal: a guard beats a man to death and the warden runs it as his own little kingdom.",
+          "The Bible's great story of rescue begins in the same place, in slavery in Egypt, and its prophets speak of liberty for the captives and the opening of prisons. Jesus reads that promise aloud in the synagogue at Nazareth at the start of his ministry.",
+        ],
+        refs: [
+          r("isa", 61, "1", "Isaiah 61:1", "to proclaim liberty to the captives"),
+          r("luk", 4, "18", "Luke 4:18", "to preach deliverance to the captives"),
+        ],
+      },
+      {
+        heading: "The warden's Bible",
+        reading: true,
+        paragraphs: [
+          "Warden Norton greets new prisoners by holding up a Bible and naming the two things he believes in: discipline and the Bible. His office walls carry scripture in needlework. In one scene he and Andy test each other by trading verses, Mark 13:35 and John 8:12. Meanwhile he takes bribes, uses the prisoners as cheap labour, and has Andy launder the money.",
+          "When a young prisoner, Tommy, turns up with evidence that could free Andy, the warden has him killed. Jesus saves his hardest words for this kind of religion: whitewashed tombs, beautiful outside and full of dead men's bones within. The film's sharpest religious point is about hypocrisy, not faith.",
+        ],
+        refs: [
+          r("mat", 23, "27", "Matthew 23:27", "ye are like unto whited sepulchres"),
+          r("mrk", 13, "35", "Mark 13:35", "Watch ye therefore"),
+          r("jhn", 8, "12", "John 8:12", "I am the light of the world"),
+        ],
+      },
+      {
+        heading: "Salvation hidden in Exodus",
+        reading: true,
+        paragraphs: [
+          "Andy hides a small rock hammer, which Red got for him, inside his own Bible, in a hollow cut into the pages. When the warden finally opens it, the hollow begins at the book of Exodus. With that hammer Andy digs, a little each night over nearly twenty years, a tunnel behind a poster on his cell wall.",
+          "The placement is the film's clearest biblical joke and its deepest image: the way out was in Exodus all along, the book of the escape from slavery, the day the LORD saved Israel out of the hand of the Egyptians. The warden held the Bible and missed what it was about.",
+        ],
+        refs: [r("exo", 14, "30", "Exodus 14:30", "Thus the LORD saved Israel that day out of the hand of the Egyptians")],
+      },
+      {
+        heading: "Through the pit",
+        reading: true,
+        paragraphs: [
+          "On a stormy night Andy escapes through the tunnel and crawls the length of the prison's sewage pipe, a long way through filth, to come out in a stream outside the walls. He stands in the pouring rain, arms raised, washed clean. Many viewers see a baptism in it: going down into death and dirt, and coming up new.",
+          "The psalm speaks of being brought up out of a horrible pit, out of the miry clay, and set on a rock. Paul describes baptism as being buried and raised to walk in newness of life. The film puts both pictures into one shot.",
+          "The escape is also the moment the warden's world collapses. Andy has taken the ledgers with him and mailed the evidence of the warden's crimes to a newspaper. By the time police arrive, the warden, faced with exposure, takes his own life in the office where scripture hangs on the wall, beside the hollowed Bible Andy left in his safe. The judgment the warden liked to quote falls on him in the end.",
+        ],
+        refs: [
+          r("psa", 40, "2", "Psalm 40:2", "out of an horrible pit, out of the miry clay"),
+          r("rom", 6, "4", "Romans 6:4", "we are buried with him by baptism into death"),
+        ],
+      },
+      {
+        heading: "Hope",
+        reading: true,
+        paragraphs: [
+          "The argument at the centre of the film is about hope. Red thinks hope is dangerous inside, a thing that can drive a man mad. Andy disagrees, and shows it in small ways: he wins the prisoners a few beers on a roof, builds a library, and once plays an opera over the loudspeakers for everyone, though he is punished for it.",
+          "Paul writes that people are saved by hope, and that hope that is seen is not hope. Hebrews calls faith the substance of things hoped for, the evidence of things not seen. Andy's hope is that kind: it holds on to a free life no one in Shawshank can see.",
+          "Hope in the film is never easy. Brooks, the old prison librarian, is released after fifty years and cannot find his way in a world that has moved on; his story is told gently and stays with Red. The film does not pretend hope always wins. It argues that it is still worth holding, even where it costs the most.",
+        ],
+        refs: [
+          r("rom", 8, "24", "Romans 8:24", "we are saved by hope"),
+          r("heb", 11, "1", "Hebrews 11:1", "faith is the substance of things hoped for"),
+        ],
+      },
+      {
+        heading: "Redemption, whose?",
+        reading: true,
+        paragraphs: [
+          "Andy is innocent, so the film's redemption is not quite his. It belongs more to Red, a man who did commit murder as a young man and, after decades, is finally released, nearly loses his way outside, and then chooses to follow Andy's directions to a meeting by the Pacific. The film ends with the two friends together on a beach.",
+          "In the Bible, redemption means being bought back, set free at a cost paid by another. Andy's long patience and his message, left for Red to find, open the way for his friend. Read that way, the title points to grace given to someone who could not earn it.",
+        ],
+        refs: [r("isa", 53, "5", "Isaiah 53:5", "with his stripes we are healed")],
+      },
+    ],
+    note: "The Bibles, the verses traded and the Exodus hollow are in the film; what they mean is a reading. The film is described in paraphrase; the verses are from the King James Version.",
+  },
+  {
+    id: "lotr",
+    title: "The Lord of the Rings",
+    by: "Novel by J. R. R. Tolkien, 1954 to 1955; films directed by Peter Jackson, 2001 to 2003",
+    intro:
+      "Tolkien was a devout Catholic, and he said so about his book. In a 1953 letter to a Jesuit friend, Father Robert Murray, he described the book as religious and Catholic at its root, not by design at first, but deliberately once he revised it. He also disliked allegory and said the story was not one. So the Christian themes are real and intended, but they are woven into the story rather than standing for anything one to one. Some links below are Tolkien's own; others are readings.",
+    parts: [
+      {
+        heading: "The Ring and the will to power",
+        reading: true,
+        paragraphs: [
+          "The One Ring offers power, and power corrupts whoever holds it. The wise refuse it: Gandalf refuses it when Frodo offers it, and Galadriel is tempted and lets it go. The story's answer to evil is not to seize the enemy's weapon but to destroy it.",
+          "That refusal echoes the first temptation in Genesis, the promise of being like gods. Paul's line that God chose the weak things of the world to shame the mighty fits the plan that follows: send the smallest people of all to carry the Ring into the enemy's land.",
+        ],
+        refs: [
+          r("gen", 3, "5", "Genesis 3:5", "ye shall be as gods"),
+          r("1co", 1, "27", "1 Corinthians 1:27", "God hath chosen the weak things of the world to confound the things which are mighty"),
+        ],
+      },
+      {
+        heading: "Carrying the burden",
+        reading: true,
+        paragraphs: [
+          "Frodo takes the Ring to Mordor, and it grows heavier with every mile. In the last stage of the climb up Mount Doom he cannot go on, and Sam carries him. Many readers have seen a road to Calvary in that climb, and in Sam the friend who bears another's burden.",
+          "Tolkien's own interest lay in the cost of the journey: Frodo is wounded in ways that never heal, and goes home unable to enjoy what he saved. Paul's call to bear one another's burdens, and his sense that strength is made perfect in weakness, sit close to the heart of it.",
+        ],
+        refs: [
+          r("gal", 6, "2", "Galatians 6:2", "Bear ye one another’s burdens"),
+          r("2co", 12, "9", "2 Corinthians 12:9", "my strength is made perfect in weakness"),
+        ],
+      },
+      {
+        heading: "Mercy and Providence",
+        paragraphs: [
+          "Early on, Frodo wishes Bilbo had killed the wretched Gollum when he had the chance. Gandalf answers that pity stayed Bilbo's hand, and that Gollum may yet have a part to play. At the very end Frodo fails: at the edge of the fire he claims the Ring for himself. It is Gollum, biting it from his hand and falling, who destroys it.",
+          "Tolkien wrote in his letters about this ending: no one could have resisted the Ring at that point, and the quest was saved by the mercy shown earlier to Gollum, working through what Tolkien saw as Providence. It is one of the book's most intentionally Christian moments: blessed are the merciful, and all things work together for good.",
+        ],
+        refs: [
+          r("mat", 5, "7", "Matthew 5:7", "Blessed are the merciful: for they shall obtain mercy"),
+          r("rom", 8, "28", "Romans 8:28", "all things work together for good"),
+        ],
+      },
+      {
+        heading: "Death and return",
+        reading: true,
+        paragraphs: [
+          "In the mines of Moria, Gandalf faces a demon of fire on a bridge, holds it back so the others can escape, and falls into the deep with it. Later he returns, changed and shining, as Gandalf the White. He has given his life for his friends and been sent back.",
+          "Readers have long seen a death and resurrection in this; Tolkien treated Gandalf as an angelic being sent to help Middle-earth, so the parallel is real but not exact. The words of Jesus about laying down a life for friends, and the angel's news at the tomb, are the verses most often set beside it.",
+          "In the films, Jackson stages the return with light: Gandalf appears in white so bright the others cannot look at him at first, and he struggles to recall his old name. Like the risen Jesus on the road to Emmaus, he is not recognised straight away by friends who thought him lost.",
+        ],
+        refs: [
+          r("jhn", 15, "13", "John 15:13", "that a man lay down his life for his friends"),
+          r("luk", 24, "6", "Luke 24:6", "He is not here, but is risen"),
+        ],
+      },
+      {
+        heading: "The return of the king",
+        reading: true,
+        paragraphs: [
+          "Aragorn is the hidden heir, living as a ranger in the wild until his time comes. When he takes up his crown, one sign proves him: in the Houses of Healing he heals the wounded, because, by an old saying in Gondor, the true king is known by his power to heal.",
+          "A common reading divides Christ's three traditional roles among the heroes: prophet in Gandalf, priest or sacrifice in Frodo, and king in Aragorn. Aragorn's healing and his rightful crown call up the Bible's picture of a king who heals, and of one named King of kings.",
+          "Tolkien also gives the returning king a long road: Aragorn has to take the Paths of the Dead and call an oathbreaking army to keep its word before he can come to Gondor. His crowning at the end, in the book, comes with healing, pardon for enemies who surrender, and the planting of a new white tree, a sign that the old line has been renewed.",
+        ],
+        refs: [
+          r("rev", 19, "16", "Revelation 19:16", "KING OF KINGS, AND LORD OF LORDS"),
+          r("isa", 53, "5", "Isaiah 53:5", "with his stripes we are healed"),
+        ],
+      },
+      {
+        heading: "Eucatastrophe and the date",
+        paragraphs: [
+          "In his essay On Fairy-Stories, Tolkien coined the word eucatastrophe for the sudden, joyful turn when all seems lost, and he called the Resurrection the greatest such turn. The Lord of the Rings is built toward such a turn: the eagles come, the Ring is unmade, and those thought dead are alive.",
+          "In the book's own calendar the Ring is destroyed on 25 March, a date long kept in Christian tradition as the feast of the Annunciation and, in old reckoning, the date of the Crucifixion. Scholars of Tolkien such as Tom Shippey have pointed out the choice. The verse here is the one at the root of the joy.",
+        ],
+        refs: [r("mat", 28, "6", "Matthew 28:6", "He is not here: for he is risen")],
+      },
+    ],
+    note: "Tolkien called the work religious and Catholic in a 1953 letter, wrote about Providence in the ending, and defined eucatastrophe in On Fairy-Stories. Other parallels are readings. The book and films are described in paraphrase; the verses are from the King James Version.",
+  },
+  {
+    id: "dune",
+    title: "Dune",
+    by: "Novel by Frank Herbert, 1965 (sequel Dune Messiah, 1969); films by David Lynch, 1984, and Denis Villeneuve, 2021 and 2024",
+    intro:
+      "Dune has a messiah, a desert people waiting for him, prophecies, holy war and even its own scripture, the Orange Catholic Bible. But Herbert meant it as a warning, not a celebration. In his essay Dune Genesis (1980) and in interviews he said he wanted to show the danger of the charismatic leader, and that superheroes are disastrous for humanity. Read that way, its biblical echoes ask a hard question: what happens when people want a saviour badly enough to follow a false one?",
+    parts: [
+      {
+        heading: "A prophecy planted",
+        paragraphs: [
+          "Long before the story begins, the Bene Gesserit, a powerful sisterhood, have sent a branch called the Missionaria Protectiva to seed legends among the peoples of many worlds, so that one of their own could later use them for protection. On the desert planet Arrakis, the Fremen have been taught to wait for an off-world saviour. When young Paul Atreides arrives with his Bene Gesserit mother, the prophecy is waiting for him.",
+          "Herbert's point is that the prophecy was engineered. The Bible itself warns against prophets who speak a vision from their own heart, and gives a test: if the thing does not come to pass, the prophet spoke presumptuously. In Dune the prophecy comes true partly because Paul chooses to fulfil it.",
+        ],
+        refs: [
+          r("jer", 23, "16", "Jeremiah 23:16", "they speak a vision of their own heart"),
+          r("deu", 18, "22", "Deuteronomy 18:22", "the prophet hath spoken it presumptuously"),
+        ],
+      },
+      {
+        heading: "Into the desert",
+        reading: true,
+        paragraphs: [
+          "After his family is betrayed and his father killed, Paul flees into the deep desert with his mother and is taken in by the Fremen. There he is tested, learns their ways, takes the names Usul and Muad'Dib, and drinks the Water of Life, a poison that only the chosen survive.",
+          "The desert is the Bible's great testing ground: Israel's forty years in the wilderness, fed with manna; Jesus led into the wilderness to be tempted. The spice that keeps the whole empire alive, found only in the sand, plays a part a little like manna, a gift from the desert no one can make. But where Jesus refuses the offer of the world's kingdoms in the wilderness, Paul comes out of the desert to take one.",
+        ],
+        refs: [
+          r("mat", 4, "1", "Matthew 4:1", "led up of the Spirit into the wilderness to be tempted of the devil"),
+          r("deu", 8, "3", "Deuteronomy 8:3", "fed thee with manna"),
+        ],
+      },
+      {
+        heading: "Seeing the future",
+        reading: true,
+        paragraphs: [
+          "The spice opens Paul's mind to prescience. He sees many possible futures, and in nearly all of them a terrible holy war fought in his name across the stars. His tragedy is that he cannot find a path that avoids it, and more and more he walks toward it.",
+          "In the Bible, only God declares the end from the beginning. Paul gains a partial version of that sight without the power or goodness to bend it. The book treats foreknowledge not as a blessing but as a trap.",
+          "Herbert pushes the idea further in the sequels, where Paul's son follows a path of prescience that takes thousands of years to unfold. The thread running through all of it is that seeing the future and controlling it are not the same, and that a man who believes himself the hinge of history is dangerous even when his visions are accurate.",
+        ],
+        refs: [r("isa", 46, "10", "Isaiah 46:10", "Declaring the end from the beginning")],
+      },
+      {
+        heading: "The false messiah",
+        paragraphs: [
+          "By the end of Dune, Paul has become emperor and the Fremen are ready to carry his name across the universe. Dune Messiah, which Herbert described as the planned inversion of the first book's heroic theme, shows the result: a holy war that kills billions, a religion built around Paul that he cannot control, and Paul himself trapped in his own legend.",
+          "This is Herbert's stated aim, and it matches some of the Bible's sharpest warnings. Jesus warns that false messiahs will arise with great signs, able to deceive even the chosen. The psalm says not to put trust in princes. When Israel demands a king, Samuel warns them what a king will take from them, and that they will cry out because of the king they chose.",
+        ],
+        refs: [
+          r("mat", 24, "24", "Matthew 24:24", "there shall arise false Christs, and false prophets"),
+          r("psa", 146, "3", "Psalm 146:3", "Put not your trust in princes"),
+          r("1sa", 8, "18", "1 Samuel 8:18", "ye shall cry out in that day because of your king"),
+        ],
+      },
+      {
+        heading: "Water and a green desert",
+        reading: true,
+        paragraphs: [
+          "On Arrakis water is life and wealth. The Fremen recycle every drop, even from their dead, and dream of a green world. The plan to green Arrakis, begun by the planetologists, would bring rain and plants to the desert over generations, and that dream, more than any prophecy, is what the Fremen truly hope for.",
+          "Isaiah pictures the desert rejoicing and blossoming like a rose, and Jesus speaks of living water that ends thirst for good. Dune's ecology gives these pictures a hard, physical form, and quietly asks whether the hope of a green world is a better one than the hope of a saviour.",
+          "Herbert came to the novel through ecology: he had been researching a government project to stop sand dunes from moving on the Oregon coast. That root shows in the book, where the long, slow work of changing a planet stands in quiet contrast to the quick glory of holy war.",
+        ],
+        refs: [
+          r("isa", 35, "1", "Isaiah 35:1", "the desert shall rejoice, and blossom as the rose"),
+          r("jhn", 4, "14", "John 4:14", "shall never thirst"),
+        ],
+      },
+      {
+        heading: "Religion as a tool",
+        paragraphs: [
+          "Dune is full of religion used by the powerful: the sisterhood's planted myths, the empire's merged scripture, and the priesthood that grows up around Paul. Herbert, who drew on Islam, Zen Buddhism, Christianity and Judaism among others, was not mocking faith itself; his target was what people do with it when power is at stake.",
+          "Jeremiah's line about the curse on those who trust in man, not God, sums up the warning. Villeneuve's films keep that edge, showing the Fremen divided between true believers and those who see the prophecy for what it is.",
+        ],
+        reading: false,
+        refs: [r("jer", 17, "5", "Jeremiah 17:5", "Cursed be the man that trusteth in man"), r("mat", 7, "15", "Matthew 7:15", "Beware of false prophets")],
+      },
+    ],
+    note: "Herbert's warning about messiahs is his own, from his 1980 essay Dune Genesis and interviews. The desert, manna and other parallels are readings. The books and films are described in paraphrase; the verses are from the King James Version.",
+  },
+  {
+    id: "avatar",
+    title: "Avatar",
+    by: "Written and directed by James Cameron, 2009 (sequel Avatar: The Way of Water, 2022)",
+    intro:
+      "Avatar is a story about a paradise, the people who live in it, and the company that wants to dig it up. Cameron has spoken often about the film's environmental message. The biblical echoes many viewers notice, an Eden, a tree of life, a fall, and an outsider who becomes the people's champion, are a common reading rather than his stated intent, and some Christian critics noted that the film's nature-worship differs from the Bible's view of a Creator distinct from creation.",
+    parts: [
+      {
+        heading: "A garden",
+        reading: true,
+        paragraphs: [
+          "Pandora is a moon of glowing forests, floating mountains and creatures that live in balance. Its people, the tall blue Na'vi, live in a giant tree and believe in Eywa, a living network that connects every plant and animal on the moon. Their holiest place is the Tree of Souls.",
+          "Viewers often see Eden in Pandora: a garden with a tree of life at its heart, and humans placed in it to dress it and to keep it. In Revelation the tree of life returns at the end of the Bible, with leaves for the healing of the nations.",
+        ],
+        refs: [
+          r("gen", 2, "9", "Genesis 2:9", "the tree of life also in the midst of the garden"),
+          r("gen", 2, "15", "Genesis 2:15", "to dress it and to keep it"),
+          r("rev", 22, "2", "Revelation 22:2", "the leaves of the tree were for the healing of the nations"),
+        ],
+      },
+      {
+        heading: "The fall comes from outside",
+        reading: true,
+        paragraphs: [
+          "Humans have come to Pandora to mine a valuable mineral, and the largest deposit lies under the Na'vi's home tree. The company and its soldiers, led by Colonel Quaritch, decide to remove the Na'vi by force. In one of the film's hardest scenes, the great tree is brought down by fire.",
+          "Here the fall is not the garden's people reaching for forbidden fruit, but strangers who come for profit. The Bible warns against gaining the whole world at the cost of one's soul, and Revelation speaks of God destroying those who destroy the earth.",
+          "The company's chief administrator sees the Na'vi as an obstacle on a balance sheet, and the soldiers see them as enemies. The film keeps the human cost in view: the scientists who side with the Na'vi lose their posts and some lose their lives. It is a story of greed meeting something it cannot price.",
+        ],
+        refs: [
+          r("mrk", 8, "36", "Mark 8:36", "if he shall gain the whole world, and lose his own soul"),
+          r("rev", 11, "18", "Revelation 11:18", "destroy them which destroy the earth"),
+        ],
+      },
+      {
+        heading: "Creation groaning",
+        paragraphs: [
+          "Cameron meant the film as a warning about how people treat the earth, and the destruction of Pandora's forest mirrors real forests and peoples. The film asks its audience to see the natural world as precious, not as a store of resources.",
+          "The Bible's own creation care is rooted differently: the earth is the LORD's and everything in it, and Paul writes that the whole creation groans, waiting to be set free. Isaiah says the earth is defiled under its people because they have broken the everlasting covenant. Avatar gives these verses a vivid picture, even though its spirituality is its own.",
+          "The difference is worth stating plainly. In Avatar, Eywa is the living network of nature itself. In the Bible, creation is good and loved but is not God; it praises its Maker. Some Christian critics welcomed the film's care for creation while questioning its pantheism, and both responses can sit side by side.",
+        ],
+        reading: true,
+        refs: [
+          r("psa", 24, "1", "Psalm 24:1", "The earth is the LORD’s, and the fulness thereof"),
+          r("rom", 8, "22", "Romans 8:22", "the whole creation groaneth and travaileth in pain together until now"),
+          r("isa", 24, "5", "Isaiah 24:5", "The earth also is defiled under the inhabitants thereof"),
+        ],
+      },
+      {
+        heading: "The outsider who joins the people",
+        reading: true,
+        paragraphs: [
+          "Jake Sully is a former Marine who uses a wheelchair. He is sent to Pandora to drive an avatar, a Na'vi body grown in a lab, and to gather information for the soldiers. Taught by Neytiri, he learns the Na'vi way, comes to love them, and in the end turns against his own side to fight for them.",
+          "The closest biblical parallel is Moses, raised in Pharaoh's palace, who chose to suffer with his own people rather than enjoy the privileges of Egypt. Christian viewers also see an echo of the incarnation, God taking on a body to live among his people. Other critics have argued the film tells a familiar story of an outsider who saves a native people, and that this pattern has its own problems.",
+        ],
+        refs: [
+          r("heb", 11, "25", "Hebrews 11:25", "Choosing rather to suffer affliction with the people of God"),
+          r("jhn", 1, "14", "John 1:14", "the Word was made flesh, and dwelt among us"),
+        ],
+      },
+      {
+        heading: "Born again",
+        reading: true,
+        paragraphs: [
+          "To win the clans' trust, Jake tames the great flying predator that only a few in their history have ridden, and becomes their leader in war. After the battle, at the Tree of Souls, the Na'vi pass his self from his broken human body into his avatar for good. The last shot is his avatar's eyes opening.",
+          "It is a rebirth in a new body. Jesus told Nicodemus that a person must be born again to see the kingdom of God, and the scientist who first taught Jake, Dr Grace Augustine, carries two names that would sit well in a sermon. Whether Cameron meant those names as a sign is not known; the picture of new life at the end is unmistakable.",
+          "The Way of Water carries the story on: Jake and Neytiri raise a family, are forced to flee to the ocean clans, and the themes of exile, sacrifice for one's children and the sacredness of creatures continue, this time among whale-like beings the sea people treat as kin.",
+        ],
+        refs: [r("jhn", 3, "3", "John 3:3", "Except a man be born again")],
+      },
+    ],
+    note: "Cameron has spoken of the film's environmental message; Eden, the incarnation and Moses are readings. The film is described in paraphrase; the verses are from the King James Version.",
+  },
 ];

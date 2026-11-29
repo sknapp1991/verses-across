@@ -120,7 +120,7 @@ function DeepDives({ dives }: { dives: DeepDive[] }) {
   const shown = dives.filter((d) => d.id === open)[0];
   return (
     <div className="space-y-4">
-      <p className="text-muted">Longer readings of one film at a time: the Bible themes and motifs in its story, with the verses they echo.</p>
+      <p className="text-muted">Longer readings of one film or book at a time: the Bible themes and motifs in its story, with the verses they echo. Each deep dive discusses the whole story, including the ending.</p>
       {dives.length > 1 && (
         <div className="flex flex-wrap gap-2">
           {dives.map((d) => (
