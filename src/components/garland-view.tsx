@@ -1,36 +1,60 @@
 "use client";
 /**
- * Garland, v1 (my brother's idea, Nov 28; the design is our proposal for him to refine): a wreath or an arch dressed
- * with XP (src/lib/garland.ts has the rules and the unlock table; garland-art.tsx draws it). Loaded only after the
- * private lab's founder gate passes (founder-gate.tsx).
+ * Garland, v2 (my brother's idea, Nov 28; v2 approved Nov 29: "I like your suggestions. Lets do it all."): a wreath or
+ * an arch dressed with XP (src/lib/garland.ts has the rules and the unlock table; garland-art.tsx draws it). Loaded only
+ * after the private lab's founder gate passes (founder-gate.tsx).
  *
- * Tap a place on the vine to hang a piece (leaves, flowers, a pinned verse, a rare ornament) or take one off, which
- * frees its XP to spend again. The vine, its colour, a ribbon and a glow are chosen below. "See it as" previews the
- * page for a reader at another level (this device only; changes are off while previewing).
+ * Tap a place on the vine to hang a piece (leaves, flowers, a pinned verse, a rare ornament, a season ornament) or take
+ * one off, which frees its XP to spend again. Below: the strand (material and craft), the leaves and ribbon, the
+ * milestones (levels 20 to 60), the Finds drawer, the seasons, and "Save as image". "See it as" previews the page for
+ * a reader at any level from 3 to 60, or a sample garland (this device only; changes are off while previewing).
  */
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import { GarlandArt } from "./garland-art";
 import { LockedGarland, UnlockTable } from "./garland-unlocks";
 import { useStats } from "./progress-panel";
 import { levelOf, xpForLevel, xpOf } from "@/lib/achievements";
 import { chapterTitle, DEFAULT_VERSIONS, findBook, getVersion, readHref } from "@/lib/catalog";
 import { fetchBook } from "@/lib/chapter-store";
+import { FINDS, knownFound, useFinds } from "@/lib/finds";
 import {
+  CANDLES,
+  CENTRES,
+  cleanTitle,
   COLOURS,
+  CRAFTS,
+  craftLevel,
+  craftXp,
+  CROWNS,
+  finishedBooks,
+  FLANKS,
   frameCost,
+  GARLAND_MAX_LEVEL,
   GARLAND_MIN_LEVEL,
   GLOW,
+  ILLUMINATED,
+  INNER_FIRST,
+  LANTERNS,
+  MASTERWORK,
+  MILESTONE,
   nextCapLevel,
   PIECES,
   pieceOf,
   raresAt,
   RIBBONS,
+  SAMPLE_FOUND,
+  SAMPLE_LEVELS,
+  sampleDesign,
   saveDesign,
   setPreview,
   SHAPES,
   shown,
   slotsAt,
+  STANDS,
+  STORY,
+  strandOf,
+  STRANDS,
   useGarland,
   versesAt,
   VINES,
@@ -41,14 +65,18 @@ import {
   type PieceKind,
   type VerseRef,
 } from "@/lib/garland";
+import { getGroups } from "@/lib/groups";
+import { keptVerified } from "@/lib/issued-badges";
 import { PRIVATE_LAB_PATH } from "@/lib/private-lab";
 import { findRefs } from "@/lib/refs";
-import { getSettings } from "@/lib/settings";
+import { seasonOpen, TRADITIONS, windowWords } from "@/lib/seasons";
+import { getSettings, useMediaQuery } from "@/lib/settings";
 import { useStudy } from "@/lib/study";
 
 const n = (x: number) => x.toLocaleString();
-const PREVIEW_LEVELS = [3, 6, 9, 11, 13, 16, 19, 21, 25, 30, 40];
-const KIND_NAMES: Record<PieceKind, string> = { leaf: "Leaves and berries", flower: "Flowers", verse: "Pinned verse", rare: "Rare ornaments" };
+const PREVIEW_LEVELS: number[] = [];
+for (let l = 3; l <= GARLAND_MAX_LEVEL; l++) PREVIEW_LEVELS.push(l);
+const KIND_NAMES: Record<PieceKind, string> = { leaf: "Leaves and berries", flower: "Flowers and fruit", verse: "Pinned verse", rare: "Rare ornaments", season: "Season ornaments" };
 
 const refLabel = (r: { work: string; book: string; chapter: number; verse?: string }) => `${chapterTitle(findBook(r.work, r.book), r.chapter, r.book)}${r.verse ? `:${r.verse}` : ""}`;
 
@@ -221,7 +249,7 @@ function Swatches({ value, level, onPick, label }: { value: string; level: numbe
   );
 }
 
-/** One choice of shape, vine or ribbon: its cost, or the level it opens at. */
+/** One choice from a list (shape, strand, craft, leaves, ribbon, a milestone): its cost, or the level it opens at. */
 function Chips({ list, value, level, room, onPick, label }: { list: Option[]; value: string; level: number; room: (o: Option) => boolean; onPick: (id: string) => void; label: string }) {
   return (
     <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
@@ -236,6 +264,7 @@ function Chips({ list, value, level, room, onPick, label }: { list: Option[]; va
             aria-checked={value === o.id}
             disabled={locked || dear}
             onClick={() => onPick(o.id)}
+            title={o.note}
             className={`min-h-10 rounded-xl border px-3 text-left text-sm ${value === o.id ? "border-accent bg-accent-soft text-accent" : "border-line text-ink hover:bg-raised"} disabled:cursor-not-allowed disabled:text-faint disabled:hover:bg-transparent`}
           >
             <span className="block font-medium">{o.name}</span>
@@ -247,26 +276,150 @@ function Chips({ list, value, level, room, onPick, label }: { list: Option[]; va
   );
 }
 
+/** An on/off milestone or extra: its cost, or the level it opens at. */
+function Toggle({ o, on, level, free, onChange, note }: { o: Option; on: boolean; level: number; free: number; onChange: (on: boolean) => void; note?: string }) {
+  const locked = o.level > level;
+  return (
+    <label className={`flex min-h-11 items-center justify-between gap-3 text-sm ${locked ? "text-faint" : "text-ink"}`}>
+      <span>
+        {o.name} <span className="text-xs text-muted">{locked ? `level ${o.level}` : o.xp ? `${n(o.xp)} XP` : "free"}</span>
+        {(note ?? o.note) && <span className="block text-xs text-muted">{note ?? o.note}</span>}
+      </span>
+      <input type="checkbox" className="h-5 w-5 shrink-0" checked={on && !locked} disabled={locked || (!on && o.xp > free)} onChange={(e) => onChange(e.target.checked)} />
+    </label>
+  );
+}
+
+const Heading = ({ children }: { children: string }) => <p className="text-xs font-semibold uppercase tracking-wide text-faint">{children}</p>;
+
+/* ---------------- the saved image ---------------- */
+
+function download(blob: Blob, name: string) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+/** The garland as a PNG (drawn on a canvas on this device), or as the SVG itself where the canvas can't be read back (old Safari). Nothing is uploaded. */
+async function saveImage(svg: SVGSVGElement): Promise<"png" | "svg"> {
+  const vb = svg.viewBox.baseVal;
+  const W = 1400;
+  const H = Math.round((W * vb.height) / Math.max(1, vb.width));
+  let xml = new XMLSerializer().serializeToString(svg);
+  if (xml.indexOf("http://www.w3.org/2000/svg") < 0) xml = xml.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
+  xml = xml.replace("<svg", `<svg width="${W}" height="${H}"`);
+  const svgBlob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+  try {
+    const url = URL.createObjectURL(svgBlob);
+    // the address is let go once the image loads or fails, or after a minute whatever happens
+    const drop = setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    const img = new Image();
+    await new Promise<void>((ok, fail) => {
+      img.onload = () => {
+        clearTimeout(drop);
+        ok();
+      };
+      img.onerror = () => {
+        clearTimeout(drop);
+        URL.revokeObjectURL(url);
+        fail(new Error("image"));
+      };
+      img.src = url;
+    });
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("canvas");
+    ctx.drawImage(img, 0, 0, W, H);
+    URL.revokeObjectURL(url);
+    // a tainted canvas throws here (or gives null): fall back to the SVG file
+    const png = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, "image/png"));
+    if (!png) throw new Error("png");
+    download(png, "my-garland.png");
+    return "png";
+  } catch {
+    download(svgBlob, "my-garland.svg");
+    return "svg";
+  }
+}
+
+type FindsProps = { level: number; hooks: number; hung: string[]; editable: boolean; onHang: (id: string) => void; onTakeDown: (place: number) => void };
+
 export function GarlandView() {
   const stats = useStats();
-  const { ready } = useStudy();
+  const { ready, items: studyItems } = useStudy();
+  const found = useFinds();
   const realXp = xpOf(stats);
   const real = levelOf(realXp).level;
-  const { design, preview } = useGarland();
-  const level = preview ?? real;
-  const xp = preview !== null ? xpForLevel(preview) : realXp;
+  const { design: own, preview } = useGarland();
+  const level = preview?.level ?? real;
+  const sample = !!preview?.sample;
+  const design = sample ? sampleDesign(level) : own;
+  const xp = sample ? Number.MAX_SAFE_INTEGER : preview ? xpForLevel(level) : realXp;
   const viewOnly = preview !== null;
-  const s = shown(design, level, xp);
+  const s = shown(design, level, xp, sample ? SAMPLE_FOUND : found);
+  const still = useMediaQuery("(prefers-reduced-motion: reduce)", true);
+  const books = useMemo(() => (sample ? ["bible/gen", "bible/rut", "bible/jon", "bible/mrk", "bible/jhn", "bible/jas"] : finishedBooks(studyItems.values())), [sample, studyItems]);
   const [sel, setSel] = useState<number | null>(null);
-  const [picking, setPicking] = useState(false);
+  const [picking, setPicking] = useState<"slot" | "centre" | null>(null);
   const [lastColour, setLastColour] = useState("forest");
+  const [Finds, setFinds] = useState<ComponentType<FindsProps> | null>(null);
+  const [findsOpen, setFindsOpen] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [saved, setSaved] = useState("");
+  const exportRef = useRef<SVGSVGElement | null>(null);
+  const [names, setNames] = useState<string[]>([]);
+  const [titleDraft, setTitleDraft] = useState<string | null>(null);
+
+  // the Finds drawer's code loads when it's first opened
+  useEffect(() => {
+    if (!findsOpen || Finds) return;
+    let live = true;
+    void import("./garland-finds").then((m) => live && setFinds(() => m.GarlandFinds));
+    return () => {
+      live = false;
+    };
+  }, [findsOpen, Finds]);
+  // names the reader could letter on the Masterwork: their kept badges and their study-group names (offered, never filled in)
+  useEffect(() => {
+    if (level < MASTERWORK.level || viewOnly) return;
+    let live = true;
+    void keptVerified()
+      .catch(() => [])
+      .then((bs) => {
+        if (!live) return;
+        const all = [...bs.map((b) => b.n), ...getGroups().map((g) => g.me)].map(cleanTitle).filter(Boolean);
+        setNames(all.filter((x, i) => all.indexOf(x) === i).slice(0, 6));
+      });
+    return () => {
+      live = false;
+    };
+  }, [level, viewOnly]);
+  // the saved image: drawn from a still copy once it's on the page
+  useEffect(() => {
+    if (!exporting || !exportRef.current) return;
+    let live = true;
+    void saveImage(exportRef.current).then((how) => {
+      if (!live) return;
+      setExporting(false);
+      setSaved(how === "png" ? "Saved as a picture (PNG) on this device." : "This browser can't make a PNG here, so it saved the drawing as an SVG file instead.");
+    });
+    return () => {
+      live = false;
+    };
+  }, [exporting]);
 
   const save = (d: Design) => {
     if (!viewOnly && ready) saveDesign(d);
   };
   const choose = (slot: number) => {
     setSel(sel === slot ? null : slot);
-    setPicking(false);
+    setPicking(null);
   };
   const atSlot = sel === null ? undefined : design.items.find((it) => it.slot === sel);
   const showing = atSlot ? s.design.items.some((it) => it.slot === atSlot.slot) : false;
@@ -275,7 +428,7 @@ export function GarlandView() {
     if (sel === null) return;
     const it: GarlandItem = { slot: sel, piece: p.id, colour: lastColour, ...(ref ? { ref } : {}) };
     save({ ...design, items: [...design.items.filter((x) => x.slot !== sel), it] });
-    setPicking(false);
+    setPicking(null);
   };
   const remove = (slot: number) => save({ ...design, items: design.items.filter((x) => x.slot !== slot) });
   const recolour = (slot: number, colour: string) => {
@@ -285,6 +438,7 @@ export function GarlandView() {
   /** Can this piece go in the chosen place now? (why not, otherwise) */
   const why = (p: Piece): string | null => {
     if (p.level > level) return `Level ${p.level}`;
+    if (p.season && !seasonOpen(p.season)) return "Out of season";
     const cap = s.caps[p.kind];
     if (s.used[p.kind] >= cap) {
       const next = nextCapLevel(p.kind === "verse" ? versesAt : raresAt, level);
@@ -299,10 +453,29 @@ export function GarlandView() {
   const slotLabel = (slot: number) => {
     const it = s.design.items.find((x) => x.slot === slot);
     const p = it ? pieceOf(it.piece) : undefined;
-    return it && p ? `Place ${slot + 1}: ${p.name}${it.ref ? `, ${refLabel(it.ref)}` : ""}` : `Place ${slot + 1}: empty`;
+    const where = slot >= INNER_FIRST ? `Inner ring, place ${slot - INNER_FIRST + 1}` : `Place ${slot + 1}`;
+    return it && p ? `${where}: ${p.name}${it.ref ? `, ${refLabel(it.ref)}` : ""}` : `${where}: empty`;
   };
+  /** Hang a find in the first empty special place (the places past this level's count stay as they are). */
+  const hang = (id: string) => {
+    const next = s.design.finds.slice();
+    const free = next.indexOf("");
+    if (free < 0 || next.indexOf(id) >= 0) return;
+    next[free] = id;
+    const all = design.finds.slice();
+    for (let i = 0; i < next.length; i++) all[i] = next[i];
+    save({ ...design, finds: all });
+  };
+  const takeDown = (place: number) => save({ ...design, finds: design.finds.map((f, i) => (i === place ? "" : f)) });
   const verses = s.design.items.filter((it) => it.ref);
-  const kinds: PieceKind[] = ["leaf", "flower", "verse", "rare"];
+  const kinds: PieceKind[] = ["leaf", "flower", "verse", "rare", ...(design.seasons.length ? (["season"] as PieceKind[]) : [])];
+  const strand = strandOf(s.design.strand);
+  const craftOptions: Option[] = CRAFTS.map((c) => ({ id: c.id, name: c.name, note: c.note, level: craftLevel(strand.id, c.id), xp: craftXp(strand.id, c.id) }));
+  const placeName = sel === null ? "" : sel >= INNER_FIRST ? `Inner ring, place ${sel - INNER_FIRST + 1}` : `Place ${sel + 1}`;
+  const editable = !viewOnly && ready;
+  const foundCount = knownFound(found);
+  const centreLabel = s.design.centreRef ? refLabel(s.design.centreRef) : undefined;
+  const titleValue = titleDraft ?? design.title;
 
   return (
     <main className="h-app overflow-y-auto bg-paper">
@@ -320,33 +493,41 @@ export function GarlandView() {
           </p>
         </header>
 
-        {/* the founder's preview of other levels */}
+        {/* the founder's preview of other levels, and the sample garlands */}
         <div className="flex flex-wrap items-center gap-2 text-sm">
           <label htmlFor="garland-preview" className="text-muted">
             See it as
           </label>
           <select
             id="garland-preview"
-            value={preview ?? ""}
+            value={preview ? `${preview.sample ? "s" : ""}${preview.level}` : ""}
             onChange={(e) => {
               setSel(null);
-              setPreview(e.target.value ? Number(e.target.value) : null);
+              const v = e.target.value;
+              setPreview(v ? { level: Number(v.replace("s", "")), sample: v.charAt(0) === "s" } : null);
             }}
             className="min-h-10 rounded-xl border border-line bg-panel px-2 text-ink"
           >
             <option value="">Me (level {real})</option>
-            {PREVIEW_LEVELS.filter((l) => l !== real).map((l) => (
-              <option key={l} value={l}>
-                A level {l} reader
-              </option>
-            ))}
+            <optgroup label="Sample garlands">
+              {SAMPLE_LEVELS.map((l) => (
+                <option key={`s${l}`} value={`s${l}`}>
+                  A sample at level {l}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="My garland as a reader at">
+              {PREVIEW_LEVELS.filter((l) => l !== real).map((l) => (
+                <option key={l} value={l}>
+                  Level {l}
+                </option>
+              ))}
+            </optgroup>
           </select>
         </div>
         {viewOnly && (
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-accent-soft px-3 py-2 text-sm text-ink">
-            <span>
-              Preview: as a level {preview} reader with {n(xp)} XP. Changes are off while previewing; Progress shows it this way too.
-            </span>
+            <span>{sample ? `A sample garland for a level ${level} reader. Changes are off while previewing.` : `Preview: as a level ${level} reader with ${n(xp)} XP. Changes are off while previewing; Progress shows it this way too.`}</span>
             <button type="button" onClick={() => setPreview(null)} className="min-h-9 rounded-lg px-2 font-medium text-accent hover:underline">
               Back to me
             </button>
@@ -360,19 +541,37 @@ export function GarlandView() {
             <div className="rounded-2xl border border-line bg-panel p-3">
               <GarlandArt
                 design={s.design}
-                slots={s.slots}
-                editing={!viewOnly && ready}
+                level={level}
+                editing={editable}
                 selected={sel}
                 onSlot={choose}
                 slotLabel={slotLabel}
-                label={`Your garland: ${s.design.items.length} ${s.design.items.length === 1 ? "piece" : "pieces"}`}
+                animate={!still}
+                books={books}
+                centreLabel={centreLabel}
+                label={`Your garland: ${s.design.items.length} ${s.design.items.length === 1 ? "piece" : "pieces"}${level >= MILESTONE.illum && s.design.illum ? ", illuminated" : ""}`}
                 className="mx-auto w-full max-w-md"
               />
-              {!viewOnly && ready && sel === null && <p className="text-center text-xs text-faint">Tap a place on the vine to hang something there.</p>}
+              {editable && sel === null && <p className="text-center text-xs text-faint">Tap a place on the vine to hang something there.</p>}
               {!viewOnly && !ready && (
                 <p role="status" className="text-center text-xs text-faint">
                   Loading your saved verses and XP…
                 </p>
+              )}
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+                <button type="button" onClick={() => setExporting(true)} disabled={exporting} className="min-h-10 rounded-xl border border-line px-3 text-sm font-medium text-ink hover:bg-raised disabled:opacity-60">
+                  {exporting ? "Saving…" : "Save as image"}
+                </button>
+              </div>
+              {saved && (
+                <p role="status" className="mt-1 text-center text-xs text-muted">
+                  {saved} Nothing is uploaded.
+                </p>
+              )}
+              {exporting && (
+                <div className="hidden" aria-hidden>
+                  <GarlandArt design={s.design} level={level} books={books} centreLabel={centreLabel} background="#f7f3ea" svgRef={exportRef} />
+                </div>
               )}
             </div>
 
@@ -380,37 +579,37 @@ export function GarlandView() {
             <section aria-label="Your XP" className="space-y-1.5">
               <div className="flex items-baseline justify-between text-sm">
                 <span className="text-ink">
-                  <span className="font-semibold tabular-nums">{n(s.free)}</span> XP free
+                  <span className="font-semibold tabular-nums">{sample ? "—" : n(s.free)}</span> XP free
                 </span>
-                <span className="text-xs tabular-nums text-muted">
-                  {n(s.spent)} of {n(xp)} set aside
-                </span>
+                <span className="text-xs tabular-nums text-muted">{sample ? `${n(s.spent)} XP in this sample` : `${n(s.spent)} of ${n(xp)} set aside`}</span>
               </div>
-              <div
-                role="progressbar"
-                aria-label="XP set aside"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={xp ? Math.round((s.spent / xp) * 100) : 0}
-                className="h-2.5 overflow-hidden rounded-full bg-line"
-              >
-                <div className="h-full rounded-full bg-accent" style={{ width: `${xp ? Math.min(100, (s.spent / xp) * 100) : 0}%` }} />
-              </div>
+              {!sample && (
+                <div
+                  role="progressbar"
+                  aria-label="XP set aside"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={xp ? Math.round((s.spent / xp) * 100) : 0}
+                  className="h-2.5 overflow-hidden rounded-full bg-line"
+                >
+                  <div className="h-full rounded-full bg-accent" style={{ width: `${xp ? Math.min(100, (s.spent / xp) * 100) : 0}%` }} />
+                </div>
+              )}
               <p className="text-xs text-muted">
-                {s.slots} places on the vine · verses {s.used.verse} of {s.caps.verse} · rare {s.used.rare} of {s.caps.rare}
+                {s.slots} places on the vine · verses {s.used.verse} of {s.caps.verse} · rare {s.used.rare} of {s.caps.rare} · {s.hooks} special {s.hooks === 1 ? "place" : "places"} for finds
               </p>
-              {s.away.length > 0 && (
+              {s.away.length > 0 && !sample && (
                 <p className="text-xs text-muted">
-                  {s.away.length === 1 ? "1 piece is" : `${s.away.length} pieces are`} put away until {s.away.length === 1 ? "it fits" : "they fit"} again (a level, a place or XP {s.away.length === 1 ? "it needs" : "they need"}). Nothing is lost.
+                  {s.away.length === 1 ? "1 piece is" : `${s.away.length} pieces are`} put away until {s.away.length === 1 ? "it fits" : "they fit"} again (a level, a place, XP or its season). Nothing is lost.
                 </p>
               )}
             </section>
 
             {/* the chosen place */}
-            {!viewOnly && ready && sel !== null && (
-              <section aria-label={`Place ${sel + 1}`} className="space-y-3 rounded-2xl border border-line bg-panel p-4">
+            {editable && sel !== null && (
+              <section aria-label={placeName} className="space-y-3 rounded-2xl border border-line bg-panel p-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="font-serif text-lg font-semibold text-ink">Place {sel + 1}</h2>
+                  <h2 className="font-serif text-lg font-semibold text-ink">{placeName}</h2>
                   <button type="button" onClick={() => setSel(null)} className="min-h-9 px-2 text-sm text-accent hover:underline">
                     Done
                   </button>
@@ -420,30 +619,30 @@ export function GarlandView() {
                     <p className="text-sm text-ink">
                       {pieceOf(atSlot.piece)?.name}
                       <span className="text-muted"> · {n(pieceOf(atSlot.piece)?.xp ?? 0)} XP set aside</span>
-                      {!showing && <span className="block text-xs text-muted">Put away for now: it needs a higher level, more XP or a free slot of its kind.</span>}
+                      {!showing && <span className="block text-xs text-muted">Put away for now: it needs a higher level, more XP, a free place of its kind, or its season.</span>}
                     </p>
                     {atSlot.ref && <VerseCard r={atSlot.ref} />}
-                    {atSlot.piece !== "gold-leaf" && !["star", "sun", "pearl"].includes(atSlot.piece) && <Swatches label="Its colour" value={atSlot.colour} level={level} onPick={(c) => recolour(atSlot.slot, c)} />}
+                    {!pieceOf(atSlot.piece)?.fixed && <Swatches label="Its colour" value={atSlot.colour} level={level} onPick={(c) => recolour(atSlot.slot, c)} />}
                     <button type="button" onClick={() => remove(atSlot.slot)} className="min-h-11 w-full rounded-xl border border-line text-sm font-medium text-ink hover:bg-raised">
                       Take it off ({n(pieceOf(atSlot.piece)?.xp ?? 0)} XP back)
                     </button>
                   </div>
-                ) : picking ? (
-                  <VersePicker onPick={(r) => add(PIECES.find((p) => p.id === "verse")!, r)} onCancel={() => setPicking(false)} />
+                ) : picking === "slot" ? (
+                  <VersePicker onPick={(r) => add(PIECES.find((p) => p.id === "verse")!, r)} onCancel={() => setPicking(null)} />
                 ) : (
                   <div className="space-y-3">
                     {kinds.map((k) => (
                       <div key={k} className="space-y-1.5">
-                        <p className="text-xs font-semibold uppercase tracking-wide text-faint">{KIND_NAMES[k]}</p>
+                        <Heading>{KIND_NAMES[k]}</Heading>
                         <div className="flex flex-wrap gap-2">
-                          {PIECES.filter((p) => p.kind === k).map((p) => {
+                          {PIECES.filter((p) => p.kind === k && (!p.season || design.seasons.indexOf(p.season) >= 0)).map((p) => {
                             const no = why(p);
                             return (
                               <button
                                 key={p.id}
                                 type="button"
                                 disabled={!!no}
-                                onClick={() => (p.kind === "verse" ? setPicking(true) : add(p))}
+                                onClick={() => (p.kind === "verse" ? setPicking("slot") : add(p))}
                                 className="min-h-10 rounded-xl border border-line px-3 text-left text-sm text-ink hover:bg-raised disabled:cursor-not-allowed disabled:text-faint disabled:hover:bg-transparent"
                               >
                                 <span className="block font-medium">{p.name}</span>
@@ -455,7 +654,7 @@ export function GarlandView() {
                       </div>
                     ))}
                     <div className="space-y-1.5">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-faint">Colour for new pieces</p>
+                      <Heading>Colour for new pieces</Heading>
                       <Swatches label="Colour for new pieces" value={lastColour} level={level} onPick={setLastColour} />
                     </div>
                   </div>
@@ -463,47 +662,193 @@ export function GarlandView() {
               </section>
             )}
 
-            {/* the vine and the ribbon */}
-            {!viewOnly && ready && (
-              <section aria-label="The vine" className="space-y-4 rounded-2xl border border-line bg-panel p-4">
-                <h2 className="font-serif text-lg font-semibold text-ink">The vine</h2>
+            {/* the strand, the leaves and the ribbon */}
+            {editable && (
+              <section aria-label="The strand" className="space-y-4 rounded-2xl border border-line bg-panel p-4">
+                <h2 className="font-serif text-lg font-semibold text-ink">The strand</h2>
                 <div className="space-y-1.5">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-faint">Shape</p>
+                  <Heading>Shape</Heading>
                   <Chips label="Shape" list={SHAPES} value={s.design.shape} level={level} room={(o) => room({ shape: o.id })} onPick={(id) => save({ ...design, shape: id })} />
                 </div>
                 <div className="space-y-1.5">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-faint">Vine</p>
-                  <Chips label="Vine" list={VINES} value={s.design.vine} level={level} room={(o) => room({ vine: o.id })} onPick={(id) => save({ ...design, vine: id })} />
+                  <Heading>Material</Heading>
+                  <Chips
+                    label="Material"
+                    list={STRANDS}
+                    value={s.design.strand}
+                    level={level}
+                    room={(o) => room({ strand: o.id, craft: craftLevel(o.id, s.design.craft) <= level ? s.design.craft : "plain" })}
+                    onPick={(id) => save({ ...design, strand: id, craft: craftLevel(id, design.craft) <= level ? design.craft : "plain" })}
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <Heading>{`Craft (${strand.name.toLowerCase()})`}</Heading>
+                  <Chips label="Craft" list={craftOptions} value={s.design.craft} level={level} room={(o) => room({ craft: o.id })} onPick={(id) => save({ ...design, craft: id })} />
+                </div>
+                <div className="space-y-1.5">
+                  <Heading>Leaves</Heading>
+                  <Chips label="Leaves" list={VINES} value={s.design.vine} level={level} room={(o) => room({ vine: o.id })} onPick={(id) => save({ ...design, vine: id })} />
                 </div>
                 {s.design.vine !== "gilded" && (
                   <div className="space-y-1.5">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-faint">Leaf colour</p>
+                    <Heading>Leaf colour</Heading>
                     <Swatches label="Leaf colour" value={s.design.vineColour} level={level} onPick={(c) => save({ ...design, vineColour: c })} />
                   </div>
                 )}
                 <div className="space-y-1.5">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-faint">Ribbon</p>
+                  <Heading>Ribbon</Heading>
                   <Chips label="Ribbon" list={RIBBONS} value={s.design.ribbon} level={level} room={(o) => room({ ribbon: o.id })} onPick={(id) => save({ ...design, ribbon: id })} />
                 </div>
                 {s.design.ribbon !== "none" && (
                   <div className="space-y-1.5">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-faint">Ribbon colour</p>
+                    <Heading>Ribbon colour</Heading>
                     <Swatches label="Ribbon colour" value={s.design.ribbonColour} level={level} onPick={(c) => save({ ...design, ribbonColour: c })} />
                   </div>
                 )}
-                <label className={`flex min-h-11 items-center justify-between gap-3 text-sm ${GLOW.level > level ? "text-faint" : "text-ink"}`}>
-                  <span>
-                    Glow <span className="text-xs text-muted">{GLOW.level > level ? `level ${GLOW.level}` : `${n(GLOW.xp)} XP`}</span>
-                  </span>
-                  <input
-                    type="checkbox"
-                    className="h-5 w-5"
-                    checked={s.design.glow}
-                    disabled={GLOW.level > level || (!s.design.glow && GLOW.xp > s.free)}
-                    onChange={(e) => save({ ...design, glow: e.target.checked })}
-                  />
-                </label>
+                <Toggle o={GLOW} on={s.design.glow} level={level} free={s.free} onChange={(on) => save({ ...design, glow: on })} />
+                <Toggle o={STORY} on={s.design.story} level={level} free={s.free} onChange={(on) => save({ ...design, story: on })} note={`${STORY.note}: ${books.length} so far.`} />
               </section>
+            )}
+
+            {/* the milestones */}
+            {editable && (
+              <section aria-label="Milestones" className="space-y-4 rounded-2xl border border-line bg-panel p-4">
+                <h2 className="font-serif text-lg font-semibold text-ink">Milestones</h2>
+                <div className="space-y-1.5">
+                  <Heading>{`Centerpiece (level ${MILESTONE.centre})`}</Heading>
+                  {picking === "centre" ? (
+                    <VersePicker
+                      onPick={(r) => {
+                        save({ ...design, centre: "medallion", centreRef: r });
+                        setPicking(null);
+                      }}
+                      onCancel={() => setPicking(null)}
+                    />
+                  ) : (
+                    <Chips
+                      label="Centerpiece"
+                      list={CENTRES}
+                      value={s.design.centre}
+                      level={level}
+                      room={(o) => room({ centre: o.id })}
+                      onPick={(id) => (id === "medallion" && !design.centreRef ? setPicking("centre") : save({ ...design, centre: id }))}
+                    />
+                  )}
+                  {s.design.centre === "medallion" && s.design.centreRef && picking !== "centre" && (
+                    <div className="space-y-2">
+                      <VerseCard r={s.design.centreRef} />
+                      <button type="button" onClick={() => setPicking("centre")} className="text-sm text-accent hover:underline">
+                        Choose another verse
+                      </button>
+                    </div>
+                  )}
+                </div>
+                <div className="space-y-1.5">
+                  <Heading>{`Flanking plants (level ${MILESTONE.flanks})`}</Heading>
+                  <Chips label="Flanking plants" list={FLANKS} value={s.design.flanks} level={level} room={(o) => room({ flanks: o.id })} onPick={(id) => save({ ...design, flanks: id })} />
+                </div>
+                <Toggle o={ILLUMINATED} on={s.design.illum} level={level} free={s.free} onChange={(on) => save({ ...design, illum: on })} note={`${ILLUMINATED.note}${still ? " (still here: your device asks for less motion)" : ""}. The second ring comes with level ${MILESTONE.illum} too.`} />
+                <div className="space-y-1.5">
+                  <Heading>{`Stand or frame (level ${MILESTONE.illum})`}</Heading>
+                  <Chips label="Stand or frame" list={STANDS} value={s.design.stand} level={level} room={(o) => room({ stand: o.id })} onPick={(id) => save({ ...design, stand: id })} />
+                </div>
+                <Toggle o={CANDLES} on={s.design.candles} level={level} free={s.free} onChange={(on) => save({ ...design, candles: on })} note="Four candles with a soft flicker" />
+                <Toggle o={LANTERNS} on={s.design.lanterns} level={level} free={s.free} onChange={(on) => save({ ...design, lanterns: on })} />
+                <div className="space-y-1.5">
+                  <Heading>{`Crown or halo (level ${MILESTONE.crown})`}</Heading>
+                  <Chips label="Crown or halo" list={CROWNS} value={s.design.crown} level={level} room={(o) => room({ crown: o.id })} onPick={(id) => save({ ...design, crown: id })} />
+                </div>
+                <Toggle o={MASTERWORK} on={s.design.master} level={level} free={s.free} onChange={(on) => save({ ...design, master: on })} />
+                {level >= MASTERWORK.level && s.design.master && (
+                  <div className="space-y-2">
+                    <label htmlFor="garland-title" className="block text-sm text-ink">
+                      The name lettered at the top
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        id="garland-title"
+                        value={titleValue}
+                        onChange={(e) => setTitleDraft(e.target.value)}
+                        onBlur={() => {
+                          if (titleDraft !== null) save({ ...design, title: cleanTitle(titleDraft) });
+                          setTitleDraft(null);
+                        }}
+                        maxLength={40}
+                        autoComplete="off"
+                        placeholder="Leave empty for no name"
+                        className="min-h-11 min-w-0 flex-1 rounded-xl border border-line bg-paper px-3 text-ink"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          save({ ...design, title: cleanTitle(titleValue) });
+                          setTitleDraft(null);
+                        }}
+                        className="min-h-11 rounded-xl bg-accent px-4 text-sm font-semibold text-accent-ink"
+                      >
+                        Letter it
+                      </button>
+                    </div>
+                    {names.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+                        <span>Or use a name you already go by here:</span>
+                        {names.map((nm) => (
+                          <button key={nm} type="button" onClick={() => save({ ...design, title: nm })} className="min-h-9 rounded-lg border border-line px-2 text-ink hover:bg-raised">
+                            {nm}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </section>
+            )}
+
+            {/* the Finds drawer (its code loads when opened) */}
+            <section aria-label="Finds" className="space-y-3 rounded-2xl border border-line bg-panel p-4">
+              <button type="button" aria-expanded={findsOpen} onClick={() => setFindsOpen(!findsOpen)} className="flex min-h-10 w-full items-center justify-between text-left">
+                <span>
+                  <span className="block font-serif text-lg font-semibold text-ink">Finds</span>
+                  <span className="block text-xs text-muted">
+                    {sample ? "Ornaments found along the way." : `${foundCount} of ${FINDS.length} found. Ornaments found along the way, hung in the special places.`}
+                  </span>
+                </span>
+                <span aria-hidden className={`text-muted transition motion-reduce:transition-none ${findsOpen ? "rotate-90" : ""}`}>
+                  ›
+                </span>
+              </button>
+              {findsOpen && (Finds ? <Finds level={level} hooks={s.hooks} hung={s.design.finds} editable={editable} onHang={hang} onTakeDown={takeDown} /> : <p className="text-sm text-faint">Opening the drawer…</p>)}
+            </section>
+
+            {/* the seasons */}
+            {editable && (
+              <details className="space-y-3 rounded-2xl border border-line bg-panel p-4">
+                <summary className="min-h-10 cursor-pointer font-serif text-lg font-semibold text-ink">Seasons</summary>
+                <p className="text-sm text-muted">Festival ornaments for the traditions you choose, open around each festival. None are shown unless you pick them. Dates are worked out, so they are approximate.</p>
+                <ul className="space-y-1">
+                  {TRADITIONS.map((t) => {
+                    const on = design.seasons.indexOf(t.id) >= 0;
+                    return (
+                      <li key={t.id}>
+                        <label className="flex min-h-11 items-start gap-3 text-sm text-ink">
+                          <input
+                            type="checkbox"
+                            className="mt-1 h-5 w-5 shrink-0"
+                            checked={on}
+                            onChange={(e) => save({ ...design, seasons: e.target.checked ? [...design.seasons, t.id] : design.seasons.filter((x) => x !== t.id) })}
+                          />
+                          <span>
+                            <span className="block font-medium">{t.name}</span>
+                            <span className="block text-xs text-muted">
+                              {t.ornament}: {t.line} {windowWords(t.id)}.
+                            </span>
+                          </span>
+                        </label>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
             )}
 
             {/* pinned verses, each with its text */}

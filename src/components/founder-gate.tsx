@@ -6,13 +6,19 @@
  * and Garland's code are separate chunks loaded only after the check passes.
  *
  * GarlandSlot is the Progress entry: for now only a founder's device sees it; GARLAND_LAUNCHED opens it to everyone
- * (greyed with the unlock table below level 5).
+ * (greyed with the unlock table below level 5). The same gate holds Garland v2's finds watcher (FindsSlot, app-wide:
+ * milestone, world and secret finds and their quiet toast) and the small garland on the reader's own study-group card
+ * (GroupGarlandSlot): nothing of either loads for anyone else.
  */
 import { useEffect, useState, type ComponentType } from "react";
 import { BADGES_EVENT, keptFounder } from "@/lib/issued-badges";
 import { SITE_SIDE } from "@/lib/site";
 
-/** Launch switch: true shows Garland in Progress for every reader on Verses Across. */
+/**
+ * Launch switch: true shows Garland in Progress for every reader on Verses Across.
+ * Before launching: an existing reader's first visit grants every milestone find they already reached at once, so
+ * finds-watcher.tsx should then show one summary toast ("You found 3 things") instead of naming the first.
+ */
 const GARLAND_LAUNCHED = false;
 
 /** Is this device a founder's? null while checking. Re-checked when kept badges change (a badge kept, or synced in). */
@@ -47,6 +53,8 @@ export function FounderGate({ page }: { page: Page }) {
     if (!ok) return;
     let live = true;
     void load(page).then((C) => live && setView(() => C));
+    // a secret find (Garland v2): the key for opening the lab
+    void import("@/lib/finds").then((m) => live && m.grant(["lab-key"]));
     return () => {
       live = false;
     };
@@ -73,4 +81,40 @@ export function GarlandSlot({ level, xp }: { level: number; xp: number }) {
     };
   }, [open]);
   return open && Entry ? <Entry level={level} xp={xp} /> : null;
+}
+
+/** Is Garland open on this device (launched, or a founder's)? */
+function useGarlandOpen() {
+  const ok = useFounder();
+  return SITE_SIDE === "scriptures" && (GARLAND_LAUNCHED || ok === true);
+}
+
+/** Garland's finds watcher (finds-watcher.tsx), app-wide: nothing at all unless Garland is open on this device. */
+export function FindsSlot() {
+  const open = useGarlandOpen();
+  const [W, setW] = useState<ComponentType | null>(null);
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    void import("./finds-watcher").then((m) => live && setW(() => m.FindsWatcher));
+    return () => {
+      live = false;
+    };
+  }, [open]);
+  return open && W ? <W /> : null;
+}
+
+/** A small garland on the reader's own card in a study group (garland-card.tsx): only on a device where Garland is open. */
+export function GroupGarlandSlot() {
+  const open = useGarlandOpen();
+  const [C, setC] = useState<ComponentType | null>(null);
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    void import("./garland-card").then((m) => live && setC(() => m.GarlandCard));
+    return () => {
+      live = false;
+    };
+  }, [open]);
+  return open && C ? <C /> : null;
 }

@@ -51,7 +51,7 @@ export function LockedGarland({ level }: { level: number }) {
   return (
     <div className="space-y-5">
       <div className="flex flex-col items-center gap-3 rounded-2xl border border-line bg-panel p-5 text-center">
-        <GarlandArt design={SAMPLE} slots={8} mono className="w-40" />
+        <GarlandArt design={SAMPLE} level={GARLAND_MIN_LEVEL} mono className="w-40" />
         <p className="font-serif text-xl font-semibold text-ink">Garland opens at level {GARLAND_MIN_LEVEL}</p>
         <p className="text-sm text-muted">
           You&apos;re level {level}, so {left === 1 ? "one more level" : `${left} more levels`} to go. Keep reading and studying: every level opens something new.

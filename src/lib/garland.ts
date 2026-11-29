@@ -1,67 +1,137 @@
 "use client";
 /**
- * Garland (my brother's idea, Nov 28; v1 is our proposal for him to refine): a wreath or an arch that a reader dresses
- * with experience. "Unlock as you level. Starting level 5 ... Xp can be used to fashion it, stylized, add verses, etc.
- * Levels unlock new features. Xp can be reused up to level cap."
+ * Garland (my brother's idea, Nov 28; v1 was our proposal, v2 his "I like your suggestions. Lets do it all.", Nov 29):
+ * a wreath or an arch that a reader dresses with experience. "Unlock as you level. Starting level 5 ... Xp can be used
+ * to fashion it, stylized, add verses, etc. Levels unlock new features. Xp can be reused up to level cap."
  *
  * The economy: the budget is the reader's TOTAL XP (achievements.ts). Putting a piece on the garland sets XP aside for
- * it; it never takes XP or a level away. Taking a piece off frees its XP to spend again. Levels unlock kinds of pieces
- * (PIECES, VINES, RIBBONS; unlockTable() lists them by level) and raise the caps: places on the vine, verses, rare ornaments.
+ * it; it never takes XP or a level away. Taking a piece off frees its XP to spend again. Levels unlock kinds of pieces,
+ * strand materials and crafts, and the milestones (20 centerpiece, 30 flanking plants, 40 illuminated with a second
+ * ring and a stand or frame, 45 candles, 50 lanterns, 55 a crown or halo, 60 the Masterwork border), and raise the caps:
+ * places on the vine, verses, rare ornaments and special places for finds (finds.ts). unlockTable() lists it all.
  *
- * Saved on this device (va-garland:v1) and synced as the "garland" area (sync.ts reads the key directly).
- * Old Safari safe: no .at, no structuredClone, no groupBy.
+ * Saved on this device (va-garland:v1, the same key as v1: older designs read fine) and synced as the "garland" area
+ * (sync.ts reads the key directly). Old Safari safe: no .at, no structuredClone, no groupBy.
  */
 import { useMemo, useSyncExternalStore } from "react";
 import { touch } from "./stamps";
 import { findBook, getVersion } from "./catalog";
+import { seasonOpen, TRADITIONS } from "./seasons";
+import type { StudyItem } from "./storage";
 
 export const GARLAND_KEY = "va-garland:v1";
 export const GARLAND_EVENT = "va-garland";
-/** "See it as a level 3 reader" (the founder's preview of other levels; this device only, not synced). */
+/** "See it as a level 3 reader" (the founder's preview of other levels; this device only, not synced). "s40" = a sample. */
 export const PREVIEW_KEY = "va-garland-preview:v1";
 export const GARLAND_MIN_LEVEL = 5;
+export const GARLAND_MAX_LEVEL = 60;
+/** The sample garlands "See it as" offers (sampleDesign). */
+export const SAMPLE_LEVELS = [10, 20, 30, 39, 40, 50, 60];
 
 /* ============================ the unlock table: tune here ============================ */
 
 /** Shown under the table: what grows a little with every level. */
-export const EVERY_LEVEL = "Every 2 levels after 5: one more place on the vine, up to 24.";
+export const EVERY_LEVEL =
+  "Every 2 levels after 5: one more place on the vine, up to 24 at level 37. From level 40 a second ring: 8 more places, then one more every 2 levels (42 in all at 60).";
 
-/** Places on the vine at a level (8 at level 5, one more every 2 levels, 24 at most). */
-export const slotsAt = (level: number) => (level < GARLAND_MIN_LEVEL ? 0 : Math.min(24, 8 + Math.floor((level - GARLAND_MIN_LEVEL) / 2)));
-/** Pinned verses at a level (1 at level 15, one more every 3 levels, 8 at most). */
-export const versesAt = (level: number) => (level < 15 ? 0 : Math.min(8, 1 + Math.floor((level - 15) / 3)));
-/** Rare ornaments at a level (1 at level 24, one more every 4 levels, 6 at most). */
-export const raresAt = (level: number) => (level < 24 ? 0 : Math.min(6, 1 + Math.floor((level - 24) / 4)));
+/** The milestone levels (garland-art.tsx draws each; the unlock table and the page name them from here). */
+export const MILESTONE = { centre: 20, flanks: 30, illum: 40, candles: 45, lanterns: 50, crown: 55, master: 60 } as const;
+const OUTER_MAX = 24;
+/** Slot numbers from here up are on the second ring (level 40). */
+export const INNER_FIRST = OUTER_MAX;
+/** Places on the outer vine (8 at level 5, one more every 2 levels, 24 at most). */
+export const outerSlotsAt = (level: number) => (level < GARLAND_MIN_LEVEL ? 0 : Math.min(OUTER_MAX, 8 + Math.floor((level - GARLAND_MIN_LEVEL) / 2)));
+/** Places on the second ring (8 at level 40, one more every 2 levels, 18 at 60). */
+export const innerSlotsAt = (level: number) => (level < MILESTONE.illum ? 0 : Math.min(18, 8 + Math.floor((level - MILESTONE.illum) / 2)));
+/** All places at a level. Slots 0-23 are the outer vine, 24 and up the second ring. */
+export const slotsAt = (level: number) => outerSlotsAt(level) + innerSlotsAt(level);
+export const MAX_SLOTS = OUTER_MAX + 18;
+/** Is this place open at this level? */
+export const slotOpen = (slot: number, level: number) => (slot < OUTER_MAX ? slot < outerSlotsAt(level) : slot - OUTER_MAX < innerSlotsAt(level));
+/** The open places at a level, in order. */
+export function openSlots(level: number): number[] {
+  const out: number[] = [];
+  for (let i = 0; i < outerSlotsAt(level); i++) out.push(i);
+  for (let i = 0; i < innerSlotsAt(level); i++) out.push(INNER_FIRST + i);
+  return out;
+}
+/** Pinned verses at a level (1 at level 15, one more every 3 levels, 12 at most: level 48). */
+export const versesAt = (level: number) => (level < 15 ? 0 : Math.min(12, 1 + Math.floor((level - 15) / 3)));
+/** Rare ornaments at a level (1 at level 24, one more every 4 levels, 10 at most: level 60). */
+export const raresAt = (level: number) => (level < 24 ? 0 : Math.min(10, 1 + Math.floor((level - 24) / 4)));
+/** Special places for finds (1 at level 5, one more every 10 levels, 6 at most: level 55). */
+export const findHooksAt = (level: number) => (level < GARLAND_MIN_LEVEL ? 0 : Math.min(6, 1 + Math.floor((level - GARLAND_MIN_LEVEL) / 10)));
+export const MAX_HOOKS = 6;
 
-export type PieceKind = "leaf" | "flower" | "verse" | "rare";
-export type Piece = { id: string; kind: PieceKind; name: string; level: number; xp: number };
-/** What hangs in a place on the vine: its level and what it sets aside. */
+export type PieceKind = "leaf" | "flower" | "verse" | "rare" | "season";
+export type Piece = { id: string; kind: PieceKind; name: string; level: number; xp: number; season?: string; fixed?: boolean };
+/** What hangs in a place on the vine: its level and what it sets aside. `fixed`: drawn in its own colours. */
 export const PIECES: Piece[] = [
   { id: "leaf", kind: "leaf", name: "Leaves", level: 5, xp: 150 },
   { id: "berry", kind: "leaf", name: "Berries", level: 5, xp: 200 },
   { id: "fern", kind: "leaf", name: "Fern", level: 6, xp: 250 },
-  { id: "gold-leaf", kind: "leaf", name: "Gold leaf", level: 40, xp: 2500 },
+  { id: "gold-leaf", kind: "leaf", name: "Gold leaf", level: 40, xp: 2500, fixed: true },
   { id: "daisy", kind: "flower", name: "Daisy", level: 8, xp: 500 },
   { id: "bell", kind: "flower", name: "Bell", level: 9, xp: 600 },
   { id: "rose", kind: "flower", name: "Rose", level: 11, xp: 800 },
+  { id: "lily", kind: "flower", name: "Lily", level: 32, xp: 2000 },
+  { id: "pomegranate", kind: "flower", name: "Pomegranate", level: 36, xp: 2400, fixed: true },
   { id: "verse", kind: "verse", name: "A verse", level: 15, xp: 1500 },
-  { id: "pearl", kind: "rare", name: "Pearl", level: 24, xp: 3000 },
-  { id: "star", kind: "rare", name: "Star", level: 24, xp: 4000 },
-  { id: "sun", kind: "rare", name: "Sun", level: 24, xp: 4000 },
+  { id: "pearl", kind: "rare", name: "Pearl", level: 24, xp: 3000, fixed: true },
+  { id: "star", kind: "rare", name: "Star", level: 24, xp: 4000, fixed: true },
+  { id: "sun", kind: "rare", name: "Sun", level: 24, xp: 4000, fixed: true },
   { id: "gem", kind: "rare", name: "Cut gem", level: 28, xp: 5000 },
+  { id: "crystal", kind: "rare", name: "Crystal", level: 46, xp: 7000, fixed: true },
+  { id: "orb", kind: "rare", name: "Gilded orb", level: 52, xp: 9000, fixed: true },
+  // the seasons (seasons.ts): open only in their window, and only for traditions the reader picked
+  ...TRADITIONS.map((t): Piece => ({ id: `season-${t.id}`, kind: "season", name: t.ornament, level: GARLAND_MIN_LEVEL, xp: 100, season: t.id, fixed: true })),
 ];
-export type Option = { id: string; name: string; level: number; xp: number };
+export type Option = { id: string; name: string; level: number; xp: number; note?: string };
 export const SHAPES: Option[] = [
   { id: "wreath", name: "Wreath", level: 5, xp: 0 },
   { id: "arch", name: "Arch", level: 10, xp: 500 },
 ];
+/** The leaves along the strand (v1's "vine"). */
 export const VINES: Option[] = [
-  { id: "twine", name: "Twine", level: 5, xp: 0 },
+  { id: "twine", name: "Sprigs", level: 5, xp: 0 },
   { id: "olive", name: "Olive", level: 5, xp: 300 },
   { id: "ivy", name: "Ivy", level: 10, xp: 800 },
   { id: "laurel", name: "Laurel", level: 18, xp: 1500 },
   { id: "gilded", name: "Gilded", level: 20, xp: 5000 },
 ];
+
+/** The strand the garland is made on: its material (and how it's drawn, garland-art.tsx STRAND_LOOK). */
+export type Strand = Option & { crafts: { braided: number; filigree: number } };
+export const STRANDS: Strand[] = [
+  { id: "thread", name: "Thread", level: 5, xp: 0, crafts: { braided: 9, filigree: 16 } },
+  { id: "wood", name: "Wood", level: 5, xp: 200, crafts: { braided: 10, filigree: 18 } },
+  { id: "linen", name: "Linen", level: 8, xp: 600, crafts: { braided: 12, filigree: 20 } },
+  { id: "wool", name: "Wool", level: 11, xp: 1200, crafts: { braided: 15, filigree: 23 } },
+  { id: "silk", name: "Silk", level: 14, xp: 2500, crafts: { braided: 19, filigree: 27 } },
+  { id: "copper", name: "Copper", level: 17, xp: 4000, crafts: { braided: 22, filigree: 31 } },
+  { id: "bronze", name: "Bronze", level: 21, xp: 6500, crafts: { braided: 26, filigree: 36 } },
+  { id: "tin", name: "Tin", level: 24, xp: 8000, crafts: { braided: 29, filigree: 42 } },
+  { id: "silver", name: "Silver", level: 28, xp: 12000, crafts: { braided: 34, filigree: 48 } },
+  { id: "gold", name: "Gold", level: 33, xp: 20000, crafts: { braided: 45, filigree: 57 } },
+];
+export type Craft = "plain" | "braided" | "filigree";
+export const CRAFTS: { id: Craft; name: string; note: string }[] = [
+  { id: "plain", name: "Plain", note: "One smooth strand" },
+  { id: "braided", name: "Braided", note: "Three strands plaited" },
+  { id: "filigree", name: "Filigree", note: "Fine scrollwork along it" },
+];
+export const strandOf = (id: string) => STRANDS.find((s) => s.id === id) ?? STRANDS[0];
+/** The level a craft opens for a material. */
+export const craftLevel = (strand: string, craft: string) => {
+  const s = strandOf(strand);
+  return craft === "braided" ? s.crafts.braided : craft === "filigree" ? s.crafts.filigree : s.level;
+};
+/** What a craft sets aside on top of the material: half its cost again for braided, more for filigree. */
+export const craftXp = (strand: string, craft: string) => {
+  const s = strandOf(strand);
+  return craft === "braided" ? Math.max(300, Math.round(s.xp * 0.5)) : craft === "filigree" ? Math.max(800, Math.round(s.xp * 1.2)) : 0;
+};
+
 export const RIBBONS: Option[] = [
   { id: "none", name: "No ribbon", level: 5, xp: 0 },
   { id: "knot", name: "Knot", level: 12, xp: 1000 },
@@ -69,6 +139,41 @@ export const RIBBONS: Option[] = [
   { id: "streamers", name: "Streamers", level: 14, xp: 1500 },
 ];
 export const GLOW: Option = { id: "glow", name: "Glow", level: 30, xp: 2500 };
+/** Reading story: a bead on the strand for every whole book studied (finishedBooks). */
+export const STORY: Option = { id: "story", name: "Reading story beads", level: 12, xp: 500, note: "A bead on the strand for every whole book you've studied" };
+
+/* the milestones */
+export const CENTRES: Option[] = [
+  { id: "none", name: "None", level: MILESTONE.centre, xp: 0 },
+  { id: "book", name: "Open book", level: MILESTONE.centre, xp: 3000 },
+  { id: "dove", name: "Dove", level: MILESTONE.centre, xp: 3000 },
+  { id: "olive", name: "Olive branch", level: MILESTONE.centre, xp: 3000 },
+  { id: "lamp", name: "Oil lamp", level: MILESTONE.centre, xp: 3500 },
+  { id: "medallion", name: "Verse medallion", level: MILESTONE.centre, xp: 4000, note: "A pinned verse in a gold medallion" },
+];
+export const FLANKS: Option[] = [
+  { id: "none", name: "None", level: MILESTONE.flanks, xp: 0 },
+  { id: "lilies", name: "Lilies", level: MILESTONE.flanks, xp: 6000 },
+  { id: "wheat", name: "Wheat and poppies", level: MILESTONE.flanks, xp: 6000 },
+  { id: "roses", name: "Rose bushes", level: MILESTONE.flanks, xp: 6000 },
+];
+/** Level 40: illuminated (gold leaf and a soft light along the vine; free, on unless switched off) and a second ring. */
+export const ILLUMINATED: Option = { id: "illum", name: "Illuminated", level: MILESTONE.illum, xp: 0, note: "Gold leaf and a soft light moving along the vine" };
+export const STANDS: Option[] = [
+  { id: "none", name: "None", level: MILESTONE.illum, xp: 0 },
+  { id: "stand", name: "Display stand", level: MILESTONE.illum, xp: 6000 },
+  { id: "frame", name: "Gilded frame", level: MILESTONE.illum, xp: 9000 },
+];
+export const CANDLES: Option = { id: "candles", name: "Candles", level: MILESTONE.candles, xp: 8000 };
+export const LANTERNS: Option = { id: "lanterns", name: "Stained-glass lanterns", level: MILESTONE.lanterns, xp: 12000 };
+export const CROWNS: Option[] = [
+  { id: "none", name: "None", level: MILESTONE.crown, xp: 0 },
+  { id: "crown", name: "Crown", level: MILESTONE.crown, xp: 15000 },
+  { id: "halo", name: "Halo arch", level: MILESTONE.crown, xp: 15000 },
+];
+/** Level 60: an illuminated-manuscript border and the reader's name lettered like a title page (free, on unless switched off). */
+export const MASTERWORK: Option = { id: "master", name: "Masterwork", level: MILESTONE.master, xp: 0, note: "An illuminated border, with your name lettered like a title page" };
+
 /** The palette: the artwork's own colours (they read the same in light and dark themes, like the medals). */
 export const COLOURS: { id: string; name: string; hex: string; level: number }[] = [
   { id: "forest", name: "Forest", hex: "#3f7d4a", level: 5 },
@@ -81,11 +186,13 @@ export const COLOURS: { id: string; name: string; hex: string; level: number }[]
   { id: "cream", name: "Cream", hex: "#f3e6c4", level: 12 },
   { id: "amber", name: "Amber", hex: "#d9822b", level: 12 },
   { id: "slate", name: "Slate", hex: "#5a6b7d", level: 12 },
+  { id: "lapis", name: "Lapis", hex: "#26519c", level: 35 },
+  { id: "vermilion", name: "Vermilion", hex: "#d2462c", level: 35 },
 ];
 
 /**
  * What each level opens (the table readers see), worked out from the lists above so it can't drift from them: the
- * shapes, vines, pieces, ribbons, colours and glow at their levels, plus where the verse and rare-ornament caps grow.
+ * shapes, strands and crafts, leaves, pieces, ribbons, colours and milestones at their levels, plus where the caps grow.
  */
 export function unlockTable(): { level: number; items: string[] }[] {
   const at = new Map<number, string[]>();
@@ -95,24 +202,38 @@ export function unlockTable(): { level: number; items: string[] }[] {
     list.push(what);
     at.set(l, list);
   };
-  add(GARLAND_MIN_LEVEL, `Your garland, with ${slotsAt(GARLAND_MIN_LEVEL)} places on the vine`);
+  add(GARLAND_MIN_LEVEL, `Your garland, with ${slotsAt(GARLAND_MIN_LEVEL)} places on the vine and 1 special place for a find`);
   for (const o of SHAPES) add(o.level, `${o.name} shape`);
-  for (const o of VINES) add(o.level, `${o.name} vine`);
-  for (const p of PIECES) if (p.kind !== "verse" && p.kind !== "rare") add(p.level, p.name);
-  for (const p of PIECES) if (p.kind === "rare") add(p.level, p.name);
+  for (const s of STRANDS) {
+    add(s.level, `${s.name} strand`);
+    add(s.crafts.braided, `Braided ${s.name.toLowerCase()}`);
+    add(s.crafts.filigree, `${s.name} filigree`);
+  }
+  for (const o of VINES) if (o.id !== "twine") add(o.level, `${o.name} leaves`);
+  for (const p of PIECES) if (p.kind === "leaf" || p.kind === "flower" || p.kind === "rare") add(p.level, p.name);
   for (const o of RIBBONS) if (o.id !== "none") add(o.level, `${o.name} ribbon`);
   const colourLevels: number[] = [];
   for (const c of COLOURS) if (colourLevels.indexOf(c.level) < 0) colourLevels.push(c.level);
   for (const l of colourLevels) {
     const count = COLOURS.filter((c) => c.level === l).length;
-    add(l, l === COLOURS[0].level ? `${count} colours` : `${count} more colours`);
+    add(l, l === COLOURS[0].level ? `${count} colours, and season ornaments if you choose` : `${count} more colours`);
   }
+  add(STORY.level, STORY.name);
   add(GLOW.level, GLOW.name);
-  for (let l = 2; l <= 60; l++) {
+  add(MILESTONE.centre, `Milestone: a centerpiece (${CENTRES.filter((o) => o.id !== "none").map((o) => o.name.toLowerCase()).join(", ")})`);
+  add(MILESTONE.flanks, `Milestone: flanking plants on both sides (${FLANKS.filter((o) => o.id !== "none").map((o) => o.name.toLowerCase()).join(", ")})`);
+  add(MILESTONE.illum, `Milestone: illuminated in gold leaf, a second ring with ${innerSlotsAt(MILESTONE.illum)} more places, and a display stand or gilded frame`);
+  add(CANDLES.level, `Milestone: ${CANDLES.name.toLowerCase()}`);
+  add(LANTERNS.level, `Milestone: ${LANTERNS.name.toLowerCase()}`);
+  add(MILESTONE.crown, "Milestone: a crown or a halo arch over the top");
+  add(MASTERWORK.level, `Milestone: the Masterwork, an illuminated border with your name lettered like a title page`);
+  for (let l = 2; l <= GARLAND_MAX_LEVEL; l++) {
     const v = versesAt(l);
     if (v > versesAt(l - 1)) add(l, v === 1 ? "1 pinned verse" : `Room for ${v} pinned verses`);
     const r = raresAt(l);
     if (r > raresAt(l - 1)) add(l, r === 1 ? "1 rare ornament" : `Room for ${r} rare ornaments`);
+    const h = findHooksAt(l);
+    if (h > findHooksAt(l - 1) && l > GARLAND_MIN_LEVEL) add(l, `${h} special places for finds`);
   }
   return [...at.entries()].sort((x, y) => x[0] - y[0]).map(([level, items]) => ({ level, items }));
 }
@@ -123,20 +244,65 @@ export function unlockTable(): { level: number; items: string[] }[] {
 export type VerseRef = { work: string; book: string; chapter: number; verse: string; ver: string };
 export type GarlandItem = { slot: number; piece: string; colour: string; ref?: VerseRef };
 export type Design = {
-  v: 1;
+  v: 1 | 2;
   shape: string;
+  /** The leaves along the strand. */
   vine: string;
   vineColour: string;
+  strand: string;
+  craft: string;
   ribbon: string;
   ribbonColour: string;
   glow: boolean;
+  story: boolean;
+  centre: string;
+  centreRef?: VerseRef;
+  flanks: string;
+  /** Level 40's light: on unless switched off. */
+  illum: boolean;
+  stand: string;
+  candles: boolean;
+  lanterns: boolean;
+  crown: string;
+  /** Level 60's border: on unless switched off. */
+  master: boolean;
+  /** The name lettered on the Masterwork (typed or picked by the reader; never filled in for them). */
+  title: string;
+  /** Finds hung in the special places, by place ("" = empty). */
+  finds: string[];
+  /** Traditions whose season ornaments the reader wants to see (none by default). */
+  seasons: string[];
   /** In the order they were put on (when XP or a level falls short, the newest are put away first). */
   items: GarlandItem[];
   /** When it last changed (sync keeps the newest). */
   at: number;
 };
 
-export const EMPTY: Design = { v: 1, shape: "wreath", vine: "twine", vineColour: "forest", ribbon: "none", ribbonColour: "berry", glow: false, items: [], at: 0 };
+export const EMPTY: Design = {
+  v: 2,
+  shape: "wreath",
+  vine: "twine",
+  vineColour: "forest",
+  strand: "thread",
+  craft: "plain",
+  ribbon: "none",
+  ribbonColour: "berry",
+  glow: false,
+  story: false,
+  centre: "none",
+  flanks: "none",
+  illum: true,
+  stand: "none",
+  candles: false,
+  lanterns: false,
+  crown: "none",
+  master: true,
+  title: "",
+  finds: [],
+  seasons: [],
+  items: [],
+  at: 0,
+};
 
 export const pieceOf = (id: string) => PIECES.find((p) => p.id === id);
 const optionOf = (list: Option[], id: string) => list.find((o) => o.id === id);
@@ -157,31 +323,61 @@ function cleanRef(x: unknown): VerseRef | undefined {
   if (!b || chapter > (b.chapters ?? 0) || !v || v.work !== work) return undefined;
   return { work, book, chapter, verse, ver };
 }
-/** A design read from storage or sync, cleaned (unknown pieces and broken entries dropped). */
+// (built from a string: the property escapes need ES2018, newer than the TypeScript target; Safari 15.6 has them)
+const TITLE_CHARS = new RegExp("[^\\p{L}\\p{M}\\p{N} .,'’&-]", "gu");
+/** Letters, digits, spaces and a little punctuation, 40 at most (the Masterwork title). */
+export const cleanTitle = (x: unknown) =>
+  typeof x === "string"
+    ? x
+        .replace(TITLE_CHARS, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 40)
+    : "";
+/** A design read from storage or sync, cleaned (unknown pieces and broken entries dropped; v1 designs read as v2). */
 export function cleanDesign(x: unknown): Design {
-  if (!x || typeof x !== "object") return { ...EMPTY, items: [] };
+  if (!x || typeof x !== "object") return { ...EMPTY, items: [], finds: [], seasons: [] };
   const d = x as Record<string, unknown>;
   const pick = (list: Option[], v: unknown, dflt: string) => (typeof v === "string" && optionOf(list, v) ? v : dflt);
   const colour = (v: unknown, dflt: string) => (typeof v === "string" && COLOURS.some((c) => c.id === v) ? v : dflt);
   const items: GarlandItem[] = [];
-  for (const it of Array.isArray(d.items) ? d.items.slice(0, 40) : []) {
+  for (const it of Array.isArray(d.items) ? d.items.slice(0, 60) : []) {
     if (!it || typeof it !== "object") continue;
     const i = it as Record<string, unknown>;
     const piece = typeof i.piece === "string" ? pieceOf(i.piece) : undefined;
-    const slot = typeof i.slot === "number" && i.slot >= 0 && i.slot < 24 ? Math.floor(i.slot) : -1;
+    const slot = typeof i.slot === "number" && i.slot >= 0 && i.slot < MAX_SLOTS ? Math.floor(i.slot) : -1;
     if (!piece || slot < 0 || items.some((o) => o.slot === slot)) continue;
     const ref = piece.kind === "verse" ? cleanRef(i.ref) : undefined;
     if (piece.kind === "verse" && !ref) continue;
     items.push({ slot, piece: piece.id, colour: colour(i.colour, "forest"), ...(ref ? { ref } : {}) });
   }
+  const finds: string[] = [];
+  for (const f of Array.isArray(d.finds) ? d.finds.slice(0, MAX_HOOKS) : []) finds.push(typeof f === "string" && ID.test(f) && finds.indexOf(f) < 0 ? f : "");
+  const seasons = (Array.isArray(d.seasons) ? d.seasons : []).filter((s, i, all): s is string => typeof s === "string" && TRADITIONS.some((t) => t.id === s) && all.indexOf(s) === i);
+  const centreRef = cleanRef(d.centreRef);
   return {
-    v: 1,
+    v: 2,
     shape: pick(SHAPES, d.shape, "wreath"),
     vine: pick(VINES, d.vine, "twine"),
     vineColour: colour(d.vineColour, "forest"),
+    strand: pick(STRANDS, d.strand, "thread"),
+    craft: typeof d.craft === "string" && CRAFTS.some((c) => c.id === d.craft) ? d.craft : "plain",
     ribbon: pick(RIBBONS, d.ribbon, "none"),
     ribbonColour: colour(d.ribbonColour, "berry"),
     glow: d.glow === true,
+    story: d.story === true,
+    centre: pick(CENTRES, d.centre, "none"),
+    ...(centreRef ? { centreRef } : {}),
+    flanks: pick(FLANKS, d.flanks, "none"),
+    illum: d.illum !== false,
+    stand: pick(STANDS, d.stand, "none"),
+    candles: d.candles === true,
+    lanterns: d.lanterns === true,
+    crown: pick(CROWNS, d.crown, "none"),
+    master: d.master !== false,
+    title: cleanTitle(d.title),
+    finds,
+    seasons,
     items,
     at: typeof d.at === "number" && isFinite(d.at) ? d.at : 0,
   };
@@ -191,12 +387,12 @@ export function readDesign(): Design {
   try {
     return cleanDesign(JSON.parse(localStorage.getItem(GARLAND_KEY) ?? "null"));
   } catch {
-    return { ...EMPTY, items: [] };
+    return cleanDesign(null);
   }
 }
 export function saveDesign(d: Design) {
   try {
-    localStorage.setItem(GARLAND_KEY, JSON.stringify({ ...d, at: Date.now() }));
+    localStorage.setItem(GARLAND_KEY, JSON.stringify({ ...d, v: 2, at: Date.now() }));
   } catch {
     /* private mode: not kept */
   }
@@ -204,19 +400,25 @@ export function saveDesign(d: Design) {
   if (typeof window !== "undefined") window.dispatchEvent(new Event(GARLAND_EVENT));
 }
 
-/** The preview level (null = the reader's own). */
-export function readPreview(): number | null {
+export type Preview = { level: number; sample: boolean };
+const parsePreview = (raw: string | null): Preview | null => {
+  if (!raw) return null;
+  const sample = raw.charAt(0) === "s";
+  const n = Number(sample ? raw.slice(1) : raw);
+  return n >= 1 && n <= GARLAND_MAX_LEVEL ? { level: Math.floor(n), sample } : null;
+};
+/** The preview (null = the reader's own garland). */
+export function readPreview(): Preview | null {
   try {
-    const n = Number(localStorage.getItem(PREVIEW_KEY));
-    return n >= 1 && n <= 60 ? Math.floor(n) : null;
+    return parsePreview(localStorage.getItem(PREVIEW_KEY));
   } catch {
     return null;
   }
 }
-export function setPreview(level: number | null) {
+export function setPreview(p: Preview | null) {
   try {
-    if (level === null) localStorage.removeItem(PREVIEW_KEY);
-    else localStorage.setItem(PREVIEW_KEY, String(level));
+    if (p === null) localStorage.removeItem(PREVIEW_KEY);
+    else localStorage.setItem(PREVIEW_KEY, `${p.sample ? "s" : ""}${p.level}`);
   } catch {
     /* fine */
   }
@@ -226,43 +428,82 @@ export function setPreview(level: number | null) {
 /* ============================ the budget ============================ */
 
 const xpOfOption = (list: Option[], id: string) => optionOf(list, id)?.xp ?? 0;
-/** XP the vine itself sets aside (shape, vine, ribbon, glow). */
-export const frameCost = (d: Design) => xpOfOption(SHAPES, d.shape) + xpOfOption(VINES, d.vine) + xpOfOption(RIBBONS, d.ribbon) + (d.glow ? GLOW.xp : 0);
+/** XP the frame sets aside (shape, strand and craft, leaves, ribbon, glow, story beads and the milestones). */
+export const frameCost = (d: Design) =>
+  xpOfOption(SHAPES, d.shape) +
+  xpOfOption(VINES, d.vine) +
+  xpOfOption(STRANDS, d.strand) +
+  craftXp(d.strand, d.craft) +
+  xpOfOption(RIBBONS, d.ribbon) +
+  (d.glow ? GLOW.xp : 0) +
+  (d.story ? STORY.xp : 0) +
+  xpOfOption(CENTRES, d.centre) +
+  xpOfOption(FLANKS, d.flanks) +
+  xpOfOption(STANDS, d.stand) +
+  (d.candles ? CANDLES.xp : 0) +
+  (d.lanterns ? LANTERNS.xp : 0) +
+  xpOfOption(CROWNS, d.crown);
 export const itemCost = (it: GarlandItem) => pieceOf(it.piece)?.xp ?? 0;
 
 /**
  * The garland as a reader at this level with this much XP sees it: the frame falls back to what the level allows,
- * and pieces past a cap, a level or the XP are "put away" (kept in the design, not shown, not counted) until they fit.
+ * and pieces past a cap, a level, a season or the XP are "put away" (kept in the design, not shown, not counted) until
+ * they fit. `found`: the finds this reader keeps (others in the special places are left off). `now`: for the seasons.
  */
-export function shown(d: Design, level: number, xp: number) {
+export function shown(d: Design, level: number, xp: number, found: Record<string, number> = {}, now = Date.now()) {
   const allowed = (list: Option[], id: string, dflt: string) => {
     const o = optionOf(list, id);
     return o && o.level <= level ? id : dflt;
   };
   const colourOk = (id: string, dflt: string) => ((COLOURS.find((c) => c.id === id)?.level ?? 99) <= level ? id : dflt);
+  const strand = allowed(STRANDS, d.strand, "thread");
   let frame: Design = {
     ...d,
     shape: allowed(SHAPES, d.shape, "wreath"),
     vine: allowed(VINES, d.vine, "twine"),
     vineColour: colourOk(d.vineColour, "forest"),
+    strand,
+    craft: craftLevel(strand, d.craft) <= level ? d.craft : "plain",
     ribbon: allowed(RIBBONS, d.ribbon, "none"),
     ribbonColour: colourOk(d.ribbonColour, "berry"),
     glow: d.glow && GLOW.level <= level,
+    story: d.story && STORY.level <= level,
+    centre: d.centre === "medallion" && !d.centreRef ? "none" : allowed(CENTRES, d.centre, "none"),
+    flanks: allowed(FLANKS, d.flanks, "none"),
+    illum: d.illum && ILLUMINATED.level <= level,
+    stand: allowed(STANDS, d.stand, "none"),
+    candles: d.candles && CANDLES.level <= level,
+    lanterns: d.lanterns && LANTERNS.level <= level,
+    crown: allowed(CROWNS, d.crown, "none"),
+    master: d.master && MASTERWORK.level <= level,
   };
-  // a frame that costs more than the XP: drop the extras, the dearest first
-  if (frameCost(frame) > xp) frame = { ...frame, vine: "twine" };
-  if (frameCost(frame) > xp) frame = { ...frame, glow: false };
-  if (frameCost(frame) > xp) frame = { ...frame, ribbon: "none" };
-  if (frameCost(frame) > xp) frame = { ...frame, shape: "wreath" };
+  // a frame that costs more than the XP: drop the extras, the dearest milestones first
+  const drops: Partial<Design>[] = [
+    { crown: "none" },
+    { lanterns: false },
+    { candles: false },
+    { stand: "none" },
+    { flanks: "none" },
+    { centre: "none" },
+    { craft: "plain" },
+    { strand: "thread", craft: "plain" },
+    { vine: "twine" },
+    { glow: false },
+    { story: false },
+    { ribbon: "none" },
+    { shape: "wreath" },
+  ];
+  for (const patch of drops) if (frameCost(frame) > xp) frame = { ...frame, ...patch };
   let spent = frameCost(frame);
   const slots = slotsAt(level);
-  const caps: Record<PieceKind, number> = { leaf: 99, flower: 99, verse: versesAt(level), rare: raresAt(level) };
-  const used: Record<PieceKind, number> = { leaf: 0, flower: 0, verse: 0, rare: 0 };
+  const caps: Record<PieceKind, number> = { leaf: 99, flower: 99, verse: versesAt(level), rare: raresAt(level), season: 99 };
+  const used: Record<PieceKind, number> = { leaf: 0, flower: 0, verse: 0, rare: 0, season: 0 };
   const on: GarlandItem[] = [];
   const away: GarlandItem[] = [];
   for (const it of d.items) {
     const p = pieceOf(it.piece);
-    if (!p || p.level > level || it.slot >= slots || used[p.kind] >= caps[p.kind] || spent + p.xp > xp) {
+    const outOfSeason = !!p?.season && (d.seasons.indexOf(p.season) < 0 || !seasonOpen(p.season, now));
+    if (!p || p.level > level || !slotOpen(it.slot, level) || outOfSeason || used[p.kind] >= caps[p.kind] || spent + p.xp > xp) {
       away.push(it);
       continue;
     }
@@ -270,14 +511,79 @@ export function shown(d: Design, level: number, xp: number) {
     spent += p.xp;
     on.push({ ...it, colour: colourOk(it.colour, "forest") });
   }
-  return { design: { ...frame, items: on }, away, spent, free: Math.max(0, xp - spent), slots, used, caps };
+  const hooks = findHooksAt(level);
+  const finds: string[] = [];
+  for (let i = 0; i < hooks; i++) {
+    const f = d.finds[i] ?? "";
+    finds.push(f && found[f] ? f : "");
+  }
+  return { design: { ...frame, items: on, finds }, away, spent, free: Math.max(0, xp - spent), slots, used, caps, hooks };
 }
 
 /** The next level that raises a cap or opens something, after this one (for "one more at level N"). */
 export function nextCapLevel(f: (level: number) => number, level: number): number | null {
-  for (let l = level + 1; l <= 60; l++) if (f(l) > f(level)) return l;
+  for (let l = level + 1; l <= GARLAND_MAX_LEVEL; l++) if (f(l) > f(level)) return l;
   return null;
 }
+
+/* ============================ reading story ============================ */
+
+/** Books studied from start to end ("work/book"), the same count as the badges' booksDone (achievements.ts). */
+export function finishedBooks(items: Iterable<StudyItem>): string[] {
+  const per = new Map<string, number>();
+  for (const it of items) if (it.kind === "studied") per.set(`${it.work}/${it.book}`, (per.get(`${it.work}/${it.book}`) ?? 0) + 1);
+  const out: string[] = [];
+  for (const [k, n] of per) {
+    const [w, b] = k.split("/");
+    const total = findBook(w, b)?.chapters ?? 0;
+    if (total > 0 && n >= total) out.push(k);
+  }
+  return out.sort();
+}
+
+/* ============================ the sample garlands ============================ */
+
+/** A dressed garland for "See it as" and the preview picture: what a reader at this level might make. */
+export function sampleDesign(level: number): Design {
+  const best = (list: Option[]) => list.filter((o) => o.level <= level && o.id !== "none").sort((a, b) => b.level - a.level)[0]?.id ?? "none";
+  const strands = STRANDS.filter((s) => s.level <= level);
+  const strand = strands[strands.length - 1]?.id ?? "thread";
+  const craft = craftLevel(strand, "filigree") <= level ? "filigree" : craftLevel(strand, "braided") <= level ? "braided" : "plain";
+  const cycle = ["leaf", "rose", "berry", "daisy", "fern", "bell", "lily", "gold-leaf", "pomegranate"].filter((id) => (pieceOf(id)?.level ?? 99) <= level);
+  const colours = ["forest", "berry", "sage", "rose", "gold", "plum", "sky", "amber"].filter((id) => (COLOURS.find((c) => c.id === id)?.level ?? 99) <= level);
+  const items: GarlandItem[] = [];
+  const rares = ["star", "pearl", "sun", "gem", "crystal", "orb"].filter((id) => (pieceOf(id)?.level ?? 99) <= level);
+  let r = 0;
+  openSlots(level).forEach((slot, i) => {
+    const rare = rares.length && i % 4 === 2 && r < raresAt(level) ? rares[r++ % rares.length] : null;
+    items.push({ slot, piece: rare ?? cycle[i % cycle.length], colour: colours[i % colours.length] });
+  });
+  const centres = CENTRES.filter((o) => o.level <= level && o.id !== "none" && o.id !== "medallion");
+  return cleanDesign({
+    shape: "wreath",
+    vine: level >= 20 ? "laurel" : level >= 10 ? "ivy" : "olive",
+    vineColour: "forest",
+    strand,
+    craft,
+    ribbon: level >= 12 ? "bow" : "none",
+    ribbonColour: level >= MILESTONE.illum ? "gold" : "berry",
+    glow: false,
+    story: level >= STORY.level,
+    centre: centres.length ? centres[Math.floor(level / 10) % centres.length].id : "none",
+    flanks: level >= 30 ? (level >= 50 ? "roses" : "lilies") : "none",
+    illum: true,
+    stand: level >= MILESTONE.illum ? (level >= MILESTONE.lanterns ? "frame" : "stand") : "none",
+    candles: level >= CANDLES.level,
+    lanterns: level >= LANTERNS.level,
+    crown: level >= 55 ? best(CROWNS) : "none",
+    master: true,
+    title: level >= MASTERWORK.level ? "Your Name" : "",
+    finds: ["amber-bead", "sea-glass", "dawn-bead", "threefold-cord", "dew-pearl", "lab-key"].slice(0, findHooksAt(level)),
+    items,
+  });
+}
+/** The sample's finds, as if kept (so the special places show). */
+export const SAMPLE_FOUND: Record<string, number> = { "amber-bead": 1, "sea-glass": 1, "dawn-bead": 1, "threefold-cord": 1, "dew-pearl": 1, "lab-key": 1 };
 
 /* ============================ live on the page ============================ */
 
@@ -296,18 +602,17 @@ const snapshot = () => {
     return "|";
   }
 };
-/** The saved design and the preview level, kept current (saved here, synced in, or changed in another tab). */
-export function useGarland(): { design: Design; preview: number | null } {
+/** The saved design and the preview, kept current (saved here, synced in, or changed in another tab). */
+export function useGarland(): { design: Design; preview: Preview | null } {
   const raw = useSyncExternalStore(subscribe, snapshot, () => "|");
   return useMemo(() => {
     const bar = raw.indexOf("|");
-    const n = Number(raw.slice(0, bar));
     let design: Design;
     try {
       design = cleanDesign(JSON.parse(raw.slice(bar + 1) || "null"));
     } catch {
       design = cleanDesign(null);
     }
-    return { design, preview: n >= 1 && n <= 60 ? Math.floor(n) : null };
+    return { design, preview: parsePreview(raw.slice(0, bar)) };
   }, [raw]);
 }

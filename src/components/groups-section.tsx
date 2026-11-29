@@ -47,6 +47,7 @@ import { Qr } from "./qr";
 import { useReaderState } from "./use-reader-state";
 import { PanelHeader } from "./panel-header";
 import { BadgeMarks } from "./issued-badge";
+import { GroupGarlandSlot } from "./founder-gate";
 import { BADGES_EVENT, savedBadges } from "@/lib/issued-badges";
 
 const NAME_KEY = "va-group-name";
@@ -731,6 +732,8 @@ function GroupCard({ g }: { g: MyGroup }) {
                         ) : (
                           <p className="text-xs text-faint">Progress not shared</p>
                         )}
+                        {/* my own garland, on this device only (Garland v2; nothing unless Garland is open here) */}
+                        {m.mine && <GroupGarlandSlot />}
                         {shownBook && p && <BookBar kind="Studied" done={p.studied} total={p.total} book={bookLabel(shownBook) ?? "the book"} />}
                         {shownBook && p && <BookBar kind="Heard" done={p.heard} total={p.total} book={bookLabel(shownBook) ?? "the book"} />}
                         {shownBook && !p && m.weekMins != null && <p className="mt-1 text-[11px] text-faint">No progress in {bookLabel(shownBook)} shown yet.</p>}

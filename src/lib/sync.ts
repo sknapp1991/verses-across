@@ -13,6 +13,8 @@
  * (owner, then mod), else the one that joined first, is kept everywhere, and the other's card is taken out of the group.
  * The study lab's earned badges and badges the team gave (issued tokens) go entry by entry too ("lab", "badges"; Nov 26).
  * Garland's design (garland.ts, va-garland:v1) is one entry, the newest whole design winning ("garland"; Nov 28).
+ * Garland's finds (finds.ts, va-finds:v1) go entry by entry, one per find kept ("finds"; Nov 29). Finds are never
+ * taken back, so a find kept on any device ends up kept on all of them.
  */
 import { useSyncExternalStore } from "react";
 import { getOtherActivity, getOwnActivity, setOtherActivity, type Activity } from "./activity";
@@ -43,10 +45,13 @@ type Payload = {
 };
 
 /** lab: the study lab's earned badges (badge id -> day earned); badges: issued badge tokens, by badge id (Nov 26). */
-type Area = "goals" | "plans" | "settings" | "articles" | "groups" | "lab" | "badges" | "garland";
-const AREAS: Area[] = ["goals", "plans", "settings", "articles", "groups", "lab", "badges", "garland"];
+type Area = "goals" | "plans" | "settings" | "articles" | "groups" | "lab" | "badges" | "garland" | "finds";
+const AREAS: Area[] = ["goals", "plans", "settings", "articles", "groups", "lab", "badges", "garland", "finds"];
 /** Garland's storage (garland.ts; read here directly so its code stays out of this bundle). */
 const GARLAND = { key: "va-garland:v1", event: "va-garland" } as const;
+/** Garland's finds (finds.ts): `found` is find id -> when it was found; the rest of the object stays on this device. */
+const FINDS = { key: "va-finds:v1", event: "va-finds" } as const;
+const FINDS_DAY = "@day";
 /** Articles' storage on the device (article-study.ts, article-reader.tsx): what's saved, read and answered. */
 const ART = { saved: "va-article-saved:v1", read: "va-article-read:v1", answers: "va-article-answers:v1" } as const;
 const readJson = <T,>(key: string, empty: T): T => {
@@ -124,9 +129,9 @@ function deviceId(fallback?: string): string {
 
 function readEntries(): Record<Area, Entries> {
   try {
-    return { goals: {}, plans: {}, settings: {}, articles: {}, groups: {}, lab: {}, badges: {}, garland: {}, ...(JSON.parse(localStorage.getItem(ENTRIES_KEY) ?? "{}") as Partial<Record<Area, Entries>>) };
+    return { goals: {}, plans: {}, settings: {}, articles: {}, groups: {}, lab: {}, badges: {}, garland: {}, finds: {}, ...(JSON.parse(localStorage.getItem(ENTRIES_KEY) ?? "{}") as Partial<Record<Area, Entries>>) };
   } catch {
-    return { goals: {}, plans: {}, settings: {}, articles: {}, groups: {}, lab: {}, badges: {}, garland: {} };
+    return { goals: {}, plans: {}, settings: {}, articles: {}, groups: {}, lab: {}, badges: {}, garland: {}, finds: {} };
   }
 }
 function writeEntries(e: Record<Area, Entries>) {
@@ -153,6 +158,11 @@ function localValues(area: Area): Record<string, string> {
   else if (area === "garland") {
     const d = readJson<unknown>(GARLAND.key, null);
     if (d && typeof d === "object") out.design = JSON.stringify(d);
+  } else if (area === "finds") {
+    const f = readJson<{ found?: Record<string, unknown>; day?: unknown } | null>(FINDS.key, null);
+    for (const [id, t] of Object.entries(f?.found ?? {})) if (typeof t === "number") out[id] = JSON.stringify(t);
+    // the last day a world drop was found, so the one-a-day limit holds across devices
+    if (typeof f?.day === "string") out[FINDS_DAY] = JSON.stringify(f.day);
   }
   else if (area === "badges")
     // each kept badge (token + its holder key; sync is end-to-end encrypted), kinds this app doesn't know included
@@ -217,7 +227,7 @@ async function oneIdentityPerGroup(remote: Entries | null): Promise<Entries | nu
 /** Older payloads only have whole blobs: read them as entries all stamped with the blob's time. */
 function legacyEntries(remote: Payload, area: Area): Entries {
   const out: Entries = {};
-  if (area === "articles" || area === "groups" || area === "lab" || area === "badges" || area === "garland") return out; // (not in older payloads)
+  if (area === "articles" || area === "groups" || area === "lab" || area === "badges" || area === "garland" || area === "finds") return out; // (not in older payloads)
   if (area === "goals") for (const g of remote.goals?.list ?? []) out[g.id] = { at: remote.goals.at, v: JSON.stringify(g) };
   else if (area === "plans") for (const [id, p] of Object.entries(remote.plans?.data ?? {})) out[id] = { at: remote.plans.at, v: JSON.stringify(p) };
   else for (const [k, v] of Object.entries(remote.settings?.data ?? {})) out[k] = { at: remote.settings.at, v: JSON.stringify(v ?? null) };
@@ -236,9 +246,12 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
   const stamp = joining ? 0 : stampOf(area);
   const mine: Entries = { ...known };
   for (const [k, v] of Object.entries(now)) if (mine[k]?.v !== v) mine[k] = { at: stamp, v };
-  for (const [k, e] of Object.entries(mine)) if (e.v !== null && !(k in now)) mine[k] = { at: stamp, v: null };
+  // finds are never taken back: no removal markers, and a synced removal is ignored
+  const keepsAll = area === "finds";
+  if (!keepsAll) for (const [k, e] of Object.entries(mine)) if (e.v !== null && !(k in now)) mine[k] = { at: stamp, v: null };
   const merged: Entries = { ...mine };
-  for (const [k, e] of Object.entries(remote ?? {})) if (!merged[k] || e.at >= merged[k].at) merged[k] = e;
+  for (const [k, e] of Object.entries(remote ?? {})) if ((!merged[k] || e.at >= merged[k].at) && !(keepsAll && e.v === null)) merged[k] = e;
+  if (keepsAll) for (const [k, e] of Object.entries(merged)) if (e.v === null) delete merged[k];
   // a reflection answered differently on two devices before they first synced: keep both texts, not just the newer
   if (area === "articles")
     for (const [k, e] of Object.entries(remote ?? {})) {
@@ -284,6 +297,23 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
         /* private mode */
       }
       window.dispatchEvent(new Event(GARLAND.event));
+    } else if (area === "finds") {
+      // every find kept anywhere (a removal marker can't take one back: finds are never removed on purpose)
+      const f = readJson<Record<string, unknown> | null>(FINDS.key, null) ?? {};
+      const found: Record<string, number> = { ...((f.found as Record<string, number>) ?? {}) };
+      let day = typeof f.day === "string" ? f.day : "";
+      for (const [k, e] of live) {
+        const t = JSON.parse(e.v) as unknown;
+        if (k === FINDS_DAY) {
+          if (typeof t === "string" && t > day) day = t; // the later day wins ("2026-11-29" sorts as text)
+        } else if (typeof t === "number" && !found[k]) found[k] = t;
+      }
+      try {
+        localStorage.setItem(FINDS.key, JSON.stringify({ v: 1, ...f, found, ...(day ? { day } : {}) }));
+      } catch {
+        /* private mode */
+      }
+      window.dispatchEvent(new Event(FINDS.event));
     } else if (area === "badges") {
       // the newest kept first, as on the device that kept it; each token is checked again wherever it's shown
       const order = savedBadges().map((kb) => tokenId(kb.t));

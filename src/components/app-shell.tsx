@@ -13,6 +13,7 @@ import { useEdgeSwipes } from "./use-gestures";
 import { openSearch, SearchPanel } from "./search-panel";
 import { StudyPanel } from "./study-panel";
 import { ProgressPanel, ProgressWatcher } from "./progress-panel";
+import { FindsSlot } from "./founder-gate";
 import { SyncDialog } from "./sync-dialog";
 import { DownloadsDialog } from "./downloads-dialog";
 import { Tour } from "./tour";
@@ -101,6 +102,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <AiWindow />
       <ProgressWatcher />
+      <FindsSlot />
       <SyncDialog />
       <DownloadsDialog />
       <Tour />

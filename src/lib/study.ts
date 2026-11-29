@@ -249,11 +249,15 @@ export function setHighlight(r: StudyRef, color: string | null) {
   return color ? write(make("highlight", r, { color })) : write(null, itemId("highlight", r));
 }
 
+/** Sent when a verse is favorited (detail: the StudyRef). Garland's finds listen on a founder's device; for everyone else nothing does. */
+export const FAVORITE_EVENT = "va-favorited";
+
 /** Toggle a favorite / study-later / studied mark. Returns the new state. */
 export function toggle(kind: "favorite" | "later" | "studied", r: StudyRef): boolean {
   const on = !getItem(kind, r);
   if (on) write(make(kind, r));
   else write(null, itemId(kind, r));
+  if (on && kind === "favorite" && typeof window !== "undefined") window.dispatchEvent(new CustomEvent(FAVORITE_EVENT, { detail: r }));
   return on;
 }
 
