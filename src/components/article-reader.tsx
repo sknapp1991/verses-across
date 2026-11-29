@@ -461,7 +461,8 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
         <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-line bg-panel px-4 py-3 text-ink print:hidden">
           <input type="checkbox" checked={!!read[depth]} onChange={(e) => markRead(depth, e.target.checked)} className="h-5 w-5 accent-[var(--accent)]" />
           <span>
-            I read the {DEPTH_LABEL[depth]} version
+            {/* a single-depth article has no versions to tell apart (my brother, hub 49b14379) */}
+            {have.length > 1 ? `I read the ${DEPTH_LABEL[depth]} version` : "I read this article"}
             {read[depth] && (
               <span className="ml-2 text-sm text-muted">
                 on {new Date(`${read[depth]}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
