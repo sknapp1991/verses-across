@@ -29,6 +29,12 @@ engines on a book already done, give --out-root: transcripts, cut chapters, .don
 under that folder in the same layout as .cache-audio (the source MP3s are still read from .cache-audio).
 
   .venv-tts/Scripts/python -u scripts/tts/librivox-sets.py align --set lit-alices-adventures-in-wonderland --engine faster --out-root .cache-audio/_fw-test
+
+--rematch (Nov 29): the matching step alone on a Library book already cut: cached transcripts, no Whisper, no cutting;
+the chapter files stay and their paragraph timings are written again (then run word-times.py). With --out-root the
+new timings and lit-report.csv go there instead. --old-matcher leaves out the recovery of unheard paragraphs.
+
+  .venv-tts/Scripts/python -u scripts/tts/librivox-sets.py align --set lit-pride-and-prejudice --rematch
 """
 import argparse
 import difflib
@@ -138,6 +144,8 @@ SETS = {
 }
 ENGINE = "openai"  # --engine: "openai" (openai-whisper) or "faster" (faster-whisper, CTranslate2)
 OUT = CACHE  # --out-root: where transcripts, chapters and reports go (default .cache-audio itself)
+REMATCH = False  # --rematch: re-time the chapters already cut, from the cached transcripts (no Whisper, no ffmpeg)
+RECOVER = True  # align(): recover unheard paragraphs between heard neighbours (False = the matcher before Nov 29)
 WORK = "bible"  # set per set in main(): the work whose texts are matched
 VERSION = ""  # …and the version (our id)
 
@@ -339,6 +347,12 @@ def transcribe(mp3: Path, lang: str):
     cache = OUT / mp3.parent.parent.name / "transcripts" / (mp3.stem + ".json")
     if cache.exists():
         return json.loads(cache.read_text(encoding="utf-8"))
+    if REMATCH:
+        # --rematch never listens again: the transcripts .cache-audio already has (with --out-root too)
+        live = CACHE / mp3.parent.parent.name / "transcripts" / (mp3.stem + ".json")
+        if live.exists():
+            return json.loads(live.read_text(encoding="utf-8"))
+        raise RuntimeError(f"--rematch: no transcript for {mp3.name}")
     global _model
     if ENGINE == "faster":
         if _model is None:
@@ -430,6 +444,7 @@ def which_chapters(version: str, books, words):
 
 
 HEARD: dict = {}  # (book, chapter) -> [verses with a heard start, verses], from the last align()
+STATUS: dict = {}  # (book, chapter, verse) -> "heard" | "recovered" | "between" | "guess", from the last align()
 
 
 def align(version: str, chapters, words):
@@ -438,10 +453,12 @@ def align(version: str, chapters, words):
     hyp = [norm(w) for w, _, _ in words]
     sm = difflib.SequenceMatcher(a=[r[0] for r in ref], b=hyp, autojunk=False)
     ref_time = [None] * len(ref)
+    ref_hyp = [None] * len(ref)  # (the transcript word each matched text word is)
     last_end = 0.0
     for blk in sm.get_matching_blocks():
         for k in range(blk.size):
             ref_time[blk.a + k] = words[blk.b + k][1]
+            ref_hyp[blk.a + k] = blk.b + k
             last_end = max(last_end, words[blk.b + k][2])
     starts, order, first_of = {}, [], {}
     for i, (_, b, ch, v) in enumerate(ref):
@@ -462,11 +479,18 @@ def align(version: str, chapters, words):
             times[i] = None
         elif t is not None:
             last = t
+    status = ["heard" if t is not None else "guess" for t in times]
+    if RECOVER and any(t is not None for t in times):
+        recover(order, times, status, ref, ref_time, ref_hyp, words)
     known = [i for i, t in enumerate(times) if t is not None]
     if not known:
         raise RuntimeError("nothing matched")
-    # Verses whose start was heard (not filled in below), per chapter: the read-along gate in the lit report.
+    # Verses whose start was heard or recovered between heard neighbours (not guessed below), per chapter: the
+    # read-along gate in the lit report.
     HEARD.clear()
+    STATUS.clear()
+    for i, (key, _j) in enumerate(order):
+        STATUS[key] = status[i]
     for i, ((b, ch, _v), _j) in enumerate(order):
         h = HEARD.setdefault((b, ch), [0, 0])
         h[1] += 1
@@ -487,6 +511,112 @@ def align(version: str, chapters, words):
     return [(k, t) for (k, _), t in zip(order, times)], matched, last_end
 
 
+def recover(order, times, status, ref, ref_time, ref_hyp, words):
+    """Paragraphs whose start wasn't heard, timed only between the heard paragraphs either side of them (Nov 29,
+    Pride and Prejudice: 130 of 2197 paragraphs not heard, 127 of them never read aloud).
+
+    "recovered": some of its words were heard, but not a confirmed one in its first four ("Mr. Collins's return",
+      Whisper "Collins' return to"; a letter's heading read "Grace Church Street, September 6th"). It starts at the
+      first transcript word after the previous paragraph's last heard word, at most as many words before its own
+      first heard word as come before that word in our text.
+    "between": none of its words were heard. The illustrated Gutenberg editions keep "(illustration)" and the
+      picture's caption ("He rode a black horse") as paragraphs; the reader skips them. With (next to) nothing said
+      between the neighbours (a spoken chapter number aside) they get short slots (0.1 s at most) in the longest pause
+      there, the paragraph break; with about their number of words said there, each gets its share of them, by word
+      count. Never more than 4 in a row, never a chapter's first paragraph. Marked "i" in the chapter's timings.
+    Changes nothing already heard: in order, after the previous heard paragraph's last heard word and before the
+    next one's start (or the end of the transcript, for the book's last lines)."""
+    span = {}  # verse index -> (first ref index, end ref index)
+    for n, (key, j) in enumerate(order):
+        span[n] = (j, order[n + 1][1] if n + 1 < len(order) else len(ref))
+    heard = [n for n, t in enumerate(times) if t is not None]
+
+    def last_heard_word(n):  # transcript index of verse n's last heard word that comes before t_hi
+        a, z = span[n]
+        hs = [ref_hyp[i] for i in range(a, z) if ref_hyp[i] is not None and words[ref_hyp[i]][1] >= times[n]]
+        return max(hs) if hs else None
+
+    for p, q in zip(heard, heard[1:] + [None]):
+        run = list(range(p + 1, q if q is not None else len(times)))
+        if not run:
+            continue
+        lo_j = last_heard_word(p)
+        if lo_j is None:
+            continue
+        hi_t = times[q] if q is not None else words[-1][2] + 1.0
+        hi_j = next((j for j in range(lo_j + 1, len(words)) if words[j][1] >= hi_t - 1e-6), len(words))
+        cur_j, cur_t = lo_j, words[lo_j][2]  # the bound moves on as paragraphs in the run are placed
+        pending = []  # "between" paragraphs waiting for the next placed one (or the run's end) as their upper bound
+
+        def place_between(upto_j, upto_t):
+            # (only in the previous heard paragraph's chapter: a chapter's first paragraph is never placed by this,
+            # its start decides where the chapter is cut)
+            todo = [n for n in pending if order[n][0][:2] == order[p][0][:2]]
+            if not todo or len(pending) > 4:
+                pending.clear()
+                return
+            gap = [j for j in range(cur_j + 1, upto_j) if norm(words[j][0])]
+            spoken = [j for j in gap if not (norm(words[j][0]).isdigit() or norm(words[j][0]) in NUMBER_WORDS or roman(norm(words[j][0])))]
+            n_words = [max(1, span[n][1] - span[n][0]) for n in todo]
+            if len(spoken) >= max(2, sum(n_words) // 2):  # their words said here, misheard: each its share, in order
+                tot, acc = sum(n_words), 0
+                for n, w in zip(todo, n_words):
+                    t = words[spoken[min(len(spoken) - 1, int(len(spoken) * acc / tot))]][1]
+                    acc += w
+                    _set(n, t, "between", upto_t)
+            else:  # not read (a picture's caption): short slots in the longest pause there (the paragraph break)
+                # (a word left over in between may be the end of the paragraph before or the start of the next one:
+                # "bennett" for "Mr. Bennet was among the earliest")
+                seq = [cur_j] + gap
+                best, t0 = -1.0, words[cur_j][2]
+                for k, j in enumerate(seq):
+                    nxt_t = words[seq[k + 1]][1] if k + 1 < len(seq) else upto_t
+                    end = min(words[j][2], nxt_t)
+                    if nxt_t - end > best:
+                        best, t0, at = nxt_t - end, end, (words[j][1], nxt_t)
+                if best < 0.3:  # Whisper often ends a word right where the next begins: the pause is in its "end"
+                    t0 = max(at[0] + 0.05, at[1] - 0.3)
+                    best = at[1] - t0
+                step = min(0.1, max(0.0, best) / (len(todo) + 1))
+                for k, n in enumerate(todo):
+                    _set(n, t0 + step * (k + 1), "between", upto_t)
+            pending.clear()
+
+        def _set(n, t, how, upto_t):
+            prev_t = max((times[m] for m in range(n) if times[m] is not None), default=-1.0)
+            if prev_t < t < upto_t:
+                times[n] = round(t, 3)
+                status[n] = how
+
+        for n in run:
+            a, z = span[n]
+            hits = [(i - a, ref_hyp[i]) for i in range(a, z) if ref_hyp[i] is not None and cur_j < ref_hyp[i] < hi_j]
+            size = z - a
+            if len(hits) >= 2 or (hits and (size <= 3 or (size <= 6 and hits[0][0] <= 2))):
+                k, jk = hits[0]
+                j0 = max(cur_j + 1, jk - k)
+                while j0 < jk and not norm(words[j0][0]):
+                    j0 += 1
+                place_between(j0, words[j0][1])
+                _set(n, words[j0][1], "recovered", hi_t)
+                if status[n] == "recovered":
+                    cur_j = max(j for _, j in hits)
+                    cur_t = words[cur_j][2]
+                continue
+            if hits:  # a lone matched word in a longer paragraph: not enough to place it
+                pending.clear()
+                cur_j = max(cur_j, hits[-1][1])
+                cur_t = words[cur_j][2]
+                continue
+            pending.append(n)
+        place_between(hi_j, hi_t)
+
+
+NUMBER_WORDS = {"one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen",
+                "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty",
+                "sixty", "seventy", "eighty", "ninety", "hundred", "chapter", "end", "of", "the", "and"}
+
+
 def cut(name, version, out, mp3, chs, words, label):
     """Cut the chapters chs out of mp3 (with their verse timings); returns a log line."""
     verses, matched, last_end = align(version, chs, words)
@@ -504,7 +634,8 @@ def cut(name, version, out, mp3, chs, words, label):
         prev = [k for k, _ in verses if (k[0], k[1]) == chs[i - 1]]
         if not prev:
             continue
-        last = prev[-1]
+        # the last paragraph read aloud (a picture's caption after it isn't: its words are never heard)
+        last = next((k for k in reversed(prev) if STATUS.get(k) != "between"), prev[-1])
         tail = [n for n, b, c, v in ref if (b, c, v) == last]
         t_last, t_next = vstart[last], ch_start[key] + 2.5
         p, end = 0, None
@@ -605,6 +736,11 @@ def cut(name, version, out, mp3, chs, words, label):
             continue
         vs = [(v, t) for (bb, ch, v), t in verses if (bb, ch) == key]
         timing = [{"v": v, "s": round(max(0.0, t - s), 3), "e": round(max(0.0, (vs[j + 1][1] if j + 1 < len(vs) else e) - s - 0.1), 3)} for j, (v, t) in enumerate(vs)]
+        for x in timing:
+            x["s"] = min(x["s"], round(e - s, 3))  # (a caption's slot never past the chapter's end)
+            x["e"] = max(x["e"], x["s"])
+            if STATUS.get((b, c, x["v"])) == "between":
+                x["i"] = 1  # start placed between its neighbours, none of its words heard: no word highlight
         (out / b).mkdir(parents=True, exist_ok=True)
         subprocess.run(
             ["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{s:.3f}", "-to", f"{e:.3f}", "-i", str(mp3), "-c:a", "libmp3lame", "-b:a", "64k", "-ac", "1", str(out / b / f"{c}.mp3")],
@@ -619,6 +755,44 @@ def cut(name, version, out, mp3, chs, words, label):
     return line
 
 
+def retime(name, version, out, chs, words, label):
+    """--rematch: the paragraph timings of chapters already cut, from align() again (same transcripts, today's
+    matcher), onto the chapter files as they are: no cutting, so trim-intros' cuts and the MP3s stay. Where a chapter
+    sits in the joined recording comes from its paragraphs heard both times (their offset; must agree within 50 ms)."""
+    verses, matched, last_end = align(version, chs, words)
+    live = CACHE / version / "librivox"
+    n_ok = 0
+    for b, c in chs:
+        js = live / b / f"{c}.json"
+        if not js.exists():
+            print(f"  {b} {c}: not cut before, skipped (needs a full align)", flush=True)
+            continue
+        d = json.loads(js.read_text(encoding="utf-8"))
+        old = {x["v"]: x for x in d["verses"]}
+        vs = [(v, t) for (bb, cc, v), t in verses if (bb, cc) == (b, c)]
+        diffs = sorted(t - old[v]["s"] for v, t in vs if v in old and STATUS.get((b, c, v)) == "heard" and old[v]["s"] > 0.5)
+        shift = diffs[len(diffs) // 2] if diffs else None
+        if shift is None or sum(abs(x - shift) < 0.05 for x in diffs) < max(3, len(diffs) // 2) or [v for v, _ in vs] != list(old):
+            print(f"  {b} {c}: paragraphs don't line up with the chapter file: left as it was", flush=True)
+            continue
+        dur = d["duration"]
+        new = []
+        for j, (v, t) in enumerate(vs):
+            s0 = round(min(max(0.0, t - shift), dur), 3)
+            e0 = round(max(0.0, vs[j + 1][1] - shift - 0.1), 3) if j + 1 < len(vs) else old[v]["e"]
+            x = {"v": v, "s": s0, "e": round(min(max(e0, s0), dur), 3)}
+            if STATUS.get((b, c, v)) == "between":
+                x["i"] = 1  # start placed between its neighbours, none of its words heard: no word highlight
+            new.append(x)
+        d["verses"] = new  # (word times go: word-times.py makes them again)
+        (out / b).mkdir(parents=True, exist_ok=True)
+        (out / b / f"{c}.json").write_text(json.dumps(d), encoding="utf-8")
+        n_ok += 1
+    if SETS[name].get("lv_id"):
+        lit_report(name, version, out, [k for k in chs if (out / k[0] / f"{k[1]}.json").exists()])
+    return f"{label}: re-timed {n_ok} of {len(chs)} chapters, {matched:.0%} of words matched"
+
+
 def lit_report(name, version, out, chs):
     """Per chapter: paragraphs with a heard start (the read-along gate: 85%+ highlights, under plays only)."""
     rep = OUT / "lit-report.csv"
@@ -628,8 +802,54 @@ def lit_report(name, version, out, chs):
         js = out / b / f"{c}.json"
         dur = json.loads(js.read_text(encoding="utf-8"))["duration"] if js.exists() else 0
         rows.append(f"{name},{version},{b},{c},{h},{n},{h / max(1, n):.3f},{dur:.1f},{'cut' if js.exists() else 'missing'}")
-        print(f"  {b} {c}: {h}/{n} paragraphs heard ({h / max(1, n):.0%}), {dur / 60:.1f} min", flush=True)
+        rec = sum(1 for (bb, cc, _v), st in STATUS.items() if (bb, cc) == (b, c) and st == "recovered")
+        btw = sum(1 for (bb, cc, _v), st in STATUS.items() if (bb, cc) == (b, c) and st == "between")
+        more = f" ({rec} recovered, {btw} placed between heard neighbours)" if rec or btw else ""
+        print(f"  {b} {c}: {h}/{n} paragraphs heard ({h / max(1, n):.0%}){more}, {dur / 60:.1f} min", flush=True)
     rep.write_text("set,version,book,chapter,heard,paragraphs,share,seconds,status\n" + "".join(r + "\n" for r in rows), encoding="utf-8")
+
+
+def book_words(name, it, version, mp3s, work_dir, rematch=False):
+    """A whole project as one recording (non-Bible works): its chapters and the joined transcript's words, timed on
+    _joined.mp3. With rematch, nothing is cut or transcribed: the cached transcripts and the _trim parts already made
+    give the same words (a part that is gone counts as its length, z - a: ~ms off, only used for re-timing)."""
+    per = [transcribe(m, SETS[name]["lang"]) for m in mp3s]
+    chs = which_chapters(version, it["books"], [w for ws in per for w in ws])
+    if not chs:
+        return [], []
+    # Keep only the book in each file: from the first word that matches our text to the last (runs of 3+
+    # matching words), so "This is a LibriVox recording…" and "End of section…" are left out (Skylar, Nov 14).
+    ref = [r[0] for r in ref_words(version, chs)]
+    hyp = [norm(w) for ws in per for w, _, _ in ws]
+    hit = set()
+    for blk in difflib.SequenceMatcher(a=ref, b=hyp, autojunk=False).get_matching_blocks():
+        if blk.size >= 3:
+            hit.update(range(blk.b, blk.b + blk.size))
+    trim = work_dir / it["ia"] / "_trim"
+    if not rematch:
+        trim.mkdir(parents=True, exist_ok=True)
+    words, parts, off, base = [], [], 0.0, 0
+    for k, (m, ws) in enumerate(zip(mp3s, per)):
+        idx = [i for i in range(len(ws)) if base + i in hit]
+        base += len(ws)
+        if not idx:
+            continue  # nothing of the book in this file (an introduction, or the credits)
+        a = max(0.0, ws[idx[0]][1] - 0.6)
+        z = (min(duration(m), ws[idx[-1]][2] + 0.8) if m.exists() else ws[idx[-1]][2] + 0.8)
+        part = trim / f"{k:03d}.mp3"
+        if not rematch:
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{a:.3f}", "-to", f"{z:.3f}", "-i", str(m), "-c:a", "libmp3lame", "-b:a", "64k", "-ac", "1", str(part)], check=True)
+        words += [(w, s0 - a + off, e0 - a + off) for w, s0, e0 in ws if a <= s0 and e0 <= z]
+        off += duration(part) if part.exists() else z - a
+        parts.append(part)
+    if not rematch:
+        lst = trim / "list.txt"
+        lst.write_text("".join(f"file '{p.name}'\n" for p in parts), encoding="utf-8")
+        # Re-encoded, not "-c copy": copying keeps every part's encoder padding (~40 ms each), so the joined
+        # file ran seconds longer than the word times say (the Quran: 4.4 s by the end, chapters cut early).
+        joined = work_dir / it["ia"] / "_joined.mp3"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c:a", "libmp3lame", "-b:a", "64k", "-ac", "1", str(joined)], check=True)
+    return chs, words
 
 
 def align_set(name: str, limit: int):
@@ -641,6 +861,8 @@ def align_set(name: str, limit: int):
     out = OUT / version / "librivox"
     work_dir = OUT / f"librivox-{name}"  # _trim parts and _joined.mp3 (with --out-root, not next to the sources)
     items = json.loads((src / "items.json").read_text(encoding="utf-8"))
+    if REMATCH and WORK == "bible":
+        raise SystemExit("--rematch: only for works matched as one recording (not the Bible sets)")
     log = []
     done = 0
     for it in items:
@@ -653,41 +875,17 @@ def align_set(name: str, limit: int):
             mp3s = [src / it["ia"] / f for f in it["files"]]
             joined = work_dir / it["ia"] / "_joined.mp3"
             mark = out / ".done" / (it["ia"] + ".txt")
+            if REMATCH:
+                if (CACHE / version / "librivox" / ".done" / (it["ia"] + ".txt")).exists():
+                    chs, words = book_words(name, it, version, mp3s, src, rematch=True)  # (the _trim parts made then)
+                    print(retime(name, version, out, chs, words, it["title"]) if chs else f"{it['title']}: no chapter found", flush=True)
+                continue
             if mark.exists() or not all(m.exists() for m in mp3s):
                 continue
-            per = [transcribe(m, SETS[name]["lang"]) for m in mp3s]
-            chs = which_chapters(version, it["books"], [w for ws in per for w in ws])
+            chs, words = book_words(name, it, version, mp3s, work_dir)
             if not chs:
                 line = f"{it['title']}: no chapter found"
             else:
-                # Keep only the book in each file: from the first word that matches our text to the last (runs of 3+
-                # matching words), so "This is a LibriVox recording…" and "End of section…" are left out (Skylar, Nov 14).
-                ref = [r[0] for r in ref_words(version, chs)]
-                hyp = [norm(w) for ws in per for w, _, _ in ws]
-                hit = set()
-                for blk in difflib.SequenceMatcher(a=ref, b=hyp, autojunk=False).get_matching_blocks():
-                    if blk.size >= 3:
-                        hit.update(range(blk.b, blk.b + blk.size))
-                trim = work_dir / it["ia"] / "_trim"
-                trim.mkdir(parents=True, exist_ok=True)
-                words, parts, off, base = [], [], 0.0, 0
-                for k, (m, ws) in enumerate(zip(mp3s, per)):
-                    idx = [i for i in range(len(ws)) if base + i in hit]
-                    base += len(ws)
-                    if not idx:
-                        continue  # nothing of the book in this file (an introduction, or the credits)
-                    a = max(0.0, ws[idx[0]][1] - 0.6)
-                    z = min(duration(m), ws[idx[-1]][2] + 0.8)
-                    part = trim / f"{k:03d}.mp3"
-                    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{a:.3f}", "-to", f"{z:.3f}", "-i", str(m), "-c:a", "libmp3lame", "-b:a", "64k", "-ac", "1", str(part)], check=True)
-                    words += [(w, s0 - a + off, e0 - a + off) for w, s0, e0 in ws if a <= s0 and e0 <= z]
-                    off += duration(part)
-                    parts.append(part)
-                lst = trim / "list.txt"
-                lst.write_text("".join(f"file '{p.name}'\n" for p in parts), encoding="utf-8")
-                # Re-encoded, not "-c copy": copying keeps every part's encoder padding (~40 ms each), so the joined
-                # file ran seconds longer than the word times say (the Quran: 4.4 s by the end, chapters cut early).
-                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c:a", "libmp3lame", "-b:a", "64k", "-ac", "1", str(joined)], check=True)
                 line = cut(name, version, out, joined, chs, words, it["title"])
             print(line, flush=True)
             mark.parent.mkdir(parents=True, exist_ok=True)
@@ -733,9 +931,13 @@ def main():
     ap.add_argument("--lit", action="store_true", help="every Library book in scripts/tts/librivox-lit.json")
     ap.add_argument("--engine", choices=["openai", "faster"], default="openai")
     ap.add_argument("--out-root", default="", help="write transcripts, chapters and reports here instead of .cache-audio")
+    ap.add_argument("--rematch", action="store_true", help="align only: re-time chapters already cut, from the cached transcripts (no Whisper, no cutting)")
+    ap.add_argument("--old-matcher", action="store_true", help="without the Nov 29 recovery of unheard paragraphs (to compare)")
     args = ap.parse_args()
-    global ENGINE, OUT
+    global ENGINE, OUT, REMATCH, RECOVER
     ENGINE = args.engine
+    REMATCH = args.rematch
+    RECOVER = not args.old_matcher
     if args.out_root:
         OUT = Path(args.out_root).resolve()
     if os.name == "nt":  # below-normal priority (ffmpeg inherits it): other programs share this PC

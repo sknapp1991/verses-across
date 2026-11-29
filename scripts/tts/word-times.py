@@ -209,7 +209,7 @@ def build(version: str, voice: str):
         for vi, v in enumerate(d["verses"]):
             idx = [ri for ri, r in enumerate(ref) if r[0] == vi]
             v.pop("w", None)
-            if not idx:
+            if not idx or v.get("i"):  # "i": its start was placed between its neighbours, none of its words heard
                 continue
             known = [(ref[ri][1], min(max(heard[ri], v["s"]), v["e"])) for ri in idx if ri in heard]
             # keep them in order (a word heard out of place is dropped)
