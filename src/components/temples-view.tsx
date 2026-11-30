@@ -757,6 +757,15 @@ const CONTENTS: [string, string][] = [
 
 export function TemplesView() {
   const goTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  // Links from other lab pages: the gate mounts this view after load, so the browser's own jump to the hash has
+  // already passed. Scroll to the section once it is on the page.
+  useEffect(() => {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    if (!hash) return;
+    const raf = requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ block: "start" }));
+    return () => cancelAnimationFrame(raf);
+  }, []);
   return (
     <main className="h-app overflow-y-auto bg-paper">
       <div className="mx-auto max-w-3xl space-y-8 px-4 py-8">

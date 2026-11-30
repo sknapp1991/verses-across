@@ -42,9 +42,15 @@ function useFounder(): boolean | null {
   return ok;
 }
 
-type Page = "index" | "garland" | "covenants" | "music" | "kingdoms" | "sin" | "characters" | "feasts" | "visions" | "temples" | "names" | "genealogies" | "women";
+type Page = "index" | "garland" | "covenants" | "music" | "kingdoms" | "sin" | "characters" | "feasts" | "visions" | "temples" | "names" | "genealogies" | "women" | "parables" | "angels" | "miracles";
 const load = (page: Page): Promise<ComponentType> =>
-  page === "women"
+  page === "miracles"
+    ? import("./miracles-view").then((m) => m.MiraclesView)
+    : page === "angels"
+    ? import("./angels-view").then((m) => m.AngelsView)
+    : page === "parables"
+    ? import("./parables-view").then((m) => m.ParablesView)
+    : page === "women"
     ? import("./women-view").then((m) => m.WomenView)
     : page === "genealogies"
     ? import("./genealogies-view").then((m) => m.GenealogiesView)

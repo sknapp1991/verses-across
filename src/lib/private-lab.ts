@@ -20,6 +20,9 @@ export const TEMPLES_PATH = `${PRIVATE_LAB_PATH}/temples`;
 export const NAMES_PATH = `${PRIVATE_LAB_PATH}/names`;
 export const GENEALOGIES_PATH = `${PRIVATE_LAB_PATH}/genealogies`;
 export const WOMEN_PATH = `${PRIVATE_LAB_PATH}/women`;
+export const PARABLES_PATH = `${PRIVATE_LAB_PATH}/parables`;
+export const ANGELS_PATH = `${PRIVATE_LAB_PATH}/angels`;
+export const MIRACLES_PATH = `${PRIVATE_LAB_PATH}/miracles`;
 
 /** The private lab's pages (its index lists them). */
 export const PRIVATE_PAGES = [
@@ -35,4 +38,7 @@ export const PRIVATE_PAGES = [
   { href: NAMES_PATH, title: "Names of God", note: "YHWH, Elohim, El Shaddai, the LORD of hosts and the rest: the Hebrew, what each name means, where it first appears, how often, how the KJV prints them, Exodus 34:6-7, the Greek of the New Testament, and the Qur'an's beautiful names side by side." },
   { href: GENEALOGIES_PATH, title: "Genealogies", note: "Adam to Noah and Shem to Abram with every age, the Table of Nations on the map, the twelve tribes and their land, David's line, the kings and priests, Matthew's and Luke's lists of Jesus' ancestors side by side, and the rolls of the returning exiles." },
   { href: WOMEN_PATH, title: "Women of the Bible", note: "Ninety women from Eve to Phoebe, named and unnamed: their stories from the text, firsts and onlys, a timeline, the women in Jesus' genealogy, women who spoke for God, at the cross and the tomb and in the early church, and the debated passages read side by side." },
+  { href: PARABLES_PATH, title: "Parables and teaching stories", note: "All of Jesus' parables sorted by theme, with the Gospel parallels, who heard them, the explanation the text gives and a key verse; Jotham's trees, Nathan's ewe lamb and the other Old Testament parables and fables; why Jesus taught in parables, and how they have been read." },
+  { href: ANGELS_PATH, title: "Angels and spiritual beings", note: "What the text says about angels, cherubim, seraphim and the living creatures, the angel of the LORD, Michael and Gabriel, every appearance in a table, the satan and Satan from Job to Revelation, demons and the exorcisms, art versus the text, and how Jewish, Christian and Muslim traditions read them." },
+  { href: MIRACLES_PATH, title: "Miracles", note: "Every miracle story from the flood to Malta by type (healing, casting out spirits, nature, provision, raising the dead, judgment, signs), who did it, who it was for and where, on the map; the three clusters, the Gospel parallels, John's seven signs, the Hebrew and Greek words, signs refused and false signs, and how Jewish, Christian, Muslim and modern readers see them." },
 ];

@@ -631,6 +631,18 @@ export function VisionsView() {
   };
   const goTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
+  // Links from other lab pages (#see-isaiah6, #prophets): the gate mounts this view after load, so the browser's own
+  // jump to the hash has already passed. Open the card if it is one, then scroll to it.
+  useEffect(() => {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    if (!hash) return;
+    let raf = requestAnimationFrame(() => {
+      if (hash.indexOf("see-") === 0) setOpen((s) => new Set(s).add(hash.slice(4)));
+      raf = requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ block: "start" }));
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   return (
     <main className="h-app overflow-y-auto bg-paper">
       <div className="mx-auto max-w-3xl space-y-8 px-4 py-8">
