@@ -42,9 +42,13 @@ function useFounder(): boolean | null {
   return ok;
 }
 
-type Page = "index" | "garland";
+type Page = "index" | "garland" | "covenants";
 const load = (page: Page): Promise<ComponentType> =>
-  page === "garland" ? import("./garland-view").then((m) => m.GarlandView) : import("./private-lab-index").then((m) => m.PrivateLabIndex);
+  page === "garland"
+    ? import("./garland-view").then((m) => m.GarlandView)
+    : page === "covenants"
+      ? import("./covenants-view").then((m) => m.CovenantsView)
+      : import("./private-lab-index").then((m) => m.PrivateLabIndex);
 
 export function FounderGate({ page }: { page: Page }) {
   const ok = useFounder();

@@ -9,6 +9,10 @@
 export const PRIVATE_LAB_SEGMENT = "lab-2bvjqjqxkt0k";
 export const PRIVATE_LAB_PATH = `/${PRIVATE_LAB_SEGMENT}`;
 export const GARLAND_PATH = `${PRIVATE_LAB_PATH}/garland`;
+export const COVENANTS_PATH = `${PRIVATE_LAB_PATH}/covenants`;
 
 /** The private lab's pages (its index lists them). */
-export const PRIVATE_PAGES = [{ href: GARLAND_PATH, title: "Garland", note: "A garland you dress with your XP: leaves, flowers, ribbons and the verses you love. Levels unlock more." }];
+export const PRIVATE_PAGES = [
+  { href: GARLAND_PATH, title: "Garland", note: "A garland you dress with your XP: leaves, flowers, ribbons and the verses you love. Levels unlock more." },
+  { href: COVENANTS_PATH, title: "Covenants", note: "Every covenant from the garden to the new covenant: promises, signs, ceremonies, the key words, and how Jewish, Christian and Muslim readers see them." },
+];
