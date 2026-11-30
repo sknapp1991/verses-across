@@ -1,73 +1,50 @@
 "use client";
 /**
- * The private lab index's "Web" view (my brother, hub f2aa834b): the lab pages as soft floating shapes, joined where
- * the pages really link to each other (src/lib/private-lab-web.ts, built by scripts/build-lab-web.mts) plus a few dashed
- * thematic links.
+ * The private lab index's picture views (my brother, hub f2aa834b): Web plus eight more (Constellation, Orbit,
+ * Timeline river, Map, Tree of life, Theme clouds, Bookshelf, Bloom). This is the one shared engine; each view only
+ * supplies target layouts (src/lib/private-lab-layouts.ts), an optional background (private-lab-decor.tsx) and,
+ * optionally, its own formations for the Morph cycle. Links come from src/lib/private-lab-web.ts (built by
+ * scripts/build-lab-web.mts), solid for real links and dashed for themes.
  *
  * How it moves (all built in, no library):
- * - "web" layout: a Fruchterman-Reingold style force layout run once per canvas size (repulsion, springs scaled to the
- *   canvas, a weak pull to the centre, spacing that allows for labels). Garland (a game, no study links) goes to the
- *   most open spot on the edge.
- * - formations (Morph on): every 10 s the targets ease over ~3.5 s between the web, a loose ring, a spiral and a soft
- *   wave, then float there. Paused while dragging or while a page is selected.
+ * - formations (Morph on): every 10 s the targets ease over ~3.5 s to the view's next formation, then float there.
+ *   Paused while dragging or while a page is selected (a change the user asked for, like a new sun, still finishes).
+ *   Switching views eases the shapes from where they are to the new view.
+ * - turning: a view may slowly turn (Orbit's rings, Bloom's slow rotation) or sway (the tree); it stands still with
+ *   Morph off, while a page is selected, and in reduced motion.
  * - floating: each node wanders around its target on a sum of slow sines with random phases (a few % of the canvas),
  *   pulled by soft springs with water-like damping; links between neighbours tug loosely, and nodes keep their spacing.
  * - shapes: each node is a blob (8 radial points joined by smooth cubic curves) whose radii breathe on their own slow
- *   sines (frozen when Morph is off); a selected node smooths toward a circle and grows a little. Garland is a flower.
- * Positions and outlines are written straight to the SVG from requestAnimationFrame (no React render per frame); the
- * loop pauses when the tab is hidden or the view is off-screen. Reduced motion: static shapes, no drift or morph.
+ *   sines (frozen when Morph is off); a selected node smooths toward a circle and grows a little. Garland (the game) is
+ *   a flower in every view. On the Bookshelf the shapes become upright book spines with their titles up the spine.
+ * Positions, outlines and the background's moving parts are written straight to the SVG from one requestAnimationFrame
+ * loop (no React render per frame); it pauses when the tab is hidden or the view is off-screen. Reduced motion: static
+ * shapes and layouts, no drift, morph, turning or twinkle.
  *
- * The preview sits in a side column on wide screens and under the canvas otherwise, never over the web.
+ * The preview sits in a side column on wide screens and under the canvas otherwise, never over the shapes.
  * Phone: tall canvas, 44 px hit areas, tap highlights and a second tap opens, minor labels only when highlighted.
  * Desktop: hover highlights (with a grace period to reach the preview), a click opens. Keyboard: Tab through the nodes
- * (focus highlights, with a visible ring), Enter opens. Safari 15.6 safe (no newer APIs), theme tokens only.
+ * (focus highlights, with a visible ring), Enter opens. Orbit: picking another page makes it the sun first.
+ * Safari 15.6 safe (no newer APIs), theme tokens only.
  */
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { PRIVATE_PAGES } from "@/lib/private-lab";
-import { LAB_EDGES } from "@/lib/private-lab-web";
-
-const SHORT: Record<string, string> = {
-  garland: "Garland",
-  covenants: "Covenants",
-  music: "Music",
-  kingdoms: "Kingdoms",
-  sin: "Sin",
-  visions: "Visions",
-  characters: "People",
-  feasts: "Feasts",
-  temples: "Temples",
-  names: "Names of God",
-  genealogies: "Genealogies",
-  women: "Women",
-  parables: "Parables",
-  angels: "Angels",
-  miracles: "Miracles",
-  "daily-life": "Daily life",
-  numbers: "Numbers",
-  battles: "Battles",
-};
-
-const GAME = "garland";
-const PAGES = PRIVATE_PAGES.map((p) => {
-  const id = p.href.slice(p.href.lastIndexOf("/") + 1);
-  const short = SHORT[id] ?? p.title;
-  return { ...p, id, short, label: id === GAME ? `${short} (game)` : short };
-});
-const N = PAGES.length;
-const INDEX = new Map(PAGES.map((p, i) => [p.id, i]));
-const EDGES = LAB_EDGES.filter((e) => INDEX.has(e.a) && INDEX.has(e.b)).map((e) => ({ ...e, i: INDEX.get(e.a)!, j: INDEX.get(e.b)! }));
-const NEIGHBOURS = PAGES.map((_, n) => new Set(EDGES.filter((e) => e.i === n || e.j === n).map((e) => (e.i === n ? e.j : e.i))));
-const DEGREE = NEIGHBOURS.map((s) => s.size);
-const GAME_I = INDEX.get(GAME) ?? -1;
-
-const radiusOf = (i: number, phone: boolean) => (i === GAME_I ? 14 : 9 + Math.min(DEGREE[i], 12) * 1.5) * (phone ? 0.85 : 1);
-/** Phone hides the labels of lightly linked pages until they are highlighted, so labels don't pile up. */
-const labelAlways = (i: number, phone: boolean) => !phone || DEGREE[i] >= 4 || i === GAME_I;
-const labelHalf = (i: number, phone: boolean) => PAGES[i].label.length * (phone ? 3.1 : 3.4);
-/** Outer size of a shape relative to its radius when selected (the rings and labels sit outside this). */
-const GROW = 1.15;
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import {
+  GROW,
+  LAYOUTS,
+  VIEW_STYLE,
+  bottomOf,
+  labelAlways,
+  nodeSizes,
+  radiusOf,
+  rotated,
+  topOf,
+  type Formation,
+  type Pt,
+} from "@/lib/private-lab-layouts";
+import { DEGREE, EDGES, GAME_I, MOST_LINKED, N, NEIGHBOURS, PAGES, VIEWS, placedLine, type CanvasView } from "@/lib/private-lab-views";
+import { LabDecor, type DecorTick } from "./private-lab-decor";
 
 const BLOB_POINTS = 8;
 const FLOWER_POINTS = 10;
@@ -75,10 +52,7 @@ const HOLD_MS = 6500; // float time after a change; with MORPH_MS a new formatio
 const MORPH_MS = 3500;
 const GRACE_MS = 800;
 const HOVER_DELAY_MS = 150;
-const SEQUENCE = ["web", "ring", "web", "spiral", "web", "wave"] as const;
-type Formation = (typeof SEQUENCE)[number];
-type Pt = { x: number; y: number };
-type Size = { w: number; h: number; phone: boolean };
+type Size = { w: number; h: number; phone: boolean; tall: boolean };
 type SimNode = {
   x: number;
   y: number;
@@ -102,11 +76,12 @@ type SimNode = {
   bp: number[];
   /** 0 = organic, 1 = smooth and grown (selected) */
   smooth: number;
+  /** 0 = blob, 1 = book spine (half width sw, half height sh) */
+  spine: number;
+  sw: number;
+  sh: number;
 };
-type Sim = { nodes: SimNode[]; w: number; h: number; phone: boolean };
-/** Vertical room a node needs: its grown shape plus the focus ring above, its label below. */
-const topOf = (n: { r: number }) => n.r * GROW + 12;
-const bottomOf = (n: { r: number }, h: number) => h - n.r * GROW - 26;
+type Sim = { nodes: SimNode[]; w: number; h: number; view: CanvasView; base: Pt[]; turn: number };
 
 const ease = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
 
@@ -123,157 +98,62 @@ function smoothPath(xs: number[], ys: number[]): string {
   return `${d}Z`;
 }
 
-/** The node's outline at time t (amp 0 = a circle). Garland is a flower with alternating petals. */
+/** A circle as a path (the rings start round; the frame loop turns them square round a book spine). */
+const ringD = (r: number) => `M${-r} 0A${r} ${r} 0 1 0 ${r} 0A${r} ${r} 0 1 0 ${-r} 0Z`;
+
+/** A book spine: a rectangle with softly rounded corners. */
+function spinePath(sw: number, sh: number): string {
+  const r = Math.min(4, sw * 0.4);
+  const f = (n: number) => n.toFixed(1);
+  return `M${f(-sw + r)} ${f(-sh)}H${f(sw - r)}Q${f(sw)} ${f(-sh)} ${f(sw)} ${f(-sh + r)}V${f(sh - r)}Q${f(sw)} ${f(sh)} ${f(sw - r)} ${f(sh)}H${f(-sw + r)}Q${f(-sw)} ${f(sh)} ${f(-sw)} ${f(sh - r)}V${f(-sh + r)}Q${f(-sw)} ${f(-sh)} ${f(-sw + r)} ${f(-sh)}Z`;
+}
+
+/** The node's outline at time t (amp 0 = a circle). Garland is a flower with alternating petals; on the shelf a spine. */
 function shapeOf(i: number, node: SimNode, t: number, amp: number): string {
+  const grow = 1 + (GROW - 1) * node.smooth;
+  const sp = node.spine;
+  if (sp > 0.985) return spinePath(node.sw * (1 + (grow - 1) * 0.5), node.sh * (1 + (grow - 1) * 0.3));
   const flower = i === GAME_I;
   const n = flower ? FLOWER_POINTS : BLOB_POINTS;
   const xs: number[] = [];
   const ys: number[] = [];
-  const grow = 1 + (GROW - 1) * node.smooth;
   for (let k = 0; k < n; k++) {
     const a = (k / n) * Math.PI * 2 + (flower ? t * 0.00004 : 0);
     const petal = flower ? (k % 2 ? 0.7 + 0.15 * node.smooth : 1) : 1;
     const rr = node.r * grow * petal * (1 + amp * Math.sin(t * node.bf[k] + node.bp[k]));
-    xs.push(Math.cos(a) * rr);
-    ys.push(Math.sin(a) * rr);
+    let x = Math.cos(a) * rr;
+    let y = Math.sin(a) * rr;
+    if (sp > 0) {
+      // the matching point on the spine's outline (the unit square's, stretched)
+      const c = Math.cos((k / n) * Math.PI * 2);
+      const s = Math.sin((k / n) * Math.PI * 2);
+      const m = Math.max(Math.abs(c), Math.abs(s));
+      x += ((c / m) * node.sw - x) * sp;
+      y += ((s / m) * node.sh - y) * sp;
+    }
+    xs.push(x);
+    ys.push(y);
   }
   return smoothPath(xs, ys);
 }
 
-/** Target positions for every formation at this size. */
-function formations(w: number, h: number, nodes: SimNode[], phone: boolean): Record<Formation, Pt[]> {
-  const cx = w / 2;
-  const cy = h / 2;
-  const padX = Math.max(...nodes.map((n) => n.padX));
-  const padTop = Math.max(...nodes.map((n) => n.r)) * GROW + 10;
-  const padBottom = padTop + 18;
-  const clampX = (x: number, n: SimNode) => Math.min(w - n.padX, Math.max(n.padX, x));
-  const clampY = (y: number, n: SimNode) => Math.min(bottomOf(n, h), Math.max(topOf(n), y));
-
-  // the web: force layout of the linked pages
-  const k = 0.95 * Math.sqrt((w * h) / N);
-  const pos: Pt[] = PAGES.map((_, i) => {
-    const a = (i / N) * Math.PI * 2;
-    return { x: cx + Math.cos(a) * w * 0.3, y: cy + Math.sin(a) * h * 0.3 };
-  });
-  const free = PAGES.map((_, i) => i !== GAME_I);
-  let temp = Math.max(w, h) / 6;
-  for (let it = 0; it < 420; it++) {
-    const dx = new Array<number>(N).fill(0);
-    const dy = new Array<number>(N).fill(0);
-    for (let i = 0; i < N; i++) {
-      if (!free[i]) continue;
-      for (let j = i + 1; j < N; j++) {
-        if (!free[j]) continue;
-        let ex = pos[i].x - pos[j].x;
-        let ey = pos[i].y - pos[j].y;
-        if (ex * ex + ey * ey < 1) {
-          ex = Math.cos(i * 7 + j) || 0.5;
-          ey = Math.sin(i * 7 + j) || 0.5;
-        }
-        const d = Math.max(Math.sqrt(ex * ex + ey * ey), 1);
-        let f = (k * k) / d;
-        const min = nodes[i].cr + nodes[j].cr;
-        if (d < min) f += (min - d) * 2;
-        dx[i] += (ex / d) * f;
-        dy[i] += (ey / d) * f;
-        dx[j] -= (ex / d) * f;
-        dy[j] -= (ey / d) * f;
-      }
-    }
-    for (const e of EDGES) {
-      if (!free[e.i] || !free[e.j]) continue;
-      const ex = pos[e.i].x - pos[e.j].x;
-      const ey = pos[e.i].y - pos[e.j].y;
-      const d = Math.max(Math.sqrt(ex * ex + ey * ey), 1);
-      const f = ((d * d) / k) * (e.kind === "thematic" ? 0.5 : 1);
-      dx[e.i] -= (ex / d) * f;
-      dy[e.i] -= (ey / d) * f;
-      dx[e.j] += (ex / d) * f;
-      dy[e.j] += (ey / d) * f;
-    }
-    for (let i = 0; i < N; i++) {
-      if (!free[i]) continue;
-      dx[i] += (cx - pos[i].x) * 0.02 * (k / 40);
-      dy[i] += (cy - pos[i].y) * 0.02 * (k / 40);
-      const len = Math.max(Math.sqrt(dx[i] * dx[i] + dy[i] * dy[i]), 0.01);
-      const step = Math.min(len, temp);
-      pos[i] = { x: clampX(pos[i].x + (dx[i] / len) * step, nodes[i]), y: clampY(pos[i].y + (dy[i] / len) * step, nodes[i]) };
-    }
-    temp = Math.max(temp * 0.985, 1);
-  }
-  // Garland: the spot on the edge (away from the corners) farthest from every other page
-  if (GAME_I >= 0) {
-    const g = nodes[GAME_I];
-    const x0 = g.padX + 4;
-    const x1 = w - g.padX - 4;
-    const y0 = g.r * GROW + 12;
-    const y1 = h - g.r * GROW - 30;
-    let best: Pt = { x: cx, y: y0 };
-    let bestD = -1;
-    for (let s = 0; s <= 16; s++) {
-      const u = 0.12 + (0.76 * s) / 16;
-      for (const c of [
-        { x: x0 + (x1 - x0) * u, y: y0 },
-        { x: x0 + (x1 - x0) * u, y: y1 },
-        { x: x0, y: y0 + (y1 - y0) * u },
-        { x: x1, y: y0 + (y1 - y0) * u },
-      ]) {
-        let m = Infinity;
-        for (let i = 0; i < N; i++) if (i !== GAME_I) m = Math.min(m, Math.hypot(c.x - pos[i].x, c.y - pos[i].y));
-        if (m > bestD) {
-          bestD = m;
-          best = c;
-        }
-      }
-    }
-    pos[GAME_I] = best;
-  }
-
-  // a loose ring, in the web's angular order (so the morph doesn't cross over itself)
-  const rx = w / 2 - padX;
-  const ry = h / 2 - padBottom;
-  const angleOrder = PAGES.map((_, i) => i).sort((a, b) => Math.atan2(pos[a].y - cy, pos[a].x - cx) - Math.atan2(pos[b].y - cy, pos[b].x - cx));
-  const ring: Pt[] = new Array<Pt>(N);
-  angleOrder.forEach((i, s) => {
-    const a = (s / N) * Math.PI * 2 - Math.PI / 2;
-    ring[i] = { x: clampX(cx + Math.cos(a) * rx, nodes[i]), y: clampY(cy + Math.sin(a) * ry, nodes[i]) };
-  });
-
-  // a spiral: the most linked pages at the centre
-  const byDegree = PAGES.map((_, i) => i).sort((a, b) => DEGREE[b] - DEGREE[a]);
-  const spiral: Pt[] = new Array<Pt>(N);
-  byDegree.forEach((i, s) => {
-    const q = Math.sqrt(s / (N - 1)); // even spacing along the arm
-    const u = 0.1 + 0.9 * q;
-    const a = q * Math.PI * 2 * 1.6 - Math.PI / 2;
-    spiral[i] = { x: clampX(cx + Math.cos(a) * rx * u, nodes[i]), y: clampY(cy + Math.sin(a) * ry * u, nodes[i]) };
-  });
-
-  // a soft wave along the longer side, alternating sides so labels don't touch
-  const along = PAGES.map((_, i) => i).sort((a, b) => (phone ? pos[a].y - pos[b].y : pos[a].x - pos[b].x));
-  const wave: Pt[] = new Array<Pt>(N);
-  along.forEach((i, s) => {
-    const u = s / (N - 1);
-    const swing = Math.sin(u * Math.PI * 2.5);
-    const side = s % 2 ? 1 : -1;
-    wave[i] = phone
-      ? { x: clampX(cx + swing * rx * 0.45 + side * rx * 0.4, nodes[i]), y: clampY(padTop + u * (h - padTop - padBottom), nodes[i]) }
-      : { x: clampX(padX + u * (w - 2 * padX), nodes[i]), y: clampY(cy + swing * ry * 0.55 + side * ry * 0.3, nodes[i]) };
-  });
-
-  return { web: pos, ring, spiral, wave };
-}
-
-export function PrivateLabWeb({ morph = true }: { morph?: boolean }) {
+export function PrivateLabWeb({ view = "web", morph = true }: { view?: CanvasView; morph?: boolean }) {
   const router = useRouter();
+  const style = VIEW_STYLE[view];
+  const info = VIEWS.find((v) => v.id === view);
   const wrap = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const nodeEls = useRef<(SVGGElement | null)[]>([]);
   const shapeEls = useRef<(SVGPathElement | null)[]>([]);
+  const labelEls = useRef<(SVGTextElement | null)[]>([]);
+  const selRing = useRef<SVGPathElement>(null);
+  const focusRing = useRef<SVGPathElement>(null);
+  const ringedRef = useRef<number | null>(null);
   const edgeEls = useRef<(SVGLineElement | null)[]>([]);
+  const decorTick = useRef<DecorTick | null>(null);
   const sim = useRef<Sim | null>(null);
   const wake = useRef<() => void>(() => {});
+  const toggleBud = useRef<() => void>(() => {});
   const drag = useRef<{ i: number; pointer: number; sx: number; sy: number; moved: boolean; type: string } | null>(null);
   const activeRef = useRef<number | null>(null);
   const morphRef = useRef(morph);
@@ -283,13 +163,26 @@ export function PrivateLabWeb({ morph = true }: { morph?: boolean }) {
   const [ringed, setRinged] = useState<number | null>(null); // keyboard focus (focus-visible), shown apart from hover
   const [coarse, setCoarse] = useState(false);
   const [canHover, setCanHover] = useState(true);
+  const [focus, setFocus] = useState(MOST_LINKED); // the Orbit view's sun
   const hoverTimer = useRef(0);
   const panel = useRef<HTMLElement>(null);
+  const orbit = view === "orbit";
+  const focusKey = orbit ? focus : -1;
+  const tall = style.tall;
 
   useEffect(() => {
     activeRef.current = active;
     wake.current();
   }, [active]);
+  useEffect(() => {
+    ringedRef.current = ringed;
+    wake.current();
+  }, [ringed]);
+  // a new view starts with nothing selected
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the view prop changed: drop the old selection
+    setActive(null);
+  }, [view]);
   useEffect(() => {
     morphRef.current = morph;
     wake.current();
@@ -305,9 +198,11 @@ export function PrivateLabWeb({ morph = true }: { morph?: boolean }) {
       if (!(w >= 100)) return; // not laid out yet (or hidden)
       const phone = w < 640;
       const vh = window.innerHeight || 700;
-      const h = Math.round(phone ? Math.min(640, Math.max(420, vh * 0.7)) : Math.min(vh * 0.8, Math.max(480, w * 0.62)));
+      const h = Math.round(
+        phone ? (tall ? Math.min(680, Math.max(500, vh * 0.78)) : Math.min(640, Math.max(420, vh * 0.7))) : Math.min(vh * 0.8, Math.max(480, w * 0.62)),
+      );
       // a phone's address bar changes the height while scrolling: ignore small height changes
-      setSize((s) => (s && s.w === w && Math.abs(s.h - h) < 80 ? s : { w, h, phone }));
+      setSize((s) => (s && s.w === w && s.tall === tall && Math.abs(s.h - h) < 80 ? s : { w, h, phone, tall }));
     };
     const later = () => {
       window.clearTimeout(timer);
@@ -323,146 +218,222 @@ export function PrivateLabWeb({ morph = true }: { morph?: boolean }) {
       ro?.disconnect();
       window.removeEventListener("resize", later);
     };
-  }, []);
+  }, [tall]);
 
-  // the motion: rebuilt for each size, keeping the old positions scaled when resizing
+  // the view's layout for this size (and, on Orbit, this sun)
+  const layout = useMemo(() => {
+    if (!size) return null;
+    const sizes = nodeSizes(size.phone, style.allLabels);
+    return { ...size, sizes, L: LAYOUTS[view]({ w: size.w, h: size.h, phone: size.phone, sizes, focus: focusKey < 0 ? MOST_LINKED : focusKey }) };
+  }, [size, view, focusKey, style.allLabels]);
+
+  // the motion: rebuilt for each layout, easing from where the shapes are now
   useLayoutEffect(() => {
-    if (!size) return;
-    const { w, h, phone } = size;
+    if (!layout) return;
+    const { w, h, sizes, L } = layout;
     const prev = sim.current;
     const motionQuery = typeof window.matchMedia === "function" ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
     let reduced = !!motionQuery && motionQuery.matches;
     const rnd = (lo: number, hi: number) => lo + Math.random() * (hi - lo);
+    const sx = prev ? w / prev.w : 1;
+    const sy = prev ? h / prev.h : 1;
     const nodes: SimNode[] = PAGES.map((_, i) => {
-      const r = radiusOf(i, phone);
-      const half = labelHalf(i, phone);
+      const { r, cr, padX } = sizes[i];
       const old = prev?.nodes[i];
       const pts = i === GAME_I ? FLOWER_POINTS : BLOB_POINTS;
       return {
-        x: old && prev ? (old.x / prev.w) * w : w / 2,
-        y: old && prev ? (old.y / prev.h) * h : h / 2,
+        x: old ? old.x * sx : w / 2,
+        y: old ? old.y * sy : h / 2,
         vx: 0,
         vy: 0,
         r,
-        cr: r * GROW + 10 + (labelAlways(i, phone) ? half * 0.7 : 0),
-        padX: Math.max(r * GROW, half) + 8, // hidden phone labels still show when highlighted
+        cr,
+        padX,
         held: false,
         ox: 0,
         oy: 0,
         gx: 0,
         gy: 0,
-        wf: [rnd(0.00022, 0.00034), rnd(0.00011, 0.00019), rnd(0.0002, 0.00031), rnd(0.0001, 0.00017)],
-        wp: [rnd(0, 6.28), rnd(0, 6.28), rnd(0, 6.28), rnd(0, 6.28)],
-        bf: Array.from({ length: pts }, () => rnd(0.0006, 0.0013)),
-        bp: Array.from({ length: pts }, () => rnd(0, 6.28)),
+        wf: old ? old.wf : [rnd(0.00022, 0.00034), rnd(0.00011, 0.00019), rnd(0.0002, 0.00031), rnd(0.0001, 0.00017)],
+        wp: old ? old.wp : [rnd(0, 6.28), rnd(0, 6.28), rnd(0, 6.28), rnd(0, 6.28)],
+        bf: old ? old.bf : Array.from({ length: pts }, () => rnd(0.0006, 0.0013)),
+        bp: old ? old.bp : Array.from({ length: pts }, () => rnd(0, 6.28)),
         smooth: old ? old.smooth : 0,
+        spine: old ? old.spine : 0,
+        sw: old ? old.sw : r,
+        sh: old ? old.sh : r,
       };
     });
-    const s: Sim = { nodes, w, h, phone };
+    const F = L.formations;
+    const SEQ = L.sequence;
+    const home = F[SEQ[0]];
+    const sameView = !!prev && prev.view === view;
+    for (const el of labelEls.current) el?.removeAttribute("data-mode"); // re-place every title on the first draw
+    const s: Sim = { nodes, w, h, view, base: [], turn: sameView ? prev.turn : 0 };
     sim.current = s;
-    const F = formations(w, h, nodes, phone);
-    if (!prev)
-      for (let i = 0; i < N; i++) {
-        nodes[i].x = nodes[i].gx = F.web[i].x;
-        nodes[i].y = nodes[i].gy = F.web[i].y;
-      }
 
     // formation state
-    let base: Pt[] = F.web.map((p) => ({ ...p }));
-    let from: Pt[] = base;
-    let to: Pt[] = base;
-    let toName: Formation = "web";
-    let progress = 1;
+    let to: Formation = home;
+    let toName = SEQ[0];
+    let from: Pt[] = prev ? prev.base.map((p) => ({ x: p.x * sx, y: p.y * sy })) : home.pts.map((p) => ({ ...p }));
+    let progress = prev && !reduced ? 0 : 1; // reduced motion: no fly-over, the new layout just appears
+    let forced = true; // the first ease into a view or a new sun runs even while a page is selected
     let held = 0;
     let step = 0;
-    const begin = (name: Formation) => {
-      from = base.map((p) => ({ ...p }));
+    let wasMorph = morphRef.current;
+    let clock = 0;
+    const cur: Pt[] = from.map((p) => ({ ...p }));
+    s.base = cur;
+    const angles = new Array<number>(N).fill(0);
+    let sway = 0;
+    const setSpines = (f: Formation) => {
+      if (!f.spine) return;
+      for (let i = 0; i < N; i++) {
+        nodes[i].sw = f.spine[i].w;
+        nodes[i].sh = f.spine[i].h;
+      }
+    };
+    setSpines(to);
+    if (!prev)
+      for (let i = 0; i < N; i++) {
+        nodes[i].x = nodes[i].gx = cur[i].x;
+        nodes[i].y = nodes[i].gy = cur[i].y;
+        if (to.spine) nodes[i].spine = 1;
+      }
+    const begin = (name: string, user = false) => {
+      from = cur.map((p) => ({ ...p }));
       to = F[name];
       toName = name;
-      progress = 0;
+      progress = reduced ? 1 : 0;
       held = 0;
+      forced = user;
+      setSpines(to);
       for (const n of nodes) n.ox = n.oy = 0;
     };
+    toggleBud.current = () => {
+      const next = toName === "bud" ? "bloom" : "bud";
+      if (!F[next]) return;
+      step = Math.max(0, SEQ.indexOf(next));
+      begin(next, true);
+      wake.current();
+    };
 
-    const ampX = w * (phone ? 0.03 : 0.028);
+    const ampX = w * (layout.phone ? 0.03 : 0.028);
     const ampY = h * 0.03;
     const clampNode = (n: SimNode) => {
+      if (n.spine > 0.5) {
+        // a book: keep the whole spine inside
+        n.x = Math.min(w - n.sw - 4, Math.max(n.sw + 4, n.x));
+        n.y = Math.min(h - n.sh - 4, Math.max(n.sh + 4, n.y));
+        return;
+      }
       n.x = Math.min(w - n.padX, Math.max(n.padX, n.x));
       n.y = Math.min(bottomOf(n, h), Math.max(topOf(n), n.y));
     };
-    const target = (i: number, t: number): Pt => {
+    const target = (i: number, t: number, drift: number): Pt => {
       const n = nodes[i];
-      const calm = reduced ? 0 : 1 - 0.85 * n.smooth; // the selected node holds still enough to read and click
-      n.gx = base[i].x + calm * ampX * (Math.sin(t * n.wf[0] + n.wp[0]) * 0.65 + Math.sin(t * n.wf[1] + n.wp[1]) * 0.35);
-      n.gy = base[i].y + calm * ampY * (Math.sin(t * n.wf[2] + n.wp[2]) * 0.65 + Math.sin(t * n.wf[3] + n.wp[3]) * 0.35);
+      const calm = reduced ? 0 : drift * (1 - 0.85 * n.smooth); // the selected node holds still enough to read and click
+      n.gx = cur[i].x + calm * ampX * (Math.sin(t * n.wf[0] + n.wp[0]) * 0.65 + Math.sin(t * n.wf[1] + n.wp[1]) * 0.35);
+      n.gy = cur[i].y + calm * ampY * (Math.sin(t * n.wf[2] + n.wp[2]) * 0.65 + Math.sin(t * n.wf[3] + n.wp[3]) * 0.35);
       return { x: n.gx + n.ox, y: n.gy + n.oy };
     };
 
     let last = 0;
     let energy = 1;
+    let live = false; // moving and not held still by a selection or a drag (the background's twinkle and ripple)
     const tickAll = (t: number, dt: number) => {
       const paused = !!drag.current || activeRef.current !== null;
+      const moving = !reduced && morphRef.current;
+      live = moving && !paused;
+      if (moving && !paused) {
+        clock += dt;
+        if (to.spin) s.turn += dt;
+      }
       // formations
+      if (morphRef.current) wasMorph = true;
+      else if (wasMorph) {
+        wasMorph = false;
+        if (toName !== SEQ[0]) {
+          step = 0;
+          begin(SEQ[0]);
+        }
+      }
       if (progress < 1) {
-        if (!paused) progress = Math.min(1, progress + dt / MORPH_MS);
-        const e = ease(progress);
-        base = from.map((p, i) => ({ x: p.x + (to[i].x - p.x) * e, y: p.y + (to[i].y - p.y) * e }));
-      } else if (!reduced && morphRef.current) {
+        if (!paused || forced) progress = Math.min(1, progress + dt / MORPH_MS);
+      } else if (moving && SEQ.length > 1) {
         held = paused ? 0 : held + dt; // after a pause, float a full while before the next change
         if (held > HOLD_MS) {
-          step = (step + 1) % SEQUENCE.length;
-          begin(SEQUENCE[step]);
+          step = (step + 1) % SEQ.length;
+          begin(SEQ[step]);
         }
-      } else if (!morphRef.current && toName !== "web") {
-        step = 0;
-        begin("web");
+      }
+      const e = ease(progress);
+      const rot = L.rotate;
+      const sw = L.sway;
+      sway = sw && !reduced ? sw.amp * Math.sin(clock * 0.0007) : 0;
+      for (let i = 0; i < N; i++) {
+        angles[i] = rot ? s.turn * rot.rates[i] : 0;
+        let p = to.pts[i];
+        if (rot && angles[i]) p = rotated(p, rot, angles[i]);
+        if (sw && sway) p = rotated(p, { cx: sw.cx, cy: sw.cy, sx: 1, sy: 1 }, sway);
+        cur[i].x = from[i].x + (p.x - from[i].x) * e;
+        cur[i].y = from[i].y + (p.y - from[i].y) * e;
       }
       // forces: pull to the floating target, loose links, spacing
       const k = dt / 16.7;
+      const drift = to.drift ?? 1;
+      const spacing = to.spacing ?? 1;
       const fx = new Array<number>(N).fill(0);
       const fy = new Array<number>(N).fill(0);
       for (let i = 0; i < N; i++) {
-        const g = target(i, t);
+        const g = target(i, t, drift);
         fx[i] += (g.x - nodes[i].x) * 0.012;
         fy[i] += (g.y - nodes[i].y) * 0.012;
       }
-      for (const e of EDGES) {
-        const a = nodes[e.i];
-        const b = nodes[e.j];
+      for (const ed of EDGES) {
+        const a = nodes[ed.i];
+        const b = nodes[ed.j];
         const ex = b.x - a.x;
         const ey = b.y - a.y;
         const d = Math.max(Math.sqrt(ex * ex + ey * ey), 1);
-        const rest = Math.hypot(base[e.j].x + b.ox - base[e.i].x - a.ox, base[e.j].y + b.oy - base[e.i].y - a.oy);
+        const rest = Math.hypot(cur[ed.j].x + b.ox - cur[ed.i].x - a.ox, cur[ed.j].y + b.oy - cur[ed.i].y - a.oy);
         const f = (d - rest) * 0.003;
-        fx[e.i] += (ex / d) * f;
-        fy[e.i] += (ey / d) * f;
-        fx[e.j] -= (ex / d) * f;
-        fy[e.j] -= (ey / d) * f;
+        fx[ed.i] += (ex / d) * f;
+        fy[ed.i] += (ey / d) * f;
+        fx[ed.j] -= (ex / d) * f;
+        fy[ed.j] -= (ey / d) * f;
       }
-      for (let i = 0; i < N; i++) {
-        for (let j = i + 1; j < N; j++) {
-          let ex = nodes[j].x - nodes[i].x;
-          let ey = nodes[j].y - nodes[i].y;
-          if (ex * ex + ey * ey < 1) {
-            ex = Math.cos(i * 7 + j) || 0.5;
-            ey = Math.sin(i * 7 + j) || 0.5;
+      if (spacing > 0)
+        for (let i = 0; i < N; i++) {
+          for (let j = i + 1; j < N; j++) {
+            let ex = nodes[j].x - nodes[i].x;
+            let ey = nodes[j].y - nodes[i].y;
+            if (ex * ex + ey * ey < 1) {
+              ex = Math.cos(i * 7 + j) || 0.5;
+              ey = Math.sin(i * 7 + j) || 0.5;
+            }
+            const d = Math.sqrt(ex * ex + ey * ey);
+            const min = (nodes[i].cr + nodes[j].cr) * spacing;
+            if (d >= min) continue;
+            const f = (min - d) * 0.03;
+            fx[i] -= (ex / d) * f;
+            fy[i] -= (ey / d) * f;
+            fx[j] += (ex / d) * f;
+            fy[j] += (ey / d) * f;
           }
-          const d = Math.sqrt(ex * ex + ey * ey);
-          const min = nodes[i].cr + nodes[j].cr;
-          if (d >= min) continue;
-          const f = (min - d) * 0.03;
-          fx[i] -= (ex / d) * f;
-          fy[i] -= (ey / d) * f;
-          fx[j] += (ex / d) * f;
-          fy[j] += (ey / d) * f;
         }
-      }
       energy = 0;
       const damp = Math.pow(0.88, k);
+      const wantSpine = to.spine ? 1 : 0;
       for (let i = 0; i < N; i++) {
         const n = nodes[i];
         const want = activeRef.current === i ? 1 : 0;
         n.smooth += (want - n.smooth) * Math.min(1, 0.12 * k);
+        // spines grow in as the books arrive, and go as soon as they leave
+        const spineGoal = wantSpine && progress > 0.6 ? 1 : wantSpine ? n.spine : 0;
+        n.spine += (spineGoal - n.spine) * Math.min(1, 0.07 * k);
+        if (Math.abs(spineGoal - n.spine) < 0.002) n.spine = spineGoal;
+        energy += Math.abs(want - n.smooth) + Math.abs(spineGoal - n.spine);
         if (n.held) {
           n.vx = n.vy = 0;
           continue;
@@ -472,26 +443,72 @@ export function PrivateLabWeb({ morph = true }: { morph?: boolean }) {
         n.x += n.vx * k;
         n.y += n.vy * k;
         clampNode(n);
-        energy += Math.abs(n.vx) + Math.abs(n.vy) + Math.abs(want - n.smooth);
+        energy += Math.abs(n.vx) + Math.abs(n.vy);
       }
     };
 
+    const labelY = (i: number) => sizes[i].r * GROW + (layout.phone ? 13 : 15);
+    const lastD: string[] = new Array<string>(N).fill("");
+    const lastRing = ["", ""];
+    /** The selection ring (k 0) and the keyboard ring (k 1): a circle, or a rectangle round a book spine. */
+    const ringPath = (i: number, gap: number) => {
+      const n = nodes[i];
+      if (n.spine > 0.6) {
+        const a = n.sw + gap;
+        const b = n.sh + gap;
+        return `M${(-a).toFixed(1)} ${(-b).toFixed(1)}H${a.toFixed(1)}V${b.toFixed(1)}H${(-a).toFixed(1)}Z`;
+      }
+      const r = n.r * GROW + gap;
+      return `M${(-r).toFixed(1)} 0A${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${r.toFixed(1)} 0A${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-r).toFixed(1)} 0Z`;
+    };
     const draw = (t: number) => {
       const amp = reduced ? 0.1 : 0.13;
       const shapeT = reduced || !morphRef.current ? 0 : t;
       for (let i = 0; i < N; i++) {
         const n = nodes[i];
         nodeEls.current[i]?.setAttribute("transform", `translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})`);
-        shapeEls.current[i]?.setAttribute("d", shapeOf(i, n, shapeT, amp * (1 - n.smooth)));
+        const d = shapeOf(i, n, shapeT, amp * (1 - n.smooth));
+        if (d !== lastD[i] || !shapeEls.current[i]?.getAttribute("d")) {
+          shapeEls.current[i]?.setAttribute("d", d);
+          lastD[i] = d;
+        }
+        // the title runs up the spine on the shelf, under the shape elsewhere
+        const label = labelEls.current[i];
+        if (label) {
+          const mode = n.spine > 0.6 ? "up" : "under";
+          if (label.getAttribute("data-mode") !== mode) {
+            label.setAttribute("data-mode", mode);
+            if (mode === "up") {
+              label.setAttribute("transform", "rotate(-90)");
+              label.setAttribute("y", "4");
+            } else {
+              label.removeAttribute("transform");
+              label.setAttribute("y", labelY(i).toFixed(1));
+            }
+          }
+        }
       }
-      EDGES.forEach((e, k) => {
+      [activeRef.current, ringedRef.current].forEach((i, k) => {
+        const el = (k ? focusRing : selRing).current;
+        if (i === null || !el) return;
+        const d = ringPath(i, k ? 10 : 5);
+        if (d !== lastRing[k] || el.getAttribute("d") !== d) {
+          el.setAttribute("d", d);
+          lastRing[k] = d;
+        }
+      });
+      const onlyLit = VIEW_STYLE[view].edges === "active";
+      const act = activeRef.current;
+      EDGES.forEach((ed, k) => {
         const line = edgeEls.current[k];
         if (!line) return;
-        line.setAttribute("x1", nodes[e.i].x.toFixed(1));
-        line.setAttribute("y1", nodes[e.i].y.toFixed(1));
-        line.setAttribute("x2", nodes[e.j].x.toFixed(1));
-        line.setAttribute("y2", nodes[e.j].y.toFixed(1));
+        if (onlyLit && ed.i !== act && ed.j !== act) return; // hidden
+        line.setAttribute("x1", nodes[ed.i].x.toFixed(1));
+        line.setAttribute("y1", nodes[ed.i].y.toFixed(1));
+        line.setAttribute("x2", nodes[ed.j].x.toFixed(1));
+        line.setAttribute("y2", nodes[ed.j].y.toFixed(1));
       });
+      decorTick.current?.({ clock, live, sway, angles, nodes });
     };
 
     let raf = 0;
@@ -554,8 +571,9 @@ export function PrivateLabWeb({ morph = true }: { morph?: boolean }) {
       }
       io?.disconnect();
       wake.current = () => {};
+      toggleBud.current = () => {};
     };
-  }, [size]);
+  }, [layout, view]);
 
   // how this device points: touch (coarse) lets vertical swipes on a node scroll the page; hover picks the hint text
   useEffect(() => {
@@ -579,6 +597,11 @@ export function PrivateLabWeb({ morph = true }: { morph?: boolean }) {
     window.clearTimeout(clearTimer.current);
     window.clearTimeout(hoverTimer.current);
     setActive(i);
+  };
+  /** Orbit: make this page the sun (the others re-form around it). */
+  const recentre = (i: number) => {
+    setFocus(i);
+    select(i);
   };
   /** Phone: bring the docked preview into view after a tap, only if it's off-screen. */
   const showPanel = () =>
@@ -651,6 +674,12 @@ export function PrivateLabWeb({ morph = true }: { morph?: boolean }) {
       if (d.type === "mouse") select(d.i);
       return;
     }
+    // Orbit: a page that isn't the sun becomes the sun first
+    if (orbit && d.i !== focus && !(d.type === "mouse" && (e.ctrlKey || e.metaKey))) {
+      recentre(d.i);
+      if (d.type !== "mouse") showPanel();
+      return;
+    }
     // mouse: a click opens (Ctrl/Cmd-click in a new tab); touch and pen: the first tap selects, the second opens
     if (d.type === "mouse") return e.ctrlKey || e.metaKey ? openNew(d.i) : open(d.i);
     if (active === d.i) return open(d.i);
@@ -663,13 +692,15 @@ export function PrivateLabWeb({ morph = true }: { morph?: boolean }) {
   const onKey = (i: number) => (e: KeyboardEvent) => {
     if (e.key === "Enter") {
       e.preventDefault();
-      open(i);
+      if (orbit && i !== focus) recentre(i);
+      else open(i);
     }
   };
 
   const phone = size?.phone ?? false;
   const hot = active !== null ? NEIGHBOURS[active] : null;
   const card = active !== null ? PAGES[active] : null;
+  const placed = active !== null ? placedLine(view, active) : null;
   const linkedWith =
     active !== null
       ? EDGES.filter((e) => e.i === active || e.j === active).map((e) => {
@@ -677,12 +708,20 @@ export function PrivateLabWeb({ morph = true }: { morph?: boolean }) {
           return e.kind === "thematic" && e.label ? `${other} (${e.label})` : other;
         })
       : [];
+  const extra = layout?.L.extra;
 
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted">
-        {!canHover ? "Tap a page to see what it links to, tap it again to open it. Drag to move one." : "Hover a page to see what it links to, click to open it. Drag to move one."}{" "}
-        Solid lines are links between pages, dashed lines are related themes, and bigger shapes have more links.
+        {info?.hint}{" "}
+        {orbit
+          ? !canHover
+            ? "Tap a page to make it the sun, tap the sun to see it, and again to open it."
+            : "Click a page to make it the sun, click the sun to open it."
+          : !canHover
+            ? "Tap a page to see what it links to, tap it again to open it."
+            : "Hover a page to see what it links to, click to open it."}{" "}
+        Drag to move one.{view === "web" ? " Solid lines are links between pages, dashed lines are related themes, and bigger shapes have more links." : ""}
       </p>
       <div className="flex flex-col gap-3 lg:flex-row lg:items-start">
         <div ref={wrap} className="relative w-full min-w-0 overflow-hidden rounded-2xl border border-line bg-panel lg:flex-1">
@@ -693,7 +732,7 @@ export function PrivateLabWeb({ morph = true }: { morph?: boolean }) {
               height={size.h}
               viewBox={`0 0 ${size.w} ${size.h}`}
               role="group"
-              aria-label="The lab's pages as a web: each page is a link, joined to the pages it relates to"
+              aria-label={`The lab's pages, ${info?.name ?? "Web"} view: each page is a link`}
               className="block select-none"
             >
               <rect
@@ -705,17 +744,25 @@ export function PrivateLabWeb({ morph = true }: { morph?: boolean }) {
                   setActive(null);
                 }}
               />
-              <g aria-hidden="true">
+              <LabDecor key={view} extra={extra} w={size.w} h={size.h} tickRef={decorTick} onHeart={() => toggleBud.current()} />
+              <g aria-hidden="true" pointerEvents="none">
                 {EDGES.map((e, k) => {
                   const lit = active !== null && (e.i === active || e.j === active);
+                  const cls = lit
+                    ? "stroke-accent"
+                    : style.edges === "active"
+                      ? "hidden"
+                      : active !== null || style.edges === "dim"
+                        ? "stroke-line"
+                        : "stroke-faint";
                   return (
                     <line
                       key={`${e.a}-${e.b}`}
                       ref={(el) => {
                         edgeEls.current[k] = el;
                       }}
-                      className={lit ? "stroke-accent" : active !== null ? "stroke-line" : "stroke-faint"}
-                      strokeWidth={lit ? 2.25 : 1.25}
+                      className={cls}
+                      strokeWidth={lit ? 2.25 : style.edges === "dim" ? 1 : 1.25}
                       strokeDasharray={e.kind === "thematic" ? "5 5" : undefined}
                       strokeLinecap="round"
                     />
@@ -728,6 +775,7 @@ export function PrivateLabWeb({ morph = true }: { morph?: boolean }) {
                 const dim = active !== null && !on && !near;
                 const r = radiusOf(i, phone);
                 const game = i === GAME_I;
+                const sun = orbit && i === focus;
                 const shape = on
                   ? "fill-accent stroke-accent"
                   : near
@@ -736,7 +784,9 @@ export function PrivateLabWeb({ morph = true }: { morph?: boolean }) {
                       ? "fill-raised stroke-line"
                       : game
                         ? "fill-panel stroke-accent"
-                        : "fill-accent-soft stroke-accent";
+                        : style.star || sun
+                          ? "fill-accent stroke-accent"
+                          : "fill-accent-soft stroke-accent";
                 return (
                   <g
                     key={p.id}
@@ -745,7 +795,7 @@ export function PrivateLabWeb({ morph = true }: { morph?: boolean }) {
                     }}
                     role="link"
                     tabIndex={0}
-                    aria-label={`${p.title}${game ? " (a game)" : ""}, ${DEGREE[i]} ${DEGREE[i] === 1 ? "link" : "links"}`}
+                    aria-label={`${p.title}${game ? " (a game)" : ""}, ${DEGREE[i]} ${DEGREE[i] === 1 ? "link" : "links"}${sun ? ", the sun" : ""}`}
                     className="cursor-pointer outline-none"
                     style={{ touchAction: coarse ? "pan-y" : "none" }}
                     onPointerDown={onDown(i)}
@@ -782,8 +832,9 @@ export function PrivateLabWeb({ morph = true }: { morph?: boolean }) {
                     onKeyDown={onKey(i)}
                   >
                     <circle r={Math.max(22, r * GROW + 6)} fill="transparent" />
-                    {on && <circle r={r * GROW + 5} fill="none" className="stroke-accent" strokeWidth={1.5} />}
-                    {ringed === i && <circle r={r * GROW + 10} fill="none" className="stroke-ink" strokeWidth={2} strokeDasharray="4 3" />}
+                    {style.star && !game && <circle r={r * 1.75} className="fill-raised dark:fill-accent-soft" pointerEvents="none" />}
+                    {on && <path ref={selRing} d={ringD(r * GROW + 5)} fill="none" className="stroke-accent" strokeWidth={1.5} />}
+                    {ringed === i && <path ref={focusRing} d={ringD(r * GROW + 10)} fill="none" className="stroke-ink" strokeWidth={2} strokeDasharray="4 3" />}
                     <path
                       ref={(el) => {
                         shapeEls.current[i] = el;
@@ -793,8 +844,11 @@ export function PrivateLabWeb({ morph = true }: { morph?: boolean }) {
                       strokeDasharray={game && !on ? "3 3" : undefined}
                       strokeLinejoin="round"
                     />
-                    {(labelAlways(i, phone) || on || near) && (
+                    {(labelAlways(i, phone, style.allLabels) || on || near) && (
                       <text
+                        ref={(el) => {
+                          labelEls.current[i] = el;
+                        }}
                         y={r * GROW + (phone ? 13 : 15)}
                         textAnchor="middle"
                         fontSize={phone ? 11 : 12.5}
@@ -823,17 +877,29 @@ export function PrivateLabWeb({ morph = true }: { morph?: boolean }) {
           onFocus={keep}
           onBlur={clearSoon}
         >
-          {card ? (
+          {card && active !== null ? (
             <>
               <p className="font-serif text-lg font-semibold text-ink">{card.title}</p>
+              {placed && <p className="mt-0.5 text-xs font-semibold text-accent">{placed}</p>}
               <p className="mt-1 line-clamp-3 text-sm text-muted lg:line-clamp-none">{card.note}</p>
               {linkedWith.length > 0 && <p className="mt-2 text-xs text-faint">Linked with: {linkedWith.join(", ")}</p>}
-              <Link
-                href={card.href}
-                className="mt-3 inline-flex min-h-[44px] items-center rounded-xl bg-accent px-4 text-sm font-semibold text-accent-ink hover:underline"
-              >
-                Open {card.short} →
-              </Link>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Link
+                  href={card.href}
+                  className="inline-flex min-h-[44px] items-center rounded-xl bg-accent px-4 text-sm font-semibold text-accent-ink hover:underline"
+                >
+                  Open {card.short} →
+                </Link>
+                {orbit && active !== focus && (
+                  <button
+                    type="button"
+                    onClick={() => recentre(active)}
+                    className="inline-flex min-h-[44px] items-center rounded-xl border border-line bg-panel px-4 text-sm font-semibold text-ink hover:bg-paper"
+                  >
+                    Make it the sun
+                  </button>
+                )}
+              </div>
             </>
           ) : (
             <p className="text-sm text-muted">{canHover ? "Hover or tab to a page to see it here." : "Tap a page to see it here."}</p>

@@ -1,26 +1,35 @@
 "use client";
 /**
  * The private lab's index: its pages (src/lib/private-lab.ts). Loaded only after the founder gate passes.
- * Two views (my brother, hub f2aa834b): Cards (the plain list, the full list for screen readers too) and Web (the pages
- * as linked, floating shapes: private-lab-web.tsx), with a Morph switch for the Web view. Both choices are remembered
- * per browser.
+ * Views (my brother, hub f2aa834b): Cards (the plain list, the full list for screen readers too), Web, and eight picture
+ * views (Constellation, Orbit, Timeline river, Map, Tree of life, Theme clouds, Bookshelf, Bloom), all drawn by one
+ * shared engine (private-lab-web.tsx), with a Morph switch for the moving views. Both choices are remembered per
+ * browser.
  */
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PRIVATE_PAGES } from "@/lib/private-lab";
+import { VIEWS, isViewId, type ViewId } from "@/lib/private-lab-views";
 import { PrivateLabWeb } from "./private-lab-web";
 
-type View = "cards" | "web";
+type View = ViewId;
 const VIEW_KEY = "private-lab-view";
 const MORPH_KEY = "private-lab-morph";
 
 export function PrivateLabIndex() {
   const [view, setView] = useState<View>("cards");
   const [morph, setMorph] = useState(true);
+  const picker = useRef<HTMLDivElement>(null);
+  // the chosen view's button in sight on a narrow screen (the row scrolls sideways)
+  useEffect(() => {
+    const el = picker.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [view]);
   useEffect(() => {
     try {
+      const saved = localStorage.getItem(VIEW_KEY);
       // eslint-disable-next-line react-hooks/set-state-in-effect -- this browser's choice is only readable after hydration
-      if (localStorage.getItem(VIEW_KEY) === "web") setView("web");
+      if (isViewId(saved)) setView(saved);
       if (localStorage.getItem(MORPH_KEY) === "off") setMorph(false);
     } catch {
       /* no storage: Cards, Morph on */
@@ -45,7 +54,7 @@ export function PrivateLabIndex() {
   };
   return (
     <main className="h-app overflow-y-auto bg-paper">
-      <div className={`mx-auto space-y-5 px-4 py-8 ${view === "web" ? "max-w-6xl" : "max-w-3xl"}`}>
+      <div className={`mx-auto space-y-5 px-4 py-8 ${view !== "cards" ? "max-w-6xl" : "max-w-3xl"}`}>
         <p className="text-sm">
           <Link href="/study-lab" className="text-accent hover:underline">
             ← Study lab
@@ -57,20 +66,22 @@ export function PrivateLabIndex() {
           <p className="text-muted">Ideas being shaped before they go anywhere public. Only a device with your Founder badge can open this page.</p>
         </header>
         <div className="flex flex-wrap items-center gap-2">
-          <div role="group" aria-label="View" className="inline-flex rounded-xl border border-line bg-panel p-1">
-            {(["cards", "web"] as const).map((v) => (
-              <button
-                key={v}
-                type="button"
-                aria-pressed={view === v}
-                onClick={() => choose(v)}
-                className={`min-h-[44px] rounded-lg px-4 text-sm font-semibold ${view === v ? "bg-accent text-accent-ink" : "text-muted hover:bg-raised hover:text-ink"}`}
-              >
-                {v === "cards" ? "Cards" : "Web"}
-              </button>
-            ))}
+          <div className="w-full overflow-x-auto rounded-xl border border-line bg-panel">
+            <div ref={picker} role="group" aria-label="View" className="flex w-max gap-1 p-1">
+              {VIEWS.map((v) => (
+                <button
+                  key={v.id}
+                  type="button"
+                  aria-pressed={view === v.id}
+                  onClick={() => choose(v.id)}
+                  className={`min-h-[44px] shrink-0 whitespace-nowrap rounded-lg px-3 text-sm font-semibold ${view === v.id ? "bg-accent text-accent-ink" : "text-muted hover:bg-raised hover:text-ink"}`}
+                >
+                  {v.name}
+                </button>
+              ))}
+            </div>
           </div>
-          {view === "web" && (
+          {view !== "cards" && (
             <button
               type="button"
               aria-pressed={morph}
@@ -81,8 +92,8 @@ export function PrivateLabIndex() {
             </button>
           )}
         </div>
-        {view === "web" ? (
-          <PrivateLabWeb morph={morph} />
+        {view !== "cards" ? (
+          <PrivateLabWeb view={view} morph={morph} />
         ) : (
           <ul className="space-y-3">
             {PRIVATE_PAGES.map((p) => (
