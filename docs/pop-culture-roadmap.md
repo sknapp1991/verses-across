@@ -1,0 +1,48 @@
+# Pop culture Bible: release roadmap
+
+My brother's plan (hub 70070689, Nov 30): one new deep dive a week in the public Study lab's Pop culture Bible page,
+each also published as an Article, so the layers link together (deep dive ↔ article ↔ the book itself on Library Across,
+where it's in the public domain ↔ the verses in the reader).
+
+## How a release works
+
+- **Release day:** Thursday 7 AM ET (the Article days stay Mon/Wed/Fri), starting **Thu Dec 10**.
+- **One week ahead:** the deep dive is written and fact-checked (Fable), and the article is generated from it
+  (`scripts/build-deepdive-articles.mts`), status `review` (unlisted preview).
+- **Wednesday ~10 AM:** an approval ticket goes to my brother with the preview link. It goes live only after his or
+  Skylar's "approved" (edits applied first), the same rule as the Articles.
+- **Thursday 7 AM:** the deep dive appears on /pop-culture-bible and its article is published (listed, indexed, sitemap);
+  Social gets a heads-up for a post (Skylar's OK still applies there).
+- **Copyright:** themes, short summaries and the Bible behind them; no film clips, stills, posters or long quotes.
+- **Layers:** every deep dive links to its article and back; to the Library Across book when it's on the shelf
+  (marked LA below); and to the verses it draws on.
+
+## Already live (7, to be synced as articles first)
+
+Terminator 2 · The Count of Monte Cristo (LA candidate) · The Matrix · The Shawshank Redemption · The Lord of the Rings ·
+Dune · Avatar. Their articles are generated as `review`; my brother approves them as a batch or one by one.
+
+## Schedule (draft for my brother's OK; order and picks can change)
+
+| # | Date (Thu) | Work | Why it fits | LA |
+|---|---|---|---|---|
+| 1 | Dec 10 | **Ben-Hur** (Lew Wallace, 1880; the 1959 film) | "A Tale of the Christ": revenge versus forgiveness, the leper healing, the cross | LA |
+| 2 | Dec 17 | **A Christmas Carol** (Dickens, 1843) | Repentance and new birth; Christmas week | LA |
+| 3 | Dec 24 | **It's a Wonderful Life** (1946) | Christmas Eve: providence, an angel, "no man is a failure who has friends" | |
+| 4 | Dec 31 | **Groundhog Day** (1993) | New Year's Eve: repentance as a daily turning, the same day made new | |
+| 5 | Jan 7 | **The Lion, the Witch and the Wardrobe** (C. S. Lewis) | Aslan, the deeper magic, substitution and resurrection | |
+| 6 | Jan 14 | **Les Misérables** (Hugo, 1862) | The bishop's candlesticks: grace against Javert's law | LA |
+| 7 | Jan 21 | **East of Eden** (Steinbeck, 1952) | Cain and Abel retold; *timshel*, "thou mayest" (Gen 4:7) | |
+| 8 | Jan 28 | **Moby-Dick** (Melville, 1851) | Father Mapple's Jonah sermon, Ahab and Job | LA |
+| 9 | Feb 4 | **The Prince of Egypt** (1998) | The Exodus told as film: what it keeps, changes and adds | |
+| 10 | Feb 11 | **Frankenstein** (Mary Shelley, 1818) | Creator and creature; Paradise Lost on the creature's shelf | LA |
+| 11 | Feb 18 | **Star Wars** (the original trilogy) | A fallen father redeemed; faith, temptation, sacrifice | |
+| 12 | Feb 25 | **The Pilgrim's Progress** (Bunyan, 1678) | The Christian life as a journey, every stop a verse | LA |
+| 13 | Mar 4 | **Paradise Lost** (Milton, 1667) | Genesis 1-3 as an epic; how much "Bible" is really Milton | LA |
+| 14 | Mar 11 | **The Brothers Karamazov** (Dostoevsky, 1880) | The Grand Inquisitor and the temptations in the wilderness | LA |
+| 15 | Mar 18 | **Harry Potter** (the series) | Sacrifice, death defeated; the verses on the Potters' and Dumbledores' graves | |
+| 16 | Mar 25 | **The Green Mile** (1999; King, 1996) | Holy week: an innocent man, a healer, a condemned cell | |
+
+Easter 2027 is Sunday Mar 28 (Western). After week 16: pick the next 16 with my brother (ideas: Babette's Feast, The
+Count of Monte Cristo book on LA, Silence, The Book of Eli, Children of Men, Signs, Gran Torino, The Tree of Life,
+Interstellar, The Hunger Games, The Road, Crime and Punishment, Jane Eyre, Hamlet).
