@@ -1,0 +1,46 @@
+"use client";
+import { usePathname } from "next/navigation";
+import { useEffect, useSyncExternalStore } from "react";
+import { themeIsDark, updateSettings, useMediaQuery, useSettings } from "@/lib/settings";
+import { MoonIcon, SunIcon } from "./icons";
+
+/**
+ * Light / dark button at the top right of the Study lab pages (my brother, hub 3d223a69: "For Studylab private and
+ * public, add a light/dark mode button in top right"). It uses the site's own theme setting (settings.ts `theme`,
+ * the same one the reader's Settings panel sets), so the two stay in step: from "system" it switches away from what
+ * the device shows now. The first paint is already themed by theme-script.ts; these pages sit outside the reader's
+ * AppShell, so the button also keeps <html class="dark"> in step with the setting (a change in another tab or a sync).
+ * Until it mounts it renders an empty circle of the same size (no hydration mismatch, no jump).
+ */
+const noop = () => () => {};
+export function ThemeToggle() {
+  const mounted = useSyncExternalStore(noop, () => true, () => false);
+  const { theme } = useSettings();
+  const osDark = useMediaQuery("(prefers-color-scheme: dark)");
+  const dark = themeIsDark(theme, osDark);
+  useEffect(() => {
+    if (mounted) document.documentElement.classList.toggle("dark", dark);
+  }, [mounted, dark]);
+  const label = dark ? "Switch to light mode" : "Switch to dark mode";
+  return (
+    <button
+      type="button"
+      onClick={() => updateSettings({ theme: dark ? "light" : "dark" })}
+      aria-label={mounted ? label : "Light or dark mode"}
+      title={mounted ? label : undefined}
+      disabled={!mounted}
+      className="fixed right-[max(0.5rem,env(safe-area-inset-right))] top-[max(0.25rem,env(safe-area-inset-top))] z-30 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-panel text-ink shadow-sm outline-none hover:bg-raised focus-visible:ring-2 focus-visible:ring-accent print:hidden"
+    >
+      {mounted && (dark ? <SunIcon width={20} height={20} /> : <MoonIcon width={20} height={20} />)}
+    </button>
+  );
+}
+
+/** The public Study lab pages (src/app/study-lab/page.tsx lists them); the private lab adds its own in founder-gate.tsx. */
+const PUBLIC_LAB = new Set(["study-lab", "aleph-alpha-alif", "word-journeys", "translation-lab", "learn-alphabets", "study-paths", "speed-reader", "memorize", "literary-shape", "slow-reading", "time-and-place", "echoes", "pop-culture-bible", "commentary"]);
+
+/** In the root layout: shows the button only on a public Study lab page. */
+export function StudyLabThemeToggle() {
+  const first = (usePathname() ?? "").split("/")[1] ?? "";
+  return PUBLIC_LAB.has(first) ? <ThemeToggle /> : null;
+}

@@ -12,7 +12,6 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { booksOfWork, chapterTitle, findBook, getVersion, readHref } from "@/lib/catalog";
 import { fetchBook, type BookFile } from "@/lib/chapter-store";
 import { getLanguage } from "@/lib/languages";
-import { updateSettings } from "@/lib/settings";
 import { versionsInOrder, workGroups } from "@/lib/speed-reader";
 import {
   addSitting,
@@ -302,7 +301,8 @@ export function SlowReading() {
   );
 
   const toggles = (
-    <span className="flex gap-2">
+    // (room on the right for the Study lab's light/dark button, theme-toggle.tsx, on narrower screens)
+    <span className="flex gap-2 pr-12 min-[56rem]:pr-0">
       <button
         type="button"
         aria-pressed={calm}
@@ -311,20 +311,6 @@ export function SlowReading() {
         className={`min-h-9 rounded-lg border px-3 text-xs font-medium ${calm ? "border-accent bg-accent-soft text-ink" : "border-line text-ink hover:bg-raised"}`}
       >
         Calm
-      </button>
-      <button
-        type="button"
-        aria-label="Dark or light"
-        title="Dark or light"
-        onClick={() => {
-          // (this page isn't inside the reader, which keeps the theme in step: so switch it here too)
-          const dark = !document.documentElement.classList.contains("dark");
-          document.documentElement.classList.toggle("dark", dark);
-          updateSettings({ theme: dark ? "dark" : "light" });
-        }}
-        className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-ink hover:bg-raised"
-      >
-        ◐
       </button>
     </span>
   );

@@ -8,7 +8,7 @@ export const STORAGE_KEY = "gs:settings:v1";
  * - old addresses (snoopwiggy.com, www.*) jump straight to versesacross.com when there's nothing left to
  *   carry over (data already sent once, or none saved) — no blank page while the app loads;
  *   otherwise src/components/domain-move.tsx sends the data first;
- * - applies the dark class so there is no light/dark flash;
+ * - applies the dark class so there is no light/dark flash (same rule as settings.ts themeIsDark, used by app-shell.tsx and theme-toggle.tsx);
  * - marks Simple mode (html[data-mode="simple"], src/lib/mode.ts) and hidden version notes (html[data-notes],
  *   version-note.tsx) so what they hide never shows first.
  */

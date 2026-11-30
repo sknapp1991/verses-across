@@ -3,7 +3,7 @@ import { ProgressGlyph } from "./trophy-icon";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SITE_NAME } from "@/lib/site";
 import { BackupNudge } from "./backup-nudge";
-import { updateSettings, useMediaQuery, useSettings, WIDE_QUERY } from "@/lib/settings";
+import { themeIsDark, updateSettings, useMediaQuery, useSettings, WIDE_QUERY } from "@/lib/settings";
 import { Modal } from "./modal";
 import { Sidebar } from "./sidebar";
 import { TopBar } from "./top-bar";
@@ -39,7 +39,7 @@ function useThemeSync() {
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const apply = () =>
-      document.documentElement.classList.toggle("dark", theme === "dark" || (theme === "system" && mq.matches));
+      document.documentElement.classList.toggle("dark", themeIsDark(theme, mq.matches));
     apply();
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);

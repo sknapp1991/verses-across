@@ -10,6 +10,8 @@ import { touch } from "./stamps";
 
 export type ViewMode = "column" | "stacked";
 export type Theme = "light" | "dark" | "system";
+/** Whether a theme shows dark (the pre-paint THEME_INIT_SCRIPT in theme-script.ts repeats this rule as a string: keep them alike). */
+export const themeIsDark = (theme: Theme, osDark: boolean) => theme === "dark" || (theme === "system" && osDark);
 
 /** A saved study setup ("template"): versions + how they look. */
 export type TextAlign = "start" | "center" | "end" | "justify";

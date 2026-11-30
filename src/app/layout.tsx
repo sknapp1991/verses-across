@@ -7,6 +7,7 @@ import { DomainMove } from "@/components/domain-move";
 import { OfflineSupport } from "@/components/offline";
 import { FeedbackHost } from "@/components/feedback-dialog";
 import { NavSteps } from "@/components/nav-steps";
+import { StudyLabThemeToggle } from "@/components/theme-toggle";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
@@ -88,6 +89,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <DomainMove />
         <OfflineSupport />
         <NavSteps />
+        {/* light/dark button on the public Study lab pages (theme-toggle.tsx; fixed, so before the page only for tab order) */}
+        {SITE_SIDE === "scriptures" && <StudyLabThemeToggle />}
         {children}
         <FeedbackHost />
       </body>

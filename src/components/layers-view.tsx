@@ -10,7 +10,6 @@ import Link from "next/link";
 import { createContext, memo, Suspense, useDeferredValue, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AiWindow } from "./ai-window";
 import { askAboutVerse, openAi } from "@/lib/ai-chat";
-import { updateSettings } from "@/lib/settings";
 import { LAYER_VERSES } from "@/lib/layer-verses";
 import { lettersOf, tokensOf, valueOf, wordsOf, type Letter, type Script } from "@/lib/letter-values";
 import { LAYER_GLOSSES } from "@/lib/layer-glosses";
@@ -843,26 +842,13 @@ export function LayersView() {
         <Link href="/study-lab" className="text-xs text-accent hover:underline">
           ← Study lab
         </Link>
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-2 pr-12 min-[56rem]:pr-0">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">א · α · ا</p>
           <span className="flex gap-2">
             <button type="button" onClick={() => openAi()} className="min-h-9 rounded-lg border border-line px-3 text-xs font-medium text-ink hover:bg-raised">
               ✦ Ask AI
             </button>
-            <button
-              type="button"
-              aria-label="Dark or light"
-              title="Dark or light"
-              onClick={() => {
-                // (this page isn't inside the reader, which keeps the theme in step: so switch it here too)
-                const dark = !document.documentElement.classList.contains("dark");
-                document.documentElement.classList.toggle("dark", dark);
-                updateSettings({ theme: dark ? "dark" : "light" });
-              }}
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-ink hover:bg-raised"
-            >
-              ◐
-            </button>
+            {/* (light/dark: the Study lab's button at the top right, theme-toggle.tsx) */}
           </span>
         </div>
         <h1 className="font-serif text-3xl font-semibold text-ink">Letters as numbers</h1>

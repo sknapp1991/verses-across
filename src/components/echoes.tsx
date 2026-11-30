@@ -559,7 +559,7 @@ export function Echoes() {
           <Link href="/study-lab" className="text-xs text-accent hover:underline">
             ← Study lab
           </Link>
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center justify-between gap-2 pr-12 min-[56rem]:pr-0">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Echoes</p>
             <button type="button" onClick={() => openAi()} className="min-h-9 rounded-lg border border-line px-3 text-xs font-medium text-ink hover:bg-raised">
               ✦ Ask AI

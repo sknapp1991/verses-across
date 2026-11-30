@@ -1304,7 +1304,8 @@ export function DivineNamesView() {
   return (
     <main className="h-app overflow-y-auto bg-paper lg:flex lg:flex-col lg:overflow-hidden">
       <header className="shrink-0 border-b border-line bg-paper px-4 pt-3 lg:px-6">
-        <div className="mx-auto flex max-w-[1800px] flex-wrap items-baseline gap-x-4 gap-y-1">
+        {/* (pr-12: room for the light/dark button at the top right, theme-toggle.tsx) */}
+        <div className="mx-auto flex max-w-[1800px] flex-wrap items-baseline gap-x-4 gap-y-1 pr-12">
           <Link href={PRIVATE_LAB_PATH} className="text-sm text-accent hover:underline">
             ← Private lab
           </Link>
@@ -1397,7 +1398,7 @@ export function DivineNamesView() {
             ) : (
               <>
                 {toolbarTop}
-                <div className="sticky top-0 z-10">{controls}</div>
+                <div className="sticky top-0 z-10 bg-paper pr-12">{controls}</div>
                 {tab === "quran" && (
                   <div className="px-3 pt-2">
                     <QuranIntro />

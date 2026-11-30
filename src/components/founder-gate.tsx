@@ -13,6 +13,7 @@
 import { useEffect, useState, type ComponentType } from "react";
 import { BADGES_EVENT, keptFounder } from "@/lib/issued-badges";
 import { SITE_SIDE } from "@/lib/site";
+import { ThemeToggle } from "./theme-toggle";
 
 /**
  * Launch switch: true shows Garland in Progress for every reader on Verses Across.
@@ -95,7 +96,14 @@ export function FounderGate({ page }: { page: Page }) {
       live = false;
     };
   }, [ok, page]);
-  if (ok && View) return <View />;
+  // the light/dark button at the top right of every private lab page (theme-toggle.tsx)
+  if (ok && View)
+    return (
+      <>
+        <ThemeToggle />
+        <View />
+      </>
+    );
   return (
     <main className="h-app overflow-y-auto bg-paper">
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">{ok === false && <p className="text-muted">This lab is private.</p>}</div>
