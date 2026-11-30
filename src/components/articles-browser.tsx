@@ -24,7 +24,7 @@ export function LibraryViewToggle() {
 
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
-/** The articles landing page: search, filters (volume, tradition, has an Extensive depth) and the ten volumes. */
+/** The articles landing page: search, filters (volume, tradition, series, has an Extensive depth) and the ten volumes. */
 export function ArticlesBrowser({ articles: published }: { articles: ArticleSummary[] }) {
   // Articles in review are listed only on /articles?preview=1 (for checking before publication): their summaries are
   // fetched then, so they are not in the page every visitor gets.
@@ -47,17 +47,21 @@ export function ArticlesBrowser({ articles: published }: { articles: ArticleSumm
   const [vol, setVol] = useState(0);
   const [trad, setTrad] = useState("");
   const [deep, setDeep] = useState(false);
+  const [series, setSeries] = useState("");
   const traditions = useMemo(() => [...new Set(articles.flatMap((a) => a.traditions))].sort(), [articles]);
+  // series (the Pop culture Bible deep dives, hub 70070689): the filter shows once any listed article is in one
+  const allSeries = useMemo(() => [...new Set(articles.flatMap((a) => (a.series ? [a.series] : [])))].sort(), [articles]);
   const shown = useMemo(() => articles.filter((a) => {
     if (vol && a.volume !== vol) return false;
     if (trad && !a.traditions.includes(trad)) return false;
+    if (series && a.series !== series) return false;
     if (deep && !a.depths.long) return false;
     if (!q.trim()) return true;
-    const hay = norm([a.title, a.subtitle, a.summary, ...a.themes, ...a.traditions, volumeName(a.volume)].join(" "));
+    const hay = norm([a.title, a.subtitle, a.summary, a.series ?? "", ...a.themes, ...a.traditions, volumeName(a.volume)].join(" "));
     return norm(q)
       .split(/\s+/)
       .every((w) => hay.includes(w));
-  }), [articles, vol, trad, deep, q]);
+  }), [articles, vol, trad, series, deep, q]);
   const count = (n: number) => articles.filter((a) => a.volume === n).length;
   const library = useLibraryView();
   const field = "rounded-lg border border-line bg-panel px-3 py-2 text-sm text-ink";
@@ -90,6 +94,14 @@ export function ArticlesBrowser({ articles: published }: { articles: ArticleSumm
               ))}
             </select>
           )}
+          {allSeries.length > 0 && (
+            <select value={series} onChange={(e) => setSeries(e.target.value)} aria-label="Series" className={field}>
+              <option value="">All series</option>
+              {allSeries.map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+          )}
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={deep} onChange={(e) => setDeep(e.target.checked)} /> Has an Extensive read
           </label>
@@ -113,6 +125,7 @@ export function ArticlesBrowser({ articles: published }: { articles: ArticleSumm
               <Link href={`/articles/${a.slug}`} className="block h-full rounded-2xl border border-line bg-panel p-4 transition hover:border-ink/40">
                 <p className="text-xs uppercase tracking-wide">
                   Volume {a.volume} · {volumeName(a.volume)}
+                  {a.series && <span className="ml-2 rounded-full border border-line px-1.5 normal-case tracking-normal">{a.series}</span>}
                   {a.status !== "published" && <span className="ml-2 rounded bg-amber-500/20 px-1.5 text-ink">In review</span>}
                 </p>
                 <p className="mt-1 font-serif text-lg font-semibold text-ink">{a.title}</p>

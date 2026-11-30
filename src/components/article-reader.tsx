@@ -8,7 +8,7 @@ import { findRefs } from "@/lib/refs";
 import { RefLink } from "@/components/ref-link";
 import { AiWord, looksForeign } from "@/components/ai-word";
 import { HomeAndBack, PageChrome } from "@/components/page-chrome";
-import { DEPTH_LABEL, DEPTHS, volumeName, type Article, type ArticleSummary, type Depth, type StudyRef } from "@/lib/articles";
+import { DEPTH_LABEL, DEPTHS, SERIES, volumeName, type Article, type ArticleSummary, type Depth, type StudyRef } from "@/lib/articles";
 import type { FoundRef } from "@/lib/refs";
 import { articleStudyChanged } from "@/lib/article-study";
 import { countArticle } from "@/lib/count";
@@ -350,7 +350,8 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
     el.addEventListener("scroll", onScroll, { passive: true });
     return () => el.removeEventListener("scroll", onScroll);
   }, [toc]);
-  const date = new Date(`${article.date}T12:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  // (a preview may not have its date yet)
+  const date = article.date ? new Date(`${article.date}T12:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : "";
 
   return (
     <main ref={scroller} className="h-app overflow-y-auto bg-paper text-muted print:h-auto print:overflow-visible">
@@ -404,11 +405,23 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
           </HomeAndBack>
           <p className="text-xs uppercase tracking-wide">
             Volume {article.volume} · {volumeName(article.volume)}
+            {article.series && (
+              <>
+                {" · "}
+                {SERIES[article.series] ? (
+                  <Link href={SERIES[article.series].href} className={a}>
+                    {article.series}
+                  </Link>
+                ) : (
+                  article.series
+                )}
+              </>
+            )}
           </p>
           <h1 className="font-serif text-3xl font-semibold text-ink md:text-4xl">{article.title}</h1>
           {article.subtitle && <p className="font-serif text-lg">{article.subtitle}</p>}
           <p className="text-sm">
-            The Verses Across team · {date} · {tier.minutes} min read
+            The Verses Across team · {date && `${date} · `}{tier.minutes} min read
           </p>
           {have.length > 1 && (
             <div role="tablist" aria-label="Reading depth" className="inline-flex rounded-full border border-line bg-panel p-1 text-sm print:hidden">

@@ -378,5 +378,202 @@
     "minutes": 18
    }
   }
+ },
+ {
+  "slug": "pop-avatar",
+  "title": "The Bible behind Avatar",
+  "spine": "Avatar",
+  "subtitle": "Written and directed by James Cameron, 2009 (sequel Avatar: The Way of Water, 2022)",
+  "volume": 7,
+  "series": "Pop culture Bible",
+  "traditions": [
+   "Christianity",
+   "Judaism"
+  ],
+  "themes": [
+   "creation",
+   "the fall",
+   "Eden"
+  ],
+  "status": "review",
+  "date": "",
+  "summary": "Avatar is a story about a paradise, the people who live in it, and the company that wants to dig it up. Cameron has spoken often about the film's environmental message. The biblical echoes many viewers notice, an Eden, a tree of life, a fall, and an outsider who becomes the people's champion, are a common reading rather than his stated intent, and some Christian critics noted that the film's nature-worship differs from the Bible's view of a Creator distinct from creation.",
+  "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
+  "depths": {
+   "medium": {
+    "words": 1048,
+    "minutes": 5
+   }
+  }
+ },
+ {
+  "slug": "pop-dune",
+  "title": "The Bible behind Dune",
+  "spine": "Dune",
+  "subtitle": "Novel by Frank Herbert, 1965 (sequel Dune Messiah, 1969); films by David Lynch, 1984, and Denis Villeneuve, 2021 and 2024",
+  "volume": 7,
+  "series": "Pop culture Bible",
+  "traditions": [
+   "Christianity",
+   "Judaism"
+  ],
+  "themes": [
+   "wilderness",
+   "prophecy",
+   "the saviour",
+   "hope",
+   "power"
+  ],
+  "status": "review",
+  "date": "",
+  "summary": "Dune has a messiah, a desert people waiting for him, prophecies, holy war and even its own scripture, the Orange Catholic Bible. But Herbert meant it as a warning, not a celebration.",
+  "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
+  "depths": {
+   "medium": {
+    "words": 1104,
+    "minutes": 6
+   }
+  }
+ },
+ {
+  "slug": "pop-t2",
+  "title": "The Bible behind Terminator 2: Judgment Day",
+  "spine": "Terminator 2",
+  "subtitle": "Directed by James Cameron, written by James Cameron and William Wisher, 1991",
+  "volume": 7,
+  "series": "Pop culture Bible",
+  "traditions": [
+   "Christianity",
+   "Judaism"
+  ],
+  "themes": [
+   "judgment",
+   "free will",
+   "creation",
+   "prophecy",
+   "the saviour",
+   "sacrifice"
+  ],
+  "status": "review",
+  "date": "",
+  "summary": "On its surface T2 is a chase film: two machines from the future, one sent to kill a boy and one sent to protect him. Underneath, it borrows the Bible's biggest pictures: the end of the world, a prophet nobody believes, a saviour, a deceiver, and a sacrifice that changes the ending. Cameron has not presented the film as a religious one, so most of what follows is a reading of the film, the kind critics and viewers have often made, set beside the verses it echoes.",
+  "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
+  "depths": {
+   "medium": {
+    "words": 1606,
+    "minutes": 8
+   }
+  }
+ },
+ {
+  "slug": "pop-monte-cristo",
+  "title": "The Bible behind The Count of Monte Cristo",
+  "spine": "The Count of Monte Cristo",
+  "subtitle": "A novel by Alexandre Dumas (with Auguste Maquet), published as a serial in 1844 to 1846",
+  "volume": 7,
+  "series": "Pop culture Bible",
+  "traditions": [
+   "Christianity",
+   "Judaism"
+  ],
+  "themes": [
+   "vengeance",
+   "providence",
+   "hope",
+   "judgment",
+   "mercy"
+  ],
+  "status": "review",
+  "date": "",
+  "summary": "Dumas' novel is one of the great revenge stories, and it is soaked in the Bible's language about justice, Providence and the limits of human vengeance. Its hero believes for most of the book that God has made him an instrument of judgment, and the novel slowly asks whether he is right.",
+  "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
+  "depths": {
+   "medium": {
+    "words": 1226,
+    "minutes": 6
+   }
+  }
+ },
+ {
+  "slug": "pop-lotr",
+  "title": "The Bible behind The Lord of the Rings",
+  "spine": "The Lord of the Rings",
+  "subtitle": "Novel by J. R. R. Tolkien, 1954 to 1955; films directed by Peter Jackson, 2001 to 2003",
+  "volume": 7,
+  "series": "Pop culture Bible",
+  "traditions": [
+   "Christianity"
+  ],
+  "themes": [
+   "power",
+   "mercy",
+   "providence",
+   "resurrection",
+   "temptation"
+  ],
+  "status": "review",
+  "date": "",
+  "summary": "Tolkien was a devout Catholic, and he said so about his book. In a 1953 letter to a Jesuit friend, Father Robert Murray, he described the book as religious and Catholic at its root, not by design at first, but deliberately once he revised it. He also disliked allegory and said the story was not one. Some links below are Tolkien's own; others are readings.",
+  "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
+  "depths": {
+   "medium": {
+    "words": 1101,
+    "minutes": 6
+   }
+  }
+ },
+ {
+  "slug": "pop-matrix",
+  "title": "The Bible behind The Matrix",
+  "spine": "The Matrix",
+  "subtitle": "Written and directed by Lana and Lilly Wachowski, 1999",
+  "volume": 7,
+  "series": "Pop culture Bible",
+  "traditions": [
+   "Christianity",
+   "Judaism"
+  ],
+  "themes": [
+   "free will",
+   "the saviour",
+   "power"
+  ],
+  "status": "review",
+  "date": "",
+  "summary": "The Matrix wears its religious names on its sleeve: a saviour called Neo, a woman called Trinity, a last human city called Zion, a ship called the Nebuchadnezzar. So the Bible connections below are readings, set beside the verses they echo, not a key to the film.",
+  "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
+  "depths": {
+   "medium": {
+    "words": 1160,
+    "minutes": 6
+   }
+  }
+ },
+ {
+  "slug": "pop-shawshank",
+  "title": "The Bible behind The Shawshank Redemption",
+  "spine": "The Shawshank Redemption",
+  "subtitle": "Written and directed by Frank Darabont, 1994, from Stephen King's 1982 novella Rita Hayworth and Shawshank Redemption",
+  "volume": 7,
+  "series": "Pop culture Bible",
+  "traditions": [
+   "Christianity",
+   "Judaism"
+  ],
+  "themes": [
+   "hope",
+   "redemption",
+   "faith"
+  ],
+  "status": "review",
+  "date": "",
+  "summary": "The word redemption is in the title, and the film is full of Bibles: one is read, one is quoted, one is hollowed out. Underneath its prison story is an old pattern of bondage and deliverance, false piety and real hope. The film is not presented as a religious parable, so the readings below are interpretation.",
+  "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
+  "depths": {
+   "medium": {
+    "words": 1104,
+    "minutes": 6
+   }
+  }
  }
 ]

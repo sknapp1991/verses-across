@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: a.summary,
     alternates: { canonical: `/articles/${a.slug}` },
     // a shared link shows the article, not the site's general card (my brother's question f677e0d7)
-    openGraph: { type: "article", title: a.title, description: a.summary, url: `${SITE}/articles/${a.slug}`, siteName: "Verses Across", publishedTime: a.date, tags: [...a.traditions, ...a.themes] },
+    openGraph: { type: "article", title: a.title, description: a.summary, url: `${SITE}/articles/${a.slug}`, siteName: "Verses Across", publishedTime: a.date || undefined, tags: [...a.traditions, ...a.themes] },
     twitter: { card: "summary_large_image", title: a.title, description: a.summary },
     ...(a.status === "published" ? {} : { robots: { index: false, follow: false } }),
   };

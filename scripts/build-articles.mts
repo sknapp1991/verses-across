@@ -224,12 +224,14 @@ async function main() {
     const meta = JSON.parse(await readFile(path.join(SRC, d.name, "article.json"), "utf8")) as Omit<Article, "tiers" | "depths">;
     if (meta.slug !== d.name) throw new Error(`${d.name}: slug in article.json is "${meta.slug}"`);
     if (meta.status === "draft") continue;
+    if (meta.status === "published" && !/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) throw new Error(`${d.name}: a published article needs its date (YYYY-MM-DD)`);
     const tiers: Article["tiers"] = {};
     for (const depth of DEPTHS) {
       const md = await readFile(path.join(SRC, d.name, `${depth}.md`), "utf8").catch(() => "");
       if (!md.trim()) continue;
       const built = markdown(md);
-      const { html, refs } = studyRefs(built.html);
+      // (a series article, e.g. the Pop culture Bible, names fictional people and places: no name cards for them)
+      const { html, refs } = meta.series ? { html: built.html, refs: [] as StudyRef[] } : studyRefs(built.html);
       tiers[depth] = { html, toc: built.toc, words: built.words, minutes: Math.max(1, Math.round(built.words / WPM)), study: refs } satisfies Tier;
     }
     if (!Object.keys(tiers).length) throw new Error(`${d.name}: no depth written yet`);

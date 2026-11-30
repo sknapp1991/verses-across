@@ -45,10 +45,12 @@ export type ArticleSummary = {
   subtitle?: string;
   /** 1–10, see VOLUMES */
   volume: number;
+  /** A series the article belongs to, e.g. "Pop culture Bible" (generated from the deep dives, hub 70070689); see SERIES */
+  series?: string;
   traditions: string[];
   themes: string[];
   status: ArticleStatus;
-  /** YYYY-MM-DD */
+  /** YYYY-MM-DD; may be empty while in review */
   date: string;
   summary: string;
   /** e.g. "Written with AI from the team's outline; quotations checked against the texts on this site." */
@@ -71,6 +73,11 @@ export const VOLUMES: { n: number; name: string; scope: string }[] = [
   { n: 9, name: "Comparative Theology & Metaphysics", scope: "Grace and karma, free will, the problem of evil" },
   { n: 10, name: "Eschatology & the Afterlife", scope: "Time, death and last things" },
 ];
+
+/** The Pop culture Bible series: articles generated from its deep dives (scripts/build-deepdive-articles.mts). */
+export const POP_SERIES = "Pop culture Bible";
+/** Series pages: where a series' label links to. */
+export const SERIES: Record<string, { href: string }> = { [POP_SERIES]: { href: "/pop-culture-bible" } };
 
 export const volumeName = (n: number) => VOLUMES.find((v) => v.n === n)?.name ?? `Volume ${n}`;
 

@@ -5,9 +5,12 @@
  * are biblical, and deep dives (essay-style readings of one film, starting with Terminator 2). Each entry links to its
  * verses in the reader (KJV). Data: src/lib/pop-culture.ts and src/lib/deep-dives.ts, every reference checked
  * against the KJV on disk. First version: more ideas to come.
+ *
+ * Each deep dive is also an article (/articles/pop-<id>, hub 70070689): its "Read it as an article" link shows once
+ * that article is published, and the article links back here to #dd-<id>, which opens that deep dive.
  */
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { readHref } from "@/lib/catalog";
 import { POP_SECTIONS, type PopItem, type PopRef } from "@/lib/pop-culture";
 import { DEEP_DIVES, type DeepDive } from "@/lib/deep-dives";
@@ -88,12 +91,19 @@ function FactStrip() {
   );
 }
 
-function DeepDiveView({ dive }: { dive: DeepDive }) {
+function DeepDiveView({ dive, asArticle }: { dive: DeepDive; asArticle: boolean }) {
   return (
-    <article className="space-y-4 rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <article id={`dd-${dive.id}`} className="scroll-mt-4 space-y-4 rounded-2xl border border-line bg-panel p-4 sm:p-6">
       <header className="space-y-1">
         <h3 className="font-serif text-2xl font-semibold text-ink">{dive.title}</h3>
         <p className="text-sm text-muted">{dive.by}</p>
+        {asArticle && (
+          <p className="text-sm">
+            <Link href={`/articles/pop-${dive.id}`} className="text-accent hover:underline">
+              Read it as an article →
+            </Link>
+          </p>
+        )}
       </header>
       <p className="text-ink">{dive.intro}</p>
       {dive.parts.map((p) => (
@@ -115,9 +125,8 @@ function DeepDiveView({ dive }: { dive: DeepDive }) {
   );
 }
 
-function DeepDives({ dives }: { dives: DeepDive[] }) {
-  const [open, setOpen] = useState(dives.length ? dives[0].id : "");
-  const shown = dives.filter((d) => d.id === open)[0];
+function DeepDives({ dives, open, setOpen, articleDives }: { dives: DeepDive[]; open: string; setOpen: (id: string) => void; articleDives: string[] }) {
+  const shown = dives.filter((d) => d.id === open)[0] ?? dives[0];
   return (
     <div className="space-y-4">
       <p className="text-muted">Longer readings of one film or book at a time: the Bible themes and motifs in its story, with the verses they echo. Each deep dive discusses the whole story, including the ending.</p>
@@ -127,24 +136,46 @@ function DeepDives({ dives }: { dives: DeepDive[] }) {
             <button
               key={d.id}
               type="button"
-              aria-pressed={open === d.id}
+              aria-pressed={shown?.id === d.id}
               onClick={() => setOpen(d.id)}
-              className={`min-h-9 rounded-full border px-3 text-sm ${open === d.id ? "border-accent bg-accent text-accent-ink" : "border-line text-muted hover:bg-raised"}`}
+              className={`min-h-9 rounded-full border px-3 text-sm ${shown?.id === d.id ? "border-accent bg-accent text-accent-ink" : "border-line text-muted hover:bg-raised"}`}
             >
               {d.title}
             </button>
           ))}
         </div>
       )}
-      {shown && <DeepDiveView dive={shown} />}
+      {shown && <DeepDiveView dive={shown} asArticle={articleDives.includes(shown.id)} />}
       <p className="text-sm text-muted">More deep dives coming. Got a film in mind? Suggest one and it may be next.</p>
     </div>
   );
 }
 
-export function PopCultureBible() {
+export function PopCultureBible({ articleDives = [] }: { articleDives?: string[] }) {
   const [tab, setTab] = useState<Tab>("sayings");
+  const [dive, setDive] = useState(DEEP_DIVES.length ? DEEP_DIVES[0].id : "");
+  const [scrollTo, setScrollTo] = useState("");
   const [q, setQ] = useState("");
+  // "#dd-<id>" (from a deep dive's article): open that deep dive and bring it into view
+  useEffect(() => {
+    const go = () => {
+      const id = /^#dd-(.+)$/.exec(window.location.hash)?.[1];
+      if (!id || !DEEP_DIVES.some((d) => d.id === id)) return;
+      setQ("");
+      setTab("dives");
+      setDive(id);
+      setScrollTo(id);
+    };
+    go();
+    window.addEventListener("hashchange", go);
+    return () => window.removeEventListener("hashchange", go);
+  }, []);
+  useEffect(() => {
+    if (!scrollTo || tab !== "dives") return;
+    document.getElementById(`dd-${scrollTo}`)?.scrollIntoView({ block: "start" });
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- done once the deep dive is on the page
+    setScrollTo("");
+  }, [scrollTo, tab]);
   const query = fold(q).trim();
 
   const results = useMemo(() => {
@@ -208,6 +239,7 @@ export function PopCultureBible() {
                     onClick={() => {
                       setQ("");
                       setTab("dives");
+                      setDive(d.id);
                     }}
                     className="text-left font-serif text-lg font-semibold text-accent hover:underline"
                   >
@@ -237,7 +269,7 @@ export function PopCultureBible() {
             </nav>
 
             {tab === "dives" ? (
-              <DeepDives dives={DEEP_DIVES} />
+              <DeepDives dives={DEEP_DIVES} open={dive} setOpen={setDive} articleDives={articleDives} />
             ) : section ? (
               <section className="space-y-3">
                 <p className="text-muted">{section.intro}</p>
