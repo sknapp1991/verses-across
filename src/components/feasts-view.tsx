@@ -515,6 +515,15 @@ const LATER = FEASTS.filter((f) => f.later || f.id === "newmoon");
 
 export function FeastsView() {
   const goTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  // Links from other lab pages (#calendar, #jubilee): the gate mounts this view after load, so the browser's own jump
+  // to the hash has already passed. Scroll to the section once it is on the page.
+  useEffect(() => {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    if (!hash) return;
+    const raf = requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ block: "start" }));
+    return () => cancelAnimationFrame(raf);
+  }, []);
   const openFeast = (id: string) => {
     window.dispatchEvent(new CustomEvent("feasts-open", { detail: id }));
     requestAnimationFrame(() => document.getElementById(`feast-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" }));

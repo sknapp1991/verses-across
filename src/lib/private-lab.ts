@@ -23,6 +23,9 @@ export const WOMEN_PATH = `${PRIVATE_LAB_PATH}/women`;
 export const PARABLES_PATH = `${PRIVATE_LAB_PATH}/parables`;
 export const ANGELS_PATH = `${PRIVATE_LAB_PATH}/angels`;
 export const MIRACLES_PATH = `${PRIVATE_LAB_PATH}/miracles`;
+export const NUMBERS_PATH = `${PRIVATE_LAB_PATH}/numbers`;
+export const DAILY_LIFE_PATH = `${PRIVATE_LAB_PATH}/daily-life`;
+export const BATTLES_PATH = `${PRIVATE_LAB_PATH}/battles`;
 
 /** The private lab's pages (its index lists them). */
 export const PRIVATE_PAGES = [
@@ -41,4 +44,7 @@ export const PRIVATE_PAGES = [
   { href: PARABLES_PATH, title: "Parables and teaching stories", note: "All of Jesus' parables sorted by theme, with the Gospel parallels, who heard them, the explanation the text gives and a key verse; Jotham's trees, Nathan's ewe lamb and the other Old Testament parables and fables; why Jesus taught in parables, and how they have been read." },
   { href: ANGELS_PATH, title: "Angels and spiritual beings", note: "What the text says about angels, cherubim, seraphim and the living creatures, the angel of the LORD, Michael and Gabriel, every appearance in a table, the satan and Satan from Job to Revelation, demons and the exorcisms, art versus the text, and how Jewish, Christian and Muslim traditions read them." },
   { href: MIRACLES_PATH, title: "Miracles", note: "Every miracle story from the flood to Malta by type (healing, casting out spirits, nature, provision, raising the dead, judgment, signs), who did it, who it was for and where, on the map; the three clusters, the Gospel parallels, John's seven signs, the Hebrew and Greek words, signs refused and false signs, and how Jewish, Christian, Muslim and modern readers see them." },
+  { href: DAILY_LIFE_PATH, title: "Food and daily life", note: "Bread, wine and oil, the seven species, meat, fish, honey, locusts and manna; the food laws and how Jewish, Christian and Muslim traditions keep them; meals and hospitality; the farming year; houses, clothes, water, travel, trades, marriage and burial; money and measures with a conversion table; and a day in a Galilean village." },
+  { href: NUMBERS_PATH, title: "Numbers and symbols", note: "One to a thousand: where each number appears, how often in the KJV, and what readers have seen in it; the sevens of Genesis and Revelation, forty days, three days and twelve; 153 and 666 with their proposed explanations; colours, animals, oil, salt, bread and other symbols; the Hebrew and Greek number words; how numbers were written; and a caution on numerology." },
+  { href: BATTLES_PATH, title: "Weapons, war and battles", note: "Battles and sieges from Abram's rescue of Lot to Masada on a map and a timeline, with dates, sides, the text's account and what archaeology has found; who fought whom; slings, bows, swords, chariots, siege ramps and walls; the armies of Egypt to Rome; the laws of war, the hard texts of herem read soberly, swords into plowshares, and how Jewish, Christian and Muslim traditions think about war." },
 ];
