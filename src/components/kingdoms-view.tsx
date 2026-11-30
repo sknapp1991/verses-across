@@ -513,6 +513,15 @@ export function KingdomsView() {
   }, []);
   const index = useMemo(() => new Map((places ?? []).map((p) => [p.id, p])), [places]);
 
+  // Links from other lab pages (#prophets, #daniel, #exile): the gate mounts this view after load, so the browser's own
+  // jump to the hash has already passed. Scroll to the section once it is on the page.
+  useEffect(() => {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    if (!hash) return;
+    const raf = requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ block: "start" }));
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   useEffect(() => {
     if (jump) profileRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [jump]);

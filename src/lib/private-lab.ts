@@ -14,6 +14,9 @@ export const COVENANTS_PATH = `${PRIVATE_LAB_PATH}/covenants`;
 export const MUSIC_PATH = `${PRIVATE_LAB_PATH}/music`;
 export const SIN_PATH = `${PRIVATE_LAB_PATH}/sin`;
 export const CHARACTERS_PATH = `${PRIVATE_LAB_PATH}/characters`;
+export const VISIONS_PATH = `${PRIVATE_LAB_PATH}/visions`;
+export const FEASTS_PATH = `${PRIVATE_LAB_PATH}/feasts`;
+export const TEMPLES_PATH = `${PRIVATE_LAB_PATH}/temples`;
 
 /** The private lab's pages (its index lists them). */
 export const PRIVATE_PAGES = [
@@ -22,5 +25,8 @@ export const PRIVATE_PAGES = [
   { href: MUSIC_PATH, title: "Music in the Bible", note: "The instruments, the singers and players, a timeline, the Psalms as music, what music did, and how the songs kept being sung." },
   { href: KINGDOMS_PATH, title: "Rise and fall of kingdoms", note: "Egypt to Rome: when each kingdom rose and fell, how far it reached, what it invented, its part in the Bible, and what archaeology has found." },
   { href: SIN_PATH, title: "Sin", note: "The words for sin, sins by act and by person, laws and penalties, covenant curses, atonement and repentance, and how Jewish, Christian and Muslim traditions read it." },
+  { href: VISIONS_PATH, title: "Visions, dreams and prophecy", note: "Every major dream and vision with who saw it and what it meant, a chart of who saw what and when, the prophets and their times, how prophecy worked, and prophecy and fulfilment read side by side by Jewish and Christian traditions." },
   { href: CHARACTERS_PATH, title: "Character profiles", note: "One hundred people of the Bible: what their names are often taken to mean, family, key moments with verses, places, and how Jewish, Christian and Muslim traditions remember them." },
+  { href: FEASTS_PATH, title: "Feasts and the sacred calendar", note: "The lunar-solar year and its months, a calendar wheel, the Sabbath and the feasts of Leviticus 23, the later feasts, sabbath years and the Jubilee, Jesus at the feasts in John, and how Jews and Christians keep them today." },
+  { href: TEMPLES_PATH, title: "Tabernacle and Temples", note: "A tappable walk through the Tabernacle and Solomon's Temple with every measurement, the camp of the tribes, the Tabernacle's journey, the Second Temple from Zerubbabel to Herod and 70 CE, the high priest's garments, and how Jews and Christians carried on." },
 ];
