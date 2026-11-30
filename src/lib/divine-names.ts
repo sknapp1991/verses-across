@@ -6,6 +6,12 @@
  * (data/catalog.json). Every reference was checked against the KJV (and Pickthall for the Qur'an) on disk on Nov 30.
  * Counts: "in the Hebrew" / "in the Greek" are the `orig` counts in data/lexicon/strongs.json (OSHB Hebrew, TR Greek);
  * KJV phrase counts were taken from public/texts/bible/kjv (the 66 books). Views are attributed, never ranked.
+ *
+ * Nov 30, second pass (my brother, hub a930a5bb): an Aramaic group (Abba and the Ancient of days moved into it), new
+ * Hebrew, Aramaic and Greek names, a `tally` on every name for sorting by frequency, references into the other
+ * scriptures on disk (the Guru Granth Sahib, the Gita, the Upanishads, the Gathas, the Tao Te Ching, the Baha'i texts),
+ * and YEARS, the approximate dates drawn beside the timeline. The Latin, Qur'an and other traditions' names live in
+ * src/lib/divine-names-world.ts. New quotes and counts were checked against the texts on disk the same day.
  */
 import { booksOfWork, readHref, type BookRef } from "./catalog";
 
@@ -13,8 +19,10 @@ export type Ref = string;
 export type Line = { t: string; refs?: Ref[] };
 export type View = { who: string; t: string; refs?: Ref[] };
 export type Strong = { n: string; count: number };
+/** A count for sorting by frequency, with what it counts ("Hebrew", "KJV", "as a name"); word = only the common word is counted, not its uses as a name (sorted last). */
+export type Tally = { n: number; of: string; word?: boolean };
 
-export type Group = "hebrew" | "compound" | "greek" | "messiah" | "spirit";
+export type Group = "hebrew" | "aramaic" | "compound" | "greek" | "messiah" | "spirit";
 
 export type DivineName = {
   id: string;
@@ -32,12 +40,13 @@ export type DivineName = {
   strongs?: Strong[];
   /** Counts in words: Hebrew/Greek and KJV. */
   count: string;
+  tally?: Tally;
   keyVerse: Ref;
   verses: { ref: Ref; note: string }[];
   notes?: Line[];
   /** For the compound names: what the text itself makes of it. */
   kind?: string;
-  jewish: View[];
+  jewish?: View[];
   christian: View[];
   islamic?: View[];
   /** A sibling lab page: which one, an optional section hash, and the words to show. */
@@ -51,37 +60,63 @@ const ABBR: Record<string, string> = {
   "1ki": "1 Kgs", "2ki": "2 Kgs", "2ch": "2 Chr", ezr: "Ezra", neh: "Neh", job: "Job", psa: "Ps", pro: "Prov", isa: "Isa", jer: "Jer", ezk: "Ezek", dan: "Dan",
   hos: "Hos", jol: "Joel", jon: "Jonah", nam: "Nah", zec: "Zech", mal: "Mal", mat: "Matt", mrk: "Mark", luk: "Luke", jhn: "John",
   act: "Acts", rom: "Rom", "1co": "1 Cor", "2co": "2 Cor", gal: "Gal", eph: "Eph", php: "Phil", "1th": "1 Thess", "1ti": "1 Tim",
-  heb: "Heb", jas: "Jas", "1jn": "1 John", rev: "Rev", q: "Qur'an",
+  heb: "Heb", jas: "Jas", "1jn": "1 John", rev: "Rev", "2pe": "2 Pet", tit: "Titus", jud: "Jude", q: "Qur'an",
 };
 
-export type Parsed = { book: string; work: "bible" | "quran"; chapter: number; verse?: number; endVerse?: number };
+/**
+ * The other scriptures on disk, by a short prefix: "gita 18:61", "japji 1:1". Chapter and verse are the site's own
+ * numbering for that text (shown in the reader), which for some texts is not the traditional one; the cards say so.
+ */
+export const OTHER_BOOKS: Record<string, { work: string; book: string; label: string }> = {
+  japji: { work: "ggs", book: "opening-banis-japji-so-dar-sohila", label: "Guru Granth Sahib, Japji" },
+  bhatts: { work: "ggs", book: "svaiyay-of-the-bhatts", label: "Guru Granth Sahib, Svaiyay of the Bhatts" },
+  gita: { work: "gita", book: "gita", label: "Bhagavad Gita" },
+  isha: { work: "upanishads", book: "isha", label: "Isha Upanishad" },
+  chand: { work: "upanishads", book: "chandogya", label: "Chandogya Upanishad" },
+  taitt: { work: "upanishads", book: "taittiriya", label: "Taittiriya Upanishad" },
+  gathas: { work: "gathas", book: "gathas", label: "Gathas" },
+  ttc: { work: "tao-te-ching", book: "ttc", label: "Tao Te Ching" },
+  hw: { work: "hidden-words", book: "hw", label: "Hidden Words" },
+  aqdas: { work: "aqdas", book: "aqdas", label: "Kitab-i-Aqdas" },
+};
+
+export type Parsed = { book: string; work: string; chapter: number; verse?: number; endVerse?: number };
 
 /** "exo 34:6-7" → its parts; null if it isn't one. */
 export function parseRef(ref: Ref): Parsed | null {
   const m = /^([0-9a-z]+) (\d+)(?::(\d+))?(?:-(\d+))?$/.exec(ref);
-  if (!m || !ABBR[m[1]]) return null;
+  if (!m) return null;
+  const other = OTHER_BOOKS[m[1]];
+  if (!other && !ABBR[m[1]]) return null;
   const quran = m[1] === "q";
   return {
-    book: quran ? "quran" : m[1],
-    work: quran ? "quran" : "bible",
+    book: other ? other.book : quran ? "quran" : m[1],
+    work: other ? other.work : quran ? "quran" : "bible",
     chapter: Number(m[2]),
     verse: m[3] ? Number(m[3]) : undefined,
     endVerse: m[3] && m[4] ? Number(m[4]) : undefined,
   };
 }
 
-/** "Ex 34:6-7", "Qur'an 7:180". */
+/** "Ex 34:6-7", "Qur'an 7:180", "Bhagavad Gita 18:61". */
 export function refLabel(ref: Ref): string {
   const [b, rest] = ref.split(" ");
-  return `${ABBR[b] ?? b} ${rest ?? ""}`.trim();
+  return `${OTHER_BOOKS[b]?.label ?? ABBR[b] ?? b} ${rest ?? ""}`.trim();
 }
 
-/** The reader's address for a reference (the chapter, at its first verse). */
-export function refHref(ref: Ref): string {
+/** The reader's address for a reference (the chapter, at its first verse), optionally in given versions. */
+export function refHref(ref: Ref, versions?: string[]): string {
   const p = parseRef(ref);
   if (!p) return "#";
   const r: BookRef = { work: p.work, book: p.book, chapter: p.chapter };
-  return readHref(r, undefined, p.verse ? String(p.verse) : undefined);
+  return readHref(r, versions, p.verse ? String(p.verse) : undefined);
+}
+
+/** Where a Qur'an reference sits, 0 (sura 1) to 114 (the end), for the Qur'an track. */
+export function quranPos(ref: Ref): number | null {
+  const p = parseRef(ref);
+  if (!p || p.work !== "quran") return null;
+  return p.chapter - 1 + Math.min((p.verse ?? 1) / 300, 0.95);
 }
 
 /** Where a Bible reference sits in the 66 books, 0 (Gen 1) to 66 (end of Revelation), for the timeline. */
@@ -116,6 +151,7 @@ export const NAMES: DivineName[] = [
     ],
     count:
       "6,521 times in the Hebrew, plus 306 where it follows Adonai and is read \"God\" (about 6,800 in all), and the short form Yah about 50 more. The KJV prints LORD in capitals 6,565 times in the Old Testament, and JEHOVAH in just 4 verses.",
+    tally: { n: 6521, of: "in the Hebrew" },
     keyVerse: "exo 3:15",
     verses: [
       { ref: "exo 3:13-15", note: "Moses asks \"What is his name?\" and hears I AM THAT I AM, then the LORD, \"my name for ever\"." },
@@ -156,7 +192,7 @@ export const NAMES: DivineName[] = [
       { who: "Most Christian traditions", t: "Most English Bibles keep \"the LORD\". Some translations print \"Yahweh\" (the Jerusalem Bible of 1966 did). In 2008 a Vatican directive asked Catholic worship not to say or sing \"Yahweh\", following the Church's long practice, which itself kept the Jewish custom." },
       { who: "Thomas Aquinas and others", t: "Many Christian theologians took \"He who is\" (the Greek and Latin of Ex 3:14) as the most fitting name of God, because it names being itself." },
       { who: "Jehovah's Witnesses", t: "They use \"Jehovah\" as God's personal name in worship and in their own translation." },
-      { who: "Reading John", t: "Many Christians hear Ex 3:14 behind Jesus's \"Before Abraham was, I am\" (see the \"I am\" card below).", refs: ["jhn 8:58"] },
+      { who: "Reading John", t: "Many Christians hear Ex 3:14 behind Jesus's \"Before Abraham was, I am\" (see Ego eimi in the Greek tab).", refs: ["jhn 8:58"] },
     ],
     islamic: [
       { who: "Qur'an", t: "The Qur'an does not use YHWH. At the bush (the \"holy valley of Tuwa\"), Moses hears: \"Lo! I, even I, am Allah. There is no God save Me.\"", refs: ["q 20:11-12", "q 20:14", "q 28:30"] },
@@ -179,6 +215,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "gen 1:1", note: "\"In the beginning God created\": the verb \"created\" (bara) is singular." },
     strongs: [{ n: "H430", count: 2598 }],
     count: "2,598 times in the Hebrew, the second most common name after YHWH. Most of the KJV's \"God\" in the Old Testament.",
+    tally: { n: 2598, of: "in the Hebrew" },
     keyVerse: "gen 1:1",
     verses: [
       { ref: "gen 1:26", note: "\"Let us make man in our image\": the plural that every tradition has discussed." },
@@ -212,6 +249,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "gen 14:18", note: "Melchizedek, \"priest of the most high God\" (El Elyon)." },
     strongs: [{ n: "H410", count: 245 }],
     count: "245 times in the Hebrew. It is also built into many names: Israel, Bethel, Daniel, Michael, Samuel, Immanuel.",
+    tally: { n: 245, of: "in the Hebrew" },
     keyVerse: "isa 9:6",
     verses: [
       { ref: "gen 33:20", note: "Jacob's altar El-elohe-Israel, \"God, the God of Israel\"." },
@@ -240,6 +278,7 @@ export const NAMES: DivineName[] = [
       { n: "H426", count: 95 },
     ],
     count: "Eloah: 60 times in the Hebrew, 41 of them in Job. Elah (Aramaic): 95 times, all in Ezra, Daniel and one verse of Jeremiah.",
+    tally: { n: 60, of: "in the Hebrew" },
     keyVerse: "job 11:7",
     verses: [
       { ref: "job 11:7", note: "\"Canst thou by searching find out God?\"" },
@@ -248,7 +287,7 @@ export const NAMES: DivineName[] = [
     ],
     jewish: [{ who: "Job and the poets", t: "Jewish readers have long noticed that Job's speakers, who are not Israelites, mostly use Eloah and Shaddai rather than YHWH." }],
     christian: [{ who: "Aramaic", t: "Elah is close to the Aramaic Jesus spoke: \"Eloi\" in Mark 15:34 is \"my God\".", refs: ["mrk 15:34"] }],
-    islamic: [{ who: "Language", t: "Many scholars relate Arabic Allah (from al-ilah, \"the God\") to Aramaic Elah and Hebrew Eloah. See the Islam section below." }],
+    islamic: [{ who: "Language", t: "Many scholars relate Arabic Allah (from al-ilah, \"the God\") to Aramaic Elah and Hebrew Eloah. See Allah in the Qur'an tab." }],
   },
   {
     id: "adonai",
@@ -265,6 +304,7 @@ export const NAMES: DivineName[] = [
       { n: "H113", count: 328 },
     ],
     count: "445 times in the Hebrew (H136). Adonai with YHWH comes about 300 times; the KJV prints that \"Lord GOD\" 302 times, 217 of them in Ezekiel.",
+    tally: { n: 445, of: "in the Hebrew" },
     keyVerse: "isa 6:1",
     verses: [
       { ref: "isa 6:1", note: "\"I saw also the Lord sitting upon a throne\": Adonai, so \"Lord\" in ordinary letters." },
@@ -273,7 +313,7 @@ export const NAMES: DivineName[] = [
       { ref: "ezk 34:11", note: "\"thus saith the Lord GOD\", Ezekiel's usual opening." },
     ],
     jewish: [{ who: "In prayer", t: "Adonai is what is said whenever YHWH is written, in prayer and in reading the Torah. Outside prayer many say \"Adoshem\" or HaShem instead." }],
-    christian: [{ who: "Lord for Jesus", t: "The New Testament's Kyrios, \"Lord\", stands where Adonai and YHWH stand in the Greek Old Testament, and the first Christians used it of Jesus (see Kyrios below)." }],
+    christian: [{ who: "Lord for Jesus", t: "The New Testament's Kyrios, \"Lord\", stands where Adonai and YHWH stand in the Greek Old Testament, and the first Christians used it of Jesus (see Kyrios in the Greek tab)." }],
     islamic: [{ who: "Comparison", t: "Rabb, \"Lord\", is the Qur'an's everyday title: \"Lord of the Worlds\" opens the first sura.", refs: ["q 1:2"] }],
   },
   {
@@ -289,6 +329,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "gen 17:1", note: "\"I am the Almighty God; walk before me, and be thou perfect\", as the covenant of circumcision begins." },
     strongs: [{ n: "H7706", count: 48 }],
     count: "Shaddai: 48 times in the Hebrew, 31 in Job. El Shaddai together: 7 times (Gen 17:1; 28:3; 35:11; 43:14; 48:3; Ex 6:3; Ezek 10:5). The KJV's \"Almighty\" comes 57 times in the 66 books, 8 of them in Revelation.",
+    tally: { n: 48, of: "in the Hebrew" },
     keyVerse: "gen 17:1",
     verses: [
       { ref: "exo 6:3", note: "\"by the name of God Almighty, but by my name JEHOVAH was I not known to them\"." },
@@ -301,7 +342,7 @@ export const NAMES: DivineName[] = [
       { who: "The Talmud", t: "Explains Shaddai as the God \"who said to the world: Enough (dai)\", setting limits to creation (Hagigah 12a)." },
       { who: "The mezuzah", t: "Shaddai is written on the back of the parchment in a mezuzah, and its first letter shin often marks the case; it is often read as an acronym for \"guardian of the doors of Israel\"." },
     ],
-    christian: [{ who: "Revelation", t: "The Greek Pantokrator, \"Almighty\", carries the idea into the New Testament (see Pantokrator below).", refs: ["rev 4:8"] }],
+    christian: [{ who: "Revelation", t: "The Greek Pantokrator, \"Almighty\", carries the idea into the New Testament (see Pantokrator in the Greek tab).", refs: ["rev 4:8"] }],
     islamic: [{ who: "Comparison", t: "Al-Qadir and al-Qawi, \"the Able\" and \"the Strong\", are among the beautiful names; the Qur'an repeats \"Allah is able to do all things\".", refs: ["q 2:20"] }],
     see: [{ page: "covenants", hash: "cov-abraham", label: "The covenant with Abraham (Gen 17) in Covenants" }],
   },
@@ -320,6 +361,7 @@ export const NAMES: DivineName[] = [
       { n: "H5946", count: 4 },
     ],
     count: "Elyon: 53 times in the Hebrew (some are the ordinary \"upper\"); the Aramaic form 4 times in Daniel 7. El Elyon together: 5 times (Gen 14:18-22 and Ps 78:35). The KJV's \"most High\" comes 49 times.",
+    tally: { n: 53, of: "in the Hebrew" },
     keyVerse: "gen 14:22",
     verses: [
       { ref: "gen 14:18-22", note: "Melchizedek blesses Abram by El Elyon; Abram swears by \"the LORD, the most high God\"." },
@@ -345,6 +387,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "gen 21:33", note: "\"called there on the name of the LORD, the everlasting God\". The \"grove\" is a tamarisk tree (eshel)." },
     strongs: [{ n: "H5769", count: 438 }],
     count: "As a name, only Gen 21:33. The word olam: 438 times in the Hebrew (\"for ever\", \"everlasting\", \"of old\").",
+    tally: { n: 1, of: "as a name" },
     keyVerse: "gen 21:33",
     verses: [
       { ref: "isa 40:28", note: "\"the everlasting God, the LORD, the Creator of the ends of the earth, fainteth not\"." },
@@ -367,6 +410,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "gen 16:13", note: "\"Thou God seest me: for she said, Have I also here looked after him that seeth me?\"" },
     strongs: [{ n: "H7210", count: 5 }],
     count: "As a name, only Gen 16:13; the well Beer-lahai-roi, \"well of the living one who sees me\", is named after it (16:14; 24:62; 25:11).",
+    tally: { n: 1, of: "as a name" },
     keyVerse: "gen 16:13",
     verses: [
       { ref: "gen 16:13-14", note: "The name and the well." },
@@ -392,6 +436,7 @@ export const NAMES: DivineName[] = [
     strongs: [{ n: "H6635", count: 485 }],
     count:
       "About 285 times in the Hebrew (counting \"the LORD God of hosts\"): most in Jeremiah (82), Isaiah (63) and Zechariah (54), and 14 in Haggai's two chapters. The KJV prints \"LORD of hosts\" 244 times. The word tsava (host, army) comes 485 times.",
+    tally: { n: 285, of: "in the Hebrew, about" },
     keyVerse: "isa 6:3",
     verses: [
       { ref: "1sa 4:4", note: "\"the ark of the covenant of the LORD of hosts, which dwelleth between the cherubims\"." },
@@ -418,6 +463,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "2ki 19:22", note: "Isaiah's word to Sennacherib (the same oracle as Isa 37:23)." },
     strongs: [{ n: "H6918", count: 118 }],
     count: "31 times in the KJV, 25 in Isaiah, 3 in Psalms, 2 in Jeremiah, 1 in 2 Kings. Qadosh, \"holy\", 118 times in the Hebrew.",
+    tally: { n: 31, of: "in the KJV" },
     keyVerse: "isa 1:4",
     verses: [
       { ref: "isa 6:3", note: "Isaiah's call: \"Holy, holy, holy\"." },
@@ -432,7 +478,7 @@ export const NAMES: DivineName[] = [
   },
   {
     id: "ancient",
-    group: "hebrew",
+    group: "aramaic",
     name: "The Ancient of days",
     script: "עַתִּיק יוֹמִין",
     lang: "arc",
@@ -442,6 +488,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "dan 7:9", note: "\"the Ancient of days did sit, whose garment was white as snow\"." },
     strongs: [{ n: "H6268", count: 3 }],
     count: "3 times, all in Daniel 7 (7:9, 13, 22).",
+    tally: { n: 3, of: "in the Aramaic" },
     keyVerse: "dan 7:9",
     verses: [
       { ref: "dan 7:13-14", note: "\"one like the Son of man\" comes to the Ancient of days and is given a kingdom." },
@@ -467,6 +514,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "deu 32:4", note: "\"He is the Rock, his work is perfect\". (The word first comes in Ex 17:6, for the rock at Horeb.)" },
     strongs: [{ n: "H6697", count: 77 }],
     count: "Tsur: 77 times in the Hebrew, 25 in Psalms; as a name of God five times in Deuteronomy 32 alone (32:4, 15, 18, 30, 31).",
+    tally: { n: 77, of: "as a word", word: true },
     keyVerse: "deu 32:4",
     verses: [
       { ref: "deu 32:15", note: "\"lightly esteemed the Rock of his salvation\"." },
@@ -477,6 +525,113 @@ export const NAMES: DivineName[] = [
     ],
     jewish: [{ who: "Tzur Yisrael", t: "\"Rock of Israel\" is a name for God in the prayer book and in Israel's 1948 Declaration of Independence; the Hanukkah song \"Ma'oz Tzur\" begins \"Rock of my salvation\"." }],
     christian: [{ who: "Hymns", t: "\"Rock of Ages, cleft for me\" (Augustus Toplady, 18th century) joins Isaiah's rock of ages and Paul's \"that Rock was Christ\"." }],
+  },
+  {
+    id: "qanna",
+    group: "hebrew",
+    name: "El Qanna, the Jealous God",
+    script: "אֵל קַנָּא",
+    lang: "he",
+    translit: "ʼêl qannâʼ",
+    means: "\"A jealous God\": qanna is zeal and jealousy, the passion of a partner who will not share, more than envy.",
+    short: "The name given in the Ten Commandments and again when the covenant is renewed: \"the LORD, whose name is Jealous\".",
+    first: { ref: "exo 20:5", note: "\"for I the LORD thy God am a jealous God\", in the commandment against idols." },
+    strongs: [
+      { n: "H7067", count: 6 },
+      { n: "H7072", count: 2 },
+    ],
+    count: "Qanna 6 times and the related qanno twice in the Hebrew, always of God (Ex 20:5; 34:14 twice; Deut 4:24; 5:9; 6:15; Josh 24:19; Nah 1:2). The KJV's word \"jealous\" comes 18 times in the Old Testament, some of them of people.",
+    tally: { n: 8, of: "in the Hebrew" },
+    keyVerse: "exo 34:14",
+    verses: [
+      { ref: "exo 34:14", note: "\"the LORD, whose name is Jealous, is a jealous God\": jealousy given as a name." },
+      { ref: "deu 4:24", note: "\"a consuming fire, even a jealous God\"." },
+      { ref: "jos 24:19", note: "\"he is an holy God; he is a jealous God\"." },
+      { ref: "nam 1:2", note: "\"God is jealous, and the LORD revengeth\"." },
+      { ref: "zec 8:2", note: "\"I was jealous for Zion with great jealousy\": jealous for his people, not only against rivals." },
+      { ref: "2co 11:2", note: "Paul: \"I am jealous over you with godly jealousy\"." },
+    ],
+    jewish: [{ who: "Many Jewish commentators", t: "Rashi among them, read qanna as zeal: God does not let idolatry pass. The prophets picture idolatry as unfaithfulness in a marriage (Hosea 1-3; Ezekiel 16)." }],
+    christian: [{ who: "Many Christians", t: "Read it as love that will not share the heart with idols; Paul's \"godly jealousy\" for the church uses the same picture.", refs: ["2co 11:2"] }],
+    islamic: [{ who: "Comparison", t: "The gravest sin in the Qur'an is shirk, ascribing partners to God; the list of names in sura 59 ends \"Glorified be Allah from all that they ascribe as partner (unto Him)\".", refs: ["q 59:23", "q 4:48"] }],
+  },
+  {
+    id: "goel",
+    group: "hebrew",
+    name: "Go'el, the Redeemer",
+    script: "גֹּאֵל",
+    lang: "he",
+    translit: "gôʼēl",
+    means: "\"Redeemer, kinsman-redeemer\": the next of kin who buys back family land, frees a relative sold into slavery, or avenges a death (Lev 25; Num 35). Boaz in the book of Ruth is one.",
+    short: "The duty of the nearest relative, made a name of God: Job's \"my redeemer liveth\" and Isaiah's \"thy redeemer, the Holy One of Israel\".",
+    first: { ref: "job 19:25", note: "\"For I know that my redeemer liveth\": the KJV's first \"redeemer\" in the Bible's order. The verb is used of God earlier: \"I will redeem you with a stretched out arm\" (Ex 6:6)." },
+    strongs: [{ n: "H1350", count: 104 }],
+    count: "The verb ga'al 104 times in the Hebrew. The KJV calls God \"redeemer\" 18 times in the Old Testament, 13 of them in Isaiah 41-63.",
+    tally: { n: 18, of: "in the KJV Old Testament" },
+    keyVerse: "job 19:25",
+    verses: [
+      { ref: "exo 6:6", note: "\"I will redeem you with a stretched out arm\"." },
+      { ref: "rut 4:14", note: "\"without a kinsman\": the same word, go'el, of Boaz." },
+      { ref: "psa 19:14", note: "\"O LORD, my strength, and my redeemer\"." },
+      { ref: "isa 41:14", note: "\"thy redeemer, the Holy One of Israel\"." },
+      { ref: "isa 54:5", note: "\"thy Maker is thine husband ... and thy Redeemer the Holy One of Israel\"." },
+      { ref: "isa 59:20", note: "\"the Redeemer shall come to Zion\", which Paul quotes in Rom 11:26." },
+    ],
+    jewish: [{ who: "In prayer", t: "The Amidah's first blessing speaks of God who \"brings a redeemer to their children's children\", and its seventh ends \"Blessed are you, LORD, redeemer of Israel\" (go'el Yisrael)." }],
+    christian: [{ who: "Many Christians", t: "Hear Job 19:25 as a hope of resurrection (Handel set it in Messiah) and read Jesus as the kinsman who redeems, \"made like unto his brethren\".", refs: ["heb 2:17"] }],
+  },
+  {
+    id: "melekh",
+    group: "hebrew",
+    name: "Melekh, the King",
+    script: "מֶלֶךְ",
+    lang: "he",
+    translit: "melek",
+    means: "\"King\": God as king over Israel, over the nations and over all creation.",
+    short: "\"The LORD is King for ever and ever\": the Psalms' King of glory, and the King Isaiah saw.",
+    first: { ref: "num 23:21", note: "Balaam: \"the shout of a king is among them\", usually read of God as Israel's king. Earlier, Ex 15:18 has the verb: \"The LORD shall reign for ever and ever\"." },
+    strongs: [{ n: "H4428", count: 2522 }],
+    count: "Melekh 2,522 times in the Hebrew, mostly of human kings. \"King of glory\" 5 times, all in Ps 24:7-10.",
+    tally: { n: 2522, of: "as a word, mostly human kings", word: true },
+    keyVerse: "psa 10:16",
+    verses: [
+      { ref: "exo 15:18", note: "\"The LORD shall reign for ever and ever\", the end of the Song of the Sea." },
+      { ref: "1sa 8:7", note: "When Israel asks for a king: \"they have rejected me, that I should not reign over them\"." },
+      { ref: "psa 24:7-10", note: "\"Who is this King of glory? The LORD of hosts, he is the King of glory\"." },
+      { ref: "isa 6:5", note: "\"mine eyes have seen the King, the LORD of hosts\"." },
+      { ref: "mal 1:14", note: "\"I am a great King, saith the LORD of hosts\"." },
+      { ref: "zec 14:9", note: "\"in that day shall there be one LORD, and his name one\"." },
+      { ref: "1ti 6:15", note: "\"the King of kings, and Lord of lords\"." },
+    ],
+    jewish: [{ who: "In prayer", t: "Blessings open \"King of the universe\" (melekh ha-olam); on Rosh Hashanah the Malkhuyot prayers proclaim God as king; and Zech 14:9 closes the Aleinu prayer.", refs: ["zec 14:9"] }],
+    christian: [{ who: "The Gospels", t: "Jesus's message is the kingdom of God. Revelation calls the Lamb \"Lord of lords, and King of kings\" (17:14) and writes \"KING OF KINGS\" on the rider's robe (19:16).", refs: ["rev 17:14", "rev 19:16"] }],
+    islamic: [{ who: "Qur'an", t: "Al-Malik, \"the Sovereign Lord\" (see the Qur'an tab).", refs: ["q 59:23", "q 20:114"] }],
+  },
+  {
+    id: "hashem",
+    group: "hebrew",
+    name: "HaShem, the Name",
+    script: "הַשֵּׁם",
+    lang: "he",
+    translit: "ha-shêm",
+    means: "\"The Name\": a reverent way to speak of God without saying YHWH.",
+    short: "How many Jews speak of God in everyday talk. The Bible itself already lets \"the name\" stand for God.",
+    first: { ref: "lev 24:11", note: "The son of an Israelite woman \"blasphemed the name\": the Hebrew has only \"the Name\" (ha-shem), and the KJV supplies \"of the LORD\"." },
+    strongs: [{ n: "H8034", count: 864 }],
+    count: "Shem, \"name\", 864 times in the Hebrew. As a stand-in for God: Lev 24:11 and 24:16, and Deuteronomy's \"the place which the LORD your God shall choose ... to put his name there\".",
+    tally: { n: 864, of: "as a word", word: true },
+    keyVerse: "deu 28:58",
+    verses: [
+      { ref: "lev 24:16", note: "\"he that blasphemeth the name of the LORD\"." },
+      { ref: "deu 12:5", note: "\"to put his name there\": the Temple as the place of the Name." },
+      { ref: "deu 28:58", note: "\"this glorious and fearful name, THE LORD THY GOD\"." },
+      { ref: "isa 26:13", note: "\"by thee only will we make mention of thy name\"." },
+      { ref: "mat 6:9", note: "\"Hallowed be thy name\"." },
+    ],
+    notes: [{ t: "Scholars call Deuteronomy's language about the place where God puts his name \"name theology\": God dwells in heaven, and his name in the Temple.", refs: ["deu 12:11", "1ki 8:29"] }],
+    jewish: [{ who: "In practice", t: "HaShem is the everyday word for God outside prayer; in writing, many write \"G-d\" in English, or a single letter with an apostrophe in Hebrew, so that the name is not erased or discarded." }],
+    christian: [{ who: "The Lord's Prayer", t: "Begins \"Hallowed be thy name\"; the New Testament also baptizes \"in the name\".", refs: ["mat 6:9", "mat 28:19"] }],
+    islamic: [{ who: "Muslim practice", t: "Begins actions \"In the name of Allah\" (bismillah), the words that open the Qur'an.", refs: ["q 1:1"] }],
   },
 
   /* ---- compound names with YHWH ---- */
@@ -493,6 +648,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "gen 22:14", note: "\"Abraham called the name of that place Jehovah-jireh\"." },
     strongs: [{ n: "H3070", count: 1 }],
     count: "Once (Gen 22:14). The KJV keeps it as a name: Jehovah-jireh.",
+    tally: { n: 1, of: "verse" },
     keyVerse: "gen 22:14",
     verses: [
       { ref: "gen 22:8", note: "\"God will provide himself a lamb\": the same verb, earlier in the story." },
@@ -518,6 +674,7 @@ export const NAMES: DivineName[] = [
       { n: "H5251", count: 20 },
     ],
     count: "Once (Ex 17:15). Strong's H3071 is counted per word, so its 2 is the one verse. Nes, \"banner\", 20 times.",
+    tally: { n: 1, of: "verse" },
     keyVerse: "exo 17:15",
     verses: [
       { ref: "exo 17:16", note: "The oath that follows." },
@@ -543,6 +700,7 @@ export const NAMES: DivineName[] = [
       { n: "H7965", count: 237 },
     ],
     count: "Once (Judg 6:24). Shalom: 237 times.",
+    tally: { n: 1, of: "verse" },
     keyVerse: "jdg 6:24",
     verses: [
       { ref: "jdg 6:23", note: "\"Peace be unto thee; fear not: thou shalt not die\"." },
@@ -568,6 +726,7 @@ export const NAMES: DivineName[] = [
       { n: "H6664", count: 119 },
     ],
     count: "Twice (Jer 23:6; 33:16).",
+    tally: { n: 2, of: "verses" },
     keyVerse: "jer 23:6",
     verses: [
       { ref: "jer 33:16", note: "The same words, now the city's name: \"wherewith she shall be called\"." },
@@ -590,6 +749,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "ezk 48:35", note: "\"the name of the city from that day shall be, The LORD is there\"." },
     strongs: [{ n: "H3074", count: 1 }],
     count: "Once (Ezek 48:35), the book's final words.",
+    tally: { n: 1, of: "verse" },
     keyVerse: "ezk 48:35",
     verses: [{ ref: "rev 21:3", note: "\"the tabernacle of God is with men, and he will dwell with them\"." }],
     jewish: [{ who: "Commentators", t: "Read it as the promise that God's presence (the Shekhinah) will return to Jerusalem." }],
@@ -609,6 +769,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "exo 15:26", note: "\"for I am the LORD that healeth thee\"." },
     strongs: [{ n: "H7495", count: 67 }],
     count: "The phrase once (Ex 15:26). Rapha, \"to heal\", 67 times.",
+    tally: { n: 1, of: "verse" },
     keyVerse: "exo 15:26",
     verses: [{ ref: "exo 15:23-25", note: "Marah: the bitter water and the tree." }],
     jewish: [{ who: "In prayer", t: "The eighth blessing of the Amidah praises God as \"healer of the sick of his people Israel\"." }],
@@ -627,6 +788,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "exo 31:13", note: "\"it is a sign between me and you ... that ye may know that I am the LORD that doth sanctify you\"." },
     strongs: [{ n: "H6942", count: 172 }],
     count: "The phrase in Ex 31:13 and several times in Leviticus (20:8; 21:8; 22:32). Qadash, \"to be holy, sanctify\", 172 times.",
+    tally: { n: 4, of: "verses" },
     keyVerse: "exo 31:13",
     verses: [
       { ref: "lev 20:8", note: "\"I am the LORD which sanctify you\"." },
@@ -649,6 +811,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "psa 23:1", note: "\"The LORD is my shepherd; I shall not want\"." },
     strongs: [{ n: "H7462", count: 164 }],
     count: "The phrase once (Ps 23:1). Jacob earlier speaks of \"the God which fed me\" (the same verb, Gen 48:15).",
+    tally: { n: 1, of: "verse" },
     keyVerse: "psa 23:1",
     verses: [
       { ref: "gen 48:15", note: "\"the God which fed me all my life long\"." },
@@ -659,10 +822,131 @@ export const NAMES: DivineName[] = [
     christian: [{ who: "John 10", t: "Christians read Jesus's \"I am the good shepherd\" against Psalm 23 and Ezekiel 34.", refs: ["jhn 10:11"] }],
   },
 
-  /* ---- Aramaic and Greek ---- */
+  /* ---- Aramaic (Abba and the Ancient of days are in this group too) ---- */
+  {
+    id: "elah-shemaya",
+    group: "aramaic",
+    name: "Elah Shemaya, the God of heaven",
+    script: "אֱלָהּ שְׁמַיָּא",
+    lang: "arc",
+    translit: "ʼĕlâhh shᵉmayyâʼ",
+    means: "\"The God of heaven\": the title used in the Aramaic chapters of Ezra and Daniel, and in Hebrew books of the same time.",
+    short: "The title of the exile and the return: how Jews under Babylon and Persia spoke of God to their rulers.",
+    first: { ref: "ezr 5:11", note: "The elders tell the Persian governor: \"We are the servants of the God of heaven and earth\"." },
+    strongs: [
+      { n: "H426", count: 95 },
+      { n: "H8065", count: 38 },
+    ],
+    count: "\"God of heaven\" 24 times in the KJV: most in Ezra (9), Nehemiah (4) and Daniel (4), and in Abraham's words in Gen 24:3 and 24:7.",
+    tally: { n: 24, of: "in the KJV" },
+    keyVerse: "dan 2:44",
+    verses: [
+      { ref: "dan 2:18", note: "Daniel and his friends \"desire mercies of the God of heaven\"." },
+      { ref: "dan 2:44", note: "\"the God of heaven set up a kingdom, which shall never be destroyed\"." },
+      { ref: "ezr 1:2", note: "Cyrus's decree, in Hebrew: \"The LORD God of heaven hath given me all the kingdoms of the earth\"." },
+      { ref: "neh 1:4", note: "Nehemiah \"prayed before the God of heaven\"." },
+      { ref: "jon 1:9", note: "Jonah to the sailors: \"the LORD, the God of heaven, which hath made the sea and the dry land\"." },
+      { ref: "gen 24:7", note: "\"The LORD God of heaven\", in Abraham's mouth." },
+    ],
+    notes: [{ t: "Ezra 4:8-6:18 and 7:12-26 and Daniel 2:4-7:28 are in Aramaic, the language of the Persian empire's letters. Scholars note that \"God of heaven\" was a title Persian officials could understand." }],
+    jewish: [{ who: "Rashi on Gen 24:7", t: "Notes that verse 3 says \"the God of heaven, and the God of the earth\" but verse 7 only \"God of heaven\": when God took Abraham from his father's house, people on earth did not know him yet; through Abraham his name became known there." }],
+    christian: [{ who: "Many Christians", t: "Read the kingdom \"which shall never be destroyed\" (Dan 2:44) as the kingdom Jesus announced." }],
+  },
+  {
+    id: "illaya",
+    group: "aramaic",
+    name: "Elaha Illaya, the Most High God",
+    script: "אֱלָהָא עִלָּאָה",
+    lang: "arc",
+    translit: "ʼĕlâhâʼ ʻillâʼâh",
+    means: "\"God the Most High\": illay is the Aramaic of Hebrew elyon.",
+    short: "Nebuchadnezzar's name for Daniel's God, after the fiery furnace and after his own madness: the one who rules the kingdoms of men.",
+    first: { ref: "dan 3:26", note: "\"ye servants of the most high God, come forth\"." },
+    strongs: [{ n: "H5943", count: 10 }],
+    count: "Illay 10 times, all in Daniel 3-7; the plural elyonin (\"the most High\") 4 more times in Daniel 7.",
+    tally: { n: 10, of: "in the Aramaic" },
+    keyVerse: "dan 4:34",
+    verses: [
+      { ref: "dan 4:2", note: "\"the signs and wonders that the high God hath wrought toward me\"." },
+      { ref: "dan 4:17", note: "\"the most High ruleth in the kingdom of men\"." },
+      { ref: "dan 4:34", note: "\"I blessed the most High, and I praised and honoured him that liveth for ever\"." },
+      { ref: "dan 5:18", note: "\"the most high God gave Nebuchadnezzar thy father a kingdom\"." },
+    ],
+    jewish: [{ who: "Jewish tradition", t: "Places Daniel among the Writings, not the Prophets; its Aramaic chapters tell how foreign kings came to confess Israel's God as Most High." }],
+    christian: [{ who: "Luke", t: "Gabriel calls Jesus \"the Son of the Highest\", the Greek equivalent (see Hypsistos).", refs: ["luk 1:32"] }],
+    islamic: [{ who: "Qur'an", t: "\"Praise the name of thy Lord the Most High\" (al-A'la).", refs: ["q 87:1"] }],
+  },
+  {
+    id: "mare-shemaya",
+    group: "aramaic",
+    name: "Mare Shemaya, the Lord of heaven",
+    script: "מָרֵא שְׁמַיָּא",
+    lang: "arc",
+    translit: "mârêʼ shᵉmayyâʼ",
+    means: "\"Lord of heaven\": mare is the Aramaic for \"lord, master\", the same word as in maranatha. Daniel also has melekh shemaya, \"King of heaven\".",
+    short: "Daniel to Belshazzar, who drank from the Temple's vessels: \"But hast lifted up thyself against the Lord of heaven\".",
+    first: { ref: "dan 5:23", note: "\"But hast lifted up thyself against the Lord of heaven\". A chapter earlier Nebuchadnezzar praises \"the King of heaven\" (Dan 4:37), the only time that title comes." },
+    strongs: [
+      { n: "H4756", count: 4 },
+      { n: "H4430", count: 180 },
+    ],
+    count: "\"King of heaven\" once (Dan 4:37) and \"Lord of heaven\" once in the Old Testament (Dan 5:23). Mare comes 4 times, all in Daniel.",
+    tally: { n: 2, of: "verses" },
+    keyVerse: "dan 5:23",
+    verses: [
+      { ref: "dan 2:47", note: "\"your God is a God of gods, and a Lord of kings\": mare again." },
+      { ref: "dan 4:37", note: "\"praise and extol and honour the King of heaven\": melekh shemaya, once." },
+      { ref: "dan 5:23", note: "\"the God in whose hand thy breath is, and whose are all thy ways\"." },
+      { ref: "mat 11:25", note: "Jesus: \"I thank thee, O Father, Lord of heaven and earth\"." },
+    ],
+    jewish: [{ who: "Language", t: "Mar, \"master\", became a title for the sages of Babylonia (Mar Samuel, Mar Ukba)." }],
+    christian: [{ who: "Syriac Christianity", t: "Syriac-speaking churches still call saints and bishops Mar, \"lord\", and Jesus Maran, \"our Lord\"." }],
+  },
+  {
+    id: "maranatha",
+    group: "aramaic",
+    name: "Maranatha, Our Lord, come",
+    script: "μαρὰν ἀθά",
+    lang: "grc",
+    translit: "maran atha (Aramaic marana tha)",
+    means: "Aramaic in Greek letters. Read marana tha it is a prayer, \"Our Lord, come!\"; read maran atha it is a confession, \"Our Lord has come\" (or \"is coming\"). Many scholars prefer the prayer, because of Rev 22:20.",
+    short: "An Aramaic prayer the Greek-speaking churches kept untranslated: one of the earliest words of Christian worship.",
+    first: { ref: "1co 16:22", note: "\"let him be Anathema Maranatha\": the KJV runs the two words together as one curse; most modern Bibles separate them." },
+    strongs: [{ n: "G3134", count: 1 }],
+    count: "Once (1 Cor 16:22); Strong's counts it as two Greek words. The early Christian manual called the Didache (chapter 10) has it in a prayer after the meal.",
+    tally: { n: 1, of: "verse" },
+    keyVerse: "1co 16:22",
+    verses: [{ ref: "rev 22:20", note: "The same prayer in Greek: \"Even so, come, Lord Jesus\"." }],
+    christian: [{ who: "Many scholars", t: "See it as evidence that Aramaic-speaking believers prayed to Jesus as Lord very early, before Paul's letters were written." }],
+  },
+  {
+    id: "eloi",
+    group: "aramaic",
+    name: "Eloi, my God",
+    script: "Ἐλωΐ",
+    lang: "grc",
+    translit: "Elōi (Aramaic for \"my God\")",
+    means: "\"My God\" in Aramaic, as Mark records it; Matthew has \"Eli\", closer to the Hebrew of Psalm 22.",
+    short: "Jesus's cry from the cross, the first words of Psalm 22, kept in his own language.",
+    first: { ref: "mrk 15:34", note: "\"Eloi, Eloi, lama sabachthani? which is, being interpreted, My God, my God, why hast thou forsaken me?\"" },
+    strongs: [{ n: "G1682", count: 2 }],
+    count: "Twice, in one verse (Mark 15:34). Matthew 27:46 has \"Eli, Eli\".",
+    tally: { n: 2, of: "in the Greek" },
+    keyVerse: "mrk 15:34",
+    verses: [
+      { ref: "psa 22:1", note: "\"My God, my God, why hast thou forsaken me?\"" },
+      { ref: "mat 27:46", note: "\"Eli, Eli, lama sabachthani?\"" },
+      { ref: "mrk 15:35", note: "Bystanders think he is calling Elijah (\"he calleth Elias\"), from the sound of the words." },
+    ],
+    jewish: [{ who: "The Talmud", t: "Connects Psalm 22 with Esther, who is said to have prayed its opening words as she went in to the king (Megillah 15b)." }],
+    christian: [{ who: "Christian readers", t: "Some hear the whole psalm in its first line, which moves on to praise; others hear the real desolation of the cross. Both readings are old." }],
+    islamic: [{ who: "Qur'an", t: "Holds that Jesus was not crucified: \"They slew him not nor crucified, but it appeared so unto them\".", refs: ["q 4:157"] }],
+  },
+
+  /* ---- Greek ---- */
   {
     id: "abba",
-    group: "greek",
+    group: "aramaic",
     name: "Abba, Father",
     script: "Ἀββᾶ",
     lang: "grc",
@@ -672,6 +956,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "mrk 14:36", note: "\"Abba, Father, all things are possible unto thee\"." },
     strongs: [{ n: "G5", count: 3 }],
     count: "3 times, each time followed by \"Father\" (Mark 14:36; Rom 8:15; Gal 4:6).",
+    tally: { n: 3, of: "in the Greek" },
     keyVerse: "rom 8:15",
     verses: [
       { ref: "mrk 14:36", note: "Gethsemane." },
@@ -695,6 +980,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "mat 1:23", note: "\"Emmanuel, which being interpreted is, God with us\"." },
     strongs: [{ n: "G2316", count: 1343 }],
     count: "1,343 times in the Greek New Testament (Textus Receptus).",
+    tally: { n: 1343, of: "in the Greek" },
     keyVerse: "jhn 1:1",
     verses: [
       { ref: "jhn 1:1", note: "\"the Word was with God, and the Word was God\"." },
@@ -717,6 +1003,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "mat 1:20", note: "\"the angel of the Lord appeared unto him in a dream\"." },
     strongs: [{ n: "G2962", count: 748 }],
     count: "748 times in the Greek New Testament.",
+    tally: { n: 748, of: "in the Greek" },
     keyVerse: "rom 10:9",
     verses: [
       { ref: "gen 2:4", note: "In the Greek Old Testament: \"Kyrios ho Theos\", \"the Lord God\", for YHWH Elohim." },
@@ -745,6 +1032,7 @@ export const NAMES: DivineName[] = [
       { n: "H1", count: 1213 },
     ],
     count: "418 times in the Greek New Testament, 138 of them in John. In the Old Testament God is called Father only rarely.",
+    tally: { n: 418, of: "in the Greek" },
     keyVerse: "mat 6:9",
     verses: [
       { ref: "mat 6:9", note: "\"Our Father which art in heaven, Hallowed be thy name\"." },
@@ -769,6 +1057,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "jhn 1:1", note: "\"In the beginning was the Word\" (as a title; the ordinary word logos first appears in Matt 5:32)." },
     strongs: [{ n: "G3056", count: 330 }],
     count: "As a title, John 1:1 (three times), 1:14, 1 John 1:1 and Rev 19:13. The word logos: 330 times.",
+    tally: { n: 6, of: "as a title" },
     keyVerse: "jhn 1:14",
     verses: [
       { ref: "jhn 1:1-3", note: "With God, God, and the maker of all things." },
@@ -792,6 +1081,7 @@ export const NAMES: DivineName[] = [
     short: "Jesus's \"I am\" sayings in John: seven with a picture, and several that stand alone.",
     first: { ref: "jhn 6:35", note: "\"I am the bread of life\", the first of the seven pictures." },
     count: "Seven \"I am\" sayings with a picture in John, and absolute ones in 8:24, 8:28, 8:58, 13:19 and 18:5-6. The KJV adds \"he\" in most of them (\"I am he\"); in 8:58 it does not.",
+    tally: { n: 12, of: "sayings in John" },
     keyVerse: "jhn 8:58",
     verses: [
       { ref: "jhn 6:35", note: "the bread of life" },
@@ -828,6 +1118,7 @@ export const NAMES: DivineName[] = [
       { n: "G5598", count: 4 },
     ],
     count: "4 times in the KJV (Rev 1:8; 1:11; 21:6; 22:13). Rev 1:11 is in the Greek text the KJV used but not in most older manuscripts, so many modern Bibles have it 3 times.",
+    tally: { n: 4, of: "in the KJV" },
     keyVerse: "rev 22:13",
     verses: [
       { ref: "isa 44:6", note: "\"I am the first, and I am the last; and beside me there is no God\"." },
@@ -851,6 +1142,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "2co 6:18", note: "\"saith the Lord Almighty\", quoting the Old Testament." },
     strongs: [{ n: "G3841", count: 10 }],
     count: "10 times in the Greek New Testament: 2 Cor 6:18 and 9 times in Revelation (the KJV says \"omnipotent\" once, in 19:6).",
+    tally: { n: 10, of: "in the Greek" },
     keyVerse: "rev 4:8",
     verses: [
       { ref: "rev 1:8", note: "\"which is, and which was, and which is to come, the Almighty\"." },
@@ -860,6 +1152,80 @@ export const NAMES: DivineName[] = [
     ],
     jewish: [{ who: "Greek-speaking Jews", t: "The Greek Old Testament often turns \"LORD of hosts\" into \"Lord Pantokrator\", and Job's Shaddai into Pantokrator." }],
     christian: [{ who: "Icons", t: "\"Christ Pantokrator\", Christ holding the book and blessing, is one of the oldest icons (the 6th-century icon at St Catherine's Monastery, Sinai) and fills the domes of Orthodox churches." }],
+  },
+  {
+    id: "despotes",
+    group: "greek",
+    name: "Despotes, Sovereign Lord",
+    script: "δεσπότης",
+    lang: "grc",
+    translit: "despótēs",
+    means: "\"Master, absolute ruler\": the master of a household or of slaves; used of God when believers call themselves his servants.",
+    short: "Simeon's word for God, and the first church's in prayer: \"Lord, now lettest thou thy servant depart in peace\".",
+    first: { ref: "luk 2:29", note: "Simeon: \"Lord, now lettest thou thy servant depart in peace\" (the Nunc dimittis)." },
+    strongs: [{ n: "G1203", count: 10 }],
+    count: "10 times in the Greek: of God or Christ in Luke 2:29, Acts 4:24, Rev 6:10, 2 Pet 2:1 and Jude 4 (and perhaps 2 Tim 2:21), of human masters in the rest. The KJV renders it \"Lord\" or \"master\".",
+    tally: { n: 10, of: "in the Greek" },
+    keyVerse: "act 4:24",
+    verses: [
+      { ref: "act 4:24", note: "\"Lord, thou art God, which hast made heaven, and earth, and the sea\"." },
+      { ref: "rev 6:10", note: "\"How long, O Lord, holy and true\"." },
+      { ref: "2pe 2:1", note: "\"denying the Lord that bought them\"." },
+      { ref: "jud 1:4", note: "\"denying the only Lord God\"." },
+    ],
+    jewish: [{ who: "Greek-speaking Jews", t: "The Greek Old Testament uses despotes in prayer too, for example Abram's \"Lord GOD\" in Gen 15:2.", refs: ["gen 15:2"] }],
+    christian: [{ who: "Liturgy", t: "Simeon's song is sung at evening prayer in many churches as the Nunc dimittis." }],
+  },
+  {
+    id: "hypsistos",
+    group: "greek",
+    name: "Hypsistos, the Most High",
+    script: "ὕψιστος",
+    lang: "grc",
+    translit: "hýpsistos",
+    means: "\"Highest\": the Greek Old Testament's word for Elyon.",
+    short: "The Greek of El Elyon: in Luke, Jesus is \"the Son of the Highest\"; in Mark, a man with an unclean spirit cries out the same title.",
+    first: { ref: "mrk 5:7", note: "\"Jesus, thou Son of the most high God\". (The word itself comes first in Matt 21:9, \"Hosanna in the highest\", meaning heaven.)" },
+    strongs: [{ n: "G5310", count: 13 }],
+    count: "13 times in the Greek: 9 name God (Mark 5:7; Luke 1:32, 35, 76; 6:35; 8:28; Acts 7:48; 16:17; Heb 7:1) and 4 are \"in the highest\", meaning heaven. The KJV says \"most High\" or \"Highest\".",
+    tally: { n: 9, of: "in the Greek, of God" },
+    keyVerse: "luk 1:35",
+    verses: [
+      { ref: "luk 1:32", note: "\"the Son of the Highest\"." },
+      { ref: "luk 1:35", note: "\"the power of the Highest shall overshadow thee\"." },
+      { ref: "luk 1:76", note: "Of the child John: \"thou, child, shalt be called the prophet of the Highest\"." },
+      { ref: "act 7:48", note: "Stephen: \"the most High dwelleth not in temples made with hands\"." },
+      { ref: "heb 7:1", note: "Melchizedek, \"priest of the most high God\", as in Gen 14." },
+    ],
+    jewish: [{ who: "Greek-speaking Jews", t: "Used Theos Hypsistos, \"God Most High\", widely. Inscriptions to \"the Most High God\" come from Jewish and from pagan worshippers, and scholars debate how they relate." }],
+    christian: [{ who: "Luke", t: "Uses the title more than any other New Testament writer, linking Jesus's birth with the God of Melchizedek and of the Psalms." }],
+    islamic: [{ who: "Qur'an", t: "\"the Most High\" (al-A'la), and \"the Sublime, the Tremendous\".", refs: ["q 87:1", "q 2:255"] }],
+  },
+  {
+    id: "soter",
+    group: "greek",
+    name: "Soter, Saviour",
+    script: "σωτήρ",
+    lang: "grc",
+    translit: "sōtḗr",
+    means: "\"Saviour, deliverer\": used of God and of Jesus. In the Greek world it was also a title for gods and rulers.",
+    short: "Mary's \"God my Saviour\", the angel's \"a Saviour, which is Christ the Lord\", and the later letters' \"God our Saviour\".",
+    first: { ref: "luk 1:47", note: "Mary: \"my spirit hath rejoiced in God my Saviour\"." },
+    strongs: [{ n: "G4990", count: 24 }],
+    count: "24 times in the Greek. The KJV prints \"Saviour\" 24 times in the New Testament (6 in Titus, 5 in 2 Peter) and 13 times in the Old (8 in Isaiah).",
+    tally: { n: 24, of: "in the Greek" },
+    keyVerse: "luk 2:11",
+    verses: [
+      { ref: "isa 43:11", note: "\"I, even I, am the LORD; and beside me there is no saviour\"." },
+      { ref: "isa 45:15", note: "\"O God of Israel, the Saviour\"." },
+      { ref: "luk 2:11", note: "\"a Saviour, which is Christ the Lord\"." },
+      { ref: "jhn 4:42", note: "The Samaritans: \"the Christ, the Saviour of the world\"." },
+      { ref: "1ti 4:10", note: "\"the living God, who is the Saviour of all men\"." },
+      { ref: "tit 2:13", note: "\"the great God and our Saviour Jesus Christ\"." },
+    ],
+    notes: [{ t: "The name Jesus (Yeshua) means \"the LORD saves\", as Matt 1:21 explains: \"he shall save his people from their sins\".", refs: ["mat 1:21"] }],
+    jewish: [{ who: "Hebrew Bible", t: "Moshia, \"saviour\", is a title of God in Isaiah and the Psalms, and is also used of human deliverers in Judges, such as Othniel.", refs: ["isa 43:11"] }],
+    christian: [{ who: "Early Christians", t: "Used the fish as a sign, its Greek letters ICHTHYS read as \"Jesus Christ, God's Son, Saviour\"." }],
   },
 
   /* ---- the Messiah and Jesus ---- */
@@ -879,6 +1245,7 @@ export const NAMES: DivineName[] = [
       { n: "G3323", count: 2 },
     ],
     count: "Mashiach: 39 times in the Hebrew; the KJV says \"Messiah\" only twice (Dan 9:25-26), elsewhere \"anointed\". Christos: 569 times in the Greek; \"Messias\" twice (John 1:41; 4:25).",
+    tally: { n: 608, of: "Hebrew and Greek" },
     keyVerse: "jhn 1:41",
     verses: [
       { ref: "1sa 24:6", note: "David on Saul: \"the LORD'S anointed\"." },
@@ -902,6 +1269,7 @@ export const NAMES: DivineName[] = [
     short: "Jesus's favourite way of speaking of himself in the Gospels.",
     first: { ref: "psa 8:4", note: "\"What is man ... and the son of man, that thou visitest him?\": a human being." },
     count: "93 times in Ezekiel, as God's way of addressing the prophet; Dan 7:13; about 85 times in the KJV Gospels, almost always Jesus about himself; Acts 7:56; Rev 1:13; 14:14.",
+    tally: { n: 85, of: "in the Gospels, about" },
     keyVerse: "dan 7:13",
     verses: [
       { ref: "ezk 2:1", note: "\"Son of man, stand upon thy feet\"." },
@@ -927,6 +1295,7 @@ export const NAMES: DivineName[] = [
       { n: "G1694", count: 1 },
     ],
     count: "Isa 7:14; 8:8 (and \"God is with us\" in 8:10); Matt 1:23. Strong's H6005 is counted per word, so its 4 is the two verses.",
+    tally: { n: 3, of: "verses" },
     keyVerse: "mat 1:23",
     verses: [
       { ref: "isa 8:8", note: "\"O Immanuel\"." },
@@ -946,7 +1315,7 @@ export const NAMES: DivineName[] = [
     short: "The name \"above every name\": Kyrios, the Greek Bible's word for the LORD, given to Jesus.",
     first: { ref: "rom 10:9", note: "\"confess with thy mouth the Lord Jesus\"." },
     strongs: [{ n: "G2962", count: 748 }],
-    count: "See Kyrios above.",
+    count: "See Kyrios in the Greek tab.",
     keyVerse: "php 2:9-11",
     verses: [
       { ref: "jhn 20:28", note: "\"My Lord and my God\"." },
@@ -972,6 +1341,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "gen 1:2", note: "\"the Spirit of God moved upon the face of the waters\"." },
     strongs: [{ n: "H7307", count: 378 }],
     count: "378 times in the Hebrew. \"Holy spirit\" only twice in the Old Testament (Ps 51:11; Isa 63:10-11).",
+    tally: { n: 378, of: "in the Hebrew" },
     keyVerse: "psa 51:11",
     verses: [
       { ref: "isa 63:10", note: "\"they rebelled, and vexed his holy Spirit\"." },
@@ -993,6 +1363,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "mat 1:18", note: "\"she was found with child of the Holy Ghost\"." },
     strongs: [{ n: "G4151", count: 380 }],
     count: "380 times in the Greek. The KJV says \"Holy Ghost\" 90 times and \"holy Spirit\" 4 times (Luke 11:13; Eph 1:13; 4:30; 1 Thess 4:8).",
+    tally: { n: 380, of: "in the Greek" },
     keyVerse: "jhn 3:8",
     verses: [
       { ref: "jhn 3:8", note: "\"The wind bloweth where it listeth ... so is every one that is born of the Spirit\": the same Greek word." },
@@ -1014,6 +1385,7 @@ export const NAMES: DivineName[] = [
     first: { ref: "jhn 14:16", note: "\"he shall give you another Comforter\"." },
     strongs: [{ n: "G3875", count: 5 }],
     count: "5 times: John 14:16; 14:26; 15:26; 16:7 (\"Comforter\") and 1 John 2:1 (\"advocate\", of Jesus).",
+    tally: { n: 5, of: "in the Greek" },
     keyVerse: "jhn 14:26",
     verses: [
       { ref: "jhn 15:26", note: "\"the Spirit of truth, which proceedeth from the Father\"." },
@@ -1033,9 +1405,60 @@ export const GROUPS: { id: Group; title: string; intro: string }[] = [
     title: "The compound names with YHWH",
     intro: "Eight names often listed as \"the names of Jehovah\". In the text itself: three are names of places or altars, one names a king and a city, one names a city, and three are sentences that later devotion turned into titles. Each card says which.",
   },
-  { id: "greek", title: "Aramaic and Greek", intro: "How the New Testament speaks of God, and the Greek Old Testament behind it." },
+  {
+    id: "aramaic",
+    title: "Aramaic",
+    intro: "The language of the Persian empire and of Jesus: Ezra 4-7 and Daniel 2-7 are written in it, and the Gospels and Paul keep a few of its words untranslated.",
+  },
+  { id: "greek", title: "Greek", intro: "How the New Testament speaks of God, and the Greek Old Testament behind it." },
   { id: "messiah", title: "Titles of the Messiah and of Jesus", intro: "Briefly, with each tradition's reading side by side." },
   { id: "spirit", title: "Names of the Holy Spirit", intro: "Wind, breath, spirit, and the one called alongside." },
+];
+
+/* ---------------- approximate years, drawn beside the timeline ---------------- */
+
+/**
+ * Approximate dates for the story the Bible tells, hedged: `from`/`to` are years (BCE negative), `alt` a second
+ * date where traditional and critical datings differ. `ref` is where the moment sits in the Bible's order, so the
+ * timeline can draw a line from the year to the book. null = undated.
+ */
+export type YearMark = { id: string; label: string; years: string; from: number | null; to?: number; alt?: number; ref: Ref; note: string };
+
+export const YEARS: YearMark[] = [
+  { id: "creation", label: "Creation", years: "undated", from: null, ref: "gen 1:1", note: "\"In the beginning\": the text gives no date." },
+  { id: "abraham", label: "Abraham", years: "c. 2000-1800 BCE", from: -2000, to: -1800, ref: "gen 12:1", note: "On the traditional reckoning; many historians think the stories of the patriarchs cannot be dated." },
+  {
+    id: "exodus",
+    label: "Exodus",
+    years: "c. 1446 or 1260 BCE",
+    from: -1446,
+    alt: -1260,
+    ref: "exo 12:41",
+    note: "c. 1446 BCE is the early date, from the 480 years of 1 Kgs 6:1; c. 1260 BCE is the late date many scholars prefer. Some doubt it can be dated at all.",
+  },
+  { id: "david", label: "David", years: "c. 1000 BCE", from: -1000, ref: "2sa 5:4", note: "Reigned c. 1010-970 BCE on the usual reckoning; the Tel Dan inscription (9th century BCE) names the \"house of David\"." },
+  { id: "temple", label: "First Temple", years: "c. 966 BCE", from: -966, ref: "1ki 6:1", note: "Solomon begins the Temple in his fourth year (1 Kgs 6:1), c. 966 BCE on the usual reckoning; it stood until 587/586 BCE." },
+  { id: "isaiah", label: "Isaiah", years: "c. 740 BCE", from: -740, ref: "isa 6:1", note: "\"In the year that king Uzziah died\". Many scholars date Isaiah 40-66 to the exile and after." },
+  { id: "daniel", label: "Daniel", years: "c. 605-536 / 165 BCE", from: -605, to: -536, alt: -165, ref: "dan 1:1", note: "The stories are set at the Babylonian and Persian courts; many scholars date the book's writing to c. 165 BCE, traditional readers to the 6th century BCE." },
+  { id: "exile", label: "Exile", years: "587/586 BCE", from: -586, ref: "2ki 25:8", note: "Babylon destroys Jerusalem and the Temple." },
+  { id: "return", label: "Return", years: "538 BCE", from: -538, ref: "ezr 1:1", note: "Cyrus lets the exiles go home; the Second Temple is finished c. 516-515 BCE." },
+  { id: "malachi", label: "Malachi", years: "c. 450-400 BCE", from: -450, to: -400, ref: "mal 1:1", note: "The last book of the Old Testament in the Christian order (the Hebrew Bible ends with Chronicles)." },
+  { id: "jesus", label: "Jesus", years: "c. 4 BCE-33 CE", from: -4, to: 33, ref: "mat 1:1", note: "Born c. 6-4 BCE; crucified c. 30 or 33 CE." },
+  { id: "paul", label: "Paul's letters", years: "c. 50-65 CE", from: 50, to: 65, ref: "rom 1:1", note: "1 Thessalonians (c. 50) is usually thought the earliest; scholars debate who wrote some of the letters." },
+  { id: "revelation", label: "Revelation", years: "c. 95 (or 68-70) CE", from: 95, alt: 69, ref: "rev 1:1", note: "c. 95 CE is the traditional date, from Irenaeus; some scholars argue for c. 68-70." },
+];
+
+/** Where the other scriptures sit in time, for the "Dates" track. Hedged, attributed ranges. */
+export const SCRIPTURE_DATES: { trad: string; title: string; years: string; at: number; works?: string[] }[] = [
+  { trad: "zoroastrian", title: "Gathas of Zarathustra", years: "c. 1500-1000 BCE? (much debated; some say c. 600 BCE)", at: -1200, works: ["gathas"] },
+  { trad: "hb", title: "Hebrew Bible written", years: "c. 1000-165 BCE (over many centuries; dates debated)", at: -600 },
+  { trad: "hindu", title: "The oldest Upanishads", years: "c. 700-500 BCE (Brihadaranyaka, Chandogya); others later", at: -600, works: ["upanishads"] },
+  { trad: "taoist", title: "Tao Te Ching", years: "traditionally Laozi, 6th c. BCE; most scholars: c. 4th c. BCE", at: -350, works: ["tao-te-ching"] },
+  { trad: "hindu", title: "Bhagavad Gita", years: "c. 2nd century BCE to 2nd century CE (estimates vary)", at: -100, works: ["gita"] },
+  { trad: "nt", title: "New Testament written", years: "c. 50-100 CE", at: 75 },
+  { trad: "islam", title: "Qur'an", years: "610-632 CE, in Muslim tradition", at: 620 },
+  { trad: "sikh", title: "Guru Granth Sahib", years: "compiled 1604; Guru since 1708", at: 1604, works: ["ggs"] },
+  { trad: "bahai", title: "Hidden Words; Kitab-i-Aqdas", years: "c. 1858; c. 1873", at: 1860, works: ["hidden-words", "aqdas"] },
 ];
 
 /* ---------------- how the KJV shows the names ---------------- */
