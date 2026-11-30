@@ -16,6 +16,7 @@
  */
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { SITE_NAME } from "@/lib/site";
+import { SPAM_WORDS } from "@/lib/text-guard";
 
 type Bucket = {
   put(key: string, value: string, opts?: { httpMetadata?: { contentType?: string } }): Promise<unknown>;
@@ -47,8 +48,7 @@ type D1 = {
   prepare(q: string): { bind(...v: unknown[]): { run(): Promise<unknown>; first<T = Record<string, unknown>>(): Promise<T | null> } };
 };
 
-const SPAM_WORDS =
-  /\b(casino|viagra|cialis|porn|crypto ?(signals?|airdrop)|forex|bitcoin investment|seo (services?|agency)|backlinks?|guest post|payday loan|onlyfans|web ?design services|rank (your|on) google)\b/i;
+// (the spam words are shared with the open groups directory: src/lib/text-guard.ts)
 
 /** Why this looks like spam, or null. Cheap checks only; the daily triage looks at everything again. */
 async function spamReason(message: string, page: string, body: Record<string, unknown>, db: D1 | undefined, day: string): Promise<string | null> {

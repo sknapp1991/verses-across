@@ -2,7 +2,8 @@
 //   1. npx wrangler d1 execute va-hub --local --file schema.sql            (in hub/)
 //      npx wrangler d1 execute versesacross-stats --local --file ../data/feedback/schema.sql
 //      npx wrangler d1 execute versesacross-stats --local --file ../data/stats/schema.sql
-//      node test.mjs seed     (a few reading and feedback rows in the local site database, for the Analytics checks)
+//      node test.mjs seed     (a few reading and feedback rows, and two open group listings, in the local site database,
+//                              for the Analytics and Approvals checks; it also makes the listings tables: ../data/groups/listings.sql)
 //   2. node test.mjs serve        (fake Access signing keys on :8799, and a throwaway badge key in .test-badge.env)
 //   3. npx wrangler dev --local --port 8788 --env-file .dev.vars --env-file .test-badge.env --var CERTS_URL:http://127.0.0.1:8799/certs --var TEAM_EMAILS:owner@example.com,team@example.com --var OWNER_EMAIL:owner@example.com
 //   4. node test.mjs              (runs the checks against :8788)
@@ -53,6 +54,7 @@ function jwt(email, { aud = AUD, iss = `https://${TEAM}`, exp = Math.floor(Date.
 // Test rows for the Analytics tab (local database only): a day of Pali Canon reading, a real feedback message with
 // markup in it (it must come back as plain text), and a spam one (it must never be listed).
 const SEED_XSS = 'Typo on <img src=x onerror="alert(1)"> the page <b>here</b>';
+const SEED_LID = "7e57000000000001", SEED_GID = "e".repeat(64), SEED_CODE = "ZZZZZ-ZZZZZ-ZZZZZ-ZZZZZ-ZZZZ1";
 if (process.argv[2] === "seed") {
   const today = new Date().toISOString().slice(0, 10), at = new Date().toISOString();
   const q = (x) => "'" + String(x).replace(/'/g, "''") + "'";
@@ -60,9 +62,18 @@ if (process.argv[2] === "seed") {
     `INSERT OR REPLACE INTO daily (day, kind, work, version, lang, n) VALUES (${q(today)}, 'view', 'tipitaka', '*', '', 999999)`,
     `INSERT OR REPLACE INTO feedback_queue (id, received, topic, message, page, r2key, spam, status) VALUES ('7e570001', ${q(at)}, 'bug', ${q(SEED_XSS)}, '/read/bible/psa/23', 'test/7e570001', 0, 'new')`,
     `INSERT OR REPLACE INTO feedback_queue (id, received, topic, message, page, r2key, spam, spam_reason, status) VALUES ('7e570002', ${q(at)}, 'other', 'BUY CHEAP SPAM NOW', '', 'test/7e570002', 1, 'link', 'new')`,
+    // the open groups directory: one listing reported and under review, one listed (their codes and gids must never
+    // reach the hub's answers)
+    `INSERT OR REPLACE INTO group_listings (lid, gid, code, site, name, tradition, description, members, last_active, status, reports, created, updated) VALUES ('${SEED_LID}', '${SEED_GID}', '${SEED_CODE}', 'scriptures', ${q(SEED_XSS)}, 'christianity', 'seed', 3, ${q(today)}, 'review', 1, ${q(at)}, ${q(at)})`,
+    `INSERT OR REPLACE INTO group_listings (lid, gid, code, site, name, tradition, description, members, last_active, status, reports, created, updated) VALUES ('7e57000000000002', '${"f".repeat(64)}', 'ZZZZZ-ZZZZZ-ZZZZZ-ZZZZZ-ZZZZ2', 'library', 'Seed library group', 'literature', '', 2, ${q(today)}, 'listed', 0, ${q(at)}, ${q(at)})`,
+    `INSERT OR REPLACE INTO group_listing_reports (id, lid, received, reason, note, who, status) VALUES ('7e570000000000r1', '${SEED_LID}', ${q(at)}, 'spam', 'seed report', '${"a".repeat(64)}', 'new')`,
+    // held back by the site's daily brake: under review with its code, no reports
+    `INSERT OR REPLACE INTO group_listings (lid, gid, code, site, name, tradition, description, members, last_active, status, reports, created, updated, creator) VALUES ('7e57000000000003', '${"d".repeat(64)}', 'ZZZZZ-ZZZZZ-ZZZZZ-ZZZZZ-ZZZZ3', 'scriptures', 'Held back', 'christianity', '', 1, ${q(today)}, 'review', 0, ${q(at)}, ${q(at)}, NULL)`,
   ].join(";\n") + ";\n";
   const file = fileURLToPath(new URL("./.test-seed.sql", import.meta.url));
-  writeFileSync(file, sql);
+  // (the local test database only: the listings tables made fresh from ../data/groups/listings.sql each time)
+  const drop = ["group_listings", "group_listing_reports", "group_listing_joins", "group_listing_creates"].map((t) => `DROP TABLE IF EXISTS ${t};`).join("\n");
+  writeFileSync(file, drop + "\n" + readFileSync(new URL("../data/groups/listings.sql", import.meta.url), "utf8") + "\n" + sql);
   execFileSync(process.execPath, [fileURLToPath(new URL("../node_modules/wrangler/bin/wrangler.js", import.meta.url)), "d1", "execute", "versesacross-stats", "--local", "--file", file], { cwd: fileURLToPath(new URL(".", import.meta.url)), stdio: "inherit" });
   unlinkSync(file);
   console.log("seeded the local site database");
@@ -479,6 +490,47 @@ if (process.argv[2] === "serve") {
   check("Claude's token can read analytics", (await call(CLAUDE, "/api/analytics")).status === 200);
   check("analytics can't be written", (await call(OWNER, "/api/analytics", { method: "POST", body: "{}" })).status === 404);
   check("the page has the Analytics tab", (await (await call(OWNER, "/")).text()).includes('data-tab="analytics"'));
+
+  // The open groups directory (Social phase 1): approvers decide, Claude reads, testers can't; never a code or a gid
+  check("tester can't see the group listings", (await call(TESTER, "/api/listings")).status !== 200);
+  check("outsider can't see the group listings", (await call("eve@example.com", "/api/listings")).status === 403);
+  r = await J(await call(CLAUDE, "/api/listings"));
+  const lsText = JSON.stringify(r.body);
+  check("Claude's token reads the group listings", r.status === 200 && Array.isArray(r.body?.listings) && Array.isArray(r.body?.reports) && typeof r.body?.waiting === "number", lsText.slice(0, 200));
+  const seeded = (r.body?.listings ?? []).find((l) => l.lid === SEED_LID);
+  check("the seeded listing is there, reported first, its name as plain text", !!seeded && r.body.listings[0].status === "review" && seeded.name === SEED_XSS, seeded ? "" : "(run `node test.mjs seed` first)");
+  check("listings: never a code or a gid", !lsText.includes("ZZZZZ-") && !lsText.includes(SEED_GID) && !lsText.includes("f".repeat(64)) && !/"(code|gid|who)"/.test(lsText));
+  check("its report is listed (reason and note, never who)", (r.body?.reports ?? []).some((x) => x.lid === SEED_LID && x.reason === "spam" && x.note === "seed report" && !("who" in x)));
+  check("Claude can't decide a listing", (await call(CLAUDE, `/api/listings/${SEED_LID}`, { method: "PATCH", body: JSON.stringify({ action: "hide" }) })).status === 403);
+  check("tester can't decide a listing", (await call(TESTER, `/api/listings/${SEED_LID}`, { method: "PATCH", body: JSON.stringify({ action: "hide" }) })).status !== 200);
+  check("a bad action is refused", (await call(TEAMMATE, `/api/listings/${SEED_LID}`, { method: "PATCH", body: JSON.stringify({ action: "delete" }) })).status === 400);
+  check("an unknown listing: 404", (await call(TEAMMATE, "/api/listings/0000000000000000", { method: "PATCH", body: JSON.stringify({ action: "hide" }) })).status === 404);
+  check("teammate hides the reported listing", (await call(TEAMMATE, `/api/listings/${SEED_LID}`, { method: "PATCH", body: JSON.stringify({ action: "hide", note: "spam" }) })).status === 200);
+  check("hiding twice is refused (compare-and-set)", (await call(OWNER, `/api/listings/${SEED_LID}`, { method: "PATCH", body: JSON.stringify({ action: "hide" }) })).status === 409);
+  r = await J(await call(OWNER, "/api/listings"));
+  const hidden = (r.body?.listings ?? []).find((l) => l.lid === SEED_LID);
+  check("hidden, by whom, with the note; its reports closed", hidden?.status === "hidden" && hidden.mod_by === TEAMMATE && hidden.mod_note === "spam" && !(r.body?.reports ?? []).some((x) => x.lid === SEED_LID));
+  r = await J(await call(OWNER, "/api/audit"));
+  check("the decision is in the decisions log as listing:<lid>", r.body.log.some((d) => d.what === `listing:${SEED_LID}` && d.decision === "Hidden" && d.by === TEAMMATE));
+  check("owner restores it", (await call(OWNER, `/api/listings/${SEED_LID}`, { method: "PATCH", body: JSON.stringify({ action: "restore" }) })).status === 200);
+  check("a listing held back by the daily brake is restored to listed", (await call(TEAMMATE, "/api/listings/7e57000000000003", { method: "PATCH", body: JSON.stringify({ action: "restore", note: "fine" }) })).status === 200
+    && (await J(await call(OWNER, "/api/listings"))).body.listings.some((l) => l.lid === "7e57000000000003" && l.status === "listed" && !("creator" in l)));
+  r = await J(await call(OWNER, "/api/listings"));
+  check("the rules come from the site's LISTING", r.body?.rules?.reviewAt === 3 && r.body.rules.reviewDays === 7 && r.body.rules.newPerDay === 3 && r.body.rules.siteNewPerDay === 50 && r.body.rules.joinsPerHour === 30, JSON.stringify(r.body?.rules));
+  check("dismissing with no reports changes nothing (409)", (await call(OWNER, `/api/listings/${SEED_LID}`, { method: "PATCH", body: JSON.stringify({ action: "dismiss" }) })).status === 409);
+  r = await J(await call(OWNER, "/api/analytics"));
+  const og = r.body?.openGroups ?? {};
+  check("analytics: open groups per site (numbers only)", og.ready === true && isN(og.scriptures?.open) && isN(og.library?.open) && og.library.open >= 1, JSON.stringify(og));
+  check("the page has the group listings section and its buttons", pageSrc.includes("Group listings (reported first)") && pageSrc.includes('"/api/listings/" + l.lid'));
+  // the source: the hub never selects a listing's code (counting `code IS NOT NULL` is fine), and the columns it sends
+  // to the page have no code or gid
+  const sqlStrings = [...src.matchAll(/"((?:SELECT|UPDATE|DELETE|INSERT)[^"]*group_listings[^"]*)"|`((?:SELECT|UPDATE|DELETE|INSERT)[^`]*group_listings[^`]*)`/g)].map((m) => m[1] ?? m[2]);
+  const selectsCode = sqlStrings.filter((q) => /^SELECT/.test(q) && /\bcode\b(?!\s+IS\s+(NOT\s+)?NULL)/.test(q.split(/\bFROM\b/)[0]));
+  check("the hub never selects a listing's code", sqlStrings.length >= 4 && selectsCode.length === 0, JSON.stringify(selectsCode));
+  const cols = /const LISTING_COLS = "([^"]+)"/.exec(src)?.[1] ?? "";
+  check("the listing columns sent to the page have no code or gid", !!cols && !/\b(code|gid)\b/.test(cols));
+  check("the daily sweep reads the sync bucket with list only", /async function sweepListings[\s\S]*?env\.SYNC!?\.list\(/.test(src) && !/sweepListings[\s\S]{0,4000}env\.SYNC!?\.(get|put|delete|head)\(/.test(src));
+  check("the daily cron runs the sweep", /ctx\.waitUntil\(sweepListings\(env\)/.test(src));
 
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

@@ -35,7 +35,12 @@ import {
   withFinished,
   withRemoved,
   type GroupMeta,
+  type GroupBook,
+  getListing,
+  saveListing,
+  type ListingState,
 } from "@/lib/groups";
+import { ListingForm, NEW_OPEN_EVENT, OpenGroupSettings } from "./open-group-settings";
 import { useGroupsUnread } from "@/lib/group-unread";
 import { ALL_BADGES } from "@/lib/achievements";
 import { fmtDuration } from "@/lib/activity";
@@ -51,14 +56,14 @@ import { GroupGarlandSlot } from "./founder-gate";
 import { BADGES_EVENT, savedBadges } from "@/lib/issued-badges";
 
 const NAME_KEY = "va-group-name";
-const savedName = () => {
+export const savedName = () => {
   try {
     return localStorage.getItem(NAME_KEY) ?? "";
   } catch {
     return "";
   }
 };
-const rememberName = (n: string) => {
+export const rememberName = (n: string) => {
   try {
     localStorage.setItem(NAME_KEY, n);
   } catch {
@@ -94,7 +99,13 @@ export function GroupsPanel() {
 
 export function GroupsSection({ heading = true }: { heading?: boolean }) {
   const groups = useGroups();
-  const [mode, setMode] = useState<null | "create" | "join">(null);
+  const [mode, setMode] = useState<null | "create" | "join" | "open">(null);
+  // "Start a fresh open group instead" (a group's Open group warning): the new-group form, made to be listed
+  useEffect(() => {
+    const on = () => setMode("open");
+    window.addEventListener(NEW_OPEN_EVENT, on);
+    return () => window.removeEventListener(NEW_OPEN_EVENT, on);
+  }, []);
   return (
     <section className="space-y-2" aria-label="Study groups">
       {heading && <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Study groups</h3>}
@@ -104,25 +115,30 @@ export function GroupsSection({ heading = true }: { heading?: boolean }) {
       {groups.map((g) => (
         <GroupCard key={g.code} g={g} />
       ))}
-      {mode === "create" ? (
-        <CreateForm onDone={() => setMode(null)} />
+      {mode === "create" || mode === "open" ? (
+        <CreateForm key={mode} open={mode === "open"} onDone={() => setMode(null)} />
       ) : mode === "join" ? (
         <JoinForm onDone={() => setMode(null)} />
       ) : (
-        <div className="flex gap-2">
-          <button type="button" onClick={() => setMode("create")} className={`${btn} flex-1 border border-dashed border-line text-muted hover:bg-raised hover:text-ink`}>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => setMode("create")} className={`${btn} min-w-[7rem] flex-1 border border-dashed border-line text-muted hover:bg-raised hover:text-ink`}>
             + New group
           </button>
-          <button type="button" onClick={() => setMode("join")} className={`${btn} flex-1 border border-dashed border-line text-muted hover:bg-raised hover:text-ink`}>
+          <button type="button" onClick={() => setMode("join")} className={`${btn} min-w-[7rem] flex-1 border border-dashed border-line text-muted hover:bg-raised hover:text-ink`}>
             Join with a code
           </button>
+          {/* the open groups directory (Social phase 1): groups anyone can join */}
+          <Link href="/groups" className={`${btn} flex min-w-[7rem] flex-1 items-center justify-center border border-dashed border-line text-muted hover:bg-raised hover:text-ink`}>
+            Find a group
+          </Link>
         </div>
       )}
     </section>
   );
 }
 
-function CreateForm({ onDone }: { onDone: () => void }) {
+/** A new group; `open`: made to be listed in the open groups directory (its listing form follows). */
+function CreateForm({ onDone, open = false }: { onDone: () => void; open?: boolean }) {
   const { ref } = useReaderState();
   const book = findBook(ref.work, ref.book);
   const [name, setName] = useState("");
@@ -130,6 +146,26 @@ function CreateForm({ onDone }: { onDone: () => void }) {
   const [withBook, setWithBook] = useState(true);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [made, setMade] = useState<{ g: MyGroup; book: GroupMeta["book"] } | null>(null);
+  if (made)
+    return (
+      <div className="space-y-2">
+        <p className="text-sm text-muted">Your group is made. Now its listing: what people see in the open groups directory.</p>
+        <ListingForm
+          g={made.g}
+          book={made.book ?? null}
+          groupName={made.g.name}
+          onSaved={() => {
+            toast("Your open group is in the directory");
+            onDone();
+          }}
+          onCancel={() => {
+            toast("The group stays private. You can list it later in its Settings.", 5000);
+            onDone();
+          }}
+        />
+      </div>
+    );
   return (
     <form
       className="space-y-2 rounded-xl border border-line bg-raised/50 p-3 text-sm"
@@ -139,7 +175,12 @@ function CreateForm({ onDone }: { onDone: () => void }) {
         setBusy(true);
         try {
           rememberName(me.trim());
-          await createGroup(name, me, withBook && book ? { work: ref.work, book: ref.book } : null);
+          const chosen = withBook && book ? { work: ref.work, book: ref.book } : null;
+          const g = await createGroup(name, me, chosen);
+          if (open) {
+            setBusy(false);
+            return setMade({ g, book: chosen });
+          }
           toast("Group created. Invite people with the link");
           onDone();
         } catch (x) {
@@ -148,7 +189,8 @@ function CreateForm({ onDone }: { onDone: () => void }) {
         setBusy(false);
       }}
     >
-      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Group name, e.g. Family Bible study" aria-label="Group name" maxLength={60} className={field} autoFocus />
+      {open && <p className="font-medium text-ink">New open group</p>}
+      <input value={name} onChange={(e) => setName(e.target.value)} placeholder={open ? "Group name, e.g. Psalms on Sundays" : "Group name, e.g. Family Bible study"} aria-label="Group name" maxLength={60} className={field} autoFocus />
       <input value={me} onChange={(e) => setMe(e.target.value)} placeholder="Your name in the group" aria-label="Your name in the group" maxLength={40} className={field} />
       {book && (
         <label className="flex items-center gap-2 text-muted">
@@ -159,7 +201,7 @@ function CreateForm({ onDone }: { onDone: () => void }) {
       {err && <p role="alert" className="text-ink">{err}</p>}
       <div className="flex gap-2">
         <button type="submit" disabled={busy} className={`${btn} flex-1 bg-accent font-medium text-accent-ink disabled:opacity-60`}>
-          {busy ? "Creating…" : "Create group"}
+          {busy ? "Creating…" : open ? "Next: its listing" : "Create group"}
         </button>
         <button type="button" onClick={onDone} className={`${btn} text-muted hover:bg-raised`}>
           Cancel
@@ -465,6 +507,23 @@ function GroupCard({ g }: { g: MyGroup }) {
   // the members and their progress fold away, so the chat is easy to read (hub a92da77c)
   const [membersOpen, setMembersOpen] = useState(true);
   const [askOwner, setAskOwner] = useState<string | null>(null);
+  // the group's listing in the open groups directory (loaded when Settings opens; see open-group-settings.tsx)
+  const [listing, setListing] = useState<ListingState | null>(null);
+  /**
+   * The focus changed: a listed group's listing follows it, quietly, only on the leader's device (a co-leader's change
+   * is skipped: only the leader may save the listing). Saved a moment ago (429): once more after 31 s.
+   */
+  const relist = async (next: GroupBook | null | undefined, again = true): Promise<void> => {
+    const st = listing ?? (await getListing(g));
+    const l = st.listing;
+    if (st.role !== "owner" || !l?.listed) return;
+    try {
+      const fresh = await saveListing(g, { name: l.name, tradition: l.tradition, work: next?.work ?? null, book: next?.book ?? null, plan: l.plan, description: l.description });
+      setListing({ ...st, listing: fresh });
+    } catch (e) {
+      if (again && (e as { status?: number }).status === 429) setTimeout(() => void relist(next, false).catch(() => {}), 31_000);
+    }
+  };
   /** A short line in the group chat, so everyone sees what changed. */
   const note = async (text: string) => {
     if (!view || view.members.length < 2) return;
@@ -477,6 +536,8 @@ function GroupCard({ g }: { g: MyGroup }) {
       await updateMeta(g, next, view.metaEtag);
       toast(done);
       if (chat) void note(chat);
+      const was = view.meta.book;
+      if (role?.owner && (was?.work !== next.book?.work || was?.book !== next.book?.book)) void relist(next.book).catch(() => {});
       void refresh();
     } catch (e) {
       toast((e as Error).message);
@@ -920,6 +981,9 @@ function GroupCard({ g }: { g: MyGroup }) {
                     })}
                 </div>
               )}
+
+              {/* the open groups directory: list the group, or see that it's listed */}
+              {view && <OpenGroupSettings g={g} book={book} groupName={view.meta?.name ?? g.name} state={listing} setState={setListing} />}
 
               <button
                 type="button"

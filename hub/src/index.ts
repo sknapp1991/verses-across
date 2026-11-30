@@ -13,6 +13,8 @@
 import { PAGE } from "./page";
 // the site's work names, made from its catalog by scripts/build-hub-works.mts (re-run it when works are added)
 import WORK_NAMES from "./work-names.json";
+// the open groups directory's numbers (codes an hour, reports for a review…): the site's one copy, read here too
+import { LISTING } from "../../src/lib/open-groups";
 
 type D1Stmt = { bind(...v: unknown[]): D1Stmt; run(): Promise<unknown>; first<T = Row>(): Promise<T | null>; all<T = Row>(): Promise<{ results: T[] }> };
 type D1 = { prepare(q: string): D1Stmt; batch(s: D1Stmt[]): Promise<unknown> };
@@ -173,6 +175,8 @@ export default {
   async scheduled(event: { cron: string }, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }) {
     if (event.cron === HEALTH_CRON) return ctx.waitUntil(checkSite(env));
     ctx.waitUntil(autoClose(env));
+    // the open groups directory: members and last-active days again, empty groups out (sync bucket LIST ONLY)
+    ctx.waitUntil(sweepListings(env).catch((e) => console.error("listings sweep", (e as Error).message)));
     if (new Date().getUTCDay() === 0) ctx.waitUntil(Promise.all([backup(env), weeklyDigest(env)])); // Sundays
   },
   async fetch(req: Request, env: Env): Promise<Response> {
@@ -253,6 +257,12 @@ export default {
       if (path === "/api/feedback" && m === "GET") return listFeedback(env);
       r = /^\/api\/feedback\/([a-f0-9]{8})$/.exec(path);
       if (r && m === "PATCH") return approver ? decideFeedback(env, me, r[1], await req.json()) : bad("Only Skylar or his brother decide", 403);
+
+      // The open groups directory (Social phase 1): Skylar or his brother hide, restore or dismiss; Claude may read.
+      // Never a group's code or storage id (see listListings).
+      if (path === "/api/listings" && m === "GET") return approver || me === "claude" ? listListings(env) : bad("Only Skylar or his brother", 403);
+      r = /^\/api\/listings\/([a-f0-9]{16})$/.exec(path);
+      if (r && m === "PATCH") return approver ? decideListing(env, me, r[1], await req.json()) : bad("Only Skylar or his brother decide", 403);
 
       // Roadmap, votes, shipped
       if (path === "/api/roadmap" && m === "GET") return roadmap(env, me, url.searchParams.get("site") === "library" ? "library" : "verses");
@@ -1084,6 +1094,159 @@ async function revokeBadge(env: Env, me: string, id: string) {
   return json({ ok: true, revoked: t });
 }
 
+/* ---------------- Open groups directory (Social phase 1, hub 8b52699996be4a81) ---------------- */
+
+/**
+ * Study groups whose leaders listed them in the site's open groups directory (the site's database, SITE_DB:
+ * group_listings and group_listing_reports; data/groups/listings.sql). The hub never selects a group's code, and never
+ * sends its storage id (gid) to the page: the daily sweep reads gid only to count the group's members from the sync
+ * bucket's key list (LIST ONLY, like the Analytics tab). Approvers hide, restore or dismiss reports; Claude may read.
+ * The same CREATE statements as the site's (src/lib/group-listings-server.ts); scripts/test-group-listings.mts checks
+ * that they agree.
+ */
+const LISTINGS_DDL = [
+  "CREATE TABLE IF NOT EXISTS group_listings (lid TEXT PRIMARY KEY, gid TEXT NOT NULL UNIQUE, code TEXT, site TEXT NOT NULL, name TEXT NOT NULL, tradition TEXT NOT NULL, work TEXT, book TEXT, plan TEXT, description TEXT NOT NULL DEFAULT '', members INTEGER NOT NULL DEFAULT 0, last_active TEXT, owner_seen TEXT, stats_at TEXT, status TEXT NOT NULL DEFAULT 'listed', reports INTEGER NOT NULL DEFAULT 0, mod_note TEXT, mod_by TEXT, mod_at TEXT, created TEXT NOT NULL, updated TEXT NOT NULL, creator TEXT, auto_review TEXT)",
+  "CREATE INDEX IF NOT EXISTS group_listings_list ON group_listings (site, status, last_active)",
+  "CREATE INDEX IF NOT EXISTS group_listings_stats ON group_listings (stats_at)",
+  "CREATE TABLE IF NOT EXISTS group_listing_reports (id TEXT PRIMARY KEY, lid TEXT NOT NULL, received TEXT NOT NULL, reason TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', who TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new')",
+  "CREATE INDEX IF NOT EXISTS group_listing_reports_lid ON group_listing_reports (lid, status, received)",
+  "CREATE UNIQUE INDEX IF NOT EXISTS group_listing_reports_who ON group_listing_reports (lid, who)",
+  "CREATE TABLE IF NOT EXISTS group_listing_joins (lid TEXT NOT NULL, who TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (lid, who))",
+  "CREATE INDEX IF NOT EXISTS group_listing_joins_at ON group_listing_joins (lid, at)",
+  "CREATE TABLE IF NOT EXISTS group_listing_creates (creator TEXT NOT NULL, site TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (creator, site, day))",
+  "CREATE INDEX IF NOT EXISTS group_listing_creates_day ON group_listing_creates (site, day)",
+  "CREATE TABLE IF NOT EXISTS group_listing_meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)",
+];
+let listingsReady: Promise<unknown> | null = null;
+const ensureListings = (env: Env) =>
+  (listingsReady ??= env.SITE_DB.batch(LISTINGS_DDL.map((q) => env.SITE_DB.prepare(q))).catch((e) => ((listingsReady = null), Promise.reject(e))));
+
+/** What the hub shows of a listing: never `code`, never `gid`. */
+const LISTING_COLS = "lid, site, name, tradition, work, book, plan, description, members, last_active, status, reports, mod_note, mod_by, mod_at, created, updated";
+
+/** The listings, reported and under review first, with their open reports (reason, note, when; never who). */
+async function listListings(env: Env) {
+  await ensureListings(env);
+  const { results: listings } = await env.SITE_DB.prepare(
+    `SELECT ${LISTING_COLS} FROM group_listings ORDER BY (status = 'review') DESC, reports DESC, updated DESC LIMIT 300`,
+  ).all();
+  const { results: reports } = await env.SITE_DB.prepare(
+    "SELECT id, lid, received, reason, note, status FROM group_listing_reports WHERE status = 'new' ORDER BY received DESC LIMIT 500",
+  ).all();
+  const waiting = listings.filter((l) => l.status === "review" || Number(l.reports) > 0).length;
+  // the rules the page explains, from the site's LISTING (src/lib/open-groups.ts)
+  const rules = { reviewAt: LISTING.reviewAt, reviewDays: LISTING.reviewDays, newPerDay: LISTING.newPerDay, siteNewPerDay: LISTING.siteNewPerDay, joinsPerHour: LISTING.joinsPerHour };
+  return json({ listings, reports, waiting, rules });
+}
+
+/**
+ * hide: out of the directory for good (its code is forgotten; the leader can't list it again). restore: back in the
+ * directory (from review, with its code, e.g. a listing held back past the site's new listings for the day; from hidden,
+ * once the leader lists it again, since hiding forgot the code). dismiss: the open reports were nothing.
+ * Compare-and-set: each only from the states it makes sense from, so a double tap (or both of you at once) does nothing
+ * more. Every decision goes in the decisions log as listing:<lid>.
+ */
+async function decideListing(env: Env, me: string, lid: string, b: Row) {
+  await ensureListings(env);
+  const action = b.action === "hide" || b.action === "restore" || b.action === "dismiss" ? b.action : null;
+  if (!action) return bad("hide, restore or dismiss");
+  const note = clip(b.note, 500);
+  const t = now();
+  const sql =
+    action === "hide"
+      ? "UPDATE group_listings SET status = 'hidden', code = NULL, reports = 0, mod_note = ?, mod_by = ?, mod_at = ?, updated = ? WHERE lid = ? AND status IN ('listed', 'review')"
+      : action === "restore"
+        ? "UPDATE group_listings SET status = 'listed', reports = 0, mod_note = ?, mod_by = ?, mod_at = ?, updated = ? WHERE lid = ? AND status IN ('hidden', 'review')"
+        : "UPDATE group_listings SET status = 'listed', reports = 0, mod_note = ?, mod_by = ?, mod_at = ?, updated = ? WHERE lid = ? AND (status = 'review' OR (status = 'listed' AND reports > 0))";
+  const res = (await env.SITE_DB.prepare(sql).bind(note, me, t, t, lid).run()) as { meta?: { changes?: number } };
+  if (!res.meta?.changes) {
+    const there = await env.SITE_DB.prepare("SELECT lid FROM group_listings WHERE lid = ?").bind(lid).first();
+    return there ? bad("Already decided", 409) : bad("Not found", 404);
+  }
+  await env.SITE_DB.prepare("UPDATE group_listing_reports SET status = ? WHERE lid = ? AND status = 'new'").bind(action === "hide" ? "actioned" : "dismissed", lid).run();
+  await logged(env, `listing:${lid}`, action === "hide" ? "Hidden" : action === "restore" ? "Restored" : "Dismissed", note, me, t).run();
+  return json({ ok: true });
+}
+
+/** Open groups per site (listed with a code: what the directory shows), for the Analytics tab. */
+async function listingCounts(env: Env) {
+  await ensureListings(env);
+  const { results } = await env.SITE_DB.prepare(
+    "SELECT site, SUM(CASE WHEN status = 'listed' AND code IS NOT NULL THEN 1 ELSE 0 END) AS open, SUM(CASE WHEN status = 'review' THEN 1 ELSE 0 END) AS review, SUM(CASE WHEN status = 'hidden' THEN 1 ELSE 0 END) AS hidden FROM group_listings GROUP BY site",
+  ).all<{ site: string; open: number; review: number; hidden: number }>();
+  const by = (site: string) => results.find((r) => r.site === site);
+  const row = (site: string) => ({ open: Number(by(site)?.open ?? 0), review: Number(by(site)?.review ?? 0), hidden: Number(by(site)?.hidden ?? 0) });
+  return { ready: true as const, scriptures: row("scriptures"), library: row("library") };
+}
+
+/**
+ * The daily sweep (the 13:07 UTC cron): every listing's member count and last-active day again, from the sync bucket's
+ * key list only (LIST ONLY). A listing whose group has nobody left goes; so does one whose leader the site last saw
+ * more than 30 days ago (owner_seen, worked out by the site within the last 2 days; the hub can't tell who leads a
+ * group from the key list). A listing the team hid is kept, so it can't be listed again.
+ */
+async function sweepListings(env: Env, at = Date.now()) {
+  if (!env.SYNC) return { ready: false as const };
+  await ensureListings(env);
+  const { results: rows } = await env.SITE_DB.prepare("SELECT lid, gid, status, owner_seen, stats_at FROM group_listings LIMIT 5000").all<{ lid: string; gid: string; status: string; owner_seen: string | null; stats_at: string | null }>();
+  if (!rows.length) return { ready: true as const, checked: 0, removed: 0 };
+  const HEX64 = /^[a-f0-9]{64}$/;
+  // the whole key list, a page (1,000 keys) at a time, as the Analytics tab counts groups: far fewer calls than one per group
+  const listed = new Set(rows.map((r) => r.gid));
+  const people = new Map<string, number>();
+  const last = new Map<string, number>();
+  const walk = async (prefix: string, each: (rest: string, at: number) => void) => {
+    let cursor: string | undefined;
+    for (let page = 0; page < 30; page++) {
+      const r = await env.SYNC!.list({ prefix, limit: 1000, cursor }); // LIST ONLY
+      for (const o of r.objects) each(o.key.slice(prefix.length), new Date(o.uploaded).getTime());
+      if (!r.truncated || !r.cursor) return true;
+      cursor = r.cursor;
+    }
+    return false;
+  };
+  const complete = await walk("group/", (rest, t) => {
+    const [gid, id] = rest.split("/");
+    if (!listed.has(gid)) return;
+    last.set(gid, Math.max(last.get(gid) ?? 0, t));
+    if (id && HEX64.test(id)) people.set(gid, (people.get(gid) ?? 0) + 1);
+  });
+  // (a list cut short at 30,000 keys can't say a group is empty: then nothing is removed this time)
+  if (!complete) return { ready: true as const, checked: rows.length, removed: 0, complete };
+  await walk("groupchat/", (gid, t) => {
+    if (listed.has(gid)) last.set(gid, Math.max(last.get(gid) ?? 0, t));
+  });
+  const writes: D1Stmt[] = [];
+  let removed = 0;
+  const gone = (lid: string) => [
+    env.SITE_DB.prepare("DELETE FROM group_listings WHERE lid = ? AND status != 'hidden'").bind(lid),
+    env.SITE_DB.prepare("DELETE FROM group_listing_reports WHERE lid = ? AND NOT EXISTS (SELECT 1 FROM group_listings WHERE lid = ?)").bind(lid, lid),
+    env.SITE_DB.prepare("DELETE FROM group_listing_joins WHERE lid = ? AND NOT EXISTS (SELECT 1 FROM group_listings WHERE lid = ?)").bind(lid, lid),
+  ];
+  for (const r of rows) {
+    const members = people.get(r.gid) ?? 0;
+    const siteFresh = !!r.stats_at && Date.parse(r.stats_at) > at - 2 * 86_400_000;
+    const leaderAway = siteFresh && (!r.owner_seen || Date.parse(r.owner_seen) < at - 30 * 86_400_000);
+    if (r.status !== "hidden" && (members === 0 || leaderAway)) {
+      writes.push(...gone(r.lid));
+      removed++;
+    } else {
+      const t = last.get(r.gid) ?? 0;
+      writes.push(env.SITE_DB.prepare("UPDATE group_listings SET members = ?, last_active = ? WHERE lid = ?").bind(members, t ? new Date(t).toISOString().slice(0, 10) : null, r.lid));
+    }
+  }
+  // old bookkeeping (as the site's pruneListings): reports after LISTING.reportKeepDays (and each listing's open-report
+  // count again after that), joiners after LISTING.joinKeepMin minutes, other days' create counts
+  writes.push(
+    env.SITE_DB.prepare("DELETE FROM group_listing_reports WHERE received < ?").bind(new Date(at - LISTING.reportKeepDays * 86_400_000).toISOString()),
+    env.SITE_DB.prepare("UPDATE group_listings SET reports = (SELECT COUNT(*) FROM group_listing_reports r WHERE r.lid = group_listings.lid AND r.status = 'new') WHERE reports > 0"),
+    env.SITE_DB.prepare("DELETE FROM group_listing_joins WHERE at < ?").bind(new Date(at - LISTING.joinKeepMin * 60_000).toISOString()),
+    env.SITE_DB.prepare("DELETE FROM group_listing_creates WHERE day < ?").bind(new Date(at).toISOString().slice(0, 10)),
+  );
+  for (let i = 0; i < writes.length; i += 99) await env.SITE_DB.batch(writes.slice(i, i + 99));
+  return { ready: true as const, checked: rows.length, removed, complete };
+}
+
 /* ---------------- Analytics (Nov 28, my brother's ask): how many PEOPLE use the site ---------------- */
 
 /**
@@ -1101,7 +1264,7 @@ async function revokeBadge(env: Env, me: string, id: string) {
  */
 const BOTS_SKIPPED_SINCE = "2026-11-27";
 const ANALYTICS_TTL = 600;
-const ANALYTICS_CACHE = "https://hub.cache/analytics/v2"; // v2 (Nov 28): work names in topWorks
+const ANALYTICS_CACHE = "https://hub.cache/analytics/v3"; // v2 (Nov 28): work names in topWorks; v3 (Nov 30): open groups
 const HEX32 = /^[a-f0-9]{32}$/;
 
 /** Wall-clock parts of a moment in Eastern time (Intl knows the clock changes). */
@@ -1282,15 +1445,16 @@ async function analytics(env: Env) {
   const out = (body: BodyInit | null) => new Response(body, { headers: { "content-type": "application/json", "cache-control": "no-store" } });
   const hit = await cache?.match(key).catch(() => undefined);
   if (hit) return out(hit.body);
-  const [v, rd, g, fb] = await Promise.all([
+  const [v, rd, g, fb, ls] = await Promise.all([
     visitors(env).catch((e): Visitors => ({ ready: false, why: "error", error: clip((e as Error).message, 200) })),
     reading(env).catch((e) => failed("reading", e)),
     groups(env).catch((e) => failed("groups", e)),
     feedbackCounts(env).catch((e) => failed("feedback", e)),
+    listingCounts(env).catch((e) => failed("listings", e)),
   ]);
-  const body = JSON.stringify({ at: now(), cachedFor: ANALYTICS_TTL, botsSkippedSince: BOTS_SKIPPED_SINCE, visitors: v, reading: rd, groups: g, feedback: fb });
+  const body = JSON.stringify({ at: now(), cachedFor: ANALYTICS_TTL, botsSkippedSince: BOTS_SKIPPED_SINCE, visitors: v, reading: rd, groups: g, feedback: fb, openGroups: ls });
   // kept for 10 minutes only when every section loaded (no token is a fine, steady answer; an error is not)
-  const allLoaded = (v.ready || v.why !== "error") && rd.ready && g.ready && fb.ready;
+  const allLoaded = (v.ready || v.why !== "error") && rd.ready && g.ready && fb.ready && ls.ready;
   if (cache && allLoaded)
     await cache.put(key, new Response(body, { headers: { "content-type": "application/json", "cache-control": `max-age=${ANALYTICS_TTL}` } })).catch(() => {});
   return out(body);
@@ -1304,6 +1468,7 @@ async function backup(env: Env) {
   await ensureBadges(env);
   for (const t of ["reports", "comments", "media", "approvals", "decisions", "votes", "shipped", "health", "uat", "uat_results", "badges_issued"])
     tables[t] = (await env.DB.prepare(`SELECT * FROM ${t}`).all()).results;
+  // (not the open groups directory: group_listings holds the groups' codes, which never leave the site's database)
   for (const t of ["feedback_queue", "daily", "badge_revoked"])
     tables[`site.${t}`] = (await env.SITE_DB.prepare(`SELECT * FROM ${t}`).all().catch(() => ({ results: [] }))).results;
   const key = `backups/hub-${now().slice(0, 19).replace(/:/g, "-")}.json`;

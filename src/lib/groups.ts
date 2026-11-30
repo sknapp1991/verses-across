@@ -15,6 +15,7 @@ import { allItems } from "./study";
 import { isPrivate, PrivateModeError } from "./privacy";
 import { touch } from "./stamps";
 import { cardBadges } from "./issued-badges";
+import type { ListingInput, OwnListing, PublicListing } from "./open-groups";
 
 /** `badges`: show the badges the team gave me in this group (on unless switched off; older groups lack it). */
 export type Share = { progress: boolean; reading: boolean; badges?: boolean };
@@ -469,4 +470,84 @@ export function startGroups() {
 export function pendingInvite(): string | null {
   const m = /[#&]group=([0-9A-Za-z-]+)/.exec(location.hash);
   return m ? normalizeCode(m[1]) : null;
+}
+
+/* ---- The open groups directory (Social phase 1, hub 8b52699996be4a81; rules in src/lib/open-groups.ts) ---- */
+
+export type ListingState = { listing: OwnListing | null; role: "owner" | "mod" | "member"; members: number; chat: boolean; allowExisting: boolean };
+const errorOf = async (res: Response, fallback: string) => ((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? fallback;
+
+/** Whether this group is in the directory (anyone in the group may ask). Private mode pauses it, like every group request. */
+export async function getListing(g: MyGroup): Promise<ListingState> {
+  const k = await keysFor(g.code);
+  const res = await fetch(`/api/group/${k.id}/listing`, { cache: "no-store", headers: { "x-member-key": g.secret } });
+  if (!res.ok) throw new Error(await errorOf(res, "Couldn’t check the directory."));
+  return (await res.json()) as ListingState;
+}
+
+/** The leader lists the group (or updates its listing). The code goes with it: the server checks it's this group's. */
+export async function saveListing(g: MyGroup, input: ListingInput): Promise<OwnListing> {
+  const k = await keysFor(g.code);
+  const res = await fetch(`/api/group/${k.id}/listing`, {
+    method: "PUT",
+    headers: { "content-type": "application/json", "x-member-key": g.secret },
+    body: JSON.stringify({ code: g.code, ...input }),
+  });
+  const j = (await res.json().catch(() => null)) as { listing?: OwnListing; error?: string } | null;
+  if (!res.ok || !j?.listing) throw Object.assign(new Error(j?.error ?? "Couldn’t save the listing."), { status: res.status });
+  noteListedHere(g.code);
+  return j.listing;
+}
+
+/** The leader or a co-leader takes the group out of the directory. */
+export async function unlistGroup(g: MyGroup) {
+  const k = await keysFor(g.code);
+  const res = await fetch(`/api/group/${k.id}/listing`, { method: "DELETE", headers: { "x-member-key": g.secret } });
+  if (!res.ok) throw new Error(await errorOf(res, "Couldn’t take the group out of the directory."));
+}
+
+/** The directory (browsing sends nothing about the reader, so it works in Private mode too; joining doesn't). */
+export async function openListings(query: string): Promise<PublicListing[]> {
+  const res = await fetch(`/api/groups/open${query ? `?${query}` : ""}`);
+  if (!res.ok) throw new Error(await errorOf(res, "Couldn’t load the open groups."));
+  return ((await res.json()) as { listings: PublicListing[] }).listings;
+}
+
+/** Join a group from the directory: ask for its code, then join as with any code. An error message, or null. */
+export async function joinListed(lid: string, me: string): Promise<{ error: string | null; code?: string }> {
+  if (isPrivate()) return { error: new PrivateModeError("Joining a group").message };
+  const res = await fetch(`/api/groups/open/${lid}/join`, { method: "POST" }).catch(() => null);
+  if (!res) return { error: "You’re offline. Try again when you’re back online." };
+  const j = (await res.json().catch(() => null)) as { code?: string; error?: string } | null;
+  if (!res.ok || !j?.code) return { error: j?.error ?? "Couldn’t join the group." };
+  const code = normalizeCode(j.code);
+  if (!code) return { error: "Couldn’t join the group." };
+  if (getGroups().some((x) => x.code === code)) return { error: null, code }; // (already in it: just open it)
+  const err = await joinGroup(code, me);
+  return err ? { error: err } : { error: null, code };
+}
+
+/** Report a listing to the team (the reply is the same whatever happens). */
+export async function reportListing(lid: string, report: { reason: string; note: string; website: string; openMs: number }) {
+  if (isPrivate()) throw new PrivateModeError("Reporting a group");
+  const res = await fetch(`/api/groups/open/${lid}/report`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(report) });
+  if (!res.ok) throw new Error("Couldn’t send the report. Try again.");
+}
+
+/** Groups this device listed (so a new leader after a hand-over is asked to look at the group's listing once). */
+const LISTED = "va-group-listed:v1";
+export function listedHere(code: string): boolean {
+  try {
+    return (JSON.parse(localStorage.getItem(LISTED) ?? "[]") as string[]).includes(code);
+  } catch {
+    return false;
+  }
+}
+export function noteListedHere(code: string) {
+  try {
+    const all = JSON.parse(localStorage.getItem(LISTED) ?? "[]") as string[];
+    if (!all.includes(code)) localStorage.setItem(LISTED, JSON.stringify([...all, code].slice(-100)));
+  } catch {
+    /* fine without */
+  }
 }

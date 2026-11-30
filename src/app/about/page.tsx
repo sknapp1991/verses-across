@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { FeedbackButton } from "@/components/feedback-dialog";
 import { ORIGINS, SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { BackLink, Fold, PageChrome } from "@/components/page-chrome";
+import { LISTING } from "@/lib/open-groups";
 
 const LIB = SITE_SIDE === "library";
 
@@ -201,6 +202,22 @@ export default function AboutPage() {
               (it shows none older than 90 days and removes them the next time someone writes), can&rsquo;t read any of
               them, and sees only when each was sent, by which anonymous member number, and to whom a whisper goes.
               Messages stay after you leave a group.
+            </li>
+            <li>
+              <strong className="text-ink">Open groups (optional).</strong> A group&rsquo;s leader can list it in the open groups
+              directory (Find a group), so anyone can find it and join. For a listed group the server keeps what the leader
+              types for the listing (its name, tradition, book, plan and description, shown to everyone), the group&rsquo;s
+              code (handed to someone only when they tap Join, to at most {LISTING.joinsPerHour} different people an hour, and
+              never shown in the list), and counts worked out from the storage list: how many people are in it and the day
+              someone was last there. Nothing encrypted is opened to list a group. Anyone who gets an open group&rsquo;s code
+              from the directory can read the members&rsquo; cards and the chat from the last {LISTING.chatDays} days, even
+              without showing up as a member. Taking a group out of the directory forgets its code, but people who already
+              have it keep it. Reports of a listing are anonymous: we keep the reason and the note, and a scrambled (hashed)
+              form of the reporter&rsquo;s network address (an IPv4 address, or the first half of an IPv6 one) mixed with
+              the listing, only so one person counts once; never the address itself. To stop floods, new listings are counted
+              per person the same way, for that day only ({LISTING.newPerDay} a day at most). When you tap Join, the same
+              kind of scrambled form of your network address is kept with the time for about {LISTING.joinKeepMin / 60} hours,
+              only to count how many different people were given a group&rsquo;s code in the last hour.
             </li>
             {!LIB && (
               <li>

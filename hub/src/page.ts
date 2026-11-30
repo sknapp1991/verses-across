@@ -819,7 +819,7 @@ async function showChat(seg) {
 
 /* ---------- Approvals ---------- */
 async function showApprovals() {
-  const [aps, fb] = await Promise.all([api("/api/approvals"), api("/api/feedback").catch(() => [])]);
+  const [aps, fb, ls] = await Promise.all([api("/api/approvals"), api("/api/feedback").catch(() => []), api("/api/listings").catch(() => null)]);
   const decide = (a) => {
     if (!ME.approver) return h("p.faint", {}, a.status === "Waiting" ? "Waiting for Skylar or his brother." : "");
     const note = h("input", { type: "text", placeholder: "Note (what to change)…" });
@@ -845,6 +845,31 @@ async function showApprovals() {
       } }, d))));
     return card;
   });
+  // the open groups directory (Social phase 1): reported and under review first; what people typed is text only
+  const LS_STATUS = { listed: ["Live", "Listed"], review: ["Question", "Under review"], hidden: ["Done", "Hidden"] };
+  const lsCards = (ls ? ls.listings : []).map((l) => {
+    const reps = ls.reports.filter((x) => x.lid === l.lid);
+    const st = LS_STATUS[l.status] || ["New", l.status];
+    const card = h("div.card", {},
+      h("div.row", {}, h("span.status.s-" + st[0], {}, st[1]), h("b.grow", {}, l.name)),
+      h("div.faint", { style: "margin-top:4px" }, (l.site === "library" ? "Library Across" : "Verses Across") + " · " + l.tradition + (l.work && l.book ? " · " + l.work + "/" + l.book : "") + (l.plan ? " · plan " + l.plan : "") + " · " + l.members + " member" + (l.members === 1 ? "" : "s") + (l.last_active ? " · active " + l.last_active : "") + " · listed " + when(l.created)),
+      l.description ? h("div.pre", { style: "margin-top:6px" }, l.description) : null,
+      reps.length ? h("div", { style: "margin-top:6px" }, reps.map((x) => h("div.pre.faint", {}, "Report (" + x.reason + ", " + when(x.received) + ")" + (x.note ? ": " + x.note : "")))) : null,
+      l.mod_by ? h("div.faint", { style: "margin-top:6px" }, "Last decision: " + who(l.mod_by) + " · " + when(l.mod_at) + (l.mod_note ? " · " + l.mod_note : "")) : null);
+    if (ME.approver) {
+      const acts = [];
+      if (l.status !== "hidden") acts.push(["hide", "Hide"]);
+      if (l.status !== "listed") acts.push(["restore", "Restore"]);
+      if (l.status === "review" || (l.status === "listed" && l.reports > 0)) acts.push(["dismiss", "Dismiss reports"]);
+      const note = h("input", { type: "text", placeholder: "Note (why)…" });
+      card.append(h("div", { style: "margin-top:8px" }, note, h("div.row", { style: "margin-top:6px" }, ...acts.map(([a, label]) => h("button.btn.small" + (a === "hide" ? ".primary" : ""), { type: "button", onclick: async () => {
+        card.querySelectorAll("button").forEach((b) => (b.disabled = true)); // once (a second tap would decide twice)
+        try { await post("/api/listings/" + l.lid, { action: a, note: note.value }, "PATCH"); toast(label); go("approvals"); }
+        catch (err) { toast(err.message); card.querySelectorAll("button").forEach((b) => (b.disabled = false)); }
+      } }, label)))));
+    }
+    return card;
+  });
   let add = null;
   if (ME.owner) {
     const title = h("input", { type: "text", placeholder: "Title" });
@@ -866,7 +891,11 @@ async function showApprovals() {
   show(h("h2", {}, "Approvals"),
     h("p.muted", {}, ME.approver ? "Skylar and his brother both approve (equal say). Every decision is logged with who and when." : "Things waiting on the team's OK."),
     h("h3", {}, "Clips and other things"), apCards.length ? h("div", {}, apCards) : h("p.faint", {}, "Nothing waiting."), add,
-    h("h3", {}, "Website feedback (Go makes it a ticket for Claude; No closes it)"), fbCards.length ? h("div", {}, fbCards) : h("p.faint", {}, "No website feedback waiting."));
+    h("h3", {}, "Website feedback (Go makes it a ticket for Claude; No closes it)"), fbCards.length ? h("div", {}, fbCards) : h("p.faint", {}, "No website feedback waiting."),
+    h("h3", {}, "Group listings (reported first)"),
+    // (the numbers come from the site's LISTING, src/lib/open-groups.ts, via /api/listings)
+    ls && ls.rules ? h("p.faint", {}, "Study groups listed in the open groups directory. " + ls.rules.reviewAt + " different people reporting one in " + ls.rules.reviewDays + " days takes it out of the list until you decide, and so does a site's new listings passing " + ls.rules.siteNewPerDay + " in a day (one person can list " + ls.rules.newPerDay + " a day). Hide takes it out for good; Restore puts it back (a hidden one once the leader lists it again from the group's Settings); Dismiss clears the reports.") : null,
+    !ls ? h("div.card", { style: "border-color:var(--warn)" }, "Couldn't load the group listings just now.") : lsCards.length ? h("div", {}, lsCards) : h("p.faint", {}, "No open groups yet."));
 }
 
 /* ---------- Roadmap ---------- */
@@ -1195,6 +1224,14 @@ async function showAnalytics() {
     : g.error === "no SYNC binding" ? h("div.card.faint", {}, "Study group counts aren't available here yet (the hub needs the site's sync storage).")
     : h("div.card", { style: "border-color:var(--warn)" }, "Couldn't load the study group counts just now. Try again in a few minutes.");
 
+  // open groups (the directory, Social phase 1): listed per site, from the site's database
+  const og = d.openGroups || {};
+  const openBox = og.ready
+    ? h("div.grid2", {},
+        tile("Open groups, Verses Across", n(og.scriptures.open), og.scriptures.review ? n(og.scriptures.review) + " under review" : "in the directory"),
+        tile("Open groups, Library Across", n(og.library.open), og.library.review ? n(og.library.review) + " under review" : "in the directory"))
+    : h("div.card", { style: "border-color:var(--warn)" }, "Couldn't load the open groups count just now.");
+
   const fb = d.feedback || {};
   // the last 30 days of real feedback (approvers and Claude only, like this tab); decisions stay on the Approvals tab.
   // The message is what a visitor typed: h() makes it a text node, never HTML.
@@ -1217,7 +1254,7 @@ async function showAnalytics() {
   show(h("h2", {}, "Analytics"),
     h("h3", {}, "People visiting"), people,
     h("h3", {}, "Reading"), reading,
-    h("h3", {}, "Study groups"), groupsBox,
+    h("h3", {}, "Study groups"), groupsBox, openBox,
     h("h3", {}, "Website feedback"),
     !fb.ready ? h("div.card", { style: "border-color:var(--warn)" }, "Couldn't load the feedback count just now. Try again in a few minutes.") : h("div.card", {}, n(fb.month) + " message" + (fb.month === 1 ? "" : "s") + " in the last 30 days" + (fb.spam ? " (and " + n(fb.spam) + " spam caught)" : "") + "."),
     h("p.faint", {}, "Newest first, spam left out. Go / No decisions are on the ", h("a", { href: "#approvals" }, "Approvals tab"), "."),
@@ -1241,7 +1278,8 @@ async function showAnalytics() {
   document.querySelector("nav.tabs").style.setProperty("--tabs", tabCount);
   if (tabCount >= 8) document.querySelector("nav.tabs").classList.add("many"); // 8 labels on a phone: a little smaller
   api("/api/reports").then((list) => { if (!lastList) updateTicketsBadge(list); }).catch(() => {});
-  if (!isTester()) api("/api/approvals").then((a) => { const n = a.filter((x) => x.status === "Waiting").length; const b = $("#apBadge"); if (n) { b.textContent = n; b.classList.remove("hidden"); } }).catch(() => {});
+  // the Approvals badge: clips waiting, plus group listings reported or under review
+  if (!isTester()) Promise.all([api("/api/approvals"), api("/api/listings").catch(() => null)]).then(([a, ls]) => { const n = a.filter((x) => x.status === "Waiting").length + (ls ? ls.waiting : 0); const b = $("#apBadge"); if (n) { b.textContent = n; b.classList.remove("hidden"); } }).catch(() => {});
   const chatBadge = () => api("/api/comments?thread=chat:team").then((m) => { if (!(here.tab === "test" && here.arg === "chat")) updateChatBadge(m); }).catch(() => {});
   chatBadge();
   setInterval(() => { if (!document.hidden) chatBadge(); }, 60000);
