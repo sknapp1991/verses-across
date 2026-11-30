@@ -314,6 +314,14 @@ export function DailyLifeView() {
           intro="What the Torah allows and forbids, how Jewish tradition developed it, the New Testament debate, and how traditions keep it today."
         >
           <Groups groups={LAWS} open={open} toggle={toggle} setOpen={setOpen} />
+          <p className="text-sm text-muted">
+            For the four Hebrew words behind &ldquo;clean&rdquo; and &ldquo;pure&rdquo;, and the strongest case on each side of the
+            Christian debate over pork, read the article{" "}
+            <Link href="/articles/clean-vs-pure" className="text-accent hover:underline">
+              Clean, Pure, and the Pork Question
+            </Link>
+            .
+          </p>
           <h3 className="pt-2 font-serif text-lg font-semibold text-ink">How the food laws are kept today</h3>
           <ul className="space-y-1.5 rounded-xl bg-raised p-3">
             {TODAY.map((v) => (
