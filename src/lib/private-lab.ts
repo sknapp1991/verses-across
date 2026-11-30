@@ -13,6 +13,7 @@ export const KINGDOMS_PATH = `${PRIVATE_LAB_PATH}/kingdoms`;
 export const COVENANTS_PATH = `${PRIVATE_LAB_PATH}/covenants`;
 export const MUSIC_PATH = `${PRIVATE_LAB_PATH}/music`;
 export const SIN_PATH = `${PRIVATE_LAB_PATH}/sin`;
+export const CHARACTERS_PATH = `${PRIVATE_LAB_PATH}/characters`;
 
 /** The private lab's pages (its index lists them). */
 export const PRIVATE_PAGES = [
@@ -21,4 +22,5 @@ export const PRIVATE_PAGES = [
   { href: MUSIC_PATH, title: "Music in the Bible", note: "The instruments, the singers and players, a timeline, the Psalms as music, what music did, and how the songs kept being sung." },
   { href: KINGDOMS_PATH, title: "Rise and fall of kingdoms", note: "Egypt to Rome: when each kingdom rose and fell, how far it reached, what it invented, its part in the Bible, and what archaeology has found." },
   { href: SIN_PATH, title: "Sin", note: "The words for sin, sins by act and by person, laws and penalties, covenant curses, atonement and repentance, and how Jewish, Christian and Muslim traditions read it." },
+  { href: CHARACTERS_PATH, title: "Character profiles", note: "One hundred people of the Bible: what their names are often taken to mean, family, key moments with verses, places, and how Jewish, Christian and Muslim traditions remember them." },
 ];

@@ -42,9 +42,11 @@ function useFounder(): boolean | null {
   return ok;
 }
 
-type Page = "index" | "garland" | "covenants" | "music" | "kingdoms" | "sin";
+type Page = "index" | "garland" | "covenants" | "music" | "kingdoms" | "sin" | "characters";
 const load = (page: Page): Promise<ComponentType> =>
-  page === "sin"
+  page === "characters"
+    ? import("./characters-view").then((m) => m.CharactersView)
+    : page === "sin"
     ? import("./sin-view").then((m) => m.SinView)
     : page === "kingdoms"
     ? import("./kingdoms-view").then((m) => m.KingdomsView)
