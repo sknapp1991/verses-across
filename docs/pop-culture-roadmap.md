@@ -46,3 +46,37 @@ Dune · Avatar. Their articles are generated as `review`; my brother approves th
 Easter 2027 is Sunday Mar 28 (Western). After week 16: pick the next 16 with my brother (ideas: Babette's Feast, The
 Count of Monte Cristo book on LA, Silence, The Book of Eli, Children of Men, Signs, Gran Torino, The Tree of Life,
 Interstellar, The Hunger Games, The Road, Crime and Punishment, Jane Eyre, Hamlet).
+
+# Private lab → public Study lab: one a month
+
+My brother's plan (same ticket, Nov 30): once a month a private-lab page graduates to the public Study lab, so there's
+a steady stream of new things for social posts without giving everything away at once. He takes each one through a
+month of refining first.
+
+- **Release day:** the first Tuesday of the month, 7 AM ET (Thursdays are deep dives; Mon/Wed/Fri are Articles).
+- **The month before:** that page is "in refining": my brother sends changes through the hub; each round is built,
+  fact-checked and shipped to the private lab as usual.
+- **The week before:** a public-readiness pass: phone check, a fresh fact-check of anything changed, links from other
+  public pages, the Study lab index card. Approval ticket to my brother; it goes public only after his or Skylar's OK.
+- **Release:** the founder gate comes off that one page (it moves from /lab-…/<page> to /study-lab/<page>, with the old
+  private path redirecting for him), it's added to the Study lab index (noindex like the other Study lab pages), and
+  Social gets the link for a "new in the Study lab" post (Skylar's OK applies there).
+
+| Month | First Tue | Graduates | Why then |
+|---|---|---|---|
+| Jan | Jan 5 | Character profiles | Broad appeal; a good front door to everything else |
+| Feb | Feb 2 | Rise and fall of kingdoms | Pairs with the Time and place map |
+| Mar | Mar 2 | Feasts and the sacred calendar | Before Passover and Easter (Mar 28) |
+| Apr | Apr 6 | Tabernacle and Temples | After Easter; the Holy Week temple scenes |
+| May | May 4 | Miracles | The map makes a good short video |
+| Jun | Jun 1 | Parables | Pairs with the summer of deep dives |
+| Jul | Jul 6 | Covenants | |
+| Aug | Aug 3 | Names of God | After its two-column rework settles |
+| Sep | Sep 7 | Women of the Bible | |
+| Oct | Oct 5 | Visions, dreams and prophecy | |
+| Nov | Nov 2 | Music in the Bible | |
+| Dec | Dec 7 | Food and daily life | Advent and Christmas meals |
+| 2028 | | Genealogies, Angels, Numbers and symbols, Battles, Sin | Order to be picked with my brother |
+
+Garland (the game) is separate: it launches on its own (GARLAND_LAUNCHED), not in this monthly line.
+My brother can swap the order at any time; the refining month for January starts Dec 1.
