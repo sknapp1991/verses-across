@@ -8,7 +8,7 @@
  * - "web" layout: a Fruchterman-Reingold style force layout run once per canvas size (repulsion, springs scaled to the
  *   canvas, a weak pull to the centre, spacing that allows for labels). Garland (a game, no study links) goes to the
  *   most open spot on the edge.
- * - formations (Morph on): every ~26 s the targets ease over ~4.5 s between the web, a loose ring, a spiral and a soft
+ * - formations (Morph on): every 10 s the targets ease over ~3.5 s between the web, a loose ring, a spiral and a soft
  *   wave, then float there. Paused while dragging or while a page is selected.
  * - floating: each node wanders around its target on a sum of slow sines with random phases (a few % of the canvas),
  *   pulled by soft springs with water-like damping; links between neighbours tug loosely, and nodes keep their spacing.
@@ -71,8 +71,8 @@ const GROW = 1.15;
 
 const BLOB_POINTS = 8;
 const FLOWER_POINTS = 10;
-const HOLD_MS = 26000;
-const MORPH_MS = 4500;
+const HOLD_MS = 6500; // float time after a change; with MORPH_MS a new formation starts every 10 s (my brother, hub f2aa834b)
+const MORPH_MS = 3500;
 const GRACE_MS = 800;
 const HOVER_DELAY_MS = 150;
 const SEQUENCE = ["web", "ring", "web", "spiral", "web", "wave"] as const;
