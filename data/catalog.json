@@ -117,7 +117,16 @@
     { "id": "kant-practical", "name": "Critique of Practical Reason", "versification": "kant-practical" },
     { "id": "kant-pure", "name": "Critique of Pure Reason", "versification": "kant-pure" },
     { "id": "perpetual-peace", "name": "Perpetual Peace", "versification": "perpetual-peace" },
-    { "id": "nihongi", "name": "Nihongi (Nihon Shoki)", "versification": "nihongi" }
+    { "id": "nihongi", "name": "Nihongi (Nihon Shoki)", "versification": "nihongi" },
+    { "id": "apostolic-fathers", "name": "The Apostolic Fathers", "versification": "apostolic-fathers" },
+    { "id": "pistis-sophia", "name": "Pistis Sophia", "versification": "pistis-sophia" },
+    { "id": "summa", "name": "Summa Theologiae", "versification": "summa" },
+    { "id": "baltimore-catechism", "name": "The Baltimore Catechism", "versification": "baltimore-catechism" },
+    { "id": "gulistan", "name": "The Gulistan of Sadi", "versification": "gulistan" },
+    { "id": "alchemy-happiness", "name": "The Alchemy of Happiness", "versification": "alchemy-happiness" },
+    { "id": "bird-parliament", "name": "Bird-Parliament (Attar's Conference of the Birds)", "versification": "bird-parliament" },
+    { "id": "liezi", "name": "Liezi (Lieh Tzŭ)", "versification": "liezi" },
+    { "id": "dadestan-i-denig", "name": "Dadestan-i Denig", "versification": "dadestan-i-denig" }
   ],
   "versions": [
     {
@@ -188,6 +197,96 @@
       "sourceUrl": "https://ebible.org/Scriptures/details.php?id=engBBE",
       "licensed": false, "versification": "eng",
       "import": { "provider": "ebible", "id": "engBBE", "stripBrackets": true }
+    },
+    {
+      "id": "tyndale", "work": "bible", "abbr": "Tyndale", "name": "Tyndale New Testament",
+      "language": "en", "kind": "native", "dir": "ltr", "year": 1534, "yearNote": "1534 New Testament, original spelling",
+      "translator": "William Tyndale",
+      "license": "Public Domain", "licenseNote": "New Testament only, the first English New Testament printed from the Greek. Original 16th-century spelling.",
+      "attribution": "Tyndale New Testament (1534), public domain, eBible.org.",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=engtnt",
+      "licensed": false, "versification": "eng",
+      "import": { "provider": "ebible", "id": "engtnt", "stripBrackets": false }
+    },
+    {
+      "id": "geneva", "work": "bible", "abbr": "Geneva", "name": "Geneva Bible",
+      "language": "en", "kind": "native", "dir": "ltr", "year": 1599, "yearNote": "1560 translation, 1599 edition, original spelling",
+      "translator": "William Whittingham and the English Protestant exiles in Geneva",
+      "license": "Public Domain", "licenseNote": "The English Bible of Shakespeare and the Pilgrims, before the KJV. Original spelling.",
+      "attribution": "Geneva Bible (1599), public domain, eBible.org.",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=enggnv",
+      "licensed": false, "versification": "eng",
+      "import": { "provider": "ebible", "id": "enggnv", "stripBrackets": false }
+    },
+    {
+      "id": "webster", "work": "bible", "abbr": "Webster", "name": "Webster Bible",
+      "language": "en", "kind": "native", "dir": "ltr", "year": 1833, "yearNote": "1833 revision of the KJV",
+      "translator": "Noah Webster",
+      "license": "Public Domain", "licenseNote": "The KJV with outdated and unclear words updated by the dictionary maker Noah Webster.",
+      "attribution": "Noah Webster Bible (1833), public domain, eBible.org.",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=engwebster",
+      "licensed": false, "versification": "eng",
+      "import": { "provider": "ebible", "id": "engwebster", "stripBrackets": true }
+    },
+    {
+      "id": "brenton", "work": "bible", "abbr": "Brenton", "name": "Brenton Septuagint (English)",
+      "language": "en", "kind": "native", "dir": "ltr", "year": 1851, "yearNote": "1844 translation, 1851 edition",
+      "translator": "Sir Lancelot Charles Lee Brenton",
+      "license": "Public Domain", "licenseNote": "Old Testament and Apocrypha only, translated from the Greek Septuagint (LXX), so it follows LXX numbering (aligned to the KJV grid; its own numbers shown).",
+      "attribution": "Brenton's English Septuagint (1851), public domain, eBible.org.",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=eng-Brenton",
+      "licensed": false, "versification": "eng",
+      "import": { "provider": "ebible", "id": "eng-Brenton", "stripBrackets": true,
+        "bookAliases": { "DNG": "dan", "ESG": "est" },
+        "chapterMoves": [ { "book": "epj", "fromChapter": 1, "toBook": "bar", "offset": 5 } ],
+        "skipChapters": [
+          { "book": "ezr", "from": 11, "reason": "eBible's English Brenton repeats Nehemiah as Esdras B 11–23; its Nehemiah copy is used instead" },
+          { "book": "jer", "from": 25, "reason": "LXX Jeremiah orders chapters 25–52 differently (oracles against the nations moved)" },
+          { "book": "pro", "from": 24, "reason": "LXX Proverbs 24–31 sections are rearranged" },
+          { "book": "exo", "from": 35, "reason": "LXX Exodus 35–40 (tabernacle construction) is rearranged" },
+          { "book": "1ki", "from": 20, "to": 21, "reason": "LXX 3 Kingdoms swaps chapters 20 and 21" }
+        ] }
+    },
+    {
+      "id": "leeser", "work": "bible", "abbr": "Leeser", "name": "Leeser Tanakh",
+      "language": "en", "kind": "native", "dir": "ltr", "year": 1853, "yearNote": "1853 Jewish translation of the Hebrew Bible",
+      "translator": "Isaac Leeser",
+      "license": "Public Domain", "licenseNote": "Old Testament (Tanakh) only, the first English Hebrew Bible by an American Jew.",
+      "attribution": "Isaac Leeser Tanakh (1853), public domain, eBible.org.",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=englee",
+      "licensed": false, "versification": "eng",
+      "import": { "provider": "ebible", "id": "englee", "stripBrackets": true }
+    },
+    {
+      "id": "darby", "work": "bible", "abbr": "Darby", "name": "Darby Translation",
+      "language": "en", "kind": "native", "dir": "ltr", "year": 1890, "yearNote": "1890, New Testament 1884",
+      "translator": "John Nelson Darby",
+      "license": "Public Domain", "licenseNote": "A literal translation from the Hebrew and Greek.",
+      "attribution": "Darby Translation (1890), public domain, eBible.org.",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=engDBY",
+      "licensed": false, "versification": "eng",
+      "import": { "provider": "ebible", "id": "engDBY", "stripBrackets": true }
+    },
+    {
+      "id": "rv1895", "work": "bible", "abbr": "RV", "name": "Revised Version",
+      "language": "en", "kind": "native", "dir": "ltr", "year": 1895, "yearNote": "NT 1881, OT 1885, Apocrypha 1895",
+      "translator": "English Revision Committees",
+      "license": "Public Domain", "licenseNote": "The British revision of the KJV; the ASV is its American counterpart.",
+      "attribution": "Revised Version (1895) with Apocrypha, public domain, eBible.org.",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=eng-rv",
+      "licensed": false, "versification": "eng",
+      "import": { "provider": "ebible", "id": "eng-rv", "stripBrackets": true }
+    },
+    {
+      "id": "dra", "work": "bible", "abbr": "DRA", "name": "Douay-Rheims (1899 American edition)",
+      "language": "en", "kind": "native", "dir": "ltr", "year": 1899, "yearNote": "1582–1610, Challoner revision, 1899 edition",
+      "translator": "English College at Douai and Rheims; revised by Richard Challoner",
+      "license": "Public Domain", "licenseNote": "The Catholic English Bible, translated from the Latin Vulgate, so the Psalms and some chapters follow Vulgate numbering (aligned to the KJV grid; its own numbers shown). Esther 11–16 and Daniel 3:24–90 appear in the Apocrypha section, not in Esther and Daniel; Daniel 13–14 are shown as Susanna and Bel.",
+      "attribution": "Douay-Rheims Bible, 1899 American edition, public domain, eBible.org.",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=engDRA",
+      "licensed": false, "versification": "eng",
+      "import": { "provider": "ebible", "id": "engDRA", "stripBrackets": false,
+        "chapterMoves": [ { "book": "dan", "fromChapter": 14, "toBook": "bel", "offset": -13 }, { "book": "dan", "fromChapter": 13, "toBook": "sus", "offset": -12 } ] }
     },
     {
       "id": "rvr1909",
@@ -301,11 +400,21 @@
         "bookAliases": { "DNG": "dan", "ESG": "est" },
         "chapterMoves": [ { "book": "ezr", "fromChapter": 11, "toBook": "neh", "offset": -10 } ],
         "skipChapters": [
-          { "book": "jer", "from": 25, "reason": "LXX Jeremiah orders chapters 25–51 differently (oracles against the nations moved)" },
+          { "book": "jer", "from": 25, "reason": "LXX Jeremiah orders chapters 25–52 differently (oracles against the nations moved)" },
           { "book": "pro", "from": 24, "reason": "LXX Proverbs 24–31 sections are rearranged" },
           { "book": "exo", "from": 35, "reason": "LXX Exodus 35–40 (tabernacle construction) is rearranged" },
           { "book": "1ki", "from": 20, "to": 21, "reason": "LXX 3 Kingdoms swaps chapters 20 and 21" }
         ] }
+    },
+    {
+      "id": "tisch", "work": "bible", "abbr": "Tischendorf", "name": "Tischendorf 8th edition (Greek NT)",
+      "language": "el", "kind": "native", "dir": "ltr", "year": 1872, "yearNote": "8th critical edition, 1869–72",
+      "translator": "Constantin von Tischendorf; digital text by G. Clint Yale, edited by Ulrik Sandborg-Petersen",
+      "license": "Public Domain", "licenseNote": "New Testament only, a critical Greek text. Square brackets are Tischendorf's marks for doubtful readings and are kept.",
+      "attribution": "Tischendorf 8th edition Greek New Testament (v2.7), public domain, eBible.org.",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=grc-tisch",
+      "licensed": false, "versification": "eng",
+      "import": { "provider": "ebible", "id": "grc-tisch", "stripBrackets": false }
     },
     {
       "id": "vandyck", "work": "bible", "abbr": "فان دايك", "name": "Van Dyck (Smith–Van Dyck)",
@@ -1446,6 +1555,41 @@
       "versification": "hafs"
     },
     {
+      "id": "rodwell",
+      "work": "quran",
+      "abbr": "Rodwell",
+      "name": "The Koran (J. M. Rodwell)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1861,
+      "yearNote": "First edition 1861; the text of the Everyman edition (1909)",
+      "translator": "J. M. Rodwell",
+      "license": "Public Domain",
+      "licenseNote": "Rodwell printed the suras in his own chronological order; here they are in the standard order. His verses (Flügel's division, one per paragraph, unnumbered in the transcription) were matched to the usual Hafs verse numbers by a computer alignment against Pickthall's verses (lengths and shared words; his shortened refrain in sura 55, \"Which, etc.\", is matched to the refrain's ayat): where one of his verses covers two ayat it shows as one verse spanning both, and where he splits an ayah the parts are joined. His own verse number is shown where it differs and his count is reliable. The alignment can be off by a verse in places. 55:50 (\"In each two fountains flowing: Which, etc.\"), missing from the transcription, is restored from his text. His introduction, preface, footnotes and note numbers are left out; the Bismillah heading of each sura is kept only in sura 1, where it is verse 1. An older translation by a non-Muslim; the translator's explanatory insertions are part of the text.",
+      "attribution": "The Koran, translated from the Arabic by J. M. Rodwell (1861; Everyman's Library, 1909), public domain; Project Gutenberg #2800.",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/2800",
+      "licensed": false,
+      "versification": "hafs"
+    },
+    {
+      "id": "sale",
+      "work": "quran",
+      "abbr": "Sale",
+      "name": "The Koran (George Sale)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1734,
+      "translator": "George Sale",
+      "license": "Public Domain",
+      "licenseNote": "Sale's verses are not numbered in his translation, and his division differs from the usual Hafs numbering in places, so they were matched to it by a computer alignment against Pickthall's verses (lengths and shared words): one of his verses covering two ayat shows as one verse spanning both, and verses he splits are joined. The alignment can be off by a verse in places. His Preliminary Discourse, notes and note letters are left out; his small capitals (GOD, LORD) are set in normal case; the Bismillah heading of each chapter is kept only in sura 1, where it is verse 1. Chapter titles are Sale's. An older translation by a non-Muslim; the translator's explanatory insertions are part of the text.",
+      "attribution": "The Koran, commonly called the Alcoran of Mohammed, translated from the original Arabic by George Sale (London, 1734), public domain; Project Gutenberg #7440.",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/7440",
+      "licensed": false,
+      "versification": "hafs"
+    },
+    {
       "id": "jowett-dial",
       "work": "plato-dialogues",
       "abbr": "Jowett",
@@ -2394,6 +2538,200 @@
       "sourceUrl": "https://sacred-texts.com/book/the-laws-of-manu",
       "licensed": false,
       "versification": "manu"
+    },
+    {
+      "id": "gorfinkle",
+      "work": "mishnah",
+      "abbr": "Gorfinkle",
+      "name": "Pirkei Avot: The Sayings of the Jewish Fathers (Joseph I. Gorfinkle)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1913,
+      "yearNote": "Preface dated February 1913; the e-text is from the second edition",
+      "translator": "Joseph I. Gorfinkle",
+      "license": "Public Domain",
+      "licenseNote": "Tractate Avot only, with its sixth chapter (Kinyan Torah). Gorfinkle numbers the sayings as the prayer-books do, in smaller pieces than the Mishnah; here each of his sayings is placed under the mishnah it belongs to in the site's numbering (Kulp's and the Vilna edition's), matched by their wording, with his own numbers shown beside them. The lines said before and after each chapter (\"All Israel have a portion…\" and Rabbi Chanania's saying) are the chapter's note. His introduction, notes and the Hebrew text are left out. One misprint is corrected (1:12 \"night\" → \"nigh\"); his spellings of names (e.g. Tafron) are kept.",
+      "attribution": "Pirke Abot: The Sayings of the Jewish Fathers, translated with an introduction and notes by Joseph I. Gorfinkle (Library of Jewish Classics III, 1913), public domain; Project Gutenberg #8547.",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/8547",
+      "licensed": false,
+      "versification": "mishnah"
+    },
+    {
+      "id": "ancl",
+      "work": "apostolic-fathers",
+      "abbr": "Roberts–Donaldson",
+      "name": "The Apostolic Fathers (Roberts, Donaldson & Crombie, Ante-Nicene Christian Library 1)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1867,
+      "yearNote": "Ante-Nicene Christian Library, vol. 1 (1867); the e-text is the 1870 printing",
+      "translator": "Alexander Roberts, James Donaldson and Frederick Crombie",
+      "license": "Public Domain",
+      "licenseNote": "Clement of Rome (1 and 2 Clement), the seven letters of Ignatius in their shorter Greek form and his Martyrdom, Polycarp to the Philippians and his Martyrdom, Barnabas, the Epistle to Diognetus, the Shepherd of Hermas and the fragments of Papias. Chapters as the translators number them, verse = paragraph; a salutation printed before chapter 1 opens chapter 1; in Hermas the inner chapters label the paragraphs they open; the translators' bracketed introduction to Papias's first fragment is its note. 1 Clement has its 59 chapters as in the 1867 text; 2 Clement ends at chapter 12, where the one manuscript known in 1867 breaks off, and the Didache (found in 1873) is not in this volume. The longer form of Ignatius's letters is a separate version beside this one; the Syriac version, the spurious letters of the appendix, the introductory notices, footnotes and indexes are left out.",
+      "attribution": "The Writings of the Apostolic Fathers, translated by Alexander Roberts, James Donaldson and F. Crombie (Ante-Nicene Christian Library, vol. 1; Edinburgh: T. & T. Clark, 1867), public domain; Project Gutenberg #77576.",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/77576",
+      "licensed": false,
+      "versification": "apostolic-fathers"
+    },
+    {
+      "id": "ancl-longer",
+      "work": "apostolic-fathers",
+      "abbr": "Ignatius, longer form",
+      "name": "The Letters of Ignatius, longer form (Roberts & Donaldson, ANCL 1)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1867,
+      "yearNote": "Ante-Nicene Christian Library, vol. 1 (1867); the e-text is the 1870 printing",
+      "translator": "Alexander Roberts and James Donaldson",
+      "license": "Public Domain",
+      "licenseNote": "The seven letters of Ignatius only, in the longer (later, expanded) Greek form that the volume prints beside the shorter one; same chapters as the shorter form, verse = paragraph. Footnotes left out.",
+      "attribution": "The Epistles of Ignatius (longer form), in The Writings of the Apostolic Fathers, translated by Alexander Roberts, James Donaldson and F. Crombie (Ante-Nicene Christian Library, vol. 1; Edinburgh: T. & T. Clark, 1867), public domain; Project Gutenberg #77576.",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/77576",
+      "licensed": false,
+      "versification": "apostolic-fathers"
+    },
+    {
+      "id": "horner",
+      "work": "pistis-sophia",
+      "abbr": "Horner",
+      "name": "Pistis Sophia (George Horner)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1924,
+      "translator": "George Horner, from the Coptic",
+      "license": "Public Domain",
+      "licenseNote": "Canon status: a Gnostic book (the Askew Codex, 4th century), outside every church's canon. Horner's literal translation, in the five \"documents\" of his edition: chapter = document, verse = paragraph. The manuscript's page marks ([1b], …) and the footnotes are left out; his notes of gaps in the manuscript (\"Four leaves wanting\") are kept. F. Legge's introduction and the indexes are left out.",
+      "attribution": "Pistis Sophia, literally translated from the Coptic by George Horner, with an introduction by F. Legge (London: SPCK, 1924), public domain; Project Gutenberg #76266.",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/76266",
+      "licensed": false,
+      "versification": "pistis-sophia"
+    },
+    {
+      "id": "baltimore",
+      "work": "baltimore-catechism",
+      "abbr": "Baltimore",
+      "name": "The Baltimore Catechism, Nos. 1-4",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1885,
+      "yearNote": "Nos. 1-2: 1885; No. 3 (supplemented by Kinkead) and Kinkead's Explanation (No. 4): 1891, revised 1921",
+      "translator": "Third Plenary Council of Baltimore; Nos. 3-4 by Rev. Thomas L. Kinkead",
+      "license": "Public Domain",
+      "licenseNote": "A historic catechism (1885), not the current Catechism of the Catholic Church. Written in English (not a translation). Four books: No. 1 (first Communion classes; its questions keep No. 2's numbers, so there are gaps), No. 2 (confirmation classes), No. 3 (Kinkead's enlarged catechism of 1,400 questions; the questions on the prayers that open it are chapter 38) and No. 4, Kinkead's Explanation for teachers (No. 2's 421 questions, each followed by his explanation; each lesson's introduction is its note). Chapter = lesson, verse = the question's own number. The prayers and hymns printed with the lessons, the review questions, indexes, No. 3's cross-references to No. 2 and the transcriber's notes are left out.",
+      "attribution": "A Catechism of Christian Doctrine, prepared and enjoined by order of the Third Plenary Council of Baltimore, Nos. 1-3 (No. 3 supplemented by Rev. Thomas L. Kinkead), and Thomas L. Kinkead, An Explanation of the Baltimore Catechism (New York: Benziger Brothers), public domain; Project Gutenberg #14551-14554.",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/14551",
+      "licensed": false,
+      "versification": "baltimore-catechism"
+    },
+    {
+      "id": "dominican",
+      "work": "summa",
+      "abbr": "Dominican Fathers",
+      "name": "Summa Theologiae (Fathers of the English Dominican Province)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1911,
+      "yearNote": "The e-text's header: \"Summa Theologica, Part I (Prima Pars) … From the Complete American Edition\", translated by the Fathers of the English Dominican Province (Benziger Brothers); it gives no year. The translation was first published in 1911-25 (2nd revised edition 1920-22).",
+      "translator": "Fathers of the English Dominican Province",
+      "license": "Public Domain (US)",
+      "licenseNote": "Public domain in the US: the English Dominican translation was first published in 1911-25, before 1931; Benziger's Complete American Edition reprints it. The First Part, the First and Second Parts of the Second Part, and the Third Part (to Q. 90, where Aquinas stopped); the Supplement is not included yet. Chapter = Question (its title, with its list of points as the chapter note); verse = Article: its title, then the objections, 'On the contrary', 'I answer that' and the replies, one paragraph a line. The footnotes, the editors' notes and the treatise headings are left out; the e-text's corrections from the Latin in brackets are kept.",
+      "attribution": "Thomas Aquinas, Summa Theologica, translated by the Fathers of the English Dominican Province (2nd revised ed., London 1920-22; Benziger Brothers), public domain in the US; Project Gutenberg #17611, #17897, #18755 and #19950.",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/17611",
+      "licensed": false,
+      "versification": "summa"
+    },
+    {
+      "id": "ross",
+      "work": "gulistan",
+      "abbr": "Ross",
+      "name": "The Gulistan of Sadi (James Ross)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1823,
+      "yearNote": "Ross's translation of 1823, as reprinted in Persian Literature, vol. 2 (1900)",
+      "translator": "James Ross",
+      "license": "Public Domain",
+      "licenseNote": "Sa'di's eight chapters of stories and maxims, and his conclusion (chapter 9); verse = the story's number in Ross, its paragraphs on separate lines. This reprint leaves out some stories, so the numbering has gaps; Sa'di's own preface is not in it. The 1900 introduction is left out.",
+      "attribution": "The Gulistan, or Rose Garden, of Sa'di, translated by James Ross (1823), in Persian Literature, vol. 2 (1900), public domain; Project Gutenberg #13060.",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/13060",
+      "licensed": false,
+      "versification": "gulistan"
+    },
+    {
+      "id": "field-aoh",
+      "work": "alchemy-happiness",
+      "abbr": "Field",
+      "name": "The Alchemy of Happiness (Claud Field)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1910,
+      "translator": "Claud Field, from the Hindustani",
+      "license": "Public Domain",
+      "licenseNote": "Al-Ghazali's Kimiya-yi Sa'adat in Field's abridged rendering: his eight chapters, verse = paragraph; al-Ghazali's own short Introduction is chapter 1's note, and Field's sub-headings label the paragraphs they open. Field's preface, the footnotes and their markers are left out. Text from the Internet Archive's OCR, corrected by script and by hand (footnotes printed inside paragraphs, quotation marks read as digits, stray marks); a few nested quotation marks may still differ from the printed book.",
+      "attribution": "The Alchemy of Happiness, by al-Ghazzali, translated from the Hindustani by Claud Field (Wisdom of the East; London: John Murray, 1910), public domain; Internet Archive alchemyofhappine00algh.",
+      "sourceUrl": "https://archive.org/details/alchemyofhappine00algh",
+      "licensed": false,
+      "versification": "alchemy-happiness"
+    },
+    {
+      "id": "fitzgerald-bp",
+      "work": "bird-parliament",
+      "abbr": "FitzGerald",
+      "name": "Bird-Parliament (Edward FitzGerald)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1889,
+      "yearNote": "Written 1857; first published posthumously in Letters and Literary Remains (1889)",
+      "translator": "Edward FitzGerald, after Farid ud-Din Attar's Mantiq al-Tayr",
+      "license": "Public Domain",
+      "licenseNote": "FitzGerald's abridged verse paraphrase, 1,435 lines in one chapter; verse = a sentence of the poem (at least a couplet), labelled with FitzGerald's line numbers. His line numbers in the margin and the scan's page numbers are left out. Text from the Internet Archive's OCR, checked against FitzGerald's line count.",
+      "attribution": "Bird-Parliament, by Farid ud-Din Attar, translated by Edward FitzGerald, in Letters and Literary Remains of Edward FitzGerald, ed. W. A. Wright (London: Macmillan, 1889), public domain; Internet Archive BirdParliamentEnglishFareeduddinAttaarFitzgerald.",
+      "sourceUrl": "https://archive.org/details/BirdParliamentEnglishFareeduddinAttaarFitzgerald",
+      "licensed": false,
+      "versification": "bird-parliament"
+    },
+    {
+      "id": "giles-liezi",
+      "work": "liezi",
+      "abbr": "Giles",
+      "name": "Taoist Teachings from the Book of Lieh Tzŭ (Lionel Giles)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1912,
+      "translator": "Lionel Giles",
+      "license": "Public Domain",
+      "licenseNote": "Selections: Giles's seven books, about a quarter of the Liezi. His Book VII (Causality) is Book VIII of the Liezi; Book VII (Yang Zhu) is not in his volume. Chapter = Giles's book, verse = paragraph. His introduction, his notes and the old commentator's glosses (printed between the paragraphs in smaller type) are left out (including one gloss in Book III that the scan sets inside the magician's speech). Text from the Internet Archive's OCR, checked and corrected; 'Tzŭ' and 'ü' restored where the scan read 'ii'.",
+      "attribution": "Taoist Teachings from the Book of Lieh Tzŭ, translated by Lionel Giles (Wisdom of the East; London: John Murray, 1912), public domain; Internet Archive taoistteachingsf00liezrich.",
+      "sourceUrl": "https://archive.org/details/taoistteachingsf00liezrich",
+      "licensed": false,
+      "versification": "liezi"
+    },
+    {
+      "id": "west-dd",
+      "work": "dadestan-i-denig",
+      "abbr": "West",
+      "name": "Dadestan-i Denig (E. W. West, Sacred Books of the East 18)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1882,
+      "translator": "E. W. West, from the Pahlavi",
+      "license": "CC BY 4.0",
+      "licenseNote": "Chapters 1-41 of 94 (the rest is on a second page of the e-text, not imported yet): the high priest Manushchihr's answers to his community's questions (9th century). Verse = West's numbered sections; chapter titles from the e-text's contents. West's translation (1882) is in the public domain; the e-text, which normalises spelling and adds some modern names in brackets, is © Joseph H. Peterson and licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). West's footnotes and the page numbers are left out.",
+      "attribution": "Dadestan-i Denig, translated by E. W. West (Sacred Books of the East, vol. 18; Oxford: Clarendon Press, 1882), public domain; e-text © Joseph H. Peterson, avesta.org, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sourceUrl": "https://www.avesta.org/mp/dd.htm",
+      "licensed": false,
+      "versification": "dadestan-i-denig"
     }
   ],
   "religions": [
@@ -2498,7 +2836,8 @@
             { "id": "3ma", "name": "3 Maccabees", "work": "bible", "chapters": 7 },
             { "id": "4ma", "name": "4 Maccabees", "work": "bible", "chapters": 18 },
             { "id": "1en", "name": "1 Enoch", "work": "enoch", "chapters": 108 },
-            { "id": "gth", "name": "Gospel of Thomas", "work": "thomas", "chapters": 1, "chapterName": "Gospel of Thomas" }
+            { "id": "gth", "name": "Gospel of Thomas", "work": "thomas", "chapters": 1, "chapterName": "Gospel of Thomas" },
+            { "id": "pistis-sophia", "name": "Pistis Sophia", "work": "pistis-sophia", "chapters": 5, "chapterName": "Pistis Sophia, Document" }
           ]
         },
         {
@@ -2523,6 +2862,30 @@
             { "id": "epap", "name": "Book of the Covenant 2: Epistle of the Apostles", "work": "epistle-apostles", "chapters": 51, "chapterName": "Epistle of the Apostles" }
           ]
         },
+        {
+          "id": "early-church",
+          "name": "Early Church",
+          "items": [
+            { "id": "1-clement", "name": "1 Clement (Clement of Rome to the Corinthians)", "work": "apostolic-fathers", "chapters": 59, "chapterName": "1 Clement" },
+            { "id": "2-clement", "name": "2 Clement", "work": "apostolic-fathers", "chapters": 12, "chapterName": "2 Clement" },
+            { "id": "ignatius-ephesians", "name": "Ignatius to the Ephesians", "work": "apostolic-fathers", "chapters": 21, "chapterName": "Ignatius, Ephesians" },
+            { "id": "ignatius-magnesians", "name": "Ignatius to the Magnesians", "work": "apostolic-fathers", "chapters": 15, "chapterName": "Ignatius, Magnesians" },
+            { "id": "ignatius-trallians", "name": "Ignatius to the Trallians", "work": "apostolic-fathers", "chapters": 13, "chapterName": "Ignatius, Trallians" },
+            { "id": "ignatius-romans", "name": "Ignatius to the Romans", "work": "apostolic-fathers", "chapters": 10, "chapterName": "Ignatius, Romans" },
+            { "id": "ignatius-philadelphians", "name": "Ignatius to the Philadelphians", "work": "apostolic-fathers", "chapters": 11, "chapterName": "Ignatius, Philadelphians" },
+            { "id": "ignatius-smyrnaeans", "name": "Ignatius to the Smyrnaeans", "work": "apostolic-fathers", "chapters": 12, "chapterName": "Ignatius, Smyrnaeans" },
+            { "id": "ignatius-polycarp", "name": "Ignatius to Polycarp", "work": "apostolic-fathers", "chapters": 8, "chapterName": "Ignatius, Polycarp" },
+            { "id": "martyrdom-ignatius", "name": "The Martyrdom of Ignatius", "work": "apostolic-fathers", "chapters": 7, "chapterName": "Martyrdom of Ignatius" },
+            { "id": "polycarp", "name": "Polycarp to the Philippians", "work": "apostolic-fathers", "chapters": 14, "chapterName": "Polycarp, Philippians" },
+            { "id": "martyrdom-polycarp", "name": "The Martyrdom of Polycarp", "work": "apostolic-fathers", "chapters": 22, "chapterName": "Martyrdom of Polycarp" },
+            { "id": "barnabas", "name": "The Epistle of Barnabas", "work": "apostolic-fathers", "chapters": 21, "chapterName": "Barnabas" },
+            { "id": "diognetus", "name": "The Epistle to Diognetus", "work": "apostolic-fathers", "chapters": 12, "chapterName": "Diognetus" },
+            { "id": "hermas-visions", "name": "The Shepherd of Hermas: Visions", "work": "apostolic-fathers", "chapters": 5, "chapterName": "Hermas, Vision" },
+            { "id": "hermas-commandments", "name": "The Shepherd of Hermas: Commandments", "work": "apostolic-fathers", "chapters": 12, "chapterName": "Hermas, Commandment" },
+            { "id": "hermas-similitudes", "name": "The Shepherd of Hermas: Similitudes", "work": "apostolic-fathers", "chapters": 10, "chapterName": "Hermas, Similitude" },
+            { "id": "papias", "name": "Fragments of Papias", "work": "apostolic-fathers", "chapters": 10, "chapterName": "Papias, Fragment" }
+          ]
+        },
         { "id": "christian-classics", "name": "Christian Classics", "items": [
           { "id": "confessions", "name": "Augustine, Confessions", "work": "confessions", "chapters": 13, "chapterName": "Confessions, Book" },
           { "id": "imitation-1", "name": "The Imitation of Christ, Book I", "work": "imitation", "chapters": 25, "chapterName": "Imitation of Christ I" },
@@ -2531,7 +2894,21 @@
           { "id": "imitation-4", "name": "The Imitation of Christ, Book IV", "work": "imitation", "chapters": 18, "chapterName": "Imitation of Christ IV" },
           { "id": "prologue", "name": "The Cloud of Unknowing: Prologue and Prayers", "work": "cloud-of-unknowing", "chapters": 3, "chapterName": "Part" },
           { "id": "cloud", "name": "The Cloud of Unknowing", "work": "cloud-of-unknowing", "chapters": 75, "chapterName": "Chapter" }
-        ] }
+        ] },
+        {
+          "id": "catholic-theology",
+          "name": "Catholic Theology",
+          "items": [
+            { "id": "summa-1", "name": "Aquinas, Summa Theologiae, First Part", "work": "summa", "chapters": 119, "chapterName": "Summa I, Question" },
+            { "id": "summa-1-2", "name": "Aquinas, Summa Theologiae, First Part of the Second Part", "work": "summa", "chapters": 114, "chapterName": "Summa I-II, Question" },
+            { "id": "summa-2-2", "name": "Aquinas, Summa Theologiae, Second Part of the Second Part", "work": "summa", "chapters": 189, "chapterName": "Summa II-II, Question" },
+            { "id": "summa-3", "name": "Aquinas, Summa Theologiae, Third Part", "work": "summa", "chapters": 90, "chapterName": "Summa III, Question" },
+            { "id": "no-1", "name": "The Baltimore Catechism No. 1", "work": "baltimore-catechism", "chapters": 33, "chapterName": "Baltimore Catechism No. 1, Lesson" },
+            { "id": "no-2", "name": "The Baltimore Catechism No. 2", "work": "baltimore-catechism", "chapters": 37, "chapterName": "Baltimore Catechism No. 2, Lesson" },
+            { "id": "no-3", "name": "The Baltimore Catechism No. 3", "work": "baltimore-catechism", "chapters": 38, "chapterName": "Baltimore Catechism No. 3, Lesson" },
+            { "id": "no-4", "name": "Kinkead, An Explanation of the Baltimore Catechism (No. 4)", "work": "baltimore-catechism", "chapters": 37, "chapterName": "Baltimore Catechism No. 4, Lesson" }
+          ]
+        }
       ]
     },
     {
@@ -2819,21 +3196,24 @@
         ] },
         {
           "id": "sufi",
-          "name": "Sufi Poetry",
+          "name": "Sufi Poetry & Prose",
           "items": [
             { "id": "masnavi-1", "name": "Rumi's Masnavi, Book I", "work": "masnavi", "chapters": 18, "chapterName": "Masnavi I" },
             { "id": "first-edition", "name": "The Rubaiyat of Omar Khayyam (FitzGerald, 1st edition)", "work": "rubaiyat", "chapters": 1, "chapterName": "Rubaiyat" },
             { "id": "fifth-edition", "name": "The Rubaiyat of Omar Khayyam (FitzGerald, 5th edition)", "work": "rubaiyat", "chapters": 1, "chapterName": "Rubaiyat" },
             { "id": "hafiz", "name": "Hafiz: Poems from the Divan", "work": "hafiz", "chapters": 43, "chapterName": "Poem" },
             { "id": "prologue", "name": "Sadi, The Bustan: Prologue", "work": "bustan", "chapters": 1, "chapterName": "Prologue" },
-            { "id": "bustan", "name": "Sadi, The Bustan (The Orchard)", "work": "bustan", "chapters": 10, "chapterName": "Chapter" }
+            { "id": "bustan", "name": "Sadi, The Bustan (The Orchard)", "work": "bustan", "chapters": 10, "chapterName": "Chapter" },
+            { "id": "gulistan", "name": "Sadi, The Gulistan (The Rose Garden)", "work": "gulistan", "chapters": 9, "chapterName": "Gulistan, Chapter" },
+            { "id": "bird-parliament", "name": "Attar, Bird-Parliament (The Conference of the Birds)", "work": "bird-parliament", "chapters": 1, "chapterName": "Bird-Parliament" }
           ]
         },
         {
           "id": "islamic-thought",
           "name": "Islamic Thought",
           "items": [
-            { "id": "confessions", "name": "Al-Ghazali, The Confessions (Deliverance from Error)", "work": "ghazali", "chapters": 8, "chapterName": "Section" }
+            { "id": "confessions", "name": "Al-Ghazali, The Confessions (Deliverance from Error)", "work": "ghazali", "chapters": 8, "chapterName": "Section" },
+            { "id": "alchemy", "name": "Al-Ghazali, The Alchemy of Happiness", "work": "alchemy-happiness", "chapters": 8, "chapterName": "Alchemy of Happiness, Chapter" }
           ]
         }
       ]
@@ -3151,6 +3531,13 @@
             { "id": "yashts", "name": "The Yashts (hymns)", "work": "yashts", "chapters": 24, "chapterName": "Yasht" },
             { "id": "vendidad", "name": "The Vendidad (law against the demons)", "work": "vendidad", "chapters": 22, "chapterName": "Vendidad, Fargard" }
           ]
+        },
+        {
+          "id": "pahlavi",
+          "name": "Pahlavi Texts",
+          "items": [
+            { "id": "dadestan-i-denig", "name": "Dadestan-i Denig (Religious Decisions)", "work": "dadestan-i-denig", "chapters": 41, "chapterName": "Dadestan-i Denig", "note": "Chapters 1-41 of 94 so far." }
+          ]
         }
       ]
     },
@@ -3177,7 +3564,8 @@
           "name": "Taoist Classics",
           "items": [
             { "id": "ttc", "name": "Tao Te Ching", "work": "tao-te-ching", "chapters": 81, "chapterName": "Tao Te Ching" },
-            { "id": "zhuangzi", "name": "Zhuangzi", "work": "zhuangzi", "chapters": 33, "chapterName": "Zhuangzi" }
+            { "id": "zhuangzi", "name": "Zhuangzi", "work": "zhuangzi", "chapters": 33, "chapterName": "Zhuangzi" },
+            { "id": "liezi", "name": "Liezi (selections, Giles)", "work": "liezi", "chapters": 7, "chapterName": "Liezi, Book" }
           ]
         },
         {

@@ -65,8 +65,11 @@ const MOVES: [number, number, number][] = [
 
 async function loadBook(work: string, version: string, book: string, chapters: number): Promise<V[]> {
   const out: V[] = [];
+  // A version without this book (New Testament only, no Apocrypha…) has nothing to align.
+  const dir = path.join(ROOT, "data", "texts", work, version, book);
+  if (!(await readdir(dir).catch(() => null))) return out;
   // Read every chapter the version actually has (it may have more than the catalog, e.g. Joel 4 in Hebrew numbering).
-  const have = (await readdir(path.join(ROOT, "data", "texts", work, version, book)))
+  const have = (await readdir(dir))
     .filter((f) => /^\d+\.json$/.test(f))
     .map((f) => parseInt(f));
   const last = Math.max(chapters, ...have);
@@ -149,6 +152,7 @@ async function main() {
           (x) => !skip.some((r) => x.ch >= r.from && x.ch <= (r.to ?? 999)),
         );
         const b = await loadBook(ver.work, verId, it.id, it.chapters);
+        if (!a.length || !b.length) continue;
         const pairs = align(a, b);
         // Chapters whose verse count differs between the two (a real numbering difference, an omitted
         // verse, or a squeezed/moved verse). Regions that touch none of them are textual-variant noise

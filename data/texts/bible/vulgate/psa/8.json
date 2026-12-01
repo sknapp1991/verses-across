@@ -1,11 +1,11 @@
 {"work":"bible","version":"vulgate","book":"psa","chapter":8,"verses":[
-{"v":"1","t":"Confitebor Domino secundum justitiam ejus, et psallam nomini Domini altissimi. In finem, pro torcularibus. Psalmus David.","n":"7:18–8:1"},
-{"v":"2","t":"Domine, Dominus noster, quam admirabile est nomen tuum in universa terra ! quoniam elevata est magnificentia tua super cælos."},
-{"v":"3","t":"Ex ore infantium et lactentium perfecisti laudem propter inimicos tuos, ut destruas inimicum et ultorem."},
-{"v":"4","t":"Quoniam videbo cælos tuos, opera digitorum tuorum, lunam et stellas quæ tu fundasti."},
-{"v":"5","t":"Quid est homo, quod memor es ejus? aut filius hominis, quoniam visitas eum?"},
-{"v":"6","t":"Minuisti eum paulominus ab angelis; gloria et honore coronasti eum;"},
-{"v":"7","t":"et constituisti eum super opera manuum tuarum."},
-{"v":"8","t":"Omnia subjecisti sub pedibus ejus, oves et boves universas, insuper et pecora campi,"},
-{"v":"9","t":"volucres cæli, et pisces maris qui perambulant semitas maris."}
+{"v":"1","t":"In finem, pro torcularibus. Psalmus David. Domine, Dominus noster, quam admirabile est nomen tuum in universa terra ! quoniam elevata est magnificentia tua super cælos.","n":"1–2"},
+{"v":"2","t":"Ex ore infantium et lactentium perfecisti laudem propter inimicos tuos, ut destruas inimicum et ultorem.","n":"3"},
+{"v":"3","t":"Quoniam videbo cælos tuos, opera digitorum tuorum, lunam et stellas quæ tu fundasti.","n":"4"},
+{"v":"4","t":"Quid est homo, quod memor es ejus? aut filius hominis, quoniam visitas eum?","n":"5"},
+{"v":"5","t":"Minuisti eum paulominus ab angelis; gloria et honore coronasti eum;","n":"6"},
+{"v":"6","t":"et constituisti eum super opera manuum tuarum. Omnia subjecisti sub pedibus ejus, oves et boves universas, insuper et pecora campi,","to":"7","n":"7–8"},
+{"v":"7","t":"","cont":"8:6"},
+{"v":"8","t":"volucres cæli, et pisces maris qui perambulant semitas maris.","n":"9"},
+{"v":"9","t":"Domine, Dominus noster, quam admirabile est nomen tuum in universa terra !","n":"10"}
 ]}

@@ -18,6 +18,14 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | American Standard Version (ASV) | English | 1901 | American Revision Committee | Public domain | [eng-asv](https://ebible.org/Scriptures/details.php?id=eng-asv) |
 | Young's Literal Translation (YLT) | English | 1898 | Robert Young | Public domain | [engylt](https://ebible.org/Scriptures/details.php?id=engylt) |
 | Bible in Basic English (BBE) | English | 1965 | S. H. Hooke (ed.) | Public domain in the US (see note) | [engBBE](https://ebible.org/Scriptures/details.php?id=engBBE) |
+| Tyndale New Testament | English | 1534 | William Tyndale | Public domain | [engtnt](https://ebible.org/Scriptures/details.php?id=engtnt) |
+| Geneva Bible | English | 1599 | W. Whittingham and the Geneva exiles | Public domain | [enggnv](https://ebible.org/Scriptures/details.php?id=enggnv) |
+| Webster Bible | English | 1833 | Noah Webster | Public domain | [engwebster](https://ebible.org/Scriptures/details.php?id=engwebster) |
+| Brenton Septuagint (English) | English | 1851 | Sir L. C. L. Brenton | Public domain | [eng-Brenton](https://ebible.org/Scriptures/details.php?id=eng-Brenton) |
+| Leeser Tanakh | English | 1853 | Isaac Leeser | Public domain | [englee](https://ebible.org/Scriptures/details.php?id=englee) |
+| Darby Translation | English | 1890 | J. N. Darby | Public domain | [engDBY](https://ebible.org/Scriptures/details.php?id=engDBY) |
+| Revised Version (RV) | English | 1881–1895 | English Revision Committees | Public domain | [eng-rv](https://ebible.org/Scriptures/details.php?id=eng-rv) |
+| Douay-Rheims (DRA) | English | 1899 | English College at Douai; Challoner revision | Public domain | [engDRA](https://ebible.org/Scriptures/details.php?id=engDRA) |
 | Reina-Valera 1909 | Spanish | 1909 | C. de Reina, rev. C. de Valera | Public domain | [spaRV1909](https://ebible.org/Scriptures/details.php?id=spaRV1909) |
 | Louis Segond 1910 | French | 1910 | Louis Segond | Public domain | [fraLSG](https://ebible.org/Scriptures/details.php?id=fraLSG) |
 | Riveduta (Luzzi) | Italian | 1927 | Giovanni Luzzi | Public domain | [ita1927](https://ebible.org/Scriptures/details.php?id=ita1927) |
@@ -28,6 +36,7 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Synodal | Russian | 1876 | Russian Holy Synod | Public domain | [russyn](https://ebible.org/Scriptures/details.php?id=russyn) |
 | Vulgata Clementina | Latin | 1598 | Jerome; Clementine edition | Public domain | [latVUC](https://ebible.org/Scriptures/details.php?id=latVUC) |
 | Septuagint + Textus Receptus | Greek | 1851 / — | Brenton's LXX edition (OT); Textus Receptus (NT) | Public domain | [grcbrent](https://ebible.org/Scriptures/details.php?id=grcbrent), [grctr](https://ebible.org/Scriptures/details.php?id=grctr) |
+| Tischendorf 8th edition | Greek | 1869–72 | C. von Tischendorf; digital text G. C. Yale, ed. U. Sandborg-Petersen | Public domain | [grc-tisch](https://ebible.org/Scriptures/details.php?id=grc-tisch) |
 | Van Dyck | Arabic | 1865 | Eli Smith, Cornelius Van Dyck | Public domain | [arb-vd](https://ebible.org/Scriptures/details.php?id=arb-vd) |
 | WLC + Salkinson–Ginsburg | Hebrew | — / 1886 | Westminster Leningrad Codex (OT); Salkinson & Ginsburg (NT) | Public domain | [hebwlc](https://ebible.org/Scriptures/details.php?id=hebwlc), [hebsg](https://ebible.org/Scriptures/details.php?id=hebsg) |
 
@@ -49,6 +58,17 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 - **Septuagint sections not yet aligned:** Jeremiah 25–51, Proverbs 24–31, Exodus 35–40 and
   1 Kings 20–21 are ordered differently in the LXX. They are left out of the Greek column, with a note,
   until a reordering table is added (Phase 4).
+- **Added Dec 2026 (batch A9–A11):** Darby, Douay-Rheims, Webster, Tischendorf, Brenton's English
+  Septuagint, Geneva 1599, Revised Version (with Apocrypha), Tyndale NT and Leeser, each marked public
+  domain in its eBible.org archive (`*_about.htm`), downloaded 2026-12-01. Geneva and Tyndale keep their
+  original spelling; Tischendorf's square brackets (doubtful readings) and the Douay-Rheims's bracketed
+  cross-references in Psalm titles are kept. Douay-Rheims follows Vulgate numbering and Brenton follows
+  the Septuagint: their Psalms are aligned psalm by psalm (9 = 9–10, 113 = 114–115, 114–115 = 116,
+  146–147 = 147), their other books by the proposal script plus a word-overlap check against the KJV;
+  their Apocrypha keep their own numbers (gaps where they differ). Brenton leaves out the same reordered
+  LXX sections as the Greek column, and its Letter of Jeremiah is shown as Baruch 6. Douay-Rheims
+  Daniel 13–14 appear as Susanna and Bel. The RV's Greek Esther and Prayer of Azariah wait, like the
+  WEB's, until the site has those books.
 - **Not included:** no public-domain Almeida (Portuguese) or Delitzsch Hebrew NT is available on
   eBible.org, so Bíblia Livre (CC BY 4.0) and Salkinson–Ginsburg are used instead.
 
@@ -305,8 +325,9 @@ Sacred-texts.com now turns automated downloads away, so these come from Project 
 - **The Quran in Spanish** — Julio Cortés, from the Tanzil Project's translations, which allow
   non-commercial use with credit.
 
-Not yet included (shown as "coming soon"): the rest of the Avesta (avesta.org forbids copying;
-sacred-texts has no zipped file for SBE 4/23/31), the Great Learning and Doctrine of the Mean, the
+Not yet included (shown as "coming soon"): the rest of the Avesta (most avesta.org pages carry no licence,
+so they are not copied; the Dadestan-i Denig page is the exception, stating CC BY 4.0; sacred-texts has no
+zipped file for SBE 4/23/31), the Great Learning and Doctrine of the Mean, the
 Nihongi (only rough scans of Aston's 1896 translation), and English tafsir (permission asked of the
 Royal Aal al-Bayt Institute by email on 2026-11-06).
 
@@ -616,6 +637,37 @@ From Project Gutenberg (read from its mirror).
 - **Beyond the Bible places** (`src/lib/time-and-place-beyond.ts`): coordinates compiled for this site from
   well-known public facts (the locations of cities, temples and archaeological sites), rounded to about a kilometre; no
   outside dataset copied. Notes and route sketches are our own.
+
+## Batch A texts (added Dec 1 2026, `scripts/import-batch-a.ts`, `import-quran-pd.ts`, `import-summa.ts`, `import-ia-batch-a.ts`)
+
+Downloaded with Skylar's OK from Project Gutenberg's mirror (gutenberg.pglaf.org), the Internet Archive and
+avesta.org. All public domain in the US (published before 1931) unless noted. Translators' introductions, notes and
+footnote markers are left out; each version's note in `data/catalog.json` says how it is divided.
+
+- **Pirkei Avot** — Joseph I. Gorfinkle, The Sayings of the Jewish Fathers (1913), Gutenberg #8547; a version of the
+  Mishnah's tractate Avot, his sayings placed under the site's mishnah numbers.
+- **The Apostolic Fathers** — A. Roberts, J. Donaldson and F. Crombie, Ante-Nicene Christian Library vol. 1 (1867;
+  1870 printing), Gutenberg #77576; Ignatius in both the shorter and the longer form.
+- **Pistis Sophia** — George Horner (SPCK, 1924), Gutenberg #76266.
+- **The Baltimore Catechism Nos. 1-3 and Kinkead's Explanation (No. 4)** — Third Plenary Council of Baltimore (1885)
+  and Thomas L. Kinkead (1891, rev. 1921), Gutenberg #14551-14554. A historic catechism, not the current one.
+- **Summa Theologiae (Parts I, I-II, II-II, III)** — Fathers of the English Dominican Province (first published
+  1911-25), from Benziger's "Complete American Edition", Gutenberg #17611, #17897, #18755, #19950.
+- **The Quran: Rodwell and Sale** — J. M. Rodwell (1861), Gutenberg #2800; George Sale (1734), Gutenberg #7440. Older
+  translations by non-Muslims; matched to the Hafs verse numbers by a computer alignment (see their notes).
+- **The Gulistan** — Sa'di, tr. James Ross (1823; reprinted 1900), Gutenberg #13060.
+- **The Alchemy of Happiness** — al-Ghazali, tr. Claud Field (1910), Internet Archive `alchemyofhappine00algh`, OCR
+  corrected.
+- **Bird-Parliament** — Attar, tr. Edward FitzGerald (published 1889), Internet Archive
+  `BirdParliamentEnglishFareeduddinAttaarFitzgerald`, OCR corrected.
+- **Liezi (selections)** — Lionel Giles, Taoist Teachings from the Book of Lieh Tzŭ (1912), Internet Archive
+  `taoistteachingsf00liezrich`, OCR corrected.
+- **Dadestan-i Denig, chapters 1-41** — E. W. West (Sacred Books of the East 18, 1882; public domain); e-text
+  © Joseph H. Peterson, avesta.org/mp/dd.htm, used under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  Changed: West's footnotes and the page numbers left out.
+
+Held back (imported, not on the site): the Orphic Hymns (Taylor 1792; the scan's OCR is too garbled) and the
+Bundahishn (West, SBE 5; to be re-sourced from a scan of the book instead of an edited e-text with no licence).
 
 ## Recorded audio (audio v2)
 

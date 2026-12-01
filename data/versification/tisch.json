@@ -1,0 +1,26 @@
+{
+  "$comment": "Maps tisch verse slots (as published by the source) onto the canonical \"eng\" grid used by kjv. Proposed by scripts/suggest-versification.ts, then reviewed by hand. Value \"book c:v\" or \"book c:v-w\" (one source verse covering several canonical verses). Hand fix: Matthew 21:25-26 and Acts 24:2-3 keep their own numbers (only the verse break falls a few words apart).",
+  "reference": "kjv",
+  "map": {
+    "jhn 1:38": "jhn 1:38",
+    "jhn 1:39": "jhn 1:38",
+    "jhn 1:40": "jhn 1:39",
+    "jhn 1:41": "jhn 1:40",
+    "jhn 1:42": "jhn 1:41",
+    "jhn 1:43": "jhn 1:42",
+    "jhn 1:44": "jhn 1:43",
+    "jhn 1:45": "jhn 1:44",
+    "jhn 1:46": "jhn 1:45",
+    "jhn 1:47": "jhn 1:46",
+    "jhn 1:48": "jhn 1:47",
+    "jhn 1:49": "jhn 1:48",
+    "jhn 1:50": "jhn 1:49",
+    "jhn 1:51": "jhn 1:50",
+    "jhn 1:52": "jhn 1:51",
+    "2co 13:12": "2co 13:12-13",
+    "2co 13:13": "2co 13:14",
+    "3jn 1:14": "3jn 1:14",
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1"
+  }
+}

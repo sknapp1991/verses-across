@@ -215,9 +215,22 @@ async function main() {
   let verseCount = 0;
   for (const c of cells.values()) {
     const canonLabel = c.toV ? `${c.v}–${c.toCh !== c.ch ? `${c.toCh}:` : ""}${c.toV}` : c.v;
-    const s0 = c.src[0], s1 = c.src[c.src.length - 1];
-    let srcLabel = s0.ch === c.ch ? s0.v : `${s0.ch}:${s0.v}`;
-    if (c.src.length > 1) srcLabel += `–${s1.ch === s0.ch ? s1.v : `${s1.ch}:${s1.v}`}`;
+    // Source label: consecutive verses as a range ("3–5"), non-adjacent ones listed ("34, 37").
+    const runs: { a: { ch: number; v: string }; b: { ch: number; v: string } }[] = [];
+    for (const s of c.src) {
+      const last = runs[runs.length - 1];
+      const next = last && /^\d+$/.test(last.b.v) && /^\d+$/.test(s.v) &&
+        ((s.ch === last.b.ch && parseInt(s.v) === parseInt(last.b.v) + 1) || (s.ch === last.b.ch + 1 && s.v === "1"));
+      if (next) last.b = s;
+      else runs.push({ a: s, b: s });
+    }
+    let prevCh = c.ch;
+    const ref = (s: { ch: number; v: string }) => {
+      const out = s.ch === prevCh ? s.v : `${s.ch}:${s.v}`;
+      prevCh = s.ch;
+      return out;
+    };
+    const srcLabel = runs.map((r) => (r.a === r.b ? ref(r.a) : `${ref(r.a)}–${ref(r.b)}`)).join(", ");
     put(c.book, c.ch, {
       v: c.v,
       t: c.texts.join(" "),
