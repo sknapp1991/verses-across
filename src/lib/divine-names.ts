@@ -1554,3 +1554,82 @@ export const QUESTIONS: string[] = [
   "Al-Rahim in the Qur'an and rachum in Exodus share a root that means womb. What does that picture add to \"merciful\"?",
   "Which name of God would you give from your own life, the way Abraham, Moses and Gideon named places after what God did there?",
 ];
+
+/* ---------------- the timeline strip: an evenly spaced "stops" line ---------------- */
+
+/**
+ * Lays out the timeline strip (src/components/divine-names-view.tsx): names in first-appearance order as evenly
+ * spaced stops on one line, alternating above and below, grouped under soft labelled bands (the Bible's sections,
+ * sura ranges, or traditions). Pure, so a script can check that no text overlaps at any width. Text widths are
+ * estimated (about 0.6em a character), with gaps to spare.
+ */
+export type Stop = { id: string; name: string; sub: string; band: string };
+export type Band = { key: string; label: string; era?: string; title?: string };
+export type Box = { x: number; y: number; w: number; h: number };
+export type StripLayout = {
+  width: number;
+  height: number;
+  lineY: number;
+  stops: (Stop & { x: number; above: boolean; nameY: number; subY: number; box: Box })[];
+  bands: (Band & { x: number; w: number; labelY: number; eraY: number; labelBox: Box })[];
+};
+
+export const STRIP_PX = { name: 15, sub: 12, band: 13, era: 12 };
+const est = (t: string, px: number, k = 0.6) => t.length * px * k;
+const STRIP_PAD = 16;
+const BAND_GAP = 10;
+
+export function layoutStrip(stops: Stop[], bands: Band[], avail: number, withEra: boolean): StripLayout {
+  const bandOf = new Map(bands.map((b) => [b.key, b]));
+  // Runs of consecutive stops in the same band.
+  const groups: { band: Band; items: Stop[] }[] = [];
+  for (const s of stops) {
+    const last = groups[groups.length - 1];
+    if (last && last.band.key === s.band) last.items.push(s);
+    else groups.push({ band: bandOf.get(s.band) ?? { key: s.band, label: s.band }, items: [s] });
+  }
+  const nameW = (s: Stop) => Math.max(est(s.name, STRIP_PX.name), est(s.sub, STRIP_PX.sub, 0.56));
+  const labelW = (b: Band) => Math.max(est(b.label, STRIP_PX.band, 0.62), withEra && b.era ? est(b.era, STRIP_PX.era, 0.56) : 0) + 24;
+  // Same-side labels are two stops apart, so a stop needs half of its widest label plus a gap.
+  const minS = Math.max(128, ...stops.map((s) => (nameW(s) + 28) / 2));
+  const groupW = (g: (typeof groups)[number], S: number) => Math.max(g.items.length * S, labelW(g.band), g.items.length === 1 ? nameW(g.items[0]) + 24 : 0);
+  const total = (S: number) => groups.reduce((t, g) => t + groupW(g, S), 0) + Math.max(0, groups.length - 1) * BAND_GAP + 2 * STRIP_PAD;
+  let S = minS;
+  while (total(S) < avail && S < 220) S += 4;
+  if (total(S) > avail && S > minS) S -= 4;
+  const width = Math.max(avail, total(S));
+  let gx = STRIP_PAD + Math.max(0, (avail - total(S)) / 2);
+
+  // Vertical rhythm: band label (and era), names above, the line, names below.
+  const top = 6;
+  const labelY = top + STRIP_PX.band;
+  const eraY = labelY + 15;
+  const headH = withEra ? 34 : 20;
+  const aboveName = top + headH + 8 + STRIP_PX.name;
+  const aboveSub = aboveName + 15;
+  const lineY = aboveSub + 14;
+  const belowName = lineY + 14 + STRIP_PX.name;
+  const belowSub = belowName + 15;
+  const height = belowSub + 8;
+
+  const outStops: StripLayout["stops"] = [];
+  const outBands: StripLayout["bands"] = [];
+  let i = 0;
+  for (const g of groups) {
+    const w = groupW(g, S);
+    const first = gx + (w - g.items.length * S) / 2 + S / 2;
+    g.items.forEach((s, k) => {
+      const x = first + k * S;
+      const above = i % 2 === 0;
+      const nameY = above ? aboveName : belowName;
+      const subY = above ? aboveSub : belowSub;
+      const nw = nameW(s);
+      outStops.push({ ...s, x, above, nameY, subY, box: { x: x - nw / 2, y: nameY - STRIP_PX.name, w: nw, h: subY - nameY + STRIP_PX.name + 3 } });
+      i++;
+    });
+    const lw = labelW(g.band) - 24;
+    outBands.push({ ...g.band, era: withEra ? g.band.era : undefined, x: gx, w, labelY, eraY, labelBox: { x: gx + 12, y: top, w: lw, h: headH } });
+    gx += w + BAND_GAP;
+  }
+  return { width, height, lineY, stops: outStops, bands: outBands };
+}

@@ -2,18 +2,18 @@
 /**
  * Names of God (private lab, my brother, Nov 30, hub 5b66eaa8; reworked the same day, hub a930a5bb).
  *
- * One screen on desktop: a sticky left column with the timeline (the Bible's book order with approximate years beside
- * it, the Qur'an's suras, or the scriptures by date), and a right column of tabs: Hebrew, Aramaic, Greek, Latin, the
- * YHWH compounds, Messiah and Spirit, the Qur'an, other faiths, a comprehensive view of every name with tradition
- * filters, search and sort, and the KJV capitals, Ex 34:6-7 and questions. Names are compact rows that open in place,
- * with the list and a detail pane side by side below the timeline on desktop (1024px and up). The tab, filters, search and open name
- * live in the URL hash (shareable) and localStorage; old links (#name-yhwh, #islam) still work.
+ * Tabs: Hebrew, Aramaic, Greek, Latin, the YHWH compounds, Messiah and Spirit, the Qur'an, other faiths, a
+ * comprehensive view of every name with tradition filters, search and sort, and the KJV capitals, Ex 34:6-7 and
+ * questions. On desktop (1024px and up) the list and a detail pane sit side by side at full height; on phones, rows
+ * open in place. An optional timeline strip (hidden until "Show timeline", remembered) shows the tab's names as evenly
+ * spaced stops in first-appearance order, grouped by the Bible's sections, sura ranges or traditions. The tab,
+ * filters, search and open name live in the URL hash (shareable) and localStorage; old links (#name-yhwh, #islam) still work.
  *
  * Data: src/lib/divine-names.ts (Hebrew, Aramaic, Greek, years) and src/lib/divine-names-world.ts (Latin, Qur'an,
  * other traditions). Loaded only behind the founder gate.
  */
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { COVENANTS_PATH, PRIVATE_LAB_PATH, TEMPLES_PATH, VISIONS_PATH } from "@/lib/private-lab";
 import {
   GROUPS,
@@ -26,16 +26,20 @@ import {
   PROCLAIMED_ECHOES,
   PROCLAIMED_VIEWS,
   QUESTIONS,
+  STRIP_PX,
   SCRIPTURE_DATES,
   YEARS,
   canonPos,
+  layoutStrip,
   parseRef,
   quranPos,
   refHref,
   refLabel,
+  type Band,
   type DivineName,
   type Line,
   type Ref,
+  type Stop,
   type Strong,
   type Tally,
   type View,
@@ -56,7 +60,6 @@ const PAGE_PATH: Record<"covenants" | "visions" | "temples", string> = {
 
 type TabId = "hebrew" | "aramaic" | "greek" | "latin" | "compound" | "messiah" | "quran" | "other" | "all" | "kjv" | "proclaimed" | "questions";
 type SortId = "curated" | "first" | "freq" | "az";
-type Mode = "bible" | "quran" | "dates";
 
 const TABS: { id: TabId; label: string }[] = [
   { id: "hebrew", label: "Hebrew" },
@@ -192,6 +195,7 @@ type Prefs = { tab: TabId; trads: Trad[]; q: string; sort: SortId };
 const ALL_TRADS = TRADS.map((t) => t.id);
 const DEFAULT_PREFS: Prefs = { tab: "hebrew", trads: ALL_TRADS, q: "", sort: "curated" };
 const STORE_KEY = "lab-names-v2";
+const TL_KEY = "lab-names-timeline";
 const LEGACY: Record<string, TabId> = { islam: "quran", spirit: "messiah", timeline: "hebrew", more: "questions" };
 
 /** The hash, read defensively: a malformed one (a stray "%") is ignored, never thrown. */
@@ -361,8 +365,8 @@ function KeyVerse({ r, version = "kjv", label = "KJV" }: { r: Ref; version?: str
   }, [r, version]);
   const arabic = version === "vandyck";
   return (
-    <blockquote className="rounded-xl border-l-4 border-accent bg-raised px-3 py-2">
-      <p className={arabic ? "text-right text-lg text-ink" : "font-serif text-ink"} lang={arabic ? "ar" : undefined} dir={arabic ? "rtl" : undefined}>
+    <blockquote className="rounded-xl border-l-4 border-accent bg-raised px-4 py-3">
+      <p className={arabic ? "text-right text-xl leading-loose text-ink" : "font-serif text-[17px] leading-relaxed text-ink"} lang={arabic ? "ar" : undefined} dir={arabic ? "rtl" : undefined}>
         {text ?? "…"}
       </p>
       <p className="mt-1 text-sm">
@@ -378,8 +382,8 @@ const QUOTE_LANG: Record<string, string> = { "ggs-gurmukhi": "pa", sanskrit: "sa
 function Quote({ r, t, v }: { r: Ref; t: string; v: string }) {
   const lang = QUOTE_LANG[v] ?? "en";
   return (
-    <blockquote className="rounded-xl border-l-4 border-accent bg-raised px-3 py-2">
-      <p className="font-serif text-ink" lang={lang}>
+    <blockquote className="rounded-xl border-l-4 border-accent bg-raised px-4 py-3">
+      <p className="font-serif text-[17px] leading-relaxed text-ink" lang={lang}>
         {t}
       </p>
       <p className="mt-1 text-sm">
@@ -393,10 +397,10 @@ function Views({ title, views }: { title: string; views?: View[] }) {
   if (!views?.length) return null;
   return (
     <div className="space-y-1">
-      <h4 className="text-xs font-semibold uppercase tracking-wider text-faint">{title}</h4>
+      <h4 className="text-[13px] font-semibold uppercase tracking-wide text-faint">{title}</h4>
       <ul className="space-y-1.5">
         {views.map((v) => (
-          <li key={v.who + v.t.slice(0, 20)} className="text-sm text-muted">
+          <li key={v.who + v.t.slice(0, 20)} className="leading-relaxed text-muted">
             <span className="font-semibold text-ink">{v.who}:</span> {v.t}
             <Refs refs={v.refs} />
           </li>
@@ -409,8 +413,8 @@ function Views({ title, views }: { title: string; views?: View[] }) {
 function Field({ label, children, wide }: { label: string; children: ReactNode; wide?: boolean }) {
   return (
     <div className={`space-y-1 ${wide ? "sm:col-span-2" : ""}`}>
-      <h4 className="text-xs font-semibold uppercase tracking-wider text-faint">{label}</h4>
-      <div className="text-sm text-ink">{children}</div>
+      <h4 className="text-[13px] font-semibold uppercase tracking-wide text-faint">{label}</h4>
+      <div className="leading-relaxed text-ink">{children}</div>
     </div>
   );
 }
@@ -438,10 +442,10 @@ function SeeAlso({ ids, onJump }: { ids: string[]; onJump: (id: string) => void 
 
 function BibleDetail({ n, onJump }: { n: DivineName; onJump: (id: string) => void }) {
   return (
-    <div className="space-y-3">
+    <div className="space-y-5">
       <KeyVerse r={n.keyVerse} />
       {n.kind && <p className="inline-block rounded-full bg-accent-soft px-2 py-0.5 text-xs text-ink">{n.kind}</p>}
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
         <Field label="Meaning">
           <p>{n.means}</p>
         </Field>
@@ -483,12 +487,12 @@ function BibleDetail({ n, onJump }: { n: DivineName; onJump: (id: string) => voi
           </Field>
         )}
       </div>
-      <div className="space-y-3 rounded-xl bg-raised p-3">
+      <div className="space-y-4 rounded-xl bg-raised p-4">
         <Views title="In Jewish tradition" views={n.jewish} />
         <Views title="In Christian traditions" views={n.christian} />
         <Views title="Islamic parallels" views={n.islamic} />
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
         <SeeAlso ids={BACKLINKS.get(n.id) ?? []} onJump={onJump} />
       </div>
       {n.see && (
@@ -507,13 +511,13 @@ function BibleDetail({ n, onJump }: { n: DivineName; onJump: (id: string) => voi
 function WorldDetail({ w, onJump }: { w: WorldName; onJump: (id: string) => void }) {
   const links = [...(w.links ?? []), ...(BACKLINKS.get(w.id) ?? [])].filter((x, i, a) => a.indexOf(x) === i);
   return (
-    <div className="space-y-3">
+    <div className="space-y-5">
       <div className="space-y-2">
         {w.quotes.map((q) => (
           <Quote key={q.ref + q.v + q.t.slice(0, 12)} r={q.ref} t={q.t} v={q.v} />
         ))}
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
         <Field label="Meaning">
           <p>{w.means}</p>
         </Field>
@@ -550,7 +554,7 @@ function WorldDetail({ w, onJump }: { w: WorldName; onJump: (id: string) => void
           </Field>
         )}
         {w.views && (
-          <div className="rounded-xl bg-raised p-3 sm:col-span-2">
+          <div className="rounded-xl bg-raised p-4 sm:col-span-2">
             <Views title="In practice" views={w.views} />
           </div>
         )}
@@ -566,693 +570,212 @@ function Detail({ item, onJump }: { item: Item; onJump: (id: string) => void }) 
 
 /* ---------------- a row ---------------- */
 
-function Row({ item, open, selected, showTrad, onToggle, children }: { item: Item; open: boolean; selected: boolean; showTrad: boolean; onToggle: () => void; children?: ReactNode }) {
+function Row({ item, open, selected, showTrad, pane, onToggle, children }: { item: Item; open: boolean; selected: boolean; showTrad: boolean; pane: boolean; onToggle: () => void; children?: ReactNode }) {
   const trad = showTrad ? item.trads.map((id) => TRADS.find((t) => t.id === id)?.short).join(" · ") : "";
   return (
-    <article id={`name-${item.id}`} className={`scroll-mt-16 lg:scroll-mt-2 border-b border-line ${selected ? "bg-accent-soft" : ""}`}>
-      <button type="button" onClick={onToggle} aria-expanded={open || selected} className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-raised">
-        <Script text={item.script} lang={item.lang} className="w-20 shrink-0 truncate text-center text-lg leading-tight text-ink sm:w-28" />
+    <article id={`name-${item.id}`} className={`scroll-mt-16 border-b border-line last:border-b-0 lg:scroll-mt-2 ${selected ? "bg-accent-soft" : ""}`}>
+      <button type="button" onClick={onToggle} aria-expanded={open || selected} className="flex w-full items-center gap-4 px-4 py-3 text-left hover:bg-raised focus-visible:bg-raised focus-visible:outline-none lg:px-5">
+        <Script text={item.script} lang={item.lang} className="w-20 shrink-0 truncate text-center text-xl leading-tight text-ink sm:w-28" />
         <span className="min-w-0 flex-1">
           <span className="block truncate">
-            <span className="font-semibold text-ink">{item.name}</span>
-            <span className="ml-2 hidden text-xs text-faint sm:inline">{item.translit}</span>
+            <span className="text-base font-semibold text-ink">{item.name}</span>
+            <span className="ml-2 hidden text-[13px] text-faint sm:inline">{item.translit}</span>
           </span>
-          <span className="block truncate text-sm text-muted">{item.short}</span>
-          <span className="block truncate text-xs text-faint md:hidden">
+          <span className="mt-0.5 block truncate text-sm text-muted">{item.short}</span>
+          <span className="mt-0.5 block truncate text-[13px] text-faint md:hidden">
             {refLabel(item.first)}
             {item.tally ? ` · ${fmt(item.tally.n)}× ${item.tally.of}` : ""}
             {trad ? ` · ${trad}` : ""}
           </span>
         </span>
-        <span className="hidden shrink-0 text-right text-xs leading-tight md:block">
+        <span className="hidden w-40 shrink-0 space-y-0.5 text-right text-[13px] leading-snug md:block">
           <span className="block whitespace-nowrap text-muted">{refLabel(item.first)}</span>
           {item.tally && (
-            <span className="block max-w-[10rem] truncate whitespace-nowrap text-faint" title={`${fmt(item.tally.n)} ${item.tally.of}`}>
+            <span className="block truncate whitespace-nowrap text-faint" title={`${fmt(item.tally.n)} ${item.tally.of}`}>
               {fmt(item.tally.n)}&times; {item.tally.of}
             </span>
           )}
           {trad && <span className="block whitespace-nowrap text-accent">{trad}</span>}
         </span>
-        <span className="shrink-0 text-accent" aria-hidden>
-          {open ? "−" : "+"}
+        <span className={`shrink-0 ${pane ? "text-faint" : "text-accent"}`} aria-hidden>
+          {pane ? "›" : open ? "−" : "+"}
         </span>
       </button>
-      {children && <div className="border-t border-line px-3 py-3">{children}</div>}
+      {children && <div className="px-4 pb-5 pt-1 lg:px-5">{children}</div>}
     </article>
   );
 }
 
-/* ---------------- the timeline column ---------------- */
+/* ---------------- the timeline strip ---------------- */
 
 /*
- * The tracks are drawn at the column's real size in CSS pixels (a ResizeObserver measures the column), so text stays
- * at page size: names 15px, book divisions and years 13px, date notes 12px. Names sit beside their dots, nudged down
- * only as far as needed so none overlap; each row is a 32px hit area. The line from a year to its book is drawn only
- * while that year is hovered, focused or tapped, so the track does not fill with crossing lines.
+ * A slim, optional strip above the list (hidden until "Show timeline"; the choice is remembered). The names of the
+ * current tab are evenly spaced stops on one line, in first-appearance order, alternating above and below, each with
+ * its first reference; soft bands above group them by the Bible's sections, sura ranges or traditions. With Years on,
+ * each Bible band shows its approximate era. The layout is computed by layoutStrip (src/lib/divine-names.ts).
  */
 
-const DIVISIONS: [number, string][] = [
-  [0, "Law"],
-  [5, "History"],
-  [17, "Poetry"],
-  [22, "Prophets"],
-  [39, "Gospels"],
-  [43, "Acts"],
-  [44, "Letters"],
-  [65, "Revelation"],
+/** The Bible's sections by book index (0-65), with hedged eras for the Years option. */
+const DIVISIONS: { from: number; key: string; label: string; era: string }[] = [
+  { from: 0, key: "law", label: "Law", era: "patriarchs to Moses, c. 2000-1250 BCE" },
+  { from: 5, key: "history", label: "History", era: "Joshua to the return, c. 1400/1200-430 BCE" },
+  { from: 17, key: "poetry", label: "Poetry", era: "mostly c. 1000-400 BCE" },
+  { from: 22, key: "prophets", label: "Prophets", era: "c. 760-430 BCE (Daniel debated)" },
+  { from: 39, key: "gospels", label: "Gospels", era: "c. 4 BCE-33 CE" },
+  { from: 43, key: "acts", label: "Acts", era: "c. 30-62 CE" },
+  { from: 44, key: "letters", label: "Letters", era: "c. 50-100 CE" },
+  { from: 65, key: "revelation", label: "Revelation", era: "c. 95 CE (or 68-70)" },
+];
+const divisionOf = (pos: number) => [...DIVISIONS].reverse().find((d) => pos >= d.from) ?? DIVISIONS[0];
+
+const SURA_BANDS: { to: number; key: string; label: string }[] = [
+  { to: 9, key: "s1", label: "Suras 1-9" },
+  { to: 50, key: "s2", label: "Suras 10-50" },
+  { to: 114, key: "s3", label: "Suras 51-114" },
 ];
 
 const shortName = (s: string) => s.replace(/ \(.*\)$/, "").replace(/,.*$/, "").replace(/;.*$/, "");
 
-type Mark = { id: string; label: string; ref: string; pos: number; hollow?: boolean };
-
-const ROW = 32;
-const PAD = 22;
-const NAME_PX = 15;
-const SMALL_PX = 13;
-const NOTE_PX = 12;
-
-/** Push labels down just enough that none overlap; dots stay at their true place. */
-function spread(ys: number[], gap: number) {
-  const out = ys.slice();
-  for (let i = 1; i < out.length; i++) out[i] = Math.max(out[i], out[i - 1] + gap);
-  return out;
+/** The approximate years (YEARS) that fall in a Bible section, for its band's tooltip. */
+function yearsIn(key: string) {
+  return YEARS.filter((y) => divisionOf(canonPos(y.ref) ?? 0).key === key)
+    .map((y) => `${y.label}, ${y.years}: ${y.note}`)
+    .join("\n");
 }
 
-/** Cut a label to fit `px` of width at `size` px (an average glyph is about 0.56em). */
-function fit(text: string, px: number, size: number) {
-  const n = Math.max(4, Math.floor(px / (size * 0.56)));
-  return text.length > n ? `${text.slice(0, n - 1)}…` : text;
-}
-
-/** The column's width, and on desktop the height left in the column below the track's top. */
-function useTrackBox(columnRef: React.RefObject<HTMLElement | null>) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [box, setBox] = useState({ w: 0, h: 0 });
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const measure = () => {
-      const col = columnRef.current;
-      const w = el.clientWidth;
-      let h = 0;
-      if (col && window.matchMedia("(min-width: 1024px)").matches) {
-        const top = el.getBoundingClientRect().top - col.getBoundingClientRect().top + col.scrollTop;
-        h = Math.max(0, col.clientHeight - top - 12);
-      }
-      setBox((b) => (b.w === w && b.h === h ? b : { w, h }));
-    };
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    if (columnRef.current) ro.observe(columnRef.current);
-    return () => ro.disconnect();
-  }, [columnRef]);
-  return { ref, ...box };
-}
-
-function NameMarks({ marks, axisX, width, yOf, selected, onPick }: { marks: Mark[]; axisX: number; width: number; yOf: (p: number) => number; selected: string | null; onPick: (id: string) => void }) {
-  const sorted = marks.slice().sort((a, b) => a.pos - b.pos);
-  const ys = sorted.map((m) => yOf(m.pos));
-  const ly = spread(ys, ROW);
-  const labelX = axisX + 18;
-  return (
-    <>
-      {sorted.map((m, i) => {
-        const on = m.id === selected;
-        return (
-          <g
-            key={m.id}
-            id={`tl-${m.id}`}
-            role="button"
-            tabIndex={0}
-            aria-label={`${m.label}, first in ${refLabel(m.ref)}: open`}
-            aria-current={on ? "true" : undefined}
-            className="group cursor-pointer outline-none"
-            onClick={() => onPick(m.id)}
-            onKeyDown={(ev) => {
-              if (ev.key === "Enter" || ev.key === " ") {
-                ev.preventDefault();
-                onPick(m.id);
-              }
-            }}
-          >
-            <title>{`${m.label}, first in ${refLabel(m.ref)}`}</title>
-            <rect x={axisX - 12} y={ly[i] - ROW / 2} width={width - axisX + 12} height={ROW} rx={6} className={on ? "fill-accent-soft" : "fill-transparent group-hover:fill-raised group-focus:fill-raised"} />
-            {Math.abs(ly[i] - ys[i]) > 1 && <path d={`M ${axisX} ${ys[i]} L ${labelX - 4} ${ly[i]}`} className="fill-none stroke-muted" strokeWidth={1.2} />}
-            {on && <circle cx={axisX} cy={ys[i]} r={10} className="fill-none stroke-accent" strokeWidth={2} />}
-            <circle cx={axisX} cy={ys[i]} r={on ? 7 : 5.5} className={m.hollow && !on ? "fill-paper stroke-accent" : "fill-accent stroke-accent"} strokeWidth={2} />
-            <text x={labelX} y={ly[i] + NAME_PX * 0.35} className={on ? "fill-accent" : "fill-ink"} style={{ fontSize: NAME_PX, fontWeight: on ? 700 : 500 }}>
-              {fit(m.label, width - labelX - 6, NAME_PX)}
-            </text>
-          </g>
-        );
-      })}
-    </>
-  );
-}
-
-function BibleTrack({ marks, years, selected, onPick, width, avail }: { marks: Mark[]; years: boolean; selected: string | null; onPick: (id: string) => void; width: number; avail: number }) {
-  const [yearOn, setYearOn] = useState<string | null>(null);
-  const YEAR_X = 10;
-  const yearW = years ? Math.min(170, Math.max(140, width * 0.34)) : 0;
-  const BOOK_X = yearW + 92;
-  const len = Math.max(marks.length * ROW, avail - 2 * PAD, 520);
-  const yOf = (pos: number) => PAD + (pos / 66) * len;
-  const lastLabel = spread(
-    marks.map((m) => yOf(m.pos)).sort((a, b) => a - b),
-    ROW,
-  ).pop();
-  // Years: the beginning at the top, then 2100 BCE to 100 CE on a straight scale.
-  const Y0 = -2100;
-  const Y1 = 100;
-  const yearY = (yr: number) => PAD + 40 + ((yr - Y0) / (Y1 - Y0)) * (len - 40);
-  const ym = YEARS.map((m) => ({ m, y: m.from === null ? PAD : yearY(m.from), by: yOf(canonPos(m.ref) ?? 0) }));
-  const yl = spread(
-    ym.map((x) => x.y),
-    SMALL_PX + NOTE_PX + 12,
-  );
-  const height = Math.max(PAD * 2 + len, (lastLabel ?? 0) + PAD, years ? yl[yl.length - 1] + NOTE_PX + PAD : 0);
-  return (
-    <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} className="block" role="group" aria-label="Where each name first appears, from Genesis to Revelation, with approximate years">
-      {DIVISIONS.map(([pos, label], i) => {
-        const next = i + 1 < DIVISIONS.length ? DIVISIONS[i + 1][0] : 66;
-        return (
-          <g key={label}>
-            {i % 2 === 0 && <rect x={BOOK_X - 86} y={yOf(pos)} width={width - BOOK_X + 86} height={yOf(next) - yOf(pos)} className="fill-panel" opacity={0.55} />}
-            <line x1={BOOK_X - 86} y1={yOf(pos)} x2={width} y2={yOf(pos)} className="stroke-line" strokeWidth={1} />
-            <text x={BOOK_X - 14} y={yOf(pos) + SMALL_PX + 2} textAnchor="end" className="fill-muted" style={{ fontSize: SMALL_PX, fontWeight: 600 }}>
-              {label}
-            </text>
-          </g>
-        );
-      })}
-      <line x1={BOOK_X} y1={PAD} x2={BOOK_X} y2={PAD + len} className="stroke-line" strokeWidth={4} strokeLinecap="round" />
-      {years && (
-        <g>
-          <line x1={YEAR_X} y1={PAD + 40} x2={YEAR_X} y2={PAD + len} className="stroke-line" strokeWidth={4} strokeLinecap="round" />
-          {ym.map(({ m, y, by }, i) => {
-            const on = yearOn === m.id;
-            return (
-              <g
-                key={m.id}
-                role="button"
-                tabIndex={0}
-                aria-label={`${m.label}, ${m.years}: show where it falls in the books`}
-                aria-pressed={on}
-                className="cursor-pointer outline-none"
-                onMouseEnter={() => setYearOn(m.id)}
-                onMouseLeave={() => setYearOn((v) => (v === m.id ? null : v))}
-                onFocus={() => setYearOn(m.id)}
-                onBlur={() => setYearOn((v) => (v === m.id ? null : v))}
-                onClick={() => setYearOn((v) => (v === m.id ? null : m.id))}
-                onKeyDown={(ev) => {
-                  if (ev.key === "Enter" || ev.key === " ") {
-                    ev.preventDefault();
-                    setYearOn((v) => (v === m.id ? null : m.id));
-                  }
-                }}
-              >
-                <title>{`${m.label}, ${m.years}. ${m.note}`}</title>
-                <rect x={0} y={yl[i] - SMALL_PX} width={yearW} height={SMALL_PX + NOTE_PX + 10} rx={6} className={on ? "fill-accent-soft" : "fill-transparent"} />
-                {m.to !== undefined && m.from !== null && <line x1={YEAR_X} y1={y} x2={YEAR_X} y2={yearY(m.to)} className="stroke-accent" strokeOpacity={0.5} strokeWidth={7} strokeLinecap="round" />}
-                {m.alt !== undefined && <circle cx={YEAR_X} cy={yearY(m.alt)} r={5} className="fill-paper stroke-accent" strokeWidth={2} />}
-                <circle cx={YEAR_X} cy={y} r={5} className="fill-accent" />
-                {Math.abs(yl[i] - SMALL_PX * 0.35 - y) > 2 && <path d={`M ${YEAR_X + 5} ${y} L ${YEAR_X + 14} ${yl[i] - SMALL_PX * 0.35}`} className="fill-none stroke-muted" strokeWidth={1.2} />}
-                <text x={YEAR_X + 16} y={yl[i]} className={on ? "fill-accent" : "fill-ink"} style={{ fontSize: SMALL_PX, fontWeight: 700 }}>
-                  {fit(m.label, yearW - YEAR_X - 18, SMALL_PX)}
-                </text>
-                <text x={YEAR_X + 16} y={yl[i] + NOTE_PX + 3} className="fill-muted" style={{ fontSize: NOTE_PX }}>
-                  {fit(m.years, yearW - YEAR_X - 18, NOTE_PX)}
-                </text>
-                {on && (
-                  <>
-                    <path
-                      d={`M ${YEAR_X + 5} ${y} C ${(YEAR_X + BOOK_X) / 2} ${y}, ${(YEAR_X + BOOK_X) / 2} ${by}, ${BOOK_X} ${by}`}
-                      className="fill-none stroke-accent"
-                      strokeWidth={2.5}
-                    />
-                    <circle cx={BOOK_X} cy={by} r={7} className="fill-paper stroke-accent" strokeWidth={2.5} />
-                  </>
-                )}
-              </g>
-            );
-          })}
-        </g>
-      )}
-      <NameMarks marks={marks} axisX={BOOK_X} width={width} yOf={yOf} selected={selected} onPick={onPick} />
-    </svg>
-  );
-}
-
-function QuranTrack({ marks, selected, onPick, width, avail }: { marks: Mark[]; selected: string | null; onPick: (id: string) => void; width: number; avail: number }) {
-  const AXIS_X = 74;
-  const len = Math.max(marks.length * ROW, avail - 2 * PAD, 520);
-  const yOf = (pos: number) => PAD + (pos / 114) * len;
-  const last = spread(
-    marks.map((m) => yOf(m.pos)).sort((a, b) => a - b),
-    ROW,
-  ).pop();
-  const height = Math.max(PAD * 2 + len, (last ?? 0) + PAD);
-  return (
-    <svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} className="block" role="group" aria-label="Where each name first appears in the Qur'an, sura 1 to 114">
-      <line x1={AXIS_X} y1={PAD} x2={AXIS_X} y2={PAD + len} className="stroke-line" strokeWidth={4} strokeLinecap="round" />
-      {[1, 20, 40, 60, 80, 100, 114].map((s) => (
-        <g key={s}>
-          <line x1={AXIS_X - 6} y1={yOf(s - 1)} x2={width} y2={yOf(s - 1)} className="stroke-line" strokeWidth={1} />
-          <text x={AXIS_X - 12} y={yOf(s - 1) + SMALL_PX * 0.35} textAnchor="end" className="fill-muted" style={{ fontSize: SMALL_PX, fontWeight: 600 }}>
-            {s === 1 ? "Sura 1" : s}
-          </text>
-        </g>
-      ))}
-      <NameMarks marks={marks} axisX={AXIS_X} width={width} yOf={yOf} selected={selected} onPick={onPick} />
-    </svg>
-  );
-}
-
-function DatesTrack({ onPick, onTab, horizontal }: { onPick: (id: string) => void; onTab: (t: TabId) => void; horizontal?: boolean }) {
-  const list = SCRIPTURE_DATES.slice().sort((a, b) => a.at - b.at);
-  return (
-    <ol className={horizontal ? "flex h-full items-start gap-5 border-t-2 border-line pt-4" : "relative space-y-4 border-l-2 border-line pl-5"}>
-      {list.map((d) => {
-        const trad = TRADS.find((t) => t.id === d.trad);
-        const names = ITEMS.filter((x) => x.tab === "other" && !!d.works?.includes(parseRef(x.first)?.work ?? ""));
-        const tab: TabId | null = d.trad === "hb" ? "hebrew" : d.trad === "nt" ? "greek" : d.trad === "islam" ? "quran" : null;
-        return (
-          <li key={d.title} className={horizontal ? "relative w-60 shrink-0" : "relative"}>
-            <span className={`absolute h-3 w-3 rounded-full bg-accent ${horizontal ? "-top-[1.4rem] left-0" : "-left-[1.72rem] top-1.5"}`} aria-hidden />
-            <p className="font-semibold text-ink">{d.title}</p>
-            <p className="text-sm text-muted">
-              {d.years} <span className="text-faint">· {trad?.short}</span>
-            </p>
-            <p className="mt-1.5 flex flex-wrap gap-1.5">
-              {names.map((x) => (
-                <button key={x.id} type="button" onClick={() => onPick(x.id)} className="rounded-full border border-line bg-panel px-3 py-1 text-sm text-accent hover:bg-raised">
-                  {shortName(x.name)}
-                </button>
-              ))}
-              {tab && (
-                <button type="button" onClick={() => onTab(tab)} className="rounded-full border border-line bg-panel px-3 py-1 text-sm text-accent hover:bg-raised">
-                  Open the {TABS.find((t) => t.id === tab)?.label} tab
-                </button>
-              )}
-            </p>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-function TimelinePanel({
-  columnRef,
-  mode,
-  setMode,
-  years,
-  setYears,
-  bibleMarks,
-  quranMarks,
-  selected,
-  onPick,
-  onTab,
-}: {
-  columnRef: React.RefObject<HTMLElement | null>;
-  mode: Mode;
-  setMode: (m: Mode) => void;
-  years: boolean;
-  setYears: (y: boolean) => void;
-  bibleMarks: Mark[];
-  quranMarks: Mark[];
-  selected: string | null;
-  onPick: (id: string) => void;
-  onTab: (t: TabId) => void;
-}) {
-  const { ref, w, h } = useTrackBox(columnRef);
-  const modes: [Mode, string][] = [
-    ["bible", "Bible"],
-    ["quran", "Qur’an"],
-    ["dates", "Dates"],
-  ];
-
-  // Keep the selected name in view inside the column (desktop, where the column scrolls on its own).
-  useEffect(() => {
-    if (!selected || !window.matchMedia("(min-width: 1024px)").matches) return;
-    const raf = requestAnimationFrame(() => document.getElementById(`tl-${selected}`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
-    return () => cancelAnimationFrame(raf);
-  }, [selected, mode, w]);
-
-  return (
-    <div className="space-y-3 p-4">
-      <div className="flex flex-wrap items-center gap-3">
-        <div role="group" aria-label="Timeline" className="inline-flex overflow-hidden rounded-full border border-line text-sm">
-          {modes.map(([m, label]) => (
-            <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={`px-3.5 py-1 ${mode === m ? "bg-accent text-accent-ink" : "bg-raised text-ink hover:bg-panel"}`}>
-              {label}
-            </button>
-          ))}
-        </div>
-        {mode === "bible" && (
-          <label className="flex items-center gap-2 text-sm text-ink">
-            <input type="checkbox" checked={years} onChange={(e) => setYears(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
-            Years
-          </label>
-        )}
-      </div>
-      {mode === "bible" && (
-        <p className="text-sm text-muted">
-          {years ? "Left: approximate years. Hover or tap one to see where it falls in the books, which are in canon order, not the order things happened. " : ""}
-          Each dot is where a name first appears{bibleMarks.some((m) => m.hollow) ? " (hollow: YHWH compounds)" : ""}. Tap a name to open it.
-        </p>
-      )}
-      {mode === "quran" && (
-        <p className="text-sm text-muted">
-          The suras in the Qur&rsquo;an&rsquo;s order, roughly longest to shortest, not the order in which they were revealed (610-632 CE in Muslim tradition). Tap a name to open it.
-        </p>
-      )}
-      {mode === "dates" && <p className="text-sm text-muted">The scriptures on this page by approximate date of writing or compiling. Many dates are debated; the ranges are hedged.</p>}
-      <div ref={ref}>
-        {w > 0 && mode === "bible" && <BibleTrack marks={bibleMarks} years={years} selected={selected} onPick={onPick} width={w} avail={h} />}
-        {w > 0 && mode === "quran" && <QuranTrack marks={quranMarks} selected={selected} onPick={onPick} width={w} avail={h} />}
-        {mode === "dates" && <DatesTrack onPick={onPick} onTab={onTab} />}
-      </div>
-      {mode === "bible" && years && (
-        <details className="text-sm text-muted">
-          <summary className="cursor-pointer text-accent">About the years</summary>
-          <ul className="mt-1 space-y-1">
-            {YEARS.map((m) => (
-              <li key={m.id}>
-                <span className="font-semibold text-ink">{m.label}</span> ({m.years}): {m.note} <RefLink r={m.ref} />
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
-    </div>
-  );
-}
-
-/* ---------------- the horizontal timeline row (desktop) ---------------- */
-
-/*
- * On desktop (1024px and up) the timeline is a full-width row across the top: Genesis to Revelation (or sura 1 to
- * 114) left to right, the years in a parallel band above, names in lanes above and below the track so none overlap.
- * Drawn at real pixel size; if the names need more room than the screen, the row scrolls sideways.
- */
-
-const HPAD = 28;
-const LANE = 24;
-
-/** An element's own size, kept current. */
-function useBox() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [box, setBox] = useState({ w: 0, h: 0 });
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => setBox((b) => (b.w === el.clientWidth && b.h === el.clientHeight ? b : { w: el.clientWidth, h: el.clientHeight })));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  return { ref, ...box };
-}
-
-const textW = (t: string, px: number) => t.length * px * 0.56 + 4;
-
-/** Put each label in the first lane free at its x; if none is, the lane that frees soonest, shifted right. */
-function placeLanes(items: { x: number; w: number }[], lanes: number) {
-  const end: number[] = Array.from({ length: lanes }, () => -Infinity);
-  return items.map((it) => {
-    let lane = end.findIndex((e) => e + 10 <= it.x);
-    let lx = it.x;
-    if (lane < 0) {
-      lane = end.indexOf(Math.min(...end));
-      lx = end[lane] + 10;
+/** Stops and bands for the names on show. Qur'an tab: sura ranges; Bible tabs: sections; else traditions too. */
+function stripData(items: Item[], tab: TabId): { stops: Stop[]; bands: Band[] } {
+  const sorted = items.slice().sort((a, b) => a.order - b.order || a.idx - b.idx);
+  const bands = new Map<string, Band>();
+  const stops = sorted.map((x) => {
+    const pos = canonPos(x.first);
+    const p = parseRef(x.first);
+    let band: Band;
+    if (pos !== null) {
+      const d = divisionOf(pos);
+      band = { key: d.key, label: d.label, era: d.era, title: yearsIn(d.key) };
+    } else if (p?.work === "quran") {
+      const r = tab === "quran" ? (SURA_BANDS.find((b) => p.chapter <= b.to) ?? SURA_BANDS[2]) : { key: "quran", label: "Qur’an" };
+      band = { key: r.key, label: r.label };
+    } else {
+      const t = TRADS.find((tr) => tr.id === x.trads[0]);
+      band = { key: `t-${x.trads[0]}`, label: t?.short ?? "" };
     }
-    end[lane] = lx + it.w;
-    return { lane, lx };
+    bands.set(band.key, band);
+    return { id: x.id, name: shortName(x.name), sub: p?.work === "bible" || p?.work === "quran" ? refLabel(x.first).replace("Qur'an ", "") : refLabel(x.first).replace(/^.*?(\d+:\d+.*)$/, "$1"), band: band.key };
   });
+  return { stops, bands: [...bands.values()] };
 }
 
-function HTrack({
-  kind,
-  marks,
-  years,
-  selected,
-  onPick,
-  width,
-  height,
-}: {
-  kind: "bible" | "quran";
-  marks: Mark[];
-  years: boolean;
-  selected: string | null;
-  onPick: (id: string) => void;
-  width: number;
-  height: number;
-}) {
-  const [yearOn, setYearOn] = useState<string | null>(null);
-  const total = kind === "bible" ? 66 : 114;
-  const showYears = kind === "bible" && years;
-  const sorted = marks.slice().sort((a, b) => a.pos - b.pos);
+function TimelineStrip({ items, tab, years, setYears, selected, onPick }: { items: Item[]; tab: TabId; years: boolean; setYears: (y: boolean) => void; selected: string | null; onPick: (id: string) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [w, setW] = useState(0);
+  const [edges, setEdges] = useState({ left: false, right: false });
+  const bibleish = items.some((x) => canonPos(x.first) !== null);
+  const withEra = bibleish && years;
+  const { stops, bands } = useMemo(() => stripData(items, tab), [items, tab]);
+  const L = useMemo(() => (w > 0 ? layoutStrip(stops, bands, w, withEra) : null), [stops, bands, w, withEra]);
 
-  // Bands from the top: years (two lanes of label and date), names above and below the track, then the division labels.
-  const yearAxisY = showYears ? 8 + 2 * 30 + 8 : 0;
-  const yearEnd = showYears ? yearAxisY + 12 : 4;
-  const STRIP = 24;
-  const room = Math.max(LANE * 2, height - yearEnd - STRIP - 12);
-  const perSide = Math.max(1, Math.floor((room / 2 - 8) / LANE));
-  const axisY = yearEnd + 8 + perSide * LANE + 2;
-  const laneY = (lane: number) => {
-    const d = Math.floor(lane / 2);
-    return lane % 2 === 0 ? axisY - 14 - d * LANE : axisY + 26 + d * LANE;
-  };
-
-  // Stretch the track until the labels fit without long shifts (then the row scrolls sideways).
-  const layout = (len: number) =>
-    placeLanes(
-      sorted.map((m) => ({ x: HPAD + (m.pos / total) * len - 6, w: textW(m.label, NAME_PX) })),
-      perSide * 2,
-    );
-  let len = Math.max(width - 2 * HPAD, 480);
-  let placed = layout(len);
-  for (let guard = 0; guard < 12; guard++) {
-    const shift = Math.max(0, ...placed.map((p, i) => p.lx - (HPAD + (sorted[i].pos / total) * len - 6)));
-    if (shift <= 60) break;
-    len *= 1.25;
-    placed = layout(len);
-  }
-  const xOf = (pos: number) => HPAD + (pos / total) * len;
-  const svgW = len + 2 * HPAD + Math.max(0, ...placed.map((p, i) => p.lx + textW(sorted[i].label, NAME_PX) - (len + HPAD)));
-
-  // Years: the beginning at the left, then 2100 BCE to 100 CE on a straight scale.
-  const Y0 = -2100;
-  const Y1 = 100;
-  const yearX = (yr: number) => HPAD + 60 + ((yr - Y0) / (Y1 - Y0)) * (len - 60);
-  const ym = YEARS.map((m) => ({ m, x: m.from === null ? HPAD : yearX(m.from) }));
-  const yPlaced = placeLanes(
-    ym.map(({ m, x }) => ({ x: x - 4, w: Math.max(textW(m.label, SMALL_PX), textW(m.years, NOTE_PX)) })),
-    2,
-  );
-
-  const suraTicks: [number, string][] = [1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 114].map((s) => [s - 1, s === 1 ? "Sura 1" : String(s)]);
-
-  return (
-    <svg
-      width={svgW}
-      height={height}
-      viewBox={`0 0 ${svgW} ${height}`}
-      className="block"
-      role="group"
-      aria-label={kind === "bible" ? "Where each name first appears, Genesis to Revelation, with approximate years" : "Where each name first appears in the Qur'an, sura 1 to 114"}
-    >
-      {kind === "bible" &&
-        DIVISIONS.map(([pos, label], i) => {
-          const next = i + 1 < DIVISIONS.length ? DIVISIONS[i + 1][0] : 66;
-          return (
-            <g key={label}>
-              {i % 2 === 0 && <rect x={xOf(pos)} y={yearEnd} width={xOf(next) - xOf(pos)} height={height - yearEnd} className="fill-panel" opacity={0.6} />}
-              <line x1={xOf(pos)} y1={yearEnd} x2={xOf(pos)} y2={height} className="stroke-line" strokeWidth={1} />
-              <text x={xOf(pos) + 6} y={height - 8} className="fill-muted" style={{ fontSize: SMALL_PX, fontWeight: 600 }}>
-                {label}
-              </text>
-            </g>
-          );
-        })}
-      {kind === "quran" &&
-        suraTicks.map(([pos, label]) => (
-          <g key={label}>
-            <line x1={xOf(pos)} y1={yearEnd} x2={xOf(pos)} y2={height - STRIP + 4} className="stroke-line" strokeWidth={1} />
-            <text x={xOf(pos)} y={height - 8} textAnchor="middle" className="fill-muted" style={{ fontSize: SMALL_PX, fontWeight: 600 }}>
-              {label}
-            </text>
-          </g>
-        ))}
-      <line x1={HPAD} y1={axisY} x2={HPAD + len} y2={axisY} className="stroke-line" strokeWidth={4} strokeLinecap="round" />
-
-      {showYears && (
-        <g>
-          <line x1={HPAD + 60} y1={yearAxisY} x2={HPAD + len} y2={yearAxisY} className="stroke-line" strokeWidth={4} strokeLinecap="round" />
-          {ym.map(({ m, x }, i) => {
-            const on = yearOn === m.id;
-            const base = yearAxisY - 22 - yPlaced[i].lane * 30;
-            const lx = yPlaced[i].lx;
-            const bx = xOf(canonPos(m.ref) ?? 0);
-            const toggle = () => setYearOn((v) => (v === m.id ? null : m.id));
-            return (
-              <g
-                key={m.id}
-                role="button"
-                tabIndex={0}
-                aria-label={`${m.label}, ${m.years}: show where it falls in the books`}
-                aria-pressed={on}
-                className="cursor-pointer outline-none"
-                onMouseEnter={() => setYearOn(m.id)}
-                onMouseLeave={() => setYearOn((v) => (v === m.id ? null : v))}
-                onFocus={() => setYearOn(m.id)}
-                onBlur={() => setYearOn((v) => (v === m.id ? null : v))}
-                onClick={toggle}
-                onKeyDown={(ev) => {
-                  if (ev.key === "Enter" || ev.key === " ") {
-                    ev.preventDefault();
-                    toggle();
-                  }
-                }}
-              >
-                <title>{`${m.label}, ${m.years}. ${m.note}`}</title>
-                <rect
-                  x={lx - 4}
-                  y={base - SMALL_PX - 2}
-                  width={Math.max(textW(m.label, SMALL_PX), textW(m.years, NOTE_PX)) + 8}
-                  height={30}
-                  rx={6}
-                  className={on ? "fill-accent-soft" : "fill-transparent"}
-                />
-                {m.to !== undefined && m.from !== null && <line x1={x} y1={yearAxisY} x2={yearX(m.to)} y2={yearAxisY} className="stroke-accent" strokeOpacity={0.5} strokeWidth={7} strokeLinecap="round" />}
-                {m.alt !== undefined && <circle cx={yearX(m.alt)} cy={yearAxisY} r={5} className="fill-paper stroke-accent" strokeWidth={2} />}
-                <circle cx={x} cy={yearAxisY} r={5} className="fill-accent" />
-                <path d={`M ${x} ${yearAxisY - 5} L ${lx + 2} ${base + NOTE_PX + 4}`} className="fill-none stroke-muted" strokeWidth={1.2} />
-                <text x={lx} y={base} className={on ? "fill-accent" : "fill-ink"} style={{ fontSize: SMALL_PX, fontWeight: 700 }}>
-                  {m.label}
-                </text>
-                <text x={lx} y={base + NOTE_PX + 2} className="fill-muted" style={{ fontSize: NOTE_PX }}>
-                  {m.years}
-                </text>
-                {on && (
-                  <>
-                    <path d={`M ${x} ${yearAxisY + 5} C ${x} ${(yearAxisY + axisY) / 2}, ${bx} ${(yearAxisY + axisY) / 2}, ${bx} ${axisY}`} className="fill-none stroke-accent" strokeWidth={2.5} />
-                    <circle cx={bx} cy={axisY} r={7} className="fill-paper stroke-accent" strokeWidth={2.5} />
-                  </>
-                )}
-              </g>
-            );
-          })}
-        </g>
-      )}
-
-      {sorted.map((m, i) => {
-        const on = m.id === selected;
-        const x = xOf(m.pos);
-        const { lane, lx } = placed[i];
-        const base = laneY(lane);
-        const above = lane % 2 === 0;
-        const w = textW(m.label, NAME_PX);
-        return (
-          <g
-            key={m.id}
-            id={`htl-${m.id}`}
-            role="button"
-            tabIndex={0}
-            aria-label={`${m.label}, first in ${refLabel(m.ref)}: open`}
-            aria-current={on ? "true" : undefined}
-            className="group cursor-pointer outline-none"
-            onClick={() => onPick(m.id)}
-            onKeyDown={(ev) => {
-              if (ev.key === "Enter" || ev.key === " ") {
-                ev.preventDefault();
-                onPick(m.id);
-              }
-            }}
-          >
-            <title>{`${m.label}, first in ${refLabel(m.ref)}`}</title>
-            <rect x={lx - 5} y={base - NAME_PX - 4} width={w + 10} height={LANE} rx={6} className={on ? "fill-accent-soft" : "fill-transparent group-hover:fill-raised group-focus:fill-raised"} />
-            <path d={`M ${x} ${axisY} L ${lx + 3} ${above ? base + 5 : base - NAME_PX - 3}`} className="fill-none stroke-muted" strokeWidth={1.2} />
-            {on && <circle cx={x} cy={axisY} r={10} className="fill-none stroke-accent" strokeWidth={2} />}
-            <circle cx={x} cy={axisY} r={on ? 7 : 5.5} className={m.hollow && !on ? "fill-paper stroke-accent" : "fill-accent stroke-accent"} strokeWidth={2} />
-            <text x={lx} y={base} className={on ? "fill-accent" : "fill-ink"} style={{ fontSize: NAME_PX, fontWeight: on ? 700 : 500 }}>
-              {m.label}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-function TimelineRow({
-  mode,
-  setMode,
-  years,
-  setYears,
-  bibleMarks,
-  quranMarks,
-  selected,
-  onPick,
-  onTab,
-}: {
-  mode: Mode;
-  setMode: (m: Mode) => void;
-  years: boolean;
-  setYears: (y: boolean) => void;
-  bibleMarks: Mark[];
-  quranMarks: Mark[];
-  selected: string | null;
-  onPick: (id: string) => void;
-  onTab: (t: TabId) => void;
-}) {
-  const { ref, w, h } = useBox();
-  const modes: [Mode, string][] = [
-    ["bible", "Bible"],
-    ["quran", "Qur’an"],
-    ["dates", "Dates"],
-  ];
-
-  // Keep the selected name in view inside the row (it scrolls sideways when the names need the room).
+  const edgesNow = useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    const left = el.scrollLeft > 4;
+    const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
+    setEdges((e) => (e.left === left && e.right === right ? e : { left, right }));
+  }, []);
   useEffect(() => {
-    if (!selected) return;
-    const raf = requestAnimationFrame(() => document.getElementById(`htl-${selected}`)?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }));
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      setW(el.clientWidth);
+      edgesNow();
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [edgesNow]);
+  // Keep the selected stop in view (the strip scrolls sideways when the names need the room).
+  useEffect(() => {
+    if (!selected || !L) return;
+    const raf = requestAnimationFrame(() => {
+      document.getElementById(`stop-${selected}`)?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+      edgesNow();
+    });
     return () => cancelAnimationFrame(raf);
-  }, [selected, mode, w]);
-
-  const caption =
-    mode === "bible"
-      ? `${years ? "Top: approximate years (hover or tap one to see where it falls in the books). " : ""}The books in canon order, which is not the order things happened. Each dot is where a name first appears${bibleMarks.some((m) => m.hollow) ? " (hollow: YHWH compounds)" : ""}.`
-      : mode === "quran"
-        ? "The suras in the Qur’an’s order, roughly longest to shortest, not the order in which they were revealed (610-632 CE in Muslim tradition)."
-        : "The scriptures on this page by approximate date of writing or compiling; many dates are debated.";
+  }, [selected, L, edgesNow]);
 
   return (
-    <div className="flex h-full flex-col">
-      <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 px-4 pt-2 lg:px-6">
-        <div role="group" aria-label="Timeline" className="inline-flex overflow-hidden rounded-full border border-line text-sm">
-          {modes.map(([m, label]) => (
-            <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={`px-3.5 py-1 ${mode === m ? "bg-accent text-accent-ink" : "bg-raised text-ink hover:bg-panel"}`}>
-              {label}
-            </button>
-          ))}
+    <div className="relative border-b border-line">
+      {bibleish && (
+        <label className="absolute right-4 top-1.5 z-10 flex items-center gap-2 rounded-full bg-paper px-2 text-[13px] text-muted lg:right-6">
+          <input type="checkbox" checked={years} onChange={(e) => setYears(e.target.checked)} className="h-3.5 w-3.5 accent-[var(--accent)]" />
+          Years
+        </label>
+      )}
+      <div className="relative">
+        <div ref={ref} onScroll={edgesNow} className="overflow-x-auto overflow-y-hidden px-2 lg:px-4">
+          {L && (
+            <svg width={L.width} height={L.height} viewBox={`0 0 ${L.width} ${L.height}`} className="block" role="group" aria-label="Where each name first appears, in order">
+              {L.bands.map((b) => (
+                <g key={b.key}>
+                  {b.title && <title>{b.title}</title>}
+                  <rect x={b.x} y={2} width={b.w} height={L.height - 4} rx={12} className="fill-panel" />
+                  <text x={b.x + 12} y={b.labelY} className="fill-ink" style={{ fontSize: STRIP_PX.band, fontWeight: 600 }}>
+                    {b.label}
+                  </text>
+                  {b.era && (
+                    <text x={b.x + 12} y={b.eraY} className="fill-muted" style={{ fontSize: STRIP_PX.era }}>
+                      {b.era}
+                    </text>
+                  )}
+                </g>
+              ))}
+              {L.bands.map((b) => (
+                <line key={b.key} x1={b.x + 14} y1={L.lineY} x2={b.x + b.w - 14} y2={L.lineY} className="stroke-faint" strokeOpacity={0.6} strokeWidth={2.5} strokeLinecap="round" />
+              ))}
+              {L.stops.map((s) => {
+                const on = s.id === selected;
+                const pill = { x: s.box.x - 8, y: s.box.y - 3, w: s.box.w + 16, h: s.box.h + 4 };
+                return (
+                  <g
+                    key={s.id}
+                    id={`stop-${s.id}`}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${s.name}, first in ${s.sub}: open`}
+                    aria-current={on ? "true" : undefined}
+                    className="group cursor-pointer outline-none"
+                    onClick={() => onPick(s.id)}
+                    onKeyDown={(ev) => {
+                      if (ev.key === "Enter" || ev.key === " ") {
+                        ev.preventDefault();
+                        onPick(s.id);
+                      }
+                    }}
+                  >
+                    <rect
+                      x={pill.x}
+                      y={pill.y}
+                      width={pill.w}
+                      height={pill.h}
+                      rx={pill.h / 2}
+                      className={on ? "fill-accent-soft" : "fill-transparent group-hover:fill-raised group-focus-visible:fill-raised"}
+                    />
+                    {on && <circle cx={s.x} cy={L.lineY} r={10} className="fill-none stroke-accent" strokeWidth={2} />}
+                    <circle cx={s.x} cy={L.lineY} r={on ? 6.5 : 5} className={on ? "fill-accent" : "fill-paper stroke-accent group-hover:fill-accent"} strokeWidth={2} />
+                    <text x={s.x} y={s.nameY} textAnchor="middle" className={on ? "fill-accent" : "fill-ink"} style={{ fontSize: STRIP_PX.name, fontWeight: on ? 700 : 500 }}>
+                      {s.name}
+                    </text>
+                    <text x={s.x} y={s.subY} textAnchor="middle" className="fill-muted" style={{ fontSize: STRIP_PX.sub }}>
+                      {s.sub}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          )}
         </div>
-        {mode === "bible" && (
-          <label className="flex items-center gap-2 text-sm text-ink">
-            <input type="checkbox" checked={years} onChange={(e) => setYears(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
-            Years
-          </label>
-        )}
-        <p className="min-w-0 flex-1 truncate text-sm text-muted" title={caption}>
-          {caption}
-        </p>
-      </div>
-      <div ref={ref} className="min-h-0 flex-1 overflow-x-auto overflow-y-hidden px-2 lg:px-4">
-        {w > 0 && h > 40 && mode === "bible" && <HTrack kind="bible" marks={bibleMarks} years={years} selected={selected} onPick={onPick} width={w - 16} height={h - 16} />}
-        {w > 0 && h > 40 && mode === "quran" && <HTrack kind="quran" marks={quranMarks} years={false} selected={selected} onPick={onPick} width={w - 16} height={h - 16} />}
-        {mode === "dates" && <DatesTrack onPick={onPick} onTab={onTab} horizontal />}
+        {edges.left && <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 w-10" style={{ background: "linear-gradient(to right, var(--paper), transparent)" }} />}
+        {edges.right && <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 w-10" style={{ background: "linear-gradient(to left, var(--paper), transparent)" }} />}
       </div>
     </div>
   );
@@ -1444,13 +967,9 @@ export function DivineNamesView() {
   const [focus, setFocus] = useState<string | null>(null);
   const [pending, setPending] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
-  const [modeChoice, setModeChoice] = useState<{ tab: TabId; mode: Mode } | null>(null);
-  // The years track needs room: on unless the screen is narrower than 640px (the user can switch it).
-  const narrow = useMedia("(max-width: 639px)");
-  const [yearsChoice, setYears] = useState<boolean | null>(null);
-  const years = yearsChoice ?? !narrow;
-  const [tlOpen, setTlOpen] = useState(false);
-  const asideRef = useRef<HTMLElement>(null);
+  // The timeline strip is optional and hidden until asked for (remembered in this browser).
+  const [showTl, setShowTl] = useState(false);
+  const [years, setYears] = useState(true);
   // Desktop: the timeline row on top, and the list and the detail pane side by side below it.
   const wide = useMedia("(min-width: 1024px)");
 
@@ -1469,6 +988,13 @@ export function DivineNamesView() {
         setPending(o);
       }
       setFocus(o ?? null);
+      if (withStore) {
+        try {
+          setShowTl(localStorage.getItem(TL_KEY) === "1");
+        } catch {
+          // Blocked storage: the timeline stays hidden.
+        }
+      }
       setLoaded(true);
     };
     const raf = requestAnimationFrame(() => apply(true));
@@ -1502,6 +1028,15 @@ export function DivineNamesView() {
   const current = wide && isList ? (list.find((x) => x.id === sel) ?? list[0]) : undefined;
 
   // Save the choices: in the hash (shareable, no new history entries) and in this browser.
+  useEffect(() => {
+    if (!loaded) return;
+    try {
+      localStorage.setItem(TL_KEY, showTl ? "1" : "0");
+    } catch {
+      // Blocked storage: the choice lasts for this visit only.
+    }
+  }, [loaded, showTl]);
+
   // Debounced, so typing in the search box does not hammer history (Safari limits replaceState calls).
   useEffect(() => {
     if (!loaded) return;
@@ -1565,22 +1100,6 @@ export function DivineNamesView() {
     setFocus(open.has(id) ? null : id);
   };
 
-  const defaultMode: Mode = tab === "quran" ? "quran" : tab === "other" ? "dates" : tab === "all" && !trads.some((t) => t === "hb" || t === "nt") ? (trads.includes("islam") ? "quran" : "dates") : "bible";
-  const mode = modeChoice && modeChoice.tab === tab ? modeChoice.mode : defaultMode;
-
-  const bibleMarks: Mark[] = useMemo(() => {
-    const source = isList && ["hebrew", "aramaic", "greek", "latin", "compound", "messiah", "all"].includes(tab) ? list : ITEMS.filter((x) => x.bible);
-    return source
-      .map((x) => ({ id: x.id, label: shortName(x.name), ref: x.first, pos: canonPos(x.first) ?? -1, hollow: x.bible?.group === "compound" }))
-      .filter((m) => m.pos >= 0);
-  }, [isList, tab, list]);
-  const quranMarks: Mark[] = useMemo(
-    () =>
-      (tab === "quran" || tab === "all" ? list : ITEMS)
-        .filter((x) => x.world?.tab === "quran")
-        .map((x) => ({ id: x.id, label: shortName(x.name), ref: x.first, pos: quranPos(x.first) ?? 0 })),
-    [tab, list],
-  );
 
   const group = GROUPS.find((g) => g.id === tab);
   const intro = tab === "messiah" ? `${GROUPS.find((g) => g.id === "messiah")!.intro} ${GROUPS.find((g) => g.id === "spirit")!.intro}` : (group?.intro ?? TAB_INTRO[tab]);
@@ -1591,7 +1110,7 @@ export function DivineNamesView() {
       {list.map((x) => {
         const isOpen = !wide && open.has(x.id);
         return (
-          <Row key={x.id} item={x} open={isOpen} selected={!!current && current.id === x.id} showTrad={tab === "all"} onToggle={() => toggle(x.id)}>
+          <Row key={x.id} item={x} open={isOpen} selected={!!current && current.id === x.id} showTrad={tab === "all"} pane={wide} onToggle={() => toggle(x.id)}>
             {isOpen ? <Detail item={x} onJump={openItem} /> : null}
           </Row>
         );
@@ -1601,8 +1120,8 @@ export function DivineNamesView() {
 
   // The intro and the tradition chips scroll away; only the search and sort row stays pinned.
   const toolbarTop = isList && (
-    <div className="space-y-2 bg-paper px-3 pt-2">
-      {intro && <p className="text-sm text-muted">{intro}</p>}
+    <div className="space-y-3 bg-paper px-4 pt-4 lg:px-5">
+      {intro && <p className="max-w-[70ch] text-[15px] leading-relaxed text-muted">{intro}</p>}
       {tab === "all" && (
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Traditions">
           {TRADS.map((t) => {
@@ -1633,7 +1152,7 @@ export function DivineNamesView() {
   );
 
   const controls = isList && (
-    <div className="space-y-1 border-b border-line bg-paper px-3 py-2">
+    <div className="space-y-1 border-b border-line bg-paper px-4 py-3 lg:px-5">
       <div className="flex flex-wrap items-center gap-2">
         <input
           type="search"
@@ -1641,18 +1160,21 @@ export function DivineNamesView() {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search names and meanings"
           aria-label="Search names and meanings"
-          className="min-w-0 flex-1 rounded-full border border-line bg-raised px-3 py-1 text-sm text-ink placeholder:text-faint sm:max-w-xs"
+          className="min-w-0 flex-1 rounded-full border border-line bg-raised px-4 py-1.5 text-[15px] text-ink placeholder:text-faint sm:max-w-xs"
         />
-        <select value={sort} onChange={(e) => setSort(e.target.value as SortId)} aria-label="Sort" className="rounded-full border border-line bg-raised px-2 py-1 text-sm text-ink">
+        <select value={sort} onChange={(e) => setSort(e.target.value as SortId)} aria-label="Sort" className="rounded-full border border-line bg-raised px-3 py-1.5 text-[15px] text-ink">
           {SORTS.map((s) => (
             <option key={s.id} value={s.id}>
               {s.label}
             </option>
           ))}
         </select>
-        <span className="text-xs text-faint">
+        <span className="text-[13px] text-faint">
           {list.length} {list.length === 1 ? "name" : "names"}
         </span>
+        <button type="button" aria-pressed={showTl} onClick={() => setShowTl((v) => !v)} className="rounded-full border border-line px-3 py-1 text-[13px] text-ink hover:bg-panel">
+          {showTl ? "Hide timeline" : "Show timeline"}
+        </button>
         {!wide && (
           <span className="ml-auto flex gap-2 text-xs">
             <button type="button" onClick={() => setOpen((s) => new Set(Array.from(s).concat(list.map((x) => x.id))))} className="text-accent hover:underline">
@@ -1697,7 +1219,7 @@ export function DivineNamesView() {
             In the Bible a name tells who someone is: the names and titles of God, what they mean, where each first appears, how often, and how the traditions read them.
           </p>
         </div>
-        <nav role="tablist" aria-label="Sections" className="-mb-px flex gap-1 overflow-x-auto pt-2">
+        <nav role="tablist" aria-label="Sections" className="-mx-1 flex flex-nowrap gap-1 overflow-x-auto px-1 pb-2.5 pt-2">
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -1706,9 +1228,7 @@ export function DivineNamesView() {
               role="tab"
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
-              className={`shrink-0 whitespace-nowrap rounded-t-lg border px-3 py-1.5 text-sm ${
-                tab === t.id ? "border-line border-b-paper bg-paper font-semibold text-ink" : "border-transparent text-muted hover:bg-panel hover:text-ink"
-              }`}
+              className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm ${tab === t.id ? "bg-accent-soft font-semibold text-ink" : "text-muted hover:bg-panel hover:text-ink"}`}
             >
               {t.label}
             </button>
@@ -1717,40 +1237,10 @@ export function DivineNamesView() {
       </header>
 
       <div className="w-full lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
-        {wide ? (
-          <div role="region" aria-label="Timeline" className="h-[34%] min-h-[260px] shrink-0 border-b border-line">
-            <TimelineRow
-              selected={current?.id ?? focus ?? sel}
-              mode={mode}
-              setMode={(m) => setModeChoice({ tab, mode: m })}
-              years={years}
-              setYears={setYears}
-              bibleMarks={bibleMarks}
-              quranMarks={quranMarks}
-              onPick={openItem}
-              onTab={setTab}
-            />
+        {isList && showTl && (
+          <div role="region" aria-label="Timeline" className="shrink-0">
+            <TimelineStrip items={list} tab={tab} years={years} setYears={setYears} selected={current?.id ?? focus ?? sel} onPick={openItem} />
           </div>
-        ) : (
-          <aside ref={asideRef} className="border-b border-line" aria-label="Timeline">
-            <button type="button" onClick={() => setTlOpen((o) => !o)} aria-expanded={tlOpen} className="flex w-full items-center justify-between px-4 py-2 text-sm font-semibold text-ink">
-              Timeline <span className="text-accent">{tlOpen ? "−" : "+"}</span>
-            </button>
-            <div className={tlOpen ? "" : "hidden"}>
-              <TimelinePanel
-                columnRef={asideRef}
-                selected={current?.id ?? focus ?? sel}
-                mode={mode}
-                setMode={(m) => setModeChoice({ tab, mode: m })}
-                years={years}
-                setYears={setYears}
-                bibleMarks={bibleMarks}
-                quranMarks={quranMarks}
-                onPick={openItem}
-                onTab={setTab}
-              />
-            </div>
-          </aside>
         )}
 
         <section
@@ -1778,16 +1268,16 @@ export function DivineNamesView() {
                     </div>
                   </div>
                 </div>
-                <div className="min-h-0 overflow-y-auto p-4 lg:px-6">
+                <div className="min-h-0 overflow-y-auto px-6 py-5 xl:px-10">
                   {current ? (
-                    <div className="space-y-3">
+                    <div className="mx-auto max-w-[75ch] space-y-5">
                       <div>
-                        <Script text={current.script} lang={current.lang} className="text-3xl text-ink" />
-                        <h2 className="font-serif text-2xl font-semibold text-ink">{current.name}</h2>
-                        <p className="text-xs text-faint">
+                        <Script text={current.script} lang={current.lang} className="text-3xl leading-snug text-ink" />
+                        <h2 className="mt-1 font-serif text-xl font-semibold text-ink">{current.name}</h2>
+                        <p className="mt-0.5 text-[13px] text-faint">
                           {current.translit} · first in {refLabel(current.first)}
                         </p>
-                        <p className="mt-1 text-sm text-muted">{current.short}</p>
+                        <p className="mt-2 leading-relaxed text-muted">{current.short}</p>
                       </div>
                       <Detail key={current.id} item={current} onJump={openItem} />
                     </div>
