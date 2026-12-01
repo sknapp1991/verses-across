@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ORIGINS, SITE_SIDE } from "@/lib/site";
+import { ORIGINS, SITE_NAME, SITE_SIDE } from "@/lib/site";
 import index from "../../../../public/themes/index.json";
 import { ThemeView } from "@/components/theme-view";
 import type { ThemeSummary } from "@/lib/themes";
+import { loadThemeServer, themeDescription, themeJsonLd, themeSeed } from "@/lib/themes-server";
 
 const THEMES = index as ThemeSummary[];
 type Props = { params: Promise<{ id: string }> };
@@ -17,13 +18,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const t = THEMES.find((x) => x.id === id);
   if (!t) return {};
+  const side = t.side ?? "scriptures";
+  // The other site's theme: its address there is the one to index (the page forwards).
+  if (side !== SITE_SIDE) return { alternates: { canonical: `${ORIGINS[side]}/themes/${t.id}` } };
+  const title = t.side === "library" ? `${t.name} in literature` : `${t.name} across the world's scriptures`;
+  const description = themeDescription(t, await loadThemeServer(t.id));
+  const url = `/themes/${t.id}`;
   return {
-    title: t.side === "library" ? `${t.name} in literature` : `${t.name} across the world's scriptures`,
-    description:
-      t.side === "library"
-        ? `${t.text} ${t.books} classic books on ${t.name.toLowerCase()}, with a passage from each.`
-        : `${t.text} Passages on ${t.name.toLowerCase()} from ${t.traditions} traditions and ${t.books} books, side by side.`,
-    alternates: { canonical: `/themes/${t.id}` },
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: "website", siteName: SITE_NAME, title, description, url },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -40,8 +46,12 @@ export default async function ThemePage({ params }: Props) {
   const prev = same[i - 1];
   const next = same[i + 1];
   const a = "underline underline-offset-2 hover:text-ink";
+  // The passages shown at first come with the page (read at build time; the full list still loads in the browser).
+  const full = await loadThemeServer(t.id);
+  const ld = themeJsonLd(t);
   return (
     <main className="h-app overflow-y-auto bg-paper text-muted">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <div className="mx-auto max-w-3xl space-y-6 px-4 pb-16 pt-8 leading-relaxed md:px-8">
         <header className="space-y-2">
           <Link href={`/themes#${t.side}`} className={`text-sm ${a}`}>
@@ -53,7 +63,7 @@ export default async function ThemePage({ params }: Props) {
           <h1 className="font-serif text-3xl font-semibold text-ink">{t.name}</h1>
           <p>{t.text}</p>
         </header>
-        <ThemeView id={t.id} librarySide={t.side === "library"} />
+        <ThemeView id={t.id} librarySide={t.side === "library"} initial={full && themeSeed(full)} />
         <nav className="flex justify-between gap-4 border-t border-line pt-4 text-sm">
           {prev ? (
             <Link href={`/themes/${prev.id}`} className={a}>

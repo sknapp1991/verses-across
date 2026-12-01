@@ -264,6 +264,10 @@ export const setLinkVersions = (f: typeof linkVersions) => void (linkVersions = 
 export function readHref(ref: BookRef, versions?: string[], verse?: string) {
   return hrefOf(ref, linkVersions ? linkVersions(ref.work, versions) : versions, verse);
 }
+/** readHref as the server writes it (no Simple-mode trimming): for server-rendered links that must match on hydration. */
+export function serverReadHref(ref: BookRef, versions?: string[], verse?: string) {
+  return hrefOf(ref, versions, verse);
+}
 function hrefOf(ref: BookRef, versions?: string[], verse?: string) {
   const q = versions?.length ? `?v=${versions.join(",")}` : "";
   const path = `/read/${ref.work}/${ref.book}/${ref.chapter}${q}${verse ? `#v${verse}` : ""}`;

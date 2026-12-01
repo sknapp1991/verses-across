@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   // Allow phones on the same Wi-Fi to load dev assets.
   // Which build a feedback report came from (Workers Builds sets the commit; "local" otherwise).
   env: { NEXT_PUBLIC_BUILD: (process.env.WORKERS_CI_COMMIT_SHA ?? "local").slice(0, 9) },
+  // Theme pages read public/themes/<id>.json from disk while prerendering (src/lib/themes-server.ts); the Worker
+  // never reads them that way, so keep them out of the server trace. (Route keys are globs: [id] is escaped.)
+  outputFileTracingExcludes: { "/themes/\\[id\\]": ["./public/themes/**"] },
   allowedDevOrigins:["192.168.*.*", "10.*.*.*", "172.16.*.*"],
   turbopack: {
     rules: {

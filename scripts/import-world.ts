@@ -199,7 +199,11 @@ async function aqdas() {
   const body = txt.slice(a, b);
   const verses: Verse[] = [];
   for (const m of body.matchAll(/^(\d+) ([\s\S]*?)(?=^\d+ |$(?![\s\S]))/gm)) {
-    const t = unwrap(m[2]).replace(/\s?#\d+/g, ""); // note numbers ("garment #4")
+    // note numbers ("garment #4"); Gutenberg's {~COMBINING MACRON BELOW~} after each letter of an underlined pair
+    // (the Bahá'í transliteration's "kh", "sh", "dh") → the real combining character, U+0331
+    const t = unwrap(m[2])
+      .replace(/\s?#\d+/g, "")
+      .replace(/\{~COMBINING MACRON BELOW~\}/g, "\u0331");
     verses.push({ v: m[1], t });
   }
   const nums = verses.map((v) => Number(v.v));

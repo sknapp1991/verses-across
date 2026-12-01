@@ -11,6 +11,15 @@ export type Theme = Omit<ThemeSummary, "traditions" | "books" | "passages"> & {
   traditions: { id: string; name: string; passages: ThemePassage[] }[];
   books: { work: string; title: string; shelf: string; passages: ThemePassage[] }[];
 };
+/** A theme trimmed to what its page shows at first, with how many more each list has (server-rendered, themes-server.ts). */
+export type SeedPassage = Pick<ThemePassage, "ref" | "text">;
+export type ThemeSeed = Omit<Theme, "traditions" | "books"> & {
+  traditions: { id: string; name: string; passages: SeedPassage[]; more: number }[];
+  books: { work: string; title: string; passages: SeedPassage[]; more: number }[];
+};
+/** Passages shown at first per tradition / per book (the rest sit behind "N more"). */
+export const SHOWN_PER_TRADITION = 4;
+export const SHOWN_PER_BOOK = 1;
 
 /** "bible/gen/1:3" → its parts, a label ("Genesis 1:3") and where it opens. */
 export function parseRef(ref: string) {
