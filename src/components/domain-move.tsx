@@ -168,6 +168,13 @@ async function receive(encoded: string) {
         // defaults so far); afterwards keep this page's. Saved setups from both are always kept.
         const a = JSON.parse(mine), b = JSON.parse(v);
         const merged = first ? { ...a, ...b } : a;
+        // (colour palette, settings.ts uiPalette: settings from the old address saved before palettes carry no palette, so
+        // this page's first-visit default, Warm, is not kept: the reader starts on Classic and sees the "choose your
+        // colours" card, as on any device with older settings. A palette saved at the old address wins as usual.)
+        if (first && !("uiPalette" in b)) {
+          delete merged.uiPalette;
+          delete merged.coloursNewsSeen;
+        }
         const setups = [...(a.setups ?? []), ...(b.setups ?? [])];
         merged.setups = setups.filter((x: { id: string }, i: number) => setups.findIndex((y: { id: string }) => y.id === x.id) === i);
         localStorage.setItem(k, JSON.stringify(merged));

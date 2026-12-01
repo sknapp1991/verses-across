@@ -7,6 +7,7 @@ import { OTHER_NAME, OTHER_ORIGIN, OTHER_SHORT, SITE_SIDE } from "@/lib/site";
 import { chooseSide, LIBRARY_SHELVES, SIDE_NAME, shelvesOf, sideOfWork, useSide, type Side } from "@/lib/side";
 import { recentChapters } from "@/lib/reading-position";
 import { getSettings } from "@/lib/settings";
+import { traditionTag } from "@/lib/palette";
 import { catalog, chapterTitle, DEFAULT_VERSIONS, isLiteratureWork, readHref, type BookRef } from "@/lib/catalog";
 import { findRefs } from "@/lib/refs";
 import { DailyVerse } from "./daily-verse";
@@ -405,6 +406,8 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               return (
                 <li key={r.id}>
                   <TreeButton level={0} open={isOpen(rid)} onClick={() => toggle(rid)}>
+                    {/* the tradition's colour and tag (Warm and Calm palettes only, globals.css .trad-tag; not Library Across's shelves) */}
+                    {!LIBRARY_SHELVES.has(r.id) && traditionTag(r.id) && (<span data-trad={r.id} className="trad-tag" aria-hidden="true">{traditionTag(r.id)}</span>)}
                     <span className={`font-semibold ${currentPath.has(rid) ? "text-accent" : ""}`}>{r.name}</span>
                     {!available && <Soon />}
                     <Progress {...progressOf(r.collections.flatMap((c) => c.items))} />

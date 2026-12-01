@@ -9,7 +9,7 @@ import { ReadTogether } from "./read-together";
 import { isShowing, openSheet, togglePanel, useUi, type PanelId } from "@/lib/ui-store";
 import { useMediaQuery, useSettings, WIDE_QUERY } from "@/lib/settings";
 import { openSearch } from "./search-panel";
-import { ChapterSwipeControl, ModeControl, PrivacyControl, SavedSetups, ThemeToggle, VersionChooser, ZoomControl } from "./controls";
+import { ChapterSwipeControl, ColoursControl, ModeControl, PrivacyControl, SavedSetups, ThemeToggle, VersionChooser, ZoomControl } from "./controls";
 import { ADV, useMode } from "@/lib/mode";
 import { useReaderState } from "./use-reader-state";
 import { AiButton } from "./ai-window";
@@ -153,6 +153,7 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
           <ThemeToggle />
           <TopPopover label="Display options" title={SITE_SIDE === "library" ? "Saved setups, swiping, offline and more" : "Saved setups, words of Jesus in red, swiping, offline and more"} icon={<SlidersIcon />}>
             <ModeControl />
+            <ColoursControl />
             {/* the whole app's zoom (hub c3ae6ef4) */}
             <div className="flex items-center justify-between gap-3">
               <span className="text-sm font-medium">Zoom</span>

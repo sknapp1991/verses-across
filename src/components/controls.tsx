@@ -10,6 +10,7 @@ import {
   FONT_MIN,
   getSettings,
   PHONE_LANDSCAPE_QUERY,
+  setPalette,
   STACK_MAX,
   STACK_MIN,
   updateSettings,
@@ -35,6 +36,7 @@ import { sideOfWork } from "@/lib/side";
 import { setMode, useMode } from "@/lib/mode";
 import { pickOneVersion } from "@/lib/mode-versions";
 import { effectiveOpenOn } from "@/lib/simple-home";
+import { PALETTE_PREVIEW, UI_PALETTES, type UiPalette } from "@/lib/palette";
 
 /** An on/off switch (a sliding pill), used for the yes/no settings. */
 export function Switch({ checked, onChange, label, hint }: { checked: boolean; onChange: (on: boolean) => void; label: React.ReactNode; hint?: React.ReactNode }) {
@@ -1233,21 +1235,84 @@ function OpenOnControl() {
   );
 }
 
-/** A small radio group of pills: one tab stop (the chosen pill), arrow keys move the choice and the focus. */
-function RadioPills<T extends string>({
+/** A palette's tiny preview (palette.ts PALETTE_PREVIEW): its page colour, its accent and two tradition dots, light or
+ * dark as the site shows now. Fixed colours, so each swatch shows its own palette whatever is in use. */
+export function PaletteSwatch({ p }: { p: UiPalette }) {
+  const { light, dark } = PALETTE_PREVIEW[p];
+  const box = (c: readonly string[], cls: string) => (
+    <span aria-hidden="true" className={`${cls} h-7 w-14 shrink-0 items-center justify-center gap-1 rounded-md ring-1 ring-line`} style={{ background: c[0] }}>
+      <span className="h-2.5 w-4 rounded-full" style={{ background: c[1] }} />
+      <span className="h-2 w-2 rounded-full" style={{ background: c[2] }} />
+      <span className="h-2 w-2 rounded-full" style={{ background: c[3] }} />
+    </span>
+  );
+  return (
+    <>
+      {box(light, "flex dark:hidden")}
+      {box(dark, "hidden dark:flex")}
+    </>
+  );
+}
+
+/** Warm, Calm, Classic as three swatch buttons (RadioPills: one tab stop, arrow keys). A pick shows at once. */
+export function ColourSwatches({ labelledBy }: { labelledBy: string }) {
+  const { uiPalette } = useSettings();
+  return (
+    <RadioPills
+      labelledBy={labelledBy}
+      value={uiPalette}
+      options={UI_PALETTES.map(
+        (p) =>
+          [
+            p,
+            <span key={p} className="flex flex-col items-center gap-1 py-1.5">
+              <PaletteSwatch p={p} />
+              {PALETTE_PREVIEW[p].name}
+            </span>,
+          ] as const,
+      )}
+      onPick={setPalette}
+      className="grid-cols-3"
+      pillClassName="min-h-11 px-1 text-sm"
+    />
+  );
+}
+
+/** "Colours" (Dec 1, src/lib/palette.ts): in Display options on a computer and in More on a phone. Per device. */
+export function ColoursControl({ showLabel = true }: { showLabel?: boolean }) {
+  const { uiPalette } = useSettings();
+  const id = useId();
+  return (
+    <div className="space-y-1.5">
+      <span id={id} className={showLabel ? "block text-sm font-medium" : "sr-only"}>
+        Colours
+      </span>
+      <ColourSwatches labelledBy={id} />
+      <p className="px-1 text-xs text-faint">{PALETTE_PREVIEW[uiPalette].hint}.</p>
+    </div>
+  );
+}
+
+/**
+ * A small radio group of pills: one tab stop (the chosen pill), arrow keys move the choice and the focus.
+ * An option's content can be more than text (the Colours swatches); `pillClassName` replaces the pills' size.
+ */
+export function RadioPills<T extends string>({
   label,
   labelledBy,
   value,
   options,
   onPick,
   className = "",
+  pillClassName = "min-h-10 px-2 text-sm",
 }: {
   label?: string;
   labelledBy?: string;
   value: T;
-  options: readonly (readonly [T, string])[];
+  options: readonly (readonly [T, React.ReactNode])[];
   onPick: (v: T) => void;
   className?: string;
+  pillClassName?: string;
 }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const at = Math.max(0, options.findIndex(([v]) => v === value));
@@ -1275,7 +1340,7 @@ function RadioPills<T extends string>({
             else return;
             e.preventDefault();
           }}
-          className={`min-h-10 rounded-lg px-2 text-sm ${value === v ? "bg-panel font-semibold text-ink shadow-sm ring-1 ring-line" : "text-muted hover:text-ink"}`}
+          className={`${pillClassName} rounded-lg ${value === v ? "bg-panel font-semibold text-ink shadow-sm ring-1 ring-line" : "text-muted hover:text-ink"}`}
         >
           {text}
         </button>

@@ -37,6 +37,7 @@ import {
   FontSizeControl,
   ZoomControl,
   LanguageColors,
+  ColoursControl,
   ModeControl,
   SavedSetups,
   ThemeToggle,
@@ -108,6 +109,12 @@ function Body({ section }: { section: string }) {
         {!only && (
           <Section id="mode" title="Mode" hint="Simple hides the study tools; Advanced shows everything.">
             <ModeControl />
+          </Section>
+        )}
+
+        {!only && (
+          <Section id="colours" title="Colours">
+            <ColoursControl showLabel={false} />
           </Section>
         )}
 

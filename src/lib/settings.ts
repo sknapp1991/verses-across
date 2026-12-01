@@ -4,10 +4,11 @@
  * components read it with useSyncExternalStore (no hydration mismatch, no effects).
  * Phase 3 extends this; later it can sync to a user account.
  */
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { STORAGE_KEY } from "./theme-script";
 import { touch } from "./stamps";
 import { deviceMode, startMode, type OpenOn, type UiMode } from "./simple-home";
+import { coloursNewsDue, startPalette, type UiPalette } from "./palette";
 
 export type ViewMode = "column" | "stacked";
 export type Theme = "light" | "dark" | "system";
@@ -149,8 +150,17 @@ export type Settings = {
   uiMode: UiMode;
   /** What "/" opens (Dec 1): Home, or the chapter left off at. null = by mode (Simple: Home; Advanced: where I left off). Per device. */
   openOn: OpenOn | null;
+  /**
+   * The colour palette (Dec 1, src/lib/palette.ts): Warm, Calm or Classic. A first visit starts on Warm; saved
+   * settings from before palettes existed start on Classic (their look does not change); a saved choice always wins.
+   * Per device, like the mode (not synced, so a new device's default can never replace a choice made elsewhere).
+   * Read before the first paint too (theme-script.ts sets html[data-palette]).
+   */
+  uiPalette: UiPalette;
+  /** The one-time "New: choose your colours" card (colours-news.tsx) has been seen or isn't for this reader. Per device. */
+  coloursNewsSeen: boolean;
 };
-export type { OpenOn, UiMode };
+export type { OpenOn, UiMode, UiPalette };
 
 export const FONT_MIN = 10;
 export const FONT_MAX = 32;
@@ -228,6 +238,8 @@ const DEFAULTS: Settings = {
   activeSetup: null,
   uiMode: "advanced",
   openOn: null,
+  uiPalette: "warm",
+  coloursNewsSeen: true,
 };
 
 const num = (v: unknown, lo: number, hi: number) =>
@@ -252,7 +264,7 @@ function read(): Settings {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     // A first visit: the mode by the device (the pre-paint script, theme-script.ts, uses the same rule)
-    if (!raw) return { ...DEFAULTS, uiMode: firstVisitMode() };
+    if (!raw) return { ...DEFAULTS, uiMode: firstVisitMode(), uiPalette: startPalette(null), coloursNewsSeen: !coloursNewsDue(null) };
     const p = JSON.parse(raw) as Partial<Settings>;
     return {
       appZoom: typeof p.appZoom === "number" ? Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(p.appZoom / 5) * 5)) : 100,
@@ -311,9 +323,12 @@ function read(): Settings {
       activeSetup: typeof p.activeSetup === "string" ? p.activeSetup : null,
       uiMode: startMode(p, "advanced"),
       openOn: (["home", "resume"] as const).find((x) => x === (p as { openOn?: unknown }).openOn) ?? null,
+      uiPalette: startPalette(p),
+      coloursNewsSeen: !coloursNewsDue(p),
     };
   } catch {
-    return DEFAULTS;
+    // (storage unreadable or broken: the pre-paint script sets no palette either, which shows Classic)
+    return { ...DEFAULTS, uiPalette: "classic" };
   }
 }
 
@@ -341,6 +356,11 @@ export function updateSettings(patch: Partial<Settings>, fromSync = false) {
   listeners.forEach((l) => l());
 }
 
+/** Picks a colour palette; picking one anywhere also counts as having seen the "choose your colours" card. */
+export function setPalette(uiPalette: UiPalette) {
+  updateSettings({ uiPalette, coloursNewsSeen: true });
+}
+
 function subscribe(l: () => void) {
   listeners.add(l);
   const onStorage = (e: StorageEvent) => {
@@ -358,6 +378,20 @@ function subscribe(l: () => void) {
 
 export function useSettings(): Settings {
   return useSyncExternalStore(subscribe, snapshot, () => DEFAULTS);
+}
+
+const noSubscribe = () => () => {};
+/**
+ * Keeps html[data-palette] in step with the setting (a pick, another tab, a restore). The first paint already has it
+ * (theme-script.ts); nothing is set until the page is in the browser, so the server's default never shows for a moment.
+ * Used by app-shell.tsx and the Study lab's theme-toggle.tsx, beside the dark class.
+ */
+export function usePaletteSync() {
+  const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
+  const { uiPalette } = useSettings();
+  useEffect(() => {
+    if (mounted) document.documentElement.setAttribute("data-palette", uiPalette);
+  }, [mounted, uiPalette]);
 }
 
 const mediaSubscribers = new Map<string, (l: () => void) => () => void>();

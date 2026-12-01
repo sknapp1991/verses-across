@@ -47,6 +47,7 @@ import { useSpeech } from "@/lib/speech";
 import { gestureLock, useChapterSwipe, useScrollIdle, type SwipeHint } from "./use-chapter-swipe";
 import { sideOfWork } from "@/lib/side";
 import { SimilarBooks } from "./similar-books";
+import { ColoursNewsAtChapterEnd } from "./colours-news";
 import { FROM_HOME } from "./page-chrome";
 import { ShowNotesButton, VersionNote } from "./version-note";
 
@@ -704,6 +705,8 @@ export function ReaderView() {
 
       <div ref={chapterEnd} className={column ? "sticky left-0 w-[100cqw]" : ""}>
         {allLoaded && <StudiedBox bookRef={ref} title={title} />}
+        {/* the one-time "choose your colours" card may show once this end of the chapter is in view (never mid-chapter) */}
+        {allLoaded && <ColoursNewsAtChapterEnd key={chapterId} />}
         {/* the end of a Library book: books like it */}
         {allLoaded && sideOfWork(ref.work) === "library" && ref.chapter === (findBook(ref.work, ref.book)?.chapters ?? 0) && <SimilarBooks work={ref.work} />}
         <ChapterNav prev={prev} next={next} versions={versions} />

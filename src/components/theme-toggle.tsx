@@ -1,7 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
-import { themeIsDark, updateSettings, useMediaQuery, useSettings } from "@/lib/settings";
+import { themeIsDark, updateSettings, useMediaQuery, usePaletteSync, useSettings } from "@/lib/settings";
 import { MoonIcon, SunIcon } from "./icons";
 
 /**
@@ -18,6 +18,7 @@ export function ThemeToggle() {
   const { theme } = useSettings();
   const osDark = useMediaQuery("(prefers-color-scheme: dark)");
   const dark = themeIsDark(theme, osDark);
+  usePaletteSync(); // and the colour palette, html[data-palette], likewise
   useEffect(() => {
     if (mounted) document.documentElement.classList.toggle("dark", dark);
   }, [mounted, dark]);

@@ -3,7 +3,7 @@ import { ProgressGlyph } from "./trophy-icon";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SITE_NAME } from "@/lib/site";
 import { BackupNudge } from "./backup-nudge";
-import { themeIsDark, updateSettings, useMediaQuery, useSettings, WIDE_QUERY } from "@/lib/settings";
+import { themeIsDark, updateSettings, useMediaQuery, usePaletteSync, useSettings, WIDE_QUERY } from "@/lib/settings";
 import { Modal } from "./modal";
 import { Sidebar } from "./sidebar";
 import { TopBar } from "./top-bar";
@@ -19,6 +19,7 @@ import { DownloadsDialog } from "./downloads-dialog";
 import { Tour } from "./tour";
 import { GroupInvite, GroupsPanel } from "./groups-section";
 import { InstallCard } from "./install-app";
+import { ColoursNews } from "./colours-news";
 import { AiWindow } from "./ai-window";
 import { closePanel, LIBRARY_EVENT, openPanel, openSheet, selectXref, setSplit, useUi, type PanelId } from "@/lib/ui-store";
 import { closeXref, XrefDockPanel } from "./xref-panel";
@@ -31,6 +32,7 @@ import { useModeSync, useSimpleHides } from "@/lib/mode";
 /** Keeps the <html> dark class in sync with the saved theme (and the OS when "system"), and the app's Zoom (--zoom). */
 function useThemeSync() {
   const { theme, appZoom } = useSettings();
+  usePaletteSync(); // the colour palette, html[data-palette] (settings.ts)
   useEffect(() => {
     const root = document.documentElement;
     if (appZoom === 100) root.style.removeProperty("--zoom");
@@ -118,6 +120,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <Tour />
       <GroupInvite />
       <InstallCard />
+      <ColoursNews />
 
       {toast && <Toast key={toast.id} text={toast.text} />}
 

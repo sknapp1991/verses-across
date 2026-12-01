@@ -12,7 +12,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { FROM_HOME, HOME_RETURN } from "./page-chrome";
-import { DEFAULT_VERSIONS, catalog, chapterTitle, findBook, readHref, type BookRef } from "@/lib/catalog";
+import { DEFAULT_VERSIONS, catalog, chapterTitle, findBook, readHref, serverReadHref, type BookRef } from "@/lib/catalog";
 import { lastRead } from "@/lib/last-read";
 import { getSettings } from "@/lib/settings";
 import { OTHER_NAME, OTHER_ORIGIN, SITE_NAME, SITE_SIDE } from "@/lib/site";
@@ -27,6 +27,8 @@ import { homeLine } from "@/lib/simple-home";
 import { openGroupChat, openJoinWithCode } from "./groups-section";
 import { useGroupsUnread } from "@/lib/group-unread";
 import { SuggestionsTile } from "./home-suggestions";
+import { traditionTag } from "@/lib/palette";
+import { requestColoursNews } from "./colours-news";
 
 const library = SITE_SIDE === "library";
 const noSubscribe = () => () => {};
@@ -201,6 +203,49 @@ function SisterCard() {
   );
 }
 
+/**
+ * Explore (Dec 1, with the colour palettes): four traditions as tiles in their own colour with their two-letter tag
+ * (palette.ts TRADITIONS). Shown with the Warm and Calm palettes only (globals.css .trad-explore), so Classic's Home is
+ * as it was. Each opens the tradition's first book at chapter 1.
+ */
+const EXPLORE: { trad: string; name: string; sub: string; ref: BookRef }[] = [
+  { trad: "christianity", name: "Christianity", sub: "Bible", ref: { work: "bible", book: "gen", chapter: 1 } },
+  { trad: "judaism", name: "Judaism", sub: "Torah", ref: { work: "tanakh", book: "gen", chapter: 1 } },
+  { trad: "islam", name: "Islam", sub: "Qur'an", ref: { work: "quran", book: "quran", chapter: 1 } },
+  { trad: "buddhism", name: "Buddhism", sub: "Dhammapada", ref: { work: "dhammapada", book: "dhp", chapter: 1 } },
+];
+function ExploreRow() {
+  // The server's address first (the same on hydration); once in the browser, with this reader's saved versions and
+  // Simple mode's shorter address (readHref).
+  const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
+  const href = (ref: BookRef) => (mounted ? readHref(ref, getSettings().versions[ref.work] ?? DEFAULT_VERSIONS[ref.work]) : serverReadHref(ref, DEFAULT_VERSIONS[ref.work]));
+  return (
+    <section aria-labelledby="home-explore" className="trad-explore mt-6">
+      <h2 id="home-explore" className="px-1 text-xs font-semibold uppercase tracking-wide text-faint">
+        Explore
+      </h2>
+      <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {EXPLORE.map((t) => (
+          <Link
+            key={t.trad}
+            href={href(t.ref)}
+            data-trad={t.trad}
+            className="trad-tile flex min-h-24 flex-col justify-between gap-2 rounded-2xl border border-line bg-raised p-3 shadow-sm outline-none"
+          >
+            <span className="trad-tag" aria-hidden="true">
+              {traditionTag(t.trad)}
+            </span>
+            <span>
+              <span className="block font-semibold leading-tight text-ink">{t.name}</span>
+              <span className="trad-sub block text-sm text-muted">{t.sub}</span>
+            </span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function HomePage() {
   const { simple } = useMode();
   // Read once on the client (the server can't know this device's reading).
@@ -223,6 +268,8 @@ export function HomePage() {
       live = false;
     };
   }, [last]);
+  // The one-time "New: choose your colours" card may show here (colours-news.tsx decides whether it's due).
+  useEffect(() => requestColoursNews("home"), []);
   // Coming back from a page a tile opened lands where the home page was scrolled (ticket ff8c9d5b).
   const scroller = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -272,6 +319,7 @@ export function HomePage() {
             </div>
           )}
         </div>
+        {!library && <ExploreRow />}
         {/* dense: a single tile moves up into a hole left before a wide one, so no gaps show (hub 64e1ba05) */}
         <div className="mt-6 grid grid-flow-row-dense grid-cols-1 gap-3 sm:grid-cols-2">
           {library ? (

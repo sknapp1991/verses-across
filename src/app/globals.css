@@ -48,8 +48,28 @@ html { touch-action: manipulation; }
   --color-trad: var(--trad);
   --color-trad-soft: var(--trad-soft);
   --color-heard: var(--heard);
+  /* Colour palettes (Dec 1): the accent as small text, the "today" amber, and a tradition's hue (set by data-trad) */
+  --color-accent-text: var(--accent-text);
+  --color-glow: var(--glow);
+  --color-glow-soft: var(--glow-soft);
+}
+/* A tradition's hue is set on the row or tile itself ([data-trad], below), not on <html>: inline, so the utilities
+   (bg-tc, text-tc…) read var(--tc) where they are used. */
+@theme inline {
+  --color-tc: var(--tc);
+  --color-tc-soft: var(--tc-soft);
+  --color-tc-on: var(--tc-on);
 }
 
+/* Colour palettes (src/lib/palette.ts; html[data-palette], set before the first paint by theme-script.ts).
+   Classic = the two blocks below (:root and .dark), exactly as before palettes: they also apply with no data-palette
+   (storage unreadable, or no JavaScript). Classic's --faint (#8d877d light, #847c70 dark) is under 4.5:1 for small
+   text; it is kept as it was on purpose (Classic must not change). Warm and Calm fix it (their blocks further down).
+   New with palettes, in all three: --accent-text (the accent as small text; Classic's a step darker than its accent so
+   it passes AA on panel), --glow and --glow-soft (the "today" amber). Warm and Calm override every colour token here
+   (not --whisper, --name-l or --reader-size), light and dark (html[data-palette].dark: the dark class is always on
+   <html>), and add the tradition hues (--t-*). The browser's theme colour and the app manifest stay Classic for now.
+   Checked by scripts/check-contrast.mts. */
 :root {
   --paper: #fbfaf7;
   --panel: #f3f1ec;
@@ -66,6 +86,9 @@ html { touch-action: manipulation; }
   --trad: #c2410c;
   --trad-soft: #ffedd5;
   --heard: #0f766e; /* study groups: the "heard" bar beside the accent "read" bar */
+  --accent-text: #92400e; /* (new with palettes: the accent as small text, a step darker so it passes AA on panel too) */
+  --glow: #b45309;
+  --glow-soft: #fdf1df;
   --reader-size: 18px;
   color-scheme: light;
 }
@@ -86,8 +109,306 @@ html { touch-action: manipulation; }
   --trad: #fb923c;
   --trad-soft: #3a1f0b;
   --heard: #2dd4bf;
+  --accent-text: #f59e0b;
+  --glow: #f59e0b;
+  --glow-soft: #3a2a10;
   color-scheme: dark;
 }
+
+/* Warm and Calm (Skylar, Dec 1; from the palette designs, contrast checked by scripts/check-contrast.mts). */
+/* Warm and vivid (warm), light */
+html[data-palette="warm"] {
+  --paper: #faf6ee;
+  --panel: #f3ecdf;
+  --raised: #ffffff;
+  --ink: #1f1b16;
+  --muted: #5a5246;
+  --faint: #6e665a; /* AA (4.5:1) on paper, panel and raised */
+  --line: #e6dccb;
+  --accent: #0e6168;
+  --accent-ink: #ffffff;
+  --accent-soft: #dff0ee;
+  --accent-text: #0b5056;
+  --glow: #b45309;
+  --glow-soft: #fdeed8;
+  --trad: #a34a08; /* (the design's --glow, a step darker: the traditions row uses it as small text, AA) */
+  --trad-soft: #fdeed8;
+  --heard: #b45309;
+  --t-wine: #a3123a;
+  --t-wine-soft: #fde7ec;
+  --t-wine-on: #ffffff;
+  --t-blue: #1d4fd7;
+  --t-blue-soft: #e5edff;
+  --t-blue-on: #ffffff;
+  --t-green: #047556;
+  --t-green-soft: #ddf5ec;
+  --t-green-on: #ffffff;
+  --t-orange: #b93f0b;
+  --t-orange-soft: #ffeadb;
+  --t-orange-on: #ffffff;
+  --t-violet: #6d32d8;
+  --t-violet-soft: #efe8ff;
+  --t-violet-on: #ffffff;
+  --t-magenta: #9b1aa8;
+  --t-magenta-soft: #fbe6fd;
+  --t-magenta-on: #ffffff;
+  --t-ochre: #8a5a06;
+  --t-ochre-soft: #fbf0d6;
+  --t-ochre-on: #ffffff;
+  --t-sky: #03669e;
+  --t-sky-soft: #e0f1fb;
+  --t-sky-on: #ffffff;
+  --t-olive: #4b6e0f;
+  --t-olive-soft: #ecf5dc;
+  --t-olive-on: #ffffff;
+  --t-slate: #475569;
+  --t-slate-soft: #e9edf2;
+  --t-slate-on: #ffffff;
+}
+
+/* Warm and vivid (warm), dark */
+html[data-palette="warm"].dark {
+  --paper: #16130f;
+  --panel: #1e1a15;
+  --raised: #27221b;
+  --ink: #efe8dc;
+  --muted: #bdb3a3;
+  --faint: #a0968a; /* AA (4.5:1) on paper, panel and raised */
+  --line: #3b3429;
+  --accent: #4fc9bd;
+  --accent-ink: #06201f;
+  --accent-soft: #123230;
+  --accent-text: #6fd8cd;
+  --glow: #f5a524;
+  --glow-soft: #3a2a10;
+  --trad: #f5a524;
+  --trad-soft: #3a2a10;
+  --heard: #f5a524;
+  --t-wine: #fb7a95;
+  --t-wine-soft: #3d1520;
+  --t-wine-on: #1f0a10;
+  --t-blue: #8fb0ff;
+  --t-blue-soft: #18234a;
+  --t-blue-on: #0a1230;
+  --t-green: #3fd19f;
+  --t-green-soft: #0f3127;
+  --t-green-on: #05201a;
+  --t-orange: #fb9550;
+  --t-orange-soft: #3d2010;
+  --t-orange-on: #241005;
+  --t-violet: #bba4ff;
+  --t-violet-soft: #2a1f4a;
+  --t-violet-on: #150c30;
+  --t-magenta: #ee9ef7;
+  --t-magenta-soft: #3a1640;
+  --t-magenta-on: #200826;
+  --t-ochre: #e8be5a;
+  --t-ochre-soft: #352a10;
+  --t-ochre-on: #1f1704;
+  --t-sky: #6cc8f5;
+  --t-sky-soft: #0f2c3d;
+  --t-sky-on: #04182a;
+  --t-olive: #a9d75a;
+  --t-olive-soft: #22300f;
+  --t-olive-on: #121c04;
+  --t-slate: #c3cede;
+  --t-slate-soft: #252b35;
+  --t-slate-on: #0f141c;
+}
+
+/* Calm and modern (calm), light */
+html[data-palette="calm"] {
+  --paper: #f9f9f7;
+  --panel: #f1f1ee;
+  --raised: #ffffff;
+  --ink: #17181b;
+  --muted: #50525a;
+  --faint: #6b6d75; /* AA (4.5:1) on paper, panel and raised */
+  --line: #e3e3e0;
+  --accent: #4535c9;
+  --accent-ink: #ffffff;
+  --accent-soft: #eeedfd;
+  --accent-text: #3d2fb5;
+  --glow: #c2620a;
+  --glow-soft: #fdf0e1;
+  --trad: #a34a08; /* (the design's --glow, a step darker: the traditions row uses it as small text, AA) */
+  --trad-soft: #fdf0e1;
+  --heard: #2c7258;
+  --t-wine: #a4304e;
+  --t-wine-soft: #f8e9ed;
+  --t-wine-on: #ffffff;
+  --t-blue: #2f5bb8;
+  --t-blue-soft: #e9eff9;
+  --t-blue-on: #ffffff;
+  --t-green: #2c7258;
+  --t-green-soft: #e5f2ec;
+  --t-green-on: #ffffff;
+  --t-orange: #ab4d1f;
+  --t-orange-soft: #f9ece4;
+  --t-orange-on: #ffffff;
+  --t-violet: #6a4bb5;
+  --t-violet-soft: #f0ebf9;
+  --t-violet-on: #ffffff;
+  --t-magenta: #94397f;
+  --t-magenta-soft: #f6e9f3;
+  --t-magenta-on: #ffffff;
+  --t-ochre: #80601a;
+  --t-ochre-soft: #f6f0e0;
+  --t-ochre-on: #ffffff;
+  --t-sky: #2a6a8f;
+  --t-sky-soft: #e5f0f6;
+  --t-sky-on: #ffffff;
+  --t-olive: #56692a;
+  --t-olive-soft: #eef2e3;
+  --t-olive-on: #ffffff;
+  --t-slate: #53606f;
+  --t-slate-soft: #ebeef1;
+  --t-slate-on: #ffffff;
+}
+
+/* Calm and modern (calm), dark */
+html[data-palette="calm"].dark {
+  --paper: #0f1013;
+  --panel: #16171b;
+  --raised: #1d1f24;
+  --ink: #ececef;
+  --muted: #a4a5ad;
+  --faint: #8e9099; /* AA (4.5:1) on paper, panel and raised */
+  --line: #2b2d33;
+  --accent: #a8b1ff;
+  --accent-ink: #14163a;
+  --accent-soft: #23264a;
+  --accent-text: #b4bcff;
+  --glow: #f0a85a;
+  --glow-soft: #33240f;
+  --trad: #f0a85a;
+  --trad-soft: #33240f;
+  --heard: #8fd2b5;
+  --t-wine: #ef9cb0;
+  --t-wine-soft: #3a1c25;
+  --t-wine-on: #1f0c12;
+  --t-blue: #9db9ef;
+  --t-blue-soft: #1b2740;
+  --t-blue-on: #0c1528;
+  --t-green: #8fd2b5;
+  --t-green-soft: #16302a;
+  --t-green-on: #081c16;
+  --t-orange: #eeaa84;
+  --t-orange-soft: #3a2418;
+  --t-orange-on: #221208;
+  --t-violet: #bfa9ef;
+  --t-violet-soft: #2a2240;
+  --t-violet-on: #160f2a;
+  --t-magenta: #e4a3d4;
+  --t-magenta-soft: #36202f;
+  --t-magenta-on: #1e0c19;
+  --t-ochre: #dcc07e;
+  --t-ochre-soft: #322a17;
+  --t-ochre-on: #1c1608;
+  --t-sky: #8fc6e5;
+  --t-sky-soft: #16293a;
+  --t-sky-on: #081824;
+  --t-olive: #bccf8e;
+  --t-olive-soft: #262d18;
+  --t-olive-on: #13190a;
+  --t-slate: #bac4d0;
+  --t-slate-soft: #252a31;
+  --t-slate-on: #10141a;
+}
+
+/* Tradition -> hue (palette.ts TRADITIONS; the test checks the two agree). Set data-trad on a row or tile, then use
+   var(--tc), var(--tc-soft) and var(--tc-on). Classic defines no --t-* hues and shows no tradition colours. */
+[data-trad="christianity"] { --tc: var(--t-wine); --tc-soft: var(--t-wine-soft); --tc-on: var(--t-wine-on); } /* Ch */
+[data-trad="judaism"] { --tc: var(--t-blue); --tc-soft: var(--t-blue-soft); --tc-on: var(--t-blue-on); } /* Ju */
+[data-trad="islam"] { --tc: var(--t-green); --tc-soft: var(--t-green-soft); --tc-on: var(--t-green-on); } /* Is */
+[data-trad="hinduism"] { --tc: var(--t-orange); --tc-soft: var(--t-orange-soft); --tc-on: var(--t-orange-on); } /* Hi */
+[data-trad="yoga"] { --tc: var(--t-violet); --tc-soft: var(--t-violet-soft); --tc-on: var(--t-violet-on); } /* Yo */
+[data-trad="buddhism"] { --tc: var(--t-ochre); --tc-soft: var(--t-ochre-soft); --tc-on: var(--t-ochre-on); } /* Bu */
+[data-trad="sikhism"] { --tc: var(--t-sky); --tc-soft: var(--t-sky-soft); --tc-on: var(--t-sky-on); } /* Si */
+[data-trad="jainism"] { --tc: var(--t-olive); --tc-soft: var(--t-olive-soft); --tc-on: var(--t-olive-on); } /* Ja */
+[data-trad="zoroastrianism"] { --tc: var(--t-magenta); --tc-soft: var(--t-magenta-soft); --tc-on: var(--t-magenta-on); } /* Zo */
+[data-trad="bahai"] { --tc: var(--t-slate); --tc-soft: var(--t-slate-soft); --tc-on: var(--t-slate-on); } /* Ba */
+[data-trad="taoism"] { --tc: var(--t-green); --tc-soft: var(--t-green-soft); --tc-on: var(--t-green-on); } /* Ta */
+[data-trad="confucianism"] { --tc: var(--t-ochre); --tc-soft: var(--t-ochre-soft); --tc-on: var(--t-ochre-on); } /* Co */
+[data-trad="shinto"] { --tc: var(--t-wine); --tc-soft: var(--t-wine-soft); --tc-on: var(--t-wine-on); } /* Sh */
+[data-trad="african"] { --tc: var(--t-orange); --tc-soft: var(--t-orange-soft); --tc-on: var(--t-orange-on); } /* Af */
+[data-trad="indigenous"] { --tc: var(--t-olive); --tc-soft: var(--t-olive-soft); --tc-on: var(--t-olive-on); } /* In */
+[data-trad="secular"] { --tc: var(--t-slate); --tc-soft: var(--t-slate-soft); --tc-on: var(--t-slate-on); } /* Ph */
+[data-trad="greco-roman"] { --tc: var(--t-violet); --tc-soft: var(--t-violet-soft); --tc-on: var(--t-violet-on); } /* Gr */
+[data-trad="european"] { --tc: var(--t-sky); --tc-soft: var(--t-sky-soft); --tc-on: var(--t-sky-on); } /* Eu */
+[data-trad="ancient-near-east"] { --tc: var(--t-ochre); --tc-soft: var(--t-ochre-soft); --tc-on: var(--t-ochre-on); } /* An */
+[data-trad="psychology"] { --tc: var(--t-blue); --tc-soft: var(--t-blue-soft); --tc-on: var(--t-blue-on); } /* Ps */
+
+/* Tradition colours in use (Warm and Calm only; Classic shows none): the two-letter tag beside a tradition's name in
+   the library menu and on Home's Explore tiles. Warm: a solid badge. Calm: a soft tint with coloured letters (and a
+   thin strip under a tile). Scripture text is never recoloured. */
+.trad-tag {
+  display: none;
+}
+html[data-palette="warm"] .trad-tag,
+html[data-palette="calm"] .trad-tag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+html[data-palette="warm"] .trad-tag {
+  background: var(--tc);
+  color: var(--tc-on);
+}
+html[data-palette="calm"] .trad-tag {
+  background: var(--tc-soft);
+  color: var(--tc);
+}
+/* Home's Explore row (home-page.tsx): only with Warm or Calm, so Classic's Home is as it was. */
+html:not([data-palette="warm"]):not([data-palette="calm"]) .trad-explore {
+  display: none;
+}
+html[data-palette="warm"] .trad-tile {
+  background: var(--tc-soft);
+  border-color: transparent;
+}
+html[data-palette="warm"] .trad-tile .trad-sub {
+  color: var(--tc);
+  font-weight: 600;
+}
+html[data-palette="calm"] .trad-tile {
+  position: relative;
+  overflow: hidden;
+}
+html[data-palette="calm"] .trad-tile::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--tc);
+  opacity: 0.85;
+}
+.trad-tile:hover,
+.trad-tile:focus-visible {
+  border-color: var(--accent);
+}
+/* (Warm: the tile is tinted, with no border of its own: the ring takes the tradition's colour) */
+html[data-palette="warm"] .trad-tile:hover,
+html[data-palette="warm"] .trad-tile:focus-visible {
+  border-color: var(--tc);
+}
+
+/* The one-time "New: choose your colours" card (colours-news.tsx): slides up (not with reduced motion: the rule
+   further down switches every animation off). */
+@keyframes news-in {
+  from { opacity: 0; transform: translateY(16px); }
+}
+.news-card { animation: news-in 220ms ease-out; }
 
 html,
 body {
