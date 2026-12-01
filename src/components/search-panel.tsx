@@ -612,15 +612,19 @@ function groupHits(work: string | null, hits: VerseHit[]): RelGroup[] {
     (byBook.get(k) ?? byBook.set(k, []).get(k)!).push(h);
   }
   const rels: RelGroup[] = [];
+  // A book on two shelves (1 Enoch: Apocrypha and the Ethiopian Orthodox canon) shows its hits once, under the first.
+  const placed = new Set<string>();
   for (const r of catalog.religions) {
     const rel: RelGroup = { id: r.id, name: r.name, collections: [], count: 0 };
     for (const c of r.collections) {
       const coll: CollGroup = { id: `${r.id}/${c.id}`, name: c.name, books: [], count: 0 };
       for (const it of c.items) {
         if (work && it.work !== work) continue;
-        const list = byBook.get(`${it.work}/${it.id}`);
+        const key = `${it.work}/${it.id}`;
+        const list = byBook.get(key);
         const entry = list && findBook(it.work!, it.id);
-        if (!list || !entry) continue;
+        if (!list || !entry || placed.has(key)) continue;
+        placed.add(key);
         list.sort((a, b) => a.chapter - b.chapter || verseNum(a.v) - verseNum(b.v) || a.v.localeCompare(b.v));
         coll.books.push({ entry, hits: list });
         coll.count += list.length;

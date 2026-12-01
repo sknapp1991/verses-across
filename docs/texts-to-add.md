@@ -13,6 +13,10 @@ Nov 23; the standing rule is Chrome, one book a day), so their sizes are estimat
 **Licence basis used:** US public domain = published before 1931 (1930 works entered the US public domain on Jan 1 2026),
 or released as PD/CC0/CC BY/CC BY-SA/MIT. Anything else is flagged.
 
+**TODO (ET batch 1, Nov 30 2026):** Didascalia (Harden 1920): held; needs the ~25 unreadable OCR passages retyped from
+the page images (archive.org cu31924096083336) or replaced with Platt 1834 where it overlaps. (The import is on disk:
+`data/texts/didascalia/`, `scripts/import-ethiopian.ts didascalia`; it is out of `data/catalog.json` until then.)
+
 ---
 
 ## 1. Inventory

@@ -185,8 +185,9 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const progressOf = (list: { work?: string; id: string; chapters?: number; status?: string }[]) => {
     let done = 0;
     let total = 0;
+    const seen = new Set<string>(); // a book on two shelves (1 Enoch) counts once in a tradition's total
     for (const i of list)
-      if (i.work && i.chapters && i.status !== "coming-soon") {
+      if (i.work && i.chapters && i.status !== "coming-soon" && !seen.has(`${i.work}/${i.id}`) && seen.add(`${i.work}/${i.id}`)) {
         total += i.chapters;
         done += Math.min(i.chapters, studiedPerBook.get(`${i.work}/${i.id}`) ?? 0);
       }
@@ -263,6 +264,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               <li key={it.id}>
                 <ItemRow
                   item={it}
+                  sub={it.note}
                   open={isOpen(`b:${it.work}/${it.id}`)}
                   onToggle={() => toggle(`b:${it.work}/${it.id}`)}
                   current={ref}
@@ -605,7 +607,11 @@ function BookRow({
         )}
         <span className="min-w-0 flex-1">
           <span className="block truncate">{item.name}</span>
-          {sub && <span className="block truncate text-xs font-normal text-faint">{sub}</span>}
+          {sub && (
+            <span className="block truncate text-xs font-normal text-faint" title={sub}>
+              {sub}
+            </span>
+          )}
         </span>
         {studied.size > 0 && (
           <span

@@ -137,6 +137,26 @@ conversion its editor says doesn't line up with the book.
 - **Gospel of Thomas** – Mark M. Mattison's translation from the Coptic, which he committed to the
   public domain (gospels.net/thomas), 114 sayings (`scripts/import-thomas.ts`).
 
+## Ethiopian Orthodox canon, batch 1 (Christianity, added Nov 30 2026, `scripts/import-ethiopian.ts`)
+
+A shelf section beside the Apocrypha with two groups, for books canonical in the Ethiopian and Eritrean Orthodox
+churches. *Old Testament additions*: 1 Enoch (the Charles text above), Jubilees, 4 Ezra (= 2 Esdras), the Prayer of
+Manasseh and 3 Ezra (= 1 Esdras). *Broader New Testament*: the Book of the Covenant (Testament of Our Lord; Epistle
+of the Apostles).
+- **Jubilees** – R. H. Charles' translation from the Ethiopic (London: A. & C. Black, 1902; SPCK, 1917), public
+  domain; transcription from the Internet Sacred Text Archive (archive.sacred-texts.com/bib/jub/). 50 chapters with
+  his verse numbers; his footnotes, margin dates and daggers are left out.
+- **2 Esdras and the Prayer of Manasseh** – from the World English Bible edition with the deuterocanon (eng-web,
+  public domain), imported like the other WEB Apocrypha (`scripts/import-ebible.ts web`).
+- **The Testament of Our Lord** – translated from the Syriac by James Cooper and Arthur John Maclean (Edinburgh:
+  T. & T. Clark, 1902), public domain; the OCR text of the Internet Archive scan (cu31924029296170), cleaned of
+  page heads, footnotes and OCR slips. The Ethiopic version is related to this Syriac one, not identical.
+- **The Epistle of the Apostles** – M. R. James, *The Apocryphal New Testament* (Oxford: Clarendon Press, 1924),
+  public domain; transcription from Early Christian Writings. The Galilee discourse that opens part 2 of the Book of
+  the Covenant is not included yet.
+- **The Ethiopic Didascalia** (J. M. Harden, SPCK 1920, public domain) is imported but held back from the site: its
+  OCR text has too many unreadable passages (see docs/texts-to-add.md).
+
 ## Mishnah (Judaism, added Nov 2026)
 
 All six orders, 63 tractates, via Sefaria's API (`scripts/import-mishnah.ts`):

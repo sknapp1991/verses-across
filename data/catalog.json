@@ -12,6 +12,9 @@
     { "id": "hyp", "name": "Hatha Yoga Pradipika", "versification": "hyp" },
     { "id": "enoch", "name": "1 Enoch", "versification": "enoch" },
     { "id": "thomas", "name": "Gospel of Thomas", "versification": "thomas" },
+    { "id": "jubilees", "name": "Jubilees", "versification": "jubilees" },
+    { "id": "testament-of-our-lord", "name": "Testament of Our Lord", "versification": "testament-of-our-lord" },
+    { "id": "epistle-apostles", "name": "Epistle of the Apostles", "versification": "epistle-apostles" },
     { "id": "mishnah", "name": "Mishnah", "versification": "mishnah" },
     { "id": "talmud", "name": "Talmud Bavli", "versification": "talmud" },
     { "id": "hadith", "name": "Hadith", "versification": "hadith" },
@@ -458,6 +461,58 @@
       "attribution": "Translated by Mark M. Mattison, public domain (gospels.net).",
       "sourceUrl": "https://www.gospels.net/thomas",
       "licensed": false, "versification": "thomas"
+    },
+    {
+      "id": "charles-jub",
+      "work": "jubilees",
+      "abbr": "Charles",
+      "name": "The Book of Jubilees (R. H. Charles)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1917,
+      "yearNote": "Charles' translation of 1902, reprinted by SPCK in 1917",
+      "translator": "R. H. Charles, from the Ethiopic",
+      "license": "Public Domain",
+      "licenseNote": "Canon status: canonical in the Ethiopian and Eritrean Orthodox churches and among the Beta Israel (Ethiopian Jews); for others, pseudepigrapha. The 50 chapters with Charles' verse numbers; the Prologue is chapter 1's note and his section headings are the chapter titles. His footnotes, the margin dates (Anno Mundi) and the daggers marking doubtful words are left out; his brackets are kept. A few verse numbers lost or misprinted in the transcription are restored from its own marks (e.g. 3:23 printed \"32\", 13:13 printed \"11\", 25:10 printed \"19\").",
+      "attribution": "The Book of Jubilees, translated from the Ethiopic by R. H. Charles (London: A. & C. Black, 1902; SPCK, 1917), public domain; transcription from the Internet Sacred Text Archive.",
+      "sourceUrl": "https://sacred-texts.com/bib/jub/index.htm",
+      "licensed": false,
+      "versification": "jubilees"
+    },
+    {
+      "id": "cooper-maclean",
+      "work": "testament-of-our-lord",
+      "abbr": "Cooper & Maclean",
+      "name": "The Testament of Our Lord (Cooper & Maclean)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1902,
+      "translator": "James Cooper and Arthur John Maclean, from the Syriac",
+      "license": "Public Domain",
+      "licenseNote": "Canon status: canonical in the Ethiopian and Eritrean Orthodox churches as part 1 of the Book of the Covenant (Mäshafä Kidan); for others, a church order. Translated from the Syriac version; the Ethiopic is related, not identical. Books I and II in the translators' chapters, one verse per paragraph; each Book's title (and Book I's opening, before chapter 1) is chapter 1's note, and the chapter headings are the chapter titles. Their introduction, notes and footnotes are left out. From the OCR text of the archive.org scan, cleaned of page heads, footnotes and footnote numbers, line-break hyphens and common OCR letter slips; some OCR errors may remain.",
+      "attribution": "The Testament of Our Lord, translated into English from the Syriac by James Cooper and Arthur John Maclean (Edinburgh: T. & T. Clark, 1902), public domain; text from the Internet Archive (Cornell University Library copy).",
+      "sourceUrl": "https://archive.org/details/cu31924029296170",
+      "licensed": false,
+      "versification": "testament-of-our-lord"
+    },
+    {
+      "id": "james-epap",
+      "work": "epistle-apostles",
+      "abbr": "James",
+      "name": "The Epistle of the Apostles (M. R. James)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1924,
+      "translator": "M. R. James, after Schmidt's and Guerrier's editions of the Ethiopic and Coptic",
+      "license": "Public Domain",
+      "licenseNote": "Canon status: canonical in the Ethiopian and Eritrean Orthodox churches within part 2 of the Book of the Covenant (Mäshafä Kidan); for others, New Testament apocrypha. The Galilee discourse that opens part 2 is not included yet. James's 51 chapters, one verse per paragraph; his variant readings in brackets (\"(sent me, Eth.)\") are kept, his notes on where the Coptic and Latin copies break off are left out.",
+      "attribution": "The Epistle of the Apostles, from The Apocryphal New Testament, translated by M. R. James (Oxford: Clarendon Press, 1924), pp. 485–503, public domain; transcription from Early Christian Writings.",
+      "sourceUrl": "https://www.earlychristianwritings.com/text/apostolorum.html",
+      "licensed": false,
+      "versification": "epistle-apostles"
     },
     {
       "id": "kulp", "work": "mishnah", "abbr": "Kulp", "name": "Mishnah Yomit (Dr. Joshua Kulp)",
@@ -2436,12 +2491,36 @@
             { "id": "1ma", "name": "1 Maccabees", "work": "bible", "chapters": 16 },
             { "id": "2ma", "name": "2 Maccabees", "work": "bible", "chapters": 15 },
             { "id": "1es", "name": "1 Esdras", "work": "bible", "chapters": 9 },
+            { "id": "2es", "name": "2 Esdras", "work": "bible", "chapters": 16 },
+            { "id": "man", "name": "Prayer of Manasseh", "work": "bible", "chapters": 1, "chapterName": "Prayer of Manasseh" },
             { "id": "sus", "name": "Susanna", "work": "bible", "chapters": 1 },
             { "id": "bel", "name": "Bel and the Dragon", "work": "bible", "chapters": 1 },
             { "id": "3ma", "name": "3 Maccabees", "work": "bible", "chapters": 7 },
             { "id": "4ma", "name": "4 Maccabees", "work": "bible", "chapters": 18 },
             { "id": "1en", "name": "1 Enoch", "work": "enoch", "chapters": 108 },
             { "id": "gth", "name": "Gospel of Thomas", "work": "thomas", "chapters": 1, "chapterName": "Gospel of Thomas" }
+          ]
+        },
+        {
+          "id": "ethiopian-ot",
+          "name": "Old Testament additions",
+          "section": "Ethiopian Orthodox canon",
+          "items": [
+            { "id": "1en", "name": "1 Enoch", "work": "enoch", "chapters": 108 },
+            { "id": "jub", "name": "Jubilees", "work": "jubilees", "chapters": 50 },
+            { "id": "2es", "name": "4 Ezra (2 Esdras)", "work": "bible", "chapters": 16, "note": "The Ethiopic book corresponds to 2 Esdras 3-14; chapters 1-2 and 15-16 are later additions found in Latin copies." },
+            { "id": "man", "name": "Prayer of Manasseh", "work": "bible", "chapters": 1, "chapterName": "Prayer of Manasseh" },
+            { "id": "1es", "name": "3 Ezra (1 Esdras)", "work": "bible", "chapters": 9 }
+          ]
+        },
+        {
+          "id": "ethiopian-nt",
+          "name": "Broader New Testament",
+          "section": "Ethiopian Orthodox canon",
+          "items": [
+            { "id": "tdom-1", "name": "Book of the Covenant 1: Testament of Our Lord, Book I (from the Syriac)", "work": "testament-of-our-lord", "chapters": 47, "chapterName": "Testament of Our Lord I" },
+            { "id": "tdom-2", "name": "Book of the Covenant 1: Testament of Our Lord, Book II (from the Syriac)", "work": "testament-of-our-lord", "chapters": 27, "chapterName": "Testament of Our Lord II" },
+            { "id": "epap", "name": "Book of the Covenant 2: Epistle of the Apostles", "work": "epistle-apostles", "chapters": 51, "chapterName": "Epistle of the Apostles" }
           ]
         },
         { "id": "christian-classics", "name": "Christian Classics", "items": [

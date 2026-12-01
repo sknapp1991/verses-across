@@ -51,6 +51,8 @@ export const itemSchema = z.object({
   /** Singular used before a chapter number, e.g. "Psalm" for Psalms ("Psalm 23"). */
   chapterName: z.string().optional(),
   status: z.enum(["available", "coming-soon"]).optional(),
+  /** A short note shown under the book's name on this shelf (4 Ezra: which chapters the Ethiopic book has). */
+  note: z.string().optional(),
 });
 
 export const collectionSchema = z.object({

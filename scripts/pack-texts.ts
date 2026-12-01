@@ -10,6 +10,7 @@
  */
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { catalog } from "../src/lib/catalog";
 
 const ROOT = path.resolve(__dirname, "..");
 const SRC = path.join(ROOT, "data", "texts");
@@ -20,11 +21,16 @@ async function dirs(p: string) {
 }
 
 async function main() {
-  await rm(OUT, { recursive: true, force: true });
+  // --works=jubilees,bible: re-pack only these works (after an import), leaving the rest of public/texts as it is.
+  const only = process.argv.find((a) => a.startsWith("--works="))?.slice(8).split(",").filter(Boolean);
+  if (only) for (const w of only) await rm(path.join(OUT, w), { recursive: true, force: true });
+  else await rm(OUT, { recursive: true, force: true });
   let files = 0;
   let bytes = 0;
-  for (const work of await dirs(SRC))
-    for (const version of await dirs(path.join(SRC, work)))
+  // Only versions in the catalog: a text held back from the site (the Didascalia, Nov 30) stays in data/texts only.
+  const listed = new Set(catalog.versions.map((v) => `${v.work}/${v.id}`));
+  for (const work of (await dirs(SRC)).filter((w) => !only || only.includes(w)))
+    for (const version of (await dirs(path.join(SRC, work))).filter((v) => listed.has(`${work}/${v}`)))
       for (const book of await dirs(path.join(SRC, work, version))) {
         const dir = path.join(SRC, work, version, book);
         const chapters: Record<string, unknown> = {};

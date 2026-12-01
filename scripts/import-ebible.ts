@@ -30,6 +30,8 @@ const VPL_TO_BOOK: Record<string, string> = {
   "1JO": "1jn",
   "2JO": "2jn",
   "3JO": "3jn",
+  "4ES": "2es", // 2 Esdras (= 4 Ezra), eng-web
+  PRM: "man", // Prayer of Manasseh, eng-web
 };
 
 async function exists(p: string) {
@@ -70,7 +72,8 @@ async function main() {
   for (const r of catalog.religions)
     for (const c of r.collections)
       for (const it of c.items)
-        if (it.work === version.work && it.chapters) {
+        if (it.work === version.work && it.chapters && !collectionOf.has(it.id)) {
+          // A book listed on two shelves (1 Esdras also under the Ethiopian Orthodox canon) keeps its first one.
           books.set(it.id, it.chapters);
           collectionOf.set(it.id, c.id);
         }

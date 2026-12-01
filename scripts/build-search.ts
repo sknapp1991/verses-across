@@ -237,6 +237,16 @@ async function main() {
     await buildLibrary();
     return;
   }
+  // --versions=web,harden: rebuild just these versions' indexes (after an import); the rest is left as it is.
+  const only = process.argv.find((a) => a.startsWith("--versions="))?.slice(11).split(",").filter(Boolean);
+  if (only) {
+    for (const v of catalog.versions.filter((x) => only.includes(x.id))) {
+      await rm(path.join(OUT, v.id), { recursive: true, force: true });
+      const r = await buildVersion(v.work, v.id);
+      console.log(`  ${v.id.padEnd(11)} ${String(r.words).padStart(7)} words  ${String(r.verses).padStart(6)} verses  ${r.files} files`);
+    }
+    return;
+  }
   await rm(OUT, { recursive: true, force: true });
   let files = 0;
   let bytes = 0;
