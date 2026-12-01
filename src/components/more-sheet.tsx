@@ -4,7 +4,7 @@
  * at four buttons:
  *   – the study tools that have no button of their own on a small screen, as tiles at the top
  *     (Progress, Plans & Goals, Study groups, Ask AI, Read together, Study lab; Cross references is under "Tap a verse");
- *     Simple mode (src/lib/mode.ts) keeps Plans & Goals, Themes, Articles and Home;
+ *     Simple mode (src/lib/mode.ts) keeps Plans & Goals, Themes, Articles and Home (and "My group" for a reader in one);
  *   – every reading setting, in sections: Text, Tap a verse, Reading, Versions & languages, More.
  * openSheet("text") / openSheet("versions") open it scrolled to that section (the Aa button and the
  * versions chip under the chapter name).
@@ -15,6 +15,7 @@ import Link from "next/link";
 import { SITE_SIDE } from "@/lib/site";
 import { ArticlesIcon, FlaskIcon } from "./icons";
 import { useMode } from "@/lib/mode";
+import { useGroups } from "@/lib/groups";
 import { useRouter } from "next/navigation";
 import { closeSheet, openPanel, useUi, type PanelId } from "@/lib/ui-store";
 import { useSettings } from "@/lib/settings";
@@ -254,6 +255,7 @@ function Tiles() {
   const router = useRouter();
   // Simple mode (src/lib/mode.ts): no Progress, Study groups, Ask AI tile (it stays in a verse's menu), Read together or Study lab
   const { simple } = useMode();
+  const inGroup = useGroups().length > 0;
   const ai = useAiChat();
   const { privateMode } = useSettings();
   const share = useShareHere();
@@ -273,10 +275,11 @@ function Tiles() {
         label="Plans & Goals"
         onClick={() => go("plans")}
       />
-      {!simple && (
+      {/* (Simple mode: only for a reader in a group, as "My group"; Dec 1) */}
+      {(!simple || inGroup) && (
         <Tile
           icon={<UsersIcon />}
-          label="Study groups"
+          label={simple ? "My group" : "Study groups"}
           onClick={() => go("groups")}
         />
       )}

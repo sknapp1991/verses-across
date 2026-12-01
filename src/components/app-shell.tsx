@@ -20,13 +20,13 @@ import { Tour } from "./tour";
 import { GroupInvite, GroupsPanel } from "./groups-section";
 import { InstallCard } from "./install-app";
 import { AiWindow } from "./ai-window";
-import { closePanel, openPanel, openSheet, selectXref, setSplit, useUi, type PanelId } from "@/lib/ui-store";
+import { closePanel, LIBRARY_EVENT, openPanel, openSheet, selectXref, setSplit, useUi, type PanelId } from "@/lib/ui-store";
 import { closeXref, XrefDockPanel } from "./xref-panel";
 import { InterlinearPanel } from "./interlinear-panel";
 import { PlansPanel } from "./plans-panel";
 import { DockPanelContext } from "./panel-header";
 import { CalendarIcon, CloseIcon, LibraryIcon, SearchIcon, UsersIcon } from "./icons";
-import { SIMPLE_HIDDEN_PANELS, useMode, useModeSync } from "@/lib/mode";
+import { useModeSync, useSimpleHides } from "@/lib/mode";
 
 /** Keeps the <html> dark class in sync with the saved theme (and the OS when "system"), and the app's Zoom (--zoom). */
 function useThemeSync() {
@@ -69,6 +69,16 @@ export function AppShell({ children }: { children: ReactNode }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+  // "Or pick another" (Home's Today card): the Library list, in view or in the drawer.
+  useEffect(() => {
+    const on = () => {
+      const input = wide && !listFolded ? document.querySelector<HTMLInputElement>('aside input[type="search"]') : null;
+      if (input) input.focus();
+      else setDrawerOpen(true);
+    };
+    window.addEventListener(LIBRARY_EVENT, on);
+    return () => window.removeEventListener(LIBRARY_EVENT, on);
+  }, [wide, listFolded]);
   // Phone: swipe in from the left edge for the library, up from the bottom edge for the More sheet.
   useEdgeSwipes(
     () => setDrawerOpen(true),
@@ -186,8 +196,8 @@ const PANEL_ICON: Record<DockId, React.ReactNode> = {
 type DockId = PanelId | "xref";
 
 function PanelBody({ panel, onNavigate }: { panel: DockId; onNavigate?: () => void }) {
-  const { simple } = useMode();
-  if (simple && (SIMPLE_HIDDEN_PANELS as DockId[]).includes(panel)) return null; // (closed by useModeSync)
+  const hides = useSimpleHides();
+  if (hides(panel)) return null; // (closed by useModeSync)
   if (panel === "search") return <SearchPanel onNavigate={onNavigate} />;
   if (panel === "progress") return <ProgressPanel />;
   if (panel === "plans") return <PlansPanel onNavigate={onNavigate} />;
@@ -206,14 +216,14 @@ function PanelBody({ panel, onNavigate }: { panel: DockId; onNavigate?: () => vo
 function Dock() {
   const { panel, tabs, split: splitSetting, xrefActive, shownN, shownAt } = useUi();
   const { xrefMode, panelWidth } = useSettings();
-  const { simple } = useMode();
+  const hides = useSimpleHides();
   const huge = useMediaQuery("(min-width: 1800px)", false);
   // Side by side: panels folded up to their title bar (the others share the room).
   // Each folded panel with the count it was folded at: a panel asked to show after that (its button, a
   // search, a verse's cross references) is open again.
   const [foldedAt, setFoldedAt] = useState<Partial<Record<DockId, number>>>({});
   const folded = (Object.keys(foldedAt) as DockId[]).filter((id) => (foldedAt[id] ?? -1) >= (shownAt[id] ?? 0));
-  const open = simple ? tabs.filter((t) => !SIMPLE_HIDDEN_PANELS.includes(t)) : tabs;
+  const open = tabs.filter((t) => !hides(t));
   const all: DockId[] = xrefMode ? [...open, "xref"] : open;
   // Side by side needs two panels; with one left it shows as a plain panel (the setting is kept).
   const split = splitSetting && all.length > 1;

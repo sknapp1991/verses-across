@@ -11,10 +11,14 @@ import { catalog, chapterTitle, DEFAULT_VERSIONS, isLiteratureWork, readHref, ty
 import { findRefs } from "@/lib/refs";
 import { DailyVerse } from "./daily-verse";
 import type { CatalogItem, Collection, Religion } from "@/lib/schema";
-import { ChevronDown, ChevronRight, CloseIcon, CollapseIcon, ExpandIcon, PinIcon, SearchIcon } from "./icons";
+import { ChevronDown, ChevronRight, CloseIcon, CollapseIcon, ExpandIcon, PinIcon, SearchIcon, UsersIcon } from "./icons";
 import { usePinch } from "./use-gestures";
 import { useReaderState } from "./use-reader-state";
 import { formatStamp, useStudy } from "@/lib/study";
+import { useMode } from "@/lib/mode";
+import { useGroups } from "@/lib/groups";
+import { openPanel } from "@/lib/ui-store";
+import { openJoinWithCode } from "./groups-section";
 
 const norm = (s: string) =>
   s
@@ -307,7 +311,8 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         </label>
       </div>
 
-      {!q && side === "scriptures" && <DailyVerse versionsFor={(w) => (w === ref.work ? versions : (DEFAULT_VERSIONS[w] ?? []))} onNavigate={onNavigate} />}
+      {/* (not on Home: its Today card shows the verse of the day) */}
+      {!q && side === "scriptures" && !home && <DailyVerse versionsFor={(w) => (w === ref.work ? versions : (DEFAULT_VERSIONS[w] ?? []))} onNavigate={onNavigate} />}
       {!q && cont && (
         <Link
           href={readHref(cont.ref, cont.ref.work === ref.work ? versions : (DEFAULT_VERSIONS[cont.ref.work] ?? []))}
@@ -319,6 +324,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <span className="min-w-0 truncate font-medium">{cont.title}</span>
         </Link>
       )}
+      {!q && <MyGroupRow onNavigate={onNavigate} />}
       {!q && here && (
         <button
           type="button"
@@ -655,5 +661,44 @@ function BookRow({
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * Simple mode, a reader in at least one group (Dec 1: family groups stay in Simple): a "My group" row that opens the
+ * Study groups panel; a reader in no group gets only a small "Have a group code?" (the join card, groups-section.tsx).
+ * Advanced has its own Study groups button.
+ */
+function MyGroupRow({ onNavigate }: { onNavigate?: () => void }) {
+  const { simple } = useMode();
+  const groups = useGroups();
+  if (!simple) return null;
+  // No group yet: only a quiet way to join with a code (invite links open the join card by themselves)
+  if (!groups.length)
+    return (
+      <button
+        type="button"
+        onClick={() => {
+          onNavigate?.();
+          openJoinWithCode();
+        }}
+        className="flex min-h-9 w-full items-center border-b border-line px-4 text-left text-xs text-faint hover:bg-raised hover:text-ink"
+      >
+        Have a group code?
+      </button>
+    );
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        onNavigate?.();
+        openPanel("groups");
+      }}
+      className="flex min-h-11 w-full items-center gap-2 border-b border-line px-4 text-left text-sm hover:bg-raised"
+    >
+      <UsersIcon width={16} height={16} className="shrink-0 text-accent" />
+      <span className="shrink-0 font-medium">{groups.length > 1 ? "My groups" : "My group"}</span>
+      {groups.length === 1 && <span className="min-w-0 truncate text-muted">{groups[0].name}</span>}
+    </button>
   );
 }

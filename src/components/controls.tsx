@@ -34,6 +34,7 @@ import { LevelMarksControl } from "./reading-levels";
 import { sideOfWork } from "@/lib/side";
 import { setMode, useMode } from "@/lib/mode";
 import { pickOneVersion } from "@/lib/mode-versions";
+import { effectiveOpenOn } from "@/lib/simple-home";
 
 /** An on/off switch (a sliding pill), used for the yes/no settings. */
 export function Switch({ checked, onChange, label, hint }: { checked: boolean; onChange: (on: boolean) => void; label: React.ReactNode; hint?: React.ReactNode }) {
@@ -1181,25 +1182,104 @@ export function ModeControl() {
   const { mode } = useMode();
   return (
     <div className="space-y-1.5">
-      <div role="radiogroup" aria-label="Mode" className="grid grid-cols-2 gap-1 rounded-xl border border-line bg-raised p-1">
-        {(["simple", "advanced"] as const).map((m) => (
-          <button
-            key={m}
-            type="button"
-            role="radio"
-            aria-checked={mode === m}
-            onClick={() => setMode(m)}
-            className={`min-h-10 rounded-lg text-sm ${mode === m ? "bg-panel font-semibold text-ink shadow-sm ring-1 ring-line" : "text-muted hover:text-ink"}`}
-          >
-            {m === "simple" ? "Simple" : "Advanced"}
-          </button>
-        ))}
-      </div>
+      <RadioPills
+        label="Mode"
+        value={mode}
+        options={[
+          ["simple", "Simple"],
+          ["advanced", "Advanced"],
+        ]}
+        onPick={setMode}
+        className="grid-cols-2"
+      />
       <p className="px-1 text-xs text-faint">
         {mode === "simple"
           ? "One version, your notes and highlights, read aloud and reading plans. Nothing is deleted: Advanced shows everything again."
           : "Everything: versions side by side, word study, Progress, study groups and more."}
       </p>
+      <OpenOnControl />
+    </div>
+  );
+}
+
+/**
+ * "Open on" (Dec 1): what the site's address ("/", and the installed app) opens: Home, or the chapter left off at.
+ * Unset, it follows the mode (Simple: Home; Advanced: where I left off; simple-home.ts effectiveOpenOn); picking one
+ * keeps it whatever the mode. Per device.
+ */
+function OpenOnControl() {
+  const { mode } = useMode();
+  const { openOn } = useSettings();
+  const on = effectiveOpenOn(openOn, mode);
+  const id = useId();
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+      <span id={id} className="text-sm font-medium">
+        Open on
+      </span>
+      <RadioPills
+        labelledBy={id}
+        value={on}
+        options={[
+          ["home", "Home"],
+          ["resume", "Where I left off"],
+        ]}
+        onPick={(v) => {
+          if (v !== on) updateSettings({ openOn: v });
+        }}
+        className="grid-cols-2"
+      />
+    </div>
+  );
+}
+
+/** A small radio group of pills: one tab stop (the chosen pill), arrow keys move the choice and the focus. */
+function RadioPills<T extends string>({
+  label,
+  labelledBy,
+  value,
+  options,
+  onPick,
+  className = "",
+}: {
+  label?: string;
+  labelledBy?: string;
+  value: T;
+  options: readonly (readonly [T, string])[];
+  onPick: (v: T) => void;
+  className?: string;
+}) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const at = Math.max(0, options.findIndex(([v]) => v === value));
+  const move = (to: number) => {
+    const n = (to + options.length) % options.length;
+    onPick(options[n][0]);
+    refs.current[n]?.focus();
+  };
+  return (
+    <div role="radiogroup" aria-label={label} aria-labelledby={labelledBy} className={`grid gap-1 rounded-xl border border-line bg-raised p-1 ${className}`}>
+      {options.map(([v, text], i) => (
+        <button
+          key={v}
+          ref={(el) => {
+            refs.current[i] = el;
+          }}
+          type="button"
+          role="radio"
+          aria-checked={value === v}
+          tabIndex={i === at ? 0 : -1}
+          onClick={() => onPick(v)}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight" || e.key === "ArrowDown") move(i + 1);
+            else if (e.key === "ArrowLeft" || e.key === "ArrowUp") move(i - 1);
+            else return;
+            e.preventDefault();
+          }}
+          className={`min-h-10 rounded-lg px-2 text-sm ${value === v ? "bg-panel font-semibold text-ink shadow-sm ring-1 ring-line" : "text-muted hover:text-ink"}`}
+        >
+          {text}
+        </button>
+      ))}
     </div>
   );
 }

@@ -322,6 +322,16 @@ html[data-tabs] .tabbar-slot:empty {
   height: calc(2.75rem + 1px);
 }
 
+/* "/" (src/app/page.tsx): the plain Home stays hidden for a reader the page sends on to a chapter (layout.tsx sets
+   html[data-resume] before the first paint; root-home.tsx removes it when Home shows). */
+html[data-resume] .root-static {
+  visibility: hidden;
+}
+/* (JavaScript is on, so the app's Home replaces the plain one: its links never show, their room is kept) */
+html[data-root-js] .root-links {
+  visibility: hidden;
+}
+
 /* Simple mode (src/lib/mode.ts): html[data-mode="simple"] is set before the first paint (theme-script.ts), so what it
    hides never shows first. .adv-only = Advanced only; the open-books tab bar (one book at a time); a little more room. */
 html[data-mode="simple"] .adv-only,

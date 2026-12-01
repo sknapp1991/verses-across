@@ -248,7 +248,7 @@ function MenuBody({
             onClick={() => toggle("favorite", r)}
             className={`${pill} ${fav ? "border-accent bg-accent-soft text-accent" : "border-line"}`}
           >
-            <StarIcon width={18} height={18} fill={fav ? "currentColor" : "none"} /> {fav ? "Favorite" : "Favorite"}
+            <StarIcon width={18} height={18} fill={fav ? "currentColor" : "none"} /> {fav ? "Favorited" : "Favorite"}
           </button>
           <button
             type="button"

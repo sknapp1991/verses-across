@@ -12,7 +12,6 @@ import { LISTING, REPORT_REASONS, type PublicListing } from "@/lib/open-groups";
 import { PLANS } from "@/lib/plans";
 import { SITE_SIDE } from "@/lib/site";
 import { usePrivate, WHERE } from "@/lib/privacy";
-import { isSimple, setMode } from "@/lib/mode";
 import { toast } from "@/lib/ui-store";
 import { Modal } from "./modal";
 import { CloseIcon } from "./icons";
@@ -217,11 +216,8 @@ function JoinListed({ l, onClose }: { l: PublicListing; onClose: () => void }) {
         const r = await joinListed(l.lid, me);
         setBusy(false);
         if (r.error || !r.code) return setErr(r.error ?? "Couldn’t join the group.");
-        // Simple mode has no study groups (src/lib/mode.ts): joining one switches back to Advanced to show it
-        if (isSimple()) {
-          setMode("advanced");
-          toast("You joined the group. Switched to Advanced to show your group.", 5000);
-        } else toast("You joined the group");
+        // (Simple mode stays Simple: a reader in a group has the Study groups panel there too; src/lib/mode.ts)
+        toast("You joined the group");
         onClose();
         openGroupChat(r.code);
         router.push("/read");

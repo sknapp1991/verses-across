@@ -11,6 +11,7 @@
  */
 import { useSyncExternalStore } from "react";
 import { chapterVerses, getSpeech, subscribeSpeech } from "./speech";
+import { weekStart } from "./simple-home";
 
 export type Day = {
   /** reading seconds */ r: number;
@@ -308,7 +309,7 @@ export function totals(a: Activity, from?: string, to?: string): Totals {
 /** Start of this week (Sunday) / month / year as "YYYY-MM-DD". */
 export function periodStart(p: "day" | "week" | "month" | "year", now = new Date()): string {
   const d = new Date(now);
-  if (p === "week") d.setDate(d.getDate() - d.getDay());
+  if (p === "week") return dayKey(weekStart(now)); // (Sunday: one week rule, shared with Home's dots)
   if (p === "month") d.setDate(1);
   if (p === "year") d.setMonth(0, 1);
   return dayKey(d);

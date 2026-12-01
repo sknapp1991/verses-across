@@ -14,12 +14,12 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import { openAi } from "@/lib/ai-chat";
 import { openPanel } from "@/lib/ui-store";
 import { openDownloads } from "./downloads-dialog";
-import { BookIcon, ColumnsIcon, HeadphonesIcon, LanguagesIcon, LibraryIcon, RocketIcon, SparkIcon, StarIcon, TrophyIcon } from "./icons";
+import { BookIcon, CalendarIcon, ColumnsIcon, HeadphonesIcon, LanguagesIcon, LibraryIcon, RocketIcon, SparkIcon, StarIcon, TrophyIcon } from "./icons";
 import { Modal } from "./modal";
 import { openSyncDialog } from "./sync-dialog";
 import { updateSettings } from "@/lib/settings";
 import { toast } from "@/lib/ui-store";
-import { useMode } from "@/lib/mode";
+import { isSimple, useMode } from "@/lib/mode";
 
 const KEY = "va-tour:v1"; // "done" = don't open by itself again
 const TIPS = "gs:tips:v1"; // the old Quick tips card: shown once, so the tour counts as it
@@ -56,10 +56,44 @@ const put = (k: string, v: string) => {
   }
 };
 
-/** `advanced`: a step about something Simple mode hides (src/lib/mode.ts); Simple mode's tour skips it. */
-type Step = { icon: ReactNode; title: string; body: string; where: string; tryIt?: { label: string; go?: () => void; href?: string }; advanced?: boolean };
+/**
+ * `advanced`: a step about something Simple mode hides (src/lib/mode.ts); Simple mode's tour skips it.
+ * `simple`: a step only Simple mode's tour has (its own welcome, reading plans; Dec 1). `simpleBody`: Simple's wording
+ * (one version: nothing about several versions).
+ */
+type Step = {
+  icon: ReactNode;
+  title: string;
+  body: string;
+  where: string;
+  tryIt?: { label: string; go?: () => void; href?: string };
+  advanced?: boolean;
+  simple?: boolean;
+  simpleBody?: string;
+};
 
 const ALL_STEPS: Step[] = [
+  {
+    icon: <BookIcon />,
+    title: `Welcome to ${SITE_NAME}`,
+    simple: true,
+    body:
+      SITE_SIDE === "library"
+        ? "You're in Simple mode: just the essentials. One edition at a time, read aloud, your notes and highlights, and reading plans. Every other tool is a tap away in Advanced."
+        : "You're in Simple mode: just the essentials. One version at a time, the verse of the day, read aloud, your notes and highlights, and reading plans. Every other tool is a tap away in Advanced.",
+    where: "Home has a Simple | Advanced switch at the top (the house on a phone, the logo on a computer). Nothing is lost when you switch.",
+  },
+  {
+    icon: <CalendarIcon />,
+    title: "Reading plans",
+    simple: true,
+    body:
+      SITE_SIDE === "library"
+        ? "Read a classic a little each day: Pride and Prejudice in a month, Frankenstein in two weeks and more. Today's reading shows on Home."
+        : "Follow a plan a little each day: the Gospels in 30 days, the Psalms, the Bible in a year, the Quran in 30 days and more. Today's reading shows on Home.",
+    where: "Plans & Goals: the calendar button at the top (More ⋯ on a phone).",
+    tryIt: { label: "Open Plans & Goals", go: () => openPanel("plans") },
+  },
   {
     icon: <ColumnsIcon />,
     title: SITE_SIDE === "library" ? "Classic books, free" : "Scriptures side by side",
@@ -85,6 +119,10 @@ const ALL_STEPS: Step[] = [
     body: SITE_SIDE === "library"
       ? "Read-along highlights each passage as it's read, and recorded voices keep playing with the screen locked."
       : "Read-along highlights each verse as it's read. Several versions can take turns, and recorded voices keep playing with the screen locked.",
+    simpleBody:
+      SITE_SIDE === "library"
+        ? "Read-along highlights each passage as it's read, and recorded voices keep playing with the screen locked."
+        : "Read-along highlights each verse as it's read, and recorded voices keep playing with the screen locked.",
     where: SITE_SIDE === "library" ? "The headphones button at the top. Tap any passage to start from there." : "The headphones button at the top. Tap any verse to start from there.",
   },
   {
@@ -141,7 +179,7 @@ const ALL_STEPS: Step[] = [
   {
     icon: <BookIcon />,
     title: "Read with no signal",
-    body: "Save any version, and its read-along audio, on this device. The size shows first, and you can delete it any time.",
+    body: "Save any version, and its read-along audio, on this device. The size shows first, and you can delete it anytime.",
     where: "Display options (or More ⋯ on a phone), then Offline downloads.",
     tryIt: { label: "Open Offline downloads", go: openDownloads },
   },
@@ -159,6 +197,8 @@ const ALL_STEPS: Step[] = [
 function useAutoOpen() {
   useEffect(() => {
     if (get(KEY) || get(TIPS) || get("gs:settings:v1")) return; // returning reader, or already shown
+    // Simple mode (Skylar, Dec 1: "keep popups to a minimum"): never by itself; Home has a "Take a 30-second tour" link
+    if (isSimple()) return;
     const t = setTimeout(() => {
       // Not over anything else, and not while the person is typing or using a menu.
       const busy = document.querySelector("dialog[open], [role=dialog]") || (document.activeElement && document.activeElement !== document.body);
@@ -172,7 +212,7 @@ export function Tour() {
   useAutoOpen();
   const isOpen = useOpen();
   const { simple } = useMode();
-  const STEPS = simple ? ALL_STEPS.filter((x) => !x.advanced) : ALL_STEPS;
+  const STEPS = simple ? ALL_STEPS.filter((x) => !x.advanced).map((x) => (x.simpleBody ? { ...x, body: x.simpleBody } : x)) : ALL_STEPS.filter((x) => !x.simple);
   const [step, setStep] = useState(0);
   const [dontShow, setDontShow] = useState(true);
   const live = useRef<HTMLParagraphElement>(null);
@@ -298,7 +338,7 @@ export function Tour() {
             </button>
           </div>
         </div>
-        <p className="text-center text-xs text-muted">Replay any time: Display options (or More ⋯ on a phone), then Take the tour.</p>
+        <p className="text-center text-xs text-muted">Replay anytime: Display options (or More ⋯ on a phone), then Take the tour.</p>
       </div>
     </Modal>
   );

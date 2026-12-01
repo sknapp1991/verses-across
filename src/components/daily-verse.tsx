@@ -1,7 +1,8 @@
 "use client";
 /**
- * "Verse of the day" card at the top of the Library: one passage a day; ⤮ shows a random passage from
- * anywhere in the library (for discovering texts you don't know yet); × hides the card until tomorrow.
+ * "Verse of the day" card at the top of the Library (and on Home's Today card, `bare`): one passage a day, with
+ * today's date (Dec 1, the mobile tester); ⤮ shows a random passage from anywhere in the library (for discovering
+ * texts you don't know yet); × hides the card until tomorrow.
  */
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -9,6 +10,7 @@ import { DEFAULT_VERSIONS, scriptureShelves, chapterTitle, findBook, getVersion,
 import { fetchBook } from "@/lib/chapter-store";
 import { dailyVerse, todayKey, type Daily } from "@/lib/daily";
 import { CloseIcon } from "./icons";
+import { dateLabel } from "@/lib/simple-home";
 
 const KEY = "gs:daily-hidden:v1";
 
@@ -67,7 +69,9 @@ function writeFlag(key: string, value: string | null) {
  * Verse of the day (or a random verse) at the top of the library. Three ways to show it: open, minimized
  * to one line (stays minimized on later days), or hidden until tomorrow (a small link brings it back).
  */
-export function DailyVerse({ versionsFor, onNavigate }: { versionsFor: (work: string) => string[]; onNavigate?: () => void }) {
+export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versionsFor: (work: string) => string[]; onNavigate?: () => void; bare?: boolean }) {
+  // bare: no margins of its own (Home's Today card places it)
+  const m = bare ? "" : "mx-3 mt-3";
   const [text, setText] = useState<string | null>(null);
   const [mode, setMode] = useState<"open" | "min" | "hidden" | null>(null);
   /** A shuffled pick (null = today's verse). */
@@ -99,17 +103,19 @@ export function DailyVerse({ versionsFor, onNavigate }: { versionsFor: (work: st
   }, [today.work, today.book, today.chapter, today.verse, version]);
   const book = findBook(d.work, d.book);
   const ref = `${chapterTitle(book, d.chapter, d.book)}:${d.verse}`;
+  // Today's date, on the real verse of the day only (local time, as dailyVerse picks it)
+  const head = pick ? "Random verse" : `Verse of the day · ${dateLabel(new Date())}`;
   // Open, still fetching the verse's text: the open card's room is kept (3 lines of text, as most
   // verses fill), so the library list below doesn't jump down when the card arrives (layout shift).
   if (!mode || (mode === "open" && failed)) return null;
   if (mode === "open" && text === null)
     return (
-      <div aria-hidden className="relative mx-3 mt-3 rounded-xl border border-accent/30 bg-accent-soft/60 p-3 pr-24">
-        <span className="block text-[11px] font-semibold uppercase tracking-wide text-accent">
-          Verse of the day · {book?.religion.name}
+      <div aria-hidden className={`relative ${m} rounded-xl border border-accent/30 bg-accent-soft/60 p-3 pr-24`}>
+        <span className="block text-[11px] font-semibold uppercase tracking-wide text-accent">{head}</span>
+        <span className={`mt-1 block min-h-[4.125em] font-serif ${bare ? "text-base" : "text-sm"} leading-snug`} />
+        <span className="mt-1 block text-xs font-medium text-muted">
+          {ref} · {book?.religion.name}
         </span>
-        <span className="mt-1 block min-h-[4.125em] font-serif text-sm leading-snug" />
-        <span className="mt-1 block text-xs font-medium text-muted">{ref}</span>
       </div>
     );
   const shown = pick?.text ?? text;
@@ -128,14 +134,14 @@ export function DailyVerse({ versionsFor, onNavigate }: { versionsFor: (work: st
 
   if (mode === "hidden")
     return (
-      <button type="button" onClick={open} className="mx-3 mt-2 flex items-center gap-1.5 rounded-lg px-1 py-1 text-xs text-faint hover:text-ink">
+      <button type="button" onClick={open} className={`${bare ? "" : "mx-3 mt-2"} flex items-center gap-1.5 rounded-lg px-1 py-1 text-xs text-faint hover:text-ink`}>
         <SunIcon /> Show verse of the day
       </button>
     );
 
   if (mode === "min")
     return (
-      <div className="mx-3 mt-3 flex items-center gap-1 rounded-xl border border-accent/30 bg-accent-soft/60 py-1 pl-3 pr-1">
+      <div className={`${m} flex items-center gap-1 rounded-xl border border-accent/30 bg-accent-soft/60 py-1 pl-3 pr-1`}>
         <button type="button" onClick={open} className="flex min-w-0 flex-1 items-center gap-1.5 text-left text-xs" title="Show the verse">
           <span className="shrink-0 text-accent">
             <SunIcon />
@@ -151,13 +157,13 @@ export function DailyVerse({ versionsFor, onNavigate }: { versionsFor: (work: st
     );
 
   return (
-    <div className="relative mx-3 mt-3 rounded-xl border border-accent/30 bg-accent-soft/60 p-3 pr-24">
+    <div className={`relative ${m} rounded-xl border border-accent/30 bg-accent-soft/60 p-3 pr-24`}>
       <Link href={readHref(d, versions.length ? versions : undefined, d.verse)} onClick={onNavigate} className="block">
-        <span className="block text-[11px] font-semibold uppercase tracking-wide text-accent">
-          {pick ? "Random verse" : "Verse of the day"} · {book?.religion.name}
+        <span className="block text-[11px] font-semibold uppercase tracking-wide text-accent">{head}</span>
+        <span className={`mt-1 line-clamp-3 block font-serif ${bare ? "text-base" : "text-sm"} leading-snug text-ink ${busy ? "opacity-50" : ""}`}>“{shown}”</span>
+        <span className="mt-1 block text-xs font-medium text-muted">
+          {ref} · {book?.religion.name}
         </span>
-        <span className={`mt-1 line-clamp-3 block font-serif text-sm leading-snug text-ink ${busy ? "opacity-50" : ""}`}>“{shown}”</span>
-        <span className="mt-1 block text-xs font-medium text-muted">{ref}</span>
       </Link>
       {pick && (
         <button type="button" onClick={() => setPick(null)} className="mt-1 text-xs text-muted underline-offset-2 hover:text-ink hover:underline">

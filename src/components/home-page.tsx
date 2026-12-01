@@ -1,7 +1,10 @@
 "use client";
 /**
- * The home page (/read, inside the reading frame): a grid of tiles, 2 across (1 on a phone). A first visit lands
- * here; the logo at top left opens it. Tiles: Continue reading beside what to study / read next, Suggestions (a short
+ * The home page (/read, and "/" once the page is in the browser: src/app/page.tsx; inside the reading frame). At the
+ * top (Dec 1, Simple mode refinement): the Simple | Advanced switch, Simple mode's one-time note and the Today card
+ * (today-card.tsx: verse of the day with its date, Continue reading, today's plan step, this week's dots in Simple),
+ * and in Simple mode, for a reader in a family group, a small group card.
+ * Then a grid of tiles, 2 across (1 on a phone). The logo at top left opens it. Tiles: what to study / read next, Suggestions (a short
  * questionnaire, home-suggestions.tsx), the tour, Themes, About, Send feedback, and last a quiet card for the
  * sister site. Ticket 72cd7cf4 (the brother's idea, Skylar approved, Nov 12): kept simple to
  * build on later.
@@ -9,7 +12,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { FROM_HOME, HOME_RETURN } from "./page-chrome";
-import { DEFAULT_LOCATION, DEFAULT_VERSIONS, catalog, chapterTitle, findBook, readHref, type BookRef } from "@/lib/catalog";
+import { DEFAULT_VERSIONS, catalog, chapterTitle, findBook, readHref, type BookRef } from "@/lib/catalog";
 import { lastRead } from "@/lib/last-read";
 import { getSettings } from "@/lib/settings";
 import { OTHER_NAME, OTHER_ORIGIN, SITE_NAME, SITE_SIDE } from "@/lib/site";
@@ -17,8 +20,11 @@ import { openFeedback } from "@/lib/feedback";
 import { openPanel } from "@/lib/ui-store";
 import { openTour } from "./tour";
 import { BookIcon, CalendarIcon, CloseIcon, ColumnsIcon, LibraryIcon, NoteIcon, MailIcon, RocketIcon, SparkIcon, StarIcon, UsersIcon } from "./icons";
-import { useGroups } from "@/lib/groups";
-import { openGroupChat } from "./groups-section";
+import { readToday, useGroups, useLastGroupView, type MyGroup } from "@/lib/groups";
+import { useMode } from "@/lib/mode";
+import { ModeSwitch, SimpleHeadsUp, TodayCard } from "./today-card";
+import { homeLine } from "@/lib/simple-home";
+import { openGroupChat, openJoinWithCode } from "./groups-section";
 import { useGroupsUnread } from "@/lib/group-unread";
 import { SuggestionsTile } from "./home-suggestions";
 
@@ -102,6 +108,43 @@ function GroupsTile() {
 }
 
 /**
+ * Simple mode, a reader in at least one group (Dec 1: family groups stay in Simple): each group's name and how many
+ * of its members read today, from the last look at the group this page already took (groups.ts useLastGroupView; no
+ * request of its own), else "Open your group". Readers in no group see nothing.
+ */
+function SimpleGroupCard() {
+  const groups = useGroups();
+  if (!groups.length) return null;
+  return (
+    <section aria-label={groups.length > 1 ? "My groups" : "My group"} className="rounded-2xl border border-line bg-panel p-3 shadow-sm">
+      <h2 className="flex items-center gap-2 px-1 text-xs font-semibold uppercase tracking-wide text-faint">
+        <UsersIcon width={14} height={14} /> {groups.length > 1 ? "My groups" : "My group"}
+      </h2>
+      <ul className="mt-1">
+        {groups.slice(0, 3).map((g) => (
+          <GroupRow key={g.code} g={g} />
+        ))}
+      </ul>
+      <button type="button" onClick={openJoinWithCode} className="mt-1 min-h-9 px-1 text-left text-xs text-muted hover:text-ink hover:underline">
+        Have a code for another group?
+      </button>
+    </section>
+  );
+}
+function GroupRow({ g }: { g: MyGroup }) {
+  const view = useLastGroupView(g.code);
+  const n = view ? readToday(view) : 0;
+  return (
+    <li>
+      <button type="button" onClick={() => openGroupChat(g.code)} className="flex min-h-11 w-full items-center gap-2 rounded-lg px-1 text-left hover:bg-raised">
+        <span className="min-w-0 flex-1 truncate font-medium text-ink">{g.name}</span>
+        <span className="shrink-0 text-sm text-accent">{n > 0 ? `${n} read today →` : "Open your group →"}</span>
+      </button>
+    </li>
+  );
+}
+
+/**
  * The sister site, a quiet card last on the home page (my brother, Nov 28; it replaced the one-time pop-up about
  * the split). The × hides it for good on this device. Last in the grid, so hiding it (or a reader who hid it
  * seeing it drop away as the page wakes up) moves nothing below it.
@@ -159,13 +202,12 @@ function SisterCard() {
 }
 
 export function HomePage() {
+  const { simple } = useMode();
   // Read once on the client (the server can't know this device's reading).
   const lastKey = useSyncExternalStore(noSubscribe, () => JSON.stringify(lastRead()), () => "null"); // a string: a stable snapshot
   const last = useMemo(() => JSON.parse(lastKey) as BookRef | null, [lastKey]);
   const versions = (ref: BookRef) => getSettings().versions[ref.work] ?? DEFAULT_VERSIONS[ref.work];
   const lastEntry = last ? findBook(last.work, last.book) : undefined;
-  const start = last ?? DEFAULT_LOCATION;
-  const startEntry = findBook(start.work, start.book);
 
   // Library Across: books like the one being read (else a few favourites to start with).
   const [next, setNext] = useState<{ work: string; book: string; name: string }[]>([]);
@@ -213,16 +255,25 @@ export function HomePage() {
   return (
     <div ref={scroller} onClickCapture={noteTile} className="absolute inset-0 overflow-y-auto overscroll-contain bg-paper">
       <div className="mx-auto max-w-3xl px-4 py-6 md:px-8 md:py-10">
-        <h1 className="font-serif text-3xl font-semibold text-ink">{SITE_NAME}</h1>
-        <p className="mt-1 text-muted">
-          {library ? "Classic books, free to read: fiction, poetry, drama, children's books and more." : "The world's scriptures side by side, in many languages."}
-        </p>
+        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+          <div className="min-w-0">
+            <h1 className="font-serif text-3xl font-semibold text-ink">{SITE_NAME}</h1>
+            <p className="mt-1 text-muted">{homeLine(library, simple)}</p>
+          </div>
+          <ModeSwitch />
+        </div>
+        <div className="mt-5">
+          <SimpleHeadsUp />
+          {/* Continue reading lives here now (with the verse of the day and today's plan) */}
+          <TodayCard last={last && lastEntry ? last : null} />
+          {simple && (
+            <div className="mt-3">
+              <SimpleGroupCard />
+            </div>
+          )}
+        </div>
         {/* dense: a single tile moves up into a hole left before a wide one, so no gaps show (hub 64e1ba05) */}
         <div className="mt-6 grid grid-flow-row-dense grid-cols-1 gap-3 sm:grid-cols-2">
-          <Tile icon={<BookIcon width={18} height={18} />} title={last ? "Continue reading" : "Start reading"} href={readHref(start, versions(start))}>
-            {(last ? lastEntry : startEntry) ? chapterTitle(last ? lastEntry : startEntry, start.chapter) : "Open the first chapter"}
-            {!last && <span className="block text-faint">or pick any book from the list</span>}
-          </Tile>
           {library ? (
             <div className={tileCls}>
               <span className="flex items-center gap-2 font-serif text-lg font-semibold text-ink">
@@ -248,7 +299,7 @@ export function HomePage() {
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
                   <CalendarIcon width={18} height={18} />
                 </span>
-                What to study next
+                {simple ? "What to read next" : "What to study next"}
               </span>
               {nextChapter && lastEntry && (
                 <Link href={readHref(nextChapter, versions(nextChapter))} className="text-sm font-medium text-accent hover:underline">

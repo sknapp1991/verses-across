@@ -299,8 +299,30 @@ export async function loadGroup(g: MyGroup, opts: { publishFirst?: boolean } = {
     if (c) members.push({ ...c, id: m.id, mine: m.id === mine, seen: m.at ? Date.parse(m.at) : 0 });
   }
   members.sort((a, b) => (b.weekMins ?? -1) - (a.weekMins ?? -1) || a.name.localeCompare(b.name));
-  return { meta, metaEtag: raw.meta?.etag ?? null, members, roles: raw.roles ?? null, me: mine, gid: k.id };
+  const view: GroupView = { meta, metaEtag: raw.meta?.etag ?? null, members, roles: raw.roles ?? null, me: mine, gid: k.id };
+  lastViews.set(g.code, view);
+  viewSubs.forEach((l) => l());
+  return view;
 }
+
+/*
+ * The last view of each group loaded on this page (by any of the loads that already happen: startGroups' refresh, the
+ * Study groups panel), kept in memory only, so Home's group card can say "2 read today" without a request of its own.
+ */
+const lastViews = new Map<string, GroupView>();
+const viewSubs = new Set<() => void>();
+export function useLastGroupView(code: string): GroupView | null {
+  return useSyncExternalStore(
+    (l) => {
+      viewSubs.add(l);
+      return () => viewSubs.delete(l);
+    },
+    () => lastViews.get(code) ?? null,
+    () => null,
+  );
+}
+/** How many members' cards say they read today (their card written today, with reading or listening minutes). */
+export const readToday = (view: GroupView, now = Date.now()) => view.members.filter((m) => (m.todayMins ?? 0) > 0 && dayKey(m.at) === dayKey(now)).length;
 
 /** Change the group's name or shared book. */
 export async function updateMeta(g: MyGroup, meta: GroupMeta, etag: string | null) {

@@ -1,4 +1,5 @@
 import { SITE_ORIGIN, SITE_SIDE } from "./site";
+import { startModeJs } from "./simple-home";
 
 /** Shared by the server layout (inline <head> script) and the client settings store. */
 export const STORAGE_KEY = "gs:settings:v1";
@@ -10,11 +11,13 @@ export const STORAGE_KEY = "gs:settings:v1";
  *   otherwise src/components/domain-move.tsx sends the data first;
  * - applies the dark class so there is no light/dark flash (same rule as settings.ts themeIsDark, used by app-shell.tsx and theme-toggle.tsx);
  * - marks Simple mode (html[data-mode="simple"], src/lib/mode.ts) and hidden version notes (html[data-notes],
- *   version-note.tsx) so what they hide never shows first.
+ *   version-note.tsx) so what they hide never shows first. The mode is the saved one; with nothing saved on this
+ *   device (a first visit), the device rule (simple-home.ts deviceMode: Simple on a phone); saved settings without a
+ *   mode are Advanced (settings.ts read() follows the same three cases).
  */
 const OLD_HOSTS = SITE_SIDE === "library" ? String.raw`/^www\.libraryacross\.com$/` : String.raw`/^(www\.)?snoopwiggy\.com$|^www\.versesacross\.com$/`;
 export const THEME_INIT_SCRIPT = `(function(){try{var h=location.hostname;if(${OLD_HOSTS}.test(h)&&(localStorage.getItem("gs:moved:v1")==="1"||!localStorage.getItem(${JSON.stringify(
   STORAGE_KEY,
-)}))){location.replace(${JSON.stringify(SITE_ORIGIN)}+location.pathname+location.search+location.hash);return;}}catch(e){}try{var s=JSON.parse(localStorage.getItem(${JSON.stringify(
+)}))){location.replace(${JSON.stringify(SITE_ORIGIN)}+location.pathname+location.search+location.hash);return;}}catch(e){}try{var r=localStorage.getItem(${JSON.stringify(
   STORAGE_KEY,
-)})||"{}");var t=s.theme;var d=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);if(s.uiMode==="simple")document.documentElement.setAttribute("data-mode","simple");if(localStorage.getItem("va-version-notes:v1")==="hidden")document.documentElement.setAttribute("data-notes","hidden");var z=s.appZoom;if(typeof z==="number"&&z!==100&&z>=70&&z<=150)document.documentElement.style.setProperty("--zoom",String(z/100));}catch(e){}})();`;
+)}),s=JSON.parse(r||"{}");var t=s.theme;var d=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);if(${startModeJs("r", "s")})document.documentElement.setAttribute("data-mode","simple");if(localStorage.getItem("va-version-notes:v1")==="hidden")document.documentElement.setAttribute("data-notes","hidden");var z=s.appZoom;if(typeof z==="number"&&z!==100&&z>=70&&z<=150)document.documentElement.style.setProperty("--zoom",String(z/100));}catch(e){}})();`;

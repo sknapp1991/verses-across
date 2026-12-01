@@ -69,3 +69,21 @@ ads and tracking.
 3. In the verse menu, which buttons would you never miss?
 4. Do you want any progress shown in Simple (days read this week), or none?
 5. Should someone in a family group be able to stay in Simple?
+
+## Phase 1 built (Dec 1, not deployed)
+
+Skylar's decisions: Simple for phones on a first visit; Home at "/" in Simple; gentle week dots; groups stay in Simple.
+
+- **Device rule** (`src/lib/simple-home.ts` deviceMode; the pre-paint copy is `PHONE_RULE_JS` in `theme-script.ts`):
+  with nothing saved on this device, a phone starts in Simple, a computer or tablet in Advanced. Phone =
+  `(pointer: coarse)` AND the screen's shortest side < 600 CSS px (phones are ≤ 440; iPads ≥ 744; Android tablets
+  ≥ 600; touch laptops report `pointer: fine`). The screen, not the window, so turning a phone or narrowing a window
+  changes nothing. Saved settings with a mode keep it; saved settings without one (before Nov 28) stay Advanced.
+  The default is saved with the first setting saved, and only the reader changes it after that. Library Across
+  follows the same rule.
+- **"/"**: the server renders a plain Home (title, one line, the main links); in the browser `root-home.tsx` shows
+  the app's Home there, or goes on to the last chapter when "Open on" is "Where I left off" (unset = Simple: Home,
+  Advanced: where I left off; in Mode settings). #sync= / #group= links go to the reader as before. A reader who'll be
+  sent on never sees the plain Home (`html[data-resume]`, set before paint in layout.tsx).
+- **Home**: Simple | Advanced switch, Simple's one-time note, the Today card (`today-card.tsx`), a "My group" card in
+  Simple for readers in a group. Checks: `npx tsx scripts/test-simple-mode.mts`.

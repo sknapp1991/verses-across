@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { chapterTitle, DEFAULT_VERSIONS, findBook, readHref, type BookRef } from "@/lib/catalog";
+import { useMode } from "@/lib/mode";
 import { ALL_PLANS, dayIndex, planDays, PLANS, recordFinished, startPlan, stopPlan, useStartedPlans, type PlanDef } from "@/lib/plans";
 import { getItem, toggle, useStudy } from "@/lib/study";
 import { closePanel, toast } from "@/lib/ui-store";
@@ -90,7 +91,18 @@ function ActivePlan({ plan, start, onNavigate }: { plan: PlanDef; start: number;
   const href = (r: BookRef) => readHref(r, r.work === ref.work ? versions : DEFAULT_VERSIONS[r.work]);
   const [open, setOpen] = useState(false);
 
-  const pace = today ? `Day ${next + 1}${behind > 0 ? ` · ${behind} day${behind === 1 ? "" : "s"} behind, no rush` : behind < 0 ? " · ahead of schedule" : " · on track"}` : "Finished: well done! 🎉";
+  // Simple mode (Dec 1): no "behind", just what's left to read at your own pace
+  const { simple } = useMode();
+  const later = simple
+    ? behind > 0
+      ? ` · ${behind} reading${behind === 1 ? "" : "s"} to catch up, whenever suits you`
+      : ""
+    : behind > 0
+      ? ` · ${behind} day${behind === 1 ? "" : "s"} behind, no rush`
+      : behind < 0
+        ? " · ahead of schedule"
+        : " · on track";
+  const pace = today ? `Day ${next + 1}${later}` : "Finished: well done! 🎉";
   return (
     // one look with the goals: a ring, the name and the pace; open it for the day's chapters (hub 777e6ee4)
     <section className="rounded-xl border border-line">

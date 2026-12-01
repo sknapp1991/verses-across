@@ -7,6 +7,7 @@
 import { GroupChat } from "./group-chat";
 import { sendChat } from "@/lib/group-chat";
 import { StreakIcon } from "./streak-icon";
+import { useMode } from "@/lib/mode";
 import { SITE_NAME } from "@/lib/site";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -45,7 +46,6 @@ import { useGroupsUnread } from "@/lib/group-unread";
 import { ALL_BADGES } from "@/lib/achievements";
 import { fmtDuration } from "@/lib/activity";
 import { closePanel, openPanel, toast } from "@/lib/ui-store";
-import { isSimple, setMode } from "@/lib/mode";
 import { CloseIcon, UsersIcon } from "./icons";
 import { Modal } from "./modal";
 import { Qr } from "./qr";
@@ -227,11 +227,8 @@ function JoinForm({ onDone, code }: { onDone: () => void; code?: string }) {
         const r = await joinGroup(input, me);
         setBusy(false);
         if (r) return setErr(r);
-        // Simple mode has no study groups (src/lib/mode.ts): joining one switches back to Advanced to show it
-        if (isSimple()) {
-          setMode("advanced");
-          toast("You joined the group. Switched to Advanced to show your group.", 5000);
-        } else toast("You joined the group");
+        // (Simple mode stays Simple: a reader in a group has the Study groups panel there too; src/lib/mode.ts)
+        toast("You joined the group");
         onDone();
         openPanel("groups");
       }}
@@ -400,6 +397,8 @@ function Scorecard({ id, m, onClose }: { id: string; m: Member; onClose: () => v
 const VIEWING = "va-group-viewing:v1";
 
 function GroupCard({ g }: { g: MyGroup }) {
+  // Simple mode (Dec 1): no levels, streaks or scorecards on screen, just names and this week's reading
+  const { simple } = useMode();
   const { ref } = useReaderState();
   const [view, setView] = useState<GroupView | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -756,7 +755,7 @@ function GroupCard({ g }: { g: MyGroup }) {
                     return (
                       <li key={m.id} className="py-2">
                         <p className="flex items-baseline justify-between gap-2">
-                          {m.profile && typeof m.profile === "object" ? (
+                          {!simple && m.profile && typeof m.profile === "object" ? (
                             // tap a name for that person's scorecard (hub 65b00b23)
                             <button
                               type="button"
@@ -786,8 +785,13 @@ function GroupCard({ g }: { g: MyGroup }) {
                         {m.weekMins != null ? (
                           <p className="text-xs text-muted">
                             {/* spelled out (hub 994d98e9): the level, the streak, then this week's time and chapters (any book) */}
-                            {m.profile && typeof m.profile.level === "number" ? `Level ${m.profile.level} · ` : ""}
-                            {m.streak ?? 0} day streak <StreakIcon days={m.streak ?? 0} /> · {m.weekMins} min this week · {m.weekChapters ?? 0}{" "}
+                            {!simple && m.profile && typeof m.profile.level === "number" ? `Level ${m.profile.level} · ` : ""}
+                            {!simple && (
+                              <>
+                                {m.streak ?? 0} day streak <StreakIcon days={m.streak ?? 0} /> ·{" "}
+                              </>
+                            )}
+                            {m.weekMins} min this week · {m.weekChapters ?? 0}{" "}
                             {m.weekChapters === 1 ? "chapter" : "chapters"} this week (any book)
                           </p>
                         ) : (
@@ -798,7 +802,7 @@ function GroupCard({ g }: { g: MyGroup }) {
                         {shownBook && p && <BookBar kind="Studied" done={p.studied} total={p.total} book={bookLabel(shownBook) ?? "the book"} />}
                         {shownBook && p && <BookBar kind="Heard" done={p.heard} total={p.total} book={bookLabel(shownBook) ?? "the book"} />}
                         {shownBook && !p && m.weekMins != null && <p className="mt-1 text-[11px] text-faint">No progress in {bookLabel(shownBook)} shown yet.</p>}
-                        {shown === m.id && m.profile && (
+                        {!simple && shown === m.id && m.profile && (
                           <Scorecard
                             id={`scorecard-${m.id}`}
                             m={m}
@@ -1039,8 +1043,18 @@ function Invite({ g }: { g: MyGroup }) {
 }
 
 /** Opened an invite link (#group=CODE): offer to join. */
+/** "Have a group code?" (Simple mode, Dec 1): the join card with an empty code field, in any mode, group or not. */
+const JOIN_CODE_EVENT = "va-join-with-code";
+export const openJoinWithCode = () => window.dispatchEvent(new Event(JOIN_CODE_EVENT));
+
 export function GroupInvite() {
+  // a code from an invite link; "" = typed in (openJoinWithCode)
   const [code, setCode] = useState<string | null>(null);
+  useEffect(() => {
+    const on = () => setCode("");
+    window.addEventListener(JOIN_CODE_EVENT, on);
+    return () => window.removeEventListener(JOIN_CODE_EVENT, on);
+  }, []);
   useEffect(() => {
     const c = pendingInvite();
     if (!c) return;
@@ -1049,8 +1063,8 @@ export function GroupInvite() {
     return () => clearTimeout(t);
   }, []);
   return (
-    <Modal open={!!code} onClose={() => setCode(null)} variant="card" label="Join a study group">
-      {code && (
+    <Modal open={code !== null} onClose={() => setCode(null)} variant="card" label="Join a study group">
+      {code !== null && (
         <div className="space-y-3 px-4 py-3">
           <div className="flex items-center justify-between">
             <h2 className="font-serif text-lg font-semibold">Join a study group</h2>
@@ -1058,8 +1072,10 @@ export function GroupInvite() {
               <CloseIcon />
             </button>
           </div>
-          <p className="text-sm text-muted">You were invited to read together on {SITE_NAME}. Pick the name the group will see.</p>
-          <JoinForm code={code} onDone={() => setCode(null)} />
+          <p className="text-sm text-muted">
+            {code ? `You were invited to read together on ${SITE_NAME}. Pick the name the group will see.` : "Type or paste the group's code or invite link, and the name the group will see."}
+          </p>
+          <JoinForm code={code || undefined} onDone={() => setCode(null)} />
         </div>
       )}
     </Modal>

@@ -9,6 +9,8 @@
 import { useSyncExternalStore } from "react";
 import type { StudyRef } from "./storage";
 import { getSettings, WIDE_QUERY } from "./settings";
+import { getGroups } from "./groups";
+import { simpleHides } from "./simple-home";
 
 export type PanelId = "search" | "study" | "progress" | "plans" | "groups" | "interlinear";
 export type Panel = PanelId | null;
@@ -65,11 +67,14 @@ export function useUi() {
   );
 }
 
-/** Simple mode (src/lib/mode.ts) has no Progress, Study groups or Interlinear panel: asking for one does nothing. */
-const SIMPLE_HIDDEN: PanelId[] = ["progress", "groups", "interlinear"];
+/**
+ * Simple mode (src/lib/mode.ts) has no Progress or Interlinear panel, and Study groups only for a reader in a group
+ * (simple-home.ts simpleHides, the one list): asking for a hidden one does nothing.
+ */
+export const hiddenNow = (panel: PanelId) => getSettings().uiMode === "simple" && simpleHides(panel, getGroups().length > 0);
 /** Open a panel (adds it as a tab if needed) and select it. */
 export const openPanel = (panel: PanelId) => {
-  if (getSettings().uiMode === "simple" && SIMPLE_HIDDEN.includes(panel)) return;
+  if (hiddenNow(panel)) return;
   set({ panel, tabs: ui.tabs.includes(panel) ? ui.tabs : [...ui.tabs, panel], xrefActive: false, ...asked(panel) });
 };
 /** The current state, outside React. */
@@ -109,6 +114,10 @@ export function setSplit(split: boolean) {
     /* private mode */
   }
 }
+
+/** The Library list (the book finder): on a phone the ☰ drawer opens, on a computer its search box gets focus (app-shell.tsx). */
+export const LIBRARY_EVENT = "va-open-library";
+export const openLibraryList = () => window.dispatchEvent(new Event(LIBRARY_EVENT));
 
 /** Phone: open the "More" sheet, scrolled to a section ("text", "versions"…) when one is named. */
 export const openSheet = (section = "") => set({ sheet: section });

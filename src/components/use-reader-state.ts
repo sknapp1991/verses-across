@@ -94,7 +94,7 @@ export function useReaderState() {
     [router, pathname, differs, settings.versions, work, vParam],
   );
 
-  /** The home page (/read, inside the shell): no chapter is open, so nothing may be recorded as read. */
-  const home = pathname === "/read" || pathname === "/read/";
+  /** The home page (/read, or "/" showing Home: src/app/page.tsx): no chapter is open, so nothing may be recorded as read. */
+  const home = pathname === "/read" || pathname === "/read/" || pathname === "/";
   return { ref, entry, versions, allVersions, setVersions, home };
 }

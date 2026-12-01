@@ -7,6 +7,7 @@
 import { useSyncExternalStore } from "react";
 import { STORAGE_KEY } from "./theme-script";
 import { touch } from "./stamps";
+import { deviceMode, startMode, type OpenOn, type UiMode } from "./simple-home";
 
 export type ViewMode = "column" | "stacked";
 export type Theme = "light" | "dark" | "system";
@@ -142,10 +143,14 @@ export type Settings = {
   /**
    * Simple or Advanced (my brother, Nov 28): Simple hides the study tools (src/lib/mode.ts); nothing is deleted.
    * Per device (not synced). Read before the first paint too (theme-script.ts sets html[data-mode]).
+   * A first visit starts by the device (Dec 1: Simple on a phone, Advanced on a computer or tablet; simple-home.ts
+   * deviceMode); that is saved with the first setting saved, and a saved mode is never changed except by the reader.
    */
   uiMode: UiMode;
+  /** What "/" opens (Dec 1): Home, or the chapter left off at. null = by mode (Simple: Home; Advanced: where I left off). Per device. */
+  openOn: OpenOn | null;
 };
-export type UiMode = "advanced" | "simple";
+export type { OpenOn, UiMode };
 
 export const FONT_MIN = 10;
 export const FONT_MAX = 32;
@@ -222,6 +227,7 @@ const DEFAULTS: Settings = {
   setups: [],
   activeSetup: null,
   uiMode: "advanced",
+  openOn: null,
 };
 
 const num = (v: unknown, lo: number, hi: number) =>
@@ -230,13 +236,23 @@ const num = (v: unknown, lo: number, hi: number) =>
 export const ZOOM_MIN = 70; // (my brother asked for 70; the Zoom buttons are px-sized, so they stay tappable)
 export const ZOOM_MAX = 150;
 
+/** simple-home.ts deviceMode, measured here (a first visit only). */
+function firstVisitMode(): UiMode {
+  try {
+    return deviceMode(window.matchMedia("(pointer: coarse)").matches, window.screen.width, window.screen.height);
+  } catch {
+    return "advanced";
+  }
+}
+
 let current: Settings | null = null;
 const listeners = new Set<() => void>();
 
 function read(): Settings {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULTS;
+    // A first visit: the mode by the device (the pre-paint script, theme-script.ts, uses the same rule)
+    if (!raw) return { ...DEFAULTS, uiMode: firstVisitMode() };
     const p = JSON.parse(raw) as Partial<Settings>;
     return {
       appZoom: typeof p.appZoom === "number" ? Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(p.appZoom / 5) * 5)) : 100,
@@ -293,7 +309,8 @@ function read(): Settings {
         ? p.setups.filter((x): x is Setup => !!x && typeof x.name === "string" && Array.isArray(x.versions)).slice(0, 30)
         : [],
       activeSetup: typeof p.activeSetup === "string" ? p.activeSetup : null,
-      uiMode: (p as { uiMode?: unknown }).uiMode === "simple" ? "simple" : "advanced",
+      uiMode: startMode(p, "advanced"),
+      openOn: (["home", "resume"] as const).find((x) => x === (p as { openOn?: unknown }).openOn) ?? null,
     };
   } catch {
     return DEFAULTS;

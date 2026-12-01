@@ -1,9 +1,12 @@
 "use client";
 /**
- * Simple / Advanced (my brother, Nov 28). Advanced is the default: everything as it was. Simple keeps the reader with
+ * Simple / Advanced (my brother, Nov 28). Advanced is everything as it was. A first visit starts in Simple on a phone and
+ * in Advanced on a computer or tablet (Dec 1; simple-home.ts deviceMode); a saved mode is kept. Simple keeps the reader with
  * one version, the verse of the day, search, highlights and notes, read aloud, reading plans, articles and the home
  * page basics, and hides the study tools: compare columns, the full version picker, interlinear, Strong's and Words
  * mode, the Study lab, badges, levels and Progress, study groups, the open-books tab bar and the tour's advanced steps.
+ * A reader in a family group keeps it in Simple (Dec 1): joining never switches modes, and the Study groups panel, a
+ * "My group" row in the menu and a group card on Home show only while the reader is in at least one group.
  *
  * Switching only hides things: highlights, notes, groups, plans, badges and the saved versions all stay as they are,
  * and switching back shows everything again.
@@ -20,8 +23,10 @@
 import { getSettings, updateSettings, useSettings, WIDE_QUERY, type UiMode } from "./settings";
 import { useEffect, useRef } from "react";
 import { DEFAULT_VERSIONS, parseVersionParam, setLinkVersions, sortVersions } from "./catalog";
-import { closePanel, getUi, toast, type PanelId } from "./ui-store";
+import { closePanel, getUi, hiddenNow, toast } from "./ui-store";
 import { dropSimpleAddress, simpleLinkVersions } from "./mode-versions";
+import { simpleHides } from "./simple-home";
+import { useGroups } from "./groups";
 
 // Simple mode's chapter links: no ?v= when the one version shown is the first of the full list (catalog.ts readHref).
 if (typeof window !== "undefined")
@@ -34,8 +39,15 @@ if (typeof window !== "undefined")
 
 export type { UiMode };
 
-/** The side panels Simple mode doesn't show (Progress, Study groups, Interlinear; openPanel in ui-store.ts ignores them too). */
-export const SIMPLE_HIDDEN_PANELS: PanelId[] = ["progress", "groups", "interlinear"];
+/**
+ * Whether Simple mode hides a side panel now (Progress, Interlinear, and Study groups unless the reader is in a group;
+ * simple-home.ts simpleHides is the one list, and openPanel in ui-store.ts uses it too). Always false in Advanced.
+ */
+export function useSimpleHides(): (panel: string) => boolean {
+  const { simple } = useMode();
+  const inGroup = useGroups().length > 0;
+  return (panel) => simple && simpleHides(panel, inGroup);
+}
 
 /** The class for anything shown only in Advanced mode (hidden by CSS before the first paint). */
 export const ADV = "adv-only";
@@ -55,6 +67,7 @@ export function setMode(mode: UiMode) {
   if (getSettings().uiMode === mode) return;
   updateSettings({ uiMode: mode });
   applyModeAttr(mode);
+  markHeadsUpDone(); // (the reader has picked a mode: Home's one-time note about Simple mode never shows)
   if (mode === "simple") {
     closeHiddenPanels();
     let seen = false;
@@ -66,7 +79,7 @@ export function setMode(mode: UiMode) {
     }
     if (!seen) {
       const wide = typeof window !== "undefined" && window.matchMedia(WIDE_QUERY).matches;
-      toast(`Simple mode hides study tools. Switch back any time in ${wide ? "Display options (the sliders button at the top)" : "More (⋯ at the top)"}.`, 7000);
+      toast(`Simple mode hides study tools. Switch back anytime on Home, or in ${wide ? "Display options (the sliders button at the top)" : "More (⋯ at the top)"}.`, 7000);
     }
   } else {
     restoreVersionsInAddress();
@@ -80,8 +93,27 @@ function applyModeAttr(mode: UiMode) {
 }
 
 function closeHiddenPanels() {
-  const { tabs } = getUi();
-  for (const p of SIMPLE_HIDDEN_PANELS) if (tabs.includes(p)) closePanel(p);
+  for (const p of getUi().tabs) if (hiddenNow(p)) closePanel(p);
+}
+
+/**
+ * Home's one-time note in Simple mode ("You're in Simple mode…", home-page.tsx), per browser: done once dismissed,
+ * once shown on a Home visit that has ended, or once the reader switches modes.
+ */
+const HEADS_UP_KEY = "va-simple-headsup:v1";
+export function headsUpDone() {
+  try {
+    return localStorage.getItem(HEADS_UP_KEY) === "1";
+  } catch {
+    return false; // (storage blocked: it shows, and the × hides it for this visit)
+  }
+}
+export function markHeadsUpDone() {
+  try {
+    localStorage.setItem(HEADS_UP_KEY, "1");
+  } catch {
+    /* private mode */
+  }
 }
 
 /**
@@ -105,10 +137,13 @@ function restoreVersionsInAddress() {
 /** In the app shell: keeps html[data-mode] in step with the setting (a sync from another device, another tab). */
 export function useModeSync() {
   const { mode } = useMode();
+  const inGroup = useGroups().length > 0;
   const was = useRef<UiMode | null>(null);
   useEffect(() => {
+    if (mode === "simple") closeHiddenPanels(); // (also when the last group is left)
+  }, [mode, inGroup]);
+  useEffect(() => {
     applyModeAttr(mode);
-    if (mode === "simple") closeHiddenPanels();
     // Simple → Advanced however it happened (here, or another tab through the storage event): drop Simple's ?v=.
     // Not on load: a shared single-version link opened in Advanced keeps its version.
     if (mode === "advanced" && was.current === "simple") restoreVersionsInAddress();
