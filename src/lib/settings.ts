@@ -184,6 +184,8 @@ export type Settings = {
   scripturesAsked: boolean;
   /** Advanced: opening a tradition in the menu closes the others ("Keep one tradition open"); Simple always does. Per device. */
   libraryAccordion: boolean;
+  /** Advanced: the menu shows every tradition's layers open (Beyond the canon, Teaching & commentary; library-layers.ts). Simple never does. Per device. */
+  libraryLayersOpen: boolean;
 };
 export type { OpenOn, UiMode, UiPalette };
 
@@ -269,6 +271,7 @@ const DEFAULTS: Settings = {
   myScriptures: [],
   scripturesAsked: true,
   libraryAccordion: false,
+  libraryLayersOpen: false,
 };
 
 const num = (v: unknown, lo: number, hi: number) =>
@@ -358,6 +361,7 @@ function read(): Settings {
       myScriptures: cleanChoice((p as { myScriptures?: unknown }).myScriptures),
       scripturesAsked: !scripturesCardDue(p),
       libraryAccordion: (p as { libraryAccordion?: unknown }).libraryAccordion === true,
+      libraryLayersOpen: (p as { libraryLayersOpen?: unknown }).libraryLayersOpen === true,
     };
   } catch {
     // (storage unreadable or broken: the pre-paint script sets no palette either, which shows Classic)
