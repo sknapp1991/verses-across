@@ -590,9 +590,10 @@ html[data-accent="slate"][data-palette="sepia"].dark {
 [data-trad="ancient-near-east"] { --tc: var(--t-ochre); --tc-soft: var(--t-ochre-soft); --tc-on: var(--t-ochre-on); } /* An */
 [data-trad="psychology"] { --tc: var(--t-blue); --tc-soft: var(--t-blue-soft); --tc-on: var(--t-blue-on); } /* Ps */
 
-/* Tradition colours in use (every look but Classic; Classic shows none): the two-letter tag beside a tradition's name in
-   the library menu and on Home's Explore tiles. Warm: a solid badge. Calm, Sepia and Night: a soft tint with coloured
-   letters (and a thin strip under a tile). Scripture text is never recoloured. */
+/* Tradition colours in use (every look but Classic; Classic shows none): a small coloured dot beside a tradition's name
+   in the library menu and on Home's Explore tiles (Skylar, Dec 2: "the quieter version with the small colored dot"; the
+   two-letter badge repeated the name beside it). The element still holds the two letters, hidden; it is aria-hidden
+   and decorative, the name is always next to it. Scripture text is never recoloured. */
 .trad-tag {
   display: none;
 }
@@ -600,28 +601,17 @@ html[data-palette="warm"] .trad-tag,
 html[data-palette="calm"] .trad-tag,
 html[data-palette="sepia"] .trad-tag,
 html[data-palette="night"] .trad-tag {
-  display: inline-flex;
+  display: inline-block;
   flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 0.5rem;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.02em;
-}
-html[data-palette="warm"] .trad-tag {
+  align-self: center;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
   background: var(--tc);
-  color: var(--tc-on);
-}
-html[data-palette="calm"] .trad-tag,
-html[data-palette="sepia"] .trad-tag,
-html[data-palette="night"] .trad-tag {
-  background: var(--tc-soft);
-  color: var(--tc);
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  overflow: hidden;
 }
 /* Home's Explore row (home-page.tsx): not with Classic, so Classic's Home is as it was. */
 html:not([data-palette="warm"]):not([data-palette="calm"]):not([data-palette="sepia"]):not([data-palette="night"]) .trad-explore {
