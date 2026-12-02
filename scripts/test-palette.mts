@@ -9,10 +9,30 @@
  *  - the one-time "choose your colours" card: who (only readers from before palettes, once) and when (Home or a
  *    chapter's end, never elsewhere)
  *  - the tradition hues: every catalog tradition has a tag and a hue, and globals.css maps the same hues
+ *  - Dec 2: five looks (Sepia and Night added; Night is always dark, in the pre-paint script and in themeIsDark), every
+ *    look has its CSS blocks, Night has no pure white, Classic's blocks are byte-for-byte as they were, the generated
+ *    tokens are up to date with scripts/build-palettes.mts, and the Accent (startAccent, its pre-paint copy,
+ *    html[data-accent], one CSS block per accent and mode)
  */
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { coloursNewsDue, coloursNewsShows, startPalette, startPaletteJs, TRADITIONS, UI_PALETTES } from "../src/lib/palette";
+import {
+  ACCENT_SWATCH,
+  coloursNewsDue,
+  coloursNewsShows,
+  isUiAccent,
+  PALETTE_PREVIEW,
+  paletteForcesDark,
+  startAccent,
+  startAccentJs,
+  startPalette,
+  startPaletteJs,
+  TRADITIONS,
+  UI_ACCENTS,
+  UI_PALETTES,
+} from "../src/lib/palette";
 import { THEME_INIT_SCRIPT } from "../src/lib/theme-script";
+import { upToDate as palettesUpToDate } from "./build-palettes.mjs";
 
 let failed = 0;
 let passed = 0;
@@ -35,7 +55,7 @@ check("saved null: classic", startPalette({ uiPalette: null }), "classic");
 
 /* ---------- the pre-paint copy agrees ---------- */
 const js = (raw: string | null) => new Function("r", "s", `return ${startPaletteJs("r", "s")};`)(raw, JSON.parse(raw || "{}")) as string;
-const raws: (string | null)[] = [null, "{}", '{"theme":"dark"}', '{"uiPalette":"warm"}', '{"uiPalette":"calm"}', '{"uiPalette":"classic"}', '{"uiPalette":"neon"}', '{"uiPalette":3}', '{"uiMode":"simple","tabs":[]}'];
+const raws: (string | null)[] = [null, "{}", '{"theme":"dark"}', '{"uiPalette":"warm"}', '{"uiPalette":"calm"}', '{"uiPalette":"classic"}', '{"uiPalette":"sepia"}', '{"uiPalette":"night"}', '{"uiPalette":"neon"}', '{"uiPalette":3}', '{"uiPalette":"indexOf"}', '{"uiMode":"simple","tabs":[]}'];
 for (const raw of raws) check(`pre-paint agrees: ${raw}`, js(raw), startPalette(raw ? JSON.parse(raw) : null));
 
 /* ---------- the whole pre-paint script ---------- */
@@ -56,7 +76,7 @@ function runPrePaint(saved: string | null, osDark = false) {
     document: { documentElement },
   };
   new Function(...Object.keys(env), THEME_INIT_SCRIPT)(...Object.values(env));
-  return { palette: attrs["data-palette"] ?? null, dark: classes.has("dark") };
+  return { palette: attrs["data-palette"] ?? null, dark: classes.has("dark"), ...(attrs["data-accent"] ? { accent: attrs["data-accent"] } : {}) };
 }
 check("pre-paint: first visit", runPrePaint(null), { palette: "warm", dark: false });
 check("pre-paint: first visit, OS dark", runPrePaint(null, true), { palette: "warm", dark: true });
@@ -68,6 +88,38 @@ check("pre-paint: saved warm, light", runPrePaint('{"uiPalette":"warm","theme":"
 check("pre-paint: broken settings", runPrePaint("{not json"), { palette: null, dark: false });
 check("pre-paint string sets data-palette", /setAttribute\("data-palette",/.test(THEME_INIT_SCRIPT), true);
 check("pre-paint string: palette right after the dark class", THEME_INIT_SCRIPT.indexOf('toggle("dark",d)') < THEME_INIT_SCRIPT.indexOf("data-palette"), true);
+
+/* ---------- five looks (Dec 2) ---------- */
+check("five looks, in order", UI_PALETTES, ["warm", "calm", "classic", "sepia", "night"]);
+for (const p of UI_PALETTES) check(`${p} has a preview`, PALETTE_PREVIEW[p].light.length === 4 && PALETTE_PREVIEW[p].dark.length === 4, true);
+check("only Night forces dark", UI_PALETTES.filter(paletteForcesDark), ["night"]);
+check("pre-paint: saved sepia, light", runPrePaint('{"uiPalette":"sepia","theme":"light"}', true), { palette: "sepia", dark: false });
+check("pre-paint: saved sepia, dark", runPrePaint('{"uiPalette":"sepia","theme":"dark"}'), { palette: "sepia", dark: true });
+check("pre-paint: Night ignores light", runPrePaint('{"uiPalette":"night","theme":"light"}'), { palette: "night", dark: true });
+check("pre-paint: Night ignores system light", runPrePaint('{"uiPalette":"night"}', false), { palette: "night", dark: true });
+// themeIsDark (settings.ts) is a client module; its rule is checked by reading the source line
+const settingsSrc = readFileSync(new URL("../src/lib/settings.ts", import.meta.url), "utf8");
+check("themeIsDark forces dark for Night", /themeIsDark = \(theme: Theme, osDark: boolean, palette\?: UiPalette\) =>\s*paletteForcesDark\(palette\) \|\|/.test(settingsSrc), true);
+
+/* ---------- accents (Dec 2) ---------- */
+check("Auto then six accents", UI_ACCENTS, ["auto", "teal", "indigo", "wine", "forest", "amber", "slate"]);
+check("nothing saved: Auto", startAccent(null), "auto");
+check("saved without an accent: Auto", startAccent({}), "auto");
+for (const a of UI_ACCENTS) check(`saved ${a} wins`, startAccent({ uiAccent: a }), a);
+check("saved junk accent: Auto", startAccent({ uiAccent: "neon" }), "auto");
+check("isUiAccent rejects a number", isUiAccent(3), false);
+const accJs = (raw: string | null) => new Function("s", `return ${startAccentJs("s")};`)(JSON.parse(raw || "{}")) as string;
+for (const raw of [null, "{}", '{"uiAccent":"auto"}', '{"uiAccent":"teal"}', '{"uiAccent":"slate"}', '{"uiAccent":"neon"}', '{"uiAccent":7}', '{"uiAccent":"indexOf"}']) {
+  const want = startAccent(raw ? JSON.parse(raw) : null);
+  check(`accent pre-paint agrees: ${raw}`, accJs(raw), want === "auto" ? "" : want);
+}
+check("pre-paint: accent set", runPrePaint('{"uiPalette":"calm","uiAccent":"wine"}'), { palette: "calm", dark: false, accent: "wine" });
+check("pre-paint: Auto sets no accent", runPrePaint('{"uiPalette":"calm","uiAccent":"auto"}'), { palette: "calm", dark: false });
+check("pre-paint: junk accent sets none", runPrePaint('{"uiPalette":"warm","uiAccent":"neon"}'), { palette: "warm", dark: false });
+check("pre-paint: accent with Classic", runPrePaint('{"theme":"dark","uiAccent":"forest"}'), { palette: "classic", dark: true, accent: "forest" });
+check("pre-paint: first visit, no accent", runPrePaint(null), { palette: "warm", dark: false });
+check("pre-paint string sets data-accent", /setAttribute\("data-accent",/.test(THEME_INIT_SCRIPT), true);
+for (const a of UI_ACCENTS.filter((x) => x !== "auto")) check(`accent ${a} has swatch colours`, /^#[0-9a-f]{6}$/.test(ACCENT_SWATCH[a as Exclude<typeof a, "auto">].light) && /^#[0-9a-f]{6}$/.test(ACCENT_SWATCH[a as Exclude<typeof a, "auto">].dark), true);
 
 /* ---------- the "choose your colours" card ---------- */
 check("card: first visit never", coloursNewsDue(null), false);
@@ -94,6 +146,24 @@ const cssMap: Record<string, string> = {};
 for (const m of css.matchAll(/\[data-trad="([^"]+)"\]\s*\{\s*--tc:\s*var\(--t-([a-z]+)\)/g)) cssMap[m[1]] = m[2];
 check("globals.css maps the same hues", cssMap, Object.fromEntries(Object.entries(TRADITIONS).map(([id, t]) => [id, t.hue])));
 const tags = Object.values(TRADITIONS).map((t) => t.tag);
+
+/* ---------- the CSS blocks (Dec 2) ---------- */
+const has = (sel: string) => css.includes(`\n${sel} {`);
+for (const p of ["warm", "calm", "sepia"]) check(`${p}: light and dark blocks`, has(`html[data-palette="${p}"]`) && has(`html[data-palette="${p}"].dark`), true);
+check("night: one block (always dark)", has('html[data-palette="night"]') && !has('html[data-palette="night"].dark'), true);
+for (const a of UI_ACCENTS.filter((x) => x !== "auto")) check(`accent ${a}: light and dark blocks`, has(`html[data-accent="${a}"][data-palette]`) && has(`html[data-accent="${a}"][data-palette].dark`), true);
+const nightBlock = css.slice(css.indexOf('\nhtml[data-palette="night"] {'), css.indexOf("}", css.indexOf('\nhtml[data-palette="night"] {')));
+check("night: true black page", /--paper: #000000;/.test(nightBlock), true);
+check("night: softened text", /--ink: #d8d4cc;/.test(nightBlock), true);
+check("night: no pure white", /#fff(fff)?\b/i.test(nightBlock), false);
+check("night: dark colour scheme", /color-scheme: dark;/.test(nightBlock), true);
+for (const p of ["sepia", "night"]) check(`${p} shows tradition tags`, css.includes(`html[data-palette="${p}"] .trad-tag`), true);
+// Classic is exactly as it was (Dec 1): its two blocks, byte for byte
+const classicBlocks = (s: string) => s.replace(/\r\n/g, "\n").match(/\n:root \{[^}]*\}\n\n\.dark \{[^}]*\}/)?.[0] ?? "missing";
+const before = execFileSync("git", ["show", "e62f01f65:src/app/globals.css"], { encoding: "utf8", cwd: new URL("..", import.meta.url) });
+check("Classic unchanged since it shipped", classicBlocks(css) === classicBlocks(before), true);
+// the generated tokens match their source
+check("build-palettes.mts output is up to date", palettesUpToDate(), true);
 check("tags are two letters and unique", tags.every((t) => /^[A-Z][a-z]$/.test(t)) && new Set(tags).size === tags.length, true);
 
 console.log(`${passed} passed, ${failed} failed`);

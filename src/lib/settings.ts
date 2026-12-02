@@ -8,22 +8,31 @@ import { useEffect, useSyncExternalStore } from "react";
 import { STORAGE_KEY } from "./theme-script";
 import { touch } from "./stamps";
 import { deviceMode, startMode, type OpenOn, type UiMode } from "./simple-home";
-import { coloursNewsDue, startPalette, type UiPalette } from "./palette";
+import { coloursNewsDue, paletteForcesDark, startAccent, startPalette, type UiAccent, type UiPalette } from "./palette";
 import { cleanChoice, scripturesCardDue } from "./my-scriptures";
 
 export type ViewMode = "column" | "stacked";
 export type Theme = "light" | "dark" | "system";
-/** Whether a theme shows dark (the pre-paint THEME_INIT_SCRIPT in theme-script.ts repeats this rule as a string: keep them alike). */
-export const themeIsDark = (theme: Theme, osDark: boolean) => theme === "dark" || (theme === "system" && osDark);
+/**
+ * Whether a theme shows dark (the pre-paint THEME_INIT_SCRIPT in theme-script.ts repeats this rule as a string: keep them
+ * alike). The Night look is always dark, whatever the theme (palette.ts paletteForcesDark).
+ */
+export const themeIsDark = (theme: Theme, osDark: boolean, palette?: UiPalette) =>
+  paletteForcesDark(palette) || theme === "dark" || (theme === "system" && osDark);
 
 /** A saved study setup ("template"): versions + how they look. */
 export type TextAlign = "start" | "center" | "end" | "justify";
 /** The reading text's typeface (Hebrew, Greek and Arabic keep their own). */
-export type ReaderFont = "reading" | "serif" | "sans" | "mono";
+export type ReaderFont = "reading" | "literata" | "serif" | "sans" | "mono";
 export type TextContrast = "soft" | "normal" | "strong";
-/** CSS font stacks for each ReaderFont (the "reading" face is Source Serif 4, loaded in the layout). */
+/**
+ * CSS font stacks for each ReaderFont (the "reading" face is Source Serif 4, loaded in the layout). Literata (Dec 2) is a
+ * serif drawn for long reading on screens; the layout declares it without a preload, so its file is only fetched when
+ * text uses it (this choice, or the Aa sample on the Font buttons).
+ */
 export const READER_FONTS: Record<ReaderFont, string> = {
   reading: "var(--font-serif)",
+  literata: 'var(--font-literata), "Noto Serif", Georgia, serif',
   serif: 'Georgia, "Times New Roman", "Noto Serif", serif',
   sans: "var(--font-sans)",
   mono: 'ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace',
@@ -158,6 +167,11 @@ export type Settings = {
    * Read before the first paint too (theme-script.ts sets html[data-palette]).
    */
   uiPalette: UiPalette;
+  /**
+   * The Accent (Dec 2, palette.ts): one of six action colours over any look, or "auto" (the look's own). Per device, like
+   * the palette. Read before the first paint too (theme-script.ts sets html[data-accent]; Auto sets none).
+   */
+  uiAccent: UiAccent;
   /** The one-time "New: choose your colours" card (colours-news.tsx) has been seen or isn't for this reader. Per device. */
   coloursNewsSeen: boolean;
   /**
@@ -250,6 +264,7 @@ const DEFAULTS: Settings = {
   uiMode: "advanced",
   openOn: null,
   uiPalette: "warm",
+  uiAccent: "auto",
   coloursNewsSeen: true,
   myScriptures: [],
   scripturesAsked: true,
@@ -327,7 +342,7 @@ function read(): Settings {
       floatingNav: p.floatingNav !== false,
       privateMode: (p as { privateMode?: unknown }).privateMode === true,
       textAlign: (["center", "end", "justify"] as const).find((x) => x === (p as { textAlign?: unknown }).textAlign) ?? "start",
-      readerFont: (["serif", "sans", "mono"] as const).find((x) => x === (p as { readerFont?: unknown }).readerFont) ?? "reading",
+      readerFont: (["literata", "serif", "sans", "mono"] as const).find((x) => x === (p as { readerFont?: unknown }).readerFont) ?? "reading",
       lineSpacing: Object.values(LINE_SPACINGS).find((x) => x === (p as { lineSpacing?: unknown }).lineSpacing) ?? LINE_SPACINGS.normal,
       paraSpacing: PARA_SPACINGS.find((x) => x === (p as { paraSpacing?: unknown }).paraSpacing) ?? 1,
       textContrast: (["soft", "strong"] as const).find((x) => x === (p as { textContrast?: unknown }).textContrast) ?? "normal",
@@ -338,6 +353,7 @@ function read(): Settings {
       uiMode: startMode(p, "advanced"),
       openOn: (["home", "resume"] as const).find((x) => x === (p as { openOn?: unknown }).openOn) ?? null,
       uiPalette: startPalette(p),
+      uiAccent: startAccent(p),
       coloursNewsSeen: !coloursNewsDue(p),
       myScriptures: cleanChoice((p as { myScriptures?: unknown }).myScriptures),
       scripturesAsked: !scripturesCardDue(p),
@@ -378,6 +394,11 @@ export function setPalette(uiPalette: UiPalette) {
   updateSettings({ uiPalette, coloursNewsSeen: true });
 }
 
+/** Picks an Accent ("auto" = the look's own). */
+export function setAccent(uiAccent: UiAccent) {
+  updateSettings({ uiAccent });
+}
+
 /** Sets My scriptures ([] = everything); choosing anywhere also answers Home's one-time "Which scriptures" card. */
 export function setMyScriptures(myScriptures: string[]) {
   updateSettings({ myScriptures: cleanChoice(myScriptures), scripturesAsked: true });
@@ -404,16 +425,22 @@ export function useSettings(): Settings {
 
 const noSubscribe = () => () => {};
 /**
- * Keeps html[data-palette] in step with the setting (a pick, another tab, a restore). The first paint already has it
+ * Keeps html[data-palette] and html[data-accent] (none for Auto) in step with the settings (a pick, another tab, a
+ * restore). The first paint already has them
  * (theme-script.ts); nothing is set until the page is in the browser, so the server's default never shows for a moment.
  * Used by app-shell.tsx and the Study lab's theme-toggle.tsx, beside the dark class.
  */
 export function usePaletteSync() {
   const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
-  const { uiPalette } = useSettings();
+  const { uiPalette, uiAccent } = useSettings();
   useEffect(() => {
     if (mounted) document.documentElement.setAttribute("data-palette", uiPalette);
   }, [mounted, uiPalette]);
+  useEffect(() => {
+    if (!mounted) return;
+    if (uiAccent === "auto") document.documentElement.removeAttribute("data-accent");
+    else document.documentElement.setAttribute("data-accent", uiAccent);
+  }, [mounted, uiAccent]);
 }
 
 const mediaSubscribers = new Map<string, (l: () => void) => () => void>();

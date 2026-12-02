@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Naskh_Arabic, Noto_Serif, Noto_Serif_Hebrew, Source_Serif_4 } from "next/font/google";
+import { Inter, Literata, Noto_Naskh_Arabic, Noto_Serif, Noto_Serif_Hebrew, Source_Serif_4 } from "next/font/google";
 import { STORAGE_KEY, THEME_INIT_SCRIPT } from "@/lib/theme-script";
 import { SCRIPTURE_WORK_IDS } from "@/lib/catalog";
 import { SITE_NAME, SITE_ORIGIN, SITE_SIDE, SITE_TAGLINE } from "@/lib/site";
@@ -13,6 +13,10 @@ import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
 const reading = Source_Serif_4({ variable: "--font-reading", subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"] });
+// Literata (Dec 2), a serif drawn for long reading on screens, offered in the Font setting (settings.ts READER_FONTS):
+// not preloaded, so only its small @font-face rules ship to everyone and the browser fetches the font file only when
+// text is set in it (the reader chose it, or the Font buttons' "Aa" sample is on screen).
+const literata = Literata({ variable: "--font-literata", subsets: ["latin", "latin-ext"], display: "swap", preload: false });
 // Script-specific reading fonts: not preloaded, the browser fetches them only when that language is on screen.
 const greek = Noto_Serif({ variable: "--font-greek", subsets: ["greek", "greek-ext"], preload: false });
 const hebrew = Noto_Serif_Hebrew({ variable: "--font-hebrew", subsets: ["hebrew"], preload: false });
@@ -50,7 +54,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  // Classic's page colours for every palette for now (Warm and Calm's pages are close: globals.css, palette.ts).
+  // Classic's page colours for every look for now (Warm, Calm and Sepia's pages are close; Night's is black, so a phone's
+  // browser bar stays Classic's dark brown there: a static tag cannot follow a per-device setting before paint).
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fbfaf7" },
     { media: "(prefers-color-scheme: dark)", color: "#15130f" },
@@ -61,7 +66,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${reading.variable} ${greek.variable} ${hebrew.variable} ${arabic.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${reading.variable} ${literata.variable} ${greek.variable} ${hebrew.variable} ${arabic.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         {/* The open-books tab bar (tabs.tsx) shows only once the saved settings are read, after the first paint, and

@@ -33,7 +33,7 @@ import { useModeSync, useSimpleHides } from "@/lib/mode";
 
 /** Keeps the <html> dark class in sync with the saved theme (and the OS when "system"), and the app's Zoom (--zoom). */
 function useThemeSync() {
-  const { theme, appZoom } = useSettings();
+  const { theme, appZoom, uiPalette } = useSettings();
   usePaletteSync(); // the colour palette, html[data-palette] (settings.ts)
   useEffect(() => {
     const root = document.documentElement;
@@ -43,11 +43,11 @@ function useThemeSync() {
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const apply = () =>
-      document.documentElement.classList.toggle("dark", themeIsDark(theme, mq.matches));
+      document.documentElement.classList.toggle("dark", themeIsDark(theme, mq.matches, uiPalette));
     apply();
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);
-  }, [theme]);
+  }, [theme, uiPalette]);
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
