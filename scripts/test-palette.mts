@@ -31,6 +31,7 @@ import {
   UI_ACCENTS,
   UI_PALETTES,
 } from "../src/lib/palette";
+import { pageColor } from "../src/lib/theme-color";
 import { THEME_INIT_SCRIPT } from "../src/lib/theme-script";
 import { upToDate as palettesUpToDate } from "./build-palettes.mjs";
 
@@ -68,16 +69,22 @@ function runPrePaint(saved: string | null, osDark = false) {
     setAttribute: (k: string, v: string) => (attrs[k] = v),
     style: { setProperty: () => {} },
   };
+  const metas: { name: string; content: string; attrs: Record<string, string> }[] = [];
+  const head = { prepend: (m: (typeof metas)[number]) => metas.unshift(m) };
+  const createElement = () => ({ name: "", content: "", attrs: {} as Record<string, string>, setAttribute(k: string, v: string) { this.attrs[k] = v; } });
   const env = {
     location: { hostname: "versesacross.com", pathname: "/", search: "", hash: "", replace: () => {} },
     localStorage: { getItem: (k: string) => store[k] ?? null },
     matchMedia: (q: string) => ({ matches: q.includes("dark") ? osDark : false }),
     screen: { width: 1440, height: 900 },
-    document: { documentElement },
+    document: { documentElement, head, createElement },
   };
   new Function(...Object.keys(env), THEME_INIT_SCRIPT)(...Object.values(env));
+  const live = metas.find((m) => m.name === "theme-color" && "data-live" in m.attrs);
+  lastThemeColor = live ? live.content : null;
   return { palette: attrs["data-palette"] ?? null, dark: classes.has("dark"), ...(attrs["data-accent"] ? { accent: attrs["data-accent"] } : {}) };
 }
+let lastThemeColor: string | null = null;
 check("pre-paint: first visit", runPrePaint(null), { palette: "warm", dark: false });
 check("pre-paint: first visit, OS dark", runPrePaint(null, true), { palette: "warm", dark: true });
 check("pre-paint: existing reader", runPrePaint('{"theme":"light","fontSize":20}'), { palette: "classic", dark: false });
@@ -97,6 +104,20 @@ check("pre-paint: saved sepia, light", runPrePaint('{"uiPalette":"sepia","theme"
 check("pre-paint: saved sepia, dark", runPrePaint('{"uiPalette":"sepia","theme":"dark"}'), { palette: "sepia", dark: true });
 check("pre-paint: Night ignores light", runPrePaint('{"uiPalette":"night","theme":"light"}'), { palette: "night", dark: true });
 check("pre-paint: Night ignores system light", runPrePaint('{"uiPalette":"night"}', false), { palette: "night", dark: true });
+/* the browser bar's colour (theme-color.ts) follows the look and its dark state, before the first paint too */
+for (const [raw, osDark, p, d] of [
+  [null, false, "warm", false],
+  [null, true, "warm", true],
+  ['{"uiPalette":"sepia","theme":"dark"}', false, "sepia", true],
+  ['{"uiPalette":"sepia","theme":"light"}', true, "sepia", false],
+  ['{"uiPalette":"night","theme":"light"}', false, "night", true],
+  ['{"theme":"dark"}', false, "classic", true],
+] as const) {
+  runPrePaint(raw, osDark);
+  check(`pre-paint theme-color: ${raw}, OS dark ${osDark}`, lastThemeColor, pageColor(p, d));
+}
+check("theme-color: Night's bar is black", pageColor("night", true), "#000000");
+check("theme-color: Classic as the static tags", [pageColor("classic", false), pageColor("classic", true)], ["#fbfaf7", "#15130f"]);
 // themeIsDark (settings.ts) is a client module; its rule is checked by reading the source line
 const settingsSrc = readFileSync(new URL("../src/lib/settings.ts", import.meta.url), "utf8");
 check("themeIsDark forces dark for Night", /themeIsDark = \(theme: Theme, osDark: boolean, palette\?: UiPalette\) =>\s*paletteForcesDark\(palette\) \|\|/.test(settingsSrc), true);

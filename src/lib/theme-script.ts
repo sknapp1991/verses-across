@@ -1,6 +1,7 @@
 import { SITE_ORIGIN, SITE_SIDE } from "./site";
 import { startModeJs } from "./simple-home";
 import { startAccentJs, startPaletteJs } from "./palette";
+import { themeColorJs } from "./theme-color";
 
 /** Shared by the server layout (inline <head> script) and the client settings store. */
 export const STORAGE_KEY = "gs:settings:v1";
@@ -14,6 +15,7 @@ export const STORAGE_KEY = "gs:settings:v1";
  * - sets the colour palette, html[data-palette="warm|calm|classic|sepia|night"] (palette.ts startPalette: Warm on a
  *   first visit, Classic for settings saved before palettes, else the saved one); unreadable storage sets none, which is
  *   Classic. Night is always dark, so it turns the dark class on whatever the theme (settings.ts themeIsDark);
+ * - sets the browser bar's colour (a live <meta name="theme-color">, theme-color.ts) to the look's page, light or dark;
  * - sets the Accent, html[data-accent] (palette.ts startAccent; Auto, the default, sets none);
  * - marks Simple mode (html[data-mode="simple"], src/lib/mode.ts) and hidden version notes (html[data-notes],
  *   version-note.tsx) so what they hide never shows first. The mode is the saved one; with nothing saved on this
@@ -25,4 +27,4 @@ export const THEME_INIT_SCRIPT = `(function(){try{var h=location.hostname;if(${O
   STORAGE_KEY,
 )}))){location.replace(${JSON.stringify(SITE_ORIGIN)}+location.pathname+location.search+location.hash);return;}}catch(e){}try{var r=localStorage.getItem(${JSON.stringify(
   STORAGE_KEY,
-)}),s=JSON.parse(r||"{}");var t=s.theme,p=${startPaletteJs("r", "s")};var d=p==="night"||t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);document.documentElement.setAttribute("data-palette",p);var a=${startAccentJs("s")};if(a)document.documentElement.setAttribute("data-accent",a);if(${startModeJs("r", "s")})document.documentElement.setAttribute("data-mode","simple");if(localStorage.getItem("va-version-notes:v1")==="hidden")document.documentElement.setAttribute("data-notes","hidden");var z=s.appZoom;if(typeof z==="number"&&z!==100&&z>=70&&z<=150)document.documentElement.style.setProperty("--zoom",String(z/100));}catch(e){}})();`;
+)}),s=JSON.parse(r||"{}");var t=s.theme,p=${startPaletteJs("r", "s")};var d=p==="night"||t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);document.documentElement.setAttribute("data-palette",p);${themeColorJs("p", "d")}var a=${startAccentJs("s")};if(a)document.documentElement.setAttribute("data-accent",a);if(${startModeJs("r", "s")})document.documentElement.setAttribute("data-mode","simple");if(localStorage.getItem("va-version-notes:v1")==="hidden")document.documentElement.setAttribute("data-notes","hidden");var z=s.appZoom;if(typeof z==="number"&&z!==100&&z>=70&&z<=150)document.documentElement.style.setProperty("--zoom",String(z/100));}catch(e){}})();`;

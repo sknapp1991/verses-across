@@ -96,6 +96,8 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
   const [busy, setBusy] = useState(false);
   /** Today's text couldn't be read (offline, a missing verse): no card, never an empty one. */
   const [failed, setFailed] = useState(false);
+  /** The reader tapped to open the verse but it couldn't be read: the strip stays, saying so (it doesn't vanish). */
+  const [missed, setMissed] = useState(false);
   // My scriptures (phase 2): today's verse from the chosen traditions when the list has theirs
   const chosen = useMyScriptures();
   const { simple } = useMode();
@@ -109,6 +111,7 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
     // eslint-disable-next-line react-hooks/set-state-in-effect -- resetting the fetched text for the new verse
     setText(null);
     setFailed(false);
+    setMissed(false);
     const t = setTimeout(
       () =>
         live &&
@@ -167,7 +170,11 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
   const open = () => {
     writeFlag(KEY, null);
     writeFlag(MIN_KEY, "0"); // (opened by the reader: it stays open for them)
-    setMode("open");
+    // (offline, or a missing verse: an open card would show nothing, so the one-line strip stays and says so)
+    if (failed && !pick) {
+      setMissed(true);
+      setMode("min");
+    } else setMode("open");
   };
   // Phone: 44px buttons in a row under the verse (thumb-sized); a computer: small ones at the top right
   const btn = "flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-panel hover:text-ink disabled:opacity-50 desk:h-8 desk:w-8";
@@ -187,14 +194,21 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
           type="button"
           onClick={open}
           aria-expanded={false}
-          title="Show the verse"
+          title={missed ? "Couldn’t load the verse (offline?)" : "Show the verse"}
           className="flex min-h-11 w-full items-center gap-1.5 rounded-xl border border-accent/30 bg-accent-soft/60 px-3 text-left text-xs hover:bg-accent-soft desk:min-h-9"
         >
           <span className="shrink-0 text-accent">
             <SunIcon />
           </span>
-          <span className="min-w-0 flex-1 truncate font-medium text-ink">
-            {head} · {ref}
+          <span className="min-w-0 flex-1">
+            <span className="block truncate font-medium text-ink">
+              {head} · {ref}
+            </span>
+            {missed && (
+              <span role="status" className="block text-muted">
+                Couldn’t load the verse
+              </span>
+            )}
           </span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="shrink-0 text-muted" aria-hidden>
             <path d="M9 6l6 6-6 6" />

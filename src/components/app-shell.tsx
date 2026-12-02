@@ -30,8 +30,12 @@ import { CalendarIcon, CloseIcon, GearIcon, LibraryIcon, SearchIcon, UsersIcon }
 import { SettingsPanel } from "./settings-panel";
 import { DayFilledBuzz } from "./day-buzz";
 import { useModeSync, useSimpleHides } from "@/lib/mode";
+import { pageColor, setThemeColor } from "@/lib/theme-color";
 
-/** Keeps the <html> dark class in sync with the saved theme (and the OS when "system"), and the app's Zoom (--zoom). */
+/**
+ * Keeps the <html> dark class in sync with the saved theme (and the OS when "system"), the browser bar's colour with the
+ * look and its dark state (theme-color.ts), and the app's Zoom (--zoom).
+ */
 function useThemeSync() {
   const { theme, appZoom, uiPalette } = useSettings();
   usePaletteSync(); // the colour palette, html[data-palette] (settings.ts)
@@ -42,8 +46,11 @@ function useThemeSync() {
   }, [appZoom]);
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const apply = () =>
-      document.documentElement.classList.toggle("dark", themeIsDark(theme, mq.matches, uiPalette));
+    const apply = () => {
+      const dark = themeIsDark(theme, mq.matches, uiPalette);
+      document.documentElement.classList.toggle("dark", dark);
+      setThemeColor(pageColor(uiPalette, dark));
+    };
     apply();
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);

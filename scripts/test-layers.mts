@@ -9,7 +9,7 @@
  *  - opening another book reopens its layer; the canon hook (overrides)
  *  - the catalog: every scripture tradition's placements as agreed, and Library Across's shelves have no layers
  */
-import { countLine, flatLayer, forgetForBook, hasLayers, layerCount, layerGroups, layerId, layerLabel, layerOf, layerOpen, LAYERS } from "../src/lib/library-layers";
+import { countLine, flatLayer, forgetForBook, hasLayers, layerCount, layerGroups, layerId, layerLabel, layerOf, layerOpen, LAYERS, soleBook } from "../src/lib/library-layers";
 import { catalog } from "../src/lib/catalog";
 import { LIBRARY_SHELVES } from "../src/lib/site";
 
@@ -62,6 +62,15 @@ check(
   ]),
   { shelves: 2, books: 3 },
 );
+check(
+  "count: shelves under one section count once (as the menu shows them)",
+  layerCount([
+    { id: "p", items: [it("x")] },
+    { id: "q", section: "S", items: [it("y")] },
+    { id: "r", section: "S", items: [it("z")] },
+  ]).shelves,
+  2,
+);
 check("count line, many", countLine({ shelves: 3, books: 21 }), "3 shelves, 21 books");
 check("count line, one shelf", countLine({ shelves: 1, books: 9 }), "9 books");
 check("count line, one book", countLine({ shelves: 1, books: 1 }), "1 book");
@@ -69,13 +78,20 @@ check("flat: one shelf of several books", flatLayer([cols[2]]), true);
 check("not flat: one book (it shows as the book)", flatLayer([cols[1]]), false);
 check("not flat: two shelves", flatLayer([cols[1], cols[2]]), false);
 check("not flat: a section", flatLayer([{ ...cols[2], section: "S" }]), false);
+check("sole book: one shelf of one book", soleBook([cols[1]]), true);
+check("not a sole book: one shelf of several", soleBook([cols[2]]), false);
+check("not a sole book: two shelves", soleBook([cols[0], cols[1]]), false);
+check("not a sole book: a section", soleBook([{ ...cols[1], section: "S" }]), false);
 
 /* ---- labels ---- */
 check("default labels", LAYERS.map((l) => layerLabel({}, l)), ["Scripture", "Beyond the canon", "Teaching & commentary"]);
-check("Judaism: Oral Torah & commentary", layerLabel(rel("judaism"), "teaching"), "Oral Torah & commentary");
+check("Judaism: Oral Torah, commentary & later writings", layerLabel(rel("judaism"), "teaching"), "Oral Torah, commentary & later writings");
 check("Islam: Hadith", layerLabel(rel("islam"), "beyond"), "Hadith");
 check("Islam's teaching keeps the default", layerLabel(rel("islam"), "teaching"), "Teaching & commentary");
-check("Christianity: defaults", layerLabel(rel("christianity"), "beyond"), "Beyond the canon");
+check("Christianity: its own middle row", layerLabel(rel("christianity"), "beyond"), "Deuterocanon, wider canons & apocrypha");
+check("Christianity's teaching keeps the default", layerLabel(rel("christianity"), "teaching"), "Teaching & commentary");
+check("Confucianism: Other classics", layerLabel(rel("confucianism"), "beyond"), "Other classics");
+check("Hinduism: Epics, Puranas & law", layerLabel(rel("hinduism"), "beyond"), "Epics, Puranas & law");
 
 /* ---- open or closed ---- */
 const open = (o: Partial<Parameters<typeof layerOpen>[0]>) => layerOpen({ layer: "beyond", holdsCurrent: false, simple: true, allOpen: false, ...o });
@@ -106,7 +122,7 @@ check("Christianity", groupsOf("christianity"), [
   ["beyond", ["apocrypha", "ethiopian-ot", "ethiopian-nt"]],
   ["teaching", ["early-church", "christian-classics", "catholic-theology"]],
 ]);
-check("Christianity: Beyond the canon counts", countLine(layerCount(layerGroups("christianity", rel("christianity").collections)[1].cols)), "3 shelves, 21 books");
+check("Christianity: Beyond the canon counts", countLine(layerCount(layerGroups("christianity", rel("christianity").collections)[1].cols)), "2 shelves, 21 books");
 check(
   "Judaism",
   groupsOf("judaism").map(([l, c]) => [l, (c as string[]).length]),
@@ -126,6 +142,7 @@ check("Hinduism", groupsOf("hinduism"), [
   ["beyond", ["mahabharata", "ramayana", "puranas", "dharmashastra"]],
 ]);
 check("Yoga", groupsOf("yoga"), [["scripture", ["yoga-sutras"]], ["teaching", ["hyp"]]]);
+check("Yoga: the teaching layer is one book, shown as the book", soleBook(layerGroups("yoga", rel("yoga").collections)[1].cols), true);
 check("Zoroastrianism", groupsOf("zoroastrianism"), [["scripture", ["avesta"]], ["teaching", ["pahlavi"]]]);
 check("Taoism", groupsOf("taoism"), [["scripture", ["taoist"]], ["teaching", ["folk"]]]);
 check("Confucianism", groupsOf("confucianism"), [["scripture", ["four-books", "five-classics"]], ["beyond", ["other-classics"]]]);

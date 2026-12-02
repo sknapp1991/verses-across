@@ -75,7 +75,7 @@ export const religionSchema = z.object({
   name: z.string().min(1),
   /** One or two neutral sentences shown under the name in the library when it is open (Freethought). */
   intro: z.string().optional(),
-  /** The tradition's own names for its layers, when the defaults don't fit (Judaism: "Oral Torah & commentary"). */
+  /** The tradition's own names for its layers, when the defaults don't fit (Judaism: "Oral Torah, commentary & later writings"). */
   layers: z
     .object({ scripture: z.string().min(1).optional(), beyond: z.string().min(1).optional(), teaching: z.string().min(1).optional() })
     .strict()

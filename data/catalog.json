@@ -2738,6 +2738,7 @@
     {
       "id": "christianity",
       "name": "Christianity",
+      "layers": { "beyond": "Deuterocanon, wider canons & apocrypha" },
       "collections": [
         {
           "id": "ot",
@@ -2831,15 +2832,15 @@
             { "id": "bar", "name": "Baruch", "work": "bible", "chapters": 6, "note": "Scripture in the Catholic and Orthodox Bibles" },
             { "id": "1ma", "name": "1 Maccabees", "work": "bible", "chapters": 16, "note": "Scripture in the Catholic and Orthodox Bibles" },
             { "id": "2ma", "name": "2 Maccabees", "work": "bible", "chapters": 15, "note": "Scripture in the Catholic and Orthodox Bibles" },
-            { "id": "1es", "name": "1 Esdras", "work": "bible", "chapters": 9, "note": "Scripture in the Orthodox Bible" },
-            { "id": "2es", "name": "2 Esdras", "work": "bible", "chapters": 16, "note": "Scripture in the Ethiopian Bible (as 4 Ezra); an appendix in the Latin Vulgate" },
+            { "id": "1es", "name": "1 Esdras", "work": "bible", "chapters": 9, "note": "Scripture in the Orthodox Bible; an appendix in the Latin Vulgate (as 3 Esdras)" },
+            { "id": "2es", "name": "2 Esdras", "work": "bible", "chapters": 16, "note": "Scripture in the Ethiopian Orthodox Bible (as 4 Ezra); an appendix in the Latin Vulgate (as 4 Esdras)" },
             { "id": "man", "name": "Prayer of Manasseh", "work": "bible", "chapters": 1, "chapterName": "Prayer of Manasseh", "note": "Scripture in the Orthodox Bible; an appendix in the Latin Vulgate" },
             { "id": "sus", "name": "Susanna", "work": "bible", "chapters": 1, "note": "Scripture in the Catholic and Orthodox Bibles (part of Daniel)" },
             { "id": "bel", "name": "Bel and the Dragon", "work": "bible", "chapters": 1, "note": "Scripture in the Catholic and Orthodox Bibles (part of Daniel)" },
             { "id": "3ma", "name": "3 Maccabees", "work": "bible", "chapters": 7, "note": "Scripture in the Orthodox Bible" },
             { "id": "4ma", "name": "4 Maccabees", "work": "bible", "chapters": 18, "note": "In an appendix of the Greek Orthodox Bible" },
             { "id": "1en", "name": "1 Enoch", "work": "enoch", "chapters": 108, "note": "Scripture in the Ethiopian Orthodox Bible" },
-            { "id": "gth", "name": "Gospel of Thomas", "work": "thomas", "chapters": 1, "chapterName": "Gospel of Thomas", "note": "Not in any church's Bible; found in Egypt in 1945" },
+            { "id": "gth", "name": "Gospel of Thomas", "work": "thomas", "chapters": 1, "chapterName": "Gospel of Thomas", "note": "Not in any church's Bible; its full text was found at Nag Hammadi, Egypt, in 1945" },
             { "id": "pistis-sophia", "name": "Pistis Sophia", "work": "pistis-sophia", "chapters": 5, "chapterName": "Pistis Sophia, Document", "note": "A Gnostic text; not in any church's Bible" }
           ]
         },
@@ -2861,7 +2862,7 @@
           "id": "ethiopian-nt",
           "name": "Broader New Testament",
           "layer": "beyond",
-          "note": "Scripture in the Ethiopian Orthodox Bible (its broader canon)",
+          "note": "Part of the Ethiopian Orthodox Church's broader canon",
           "section": "Ethiopian Orthodox canon",
           "items": [
             { "id": "tdom-1", "name": "Book of the Covenant 1: Testament of Our Lord, Book I (from the Syriac)", "work": "testament-of-our-lord", "chapters": 47, "chapterName": "Testament of Our Lord I" },
@@ -2923,7 +2924,7 @@
     {
       "id": "judaism",
       "name": "Judaism",
-      "layers": { "teaching": "Oral Torah & commentary" },
+      "layers": { "teaching": "Oral Torah, commentary & later writings" },
       "collections": [
         { "id": "torah", "name": "Torah (Pentateuch)", "layer": "scripture", "items": [
             { "id": "gen", "name": "Genesis · Bereshit", "work": "tanakh", "chapters": 50, "chapterName": "Genesis" },
@@ -3238,7 +3239,7 @@
     {
       "id": "hinduism",
       "name": "Hinduism",
-      "layers": { "beyond": "Epics, Puranas & law (Smriti)" },
+      "layers": { "beyond": "Epics, Puranas & law" },
       "collections": [
         { "id": "gita", "name": "Bhagavad Gita", "layer": "scripture", "items": [ { "id": "gita", "name": "Bhagavad Gita", "work": "gita", "chapters": 18, "chapterName": "Bhagavad Gita, Chapter" } ] },
         { "id": "mahabharata", "name": "Mahabharata", "layer": "beyond", "note": "The Bhagavad Gita is part of its sixth book (Bhishma Parva)", "items": [
@@ -3609,6 +3610,7 @@
     {
       "id": "confucianism",
       "name": "Confucianism",
+      "layers": { "beyond": "Other classics" },
       "collections": [
         {
           "id": "four-books",

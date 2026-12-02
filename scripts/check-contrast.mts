@@ -86,7 +86,9 @@ for (const [name, base] of Object.entries(looks)) {
   const isDark = name.endsWith("dark");
   const row: string[] = [];
   for (const acc of ACCENTS) {
-    const t = acc === "auto" ? base : { ...base, ...block(`html[data-accent="${acc}"][data-palette]${isDark ? ".dark" : ""} {`) };
+    // (a dark look may carry its own tint for an accent, html[data-accent][data-palette="<look>"].dark, after the shared one)
+    const own = isDark ? `html[data-accent="${acc}"][data-palette="${name.split(" ")[0]}"].dark {` : "";
+    const t = acc === "auto" ? base : { ...base, ...block(`html[data-accent="${acc}"][data-palette]${isDark ? ".dark" : ""} {`), ...(own && css.includes(`\n${own}`) ? block(own) : {}) };
     // an accent laid over Classic must pass its own pairs, the accent-as-text ones included
     const pairs = pairsFor(classic).concat(classic && acc !== "auto" ? [["paper", "panel", "raised"].map((s): Pair => [`accent as text/${s}`, "accent", s, 4.5]), [["accent/accent-soft (chosen pill)", "accent", "accent-soft", 4.5] as Pair]].flat() : []);
     const fails: string[] = [];

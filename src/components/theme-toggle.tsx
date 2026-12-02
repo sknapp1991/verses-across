@@ -3,6 +3,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { themeIsDark, updateSettings, useMediaQuery, usePaletteSync, useSettings } from "@/lib/settings";
 import { paletteForcesDark } from "@/lib/palette";
+import { pageColor, setThemeColor } from "@/lib/theme-color";
 import { MoonIcon, SunIcon } from "./icons";
 
 /**
@@ -22,8 +23,10 @@ export function ThemeToggle() {
   const night = paletteForcesDark(uiPalette); // the Night look is always dark: the button says so and does nothing
   usePaletteSync(); // and the colour palette, html[data-palette], likewise
   useEffect(() => {
-    if (mounted) document.documentElement.classList.toggle("dark", dark);
-  }, [mounted, dark]);
+    if (!mounted) return;
+    document.documentElement.classList.toggle("dark", dark);
+    setThemeColor(pageColor(uiPalette, dark)); // (the browser bar, theme-color.ts)
+  }, [mounted, dark, uiPalette]);
   const label = night ? "The Night look is always dark" : dark ? "Switch to light mode" : "Switch to dark mode";
   return (
     <button

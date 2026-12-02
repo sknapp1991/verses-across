@@ -161,8 +161,9 @@ export type Settings = {
   /** What "/" opens (Dec 1): Home, or the chapter left off at. null = by mode (Simple: Home; Advanced: where I left off). Per device. */
   openOn: OpenOn | null;
   /**
-   * The colour palette (Dec 1, src/lib/palette.ts): Warm, Calm or Classic. A first visit starts on Warm; saved
-   * settings from before palettes existed start on Classic (their look does not change); a saved choice always wins.
+   * The colour palette, the look (src/lib/palette.ts): Warm, Calm, Classic (Dec 1), Sepia or Night (Dec 2; Night is
+   * always dark). A first visit starts on Warm; saved settings from before palettes existed start on Classic (their look
+   * does not change); a saved choice always wins.
    * Per device, like the mode (not synced, so a new device's default can never replace a choice made elsewhere).
    * Read before the first paint too (theme-script.ts sets html[data-palette]).
    */

@@ -22,7 +22,7 @@ import { openPanel, openSettings, openSheet } from "@/lib/ui-store";
 import { openJoinWithCode } from "./groups-section";
 import { accordionNext, chosenFirst, hiddenCount, menuRows, visibleTraditions, type MenuRow } from "@/lib/my-scriptures";
 import { ShowingLine, useMyScriptures } from "./my-scriptures";
-import { countLine, flatLayer, forgetForBook, hasLayers, layerCount, layerGroups, layerId, layerLabel, layerOf, layerOpen, type Layer } from "@/lib/library-layers";
+import { countLine, flatLayer, forgetForBook, hasLayers, layerCount, layerGroups, layerId, layerLabel, layerOf, layerOpen, soleBook, type Layer } from "@/lib/library-layers";
 
 const norm = (s: string) =>
   s
@@ -364,7 +364,8 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 
   /**
    * A tradition's shelves by layer (library-layers.ts): Scripture as always, then a row for each other layer that has
-   * anything ("Beyond the canon · 3 shelves, 21 books"), closed until tapped. Only scripture: just its shelves.
+   * anything ("Beyond the canon · 2 shelves, 21 books"), closed until tapped; a layer of
+   * one book shows that book instead. Only scripture: just its shelves.
    */
   const renderLayers = (r: Religion) => {
     const groups = layerGroups(r.id, r.collections);
@@ -372,8 +373,27 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     return groups.map((g) => {
       if (g.layer === "scripture") return <Fragment key="scripture">{renderShelves(r, g.cols)}</Fragment>;
       const lid = layerId(r.id, g.layer);
-      const open = isOpen(lid);
       const label = layerLabel(r, g.layer);
+      // A layer of a single book: the book itself, named with its layer (no row that hides one book).
+      if (soleBook(g.cols)) {
+        const c = g.cols[0];
+        const it = c.items[0];
+        return (
+          <li key={lid} className="pl-3">
+            <ItemRow
+              item={{ ...it, name: c.name }}
+              sub={label}
+              open={isOpen(`b:${it.work}/${it.id}`)}
+              onToggle={() => toggle(`b:${it.work}/${it.id}`)}
+              current={ref}
+              href={href}
+              onNavigate={onNavigate}
+              activeRef={activeRef}
+            />
+          </li>
+        );
+      }
+      const open = isOpen(lid);
       const count = countLine(layerCount(g.cols));
       const flat = flatLayer(g.cols);
       return (
@@ -739,8 +759,9 @@ function BookRow({
         )}
         <span className="min-w-0 flex-1">
           <span className="block truncate">{item.name}</span>
+          {/* (wraps to two lines at most, so a phone shows the note; -webkit-line-clamp works in Safari 15.6) */}
           {sub && (
-            <span className="block truncate text-xs font-normal text-faint" title={sub}>
+            <span className="line-clamp-2 text-xs font-normal leading-snug text-faint" title={sub}>
               {sub}
             </span>
           )}

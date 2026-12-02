@@ -8,7 +8,7 @@
  *     read beside scripture (Islam's Hadith); collapsed, with a count;
  *  3. "teaching": "Teaching & commentary": commentary, theology, law, philosophy and legends; collapsed, with a count.
  * A collection's layer is its optional `layer` in data/catalog.json ("scripture" when absent). A tradition may rename a
- * layer for itself (`layers` on the religion: Judaism's "Oral Torah & commentary", Islam's "Hadith").
+ * layer for itself (`layers` on the religion: Judaism's "Oral Torah, commentary & later writings", Islam's "Hadith").
  * A layer with nothing in it doesn't show, and a tradition with only scripture shows as it always did (no layer rows).
  * Library Across's shelves have no layers.
  *
@@ -47,13 +47,15 @@ export const hasLayers = (groups: readonly { layer: Layer }[]) => groups.some((g
 export const layerLabel = (religion: { layers?: Partial<Record<Layer, string>> }, layer: Layer) => religion.layers?.[layer] ?? LAYER_LABELS[layer];
 
 /**
- * What a closed layer holds: its shelves, and its readable books (a book on two shelves, like 1 Enoch, counts once;
- * "coming soon" books don't count).
+ * What a closed layer holds: its shelves as the menu shows them (shelves gathered under one `section`, like the
+ * Ethiopian Orthodox canon, are one row, so they count once), and its readable books (a book on two shelves, like
+ * 1 Enoch, counts once; "coming soon" books don't count).
  */
 export function layerCount(cols: readonly Col[]): { shelves: number; books: number } {
   const seen = new Set<string>();
   for (const c of cols) for (const i of c.items) if (i.work && i.chapters && i.status !== "coming-soon") seen.add(`${i.work}/${i.id}`);
-  return { shelves: cols.length, books: seen.size };
+  const rows = new Set(cols.map((c) => (c.section ? `s:${c.section}` : `c:${c.id}`)));
+  return { shelves: rows.size, books: seen.size };
 }
 
 /** "3 shelves, 21 books"; a layer of one shelf shows its books straight away, so just "9 books". */
@@ -64,6 +66,12 @@ export function countLine({ shelves, books }: { shelves: number; books: number }
 
 /** A layer of one shelf (and no section) shows that shelf's books directly under the layer row (one tap, not two). */
 export const flatLayer = (cols: readonly Col[]) => cols.length === 1 && !cols[0].section && cols[0].items.length > 1;
+
+/**
+ * A layer that holds a single book (one shelf of one book, like Yoga's Hatha Yoga Pradipika) shows that book in the
+ * layer's place, named with the layer, instead of a row that hides one book.
+ */
+export const soleBook = (cols: readonly Col[]) => cols.length === 1 && !cols[0].section && cols[0].items.length === 1;
 
 /**
  * Whether a layer row is open. Scripture: open. The others: closed, unless it holds the book being read (always

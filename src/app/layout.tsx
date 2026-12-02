@@ -54,8 +54,9 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  // Classic's page colours for every look for now (Warm, Calm and Sepia's pages are close; Night's is black, so a phone's
-  // browser bar stays Classic's dark brown there: a static tag cannot follow a per-device setting before paint).
+  // The fallback only (no script): Classic's page colours by the device's light/dark. The pre-paint script adds a live
+  // tag first in <head> with the chosen look's page colour, light or dark, and the theme sync keeps it in step
+  // (src/lib/theme-color.ts).
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fbfaf7" },
     { media: "(prefers-color-scheme: dark)", color: "#15130f" },
