@@ -424,10 +424,6 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     // squeeze the list); a taller computer screen keeps the rows fixed above a list that scrolls (globals.css desktall).
     <nav aria-label="Menu and library" className="flex h-full min-h-0 flex-col overflow-y-auto overscroll-contain desktall:overflow-hidden">
       <MenuRows home={home} onNavigate={onNavigate} />
-      <div className="flex items-center gap-2 px-4 pt-3">
-        <h2 className="text-[11px] font-semibold uppercase tracking-wider text-faint">{side === "library" ? "Shelves" : "Scriptures"}</h2>
-      </div>
-      <ShowingLine />
       <div className="border-b border-line p-3">
         <label className="flex h-11 items-center gap-2 rounded-lg border border-line bg-raised px-3 focus-within:ring-2 focus-within:ring-accent/50">
           <SearchIcon className="shrink-0 text-faint" width={18} height={18} />
@@ -500,6 +496,8 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           </button>
         </div>
       )}
+      {/* The list's heading with its filter on the same line, right above the list it filters. */}
+      {!q && <ShowingLine heading={side === "library" ? "Shelves" : "Scriptures"} filter={side === "scriptures"} />}
       <div ref={treeRef} className="shrink-0 touch-pan-y px-2 py-2 desktall:min-h-0 desktall:flex-1 desktall:shrink desktall:overflow-y-auto desktall:overscroll-contain">
         {q ? (
           <ul className="space-y-0.5">

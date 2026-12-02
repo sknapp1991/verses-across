@@ -169,30 +169,38 @@ export function ScripturesCard() {
  * "Showing: Christianity · Edit" at the top of the menu's Scriptures list. Edit opens the same picker in place (each
  * tap saved at once), and Done folds it away.
  */
-export function ShowingLine() {
+/**
+ * The list's own heading with its filter on the same line, right above the traditions it filters (Skylar, Dec 2:
+ * "should it be closer to the scriptures"): "SCRIPTURES ........ Christianity ▾". Tapping the label opens the picker
+ * in place; with the filter off (Library Across) it's the plain heading.
+ */
+export function ShowingLine({ heading = "Scriptures", filter = true }: { heading?: string; filter?: boolean }) {
   const chosen = useMyScriptures();
   const [editing, setEditing] = useState(false);
   const id = useId();
-  if (!MY_SCRIPTURES_ON) return null;
+  const on = filter && MY_SCRIPTURES_ON;
+  const label = showingLabel(chosen, traditionName, "All");
   return (
-    <div className="border-b border-line px-4 py-1.5">
-      <div className="flex min-h-9 items-center gap-1 text-xs text-muted">
-        <span id={id} className="min-w-0 truncate">
-          Showing: <span className="font-medium text-ink">{showingLabel(chosen, traditionName)}</span>
-        </span>
-        <span aria-hidden>·</span>
-        <button
-          type="button"
-          aria-expanded={editing}
-          onClick={() => setEditing((e) => !e)}
-          className="-my-1 flex min-h-11 shrink-0 items-center rounded-lg px-2 font-medium text-accent-text hover:bg-raised"
-        >
-          {editing ? "Done" : "Edit"}
-          <span className="sr-only"> the scriptures shown</span>
-        </button>
+    <div className="px-4 pt-2">
+      <div className="flex min-h-11 items-center gap-2">
+        <h2 id={id} className="text-[11px] font-semibold uppercase tracking-wider text-faint">
+          {heading}
+        </h2>
+        {on && (
+          <button
+            type="button"
+            aria-expanded={editing}
+            onClick={() => setEditing((e) => !e)}
+            className="-mr-2 ml-auto flex min-h-11 min-w-0 items-center gap-1 rounded-lg px-2 text-xs font-medium text-accent-text hover:bg-raised"
+          >
+            <span className="sr-only">Scriptures shown: </span>
+            <span className="min-w-0 max-w-[13rem] truncate">{editing ? "Done" : label}</span>
+            {!editing && <span aria-hidden>▾</span>}
+          </button>
+        )}
       </div>
-      {editing && (
-        <div className="pb-2 pt-1">
+      {on && editing && (
+        <div className="pb-2">
           <ScripturePicker value={chosen} onChange={setMyScriptures} labelledBy={id} />
         </div>
       )}
