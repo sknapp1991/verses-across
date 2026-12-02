@@ -2,7 +2,9 @@
 /**
  * Private mode (Skylar, Nov 10; Settings → Privacy): nothing leaves this device. The only things the app ever sends
  * are the five below, and each checks `isPrivate()` first:
- * - Ask AI (src/lib/ai-chat.ts): hidden, and a question isn't sent;
+ * - the helper (Ask; src/lib/ai-chat.ts): hidden, and a question isn't sent. When it's on, a question goes to
+ *   Anthropic's Claude (or, if Claude is unavailable, to Google Gemini or OpenAI's model on Cloudflare), with the
+ *   conversation so far and where the reader is in the app; nothing is stored on our side (HELPER_PRIVACY below);
  * - the feedback form (src/components/feedback-dialog.tsx): shows the email address to copy instead;
  * - the anonymous reading counts (src/lib/count.ts): not sent;
  * - sync (src/lib/sync.ts) and study groups (src/lib/groups.ts): paused (joining or reporting an open group too;
@@ -24,7 +26,11 @@ export const usePrivate = () => useSettings().privateMode === true;
 /** Where the switch is, in the words the app's menus use. */
 export const WHERE = "Settings (the menu ☰ on a phone, or Display options) → Privacy";
 
-/** The error a paused feature gives (sync, groups, Ask AI), in words a reader understands. */
+/** Where a question to the helper goes, in plain words (the helper's own note; the About page says the same). */
+export const HELPER_PRIVACY =
+  "Your question, the conversation so far and where you are in the app go to Anthropic's Claude (if it's unavailable, to Google Gemini or OpenAI's model on Cloudflare). Nothing is stored on our side.";
+
+/** The error a paused feature gives (sync, groups, the helper), in words a reader understands. */
 export class PrivateModeError extends Error {
   constructor(what = "This") {
     super(`${what}: off while Private mode is on (${WHERE}).`);

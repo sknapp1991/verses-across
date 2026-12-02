@@ -488,7 +488,7 @@ export function ReaderView() {
       at: { work: ref.work, book: ref.book, chapter: ref.chapter },
       reference: chapterTitle(book, ref.chapter),
       work: catalog.works.find((w) => w.id === ref.work)?.name ?? ref.work,
-      versions: vers.map((v) => ({ abbr: v.abbr, name: v.name, language: getLanguage(v.language).name })),
+      versions: vers.map((v) => ({ id: v.id, abbr: v.abbr, name: v.name, language: getLanguage(v.language).name })),
       passage: () =>
         rows
           .map((r) => {

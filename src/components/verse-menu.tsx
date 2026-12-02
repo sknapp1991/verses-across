@@ -364,7 +364,7 @@ function MenuBody({
         )}
         {!simple && features.askInExternal && !privateMode && (
           <div className="space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-wide text-faint">{ai.ready ? "Ask AI" : "Ask in…"}</span>
+            <span className="text-xs font-semibold uppercase tracking-wide text-faint">{ai.ready ? "Ask the helper" : "Ask in…"}</span>
             <input
               type="text"
               value={question}
@@ -383,7 +383,7 @@ function MenuBody({
                 }}
                 className={`${pill} w-full border-accent bg-accent font-medium text-accent-ink`}
               >
-                <SparkIcon width={18} height={18} /> Ask AI here
+                <SparkIcon width={18} height={18} /> Ask the helper
               </button>
             )}
             {ai.ready && <span className="block pt-1 text-xs text-faint">or open in…</span>}

@@ -1,12 +1,14 @@
 "use client";
 /**
- * AI study companion window (Gemini free tier, src/app/api/ask).
+ * "Ask the helper" (Claude, src/app/api/ask; Skylar, Dec 2): answers about the texts and the app, and opens things for
+ * the reader (a chapter, Settings, a plan…), each shown as a short line under the answer, tappable to redo.
  * Desktop: a floating window — drag the title bar to move, the corner to resize, – to minimize
- * (it becomes the ✦ button in the top bar). Phone: a sheet over the bottom of the reader.
- * Every question includes what is on screen (chapter + visible versions), and optionally a verse.
+ * (it becomes the Ask button in the top bar). Phone: a sheet over the bottom of the reader.
+ * Every question includes where the reader is (chapter, versions, Simple or Advanced), and optionally a verse.
  */
 import { SITE_NAME } from "@/lib/site";
 import { Fragment, memo, useEffect, useRef, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { AiWord, looksForeign } from "./ai-word";
 import {
   clearAiChat,
@@ -15,15 +17,17 @@ import {
   getReadingContext,
   minimizeAi,
   openAi,
-  PROVIDER_NAMES,
+  runAction,
   sendAi,
   setAiBox,
   setAiDeep,
-  setAiProvider,
   stopAi,
   useAiChat,
+  type ActionLine,
   type WinBox,
 } from "@/lib/ai-chat";
+import { setHelperNavigate } from "@/lib/helper-actions";
+import { MAX_QUESTION } from "@/lib/helper/protocol";
 import { useMediaQuery, WIDE_QUERY } from "@/lib/settings";
 import { toast } from "@/lib/ui-store";
 import { RefLink } from "./ref-link";
@@ -35,13 +39,13 @@ import { getItem, saveNote, type StudyRef } from "@/lib/study";
 import { buildShareText, shareText } from "@/lib/ai-share";
 import { CloseIcon, CopyIcon, MinusIcon, NoteIcon, SendIcon, ShareIcon, SparkIcon, StopIcon, TrashIcon } from "./icons";
 import { useReaderState } from "./use-reader-state";
-import { usePrivate } from "@/lib/privacy";
+import { HELPER_PRIVACY, usePrivate } from "@/lib/privacy";
 
 const SUGGESTIONS = [
   "Summarize this chapter",
   "Why do the translations differ here?",
-  "What is the historical background?",
-  "Explain key words in the original language",
+  "Make me a 7-day reading plan on forgiveness",
+  "Where do I change the text size?",
 ];
 /** Where the conversation was scrolled (kept while the window is closed or the page changes). */
 let savedScroll: number | null = null;
@@ -61,28 +65,62 @@ const defaultBox = (): WinBox => {
   return clampBox({ w, h, x: window.innerWidth - w - 24, y: 72 });
 };
 
-/** Top-bar button: opens / restores the window. Hidden until the site has an AI key. */
+/**
+ * Top-bar "Ask" button (Skylar, Dec 2: next to Search and Listen, in both modes, phones and computers): opens /
+ * restores the helper. Phone: the icon with "Ask" under it, like the bar's other labelled buttons; computer: the icon
+ * and "Ask". Hidden until a helper service is set up, and in Private mode. (data-helper-button: the helper's own
+ * "highlight" points here, src/lib/helper-actions.ts.)
+ */
 export function AiButton() {
   const { ready, open, minimized, busy } = useAiChat();
   const privateMode = usePrivate();
-  if (!ready || privateMode) return null; // Private mode: no Ask AI
+  if (!ready || privateMode) return null; // Private mode: no helper
   const showing = open && !minimized;
   return (
     <button
       type="button"
+      data-helper-button
       onClick={() => (showing ? minimizeAi() : openAi())}
-      aria-label={showing ? "Minimize AI companion" : "Ask AI about what you're reading"}
+      aria-label={showing ? "Minimize the helper" : "Ask the helper"}
       aria-pressed={showing}
-      title="Ask AI about what you're reading"
-      className={`relative flex h-11 w-11 items-center justify-center rounded-lg hover:bg-raised hover:text-ink desk:border desk:border-line ${
+      title="Ask the helper: about what you're reading, or where anything is in the app"
+      className={`relative flex h-12 w-12 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg hover:bg-raised hover:text-ink desk:h-11 desk:w-auto desk:flex-row desk:gap-1.5 desk:border desk:border-line desk:px-3 ${
         showing ? "bg-accent-soft text-accent" : open ? "text-accent desk:bg-raised" : "text-muted desk:bg-raised"
       }`}
     >
       <SparkIcon />
+      <span aria-hidden className="text-[10px] font-medium leading-none desk:text-sm desk:font-normal">
+        Ask
+      </span>
       {open && minimized && (
         <span className={`absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-accent ${busy ? "animate-pulse" : ""}`} aria-hidden />
       )}
     </button>
+  );
+}
+
+/** What the helper did, as tappable lines (tap to do it again); one it couldn't do here says so. */
+function ActionLines({ actions }: { actions: ActionLine[] }) {
+  return (
+    <ul className="mb-2 space-y-1" aria-label="What the helper did">
+      {actions.map((a, i) => (
+        <li key={i}>
+          <button
+            type="button"
+            onClick={() => {
+              if (!runAction(a, true)) toast("That can’t be done on this screen");
+            }}
+            title="Do this again"
+            className="inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-lg border border-line bg-raised px-2.5 py-1 text-left text-xs text-ink hover:border-accent hover:text-accent"
+          >
+            <span aria-hidden className="text-accent">
+              ↗
+            </span>
+            <span className="min-w-0">{a.failed ? `${a.line} (not available on this screen)` : a.line}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -100,6 +138,12 @@ export function AiWindow() {
   /** Phone: the sheet's height after dragging its top edge (px); null = default 72% of the screen. */
   const [sheetH, setSheetH] = useState<number | null>(null);
   const { versions: versionsHere } = useReaderState();
+  // The helper opens chapters and pages with the app's own router (no full page load).
+  const router = useRouter();
+  useEffect(() => {
+    setHelperNavigate((href) => router.push(href));
+    return () => setHelperNavigate(null);
+  }, [router]);
 
   // Position: saved box (kept inside the screen) or a default at the right.
   useEffect(() => {
@@ -235,7 +279,7 @@ export function AiWindow() {
 
   return (
     <section
-      aria-label="AI study companion"
+      aria-label="Ask the helper"
       style={frame}
       className={`fixed z-40 flex flex-col overflow-hidden border border-line bg-panel shadow-2xl ${
         wide ? "rounded-xl" : "inset-x-0 bottom-0 h-[72dvh] rounded-t-2xl pb-[env(safe-area-inset-bottom)]"
@@ -247,7 +291,7 @@ export function AiWindow() {
       >
         <SparkIcon className="shrink-0 text-accent" width={18} height={18} />
         <h2 className="min-w-0 flex-1 truncate text-sm font-semibold">
-          Ask AI{ctx ? <span className="font-normal text-muted"> · {ctx.reference}</span> : null}
+          Ask the helper{ctx ? <span className="font-normal text-muted"> · {ctx.reference}</span> : null}
         </h2>
         {chat.messages.length > 0 && (
           <button type="button" onClick={clearAiChat} aria-label="Clear conversation" title="Clear conversation" className="flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-panel hover:text-ink">
@@ -272,9 +316,9 @@ export function AiWindow() {
         {chat.messages.length === 0 && (
           <div className="space-y-3">
             <p className="text-muted">
-              Ask anything about {ctx ? <strong className="text-ink">{ctx.reference}</strong> : "what you're reading"} — the AI sees the
-              chapter and the versions on your screen{ctx ? ` (${ctx.versions.map((v) => v.abbr).join(", ")})` : ""}. Tap a verse → <em>Ask AI</em> to ask
-              about one verse.
+              Ask about {ctx ? <strong className="text-ink">{ctx.reference}</strong> : "what you're reading"} or any of the texts, or how to do
+              something in the app: the helper can open a chapter, a setting or a page for you, and set up a reading plan. It knows
+              where you are{ctx ? ` (${ctx.versions.map((v) => v.abbr).join(", ")})` : ""}. Tap a verse → <em>Ask about this verse</em> for one verse.
             </p>
             <div className="flex flex-wrap gap-2">
               {SUGGESTIONS.map((s) => (
@@ -310,7 +354,19 @@ export function AiWindow() {
                   Share this question and answer
                 </label>
               )}
-              {m.text ? <Rich text={splitNext(m.text).body} preferWork={m.at?.work ?? ctx?.at.work} /> : <span className="animate-pulse text-muted">Thinking…</span>}
+              {!!m.actions?.length && <ActionLines actions={m.actions} />}
+              {m.text ? (
+                <Rich text={splitNext(m.text).body} preferWork={m.at?.work ?? ctx?.at.work} />
+              ) : m.actions?.length && !(chat.busy && i === chat.messages.length - 1) ? null : (
+                <span role="status" className="animate-pulse text-muted">
+                  {m.status ?? "Thinking…"}
+                </span>
+              )}
+              {m.text && m.status && chat.busy && i === chat.messages.length - 1 && (
+                <span role="status" className="mt-1 block animate-pulse text-xs text-muted">
+                  {m.status}
+                </span>
+              )}
               {/* "Would you like to explore…": follow-ups under the latest answer */}
               {i === chat.messages.length - 1 && !chat.busy && !m.error && splitNext(m.text).next.length > 0 && (
                 <span className="mt-2 flex flex-col items-start gap-1.5">
@@ -422,7 +478,9 @@ export function AiWindow() {
               }
             }}
             rows={Math.min(5, Math.max(1, input.split("\n").length))}
-            placeholder={chat.attached ? "Ask about this verse (or just send)…" : "Ask about this chapter…"}
+            maxLength={MAX_QUESTION}
+            aria-label="Your question"
+            placeholder={chat.attached ? "Ask about this verse (or just send)…" : "Ask about the texts or the app…"}
             className="block max-h-32 min-h-11 flex-1 resize-none rounded-lg border border-line bg-raised px-3 py-2.5 text-base outline-none focus:ring-2 focus:ring-accent/50 md:text-sm"
           />
           {chat.busy ? (
@@ -456,26 +514,8 @@ export function AiWindow() {
             </span>
             In depth
           </button>
-          {chat.providers.length > 1 ? (
-            <select
-              aria-label="AI model"
-              value={chat.provider}
-              onChange={(e) => setAiProvider(e.target.value as typeof chat.provider)}
-              className="h-7 max-w-full rounded border border-line bg-raised px-1 text-[11px] text-ink"
-            >
-              {chat.providers.map((p) => (
-                <option key={p} value={p}>
-                  {PROVIDER_NAMES[p].name} ({PROVIDER_NAMES[p].by.split(" (")[0].split(",")[0]})
-                </option>
-              ))}
-            </select>
-          ) : (
-            <span>{PROVIDER_NAMES[chat.provider].name}</span>
-          )}
-          <span>
-            · free. Answers can be wrong — check them against the text. Your question and the on-screen text are sent to{" "}
-            {PROVIDER_NAMES[chat.provider].by}.
-          </span>
+          {/* One helper, no model picker: Claude, with Google's and OpenAI's models only as a fallback (src/app/api/ask). */}
+          <span>Free. Answers can be wrong, so check them against the text. {HELPER_PRIVACY}</span>
         </p>
       </div>
 

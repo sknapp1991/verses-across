@@ -140,10 +140,9 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
       <Divider />
       <Group label="Listen and ask">
         <ListenTopButton />
-        {/* (Simple mode keeps Ask AI as one button in a verse's menu: "Ask about this verse") */}
-        <span className={`${ADV} hidden desk:contents`}>
-          <AiButton />
-        </span>
+        {/* The helper's Ask button (Skylar, Dec 2): in both modes, on phones too (globals.css narrows the phone bar's
+            buttons at 375px and less so Menu, Home, Search, Listen and Ask fit beside the chapter name) */}
+        <AiButton />
       </Group>
 
       {/* Desktop controls (the text settings and the tap-a-verse modes are above the text). */}

@@ -7,7 +7,20 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { chapterTitle, DEFAULT_VERSIONS, findBook, readHref, type BookRef } from "@/lib/catalog";
 import { useMode } from "@/lib/mode";
-import { ALL_PLANS, dayIndex, planDays, PLANS, recordFinished, startPlan, stopPlan, useStartedPlans, type PlanDef } from "@/lib/plans";
+import {
+  ALL_PLANS,
+  customPlanDef,
+  dayIndex,
+  planDays,
+  PLANS,
+  recordFinished,
+  removeCustomPlan,
+  startPlan,
+  stopPlan,
+  useCustomPlans,
+  useStartedPlans,
+  type PlanDef,
+} from "@/lib/plans";
 import { getItem, toggle, useStudy } from "@/lib/study";
 import { closePanel, toast } from "@/lib/ui-store";
 import { CalendarIcon } from "./icons";
@@ -19,8 +32,11 @@ const label = (r: BookRef) => chapterTitle(findBook(r.work, r.book), r.chapter, 
 
 export function PlansPanel({ onNavigate }: { onNavigate?: () => void }) {
   const started = useStartedPlans();
-  // a plan started on the other site shows here too (its readings open there); only new ones are this site's
-  const active = ALL_PLANS.filter((p) => started[p.id]);
+  const mine = useCustomPlans();
+  // a plan started on the other site shows here too (its readings open there); only new ones are this site's.
+  // The reader's own plans (made with the helper) are listed first; they are started when saved.
+  const own = useMemo(() => mine.map(customPlanDef), [mine]);
+  const active = [...own.filter((p) => started[p.id]), ...ALL_PLANS.filter((p) => started[p.id])];
   const others = PLANS.filter((p) => !started[p.id]);
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -125,6 +141,7 @@ function ActivePlan({ plan, start, onNavigate }: { plan: PlanDef; start: number;
       <div className="border-t border-line px-3 pb-2 pt-1">
       {today ? (
         <>
+          {plan.fixedDays?.[next]?.note && <p className="mt-1.5 text-sm text-muted">{plan.fixedDays[next].note}</p>}
           <ul className="mt-1.5 space-y-1">
             {today.map((r) => {
               const ok = done(r);
@@ -163,12 +180,19 @@ function ActivePlan({ plan, start, onNavigate }: { plan: PlanDef; start: number;
         type="button"
         onClick={() => {
           if (!today) recordFinished(plan.id, start); // finished: still counts after stopping
+          // the reader's own plan has nothing to restart from, so stopping it deletes it (after asking)
+          if (plan.fixedDays) {
+            if (!window.confirm(`Delete your plan “${plan.name}”? Your ticks on its chapters are kept.`)) return;
+            removeCustomPlan(plan.id);
+            toast(`Deleted ${plan.name} (your ticks are kept)`);
+            return;
+          }
           stopPlan(plan.id);
           toast(`Stopped ${plan.name} (your ticks are kept)`);
         }}
         className="mt-1 text-xs text-faint underline-offset-2 hover:text-ink hover:underline"
       >
-        Stop this plan
+        {plan.fixedDays ? "Delete this plan" : "Stop this plan"}
       </button>
       </div>
       )}

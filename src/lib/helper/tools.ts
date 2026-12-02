@@ -1,0 +1,244 @@
+/**
+ * The helper's tools (src/app/api/ask/route.ts): their definitions as sent to Claude, the checks on what Claude
+ * sends back, the internal-page whitelist and the conversation trimming. Pure (no Worker or browser APIs), so
+ * scripts/test-helper.mts can check every piece.
+ *
+ * Two kinds of tool:
+ *  - server tools (search_texts, get_passage, catalog_lookup) run in the Worker and return text to Claude;
+ *  - client actions (open_passage, open_panel, open_page, create_study_plan, highlight) are done by the browser:
+ *    the Worker checks and resolves them, streams an "action" event, and tells Claude "done" at once, so the
+ *    loop never waits on the browser.
+ *
+ * The list is frozen (same order, same text every request) so the prompt cache holds: tools render first, then the
+ * system prompt, whose cache_control marker covers both.
+ */
+import { z } from "zod";
+import type { BetaTool } from "@anthropic-ai/sdk/resources/beta/messages/messages";
+import type { HighlightTarget, PanelName } from "./protocol";
+export { ALLOWED_PAGES, safeInternalPath } from "./paths";
+
+export const SERVER_TOOLS = ["search_texts", "get_passage", "catalog_lookup"] as const;
+export const CLIENT_TOOLS = ["open_passage", "open_panel", "open_page", "create_study_plan", "highlight"] as const;
+export type ServerToolName = (typeof SERVER_TOOLS)[number];
+export type ClientToolName = (typeof CLIENT_TOOLS)[number];
+export const isServerTool = (n: string): n is ServerToolName => (SERVER_TOOLS as readonly string[]).includes(n);
+export const isClientTool = (n: string): n is ClientToolName => (CLIENT_TOOLS as readonly string[]).includes(n);
+
+export const PANELS: readonly PanelName[] = ["settings", "my-study", "plans", "search", "themes", "about", "tour", "groups", "articles", "study-lab"];
+/** Settings sections (my-scriptures.ts SettingsSection). */
+export const SETTINGS_SECTIONS = ["reading", "display", "versions", "mode", "scriptures", "privacy", "offline", "about"] as const;
+export const HIGHLIGHT_TARGETS: readonly HighlightTarget[] = ["menu", "home", "search", "listen", "ask", "my-study", "plans", "versions", "display-options", "settings"];
+
+/* ---------- input checks (Claude's tool inputs are untrusted: checked before anything runs) ---------- */
+
+const shortText = (max: number) => z.string().trim().min(1).max(max);
+const versionList = z.array(shortText(40)).max(4);
+
+export const INPUTS = {
+  search_texts: z.object({ query: shortText(120), work: shortText(60).optional(), versions: versionList.optional() }),
+  get_passage: z.object({
+    work: shortText(60).optional(),
+    book: shortText(60),
+    chapter: z.number().int().min(1).max(2000),
+    verses: z.string().trim().regex(/^\d{1,3}[a-z]?(\s*[-–]\s*\d{1,3}[a-z]?)?$/).optional(),
+    versions: versionList.optional(),
+  }),
+  catalog_lookup: z.object({ query: shortText(80) }),
+  open_passage: z.object({
+    work: shortText(60).optional(),
+    book: shortText(60),
+    chapter: z.number().int().min(1).max(2000),
+    verse: z.string().trim().regex(/^\d{1,3}[a-z]?$/).optional(),
+    versions: versionList.optional(),
+  }),
+  open_panel: z.object({
+    panel: z.enum(PANELS as [PanelName, ...PanelName[]]),
+    section: z.enum(SETTINGS_SECTIONS).optional(),
+    query: shortText(120).optional(),
+  }),
+  open_page: z.object({ path: shortText(200) }),
+  create_study_plan: z.object({
+    title: shortText(80),
+    days: z
+      .array(z.object({ refs: z.array(shortText(60)).min(1).max(6), note: z.string().trim().max(300).optional() }))
+      .min(1)
+      .max(60),
+  }),
+  highlight: z.object({ target: z.enum(HIGHLIGHT_TARGETS as [HighlightTarget, ...HighlightTarget[]]) }),
+} as const;
+
+export type ToolInput<N extends keyof typeof INPUTS> = z.infer<(typeof INPUTS)[N]>;
+
+/** Validate one tool call. `error` is a short message for Claude (it can correct itself and call again). */
+export function checkInput<N extends keyof typeof INPUTS>(name: N, input: unknown): { ok: true; value: ToolInput<N> } | { ok: false; error: string } {
+  const r = INPUTS[name].safeParse(input);
+  if (r.success) return { ok: true, value: r.data as ToolInput<N> };
+  const first = r.error.issues[0];
+  return { ok: false, error: `Invalid input for ${name}: ${first ? `${first.path.join(".") || "input"} ${first.message}` : "bad input"}` };
+}
+
+/* ---------- the tool definitions (frozen; see the note at the top) ---------- */
+
+const versionsProp = {
+  type: "array",
+  items: { type: "string" },
+  description: "Version ids or abbreviations (e.g. kjv, web, rvr1909, or KJV). Leave out to use the reader's own versions.",
+} as const;
+
+/** Every tool, in a fixed order. eager_input_streaming: the route streams; inputs are validated with INPUTS before use. */
+export const HELPER_TOOLS: BetaTool[] = [
+  {
+    name: "search_texts",
+    description:
+      "Full-text search of the site's own scripture texts (the same index as the app's Search). Call this whenever the reader asks where something is said, which verses mention a word or idea, or you need to find a passage you can't name exactly. Words are ANDed; a trailing * matches a prefix (forgiv*). Returns up to 8 matching verses with their text.",
+    eager_input_streaming: true,
+    input_schema: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "Words to find, e.g. \"love neighbour\" or \"forgiv*\"." },
+        work: { type: "string", description: "Limit to one scripture: a work id or name (bible, tanakh, quran, gita, dhammapada…). Default: what the reader has open." },
+        versions: versionsProp,
+      },
+      required: ["query"],
+    },
+  },
+  {
+    name: "get_passage",
+    description:
+      "The exact text of a chapter or verses from the site's own texts, in the reader's versions unless others are named. Call this before quoting or explaining any passage, so every quote is exact and in the version the reader uses. Never quote scripture from memory.",
+    eager_input_streaming: true,
+    input_schema: {
+      type: "object",
+      properties: {
+        work: { type: "string", description: "Work id or name (bible, tanakh, quran…). Default: worked out from the book, preferring what the reader has open." },
+        book: { type: "string", description: "Book name or id, e.g. John, jhn, Genesis, Surah (Quran), Gita." },
+        chapter: { type: "integer", description: "Chapter (or surah) number." },
+        verses: { type: "string", description: "A verse or range, e.g. \"16\" or \"1-5\". Leave out for the whole chapter (long chapters are cut short)." },
+        versions: versionsProp,
+      },
+      required: ["book", "chapter"],
+    },
+  },
+  {
+    name: "catalog_lookup",
+    description:
+      "What the site has: traditions, works, books, versions and languages, articles, themes and study paths. Call this when the reader asks whether something is available, which translations exist, or for an article or theme to open.",
+    eager_input_streaming: true,
+    input_schema: {
+      type: "object",
+      properties: { query: { type: "string", description: "A tradition, work, book, language, version, article or theme name, e.g. \"Spanish\", \"Quran\", \"forgiveness\"." } },
+      required: ["query"],
+    },
+  },
+  {
+    name: "open_passage",
+    description:
+      "Opens a chapter in the reader (optionally at a verse, and with other versions beside it) on the reader's screen. Call this whenever the reader wants to go to or see a passage, instead of telling them how to find it.",
+    eager_input_streaming: true,
+    input_schema: {
+      type: "object",
+      properties: {
+        work: { type: "string", description: "Work id or name; default worked out from the book." },
+        book: { type: "string", description: "Book name or id." },
+        chapter: { type: "integer" },
+        verse: { type: "string", description: "Verse to scroll to, e.g. \"16\"." },
+        versions: { ...versionsProp, description: "Versions to show side by side (ids or abbreviations, at most 4). Leave out to keep the reader's own." },
+      },
+      required: ["book", "chapter"],
+    },
+  },
+  {
+    name: "open_panel",
+    description:
+      "Opens a part of the app on the reader's screen: settings (optionally at a section), my-study (favorites, notes, highlights, sync), plans (Plans & Goals), search (optionally with a query), themes, about, tour (the guided tour), groups (study groups), articles, study-lab. Call this when the reader asks where something is or how to change something, instead of describing the path.",
+    eager_input_streaming: true,
+    input_schema: {
+      type: "object",
+      properties: {
+        panel: { type: "string", enum: [...PANELS] },
+        section: {
+          type: "string",
+          enum: [...SETTINGS_SECTIONS],
+          description: "Settings only: reading (text size, light/dark, Colours), display, versions, mode (Simple/Advanced), scriptures (My scriptures), privacy, offline, about.",
+        },
+        query: { type: "string", description: "Search only: the words to search for." },
+      },
+      required: ["panel"],
+    },
+  },
+  {
+    name: "open_page",
+    description:
+      "Opens one of the site's own pages by its path: /articles, /articles/<slug>, /themes, /themes/<id>, /study-paths, /study-lab and the lab tools (/memorize, /word-journeys, /translation-lab, /time-and-place, /echoes…), /groups, /about, /whats-new, /coming-soon. Only internal paths; use open_passage for chapters.",
+    eager_input_streaming: true,
+    input_schema: { type: "object", properties: { path: { type: "string", description: "e.g. /themes/forgiveness" } }, required: ["path"] },
+  },
+  {
+    name: "create_study_plan",
+    description:
+      "Saves a reading plan on the reader's device (it appears in Plans & Goals, ticked off day by day). Call this when the reader asks you to set up a plan or study guide, after agreeing its shape with them if it's unclear. Each day lists chapter references (\"John 3\", \"Psalm 23\", \"Surah 1\") and an optional one-line note.",
+    eager_input_streaming: true,
+    input_schema: {
+      type: "object",
+      properties: {
+        title: { type: "string", description: "A short plan name." },
+        days: {
+          type: "array",
+          description: "1 to 60 days, in order.",
+          items: {
+            type: "object",
+            properties: {
+              refs: { type: "array", items: { type: "string" }, description: "1 to 6 chapter references for this day." },
+              note: { type: "string", description: "Optional: one short line about the day's reading (neutral, no sermon)." },
+            },
+            required: ["refs"],
+          },
+        },
+      },
+      required: ["title", "days"],
+    },
+  },
+  {
+    name: "highlight",
+    description:
+      "Briefly pulses a button on the reader's screen so they can see where it is. Call this when the reader asks where a button is and showing it helps more than opening it.",
+    eager_input_streaming: true,
+    input_schema: { type: "object", properties: { target: { type: "string", enum: [...HIGHLIGHT_TARGETS] } }, required: ["target"] },
+  },
+];
+
+/* ---------- conversation limits ---------- */
+
+/** A question is at most this long (the box stops there too). */
+export { MAX_QUESTION } from "./protocol";
+/** Earlier turns kept: at most this many messages, each at most MAX_TURN_CHARS, and MAX_HISTORY_CHARS in all. */
+export const MAX_TURNS = 12;
+export const MAX_TURN_CHARS = 3000;
+export const MAX_HISTORY_CHARS = 14000;
+
+export type Turn = { role: "user" | "assistant"; text: string };
+
+/**
+ * The conversation to send: the newest turns that fit, oldest dropped first, each long one cut, and always starting
+ * with a reader's question (the API needs a user turn first) and with roles alternating (two in a row are joined).
+ */
+export function trimHistory(turns: Turn[]): Turn[] {
+  const clean = turns
+    .filter((t) => (t.role === "user" || t.role === "assistant") && typeof t.text === "string" && t.text.trim())
+    .map((t) => ({ role: t.role, text: t.text.length > MAX_TURN_CHARS ? t.text.slice(0, MAX_TURN_CHARS) + " …" : t.text }));
+  const joined: Turn[] = [];
+  for (const t of clean) {
+    const last = joined[joined.length - 1];
+    if (last && last.role === t.role) last.text = `${last.text}\n\n${t.text}`.slice(-MAX_TURN_CHARS);
+    else joined.push({ ...t });
+  }
+  const out: Turn[] = [];
+  let size = 0;
+  for (let i = joined.length - 1; i >= 0 && out.length < MAX_TURNS; i--) {
+    size += joined[i].text.length;
+    if (size > MAX_HISTORY_CHARS && out.length) break;
+    out.unshift(joined[i]);
+  }
+  while (out.length && out[0].role !== "user") out.shift();
+  return out;
+}
