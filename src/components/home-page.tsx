@@ -30,6 +30,7 @@ import { SuggestionsTile } from "./home-suggestions";
 import { traditionTag } from "@/lib/palette";
 import { requestColoursNews } from "./colours-news";
 import { exploreList, homeNote } from "@/lib/my-scriptures";
+import { layerOf } from "@/lib/library-layers";
 import { ScripturesCard, TRADITION_IDS, useMyScriptures } from "./my-scriptures";
 
 const library = SITE_SIDE === "library";
@@ -220,8 +221,10 @@ const EXPLORE: ExploreTile[] = [
 /** A tradition without a curated tile (My scriptures): its first readable book, at chapter 1. */
 function exploreFallback(trad: string): ExploreTile | null {
   const r = catalog.religions.find((x) => x.id === trad);
+  // (Scripture shelves only: never a commentary or a book beyond the canon; library-layers.ts)
   for (const c of r?.collections ?? [])
-    for (const it of c.items)
+    if (layerOf(trad, c) === "scripture")
+      for (const it of c.items)
       if (it.work && it.chapters && it.status !== "coming-soon") return { trad, name: r!.name, sub: it.name.split(" · ")[0], ref: { work: it.work, book: it.id, chapter: 1 } };
   return null;
 }

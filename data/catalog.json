@@ -2742,6 +2742,7 @@
         {
           "id": "ot",
           "name": "Old Testament",
+          "layer": "scripture",
           "items": [
             { "id": "gen", "name": "Genesis", "work": "bible", "chapters": 50 },
             { "id": "exo", "name": "Exodus", "work": "bible", "chapters": 40 },
@@ -2787,6 +2788,7 @@
         {
           "id": "nt",
           "name": "New Testament",
+          "layer": "scripture",
           "items": [
             { "id": "mat", "name": "Matthew", "work": "bible", "chapters": 28 },
             { "id": "mrk", "name": "Mark", "work": "bible", "chapters": 16 },
@@ -2820,29 +2822,32 @@
         {
           "id": "apocrypha",
           "name": "Apocrypha & Deuterocanon",
+          "layer": "beyond",
           "items": [
-            { "id": "tob", "name": "Tobit", "work": "bible", "chapters": 14 },
-            { "id": "jdt", "name": "Judith", "work": "bible", "chapters": 16 },
-            { "id": "wis", "name": "Wisdom of Solomon", "work": "bible", "chapters": 19 },
-            { "id": "sir", "name": "Sirach", "work": "bible", "chapters": 51 },
-            { "id": "bar", "name": "Baruch", "work": "bible", "chapters": 6 },
-            { "id": "1ma", "name": "1 Maccabees", "work": "bible", "chapters": 16 },
-            { "id": "2ma", "name": "2 Maccabees", "work": "bible", "chapters": 15 },
-            { "id": "1es", "name": "1 Esdras", "work": "bible", "chapters": 9 },
-            { "id": "2es", "name": "2 Esdras", "work": "bible", "chapters": 16 },
-            { "id": "man", "name": "Prayer of Manasseh", "work": "bible", "chapters": 1, "chapterName": "Prayer of Manasseh" },
-            { "id": "sus", "name": "Susanna", "work": "bible", "chapters": 1 },
-            { "id": "bel", "name": "Bel and the Dragon", "work": "bible", "chapters": 1 },
-            { "id": "3ma", "name": "3 Maccabees", "work": "bible", "chapters": 7 },
-            { "id": "4ma", "name": "4 Maccabees", "work": "bible", "chapters": 18 },
-            { "id": "1en", "name": "1 Enoch", "work": "enoch", "chapters": 108 },
-            { "id": "gth", "name": "Gospel of Thomas", "work": "thomas", "chapters": 1, "chapterName": "Gospel of Thomas" },
-            { "id": "pistis-sophia", "name": "Pistis Sophia", "work": "pistis-sophia", "chapters": 5, "chapterName": "Pistis Sophia, Document" }
+            { "id": "tob", "name": "Tobit", "work": "bible", "chapters": 14, "note": "Scripture in the Catholic and Orthodox Bibles" },
+            { "id": "jdt", "name": "Judith", "work": "bible", "chapters": 16, "note": "Scripture in the Catholic and Orthodox Bibles" },
+            { "id": "wis", "name": "Wisdom of Solomon", "work": "bible", "chapters": 19, "note": "Scripture in the Catholic and Orthodox Bibles" },
+            { "id": "sir", "name": "Sirach", "work": "bible", "chapters": 51, "note": "Scripture in the Catholic and Orthodox Bibles" },
+            { "id": "bar", "name": "Baruch", "work": "bible", "chapters": 6, "note": "Scripture in the Catholic and Orthodox Bibles" },
+            { "id": "1ma", "name": "1 Maccabees", "work": "bible", "chapters": 16, "note": "Scripture in the Catholic and Orthodox Bibles" },
+            { "id": "2ma", "name": "2 Maccabees", "work": "bible", "chapters": 15, "note": "Scripture in the Catholic and Orthodox Bibles" },
+            { "id": "1es", "name": "1 Esdras", "work": "bible", "chapters": 9, "note": "Scripture in the Orthodox Bible" },
+            { "id": "2es", "name": "2 Esdras", "work": "bible", "chapters": 16, "note": "Scripture in the Ethiopian Bible (as 4 Ezra); an appendix in the Latin Vulgate" },
+            { "id": "man", "name": "Prayer of Manasseh", "work": "bible", "chapters": 1, "chapterName": "Prayer of Manasseh", "note": "Scripture in the Orthodox Bible; an appendix in the Latin Vulgate" },
+            { "id": "sus", "name": "Susanna", "work": "bible", "chapters": 1, "note": "Scripture in the Catholic and Orthodox Bibles (part of Daniel)" },
+            { "id": "bel", "name": "Bel and the Dragon", "work": "bible", "chapters": 1, "note": "Scripture in the Catholic and Orthodox Bibles (part of Daniel)" },
+            { "id": "3ma", "name": "3 Maccabees", "work": "bible", "chapters": 7, "note": "Scripture in the Orthodox Bible" },
+            { "id": "4ma", "name": "4 Maccabees", "work": "bible", "chapters": 18, "note": "In an appendix of the Greek Orthodox Bible" },
+            { "id": "1en", "name": "1 Enoch", "work": "enoch", "chapters": 108, "note": "Scripture in the Ethiopian Orthodox Bible" },
+            { "id": "gth", "name": "Gospel of Thomas", "work": "thomas", "chapters": 1, "chapterName": "Gospel of Thomas", "note": "Not in any church's Bible; found in Egypt in 1945" },
+            { "id": "pistis-sophia", "name": "Pistis Sophia", "work": "pistis-sophia", "chapters": 5, "chapterName": "Pistis Sophia, Document", "note": "A Gnostic text; not in any church's Bible" }
           ]
         },
         {
           "id": "ethiopian-ot",
           "name": "Old Testament additions",
+          "layer": "beyond",
+          "note": "Scripture in the Ethiopian Orthodox Bible",
           "section": "Ethiopian Orthodox canon",
           "items": [
             { "id": "1en", "name": "1 Enoch", "work": "enoch", "chapters": 108 },
@@ -2855,6 +2860,8 @@
         {
           "id": "ethiopian-nt",
           "name": "Broader New Testament",
+          "layer": "beyond",
+          "note": "Scripture in the Ethiopian Orthodox Bible (its broader canon)",
           "section": "Ethiopian Orthodox canon",
           "items": [
             { "id": "tdom-1", "name": "Book of the Covenant 1: Testament of Our Lord, Book I (from the Syriac)", "work": "testament-of-our-lord", "chapters": 47, "chapterName": "Testament of Our Lord I" },
@@ -2865,6 +2872,7 @@
         {
           "id": "early-church",
           "name": "Early Church",
+          "layer": "teaching",
           "items": [
             { "id": "1-clement", "name": "1 Clement (Clement of Rome to the Corinthians)", "work": "apostolic-fathers", "chapters": 59, "chapterName": "1 Clement" },
             { "id": "2-clement", "name": "2 Clement", "work": "apostolic-fathers", "chapters": 12, "chapterName": "2 Clement" },
@@ -2886,7 +2894,7 @@
             { "id": "papias", "name": "Fragments of Papias", "work": "apostolic-fathers", "chapters": 10, "chapterName": "Papias, Fragment" }
           ]
         },
-        { "id": "christian-classics", "name": "Christian Classics", "items": [
+        { "id": "christian-classics", "name": "Christian Classics", "layer": "teaching", "items": [
           { "id": "confessions", "name": "Augustine, Confessions", "work": "confessions", "chapters": 13, "chapterName": "Confessions, Book" },
           { "id": "imitation-1", "name": "The Imitation of Christ, Book I", "work": "imitation", "chapters": 25, "chapterName": "Imitation of Christ I" },
           { "id": "imitation-2", "name": "The Imitation of Christ, Book II", "work": "imitation", "chapters": 12, "chapterName": "Imitation of Christ II" },
@@ -2898,6 +2906,7 @@
         {
           "id": "catholic-theology",
           "name": "Catholic Theology",
+          "layer": "teaching",
           "items": [
             { "id": "summa-1", "name": "Aquinas, Summa Theologiae, First Part", "work": "summa", "chapters": 119, "chapterName": "Summa I, Question" },
             { "id": "summa-1-2", "name": "Aquinas, Summa Theologiae, First Part of the Second Part", "work": "summa", "chapters": 114, "chapterName": "Summa I-II, Question" },
@@ -2914,15 +2923,16 @@
     {
       "id": "judaism",
       "name": "Judaism",
+      "layers": { "teaching": "Oral Torah & commentary" },
       "collections": [
-        { "id": "torah", "name": "Torah (Pentateuch)", "items": [
+        { "id": "torah", "name": "Torah (Pentateuch)", "layer": "scripture", "items": [
             { "id": "gen", "name": "Genesis · Bereshit", "work": "tanakh", "chapters": 50, "chapterName": "Genesis" },
             { "id": "exo", "name": "Exodus · Shemot", "work": "tanakh", "chapters": 40, "chapterName": "Exodus" },
             { "id": "lev", "name": "Leviticus · Vayikra", "work": "tanakh", "chapters": 27, "chapterName": "Leviticus" },
             { "id": "num", "name": "Numbers · Bamidbar", "work": "tanakh", "chapters": 36, "chapterName": "Numbers" },
             { "id": "deu", "name": "Deuteronomy · Devarim", "work": "tanakh", "chapters": 34, "chapterName": "Deuteronomy" }
           ] },
-        { "id": "neviim", "name": "Prophets (Nevi'im)", "items": [
+        { "id": "neviim", "name": "Prophets (Nevi'im)", "layer": "scripture", "items": [
             { "id": "jos", "name": "Joshua · Yehoshua", "work": "tanakh", "chapters": 24, "chapterName": "Joshua" },
             { "id": "jdg", "name": "Judges · Shoftim", "work": "tanakh", "chapters": 21, "chapterName": "Judges" },
             { "id": "1sa", "name": "1 Samuel · Shmuel I", "work": "tanakh", "chapters": 31, "chapterName": "1 Samuel" },
@@ -2945,7 +2955,7 @@
             { "id": "zec", "name": "Zechariah", "work": "tanakh", "chapters": 14 },
             { "id": "mal", "name": "Malachi", "work": "tanakh", "chapters": 3 }
           ] },
-        { "id": "ketuvim", "name": "Writings (Ketuvim)", "items": [
+        { "id": "ketuvim", "name": "Writings (Ketuvim)", "layer": "scripture", "items": [
             { "id": "psa", "name": "Psalms · Tehillim", "work": "tanakh", "chapters": 150, "chapterName": "Psalm" },
             { "id": "pro", "name": "Proverbs · Mishlei", "work": "tanakh", "chapters": 31, "chapterName": "Proverbs" },
             { "id": "job", "name": "Job · Iyov", "work": "tanakh", "chapters": 42, "chapterName": "Job" },
@@ -2960,7 +2970,7 @@
             { "id": "1ch", "name": "1 Chronicles · Divrei HaYamim I", "work": "tanakh", "chapters": 29, "chapterName": "1 Chronicles" },
             { "id": "2ch", "name": "2 Chronicles · Divrei HaYamim II", "work": "tanakh", "chapters": 36, "chapterName": "2 Chronicles" }
           ] },
-        { "id": "mishnah-zeraim", "name": "Mishnah · Zeraim (Seeds)", "items": [
+        { "id": "mishnah-zeraim", "name": "Mishnah · Zeraim (Seeds)", "layer": "teaching", "items": [
           {"id": "berakhot", "name": "Berakhot", "work": "mishnah", "chapters": 9, "chapterName": "Berakhot"},
           {"id": "peah", "name": "Peah", "work": "mishnah", "chapters": 8, "chapterName": "Peah"},
           {"id": "demai", "name": "Demai", "work": "mishnah", "chapters": 7, "chapterName": "Demai"},
@@ -2973,7 +2983,7 @@
           {"id": "orlah", "name": "Orlah", "work": "mishnah", "chapters": 3, "chapterName": "Orlah"},
           {"id": "bikkurim", "name": "Bikkurim", "work": "mishnah", "chapters": 4, "chapterName": "Bikkurim"}
         ] },
-        { "id": "mishnah-moed", "name": "Mishnah · Moed (Appointed Times)", "items": [
+        { "id": "mishnah-moed", "name": "Mishnah · Moed (Appointed Times)", "layer": "teaching", "items": [
           {"id": "shabbat", "name": "Shabbat", "work": "mishnah", "chapters": 24, "chapterName": "Shabbat"},
           {"id": "eruvin", "name": "Eruvin", "work": "mishnah", "chapters": 10, "chapterName": "Eruvin"},
           {"id": "pesachim", "name": "Pesachim", "work": "mishnah", "chapters": 10, "chapterName": "Pesachim"},
@@ -2987,7 +2997,7 @@
           {"id": "moed-katan", "name": "Moed Katan", "work": "mishnah", "chapters": 3, "chapterName": "Moed Katan"},
           {"id": "chagigah", "name": "Chagigah", "work": "mishnah", "chapters": 3, "chapterName": "Chagigah"}
         ] },
-        { "id": "mishnah-nashim", "name": "Mishnah · Nashim (Women)", "items": [
+        { "id": "mishnah-nashim", "name": "Mishnah · Nashim (Women)", "layer": "teaching", "items": [
           {"id": "yevamot", "name": "Yevamot", "work": "mishnah", "chapters": 16, "chapterName": "Yevamot"},
           {"id": "ketubot", "name": "Ketubot", "work": "mishnah", "chapters": 13, "chapterName": "Ketubot"},
           {"id": "nedarim", "name": "Nedarim", "work": "mishnah", "chapters": 11, "chapterName": "Nedarim"},
@@ -2996,7 +3006,7 @@
           {"id": "gittin", "name": "Gittin", "work": "mishnah", "chapters": 9, "chapterName": "Gittin"},
           {"id": "kiddushin", "name": "Kiddushin", "work": "mishnah", "chapters": 4, "chapterName": "Kiddushin"}
         ] },
-        { "id": "mishnah-nezikin", "name": "Mishnah · Nezikin (Damages)", "items": [
+        { "id": "mishnah-nezikin", "name": "Mishnah · Nezikin (Damages)", "layer": "teaching", "items": [
           {"id": "bava-kamma", "name": "Bava Kamma", "work": "mishnah", "chapters": 10, "chapterName": "Bava Kamma"},
           {"id": "bava-metzia", "name": "Bava Metzia", "work": "mishnah", "chapters": 10, "chapterName": "Bava Metzia"},
           {"id": "bava-batra", "name": "Bava Batra", "work": "mishnah", "chapters": 10, "chapterName": "Bava Batra"},
@@ -3008,7 +3018,7 @@
           {"id": "pirkei-avot", "name": "Pirkei Avot (Ethics of the Fathers)", "work": "mishnah", "chapters": 6, "chapterName": "Pirkei Avot"},
           {"id": "horayot", "name": "Horayot", "work": "mishnah", "chapters": 3, "chapterName": "Horayot"}
         ] },
-        { "id": "mishnah-kodashim", "name": "Mishnah · Kodashim (Holy Things)", "items": [
+        { "id": "mishnah-kodashim", "name": "Mishnah · Kodashim (Holy Things)", "layer": "teaching", "items": [
           {"id": "zevachim", "name": "Zevachim", "work": "mishnah", "chapters": 14, "chapterName": "Zevachim"},
           {"id": "menachot", "name": "Menachot", "work": "mishnah", "chapters": 13, "chapterName": "Menachot"},
           {"id": "chullin", "name": "Chullin", "work": "mishnah", "chapters": 12, "chapterName": "Chullin"},
@@ -3021,7 +3031,7 @@
           {"id": "middot", "name": "Middot", "work": "mishnah", "chapters": 5, "chapterName": "Middot"},
           {"id": "kinnim", "name": "Kinnim", "work": "mishnah", "chapters": 3, "chapterName": "Kinnim"}
         ] },
-        { "id": "mishnah-tahorot", "name": "Mishnah · Tahorot (Purities)", "items": [
+        { "id": "mishnah-tahorot", "name": "Mishnah · Tahorot (Purities)", "layer": "teaching", "items": [
           {"id": "kelim", "name": "Kelim", "work": "mishnah", "chapters": 30, "chapterName": "Kelim"},
           {"id": "oholot", "name": "Oholot", "work": "mishnah", "chapters": 18, "chapterName": "Oholot"},
           {"id": "negaim", "name": "Negaim", "work": "mishnah", "chapters": 14, "chapterName": "Negaim"},
@@ -3035,10 +3045,10 @@
           {"id": "yadayim", "name": "Yadayim", "work": "mishnah", "chapters": 4, "chapterName": "Yadayim"},
           {"id": "oktzin", "name": "Oktzin", "work": "mishnah", "chapters": 3, "chapterName": "Oktzin"}
         ] },
-        { "id": "talmud-zeraim", "name": "Talmud · Zeraim (Seeds)", "items": [
+        { "id": "talmud-zeraim", "name": "Talmud · Zeraim (Seeds)", "layer": "teaching", "items": [
           {"id": "berakhot", "name": "Berakhot", "work": "talmud", "chapters": 64, "chapterName": "Berakhot"}
         ] },
-        { "id": "talmud-moed", "name": "Talmud · Moed (Appointed Times)", "items": [
+        { "id": "talmud-moed", "name": "Talmud · Moed (Appointed Times)", "layer": "teaching", "items": [
           {"id": "shabbat", "name": "Shabbat", "work": "talmud", "chapters": 157, "chapterName": "Shabbat"},
           {"id": "eruvin", "name": "Eruvin", "work": "talmud", "chapters": 105, "chapterName": "Eruvin"},
           {"id": "pesachim", "name": "Pesachim", "work": "talmud", "chapters": 121, "chapterName": "Pesachim"},
@@ -3051,7 +3061,7 @@
           {"id": "moed-katan", "name": "Moed Katan", "work": "talmud", "chapters": 29, "chapterName": "Moed Katan"},
           {"id": "chagigah", "name": "Chagigah", "work": "talmud", "chapters": 27, "chapterName": "Chagigah"}
         ] },
-        { "id": "talmud-nashim", "name": "Talmud · Nashim (Women)", "items": [
+        { "id": "talmud-nashim", "name": "Talmud · Nashim (Women)", "layer": "teaching", "items": [
           {"id": "yevamot", "name": "Yevamot", "work": "talmud", "chapters": 122, "chapterName": "Yevamot"},
           {"id": "ketubot", "name": "Ketubot", "work": "talmud", "chapters": 112, "chapterName": "Ketubot"},
           {"id": "nedarim", "name": "Nedarim", "work": "talmud", "chapters": 91, "chapterName": "Nedarim"},
@@ -3060,7 +3070,7 @@
           {"id": "gittin", "name": "Gittin", "work": "talmud", "chapters": 90, "chapterName": "Gittin"},
           {"id": "kiddushin", "name": "Kiddushin", "work": "talmud", "chapters": 82, "chapterName": "Kiddushin"}
         ] },
-        { "id": "talmud-nezikin", "name": "Talmud · Nezikin (Damages)", "items": [
+        { "id": "talmud-nezikin", "name": "Talmud · Nezikin (Damages)", "layer": "teaching", "items": [
           {"id": "bava-kamma", "name": "Bava Kamma", "work": "talmud", "chapters": 119, "chapterName": "Bava Kamma"},
           {"id": "bava-metzia", "name": "Bava Metzia", "work": "talmud", "chapters": 119, "chapterName": "Bava Metzia"},
           {"id": "bava-batra", "name": "Bava Batra", "work": "talmud", "chapters": 176, "chapterName": "Bava Batra"},
@@ -3070,7 +3080,7 @@
           {"id": "avodah-zarah", "name": "Avodah Zarah", "work": "talmud", "chapters": 76, "chapterName": "Avodah Zarah"},
           {"id": "horayot", "name": "Horayot", "work": "talmud", "chapters": 14, "chapterName": "Horayot"}
         ] },
-        { "id": "talmud-kodashim", "name": "Talmud · Kodashim (Holy Things)", "items": [
+        { "id": "talmud-kodashim", "name": "Talmud · Kodashim (Holy Things)", "layer": "teaching", "items": [
           {"id": "zevachim", "name": "Zevachim", "work": "talmud", "chapters": 120, "chapterName": "Zevachim"},
           {"id": "menachot", "name": "Menachot", "work": "talmud", "chapters": 110, "chapterName": "Menachot"},
           {"id": "chullin", "name": "Chullin", "work": "talmud", "chapters": 142, "chapterName": "Chullin"},
@@ -3081,12 +3091,13 @@
           {"id": "meilah", "name": "Meilah", "work": "talmud", "chapters": 22, "chapterName": "Meilah"},
           {"id": "tamid", "name": "Tamid", "work": "talmud", "chapters": 33, "chapterName": "Tamid"}
         ] },
-        { "id": "talmud-tahorot", "name": "Talmud · Tahorot (Purities)", "items": [
+        { "id": "talmud-tahorot", "name": "Talmud · Tahorot (Purities)", "layer": "teaching", "items": [
           {"id": "niddah", "name": "Niddah", "work": "talmud", "chapters": 73, "chapterName": "Niddah"}
         ] },
         {
           "id": "legends-of-the-jews",
           "name": "Legends of the Jews (Ginzberg)",
+          "layer": "teaching",
           "items": [
             { "id": "the-creation-of-the-world", "name": "The Creation of the World", "work": "legends-jews", "chapters": 9, "chapterName": "Section" },
             { "id": "adam", "name": "Adam", "work": "legends-jews", "chapters": 17, "chapterName": "Section" },
@@ -3116,6 +3127,7 @@
         {
           "id": "jewish-philosophy",
           "name": "Jewish Philosophy",
+          "layer": "teaching",
           "items": [
             { "id": "introduction", "name": "Guide for the Perplexed: Introduction", "work": "guide-perplexed", "chapters": 4, "chapterName": "Section" },
             { "id": "part-1", "name": "Guide for the Perplexed: Part I", "work": "guide-perplexed", "chapters": 76, "chapterName": "Chapter" },
@@ -3129,6 +3141,7 @@
         {
           "id": "josephus",
           "name": "Josephus",
+          "layer": "teaching",
           "items": [
             { "id": "antiquities-preface", "name": "Antiquities of the Jews: Preface", "work": "josephus", "chapters": 1, "chapterName": "Chapter" },
             { "id": "antiquities-1", "name": "Antiquities of the Jews, Book I", "work": "josephus", "chapters": 22, "chapterName": "Chapter" },
@@ -3164,6 +3177,7 @@
         {
           "id": "kabbalah",
           "name": "Kabbalah",
+          "layer": "teaching",
           "items": [
             { "id": "sepher-yetzirah", "name": "Sepher Yetzirah (The Book of Formation)", "work": "sepher-yetzirah", "chapters": 6, "chapterName": "Chapter" }
           ]
@@ -3173,9 +3187,10 @@
     {
       "id": "islam",
       "name": "Islam",
+      "layers": { "beyond": "Hadith" },
       "collections": [
-        { "id": "quran", "name": "Quran", "items": [ { "id": "quran", "name": "The Quran", "work": "quran", "chapters": 114, "chapterName": "Surah" } ] },
-        { "id": "hadith", "name": "Hadith", "items": [
+        { "id": "quran", "name": "Quran", "layer": "scripture", "items": [ { "id": "quran", "name": "The Quran", "work": "quran", "chapters": 114, "chapterName": "Surah" } ] },
+        { "id": "hadith", "name": "Hadith", "layer": "beyond", "note": "The Prophet's sayings and example, read beside the Quran", "items": [
           {"id": "bukhari", "name": "Sahih al-Bukhari", "work": "hadith", "chapters": 97, "chapterName": "Bukhari, book"},
           {"id": "muslim", "name": "Sahih Muslim", "work": "hadith", "chapters": 56, "chapterName": "Muslim, book"},
           {"id": "abudawud", "name": "Sunan Abi Dawud", "work": "hadith", "chapters": 43, "chapterName": "Abu Dawud, book"},
@@ -3186,7 +3201,7 @@
           {"id": "nawawi", "name": "Forty Hadith of an-Nawawi", "work": "hadith", "chapters": 1, "chapterName": "Forty Hadith of an-Nawawi"},
           {"id": "qudsi", "name": "Forty Hadith Qudsi", "work": "hadith", "chapters": 1, "chapterName": "Forty Hadith Qudsi"}
         ] },
-        { "id": "tafsir", "name": "Tafsir & Ta'wil (commentary)", "items": [
+        { "id": "tafsir", "name": "Tafsir & Ta'wil (commentary)", "layer": "teaching", "items": [
           { "id": "tafsir-sunni", "name": "Sunni — al-Jalalayn, Ibn Kathir", "status": "coming-soon" },
           { "id": "tafsir-shia", "name": "Shia — al-Mizan, al-Qummi", "status": "coming-soon" },
           { "id": "tafsir-sufi", "name": "Sufi — al-Qushayri, al-Tustari", "status": "coming-soon" },
@@ -3197,6 +3212,7 @@
         {
           "id": "sufi",
           "name": "Sufi Poetry & Prose",
+          "layer": "teaching",
           "items": [
             { "id": "masnavi-1", "name": "Rumi's Masnavi, Book I", "work": "masnavi", "chapters": 18, "chapterName": "Masnavi I" },
             { "id": "first-edition", "name": "The Rubaiyat of Omar Khayyam (FitzGerald, 1st edition)", "work": "rubaiyat", "chapters": 1, "chapterName": "Rubaiyat" },
@@ -3211,6 +3227,7 @@
         {
           "id": "islamic-thought",
           "name": "Islamic Thought",
+          "layer": "teaching",
           "items": [
             { "id": "confessions", "name": "Al-Ghazali, The Confessions (Deliverance from Error)", "work": "ghazali", "chapters": 8, "chapterName": "Section" },
             { "id": "alchemy", "name": "Al-Ghazali, The Alchemy of Happiness", "work": "alchemy-happiness", "chapters": 8, "chapterName": "Alchemy of Happiness, Chapter" }
@@ -3221,9 +3238,10 @@
     {
       "id": "hinduism",
       "name": "Hinduism",
+      "layers": { "beyond": "Epics, Puranas & law (Smriti)" },
       "collections": [
-        { "id": "gita", "name": "Bhagavad Gita", "items": [ { "id": "gita", "name": "Bhagavad Gita", "work": "gita", "chapters": 18, "chapterName": "Bhagavad Gita, Chapter" } ] },
-        { "id": "mahabharata", "name": "Mahabharata", "items": [
+        { "id": "gita", "name": "Bhagavad Gita", "layer": "scripture", "items": [ { "id": "gita", "name": "Bhagavad Gita", "work": "gita", "chapters": 18, "chapterName": "Bhagavad Gita, Chapter" } ] },
+        { "id": "mahabharata", "name": "Mahabharata", "layer": "beyond", "note": "The Bhagavad Gita is part of its sixth book (Bhishma Parva)", "items": [
           {"id": "mbh1", "name": "1. Adi Parva", "work": "mahabharata", "chapters": 236, "chapterName": "Adi Parva, section"},
           {"id": "mbh2", "name": "2. Sabha Parva", "work": "mahabharata", "chapters": 80, "chapterName": "Sabha Parva, section"},
           {"id": "mbh3", "name": "3. Vana Parva", "work": "mahabharata", "chapters": 313, "chapterName": "Vana Parva, section"},
@@ -3243,7 +3261,7 @@
           {"id": "mbh17", "name": "17. Mahaprasthanika Parva", "work": "mahabharata", "chapters": 3, "chapterName": "Mahaprasthanika Parva, section"},
           {"id": "mbh18", "name": "18. Svargarohana Parva", "work": "mahabharata", "chapters": 6, "chapterName": "Svargarohana Parva, section"}
         ] },
-        { "id": "ramayana", "name": "Ramayana", "items": [
+        { "id": "ramayana", "name": "Ramayana", "layer": "beyond", "items": [
           {"id": "ry1", "name": "Bala Kanda (Childhood)", "work": "ramayana", "chapters": 75, "chapterName": "Bala Kanda, canto"},
           {"id": "ry2", "name": "Ayodhya Kanda (Ayodhya)", "work": "ramayana", "chapters": 119, "chapterName": "Ayodhya Kanda, canto"},
           {"id": "ry3", "name": "Aranya Kanda (The Forest)", "work": "ramayana", "chapters": 76, "chapterName": "Aranya Kanda, canto"},
@@ -3251,7 +3269,7 @@
           {"id": "ry5", "name": "Sundara Kanda (Beautiful)", "work": "ramayana", "chapters": 55, "chapterName": "Sundara Kanda, canto"},
           {"id": "ry6", "name": "Yuddha Kanda (War)", "work": "ramayana", "chapters": 102, "chapterName": "Yuddha Kanda, canto"}
         ] },
-        { "id": "puranas", "name": "Puranas", "items": [
+        { "id": "puranas", "name": "Puranas", "layer": "beyond", "items": [
           {"id": "vp1", "name": "Vishnu Purana, Book I", "work": "vishnu-purana", "chapters": 22, "chapterName": "Vishnu Purana I, chapter"},
           {"id": "vp2", "name": "Vishnu Purana, Book II", "work": "vishnu-purana", "chapters": 16, "chapterName": "Vishnu Purana II, chapter"},
           {"id": "vp3", "name": "Vishnu Purana, Book III", "work": "vishnu-purana", "chapters": 18, "chapterName": "Vishnu Purana III, chapter"},
@@ -3259,7 +3277,7 @@
           {"id": "vp5", "name": "Vishnu Purana, Book V", "work": "vishnu-purana", "chapters": 38, "chapterName": "Vishnu Purana V, chapter"},
           {"id": "vp6", "name": "Vishnu Purana, Book VI", "work": "vishnu-purana", "chapters": 8, "chapterName": "Vishnu Purana VI, chapter"}
         ] },
-        { "id": "upanishads", "name": "Upanishads", "items": [
+        { "id": "upanishads", "name": "Upanishads", "layer": "scripture", "items": [
           {"id": "isha", "name": "Isha Upanishad", "work": "upanishads", "chapters": 1, "chapterName": "Isha Upanishad"},
           {"id": "kena", "name": "Kena Upanishad", "work": "upanishads", "chapters": 4, "chapterName": "Kena, part"},
           {"id": "katha", "name": "Katha Upanishad", "work": "upanishads", "chapters": 6, "chapterName": "Katha, part"},
@@ -3273,7 +3291,7 @@
           {"id": "kaushitaki", "name": "Kaushitaki Upanishad", "work": "upanishads", "chapters": 4, "chapterName": "Kaushitaki, part"},
           {"id": "maitri", "name": "Maitrayaniya Upanishad", "work": "upanishads", "chapters": 7, "chapterName": "Maitrayaniya, part"}
         ] },
-        { "id": "rigveda", "name": "Vedas \u00b7 Rig Veda", "items": [
+        { "id": "rigveda", "name": "Vedas \u00b7 Rig Veda", "layer": "scripture", "items": [
           {"id": "rv1", "name": "Rig Veda, Book 1", "work": "vedas", "chapters": 191, "chapterName": "Rig Veda 1."},
           {"id": "rv2", "name": "Rig Veda, Book 2", "work": "vedas", "chapters": 43, "chapterName": "Rig Veda 2."},
           {"id": "rv3", "name": "Rig Veda, Book 3", "work": "vedas", "chapters": 62, "chapterName": "Rig Veda 3."},
@@ -3285,13 +3303,13 @@
           {"id": "rv9", "name": "Rig Veda, Book 9", "work": "vedas", "chapters": 114, "chapterName": "Rig Veda 9."},
           {"id": "rv10", "name": "Rig Veda, Book 10", "work": "vedas", "chapters": 191, "chapterName": "Rig Veda 10."}
         ] },
-        { "id": "samaveda", "name": "Vedas \u00b7 Sama Veda", "items": [
+        { "id": "samaveda", "name": "Vedas \u00b7 Sama Veda", "layer": "scripture", "items": [
           {"id": "sv", "name": "Sama Veda", "work": "vedas", "chapters": 34, "chapterName": "Sama Veda, part"}
         ] },
-        { "id": "yajurveda", "name": "Vedas \u00b7 Yajur Veda", "items": [
+        { "id": "yajurveda", "name": "Vedas \u00b7 Yajur Veda", "layer": "scripture", "items": [
           {"id": "wyv", "name": "White Yajur Veda (Vajasaneyi Samhita)", "work": "vedas", "chapters": 40, "chapterName": "White Yajur Veda, Book"}
         ] },
-        { "id": "atharvaveda", "name": "Vedas \u00b7 Atharva Veda", "items": [
+        { "id": "atharvaveda", "name": "Vedas \u00b7 Atharva Veda", "layer": "scripture", "items": [
           {"id": "av1", "name": "Atharva Veda, Book 1", "work": "vedas", "chapters": 35, "chapterName": "Atharva Veda 1."},
           {"id": "av2", "name": "Atharva Veda, Book 2", "work": "vedas", "chapters": 32, "chapterName": "Atharva Veda 2."},
           {"id": "av3", "name": "Atharva Veda, Book 3", "work": "vedas", "chapters": 31, "chapterName": "Atharva Veda 3."},
@@ -3316,6 +3334,7 @@
         {
           "id": "dharmashastra",
           "name": "Dharmashastra (Law)",
+          "layer": "beyond",
           "items": [
             { "id": "manu", "name": "The Laws of Manu (Manusmriti)", "work": "manu", "chapters": 12, "chapterName": "Chapter" }
           ]
@@ -3326,20 +3345,20 @@
       "id": "yoga",
       "name": "Yoga",
       "collections": [
-        { "id": "yoga-sutras", "name": "Yoga Sutras of Patanjali", "items": [ { "id": "ys", "name": "Yoga Sutras of Patanjali", "work": "yoga-sutras", "chapters": 4, "chapterName": "Yoga Sutras, Book" } ] },
-        { "id": "hyp", "name": "Hatha Yoga Pradipika", "items": [ { "id": "hyp", "name": "Hatha Yoga Pradipika", "work": "hyp", "chapters": 4, "chapterName": "Hatha Yoga Pradipika, Chapter" } ] }
+        { "id": "yoga-sutras", "name": "Yoga Sutras of Patanjali", "layer": "scripture", "items": [ { "id": "ys", "name": "Yoga Sutras of Patanjali", "work": "yoga-sutras", "chapters": 4, "chapterName": "Yoga Sutras, Book" } ] },
+        { "id": "hyp", "name": "Hatha Yoga Pradipika", "layer": "teaching", "items": [ { "id": "hyp", "name": "Hatha Yoga Pradipika", "work": "hyp", "chapters": 4, "chapterName": "Hatha Yoga Pradipika, Chapter" } ] }
       ]
     },
     {
       "id": "buddhism",
       "name": "Buddhism",
       "collections": [
-        { "id": "dhammapada", "name": "Dhammapada", "items": [ { "id": "dhp", "name": "Dhammapada", "work": "dhammapada", "chapters": 26 } ] },
-        { "id": "sutta-dn-mn", "name": "Sutta Pitaka · Long & Middle Discourses", "items": [
+        { "id": "dhammapada", "name": "Dhammapada", "layer": "scripture", "items": [ { "id": "dhp", "name": "Dhammapada", "work": "dhammapada", "chapters": 26 } ] },
+        { "id": "sutta-dn-mn", "name": "Sutta Pitaka · Long & Middle Discourses", "layer": "scripture", "items": [
           {"id": "dn", "name": "Long Discourses (Dīgha Nikāya)", "work": "tipitaka", "chapters": 34, "chapterName": "DN"},
           {"id": "mn", "name": "Middle Discourses (Majjhima Nikāya)", "work": "tipitaka", "chapters": 152, "chapterName": "MN"}
         ] },
-        { "id": "sutta-sn", "name": "Sutta Pitaka · Linked Discourses (Saṁyutta)", "items": [
+        { "id": "sutta-sn", "name": "Sutta Pitaka · Linked Discourses (Saṁyutta)", "layer": "scripture", "items": [
           {"id": "sn1", "name": "1. Linked Discourses With Deities (Devatāsaṁyutta)", "work": "tipitaka", "chapters": 81, "chapterName": "SN 1."},
           {"id": "sn2", "name": "2. Linked Discourses on Godlings (Devaputtasaṁyutta)", "work": "tipitaka", "chapters": 30, "chapterName": "SN 2."},
           {"id": "sn3", "name": "3. Linked Discourses With King Pasenadi of Kosala (Kosalasaṁyutta)", "work": "tipitaka", "chapters": 25, "chapterName": "SN 3."},
@@ -3397,7 +3416,7 @@
           {"id": "sn55", "name": "55. Linked Discourses on Stream-Entry (Sotāpattisaṁyutta)", "work": "tipitaka", "chapters": 74, "chapterName": "SN 55."},
           {"id": "sn56", "name": "56. Linked Discourses on the Truths (Saccasaṁyutta)", "work": "tipitaka", "chapters": 131, "chapterName": "SN 56."}
         ] },
-        { "id": "sutta-an", "name": "Sutta Pitaka · Numbered Discourses (Aṅguttara)", "items": [
+        { "id": "sutta-an", "name": "Sutta Pitaka · Numbered Discourses (Aṅguttara)", "layer": "scripture", "items": [
           {"id": "an1", "name": "The Book of the Ones (Ekakanipāta)", "work": "tipitaka", "chapters": 627, "chapterName": "AN 1."},
           {"id": "an2", "name": "The Book of the Twos (Dukanipāta)", "work": "tipitaka", "chapters": 479, "chapterName": "AN 2."},
           {"id": "an3", "name": "The Book of the Threes (Tikanipāta)", "work": "tipitaka", "chapters": 352, "chapterName": "AN 3."},
@@ -3410,7 +3429,7 @@
           {"id": "an10", "name": "The Book of the Tens (Dasakanipāta)", "work": "tipitaka", "chapters": 746, "chapterName": "AN 10."},
           {"id": "an11", "name": "The Book of the Elevens (Ekādasakanipāta)", "work": "tipitaka", "chapters": 1151, "chapterName": "AN 11."}
         ] },
-        { "id": "sutta-kn", "name": "Sutta Pitaka · Minor Collection (Khuddaka)", "items": [
+        { "id": "sutta-kn", "name": "Sutta Pitaka · Minor Collection (Khuddaka)", "layer": "scripture", "items": [
           {"id": "kp", "name": "Short Passages (Khuddakapāṭha)", "work": "tipitaka", "chapters": 9, "chapterName": "Kp"},
           {"id": "ud", "name": "Heartfelt Sayings (Udāna)", "work": "tipitaka", "chapters": 80, "chapterName": "Ud, part"},
           {"id": "iti", "name": "So It Was Said (Itivuttaka)", "work": "tipitaka", "chapters": 112, "chapterName": "Iti"},
@@ -3418,7 +3437,7 @@
           {"id": "thag", "name": "Verses of the Senior Monks (Theragāthā)", "work": "tipitaka", "chapters": 264, "chapterName": "Thag, poem"},
           {"id": "thig", "name": "Verses of the Senior Nuns (Therīgāthā)", "work": "tipitaka", "chapters": 73, "chapterName": "Thig, poem"}
         ] },
-        { "id": "vinaya", "name": "Vinaya Pitaka · Monastic Discipline", "items": [
+        { "id": "vinaya", "name": "Vinaya Pitaka · Monastic Discipline", "layer": "scripture", "items": [
           {"id": "bu-pm", "name": "Monks’ Pātimokkha (the rules)", "work": "tipitaka", "chapters": 1, "chapterName": "Part"},
           {"id": "bu-vb", "name": "Monks’ Analysis (Bhikkhu Vibhaṅga)", "work": "tipitaka", "chapters": 221, "chapterName": "Rule"},
           {"id": "bi-pm", "name": "Nuns’ Pātimokkha (the rules)", "work": "tipitaka", "chapters": 1, "chapterName": "Part"},
@@ -3426,7 +3445,7 @@
           {"id": "kd", "name": "Chapters (Khandhaka)", "work": "tipitaka", "chapters": 22, "chapterName": "Khandhaka"},
           {"id": "pvr", "name": "Compendium (Parivāra)", "work": "tipitaka", "chapters": 51, "chapterName": "Parivāra, part"}
         ] },
-        { "id": "abhidhamma", "name": "Abhidhamma Pitaka (Pāli only)", "items": [
+        { "id": "abhidhamma", "name": "Abhidhamma Pitaka (Pāli only)", "layer": "scripture", "items": [
           {"id": "ds", "name": "Dhammasaṅgaṇī", "work": "abhidhamma", "chapters": 21, "chapterName": "Ds, part"},
           {"id": "vb", "name": "Vibhaṅga", "work": "abhidhamma", "chapters": 18, "chapterName": "Vb"},
           {"id": "dt", "name": "Dhātukathā", "work": "abhidhamma", "chapters": 19, "chapterName": "Dt, part"},
@@ -3438,6 +3457,7 @@
         {
           "id": "mahayana",
           "name": "Mahayana Sutras",
+          "layer": "scripture",
           "items": [
             { "id": "lotus", "name": "The Lotus Sutra (Soothill, abridged)", "work": "lotus", "chapters": 28, "chapterName": "Lotus Sutra" },
             { "id": "diamond-sutra", "name": "The Diamond Sutra", "work": "diamond-sutra", "chapters": 32, "chapterName": "Diamond Sutra" }
@@ -3446,6 +3466,7 @@
         {
           "id": "jataka-tales",
           "name": "Jataka Tales",
+          "layer": "scripture",
           "items": [
             { "id": "nidana", "name": "The Lineage (Nidanakatha)", "work": "jataka", "chapters": 3, "chapterName": "Epoch" },
             { "id": "jataka", "name": "Jataka Tales 1–40", "work": "jataka", "chapters": 40, "chapterName": "Jataka" }
@@ -3460,6 +3481,7 @@
         {
           "id": "ggs",
           "name": "Guru Granth Sahib",
+          "layer": "scripture",
           "items": [
             { "id": "opening-banis-japji-so-dar-sohila", "name": "Opening Banis (Japji, So Dar, Sohila)", "work": "ggs", "chapters": 13 },
             { "id": "siree-raag", "name": "Siree Raag", "work": "ggs", "chapters": 80 },
@@ -3509,6 +3531,7 @@
         {
           "id": "agamas",
           "name": "Agamas",
+          "layer": "scripture",
           "items": [
             { "id": "akaranga", "name": "Akaranga Sutra", "work": "jaina", "chapters": 24, "chapterName": "Akaranga Sutra" },
             { "id": "kalpa", "name": "Kalpa Sutra", "work": "jaina", "chapters": 3, "chapterName": "Kalpa Sutra" },
@@ -3525,6 +3548,7 @@
         {
           "id": "avesta",
           "name": "Avesta",
+          "layer": "scripture",
           "items": [
             { "id": "gathas", "name": "The Gathas of Zarathustra", "work": "gathas", "chapters": 17, "chapterName": "Gathas" },
             { "id": "yasna", "name": "Yasna (the rest of the liturgy)", "work": "yasna", "chapters": 72, "chapterName": "Yasna" },
@@ -3535,6 +3559,7 @@
         {
           "id": "pahlavi",
           "name": "Pahlavi Texts",
+          "layer": "teaching",
           "items": [
             { "id": "dadestan-i-denig", "name": "Dadestan-i Denig (Religious Decisions)", "work": "dadestan-i-denig", "chapters": 41, "chapterName": "Dadestan-i Denig", "note": "Chapters 1-41 of 94 so far." }
           ]
@@ -3548,6 +3573,7 @@
         {
           "id": "bahaullah",
           "name": "Writings of Bahá'u'lláh",
+          "layer": "scripture",
           "items": [
             { "id": "hw", "name": "The Hidden Words", "work": "hidden-words", "chapters": 2, "chapterName": "Hidden Words, Part" },
             { "id": "aqdas", "name": "The Kitáb-i-Aqdas", "work": "aqdas", "chapters": 1, "chapterName": "Kitáb-i-Aqdas" }
@@ -3558,10 +3584,12 @@
     {
       "id": "taoism",
       "name": "Taoism & Chinese Folk Religion",
+      "layers": { "teaching": "Folk religion & legends" },
       "collections": [
         {
           "id": "taoist",
           "name": "Taoist Classics",
+          "layer": "scripture",
           "items": [
             { "id": "ttc", "name": "Tao Te Ching", "work": "tao-te-ching", "chapters": 81, "chapterName": "Tao Te Ching" },
             { "id": "zhuangzi", "name": "Zhuangzi", "work": "zhuangzi", "chapters": 33, "chapterName": "Zhuangzi" },
@@ -3571,6 +3599,7 @@
         {
           "id": "folk",
           "name": "Chinese Folk Religion",
+          "layer": "teaching",
           "items": [
             { "id": "mlc", "name": "Myths and Legends of China", "work": "chinese-myths", "chapters": 16, "chapterName": "Myths and Legends of China" }
           ]
@@ -3584,6 +3613,7 @@
         {
           "id": "four-books",
           "name": "The Four Books",
+          "layer": "scripture",
           "items": [
             { "id": "analects", "name": "Analects", "work": "analects", "chapters": 20, "chapterName": "Analects, Book" },
             { "id": "mencius", "name": "Mencius", "work": "mencius", "chapters": 14, "chapterName": "Mencius" },
@@ -3594,6 +3624,7 @@
         {
           "id": "five-classics",
           "name": "The Five Classics",
+          "layer": "scripture",
           "items": [
             { "id": "i-ching", "name": "I Ching (Book of Changes)", "work": "i-ching", "chapters": 64, "chapterName": "I Ching, Hexagram" },
             { "id": "shu-king", "name": "Shu King (Book of History)", "work": "shu-king", "chapters": 50, "chapterName": "Shu King" },
@@ -3603,6 +3634,7 @@
         {
           "id": "other-classics",
           "name": "Other Classics",
+          "layer": "beyond",
           "items": [
             { "id": "hsiao-king", "name": "Classic of Filial Piety (Hsiao King)", "work": "hsiao-king", "chapters": 18, "chapterName": "Hsiao King" },
             { "id": "art-of-war", "name": "The Art of War (Sun Tzu)", "work": "art-of-war", "chapters": 13, "chapterName": "Art of War" }
@@ -3617,6 +3649,7 @@
         {
           "id": "chronicles",
           "name": "Ancient Chronicles",
+          "layer": "scripture",
           "items": [
             { "id": "kojiki", "name": "Kojiki", "work": "kojiki", "chapters": 180, "chapterName": "Kojiki, Section" },
             { "id": "nihongi", "name": "Nihongi (Chronicles of Japan)", "work": "nihongi", "chapters": 30, "chapterName": "Nihongi, Book" }
@@ -3631,6 +3664,7 @@
         {
           "id": "yoruba",
           "name": "Yoruba (Ifá, Orisha)",
+          "layer": "scripture",
           "items": [
             { "id": "yl", "name": "Yoruba Legends", "work": "yoruba", "chapters": 40, "chapterName": "Yoruba Legend" }
           ]
@@ -3644,6 +3678,7 @@
         {
           "id": "aboriginal",
           "name": "Aboriginal Australian",
+          "layer": "scripture",
           "items": [
             { "id": "alt", "name": "Australian Legendary Tales", "work": "australian", "chapters": 31, "chapterName": "Tale" }
           ]
@@ -3651,6 +3686,7 @@
         {
           "id": "native-american",
           "name": "Native American",
+          "layer": "scripture",
           "items": [
             { "id": "navaho", "name": "Navaho Legends", "work": "navaho", "chapters": 6, "chapterName": "Navaho Legends" },
             { "id": "sioux", "name": "Myths and Legends of the Sioux", "work": "sioux", "chapters": 31, "chapterName": "Sioux Legend" }
@@ -3659,6 +3695,7 @@
         {
           "id": "mesoamerican",
           "name": "Mesoamerican",
+          "layer": "scripture",
           "items": [
             { "id": "popol-vuh-full", "name": "Popol Vuh (K'iche' Maya), full text", "work": "popol-vuh-full", "chapters": 46, "chapterName": "Popol Vuh" },
             { "id": "popol-vuh", "name": "Popol Vuh, Spence's retelling", "work": "popol-vuh", "chapters": 4, "chapterName": "Popol Vuh (Spence), Book" }
@@ -3673,6 +3710,7 @@
         {
           "id": "ancient-philosophy",
           "name": "Ancient Philosophy (Epicurean & Stoic)",
+          "layer": "scripture",
           "items": [
             { "id": "dnr", "name": "Lucretius, On the Nature of Things", "work": "lucretius", "chapters": 6, "chapterName": "On the Nature of Things, Book" },
             { "id": "med", "name": "Marcus Aurelius, Meditations", "work": "meditations", "chapters": 12, "chapterName": "Meditations, Book" },
@@ -3687,6 +3725,7 @@
         {
           "id": "freethought",
           "name": "Skeptics & Freethinkers",
+          "layer": "scripture",
           "items": [
             {
               "id": "dnr-hume",
@@ -3697,7 +3736,7 @@
             }
           ]
         },
-        { "id": "classical-philosophy", "name": "Classical Philosophy", "items": [
+        { "id": "classical-philosophy", "name": "Classical Philosophy", "layer": "scripture", "items": [
           { "id": "republic", "name": "Plato, The Republic", "work": "republic", "chapters": 10, "chapterName": "Republic" },
           { "id": "apology", "name": "Plato, Apology", "work": "plato-dialogues", "chapters": 1, "chapterName": "Apology" },
           { "id": "symposium", "name": "Plato, Symposium", "work": "plato-dialogues", "chapters": 1, "chapterName": "Symposium" },
@@ -3706,7 +3745,7 @@
           { "id": "nicomachean", "name": "Aristotle, Nicomachean Ethics", "work": "nicomachean", "chapters": 10, "chapterName": "Ethics" },
           { "id": "seneca-morals", "name": "Seneca's Morals", "work": "seneca-morals", "chapters": 57, "chapterName": "Seneca" }
         ] },
-        { "id": "early-modern", "name": "Early Modern Philosophy", "items": [
+        { "id": "early-modern", "name": "Early Modern Philosophy", "layer": "scripture", "items": [
           { "id": "montaigne-1", "name": "Montaigne, Essays I", "work": "montaigne", "chapters": 57, "chapterName": "Montaigne I" },
           { "id": "montaigne-2", "name": "Montaigne, Essays II", "work": "montaigne", "chapters": 36, "chapterName": "Montaigne II" },
           { "id": "montaigne-3", "name": "Montaigne, Essays III", "work": "montaigne", "chapters": 13, "chapterName": "Montaigne III" },
@@ -3717,7 +3756,7 @@
           { "id": "kant-pure", "name": "Kant, Critique of Pure Reason", "work": "kant-pure", "chapters": 50, "chapterName": "Critique of Pure Reason" },
           { "id": "kant-practical", "name": "Kant, Critique of Practical Reason", "work": "kant-practical", "chapters": 21, "chapterName": "Critique of Practical Reason" }
         ] },
-        { "id": "modern-philosophy", "name": "Modern Philosophy", "items": [
+        { "id": "modern-philosophy", "name": "Modern Philosophy", "layer": "scripture", "items": [
           { "id": "emerson-essays", "name": "Emerson, Essays: First Series", "work": "emerson-essays", "chapters": 12, "chapterName": "Emerson" },
           { "id": "on-liberty", "name": "Mill, On Liberty", "work": "on-liberty", "chapters": 5, "chapterName": "On Liberty" },
           { "id": "wisdom-of-life", "name": "Schopenhauer, The Wisdom of Life", "work": "wisdom-of-life", "chapters": 4, "chapterName": "Schopenhauer" },
@@ -3725,7 +3764,7 @@
           { "id": "beyond-good-evil", "name": "Nietzsche, Beyond Good and Evil", "work": "beyond-good-evil", "chapters": 9, "chapterName": "Beyond Good and Evil" },
           { "id": "russell-problems", "name": "Russell, The Problems of Philosophy", "work": "russell-problems", "chapters": 15, "chapterName": "Russell" }
         ] },
-        { "id": "political-philosophy", "name": "Political Philosophy", "items": [
+        { "id": "political-philosophy", "name": "Political Philosophy", "layer": "scripture", "items": [
           { "id": "leviathan", "name": "Hobbes, Leviathan", "work": "leviathan", "chapters": 46, "chapterName": "Leviathan" },
           { "id": "second-treatise", "name": "Locke, Second Treatise of Government", "work": "second-treatise", "chapters": 19, "chapterName": "Second Treatise" },
           { "id": "social-contract", "name": "Rousseau, The Social Contract", "work": "social-contract", "chapters": 48, "chapterName": "Social Contract" },
@@ -3740,6 +3779,7 @@
         {
           "id": "homer",
           "name": "Homer",
+          "layer": "scripture",
           "items": [
             { "id": "iliad", "name": "The Iliad", "work": "iliad", "chapters": 24, "chapterName": "Iliad" },
             { "id": "odyssey", "name": "The Odyssey", "work": "odyssey", "chapters": 24, "chapterName": "Odyssey" }
@@ -3748,6 +3788,7 @@
         {
           "id": "hesiod",
           "name": "Hesiod & the Homeric Hymns",
+          "layer": "scripture",
           "items": [
             { "id": "theogony", "name": "Theogony", "work": "hesiod", "chapters": 1, "chapterName": "Theogony" },
             { "id": "works-days", "name": "Works and Days", "work": "hesiod", "chapters": 1, "chapterName": "Works and Days" },
@@ -3757,6 +3798,7 @@
         {
           "id": "virgil",
           "name": "Virgil",
+          "layer": "scripture",
           "items": [
             { "id": "aeneid", "name": "The Aeneid", "work": "aeneid", "chapters": 12, "chapterName": "Aeneid" }
           ]
@@ -3764,6 +3806,7 @@
         {
           "id": "ovid",
           "name": "Ovid",
+          "layer": "scripture",
           "items": [
             { "id": "metamorphoses", "name": "Metamorphoses (Books I–VII)", "work": "metamorphoses", "chapters": 7, "chapterName": "Metamorphoses" },
             { "id": "metamorphoses-2", "name": "Metamorphoses (Books VIII–XV)", "work": "metamorphoses", "chapters": 8, "chapterName": "Metamorphoses II" }
@@ -3772,6 +3815,7 @@
         {
           "id": "aesop",
           "name": "Aesop",
+          "layer": "scripture",
           "items": [
             { "id": "aesop", "name": "Aesop's Fables", "work": "aesop", "chapters": 313, "chapterName": "Fable" }
           ]
@@ -3779,6 +3823,7 @@
         {
           "id": "tragedy",
           "name": "Greek Tragedy",
+          "layer": "scripture",
           "items": [
             { "id": "antigone", "name": "Sophocles, Antigone", "work": "sophocles", "chapters": 13, "chapterName": "Part" },
             { "id": "aias", "name": "Sophocles, Aias (Ajax)", "work": "sophocles", "chapters": 11, "chapterName": "Part" },
@@ -3815,6 +3860,7 @@
         {
           "id": "norse",
           "name": "Norse",
+          "layer": "scripture",
           "items": [
             { "id": "poetic-edda", "name": "The Poetic Edda", "work": "edda", "chapters": 35, "chapterName": "Poem" },
             { "id": "prologue", "name": "Prose Edda: Foreword", "work": "prose-edda", "chapters": 1, "chapterName": "Foreword" },
@@ -3826,6 +3872,7 @@
         {
           "id": "finnish",
           "name": "Finnish",
+          "layer": "scripture",
           "items": [
             { "id": "kalevala", "name": "The Kalevala", "work": "kalevala", "chapters": 50, "chapterName": "Runo" }
           ]
@@ -3833,6 +3880,7 @@
         {
           "id": "welsh",
           "name": "Welsh",
+          "layer": "scripture",
           "items": [
             { "id": "mabinogion", "name": "The Mabinogion", "work": "mabinogion", "chapters": 12, "chapterName": "Tale" }
           ]
@@ -3846,6 +3894,7 @@
         {
           "id": "egypt",
           "name": "Egypt",
+          "layer": "scripture",
           "items": [
             { "id": "book-of-the-dead", "name": "The Book of the Dead", "work": "book-of-the-dead", "chapters": 186, "chapterName": "Chapter" },
             { "id": "ptahhotep", "name": "The Instruction of Ptah-hotep", "work": "ptahhotep", "chapters": 3, "chapterName": "Instruction" }
@@ -3854,6 +3903,7 @@
         {
           "id": "mesopotamia",
           "name": "Mesopotamia",
+          "layer": "scripture",
           "items": [
             { "id": "gilgamesh", "name": "The Epic of Gilgamesh", "work": "gilgamesh", "chapters": 12, "chapterName": "Tablet" },
             { "id": "enuma-elish", "name": "Enuma Elish (The Seven Tablets of Creation)", "work": "enuma-elish", "chapters": 7, "chapterName": "Tablet" },
@@ -3869,6 +3919,7 @@
         {
           "id": "psych-classics",
           "name": "Classic Works",
+          "layer": "scripture",
           "items": [
             { "id": "varieties", "name": "William James, The Varieties of Religious Experience", "work": "varieties", "chapters": 14, "chapterName": "Varieties" },
             {
