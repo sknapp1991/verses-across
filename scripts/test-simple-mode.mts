@@ -11,6 +11,13 @@
  *  - the verse of the day's date label
  *  - the side panels Simple mode hides, and Study groups for a reader in a group
  *  - the first chapter for a brand-new reader
+ *
+ * Phase 2 (src/lib/my-scriptures.ts):
+ *  - My scriptures: cleaning a saved choice, the chips, the menu's filtered list (and the tradition being read),
+ *    "Show all", chosen-first ordering (themes, search), the verse of the day's pool, Home's Explore row, the label
+ *  - the one-time "Which scriptures do you read?" card: who it's for, and one Home note at a time
+ *  - the accordion library
+ *  - the menu rows, the Settings sections by mode and site, and the once-a-day buzz when today's dot fills
  */
 import {
   dateLabel,
@@ -32,6 +39,25 @@ import {
   startModeJs,
   resumeRuleJs,
 } from "../src/lib/simple-home";
+import {
+  accordionNext,
+  chosenFirst,
+  cleanChoice,
+  dailyFrom,
+  effectiveChoice,
+  exploreList,
+  hiddenCount,
+  homeNote,
+  menuRows,
+  scripturesCardDue,
+  settingsSections,
+  shouldBuzz,
+  showingLabel,
+  toggleChoice,
+  visibleTraditions,
+  workAllowed,
+} from "../src/lib/my-scriptures";
+import { DAILY_LIST, dailyVerse } from "../src/lib/daily";
 
 let failed = 0;
 let passed = 0;
@@ -192,6 +218,176 @@ for (const hash of ["", "#group=AB12", "#sync=x", "#v3"])
         const want = rootChoice({ invite: isInviteHash(hash), openOn, mode: simple ? "simple" : "advanced", hasLast: n > 0 }) === "reader";
         check(`pre-paint resume agrees: ${hash || "no hash"}, ${openOn ?? "unset"}, ${simple ? "Simple" : "Advanced"}, ${n} open`, prePaintResume(hash, { openOn }, n, simple), want);
       }
+
+
+/* ================= phase 2 ================= */
+
+/* ---- My scriptures: the saved choice ---- */
+check("clean: not a list is everything", cleanChoice(undefined), []);
+check("clean: a string is everything", cleanChoice("christianity"), []);
+check("clean: keeps ids, drops junk and repeats", cleanChoice(["christianity", 3, "judaism", "christianity", "Bad Id", "", null]), ["christianity", "judaism"]);
+check("clean: at most 40", cleanChoice(Array.from({ length: 50 }, (_, i) => `t${i}`)).length, 40);
+check("chip on", toggleChoice([], "islam"), ["islam"]);
+check("chip off", toggleChoice(["islam", "judaism"], "islam"), ["judaism"]);
+check("chips keep their order", toggleChoice(["judaism"], "christianity"), ["judaism", "christianity"]);
+
+const ALLT = ["christianity", "judaism", "islam", "hinduism", "buddhism", "sikhism"];
+check("an unknown id counts as nothing", effectiveChoice(["fiction", "christianity"], ALLT), ["christianity"]);
+
+/* ---- the menu's list ---- */
+check("no choice: every tradition", visibleTraditions(ALLT, []), ALLT);
+check("a choice: just those, in the menu's order", visibleTraditions(ALLT, ["islam", "christianity"]), ["christianity", "islam"]);
+check("the tradition being read always shows", visibleTraditions(ALLT, ["christianity"], "buddhism"), ["christianity", "buddhism"]);
+check("reading a chosen one adds nothing", visibleTraditions(ALLT, ["christianity"], "christianity"), ["christianity"]);
+check("Show all shows everything", visibleTraditions(ALLT, ["christianity"], null, true), ALLT);
+check("a choice of only unknown ids: everything", visibleTraditions(ALLT, ["fiction"]), ALLT);
+check("hidden count", hiddenCount(ALLT, ["christianity"]), 5);
+check("hidden count while reading another", hiddenCount(ALLT, ["christianity"], "islam"), 4);
+check("hidden count with no choice", hiddenCount(ALLT, []), 0);
+// never a dead end: the list is never empty
+for (const c of [[], ["christianity"], ["nope"], ALLT]) check(`never an empty list (${c.join(",") || "none"})`, visibleTraditions(ALLT, c).length > 0, true);
+
+/* ---- chosen first (themes, search) ---- */
+const THEME = [{ id: "secular" }, { id: "buddhism" }, { id: "islam" }, { id: "christianity" }, { id: "judaism" }];
+check("themes: no choice keeps the order", chosenFirst(THEME, [], (t) => t.id).map((t) => t.id), ["secular", "buddhism", "islam", "christianity", "judaism"]);
+check("themes: chosen first, the rest in order", chosenFirst(THEME, ["judaism", "christianity"], (t) => t.id).map((t) => t.id), ["christianity", "judaism", "secular", "buddhism", "islam"]);
+check("themes: nothing lost", chosenFirst(THEME, ["islam"], (t) => t.id).length, THEME.length);
+const BOOKS = [{ n: "Enoch", r: ["judaism", "christianity"] }, { n: "Gita", r: ["hinduism"] }, { n: "Quran", r: ["islam"] }];
+check("search: a book on several shelves counts when any is chosen", chosenFirst(BOOKS, ["christianity"], (b) => b.r).map((b) => b.n), ["Enoch", "Gita", "Quran"]);
+check("search: chosen first", chosenFirst(BOOKS, ["islam"], (b) => b.r).map((b) => b.n), ["Quran", "Enoch", "Gita"]);
+
+/* ---- the verse of the day ---- */
+const REL: Record<string, string[]> = {
+  bible: ["christianity"],
+  tanakh: ["judaism"],
+  mishnah: ["judaism"],
+  enoch: ["christianity", "judaism"],
+  thomas: ["christianity"],
+  quran: ["islam"],
+  gita: ["hinduism"],
+  upanishads: ["hinduism"],
+  vedas: ["hinduism"],
+  "yoga-sutras": ["yoga"],
+  dhammapada: ["buddhism"],
+};
+const relOf = (w: string) => REL[w] ?? [];
+check("every verse-of-the-day work is mapped in this test", DAILY_LIST.every((d) => relOf(d.work).length > 0), true);
+check("work allowed: no choice", workAllowed("quran", [], relOf), true);
+check("work allowed: chosen", workAllowed("bible", ["christianity"], relOf), true);
+check("work not allowed", workAllowed("quran", ["christianity"], relOf), false);
+check("work on two shelves", workAllowed("enoch", ["judaism"], relOf), true);
+check("a Library book never is, with a choice", workAllowed("lit-frankenstein", ["christianity"], relOf), false);
+for (let day = 20000; day < 20000 + 60; day++) {
+  const v = dailyFrom(DAILY_LIST, day, ["christianity"], relOf);
+  if (!relOf(v.work).includes("christianity")) check(`day ${day}: a Christian verse`, v.work, "a christianity work");
+}
+check("Christian days: every day a Christian work", Array.from({ length: 60 }, (_, i) => dailyFrom(DAILY_LIST, 20000 + i, ["christianity"], relOf)).every((v) => relOf(v.work).includes("christianity")), true);
+check("Islam and Buddhism days", Array.from({ length: 30 }, (_, i) => dailyFrom(DAILY_LIST, 20000 + i, ["islam", "buddhism"], relOf).work).every((w) => w === "quran" || w === "dhammapada"), true);
+check("a choice with nothing in the list: the whole list", dailyFrom(DAILY_LIST, 20005, ["sikhism"], relOf), dailyFrom(DAILY_LIST, 20005, [], relOf));
+check("no choice: the same as before", dailyVerse(tue), DAILY_LIST[Math.floor(Date.UTC(2026, 11, 1) / 86_400_000) % DAILY_LIST.length]);
+check("the same day, the same verse", dailyVerse(tue, ["judaism"], relOf), dailyVerse(new Date(2026, 11, 1, 22), ["judaism"], relOf));
+check("a choice changes over the days", new Set(Array.from({ length: 10 }, (_, i) => JSON.stringify(dailyFrom(DAILY_LIST, 20000 + i, ["christianity"], relOf)))).size > 1, true);
+check("negative day numbers still pick", !!dailyFrom(DAILY_LIST, -3, ["christianity"], relOf), true);
+
+/* ---- Home's Explore row ---- */
+type Tile = { trad: string; sub: string };
+const CURATED: Tile[] = [
+  { trad: "christianity", sub: "Bible" },
+  { trad: "judaism", sub: "Torah" },
+  { trad: "islam", sub: "Qur'an" },
+  { trad: "buddhism", sub: "Dhammapada" },
+];
+const fb = (t: string): Tile | null => (t === "sikhism" ? { trad: t, sub: "Guru Granth Sahib" } : t === "hinduism" ? { trad: t, sub: "Gita" } : null);
+check("Explore: no choice, the curated four", exploreList([], CURATED, ALLT, fb).map((t) => t.trad), ["christianity", "judaism", "islam", "buddhism"]);
+check("Explore: Christianity only", exploreList(["christianity"], CURATED, ALLT, fb).map((t) => t.sub), ["Bible"]);
+check("Explore: a tradition without a curated tile", exploreList(["sikhism", "christianity"], CURATED, ALLT, fb).map((t) => t.sub), ["Bible", "Guru Granth Sahib"]);
+check("Explore: at most four", exploreList(ALLT, CURATED, ALLT, fb).length, 4);
+check("Explore: nothing to show falls back to the curated four", exploreList(["nope"], CURATED, ALLT, fb).length, 4);
+
+/* ---- the label ---- */
+const NAME: Record<string, string> = { christianity: "Christianity", judaism: "Judaism", islam: "Islam" };
+check("label: everything", showingLabel([], (id) => NAME[id]), "All scriptures");
+check("label: one", showingLabel(["christianity"], (id) => NAME[id]), "Christianity");
+check("label: two", showingLabel(["christianity", "judaism"], (id) => NAME[id]), "Christianity and Judaism");
+check("label: three", showingLabel(["christianity", "judaism", "islam"], (id) => NAME[id]), "Christianity +2");
+check("label: unknown ids are skipped", showingLabel(["zzz"], (id) => NAME[id]), "All scriptures");
+
+/* ---- the one-time card ---- */
+check("card: a first visit is asked", scripturesCardDue(null), true);
+check("card: saved before the card existed: not asked", scripturesCardDue({}), false);
+check("card: saved as not yet asked", scripturesCardDue({ scripturesAsked: false }), true);
+check("card: answered", scripturesCardDue({ scripturesAsked: true }), false);
+const note = (o: Partial<Parameters<typeof homeNote>[0]>) =>
+  homeNote({ simple: true, library: false, scripturesDue: true, headsUpDone: false, cardShownThisVisit: false, ...o });
+check("Home note: the card comes first", note({}), "scriptures");
+check("Home note: never in Advanced", note({ simple: false }), null);
+check("Home note: never the heads-up in Advanced", note({ simple: false, scripturesDue: false }), null);
+check("Home note: Library Across has no card, the heads-up instead", note({ library: true }), "headsup");
+check("Home note: answered this visit, no second note", note({ scripturesDue: false, cardShownThisVisit: true }), null);
+check("Home note: the next visit, the heads-up", note({ scripturesDue: false }), "headsup");
+check("Home note: both done", note({ scripturesDue: false, headsUpDone: true }), null);
+// at most one note at a time, whatever the state
+for (const simple of [true, false])
+  for (const scripturesDue of [true, false])
+    for (const headsUpDone of [true, false])
+      for (const cardShownThisVisit of [true, false])
+        for (const library of [true, false]) {
+          const n = homeNote({ simple, library, scripturesDue, headsUpDone, cardShownThisVisit });
+          check(`Home note is one of the allowed (${[simple, library, scripturesDue, headsUpDone, cardShownThisVisit].join(",")})`, [null, "scriptures", "headsup"].includes(n), true);
+          if (library) check(`no scriptures card on Library Across (${[simple, scripturesDue].join(",")})`, n === "scriptures", false);
+        }
+
+/* ---- the accordion ---- */
+const TOP = ["r:christianity", "r:judaism", "r:islam"];
+const openOf = (t: Record<string, boolean>, defaults: string[] = []) => (id: string) => t[id] ?? defaults.includes(id);
+{
+  let t: Record<string, boolean> = {};
+  t = accordionNext(t, "r:judaism", openOf(t), TOP, true);
+  check("accordion: open one", TOP.filter(openOf(t)), ["r:judaism"]);
+  t = accordionNext(t, "r:islam", openOf(t), TOP, true);
+  check("accordion: opening another closes the first", TOP.filter(openOf(t)), ["r:islam"]);
+  t = accordionNext(t, "c:islam/quran", openOf(t), TOP, true);
+  check("accordion: a shelf inside leaves the tradition open", TOP.filter(openOf(t)), ["r:islam"]);
+  check("accordion: the shelf opened", openOf(t)("c:islam/quran"), true);
+  t = accordionNext(t, "r:islam", openOf(t), TOP, true);
+  check("accordion: closing it leaves none open", TOP.filter(openOf(t)), []);
+  check("accordion: its shelf keeps its state for next time", openOf(t)("c:islam/quran"), true);
+}
+{
+  // the tradition being read is open by default: opening another closes it too
+  const defaults = ["r:christianity"];
+  const t = accordionNext({}, "r:islam", openOf({}, defaults), TOP, true);
+  check("accordion: the current tradition closes too", TOP.filter(openOf(t, defaults)), ["r:islam"]);
+}
+{
+  let t: Record<string, boolean> = {};
+  t = accordionNext(t, "r:judaism", openOf(t), TOP, false);
+  t = accordionNext(t, "r:islam", openOf(t), TOP, false);
+  check("no accordion (Advanced): both stay open", TOP.filter(openOf(t)), ["r:judaism", "r:islam"]);
+}
+check("accordion: never more than one open", (() => {
+  let t: Record<string, boolean> = {};
+  for (const id of ["r:islam", "r:judaism", "r:christianity", "r:judaism", "r:islam"]) {
+    t = accordionNext(t, id, openOf(t), TOP, true);
+    if (TOP.filter(openOf(t)).length > 1) return false;
+  }
+  return true;
+})(), true);
+
+/* ---- the menu rows and the Settings sections ---- */
+check("menu rows, no group", menuRows(false), ["home", "study", "plans", "settings", "more"]);
+check("menu rows, in a group", menuRows(true), ["home", "study", "plans", "group", "settings", "more"]);
+check("Settings in Simple", settingsSections(true, false), ["reading", "mode", "scriptures", "privacy", "about"]);
+check("Settings in Advanced", settingsSections(false, false), ["reading", "display", "versions", "mode", "scriptures", "privacy", "offline", "about"]);
+check("Settings on Library Across: no My scriptures", settingsSections(true, true).includes("scriptures") || settingsSections(false, true).includes("scriptures"), false);
+check("Simple's sections are all in Advanced", settingsSections(true, false).every((x) => settingsSections(false, false).includes(x)), true);
+
+/* ---- the buzz when today's dot fills ---- */
+check("buzz: today fills while watched", shouldBuzz(false, true, null, "2026-12-01"), true);
+check("buzz: already filled on load: none", shouldBuzz(null, true, null, "2026-12-01"), false);
+check("buzz: still empty: none", shouldBuzz(false, false, null, "2026-12-01"), false);
+check("buzz: once a day", shouldBuzz(false, true, "2026-12-01", "2026-12-01"), false);
+check("buzz: a new day may buzz again", shouldBuzz(false, true, "2026-11-30", "2026-12-01"), true);
 
 console.log(`${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);

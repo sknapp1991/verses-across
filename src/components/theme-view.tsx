@@ -10,6 +10,8 @@ import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { DEFAULT_VERSIONS, readHref, serverReadHref } from "@/lib/catalog";
 import { useSide } from "@/lib/side";
+import { chosenFirst } from "@/lib/my-scriptures";
+import { useMyScriptures } from "./my-scriptures";
 import { loadTheme, parseRef, SHOWN_PER_BOOK, SHOWN_PER_TRADITION, type SeedPassage, type Theme, type ThemeSeed } from "@/lib/themes";
 
 const noop = () => () => {};
@@ -36,6 +38,9 @@ function Passage({ p }: { p: SeedPassage }) {
 export function ThemeView({ id, librarySide = false, initial }: { id: string; librarySide?: boolean; initial?: ThemeSeed | null }) {
   const [got, setGot] = useState<{ id: string; theme?: Theme; error?: string } | null>(null);
   const side = useSide();
+  // My scriptures (phase 2): the chosen traditions first, once in the browser (the server's order before that)
+  const hydrated = useHydrated();
+  const chosen = useMyScriptures();
   useEffect(() => {
     let live = true;
     loadTheme(id)
@@ -66,7 +71,8 @@ export function ThemeView({ id, librarySide = false, initial }: { id: string; li
         {librarySide ? "Echoes in the scriptures" : "In the scriptures"}{" "}
         <span className="font-sans text-sm font-normal text-faint">· {t.traditions.length} {t.traditions.length === 1 ? "tradition" : "traditions"}</span>
       </h2>
-      {t.traditions.map((tr) => {
+      {(hydrated ? chosenFirst(t.traditions as { id: string }[], chosen, (tr) => tr.id) : t.traditions).map((tr0) => {
+        const tr = tr0 as (typeof t.traditions)[number];
         const m = rest(tr.passages, SHOWN_PER_TRADITION, (tr as { more?: number }).more);
         return (
           <details key={tr.id} open={!librarySide} className="group rounded-2xl border border-line bg-raised/40 p-4">

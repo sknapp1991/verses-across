@@ -22,7 +22,7 @@ export const isPrivate = () => {
 export const usePrivate = () => useSettings().privateMode === true;
 
 /** Where the switch is, in the words the app's menus use. */
-export const WHERE = "Display options (or More ⋯ on a phone) → Privacy";
+export const WHERE = "Settings (the menu ☰ on a phone, or Display options) → Privacy";
 
 /** The error a paused feature gives (sync, groups, Ask AI), in words a reader understands. */
 export class PrivateModeError extends Error {

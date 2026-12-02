@@ -156,7 +156,7 @@ export default function AboutPage() {
             <li>There are no accounts, ads, cookies or tracking.</li>
             <li>
               <strong className="text-ink">Private mode.</strong> Nothing is collected unless you send it (a feedback report or a
-              question to Ask AI). To switch even that off, turn on Private mode (Display options, or More ⋯ on a phone, then Privacy): Ask AI, the
+              question to Ask AI). To switch even that off, turn on Private mode (Settings, from the menu ☰ on a phone or Display options on a computer, then Privacy): Ask AI, the
               feedback form, the anonymous counts, sync, study groups and the testers&rsquo; chat stop, and nothing leaves your device.
             </li>
             <li>

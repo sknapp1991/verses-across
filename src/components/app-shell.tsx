@@ -26,7 +26,9 @@ import { closeXref, XrefDockPanel } from "./xref-panel";
 import { InterlinearPanel } from "./interlinear-panel";
 import { PlansPanel } from "./plans-panel";
 import { DockPanelContext } from "./panel-header";
-import { CalendarIcon, CloseIcon, LibraryIcon, SearchIcon, UsersIcon } from "./icons";
+import { CalendarIcon, CloseIcon, GearIcon, LibraryIcon, SearchIcon, UsersIcon } from "./icons";
+import { SettingsPanel } from "./settings-panel";
+import { DayFilledBuzz } from "./day-buzz";
 import { useModeSync, useSimpleHides } from "@/lib/mode";
 
 /** Keeps the <html> dark class in sync with the saved theme (and the OS when "system"), and the app's Zoom (--zoom). */
@@ -81,7 +83,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     window.addEventListener(LIBRARY_EVENT, on);
     return () => window.removeEventListener(LIBRARY_EVENT, on);
   }, [wide, listFolded]);
-  // Phone: swipe in from the left edge for the library, up from the bottom edge for the More sheet.
+  // Phone: swipe in from the left edge for the menu, up from the bottom edge for the More sheet (tools, and a way to Settings).
   useEdgeSwipes(
     () => setDrawerOpen(true),
     () => openSheet(),
@@ -121,11 +123,14 @@ export function AppShell({ children }: { children: ReactNode }) {
       <GroupInvite />
       <InstallCard />
       <ColoursNews />
+      <DayFilledBuzz />
 
       {toast && <Toast key={toast.id} text={toast.text} />}
 
-      <Modal open={drawerOpen} onClose={() => setDrawerOpen(false)} variant="drawer" label={`${SITE_NAME} library`}>
-        <div className="flex h-full flex-col">
+      {/* Phone: the menu (labelled rows, then the Library list); swipe it left, ✕, Esc or tap outside to close.
+          Safe areas: the installed app runs under the status bar and beside the notch held sideways. */}
+      <Modal open={drawerOpen} onClose={() => setDrawerOpen(false)} variant="drawer" label={`${SITE_NAME} menu`}>
+        <div className="flex h-full flex-col pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pt-[env(safe-area-inset-top)]">
           <div className="flex items-center justify-between border-b border-line py-1 pl-4 pr-1">
             <p className="font-serif text-lg font-semibold text-ink">{SITE_NAME}</p>
             <button
@@ -178,15 +183,17 @@ const PANEL_LABEL: Record<DockId, string> = {
   groups: "Study groups",
   xref: "Cross references",
   interlinear: "Interlinear",
+  settings: "Settings",
 };
 /** Shorter names for the dock's tabs, so every tab fits without scrolling. */
-const TAB_LABEL: Record<DockId, string> = { search: "Search", study: "My Study", progress: "Progress", plans: "Plans & Goals", groups: "Groups", xref: "Cross refs", interlinear: "Interlinear" };
+const TAB_LABEL: Record<DockId, string> = { search: "Search", study: "My Study", progress: "Progress", plans: "Plans & Goals", groups: "Groups", xref: "Cross refs", interlinear: "Interlinear", settings: "Settings" };
 const PANEL_ICON: Record<DockId, React.ReactNode> = {
   search: <SearchIcon width={16} height={16} />,
   study: <LibraryIcon width={16} height={16} />,
   progress: <ProgressGlyph size={16} />,
   plans: <CalendarIcon width={16} height={16} />,
   groups: <UsersIcon width={16} height={16} />,
+  settings: <GearIcon width={16} height={16} />,
   interlinear: <span className="w-4 text-center font-serif leading-none" aria-hidden>א</span>,
   xref: (
     <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -207,6 +214,7 @@ function PanelBody({ panel, onNavigate }: { panel: DockId; onNavigate?: () => vo
   if (panel === "groups") return <GroupsPanel />;
   if (panel === "xref") return <XrefDockPanel />;
   if (panel === "interlinear") return <InterlinearPanel />;
+  if (panel === "settings") return <SettingsPanel />;
   return <StudyPanel onNavigate={onNavigate} />;
 }
 

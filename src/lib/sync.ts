@@ -22,6 +22,7 @@ import { getGoals, setGoals, type Goal } from "./goals";
 import { getStartedPlans, setStartedPlans } from "./plans";
 import { deriveKeys, newCode, normalizeCode, open, seal, type CodeKeys } from "./secret-code";
 import { getSettings, SYNCED_SETTINGS, updateSettings, type Settings } from "./settings";
+import { cleanChoice } from "./my-scriptures";
 import { onLocalChange, stampOf } from "./stamps";
 import { allItems, getDeleted, mergeFromSync, onStudyChange, type StudyItem } from "./study";
 import { toast } from "./ui-store";
@@ -323,6 +324,11 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
     } else {
       const patch: Record<string, unknown> = {};
       for (const [k, e] of live) if ((SYNCED_SETTINGS as readonly string[]).includes(k) && e.v !== now[k]) patch[k] = JSON.parse(e.v);
+      // My scriptures from another device: cleaned like a saved one; a real choice also answers Home's one-time card
+      if ("myScriptures" in patch) {
+        patch.myScriptures = cleanChoice(patch.myScriptures);
+        if ((patch.myScriptures as string[]).length) patch.scripturesAsked = true;
+      }
       if (Object.keys(patch).length) updateSettings(patch as Partial<Settings>, true);
     }
   }

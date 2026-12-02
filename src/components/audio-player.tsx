@@ -756,14 +756,18 @@ export function ListenTopButton() {
     <button
       type="button"
       onClick={() => togglePlayer(listen.current)}
-      aria-label={showing ? "Hide the player" : "Listen: open the read-aloud player"}
+      aria-label={showing ? "Listen: hide the player" : "Listen: open the read-aloud player"}
       aria-pressed={showing}
       title={showing ? "Hide the player" : "Listen (choose versions, voices and speed, then press play)"}
-      className={`relative flex h-11 w-11 items-center justify-center rounded-lg hover:bg-raised hover:text-ink desk:border desk:border-line ${
+      className={`relative flex h-12 w-12 flex-col items-center justify-center gap-0.5 rounded-lg hover:bg-raised hover:text-ink desk:h-11 desk:w-11 desk:border desk:border-line ${
         showing ? "bg-accent-soft text-accent" : speech.open ? "text-accent desk:bg-raised" : "text-muted desk:bg-raised"
       }`}
     >
       <HeadphonesIcon />
+      {/* (phone: a short label under the icon, top-bar.tsx BarLabel) */}
+      <span aria-hidden className="text-[10px] font-medium leading-none desk:hidden">
+        Listen
+      </span>
       {playing && <span className="absolute right-1.5 top-1.5 h-2 w-2 animate-pulse rounded-full bg-accent" aria-hidden />}
     </button>
   );

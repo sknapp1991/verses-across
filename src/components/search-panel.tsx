@@ -5,6 +5,8 @@
  * when it is expanded, from the same cached book files the reader uses.
  */
 import Link from "next/link";
+import { chosenFirst } from "@/lib/my-scriptures";
+import { useMyScriptures } from "./my-scriptures";
 import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { catalog, DEFAULT_VERSIONS, findBook, getVersion, readHref, type BookEntry } from "@/lib/catalog";
 import { searchLibrary, type LibraryResult } from "@/lib/library-search";
@@ -207,7 +209,9 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
   };
 
   const work = everywhere ? ref.work : (getVersion(selected[0])?.work ?? ref.work);
-  const tree = useMemo(() => (result ? groupHits(everywhere ? null : work, result.hits) : []), [result, work, everywhere]);
+  // My scriptures (phase 2): every result is still found; the chosen traditions' come first
+  const chosen = useMyScriptures();
+  const tree = useMemo(() => (result ? chosenFirst(groupHits(everywhere ? null : work, result.hits), chosen, (r) => r.id) : []), [result, work, everywhere, chosen]);
   const total = result?.hits.length ?? 0;
   const showSuggestions = suggestions.length > 0 && !(suggestions.length === 1 && suggestions[0].word === lastWord.toLowerCase());
 

@@ -9,6 +9,7 @@ import { STORAGE_KEY } from "./theme-script";
 import { touch } from "./stamps";
 import { deviceMode, startMode, type OpenOn, type UiMode } from "./simple-home";
 import { coloursNewsDue, startPalette, type UiPalette } from "./palette";
+import { cleanChoice, scripturesCardDue } from "./my-scriptures";
 
 export type ViewMode = "column" | "stacked";
 export type Theme = "light" | "dark" | "system";
@@ -159,6 +160,16 @@ export type Settings = {
   uiPalette: UiPalette;
   /** The one-time "New: choose your colours" card (colours-news.tsx) has been seen or isn't for this reader. Per device. */
   coloursNewsSeen: boolean;
+  /**
+   * My scriptures (Dec 1, src/lib/my-scriptures.ts): the traditions (catalog religion ids) this reader wants to see in
+   * the menu, Home's Explore row, the verse of the day, and first in themes and search. Empty = everything (the
+   * default). Synced (SYNCED_SETTINGS). Verses Across only: Library Across ignores it.
+   */
+  myScriptures: string[];
+  /** Home's one-time "Which scriptures do you read?" card has been answered or skipped (my-scriptures.ts scripturesCardDue). Per device. */
+  scripturesAsked: boolean;
+  /** Advanced: opening a tradition in the menu closes the others ("Keep one tradition open"); Simple always does. Per device. */
+  libraryAccordion: boolean;
 };
 export type { OpenOn, UiMode, UiPalette };
 
@@ -240,6 +251,9 @@ const DEFAULTS: Settings = {
   openOn: null,
   uiPalette: "warm",
   coloursNewsSeen: true,
+  myScriptures: [],
+  scripturesAsked: true,
+  libraryAccordion: false,
 };
 
 const num = (v: unknown, lo: number, hi: number) =>
@@ -264,7 +278,7 @@ function read(): Settings {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     // A first visit: the mode by the device (the pre-paint script, theme-script.ts, uses the same rule)
-    if (!raw) return { ...DEFAULTS, uiMode: firstVisitMode(), uiPalette: startPalette(null), coloursNewsSeen: !coloursNewsDue(null) };
+    if (!raw) return { ...DEFAULTS, uiMode: firstVisitMode(), uiPalette: startPalette(null), coloursNewsSeen: !coloursNewsDue(null), scripturesAsked: !scripturesCardDue(null) };
     const p = JSON.parse(raw) as Partial<Settings>;
     return {
       appZoom: typeof p.appZoom === "number" ? Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round(p.appZoom / 5) * 5)) : 100,
@@ -325,6 +339,9 @@ function read(): Settings {
       openOn: (["home", "resume"] as const).find((x) => x === (p as { openOn?: unknown }).openOn) ?? null,
       uiPalette: startPalette(p),
       coloursNewsSeen: !coloursNewsDue(p),
+      myScriptures: cleanChoice((p as { myScriptures?: unknown }).myScriptures),
+      scripturesAsked: !scripturesCardDue(p),
+      libraryAccordion: (p as { libraryAccordion?: unknown }).libraryAccordion === true,
     };
   } catch {
     // (storage unreadable or broken: the pre-paint script sets no palette either, which shows Classic)
@@ -343,7 +360,7 @@ export function getSettings(): Settings {
 }
 
 /** Settings that follow you to other devices with sync (sizes and layout stay per device). */
-export const SYNCED_SETTINGS = ["versions", "setups", "activeSetup", "palette", "versionColors", "langColors", "redLetter", "levelMarks", "highlightColor", "highlightExtra", "theme", "xrefOthers", "xrefOtherSide", "ttsMix", "ttsMixOrder", "ttsRecorded"] as const;
+export const SYNCED_SETTINGS = ["versions", "setups", "activeSetup", "palette", "versionColors", "langColors", "redLetter", "levelMarks", "highlightColor", "highlightExtra", "theme", "xrefOthers", "xrefOtherSide", "ttsMix", "ttsMixOrder", "ttsRecorded", "myScriptures"] as const;
 
 export function updateSettings(patch: Partial<Settings>, fromSync = false) {
   current = { ...snapshot(), ...patch };
@@ -359,6 +376,11 @@ export function updateSettings(patch: Partial<Settings>, fromSync = false) {
 /** Picks a colour palette; picking one anywhere also counts as having seen the "choose your colours" card. */
 export function setPalette(uiPalette: UiPalette) {
   updateSettings({ uiPalette, coloursNewsSeen: true });
+}
+
+/** Sets My scriptures ([] = everything); choosing anywhere also answers Home's one-time "Which scriptures" card. */
+export function setMyScriptures(myScriptures: string[]) {
+  updateSettings({ myScriptures: cleanChoice(myScriptures), scripturesAsked: true });
 }
 
 function subscribe(l: () => void) {

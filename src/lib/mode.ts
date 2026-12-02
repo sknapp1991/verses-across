@@ -79,7 +79,7 @@ export function setMode(mode: UiMode) {
     }
     if (!seen) {
       const wide = typeof window !== "undefined" && window.matchMedia(WIDE_QUERY).matches;
-      toast(`Simple mode hides study tools. Switch back anytime on Home, or in ${wide ? "Display options (the sliders button at the top)" : "More (⋯ at the top)"}.`, 7000);
+      toast(`Simple mode hides study tools. Switch back anytime on Home, or in Settings${wide ? "" : " (the menu ☰)"}.`, 7000);
     }
   } else {
     restoreVersionsInAddress();

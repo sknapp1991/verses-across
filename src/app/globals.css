@@ -26,6 +26,9 @@ html { touch-action: manipulation; }
 /* "Desktop layout" (sidebar + full top bar): wide AND tall. A phone turned sideways is wide but short,
    so it keeps the phone layout (library drawer, settings sheet) and gives all the width to columns. */
 @custom-variant desk (@media (min-width: 768px) and (min-height: 501px));
+/* A computer screen tall enough for the menu's rows to stay fixed above the Library list (sidebar.tsx); shorter, the
+   whole menu scrolls as one. */
+@custom-variant desktall (@media (min-width: 768px) and (min-height: 900px));
 /* A phone turned sideways (wide but short): the chapter header folds into one row. Same test as PHONE_LANDSCAPE_QUERY. */
 @custom-variant pland (@media (orientation: landscape) and (max-height: 500px));
 

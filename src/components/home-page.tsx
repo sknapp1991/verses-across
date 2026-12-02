@@ -14,7 +14,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactN
 import { FROM_HOME, HOME_RETURN } from "./page-chrome";
 import { DEFAULT_VERSIONS, catalog, chapterTitle, findBook, readHref, serverReadHref, type BookRef } from "@/lib/catalog";
 import { lastRead } from "@/lib/last-read";
-import { getSettings } from "@/lib/settings";
+import { getSettings, useSettings } from "@/lib/settings";
 import { OTHER_NAME, OTHER_ORIGIN, SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { openFeedback } from "@/lib/feedback";
 import { openPanel } from "@/lib/ui-store";
@@ -29,6 +29,8 @@ import { useGroupsUnread } from "@/lib/group-unread";
 import { SuggestionsTile } from "./home-suggestions";
 import { traditionTag } from "@/lib/palette";
 import { requestColoursNews } from "./colours-news";
+import { exploreList, homeNote } from "@/lib/my-scriptures";
+import { ScripturesCard, TRADITION_IDS, useMyScriptures } from "./my-scriptures";
 
 const library = SITE_SIDE === "library";
 const noSubscribe = () => () => {};
@@ -208,13 +210,24 @@ function SisterCard() {
  * (palette.ts TRADITIONS). Shown with the Warm and Calm palettes only (globals.css .trad-explore), so Classic's Home is
  * as it was. Each opens the tradition's first book at chapter 1.
  */
-const EXPLORE: { trad: string; name: string; sub: string; ref: BookRef }[] = [
+type ExploreTile = { trad: string; name: string; sub: string; ref: BookRef };
+const EXPLORE: ExploreTile[] = [
   { trad: "christianity", name: "Christianity", sub: "Bible", ref: { work: "bible", book: "gen", chapter: 1 } },
   { trad: "judaism", name: "Judaism", sub: "Torah", ref: { work: "tanakh", book: "gen", chapter: 1 } },
   { trad: "islam", name: "Islam", sub: "Qur'an", ref: { work: "quran", book: "quran", chapter: 1 } },
   { trad: "buddhism", name: "Buddhism", sub: "Dhammapada", ref: { work: "dhammapada", book: "dhp", chapter: 1 } },
 ];
+/** A tradition without a curated tile (My scriptures): its first readable book, at chapter 1. */
+function exploreFallback(trad: string): ExploreTile | null {
+  const r = catalog.religions.find((x) => x.id === trad);
+  for (const c of r?.collections ?? [])
+    for (const it of c.items)
+      if (it.work && it.chapters && it.status !== "coming-soon") return { trad, name: r!.name, sub: it.name.split(" · ")[0], ref: { work: it.work, book: it.id, chapter: 1 } };
+  return null;
+}
 function ExploreRow() {
+  // My scriptures (phase 2): the chosen traditions' tiles (the curated four when everything shows)
+  const tiles = exploreList(useMyScriptures(), EXPLORE, TRADITION_IDS, exploreFallback);
   // The server's address first (the same on hydration); once in the browser, with this reader's saved versions and
   // Simple mode's shorter address (readHref).
   const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
@@ -225,7 +238,7 @@ function ExploreRow() {
         Explore
       </h2>
       <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {EXPLORE.map((t) => (
+        {tiles.map((t) => (
           <Link
             key={t.trad}
             href={href(t.ref)}
@@ -248,6 +261,12 @@ function ExploreRow() {
 
 export function HomePage() {
   const { simple } = useMode();
+  // One one-time note at a time (my-scriptures.ts homeNote): the scriptures card for a new reader in Simple, else
+  // Simple mode's heads-up note, never both in one Home visit.
+  const { scripturesAsked } = useSettings();
+  const [cardThisVisit, setCardThisVisit] = useState(false);
+  const note = homeNote({ simple, library, scripturesDue: !scripturesAsked, headsUpDone: false, cardShownThisVisit: cardThisVisit });
+  if (note === "scriptures" && !cardThisVisit) setCardThisVisit(true);
   // Read once on the client (the server can't know this device's reading).
   const lastKey = useSyncExternalStore(noSubscribe, () => JSON.stringify(lastRead()), () => "null"); // a string: a stable snapshot
   const last = useMemo(() => JSON.parse(lastKey) as BookRef | null, [lastKey]);
@@ -310,7 +329,8 @@ export function HomePage() {
           <ModeSwitch />
         </div>
         <div className="mt-5">
-          <SimpleHeadsUp />
+          {note === "scriptures" && <ScripturesCard />}
+          <SimpleHeadsUp blocked={note !== "headsup"} />
           {/* Continue reading lives here now (with the verse of the day and today's plan) */}
           <TodayCard last={last && lastEntry ? last : null} />
           {simple && (

@@ -1179,7 +1179,7 @@ function OneVersionChooser() {
   );
 }
 
-/** Simple or Advanced (src/lib/mode.ts): in Display options on a computer, at the top of More on a phone. */
+/** Simple or Advanced (src/lib/mode.ts): in Settings (Mode) and Display options; Home has its own switch. */
 export function ModeControl() {
   const { mode } = useMode();
   return (
@@ -1278,7 +1278,7 @@ export function ColourSwatches({ labelledBy }: { labelledBy: string }) {
   );
 }
 
-/** "Colours" (Dec 1, src/lib/palette.ts): in Display options on a computer and in More on a phone. Per device. */
+/** "Colours" (Dec 1, src/lib/palette.ts): in Settings (Reading) and Display options. Per device. */
 export function ColoursControl({ showLabel = true }: { showLabel?: boolean }) {
   const { uiPalette } = useSettings();
   const id = useId();

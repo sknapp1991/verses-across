@@ -1,30 +1,31 @@
 "use client";
 /**
- * Phone: the sheet behind the ⋯ button in the top bar. Two things in one place, so the bar can stay
- * at four buttons:
+ * Phone: the More sheet (the menu's More row, or a swipe up from the bottom edge). Since phase 2 of the Simple mode
+ * refinement (Dec 1) every setting is on the Settings screen (settings-panel.tsx), and this sheet holds:
  *   – the study tools that have no button of their own on a small screen, as tiles at the top
  *     (Progress, Plans & Goals, Study groups, Ask AI, Read together, Study lab; Cross references is under "Tap a verse");
  *     Simple mode (src/lib/mode.ts) keeps Plans & Goals, Themes, Articles and Home (and "My group" for a reader in one);
- *   – every reading setting, in sections: Text, Tap a verse, Reading, Versions & languages, More.
- * openSheet("text") / openSheet("versions") open it scrolled to that section (the Aa button and the
- * versions chip under the chapter name).
+ *   – Tap a verse (Highlight, Words, Cross references), and rows to Settings and to Versions & languages.
+ * openSheet("text") / openSheet("versions") open the reader's two quick sheets instead (the Aa button: text, layout
+ * and reading settings; the versions chip under the chapter name: versions & languages).
  */
 import { ProgressGlyph } from "./trophy-icon";
 import { useEffect } from "react";
-import Link from "next/link";
 import { SITE_SIDE } from "@/lib/site";
 import { ArticlesIcon, FlaskIcon } from "./icons";
 import { useMode } from "@/lib/mode";
 import { useGroups } from "@/lib/groups";
 import { useRouter } from "next/navigation";
-import { closeSheet, openPanel, useUi, type PanelId } from "@/lib/ui-store";
+import { closeSheet, openPanel, openSettings, openSheet, useUi, type PanelId } from "@/lib/ui-store";
 import { useSettings } from "@/lib/settings";
 import { openAi, useAiChat } from "@/lib/ai-chat";
 import { Modal } from "./modal";
 import {
   CalendarIcon,
+  ChevronRight,
   CloseIcon,
-  BookIcon,
+  GearIcon,
+  LanguagesIcon,
   StarIcon,
   ShareIcon,
   SparkIcon,
@@ -33,12 +34,9 @@ import {
 import {
   AlignControl,
   ChapterSwipeControl,
-  PrivacyControl,
   FontSizeControl,
   ZoomControl,
   LanguageColors,
-  ColoursControl,
-  ModeControl,
   SavedSetups,
   ThemeToggle,
   VersionChooser,
@@ -51,10 +49,6 @@ import { WordModeToggle } from "./word-study";
 import { XrefToggle } from "./xref-panel";
 import { RedLetterToggle } from "./red-letter";
 import { LevelMarksControl } from "./reading-levels";
-import { OfflineDownloadsButton } from "./downloads-dialog";
-import { TourButton } from "./tour";
-import { InstallAppButton } from "./install-app";
-import { FeedbackButton } from "./feedback-dialog";
 import { useLevel } from "./progress-panel";
 import { useShareHere } from "./read-together";
 
@@ -67,7 +61,7 @@ export function MoreSheet() {
       open={sheet != null}
       onClose={closeSheet}
       variant="sheet"
-      label={sheet === "text" ? "Text settings" : sheet === "versions" ? "Versions and languages" : "More: tools and reading settings"}
+      label={sheet === "text" ? "Text settings" : sheet === "versions" ? "Versions and languages" : "More: tools, and the way to Settings"}
     >
       {sheet != null && <Body section={sheet} />}
     </Modal>
@@ -76,8 +70,8 @@ export function MoreSheet() {
 
 function Body({ section }: { section: string }) {
   const { xrefMode } = useSettings();
-  // The Aa button shows only the text settings, the versions chip only versions & languages (each a
-  // short sheet of its own); the ⋯ button shows everything. Other sections: the full sheet, scrolled there.
+  // The Aa button shows only the text settings, the versions chip only versions & languages (each a short sheet of
+  // its own); the menu's More row (or a swipe up) shows the tools and the way to Settings.
   const only = section === "text" || section === "versions" ? section : null;
   useEffect(() => {
     if (!section || only) return;
@@ -106,20 +100,39 @@ function Body({ section }: { section: string }) {
       <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-4 pb-6 pt-4">
         {!only && <Tiles />}
 
+        {/* Every setting is on the Settings screen now (settings-panel.tsx); this sheet points there. */}
         {!only && (
-          <Section id="mode" title="Mode" hint="Simple hides the study tools; Advanced shows everything.">
-            <ModeControl />
-          </Section>
+          <div className="space-y-2">
+            <button
+              type="button"
+              onClick={() => openSettings()}
+              className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-line bg-raised px-3 text-left hover:border-faint"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent" aria-hidden>
+                <GearIcon width={18} height={18} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-medium text-ink">Settings</span>
+                <span className="block truncate text-xs text-muted">Text size, light or dark, colours, mode, privacy, help</span>
+              </span>
+              <ChevronRight width={18} height={18} className="shrink-0 text-faint" />
+            </button>
+            <button
+              type="button"
+              onClick={() => openSheet("versions")}
+              className="flex min-h-12 w-full items-center gap-3 rounded-2xl border border-line bg-raised px-3 text-left hover:border-faint"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent" aria-hidden>
+                <LanguagesIcon width={18} height={18} />
+              </span>
+              <span className="min-w-0 flex-1 font-medium text-ink">Versions &amp; languages</span>
+              <ChevronRight width={18} height={18} className="shrink-0 text-faint" />
+            </button>
+          </div>
         )}
 
-        {!only && (
-          <Section id="colours" title="Colours">
-            <ColoursControl showLabel={false} />
-          </Section>
-        )}
-
-        {only !== "versions" && (
-          <Section id="text" title="Text" hideTitle={only === "text"}>
+        {only === "text" && (
+          <Section id="text" title="Text" hideTitle>
             <div className="flex items-center justify-between gap-3">
               <span className="text-sm font-medium">Zoom</span>
               <ZoomControl />
@@ -166,54 +179,27 @@ function Body({ section }: { section: string }) {
           </Section>
         )}
 
-        {only !== "versions" && (
+        {only === "text" && (
           <Section id="reading" title="Reading">
             <RedLetterToggle />
             <ChapterSwipeControl />
           </Section>
         )}
 
-        {only !== "versions" && (
-          <Section id="privacy" title="Privacy">
-            <PrivacyControl />
-          </Section>
+        {only === "text" && (
+          <button
+            type="button"
+            onClick={() => openSettings("reading")}
+            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-line px-3 text-sm hover:border-faint"
+          >
+            Colours, mode, privacy and more in Settings
+          </button>
         )}
 
-        {only !== "text" && (
-          <Section id="versions" title="Versions & languages" hideTitle={only === "versions"}>
+        {only === "versions" && (
+          <Section id="versions" title="Versions & languages" hideTitle>
             <SavedSetups />
             <VersionChooser />
-          </Section>
-        )}
-
-        {!only && (
-          <Section id="more" title="More">
-            <InstallAppButton onDone={closeSheet} />
-            <OfflineDownloadsButton />
-            <div className="grid grid-cols-2 gap-2">
-              <FeedbackButton
-                onOpen={closeSheet}
-                className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-line px-3 text-sm hover:border-faint"
-              >
-                Send feedback
-              </FeedbackButton>
-              <a
-                href="mailto:support@versesacross.com"
-                className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-line px-3 text-sm hover:border-faint"
-              >
-                Email for help
-              </a>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              <TourButton />
-              <Link
-                href="/about"
-                onClick={closeSheet}
-                className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-line px-3 text-sm hover:border-faint"
-              >
-                About
-              </Link>
-            </div>
           </Section>
         )}
       </div>
@@ -344,15 +330,6 @@ function Tiles() {
           }}
         />
       )}
-      <Tile
-        icon={<BookIcon />}
-        label="Home"
-        title="The home page: continue reading, the tour, themes, our sister site and more"
-        onClick={() => {
-          closeSheet();
-          router.push("/read");
-        }}
-      />
     </div>
   );
 }

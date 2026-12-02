@@ -1,8 +1,9 @@
 "use client";
 /**
- * The guided tour: a short swipeable deck of cards showing what the app can do. It opens by itself
- * once, for someone visiting for the first time (never for returning readers), and can be replayed from
- * Display options / Reading settings and the sidebar. Skip closes it; with "Don't show this again" (on by
+ * The guided tour: a short swipeable deck of cards showing what the app can do. In Advanced it opens by itself
+ * once, for someone visiting for the first time (never for returning readers; never in Simple, which has its own
+ * three cards from Home's "Take a 30-second tour" link), and can be replayed from Settings (About & help), Display
+ * options, Home and the menu's footer. Skip closes it; with "Don't show this again" (on by
  * default) it never opens by itself again, without it a first-time visitor sees it once more next visit.
  * Keyboard: ← →, Esc; focus stays on Next. Swipe on touch screens. Respects reduced motion.
  * Replaces the old one-time "Quick tips" card (first-tips.tsx), which it marks as seen.
@@ -12,14 +13,21 @@ import { SITE_SIDE } from "@/lib/site";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { openAi } from "@/lib/ai-chat";
-import { openPanel } from "@/lib/ui-store";
+import { openPanel, openSettings } from "@/lib/ui-store";
 import { openDownloads } from "./downloads-dialog";
-import { BookIcon, CalendarIcon, ColumnsIcon, HeadphonesIcon, LanguagesIcon, LibraryIcon, RocketIcon, SparkIcon, StarIcon, TrophyIcon } from "./icons";
+import { BookIcon, ColumnsIcon, GearIcon, HeadphonesIcon, LanguagesIcon, LibraryIcon, RocketIcon, SparkIcon, StarIcon, TrophyIcon } from "./icons";
 import { Modal } from "./modal";
 import { openSyncDialog } from "./sync-dialog";
 import { updateSettings } from "@/lib/settings";
 import { toast } from "@/lib/ui-store";
 import { isSimple, useMode } from "@/lib/mode";
+
+const SunIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+  </svg>
+);
 
 const KEY = "va-tour:v1"; // "done" = don't open by itself again
 const TIPS = "gs:tips:v1"; // the old Quick tips card: shown once, so the tour counts as it
@@ -57,9 +65,8 @@ const put = (k: string, v: string) => {
 };
 
 /**
- * `advanced`: a step about something Simple mode hides (src/lib/mode.ts); Simple mode's tour skips it.
- * `simple`: a step only Simple mode's tour has (its own welcome, reading plans; Dec 1). `simpleBody`: Simple's wording
- * (one version: nothing about several versions).
+ * `advanced`: a step about something Simple mode hides (src/lib/mode.ts).
+ * `simple`: Simple mode's own tour (three cards, phase 2, Dec 1); Advanced's tour skips these, and Simple shows only these.
  */
 type Step = {
   icon: ReactNode;
@@ -69,30 +76,40 @@ type Step = {
   tryIt?: { label: string; go?: () => void; href?: string };
   advanced?: boolean;
   simple?: boolean;
-  simpleBody?: string;
 };
 
 const ALL_STEPS: Step[] = [
+  // Simple mode's tour (phase 2, Dec 1): three short cards, opened only from Home's "Take a 30-second tour" link or
+  // Settings (Simple never opens a tour by itself).
   {
-    icon: <BookIcon />,
-    title: `Welcome to ${SITE_NAME}`,
+    icon: <SunIcon />,
+    title: "Here's your Today",
     simple: true,
     body:
       SITE_SIDE === "library"
-        ? "You're in Simple mode: just the essentials. One edition at a time, read aloud, your notes and highlights, and reading plans. Every other tool is a tap away in Advanced."
-        : "You're in Simple mode: just the essentials. One version at a time, the verse of the day, read aloud, your notes and highlights, and reading plans. Every other tool is a tap away in Advanced.",
-    where: "Home has a Simple | Advanced switch at the top (the house on a phone, the logo on a computer). Nothing is lost when you switch.",
+        ? "Home opens with a big Continue reading button, today's step of your reading plan and this week's reading as dots. A quiet week is just empty dots."
+        : "Home opens with today's verse, a big Continue reading button, today's step of your reading plan and this week's reading as dots. A quiet week is just empty dots.",
+    where: "Home: the house at the top, or the first row in the menu ☰.",
   },
   {
-    icon: <CalendarIcon />,
-    title: "Reading plans",
+    icon: <StarIcon />,
+    title: SITE_SIDE === "library" ? "Tap a passage to save or share" : "Tap a verse to save or share",
     simple: true,
-    body:
-      SITE_SIDE === "library"
-        ? "Read a classic a little each day: Pride and Prejudice in a month, Frankenstein in two weeks and more. Today's reading shows on Home."
-        : "Follow a plan a little each day: the Gospels in 30 days, the Psalms, the Bible in a year, the Quran in 30 days and more. Today's reading shows on Home.",
-    where: "Plans & Goals: the calendar button at the top (More ⋯ on a phone).",
-    tryIt: { label: "Open Plans & Goals", go: () => openPanel("plans") },
+    body: SITE_SIDE === "library"
+      ? "Tap any passage for its menu: highlight it, add a note, save it as a favorite, copy it or share it. It all stays on this device, in My Study."
+      : "Tap any verse for its menu: highlight it, add a note, save it as a favorite, copy it or share it. It all stays on this device, in My Study.",
+    where: "Any verse while you read. My Study is a row in the menu ☰.",
+    tryIt: { label: "Open My Study", go: () => openPanel("study") },
+  },
+  {
+    icon: <GearIcon />,
+    title: "Change anything in Settings",
+    simple: true,
+    body: SITE_SIDE === "library"
+      ? "Text size, light or dark, colours, and Simple or Advanced. Nothing is lost when you switch."
+      : "Text size, light or dark, colours, which scriptures show, and Simple or Advanced. Nothing is lost when you switch.",
+    where: "The menu ☰ at the top left, then Settings.",
+    tryIt: { label: "Open Settings", go: () => openSettings() },
   },
   {
     icon: <ColumnsIcon />,
@@ -119,10 +136,6 @@ const ALL_STEPS: Step[] = [
     body: SITE_SIDE === "library"
       ? "Read-along highlights each passage as it's read, and recorded voices keep playing with the screen locked."
       : "Read-along highlights each verse as it's read. Several versions can take turns, and recorded voices keep playing with the screen locked.",
-    simpleBody:
-      SITE_SIDE === "library"
-        ? "Read-along highlights each passage as it's read, and recorded voices keep playing with the screen locked."
-        : "Read-along highlights each verse as it's read, and recorded voices keep playing with the screen locked.",
     where: SITE_SIDE === "library" ? "The headphones button at the top. Tap any passage to start from there." : "The headphones button at the top. Tap any verse to start from there.",
   },
   {
@@ -142,7 +155,7 @@ const ALL_STEPS: Step[] = [
     body: SITE_SIDE === "library"
       ? "Tap a passage to highlight it, write a note, save it as a favorite or for later. It all stays on your device, in My Study."
       : "Tap a verse to highlight it, write a note, save it as a favorite or for later. It all stays on your device, in My Study.",
-    where: SITE_SIDE === "library" ? "Tap a passage, or open My Study (the bookmark button at the top)." : "Tap a verse, or open My Study (the bookmark button at the top).",
+    where: SITE_SIDE === "library" ? "Tap a passage, or open My Study (the bookmark at the top, or in the menu ☰ on a phone)." : "Tap a verse, or open My Study (the bookmark at the top, or in the menu ☰ on a phone).",
     tryIt: { label: "Open My Study", go: () => openPanel("study") },
   },
   {
@@ -167,7 +180,7 @@ const ALL_STEPS: Step[] = [
     icon: <BookIcon />,
     title: "Private by default",
     body: "No account, no ads, no tracking. Nothing is collected unless you send it: a feedback report or a question to Ask AI. Want none of that? Private mode switches it all off, and nothing leaves your device.",
-    where: "Display options (or More ⋯ on a phone), then Privacy.",
+    where: "Settings (the menu ☰ on a phone, or Display options at the top), then Privacy.",
     tryIt: {
       label: "Turn on Private mode",
       go: () => {
@@ -180,7 +193,7 @@ const ALL_STEPS: Step[] = [
     icon: <BookIcon />,
     title: "Read with no signal",
     body: "Save any version, and its read-along audio, on this device. The size shows first, and you can delete it anytime.",
-    where: "Display options (or More ⋯ on a phone), then Offline downloads.",
+    where: "Settings (the menu ☰ on a phone, or Display options at the top), then Offline & install.",
     tryIt: { label: "Open Offline downloads", go: openDownloads },
   },
   {
@@ -212,7 +225,7 @@ export function Tour() {
   useAutoOpen();
   const isOpen = useOpen();
   const { simple } = useMode();
-  const STEPS = simple ? ALL_STEPS.filter((x) => !x.advanced).map((x) => (x.simpleBody ? { ...x, body: x.simpleBody } : x)) : ALL_STEPS.filter((x) => !x.simple);
+  const STEPS = simple ? ALL_STEPS.filter((x) => x.simple) : ALL_STEPS.filter((x) => !x.simple);
   const [step, setStep] = useState(0);
   const [dontShow, setDontShow] = useState(true);
   const live = useRef<HTMLParagraphElement>(null);
@@ -318,13 +331,14 @@ export function Tour() {
         </div>
 
         <div className="flex items-center justify-between gap-2">
-          <label className="flex min-h-10 items-center gap-2 text-xs text-muted">
+          {/* (Simple's tour never opens by itself: nothing to switch off) */}
+          <label className={`${simple ? "invisible" : ""} flex min-h-10 items-center gap-2 text-xs text-muted`}>
             <input type="checkbox" checked={dontShow} onChange={(e) => setDontShow(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
             Don&rsquo;t show this again
           </label>
           <div className="flex gap-2">
             {step > 0 && (
-              <button type="button" onClick={() => go(step - 1)} className="min-h-10 rounded-lg border border-line px-4 text-sm hover:bg-raised">
+              <button type="button" onClick={() => go(step - 1)} className="min-h-11 rounded-lg border border-line px-4 text-sm hover:bg-raised">
                 Back
               </button>
             )}
@@ -332,13 +346,13 @@ export function Tour() {
               ref={next}
               type="button"
               onClick={() => (last ? close() : go(step + 1))}
-              className="min-h-10 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-ink"
+              className="min-h-11 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-ink"
             >
-              {last ? "Start reading" : "Next"}
+              {last ? (simple ? "Done" : "Start reading") : "Next"}
             </button>
           </div>
         </div>
-        <p className="text-center text-xs text-muted">Replay anytime: Display options (or More ⋯ on a phone), then Take the tour.</p>
+        <p className="text-center text-xs text-muted">Replay anytime: Settings, then About &amp; help.</p>
       </div>
     </Modal>
   );

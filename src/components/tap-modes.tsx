@@ -2,7 +2,7 @@
 /**
  * The "Tap a verse" modes (Highlight, Words, Cross refs) one tap away: on a phone beside Aa in the pinned
  * chapter bar, on a computer above the text (they left the top bar, Nov 21). The button shows the mode that's on (lit up); tap it
- * for a small card with the three switches. They're still in the ⋯ sheet too.
+ * for a small card with the three switches. They're also in the More sheet (the menu's More row).
  */
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";

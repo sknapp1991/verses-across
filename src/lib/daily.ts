@@ -3,6 +3,7 @@
  * per day (the same for everyone on a given date, in turn through the list).
  */
 import type { BookRef } from "./catalog";
+import { dailyFrom } from "./my-scriptures";
 
 export type Daily = BookRef & { verse: string };
 
@@ -46,9 +47,14 @@ const LIST: Daily[] = [
   { work: "vedas", book: "rv10", chapter: 129, verse: "1" },
 ];
 
-/** Today's passage (local date). */
-export function dailyVerse(date = new Date()): Daily {
+/**
+ * Today's passage (local date). With My scriptures (`chosen`, religion ids; `religionsOf` gives a work's), from the
+ * chosen traditions' passages when the list has any (my-scriptures.ts dailyFrom); else from the whole list.
+ */
+export function dailyVerse(date = new Date(), chosen: readonly string[] = [], religionsOf: (work: string) => readonly string[] = () => []): Daily {
   const day = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000);
-  return LIST[day % LIST.length];
+  return dailyFrom(LIST, day, chosen, religionsOf);
 }
+/** The list itself (scripts/test-simple-mode.mts). */
+export const DAILY_LIST: readonly Daily[] = LIST;
 export const todayKey = (date = new Date()) => `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;

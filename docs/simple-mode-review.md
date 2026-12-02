@@ -87,3 +87,24 @@ Skylar's decisions: Simple for phones on a first visit; Home at "/" in Simple; g
   sent on never sees the plain Home (`html[data-resume]`, set before paint in layout.tsx).
 - **Home**: Simple | Advanced switch, Simple's one-time note, the Today card (`today-card.tsx`), a "My group" card in
   Simple for readers in a group. Checks: `npx tsx scripts/test-simple-mode.mts`.
+
+## Phase 2 built (Dec 1, not deployed)
+
+Pure rules in `src/lib/my-scriptures.ts` (checked by `scripts/test-simple-mode.mts`).
+
+- **Menu** (both modes): labelled rows at the top (Home, My Study, Plans, My group for members, Settings, More on
+  phones), then a "Scriptures" header. Phone top bar: Menu, Home, Search, Listen, each with a short label; My Study
+  and More moved into the menu. On a phone the menu opens at its rows and scrolls as one; a computer keeps the rows
+  (two compact columns) above its list.
+- **Settings** (`settings-panel.tsx`): a side panel like My Study (dock on a computer, sheet on a phone); sections
+  closed at first. Simple: Reading, Mode, My scriptures, Privacy, About & help (with Install and Offline inside).
+  Advanced adds Layout & display, Versions & languages, Offline & install. The More sheet keeps its tools and points
+  to Settings; the reader's Aa and versions sheets stay.
+- **My scriptures** (`my-scriptures.tsx`; setting `myScriptures`, synced): Home's one-time card in Simple for new
+  readers, "Showing: … · Edit" in the menu, the picker in Settings, "Show all scriptures" at the end of a filtered
+  list. Filters the menu (the tradition being read always shows), Explore, the verse of the day; themes and search put
+  the chosen first. Hidden on Library Across.
+- **Accordion**: Simple always; Advanced with "Keep one tradition open" (Settings, Mode).
+- **Thumb**: 44px verse-of-the-day buttons on phones, safe areas in the menu and Settings, swipe left closes the menu
+  (as before), a 10 ms buzz on Android when today's dot fills (Simple, once a day; `day-buzz.tsx`).
+- **Tour** in Simple: three cards (Today / Tap a verse / Settings), only from the link.

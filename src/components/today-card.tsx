@@ -2,7 +2,7 @@
 /**
  * Home's top (Simple mode refinement, phase 1, Skylar Dec 1): the Simple | Advanced switch, Simple mode's one-time
  * note, and the Today card: the verse of the day with today's date, a big Continue reading (or Start reading) button,
- * today's step of a started reading plan, and in Simple mode this week's reading as seven dots (Mon-Sun). Everything
+ * today's step of a started reading plan, and in Simple mode this week's reading as seven dots (Sun-Sat). Everything
  * comes from this device's own data (settings, plans, the "studied" ticks, reading activity); nothing is sent.
  * Gentle by design: missed days are just empty dots, never "streak lost"; no levels or badges in Simple mode.
  * The pure parts (dates, dots, the first pick) are in src/lib/simple-home.ts (checked by scripts/test-simple-mode.mts).
@@ -104,10 +104,11 @@ const subscribeNote = (fn: () => void) => {
  * Simple mode, the first Home visit: a quiet line (no pop-up). It never shows again once its ✕ is pressed, once that
  * Home visit ends, or once the reader switches modes (mode.ts markHeadsUpDone; stored per browser).
  */
-export function SimpleHeadsUp() {
+export function SimpleHeadsUp({ blocked = false }: { blocked?: boolean }) {
   const { simple } = useMode();
   const done = useSyncExternalStore(subscribeNote, headsUpDone, () => true);
-  const show = simple && !done;
+  // (blocked: Home's scriptures card is up, or was this visit; one note at a time, my-scriptures.ts homeNote)
+  const show = simple && !done && !blocked;
   // Leaving Home after it showed: it has been seen.
   useEffect(() => {
     if (show) return () => markHeadsUpDone();
@@ -203,7 +204,7 @@ function PlanStep() {
   );
 }
 
-/** This week's reading, Monday to Sunday: a filled dot for each day with reading (this device's activity, and synced devices'). */
+/** This week's reading, Sunday to Saturday: a filled dot for each day with reading (this device's activity, and synced devices'). */
 function WeekDots() {
   const a = useActivity();
   const now = new Date();
@@ -243,7 +244,7 @@ export function TodayCard({ last }: { last: BookRef | null }) {
   const startEntry = findBook(start.work, start.book);
   const resume = !!(last && lastEntry);
   return (
-    <section aria-label="Today" className="space-y-3 rounded-2xl border border-line bg-panel p-3 shadow-sm sm:p-4">
+    <section id="home-today" tabIndex={-1} aria-label="Today" className="space-y-3 outline-none rounded-2xl border border-line bg-panel p-3 shadow-sm sm:p-4">
       {!library && <DailyVerse bare versionsFor={versionsOf} />}
       {/* (until mounted: the button's room, without a chapter that may not be this reader's) */}
       <Link

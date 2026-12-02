@@ -6,20 +6,22 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { OTHER_NAME, OTHER_ORIGIN, OTHER_SHORT, SITE_SIDE } from "@/lib/site";
 import { chooseSide, LIBRARY_SHELVES, SIDE_NAME, shelvesOf, sideOfWork, useSide, type Side } from "@/lib/side";
 import { recentChapters } from "@/lib/reading-position";
-import { getSettings } from "@/lib/settings";
+import { getSettings, useSettings } from "@/lib/settings";
 import { traditionTag } from "@/lib/palette";
 import { catalog, chapterTitle, DEFAULT_VERSIONS, isLiteratureWork, readHref, type BookRef } from "@/lib/catalog";
 import { findRefs } from "@/lib/refs";
 import { DailyVerse } from "./daily-verse";
 import type { CatalogItem, Collection, Religion } from "@/lib/schema";
-import { ChevronDown, ChevronRight, CloseIcon, CollapseIcon, ExpandIcon, PinIcon, SearchIcon, UsersIcon } from "./icons";
+import { CalendarIcon, ChevronDown, ChevronRight, CloseIcon, CollapseIcon, ExpandIcon, GearIcon, HomeIcon, LibraryIcon, MoreIcon, PinIcon, SearchIcon, UsersIcon } from "./icons";
 import { usePinch } from "./use-gestures";
 import { useReaderState } from "./use-reader-state";
 import { formatStamp, useStudy } from "@/lib/study";
 import { useMode } from "@/lib/mode";
 import { useGroups } from "@/lib/groups";
-import { openPanel } from "@/lib/ui-store";
+import { openPanel, openSettings, openSheet } from "@/lib/ui-store";
 import { openJoinWithCode } from "./groups-section";
+import { accordionNext, chosenFirst, hiddenCount, menuRows, visibleTraditions, type MenuRow } from "@/lib/my-scriptures";
+import { ShowingLine, useMyScriptures } from "./my-scriptures";
 
 const norm = (s: string) =>
   s
@@ -171,6 +173,8 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const showHere = () => {
     setToggled((t) => {
       const next = { ...t };
+      // (accordion: the other traditions close)
+      if (accordion) for (const r of shelves) next[`r:${r.id}`] = false;
       for (const id of currentPath) next[id] = true;
       return next;
     });
@@ -198,13 +202,38 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       }
     return { done, total };
   };
-  const toggle = (id: string) => setToggled((t) => ({ ...t, [id]: !isOpen(id) }));
+  // Accordion (phase 2): in Simple, or with Advanced's "Keep one tradition open", opening a tradition closes the
+  // others and brings it to the top of the list (my-scriptures.ts accordionNext).
+  const { simple } = useMode();
+  const { libraryAccordion } = useSettings();
+  const accordion = simple || libraryAccordion;
+  // My scriptures (phase 2): only the chosen traditions (and the one being read), unless "Show all" is pressed.
+  const chosen = useMyScriptures();
+  const [showAll, setShowAll] = useState(false);
+  const currentTrad = [...currentPath].find((id) => id.startsWith("r:"))?.slice(2) ?? null;
+  const shelfIds = shelves.map((r) => r.id);
+  const shownIds = visibleTraditions(shelfIds, chosen, currentTrad, showAll);
+  const shownShelves = shelves.filter((r) => shownIds.includes(r.id));
+  const moreCount = hiddenCount(shelfIds, chosen, currentTrad);
+  const topIds = shelves.map((r) => `r:${r.id}`);
+  const toggle = (id: string) => {
+    const opening = !isOpen(id);
+    setToggled((t) => accordionNext(t, id, isOpen, topIds, accordion));
+    if (accordion && opening && topIds.includes(id)) {
+      const reduce = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => treeRef.current?.querySelector(`[data-rid="${id}"]`)?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" })),
+      );
+    }
+  };
   // Expand all opens every religion and collection (not every book's chapter grid);
   // collapse all closes everything, including the current book.
   const setAll = (open: boolean) => {
     const next: Record<string, boolean> = { ...toggled };
+    // Accordion: "expand" (pinch out) opens inside one tradition only: the one being read, else the first open one
+    const keep = open && accordion ? (shelves.find((r) => currentPath.has(`r:${r.id}`)) ?? shelves.find((r) => isOpen(`r:${r.id}`)))?.id : undefined;
     for (const r of shelves) {
-      next[`r:${r.id}`] = open;
+      next[`r:${r.id}`] = open && (!accordion || r.id === keep);
       for (const c of r.collections) {
         if (c.section) next[`s:${r.id}/${c.section}`] = open;
         next[`c:${r.id}/${c.id}`] = open;
@@ -223,7 +252,10 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   // Open at the chapter being read (Psalm 23 → the Psalms grid, centred), not at the top of the list.
   // On phones the library is a <dialog> that is shown by the parent's effect, which runs after this
   // one: wait a frame so the list is laid out, or scrollIntoView does nothing.
+  // Phone and short screens (phase 2): the menu opens at the top, on its labelled rows; "Show where I am" (the pin
+  // line) scrolls to the chapter. A tall computer screen's list (the rows stay above it) still opens at the chapter.
   useEffect(() => {
+    if (!matchMedia("(min-width: 768px) and (min-height: 900px)").matches) return; // (globals.css desktall)
     const id = requestAnimationFrame(() => activeRef.current?.scrollIntoView({ block: "center" }));
     return () => cancelAnimationFrame(id);
   }, []);
@@ -233,7 +265,8 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   // "John 3:16" from the Library side: only with "Include the Scriptures" (otherwise it counts as a match there)
   const jumpHere = !!anyJump && (bothSides || LIBRARY_SHELVES.has(anyJump.hit.religion.id) === (side === "library"));
   const jump = jumpHere ? anyJump : null;
-  const hits = q ? ALL.filter((h) => (bothSides || LIBRARY_SHELVES.has(h.religion.id) === (side === "library")) && matches(h, q)) : [];
+  // (My scriptures: everything is still found, the chosen traditions' books first)
+  const hits = q ? chosenFirst(ALL.filter((h) => (bothSides || LIBRARY_SHELVES.has(h.religion.id) === (side === "library")) && matches(h, q)), chosen, (h) => h.religion.id) : [];
   const elsewhere = q && !bothSides ? ALL.filter((h) => LIBRARY_SHELVES.has(h.religion.id) !== (side === "library") && matches(h, q)).length + (anyJump && !jumpHere ? 1 : 0) : 0;
 
   const href = (r: BookRef, verse?: string) => readHref(r, versions, verse);
@@ -286,7 +319,14 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   };
 
   return (
-    <nav aria-label="Library" className="flex h-full min-h-0 flex-col">
+    // Phone, and a computer screen under 900px tall: the rows, the search and the list scroll as one (fixed rows would
+    // squeeze the list); a taller computer screen keeps the rows fixed above a list that scrolls (globals.css desktall).
+    <nav aria-label="Menu and library" className="flex h-full min-h-0 flex-col overflow-y-auto overscroll-contain desktall:overflow-hidden">
+      <MenuRows home={home} onNavigate={onNavigate} />
+      <div className="flex items-center gap-2 px-4 pt-3">
+        <h2 className="text-[11px] font-semibold uppercase tracking-wider text-faint">{side === "library" ? "Shelves" : "Scriptures"}</h2>
+      </div>
+      <ShowingLine />
       <div className="border-b border-line p-3">
         <label className="flex h-11 items-center gap-2 rounded-lg border border-line bg-raised px-3 focus-within:ring-2 focus-within:ring-accent/50">
           <SearchIcon className="shrink-0 text-faint" width={18} height={18} />
@@ -325,7 +365,6 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <span className="min-w-0 truncate font-medium">{cont.title}</span>
         </Link>
       )}
-      {!q && <MyGroupRow onNavigate={onNavigate} />}
       {!q && here && (
         <button
           type="button"
@@ -360,7 +399,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           </button>
         </div>
       )}
-      <div ref={treeRef} className="min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain px-2 py-2">
+      <div ref={treeRef} className="shrink-0 touch-pan-y px-2 py-2 desktall:min-h-0 desktall:flex-1 desktall:shrink desktall:overflow-y-auto desktall:overscroll-contain">
         {q ? (
           <ul className="space-y-0.5">
             {jump && (
@@ -400,12 +439,12 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           </ul>
         ) : (
           <ul className="space-y-0.5">
-            {shelves.map((r) => {
+            {shownShelves.map((r) => {
               const rid = `r:${r.id}`;
               const available = r.collections.some((c) => c.items.some((i) => i.status !== "coming-soon"));
               return (
                 <li key={r.id}>
-                  <TreeButton level={0} open={isOpen(rid)} onClick={() => toggle(rid)}>
+                  <TreeButton level={0} open={isOpen(rid)} onClick={() => toggle(rid)} rid={rid}>
                     {/* the tradition's colour and tag (Warm and Calm palettes only, globals.css .trad-tag; not Library Across's shelves) */}
                     {!LIBRARY_SHELVES.has(r.id) && traditionTag(r.id) && (<span data-trad={r.id} className="trad-tag" aria-hidden="true">{traditionTag(r.id)}</span>)}
                     <span className={`font-semibold ${currentPath.has(rid) ? "text-accent" : ""}`}>{r.name}</span>
@@ -434,10 +473,24 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                 </li>
               );
             })}
+            {/* My scriptures: a quiet way to everything else, so a filtered list is never a dead end */}
+            {(moreCount > 0 || showAll) && chosen.length > 0 && (
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setShowAll((v) => !v)}
+                  className="flex min-h-11 w-full items-center gap-1.5 rounded-lg px-2 pl-[1.65rem] text-left text-sm text-muted hover:bg-raised hover:text-ink"
+                >
+                  {showAll ? "Show only my scriptures" : `Show all scriptures (${moreCount} more)`}
+                </button>
+              </li>
+            )}
           </ul>
         )}
         {!q && (
           <p className="px-2 pb-2 pt-6 text-xs leading-relaxed text-faint">
+            {/* (Simple, a reader in no group: a quiet way to join one with a code; invite links open the card themselves) */}
+            {simple && <NoGroupJoin onNavigate={onNavigate} />}
             <Link href="/themes" onClick={onNavigate} className="underline underline-offset-2 hover:text-muted">
               Themes
             </Link>
@@ -513,16 +566,20 @@ function TreeButton({
   onClick,
   children,
   level,
+  rid,
 }: {
   open: boolean;
   onClick: () => void;
   children: React.ReactNode;
   level: number;
+  /** A tradition's row (the accordion scrolls it into view). */
+  rid?: string;
 }) {
   return (
     <button
       type="button"
       aria-expanded={open}
+      data-rid={rid}
       onClick={onClick}
       className={`flex min-h-11 w-full items-center gap-1.5 rounded-lg px-2 text-left hover:bg-raised ${
         level === 0 ? "text-[15px]" : "text-sm"
@@ -668,40 +725,82 @@ function BookRow({
 }
 
 /**
- * Simple mode, a reader in at least one group (Dec 1: family groups stay in Simple): a "My group" row that opens the
- * Study groups panel; a reader in no group gets only a small "Have a group code?" (the join card, groups-section.tsx).
- * Advanced has its own Study groups button.
+ * The labelled rows at the top of the menu (Simple mode refinement, phase 2; both modes): Home, My Study, Plans,
+ * My group (only for a reader in a group; Dec 1: family groups stay in Simple), Settings and More (the other tools;
+ * phones only: a computer's top bar has them). Big rows on a phone; two compact columns in a computer's left list.
  */
-function MyGroupRow({ onNavigate }: { onNavigate?: () => void }) {
-  const { simple } = useMode();
+function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void }) {
   const groups = useGroups();
-  if (!simple) return null;
-  // No group yet: only a quiet way to join with a code (invite links open the join card by themselves)
-  if (!groups.length)
-    return (
+  const rows = menuRows(groups.length > 0);
+  const go = (f: () => void) => () => {
+    onNavigate?.();
+    f();
+  };
+  const row = "flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] font-medium text-ink hover:bg-raised desk:min-h-9 desk:gap-2 desk:rounded-lg desk:px-2 desk:text-sm";
+  const icon = "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent desk:h-6 desk:w-6 desk:rounded-md";
+  const ROW: Record<MenuRow, { label: string; icon: React.ReactNode; act?: () => void; extra?: string; cls?: string }> = {
+    home: { label: "Home", icon: <HomeIcon width={18} height={18} /> },
+    study: { label: "My Study", icon: <LibraryIcon width={18} height={18} />, act: () => openPanel("study") },
+    plans: { label: "Plans", icon: <CalendarIcon width={18} height={18} />, act: () => openPanel("plans") },
+    group: {
+      label: groups.length > 1 ? "My groups" : "My group",
+      icon: <UsersIcon width={18} height={18} />,
+      act: () => openPanel("groups"),
+      extra: groups.length === 1 ? groups[0].name : undefined,
+    },
+    settings: { label: "Settings", icon: <GearIcon width={18} height={18} />, act: () => openSettings() },
+    more: { label: "More", icon: <MoreIcon width={18} height={18} />, act: () => openSheet(), extra: SITE_SIDE === "library" ? "Themes and other tools" : "Themes, articles and other tools", cls: "desk:hidden" },
+  };
+  return (
+    <ul aria-label="Go to" className="grid gap-0.5 border-b border-line p-2 desk:grid-cols-2 desk:gap-1">
+      {rows.map((id) => {
+        const r = ROW[id];
+        const inner = (
+          <>
+            <span className={icon} aria-hidden>
+              {r.icon}
+            </span>
+            <span className="min-w-0 flex-1 truncate">
+              {r.label}
+              {r.extra && <span className="font-normal text-muted desk:hidden"> · {r.extra}</span>}
+            </span>
+          </>
+        );
+        return (
+          <li key={id} className={r.cls}>
+            {id === "home" ? (
+              <Link href="/read" onClick={onNavigate} aria-current={home ? "page" : undefined} className={row}>
+                {inner}
+              </Link>
+            ) : (
+              <button type="button" onClick={go(r.act!)} className={row}>
+                {inner}
+              </button>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Simple, a reader in no group: "Have a group code?" in the menu's footer (the join card, groups-section.tsx). */
+function NoGroupJoin({ onNavigate }: { onNavigate?: () => void }) {
+  const groups = useGroups();
+  if (groups.length) return null;
+  return (
+    <>
       <button
         type="button"
         onClick={() => {
           onNavigate?.();
           openJoinWithCode();
         }}
-        className="flex min-h-9 w-full items-center border-b border-line px-4 text-left text-xs text-faint hover:bg-raised hover:text-ink"
+        className="underline underline-offset-2 hover:text-muted"
       >
         Have a group code?
       </button>
-    );
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        onNavigate?.();
-        openPanel("groups");
-      }}
-      className="flex min-h-11 w-full items-center gap-2 border-b border-line px-4 text-left text-sm hover:bg-raised"
-    >
-      <UsersIcon width={16} height={16} className="shrink-0 text-accent" />
-      <span className="shrink-0 font-medium">{groups.length > 1 ? "My groups" : "My group"}</span>
-      {groups.length === 1 && <span className="min-w-0 truncate text-muted">{groups[0].name}</span>}
-    </button>
+      {" · "}
+    </>
   );
 }

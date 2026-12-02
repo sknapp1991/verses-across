@@ -11,6 +11,8 @@ import { fetchBook } from "@/lib/chapter-store";
 import { dailyVerse, todayKey, type Daily } from "@/lib/daily";
 import { CloseIcon } from "./icons";
 import { dateLabel } from "@/lib/simple-home";
+import { workAllowed } from "@/lib/my-scriptures";
+import { getMyScriptures, religionsOfWork, useMyScriptures } from "./my-scriptures";
 
 const KEY = "gs:daily-hidden:v1";
 
@@ -29,8 +31,12 @@ const POOL = scriptureShelves.flatMap((r) =>
 
 /** A random verse from anywhere in the library: a readable length, not a heading or a blank. */
 async function randomVerse(): Promise<{ d: Daily; text: string } | null> {
+  // My scriptures: from the chosen traditions (all of them when nothing is chosen, or none of theirs is in the pool)
+  const chosen = getMyScriptures();
+  const mine = POOL.filter((b) => workAllowed(b.work, chosen, religionsOfWork));
+  const pool = mine.length ? mine : POOL;
   for (let tries = 0; tries < 8; tries++) {
-    const b = POOL[Math.floor(Math.random() * POOL.length)];
+    const b = pool[Math.floor(Math.random() * pool.length)];
     const version = DEFAULT_VERSIONS[b.work]?.[0];
     if (!version) continue;
     try {
@@ -79,12 +85,18 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
   const [busy, setBusy] = useState(false);
   /** Today's text couldn't be read (offline, a missing verse): no card, never an empty one. */
   const [failed, setFailed] = useState(false);
-  const today = dailyVerse();
+  // My scriptures (phase 2): today's verse from the chosen traditions when the list has theirs
+  const chosen = useMyScriptures();
+  const today = dailyVerse(new Date(), chosen, religionsOfWork);
   const d = pick?.d ?? today;
   const versions = versionsFor(d.work);
   const version = versions[0] ?? DEFAULT_VERSIONS[today.work]?.[0];
   useEffect(() => {
     let live = true;
+    // (a new verse, e.g. after My scriptures changed: no old text or old failure meanwhile)
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- resetting the fetched text for the new verse
+    setText(null);
+    setFailed(false);
     const t = setTimeout(() => live && setMode(readFlag(KEY, todayKey()) ? "hidden" : readFlag(MIN_KEY, "1") ? "min" : "open"), 0);
     fetchBook(today.work, versionsFor(today.work)[0] ?? DEFAULT_VERSIONS[today.work]?.[0], today.book)
       .then((b) => b.chapters[String(today.chapter)]?.verses.find((v) => v.v === today.verse)?.t)
@@ -110,12 +122,14 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
   if (!mode || (mode === "open" && failed)) return null;
   if (mode === "open" && text === null)
     return (
-      <div aria-hidden className={`relative ${m} rounded-xl border border-accent/30 bg-accent-soft/60 p-3 pr-24`}>
+      <div aria-hidden className={`relative ${m} rounded-xl border border-accent/30 bg-accent-soft/60 p-3 desk:pr-24`}>
         <span className="block text-[11px] font-semibold uppercase tracking-wide text-accent">{head}</span>
         <span className={`mt-1 block min-h-[4.125em] font-serif ${bare ? "text-base" : "text-sm"} leading-snug`} />
         <span className="mt-1 block text-xs font-medium text-muted">
           {ref} · {book?.religion.name}
         </span>
+        {/* (the phone's row of buttons) */}
+        <span className="-mb-2 mt-1 block h-11 desk:hidden" />
       </div>
     );
   const shown = pick?.text ?? text;
@@ -130,7 +144,8 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
     writeFlag(MIN_KEY, null);
     setMode("open");
   };
-  const btn = "flex h-8 w-8 items-center justify-center rounded-lg text-muted hover:bg-panel hover:text-ink disabled:opacity-50";
+  // Phone: 44px buttons in a row under the verse (thumb-sized); a computer: small ones at the top right
+  const btn = "flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-panel hover:text-ink disabled:opacity-50 desk:h-8 desk:w-8";
 
   if (mode === "hidden")
     return (
@@ -157,7 +172,7 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
     );
 
   return (
-    <div className={`relative ${m} rounded-xl border border-accent/30 bg-accent-soft/60 p-3 pr-24`}>
+    <div className={`relative ${m} rounded-xl border border-accent/30 bg-accent-soft/60 p-3 desk:pr-24`}>
       <Link href={readHref(d, versions.length ? versions : undefined, d.verse)} onClick={onNavigate} className="block">
         <span className="block text-[11px] font-semibold uppercase tracking-wide text-accent">{head}</span>
         <span className={`mt-1 line-clamp-3 block font-serif ${bare ? "text-base" : "text-sm"} leading-snug text-ink ${busy ? "opacity-50" : ""}`}>“{shown}”</span>
@@ -170,8 +185,8 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
           Back to today’s verse
         </button>
       )}
-      <div className="absolute right-1 top-1 flex">
-        <button type="button" aria-label="Show a random verse" title="Random verse from anywhere in the library" disabled={busy} onClick={shuffle} className={btn}>
+      <div className="-mb-2 -mr-2 mt-1 flex justify-end desk:absolute desk:right-1 desk:top-1 desk:m-0">
+        <button type="button" aria-label="Show a random verse" title={chosen.length ? "Random verse from your scriptures" : "Random verse from anywhere in the library"} disabled={busy} onClick={shuffle} className={btn}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
           </svg>

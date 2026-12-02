@@ -4,9 +4,9 @@ import Link from "next/link";
 import { chapterTitle } from "@/lib/catalog";
 import { useEffect, useRef, useState } from "react";
 import { totalUnread, useGroupsUnread } from "@/lib/group-unread";
-import { ArticlesIcon, CalendarIcon, FlaskIcon, LanguagesIcon, LibraryIcon, HomeIcon, MenuIcon, MoreIcon, SearchIcon, ShareIcon, SlidersIcon, UsersIcon } from "./icons";
+import { ArticlesIcon, CalendarIcon, FlaskIcon, LanguagesIcon, LibraryIcon, HomeIcon, MenuIcon, SearchIcon, ShareIcon, SlidersIcon, UsersIcon } from "./icons";
 import { ReadTogether } from "./read-together";
-import { isShowing, openSheet, togglePanel, useUi, type PanelId } from "@/lib/ui-store";
+import { isShowing, openSettings, togglePanel, useUi, type PanelId } from "@/lib/ui-store";
 import { useMediaQuery, useSettings, WIDE_QUERY } from "@/lib/settings";
 import { openSearch } from "./search-panel";
 import { ChapterSwipeControl, ColoursControl, ModeControl, PrivacyControl, SavedSetups, ThemeToggle, VersionChooser, ZoomControl } from "./controls";
@@ -32,32 +32,35 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
   useEffect(() => {
     if (!home) noteVisit(`${ref.work}/${ref.book}/${ref.chapter}`);
   }, [ref.work, ref.book, ref.chapter, home]);
-  const { sheet } = useUi();
   // (the Study groups button, and its unread check, only where the bar shows it: a computer)
   const wideBar = useMediaQuery(WIDE_QUERY, false);
 
   return (
-    // Phone: menu, where you are, and four buttons (Search, My Study, Listen, More); the rest is in the More
-    // sheet. Desktop: every tool has its own button.
+    // Phone (Simple mode refinement, phase 2): Menu, Home, where you are, Search and Listen, each with a short label
+    // under its icon; My Study, Plans, Settings and More are labelled rows at the top of the menu (sidebar.tsx MenuRows).
+    // Desktop: every tool has its own button (and the left list has the same rows).
     // Simple mode (src/lib/mode.ts): the buttons marked ADV hide (by CSS, from the first paint), and the rest get a
     // little more room (globals.css, header[data-top-bar]).
     <header data-top-bar className="flex min-h-14 shrink-0 items-center gap-0 border-b border-line bg-panel px-2 pt-[env(safe-area-inset-top)] desk:gap-2 md:px-4">
       <button
         type="button"
         onClick={onOpenLibrary}
-        aria-label="Open library"
-        className={`flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-raised hover:text-ink ${menuOnDesk ? "" : "desk:hidden"}`}
+        aria-label="Menu"
+        title="Menu: Home, My Study, Plans, Settings and the library"
+        className={`flex h-12 w-12 flex-col items-center justify-center gap-0.5 rounded-lg text-muted hover:bg-raised hover:text-ink desk:h-11 desk:w-11 ${menuOnDesk ? "" : "desk:hidden"}`}
       >
         <MenuIcon />
+        <BarLabel>Menu</BarLabel>
       </button>
       {/* Phone: the home page, one tap away (the logo is desktop only). Ticket 72cd7cf4. */}
       <Link
         href="/read"
         aria-label="Home"
         aria-current={home ? "page" : undefined}
-        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg hover:bg-raised hover:text-ink desk:hidden ${home ? "text-accent" : "text-muted"}`}
+        className={`flex h-12 w-12 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg hover:bg-raised hover:text-ink desk:hidden ${home ? "text-accent" : "text-muted"}`}
       >
         <HomeIcon />
+        <BarLabel>Home</BarLabel>
       </Link>
 
       <Link href="/read" className="hidden items-center gap-2 pr-2 desk:flex" aria-label={`${SITE_NAME} home`}>
@@ -78,7 +81,7 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
         aria-label="Open library"
         className="min-w-0 flex-1 truncate px-1 text-left font-serif text-[17px] font-semibold desk:hidden"
       >
-        {entry ? chapterTitle(entry, ref.chapter) : SITE_NAME}
+        <TitleKeepsNumber text={entry ? chapterTitle(entry, ref.chapter) : SITE_NAME} />
       </button>
 
       {/* (the Scriptures | Library switch is at the top of the Library list: on a computer the left panel, on a phone the menu) */}
@@ -86,8 +89,9 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
 
       {/* Buttons in groups of related ones (a thin line between groups on a wide screen). */}
       <Group label="Search and study panels">
-        <PanelButton id="search" label="Search the text" title="Search (/)" icon={<SearchIcon />} onOpen={() => openSearch()} />
-        <PanelButton id="study" label="My Study" title="My Study: favorites, notes, highlights" icon={<LibraryIcon />} />
+        <PanelButton id="search" label="Search the text" title="Search (/)" icon={<SearchIcon />} onOpen={() => openSearch()} short="Search" />
+        {/* (on a phone, My Study is a row in the menu) */}
+        <PanelButton id="study" label="My Study" title="My Study: favorites, notes, highlights" icon={<LibraryIcon />} className="hidden desk:flex" />
         {/* Articles (my brother, hub 0ce4b4a3, Nov 23): a page of its own, so a link; on a phone it is in the More sheet.
             Verses Across only: on Library Across /articles leaves the site. */}
         {SITE_SIDE === "scriptures" && (
@@ -152,6 +156,8 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
         <Group label="More">
           <ThemeToggle />
           <TopPopover label="Display options" title={SITE_SIDE === "library" ? "Saved setups, swiping, offline and more" : "Saved setups, words of Jesus in red, swiping, offline and more"} icon={<SlidersIcon />}>
+            {(close) => (
+            <>
             <ModeControl />
             <ColoursControl />
             {/* the whole app's zoom (hub c3ae6ef4) */}
@@ -166,20 +172,25 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
             <OfflineDownloadsButton />
             <InstallAppButton />
             <TourButton />
+            {/* (closes this pop-up first, so Settings isn't opened behind it) */}
+            <button
+              type="button"
+              onClick={() => {
+                close();
+                openSettings();
+              }}
+              className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-accent-soft px-3 text-sm font-medium text-ink hover:opacity-90"
+            >
+              All settings
+            </button>
+            </>
+            )}
           </TopPopover>
         </Group>
       </div>
 
-      {/* Phone: one More button → the sheet with the other tools and every reading setting */}
-      <button
-        type="button"
-        onClick={() => openSheet()}
-        aria-label="More: tools and reading settings"
-        aria-expanded={sheet != null}
-        className={`flex h-11 w-11 items-center justify-center rounded-lg hover:bg-raised hover:text-ink desk:hidden ${sheet != null ? "bg-accent-soft text-accent" : "text-muted"}`}
-      >
-        <MoreIcon />
-      </button>
+      {/* The More sheet (the other tools, and a way to Settings): opened from the menu's More row, a swipe up from the
+          bottom edge, and (its short Aa and versions sheets) from the reader */}
       <MoreSheet />
     </header>
   );
@@ -187,6 +198,30 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
 
 function SetupsHint() {
   return useMode().simple ? null : <p className="px-2 text-xs text-faint">Saved setups (your favourite sets of versions) are in Display options.</p>;
+}
+
+/**
+ * The phone's chapter title, "1 Thessalonians 4": on a narrow screen the book's name is cut short ("1 Thessalo… 4"),
+ * never the chapter number.
+ */
+function TitleKeepsNumber({ text }: { text: string }) {
+  const m = /^(.*\S)\s+(\d+[^\s]*)$/.exec(text);
+  if (!m) return <span className="block truncate">{text}</span>;
+  return (
+    <span className="flex min-w-0 items-baseline">
+      <span className="min-w-0 truncate">{m[1]}</span>
+      <span className="shrink-0">&nbsp;{m[2]}</span>
+    </span>
+  );
+}
+
+/** Phone: the short name under a top-bar icon (screen readers hear the button's own label, which starts with it). */
+function BarLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <span aria-hidden className="text-[10px] font-medium leading-none desk:hidden">
+      {children}
+    </span>
+  );
 }
 
 function Group({ label, children }: { label: string; children: React.ReactNode }) {
@@ -210,7 +245,7 @@ function GroupsButton() {
 }
 
 /** A top-bar button for a panel of the side dock (pressed while it shows). */
-function PanelButton({ id, label, title, icon, onOpen, className = "flex" }: { id: PanelId; label: string; title: string; icon: React.ReactNode; onOpen?: () => void; className?: string }) {
+function PanelButton({ id, label, title, icon, onOpen, className = "flex", short }: { id: PanelId; label: string; title: string; icon: React.ReactNode; onOpen?: () => void; className?: string; short?: string }) {
   const u = useUi();
   const { xrefMode } = useSettings();
   const showing = isShowing(u, xrefMode, id);
@@ -221,11 +256,12 @@ function PanelButton({ id, label, title, icon, onOpen, className = "flex" }: { i
       aria-label={label}
       aria-pressed={showing}
       title={title}
-      className={`${className} h-11 w-11 items-center justify-center rounded-lg hover:bg-raised hover:text-ink desk:border desk:border-line ${
+      className={`${className} ${short ? "h-12 w-12 flex-col gap-0.5 desk:h-11 desk:w-11" : "h-11 w-11"} items-center justify-center rounded-lg hover:bg-raised hover:text-ink desk:border desk:border-line ${
         showing ? "bg-accent-soft text-accent" : "text-muted desk:bg-raised"
       }`}
     >
       {icon}
+      {short && <BarLabel>{short}</BarLabel>}
     </button>
   );
 }

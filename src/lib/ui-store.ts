@@ -12,7 +12,7 @@ import { getSettings, WIDE_QUERY } from "./settings";
 import { getGroups } from "./groups";
 import { simpleHides } from "./simple-home";
 
-export type PanelId = "search" | "study" | "progress" | "plans" | "groups" | "interlinear";
+export type PanelId = "search" | "study" | "progress" | "plans" | "groups" | "interlinear" | "settings";
 export type Panel = PanelId | null;
 /** `version`: the column that was tapped (read aloud uses it). */
 export type VerseMenuState = (StudyRef & { verse: string; focus?: "note" | "ask"; version?: string }) | null;
@@ -32,10 +32,12 @@ type Ui = {
   shownAt: Partial<Record<PanelId | "xref", number>>;
   /** Phone: the "More" sheet (tools and reading settings). null = closed; else the section to scroll to ("" = top). */
   sheet: string | null;
+  /** The Settings panel's section to open (and scroll to) when it was asked for one; null = all closed. */
+  settingsSection: string | null;
 };
 
 const SPLIT_KEY = "va-dock-split:v1";
-let ui: Ui = { panel: null, tabs: [], split: false, xrefActive: false, menu: null, toast: null, shownN: 0, shownAt: {}, sheet: null };
+let ui: Ui = { panel: null, tabs: [], split: false, xrefActive: false, menu: null, toast: null, shownN: 0, shownAt: {}, sheet: null, settingsSection: null };
 const SERVER: Ui = ui;
 let splitLoaded = false;
 const subs = new Set<() => void>();
@@ -122,6 +124,16 @@ export const openLibraryList = () => window.dispatchEvent(new Event(LIBRARY_EVEN
 /** Phone: open the "More" sheet, scrolled to a section ("text", "versions"…) when one is named. */
 export const openSheet = (section = "") => set({ sheet: section });
 export const closeSheet = () => set({ sheet: null });
+
+/**
+ * The Settings screen (Simple mode refinement, phase 2): a side panel like My Study (the dock on a computer, a sheet
+ * on a phone), opened from the menu's Settings row, More, Display options and the tour; `section` opens that one
+ * ("reading", "mode", "scriptures", "privacy"…; my-scriptures.ts SettingsSection).
+ */
+export const openSettings = (section: string | null = null) => {
+  set({ settingsSection: section, sheet: null });
+  openPanel("settings");
+};
 
 export const openVerseMenu = (menu: NonNullable<VerseMenuState>) => set({ menu });
 export const closeVerseMenu = () => set({ menu: null });
