@@ -228,10 +228,11 @@ export default function AboutPage() {
               </li>
             )}
             <li>
-              When you ask the helper a question, your question, the earlier questions and answers in that conversation, and
-              where you are in the app (the chapter and versions on screen) are sent to Anthropic&rsquo;s Claude to get an
-              answer. If Claude is unavailable, they go to Google Gemini or to OpenAI&rsquo;s open model (GPT-OSS) run by
-              Cloudflare instead. We don&rsquo;t store the conversation: it stays in your browser tab and is gone when you close
+              When you ask the helper a question, your question, the earlier questions and answers in that conversation,
+              where you are in the app (the chapter and versions on screen), a verse you attach (&ldquo;Ask about this
+              verse&rdquo;) and the text of the chapter on screen are sent to Anthropic&rsquo;s Claude to get an answer. As a
+              backup, when Claude is unavailable or busy, they go to Google Gemini or to OpenAI&rsquo;s open model (GPT-OSS)
+              on Cloudflare Workers AI instead. We don&rsquo;t store the conversation: it stays in your browser tab and is gone when you close
               it. Don&rsquo;t include personal information you want to keep private.
             </li>
             <li>

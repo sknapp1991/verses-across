@@ -7,12 +7,15 @@
  * - GET → { ready }: whether any service is set up (the app hides the Ask button if none).
  * - POST { question, history, page, verse, context, depth } → the answer as NDJSON events (src/lib/helper/protocol.ts):
  *   text as it streams, "action" events the browser performs, and a plain-words error if every service fails.
- * - POST { messages } (no question) → a short plain-text answer, no tools (the name cards, src/components/entity-link.tsx).
+ * - POST { messages } (no question) → a short plain-text answer from Gemini, then Workers AI (never Claude; the name
+ *   cards, src/components/entity-link.tsx).
  *
  * Keys are Worker secrets that never reach the browser: ANTHROPIC_API_KEY, GEMINI_API_KEY (Workers AI needs none).
  * Limits: the ASK_LIMIT rate limiter (per visitor IP, wrangler.jsonc) plus a small per-instance fallback; questions
- * are capped at 2,000 characters, the history is trimmed (src/lib/helper/tools.ts), answers get max_tokens 1,500
- * (3,000 in depth), and the agent loop takes at most 6 model turns. Token usage is logged to the console only.
+ * are capped at 2,000 characters (an attached verse at 6,000), the history is trimmed (src/lib/helper/tools.ts), answers get max_tokens 4,000
+ * (8,000 in depth; thinking counts toward it), and the agent loop takes at most 6 model calls, retries included. Claude
+ * answers at most HELPER_DAILY_CAP questions a day (default 300; claudeAllowedToday); after that the fallbacks answer.
+ * Name cards never use Claude. Token usage is logged to the console only.
  * Nothing is stored here: the conversation lives in the reader's browser tab.
  */
 import { getCloudflareContext } from "@opennextjs/cloudflare";
@@ -22,7 +25,7 @@ import { ASK_SYSTEM as ASK_SCRIPTURES, ASK_SYSTEM_LIBRARY } from "@/lib/ai";
 import { SITE_ORIGIN, SITE_SIDE } from "@/lib/site";
 import { encodeEvent, type HelperEvent } from "@/lib/helper/protocol";
 import { HELPER_SYSTEM, pageContextText } from "@/lib/helper/prompt";
-import { checkInput, HELPER_TOOLS, MAX_QUESTION, trimHistory, type Turn } from "@/lib/helper/tools";
+import { checkInput, HELPER_TOOLS, MAX_QUESTION, MAX_VERSE_BLOCK, trimHistory, type Turn } from "@/lib/helper/tools";
 import { runHelperLoop, type ToolRun } from "@/lib/helper/loop";
 import { providerOrder, runProviders, type Provider } from "@/lib/helper/fallback";
 import {
@@ -52,7 +55,7 @@ const body = z.object({
       work: z.string().max(80).optional(),
       workName: z.string().max(120).optional(),
       book: z.string().max(80).optional(),
-      chapter: z.number().int().min(1).max(2000).optional(),
+      chapter: z.number().int().min(1).max(2000).optional().catch(undefined), // a bad one (0) is dropped, not a failed request
       reference: z.string().max(200).optional(),
       versions: z.array(z.object({ id: z.string().max(40), abbr: z.string().max(40), language: z.string().max(40) })).max(20).optional(),
       mode: z.enum(["simple", "advanced"]).optional(),
@@ -79,7 +82,17 @@ type Body = z.infer<typeof body>;
 type WorkersAI = { run(model: string, input: unknown): Promise<unknown> };
 type Limiter = { limit(o: { key: string }): Promise<{ success: boolean }> };
 type Assets = { fetch: (r: Request) => Promise<Response> };
-type Env = { ANTHROPIC_API_KEY?: string; GEMINI_API_KEY?: string; GEMINI_MODEL?: string; ASK_LIMIT?: Limiter; AI?: WorkersAI; ASSETS?: Assets };
+type D1 = { prepare(q: string): { bind(...v: unknown[]): { first<T>(): Promise<T | null> } } };
+type Env = {
+  ANTHROPIC_API_KEY?: string;
+  GEMINI_API_KEY?: string;
+  GEMINI_MODEL?: string;
+  HELPER_DAILY_CAP?: string;
+  ASK_LIMIT?: Limiter;
+  AI?: WorkersAI;
+  ASSETS?: Assets;
+  STATS_DB?: D1;
+};
 const OPENAI_MODEL = "@cf/openai/gpt-oss-120b";
 
 const env = (): Env => {
@@ -92,9 +105,55 @@ const env = (): Env => {
 const anthropicKey = () => env().ANTHROPIC_API_KEY ?? process.env.ANTHROPIC_API_KEY;
 const geminiKey = () => env().GEMINI_API_KEY ?? process.env.GEMINI_API_KEY;
 
+const cutText = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+
 const WINDOW_MS = 60_000;
 const LIMIT = 8;
 const hits = new Map<string, number[]>();
+/** The per-instance rate limit (only when there is no ASK_LIMIT binding): stale visitors are dropped as it grows. */
+function localLimit(ip: string) {
+  const now = Date.now();
+  if (hits.size > 500) for (const [k, t] of hits) if (!t.some((x) => now - x < WINDOW_MS)) hits.delete(k);
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  const ok = recent.length < LIMIT;
+  if (ok) hits.set(ip, [...recent, now]);
+  return ok;
+}
+
+/**
+ * Daily spend guard for Claude (review H1): at most HELPER_DAILY_CAP questions a UTC day (default 300) go to Claude;
+ * after that the day's questions go to the free fallbacks. Counted in the existing D1 stats database (STATS_DB, the
+ * anonymous `daily` table: kind "helper", work "claude", no reader details). Without the database, or if it fails,
+ * each Worker instance (isolate) counts on its own in memory and stops at the smaller of the cap and
+ * PER_ISOLATE_CAP: instances don't share that count, so on a busy day the real total can be a few times higher.
+ */
+const DEFAULT_DAILY_CAP = 300;
+const PER_ISOLATE_CAP = 100;
+let memDay = "";
+let memCount = 0;
+async function claudeAllowedToday(): Promise<boolean> {
+  const e = env();
+  const cap = Number(e.HELPER_DAILY_CAP ?? process.env.HELPER_DAILY_CAP) || DEFAULT_DAILY_CAP;
+  const day = new Date().toISOString().slice(0, 10);
+  if (e.STATS_DB) {
+    try {
+      const row = await e.STATS_DB.prepare(
+        "INSERT INTO daily (day, kind, work, version, lang, n) VALUES (?, 'helper', 'claude', 'questions', '*', 1) ON CONFLICT (day, kind, work, version) DO UPDATE SET n = n + 1 RETURNING n",
+      )
+        .bind(day)
+        .first<{ n: number }>();
+      if (row && typeof row.n === "number") return row.n <= cap;
+    } catch (err) {
+      console.error("helper daily count failed", String(err).slice(0, 200));
+    }
+  }
+  if (memDay !== day) {
+    memDay = day;
+    memCount = 0;
+  }
+  memCount++;
+  return memCount <= Math.min(cap, PER_ISOLATE_CAP);
+}
 
 const configured = () => providerOrder({ claude: !!anthropicKey(), gemini: !!geminiKey(), workersAi: !!env().AI });
 
@@ -388,7 +447,7 @@ function claudeProvider(o: {
         tools: o.tools ? HELPER_TOOLS : [],
         messages: o.turns.map((t) => ({ role: t.role, content: t.text })),
         effort: o.deep ? "medium" : "low",
-        maxTokens: o.deep ? 3000 : 1500,
+        maxTokens: o.deep ? 8000 : 4000, // thinking counts toward it too (review M1)
         emit,
         runTool: toolRunner(o.readAsset, o.page),
         signal: o.signal,
@@ -417,13 +476,17 @@ export async function POST(request: Request) {
   const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0] ?? "local";
   const limiter = env().ASK_LIMIT;
   let allowed = true;
-  if (limiter) allowed = (await limiter.limit({ key: ip }).catch(() => ({ success: true }))).success;
-  else {
-    const now = Date.now();
-    const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-    allowed = recent.length < LIMIT;
-    if (allowed) hits.set(ip, [...recent, now]);
-  }
+  // The limiter fails closed for Claude (review H1): if it errors, the question still gets the free fallbacks, but
+  // never Claude, so a broken limiter can't run up the bill.
+  let limiterOk = true;
+  if (limiter)
+    allowed = (
+      await limiter.limit({ key: ip }).catch(() => {
+        limiterOk = false;
+        return { success: true };
+      })
+    ).success;
+  else allowed = localLimit(ip);
   if (!allowed) return Response.json({ error: "That’s a lot of questions at once. Please wait a minute and try again." }, { status: 429 });
 
   const parsed = body.safeParse(await request.json().catch(() => null));
@@ -440,8 +503,9 @@ export async function POST(request: Request) {
   let turns: Turn[];
   if (plainMode) turns = trimHistory(b.messages!.map((m) => ({ role: m.role === "model" ? "assistant" : "user", text: m.text })));
   else {
+    // the attached verse has its own cap (the question has MAX_QUESTION; the final turn is exempt from the history cut)
     const verse = b.verse
-      ? [`About ${b.verse.reference}:`, ...b.verse.texts.map((t) => `- ${t.abbr} (${t.language}, ${t.name}): "${t.text}"`), ""].join("\n")
+      ? cutText([`About ${b.verse.reference}:`, ...b.verse.texts.map((t) => `- ${t.abbr} (${t.language}, ${t.name}): "${t.text}"`)].join("\n"), MAX_VERSE_BLOCK) + "\n"
       : "";
     const q = `${pageContextText(b.page)}\n${verse}${b.question || "Please explain this verse."}`;
     turns = trimHistory([...(b.history ?? []), { role: "user", text: q }]);
@@ -453,7 +517,11 @@ export async function POST(request: Request) {
   const readAsset = assetReader(request);
   const plainTurns: PlainTurn[] = turns.map((t) => ({ role: t.role === "assistant" ? "model" : "user", text: t.text }));
   const fbSystem = plainMode ? ASK_SYSTEM : fallbackSystem(b.context, deep);
-  const providers: Provider[] = order.map((name) =>
+  // Claude only for the helper itself (name cards use the free services, review M3), only when the rate limiter
+  // answered, and only under the day's cap (counted only when Claude would be asked).
+  const useClaude = order.includes("claude") && !plainMode && limiterOk && (await claudeAllowedToday());
+  if (order.includes("claude") && !plainMode && !useClaude) console.log("helper: Claude skipped", JSON.stringify({ limiterOk }));
+  const providers: Provider[] = order.filter((n) => n !== "claude" || useClaude).map((name) =>
     name === "claude"
       ? claudeProvider({
           // Library Across (shelved) and the name cards: Claude as a scholar, without the helper's tools.

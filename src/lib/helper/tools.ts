@@ -62,7 +62,7 @@ export const INPUTS = {
     days: z
       .array(z.object({ refs: z.array(shortText(60)).min(1).max(6), note: z.string().trim().max(300).optional() }))
       .min(1)
-      .max(60),
+      .max(31),
   }),
   highlight: z.object({ target: z.enum(HIGHLIGHT_TARGETS as [HighlightTarget, ...HighlightTarget[]]) }),
 } as const;
@@ -184,7 +184,7 @@ export const HELPER_TOOLS: BetaTool[] = [
         title: { type: "string", description: "A short plan name." },
         days: {
           type: "array",
-          description: "1 to 60 days, in order.",
+          description: "1 to 31 days, in order.",
           items: {
             type: "object",
             properties: {
@@ -215,23 +215,29 @@ export { MAX_QUESTION } from "./protocol";
 export const MAX_TURNS = 12;
 export const MAX_TURN_CHARS = 3000;
 export const MAX_HISTORY_CHARS = 14000;
+/** "Ask about this verse": the verse in every version on screen is capped on its own (review M2). */
+export const MAX_VERSE_BLOCK = 6000;
 
 export type Turn = { role: "user" | "assistant"; text: string };
 
+const cutTurn = (s: string) => (s.length > MAX_TURN_CHARS ? s.slice(0, MAX_TURN_CHARS) + " …" : s);
+
 /**
- * The conversation to send: the newest turns that fit, oldest dropped first, each long one cut, and always starting
- * with a reader's question (the API needs a user turn first) and with roles alternating (two in a row are joined).
+ * The conversation to send: the newest turns that fit, oldest dropped first, each long earlier one cut, and always
+ * starting with a reader's question (the API needs a user turn first) and with roles alternating (two in a row are
+ * joined). The final turn (the new question, with its page line and any attached verse, each capped on its own) is
+ * never cut (review M2).
  */
 export function trimHistory(turns: Turn[]): Turn[] {
-  const clean = turns
-    .filter((t) => (t.role === "user" || t.role === "assistant") && typeof t.text === "string" && t.text.trim())
-    .map((t) => ({ role: t.role, text: t.text.length > MAX_TURN_CHARS ? t.text.slice(0, MAX_TURN_CHARS) + " …" : t.text }));
+  const clean = turns.filter((t) => (t.role === "user" || t.role === "assistant") && typeof t.text === "string" && t.text.trim());
   const joined: Turn[] = [];
-  for (const t of clean) {
+  clean.forEach((t, i) => {
+    const final = i === clean.length - 1;
+    const text = final ? t.text : cutTurn(t.text);
     const last = joined[joined.length - 1];
-    if (last && last.role === t.role) last.text = `${last.text}\n\n${t.text}`.slice(-MAX_TURN_CHARS);
-    else joined.push({ ...t });
-  }
+    if (last && last.role === t.role) last.text = final ? `${cutTurn(last.text)}\n\n${text}` : cutTurn(`${last.text}\n\n${text}`);
+    else joined.push({ role: t.role, text });
+  });
   const out: Turn[] = [];
   let size = 0;
   for (let i = joined.length - 1; i >= 0 && out.length < MAX_TURNS; i--) {

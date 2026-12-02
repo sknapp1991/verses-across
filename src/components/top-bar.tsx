@@ -141,7 +141,7 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
       <Group label="Listen and ask">
         <ListenTopButton />
         {/* The helper's Ask button (Skylar, Dec 2): in both modes, on phones too (globals.css narrows the phone bar's
-            buttons at 375px and less so Menu, Home, Search, Listen and Ask fit beside the chapter name) */}
+            buttons to 40px at 360px and less and 36px at 330px and less, so Menu, Home, Search, Listen and Ask fit beside the chapter name) */}
         <AiButton />
       </Group>
 

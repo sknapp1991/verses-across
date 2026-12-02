@@ -35,17 +35,45 @@ export const MAX_QUESTION = 2000;
 
 export const encodeEvent =(e: HelperEvent) => JSON.stringify(e) + "\n";
 
-const KINDS = new Set(["open_passage", "open_panel", "open_page", "create_plan", "highlight"]);
+const str = (x: unknown): x is string => typeof x === "string";
+const isRef = (r: unknown): r is BookRef => {
+  const x = r as BookRef | null;
+  return !!x && typeof x === "object" && str(x.work) && str(x.book) && Number.isInteger(x.chapter);
+};
+/** The shape of one action (from the stream, or restored from the tab's storage), checked field by field. */
+export function isHelperAction(a: unknown): a is HelperAction {
+  if (!a || typeof a !== "object") return false;
+  const x = a as Record<string, unknown>;
+  switch (x.kind) {
+    case "open_passage":
+      return isRef(x.ref) && (x.verse === undefined || str(x.verse)) && (x.versions === undefined || (Array.isArray(x.versions) && x.versions.every(str)));
+    case "open_panel":
+      return str(x.panel) && (x.section === undefined || str(x.section)) && (x.query === undefined || str(x.query));
+    case "open_page":
+      return str(x.path);
+    case "create_plan":
+      return (
+        str(x.title) &&
+        Array.isArray(x.days) &&
+        x.days.every((d: { refs?: unknown; note?: unknown }) => !!d && Array.isArray(d.refs) && d.refs.every(isRef) && (d.note === undefined || str(d.note)))
+      );
+    case "highlight":
+      return str(x.target);
+    default:
+      return false;
+  }
+}
+
 function isEvent(x: unknown): x is HelperEvent {
   if (!x || typeof x !== "object") return false;
-  const e = x as { t?: unknown; d?: unknown; action?: { kind?: unknown }; line?: unknown };
+  const e = x as { t?: unknown; d?: unknown; action?: unknown; line?: unknown };
   switch (e.t) {
     case "text":
     case "status":
     case "error":
       return typeof e.d === "string";
     case "action":
-      return !!e.action && typeof e.action === "object" && KINDS.has(String(e.action.kind)) && typeof e.line === "string";
+      return isHelperAction(e.action) && typeof e.line === "string";
     case "reset":
     case "done":
       return true;

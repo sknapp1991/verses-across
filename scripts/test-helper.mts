@@ -18,8 +18,8 @@
 
 import type { BetaContentBlock, BetaMessage, BetaMessageStreamParams, BetaRawMessageStreamEvent } from "@anthropic-ai/sdk/resources/beta/messages/messages";
 import { CLIENT_TOOLS, HELPER_TOOLS, INPUTS, MAX_HISTORY_CHARS, MAX_TURN_CHARS, MAX_TURNS, SERVER_TOOLS, checkInput, safeInternalPath, trimHistory, type Turn } from "../src/lib/helper/tools";
-import { encodeEvent, parseEvents, type HelperEvent } from "../src/lib/helper/protocol";
-import { afterFallback, FALLBACK_BETA, HELPER_MODEL, HelperSDK as Anthropic, MAX_STEPS, runHelperLoop, type HelperClient, type ToolRun } from "../src/lib/helper/loop";
+import { encodeEvent, isHelperAction, parseEvents, type HelperEvent } from "../src/lib/helper/protocol";
+import { afterFallback, FALLBACK_BETA, HELPER_MODEL, HelperSDK as Anthropic, MAX_STEPS, OUT_OF_ROOM, runHelperLoop, type HelperClient, type ToolRun } from "../src/lib/helper/loop";
 import { providerOrder, runProviders, type Provider } from "../src/lib/helper/fallback";
 import { HELPER_SYSTEM, pageContextText } from "../src/lib/helper/prompt";
 import { catalogLookup, createPlan, getPassage, openPage, openPanel, openPassage, resolveRef, resolveRefText, searchTexts, type ReadAsset } from "../src/lib/helper/server-tools";
@@ -66,7 +66,12 @@ check("get_passage: verse junk rejected", checkInput("get_passage", { book: "jhn
 check("open_panel: unknown panel", checkInput("open_panel", { panel: "admin" }).ok, false);
 check("open_panel: settings section", checkInput("open_panel", { panel: "settings", section: "privacy" }).ok, true);
 check("highlight: unknown target", checkInput("highlight", { target: "body" }).ok, false);
-check("plan: 61 days rejected", checkInput("create_study_plan", { title: "x", days: Array.from({ length: 61 }, () => ({ refs: ["John 1"] })) }).ok, false);
+check("plan: 31 days ok", checkInput("create_study_plan", { title: "x", days: Array.from({ length: 31 }, () => ({ refs: ["John 1"] })) }).ok, true);
+check("plan: 32 days rejected", checkInput("create_study_plan", { title: "x", days: Array.from({ length: 32 }, () => ({ refs: ["John 1"] })) }).ok, false);
+check("action shape: a good one", isHelperAction({ kind: "open_passage", ref: { work: "bible", book: "jhn", chapter: 3 } }), true);
+check("action shape: chapter not a number", isHelperAction({ kind: "open_passage", ref: { work: "bible", book: "jhn", chapter: "3" } }), false);
+check("action shape: plan with a broken day", isHelperAction({ kind: "create_plan", title: "x", days: [{ refs: [{ work: "bible" }] }] }), false);
+check("action shape: unknown kind", isHelperAction({ kind: "eval", path: "/" }), false);
 check("plan: empty refs rejected", checkInput("create_study_plan", { title: "x", days: [{ refs: [] }] }).ok, false);
 const bad = checkInput("search_texts", {});
 check("bad input → message for Claude", !bad.ok && bad.error.startsWith("Invalid input for search_texts"), true);
@@ -123,8 +128,13 @@ check("history: at most MAX_TURNS", t1.length <= MAX_TURNS, true);
 check("history: starts with the reader", t1[0].role, "user");
 check("history: newest kept", t1[t1.length - 1].text, "turn 29");
 check("history: alternates", t1.every((t, i) => i === 0 || t.role !== t1[i - 1].role), true);
-const long = trimHistory([{ role: "user", text: "x".repeat(10_000) }]);
-check("history: a long turn is cut", long[0].text.length <= MAX_TURN_CHARS + 2, true);
+const long = trimHistory([{ role: "user", text: "x".repeat(5000) }, { role: "assistant", text: "a".repeat(5000) }, { role: "user", text: "q".repeat(9000) }]);
+check("history: long earlier turns are cut", long.slice(0, -1).every((t) => t.text.length <= MAX_TURN_CHARS + 2), true);
+const longKept = trimHistory([{ role: "user", text: "x".repeat(5000) }, { role: "assistant", text: "a".repeat(5000) }, { role: "user", text: "q" }]);
+check("history: an earlier long turn kept, cut", [longKept.length, longKept[0].text.length], [3, MAX_TURN_CHARS + 2]);
+check("history: the final question is never cut", long[long.length - 1].text.length, 9000);
+const joinedFinal = trimHistory([{ role: "user", text: "e".repeat(5000) }, { role: "user", text: "f".repeat(7000) }]);
+check("history: joined with an earlier turn, the final one stays whole", joinedFinal[0].text.endsWith("f".repeat(7000)) && joinedFinal[0].text.length <= MAX_TURN_CHARS + 2 + 2 + 7000, true);
 const big = trimHistory(Array.from({ length: 12 }, (_, i) => ({ role: (i % 2 ? "assistant" : "user") as Turn["role"], text: "y".repeat(2900) })));
 check("history: total size capped", big.reduce((n, t) => n + t.text.length, 0) <= MAX_HISTORY_CHARS + MAX_TURN_CHARS, true);
 check("history: still starts with the reader after the cap", big[0].role, "user");
@@ -263,6 +273,21 @@ async function loop(script: Script[], runTool?: (name: string, input: unknown) =
 {
   const { res, out } = await loop([{ message: { stop_reason: "max_tokens", content: [toolUse("tu_1", "open_passage", { book: "John" })] } }]);
   check("max_tokens with a tool call: tool not run", [res.outcome, out.some((e) => e.t === "action")], ["ok", false]);
+  check("max_tokens with a tool call: the note", out[out.length - 1], { t: "text", d: OUT_OF_ROOM });
+}
+{
+  const { out } = await loop([{ events: textEvents("A long answer"), message: { stop_reason: "max_tokens", content: [{ type: "text", text: "A long answer" } as BetaContentBlock] } }]);
+  check("max_tokens on a text answer: a plain note after it", out.map((e) => (e.t === "text" ? e.d : e.t)), ["A long answer", ` ${OUT_OF_ROOM}`]);
+  check("the note's words", OUT_OF_ROOM, "(I ran out of room; ask me to continue.)");
+}
+{
+  // retries use up calls too: one question never makes more than MAX_STEPS calls in all
+  const drop = { throws: new Error("socket hang up") };
+  const tool = (i: number): Script => ({ message: { stop_reason: "tool_use", content: [toolUse(`tu_${i}`, "catalog_lookup", { query: "x" })] } });
+  const { calls } = await loop([drop, tool(1), drop, tool(2), tool(3), tool(4), tool(5), tool(6)], async () => ({ text: "nothing" }));
+  check("retries count toward the cap", calls.length, MAX_STEPS);
+  const { res: r3, calls: c3 } = await loop([drop, drop, drop, tool(1)]);
+  check("three drops in a row: given up after two retries", [r3.outcome, c3.length], ["failed", 3]);
 }
 
 {

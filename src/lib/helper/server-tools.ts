@@ -207,7 +207,11 @@ export async function searchTexts(input: ToolInput<"search_texts">, ctx: ToolCtx
   const { ids } = resolveVersions(work, input.versions, ctx.page);
   const version = ids.find((id) => getVersion(id)) ?? ids[0];
   if (!version) return { text: `No searchable version for ${work}.`, isError: true };
-  const found = await searchOrdinals(version, terms, ctx.readAsset);
+  // At most 20 file reads per search (review: Worker subrequest limits): the index meta and up to 15 shards here (a
+  // short prefix* that spans more shards searches only the first ones), and up to 4 books for the verse texts below.
+  let left = 16;
+  const capped: ReadAsset = (rel) => (left-- > 0 ? ctx.readAsset(rel) : Promise.resolve(null));
+  const found = await searchOrdinals(version, terms, capped);
   if (!found) return { text: `${abbr(version)} has no search index.`, isError: true };
   const total = found.ords.length;
   const status = `Searching ${abbr(version)} for “${input.query}”…`;

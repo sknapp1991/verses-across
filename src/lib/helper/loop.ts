@@ -35,7 +35,9 @@ export { Anthropic as HelperSDK };
 
 export const HELPER_MODEL = "claude-opus-5-5";
 export const FALLBACK_BETA = "server-side-fallback-2026-07-01";
+/** Model calls per question, retries included. */
 export const MAX_STEPS = 6;
+export const OUT_OF_ROOM = "(I ran out of room; ask me to continue.)";
 
 /** What the loop needs of the SDK client (Anthropic satisfies it; the tests pass a stub). */
 export type HelperStream = AsyncIterable<BetaRawMessageStreamEvent> & { finalMessage(): Promise<BetaMessage>; abort(): void };
@@ -136,10 +138,9 @@ export async function runHelperLoop(o: LoopOptions): Promise<LoopResult> {
         return { outcome: "failed", emitted, usage, error: err };
       }
       // A dropped connection or a tool input the SDK couldn't parse: re-issue the step (twice at most), unless the
-      // reader already saw part of it.
+      // reader already saw part of it. A retry uses up one of the MAX_STEPS calls (review H1: ≤6 calls in all).
       log("helper: claude stream failed", String(err).slice(0, 200));
       if (stepText || retries++ >= 2) return { outcome: "failed", emitted, usage, error: err };
-      step--;
       continue;
     }
 
@@ -151,7 +152,7 @@ export async function runHelperLoop(o: LoopOptions): Promise<LoopResult> {
 
     // The whole chain declined (the fallback model too): throw away any partial answer.
     if (message.stop_reason === "refusal") {
-      log("helper: refusal", message.stop_details ?? null);
+      log("helper: refusal", { category: message.stop_details?.category ?? null }); // the category only, never the text
       emit({ t: "reset" });
       return { outcome: "refused", emitted, usage };
     }
@@ -161,12 +162,12 @@ export async function runHelperLoop(o: LoopOptions): Promise<LoopResult> {
       messages.push({ role: "assistant", content: echo as BetaContentBlockParam[] });
       continue;
     }
-    if (!toolUses.length) return { outcome: "ok", emitted, usage };
-    // A tool input cut off at max_tokens can still look valid: never run it.
+    // Out of room (review M1): say so plainly. A tool input cut off at max_tokens can still look valid: never run it.
     if (message.stop_reason === "max_tokens") {
-      emit({ t: "text", d: `${textSoFar ? " " : ""}(The answer ran out of room. Please ask again, maybe more narrowly.)` });
+      emit({ t: "text", d: `${textSoFar ? " " : ""}${OUT_OF_ROOM}` });
       return { outcome: "ok", emitted, usage };
     }
+    if (!toolUses.length) return { outcome: "ok", emitted, usage };
 
     messages.push({ role: "assistant", content: echo as BetaContentBlockParam[] });
     const results: BetaToolResultBlockParam[] = [];

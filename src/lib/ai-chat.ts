@@ -16,7 +16,7 @@ import type { StudyRef } from "./storage";
 import { isPrivate, PrivateModeError } from "./privacy";
 import { toast } from "./ui-store";
 import { isSimple } from "./mode";
-import { MAX_QUESTION, parseEvents, type HelperAction } from "./helper/protocol";
+import { isHelperAction, MAX_QUESTION, parseEvents, type HelperAction } from "./helper/protocol";
 import { isWide, movesScreen, performAction } from "./helper-actions";
 
 export type ActionLine = { action: HelperAction; line: string; failed?: boolean };
@@ -104,6 +104,11 @@ function load() {
             .filter((m) => m && typeof m.text === "string")
             // An answer cut off by closing the page would show "Thinking…" forever (and an empty turn
             // makes the next request fail).
+            // action lines are redone on a tap: only well-formed ones come back from storage
+            .map((m) => ({
+              ...m,
+              actions: Array.isArray(m.actions) ? m.actions.filter((a) => !!a && typeof a.line === "string" && isHelperAction(a.action)) : undefined,
+            }))
             .map((m) => (m.role === "model" && !m.text && !m.actions?.length ? { ...m, text: "(no answer — the page was closed)", error: true } : m))
         : [],
       box: s.box ?? null,
@@ -240,6 +245,7 @@ export async function sendAi(question: string) {
     set({ messages: msgs }, save);
   };
   const actions: ActionLine[] = [];
+  const savedPlans = new Set<string>();
   try {
     const res = await fetch("/api/ask", {
       method: "POST",
@@ -276,11 +282,18 @@ export async function sendAi(question: string) {
             update({ text, status: undefined });
           } else if (e.t === "status") update({ status: e.d });
           else if (e.t === "reset") {
+            // a refusal, or Claude failing and another service starting over: its text and its action lines go
+            // (what an action already did on screen stays done)
             text = "";
-            update({ text, status: undefined });
+            actions.length = 0;
+            update({ text, actions: undefined, status: undefined });
           } else if (e.t === "action") {
             const line: ActionLine = { action: e.action, line: e.line };
-            if (!runAction(line)) line.failed = true;
+            // the same plan twice in one answer (same title and number of days) is saved once
+            const planKey = e.action.kind === "create_plan" ? `${e.action.title}|${e.action.days.length}` : null;
+            const repeat = !!planKey && savedPlans.has(planKey);
+            if (planKey) savedPlans.add(planKey);
+            if (!runAction(line, repeat)) line.failed = true;
             actions.push(line);
             update({ actions: actions.slice(), status: undefined });
           } else if (e.t === "error") failed = e.d;
