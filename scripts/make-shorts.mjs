@@ -127,9 +127,18 @@ const dailyFor = (y, m, d) => DAILY[Math.floor(Date.UTC(y, m - 1, d) / 86_400_00
 const LANG = { en: "English", es: "Español", el: "Ελληνικά", he: "עברית", ar: "العربية", sa: "संस्कृतम्", pi: "Pāli" };
 /** Versions shown for a work's verse of the day: its English, plus the original language (and Spanish for the Bible). */
 const VOTD_VERSIONS = { bible: null, tanakh: ["jps1917", "mt"], quran: ["pickthall", "tanzil"], gita: ["besant", "sanskrit"], dhammapada: ["sujato", "pli"], mishnah: ["kulp", "mishnah-he"] };
+function catalogItem(work, book) {
+  for (const r of catalog.religions) for (const col of r.collections) for (const it of col.items) if (it.work === work && it.id === book) return it;
+  return null;
+}
 function itemName(work, book) {
-  for (const r of catalog.religions) for (const col of r.collections) for (const it of col.items) if (it.work === work && it.id === book) return it.name;
-  return book;
+  return catalogItem(work, book)?.name ?? book;
+}
+/** How a reference is usually cited: "John 3:16", but a one-chapter work by its verse alone ("Isha Upanishad, verse 1";
+ *  the Gospel of Thomas by its saying: "Gospel of Thomas, Saying 3"). */
+function refTitle(work, book, name, chapter, verse) {
+  if (catalogItem(work, book)?.chapters === 1) return `${name}, ${work === "thomas" ? "Saying" : "verse"} ${verse}`;
+  return `${name} ${chapter}:${verse}`;
 }
 function votdClip(dateStr) {
   const [y, m, d] = dateStr.split("-").map(Number);
@@ -142,8 +151,7 @@ function votdClip(dateStr) {
     return [`${LANG[v.language] ?? v.language} · ${v.name}`, t, ["he", "ar"].includes(v.language) ? "rtl" : undefined];
   });
   const name = itemName(dv.work, dv.book).split(" · ")[0];
-  const single = ["quran", "gita", "dhammapada", "yoga-sutras", "thomas"].includes(dv.work);
-  return { name: `votd-${dateStr}`, kind: "cards", kicker: "Verse of the day", title: `${name} ${dv.chapter}:${dv.verse}`.replace(/^(The Quran|Bhagavad Gita|Dhammapada) /, single ? "$1 " : "$1 "), cards };
+  return { name: `votd-${dateStr}`, kind: "cards", kicker: "Verse of the day", title: refTitle(dv.work, dv.book, name, dv.chapter, dv.verse), cards };
 }
 
 for (const c of CLIPS) for (const [full, part] of c.excerpts ?? []) if (!full.includes(part)) throw new Error(`${c.name}: excerpt not found in source: ${part}`);
