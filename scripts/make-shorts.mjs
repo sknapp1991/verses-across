@@ -138,6 +138,8 @@ function itemName(work, book) {
  *  the Gospel of Thomas by its saying: "Gospel of Thomas, Saying 3"). */
 function refTitle(work, book, name, chapter, verse) {
   if (catalogItem(work, book)?.chapters === 1) return `${name}, ${work === "thomas" ? "Saying" : "verse"} ${verse}`;
+  const bk = name.match(/^(.*), Book (\d+)$/); // "Rig Veda, Book 10" hymn 129 verse 1 -> "Rig Veda 10.129.1", as it is cited
+  if (bk) return `${bk[1]} ${bk[2]}.${chapter}.${verse}`;
   return `${name} ${chapter}:${verse}`;
 }
 function votdClip(dateStr) {
