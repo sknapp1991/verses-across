@@ -11,8 +11,8 @@ import { hiddenNow, openPanel, openSettings } from "./ui-store";
 import { WIDE_QUERY } from "./settings";
 import { safeInternalPath } from "./helper/paths";
 import type { HelperAction, HighlightTarget } from "./helper/protocol";
-import { openSearch } from "@/components/search-panel";
-import { openTour } from "@/components/tour";
+// Search and the tour are loaded when used, not imported: tour.tsx → ai-chat.ts → this file → tour.tsx is a cycle that
+// broke the production build ("Cannot access 'C' before initialization" while prerendering).
 
 /** The app's router (set by the helper window, which has it); a full page load until then. */
 let navigate: ((href: string) => void) | null = null;
@@ -83,7 +83,7 @@ export function performAction(a: HelperAction, again = false): boolean {
             openPanel("plans");
             return true;
           case "search":
-            openSearch(a.query);
+            void import("@/components/search-panel").then((m) => m.openSearch(a.query));
             return true;
           case "groups":
             // Simple mode has no Study groups panel for a reader in no group: the page to find one instead
@@ -91,7 +91,7 @@ export function performAction(a: HelperAction, again = false): boolean {
             else openPanel("groups");
             return true;
           case "tour":
-            openTour();
+            void import("@/components/tour").then((m) => m.openTour());
             return true;
           case "themes":
             go("/themes");
