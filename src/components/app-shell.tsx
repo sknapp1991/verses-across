@@ -31,13 +31,14 @@ import { SettingsPanel } from "./settings-panel";
 import { DayFilledBuzz } from "./day-buzz";
 import { useModeSync, useSimpleHides } from "@/lib/mode";
 import { pageColor, setThemeColor } from "@/lib/theme-color";
+import { applyCustomLook, colourEditorOpen } from "@/lib/custom-look";
 
 /**
  * Keeps the <html> dark class in sync with the saved theme (and the OS when "system"), the browser bar's colour with the
  * look and its dark state (theme-color.ts), and the app's Zoom (--zoom).
  */
 function useThemeSync() {
-  const { theme, appZoom, uiPalette } = useSettings();
+  const { theme, appZoom, uiPalette, customTokens } = useSettings();
   usePaletteSync(); // the colour palette, html[data-palette] (settings.ts)
   useEffect(() => {
     const root = document.documentElement;
@@ -47,14 +48,16 @@ function useThemeSync() {
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const apply = () => {
+      if (colourEditorOpen()) return; // (the Custom colours editor owns the look while it is open)
       const dark = themeIsDark(theme, mq.matches, uiPalette);
       document.documentElement.classList.toggle("dark", dark);
-      setThemeColor(pageColor(uiPalette, dark));
+      applyCustomLook(uiPalette === "custom" && customTokens ? customTokens[dark ? "dark" : "light"] : null, dark);
+      setThemeColor(pageColor(uiPalette, dark, customTokens));
     };
     apply();
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);
-  }, [theme, uiPalette]);
+  }, [theme, uiPalette, customTokens]);
 }
 
 export function AppShell({ children }: { children: ReactNode }) {

@@ -1,5 +1,5 @@
 import { PREVIEW_COLORS } from "./palette-colors";
-import { UI_PALETTES, type UiPalette } from "./palette";
+import { PRESET_PALETTES, type UiPalette } from "./palette";
 
 /**
  * The browser bar's colour (<meta name="theme-color">) follows the page: the look (palette) and whether it shows dark.
@@ -9,8 +9,10 @@ import { UI_PALETTES, type UiPalette } from "./palette";
  * useThemeSync, theme-toggle.tsx). Safari 15 and newer, and Chrome on Android, colour their bars from it.
  */
 
-/** A look's page colour, light or dark (the generated swatch colours, palette-colors.ts). */
-export const pageColor = (p: UiPalette, dark: boolean): string => PREVIEW_COLORS[p][dark ? "dark" : "light"][0];
+/** A look's page colour, light or dark (the generated swatch colours, palette-colors.ts). Custom's is its own saved
+ * Background (settings.ts customTokens); without them, Classic's. */
+export const pageColor = (p: UiPalette, dark: boolean, custom?: { light: { paper?: string }; dark: { paper?: string } } | null): string =>
+  p === "custom" ? (custom?.[dark ? "dark" : "light"].paper ?? PREVIEW_COLORS.classic[dark ? "dark" : "light"][0]) : PREVIEW_COLORS[p][dark ? "dark" : "light"][0];
 
 /** Sets the live theme-color tag (made, first in <head>, when missing). Keep alike with THEME_COLOR_JS. */
 export function setThemeColor(color: string) {
@@ -25,10 +27,11 @@ export function setThemeColor(color: string) {
 }
 
 /**
- * For the pre-paint script: a JavaScript statement that sets the live tag. `p` names the palette's name and `d` the
- * dark boolean in that script; it never stops the rest of the script. Keep alike with setThemeColor.
+ * For the pre-paint script: a JavaScript statement that sets the live tag. `p` names the palette's name, `d` the
+ * dark boolean and `s` the parsed settings in that script (Custom's page is its saved Background); it never stops the
+ * rest of the script. Keep alike with setThemeColor.
  */
-export const themeColorJs = (p: string, d: string) => {
-  const colors = Object.fromEntries(UI_PALETTES.map((x) => [x, [pageColor(x, false), pageColor(x, true)]]));
-  return `try{var tc=${JSON.stringify(colors)}[${p}];if(tc){var tm=document.createElement("meta");tm.name="theme-color";tm.setAttribute("data-live","");tm.content=tc[${d}?1:0];document.head.prepend(tm)}}catch(e){}`;
+export const themeColorJs = (p: string, d: string, s: string) => {
+  const colors = Object.fromEntries(PRESET_PALETTES.map((x) => [x, [pageColor(x, false), pageColor(x, true)]]));
+  return `try{var tc=${p}==="custom"?[${s}.customTokens.light.paper,${s}.customTokens.dark.paper]:${JSON.stringify(colors)}[${p}];if(tc){var tm=document.createElement("meta");tm.name="theme-color";tm.setAttribute("data-live","");tm.content=tc[${d}?1:0];document.head.prepend(tm)}}catch(e){}`;
 };

@@ -13,6 +13,9 @@
  *    look has its CSS blocks, Night has no pure white, Classic's blocks are byte-for-byte as they were, the generated
  *    tokens are up to date with scripts/build-palettes.mts, and the Accent (startAccent, its pre-paint copy,
  *    html[data-accent], one CSS block per accent and mode)
+ *  - Dec 2, Custom (custom-palette.ts): the derivation (every token, strict hex, readable presets), hex validation,
+ *    "Fix contrast" converging, the shared OKLCH maths (oklch.ts) round-tripping, and the pre-paint script copying the
+ *    saved tokens onto <html> (no Accent over Custom, Classic when the tokens are missing)
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -23,6 +26,7 @@ import {
   isUiAccent,
   PALETTE_PREVIEW,
   paletteForcesDark,
+  PRESET_PALETTES,
   startAccent,
   startAccentJs,
   startPalette,
@@ -34,6 +38,35 @@ import {
 import { pageColor } from "../src/lib/theme-color";
 import { THEME_INIT_SCRIPT } from "../src/lib/theme-script";
 import { upToDate as palettesUpToDate } from "./build-palettes.mjs";
+import {
+  CHECKS,
+  checkSet,
+  checkTokens,
+  cleanCustomPalette,
+  cleanCustomTokens,
+  deriveAll,
+  deriveTokens,
+  fixContrast,
+  isDarkPage,
+  isHex,
+  parseHexInput,
+  PICK_KEYS,
+  presetPalette,
+  START_FROM,
+  TOKEN_KEYS,
+  type CustomSet,
+} from "../src/lib/custom-palette";
+import { hex, hexToOklch } from "../src/lib/oklch";
+
+function contrastOf(a: string, b: string) {
+  const lum = (h: string) =>
+    [1, 3, 5]
+      .map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+      .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const [x, y] = [lum(a), lum(b)];
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
 
 let failed = 0;
 let passed = 0;
@@ -50,13 +83,16 @@ function check(name: string, got: unknown, want: unknown) {
 check("first visit: warm", startPalette(null), "warm");
 check("saved before palettes (empty): classic", startPalette({}), "classic");
 check("saved before palettes (a theme): classic", startPalette({ theme: "dark" } as object), "classic");
-for (const p of UI_PALETTES) check(`saved ${p} wins`, startPalette({ uiPalette: p }), p);
+for (const p of PRESET_PALETTES) check(`saved ${p} wins`, startPalette({ uiPalette: p }), p);
+check("saved custom with tokens wins", startPalette({ uiPalette: "custom", customTokens: { light: {}, dark: {} } }), "custom");
+check("saved custom without tokens: classic", startPalette({ uiPalette: "custom" }), "classic");
+check("saved custom with half the tokens: classic", startPalette({ uiPalette: "custom", customTokens: { light: {} } }), "classic");
 check("saved junk: classic", startPalette({ uiPalette: "neon" }), "classic");
 check("saved null: classic", startPalette({ uiPalette: null }), "classic");
 
 /* ---------- the pre-paint copy agrees ---------- */
 const js = (raw: string | null) => new Function("r", "s", `return ${startPaletteJs("r", "s")};`)(raw, JSON.parse(raw || "{}")) as string;
-const raws: (string | null)[] = [null, "{}", '{"theme":"dark"}', '{"uiPalette":"warm"}', '{"uiPalette":"calm"}', '{"uiPalette":"classic"}', '{"uiPalette":"sepia"}', '{"uiPalette":"night"}', '{"uiPalette":"neon"}', '{"uiPalette":3}', '{"uiPalette":"indexOf"}', '{"uiMode":"simple","tabs":[]}'];
+const raws: (string | null)[] = [null, "{}", '{"uiPalette":"custom"}', '{"uiPalette":"custom","customTokens":{"light":{},"dark":{}}}', '{"uiPalette":"custom","customTokens":{"light":"x","dark":{}}}', '{"uiPalette":"custom","customTokens":null}', '{"theme":"dark"}', '{"uiPalette":"warm"}', '{"uiPalette":"calm"}', '{"uiPalette":"classic"}', '{"uiPalette":"sepia"}', '{"uiPalette":"night"}', '{"uiPalette":"neon"}', '{"uiPalette":3}', '{"uiPalette":"indexOf"}', '{"uiMode":"simple","tabs":[]}'];
 for (const raw of raws) check(`pre-paint agrees: ${raw}`, js(raw), startPalette(raw ? JSON.parse(raw) : null));
 
 /* ---------- the whole pre-paint script ---------- */
@@ -64,10 +100,12 @@ function runPrePaint(saved: string | null, osDark = false) {
   const attrs: Record<string, string> = {};
   const classes = new Set<string>();
   const store: Record<string, string> = saved == null ? {} : { "gs:settings:v1": saved };
+  lastStyle = {};
+  const style = { setProperty: (k: string, v: string) => (lastStyle[k] = v), colorScheme: "" };
   const documentElement = {
     classList: { toggle: (c: string, on: boolean) => (on ? classes.add(c) : classes.delete(c)) },
     setAttribute: (k: string, v: string) => (attrs[k] = v),
-    style: { setProperty: () => {} },
+    style,
   };
   const metas: { name: string; content: string; attrs: Record<string, string> }[] = [];
   const head = { prepend: (m: (typeof metas)[number]) => metas.unshift(m) };
@@ -80,11 +118,13 @@ function runPrePaint(saved: string | null, osDark = false) {
     document: { documentElement, head, createElement },
   };
   new Function(...Object.keys(env), THEME_INIT_SCRIPT)(...Object.values(env));
+  if (style.colorScheme) lastStyle["color-scheme"] = style.colorScheme;
   const live = metas.find((m) => m.name === "theme-color" && "data-live" in m.attrs);
   lastThemeColor = live ? live.content : null;
   return { palette: attrs["data-palette"] ?? null, dark: classes.has("dark"), ...(attrs["data-accent"] ? { accent: attrs["data-accent"] } : {}) };
 }
 let lastThemeColor: string | null = null;
+let lastStyle: Record<string, string> = {};
 check("pre-paint: first visit", runPrePaint(null), { palette: "warm", dark: false });
 check("pre-paint: first visit, OS dark", runPrePaint(null, true), { palette: "warm", dark: true });
 check("pre-paint: existing reader", runPrePaint('{"theme":"light","fontSize":20}'), { palette: "classic", dark: false });
@@ -97,7 +137,8 @@ check("pre-paint string sets data-palette", /setAttribute\("data-palette",/.test
 check("pre-paint string: palette right after the dark class", THEME_INIT_SCRIPT.indexOf('toggle("dark",d)') < THEME_INIT_SCRIPT.indexOf("data-palette"), true);
 
 /* ---------- five looks (Dec 2) ---------- */
-check("five looks, in order", UI_PALETTES, ["warm", "calm", "classic", "sepia", "night"]);
+check("five preset looks, in order", PRESET_PALETTES, ["warm", "calm", "classic", "sepia", "night"]);
+check("then Custom", UI_PALETTES, ["warm", "calm", "classic", "sepia", "night", "custom"]);
 for (const p of UI_PALETTES) check(`${p} has a preview`, PALETTE_PREVIEW[p].light.length === 4 && PALETTE_PREVIEW[p].dark.length === 4, true);
 check("only Night forces dark", UI_PALETTES.filter(paletteForcesDark), ["night"]);
 check("pre-paint: saved sepia, light", runPrePaint('{"uiPalette":"sepia","theme":"light"}', true), { palette: "sepia", dark: false });
@@ -186,6 +227,100 @@ check("Classic unchanged since it shipped", classicBlocks(css) === classicBlocks
 // the generated tokens match their source
 check("build-palettes.mts output is up to date", palettesUpToDate(), true);
 check("tags are two letters and unique", tags.every((t) => /^[A-Z][a-z]$/.test(t)) && new Set(tags).size === tags.length, true);
+
+/* ---------- Custom (Dec 2) ---------- */
+// the shared OKLCH maths round-trips every preset colour and some edge colours
+const roundTrip = ["#000000", "#ffffff", "#7f7f7f", "#ff0000", "#00ff00", "#0000ff", "#123456", ...START_FROM.flatMap(({ id }) => [...Object.values(presetPalette(id).light), ...Object.values(presetPalette(id).dark)])];
+check("oklch round-trips", roundTrip.filter((x) => hex(hexToOklch(x)) !== x), []);
+
+// hex validation
+check("isHex: #rrggbb", [isHex("#a1b2c3"), isHex("#000000")], [true, true]);
+check("isHex: strict", ["#A1B2C3", "#abc", "a1b2c3", "#a1b2c3 ", "#a1b2cg", "", null, 0xffffff, "#a1b2c3d4", "red", "url(x)"].map(isHex), Array(11).fill(false));
+check("parseHexInput: forgiving typing", ["#ABC", "abc", "aabbcc", " #AABBCC ", "#12345", "xyz", "#1234567", ""].map(parseHexInput), ["#aabbcc", "#aabbcc", "#aabbcc", "#aabbcc", null, null, null, null]);
+const good = presetPalette("warm");
+check("cleanCustomPalette keeps a good one", cleanCustomPalette(good), good);
+check("cleanCustomPalette drops extra keys", cleanCustomPalette({ light: { ...good.light, evil: "x" }, dark: good.dark }), good);
+for (const [name, bad] of [
+  ["null", null],
+  ["a string", "warm"],
+  ["no dark", { light: good.light }],
+  ["a missing pick", { light: { ...good.light, glow: undefined }, dark: good.dark }],
+  ["an upper-case hex", { light: { ...good.light, ink: "#FFFFFF" }, dark: good.dark }],
+  ["a short hex", { light: good.light, dark: { ...good.dark, paper: "#000" } }],
+  ["a CSS injection", { light: { ...good.light, accent: "#000000;background:url(x)" }, dark: good.dark }],
+] as const)
+  check(`cleanCustomPalette rejects ${name}`, cleanCustomPalette(bad), null);
+const all = deriveAll(good);
+check("cleanCustomTokens keeps derived tokens", cleanCustomTokens(all), all);
+check("cleanCustomTokens rejects a missing token", cleanCustomTokens({ light: { ...all.light, "t-wine": undefined }, dark: all.dark }), null);
+check("cleanCustomTokens rejects a bad value", cleanCustomTokens({ light: all.light, dark: { ...all.dark, ink: "red" } }), null);
+
+// the derivation: every token, strict hex, the picks kept as picked; every preset's colours read (Classic's light
+// accent as link text is its known shortfall, check-contrast.mts)
+for (const { id } of START_FROM)
+  for (const m of ["light", "dark"] as const) {
+    const set = presetPalette(id)[m];
+    const t = deriveTokens(set);
+    check(`derive ${id} ${m}: every token`, TOKEN_KEYS.filter((k) => !isHex(t[k])), []);
+    check(`derive ${id} ${m}: picks kept`, PICK_KEYS.map((k) => t[k]), PICK_KEYS.map((k) => set[k]));
+    check(`derive ${id} ${m}: dark page detected`, isDarkPage(set.paper), m === "dark" || id === "night");
+    const fails = checkTokens(t).filter((r) => !r.pass).map((r) => r.id);
+    check(`derive ${id} ${m}: readable`, fails, id === "classic" && m === "light" ? ["links"] : []);
+  }
+check("derive: deterministic", deriveTokens(good.light), deriveTokens({ ...good.light }));
+const wt = deriveTokens(good.light);
+check("derive: grey text sits between the text and faint", contrastOf(wt.ink, wt.paper) > contrastOf(wt.muted, wt.paper) && contrastOf(wt.muted, wt.paper) > contrastOf(wt.faint, wt.paper), true);
+check("derive: a dark background gets light grey text", isDarkPage(deriveTokens({ paper: "#101820", ink: "#e8e8e8", accent: "#66aaff", panel: "#18222c", glow: "#ffaa33" }).faint), false);
+check("CHECKS name the key pairs", CHECKS.map((c) => c.label), ["Text", "Text on Cards", "Grey text", "Faint text", "Links", "Accent text", "Button labels", "Highlights", "Highlighted text"]);
+check("check: hard to read is caught", checkSet({ ...good.light, panel: "#333333" }).filter((r) => !r.pass).map((r) => r.label).includes("Text on Cards"), true);
+
+// "Fix contrast" converges: nasty sets and seeded random ones all end readable; a fixed pick keeps its hue
+const nasty: CustomSet[] = [
+  { ...good.light, ink: "#cccccc" },
+  { ...good.light, panel: "#333333" },
+  { ...good.light, accent: "#ffff00" },
+  { paper: "#808080", ink: "#7f7f7f", accent: "#808080", panel: "#828282", glow: "#808080" },
+  { paper: "#000000", ink: "#111111", accent: "#000033", panel: "#000000", glow: "#111100" },
+  { paper: "#ffffff", ink: "#ffffff", accent: "#ffffff", panel: "#ffffff", glow: "#ffffff" },
+  { paper: "#ff0000", ink: "#00ff00", accent: "#0000ff", panel: "#ffff00", glow: "#00ffff" },
+];
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const rh = () => "#" + [0, 0, 0].map(() => Math.floor(rnd() * 256).toString(16).padStart(2, "0")).join("");
+for (let i = 0; i < 60; i++) nasty.push({ paper: rh(), ink: rh(), accent: rh(), panel: rh(), glow: rh() });
+const unfixed = nasty.filter((s) => checkSet(fixContrast(s)).some((r) => !r.pass));
+check("fix contrast: every set ends readable", unfixed, []);
+check("fix contrast: a readable set is left alone", fixContrast(good.light), good.light);
+const hueDrift = nasty.flatMap((s) => {
+  const f = fixContrast(s);
+  return PICK_KEYS.filter((k) => f[k] !== s[k] && hexToOklch(s[k])[1] > 0.05 && hexToOklch(f[k])[1] > 0.05).filter((k) => {
+    const d = Math.abs(hexToOklch(s[k])[2] - hexToOklch(f[k])[2]);
+    return Math.min(d, 360 - d) > 12;
+  });
+});
+check("fix contrast: hues kept", hueDrift, []);
+check("fix contrast: Text on Cards moves the cards", (() => {
+  const f = fixContrast({ ...good.light, panel: "#333333" });
+  return [f.ink, f.paper, f.panel !== "#333333"];
+})(), [good.light.ink, good.light.paper, true]);
+
+// the pre-paint script: Custom copies the saved tokens for the mode onto <html>, sets no Accent, colours the bar
+const savedCustom = (extra: object = {}) => JSON.stringify({ uiPalette: "custom", customPalette: good, customTokens: all, uiAccent: "wine", ...extra });
+const vars = (t: Record<string, string>) => Object.fromEntries(TOKEN_KEYS.map((k) => [`--${k}`, t[k]]));
+check("pre-paint custom, light", runPrePaint(savedCustom({ theme: "light" })), { palette: "custom", dark: false });
+check("pre-paint custom, light: tokens on <html>", lastStyle, { ...vars(all.light), "color-scheme": "light" });
+check("pre-paint custom, light: browser bar", lastThemeColor, all.light.paper);
+check("pre-paint custom, system dark", runPrePaint(savedCustom(), true), { palette: "custom", dark: true });
+check("pre-paint custom, dark: tokens on <html>", lastStyle, { ...vars(all.dark), "color-scheme": "dark" });
+check("pre-paint custom, dark: browser bar", lastThemeColor, all.dark.paper);
+check("pre-paint custom without tokens: classic, nothing inline", [runPrePaint('{"uiPalette":"custom","theme":"light"}'), lastStyle], [{ palette: "classic", dark: false }, {}]);
+runPrePaint(savedCustom({ theme: "light", customTokens: { light: { ink: "red;x", "bad key!": "#000000", paper: "#ffffff" }, dark: {} } }));
+check("pre-paint custom: only clean keys and hex values", lastStyle, { "--paper": "#ffffff", "color-scheme": "light" });
+check("pre-paint: a preset sets nothing inline", [runPrePaint('{"uiPalette":"warm"}'), lastStyle], [{ palette: "warm", dark: false }, {}]);
+check("pre-paint string: custom tokens inline", /setProperty\("--"\+k/.test(THEME_INIT_SCRIPT), true);
+// globals.css shows the tradition dots and tiles with Custom too
+check("custom shows tradition tags", css.includes('html[data-palette="custom"] .trad-tag'), true);
+check("custom shows the Explore row", css.includes(':not([data-palette="custom"]) .trad-explore'), true);
 
 console.log(`${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);

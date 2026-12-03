@@ -4,6 +4,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { themeIsDark, updateSettings, useMediaQuery, usePaletteSync, useSettings } from "@/lib/settings";
 import { paletteForcesDark } from "@/lib/palette";
 import { pageColor, setThemeColor } from "@/lib/theme-color";
+import { applyCustomLook } from "@/lib/custom-look";
 import { MoonIcon, SunIcon } from "./icons";
 
 /**
@@ -17,7 +18,7 @@ import { MoonIcon, SunIcon } from "./icons";
 const noop = () => () => {};
 export function ThemeToggle() {
   const mounted = useSyncExternalStore(noop, () => true, () => false);
-  const { theme, uiPalette } = useSettings();
+  const { theme, uiPalette, customTokens } = useSettings();
   const osDark = useMediaQuery("(prefers-color-scheme: dark)");
   const dark = themeIsDark(theme, osDark, uiPalette);
   const night = paletteForcesDark(uiPalette); // the Night look is always dark: the button says so and does nothing
@@ -25,8 +26,9 @@ export function ThemeToggle() {
   useEffect(() => {
     if (!mounted) return;
     document.documentElement.classList.toggle("dark", dark);
-    setThemeColor(pageColor(uiPalette, dark)); // (the browser bar, theme-color.ts)
-  }, [mounted, dark, uiPalette]);
+    applyCustomLook(uiPalette === "custom" && customTokens ? customTokens[dark ? "dark" : "light"] : null, dark); // (the Custom look, custom-look.ts)
+    setThemeColor(pageColor(uiPalette, dark, customTokens)); // (the browser bar, theme-color.ts)
+  }, [mounted, dark, uiPalette, customTokens]);
   const label = night ? "The Night look is always dark" : dark ? "Switch to light mode" : "Switch to dark mode";
   return (
     <button

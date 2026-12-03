@@ -18,3 +18,12 @@ export const ACCENT_COLORS = {
   amber: {light: "#925600", dark: "#f4a95a"},
   slate: {light: "#55657b", dark: "#aabbd0"},
 } as const;
+
+/** Per look, light and dark: the five colours the Custom look's editor starts from (custom-palette.ts). */
+export const PRESET_PICKS = {
+  classic: {light: {"paper":"#fbfaf7", "ink":"#1f1d1a", "accent":"#b45309", "panel":"#f3f1ec", "glow":"#b45309"}, dark: {"paper":"#15130f", "ink":"#ece7de", "accent":"#f59e0b", "panel":"#1c1a16", "glow":"#f59e0b"}},
+  warm: {light: {"paper":"#fbf7f0", "ink":"#221e18", "accent":"#00767b", "panel":"#f3ece0", "glow":"#bf6200"}, dark: {"paper":"#15120e", "ink":"#e5dfd6", "accent":"#44c0b3", "panel":"#1d1914", "glow":"#dc8e12"}},
+  calm: {light: {"paper":"#f9f9f8", "ink":"#1b1d21", "accent":"#5b5ae1", "panel":"#f0f0ee", "glow":"#c26300"}, dark: {"paper":"#0e0f12", "ink":"#e2e4e8", "accent":"#a0a9f5", "panel":"#151619", "glow":"#d08d45"}},
+  sepia: {light: {"paper":"#f6ecd7", "ink":"#3d2e22", "accent":"#9b4829", "panel":"#efe2cb", "glow":"#a46700"}, dark: {"paper":"#2d261e", "ink":"#d4c8b4", "accent":"#ffc39a", "panel":"#362d24", "glow":"#e7af5c"}},
+  night: {light: {"paper":"#000000", "ink":"#d8d4cc", "accent":"#6cadcc", "panel":"#0f0e0d", "glow":"#c38b45"}, dark: {"paper":"#000000", "ink":"#d8d4cc", "accent":"#6cadcc", "panel":"#0f0e0d", "glow":"#c38b45"}},
+} as const;

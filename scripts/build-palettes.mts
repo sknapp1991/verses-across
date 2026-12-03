@@ -21,72 +21,9 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-
-/* ---------- colour maths ---------- */
-
-type Lch = readonly [number, number, number]; // OKLCH: L 0..1, C, h degrees
-
-function oklchToLinear([L, C, h]: Lch): [number, number, number] {
-  const a = C * Math.cos((h * Math.PI) / 180);
-  const b = C * Math.sin((h * Math.PI) / 180);
-  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  return [
-    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
-  ];
-}
-const inGamut = (rgb: number[]) => rgb.every((v) => v >= -1e-5 && v <= 1 + 1e-5);
-const encode = (v: number) => {
-  const x = Math.min(1, Math.max(0, v));
-  return x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055;
-};
-
-/** OKLCH -> #rrggbb; out of gamut, the chroma is lowered (bisection) until it fits, keeping L and h. */
-function hex(c: Lch): string {
-  const [L, C, h] = c;
-  let rgb = oklchToLinear(c);
-  if (!inGamut(rgb)) {
-    let lo = 0,
-      hi = C;
-    for (let i = 0; i < 30; i++) {
-      const mid = (lo + hi) / 2;
-      if (inGamut(oklchToLinear([L, mid, h]))) lo = mid;
-      else hi = mid;
-    }
-    rgb = oklchToLinear([L, lo, h]);
-  }
-  return "#" + rgb.map((v) => Math.round(encode(v) * 255).toString(16).padStart(2, "0")).join("");
-}
-
-/** WCAG 2 relative luminance and contrast ratio, on the final hex. */
-function lum(h: string) {
-  return [1, 3, 5]
-    .map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
-    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
-    .reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
-}
-export function contrast(a: string, b: string) {
-  const x = lum(a),
-    y = lum(b);
-  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
-}
-const passes = (c: string, against: string[], min: number) => against.every((b) => contrast(c, b) >= min);
-
-/**
- * The lightness that first meets `ok`: `toward` "dark" walks L down from 0.99 (text on a light page: the lightest
- * passing value), "light" walks up from 0.05 (text on a dark page: the dimmest passing value). Returns L and the hex.
- */
-function solve(h: number, C: number, toward: "dark" | "light", ok: (hx: string) => boolean): { L: number; hex: string } {
-  for (let i = 0; i <= 940; i++) {
-    const L = toward === "dark" ? 0.99 - i * 0.001 : 0.05 + i * 0.001;
-    const hx = hex([L, C, h]);
-    if (ok(hx)) return { L, hex: hx };
-  }
-  throw new Error(`no lightness passes for hue ${h}, chroma ${C}`);
-}
+// the colour maths (OKLCH, WCAG contrast, the lightness solver) is shared with the Custom look's editor in the browser
+import { contrast, hex, lum, passes, solve, type Lch } from "../src/lib/oklch";
+export { contrast };
 
 /* ---------- the looks ---------- */
 
@@ -413,6 +350,10 @@ const preview: Record<string, { light: Four; dark: Four }> = {
   classic: { light: [classicLight.paper, classicLight.accent, classicLight.trad, classicLight.heard], dark: [classicDark.paper, classicDark.accent, classicDark.trad, classicDark.heard] },
 };
 for (const [id, b] of Object.entries(built)) preview[id] = { light: four(b.light ?? b.dark), dark: four(b.dark) };
+// "Start from" in the Custom look's editor (custom-palette.ts): each look's five picks, light and dark
+const picks = (t: Record<string, string>) => ({ paper: t.paper, ink: t.ink, accent: t.accent, panel: t.panel, glow: t.glow });
+const presetPicks: Record<string, { light: ReturnType<typeof picks>; dark: ReturnType<typeof picks> }> = { classic: { light: picks(classicLight), dark: picks(classicDark) } };
+for (const [id, b] of Object.entries(built)) presetPicks[id] = { light: picks(b.light ?? b.dark), dark: picks(b.dark) };
 const swatch = Object.fromEntries(Object.entries(accents).map(([id, a]) => [id, { light: a.light.accent, dark: a.dark.accent }]));
 /** One entry per line: `{\n  key: value,\n}` */
 const lines = (o: Record<string, unknown>) => `{\n${Object.entries(o).map(([k, v]) => `  ${k}: ${JSON.stringify(v).replace(/"(light|dark)":/g, "$1: ").replace(/,/g, ", ")},`).join("\n")}\n}`;
@@ -421,7 +362,9 @@ const ts =
   "/** Per look, light and dark: page, accent, and two tradition dots (Classic: its two bar colours). */\n" +
   `export const PREVIEW_COLORS = ${lines(preview)} as const;\n\n` +
   "/** Per accent, its colour in light and dark. */\n" +
-  `export const ACCENT_COLORS = ${lines(swatch)} as const;\n`;
+  `export const ACCENT_COLORS = ${lines(swatch)} as const;\n\n` +
+  "/** Per look, light and dark: the five colours the Custom look's editor starts from (custom-palette.ts). */\n" +
+  `export const PRESET_PICKS = ${lines(presetPicks)} as const;\n`;
 const TS_PATH = new URL("../src/lib/palette-colors.ts", import.meta.url);
 
 /** Whether globals.css and palette-colors.ts hold what this script would write. */

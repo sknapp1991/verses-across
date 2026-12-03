@@ -7,6 +7,7 @@ import { resumeRuleJs } from "@/lib/simple-home";
 import { DomainMove } from "@/components/domain-move";
 import { OfflineSupport } from "@/components/offline";
 import { FeedbackHost } from "@/components/feedback-dialog";
+import { CustomColoursHost } from "@/components/custom-colours";
 import { NavSteps } from "@/components/nav-steps";
 import { StudyLabThemeToggle } from "@/components/theme-toggle";
 import "./globals.css";
@@ -106,6 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {SITE_SIDE === "scriptures" && <StudyLabThemeToggle />}
         {children}
         <FeedbackHost />
+        <CustomColoursHost />
       </body>
     </html>
   );

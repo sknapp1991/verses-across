@@ -37,6 +37,7 @@ import { sideOfWork } from "@/lib/side";
 import { setMode, useMode } from "@/lib/mode";
 import { pickOneVersion } from "@/lib/mode-versions";
 import { effectiveOpenOn } from "@/lib/simple-home";
+import { openCustomColours } from "./custom-colours";
 import { ACCENT_NAMES, ACCENT_SWATCH, PALETTE_PREVIEW, paletteForcesDark, UI_ACCENTS, UI_PALETTES, type UiAccent, type UiPalette } from "@/lib/palette";
 
 /** An on/off switch (a sliding pill), used for the yes/no settings. */
@@ -1243,12 +1244,22 @@ function OpenOnControl() {
 /** A palette's tiny preview (palette.ts PALETTE_PREVIEW): its page colour, its accent and two tradition dots, light or
  * dark as the site shows now. Fixed colours, so each swatch shows its own palette whatever is in use. */
 export function PaletteSwatch({ p }: { p: UiPalette }) {
-  const { light, dark } = PALETTE_PREVIEW[p];
+  const { customPalette } = useSettings();
+  // Custom shows the reader's own colours once saved (page, button, highlight, card), with a pencil badge
+  const own = p === "custom" && customPalette;
+  const { light, dark } = own
+    ? { light: [customPalette.light.paper, customPalette.light.accent, customPalette.light.glow, customPalette.light.panel], dark: [customPalette.dark.paper, customPalette.dark.accent, customPalette.dark.glow, customPalette.dark.panel] }
+    : PALETTE_PREVIEW[p];
   const box = (c: readonly string[], cls: string) => (
-    <span aria-hidden="true" className={`${cls} h-7 w-14 shrink-0 items-center justify-center gap-1 rounded-md ring-1 ring-line`} style={{ background: c[0] }}>
+    <span aria-hidden="true" className={`${cls} relative h-7 w-14 shrink-0 items-center justify-center gap-1 rounded-md ring-1 ring-line`} style={{ background: c[0] }}>
       <span className="h-2.5 w-4 rounded-full" style={{ background: c[1] }} />
       <span className="h-2 w-2 rounded-full" style={{ background: c[2] }} />
       <span className="h-2 w-2 rounded-full" style={{ background: c[3] }} />
+      {p === "custom" && (
+        <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-ink text-paper ring-1 ring-paper">
+          <PencilIcon width={10} height={10} strokeWidth={2.4} />
+        </span>
+      )}
     </span>
   );
   return (
@@ -1259,10 +1270,12 @@ export function PaletteSwatch({ p }: { p: UiPalette }) {
   );
 }
 
-/** Warm, Calm, Classic, Sepia and Night as swatch buttons (RadioPills: one tab stop, arrow keys). A pick shows at once.
- * Three to a row in a narrow panel, all five in one row where there is room (a container query). */
+/** Warm, Calm, Classic, Sepia, Night and Custom as swatch buttons (RadioPills: one tab stop, arrow keys). A pick shows
+ * at once. Custom switches at once when it has saved colours (tapping it again, or "Edit colours", opens its editor,
+ * custom-colours.tsx); with none saved it opens the editor, and is chosen when the editor saves. Three to a row in a narrow
+ * panel, all six in one row where there is room (a container query). */
 export function ColourSwatches({ labelledBy }: { labelledBy: string }) {
-  const { uiPalette } = useSettings();
+  const { uiPalette, customPalette } = useSettings();
   return (
     <div className="@container">
     <RadioPills
@@ -1278,8 +1291,8 @@ export function ColourSwatches({ labelledBy }: { labelledBy: string }) {
             </span>,
           ] as const,
       )}
-      onPick={setPalette}
-      className="grid-cols-3 @[26rem]:grid-cols-5"
+      onPick={(p) => (p === "custom" && (!customPalette || uiPalette === "custom") ? openCustomColours() : setPalette(p))}
+      className="grid-cols-3 @[30rem]:grid-cols-6"
       pillClassName="min-h-11 px-1 text-sm"
     />
     </div>
@@ -1329,13 +1342,25 @@ export function ColoursControl({ showLabel = true }: { showLabel?: boolean }) {
         Colours
       </span>
       <ColourSwatches labelledBy={id} />
-      <p className="px-1 text-xs text-faint">{PALETTE_PREVIEW[uiPalette].hint}.</p>
-      <div className="space-y-1 pt-1">
-        <span id={accentId} className="block px-1 text-xs font-medium text-muted">
-          Accent{uiAccent === "auto" ? ": Auto (the look's own)" : `: ${ACCENT_NAMES[uiAccent]}`}
-        </span>
-        <AccentSwatches labelledBy={accentId} />
-      </div>
+      {uiPalette === "custom" ? (
+        <div className="flex flex-wrap items-center gap-x-2 px-1">
+          <p className="text-xs text-faint">Your own colours.</p>
+          <button type="button" onClick={openCustomColours} className="flex min-h-11 items-center gap-1 text-sm font-medium text-accent underline-offset-2 hover:underline">
+            <PencilIcon width={14} height={14} /> Edit colours
+          </button>
+        </div>
+      ) : (
+        <>
+          <p className="px-1 text-xs text-faint">{PALETTE_PREVIEW[uiPalette].hint}.</p>
+          {/* (Custom has no Accent row: its accent is one of its own picks) */}
+          <div className="space-y-1 pt-1">
+            <span id={accentId} className="block px-1 text-xs font-medium text-muted">
+              Accent{uiAccent === "auto" ? ": Auto (the look's own)" : `: ${ACCENT_NAMES[uiAccent]}`}
+            </span>
+            <AccentSwatches labelledBy={accentId} />
+          </div>
+        </>
+      )}
     </div>
   );
 }

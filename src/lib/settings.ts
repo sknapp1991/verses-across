@@ -10,6 +10,7 @@ import { touch } from "./stamps";
 import { deviceMode, startMode, type OpenOn, type UiMode } from "./simple-home";
 import { coloursNewsDue, paletteForcesDark, startAccent, startPalette, type UiAccent, type UiPalette } from "./palette";
 import { cleanChoice, scripturesCardDue } from "./my-scriptures";
+import { cleanCustomPalette, cleanCustomTokens, deriveAll, type CustomPalette, type CustomTokens } from "./custom-palette";
 
 export type ViewMode = "column" | "stacked";
 export type Theme = "light" | "dark" | "system";
@@ -173,6 +174,13 @@ export type Settings = {
    * the palette. Read before the first paint too (theme-script.ts sets html[data-accent]; Auto sets none).
    */
   uiAccent: UiAccent;
+  /**
+   * The Custom look's own colours (Dec 2, custom-palette.ts): five picks for light and five for dark, each strictly
+   * #rrggbb; null until the reader saves one. Per device, like the palette.
+   */
+  customPalette: CustomPalette | null;
+  /** Every token derived from customPalette, light and dark, kept beside it so the pre-paint script only copies it. */
+  customTokens: CustomTokens | null;
   /** The one-time "New: choose your colours" card (colours-news.tsx) has been seen or isn't for this reader. Per device. */
   coloursNewsSeen: boolean;
   /**
@@ -268,6 +276,8 @@ const DEFAULTS: Settings = {
   openOn: null,
   uiPalette: "warm",
   uiAccent: "auto",
+  customPalette: null,
+  customTokens: null,
   coloursNewsSeen: true,
   myScriptures: [],
   scripturesAsked: true,
@@ -288,6 +298,18 @@ function firstVisitMode(): UiMode {
   } catch {
     return "advanced";
   }
+}
+
+/**
+ * The look and Custom's colours from saved settings: the picks are validated strictly; the stored tokens are used when
+ * every one is valid, else derived again from the picks. Custom without valid picks falls back to Classic (as the
+ * pre-paint script does when the tokens are missing).
+ */
+function readCustom(p: Partial<Settings>): Pick<Settings, "uiPalette" | "customPalette" | "customTokens"> {
+  const customPalette = cleanCustomPalette(p.customPalette);
+  const customTokens = customPalette ? (cleanCustomTokens(p.customTokens) ?? deriveAll(customPalette)) : null;
+  const uiPalette = startPalette(p);
+  return { uiPalette: uiPalette === "custom" && !customPalette ? "classic" : uiPalette, customPalette, customTokens };
 }
 
 let current: Settings | null = null;
@@ -356,7 +378,7 @@ function read(): Settings {
       activeSetup: typeof p.activeSetup === "string" ? p.activeSetup : null,
       uiMode: startMode(p, "advanced"),
       openOn: (["home", "resume"] as const).find((x) => x === (p as { openOn?: unknown }).openOn) ?? null,
-      uiPalette: startPalette(p),
+      ...readCustom(p),
       uiAccent: startAccent(p),
       coloursNewsSeen: !coloursNewsDue(p),
       myScriptures: cleanChoice((p as { myScriptures?: unknown }).myScriptures),
@@ -397,6 +419,16 @@ export function updateSettings(patch: Partial<Settings>, fromSync = false) {
 /** Picks a colour palette; picking one anywhere also counts as having seen the "choose your colours" card. */
 export function setPalette(uiPalette: UiPalette) {
   updateSettings({ uiPalette, coloursNewsSeen: true });
+}
+
+/** Saves the Custom look's colours (and their derived tokens) and switches to it. */
+export function setCustomPalette(customPalette: CustomPalette) {
+  updateSettings({ customPalette, customTokens: deriveAll(customPalette), uiPalette: "custom", coloursNewsSeen: true });
+}
+/** Deletes the Custom look's colours; if Custom was on, the look goes back to Warm. */
+export function deleteCustomPalette() {
+  const s = snapshot();
+  updateSettings({ customPalette: null, customTokens: null, ...(s.uiPalette === "custom" ? { uiPalette: "warm" as const } : {}) });
 }
 
 /** Picks an Accent ("auto" = the look's own). */
@@ -443,9 +475,10 @@ export function usePaletteSync() {
   }, [mounted, uiPalette]);
   useEffect(() => {
     if (!mounted) return;
-    if (uiAccent === "auto") document.documentElement.removeAttribute("data-accent");
+    // (Custom's accent is one of its own picks: no Accent layer over it)
+    if (uiAccent === "auto" || uiPalette === "custom") document.documentElement.removeAttribute("data-accent");
     else document.documentElement.setAttribute("data-accent", uiAccent);
-  }, [mounted, uiAccent]);
+  }, [mounted, uiAccent, uiPalette]);
 }
 
 const mediaSubscribers = new Map<string, (l: () => void) => () => void>();

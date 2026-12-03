@@ -20,9 +20,20 @@
 
 import { ACCENT_COLORS, PREVIEW_COLORS } from "./palette-colors";
 
-export type UiPalette = "warm" | "calm" | "classic" | "sepia" | "night";
-export const UI_PALETTES: readonly UiPalette[] = ["warm", "calm", "classic", "sepia", "night"];
+export type PresetPalette = "warm" | "calm" | "classic" | "sepia" | "night";
+/** Custom (Dec 2, custom-palette.ts): the reader's own five colours per mode, the rest derived; its tokens are set
+ * inline on <html> (they win over every look's CSS block). */
+export type UiPalette = PresetPalette | "custom";
+/** The five built-in looks (each has CSS blocks and generated swatch colours). */
+export const PRESET_PALETTES: readonly PresetPalette[] = ["warm", "calm", "classic", "sepia", "night"];
+export const UI_PALETTES: readonly UiPalette[] = [...PRESET_PALETTES, "custom"];
 export const isUiPalette = (v: unknown): v is UiPalette => typeof v === "string" && (UI_PALETTES as readonly string[]).includes(v);
+export const isPresetPalette = (v: unknown): v is PresetPalette => typeof v === "string" && (PRESET_PALETTES as readonly string[]).includes(v);
+/** Whether saved settings carry Custom's derived tokens (a light and a dark map): Custom without them falls back. */
+const hasCustomTokens = (v: unknown) => {
+  const t = v as { light?: unknown; dark?: unknown } | null | undefined;
+  return !!t && typeof t === "object" && !!t.light && typeof t.light === "object" && !!t.dark && typeof t.dark === "object";
+};
 /** Night is always dark: the light/dark choice is ignored while it is on. */
 export const paletteForcesDark = (p: UiPalette | null | undefined) => p === "night";
 
@@ -31,8 +42,10 @@ export const paletteForcesDark = (p: UiPalette | null | undefined) => p === "nig
  * device (a first visit: Warm). Saved settings without a palette are from before palettes existed (Dec 1): that
  * reader keeps the look they know (Classic). A saved palette always wins.
  */
-export function startPalette(saved: { uiPalette?: unknown } | null): UiPalette {
+export function startPalette(saved: { uiPalette?: unknown; customTokens?: unknown } | null): UiPalette {
   if (!saved) return "warm";
+  // Custom needs its saved tokens; without them (a broken save) the look falls back to Classic, as for junk
+  if (saved.uiPalette === "custom") return hasCustomTokens(saved.customTokens) ? "custom" : "classic";
   return isUiPalette(saved.uiPalette) ? saved.uiPalette : "classic";
 }
 /**
@@ -40,7 +53,7 @@ export function startPalette(saved: { uiPalette?: unknown } | null): UiPalette {
  * string (null on a first visit), `s` the parsed settings. Keep it alike with startPalette (the test runs both).
  */
 export const startPaletteJs = (raw: string, s: string) =>
-  `(${raw}?(${JSON.stringify(UI_PALETTES)}.indexOf(${s}.uiPalette)>=0?${s}.uiPalette:"classic"):"warm")`;
+  `(${raw}?(${s}.uiPalette==="custom"?(${s}.customTokens&&typeof ${s}.customTokens=="object"&&${s}.customTokens.light&&typeof ${s}.customTokens.light=="object"&&${s}.customTokens.dark&&typeof ${s}.customTokens.dark=="object"?"custom":"classic"):${JSON.stringify(PRESET_PALETTES)}.indexOf(${s}.uiPalette)>=0?${s}.uiPalette:"classic"):"warm")`;
 
 /* ---------- accents ---------- */
 
@@ -117,4 +130,6 @@ export const PALETTE_PREVIEW: Record<UiPalette, { name: string; hint: string; li
   classic: { name: "Classic", hint: "The original amber", ...PREVIEW_COLORS.classic },
   sepia: { name: "Sepia", hint: "Warm, low-glare paper for long reading", ...PREVIEW_COLORS.sepia },
   night: { name: "Night", hint: "True black for OLED screens. Always dark: the light or dark setting is ignored", ...PREVIEW_COLORS.night },
+  // (Custom's swatch shows the reader's own colours when saved: controls.tsx; these are the empty swatch's)
+  custom: { name: "Custom", hint: "Your own colours. Tap Custom again to change them", light: ["#ffffff", "#8a8a8a", "#c4c4c4", "#c4c4c4"], dark: ["#1c1c1c", "#8a8a8a", "#4a4a4a", "#4a4a4a"] },
 };

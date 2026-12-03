@@ -600,7 +600,8 @@ html[data-accent="slate"][data-palette="sepia"].dark {
 html[data-palette="warm"] .trad-tag,
 html[data-palette="calm"] .trad-tag,
 html[data-palette="sepia"] .trad-tag,
-html[data-palette="night"] .trad-tag {
+html[data-palette="night"] .trad-tag,
+html[data-palette="custom"] .trad-tag {
   display: inline-block;
   flex: none;
   align-self: center;
@@ -614,7 +615,7 @@ html[data-palette="night"] .trad-tag {
   overflow: hidden;
 }
 /* Home's Explore row (home-page.tsx): not with Classic, so Classic's Home is as it was. */
-html:not([data-palette="warm"]):not([data-palette="calm"]):not([data-palette="sepia"]):not([data-palette="night"]) .trad-explore {
+html:not([data-palette="warm"]):not([data-palette="calm"]):not([data-palette="sepia"]):not([data-palette="night"]):not([data-palette="custom"]) .trad-explore {
   display: none;
 }
 html[data-palette="warm"] .trad-tile {
@@ -627,13 +628,15 @@ html[data-palette="warm"] .trad-tile .trad-sub {
 }
 html[data-palette="calm"] .trad-tile,
 html[data-palette="sepia"] .trad-tile,
-html[data-palette="night"] .trad-tile {
+html[data-palette="night"] .trad-tile,
+html[data-palette="custom"] .trad-tile {
   position: relative;
   overflow: hidden;
 }
 html[data-palette="calm"] .trad-tile::after,
 html[data-palette="sepia"] .trad-tile::after,
-html[data-palette="night"] .trad-tile::after {
+html[data-palette="night"] .trad-tile::after,
+html[data-palette="custom"] .trad-tile::after {
   content: "";
   position: absolute;
   inset-inline: 0;

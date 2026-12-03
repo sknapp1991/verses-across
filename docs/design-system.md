@@ -79,6 +79,16 @@ set is solved against every look's surfaces, Classic's included, so any accent w
 `glow`, `trad`, `heard` or the tradition hues. With Warm's amber `heard` bar, the Amber accent puts two ambers side by
 side in study groups. That is acceptable, but keep it in mind.
 
+### Custom
+
+`uiPalette: "custom"` (per device) is the reader's own look, made in an editor (`custom-colours.tsx`). The reader picks
+five colours per mode: Background (`paper`), Text (`ink`), Buttons & links (`accent`), Cards (`panel`) and Highlights
+(`glow`). `src/lib/custom-palette.ts` derives every other token with the same OKLCH maths as the presets
+(`src/lib/oklch.ts`, which `build-palettes.mts` also imports). The picks and the derived tokens are saved as
+`customPalette` and `customTokens`. The pre-paint script copies the tokens onto `<html>` as inline custom properties,
+which win over every CSS block. No Accent is applied over Custom. The editor checks the key pairs and offers
+"Fix contrast", which moves a colour's lightness and keeps its hue. Saving is allowed after one warning.
+
 ## Type
 
 - **UI:** Inter (`font-sans`).
