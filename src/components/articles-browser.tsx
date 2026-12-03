@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { VOLUMES, volumeName, type ArticleSummary } from "@/lib/articles";
-import { depthLinks, filterArticles, showingLabel, toggleVolume, volumeStatus } from "@/lib/articles-browse";
+import { depthLinks, filterArticles, setDepthIntent, showingLabel, toggleVolume, volumeStatus } from "@/lib/articles-browse";
 import { setLibraryView, useLibraryView, useReadArticles } from "@/lib/article-study";
 import { isRead, seriesLine, seriesProgress, type ReadMap, type SeriesProgress } from "@/lib/article-reading";
 import { coverSvg } from "@/lib/article-cover";
@@ -260,6 +260,7 @@ export function ArticlesBrowser({ articles: published, startHere = [] }: { artic
                     <Link
                       key={d.depth}
                       href={d.href}
+                      onClick={() => setDepthIntent(a.slug, d.depth)}
                       aria-label={`Read ${a.title}: ${d.label}`}
                       className="relative z-10 inline-flex min-h-10 items-center rounded-full border border-line bg-panel px-3 py-0.5 transition hover:border-accent hover:bg-accent-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-accent motion-reduce:transition-none"
                     >

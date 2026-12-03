@@ -7,7 +7,7 @@ import {
   allSeries, cleanType, DEFAULT_TYPE, findQuote, hookOf, isRead, markId, pdfMineLabel, RESUME_MAX_AGE, resumeId, resumeTarget, seriesKey, seriesLine, seriesOf, seriesProgress, startHere, upNext, withRead, withSpot,
 } from "../src/lib/article-reading";
 import { coverColours, coverSvg, motifOf, TRADITION_COLOURS, VOLUME_MOTIF } from "../src/lib/article-cover";
-import { depthHref, depthLinks, filterArticles, NO_FILTERS, showingLabel, toggleVolume, volumeStatus } from "../src/lib/articles-browse";
+import { clearDepthIntent, DEPTH_INTENT_MS, depthHref, depthIntent, depthLinks, filterArticles, firstDepth, NO_FILTERS, setDepthIntent, showingLabel, toggleVolume, volumeStatus } from "../src/lib/articles-browse";
 import { VOLUMES } from "../src/lib/articles";
 import { START_HERE, START_HERE_NOTE } from "../src/lib/articles-start-here";
 import type { ArticleSummary } from "../src/lib/articles";
@@ -185,6 +185,19 @@ check("depth links: only the depths it has, in order", depthLinks(vlib[2]), [
   { depth: "short", label: "Short · 3 min", href: "/articles/f1?depth=short" },
   { depth: "long", label: "Extensive · 40 min", href: "/articles/f1?depth=long" },
 ]);
+// a client-side navigation from a depth link: the reader's first render takes the link's depth
+check("intent: none yet", depthIntent("f1", 1000), null);
+setDepthIntent("f1", "long", 1000);
+check("intent: for its article", depthIntent("f1", 1500), "long");
+check("intent: read twice (React's double render) still there", depthIntent("f1", 1500), "long");
+check("intent: not for another article", depthIntent("p1", 1500), null);
+check("intent: too old", depthIntent("f1", 1000 + DEPTH_INTENT_MS + 1), null);
+clearDepthIntent();
+check("intent: cleared once used", depthIntent("f1", 1500), null);
+check("first depth: the link's", firstDepth(["short", "medium", "long"], "long", "short"), "long");
+check("first depth: a depth it lacks falls to the saved one", firstDepth(["short", "medium"], "long", "short"), "short");
+check("first depth: then the default", firstDepth(["short", "medium"], null, "bogus"), "medium");
+check("first depth: no medium, the first", firstDepth(["short", "long"], null, null), "short");
 // the depth links are safe for search engines only while the article page's canonical stays the bare article
 const slugPage = readFileSync(new URL("../src/app/articles/[slug]/page.tsx", import.meta.url), "utf8");
 check("depth links: the article's canonical has no ?depth", /canonical: `\/articles\/\$\{a\.slug\}`/.test(slugPage), true);

@@ -47,3 +47,34 @@ export const depthHref = (slug: string, d: Depth) => `/articles/${slug}?depth=${
 /** The depth links on a card: "Short · 3 min" → /articles/<slug>?depth=short, in Short / Medium / Extensive order. */
 export const depthLinks = (a: Pick<ArticleSummary, "slug" | "depths">) =>
   DEPTHS.filter((d) => a.depths[d]).map((d) => ({ depth: d, label: `${DEPTH_LABEL[d]} · ${a.depths[d]!.minutes} min`, href: depthHref(a.slug, d) }));
+
+/*
+ * The depth a link asked for, handed to the article page on a client-side navigation. On such a navigation the
+ * reader's first render can't read the new address yet (the URL changes after the new page commits; and
+ * useSearchParams would make the prerendered article client-rendered up to a Suspense boundary, its text out of the
+ * HTML), so a depth link leaves its choice here and the reader takes it synchronously: the right depth from the first
+ * frame, no flash. A fresh load doesn't use this (the server renders the default; the inline script hides the text
+ * until the switch).
+ */
+let intent: { slug: string; depth: Depth; at: number } | null = null;
+/** How long a link's choice waits for its page (a navigation that never arrives must not pick a later visit's depth). */
+export const DEPTH_INTENT_MS = 10_000;
+export const setDepthIntent = (slug: string, depth: Depth, now = Date.now()) => {
+  intent = { slug, depth, at: now };
+};
+/** The depth a link asked for this article, or null. (Read in a render, so it doesn't clear itself: see below.) */
+export function depthIntent(slug: string, now = Date.now()): Depth | null {
+  const i = intent;
+  return i && i.slug === slug && now - i.at <= DEPTH_INTENT_MS ? i.depth : null;
+}
+/** Used up: the reader clears it once mounted (an effect, so React's double render in development still sees it). */
+export const clearDepthIntent = () => {
+  intent = null;
+};
+
+/** The reader's first depth on a client-side navigation: the link's choice, then the reader's saved one, then the default. */
+export function firstDepth(have: Depth[], asked: Depth | null, saved: string | null): Depth {
+  if (asked && have.includes(asked)) return asked;
+  if (saved && have.includes(saved as Depth)) return saved as Depth;
+  return have.includes("medium") ? "medium" : have[0];
+}
