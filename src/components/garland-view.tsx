@@ -69,11 +69,11 @@ import {
 } from "@/lib/garland";
 import { getGroups } from "@/lib/groups";
 import { keptVerified } from "@/lib/issued-badges";
-import { PRIVATE_LAB_PATH } from "@/lib/private-lab";
 import { findRefs } from "@/lib/refs";
 import { seasonOpen, TRADITIONS, windowWords } from "@/lib/seasons";
 import { getSettings, useMediaQuery } from "@/lib/settings";
 import { useStudy } from "@/lib/study";
+import { LabTopBar } from "./lab-top-bar";
 
 const n = (x: number) => x.toLocaleString();
 const PREVIEW_LEVELS: number[] = [];
@@ -481,12 +481,8 @@ export function GarlandView() {
 
   return (
     <main className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
-        <p className="text-sm">
-          <Link href={PRIVATE_LAB_PATH} className="text-accent hover:underline">
-            ← Private lab
-          </Link>
-        </p>
         <header className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Private lab</p>
           <h1 className="font-serif text-3xl font-semibold text-ink">Garland</h1>

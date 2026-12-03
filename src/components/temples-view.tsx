@@ -8,7 +8,6 @@
  */
 import Link from "next/link";
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
-import { PRIVATE_LAB_PATH } from "@/lib/private-lab";
 import {
   AFTER70,
   BUILDERS,
@@ -43,6 +42,7 @@ import {
   type Row,
   type View,
 } from "@/lib/temples";
+import { LabTopBar } from "./lab-top-bar";
 
 const hebrewFont = { fontFamily: "var(--font-hebrew), 'SBL Hebrew', serif" };
 const greekFont = { fontFamily: "var(--font-greek), var(--font-serif)" };
@@ -768,12 +768,8 @@ export function TemplesView() {
   }, []);
   return (
     <main className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-8 px-4 py-8">
-        <p className="text-sm">
-          <Link href={PRIVATE_LAB_PATH} className="text-accent hover:underline">
-            ← Private lab
-          </Link>
-        </p>
         <header className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Private lab</p>
           <h1 className="font-serif text-3xl font-semibold text-ink">Tabernacle and Temples</h1>

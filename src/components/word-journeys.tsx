@@ -34,6 +34,7 @@ import {
   type Place,
   type Sense,
 } from "@/lib/word-journeys";
+import { LabTopBar } from "./lab-top-bar";
 
 const PAGE = 40;
 const fontOf = (hebrew: boolean) => ({ fontFamily: hebrew ? "var(--font-hebrew), 'SBL Hebrew', serif" : "var(--font-greek), var(--font-serif)" });
@@ -981,12 +982,10 @@ export function WordJourneys() {
 
   return (
     <main className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
         <header className="space-y-2">
-          <Link href="/study-lab" className="text-xs text-accent hover:underline">
-            ← Study lab
-          </Link>
-          <div className="flex items-center justify-between gap-2 pr-12 min-[56rem]:pr-0">
+          <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Word journeys</p>
             <button type="button" onClick={() => openAi()} className="min-h-9 rounded-lg border border-line px-3 text-xs font-medium text-ink hover:bg-raised">
               ✦ Ask AI

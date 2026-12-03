@@ -45,6 +45,7 @@ import { Lives } from "./time-and-place-lives";
 import { Legend, MapView, WIDE, boxAround, fitBox, loadJson, type MapApi, type MapDot } from "./time-and-place-map";
 import { PlacePage } from "./time-and-place-page";
 import { Search } from "./time-and-place-search";
+import { LabTopBar } from "./lab-top-bar";
 
 const STORE = "va-time-place:v1";
 type Tab = "places" | "time" | "lives";
@@ -137,11 +138,9 @@ export function TimeAndPlace() {
 
   return (
     <main className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
         <header className="space-y-2">
-          <Link href="/study-lab" className="text-xs text-accent hover:underline">
-            ← Study lab
-          </Link>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Time and place</p>
           <h1 className="font-serif text-3xl font-semibold text-ink">Where and when</h1>
           <p className="text-muted">

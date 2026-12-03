@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SITE_SIDE } from "@/lib/site";
-import { TranslationLab } from "@/components/translation-lab";
+import { FounderGate } from "@/components/founder-gate";
 
 /**
  * Translation lab (a Study lab page): one Bible verse in many translations side by side, with the differences marked,
- * the original words beneath. Linked from the top bar's Study lab tab (Nov 28); still noindex and not in the sitemap.
+ * the original words beneath.
+ * In the private lab since Dec 2 (my brother): founder-gated at this same address until it graduates (private-lab.ts
+ * GRADUATING_PAGES); still noindex and not in the sitemap.
  */
 export const metadata: Metadata = {
   title: "Translation lab",
@@ -15,5 +17,5 @@ export const metadata: Metadata = {
 
 export default function Page() {
   if (SITE_SIDE !== "scriptures") notFound();
-  return <TranslationLab />;
+  return <FounderGate page="translation-lab" />;
 }

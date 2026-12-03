@@ -65,7 +65,8 @@ const readJson = (key: string): unknown => {
 const obj = (x: unknown): Record<string, unknown> => (x && typeof x === "object" && !Array.isArray(x) ? (x as Record<string, unknown>) : {});
 
 export type LabBadge = { id: string; name: string; icon: string; how: string; href: string };
-export const LAB_BADGES: LabBadge[] = [
+/** Every lab badge, resting ones too (achievements.ts counts any earned one, so a reader's XP never drops). */
+export const ALL_LAB_BADGES: LabBadge[] = [
   { id: "first-journey", name: "First journey", icon: "🧭", how: "Follow one word in Word journeys.", href: "/word-journeys" },
   { id: "seven-translations", name: "Seven translations", icon: "📜", how: "Compare 7 different verses in the Translation lab.", href: "/translation-lab" },
   { id: "aleph-bet", name: "Aleph-bet", icon: "א", how: "Finish every Hebrew lesson in Learn the alphabets, reading included.", href: "/learn-alphabets" },
@@ -79,6 +80,16 @@ export const LAB_BADGES: LabBadge[] = [
   { id: "swift-reader", name: "Swift reader", icon: "⚡", how: "Read a whole chapter at 600 words a minute or faster in the Speed reader.", href: "/speed-reader" },
   { id: "letters-as-numbers", name: "Letters as numbers", icon: "🔢", how: "Solve all 4 puzzles in Letters as numbers.", href: "/aleph-alpha-alif" },
 ];
+
+/**
+ * Resting badges (my brother, Dec 2): their pages (Translation lab, Learn the alphabets, Memorize, Slow reading) moved to
+ * the private lab until they graduate. Meanwhile they are not shown on the shelf or in Progress and not earnable; one
+ * already earned stays in `va-lab-earned:v1` (and in sync) and shows again when its page comes back: then take its id
+ * out of this set.
+ */
+export const RESTING_LAB_BADGES: ReadonlySet<string> = new Set(["seven-translations", "aleph-bet", "alpha-beta", "alif-ba", "by-heart", "still-waters"]);
+/** The badges on the public shelf and in Progress (every badge not resting). */
+export const LAB_BADGES: LabBadge[] = ALL_LAB_BADGES.filter((b) => !RESTING_LAB_BADGES.has(b.id));
 
 export type LabStatus = { earned: boolean; since?: string; have: number; need: number };
 

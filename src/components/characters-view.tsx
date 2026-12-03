@@ -9,11 +9,11 @@
  */
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { PRIVATE_LAB_PATH } from "@/lib/private-lab";
 import { findBook, readHref } from "@/lib/catalog";
 import { CHARACTERS, CHAR_BY_ID, ERAS, ROLE_NAME, inIslam, kinName, namedInQuran, parseRef, type CharEra, type CharRole, type Character } from "@/lib/characters";
 import { MENTIONS } from "@/lib/character-mentions";
 import { LIVES } from "@/lib/time-and-place-lives";
+import { LabTopBar } from "./lab-top-bar";
 
 const field = "min-h-11 w-full rounded-xl border border-line bg-paper px-3 text-ink";
 const chip = "inline-flex min-h-9 items-center rounded-full border border-line bg-panel px-3 text-sm";
@@ -123,18 +123,15 @@ export function CharactersView() {
 
   return (
     <main ref={top} className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
-        <p className="text-sm">
-          {current ? (
+        {current && (
+          <p className="text-sm">
             <button type="button" onClick={closeProfile} className="text-accent hover:underline">
               ← All characters
             </button>
-          ) : (
-            <Link href={PRIVATE_LAB_PATH} className="text-accent hover:underline">
-              ← Private lab
-            </Link>
-          )}
-        </p>
+          </p>
+        )}
         {current ? (
           <Profile c={current} onOpen={openProfile} />
         ) : (

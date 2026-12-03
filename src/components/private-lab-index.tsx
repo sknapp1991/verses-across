@@ -1,6 +1,7 @@
 "use client";
 /**
- * The private lab's index: its pages (src/lib/private-lab.ts). Loaded only after the founder gate passes.
+ * The private lab's index: its pages (src/lib/private-lab.ts). Loaded only after the founder gate passes. Cards shows
+ * every pending release (my brother, Dec 2): the private pages and the study tools waiting to graduate, with status.
  * Views (my brother, hub f2aa834b): Cards (the plain list, the full list for screen readers too), Web, and eight picture
  * views (Constellation, Orbit, Timeline river, Map, Tree of life, Theme clouds, Bookshelf, Bloom), all drawn by one
  * shared engine (private-lab-web.tsx), with a Morph switch for the moving views. Both choices are remembered per
@@ -8,9 +9,10 @@
  */
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { PRIVATE_PAGES } from "@/lib/private-lab";
+import { PENDING_RELEASES, READY_STATUS } from "@/lib/private-lab";
 import { VIEWS, isViewId, type ViewId } from "@/lib/private-lab-views";
 import { PrivateLabWeb } from "./private-lab-web";
+import { LabTopBar } from "./lab-top-bar";
 
 type View = ViewId;
 const VIEW_KEY = "private-lab-view";
@@ -54,12 +56,8 @@ export function PrivateLabIndex() {
   };
   return (
     <main className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className={`mx-auto space-y-5 px-4 py-8 ${view !== "cards" ? "max-w-6xl" : "max-w-3xl"}`}>
-        <p className="text-sm">
-          <Link href="/study-lab" className="text-accent hover:underline">
-            ← Study lab
-          </Link>
-        </p>
         <header className="max-w-3xl space-y-2">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Private lab</p>
           <h1 className="font-serif text-3xl font-semibold text-ink">Your own corner</h1>
@@ -93,18 +91,30 @@ export function PrivateLabIndex() {
           )}
         </div>
         {view !== "cards" ? (
-          <PrivateLabWeb view={view} morph={morph} />
+          <>
+            <PrivateLabWeb view={view} morph={morph} />
+            <p className="text-sm text-muted">The study tools waiting to graduate are in Cards, under Pending releases.</p>
+          </>
         ) : (
-          <ul className="space-y-3">
-            {PRIVATE_PAGES.map((p) => (
-              <li key={p.href}>
-                <Link href={p.href} className="block rounded-2xl border border-line bg-panel p-4 hover:bg-raised">
-                  <span className="block font-serif text-xl font-semibold text-ink">{p.title} →</span>
-                  <span className="mt-1 block text-sm text-muted">{p.note}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <section aria-labelledby="pending-releases" className="space-y-3">
+            <h2 id="pending-releases" className="font-serif text-2xl font-semibold text-ink">
+              Pending releases <span className="text-base font-normal text-muted">({PENDING_RELEASES.length})</span>
+            </h2>
+            <p className="text-sm text-muted">Everything not yet public, in release order, with its status.</p>
+            <ul className="space-y-3">
+              {PENDING_RELEASES.map((p) => (
+                <li key={p.href}>
+                  <Link href={p.href} className="block rounded-2xl border border-line bg-panel p-4 hover:bg-raised">
+                    <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <span className="font-serif text-xl font-semibold text-ink">{p.title} →</span>
+                      <span className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${p.status === READY_STATUS ? "border-accent text-accent" : "border-line text-muted"}`}>{p.status}</span>
+                    </span>
+                    <span className="mt-1 block text-sm text-muted">{p.note}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
       </div>
     </main>

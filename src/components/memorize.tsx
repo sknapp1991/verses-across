@@ -6,7 +6,6 @@
  * underneath. The deck, the schedule and the practice days live on this device only, and can be saved to a small file.
  * Visual only: no audio and no synthetic voice.
  */
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ChangeEvent } from "react";
 import { booksOfWork, findBook, getVersion } from "@/lib/catalog";
 import { fetchBook } from "@/lib/chapter-store";
@@ -42,6 +41,7 @@ import {
   type Scored,
   type V,
 } from "@/lib/memorize";
+import { LabTopBar } from "./lab-top-bar";
 
 const PREFS = "va-memorize-prefs";
 type Mode = "read" | "letters" | "fade" | "type";
@@ -737,11 +737,9 @@ export function Memorize() {
 
   return (
     <main className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
         <header className="space-y-2">
-          <Link href="/study-lab" className="text-xs text-accent hover:underline">
-            ← Study lab
-          </Link>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Memorize</p>
           <h1 className="font-serif text-3xl font-semibold text-ink">Learn it by heart</h1>
           <p className="text-muted">

@@ -8,7 +8,7 @@
  */
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import { CHARACTERS_PATH, PRIVATE_LAB_PATH, TEMPLES_PATH, VISIONS_PATH } from "@/lib/private-lab";
+import { CHARACTERS_PATH, TEMPLES_PATH, VISIONS_PATH } from "@/lib/private-lab";
 import {
   ANGEL_OF_LORD,
   ANGEL_OF_LORD_VIEWS,
@@ -44,6 +44,7 @@ import {
   type Row,
   type View,
 } from "@/lib/angels";
+import { LabTopBar } from "./lab-top-bar";
 
 const hebrewFont = { fontFamily: "var(--font-hebrew), 'SBL Hebrew', serif" };
 const greekFont = { fontFamily: "var(--font-greek), var(--font-serif)" };
@@ -453,12 +454,8 @@ export function AngelsView() {
 
   return (
     <main className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-8 px-4 py-8">
-        <p className="text-sm">
-          <Link href={PRIVATE_LAB_PATH} className="text-accent hover:underline">
-            ← Private lab
-          </Link>
-        </p>
         <header className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Private lab</p>
           <h1 className="font-serif text-3xl font-semibold text-ink">Angels and spiritual beings</h1>

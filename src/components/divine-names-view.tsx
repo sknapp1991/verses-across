@@ -14,7 +14,7 @@
  */
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { COVENANTS_PATH, PRIVATE_LAB_PATH, TEMPLES_PATH, VISIONS_PATH } from "@/lib/private-lab";
+import { COVENANTS_PATH, TEMPLES_PATH, VISIONS_PATH } from "@/lib/private-lab";
 import {
   GROUPS,
   ISLAM_INTRO,
@@ -45,6 +45,7 @@ import {
   type View,
 } from "@/lib/divine-names";
 import { QURAN_INTRO_NOTE, TRADS, VERSION_LABEL, WORLD, type Trad, type WorldName } from "@/lib/divine-names-world";
+import { LabTopBar } from "./lab-top-bar";
 
 const hebrewFont = { fontFamily: "var(--font-hebrew), 'SBL Hebrew', serif" };
 const greekFont = { fontFamily: "var(--font-greek), var(--font-serif)" };
@@ -1208,12 +1209,9 @@ export function DivineNamesView() {
 
   return (
     <main className="h-app overflow-y-auto bg-paper lg:flex lg:flex-col lg:overflow-hidden">
+      <LabTopBar />
       <header className="shrink-0 border-b border-line bg-paper px-4 pt-3 lg:px-6">
-        {/* (pr-12: room for the light/dark button at the top right, theme-toggle.tsx) */}
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pr-12">
-          <Link href={PRIVATE_LAB_PATH} className="text-sm text-accent hover:underline">
-            ← Private lab
-          </Link>
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
           <h1 className="font-serif text-2xl font-semibold text-ink">Names of God</h1>
           <p className="hidden min-w-0 flex-1 truncate text-sm text-muted xl:block">
             In the Bible a name tells who someone is: the names and titles of God, what they mean, where each first appears, how often, and how the traditions read them.
@@ -1289,7 +1287,7 @@ export function DivineNamesView() {
             ) : (
               <>
                 {toolbarTop}
-                <div className="sticky top-0 z-10 bg-paper pr-12">{controls}</div>
+                <div className="sticky top-0 z-10 bg-paper">{controls}</div>
                 {tab === "quran" && (
                   <div className="px-3 pt-2">
                     <QuranIntro />

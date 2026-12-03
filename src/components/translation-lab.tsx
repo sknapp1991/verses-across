@@ -13,6 +13,7 @@ import { booksOfWork, chapterTitle, findBook, getVersion, readHref, versionsForW
 import { getLanguage } from "@/lib/languages";
 import { noteLab } from "@/lib/lab-badges";
 import { diffWords, keysOf, tokenize, type DiffPart } from "@/lib/translation-diff";
+import { LabTopBar } from "./lab-top-bar";
 
 const ENGLISH = ["kjv", "asv", "web", "ylt", "bbe"];
 const STARTERS: { book: string; chapter: number; verse: string }[] = [
@@ -285,11 +286,9 @@ export function TranslationLab() {
   const sel = "min-h-10 rounded-lg border border-line bg-raised px-2 text-sm text-ink";
   return (
     <main className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
         <header className="space-y-2">
-          <Link href="/study-lab" className="text-xs text-muted hover:text-accent">
-            ← Study lab
-          </Link>
           <h1 className="font-serif text-3xl font-semibold text-ink">Translation lab</h1>
           <p className="text-muted">
             One verse, five English translations, side by side. Pick one to compare against and the words the others put

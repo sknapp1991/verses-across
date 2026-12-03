@@ -7,7 +7,6 @@
  * cut into pieces), right to left where they are written that way. Visual reading only: no sound.
  * The last text, place, speed and the comprehension option are kept on this device.
  */
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { adjacentChapters, booksOfWork, chapterTitle, findBook, getVersion } from "@/lib/catalog";
 import { fetchBook } from "@/lib/chapter-store";
@@ -25,6 +24,7 @@ import {
   type Token,
   type Verse,
 } from "@/lib/speed-reader";
+import { LabTopBar } from "./lab-top-bar";
 
 const STORE = "va-speed-reader";
 const PRESETS = [150, 250, 400, 600, 1000];
@@ -423,11 +423,9 @@ export function SpeedReader() {
 
   return (
     <main className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
         <header className="space-y-2">
-          <Link href="/study-lab" className="text-xs text-accent hover:underline">
-            ← Study lab
-          </Link>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Speed reader</p>
           <h1 className="font-serif text-3xl font-semibold text-ink">One word at a time</h1>
           <p className="text-muted">

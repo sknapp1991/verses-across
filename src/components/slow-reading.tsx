@@ -45,6 +45,7 @@ import {
   type Timers,
   type Verse,
 } from "@/lib/slow-reading";
+import { LabTopBar } from "./lab-top-bar";
 
 type Stage = "choose" | Movement | "done";
 
@@ -301,8 +302,7 @@ export function SlowReading() {
   );
 
   const toggles = (
-    // (room on the right for the Study lab's light/dark button, theme-toggle.tsx, on narrower screens)
-    <span className="flex gap-2 pr-12 min-[56rem]:pr-0">
+    <span className="flex gap-2">
       <button
         type="button"
         aria-pressed={calm}
@@ -349,12 +349,10 @@ export function SlowReading() {
 
   return (
     <main ref={main} className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
         <header className={`space-y-2 ${chrome}`}>
           <div className="flex items-center justify-between gap-2">
-            <Link href="/study-lab" className="text-xs text-accent hover:underline">
-              ← Study lab
-            </Link>
             {toggles}
           </div>
           {!inSession && (

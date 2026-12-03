@@ -8,7 +8,7 @@
  */
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { CHARACTERS_PATH, KINGDOMS_PATH, MIRACLES_PATH, PRIVATE_LAB_PATH } from "@/lib/private-lab";
+import { CHARACTERS_PATH, KINGDOMS_PATH, MIRACLES_PATH } from "@/lib/private-lab";
 import { CHAR_BY_ID } from "@/lib/characters";
 import { MIRACLES } from "@/lib/miracles";
 import type { IndexPlace, MapOutline } from "@/lib/time-and-place";
@@ -37,6 +37,7 @@ import {
   type View,
 } from "@/lib/battles";
 import { MapView, fitBox, loadJson, type Box, type MapApi, type MapDot } from "./time-and-place-map";
+import { LabTopBar } from "./lab-top-bar";
 
 const ERA_LABEL = Object.fromEntries(ERAS.map((e) => [e.id, e.label])) as Record<Era, string>;
 const KIND_LABEL: Record<Kind, string> = { battle: "Battle", siege: "Siege", campaign: "Campaign", prophecy: "Prophecy" };
@@ -619,12 +620,8 @@ export function BattlesView() {
 
   return (
     <main className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-8 px-4 py-8">
-        <p className="text-sm">
-          <Link href={PRIVATE_LAB_PATH} className="text-accent hover:underline">
-            ← Private lab
-          </Link>
-        </p>
         <header className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Private lab</p>
           <h1 className="font-serif text-3xl font-semibold text-ink">Weapons, war and battles</h1>

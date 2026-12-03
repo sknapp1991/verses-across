@@ -166,6 +166,48 @@ export function ArticleTopBar({
   /** The page's own buttons, before Aa (a BarPopup among them keeps the bar while it is open). */
   actions?: ReactNode;
 }) {
+  return (
+    <SlimTopBar scroller={scroller} fallback={fallback} allHref="/articles" allLabel="All articles">
+      {actions}
+      <TypeButton />
+      <span className="hidden sm:contents">
+        <ThemeToggle inline />
+        <BarPopup id="article-colours" label="Colours" title="Colours: the site's looks" wide icon={<PaletteIcon width={20} height={20} />}>
+          {() => <ColoursControl />}
+        </BarPopup>
+      </span>
+    </SlimTopBar>
+  );
+}
+
+/** The nearest ancestor that scrolls (overflow-y auto or scroll), or null for the page itself. */
+function scrollParent(el: HTMLElement | null): HTMLElement | null {
+  for (let p = el?.parentElement ?? null; p; p = p.parentElement) {
+    const o = getComputedStyle(p).overflowY;
+    if (o === "auto" || o === "scroll") return p;
+  }
+  return null;
+}
+
+/**
+ * The slim sticky bar itself, shared by the articles (ArticleTopBar) and the Study lab (lab-top-bar.tsx): ⌂ Home /
+ * ← Previous page / an "all" link on the left (the all link hides under 480px), `children` on the right. Without
+ * `scroller` it follows the nearest scrolling ancestor (a page's own <main>); put it first inside that element.
+ */
+export function SlimTopBar({
+  scroller,
+  fallback,
+  allHref,
+  allLabel,
+  children,
+}: {
+  scroller?: RefObject<HTMLElement | null>;
+  fallback: string;
+  allHref?: string;
+  allLabel?: string;
+  /** The right-hand group (a BarPopup among them keeps the bar while it is open). */
+  children?: ReactNode;
+}) {
   const [hidden, setHidden] = useState(false);
   const state = useRef<BarState>({ hidden: false, lastY: 0 });
   const pinned = useRef(new Set<string>()); // the pop-ups open now: the bar stays
@@ -179,7 +221,7 @@ export function ArticleTopBar({
         return false;
       }
     };
-    const el = scroller.current;
+    const el = scroller ? scroller.current : scrollParent(bar.current);
     if (!el) return;
     const onScroll = () => {
       const next = nextBarState(state.current, el.scrollTop, el.scrollHeight - el.clientHeight);
@@ -211,23 +253,16 @@ export function ArticleTopBar({
         {/* (taller tap targets for the text links, without changing HomeAndBack elsewhere) */}
         <div className="min-w-0 [&_a]:inline-block [&_a]:py-2.5 [&_button]:py-2.5">
           <HomeAndBack fallback={fallback}>
-            <Link href="/articles" className="underline underline-offset-2 hover:text-ink max-[479px]:hidden!">
-              All articles
-            </Link>
+            {allHref && (
+              <Link href={allHref} className="underline underline-offset-2 hover:text-ink max-[479px]:hidden!">
+                {allLabel}
+              </Link>
+            )}
           </HomeAndBack>
         </div>
         {/* (relative: the pop-ups line up with this group's right edge) */}
         <div className="relative flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <PinContext.Provider value={pin}>
-            {actions}
-            <TypeButton />
-            <span className="hidden sm:contents">
-              <ThemeToggle inline />
-              <BarPopup id="article-colours" label="Colours" title="Colours: the site's looks" wide icon={<PaletteIcon width={20} height={20} />}>
-                {() => <ColoursControl />}
-              </BarPopup>
-            </span>
-          </PinContext.Provider>
+          <PinContext.Provider value={pin}>{children}</PinContext.Provider>
         </div>
       </div>
     </div>

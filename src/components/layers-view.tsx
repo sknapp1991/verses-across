@@ -14,6 +14,7 @@ import { LAYER_VERSES } from "@/lib/layer-verses";
 import { lettersOf, tokensOf, valueOf, wordsOf, type Letter, type Script } from "@/lib/letter-values";
 import { LAYER_GLOSSES } from "@/lib/layer-glosses";
 import { GENESIS_1 } from "@/lib/layer-gen1";
+import { LabTopBar } from "./lab-top-bar";
 
 const SIZE_COLOUR = ["#f59e0b", "#60a5fa", "#c084fc", "#f472b6"]; // ones, tens, hundreds, thousands
 const sizeOf = (v: number) => (v >= 1000 ? 3 : v >= 100 ? 2 : v >= 10 ? 1 : 0);
@@ -837,18 +838,16 @@ export function LayersView() {
   return (
     <ViewCtx.Provider value={{ view, setView }}>
     <main className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
       <header className="space-y-2">
-        <Link href="/study-lab" className="text-xs text-accent hover:underline">
-          ← Study lab
-        </Link>
-        <div className="flex items-center justify-between gap-2 pr-12 min-[56rem]:pr-0">
+        <div className="flex items-center justify-between gap-2">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">א · α · ا</p>
           <span className="flex gap-2">
             <button type="button" onClick={() => openAi()} className="min-h-9 rounded-lg border border-line px-3 text-xs font-medium text-ink hover:bg-raised">
               ✦ Ask AI
             </button>
-            {/* (light/dark: the Study lab's button at the top right, theme-toggle.tsx) */}
+            {/* (light/dark: in the lab top bar, lab-top-bar.tsx) */}
           </span>
         </div>
         <h1 className="font-serif text-3xl font-semibold text-ink">Letters as numbers</h1>

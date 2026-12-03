@@ -8,7 +8,6 @@
  */
 import Link from "next/link";
 import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { PRIVATE_LAB_PATH } from "@/lib/private-lab";
 import { project, type IndexPlace, type MapOutline } from "@/lib/time-and-place";
 import { POWERS } from "@/lib/time-and-place-eras";
 import {
@@ -29,6 +28,7 @@ import {
   type Region,
 } from "@/lib/kingdoms";
 import { MapView, fitBox, loadJson, type Box, type MapApi, type MapDot, type MapRegion } from "./time-and-place-map";
+import { LabTopBar } from "./lab-top-bar";
 
 const BY_ID = new Map(KINGDOMS.map((k) => [k.id, k]));
 
@@ -535,12 +535,8 @@ export function KingdomsView() {
 
   return (
     <main className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-8 px-4 py-8">
-        <p className="text-sm">
-          <Link href={PRIVATE_LAB_PATH} className="text-accent hover:underline">
-            ← Private lab
-          </Link>
-        </p>
         <header className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Private lab</p>
           <h1 className="font-serif text-3xl font-semibold text-ink">Rise and fall of kingdoms</h1>

@@ -6,7 +6,6 @@
  * show the KJV verse cut where its lines turn. Mirrored stories show an indented A B C … C' B' A' outline with links
  * to the reader. The chosen acrostic is kept on this device.
  */
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getVersion, readHref } from "@/lib/catalog";
 import { fetchBook } from "@/lib/chapter-store";
@@ -25,6 +24,7 @@ import {
   type ChiasmLine,
   type Parallel,
 } from "@/lib/literary-shape";
+import { LabTopBar } from "./lab-top-bar";
 
 const STORE = "va-literary-shape";
 const NAMES: Record<string, string> = { gen: "Genesis", psa: "Psalm", pro: "Proverbs", isa: "Isaiah", lam: "Lamentations", mrk: "Mark" };
@@ -44,10 +44,8 @@ const link = (l: { book: string; chapter: number; verse: number }) => readHref({
 export function LiteraryShape() {
   return (
     <main className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
-        <Link href="/study-lab" className="text-sm text-accent hover:underline">
-          ← Study lab
-        </Link>
         <header className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Study lab</p>
           <h1 className="font-serif text-3xl font-semibold text-ink">Literary shape</h1>

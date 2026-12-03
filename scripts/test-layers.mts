@@ -122,7 +122,7 @@ check("Christianity", groupsOf("christianity"), [
   ["beyond", ["apocrypha", "ethiopian-ot", "ethiopian-nt"]],
   ["teaching", ["early-church", "christian-classics", "catholic-theology"]],
 ]);
-check("Christianity: Beyond the canon counts", countLine(layerCount(layerGroups("christianity", rel("christianity").collections)[1].cols)), "2 shelves, 21 books");
+check("Christianity: Beyond the canon counts", countLine(layerCount(layerGroups("christianity", rel("christianity").collections)[1].cols)), "2 shelves, 29 books");
 check(
   "Judaism",
   groupsOf("judaism").map(([l, c]) => [l, (c as string[]).length]),

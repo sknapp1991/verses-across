@@ -3,7 +3,11 @@
  * navigates. No imports, so the browser bundle can use it without the tool definitions (and zod).
  */
 
-/** Pages with fixed addresses (the Study lab's list, src/app/study-lab/page.tsx, and the main pages). */
+/**
+ * Pages with fixed addresses (the public Study lab's seven, src/lib/study-lab.ts, and the main pages). The tools waiting
+ * in the private lab (private-lab.ts GRADUATING_PAGES) are left out until they graduate; scripts/test-lab-seven.mts
+ * checks both.
+ */
 export const ALLOWED_PAGES = [
   "/read",
   "/about",
@@ -16,17 +20,11 @@ export const ALLOWED_PAGES = [
   "/coming-soon",
   "/bible-history",
   "/differences",
-  "/memorize",
   "/speed-reader",
-  "/slow-reading",
-  "/literary-shape",
   "/time-and-place",
   "/echoes",
   "/pop-culture-bible",
-  "/commentary",
   "/word-journeys",
-  "/translation-lab",
-  "/learn-alphabets",
   "/aleph-alpha-alif",
 ] as const;
 /** Pages with one slug after them: an article (/articles/<slug>) or a theme (/themes/<id>). */

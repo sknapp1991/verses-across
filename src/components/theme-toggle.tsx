@@ -1,5 +1,4 @@
 "use client";
-import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { themeIsDark, updateSettings, useMediaQuery, usePaletteSync, useSettings } from "@/lib/settings";
 import { paletteForcesDark } from "@/lib/palette";
@@ -45,11 +44,7 @@ export function ThemeToggle({ inline = false }: { inline?: boolean }) {
   );
 }
 
-/** The public Study lab pages (src/app/study-lab/page.tsx lists them); the private lab adds its own in founder-gate.tsx. */
-const PUBLIC_LAB = new Set(["study-lab", "aleph-alpha-alif", "word-journeys", "translation-lab", "learn-alphabets", "study-paths", "speed-reader", "memorize", "literary-shape", "slow-reading", "time-and-place", "echoes", "pop-culture-bible", "commentary"]);
-
-/** In the root layout: shows the button only on a public Study lab page. */
-export function StudyLabThemeToggle() {
-  const first = (usePathname() ?? "").split("/")[1] ?? "";
-  return PUBLIC_LAB.has(first) ? <ThemeToggle /> : null;
-}
+/*
+ * (Dec 2: the Study lab pages, public and private, no longer use the fixed button: each draws the lab top bar,
+ * lab-top-bar.tsx, with this button `inline` at its right, so the old StudyLabThemeToggle and its PUBLIC_LAB set went.)
+ */

@@ -10,6 +10,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { ResolvedDay, ResolvedPath } from "@/lib/study-paths";
+import { LabTopBar } from "./lab-top-bar";
 
 type PathState = { start?: string; done: Record<string, boolean>; notes: Record<string, string> };
 type Saved = { open?: string; paths: Record<string, PathState> };
@@ -342,11 +343,9 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
 
   return (
     <main ref={mainRef} className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
         <header className="space-y-2">
-          <Link href="/study-lab" className="text-xs text-accent hover:underline">
-            ← Study lab
-          </Link>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Study paths</p>
           {!path && (
             <>

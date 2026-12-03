@@ -8,7 +8,7 @@ import { dayKey, streaks, totals, type Activity } from "./activity";
 import { findBook, scriptureShelves } from "./catalog";
 import { shelvesOf } from "./side";
 import { SITE_SIDE } from "./site";
-import { LAB_BADGES, LAB_EARNED, LAB_EVENT } from "./lab-badges";
+import { ALL_LAB_BADGES, LAB_EARNED, LAB_EVENT } from "./lab-badges";
 
 /** This site's shelves: the scriptures on Verses Across, the books on Library Across (collections and breadth count these). */
 const siteShelves = shelvesOf(SITE_SIDE);
@@ -101,7 +101,7 @@ export function deviceCounts(): DeviceCounts {
   const lab = read(LAB_EARNED);
   const labEarned = lab && typeof lab === "object" ? (lab as Record<string, unknown>) : {};
   return {
-    labBadges: LAB_BADGES.filter((b) => typeof labEarned[b.id] === "string").length,
+    labBadges: ALL_LAB_BADGES.filter((b) => typeof labEarned[b.id] === "string").length,
     groupBooks: Array.isArray(finished) ? finished.length : 0,
     articlesRead: depths.reduce((a, b) => a + b, 0),
     articlesDeep: depths.filter((n) => n >= 3).length,

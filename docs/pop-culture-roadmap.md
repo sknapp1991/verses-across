@@ -58,9 +58,46 @@ month of refining first.
   fact-checked and shipped to the private lab as usual.
 - **The week before:** a public-readiness pass: phone check, a fresh fact-check of anything changed, links from other
   public pages, the Study lab index card. Approval ticket to my brother; it goes public only after his or Skylar's OK.
-- **Release:** the founder gate comes off that one page (it moves from /lab-…/<page> to /study-lab/<page>, with the old
-  private path redirecting for him), it's added to the Study lab index (noindex like the other Study lab pages), and
-  Social gets the link for a "new in the Study lab" post (Skylar's OK applies there).
+- **Release:** the founder gate comes off that one page, it's added to the Study lab index (src/lib/study-lab.ts
+  PUBLIC_LAB_PAGES; noindex like the other Study lab pages), and Social gets the link for a "new in the Study lab"
+  post (Skylar's OK applies there).
+- **Two at a time, twice a month** (my brother, Dec 2: "some rollouts could be good 2x a month for small or like-minded
+  tools"): small tools, or two that belong together, can go out as a pair, on the first and third Tuesdays, instead of
+  one big page a month. The six ready tools below are the natural pairs.
+
+## URL pattern (settled Dec 2)
+
+Graduated pages keep their current top-level URL. The six study tools that moved to the private lab stayed at their own
+addresses (/memorize, /translation-lab…), gated, so graduating them changes no URL at all. A page that lives under the
+private lab's segment (/lab-…/<page>) graduates once to a top-level address like every other Study lab tool
+(/characters, not /study-lab/characters), with the old private path redirecting for my brother, and keeps that address
+for good. No /study-lab/<page> addresses.
+
+## Pending releases (everything not yet public)
+
+The private lab's index (Cards view) lists every pending release with its status, in this order (my brother, Dec 2:
+"anything that isn't public, we can move over to the separated hidden study lab, so that way I can see all other
+pending future releases on the back end"). Statuses live in src/lib/private-lab.ts (PRIVATE_STATUS, READY_STATUS).
+
+**Ready, graduating later** (moved out of the public Study lab on Dec 2 when the public lab kept seven: Pop culture
+Bible, Time and place, Study paths, Word journeys, Letters as numbers, Echoes, Speed reader). Whole and working,
+founder-gated at their same top-level addresses (private-lab.ts GRADUATING_PAGES); their Study lab badges rest until
+they return (lab-badges.ts RESTING_LAB_BADGES):
+
+| Tool | Address | Suggested pair |
+|---|---|---|
+| Translation lab | /translation-lab | with Learn the alphabets (the original languages) |
+| Learn the alphabets | /learn-alphabets | with Translation lab |
+| Memorize | /memorize | with Slow reading (devotional) |
+| Slow reading | /slow-reading | with Memorize |
+| Literary shape | /literary-shape | with Classic commentary (reading the text closely) |
+| Classic commentary | /commentary | with Literary shape |
+
+Graduating one: remove its FounderGate wrapper in src/app/<route>/page.tsx (render the component again), move its entry
+from GRADUATING_PAGES to PUBLIC_LAB_PAGES, put its path back in src/lib/helper/paths.ts ALLOWED_PAGES and the helper's
+Study lab line (prompt.ts), take its badges out of RESTING_LAB_BADGES, and update scripts/test-lab-seven.mts.
+
+**The private pages, one a month:**
 
 | Month | First Tue | Graduates | Why then |
 |---|---|---|---|

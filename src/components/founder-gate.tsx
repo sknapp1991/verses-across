@@ -13,7 +13,8 @@
 import { useEffect, useState, type ComponentType } from "react";
 import { BADGES_EVENT, keptFounder } from "@/lib/issued-badges";
 import { SITE_SIDE } from "@/lib/site";
-import { ThemeToggle } from "./theme-toggle";
+import type { GraduatingPage } from "@/lib/private-lab";
+import { LabHome } from "./lab-home";
 
 /**
  * Launch switch: true shows Garland in Progress for every reader on Verses Across.
@@ -43,9 +44,24 @@ function useFounder(): boolean | null {
   return ok;
 }
 
-type Page = "index" | "garland" | "covenants" | "music" | "kingdoms" | "sin" | "characters" | "feasts" | "visions" | "temples" | "names" | "genealogies" | "women" | "parables" | "angels" | "miracles" | "daily-life" | "numbers" | "battles";
+/**
+ * The study tools waiting to graduate (private-lab.ts GRADUATING_PAGES, my brother Dec 2): gated at their own
+ * top-level addresses, loaded only after the check like the rest of the private lab.
+ */
+const GRADUATING: Record<GraduatingPage, () => Promise<ComponentType>> = {
+  "translation-lab": () => import("./translation-lab").then((m) => m.TranslationLab),
+  "learn-alphabets": () => import("./learn-alphabets").then((m) => m.LearnAlphabets),
+  memorize: () => import("./memorize").then((m) => m.Memorize),
+  "slow-reading": () => import("./slow-reading").then((m) => m.SlowReading),
+  "literary-shape": () => import("./literary-shape").then((m) => m.LiteraryShape),
+  commentary: () => import("./commentary").then((m) => m.Commentary),
+};
+
+type Page = "index" | "garland" | "covenants" | "music" | "kingdoms" | "sin" | "characters" | "feasts" | "visions" | "temples" | "names" | "genealogies" | "women" | "parables" | "angels" | "miracles" | "daily-life" | "numbers" | "battles" | GraduatingPage;
 const load = (page: Page): Promise<ComponentType> =>
-  page === "battles"
+  page in GRADUATING
+    ? GRADUATING[page as GraduatingPage]()
+    : page === "battles"
     ? import("./battles-view").then((m) => m.BattlesView)
     : page === "numbers"
     ? import("./bible-numbers-view").then((m) => m.BibleNumbersView)
@@ -86,23 +102,25 @@ const load = (page: Page): Promise<ComponentType> =>
 export function FounderGate({ page }: { page: Page }) {
   const ok = useFounder();
   const [View, setView] = useState<ComponentType | null>(null);
+  const [home, setHome] = useState<string | null>(null);
   useEffect(() => {
     if (!ok) return;
     let live = true;
     void load(page).then((C) => live && setView(() => C));
+    // the private index's address for the lab top bar's All tools (lab-top-bar.tsx), only after the check
+    void import("@/lib/private-lab").then((m) => live && setHome(m.PRIVATE_LAB_PATH));
     // a secret find (Garland v2): the key for opening the lab
     void import("@/lib/finds").then((m) => live && m.grant(["lab-key"]));
     return () => {
       live = false;
     };
   }, [ok, page]);
-  // the light/dark button at the top right of every private lab page (theme-toggle.tsx)
-  if (ok && View)
+  // each page draws the lab top bar (lab-top-bar.tsx: Home, Previous page, All tools, light/dark, Colours)
+  if (ok && View && home)
     return (
-      <>
-        <ThemeToggle />
+      <LabHome.Provider value={home}>
         <View />
-      </>
+      </LabHome.Provider>
     );
   return (
     <main className="h-app overflow-y-auto bg-paper">

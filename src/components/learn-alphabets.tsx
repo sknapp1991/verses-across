@@ -6,13 +6,13 @@
  * Progress stays on this device (localStorage). The device voice may say Hebrew and Greek letter names and words; the
  * Quran's words are never spoken by a synthetic voice.
  */
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ALPHABETS, HEBREW_FINALS, type AlphaId, type Alphabet, type LessonLetter } from "@/lib/alphabet-lessons";
 import { LAYER_VERSES } from "@/lib/layer-verses";
 import { LAYER_GLOSSES } from "@/lib/layer-glosses";
 import { valueOf, wordsOf } from "@/lib/letter-values";
 import { lettersOf as namedLetters } from "@/lib/alphabets";
+import { LabTopBar } from "./lab-top-bar";
 
 /* ---------------- progress (this device only) ---------------- */
 
@@ -611,11 +611,9 @@ export function LearnAlphabets() {
 
   return (
     <main ref={mainRef} className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
         <header className="space-y-2">
-          <Link href="/study-lab" className="text-xs text-muted hover:text-accent">
-            ← Study lab
-          </Link>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">א · α · ا</p>
           <h1 className="font-serif text-3xl font-semibold text-ink">Learn the alphabets</h1>
           <p className="text-muted">

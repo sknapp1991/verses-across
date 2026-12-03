@@ -27,6 +27,49 @@ export const NUMBERS_PATH = `${PRIVATE_LAB_PATH}/numbers`;
 export const DAILY_LIFE_PATH = `${PRIVATE_LAB_PATH}/daily-life`;
 export const BATTLES_PATH = `${PRIVATE_LAB_PATH}/battles`;
 
+/**
+ * Ready, graduating later (my brother, Dec 2): study tools that left the public Study lab for the private one, whole and
+ * at their same top-level addresses, each page wrapped in the Founder gate (src/app/<route>/page.tsx). Graduating = take
+ * the gate off the page and move its entry back to src/lib/study-lab.ts PUBLIC_LAB_PAGES; no address changes. Listed
+ * in their own section of the private lab's index (not in the picture views, which place PRIVATE_PAGES only).
+ * `gate` is the page's name in founder-gate.tsx.
+ */
+export const GRADUATING_PAGES = [
+  { href: "/translation-lab", gate: "translation-lab", title: "Translation lab", note: "One verse in many translations, the differences highlighted, and the original word by word." },
+  { href: "/learn-alphabets", gate: "learn-alphabets", title: "Learn the alphabets", note: "Hebrew, Greek and Arabic letters in short lessons, ending with reading a first verse yourself." },
+  { href: "/memorize", gate: "memorize", title: "Memorize", note: "Learn verses by heart with gentle repetition, first-letter hints and, if you like, the original language." },
+  { href: "/slow-reading", gate: "slow-reading", title: "Slow reading", note: "One short passage, read slowly several times, with quiet prompts and a private journal." },
+  { href: "/literary-shape", gate: "literary-shape", title: "Literary shape", note: "The hidden structure of passages: acrostics, parallel lines and mirrored stories." },
+  { href: "/commentary", gate: "commentary", title: "Classic commentary", note: "Matthew Henry's notes beside the text, chapter by chapter." },
+] as const;
+export type GraduatingPage = (typeof GRADUATING_PAGES)[number]["gate"];
+
+/**
+ * Each private page's release status (docs/pop-culture-roadmap.md "Pending releases"; my brother can reorder any
+ * time). Kept here so the index shows every pending release with its status in one place.
+ */
+const PRIVATE_STATUS: Record<string, string> = {
+  [CHARACTERS_PATH]: "Refining: graduates Jan 5",
+  [KINGDOMS_PATH]: "Queued: Feb 2",
+  [FEASTS_PATH]: "Queued: Mar 2",
+  [TEMPLES_PATH]: "Queued: Apr 6",
+  [MIRACLES_PATH]: "Queued: May 4",
+  [PARABLES_PATH]: "Queued: Jun 1",
+  [COVENANTS_PATH]: "Queued: Jul 6",
+  [NAMES_PATH]: "Queued: Aug 3",
+  [WOMEN_PATH]: "Queued: Sep 7",
+  [VISIONS_PATH]: "Queued: Oct 5",
+  [MUSIC_PATH]: "Queued: Nov 2",
+  [DAILY_LIFE_PATH]: "Queued: Dec 7",
+  [GENEALOGIES_PATH]: "Queued: 2028",
+  [ANGELS_PATH]: "Queued: 2028",
+  [NUMBERS_PATH]: "Queued: 2028",
+  [BATTLES_PATH]: "Queued: 2028",
+  [SIN_PATH]: "Queued: 2028",
+  [GARLAND_PATH]: "Launches on its own (the game)",
+};
+export const READY_STATUS = "Ready, graduating later";
+
 /** The private lab's pages (its index lists them). */
 export const PRIVATE_PAGES = [
   { href: GARLAND_PATH, title: "Garland", note: "A garland you dress with your XP: leaves, flowers, ribbons and the verses you love. Levels unlock more." },
@@ -47,4 +90,17 @@ export const PRIVATE_PAGES = [
   { href: DAILY_LIFE_PATH, title: "Food and daily life", note: "Bread, wine and oil, the seven species, meat, fish, honey, locusts and manna; the food laws and how Jewish, Christian and Muslim traditions keep them; meals and hospitality; the farming year; houses, clothes, water, travel, trades, marriage and burial; money and measures with a conversion table; and a day in a Galilean village." },
   { href: NUMBERS_PATH, title: "Numbers and symbols", note: "One to a thousand: where each number appears, how often in the KJV, and what readers have seen in it; the sevens of Genesis and Revelation, forty days, three days and twelve; 153 and 666 with their proposed explanations; colours, animals, oil, salt, bread and other symbols; the Hebrew and Greek number words; how numbers were written; and a caution on numerology." },
   { href: BATTLES_PATH, title: "Weapons, war and battles", note: "Battles and sieges from Abram's rescue of Lot to Masada on a map and a timeline, with dates, sides, the text's account and what archaeology has found; who fought whom; slings, bows, swords, chariots, siege ramps and walls; the armies of Egypt to Rome; the laws of war, the hard texts of herem read soberly, swords into plowshares, and how Jewish, Christian and Muslim traditions think about war." },
+];
+
+/**
+ * Pending releases (my brother, Dec 2: "anything that isn't public, we can move over to the separated hidden study lab,
+ * so that way I can see all other pending future releases on the back end"): every page not yet public, in one list
+ * with its status. The six ready study tools first, then the private pages in release order.
+ */
+export type PendingRelease = { href: string; title: string; note: string; status: string };
+const ORDER = Object.keys(PRIVATE_STATUS);
+const releaseOrder = (href: string) => (ORDER.indexOf(href) < 0 ? ORDER.length : ORDER.indexOf(href));
+export const PENDING_RELEASES: PendingRelease[] = [
+  ...GRADUATING_PAGES.map((p) => ({ href: p.href, title: p.title, note: p.note, status: READY_STATUS })),
+  ...PRIVATE_PAGES.map((p) => ({ ...p, status: PRIVATE_STATUS[p.href] ?? "In the private lab" })).sort((a, b) => releaseOrder(a.href) - releaseOrder(b.href)),
 ];

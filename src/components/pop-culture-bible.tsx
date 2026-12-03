@@ -14,6 +14,7 @@ import { useEffect, useMemo, useState } from "react";
 import { readHref } from "@/lib/catalog";
 import { POP_SECTIONS, type PopItem, type PopRef } from "@/lib/pop-culture";
 import { DEEP_DIVES, type DeepDive } from "@/lib/deep-dives";
+import { LabTopBar } from "./lab-top-bar";
 
 const hrefOf = (r: PopRef) => readHref({ work: "bible", book: r.book, chapter: r.chapter }, ["kjv"], r.verse);
 
@@ -193,11 +194,9 @@ export function PopCultureBible({ articleDives = [] }: { articleDives?: string[]
 
   return (
     <main className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
         <header className="space-y-2">
-          <Link href="/study-lab" className="text-xs text-accent hover:underline">
-            ← Study lab
-          </Link>
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Pop culture Bible</p>
             <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">First version: more ideas coming</span>

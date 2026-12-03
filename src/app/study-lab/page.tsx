@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SITE_SIDE } from "@/lib/site";
 import { LabBadgesShelf } from "@/components/lab-badges-shelf";
+import { PUBLIC_LAB_PAGES } from "@/lib/study-lab";
+import { LabTopBar } from "@/components/lab-top-bar";
 
 /**
  * The study lab (my brother's ticket 7a62bb28, Nov 26): the study layers in one place. Linked from the top bar's Study
@@ -15,26 +17,14 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const LAYERS = [
-  { href: "/aleph-alpha-alif", title: "Letters as numbers", note: "Hebrew, Greek and Arabic letters as numbers: strands, circles, a score and puzzles, and the Bible verses as tones." },
-  { href: "/word-journeys", title: "Word journeys", note: "Follow one Hebrew or Greek word through the whole Bible: every place it appears." },
-  { href: "/translation-lab", title: "Translation lab", note: "One verse in many translations, the differences highlighted, and the original word by word." },
-  { href: "/learn-alphabets", title: "Learn the alphabets", note: "Hebrew, Greek and Arabic letters in short lessons, ending with reading a first verse yourself." },
-  { href: "/study-paths", title: "Study paths", note: "Guided four-week courses across traditions, with a question to reflect on each day." },
-  { href: "/speed-reader", title: "Speed reader", note: "One word at a time, at the pace you choose, from slow to very fast." },
-  { href: "/memorize", title: "Memorize", note: "Learn verses by heart with gentle repetition, first-letter hints and, if you like, the original language." },
-  { href: "/literary-shape", title: "Literary shape", note: "The hidden structure of passages: acrostics, parallel lines and mirrored stories." },
-  { href: "/slow-reading", title: "Slow reading", note: "One short passage, read slowly several times, with quiet prompts and a private journal." },
-  { href: "/time-and-place", title: "Time and place", note: "When and where the texts were written, and the places a chapter names on a map." },
-  { href: "/echoes", title: "Echoes", note: "Where later texts quote or retell earlier ones, and a map of the Bible's books by verses closest in meaning." },
-  { href: "/pop-culture-bible", title: "Pop culture Bible", note: "Everyday sayings, films, books and songs that come from the Bible, each linked to its verse, and deep dives into single films." },
-  { href: "/commentary", title: "Classic commentary", note: "Matthew Henry's notes beside the text, chapter by chapter." },
-];
+/** The public lab's seven tools (src/lib/study-lab.ts). */
+const LAYERS = PUBLIC_LAB_PAGES;
 
 export default function Page() {
   if (SITE_SIDE !== "scriptures") notFound();
   return (
     <main className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
         <header className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Study lab</p>

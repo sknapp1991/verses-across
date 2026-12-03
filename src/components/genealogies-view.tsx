@@ -9,7 +9,7 @@
  */
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { CHARACTERS_PATH, PRIVATE_LAB_PATH } from "@/lib/private-lab";
+import { CHARACTERS_PATH } from "@/lib/private-lab";
 import { CHAR_BY_ID } from "@/lib/characters";
 import type { IndexPlace, MapOutline } from "@/lib/time-and-place";
 import {
@@ -71,6 +71,7 @@ import {
   type View,
 } from "@/lib/genealogies";
 import { MapView, fitBox, loadJson, type Box, type MapApi, type MapDot } from "./time-and-place-map";
+import { LabTopBar } from "./lab-top-bar";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
@@ -509,12 +510,8 @@ export function GenealogiesView() {
 
   return (
     <main className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-8 px-4 py-8">
-        <p className="text-sm">
-          <Link href={PRIVATE_LAB_PATH} className="text-accent hover:underline">
-            ← Private lab
-          </Link>
-        </p>
         <header className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Private lab</p>
           <h1 className="font-serif text-3xl font-semibold text-ink">Genealogies</h1>

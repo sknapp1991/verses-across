@@ -169,7 +169,7 @@ export const HELPER_TOOLS: BetaTool[] = [
   {
     name: "open_page",
     description:
-      "Opens one of the site's own pages by its path: /articles, /articles/<slug>, /themes, /themes/<id>, /study-paths, /study-lab and the lab tools (/memorize, /word-journeys, /translation-lab, /time-and-place, /echoes…), /groups, /about, /whats-new, /coming-soon. Only internal paths; use open_passage for chapters.",
+      "Opens one of the site's own pages by its path: /articles, /articles/<slug>, /themes, /themes/<id>, /study-paths, /study-lab and the lab tools (/word-journeys, /time-and-place, /echoes, /pop-culture-bible, /speed-reader…), /groups, /about, /whats-new, /coming-soon. Only internal paths; use open_passage for chapters.",
     eager_input_streaming: true,
     input_schema: { type: "object", properties: { path: { type: "string", description: "e.g. /themes/forgiveness" } }, required: ["path"] },
   },

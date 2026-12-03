@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SITE_SIDE } from "@/lib/site";
-import { LearnAlphabets } from "@/components/learn-alphabets";
+import { FounderGate } from "@/components/founder-gate";
 
 /**
  * Learn the alphabets (a Study lab page): a short course in the Hebrew, Greek and Arabic alphabets that ends with
- * reading Genesis 1:1, John 1:1 and the Quran's first verse. Linked from the top bar's Study lab tab (Nov 28); still
- * noindex and not in the sitemap.
+ * reading Genesis 1:1, John 1:1 and the Quran's first verse.
+ * In the private lab since Dec 2 (my brother): founder-gated at this same address until it graduates (private-lab.ts
+ * GRADUATING_PAGES); still noindex and not in the sitemap.
  */
 export const metadata: Metadata = {
   title: "Learn the alphabets",
@@ -16,5 +17,5 @@ export const metadata: Metadata = {
 
 export default function Page() {
   if (SITE_SIDE !== "scriptures") notFound();
-  return <LearnAlphabets />;
+  return <FounderGate page="learn-alphabets" />;
 }

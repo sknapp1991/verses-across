@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { booksOfWork, chapterTitle, readHref } from "@/lib/catalog";
 import { commentaryRows, COMMENTARY_SOURCE, loadCommentary, noteSpan, type CommentaryBook } from "@/lib/commentary";
+import { LabTopBar } from "./lab-top-bar";
 
 type Verse = { v: string; t: string };
 type KjvBook = { chapters: Record<string, { verses: Verse[] }> };
@@ -129,11 +130,9 @@ export function Commentary() {
 
   return (
     <main className="h-app overflow-y-auto bg-paper">
+      <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
         <header className="space-y-2">
-          <Link href="/study-lab" className="text-xs text-accent hover:underline">
-            ← Study lab
-          </Link>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Classic commentary</p>
           <h1 className="font-serif text-3xl font-semibold text-ink">Matthew Henry beside the text</h1>
           <p className="text-muted">
