@@ -6,7 +6,7 @@
  */
 import { useSyncExternalStore } from "react";
 import { touch } from "./stamps";
-import { cleanType, DEFAULT_TYPE, RESUME_KEY, TYPE_KEY, withSpot, type ArticleType, type ResumeSpot } from "./article-reading";
+import { cleanType, DEFAULT_TYPE, MARKS_KEY, RESUME_KEY, TYPE_KEY, withSpot, type ArticleMark, type ArticleType, type ResumeSpot } from "./article-reading";
 
 export const SAVED = "va-article-saved:v1"; // localStorage: { [id]: SavedRef }
 export const READ = "va-article-read:v1"; // localStorage: { slug: { depth: "YYYY-MM-DD" } } (article-reader writes it)
@@ -205,6 +205,43 @@ export function useArticleType(): ArticleType {
     readType,
     () => DEFAULT_TYPE,
   );
+}
+
+/* ---- Highlights and notes in the text (7): kept with the reflection answers, synced the same way ---- */
+let marksSnap: Record<string, ArticleMark> | null = null;
+const subscribeMarks = (cb: () => void) => {
+  const on = () => {
+    marksSnap = null;
+    cb();
+  };
+  window.addEventListener(EVENT, on);
+  window.addEventListener("storage", on);
+  return () => {
+    window.removeEventListener(EVENT, on);
+    window.removeEventListener("storage", on);
+  };
+};
+const EMPTY_MARKS: Record<string, ArticleMark> = {};
+/** Every highlight and note made in the articles, by id (the server and first paint see none). */
+export function useArticleMarks(): Record<string, ArticleMark> {
+  return useSyncExternalStore(subscribeMarks, () => (marksSnap ??= read<Record<string, ArticleMark>>(MARKS_KEY, {})), () => EMPTY_MARKS);
+}
+export function readMarks(): Record<string, ArticleMark> {
+  return read<Record<string, ArticleMark>>(MARKS_KEY, {});
+}
+/** Save (or, with null, remove) one mark. */
+export function saveMark(id: string, mark: ArticleMark | null) {
+  const all = { ...readMarks() };
+  if (mark) all[id] = mark;
+  else delete all[id];
+  try {
+    localStorage.setItem(MARKS_KEY, JSON.stringify(all));
+  } catch {
+    /* storage blocked: nothing kept */
+  }
+  touch("articles"); // (sync carries it to the other devices)
+  marksSnap = null;
+  window.dispatchEvent(new Event(EVENT));
 }
 
 /* ---- Resume where you left off (3): the spot in each article and depth, on this device only (not synced) ---- */

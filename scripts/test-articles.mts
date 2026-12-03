@@ -4,8 +4,9 @@
 import { readFileSync } from "node:fs";
 import { BAR_DOWN_TOLERANCE, BAR_TOP_ZONE, nextBarState, pageOf, pdfAsksAboutAnswers, type BarState } from "../src/lib/article-ui";
 import {
-  allSeries, cleanType, DEFAULT_TYPE, isRead, RESUME_MAX_AGE, resumeId, resumeTarget, seriesKey, seriesLine, seriesOf, seriesProgress, startHere, upNext, withRead, withSpot,
+  allSeries, cleanType, DEFAULT_TYPE, findQuote, hookOf, isRead, markId, pdfMineLabel, RESUME_MAX_AGE, resumeId, resumeTarget, seriesKey, seriesLine, seriesOf, seriesProgress, startHere, upNext, withRead, withSpot,
 } from "../src/lib/article-reading";
+import { coverColours, coverSvg, TRADITION_COLOURS } from "../src/lib/article-cover";
 import { START_HERE, START_HERE_NOTE } from "../src/lib/articles-start-here";
 import type { ArticleSummary } from "../src/lib/articles";
 let pass = 0, fail = 0;
@@ -126,6 +127,39 @@ check("Start here: every pick has a note", START_HERE.every((s) => !!START_HERE_
 const shBad = startHere(["worship", "worship", "nope", "x-review", "clean-vs-pure"], [w, c, A("x-review", "X", { status: "review" })]);
 check("Start here: published ones in order", shBad.list.map((a) => a.slug), ["worship", "clean-vs-pure"]);
 check("Start here: problems named", shBad.problems, ["worship: listed twice", "nope: no such article", "x-review: not published yet", "more than 4 articles (only the first 4 show)"]);
+
+/* highlights: finding a passage again */
+const body = "Truth is one.\n\n  The sages call it by many names.\nTruth is one, they say.";
+check("a passage in one paragraph", findQuote(body, "The sages call it"), [17, 34]);
+check("across a paragraph break", body.slice(...findQuote(body, "is one. The sages")!), "is one.\n\n  The sages");
+check("the first of two", findQuote(body, "Truth is one")?.[0], 0);
+check("the one after its prefix", findQuote(body, "Truth is one", "by many names.")?.[0], body.lastIndexOf("Truth is one"));
+check("an unknown prefix: the first", findQuote(body, "Truth is one", "nothing like it")?.[0], 0);
+check("not there", findQuote(body, "Truth is two"), null);
+check("an empty passage", findQuote(body, "   "), null);
+check("ids: stable", markId("worship", "Truth is one", "x"), markId("worship", " Truth  is one ", "x"));
+check("ids: the prefix tells repeats apart", markId("worship", "Truth is one", "a") !== markId("worship", "Truth is one", "b"), true);
+check("ids: per article", markId("worship", "Truth is one").startsWith("worship/"), true);
+check("PDF label: answers", pdfMineLabel(true, false), "With my answers");
+check("PDF label: notes", pdfMineLabel(false, true), "With my notes & highlights");
+check("PDF label: both", pdfMineLabel(true, true), "With my answers, notes & highlights");
+check("PDF label: nothing", pdfMineLabel(false, false), "");
+
+/* cards: the hook and the cover */
+check("hook: the first sentence", hookOf("We see the world in pairs: light and dark. The traditions say more."), "We see the world in pairs: light and dark.");
+check("hook: one sentence stays", hookOf("A sculptor carves a horse."), "A sculptor carves a horse.");
+check("hook: a long sentence is cut at a word", hookOf(`${"word ".repeat(60)}end.`, 40).endsWith("…") && hookOf(`${"word ".repeat(60)}end.`, 40).length <= 41, true);
+check("hook: not cut at an abbreviation's lower-case next word", hookOf("See e.g. the text. Then more."), "See e.g. the text.");
+check("cover: a colour per tradition, at most four", coverColours(["Judaism", "Christianity", "Islam", "Hinduism", "Buddhism"]).length, 4);
+check("cover: known colours", coverColours(["Islam"]), [TRADITION_COLOURS.Islam]);
+check("cover: an unknown tradition still gets one", /^#[0-9a-f]{6}$/.test(coverColours(["Jainism"])[0]), true);
+check("cover: none listed still draws", coverColours([]).length, 1);
+const svg = coverSvg({ slug: "worship", traditions: ["Judaism", "Islam"] }, { w: 480, h: 120, ground: "var(--raised)", ring: "var(--line)" });
+check("cover: an SVG with theme colours and two circles", svg.startsWith("<svg") && svg.includes("var(--raised)") && (svg.match(/fill-opacity/g) ?? []).length === 2, true);
+check("cover: same article, same picture", svg, coverSvg({ slug: "worship", traditions: ["Judaism", "Islam"] }, { w: 480, h: 120, ground: "var(--raised)", ring: "var(--line)" }));
+const tallSvg = coverSvg({ slug: "truth-part-1", traditions: ["Judaism", "Christianity", "Islam", "Hinduism"] }, { w: 480, h: 630, ground: "#fff", ring: "#eee", px: true });
+const circles = [...tallSvg.matchAll(/cx="([\d.-]+)" cy="([\d.-]+)" r="([\d.]+)" style="fill:#/g)].map((m) => m.slice(1).map(Number));
+check("cover: every circle on the picture", circles.every(([x, y, r]) => x - r >= 0 && x + r <= 480 && y - r >= 0 && y + r <= 630), true);
 
 console.log(`${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

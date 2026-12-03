@@ -196,3 +196,81 @@ export function startHere(slugs: readonly string[], index: ArticleSummary[], max
   if (slugs.length > max) problems.push(`more than ${max} articles (only the first ${max} show)`);
   return { list, problems };
 }
+
+/* ---------- highlights and notes in the text (docs/articles-review.md, 7) ---------- */
+
+/**
+ * A highlighted passage, with or without a note. Kept with the reflection answers (va-article-marks:v1, synced like
+ * them as "h:<id>" entries), listed in My Study → Articles. The passage is found again by its words (and the few
+ * words before it, when it occurs more than once), so it shows in every depth that has the same sentence.
+ */
+export type ArticleMark = {
+  id: string;
+  slug: string;
+  articleTitle: string;
+  /** the depth it was made in (where My Study opens it) */
+  depth: Depth;
+  quote: string;
+  /** up to 32 characters before the passage: tells repeated passages apart */
+  prefix?: string;
+  /** a highlight colour id (study.ts HIGHLIGHTS) */
+  color: string;
+  note?: string;
+  at: number;
+};
+export const MARKS_KEY = "va-article-marks:v1"; // localStorage: { [id]: ArticleMark }
+/** The longest passage one mark keeps (a few sentences). */
+export const MARK_MAX = 800;
+
+const squash = (s: string) => s.replace(/\s+/g, " ").trim();
+
+/** A short stable id for a mark: the article and its passage. */
+export function markId(slug: string, quote: string, prefix = "") {
+  let h = 2166136261;
+  for (const ch of `${squash(prefix).slice(-32)}|${squash(quote)}`) h = Math.imul(h ^ ch.codePointAt(0)!, 16777619) >>> 0;
+  return `${slug}/${h.toString(36)}`;
+}
+
+/**
+ * Where a passage is in a text: [start, end) offsets into `text` itself, or null. Runs of white space count as one
+ * space on both sides (the page's text has line breaks between paragraphs that a selection may not). With a prefix,
+ * the occurrence it follows wins; else the first.
+ */
+export function findQuote(text: string, quote: string, prefix?: string): [number, number] | null {
+  const q = squash(quote);
+  if (!q) return null;
+  // the text with white space squashed, and where each squashed character came from
+  let flat = "";
+  const from: number[] = [];
+  let space = true; // (leading space dropped)
+  for (let i = 0; i < text.length; i++) {
+    const ws = /\s/.test(text[i]);
+    if (ws && space) continue;
+    flat += ws ? " " : text[i];
+    from.push(i);
+    space = ws;
+  }
+  const hits: number[] = [];
+  for (let at = flat.indexOf(q); at >= 0; at = flat.indexOf(q, at + 1)) hits.push(at);
+  if (!hits.length) return null;
+  const p = squash(prefix ?? "");
+  const pick = (p && hits.find((h) => squash(flat.slice(Math.max(0, h - p.length - 2), h)).endsWith(p))) || hits[0];
+  return [from[pick], from[pick + q.length - 1] + 1];
+}
+
+/** The Download PDF choice's "with" button: what this reader has of their own in the article. */
+export function pdfMineLabel(answers: boolean, marks: boolean) {
+  const parts = [answers && "answers", marks && "notes & highlights"].filter(Boolean);
+  return parts.length ? `With my ${parts.join(", ")}` : "";
+}
+
+/* ---------- article cards: a hook line ---------- */
+
+/** The summary's first sentence (at most ~140 characters, cut at a word): the card's one-line hook. */
+export function hookOf(summary: string, max = 140) {
+  const s = squash(summary);
+  const m = s.match(/^.+?[.!?](?=\s+[A-Z“"‘']|$)/);
+  const first = m ? m[0] : s;
+  if (first.length <= max) return first;
+  return `${first.slice(0, max).replace(/\s+\S*$/, "").replace(/[,;:]$/, "")}…`;
+}

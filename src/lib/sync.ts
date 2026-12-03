@@ -53,8 +53,8 @@ const GARLAND = { key: "va-garland:v1", event: "va-garland" } as const;
 /** Garland's finds (finds.ts): `found` is find id -> when it was found; the rest of the object stays on this device. */
 const FINDS = { key: "va-finds:v1", event: "va-finds" } as const;
 const FINDS_DAY = "@day";
-/** Articles' storage on the device (article-study.ts, article-reader.tsx): what's saved, read and answered. */
-const ART = { saved: "va-article-saved:v1", read: "va-article-read:v1", answers: "va-article-answers:v1" } as const;
+/** Articles' storage on the device (article-study.ts, article-reader.tsx): what's saved, read, answered and highlighted. */
+const ART = { saved: "va-article-saved:v1", read: "va-article-read:v1", answers: "va-article-answers:v1", marks: "va-article-marks:v1" } as const;
 const readJson = <T,>(key: string, empty: T): T => {
   try {
     return (JSON.parse(localStorage.getItem(key) ?? "null") as T) ?? empty;
@@ -150,7 +150,9 @@ function localValues(area: Area): Record<string, string> {
   else if (area === "plans") for (const [id, p] of Object.entries(getStartedPlans())) out[id] = JSON.stringify(p);
   else if (area === "articles") {
     // s:<id> a saved item · r:<slug>|<depth> the day it was marked read · a:<question key> a reflection answer
+    // · h:<id> a highlight or note in the text
     for (const [id, ref] of Object.entries(readJson<Record<string, unknown>>(ART.saved, {}))) out[`s:${id}`] = JSON.stringify(ref);
+    for (const [id, m] of Object.entries(readJson<Record<string, unknown>>(ART.marks, {}))) out[`h:${id}`] = JSON.stringify(m);
     for (const [slug, depths] of Object.entries(readJson<Record<string, Record<string, string>>>(ART.read, {})))
       for (const [d, day] of Object.entries(depths ?? {})) if (day) out[`r:${slug}|${d}`] = JSON.stringify(day);
     for (const [k, v] of Object.entries(readJson<Record<string, string>>(ART.answers, {}))) if (v) out[`a:${k}`] = JSON.stringify(v);
@@ -180,6 +182,7 @@ function applyArticles(live: [string, { at: number; v: string }][]) {
   const saved: Record<string, unknown> = {};
   const read: Record<string, Record<string, string>> = {};
   const answers: Record<string, string> = {};
+  const marks: Record<string, unknown> = {};
   for (const [k, e] of live) {
     const v = JSON.parse(e.v);
     if (k.startsWith("s:")) saved[k.slice(2)] = v;
@@ -187,8 +190,10 @@ function applyArticles(live: [string, { at: number; v: string }][]) {
       const [slug, d] = [k.slice(2, k.lastIndexOf("|")), k.slice(k.lastIndexOf("|") + 1)];
       (read[slug] ??= {})[d] = v;
     } else if (k.startsWith("a:")) answers[k.slice(2)] = v;
+    else if (k.startsWith("h:")) marks[k.slice(2)] = v;
   }
   try {
+    localStorage.setItem(ART.marks, JSON.stringify(marks));
     localStorage.setItem(ART.saved, JSON.stringify(saved));
     localStorage.setItem(ART.read, JSON.stringify(read));
     localStorage.setItem(ART.answers, JSON.stringify(answers));

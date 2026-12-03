@@ -3,7 +3,8 @@
 A read of the Articles section's code (`src/app/articles/`, `article-reader.tsx`, `article-study.tsx`,
 `article-bookcase.tsx`, `articles-browser.tsx`) next to the reading apps people already know: Medium, Substack,
 Kindle, YouVersion and Apple News (from general knowledge of those apps, not a live check). Written for my brother's
-ticket of Dec 3; nothing below is built yet. Pick what you want and it can be done one at a time.
+ticket of Dec 3. **Update:** my brother asked for all ten; they are built on the `articles-r2` branch (round A: 1, 2,
+3, 4, 6, 8, 10; round B: 5, 7, 9). The "smaller things" at the end are not done yet.
 
 Effort: **S** = an hour or two, **M** = about half a day, **L** = a day or more.
 

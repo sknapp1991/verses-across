@@ -11,8 +11,10 @@ import { PageChrome } from "@/components/page-chrome";
 import { ArticleTopBar } from "@/components/article-top-bar";
 import { DEPTH_LABEL, DEPTHS, SERIES, volumeName, type Article, type ArticleSummary, type Depth, type StudyRef } from "@/lib/articles";
 import type { FoundRef } from "@/lib/refs";
-import { articleStudyChanged, loadSpot, saveSpot, useArticleType, useReadArticles } from "@/lib/article-study";
-import { ARTICLE_LINES, ARTICLE_SIZES, resumeId, resumeTarget, seriesProgress, upNext, withRead, type ReadMap } from "@/lib/article-reading";
+import { articleStudyChanged, loadSpot, saveSpot, useArticleMarks, useArticleType, useReadArticles } from "@/lib/article-study";
+import { applyMarks, MarkTools } from "@/components/article-marks";
+import { ARTICLE_TEXT_ID, ArticleListen } from "@/components/article-listen";
+import { ARTICLE_LINES, ARTICLE_SIZES, resumeId, resumeTarget, seriesProgress, upNext, withRead, type ArticleMark, type ReadMap } from "@/lib/article-reading";
 import { FinishedCard, ResumePill, SeriesLine, UpNextCard } from "@/components/article-end";
 import { countArticle } from "@/lib/count";
 import { FurtherStudy, RefMention, ShareMenu, StudyGuide } from "@/components/article-study";
@@ -129,6 +131,13 @@ function Answer({ id, legacy, question }: { id: string; legacy: string; question
   );
 }
 
+/** A spot in the article's HTML where React draws (a verse link, a word card, an answer box): highlights leave it alone. */
+const newSlot = () => {
+  const s = document.createElement("span");
+  s.dataset.slot = "";
+  return s;
+};
+
 /**
  * The article's text. Scripture references become links with a preview card (like Ask AI's), opening in one
  * shared tab; each reflection question gets an answer box. The HTML comes from build-articles (escaped there).
@@ -142,8 +151,11 @@ const ArticleBody = memo(function ArticleBody({
   study,
   onFound,
   typeStyle,
+  marks,
 }: {
   typeStyle?: CSSProperties;
+  /** this article's highlights and notes (drawn in once the verse links and cards are on the page) */
+  marks: ArticleMark[];
   html: string;
   slug: string;
   title: string;
@@ -166,7 +178,7 @@ const ArticleBody = memo(function ArticleBody({
       const r = byKey.get(el.dataset.ref ?? "");
       // (a word with no summary and no explanation keeps the dictionary card below, if it has one: *hishtachaveh*)
       if (!r || (el.tagName === "EM" && !r.card && !r.gloss)) continue;
-      const slot = document.createElement("span");
+      const slot = newSlot();
       const text = el.textContent ?? r.label;
       const italic = el.tagName === "EM";
       el.replaceWith(slot);
@@ -176,7 +188,7 @@ const ArticleBody = memo(function ArticleBody({
     for (const em of [...root.querySelectorAll("em")]) {
       const w = em.textContent?.trim() ?? "";
       if (w.length < 3 || /\s/.test(w) || !looksForeign(w) || em.closest("a, h1, h2, h3")) continue;
-      const slot = document.createElement("span");
+      const slot = newSlot();
       em.replaceWith(slot);
       // the paragraph names Islam, the Qur'an or Arabic: prefer the Arabic dictionary (*din*, *salah*, *ibadah*)
       const about = slot.closest("p, li, blockquote")?.textContent ?? ""; // (the slot: the <em> has left the page)
@@ -199,7 +211,7 @@ const ArticleBody = memo(function ArticleBody({
       let at = 0;
       for (const r of refs) {
         frag.append(t.data.slice(at, r.start));
-        const slot = document.createElement("span");
+        const slot = newSlot();
         frag.append(slot);
         out.push({ el: slot, node: <RefLink r={r} target="va-verses" /> });
         at = r.end;
@@ -213,7 +225,7 @@ const ArticleBody = memo(function ArticleBody({
     for (let el = head?.nextElementSibling; el && el.tagName !== "H2"; el = el.nextElementSibling) {
       if (el.tagName !== "UL" && el.tagName !== "OL") continue;
       [...el.children].forEach((li, n) => {
-        const slot = document.createElement("span");
+        const slot = newSlot();
         li.append(slot);
         const q = said.get(li) ?? "";
         // the question's words (case, spacing and punctuation aside): the same question in every depth, one answer
@@ -226,9 +238,12 @@ const ArticleBody = memo(function ArticleBody({
     setSlots(out);
     onFound(verses, questions);
   }, [html, slug, title, depth, study, onFound]);
+  useEffect(() => {
+    if (box.current) applyMarks(box.current, marks);
+  }, [slots, marks]);
   return (
     <>
-      <div ref={box} className={PROSE} style={typeStyle} dangerouslySetInnerHTML={{ __html: html }} />
+      <div ref={box} id={ARTICLE_TEXT_ID} className={PROSE} style={typeStyle} dangerouslySetInnerHTML={{ __html: html }} />
       {slots.map((s, i) => createPortal(s.node, s.el, `${depth}-${i}`))}
     </>
   );
@@ -401,6 +416,9 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
   // series progress (6) and the one next step at the end (1)
   const series = useMemo(() => seriesProgress(article.slug, library, readAll), [article.slug, library, readAll]);
   const next = useMemo(() => upNext(article, library, readAll), [article, library, readAll]);
+  // highlights and notes (7): this article's, in the order made
+  const allMarks = useArticleMarks();
+  const marks = useMemo(() => Object.values(allMarks).filter((m) => m.slug === article.slug).sort((x, y) => x.at - y.at), [allMarks, article.slug]);
 
   // (a preview may not have its date yet)
   const date = article.date ? new Date(`${article.date}T12:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : "";
@@ -418,7 +436,12 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
       <ArticleTopBar
         scroller={scroller}
         fallback="/articles"
-        actions={<ShareMenu article={article} depth={depth} questions={questions.map((q) => q.q)} answers={answers} />}
+        actions={
+          <>
+            <ArticleListen slug={article.slug} title={article.title} depth={depth} />
+            <ShareMenu article={article} depth={depth} questions={questions.map((q) => q.q)} answers={answers} marks={marks.length} />
+          </>
+        }
       />
       {/* bookcase · contents · the article · Study guide (the widest screens show all four) */}
       {/* (on the widest screens the bookcase fills the whole left margin, top to bottom: my brother's ticket 7873673b) */}
@@ -526,7 +549,8 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
           </details>
         )}
 
-        <ArticleBody html={tier.html} slug={article.slug} title={article.title} depth={depth} study={tier.study ?? EMPTY_STUDY} onFound={onFound} typeStyle={typeStyle} />
+        <ArticleBody html={tier.html} slug={article.slug} title={article.title} depth={depth} study={tier.study ?? EMPTY_STUDY} onFound={onFound} typeStyle={typeStyle} marks={marks} />
+        <MarkTools slug={article.slug} title={article.title} depth={depth} marks={allMarks} />
 
         {/* a single-depth article has no versions to tell apart (my brother, hub 49b14379) */}
         <FinishedCard depth={depth} many={have.length > 1} readOn={read[depth]} onMark={(on) => markRead(depth, on)} />

@@ -18,6 +18,7 @@ import { RefLink } from "@/components/ref-link";
 import { toggleSaved, useSavedRefs, type SavedKind, type SavedRef } from "@/lib/article-study";
 import type { Article, Depth, RelatedArticle, StudyRef } from "@/lib/articles";
 import { pageOf, pdfAsksAboutAnswers, PRINT_ANSWERS_ATTR, RELATED_PAGE_SIZE } from "@/lib/article-ui";
+import { pdfMineLabel } from "@/lib/article-reading";
 import { BarPopup } from "@/components/article-top-bar";
 import { CheckIcon, CloseIcon, ShareIcon } from "./icons";
 
@@ -360,9 +361,10 @@ export function FurtherStudy({ article, depth, verses }: { article: Article; dep
  * Share and Download PDF, one button in the article's top bar (docs/articles-review.md, 8: a shorter top on phones).
  * Share sends the link (the phone's share sheet, or copied), optionally with the article's reflection questions and,
  * only if ticked, this reader's own answers (kept private otherwise). Download PDF opens the print window; when this
- * reader has written answers it asks whether to put them in.
+ * reader has written answers or made highlights and notes, it asks whether to put them in.
  */
-export function ShareMenu({ article, depth, questions, answers }: { article: Article; depth: Depth; questions: string[]; answers: () => string[] }) {
+/** `marks`: how many highlights and notes this reader has in the article (they go in the PDF only with the choice). */
+export function ShareMenu({ article, depth, questions, answers, marks = 0 }: { article: Article; depth: Depth; questions: string[]; answers: () => string[]; marks?: number }) {
   const [withQs, setWithQs] = useState(true);
   const [withAnswers, setWithAnswers] = useState(false);
   const [done, setDone] = useState("");
@@ -419,7 +421,9 @@ export function ShareMenu({ article, depth, questions, answers }: { article: Art
   return (
     <BarPopup id="article-share" label="Share or download PDF" title="Share, or download a PDF" icon={<ShareIcon width={19} height={19} />}>
       {(close) => {
-        const asks = pdfAsksAboutAnswers(answers());
+        const hasAnswers = pdfAsksAboutAnswers(answers());
+        const asks = hasAnswers || marks > 0;
+        const withLabel = pdfMineLabel(hasAnswers, marks > 0);
         return (
           <div className="space-y-3">
             <p className={head}>Share</p>
@@ -449,16 +453,18 @@ export function ShareMenu({ article, depth, questions, answers }: { article: Art
               <p className={head}>Download PDF</p>
               {asks ? (
                 <>
-                  <p>Your reflection answers in the PDF?</p>
+                  <p>Your own {[hasAnswers && "answers", marks > 0 && "notes and highlights"].filter(Boolean).join(" and ")} in the PDF?</p>
                   <div className="grid grid-cols-2 gap-2">
                     <button type="button" onClick={() => print(true, close)} className="min-h-11 rounded-lg bg-ink px-3 py-2 text-paper hover:opacity-90">
-                      With my answers
+                      {withLabel}
                     </button>
                     <button type="button" onClick={() => print(false, close)} className="min-h-11 rounded-lg border border-line bg-paper px-3 py-2 hover:border-accent">
                       Without
                     </button>
                   </div>
-                  <p className="text-xs text-muted">Without leaves a blank space under each question, to write by hand.</p>
+                  <p className="text-xs text-muted">
+                    Without: the plain article{questions.length ? ", with a blank space under each question to write by hand" : ""}.
+                  </p>
                 </>
               ) : (
                 <button type="button" onClick={() => print(false, close)} className="min-h-11 w-full rounded-lg border border-line bg-paper px-3 py-2 hover:border-accent">

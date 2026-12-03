@@ -675,7 +675,7 @@ body {
   }
 }
 /* An article's reflection answers in the PDF (article-reader.tsx Answer). Fail-safe: the answers print ONLY under
-   html[data-print-answers="show"] (Download PDF's "With my answers", article-study.tsx ShareBar); any other print (Ctrl+P,
+   html[data-print-answers="show"] (Download PDF's "With my answers", article-study.tsx ShareMenu); any other print (Ctrl+P,
    "Without", a lost mark) gets a blank space to write in under each question instead. */
 .answer-print,
 .answer-blank {
@@ -699,6 +699,77 @@ body {
   }
   html[data-print-answers="show"] .answer-blank.has-text {
     display: none;
+  }
+}
+
+/* An article's highlights and notes (article-marks.tsx): the colour is set on each <mark>; the same fail-safe as the
+   answers above: in a PDF only under html[data-print-answers="show"] ("With my … notes & highlights"). */
+.article-mark {
+  color: inherit;
+  border-radius: 0.2rem;
+  padding: 0.05em 0;
+  cursor: pointer;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.article-mark:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.article-mark.has-note {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+.article-mark-note {
+  cursor: pointer;
+  margin-left: 0.1em;
+  font-size: 0.8em;
+  vertical-align: super;
+  color: var(--accent);
+}
+.mark-note-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+/* Listen (article-listen.tsx): the paragraph being read */
+.article-saying {
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 0.35rem var(--accent-soft);
+  border-radius: 0.2rem;
+}
+@media print {
+  .article-saying {
+    background: none;
+    box-shadow: none;
+  }
+  html:not([data-print-answers="show"]) .article-mark {
+    background: none !important;
+    text-decoration: none;
+  }
+  html[data-print-answers="show"] .article-mark {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .article-mark-note > [aria-hidden] {
+    display: none;
+  }
+  html:not([data-print-answers="show"]) .mark-note-text {
+    display: none;
+  }
+  html[data-print-answers="show"] .mark-note-text {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+    white-space: normal;
+    font-size: 1.25em; /* (the marker is 0.8em: back to the text's size) */
+    vertical-align: baseline;
+    font-style: italic;
+    color: var(--muted);
   }
 }
 

@@ -2,12 +2,14 @@
 /**
  * My Study → Articles (hub b53fdab9): the bridge between the articles and the reader. What was ticked in an
  * article's Study guide (verses, words, names, books, themes, articles), the articles read, and a suggestion
- * bubble from both. All on this device.
+ * bubble from both, and the passages highlighted (with their notes) in the articles' text. Synced with the rest of
+ * the articles' study when sync is on.
  */
 import { StudyGroup } from "./study-group";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { suggestArticles, toggleSaved, useReadArticles, useSavedRefs, type SavedKind, type SavedRef } from "@/lib/article-study";
+import { saveMark, suggestArticles, toggleSaved, useArticleMarks, useReadArticles, useSavedRefs, type SavedKind, type SavedRef } from "@/lib/article-study";
+import { highlightColour } from "@/lib/study";
 import { DEPTH_LABEL, type ArticleSummary, type Depth } from "@/lib/articles";
 import { CloseIcon } from "./icons";
 
@@ -71,6 +73,7 @@ function Item({ s, onNavigate }: { s: SavedRef; onNavigate?: () => void }) {
 export function ArticlesStudyTab({ onNavigate }: { onNavigate?: () => void }) {
   const saved = useSavedRefs();
   const read = useReadArticles();
+  const marks = Object.values(useArticleMarks()).sort((a, b) => b.at - a.at);
   const [index, setIndex] = useState<ArticleSummary[]>([]);
   useEffect(() => {
     let live = true;
@@ -83,7 +86,7 @@ export function ArticlesStudyTab({ onNavigate }: { onNavigate?: () => void }) {
   const suggestions = useMemo(() => suggestArticles(published, read, saved, 3), [published, read, saved]);
   const items = Object.values(saved).sort((a, b) => b.at - a.at);
   const readList = index.filter((a) => read[a.slug]);
-  const empty = !items.length && !readList.length;
+  const empty = !items.length && !readList.length && !marks.length;
   return (
     <div className="space-y-4 py-2">
       {suggestions.length > 0 && (
@@ -103,11 +106,43 @@ export function ArticlesStudyTab({ onNavigate }: { onNavigate?: () => void }) {
       )}
       {empty && (
         <p className="px-4 py-6 text-center text-sm text-faint">
-          In an article, tick a verse, word, name or book in its Study guide to keep it here, and mark the article read at its end.{" "}
+          In an article, tick a verse, word, name or book in its Study guide to keep it here, select words to highlight them or
+          add a note, and mark the article read at its end.{" "}
           <Link href="/articles" onClick={onNavigate} className="underline underline-offset-2">
             Browse the articles
           </Link>
         </p>
+      )}
+      {marks.length > 0 && (
+        <StudyGroup title="Highlights and notes" count={marks.length}>
+          <ul className="divide-y divide-line/70">
+            {marks.map((m) => (
+              <li key={m.id} className="flex items-start gap-2 px-2 py-2 text-sm">
+                <span aria-hidden className="mt-1.5 h-3 w-3 shrink-0 rounded-full" style={{ background: highlightColour(m.color)?.dot }} />
+                <div className="min-w-0 flex-1">
+                  <Link href={`/articles/${m.slug}?depth=${m.depth}`} onClick={onNavigate} className="line-clamp-3 font-serif text-ink hover:text-accent">
+                    &ldquo;{m.quote}&rdquo;
+                  </Link>
+                  {m.note && <p className="mt-0.5 whitespace-pre-wrap text-ink/80">{m.note}</p>}
+                  <span className="block text-xs text-faint">
+                    from{" "}
+                    <Link href={`/articles/${m.slug}`} onClick={onNavigate} className="underline underline-offset-2 hover:text-ink">
+                      {m.articleTitle}
+                    </Link>
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => saveMark(m.id, null)}
+                  aria-label={`Remove the highlight “${m.quote.slice(0, 40)}”`}
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted hover:bg-raised"
+                >
+                  <CloseIcon width={14} height={14} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </StudyGroup>
       )}
       {GROUPS.map(({ kind, label }) => {
         const g = items.filter((s) => s.kind === kind);
@@ -140,7 +175,7 @@ export function ArticlesStudyTab({ onNavigate }: { onNavigate?: () => void }) {
           </ul>
         </StudyGroup>
       )}
-      {!empty && <p className="px-4 text-xs text-faint">Kept on this device (not in sync or backups yet).</p>}
+      {!empty && <p className="px-4 text-xs text-faint">Kept on this device, and on your other devices when sync is on.</p>}
     </div>
   );
 }

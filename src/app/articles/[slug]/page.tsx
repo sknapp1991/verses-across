@@ -7,6 +7,8 @@ import type { Article, ArticleSummary } from "@/lib/articles";
 import { ArticleReader } from "@/components/article-reader";
 
 const ARTICLES = index as ArticleSummary[];
+/** The article's share picture, made at build time (scripts/build-article-og.tsx). */
+const ogImage = (slug: string) => `/og/articles/${slug}.png`;
 type Props = { params: Promise<{ slug: string }> };
 
 /** Published articles and those in review (unlisted, noindex previews). Drafts are never built. */
@@ -19,13 +21,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const a = ARTICLES.find((x) => x.slug === slug);
   if (!a) return {};
+  // its own share picture (scripts/build-article-og.tsx; docs/seo-plan.md: the page's openGraph replaced the site's image)
+  const image = { url: ogImage(a.slug), width: 1200, height: 630, alt: `${a.title}: an article on Verses Across` };
   return {
     title: a.title,
     description: a.summary,
     alternates: { canonical: `/articles/${a.slug}` },
     // a shared link shows the article, not the site's general card (my brother's question f677e0d7)
-    openGraph: { type: "article", title: a.title, description: a.summary, url: `${SITE}/articles/${a.slug}`, siteName: "Verses Across", publishedTime: a.date || undefined, tags: [...a.traditions, ...a.themes] },
-    twitter: { card: "summary_large_image", title: a.title, description: a.summary },
+    openGraph: { type: "article", title: a.title, description: a.summary, url: `${SITE}/articles/${a.slug}`, siteName: "Verses Across", publishedTime: a.date || undefined, tags: [...a.traditions, ...a.themes], images: [image] },
+    twitter: { card: "summary_large_image", title: a.title, description: a.summary, images: [image] },
     ...(a.status === "published" ? {} : { robots: { index: false, follow: false } }),
   };
 }
@@ -47,10 +51,14 @@ export default async function ArticlePage({ params }: Props) {
           headline: meta.title,
           description: meta.summary,
           datePublished: meta.date,
+          dateModified: meta.date,
           url: `${SITE}/articles/${meta.slug}`,
+          mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE}/articles/${meta.slug}` },
           keywords: [...meta.traditions, ...meta.themes].join(", "),
-          publisher: { "@type": "Organization", name: "Verses Across", url: SITE },
-          image: `${SITE}/opengraph-image.png`,
+          // signed by the team, as on the page (docs/seo-plan.md: no person named)
+          author: { "@type": "Organization", name: "The Verses Across team", url: `${SITE}/about` },
+          publisher: { "@type": "Organization", name: "Verses Across", url: SITE, logo: { "@type": "ImageObject", url: `${SITE}/icon-512.png` } },
+          image: { "@type": "ImageObject", url: `${SITE}${ogImage(meta.slug)}`, width: 1200, height: 630 },
         }
       : null;
   return (

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { depthBadges, VOLUMES, volumeName, type ArticleSummary } from "@/lib/articles";
 import { setLibraryView, useLibraryView, useReadArticles } from "@/lib/article-study";
-import { isRead, seriesLine, seriesProgress, type ReadMap, type SeriesProgress } from "@/lib/article-reading";
+import { hookOf, isRead, seriesLine, seriesProgress, type ReadMap, type SeriesProgress } from "@/lib/article-reading";
+import { coverSvg } from "@/lib/article-cover";
 import { Bookcase } from "./article-bookcase";
 
 /** The Library view switch, top right of the Articles page (my brother's ticket e555be87). */
@@ -167,15 +168,23 @@ export function ArticlesBrowser({ articles: published, startHere = [] }: { artic
         <ul className="grid gap-4 sm:grid-cols-2">
           {shown.map((a) => (
             <li key={a.slug}>
-              <Link href={`/articles/${a.slug}`} className="block h-full rounded-2xl border border-line bg-panel p-4 transition hover:border-ink/40">
+              <Link href={`/articles/${a.slug}`} className="block h-full overflow-hidden rounded-2xl border border-line bg-panel transition hover:border-ink/40 focus-visible:outline-2 focus-visible:outline-accent motion-reduce:transition-none">
+                {/* the cover (article-cover.ts): a circle per tradition it compares, in the theme's own ground */}
+                <span
+                  aria-hidden
+                  className="block h-16 border-b border-line sm:h-20 [&>svg]:block"
+                  dangerouslySetInnerHTML={{ __html: coverSvg(a, { w: 480, h: 120, ground: "var(--raised)", ring: "var(--line)" }) }}
+                />
+                <div className="p-4">
                 <p className="text-xs uppercase tracking-wide">
                   Volume {a.volume} · {volumeName(a.volume)}
                   {a.series && <span className="ml-2 rounded-full border border-line px-1.5 normal-case tracking-normal">{a.series}</span>}
                   {a.status !== "published" && <span className="ml-2 rounded bg-amber-500/20 px-1.5 text-ink">In review</span>}
                 </p>
                 <p className="mt-1 font-serif text-lg font-semibold text-ink">{a.title}</p>
-                {a.subtitle && <p className="text-sm">{a.subtitle}</p>}
-                <p className="mt-2 text-sm">{a.summary}</p>
+                {/* a one-line hook: the summary's first sentence */}
+                <p className="mt-1.5 line-clamp-2 text-sm">{hookOf(a.summary)}</p>
+                <p className="mt-1.5 text-xs text-faint">{a.traditions.slice(0, 4).join(" · ")}{a.traditions.length > 4 ? ` · +${a.traditions.length - 4}` : ""}</p>
                 {seriesBySlug.get(a.slug) && <p className="mt-2 text-xs">{seriesLine(seriesBySlug.get(a.slug)!)}</p>}
                 <p className="mt-3 flex flex-wrap gap-1.5 text-xs">
                   {isRead(read, a.slug) && (
@@ -189,6 +198,7 @@ export function ArticlesBrowser({ articles: published, startHere = [] }: { artic
                     </span>
                   ))}
                 </p>
+                </div>
               </Link>
             </li>
           ))}
