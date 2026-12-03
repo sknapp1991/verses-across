@@ -31,7 +31,7 @@ export function volumeStatus(v: { n: number; name: string }, count: number, curr
   const empty = count === 0;
   const countLabel = empty ? "Coming soon" : `${count} article${count === 1 ? "" : "s"}`;
   const selected = current === v.n;
-  const hint = empty ? `${v.name}: no articles yet, coming soon` : selected ? `Showing ${v.name} (${countLabel}). Click to show all` : `Show ${v.name} (${countLabel})`;
+  const hint = empty ? `${v.name}: no articles yet, coming soon` : selected ? `Showing ${v.name} (${countLabel}). Choose again to show all` : `Show ${v.name} (${countLabel})`;
   return { empty, selected, countLabel, hint };
 }
 

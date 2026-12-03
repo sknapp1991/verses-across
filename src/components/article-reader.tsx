@@ -323,6 +323,11 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the address and this browser are only readable after hydration
     setDepth(pickDepth(article));
   }, [article]);
+  // the linked depth is on screen: show the text the page's inline script hid (app/articles/[slug]/page.tsx)
+  useEffect(() => {
+    const linked = new URLSearchParams(window.location.search).get("depth");
+    if (!linked || linked === depth || !article.tiers[linked as Depth]) document.documentElement.removeAttribute("data-depth-pending");
+  }, [depth, article]);
 
   useEffect(() => {
     const el = scroller.current;

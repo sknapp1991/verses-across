@@ -25,6 +25,15 @@ export function LibraryViewToggle() {
   );
 }
 
+/** A card's cover, drawn once per article (and its volume and traditions) for this page's life. */
+const covers = new Map<string, string>();
+function cardCover(a: ArticleSummary) {
+  const key = `${a.slug}|${a.volume}|${a.traditions.join(",")}`;
+  let svg = covers.get(key);
+  if (!svg) covers.set(key, (svg = coverSvg(a, { w: 560, h: 100, ground: "var(--raised)", ring: "var(--line)" })));
+  return svg;
+}
+
 /** The articles landing page: search, filters (volume, tradition, series, has an Extensive depth) and the ten volumes. */
 export function ArticlesBrowser({ articles: published, startHere = [] }: { articles: ArticleSummary[]; startHere?: { slug: string; note?: string }[] }) {
   const read = useReadArticles() as ReadMap;
@@ -64,6 +73,12 @@ export function ArticlesBrowser({ articles: published, startHere = [] }: { artic
   const shown = useMemo(() => filterArticles(articles, { q, vol, trad, series, deep }), [articles, vol, trad, series, deep, q]);
   // a volume chosen from the ten at the bottom: bring the list (and its "Showing" line) into view, focus on that line
   const showingRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  // "Show all": back to every article, focus on the search (the bar that had focus is gone)
+  const showAll = () => {
+    setVol(0);
+    searchRef.current?.focus();
+  };
   const [jump, setJump] = useState(0);
   useEffect(() => {
     if (!jump) return;
@@ -122,6 +137,7 @@ export function ArticlesBrowser({ articles: published, startHere = [] }: { artic
       {articles.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
           <input
+            ref={searchRef}
             type="search"
             value={q}
             onChange={(e) => setQ(e.target.value)}
@@ -159,12 +175,15 @@ export function ArticlesBrowser({ articles: published, startHere = [] }: { artic
         </div>
       )}
 
+      {/* said to screen readers when the volume changes (always in the page, so the change is announced) */}
+      <p role="status" className="sr-only">
+        {vol > 0 ? `Showing ${showingLabel(vol)}: ${shown.length ? `${shown.length} article${shown.length === 1 ? "" : "s"}` : "no articles yet"}` : ""}
+      </p>
       {/* the volume being shown (my brother, Dec 2: "I don't know I am in 1) Pillars"): named, with a way back to all */}
       {articles.length > 0 && vol > 0 && (
         <div
           ref={showingRef}
           tabIndex={-1}
-          aria-live="polite"
           className="flex scroll-mt-24 flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-accent/50 bg-accent-soft px-4 py-2 text-sm text-ink outline-none focus-visible:outline-2 focus-visible:outline-accent"
         >
           <span>
@@ -175,7 +194,7 @@ export function ArticlesBrowser({ articles: published, startHere = [] }: { artic
               {shown.length !== count(vol) ? ` (${shown.length} match the other filters)` : ""}
             </span>
           </span>
-          <button type="button" onClick={() => setVol(0)} className="ml-auto inline-flex min-h-9 items-center gap-1 rounded-lg border border-line bg-panel px-3 py-1 font-medium hover:border-accent focus-visible:outline-2 focus-visible:outline-accent">
+          <button type="button" onClick={showAll} className="ml-auto inline-flex min-h-9 items-center gap-1 rounded-lg border border-line bg-panel px-3 py-1 font-medium hover:border-accent focus-visible:outline-2 focus-visible:outline-accent">
             <span aria-hidden>✕</span> Show all
           </button>
         </div>
@@ -194,7 +213,7 @@ export function ArticlesBrowser({ articles: published, startHere = [] }: { artic
         <section className="rounded-2xl border border-dashed border-line bg-panel px-5 py-8 text-center">
           <p className="font-serif text-xl text-ink">No articles in {volumeName(vol)} yet.</p>
           <p className="mt-2 text-sm">Coming in this volume: {VOLUMES.find((v) => v.n === vol)?.scope.toLowerCase()}.</p>
-          <button type="button" onClick={() => setVol(0)} className="mt-4 min-h-11 rounded-lg border border-line bg-raised px-4 py-2 text-sm font-medium text-ink hover:border-accent focus-visible:outline-2 focus-visible:outline-accent">
+          <button type="button" onClick={showAll} className="mt-4 min-h-11 rounded-lg border border-line bg-raised px-4 py-2 text-sm font-medium text-ink hover:border-accent focus-visible:outline-2 focus-visible:outline-accent">
             See all the articles
           </button>
         </section>
@@ -208,8 +227,8 @@ export function ArticlesBrowser({ articles: published, startHere = [] }: { artic
               {/* the cover (article-cover.ts): the volume's motif in the colours of the traditions it compares */}
               <span
                 aria-hidden
-                className="block h-16 border-b border-line sm:h-20 [&>svg]:block"
-                dangerouslySetInnerHTML={{ __html: coverSvg(a, { w: 560, h: 100, ground: "var(--raised)", ring: "var(--line)" }) }}
+                className="block aspect-[28/5] border-b border-line [&>svg]:block"
+                dangerouslySetInnerHTML={{ __html: cardCover(a) }}
               />
               <div className="flex flex-1 flex-col p-4">
                 <p className="text-xs uppercase tracking-wide">
@@ -218,7 +237,7 @@ export function ArticlesBrowser({ articles: published, startHere = [] }: { artic
                   {a.status !== "published" && <span className="ml-2 rounded bg-amber-500/20 px-1.5 text-ink">In review</span>}
                 </p>
                 <p className="mt-1 font-serif text-lg font-semibold text-ink">
-                  <Link href={`/articles/${a.slug}`} className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-accent">
+                  <Link href={`/articles/${a.slug}`} className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent">
                     {a.title}
                   </Link>
                 </p>
@@ -226,19 +245,23 @@ export function ArticlesBrowser({ articles: published, startHere = [] }: { artic
                 <p className="mt-1.5 line-clamp-2 text-sm">{a.summary}</p>
                 <p className="mt-1.5 text-xs text-faint">{a.traditions.slice(0, 4).join(" · ")}{a.traditions.length > 4 ? ` · +${a.traditions.length - 4}` : ""}</p>
                 {seriesBySlug.get(a.slug) && <p className="mt-2 text-xs">{seriesLine(seriesBySlug.get(a.slug)!)}</p>}
-                <p className="mt-auto flex flex-wrap items-center gap-1.5 pt-3 text-xs">
+                <p className="mt-auto flex flex-wrap items-center gap-2 pt-3 text-xs">
                   {isRead(read, a.slug) && (
                     <span className="rounded-full border border-accent/50 bg-accent-soft px-2 py-0.5 text-accent">
                       <span aria-hidden>✓ </span>Read
                     </span>
                   )}
                   {/* each depth opens the article at that depth (?depth=; the page's canonical stays the bare article) */}
-                  {depthLinks(a).map((d) => (
+                  {/* one depth only: the card itself opens it, so the chip is plain text */}
+                  {depthLinks(a).length === 1 && (
+                    <span className="rounded-full border border-line px-2.5 py-0.5">{depthLinks(a)[0].label}</span>
+                  )}
+                  {depthLinks(a).length > 1 && depthLinks(a).map((d) => (
                     <Link
                       key={d.depth}
                       href={d.href}
                       aria-label={`Read ${a.title}: ${d.label}`}
-                      className="relative z-10 inline-flex min-h-8 items-center rounded-full border border-line bg-panel px-2.5 py-0.5 transition hover:border-accent hover:bg-accent-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-accent motion-reduce:transition-none"
+                      className="relative z-10 inline-flex min-h-10 items-center rounded-full border border-line bg-panel px-3 py-0.5 transition hover:border-accent hover:bg-accent-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-accent motion-reduce:transition-none"
                     >
                       {d.label}
                     </Link>

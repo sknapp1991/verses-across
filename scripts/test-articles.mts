@@ -177,7 +177,7 @@ check("filter: search by the volume's name, any case and accent", filterArticles
 const pillarsV = VOLUMES[0];
 check("volume status: some articles", volumeStatus(pillarsV, 7, 0), { empty: false, selected: false, countLabel: "7 articles", hint: "Show Pillars of the Soul (7 articles)" });
 check("volume status: one article", volumeStatus(pillarsV, 1, 0).countLabel, "1 article");
-check("volume status: chosen", volumeStatus(pillarsV, 7, 1).selected && volumeStatus(pillarsV, 7, 1).hint.includes("Click to show all"), true);
+check("volume status: chosen", volumeStatus(pillarsV, 7, 1).selected && volumeStatus(pillarsV, 7, 1).hint.includes("Choose again to show all"), true);
 check("volume status: empty says coming soon", volumeStatus(VOLUMES[1], 0, 0), { empty: true, selected: false, countLabel: "Coming soon", hint: "The Sacred Bestiary: no articles yet, coming soon" });
 check("showing line", showingLabel(1), "Volume 1 · Pillars of the Soul");
 check("depth link", depthHref("worship", "long"), "/articles/worship?depth=long");
@@ -202,7 +202,8 @@ for (const v of VOLUMES) {
   const others = ["other-slug", "a-third", "x"].map((s) => coverSvg({ slug: s, traditions: tr3, volume: v.n }, opts));
   check(`cover v${v.n}: different slugs, different SVGs`, others.every((o) => o !== one) && new Set(others).size === 3, true);
   check(`cover v${v.n}: only the traditions' colours and the theme's`, [...one.matchAll(/#[0-9a-f]{6}/gi)].every((m) => coverColours(tr3).includes(m[0])), true);
-  check(`cover v${v.n}: small, no fetches`, one.length < 9000 && !/href=|https?:\/\/(?!www\.w3\.org)/.test(one), true);
+  check(`cover v${v.n}: opacities to two decimals`, [...one.matchAll(/opacity:([\d.]+)/g)].every((m) => /^\d(\.\d{1,2})?$/.test(m[1])), true);
+  check(`cover v${v.n}: small, no fetches`,one.length < 9000 && !/href=|https?:\/\/(?!www\.w3\.org)/.test(one), true);
   check(`cover v${v.n}: the share picture is deterministic too`, coverSvg({ slug: "s", traditions: tr3, volume: v.n }, { w: 480, h: 630, ground: "#fff", ring: "#eee", px: true }), coverSvg({ slug: "s", traditions: tr3, volume: v.n }, { w: 480, h: 630, ground: "#fff", ring: "#eee", px: true }));
 }
 check("cover: volumes differ for one slug", new Set(VOLUMES.map((v) => coverSvg({ slug: "worship", traditions: tr3, volume: v.n }, opts))).size, 10);

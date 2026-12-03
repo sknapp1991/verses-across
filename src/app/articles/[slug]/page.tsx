@@ -61,8 +61,14 @@ export default async function ArticlePage({ params }: Props) {
           image: { "@type": "ImageObject", url: `${SITE}${ogImage(meta.slug)}`, width: 1200, height: 630 },
         }
       : null;
+  // opened at another depth (?depth=, from a card's depth links): hide only the article's text until the reader has
+  // switched, so the default depth doesn't flash first (globals.css). A failsafe shows it after 1.5 s regardless.
+  const have = (["short", "medium", "long"] as const).filter((d) => meta.depths[d]);
+  const fallback = have.includes("medium") ? "medium" : have[0];
+  const depthScript = `(function(){try{var d=new URLSearchParams(location.search).get("depth");if(!d||d===${JSON.stringify(fallback)}||${JSON.stringify(have)}.indexOf(d)<0)return;var h=document.documentElement;h.setAttribute("data-depth-pending","");setTimeout(function(){h.removeAttribute("data-depth-pending")},1500)}catch(e){}})()`;
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: depthScript }} />
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />}
       <ArticleReader article={article} library={library} />
     </>

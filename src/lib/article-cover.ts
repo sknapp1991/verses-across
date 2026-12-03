@@ -53,6 +53,8 @@ export type Motif = "pillars" | "tracks" | "leaves" | "orbits" | "polygons" | "a
 export const motifOf = (volume?: number): Motif => (volume && VOLUME_MOTIF[volume]) || "circles";
 
 const n2 = (x: number) => Math.round(x * 10) / 10;
+/** an opacity, to two decimals */
+const o2 = (x: number) => Math.round(x * 100) / 100;
 
 /** A small seeded random (mulberry32): the same slug always draws the same picture. */
 function seeded(seed: number) {
@@ -333,7 +335,7 @@ function circles(c: Ctx, k: number) {
     return cols
       .map((col, i) => {
         const t = turn + (2 * Math.PI * i) / cols.length;
-        return `<circle cx="${n2(mx + Math.cos(t) * d)}" cy="${n2(my + Math.sin(t) * d)}" r="${n2(R)}" style="fill:${col};fill-opacity:${c.alpha}"/>`;
+        return `<circle cx="${n2(mx + Math.cos(t) * d)}" cy="${n2(my + Math.sin(t) * d)}" r="${n2(R)}" style="fill:${col};fill-opacity:${o2(c.alpha)}"/>`;
       })
       .join("");
   }
@@ -373,7 +375,7 @@ function horizon(c: Ctx) {
   for (let i = 0; i < lines; i++) {
     const y = hy + ((h - hy) * (i + 1)) / (lines + 1);
     const half = R0 * (1 - i / (lines + 0.5)) * r.range(0.6, 1);
-    out += `<line x1="${n2(cx - half)}" y1="${n2(y)}" x2="${n2(cx + half)}" y2="${n2(y)}" style="stroke:${c.cols[i % c.cols.length]};stroke-opacity:${n2(c.alpha * 0.55)};stroke-width:${n2(c.S / 45)};stroke-linecap:round"/>`;
+    out += `<line x1="${n2(cx - half)}" y1="${n2(y)}" x2="${n2(cx + half)}" y2="${n2(y)}" style="stroke:${c.cols[i % c.cols.length]};stroke-opacity:${o2(c.alpha * 0.55)};stroke-width:${n2(c.S / 45)};stroke-linecap:round"/>`;
   }
   return out;
 }
@@ -393,11 +395,13 @@ function texture(c: Ctx, kind: number, k: number, id: string) {
       body: `<rect width="${w}" height="${h}" style="fill:url(#${id})"/>`,
     };
   }
+  // fine diagonal lines, as a pattern (one line drawn, tiled and turned)
   const sp = c.S / r.range(5, 8);
-  const dir = r.next() < 0.5 ? 1 : -1;
-  let body = "";
-  for (let x = -h; x < w + h; x += sp) body += `<line x1="${n2(x)}" y1="0" x2="${n2(x + dir * h)}" y2="${h}" style="stroke:${c.ring};stroke-width:${n2(c.S / 220)}"/>`;
-  return { defs: "", body };
+  const turn = r.next() < 0.5 ? 45 : -45;
+  return {
+    defs: `<defs><pattern id="${id}" width="${n2(sp)}" height="${n2(sp)}" patternUnits="userSpaceOnUse" patternTransform="rotate(${turn})"><line x1="${n2(sp / 2)}" y1="0" x2="${n2(sp / 2)}" y2="${n2(sp)}" style="stroke:${c.ring};stroke-width:${n2(c.S / 220)}"/></pattern></defs>`,
+    body: `<rect width="${w}" height="${h}" style="fill:url(#${id})"/>`,
+  };
 }
 
 /**
@@ -419,7 +423,7 @@ export function coverSvg(
     S: Math.min(w, h),
     L: Math.max(w, h),
     r: seeded(k ^ (a.volume ?? 0) * 0x9e3779b1),
-    fill: (i, al = alpha) => `style="fill:${cols[((i % cols.length) + cols.length) % cols.length]};fill-opacity:${n2(al * 100) / 100}"`,
+    fill: (i, al = alpha) => `style="fill:${cols[((i % cols.length) + cols.length) % cols.length]};fill-opacity:${o2(al)}"`,
     at: (along, across) => (tall ? [w * across, h * along] : [w * along, h * across]),
   };
   // the default (no volume) keeps the first covers' rings; the volumes vary their texture by slug

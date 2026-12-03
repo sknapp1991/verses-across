@@ -2,6 +2,11 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* An article opened at a depth other than its default (/articles/<slug>?depth=long): the server renders the default
+   depth, so only the article's text waits, hidden, until the reader has switched (article-reader.tsx removes the
+   flag; the inline script in app/articles/[slug]/page.tsx also removes it after 1.5 s whatever happens). */
+html[data-depth-pending] #article-text { visibility: hidden; }
+
 /* iPhone / iPad: no double-tap zoom anywhere (pinch zoom still works); Android already skips it on
    mobile-width pages, Safari zooms in and stays zoomed. */
 html { touch-action: manipulation; }

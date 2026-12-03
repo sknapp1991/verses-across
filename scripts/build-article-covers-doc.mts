@@ -20,9 +20,10 @@ const img = (name: string, alt: string) => `<img src="articles-covers/${name}" w
 let md = `# Article covers: the generative system
 
 Made by \`scripts/build-article-covers-doc.mts\` from \`src/lib/article-cover.ts\` (re-run it after changing the covers).
-Each volume has its own motif; the colours are the traditions an article compares; each article's slug picks its own
-variation (count, layout, rotation, scale and a faint texture: rings, dots or fine lines). The same slug always draws
-the same picture. On the site the ground and the faint lines are the look's own colours, so the covers sit in all six
+Each volume has its own motif, and the colours are the traditions an article compares. So two articles in the same
+volume comparing the same traditions share the motif and the colours, and differ in layout: each article's slug
+picks its own count, placement, rotation, scale and faint texture (rings, dots or fine lines). The same slug always
+draws the same picture. On the site the ground and the faint lines are the look's own colours, so the covers sit in all six
 looks; here they are shown on the default light and dark grounds. The share pictures (scripts/build-article-og.tsx)
 use the same drawing, standing up, beside the title.
 
