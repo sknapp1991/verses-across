@@ -54,6 +54,12 @@ export function isReleased(d: Pick<DeepDive, "releaseDate">, now: Date = new Dat
   return !d.releaseDate || easternStamp(now) >= `${d.releaseDate}T${String(RELEASE_HOUR_ET).padStart(2, "0")}:00`;
 }
 
+/** "Thursday, December 10, at 7 AM ET" for a release date. */
+export function releaseLabel(date: string): string {
+  const day = new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" });
+  return `${day}, at ${RELEASE_HOUR_ET} AM ET`;
+}
+
 /** The deep dives the public page shows at `now`. */
 export const releasedDives = (now: Date = new Date(), dives: DeepDive[] = DEEP_DIVES) => dives.filter((d) => isReleased(d, now));
 
@@ -655,7 +661,7 @@ export const DEEP_DIVES: DeepDive[] = [
         heading: "A friend turned enemy",
         reading: true,
         paragraphs: [
-          "Judah and Messala, a Jewish boy and a Roman one, grow up as friends in Jerusalem. Messala comes back from Rome sneering at Judah's people and their God, and the friendship breaks. Soon after, as the new governor rides past below the family's roof, a loose tile gives way under Judah's hand and strikes him. It is an accident. Messala, there with the soldiers, points out Judah's mother and sister Tirzah, ignores Judah's plea, and walks away. Judah is sent to the galleys for life and the women vanish into a Roman prison. In the film Messala knows it was an accident and condemns his friend anyway, as an example.",
+          "Judah and Messala, a Jewish boy and a Roman one, grow up as friends in Jerusalem. Messala comes back from Rome sneering at Judah's people and their God, and the friendship breaks. Soon after, as the new governor rides past below the family's roof, a loose roof tile falls and strikes him. It is an accident. In the novel Messala, there with the soldiers, points out Judah's mother and sister Tirzah, ignores Judah's plea, and walks away; Judah is sent to the galleys for life and the women vanish into a Roman prison. In the film Messala condemns his friend anyway, as an example.",
           "In the novel Judah answers with a prayer for revenge: \"In the hour of thy vengeance, O Lord, be mine the hand to put it upon him!\" The psalmist knew this wound: it was not an enemy that reproached me, but a man mine equal, my guide, and mine acquaintance.",
         ],
         refs: [r("psa", 55, "12-13", "Psalm 55:12-13", "For it was not an enemy that reproached me; then I could have borne it")],
@@ -664,8 +670,8 @@ export const DEEP_DIVES: DeepDive[] = [
         heading: "A cup of water at Nazareth",
         reading: true,
         paragraphs: [
-          "On the march to the sea the prisoners stop at the well in Nazareth, and Judah lies exhausted in the dust. A young man who has come with the village carpenter quietly takes a pitcher, gives him a drink and rests a hand on his head. Wallace writes that Judah never forgot the face, and that the stranger's look melted, for a moment, the bitterness he carried. The film stages the same scene with Jesus seen only from behind; a Roman soldier moves to stop him, then backs away.",
-          "Jesus promises that even a cup of cold water given to one of his little ones will not lose its reward, and in Matthew 25 he counts himself among the thirsty. Ben-Hur turns that around: here Christ gives the cup to the prisoner, and years later the prisoner tries to give it back.",
+          "On the march to the sea the prisoners stop at the well in Nazareth, and Judah lies exhausted in the dust. A young man who has come with the village carpenter quietly takes a pitcher, gives him a drink and rests a hand on his head. Wallace writes that Judah never forgot the face, and that the stranger's look melted, for a moment, the bitterness he carried. The film stages the same scene, with Jesus seen only from behind.",
+          "Jesus promises that even a cup of cold water given to one of these little ones will not lose its reward, and in Matthew 25 he counts himself among the thirsty. Ben-Hur turns that around: here Christ gives the cup to the prisoner, and years later the prisoner tries to give it back.",
         ],
         refs: [
           r("mat", 10, "42", "Matthew 10:42", "a cup of cold water only"),
@@ -676,7 +682,7 @@ export const DEEP_DIVES: DeepDive[] = [
         heading: "The galley slave made a son",
         reading: true,
         paragraphs: [
-          "Judah spends three years chained to an oar. The Roman commander Quintus Arrius notices him and asks who he is, the first person in three years to do so, and before a battle with pirates has him left unchained. The ship goes down, Judah saves Arrius from the sea, and Arrius later adopts him as his son and heir.",
+          "In the novel Judah spends three years chained to an oar. The Roman commander Quintus Arrius notices him and asks who he is, and before a battle with pirates has him left unchained. The ship goes down, Judah saves Arrius from the sea, and Arrius later adopts him as his son and heir.",
           "Paul uses this very picture, Roman adoption, for what God does: ye have received the Spirit of adoption; thou art no more a servant, but a son. Judah has the new name and the fortune, but not yet a new heart. He uses both to get ready to settle accounts.",
         ],
         refs: [
@@ -686,9 +692,10 @@ export const DEEP_DIVES: DeepDive[] = [
       },
       {
         heading: "The race and the revenge",
+        reading: true,
         paragraphs: [
           "Judah meets Messala again in the great chariot race, at Antioch in the novel, driving four Arab horses lent by Sheik Ilderim. Messala drives to win and to hurt; near the end his chariot is wrecked against Judah's, and he is crippled for life. The film moves the race to Jerusalem, and there Messala dies after it, but first, to wound Judah, tells him that his mother and sister are alive, and are lepers.",
-          "Winning does not heal Judah. Simonides, his father's old steward, tells him revenge is his right under the law, but the law of Moses also says: thou shalt not avenge, nor bear any grudge. Jesus takes up the rule of an eye for an eye, given to judges as a limit on punishment, and tells his hearers not to strike back and to love their enemies. Paul sums it up: vengeance belongs to God. In the film it is Esther, Simonides' daughter, who tells Judah his hatred is turning him into the man he hates.",
+          "Winning does not heal Judah. Simonides, his father's old steward, tells him revenge is his right under the law, but the law of Moses also says: thou shalt not avenge, nor bear any grudge. Jesus takes up the rule of an eye for an eye, which many readers take as a limit on punishment given to judges, and tells his hearers not to resist evil and to love their enemies. Paul sums it up: vengeance belongs to God.",
         ],
         refs: [
           r("lev", 19, "18", "Leviticus 19:18", "Thou shalt not avenge, nor bear any grudge"),
@@ -712,8 +719,8 @@ export const DEEP_DIVES: DeepDive[] = [
         heading: "Father, forgive them",
         paragraphs: [
           "Meanwhile Judah prepares for a king. Sure that the child the wise men worshipped will drive out Rome, he trains bands of Galileans in secret to fight for him, though Balthasar keeps telling him to expect a spiritual kingdom. When Jesus is arrested and does not resist, the plans come to nothing.",
-          "At Calvary, in the novel, Judah hears Jesus pray, Father, forgive them, for they know not what they do. Near the end, remembering the well, he runs to lift a wet sponge to Jesus' lips, and is too late. In the film the cup is returned on the road, when Judah kneels to give the fallen Jesus water before a soldier knocks it away. Afterwards Judah tells Esther he heard Jesus forgive his killers and felt the sword taken out of his own hand.",
-          "That is the story's answer to its own question. The man who prayed to be the hand of God's vengeance hears God's Son pray for his enemies, and lets go. Jesus told Pilate that if his kingdom were of this world his servants would fight, and at the cross the novel's Judah says it himself: the kingdom cannot be of this world. Wallace ends with Judah giving his whole fortune to the persecuted church, and sailing for Rome to help it.",
+          "At Calvary, in the novel, Judah hears Jesus pray, Father, forgive them, for they know not what they do. Near the end, remembering the well, he runs to lift a wet sponge to Jesus' lips, and is too late. In the film the cup is returned on the road: Judah tries to give the fallen Jesus water, and a soldier stops him. Watching Jesus on the cross, the novel's Judah feels a change in himself, a sense of something better than the best of this life.",
+          "That is the story's answer to its own question. The man who prayed to be the hand of God's vengeance hears God's Son pray for his enemies, and lets go. Jesus told Pilate that if his kingdom were of this world his servants would fight, and at the cross the novel's Judah says it himself: the kingdom cannot be of this world. Wallace ends with Judah giving his fortune to the persecuted church in Rome, and sailing there to help it.",
         ],
         refs: [
           r("luk", 23, "34", "Luke 23:34", "Father, forgive them; for they know not what they do"),

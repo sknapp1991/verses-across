@@ -15,7 +15,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { readHref } from "@/lib/catalog";
 import { POP_SECTIONS, type PopItem, type PopRef } from "@/lib/pop-culture";
-import { DEEP_DIVES, isReleased, libraryBookHref, type DeepDive } from "@/lib/deep-dives";
+import { DEEP_DIVES, isReleased, libraryBookHref, releaseLabel, type DeepDive } from "@/lib/deep-dives";
 import { LabTopBar } from "./lab-top-bar";
 
 const hrefOf = (r: PopRef) => readHref({ work: "bible", book: r.book, chapter: r.chapter }, ["kjv"], r.verse);
@@ -99,7 +99,9 @@ function DeepDiveView({ dive, asArticle }: { dive: DeepDive; asArticle: boolean 
     <article id={`dd-${dive.id}`} className="scroll-mt-16 space-y-4 rounded-2xl border border-line bg-panel p-4 sm:p-6">
       <header className="space-y-1">
         {!isReleased(dive) && (
-          <p className="text-xs font-semibold uppercase tracking-wide text-accent">Preview: public on {dive.releaseDate}, only a founder&rsquo;s device sees it now</p>
+          <p className="text-xs font-semibold uppercase tracking-wide text-accent">
+            Preview: public on {releaseLabel(dive.releaseDate ?? "")}; only a founder&rsquo;s device sees it now
+          </p>
         )}
         <h3 className="font-serif text-2xl font-semibold text-ink">{dive.title}</h3>
         <p className="text-sm text-muted">{dive.by}</p>
@@ -138,8 +140,10 @@ function DeepDiveView({ dive, asArticle }: { dive: DeepDive; asArticle: boolean 
   );
 }
 
-function DeepDives({ dives, open, setOpen, articleDives }: { dives: DeepDive[]; open: string; setOpen: (id: string) => void; articleDives: string[] }) {
-  const shown = dives.filter((d) => d.id === open)[0] ?? dives[0];
+function DeepDives({ dives, open, setOpen, articleDives, ready }: { dives: DeepDive[]; open: string; setOpen: (id: string) => void; articleDives: string[]; ready: boolean }) {
+  // a deep dive asked for (#dd-<id>) that isn't public yet: say when it will be, rather than open another
+  const waiting = ready && !dives.some((d) => d.id === open) ? DEEP_DIVES.find((d) => d.id === open && d.releaseDate) : undefined;
+  const shown = waiting ? undefined : (dives.filter((d) => d.id === open)[0] ?? dives[0]);
   return (
     <div className="space-y-4">
       <p className="text-muted">Longer readings of one film or book at a time: the Bible themes and motifs in its story, with the verses they echo. Each deep dive discusses the whole story, including the ending.</p>
@@ -158,6 +162,11 @@ function DeepDives({ dives, open, setOpen, articleDives }: { dives: DeepDive[]; 
           ))}
         </div>
       )}
+      {waiting && (
+        <p id={`dd-${waiting.id}`} className="scroll-mt-16 rounded-2xl border border-line bg-panel p-4 text-ink">
+          This deep dive goes public on {releaseLabel(waiting.releaseDate ?? "")}.
+        </p>
+      )}
       {shown && <DeepDiveView dive={shown} asArticle={articleDives.includes(shown.id)} />}
       <p className="text-sm text-muted">More deep dives coming. Got a film in mind? Suggest one and it may be next.</p>
     </div>
@@ -169,29 +178,38 @@ function DeepDives({ dives, open, setOpen, articleDives }: { dives: DeepDive[]; 
  * the page was rendered or built; the browser then re-checks each release date (7 AM ET) with its own clock. A
  * founder's device (the private lab's Founder badge, founder-gate.tsx) also sees the ones still waiting, as previews.
  */
-function useShownDives(released: string[]): DeepDive[] {
+function useShownDives(released: string[]): { dives: DeepDive[]; ready: boolean } {
   const [open, setOpen] = useState(released);
   const [founder, setFounder] = useState(false);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the release check needs this device's clock, after hydration
     setOpen(DEEP_DIVES.filter((d) => isReleased(d)).map((d) => d.id));
-    if (DEEP_DIVES.every((d) => isReleased(d))) return;
+    if (DEEP_DIVES.every((d) => isReleased(d))) {
+      setReady(true);
+      return;
+    }
     let live = true;
     void import("@/lib/issued-badges")
       .then((m) => m.keptFounder())
       .then(
-        (b) => live && setFounder(!!b),
-        () => {},
+        (b) => {
+          if (!live) return;
+          setFounder(!!b);
+          setReady(true);
+        },
+        () => live && setReady(true),
       );
     return () => {
       live = false;
     };
   }, []);
-  return useMemo(() => DEEP_DIVES.filter((d) => founder || open.includes(d.id)), [founder, open]);
+  const dives = useMemo(() => DEEP_DIVES.filter((d) => founder || open.includes(d.id)), [founder, open]);
+  return { dives, ready };
 }
 
 export function PopCultureBible({ articleDives = [], released }: { articleDives?: string[]; released: string[] }) {
-  const dives = useShownDives(released);
+  const { dives, ready } = useShownDives(released);
   const [tab, setTab] = useState<Tab>("sayings");
   const [dive, setDive] = useState(DEEP_DIVES.length ? DEEP_DIVES[0].id : "");
   const [scrollTo, setScrollTo] = useState("");
@@ -309,7 +327,7 @@ export function PopCultureBible({ articleDives = [], released }: { articleDives?
             </nav>
 
             {tab === "dives" ? (
-              <DeepDives dives={dives} open={dive} setOpen={setDive} articleDives={articleDives} />
+              <DeepDives dives={dives} open={dive} setOpen={setDive} articleDives={articleDives} ready={ready} />
             ) : section ? (
               <section className="space-y-3">
                 <p className="text-muted">{section.intro}</p>

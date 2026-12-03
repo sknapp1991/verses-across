@@ -9,7 +9,7 @@
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { DEEP_DIVES, easternStamp, isReleased, libraryBookHref, releasedDives } from "../src/lib/deep-dives";
+import { DEEP_DIVES, easternStamp, isReleased, libraryBookHref, releaseLabel, releasedDives } from "../src/lib/deep-dives";
 import { booksOfWork, sideOfWork } from "../src/lib/catalog";
 
 let fails = 0;
@@ -49,6 +49,7 @@ ok(releasedDives(at("2026-12-10T12:00:00Z")).some((d) => d.id === "ben-hur"), "B
 for (const d of DEEP_DIVES) if (d.releaseDate) ok(/^\d{4}-\d{2}-\d{2}$/.test(d.releaseDate) && !isNaN(Date.parse(d.releaseDate)), `${d.id}: release date is YYYY-MM-DD`);
 const ids = DEEP_DIVES.map((d) => d.id);
 ok(new Set(ids).size === ids.length, "deep dive ids are unique");
+ok(releaseLabel("2026-12-10") === "Thursday, December 10, at 7 AM ET", `release label (${releaseLabel("2026-12-10")})`);
 
 // the page filters on both sides
 const page = read("src/app/pop-culture-bible/page.tsx");
@@ -58,6 +59,7 @@ ok(comp.includes("useShownDives(released)"), "the page component filters with us
 ok(comp.includes("isReleased(d)") && comp.includes("keptFounder"), "the browser re-checks the dates, and a founder's device sees previews");
 ok(comp.includes("<DeepDives dives={dives}") && !comp.includes("<DeepDives dives={DEEP_DIVES}"), "the deep dive list shows only the shown dives");
 ok(/dives\.filter\(\(d\) => hit\(diveHaystack\(d\)\)\)/.test(comp), "search finds only the shown dives");
+ok(comp.includes("This deep dive goes public on {releaseLabel(") && comp.includes("const waiting"), "a link to a waiting deep dive says when it goes public instead of opening another");
 
 /* ---------- verses against the KJV on disk ---------- */
 const chapters = new Map<string, Map<number, string>>();
