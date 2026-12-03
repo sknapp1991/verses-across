@@ -25,6 +25,15 @@ Each reviewer returned changes (verse, old text, new text, one-line reason); all
 | Sinodos: Abṭǝlis | 83 | 8 | 0 |
 | Galilee discourse (EN + FR) | 16 | 5 | 0 |
 
+## Decisions after the second pass (coordinator, Dec 2 2026)
+
+| Book | Verse | Change | Reason |
+|---|---|---|---|
+| 1mq | 6:33 | "who commands all" → "who does not command all"; the misprint suggestion (ዘይኤዝዝ) is in the chapter note | policy applied strictly: the text follows the Ge'ez negative ዘኢይዝዝ |
+| 1mq | 12:35 | "and I will take vengeance on you" → "and I will not take vengeance on you"; the misprint suggestion (እትቤቀለኪ) is in the chapter note | policy applied strictly: the text follows the Ge'ez negative ኢትቤቀልኪ |
+| Didascalia | 38 (p. 178) | none: "God the word" kept | lower case in Harden's print, checked on the page image |
+| Meqabyan | all | none: "Sebelyanos" kept | the name form stays as in the glossary |
+
 ## Fixes from the review of the first commit (before the second pass)
 
 | Book | Verse | Change | Reason |
