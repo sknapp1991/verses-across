@@ -86,7 +86,7 @@ function Lines({ lines }: { lines: Line[] }) {
 
 function Section({ id, title, children, intro }: { id: string; title: string; intro?: string; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-4 space-y-3">
+    <section id={id} className="scroll-mt-16 space-y-3">
       <h2 className="font-serif text-2xl font-semibold text-ink">{title}</h2>
       {intro && <p className="text-muted">{intro}</p>}
       {children}
@@ -431,7 +431,7 @@ function KingdomLinks({ b }: { b: Battle }) {
 function BattleCard({ b, open, onToggle }: { b: Battle; open: boolean; onToggle: () => void }) {
   const key = b.key ?? b.refs[0];
   return (
-    <article id={`bat-${b.id}`} className="scroll-mt-4 rounded-2xl border border-line bg-panel">
+    <article id={`bat-${b.id}`} className="scroll-mt-16 rounded-2xl border border-line bg-panel">
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-start gap-3 p-3 text-left">
         <span className="min-w-0 flex-1">
           <span className="block font-serif text-lg font-semibold text-ink">{b.n}</span>
@@ -687,7 +687,7 @@ export function BattlesView() {
         <Section id="weapons" title="Weapons, siege works and walls" intro="What the text names, and what archaeology has found. Hebrew words are given in simple transliteration.">
           <ul className="space-y-2">
             {WEAPONS.map((w) => (
-              <li key={w.id} id={`weapon-${w.id}`} className="scroll-mt-4 space-y-1.5 rounded-xl border border-line bg-panel p-3">
+              <li key={w.id} id={`weapon-${w.id}`} className="scroll-mt-16 space-y-1.5 rounded-xl border border-line bg-panel p-3">
                 <p className="flex flex-wrap items-baseline gap-x-3">
                   <span className="font-serif text-lg font-semibold text-ink">{w.name}</span>
                   {w.hebrew && <span className="text-sm italic text-muted">{w.hebrew}</span>}

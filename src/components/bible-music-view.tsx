@@ -74,7 +74,7 @@ const LineText = ({ l }: { l: Line }) => (
 
 function Section({ id, title, children, intro }: { id: string; title: string; intro?: ReactNode; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-4 space-y-3">
+    <section id={id} className="scroll-mt-16 space-y-3">
       <h2 className="font-serif text-2xl font-semibold text-ink">{title}</h2>
       {intro && <p className="text-muted">{intro}</p>}
       {children}
@@ -376,7 +376,7 @@ const FAMILY: Record<Family, string> = { strings: "Strings", wind: "Wind", percu
 
 function InstrumentCard({ ins, open, onToggle }: { ins: Instrument; open: boolean; onToggle: () => void }) {
   return (
-    <article id={`ins-${ins.id}`} className="scroll-mt-4 rounded-2xl border border-line bg-panel">
+    <article id={`ins-${ins.id}`} className="scroll-mt-16 rounded-2xl border border-line bg-panel">
       <Toggle open={open} onToggle={onToggle}>
         <span className="flex items-start gap-3">
           <Drawing shape={ins.shape} />
@@ -424,7 +424,7 @@ function InstrumentCard({ ins, open, onToggle }: { ins: Instrument; open: boolea
 
 function PersonCard({ p, open, onToggle }: { p: Person; open: boolean; onToggle: () => void }) {
   return (
-    <article id={`who-${p.id}`} className="scroll-mt-4 rounded-2xl border border-line bg-panel">
+    <article id={`who-${p.id}`} className="scroll-mt-16 rounded-2xl border border-line bg-panel">
       <Toggle open={open} onToggle={onToggle}>
         <span className="block font-serif text-lg font-semibold text-ink">{p.name}</span>
         <span className="mt-0.5 block text-xs text-faint">{p.when}</span>

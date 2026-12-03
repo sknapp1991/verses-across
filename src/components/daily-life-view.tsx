@@ -59,7 +59,7 @@ function Refs({ refs }: { refs?: Ref[] }) {
 
 function Section({ id, title, children, intro }: { id: string; title: string; intro?: string; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-4 space-y-3">
+    <section id={id} className="scroll-mt-16 space-y-3">
       <h2 className="font-serif text-2xl font-semibold text-ink">{title}</h2>
       {intro && <p className="text-muted">{intro}</p>}
       {children}
@@ -140,7 +140,7 @@ const ItemList = ({ items }: { items: Item[] }) => (
 /** A topic group that opens and closes (id dl-<group id>, so other pages can link to it). */
 function GroupCard({ g, open, onToggle }: { g: Group; open: boolean; onToggle: () => void }) {
   return (
-    <article id={`dl-${g.id}`} className="scroll-mt-4 rounded-2xl border border-line bg-panel">
+    <article id={`dl-${g.id}`} className="scroll-mt-16 rounded-2xl border border-line bg-panel">
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-start gap-3 p-4 text-left">
         <span className="min-w-0 flex-1">
           <span className="block font-serif text-xl font-semibold text-ink">{g.title}</span>

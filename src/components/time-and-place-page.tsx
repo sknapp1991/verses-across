@@ -111,7 +111,7 @@ export function PlacePage({
   const lic = f?.img ? licence(f.img.lic) : null;
 
   return (
-    <article ref={top} className="scroll-mt-4 space-y-5">
+    <article ref={top} className="scroll-mt-16 space-y-5">
       <button onClick={back} className="text-sm text-accent hover:underline">
         ← Back to the map
       </button>

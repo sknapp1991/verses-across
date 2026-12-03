@@ -167,7 +167,7 @@ export function ArticleTopBar({
   actions?: ReactNode;
 }) {
   return (
-    <SlimTopBar scroller={scroller} fallback={fallback} allHref="/articles" allLabel="All articles">
+    <SlimTopBar scroller={scroller} fallback={fallback} allHref="/articles" allLabel="All articles" hideAllOnPhone>
       {actions}
       <TypeButton />
       <span className="hidden sm:contents">
@@ -199,12 +199,15 @@ export function SlimTopBar({
   fallback,
   allHref,
   allLabel,
+  hideAllOnPhone = false,
   children,
 }: {
   scroller?: RefObject<HTMLElement | null>;
   fallback: string;
   allHref?: string;
   allLabel?: string;
+  /** Articles only: "All articles" tucks away under 480px (Previous page goes there anyway). The lab keeps "All tools". */
+  hideAllOnPhone?: boolean;
   /** The right-hand group (a BarPopup among them keeps the bar while it is open). */
   children?: ReactNode;
 }) {
@@ -254,7 +257,7 @@ export function SlimTopBar({
         <div className="min-w-0 [&_a]:inline-block [&_a]:py-2.5 [&_button]:py-2.5">
           <HomeAndBack fallback={fallback}>
             {allHref && (
-              <Link href={allHref} className="underline underline-offset-2 hover:text-ink max-[479px]:hidden!">
+              <Link href={allHref} className={`underline underline-offset-2 hover:text-ink ${hideAllOnPhone ? "max-[479px]:hidden!" : ""}`}>
                 {allLabel}
               </Link>
             )}

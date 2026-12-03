@@ -70,7 +70,7 @@ const LineText = ({ l }: { l: Line }) => (
 
 function Section({ id, title, children, intro }: { id: string; title: string; intro?: string; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-4 space-y-3">
+    <section id={id} className="scroll-mt-16 space-y-3">
       <h2 className="font-serif text-2xl font-semibold text-ink">{title}</h2>
       {intro && <p className="text-muted">{intro}</p>}
       {children}
@@ -231,7 +231,7 @@ const SUMS: Record<string, { word: string; label: string }[]> = {
 function NumberCard({ b, open, onToggle }: { b: BibleNumber; open: boolean; onToggle: () => void }) {
   const sums = SUMS[b.id];
   return (
-    <article id={`num-${b.id}`} className="scroll-mt-4 rounded-2xl border border-line bg-panel">
+    <article id={`num-${b.id}`} className="scroll-mt-16 rounded-2xl border border-line bg-panel">
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-start gap-3 p-4 text-left">
         <span className="w-20 shrink-0 font-serif text-2xl font-semibold text-accent">{b.n}</span>
         <span className="min-w-0 flex-1">
@@ -397,7 +397,7 @@ export function BibleNumbersView() {
         <Section id="patterns" title="Patterns" intro="Where a number comes back again and again, or shapes a whole passage.">
           <div className="space-y-3">
             {PATTERNS.map((p) => (
-              <div key={p.id} id={`pat-${p.id}`} className="scroll-mt-4 space-y-2 rounded-2xl border border-line bg-panel p-4">
+              <div key={p.id} id={`pat-${p.id}`} className="scroll-mt-16 space-y-2 rounded-2xl border border-line bg-panel p-4">
                 <h3 className="font-serif text-lg font-semibold text-ink">{p.name}</h3>
                 <p className="text-sm text-muted">{p.intro}</p>
                 <ul className="list-disc space-y-1 pl-5 text-sm text-ink">
@@ -417,7 +417,7 @@ export function BibleNumbersView() {
         <Section id="symbols" title="Symbols" intro="Things, colours, animals and places that carry meaning. Not every appearance is symbolic: a lamb is often just a lamb.">
           <div className="space-y-4">
             {SYMBOLS.map((g) => (
-              <div key={g.id} id={`sym-${g.id}`} className="scroll-mt-4 space-y-2">
+              <div key={g.id} id={`sym-${g.id}`} className="scroll-mt-16 space-y-2">
                 <h3 className="font-serif text-lg font-semibold text-ink">{g.name}</h3>
                 <p className="text-sm text-muted">{g.note}</p>
                 <ul className="space-y-2">

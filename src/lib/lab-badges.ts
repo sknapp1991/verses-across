@@ -168,7 +168,7 @@ export async function labStatus(): Promise<Record<string, LabStatus>> {
   // remember newly earned ones (kept even if the page's own data is cleared later)
   const earned = readEarned();
   let fresh = false;
-  for (const b of LAB_BADGES) {
+  for (const b of ALL_LAB_BADGES) { // resting ones too, so a badge met while its tool is private isn't lost
     const [have, need] = got[b.id] ?? [0, 1];
     if (have >= need && !earned[b.id]) {
       earned[b.id] = today();

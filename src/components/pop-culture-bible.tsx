@@ -94,7 +94,7 @@ function FactStrip() {
 
 function DeepDiveView({ dive, asArticle }: { dive: DeepDive; asArticle: boolean }) {
   return (
-    <article id={`dd-${dive.id}`} className="scroll-mt-4 space-y-4 rounded-2xl border border-line bg-panel p-4 sm:p-6">
+    <article id={`dd-${dive.id}`} className="scroll-mt-16 space-y-4 rounded-2xl border border-line bg-panel p-4 sm:p-6">
       <header className="space-y-1">
         <h3 className="font-serif text-2xl font-semibold text-ink">{dive.title}</h3>
         <p className="text-sm text-muted">{dive.by}</p>

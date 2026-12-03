@@ -76,7 +76,7 @@ const LineText = ({ l }: { l: Line }) => (
 
 function Section({ id, title, children, intro }: { id: string; title: string; intro?: string; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-4 space-y-3">
+    <section id={id} className="scroll-mt-16 space-y-3">
       <h2 className="font-serif text-2xl font-semibold text-ink">{title}</h2>
       {intro && <p className="text-muted">{intro}</p>}
       {children}
@@ -192,7 +192,7 @@ const SELF = "The listener judges himself";
 function ParableCard({ p, open, onToggle }: { p: Parable; open: boolean; onToggle: () => void }) {
   const where = GOSPELS.filter((g) => p[g.key]?.length).map((g) => g.name);
   return (
-    <article id={`par-${p.id}`} className="scroll-mt-4 rounded-2xl border border-line bg-panel">
+    <article id={`par-${p.id}`} className="scroll-mt-16 rounded-2xl border border-line bg-panel">
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-start gap-3 p-4 text-left">
         <span className="min-w-0 flex-1">
           <span className="block font-serif text-xl font-semibold text-ink">{p.title}</span>
@@ -258,7 +258,7 @@ function ParableCard({ p, open, onToggle }: { p: Parable; open: boolean; onToggl
 
 function OtCard({ p, open, onToggle }: { p: OtParable; open: boolean; onToggle: () => void }) {
   return (
-    <article id={`ot-${p.id}`} className="scroll-mt-4 rounded-2xl border border-line bg-panel">
+    <article id={`ot-${p.id}`} className="scroll-mt-16 rounded-2xl border border-line bg-panel">
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-start gap-3 p-4 text-left">
         <span className="min-w-0 flex-1">
           <span className="block font-serif text-xl font-semibold text-ink">

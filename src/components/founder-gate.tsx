@@ -10,6 +10,7 @@
  * milestone, world and secret finds and their quiet toast) and the small garland on the reader's own study-group card
  * (GroupGarlandSlot): nothing of either loads for anyone else.
  */
+import Link from "next/link";
 import { useEffect, useState, type ComponentType } from "react";
 import { BADGES_EVENT, keptFounder } from "@/lib/issued-badges";
 import { SITE_SIDE } from "@/lib/site";
@@ -124,7 +125,17 @@ export function FounderGate({ page }: { page: Page }) {
     );
   return (
     <main className="h-app overflow-y-auto bg-paper">
-      <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">{ok === false && <p className="text-muted">This lab is private.</p>}</div>
+      <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">{ok === false && (
+          <div className="space-y-3 text-muted">
+            <p>This page isn&rsquo;t open to everyone yet. It will be back in the Study lab when it&rsquo;s ready.</p>
+            <p>Anything you saved with it on this device is kept and will be here when it returns.</p>
+            <p>
+              <Link href="/study-lab" className="font-medium text-accent-text underline underline-offset-2">
+                Go to the Study lab
+              </Link>
+            </p>
+          </div>
+        )}</div>
     </main>
   );
 }

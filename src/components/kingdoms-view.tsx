@@ -83,7 +83,7 @@ function Lines({ lines }: { lines: Line[] }) {
 
 function Section({ id, title, intro, children }: { id: string; title: string; intro?: ReactNode; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-4 space-y-3">
+    <section id={id} className="scroll-mt-16 space-y-3">
       <h2 className="font-serif text-2xl font-semibold text-ink">{title}</h2>
       {intro && <p className="text-muted">{intro}</p>}
       {children}
@@ -574,7 +574,7 @@ export function KingdomsView() {
           <RuleStrip sel={sel} pick={pick} />
         </Section>
 
-        <div ref={profileRef} id="kingdom" className="scroll-mt-4 space-y-3">
+        <div ref={profileRef} id="kingdom" className="scroll-mt-16 space-y-3">
           <h2 className="font-serif text-2xl font-semibold text-ink">Profiles</h2>
           <div className="space-y-2">
             {REGIONS.map((r) => (

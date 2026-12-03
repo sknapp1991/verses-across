@@ -99,7 +99,7 @@ const LineText = ({ l }: { l: Line }) => (
 
 function Section({ id, title, children, intro }: { id: string; title: string; intro?: ReactNode; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-4 space-y-3">
+    <section id={id} className="scroll-mt-16 space-y-3">
       <h2 className="font-serif text-2xl font-semibold text-ink">{title}</h2>
       {intro && <p className="text-muted">{intro}</p>}
       {children}
@@ -302,7 +302,7 @@ function Chart({ onOpen }: { onOpen: (id: string) => void }) {
 
 function SeeingCard({ s, open, onToggle }: { s: Seeing; open: boolean; onToggle: () => void }) {
   return (
-    <article id={`see-${s.id}`} className="scroll-mt-4 rounded-2xl border border-line bg-panel">
+    <article id={`see-${s.id}`} className="scroll-mt-16 rounded-2xl border border-line bg-panel">
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-start gap-3 p-4 text-left">
         <span className="min-w-0 flex-1">
           <span className="block font-serif text-xl font-semibold text-ink">
@@ -549,7 +549,7 @@ function RowList({ rows }: { rows: Row[] }) {
 
 function FulfilmentCard({ f, open, onToggle }: { f: Fulfilment; open: boolean; onToggle: () => void }) {
   return (
-    <article id={`ful-${f.id}`} className="scroll-mt-4 rounded-2xl border border-line bg-panel">
+    <article id={`ful-${f.id}`} className="scroll-mt-16 rounded-2xl border border-line bg-panel">
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-start gap-3 p-4 text-left">
         <span className="min-w-0 flex-1">
           <span className="block font-serif text-lg font-semibold text-ink">
@@ -724,7 +724,7 @@ export function VisionsView() {
             ))}
           </nav>
           {HOW.map((t) => (
-            <div key={t.id} id={`how-${t.id}`} className="scroll-mt-4 space-y-2 pt-2">
+            <div key={t.id} id={`how-${t.id}`} className="scroll-mt-16 space-y-2 pt-2">
               <h3 className="font-serif text-lg font-semibold text-ink">{t.title}</h3>
               <p className="text-sm text-muted">{t.intro}</p>
               <RowList rows={t.rows} />

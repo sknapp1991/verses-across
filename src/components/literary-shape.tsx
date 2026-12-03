@@ -101,7 +101,7 @@ function Acrostics() {
   const a = ACROSTICS.find((x) => x.id === id) ?? ACROSTICS[0];
 
   return (
-    <section id="acrostics" className="scroll-mt-4 space-y-4 rounded-2xl border border-line bg-panel p-4">
+    <section id="acrostics" className="scroll-mt-16 space-y-4 rounded-2xl border border-line bg-panel p-4">
       <div className="space-y-1">
         <h2 className="font-serif text-2xl font-semibold text-ink">Acrostics: poems from aleph to tav</h2>
         <p className="text-sm text-muted">
@@ -282,7 +282,7 @@ function Parallels() {
   }, []);
 
   return (
-    <section id="parallel" className="scroll-mt-4 space-y-4 rounded-2xl border border-line bg-panel p-4">
+    <section id="parallel" className="scroll-mt-16 space-y-4 rounded-2xl border border-line bg-panel p-4">
       <div className="space-y-2">
         <h2 className="font-serif text-2xl font-semibold text-ink">Parallel lines</h2>
         <p className="text-sm text-muted">
@@ -351,7 +351,7 @@ const LETTERS = "ABCDEFGHIJKLMNOP";
 
 function Mirrored() {
   return (
-    <section id="mirrored" className="scroll-mt-4 space-y-4 rounded-2xl border border-line bg-panel p-4">
+    <section id="mirrored" className="scroll-mt-16 space-y-4 rounded-2xl border border-line bg-panel p-4">
       <div className="space-y-2">
         <h2 className="font-serif text-2xl font-semibold text-ink">Mirrored stories (chiasm)</h2>
         <p className="text-sm text-muted">

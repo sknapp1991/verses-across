@@ -79,7 +79,7 @@ const LineText = ({ l }: { l: Line }) => (
 
 function Section({ id, title, children, intro }: { id: string; title: string; intro?: ReactNode; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-4 space-y-3">
+    <section id={id} className="scroll-mt-16 space-y-3">
       <h2 className="font-serif text-2xl font-semibold text-ink">{title}</h2>
       {intro && <p className="text-muted">{intro}</p>}
       {children}
@@ -153,7 +153,7 @@ function Views({ views }: { views?: View[] }) {
 
 function Card({ id, title, sub, open, onToggle, children }: { id: string; title: ReactNode; sub?: ReactNode; open: boolean; onToggle: () => void; children: ReactNode }) {
   return (
-    <article id={id} className="scroll-mt-4 rounded-2xl border border-line bg-panel">
+    <article id={id} className="scroll-mt-16 rounded-2xl border border-line bg-panel">
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-start gap-3 p-4 text-left">
         <span className="min-w-0 flex-1">
           <span className="block font-serif text-lg font-semibold text-ink">{title}</span>

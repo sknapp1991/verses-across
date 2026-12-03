@@ -998,7 +998,7 @@ export function WordJourneys() {
           </p>
         </header>
         <Picker current={base} onPick={pick} />
-        <div id="wj-journey" className="scroll-mt-4 space-y-5">
+        <div id="wj-journey" className="scroll-mt-16 space-y-5">
           {base && <Journey key={base} base={base} />}
         </div>
         <footer className="space-y-1 text-xs text-faint">
