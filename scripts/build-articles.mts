@@ -8,11 +8,21 @@
  * Markdown supported (all an article needs, nothing that can carry markup in): # / ## / ### headings, paragraphs,
  * **bold**, *italic*, [links](https://…), > quotes, "- " and "1. " lists, "---" rules. Text is HTML-escaped first.
  */
+import { execFileSync } from "node:child_process";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Article, ArticleSummary, Depth, RelatedArticle, StudyRef, Tier, TocEntry } from "../src/lib/articles";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
+
+/** The day (YYYY-MM-DD) of the last commit that changed `dir`, or "" without git. */
+function lastCommitDay(dir: string) {
+  try {
+    return execFileSync("git", ["log", "-1", "--format=%cs", "--", dir], { cwd: ROOT, encoding: "utf8" }).trim();
+  } catch {
+    return "";
+  }
+}
 const SRC = path.join(ROOT, "data", "articles");
 const OUT = path.join(ROOT, "public", "articles");
 const DEPTHS: Depth[] = ["short", "medium", "long"];
@@ -236,7 +246,9 @@ async function main() {
     }
     if (!Object.keys(tiers).length) throw new Error(`${d.name}: no depth written yet`);
     const depths = Object.fromEntries(Object.entries(tiers).map(([k, t]) => [k, { words: t!.words, minutes: t!.minutes }]));
-    const summary: ArticleSummary = { ...meta, depths };
+    // when the text last changed: article.json's "modified", else the last commit to its folder (no git: left out)
+    const modified = meta.modified || lastCommitDay(path.join(SRC, d.name));
+    const summary: ArticleSummary = { ...meta, ...(modified && modified >= (meta.date || "") ? { modified } : {}), depths };
     index.push(summary);
     built.push({ name: d.name, article: { ...summary, tiers } });
   }

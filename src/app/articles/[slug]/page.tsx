@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: a.summary,
     alternates: { canonical: `/articles/${a.slug}` },
     // a shared link shows the article, not the site's general card (my brother's question f677e0d7)
-    openGraph: { type: "article", title: a.title, description: a.summary, url: `${SITE}/articles/${a.slug}`, siteName: "Verses Across", publishedTime: a.date || undefined, tags: [...a.traditions, ...a.themes], images: [image] },
+    openGraph: { type: "article", title: a.title, description: a.summary, url: `${SITE}/articles/${a.slug}`, siteName: "Verses Across", publishedTime: a.date || undefined, modifiedTime: a.modified || a.date || undefined, tags: [...a.traditions, ...a.themes], images: [image] },
     twitter: { card: "summary_large_image", title: a.title, description: a.summary, images: [image] },
     ...(a.status === "published" ? {} : { robots: { index: false, follow: false } }),
   };
@@ -51,7 +51,7 @@ export default async function ArticlePage({ params }: Props) {
           headline: meta.title,
           description: meta.summary,
           datePublished: meta.date,
-          dateModified: meta.date,
+          dateModified: meta.modified || meta.date,
           url: `${SITE}/articles/${meta.slug}`,
           mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE}/articles/${meta.slug}` },
           keywords: [...meta.traditions, ...meta.themes].join(", "),

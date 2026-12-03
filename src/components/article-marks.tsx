@@ -69,6 +69,7 @@ export function applyMarks(root: HTMLElement, marks: ArticleMark[]) {
     if (!first || !last) continue;
     // a keyboard can reach it: the first piece takes the focus and opens it with Enter
     first.tabIndex = 0;
+    first.setAttribute("role", "button");
     first.setAttribute("aria-label", `Your highlight${m.note ? " with a note" : ""}: ${m.quote.slice(0, 80)}. Press Enter to change it.`);
     if (m.note) {
       // the note: a small marker after the passage; its words for screen readers and (with the choice) the PDF
@@ -118,7 +119,7 @@ export function MarkTools({ slug, title, depth, marks }: { slug: string; title: 
     const onSel = () => {
       clearTimeout(timer);
       timer = setTimeout(() => {
-        if (inside.current) return;
+        if (inside.current || box.current?.contains(document.activeElement)) return; // (typing a note: the selection is gone, the toolbar stays)
         const sel = window.getSelection();
         const r = root();
         if (!sel || sel.isCollapsed || !sel.rangeCount || !r) {
@@ -222,7 +223,9 @@ export function MarkTools({ slug, title, depth, marks }: { slug: string; title: 
 
   const keep = (patch: { color?: string; note?: string }) => {
     const prefix = open.mode === "new" ? open.prefix.slice(-32) : "";
-    storeMark(mark ?? { id: markId(slug, quote, prefix), slug, articleTitle: title, depth, quote, prefix: prefix || undefined, color: "yellow", at: 0 }, patch);
+    const id = markId(slug, quote, prefix);
+    // (a passage highlighted before, selected again: its colour and note stay unless changed here)
+    storeMark(mark ?? marks[id] ?? { id, slug, articleTitle: title, depth, quote, prefix: prefix || undefined, color: "yellow", at: 0 }, patch);
     window.getSelection()?.removeAllRanges();
     shut();
   };

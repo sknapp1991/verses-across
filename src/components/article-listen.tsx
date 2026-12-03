@@ -69,6 +69,7 @@ export function ArticleListen({ slug, title, depth }: { slug: string; title: str
         lang: "en",
         voice: pickVoice(voices, "en", st.ttsVoices.en),
         rate: st.ttsRate,
+        plain: true, // (no "Verse 3." announcements, no pause after each paragraph: the reader's verse settings)
         version: key,
         chapterKey: "", // (not a chapter: activity.ts counts no scripture heard)
         onDone: () => close(),
@@ -82,7 +83,14 @@ export function ArticleListen({ slug, title, depth }: { slug: string; title: str
     else if (s.version === key && s.status === "paused" && s.verse) start(Number(s.verse));
     else start();
   }, [s.version, s.status, s.verse, key, start]);
-  const step = useCallback((d: number) => start(Math.max(0, Number(s.verse ?? 0) + d)), [s.verse, start]);
+  const step = useCallback(
+    (d: number) => {
+      const to = Number(s.verse ?? 0) + d;
+      if (to < 0 || (count && to >= count)) return; // (at either end: nothing to step to)
+      start(to);
+    },
+    [s.verse, start, count],
+  );
 
   // the lock screen's buttons while this article is read; and stop reading when the page or the depth changes
   useEffect(() => {
@@ -139,13 +147,13 @@ export function ArticleListen({ slug, title, depth }: { slug: string; title: str
             className="fixed left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-full border border-line bg-panel p-1 text-ink shadow-xl print:hidden"
             style={{ bottom: "max(4.25rem, calc(env(safe-area-inset-bottom) + 3.5rem))" }}
           >
-            <button type="button" onClick={() => step(-1)} aria-label="Previous paragraph" className={`${BAR_BUTTON} border-transparent bg-panel shadow-none`}>
+            <button type="button" onClick={() => step(-1)} aria-label="Previous paragraph" disabled={at <= 0} className={`${BAR_BUTTON} border-transparent bg-panel shadow-none`}>
               <PrevIcon width={18} height={18} />
             </button>
             <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className={`${BAR_BUTTON} border-transparent bg-ink text-paper shadow-none hover:bg-ink`}>
               {playing ? <PauseIcon width={18} height={18} /> : <PlayIcon width={18} height={18} />}
             </button>
-            <button type="button" onClick={() => step(1)} aria-label="Next paragraph" aria-disabled={at >= count - 1} className={`${BAR_BUTTON} border-transparent bg-panel shadow-none aria-disabled:opacity-40`}>
+            <button type="button" onClick={() => step(1)} aria-label="Next paragraph" disabled={!!count && at >= count - 1} className={`${BAR_BUTTON} border-transparent bg-panel shadow-none disabled:opacity-40`}>
               <NextIcon width={18} height={18} />
             </button>
             <span aria-live="off" className="px-1.5 text-xs tabular-nums text-muted max-[359px]:hidden">

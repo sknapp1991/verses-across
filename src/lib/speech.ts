@@ -279,6 +279,8 @@ type Run = {
   rate: number;
   onDone: () => void;
   keepAwake: boolean;
+  /** Not scripture (an article read aloud): no "Verse 3." announcements and no pause after each verse. */
+  plain?: boolean;
 };
 let run: Run | null = null;
 let lastVoice: string | undefined;
@@ -303,7 +305,7 @@ function speakItem(r: Run, my: number) {
   const parts = chunks(item.text);
   // "Say each verse": "Verse 3." first, as its own part (not counted for the word highlight). Once per verse
   // (several versions can read the same verse; a chapter announcement shares verse 1's number), not at the start.
-  const sayNumber = sayEach.verse && r.index > 0 && r.items[r.index - 1]?.v !== item.v;
+  const sayNumber = !r.plain && sayEach.verse && r.index > 0 && r.items[r.index - 1]?.v !== item.v;
   if (sayNumber) parts.unshift(`Verse ${item.v}.`);
   let p = 0;
   let base = 0; // words spoken in earlier chunks of this verse
@@ -317,7 +319,7 @@ function speakItem(r: Run, my: number) {
       r.index++;
       // "Pause after each verse": stop at the next verse (after every version of this one); ▶ goes on.
       const upcoming = r.items[r.index];
-      if (stopEachVerse && upcoming && upcoming.v !== item.v) {
+      if (!r.plain && stopEachVerse && upcoming && upcoming.v !== item.v) {
         pause();
         set({ verse: upcoming.v });
         return;
@@ -431,6 +433,8 @@ export function play(opts: {
   chapterKey: string;
   onDone: () => void;
   keepAwake: boolean;
+  /** an article, not scripture: the reader's verse settings (say each verse, pause after each) don't apply */
+  plain?: boolean;
 }) {
   if (!speechSupported()) {
     set({ error: "This browser can’t read aloud." });
@@ -446,6 +450,7 @@ export function play(opts: {
     rate: opts.rate,
     onDone: opts.onDone,
     keepAwake: opts.keepAwake,
+    plain: opts.plain,
   };
   if (opts.keepAwake) acquireWake();
   stopRecording();

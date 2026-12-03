@@ -239,7 +239,7 @@ export function saveMark(id: string, mark: ArticleMark | null) {
   } catch {
     /* storage blocked: nothing kept */
   }
-  touch("articles"); // (sync carries it to the other devices)
+  touch("marks"); // (sync carries it to the other devices, in an area of its own)
   marksSnap = null;
   window.dispatchEvent(new Event(EVENT));
 }

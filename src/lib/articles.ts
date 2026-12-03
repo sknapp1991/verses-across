@@ -52,6 +52,8 @@ export type ArticleSummary = {
   status: ArticleStatus;
   /** YYYY-MM-DD; may be empty while in review */
   date: string;
+  /** YYYY-MM-DD: when the text last changed (article.json "modified", else the last commit to its folder; build-articles) */
+  modified?: string;
   summary: string;
   /** e.g. "Written with AI from the team's outline; quotations checked against the texts on this site." */
   aiNote?: string;

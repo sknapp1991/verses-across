@@ -11,6 +11,8 @@
  * Articles (read ticks, saved items, reflection answers) and study groups go the same way, entry by entry (my brother's
  * ticket 2d90a8f3, Nov 25). A group joined from two browsers is one member after syncing: the identity holding a role
  * (owner, then mod), else the one that joined first, is kept everywhere, and the other's card is taken out of the group.
+ * Highlights and notes in the articles' text go in an area of their own ("marks", Dec 3), so a client from before
+ * them never sees, and never takes back, any of them; each keeps its own time.
  * The study lab's earned badges and badges the team gave (issued tokens) go entry by entry too ("lab", "badges"; Nov 26).
  * Garland's design (garland.ts, va-garland:v1) is one entry, the newest whole design winning ("garland"; Nov 28).
  * Garland's finds (finds.ts, va-finds:v1) go entry by entry, one per find kept ("finds"; Nov 29). Finds are never
@@ -24,6 +26,7 @@ import { deriveKeys, newCode, normalizeCode, open, seal, type CodeKeys } from ".
 import { getSettings, SYNCED_SETTINGS, updateSettings, type Settings } from "./settings";
 import { cleanChoice } from "./my-scriptures";
 import { onLocalChange, stampOf } from "./stamps";
+import { mergeEntries, TOMBSTONE_DAYS, withUnknownAreas, type Entries } from "./sync-merge";
 import { allItems, getDeleted, mergeFromSync, onStudyChange, type StudyItem } from "./study";
 import { toast } from "./ui-store";
 import { isPrivate, PrivateModeError } from "./privacy";
@@ -46,8 +49,8 @@ type Payload = {
 };
 
 /** lab: the study lab's earned badges (badge id -> day earned); badges: issued badge tokens, by badge id (Nov 26). */
-type Area = "goals" | "plans" | "settings" | "articles" | "groups" | "lab" | "badges" | "garland" | "finds";
-const AREAS: Area[] = ["goals", "plans", "settings", "articles", "groups", "lab", "badges", "garland", "finds"];
+type Area = "goals" | "plans" | "settings" | "articles" | "marks" | "groups" | "lab" | "badges" | "garland" | "finds";
+const AREAS: Area[] = ["goals", "plans", "settings", "articles", "marks", "groups", "lab", "badges", "garland", "finds"];
 /** Garland's storage (garland.ts; read here directly so its code stays out of this bundle). */
 const GARLAND = { key: "va-garland:v1", event: "va-garland" } as const;
 /** Garland's finds (finds.ts): `found` is find id -> when it was found; the rest of the object stays on this device. */
@@ -62,8 +65,6 @@ const readJson = <T,>(key: string, empty: T): T => {
     return empty;
   }
 };
-/** key -> when it last changed and its value as JSON (null = removed). */
-type Entries = Record<string, { at: number; v: string | null }>;
 
 type Saved = { code: string; device: string; etag: string | null; last: number };
 export type SyncState = {
@@ -130,9 +131,9 @@ function deviceId(fallback?: string): string {
 
 function readEntries(): Record<Area, Entries> {
   try {
-    return { goals: {}, plans: {}, settings: {}, articles: {}, groups: {}, lab: {}, badges: {}, garland: {}, finds: {}, ...(JSON.parse(localStorage.getItem(ENTRIES_KEY) ?? "{}") as Partial<Record<Area, Entries>>) };
+    return { goals: {}, plans: {}, settings: {}, articles: {}, marks: {}, groups: {}, lab: {}, badges: {}, garland: {}, finds: {}, ...(JSON.parse(localStorage.getItem(ENTRIES_KEY) ?? "{}") as Partial<Record<Area, Entries>>) };
   } catch {
-    return { goals: {}, plans: {}, settings: {}, articles: {}, groups: {}, lab: {}, badges: {}, garland: {}, finds: {} };
+    return { goals: {}, plans: {}, settings: {}, articles: {}, marks: {}, groups: {}, lab: {}, badges: {}, garland: {}, finds: {} };
   }
 }
 function writeEntries(e: Record<Area, Entries>) {
@@ -150,13 +151,14 @@ function localValues(area: Area): Record<string, string> {
   else if (area === "plans") for (const [id, p] of Object.entries(getStartedPlans())) out[id] = JSON.stringify(p);
   else if (area === "articles") {
     // s:<id> a saved item · r:<slug>|<depth> the day it was marked read · a:<question key> a reflection answer
-    // · h:<id> a highlight or note in the text
     for (const [id, ref] of Object.entries(readJson<Record<string, unknown>>(ART.saved, {}))) out[`s:${id}`] = JSON.stringify(ref);
-    for (const [id, m] of Object.entries(readJson<Record<string, unknown>>(ART.marks, {}))) out[`h:${id}`] = JSON.stringify(m);
     for (const [slug, depths] of Object.entries(readJson<Record<string, Record<string, string>>>(ART.read, {})))
       for (const [d, day] of Object.entries(depths ?? {})) if (day) out[`r:${slug}|${d}`] = JSON.stringify(day);
     for (const [k, v] of Object.entries(readJson<Record<string, string>>(ART.answers, {}))) if (v) out[`a:${k}`] = JSON.stringify(v);
-  } else if (area === "groups") for (const g of getGroups()) out[g.code] = JSON.stringify(g);
+  } else if (area === "marks")
+    // each highlight or note in the articles' text, by its id
+    for (const [id, m] of Object.entries(readJson<Record<string, unknown>>(ART.marks, {}))) out[id] = JSON.stringify(m);
+  else if (area === "groups") for (const g of getGroups()) out[g.code] = JSON.stringify(g);
   else if (area === "lab") for (const [id, day] of Object.entries(readEarned())) out[id] = JSON.stringify(day);
   else if (area === "garland") {
     const d = readJson<unknown>(GARLAND.key, null);
@@ -182,7 +184,6 @@ function applyArticles(live: [string, { at: number; v: string }][]) {
   const saved: Record<string, unknown> = {};
   const read: Record<string, Record<string, string>> = {};
   const answers: Record<string, string> = {};
-  const marks: Record<string, unknown> = {};
   for (const [k, e] of live) {
     const v = JSON.parse(e.v);
     if (k.startsWith("s:")) saved[k.slice(2)] = v;
@@ -190,10 +191,8 @@ function applyArticles(live: [string, { at: number; v: string }][]) {
       const [slug, d] = [k.slice(2, k.lastIndexOf("|")), k.slice(k.lastIndexOf("|") + 1)];
       (read[slug] ??= {})[d] = v;
     } else if (k.startsWith("a:")) answers[k.slice(2)] = v;
-    else if (k.startsWith("h:")) marks[k.slice(2)] = v;
   }
   try {
-    localStorage.setItem(ART.marks, JSON.stringify(marks));
     localStorage.setItem(ART.saved, JSON.stringify(saved));
     localStorage.setItem(ART.read, JSON.stringify(read));
     localStorage.setItem(ART.answers, JSON.stringify(answers));
@@ -233,7 +232,7 @@ async function oneIdentityPerGroup(remote: Entries | null): Promise<Entries | nu
 /** Older payloads only have whole blobs: read them as entries all stamped with the blob's time. */
 function legacyEntries(remote: Payload, area: Area): Entries {
   const out: Entries = {};
-  if (area === "articles" || area === "groups" || area === "lab" || area === "badges" || area === "garland" || area === "finds") return out; // (not in older payloads)
+  if (area === "articles" || area === "marks" || area === "groups" || area === "lab" || area === "badges" || area === "garland" || area === "finds") return out; // (not in older payloads)
   if (area === "goals") for (const g of remote.goals?.list ?? []) out[g.id] = { at: remote.goals.at, v: JSON.stringify(g) };
   else if (area === "plans") for (const [id, p] of Object.entries(remote.plans?.data ?? {})) out[id] = { at: remote.plans.at, v: JSON.stringify(p) };
   else for (const [k, v] of Object.entries(remote.settings?.data ?? {})) out[k] = { at: remote.settings.at, v: JSON.stringify(v ?? null) };
@@ -245,26 +244,38 @@ function legacyEntries(remote: Payload, area: Area): Entries {
  * local change time; a removed entry becomes a removal marker. For each key the newer side wins
  * (on a tie, the synced copy). Applies the result here and returns it for upload.
  */
+/** A highlight's own time (article-reading.ts ArticleMark.at), if it has one. */
+function markTime(v: string): number | undefined {
+  try {
+    const at = (JSON.parse(v) as { at?: unknown }).at;
+    return typeof at === "number" && Number.isFinite(at) ? at : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries {
   const now = localValues(area);
   // A device joining an existing code: its settings (mostly defaults) shouldn't override the synced ones.
   const joining = area === "settings" && remote !== null && !Object.keys(known).length;
   const stamp = joining ? 0 : stampOf(area);
-  const mine: Entries = { ...known };
-  for (const [k, v] of Object.entries(now)) if (mine[k]?.v !== v) mine[k] = { at: stamp, v };
-  // finds are never taken back: no removal markers, and a synced removal is ignored
-  const keepsAll = area === "finds";
-  if (!keepsAll) for (const [k, e] of Object.entries(mine)) if (e.v !== null && !(k in now)) mine[k] = { at: stamp, v: null };
-  const merged: Entries = { ...mine };
-  for (const [k, e] of Object.entries(remote ?? {})) if ((!merged[k] || e.at >= merged[k].at) && !(keepsAll && e.v === null)) merged[k] = e;
-  if (keepsAll) for (const [k, e] of Object.entries(merged)) if (e.v === null) delete merged[k];
+  const merged = mergeEntries(now, remote, known, {
+    stamp,
+    // finds are never taken back: no removal markers, and a synced removal is ignored
+    keepsAll: area === "finds",
+    // a highlight carries its own time (two devices editing different highlights never clash); its removal markers
+    // are forgotten after 90 days
+    ...(area === "marks"
+      ? { stampFor: (_k: string, v: string) => markTime(v), forgetAfter: TOMBSTONE_DAYS * 86_400_000, today: Date.now() }
+      : {}),
+  });
   // a reflection answered differently on two devices before they first synced: keep both texts, not just the newer
   if (area === "articles")
     for (const [k, e] of Object.entries(remote ?? {})) {
       if (!k.startsWith("a:") || known[k] || !e.v || !now[k] || e.v === now[k]) continue;
       const [a, b] = [JSON.parse(now[k]) as unknown, JSON.parse(e.v) as unknown];
       if (typeof a !== "string" || typeof b !== "string") continue;
-      merged[k] = { at: Math.max(e.at, mine[k]?.at ?? 0) + 1, v: JSON.stringify(a.includes(b) ? a : b.includes(a) ? b : b + "\n\n" + a) };
+      merged[k] = { at: Math.max(e.at, merged[k]?.at ?? 0) + 1, v: JSON.stringify(a.includes(b) ? a : b.includes(a) ? b : b + "\n\n" + a) };
     }
 
   const changed = Object.keys(merged).some((k) => (merged[k].v ?? undefined) !== now[k]);
@@ -277,6 +288,16 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
       setGoals(live.map(([, e]) => JSON.parse(e.v) as Goal), true);
     } else if (area === "plans") setStartedPlans(Object.fromEntries(live.map(([k, e]) => [k, JSON.parse(e.v)])));
     else if (area === "articles") applyArticles(live);
+    else if (area === "marks") {
+      const marks: Record<string, unknown> = {};
+      for (const [k, e] of live) marks[k] = JSON.parse(e.v);
+      try {
+        localStorage.setItem(ART.marks, JSON.stringify(marks));
+      } catch {
+        /* private mode */
+      }
+      window.dispatchEvent(new Event("va-article-study"));
+    }
     else if (area === "groups") {
       const order = getGroups().map((g) => g.code);
       const rank = (c: string) => (order.includes(c) ? order.indexOf(c) : order.length);
@@ -371,7 +392,7 @@ async function mergeAndBuild(remote: Payload | null, device: string): Promise<Pa
     setOtherActivity(others);
   }
   const known = readEntries();
-  const entries = {} as Record<Area, Entries>;
+  const entries = {} as Record<Area, Entries>; // (plus, at upload, any area a newer client added: withUnknownAreas)
   for (const area of AREAS) {
     let r = remote ? (remote.entries?.[area] ?? legacyEntries(remote, area)) : null;
     if (area === "groups") r = await oneIdentityPerGroup(r);
@@ -391,7 +412,7 @@ async function mergeAndBuild(remote: Payload | null, device: string): Promise<Pa
     plans: { at: newest(entries.plans), data: getStartedPlans() },
     settings: { at: newest(entries.settings), data: pickSettings(getSettings()) },
     devices,
-    entries,
+    entries: withUnknownAreas(entries, remote?.entries) as Partial<Record<Area, Entries>>,
   };
 }
 

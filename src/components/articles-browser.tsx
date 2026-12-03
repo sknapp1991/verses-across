@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { depthBadges, VOLUMES, volumeName, type ArticleSummary } from "@/lib/articles";
 import { setLibraryView, useLibraryView, useReadArticles } from "@/lib/article-study";
-import { hookOf, isRead, seriesLine, seriesProgress, type ReadMap, type SeriesProgress } from "@/lib/article-reading";
+import { isRead, seriesLine, seriesProgress, type ReadMap, type SeriesProgress } from "@/lib/article-reading";
 import { coverSvg } from "@/lib/article-cover";
 import { Bookcase } from "./article-bookcase";
 
@@ -101,6 +101,7 @@ export function ArticlesBrowser({ articles: published, startHere = [] }: { artic
                   <span className="min-w-0">
                     <span className="block font-serif font-semibold leading-snug text-ink">{a.spine || a.title}</span>
                     <span className="mt-0.5 block text-xs">{note ?? a.subtitle}</span>
+                    {seriesBySlug.get(a.slug) && <span className="mt-0.5 block text-xs text-faint">{seriesLine({ ...seriesBySlug.get(a.slug)!, read: 0 })}</span>}
                     {isRead(read, a.slug) && (
                       <span className="mt-1 block text-xs text-accent">
                         <span aria-hidden>✓ </span>Read
@@ -182,8 +183,8 @@ export function ArticlesBrowser({ articles: published, startHere = [] }: { artic
                   {a.status !== "published" && <span className="ml-2 rounded bg-amber-500/20 px-1.5 text-ink">In review</span>}
                 </p>
                 <p className="mt-1 font-serif text-lg font-semibold text-ink">{a.title}</p>
-                {/* a one-line hook: the summary's first sentence */}
-                <p className="mt-1.5 line-clamp-2 text-sm">{hookOf(a.summary)}</p>
+                {/* the hook: the summary, two lines on screen (the whole text stays in the page for search engines) */}
+                <p className="mt-1.5 line-clamp-2 text-sm">{a.summary}</p>
                 <p className="mt-1.5 text-xs text-faint">{a.traditions.slice(0, 4).join(" · ")}{a.traditions.length > 4 ? ` · +${a.traditions.length - 4}` : ""}</p>
                 {seriesBySlug.get(a.slug) && <p className="mt-2 text-xs">{seriesLine(seriesBySlug.get(a.slug)!)}</p>}
                 <p className="mt-3 flex flex-wrap gap-1.5 text-xs">
