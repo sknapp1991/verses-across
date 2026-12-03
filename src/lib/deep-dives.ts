@@ -5,6 +5,7 @@
  * The films are paraphrased, never quoted at length, and readings that are not the makers' stated intent say so.
  */
 import type { PopRef } from "./pop-culture";
+import { ORIGINS } from "./site";
 
 export type DeepDivePart = {
   heading: string;
@@ -21,9 +22,45 @@ export type DeepDive = {
   intro: string;
   parts: DeepDivePart[];
   note: string;
+  /**
+   * The release day (YYYY-MM-DD, US Eastern; docs/pop-culture-roadmap.md: Thursdays 7 AM ET). Until then the deep dive
+   * is off the public page; a founder's device still sees it, marked as a preview. No date: already public.
+   */
+  releaseDate?: string;
+  /** The book itself on Library Across, when it's on the shelf (a lit-* work id from data/literature-catalog.json). */
+  book?: { work: string; name: string };
 };
 
-const r = (book: string, chapter: number, verse: string, label: string, kjv?: string) => ({ book, chapter, verse, label, kjv });
+/** The hour (ET) a deep dive goes public on its release day. */
+export const RELEASE_HOUR_ET = 7;
+
+/** "YYYY-MM-DDTHH:MM" in US Eastern time (America/New_York, so daylight saving is handled). */
+export function easternStamp(now: Date): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(now);
+  const p = (t: string) => parts.find((x) => x.type === t)?.value ?? "00";
+  return `${p("year")}-${p("month")}-${p("day")}T${p("hour")}:${p("minute")}`;
+}
+
+/** Is this deep dive public at `now` (7 AM ET on its release day or later, or no release date)? */
+export function isReleased(d: Pick<DeepDive, "releaseDate">, now: Date = new Date()): boolean {
+  return !d.releaseDate || easternStamp(now) >= `${d.releaseDate}T${String(RELEASE_HOUR_ET).padStart(2, "0")}:00`;
+}
+
+/** The deep dives the public page shows at `now`. */
+export const releasedDives = (now: Date = new Date(), dives: DeepDive[] = DEEP_DIVES) => dives.filter((d) => isReleased(d, now));
+
+/** The Library Across page for a deep dive's book (a work of one book has one page: src/lib/landing.ts). */
+export const libraryBookHref = (book: NonNullable<DeepDive["book"]>) => `${ORIGINS.library}/read/${book.work}`;
+
+const r =(book: string, chapter: number, verse: string, label: string, kjv?: string) => ({ book, chapter, verse, label, kjv });
 
 export const DEEP_DIVES: DeepDive[] = [
   {
@@ -593,5 +630,106 @@ export const DEEP_DIVES: DeepDive[] = [
       },
     ],
     note: "Cameron has spoken of the film's environmental message; Eden, the incarnation and Moses are readings. The film is described in paraphrase; the verses are from the King James Version.",
+  },
+  {
+    id: "ben-hur",
+    title: "Ben-Hur",
+    by: "Novel by Lew Wallace, 1880, subtitled A Tale of the Christ; film directed by William Wyler, 1959",
+    releaseDate: "2026-12-10",
+    book: { work: "lit-ben-hur", name: "Ben-Hur: A Tale of the Christ" },
+    intro:
+      "Lew Wallace's subtitle says what his novel is about: A Tale of the Christ. Yet Jesus is seldom on its pages. The story belongs to Judah Ben-Hur, a young Jewish prince ruined by a Roman friend, who lives for years on the hope of revenge while his road keeps crossing that of a carpenter from Nazareth. The 1959 film, with Charlton Heston as Judah, keeps that shape and never shows Jesus' face. The Christian frame is Wallace's own, and the novel takes several scenes and words straight from the Gospels; other links to particular verses are readings, and each part says which.",
+    parts: [
+      {
+        heading: "Wise men from the east",
+        paragraphs: [
+          "The novel opens not with Judah but with three strangers meeting in the Arabian desert: Balthasar from Egypt, Gaspar from Greece and Melchior from India. Each has been led there by the Spirit, and together they follow a star to Bethlehem to worship a newborn king. By Wallace's own account this was the first part he wrote, as a story on its own. The film, too, begins with the Nativity.",
+          "Matthew tells the visit in a few lines. He does not say there were three men or give their names; the number comes from the three gifts and the names from later tradition. Wallace keeps Balthasar in the story for decades, an old man still waiting to see what kind of kingdom the child will bring.",
+        ],
+        refs: [
+          r("mat", 2, "1", "Matthew 2:1", "there came wise men from the east to Jerusalem"),
+          r("mat", 2, "11", "Matthew 2:11", "gold, and frankincense, and myrrh"),
+        ],
+      },
+      {
+        heading: "A friend turned enemy",
+        reading: true,
+        paragraphs: [
+          "Judah and Messala, a Jewish boy and a Roman one, grow up as friends in Jerusalem. Messala comes back from Rome sneering at Judah's people and their God, and the friendship breaks. Soon after, as the new governor rides past below the family's roof, a loose tile gives way under Judah's hand and strikes him. It is an accident. Messala, there with the soldiers, points out Judah's mother and sister Tirzah, ignores Judah's plea, and walks away. Judah is sent to the galleys for life and the women vanish into a Roman prison. In the film Messala knows it was an accident and condemns his friend anyway, as an example.",
+          "In the novel Judah answers with a prayer for revenge: \"In the hour of thy vengeance, O Lord, be mine the hand to put it upon him!\" The psalmist knew this wound: it was not an enemy that reproached me, but a man mine equal, my guide, and mine acquaintance.",
+        ],
+        refs: [r("psa", 55, "12-13", "Psalm 55:12-13", "For it was not an enemy that reproached me; then I could have borne it")],
+      },
+      {
+        heading: "A cup of water at Nazareth",
+        reading: true,
+        paragraphs: [
+          "On the march to the sea the prisoners stop at the well in Nazareth, and Judah lies exhausted in the dust. A young man who has come with the village carpenter quietly takes a pitcher, gives him a drink and rests a hand on his head. Wallace writes that Judah never forgot the face, and that the stranger's look melted, for a moment, the bitterness he carried. The film stages the same scene with Jesus seen only from behind; a Roman soldier moves to stop him, then backs away.",
+          "Jesus promises that even a cup of cold water given to one of his little ones will not lose its reward, and in Matthew 25 he counts himself among the thirsty. Ben-Hur turns that around: here Christ gives the cup to the prisoner, and years later the prisoner tries to give it back.",
+        ],
+        refs: [
+          r("mat", 10, "42", "Matthew 10:42", "a cup of cold water only"),
+          r("mat", 25, "35", "Matthew 25:35", "I was thirsty, and ye gave me drink"),
+        ],
+      },
+      {
+        heading: "The galley slave made a son",
+        reading: true,
+        paragraphs: [
+          "Judah spends three years chained to an oar. The Roman commander Quintus Arrius notices him and asks who he is, the first person in three years to do so, and before a battle with pirates has him left unchained. The ship goes down, Judah saves Arrius from the sea, and Arrius later adopts him as his son and heir.",
+          "Paul uses this very picture, Roman adoption, for what God does: ye have received the Spirit of adoption; thou art no more a servant, but a son. Judah has the new name and the fortune, but not yet a new heart. He uses both to get ready to settle accounts.",
+        ],
+        refs: [
+          r("rom", 8, "15", "Romans 8:15", "ye have received the Spirit of adoption"),
+          r("gal", 4, "7", "Galatians 4:7", "thou art no more a servant, but a son"),
+        ],
+      },
+      {
+        heading: "The race and the revenge",
+        paragraphs: [
+          "Judah meets Messala again in the great chariot race, at Antioch in the novel, driving four Arab horses lent by Sheik Ilderim. Messala drives to win and to hurt; near the end his chariot is wrecked against Judah's, and he is crippled for life. The film moves the race to Jerusalem, and there Messala dies after it, but first, to wound Judah, tells him that his mother and sister are alive, and are lepers.",
+          "Winning does not heal Judah. Simonides, his father's old steward, tells him revenge is his right under the law, but the law of Moses also says: thou shalt not avenge, nor bear any grudge. Jesus takes up the rule of an eye for an eye, given to judges as a limit on punishment, and tells his hearers not to strike back and to love their enemies. Paul sums it up: vengeance belongs to God. In the film it is Esther, Simonides' daughter, who tells Judah his hatred is turning him into the man he hates.",
+        ],
+        refs: [
+          r("lev", 19, "18", "Leviticus 19:18", "Thou shalt not avenge, nor bear any grudge"),
+          r("mat", 5, "38-44", "Matthew 5:38-44", "An eye for an eye, and a tooth for a tooth"),
+          r("rom", 12, "19", "Romans 12:19", "Vengeance is mine; I will repay, saith the Lord"),
+        ],
+      },
+      {
+        heading: "Unclean, unclean",
+        paragraphs: [
+          "Judah's mother and Tirzah have spent eight years sealed in a forgotten cell, and caught leprosy there. When Pontius Pilate has the prisons searched they are set free, but only into the life the law gave to lepers: outside the city, among the tombs, crying \"Unclean, unclean\" to anyone who comes near. They keep away from Judah rather than bring it on him.",
+          "In the novel they stand in Jesus' path as he rides into Jerusalem among the palms, and plead to be made clean, as the leper in Matthew does. Wallace gives Jesus the words he spoke to a Canaanite mother: great is thy faith, be it unto thee even as thou wilt. They are healed on the road, and Judah finds them there. The film, where the mother is named Miriam, moves the healing to the crucifixion: as Jesus dies a storm breaks, and the two women are made whole.",
+        ],
+        refs: [
+          r("lev", 13, "45", "Leviticus 13:45", "Unclean, unclean"),
+          r("mat", 8, "2-3", "Matthew 8:2-3", "Lord, if thou wilt, thou canst make me clean"),
+          r("mat", 15, "28", "Matthew 15:28", "great is thy faith"),
+        ],
+      },
+      {
+        heading: "Father, forgive them",
+        paragraphs: [
+          "Meanwhile Judah prepares for a king. Sure that the child the wise men worshipped will drive out Rome, he trains bands of Galileans in secret to fight for him, though Balthasar keeps telling him to expect a spiritual kingdom. When Jesus is arrested and does not resist, the plans come to nothing.",
+          "At Calvary, in the novel, Judah hears Jesus pray, Father, forgive them, for they know not what they do. Near the end, remembering the well, he runs to lift a wet sponge to Jesus' lips, and is too late. In the film the cup is returned on the road, when Judah kneels to give the fallen Jesus water before a soldier knocks it away. Afterwards Judah tells Esther he heard Jesus forgive his killers and felt the sword taken out of his own hand.",
+          "That is the story's answer to its own question. The man who prayed to be the hand of God's vengeance hears God's Son pray for his enemies, and lets go. Jesus told Pilate that if his kingdom were of this world his servants would fight, and at the cross the novel's Judah says it himself: the kingdom cannot be of this world. Wallace ends with Judah giving his whole fortune to the persecuted church, and sailing for Rome to help it.",
+        ],
+        refs: [
+          r("luk", 23, "34", "Luke 23:34", "Father, forgive them; for they know not what they do"),
+          r("jhn", 19, "28", "John 19:28", "I thirst"),
+          r("jhn", 18, "36", "John 18:36", "My kingdom is not of this world"),
+        ],
+      },
+      {
+        heading: "Wallace and the train",
+        paragraphs: [
+          "Wallace, a Union general in the Civil War and later governor of New Mexico Territory, often told how the book began. As he told it, in 1876 he shared a train to Indianapolis with Robert G. Ingersoll, the best-known agnostic speaker of the day, who talked for hours, questioning God, heaven and the divinity of Christ. Wallace said he came away ashamed of how little he knew of his own faith, set out to study it, and made the novel the place to do it. By his own account, he finished it a believer.",
+          "That is his telling, in his autobiography and a magazine article; later retellings stretch it, some saying he set out to disprove Christianity. Peter asks believers to be ready to give a reason for the hope that is in them, and Ben-Hur reads like a man working out that reason for himself. It became one of the best-selling American novels of its century, and the 1959 film won eleven Academy Awards, a record at the time.",
+        ],
+        refs: [r("1pe", 3, "15", "1 Peter 3:15", "be ready always to give an answer to every man that asketh you a reason of the hope that is in you")],
+      },
+    ],
+    note: "The Christian frame is Wallace's own: his subtitle, his account of writing the book, and the Gospel scenes and words he puts in it (the wise men, the leper healing, the prayer from the cross). The other parallels are readings. A few words of the novel are quoted from Wallace's 1880 text (public domain); the film is described in paraphrase; the verses are from the King James Version.",
   },
 ];

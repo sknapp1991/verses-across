@@ -4,6 +4,7 @@ import { SITE_SIDE } from "@/lib/site";
 import { PopCultureBible } from "@/components/pop-culture-bible";
 import articleIndex from "../../../public/articles/index.json";
 import type { ArticleSummary } from "@/lib/articles";
+import { releasedDives } from "@/lib/deep-dives";
 
 /** Deep dives that are also published articles (pop-<id>, scripts/build-deepdive-articles.mts): a preview in review stays unlinked. */
 const ARTICLE_DIVES = (articleIndex as ArticleSummary[]).filter((a) => a.status === "published" && a.slug.startsWith("pop-")).map((a) => a.slug.slice(4));
@@ -20,5 +21,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   if (SITE_SIDE !== "scriptures") notFound();
-  return <PopCultureBible articleDives={ARTICLE_DIVES} />;
+  // deep dives with a release date stay off until 7 AM ET that day (the page re-checks in the browser, and shows a
+  // founder's device the rest as previews)
+  return <PopCultureBible articleDives={ARTICLE_DIVES} released={releasedDives().map((d) => d.id)} />;
 }

@@ -11,7 +11,7 @@
  */
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { DEEP_DIVES, type DeepDive } from "../src/lib/deep-dives";
+import { DEEP_DIVES, libraryBookHref, type DeepDive } from "../src/lib/deep-dives";
 import { findRefs } from "../src/lib/refs";
 import { POP_SERIES, type ArticleStatus } from "../src/lib/articles";
 
@@ -93,6 +93,7 @@ function body(d: DeepDive) {
     d.intro,
     "",
   ];
+  if (d.book) out.push(`Read the book itself, free: [${d.book.name}](${libraryBookHref(d.book)}) on Library Across.`, "");
   for (const p of d.parts) {
     out.push(`## ${p.heading}`, "");
     if (p.reading) out.push("*Interpretation: a reading of the story, not something its makers have said.*", "");
