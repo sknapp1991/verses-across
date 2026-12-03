@@ -2,7 +2,7 @@
 import { openTour } from "./tour";
 import Link from "next/link";
 import { openFeedback } from "@/lib/feedback";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { OTHER_NAME, OTHER_ORIGIN, OTHER_SHORT, SITE_SIDE } from "@/lib/site";
 import { chooseSide, LIBRARY_SHELVES, SIDE_NAME, shelvesOf, sideOfWork, useSide, type Side } from "@/lib/side";
 import { recentChapters } from "@/lib/reading-position";
@@ -22,6 +22,7 @@ import { openPanel, openSettings, openSheet } from "@/lib/ui-store";
 import { openJoinWithCode } from "./groups-section";
 import { accordionNext, chosenFirst, hiddenCount, menuRows, visibleTraditions, type MenuRow } from "@/lib/my-scriptures";
 import { ShowingLine, useMyScriptures } from "./my-scriptures";
+import { countLine, flatLayer, forgetForBook, hasLayers, layerCount, layerGroups, layerId, layerLabel, layerOf, layerOpen, soleBook, type Layer } from "@/lib/library-layers";
 
 const norm = (s: string) =>
   s
@@ -125,8 +126,12 @@ function whereIs(ref: BookRef) {
   for (const r of catalog.religions)
     for (const c of r.collections)
       for (const it of c.items)
-        if (it.work === ref.work && it.id === ref.book)
-          return { religion: r.name, section: c.section ?? null, collection: c.items.length === 1 ? null : c.name, chapter: chapterTitle(it, ref.chapter) };
+        if (it.work === ref.work && it.id === ref.book) {
+          // (the layer, when the tradition shows layers and the book isn't in Scripture: "Christianity › Beyond the canon › …")
+          const layer = layerOf(r.id, c);
+          const shown = layer !== "scripture" && hasLayers(layerGroups(r.id, r.collections));
+          return { religion: r.name, layer: shown ? layerLabel(r, layer) : null, section: c.section ?? null, collection: c.items.length === 1 ? null : c.name, chapter: chapterTitle(it, ref.chapter) };
+        }
   return null;
 }
 
@@ -159,6 +164,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         for (const it of c.items)
           if (it.work === ref.work && it.id === ref.book) {
             ids.add(`r:${r.id}`);
+            ids.add(layerId(r.id, layerOf(r.id, c))); // (the book being read always opens its layer)
             if (c.section) ids.add(`s:${r.id}/${c.section}`);
             ids.add(`c:${r.id}/${c.id}`);
             ids.add(`b:${it.work}/${it.id}`);
@@ -166,6 +172,16 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           }
     return ids;
   }, [ref.work, ref.book]);
+  // Another book opened: its layer opens even if the reader had closed that layer row before (library-layers.ts).
+  const bookKey = `${ref.work}/${ref.book}`;
+  const [layersBook, setLayersBook] = useState(bookKey);
+  if (layersBook !== bookKey) {
+    setLayersBook(bookKey);
+    setToggled((t) => forgetForBook(t, currentPath));
+  }
+
+  const { simple } = useMode();
+  const { libraryAccordion, libraryLayersOpen } = useSettings();
 
   // "You are here": the shelf path to the chapter being read (first match, for a book on several shelves).
   const here = whereIs(ref);
@@ -182,7 +198,12 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   };
 
   // (on the Library side its first shelf, Literature, is open, so its sections show straight away)
-  const isOpen = (id: string) => toggled[id] ?? (currentPath.has(id) || (side === "library" && id === `r:${shelves[0]?.id}`));
+  // (a layer row: Scripture open; the others closed unless they hold the book being read, or Advanced's "Show all
+  // layers open" is on)
+  const isOpen = (id: string): boolean =>
+    id.startsWith("l:")
+      ? layerOpen({ layer: id.slice(id.lastIndexOf("/") + 1) as Layer, holdsCurrent: currentPath.has(id), simple, allOpen: libraryLayersOpen, toggled: toggled[id] })
+      : (toggled[id] ?? (currentPath.has(id) || (side === "library" && id === `r:${shelves[0]?.id}`)));
   // Reading progress: chapters marked studied, per book ("work/book" → count).
   const { items: studyItems } = useStudy();
   const studiedPerBook = new Map<string, number>();
@@ -204,8 +225,6 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   };
   // Accordion (phase 2): in Simple, or with Advanced's "Keep one tradition open", opening a tradition closes the
   // others and brings it to the top of the list (my-scriptures.ts accordionNext).
-  const { simple } = useMode();
-  const { libraryAccordion } = useSettings();
   const accordion = simple || libraryAccordion;
   // My scriptures (phase 2): only the chosen traditions (and the one being read), unless "Show all" is pressed.
   const chosen = useMyScriptures();
@@ -234,6 +253,11 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     const keep = open && accordion ? (shelves.find((r) => currentPath.has(`r:${r.id}`)) ?? shelves.find((r) => isOpen(`r:${r.id}`)))?.id : undefined;
     for (const r of shelves) {
       next[`r:${r.id}`] = open && (!accordion || r.id === keep);
+      // layers: expand opens them all; collapse closes all but Scripture (which a tradition always shows open)
+      for (const g of layerGroups(r.id, r.collections)) {
+        if (g.layer === "scripture") delete next[layerId(r.id, g.layer)];
+        else next[layerId(r.id, g.layer)] = open;
+      }
       for (const c of r.collections) {
         if (c.section) next[`s:${r.id}/${c.section}`] = open;
         next[`c:${r.id}/${c.id}`] = open;
@@ -296,26 +320,127 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           {soon && <Soon />}
           <Progress {...progressOf(c.items)} />
         </TreeButton>
-        {isOpen(cid) && (
-          <ul className="space-y-0.5 pl-3">
-            {c.items.map((it) => (
-              <li key={it.id}>
-                <ItemRow
-                  item={it}
-                  sub={it.note}
-                  open={isOpen(`b:${it.work}/${it.id}`)}
-                  onToggle={() => toggle(`b:${it.work}/${it.id}`)}
-                  current={ref}
-                  href={href}
-                  onNavigate={onNavigate}
-                  activeRef={activeRef}
-                />
-              </li>
-            ))}
-          </ul>
-        )}
+        {isOpen(cid) && c.note && <p className="pb-1 pl-9 pr-2 text-xs leading-relaxed text-muted">{c.note}</p>}
+        {isOpen(cid) && renderItems(c)}
       </li>
     );
+  };
+
+  /** A shelf's books (also shown straight under a layer row that holds just this one shelf). */
+  const renderItems = (c: Collection) => (
+    <ul className="space-y-0.5 pl-3">
+      {c.items.map((it) => (
+        <li key={it.id}>
+          <ItemRow
+            item={it}
+            sub={it.note}
+            open={isOpen(`b:${it.work}/${it.id}`)}
+            onToggle={() => toggle(`b:${it.work}/${it.id}`)}
+            current={ref}
+            href={href}
+            onNavigate={onNavigate}
+            activeRef={activeRef}
+          />
+        </li>
+      ))}
+    </ul>
+  );
+
+  /** Shelves in order, those with a `section` gathered under it (Literature › Fiction; Ethiopian Orthodox canon). */
+  const renderShelves = (r: Religion, cols: Collection[]) =>
+    sectionsOf(cols).map((g) => {
+      if (!g.section) return renderCollection(r, g.cols[0]);
+      const sid = `s:${r.id}/${g.section}`;
+      return (
+        <li key={sid} className="pl-3">
+          <TreeButton level={1} open={isOpen(sid)} onClick={() => toggle(sid)}>
+            <span className={`font-medium ${currentPath.has(sid) ? "text-accent" : ""}`}>{g.section}</span>
+            <Progress {...progressOf(g.cols.flatMap((c) => c.items))} />
+          </TreeButton>
+          {isOpen(sid) && <ul className="space-y-0.5">{g.cols.map((c) => renderCollection(r, c))}</ul>}
+        </li>
+      );
+    });
+
+  /**
+   * A tradition's shelves by layer (library-layers.ts): Scripture as always, then a row for each other layer that has
+   * anything ("Beyond the canon · 2 shelves, 21 books"), closed until tapped; a layer of
+   * one book shows that book instead. Only scripture: just its shelves.
+   */
+  const renderLayers = (r: Religion) => {
+    const groups = layerGroups(r.id, r.collections);
+    if (!hasLayers(groups)) return renderShelves(r, r.collections);
+    // A layer row the tradition places inside Scripture (layerAfter: Christianity's deuterocanon between the Testaments).
+    const placed = (layer: string) => {
+      const after = (r.layerAfter as Record<string, string | undefined> | undefined)?.[layer];
+      const scripture = groups.find((x) => x.layer === "scripture");
+      return after && scripture?.cols.some((c) => c.id === after) ? after : undefined;
+    };
+    const rowOf = (g: (typeof groups)[number]) => {
+      const lid = layerId(r.id, g.layer);
+      const label = layerLabel(r, g.layer);
+      // A layer of a single book: the book itself, named with its layer (no row that hides one book).
+      if (soleBook(g.cols)) {
+        const c = g.cols[0];
+        const it = c.items[0];
+        return (
+          <li key={lid} className="pl-3">
+            <ItemRow
+              item={{ ...it, name: c.name }}
+              sub={label}
+              open={isOpen(`b:${it.work}/${it.id}`)}
+              onToggle={() => toggle(`b:${it.work}/${it.id}`)}
+              current={ref}
+              href={href}
+              onNavigate={onNavigate}
+              activeRef={activeRef}
+            />
+          </li>
+        );
+      }
+      const open = isOpen(lid);
+      const count = countLine(layerCount(g.cols));
+      const flat = flatLayer(g.cols);
+      return (
+        <li key={lid} className="pl-3">
+          <TreeButton level={1} open={open} onClick={() => toggle(lid)}>
+            <span className="min-w-0">
+              <span className={`font-medium ${currentPath.has(lid) ? "text-accent" : "text-muted"}`}>{label}</span>
+              <span className="text-xs text-faint"> · {count}</span>
+            </span>
+            <Progress {...progressOf(g.cols.flatMap((c) => c.items))} />
+          </TreeButton>
+          {open &&
+            (flat ? (
+              <>
+                {g.cols[0].note && <p className="pb-1 pl-9 pr-2 text-xs leading-relaxed text-muted">{g.cols[0].note}</p>}
+                {renderItems(g.cols[0])}
+              </>
+            ) : (
+              <ul className="space-y-0.5">{renderShelves(r, g.cols)}</ul>
+            ))}
+        </li>
+      );
+    };
+    return groups.map((g) => {
+      if (g.layer !== "scripture") return placed(g.layer) ? null : <Fragment key={g.layer}>{rowOf(g)}</Fragment>;
+      // Scripture's shelves, with any placed layer row right after the shelf it follows.
+      const inside = groups.filter((x) => x.layer !== "scripture" && placed(x.layer));
+      if (!inside.length) return <Fragment key="scripture">{renderShelves(r, g.cols)}</Fragment>;
+      const parts: React.ReactNode[] = [];
+      let run: Collection[] = [];
+      for (const c of g.cols) {
+        run.push(c);
+        const here = inside.filter((x) => placed(x.layer) === c.id);
+        if (here.length) {
+          parts.push(<Fragment key={`s-${c.id}`}>{renderShelves(r, run)}</Fragment>);
+          for (const x of here) parts.push(<Fragment key={x.layer}>{rowOf(x)}</Fragment>);
+          run = [];
+        }
+      }
+      if (run.length) parts.push(<Fragment key="s-rest">{renderShelves(r, run)}</Fragment>);
+      return <Fragment key="scripture">{parts}</Fragment>;
+    });
   };
 
   return (
@@ -323,10 +448,6 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     // squeeze the list); a taller computer screen keeps the rows fixed above a list that scrolls (globals.css desktall).
     <nav aria-label="Menu and library" className="flex h-full min-h-0 flex-col overflow-y-auto overscroll-contain desktall:overflow-hidden">
       <MenuRows home={home} onNavigate={onNavigate} />
-      <div className="flex items-center gap-2 px-4 pt-3">
-        <h2 className="text-[11px] font-semibold uppercase tracking-wider text-faint">{side === "library" ? "Shelves" : "Scriptures"}</h2>
-      </div>
-      <ShowingLine />
       <div className="border-b border-line p-3">
         <label className="flex h-11 items-center gap-2 rounded-lg border border-line bg-raised px-3 focus-within:ring-2 focus-within:ring-accent/50">
           <SearchIcon className="shrink-0 text-faint" width={18} height={18} />
@@ -377,7 +498,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         >
           <PinIcon width={14} height={14} className="shrink-0" />
           <span className="min-w-0 truncate">
-            {[sideOfWork(ref.work) === "library" ? "Library" : "Scriptures", here.religion, here.section, here.collection, here.chapter].filter(Boolean).join(" › ")}
+            {[sideOfWork(ref.work) === "library" ? "Library" : "Scriptures", here.religion, here.layer, here.section, here.collection, here.chapter].filter(Boolean).join(" › ")}
           </span>
         </button>
       )}
@@ -399,6 +520,8 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           </button>
         </div>
       )}
+      {/* The list's heading with its filter on the same line, right above the list it filters. */}
+      {!q && <ShowingLine heading={side === "library" ? "Shelves" : "Scriptures"} filter={side === "scriptures"} />}
       <div ref={treeRef} className="shrink-0 touch-pan-y px-2 py-2 desktall:min-h-0 desktall:flex-1 desktall:shrink desktall:overflow-y-auto desktall:overscroll-contain">
         {q ? (
           <ul className="space-y-0.5">
@@ -453,22 +576,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                   </TreeButton>
                   {isOpen(rid) && r.intro && <p className="px-3 pb-1 pl-8 text-xs leading-relaxed text-muted">{r.intro}</p>}
                   {isOpen(rid) && (
-                    <ul className="space-y-0.5">
-                      {sectionsOf(r.collections).map((g) => {
-                        if (!g.section) return renderCollection(r, g.cols[0]);
-                        // A section (Literature › Fiction): one more level, holding its shelves.
-                        const sid = `s:${r.id}/${g.section}`;
-                        return (
-                          <li key={sid} className="pl-3">
-                            <TreeButton level={1} open={isOpen(sid)} onClick={() => toggle(sid)}>
-                              <span className={`font-medium ${currentPath.has(sid) ? "text-accent" : ""}`}>{g.section}</span>
-                              <Progress {...progressOf(g.cols.flatMap((c) => c.items))} />
-                            </TreeButton>
-                            {isOpen(sid) && <ul className="space-y-0.5">{g.cols.map((c) => renderCollection(r, c))}</ul>}
-                          </li>
-                        );
-                      })}
-                    </ul>
+                    <ul className="space-y-0.5">{renderLayers(r)}</ul>
                   )}
                 </li>
               );
@@ -673,8 +781,9 @@ function BookRow({
         )}
         <span className="min-w-0 flex-1">
           <span className="block truncate">{item.name}</span>
+          {/* (wraps to two lines at most, so a phone shows the note; -webkit-line-clamp works in Safari 15.6) */}
           {sub && (
-            <span className="block truncate text-xs font-normal text-faint" title={sub}>
+            <span className="line-clamp-2 text-xs font-normal leading-snug text-faint" title={sub}>
               {sub}
             </span>
           )}

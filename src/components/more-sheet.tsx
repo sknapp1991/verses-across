@@ -11,6 +11,8 @@
  */
 import { ProgressGlyph } from "./trophy-icon";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { leaveSheetFor, takeReturnSheet } from "@/lib/return-to";
 import { SITE_SIDE } from "@/lib/site";
 import { ArticlesIcon, FlaskIcon } from "./icons";
 import { useMode } from "@/lib/mode";
@@ -56,6 +58,12 @@ export function MoreSheet() {
   const { sheet } = useUi();
   // Leaving the reader (About, or any page outside it) closes the sheet, so it isn't open again on return.
   useEffect(() => () => closeSheet(), []);
+  // Back from a page the More sheet sent you to (Themes, Articles…) reopens More (src/lib/return-to.ts).
+  const pathname = usePathname();
+  useEffect(() => {
+    const again = takeReturnSheet();
+    if (again !== null) openSheet(again);
+  }, [pathname]);
   return (
     <Modal
       open={sheet != null}
@@ -302,6 +310,7 @@ function Tiles() {
         label="Themes"
         title="One theme (forgiveness, the flood, exile…) across every tradition and book, side by side"
         onClick={() => {
+          leaveSheetFor("");
           closeSheet();
           router.push("/themes");
         }}
@@ -313,6 +322,7 @@ function Tiles() {
           label="Articles"
           title="Articles: essays across the traditions, in up to three depths"
           onClick={() => {
+            leaveSheetFor("");
             closeSheet();
             router.push("/articles");
           }}
@@ -325,6 +335,7 @@ function Tiles() {
           label="Study lab"
           title="Study lab: deeper ways into the texts, being tried out"
           onClick={() => {
+            leaveSheetFor("");
             closeSheet();
             router.push("/study-lab");
           }}

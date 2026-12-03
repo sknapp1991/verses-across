@@ -80,6 +80,19 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 /** "Tue, Dec 1" (local time; English like the rest of the site, and the same on every browser). */
 export const dateLabel = (d: Date) => `${DAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}`;
 
+/**
+ * How the verse of the day starts (Skylar, Dec 2: on an iPhone the open card took about a third of the menu and he
+ * almost always closed it, but likes it one tap away). Hidden today: hidden. Else the reader's own choice, kept
+ * (`saved`: "min" after minimizing, "open" after opening it). With no choice yet: in the menu, a one-line strip on a
+ * phone and in Simple on any device, the open card on a computer in Advanced; Home's Today card (`bare`) opens.
+ */
+export function dailyStart(o: { hiddenToday: boolean; saved: "min" | "open" | null; bare: boolean; phone: boolean; simple: boolean }): "open" | "min" | "hidden" {
+  if (o.hiddenToday) return "hidden";
+  if (o.saved) return o.saved;
+  if (o.bare) return "open";
+  return o.phone || o.simple ? "min" : "open";
+}
+
 /** Local calendar date, "2026-12-01" (the same as activity.ts dayKey). */
 export const localDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 

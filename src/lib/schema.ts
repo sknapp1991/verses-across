@@ -60,6 +60,13 @@ export const collectionSchema = z.object({
   name: z.string().min(1),
   /** A group inside the tradition/shelf (Literature › Fiction › Romance); the library shows it as one more level. */
   section: z.string().min(1).optional(),
+  /**
+   * Which layer of its tradition the shelf is in (src/lib/library-layers.ts): "scripture" (the default when absent),
+   * "beyond" (Beyond the canon) or "teaching" (Teaching & commentary).
+   */
+  layer: z.enum(["scripture", "beyond", "teaching"]).optional(),
+  /** A short neutral note shown under the shelf when it is open (Ethiopian Orthodox canon: whose scripture it is). */
+  note: z.string().min(1).optional(),
   items: z.array(itemSchema),
 });
 
@@ -68,6 +75,20 @@ export const religionSchema = z.object({
   name: z.string().min(1),
   /** One or two neutral sentences shown under the name in the library when it is open (Freethought). */
   intro: z.string().optional(),
+  /** The tradition's own names for its layers, when the defaults don't fit (Judaism: "Oral Torah, commentary & later writings"). */
+  layers: z
+    .object({ scripture: z.string().min(1).optional(), beyond: z.string().min(1).optional(), teaching: z.string().min(1).optional() })
+    .strict()
+    .optional(),
+  /**
+   * Where a layer's row sits when it shouldn't come after all of Scripture: the id of the Scripture shelf it follows
+   * (Christianity, Skylar Dec 2: the deuterocanon and the Ethiopian canon between the Old and New Testaments, where
+   * Catholic and Orthodox Bibles put them).
+   */
+  layerAfter: z
+    .object({ beyond: idSchema.optional(), teaching: idSchema.optional() })
+    .strict()
+    .optional(),
   collections: z.array(collectionSchema),
 });
 

@@ -138,7 +138,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 }
 
 function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
-  const { libraryAccordion } = useSettings();
+  const { libraryAccordion, libraryLayersOpen } = useSettings();
   const helpId = useId();
   if (id === "reading")
     return (
@@ -190,6 +190,15 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
             onChange={(on) => updateSettings({ libraryAccordion: on })}
             label={SITE_SIDE === "library" ? "Keep one shelf open" : "Keep one tradition open"}
             hint="In the menu, opening one closes the others"
+          />
+        )}
+        {/* Library layers (lib/library-layers.ts): Verses Across only, Advanced only (Simple keeps them closed) */}
+        {!simple && SITE_SIDE !== "library" && (
+          <Switch
+            checked={libraryLayersOpen}
+            onChange={(on) => updateSettings({ libraryLayersOpen: on })}
+            label="Show all layers open"
+            hint="In the menu, each tradition's Beyond the canon and Teaching & commentary shelves show without a tap"
           />
         )}
       </>

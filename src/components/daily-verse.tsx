@@ -10,7 +10,8 @@ import { DEFAULT_VERSIONS, scriptureShelves, chapterTitle, findBook, getVersion,
 import { fetchBook } from "@/lib/chapter-store";
 import { dailyVerse, todayKey, type Daily } from "@/lib/daily";
 import { CloseIcon } from "./icons";
-import { dateLabel } from "@/lib/simple-home";
+import { dailyStart, dateLabel, isPhone } from "@/lib/simple-home";
+import { useMode } from "@/lib/mode";
 import { workAllowed } from "@/lib/my-scriptures";
 import { getMyScriptures, religionsOfWork, useMyScriptures } from "./my-scriptures";
 
@@ -53,7 +54,17 @@ async function randomVerse(): Promise<{ d: Daily; text: string } | null> {
   return null;
 }
 
+/** The reader's choice: "1" minimized, "0" opened (kept open); absent: the default (simple-home.ts dailyStart). */
 const MIN_KEY = "gs:daily-min:v1";
+
+/** This device is a phone (the same rule as the first visit's mode: simple-home.ts isPhone). */
+function onPhone() {
+  try {
+    return isPhone(matchMedia("(pointer: coarse)").matches, screen.width, screen.height);
+  } catch {
+    return false;
+  }
+}
 
 function readFlag(key: string, value: string) {
   try {
@@ -85,8 +96,11 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
   const [busy, setBusy] = useState(false);
   /** Today's text couldn't be read (offline, a missing verse): no card, never an empty one. */
   const [failed, setFailed] = useState(false);
+  /** The reader tapped to open the verse but it couldn't be read: the strip stays, saying so (it doesn't vanish). */
+  const [missed, setMissed] = useState(false);
   // My scriptures (phase 2): today's verse from the chosen traditions when the list has theirs
   const chosen = useMyScriptures();
+  const { simple } = useMode();
   const today = dailyVerse(new Date(), chosen, religionsOfWork);
   const d = pick?.d ?? today;
   const versions = versionsFor(d.work);
@@ -97,7 +111,21 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
     // eslint-disable-next-line react-hooks/set-state-in-effect -- resetting the fetched text for the new verse
     setText(null);
     setFailed(false);
-    const t = setTimeout(() => live && setMode(readFlag(KEY, todayKey()) ? "hidden" : readFlag(MIN_KEY, "1") ? "min" : "open"), 0);
+    setMissed(false);
+    const t = setTimeout(
+      () =>
+        live &&
+        setMode(
+          dailyStart({
+            hiddenToday: readFlag(KEY, todayKey()),
+            saved: readFlag(MIN_KEY, "1") ? "min" : readFlag(MIN_KEY, "0") ? "open" : null,
+            bare,
+            phone: onPhone(),
+            simple,
+          }),
+        ),
+      0,
+    );
     fetchBook(today.work, versionsFor(today.work)[0] ?? DEFAULT_VERSIONS[today.work]?.[0], today.book)
       .then((b) => b.chapters[String(today.chapter)]?.verses.find((v) => v.v === today.verse)?.t)
       .then((t) => {
@@ -112,7 +140,7 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
     };
     // today's verse only changes with the date; versionsFor is recreated by the parent each render
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [today.work, today.book, today.chapter, today.verse, version]);
+  }, [today.work, today.book, today.chapter, today.verse, version, simple]);
   const book = findBook(d.work, d.book);
   const ref = `${chapterTitle(book, d.chapter, d.book)}:${d.verse}`;
   // Today's date, on the real verse of the day only (local time, as dailyVerse picks it)
@@ -141,8 +169,12 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
   };
   const open = () => {
     writeFlag(KEY, null);
-    writeFlag(MIN_KEY, null);
-    setMode("open");
+    writeFlag(MIN_KEY, "0"); // (opened by the reader: it stays open for them)
+    // (offline, or a missing verse: an open card would show nothing, so the one-line strip stays and says so)
+    if (failed && !pick) {
+      setMissed(true);
+      setMode("min");
+    } else setMode("open");
   };
   // Phone: 44px buttons in a row under the verse (thumb-sized); a computer: small ones at the top right
   const btn = "flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-panel hover:text-ink disabled:opacity-50 desk:h-8 desk:w-8";
@@ -156,16 +188,30 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
 
   if (mode === "min")
     return (
-      <div className={`${m} flex items-center gap-1 rounded-xl border border-accent/30 bg-accent-soft/60 py-1 pl-3 pr-1`}>
-        <button type="button" onClick={open} className="flex min-w-0 flex-1 items-center gap-1.5 text-left text-xs" title="Show the verse">
+      // One line, one tap (44px tall on a phone): "Verse of the day · Tue, Dec 2 · John 3:16 ▸" opens the card in place.
+      <div className={m}>
+        <button
+          type="button"
+          onClick={open}
+          aria-expanded={false}
+          title={missed ? "Couldn’t load the verse (offline?)" : "Show the verse"}
+          className="flex min-h-11 w-full items-center gap-1.5 rounded-xl border border-accent/30 bg-accent-soft/60 px-3 text-left text-xs hover:bg-accent-soft desk:min-h-9"
+        >
           <span className="shrink-0 text-accent">
             <SunIcon />
           </span>
-          <span className="truncate font-medium text-ink">Verse of the day · {ref}</span>
-        </button>
-        <button type="button" aria-label="Show the verse" onClick={open} className={btn}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-            <path d="M6 9l6 6 6-6" />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate font-medium text-ink">
+              {head} · {ref}
+            </span>
+            {missed && (
+              <span role="status" className="block text-muted">
+                Couldn’t load the verse
+              </span>
+            )}
+          </span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="shrink-0 text-muted" aria-hidden>
+            <path d="M9 6l6 6-6 6" />
           </svg>
         </button>
       </div>
