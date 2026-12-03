@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { clearDepthIntent, depthIntent, firstDepth } from "@/lib/articles-browse";
 import { createPortal } from "react-dom";
 import { progressChanged } from "@/lib/achievements";
 import { findRefs } from "@/lib/refs";
@@ -254,6 +255,8 @@ const a = "underline underline-offset-2 hover:text-ink";
 const PROSE =
   "space-y-4 leading-relaxed text-ink/90 [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:border-l-4 [&_blockquote]:border-line [&_blockquote]:pl-4 [&_blockquote]:italic [&_h2]:scroll-mt-[calc(var(--bar-h)+env(safe-area-inset-top)+0.75rem)] [&_h2]:pt-4 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-ink [&_h3]:scroll-mt-[calc(var(--bar-h)+env(safe-area-inset-top)+0.75rem)] [&_h3]:pt-2 [&_h3]:font-serif [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-ink [&_hr]:my-8 [&_hr]:border-line [&_li]:my-1 [&_ol]:list-decimal [&_ol]:pl-6 [&_strong]:text-ink [&_ul]:list-disc [&_ul]:pl-6";
 
+const noSubscribe = () => () => {};
+
 function pickDepth(article: Article): Depth {
   const have = DEPTHS.filter((d) => article.tiers[d]);
   try {
@@ -277,7 +280,20 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
     if (article.status === "published") countArticle(article.slug);
   }, [article.slug, article.status]);
   const have = DEPTHS.filter((d) => article.tiers[d]);
-  const [depth, setDepth] = useState<Depth>(have.includes("medium") ? "medium" : have[0]);
+  // Hydrating a fresh load: the server's default (the inline script hides the text until the switch below). Mounted
+  // by a client-side navigation (no hydration, so nothing to agree with): the depth the link asked for, at once.
+  const onClientNav = useSyncExternalStore(noSubscribe, () => true, () => false);
+  const [depth, setDepth] = useState<Depth>(() => {
+    if (!onClientNav) return have.includes("medium") ? "medium" : have[0];
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(PREF);
+    } catch {
+      /* storage blocked */
+    }
+    return firstDepth(have, depthIntent(article.slug), saved);
+  });
+  useEffect(clearDepthIntent, []);
   const [progress, setProgress] = useState(0);
   const readAll = useReadArticles() as ReadMap;
   const read = (readAll[article.slug] ?? {}) as Partial<Record<Depth, string>>;
@@ -323,6 +339,11 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the address and this browser are only readable after hydration
     setDepth(pickDepth(article));
   }, [article]);
+  // the linked depth is on screen: show the text the page's inline script hid (app/articles/[slug]/page.tsx)
+  useEffect(() => {
+    const linked = new URLSearchParams(window.location.search).get("depth");
+    if (!linked || linked === depth || !article.tiers[linked as Depth]) document.documentElement.removeAttribute("data-depth-pending");
+  }, [depth, article]);
 
   useEffect(() => {
     const el = scroller.current;

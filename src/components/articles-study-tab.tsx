@@ -11,6 +11,7 @@ import { useEffect, useMemo, useState } from "react";
 import { saveMark, suggestArticles, toggleSaved, useArticleMarks, useReadArticles, useSavedRefs, type SavedKind, type SavedRef } from "@/lib/article-study";
 import { highlightColour } from "@/lib/study";
 import { DEPTH_LABEL, type ArticleSummary, type Depth } from "@/lib/articles";
+import { setDepthIntent } from "@/lib/articles-browse";
 import { CloseIcon } from "./icons";
 
 const GROUPS: { kind: SavedKind; label: string }[] = [
@@ -120,7 +121,7 @@ export function ArticlesStudyTab({ onNavigate }: { onNavigate?: () => void }) {
               <li key={m.id} className="flex items-start gap-2 px-2 py-2 text-sm">
                 <span aria-hidden className="mt-1.5 h-3 w-3 shrink-0 rounded-full" style={{ background: highlightColour(m.color)?.dot }} />
                 <div className="min-w-0 flex-1">
-                  <Link href={`/articles/${m.slug}?depth=${m.depth}`} onClick={onNavigate} className="line-clamp-3 font-serif text-ink hover:text-accent">
+                  <Link href={`/articles/${m.slug}?depth=${m.depth}`} onClick={() => { setDepthIntent(m.slug, m.depth as Depth); onNavigate?.(); }} className="line-clamp-3 font-serif text-ink hover:text-accent">
                     &ldquo;{m.quote}&rdquo;
                   </Link>
                   {m.note && <p className="mt-0.5 whitespace-pre-wrap text-ink/80">{m.note}</p>}
