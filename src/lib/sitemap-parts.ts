@@ -1,6 +1,6 @@
 /**
  * The sitemap, in parts (docs/seo-plan.md plan #11 / 1.7): /sitemap.xml is an index (src/app/sitemap.xml/route.ts)
- * of /sitemap/<id>.xml files (src/app/sitemap.ts): "pages" (home, the directory, About and the other pages),
+ * of /sitemap/<id>.xml files (src/app/sitemap/[part]/route.ts; plain route handlers, not the sitemap.ts convention, which claims /sitemap.xml): "pages" (home, the directory, About and the other pages),
  * "articles", "themes", and one per tradition (shelf, on Library Across) holding its chapters. Search Console then shows
  * indexed counts per part (which traditions Google reads), and the 50,000-addresses-per-file limit is far off.
  *
@@ -24,6 +24,36 @@ export type SitemapPart = { id: string; entries: SitemapEntry[] };
 const articles = articleIndex as ArticleSummary[];
 /** Part ids that aren't traditions (a tradition with one of these ids would clash: the test checks). */
 export const PAGE_PARTS = ["pages", "articles", "themes"] as const;
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const newest = (entries: SitemapEntry[]) =>
+  entries
+    .map((e) => e.lastModified)
+    .filter((d): d is string => !!d)
+    .sort()
+    .pop();
+
+/** A part's address: /sitemap/<id>.xml (src/app/sitemap/[part]/route.ts). */
+export const partPath = (id: string) => `/sitemap/${id}.xml`;
+/** The part a /sitemap/[part] parameter names ("christianity.xml" → christianity), or null. */
+export const partOf = (parts: readonly SitemapPart[], param: string) => (param.endsWith(".xml") ? (parts.find((p) => `${p.id}.xml` === param) ?? null) : null);
+
+/** /sitemap.xml: the index of the parts. */
+export function sitemapIndexXml(parts: readonly SitemapPart[], origin = SITE): string {
+  const items = parts.map((p) => {
+    const d = newest(p.entries);
+    return `<sitemap><loc>${esc(origin + partPath(p.id))}</loc>${d ? `<lastmod>${esc(d)}</lastmod>` : ""}</sitemap>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items.join("\n")}\n</sitemapindex>\n`;
+}
+
+/** One part as a sitemap file. */
+export function sitemapPartXml(part: SitemapPart): string {
+  const items = part.entries.map(
+    (e) => `<url><loc>${esc(e.url)}</loc>${e.lastModified ? `<lastmod>${esc(e.lastModified)}</lastmod>` : ""}${e.priority !== undefined ? `<priority>${e.priority}</priority>` : ""}</url>`,
+  );
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items.join("\n")}\n</urlset>\n`;
+}
 
 /** All parts of a site's sitemap, in order; parts with no addresses are left out. */
 export function sitemapParts(side: Side, origin = SITE): SitemapPart[] {

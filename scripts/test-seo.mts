@@ -9,7 +9,7 @@
  */
 import { bareLinkVersions, booksOfWork, catalog, DEFAULT_VERSIONS, defaultVersionIds, isLiteratureWork, plainLinkVersions, serverReadHref, sideOfWork, sortVersions } from "../src/lib/catalog";
 import { chapterPath, parseChapter, SITE } from "../src/lib/seo-shared";
-import { PAGE_PARTS, sitemapParts } from "../src/lib/sitemap-parts";
+import { PAGE_PARTS, partOf, partPath, sitemapIndexXml, sitemapPartXml, sitemapParts } from "../src/lib/sitemap-parts";
 import { dirBooks, directory, directoryBookCount } from "../src/lib/directory";
 import { chapterJsonLd } from "../src/lib/seo";
 import type { Side } from "../src/lib/site";
@@ -66,6 +66,23 @@ for (const side of ["scriptures", "library"] as Side[]) {
   check(`${side}: dates look like dates`, parts.flatMap((p) => p.entries.filter((e) => e.lastModified && !/^\d{4}-\d{2}-\d{2}/.test(e.lastModified)).map((e) => e.url)), []);
   check(`${side}: "pages" first, with the home page first`, [parts[0]?.id, parts[0]?.entries[0]?.url], ["pages", `${SITE}/`]);
   console.log(`${side}: ${all.length} addresses in ${parts.length} parts (${parts.map((p) => `${p.id} ${p.entries.length}`).join(", ")})`);
+}
+{
+  // the routes: /sitemap.xml (index) and /sitemap/<id>.xml (src/app/sitemap/[part]/route.ts)
+  const parts = sitemapParts("scriptures");
+  check("part param christianity.xml", partOf(parts, "christianity.xml")?.id, "christianity");
+  check("part param without .xml → none", partOf(parts, "christianity"), null);
+  check("unknown part → none", partOf(parts, "nope.xml"), null);
+  check("part param pages.xml", partOf(parts, "pages.xml")?.id, "pages");
+  const index = sitemapIndexXml(parts);
+  const locs = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  check("index lists every part's address", locs, parts.map((p) => `${SITE}${partPath(p.id)}`));
+  check("index is a sitemapindex", /^<\?xml[^>]*\?>\n<sitemapindex xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/.test(index), true);
+  check("articles part has dates in the index", /articles\.xml<\/loc><lastmod>\d{4}-\d{2}-\d{2}/.test(index), parts.some((p) => p.id === "articles"));
+  const xml = sitemapPartXml(partOf(parts, "pages.xml")!);
+  check("part is a urlset", /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/.test(xml), true);
+  check("part lists its addresses", [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]), parts[0].entries.map((e) => e.url));
+  check("every route param round-trips", parts.filter((p) => partOf(parts, `${p.id}.xml`) !== p).map((p) => p.id), []);
 }
 {
   // a book shelved twice (1 Enoch) is listed once, in its first tradition's part
