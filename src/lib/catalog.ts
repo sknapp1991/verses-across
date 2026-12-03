@@ -87,6 +87,7 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   didascalia: ["harden"],
   sinodos: ["ai-sin", "geez-sin"],
   galilee: ["ai-gal", "guerrier-gal"],
+  qalementos: ["ai-qal", "grebaut-qal"],
   mishnah: ["kulp", "mishnah-he"],
   talmud: ["davidson", "talmud-he"],
   hadith: ["hadith-ar"],

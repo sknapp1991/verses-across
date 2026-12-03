@@ -204,6 +204,16 @@ of the Apostles).
   (Paris: Firmin-Didot, 1913), public domain, put back together from the archive.org OCR text; and an **AI translation
   from the French of Louis Guerrier (1913)** made for this site (free to share with credit). One unreadable word is
   "[…]"; words read from damaged OCR are marked "[?]" (`scripts/import-galilee.ts`).
+- **The Ethiopic Clement (Qalēmentos), books 1-3** (*Broader New Testament*): Sylvain Grébaut's French, "Littérature
+  éthiopienne pseudo-clémentine. III. Traduction du Qalêmentos", *Revue de l'Orient Chrétien* 16-22 (1911-1921) and 26
+  (1927-1928, with Alcide Roman), from Paris, ms. d'Abbadie 78; published 1911-1928, public domain; put back together
+  from the archive.org OCR text of the eight volumes (his footnotes, folio references, section numbers and subtitles
+  left out), shown as the version "Le Qalêmentos (S. Grébaut)". And an **AI translation from the French of Sylvain
+  Grébaut (1911–1928)** made for this site (free to share with credit, like the Galilee discourse). Grébaut's
+  translation stops partway through book 3 (fol. 104 of 206, "to be continued"); books 4-7 are not here. One page of
+  the 1912 volume (the start of book 2) is missing from the scan; unreadable places are "[…]" and words read from
+  damaged OCR "[?]". Every verse was checked a second time, English against French (`docs/ethiopian-clement-second-pass.md`);
+  chapter notes in `scripts/lib/qalementos-notes.ts`; `scripts/import-qalementos.ts`, `scripts/check-qalementos.ts`.
 
 ## Mishnah (Judaism, added Nov 2026)
 
