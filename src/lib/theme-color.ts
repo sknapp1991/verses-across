@@ -9,10 +9,13 @@ import { PRESET_PALETTES, type UiPalette } from "./palette";
  * useThemeSync, theme-toggle.tsx). Safari 15 and newer, and Chrome on Android, colour their bars from it.
  */
 
+/** Custom's saved Background, only when it is strictly #rrggbb (it goes into a meta tag). */
+const customPaper = (v: unknown) => (typeof v === "string" && /^#[0-9a-f]{6}$/.test(v) ? v : null);
+
 /** A look's page colour, light or dark (the generated swatch colours, palette-colors.ts). Custom's is its own saved
  * Background (settings.ts customTokens); without them, Classic's. */
 export const pageColor = (p: UiPalette, dark: boolean, custom?: { light: { paper?: string }; dark: { paper?: string } } | null): string =>
-  p === "custom" ? (custom?.[dark ? "dark" : "light"].paper ?? PREVIEW_COLORS.classic[dark ? "dark" : "light"][0]) : PREVIEW_COLORS[p][dark ? "dark" : "light"][0];
+  p === "custom" ? customPaper(custom?.[dark ? "dark" : "light"]?.paper) ?? PREVIEW_COLORS.classic[dark ? "dark" : "light"][0] : PREVIEW_COLORS[p][dark ? "dark" : "light"][0];
 
 /** Sets the live theme-color tag (made, first in <head>, when missing). Keep alike with THEME_COLOR_JS. */
 export function setThemeColor(color: string) {
@@ -33,5 +36,5 @@ export function setThemeColor(color: string) {
  */
 export const themeColorJs = (p: string, d: string, s: string) => {
   const colors = Object.fromEntries(PRESET_PALETTES.map((x) => [x, [pageColor(x, false), pageColor(x, true)]]));
-  return `try{var tc=${p}==="custom"?[${s}.customTokens.light.paper,${s}.customTokens.dark.paper]:${JSON.stringify(colors)}[${p}];if(tc){var tm=document.createElement("meta");tm.name="theme-color";tm.setAttribute("data-live","");tm.content=tc[${d}?1:0];document.head.prepend(tm)}}catch(e){}`;
+  return `try{var tc=${p}==="custom"?[${s}.customTokens.light.paper,${s}.customTokens.dark.paper]:${JSON.stringify(colors)}[${p}];if(tc&&!/^#[0-9a-f]{6}$/.test(tc[${d}?1:0]))tc=${JSON.stringify(colors.classic)};if(tc){var tm=document.createElement("meta");tm.name="theme-color";tm.setAttribute("data-live","");tm.content=tc[${d}?1:0];document.head.prepend(tm)}}catch(e){}`;
 };

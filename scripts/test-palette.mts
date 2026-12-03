@@ -49,6 +49,7 @@ import {
   fixContrast,
   isDarkPage,
   isHex,
+  PAGE_EXTRAS,
   parseHexInput,
   PICK_KEYS,
   presetPalette,
@@ -84,15 +85,19 @@ check("first visit: warm", startPalette(null), "warm");
 check("saved before palettes (empty): classic", startPalette({}), "classic");
 check("saved before palettes (a theme): classic", startPalette({ theme: "dark" } as object), "classic");
 for (const p of PRESET_PALETTES) check(`saved ${p} wins`, startPalette({ uiPalette: p }), p);
-check("saved custom with tokens wins", startPalette({ uiPalette: "custom", customTokens: { light: {}, dark: {} } }), "custom");
-check("saved custom without tokens: classic", startPalette({ uiPalette: "custom" }), "classic");
-check("saved custom with half the tokens: classic", startPalette({ uiPalette: "custom", customTokens: { light: {} } }), "classic");
+const okPicks = { light: { paper: "#ffffff", ink: "#111111", accent: "#0055aa", panel: "#f0f0f0", glow: "#aa7700" }, dark: { paper: "#000000", ink: "#eeeeee", accent: "#66aaff", panel: "#111111", glow: "#ffbb33" } };
+check("saved custom with tokens and picks wins", startPalette({ uiPalette: "custom", customTokens: { light: {}, dark: {} }, customPalette: okPicks }), "custom");
+check("saved custom with tokens but no picks: classic", startPalette({ uiPalette: "custom", customTokens: { light: {}, dark: {} } }), "classic");
+check("saved custom with a bad pick: classic", startPalette({ uiPalette: "custom", customTokens: { light: {}, dark: {} }, customPalette: { ...okPicks, dark: { ...okPicks.dark, ink: "#EEEEEE" } } }), "classic");
+check("saved custom without tokens: classic", startPalette({ uiPalette: "custom", customPalette: okPicks }), "classic");
+check("saved custom with half the tokens: classic", startPalette({ uiPalette: "custom", customTokens: { light: {} }, customPalette: okPicks }), "classic");
 check("saved junk: classic", startPalette({ uiPalette: "neon" }), "classic");
 check("saved null: classic", startPalette({ uiPalette: null }), "classic");
 
 /* ---------- the pre-paint copy agrees ---------- */
 const js = (raw: string | null) => new Function("r", "s", `return ${startPaletteJs("r", "s")};`)(raw, JSON.parse(raw || "{}")) as string;
-const raws: (string | null)[] = [null, "{}", '{"uiPalette":"custom"}', '{"uiPalette":"custom","customTokens":{"light":{},"dark":{}}}', '{"uiPalette":"custom","customTokens":{"light":"x","dark":{}}}', '{"uiPalette":"custom","customTokens":null}', '{"theme":"dark"}', '{"uiPalette":"warm"}', '{"uiPalette":"calm"}', '{"uiPalette":"classic"}', '{"uiPalette":"sepia"}', '{"uiPalette":"night"}', '{"uiPalette":"neon"}', '{"uiPalette":3}', '{"uiPalette":"indexOf"}', '{"uiMode":"simple","tabs":[]}'];
+const okPicksJson = JSON.stringify(okPicks);
+const raws: (string | null)[] = [null, "{}", '{"uiPalette":"custom"}', '{"uiPalette":"custom","customTokens":{"light":{},"dark":{}}}', `{"uiPalette":"custom","customTokens":{"light":{},"dark":{}},"customPalette":${okPicksJson}}`, `{"uiPalette":"custom","customTokens":{"light":{},"dark":{}},"customPalette":{"light":${JSON.stringify(okPicks.light)},"dark":{"paper":"#000"}}}`, `{"uiPalette":"custom","customTokens":{"light":{},"dark":{}},"customPalette":{"light":${JSON.stringify(okPicks.light)},"dark":"x"}}`, `{"uiPalette":"custom","customTokens":{"light":{},"dark":{}},"customPalette":{"light":${JSON.stringify(okPicks.light)},"dark":{"paper":1,"ink":"#000000","accent":"#000000","panel":"#000000","glow":"#000000"}}}`, '{"uiPalette":"custom","customTokens":{"light":"x","dark":{}}}', '{"uiPalette":"custom","customTokens":null}', '{"theme":"dark"}', '{"uiPalette":"warm"}', '{"uiPalette":"calm"}', '{"uiPalette":"classic"}', '{"uiPalette":"sepia"}', '{"uiPalette":"night"}', '{"uiPalette":"neon"}', '{"uiPalette":3}', '{"uiPalette":"indexOf"}', '{"uiMode":"simple","tabs":[]}'];
 for (const raw of raws) check(`pre-paint agrees: ${raw}`, js(raw), startPalette(raw ? JSON.parse(raw) : null));
 
 /* ---------- the whole pre-paint script ---------- */
@@ -306,16 +311,38 @@ check("fix contrast: Text on Cards moves the cards", (() => {
 
 // the pre-paint script: Custom copies the saved tokens for the mode onto <html>, sets no Accent, colours the bar
 const savedCustom = (extra: object = {}) => JSON.stringify({ uiPalette: "custom", customPalette: good, customTokens: all, uiAccent: "wine", ...extra });
-const vars = (t: Record<string, string>) => Object.fromEntries(TOKEN_KEYS.map((k) => [`--${k}`, t[k]]));
+const extras = (d: boolean) => Object.fromEntries(Object.entries(PAGE_EXTRAS[d ? "dark" : "light"]).map(([k, v]) => [`--${k}`, v]));
+const vars = (t: Record<string, string>) => ({ ...Object.fromEntries(TOKEN_KEYS.map((k) => [`--${k}`, t[k]])), ...extras(isDarkPage(t.paper)) });
 check("pre-paint custom, light", runPrePaint(savedCustom({ theme: "light" })), { palette: "custom", dark: false });
 check("pre-paint custom, light: tokens on <html>", lastStyle, { ...vars(all.light), "color-scheme": "light" });
 check("pre-paint custom, light: browser bar", lastThemeColor, all.light.paper);
 check("pre-paint custom, system dark", runPrePaint(savedCustom(), true), { palette: "custom", dark: true });
 check("pre-paint custom, dark: tokens on <html>", lastStyle, { ...vars(all.dark), "color-scheme": "dark" });
 check("pre-paint custom, dark: browser bar", lastThemeColor, all.dark.paper);
+// the page's darkness follows the shown set's own Background: a dark "light" set (Start from Night) gets the dark rules
+const nightPicks = presetPalette("night");
+const nightAll = deriveAll(nightPicks);
+check("pre-paint custom, a dark light set: dark class", runPrePaint(JSON.stringify({ uiPalette: "custom", customPalette: nightPicks, customTokens: nightAll, theme: "light" })), { palette: "custom", dark: true });
+check("pre-paint custom, a dark light set: dark scheme and chat colours", [lastStyle["color-scheme"], lastStyle["--whisper"], lastStyle["--name-l"]], ["dark", PAGE_EXTRAS.dark.whisper, PAGE_EXTRAS.dark["name-l"]]);
+const lightDark = { light: good.light, dark: good.light };
+check("pre-paint custom, a light dark set: no dark class", runPrePaint(JSON.stringify({ uiPalette: "custom", customPalette: lightDark, customTokens: deriveAll(lightDark) }), true), { palette: "custom", dark: false });
+// the pre-paint's darkness test agrees with isDarkPage, colour by colour
+{
+  let s2 = 11;
+  const r2 = () => (s2 = (s2 * 16807) % 2147483647) / 2147483647;
+  const papers = ["#000000", "#ffffff", "#767676", "#777777", "#595959", "#5a5a5a", ...Array.from({ length: 300 }, () => "#" + [0, 0, 0].map(() => Math.floor(r2() * 256).toString(16).padStart(2, "0")).join(""))];
+  const off = papers.filter((paper) => {
+    const t = { ...all.light, paper };
+    return runPrePaint(JSON.stringify({ uiPalette: "custom", customPalette: good, customTokens: { light: t, dark: t }, theme: "light" })).dark !== isDarkPage(paper);
+  });
+  check("pre-paint darkness agrees with isDarkPage", off, []);
+}
 check("pre-paint custom without tokens: classic, nothing inline", [runPrePaint('{"uiPalette":"custom","theme":"light"}'), lastStyle], [{ palette: "classic", dark: false }, {}]);
-runPrePaint(savedCustom({ theme: "light", customTokens: { light: { ink: "red;x", "bad key!": "#000000", paper: "#ffffff" }, dark: {} } }));
-check("pre-paint custom: only clean keys and hex values", lastStyle, { "--paper": "#ffffff", "color-scheme": "light" });
+runPrePaint(savedCustom({ theme: "light", customTokens: { light: { ink: "red;x", "bad key!": "#000000", "evil-name": "#000000", whisper: "#000000", paper: "#ffffff" }, dark: {} } }));
+check("pre-paint custom: only known token names and hex values", lastStyle, { "--paper": "#ffffff", ...extras(false), "color-scheme": "light" });
+check("pre-paint: browser bar ignores a bad Custom background", [runPrePaint(savedCustom({ theme: "light", customTokens: { light: { ...all.light, paper: "red" }, dark: all.dark } })), lastThemeColor], [{ palette: "custom", dark: false }, pageColor("classic", false)]);
+check("pageColor: a bad Custom background falls back", pageColor("custom", true, { light: { paper: "#ffffff" }, dark: { paper: "#000;x" } }), pageColor("classic", true));
+check("pageColor: a good Custom background", pageColor("custom", true, { light: { paper: "#ffffff" }, dark: { paper: "#101010" } }), "#101010");
 check("pre-paint: a preset sets nothing inline", [runPrePaint('{"uiPalette":"warm"}'), lastStyle], [{ palette: "warm", dark: false }, {}]);
 check("pre-paint string: custom tokens inline", /setProperty\("--"\+k/.test(THEME_INIT_SCRIPT), true);
 // globals.css shows the tradition dots and tiles with Custom too

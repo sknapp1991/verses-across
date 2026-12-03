@@ -11,17 +11,20 @@
  *    changes too, live: while the editor is open it owns <html>'s look (custom-look.ts); the editor's own controls keep
  *    the colours they had when it opened, so they stay readable whatever is picked.
  *  - A readability check of the key pairs with a one-tap "Fix contrast"; saving is allowed, with one warning first.
- *  - Cancel, Esc or tapping outside puts everything back; only Save keeps it. Reset goes back to what was saved;
+ *  - Cancel, Esc or tapping outside puts everything back (Esc and outside ask "Discard changes?" first when anything
+ *    changed); only Save keeps it. Reset goes back to what was saved;
  *    Delete removes the custom colours (Warm comes back if Custom was on).
  * Mounted once in the root layout; opened from the Colours control (controls.tsx).
  */
-import { useDeferredValue, useEffect, useId, useMemo, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import {
+  checkSet,
   checkTokens,
   DEFAULT_CUSTOM,
   deriveCore,
   deriveTokens,
   fixContrast,
+  isDarkPage,
   isHex,
   parseHexInput,
   PICK_KEYS,
@@ -35,7 +38,7 @@ import {
   type Tokens,
 } from "@/lib/custom-palette";
 import { isPresetPalette } from "@/lib/palette";
-import { deleteCustomPalette, getSettings, setCustomPalette, themeIsDark, useSettings } from "@/lib/settings";
+import { deleteCustomPalette, getSettings, setCustomPalette, settingsSaveWorks, themeIsDark, useSettings } from "@/lib/settings";
 import { applyCustomLook, setColourEditorOpen } from "@/lib/custom-look";
 import { pageColor, setThemeColor } from "@/lib/theme-color";
 import { CheckIcon, MenuIcon, NoteIcon, SearchIcon } from "./icons";
@@ -66,20 +69,28 @@ function applySavedLook() {
   root.setAttribute("data-palette", s.uiPalette);
   if (s.uiAccent === "auto" || s.uiPalette === "custom") root.removeAttribute("data-accent");
   else root.setAttribute("data-accent", s.uiAccent);
-  applyCustomLook(s.uiPalette === "custom" && s.customTokens ? s.customTokens[dark ? "dark" : "light"] : null, dark);
+  applyCustomLook(s.uiPalette === "custom" && s.customTokens ? s.customTokens[dark ? "dark" : "light"] : null); // (its own page sets the dark class)
   setThemeColor(pageColor(s.uiPalette, dark, s.customTokens));
 }
 
+/** Whether the open editor has changes that aren't saved (Esc and tapping outside ask first then). */
+let editorDirty = false;
+
 export function CustomColoursHost() {
   const isOpen = useSyncExternalStore(subscribe, () => open, () => false);
+  const [asking, setAsking] = useState(false);
   const close = () => {
+    setAsking(false);
     if (!open) return;
     setOpen(false);
+    editorDirty = false;
     applySavedLook();
   };
+  // Esc or a tap outside: with unsaved changes, "Discard changes?" in the editor (not a browser confirm box)
+  const dismiss = () => (editorDirty ? setAsking(true) : close());
   return (
-    <Modal open={isOpen} onClose={close} variant="full" label="Custom colours" noSwipe>
-      <Editor onClose={close} />
+    <Modal open={isOpen} onClose={close} onDismiss={dismiss} variant="full" label="Custom colours" noSwipe>
+      <Editor onClose={close} asking={asking} onKeepEditing={() => setAsking(false)} />
     </Modal>
   );
 }
@@ -104,7 +115,7 @@ function startingPalette(): CustomPalette {
   return isPresetPalette(s.uiPalette) ? presetPalette(s.uiPalette) : DEFAULT_CUSTOM;
 }
 
-function Editor({ onClose }: { onClose: () => void }) {
+function Editor({ onClose, asking, onKeepEditing }: { onClose: () => void; asking: boolean; onKeepEditing: () => void }) {
   const [chrome] = useState(currentVars);
   const [saved] = useState(startingPalette);
   const [palette, setPalette] = useState<CustomPalette>(saved);
@@ -114,26 +125,61 @@ function Editor({ onClose }: { onClose: () => void }) {
   });
   const [warned, setWarned] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [fixing, setFixing] = useState(false);
+  const [fixNote, setFixNote] = useState(false);
+  const [canSave] = useState(settingsSaveWorks);
+  const deleteRef = useRef<HTMLButtonElement>(null);
+  const keepRef = useRef<HTMLButtonElement>(null);
+  const modeRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const hasSaved = !!useSettings().customPalette;
   const set = useDeferredValue(palette[mode]);
   const tokens = useMemo(() => deriveTokens(set), [set]);
   const results = useMemo(() => checkTokens(tokens), [tokens]);
   const fails = results.filter((r) => !r.pass);
   const other = mode === "light" ? "dark" : "light";
-  const otherFails = useMemo(() => checkTokens(deriveCore(palette[other])).filter((r) => !r.pass), [palette, other]);
+  const otherSet = palette[other];
+  const otherFails = useMemo(() => checkTokens(deriveCore(otherSet)).filter((r) => !r.pass), [otherSet]);
+  const dirty = JSON.stringify(palette) !== JSON.stringify(saved);
+  useEffect(() => {
+    editorDirty = dirty;
+  }, [dirty]);
+  useEffect(() => {
+    if (confirmDelete) deleteRef.current?.focus();
+  }, [confirmDelete]);
+  useEffect(() => {
+    if (asking) keepRef.current?.focus();
+  }, [asking]);
 
-  // the page behind follows, live
+  // the page behind follows, live (the dark class follows the edited set's own Background: applyCustomLook)
   useEffect(() => {
     const root = document.documentElement;
     root.setAttribute("data-palette", "custom");
     root.removeAttribute("data-accent");
-    root.classList.toggle("dark", mode === "dark");
-    applyCustomLook(tokens, mode === "dark");
+    applyCustomLook(tokens);
     setThemeColor(tokens.paper);
-  }, [tokens, mode]);
+  }, [tokens]);
+
+  // "Fix contrast": "Fixing…" paints first, then the search runs outside React's state update; if the set changed in
+  // the meantime the result is dropped
+  const fix = () => {
+    setWarned(false);
+    setFixNote(false);
+    setFixing(true);
+    const which = mode;
+    const from = palette[which];
+    requestAnimationFrame(() =>
+      window.setTimeout(() => {
+        const fixed = fixContrast(from);
+        setPalette((p) => (p[which] === from ? { ...p, [which]: fixed } : p));
+        setFixing(false);
+        setFixNote(checkSet(fixed).some((r) => !r.pass));
+      }, 0),
+    );
+  };
 
   const pick = (k: PickKey, v: string) => {
     setWarned(false);
+    setFixNote(false);
     setPalette((p) => ({ ...p, [mode]: { ...p[mode], [k]: v } }));
   };
   const save = () => {
@@ -141,13 +187,13 @@ function Editor({ onClose }: { onClose: () => void }) {
       setWarned(true);
       return;
     }
-    setCustomPalette(palette);
+    setCustomPalette(palette, window.matchMedia("(prefers-color-scheme: dark)").matches); // (keeps the reader's light or dark)
     onClose();
   };
   const modeId = useId();
 
   return (
-    <div style={chrome} className="flex h-full flex-col bg-panel text-ink">
+    <div style={chrome} className="flex h-full flex-col bg-panel pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] text-ink">
       <header className="flex items-center gap-2 border-b border-line px-2 py-1.5 pt-[max(0.375rem,env(safe-area-inset-top))]">
         <button type="button" onClick={onClose} className="min-h-11 rounded-lg px-3 text-sm text-muted hover:bg-raised hover:text-ink">
           Cancel
@@ -159,11 +205,23 @@ function Editor({ onClose }: { onClose: () => void }) {
           {warned ? "Save anyway" : "Save"}
         </button>
       </header>
+      {asking && (
+        <div role="alertdialog" aria-label="Discard changes?" className="flex flex-wrap items-center gap-2 border-b border-line bg-raised px-3 py-2 text-sm">
+          <span className="flex-1 font-medium">Discard changes?</span>
+          <button ref={keepRef} type="button" onClick={onKeepEditing} className="min-h-11 rounded-lg border border-line px-3 hover:bg-panel">
+            Keep editing
+          </button>
+          <button type="button" onClick={onClose} className="min-h-11 rounded-lg bg-red-600/90 px-3 font-medium text-white hover:bg-red-600">
+            Discard
+          </button>
+        </div>
+      )}
+      {!canSave && <p className="border-b border-line px-3 py-1.5 text-xs text-muted">Saved for this visit only: this browser isn&apos;t letting the site keep settings.</p>}
 
       <div className="min-h-0 flex-1 overflow-y-auto desk:grid desk:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] desk:grid-rows-[minmax(0,1fr)] desk:overflow-hidden">
         {/* the preview: on phones first (at the top, where a colour picker sheet leaves it visible), sticky while scrolling */}
         <div className="sticky top-0 z-10 max-h-[46dvh] overflow-y-auto border-b border-line desk:static desk:order-2 desk:max-h-none desk:border-b-0 desk:border-l">
-          <LookPreview tokens={tokens} dark={mode === "dark"} />
+          <LookPreview tokens={tokens} />
         </div>
 
         <div className="space-y-4 p-3 desk:order-1 desk:overflow-y-auto">
@@ -174,13 +232,25 @@ function Editor({ onClose }: { onClose: () => void }) {
               Editing
             </span>
             <div role="radiogroup" aria-labelledby={modeId} className="grid grid-cols-2 gap-1 rounded-xl border border-line bg-raised p-0.5">
-              {(["light", "dark"] as const).map((m) => (
+              {(["light", "dark"] as const).map((m, i) => (
                 <button
                   key={m}
+                  ref={(el) => {
+                    modeRefs.current[i] = el;
+                  }}
                   type="button"
                   role="radio"
                   aria-checked={mode === m}
+                  tabIndex={mode === m ? 0 : -1}
                   onClick={() => setMode(m)}
+                  onKeyDown={(e) => {
+                    // (one tab stop; the arrow keys move and pick, like RadioPills in controls.tsx)
+                    if (!["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(e.key)) return;
+                    e.preventDefault();
+                    const n = 1 - i;
+                    setMode(n ? "dark" : "light");
+                    modeRefs.current[n]?.focus();
+                  }}
                   className={`min-h-11 rounded-[0.6rem] text-sm ${mode === m ? "bg-panel font-semibold text-ink shadow-sm ring-1 ring-line" : "text-muted hover:text-ink"}`}
                 >
                   {m === "light" ? "Light" : "Dark"}
@@ -196,10 +266,7 @@ function Editor({ onClose }: { onClose: () => void }) {
             ))}
           </div>
 
-          <Readability fails={fails} otherFails={otherFails} otherName={other === "dark" ? "Dark" : "Light"} warned={warned} onFix={() => {
-            setWarned(false);
-            setPalette((p) => ({ ...p, [mode]: fixContrast(p[mode]) }));
-          }} onFixOther={() => {
+          <Readability fails={fails} otherFails={otherFails} otherName={other === "dark" ? "Dark" : "Light"} warned={warned} fixing={fixing} fixNote={fixNote} onFix={fix} onFixOther={() => {
             setWarned(false);
             setMode(other);
           }} />
@@ -213,6 +280,7 @@ function Editor({ onClose }: { onClose: () => void }) {
                   type="button"
                   onClick={() => {
                     setWarned(false);
+                    setFixNote(false);
                     setPalette(presetPalette(id));
                   }}
                   className="flex min-h-11 items-center gap-1.5 rounded-lg border border-line bg-raised px-2.5 text-sm hover:border-accent"
@@ -232,6 +300,7 @@ function Editor({ onClose }: { onClose: () => void }) {
               type="button"
               onClick={() => {
                 setWarned(false);
+                setFixNote(false);
                 setPalette(saved);
               }}
               className="min-h-11 rounded-lg border border-line px-3 text-sm hover:bg-raised"
@@ -243,6 +312,7 @@ function Editor({ onClose }: { onClose: () => void }) {
                 <span className="flex flex-wrap items-center gap-2 text-sm">
                   Delete your custom colours?
                   <button
+                    ref={deleteRef}
                     type="button"
                     onClick={() => {
                       deleteCustomPalette();
@@ -316,6 +386,8 @@ function Readability({
   otherFails,
   otherName,
   warned,
+  fixing,
+  fixNote,
   onFix,
   onFixOther,
 }: {
@@ -323,6 +395,8 @@ function Readability({
   otherFails: { label: string }[];
   otherName: string;
   warned: boolean;
+  fixing: boolean;
+  fixNote: boolean;
   onFix: () => void;
   onFixOther: () => void;
 }) {
@@ -335,10 +409,14 @@ function Readability({
             {fails.length > 1 && <span className="font-normal text-muted"> and {fails.length - 1} more</span>}
           </p>
           {fails.length > 1 && <p className="text-xs text-muted">{fails.map((f) => f.label).join(", ")}</p>}
-          <button type="button" onClick={onFix} className="min-h-11 rounded-lg bg-accent px-3 text-sm font-semibold text-accent-ink hover:opacity-90">
-            Fix contrast
+          <button type="button" onClick={onFix} disabled={fixing} className="min-h-11 rounded-lg bg-accent px-3 text-sm font-semibold text-accent-ink hover:opacity-90 disabled:opacity-70">
+            {fixing ? "Fixing…" : "Fix contrast"}
           </button>
-          <p className="text-xs text-faint">Makes the colour at fault a little lighter or darker, keeping its colour, until it&apos;s easy to read.</p>
+          {fixNote ? (
+            <p className="text-sm font-medium">Couldn&apos;t fully fix: try a different colour.</p>
+          ) : (
+            <p className="text-xs text-faint">Makes the colour at fault a little lighter or darker, keeping its colour, until it&apos;s easy to read.</p>
+          )}
         </>
       ) : (
         <p className="flex items-center gap-1.5 text-sm font-semibold">
@@ -373,9 +451,9 @@ const TRAD_ROWS: { name: string; hue: string; count: string }[] = [
  * Every place the look's colours show, at real size, with the classes the app uses (bg-paper, text-accent, …). The
  * edited tokens are set on this box itself (both --x and --color-x), so it shows the mode being edited exactly.
  */
-function LookPreview({ tokens, dark }: { tokens: Tokens; dark: boolean }) {
+function LookPreview({ tokens }: { tokens: Tokens }) {
   const vars = useMemo(() => tokenVars(tokens, true) as CSSProperties, [tokens]);
-  const sc: CSSProperties = { ...vars, colorScheme: dark ? "dark" : "light" };
+  const sc: CSSProperties = { ...vars, colorScheme: isDarkPage(tokens.paper) ? "dark" : "light" }; // (the set's own page decides)
   return (
     // (a picture of the look: nothing in it is a real control, so screen readers skip it)
     <div style={sc} className="bg-paper text-ink" aria-hidden="true">

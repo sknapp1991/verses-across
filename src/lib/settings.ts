@@ -10,7 +10,7 @@ import { touch } from "./stamps";
 import { deviceMode, startMode, type OpenOn, type UiMode } from "./simple-home";
 import { coloursNewsDue, paletteForcesDark, startAccent, startPalette, type UiAccent, type UiPalette } from "./palette";
 import { cleanChoice, scripturesCardDue } from "./my-scriptures";
-import { cleanCustomPalette, cleanCustomTokens, deriveAll, type CustomPalette, type CustomTokens } from "./custom-palette";
+import { cleanCustomPalette, cleanCustomTokens, CUSTOM_TOKENS_V, deriveAll, type CustomPalette, type CustomTokens } from "./custom-palette";
 
 export type ViewMode = "column" | "stacked";
 export type Theme = "light" | "dark" | "system";
@@ -181,6 +181,8 @@ export type Settings = {
   customPalette: CustomPalette | null;
   /** Every token derived from customPalette, light and dark, kept beside it so the pre-paint script only copies it. */
   customTokens: CustomTokens | null;
+  /** Which version of the derivation made customTokens (custom-palette.ts CUSTOM_TOKENS_V): older ones are derived again. */
+  customTokensV: number;
   /** The one-time "New: choose your colours" card (colours-news.tsx) has been seen or isn't for this reader. Per device. */
   coloursNewsSeen: boolean;
   /**
@@ -278,6 +280,7 @@ const DEFAULTS: Settings = {
   uiAccent: "auto",
   customPalette: null,
   customTokens: null,
+  customTokensV: CUSTOM_TOKENS_V,
   coloursNewsSeen: true,
   myScriptures: [],
   scripturesAsked: true,
@@ -302,14 +305,18 @@ function firstVisitMode(): UiMode {
 
 /**
  * The look and Custom's colours from saved settings: the picks are validated strictly; the stored tokens are used when
- * every one is valid, else derived again from the picks. Custom without valid picks falls back to Classic (as the
- * pre-paint script does when the tokens are missing).
+ * every one is valid and they come from this version of the derivation (customTokensV), else they are derived again
+ * from the picks (and saved, see snapshot). Custom without valid picks falls back to Classic (as the pre-paint script
+ * does, palette.ts startPalette).
  */
-function readCustom(p: Partial<Settings>): Pick<Settings, "uiPalette" | "customPalette" | "customTokens"> {
+let tokensStale = false;
+function readCustom(p: Partial<Settings>): Pick<Settings, "uiPalette" | "customPalette" | "customTokens" | "customTokensV"> {
   const customPalette = cleanCustomPalette(p.customPalette);
-  const customTokens = customPalette ? (cleanCustomTokens(p.customTokens) ?? deriveAll(customPalette)) : null;
+  const stored = customPalette && p.customTokensV === CUSTOM_TOKENS_V ? cleanCustomTokens(p.customTokens) : null;
+  const customTokens = customPalette ? (stored ?? deriveAll(customPalette)) : null;
+  tokensStale = !!customPalette && !stored;
   const uiPalette = startPalette(p);
-  return { uiPalette: uiPalette === "custom" && !customPalette ? "classic" : uiPalette, customPalette, customTokens };
+  return { uiPalette: uiPalette === "custom" && !customPalette ? "classic" : uiPalette, customPalette, customTokens, customTokensV: CUSTOM_TOKENS_V };
 }
 
 let current: Settings | null = null;
@@ -393,8 +400,30 @@ function read(): Settings {
 }
 
 function snapshot() {
-  if (!current) current = read();
+  if (!current) {
+    current = read();
+    if (tokensStale) saveCurrent(); // (Custom's tokens were derived again: save them, so the next first paint has them)
+  }
   return current;
+}
+
+function saveCurrent() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+  } catch {
+    /* private mode / storage full: keep in memory */
+  }
+}
+/** Whether settings can be saved on this device (false: storage blocked or full, so they last for this visit only). */
+export function settingsSaveWorks(): boolean {
+  try {
+    const k = `${STORAGE_KEY}:probe`;
+    localStorage.setItem(k, "1");
+    localStorage.removeItem(k);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /** Current settings, read straight from the store (use inside effects/handlers, not for rendering). */
@@ -408,11 +437,7 @@ export const SYNCED_SETTINGS = ["versions", "setups", "activeSetup", "palette", 
 export function updateSettings(patch: Partial<Settings>, fromSync = false) {
   current = { ...snapshot(), ...patch };
   if (!fromSync && SYNCED_SETTINGS.some((k) => k in patch)) touch("settings");
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
-  } catch {
-    /* private mode / storage full: keep in memory */
-  }
+  saveCurrent();
   listeners.forEach((l) => l());
 }
 
@@ -421,9 +446,22 @@ export function setPalette(uiPalette: UiPalette) {
   updateSettings({ uiPalette, coloursNewsSeen: true });
 }
 
-/** Saves the Custom look's colours (and their derived tokens) and switches to it. */
-export function setCustomPalette(customPalette: CustomPalette) {
-  updateSettings({ customPalette, customTokens: deriveAll(customPalette), uiPalette: "custom", coloursNewsSeen: true });
+/**
+ * Saves the Custom look's colours (and their derived tokens) and switches to it. The reader stays on the light or dark
+ * they were seeing: leaving Night (always dark) with the setting on light or system-light would otherwise flip the
+ * page to light, so the setting becomes dark then. `osDark`: whether the device is dark now.
+ */
+export function setCustomPalette(customPalette: CustomPalette, osDark = false) {
+  const s = snapshot();
+  const keepDark = themeIsDark(s.theme, osDark, s.uiPalette) && !themeIsDark(s.theme, osDark, "custom");
+  updateSettings({
+    customPalette,
+    customTokens: deriveAll(customPalette),
+    customTokensV: CUSTOM_TOKENS_V,
+    uiPalette: "custom",
+    coloursNewsSeen: true,
+    ...(keepDark ? { theme: "dark" as const } : {}),
+  });
 }
 /** Deletes the Custom look's colours; if Custom was on, the look goes back to Warm. */
 export function deleteCustomPalette() {

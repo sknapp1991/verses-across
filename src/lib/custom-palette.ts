@@ -33,6 +33,18 @@ export const TOKEN_KEYS: readonly string[] = [
 /** The tokens globals.css maps to Tailwind colours (--color-*: var(--*)), so a scoped preview sets those too. */
 export const COLOR_MAPPED = ["paper", "panel", "raised", "ink", "muted", "faint", "line", "accent", "accent-ink", "accent-soft", "trad", "trad-soft", "heard", "accent-text", "glow", "glow-soft"];
 export type Tokens = Record<string, string>;
+/**
+ * The derivation's version, stored beside the tokens (settings.ts customTokensV). Bump it when deriveTokens changes:
+ * saved tokens from an older version are derived again from the picks on load (the pre-paint script still shows the
+ * old ones for that first paint, which are valid colours, just from the older rules).
+ */
+export const CUSTOM_TOKENS_V = 1;
+/** Group chat colours that globals.css sets per light/dark (:root and .dark), not per look: Custom sets them from its
+ * own page, so a dark "light" set gets the dark ones. */
+export const PAGE_EXTRAS = {
+  light: { whisper: "#b0236e", "name-l": "36%" },
+  dark: { whisper: "#f472b6", "name-l": "70%" },
+} as const;
 export interface CustomTokens {
   light: Tokens;
   dark: Tokens;
@@ -159,23 +171,23 @@ export function deriveTokens(set: CustomSet): Tokens {
   const P = hexToOklch(t.paper);
   const C = dark ? 0.1 : 0.13;
   const softL = clampL(P[0] + (dark ? 0.105 : -0.026));
-  const softOf = (h: number, cc: number) => hex([softL, cc === C ? 0.032 : 0.012, h]);
-  const onOf = (h: number) => (dark ? hex([0.2, 0.04, h]) : "#ffffff");
-  const okHue = (h: number, cc: number) => (x: string) => passes(x, [...surf, softOf(h, cc)], TEXT) && contrast(onOf(h), x) >= TEXT;
-  // one shared lightness (the strictest hue's) so no tradition looks heavier than another, as in the preset looks
-  const each = HUE_NAMES.map((n) => {
-    const { h, chroma } = HUE_ANGLES[n];
-    return lum(solveSafe(h, chroma ?? C, toward, okHue(h, chroma ?? C)));
-  });
-  const target = dark ? Math.max(...each) : Math.min(...each);
-  for (const n of HUE_NAMES) {
+  // each hue's tint, label colour and check, worked out once per hue (not once per candidate the solver tries)
+  const hues = HUE_NAMES.map((n) => {
     const { h, chroma } = HUE_ANGLES[n];
     const cc = chroma ?? C;
+    const soft = hex([softL, cc === C ? 0.032 : 0.012, h]);
+    const on = dark ? hex([0.2, 0.04, h]) : "#ffffff";
+    const against = [...surf, soft];
+    return { n, h, cc, soft, on, ok: (x: string) => passes(x, against, TEXT) && contrast(on, x) >= TEXT };
+  });
+  // one shared lightness (the strictest hue's) so no tradition looks heavier than another, as in the preset looks
+  const each = hues.map(({ h, cc, ok }) => lum(solveSafe(h, cc, toward, ok)));
+  const target = dark ? Math.max(...each) : Math.min(...each);
+  for (const { n, h, cc, soft, on, ok } of hues) {
     // the first lightness at least as far from the page as the shared one that passes for this hue
-    const x = solveSafe(h, cc, toward, (y) => (dark ? lum(y) >= target - 1e-9 : lum(y) <= target + 1e-9) && okHue(h, cc)(y));
-    t[`t-${n}`] = x;
-    t[`t-${n}-soft`] = softOf(h, cc);
-    t[`t-${n}-on`] = onOf(h);
+    t[`t-${n}`] = solveSafe(h, cc, toward, (y) => (dark ? lum(y) >= target - 1e-9 : lum(y) <= target + 1e-9) && ok(y));
+    t[`t-${n}-soft`] = soft;
+    t[`t-${n}-on`] = on;
   }
   return Object.fromEntries(TOKEN_KEYS.map((k) => [k, t[k]])); // (in the CSS blocks' order)
 }
@@ -254,17 +266,37 @@ function culprits(r: CheckResult, set: CustomSet): PickKey[] {
   }
 }
 
-/** The smallest lightness step (either way, hue kept) that makes `ok` true, or null. */
+/**
+ * The smallest lightness step (either way, hue kept) that makes `ok` true, or null. Steps are 0.01 of lightness; each
+ * direction is searched coarsely (every 8th step) to find the first passing step, then bisected inside that stretch,
+ * so a pick costs about 30 checks instead of 200. The closer of the two directions wins (lighter on a tie).
+ */
 function nudge(s: CustomSet, key: PickKey, ok: (cand: CustomSet) => boolean): CustomSet | null {
   const [L, C, h] = hexToOklch(s[key]);
-  for (let step = 1; step <= 100; step++)
-    for (const dir of [1, -1]) {
-      const nl = L + dir * step * 0.01;
-      if (nl < 0 || nl > 1) continue;
-      const cand = { ...s, [key]: hex([nl, C, h]) };
-      if (ok(cand)) return cand;
+  const at = (dir: number, step: number) => ({ ...s, [key]: hex([L + dir * step * 0.01, C, h]) });
+  const COARSE = 8;
+  const first = (dir: number): number | null => {
+    const max = Math.floor((dir > 0 ? 1 - L : L) * 100 + 1e-9); // steps that stay inside 0..1
+    if (max < 1) return null;
+    let lo = 0; // a step known not to pass (0 = the colour as it is)
+    for (let hi = Math.min(COARSE, max); ; hi = Math.min(hi + COARSE, max)) {
+      if (ok(at(dir, hi))) {
+        // the first passing step in (lo, hi]: bisect (it passes at hi)
+        while (hi - lo > 1) {
+          const mid = (lo + hi) >> 1;
+          if (ok(at(dir, mid))) hi = mid;
+          else lo = mid;
+        }
+        return hi;
+      }
+      if (hi === max) return null;
+      lo = hi;
     }
-  return null;
+  };
+  const up = first(1);
+  const down = first(-1);
+  if (up !== null && (down === null || up <= down)) return at(1, up);
+  return down !== null ? at(-1, down) : null;
 }
 
 /**
@@ -320,7 +352,9 @@ export function tokenVars(t: Tokens, withColorNames = false): Record<string, str
 /**
  * For the pre-paint script: a statement that copies the saved tokens for the mode onto <html> (inline custom
  * properties win over every look's CSS block) and sets the colour scheme. `s` names the parsed settings and `d` the
- * dark boolean. Each key and value is checked before it is applied. Keep alike with custom-look.ts applyCustomLook.
+ * dark boolean, which only picks the set: whether the page shows dark (the dark class, color-scheme, the group chat
+ * colours) follows the set's own Background (isDarkPage), so a dark "light" set gets the dark rules. Only the known
+ * token names are applied, each value strictly #rrggbb. Keep alike with custom-look.ts applyCustomLook.
  */
 export const customTokensJs = (s: string, d: string) =>
-  `var ct=${s}.customTokens&&${s}.customTokens[${d}?"dark":"light"],cs=document.documentElement.style;if(ct){for(var k in ct)if(/^[a-z0-9-]{3,20}$/.test(k)&&/^#[0-9a-f]{6}$/.test(ct[k]))cs.setProperty("--"+k,ct[k]);cs.colorScheme=${d}?"dark":"light"}`;
+  `var ct=${s}.customTokens&&${s}.customTokens[${d}?"dark":"light"],cs=document.documentElement.style,hx=/^#[0-9a-f]{6}$/;if(ct){for(var k in ct)if(${JSON.stringify(TOKEN_KEYS)}.indexOf(k)>=0&&hx.test(ct[k]))cs.setProperty("--"+k,ct[k]);var pd=${d};if(hx.test(ct.paper)){var pl=0;for(var i=0;i<3;i++){var v=parseInt(ct.paper.substr(1+2*i,2),16)/255;pl+=(v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4))*[0.2126,0.7152,0.0722][i]}pd=1.05/(pl+0.05)>(pl+0.05)/0.05}document.documentElement.classList.toggle("dark",pd);var px=pd?${JSON.stringify(PAGE_EXTRAS.dark)}:${JSON.stringify(PAGE_EXTRAS.light)};for(var e in px)cs.setProperty("--"+e,px[e]);cs.colorScheme=pd?"dark":"light"}`;

@@ -34,6 +34,18 @@ const hasCustomTokens = (v: unknown) => {
   const t = v as { light?: unknown; dark?: unknown } | null | undefined;
   return !!t && typeof t === "object" && !!t.light && typeof t.light === "object" && !!t.dark && typeof t.dark === "object";
 };
+/** The five picks' names (custom-palette.ts PICK_KEYS; kept here too so this file stays free of the colour maths). */
+const PICKS = ["paper", "ink", "accent", "panel", "glow"];
+/** Whether saved settings carry Custom's five picks for light and dark, each strictly #rrggbb (settings.ts readCustom
+ * drops Custom without them, as custom-palette.ts cleanCustomPalette does). */
+const hasCustomPicks = (v: unknown) => {
+  const c = v as Record<string, unknown> | null | undefined;
+  if (!c || typeof c !== "object") return false;
+  return ["light", "dark"].every((m) => {
+    const x = c[m] as Record<string, unknown> | null | undefined;
+    return !!x && typeof x === "object" && PICKS.every((k) => typeof x[k] === "string" && /^#[0-9a-f]{6}$/.test(x[k] as string));
+  });
+};
 /** Night is always dark: the light/dark choice is ignored while it is on. */
 export const paletteForcesDark = (p: UiPalette | null | undefined) => p === "night";
 
@@ -42,10 +54,10 @@ export const paletteForcesDark = (p: UiPalette | null | undefined) => p === "nig
  * device (a first visit: Warm). Saved settings without a palette are from before palettes existed (Dec 1): that
  * reader keeps the look they know (Classic). A saved palette always wins.
  */
-export function startPalette(saved: { uiPalette?: unknown; customTokens?: unknown } | null): UiPalette {
+export function startPalette(saved: { uiPalette?: unknown; customTokens?: unknown; customPalette?: unknown } | null): UiPalette {
   if (!saved) return "warm";
-  // Custom needs its saved tokens; without them (a broken save) the look falls back to Classic, as for junk
-  if (saved.uiPalette === "custom") return hasCustomTokens(saved.customTokens) ? "custom" : "classic";
+  // Custom needs its saved tokens and valid picks; without them (a broken save) the look falls back to Classic, as for junk
+  if (saved.uiPalette === "custom") return hasCustomTokens(saved.customTokens) && hasCustomPicks(saved.customPalette) ? "custom" : "classic";
   return isUiPalette(saved.uiPalette) ? saved.uiPalette : "classic";
 }
 /**
@@ -53,7 +65,7 @@ export function startPalette(saved: { uiPalette?: unknown; customTokens?: unknow
  * string (null on a first visit), `s` the parsed settings. Keep it alike with startPalette (the test runs both).
  */
 export const startPaletteJs = (raw: string, s: string) =>
-  `(${raw}?(${s}.uiPalette==="custom"?(${s}.customTokens&&typeof ${s}.customTokens=="object"&&${s}.customTokens.light&&typeof ${s}.customTokens.light=="object"&&${s}.customTokens.dark&&typeof ${s}.customTokens.dark=="object"?"custom":"classic"):${JSON.stringify(PRESET_PALETTES)}.indexOf(${s}.uiPalette)>=0?${s}.uiPalette:"classic"):"warm")`;
+  `(${raw}?(${s}.uiPalette==="custom"?(${s}.customTokens&&typeof ${s}.customTokens=="object"&&${s}.customTokens.light&&typeof ${s}.customTokens.light=="object"&&${s}.customTokens.dark&&typeof ${s}.customTokens.dark=="object"&&(function(c){if(!c||typeof c!="object")return!1;for(var m=0;m<2;m++){var x=c[m?"dark":"light"];if(!x||typeof x!="object")return!1;for(var i=0;i<${PICKS.length};i++){var v=x[${JSON.stringify(PICKS)}[i]];if(typeof v!="string"||!/^#[0-9a-f]{6}$/.test(v))return!1}}return!0})(${s}.customPalette)?"custom":"classic"):${JSON.stringify(PRESET_PALETTES)}.indexOf(${s}.uiPalette)>=0?${s}.uiPalette:"classic"):"warm")`;
 
 /* ---------- accents ---------- */
 

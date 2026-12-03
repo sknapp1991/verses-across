@@ -51,7 +51,7 @@ function useThemeSync() {
       if (colourEditorOpen()) return; // (the Custom colours editor owns the look while it is open)
       const dark = themeIsDark(theme, mq.matches, uiPalette);
       document.documentElement.classList.toggle("dark", dark);
-      applyCustomLook(uiPalette === "custom" && customTokens ? customTokens[dark ? "dark" : "light"] : null, dark);
+      applyCustomLook(uiPalette === "custom" && customTokens ? customTokens[dark ? "dark" : "light"] : null); // (its own page sets the dark class)
       setThemeColor(pageColor(uiPalette, dark, customTokens));
     };
     apply();

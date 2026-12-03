@@ -12,8 +12,12 @@ export function Modal({
   variant,
   label,
   noSwipe = false,
+  onDismiss,
   children,
 }: {
+  /** Esc and tapping outside call this instead of closing (it decides, e.g. "Discard changes?"); ✕ buttons and the
+   * content's own controls still use onClose. */
+  onDismiss?: () => void;
   /** No swipe-down-to-close (the content handles dragging itself, e.g. a resizable panel sheet). */
   noSwipe?: boolean;
   open: boolean;
@@ -49,8 +53,13 @@ export function Modal({
       aria-label={label}
       className={`${shape} bg-panel p-0 text-ink`}
       onClose={onClose}
+      onCancel={(e) => {
+        if (!onDismiss) return; // (Esc: the dialog closes itself, then onClose)
+        e.preventDefault();
+        onDismiss();
+      }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose(); // backdrop click
+        if (e.target === e.currentTarget) (onDismiss ?? onClose)(); // backdrop click
       }}
     >
       {/* Phone sheets: a small handle at the top, the usual sign that the sheet swipes down to close. */}
