@@ -24,6 +24,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chapterSchema } from "../src/lib/schema";
 import { namedEntity } from "./lib/sacred-texts";
+import { RETYPED } from "./lib/didascalia-retyped";
 
 const ROOT = path.resolve(__dirname, "..");
 const RAW = path.join(ROOT, "data", "raw", "ethiopian");
@@ -657,6 +658,7 @@ async function didascalia() {
   if (chunks.length !== 43) throw new Error(`Didascalia: ${chunks.length} chapters, expected 43`);
   const caps = capitalShare(flat);
   const chapters: Chap[] = [];
+  let retyped = 0;
   for (const [i, chunk] of chunks.entries()) {
     const ls = chunk.split("\n");
     // The title: the capitals lines at the top (up to the first line with lower-case words).
@@ -689,12 +691,24 @@ async function didascalia() {
     );
     paras = paras.map((p) => tidy(ocrWords(p, vocab, log)));
     if (invocation) paras.unshift(caseHeading(tidy(invocation), caps));
-    // The scribes' closing colophon ("Here endeth the doctrine … Wald Sdala") is unreadable in the OCR: left out.
+    // The scribes' closing colophon ("Here endeth the doctrine …") is garbled in the OCR: dropped here, retyped below.
     paras = paras.filter((p) => !/^Here endeth the doctrine/.test(p));
     paras = paras.filter((p) => /[A-Za-z]{2}/.test(p));
     if (paras.length) paras[0] = fixOpening(paras[0], vocab);
+    // Passages the OCR could not read, retyped from the page images (scripts/lib/didascalia-retyped.ts).
+    let joined = paras.join("\n");
+    for (const r of RETYPED.filter((x) => x.chapter === i + 1)) {
+      const a = joined.indexOf(r.from);
+      const b = a < 0 ? -1 : joined.indexOf(r.to, a);
+      if (a < 0 || b < 0) throw new Error(`Didascalia ${r.chapter} (p. ${r.page}): retyped passage not found: ${a < 0 ? r.from : r.to}`);
+      joined = joined.slice(0, a) + r.text + joined.slice(b + r.to.length);
+      retyped++;
+    }
+    paras = joined.split("\n").map((p) => p.trim()).filter(Boolean);
     chapters.push({ chapter: i + 1, title: caseHeading(titleText, caps) || undefined, verses: paras.map((t, j) => ({ v: String(j + 1), t })) });
   }
+  if (retyped !== RETYPED.length) throw new Error(`Didascalia: ${retyped} of ${RETYPED.length} retyped passages applied`);
+  console.log(`  ${retyped} passages retyped from the page images`);
   await ocrLog("didascalia", log);
   await writeBook("didascalia", "harden", "didascalia", chapters);
 }

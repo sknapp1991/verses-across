@@ -83,6 +83,8 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   jubilees: ["charles-jub"],
   "testament-of-our-lord": ["cooper-maclean"],
   "epistle-apostles": ["james-epap"],
+  meqabyan: ["ai-meq", "geez-meq"],
+  didascalia: ["harden"],
   mishnah: ["kulp", "mishnah-he"],
   talmud: ["davidson", "talmud-he"],
   hadith: ["hadith-ar"],

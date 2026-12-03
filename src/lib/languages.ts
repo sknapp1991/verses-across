@@ -24,6 +24,7 @@ export const LANGUAGES: Language[] = [
   { code: "sa", name: "Sanskrit", native: "संस्कृतम्", dir: "ltr" },
   { code: "zh", name: "Chinese", native: "中文", dir: "ltr" },
   { code: "pa", name: "Punjabi (Gurmukhi)", native: "ਪੰਜਾਬੀ", dir: "ltr" },
+  { code: "gez", name: "Ge'ez", native: "ግዕዝ", dir: "ltr" },
 ];
 
 export function getLanguage(code: string): Language {

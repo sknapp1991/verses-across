@@ -174,8 +174,23 @@ of the Apostles).
 - **The Epistle of the Apostles** – M. R. James, *The Apocryphal New Testament* (Oxford: Clarendon Press, 1924),
   public domain; transcription from Early Christian Writings. The Galilee discourse that opens part 2 of the Book of
   the Covenant is not included yet.
-- **The Ethiopic Didascalia** (J. M. Harden, SPCK 1920, public domain) is imported but held back from the site: its
-  OCR text has too many unreadable passages (see docs/texts-to-add.md).
+- **The Ethiopic Didascalia** – translated from the Ethiopic by J. M. Harden (London: SPCK, 1920), public domain; the
+  OCR text of the Internet Archive scan (cu31924096083336), cleaned of page heads, footnotes and OCR slips, and 66
+  passages the OCR could not read retyped by hand from the page images of the same scan
+  (`scripts/lib/didascalia-retyped.ts`, Dec 2026). In *Broader New Testament*.
+
+## Ethiopian Orthodox canon, batch 2 (Christianity, added Dec 2026, `scripts/import-meqabyan.ts`)
+
+- **1, 2 and 3 Meqabyan** (*Old Testament additions*; not the Greek 1-3 Maccabees). Ge'ez text: Beta maṣāḥǝft
+  (Universität Hamburg), "Text of the EOTC printed Bible", works LIT1819Maccab, LIT5840SecondEthioMaccabees and
+  LIT5839ThirdEthioMaccabees (github.com/BetaMasaheft/Works), **CC BY-SA 4.0**; shown as the version "Meqabyan
+  (Ge'ez)". In 19 places the digitisation read a numeral of the text as a verse number; those lines are joined again
+  with the numeral restored. English: an **AI translation** (Claude) made for Verses Across from that Ge'ez, chapter by
+  chapter, with the same verse numbers (marked "AI translation"), **CC BY-SA 4.0** as a derivative of the Ge'ez.
+  Credit: "Ge'ez text: Beta maṣāḥǝft (Universität Hamburg), CC BY-SA 4.0; English: AI translation (Claude) for
+  Verses Across, CC BY-SA 4.0". Names in their usual English forms; the unfamiliar ones are listed in each book's
+  chapter 1 note (Tsirutsaydan, Maccabeus, Abya, Seela and Pantos, Sebelyanos, …). `scripts/check-meqabyan.ts`
+  checks the two against each other.
 
 ## Mishnah (Judaism, added Nov 2026)
 

@@ -487,6 +487,12 @@ dialog.sheet[open] {
   font-size: calc(var(--reader-size) * 1.1);
   line-height: calc(var(--reader-leading, 1.65) + 0.35);
 }
+/* Ge'ez (Meqabyan): the system's Ethiopic fonts (Windows: Nyala/Ebrima; macOS/iOS: Kefa; Android: Noto). */
+.reader-text:lang(gez) {
+  font-family: "Abyssinica SIL", "Noto Serif Ethiopic", "Noto Sans Ethiopic", Nyala, Kefa, Ebrima, serif;
+  font-size: calc(var(--reader-size) * 1.05);
+  line-height: calc(var(--reader-leading, 1.65) + 0.2);
+}
 
 /* A scrolling panel inside a fixed frame (the dropdown menus): two strips in the panel's colour over its top and
    bottom 14 px, so whatever is scrolled past slides out of view softly instead of being cut off flat at the frame's
