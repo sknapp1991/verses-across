@@ -160,13 +160,13 @@ const ALL_STEPS: Step[] = [
   },
   {
     icon: <SparkIcon />,
-    title: "Ask AI about a passage",
+    title: SITE_SIDE === "library" ? "Ask about a passage" : "Ask the helper",
     advanced: true,
     body: SITE_SIDE === "library"
       ? "Ask a question about what you're reading: a character, an old word, what a chapter means. AI can be wrong, so check the text."
-      : "Ask a question about what you're reading and get an answer with verse references you can open. AI can be wrong, so check the text.",
-    where: SITE_SIDE === "library" ? "The spark button at the top, or Ask AI in a passage's menu." : "The spark button at the top, or Ask AI in a verse's menu.",
-    tryIt: { label: "Open Ask AI", go: openAi },
+      : "Ask about what you're reading, or where anything is in the app: the helper can open a chapter, a setting or a page for you and set up a reading plan. AI can be wrong, so check the text.",
+    where: SITE_SIDE === "library" ? "Ask at the top, or Ask the helper in a passage's menu." : "Ask at the top, or Ask about this verse in a verse's menu.",
+    tryIt: { label: "Open the helper", go: openAi },
   },
   {
     icon: <TrophyIcon />,
@@ -179,7 +179,7 @@ const ALL_STEPS: Step[] = [
   {
     icon: <BookIcon />,
     title: "Private by default",
-    body: "No account, no ads, no tracking. Nothing is collected unless you send it: a feedback report or a question to Ask AI. Want none of that? Private mode switches it all off, and nothing leaves your device.",
+    body: "No account, no ads, no tracking. Nothing is collected unless you send it: a feedback report or a question to the helper. Want none of that? Private mode switches it all off, and nothing leaves your device.",
     where: "Settings (the menu ☰ on a phone, or Display options at the top), then Privacy.",
     tryIt: {
       label: "Turn on Private mode",

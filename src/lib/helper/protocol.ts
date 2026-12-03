@@ -1,0 +1,105 @@
+/**
+ * The helper's wire format (src/app/api/ask/route.ts → src/lib/ai-chat.ts): one JSON object per line (NDJSON).
+ * Shared by the Worker and the browser, so it has no imports from either side.
+ *
+ *   {"t":"text","d":"…"}            a piece of the answer
+ *   {"t":"status","d":"Searching…"} what the helper is doing (a server tool is running); replaced by the next event
+ *   {"t":"action","action":{…},"line":"Opened John 3 · Spanish beside it"}
+ *                                   something for the browser to do (open a chapter, a panel…); `line` is shown, tappable to redo
+ *   {"t":"reset"}                   throw away the answer text so far (a refusal, or a fallback model starting over)
+ *   {"t":"error","d":"…"}           a plain-words error; the answer ends
+ *   {"t":"done"}                    the answer is complete
+ */
+import type { BookRef } from "../catalog";
+
+export type PanelName = "settings" | "my-study" | "plans" | "search" | "themes" | "about" | "tour" | "groups" | "articles" | "study-lab";
+export type HighlightTarget = "menu" | "home" | "search" | "listen" | "ask" | "my-study" | "plans" | "versions" | "display-options" | "settings";
+
+export type HelperAction =
+  | { kind: "open_passage"; ref: BookRef; verse?: string; versions?: string[] }
+  | { kind: "open_panel"; panel: PanelName; section?: string; query?: string }
+  | { kind: "open_page"; path: string }
+  | { kind: "create_plan"; title: string; days: { refs: BookRef[]; note?: string }[] }
+  | { kind: "highlight"; target: HighlightTarget };
+
+export type HelperEvent =
+  | { t: "text"; d: string }
+  | { t: "status"; d: string }
+  | { t: "action"; action: HelperAction; line: string }
+  | { t: "reset" }
+  | { t: "error"; d: string }
+  | { t: "done" };
+
+/** A question is at most this long (the box stops there; the Worker refuses longer). */
+export const MAX_QUESTION = 2000;
+
+export const encodeEvent =(e: HelperEvent) => JSON.stringify(e) + "\n";
+
+const str = (x: unknown): x is string => typeof x === "string";
+const isRef = (r: unknown): r is BookRef => {
+  const x = r as BookRef | null;
+  return !!x && typeof x === "object" && str(x.work) && str(x.book) && Number.isInteger(x.chapter);
+};
+/** The shape of one action (from the stream, or restored from the tab's storage), checked field by field. */
+export function isHelperAction(a: unknown): a is HelperAction {
+  if (!a || typeof a !== "object") return false;
+  const x = a as Record<string, unknown>;
+  switch (x.kind) {
+    case "open_passage":
+      return isRef(x.ref) && (x.verse === undefined || str(x.verse)) && (x.versions === undefined || (Array.isArray(x.versions) && x.versions.every(str)));
+    case "open_panel":
+      return str(x.panel) && (x.section === undefined || str(x.section)) && (x.query === undefined || str(x.query));
+    case "open_page":
+      return str(x.path);
+    case "create_plan":
+      return (
+        str(x.title) &&
+        Array.isArray(x.days) &&
+        x.days.every((d: { refs?: unknown; note?: unknown }) => !!d && Array.isArray(d.refs) && d.refs.every(isRef) && (d.note === undefined || str(d.note)))
+      );
+    case "highlight":
+      return str(x.target);
+    default:
+      return false;
+  }
+}
+
+function isEvent(x: unknown): x is HelperEvent {
+  if (!x || typeof x !== "object") return false;
+  const e = x as { t?: unknown; d?: unknown; action?: unknown; line?: unknown };
+  switch (e.t) {
+    case "text":
+    case "status":
+    case "error":
+      return typeof e.d === "string";
+    case "action":
+      return isHelperAction(e.action) && typeof e.line === "string";
+    case "reset":
+    case "done":
+      return true;
+    default:
+      return false;
+  }
+}
+
+/**
+ * Splits a growing NDJSON buffer into events. Returns the events of every complete line and the unfinished rest
+ * (to prepend to the next chunk). Lines that aren't a known event are skipped, never thrown on.
+ */
+export function parseEvents(buffer: string): { events: HelperEvent[]; rest: string } {
+  const events: HelperEvent[] = [];
+  let start = 0;
+  let nl: number;
+  while ((nl = buffer.indexOf("\n", start)) >= 0) {
+    const line = buffer.slice(start, nl).trim();
+    start = nl + 1;
+    if (!line) continue;
+    try {
+      const x: unknown = JSON.parse(line);
+      if (isEvent(x)) events.push(x);
+    } catch {
+      /* not JSON: skip */
+    }
+  }
+  return { events, rest: buffer.slice(start) };
+}

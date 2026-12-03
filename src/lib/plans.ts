@@ -2,7 +2,8 @@
 /**
  * Reading plans: a scripture (or, on Library Across, a classic novel) split into daily readings. Progress is the "studied" mark on each chapter
  * (the same tick as "Mark as studied" at the end of a chapter, so it shows in My Study and the library).
- * The plans you've started (and when) are kept on this device.
+ * The plans you've started (and when) are kept on this device, and so are the reader's own plans (made by the helper,
+ * create_study_plan in src/lib/helper/tools.ts): a list of days, each with its chapters and an optional note.
  */
 import { useSyncExternalStore } from "react";
 import { booksOfWork, type BookRef } from "./catalog";
@@ -10,7 +11,17 @@ import { SITE_SIDE, type Side } from "./site";
 import { touch } from "./stamps";
 
 /** side: the site the plan's texts are on (each site offers only its own plans; scriptures when left out). */
-export type PlanDef = { id: string; name: string; blurb: string; days: number; chapters: () => BookRef[]; weights?: () => number[]; side?: Side };
+/** `fixedDays`: the reader's own plan, already split into days (with a note each); planDays uses it as it is. */
+export type PlanDef = {
+  id: string;
+  name: string;
+  blurb: string;
+  days: number;
+  chapters: () => BookRef[];
+  weights?: () => number[];
+  side?: Side;
+  fixedDays?: { refs: BookRef[]; note?: string }[];
+};
 
 const QURAN_VERSES = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6]; // prettier-ignore
 
@@ -50,6 +61,7 @@ export const PLANS: PlanDef[] = ALL_PLANS.filter((p) => (p.side ?? "scriptures")
 
 /** Split chapters into `days` readings, balancing by weight (verse counts) when given. */
 export function planDays(p: PlanDef): BookRef[][] {
+  if (p.fixedDays) return p.fixedDays.map((d) => d.refs).filter((d) => d.length);
   const ch = p.chapters();
   const w = p.weights?.() ?? ch.map(() => 1);
   const total = w.reduce((a, b) => a + b, 0);
@@ -129,6 +141,70 @@ export function recordFinished(id: string, start: number) {
     /* private mode */
   }
 }
+
+/* ---------- the reader's own plans (this device; made by the helper) ---------- */
+
+export type CustomPlan = { id: string; name: string; created: number; days: { refs: BookRef[]; note?: string }[] };
+const CUSTOM = "va-plans-custom:v1";
+let custom: CustomPlan[] | null = null;
+const NONE: CustomPlan[] = [];
+const isRef = (r: unknown): r is BookRef =>
+  !!r && typeof r === "object" && typeof (r as BookRef).work === "string" && typeof (r as BookRef).book === "string" && Number.isInteger((r as BookRef).chapter);
+function readCustom(): CustomPlan[] {
+  if (custom) return custom;
+  try {
+    const v: unknown = JSON.parse(localStorage.getItem(CUSTOM) ?? "[]");
+    custom = Array.isArray(v)
+      ? v.filter(
+          (p): p is CustomPlan =>
+            !!p && typeof p.id === "string" && typeof p.name === "string" && Array.isArray(p.days) && p.days.every((d: { refs?: unknown }) => Array.isArray(d?.refs) && d.refs.every(isRef)),
+        )
+      : [];
+  } catch {
+    custom = [];
+  }
+  return custom;
+}
+function writeCustom(next: CustomPlan[]) {
+  custom = next;
+  try {
+    localStorage.setItem(CUSTOM, JSON.stringify(next));
+  } catch {
+    /* private mode: kept for this visit */
+  }
+  subs.forEach((l) => l());
+}
+export const getCustomPlans = () => readCustom();
+export function useCustomPlans(): CustomPlan[] {
+  return useSyncExternalStore(
+    (l) => {
+      subs.add(l);
+      return () => subs.delete(l);
+    },
+    readCustom,
+    () => NONE,
+  );
+}
+/** Save a new plan of the reader's own and start it today. Returns its id. */
+export function saveCustomPlan(name: string, days: CustomPlan["days"]): string {
+  const id = `my-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  writeCustom([...readCustom(), { id, name, created: Date.now(), days }]);
+  startPlan(id);
+  return id;
+}
+export function removeCustomPlan(id: string) {
+  writeCustom(readCustom().filter((p) => p.id !== id));
+  stopPlan(id);
+}
+/** A plan of the reader's own as a PlanDef (for the Plans panel). */
+export const customPlanDef = (p: CustomPlan): PlanDef => ({
+  id: p.id,
+  name: p.name,
+  blurb: "Your own plan",
+  days: p.days.length,
+  chapters: () => p.days.flatMap((d) => d.refs),
+  fixedDays: p.days,
+});
 
 /** 0-based day number since the plan started (calendar days, local time). */
 export function dayIndex(start: number, now = Date.now()) {

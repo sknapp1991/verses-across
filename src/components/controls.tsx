@@ -668,10 +668,10 @@ export function PrivacyControl({ heading = false }: { heading?: boolean }) {
         checked={privateMode}
         onChange={(on) => updateSettings({ privateMode: on })}
         label="Private mode: nothing leaves this device"
-        hint="Turns off Ask AI, the feedback form (you get our email address instead), the anonymous reading counts, sync and study groups. Reading, listening, notes and downloads all keep working."
+        hint="Turns off the helper (Ask), the feedback form (you get our email address instead), the anonymous reading counts, sync and study groups. Reading, listening, notes and downloads all keep working."
       />
       <p className="text-xs text-faint">
-        Even with it off, nothing is collected unless you send it: a feedback report or a question to Ask AI. No account, no ads, no tracking.
+        Even with it off, nothing is collected unless you send it: a feedback report or a question to the helper. No account, no ads, no tracking.
       </p>
     </div>
   );

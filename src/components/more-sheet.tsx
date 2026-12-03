@@ -287,7 +287,7 @@ function Tiles() {
       {ai.ready && !privateMode && !simple && (
         <Tile
           icon={<SparkIcon />}
-          label="Ask AI"
+          label="Ask the helper"
           onClick={() => {
             closeSheet();
             openAi();
