@@ -13,7 +13,7 @@
  *     verse numbers) to data/texts/meqabyan/ai-meq/, with each book's glossary as chapter 1's note
  *
  * The English (data/texts/meqabyan/ai-meq/…) is an AI translation made for Verses Across from this Ge'ez, chapter by
- * chapter, with the same verse numbers; scripts/check-meqabyan.ts compares the two.
+ * chapter, with the same verse numbers; scripts/check-ethiopian-b2.ts compares the two.
  *
  * Verse numbers are kept as the XML gives them. Where a line's number is out of order (a numeral of the text read as
  * a verse number, 17 places), the line is joined to the verse before it with the numeral restored; each join is printed.

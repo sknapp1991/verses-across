@@ -1,13 +1,16 @@
 /**
- * Self-check of 1-3 Meqabyan (scripts/import-meqabyan.ts): the Ge'ez (geez-meq) against the AI translation (ai-meq).
+ * Self-check of the Ethiopian canon, batch 2: 1-3 Meqabyan (scripts/import-meqabyan.ts), the Ge'ez (geez-meq) against
+ * the AI translation (ai-meq); and (5) the same pairing for the Sinodos parts (geez-sin / ai-sin,
+ * scripts/import-sinodos.ts) and the Galilee discourse (guerrier-gal / ai-gal, scripts/import-galilee.ts).
  *
- *   npx tsx scripts/check-meqabyan.ts
+ *   npx tsx scripts/check-ethiopian-b2.ts
  *
  * 1. Same books, chapters and verse numbers in both; the expected totals (753 + 424 + 208 verses).
  * 2. No empty verse; no Ge'ez letters or digitisation marks (%, ")") left in the English.
  * 3. Verses whose English is very long or very short for their Ge'ez (a verse moved or dropped), listed to look at.
  * 4. Names in one form only (Sebelyanos, Tsirutsaydan, Maccabeus): other spellings are listed.
- * Exits 1 if 1 or 2 fail.
+ * 5. Sinodos and Galilee: same chapters and verse numbers in source and translation, no empty verse, expected totals.
+ * Exits 1 if 1, 2 or 5 fail.
  */
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
@@ -55,6 +58,29 @@ async function main() {
         if (m) odd.push(`${ref}: ${m[0]}`);
       }
     }
+  }
+  // 5. The other pairs: [work, source version, translation version, book, expected verses].
+  const PAIRS: [string, string, string, string, number][] = [
+    ["sinodos", "geez-sin", "ai-sin", "sin-asc", 72],
+    ["sinodos", "geez-sin", "ai-sin", "sin-56", 57],
+    ["sinodos", "geez-sin", "ai-sin", "sin-abt", 83],
+    ["galilee", "guerrier-gal", "ai-gal", "gal", 16],
+  ];
+  for (const [work, a, b, book, want] of PAIRS) {
+    const loadPair = async (v: string) => {
+      const dir = path.join(ROOT, "data", "texts", work, v, book);
+      const files = (await readdir(dir)).filter((f) => f.endsWith(".json")).sort((x, y) => parseInt(x) - parseInt(y));
+      return Promise.all(files.map(async (f) => JSON.parse(await readFile(path.join(dir, f), "utf8")) as Ch));
+    };
+    const src = await loadPair(a);
+    const tr = await loadPair(b);
+    const shape = (cs: Ch[]) => cs.map((c) => `${c.chapter}:${c.verses.map((v) => v.v).join(",")}`).join(" ");
+    const n = tr.reduce((s, c) => s + c.verses.length, 0);
+    if (shape(src) !== shape(tr)) errors.push(`${work}/${book}: ${a} and ${b} verse numbers differ`);
+    if (n !== want) errors.push(`${work}/${book}: ${n} verses, expected ${want}`);
+    for (const c of [...src, ...tr]) for (const v of c.verses) if (!v.t.trim()) errors.push(`${work}/${book} ${c.chapter}:${v.v}: empty verse`);
+    for (const c of tr) for (const v of c.verses) if (/[ሀ-᎟]/.test(v.t)) errors.push(`${work}/${book} ${c.chapter}:${v.v}: Ge'ez letters in the English`);
+    console.log(`${work}/${book}: ${n} verses in ${tr.length} chapter(s); ${a} and ${b} match`);
   }
   // English letters per Ge'ez syllable: typically ~3.5-5; far outside → look at the verse.
   const sorted = [...ratios].sort((a, b) => a.r - b.r);

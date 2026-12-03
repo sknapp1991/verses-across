@@ -173,7 +173,7 @@ of the Apostles).
   page heads, footnotes and OCR slips. The Ethiopic version is related to this Syriac one, not identical.
 - **The Epistle of the Apostles** – M. R. James, *The Apocryphal New Testament* (Oxford: Clarendon Press, 1924),
   public domain; transcription from Early Christian Writings. The Galilee discourse that opens part 2 of the Book of
-  the Covenant is not included yet.
+  the Covenant is its own book (batch 2, below).
 - **The Ethiopic Didascalia** – translated from the Ethiopic by J. M. Harden (London: SPCK, 1920), public domain; the
   OCR text of the Internet Archive scan (cu31924096083336), cleaned of page heads, footnotes and OCR slips, and 66
   passages the OCR could not read retyped by hand from the page images of the same scan
@@ -189,8 +189,19 @@ of the Apostles).
   chapter, with the same verse numbers (marked "AI translation"), **CC BY-SA 4.0** as a derivative of the Ge'ez.
   Credit: "Ge'ez text: Beta maṣāḥǝft (Universität Hamburg), CC BY-SA 4.0; English: AI translation (Claude) for
   Verses Across, CC BY-SA 4.0". Names in their usual English forms; the unfamiliar ones are listed in each book's
-  chapter 1 note (Tsirutsaydan, Maccabeus, Abya, Seela and Pantos, Sebelyanos, …). `scripts/check-meqabyan.ts`
+  chapter 1 note (Tsirutsaydan, Maccabeus, Abya, Seela and Pantos, Sebelyanos, …). `scripts/check-ethiopian-b2.ts`
   checks the two against each other.
+- **Sinodos, three parts** (*Broader New Testament*; the parts Horner's Statutes of the Apostles, 1904, does not
+  translate): the Canons after the Ascension (72 paragraphs: the Ascension, Pentecost and the apostles' missions, 30
+  commandments, an epilogue; close to the Syriac Teaching of the Apostles), the 56 Apostolic Canons, and the Abṭǝlis
+  (81 canons; the first of Beta maṣāḥǝft's two recensions, LIT2677ACABt1). Ge'ez: Beta maṣāḥǝft (LIT2673CanonsAscension,
+  LIT2670AC56, LIT2677ACABt1), **CC BY-SA 4.0**; English: **AI translation** (Claude) for Verses Across, **CC BY-SA
+  4.0**, same credit line as Meqabyan (`scripts/import-sinodos.ts`).
+- **The Galilee discourse** (Book of the Covenant, part 2, chapters 1-11 of the Testament in Galilee): Louis Guerrier's
+  French (with S. Grébaut), *Le Testament en Galilée de Notre-Seigneur Jésus-Christ*, Patrologia Orientalis IX, 3
+  (Paris: Firmin-Didot, 1913), public domain, put back together from the archive.org OCR text; and an **AI translation
+  from the French of Louis Guerrier (1913)** made for this site (free to share with credit). One unreadable word is
+  "[…]"; words read from damaged OCR are marked "[?]" (`scripts/import-galilee.ts`).
 
 ## Mishnah (Judaism, added Nov 2026)
 

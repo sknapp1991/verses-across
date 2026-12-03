@@ -85,6 +85,8 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   "epistle-apostles": ["james-epap"],
   meqabyan: ["ai-meq", "geez-meq"],
   didascalia: ["harden"],
+  sinodos: ["ai-sin", "geez-sin"],
+  galilee: ["ai-gal", "guerrier-gal"],
   mishnah: ["kulp", "mishnah-he"],
   talmud: ["davidson", "talmud-he"],
   hadith: ["hadith-ar"],
