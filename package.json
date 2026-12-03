@@ -37,6 +37,7 @@
     "prebuild": "node scripts/pack-if-stale.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.16.0",
     "@opennextjs/cloudflare": "1.20.15",
     "next": "16.4.4",
     "qrcode-generator": "^2.0.4",

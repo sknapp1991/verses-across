@@ -20,6 +20,7 @@
  *  - the menu rows, the Settings sections by mode and site, and the once-a-day buzz when today's dot fills
  */
 import {
+  dailyStart,
   dateLabel,
   deviceMode,
   effectiveOpenOn,
@@ -169,6 +170,18 @@ check("date label", dateLabel(tue), "Tue, Dec 1");
 check("date label, Sunday", dateLabel(sun), "Sun, Dec 6");
 check("date label, New Year's Day", dateLabel(new Date(2027, 0, 1)), "Fri, Jan 1");
 check("date label, leap day", dateLabel(new Date(2028, 1, 29)), "Tue, Feb 29");
+
+/* ---- the verse of the day: how it starts (Dec 2) ---- */
+const vod = (o: Partial<Parameters<typeof dailyStart>[0]>) => dailyStart({ hiddenToday: false, saved: null, bare: false, phone: false, simple: false, ...o });
+check("verse of the day: phone menu starts as the strip", vod({ phone: true, simple: true }), "min");
+check("verse of the day: phone in Advanced, the strip too", vod({ phone: true }), "min");
+check("verse of the day: Simple on a computer, the strip", vod({ simple: true }), "min");
+check("verse of the day: computer in Advanced, open (as before)", vod({}), "open");
+check("verse of the day: opened by the reader stays open (phone)", vod({ phone: true, simple: true, saved: "open" }), "open");
+check("verse of the day: minimized by the reader stays small (computer)", vod({ saved: "min" }), "min");
+check("verse of the day: hidden today wins", vod({ phone: true, saved: "open", hiddenToday: true }), "hidden");
+check("verse of the day: Home's Today card opens on a phone (unchanged)", vod({ bare: true, phone: true, simple: true }), "open");
+check("verse of the day: Home's Today card keeps a saved strip (unchanged)", vod({ bare: true, saved: "min" }), "min");
 
 /* ---- hidden panels ---- */
 check("Simple hides Progress", simpleHides("progress", true), true);

@@ -1,73 +1,170 @@
 /**
- * Built-in AI study companion (src/components/ai-window.tsx). Two free models to choose from:
- *   - "gemini": Google Gemini, free tier (GEMINI_API_KEY secret)
- *   - "openai": OpenAI's open model gpt-oss-120b, run by Cloudflare Workers AI (the AI binding in
- *     wrangler.jsonc — no key; free daily allowance). Also the fallback when Gemini is out of quota.
- * - GET → { ready, providers }: which are set up (the app hides the AI button if none).
- * - POST → the answer, streamed as plain text.
- * The key (GEMINI_API_KEY, a Cloudflare Worker secret) never reaches the browser. Without billing
- * turned on for that Google project the free tier simply stops at its daily limit — it can't cost money.
- * Limits: Cloudflare rate-limit binding ASK_LIMIT (per visitor IP, see wrangler.jsonc), plus a small
- * per-instance fallback.
+ * The in-app helper ("Ask", src/components/ai-window.tsx; Skylar, Dec 2: "a true interactive helper"): Anthropic's
+ * Claude answers about the texts and the app, and can open things on the reader's screen. If Claude isn't set up or
+ * fails, Google Gemini answers instead, then OpenAI's gpt-oss on Workers AI: silently, the reader never picks one
+ * (src/lib/helper/fallback.ts). Gemini and gpt-oss get no tools: they answer from the passage on screen, as before.
+ *
+ * - GET → { ready }: whether any service is set up (the app hides the Ask button if none).
+ * - POST { question, history, page, verse, context, depth } → the answer as NDJSON events (src/lib/helper/protocol.ts):
+ *   text as it streams, "action" events the browser performs, and a plain-words error if every service fails.
+ * - POST { messages } (no question) → a short plain-text answer from Gemini, then Workers AI (never Claude; the name
+ *   cards, src/components/entity-link.tsx).
+ *
+ * Keys are Worker secrets that never reach the browser: ANTHROPIC_API_KEY, GEMINI_API_KEY (Workers AI needs none).
+ * Limits: the ASK_LIMIT rate limiter (per visitor IP, wrangler.jsonc) plus a small per-instance fallback; questions
+ * are capped at 2,000 characters (an attached verse at 6,000), the history is trimmed (src/lib/helper/tools.ts), answers get max_tokens 4,000
+ * (8,000 in depth; thinking counts toward it), and the agent loop takes at most 6 model calls, retries included. Claude
+ * answers at most HELPER_DAILY_CAP questions a day (default 300; claudeAllowedToday); after that the fallbacks answer.
+ * Name cards never use Claude. Token usage is logged to the console only.
+ * Nothing is stored here: the conversation lives in the reader's browser tab.
  */
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { ASK_SYSTEM as ASK_SCRIPTURES, ASK_SYSTEM_LIBRARY } from "@/lib/ai";
-import { SITE_SIDE } from "@/lib/site";
+import { SITE_ORIGIN, SITE_SIDE } from "@/lib/site";
+import { encodeEvent, type HelperEvent } from "@/lib/helper/protocol";
+import { HELPER_SYSTEM, pageContextText } from "@/lib/helper/prompt";
+import { checkInput, HELPER_TOOLS, MAX_QUESTION, MAX_VERSE_BLOCK, trimHistory, type Turn } from "@/lib/helper/tools";
+import { runHelperLoop, type ToolRun } from "@/lib/helper/loop";
+import { providerOrder, runProviders, type Provider } from "@/lib/helper/fallback";
+import {
+  catalogLookup,
+  createPlan,
+  getPassage,
+  highlightTarget,
+  openPage,
+  openPanel,
+  openPassage,
+  searchTexts,
+  type ReadAsset,
+} from "@/lib/helper/server-tools";
 
-/** Each Worker serves its own site's books: a literature scholar on Library Across, a scripture scholar on Verses Across. */
+/** Each Worker serves its own site's books: a literature scholar on Library Across, the scripture helper here. */
 const library = SITE_SIDE === "library";
 const ASK_SYSTEM = library ? ASK_SYSTEM_LIBRARY : ASK_SCRIPTURES;
 
+const versionRow = z.object({ abbr: z.string().max(40), name: z.string().max(120), language: z.string().max(40) });
 const body = z.object({
+  /** The helper: the new question, the earlier turns (text only) and what is on screen. */
+  question: z.string().trim().max(MAX_QUESTION).optional(),
+  history: z.array(z.object({ role: z.enum(["user", "assistant"]), text: z.string().max(8000) })).max(40).optional(),
+  page: z
+    .object({
+      path: z.string().max(300).optional(),
+      work: z.string().max(80).optional(),
+      workName: z.string().max(120).optional(),
+      book: z.string().max(80).optional(),
+      chapter: z.number().int().min(1).max(2000).optional().catch(undefined), // a bad one (0) is dropped, not a failed request
+      reference: z.string().max(200).optional(),
+      versions: z.array(z.object({ id: z.string().max(40), abbr: z.string().max(40), language: z.string().max(40) })).max(20).optional(),
+      mode: z.enum(["simple", "advanced"]).optional(),
+    })
+    .nullable()
+    .optional(),
+  /** The chapter on screen (for the fallback services, which have no tools). */
   context: z
-    .object({
-      reference: z.string().max(200),
-      work: z.string().max(100),
-      versions: z.array(z.object({ abbr: z.string().max(40), name: z.string().max(120), language: z.string().max(40) })).max(20),
-      passage: z.string().max(30000),
-    })
+    .object({ reference: z.string().max(200), work: z.string().max(100), versions: z.array(versionRow).max(20), passage: z.string().max(30000) })
     .nullable()
     .optional(),
+  /** "Ask about this verse": the verse in every version on screen. */
   verse: z
-    .object({
-      reference: z.string().max(200),
-      texts: z.array(z.object({ abbr: z.string().max(40), name: z.string().max(120), language: z.string().max(40), text: z.string().max(4000) })).max(20),
-    })
+    .object({ reference: z.string().max(200), texts: z.array(versionRow.extend({ text: z.string().max(4000) })).max(20) })
     .nullable()
     .optional(),
-  messages: z.array(z.object({ role: z.enum(["user", "model"]), text: z.string().max(8000) })).min(1).max(30),
-  provider: z.enum(["gemini", "openai"]).optional(),
+  /** Plain-text requests (name cards): the old shape. */
+  messages: z.array(z.object({ role: z.enum(["user", "model"]), text: z.string().max(8000) })).min(1).max(30).optional(),
   /** "deep": a longer, more thorough answer (more thinking, more room); slower. */
   depth: z.enum(["standard", "deep"]).optional(),
 });
+type Body = z.infer<typeof body>;
 
 type WorkersAI = { run(model: string, input: unknown): Promise<unknown> };
+type Limiter = { limit(o: { key: string }): Promise<{ success: boolean }> };
+type Assets = { fetch: (r: Request) => Promise<Response> };
+type D1 = { prepare(q: string): { bind(...v: unknown[]): { first<T>(): Promise<T | null> } } };
+type Env = {
+  ANTHROPIC_API_KEY?: string;
+  GEMINI_API_KEY?: string;
+  GEMINI_MODEL?: string;
+  HELPER_DAILY_CAP?: string;
+  ASK_LIMIT?: Limiter;
+  AI?: WorkersAI;
+  ASSETS?: Assets;
+  STATS_DB?: D1;
+};
 const OPENAI_MODEL = "@cf/openai/gpt-oss-120b";
 
-type Limiter = { limit(o: { key: string }): Promise<{ success: boolean }> };
-const env = () => {
+const env = (): Env => {
   try {
-    return getCloudflareContext().env as unknown as { GEMINI_API_KEY?: string; GEMINI_MODEL?: string; ASK_LIMIT?: Limiter; AI?: WorkersAI };
+    return getCloudflareContext().env as unknown as Env;
   } catch {
     return {};
   }
 };
-const apiKey = () => env().GEMINI_API_KEY ?? process.env.GEMINI_API_KEY;
+const anthropicKey = () => env().ANTHROPIC_API_KEY ?? process.env.ANTHROPIC_API_KEY;
+const geminiKey = () => env().GEMINI_API_KEY ?? process.env.GEMINI_API_KEY;
+
+const cutText = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 
 const WINDOW_MS = 60_000;
 const LIMIT = 8;
 const hits = new Map<string, number[]>();
-
-const providers = () => [...(apiKey() ? ["gemini"] : []), ...(env().AI ? ["openai"] : [])];
-
-export async function GET() {
-  const list = providers();
-  return Response.json({ ready: list.length > 0, providers: list }, { headers: { "cache-control": "no-store" } });
+/** The per-instance rate limit (only when there is no ASK_LIMIT binding): stale visitors are dropped as it grows. */
+function localLimit(ip: string) {
+  const now = Date.now();
+  if (hits.size > 500) for (const [k, t] of hits) if (!t.some((x) => now - x < WINDOW_MS)) hits.delete(k);
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  const ok = recent.length < LIMIT;
+  if (ok) hits.set(ip, [...recent, now]);
+  return ok;
 }
 
+/**
+ * Daily spend guard for Claude (review H1): at most HELPER_DAILY_CAP questions a UTC day (default 300) go to Claude;
+ * after that the day's questions go to the free fallbacks. Counted in the existing D1 stats database (STATS_DB, the
+ * anonymous `daily` table: kind "helper", work "claude", no reader details). Without the database, or if it fails,
+ * each Worker instance (isolate) counts on its own in memory and stops at the smaller of the cap and
+ * PER_ISOLATE_CAP: instances don't share that count, so on a busy day the real total can be a few times higher.
+ */
+const DEFAULT_DAILY_CAP = 300;
+const PER_ISOLATE_CAP = 100;
+let memDay = "";
+let memCount = 0;
+async function claudeAllowedToday(): Promise<boolean> {
+  const e = env();
+  const cap = Number(e.HELPER_DAILY_CAP ?? process.env.HELPER_DAILY_CAP) || DEFAULT_DAILY_CAP;
+  const day = new Date().toISOString().slice(0, 10);
+  if (e.STATS_DB) {
+    try {
+      const row = await e.STATS_DB.prepare(
+        "INSERT INTO daily (day, kind, work, version, lang, n) VALUES (?, 'helper', 'claude', 'questions', '*', 1) ON CONFLICT (day, kind, work, version) DO UPDATE SET n = n + 1 RETURNING n",
+      )
+        .bind(day)
+        .first<{ n: number }>();
+      if (row && typeof row.n === "number") return row.n <= cap;
+    } catch (err) {
+      console.error("helper daily count failed", String(err).slice(0, 200));
+    }
+  }
+  if (memDay !== day) {
+    memDay = day;
+    memCount = 0;
+  }
+  memCount++;
+  return memCount <= Math.min(cap, PER_ISOLATE_CAP);
+}
+
+const configured = () => providerOrder({ claude: !!anthropicKey(), gemini: !!geminiKey(), workersAi: !!env().AI });
+
+export async function GET() {
+  return Response.json({ ready: configured().length > 0 }, { headers: { "cache-control": "no-store" } });
+}
+
+/* ---------- the fallback services (unchanged behaviour, now behind Claude) ---------- */
+
 /** Lines of an SSE stream → plain text, picking the text out of each event's JSON with `pick`. */
-function sseToText(body: ReadableStream<Uint8Array>, pick: (d: unknown) => string) {
+function sseToText(stream: ReadableStream<Uint8Array>, pick: (d: unknown) => string) {
   const enc = new TextEncoder();
   const dec = new TextDecoder();
   let buf = "";
@@ -82,7 +179,7 @@ function sseToText(body: ReadableStream<Uint8Array>, pick: (d: unknown) => strin
       /* partial line */
     }
   };
-  return body.pipeThrough(
+  return stream.pipeThrough(
     new TransformStream<Uint8Array, Uint8Array>({
       transform(chunk, ctl) {
         buf += dec.decode(chunk, { stream: true });
@@ -102,133 +199,59 @@ function sseToText(body: ReadableStream<Uint8Array>, pick: (d: unknown) => strin
     }),
   );
 }
-const textResponse = (body: ReadableStream<Uint8Array>) =>
-  new Response(body, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
 
-/** OpenAI gpt-oss on Workers AI, streamed. Null when it isn't available or fails. */
-async function askOpenAI(system: string, turns: { role: "user" | "model"; text: string }[], deep = false) {
+type PlainTurn = { role: "user" | "model"; text: string };
+
+/** OpenAI gpt-oss on Workers AI, streamed as plain text. Null when it isn't available or fails. */
+async function openaiText(system: string, turns: PlainTurn[], deep = false): Promise<ReadableStream<Uint8Array> | null> {
   const ai = env().AI;
   if (!ai) return null;
   try {
     const out = await ai.run(OPENAI_MODEL, {
-      messages: [
-        { role: "system", content: system },
-        ...turns.map((t) => ({ role: t.role === "model" ? "assistant" : "user", content: t.text })),
-      ],
+      messages: [{ role: "system", content: system }, ...turns.map((t) => ({ role: t.role === "model" ? "assistant" : "user", content: t.text }))],
       stream: true,
       max_tokens: deep ? 8192 : 4096,
       reasoning: { effort: deep ? "medium" : "low" },
     });
     if (!(out instanceof ReadableStream)) return null;
     // Events are either Workers AI's {"response": "…"} or OpenAI-style {"choices":[{"delta":{"content":"…"}}]}.
-    return textResponse(
-      sseToText(out as ReadableStream<Uint8Array>, (d) => {
-        const x = d as { response?: unknown; choices?: { delta?: { content?: unknown } }[] };
-        if (typeof x.response === "string") return x.response;
-        const c = x.choices?.[0]?.delta?.content;
-        return typeof c === "string" ? c : "";
-      }),
-    );
+    return sseToText(out as ReadableStream<Uint8Array>, (d) => {
+      const x = d as { response?: unknown; choices?: { delta?: { content?: unknown } }[] };
+      if (typeof x.response === "string") return x.response;
+      const c = x.choices?.[0]?.delta?.content;
+      return typeof c === "string" ? c : "";
+    });
   } catch (e) {
     console.error("workers-ai failed", String(e).slice(0, 300));
     return null;
   }
 }
 
-export async function POST(request: Request) {
-  if (!providers().length) return Response.json({ error: "The AI isn’t set up on this site yet." }, { status: 503 });
-
-  const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0] ?? "local";
-  const limiter = env().ASK_LIMIT;
-  let allowed = true;
-  if (limiter) allowed = (await limiter.limit({ key: ip }).catch(() => ({ success: true }))).success;
-  else {
-    const now = Date.now();
-    const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-    allowed = recent.length < LIMIT;
-    if (allowed) hits.set(ip, [...recent, now]);
-  }
-  if (!allowed) return Response.json({ error: "That’s a lot of questions at once — please wait a minute and try again." }, { status: 429 });
-
-  const parsed = body.safeParse(await request.json().catch(() => null));
-  if (!parsed.success) return Response.json({ error: "Bad request" }, { status: 400 });
-  const { context, verse, messages, provider, depth } = parsed.data;
-  const deep = depth === "deep";
-
-  // The reader's screen goes in the system prompt, so follow-up questions keep it.
-  const sys = [
-    deep
-      ? ASK_SYSTEM.replace(
-          "Be concise (under 300 words unless asked for more).",
-          library
-            ? "In-depth mode: give a thorough answer (about 600–1,000 words): the historical and literary context, the author's life and times where they matter, how the main critics read it, and connections to other parts of the book and other works."
-            : "In-depth mode: give a thorough answer (about 600–1,000 words): the historical and literary context, the key original-language words, how the main traditions and scholars read it, and connections to related passages.",
-        )
-      : ASK_SYSTEM,
-    library
-      ? "Format with short paragraphs; use **bold** sparingly and simple '-' lists when helpful (no tables). Refer to places in the book by chapter (e.g. Chapter 12), not page numbers."
-      : "Format with short paragraphs; use **bold** sparingly and simple '-' lists when helpful (no tables). Give scripture references in the usual form (e.g. Numbers 21:4–9, Surah 2:255, MN 10).",
-    // The app shows these in blue with a short Wikipedia card (src/components/entity-link.tsx, ticket 839c4446).
-    // Ticket 60bcc33a: follow-ups in a chat that began before this rule copied the unmarked style; deities were left out.
-    library
-      ? "Always (in every answer, including follow-ups, even if earlier answers in this conversation did not) wrap the names of notable people, deities and named figures, and places that a reader might want to look up (e.g. an author, a poet, a philosopher, a king, a historical figure, a city, a river) in double square brackets with their English Wikipedia article title: [[Charles Dickens]], [[Lord Byron]], [[Napoleon]], [[Bath, Somerset|Bath]] (title|text shown, when they differ). Up to fifteen per answer, each the first time it appears; never chapter references, books, concepts, schools of thought, movements or groups, and never in the final 'Next:' line. It can go inside bold: **[[Samuel Taylor Coleridge|Coleridge]]**."
-      : "Always (in every answer, including follow-ups, even if earlier answers in this conversation did not) wrap the names of notable people, deities and named figures, and places that a reader might want to look up (e.g. a church father, a philosopher, a king, a goddess, a city, a mountain) in double square brackets with their English Wikipedia article title: [[Irenaeus]], [[Philo]], [[Saraswati]], [[Mount Sinai|Sinai]] (title|text shown, when they differ). Up to fifteen per answer, each the first time it appears; never scripture references, books, concepts, schools of thought, religions or groups, and never in the final 'Next:' line. It can go inside bold: **[[Athanasius of Alexandria|Athanasius]]**.",
-    // The app turns this line into tappable suggestion bubbles (src/components/ai-window.tsx).
-    "End with one final line in exactly this form: 'Next: <follow-up question> | <follow-up question>' — two short questions (under 12 words each) the reader might like to explore next, written as the reader would ask them.",
-  ];
-  if (context) {
-    sys.push(
-      "",
-      `The reader currently has ${context.reference} (${context.work}) open, in these versions: ${context.versions
-        .map((v) => `${v.abbr} (${v.language}, ${v.name})`)
-        .join("; ")}.`,
-      library ? "The chapter on their screen (paragraph number, then each version's text):" : "The passage on their screen (verse number, then each version's text):",
-      context.passage,
-    );
-  }
-  const turns = messages.slice(-16).map((m) => ({ role: m.role, parts: [{ text: m.text }] }));
-  if (verse) {
-    const last = turns[turns.length - 1];
-    last.parts[0].text = [
-      `About ${verse.reference}:`,
-      ...verse.texts.map((t) => `- ${t.abbr} (${t.language}, ${t.name}): "${t.text}"`),
-      "",
-      last.parts[0].text,
-    ].join("\n");
-  }
-  if (turns[0].role !== "user") turns.shift();
-
-  const key = apiKey();
-  const plain = turns.map((t) => ({ role: t.role, text: t.parts[0].text }));
-  // OpenAI chosen (or no Gemini key): Workers AI.
-  if (provider === "openai" || !key) {
-    const r = await askOpenAI(sys.join("\n"), plain, deep);
-    return r ?? Response.json({ error: "The OpenAI model is unavailable right now — try Gemini instead." }, { status: 502 });
-  }
-
-  // Free-tier models are sometimes "busy" (503) or out of quota (429): retry once, then fall back to
-  // Google's rolling aliases. A model that doesn't exist for this key (404) is skipped too.
+/**
+ * Google Gemini, streamed as plain text; null when it is busy, out of quota or slow (the next service answers).
+ * Free-tier models are sometimes "busy" (503) or out of quota (429): retry once, then Google's rolling aliases.
+ */
+async function geminiText(system: string, plain: PlainTurn[], deep = false): Promise<ReadableStream<Uint8Array> | null> {
+  const key = geminiKey();
+  if (!key) return null;
+  const turns = plain.map((t) => ({ role: t.role, parts: [{ text: t.text }] }));
   const primary = env().GEMINI_MODEL ?? process.env.GEMINI_MODEL ?? "gemini-3.8-flash";
   const models = [primary, "gemini-flash-latest", "gemini-flash-lite-latest"];
   // Little "thinking" before answering: answers start in a few seconds instead of timing out.
   const payload = (thinking: boolean) =>
     JSON.stringify({
-      systemInstruction: { parts: [{ text: sys.join("\n") }] },
+      systemInstruction: { parts: [{ text: system }] },
       contents: turns,
       generationConfig: { temperature: 0.4, maxOutputTokens: deep ? 8192 : 4096, ...(thinking ? { thinkingConfig: { thinkingLevel: deep ? "medium" : "low" } } : {}) },
     });
-  let upstream: Response | null = null;
-  let answer: ReadableStream<Uint8Array> | null = null;
-  let status = 0;
   let thinking = true;
   for (let i = 0; i < models.length; i++) {
     const model = models[i];
-    // No answer text within 7 s (25 s in depth: it thinks longer first): don't leave the reader waiting (ticket
-    // 7bccc422: answers took 20-50 s when the free model was slow; the OpenAI model starts in ~5 s). The timer
-    // stops once the first piece of the answer arrives, so a long answer is never cut off.
+    // No answer text within 7 s (25 s in depth): don't leave the reader waiting (ticket 7bccc422). The timer stops
+    // once the first piece of the answer arrives, so a long answer is never cut off.
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), deep ? 25_000 : 7_000);
-    upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
+    const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
       body: payload(thinking),
@@ -252,7 +275,7 @@ export async function POST(request: Request) {
       }
       clearTimeout(timer);
       if (!ended && head.length) {
-        answer = new ReadableStream<Uint8Array>({
+        const answer = new ReadableStream<Uint8Array>({
           start(c) {
             for (const h of head) c.enqueue(h);
           },
@@ -265,43 +288,294 @@ export async function POST(request: Request) {
             return reader.cancel(reason);
           },
         });
-        break;
+        // Gemini SSE ("data: {json}" lines) → plain text (its "thought" parts left out).
+        return sseToText(answer, (d) => {
+          const x = d as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
+          return x.candidates?.[0]?.content?.parts?.filter((p) => !p.thought).map((p) => p.text ?? "").join("") ?? "";
+        });
       }
       void reader.cancel().catch(() => {});
       console.error("gemini failed", model, "no answer in time");
-      upstream = null;
-      status = 0;
-      break; // slow: straight to the OpenAI model below
+      return null; // slow: straight to the next service
     }
-    status = upstream?.status ?? 0;
+    const status = upstream?.status ?? 0;
     const detail = upstream ? (await upstream.text().catch(() => "")).slice(0, 300) : "network/timeout";
     clearTimeout(timer);
     console.error("gemini failed", model, status, detail);
-    upstream = null;
     // This model doesn't accept the thinking setting: same model again without it.
     if (status === 400 && thinking && /thinking/i.test(detail)) {
       thinking = false;
       i--;
       continue;
     }
-    if (status === 0) break; // slow or unreachable: go straight to the OpenAI model below instead of waiting on another Gemini
-    if (![404, 429, 500, 502, 503, 504, 524].includes(status)) break; // bad request etc.: another model won't help
+    if (status === 0) return null; // slow or unreachable: don't wait on another Gemini
+    if (![404, 429, 500, 502, 503, 504, 524].includes(status)) return null; // bad request etc.: another model won't help
   }
-  if (!answer) {
-    // Gemini is busy or out of its free quota: answer with the OpenAI model instead, if it's there.
-    const r = await askOpenAI(sys.join("\n"), plain, deep);
-    if (r) return r;
-    return Response.json(
-      { error: status === 429 ? "The free AI has reached its limit for now — please try again later." : "The AI service is unavailable right now." },
-      { status: status === 429 ? 429 : 502 },
+  return null;
+}
+
+/** A plain-text stream → text events. "unavailable" when it sent nothing. */
+async function pipeText(stream: ReadableStream<Uint8Array> | null, emit: (e: HelperEvent) => void): Promise<"ok" | "unavailable"> {
+  if (!stream) return "unavailable";
+  const reader = stream.getReader();
+  const dec = new TextDecoder();
+  let any = false;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    const t = dec.decode(value, { stream: true });
+    if (t) {
+      any = true;
+      emit({ t: "text", d: t });
+    }
+  }
+  return any ? "ok" : "unavailable";
+}
+
+/** The old system prompt for the fallback services, with the passage on screen (they have no tools). */
+function fallbackSystem(context: Body["context"], deep: boolean): string {
+  const sys = [
+    deep
+      ? ASK_SYSTEM.replace(
+          "Be concise (under 300 words unless asked for more).",
+          library
+            ? "In-depth mode: give a thorough answer (about 600–1,000 words): the historical and literary context, the author's life and times where they matter, how the main critics read it, and connections to other parts of the book and other works."
+            : "In-depth mode: give a thorough answer (about 600–1,000 words): the historical and literary context, the key original-language words, how the main traditions and scholars read it, and connections to related passages.",
+        )
+      : ASK_SYSTEM,
+    library
+      ? "Format with short paragraphs; use **bold** sparingly and simple '-' lists when helpful (no tables). Refer to places in the book by chapter (e.g. Chapter 12), not page numbers."
+      : "Format with short paragraphs; use **bold** sparingly and simple '-' lists when helpful (no tables). Give scripture references in the usual form (e.g. Numbers 21:4–9, Surah 2:255, MN 10).",
+    // The app shows these in blue with a short Wikipedia card (src/components/entity-link.tsx, ticket 839c4446).
+    "Always wrap the names of notable people, deities and named figures, and places that a reader might want to look up in double square brackets with their English Wikipedia article title: [[Irenaeus]], [[Mount Sinai|Sinai]] (title|text shown, when they differ). Up to fifteen per answer, each the first time it appears; never references, books, concepts or groups, and never in the final 'Next:' line.",
+    // The app turns this line into tappable suggestion bubbles (src/components/ai-window.tsx).
+    "End with one final line in exactly this form: 'Next: <follow-up question> | <follow-up question>' — two short questions (under 12 words each) the reader might like to explore next, written as the reader would ask them.",
+  ];
+  if (context)
+    sys.push(
+      "",
+      `The reader currently has ${context.reference} (${context.work}) open, in these versions: ${context.versions.map((v) => `${v.abbr} (${v.language}, ${v.name})`).join("; ")}.`,
+      library ? "The chapter on their screen (paragraph number, then each version's text):" : "The passage on their screen (verse number, then each version's text):",
+      context.passage,
     );
+  return sys.join("\n");
+}
+
+/* ---------- Claude ---------- */
+
+/** Reads the site's static files (texts, search index) in the Worker: the ASSETS binding, else this server. */
+function assetReader(request: Request): ReadAsset {
+  const cache = new Map<string, Promise<unknown | null>>();
+  const assets = env().ASSETS;
+  const origin = new URL(request.url).origin;
+  return (rel) => {
+    let p = cache.get(rel);
+    if (!p) {
+      p = (async () => {
+        try {
+          const res = assets ? await assets.fetch(new Request(`${SITE_ORIGIN}${rel}`)) : await fetch(`${origin}${rel}`);
+          return res.ok ? await res.json() : null;
+        } catch {
+          return null;
+        }
+      })();
+      cache.set(rel, p);
+    }
+    return p;
+  };
+}
+
+function toolRunner(readAsset: ReadAsset, page: Body["page"]) {
+  return async (name: string, input: unknown): Promise<ToolRun> => {
+    switch (name) {
+      case "search_texts": {
+        const c = checkInput(name, input);
+        return c.ok ? searchTexts(c.value, { readAsset, page }) : { text: c.error, isError: true };
+      }
+      case "get_passage": {
+        const c = checkInput(name, input);
+        return c.ok ? getPassage(c.value, { readAsset, page }) : { text: c.error, isError: true };
+      }
+      case "catalog_lookup": {
+        const c = checkInput(name, input);
+        return c.ok ? catalogLookup(c.value) : { text: c.error, isError: true };
+      }
+      case "open_passage": {
+        const c = checkInput(name, input);
+        return c.ok ? openPassage(c.value, page) : { text: c.error, isError: true };
+      }
+      case "open_panel": {
+        const c = checkInput(name, input);
+        return c.ok ? openPanel(c.value) : { text: c.error, isError: true };
+      }
+      case "open_page": {
+        const c = checkInput(name, input);
+        return c.ok ? openPage(c.value) : { text: c.error, isError: true };
+      }
+      case "create_study_plan": {
+        const c = checkInput(name, input);
+        return c.ok ? createPlan(c.value, page) : { text: c.error, isError: true };
+      }
+      case "highlight": {
+        const c = checkInput(name, input);
+        return c.ok ? highlightTarget(c.value) : { text: c.error, isError: true };
+      }
+      default:
+        return { text: `There is no tool called ${name}.`, isError: true };
+    }
+  };
+}
+
+const REFUSED = "I can’t help with that one. Try asking another way, or about something else in the texts or the app.";
+
+function claudeProvider(o: {
+  system: string;
+  tools: boolean;
+  turns: Turn[];
+  deep: boolean;
+  readAsset: ReadAsset;
+  page: Body["page"];
+  signal: AbortSignal;
+}): Provider {
+  return {
+    name: "claude",
+    run: async (emit) => {
+      const client = new Anthropic({ apiKey: anthropicKey(), maxRetries: 1, timeout: 60_000 });
+      const r = await runHelperLoop({
+        client,
+        system: o.system,
+        tools: o.tools ? HELPER_TOOLS : [],
+        messages: o.turns.map((t) => ({ role: t.role, content: t.text })),
+        effort: o.deep ? "medium" : "low",
+        maxTokens: o.deep ? 8000 : 4000, // thinking counts toward it too (review M1)
+        emit,
+        runTool: toolRunner(o.readAsset, o.page),
+        signal: o.signal,
+      });
+      // Usage, to the console only (Workers logs): no question text, no reader details.
+      console.log("helper usage", JSON.stringify({ outcome: r.outcome, ...r.usage }));
+      if (r.outcome === "refused") {
+        emit({ t: "text", d: REFUSED });
+        return "refused";
+      }
+      if (r.outcome === "failed") return "unavailable";
+      if (!r.emitted) {
+        emit({ t: "text", d: "Sorry, no answer came back. Please try again." });
+      }
+      return "ok";
+    },
+  };
+}
+
+/* ---------- the request ---------- */
+
+export async function POST(request: Request) {
+  const order = configured();
+  if (!order.length) return Response.json({ error: "The helper isn’t set up on this site yet." }, { status: 503 });
+
+  const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0] ?? "local";
+  const limiter = env().ASK_LIMIT;
+  let allowed = true;
+  // The limiter fails closed for Claude (review H1): if it errors, the question still gets the free fallbacks, but
+  // never Claude, so a broken limiter can't run up the bill.
+  let limiterOk = true;
+  if (limiter)
+    allowed = (
+      await limiter.limit({ key: ip }).catch(() => {
+        limiterOk = false;
+        return { success: true };
+      })
+    ).success;
+  else allowed = localLimit(ip);
+  if (!allowed) return Response.json({ error: "That’s a lot of questions at once. Please wait a minute and try again." }, { status: 429 });
+
+  const parsed = body.safeParse(await request.json().catch(() => null));
+  if (!parsed.success) {
+    const long = parsed.error.issues.some((i) => i.path[0] === "question" && i.code === "too_big");
+    return Response.json({ error: long ? `That question is too long. Please keep it under ${MAX_QUESTION.toLocaleString("en")} characters.` : "Bad request" }, { status: 400 });
+  }
+  const b = parsed.data;
+  const deep = b.depth === "deep";
+  const plainMode = !b.question && !!b.messages?.length;
+  if (!plainMode && !b.question && !b.verse) return Response.json({ error: "Bad request" }, { status: 400 });
+
+  // The conversation as text turns. Helper: earlier turns + the new question with the page line (and a verse).
+  let turns: Turn[];
+  if (plainMode) turns = trimHistory(b.messages!.map((m) => ({ role: m.role === "model" ? "assistant" : "user", text: m.text })));
+  else {
+    // the attached verse has its own cap (the question has MAX_QUESTION; the final turn is exempt from the history cut)
+    const verse = b.verse
+      ? cutText([`About ${b.verse.reference}:`, ...b.verse.texts.map((t) => `- ${t.abbr} (${t.language}, ${t.name}): "${t.text}"`)].join("\n"), MAX_VERSE_BLOCK) + "\n"
+      : "";
+    const q = `${pageContextText(b.page)}\n${verse}${b.question || "Please explain this verse."}`;
+    turns = trimHistory([...(b.history ?? []), { role: "user", text: q }]);
+  }
+  if (!turns.length) return Response.json({ error: "Bad request" }, { status: 400 });
+
+  const abort = new AbortController();
+  request.signal?.addEventListener("abort", () => abort.abort());
+  const readAsset = assetReader(request);
+  const plainTurns: PlainTurn[] = turns.map((t) => ({ role: t.role === "assistant" ? "model" : "user", text: t.text }));
+  const fbSystem = plainMode ? ASK_SYSTEM : fallbackSystem(b.context, deep);
+  // Claude only for the helper itself (name cards use the free services, review M3), only when the rate limiter
+  // answered, and only under the day's cap (counted only when Claude would be asked).
+  const useClaude = order.includes("claude") && !plainMode && limiterOk && (await claudeAllowedToday());
+  if (order.includes("claude") && !plainMode && !useClaude) console.log("helper: Claude skipped", JSON.stringify({ limiterOk }));
+  const providers: Provider[] = order.filter((n) => n !== "claude" || useClaude).map((name) =>
+    name === "claude"
+      ? claudeProvider({
+          // Library Across (shelved) and the name cards: Claude as a scholar, without the helper's tools.
+          system: plainMode || library ? fbSystem : HELPER_SYSTEM,
+          tools: !plainMode && !library,
+          turns,
+          deep,
+          readAsset,
+          page: b.page,
+          signal: abort.signal,
+        })
+      : name === "gemini"
+        ? { name, run: async (emit) => pipeText(await geminiText(fbSystem, plainTurns, deep), emit) }
+        : { name, run: async (emit) => pipeText(await openaiText(fbSystem, plainTurns, deep), emit) },
+  );
+
+  const enc = new TextEncoder();
+  if (plainMode) {
+    // Name cards read the whole text at once: keep only the answer that wasn't thrown away.
+    let text = "";
+    const served = await runProviders(providers, (e) => {
+      if (e.t === "text") text += e.d;
+      else if (e.t === "reset") text = "";
+    }, (m, d) => console.error(m, d ?? ""));
+    if (!served || !text.trim()) return Response.json({ error: "The AI service is unavailable right now." }, { status: 502 });
+    return new Response(text, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
   }
 
-  // Gemini SSE ("data: {json}" lines) → plain text chunks (its "thought" parts left out).
-  return textResponse(
-    sseToText(answer, (d) => {
-      const x = d as { candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[] };
-      return x.candidates?.[0]?.content?.parts?.filter((p) => !p.thought).map((p) => p.text ?? "").join("") ?? "";
-    }),
-  );
+  const stream = new ReadableStream<Uint8Array>({
+    async start(ctl) {
+      const send = (e: HelperEvent) => {
+        try {
+          ctl.enqueue(enc.encode(encodeEvent(e)));
+        } catch {
+          /* the reader went away */
+        }
+      };
+      try {
+        const served = await runProviders(providers, send, (m, d) => console.error(m, d ?? ""));
+        if (!served) send({ t: "error", d: "The helper is unavailable right now. Please try again in a little while." });
+        else send({ t: "done" });
+      } catch (e) {
+        console.error("helper failed", String(e).slice(0, 300));
+        send({ t: "error", d: "Something went wrong. Please try again." });
+      }
+      try {
+        ctl.close();
+      } catch {
+        /* already closed */
+      }
+    },
+    cancel() {
+      abort.abort();
+    },
+  });
+  return new Response(stream, { headers: { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store", "x-accel-buffering": "no" } });
 }

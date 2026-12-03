@@ -3,6 +3,7 @@
 CREATE TABLE IF NOT EXISTS daily (
   day TEXT NOT NULL,      -- YYYY-MM-DD (UTC)
   kind TEXT NOT NULL,     -- view | play | download | article (work "articles", version = the article's slug)
+                          -- | helper (work "claude", version "questions": questions sent to Claude that day, the spend guard in src/app/api/ask)
   work TEXT NOT NULL,     -- e.g. bible
   version TEXT NOT NULL,  -- e.g. kjv
   lang TEXT NOT NULL,     -- the version's language, e.g. en

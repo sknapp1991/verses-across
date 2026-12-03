@@ -2,6 +2,9 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { themeIsDark, updateSettings, useMediaQuery, usePaletteSync, useSettings } from "@/lib/settings";
+import { paletteForcesDark } from "@/lib/palette";
+import { pageColor, setThemeColor } from "@/lib/theme-color";
+import { applyCustomLook, colourEditorOpen } from "@/lib/custom-look";
 import { MoonIcon, SunIcon } from "./icons";
 
 /**
@@ -13,24 +16,29 @@ import { MoonIcon, SunIcon } from "./icons";
  * Until it mounts it renders an empty circle of the same size (no hydration mismatch, no jump).
  */
 const noop = () => () => {};
-export function ThemeToggle() {
+/** `inline`: sits in a bar of its own (the article page's top bar, article-top-bar.tsx) instead of fixed at the top right. */
+export function ThemeToggle({ inline = false }: { inline?: boolean }) {
   const mounted = useSyncExternalStore(noop, () => true, () => false);
-  const { theme } = useSettings();
+  const { theme, uiPalette, customTokens } = useSettings();
   const osDark = useMediaQuery("(prefers-color-scheme: dark)");
-  const dark = themeIsDark(theme, osDark);
+  const dark = themeIsDark(theme, osDark, uiPalette);
+  const night = paletteForcesDark(uiPalette); // the Night look is always dark: the button says so and does nothing
   usePaletteSync(); // and the colour palette, html[data-palette], likewise
   useEffect(() => {
-    if (mounted) document.documentElement.classList.toggle("dark", dark);
-  }, [mounted, dark]);
-  const label = dark ? "Switch to light mode" : "Switch to dark mode";
+    if (!mounted || colourEditorOpen()) return; // (the Custom colours editor owns the look while it is open)
+    document.documentElement.classList.toggle("dark", dark);
+    applyCustomLook(uiPalette === "custom" && customTokens ? customTokens[dark ? "dark" : "light"] : null); // (the Custom look, custom-look.ts; its own page sets the dark class)
+    setThemeColor(pageColor(uiPalette, dark, customTokens)); // (the browser bar, theme-color.ts)
+  }, [mounted, dark, uiPalette, customTokens]);
+  const label = night ? "The Night look is always dark" : dark ? "Switch to light mode" : "Switch to dark mode";
   return (
     <button
       type="button"
       onClick={() => updateSettings({ theme: dark ? "light" : "dark" })}
       aria-label={mounted ? label : "Light or dark mode"}
       title={mounted ? label : undefined}
-      disabled={!mounted}
-      className="fixed right-[max(0.5rem,env(safe-area-inset-right))] top-[max(0.25rem,env(safe-area-inset-top))] z-30 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-panel text-ink shadow-sm outline-none hover:bg-raised focus-visible:ring-2 focus-visible:ring-accent print:hidden"
+      disabled={!mounted || night}
+      className={`${inline ? "shrink-0" : "fixed right-[max(0.5rem,env(safe-area-inset-right))] top-[max(0.25rem,env(safe-area-inset-top))] z-30"} flex h-11 w-11 items-center justify-center rounded-full border border-line bg-panel text-ink shadow-sm outline-none hover:bg-raised focus-visible:ring-2 focus-visible:ring-accent print:hidden`}
     >
       {mounted && (dark ? <SunIcon width={20} height={20} /> : <MoonIcon width={20} height={20} />)}
     </button>

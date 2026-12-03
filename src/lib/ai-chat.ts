@@ -1,26 +1,45 @@
 "use client";
 /**
- * Built-in AI study companion (Gemini free tier via /api/ask): a floating window inside the app.
- * - The reader publishes what is on screen (chapter, versions, passage text) with setReadingContext,
- *   so every question is asked "about what I'm reading" without copying anything.
- * - A verse can be attached from the verse menu (all visible translations of it).
- * - Conversation, window position/size and minimized state are kept on this device.
+ * The in-app helper ("Ask"; Claude via /api/ask, with Gemini and Workers AI as silent fallbacks): a floating window on
+ * a computer, a sheet on a phone (src/components/ai-window.tsx).
+ * - The reader publishes what is on screen (chapter, versions, passage text) with setReadingContext, and every
+ *   question carries where the reader is (work, book, chapter, versions, Simple or Advanced).
+ * - A verse can be attached from the verse menu ("Ask about this verse": all visible translations of it).
+ * - The answer streams in as events (src/lib/helper/protocol.ts): text, and actions the helper takes for the reader
+ *   (open a chapter, a panel, a page; save a plan; point at a button), done here (src/lib/helper-actions.ts) and shown
+ *   as short lines under the answer, tappable to redo.
+ * - The conversation is kept for this browser tab only (sessionStorage; never on the server); the window's position,
+ *   size and "In depth" are kept on this device.
  */
 import { useSyncExternalStore } from "react";
 import type { StudyRef } from "./storage";
 import { isPrivate, PrivateModeError } from "./privacy";
 import { toast } from "./ui-store";
+import { isSimple } from "./mode";
+import { isHelperAction, MAX_QUESTION, parseEvents, type HelperAction } from "./helper/protocol";
+import { isWide, movesScreen, performAction } from "./helper-actions";
 
+export type ActionLine = { action: HelperAction; line: string; failed?: boolean };
 /** `at`: the verse (or chapter) the question was about — where "Save as note" puts the answer. */
-export type ChatMsg = { role: "user" | "model"; text: string; ref?: string; error?: boolean; at?: StudyRef };
+export type ChatMsg = {
+  role: "user" | "model";
+  text: string;
+  ref?: string;
+  error?: boolean;
+  at?: StudyRef;
+  /** What the helper did for the reader while answering, in order. */
+  actions?: ActionLine[];
+  /** What it is doing right now ("Searching KJV…"), while the answer is coming. */
+  status?: string;
+};
 export type AttachedVerse = { reference: string; at?: StudyRef; texts: { abbr: string; name: string; language: string; text: string }[] };
 export type ReadingContext = {
   /** Where the reader is (for links and notes). */
   at: StudyRef;
   reference: string; // "John 3"
   work: string; // "Bible"
-  versions: { abbr: string; name: string; language: string }[];
-  /** Chapter text of the visible versions (built when a question is sent). */
+  versions: { id: string; abbr: string; name: string; language: string }[];
+  /** Chapter text of the visible versions (built when a question is sent; only the fallback services use it). */
   passage: () => string;
 };
 export type WinBox = { x: number; y: number; w: number; h: number };
@@ -32,22 +51,15 @@ type Chat = {
   messages: ChatMsg[];
   attached: AttachedVerse | null;
   box: WinBox | null;
-  /** Server has an AI key configured (null = not checked yet). */
+  /** Server has a helper service configured (null = not checked yet). */
   ready: boolean | null;
-  /** The models the server offers, and the one chosen here. */
-  providers: AiProvider[];
-  provider: AiProvider;
   /** "In depth": longer, more thorough answers (slower). */
   deep: boolean;
 };
-export type AiProvider = "gemini" | "openai";
-export const PROVIDER_NAMES: Record<AiProvider, { name: string; by: string }> = {
-  gemini: { name: "Gemini", by: "Google" },
-  openai: { name: "GPT-OSS", by: "OpenAI (the makers of ChatGPT), run by Cloudflare" },
-};
 
-const KEY = "gs:ai:v1";
-let chat: Chat = { open: false, minimized: false, busy: false, messages: [], attached: null, box: null, ready: null, providers: [], provider: "gemini", deep: false };
+const KEY = "gs:ai:v1"; // this device: open / minimized, the window box, In depth
+const TALK = "va-helper-talk:v1"; // this tab: the conversation
+let chat: Chat = { open: false, minimized: false, busy: false, messages: [], attached: null, box: null, ready: null, deep: false };
 const SERVER = chat;
 let loaded = false;
 let readingCtx: ReadingContext | null = null;
@@ -55,10 +67,16 @@ const subs = new Set<() => void>();
 
 function persist() {
   try {
-    const { open, minimized, messages, box, provider, deep } = chat;
-    localStorage.setItem(KEY, JSON.stringify({ open, minimized, messages: messages.slice(-40), box, provider, deep }));
+    const { open, minimized, box, deep } = chat;
+    localStorage.setItem(KEY, JSON.stringify({ open, minimized, box, deep }));
   } catch {
     /* private mode */
+  }
+  try {
+    // (the "Searching…" status is only for the answer being written)
+    sessionStorage.setItem(TALK, JSON.stringify(chat.messages.slice(-40).map((m) => ({ ...m, status: undefined }))));
+  } catch {
+    /* storage blocked */
   }
 }
 function set(patch: Partial<Chat>, save = true) {
@@ -71,42 +89,50 @@ function load() {
   loaded = true;
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Partial<Chat>;
+    let talk: unknown = [];
+    try {
+      talk = JSON.parse(sessionStorage.getItem(TALK) ?? "[]");
+    } catch {
+      /* storage blocked */
+    }
     chat = {
       ...chat,
       open: !!s.open,
       minimized: !!s.minimized,
-      messages: Array.isArray(s.messages)
-        ? s.messages
+      messages: Array.isArray(talk)
+        ? (talk as ChatMsg[])
             .filter((m) => m && typeof m.text === "string")
             // An answer cut off by closing the page would show "Thinking…" forever (and an empty turn
             // makes the next request fail).
-            .map((m) => (m.role === "model" && !m.text ? { ...m, text: "(no answer — the page was closed)", error: true } : m))
+            // action lines are redone on a tap: only well-formed ones come back from storage
+            .map((m) => ({
+              ...m,
+              actions: Array.isArray(m.actions) ? m.actions.filter((a) => !!a && typeof a.line === "string" && isHelperAction(a.action)) : undefined,
+            }))
+            .map((m) => (m.role === "model" && !m.text && !m.actions?.length ? { ...m, text: "(no answer — the page was closed)", error: true } : m))
         : [],
       box: s.box ?? null,
-      provider: s.provider === "openai" ? "openai" : "gemini",
       deep: s.deep === true,
     };
+    // The conversation used to be kept on the device (before Dec 2): it now lasts only for the tab.
+    if (Array.isArray((s as { messages?: unknown }).messages)) persist();
   } catch {
     /* ignore */
   }
   if (isPrivate()) {
-    // Private mode: Ask AI is off, don't even ask the server; checked again on the next render once it's turned off
+    // Private mode: the helper is off, don't even ask the server; checked again on the next render once it's turned off
     loaded = false;
     return set({ ready: false, open: false }, false);
   }
   if (window.location.hash.startsWith("#vamove=") || (window as Window & { __vaMoving?: boolean }).__vaMoving) {
     // Arriving from the other site with the reader's data: the page takes it in and reloads at once, so the
-    // "is Ask AI on?" request waits for that (cut off by the reload, it left a CORS error in the console).
-    // The saved chat is already restored above; asked again on the next render.
+    // "is the helper on?" request waits for that (cut off by the reload, it left a CORS error in the console).
     loaded = false;
     return;
   }
   fetch("/api/ask")
     .then((r) => (r.ok ? r.json() : { ready: false }))
-    .then((d: { ready?: boolean; providers?: string[] }) => {
-      const providers = (d.providers ?? (d.ready ? ["gemini"] : [])).filter((p): p is AiProvider => p === "gemini" || p === "openai");
-      set({ ready: !!d.ready, providers, provider: providers.includes(chat.provider) ? chat.provider : (providers[0] ?? "gemini") }, false);
-    })
+    .then((d: { ready?: boolean }) => set({ ready: !!d.ready }, false))
     .catch(() => set({ ready: false }, false));
 }
 
@@ -128,10 +154,10 @@ export const setReadingContext = (c: ReadingContext | null) => {
 };
 export const getReadingContext = () => readingCtx;
 
-/** Private mode: Ask AI stays closed and says why (src/lib/privacy.ts). */
+/** Private mode: the helper stays closed and says why (src/lib/privacy.ts). */
 const aiOff = () => {
   if (!isPrivate()) return false;
-  toast(new PrivateModeError("Ask AI").message, 5000);
+  toast(new PrivateModeError("The helper").message, 5000);
   return true;
 };
 export const openAi = () => {
@@ -140,7 +166,6 @@ export const openAi = () => {
 export const minimizeAi = () => set({ minimized: true });
 export const closeAi = () => set({ open: false, minimized: false });
 export const setAiBox = (box: WinBox) => set({ box });
-export const setAiProvider = (provider: AiProvider) => set({ provider });
 export const setAiDeep = (deep: boolean) => set({ deep });
 export const detachVerse = () => set({ attached: null }, false);
 export const clearAiChat = () => set({ messages: [], attached: null });
@@ -169,37 +194,71 @@ export function stopAi() {
   controller?.abort();
 }
 
+/** Do an action the helper sent (or the reader tapped its line again). On a phone the sheet steps aside to show it. */
+export function runAction(a: ActionLine, again = false): boolean {
+  const ok = performAction(a.action, again);
+  if (ok && movesScreen(a.action) && !isWide()) {
+    minimizeAi();
+    toast(`${a.line}. Tap Ask to see the answer.`, 3500);
+  }
+  return ok;
+}
+
+/** Where the reader is, for the helper (the "[Page: …]" line, src/lib/helper/prompt.ts). */
+function pageContext() {
+  const ctx = readingCtx;
+  return {
+    path: window.location.pathname.slice(0, 300),
+    ...(ctx
+      ? {
+          work: ctx.at.work,
+          workName: ctx.work,
+          book: ctx.at.book,
+          chapter: ctx.at.chapter,
+          reference: ctx.reference,
+          versions: ctx.versions.slice(0, 20).map((v) => ({ id: v.id, abbr: v.abbr, language: v.language })),
+        }
+      : {}),
+    mode: isSimple() ? "simple" : "advanced",
+  };
+}
+
 export async function sendAi(question: string) {
-  const q = question.trim();
+  const q = question.trim().slice(0, MAX_QUESTION);
   if (chat.busy || (!q && !chat.attached) || aiOff()) return;
   const ctx = readingCtx;
   const attached = chat.attached;
   const at = attached?.at ?? ctx?.at;
   const userMsg: ChatMsg = { role: "user", text: q || "Please explain this verse.", ref: attached?.reference, at };
-  const history = [...chat.messages, userMsg];
-  set({ messages: [...history, { role: "model", text: "", at }], busy: true, attached: null });
+  // Earlier turns: text only, the newest last (the server trims further)
+  const history = chat.messages
+    .filter((m) => !m.error && m.text)
+    .slice(-16)
+    .map((m) => ({ role: m.role === "model" ? ("assistant" as const) : ("user" as const), text: (m.ref ? `[About ${m.ref}] ` : "") + m.text.slice(0, 4000) }));
+  set({ messages: [...chat.messages, userMsg, { role: "model", text: "", at }], busy: true, attached: null });
 
   controller = new AbortController();
   let text = "";
-  const update = (patch: Partial<ChatMsg>) => {
+  const update = (patch: Partial<ChatMsg>, save = false) => {
     const msgs = chat.messages.slice();
     msgs[msgs.length - 1] = { ...msgs[msgs.length - 1], ...patch };
-    set({ messages: msgs }, false);
+    set({ messages: msgs }, save);
   };
+  const actions: ActionLine[] = [];
+  const savedPlans = new Set<string>();
   try {
     const res = await fetch("/api/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       signal: controller.signal,
       body: JSON.stringify({
-        context: ctx
-          ? { reference: ctx.reference, work: ctx.work, versions: ctx.versions, passage: ctx.passage().slice(0, 24000) }
-          : null,
+        question: q,
+        history,
+        page: pageContext(),
         verse: attached,
-        provider: chat.provider,
+        // only the fallback services read the passage (Claude fetches exact text with its own tools)
+        context: ctx ? { reference: ctx.reference, work: ctx.work, versions: ctx.versions.map(({ abbr, name, language }) => ({ abbr, name, language })), passage: ctx.passage().slice(0, 24000) } : null,
         depth: chat.deep ? "deep" : "standard",
-        // Earlier turns: text only, the newest last (the server trims further).
-        messages: history.slice(-16).map((m) => ({ role: m.role, text: (m.ref ? `[About ${m.ref}] ` : "") + m.text.slice(0, 4000) })),
       }),
     });
     if (!res.ok || !res.body) {
@@ -208,13 +267,42 @@ export async function sendAi(question: string) {
     } else {
       const reader = res.body.getReader();
       const dec = new TextDecoder();
+      let buf = "";
+      let failed: string | null = null;
+      let finished = false;
       for (;;) {
         const { done, value } = await reader.read();
         if (done) break;
-        text += dec.decode(value, { stream: true });
-        update({ text });
+        buf += dec.decode(value, { stream: true });
+        const { events, rest } = parseEvents(buf);
+        buf = rest;
+        for (const e of events) {
+          if (e.t === "text") {
+            text += e.d;
+            update({ text, status: undefined });
+          } else if (e.t === "status") update({ status: e.d });
+          else if (e.t === "reset") {
+            // a refusal, or Claude failing and another service starting over: its text and its action lines go
+            // (what an action already did on screen stays done)
+            text = "";
+            actions.length = 0;
+            update({ text, actions: undefined, status: undefined });
+          } else if (e.t === "action") {
+            const line: ActionLine = { action: e.action, line: e.line };
+            // the same plan twice in one answer (same title and number of days) is saved once
+            const planKey = e.action.kind === "create_plan" ? `${e.action.title}|${e.action.days.length}` : null;
+            const repeat = !!planKey && savedPlans.has(planKey);
+            if (planKey) savedPlans.add(planKey);
+            if (!runAction(line, repeat)) line.failed = true;
+            actions.push(line);
+            update({ actions: actions.slice(), status: undefined });
+          } else if (e.t === "error") failed = e.d;
+          else if (e.t === "done") finished = true;
+        }
       }
-      if (!text.trim()) update({ text: "No answer came back — please try again.", error: true });
+      if (failed) update({ text: text ? `${text}\n\n${failed}` : failed, error: !text, status: undefined });
+      else if (!text.trim() && !actions.length) update({ text: "No answer came back. Please try again.", error: true, status: undefined });
+      else if (!finished) update({ text: text + " …(the answer was cut off)", status: undefined });
     }
   } catch (e) {
     if (leaving)
@@ -222,9 +310,10 @@ export async function sendAi(question: string) {
         text: (text ? text + " …" : "") + "(The page reloaded, probably because the site was just updated, before the answer finished. Please ask again.)",
       });
     else if ((e as Error).name === "AbortError") update({ text: text ? text + " …(stopped)" : "(stopped)" });
-    else update({ text: "Couldn’t reach the AI. Check your connection and try again.", error: true });
+    else update({ text: text || "Couldn’t reach the helper. Check your connection and try again.", error: !text });
   } finally {
     controller = null;
+    update({ status: undefined });
     set({ busy: false });
   }
 }

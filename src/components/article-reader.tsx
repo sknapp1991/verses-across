@@ -7,7 +7,8 @@ import { progressChanged } from "@/lib/achievements";
 import { findRefs } from "@/lib/refs";
 import { RefLink } from "@/components/ref-link";
 import { AiWord, looksForeign } from "@/components/ai-word";
-import { HomeAndBack, PageChrome } from "@/components/page-chrome";
+import { PageChrome } from "@/components/page-chrome";
+import { ArticleTopBar } from "@/components/article-top-bar";
 import { DEPTH_LABEL, DEPTHS, SERIES, volumeName, type Article, type ArticleSummary, type Depth, type StudyRef } from "@/lib/articles";
 import type { FoundRef } from "@/lib/refs";
 import { articleStudyChanged } from "@/lib/article-study";
@@ -113,9 +114,13 @@ function Answer({ id, legacy, question }: { id: string; legacy: string; question
         rows={3}
         aria-label={`Your answer: ${question}`}
         placeholder="Your answer (kept on this device, and on your other devices if sync is on)"
-        className="block w-full resize-y rounded-lg border border-line bg-panel px-3 py-2 font-sans text-base not-italic text-ink placeholder:text-faint focus:border-accent focus:outline-none"
+        className="block w-full resize-y rounded-lg border border-line bg-panel px-3 py-2 font-sans text-base not-italic text-ink placeholder:text-faint focus:border-accent focus:outline-none print:hidden"
       />
-      <span aria-live="polite" className="mt-1 block h-4 font-sans text-xs text-faint">
+      {/* The PDF (Download PDF): the whole answer as text, not a 3-line box that cuts it off; with "Without" (or no
+          answer) a blank space to write in by hand instead (globals.css .answer-print / .answer-blank) */}
+      {text.trim() && <span className="answer-print font-sans not-italic text-ink">{text}</span>}
+      <span aria-hidden className={`answer-blank ${text.trim() ? "has-text" : ""}`} />
+      <span aria-live="polite" className="mt-1 block h-4 font-sans text-xs text-faint print:hidden">
         {saved && text.trim() ? "Saved on this device" : ""}
       </span>
     </span>
@@ -228,7 +233,7 @@ const a = "underline underline-offset-2 hover:text-ink";
 
 /** Prose styles for the article body (no typography plugin: the few elements articles use). */
 const PROSE =
-  "space-y-4 leading-relaxed text-ink/90 [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:border-l-4 [&_blockquote]:border-line [&_blockquote]:pl-4 [&_blockquote]:italic [&_h2]:scroll-mt-20 [&_h2]:pt-4 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-ink [&_h3]:scroll-mt-20 [&_h3]:pt-2 [&_h3]:font-serif [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-ink [&_hr]:my-8 [&_hr]:border-line [&_li]:my-1 [&_ol]:list-decimal [&_ol]:pl-6 [&_strong]:text-ink [&_ul]:list-disc [&_ul]:pl-6";
+  "space-y-4 leading-relaxed text-ink/90 [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:border-l-4 [&_blockquote]:border-line [&_blockquote]:pl-4 [&_blockquote]:italic [&_h2]:scroll-mt-[calc(var(--bar-h)+env(safe-area-inset-top)+0.75rem)] [&_h2]:pt-4 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-ink [&_h3]:scroll-mt-[calc(var(--bar-h)+env(safe-area-inset-top)+0.75rem)] [&_h3]:pt-2 [&_h3]:font-serif [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-ink [&_hr]:my-8 [&_hr]:border-line [&_li]:my-1 [&_ol]:list-decimal [&_ol]:pl-6 [&_strong]:text-ink [&_ul]:list-disc [&_ul]:pl-6";
 
 function pickDepth(article: Article): Depth {
   const have = DEPTHS.filter((d) => article.tiers[d]);
@@ -354,7 +359,7 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
   const date = article.date ? new Date(`${article.date}T12:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : "";
 
   return (
-    <main ref={scroller} className="h-app overflow-y-auto bg-paper text-muted print:h-auto print:overflow-visible">
+    <main ref={scroller} className="h-app overflow-y-auto [--bar-h:3.3125rem] bg-paper text-muted print:h-auto print:overflow-visible">
       {/* (Download PDF prints the whole article: the page's own scroll box is lifted when printing) */}
       <div className="fixed inset-x-0 top-0 z-30 h-1 bg-transparent print:hidden" aria-hidden>
         <div className="h-full bg-accent transition-[width] duration-150" style={{ width: `${Math.round(progress * 100)}%` }} />
@@ -362,11 +367,13 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
       <div className="print:hidden">
         <PageChrome fallback="/articles" />
       </div>
+      {/* Home / Previous page / All articles, light/dark and Colours: a slim bar that hides while reading down */}
+      <ArticleTopBar scroller={scroller} fallback="/articles" />
       {/* bookcase · contents · the article · Study guide (the widest screens show all four) */}
       {/* (on the widest screens the bookcase fills the whole left margin, top to bottom: my brother's ticket 7873673b) */}
       <div className="flex justify-center gap-8 px-4 md:px-8 min-[1760px]:pl-0">
       {library.length > 1 && (
-        <aside className="sticky top-0 hidden h-[var(--app-h,100dvh)] min-w-64 max-w-xl flex-[2] self-start overflow-y-auto overscroll-contain min-[1760px]:block print:hidden">
+        <aside className="sticky top-[calc(var(--bar-h)+env(safe-area-inset-top))] hidden h-[calc(var(--app-h,100dvh)-var(--bar-h)-env(safe-area-inset-top))] min-w-64 max-w-xl flex-[2] self-start overflow-y-auto overscroll-contain min-[1760px]:block print:hidden">
           <Bookcase articles={library} current={article.slug} />
         </aside>
       )}
@@ -398,11 +405,6 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
           </p>
         )}
         <header className="space-y-3">
-          <HomeAndBack fallback="/articles">
-            <Link href="/articles" className={a}>
-              All articles
-            </Link>
-          </HomeAndBack>
           <p className="text-xs uppercase tracking-wide">
             Volume {article.volume} · {volumeName(article.volume)}
             {article.series && (

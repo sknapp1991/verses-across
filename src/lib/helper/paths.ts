@@ -1,0 +1,59 @@
+/**
+ * The internal pages the helper may open (open_page): checked in the Worker, and again in the browser before it
+ * navigates. No imports, so the browser bundle can use it without the tool definitions (and zod).
+ */
+
+/** Pages with fixed addresses (the Study lab's list, src/app/study-lab/page.tsx, and the main pages). */
+export const ALLOWED_PAGES = [
+  "/read",
+  "/about",
+  "/articles",
+  "/themes",
+  "/groups",
+  "/study-lab",
+  "/study-paths",
+  "/whats-new",
+  "/coming-soon",
+  "/bible-history",
+  "/differences",
+  "/memorize",
+  "/speed-reader",
+  "/slow-reading",
+  "/literary-shape",
+  "/time-and-place",
+  "/echoes",
+  "/pop-culture-bible",
+  "/commentary",
+  "/word-journeys",
+  "/translation-lab",
+  "/learn-alphabets",
+  "/aleph-alpha-alif",
+] as const;
+/** Pages with one slug after them: an article (/articles/<slug>) or a theme (/themes/<id>). */
+const SLUG_PAGES = ["/articles/", "/themes/"];
+const SLUG = /^[a-z0-9][a-z0-9-]{0,80}$/;
+/** A chapter address: /read/<work>/<book>/<chapter> (open_passage is the better tool, but this is safe too). */
+const READ = /^\/read\/[a-z0-9][a-z0-9-]{0,60}\/[a-z0-9][a-z0-9-]{0,60}\/\d{1,4}$/;
+
+/**
+ * The internal address to open, or null when it isn't one the helper may open. Only a path on this site: no scheme,
+ * host, "//", backslash, "..", encoded characters, query, or a "#" other than "#v<verse>" on a chapter. A trailing "/"
+ * is dropped.
+ */
+export function safeInternalPath(raw: string): string | null {
+  if (typeof raw !== "string") return null;
+  let p = raw.trim();
+  if (!p.startsWith("/") || p.startsWith("//") || /[\\%@:?\s]/.test(p) || p.includes("..")) return null;
+  let hash = "";
+  const h = p.indexOf("#");
+  if (h >= 0) {
+    hash = p.slice(h);
+    p = p.slice(0, h);
+    if (!/^#v\d{1,3}[a-z]?$/.test(hash)) return null;
+  }
+  if (p.length > 1) p = p.replace(/\/+$/, "");
+  if ((ALLOWED_PAGES as readonly string[]).includes(p)) return hash ? null : p;
+  for (const pre of SLUG_PAGES) if (p.startsWith(pre) && SLUG.test(p.slice(pre.length))) return hash ? null : p;
+  if (READ.test(p)) return p + hash;
+  return null;
+}
