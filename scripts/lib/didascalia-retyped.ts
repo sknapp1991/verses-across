@@ -1,5 +1,5 @@
 /**
- * The Ethiopic Didascalia (Harden 1920): passages the archive.org OCR could not read, retyped by hand from the page
+ * The Ethiopic Didascalia (Harden 1920): passages the archive.org OCR could not read, retyped from the page
  * images of the same scan (archive.org cu31924096083336, the PDF; `page` = Harden's printed page).
  *
  * Each entry replaces, in its chapter, the imported text from `from` to `to` (both included, matched exactly in the
@@ -8,7 +8,8 @@
  * A "\n" in `text` starts a new paragraph (= a new verse), where Harden starts one.
  * Used by scripts/import-ethiopian.ts (didascalia); an entry that no longer matches stops the import.
  */
-export type Retyped = { chapter: number; page: string; from: string; to: string; text: string };
+/** `footnote`: the span also holds one of Harden's footnotes that the OCR read into the text (removed here). */
+export type Retyped = { chapter: number; page: string; from: string; to: string; text: string; footnote?: true };
 
 export const RETYPED: Retyped[] = [
   {
@@ -38,7 +39,7 @@ export const RETYPED: Retyped[] = [
   {
     chapter: 9,
     page: "52-53",
-    from: "prophet of the bishop.: Wherefore it",
+    footnote: true, from: "prophet of the bishop.: Wherefore it",
     to: "do anything without the counsel of the bishop.",
     text: "prophet of the bishop.\nWherefore it is not right that he should do anything without the counsel of the bishop.",
   },
@@ -50,9 +51,9 @@ export const RETYPED: Retyped[] = [
     text:
       "the ruler of thy people.” For this law was not ordained concerning stones and trees which the Gentiles worship, but rather with respect to priests and wise men. For to these He said, “Ye are gods, and all of you sons of the Most High.”",
   },
-  { chapter: 12, page: "73", from: "holy, without sary to read", to: "neophytes. blemish", text: "holy, without blemish" },
+  { chapter: 12, page: "73", footnote: true, from: "holy, without sary to read", to: "neophytes. blemish", text: "holy, without blemish" },
   { chapter: 12, page: "74", from: "Acts of the Apostles and the -\nEpistles", to: "Acts of the Apostles and the -\nEpistles", text: "Acts of the Apostles and the Epistles" },
-  { chapter: 13, page: "83-84", from: "for the doings I follow the punctuation", to: "Eccl 4, of a sluggard", text: "for the doings of a sluggard" },
+  { chapter: 13, page: "83-84", footnote: true, from: "for the doings I follow the punctuation", to: "Eccl 4, of a sluggard", text: "for the doings of a sluggard" },
   {
     chapter: 14,
     page: "86-88",
@@ -78,13 +79,13 @@ export const RETYPED: Retyped[] = [
       "be secret.” Thus let the widow pray for them that have given unto her and bestowed alms upon her, for she is as the sanctuary, and thy Father, who seeth thee in secret, shall reward thee openly. But widows who walk not after the commandment of God are envious of him who hath given alms to their sister, (and) they ask, and say, Who is it that hath shown this mercy towards her? And then when they understand and know, they go to him that hath given alms to their sister to trouble him, and say unto him, Why hast thou given first unto her, while we are far more destitute than she? For they are foolish who say thus, thinking it is a gift from man, whereas the gift of favour is from God. But if she was manifestly in want, they ought not to go to trouble him that showeth mercy, but rather is it right that they should remain at home, and fall down on their faces, and repent and pray to God. For God sheweth mercy to them that proclaim His goodness. Our Lord saith, “When ye enter into a house, say, Peace be to this house, and if a son of peace be there, your peace shall rest upon it; and, if not, your peace shall return to you.”\n" +
       "But if peace find not (a place) prepared (for her) where she may rest, she abideth not there, but returneth",
   },
-  { chapter: 21, page: "101-102", from: "defiled in spirit. Those ing a esene", to: "let him not rethat make sacrifice thus", text: "defiled in spirit. Those that make sacrifice thus" },
+  { chapter: 21, page: "101-102", footnote: true, from: "defiled in spirit. Those ing a esene", to: "let him not rethat make sacrifice thus", text: "defiled in spirit. Those that make sacrifice thus" },
   { chapter: 21, page: "102", from: "is unclean 3, Teceive it", to: "is unclean 3, Teceive it", text: "is unclean; receive it" },
   { chapter: 21, page: "103", from: "pardon their sin.” 22, And", to: "pardon their sin.” 22, And", text: "pardon their sin.” And" },
   {
     chapter: 25,
     page: "113-114",
-    from: "the reward of the martyrs\n(II) a fresh chapter",
+    footnote: true, from: "the reward of the martyrs\n(II) a fresh chapter",
     to: "Gabriel said unto Daniel, ‘Many",
     text: "the reward of the martyrs Gabriel said unto Daniel, “Many",
   },
@@ -105,7 +106,7 @@ export const RETYPED: Retyped[] = [
   {
     chapter: 28,
     page: "120-121",
-    from: "make mention of their The title",
+    footnote: true, from: "make mention of their The title",
     to: "nor b ow before them",
     text: "make mention of their names with our lips, nor bow before them",
   },
@@ -122,18 +123,18 @@ export const RETYPED: Retyped[] = [
   {
     chapter: 29,
     page: "128-129",
-    from: "the prophecies of the from Isaiah.",
+    footnote: true, from: "the prophecies of the from Isaiah.",
     to: "must be read. prophets that",
     text: "the prophecies of the prophets that",
   },
-  { chapter: 30, page: "133", from: "weep and mourn. sative in A.", to: "Bar 3, 36ff.", text: "weep and mourn." },
-  { chapter: 32, page: "143-144", from: "bishop in the a corrupt form", to: "text is found in E. city of Rome", text: "bishop in the city of Rome" },
-  { chapter: 32, page: "141", from: "called Gitthae t Now", to: "called Gitthae t Now", text: "called Gitthae. Now" },
-  { chapter: 32, page: "145-146", from: "some who without\nThe reading of A", to: "It is a shame openly", text: "some who without shame openly" },
+  { chapter: 30, page: "133", footnote: true, from: "weep and mourn. sative in A.", to: "Bar 3, 36ff.", text: "weep and mourn." },
+  { chapter: 32, page: "143-144", footnote: true, from: "bishop in the a corrupt form", to: "text is found in E. city of Rome", text: "bishop in the city of Rome" },
+  { chapter: 32, page: "141", from: "called Gitthae t Now", to: "called Gitthae t Now", text: "called Gitthae Now" }, // no full stop in the print (the dagger and footnote 1 stand there)
+  { chapter: 32, page: "145-146", footnote: true, from: "some who without\nThe reading of A", to: "It is a shame openly", text: "some who without shame openly" },
   { chapter: 33, page: "147", from: "and James,\nBible translates", to: "the bishop of Jerusalem", text: "and James, the bishop of Jerusalem" },
   { chapter: 33, page: "147", from: "Barsabbas t, and", to: "Barsabbas t, and", text: "Barsabbas, and" },
   { chapter: 33, page: "148", from: "arid the day af judgment", to: "arid the day af judgment", text: "and the day of judgment" },
-  { chapter: 33, page: "148", from: "his works. first letter", to: "‘‘letter above. For the whole", text: "his works. For the whole" },
+  { chapter: 33, page: "148", footnote: true, from: "his works. first letter", to: "‘‘letter above. For the whole", text: "his works. For the whole" },
   { chapter: 10, page: "56", from: "(slain 57]", to: "(slain 57]", text: "(slain)" },
   { chapter: 14, page: "84", from: "duties of the wigows", to: "duties of the wigows", text: "duties of the widows" },
   { chapter: 14, page: "88", from: "in their foll a (it) i dishonour and a shame.: But teach", to: "in their foll a (it) i dishonour and a shame.: But teach", text: "in their folly count (it) a dishonour and a shame.\nBut teach" },
@@ -191,8 +192,8 @@ export const RETYPED: Retyped[] = [
   },
   { chapter: 36, page: "172", from: "appoint as is fitting for ye", to: "appoint as is fitting for ye", text: "appoint as is fitting, for ye" },
   { chapter: 36, page: "174", from: "“T will multiply", to: "“T will multiply", text: "“I will multiply" },
-  { chapter: 36, page: "174-175", from: "known Christ in son instead of the second. etc. our father", to: "known Christ in son instead of the second. etc. our father", text: "known Christ in our father" },
-  { chapter: 40, page: "184-185", from: "O Lord our God, the lieve", to: "eae Almighty,", text: "O Lord our God, the Almighty," },
+  { chapter: 36, page: "174-175", footnote: true, from: "known Christ in son instead of the second. etc. our father", to: "known Christ in son instead of the second. etc. our father", text: "known Christ in our father" },
+  { chapter: 40, page: "184-185", footnote: true, from: "O Lord our God, the lieve", to: "eae Almighty,", text: "O Lord our God, the Almighty," },
   { chapter: 40, page: "185", from: "He hath saved the\n- whole world", to: "He hath saved the\n- whole world", text: "He hath saved the whole world" },
   { chapter: 40, page: "185", from: "and praise t! Thee", to: "and praise t! Thee", text: "and praise Thee" },
   {

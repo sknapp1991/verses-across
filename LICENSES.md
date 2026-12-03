@@ -176,7 +176,7 @@ of the Apostles).
   the Covenant is its own book (batch 2, below).
 - **The Ethiopic Didascalia** – translated from the Ethiopic by J. M. Harden (London: SPCK, 1920), public domain; the
   OCR text of the Internet Archive scan (cu31924096083336), cleaned of page heads, footnotes and OCR slips, and 66
-  passages the OCR could not read retyped by hand from the page images of the same scan
+  passages the OCR could not read retyped from the page images of the same scan
   (`scripts/lib/didascalia-retyped.ts`, Dec 2026). In *Broader New Testament*.
 
 ## Ethiopian Orthodox canon, batch 2 (Christianity, added Dec 2026, `scripts/import-meqabyan.ts`)
@@ -190,10 +190,12 @@ of the Apostles).
   Credit: "Ge'ez text: Beta maṣāḥǝft (Universität Hamburg), CC BY-SA 4.0; English: AI translation (Claude) for
   Verses Across, CC BY-SA 4.0". Names in their usual English forms; the unfamiliar ones are listed in each book's
   chapter 1 note (Tsirutsaydan, Maccabeus, Abya, Seela and Pantos, Sebelyanos, …). `scripts/check-ethiopian-b2.ts`
-  checks the two against each other.
+  checks the two against each other. Every verse of Meqabyan and the Sinodos parts was checked a second time
+  against the Ge'ez, and the Galilee discourse against the French (`docs/ethiopian-b2-second-pass.md`); likely readings
+  of corrupt places are in chapter notes (`scripts/lib/ethiopian-b2-notes.ts`).
 - **Sinodos, three parts** (*Broader New Testament*; the parts Horner's Statutes of the Apostles, 1904, does not
   translate): the Canons after the Ascension (72 paragraphs: the Ascension, Pentecost and the apostles' missions, 30
-  commandments, an epilogue; close to the Syriac Teaching of the Apostles), the 56 Apostolic Canons, and the Abṭǝlis
+  commandments, an epilogue; related to the Syriac Teaching of the Apostles), the 56 Apostolic Canons, and the Abṭǝlis
   (81 canons; the first of Beta maṣāḥǝft's two recensions, LIT2677ACABt1). Ge'ez: Beta maṣāḥǝft (LIT2673CanonsAscension,
   LIT2670AC56, LIT2677ACABt1), **CC BY-SA 4.0**; English: **AI translation** (Claude) for Verses Across, **CC BY-SA
   4.0**, same credit line as Meqabyan (`scripts/import-sinodos.ts`).

@@ -6,7 +6,7 @@
  * James, already on the site).
  *
  * Source: the archive.org OCR text of PO IX (patrologiaorient09pariuoft_djvu.txt, lines 9898-10422), from which
- * Guerrier's French of ch. 1-11 was put back together by hand (Ethiopic OCR, footnotes, running heads dropped; OCR
+ * Guerrier's French of ch. 1-11 was put back together (Ethiopic OCR, footnotes, running heads dropped; OCR
  * slips mended; one unreadable word "[…]"), and an AI translation (Claude) of that French. Both are kept as
  * "<chapter>:<verse><TAB>text" files (one verse = one of Guerrier's paragraphs; he has no verse numbers):
  *

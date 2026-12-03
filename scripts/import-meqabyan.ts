@@ -16,11 +16,12 @@
  * chapter, with the same verse numbers; scripts/check-ethiopian-b2.ts compares the two.
  *
  * Verse numbers are kept as the XML gives them. Where a line's number is out of order (a numeral of the text read as
- * a verse number, 17 places), the line is joined to the verse before it with the numeral restored; each join is printed.
+ * a verse number, 19 places), the line is joined to the verse before it with the numeral restored; each join is printed.
  */
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chapterSchema } from "../src/lib/schema";
+import { CHAPTER_NOTES } from "./lib/ethiopian-b2-notes";
 
 const ROOT = path.resolve(__dirname, "..");
 const RAW = path.join(ROOT, "data", "raw", "ethiopian-b2");
@@ -44,7 +45,9 @@ const decode = (s: string) =>
     .replace(/&apos;/g, "'")
     .replace(/&amp;/g, "&");
 
-const ETH_NUM = ["", "፩", "፪", "፫", "፬", "፭", "፮", "፯", "፰", "፱", "፲"];
+const ETH_NUM = ["፩", "፪", "፫", "፬", "፭", "፮", "፯", "፰", "፱", "፲"];
+/** 1-10 as a Ge'ez numeral; anything else (0, 11…) undefined. */
+const geezNumeral = (n: number) => (Number.isInteger(n) && n >= 1 && n <= 10 ? ETH_NUM[n - 1] : undefined);
 export const merges: string[] = [];
 
 export async function parseBook(file: string): Promise<{ chapter: number; verses: Verse[] }[]> {
@@ -56,12 +59,13 @@ export async function parseBook(file: string): Promise<{ chapter: number; verses
   for (let i = 1; i < parts.length; i += 2) {
     const chapter = Number(parts[i]);
     const verses: Verse[] = [];
-    for (const m of parts[i + 1].matchAll(/<l n="([^"]*)"\s*>([\s\S]*?)<\/l>/g)) {
+    const lines = [...parts[i + 1].matchAll(/<l n="([^"]*)"\s*>([\s\S]*?)<\/l>/g)];
+    for (const [k, m] of lines.entries()) {
       // "%", "))", "()": a numeral the digitisation could not read (Gideon "defeated [N]", 1 Meq 24:1) → "[…]";
       // an Arabic digit inside a word ("ወ2በአምሳለ") → a Ge'ez numeral.
       const t = decode(m[2].replace(/<[^>]+>/g, " "))
         .replace(/[%()]+/g, " […] ")
-        .replace(/\d+/g, (d) => ` ${ETH_NUM[Number(d)] ?? d} `)
+        .replace(/\d+/g, (d) => ` ${geezNumeral(Number(d)) ?? d} `)
         .replace(/\s+/g, " ")
         .replace(/ ፡/g, "፡")
         .trim();
@@ -69,10 +73,13 @@ export async function parseBook(file: string): Promise<{ chapter: number; verses
       // A line whose number is not the next verse is the rest of the verse before it: the digitisation read a numeral
       // of the text ("ለ፭ ነገሥት", "the five kings", 2 Meq 8:23) as a verse number and broke the line there.
       // The numeral is put back as a Ge'ez numeral and the two lines joined.
+      // Guard: only where the numbering then resumes (the expected number comes later, or this is the last line);
+      // a genuinely skipped or repeated verse number stops the import instead of being joined.
       if (verses.length && n !== String(verses.length + 1)) {
         const prev = verses[verses.length - 1];
-        const numeral = ETH_NUM[Number(n)];
-        if (!numeral) throw new Error(`${file} ${chapter}: line numbered ${n} after verse ${prev.v}`);
+        const numeral = /^\d+$/.test(n) ? geezNumeral(Number(n)) : undefined;
+        const resumes = k === lines.length - 1 || lines.slice(k + 1).some((x) => x[1].trim() === String(verses.length + 1));
+        if (!numeral || !resumes) throw new Error(`${file} ${chapter}: line numbered ${n} after verse ${prev.v}`);
         prev.t = `${prev.t} ${numeral} ${t}`;
         merges.push(`${file} ${chapter}:${prev.v} + "${n}"`);
         continue;
@@ -128,7 +135,8 @@ async function main() {
         });
         const want = g.verses.map((v) => v.v).join(",");
         if (verses.map((v) => v.v).join(",") !== want || verses.some((v) => !v.t)) throw new Error(`${b.id} ${g.chapter}: English verses do not match the Ge'ez`);
-        const note = g.chapter === 1 ? NOTES[b.id] : undefined;
+        const parts = [g.chapter === 1 ? NOTES[b.id] : "", ...(CHAPTER_NOTES[`${b.id}-${g.chapter}`] ?? [])].filter(Boolean);
+        const note = parts.length ? parts.join(" ") : undefined;
         const data = chapterSchema.parse({ work: "meqabyan", version: "ai-meq", book: b.id, chapter: g.chapter, ...(note ? { note } : {}), verses });
         const head = JSON.stringify({ work: "meqabyan", version: "ai-meq", book: b.id, chapter: g.chapter, ...(note ? { note } : {}) }).slice(0, -1);
         await writeFile(path.join(dir, `${g.chapter}.json`), `${head},"verses":[\n${data.verses.map((x) => JSON.stringify(x)).join(",\n")}\n]}\n`);
@@ -143,7 +151,7 @@ async function main() {
 const COMMON =
   "AI translation (Claude) from the Ge'ez of the Ethiopian Orthodox printed Bible, chapter by chapter, kept close to the Ge'ez. Square brackets mark a word supplied where one is plainly missing; “[…]” marks a numeral the digitised Ge'ez lost; a verse that ends mid-sentence breaks off in the Ge'ez too. Names in their usual English forms;";
 const NOTES: Record<string, string> = {
-  "1mq": `${COMMON} Tsirutsaydan (ጺሩጻይዳን), a king who worshipped idols; Maccabeus (መቃቢስ, also መቃብዮስ) of the tribe of Benjamin; his sons Abya, Seela and Pantos, the Maccabees (መቃብያን); Mebkyus (መብክዩስ); Sebelyanos (ሰብልያኖስ), the deceiver, the devil; Ra'aytawi (ረዓይታዊ), a word left untranslated: perhaps "giant" (it is used of Goliath); Akemelek, Qarneon, Akrandes, Amenesar, Gelabuhe, Patos, Kefaz, Dimaso and Ratsyon are names not otherwise known, given as they are spelled.`,
+  "1mq": `${COMMON} Tsirutsaydan (ጺሩጻይዳን), a king who worshipped idols; Maccabeus (መቃቢስ, also መቃብዮስ) of the tribe of Benjamin; his sons Abya, Seela and Pantos, the Maccabees (መቃብያን); Mebkyus (መብክዩስ); Sebelyanos (ሰብልያኖስ), the deceiver, the devil; ረዓይታዊ and ረዓይት are rendered "giant(s)" (as in Ethiopic Enoch; it is used of Goliath); Akemelek, Qarneon, Akrandes, Amenesar, Gelabuhe, Patos, Kefaz, Dimaso and Ratsyon are names not otherwise known, given as they are spelled.`,
   "2mq": `${COMMON} Maccabeus the Moabite (መቃቢስ); Tsirutsaydan (ጺሩጻይዳን); Sebelyanos (ሰብልያኖስ), the deceiver, the devil; Gereg, Ramat and Telmyakos (ጥልምያኮስ) are names not otherwise known, given as they are spelled; Tekeze is the river of Ethiopia.`,
   "3mq": `${COMMON} Sebelyanos (ሰብልያኖስ), the one who opposes the Creator, the devil; Sheol and Gehenna as in other English Bibles; "the Garden" is Paradise.`,
 };

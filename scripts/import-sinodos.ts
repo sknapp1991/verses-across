@@ -19,6 +19,7 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chapterSchema } from "../src/lib/schema";
+import { CHAPTER_NOTES } from "./lib/ethiopian-b2-notes";
 
 const ROOT = path.resolve(__dirname, "..");
 const RAW = path.join(ROOT, "data", "raw", "ethiopian-b2");
@@ -70,7 +71,7 @@ async function write(version: string, book: string, verses: Verse[], note?: stri
 const COMMON =
   "AI translation (Claude) from the Ge'ez of Beta maṣāḥǝft, kept close to the Ge'ez; one verse per paragraph of the edition. Square brackets mark a word supplied for sense; where the Ge'ez is corrupt the translation stays close to it.";
 export const NOTES: Record<string, string> = {
-  "sin-asc": `${COMMON} The book calls itself "the account of the apostles after our Lord and God Christ ascended: the Sinodos which they commanded, which Clement wrote": the Ascension and Pentecost and where each apostle went (1-22), thirty commandments (23-52), and an epilogue (53-72). It is close to the Syriac Teaching of the Apostles (Doctrina Apostolorum). ጳጳስ is rendered "metropolitan".`,
+  "sin-asc": `${COMMON} The book calls itself "the account of the apostles after our Lord and God Christ ascended: the Sinodos which they commanded, which Clement wrote": the Ascension and Pentecost and where each apostle went (1-22), thirty commandments (23-52), and an epilogue (53-72). It is related to the Syriac Teaching of the Apostles (Doctrina Apostolorum). ጳጳስ is rendered "metropolitan".`,
   "sin-56": `${COMMON} "The Sinodos of the Church, which the apostles gave by the hand of Clement": the 56 Apostolic Canons (verse 0 is the title). Canons 54-55 list the books of the Old and New Testaments. "Deposed" (ይስዐር), "excommunicated" (ይሰደድ), "cut off" (ይትመተር), "suspended" (ይትፈለጥ).`,
   "sin-abt": `${COMMON} The Abṭǝlis ("canons"), "which Clement made known on behalf of Peter his teacher": 81 canons (verse 0 is the title, 82 the closing), from the first of Beta maṣāḥǝft's two recensions (LIT2677ACABt1; the other has 80). Canon 81 is the list of the books of Scripture. ጳጳስ is rendered "metropolitan" and ሊቀ ጳጳሳት "archbishop"; Absiris (canon 78) is probably Onesimus.`,
 };
@@ -88,7 +89,7 @@ async function main() {
       return { v: v.trim(), t: t.join(" ").replace(/\s+/g, " ").trim() };
     });
     if (en.map((v) => v.v).join() !== geez.map((v) => v.v).join() || en.some((v) => !v.t)) throw new Error(`${p.book}: English paragraphs do not match the Ge'ez`);
-    await write("ai-sin", p.book, en, NOTES[p.book]);
+    await write("ai-sin", p.book, en, [NOTES[p.book], ...(CHAPTER_NOTES[p.book] ?? [])].join(" "));
   }
 }
 

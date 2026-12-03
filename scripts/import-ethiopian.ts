@@ -701,6 +701,13 @@ async function didascalia() {
       const a = joined.indexOf(r.from);
       const b = a < 0 ? -1 : joined.indexOf(r.to, a);
       if (a < 0 || b < 0) throw new Error(`Didascalia ${r.chapter} (p. ${r.page}): retyped passage not found: ${a < 0 ? r.from : r.to}`);
+      // Guards: the start must be unambiguous, and the span replaced no more than twice the retyped text (so a
+      // stale `to` can't swallow good text); for an entry that removes a footnote the OCR read into the text, no more
+      // than 300 characters beyond it.
+      if (joined.indexOf(r.from, a + 1) >= 0) throw new Error(`Didascalia ${r.chapter} (p. ${r.page}): "${r.from}" occurs more than once`);
+      const span = b + r.to.length - a;
+      const limit = r.footnote ? r.text.length + 300 : 2 * r.text.length; // a leaked footnote: at most 300 characters more
+      if (span > limit) throw new Error(`Didascalia ${r.chapter} (p. ${r.page}): replaces ${span} characters with ${r.text.length}`);
       joined = joined.slice(0, a) + r.text + joined.slice(b + r.to.length);
       retyped++;
     }

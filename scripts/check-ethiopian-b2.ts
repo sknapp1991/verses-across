@@ -52,6 +52,7 @@ async function main() {
         if (!v.t.trim() || !g.verses[j]?.t.trim()) errors.push(`${ref}: empty verse`);
         if (/[ሀ-᎟]/.test(v.t)) errors.push(`${ref}: Ge'ez letters in the English`);
         if (/[%)]{2}|%/.test(v.t)) errors.push(`${ref}: digitisation mark in the English`);
+        if (/\[\.\.\.\]/.test(v.t)) errors.push(`${ref}: "[...]" (use "[…]")`);
         const gl = (g.verses[j]?.t ?? "").replace(/[\s፡።]/g, "").length;
         if (gl >= 12) ratios.push({ ref, r: v.t.length / gl });
         const m = v.t.match(/\b(Seblanyos|Sablanyos|Sebelianos|Tsirutsaidan|Tsirutsaydon|Maccabis|Meqabis|Reaytawite)\b/);
@@ -80,6 +81,7 @@ async function main() {
     if (n !== want) errors.push(`${work}/${book}: ${n} verses, expected ${want}`);
     for (const c of [...src, ...tr]) for (const v of c.verses) if (!v.t.trim()) errors.push(`${work}/${book} ${c.chapter}:${v.v}: empty verse`);
     for (const c of tr) for (const v of c.verses) if (/[ሀ-᎟]/.test(v.t)) errors.push(`${work}/${book} ${c.chapter}:${v.v}: Ge'ez letters in the English`);
+    for (const c of [...src, ...tr]) for (const v of c.verses) if (/\[\.\.\.\]/.test(v.t)) errors.push(`${work}/${book} ${c.chapter}:${v.v}: "[...]" (use "[…]")`);
     console.log(`${work}/${book}: ${n} verses in ${tr.length} chapter(s); ${a} and ${b} match`);
   }
   // English letters per Ge'ez syllable: typically ~3.5-5; far outside → look at the verse.
