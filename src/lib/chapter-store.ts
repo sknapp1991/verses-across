@@ -5,13 +5,14 @@
  * shows its own loading state without blocking the others.
  */
 import { createContext, createElement, useContext, useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
-import { sideOfWork } from "./catalog";
+import { gapFillFor, sideOfWork } from "./catalog";
 import { ORIGINS, SITE_SIDE } from "./site";
 import type { Chapter } from "./schema";
 
 export type ChapterEntry =
   | { status: "loading" }
-  | { status: "ok"; data: Chapter }
+  /** `gap`: the text is our AI gap filler (that version id) shown because this version lacks the book (row AX). */
+  | { status: "ok"; data: Chapter; gap?: string }
   | { status: "error"; message: string };
 
 const cache = new Map<string, ChapterEntry>();
@@ -58,18 +59,53 @@ export function loadChapter(key: string, { retry = false } = {}) {
   cache.set(key, { status: "loading" });
   emit();
   const [work, version, book, ch] = key.split("/");
-  loadBook(`${work}/${version}/${book}`, retry)
+  // Roadmap row AX: where the reader asked for it, a version that lacks this book shows our labelled AI translation.
+  const gap = gapShown.has(version) ? gapFillFor(version, book) : undefined;
+  loadBook(`${work}/${gap?.id ?? version}/${book}`, retry)
     .then((b) => {
       const c = b.chapters[ch];
       if (!c) throw new Error("Chapter not available in this version");
       return { work, version, book, chapter: Number(ch), ...c } as Chapter;
     })
-    .then((data) => cache.set(key, { status: "ok", data }))
+    .then((data) => cache.set(key, gap ? { status: "ok", data, gap: gap.id } : { status: "ok", data }))
     .catch((e: unknown) => {
       const offline = typeof navigator !== "undefined" && !navigator.onLine;
-      cache.set(key, { status: "error", message: offline ? "You appear to be offline" : String((e as Error).message ?? e) });
+      // A book the catalog says this version lacks (it has a gap filler): say so even offline, so the column keeps its
+      // "Show our AI translation" button after Hide (scripts/check-gap-fill.ts checks the version really lacks it).
+      const lacks = !gap && !!gapFillFor(version, book);
+      cache.set(key, { status: "error", message: lacks ? "Not available in this version" : offline ? "You appear to be offline" : String((e as Error).message ?? e) });
     })
     .finally(emit);
+}
+
+/** Versions whose missing books the reader chose to see in our AI translation (roadmap row AX); kept per browser. */
+const GAP_KEY = "va-gap-fill";
+const gapShown = new Set<string>(
+  (() => {
+    try {
+      return typeof localStorage === "undefined" ? [] : (JSON.parse(localStorage.getItem(GAP_KEY) ?? "[]") as string[]);
+    } catch {
+      return [];
+    }
+  })(),
+);
+
+/** Show (or stop showing) the AI gap filler in `version`'s column, and reload that version's affected chapters. */
+export function setGapFill(version: string, on: boolean) {
+  if (on) gapShown.add(version);
+  else gapShown.delete(version);
+  try {
+    localStorage.setItem(GAP_KEY, JSON.stringify([...gapShown]));
+  } catch {}
+  for (const [key, e] of [...cache]) {
+    const [, ver, book] = key.split("/");
+    if (ver !== version || !gapFillFor(version, book)) continue;
+    if (on ? e.status === "error" : e.status === "ok" && e.gap) {
+      cache.delete(key);
+      loadChapter(key);
+    }
+  }
+  emit();
 }
 
 /**

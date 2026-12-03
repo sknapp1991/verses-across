@@ -87,6 +87,7 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   didascalia: ["harden"],
   sinodos: ["ai-sin", "geez-sin"],
   galilee: ["ai-gal", "guerrier-gal"],
+  qalementos: ["ai-qal", "grebaut-qal"],
   mishnah: ["kulp", "mishnah-he"],
   talmud: ["davidson", "talmud-he"],
   hadith: ["hadith-ar"],
@@ -198,8 +199,31 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
 export const DEFAULT_LOCATION: BookRef =
   SITE_SIDE === "library" ? { work: "lit-pride-and-prejudice", book: "pride-and-prejudice", chapter: 1 } : { work: "bible", book: "gen", chapter: 1 };
 
+/** The versions a reader can pick for a work (gap fillers are shown only inside the column they fill, see gapFillFor). */
 export function versionsForWork(work: string): Version[] {
-  return catalog.versions.filter((v) => v.work === work);
+  return catalog.versions.filter((v) => v.work === work && !v.fillsGap);
+}
+
+/** Roadmap row AX: our AI translation of `book` for version `id`, which lacks that book (e.g. Tobit for RVR 1909). */
+export function gapFillFor(id: string, book: string): Version | undefined {
+  return catalog.versions.find((v) => v.fillsGap?.of === id && v.fillsGap.books.includes(book));
+}
+
+/**
+ * The version whose text a column actually shows: the AI gap filler `gap` when the column shows it in place of a book
+ * `column` lacks (chapter-store's ok entry `gap`), else `column`. Credits, copy/share, Ask and feedback use this, so AI
+ * text is never credited to the human version whose column it sits in.
+ */
+export function shownVersion(column: Version, gap?: string): Version {
+  const g = gap ? getVersion(gap) : undefined;
+  return g && g.fillsGap?.of === column.id ? g : column;
+}
+
+/** Deuterocanonical books whose AI translation into a version's language is planned but not made yet (says "coming"). */
+const DEUTEROCANON = ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"];
+const GAP_PLANNED: Record<string, string> = { lsg1910: "French", luther1912: "German", diodati: "Italian", synodal: "Russian" };
+export function gapFillPlanned(id: string, book: string): string | undefined {
+  return DEUTEROCANON.includes(book) ? GAP_PLANNED[id] : undefined;
 }
 
 export function getVersion(id: string): Version | undefined {

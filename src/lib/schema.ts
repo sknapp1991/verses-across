@@ -23,6 +23,12 @@ export const versionSchema = z.object({
   /** true = copyrighted text used under a commercial licence (none yet). */
   licensed: z.boolean(),
   versification: z.string().min(1),
+  /**
+   * A gap filler (roadmap row AX): our own labelled AI translation of books that version `of` lacks (e.g. the
+   * Deuterocanon in Reina-Valera 1909), in that version's language and style. Never mixed into `of`'s own text: the
+   * reader offers it in `of`'s column only where `of` has no such book, with a note saying what it is.
+   */
+  fillsGap: z.object({ of: idSchema, books: z.array(idSchema).min(1), offer: z.string().min(1), note: z.string().min(1) }).optional(),
   import: z
     .object({
       provider: z.literal("ebible"),

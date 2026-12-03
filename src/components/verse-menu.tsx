@@ -424,7 +424,7 @@ function MenuBody({
           onClick={() => {
             saveIfChanged();
             closeVerseMenu();
-            openFeedback({ topic: "text", versions, verse: { reference, texts: texts.map(({ abbr, language, text }) => ({ abbr, language, text })) } });
+            openFeedback({ topic: "text", versions: [...new Set([...versions, ...texts.flatMap((t) => (t.id ? [t.id] : []))])], verse: { reference, texts: texts.map(({ abbr, language, text }) => ({ abbr, language, text })) } });
           }}
           className="block w-full py-1 text-center text-sm text-faint underline-offset-2 hover:text-muted hover:underline"
         >

@@ -40,6 +40,16 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Van Dyck | Arabic | 1865 | Eli Smith, Cornelius Van Dyck | Public domain | [arb-vd](https://ebible.org/Scriptures/details.php?id=arb-vd) |
 | WLC + Salkinson–Ginsburg | Hebrew | — / 1886 | Westminster Leningrad Codex (OT); Salkinson & Ginsburg (NT) | Public domain | [hebwlc](https://ebible.org/Scriptures/details.php?id=hebwlc), [hebsg](https://ebible.org/Scriptures/details.php?id=hebsg) |
 
+## Fill the gaps: AI translations of books a version lacks (roadmap row AX, added Dec 2026)
+
+- **AI translation of the Deuterocanon, from the Greek Septuagint, in the style of the Reina-Valera 1909**
+  (`rvr1909-ai-deut`): Tobit, Judith, Wisdom, Sirach, Baruch (with the Letter of Jeremiah as chapter 6) and 1-2
+  Maccabees, made by Claude for Verses Across from the Septuagint in Brenton's edition (public domain, eBible.org
+  grcbrent), in the vocabulary and spelling of the 1909 revision; free to share with credit. **Not part of the
+  Reina-Valera 1909**: shown only in its column, only for these books, only when the reader asks, always with a note
+  saying what it is. `scripts/import-gap-fill.ts`, `scripts/check-gap-fill.ts`, sample second pass in
+  `docs/gap-fill-deut-es.md`.
+
 ## Notes and flags
 
 - **KJV in the United Kingdom:** letters patent give Cambridge University Press, Oxford University Press
@@ -181,6 +191,12 @@ of the Apostles).
 
 ## Ethiopian Orthodox canon, batch 2 (Christianity, added Dec 2026, `scripts/import-meqabyan.ts`)
 
+Licences in this batch, precisely: the AI translations from the Ge'ez of Beta maṣāḥǝft (1-3 Meqabyan, the three Sinodos
+parts) are derivatives of a CC BY-SA 4.0 text and are themselves **CC BY-SA 4.0** (credit and share-alike required). The
+AI translations from public-domain French (the Galilee discourse from Guerrier, the Ethiopic Clement from Grébaut) use
+the site's **standard AI-translation licence** ("Verses Across: free to read and share with credit"); the French texts
+themselves are **public domain**.
+
 - **1, 2 and 3 Meqabyan** (*Old Testament additions*; not the Greek 1-3 Maccabees). Ge'ez text: Beta maṣāḥǝft
   (Universität Hamburg), "Text of the EOTC printed Bible", works LIT1819Maccab, LIT5840SecondEthioMaccabees and
   LIT5839ThirdEthioMaccabees (github.com/BetaMasaheft/Works), **CC BY-SA 4.0**; shown as the version "Meqabyan
@@ -204,6 +220,16 @@ of the Apostles).
   (Paris: Firmin-Didot, 1913), public domain, put back together from the archive.org OCR text; and an **AI translation
   from the French of Louis Guerrier (1913)** made for this site (free to share with credit). One unreadable word is
   "[…]"; words read from damaged OCR are marked "[?]" (`scripts/import-galilee.ts`).
+- **The Ethiopic Clement (Qalēmentos), books 1-3 of 7** (*Broader New Testament*): Sylvain Grébaut's French, "Littérature
+  éthiopienne pseudo-clémentine. III. Traduction du Qalêmentos", *Revue de l'Orient Chrétien* 16-22 (1911-1921) and 26
+  (1927-1928, with Alcide Roman), from Paris, ms. d'Abbadie 78; published 1911-1928, public domain; put back together
+  from the archive.org OCR text of the eight volumes (his footnotes, folio references, section numbers and subtitles
+  left out), shown as the version "Le Qalêmentos (S. Grébaut)". And an **AI translation from the French of Sylvain
+  Grébaut (1911–1928)** made for this site (free to share with credit, like the Galilee discourse). Grébaut's
+  translation, in the instalments we have, stops at chapter 10 of book 3 (fol. 104 of 206, "to be continued"); books 4-7 are not here. One page of
+  the 1912 volume (the start of book 2) is missing from the scan; unreadable places are "[…]" and words read from
+  damaged OCR "[?]". Every verse was checked a second time, English against French (`docs/ethiopian-clement-second-pass.md`);
+  chapter notes in `scripts/lib/qalementos-notes.ts`; `scripts/import-qalementos.ts`, `scripts/check-qalementos.ts`.
 
 ## Mishnah (Judaism, added Nov 2026)
 

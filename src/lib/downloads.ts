@@ -7,7 +7,7 @@
  * Downloads resume: files already saved are skipped. Nothing about the person is sent anywhere.
  */
 import { useSyncExternalStore } from "react";
-import { booksOfWork, getVersion } from "./catalog";
+import { booksOfWork, catalog, getVersion } from "./catalog";
 import { count } from "./count";
 import { AUDIO_BASE, getRecordings, type Recording } from "./recordings";
 
@@ -221,11 +221,17 @@ export async function downloadText(work: string, version: string, force = false)
   const files = textFiles(index, work, version);
   if (!files.length) return false;
   const v = getVersion(version);
-  const ok = await run(`${v?.abbr ?? version} text`, TEXT_CACHE, files, true, force);
+  // Our AI translations of the books this version lacks (row AX) come with it, so "Show our AI translation" works offline.
+  const fillers = catalog.versions.filter((g) => g.fillsGap?.of === version && index.texts[`${work}/${g.id}`]);
+  const ok = await run(`${v?.abbr ?? version} text`, TEXT_CACHE, [...files, ...fillers.flatMap((g) => textFiles(index, work, g.id))], true, force);
   if (ok) {
-    const have = (await cachedUnder(TEXT_CACHE, [textPrefix(work, version)])).length;
+    const saved = readSaved();
+    for (const id of [version, ...fillers.map((g) => g.id)]) {
+      const have = (await cachedUnder(TEXT_CACHE, [textPrefix(work, id)])).length;
+      saved[textKey(work, id)] = { kind: "text", work, version: id, bytes: index.texts[`${work}/${id}`].bytes, at: Date.now(), files: have };
+    }
     if (!force) count("download", work, [version]);
-    writeSaved({ ...readSaved(), [textKey(work, version)]: { kind: "text", work, version, bytes: index.texts[`${work}/${version}`].bytes, at: Date.now(), files: have } });
+    writeSaved(saved);
     void checkSaved();
   }
   return ok;

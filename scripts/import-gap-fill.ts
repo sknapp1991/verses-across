@@ -1,0 +1,78 @@
+/**
+ * "Fill the gaps" (roadmap row AX): our own labelled AI translations of the books a historic Bible version lacks,
+ * shown in that version's column only where it has no such book (src/lib/chapter-store.ts setGapFill), never mixed
+ * into the version's own text. First: the Deuterocanon in Spanish for the Reina-Valera 1909 ("rvr1909-ai-deut"),
+ * translated by Claude from the Greek Septuagint on disk (data/texts/bible/greek, Brenton's edition; the Letter of
+ * Jeremiah, Baruch 6, from the same edition's EPJ, eBible grcbrent) in the register and spelling of the RVR 1909.
+ *
+ * The translations (the source of truth) are text files, one line per Greek verse, "<chapter>:<verse><TAB>text",
+ * with the Greek file's own verse ids (e.g. Sirach's prologue "1:1a"):
+ *   data/ai-translations/deut-es/<book>[-<part>].txt
+ *
+ *   npx tsx scripts/import-gap-fill.ts   → data/texts/bible/rvr1909-ai-deut/<book>/<chapter>.json
+ */
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { chapterSchema } from "../src/lib/schema";
+
+const ROOT = path.resolve(__dirname, "..");
+
+export const GAP_SETS = [
+  {
+    version: "rvr1909-ai-deut",
+    dir: path.join(ROOT, "data", "ai-translations", "deut-es"),
+    books: ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"],
+    /** Chapter notes, "<book>-<chapter>" (shown above the chapter, like every version note). */
+    notes: {
+      "jdt-2": "2:5: the Greek here (Brenton's Septuagint) has twelve myriads, 120,000, of horsemen; Brenton's English has 12,000, as 2:15 has for the mounted archers. The Spanish follows the Greek.",
+    } as Record<string, string>,
+  },
+];
+
+/** Every verse of a book from its part files, in order: chapter → [{v, t}]. */
+export async function readGapBook(dir: string, book: string): Promise<Map<number, { v: string; t: string }[]>> {
+  const files = (await readdir(dir)).filter((f) => f === `${book}.txt` || new RegExp(`^${book}-\\d+\\.txt$`).test(f));
+  files.sort((a, b) => (parseInt(a.split("-")[1] ?? "0") || 0) - (parseInt(b.split("-")[1] ?? "0") || 0));
+  if (!files.length) throw new Error(`${dir}: no file for ${book}`);
+  const out = new Map<number, { v: string; t: string }[]>();
+  for (const f of files) {
+    for (const l of (await readFile(path.join(dir, f), "utf8")).split(/\r?\n/)) {
+      if (!l.trim()) continue;
+      const m = /^(\d+):(\d+[a-z]?)\t(.+)$/.exec(l);
+      if (!m) throw new Error(`${f}: bad line ${l.slice(0, 40)}`);
+      const c = Number(m[1]);
+      if (!out.has(c)) out.set(c, []);
+      out.get(c)!.push({ v: m[2], t: m[3].replace(/\s+/g, " ").trim() });
+    }
+  }
+  return new Map([...out].sort((a, b) => a[0] - b[0]));
+}
+
+async function main() {
+  for (const set of GAP_SETS) {
+    let total = 0;
+    for (const book of set.books) {
+      const chapters = await readGapBook(set.dir, book);
+      const dir = path.join(ROOT, "data", "texts", "bible", set.version, book);
+      await rm(dir, { recursive: true, force: true });
+      await mkdir(dir, { recursive: true });
+      let n = 0;
+      for (const [c, verses] of chapters) {
+        const note = set.notes[`${book}-${c}`];
+        const meta = { work: "bible", version: set.version, book, chapter: c, ...(note ? { note } : {}) };
+        const data = chapterSchema.parse({ ...meta, verses });
+        await writeFile(path.join(dir, `${c}.json`), `${JSON.stringify(meta).slice(0, -1)},"verses":[\n${data.verses.map((x) => JSON.stringify(x)).join(",\n")}\n]}\n`);
+        n += verses.length;
+      }
+      console.log(`${set.version}/${book}: ${chapters.size} chapters, ${n} verses`);
+      total += n;
+    }
+    console.log(`${set.version}: ${total} verses`);
+  }
+}
+
+if (require.main === module)
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
