@@ -35,14 +35,44 @@ import { applyCustomLook, colourEditorOpen } from "@/lib/custom-look";
  * Goals and Settings panels (each opens only when its button is pressed) and the helper's window (closed until "Ask").
  * Their code is fetched separately, so the first paint of the home page and every chapter parses less script. Each
  * module is imported only here (search-store.ts holds openSearch; ai-button.tsx the top bar's "Ask" button), else it
- * would stay in the page's own bundle. Same panels, same behaviour; the first opening waits for its file (cached after).
+ * would stay in the page's own bundle. Same panels, same behaviour. Once the page is idle after its first paint, all
+ * five files are fetched anyway (usePreloadPanels), so a panel opens at once, and works offline later (the service
+ * worker keeps /_next/static files); opened before that, the panel shows a quiet "Loading…" for a moment.
  */
-const SearchPanel = dynamic(() => import("./search-panel").then((m) => m.SearchPanel));
-const StudyPanel = dynamic(() => import("./study-panel").then((m) => m.StudyPanel));
-const PlansPanel = dynamic(() => import("./plans-panel").then((m) => m.PlansPanel));
-const SettingsPanel = dynamic(() => import("./settings-panel").then((m) => m.SettingsPanel));
+const loadSearch = () => import("./search-panel");
+const loadStudy = () => import("./study-panel");
+const loadPlans = () => import("./plans-panel");
+const loadSettings = () => import("./settings-panel");
+const loadAi = () => import("./ai-window");
+const PANEL_LOADERS = [loadSearch, loadStudy, loadPlans, loadSettings, loadAi];
+
+function PanelLoading() {
+  return (
+    <p role="status" className="p-4 text-sm text-faint">
+      Loading…
+    </p>
+  );
+}
+const SearchPanel = dynamic(() => loadSearch().then((m) => m.SearchPanel), { loading: PanelLoading });
+const StudyPanel = dynamic(() => loadStudy().then((m) => m.StudyPanel), { loading: PanelLoading });
+const PlansPanel = dynamic(() => loadPlans().then((m) => m.PlansPanel), { loading: PanelLoading });
+const SettingsPanel = dynamic(() => loadSettings().then((m) => m.SettingsPanel), { loading: PanelLoading });
 // (mounted on every page, as before, once its file is in: it keeps the helper's navigation hooked up while closed)
-const AiWindow = dynamic(() => import("./ai-window").then((m) => m.AiWindow), { ssr: false });
+const AiWindow = dynamic(() => loadAi().then((m) => m.AiWindow), { ssr: false });
+
+/** After the first paint, when the browser is idle (Safari 15 has no requestIdleCallback: 2 s later), fetch the panels' files. */
+function usePreloadPanels() {
+  useEffect(() => {
+    const run = () => PANEL_LOADERS.forEach((load) => void load().catch(() => {})); // (offline: tried again when opened)
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(run, { timeout: 5000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = setTimeout(run, 2000);
+    return () => clearTimeout(t);
+  }, []);
+}
 
 /**
  * Keeps the <html> dark class in sync with the saved theme (and the OS when "system"), the browser bar's colour with the
@@ -76,6 +106,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   useThemeSync();
   useModeSync();
   useTabsSync();
+  usePreloadPanels();
   const { panel, toast, tabs } = useUi();
   const wide = useMediaQuery(WIDE_QUERY, true);
   const { xrefMode } = useSettings();

@@ -10,7 +10,7 @@
 import { headers } from "next/headers";
 import { SITE } from "./seo-shared";
 
-const cache = new Map<string, Promise<unknown>>();
+const cache = new Map<string, unknown>();
 
 async function fetchPublic(path: string): Promise<unknown> {
   try {
@@ -34,13 +34,15 @@ async function fetchPublic(path: string): Promise<unknown> {
   }
 }
 
-/** The file's JSON, or null when it can't be read (the page then leaves that part out). */
-export function loadPublicJson<T>(path: string): Promise<T | null> {
-  let p = cache.get(path);
-  if (!p) {
-    p = fetchPublic(path);
-    cache.set(path, p);
-    void p.then((x) => x ?? cache.delete(path));
-  }
-  return p as Promise<T | null>;
+/**
+ * The file's JSON, or null when it can't be read (the page then leaves that part out). The value is kept, not the
+ * pending request: on Workers a request whose client went away can be cancelled, and a promise kept from it could
+ * leave later requests waiting forever. (Two requests at once may both read the file; that's fine.)
+ */
+export async function loadPublicJson<T>(path: string): Promise<T | null> {
+  const hit = cache.get(path);
+  if (hit !== undefined) return hit as T;
+  const v = await fetchPublic(path);
+  if (v != null) cache.set(path, v);
+  return (v ?? null) as T | null;
 }

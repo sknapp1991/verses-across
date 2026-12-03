@@ -9,6 +9,17 @@ const nextConfig: NextConfig = {
   // Theme pages read public/themes/<id>.json from disk while prerendering (src/lib/themes-server.ts); the Worker
   // never reads them that way, so keep them out of the server trace. (Route keys are globs: [id] is escaped.)
   outputFileTracingExcludes: { "/themes/\\[id\\]": ["./public/themes/**"] },
+  // The works' and books' own pages (/read/bible, /read/bible/jhn; src/app/read/(landing)) are rendered per request
+  // but change only with a deploy: shared caches may keep them an hour. Exactly one or two segments after /read, so
+  // never a chapter (/read/bible/jhn/3) or the app's /read. (OpenNext gives next.config headers priority over the
+  // page's own "no-store"; next start keeps a Cache-Control that's already set: send-payload.js.)
+  async headers() {
+    const cache = [{ key: "Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=86400" }];
+    return [
+      { source: "/read/:work", headers: cache },
+      { source: "/read/:work/:book", headers: cache },
+    ];
+  },
   allowedDevOrigins:["192.168.*.*", "10.*.*.*", "172.16.*.*"],
   turbopack: {
     rules: {

@@ -36,6 +36,8 @@ type Page = Exclude<Landing, { kind: "redirect" }>;
 
 const LIB = SITE_SIDE === "library";
 const a = "underline underline-offset-2 hover:text-ink";
+/** "Public Domain." from "Public Domain" or "Public Domain." (no double stop). */
+const dot = (s: string) => `${s.trim().replace(/[.\s]+$/, "")}.`;
 
 const pathOf = (l: Page) => (l.kind === "book" ? `/read/${l.work}/${l.book.id}` : `/read/${l.work}`);
 /** The book a page's chapters are of: the book's page, or a work of one book. */
@@ -89,6 +91,7 @@ function Chapters({ work, book }: { work: string; book: BookEntry }) {
         <li key={c}>
           <Link
             href={serverReadHref({ work, book: book.id, chapter: c })}
+            prefetch={false}
             title={chapterLabel(book, c)}
             aria-label={chapterLabel(book, c)}
             className="flex min-h-11 items-center justify-center rounded-lg border border-line bg-raised text-ink hover:border-faint"
@@ -118,7 +121,7 @@ function Books({ work, books }: { work: string; books: BookEntry[] }) {
           <ul className="mt-1.5 grid grid-cols-1 gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
             {g.books.map((b) => (
               <li key={b.id} className="flex items-baseline justify-between gap-3">
-                <Link href={`/read/${work}/${b.id}`} className="text-accent underline-offset-2 hover:underline">
+                <Link href={`/read/${work}/${b.id}`} prefetch={false} className="text-accent underline-offset-2 hover:underline">
                   {b.name}
                 </Link>
                 <span className="shrink-0 text-xs text-faint">{b.chapters === 1 ? "1 chapter" : `${b.chapters} chapters`}</span>
@@ -142,7 +145,7 @@ function Versions({ versions, counts, of }: { versions: readonly Version[]; coun
             {counts && counts[v.id] !== undefined && counts[v.id] < of ? ` · ${counts[v.id]} of ${of} books` : ""}
           </p>
           <p className="text-xs text-faint">
-            {versionYear(v)}. {v.license}.{v.attribution ? ` ${v.attribution}` : ""}{" "}
+            {dot(versionYear(v))} {dot(v.license)}{v.attribution ? ` ${v.attribution}` : ""}{" "}
             <a href={v.sourceUrl} target="_blank" rel="noopener noreferrer" className={a}>
               Source
             </a>
@@ -227,7 +230,7 @@ export async function LandingPage({ l }: { l: Page }) {
             )}
           </nav>
           <h1 className="font-serif text-3xl font-semibold text-ink">{name}</h1>
-          <p>{landingIntro(l, versions, SITE_NAME)}</p>
+          <p>{landingIntro(l, versions, SITE_NAME, known)}</p>
           {landingNotes(l).map((n) => (
             <p key={n} className="text-sm">
               {n}

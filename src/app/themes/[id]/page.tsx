@@ -6,7 +6,7 @@ import index from "../../../../public/themes/index.json";
 import { ThemeView } from "@/components/theme-view";
 import type { ThemeSummary } from "@/lib/themes";
 import { loadThemeServer, relatedThemesServer, themeDescription, themeJsonLd, themeSeed } from "@/lib/themes-server";
-import { themeQueryTitle } from "@/lib/theme-titles";
+import { themeQueryTitle, themeSearchTitle } from "@/lib/theme-titles";
 import { pageMetadata, SITE_IMAGE } from "@/lib/page-meta";
 
 /** A scripture theme's share picture, made at build time (scripts/build-theme-og.tsx). */
@@ -27,9 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // The other site's theme: its address there is the one to index (the page forwards).
   if (side !== SITE_SIDE) return { alternates: { canonical: `${ORIGINS[side]}/themes/${t.id}` } };
   const full = await loadThemeServer(t.id);
-  // Scripture themes: the question people search ("What the Bible, the Quran, the Mahabharata and 12 more traditions
-  // say about forgiveness"), from the traditions in its passages (src/lib/theme-titles.ts)
-  const title = t.side === "library" ? `${t.name} in literature` : full ? themeQueryTitle(full, 3) : `${t.name} across the world's scriptures`;
+  // Scripture themes: the topic, then the question people search ("Forgiveness: what the Bible, the Quran and 13 more
+  // traditions say", about 65 characters), from the traditions in its passages (src/lib/theme-titles.ts)
+  const title = t.side === "library" ? `${t.name} in literature` : full ? themeSearchTitle(full) : `${t.name} across the world's scriptures`;
   const description = themeDescription(t, full);
   // its own share picture (scripts/build-theme-og.tsx); Library Across's themes use its site picture
   const image = side === "scriptures" ? { url: themeOgImage(t.id), width: 1200, height: 630, alt: `${title}: a theme on ${SITE_NAME}` } : SITE_IMAGE;

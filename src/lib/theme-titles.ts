@@ -1,7 +1,8 @@
 /**
  * Theme pages for search (docs/seo-plan.md plan #10), all computed from the theme files, nothing written by hand:
- *  - the title and H1 the way people ask: "What the Bible, the Quran, the Mahabharata, the Buddha and 11 more
- *    traditions say about forgiveness", from the traditions actually in that theme's passages (most passages first),
+ *  - the H1 the way people ask: "What the Bible, the Quran, the Mahabharata, the Pali Canon and 11 more
+ *    traditions say about forgiveness", and the <title> topic first ("Forgiveness: what the Bible, the Quran and 13
+ *    more traditions say"), from the traditions actually in that theme's passages (most passages first),
  *    each named by the text most of its passages come from;
  *  - the meta description from the theme's own one-line description;
  *  - related themes: the themes that share the most passages (then chapters, then traditions) with this one;
@@ -12,7 +13,7 @@
  */
 import type { Theme, ThemeSummary } from "./themes";
 
-/** How searchers name a text's teaching ("what the Buddha says"); a work not listed is named by its tradition. */
+/** How searchers name a text ("what the Quran says"); a work not listed is named by its tradition. */
 const WORK_SPEAKER: Record<string, string> = {
   bible: "the Bible",
   quran: "the Quran",
@@ -24,12 +25,12 @@ const WORK_SPEAKER: Record<string, string> = {
   ramayana: "the Ramayana",
   vedas: "the Vedas",
   upanishads: "the Upanishads",
-  tipitaka: "the Buddha",
-  dhammapada: "the Buddha",
+  tipitaka: "the Pali Canon",
+  dhammapada: "the Dhammapada",
   ggs: "the Guru Granth Sahib",
   "tao-te-ching": "the Tao Te Ching",
   zhuangzi: "Zhuangzi",
-  analects: "Confucius",
+  analects: "the Analects",
   mencius: "Mencius",
   "yoga-sutras": "the Yoga Sutras",
   aqdas: "the Bahá'í writings",
@@ -114,6 +115,24 @@ export function themeQueryTitle(t: Pick<Theme, "traditions" | "name">, shown = 4
 }
 
 /**
+ * The <title>: the topic first, then the question, as many names (up to 3) as fit in `max` characters (search results
+ * show about 60): "Forgiveness: what the Bible, the Quran and 13 more traditions say". One name always.
+ */
+export function themeSearchTitle(t: Pick<Theme, "traditions" | "name">, max = 65): string {
+  const speakers = themeSpeakers(t);
+  if (!speakers.length) return `${t.name} across the world's scriptures`;
+  const make = (k: number) => {
+    const named = speakers.slice(0, k).map((s) => s.name);
+    const more = speakers.length - named.length;
+    if (named.length === 1 && !more) return `${t.name}: what ${named[0]} says`;
+    const list = more ? [...named, `${more} more ${more === 1 ? "tradition" : "traditions"}`] : named;
+    return `${t.name}: what ${list.slice(0, -1).join(", ")} and ${list[list.length - 1]} say`;
+  };
+  for (let k = Math.min(3, speakers.length); k > 1; k--) if (make(k).length <= max) return make(k);
+  return make(1);
+}
+
+/**
  * The meta description: the theme's own one-line description (written with AI, as the themes page says), then
  * what the page holds; about 160 characters at most.
  */
@@ -174,36 +193,43 @@ export function relatedThemes(all: readonly ThemeShape[], id: string, k = 5): st
 
 export type ThemeRefs = Record<string, string[]>;
 
-/** Themes whose passages fall under `prefix` ("bible/jhn/3:" a chapter, "bible/jhn/" a book, "bible/" a work), most first. */
-export function themesUnder(refs: ThemeRefs, prefix: string, allowed: ReadonlySet<string>, order: readonly string[]): { id: string; passages: number }[] {
-  const counts = new Map<string, number>();
+/**
+ * Theme passage counts by chapter ("bible/jhn/3"), book ("bible/jhn") and work ("bible"), built once per refs file
+ * (kept with it for the life of the server instance: the reader asks on every chapter, the landing pages per book).
+ */
+const indexes = new WeakMap<ThemeRefs, Map<string, Map<string, number>>>();
+function refIndex(refs: ThemeRefs): Map<string, Map<string, number>> {
+  let idx = indexes.get(refs);
+  if (idx) return idx;
+  idx = new Map();
   for (const [ref, ids] of Object.entries(refs)) {
-    if (!ref.startsWith(prefix)) continue;
-    for (const id of ids) if (allowed.has(id)) counts.set(id, (counts.get(id) ?? 0) + 1);
+    const chapter = chapterOfRef(ref);
+    const book = chapter.slice(0, chapter.lastIndexOf("/"));
+    const work = book.slice(0, book.indexOf("/"));
+    for (const key of [chapter, book, work]) {
+      const m = idx.get(key) ?? new Map<string, number>();
+      idx.set(key, m);
+      for (const id of ids) m.set(id, (m.get(id) ?? 0) + 1);
+    }
   }
+  indexes.set(refs, idx);
+  return idx;
+}
+
+function ranked(counts: Map<string, number> | undefined, allowed: ReadonlySet<string>, order: readonly string[]): { id: string; passages: number }[] {
   const at = new Map(order.map((id, i) => [id, i]));
-  return [...counts]
+  return [...(counts ?? [])]
+    .filter(([id]) => allowed.has(id))
     .map(([id, passages]) => ({ id, passages }))
     .sort((a, b) => b.passages - a.passages || (at.get(a.id) ?? 0) - (at.get(b.id) ?? 0));
 }
 
-/** A chapter's themes, from an index built once per refs file (the reader asks on every chapter). */
-const byChapter = new WeakMap<ThemeRefs, Map<string, Map<string, number>>>();
+/** Themes with passages in a book ("bible/jhn/") or a work ("bible/"), most first. */
+export function themesUnder(refs: ThemeRefs, prefix: string, allowed: ReadonlySet<string>, order: readonly string[]): { id: string; passages: number }[] {
+  return ranked(refIndex(refs).get(prefix.replace(/\/$/, "")), allowed, order);
+}
+
+/** A chapter's themes ("bible/jhn/3"), most verses first. */
 export function chapterThemes(refs: ThemeRefs, chapter: string, allowed: ReadonlySet<string>, order: readonly string[]): { id: string; passages: number }[] {
-  let idx = byChapter.get(refs);
-  if (!idx) {
-    idx = new Map();
-    for (const [ref, ids] of Object.entries(refs)) {
-      const c = chapterOfRef(ref);
-      const m = idx.get(c) ?? new Map<string, number>();
-      idx.set(c, m);
-      for (const id of ids) m.set(id, (m.get(id) ?? 0) + 1);
-    }
-    byChapter.set(refs, idx);
-  }
-  const at = new Map(order.map((id, i) => [id, i]));
-  return [...(idx.get(chapter) ?? [])]
-    .filter(([id]) => allowed.has(id))
-    .map(([id, passages]) => ({ id, passages }))
-    .sort((a, b) => b.passages - a.passages || (at.get(a.id) ?? 0) - (at.get(b.id) ?? 0));
+  return ranked(refIndex(refs).get(chapter), allowed, order);
 }

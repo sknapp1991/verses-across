@@ -162,13 +162,18 @@ export function landingDescription(l: Exclude<Landing, { kind: "redirect" }>, ve
  * The short intro: plain facts only. "John is a book of the Holy Bible, in Christianity's New Testament. 21 chapters,
  * in 26 versions in 13 languages."
  */
-export function landingIntro(l: Exclude<Landing, { kind: "redirect" }>, versions: readonly Version[], siteName: string): string {
+/**
+ * `known`: (a book's page) `versions` are the ones that have this book; false: they're the work's (the offline index
+ * couldn't be read), and the intro says so instead of claiming the book is in each.
+ */
+export function landingIntro(l: Exclude<Landing, { kind: "redirect" }>, versions: readonly Version[], siteName: string, known = true): string {
   const langs = languageList(versions, 4);
   const vs = `${plural(versions.length, "version")}${versions.length > 1 ? ` in ${langs}` : ` (${langs})`}`;
   if (l.kind === "book") {
     const shelf = shelvesOf([l.book])[0];
     const where = shelf ? `, on ${shelf.religion.name}'s ${shelf.collections.map((c) => c.name).join(" and ")} shelf` : "";
-    return `${l.book.name} is a book of ${theWork(l.work)}${where}: ${plural(l.book.chapters ?? 0, "chapter")}, here in ${vs}.`;
+    const head = `${l.book.name} is a book of ${theWork(l.work)}${where}: ${plural(l.book.chapters ?? 0, "chapter")}`;
+    return known ? `${head}, here in ${vs}.` : `${head}. ${siteName} has ${vs} of ${theWork(l.work)}.`;
   }
   const shelves = shelvesOf(l.books);
   const where = shelves.length ? ` Shelved under ${shelves.map((s) => `${s.religion.name} (${s.collections.map((c) => c.name).join(", ")})`).join(" and ")}.` : "";
