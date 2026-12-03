@@ -10,7 +10,8 @@
  * slips mended; one unreadable word "[…]"), and an AI translation (Claude) of that French. Both are kept as
  * "<chapter>:<verse><TAB>text" files (one verse = one of Guerrier's paragraphs; he has no verse numbers):
  *
- *   npx tsx scripts/import-galilee.ts DIR    reads DIR/galilee-fr.txt and DIR/galilee-en.txt
+ *   npx tsx scripts/import-galilee.ts [DIR]  reads DIR/galilee-fr.txt and DIR/galilee-en.txt (default: the source of truth,
+ *     data/ai-translations/ethiopian-b2/galilee/)
  *     → data/texts/galilee/guerrier-gal/gal/N.json (French) and data/texts/galilee/ai-gal/gal/N.json (English)
  */
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -66,8 +67,7 @@ async function write(version: string, chapters: Map<number, { v: string; t: stri
 }
 
 async function main() {
-  const dir = process.argv[2];
-  if (!dir) throw new Error("usage: import-galilee.ts DIR");
+  const dir = process.argv[2] ?? path.join(ROOT, "data", "ai-translations", "ethiopian-b2", "galilee");
   const fr = await readVerses(path.join(dir, "galilee-fr.txt"));
   const en = await readVerses(path.join(dir, "galilee-en.txt"));
   const shape = (m: Map<number, { v: string }[]>) => [...m].map(([c, vs]) => `${c}:${vs.map((v) => v.v).join(",")}`).join(" ");

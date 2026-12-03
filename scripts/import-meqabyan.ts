@@ -9,7 +9,7 @@
  *
  *   npx tsx scripts/import-meqabyan.ts            writes data/texts/meqabyan/geez-meq/{1mq,2mq,3mq}/N.json
  *   npx tsx scripts/import-meqabyan.ts --dump DIR  also writes DIR/<book>-<chapter>.txt ("v<TAB>Ge'ez" lines) to translate from
- *   npx tsx scripts/import-meqabyan.ts --english DIR  also writes the English from DIR/<book>-<chapter>.txt (same form, same
+ *   (always) the English from data/ai-translations/ethiopian-b2/meqabyan/<book>-<chapter>.txt (or --english DIR; same form, same
  *     verse numbers) to data/texts/meqabyan/ai-meq/, with each book's glossary as chapter 1's note
  *
  * The English (data/texts/meqabyan/ai-meq/…) is an AI translation made for Verses Across from this Ge'ez, chapter by
@@ -117,10 +117,11 @@ async function main() {
   }
   console.log(`Lines joined (numeral restored): ${merges.length}\n  ${merges.join("\n  ")}`);
 
-  // --english DIR: the translation, DIR/<book>-<chapter>.txt in the same "v<TAB>text" form → data/texts/meqabyan/ai-meq.
+  // The translation: data/ai-translations/ethiopian-b2/meqabyan/<book>-<chapter>.txt ("v<TAB>text", the source of truth;
+  // edit there and re-run), or --english DIR → data/texts/meqabyan/ai-meq.
   const enAt = process.argv.indexOf("--english");
-  if (enAt > 0) {
-    const src = process.argv[enAt + 1];
+  {
+    const src = enAt > 0 ? process.argv[enAt + 1] : path.join(ROOT, "data", "ai-translations", "ethiopian-b2", "meqabyan");
     for (const b of BOOKS) {
       const geez = await parseBook(b.file);
       const dir = path.join(ROOT, "data", "texts", "meqabyan", "ai-meq", b.id);

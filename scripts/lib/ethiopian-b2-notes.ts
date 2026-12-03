@@ -14,6 +14,9 @@ export const CHAPTER_NOTES: Record<string, string[]> = {
     "In 6:2 the Ge'ez names Ezekiel (ሕዝቅኤል) among the good kings; Hezekiah (ሕዝቅያስ) is probably meant. In the same verse ፍሩህ ('awe-inspiring') may be a slip for ብሩህ ('bright').",
     "In 6:33 the Ge'ez reads ዘኢይዝዝ ('who does not command'), translated as it stands; it is probably a transposed spelling of ዘይኤዝዝ ('who commands'), as 6:34 (ዘይኤዝዞ) suggests."
   ],
+  "1mq-10": [
+    "In 10:7 both verbs (አግብዖ, አግብኦ) are perfect, \"he returned him\"; the second could also be read as a future (\"he will return him to being\", of the resurrection)."
+  ],
   "1mq-12": [
     "In 12:35 the Ge'ez reads ወአነደ ኢትቤቀልኪ ('I will not take vengeance on you'), translated as it stands; it is probably a slip for ወአነሂ እትቤቀለኪ ('and I will take vengeance on you'), which the rest of the verse requires.",
     "In 12:39 the Ge'ez reads ምስሌኪ ('with you', feminine), rendered literally, and mixes feminine and masculine 'you' (አንትኪ አንተ ... ዚአከ); the verse is probably corrupt."

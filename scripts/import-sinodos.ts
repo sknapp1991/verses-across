@@ -11,7 +11,7 @@
  * raw.githubusercontent.com/BetaMasaheft/Works; this script does not download.)
  *
  *   npx tsx scripts/import-sinodos.ts                    writes data/texts/sinodos/geez-sin/<book>/1.json
- *   npx tsx scripts/import-sinodos.ts --english DIR      also the AI translation from DIR/<book>.txt ("n<TAB>English",
+ *   (always) the AI translation from data/ai-translations/ethiopian-b2/sinodos/<book>.txt (or --english DIR; "n<TAB>English",
  *                                                         one line per canon, same numbers) → data/texts/sinodos/ai-sin
  *
  * Each part is one chapter; verse n = the edition's paragraph n (0 = the title / preface, 1… = the canons).
@@ -78,7 +78,7 @@ export const NOTES: Record<string, string> = {
 
 async function main() {
   const enAt = process.argv.indexOf("--english");
-  const src = enAt > 0 ? process.argv[enAt + 1] : "";
+  const src = enAt > 0 ? process.argv[enAt + 1] : path.join(ROOT, "data", "ai-translations", "ethiopian-b2", "sinodos");
   for (const p of PARTS) {
     const geez = await parsePart(p.file);
     await write("geez-sin", p.book, geez);
