@@ -9,11 +9,14 @@ import { useEffect, type RefObject } from "react";
 export function useDismiss(open: boolean, close: () => void, wrap: RefObject<HTMLElement | null>, back?: RefObject<HTMLElement | null>) {
   useEffect(() => {
     if (!open) return;
+    // a modal on top (the Custom colours editor, a native <dialog open> elsewhere) owns its clicks and Escape
+    const underModal = () => [...document.querySelectorAll("dialog[open]")].some((d) => !d.contains(wrap.current));
     const onDown = (e: PointerEvent) => {
+      if (underModal()) return;
       if (wrap.current && !wrap.current.contains(e.target as Node)) close();
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
+      if (e.key !== "Escape" || underModal()) return;
       close();
       back?.current?.focus();
     };

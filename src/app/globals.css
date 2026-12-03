@@ -674,15 +674,16 @@ body {
     overflow: visible;
   }
 }
-/* An article's reflection answers in the PDF (article-reader.tsx Answer): the answer's text, or a blank space to write
-   in when there is none or the reader chose "Without" (article-study.tsx ShareBar sets html[data-print-answers]). */
+/* An article's reflection answers in the PDF (article-reader.tsx Answer). Fail-safe: the answers print ONLY under
+   html[data-print-answers="show"] (Download PDF's "With my answers", article-study.tsx ShareBar); any other print (Ctrl+P,
+   "Without", a lost mark) gets a blank space to write in under each question instead. */
 .answer-print,
 .answer-blank {
   display: none;
 }
 @media print {
   .answer-print {
-    display: block;
+    display: none;
     white-space: pre-wrap;
     padding: 0.25rem 0 0.5rem;
   }
@@ -693,12 +694,11 @@ body {
     border: 1px solid var(--line);
     border-radius: 0.5rem;
   }
-  .answer-blank.has-text,
-  html[data-print-answers="hide"] .answer-print {
-    display: none;
-  }
-  html[data-print-answers="hide"] .answer-blank.has-text {
+  html[data-print-answers="show"] .answer-print {
     display: block;
+  }
+  html[data-print-answers="show"] .answer-blank.has-text {
+    display: none;
   }
 }
 

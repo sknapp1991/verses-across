@@ -63,13 +63,22 @@ export function ArticleTopBar({ scroller, fallback }: { scroller: RefObject<HTML
   const [hidden, setHidden] = useState(false);
   const state = useRef<BarState>({ hidden: false, lastY: 0 });
   const pinned = useRef(false); // the Colours pop-up is open: the bar stays
+  const bar = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    /** A keyboard user is on one of its controls: the bar stays (:focus-visible is Safari 15.4+; older: no hold). */
+    const holdsFocus = () => {
+      try {
+        return !!bar.current?.querySelector(":focus-visible");
+      } catch {
+        return false;
+      }
+    };
     const el = scroller.current;
     if (!el) return;
     const onScroll = () => {
       const next = nextBarState(state.current, el.scrollTop, el.scrollHeight - el.clientHeight);
       state.current = next;
-      setHidden(next.hidden && !pinned.current); // (React skips the render when it didn't change)
+      setHidden(next.hidden && !pinned.current && !holdsFocus()); // (React skips the render when it did not change)
     };
     el.addEventListener("scroll", onScroll, { passive: true });
     return () => el.removeEventListener("scroll", onScroll);
@@ -85,16 +94,17 @@ export function ArticleTopBar({ scroller, fallback }: { scroller: RefObject<HTML
   return (
     <div
       // a keyboard user tabbing into the hidden bar brings it back
+      ref={bar}
       onFocusCapture={show}
-      className={`sticky top-0 z-20 border-b border-line bg-paper pt-[env(safe-area-inset-top)] transition-transform duration-200 ease-out motion-reduce:transition-none print:hidden ${
+      className={`sticky top-0 z-30 border-b border-line bg-paper pt-[env(safe-area-inset-top)] transition-transform duration-200 ease-out motion-reduce:transition-none print:hidden ${
         hidden ? "-translate-y-full" : ""
       }`}
     >
-      <div className="mx-auto flex min-h-12 max-w-[120rem] items-center justify-between gap-2 py-1 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(0.5rem,env(safe-area-inset-right))] md:pl-8">
+      <div className="mx-auto flex min-h-[calc(var(--bar-h,3.3125rem)-1px)] max-w-[120rem] items-center justify-between gap-2 py-1 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(0.5rem,env(safe-area-inset-right))] md:pl-8">
         {/* (taller tap targets for the text links, without changing HomeAndBack elsewhere) */}
         <div className="min-w-0 [&_a]:inline-block [&_a]:py-2.5 [&_button]:py-2.5">
           <HomeAndBack fallback={fallback}>
-            <Link href="/articles" className="underline underline-offset-2 hover:text-ink">
+            <Link href="/articles" className="underline underline-offset-2 hover:text-ink max-[399px]:hidden!">
               All articles
             </Link>
           </HomeAndBack>

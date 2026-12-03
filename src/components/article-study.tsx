@@ -11,7 +11,7 @@
  *   or without your answers when you have written some).
  */
 import Link from "next/link";
-import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { readHref } from "@/lib/catalog";
 import type { FoundRef } from "@/lib/refs";
 import { RefLink } from "@/components/ref-link";
@@ -264,6 +264,7 @@ function RelatedPager({ slug, related }: { slug: string; related: RelatedArticle
         {view.pages > 1 && (
           <div className="flex items-center gap-2">
             <span aria-live="polite" className="text-xs text-faint">
+              <span className="sr-only">Showing </span>
               {first === last ? first : `${first}–${last}`} of {related.length}
             </span>
             <button type="button" aria-label="Previous related articles" aria-disabled={!view.hasPrev} onClick={() => view.hasPrev && go(view.page - 1)} className={PAGE_BUTTON}>
@@ -399,20 +400,45 @@ export function ShareBar({ article, depth, questions, answers }: { article: Arti
   const pdfButton = useRef<HTMLButtonElement>(null);
   const closePdf = useCallback(() => setPdfOpen(false), []);
   useDismiss(pdfOpen, closePdf, pdfWrap, pdfButton);
-  /** The print window ("Save as PDF"), with this reader's answers in it or blank spaces instead (globals.css). */
+  // Whether Download PDF will ask (for aria-haspopup): checked as the pointer or the focus reaches the button.
+  const [asks, setAsks] = useState(false);
+  const checkAsks = () => setAsks(pdfAsksAboutAnswers(answers()));
+  /**
+   * The print window ("Save as PDF"). Answers print only under html[data-print-answers="show"] (globals.css), so a
+   * left-over or missing mark can never put them in a PDF by accident. The mark goes on afterprint, after 60 s if
+   * afterprint never comes, and when this bar leaves the page.
+   */
+  const clearPrint = useRef<(() => void) | null>(null);
+  useEffect(() => () => clearPrint.current?.(), []);
   const print = (withAnswers: boolean) => {
+    clearPrint.current?.();
     const root = document.documentElement;
     root.setAttribute(PRINT_ANSWERS_ATTR, withAnswers ? "show" : "hide");
+    let timer: ReturnType<typeof setTimeout> | undefined = undefined;
     const done = () => {
       root.removeAttribute(PRINT_ANSWERS_ATTR);
       window.removeEventListener("afterprint", done);
+      clearTimeout(timer);
+      clearPrint.current = null;
     };
+    timer = setTimeout(done, 60_000);
     window.addEventListener("afterprint", done);
+    clearPrint.current = done;
     setPdfOpen(false);
     window.print();
   };
-  // With no answers written there is nothing to choose: straight to the print window.
-  const pdf = () => (pdfAsksAboutAnswers(answers()) ? setPdfOpen((o) => !o) : print(false));
+  // With no answers written there is nothing to choose: straight to the print window. Share and PDF close each other.
+  const pdf = () => {
+    const ask = pdfAsksAboutAnswers(answers());
+    setAsks(ask);
+    setOpen(false);
+    if (ask) setPdfOpen((o) => !o);
+    else print(false);
+  };
+  const toggleShare = () => {
+    setPdfOpen(false);
+    setOpen((o) => !o);
+  };
   const pill = "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-panel px-4 text-sm text-ink hover:border-accent";
   const box = "absolute left-0 top-full z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] space-y-2 rounded-xl border border-line bg-raised p-3 text-sm text-ink shadow-lg";
   return (
@@ -421,7 +447,7 @@ export function ShareBar({ article, depth, questions, answers }: { article: Arti
       <button
         ref={shareButton}
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={toggleShare}
         aria-expanded={open}
         className={pill}
       >
@@ -459,8 +485,10 @@ export function ShareBar({ article, depth, questions, answers }: { article: Arti
           ref={pdfButton}
           type="button"
           onClick={pdf}
-          aria-haspopup="dialog"
-          aria-expanded={pdfOpen}
+          onFocus={checkAsks}
+          onPointerEnter={checkAsks}
+          aria-haspopup={asks ? "dialog" : undefined}
+          aria-expanded={asks ? pdfOpen : undefined}
           title="Opens the print window: choose “Save as PDF”"
           className={pill}
         >
