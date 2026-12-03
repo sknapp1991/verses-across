@@ -272,7 +272,7 @@ for (const side of ["scriptures", "library"] as Side[]) {
   const offline = { texts: { "bible/kjv": { books: { jhn: 1, gen: 1 } }, "bible/tisch": { books: { jhn: 1 } } } };
   const g = versionsWithBook("bible", "gen", offline);
   check("Genesis: the versions that have it", [g.versions.map((v) => v.id), g.known], [["kjv"], true]);
-  check("no index: every version, unknown", [versionsWithBook("bible", "gen", null).versions.length, versionsWithBook("bible", "gen", null).known], [vs("bible").length, false]);
+  check("no index: every version, unknown", [versionsWithBook("bible", "gen", null).versions.length, versionsWithBook("bible", "gen", null).known], [vs("bible").filter((v) => !v.fillsGap).length, false]);
   check("an index without the work: every version, unknown", versionsWithBook("bible", "gen", { texts: {} }).known, false);
   const counts = versionBookCounts("bible", booksOfWork("bible").filter((b) => ["gen", "jhn"].includes(b.id)), offline);
   check("books per version", [counts?.kjv, counts?.tisch, counts?.web], [2, 1, 0]);
