@@ -5,9 +5,13 @@ import { HomeAndBack, PageChrome } from "@/components/page-chrome";
 import { ArticlesBrowser, LibraryViewToggle } from "@/components/articles-browser";
 import index from "../../../public/articles/index.json";
 import type { ArticleSummary } from "@/lib/articles";
+import { startHere } from "@/lib/article-reading";
+import { START_HERE, START_HERE_NOTE } from "@/lib/articles-start-here";
 
 /** Only published articles are listed (previews in review: /articles?preview=1 loads them in the browser). */
 const PUBLISHED = (index as ArticleSummary[]).filter((a) => a.status === "published");
+/** "New here? Start with these" (src/lib/articles-start-here.ts, chosen by hand): the published ones, in order. */
+const START = startHere(START_HERE, index as ArticleSummary[]).list;
 
 export const metadata: Metadata = {
   title: "Articles",
@@ -39,7 +43,7 @@ export default function ArticlesPage() {
             differ. Each comes in up to three depths: a short read, a medium one and an extensive study. Switch at the top of an article.
           </p>
         </header>
-        <ArticlesBrowser articles={PUBLISHED} />
+        <ArticlesBrowser articles={PUBLISHED} startHere={START.map((a) => ({ slug: a.slug, note: START_HERE_NOTE[a.slug] }))} />
       </div>
     </main>
   );

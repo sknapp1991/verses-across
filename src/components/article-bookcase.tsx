@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useEffect, useId, useMemo, useState } from "react";
 import { setBookcaseHd, suggestArticles, useBookcaseHd, useReadArticles, useSavedRefs } from "@/lib/article-study";
 import { VOLUMES, volumeName, type ArticleSummary } from "@/lib/articles";
+import { allSeries, isRead } from "@/lib/article-reading";
 
 type Sort = "theme" | "volume" | "new";
 const PREF = "va-bookcase:v1";
@@ -219,6 +220,7 @@ export function Bookcase({ articles, current, wide = false, volumeCounts }: { ar
     return [...m].sort((x, y) => (sort === "volume" ? x[0].localeCompare(y[0], undefined, { numeric: true }) : y[1].length - x[1].length || x[0].localeCompare(y[0])));
   }, [list, sort, wide, volumeCounts]);
   const nRead = articles.filter((a) => read[a.slug]).length;
+  const series = useMemo(() => allSeries(list), [list]);
 
   return (
     <div
@@ -291,6 +293,33 @@ export function Bookcase({ articles, current, wide = false, volumeCounts }: { ar
           )}
         </div>
       </div>
+      {series.length > 0 && (
+        // series progress (docs/articles-review.md, 6): each series with the parts read on this device, a thin bar
+        <div className="mb-3 space-y-1.5 rounded-md bg-black/25 p-2">
+          <p className={`font-semibold uppercase tracking-wide text-[#e9d7a6]/80 ${wide ? "text-xs" : "text-[11px]"}`}>Series</p>
+          <ul className={wide ? "grid gap-x-4 gap-y-1.5 sm:grid-cols-2" : "space-y-1.5"}>
+            {series.map((s) => {
+              const n = s.members.filter((a) => isRead(read, a.slug)).length;
+              const nextUp = s.members.find((a) => !isRead(read, a.slug)) ?? s.members[0];
+              return (
+                <li key={s.key}>
+                  <Link href={`/articles/${nextUp.slug}`} className="block rounded px-1 py-0.5 text-xs hover:bg-black/20 focus-visible:outline-2 focus-visible:outline-[#e9d7a6]">
+                    <span className="flex items-baseline justify-between gap-2">
+                      <span className="truncate font-serif text-sm">{s.label}</span>
+                      <span className="shrink-0 text-[#e9d7a6]/75">
+                        {n} of {s.members.length} read
+                      </span>
+                    </span>
+                    <span aria-hidden className="mt-1 block h-1 overflow-hidden rounded-full bg-black/40">
+                      <span className="block h-full rounded-full bg-[#e9d7a6]" style={{ width: `${Math.round((n / s.members.length) * 100)}%` }} />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
       {suggested.length > 0 && <Shelf label="Suggested for you" books={suggested} current={current} read={read} wide={wide} hd={hd} />}
       {mostRead.length > 0 && <Shelf label="Most read" books={mostRead} current={current} read={read} wide={wide} hd={hd} keepOrder />}
       {/* (wide: two bookcases side by side on a big screen) */}

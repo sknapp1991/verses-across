@@ -6,6 +6,7 @@
  */
 import { useSyncExternalStore } from "react";
 import { touch } from "./stamps";
+import { cleanType, DEFAULT_TYPE, RESUME_KEY, TYPE_KEY, withSpot, type ArticleType, type ResumeSpot } from "./article-reading";
 
 export const SAVED = "va-article-saved:v1"; // localStorage: { [id]: SavedRef }
 export const READ = "va-article-read:v1"; // localStorage: { slug: { depth: "YYYY-MM-DD" } } (article-reader writes it)
@@ -178,4 +179,42 @@ export function useBookcaseHd(): boolean {
     readHd,
     () => false,
   );
+}
+
+/* ---- Aa on the article page (docs/articles-review.md, 2): text size and line spacing, on this device ---- */
+const typeSubs = new Set<() => void>();
+let typeSnap: ArticleType | null = null;
+function readType(): ArticleType {
+  return (typeSnap ??= cleanType(read<unknown>(TYPE_KEY, null)));
+}
+export function setArticleType(t: ArticleType) {
+  try {
+    localStorage.setItem(TYPE_KEY, JSON.stringify(cleanType(t)));
+  } catch {
+    /* fine without: this visit only */
+  }
+  typeSnap = cleanType(t);
+  typeSubs.forEach((l) => l());
+}
+export function useArticleType(): ArticleType {
+  return useSyncExternalStore(
+    (l) => {
+      typeSubs.add(l);
+      return () => typeSubs.delete(l);
+    },
+    readType,
+    () => DEFAULT_TYPE,
+  );
+}
+
+/* ---- Resume where you left off (3): the spot in each article and depth, on this device only (not synced) ---- */
+export function loadSpot(id: string): ResumeSpot | undefined {
+  return read<Record<string, ResumeSpot>>(RESUME_KEY, {})[id];
+}
+export function saveSpot(id: string, spot: ResumeSpot | null) {
+  try {
+    localStorage.setItem(RESUME_KEY, JSON.stringify(withSpot(read<Record<string, ResumeSpot>>(RESUME_KEY, {}), id, spot)));
+  } catch {
+    /* storage blocked: nothing kept */
+  }
 }

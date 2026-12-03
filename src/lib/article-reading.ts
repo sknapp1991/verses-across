@@ -1,0 +1,198 @@
+/**
+ * Pure rules behind the article page's reading aids (my brother's ticket: all ten suggestions of
+ * docs/articles-review.md). Kept apart from the components so scripts/test-articles.mts can check them without a
+ * browser. Nothing here touches storage or the network: the callers pass in what this device has kept.
+ */
+import type { ArticleSummary, Depth } from "./articles";
+
+/** What this device keeps of the articles read: { slug: { depth: "YYYY-MM-DD" } } (va-article-read:v1). */
+export type ReadMap = Record<string, Partial<Record<string, string>> | undefined>;
+
+/** Read in any depth. */
+export const isRead = (read: ReadMap, slug: string) => Object.values(read[slug] ?? {}).some(Boolean);
+
+/** The read map after ticking (or unticking) one depth of one article: a new object, the old one unchanged. */
+export function withRead(read: ReadMap, slug: string, depth: Depth, on: boolean, day: string): ReadMap {
+  const all = { ...read };
+  const mine = { ...(all[slug] ?? {}) };
+  if (on) mine[depth] = day;
+  else delete mine[depth];
+  if (Object.keys(mine).length) all[slug] = mine;
+  else delete all[slug];
+  return all;
+}
+
+/* ---------- series ---------- */
+
+/** "On Truth, Part 2: The Crucible of Truth" → "On Truth", 2. */
+const PART = /^(.+?)[,:]?\s+Part\s+(\d+)\b/i;
+
+/**
+ * The series an article belongs to: its own `series` field (the Pop culture Bible), else a title with "Part N" (the
+ * three Truth articles). null for a stand-alone article.
+ */
+export function seriesKey(a: Pick<ArticleSummary, "title" | "series">): { key: string; label: string; part?: number } | null {
+  const m = a.title.match(PART);
+  if (a.series) return { key: `s:${a.series}`, label: a.series, part: m ? Number(m[2]) : undefined };
+  if (m) return { key: `t:${m[1].trim().toLowerCase()}`, label: m[1].trim(), part: Number(m[2]) };
+  return null;
+}
+
+export type Series = { key: string; label: string; members: ArticleSummary[] };
+
+/** In reading order: by part where there are parts, then by date, then by title. */
+function order(list: ArticleSummary[]) {
+  return [...list].sort(
+    (x, y) =>
+      (seriesKey(x)?.part ?? Infinity) - (seriesKey(y)?.part ?? Infinity) ||
+      (x.date || "9999").localeCompare(y.date || "9999") ||
+      x.title.localeCompare(y.title),
+  );
+}
+
+/** Every series with at least two articles in `all`, in reading order (largest series first, then by name). */
+export function allSeries(all: ArticleSummary[]): Series[] {
+  const m = new Map<string, Series>();
+  for (const a of all) {
+    const k = seriesKey(a);
+    if (!k) continue;
+    const s = m.get(k.key) ?? { key: k.key, label: k.label, members: [] };
+    s.members.push(a);
+    m.set(k.key, s);
+  }
+  return [...m.values()]
+    .filter((s) => s.members.length > 1)
+    .map((s) => ({ ...s, members: order(s.members) }))
+    .sort((x, y) => y.members.length - x.members.length || x.label.localeCompare(y.label));
+}
+
+/** The series `slug` is in (among `all`), or null. */
+export function seriesOf(slug: string, all: ArticleSummary[]): Series | null {
+  return allSeries(all).find((s) => s.members.some((a) => a.slug === slug)) ?? null;
+}
+
+export type SeriesProgress = { label: string; part: number; total: number; read: number };
+
+/** "Part 2 of 3 in On Truth · 1 read": where this article sits in its series and how many of it this reader read. */
+export function seriesProgress(slug: string, all: ArticleSummary[], read: ReadMap): SeriesProgress | null {
+  const s = seriesOf(slug, all);
+  if (!s) return null;
+  return {
+    label: s.label,
+    part: s.members.findIndex((a) => a.slug === slug) + 1,
+    total: s.members.length,
+    read: s.members.filter((a) => isRead(read, a.slug)).length,
+  };
+}
+
+/** The line under the title: "Part 2 of 3 in On Truth · 1 read". */
+export function seriesLine(p: SeriesProgress) {
+  return `Part ${p.part} of ${p.total} in ${p.label}${p.read ? ` · ${p.read} read` : ""}`;
+}
+
+/* ---------- Up next ---------- */
+
+export type UpNext = { a: ArticleSummary; why: "series" | "related" };
+
+/**
+ * The one article the end of an article points to:
+ * 1. the next part of its series (read or not: a series is read in order);
+ * 2. else the first related article not read yet (the build's order: the most shared first);
+ * 3. else an earlier part of the series not read yet;
+ * 4. else nothing (Further study still lists the rest).
+ * Only articles in `all` (the published library, or the previews on a preview page) count.
+ */
+export function upNext(article: { slug: string; related?: { slug: string }[] }, all: ArticleSummary[], read: ReadMap): UpNext | null {
+  const bySlug = new Map(all.map((a) => [a.slug, a]));
+  const s = seriesOf(article.slug, all);
+  const at = s ? s.members.findIndex((a) => a.slug === article.slug) : -1;
+  if (s && at < s.members.length - 1) return { a: s.members[at + 1], why: "series" };
+  for (const r of article.related ?? []) {
+    const a = bySlug.get(r.slug);
+    if (a && a.slug !== article.slug && !isRead(read, a.slug)) return { a, why: "related" };
+  }
+  const earlier = s?.members.find((a) => a.slug !== article.slug && !isRead(read, a.slug));
+  return earlier ? { a: earlier, why: "series" } : null;
+}
+
+/* ---------- resume where you left off ---------- */
+
+/** Where a reader was in one depth of one article: how far down (0–1 of the scrollable height) and the section. */
+export type ResumeSpot = { frac: number; section?: string; at: number };
+/** localStorage: { "slug|depth": ResumeSpot } (this device only; not synced). */
+export const RESUME_KEY = "va-article-resume:v1";
+/** How many articles' spots are kept (the oldest go first). */
+export const RESUME_LIMIT = 60;
+/** Past this the reader reached the end: nothing to resume. */
+export const RESUME_END = 0.97;
+/** Spots older than this are forgotten. */
+export const RESUME_MAX_AGE = 180 * 86_400_000;
+
+export const resumeId = (slug: string, depth: Depth) => `${slug}|${depth}`;
+
+/**
+ * Where to scroll back to, or null when there is nothing worth offering: no spot, a spot less than a screen down
+ * (the reader barely started), past the end, or a very old one.
+ */
+export function resumeTarget(spot: ResumeSpot | undefined | null, scrollHeight: number, clientHeight: number, now = Date.now()): number | null {
+  if (!spot || typeof spot.frac !== "number" || !Number.isFinite(spot.frac)) return null;
+  if (spot.frac >= RESUME_END || now - (spot.at || 0) > RESUME_MAX_AGE) return null;
+  const y = Math.round(Math.max(0, spot.frac) * Math.max(0, scrollHeight - clientHeight));
+  return y > clientHeight ? y : null;
+}
+
+/** The store after saving one spot (a new object; at most RESUME_LIMIT spots, the newest kept). */
+export function withSpot(store: Record<string, ResumeSpot>, id: string, spot: ResumeSpot | null, limit = RESUME_LIMIT): Record<string, ResumeSpot> {
+  const next = { ...store };
+  if (spot) next[id] = spot;
+  else delete next[id];
+  const ids = Object.keys(next);
+  if (ids.length <= limit) return next;
+  const keep = new Set(ids.sort((a, b) => next[b].at - next[a].at).slice(0, limit));
+  return Object.fromEntries(Object.entries(next).filter(([k]) => keep.has(k)));
+}
+
+/* ---------- Aa: text size and line spacing on the article page ---------- */
+
+export const TYPE_KEY = "va-article-type:v1"; // localStorage: ArticleType (this device)
+export const ARTICLE_SIZES = [
+  { id: 0, label: "Small", rem: 0.9375 },
+  { id: 1, label: "Standard", rem: 1 },
+  { id: 2, label: "Large", rem: 1.125 },
+  { id: 3, label: "Larger", rem: 1.25 },
+] as const;
+export const ARTICLE_LINES = { normal: { label: "Normal", value: 1.625 }, roomy: { label: "Roomy", value: 1.9 } } as const;
+export type ArticleType = { size: number; line: keyof typeof ARTICLE_LINES };
+export const DEFAULT_TYPE: ArticleType = { size: 1, line: "normal" };
+
+/** A stored choice made safe: anything unknown falls back to the defaults. */
+export function cleanType(raw: unknown): ArticleType {
+  const r = (raw && typeof raw === "object" ? raw : {}) as Partial<ArticleType>;
+  const size = typeof r.size === "number" && ARTICLE_SIZES.some((s) => s.id === r.size) ? r.size : DEFAULT_TYPE.size;
+  const line = r.line === "roomy" || r.line === "normal" ? r.line : DEFAULT_TYPE.line;
+  return { size, line };
+}
+
+/* ---------- Start here ---------- */
+
+/**
+ * The hand-picked "Start here" row on /articles (src/lib/articles-start-here.ts): the slugs that are published, in
+ * the order given, each once, at most `max`; and what is wrong with the list (a slug unknown, not published yet, or
+ * twice), for the test.
+ */
+export function startHere(slugs: readonly string[], index: ArticleSummary[], max = 4): { list: ArticleSummary[]; problems: string[] } {
+  const bySlug = new Map(index.map((a) => [a.slug, a]));
+  const seen = new Set<string>();
+  const list: ArticleSummary[] = [];
+  const problems: string[] = [];
+  for (const s of slugs) {
+    const a = bySlug.get(s);
+    if (seen.has(s)) problems.push(`${s}: listed twice`);
+    else if (!a) problems.push(`${s}: no such article`);
+    else if (a.status !== "published") problems.push(`${s}: not published yet`);
+    else if (list.length < max) list.push(a);
+    seen.add(s);
+  }
+  if (slugs.length > max) problems.push(`more than ${max} articles (only the first ${max} show)`);
+  return { list, problems };
+}

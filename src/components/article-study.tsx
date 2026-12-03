@@ -11,14 +11,14 @@
  *   or without your answers when you have written some).
  */
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { readHref } from "@/lib/catalog";
 import type { FoundRef } from "@/lib/refs";
 import { RefLink } from "@/components/ref-link";
 import { toggleSaved, useSavedRefs, type SavedKind, type SavedRef } from "@/lib/article-study";
 import type { Article, Depth, RelatedArticle, StudyRef } from "@/lib/articles";
 import { pageOf, pdfAsksAboutAnswers, PRINT_ANSWERS_ATTR, RELATED_PAGE_SIZE } from "@/lib/article-ui";
-import { useDismiss } from "@/lib/use-dismiss";
+import { BarPopup } from "@/components/article-top-bar";
 import { CheckIcon, CloseIcon, ShareIcon } from "./icons";
 
 type Ctx = { slug: string; articleTitle: string };
@@ -357,11 +357,12 @@ export function FurtherStudy({ article, depth, verses }: { article: Article; dep
 }
 
 /**
- * Share and Download PDF. Share sends the link (the phone's share sheet, or copied), optionally with the article's
- * reflection questions and, only if ticked, this reader's own answers (kept private otherwise).
+ * Share and Download PDF, one button in the article's top bar (docs/articles-review.md, 8: a shorter top on phones).
+ * Share sends the link (the phone's share sheet, or copied), optionally with the article's reflection questions and,
+ * only if ticked, this reader's own answers (kept private otherwise). Download PDF opens the print window; when this
+ * reader has written answers it asks whether to put them in.
  */
-export function ShareBar({ article, depth, questions, answers }: { article: Article; depth: Depth; questions: string[]; answers: () => string[] }) {
-  const [open, setOpen] = useState(false);
+export function ShareMenu({ article, depth, questions, answers }: { article: Article; depth: Depth; questions: string[]; answers: () => string[] }) {
   const [withQs, setWithQs] = useState(true);
   const [withAnswers, setWithAnswers] = useState(false);
   const [done, setDone] = useState("");
@@ -390,125 +391,85 @@ export function ShareBar({ article, depth, questions, answers }: { article: Arti
       /* the share sheet was closed */
     }
   };
-  // Share's box and Download PDF's choice close on a click or tap outside, or Escape (my brother's ticket, Dec 3)
-  const shareWrap = useRef<HTMLDivElement>(null);
-  const shareButton = useRef<HTMLButtonElement>(null);
-  const closeShare = useCallback(() => setOpen(false), []);
-  useDismiss(open, closeShare, shareWrap, shareButton);
-  const [pdfOpen, setPdfOpen] = useState(false);
-  const pdfWrap = useRef<HTMLDivElement>(null);
-  const pdfButton = useRef<HTMLButtonElement>(null);
-  const closePdf = useCallback(() => setPdfOpen(false), []);
-  useDismiss(pdfOpen, closePdf, pdfWrap, pdfButton);
-  // Whether Download PDF will ask (for aria-haspopup): checked as the pointer or the focus reaches the button.
-  const [asks, setAsks] = useState(false);
-  const checkAsks = () => setAsks(pdfAsksAboutAnswers(answers()));
   /**
    * The print window ("Save as PDF"). Answers print only under html[data-print-answers="show"] (globals.css), so a
    * left-over or missing mark can never put them in a PDF by accident. The mark goes on afterprint, after 60 s if
-   * afterprint never comes, and when this bar leaves the page.
+   * afterprint never comes, and when this menu leaves the page.
    */
   const clearPrint = useRef<(() => void) | null>(null);
   useEffect(() => () => clearPrint.current?.(), []);
-  const print = (withAnswers: boolean) => {
+  const print = (withMine: boolean, close: () => void) => {
     clearPrint.current?.();
     const root = document.documentElement;
-    root.setAttribute(PRINT_ANSWERS_ATTR, withAnswers ? "show" : "hide");
+    root.setAttribute(PRINT_ANSWERS_ATTR, withMine ? "show" : "hide");
     let timer: ReturnType<typeof setTimeout> | undefined = undefined;
-    const done = () => {
+    const end = () => {
       root.removeAttribute(PRINT_ANSWERS_ATTR);
-      window.removeEventListener("afterprint", done);
+      window.removeEventListener("afterprint", end);
       clearTimeout(timer);
       clearPrint.current = null;
     };
-    timer = setTimeout(done, 60_000);
-    window.addEventListener("afterprint", done);
-    clearPrint.current = done;
-    setPdfOpen(false);
+    timer = setTimeout(end, 60_000);
+    window.addEventListener("afterprint", end);
+    clearPrint.current = end;
+    close();
     window.print();
   };
-  // With no answers written there is nothing to choose: straight to the print window. Share and PDF close each other.
-  const pdf = () => {
-    const ask = pdfAsksAboutAnswers(answers());
-    setAsks(ask);
-    setOpen(false);
-    if (ask) setPdfOpen((o) => !o);
-    else print(false);
-  };
-  const toggleShare = () => {
-    setPdfOpen(false);
-    setOpen((o) => !o);
-  };
-  const pill = "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-panel px-4 text-sm text-ink hover:border-accent";
-  const box = "absolute left-0 top-full z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] space-y-2 rounded-xl border border-line bg-raised p-3 text-sm text-ink shadow-lg";
+  const head = "text-xs font-semibold uppercase tracking-wide text-faint";
   return (
-    <div className="relative flex flex-wrap items-center gap-2 print:hidden">
-      <div ref={shareWrap}>
-      <button
-        ref={shareButton}
-        type="button"
-        onClick={toggleShare}
-        aria-expanded={open}
-        className={pill}
-      >
-        <ShareIcon width={15} height={15} /> Share
-      </button>
-      {open && (
-        <div role="dialog" aria-label="Share" className={box}>
-          {questions.length > 0 && (
-            <>
-              <label className="flex cursor-pointer items-start gap-2">
-                <input type="checkbox" checked={withQs} onChange={(e) => setWithQs(e.target.checked)} className="mt-1 accent-[var(--accent)]" />
-                <span>Include the reflection questions</span>
-              </label>
-              <label className={`flex cursor-pointer items-start gap-2 ${withQs ? "" : "opacity-50"}`}>
-                <input type="checkbox" disabled={!withQs} checked={withAnswers} onChange={(e) => setWithAnswers(e.target.checked)} className="mt-1 accent-[var(--accent)]" />
-                <span>
-                  Include my answers <span className="block text-xs text-muted">Off unless you tick it: your answers stay private.</span>
-                </span>
-              </label>
-            </>
-          )}
-          <button type="button" onClick={share} className="w-full rounded-lg bg-ink px-3 py-2 text-paper hover:opacity-90">
-            Share link
-          </button>
-          {done && (
-            <p role="status" className="text-xs text-muted">
-              {done}
-            </p>
-          )}
-        </div>
-      )}
-      </div>
-      <div ref={pdfWrap}>
-        <button
-          ref={pdfButton}
-          type="button"
-          onClick={pdf}
-          onFocus={checkAsks}
-          onPointerEnter={checkAsks}
-          aria-haspopup={asks ? "dialog" : undefined}
-          aria-expanded={asks ? pdfOpen : undefined}
-          title="Opens the print window: choose “Save as PDF”"
-          className={pill}
-        >
-          <span aria-hidden>⤓</span> Download PDF
-        </button>
-        {pdfOpen && (
-          <div role="dialog" aria-label="Download PDF" className={box}>
-            <p className="font-medium">Your reflection answers in the PDF?</p>
-            <div className="grid grid-cols-2 gap-2">
-              <button type="button" onClick={() => print(true)} className="min-h-11 rounded-lg bg-ink px-3 py-2 text-paper hover:opacity-90">
-                With my answers
-              </button>
-              <button type="button" onClick={() => print(false)} className="min-h-11 rounded-lg border border-line bg-panel px-3 py-2 hover:border-accent">
-                Without
-              </button>
+    <BarPopup id="article-share" label="Share or download PDF" title="Share, or download a PDF" icon={<ShareIcon width={19} height={19} />}>
+      {(close) => {
+        const asks = pdfAsksAboutAnswers(answers());
+        return (
+          <div className="space-y-3">
+            <p className={head}>Share</p>
+            {questions.length > 0 && (
+              <>
+                <label className="flex cursor-pointer items-start gap-2">
+                  <input type="checkbox" checked={withQs} onChange={(e) => setWithQs(e.target.checked)} className="mt-1 h-4 w-4 accent-[var(--accent)]" />
+                  <span>Include the reflection questions</span>
+                </label>
+                <label className={`flex cursor-pointer items-start gap-2 ${withQs ? "" : "opacity-50"}`}>
+                  <input type="checkbox" disabled={!withQs} checked={withAnswers} onChange={(e) => setWithAnswers(e.target.checked)} className="mt-1 h-4 w-4 accent-[var(--accent)]" />
+                  <span>
+                    Include my answers <span className="block text-xs text-muted">Off unless you tick it: your answers stay private.</span>
+                  </span>
+                </label>
+              </>
+            )}
+            <button type="button" onClick={share} className="min-h-11 w-full rounded-lg bg-ink px-3 py-2 text-paper hover:opacity-90">
+              Share link
+            </button>
+            {done && (
+              <p role="status" className="text-xs text-muted">
+                {done}
+              </p>
+            )}
+            <div className="space-y-2 border-t border-line pt-3">
+              <p className={head}>Download PDF</p>
+              {asks ? (
+                <>
+                  <p>Your reflection answers in the PDF?</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button type="button" onClick={() => print(true, close)} className="min-h-11 rounded-lg bg-ink px-3 py-2 text-paper hover:opacity-90">
+                      With my answers
+                    </button>
+                    <button type="button" onClick={() => print(false, close)} className="min-h-11 rounded-lg border border-line bg-paper px-3 py-2 hover:border-accent">
+                      Without
+                    </button>
+                  </div>
+                  <p className="text-xs text-muted">Without leaves a blank space under each question, to write by hand.</p>
+                </>
+              ) : (
+                <button type="button" onClick={() => print(false, close)} className="min-h-11 w-full rounded-lg border border-line bg-paper px-3 py-2 hover:border-accent">
+                  <span aria-hidden>⤓ </span>Download PDF
+                </button>
+              )}
+              <p className="text-xs text-muted">Opens the print window: choose &ldquo;Save as PDF&rdquo;.</p>
             </div>
-            <p className="text-xs text-muted">Without leaves a blank space under each question, to write by hand. Then choose “Save as PDF”.</p>
           </div>
-        )}
-      </div>
-    </div>
+        );
+      }}
+    </BarPopup>
   );
 }

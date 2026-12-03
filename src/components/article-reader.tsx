@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { memo, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { progressChanged } from "@/lib/achievements";
 import { findRefs } from "@/lib/refs";
@@ -11,9 +11,11 @@ import { PageChrome } from "@/components/page-chrome";
 import { ArticleTopBar } from "@/components/article-top-bar";
 import { DEPTH_LABEL, DEPTHS, SERIES, volumeName, type Article, type ArticleSummary, type Depth, type StudyRef } from "@/lib/articles";
 import type { FoundRef } from "@/lib/refs";
-import { articleStudyChanged } from "@/lib/article-study";
+import { articleStudyChanged, loadSpot, saveSpot, useArticleType, useReadArticles } from "@/lib/article-study";
+import { ARTICLE_LINES, ARTICLE_SIZES, resumeId, resumeTarget, seriesProgress, upNext, withRead, type ReadMap } from "@/lib/article-reading";
+import { FinishedCard, ResumePill, SeriesLine, UpNextCard } from "@/components/article-end";
 import { countArticle } from "@/lib/count";
-import { FurtherStudy, RefMention, ShareBar, StudyGuide } from "@/components/article-study";
+import { FurtherStudy, RefMention, ShareMenu, StudyGuide } from "@/components/article-study";
 import { Bookcase } from "@/components/article-bookcase";
 import { touch } from "@/lib/stamps";
 
@@ -139,7 +141,9 @@ const ArticleBody = memo(function ArticleBody({
   depth,
   study,
   onFound,
+  typeStyle,
 }: {
+  typeStyle?: CSSProperties;
   html: string;
   slug: string;
   title: string;
@@ -224,7 +228,7 @@ const ArticleBody = memo(function ArticleBody({
   }, [html, slug, title, depth, study, onFound]);
   return (
     <>
-      <div ref={box} className={PROSE} dangerouslySetInnerHTML={{ __html: html }} />
+      <div ref={box} className={PROSE} style={typeStyle} dangerouslySetInnerHTML={{ __html: html }} />
       {slots.map((s, i) => createPortal(s.node, s.el, `${depth}-${i}`))}
     </>
   );
@@ -260,7 +264,8 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
   const have = DEPTHS.filter((d) => article.tiers[d]);
   const [depth, setDepth] = useState<Depth>(have.includes("medium") ? "medium" : have[0]);
   const [progress, setProgress] = useState(0);
-  const [read, setRead] = useState<Partial<Record<Depth, string>>>({});
+  const readAll = useReadArticles() as ReadMap;
+  const read = (readAll[article.slug] ?? {}) as Partial<Record<Depth, string>>;
   const scroller = useRef<HTMLElement>(null);
   const [guideOpen, setGuideOpen] = useState(true);
   useEffect(() => {
@@ -280,19 +285,9 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
       /* fine without */
     }
   };
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- this browser's record is only readable after hydration
-    setRead(load<Record<string, Partial<Record<Depth, string>>>>(READ, {})[article.slug] ?? {});
-  }, [article.slug]);
   const markRead = (d: Depth, on: boolean) => {
-    const all = load<Record<string, Partial<Record<Depth, string>>>>(READ, {});
-    const mine = { ...(all[article.slug] ?? {}) };
-    if (on) mine[d] = new Date().toLocaleDateString("en-CA"); // this device's date, YYYY-MM-DD
-    else delete mine[d];
-    if (Object.keys(mine).length) all[article.slug] = mine;
-    else delete all[article.slug];
-    save(READ, all);
-    setRead(mine);
+    // this device's date, YYYY-MM-DD
+    save(READ, withRead(load<ReadMap>(READ, {}), article.slug, d, on, new Date().toLocaleDateString("en-CA")));
     progressChanged();
     articleStudyChanged(); // the bookcase greys it, My Study lists it
   };
@@ -355,6 +350,58 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
     el.addEventListener("scroll", onScroll, { passive: true });
     return () => el.removeEventListener("scroll", onScroll);
   }, [toc]);
+  // Resume where you left off (docs/articles-review.md, 3): this device keeps how far down each depth was read and
+  // the section there; coming back more than a screen down offers a pill (never a jump on its own, never a pop-up).
+  const [resume, setResume] = useState<{ y: number; section?: string } | null>(null);
+  const resumeFor = useRef("");
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const id = resumeId(article.slug, depth);
+    // the spot as it was when this depth opened (saving below never changes the offer)
+    if (resumeFor.current !== id) {
+      resumeFor.current = id;
+      const spot = loadSpot(id);
+      const y = window.location.hash ? null : resumeTarget(spot, el.scrollHeight, el.clientHeight);
+      setResume(y === null ? null : { y, section: spot?.section });
+    }
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const store = () => {
+      const max = el.scrollHeight - el.clientHeight;
+      if (max <= 0) return;
+      // the section: the last heading above the top of the screen
+      let section: string | undefined;
+      for (const h of el.querySelectorAll("article h2")) if (h.getBoundingClientRect().top < 120) section = h.textContent?.trim() || undefined;
+      saveSpot(id, { frac: Math.min(1, el.scrollTop / max), section, at: Date.now() });
+    };
+    const onScroll = () => {
+      clearTimeout(timer);
+      timer = setTimeout(store, 700);
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      clearTimeout(timer);
+    };
+  }, [article.slug, depth]);
+  const goResume = () => {
+    const el = scroller.current;
+    if (!el || !resume) return;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ top: resume.y, behavior: smooth ? "smooth" : "auto" });
+    setResume(null);
+  };
+
+  // Aa (docs/articles-review.md, 2): the article text's size and line spacing on this device
+  const type = useArticleType();
+  const typeStyle = useMemo<CSSProperties>(
+    () => ({ fontSize: `${ARTICLE_SIZES.find((x) => x.id === type.size)?.rem ?? 1}rem`, lineHeight: ARTICLE_LINES[type.line].value }),
+    [type.size, type.line],
+  );
+  // series progress (6) and the one next step at the end (1)
+  const series = useMemo(() => seriesProgress(article.slug, library, readAll), [article.slug, library, readAll]);
+  const next = useMemo(() => upNext(article, library, readAll), [article, library, readAll]);
+
   // (a preview may not have its date yet)
   const date = article.date ? new Date(`${article.date}T12:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : "";
 
@@ -367,8 +414,12 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
       <div className="print:hidden">
         <PageChrome fallback="/articles" />
       </div>
-      {/* Home / Previous page / All articles, light/dark and Colours: a slim bar that hides while reading down */}
-      <ArticleTopBar scroller={scroller} fallback="/articles" />
+      {/* Home / Previous page / All articles; Share & PDF, Aa, light/dark and Colours: a slim bar that hides while reading down */}
+      <ArticleTopBar
+        scroller={scroller}
+        fallback="/articles"
+        actions={<ShareMenu article={article} depth={depth} questions={questions.map((q) => q.q)} answers={answers} />}
+      />
       {/* bookcase · contents · the article · Study guide (the widest screens show all four) */}
       {/* (on the widest screens the bookcase fills the whole left margin, top to bottom: my brother's ticket 7873673b) */}
       <div className="flex justify-center gap-8 px-4 md:px-8 min-[1760px]:pl-0">
@@ -446,45 +497,41 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
               ))}
             </div>
           )}
-          <ShareBar article={article} depth={depth} questions={questions.map((q) => q.q)} answers={answers} />
+          {series && <SeriesLine p={series} />}
+          {resume && <ResumePill section={resume.section} onGo={goResume} onDismiss={() => setResume(null)} />}
         </header>
 
-        <details className="rounded-xl border border-line bg-panel px-4 py-3 text-sm xl:hidden print:hidden">
-          <summary className="cursor-pointer font-medium text-ink">Study guide</summary>
-          <div className="mt-2">
-            <StudyGuide article={article} depth={depth} verses={verses} />
-          </div>
-        </details>
-
-        {toc && (
-          <details className="rounded-xl border border-line bg-panel px-4 py-3 text-sm xl:hidden print:hidden" open={depth === "long"}>
-            <summary className="cursor-pointer font-medium text-ink">Contents</summary>
-            <ol className="mt-2 space-y-1">
-              {toc.map((t) => (
-                <li key={t.id} className={t.level === 3 ? "pl-4" : ""}>
-                  <a href={`#${t.id}`} className={a}>
-                    {t.text}
-                  </a>
-                </li>
-              ))}
-            </ol>
+        {/* below xl: the Contents and the Study guide in one fold, so the text starts sooner on a phone
+            (docs/articles-review.md, 8); folded to start, also for the Extensive read */}
+        {(toc || verses.length > 0 || (tier.study?.length ?? 0) > 0 || article.themes.length > 0) && (
+          <details className="rounded-xl border border-line bg-panel px-4 py-3 text-sm xl:hidden print:hidden">
+            <summary className="flex min-h-8 cursor-pointer items-center font-medium text-ink">{toc ? "Contents and study guide" : "Study guide"}</summary>
+            {toc && (
+              <nav aria-label="Contents" className="mt-2">
+                <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-faint">Contents</p>
+                <ol className="space-y-1">
+                  {toc.map((t) => (
+                    <li key={t.id} className={t.level === 3 ? "pl-4" : ""}>
+                      <a href={`#${t.id}`} className={`${a} inline-block py-0.5`}>
+                        {t.text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
+            <div className={toc ? "mt-3 border-t border-line pt-3" : "mt-2"}>
+              <StudyGuide article={article} depth={depth} verses={verses} />
+            </div>
           </details>
         )}
 
-        <ArticleBody html={tier.html} slug={article.slug} title={article.title} depth={depth} study={tier.study ?? EMPTY_STUDY} onFound={onFound} />
+        <ArticleBody html={tier.html} slug={article.slug} title={article.title} depth={depth} study={tier.study ?? EMPTY_STUDY} onFound={onFound} typeStyle={typeStyle} />
 
-        <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-line bg-panel px-4 py-3 text-ink print:hidden">
-          <input type="checkbox" checked={!!read[depth]} onChange={(e) => markRead(depth, e.target.checked)} className="h-5 w-5 accent-[var(--accent)]" />
-          <span>
-            {/* a single-depth article has no versions to tell apart (my brother, hub 49b14379) */}
-            {have.length > 1 ? `I read the ${DEPTH_LABEL[depth]} version` : "I read this article"}
-            {read[depth] && (
-              <span className="ml-2 text-sm text-muted">
-                on {new Date(`${read[depth]}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
-              </span>
-            )}
-          </span>
-        </label>
+        {/* a single-depth article has no versions to tell apart (my brother, hub 49b14379) */}
+        <FinishedCard depth={depth} many={have.length > 1} readOn={read[depth]} onMark={(on) => markRead(depth, on)} />
+
+        {next && <UpNextCard next={next} depth={depth} read={readAll} series={next.why === "series" ? series : null} />}
 
         <FurtherStudy article={article} depth={depth} verses={verses} />
 

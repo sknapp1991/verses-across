@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { depthBadges, VOLUMES, volumeName, type ArticleSummary } from "@/lib/articles";
-import { setLibraryView, useLibraryView } from "@/lib/article-study";
+import { setLibraryView, useLibraryView, useReadArticles } from "@/lib/article-study";
+import { isRead, seriesLine, seriesProgress, type ReadMap, type SeriesProgress } from "@/lib/article-reading";
 import { Bookcase } from "./article-bookcase";
 
 /** The Library view switch, top right of the Articles page (my brother's ticket e555be87). */
@@ -25,7 +26,16 @@ export function LibraryViewToggle() {
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 /** The articles landing page: search, filters (volume, tradition, series, has an Extensive depth) and the ten volumes. */
-export function ArticlesBrowser({ articles: published }: { articles: ArticleSummary[] }) {
+export function ArticlesBrowser({ articles: published, startHere = [] }: { articles: ArticleSummary[]; startHere?: { slug: string; note?: string }[] }) {
+  const read = useReadArticles() as ReadMap;
+  const seriesBySlug = useMemo(() => {
+    const m = new Map<string, SeriesProgress>();
+    for (const a of published) {
+      const p = seriesProgress(a.slug, published, read);
+      if (p) m.set(a.slug, p);
+    }
+    return m;
+  }, [published, read]);
   // Articles in review are listed only on /articles?preview=1 (for checking before publication): their summaries are
   // fetched then, so they are not in the page every visitor gets.
   const [review, setReview] = useState<ArticleSummary[]>([]);
@@ -66,8 +76,43 @@ export function ArticlesBrowser({ articles: published }: { articles: ArticleSumm
   const library = useLibraryView();
   const field = "rounded-lg border border-line bg-panel px-3 py-2 text-sm text-ink";
 
+  const filtered = !!(q.trim() || vol || trad || series || deep);
+  const starters = startHere.flatMap((s) => {
+    const a = published.find((x) => x.slug === s.slug);
+    return a ? [{ a, note: s.note }] : [];
+  });
+
   return (
     <div className="space-y-8">
+      {/* "New here? Start with these" (docs/articles-review.md, 10): chosen by hand in src/lib/articles-start-here.ts */}
+      {starters.length > 0 && !filtered && !library && (
+        <section aria-labelledby="start-here" className="space-y-3">
+          <h2 id="start-here" className="font-serif text-xl font-semibold text-ink">
+            New here? Start with these
+          </h2>
+          <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {starters.map(({ a, note }, i) => (
+              <li key={a.slug}>
+                <Link href={`/articles/${a.slug}`} className="flex h-full min-h-11 gap-3 rounded-xl border border-line bg-panel p-3 hover:border-accent focus-visible:outline-2 focus-visible:outline-accent">
+                  <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-soft font-serif text-sm font-semibold text-accent">
+                    {i + 1}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-serif font-semibold leading-snug text-ink">{a.spine || a.title}</span>
+                    <span className="mt-0.5 block text-xs">{note ?? a.subtitle}</span>
+                    {isRead(read, a.slug) && (
+                      <span className="mt-1 block text-xs text-accent">
+                        <span aria-hidden>✓ </span>Read
+                      </span>
+                    )}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       {articles.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
           <input
@@ -131,7 +176,13 @@ export function ArticlesBrowser({ articles: published }: { articles: ArticleSumm
                 <p className="mt-1 font-serif text-lg font-semibold text-ink">{a.title}</p>
                 {a.subtitle && <p className="text-sm">{a.subtitle}</p>}
                 <p className="mt-2 text-sm">{a.summary}</p>
+                {seriesBySlug.get(a.slug) && <p className="mt-2 text-xs">{seriesLine(seriesBySlug.get(a.slug)!)}</p>}
                 <p className="mt-3 flex flex-wrap gap-1.5 text-xs">
+                  {isRead(read, a.slug) && (
+                    <span className="rounded-full border border-accent/50 bg-accent-soft px-2 py-0.5 text-accent">
+                      <span aria-hidden>✓ </span>Read
+                    </span>
+                  )}
                   {depthBadges(a).map((b) => (
                     <span key={b} className="rounded-full border border-line px-2 py-0.5">
                       {b}
