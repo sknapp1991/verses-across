@@ -119,12 +119,13 @@ function Body() {
   const languages = useMemo(() => {
     const count = new Map<string, number>();
     for (const v of catalog.versions)
-      if (index?.texts[`${v.work}/${v.id}`] && sideOfWork(v.work) === SITE_SIDE) count.set(v.language, (count.get(v.language) ?? 0) + 1);
+      if (index?.texts[`${v.work}/${v.id}`] && sideOfWork(v.work) === SITE_SIDE && !v.fillsGap) count.set(v.language, (count.get(v.language) ?? 0) + 1);
     return [...count.entries()].sort((a, b) => b[1] - a[1] || langName(a[0]).localeCompare(langName(b[0]))).map(([code]) => code);
   }, [index]);
 
   const shown = useMemo(() => {
-    const list = catalog.versions.filter((v) => index?.texts[`${v.work}/${v.id}`] && sideOfWork(v.work) === SITE_SIDE); // this site's books only
+    // this site's books only; AI gap fillers (row AX) are saved together with the version they fill (lib/downloads.ts)
+    const list = catalog.versions.filter((v) => index?.texts[`${v.work}/${v.id}`] && sideOfWork(v.work) === SITE_SIDE && !v.fillsGap);
     if (lang === "all") return list;
     return lang === "reading" ? list.filter((v) => reading.includes(v.id)) : list.filter((v) => v.language === lang);
   }, [index, lang, reading]);

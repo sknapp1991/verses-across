@@ -56,3 +56,19 @@ myriad number (μυριάς) in the seven books found no other wrong number.
 Known choices left as they are: Judith 2:5 now gives 120,000 horsemen, as the Greek says (Brenton's English has 12,000);
 2 Macc 5:9 keeps "Lacedemonios" as the Greek has it; the small section titles inside some Greek Sirach verses
 (e.g. "ΠΕΡΙ ΤΕΚΝΩΝ" in 29:28) are left out, as Brenton's Greek prints them as headings.
+
+## Fixes from the review of the branch (Dec 3)
+
+| Verse | Old | New | Reason |
+|---|---|---|---|
+| Wisdom 2:7 | la flor del tiempo | la flor del aire | Greek "ἄνθος ἀέρος" |
+| 1 Macc 2:7 | estar aquí sentado | estar allí sentado | Greek "καθίσαι ἐκεῖ" |
+| Tobit 12:22 | las obras grandes y maravillosas de Dios | las obras grandes y maravillosas suyas | Greek "τὰ ἔργα ... αὐτοῦ" (Brenton's English adds "of God") |
+| Tobit 12:5 | vete en paz | vete con salud | Greek "ὕπαγε ὑγιαίνων" |
+| Judith 2 | chapter note added | | the Greek has 120,000 horsemen in 2:5; Brenton's English has 12,000 |
+
+Also from that review: credits, copy/share, Ask, the helper's context and feedback now name the AI version (not the
+RVR 1909) wherever its text is shown (`shownVersion` in src/lib/catalog.ts, `scripts/test-gap-fill.mts`); gap fillers are
+not offered in search's version list; downloading the RVR 1909 for offline reading also saves this AI translation, and
+the column keeps its "doesn't include this book" message and button offline after Hide. The version's description says
+the Greek additions to Esther and Daniel are not included yet.

@@ -123,3 +123,12 @@ between the languages because Grébaut's "(ne) ... (pas)" or "tous (deux)" becam
 | 3.10 | 41: "Inspectors" renders the Ethiopic form of the Greek word episkopos ("overseer," later "bishop"); Grébaut notes that it has its original sense here. | R9 |
 | 3.10 | 53: In Acts 5:1-10 Ananias sold "a possession" (a piece of land), not a vineyard, and no angel strikes him: he and Sapphira fall dead at Peter's words. | R9 |
 | 3.10 | 57: The words given to David are from Psalm 50:13 and 50:12, a psalm the Bible heads "of Asaph," where God is the speaker; "I am sated with the blood" echoes Isaiah 1:11. | R9 |
+
+## Fixes from the review of the branch (Dec 3)
+
+| Verse | Change | Reason |
+|---|---|---|
+| 3.10:35 | "That is why you must admonish them" → "Therefore admonish them" | the French is a plain imperative, "C'est pourquoi admoneste-les" |
+| 3.10:37 | "at the ninth hour" kept, with a chapter note | Grébaut's "à neuf heures"; the note gives the literal "nine o'clock" and the sense |
+| 3.10 (end note) | reworded | says exactly what we know: the last instalment we have (ROC 26, 1927-1928) ends "(À suivre)" at fol. 104 v° b; the 206 folios, the seven books and the titles of books 4-7 are from Grébaut's 1911 introduction |
+| 1.1, 2.1 (notes), catalog, about page, LICENSES.md | "books 1-3 of 7 (book 3 stops at chapter 10)" | completeness stated the same way everywhere |

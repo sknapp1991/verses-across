@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createContext, Fragment, memo, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { alignVerses, type AlignedRow } from "@/lib/align";
-import { adjacentChapters, catalog, chapterTitle, findBook, gapFillFor, gapFillPlanned, getVersion, readHref, WORK_NOTES, type BookRef } from "@/lib/catalog";
+import { adjacentChapters, catalog, chapterTitle, findBook, gapFillFor, gapFillPlanned, getVersion, readHref, shownVersion, WORK_NOTES, type BookRef } from "@/lib/catalog";
 import { chapterKey, loadChapter, setGapFill, useChapters, type ChapterEntry } from "@/lib/chapter-store";
 import { getLanguage } from "@/lib/languages";
 import { joinAbbrs, seoChapterName } from "@/lib/seo-shared";
@@ -52,7 +52,8 @@ import { FROM_HOME } from "./page-chrome";
 import { ShowNotesButton, VersionNote } from "./version-note";
 import { directoryHref } from "@/lib/directory";
 
-type Col = { version: Version; entry: ChapterEntry; retry: () => void; book: string };
+/** `shown`: the version whose text is in the column (the AI gap filler where it stands in for a missing book). */
+type Col = { version: Version; entry: ChapterEntry; retry: () => void; book: string; shown: Version };
 
 /**
  * The chapter just entered by scrolling on (continuous scroll), so its saved position isn't restored,
@@ -381,12 +382,17 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
   const keysJoined = keys.join("|");
   const cols: Col[] = useMemo(() => {
     const ks = keysJoined ? keysJoined.split("|") : [];
-    return (versionsKey ? versionsKey.split(",") : []).map((id, i) => ({
-      version: getVersion(id)!,
-      entry: entries[i] ?? { status: "loading" },
-      retry: () => loadChapter(ks[i], { retry: true }),
-      book: ks[i]?.split("/")[2] ?? "",
-    }));
+    return (versionsKey ? versionsKey.split(",") : []).map((id, i) => {
+      const entry: ChapterEntry = entries[i] ?? { status: "loading" };
+      const version = getVersion(id)!;
+      return {
+        version,
+        entry,
+        retry: () => loadChapter(ks[i], { retry: true }),
+        book: ks[i]?.split("/")[2] ?? "",
+        shown: shownVersion(version, entry.status === "ok" ? entry.gap : undefined),
+      };
+    });
   }, [versionsKey, keysJoined, entries]);
   const rows = useMemo(() => alignVerses(entries.map((e) => (e.status === "ok" ? e.data : undefined))), [entries]);
   const { prev, next } = valid ? adjacentChapters(ref) : {};
@@ -473,7 +479,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
     const row = rows.find((r) => r.v === v);
     if (!row) return [];
     return row.cells.flatMap((cell, i) => {
-      const ver = cols[i]?.version;
+      const ver = cols[i]?.shown;
       if (!cell || cell.cont || !cell.t || !ver) return [];
       return [{ id: ver.id, abbr: ver.abbr, name: ver.name, language: getLanguage(ver.language).name, text: cell.t, dir: ver.dir, lang: ver.language }];
     });
@@ -489,7 +495,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
   // Tell the AI companion what is on screen (it reads this when a question is sent).
   useEffect(() => {
     if (!allLoaded || !book) return;
-    const vers = versions.map((id) => getVersion(id)!);
+    const vers = cols.map((c) => c.shown);
     setReadingContext({
       at: { work: ref.work, book: ref.book, chapter: ref.chapter },
       reference: chapterTitle(book, ref.chapter),
@@ -504,7 +510,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
           .filter(Boolean)
           .join("\n"),
     });
-  }, [allLoaded, rows, book, ref.work, ref.book, ref.chapter, versions]);
+  }, [allLoaded, rows, book, ref.work, ref.book, ref.chapter, cols]);
   useEffect(() => () => setReadingContext(null), []);
 
   // Jump to #v16 once every column's text is there (so later columns don't push the verse away).
@@ -717,7 +723,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
         {allLoaded && sideOfWork(ref.work) === "library" && ref.chapter === (findBook(ref.work, ref.book)?.chapters ?? 0) && <SimilarBooks work={ref.work} />}
         {themes?.chapter === chapterId && themes.list.length > 0 && <ChapterThemes list={themes.list} />}
         <ChapterNav prev={prev} next={next} versions={versions} />
-        <Attribution versions={cols.map((c) => c.version)} />
+        <Attribution versions={cols.map((c) => c.shown)} />
         {!(flow && next) && <ReadAlongSpacer ra={ra} />}
       </div>
       {flow && next && (
@@ -1132,13 +1138,13 @@ function ColumnView({
             <span className="flex items-center">
               {cols.length > 1 && <GripIcon width={14} height={14} className="mr-1 shrink-0 text-faint" aria-hidden />}
               <VersionLabel version={c.version} />
-              <VersionPlay id={c.version.id} label={c.version.abbr} />
-              {c.entry.status === "ok" && c.entry.data.note && <ShowNotesButton name={c.version.name} />}
+              {c.shown === c.version && <VersionPlay id={c.version.id} label={c.version.abbr} />}
+              {c.entry.status === "ok" && c.entry.data.note && <ShowNotesButton name={c.shown.name} />}
             </span>
             {c.entry.status === "error" && <ColumnError col={c} />}
             {c.entry.status === "ok" && c.entry.gap && <GapNote col={c} />}
             {/* one line, More / Less, × hides them all (version-note.tsx; my brother, Nov 28: they took 5-9 lines) */}
-            {c.entry.status === "ok" && c.entry.data.note && <VersionNote note={c.entry.data.note} name={c.version.name} ai={c.version.kind === "ai"} />}
+            {c.entry.status === "ok" && c.entry.data.note && <VersionNote note={c.entry.data.note} name={c.shown.name} ai={c.shown.kind === "ai"} />}
           </div>
         ))}
       </div>
@@ -1171,7 +1177,7 @@ const ColumnRow = memo(function ColumnRow({ row, cols, m, chNum }: { row: Aligne
           {cols[i].entry.status === "loading" ? (
             <SkeletonLine />
           ) : cols[i].entry.status === "error" ? null : (
-            <Cell verse={verse} version={cols[i].version} chapter={chNum} box={<VerseBox v={row.v} label={row.v} size="sm" m={m} />} />
+            <Cell verse={verse} version={cols[i].shown} chapter={chNum} box={<VerseBox v={row.v} label={row.v} size="sm" m={m} />} />
           )}
           {i === 0 && <NoteLine v={row.v} m={m} />}
           {i === 0 && <DiffMark v={row.v} />}
@@ -1207,9 +1213,9 @@ function StackedView({ cols, rows, marks }: { cols: Col[]; rows: AlignedRow[]; m
           <div key={`note-${c.version.id}`} className="mb-3 rounded-lg border border-line bg-raised px-3 py-2 text-xs text-muted">
             <span className="flex items-center">
               <VersionLabel version={c.version} compact />
-              <ShowNotesButton name={c.version.name} />
+              <ShowNotesButton name={c.shown.name} />
             </span>
-            <VersionNote note={c.entry.data.note} name={c.version.name} ai={c.version.kind === "ai"} boxed />
+            <VersionNote note={c.entry.data.note} name={c.shown.name} ai={c.shown.kind === "ai"} boxed />
           </div>
         ) : null,
       )}
@@ -1253,8 +1259,8 @@ const StackedRow = memo(function StackedRow({
             <div key={c.version.id} className={i > 0 ? "adv-only text-ink/85" : ""}>
               {multi && (
                 <div className="mb-0.5 flex items-center text-[11px] uppercase tracking-wide">
-                  <VersionLabel version={c.version} compact />
-                  {verse && !verse.cont && <VersionPlay id={c.version.id} verse={row.v} label={c.version.abbr} />}
+                  <VersionLabel version={c.shown} compact />
+                  {verse && !verse.cont && c.shown === c.version && <VersionPlay id={c.version.id} verse={row.v} label={c.version.abbr} />}
                 </div>
               )}
               {c.entry.status === "loading" ? (
@@ -1262,7 +1268,7 @@ const StackedRow = memo(function StackedRow({
               ) : (
                 <Cell
                   verse={verse}
-                  version={c.version}
+                  version={c.shown}
                   chapter={chNum}
                   // Small verse number inline at the start of the first text (more room for words).
                   box={i === firstOk ? <VerseBox v={row.v} label={row.v} size="sm" m={m} /> : undefined}

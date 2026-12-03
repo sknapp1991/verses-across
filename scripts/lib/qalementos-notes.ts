@@ -5,6 +5,7 @@
  */
 export const QAL_NOTES: Record<string, string[]> = {
   "qal-1-1": [
+    "This is books 1-3 of the seven books of the Qalēmentos; book 3 stops at chapter 10, where the published instalments of Grébaut's translation that we have end (see the note on 3.10).",
     "Grébaut divided the manuscript's continuous text into books, chapters and numbered sections; the chapter titles are his, and one verse here is one of his paragraphs (his section numbers and subtitles are left out). Words in (parentheses) are Grébaut's own supplied words; words in [square brackets] are added by the English translation; [?] marks a word read from damaged OCR of the journal and […] a place it could not be read; \"...\" is a gap in the manuscript itself.",
   ],
   "qal-1-6": [
@@ -42,6 +43,7 @@ export const QAL_NOTES: Record<string, string[]> = {
     "24:14: Hiram of Solomon's time could not have been killed by Nebuchadnezzar, who lived about four centuries later; the boast \"I dwell in the heart of the seas\" is from the oracle against the ruler of Tyre in Ezekiel 28:2.",
   ],
   "qal-2-1": [
+    "Books 1-3 of 7 are here; book 3 stops at chapter 10, where the published instalments of Grébaut's translation that we have end.",
     "The first page of book 2 (p. 244 of the 1912 volume, fol. 42 r° a to 42 v° a of the manuscript) is missing from the scan; verse 1 is the book's opening as Grébaut quotes it in his introduction (1911), and verse 2 starts mid-sentence where the scan resumes. The chapter's own title is lost with that page.",
   ],
   "qal-2-2": [
@@ -80,8 +82,9 @@ export const QAL_NOTES: Record<string, string[]> = {
     "10:39: The story that Isaiah failed to rebuke King Uzziah and that the Lord hid his face from him for a year is not in the Bible; 2 Chronicles 26:16-21 tells of Uzziah's pride and leprosy, and Isaiah 6:1-2 of the vision \"in the year that King Uzziah died.\"",
     "10:41: \"Inspectors\" renders the Ethiopic form of the Greek word episkopos (\"overseer,\" later \"bishop\"); Grébaut notes that it has its original sense here.",
     "10:53: In Acts 5:1-10 Ananias sold \"a possession\" (a piece of land), not a vineyard, and no angel strikes him: he and Sapphira fall dead at Peter's words.",
+    "10:37: \"At the ninth hour\" renders Grébaut's \"à neuf heures\" (literally \"at nine o'clock\"); hours are counted from sunrise, as in the Bible, so the ninth hour is mid-afternoon, often the hour at which a day's fast ended.",
     "10:57: The words given to David are from Psalm 50:13 and 50:12, a psalm the Bible heads \"of Asaph,\" where God is the speaker; \"I am sated with the blood\" echoes Isaiah 1:11.",
-    "Grébaut's translation (from 1927 with Alcide Roman) stops here, at fol. 104 v° of the 206-folio manuscript, marked \"to be continued\"; no later instalment was available, so the rest of book 3 and books 4-7 (the second revelation, the Church order, the staff of Moses and the third vision) are not here.",
+    "Here the last instalment in the volumes we have (Revue de l'Orient Chrétien 26, 1927-1928, Grébaut with Alcide Roman) ends, at fol. 104 v° b, marked \"(À suivre)\" (to be continued); we have no later instalment. Per Grébaut's introduction (1911), the manuscript (d'Abbadie 78) has 206 written folios in seven books, book 3 running to fol. 121 r° a; so the rest of book 3 and books 4-7 (his titles: the second revelation of Peter to Clement, the order of the Church, the staff of Moses, the third vision of Peter) are not here.",
   ],
 };
 
@@ -91,6 +94,6 @@ export const QAL_NOTES_FR: Record<string, string[]> = {
     "The first page of book 2 (p. 244 of the 1912 volume, fol. 42 r° a to 42 v° a of the manuscript) is missing from the scan; verse 1 is the book's opening as Grébaut quotes it in his introduction (1911), and verse 2 starts mid-sentence where the scan resumes. The chapter's own title is lost with that page.",
   ],
   "qal-3-10": [
-    "Grébaut's translation (from 1927 with Alcide Roman) stops here, at fol. 104 v° of the 206-folio manuscript, marked \"to be continued\"; no later instalment was available, so the rest of book 3 and books 4-7 (the second revelation, the Church order, the staff of Moses and the third vision) are not here.",
+    "Here the last instalment in the volumes we have (Revue de l'Orient Chrétien 26, 1927-1928, Grébaut with Alcide Roman) ends, at fol. 104 v° b, marked \"(À suivre)\" (to be continued); we have no later instalment. Per Grébaut's introduction (1911), the manuscript (d'Abbadie 78) has 206 written folios in seven books, book 3 running to fol. 121 r° a; so the rest of book 3 and books 4-7 (his titles: the second revelation of Peter to Clement, the order of the Church, the staff of Moses, the third vision of Peter) are not here.",
   ],
 };

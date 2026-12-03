@@ -30,7 +30,7 @@ const EVERYWHERE: string[] = [
 ]
   .filter((w): w is string => !!w && sideOfWork(w) !== "library")
   .map((w) => {
-    const d = DEFAULT_VERSIONS[w] ?? catalog.versions.filter((v) => v.work === w).map((v) => v.id);
+    const d = DEFAULT_VERSIONS[w] ?? catalog.versions.filter((v) => v.work === w && !v.fillsGap).map((v) => v.id);
     return d.find((v) => getVersion(v)?.language === "en") ?? d[0];
   })
   .filter((v): v is string => !!v && !!getVersion(v));
@@ -468,7 +468,8 @@ function Help() {
 }
 
 function VersionFilter({ work, selected, perVersion }: { work: string; selected: string[]; perVersion?: Record<string, number> }) {
-  const all = catalog.versions.filter((v) => v.work === work);
+  // AI gap fillers (row AX) only appear inside the column they fill, never as a version to search on its own.
+  const all = catalog.versions.filter((v) => v.work === work && !v.fillsGap);
   const toggle = (id: string) => {
     const next = selected.includes(id) ? selected.filter((x) => x !== id) : [...selected, id];
     if (next.length) setUi({ versions: next });

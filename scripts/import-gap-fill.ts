@@ -22,6 +22,10 @@ export const GAP_SETS = [
     version: "rvr1909-ai-deut",
     dir: path.join(ROOT, "data", "ai-translations", "deut-es"),
     books: ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"],
+    /** Chapter notes, "<book>-<chapter>" (shown above the chapter, like every version note). */
+    notes: {
+      "jdt-2": "2:5: the Greek here (Brenton's Septuagint) has twelve myriads, 120,000, of horsemen; Brenton's English has 12,000, as 2:15 has for the mounted archers. The Spanish follows the Greek.",
+    } as Record<string, string>,
   },
 ];
 
@@ -54,7 +58,8 @@ async function main() {
       await mkdir(dir, { recursive: true });
       let n = 0;
       for (const [c, verses] of chapters) {
-        const meta = { work: "bible", version: set.version, book, chapter: c };
+        const note = set.notes[`${book}-${c}`];
+        const meta = { work: "bible", version: set.version, book, chapter: c, ...(note ? { note } : {}) };
         const data = chapterSchema.parse({ ...meta, verses });
         await writeFile(path.join(dir, `${c}.json`), `${JSON.stringify(meta).slice(0, -1)},"verses":[\n${data.verses.map((x) => JSON.stringify(x)).join(",\n")}\n]}\n`);
         n += verses.length;

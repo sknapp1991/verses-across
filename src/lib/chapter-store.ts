@@ -70,7 +70,10 @@ export function loadChapter(key: string, { retry = false } = {}) {
     .then((data) => cache.set(key, gap ? { status: "ok", data, gap: gap.id } : { status: "ok", data }))
     .catch((e: unknown) => {
       const offline = typeof navigator !== "undefined" && !navigator.onLine;
-      cache.set(key, { status: "error", message: offline ? "You appear to be offline" : String((e as Error).message ?? e) });
+      // A book the catalog says this version lacks (it has a gap filler): say so even offline, so the column keeps its
+      // "Show our AI translation" button after Hide (scripts/check-gap-fill.ts checks the version really lacks it).
+      const lacks = !gap && !!gapFillFor(version, book);
+      cache.set(key, { status: "error", message: lacks ? "Not available in this version" : offline ? "You appear to be offline" : String((e as Error).message ?? e) });
     })
     .finally(emit);
 }
