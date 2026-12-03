@@ -199,8 +199,21 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
 export const DEFAULT_LOCATION: BookRef =
   SITE_SIDE === "library" ? { work: "lit-pride-and-prejudice", book: "pride-and-prejudice", chapter: 1 } : { work: "bible", book: "gen", chapter: 1 };
 
+/** The versions a reader can pick for a work (gap fillers are shown only inside the column they fill, see gapFillFor). */
 export function versionsForWork(work: string): Version[] {
-  return catalog.versions.filter((v) => v.work === work);
+  return catalog.versions.filter((v) => v.work === work && !v.fillsGap);
+}
+
+/** Roadmap row AX: our AI translation of `book` for version `id`, which lacks that book (e.g. Tobit for RVR 1909). */
+export function gapFillFor(id: string, book: string): Version | undefined {
+  return catalog.versions.find((v) => v.fillsGap?.of === id && v.fillsGap.books.includes(book));
+}
+
+/** Deuterocanonical books whose AI translation into a version's language is planned but not made yet (says "coming"). */
+const DEUTEROCANON = ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"];
+const GAP_PLANNED: Record<string, string> = { lsg1910: "French", luther1912: "German", diodati: "Italian", synodal: "Russian" };
+export function gapFillPlanned(id: string, book: string): string | undefined {
+  return DEUTEROCANON.includes(book) ? GAP_PLANNED[id] : undefined;
 }
 
 export function getVersion(id: string): Version | undefined {

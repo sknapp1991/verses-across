@@ -40,6 +40,15 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Van Dyck | Arabic | 1865 | Eli Smith, Cornelius Van Dyck | Public domain | [arb-vd](https://ebible.org/Scriptures/details.php?id=arb-vd) |
 | WLC + Salkinson–Ginsburg | Hebrew | — / 1886 | Westminster Leningrad Codex (OT); Salkinson & Ginsburg (NT) | Public domain | [hebwlc](https://ebible.org/Scriptures/details.php?id=hebwlc), [hebsg](https://ebible.org/Scriptures/details.php?id=hebsg) |
 
+## Fill the gaps: AI translations of books a version lacks (roadmap row AX, added Dec 2026)
+
+- **AI translation of the Deuterocanon, from the Greek Septuagint, in the style of the Reina-Valera 1909**
+  (`rvr1909-ai-deut`): Tobit, Judith, Wisdom, Sirach, Baruch (with the Letter of Jeremiah as chapter 6) and 1-2
+  Maccabees, made by Claude for Verses Across from the Septuagint in Brenton's edition (public domain, eBible.org
+  grcbrent), in the vocabulary and spelling of the 1909 revision; free to share with credit. **Not part of the
+  Reina-Valera 1909**: shown only in its column, only for these books, only when the reader asks, always with a note
+  saying what it is. `scripts/import-gap-fill.ts`, `scripts/check-gap-fill.ts`, sample second pass in
+  `docs/gap-fill-deut-es.md`.
 ## Notes and flags
 
 - **KJV in the United Kingdom:** letters patent give Cambridge University Press, Oxford University Press

@@ -313,6 +313,29 @@
       "import": { "provider": "ebible", "id": "spaRV1909", "stripBrackets": true }
     },
     {
+      "id": "rvr1909-ai-deut",
+      "work": "bible",
+      "abbr": "IA (RVR 1909)",
+      "name": "AI translation of the Deuterocanon, from the Greek Septuagint, in the style of the Reina-Valera 1909",
+      "language": "es",
+      "kind": "ai",
+      "dir": "ltr",
+      "year": 2026,
+      "translator": "AI translation (Claude, Anthropic) from the Greek Septuagint, in the style of the Reina-Valera 1909",
+      "license": "Verses Across (free to read and share with credit)",
+      "licenseNote": "NOT part of the Reina-Valera 1909, which has no Deuterocanon: our own AI translation of Tobit, Judith, Wisdom, Sirach, Baruch (with the Letter of Jeremiah as chapter 6) and 1-2 Maccabees, made from the Greek Septuagint (Brenton's edition) in the vocabulary and spelling of the 1909 revision. Shown only in the RVR 1909 column, only for these books, and only when the reader asks for it. Verse numbers follow the Greek. Machine translation: compare with the Greek and the English versions.",
+      "attribution": "AI translation (Claude) made for Verses Across from the Septuagint (Brenton's edition, public domain, eBible.org).",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=grcbrent",
+      "licensed": false,
+      "versification": "eng",
+      "fillsGap": {
+        "of": "rvr1909",
+        "books": ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"],
+        "offer": "Show our AI translation into Spanish",
+        "note": "Shown here: our AI translation of this book from the Greek Septuagint, in the style of the Reina-Valera 1909 (\"Traducción IA del Deuterocanon, del griego de los Setenta, al estilo de la Reina-Valera 1909\"). Compare with the Greek."
+      }
+    },
+    {
       "id": "lsg1910", "work": "bible", "abbr": "LSG 1910", "name": "Louis Segond 1910",
       "language": "fr", "kind": "native", "dir": "ltr", "year": 1910,
       "translator": "Louis Segond (revised 1910)",

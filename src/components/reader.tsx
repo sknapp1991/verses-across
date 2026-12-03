@@ -6,8 +6,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createContext, Fragment, memo, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { alignVerses, type AlignedRow } from "@/lib/align";
-import { adjacentChapters, catalog, chapterTitle, findBook, getVersion, readHref, WORK_NOTES, type BookRef } from "@/lib/catalog";
-import { chapterKey, loadChapter, useChapters, type ChapterEntry } from "@/lib/chapter-store";
+import { adjacentChapters, catalog, chapterTitle, findBook, gapFillFor, gapFillPlanned, getVersion, readHref, WORK_NOTES, type BookRef } from "@/lib/catalog";
+import { chapterKey, loadChapter, setGapFill, useChapters, type ChapterEntry } from "@/lib/chapter-store";
 import { getLanguage } from "@/lib/languages";
 import { joinAbbrs, seoChapterName } from "@/lib/seo-shared";
 import type { Verse, Version } from "@/lib/schema";
@@ -52,7 +52,7 @@ import { FROM_HOME } from "./page-chrome";
 import { ShowNotesButton, VersionNote } from "./version-note";
 import { directoryHref } from "@/lib/directory";
 
-type Col = { version: Version; entry: ChapterEntry; retry: () => void };
+type Col = { version: Version; entry: ChapterEntry; retry: () => void; book: string };
 
 /**
  * The chapter just entered by scrolling on (continuous scroll), so its saved position isn't restored,
@@ -385,6 +385,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
       version: getVersion(id)!,
       entry: entries[i] ?? { status: "loading" },
       retry: () => loadChapter(ks[i], { retry: true }),
+      book: ks[i]?.split("/")[2] ?? "",
     }));
   }, [versionsKey, keysJoined, entries]);
   const rows = useMemo(() => alignVerses(entries.map((e) => (e.status === "ok" ? e.data : undefined))), [entries]);
@@ -1135,6 +1136,7 @@ function ColumnView({
               {c.entry.status === "ok" && c.entry.data.note && <ShowNotesButton name={c.version.name} />}
             </span>
             {c.entry.status === "error" && <ColumnError col={c} />}
+            {c.entry.status === "ok" && c.entry.gap && <GapNote col={c} />}
             {/* one line, More / Less, × hides them all (version-note.tsx; my brother, Nov 28: they took 5-9 lines) */}
             {c.entry.status === "ok" && c.entry.data.note && <VersionNote note={c.entry.data.note} name={c.version.name} ai={c.version.kind === "ai"} />}
           </div>
@@ -1188,6 +1190,13 @@ function StackedView({ cols, rows, marks }: { cols: Col[]; rows: AlignedRow[]; m
   const firstOk = Math.max(0, cols.findIndex((c) => c.entry.status !== "error"));
   return (
     <div className="mx-auto max-w-[var(--stackw)] px-3 md:px-6">
+      {cols.map((c) =>
+        c.entry.status === "ok" && c.entry.gap ? (
+          <div key={`gap-${c.version.id}`} className="mb-3 rounded-lg border border-line bg-raised px-3 py-2 text-sm">
+            <VersionLabel version={c.version} compact /> <GapNote col={c} inline />
+          </div>
+        ) : null,
+      )}
       {errors.map((c) => (
         <div key={c.version.id} className="mb-3 rounded-lg border border-line bg-raised px-3 py-2 text-sm">
           <VersionLabel version={c.version} compact /> <ColumnError col={c} inline />
@@ -1297,17 +1306,47 @@ function useSameMarks(fresh: Map<string, Marks>): Map<string, Marks> {
 function ColumnError({ col, inline = false }: { col: Col; inline?: boolean }) {
   if (col.entry.status !== "error") return null;
   // Not an error: this version simply doesn't contain the book (e.g. Tobit in a Protestant Bible).
-  if (/not available in this version/i.test(col.entry.message))
+  if (/not available in this version/i.test(col.entry.message)) {
+    // Roadmap row AX: offer our labelled AI translation of the missing book, in this version's language.
+    const gap = gapFillFor(col.version.id, col.book);
+    const planned = gap ? undefined : gapFillPlanned(col.version.id, col.book);
     return (
       <span className={`${inline ? "" : "mt-1 block"} text-xs font-normal normal-case tracking-normal text-faint`}>
         This version doesn{"’"}t include this book
+        {gap?.fillsGap && (
+          <>
+            {" "}
+            <button type="button" onClick={() => setGapFill(col.version.id, true)} className="min-h-8 font-semibold text-accent underline underline-offset-2">
+              {gap.fillsGap.offer}
+            </button>
+          </>
+        )}
+        {planned && <> · an AI translation into {planned} is coming</>}
       </span>
     );
+  }
   return (
     <span className={`${inline ? "" : "mt-1 flex"} items-center gap-2 text-xs text-red-700 dark:text-red-400`} role="alert">
       Couldn’t load ({col.entry.message}).{" "}
       <button type="button" onClick={col.retry} className="min-h-8 font-semibold underline underline-offset-2">
         Retry
+      </button>
+    </span>
+  );
+}
+
+/**
+ * Always shown (not dismissable like version notes) over a column that shows our AI gap filler instead of the
+ * version's own text, saying it is not part of that version (roadmap row AX). "Hide" goes back to the version's text.
+ */
+function GapNote({ col, inline = false }: { col: Col; inline?: boolean }) {
+  if (col.entry.status !== "ok" || !col.entry.gap) return null;
+  const gap = getVersion(col.entry.gap);
+  return (
+    <span className={`${inline ? "" : "mt-1 block"} text-xs font-normal normal-case tracking-normal text-muted`} role="note">
+      <strong className="font-semibold">Not part of the {col.version.name}.</strong> {gap?.fillsGap?.note ?? gap?.name}{" "}
+      <button type="button" onClick={() => setGapFill(col.version.id, false)} className="min-h-8 underline underline-offset-2">
+        Hide
       </button>
     </span>
   );
