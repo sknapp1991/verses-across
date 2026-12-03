@@ -4,13 +4,15 @@
  * can reach every book from a page, not only from the sitemap. The order and the grouping are the left list's
  * (sidebar.tsx): a tradition's shelves by library layer (Scripture, Beyond the canon, Teaching & commentary;
  * src/lib/library-layers.ts), a layer placed inside Scripture where the tradition says so (layerAfter), and shelves
- * with a `section` gathered under it. Books open at their first chapter until books get pages of their own.
+ * with a `section` gathered under it. Each book links to its own page (src/lib/landing.ts: /read/bible/jhn, or the
+ * work's page for a work of one book); a work that is one chapter (the Gospel of Thomas) links to that chapter.
  *
  * Plain functions (no React), so scripts/test-seo.mts can check them.
  */
 import { booksOfWork, catalog, serverReadHref } from "./catalog";
 import { hasLayers, layerGroups, layerLabel, type Layer } from "./library-layers";
 import { LIBRARY_SHELVES, SITE_SIDE, type Side } from "./site";
+import { bookLandingPath } from "./landing";
 import type { Collection, Religion } from "./schema";
 
 /** The directory's address on each site. */
@@ -32,20 +34,21 @@ export type DirTradition = { id: string; anchor: string; name: string; intro?: s
 export const traditionAnchor = (religionId: string) => `t-${religionId}`;
 export const shelfAnchor = (religionId: string, collectionId: string) => `s-${religionId}-${collectionId}`;
 export const bookAnchor = (work: string, book: string) => `b-${work}-${book}`;
-/** A book's place in the directory (the chapters' structured-data breadcrumb: an address of its own, not chapter 1). */
+/** A book's place in the directory. */
 export const bookDirectoryHref = (work: string, book: string) => `${DIRECTORY_PATH}#${bookAnchor(work, book)}`;
 
 /** A tradition's (or a shelf's) place in the directory. */
 export const directoryHref = (religionId?: string, collectionId?: string) =>
   `${DIRECTORY_PATH}${religionId ? `#${collectionId ? shelfAnchor(religionId, collectionId) : traditionAnchor(religionId)}` : ""}`;
 
-/** The readable books of a shelf (no "coming soon"), each linked to its first chapter (no ?v=). */
+/** The readable books of a shelf (no "coming soon"), each linked to its page (else its first chapter; no ?v=). */
 function shelfBooks(c: Collection): DirBook[] {
   const out: DirBook[] = [];
   for (const it of c.items) {
     if (!it.work || !it.chapters || it.status === "coming-soon") continue;
     if (!booksOfWork(it.work).some((b) => b.id === it.id)) continue;
-    out.push({ name: it.name, href: serverReadHref({ work: it.work, book: it.id, chapter: 1 }), work: it.work, book: it.id });
+    const href = bookLandingPath(it.work, it.id) ?? serverReadHref({ work: it.work, book: it.id, chapter: 1 });
+    out.push({ name: it.name, href, work: it.work, book: it.id });
   }
   return out;
 }

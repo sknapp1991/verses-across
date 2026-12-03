@@ -4,7 +4,7 @@ import { TextMenuButton, TextSettingsButton, ViewToggle, WidthButton } from "./c
 import { SkipFrontMatter } from "./skip-front-matter";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { createContext, memo, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { createContext, Fragment, memo, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { alignVerses, type AlignedRow } from "@/lib/align";
 import { adjacentChapters, catalog, chapterTitle, findBook, getVersion, readHref, WORK_NOTES, type BookRef } from "@/lib/catalog";
 import { chapterKey, loadChapter, useChapters, type ChapterEntry } from "@/lib/chapter-store";
@@ -23,7 +23,7 @@ import {
   WIDE_QUERY, READER_FONTS, readerInk } from "@/lib/settings";
 import { ChevronDown, ChevronLeft, ChevronRight, GripIcon, LanguagesIcon, PauseIcon, PlayIcon } from "./icons";
 import { useColumnDrag } from "./use-column-drag";
-import { openSearch } from "./search-panel";
+import { openSearch } from "./search-store";
 import { NoteLine, VerseBox, VerseCtx, VerseText, type Marks, type VerseActions } from "./verse-parts";
 import { VerseMenu, verseReference, type VerseText as VerseTextInfo } from "./verse-menu";
 import { VerseQuick, type QuickAt } from "./verse-quick";
@@ -330,7 +330,11 @@ function NextChapterFlow({
   );
 }
 
-export function ReaderView() {
+/**
+ * `themes`: the themes this chapter's verses are in, found by the server for the chapter it rendered (`chapter`:
+ * "work/book/n"); shown under the chapter only while that chapter is the one open.
+ */
+export function ReaderView({ themes }: { themes?: { chapter: string; list: { id: string; name: string }[] } } = {}) {
   const { ref, entry: book, versions, setVersions } = useReaderState();
   // Reading again: an info page opened from here (or after here) goes back here, not to the home page (page-chrome.tsx).
   useEffect(() => {
@@ -710,6 +714,7 @@ export function ReaderView() {
         {allLoaded && <ColoursNewsAtChapterEnd key={chapterId} />}
         {/* the end of a Library book: books like it */}
         {allLoaded && sideOfWork(ref.work) === "library" && ref.chapter === (findBook(ref.work, ref.book)?.chapters ?? 0) && <SimilarBooks work={ref.work} />}
+        {themes?.chapter === chapterId && themes.list.length > 0 && <ChapterThemes list={themes.list} />}
         <ChapterNav prev={prev} next={next} versions={versions} />
         <Attribution versions={cols.map((c) => c.version)} />
         {!(flow && next) && <ReadAlongSpacer ra={ra} />}
@@ -1318,6 +1323,23 @@ function Skeleton() {
         <span key={i} className="block h-4 animate-pulse rounded bg-line/70" style={{ width: `${70 + ((i * 37) % 30)}%` }} />
       ))}
     </div>
+  );
+}
+
+/** "Appears in themes: Forgiveness · Mercy and compassion", each a link to its theme page (server-rendered too). */
+function ChapterThemes({ list }: { list: { id: string; name: string }[] }) {
+  return (
+    <p className="mx-auto max-w-3xl px-4 pt-6 text-sm leading-relaxed text-muted md:px-8">
+      Appears in themes:{" "}
+      {list.map((t, i) => (
+        <Fragment key={t.id}>
+          {i > 0 && " · "}
+          <Link href={`/themes/${t.id}`} className="text-accent underline-offset-2 hover:underline">
+            {t.name}
+          </Link>
+        </Fragment>
+      ))}
+    </p>
   );
 }
 

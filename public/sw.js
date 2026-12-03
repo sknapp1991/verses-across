@@ -62,6 +62,8 @@ async function staleWhileRevalidate(event, cacheName = DATA) {
  * router payload gets its own key via a query flag (the Cache API ignores URL fragments, so "#rsc"
  * would collide with the HTML entry).
  */
+const CHAPTER = /^\/read\/[^/]+\/[^/]+\/[^/]+\/?$/;
+
 async function networkFirst(event, url) {
   const req = event.request;
   const key = new URL(url);
@@ -88,11 +90,12 @@ async function networkFirst(event, url) {
     const hit = await cache.match(cacheKey);
     if (hit) return hit;
     // A chapter never opened before: show another saved chapter page; the reader follows the address
-    // bar (use-reader-state.ts) and reads the text from offline downloads.
-    if (req.mode === "navigate" && url.pathname.startsWith("/read/")) {
+    // bar (use-reader-state.ts) and reads the text from offline downloads. Only chapters (/read/<work>/<book>/<n>):
+    // a work's or book's own page (/read/bible, /read/bible/jhn) is a plain page, not the reader.
+    if (req.mode === "navigate" && CHAPTER.test(url.pathname)) {
       const keys = (await cache.keys()).filter((k) => {
         const u = new URL(k.url);
-        return u.pathname.startsWith("/read/") && !u.searchParams.has("_rsc");
+        return CHAPTER.test(u.pathname) && !u.searchParams.has("_rsc");
       });
       const shell = keys.length ? await cache.match(keys[keys.length - 1]) : null;
       if (shell) return shell;

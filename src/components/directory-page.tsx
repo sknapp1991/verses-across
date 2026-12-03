@@ -63,8 +63,8 @@ export function DirectoryPage() {
           <h1 className="font-serif text-3xl font-semibold text-ink">{DIRECTORY_NAME}</h1>
           <p>
             {LIB
-              ? `Every book on ${SITE_NAME}: ${BOOKS} books on ${TRADITIONS.length} shelves. Each link opens the book at its beginning.`
-              : `Every text on ${SITE_NAME}: ${BOOKS} books from ${TRADITIONS.length} traditions, each tradition's scripture first, then the books beyond its canon and its teaching and commentary. Each link opens the book at its first chapter.`}
+              ? `Every book on ${SITE_NAME}: ${BOOKS} books on ${TRADITIONS.length} shelves. Each link opens the book's page: its chapters and editions.`
+              : `Every text on ${SITE_NAME}: ${BOOKS} books from ${TRADITIONS.length} traditions, each tradition's scripture first, then the books beyond its canon and its teaching and commentary. Each link opens the book's page: its chapters and versions.`}
           </p>
           <nav aria-label={LIB ? "Shelves" : "Traditions"}>
             <ul className="flex flex-wrap gap-x-3 gap-y-1.5 text-sm">

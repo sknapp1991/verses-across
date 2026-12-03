@@ -8,11 +8,11 @@ import { ArticlesIcon, CalendarIcon, FlaskIcon, LanguagesIcon, LibraryIcon, Home
 import { ReadTogether } from "./read-together";
 import { isShowing, openSettings, togglePanel, useUi, type PanelId } from "@/lib/ui-store";
 import { useMediaQuery, useSettings, WIDE_QUERY } from "@/lib/settings";
-import { openSearch } from "./search-panel";
+import { openSearch } from "./search-store";
 import { ChapterSwipeControl, ColoursControl, ModeControl, PrivacyControl, SavedSetups, ThemeToggle, VersionChooser, ZoomControl } from "./controls";
 import { ADV, useMode } from "@/lib/mode";
 import { useReaderState } from "./use-reader-state";
-import { AiButton } from "./ai-window";
+import { AiButton } from "./ai-button";
 import { OfflineDownloadsButton } from "./downloads-dialog";
 import { InstallAppButton } from "./install-app";
 import { TourButton } from "./tour";

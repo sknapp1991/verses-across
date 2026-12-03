@@ -1,7 +1,8 @@
 /**
  * The sitemap, in parts (docs/seo-plan.md plan #11 / 1.7): /sitemap.xml is an index (src/app/sitemap.xml/route.ts)
  * of /sitemap/<id>.xml files (src/app/sitemap/[part]/route.ts; plain route handlers, not the sitemap.ts convention, which claims /sitemap.xml): "pages" (home, the directory, About and the other pages),
- * "articles", "themes", and one per tradition (shelf, on Library Across) holding its chapters. Search Console then shows
+ * "articles", "themes", and one per tradition (shelf, on Library Across) holding its works' and books' own pages
+ * (/read/bible, /read/bible/jhn: src/lib/landing.ts) and its chapters. Search Console then shows
  * indexed counts per part (which traditions Google reads), and the 50,000-addresses-per-file limit is far off.
  *
  * Every address is listed once: a chapter goes in the part of the tradition its book is first shelved under (1 Enoch
@@ -13,6 +14,7 @@
 import { booksOfWork, catalog, isLiteratureWork, sideOfWork } from "./catalog";
 import { chapterPath, SITE } from "./seo-shared";
 import { DIRECTORY_PATHS } from "./directory";
+import { bookLandingPath, workLandingPath } from "./landing";
 import type { Side } from "./site";
 import themes from "../../public/themes/index.json";
 import articleIndex from "../../public/articles/index.json";
@@ -81,16 +83,27 @@ export function sitemapParts(side: Side, origin = SITE): SitemapPart[] {
     .filter((t) => ((t as { side?: string }).side ?? "scriptures") === side)
     .map((t) => ({ url: `${origin}/themes/${t.id}`, priority: 0.5 }));
 
-  // Chapters, by the tradition (shelf) each book is first shelved under.
+  // The works' and books' own pages (src/lib/landing.ts), then the chapters, by the tradition (shelf) each book is first
+  // shelved under (a work's page: its first book's).
   const byTradition = new Map<string, SitemapEntry[]>();
-  for (const w of catalog.works.filter((w) => sideOfWork(w.id) === side))
-    for (const b of booksOfWork(w.id)) {
+  for (const w of catalog.works.filter((w) => sideOfWork(w.id) === side)) {
+    const books = booksOfWork(w.id);
+    const work = workLandingPath(w.id);
+    if (work && books.length) {
+      const list = byTradition.get(books[0].religion.id) ?? [];
+      byTradition.set(books[0].religion.id, list);
+      list.push({ url: `${origin}${work}`, priority: 0.7 });
+    }
+    for (const b of books) {
       const list = byTradition.get(b.religion.id) ?? [];
       byTradition.set(b.religion.id, list);
+      const page = books.length > 1 ? bookLandingPath(w.id, b.id) : null;
+      if (page) list.push({ url: `${origin}${page}`, priority: 0.6 });
       // Literature: one address per book (every chapter would make Library Across's list very long; the chapters link on).
       const last = isLiteratureWork(w.id) ? 1 : b.chapters!;
       for (let c = 1; c <= last; c++) list.push({ url: `${origin}${chapterPath({ work: w.id, book: b.id, chapter: c })}` });
     }
+  }
   // in the catalog's order of traditions
   const traditionParts = catalog.religions.filter((r) => byTradition.get(r.id)?.length).map((r) => ({ id: r.id, entries: byTradition.get(r.id)! }));
 

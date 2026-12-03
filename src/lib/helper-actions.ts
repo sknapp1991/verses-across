@@ -83,7 +83,7 @@ export function performAction(a: HelperAction, again = false): boolean {
             openPanel("plans");
             return true;
           case "search":
-            void import("@/components/search-panel").then((m) => m.openSearch(a.query));
+            void import("@/components/search-store").then((m) => m.openSearch(a.query));
             return true;
           case "groups":
             // Simple mode has no Study groups panel for a reader in no group: the page to find one instead

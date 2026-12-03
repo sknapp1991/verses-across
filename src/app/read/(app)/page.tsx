@@ -12,11 +12,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-// Rendered per request: the reading frame (src/app/read/layout.tsx) reads the address with useSearchParams and has no
+// Rendered per request: the reading frame (src/app/read/(app)/layout.tsx) reads the address with useSearchParams and has no
 // Suspense boundary (so bad chapter addresses can return a real 404), which a page built ahead of time would need.
 export const dynamic = "force-dynamic";
 
-/** The home page, inside the reading frame (src/app/read/layout.tsx). */
+/** The home page, inside the reading frame (src/app/read/(app)/layout.tsx). */
 export default function ReadHome() {
   return <HomePage />;
 }

@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import { ProgressGlyph } from "./trophy-icon";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SITE_NAME } from "@/lib/site";
@@ -10,8 +11,7 @@ import { TopBar } from "./top-bar";
 import { ModeBanner } from "./highlight-mode";
 import { TabBar, useTabsSync } from "./tabs";
 import { useEdgeSwipes } from "./use-gestures";
-import { openSearch, SearchPanel } from "./search-panel";
-import { StudyPanel } from "./study-panel";
+import { openSearch } from "./search-store";
 import { ProgressPanel, ProgressWatcher } from "./progress-panel";
 import { FindsSlot } from "./founder-gate";
 import { SyncDialog } from "./sync-dialog";
@@ -20,18 +20,29 @@ import { Tour } from "./tour";
 import { GroupInvite, GroupsPanel } from "./groups-section";
 import { InstallCard } from "./install-app";
 import { ColoursNews } from "./colours-news";
-import { AiWindow } from "./ai-window";
 import { closePanel, LIBRARY_EVENT, openPanel, openSheet, selectXref, setSplit, useUi, type PanelId } from "@/lib/ui-store";
 import { closeXref, XrefDockPanel } from "./xref-panel";
 import { InterlinearPanel } from "./interlinear-panel";
-import { PlansPanel } from "./plans-panel";
 import { DockPanelContext } from "./panel-header";
 import { CalendarIcon, CloseIcon, GearIcon, LibraryIcon, SearchIcon, UsersIcon } from "./icons";
-import { SettingsPanel } from "./settings-panel";
 import { DayFilledBuzz } from "./day-buzz";
 import { useModeSync, useSimpleHides } from "@/lib/mode";
 import { pageColor, setThemeColor } from "@/lib/theme-color";
 import { applyCustomLook, colourEditorOpen } from "@/lib/custom-look";
+
+/*
+ * Loaded when first shown, not with the page (docs/seo-plan.md 1.8, speed; Dec 3): the Search, My Study, Plans &
+ * Goals and Settings panels (each opens only when its button is pressed) and the helper's window (closed until "Ask").
+ * Their code is fetched separately, so the first paint of the home page and every chapter parses less script. Each
+ * module is imported only here (search-store.ts holds openSearch; ai-button.tsx the top bar's "Ask" button), else it
+ * would stay in the page's own bundle. Same panels, same behaviour; the first opening waits for its file (cached after).
+ */
+const SearchPanel = dynamic(() => import("./search-panel").then((m) => m.SearchPanel));
+const StudyPanel = dynamic(() => import("./study-panel").then((m) => m.StudyPanel));
+const PlansPanel = dynamic(() => import("./plans-panel").then((m) => m.PlansPanel));
+const SettingsPanel = dynamic(() => import("./settings-panel").then((m) => m.SettingsPanel));
+// (mounted on every page, as before, once its file is in: it keeps the helper's navigation hooked up while closed)
+const AiWindow = dynamic(() => import("./ai-window").then((m) => m.AiWindow), { ssr: false });
 
 /**
  * Keeps the <html> dark class in sync with the saved theme (and the OS when "system"), the browser bar's colour with the

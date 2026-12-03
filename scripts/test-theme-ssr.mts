@@ -42,8 +42,9 @@ for (const id of ids) {
   assert.equal((html.match(/ more<\/button>/g) ?? []).length, more, `${id}: "N more" buttons`);
 
   const description = themeDescription(s, full);
-  assert.ok(description.startsWith(`${s.name} in `) && description.endsWith("Free, no ads."), `${id}: description`);
-  assert.ok(description.length <= 155, `${id}: description is ${description.length} chars`);
+  // (Dec 3) the theme's own one-line description first, then what the page holds (src/lib/theme-titles.ts)
+  assert.ok(description.startsWith(s.text.trim().slice(0, 40)), `${id}: description`);
+  assert.ok(description.length <= 160, `${id}: description is ${description.length} chars`);
   assert.ok(!html.includes("{~"), `${id}: no {~...~} markers in the text`);
   assert.ok(!JSON.stringify(seed).includes('"score"'), `${id}: no scores in the props`);
   const ld = themeJsonLd(s);

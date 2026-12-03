@@ -12,8 +12,12 @@ import { CustomColoursHost } from "@/components/custom-colours";
 import { NavSteps } from "@/components/nav-steps";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"] });
-const reading = Source_Serif_4({ variable: "--font-reading", subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"] });
+// The two fonts of the first paint. `subsets` only chooses which files are PRELOADED (sent as `Link: rel=preload`
+// headers before the page): every subset's @font-face is still in the CSS, so Cyrillic (the Synodal Bible) or latin-ext
+// letters still get their file, fetched when it's on screen (next/font: find-font-files-in-css.js). Until Dec 3 six files were
+// preloaded on every page (latin-ext and both Cyrillic sets too), competing with the page itself; now the two Latin ones.
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const reading = Source_Serif_4({ variable: "--font-reading", subsets: ["latin"] });
 // Literata (Dec 2), a serif drawn for long reading on screens, offered in the Font setting (settings.ts READER_FONTS):
 // not preloaded, so only its small @font-face rules ship to everyone and the browser fetches the font file only when
 // text is set in it (the reader chose it, or the Font buttons' "Aa" sample is on screen).

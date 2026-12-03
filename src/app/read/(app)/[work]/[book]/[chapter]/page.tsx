@@ -9,6 +9,7 @@ import { parseChapter } from "@/lib/seo-shared";
 import { sideOfWork } from "@/lib/catalog";
 import { ORIGINS, SITE_NAMES, SITE_SIDE } from "@/lib/site";
 import { MovedAway } from "@/components/moved-away";
+import { chapterThemeLinks } from "@/lib/landing-server";
 
 type Props = PageProps<"/read/[work]/[book]/[chapter]">;
 /** Search engines and link-preview fetchers (they never carry saved data, so they get a real redirect). */
@@ -25,7 +26,7 @@ export default async function ReadPage({ params, searchParams }: Props) {
   const [{ work, book, chapter }, sp] = await Promise.all([params, searchParams]);
   // A book or chapter that isn't in the library (/read/bible/jhn/99, /read/meqabyan/1/1): a real 404, with the
   // not-found page (src/app/not-found.tsx), not a "Passage not found" page that answers 200 (docs/seo-plan.md plan #2).
-  // This runs before anything is sent: the reading frame has no Suspense boundary above it (src/app/read/layout.tsx).
+  // This runs before anything is sent: the reading frame has no Suspense boundary above it (src/app/read/(app)/layout.tsx).
   if (!parseChapter(work, book, chapter)) notFound();
   // A book of the other site (Verses Across / Library Across): send the reader there with their saved data.
   const side = sideOfWork(work);
@@ -39,13 +40,14 @@ export default async function ReadPage({ params, searchParams }: Props) {
   }
   const ld = chapterJsonLd(work, book, chapter);
   // The first versions' text comes with the page (search engines read it; the reader shows it at once).
-  const chapters = await initialChapters(work, book, chapter, vOf(sp));
+  // …and the themes its verses are in (a line under the chapter, linking each theme; docs/seo-plan.md plan #10)
+  const [chapters, themes] = await Promise.all([initialChapters(work, book, chapter, vOf(sp)), chapterThemeLinks(work, book, Number(chapter))]);
   return (
     <>
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />}
       <ChapterSeed chapters={chapters}>
         <Suspense fallback={<ReaderFallback />}>
-          <ReaderView />
+          <ReaderView themes={{ chapter: `${work}/${book}/${Number(chapter)}`, list: themes }} />
         </Suspense>
       </ChapterSeed>
     </>

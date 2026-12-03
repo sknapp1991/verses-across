@@ -5,7 +5,8 @@ import { ORIGINS, SITE_NAME, SITE_SIDE } from "@/lib/site";
 import index from "../../../../public/themes/index.json";
 import { ThemeView } from "@/components/theme-view";
 import type { ThemeSummary } from "@/lib/themes";
-import { loadThemeServer, themeDescription, themeJsonLd, themeSeed } from "@/lib/themes-server";
+import { loadThemeServer, relatedThemesServer, themeDescription, themeJsonLd, themeSeed } from "@/lib/themes-server";
+import { themeQueryTitle } from "@/lib/theme-titles";
 import { pageMetadata, SITE_IMAGE } from "@/lib/page-meta";
 
 /** A scripture theme's share picture, made at build time (scripts/build-theme-og.tsx). */
@@ -25,8 +26,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const side = t.side ?? "scriptures";
   // The other site's theme: its address there is the one to index (the page forwards).
   if (side !== SITE_SIDE) return { alternates: { canonical: `${ORIGINS[side]}/themes/${t.id}` } };
-  const title = t.side === "library" ? `${t.name} in literature` : `${t.name} across the world's scriptures`;
-  const description = themeDescription(t, await loadThemeServer(t.id));
+  const full = await loadThemeServer(t.id);
+  // Scripture themes: the question people search ("What the Bible, the Quran, the Mahabharata and 12 more traditions
+  // say about forgiveness"), from the traditions in its passages (src/lib/theme-titles.ts)
+  const title = t.side === "library" ? `${t.name} in literature` : full ? themeQueryTitle(full, 3) : `${t.name} across the world's scriptures`;
+  const description = themeDescription(t, full);
   // its own share picture (scripts/build-theme-og.tsx); Library Across's themes use its site picture
   const image = side === "scriptures" ? { url: themeOgImage(t.id), width: 1200, height: 630, alt: `${title}: a theme on ${SITE_NAME}` } : SITE_IMAGE;
   return pageMetadata({ title, ogTitle: title, description, path: `/themes/${t.id}`, image });
@@ -48,6 +52,9 @@ export default async function ThemePage({ params }: Props) {
   // The passages shown at first come with the page (read at build time; the full list still loads in the browser).
   const full = await loadThemeServer(t.id);
   const ld = themeJsonLd(t);
+  // Scripture themes: the H1 asks the theme's question (its name stays in the line above); "Related themes" below
+  const heading = t.side !== "library" && full ? themeQueryTitle(full, 4) : t.name;
+  const related = await relatedThemesServer(t, THEMES);
   return (
     <main className="h-app overflow-y-auto bg-paper text-muted">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
@@ -58,11 +65,28 @@ export default async function ThemePage({ params }: Props) {
           </Link>
           <p className="text-xs font-semibold uppercase tracking-wide text-faint">
             {t.side === "library" ? "Library" : "Scriptures"} · {t.group}
+            {heading !== t.name && <> · {t.name}</>}
           </p>
-          <h1 className="font-serif text-3xl font-semibold text-ink">{t.name}</h1>
+          <h1 className="font-serif text-3xl font-semibold text-ink">{heading}</h1>
           <p>{t.text}</p>
         </header>
         <ThemeView id={t.id} librarySide={t.side === "library"} initial={full && themeSeed(full)} />
+        {related.length > 0 && (
+          <nav aria-labelledby="related-themes" className="border-t border-line pt-4">
+            <h2 id="related-themes" className="text-sm font-semibold text-ink">
+              Related themes
+            </h2>
+            <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
+              {related.map((r) => (
+                <li key={r.id}>
+                  <Link href={`/themes/${r.id}`} className="text-accent underline-offset-2 hover:underline">
+                    {r.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
         <nav className="flex justify-between gap-4 border-t border-line pt-4 text-sm">
           {prev ? (
             <Link href={`/themes/${prev.id}`} className={a}>

@@ -17,7 +17,7 @@ import { hasWords, lookupWord, type WordCard } from "@/lib/words";
 import { CloseIcon, WordsIcon } from "./icons";
 import { SayAloud } from "./say-aloud";
 import { modeButtonClass } from "./highlight-mode";
-import { openSearch } from "./search-panel";
+import { openSearch } from "./search-store";
 
 export type WordPick = { work: string; book: string; chapter: number; v: string; version: string; word: string; offset: number };
 type State = { pick: WordPick; nums: string[] | null } | null;

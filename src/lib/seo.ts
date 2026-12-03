@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { DEFAULT_VERSIONS, getVersion, parseVersionParam, sideOfWork, sortVersions, versionsForWork } from "./catalog";
 import { ORIGINS, SITE_NAME, SITE_NAMES, SITE_SIDE } from "./site";
-import { bookDirectoryHref } from "./directory";
+import { landingCrumbs } from "./landing";
 import type { Chapter, Verse, Version } from "./schema";
 import { chapterPath, joinAbbrs, ogImagePath, parseChapter, seoChapterName, seoVersions, SITE, snippet } from "./seo-shared";
 
@@ -95,19 +95,16 @@ export async function chapterMetadata(work: string, book: string, chapter: strin
   };
 }
 
-/** Structured data: breadcrumbs (Verses Across / Library Across › Book › Chapter) shown under the result in Google. */
+/**
+ * Structured data: breadcrumbs shown under the result in Google: the site › the work's page › the book's page › the
+ * chapter (src/lib/landing.ts: a work of one book has one page; a work that is one chapter has none).
+ */
 export function chapterJsonLd(work: string, book: string, chapter: string) {
   const ref = parseChapter(work, book, chapter);
   if (!ref) return null;
   const name = seoChapterName(ref.entry, ref.chapter);
-  // the book's place in "All scriptures" (its own address: chapter 1's would repeat the last crumb on chapter 1)
-  const bookUrl = `${SITE}${bookDirectoryHref(work, book)}`;
   const url = `${SITE}${chapterPath(ref)}`;
-  const crumbs = [
-    { name: SITE_NAME, item: `${SITE}/` },
-    ...(ref.entry.chapters! > 1 ? [{ name: ref.entry.name, item: bookUrl }] : []),
-    { name, item: url },
-  ];
+  const crumbs = landingCrumbs({ work, book, chapterName: name, chapterUrl: url }, SITE_NAME, SITE);
   return {
     "@context": "https://schema.org",
     "@graph": [

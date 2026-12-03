@@ -1,0 +1,294 @@
+/**
+ * A work's or a book's own page (/read/<work>, /read/<work>/<book>; docs/seo-plan.md plan #4), rendered on the
+ * server: where it sits, a short intro of plain facts and the catalog's own notes (src/lib/landing.ts), a way to
+ * start, its books or a grid of every chapter, its versions with their credits and notes, and the themes with
+ * passages from it. No app around it (src/app/read/(landing)/): plain links, little script.
+ */
+import Link from "next/link";
+import type { Metadata } from "next";
+import { serverReadHref, versionsForWork, type BookEntry } from "@/lib/catalog";
+import { directoryHref, DIRECTORY_NAME, DIRECTORY_PATH } from "@/lib/directory";
+import { getLanguage } from "@/lib/languages";
+import {
+  chapterCount,
+  chapterLabel,
+  landingCrumbs,
+  landingDescription,
+  landingIntro,
+  landingNotes,
+  landingTitle,
+  shelvesOf,
+  versionBookCounts,
+  versionsWithBook,
+  versionYear,
+  theWork,
+  workName,
+  type Landing,
+} from "@/lib/landing";
+import { loadOfflineIndex, themeLinksFor, type ThemeLink } from "@/lib/landing-server";
+import { jsonLdHtml, pageMetadata, SITE_IMAGE } from "@/lib/page-meta";
+import { ogImagePath } from "@/lib/seo-shared";
+import { SITE_NAME, SITE_ORIGIN, SITE_SIDE } from "@/lib/site";
+import type { Version } from "@/lib/schema";
+import { BackLink, PageChrome } from "./page-chrome";
+
+type Page = Exclude<Landing, { kind: "redirect" }>;
+
+const LIB = SITE_SIDE === "library";
+const a = "underline underline-offset-2 hover:text-ink";
+
+const pathOf = (l: Page) => (l.kind === "book" ? `/read/${l.work}/${l.book.id}` : `/read/${l.work}`);
+/** The book a page's chapters are of: the book's page, or a work of one book. */
+const soleBook = (l: Page): BookEntry | null => (l.kind === "book" ? l.book : l.books.length === 1 ? l.books[0] : null);
+
+/**
+ * The versions a page lists: a book's (those that have it, when that's known), a work's (all of them, with how many
+ * of its books each has when that's known: "76 of 80 books").
+ */
+async function pageVersions(l: Page): Promise<{ versions: Version[]; known: boolean; counts: Record<string, number> | null }> {
+  const offline = await loadOfflineIndex();
+  if (l.kind === "work") return { versions: versionsForWork(l.work), known: true, counts: l.books.length > 1 ? versionBookCounts(l.work, l.books, offline) : null };
+  return { ...versionsWithBook(l.work, l.book.id, offline), counts: null };
+}
+
+export async function landingMetadata(l: Page): Promise<Metadata> {
+  const { versions } = await pageVersions(l);
+  const title = landingTitle(l, versions);
+  const book = soleBook(l);
+  // a book's own preview picture (scripts/build-og.tsx); a work of several books has none of its own
+  const image = book && !LIB ? { url: ogImagePath({ work: l.work, book: book.id }), width: 1200, height: 630, alt: `${book.name} on ${SITE_NAME}` } : SITE_IMAGE;
+  return pageMetadata({ title, description: landingDescription(l, versions, SITE_NAME), path: pathOf(l), image });
+}
+
+function jsonLd(l: Page, title: string, versions: readonly Version[]) {
+  const url = `${SITE_ORIGIN}${pathOf(l)}`;
+  const crumbs = landingCrumbs({ work: l.work, book: l.kind === "book" ? l.book.id : undefined }, SITE_NAME, SITE_ORIGIN);
+  const name = l.kind === "book" ? l.book.name : workName(l.work);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.item })) },
+      {
+        "@type": "CollectionPage",
+        "@id": url,
+        url,
+        name: title,
+        isPartOf: { "@type": "WebSite", name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+        about: { "@type": "Book", name, inLanguage: [...new Set(versions.map((v) => v.language))] },
+        isAccessibleForFree: true,
+      },
+    ],
+  };
+}
+
+function Chapters({ work, book }: { work: string; book: BookEntry }) {
+  const count = book.chapters ?? 0;
+  return (
+    <ol className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(3rem,1fr))] gap-1.5 text-sm">
+      {Array.from({ length: count }, (_, i) => i + 1).map((c) => (
+        <li key={c}>
+          <Link
+            href={serverReadHref({ work, book: book.id, chapter: c })}
+            title={chapterLabel(book, c)}
+            aria-label={chapterLabel(book, c)}
+            className="flex min-h-11 items-center justify-center rounded-lg border border-line bg-raised text-ink hover:border-faint"
+          >
+            {c}
+          </Link>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** A work's books, under the shelves they're on (Old Testament, New Testament…), in reading order. */
+function Books({ work, books }: { work: string; books: BookEntry[] }) {
+  const groups: { key: string; name: string; books: BookEntry[] }[] = [];
+  for (const b of books) {
+    const key = `${b.religion.id}/${b.collection.id}`;
+    const g = groups.find((x) => x.key === key);
+    if (g) g.books.push(b);
+    else groups.push({ key, name: b.collection.name, books: [b] });
+  }
+  return (
+    <>
+      {groups.map((g) => (
+        <div key={g.key} className="mt-4">
+          {groups.length > 1 && <h3 className="text-sm font-semibold text-ink">{g.name}</h3>}
+          <ul className="mt-1.5 grid grid-cols-1 gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+            {g.books.map((b) => (
+              <li key={b.id} className="flex items-baseline justify-between gap-3">
+                <Link href={`/read/${work}/${b.id}`} className="text-accent underline-offset-2 hover:underline">
+                  {b.name}
+                </Link>
+                <span className="shrink-0 text-xs text-faint">{b.chapters === 1 ? "1 chapter" : `${b.chapters} chapters`}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </>
+  );
+}
+
+function Versions({ versions, counts, of }: { versions: readonly Version[]; counts: Record<string, number> | null; of: number }) {
+  return (
+    <ul className="mt-2 space-y-3 text-sm">
+      {versions.map((v) => (
+        <li key={v.id}>
+          <p>
+            <span className="font-semibold text-ink">{v.abbr}</span> · {v.name} · {getLanguage(v.language).name}
+            {v.kind === "ai" ? " · AI translation" : ""}
+            {counts && counts[v.id] !== undefined && counts[v.id] < of ? ` · ${counts[v.id]} of ${of} books` : ""}
+          </p>
+          <p className="text-xs text-faint">
+            {versionYear(v)}. {v.license}.{v.attribution ? ` ${v.attribution}` : ""}{" "}
+            <a href={v.sourceUrl} target="_blank" rel="noopener noreferrer" className={a}>
+              Source
+            </a>
+          </p>
+          {/* (not licenseNote: some hold notes for us, not readers. The same credits as the reader's "Sources & credits".) */}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Themes({ list, name }: { list: ThemeLink[]; name: string }) {
+  return (
+    <section aria-labelledby="themes-h" className="border-t border-line pt-6">
+      <h2 id="themes-h" className="font-serif text-xl font-semibold text-ink">
+        Themes
+      </h2>
+      <p className="mt-1 text-sm">Themes with passages from {name}:</p>
+      <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
+        {list.map((t) => (
+          <li key={t.id}>
+            <Link href={`/themes/${t.id}`} className="text-accent underline-offset-2 hover:underline">
+              {t.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export async function LandingPage({ l }: { l: Page }) {
+  const [{ versions, known, counts }, themes] = await Promise.all([pageVersions(l), themeLinksFor(l.work, l.kind === "book" ? l.book.id : undefined)]);
+  const title = landingTitle(l, versions);
+  const book = soleBook(l);
+  const name = l.kind === "book" ? l.book.name : workName(l.work);
+  const shelf = shelvesOf(l.kind === "book" ? [l.book] : l.books)[0];
+  const first = { work: l.work, book: (book ?? l.books[0]).id, chapter: 1 };
+  const firstBook = book ?? l.books[0];
+  // a book's place among its work's books (previous / next book)
+  const i = l.kind === "book" ? l.books.findIndex((b) => b.id === l.book.id) : -1;
+  const prev = i > 0 ? l.books[i - 1] : undefined;
+  const next = i >= 0 && i < l.books.length - 1 ? l.books[i + 1] : undefined;
+  const ed = LIB ? "Editions" : "Versions";
+  return (
+    <main className="h-app overflow-y-auto bg-paper text-muted">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd(l, title, versions)) }} />
+      <PageChrome fallback="/" />
+      <div className="mx-auto max-w-3xl space-y-8 px-4 pb-16 pt-8 leading-relaxed md:px-8">
+        <header className="space-y-3">
+          <BackLink fallback="/" className={`text-sm ${a}`}>
+            ← Back to reading
+          </BackLink>
+          <nav aria-label="Breadcrumb" className="text-xs font-medium uppercase tracking-wider text-faint">
+            <Link href={DIRECTORY_PATH} className="hover:text-muted hover:underline">
+              {DIRECTORY_NAME}
+            </Link>
+            {shelf && (
+              <>
+                {" › "}
+                <Link href={directoryHref(shelf.religion.id)} className="hover:text-muted hover:underline">
+                  {shelf.religion.name}
+                </Link>
+                {/* the shelf too, unless a work's books fill several (the Bible: Old and New Testament…) */}
+                {(l.kind === "book" || shelf.collections.length === 1) && (
+                  <>
+                    {" › "}
+                    <Link href={directoryHref(shelf.religion.id, shelf.collections[0].id)} className="hover:text-muted hover:underline">
+                      {shelf.collections[0].name}
+                    </Link>
+                  </>
+                )}
+              </>
+            )}
+            {l.kind === "book" && (
+              <>
+                {" › "}
+                <Link href={`/read/${l.work}`} className="hover:text-muted hover:underline">
+                  {workName(l.work)}
+                </Link>
+              </>
+            )}
+          </nav>
+          <h1 className="font-serif text-3xl font-semibold text-ink">{name}</h1>
+          <p>{landingIntro(l, versions, SITE_NAME)}</p>
+          {landingNotes(l).map((n) => (
+            <p key={n} className="text-sm">
+              {n}
+            </p>
+          ))}
+          <p>
+            <Link href={serverReadHref(first)} className="inline-flex min-h-11 items-center rounded-lg bg-accent px-4 font-medium text-accent-ink">
+              Start reading: {chapterLabel(firstBook, 1)}
+            </Link>
+          </p>
+        </header>
+
+        {book ? (
+          <section aria-labelledby="chapters-h" className="border-t border-line pt-6">
+            <h2 id="chapters-h" className="font-serif text-xl font-semibold text-ink">
+              Chapters
+            </h2>
+            <p className="mt-1 text-sm">
+              {book.chapters === 1 ? "1 chapter:" : `All ${book.chapters} chapters:`}
+            </p>
+            <Chapters work={l.work} book={book} />
+          </section>
+        ) : (
+          <section aria-labelledby="books-h" className="border-t border-line pt-6">
+            <h2 id="books-h" className="font-serif text-xl font-semibold text-ink">
+              Books
+            </h2>
+            <p className="mt-1 text-sm">
+              {l.books.length} books, {chapterCount(l.books).toLocaleString("en-US")} chapters:
+            </p>
+            <Books work={l.work} books={l.books} />
+          </section>
+        )}
+
+        <section aria-labelledby="versions-h" className="border-t border-line pt-6">
+          <h2 id="versions-h" className="font-serif text-xl font-semibold text-ink">
+            {ed}
+          </h2>
+          {l.kind === "book" && !known && <p className="mt-1 text-sm">The {ed.toLowerCase()} of {theWork(l.work)}:</p>}
+          <Versions versions={versions} counts={counts} of={l.books.length} />
+        </section>
+
+        {themes.length > 0 && <Themes list={themes} name={name} />}
+
+        {(prev || next) && (
+          <nav aria-label="Books" className="flex justify-between gap-4 border-t border-line pt-4 text-sm">
+            {prev ? (
+              <Link href={`/read/${l.work}/${prev.id}`} className={a}>
+                ← {prev.name}
+              </Link>
+            ) : (
+              <span />
+            )}
+            {next && (
+              <Link href={`/read/${l.work}/${next.id}`} className={a}>
+                {next.name} →
+              </Link>
+            )}
+          </nav>
+        )}
+      </div>
+    </main>
+  );
+}

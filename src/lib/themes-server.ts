@@ -8,10 +8,10 @@
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { catalog } from "./catalog";
 import { SITE } from "./seo-shared";
 import { SITE_NAME } from "./site";
-import { parseRef, SHOWN_PER_BOOK, SHOWN_PER_TRADITION, type SeedPassage, type Theme, type ThemePassage, type ThemeSeed, type ThemeSummary } from "./themes";
+import { SHOWN_PER_BOOK, SHOWN_PER_TRADITION, type SeedPassage, type Theme, type ThemePassage, type ThemeSeed, type ThemeSummary } from "./themes";
+import { relatedThemes, themeMetaDescription, themeShape } from "./theme-titles";
 
 const cache = new Map<string, Promise<Theme | null>>();
 
@@ -77,45 +77,23 @@ export function themeSeed(t: Theme): ThemeSeed {
   };
 }
 
-// The traditions most searchers know lead the description's list, by the names they search for.
-const LEAD = ["christianity", "islam", "judaism", "buddhism", "hinduism"];
-const KNOWN: Record<string, string> = { bible: "the Bible", quran: "the Quran", tanakh: "the Tanakh", tipitaka: "the Pali Canon" };
-const workName = (work: string) =>
-  KNOWN[work] ??
-  (catalog.works.find((w) => w.id === work)?.name ?? "")
-    .replace(/\s*\(.*?\)\s*/g, " ")
-    .trim()
-    .replace(/^The /, "the ");
-/** Search results show about 155 characters. */
-const MAX_DESCRIPTION = 155;
-
-/** "<head>: a, b, c and more<tail>" with as many names as fit (none, if even one doesn't). */
-function fitted(head: string, names: string[], total: number, tail: string) {
-  for (let k = Math.min(4, names.length); k > 0; k--) {
-    const shown = names.slice(0, k);
-    const list = total > k ? `${shown.join(", ")} and more` : k > 1 ? `${shown.slice(0, -1).join(", ")} and ${shown[k - 1]}` : shown[0];
-    const d = `${head}: ${list}${tail}`;
-    if (d.length <= MAX_DESCRIPTION) return d;
-  }
-  return `${head}${tail}`;
+/**
+ * The meta description: the theme's own one-line description, then what the page holds (src/lib/theme-titles.ts).
+ * "Forgiving those who wrong us, pardon of sins, … being forgiven. Passages from 15 traditions, side by side."
+ */
+export function themeDescription(s: ThemeSummary, t: Theme | null): string {
+  return themeMetaDescription(s, t);
 }
 
-/** "Forgiveness in the scriptures of 15 traditions: the Bible, the Quran, the Tanakh, the Pali Canon and more, side by side. Free, no ads." */
-export function themeDescription(s: ThemeSummary, t: Theme | null): string {
-  if (s.side === "library") {
-    const n = t?.books.length ?? s.books;
-    return fitted(`${s.name} in ${n} classic ${n === 1 ? "book" : "books"}`, (t?.books ?? []).map((b) => b.title), n, ", a passage from each, side by side. Free, no ads.");
-  }
-  const trs = t?.traditions ?? [];
-  const rank = (id: string) => (LEAD.includes(id) ? LEAD.indexOf(id) : LEAD.length);
-  const works = [...trs]
-    .sort((a, b) => rank(a.id) - rank(b.id))
-    .map((tr) => parseRef(tr.passages[0]?.ref ?? "")?.work)
-    .filter((w): w is string => !!w)
-    .map(workName)
-    .filter((w, i, all) => w && all.indexOf(w) === i);
-  const n = trs.length || s.traditions;
-  return fitted(`${s.name} in the scriptures of ${n} ${n === 1 ? "tradition" : "traditions"}`, works, works.length, ", side by side. Free, no ads.");
+/** This site's other themes most like this one (shared passages, chapters, traditions), read from the theme files. */
+export async function relatedThemesServer(s: ThemeSummary, all: readonly ThemeSummary[], k = 5): Promise<ThemeSummary[]> {
+  const side = s.side ?? "scriptures";
+  const mine = all.filter((x) => (x.side ?? "scriptures") === side);
+  const full = await Promise.all(mine.map((x) => loadThemeServer(x.id)));
+  const shapes = full.filter((t): t is Theme => !!t).map(themeShape);
+  return relatedThemes(shapes, s.id, k)
+    .map((id) => mine.find((x) => x.id === id))
+    .filter((x): x is ThemeSummary => !!x);
 }
 
 /** Structured data: breadcrumbs (Verses Across › Themes › Forgiveness) and the page as a collection. */

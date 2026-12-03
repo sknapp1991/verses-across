@@ -1,0 +1,209 @@
+/**
+ * Theme pages for search (docs/seo-plan.md plan #10), all computed from the theme files, nothing written by hand:
+ *  - the title and H1 the way people ask: "What the Bible, the Quran, the Mahabharata, the Buddha and 11 more
+ *    traditions say about forgiveness", from the traditions actually in that theme's passages (most passages first),
+ *    each named by the text most of its passages come from;
+ *  - the meta description from the theme's own one-line description;
+ *  - related themes: the themes that share the most passages (then chapters, then traditions) with this one;
+ *  - which themes a chapter's verses are in (the reader's "Appears in themes" line) and a work's or book's themes
+ *    (landing pages), from /themes/refs.json ("bible/gen/1:3" → ["creation", …]).
+ *
+ * Plain functions (no React, no Next.js, no file reads), so scripts/test-seo.mts can check them.
+ */
+import type { Theme, ThemeSummary } from "./themes";
+
+/** How searchers name a text's teaching ("what the Buddha says"); a work not listed is named by its tradition. */
+const WORK_SPEAKER: Record<string, string> = {
+  bible: "the Bible",
+  quran: "the Quran",
+  tanakh: "the Tanakh",
+  talmud: "the Talmud",
+  mishnah: "the Mishnah",
+  gita: "the Gita",
+  mahabharata: "the Mahabharata",
+  ramayana: "the Ramayana",
+  vedas: "the Vedas",
+  upanishads: "the Upanishads",
+  tipitaka: "the Buddha",
+  dhammapada: "the Buddha",
+  ggs: "the Guru Granth Sahib",
+  "tao-te-ching": "the Tao Te Ching",
+  zhuangzi: "Zhuangzi",
+  analects: "Confucius",
+  mencius: "Mencius",
+  "yoga-sutras": "the Yoga Sutras",
+  aqdas: "the Bahá'í writings",
+  "hidden-words": "the Bahá'í writings",
+  gathas: "the Avesta",
+  yasna: "the Avesta",
+  vendidad: "the Avesta",
+  yashts: "the Avesta",
+  nihongi: "the Nihongi",
+  kojiki: "the Kojiki",
+};
+const TRADITION_SPEAKER: Record<string, string> = {
+  christianity: "Christian writings",
+  judaism: "Jewish writings",
+  islam: "Islamic writings",
+  hinduism: "Hindu scripture",
+  buddhism: "Buddhist scripture",
+  sikhism: "the Guru Granth Sahib",
+  jainism: "Jain scripture",
+  zoroastrianism: "the Avesta",
+  bahai: "the Bahá'í writings",
+  taoism: "Taoist writings",
+  confucianism: "the Confucian classics",
+  shinto: "Shinto texts",
+  yoga: "yoga texts",
+  secular: "philosophers",
+  psychology: "psychologists",
+  "greco-roman": "Greek and Roman myth",
+  indigenous: "Indigenous traditions",
+  african: "African traditions",
+  european: "European myth",
+  "ancient-near-east": "ancient Near Eastern texts",
+};
+/** Ties (most themes have 8 passages from each big tradition) go to the traditions most searchers know. */
+const LEAD = ["christianity", "islam", "hinduism", "buddhism", "judaism"];
+
+const workOf = (ref: string) => ref.slice(0, ref.indexOf("/"));
+/** "bible/gen/1:3" → "bible/gen/1" */
+export const chapterOfRef = (ref: string) => ref.slice(0, ref.lastIndexOf(":"));
+
+export type Speaker = { tradition: string; name: string; passages: number };
+
+/** The theme's traditions, most passages first, each named the way people search for it. */
+export function themeSpeakers(t: Pick<Theme, "traditions">): Speaker[] {
+  const rank = (id: string) => (LEAD.includes(id) ? LEAD.indexOf(id) : LEAD.length);
+  const order = new Map(t.traditions.map((tr, i) => [tr.id, i]));
+  const named = t.traditions
+    .filter((tr) => tr.passages.length > 0)
+    .map((tr) => {
+      // the best-known text with passages here, most passages first (a tie: the one with the strongest passage, listed
+      // first): Christianity's passages from the Imitation of Christ and the Bible → "the Bible"; none → the tradition
+      const counts = new Map<string, number>();
+      for (const p of tr.passages) if (WORK_SPEAKER[workOf(p.ref)]) counts.set(workOf(p.ref), (counts.get(workOf(p.ref)) ?? 0) + 1);
+      const top = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
+      return { tradition: tr.id, name: (top && WORK_SPEAKER[top]) || TRADITION_SPEAKER[tr.id] || tr.name, passages: tr.passages.length };
+    })
+    .sort((a, b) => b.passages - a.passages || rank(a.tradition) - rank(b.tradition) || order.get(a.tradition)! - order.get(b.tradition)!);
+  // one name once (two traditions named alike would read twice)
+  return named.filter((s, i) => named.findIndex((x) => x.name === s.name) === i);
+}
+
+/** "forgiveness", "the golden rule", "the nature of God" (a name's own capitals inside it stay). */
+export function themeTopic(name: string): string {
+  const special: Record<string, string> = { "Know yourself": "knowing yourself" };
+  if (special[name]) return special[name];
+  return /^[A-Z][a-z]/.test(name) ? name[0].toLowerCase() + name.slice(1) : name;
+}
+
+/**
+ * "What the Bible, the Quran, the Mahabharata and 12 more traditions say about forgiveness": `shown` names (3 or 4),
+ * then how many more traditions; one name alone "says".
+ */
+export function themeQueryTitle(t: Pick<Theme, "traditions" | "name">, shown = 4): string {
+  const speakers = themeSpeakers(t);
+  const named = speakers.slice(0, shown).map((s) => s.name);
+  const more = speakers.length - named.length;
+  const topic = themeTopic(t.name);
+  if (!named.length) return `${t.name} across the world's scriptures`;
+  if (named.length === 1 && !more) return `What ${named[0]} says about ${topic}`;
+  const list = more ? [...named, `${more} more ${more === 1 ? "tradition" : "traditions"}`] : named;
+  return `What ${list.slice(0, -1).join(", ")} and ${list[list.length - 1]} say about ${topic}`;
+}
+
+/**
+ * The meta description: the theme's own one-line description (written with AI, as the themes page says), then
+ * what the page holds; about 160 characters at most.
+ */
+export function themeMetaDescription(s: Pick<ThemeSummary, "text" | "side" | "traditions" | "books">, t: Pick<Theme, "traditions" | "books"> | null): string {
+  const text = s.text.trim().replace(/\s+/g, " ");
+  const tails =
+    s.side === "library"
+      ? (() => {
+          const k = t?.books.length ?? s.books;
+          return [` A passage from each of ${k} classic ${k === 1 ? "book" : "books"}, side by side. Free, no ads.`, ` Passages from ${k} classic ${k === 1 ? "book" : "books"}.`, ""];
+        })()
+      : (() => {
+          const k = t?.traditions.length ?? s.traditions;
+          const tr = `${k} ${k === 1 ? "tradition" : "traditions"}`;
+          return [` Passages from the scriptures of ${tr}, side by side. Free, no ads.`, ` Passages from ${tr}, side by side.`, ` From ${tr}.`, ""];
+        })();
+  for (const tail of tails) if ((text + tail).length <= 160) return text + tail;
+  return `${text.slice(0, 157).replace(/\s+\S*$/, "")}…`;
+}
+
+/* ---------- related themes ---------- */
+
+export type ThemeShape = { id: string; refs: readonly string[]; groups: readonly string[] };
+
+/** A theme's passages and its traditions (or, for a Library theme, its books' works), for relatedThemes. */
+export const themeShape = (t: Pick<Theme, "id" | "traditions" | "books">): ThemeShape => ({
+  id: t.id,
+  refs: [...t.traditions.flatMap((tr) => tr.passages.map((p) => p.ref)), ...t.books.flatMap((b) => b.passages.map((p) => p.ref))],
+  groups: [...t.traditions.map((tr) => tr.id), ...t.books.map((b) => b.work)],
+});
+
+/**
+ * The `k` themes most like this one: the same passages count most, then passages from the same chapters, then the
+ * same traditions (Jaccard). Ties: the order of `all` (the themes index). Only themes from `all` (one site's).
+ */
+export function relatedThemes(all: readonly ThemeShape[], id: string, k = 5): string[] {
+  const me = all.find((t) => t.id === id);
+  if (!me) return [];
+  const refs = new Set(me.refs);
+  const chapters = new Set(me.refs.map(chapterOfRef));
+  const groups = new Set(me.groups);
+  const scored = all
+    .filter((t) => t.id !== id)
+    .map((t, i) => {
+      const shared = new Set(t.refs.filter((r) => refs.has(r))).size;
+      const sharedCh = new Set(t.refs.map(chapterOfRef).filter((c) => chapters.has(c))).size;
+      const g = new Set(t.groups);
+      const inter = [...g].filter((x) => groups.has(x)).length;
+      const union = new Set([...g, ...groups]).size || 1;
+      return { id: t.id, i, score: shared * 3 + sharedCh + inter / union };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score || a.i - b.i);
+  return scored.slice(0, k).map((x) => x.id);
+}
+
+/* ---------- themes of a chapter, a book, a work ---------- */
+
+export type ThemeRefs = Record<string, string[]>;
+
+/** Themes whose passages fall under `prefix` ("bible/jhn/3:" a chapter, "bible/jhn/" a book, "bible/" a work), most first. */
+export function themesUnder(refs: ThemeRefs, prefix: string, allowed: ReadonlySet<string>, order: readonly string[]): { id: string; passages: number }[] {
+  const counts = new Map<string, number>();
+  for (const [ref, ids] of Object.entries(refs)) {
+    if (!ref.startsWith(prefix)) continue;
+    for (const id of ids) if (allowed.has(id)) counts.set(id, (counts.get(id) ?? 0) + 1);
+  }
+  const at = new Map(order.map((id, i) => [id, i]));
+  return [...counts]
+    .map(([id, passages]) => ({ id, passages }))
+    .sort((a, b) => b.passages - a.passages || (at.get(a.id) ?? 0) - (at.get(b.id) ?? 0));
+}
+
+/** A chapter's themes, from an index built once per refs file (the reader asks on every chapter). */
+const byChapter = new WeakMap<ThemeRefs, Map<string, Map<string, number>>>();
+export function chapterThemes(refs: ThemeRefs, chapter: string, allowed: ReadonlySet<string>, order: readonly string[]): { id: string; passages: number }[] {
+  let idx = byChapter.get(refs);
+  if (!idx) {
+    idx = new Map();
+    for (const [ref, ids] of Object.entries(refs)) {
+      const c = chapterOfRef(ref);
+      const m = idx.get(c) ?? new Map<string, number>();
+      idx.set(c, m);
+      for (const id of ids) m.set(id, (m.get(id) ?? 0) + 1);
+    }
+    byChapter.set(refs, idx);
+  }
+  const at = new Map(order.map((id, i) => [id, i]));
+  return [...(idx.get(chapter) ?? [])]
+    .filter(([id]) => allowed.has(id))
+    .map(([id, passages]) => ({ id, passages }))
+    .sort((a, b) => b.passages - a.passages || (at.get(a.id) ?? 0) - (at.get(b.id) ?? 0));
+}
