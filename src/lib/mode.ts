@@ -22,17 +22,19 @@
  */
 import { getSettings, updateSettings, useSettings, WIDE_QUERY, type UiMode } from "./settings";
 import { useEffect, useRef } from "react";
-import { DEFAULT_VERSIONS, parseVersionParam, setLinkVersions, sortVersions } from "./catalog";
+import { bareLinkVersions, DEFAULT_VERSIONS, parseVersionParam, plainLinkVersions, setLinkVersions, sortVersions } from "./catalog";
 import { closePanel, getUi, hiddenNow, toast } from "./ui-store";
 import { dropSimpleAddress, simpleLinkVersions } from "./mode-versions";
 import { simpleHides } from "./simple-home";
 import { useGroups } from "./groups";
 
 // Simple mode's chapter links: no ?v= when the one version shown is the first of the full list (catalog.ts readHref).
+// Advanced: no ?v= when the link names exactly what the bare address shows (the saved versions, else the defaults), so
+// nothing changes for the reader and the link is the chapter's main address (docs/seo-plan.md: ?v= copies).
 if (typeof window !== "undefined")
   setLinkVersions((work, versions) => {
-    if (!isSimple()) return versions;
     const saved = parseVersionParam(work, getSettings().versions[work]?.join(","));
+    if (!isSimple()) return saved.length ? bareLinkVersions(versions, saved) : plainLinkVersions(work, versions);
     const first = saved.length ? saved[0] : sortVersions(DEFAULT_VERSIONS[work] ?? [])[0];
     return simpleLinkVersions(versions, first);
   });

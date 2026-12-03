@@ -50,6 +50,7 @@ import { SimilarBooks } from "./similar-books";
 import { ColoursNewsAtChapterEnd } from "./colours-news";
 import { FROM_HOME } from "./page-chrome";
 import { ShowNotesButton, VersionNote } from "./version-note";
+import { directoryHref } from "@/lib/directory";
 
 type Col = { version: Version; entry: ChapterEntry; retry: () => void };
 
@@ -821,10 +822,28 @@ function ChapterHeader({
     // Phone landscape (short): one row — the name, the versions chip and the buttons — so the text starts sooner.
     <div className="mx-auto flex max-w-5xl items-end justify-between gap-3 px-4 pb-3 pt-4 pland:items-center pland:py-1.5 md:px-8 md:pt-8">
       <div className="min-w-0 pland:flex pland:flex-wrap pland:items-center pland:gap-x-3">
-        <p className="truncate text-xs font-medium uppercase tracking-wider text-faint pland:hidden">
-          {book.religion.name} · {book.collection.name}
-        </p>
-        <h1 className="font-serif text-2xl font-semibold pland:text-xl md:text-3xl">{title}</h1>
+        {preview ? (
+          <p className="truncate text-xs font-medium uppercase tracking-wider text-faint pland:hidden">
+            {book.religion.name} · {book.collection.name}
+          </p>
+        ) : (
+          // Where the book sits, as real links into the "All scriptures" page (docs/seo-plan.md: crawlable breadcrumbs)
+          <nav aria-label="Breadcrumb" className="truncate text-xs font-medium uppercase tracking-wider text-faint pland:hidden">
+            <Link href={directoryHref(book.religion.id)} className="hover:text-muted hover:underline">
+              {book.religion.name}
+            </Link>
+            {" · "}
+            <Link href={directoryHref(book.religion.id, book.collection.id)} className="hover:text-muted hover:underline">
+              {book.collection.name}
+            </Link>
+          </nav>
+        )}
+        {/* One <h1> per page: the chapter's name; the next chapter's preview under it is an <h2> */}
+        {preview ? (
+          <h2 className="font-serif text-2xl font-semibold pland:text-xl md:text-3xl">{title}</h2>
+        ) : (
+          <h1 className="font-serif text-2xl font-semibold pland:text-xl md:text-3xl">{title}</h1>
+        )}
         {subtitle && <p className="mt-0.5 font-serif text-base text-muted pland:mt-0 md:text-lg">{subtitle}</p>}
         {!preview && WORK_NOTES[bookRef.work] && (
           <p className="mt-1 max-w-prose text-xs italic text-muted pland:hidden">{WORK_NOTES[bookRef.work]}</p>
@@ -933,10 +952,11 @@ function ReaderToolbar({ title, subtitle, bookRef, versions, prev, next }: { tit
         <p className="truncate text-[11px] font-medium uppercase leading-4 tracking-wider text-faint">
           {book.religion.name} · {book.collection.name}
         </p>
-        <h1 className="truncate font-serif text-xl font-semibold leading-tight" title={subtitle ? `${title} · ${subtitle}` : title}>
+        {/* (not a heading: the chapter's own name below is the page's one <h1>) */}
+        <p className="truncate font-serif text-xl font-semibold leading-tight" title={subtitle ? `${title} · ${subtitle}` : title}>
           {title}
           {subtitle && <span className="ml-2 font-serif text-base font-normal text-muted">{subtitle}</span>}
-        </h1>
+        </p>
       </div>
       <div role="group" aria-label="Text settings" className="hidden shrink-0 items-center gap-1 @min-[48rem]:flex">
         <ViewToggle compact />

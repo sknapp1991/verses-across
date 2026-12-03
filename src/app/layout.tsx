@@ -28,15 +28,14 @@ export const metadata: Metadata = {
   title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
   description: SITE_TAGLINE,
   applicationName: SITE_NAME,
-  // The home page's main address; chapter pages and About set their own.
-  alternates: { canonical: "/" },
+  // No main address (canonical) or og:url here: each indexed page sets its own (src/lib/page-meta.ts; "/" in
+  // src/app/page.tsx). Until Dec 2 every page without one inherited "/", so noindex tools pointed at the home page.
   // Link previews (texts, chats, social): the image comes from app/opengraph-image.png.
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
     title: SITE_NAME,
     description: SITE_TAGLINE,
-    url: "/",
   },
   twitter: {
     card: "summary_large_image",

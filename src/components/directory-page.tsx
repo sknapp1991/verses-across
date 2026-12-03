@@ -1,0 +1,118 @@
+/**
+ * The "All scriptures" (Library Across: "All books") page: every tradition → layer → shelf → book of this site as
+ * plain links, rendered on the server (src/lib/directory.ts; docs/seo-plan.md plan #3). Shown at /scriptures on Verses
+ * Across and /books on Library Across (src/app/scriptures, src/app/books).
+ */
+import Link from "next/link";
+import type { Metadata } from "next";
+import { directory, DIRECTORY_NAME, DIRECTORY_PATH, type DirShelf } from "@/lib/directory";
+import { jsonLdHtml, pageMetadata } from "@/lib/page-meta";
+import { SITE_NAME, SITE_ORIGIN, SITE_SIDE } from "@/lib/site";
+import { BackLink, PageChrome } from "./page-chrome";
+
+const LIB = SITE_SIDE === "library";
+const TRADITIONS = directory();
+const BOOKS = TRADITIONS.reduce((n, t) => n + t.books, 0);
+const a = "underline underline-offset-2 hover:text-ink";
+
+export const directoryMetadata: Metadata = pageMetadata({
+  title: LIB ? "All books: every shelf and book" : "All scriptures: every tradition and text",
+  description: LIB
+    ? `Every book on ${SITE_NAME}, ${BOOKS} classics shelf by shelf: novels, poetry, drama, children's books, Freethought and Psychology. Free to read, no ads.`
+    : `Every text on ${SITE_NAME}: ${BOOKS} books from ${TRADITIONS.length} traditions, the Bible, Tanakh, Quran, Bhagavad Gita, Pali Canon, Tao Te Ching and more, side by side with the originals. Free, no ads.`,
+  path: DIRECTORY_PATH,
+});
+
+function Shelf({ s, heading, inSection = false }: { s: DirShelf; heading: boolean; inSection?: boolean }) {
+  const H = inSection ? "h5" : "h4";
+  return (
+    <section id={s.anchor} className="scroll-mt-4">
+      {heading && <H className="mt-4 text-sm font-semibold text-ink">{s.name}</H>}
+      {s.note && <p className="mt-1 text-xs leading-relaxed text-faint">{s.note}</p>}
+      <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
+        {s.books.map((b) => (
+          <li key={`${b.work}/${b.book}`}>
+            <Link href={b.href} className="text-accent underline-offset-2 hover:underline">
+              {b.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function DirectoryPage() {
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${SITE_ORIGIN}${DIRECTORY_PATH}`,
+    url: `${SITE_ORIGIN}${DIRECTORY_PATH}`,
+    name: DIRECTORY_NAME,
+    isPartOf: { "@type": "WebSite", name: SITE_NAME, url: `${SITE_ORIGIN}/` },
+  };
+  return (
+    <main className="h-app overflow-y-auto bg-paper text-muted">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(ld) }} />
+      <PageChrome fallback="/" />
+      <div className="mx-auto max-w-3xl space-y-8 px-4 pb-16 pt-8 leading-relaxed md:px-8">
+        <header className="space-y-3">
+          <BackLink fallback="/" className={`text-sm ${a}`}>
+            ← Back to reading
+          </BackLink>
+          <h1 className="font-serif text-3xl font-semibold text-ink">{DIRECTORY_NAME}</h1>
+          <p>
+            {LIB
+              ? `Every book on ${SITE_NAME}: ${BOOKS} books on ${TRADITIONS.length} shelves. Each link opens the book at its beginning.`
+              : `Every text on ${SITE_NAME}: ${BOOKS} books from ${TRADITIONS.length} traditions, each tradition's scripture first, then the books beyond its canon and its teaching and commentary. Each link opens the book at its first chapter.`}
+          </p>
+          <nav aria-label={LIB ? "Shelves" : "Traditions"}>
+            <ul className="flex flex-wrap gap-x-3 gap-y-1.5 text-sm">
+              {TRADITIONS.map((t) => (
+                <li key={t.id}>
+                  <a href={`#${t.anchor}`} className={a}>
+                    {t.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </header>
+        {TRADITIONS.map((t) => (
+          <section key={t.id} id={t.anchor} aria-labelledby={`${t.anchor}-h`} className="scroll-mt-4 border-t border-line pt-6">
+            <h2 id={`${t.anchor}-h`} className="font-serif text-2xl font-semibold text-ink">
+              {t.name}
+            </h2>
+            {t.intro && <p className="mt-1 text-sm">{t.intro}</p>}
+            {t.layers.map((l, i) => (
+              <div key={`${l.layer}-${i}`} className="mt-4">
+                {l.label && <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">{l.label}</h3>}
+                {l.groups.map((g, j) =>
+                  g.section ? (
+                    <div key={`s-${g.section}`} className="mt-3">
+                      <h4 className="text-sm font-semibold text-ink">{g.section}</h4>
+                      <div className="border-l border-line pl-3">
+                        {g.shelves.map((s) => (
+                          <Shelf key={s.id} s={s} heading inSection />
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    // a shelf of one book needs no heading of its own (the book's name says it)
+                    <Shelf key={`${g.shelves[0].id}-${j}`} s={g.shelves[0]} heading={g.shelves[0].books.length > 1 || g.shelves[0].name !== g.shelves[0].books[0]?.name} />
+                  ),
+                )}
+              </div>
+            ))}
+          </section>
+        ))}
+        <p className="border-t border-line pt-4 text-sm">
+          Also: <Link href="/themes" className={a}>themes across the {LIB ? "books" : "scriptures"}</Link> ·{" "}
+          <Link href="/about" className={a}>
+            where the texts come from
+          </Link>
+        </p>
+      </div>
+    </main>
+  );
+}

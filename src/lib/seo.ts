@@ -120,7 +120,7 @@ export function chapterJsonLd(work: string, book: string, chapter: string) {
         name,
         isPartOf: { "@type": "WebSite", name: SITE_NAME, url: `${SITE}/` },
         about: { "@type": "Book", name: ref.entry.name, genre: `${ref.entry.religion.name} · ${ref.entry.collection.name}` },
-        inLanguage: seoVersions(work).map((x) => x.language),
+        inLanguage: [...new Set(seoVersions(work).map((x) => x.language))], // KJV and WEB are both "en": once
         isAccessibleForFree: true,
       },
     ],

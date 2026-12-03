@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { permanentRedirect } from "next/navigation";
 import { ORIGINS, SITE_SIDE } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-meta";
 import { HomeAndBack, PageChrome } from "@/components/page-chrome";
 import { ArticlesBrowser, LibraryViewToggle } from "@/components/articles-browser";
 import index from "../../../public/articles/index.json";
@@ -14,10 +15,13 @@ const PUBLISHED = (index as ArticleSummary[]).filter((a) => a.status === "publis
 const START = startHere(START_HERE, index as ArticleSummary[]).list;
 
 export const metadata: Metadata = {
-  title: "Articles",
-  description:
-    "Articles on the world's scriptures, symbols and ideas, each in up to three depths: a short read, a medium one and an extensive study.",
-  alternates: { canonical: "/articles" },
+  ...pageMetadata({
+    title: "Articles",
+    ogTitle: "Articles on the world's scriptures",
+    description:
+      "Articles on the world's scriptures, symbols and ideas, each in up to three depths: a short read, a medium one and an extensive study.",
+    path: "/articles",
+  }),
   ...(PUBLISHED.length ? {} : { robots: { index: false, follow: true } }), // indexed once the first article is up
 };
 

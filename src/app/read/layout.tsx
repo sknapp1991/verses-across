@@ -1,11 +1,13 @@
-import { Suspense } from "react";
-import { AppShell, ShellFallback } from "@/components/app-shell";
+import { AppShell } from "@/components/app-shell";
 
-/** The shell reads the URL (book, chapter, ?v=) on the client, so it streams inside Suspense. */
+/**
+ * The reading frame around /read (the app's Home) and every chapter. No Suspense boundary here (until Dec 2 the shell
+ * streamed inside one): a chapter address that isn't in the library must answer with a real 404 status, and a status
+ * can only be set before the first byte is sent, which a boundary at this level would send at once
+ * (docs/seo-plan.md plan #2; node_modules/next/dist/docs/01-app/03-api-reference/04-functions/not-found.md).
+ * Chapter pages are rendered per request (dynamic), where the shell's useSearchParams needs no boundary; /read is
+ * rendered per request too for that reason (src/app/read/page.tsx).
+ */
 export default function ReadLayout({ children }: LayoutProps<"/read">) {
-  return (
-    <Suspense fallback={<ShellFallback />}>
-      <AppShell>{children}</AppShell>
-    </Suspense>
-  );
+  return <AppShell>{children}</AppShell>;
 }

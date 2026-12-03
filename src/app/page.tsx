@@ -1,28 +1,43 @@
 /**
  * "/": the site's main address (the canonical, the sitemap's first entry, the installed app's start page).
- * The server's HTML is a plain Home: the title, a line on what the site is, and the main ways in (real links, so
- * search engines and a first paint have something). In the browser, src/components/root-home.tsx then shows the
- * full app's Home here, or (Advanced's "Open on: where I left off", and #sync= / #group= links) goes on to the reader.
+ * The server's HTML is a plain Home: the title (with what the site is), a short intro, the main ways in, and every
+ * tradition linked into the "All scriptures" directory (real links, so search engines and a first paint have
+ * something; docs/seo-plan.md plan #3 and #6), plus the site's structured data (WebSite + Organization). In the
+ * browser, src/components/root-home.tsx then shows the full app's Home here (Simple's and Advanced's), or (Advanced's
+ * "Open on: where I left off", and #sync= / #group= links) goes on to the reader.
  * Before Dec 1 this page was an empty client redirect.
  */
+import type { Metadata } from "next";
 import Link from "next/link";
 import { chapterTitle, DEFAULT_LOCATION, findBook, readHref } from "@/lib/catalog";
-import { SITE_NAME, SITE_SIDE } from "@/lib/site";
+import { SITE_NAME, SITE_SIDE, SITE_TAGLINE } from "@/lib/site";
 import { firstPick, homeLine } from "@/lib/simple-home";
+import { directory, DIRECTORY_NAME, DIRECTORY_PATH, directoryHref } from "@/lib/directory";
+import { jsonLdHtml, pageMetadata, siteJsonLd } from "@/lib/page-meta";
 import { RootHome } from "@/components/root-home";
 
 const library = SITE_SIDE === "library";
 const start = library ? DEFAULT_LOCATION : firstPick(undefined, "");
 const startTitle = chapterTitle(findBook(start.work, start.book), start.chapter, start.book);
+const TRADITIONS = directory();
+const BOOKS = TRADITIONS.reduce((n, t) => n + t.books, 0);
+
+export const metadata: Metadata = {
+  ...pageMetadata({ title: SITE_NAME, description: SITE_TAGLINE, path: "/", ogTitle: SITE_NAME }),
+  // the layout's "%s · Verses Across" would say the name twice
+  title: { absolute: `${SITE_NAME}: ${homeLine(library, false).replace(/\.$/, "")}` },
+};
 
 const LINKS: { href: string; title: string; text: string }[] = library
   ? [
       { href: readHref(start), title: "Start reading", text: `${startTitle}, or pick any book from the list.` },
+      { href: DIRECTORY_PATH, title: DIRECTORY_NAME, text: `Every book on ${SITE_NAME}, shelf by shelf.` },
       { href: "/themes#library", title: "Themes", text: "Story themes across the books: love, war, home, the journey…" },
       { href: "/about", title: `About ${SITE_NAME}`, text: "Who made it, where the texts come from, and how your privacy is kept." },
     ]
   : [
       { href: readHref(start), title: "Start reading", text: `${startTitle}, or pick any scripture from the list: the Bible, Quran, Torah, Gita and more.` },
+      { href: DIRECTORY_PATH, title: DIRECTORY_NAME, text: "Every tradition and every book on the site, from the Bible and the Quran to the Pali Canon and the Avesta." },
       { href: "/themes", title: "Themes", text: "Big themes across the scriptures, with the passages that speak to them." },
       { href: "/bible-history", title: "How the Bible came to be", text: "How the books were written, chosen and argued over." },
       { href: "/differences", title: "Why Bibles differ", text: "Where the King James and modern translations part ways, verse by verse, and why." },
@@ -33,6 +48,7 @@ const LINKS: { href: string; title: string; text: string }[] = library
 export default function Root() {
   return (
     <RootHome>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(siteJsonLd()) }} />
       {/* The same frame as the app (src/components/app-shell.tsx ShellFallback), so Home's title doesn't move when the
           app takes over. .root-static: hidden before the first paint for a reader who will be sent on (globals.css). */}
       <div className="root-static flex h-app flex-col">
@@ -43,18 +59,40 @@ export default function Root() {
           <div className="hidden w-72 shrink-0 border-r border-line bg-panel desk:block lg:w-80" />
           <main className="min-w-0 flex-1 overflow-y-auto bg-paper">
             <div className="mx-auto max-w-3xl px-4 py-6 md:px-8 md:py-10">
-              <h1 className="font-serif text-3xl font-semibold text-ink">{SITE_NAME}</h1>
-              <p className="mt-1 text-muted">{homeLine(library, false)}</p>
-              <ul className="root-links mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {LINKS.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className="flex min-h-24 flex-col gap-1 rounded-2xl border border-line bg-panel p-4 shadow-sm hover:border-accent">
-                      <span className="font-serif text-lg font-semibold text-ink">{l.title}</span>
-                      <span className="text-sm text-muted">{l.text}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              {/* One heading that says what the site is (the app's Home has the same two lines: home-page.tsx) */}
+              <h1 className="font-serif text-3xl font-semibold text-ink">
+                {SITE_NAME}
+                <span className="sr-only">: </span>
+                <span className="mt-1 block font-sans text-base font-normal text-muted">{homeLine(library, false)}</span>
+              </h1>
+              {/* (the app's Home replaces everything below once JavaScript runs: .root-links keeps its room, hidden) */}
+              <div className="root-links">
+                <p className="mt-4 max-w-prose text-sm leading-relaxed text-muted">
+                  {library
+                    ? `${BOOKS} classic books on ${TRADITIONS.length} shelves, free to read with read-aloud, word help and notes. No ads, no sign-up.`
+                    : `${BOOKS} texts from ${TRADITIONS.length} traditions, from the Bible, the Torah and the Quran to the Bhagavad Gita, the Dhammapada and the Tao Te Ching, with the original languages beside English translations. Free, no ads, no sign-up.`}
+                </p>
+                <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {LINKS.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className="flex min-h-24 flex-col gap-1 rounded-2xl border border-line bg-panel p-4 shadow-sm hover:border-accent">
+                        <span className="font-serif text-lg font-semibold text-ink">{l.title}</span>
+                        <span className="text-sm text-muted">{l.text}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <h2 className="mt-8 font-serif text-xl font-semibold text-ink">{library ? "The shelves" : "The traditions"}</h2>
+                <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                  {TRADITIONS.map((t) => (
+                    <li key={t.id}>
+                      <Link href={directoryHref(t.id)} className="text-accent underline-offset-2 hover:underline">
+                        {t.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </main>
         </div>

@@ -264,13 +264,39 @@ export const tabOnThisSite = (work: string) => SCRIPTURE_WORKS.has(work) === (SI
 let linkVersions: ((work: string, versions: string[] | undefined) => string[] | undefined) | null = null;
 export const setLinkVersions = (f: typeof linkVersions) => void (linkVersions = f);
 
+/** The versions an address without ?v= shows a first visit (and search engines): the defaults, in display order. */
+export function defaultVersionIds(work: string): string[] {
+  return sortVersions(DEFAULT_VERSIONS[work] ?? versionsForWork(work).slice(0, 1).map((v) => v.id));
+}
+
+const sameList = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
+
+/**
+ * A link's ?v= is left off when it names exactly what the bare address shows anyway (`bare`: the saved versions, else
+ * the defaults), in the same order. Links then point at the chapter's main address (its canonical), so search engines
+ * don't crawl a ?v= copy of every chapter (docs/seo-plan.md, 1.3).
+ */
+export const bareLinkVersions = (versions: string[] | undefined, bare: readonly string[]) =>
+  versions && bare.length && sameList(versions, bare) ? undefined : versions;
+
+/**
+ * The rule with no saved settings (the server, the browser before anything is saved): no ?v= for the defaults, in
+ * display order or as DEFAULT_VERSIONS writes them (a few works list them in another order; the bare address shows
+ * the same versions, in display order).
+ */
+export const plainLinkVersions = (work: string, versions: string[] | undefined) =>
+  bareLinkVersions(bareLinkVersions(versions, defaultVersionIds(work)), DEFAULT_VERSIONS[work] ?? []);
+
 /** A chapter's address; a book of the other site gets that site's full address (libraryacross.com / versesacross.com). */
 export function readHref(ref: BookRef, versions?: string[], verse?: string) {
-  return hrefOf(ref, linkVersions ? linkVersions(ref.work, versions) : versions, verse);
+  return hrefOf(ref, linkVersions ? linkVersions(ref.work, versions) : plainLinkVersions(ref.work, versions), verse);
 }
-/** readHref as the server writes it (no Simple-mode trimming): for server-rendered links that must match on hydration. */
+/**
+ * readHref as the server writes it (no Simple-mode trimming, no saved settings): for server-rendered links that must
+ * match on hydration. The defaults still get no ?v=.
+ */
 export function serverReadHref(ref: BookRef, versions?: string[], verse?: string) {
-  return hrefOf(ref, versions, verse);
+  return hrefOf(ref, plainLinkVersions(ref.work, versions), verse);
 }
 function hrefOf(ref: BookRef, versions?: string[], verse?: string) {
   const q = versions?.length ? `?v=${versions.join(",")}` : "";

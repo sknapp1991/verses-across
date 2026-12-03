@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { permanentRedirect } from "next/navigation";
 import { ORIGINS, SITE_SIDE } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-meta";
 import { BackLink, Fold, PageChrome } from "@/components/page-chrome";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "How the Bible came to be",
   description:
     "A plain overview: how the Hebrew Bible and the New Testament were written and collected, which books were accepted, debated or left out, the creeds and councils, who was called heretical, and the splits from 451 and 1054 to the Reformation.",
-  alternates: { canonical: "/bible-history" },
-};
+  path: "/bible-history",
+  type: "article",
+});
 
 const a = "underline underline-offset-2 hover:text-ink";
 

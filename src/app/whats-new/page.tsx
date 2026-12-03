@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_SIDE } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-meta";
 import Link from "next/link";
 import { FeedbackButton } from "@/components/feedback-dialog";
 import { BackLink, Fold, PageChrome } from "@/components/page-chrome";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "What's new",
   description: `What changed on ${SITE_NAME}, week by week: new books and traditions, reading features, search and study tools.`,
-  alternates: { canonical: "/whats-new" },
-};
+  path: "/whats-new",
+});
 
 /**
  * "What's new" (HB4, release notes): what shipped, week by week, in plain words for readers (and Play reviewers).

@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { FeedbackButton } from "@/components/feedback-dialog";
 import { ORIGINS, SITE_NAME, SITE_SIDE } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-meta";
 import { BackLink, Fold, PageChrome } from "@/components/page-chrome";
 import { LISTING } from "@/lib/open-groups";
 
 const LIB = SITE_SIDE === "library";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About, terms and privacy",
   description: `Who makes ${SITE_NAME}, the terms of use, privacy, and credits for every text.`,
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const REPO = "https://github.com/sknapp1991/snoopwiggy";
 const SOCIALS = [

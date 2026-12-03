@@ -6,6 +6,10 @@ import index from "../../../../public/themes/index.json";
 import { ThemeView } from "@/components/theme-view";
 import type { ThemeSummary } from "@/lib/themes";
 import { loadThemeServer, themeDescription, themeJsonLd, themeSeed } from "@/lib/themes-server";
+import { pageMetadata, SITE_IMAGE } from "@/lib/page-meta";
+
+/** A scripture theme's share picture, made at build time (scripts/build-theme-og.tsx). */
+const themeOgImage = (id: string) => `/og/themes/${id}.png`;
 
 const THEMES = index as ThemeSummary[];
 type Props = { params: Promise<{ id: string }> };
@@ -23,14 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (side !== SITE_SIDE) return { alternates: { canonical: `${ORIGINS[side]}/themes/${t.id}` } };
   const title = t.side === "library" ? `${t.name} in literature` : `${t.name} across the world's scriptures`;
   const description = themeDescription(t, await loadThemeServer(t.id));
-  const url = `/themes/${t.id}`;
-  return {
-    title,
-    description,
-    alternates: { canonical: url },
-    openGraph: { type: "website", siteName: SITE_NAME, title, description, url },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  // its own share picture (scripts/build-theme-og.tsx); Library Across's themes use its site picture
+  const image = side === "scriptures" ? { url: themeOgImage(t.id), width: 1200, height: 630, alt: `${title}: a theme on ${SITE_NAME}` } : SITE_IMAGE;
+  return pageMetadata({ title, ogTitle: title, description, path: `/themes/${t.id}`, image });
 }
 
 export default async function ThemePage({ params }: Props) {
