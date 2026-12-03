@@ -7,15 +7,18 @@
  *   (CC BY-SA, fetched ahead of time, credited and linked) and the same check mark; the first mention in the text
  *   opens it too;
  * - "Further study" at the end: related articles, the texts the article quotes, the books it names;
- * - Share (a link, with the reflection questions and, only if ticked, your answers) and Download PDF (print).
+ * - Share (a link, with the reflection questions and, only if ticked, your answers) and Download PDF (print; with
+ *   or without your answers when you have written some).
  */
 import Link from "next/link";
-import { useMemo, useState, type ReactNode } from "react";
+import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 import { readHref } from "@/lib/catalog";
 import type { FoundRef } from "@/lib/refs";
 import { RefLink } from "@/components/ref-link";
 import { toggleSaved, useSavedRefs, type SavedKind, type SavedRef } from "@/lib/article-study";
-import type { Article, Depth, StudyRef } from "@/lib/articles";
+import type { Article, Depth, RelatedArticle, StudyRef } from "@/lib/articles";
+import { pageOf, pdfAsksAboutAnswers, PRINT_ANSWERS_ATTR, RELATED_PAGE_SIZE } from "@/lib/article-ui";
+import { useDismiss } from "@/lib/use-dismiss";
 import { CheckIcon, CloseIcon, ShareIcon } from "./icons";
 
 type Ctx = { slug: string; articleTitle: string };
@@ -238,6 +241,54 @@ export function StudyGuide({ article, depth, verses }: { article: Article; depth
   );
 }
 
+const PAGE_BUTTON =
+  "flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-paper text-xl leading-none text-ink outline-none hover:border-accent focus-visible:ring-2 focus-visible:ring-accent aria-disabled:cursor-default aria-disabled:opacity-40 aria-disabled:hover:border-line";
+
+/**
+ * The related articles, two at a time with ‹ › to page through the rest (my brother's ticket, Dec 3). The buttons are
+ * 44px and use aria-disabled at the ends (a disabled button would drop the keyboard focus); the page resets for a new
+ * article. A count ("3–4 of 7") is read out on each page turn.
+ */
+function RelatedPager({ slug, related }: { slug: string; related: RelatedArticle[] }) {
+  const [at, setAt] = useState({ slug, page: 0 });
+  const view = pageOf(related, at.slug === slug ? at.page : 0, RELATED_PAGE_SIZE);
+  const go = (to: number) => setAt({ slug, page: to });
+  const first = view.page * RELATED_PAGE_SIZE + 1;
+  const last = first + view.items.length - 1;
+  return (
+    <div>
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <p id="related-articles" className="text-xs font-semibold uppercase tracking-wide text-faint">
+          Related articles
+        </p>
+        {view.pages > 1 && (
+          <div className="flex items-center gap-2">
+            <span aria-live="polite" className="text-xs text-faint">
+              {first === last ? first : `${first}–${last}`} of {related.length}
+            </span>
+            <button type="button" aria-label="Previous related articles" aria-disabled={!view.hasPrev} onClick={() => view.hasPrev && go(view.page - 1)} className={PAGE_BUTTON}>
+              <span aria-hidden>‹</span>
+            </button>
+            <button type="button" aria-label="Next related articles" aria-disabled={!view.hasNext} onClick={() => view.hasNext && go(view.page + 1)} className={PAGE_BUTTON}>
+              <span aria-hidden>›</span>
+            </button>
+          </div>
+        )}
+      </div>
+      <ul aria-labelledby="related-articles" className="grid gap-2 sm:grid-cols-2">
+        {view.items.map((a) => (
+          <li key={a.slug}>
+            <Link href={`/articles/${a.slug}`} className="flex h-full min-h-11 flex-col rounded-xl border border-line bg-paper p-3 hover:border-accent">
+              <span className="block font-serif text-ink">{a.title}</span>
+              {a.shared.length > 0 && <span className="mt-0.5 block text-xs text-faint">{a.shared.join(" · ")}</span>}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** "Further study", at the end of the article: related articles, the texts it quotes, the books it names. */
 export function FurtherStudy({ article, depth, verses }: { article: Article; depth: Depth; verses: FoundRef[] }) {
   const ctx = { slug: article.slug, articleTitle: article.title };
@@ -260,19 +311,7 @@ export function FurtherStudy({ article, depth, verses }: { article: Article; dep
       <h2 id="further-study" className="font-serif text-xl font-semibold text-ink">
         Further study
       </h2>
-      {article.related && article.related.length > 0 && (
-        <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-faint">Related articles</p>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {article.related.map((a) => (
-              <Link key={a.slug} href={`/articles/${a.slug}`} className="block rounded-xl border border-line bg-paper p-3 hover:border-accent">
-                <span className="block font-serif text-ink">{a.title}</span>
-                {a.shared.length > 0 && <span className="mt-0.5 block text-xs text-faint">{a.shared.join(" · ")}</span>}
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
+      {article.related && article.related.length > 0 && <RelatedPager slug={article.slug} related={article.related} />}
       {texts.length > 0 && (
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-faint">Read the texts it quotes</p>
@@ -287,9 +326,14 @@ export function FurtherStudy({ article, depth, verses }: { article: Article; dep
                   return (
                     <li key={`${t.label}-${c}`} className="flex items-center gap-1.5 rounded-full border border-line bg-paper py-1 pl-1 pr-3">
                       <SaveTick item={{ id: `c:${t.ref.work}/${t.ref.book}/${c}`, kind: "text", label, href }} ctx={ctx} label={label} />
-                      <Link href={href} className="hover:text-accent">
+                      {/* in a new tab, so the article stays open where it was (my brother's ticket, Dec 3) */}
+                      <a href={href} target="_blank" rel="noopener" title="Opens in a new tab" className="hover:text-accent">
                         {label}
-                      </Link>
+                        <span aria-hidden className="ml-1 text-xs text-faint">
+                          ↗
+                        </span>
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
                     </li>
                   );
                 }),
@@ -345,26 +389,46 @@ export function ShareBar({ article, depth, questions, answers }: { article: Arti
       /* the share sheet was closed */
     }
   };
+  // Share's box and Download PDF's choice close on a click or tap outside, or Escape (my brother's ticket, Dec 3)
+  const shareWrap = useRef<HTMLDivElement>(null);
+  const shareButton = useRef<HTMLButtonElement>(null);
+  const closeShare = useCallback(() => setOpen(false), []);
+  useDismiss(open, closeShare, shareWrap, shareButton);
+  const [pdfOpen, setPdfOpen] = useState(false);
+  const pdfWrap = useRef<HTMLDivElement>(null);
+  const pdfButton = useRef<HTMLButtonElement>(null);
+  const closePdf = useCallback(() => setPdfOpen(false), []);
+  useDismiss(pdfOpen, closePdf, pdfWrap, pdfButton);
+  /** The print window ("Save as PDF"), with this reader's answers in it or blank spaces instead (globals.css). */
+  const print = (withAnswers: boolean) => {
+    const root = document.documentElement;
+    root.setAttribute(PRINT_ANSWERS_ATTR, withAnswers ? "show" : "hide");
+    const done = () => {
+      root.removeAttribute(PRINT_ANSWERS_ATTR);
+      window.removeEventListener("afterprint", done);
+    };
+    window.addEventListener("afterprint", done);
+    setPdfOpen(false);
+    window.print();
+  };
+  // With no answers written there is nothing to choose: straight to the print window.
+  const pdf = () => (pdfAsksAboutAnswers(answers()) ? setPdfOpen((o) => !o) : print(false));
+  const pill = "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-panel px-4 text-sm text-ink hover:border-accent";
+  const box = "absolute left-0 top-full z-20 mt-2 w-72 max-w-[calc(100vw-2rem)] space-y-2 rounded-xl border border-line bg-raised p-3 text-sm text-ink shadow-lg";
   return (
     <div className="relative flex flex-wrap items-center gap-2 print:hidden">
+      <div ref={shareWrap}>
       <button
+        ref={shareButton}
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-panel px-3 text-sm text-ink hover:border-accent"
+        className={pill}
       >
         <ShareIcon width={15} height={15} /> Share
       </button>
-      <button
-        type="button"
-        onClick={() => window.print()}
-        title="Opens the print window: choose “Save as PDF”"
-        className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-panel px-3 text-sm text-ink hover:border-accent"
-      >
-        <span aria-hidden>⤓</span> Download PDF
-      </button>
       {open && (
-        <div className="absolute left-0 top-full z-20 mt-2 w-72 space-y-2 rounded-xl border border-line bg-raised p-3 text-sm text-ink shadow-lg">
+        <div role="dialog" aria-label="Share" className={box}>
           {questions.length > 0 && (
             <>
               <label className="flex cursor-pointer items-start gap-2">
@@ -389,6 +453,34 @@ export function ShareBar({ article, depth, questions, answers }: { article: Arti
           )}
         </div>
       )}
+      </div>
+      <div ref={pdfWrap}>
+        <button
+          ref={pdfButton}
+          type="button"
+          onClick={pdf}
+          aria-haspopup="dialog"
+          aria-expanded={pdfOpen}
+          title="Opens the print window: choose “Save as PDF”"
+          className={pill}
+        >
+          <span aria-hidden>⤓</span> Download PDF
+        </button>
+        {pdfOpen && (
+          <div role="dialog" aria-label="Download PDF" className={box}>
+            <p className="font-medium">Your reflection answers in the PDF?</p>
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" onClick={() => print(true)} className="min-h-11 rounded-lg bg-ink px-3 py-2 text-paper hover:opacity-90">
+                With my answers
+              </button>
+              <button type="button" onClick={() => print(false)} className="min-h-11 rounded-lg border border-line bg-panel px-3 py-2 hover:border-accent">
+                Without
+              </button>
+            </div>
+            <p className="text-xs text-muted">Without leaves a blank space under each question, to write by hand. Then choose “Save as PDF”.</p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

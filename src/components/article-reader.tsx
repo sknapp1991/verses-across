@@ -7,7 +7,8 @@ import { progressChanged } from "@/lib/achievements";
 import { findRefs } from "@/lib/refs";
 import { RefLink } from "@/components/ref-link";
 import { AiWord, looksForeign } from "@/components/ai-word";
-import { HomeAndBack, PageChrome } from "@/components/page-chrome";
+import { PageChrome } from "@/components/page-chrome";
+import { ArticleTopBar } from "@/components/article-top-bar";
 import { DEPTH_LABEL, DEPTHS, SERIES, volumeName, type Article, type ArticleSummary, type Depth, type StudyRef } from "@/lib/articles";
 import type { FoundRef } from "@/lib/refs";
 import { articleStudyChanged } from "@/lib/article-study";
@@ -113,9 +114,13 @@ function Answer({ id, legacy, question }: { id: string; legacy: string; question
         rows={3}
         aria-label={`Your answer: ${question}`}
         placeholder="Your answer (kept on this device, and on your other devices if sync is on)"
-        className="block w-full resize-y rounded-lg border border-line bg-panel px-3 py-2 font-sans text-base not-italic text-ink placeholder:text-faint focus:border-accent focus:outline-none"
+        className="block w-full resize-y rounded-lg border border-line bg-panel px-3 py-2 font-sans text-base not-italic text-ink placeholder:text-faint focus:border-accent focus:outline-none print:hidden"
       />
-      <span aria-live="polite" className="mt-1 block h-4 font-sans text-xs text-faint">
+      {/* The PDF (Download PDF): the whole answer as text, not a 3-line box that cuts it off; with "Without" (or no
+          answer) a blank space to write in by hand instead (globals.css .answer-print / .answer-blank) */}
+      {text.trim() && <span className="answer-print font-sans not-italic text-ink">{text}</span>}
+      <span aria-hidden className={`answer-blank ${text.trim() ? "has-text" : ""}`} />
+      <span aria-live="polite" className="mt-1 block h-4 font-sans text-xs text-faint print:hidden">
         {saved && text.trim() ? "Saved on this device" : ""}
       </span>
     </span>
@@ -362,6 +367,8 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
       <div className="print:hidden">
         <PageChrome fallback="/articles" />
       </div>
+      {/* Home / Previous page / All articles, light/dark and Colours: a slim bar that hides while reading down */}
+      <ArticleTopBar scroller={scroller} fallback="/articles" />
       {/* bookcase · contents · the article · Study guide (the widest screens show all four) */}
       {/* (on the widest screens the bookcase fills the whole left margin, top to bottom: my brother's ticket 7873673b) */}
       <div className="flex justify-center gap-8 px-4 md:px-8 min-[1760px]:pl-0">
@@ -398,11 +405,6 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
           </p>
         )}
         <header className="space-y-3">
-          <HomeAndBack fallback="/articles">
-            <Link href="/articles" className={a}>
-              All articles
-            </Link>
-          </HomeAndBack>
           <p className="text-xs uppercase tracking-wide">
             Volume {article.volume} · {volumeName(article.volume)}
             {article.series && (

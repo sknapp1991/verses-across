@@ -16,7 +16,8 @@ import { MoonIcon, SunIcon } from "./icons";
  * Until it mounts it renders an empty circle of the same size (no hydration mismatch, no jump).
  */
 const noop = () => () => {};
-export function ThemeToggle() {
+/** `inline`: sits in a bar of its own (the article page's top bar, article-top-bar.tsx) instead of fixed at the top right. */
+export function ThemeToggle({ inline = false }: { inline?: boolean }) {
   const mounted = useSyncExternalStore(noop, () => true, () => false);
   const { theme, uiPalette, customTokens } = useSettings();
   const osDark = useMediaQuery("(prefers-color-scheme: dark)");
@@ -37,7 +38,7 @@ export function ThemeToggle() {
       aria-label={mounted ? label : "Light or dark mode"}
       title={mounted ? label : undefined}
       disabled={!mounted || night}
-      className="fixed right-[max(0.5rem,env(safe-area-inset-right))] top-[max(0.25rem,env(safe-area-inset-top))] z-30 flex h-11 w-11 items-center justify-center rounded-full border border-line bg-panel text-ink shadow-sm outline-none hover:bg-raised focus-visible:ring-2 focus-visible:ring-accent print:hidden"
+      className={`${inline ? "shrink-0" : "fixed right-[max(0.5rem,env(safe-area-inset-right))] top-[max(0.25rem,env(safe-area-inset-top))] z-30"} flex h-11 w-11 items-center justify-center rounded-full border border-line bg-panel text-ink shadow-sm outline-none hover:bg-raised focus-visible:ring-2 focus-visible:ring-accent print:hidden`}
     >
       {mounted && (dark ? <SunIcon width={20} height={20} /> : <MoonIcon width={20} height={20} />)}
     </button>
