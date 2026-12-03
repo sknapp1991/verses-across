@@ -52,7 +52,7 @@ export function RootHome({ children }: { children: ReactNode }) {
   }, [router]);
   if (!app) return <>{children}</>;
   return (
-    // (the shell reads the address with useSearchParams, so it sits inside Suspense, as in src/app/read/layout.tsx)
+    // (the shell reads the address with useSearchParams; "/" is built ahead of time, so the shell sits inside Suspense here)
     <Suspense fallback={children}>
       <AppShell>
         <HomePage />

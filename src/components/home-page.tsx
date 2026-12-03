@@ -24,6 +24,7 @@ import { readToday, useGroups, useLastGroupView, type MyGroup } from "@/lib/grou
 import { useMode } from "@/lib/mode";
 import { ModeSwitch, SimpleHeadsUp, TodayCard } from "./today-card";
 import { homeLine } from "@/lib/simple-home";
+import { DIRECTORY_NAME, DIRECTORY_PATH } from "@/lib/directory";
 import { openGroupChat, openJoinWithCode } from "./groups-section";
 import { useGroupsUnread } from "@/lib/group-unread";
 import { SuggestionsTile } from "./home-suggestions";
@@ -326,8 +327,12 @@ export function HomePage() {
       <div className="mx-auto max-w-3xl px-4 py-6 md:px-8 md:py-10">
         <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
           <div className="min-w-0">
-            <h1 className="font-serif text-3xl font-semibold text-ink">{SITE_NAME}</h1>
-            <p className="mt-1 text-muted">{homeLine(library, simple)}</p>
+            {/* (one heading with its line under it, as the server's plain Home: src/app/page.tsx) */}
+            <h1 className="font-serif text-3xl font-semibold text-ink">
+              {SITE_NAME}
+              <span className="sr-only">: </span>
+              <span className="mt-1 block font-sans text-base font-normal text-muted">{homeLine(library, simple)}</span>
+            </h1>
           </div>
           <ModeSwitch />
         </div>
@@ -389,6 +394,9 @@ export function HomePage() {
           <SuggestionsTile className="sm:col-span-2" />
           <Tile icon={<RocketIcon width={18} height={18} />} title="Take the tour" onClick={() => openTour()}>
             A short walk through what you can do here, one step at a time.
+          </Tile>
+          <Tile icon={<LibraryIcon width={18} height={18} />} title={DIRECTORY_NAME} href={DIRECTORY_PATH}>
+            {library ? `Every book on ${SITE_NAME}, shelf by shelf, on one page.` : "Every tradition and every book on the site, on one page."}
           </Tile>
           <Tile icon={<SparkIcon width={18} height={18} />} title="Themes" href={library ? "/themes#library" : "/themes"}>
             {library ? "Story themes across the books: love, war, home, the journey…" : "Big themes across the scriptures, with the passages that speak to them."}

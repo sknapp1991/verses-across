@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { DEFAULT_VERSIONS, getVersion, parseVersionParam, sideOfWork, sortVersions, versionsForWork } from "./catalog";
 import { ORIGINS, SITE_NAME, SITE_NAMES, SITE_SIDE } from "./site";
+import { bookDirectoryHref } from "./directory";
 import type { Chapter, Verse, Version } from "./schema";
 import { chapterPath, joinAbbrs, ogImagePath, parseChapter, seoChapterName, seoVersions, SITE, snippet } from "./seo-shared";
 
@@ -99,7 +100,8 @@ export function chapterJsonLd(work: string, book: string, chapter: string) {
   const ref = parseChapter(work, book, chapter);
   if (!ref) return null;
   const name = seoChapterName(ref.entry, ref.chapter);
-  const bookUrl = `${SITE}${chapterPath({ ...ref, chapter: 1 })}`;
+  // the book's place in "All scriptures" (its own address: chapter 1's would repeat the last crumb on chapter 1)
+  const bookUrl = `${SITE}${bookDirectoryHref(work, book)}`;
   const url = `${SITE}${chapterPath(ref)}`;
   const crumbs = [
     { name: SITE_NAME, item: `${SITE}/` },
@@ -120,7 +122,7 @@ export function chapterJsonLd(work: string, book: string, chapter: string) {
         name,
         isPartOf: { "@type": "WebSite", name: SITE_NAME, url: `${SITE}/` },
         about: { "@type": "Book", name: ref.entry.name, genre: `${ref.entry.religion.name} · ${ref.entry.collection.name}` },
-        inLanguage: seoVersions(work).map((x) => x.language),
+        inLanguage: [...new Set(seoVersions(work).map((x) => x.language))], // KJV and WEB are both "en": once
         isAccessibleForFree: true,
       },
     ],

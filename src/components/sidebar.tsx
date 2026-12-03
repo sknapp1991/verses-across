@@ -22,6 +22,7 @@ import { openPanel, openSettings, openSheet } from "@/lib/ui-store";
 import { openJoinWithCode } from "./groups-section";
 import { accordionNext, chosenFirst, hiddenCount, menuRows, visibleTraditions, type MenuRow } from "@/lib/my-scriptures";
 import { ShowingLine, useMyScriptures } from "./my-scriptures";
+import { DIRECTORY_NAME, DIRECTORY_PATH } from "@/lib/directory";
 import { countLine, flatLayer, forgetForBook, hasLayers, layerCount, layerGroups, layerId, layerLabel, layerOf, layerOpen, soleBook, type Layer } from "@/lib/library-layers";
 
 const norm = (s: string) =>
@@ -599,6 +600,11 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <p className="px-2 pb-2 pt-6 text-xs leading-relaxed text-faint">
             {/* (Simple, a reader in no group: a quiet way to join one with a code; invite links open the card themselves) */}
             {simple && <NoGroupJoin onNavigate={onNavigate} />}
+            {/* every book as a plain list on one page (also how search engines reach them all: docs/seo-plan.md) */}
+            <Link href={DIRECTORY_PATH} onClick={onNavigate} className="underline underline-offset-2 hover:text-muted">
+              {DIRECTORY_NAME}
+            </Link>
+            {" · "}
             <Link href="/themes" onClick={onNavigate} className="underline underline-offset-2 hover:text-muted">
               Themes
             </Link>

@@ -21,21 +21,39 @@
  * Versions: Simple never shortens the saved list (lib/mode-versions.ts; use-reader-state.ts).
  */
 import { getSettings, updateSettings, useSettings, WIDE_QUERY, type UiMode } from "./settings";
-import { useEffect, useRef } from "react";
-import { DEFAULT_VERSIONS, parseVersionParam, setLinkVersions, sortVersions } from "./catalog";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { bareLinkVersions, DEFAULT_VERSIONS, parseVersionParam, plainLinkVersions, setLinkVersions, sortVersions } from "./catalog";
 import { closePanel, getUi, hiddenNow, toast } from "./ui-store";
 import { dropSimpleAddress, simpleLinkVersions } from "./mode-versions";
 import { simpleHides } from "./simple-home";
 import { useGroups } from "./groups";
 
 // Simple mode's chapter links: no ?v= when the one version shown is the first of the full list (catalog.ts readHref).
+// Advanced: no ?v= when the link names exactly what the bare address shows (the saved versions, else the defaults), so
+// nothing changes for the reader and the link is the chapter's main address (docs/seo-plan.md: ?v= copies).
+// Until the page has hydrated, Advanced links follow the server's rule (the defaults, as useSettings' server snapshot
+// gives), so the first client render matches the server's HTML; after it, the saved versions count
+// (useLinkHydration, mounted once in the root layout: src/components/link-hydration.tsx).
+let linksHydrated = false;
 if (typeof window !== "undefined")
   setLinkVersions((work, versions) => {
-    if (!isSimple()) return versions;
+    if (!isSimple() && !linksHydrated) return plainLinkVersions(work, versions);
     const saved = parseVersionParam(work, getSettings().versions[work]?.join(","));
+    if (!isSimple()) return saved.length ? bareLinkVersions(versions, saved) : plainLinkVersions(work, versions);
     const first = saved.length ? saved[0] : sortVersions(DEFAULT_VERSIONS[work] ?? [])[0];
     return simpleLinkVersions(versions, first);
   });
+
+/**
+ * Marks the page hydrated for chapter links (above). A layout effect: it runs in the hydration commit, before the
+ * passive effects where useSyncExternalStore swaps the server snapshot for the saved settings and re-renders, so that
+ * re-render already makes its links with the saved versions.
+ */
+export function useLinkHydration() {
+  useLayoutEffect(() => {
+    linksHydrated = true;
+  }, []);
+}
 
 export type { UiMode };
 

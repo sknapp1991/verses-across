@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { SITE_NAME } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-meta";
 import Link from "next/link";
 import { FeedbackButton } from "@/components/feedback-dialog";
 import { BackLink, PageChrome } from "@/components/page-chrome";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Coming soon",
   description: `What's planned next for ${SITE_NAME}: games and quizzes, a section for children, a path for teachers, reading plans and more.`,
-  alternates: { canonical: "/coming-soon" },
-};
+  path: "/coming-soon",
+});
 
 /**
  * "Coming soon" (a tile on the home page, /read): what's planned, in plain

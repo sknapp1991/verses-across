@@ -4,14 +4,18 @@ import data from "../../../data/bible-differences.json";
 import { permanentRedirect } from "next/navigation";
 import { chapterTitle, findBook, readHref } from "@/lib/catalog";
 import { ORIGINS, SITE_SIDE } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-meta";
 import { BackLink, Fold, PageChrome } from "@/components/page-chrome";
 
-export const metadata: Metadata = {
-  title: "Why Bibles differ: verses some leave out",
+// (title toward how people search for it: docs/seo-plan.md 2.2 #4 and quick win 9)
+export const metadata: Metadata = pageMetadata({
+  title: "Bible verses missing from modern translations (KJV vs modern)",
+  ogTitle: "Why Bibles differ: verses missing from modern translations",
   description:
     "Matthew 17:21, the end of Mark, the woman taken in adultery, 1 John 5:7: the New Testament verses English Bibles print differently, the KJV, WEB and ASV side by side, and why.",
-  alternates: { canonical: "/differences" },
-};
+  path: "/differences",
+  type: "article",
+});
 
 type Verse = { v: string; t: string };
 type Item = {

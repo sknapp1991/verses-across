@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { headers } from "next/headers";
-import { permanentRedirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ReaderFallback, ReaderView } from "@/components/reader";
 import { ChapterSeed } from "@/lib/chapter-store";
 import { chapterJsonLd, chapterMetadata, initialChapters } from "@/lib/seo";
+import { parseChapter } from "@/lib/seo-shared";
 import { sideOfWork } from "@/lib/catalog";
 import { ORIGINS, SITE_NAMES, SITE_SIDE } from "@/lib/site";
 import { MovedAway } from "@/components/moved-away";
@@ -16,11 +17,16 @@ const vOf = (sp: Record<string, string | string[] | undefined>) => (typeof sp.v 
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const [{ work, book, chapter }, sp] = await Promise.all([params, searchParams]);
+  if (!parseChapter(work, book, chapter)) notFound();
   return chapterMetadata(work, book, chapter, vOf(sp));
 }
 
 export default async function ReadPage({ params, searchParams }: Props) {
   const [{ work, book, chapter }, sp] = await Promise.all([params, searchParams]);
+  // A book or chapter that isn't in the library (/read/bible/jhn/99, /read/meqabyan/1/1): a real 404, with the
+  // not-found page (src/app/not-found.tsx), not a "Passage not found" page that answers 200 (docs/seo-plan.md plan #2).
+  // This runs before anything is sent: the reading frame has no Suspense boundary above it (src/app/read/layout.tsx).
+  if (!parseChapter(work, book, chapter)) notFound();
   // A book of the other site (Verses Across / Library Across): send the reader there with their saved data.
   const side = sideOfWork(work);
   if (side !== SITE_SIDE) {

@@ -39,8 +39,10 @@ export type ChapterRef = { work: string; book: string; chapter: number };
 /** Validate route params against the catalog. */
 export function parseChapter(work: string, bookId: string, chapter: string): (ChapterRef & { entry: BookEntry }) | null {
   const entry = findBook(work, bookId);
+  // only the plain form ("3"): "03", "3.0", "+3" or "3e0" are other addresses for the same chapter (a 404, not a copy)
+  if (!entry || !/^[1-9]\d*$/.test(chapter)) return null;
   const n = Number(chapter);
-  if (!entry || !Number.isInteger(n) || n < 1 || n > (entry.chapters ?? 0)) return null;
+  if (n > (entry.chapters ?? 0)) return null;
   return { work, book: bookId, chapter: n, entry };
 }
 
