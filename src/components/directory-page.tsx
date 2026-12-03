@@ -5,14 +5,14 @@
  */
 import Link from "next/link";
 import type { Metadata } from "next";
-import { directory, DIRECTORY_NAME, DIRECTORY_PATH, type DirShelf } from "@/lib/directory";
+import { directory, directoryBookCount, DIRECTORY_NAME, DIRECTORY_PATH, type DirShelf } from "@/lib/directory";
 import { jsonLdHtml, pageMetadata } from "@/lib/page-meta";
 import { SITE_NAME, SITE_ORIGIN, SITE_SIDE } from "@/lib/site";
 import { BackLink, PageChrome } from "./page-chrome";
 
 const LIB = SITE_SIDE === "library";
 const TRADITIONS = directory();
-const BOOKS = TRADITIONS.reduce((n, t) => n + t.books, 0);
+const BOOKS = directoryBookCount(TRADITIONS); // a book on several shelves or traditions once
 const a = "underline underline-offset-2 hover:text-ink";
 
 export const directoryMetadata: Metadata = pageMetadata({
@@ -31,7 +31,7 @@ function Shelf({ s, heading, inSection = false }: { s: DirShelf; heading: boolea
       {s.note && <p className="mt-1 text-xs leading-relaxed text-faint">{s.note}</p>}
       <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
         {s.books.map((b) => (
-          <li key={`${b.work}/${b.book}`}>
+          <li key={`${b.work}/${b.book}`} id={b.anchor} className="scroll-mt-4">
             <Link href={b.href} className="text-accent underline-offset-2 hover:underline">
               {b.name}
             </Link>

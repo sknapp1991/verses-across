@@ -10,7 +10,8 @@
 import { bareLinkVersions, booksOfWork, catalog, DEFAULT_VERSIONS, defaultVersionIds, isLiteratureWork, plainLinkVersions, serverReadHref, sideOfWork, sortVersions } from "../src/lib/catalog";
 import { chapterPath, parseChapter, SITE } from "../src/lib/seo-shared";
 import { PAGE_PARTS, sitemapParts } from "../src/lib/sitemap-parts";
-import { directory } from "../src/lib/directory";
+import { dirBooks, directory, directoryBookCount } from "../src/lib/directory";
+import { chapterJsonLd } from "../src/lib/seo";
 import type { Side } from "../src/lib/site";
 import themes from "../public/themes/index.json";
 import articleIndex from "../public/articles/index.json";
@@ -86,6 +87,11 @@ check("John -1", ok("bible", "jhn", "-1"), false);
 check("John 3.5", ok("bible", "jhn", "3.5"), false);
 check("John abc", ok("bible", "jhn", "abc"), false);
 check("John (empty)", ok("bible", "jhn", ""), false);
+check("John 03 (leading zero)", ok("bible", "jhn", "03"), false);
+check("John +3", ok("bible", "jhn", "+3"), false);
+check("John 3e0", ok("bible", "jhn", "3e0"), false);
+check("John 3.0", ok("bible", "jhn", "3.0"), false);
+check("John ' 3'", ok("bible", "jhn", " 3"), false);
 check("book by name (john)", ok("bible", "john", "3"), false);
 check("upper case", ok("BIBLE", "JHN", "3"), false);
 check("unknown work", ok("nope", "jhn", "1"), false);
@@ -130,6 +136,10 @@ for (const side of ["scriptures", "library"] as Side[]) {
   const readable = catalog.works.filter((w) => sideOfWork(w.id) === side).flatMap((w) => booksOfWork(w.id).map((b) => `${w.id}/${b.id}`));
   check(`${side} directory: every readable book linked`, readable.filter((k) => !linked.has(k)).slice(0, 5), []);
   const anchors = dir.flatMap((t) => [t.anchor, ...t.layers.flatMap((l) => l.groups.flatMap((g) => g.shelves.map((s) => s.anchor)))]);
+  const bookAnchors = dirBooks(dir).filter((b) => b.anchor);
+  check(`${side} directory: one anchor per book`, bookAnchors.length, new Set(readable).size);
+  anchors.push(...bookAnchors.map((b) => b.anchor!));
+  check(`${side} directory: book count counts each book once`, directoryBookCount(dir), linked.size);
   check(`${side} directory: anchors unique`, anchors.length - new Set(anchors).size, 0);
   const hrefs = dir.flatMap((t) => t.layers.flatMap((l) => l.groups.flatMap((g) => g.shelves.flatMap((s) => s.books.map((b) => b.href)))));
   check(`${side} directory: links have no ?v=`, hrefs.filter((h) => h.includes("?")).slice(0, 3), []);
@@ -144,6 +154,17 @@ for (const side of ["scriptures", "library"] as Side[]) {
   const sikh = directory("scriptures").find((t) => t.id === "sikhism")!;
   check("a scripture-only tradition shows no layer label", sikh.layers.map((l) => l.label), [null]);
   check("Genesis 1 link", christianity.layers[0].groups[0].shelves[0].books[0].href, "/read/bible/gen/1");
+}
+
+/* ---- the chapters' structured-data breadcrumb: no two crumbs with one address (chapter 1 too) ---- */
+{
+  const crumbs = (w: string, b: string, c: string) =>
+    (chapterJsonLd(w, b, c)!["@graph"][0] as { itemListElement: { item: string }[] }).itemListElement.map((x) => x.item);
+  const j1 = crumbs("bible", "jhn", "1");
+  check("John 1 crumbs distinct", new Set(j1).size, j1.length);
+  check("John 1 book crumb → the directory", j1[1], `${SITE}/scriptures#b-bible-jhn`);
+  const t1 = crumbs("tao-te-ching", "ttc", "1");
+  check("Tao Te Ching 1 crumbs distinct", new Set(t1).size, t1.length);
 }
 
 console.log(`${passed} passed, ${failed} failed`);

@@ -19,7 +19,8 @@ export const DIRECTORY_PATH = DIRECTORY_PATHS[SITE_SIDE];
 /** Its name in links ("All scriptures" / "All books"). */
 export const DIRECTORY_NAME = SITE_SIDE === "library" ? "All books" : "All scriptures";
 
-export type DirBook = { name: string; href: string; work: string; book: string };
+/** `anchor`: on the book's first place on the page only (ids are unique; the chapters' breadcrumbs link to it). */
+export type DirBook = { name: string; href: string; work: string; book: string; anchor?: string };
 export type DirShelf = { id: string; anchor: string; name: string; note?: string; books: DirBook[] };
 /** One group of shelves: a section (Literature › Fiction; the Ethiopian Orthodox canon) or a single shelf. */
 export type DirGroup = { section?: string; shelves: DirShelf[] };
@@ -30,6 +31,9 @@ export type DirTradition = { id: string; anchor: string; name: string; intro?: s
 /** Anchors on the directory page (the reader's breadcrumb links to them). */
 export const traditionAnchor = (religionId: string) => `t-${religionId}`;
 export const shelfAnchor = (religionId: string, collectionId: string) => `s-${religionId}-${collectionId}`;
+export const bookAnchor = (work: string, book: string) => `b-${work}-${book}`;
+/** A book's place in the directory (the chapters' structured-data breadcrumb: an address of its own, not chapter 1). */
+export const bookDirectoryHref = (work: string, book: string) => `${DIRECTORY_PATH}#${bookAnchor(work, book)}`;
 
 /** A tradition's (or a shelf's) place in the directory. */
 export const directoryHref = (religionId?: string, collectionId?: string) =>
@@ -92,8 +96,23 @@ export function directoryTradition(r: Religion): DirTradition | null {
 
 /** Every tradition (shelf, on Library Across) of a site, in the catalog's order. */
 export function directory(side: Side = SITE_SIDE): DirTradition[] {
-  return catalog.religions
+  const dir = catalog.religions
     .filter((r) => LIBRARY_SHELVES.has(r.id) === (side === "library"))
     .map(directoryTradition)
     .filter((t): t is DirTradition => !!t);
+  // each book's anchor on its first place on the page (a book on several shelves, like 1 Enoch, has one)
+  const seen = new Set<string>();
+  for (const b of dirBooks(dir)) {
+    const key = `${b.work}/${b.book}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    b.anchor = bookAnchor(b.work, b.book);
+  }
+  return dir;
 }
+
+/** Every book link of a directory, in page order (a book on several shelves once per shelf). */
+export const dirBooks = (dir: readonly DirTradition[]) => dir.flatMap((t) => t.layers.flatMap((l) => l.groups.flatMap((g) => g.shelves.flatMap((s) => s.books))));
+
+/** How many different books a directory links (a book on several shelves or traditions counts once). */
+export const directoryBookCount = (dir: readonly DirTradition[]) => new Set(dirBooks(dir).map((b) => `${b.work}/${b.book}`)).size;

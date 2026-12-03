@@ -5,6 +5,7 @@ import { SCRIPTURE_WORK_IDS } from "@/lib/catalog";
 import { SITE_NAME, SITE_ORIGIN, SITE_SIDE, SITE_TAGLINE } from "@/lib/site";
 import { resumeRuleJs } from "@/lib/simple-home";
 import { DomainMove } from "@/components/domain-move";
+import { LinkHydration } from "@/components/link-hydration";
 import { OfflineSupport } from "@/components/offline";
 import { FeedbackHost } from "@/components/feedback-dialog";
 import { CustomColoursHost } from "@/components/custom-colours";
@@ -99,6 +100,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="overflow-hidden">
+        <LinkHydration />
         <DomainMove />
         <OfflineSupport />
         <NavSteps />

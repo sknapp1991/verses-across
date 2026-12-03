@@ -13,7 +13,7 @@ import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const STAMP = path.join(ROOT, ".cache", "pack-stamp");
-const INPUTS = ["data", "scripts", path.join("src", "lib")];
+const INPUTS = ["data", "scripts", path.join("src", "lib"), path.join("public", "themes")]; // public/themes: the theme share pictures (build-theme-og.tsx)
 const SKIP = new Set([path.join(ROOT, "data", "raw")]);
 
 function newest(p) {

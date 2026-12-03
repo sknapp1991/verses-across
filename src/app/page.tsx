@@ -12,7 +12,7 @@ import Link from "next/link";
 import { chapterTitle, DEFAULT_LOCATION, findBook, readHref } from "@/lib/catalog";
 import { SITE_NAME, SITE_SIDE, SITE_TAGLINE } from "@/lib/site";
 import { firstPick, homeLine } from "@/lib/simple-home";
-import { directory, DIRECTORY_NAME, DIRECTORY_PATH, directoryHref } from "@/lib/directory";
+import { directory, directoryBookCount, DIRECTORY_NAME, DIRECTORY_PATH, directoryHref } from "@/lib/directory";
 import { jsonLdHtml, pageMetadata, siteJsonLd } from "@/lib/page-meta";
 import { RootHome } from "@/components/root-home";
 
@@ -20,7 +20,7 @@ const library = SITE_SIDE === "library";
 const start = library ? DEFAULT_LOCATION : firstPick(undefined, "");
 const startTitle = chapterTitle(findBook(start.work, start.book), start.chapter, start.book);
 const TRADITIONS = directory();
-const BOOKS = TRADITIONS.reduce((n, t) => n + t.books, 0);
+const BOOKS = directoryBookCount(TRADITIONS); // a book on several shelves or traditions once
 
 export const metadata: Metadata = {
   ...pageMetadata({ title: SITE_NAME, description: SITE_TAGLINE, path: "/", ogTitle: SITE_NAME }),
