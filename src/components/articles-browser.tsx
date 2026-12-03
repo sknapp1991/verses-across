@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import { depthBadges, VOLUMES, volumeName, type ArticleSummary } from "@/lib/articles";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { VOLUMES, volumeName, type ArticleSummary } from "@/lib/articles";
+import { depthLinks, filterArticles, showingLabel, toggleVolume, volumeStatus } from "@/lib/articles-browse";
 import { setLibraryView, useLibraryView, useReadArticles } from "@/lib/article-study";
 import { isRead, seriesLine, seriesProgress, type ReadMap, type SeriesProgress } from "@/lib/article-reading";
 import { coverSvg } from "@/lib/article-cover";
@@ -23,8 +24,6 @@ export function LibraryViewToggle() {
     </button>
   );
 }
-
-const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 /** The articles landing page: search, filters (volume, tradition, series, has an Extensive depth) and the ten volumes. */
 export function ArticlesBrowser({ articles: published, startHere = [] }: { articles: ArticleSummary[]; startHere?: { slug: string; note?: string }[] }) {
@@ -62,17 +61,22 @@ export function ArticlesBrowser({ articles: published, startHere = [] }: { artic
   const traditions = useMemo(() => [...new Set(articles.flatMap((a) => a.traditions))].sort(), [articles]);
   // series (the Pop culture Bible deep dives, hub 70070689): the filter shows once any listed article is in one
   const allSeries = useMemo(() => [...new Set(articles.flatMap((a) => (a.series ? [a.series] : [])))].sort(), [articles]);
-  const shown = useMemo(() => articles.filter((a) => {
-    if (vol && a.volume !== vol) return false;
-    if (trad && !a.traditions.includes(trad)) return false;
-    if (series && a.series !== series) return false;
-    if (deep && !a.depths.long) return false;
-    if (!q.trim()) return true;
-    const hay = norm([a.title, a.subtitle, a.summary, a.series ?? "", ...a.themes, ...a.traditions, volumeName(a.volume)].join(" "));
-    return norm(q)
-      .split(/\s+/)
-      .every((w) => hay.includes(w));
-  }), [articles, vol, trad, series, deep, q]);
+  const shown = useMemo(() => filterArticles(articles, { q, vol, trad, series, deep }), [articles, vol, trad, series, deep, q]);
+  // a volume chosen from the ten at the bottom: bring the list (and its "Showing" line) into view, focus on that line
+  const showingRef = useRef<HTMLDivElement>(null);
+  const [jump, setJump] = useState(0);
+  useEffect(() => {
+    if (!jump) return;
+    const el = showingRef.current;
+    if (!el) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+    el.focus({ preventScroll: true });
+  }, [jump]);
+  const pickVolume = (n: number) => {
+    setVol((cur) => toggleVolume(cur, n));
+    setJump((j) => j + 1);
+  };
   const count = (n: number) => articles.filter((a) => a.volume === n).length;
   const library = useLibraryView();
   const field = "rounded-lg border border-line bg-panel px-3 py-2 text-sm text-ink";
@@ -155,6 +159,28 @@ export function ArticlesBrowser({ articles: published, startHere = [] }: { artic
         </div>
       )}
 
+      {/* the volume being shown (my brother, Dec 2: "I don't know I am in 1) Pillars"): named, with a way back to all */}
+      {articles.length > 0 && vol > 0 && (
+        <div
+          ref={showingRef}
+          tabIndex={-1}
+          aria-live="polite"
+          className="flex scroll-mt-24 flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-accent/50 bg-accent-soft px-4 py-2 text-sm text-ink outline-none focus-visible:outline-2 focus-visible:outline-accent"
+        >
+          <span>
+            Showing: <span className="font-semibold">{showingLabel(vol)}</span>
+            <span className="text-faint">
+              {" "}
+              · {volumeStatus({ n: vol, name: volumeName(vol) }, count(vol), vol).countLabel}
+              {shown.length !== count(vol) ? ` (${shown.length} match the other filters)` : ""}
+            </span>
+          </span>
+          <button type="button" onClick={() => setVol(0)} className="ml-auto inline-flex min-h-9 items-center gap-1 rounded-lg border border-line bg-panel px-3 py-1 font-medium hover:border-accent focus-visible:outline-2 focus-visible:outline-accent">
+            <span aria-hidden>✕</span> Show all
+          </button>
+        </div>
+      )}
+
       {articles.length > 0 && shown.length > 0 && library ? (
         // the whole page as a bookcase: a shelf per volume, the search above still narrowing it
         <Bookcase articles={shown} current="" wide volumeCounts={Object.fromEntries(VOLUMES.map((v) => [v.n, count(v.n)]))} />
@@ -163,64 +189,111 @@ export function ArticlesBrowser({ articles: published, startHere = [] }: { artic
           <p className="font-serif text-xl text-ink">The first articles are on their way.</p>
           <p className="mt-2 text-sm">Each will come in up to three depths: a short read, a medium one, and an extensive study.</p>
         </section>
+      ) : shown.length === 0 && vol > 0 && count(vol) === 0 ? (
+        // a volume with nothing in it yet: say so, and what it will hold, never a blank space
+        <section className="rounded-2xl border border-dashed border-line bg-panel px-5 py-8 text-center">
+          <p className="font-serif text-xl text-ink">No articles in {volumeName(vol)} yet.</p>
+          <p className="mt-2 text-sm">Coming in this volume: {VOLUMES.find((v) => v.n === vol)?.scope.toLowerCase()}.</p>
+          <button type="button" onClick={() => setVol(0)} className="mt-4 min-h-11 rounded-lg border border-line bg-raised px-4 py-2 text-sm font-medium text-ink hover:border-accent focus-visible:outline-2 focus-visible:outline-accent">
+            See all the articles
+          </button>
+        </section>
       ) : shown.length === 0 ? (
         <p className="text-sm">No article matches. Try fewer words or another volume.</p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2">
           {shown.map((a) => (
-            <li key={a.slug}>
-              <Link href={`/articles/${a.slug}`} className="block h-full overflow-hidden rounded-2xl border border-line bg-panel transition hover:border-ink/40 focus-visible:outline-2 focus-visible:outline-accent motion-reduce:transition-none">
-                {/* the cover (article-cover.ts): a circle per tradition it compares, in the theme's own ground */}
-                <span
-                  aria-hidden
-                  className="block h-16 border-b border-line sm:h-20 [&>svg]:block"
-                  dangerouslySetInnerHTML={{ __html: coverSvg(a, { w: 480, h: 120, ground: "var(--raised)", ring: "var(--line)" }) }}
-                />
-                <div className="p-4">
+            // one card, two kinds of link: the title covers the whole card (its ::after), the depth links sit above it
+            <li key={a.slug} className="relative flex flex-col overflow-hidden rounded-2xl border border-line bg-panel transition hover:border-ink/40 has-[a:focus-visible]:border-accent motion-reduce:transition-none">
+              {/* the cover (article-cover.ts): the volume's motif in the colours of the traditions it compares */}
+              <span
+                aria-hidden
+                className="block h-16 border-b border-line sm:h-20 [&>svg]:block"
+                dangerouslySetInnerHTML={{ __html: coverSvg(a, { w: 560, h: 100, ground: "var(--raised)", ring: "var(--line)" }) }}
+              />
+              <div className="flex flex-1 flex-col p-4">
                 <p className="text-xs uppercase tracking-wide">
                   Volume {a.volume} · {volumeName(a.volume)}
                   {a.series && <span className="ml-2 rounded-full border border-line px-1.5 normal-case tracking-normal">{a.series}</span>}
                   {a.status !== "published" && <span className="ml-2 rounded bg-amber-500/20 px-1.5 text-ink">In review</span>}
                 </p>
-                <p className="mt-1 font-serif text-lg font-semibold text-ink">{a.title}</p>
+                <p className="mt-1 font-serif text-lg font-semibold text-ink">
+                  <Link href={`/articles/${a.slug}`} className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:outline-2 focus-visible:after:outline-accent">
+                    {a.title}
+                  </Link>
+                </p>
                 {/* the hook: the summary, two lines on screen (the whole text stays in the page for search engines) */}
                 <p className="mt-1.5 line-clamp-2 text-sm">{a.summary}</p>
                 <p className="mt-1.5 text-xs text-faint">{a.traditions.slice(0, 4).join(" · ")}{a.traditions.length > 4 ? ` · +${a.traditions.length - 4}` : ""}</p>
                 {seriesBySlug.get(a.slug) && <p className="mt-2 text-xs">{seriesLine(seriesBySlug.get(a.slug)!)}</p>}
-                <p className="mt-3 flex flex-wrap gap-1.5 text-xs">
+                <p className="mt-auto flex flex-wrap items-center gap-1.5 pt-3 text-xs">
                   {isRead(read, a.slug) && (
                     <span className="rounded-full border border-accent/50 bg-accent-soft px-2 py-0.5 text-accent">
                       <span aria-hidden>✓ </span>Read
                     </span>
                   )}
-                  {depthBadges(a).map((b) => (
-                    <span key={b} className="rounded-full border border-line px-2 py-0.5">
-                      {b}
-                    </span>
+                  {/* each depth opens the article at that depth (?depth=; the page's canonical stays the bare article) */}
+                  {depthLinks(a).map((d) => (
+                    <Link
+                      key={d.depth}
+                      href={d.href}
+                      aria-label={`Read ${a.title}: ${d.label}`}
+                      className="relative z-10 inline-flex min-h-8 items-center rounded-full border border-line bg-panel px-2.5 py-0.5 transition hover:border-accent hover:bg-accent-soft hover:text-accent focus-visible:outline-2 focus-visible:outline-accent motion-reduce:transition-none"
+                    >
+                      {d.label}
+                    </Link>
                   ))}
                 </p>
-                </div>
-              </Link>
+              </div>
             </li>
           ))}
         </ul>
       )}
 
       {!library && (
-      <section className="space-y-3">
-        <h2 className="font-serif text-xl font-semibold text-ink">The ten volumes</h2>
+      <section className="space-y-3" aria-labelledby="the-volumes">
+        <h2 id="the-volumes" className="font-serif text-xl font-semibold text-ink">The ten volumes</h2>
+        <p className="text-sm">Choose a volume to see its articles; choose it again (or Show all) to see every one.</p>
         <ol className="grid gap-2 sm:grid-cols-2">
-          {VOLUMES.map((v) => (
-            <li key={v.n} className="rounded-xl border border-line px-4 py-3 text-sm">
-              <button type="button" onClick={() => setVol(v.n)} disabled={!count(v.n)} className="w-full text-left disabled:cursor-default">
-                <span className="font-medium text-ink">
-                  {v.n}. {v.name}
-                </span>
-                <span className="block">{v.scope}</span>
-                <span className="block text-xs">{count(v.n) ? `${count(v.n)} article${count(v.n) > 1 ? "s" : ""}` : "Coming"}</span>
-              </button>
-            </li>
-          ))}
+          {VOLUMES.map((v) => {
+            const st = volumeStatus(v, count(v.n), vol);
+            return (
+              <li key={v.n}>
+                <button
+                  type="button"
+                  onClick={() => pickVolume(v.n)}
+                  aria-pressed={st.selected}
+                  title={st.hint}
+                  className={`group flex h-full min-h-11 w-full flex-col rounded-xl border px-4 py-3 text-left text-sm transition focus-visible:outline-2 focus-visible:outline-accent motion-reduce:transition-none ${
+                    st.selected
+                      ? "border-accent bg-accent-soft"
+                      : st.empty
+                        ? "border-dashed border-line hover:border-faint hover:bg-panel"
+                        : "border-line hover:-translate-y-px hover:border-accent hover:bg-panel hover:shadow-sm motion-reduce:hover:translate-y-0"
+                  }`}
+                >
+                  <span className="flex w-full items-start gap-2">
+                    <span className={`font-medium ${st.empty ? "text-ink/70" : "text-ink"}`}>
+                      {v.n}. {v.name}
+                    </span>
+                    {st.selected && (
+                      <span className="ml-auto shrink-0 rounded-full border border-accent px-2 py-0.5 text-xs font-medium text-accent">
+                        <span aria-hidden>✓ </span>Showing
+                      </span>
+                    )}
+                  </span>
+                  <span className="block">{v.scope}</span>
+                  <span className="mt-0.5 flex w-full flex-wrap items-center justify-between gap-x-2 text-xs">
+                    <span className={st.empty ? "italic text-faint" : ""}>{st.countLabel}</span>
+                    {/* the hover/focus label: what a click will do (on touch the count and the Showing badge carry it) */}
+                    <span aria-hidden className={`text-accent transition-opacity motion-reduce:transition-none ${st.selected ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"}`}>
+                      {st.selected ? "✕ Show all" : st.empty ? "See what's coming →" : `Show ${st.countLabel} →`}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
         </ol>
       </section>
       )}

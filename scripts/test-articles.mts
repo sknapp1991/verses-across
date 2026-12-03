@@ -6,7 +6,9 @@ import { BAR_DOWN_TOLERANCE, BAR_TOP_ZONE, nextBarState, pageOf, pdfAsksAboutAns
 import {
   allSeries, cleanType, DEFAULT_TYPE, findQuote, hookOf, isRead, markId, pdfMineLabel, RESUME_MAX_AGE, resumeId, resumeTarget, seriesKey, seriesLine, seriesOf, seriesProgress, startHere, upNext, withRead, withSpot,
 } from "../src/lib/article-reading";
-import { coverColours, coverSvg, TRADITION_COLOURS } from "../src/lib/article-cover";
+import { coverColours, coverSvg, motifOf, TRADITION_COLOURS, VOLUME_MOTIF } from "../src/lib/article-cover";
+import { depthHref, depthLinks, filterArticles, NO_FILTERS, showingLabel, toggleVolume, volumeStatus } from "../src/lib/articles-browse";
+import { VOLUMES } from "../src/lib/articles";
 import { START_HERE, START_HERE_NOTE } from "../src/lib/articles-start-here";
 import type { ArticleSummary } from "../src/lib/articles";
 let pass = 0, fail = 0;
@@ -160,6 +162,51 @@ check("cover: same article, same picture", svg, coverSvg({ slug: "worship", trad
 const tallSvg = coverSvg({ slug: "truth-part-1", traditions: ["Judaism", "Christianity", "Islam", "Hinduism"] }, { w: 480, h: 630, ground: "#fff", ring: "#eee", px: true });
 const circles = [...tallSvg.matchAll(/cx="([\d.-]+)" cy="([\d.-]+)" r="([\d.]+)" style="fill:#/g)].map((m) => m.slice(1).map(Number));
 check("cover: every circle on the picture", circles.every(([x, y, r]) => x - r >= 0 && x + r <= 480 && y - r >= 0 && y + r <= 630), true);
+
+/* ---------- the landing page: the ten volumes, the filters, the depth links (articles-browse.ts) ---------- */
+const vlib = [A("p1", "Pillar one"), A("p2", "Pillar two", { volume: 1, traditions: ["Islam"] }), A("f1", "Flora one", { volume: 3, depths: { short: { words: 500, minutes: 3 }, long: { words: 9000, minutes: 40 } } })];
+check("volume: choose one", toggleVolume(0, 3), 3);
+check("volume: choose another", toggleVolume(3, 1), 1);
+check("volume: the same again shows all", toggleVolume(3, 3), 0);
+check("filter: a volume", filterArticles(vlib, { ...NO_FILTERS, vol: 1 }).map((a) => a.slug), ["p1", "p2"]);
+check("filter: all volumes", filterArticles(vlib, NO_FILTERS).length, 3);
+check("filter: an empty volume shows nothing", filterArticles(vlib, { ...NO_FILTERS, vol: 2 }), []);
+check("filter: volume and tradition", filterArticles(vlib, { ...NO_FILTERS, vol: 1, trad: "Islam" }).map((a) => a.slug), ["p2"]);
+check("filter: has an Extensive read", filterArticles(vlib, { ...NO_FILTERS, deep: true }).map((a) => a.slug), ["f1"]);
+check("filter: search by the volume's name, any case and accent", filterArticles(vlib, { ...NO_FILTERS, q: "  FLÓRA " }).map((a) => a.slug), ["f1"]);
+const pillarsV = VOLUMES[0];
+check("volume status: some articles", volumeStatus(pillarsV, 7, 0), { empty: false, selected: false, countLabel: "7 articles", hint: "Show Pillars of the Soul (7 articles)" });
+check("volume status: one article", volumeStatus(pillarsV, 1, 0).countLabel, "1 article");
+check("volume status: chosen", volumeStatus(pillarsV, 7, 1).selected && volumeStatus(pillarsV, 7, 1).hint.includes("Click to show all"), true);
+check("volume status: empty says coming soon", volumeStatus(VOLUMES[1], 0, 0), { empty: true, selected: false, countLabel: "Coming soon", hint: "The Sacred Bestiary: no articles yet, coming soon" });
+check("showing line", showingLabel(1), "Volume 1 · Pillars of the Soul");
+check("depth link", depthHref("worship", "long"), "/articles/worship?depth=long");
+check("depth links: only the depths it has, in order", depthLinks(vlib[2]), [
+  { depth: "short", label: "Short · 3 min", href: "/articles/f1?depth=short" },
+  { depth: "long", label: "Extensive · 40 min", href: "/articles/f1?depth=long" },
+]);
+// the depth links are safe for search engines only while the article page's canonical stays the bare article
+const slugPage = readFileSync(new URL("../src/app/articles/[slug]/page.tsx", import.meta.url), "utf8");
+check("depth links: the article's canonical has no ?depth", /canonical: `\/articles\/\$\{a\.slug\}`/.test(slugPage), true);
+const reader = readFileSync(new URL("../src/components/article-reader.tsx", import.meta.url), "utf8");
+check("depth links: the reader reads ?depth=", reader.includes('.get("depth")'), true);
+
+/* ---------- covers: a motif per volume, a variation per article ---------- */
+const opts = { w: 560, h: 100, ground: "var(--raised)", ring: "var(--line)" };
+const tr3 = ["Judaism", "Christianity", "Islam"];
+check("cover: every volume has its own motif", new Set(VOLUMES.map((v) => VOLUME_MOTIF[v.n])).size, 10);
+check("cover: no volume, circles", motifOf(undefined), "circles");
+for (const v of VOLUMES) {
+  const one = coverSvg({ slug: "same-slug", traditions: tr3, volume: v.n }, opts);
+  check(`cover v${v.n}: the same slug, the same SVG`, one, coverSvg({ slug: "same-slug", traditions: tr3, volume: v.n }, opts));
+  const others = ["other-slug", "a-third", "x"].map((s) => coverSvg({ slug: s, traditions: tr3, volume: v.n }, opts));
+  check(`cover v${v.n}: different slugs, different SVGs`, others.every((o) => o !== one) && new Set(others).size === 3, true);
+  check(`cover v${v.n}: only the traditions' colours and the theme's`, [...one.matchAll(/#[0-9a-f]{6}/gi)].every((m) => coverColours(tr3).includes(m[0])), true);
+  check(`cover v${v.n}: small, no fetches`, one.length < 9000 && !/href=|https?:\/\/(?!www\.w3\.org)/.test(one), true);
+  check(`cover v${v.n}: the share picture is deterministic too`, coverSvg({ slug: "s", traditions: tr3, volume: v.n }, { w: 480, h: 630, ground: "#fff", ring: "#eee", px: true }), coverSvg({ slug: "s", traditions: tr3, volume: v.n }, { w: 480, h: 630, ground: "#fff", ring: "#eee", px: true }));
+}
+check("cover: volumes differ for one slug", new Set(VOLUMES.map((v) => coverSvg({ slug: "worship", traditions: tr3, volume: v.n }, opts))).size, 10);
+check("cover: no NaN anywhere", VOLUMES.every((v) => [1, 2, 3, 4].every((n) => !coverSvg({ slug: `n${n}`, traditions: tr3.slice(0, n), volume: v.n }, opts).includes("NaN"))), true);
 
 console.log(`${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

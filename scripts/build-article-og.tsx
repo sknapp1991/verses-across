@@ -2,8 +2,8 @@
  * Share pictures for the articles (docs/articles-review.md, 9; docs/seo-plan.md: articles had no og:image): one
  * 1200×630 PNG per article in public/articles/index.json, made at build time into public/og/articles/<slug>.png
  * (git-ignored, like the books' pictures from build-og.tsx). The picture is the article's cover (src/lib/article-cover.ts:
- * a circle per tradition it compares) beside its title. Static files: no image rendering on the server, no image
- * services, nothing fetched.
+ * its volume's motif in the colours of the traditions it compares, varied by slug) beside its title. Static files: no
+ * image rendering on the server, no image services, nothing fetched.
  *
  * Runs in `npm run pack` (prebuild) and `npm run og`, after build-og.tsx (which clears public/og/ when it redraws).
  * Skips work when the articles, the cover and this script haven't changed since the last run.
