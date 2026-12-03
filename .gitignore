@@ -100,3 +100,9 @@ __pycache__/
 
 # Roadmap page build (published as an Artifact)
 /.cache-roadmap/
+
+# Batch B commentaries (scripts/import-commentaries.mts): large, and MHC/JFB are CCEL's edition (no republishing)
+/data/commentary/mhc/
+/data/commentary/jfb/
+/data/commentary/clarke/
+/data/commentary/barnes/

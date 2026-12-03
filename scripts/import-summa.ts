@@ -44,7 +44,7 @@ const ARTS = /\((?:(?:in\s+)?([A-Za-z]+|\d+)\s+articles?|Question \d+)\)\.?\s*$/
 const ART_HEAD = /^>?\s*(?:([A-Z]+) )?ARTICLE\b/;
 
 const SMALL = new Set(["a", "an", "the", "and", "or", "nor", "but", "of", "in", "on", "to", "by", "for", "with", "from", "as", "at", "into", "upon", "whether", "is", "be"]);
-function titleCase(s: string) {
+export function titleCase(s: string) {
   return s
     .toLowerCase()
     .split(/(\s+)/)

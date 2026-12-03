@@ -59,6 +59,8 @@
     { "id": "enuma-elish", "name": "Enuma Elish (The Seven Tablets of Creation)", "versification": "enuma-elish" },
     { "id": "hammurabi", "name": "The Code of Hammurabi", "versification": "hammurabi" },
     { "id": "ptahhotep", "name": "The Instruction of Ptah-hotep", "versification": "ptahhotep" },
+    { "id": "egypt-hittite-treaty", "name": "The Treaty between Rameses II and the Hittites", "versification": "egypt-hittite-treaty" },
+    { "id": "mesha-stele", "name": "The Moabite Stone (Mesha Stele)", "versification": "mesha-stele" },
     { "id": "shu-king", "name": "The Shu King (Book of History)", "versification": "shu-king" },
     { "id": "shih-king", "name": "The Shih King (Book of Poetry)", "versification": "shih-king" },
     { "id": "hsiao-king", "name": "The Hsiao King (Classic of Filial Piety)", "versification": "hsiao-king" },
@@ -123,6 +125,7 @@
     { "id": "perpetual-peace", "name": "Perpetual Peace", "versification": "perpetual-peace" },
     { "id": "nihongi", "name": "Nihongi (Nihon Shoki)", "versification": "nihongi" },
     { "id": "apostolic-fathers", "name": "The Apostolic Fathers", "versification": "apostolic-fathers" },
+    { "id": "ante-nicene-fathers", "name": "The Ante-Nicene Fathers", "versification": "ante-nicene-fathers" },
     { "id": "pistis-sophia", "name": "Pistis Sophia", "versification": "pistis-sophia" },
     { "id": "summa", "name": "Summa Theologiae", "versification": "summa" },
     { "id": "baltimore-catechism", "name": "The Baltimore Catechism", "versification": "baltimore-catechism" },
@@ -528,6 +531,16 @@
       "license": "Public Domain", "licenseNote": "Sutra text only; Johnston's commentary is not included.",
       "attribution": "Translated by Charles Johnston (1912), public domain, Project Gutenberg #2526.",
       "sourceUrl": "https://www.gutenberg.org/ebooks/2526",
+      "licensed": false, "versification": "ys"
+    },
+    {
+      "id": "vivekananda", "work": "yoga-sutras", "abbr": "Vivekananda", "name": "Patanjali's Yoga Aphorisms (Swami Vivekananda)",
+      "language": "en", "kind": "native", "dir": "ltr", "year": 1896,
+      "yearNote": "Raja Yoga, part 2 (London and New York, 1896)",
+      "translator": "Swami Vivekananda",
+      "license": "Public Domain", "licenseNote": "The aphorisms in Vivekananda's own translation and numbering (51 + 55 + 56 + 33; his chapters III and IV are numbered a little differently from Johnston's, so a few verses do not line up). His commentary is kept apart, not shown as the text. From a 2014 e-book of the Wikisource transcription (Swami Vivekananda Quotes, CC BY 4.0) on the Internet Archive; the Devanagari lines, unreadable there, are left out. 1:3 is as the e-book has it; its parenthesis ('After all waves have finished. This is nothing to take with concentration') looks like a later reader's remark and should be checked against a scan of the 1896 book.",
+      "attribution": "Patanjali's Yoga Aphorisms, translated by Swami Vivekananda (Raja Yoga, 1896), public domain; text from the e-book by Swami Vivekananda Quotes (Wikisource transcription, CC BY 4.0), Internet Archive RajaYogaAndPatanjalisYogaAphorisms.",
+      "sourceUrl": "https://archive.org/details/RajaYogaAndPatanjalisYogaAphorisms",
       "licensed": false, "versification": "ys"
     },
     {
@@ -2308,6 +2321,26 @@
       "versification": "hammurabi"
     },
     {
+      "id": "goodwin", "work": "egypt-hittite-treaty", "abbr": "Goodwin", "name": "Treaty of Peace between Rameses II and the Hittites (C. W. Goodwin)",
+      "language": "en", "kind": "native", "dir": "ltr", "year": 1875,
+      "yearNote": "Records of the Past, vol. IV (London, Samuel Bagster and Sons, 1875), pp. 25-32",
+      "translator": "C. W. Goodwin",
+      "license": "Public Domain", "licenseNote": "One verse per line of the inscription, numbered as Goodwin numbers them; his dots mark lost words, and his own note on lines 20-21 (nearly erased) stands for them. S. Birch's introduction and the footnotes are left out. From the Internet Archive's OCR of the volume.",
+      "attribution": "Treaty of Peace between Rameses II and the Hittites, translated by C. W. Goodwin, in Records of the Past, vol. IV (1875), public domain; Internet Archive recordsofthepast04unknuoft.",
+      "sourceUrl": "https://archive.org/details/recordsofthepast04unknuoft",
+      "licensed": false, "versification": "egypt-hittite-treaty"
+    },
+    {
+      "id": "ginsburg", "work": "mesha-stele", "abbr": "Ginsburg", "name": "The Moabite Stone (Christian D. Ginsburg)",
+      "language": "en", "kind": "native", "dir": "ltr", "year": 1871,
+      "yearNote": "Ginsburg's The Moabite Stone, 2nd ed. (1871), as reprinted in Records of the Past, vol. XI (1878), pp. 163-168",
+      "translator": "Christian D. Ginsburg",
+      "license": "Public Domain", "licenseNote": "One verse per line of the stone (34 lines), as Ginsburg prints them, so a word the stone breaks between lines stays broken (\"reign- / ed\"); his brackets mark letters restored from the squeezes. The introduction and footnotes are left out. From the Internet Archive's OCR of the volume.",
+      "attribution": "The Moabite Stone, translated by Christian D. Ginsburg, in Records of the Past, vol. XI (1878), public domain; Internet Archive recordsofpastbei11unse.",
+      "sourceUrl": "https://archive.org/details/recordsofpastbei11unse",
+      "licensed": false, "versification": "mesha-stele"
+    },
+    {
       "id": "gunn",
       "work": "ptahhotep",
       "abbr": "Gunn",
@@ -2701,6 +2734,24 @@
       "versification": "apostolic-fathers"
     },
     {
+      "id": "anf",
+      "work": "ante-nicene-fathers",
+      "abbr": "ANF",
+      "name": "The Ante-Nicene Fathers (Roberts, Donaldson & Coxe)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1885,
+      "yearNote": "American edition, ed. A. Roberts, J. Donaldson and A. C. Coxe (Buffalo, 1885-86): vols. I, III and VII",
+      "translator": "Various, as Wikisource credits them: Sydney Thelwall (Tertullian's Apology), Peter Holmes (Tertullian's Prescription and Against Marcion); Justin, Irenaeus and the Didache are credited to the series (Philip Schaff et al.)",
+      "license": "Public Domain",
+      "licenseNote": "Justin Martyr's two Apologies and Dialogue with Trypho, Irenaeus's Against Heresies (Books I-V), Tertullian's Apology, Prescription against Heretics and Five Books against Marcion, and the Didache. Chapter = the edition's chapter, with its summary as the title; verse = paragraph (Irenaeus's and the Didache's own numbered sections). From Wikisource's transcription; footnotes, the editors' introductions and the 'Elucidations' left out; Irenaeus's preface to each book is the note of its first chapter.",
+      "attribution": "The Ante-Nicene Fathers, ed. Alexander Roberts, James Donaldson and A. Cleveland Coxe (1885-86), public domain; transcription from Wikisource (Ante-Nicene Fathers, Volumes I, III and VII).",
+      "sourceUrl": "https://en.wikisource.org/wiki/Ante-Nicene_Fathers",
+      "licensed": false,
+      "versification": "ante-nicene-fathers"
+    },
+    {
       "id": "ancl-longer",
       "work": "apostolic-fathers",
       "abbr": "Ignatius, longer form",
@@ -2765,8 +2816,8 @@
       "yearNote": "The e-text's header: \"Summa Theologica, Part I (Prima Pars) … From the Complete American Edition\", translated by the Fathers of the English Dominican Province (Benziger Brothers); it gives no year. The translation was first published in 1911-25 (2nd revised edition 1920-22).",
       "translator": "Fathers of the English Dominican Province",
       "license": "Public Domain (US)",
-      "licenseNote": "Public domain in the US: the English Dominican translation was first published in 1911-25, before 1931; Benziger's Complete American Edition reprints it. The First Part, the First and Second Parts of the Second Part, and the Third Part (to Q. 90, where Aquinas stopped); the Supplement is not included yet. Chapter = Question (its title, with its list of points as the chapter note); verse = Article: its title, then the objections, 'On the contrary', 'I answer that' and the replies, one paragraph a line. The footnotes, the editors' notes and the treatise headings are left out; the e-text's corrections from the Latin in brackets are kept.",
-      "attribution": "Thomas Aquinas, Summa Theologica, translated by the Fathers of the English Dominican Province (2nd revised ed., London 1920-22; Benziger Brothers), public domain in the US; Project Gutenberg #17611, #17897, #18755 and #19950.",
+      "licenseNote": "Public domain in the US: the English Dominican translation was first published in 1911-25, before 1931; Benziger's Complete American Edition reprints it. The First Part, the First and Second Parts of the Second Part, and the Third Part (to Q. 90, where Aquinas stopped); and the Supplement (QQ. 1-99, compiled after his death from his Commentary on the Sentences), from Wikisource's transcription, where three articles without a heading (Supp. Q. 28 a. 3, Q. 55 a. 10, Q. 79 a. 1) take their titles from the question's list of points. Chapter = Question (its title, with its list of points as the chapter note); verse = Article: its title, then the objections, 'On the contrary', 'I answer that' and the replies, one paragraph a line. The footnotes, the editors' notes and the treatise headings are left out; the e-text's corrections from the Latin in brackets are kept.",
+      "attribution": "Thomas Aquinas, Summa Theologica, translated by the Fathers of the English Dominican Province (2nd revised ed., London 1920-22; Benziger Brothers), public domain in the US; Project Gutenberg #17611, #17897, #18755 and #19950; the Supplement from Wikisource (Summa Theologiae/Supplement to the Third Part).",
       "sourceUrl": "https://www.gutenberg.org/ebooks/17611",
       "licensed": false,
       "versification": "summa"
@@ -3025,7 +3076,23 @@
             { "id": "hermas-visions", "name": "The Shepherd of Hermas: Visions", "work": "apostolic-fathers", "chapters": 5, "chapterName": "Hermas, Vision" },
             { "id": "hermas-commandments", "name": "The Shepherd of Hermas: Commandments", "work": "apostolic-fathers", "chapters": 12, "chapterName": "Hermas, Commandment" },
             { "id": "hermas-similitudes", "name": "The Shepherd of Hermas: Similitudes", "work": "apostolic-fathers", "chapters": 10, "chapterName": "Hermas, Similitude" },
-            { "id": "papias", "name": "Fragments of Papias", "work": "apostolic-fathers", "chapters": 10, "chapterName": "Papias, Fragment" }
+            { "id": "papias", "name": "Fragments of Papias", "work": "apostolic-fathers", "chapters": 10, "chapterName": "Papias, Fragment" },
+            { "id": "didache", "name": "The Didache (The Teaching of the Twelve Apostles)", "work": "ante-nicene-fathers", "chapters": 16, "chapterName": "Didache" },
+            { "id": "justin-1-apology", "name": "Justin Martyr, First Apology", "work": "ante-nicene-fathers", "chapters": 68, "chapterName": "Justin, First Apology" },
+            { "id": "justin-2-apology", "name": "Justin Martyr, Second Apology", "work": "ante-nicene-fathers", "chapters": 15, "chapterName": "Justin, Second Apology" },
+            { "id": "justin-trypho", "name": "Justin Martyr, Dialogue with Trypho", "work": "ante-nicene-fathers", "chapters": 142, "chapterName": "Justin, Trypho" },
+            { "id": "irenaeus-1", "name": "Irenaeus, Against Heresies, Book I", "work": "ante-nicene-fathers", "chapters": 31, "chapterName": "Irenaeus, Against Heresies I" },
+            { "id": "irenaeus-2", "name": "Irenaeus, Against Heresies, Book II", "work": "ante-nicene-fathers", "chapters": 35, "chapterName": "Irenaeus, Against Heresies II" },
+            { "id": "irenaeus-3", "name": "Irenaeus, Against Heresies, Book III", "work": "ante-nicene-fathers", "chapters": 25, "chapterName": "Irenaeus, Against Heresies III" },
+            { "id": "irenaeus-4", "name": "Irenaeus, Against Heresies, Book IV", "work": "ante-nicene-fathers", "chapters": 41, "chapterName": "Irenaeus, Against Heresies IV" },
+            { "id": "irenaeus-5", "name": "Irenaeus, Against Heresies, Book V", "work": "ante-nicene-fathers", "chapters": 36, "chapterName": "Irenaeus, Against Heresies V" },
+            { "id": "tertullian-apology", "name": "Tertullian, Apology", "work": "ante-nicene-fathers", "chapters": 50, "chapterName": "Tertullian, Apology" },
+            { "id": "tertullian-prescription", "name": "Tertullian, The Prescription against Heretics", "work": "ante-nicene-fathers", "chapters": 44, "chapterName": "Tertullian, Prescription" },
+            { "id": "tertullian-marcion-1", "name": "Tertullian, Against Marcion, Book I", "work": "ante-nicene-fathers", "chapters": 29, "chapterName": "Tertullian, Against Marcion I" },
+            { "id": "tertullian-marcion-2", "name": "Tertullian, Against Marcion, Book II", "work": "ante-nicene-fathers", "chapters": 29, "chapterName": "Tertullian, Against Marcion II" },
+            { "id": "tertullian-marcion-3", "name": "Tertullian, Against Marcion, Book III", "work": "ante-nicene-fathers", "chapters": 24, "chapterName": "Tertullian, Against Marcion III" },
+            { "id": "tertullian-marcion-4", "name": "Tertullian, Against Marcion, Book IV", "work": "ante-nicene-fathers", "chapters": 43, "chapterName": "Tertullian, Against Marcion IV" },
+            { "id": "tertullian-marcion-5", "name": "Tertullian, Against Marcion, Book V", "work": "ante-nicene-fathers", "chapters": 21, "chapterName": "Tertullian, Against Marcion V" }
           ]
         },
         { "id": "christian-classics", "name": "Christian Classics", "layer": "teaching", "items": [
@@ -3046,6 +3113,7 @@
             { "id": "summa-1-2", "name": "Aquinas, Summa Theologiae, First Part of the Second Part", "work": "summa", "chapters": 114, "chapterName": "Summa I-II, Question" },
             { "id": "summa-2-2", "name": "Aquinas, Summa Theologiae, Second Part of the Second Part", "work": "summa", "chapters": 189, "chapterName": "Summa II-II, Question" },
             { "id": "summa-3", "name": "Aquinas, Summa Theologiae, Third Part", "work": "summa", "chapters": 90, "chapterName": "Summa III, Question" },
+            { "id": "summa-supp", "name": "Aquinas, Summa Theologiae, Supplement to the Third Part", "work": "summa", "chapters": 99, "chapterName": "Summa Supplement, Question" },
             { "id": "no-1", "name": "The Baltimore Catechism No. 1", "work": "baltimore-catechism", "chapters": 33, "chapterName": "Baltimore Catechism No. 1, Lesson" },
             { "id": "no-2", "name": "The Baltimore Catechism No. 2", "work": "baltimore-catechism", "chapters": 37, "chapterName": "Baltimore Catechism No. 2, Lesson" },
             { "id": "no-3", "name": "The Baltimore Catechism No. 3", "work": "baltimore-catechism", "chapters": 38, "chapterName": "Baltimore Catechism No. 3, Lesson" },
@@ -4032,7 +4100,16 @@
           "layer": "scripture",
           "items": [
             { "id": "book-of-the-dead", "name": "The Book of the Dead", "work": "book-of-the-dead", "chapters": 186, "chapterName": "Chapter" },
-            { "id": "ptahhotep", "name": "The Instruction of Ptah-hotep", "work": "ptahhotep", "chapters": 3, "chapterName": "Instruction" }
+            { "id": "ptahhotep", "name": "The Instruction of Ptah-hotep", "work": "ptahhotep", "chapters": 3, "chapterName": "Instruction" },
+            { "id": "egypt-hittite-treaty", "name": "The Treaty between Rameses II and the Hittites", "work": "egypt-hittite-treaty", "chapters": 1, "chapterName": "Inscription", "note": "The peace treaty of about 1259 BC, from the wall of the temple at Karnak; verse = line of the inscription." }
+          ]
+        },
+        {
+          "id": "levant",
+          "name": "Moab and Canaan",
+          "layer": "scripture",
+          "items": [
+            { "id": "mesha-stele", "name": "The Moabite Stone (Mesha Stele)", "work": "mesha-stele", "chapters": 1, "chapterName": "Inscription", "note": "King Mesha of Moab's own account (about 840 BC) of the revolt told in 2 Kings 3; verse = line of the stone." }
           ]
         },
         {

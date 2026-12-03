@@ -17,6 +17,13 @@ or released as PD/CC0/CC BY/CC BY-SA/MIT. Anything else is flagged.
 images of archive.org cu31924096083336 (66 places, `scripts/lib/didascalia-retyped.ts`) and the book is back in the
 catalog under *Broader New Testament*.
 
+**Batch B (Dec 3 2026, B1-B10; B11 not part of it):** on the site: Summa Supplement (B2), Ante-Nicene Fathers
+(B3: Didache, Justin's Apologies and Trypho, Irenaeus I-V, Tertullian's Apology, Prescription, Against Marcion I-V),
+Vivekananda's Yoga Sutras (B7), the Rameses-Hittite treaty and the Moabite Stone (B10). Data only: the four
+commentaries MHC, JFB, Clarke, Barnes (B1, `data/commentary/<id>/`, local and git-ignored) and Vivekananda's commentary. Held (reasons in
+LICENSES.md "Batch B texts"): Swete LXX (OCR, CC BY-SA), Trent (the scan is the 1934 edition), Telang and Besant-Das,
+Müller's Dhammapada, Fragments of a Faith Forgotten (OCR), Palmer's Qur'an (needs a verse alignment).
+
 ---
 
 ## 1. Inventory

@@ -91,7 +91,8 @@ class Blocks(HTMLParser):
 
 
 def convert(path):
-    t = json.load(open(path, encoding="utf-8"))["parse"]["text"]
+    j = json.load(open(path, encoding="utf-8"))
+    t = j["parse"]["text"] if "parse" in j else j["html"]  # the API's answer, or {"title", "revid", "html"} (batch B)
     if isinstance(t, dict):  # the API's older format: {"*": html}
         t = t["*"]
     p = Blocks()

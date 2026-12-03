@@ -697,6 +697,85 @@ footnote markers are left out; each version's note in `data/catalog.json` says h
 Held back (imported, not on the site): the Orphic Hymns (Taylor 1792; the scan's OCR is too garbled) and the
 Bundahishn (West, SBE 5; to be re-sourced from a scan of the book instead of an edited e-text with no licence).
 
+## Batch B texts (added Dec 3 2026)
+
+Downloaded with Skylar's OK (batch B of `docs/texts-to-add.md`) from the CrossWire Bible Society, the Internet
+Archive, Wikisource (MediaWiki API, one request every few seconds) and GitHub. All public domain in the US (published
+before 1931) unless noted.
+
+### Classic Bible commentaries (local data only, not in the repo; `scripts/import-commentaries.mts`)
+
+From the CrossWire Bible Society's SWORD modules (https://www.crosswire.org/sword/modules/, each module's
+Distribution License: "Public Domain"). Output: `data/commentary/<id>/<book>.json` (notes keyed to KJV verses by the
+module's own verse index; book prefaces and introductions as `intro`; footnotes left out). These four folders are
+git-ignored and not committed: they are large (~79 MB), and for MHC and JFB a public repo would count as
+republishing CCEL's edition. Re-create them locally with the import script.
+
+- **mhc**: Matthew Henry, *An Exposition of the Old and New Testaments* (the "Complete Commentary", 1706-21;
+  Romans to Revelation finished by other ministers after his death). SWORD module MHC 2.2, whose text comes from the
+  Christian Classics Ethereal Library's edition (with Logos Research's help). As for the Concise Commentary below,
+  CCEL's site terms ask permission to republish its editions: only the plain text is used, and a page showing it
+  should credit "text from the Christian Classics Ethereal Library's transcription (ccel.org)". The KJV text Henry
+  prints before each section is left out.
+- **jfb**: Robert Jamieson, A. R. Fausset and David Brown, *Commentary Critical and Explanatory on the Whole Bible*
+  (1871). SWORD module JFB 3.0, text from CCEL's plain-text edition (same credit as above). The 1990s e-text
+  editor's notes and address at the end of the Genesis introduction are left out.
+- **clarke**: Adam Clarke, *The Holy Bible ... with a Commentary and Critical Notes* (1810-26). SWORD module Clarke
+  2.0 (2021), Distribution License "Public Domain", TextSource
+  https://en.wikisource.org/wiki/Commentary_and_critical_notes_on_the_Bible; its history note says the old module's
+  source was lost and the 2.0 text was rebuilt from the sacred-texts.com / Wikisource copy (not from CCEL).
+  Wikisource's own edits are CC BY-SA 4.0, so credit Wikisource if it is ever shown.
+- **barnes**: Albert Barnes, *Notes on the New Testament* (1834-85), New Testament only. SWORD module Barnes 1.1
+  (2002, ThML), Distribution License "Public Domain"; its .conf names no text source. Barnes's "No specific Barnes
+  text on this verse" stand-ins are dropped; their cross references are kept.
+
+### Texts on the site (`scripts/import-batch-b-wiki.ts`)
+
+- **Summa Theologiae, Supplement to the Third Part (QQ. 1-99)** — Fathers of the English Dominican Province (first
+  published 1922 in the series begun in 1911), from Wikisource's transcription ("Summa Theologiae/Supplement to the
+  Third Part"; Wikisource text CC BY-SA 4.0 for its edits, the translation itself public domain in the US). Added as
+  the fifth part of the existing Summa version. Footnotes left out.
+- **The Ante-Nicene Fathers** (American edition, ed. A. Roberts, J. Donaldson and A. C. Coxe, 1885-86; public
+  domain), from Wikisource's transcription ("Ante-Nicene Fathers/Volume I", "/Volume III", "/Volume VII"): Justin
+  Martyr's First and Second Apologies and Dialogue with Trypho, Irenaeus's Against Heresies I-V, Tertullian's
+  Apology, Prescription against Heretics and Five Books against Marcion, and the Didache. Footnotes, the editors'
+  introductions and "Elucidations" left out; one duplicated chapter on the Trypho page (116) kept once.
+
+### Texts on the site (`scripts/import-ia-batch-b.ts`)
+
+- **Yoga Sutras, Vivekananda** — Patanjali's Yoga Aphorisms in Swami Vivekananda's translation, *Raja Yoga* part 2
+  (1896), public domain. Text from the Internet Archive item `RajaYogaAndPatanjalisYogaAphorisms`, a 2014 e-book of
+  the Wikisource transcription published by "Swami Vivekananda Quotes" under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Changed: page furniture and the unreadable Devanagari lines left
+  out. 1:3 is kept as the e-book has it, although its parenthesis looks like a later reader's remark; to be checked
+  against a scan of the 1896 book. His commentary on each
+  aphorism is kept as data in `data/commentary/vivekananda-ys/ys.json` (same shape as the Bible commentaries above),
+  not shown as the text.
+- **The Treaty between Rameses II and the Hittites** — tr. C. W. Goodwin, *Records of the Past* vol. IV (Society of
+  Biblical Archaeology, ed. S. Birch, 1875), Internet Archive `recordsofthepast04unknuoft`, OCR corrected. One verse
+  per line of the inscription; Birch's introduction and the footnotes left out.
+- **The Moabite Stone (Mesha Stele)** — tr. Christian D. Ginsburg (1871), reprinted in *Records of the Past* vol. XI
+  (1878), Internet Archive `recordsofpastbei11unse`, OCR corrected. One verse per line of the stone; introduction and
+  footnotes left out.
+
+### Held back (downloaded, not on the site)
+
+- **Swete's Septuagint** (B9; `scripts/import-swete.mts`, map in `data/versification/swete.json`): the First1KGreek
+  text is uncorrected OCR (Latin letters and chapter numerals in ~450 verses, truncated verses such as Exodus 20:1
+  "XX"), Ecclesiastes is missing, and its licence is CC BY-SA 4.0 (attribution and share-alike), not MIT.
+- **Catechism of the Council of Trent** (B4): the Internet Archive scan is the 1934 second revised edition
+  ("Copyright, 1934, by Joseph F. Wagner"), not the 1923 first edition; a renewal check is needed before use.
+- **Telang's Bhagavadgita** and **Besant & Das** (B6): Telang's SBE transliterations come out garbled in every proper
+  name ("Pa;/^avas", "Ar^ma"); in Besant & Das the Devanagari and word-for-word lines are OCR noise and fewer than
+  half the verse numbers are readable.
+- **Müller's Dhammapada** (B7): the OCR loses verse numbers and page order (verse 15 breaks off, verse 16's opening is
+  missing) with the notes interleaved.
+- **Fragments of a Faith Forgotten** (B8): Mead's marginal side-headings are merged into the text lines ("The Name
+  immediately apparent … Therapeut, called"), and the Greek is garbled.
+- **Palmer's Qur'an** (B5): not imported yet. Both Internet Archive files are SBE vol. 9 (suras 17-114), so suras
+  1-16 exist only on Wikisource, whose 65 suras are unnumbered paragraphs of several verses each; it needs a
+  verse-level alignment to the Hafs numbering like Rodwell's and Sale's.
+
 ## Recorded audio (audio v2)
 
 - **King James Version, human reading**: read by Michael Armenta for LibriVox (2001), public domain
