@@ -2738,7 +2738,7 @@
     {
       "id": "christianity",
       "name": "Christianity",
-      "layers": { "beyond": "Deuterocanon, wider canons & apocrypha" },
+      "layers": { "beyond": "Deuterocanon, wider canons & apocrypha" }, "layerAfter": {"beyond": "ot"},
       "collections": [
         {
           "id": "ot",

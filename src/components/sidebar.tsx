@@ -370,8 +370,13 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const renderLayers = (r: Religion) => {
     const groups = layerGroups(r.id, r.collections);
     if (!hasLayers(groups)) return renderShelves(r, r.collections);
-    return groups.map((g) => {
-      if (g.layer === "scripture") return <Fragment key="scripture">{renderShelves(r, g.cols)}</Fragment>;
+    // A layer row the tradition places inside Scripture (layerAfter: Christianity's deuterocanon between the Testaments).
+    const placed = (layer: string) => {
+      const after = (r.layerAfter as Record<string, string | undefined> | undefined)?.[layer];
+      const scripture = groups.find((x) => x.layer === "scripture");
+      return after && scripture?.cols.some((c) => c.id === after) ? after : undefined;
+    };
+    const rowOf = (g: (typeof groups)[number]) => {
       const lid = layerId(r.id, g.layer);
       const label = layerLabel(r, g.layer);
       // A layer of a single book: the book itself, named with its layer (no row that hides one book).
@@ -416,6 +421,25 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             ))}
         </li>
       );
+    };
+    return groups.map((g) => {
+      if (g.layer !== "scripture") return placed(g.layer) ? null : <Fragment key={g.layer}>{rowOf(g)}</Fragment>;
+      // Scripture's shelves, with any placed layer row right after the shelf it follows.
+      const inside = groups.filter((x) => x.layer !== "scripture" && placed(x.layer));
+      if (!inside.length) return <Fragment key="scripture">{renderShelves(r, g.cols)}</Fragment>;
+      const parts: React.ReactNode[] = [];
+      let run: Collection[] = [];
+      for (const c of g.cols) {
+        run.push(c);
+        const here = inside.filter((x) => placed(x.layer) === c.id);
+        if (here.length) {
+          parts.push(<Fragment key={`s-${c.id}`}>{renderShelves(r, run)}</Fragment>);
+          for (const x of here) parts.push(<Fragment key={x.layer}>{rowOf(x)}</Fragment>);
+          run = [];
+        }
+      }
+      if (run.length) parts.push(<Fragment key="s-rest">{renderShelves(r, run)}</Fragment>);
+      return <Fragment key="scripture">{parts}</Fragment>;
     });
   };
 

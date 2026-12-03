@@ -80,6 +80,15 @@ export const religionSchema = z.object({
     .object({ scripture: z.string().min(1).optional(), beyond: z.string().min(1).optional(), teaching: z.string().min(1).optional() })
     .strict()
     .optional(),
+  /**
+   * Where a layer's row sits when it shouldn't come after all of Scripture: the id of the Scripture shelf it follows
+   * (Christianity, Skylar Dec 2: the deuterocanon and the Ethiopian canon between the Old and New Testaments, where
+   * Catholic and Orthodox Bibles put them).
+   */
+  layerAfter: z
+    .object({ beyond: idSchema.optional(), teaching: idSchema.optional() })
+    .strict()
+    .optional(),
   collections: z.array(collectionSchema),
 });
 
