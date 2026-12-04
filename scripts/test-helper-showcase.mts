@@ -5,7 +5,7 @@
  *  - the empty helper's chips: 4 to 6, by Simple / Advanced, site, and a chapter open; nothing about columns in Simple;
  *    no scripture chips on Library Across
  *  - the bubble by Ask: storage blocked, closed, Ask used, 3 visits, once a visit, another note, the helper open or off,
- *    Home after a moment, anywhere else after 20 s
+ *    Home only, after 6 s (after the tour and the backup nudge), never mid-reading
  *  - a saved bubble record, cleaned
  *  - the nudges' questions, and ?ask= there and back
  */
@@ -18,7 +18,6 @@ import {
   helperChips,
   HINT_HOME_MS,
   HINT_MAX_VISITS,
-  HINT_PAGE_MS,
   isHomePath,
   notFoundPrompt,
   type HintState,
@@ -66,8 +65,9 @@ const due = (p: Partial<HintState>) => askHintDue({ ...base, ...p });
 check("Home, after a moment", due({}), true);
 check("Home, at once: not yet", due({ msOnPage: HINT_HOME_MS - 1 }), false);
 check("a chapter at first paint: no", due({ onHome: false, msOnPage: 0 }), false);
-check("a chapter after 19 s: no", due({ onHome: false, msOnPage: HINT_PAGE_MS - 1000 }), false);
-check("a chapter after 20 s: yes", due({ onHome: false, msOnPage: HINT_PAGE_MS }), true);
+check("6 s: after the tour and the backup nudge (4 s)", HINT_HOME_MS > 4000, true);
+check("a chapter after a long while: still no (never mid-reading)", due({ onHome: false, msOnPage: 600_000 }), false);
+check("a page that isn't Home: no", due({ onHome: false }), false);
 check("storage blocked: never", due({ store: null }), false);
 check("closed: never again", due({ store: { shown: 1, closed: true } }), false);
 check("Ask used: never", due({ askUsed: true }), false);

@@ -163,6 +163,8 @@ const aiOff = () => {
   return true;
 };
 let draftId = 0;
+/** A question to send once the answer being written is done (openAi with `send` while busy). */
+let queued: string | null = null;
 /**
  * Opens (or restores) the helper. With `prefill`, that question goes in the box for the reader to send or change;
  * with `{ send: true }`, it is asked at once (the empty helper's chips, Settings' "show you around"). A non-string
@@ -172,7 +174,9 @@ export const openAi = (prefill?: unknown, opts?: { send?: boolean }) => {
   if (aiOff()) return;
   const text = typeof prefill === "string" ? prefill.trim().slice(0, MAX_QUESTION) : "";
   set({ open: true, minimized: false, ...(text && !opts?.send ? { draft: { text, id: ++draftId } } : {}) });
-  if (text && opts?.send) void sendAi(text);
+  if (!text || !opts?.send) return;
+  if (chat.busy) queued = text; // an answer is still coming: asked as soon as it's done
+  else void sendAi(text);
 };
 /** The window has put the draft in its box. */
 export const takeAiDraft = () => set({ draft: null }, false);
@@ -204,6 +208,7 @@ if (typeof window !== "undefined") {
   });
 }
 export function stopAi() {
+  queued = null; // (stopping drops a waiting question too)
   controller?.abort();
 }
 
@@ -328,5 +333,10 @@ export async function sendAi(question: string) {
     controller = null;
     update({ status: undefined });
     set({ busy: false });
+    if (queued) {
+      const next = queued;
+      queued = null;
+      void sendAi(next);
+    }
   }
 }

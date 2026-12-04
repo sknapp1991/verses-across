@@ -6,8 +6,7 @@
  *  - The helper's empty state: one line and a few example questions as chips that send at once (helperChips, chosen by
  *    Simple or Advanced, Verses Across or Library Across, and whether a chapter is open). Private mode: no helper, no chips.
  *  - A one-time bubble by the Ask button (askHintDue): "Lost? Ask me. I'll pull it up." At most on 3 visits, for readers
- *    who haven't used Ask; on Home after a moment, elsewhere only after ~20 s on the page (never on a chapter's first
- *    paint); never with another note or card on screen; never again once Ask was used or the bubble was closed; never
+ *    who haven't used Ask; only on Home, after ~6 s there (never mid-reading); never with another note or card on screen; never again once Ask was used or the bubble was closed; never
  *    when this device's storage can't be read or written (Safari with storage blocked would show it every visit).
  *  - Gentle nudges that open Ask with a question filled in (findPrompt, notFoundPrompt, SHOW_AROUND).
  */
@@ -41,9 +40,12 @@ export function helperChips({ simple, library, inChapter }: ChipContext): string
 /** What this device remembers about the bubble (localStorage, va-ask-hint:v1). */
 export type HintStore = { shown: number; closed: boolean };
 export const HINT_MAX_VISITS = 3;
-/** On Home: a moment after it opens. Anywhere else (a chapter, a page): after this long on the page. */
-export const HINT_HOME_MS = 1500;
-export const HINT_PAGE_MS = 20_000;
+/**
+ * Only on Home, never mid-reading, after this long on it (visible time). Later than the tour's 4 s auto-open
+ * (tour.tsx useAutoOpen) and the backup nudge's 4 s (backup-nudge.tsx), so when either comes up first the bubble
+ * stays away for that Home visit (one note at a time).
+ */
+export const HINT_HOME_MS = 6000;
 /** It fades by itself after this long. */
 export const HINT_SHOW_MS = 8000;
 
@@ -75,14 +77,14 @@ export type HintState = {
 export function askHintDue(s: HintState): boolean {
   if (!s.store || s.store.closed || s.store.shown >= HINT_MAX_VISITS) return false;
   if (s.askUsed || s.shownThisVisit || !s.helperReady || s.helperOpen || s.otherNote) return false;
-  return s.msOnPage >= (s.onHome ? HINT_HOME_MS : HINT_PAGE_MS);
+  return s.onHome && s.msOnPage >= HINT_HOME_MS;
 }
 
 /** Home is "/" (the site's address) and "/read" (the app's own Home). */
 export const isHomePath = (path: string) => path === "/" || path === "/read" || path === "/read/";
 
 /** What another note or card on screen looks like in the page (checked before and while the bubble shows). */
-export const OTHER_NOTE_SELECTOR = "dialog[open], [role=dialog], .news-card, .install-card, [data-one-note]";
+export const OTHER_NOTE_SELECTOR = 'dialog[open], [role=dialog], .news-card, .install-card, [data-one-note], .toast, [aria-label="Read aloud"]';
 
 /* ---------- the nudges ---------- */
 

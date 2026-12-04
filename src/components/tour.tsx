@@ -119,7 +119,7 @@ const ALL_STEPS: Step[] = [
         (SITE_SIDE === "library"
           ? "Settings has text size, light or dark, colours, and Simple or Advanced."
           : "Settings has text size, light or dark, colours, which scriptures show, and Simple or Advanced.") +
-        " Not sure where something is? Tap Ask at the top: \"Ask anything, even where something is, and I'll open it for you.\"",
+        " Tap Ask at the top and ask anything, even where something is. It'll open it for you.",
       where: "The menu ☰ at the top left, then Settings. Ask is in the bar at the top.",
     },
     tryIt: { label: "Open Settings", go: () => openSettings() },

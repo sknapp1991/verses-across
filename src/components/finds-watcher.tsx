@@ -88,7 +88,7 @@ export function FindsWatcher() {
   if (!first) return null;
   const more = shown.ids.length - 1;
   return (
-    <div role="status" className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 mx-auto flex w-fit max-w-[92vw] items-center gap-2 rounded-full border border-line bg-panel py-1.5 pl-2 pr-4 text-sm text-ink shadow-lg">
+    <div role="status" data-one-note className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 mx-auto flex w-fit max-w-[92vw] items-center gap-2 rounded-full border border-line bg-panel py-1.5 pl-2 pr-4 text-sm text-ink shadow-lg">
       <FindArt f={first} size={30} />
       <span>
         You found: <span className="font-semibold">{first.name}</span>

@@ -38,7 +38,7 @@ export function AskToFind({ className }: { className?: string }) {
   const pathname = usePathname();
   if (!ready || privateMode) return null;
   return (
-    <a href={askHref(notFoundPrompt(pathname ?? ""))} className={className}>
+    <a href={askHref(notFoundPrompt(pathname ?? ""))} rel="nofollow" className={className}>
       Ask the helper to find it
     </a>
   );

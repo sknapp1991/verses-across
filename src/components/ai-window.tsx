@@ -168,15 +168,16 @@ export function AiWindow() {
   useEffect(() => {
     if (showing && chat.attached) inputRef.current?.focus();
   }, [showing, chat.attached]);
-  // Opened with a question filled in (the menu's "Can't find it?", the not-found page): into the box, ready to send.
+  // Opened with a question filled in (the menu's "Can't find it?", the not-found page): into the box, ready to send,
+  // only when the box is empty (never over what the reader has typed).
   const { simple } = useMode();
   const draftId = chat.draft?.id;
   useEffect(() => {
     const d = chat.draft;
     if (!showing || !d) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the draft comes from outside (openAi), once
-    setInput(d.text);
     takeAiDraft();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the draft comes from outside (openAi), once
+    setInput((typed) => (typed.trim() ? typed : d.text));
     const id = requestAnimationFrame(() => {
       const el = inputRef.current;
       if (!el) return;
@@ -190,10 +191,11 @@ export function AiWindow() {
   if (!showing) return null;
 
   const ctx = getReadingContext();
-  const send = (q = input) => {
+  /** Sends the box (clearing it), or a chip's question (the box keeps whatever the reader had typed). */
+  const send = (q?: string) => {
     if (chat.busy) return;
-    setInput("");
-    void sendAi(q);
+    if (q === undefined) setInput("");
+    void sendAi(q ?? input);
   };
 
   /**
