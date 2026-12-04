@@ -24,7 +24,7 @@ import { closePanel, LIBRARY_EVENT, openPanel, openSheet, selectXref, setSplit, 
 import { closeXref, XrefDockPanel } from "./xref-panel";
 import { InterlinearPanel } from "./interlinear-panel";
 import { DockPanelContext } from "./panel-header";
-import { CalendarIcon, CloseIcon, GearIcon, LibraryIcon, SearchIcon, UsersIcon } from "./icons";
+import { CalendarIcon, ChatIcon, CloseIcon, GearIcon, LibraryIcon, SearchIcon, UsersIcon } from "./icons";
 import { DayFilledBuzz } from "./day-buzz";
 import { useModeSync, useSimpleHides } from "@/lib/mode";
 import { pageColor, setThemeColor } from "@/lib/theme-color";
@@ -59,6 +59,8 @@ const PlansPanel = dynamic(() => loadPlans().then((m) => m.PlansPanel), { loadin
 const SettingsPanel = dynamic(() => loadSettings().then((m) => m.SettingsPanel), { loading: PanelLoading });
 // (mounted on every page, as before, once its file is in: it keeps the helper's navigation hooked up while closed)
 const AiWindow = dynamic(() => loadAi().then((m) => m.AiWindow), { ssr: false });
+// The Commentary panel (ROADMAP ST3): fetched only when a verse's "Commentary" first opens it (not preloaded either).
+const CommentaryPanel = dynamic(() => import("./commentary-panel").then((m) => m.CommentaryPanel), { ssr: false, loading: PanelLoading });
 
 /** After the first paint, when the browser is idle (Safari 15 has no requestIdleCallback: 2 s later), fetch the panels' files. */
 function usePreloadPanels() {
@@ -235,10 +237,11 @@ const PANEL_LABEL: Record<DockId, string> = {
   groups: "Study groups",
   xref: "Cross references",
   interlinear: "Interlinear",
+  commentary: "Commentary",
   settings: "Settings",
 };
 /** Shorter names for the dock's tabs, so every tab fits without scrolling. */
-const TAB_LABEL: Record<DockId, string> = { search: "Search", study: "My Study", progress: "Progress", plans: "Plans & Goals", groups: "Groups", xref: "Cross refs", interlinear: "Interlinear", settings: "Settings" };
+const TAB_LABEL: Record<DockId, string> = { search: "Search", study: "My Study", progress: "Progress", plans: "Plans & Goals", groups: "Groups", xref: "Cross refs", interlinear: "Interlinear", commentary: "Commentary", settings: "Settings" };
 const PANEL_ICON: Record<DockId, React.ReactNode> = {
   search: <SearchIcon width={16} height={16} />,
   study: <LibraryIcon width={16} height={16} />,
@@ -247,6 +250,7 @@ const PANEL_ICON: Record<DockId, React.ReactNode> = {
   groups: <UsersIcon width={16} height={16} />,
   settings: <GearIcon width={16} height={16} />,
   interlinear: <span className="w-4 text-center font-serif leading-none" aria-hidden>א</span>,
+  commentary: <ChatIcon width={16} height={16} />,
   xref: (
     <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d="M7 4h4v6H7zM13 14h4v6h-4z" />
@@ -266,6 +270,7 @@ function PanelBody({ panel, onNavigate }: { panel: DockId; onNavigate?: () => vo
   if (panel === "groups") return <GroupsPanel />;
   if (panel === "xref") return <XrefDockPanel />;
   if (panel === "interlinear") return <InterlinearPanel />;
+  if (panel === "commentary") return <CommentaryPanel />;
   if (panel === "settings") return <SettingsPanel />;
   return <StudyPanel onNavigate={onNavigate} />;
 }
