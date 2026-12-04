@@ -1,6 +1,7 @@
 /**
- * Self-check of the "Fill the gaps" AI translations (roadmap row AX, scripts/import-gap-fill.ts), e.g. the Deuterocanon
- * in Spanish for the Reina-Valera 1909 (rvr1909-ai-deut), against the Greek it was translated from.
+ * Self-check of the "Fill the gaps" AI translations (roadmap row AX, scripts/import-gap-fill.ts): the Deuterocanon in
+ * Spanish for the Reina-Valera 1909 (rvr1909-ai-deut), in French for the Segond 1910 (lsg1910-ai-deut) and in German
+ * for the Luther 1912 (luther1912-ai-deut), against the Greek they were translated from.
  *
  *   npx tsx scripts/check-gap-fill.ts
  *
@@ -8,10 +9,17 @@
  *    lacks every book listed (a gap filler is never shown over a version's own text).
  * 2. Every chapter and verse id of the Greek (data/texts/bible/greek; Baruch 6 = the Letter of Jeremiah from
  *    data/raw/deut-es/epj-greek.txt when present) has a translated verse, none extra, none empty.
- * 3. RVR 1909 register: no "Jehová" (the source is the Greek κύριος, "el Señor"), no square brackets or em dashes,
- *    the first word of each chapter in capitals; unaccented preposition "a" / conjunction "o" (RVR writes "á", "ó")
- *    and modern "fue/dio/vio" are listed to look at.
- * Exits 1 if 1 or 2 fail or 3 finds "Jehová", brackets or a lower-case chapter opening.
+ * 3. The host's register (STYLE below), and in every language no square brackets or em dashes:
+ *    es (RVR 1909): no "Jehová" (the source is the Greek κύριος, "el Señor"), the first word of each chapter in
+ *      capitals; unaccented preposition "a" / conjunction "o" (RVR writes "á", "ó") and modern "fue/dio/vio" listed;
+ *    fr (Segond 1910): no "l'Éternel" (κύριος is "le Seigneur", as in Segond's New Testament), Segond's curly
+ *      apostrophe (no straight '), no quotation marks or guillemets; a space before ":" listed;
+ *    de (Luther 1912): no "Jahwe"/"Jehova" (κύριος is "der HERR", as in Luther 1912's New Testament), no quotation
+ *      marks; modern "dass"/"muss" are errors (1912: "daß", "muß"); singular "wurde" and lower-case "Herr" (a man, or a slip
+ *      for "HERR") listed.
+ * 4. Numbers from a myriad (μυριάς, μύριοι): every Greek verse with one is counted, and printed with its translation
+ *    when GAPFILL_MYRIADS=1, to check by eye (Judith 2:5 was wrong once: twelve myriads = 120,000).
+ * Exits 1 if 1 or 2 fail or 3 finds an error.
  */
 import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
@@ -31,9 +39,43 @@ async function exists(p: string) {
   return stat(p).then(() => true, () => false);
 }
 
+type Style = { errors: [RegExp, string][]; look: [RegExp, string][]; capsFirstWord: boolean };
+const STYLE: Record<string, Style> = {
+  es: {
+    errors: [[/Jehov/, '"Jehová" (the Greek has κύριος: "el Señor")']],
+    look: [
+      [/(^|[\s,;:])a\s|(^|\s)o\s/, 'unaccented "a"/"o"'],
+      [/\b(fue|dio|vio)\b/, "modern fue/dio/vio"],
+    ],
+    capsFirstWord: true,
+  },
+  fr: {
+    errors: [
+      [/Éternel/, '"l’Éternel" (the Greek has κύριος: "le Seigneur")'],
+      [/'/, "straight apostrophe (Segond writes ’)"],
+      [/[«»“”"]/, "quotation marks (Segond has none)"],
+    ],
+    look: [[/\s:/, 'space before ":"']],
+    capsFirstWord: false,
+  },
+  de: {
+    errors: [
+      [/Jahwe|Jehova/, '"Jahwe"/"Jehova" (the Greek has κύριος: "der HERR")'],
+      [/[«»“”„"]/, "quotation marks"],
+      [/(?<!\p{L})(dass|muss)(?!\p{L})/u, 'modern "dass"/"muss" (1912: "daß", "muß")'],
+    ],
+    look: [
+      [/(?<!\p{L})wurde(?!\p{L})/u, 'singular "wurde" (Luther 1912 writes "ward"; plural "wurden" is his)'],
+      [/(?<!\p{L})Herrn?(?!\p{L})/u, 'lower-case "Herr" (a man; or should it be "HERR"?)'],
+    ],
+    capsFirstWord: false,
+  },
+};
+
 async function main() {
   const errors: string[] = [];
   const look: string[] = [];
+  const myriads: string[] = [];
   const fillers = catalog.versions.filter((v) => v.fillsGap);
   if (!fillers.length) errors.push("no gap filler in the catalog");
   for (const g of fillers) {
@@ -44,6 +86,11 @@ async function main() {
       continue;
     }
     if (of.work !== g.work || of.language !== g.language) errors.push(`${g.id}: work/language differ from ${of.id}`);
+    const style = STYLE[g.language];
+    if (!style) {
+      errors.push(`${g.id}: no register rules for language ${g.language} (add them to STYLE)`);
+      continue;
+    }
     let total = 0;
     for (const book of g.fillsGap!.books) {
       if (await exists(path.join(BIBLE, of.id, book))) errors.push(`${g.id}/${book}: ${of.id} has this book; a gap filler must not cover it`);
@@ -67,19 +114,23 @@ async function main() {
         for (const v of t.verses) {
           const ref = `${g.id}/${book} ${s.chapter}:${v.v}`;
           if (!v.t.trim()) errors.push(`${ref}: empty verse`);
-          if (/Jehov/.test(v.t)) errors.push(`${ref}: "Jehová" (the Greek has κύριος: "el Señor")`);
           if (/[[\]—]/.test(v.t)) errors.push(`${ref}: bracket or em dash`);
-          if (/(^|[\s,;:])a\s/.test(v.t) || /(^|\s)o\s/.test(v.t)) look.push(`${ref}: unaccented "a"/"o"`);
-          if (/\b(fue|dio|vio)\b/.test(v.t)) look.push(`${ref}: modern fue/dio/vio`);
+          for (const [re, why] of style.errors) if (re.test(v.t)) errors.push(`${ref}: ${why}`);
+          for (const [re, why] of style.look) if (re.test(v.t)) look.push(`${ref}: ${why}`);
         }
-        const first = t.verses[0]?.t.match(/^[¿¡("]*(?:Y |E |O )?([A-Za-zÁÉÍÓÚÑÜáéíóúñü]+)/)?.[1] ?? "";
-        if (first.length > 1 && first !== first.toUpperCase()) errors.push(`${g.id}/${book} ${s.chapter}: first word "${first}" not in capitals`);
+        for (const sv of s.verses) if (/μυρι(?![σζ])/i.test(sv.t.normalize("NFD").replace(/\p{M}/gu, ""))) myriads.push(`${g.id}/${book} ${s.chapter}:${sv.v}: ${sv.t}\n    → ${t.verses.find((x) => x.v === sv.v)?.t ?? "(missing)"}`);
+        if (style.capsFirstWord) {
+          const first = t.verses[0]?.t.match(/^[¿¡("]*(?:Y |E |O )?([A-Za-zÁÉÍÓÚÑÜáéíóúñü]+)/)?.[1] ?? "";
+          if (first.length > 1 && first !== first.toUpperCase()) errors.push(`${g.id}/${book} ${s.chapter}: first word "${first}" not in capitals`);
+        }
         total += t.verses.length;
       }
       if (tr.length !== src.length) errors.push(`${g.id}/${book}: ${tr.length} chapters, Greek has ${src.length}`);
     }
     console.log(`${g.id} (fills ${of.id}): ${g.fillsGap!.books.length} books, ${total} verses checked against the Greek`);
   }
+  console.log(`Verses with a myriad (μυριάς/μύριοι) to check by eye: ${myriads.length}${process.env.GAPFILL_MYRIADS ? "" : " (GAPFILL_MYRIADS=1 prints them)"}`);
+  if (process.env.GAPFILL_MYRIADS) for (const m of myriads) console.log(`  ${m}`);
   console.log(`To look at: ${look.length}`);
   for (const l of look.slice(0, 40)) console.log(`  ${l}`);
   console.log(errors.length ? `ERRORS: ${errors.length}\n  ${errors.slice(0, 60).join("\n  ")}` : "OK: every Greek verse translated, register checks pass");

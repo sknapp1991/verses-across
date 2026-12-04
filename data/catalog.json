@@ -349,6 +349,29 @@
       "import": { "provider": "ebible", "id": "fraLSG", "stripBrackets": true }
     },
     {
+      "id": "lsg1910-ai-deut",
+      "work": "bible",
+      "abbr": "AI French",
+      "name": "AI translation into French of the Deuterocanon, from the Greek Septuagint, in the style of the Louis Segond 1910",
+      "language": "fr",
+      "kind": "ai",
+      "dir": "ltr",
+      "year": 2026,
+      "translator": "AI translation (Claude, Anthropic) from the Greek Septuagint, in the style of the Louis Segond 1910",
+      "license": "Verses Across (free to read and share with credit)",
+      "licenseNote": "NOT part of the Louis Segond 1910, which has no Deuterocanon: our own AI translation of Tobit, Judith, Wisdom, Sirach, Baruch (with the Letter of Jeremiah as chapter 6) and 1-2 Maccabees, made from the Greek Septuagint (Brenton's edition) in the vocabulary and spelling of the Segond 1910; \"le Seigneur\" for the Greek κύριος, as in Segond's New Testament (Segond's \"l'Éternel\" renders the Hebrew name). Shown only in the Segond 1910 column, only for these books, and only when the reader asks for it. Verse numbers follow the Greek. The Greek additions to Esther and Daniel (Susanna, Bel and the Dragon, the Prayer of Azariah) and the other books of the Greek canon are not included yet. Machine translation: compare with the Greek and the English versions.",
+      "attribution": "AI translation (Claude) made for Verses Across from the Septuagint (Brenton's edition, public domain, eBible.org).",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=grcbrent",
+      "licensed": false,
+      "versification": "eng",
+      "fillsGap": {
+        "of": "lsg1910",
+        "books": ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"],
+        "offer": "Show our AI translation into French",
+        "note": "Shown here: our AI translation of this book from the Greek Septuagint, in the style of the Louis Segond 1910 (\"Traduction IA des deutérocanoniques, d'après la Septante grecque, dans le style de la Segond 1910\"); not checked by a human translator. Compare with the Greek."
+      }
+    },
+    {
       "id": "riveduta", "work": "bible", "abbr": "Riveduta", "name": "Riveduta (Luzzi)",
       "language": "it", "kind": "native", "dir": "ltr", "year": 1927,
       "translator": "Giovanni Luzzi",

@@ -49,6 +49,10 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
   Reina-Valera 1909**: shown only in its column, only for these books, only when the reader asks, always with a note
   saying what it is. `scripts/import-gap-fill.ts`, `scripts/check-gap-fill.ts`, sample second pass in
   `docs/gap-fill-deut-es.md`.
+- **AI translation into French of the Deuterocanon, from the Greek Septuagint, in the style of the Louis Segond 1910**
+  (`lsg1910-ai-deut`): the same seven books from the same Greek, in the vocabulary and spelling of the Segond 1910,
+  "le Seigneur" for κύριος; free to share with credit. **Not part of the Louis Segond 1910**, shown the same way in
+  its column. Sample second pass in `docs/gap-fill-deut-fr.md`.
 
 ## Notes and flags
 

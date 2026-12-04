@@ -4,12 +4,13 @@
  * into the version's own text. First: the Deuterocanon in Spanish for the Reina-Valera 1909 ("rvr1909-ai-deut"),
  * translated by Claude from the Greek Septuagint on disk (data/texts/bible/greek, Brenton's edition; the Letter of
  * Jeremiah, Baruch 6, from the same edition's EPJ, eBible grcbrent) in the register and spelling of the RVR 1909.
+ * Then the same books in French for the Segond 1910 ("lsg1910-ai-deut"), docs/gap-fill-deut-fr.md.
  *
  * The translations (the source of truth) are text files, one line per Greek verse, "<chapter>:<verse><TAB>text",
  * with the Greek file's own verse ids (e.g. Sirach's prologue "1:1a"):
- *   data/ai-translations/deut-es/<book>[-<part>].txt
+ *   data/ai-translations/deut-<es|fr>/<book>[-<part>].txt
  *
- *   npx tsx scripts/import-gap-fill.ts   → data/texts/bible/rvr1909-ai-deut/<book>/<chapter>.json
+ *   npx tsx scripts/import-gap-fill.ts   → data/texts/bible/<version>/<book>/<chapter>.json
  */
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -25,6 +26,15 @@ export const GAP_SETS = [
     /** Chapter notes, "<book>-<chapter>" (shown above the chapter, like every version note). */
     notes: {
       "jdt-2": "2:5: the Greek here (Brenton's Septuagint) has twelve myriads, 120,000, of horsemen; Brenton's English has 12,000, as 2:15 has for the mounted archers. The Spanish follows the Greek.",
+    } as Record<string, string>,
+  },
+  {
+    // French, in the style of the Louis Segond 1910 (docs/gap-fill-deut-fr.md): "le Seigneur" for κύριος.
+    version: "lsg1910-ai-deut",
+    dir: path.join(ROOT, "data", "ai-translations", "deut-fr"),
+    books: ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"],
+    notes: {
+      "jdt-2": "2:5: the Greek here (Brenton's Septuagint) has twelve myriads, 120,000, of horsemen; Brenton's English has 12,000, as 2:15 has for the mounted archers. The French follows the Greek.",
     } as Record<string, string>,
   },
 ];

@@ -23,8 +23,20 @@ check("Letter of Jeremiah (bar 6) is in Baruch", gapFillFor("rvr1909", "bar")?.i
 check("no filler for a book RVR has", gapFillFor("rvr1909", "gen"), undefined);
 check("no filler for Esther's Greek additions yet", gapFillFor("rvr1909", "sus"), undefined);
 check("no filler for KJV", gapFillFor("kjv", "tob"), undefined);
-check("Segond says coming", gapFillPlanned("lsg1910", "sir"), "French");
-check("nothing coming for Genesis", gapFillPlanned("lsg1910", "gen"), undefined);
+check("Sirach in Segond 1910 has a filler", gapFillFor("lsg1910", "sir")?.id, "lsg1910-ai-deut");
+check("Letter of Jeremiah in Segond (bar 6)", gapFillFor("lsg1910", "bar")?.id, "lsg1910-ai-deut");
+check("Segond no longer says coming", gapFillPlanned("lsg1910", "sir"), undefined);
+check("Diodati says coming", gapFillPlanned("diodati", "tob"), "Italian");
+check("Synodal says coming", gapFillPlanned("synodal", "1ma"), "Russian");
+check("nothing coming for Genesis", gapFillPlanned("diodati", "gen"), undefined);
+const lsg = getVersion("lsg1910")!;
+check("Segond column with its filler credits the AI version", shownVersion(lsg, "lsg1910-ai-deut").id, "lsg1910-ai-deut");
+check("its name says AI translation into French", /^AI translation into French/.test(shownVersion(lsg, "lsg1910-ai-deut").name), true);
+check("the Spanish filler is not shown as Segond's", shownVersion(lsg, "rvr1909-ai-deut").id, "lsg1910");
+check("the French filler is not shown as RVR's", shownVersion(rvr, "lsg1910-ai-deut").id, "rvr1909");
+check("Luther still says coming", gapFillPlanned("luther1912", "wis"), "German");
+check("no filler for Diodati yet", gapFillFor("diodati", "tob"), undefined);
+check("no filler for the Synodal yet", gapFillFor("synodal", "tob"), undefined);
 // credits follow the text shown
 check("column with the filler credits the AI version", shownVersion(rvr, "rvr1909-ai-deut").id, "rvr1909-ai-deut");
 check("the AI version is labelled AI", shownVersion(rvr, "rvr1909-ai-deut").kind, "ai");
