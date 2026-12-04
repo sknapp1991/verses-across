@@ -760,9 +760,16 @@ republishing CCEL's edition. Re-create them locally with the import script.
   https://en.wikisource.org/wiki/Commentary_and_critical_notes_on_the_Bible; its history note says the old module's
   source was lost and the 2.0 text was rebuilt from the sacred-texts.com / Wikisource copy (not from CCEL).
   Wikisource's own edits are CC BY-SA 4.0, so credit Wikisource if it is ever shown.
-- **barnes**: Albert Barnes, *Notes on the New Testament* (1834-85), New Testament only. SWORD module Barnes 1.1
+- **barnes**: Albert Barnes, *Notes on the New Testament* (1832-53; the first volumes from 1832, he died in 1870), New Testament only. SWORD module Barnes 1.1
   (2002, ThML), Distribution License "Public Domain"; its .conf names no text source. Barnes's "No specific Barnes
   text on this verse" stand-ins are dropped; their cross references are kept.
+
+**On the site (ROADMAP ST3, Dec 3 2026):** the reader's Commentary panel (a verse's menu → "Commentary") shows
+**clarke** and **barnes** only, each with its author, date and credit (Clarke: "Text from Wikisource's transcription
+(Wikisource's edits: CC BY-SA 4.0)"). Their JSON is uploaded one chapter per file to R2 (`scripts/upload-commentary.ts`,
+`commentary/<id>/<book>/<chapter>.json` and `…/intro.json`, served by `/api/commentary`; only the small
+`data/commentary/manifest.json` is in the repo). **mhc** and **jfb** (and the Concise in the reader) stay off until CCEL
+gives permission: `CCEL_PERMISSION` in `src/lib/commentary.ts` switches them on, and the route refuses them until then.
 
 ### Texts on the site (`scripts/import-batch-b-wiki.ts`)
 
