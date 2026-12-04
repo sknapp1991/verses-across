@@ -30,7 +30,7 @@ for (const [id, names] of Object.entries({
   psa: "psa ps pss psalm psalms",
   pro: "pro prov pr provo proverbs",
   ecc: "ecc eccl eccles ecclesiastes",
-  sng: "sol song sng cant canticles",
+  sng: "sol song sng cant canticles songofsolomon songofsongs",
   isa: "isa is isaiah",
   jer: "jer je jeremiah",
   lam: "lam lamentations",
@@ -85,8 +85,8 @@ export type NoteRef = { book: string; chapter: number; verse: number; to?: numbe
 /** A piece of a note's text: plain, or a reference (`note`: it points at the commentary's own note there, "see on …"). */
 export type NoteSegment = string | { text: string; ref: NoteRef; note: boolean };
 
-// "Gen 1:1", "1Sam 31:11", "1 Cor 13:4-7", "Ro. 3:4" (no lookbehind: Safari 15.6)
-const NAMED = /\b([1-3]\s?)?([A-Z][a-z]{0,13})\.?\s(\d{1,3}):(\d{1,3})(?:\s?[-–]\s?(\d{1,3}))?/g;
+// "Gen 1:1", "1Sam 31:11", "1 Cor 13:4-7", "3 John 1:4", "Song of Solomon 2:1", "Ro. 3:4" (no lookbehind: Safari 15.6)
+const NAMED = /\b([1-3]\s?)?([A-Z][a-z]{0,13}(?:\sof\s(?:Solomon|Songs))?)\.?\s(\d{1,3}):(\d{1,3})(?:\s?[-–]\s?(\d{1,3}))?/g;
 // ", 5:3" / "; 8:2" / ", and 6:1" after a reference: the same book
 const MORE = /^(\s*[,;]\s*(?:and\s+)?)(\d{1,3}):(\d{1,3})(?:\s?[-–]\s?(\d{1,3}))?/;
 // "see on", "see the note on", "see the notes on", "Note on", "Notes at", "See Barnes "…" — just before a reference

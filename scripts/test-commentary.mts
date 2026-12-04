@@ -76,6 +76,12 @@ check("barnes doubled-letter slip 1Timm", refs("compare 1Timm 3:16"), [{ t: "1Ti
 check("spaced number", refs("as in 1 Cor 13:4-7"), [{ t: "1 Cor 13:4-7", book: "1co", chapter: 13, verse: 4, to: 7, note: false }]);
 check("Jud is Judges, Jde is Jude", refs("Jud 5:2; Jde 1:3").map((r) => r.book), ["jdg", "jud"]);
 check("Sol is the Song", refs("Sol 2:1")[0]?.book, "sng");
+check("multi-word books", refs("Song of Solomon 2:1; 3 John 1:4; 1 John 3:16; 2 Kings 5:3").map((r) => `${r.t}=${r.book}`), [
+  "Song of Solomon 2:1=sng",
+  "3 John 1:4=3jn",
+  "1 John 3:16=1jn",
+  "2 Kings 5:3=2ki",
+]);
 check("no such chapter: left as text", refs("Gen 99:1"), []);
 check("classical references are not Bible ones", refs("Virgil, Aen 3:4; Hom. Il 2:3"), []);
 check("Verse labels are not references", refs("Verse 3. And Chapter 5:3 says"), []);

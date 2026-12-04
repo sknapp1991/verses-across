@@ -6,14 +6,15 @@
  * chapter at a time. Writes data/commentary/manifest.json (committed): per commentary its content hash (the ?v= that
  * keeps browsers from showing an old copy after a new upload), file count, bytes, and per book [chapters, intro?].
  *
- * Only files that changed since the last upload are sent (hashes in .cache-commentary/.uploaded.json).
+ * Only files that changed since the last upload are sent (hashes in .cache-commentary/.uploaded.json). --dry-run
+ * prints the sizes and whether the manifest would change, and writes nothing to the repo.
  * By default: the published ones (Clarke and Barnes). Matthew Henry (mhc) and JFB are CCEL's transcriptions and stay
  * unpublished until CCEL's permission (src/lib/commentary.ts CCEL_PERMISSION); naming them is refused until then.
  *
  *   npx tsx scripts/upload-commentary.ts --dry-run            sizes and the manifest, nothing sent
  *   npx tsx scripts/upload-commentary.ts                      upload clarke + barnes
  *   npx tsx scripts/upload-commentary.ts clarke               one of them
- *   --src <dir>   where the imported JSON is (default data/commentary in this checkout)
+ *   --src <dir>   where the imported JSON is (default: data/commentary in this checkout, where the importer writes it)
  */
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -31,7 +32,13 @@ const PARALLEL = 8;
 const args = process.argv.slice(2);
 const dry = args.includes("--dry-run");
 const srcAt = args.indexOf("--src");
+if (srcAt >= 0 && (!args[srcAt + 1] || args[srcAt + 1].startsWith("--"))) {
+  console.error("--src needs a folder: --src <dir that holds clarke/ and barnes/>");
+  process.exit(1);
+}
 const SRC = srcAt >= 0 ? path.resolve(args[srcAt + 1]) : path.join(ROOT, "data", "commentary");
+/** Book file names are passed to wrangler through a shell: only plain ones. */
+const SAFE_NAME = /^[a-z0-9-]+\.json$/;
 const named = args.filter((a, i) => !a.startsWith("--") && !(srcAt >= 0 && i === srcAt + 1));
 const r2 = COMMENTARIES.filter((c) => c.store === "r2");
 const ids = named.length ? named : r2.filter((c) => isPublished(c)).map((c) => c.id);
@@ -68,6 +75,8 @@ async function main() {
   for (const id of ids) {
     const dir = path.join(SRC, id);
     const files = (await readdir(dir).catch(() => [] as string[])).filter((f) => f.endsWith(".json")).sort();
+    const odd = files.filter((f) => !SAFE_NAME.test(f));
+    if (odd.length) throw new Error(`unexpected file names in ${dir}: ${odd.join(", ")} (only a-z, 0-9 and - allowed)`);
     if (!files.length) throw new Error(`no ${id} data in ${dir}: run scripts/import-commentaries.mts ${id} first (or pass --src)`);
     await rm(path.join(STAGE, id), { recursive: true, force: true });
     const all = createHash("sha1");
@@ -100,14 +109,18 @@ async function main() {
   }
   // In a fixed order, so the committed file only changes when the data does.
   const sorted = Object.fromEntries(Object.keys(manifest).sort().map((k) => [k, manifest[k]]));
-  await writeFile(MANIFEST, JSON.stringify(sorted) + "\n");
+  const json = JSON.stringify(sorted) + "\n";
+  const same = json === (await readFile(MANIFEST, "utf8").catch(() => ""));
   const sending = todo.reduce((n, t) => n + t.size, 0);
   console.log(`largest file: ${biggest.key} (${Math.round(biggest.size / 1000)} KB)`);
-  console.log(`manifest written: ${path.relative(ROOT, MANIFEST)}`);
   console.log(`${todo.length} files to upload (${mb(sending)}) to R2 bucket ${BUCKET}`);
   if (dry) {
-    console.log("--dry-run: nothing sent");
+    console.log(`--dry-run: nothing sent; ${path.relative(ROOT, MANIFEST)} ${same ? "is up to date" : "would change (not written)"}`);
     return;
+  }
+  if (!same) {
+    await writeFile(MANIFEST, json);
+    console.log(`manifest written: ${path.relative(ROOT, MANIFEST)} (commit it)`);
   }
   let i = 0;
   let ok = 0;

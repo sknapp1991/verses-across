@@ -8,7 +8,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { booksOfWork, chapterTitle, readHref } from "@/lib/catalog";
-import { commentariesFor, commentaryRows, loadChapterNotes, loadIntro, noteSpan, versesLabel, type CommentaryInfo, type CommentaryNote } from "@/lib/commentary";
+import { commentariesFor, commentaryRows, loadChapterNotes, MISSING, loadIntro, noteSpan, versesLabel, type CommentaryInfo, type CommentaryNote } from "@/lib/commentary";
 import { LabTopBar } from "./lab-top-bar";
 
 type Verse = { v: string; t: string };
@@ -36,7 +36,7 @@ function loadKjv(book: string) {
 async function loadNotes(c: CommentaryInfo, book: string, chapter: number): Promise<{ notes: CommentaryNote[]; intro: string }> {
   const [notes, intro] = await Promise.all([loadChapterNotes(c, book, chapter), chapter === 1 ? loadIntro(c, book) : ""]);
   if (!notes) throw new Error(`commentary ${c.id} ${book} ${chapter}`);
-  return { notes, intro: intro ?? "" };
+  return { notes: notes === MISSING ? [] : notes, intro: intro ?? "" };
 }
 
 function valid(p: Partial<Pick> | null | undefined): Pick {

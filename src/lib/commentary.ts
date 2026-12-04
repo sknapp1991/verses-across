@@ -79,7 +79,7 @@ export const COMMENTARIES: CommentaryInfo[] = [
     title: "Notes on the New Testament",
     author: "Albert Barnes",
     about: "Albert Barnes (1798–1870), an American Presbyterian minister in Philadelphia.",
-    date: "1834–1885",
+    date: "1832–1853",
     covers: "New Testament only",
     ccel: false,
     store: "r2",
@@ -168,21 +168,25 @@ export const servedIds = (ccelOk = CCEL_PERMISSION) => COMMENTARIES.filter((c) =
 
 /* ---------- loading ---------- */
 
+/** The server has no such file (404): not the same as offline. */
+export const MISSING = "missing" as const;
 const cache = new Map<string, Promise<unknown>>();
-/** JSON, or null when it couldn't load (not kept: the next look tries again). */
-function getJson<T>(url: string): Promise<T | null> {
+/**
+ * JSON; MISSING when the server says there is no such file (kept: it won't appear by asking again); null when it
+ * couldn't load (offline, a server error, a broken file: not kept, so "try again" really tries again).
+ */
+function getJson<T>(url: string): Promise<T | typeof MISSING | null> {
   let p = cache.get(url);
   if (!p) {
-    p = fetch(url).then(
-      (r) => (r.ok ? r.json() : null),
-      () => null,
-    );
+    p = fetch(url)
+      .then((r) => (r.ok ? r.json() : r.status === 404 ? MISSING : null))
+      .catch(() => null);
     cache.set(url, p);
     void p.then((d) => {
       if (d === null) cache.delete(url);
     });
   }
-  return p as Promise<T | null>;
+  return p as Promise<T | typeof MISSING | null>;
 }
 
 /** The address of a chapter's notes, or of a book's introduction (`chapter` "intro"). */
@@ -191,11 +195,11 @@ export function commentaryUrl(id: string, book: string, chapter: number | "intro
   return `/api/commentary/${id}/${book}/${chapter}.json${v ? `?v=${v}` : ""}`;
 }
 
-/** A chapter's notes (null: couldn't load). */
-export async function loadChapterNotes(c: CommentaryInfo, book: string, chapter: number): Promise<CommentaryNote[] | null> {
+/** A chapter's notes (MISSING: the server has none for it; null: couldn't load). */
+export async function loadChapterNotes(c: CommentaryInfo, book: string, chapter: number): Promise<CommentaryNote[] | typeof MISSING | null> {
   if (c.store === "static") {
     const b = await getJson<CommentaryBook>(`/commentary/mhc/${book}.json`);
-    return b ? (b.chapters[String(chapter)] ?? []) : null;
+    return b && b !== MISSING ? (b.chapters[String(chapter)] ?? []) : b;
   }
   return getJson<CommentaryNote[]>(commentaryUrl(c.id, book, chapter));
 }
@@ -204,11 +208,11 @@ export async function loadChapterNotes(c: CommentaryInfo, book: string, chapter:
 export async function loadIntro(c: CommentaryInfo, book: string): Promise<string | null> {
   if (c.store === "static") {
     const b = await getJson<CommentaryBook>(`/commentary/mhc/${book}.json`);
-    return b ? (b.intro ?? "") : null;
+    return b === MISSING ? "" : b ? (b.intro ?? "") : null;
   }
   if (!hasIntro(c, book)) return "";
   const r = await getJson<{ intro: string }>(commentaryUrl(c.id, book, "intro"));
-  return r ? r.intro : null;
+  return r === MISSING ? "" : r ? r.intro : null;
 }
 
 /* ---------- ranges ---------- */

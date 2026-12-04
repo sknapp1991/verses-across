@@ -25,7 +25,13 @@ export async function GET(request: Request, ctx: { params: Promise<{ path: strin
     bucket = undefined;
   }
   if (!bucket) return new Response("Not configured", { status: 404 });
-  const obj = await bucket.get(`commentary/${key}`, { onlyIf: request.headers });
+  let obj: R2Object | null;
+  try {
+    obj = await bucket.get(`commentary/${key}`, { onlyIf: request.headers });
+  } catch {
+    // R2 unreachable for a moment: not a missing file (the panel says "check the connection and try again")
+    return new Response("Unavailable", { status: 503, headers: { "retry-after": "30", "cache-control": "no-store" } });
+  }
   if (!obj) return new Response("Not found", { status: 404 });
   const headers = new Headers({
     "content-type": "application/json",

@@ -17,6 +17,7 @@ import {
   hasIntro,
   loadChapterNotes,
   loadIntro,
+  MISSING,
   noteCovers,
   noteNeighbours,
   notesForVerse,
@@ -87,7 +88,7 @@ function Body({ start }: { start: CommentaryRef }) {
   };
 
   const key = c ? `${c.id}/${at.book}/${at.chapter}` : "";
-  const [data, setData] = useState<{ key: string; notes: CommentaryNote[] | null } | null>(null);
+  const [data, setData] = useState<{ key: string; notes: CommentaryNote[] | typeof MISSING | null } | null>(null);
   const [retry, setRetry] = useState(0);
   useEffect(() => {
     if (!c) return;
@@ -99,7 +100,8 @@ function Body({ start }: { start: CommentaryRef }) {
       live = false;
     };
   }, [key, retry]); // eslint-disable-line react-hooks/exhaustive-deps
-  const notes = data?.key === key ? data.notes : undefined;
+  const got = data?.key === key ? data.notes : undefined;
+  const notes = got === MISSING ? null : got;
 
   const box = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLElement | null>(null);
@@ -170,7 +172,11 @@ function Body({ start }: { start: CommentaryRef }) {
           </button>
         </div>
 
-        {notes === undefined ? (
+        {got === MISSING ? (
+          <p className="text-muted">
+            {c.short} has no notes for {chapterTitle(book, at.chapter, at.book)} in our copy.
+          </p>
+        ) : notes === undefined ? (
           <p role="status" className="animate-pulse text-muted">
             Loading…
           </p>
@@ -224,7 +230,7 @@ function Body({ start }: { start: CommentaryRef }) {
               {view === "verse" ? (
                 <>
                   <button type="button" disabled={prev === undefined && at.chapter <= 1} onClick={() => (prev !== undefined ? go({ ...at, verse: prev }) : go({ ...at, chapter: at.chapter - 1, verse: 1 }))} className={navBtn}>
-                    <PrevIcon width={14} height={14} /> {prev !== undefined ? `Verse ${prev}` : "Chapter before"}
+                    <PrevIcon width={14} height={14} /> {prev !== undefined ? `Verse ${prev}` : "Previous chapter"}
                   </button>
                   <button type="button" disabled={next === undefined && at.chapter >= lastChapter} onClick={() => (next !== undefined ? go({ ...at, verse: next }) : go({ ...at, chapter: at.chapter + 1, verse: 1 }))} className={navBtn}>
                     {next !== undefined ? `Verse ${next}` : "Next chapter"} <NextIcon width={14} height={14} />
@@ -233,10 +239,10 @@ function Body({ start }: { start: CommentaryRef }) {
               ) : (
                 <>
                   <button type="button" disabled={at.chapter <= 1} onClick={() => go({ ...at, chapter: at.chapter - 1, verse: 1 })} className={navBtn}>
-                    <PrevIcon width={14} height={14} /> Chapter {at.chapter - 1 || ""}
+                    <PrevIcon width={14} height={14} /> {at.chapter > 1 ? `Chapter ${at.chapter - 1}` : "Previous chapter"}
                   </button>
                   <button type="button" disabled={at.chapter >= lastChapter} onClick={() => go({ ...at, chapter: at.chapter + 1, verse: 1 })} className={navBtn}>
-                    Chapter {at.chapter < lastChapter ? at.chapter + 1 : ""} <NextIcon width={14} height={14} />
+                    {at.chapter < lastChapter ? `Chapter ${at.chapter + 1}` : "Next chapter"} <NextIcon width={14} height={14} />
                   </button>
                 </>
               )}
