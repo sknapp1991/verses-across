@@ -221,7 +221,7 @@ export function shownVersion(column: Version, gap?: string): Version {
 
 /** Deuterocanonical books whose AI translation into a version's language is planned but not made yet (says "coming"). */
 const DEUTEROCANON = ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"];
-const GAP_PLANNED: Record<string, string> = { luther1912: "German", diodati: "Italian", synodal: "Russian" };
+const GAP_PLANNED: Record<string, string> = { diodati: "Italian", synodal: "Russian" };
 export function gapFillPlanned(id: string, book: string): string | undefined {
   return DEUTEROCANON.includes(book) ? GAP_PLANNED[id] : undefined;
 }

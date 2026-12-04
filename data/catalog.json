@@ -413,6 +413,29 @@
       "import": { "provider": "ebible", "id": "deu1912", "stripBrackets": true }
     },
     {
+      "id": "luther1912-ai-deut",
+      "work": "bible",
+      "abbr": "AI German",
+      "name": "AI translation into German of the Deuterocanon, from the Greek Septuagint, in the style of the Luther Bible 1912",
+      "language": "de",
+      "kind": "ai",
+      "dir": "ltr",
+      "year": 2026,
+      "translator": "AI translation (Claude, Anthropic) from the Greek Septuagint, in the style of the Luther Bible 1912",
+      "license": "Verses Across (free to read and share with credit)",
+      "licenseNote": "NOT part of the Luther Bible 1912 text we carry (eBible.org's edition has no Apocrypha), and not Luther's own translation of these books: our own AI translation of Tobit, Judith, Wisdom, Sirach, Baruch (with the Letter of Jeremiah as chapter 6) and 1-2 Maccabees, made from the Greek Septuagint (Brenton's edition) in the vocabulary and 1912 spelling of the Luther Bible; \"der HERR\" for the Greek κύριος meaning God, as Luther 1912 writes it in its New Testament. Shown only in the Luther 1912 column, only for these books, and only when the reader asks for it. Verse numbers follow the Greek. The Greek additions to Esther and Daniel (Susanna, Bel and the Dragon, the Prayer of Azariah) and the other books of the Greek canon are not included yet. Machine translation: compare with the Greek and the English versions.",
+      "attribution": "AI translation (Claude) made for Verses Across from the Septuagint (Brenton's edition, public domain, eBible.org).",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=grcbrent",
+      "licensed": false,
+      "versification": "eng",
+      "fillsGap": {
+        "of": "luther1912",
+        "books": ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"],
+        "offer": "Show our AI translation into German",
+        "note": "Shown here: our AI translation of this book from the Greek Septuagint, in the style of the Luther Bible 1912 (\"KI-Übersetzung der Apokryphen aus der griechischen Septuaginta, im Stil der Lutherbibel 1912\"), not Luther's own translation of it; not checked by a human translator. Compare with the Greek."
+      }
+    },
+    {
       "id": "elb1905", "work": "bible", "abbr": "ELB 1905", "name": "Elberfelder (unrevidiert)",
       "language": "de", "kind": "native", "dir": "ltr", "year": 1905, "yearNote": "1871, 1905 edition",
       "translator": "John Nelson Darby, Carl Brockhaus and others",

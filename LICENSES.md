@@ -53,6 +53,11 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
   (`lsg1910-ai-deut`): the same seven books from the same Greek, in the vocabulary and spelling of the Segond 1910,
   "le Seigneur" for κύριος; free to share with credit. **Not part of the Louis Segond 1910**, shown the same way in
   its column. Sample second pass in `docs/gap-fill-deut-fr.md`.
+- **AI translation into German of the Deuterocanon, from the Greek Septuagint, in the style of the Luther Bible 1912**
+  (`luther1912-ai-deut`): the same seven books from the same Greek, in the vocabulary and 1912 spelling of the Luther
+  Bible, "der HERR" for κύριος meaning God; free to share with credit. **Not part of the Luther 1912 text we carry**
+  (eBible.org's edition has no Apocrypha) and **not Luther's own translation** of these books, shown the same way in
+  its column. Sample second pass in `docs/gap-fill-deut-de.md`.
 
 ## Notes and flags
 

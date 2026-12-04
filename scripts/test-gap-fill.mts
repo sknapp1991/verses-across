@@ -34,7 +34,13 @@ check("Segond column with its filler credits the AI version", shownVersion(lsg, 
 check("its name says AI translation into French", /^AI translation into French/.test(shownVersion(lsg, "lsg1910-ai-deut").name), true);
 check("the Spanish filler is not shown as Segond's", shownVersion(lsg, "rvr1909-ai-deut").id, "lsg1910");
 check("the French filler is not shown as RVR's", shownVersion(rvr, "lsg1910-ai-deut").id, "rvr1909");
-check("Luther still says coming", gapFillPlanned("luther1912", "wis"), "German");
+check("Tobit in Luther 1912 has a filler", gapFillFor("luther1912", "tob")?.id, "luther1912-ai-deut");
+check("2 Maccabees in Luther 1912 has a filler", gapFillFor("luther1912", "2ma")?.id, "luther1912-ai-deut");
+check("Luther no longer says coming", gapFillPlanned("luther1912", "wis"), undefined);
+const luther = getVersion("luther1912")!;
+check("Luther column with its filler credits the AI version", shownVersion(luther, "luther1912-ai-deut").id, "luther1912-ai-deut");
+check("its name says AI translation into German", /^AI translation into German/.test(shownVersion(luther, "luther1912-ai-deut").name), true);
+check("the French filler is not shown as Luther's", shownVersion(luther, "lsg1910-ai-deut").id, "luther1912");
 check("no filler for Diodati yet", gapFillFor("diodati", "tob"), undefined);
 check("no filler for the Synodal yet", gapFillFor("synodal", "tob"), undefined);
 // credits follow the text shown
