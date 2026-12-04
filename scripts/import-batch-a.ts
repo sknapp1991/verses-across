@@ -8,7 +8,8 @@
  *   baltimore   The Baltimore Catechism Nos. 1-3 and Kinkead's Explanation (No. 4), Gutenberg #14551-14554
  *   gulistan    Sa'di's Gulistan, James Ross (1823; "Persian Literature" vol. 2, 1900), Gutenberg #13060
  *   pahlavi     The Bundahishn (SBE 5) and the Dadestan-i Denig chs. 1-41 (SBE 18), E. W. West, from Joseph H. Peterson's
- *               avesta.org e-texts (avesta.org/mp/bundahis.html, avesta.org/mp/dd.htm)
+ *               avesta.org e-texts (avesta.org/mp/bundahis.html, avesta.org/mp/dd.htm). Chapters 42-94 come from the
+ *               second page (dd42.htm, batch C): run `npx tsx scripts/import-ia-batch-c.ts pahlavi` after this one.
  *
  * The downloads are kept in data/raw/<name>/ (git-ignored) and are only read as text here (this script does not
  * download). Gutenberg headers and licence, the translators' prefaces, introductions, notes, indexes and footnote markers
@@ -55,7 +56,7 @@ const titleCase = (s: string) =>
 /** Sentence case for an all-capitals heading ("THE EPISTLE OF BARNABAS" → "The Epistle of Barnabas"). */
 const headingCase = (s: string) => (/[a-z]/.test(s) ? s : titleCase(s));
 
-function seq(name: string, nums: number[]) {
+export function seq(name: string, nums: number[]) {
   const bad = nums.filter((n, i) => n !== (i ? nums[i - 1] + 1 : nums[0]));
   if (bad.length) console.warn(`  ${name}: numbering not consecutive at ${bad.slice(0, 8).join(", ")}`);
 }
@@ -356,7 +357,7 @@ const decodeHtml = (s: string) =>
     .replace(/&(\w+);/g, (m, n: string) => ({ nbsp: " ", amp: "&", quot: '"', lt: "<", gt: ">" })[n] ?? namedEntity(n) ?? m);
 
 /** One avesta.org page: chapters "CHAPTER n." with inline verse numbers "n." → verses. */
-function pahlaviChapters(html: string, name: string) {
+export function pahlaviChapters(html: string, name: string) {
   html = html.replace(/<!--[\s\S]*?-->/g, " ");
   html = html.slice(0, html.lastIndexOf('<div id="menu">')); // the menu and licence at the foot of the page
   // West's footnotes, printed beside the text in a second column.
@@ -661,7 +662,9 @@ async function main() {
   }
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+// Run only as a script (scripts/import-ia-batch-c.ts imports pahlaviChapters from here).
+if (require.main === module)
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });

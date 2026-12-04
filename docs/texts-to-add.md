@@ -17,12 +17,24 @@ or released as PD/CC0/CC BY/CC BY-SA/MIT. Anything else is flagged.
 images of archive.org cu31924096083336 (66 places, `scripts/lib/didascalia-retyped.ts`) and the book is back in the
 catalog under *Broader New Testament*.
 
+**Skylar OK for ALL downloads (chat, Dec 3 2026 ~9:40 PM ET: "OK for all downloads"):** covers batch C (C1-C12; licence checks for C10 Lane and C11 BDB still first) and the source texts for batch D / section 3. Sacred Texts books (C2, C9, B11) stay on the one-a-day Chrome rule.
+
 **Batch B (Dec 3 2026, B1-B10; B11 not part of it):** on the site: Summa Supplement (B2), Ante-Nicene Fathers
 (B3: Didache, Justin's Apologies and Trypho, Irenaeus I-V, Tertullian's Apology, Prescription, Against Marcion I-V),
 Vivekananda's Yoga Sutras (B7), the Rameses-Hittite treaty and the Moabite Stone (B10). Data only: the four
 commentaries MHC, JFB, Clarke, Barnes (B1, `data/commentary/<id>/`, local and git-ignored) and Vivekananda's commentary. Held (reasons in
 LICENSES.md "Batch B texts"): Swete LXX (OCR, CC BY-SA), Trent (the scan is the 1934 edition), Telang and Besant-Das,
 Müller's Dhammapada, Fragments of a Faith Forgotten (OCR), Palmer's Qur'an (needs a verse alignment).
+
+**Batch C (Dec 2026, Internet Archive items of C1-C11; branch `texts-batch-c`):** on the site: the Cowell Jataka, all
+547 stories (C1, a work of its own beside Rhys Davids' vol. 1), Dadestan-i Denig 42-94 (now complete) and the Selections
+of Zadspram 1-25 (C6, avesta.org e-texts, CC BY 4.0), Woods' Yoga Sutras (C8, sutra text only). Held (reasons in
+LICENSES.md "Batch C texts"): Keith's Black Yajur Veda (C3), Eggeling's Satapatha (C4), Legge's Li Ki (C5) and the
+rest of West's Pahlavi texts (C6) for garbled OCR; the Puranas (C7: Markandeya, Agni, Matsya, Garuda, Brahmavaivarta)
+for OCR or garbled chapter headings, with better copies noted for Markandeya and Matsya. C3, C4 and C5 have clean
+Sacred Texts transcriptions for the Chrome queue. C2 and C9 stay on the Chrome queue; C12 skipped. Licence checks:
+C11 BDB (openscriptures/HebrewLexicon) is CC BY 4.0 (credit the Open Scriptures Hebrew Bible Project); C10 Lane's
+Lexicon: the app repo has no licence file, its database (laneslexicon/LexiconDatabase) is GPL-3.0; nothing imported.
 
 ---
 

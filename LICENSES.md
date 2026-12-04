@@ -818,6 +818,62 @@ gives permission: `CCEL_PERMISSION` in `src/lib/commentary.ts` switches them on,
   1-16 exist only on Wikisource, whose 65 suras are unnumbered paragraphs of several verses each; it needs a
   verse-level alignment to the Hafs numbering like Rodwell's and Sale's.
 
+## Batch C texts (added Dec 2026)
+
+Downloaded with Skylar's OK (batch C of `docs/texts-to-add.md`) from the Internet Archive (`scripts/ia-batch-c-sources.ts`,
+the archive's OCR text layer) and avesta.org. Imported by `scripts/import-ia-batch-c.ts`, checked by
+`scripts/check-ia-batch-c.ts` (every 8-word window of the output looked up in the download) and by comparing pages of
+the output with the Internet Archive page images. All published before 1931 (public domain in the US) unless noted.
+
+### Texts on the site
+
+- **The Jataka, ed. E. B. Cowell** (C1) — *The Jataka, or Stories of the Buddha's Former Births*, translated from the
+  Pali "by various hands" (Cambridge University Press): vol. 1 tr. Robert Chalmers (1895), vol. 2 W. H. D. Rouse
+  (1895), vol. 3 H. T. Francis and R. A. Neil (1897), vol. 4 W. H. D. Rouse (1901), vol. 5 H. T. Francis (1905),
+  vol. 6 E. B. Cowell and W. H. D. Rouse (1907). Internet Archive `jatakaorstoriesofb01cowe`,
+  `jatakaorstoriesofb02cowe`, `jatakaorstoriesofb03cowe`, `jatakaorstorieso0000whdr`,
+  `cup-jataka-vol-5-francis-cowell-1905`, `jatakaorstorieso06cowe`. All 547 stories under the edition's numbers, a
+  paragraph per verse. Changed: running heads, page numbers, the Pali-text page numbers in brackets, footnotes, the
+  translators' bracketed notes, prefaces and indexes left out; two numbering slips in the print followed by the
+  contents (No. 267 printed "266"; 198's title from the vol. 2 corrigenda). OCR slips remain in places (a misread
+  letter, often in the italic opening words; a long stanza sometimes split over two verses). Rhys Davids' volume 1
+  (Gutenberg) stays as its own work.
+- **Dadestan-i Denig, chapters 42-94** (C6) — tr. E. W. West, SBE 18 (1882); e-text © Joseph H. Peterson, avesta.org
+  `mp/dd42.htm`, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) on the page. Completes the batch A
+  version (chapters 1-41). Read with the batch A parser.
+- **Selections of Zadspram, chapters 1-25** (C6) — tr. E. W. West, SBE 5 (1880, chs. 1-11) and SBE 47 (1897,
+  chs. 12-25); e-text © Joseph H. Peterson, avesta.org `mp/zadspram.html`, CC BY 4.0 on the page. Chapter 34 of the
+  e-text (from R. C. Zaehner's *Zurvan*, 1955, in copyright) is left out, as are the notes.
+- **Yoga Sutras, J. H. Woods** (C8) — *The Yoga-System of Patanjali* (Harvard Oriental Series 17, 1914), Internet
+  Archive `yogasystemofpata00wooduoft`. The 195 sutras from Woods' own list of the sutras "without the Comment or the
+  Explanation" (pp. xxix-xli); his group headings and summaries, and Vyasa's comment and Vachaspati Misra's
+  explanation, are left out. A few OCR slips corrected against the page images (Içvara, çuddha, Repetition,
+  Rain-cloud).
+
+### Held back (downloaded, not on the site)
+
+- **Black Yajur Veda, Keith** (C3; `vedaofblackyajus01keit`, `02keit`): Sanskrit names garbled in most paragraphs
+  ("t^ukra", R read as E: "Eudra"), the lettered mantras misread and the side notes merged into the text.
+- **Satapatha Brahmana, Eggeling** (C4; `satapathabrhma01-05eggeuoft`): the transliterated Sanskrit terms are garbled
+  in nearly every paragraph ("Upa;;^^!", "\Jp3.msu"). A clean transcription is on Sacred Texts (Chrome queue).
+- **Li Ki, Legge** (C5; `wg927`, `wg928`): Legge's romanised Chinese names garbled throughout ("W^ien-nih", "k\&.").
+  Sacred Texts has a transcription (Chrome queue).
+- **Pahlavi Texts, West, the rest of SBE 18/24/37/47** (C6): the IA OCR misreads West's italics throughout ("avd",
+  "de" for *be*). The avesta.org e-texts of the Menog-i Khrad, Shkand-gumanig Vizar and Denkard 5, 7, 8 and 9 carry no
+  licence (only "copyright © Joseph H. Peterson"), so they are not used; the Saddar page did not download.
+- **Markandeya Purana, Pargiter** (C7; DLI `in.ernet.dli.2015.47519`): line ends cut off in the scan. A better copy
+  exists (`dli.bengal.10689.924`); not imported yet.
+- **Agni Purana, M. N. Dutt** (C7; DLI 279469, 33600, 189132, 33602): frequent OCR errors and cropped lines.
+- **Matsya Purana** (C7; DLI 45856, 45858): OCR errors in the DLI copies; `india.history.resource.118363` (part 2)
+  looks cleaner, not imported yet.
+- **Garuda Purana, M. N. Dutt** (C7; DLI 33648, 189320, 189321 and the Cornell copy `cu31924023202819`): the Cornell
+  text is readable but many chapter headings are garbled ("CMAPIEK CXC.", "CHAPTER JCLVII.") or missing (40, 81, 92
+  not found), so chapters cannot be numbered reliably by script yet.
+- **Brahmavaivarta Purana, R. N. Sen** (C7; `brahmavaivartapu04allauoft`): the text layer is from a Devanagari OCR
+  engine and unreadable as English.
+- **Devi Bhagavatam** (C2) and **Gill's Exposition** (C9): Sacred Texts only, one a day via Chrome; not part of this
+  batch. **C12** (Chinese texts): OCR too poor, skipped.
+
 ## Recorded audio (audio v2)
 
 - **King James Version, human reading**: read by Michael Armenta for LibriVox (2001), public domain

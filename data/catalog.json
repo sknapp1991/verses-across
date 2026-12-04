@@ -134,7 +134,9 @@
     { "id": "alchemy-happiness", "name": "The Alchemy of Happiness", "versification": "alchemy-happiness" },
     { "id": "bird-parliament", "name": "Bird-Parliament (Attar's Conference of the Birds)", "versification": "bird-parliament" },
     { "id": "liezi", "name": "Liezi (Lieh Tzŭ)", "versification": "liezi" },
-    { "id": "dadestan-i-denig", "name": "Dadestan-i Denig", "versification": "dadestan-i-denig" }
+    { "id": "dadestan-i-denig", "name": "Dadestan-i Denig", "versification": "dadestan-i-denig" },
+    { "id": "jataka-cowell", "name": "The Jataka (Cowell edition)", "versification": "jataka-cowell" },
+    { "id": "zadspram", "name": "Selections of Zadspram", "versification": "zadspram" }
   ],
   "versions": [
     {
@@ -3008,11 +3010,65 @@
       "year": 1882,
       "translator": "E. W. West, from the Pahlavi",
       "license": "CC BY 4.0",
-      "licenseNote": "Chapters 1-41 of 94 (the rest is on a second page of the e-text, not imported yet): the high priest Manushchihr's answers to his community's questions (9th century). Verse = West's numbered sections; chapter titles from the e-text's contents. West's translation (1882) is in the public domain; the e-text, which normalises spelling and adds some modern names in brackets, is © Joseph H. Peterson and licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). West's footnotes and the page numbers are left out.",
+      "licenseNote": "All 94 chapters (1-41 from the e-text's first page, 42-94 from its second page, avesta.org/mp/dd42.htm): the high priest Manushchihr's answers to his community's questions (9th century). Verse = West's numbered sections; chapter titles from the e-text's contents. West's translation (1882) is in the public domain; the e-text, which normalises spelling and adds some modern names in brackets, is © Joseph H. Peterson and licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). West's footnotes and the page numbers are left out.",
       "attribution": "Dadestan-i Denig, translated by E. W. West (Sacred Books of the East, vol. 18; Oxford: Clarendon Press, 1882), public domain; e-text © Joseph H. Peterson, avesta.org, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
       "sourceUrl": "https://www.avesta.org/mp/dd.htm",
       "licensed": false,
       "versification": "dadestan-i-denig"
+    },
+    {
+      "id": "cowell",
+      "work": "jataka-cowell",
+      "abbr": "Cowell",
+      "name": "The Jataka, or Stories of the Buddha's Former Births (ed. E. B. Cowell)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1895,
+      "yearNote": "Cambridge University Press, 6 vols., 1895-1907",
+      "translator": "Robert Chalmers (vol. 1), W. H. D. Rouse (vols. 2 and 4), H. T. Francis and R. A. Neil (vol. 3), H. T. Francis (vol. 5), E. B. Cowell and W. H. D. Rouse (vol. 6); ed. E. B. Cowell",
+      "license": "Public Domain",
+      "licenseNote": "All 547 Jatakas under the edition's numbers; verse = paragraph, a stanza's lines kept as lines. From the Internet Archive's OCR of the six volumes, cleaned by script: running heads, page numbers, the Pali-text page numbers in brackets, footnotes and the translators' bracketed notes are left out, as are the prefaces and indexes. OCR slips remain in places (a misread letter, now and then a footnote line or a sentence out of order).",
+      "attribution": "The Jataka, or Stories of the Buddha's Former Births, translated from the Pali by various hands under the editorship of E. B. Cowell (Cambridge, 1895-1907), public domain; Internet Archive jatakaorstoriesofb01cowe, jatakaorstoriesofb02cowe, jatakaorstoriesofb03cowe, jatakaorstorieso0000whdr, cup-jataka-vol-5-francis-cowell-1905, jatakaorstorieso06cowe.",
+      "sourceUrl": "https://archive.org/details/jatakaorstoriesofb01cowe",
+      "licensed": false,
+      "versification": "jataka-cowell"
+    },
+    {
+      "id": "west-zs",
+      "work": "zadspram",
+      "abbr": "West",
+      "name": "Selections of Zadspram (E. W. West, Sacred Books of the East 5 and 47)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1880,
+      "yearNote": "Chapters 1-11 in SBE 5 (1880), 12-25 in SBE 47 (1897)",
+      "translator": "E. W. West, from the Pahlavi",
+      "license": "CC BY 4.0",
+      "licenseNote": "Chapters 1-25, all that West translated: the creation and the seven battles against Ahriman, and the legend of Zoroaster (9th century). Verse = West's numbered sections; chapter titles from the e-text. Chapter 34 of the e-text (from R. C. Zaehner's Zurvan, 1955) is not included. West's translation is in the public domain; the e-text, which normalises spelling, is © Joseph H. Peterson and licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). West's footnotes and the e-text's notes are left out.",
+      "attribution": "Selections of Zadspram, translated by E. W. West (Sacred Books of the East, vols. 5 and 47; Oxford: Clarendon Press, 1880 and 1897), public domain; e-text © Joseph H. Peterson, avesta.org, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "sourceUrl": "https://www.avesta.org/mp/zadspram.html",
+      "licensed": false,
+      "versification": "zadspram"
+    },
+    {
+      "id": "woods",
+      "work": "yoga-sutras",
+      "abbr": "Woods",
+      "name": "The Yoga-System of Patanjali (James Haughton Woods)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1914,
+      "yearNote": "Harvard Oriental Series 17 (Cambridge, Mass., 1914)",
+      "translator": "James Haughton Woods",
+      "license": "Public Domain",
+      "licenseNote": "Sutra text only (51 + 55 + 55 + 34, the standard numbering), from Woods' own list of the sutras printed without the commentary; his bracketed words are his. Vyasa's comment and Vachaspati Misra's explanation, which fill the rest of the book, are not included. From the Internet Archive's OCR, with a few misread words corrected against the page images.",
+      "attribution": "The Yoga-System of Patanjali, translated by James Haughton Woods (Harvard Oriental Series 17, 1914), public domain; Internet Archive yogasystemofpata00wooduoft.",
+      "sourceUrl": "https://archive.org/details/yogasystemofpata00wooduoft",
+      "licensed": false,
+      "versification": "ys"
     }
   ],
   "religions": [
@@ -3779,7 +3835,8 @@
           "layer": "scripture",
           "items": [
             { "id": "nidana", "name": "The Lineage (Nidanakatha)", "work": "jataka", "chapters": 3, "chapterName": "Epoch" },
-            { "id": "jataka", "name": "Jataka Tales 1–40", "work": "jataka", "chapters": 40, "chapterName": "Jataka" }
+            { "id": "jataka", "name": "Jataka Tales 1–40", "work": "jataka", "chapters": 40, "chapterName": "Jataka" },
+            { "id": "jataka-cowell", "name": "The Jataka, 1–547 (Cowell edition)", "work": "jataka-cowell", "chapters": 547, "chapterName": "Jataka" }
           ]
         }
       ]
@@ -3871,7 +3928,8 @@
           "name": "Pahlavi Texts",
           "layer": "teaching",
           "items": [
-            { "id": "dadestan-i-denig", "name": "Dadestan-i Denig (Religious Decisions)", "work": "dadestan-i-denig", "chapters": 41, "chapterName": "Dadestan-i Denig", "note": "Chapters 1-41 of 94 so far." }
+            { "id": "dadestan-i-denig", "name": "Dadestan-i Denig (Religious Decisions)", "work": "dadestan-i-denig", "chapters": 94, "chapterName": "Dadestan-i Denig" },
+            { "id": "zadspram", "name": "Selections of Zadspram", "work": "zadspram", "chapters": 25, "chapterName": "Zadspram" }
           ]
         }
       ]
