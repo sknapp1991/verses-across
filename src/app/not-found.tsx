@@ -3,6 +3,7 @@ import Link from "next/link";
 import { DIRECTORY_NAME, DIRECTORY_PATH } from "@/lib/directory";
 import { SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { BookFinder } from "@/components/book-finder";
+import { AskToFind } from "@/components/ask-helper-button";
 
 export const metadata: Metadata = { title: "Not found" };
 
@@ -26,6 +27,8 @@ export default function NotFound() {
           </p>
         </header>
         <BookFinder />
+        {/* (only when the helper is on: not in Private mode, not without a helper service) */}
+        <AskToFind className="inline-flex min-h-11 items-center rounded-lg border border-line bg-raised px-4 font-medium text-accent hover:border-accent" />
         <ul className="space-y-2">
           <li>
             <Link href={DIRECTORY_PATH} className={`font-medium text-accent ${a}`}>

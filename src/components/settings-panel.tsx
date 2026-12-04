@@ -18,6 +18,8 @@ import { closePanel, useUi } from "@/lib/ui-store";
 import { updateSettings, useSettings } from "@/lib/settings";
 import { settingsSections, type SettingsSection } from "@/lib/my-scriptures";
 import { PanelHeader } from "./panel-header";
+import { AskHelperButton } from "./ask-helper-button";
+import { SHOW_AROUND } from "@/lib/helper-showcase";
 import { ChevronDown, ChevronRight, GearIcon } from "./icons";
 import {
   AlignControl,
@@ -248,6 +250,9 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
         <Link href="/whats-new" onClick={() => closePanel("settings")} className={`${btn} col-span-2`}>
           What&rsquo;s new
         </Link>
+        <AskHelperButton prefill={SHOW_AROUND} send before={() => closePanel("settings")} className={`${btn} col-span-2`}>
+          Ask the helper to show you around
+        </AskHelperButton>
       </div>
     </>
   );

@@ -1,5 +1,7 @@
 "use client";
 import { openTour } from "./tour";
+import { AskHelperButton } from "./ask-helper-button";
+import { findPrompt } from "@/lib/helper-showcase";
 import Link from "next/link";
 import { openFeedback } from "@/lib/feedback";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
@@ -538,7 +540,15 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                 </Link>
               </li>
             )}
-            {hits.length === 0 && !jump && <li className="px-3 py-6 text-center text-sm text-faint">No matches{side === "library" ? " in the Library" : " in the Scriptures"}</li>}
+            {hits.length === 0 && !jump && (
+              <li className="px-3 pb-2 pt-6 text-center text-sm text-faint">
+                No matches{side === "library" ? " in the Library" : " in the Scriptures"}
+                {/* (opens the helper with their words in the box; not shown in Private mode or without a helper) */}
+                <AskHelperButton prefill={findPrompt(query)} before={onNavigate} className="mt-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 font-medium text-accent hover:bg-raised">
+                  Can&rsquo;t find it? Ask the helper
+                </AskHelperButton>
+              </li>
+            )}
             {hits.map((h) => (
               <li key={`${h.religion.id}/${h.collection.id}/${h.item.id}`}>
                 <ItemRow

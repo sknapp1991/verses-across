@@ -30,6 +30,7 @@ export function BackupNudge() {
     <div
       role="status"
       data-no-swipe
+      data-one-note
       className="fixed bottom-4 left-4 z-40 w-[min(340px,calc(100vw-32px))] rounded-xl border border-line bg-panel p-3 text-sm shadow-xl mb-[env(safe-area-inset-bottom)]"
     >
       <div className="flex items-start gap-2">

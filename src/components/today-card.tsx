@@ -121,7 +121,7 @@ export function SimpleHeadsUp({ blocked = false }: { blocked?: boolean }) {
     document.querySelector<HTMLElement>('#home-mode-switch [aria-checked="true"]')?.focus();
   };
   return (
-    <div role="note" className="relative mb-4 rounded-xl border border-line bg-raised py-2.5 pl-3 pr-12 text-sm text-muted">
+    <div role="note" data-one-note className="relative mb-4 rounded-xl border border-line bg-raised py-2.5 pl-3 pr-12 text-sm text-muted">
       You&apos;re in Simple mode: just the essentials. Want every tool? Switch to Advanced anytime.
       <button
         type="button"

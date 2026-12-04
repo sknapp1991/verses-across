@@ -134,7 +134,7 @@ export function ScripturesCard() {
     document.getElementById("home-today")?.focus();
   };
   return (
-    <section aria-labelledby={id} className="relative mb-4 rounded-2xl border border-line bg-panel p-3 shadow-sm sm:p-4">
+    <section aria-labelledby={id} data-one-note className="relative mb-4 rounded-2xl border border-line bg-panel p-3 shadow-sm sm:p-4">
       <h2 id={id} className="pr-10 font-serif text-lg font-semibold text-ink">
         Which scriptures do you read?
       </h2>

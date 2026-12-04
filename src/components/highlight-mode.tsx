@@ -49,6 +49,7 @@ export function ModeBanner() {
     <ModeBubbleOnPhone />
     <div
       data-no-swipe
+      data-one-note
       className="mode-banner hidden shrink-0 desk:flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-accent/40 bg-accent-soft px-3 py-1.5 text-sm text-ink md:px-4"
     >
       <span className="flex min-w-0 flex-1 basis-0 items-center gap-2">
@@ -169,6 +170,7 @@ function ModeBubble() {
       data-no-swipe
       data-note-avoid
       style={{ bottom }}
+      data-one-note
       className="fixed left-3 z-20 flex animate-[chip-in_200ms_ease-out] flex-col items-start gap-1 desk:hidden print:hidden"
     >
       {highlightMode && colours && (
