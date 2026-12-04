@@ -11,7 +11,7 @@ import { FounderGate } from "@/components/founder-gate";
  */
 export const metadata: Metadata = {
   title: "Classic commentary",
-  description: "Matthew Henry's notes beside the text, chapter by chapter.",
+  description: "Classic commentary notes beside the text, chapter by chapter.",
   robots: { index: false, follow: false },
 };
 

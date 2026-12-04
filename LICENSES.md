@@ -755,6 +755,13 @@ republishing CCEL's edition. Re-create them locally with the import script.
   (2002, ThML), Distribution License "Public Domain"; its .conf names no text source. Barnes's "No specific Barnes
   text on this verse" stand-ins are dropped; their cross references are kept.
 
+**On the site (ROADMAP ST3, Dec 3 2026):** the reader's Commentary panel (a verse's menu → "Commentary") shows
+**clarke** and **barnes** only, each with its author, date and credit (Clarke: "Text from Wikisource's transcription
+(Wikisource's edits: CC BY-SA 4.0)"). Their JSON is uploaded one chapter per file to R2 (`scripts/upload-commentary.ts`,
+`commentary/<id>/<book>/<chapter>.json` and `…/intro.json`, served by `/api/commentary`; only the small
+`data/commentary/manifest.json` is in the repo). **mhc** and **jfb** (and the Concise in the reader) stay off until CCEL
+gives permission: `CCEL_PERMISSION` in `src/lib/commentary.ts` switches them on, and the route refuses them until then.
+
 ### Texts on the site (`scripts/import-batch-b-wiki.ts`)
 
 - **Summa Theologiae, Supplement to the Third Part (QQ. 1-99)** — Fathers of the English Dominican Province (first

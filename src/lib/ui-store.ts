@@ -12,7 +12,7 @@ import { getSettings, WIDE_QUERY } from "./settings";
 import { getGroups } from "./groups";
 import { simpleHides } from "./simple-home";
 
-export type PanelId = "search" | "study" | "progress" | "plans" | "groups" | "interlinear" | "settings";
+export type PanelId = "search" | "study" | "progress" | "plans" | "groups" | "interlinear" | "commentary" | "settings";
 export type Panel = PanelId | null;
 /** `version`: the column that was tapped (read aloud uses it). */
 export type VerseMenuState = (StudyRef & { verse: string; focus?: "note" | "ask"; version?: string }) | null;

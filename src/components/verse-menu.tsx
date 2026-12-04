@@ -19,10 +19,12 @@ import { MAIL_CHOICES, mailWith, openEmail, setMailWith } from "@/lib/email-with
 import { askAboutVerse, sendAi, useAiChat } from "@/lib/ai-chat";
 import { useSettings, versionColor } from "@/lib/settings";
 import { renderVerseImage, shareVerseImage } from "@/lib/verse-image";
-import { CloseIcon, ClockIcon, CopyIcon, HeadphonesIcon, ImageIcon, LinkIcon, MailIcon, SparkIcon, StarIcon } from "./icons";
+import { ChatIcon, CloseIcon, ClockIcon, CopyIcon, HeadphonesIcon, ImageIcon, LinkIcon, MailIcon, SparkIcon, StarIcon } from "./icons";
 import { Modal } from "./modal";
 import { usePrivate } from "@/lib/privacy";
 import { hasInterlinear, showInterlinear } from "./interlinear-panel";
+import { hasCommentary } from "@/lib/commentary";
+import { showCommentary } from "@/lib/commentary-store";
 
 export type VerseText = AskTranslation & { dir: "ltr" | "rtl"; lang: string; id?: string };
 
@@ -329,6 +331,20 @@ function MenuBody({
                 א
               </span>{" "}
               Interlinear
+            </button>
+          )}
+          {hasCommentary(r.work, r.book) && (
+            <button
+              type="button"
+              onClick={() => {
+                saveIfChanged();
+                closeVerseMenu();
+                showCommentary({ work: r.work, book: r.book, chapter: r.chapter, verse: r.verse });
+              }}
+              className={`${pill} border-line`}
+              title="What classic commentators (Adam Clarke, Albert Barnes) wrote on this verse"
+            >
+              <ChatIcon width={18} height={18} /> {simple ? "What do commentators say?" : "Commentary"}
             </button>
           )}
         </div>

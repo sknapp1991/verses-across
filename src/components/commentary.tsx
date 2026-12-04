@@ -1,12 +1,14 @@
 "use client";
 /**
- * Classic commentary (study lab, my brother's ticket 7a62bb28): a chapter of the KJV with Matthew Henry's Concise
- * Commentary beside the verses each note covers (stacked on phones). Book and chapter are remembered on this device.
+ * Classic commentary (study lab, my brother's ticket 7a62bb28): a chapter of the KJV with a classic commentary beside
+ * the verses each note covers (stacked on phones). Book, chapter and commentary are remembered on this device.
+ * The same sources and picker as the reader's Commentary panel (src/lib/commentary.ts): Matthew Henry's Concise (as
+ * before; this page is founder-gated), Adam Clarke and Albert Barnes (from R2, once uploaded).
  */
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { booksOfWork, chapterTitle, readHref } from "@/lib/catalog";
-import { commentaryRows, COMMENTARY_SOURCE, loadCommentary, noteSpan, type CommentaryBook } from "@/lib/commentary";
+import { commentariesFor, commentaryRows, loadChapterNotes, loadIntro, noteSpan, versesLabel, type CommentaryInfo, type CommentaryNote } from "@/lib/commentary";
 import { LabTopBar } from "./lab-top-bar";
 
 type Verse = { v: string; t: string };
@@ -14,10 +16,10 @@ type KjvBook = { chapters: Record<string, { verses: Verse[] }> };
 type Pick = { book: string; chapter: number };
 
 const KEY = "commentary:pick";
+const SOURCE_KEY = "commentary:source";
 const BOOKS = booksOfWork("bible").filter((b) => b.collection.id === "ot" || b.collection.id === "nt");
 
 const kjvCache = new Map<string, Promise<KjvBook>>();
-const noteCache = new Map<string, Promise<CommentaryBook>>();
 function loadKjv(book: string) {
   let p = kjvCache.get(book);
   if (!p) {
@@ -30,14 +32,11 @@ function loadKjv(book: string) {
   }
   return p;
 }
-function loadNotes(book: string) {
-  let p = noteCache.get(book);
-  if (!p) {
-    p = loadCommentary(book);
-    p.catch(() => noteCache.delete(book));
-    noteCache.set(book, p);
-  }
-  return p;
+/** A chapter's notes and (chapter 1) the book's introduction; throws when they couldn't load. */
+async function loadNotes(c: CommentaryInfo, book: string, chapter: number): Promise<{ notes: CommentaryNote[]; intro: string }> {
+  const [notes, intro] = await Promise.all([loadChapterNotes(c, book, chapter), chapter === 1 ? loadIntro(c, book) : ""]);
+  if (!notes) throw new Error(`commentary ${c.id} ${book} ${chapter}`);
+  return { notes, intro: intro ?? "" };
 }
 
 function valid(p: Partial<Pick> | null | undefined): Pick {
@@ -57,7 +56,6 @@ function step(p: Pick, d: 1 | -1): Pick | undefined {
   return i > 0 ? { book: BOOKS[i - 1].id, chapter: BOOKS[i - 1].chapters ?? 1 } : undefined;
 }
 
-const versesLabel = (s: string) => (/[-,]/.test(s) ? `Verses ${s.replace(/-/g, "–")}` : `Verse ${s}`);
 
 function Paragraphs({ text, className }: { text: string; className?: string }) {
   return (
@@ -73,8 +71,11 @@ function Paragraphs({ text, className }: { text: string; className?: string }) {
 
 export function Commentary() {
   const [pick, setPick] = useState<Pick>(() => valid(null));
-  const [data, setData] = useState<{ key: string; verses: Verse[]; notes: CommentaryBook } | null>(null);
+  const [sourceId, setSourceId] = useState("mhcc");
+  const [data, setData] = useState<{ key: string; verses: Verse[]; notes: CommentaryNote[]; intro: string } | null>(null);
   const [failed, setFailed] = useState("");
+  const sources = useMemo(() => commentariesFor("bible", pick.book, { lab: true }), [pick.book]);
+  const source = sources.find((c) => c.id === sourceId) ?? sources[0];
 
   // Where you left off (read after hydration).
   useEffect(() => {
@@ -82,25 +83,37 @@ export function Commentary() {
       const saved = localStorage.getItem(KEY);
       // eslint-disable-next-line react-hooks/set-state-in-effect -- restoring the saved pick once, after hydration
       if (saved) setPick(valid(JSON.parse(saved) as Partial<Pick>));
+      const src = localStorage.getItem(SOURCE_KEY);
+      if (src) setSourceId(src);
     } catch {
       /* no storage: start at Genesis 1 */
     }
   }, []);
 
-  const key = `${pick.book}/${pick.chapter}`;
+  const key = `${source?.id}/${pick.book}/${pick.chapter}`;
   useEffect(() => {
+    if (!source) return;
     let live = true;
-    Promise.all([loadKjv(pick.book), loadNotes(pick.book)])
-      .then(([kjv, notes]) => {
-        if (live) setData({ key: `${pick.book}/${pick.chapter}`, verses: kjv.chapters[String(pick.chapter)]?.verses ?? [], notes });
+    Promise.all([loadKjv(pick.book), loadNotes(source, pick.book, pick.chapter)])
+      .then(([kjv, n]) => {
+        if (live) setData({ key, verses: kjv.chapters[String(pick.chapter)]?.verses ?? [], notes: n.notes, intro: n.intro });
       })
       .catch(() => {
-        if (live) setFailed(`${pick.book}/${pick.chapter}`);
+        if (live) setFailed(key);
       });
     return () => {
       live = false;
     };
-  }, [pick.book, pick.chapter]);
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const chooseSource = (id: string) => {
+    setSourceId(id);
+    try {
+      localStorage.setItem(SOURCE_KEY, id);
+    } catch {
+      /* not remembered */
+    }
+  };
 
   const choose = (p: Pick) => {
     setPick(p);
@@ -114,7 +127,7 @@ export function Commentary() {
   const book = BOOKS.find((b) => b.id === pick.book)!;
   const ready = data?.key === key ? data : null;
   const error = !ready && failed === key ? "This chapter didn't load. Check your connection and try again." : "";
-  const notes = useMemo(() => ready?.notes.chapters[String(pick.chapter)] ?? [], [ready, pick.chapter]);
+  const notes = useMemo(() => ready?.notes ?? [], [ready]);
   const overview = notes.find((n) => !n.verses);
   const rows = useMemo(() => (ready ? commentaryRows(ready.verses, notes) : []), [ready, notes]);
   // Notes whose verses aren't in this chapter's text (rare): shown after the chapter so nothing is lost.
@@ -134,14 +147,27 @@ export function Commentary() {
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
         <header className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Classic commentary</p>
-          <h1 className="font-serif text-3xl font-semibold text-ink">Matthew Henry beside the text</h1>
+          <h1 className="font-serif text-3xl font-semibold text-ink">{source?.author ?? "Commentary"} beside the text</h1>
           <p className="text-muted">
-            Read a chapter of the King James Version with short notes from Matthew Henry&apos;s commentary next to the verses they explain.
-            They are one Protestant reading of the Bible from the early 1700s, shortened later by other hands: one voice among many.
+            Read a chapter of the King James Version with notes from a classic commentary next to the verses they explain. Each is one
+            reading of the Bible from its own time and church: one voice among many.
           </p>
         </header>
 
         <section className="grid grid-cols-2 gap-3 rounded-2xl border border-line bg-panel p-4">
+          <div role="group" aria-label="Commentary" className="col-span-2 flex flex-wrap gap-1.5">
+            {sources.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                aria-pressed={c.id === source?.id}
+                onClick={() => chooseSource(c.id)}
+                className={`min-h-9 rounded-full border px-3 text-sm ${c.id === source?.id ? "border-accent bg-accent-soft text-accent" : "border-line text-muted hover:bg-raised hover:text-ink"}`}
+              >
+                {c.short}
+              </button>
+            ))}
+          </div>
           <label className="block space-y-1">
             <span className="text-xs font-medium text-muted">Book</span>
             <select value={pick.book} onChange={(e) => choose(valid({ book: e.target.value, chapter: 1 }))} className={select}>
@@ -195,10 +221,12 @@ export function Commentary() {
 
         {ready && (
           <>
-            {pick.chapter === 1 && ready.notes.intro && (
+            {pick.chapter === 1 && ready.intro && (
               <details className="rounded-2xl border border-line bg-panel p-4">
-                <summary className="cursor-pointer text-sm font-medium text-ink">Matthew Henry&apos;s introduction to {book.name}</summary>
-                <Paragraphs text={ready.notes.intro} className="mt-3 text-sm leading-relaxed text-muted" />
+                <summary className="cursor-pointer text-sm font-medium text-ink">
+                  {source?.short}&apos;s introduction to {book.name}
+                </summary>
+                <Paragraphs text={ready.intro} className="mt-3 text-sm leading-relaxed text-muted" />
               </details>
             )}
 
@@ -210,7 +238,7 @@ export function Commentary() {
             )}
 
             {!notes.some((n) => n.verses) && (
-              <p className="text-sm text-muted">Matthew Henry&apos;s concise commentary has no notes for this chapter in our copy.</p>
+              <p className="text-sm text-muted">{source?.short} has no notes for this chapter in our copy.</p>
             )}
 
             <div className="space-y-4">
@@ -227,6 +255,7 @@ export function Commentary() {
                   {row.note ? (
                     <aside className="rounded-2xl border border-line bg-panel p-4">
                       <p className="text-xs font-semibold text-accent">{versesLabel(row.note.verses)}</p>
+                      {row.note.title && <p className="mt-1 font-serif text-sm font-semibold text-ink">{row.note.title}</p>}
                       <Paragraphs text={row.note.text} className="mt-2 text-sm leading-relaxed text-muted" />
                     </aside>
                   ) : (
@@ -236,8 +265,8 @@ export function Commentary() {
               ))}
             </div>
 
-            {leftover.map((n) => (
-              <aside key={n.verses} className="rounded-2xl border border-line bg-panel p-4">
+            {leftover.map((n, i) => (
+              <aside key={`${n.verses}:${i}`} className="rounded-2xl border border-line bg-panel p-4">
                 <p className="text-xs font-semibold text-accent">{versesLabel(n.verses)}</p>
                 <Paragraphs text={n.text} className="mt-2 text-sm leading-relaxed text-muted" />
               </aside>
@@ -256,18 +285,24 @@ export function Commentary() {
 
         <footer className="space-y-2 border-t border-line pt-4 text-xs text-faint">
           <p>
-            Bible text: King James Version. Notes: {COMMENTARY_SOURCE.author}, {COMMENTARY_SOURCE.title} (public domain), from{" "}
-            <a href={COMMENTARY_SOURCE.url} className="text-accent hover:underline" target="_blank" rel="noopener noreferrer">
-              {COMMENTARY_SOURCE.from}
-            </a>
-            , text from the Christian Classics Ethereal Library&apos;s transcription (ccel.org).
+            Bible text: King James Version.
+            {source && (
+              <>
+                {" "}
+                Notes: {source.author}, <cite>{source.title}</cite> ({source.date}).{" "}
+                {source.credit.map((part, i) =>
+                  typeof part === "string" ? (
+                    <span key={i}>{part}</span>
+                  ) : (
+                    <a key={i} href={part.href} className="text-accent hover:underline" target="_blank" rel="noopener noreferrer">
+                      {part.text}
+                    </a>
+                  ),
+                )}
+              </>
+            )}
           </p>
-          <p>
-            Matthew Henry (1662–1714) was a Nonconformist minister, born in Wales. He wrote his full commentary from 1706 until his death;
-            Romans to Revelation were completed after he died by other ministers. This concise version is a later abridgement of that work by
-            other hands. Its notes reflect one Protestant reading of the Bible from the early 1700s: helpful for seeing how readers of that
-            time understood a passage, not the only way to read it.
-          </p>
+          {source && <p>{source.about} Its notes reflect one reading of the Bible from its time: helpful for seeing how readers then understood a passage, not the only way to read it.</p>}
         </footer>
       </div>
     </main>
