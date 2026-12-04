@@ -12,7 +12,8 @@ import { SITE_NAME } from "@/lib/site";
 import { SITE_SIDE } from "@/lib/site";
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { openAi } from "@/lib/ai-chat";
+import { openAi, useAiChat } from "@/lib/ai-chat";
+import { usePrivate } from "@/lib/privacy";
 import { openPanel, openSettings } from "@/lib/ui-store";
 import { openDownloads } from "./downloads-dialog";
 import { BookIcon, ColumnsIcon, GearIcon, HeadphonesIcon, LanguagesIcon, LibraryIcon, RocketIcon, SparkIcon, StarIcon, TrophyIcon } from "./icons";
@@ -74,6 +75,8 @@ type Step = {
   body: string;
   where: string;
   tryIt?: { label: string; go?: () => void; href?: string };
+  /** The card's title and text while the helper is on (a service set up, not Private mode). */
+  withHelper?: { title: string; body: string; where: string };
   advanced?: boolean;
   simple?: boolean;
 };
@@ -109,6 +112,16 @@ const ALL_STEPS: Step[] = [
       ? "Text size, light or dark, colours, and Simple or Advanced. Nothing is lost when you switch."
       : "Text size, light or dark, colours, which scriptures show, and Simple or Advanced. Nothing is lost when you switch.",
     where: "The menu ☰ at the top left, then Settings.",
+    // (Dec 3, helper-showcase.ts: the helper can take you there, so the third card says so, keeping the tour at three)
+    withHelper: {
+      title: "Change anything, or just ask",
+      body:
+        (SITE_SIDE === "library"
+          ? "Settings has text size, light or dark, colours, and Simple or Advanced."
+          : "Settings has text size, light or dark, colours, which scriptures show, and Simple or Advanced.") +
+        " Not sure where something is? Tap Ask at the top: \"Ask anything, even where something is, and I'll open it for you.\"",
+      where: "The menu ☰ at the top left, then Settings. Ask is in the bar at the top.",
+    },
     tryIt: { label: "Open Settings", go: () => openSettings() },
   },
   {
@@ -225,7 +238,10 @@ export function Tour() {
   useAutoOpen();
   const isOpen = useOpen();
   const { simple } = useMode();
-  const STEPS = simple ? ALL_STEPS.filter((x) => x.simple) : ALL_STEPS.filter((x) => !x.simple);
+  const { ready } = useAiChat();
+  const privateMode = usePrivate();
+  const helperOn = !!ready && !privateMode;
+  const STEPS = (simple ? ALL_STEPS.filter((x) => x.simple) : ALL_STEPS.filter((x) => !x.simple)).map((x) => (helperOn && x.withHelper ? { ...x, ...x.withHelper } : x));
   const [step, setStep] = useState(0);
   const [dontShow, setDontShow] = useState(true);
   const live = useRef<HTMLParagraphElement>(null);

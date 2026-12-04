@@ -6,7 +6,9 @@
  * (it becomes the Ask button in the top bar). Phone: a sheet over the bottom of the reader.
  * Every question includes where the reader is (chapter, versions, Simple or Advanced), and optionally a verse.
  */
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, SITE_SIDE } from "@/lib/site";
+import { useMode } from "@/lib/mode";
+import { EMPTY_LINE, helperChips } from "@/lib/helper-showcase";
 import { Fragment, memo, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { AiWord, looksForeign } from "./ai-word";
@@ -21,6 +23,7 @@ import {
   setAiBox,
   setAiDeep,
   stopAi,
+  takeAiDraft,
   useAiChat,
   type ActionLine,
   type WinBox,
@@ -40,12 +43,6 @@ import { CloseIcon, CopyIcon, MinusIcon, NoteIcon, SendIcon, ShareIcon, SparkIco
 import { useReaderState } from "./use-reader-state";
 import { HELPER_PRIVACY, usePrivate } from "@/lib/privacy";
 
-const SUGGESTIONS = [
-  "Summarize this chapter",
-  "Why do the translations differ here?",
-  "Make me a 7-day reading plan on forgiveness",
-  "Where do I change the text size?",
-];
 /** Where the conversation was scrolled (kept while the window is closed or the page changes). */
 let savedScroll: number | null = null;
 const MIN_W = 300;
@@ -171,6 +168,24 @@ export function AiWindow() {
   useEffect(() => {
     if (showing && chat.attached) inputRef.current?.focus();
   }, [showing, chat.attached]);
+  // Opened with a question filled in (the menu's "Can't find it?", the not-found page): into the box, ready to send.
+  const { simple } = useMode();
+  const draftId = chat.draft?.id;
+  useEffect(() => {
+    const d = chat.draft;
+    if (!showing || !d) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the draft comes from outside (openAi), once
+    setInput(d.text);
+    takeAiDraft();
+    const id = requestAnimationFrame(() => {
+      const el = inputRef.current;
+      if (!el) return;
+      el.focus();
+      el.setSelectionRange(el.value.length, el.value.length);
+    });
+    return () => cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per draft
+  }, [showing, draftId]);
 
   if (!showing) return null;
 
@@ -280,18 +295,18 @@ export function AiWindow() {
       >
         {chat.messages.length === 0 && (
           <div className="space-y-3">
-            <p className="text-muted">
-              Ask about {ctx ? <strong className="text-ink">{ctx.reference}</strong> : "what you're reading"} or any of the texts, or how to do
-              something in the app: the helper can open a chapter, a setting or a page for you, and set up a reading plan. It knows
-              where you are{ctx ? ` (${ctx.versions.map((v) => v.abbr).join(", ")})` : ""}. Tap a verse → <em>Ask about this verse</em> for one verse.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {SUGGESTIONS.map((s) => (
-                <button key={s} type="button" onClick={() => send(s)} className="rounded-full border border-line bg-raised px-3 py-1.5 text-left hover:border-accent hover:text-accent">
+            <p className="font-medium text-ink">{EMPTY_LINE}</p>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Try asking">
+              {helperChips({ simple, library: SITE_SIDE === "library", inChapter: !!ctx }).map((s) => (
+                <button key={s} type="button" onClick={() => send(s)} className="min-h-9 rounded-full border border-line bg-raised px-3 py-1.5 text-left hover:border-accent hover:text-accent">
                   {s}
                 </button>
               ))}
             </div>
+            <p className="text-xs text-muted">
+              Or ask about {ctx ? <strong className="text-ink">{ctx.reference}</strong> : "what you're reading"} or any of the texts. I know where you
+              are{ctx ? ` (${ctx.versions.map((v) => v.abbr).join(", ")})` : ""}. Tap a verse → <em>Ask about this verse</em> for one verse.
+            </p>
           </div>
         )}
         {!listed && <p className="animate-pulse text-muted">…</p>}

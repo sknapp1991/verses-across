@@ -146,7 +146,7 @@ export function InstallCard() {
       } catch {
         /* private mode */
       }
-      if (!tourDone || document.querySelector("dialog[open], .news-card") || document.querySelector('[aria-label="Read aloud"]')) return;
+      if (!tourDone || document.querySelector("dialog[open], .news-card, .ask-hint") || document.querySelector('[aria-label="Read aloud"]')) return;
       window.clearInterval(t);
       setOpen(true);
     }, STEP);

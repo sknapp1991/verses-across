@@ -55,11 +55,13 @@ type Chat = {
   ready: boolean | null;
   /** "In depth": longer, more thorough answers (slower). */
   deep: boolean;
+  /** A question to put in the box when the window opens (openAi with a prefill; `id` tells two of the same apart). */
+  draft: { text: string; id: number } | null;
 };
 
 const KEY = "gs:ai:v1"; // this device: open / minimized, the window box, In depth
 const TALK = "va-helper-talk:v1"; // this tab: the conversation
-let chat: Chat = { open: false, minimized: false, busy: false, messages: [], attached: null, box: null, ready: null, deep: false };
+let chat: Chat = { open: false, minimized: false, busy: false, messages: [], attached: null, box: null, ready: null, deep: false, draft: null };
 const SERVER = chat;
 let loaded = false;
 let readingCtx: ReadingContext | null = null;
@@ -160,9 +162,20 @@ const aiOff = () => {
   toast(new PrivateModeError("The helper").message, 5000);
   return true;
 };
-export const openAi = () => {
-  if (!aiOff()) set({ open: true, minimized: false });
+let draftId = 0;
+/**
+ * Opens (or restores) the helper. With `prefill`, that question goes in the box for the reader to send or change;
+ * with `{ send: true }`, it is asked at once (the empty helper's chips, Settings' "show you around"). A non-string
+ * (a click event passed through) counts as no prefill.
+ */
+export const openAi = (prefill?: unknown, opts?: { send?: boolean }) => {
+  if (aiOff()) return;
+  const text = typeof prefill === "string" ? prefill.trim().slice(0, MAX_QUESTION) : "";
+  set({ open: true, minimized: false, ...(text && !opts?.send ? { draft: { text, id: ++draftId } } : {}) });
+  if (text && opts?.send) void sendAi(text);
 };
+/** The window has put the draft in its box. */
+export const takeAiDraft = () => set({ draft: null }, false);
 export const minimizeAi = () => set({ minimized: true });
 export const closeAi = () => set({ open: false, minimized: false });
 export const setAiBox = (box: WinBox) => set({ box });
