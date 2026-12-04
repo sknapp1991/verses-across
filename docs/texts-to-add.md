@@ -26,15 +26,17 @@ commentaries MHC, JFB, Clarke, Barnes (B1, `data/commentary/<id>/`, local and gi
 LICENSES.md "Batch B texts"): Swete LXX (OCR, CC BY-SA), Trent (the scan is the 1934 edition), Telang and Besant-Das,
 Müller's Dhammapada, Fragments of a Faith Forgotten (OCR), Palmer's Qur'an (needs a verse alignment).
 
-**Batch C (Dec 2026, Internet Archive items of C1-C11; branch `texts-batch-c`):** on the site: the Cowell Jataka, all
-547 stories (C1, a work of its own beside Rhys Davids' vol. 1), Dadestan-i Denig 42-94 (now complete) and the Selections
-of Zadspram 1-25 (C6, avesta.org e-texts, CC BY 4.0), Woods' Yoga Sutras (C8, sutra text only). Held (reasons in
-LICENSES.md "Batch C texts"): Keith's Black Yajur Veda (C3), Eggeling's Satapatha (C4), Legge's Li Ki (C5) and the
-rest of West's Pahlavi texts (C6) for garbled OCR; the Puranas (C7: Markandeya, Agni, Matsya, Garuda, Brahmavaivarta)
-for OCR or garbled chapter headings, with better copies noted for Markandeya and Matsya. C3, C4 and C5 have clean
-Sacred Texts transcriptions for the Chrome queue. C2 and C9 stay on the Chrome queue; C12 skipped. Licence checks:
-C11 BDB (openscriptures/HebrewLexicon) is CC BY 4.0 (credit the Open Scriptures Hebrew Bible Project); C10 Lane's
-Lexicon: the app repo has no licence file, its database (laneslexicon/LexiconDatabase) is GPL-3.0; nothing imported.
+**Batch C (Dec 2026, Internet Archive items of C1-C11; branch `texts-batch-c`):** on the site: Dadestan-i Denig 42-94
+(now complete) and the Selections of Zadspram 1-25 (C6, avesta.org e-texts, CC BY 4.0), Woods' Yoga Sutras (C8, sutra
+text only). Held (reasons in LICENSES.md "Batch C texts"): the Cowell Jataka (C1: OCR too rough, footnotes and junk
+lines in the text, scrambled dialogue; next Sacred Texts bud/j1-j6 in the B11 Chrome queue), Keith's Black Yajur Veda
+(C3), Eggeling's Satapatha (C4) and Legge's Li Ki (C5) for garbled OCR; the rest of West's Pahlavi texts (C6: the
+Internet Archive OCR misreads West's italics, and avesta.org's Menog-i Khrad, Shkand-gumanig Vizar and Denkard pages
+carry no licence); the Puranas (C7: Markandeya, Agni, Matsya, Garuda, Brahmavaivarta) for OCR or garbled chapter
+headings, with better copies noted for Markandeya and Matsya. C3, C4 and C5 have clean Sacred Texts transcriptions for
+the Chrome queue. C2 and C9 stay on the Chrome queue; C12 skipped. Licence checks: C11 BDB (openscriptures/HebrewLexicon)
+is CC BY 4.0 (credit the Open Scriptures Hebrew Bible Project); C10 Lane's Lexicon: the app repo has no licence file,
+its database (laneslexicon/LexiconDatabase) is GPL-3.0; nothing imported.
 
 ---
 
@@ -169,7 +171,7 @@ on the existing rule: downloaded through Chrome, **one book a day**.
 | B8 | Fragments of a Faith Forgotten | https://archive.org/download/fragmentsoffaith00meaduoft/fragmentsoffaith00meaduoft_djvu.txt | 1.26 MB |
 | B9 | Swete's LXX | https://github.com/nathans/lxx-swete (zip) | 13 MB |
 | B10 | Records of the Past (Mesha Stele, Ramses-Hittite treaty) | https://archive.org/download/recordsofthepast04unknuoft/…_djvu.txt + the volume with the Moabite Stone | ~0.6 MB |
-| B11 | Sacred Texts, one a day via Chrome (16 days): Kebra Nagast (chr/kn), Pirkei Avot Taylor (jud/sjf, optional beside Gorfinkle), Lotus Kern (bud/lotus), Masnavi Whinfield (isl/masnavi), Milinda (bud/sbe35, sbe36), SBE 49 (bud/sbe49), SBE 19 (bud/sbe19), Garuda Wood (hin/gpu), Mishkat (isl/mishkat), Corpus Hermeticum (gno/th2), Cave of Treasures (chr/bct), Book of the Bee (chr/bb), Kumulipo (pac/lku), Norito (shi/jr), Gulistan Rehatsek (isl/gulistan, optional), Pistis Sophia Mead (chr/ps, optional), TTC SBE 39 notes (tao/sbe39) | https://sacred-texts.com/<path>/ | ~10 MB |
+| B11 | Sacred Texts, one a day via Chrome (22 days): Kebra Nagast (chr/kn), Pirkei Avot Taylor (jud/sjf, optional beside Gorfinkle), Lotus Kern (bud/lotus), Masnavi Whinfield (isl/masnavi), Milinda (bud/sbe35, sbe36), SBE 49 (bud/sbe49), SBE 19 (bud/sbe19), Garuda Wood (hin/gpu), Mishkat (isl/mishkat), Corpus Hermeticum (gno/th2), Cave of Treasures (chr/bct), Book of the Bee (chr/bb), Kumulipo (pac/lku), Norito (shi/jr), Gulistan Rehatsek (isl/gulistan, optional), Pistis Sophia Mead (chr/ps, optional), TTC SBE 39 notes (tao/sbe39), Jataka Cowell (bud/j1, j2, j3, j4, j5, j6; batch C held the IA OCR) | https://sacred-texts.com/<path>/ | ~10 MB |
 
 ### Batch C: large or OCR-heavy — about 60-100 MB
 

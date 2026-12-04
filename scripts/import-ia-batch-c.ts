@@ -3,14 +3,16 @@
  * downloaded by scripts/ia-batch-c-sources.ts into data/raw/batch-c/<item>/ (git-ignored), the avesta.org pages by hand
  * into data/raw/batch-c/c6-avesta/; this script only reads them.
  *
- *   jataka     C1  The Jataka, ed. E. B. Cowell (6 vols, Cambridge 1895-1907): Jatakas 1-547 → work jataka-cowell
  *   pahlavi    C6  Dadestan-i Denig chs. 42-94 (completes West's SBE 18 version on the site) and the Selections of
- *                  Zadspram (SBE 47), from Joseph H. Peterson's avesta.org e-texts (CC BY 4.0)
- *   garuda     C7  The Garuda Puranam, tr. M. N. Dutt (1908), Cornell copy → work garuda-purana
+ *                  Zadspram (SBE 5 and 47), from Joseph H. Peterson's avesta.org e-texts (CC BY 4.0)
+ *   woods      C8  The Yoga-System of Patanjali, tr. J. H. Woods (1914): the sutras → yoga-sutras/woods
+ *   jataka     C1  HELD, not on the site: The Jataka, ed. E. B. Cowell (6 vols, 1895-1907), Jatakas 1-547 → work
+ *                  jataka-cowell. The OCR proved too rough in review; run only by name, for experiments (its output
+ *                  folder data/texts/jataka-cowell is not in the catalog and must not be committed).
  *
- * Held (reasons in LICENSES.md "Batch C texts"): the rest of C3-C8.
+ * Held (reasons in LICENSES.md "Batch C texts"): C1 and the rest of C3-C8.
  *
- *   npx tsx scripts/import-ia-batch-c.ts [jataka|pahlavi|garuda]   (no argument: all)
+ *   npx tsx scripts/import-ia-batch-c.ts [pahlavi|woods|jataka]   (no argument: pahlavi and woods)
  *   npx tsx scripts/check-ia-batch-c.ts                              (words of every verse found in the source, in order)
  */
 import { readFile } from "node:fs/promises";
@@ -339,6 +341,10 @@ async function pahlavi() {
   n = 0;
   for (const c of z) {
     seq(`Zadspram ${c.ch}`, c.verses.map((x) => Number(x.v)));
+    // The e-text's [[kusti]] (Peterson's added Pahlavi word) becomes [kusti] like West's own brackets; its editor's
+    // note "[Chapters 26-33 not included in West's translation.]" at the end of 25 goes to the catalog note instead.
+    for (const x of c.verses)
+      x.t = x.t.replace(/\[\[([^\]]*)\]\]/g, "[$1]").replace(/\s*\[Chapters \d+-\d+ not included in West's translation\.\]/, "").trim();
     await writeChapter("zadspram", "west-zs", "zadspram", c.ch, c.verses, undefined, c.title);
     n += c.verses.length;
   }
@@ -358,7 +364,9 @@ async function pahlavi() {
  */
 /** OCR slips in the sutra list, checked against the page images (Woods writes ç for ś: Içvara, çuddha). */
 const WOODS_FIX: [RegExp, string][] = [
-  [/\bIcvara\b/g, "Içvara"],
+  [/\b[Il][cg9p$]vara\b/g, "Içvara"], // Icvara, l9vara (ii. 32)
+  [/\(gum\)/g, "(guna)"], // iv. 32
+  [/considerations such, as/g, "considerations such as"], // ii. 34: no comma in the full text (p. 187)
   [/\bpiddha\b/g, "çuddha"],
   [/\bKepetition\b/g, "Repetition"],
   [/\bEain-cloud\b/g, "Rain-cloud"],
@@ -435,7 +443,7 @@ async function woods() {
     }
     const stop = [marks[k + 1]?.index, ...skip.map((m) => m.index)].filter((x): x is number => x !== undefined && x > marks[k].index!);
     let t = body.slice(marks[k].index! + marks[k][0].length, stop.length ? Math.min(...stop) : undefined).trim();
-    t = t.replace(/[,.;]?\s*$/, ".").replace(/\{(\w+)\)/g, "($1)").replace(/\s+([,.;:])/g, "$1");
+    t = t.replace(/\s*$/, "").replace(/(?<![?!])[,.;]?$/, ".").replace(/\{(\w+)\)/g, "($1)").replace(/\s+([,.;:])/g, "$1");
     for (const [a, b] of WOODS_FIX) t = t.replace(a, b);
     list.push({ v: String(n), t });
     found.set(b, list);
@@ -456,7 +464,7 @@ const ALL: Record<string, () => Promise<void>> = { jataka, pahlavi, woods };
 
 (async () => {
   const which = process.argv.slice(2);
-  for (const k of which.length ? which : Object.keys(ALL)) {
+  for (const k of which.length ? which : ["pahlavi", "woods"]) {
     if (!ALL[k]) throw new Error(`unknown: ${k}`);
     await ALL[k]();
   }

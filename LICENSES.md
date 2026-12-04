@@ -827,38 +827,33 @@ the output with the Internet Archive page images. All published before 1931 (pub
 
 ### Texts on the site
 
-- **The Jataka, ed. E. B. Cowell** (C1) — *The Jataka, or Stories of the Buddha's Former Births*, translated from the
-  Pali "by various hands" (Cambridge University Press): vol. 1 tr. Robert Chalmers (1895), vol. 2 W. H. D. Rouse
-  (1895), vol. 3 H. T. Francis and R. A. Neil (1897), vol. 4 W. H. D. Rouse (1901), vol. 5 H. T. Francis (1905),
-  vol. 6 E. B. Cowell and W. H. D. Rouse (1907). Internet Archive `jatakaorstoriesofb01cowe`,
-  `jatakaorstoriesofb02cowe`, `jatakaorstoriesofb03cowe`, `jatakaorstorieso0000whdr`,
-  `cup-jataka-vol-5-francis-cowell-1905`, `jatakaorstorieso06cowe`. All 547 stories under the edition's numbers, a
-  paragraph per verse. Changed: running heads, page numbers, the Pali-text page numbers in brackets, footnotes, the
-  translators' bracketed notes, prefaces and indexes left out; two numbering slips in the print followed by the
-  contents (No. 267 printed "266"; 198's title from the vol. 2 corrigenda). OCR slips remain in places (a misread
-  letter, often in the italic opening words; a long stanza sometimes split over two verses). Rhys Davids' volume 1
-  (Gutenberg) stays as its own work.
 - **Dadestan-i Denig, chapters 42-94** (C6) — tr. E. W. West, SBE 18 (1882); e-text © Joseph H. Peterson, avesta.org
   `mp/dd42.htm`, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) on the page. Completes the batch A
   version (chapters 1-41). Read with the batch A parser.
 - **Selections of Zadspram, chapters 1-25** (C6) — tr. E. W. West, SBE 5 (1880, chs. 1-11) and SBE 47 (1897,
   chs. 12-25); e-text © Joseph H. Peterson, avesta.org `mp/zadspram.html`, CC BY 4.0 on the page. Chapter 34 of the
-  e-text (from R. C. Zaehner's *Zurvan*, 1955, in copyright) is left out, as are the notes.
+  e-text (from R. C. Zaehner's *Zurvan*, 1955, in copyright) is left out, as are the notes; West did not translate
+  chapters 26-33. The e-text's added words in double brackets ([[kusti]]) are shown in single brackets.
 - **Yoga Sutras, J. H. Woods** (C8) — *The Yoga-System of Patanjali* (Harvard Oriental Series 17, 1914), Internet
   Archive `yogasystemofpata00wooduoft`. The 195 sutras from Woods' own list of the sutras "without the Comment or the
   Explanation" (pp. xxix-xli); his group headings and summaries, and Vyasa's comment and Vachaspati Misra's
-  explanation, are left out. A few OCR slips corrected against the page images (Içvara, çuddha, Repetition,
-  Rain-cloud).
+  explanation, are left out. OCR slips corrected against the page images and the full text (Içvara, Woods' spelling
+  with ç for ś; çuddha; guna; Repetition; Rain-cloud; a stray comma in ii. 34) and line-end hyphens joined.
 
 ### Held back (downloaded, not on the site)
 
+- **The Jataka, ed. E. B. Cowell** (C1; `jatakaorstoriesofb01cowe`, `02cowe`, `03cowe`, `jatakaorstorieso0000whdr`,
+  `cup-jataka-vol-5-francis-cowell-1905`, `jatakaorstorieso06cowe`; 1895-1907): an import of all 547 stories was
+  built (`scripts/import-ia-batch-c.ts jataka`) and then taken off the site after review: the OCR is too rough
+  (footnotes left in as verses, junk lines, dialogue scrambled across page breaks, vol. 1 misreads in nearly every
+  paragraph). Next: Sacred Texts' transcription (bud/j1-j6) through the one-a-day Chrome queue.
 - **Black Yajur Veda, Keith** (C3; `vedaofblackyajus01keit`, `02keit`): Sanskrit names garbled in most paragraphs
   ("t^ukra", R read as E: "Eudra"), the lettered mantras misread and the side notes merged into the text.
 - **Satapatha Brahmana, Eggeling** (C4; `satapathabrhma01-05eggeuoft`): the transliterated Sanskrit terms are garbled
   in nearly every paragraph ("Upa;;^^!", "\Jp3.msu"). A clean transcription is on Sacred Texts (Chrome queue).
 - **Li Ki, Legge** (C5; `wg927`, `wg928`): Legge's romanised Chinese names garbled throughout ("W^ien-nih", "k\&.").
   Sacred Texts has a transcription (Chrome queue).
-- **Pahlavi Texts, West, the rest of SBE 18/24/37/47** (C6): the IA OCR misreads West's italics throughout ("avd",
+- **Pahlavi Texts, West, the rest of SBE 18/24/37/47** (C6): the Internet Archive OCR misreads West's italics throughout ("avd",
   "de" for *be*). The avesta.org e-texts of the Menog-i Khrad, Shkand-gumanig Vizar and Denkard 5, 7, 8 and 9 carry no
   licence (only "copyright © Joseph H. Peterson"), so they are not used; the Saddar page did not download.
 - **Markandeya Purana, Pargiter** (C7; DLI `in.ernet.dli.2015.47519`): line ends cut off in the scan. A better copy

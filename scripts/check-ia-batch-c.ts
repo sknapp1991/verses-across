@@ -13,6 +13,7 @@ const RAW = path.join(ROOT, "data", "raw", "batch-c");
 const TEXTS = path.join(ROOT, "data", "texts");
 
 type Item = { name: string; raw: string[]; texts: string; from?: number };
+// The Cowell Jataka (C1) is held; its entry reports "not imported" unless the importer is run with "jataka".
 const ITEMS: Item[] = [
   {
     name: "Jataka (Cowell)",
