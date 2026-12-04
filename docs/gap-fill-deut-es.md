@@ -74,3 +74,13 @@ RVR 1909) wherever its text is shown (`shownVersion` in src/lib/catalog.ts, `scr
 not offered in search's version list; downloading the RVR 1909 for offline reading also saves this AI translation, and
 the column keeps its "doesn't include this book" message and button offline after Hide. The version's description says
 the Greek additions to Esther and Daniel are not included yet.
+
+## Decisions with the French and German (Dec 3)
+
+Policy for all three languages: translate what the Greek on disk says; other readings go in chapter notes. Added to the
+Spanish: chapter notes on Wisdom 2:7 (many translations read "spring", ἔαρος; the Greek has ἀέρος, "of the air"),
+Wisdom 18:1 (the Greek has οὖν where other editions have οὐ; the Spanish follows "not"), Sirach 43:23 ("Ἰησοῦς" for
+νήσους, "islas"), 48:17 ("Gog" for water), 51:19 (ἐν ποιήσει λιμοῦ) and 2 Macc 10:32 (Gazara, "often identified with
+Gezer; some suggest Jazer"); Sirach 50:3 needs none, as the Spanish keeps the Greek's "fué menoscabado". Place names
+follow the RVR 1909's own form where it has the place: Βαιθσούρα is now "Beth-sur" (the RVR's form for Beth-zur), 15
+places that had "Betsura".

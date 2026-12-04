@@ -19,24 +19,39 @@ import { chapterSchema } from "../src/lib/schema";
 
 const ROOT = path.resolve(__dirname, "..");
 
+/**
+ * Chapter notes, "<book>-<chapter>" (shown above the chapter, like every version note). Policy: translate what the Greek
+ * on disk (Brenton's edition) says; other readings go in a note. Where the Greek on disk has an evident slip, the
+ * translation keeps the sense and the note says what the Greek has.
+ */
+function deutNotes(language: "Spanish" | "French" | "German", extra: Record<string, string> = {}): Record<string, string> {
+  return {
+    "jdt-2": `2:5: the Greek here (Brenton's Septuagint) has twelve myriads, 120,000, of horsemen; Brenton's English has 12,000, as 2:15 has for the mounted archers. The ${language} follows the Greek.`,
+    "wis-2": "2:7: many translations (e.g. the KJV, Brenton) read 'spring' (ἔαρος) here; the Greek has ἀέρος, 'of the air'.",
+    "wis-18": "18:1: the Greek here (Brenton's Septuagint) has οὖν, 'so', where other editions have οὐ, 'not'; the translation follows the sense 'because they had not suffered'.",
+    "sir-43": "43:23: the Greek here (Brenton's Septuagint) has Ἰησοῦς, 'Jesus', an evident slip for νήσους, 'islands', which the translation follows.",
+    "sir-48": "48:17: the Greek here (Brenton's Septuagint) has τὸν Γώγ, 'Gog', where other editions have 'water' (τὸ ὕδωρ); the translation follows 'water'.",
+    "sir-51": "51:19: the Greek here (Brenton's Septuagint) has ἐν ποιήσει λιμοῦ, 'in the doing of hunger'; other copies have 'of the law'. The translation gives the plain sense.",
+    "2ma-10": "10:32: Gazara (Γάζαρα), often identified with Gezer; some suggest Jazer.",
+    ...extra,
+  };
+}
+
 export const GAP_SETS = [
   {
     version: "rvr1909-ai-deut",
     dir: path.join(ROOT, "data", "ai-translations", "deut-es"),
     books: ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"],
-    /** Chapter notes, "<book>-<chapter>" (shown above the chapter, like every version note). */
-    notes: {
-      "jdt-2": "2:5: the Greek here (Brenton's Septuagint) has twelve myriads, 120,000, of horsemen; Brenton's English has 12,000, as 2:15 has for the mounted archers. The Spanish follows the Greek.",
-    } as Record<string, string>,
+    notes: deutNotes("Spanish"),
   },
   {
     // French, in the style of the Louis Segond 1910 (docs/gap-fill-deut-fr.md): "le Seigneur" for κύριος.
     version: "lsg1910-ai-deut",
     dir: path.join(ROOT, "data", "ai-translations", "deut-fr"),
     books: ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"],
-    notes: {
-      "jdt-2": "2:5: the Greek here (Brenton's Septuagint) has twelve myriads, 120,000, of horsemen; Brenton's English has 12,000, as 2:15 has for the mounted archers. The French follows the Greek.",
-    } as Record<string, string>,
+    notes: deutNotes("French", {
+      "sir-50": "50:3: the Greek here (Brenton's Septuagint) has ἠλαττώθη, 'was made less', which makes no sense of a cistern; the translation follows the sense 'was dug out'.",
+    }),
   },
   {
     // German, in the style of the Luther Bible 1912 (docs/gap-fill-deut-de.md): "der HERR" for κύριος, as Luther 1912's
@@ -44,9 +59,9 @@ export const GAP_SETS = [
     version: "luther1912-ai-deut",
     dir: path.join(ROOT, "data", "ai-translations", "deut-de"),
     books: ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"],
-    notes: {
-      "jdt-2": "2:5: the Greek here (Brenton's Septuagint) has twelve myriads, 120,000, of horsemen; Brenton's English has 12,000, as 2:15 has for the mounted archers. The German follows the Greek.",
-    } as Record<string, string>,
+    notes: deutNotes("German", {
+      "sir-50": "50:3: the Greek here (Brenton's Septuagint) has ἠλαττώθη, 'was made less', which makes no sense of a cistern; the translation follows the sense 'was hewn out'.",
+    }),
   },
 ];
 

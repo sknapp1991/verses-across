@@ -25,10 +25,9 @@ column, after "Show our AI translation into German", under "Not part of the Luth
   chapter openings.
 - **Terms:** ἄκρα = "die Burg"; τάλαντον = "Zentner", μνᾶ = "Pfund"; ᾅδης = "Hölle"; τὰ ἔθνη = "die Heiden"; σάλπιγξ =
   "Posaune" / "Drommete" (Luther 1912 never writes "Trompete").
-- **Names:** Luther's form wherever Luther has the name (Nebukadnezar, Babel, Asdod, Askalon, Joppe, Geser, Hiskia,
+- **Names:** Luther's form wherever Luther has the name (Nebukadnezar, Babel, Asdod, Askalon, Joppe, Geser, Beth-Zur, Hiskia,
   Sanherib, "der Erzschenke" for Rabshakeh, Chislev, Jojarib, Kedes, Genezareth), otherwise the traditional German form
-  (Tobit / Tobias, Holofernes, Bethulia, Achikar, Judas Makkabäus, Bakchides, Alkimus, Asidäer; Bethzur as the brief set
-  it, Luther writes Beth-Zur; Lakedämonier where the Greek says Λακεδαιμόνιοι, Spartaner where it says Σπαρτιᾶται).
+  (Tobit / Tobias, Holofernes, Bethulia, Achikar, Judas Makkabäus, Bakchides, Alkimus, Asidäer; Lakedämonier where the Greek says Λακεδαιμόνιοι, Spartaner where it says Σπαρτιᾶται).
   Greek gods by their Latin names, as Luther's Acts 14 (Jupiter, Bacchus).
 
 ## Second pass on a sample (4 fresh reviewers, every verse against the Greek)
@@ -50,12 +49,16 @@ name, Sirach 1:30, 1 Macc 6:24), 1 person (Judith 7:16 singular for the Greek pl
 them) was checked against the Greek: all right. Judith 2:5 has 120,000 horsemen as the Greek says (Brenton's English has
 12,000), with the same chapter note as the Spanish; 2:15 has 120,000 men and 12,000 mounted archers.
 
-Known choices left as they are: Wisdom 2:7 "Blume des Frühlings" for ἄνθος ἀέρος (as the French; reviewer D1: ἀέρος is
-taken as a copyist's form of ἔαρος; **the Spanish has "la flor del aire"**: to decide); Wisdom 18:1 follows the usual
-reading with "nicht"; Sirach 48:17 and 50:3 give the evident sense where our Greek has a slip; Sirach 14:20 follows our
-Greek's τελευτήσει ("der in der Weisheit stirbt"; other editions read "meditates"); 2 Macc 10:32 Γάζαρα is "Geser" like
-the other places; the section titles inside some Greek Sirach verses are left out, as in the Spanish. D4's change of
-2 Macc 14:6 to "Assidäer" is not applied: D3 chose "Asidäer" for both places (the Greek has one sigma).
+**Decisions after the review (Dec 3; policy: translate what the Greek on disk says, other readings go in notes), the
+same in all three languages:** Wisdom 2:7 is "die Blume der Luft" (ἄνθος ἀέρος), with a chapter note that many
+translations read "spring" (ἔαρος); 2 Macc 10:32 is transliterated "Gazara", with a note "often identified with Gezer;
+some suggest Jazer" (the Gazara of 1 Maccabees stays Luther's "Geser"); where the Greek on disk has an evident slip the
+translation keeps the sense and a chapter note says what the Greek has: Wisdom 18:1 (οὖν for οὐ), Sirach 43:23
+("Ἰησοῦς" for νήσους), 48:17 ("Gog" for water), 50:3 (ἠλαττώθη, "was made less"), 51:19 (ἐν ποιήσει λιμοῦ); place names
+take Luther's own form where Luther has the place: Βαιθσούρα is now "Beth-Zur" (15 places; the brief had "Bethzur").
+Sirach 14:20 follows our Greek's τελευτήσει ("der in der Weisheit stirbt"; other editions read "meditates"). The section
+titles inside some Greek Sirach verses are left out, as in the Spanish. D4's change of 2 Macc 14:6 to "Assidäer" is not
+applied: D3 chose "Asidäer" for both places (the Greek has one sigma).
 
 ## Changes
 

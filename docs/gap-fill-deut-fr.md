@@ -52,12 +52,14 @@ scripts/check-gap-fill.ts` prints them) was checked against the Greek, as for th
 120,000 horsemen as the Greek says (μυριάδων δεκαδύο; Brenton's English has 12,000), with the same chapter note as the
 Spanish; 2:15 has 120,000 men and 12,000 mounted archers.
 
-Known choices left as they are: Wisdom 2:7 "la fleur du printemps" for ἄνθος ἀέρος (reviewer F1: ἀέρος is taken as a
-copyist's form of ἔαρος, as Brenton's English and the KJV read it; **the Spanish has "la flor del aire"**, the literal
-Greek, so the two differ: to decide); Wisdom 18:1 follows the usual reading with "not" (our Greek has οὖν, likely for
-οὐ); Sirach 43:23, 48:17, 50:3, 51:19 give the evident sense where our Greek has a slip ("Ἰησοῦς" for νήσους, "Gog" for
-water); the section titles inside some Greek Sirach verses (e.g. "ΠΕΡΙ ΤΕΚΝΩΝ" in 29:28) are left out, as in the
-Spanish; 2 Macc 10:32 Γάζαρα is "Guézer" like the other places (some identify that fortress with Jazer).
+**Decisions after the review (Dec 3; policy: translate what the Greek on disk says, other readings go in notes), the
+same in all three languages:** Wisdom 2:7 is "la fleur de l’air" (ἄνθος ἀέρος), with a chapter note that many
+translations read "spring" (ἔαρος); 2 Macc 10:32 is transliterated "Gazara", with a note "often identified with Gezer;
+some suggest Jazer" (the Gazara of 1 Maccabees stays Segond's "Guézer"); where the Greek on disk has an evident slip
+the translation keeps the sense and a chapter note says what the Greek has: Wisdom 18:1 (οὖν for οὐ), Sirach 43:23
+("Ἰησοῦς" for νήσους), 48:17 ("Gog" for water), 50:3 (ἠλαττώθη, "was made less"), 51:19 (ἐν ποιήσει λιμοῦ); place names
+take Segond's own form where Segond has the place (Beth-Tsur). The section titles inside some Greek Sirach verses (e.g.
+"ΠΕΡΙ ΤΕΚΝΩΝ" in 29:28) are left out, as in the Spanish.
 
 ## Changes
 
