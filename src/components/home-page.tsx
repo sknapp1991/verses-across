@@ -408,7 +408,7 @@ export function HomePage() {
           )}
           {!library && (
             <Tile icon={<NoteIcon width={18} height={18} />} title="Articles" href="/articles">
-              Articles, research and insights on the scriptures. The first ones are on their way.
+              Articles, research and insights on the scriptures, a new one every week.
             </Tile>
           )}
           {!library && (
@@ -416,11 +416,6 @@ export function HomePage() {
               Where the King James and modern translations part ways, verse by verse, and why.
             </Tile>
           )}
-          <div className="adv-only contents">
-            <Tile icon={<RocketIcon width={18} height={18} />} title="Coming soon" href="/coming-soon">
-              What we&apos;re building next: games, a section for children, a path for teachers and more.
-            </Tile>
-          </div>
           <Tile icon={<StarIcon width={18} height={18} />} title={`About ${SITE_NAME}`} href="/about">
             Who made it, where the texts come from, and how your privacy is kept.
           </Tile>

@@ -16,7 +16,7 @@ import { openAi, useAiChat } from "@/lib/ai-chat";
 import { usePrivate } from "@/lib/privacy";
 import { openPanel, openSettings } from "@/lib/ui-store";
 import { openDownloads } from "./downloads-dialog";
-import { BookIcon, ColumnsIcon, GearIcon, HeadphonesIcon, LanguagesIcon, LibraryIcon, RocketIcon, SparkIcon, StarIcon, TrophyIcon } from "./icons";
+import { BookIcon, ColumnsIcon, GearIcon, HeadphonesIcon, LanguagesIcon, LibraryIcon, SparkIcon, StarIcon, TrophyIcon } from "./icons";
 import { Modal } from "./modal";
 import { openSyncDialog } from "./sync-dialog";
 import { updateSettings } from "@/lib/settings";
@@ -208,14 +208,6 @@ const ALL_STEPS: Step[] = [
     body: "Save any version, and its read-along audio, on this device. The size shows first, and you can delete it anytime.",
     where: "Settings (the menu ☰ on a phone, or Display options at the top), then Offline & install.",
     tryIt: { label: "Open Offline downloads", go: openDownloads },
-  },
-  {
-    icon: <RocketIcon />,
-    title: "What's coming",
-    advanced: true,
-    body: "Games and quizzes on what you read, with XP and badges. Themes that follow one idea (forgiveness, suffering, creation…) across every tradition and book, turning into study guides and lesson plans. A section made for children, and teaching paths for classes from preschool to university.",
-    where: "The Coming soon tile on the home page (the logo at top left, or the house on a phone) opens the full roadmap.",
-    tryIt: { label: "See the roadmap", href: "/coming-soon" },
   },
 ];
 
