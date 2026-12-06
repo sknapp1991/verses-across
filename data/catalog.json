@@ -93,6 +93,7 @@
     { "id": "metamorphoses", "name": "Metamorphoses", "versification": "metamorphoses" },
     { "id": "republic", "name": "The Republic", "versification": "republic" },
     { "id": "nicomachean", "name": "Nicomachean Ethics", "versification": "nicomachean" },
+    { "id": "metaphysics", "name": "Metaphysics", "versification": "metaphysics" },
     { "id": "seneca-morals", "name": "Seneca's Morals", "versification": "seneca-morals" },
     { "id": "montaigne", "name": "Essays of Montaigne", "versification": "montaigne" },
     { "id": "pensees", "name": "Pensées", "versification": "pensees" },
@@ -1541,6 +1542,22 @@
       "sourceUrl": "https://www.gutenberg.org/ebooks/8438",
       "licensed": false,
       "versification": "nicomachean"
+    },
+    {
+      "id": "ross-meta",
+      "work": "metaphysics",
+      "abbr": "Ross",
+      "name": "Aristotle, Metaphysics (W. D. Ross)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1928,
+      "translator": "William David Ross",
+      "license": "Public Domain",
+      "attribution": "Aristotle, Metaphysics (W. D. Ross, 2nd edition, Oxford: Clarendon Press, 1928), public domain in the US; text from the Internet Classics Archive (MIT), a few typing slips corrected against the 1928 printing.",
+      "sourceUrl": "https://classics.mit.edu/Aristotle/metaphysics.html",
+      "licensed": false,
+      "versification": "metaphysics"
     },
     {
       "id": "lestrange",
@@ -4119,6 +4136,7 @@
           { "id": "phaedo", "name": "Plato, Phaedo", "work": "plato-dialogues", "chapters": 1, "chapterName": "Phaedo" },
           { "id": "phaedrus", "name": "Plato, Phaedrus", "work": "plato-dialogues", "chapters": 1, "chapterName": "Phaedrus" },
           { "id": "nicomachean", "name": "Aristotle, Nicomachean Ethics", "work": "nicomachean", "chapters": 10, "chapterName": "Ethics" },
+          { "id": "metaphysics", "name": "Aristotle, Metaphysics", "work": "metaphysics", "chapters": 14, "chapterName": "Metaphysics", "note": "Aristotle's inquiry into being as being, 4th century BC: first causes, substance, potency and actuality, and the unmoved mover of Book 12. Fourteen books, named Alpha to Nu." },
           { "id": "seneca-morals", "name": "Seneca's Morals", "work": "seneca-morals", "chapters": 57, "chapterName": "Seneca" }
         ] },
         { "id": "early-modern", "name": "Early Modern Philosophy", "layer": "scripture", "items": [

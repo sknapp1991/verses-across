@@ -173,6 +173,7 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   metamorphoses: ["riley"],
   republic: ["jowett-rep"],
   nicomachean: ["chase"],
+  metaphysics: ["ross-meta"],
   "seneca-morals": ["lestrange"],
   montaigne: ["cotton"],
   pensees: ["trotter"],

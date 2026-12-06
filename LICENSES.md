@@ -385,6 +385,12 @@ Sacred-texts.com now turns automated downloads away, so these come from Project 
   Psychoanalysis (Hall), Jung's Psychology of the Unconscious (Hinkle), Le Bon's The Crowd.
   Not included because they are still under copyright: Jung's Archetypes and the Collective
   Unconscious, Frankl's Man's Search for Meaning.
+- **Aristotle's Metaphysics** (`scripts/import-metaphysics.ts`, added Dec 6 2026) — W. D. Ross's translation in its
+  revised second edition (The Works of Aristotle, vol. VIII, Oxford: Clarendon Press, 1928; published before 1931, so
+  public domain in the US), text from the Internet Classics Archive (classics.mit.edu; its copyright covers only its
+  web presentation). Checked against the archive.org scan of the 1928 printing; 14 typing slips corrected. Project
+  Gutenberg has no Metaphysics, and Wikisource's 1908 first edition is only partly transcribed. Chapter = Book (I–XIV),
+  verse = paragraph; Ross's chapter numbers left out.
 - **The Quran in Spanish** — Julio Cortés, from the Tanzil Project's translations, which allow
   non-commercial use with credit.
 
