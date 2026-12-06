@@ -47,6 +47,8 @@ const SHORT: Record<string, string> = {
   "daily-life": "Daily life",
   numbers: "Numbers",
   battles: "Battles",
+  art: "Sacred art",
+  "sacred-music": "Sacred music",
 };
 
 /** The game among the study pages: drawn as a flower in every view and placed apart. */
@@ -167,6 +169,10 @@ export const PAGE_META: Record<string, PageMeta> = {
   numbers: { theme: "symbols", era: "end", span: ["creation", "end"], place: null, tree: "crown", sky: "ark" },
   // David's wars and the sieges; Megiddo (Armageddon)
   battles: { theme: "history", era: "kingdom", span: ["patriarchs", "jesus"], place: "megiddo", tree: "life", sky: "crown" },
+  // the art the stories inspired, across the whole Bible and beyond; most of its works show Gospel scenes
+  art: { theme: "history", era: "jesus", span: ["creation", "end"], place: null, tree: "crown", sky: "lamp" },
+  // the songs of worship from the Temple psalms on; Temple psalmody is its first Bible-era note
+  "sacred-music": { theme: "worship", era: "kingdom", span: ["kingdom", "church"], place: null, tree: "worship", sky: "harp" },
 };
 
 /**

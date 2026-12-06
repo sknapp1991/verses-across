@@ -25,6 +25,7 @@ const THEMATIC: [string, string, string][] = [
   ["music", "temples", "Levite singers in the Temple"],
   ["kingdoms", "genealogies", "the kings' lines"],
   ["names", "angels", "the angel of the LORD"],
+  ["art", "characters", "Bible people in art"],
 ];
 
 // pages: constant name → id

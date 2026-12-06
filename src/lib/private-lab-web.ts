@@ -10,6 +10,7 @@ export const LAB_EDGES: LabEdge[] = [
   { a: "characters", b: "angels", kind: "link" },
   { a: "temples", b: "angels", kind: "link" },
   { a: "visions", b: "angels", kind: "link" },
+  { a: "art", b: "sacred-music", kind: "link" },
   { a: "characters", b: "battles", kind: "link" },
   { a: "kingdoms", b: "battles", kind: "link" },
   { a: "miracles", b: "battles", kind: "link" },
@@ -33,6 +34,7 @@ export const LAB_EDGES: LabEdge[] = [
   { a: "genealogies", b: "numbers", kind: "link" },
   { a: "kingdoms", b: "temples", kind: "link" },
   { a: "kingdoms", b: "visions", kind: "link" },
+  { a: "music", b: "sacred-music", kind: "link" },
   { a: "temples", b: "names", kind: "link" },
   { a: "visions", b: "names", kind: "link" },
   { a: "temples", b: "numbers", kind: "link" },
@@ -43,4 +45,5 @@ export const LAB_EDGES: LabEdge[] = [
   { a: "music", b: "temples", kind: "thematic", label: "Levite singers in the Temple" },
   { a: "kingdoms", b: "genealogies", kind: "thematic", label: "the kings' lines" },
   { a: "names", b: "angels", kind: "thematic", label: "the angel of the LORD" },
+  { a: "characters", b: "art", kind: "thematic", label: "Bible people in art" },
 ];

@@ -26,6 +26,8 @@ export const MIRACLES_PATH = `${PRIVATE_LAB_PATH}/miracles`;
 export const NUMBERS_PATH = `${PRIVATE_LAB_PATH}/numbers`;
 export const DAILY_LIFE_PATH = `${PRIVATE_LAB_PATH}/daily-life`;
 export const BATTLES_PATH = `${PRIVATE_LAB_PATH}/battles`;
+export const ART_PATH = `${PRIVATE_LAB_PATH}/art`;
+export const SACRED_MUSIC_PATH = `${PRIVATE_LAB_PATH}/sacred-music`;
 
 /**
  * Ready, graduating later (my brother, Dec 2): study tools that left the public Study lab for the private one, whole and
@@ -67,6 +69,8 @@ const PRIVATE_STATUS: Record<string, string> = {
   [BATTLES_PATH]: "Queued: 2028",
   [SIN_PATH]: "Queued: 2028",
   [GARLAND_PATH]: "Launches on its own (the game)",
+  [ART_PATH]: "In the private lab",
+  [SACRED_MUSIC_PATH]: "In the private lab",
 };
 export const READY_STATUS = "Ready, graduating later";
 
@@ -90,6 +94,8 @@ export const PRIVATE_PAGES = [
   { href: DAILY_LIFE_PATH, title: "Food and daily life", note: "Bread, wine and oil, the seven species, meat, fish, honey, locusts and manna; the food laws and how Jewish, Christian and Muslim traditions keep them; meals and hospitality; the farming year; houses, clothes, water, travel, trades, marriage and burial; money and measures with a conversion table; and a day in a Galilean village." },
   { href: NUMBERS_PATH, title: "Numbers and symbols", note: "One to a thousand: where each number appears, how often in the KJV, and what readers have seen in it; the sevens of Genesis and Revelation, forty days, three days and twelve; 153 and 666 with their proposed explanations; colours, animals, oil, salt, bread and other symbols; the Hebrew and Greek number words; how numbers were written; and a caution on numerology." },
   { href: BATTLES_PATH, title: "Weapons, war and battles", note: "Battles and sieges from Abram's rescue of Lot to Masada on a map and a timeline, with dates, sides, the text's account and what archaeology has found; who fought whom; slings, bows, swords, chariots, siege ramps and walls; the armies of Egypt to Rome; the laws of war, the hard texts of herem read soberly, swords into plowshares, and how Jewish, Christian and Muslim traditions think about war." },
+  { href: ART_PATH, title: "Sacred art across the ages", note: "About fifty works from the catacombs to 1900, Jewish, Christian, Islamic, Hindu, Buddhist, Sikh, Daoist and Shinto: the story each tells with a link to the text, things to look for, an era strip and tradition filters, a zoomable viewer, the same story by many hands, and a guided walk through time." },
+  { href: SACRED_MUSIC_PATH, title: "Sacred music across the ages", note: "A grand staff where each tradition is a line or space and each chant, hymn or form is a note you tap: Vedic chant to gospel, Temple psalms to Bach, Qur'anic recitation, Sufi, Sikh, Buddhist and Shinto music, joined by lines of influence, with scales drawn on a staff and open recordings to play." },
 ];
 
 /**
