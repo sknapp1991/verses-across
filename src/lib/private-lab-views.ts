@@ -49,6 +49,7 @@ const SHORT: Record<string, string> = {
   battles: "Battles",
   art: "Sacred art",
   "sacred-music": "Sacred music",
+  learning: "Learning paths",
 };
 
 /** The game among the study pages: drawn as a flower in every view and placed apart. */
@@ -173,6 +174,8 @@ export const PAGE_META: Record<string, PageMeta> = {
   art: { theme: "history", era: "jesus", span: ["creation", "end"], place: null, tree: "crown", sky: "lamp" },
   // the songs of worship from the Temple psalms on; Temple psalmody is its first Bible-era note
   "sacred-music": { theme: "worship", era: "kingdom", span: ["kingdom", "church"], place: null, tree: "worship", sky: "harp" },
+  // not a Bible page: his own learning, downstream on the river where life carries on; everywhere on the map
+  learning: { theme: "teaching", era: "church", span: ["church", "church"], place: null, tree: "teaching", sky: "lamp" },
 };
 
 /**

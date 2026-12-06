@@ -58,10 +58,12 @@ const GRADUATING: Record<GraduatingPage, () => Promise<ComponentType>> = {
   commentary: () => import("./commentary").then((m) => m.Commentary),
 };
 
-type Page = "index" | "garland" | "covenants" | "music" | "kingdoms" | "sin" | "characters" | "feasts" | "visions" | "temples" | "names" | "genealogies" | "women" | "parables" | "angels" | "miracles" | "daily-life" | "numbers" | "battles" | "art" | "sacred-music" | GraduatingPage;
+type Page = "index" | "garland" | "covenants" | "music" | "kingdoms" | "sin" | "characters" | "feasts" | "visions" | "temples" | "names" | "genealogies" | "women" | "parables" | "angels" | "miracles" | "daily-life" | "numbers" | "battles" | "art" | "sacred-music" | "learning" | GraduatingPage;
 const load = (page: Page): Promise<ComponentType> =>
   page in GRADUATING
     ? GRADUATING[page as GraduatingPage]()
+    : page === "learning"
+    ? import("./learning-paths-view").then((m) => m.LearningPathsView)
     : page === "art"
     ? import("./sacred-art-view").then((m) => m.SacredArtView)
     : page === "sacred-music"

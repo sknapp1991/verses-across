@@ -126,6 +126,28 @@ export function rememberEarned(ids: string[]) {
   if (fresh) writeEarned(e);
 }
 
+/**
+ * Set or remove other entries kept in the same store (the private lab's learning paths, learning-paths.ts: keys "lp:…",
+ * values plain strings), so they sync with the lab's entry by entry; older clients keep string values whatever the id,
+ * just as they carry the Articles' badge ids. `null` removes an entry (sync then carries the removal).
+ */
+export function setLabEntries(changes: Record<string, string | null>) {
+  const e = readEarned();
+  let changed = false;
+  for (const [k, v] of Object.entries(changes)) {
+    if (v === null) {
+      if (k in e) {
+        delete e[k];
+        changed = true;
+      }
+    } else if (e[k] !== v) {
+      e[k] = v;
+      changed = true;
+    }
+  }
+  if (changed) writeEarned(e);
+}
+
 const today = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
