@@ -97,6 +97,9 @@ Graduating one: remove its FounderGate wrapper in src/app/<route>/page.tsx (rend
 from GRADUATING_PAGES to PUBLIC_LAB_PAGES, put its path back in src/lib/helper/paths.ts ALLOWED_PAGES and the helper's
 Study lab line (prompt.ts), take its badges out of RESTING_LAB_BADGES, and update scripts/test-lab-seven.mts.
 
+**Addresses (my brother, Dec 6, hub 47a4dd8d):** a graduating private-lab page gets a short top-level address like
+`versesacross.com/characters`, and its old private-lab link forwards there.
+
 **The private pages, one a month:**
 
 | Month | First Tue | Graduates | Why then |
