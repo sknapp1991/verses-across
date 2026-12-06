@@ -51,10 +51,18 @@ function lensAt(e: ReactPointerEvent<HTMLImageElement>): LensAt | null {
   return { x: e.clientX, y: e.clientY, src: img.currentSrc || img.src, bw: cw * LENS_ZOOM, bh: ch * LENS_ZOOM, bx: LENS / 2 - px * LENS_ZOOM, by: LENS / 2 - py * LENS_ZOOM };
 }
 
-/** The lens's pointer handlers for an <img>, and the lens itself (drawn into the body, above the viewer). */
-function useLens(enabled = true) {
+/**
+ * The lens's pointer handlers for an <img>, and the lens itself (drawn into the body, above the viewer). `picture`:
+ * when it changes (the viewer's next picture) the lens goes until the mouse moves again.
+ */
+function useLens(enabled = true, picture = "") {
   const mouse = useMediaQuery("(hover: hover) and (pointer: fine)", false);
   const [at, setAt] = useState<LensAt | null>(null);
+  const [of, setOf] = useState(picture);
+  if (of !== picture) {
+    setOf(picture);
+    setAt(null);
+  }
   const on = mouse && enabled;
   const handlers = {
     onPointerMove: (e: ReactPointerEvent<HTMLImageElement>) => setAt(on ? lensAt(e) : null),
@@ -66,18 +74,20 @@ function useLens(enabled = true) {
       ? createPortal(
           <div
             aria-hidden
-            className="pointer-events-none fixed z-[70] rounded-full border-2 border-line bg-paper shadow-2xl"
-            style={{
-              left: at.x - LENS / 2,
-              top: at.y - LENS / 2,
-              width: LENS,
-              height: LENS,
-              backgroundImage: `url("${at.src.replace(/["\\]/g, "\\$&")}")`,
-              backgroundRepeat: "no-repeat",
-              backgroundSize: `${at.bw}px ${at.bh}px`,
-              backgroundPosition: `${at.bx}px ${at.by}px`,
-            }}
-          />,
+            className="pointer-events-none fixed z-[70] overflow-hidden rounded-full border-2 border-line bg-paper shadow-2xl"
+            style={{ left: at.x - LENS / 2, top: at.y - LENS / 2, width: LENS, height: LENS }}
+          >
+            {/* the same picture, same address and no-referrer as the one on screen, so the browser reuses it */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- a public-domain picture served by Wikimedia Commons */}
+            <img
+              src={at.src}
+              alt=""
+              referrerPolicy="no-referrer"
+              draggable={false}
+              className="absolute max-w-none select-none"
+              style={{ left: at.bx, top: at.by, width: at.bw, height: at.bh }}
+            />
+          </div>,
           document.body,
         )
       : null;
@@ -223,11 +233,13 @@ function Viewer({ list, index, onIndex, onClose }: { list: Work[]; index: number
   const [loaded, setLoaded] = useState(false);
   const [broken, setBroken] = useState(false);
   // the hover lens, only while the picture is at its fitted size (zoomed in, the picture itself is the zoom)
-  const { handlers: lensHandlers, lens } = useLens(view.s <= 1);
+  const src = f ? (f.large ?? f.thumb ?? f.full) : "";
+  const { handlers: lensHandlers, lens } = useLens(view.s <= 1, src);
   const stage = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<{ d: number; s: number } | null>(null);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   const viewRef = useRef(view);
   useEffect(() => {
     viewRef.current = view;
@@ -312,7 +324,10 @@ function Viewer({ list, index, onIndex, onClose }: { list: Work[]; index: number
   };
 
   const onDown = (e: React.PointerEvent) => {
+    // The ‹ › buttons sit on the stage: capturing their pointer sent the click to the stage, so they never worked.
+    if ((e.target as HTMLElement).closest("button, a")) return;
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    swipe.current = pointers.current.size === 0 ? { x: e.clientX, y: e.clientY } : null;
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     setGesture(true);
     if (pointers.current.size === 2) {
@@ -338,13 +353,20 @@ function Viewer({ list, index, onIndex, onClose }: { list: Work[]; index: number
     }
   };
   const onUp = (e: React.PointerEvent) => {
+    // A swipe at the fitted size (one finger or the mouse, mostly sideways): the next or previous picture.
+    const start = swipe.current;
+    if (start && e.type === "pointerup" && pointers.current.size === 1 && viewRef.current.s <= 1) {
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(dx < 0 ? 1 : -1);
+    }
+    if (pointers.current.size > 1) swipe.current = null;
     pointers.current.delete(e.pointerId);
     if (pointers.current.size < 2) pinch.current = null;
     if (pointers.current.size === 0) setGesture(false);
   };
 
   if (!f) return null;
-  const src = f.large ?? f.thumb ?? f.full;
   return (
     <div
       role="dialog"

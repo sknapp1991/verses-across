@@ -7,13 +7,13 @@
  */
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { memo, Suspense, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { minimizeAi } from "@/lib/ai-chat";
-import { chapterTitle, DEFAULT_VERSIONS, findBook, getVersion, readHref } from "@/lib/catalog";
+import { chapterTitle, DEFAULT_LOCATION, defaultVersionIds, findBook, getVersion, readHref } from "@/lib/catalog";
 import { fetchBook } from "@/lib/chapter-store";
 import { findRefs, type FoundRef } from "@/lib/refs";
-import { useMediaQuery, useViewMode, WIDE_QUERY } from "@/lib/settings";
+import { useViewMode, WIDE_QUERY } from "@/lib/settings";
 import { getItem, toggle, useStudy } from "@/lib/study";
 import { toast } from "@/lib/ui-store";
 import { ClockIcon, StarIcon } from "./icons";
@@ -60,52 +60,89 @@ export function RefText({ text, versions, className = LAB_REF_CLASS }: { text?: 
   return <>{out}</>;
 }
 
-/**
- * `target`: open the passage in that named browser tab instead of this page (articles: "va-verses", so a
- * reader who opens three verses gets one tab, reused, not three). `versions`: show and open these versions
- * (Names of God: the Vulgate beside the KJV). `className`: the link's look, when a page has its own.
- * The card is drawn into the page's body (or the open <dialog>), so a lightbox, a table or a transformed parent
- * can't clip it or push it under the dialog.
- */
-export function RefLink({
-  r,
-  target,
-  versions: only,
-  className,
-  children,
-}: {
+/** The chapter open in the reader, from the address (null off the reader: a study lab page, an article). */
+function readerAt(pathname: string | null) {
+  const m = /^\/read\/([^/]+)\/([^/]+)\/(\d+)\/?$/.exec(pathname ?? "");
+  return m ? { work: m[1], book: m[2], chapter: Number(m[3]) } : null;
+}
+/** A reference's address: in `only` when given; the reader's own versions for the work being read; else the defaults. */
+function refHref(r: FoundRef, only: string[] | undefined, readingWork: string, chapter = r.ref.chapter, withVerse = true) {
+  const versions = only?.length ? only : r.ref.work === readingWork ? undefined : defaultVersionIds(r.ref.work);
+  // "#v30-35": the reader puts verse 30 at the top and marks the whole passage.
+  return readHref({ ...r.ref, chapter }, versions, withVerse ? (r.verse && r.to ? `${r.verse}-${r.to}` : r.verse) : undefined);
+}
+const isTouch = () => typeof window !== "undefined" && window.matchMedia("(hover: none)").matches;
+const isWide = () => typeof window === "undefined" || window.matchMedia(WIDE_QUERY).matches;
+const FOCUSABLE = "a[href], button:not([disabled])";
+
+type Pos = { anchor: number; top?: number; bottom?: number; max?: number; host: Element };
+type LinkProps = {
   r: FoundRef;
   target?: string;
   versions?: string[];
   className?: string;
   /** What the link shows, when it isn't just the label (a study path's reading card). */
   children?: ReactNode;
-}) {
-  const touch = useMediaQuery("(hover: none)", false);
-  const wide = useMediaQuery(WIDE_QUERY, true);
+};
+
+/**
+ * `target`: open the passage in that named browser tab instead of this page (articles: "va-verses", so a
+ * reader who opens three verses gets one tab, reused, not three). `versions`: show and open these versions
+ * (Names of God: the Vulgate beside the KJV). `className`: the link's look, when a page has its own.
+ * Keyboard: focus shows the card too, Tab moves into it, Escape closes it (only it, not a dialog under it).
+ * The link itself keeps its hooks few (pages have hundreds) and reads no search params, so static pages still
+ * prerender; the card (RefCard), mounted only while open, reads the reader's versions and layout.
+ */
+export const RefLink = memo(function RefLink({ r, target, versions: only, className, children }: LinkProps) {
   const router = useRouter();
-  const view = useViewMode();
-  const { ref: here, versions: current } = useReaderState();
-  const versions = only?.length ? only : r.ref.work === here.work && current.length ? current : (DEFAULT_VERSIONS[r.ref.work] ?? []);
-  // The card follows the reader's layout: versions side by side in Column view, one under another otherwise.
-  const columns = view === "column" && versions.length > 1;
-  // "#v30-35": the reader puts verse 30 at the top and marks the whole passage.
-  const href = readHref(r.ref, only?.length ? only : r.ref.work === here.work ? undefined : versions, r.verse && r.to ? `${r.verse}-${r.to}` : r.verse);
-  // Off the reader (a study lab page, an article) "here" is only the default place, never the same chapter.
-  const onReader = (usePathname() ?? "").startsWith("/read/");
-  const sameChapter = onReader && r.ref.work === here.work && r.ref.book === here.book && r.ref.chapter === here.chapter;
-  // "Genesis 2–3": each chapter of the range (at most three in the card)
-  const chapters = Array.from({ length: r.toChapter ? Math.min(r.toChapter - r.ref.chapter + 1, 3) : 1 }, (_, i) => r.ref.chapter + i);
-  const hrefFor = (c: number) => readHref({ ...r.ref, chapter: c }, only?.length ? only : r.ref.work === here.work ? undefined : versions);
-  const chapterName = (c: number) => chapterTitle(findBook(r.ref.work, r.ref.book), c, r.ref.book);
+  const here = readerAt(usePathname());
+  const readingWork = here?.work ?? DEFAULT_LOCATION.work;
+  const href = refHref(r, only, readingWork);
+  const sameChapter = !!here && r.ref.work === here.work && r.ref.book === here.book && r.ref.chapter === here.chapter;
+  const [pos, setPos] = useState<Pos | null>(null);
+  const id = useId();
+  const link = useRef<HTMLAnchorElement>(null);
+  const card = useRef<HTMLDivElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const closer = useRef<(() => void) | null>(null);
+
+  const hide = () => {
+    clearTimeout(timer.current);
+    setPos(null);
+    // only this link's own closer: another link may have opened its card since
+    if (closer.current && closeOpen === closer.current) closeOpen = null;
+    closer.current = null;
+  };
+  const show = () => {
+    const el = link.current;
+    if (!el) return;
+    if (closeOpen !== closer.current) closeOpen?.();
+    const b = el.getBoundingClientRect();
+    const below = window.innerHeight - b.bottom - 14;
+    const above = b.top - 14;
+    const host = el.closest("dialog[open]") ?? document.body;
+    if (r.toChapter) {
+      // A range card is tall: the side with more room, capped to it so the buttons stay on screen.
+      setPos(below >= above ? { anchor: b.left, top: b.bottom + 6, max: below, host } : { anchor: b.left, bottom: window.innerHeight - b.top + 6, max: above, host });
+    } else {
+      // Below the link when there's room, else above it.
+      setPos(window.innerHeight - b.bottom > 220 ? { anchor: b.left, top: b.bottom + 6, host } : { anchor: b.left, bottom: window.innerHeight - b.top + 6, host });
+    }
+    closer.current = () => setPos(null);
+    closeOpen = closer.current;
+  };
+  const later = (f: () => void, ms: number) => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(f, ms);
+  };
   /**
    * Same chapter: only the #hash changes, which the router doesn't treat as a navigation — so set it
    * here and tell the reader to move (reader.tsx listens for "va-jump"). Returns true when handled.
    */
-  const jumpHere = (e: React.MouseEvent) => {
-    if (!sameChapter) return false;
+  const jump = (e: React.MouseEvent, url: string, same: boolean) => {
+    if (!same) return false;
     e.preventDefault();
-    window.history.pushState(window.history.state, "", href.includes("#") ? href.slice(href.indexOf("#")) : "#v1");
+    window.history.pushState(window.history.state, "", url.includes("#") ? url.slice(url.indexOf("#")) : "#v1");
     window.dispatchEvent(new Event("va-jump"));
     return true;
   };
@@ -118,48 +155,28 @@ export function RefLink({
     // Already in the shared tab (an article opened there): don't replace this page, use a fresh tab.
     window.open(url, window.name === target ? "_blank" : target)?.focus();
   };
-  /** Go to the passage; on a phone the AI sheet covers the reader, so tuck it away. */
-  const open = (e: React.MouseEvent) => {
-    if (target) return inTab(e, href);
+  /** Go to `url` (the passage, or one chapter of a range); on a phone the AI sheet covers the reader, so tuck it away. */
+  const go = (e: React.MouseEvent, url: string, same: boolean) => {
+    if (target) return inTab(e, url);
     hide();
-    if (!wide) minimizeAi();
-    if (jumpHere(e)) return;
-    if (touch) {
+    if (!isWide()) minimizeAi();
+    if (jump(e, url, same)) return;
+    if (isTouch()) {
       e.preventDefault();
-      router.push(href, { scroll: false });
+      router.push(url, { scroll: false });
     }
   };
-  // host: where the card is drawn: the open <dialog> the link is in (its top layer), else the body
-  const [pos, setPos] = useState<{ left: number; top?: number; bottom?: number; max?: number; host: Element } | null>(null);
-  const link = useRef<HTMLAnchorElement>(null);
-  const card = useRef<HTMLDivElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-  const show = () => {
-    const el = link.current;
-    if (!el) return;
-    closeOpen?.();
-    const b = el.getBoundingClientRect();
-    const W = Math.min(columns ? 560 : 320, window.innerWidth - 16);
-    const left = Math.max(8, Math.min(b.left, window.innerWidth - W - 8));
-    const below = window.innerHeight - b.bottom - 14;
-    const above = b.top - 14;
-    const host = el.closest("dialog[open]") ?? document.body;
-    if (chapters.length > 1) {
-      // A range card is tall: the side with more room, capped to it so the buttons stay on screen.
-      setPos(below >= above ? { left, top: b.bottom + 6, max: below, host } : { left, bottom: window.innerHeight - b.top + 6, max: above, host });
-    } else {
-      // Below the link when there's room, else above it.
-      setPos(window.innerHeight - b.bottom > 220 ? { left, top: b.bottom + 6, host } : { left, bottom: window.innerHeight - b.top + 6, host });
-    }
-    closeOpen = () => setPos(null);
-  };
-  const hide = () => {
-    setPos(null);
-    if (closeOpen) closeOpen = null;
+  /** Escape closes only the card, not an art viewer or a dialog under it. */
+  const onEscape = (e: React.KeyboardEvent) => {
+    if (e.key !== "Escape" || !pos) return false;
+    e.preventDefault();
+    e.stopPropagation();
+    hide();
+    link.current?.focus();
+    return true;
   };
 
-  // Touch: a tap outside the card (and outside this link) closes it; so does scrolling the answer.
+  // A tap outside the card (and outside this link) closes it; so does scrolling the page under it, or Escape.
   useEffect(() => {
     if (!pos) return;
     const onDown = (e: PointerEvent) => {
@@ -168,7 +185,7 @@ export function RefLink({
       hide();
     };
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && hide();
-    // The card is placed on screen next to the link: if the answer scrolls, it would be left behind.
+    // The card is placed on screen next to the link: if the page scrolls, it would be left behind.
     const onScroll = (e: Event) => {
       if (!card.current?.contains(e.target as Node)) hide();
     };
@@ -181,6 +198,14 @@ export function RefLink({
       window.removeEventListener("scroll", onScroll, true);
     };
   }, [pos]);
+  // Leaving the page with a card open: no timer left to fire, and no stale closer.
+  useEffect(
+    () => () => {
+      clearTimeout(timer.current);
+      if (closer.current && closeOpen === closer.current) closeOpen = null;
+    },
+    [],
+  );
 
   return (
     <>
@@ -188,26 +213,38 @@ export function RefLink({
         ref={link}
         href={href}
         scroll={false}
+        aria-expanded={!!pos}
+        aria-controls={pos ? id : undefined}
         onClick={(e) => {
-          if (touch) {
-            if (pos) return open(e); // second tap: open it
+          if (isTouch()) {
+            if (pos) return go(e, href, sameChapter); // second tap: open it
             e.preventDefault();
             show();
           } else if (target) {
             inTab(e, href);
           } else {
             hide();
-            jumpHere(e);
+            jump(e, href, sameChapter);
           }
         }}
-        onMouseEnter={() => {
-          if (touch) return;
-          clearTimeout(timer.current);
-          timer.current = setTimeout(show, 250);
+        onMouseEnter={() => !isTouch() && later(show, 250)}
+        onMouseLeave={() => later(hide, 200)}
+        onFocus={() => !isTouch() && later(show, 250)}
+        onBlur={(e) => {
+          // focus moving into the card keeps it open
+          if (!card.current?.contains(e.relatedTarget as Node | null)) later(hide, 200);
         }}
-        onMouseLeave={() => {
-          clearTimeout(timer.current);
-          timer.current = setTimeout(hide, 200);
+        onKeyDown={(e) => {
+          if (onEscape(e)) return;
+          // Tab: into the card (it is drawn at the end of the page, so the browser's order would skip it)
+          if (e.key === "Tab" && !e.shiftKey && pos) {
+            const first = card.current?.querySelector<HTMLElement>(FOCUSABLE);
+            if (first) {
+              e.preventDefault();
+              clearTimeout(timer.current);
+              first.focus();
+            }
+          }
         }}
         className={className ?? "font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent"}
       >
@@ -215,69 +252,138 @@ export function RefLink({
       </Link>
       {pos &&
         createPortal(
-          <div
-            ref={card}
-            role="dialog"
-            aria-label={r.label}
-            onMouseEnter={() => clearTimeout(timer.current)}
-            onMouseLeave={() => {
-              if (!touch) timer.current = setTimeout(hide, 200);
-            }}
-            style={{ left: pos.left, top: pos.top, bottom: pos.bottom, ...(pos.max ? { maxHeight: pos.max, display: "flex", flexDirection: "column" } : {}) }}
-            className={`fixed z-[80] ${columns ? "w-[min(560px,calc(100vw-16px))]" : "w-[min(320px,calc(100vw-16px))]"} rounded-xl border border-line bg-panel p-3 text-left text-sm font-normal not-italic text-ink shadow-2xl`}
-          >
-            {/* A range of chapters ("Genesis 2–3", ticket b6bd30ae): the start of each (up to three), one under another. */}
-            <div className={chapters.length > 1 ? "min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain" : undefined}>
-              {chapters.map((c) => (
-                <Preview key={c} r={{ ...r, ref: { ...r.ref, chapter: c }, toChapter: undefined }} versions={versions.slice(0, columns ? 3 : 2)} columns={columns} banded />
-              ))}
-              {r.toChapter && r.toChapter > chapters[chapters.length - 1] && (
-                <p className="text-xs text-muted">
-                  …and {r.toChapter - chapters[chapters.length - 1]} more {r.toChapter - chapters[chapters.length - 1] === 1 ? "chapter" : "chapters"}, to{" "}
-                  {chapterName(r.toChapter)}: open them in the reader.
-                </p>
-              )}
-            </div>
-            <div className="mt-2 flex shrink-0 flex-wrap items-center gap-1.5">
-              <Link
-                href={href}
-                scroll={false}
-                onClick={open}
-                className="inline-flex min-h-9 items-center rounded-lg bg-accent px-3 text-xs font-medium text-accent-ink">
-                Open {chapters.length > 1 ? chapterName(chapters[0]) : r.label} {target ? "in a new tab" : "in the reader"} →
-              </Link>
-              {chapters.slice(1).map((c) => (
-                <Link
-                  key={c}
-                  href={hrefFor(c)}
-                  scroll={false}
-                  onClick={(e) => {
-                    if (target) return inTab(e, hrefFor(c));
-                    hide();
-                    if (!wide) minimizeAi();
-                    if (onReader && r.ref.work === here.work && r.ref.book === here.book && c === here.chapter) {
-                      // Already on this chapter: only the #hash changes (see jumpHere)
-                      e.preventDefault();
-                      window.history.pushState(window.history.state, "", "#v1");
-                      window.dispatchEvent(new Event("va-jump"));
-                      return;
-                    }
-                    if (touch) {
-                      e.preventDefault();
-                      router.push(hrefFor(c), { scroll: false });
-                    }
-                  }}
-                  className="inline-flex min-h-9 items-center rounded-lg border border-accent px-3 text-xs font-medium text-accent hover:bg-accent-soft"
-                >
-                  Open {chapterName(c)} →
-                </Link>
-              ))}
-              {r.verse && <SaveButtons r={r} />}
-            </div>
-          </div>,
+          <Suspense fallback={null}>
+            <RefCard
+              id={id}
+              r={r}
+              only={only}
+              pos={pos}
+              cardRef={card}
+              target={target}
+              hrefFor={(c) => (c === r.ref.chapter ? href : refHref(r, only, readingWork, c, false))}
+              isHere={(c) => !!here && r.ref.work === here.work && r.ref.book === here.book && c === here.chapter}
+              go={go}
+              onMouseEnter={() => clearTimeout(timer.current)}
+              onMouseLeave={() => !isTouch() && later(hide, 200)}
+              onKeyDown={(e) => {
+                if (onEscape(e) || e.key !== "Tab") return;
+                // Tab off either end of the card: back to the link (Tab again moves on through the page)
+                const items = Array.from(card.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []);
+                if ((e.shiftKey && document.activeElement === items[0]) || (!e.shiftKey && document.activeElement === items[items.length - 1])) {
+                  e.preventDefault();
+                  link.current?.focus();
+                  if (!e.shiftKey) hide();
+                }
+              }}
+              onBlur={(e) => {
+                const to = e.relatedTarget as Node | null;
+                if (to && !card.current?.contains(to) && !link.current?.contains(to)) later(hide, 200);
+              }}
+            />
+          </Suspense>,
           pos.host,
         )}
     </>
+  );
+}, sameLink);
+
+/** Pages build their references in render (a new object each time): compare what they say, not the object. */
+function sameLink(a: LinkProps, b: LinkProps) {
+  const key = (r: FoundRef) => `${r.label}|${r.ref.work}/${r.ref.book}/${r.ref.chapter}:${r.verse ?? ""}-${r.to ?? ""}~${r.toChapter ?? ""}`;
+  return (
+    key(a.r) === key(b.r) &&
+    a.target === b.target &&
+    a.className === b.className &&
+    a.children === b.children &&
+    (a.versions ?? []).join(",") === (b.versions ?? []).join(",")
+  );
+}
+
+/** The open card: the passage in the reader's versions and layout, Open, and Favorite / Study later. */
+function RefCard({
+  id,
+  r,
+  only,
+  pos,
+  cardRef,
+  target,
+  hrefFor,
+  isHere,
+  go,
+  onMouseEnter,
+  onMouseLeave,
+  onKeyDown,
+  onBlur,
+}: {
+  id: string;
+  r: FoundRef;
+  only?: string[];
+  pos: Pos;
+  cardRef: React.RefObject<HTMLDivElement | null>;
+  target?: string;
+  hrefFor: (chapter: number) => string;
+  isHere: (chapter: number) => boolean;
+  go: (e: React.MouseEvent, url: string, same: boolean) => void;
+  onMouseEnter: () => void;
+  onMouseLeave: () => void;
+  onKeyDown: (e: React.KeyboardEvent) => void;
+  onBlur: (e: React.FocusEvent) => void;
+}) {
+  const view = useViewMode();
+  const { ref: here, versions: current } = useReaderState();
+  const versions = only?.length ? only : r.ref.work === here.work && current.length ? current : defaultVersionIds(r.ref.work);
+  // The card follows the reader's layout: versions side by side in Column view, one under another otherwise.
+  const columns = view === "column" && versions.length > 1;
+  const W = Math.min(columns ? 560 : 320, window.innerWidth - 16);
+  const left = Math.max(8, Math.min(pos.anchor, window.innerWidth - W - 8));
+  // "Genesis 2–3": each chapter of the range (at most three in the card)
+  const chapters = Array.from({ length: r.toChapter ? Math.min(r.toChapter - r.ref.chapter + 1, 3) : 1 }, (_, i) => r.ref.chapter + i);
+  const chapterName = (c: number) => chapterTitle(findBook(r.ref.work, r.ref.book), c, r.ref.book);
+  return (
+    <div
+      ref={cardRef}
+      id={id}
+      role="dialog"
+      aria-label={r.label}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      onKeyDown={onKeyDown}
+      onBlur={onBlur}
+      style={{ left, top: pos.top, bottom: pos.bottom, ...(pos.max ? { maxHeight: pos.max, display: "flex", flexDirection: "column" } : {}) }}
+      className={`fixed z-[80] ${columns ? "w-[min(560px,calc(100vw-16px))]" : "w-[min(320px,calc(100vw-16px))]"} rounded-xl border border-line bg-panel p-3 text-left text-sm font-normal not-italic text-ink shadow-2xl`}
+    >
+      {/* A range of chapters ("Genesis 2–3", ticket b6bd30ae): the start of each (up to three), one under another. */}
+      <div className={chapters.length > 1 ? "min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain" : undefined}>
+        {chapters.map((c) => (
+          <Preview key={c} r={{ ...r, ref: { ...r.ref, chapter: c }, toChapter: undefined }} versions={versions.slice(0, columns ? 3 : 2)} columns={columns} banded />
+        ))}
+        {r.toChapter && r.toChapter > chapters[chapters.length - 1] && (
+          <p className="text-xs text-muted">
+            …and {r.toChapter - chapters[chapters.length - 1]} more {r.toChapter - chapters[chapters.length - 1] === 1 ? "chapter" : "chapters"}, to{" "}
+            {chapterName(r.toChapter)}: open them in the reader.
+          </p>
+        )}
+      </div>
+      <div className="mt-2 flex shrink-0 flex-wrap items-center gap-1.5">
+        {chapters.map((c, i) => (
+          <Link
+            key={c}
+            href={hrefFor(c)}
+            scroll={false}
+            onClick={(e) => go(e, hrefFor(c), isHere(c))}
+            className={
+              i === 0
+                ? "inline-flex min-h-9 items-center rounded-lg bg-accent px-3 text-xs font-medium text-accent-ink"
+                : "inline-flex min-h-9 items-center rounded-lg border border-accent px-3 text-xs font-medium text-accent hover:bg-accent-soft"
+            }
+          >
+            Open {chapters.length > 1 ? chapterName(c) : r.label}
+            {i === 0 ? (target ? " in a new tab" : " in the reader") : ""} →
+          </Link>
+        ))}
+        {r.verse && <SaveButtons r={r} />}
+      </div>
+    </div>
   );
 }
 
