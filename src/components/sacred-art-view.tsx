@@ -3,7 +3,7 @@
  * Sacred art across the ages (private lab, my brother, hub b085989b: "deep dive each subject for historical analysis
  * of art ... preview the art on our site without leaving ... maybe a museum tour over time"): about fifty works from
  * the catacombs to 1900 across seven traditions, filtered by era and tradition; the same story by many hands; and a
- * guided walk. Pictures come from Wikimedia Commons (Public domain or CC0 only, checked by
+ * guided walk (at the top of the page). Pictures come from Wikimedia Commons (Public domain or CC0 only, checked by
  * scripts/build-sacred-commons.mts) and load only when asked for; the viewer zooms with pinch, drag, wheel, buttons
  * and keys. Data: src/lib/sacred-art.ts. Loaded only behind the founder gate (founder-gate.tsx).
  * Old Safari safe: Pointer Events, no newer APIs.
@@ -11,7 +11,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { ART_ERAS, STORIES, TOUR, TRADITIONS, WORKS, textParts, workById, type ArtEra, type ArtTradition, type TextRef, type Work } from "@/lib/sacred-art";
+import { ART_ERAS, STORIES, TOUR, TRADITIONS, WORKS, textParts, workById, type ArtEra, type ArtTradition, type TextRef, type TourStop, type Work } from "@/lib/sacred-art";
 import { COMMONS } from "@/lib/sacred-commons";
 import { SACRED_MUSIC_PATH } from "@/lib/private-lab";
 import { useMediaQuery } from "@/lib/settings";
@@ -483,12 +483,404 @@ function Viewer({ list, index, onIndex, onClose }: { list: Work[]; index: number
   );
 }
 
+/* ---------------- the walk ---------------- */
+
+/**
+ * The walk, second round (my brother, hub b085989b: "the walk is a really cool feature. add a 2nd round of
+ * improvements to that. move it up top"): rooms by era, "Stop 4 of 25" with a progress bar and a map of every stop,
+ * previous/next with buttons, arrow keys and a swipe on the picture, a "look closer" detail, the scripture as a verse
+ * card, and it remembers where you stopped. Each picture loads as you reach it (you asked for it by starting the
+ * walk) and the next one is fetched ahead; all from Wikimedia Commons with no referrer, as everywhere on the page.
+ */
+type WalkStop = TourStop & { w: Work; room: number };
+const WALK_KEY = "va-art-walk:v1";
+const STOPS: WalkStop[] = TOUR.flatMap((t) => {
+  const w = workById.get(t.id);
+  return w && COMMONS[w.file] ? [{ ...t, w, room: 0 }] : [];
+});
+const ROOMS = ART_ERAS.filter((e) => STOPS.some((s) => s.w.era === e.id)).map((e, i) => ({ ...e, n: i + 1 }));
+for (const s of STOPS) s.room = ROOMS.findIndex((r) => r.id === s.w.era);
+/** The tour's works, one list, so the viewer opened from the walk steps through the walk. */
+const WALK_WORKS = STOPS.map((s) => s.w);
+const WALK_SIZES = "(min-width: 768px) 60vw, 100vw";
+/** The 500 px thumbnail and the 1280 px view as a srcset, so a big screen gets the sharper one. */
+function srcSetOf(w: Work) {
+  const f = COMMONS[w.file];
+  return f && f.thumb && f.large && f.w > 500 ? `${f.thumb} 500w, ${f.large} ${Math.min(1280, f.w)}w` : undefined;
+}
+
+/** The picture at a stop: loads as soon as you reach it; tap (or click) opens the full-screen viewer. */
+function WalkPicture({ w, onOpen }: { w: Work; onOpen: () => void }) {
+  const f = COMMONS[w.file];
+  const [failed, setFailed] = useState(false);
+  const { handlers: lensHandlers, lens } = useLens(true, w.id);
+  if (!f) return null;
+  if (failed)
+    return (
+      <p className="rounded-xl bg-raised p-4 text-sm text-faint">
+        The picture couldn&rsquo;t be loaded.{" "}
+        <a href={f.page} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+          See it on Wikimedia Commons ↗
+        </a>
+      </p>
+    );
+  return (
+    <button type="button" onClick={onOpen} className="group block w-full overflow-hidden rounded-xl bg-raised" aria-label={`Open ${w.title} full screen to look closer`}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- a public-domain picture served by Wikimedia Commons */}
+      <img
+        src={f.thumb ?? f.full}
+        srcSet={srcSetOf(w)}
+        sizes={WALK_SIZES}
+        alt={`${w.title}, ${w.artist}`}
+        width={f.w}
+        height={f.h}
+        referrerPolicy="no-referrer"
+        draggable={false}
+        onError={() => setFailed(true)}
+        {...lensHandlers}
+        className="mx-auto block h-auto max-h-[70vh] w-full select-none object-contain transition-opacity group-hover:opacity-90 motion-reduce:transition-none"
+        style={{ aspectRatio: `${f.w} / ${f.h}` }}
+      />
+      {lens}
+    </button>
+  );
+}
+
+/** Every stop, room by room: a button for each, to jump straight there. */
+function StopMap({ at, onGo }: { at: number | null; onGo: (i: number) => void }) {
+  return (
+    <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {ROOMS.map((r, ri) => (
+        <li key={r.id}>
+          <p className="text-xs font-semibold uppercase tracking-wider text-faint">
+            Room {r.n} · {r.name} · {r.span}
+          </p>
+          <ol className="mt-1">
+            {STOPS.map((s, i) =>
+              s.room !== ri ? null : (
+                <li key={s.id}>
+                  <button
+                    type="button"
+                    onClick={() => onGo(i)}
+                    aria-current={i === at ? "step" : undefined}
+                    className={`flex min-h-11 w-full items-baseline gap-2 rounded-lg px-2 py-1 text-left text-sm hover:bg-raised ${i === at ? "bg-raised font-semibold text-ink" : "text-ink"}`}
+                  >
+                    <span className="w-6 shrink-0 text-right text-xs tabular-nums text-faint">{i + 1}</span>
+                    <span className="min-w-0">
+                      {s.w.title}
+                      <span className="block text-xs font-normal text-muted">
+                        {s.w.date} · {TRAD_NAME.get(s.w.tradition)}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              ),
+            )}
+          </ol>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Walk({ stop, onStop, onOpen, paused }: { stop: number | null; onStop: (i: number | null) => void; onOpen: (i: number) => void; paused: boolean }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [saved, setSaved] = useState<number | null>(null);
+  const [finished, setFinished] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
+  const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
+  const swiped = useRef(false);
+
+  // where this browser stopped last time (only readable after hydration)
+  useEffect(() => {
+    try {
+      const id = (JSON.parse(localStorage.getItem(WALK_KEY) ?? "null") as { id?: string } | null)?.id;
+      const i = STOPS.findIndex((s) => s.id === id);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- this browser's saved stop is only readable after hydration
+      if (i > 0) setSaved(i);
+    } catch {
+      /* no storage: the walk starts at the beginning */
+    }
+  }, []);
+
+  // remember the stop (also when the viewer moves along the walk), and fetch the next picture ahead
+  useEffect(() => {
+    if (stop === null) return;
+    try {
+      localStorage.setItem(WALK_KEY, JSON.stringify({ id: STOPS[stop].id }));
+    } catch {
+      /* private mode: nothing to remember */
+    }
+    const next = STOPS[stop + 1];
+    const f = next && COMMONS[next.w.file];
+    if (!f) return;
+    const img = new Image();
+    img.referrerPolicy = "no-referrer";
+    const set = srcSetOf(next.w);
+    if (set) {
+      img.sizes = WALK_SIZES;
+      img.srcset = set;
+    }
+    img.src = f.thumb ?? f.full;
+  }, [stop]);
+
+  const go = (i: number) => {
+    const n = clamp(i, 0, STOPS.length - 1);
+    onStop(n);
+    setFinished(false);
+    setMapOpen(false);
+    // bring the stop's top into view when it has scrolled up out of sight
+    requestAnimationFrame(() => {
+      const el = box.current;
+      if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
+    });
+  };
+  const end = () => {
+    setSaved(stop);
+    setMapOpen(false);
+    onStop(null);
+  };
+  const finish = () => {
+    try {
+      localStorage.removeItem(WALK_KEY);
+    } catch {
+      /* nothing saved */
+    }
+    setSaved(null);
+    setFinished(true);
+    setMapOpen(false);
+    onStop(null);
+  };
+
+  // arrow keys move along the walk while it is on screen (not while typing, nor while the viewer is open)
+  const goRef = useRef(go);
+  useEffect(() => {
+    goRef.current = go;
+  });
+  useEffect(() => {
+    if (stop === null || paused) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      const r = box.current?.getBoundingClientRect();
+      if (!r || r.bottom < 80 || r.top > window.innerHeight - 80) return;
+      e.preventDefault();
+      goRef.current(stop + (e.key === "ArrowRight" ? 1 : -1));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [stop, paused]);
+
+  // a sideways swipe on the picture: next or previous stop. No pointer capture (it took the picture button's click).
+  const swipeHandlers = {
+    onPointerDown: (e: ReactPointerEvent) => {
+      swiped.current = false;
+      swipe.current = e.isPrimary ? { x: e.clientX, y: e.clientY, id: e.pointerId } : null;
+    },
+    onPointerUp: (e: ReactPointerEvent) => {
+      const s = swipe.current;
+      swipe.current = null;
+      if (!s || s.id !== e.pointerId || stop === null) return;
+      const dx = e.clientX - s.x;
+      const dy = e.clientY - s.y;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+        swiped.current = true;
+        go(stop + (dx < 0 ? 1 : -1));
+      }
+    },
+    onPointerCancel: () => {
+      swipe.current = null;
+    },
+    onClickCapture: (e: React.MouseEvent) => {
+      // the click that ends a swipe doesn't also open the viewer
+      if (swiped.current) {
+        swiped.current = false;
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    },
+  };
+
+  const s = stop === null ? null : STOPS[stop];
+  const room = s ? ROOMS[s.room] : null;
+  const entering = s && stop !== null && (stop === 0 || STOPS[stop - 1].room !== s.room);
+  const first = STOPS[0];
+  const last = STOPS[STOPS.length - 1];
+  const mapButton = (
+    <button
+      type="button"
+      onClick={() => setMapOpen((v) => !v)}
+      aria-expanded={mapOpen}
+      aria-controls="walk-map"
+      className="min-h-11 rounded-full border border-line px-4 text-sm text-ink hover:bg-raised"
+    >
+      {mapOpen ? "Hide the map" : `Map of all ${STOPS.length} stops`}
+    </button>
+  );
+  const map = mapOpen && (
+    <div id="walk-map" className="rounded-xl border border-line bg-paper p-3">
+      <StopMap at={stop} onGo={go} />
+    </div>
+  );
+
+  return (
+    <div ref={box} className="scroll-mt-16 space-y-4 rounded-2xl border border-line bg-panel p-4 sm:p-5">
+      <p className="sr-only" aria-live="polite">
+        {s && stop !== null ? `Stop ${stop + 1} of ${STOPS.length}: ${s.w.title}${entering && room ? `. Room ${room.n}, ${room.name}` : ""}` : ""}
+      </p>
+      {!s || stop === null ? (
+        <div className="space-y-4">
+          {finished ? (
+            <p className="font-serif text-lg text-ink">
+              You walked all {STOPS.length} stops, from {first.w.made}, {first.w.date}, to {last.w.made}, {last.w.date}.
+            </p>
+          ) : (
+            <ol className="flex flex-wrap items-center gap-x-1 gap-y-2 text-sm text-muted" aria-label="The rooms of the walk">
+              {ROOMS.map((r, i) => (
+                <li key={r.id} className="flex items-center gap-1">
+                  {i > 0 && <span aria-hidden className="text-faint">→</span>}
+                  <span className="rounded-full border border-line bg-paper px-3 py-1">
+                    <span className="text-ink">{r.name}</span> <span className="text-faint">· {STOPS.filter((x) => x.room === i).length}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+          <div className="flex flex-wrap items-center gap-3">
+            {saved !== null && !finished ? (
+              <>
+                <button type="button" onClick={() => go(saved)} className="min-h-12 rounded-full bg-accent px-6 text-base font-semibold text-accent-ink shadow-sm hover:opacity-90">
+                  Continue the walk at stop {saved + 1} →
+                </button>
+                <button type="button" onClick={() => go(0)} className="min-h-11 rounded-full border border-line px-4 text-sm text-ink hover:bg-raised">
+                  Start from the beginning
+                </button>
+              </>
+            ) : (
+              <button type="button" onClick={() => go(0)} className="min-h-12 rounded-full bg-accent px-6 text-base font-semibold text-accent-ink shadow-sm hover:opacity-90">
+                {finished ? "Walk it again →" : "Start the walk →"}
+              </button>
+            )}
+            {mapButton}
+          </div>
+          {saved !== null && !finished && <p className="text-sm text-muted">Last time you stopped at {STOPS[saved].w.title}.</p>}
+          {map}
+        </div>
+      ) : (
+        <>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm text-muted">
+              <span className="font-semibold text-ink">
+                Stop {stop + 1} of {STOPS.length}
+              </span>
+              {room && (
+                <>
+                  {" "}
+                  · Room {room.n}, {room.name}
+                </>
+              )}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {mapButton}
+              <button type="button" onClick={end} className="min-h-11 px-2 text-sm text-accent hover:underline">
+                End the walk
+              </button>
+            </div>
+          </div>
+          <div
+            role="progressbar"
+            aria-label="How far along the walk"
+            aria-valuemin={1}
+            aria-valuemax={STOPS.length}
+            aria-valuenow={stop + 1}
+            aria-valuetext={`Stop ${stop + 1} of ${STOPS.length}`}
+            className="h-1 overflow-hidden rounded-full bg-raised"
+          >
+            <div className="h-full bg-accent transition-[width] duration-300 motion-reduce:transition-none" style={{ width: `${((stop + 1) / STOPS.length) * 100}%` }} />
+          </div>
+          {map}
+          <div className="tour-card space-y-4" key={s.id}>
+            {entering && room && (
+              <div className="border-b border-line pb-2">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">You enter room {room.n} of {ROOMS.length}</p>
+                <p className="font-serif text-xl font-semibold text-ink">
+                  {room.name} <span className="text-base font-normal text-muted">· {room.span}</span>
+                </p>
+              </div>
+            )}
+            <div className="grid gap-5 md:grid-cols-5">
+              <figure className="space-y-2 md:col-span-3" style={{ touchAction: "pan-y" }} {...swipeHandlers}>
+                <WalkPicture w={s.w} onOpen={() => onOpen(stop)} />
+                <figcaption className="text-xs text-faint">Tap the picture to look closer; swipe it for the next stop.</figcaption>
+              </figure>
+              <div className="space-y-3 md:col-span-2">
+                <h3 className="font-serif text-2xl font-semibold leading-snug text-ink">{s.w.title}</h3>
+                <Facts w={s.w} />
+                <p className="font-serif text-lg leading-relaxed text-ink">
+                  <RefText text={s.note} />
+                </p>
+                {s.closer !== undefined && (
+                  <div className="rounded-xl border border-line bg-raised p-3">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-accent">Look closer</p>
+                    <p className="mt-1 text-sm text-ink">{s.w.look[s.closer]}</p>
+                  </div>
+                )}
+                <div>
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-faint">{s.closer !== undefined ? "Also look for" : "Look for"}</h4>
+                  <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-ink">
+                    {s.w.look
+                      .filter((_, i) => i !== s.closer)
+                      .map((l) => (
+                        <li key={l}>{l}</li>
+                      ))}
+                  </ul>
+                </div>
+                <Credit w={s.w} />
+              </div>
+            </div>
+          </div>
+          <div className="flex items-stretch justify-between gap-2 border-t border-line pt-3">
+            <button
+              type="button"
+              onClick={() => go(stop - 1)}
+              disabled={stop === 0}
+              aria-label={stop > 0 ? `Previous stop: ${STOPS[stop - 1].w.title}` : "Previous stop"}
+              className="min-h-11 max-w-[48%] rounded-full border border-line px-4 py-1 text-left text-sm text-ink hover:bg-raised disabled:opacity-40"
+            >
+              ← Previous
+              {stop > 0 && <span className="hidden truncate text-xs text-muted sm:block">{STOPS[stop - 1].w.title}</span>}
+            </button>
+            {stop < STOPS.length - 1 ? (
+              <button
+                type="button"
+                onClick={() => go(stop + 1)}
+                aria-label={`Next stop: ${STOPS[stop + 1].w.title}`}
+                className="min-h-11 max-w-[48%] rounded-full bg-accent px-5 py-1 text-right text-sm font-semibold text-accent-ink hover:opacity-90"
+              >
+                Next stop →
+                <span className="hidden truncate text-xs font-normal opacity-80 sm:block">{STOPS[stop + 1].w.title}</span>
+              </button>
+            ) : (
+              <button type="button" onClick={finish} className="min-h-11 rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink hover:opacity-90">
+                Finish the walk
+              </button>
+            )}
+          </div>
+          <p className="hidden text-xs text-faint sm:block">The arrow keys move between stops too.</p>
+        </>
+      )}
+    </div>
+  );
+}
+
 /* ---------------- the page ---------------- */
 
 const CONTENTS: [string, string][] = [
+  ["walk", "The walk"],
   ["gallery", "Gallery"],
   ["stories", "Same story, many hands"],
-  ["walk", "The walk"],
 ];
 
 export function SacredArtView() {
@@ -497,7 +889,6 @@ export function SacredArtView() {
   const [shown, setShown] = useState<Set<string>>(() => new Set());
   const [viewer, setViewer] = useState<{ list: Work[]; index: number } | null>(null);
   const [stop, setStop] = useState<number | null>(null);
-  const walkRef = useRef<HTMLDivElement>(null);
 
   const show = (id: string) => setShown((s) => new Set(s).add(id));
   const showMany = (ids: string[]) => setShown((s) => new Set([...Array.from(s), ...ids]));
@@ -507,16 +898,6 @@ export function SacredArtView() {
     setViewer({ list: l, index: Math.max(0, l.findIndex((w) => w.id === id)) });
   };
   const goTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" });
-
-  const tour = useMemo(() => TOUR.filter((t) => workById.has(t.id) && COMMONS[workById.get(t.id)!.file]), []);
-  const stopWork = stop === null ? null : workById.get(tour[stop].id)!;
-  const step = (d: number) => {
-    const next = stop === null ? 0 : Math.min(tour.length - 1, Math.max(0, stop + d));
-    setStop(next);
-    // the walk loads each picture as you reach it (you asked for it by starting the walk)
-    show(tour[next].id);
-    requestAnimationFrame(() => walkRef.current?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "start" }));
-  };
 
   const counts = useMemo(() => {
     const c = new Map<string, number>();
@@ -552,6 +933,14 @@ export function SacredArtView() {
             ))}
           </nav>
         </header>
+
+        <Section
+          id="walk"
+          title="The walk"
+          intro={`A guided tour through time: ${STOPS.length} stops in ${ROOMS.length} rooms, from the catacombs of Rome to 1898, like walking from room to room in a museum. Each picture loads from Wikimedia Commons as you reach it.`}
+        >
+          <Walk stop={stop} onStop={setStop} onOpen={(i) => setViewer({ list: WALK_WORKS, index: i })} paused={!!viewer} />
+        </Section>
 
         <Section id="gallery" title="Gallery" intro="Pick an era on the strip and a tradition to narrow the wall.">
           <div role="group" aria-label="Era" className="grid grid-cols-3 gap-1 sm:grid-cols-6">
@@ -658,82 +1047,25 @@ export function SacredArtView() {
           })}
         </Section>
 
-        <Section
-          id="walk"
-          title="The walk"
-          intro={`A guided tour through time in ${tour.length} stops, like walking from room to room in a museum. The walk loads each picture from Wikimedia Commons as you reach it.`}
-        >
-          <div ref={walkRef} className="scroll-mt-16 space-y-4 rounded-2xl border border-line bg-panel p-4">
-            {stop === null || !stopWork ? (
-              <div className="space-y-3">
-                <ol className="flex flex-wrap gap-1 text-xs text-muted">
-                  {tour.map((t, i) => (
-                    <li key={t.id}>
-                      {i > 0 && <span aria-hidden> → </span>}
-                      {workById.get(t.id)!.date}
-                    </li>
-                  ))}
-                </ol>
-                <button type="button" onClick={() => step(0)} className="min-h-11 rounded-full bg-accent px-5 text-sm font-medium text-accent-ink">
-                  Start the walk
-                </button>
-              </div>
-            ) : (
-              <div className="tour-card space-y-3" key={stopWork.id}>
-                <div className="flex items-center justify-between gap-2 text-sm text-muted">
-                  <span>
-                    Stop {stop + 1} of {tour.length} · {ERA_NAME.get(stopWork.era)}
-                  </span>
-                  <button type="button" onClick={() => setStop(null)} className="min-h-11 px-2 text-accent hover:underline">
-                    End the walk
-                  </button>
-                </div>
-                <div className="h-1.5 overflow-hidden rounded-full bg-raised" aria-hidden>
-                  <div className="h-full bg-accent" style={{ width: `${((stop + 1) / tour.length) * 100}%` }} />
-                </div>
-                <p className="font-serif text-lg text-ink" aria-live="polite">
-                  {tour[stop].note}
-                </p>
-                <div className="grid gap-4 md:grid-cols-2">
-                  <Picture w={stopWork} shown={shown.has(stopWork.id)} onShow={() => show(stopWork.id)} onOpen={() => open(tour.map((t) => workById.get(t.id)!), stopWork.id)} tall />
-                  <div className="space-y-2">
-                    <h3 className="font-serif text-xl font-semibold text-ink">{stopWork.title}</h3>
-                    <Facts w={stopWork} />
-                    <LookFor w={stopWork} />
-                    <Credit w={stopWork} />
-                  </div>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <button
-                    type="button"
-                    onClick={() => step(-1)}
-                    disabled={stop === 0}
-                    className="min-h-11 rounded-full border border-line px-4 text-sm text-ink hover:bg-raised disabled:opacity-40"
-                  >
-                    ← Previous stop
-                  </button>
-                  {stop < tour.length - 1 ? (
-                    <button type="button" onClick={() => step(1)} className="min-h-11 rounded-full bg-accent px-4 text-sm font-medium text-accent-ink">
-                      Next stop →
-                    </button>
-                  ) : (
-                    <button type="button" onClick={() => setStop(null)} className="min-h-11 rounded-full bg-accent px-4 text-sm font-medium text-accent-ink">
-                      Finish
-                    </button>
-                  )}
-                </div>
-              </div>
-            )}
-          </div>
-        </Section>
-
         <p className="border-t border-line pt-4 text-xs text-faint">
           Pictures: Wikimedia Commons, each marked Public domain or CC0 there (licences checked with the Commons API; credits and links on each picture).
           Dates and places follow the holding museums and libraries where they give them; &ldquo;c.&rdquo; marks a scholar&rsquo;s estimate. Readings of what
           a picture means are given as readings.
         </p>
       </div>
-      {viewer && <Viewer list={viewer.list} index={viewer.index} onIndex={(i) => { show(viewer.list[i].id); setViewer({ ...viewer, index: i }); }} onClose={() => setViewer(null)} />}
+      {viewer && (
+        <Viewer
+          list={viewer.list}
+          index={viewer.index}
+          onIndex={(i) => {
+            show(viewer.list[i].id);
+            setViewer({ ...viewer, index: i });
+            // the viewer opened from the walk walks along with it
+            if (viewer.list === WALK_WORKS && stop !== null) setStop(i);
+          }}
+          onClose={() => setViewer(null)}
+        />
+      )}
     </main>
   );
 }
