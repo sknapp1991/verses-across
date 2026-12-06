@@ -525,7 +525,7 @@ function WalkPicture({ w, onOpen }: { w: Work; onOpen: () => void }) {
       </p>
     );
   return (
-    <button type="button" onClick={onOpen} className="group block w-full overflow-hidden rounded-xl bg-raised" aria-label={`Open ${w.title} full screen to look closer`}>
+    <button type="button" onClick={onOpen} className="group block w-full overflow-hidden rounded-xl" aria-label={`Open ${w.title} full screen to look closer`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- a public-domain picture served by Wikimedia Commons */}
       <img
         src={f.thumb ?? f.full}
@@ -538,11 +538,61 @@ function WalkPicture({ w, onOpen }: { w: Work; onOpen: () => void }) {
         draggable={false}
         onError={() => setFailed(true)}
         {...lensHandlers}
-        className="mx-auto block h-auto max-h-[70vh] w-full select-none object-contain transition-opacity group-hover:opacity-90 motion-reduce:transition-none"
+        className="mx-auto block h-auto max-h-[75vh] w-full select-none rounded-xl object-contain transition-opacity group-hover:opacity-90 motion-reduce:transition-none"
         style={{ aspectRatio: `${f.w} / ${f.h}` }}
       />
       {lens}
     </button>
+  );
+}
+
+/**
+ * 2-3 related works for a stop, as small pictures under it (my brother, same ticket: "clean up the 'in between'
+ * spaces ... add more pics"): the same story by other hands where the page has one, else the same tradition in other
+ * eras. Small thumbnails, loaded lazily with the stop; each opens the viewer.
+ */
+function relatedTo(w: Work): { label: string; works: Work[] } {
+  const story = STORIES.find((st) => st.works.includes(w.id));
+  if (story) {
+    const works = story.works.filter((id) => id !== w.id).map((id) => workById.get(id)!).filter((x) => x && COMMONS[x.file]);
+    if (works.length) return { label: `${story.title}, by other hands`, works: works.sort((a, b) => a.year - b.year).slice(0, 3) };
+  }
+  const same = SHOWN.filter((x) => x.id !== w.id && x.tradition === w.tradition);
+  // other eras first, nearest in time; then the same era
+  const near = (l: Work[]) => l.sort((a, b) => Math.abs(a.year - w.year) - Math.abs(b.year - w.year));
+  const pick = [...near(same.filter((x) => x.era !== w.era)), ...near(same.filter((x) => x.era === w.era))];
+  const works = pick.slice(0, 3).sort((a, b) => a.year - b.year);
+  return { label: `More ${TRAD_NAME.get(w.tradition)} art in the gallery`, works };
+}
+
+function Related({ w, onOpen }: { w: Work; onOpen: (list: Work[], id: string) => void }) {
+  const { label, works } = useMemo(() => relatedTo(w), [w]);
+  if (!works.length) return null;
+  return (
+    <div>
+      <p className="text-xs font-semibold uppercase tracking-wider text-faint">{label}</p>
+      <ul className="mt-1 grid grid-cols-3 gap-2">
+        {works.map((x) => {
+          const f = COMMONS[x.file]!;
+          return (
+            <li key={x.id}>
+              <button type="button" onClick={() => onOpen(works, x.id)} className="group block w-full text-left" aria-label={`Open ${x.title}, ${x.date}, in the viewer`}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- a public-domain picture served by Wikimedia Commons */}
+                <img
+                  src={f.thumb ?? f.full}
+                  alt=""
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  draggable={false}
+                  className="block aspect-square w-full rounded-lg bg-raised object-cover transition-opacity group-hover:opacity-85 motion-reduce:transition-none"
+                />
+                <span className="mt-0.5 block truncate text-xs text-muted">{x.date}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 
@@ -583,7 +633,19 @@ function StopMap({ at, onGo }: { at: number | null; onGo: (i: number) => void })
   );
 }
 
-function Walk({ stop, onStop, onOpen, paused }: { stop: number | null; onStop: (i: number | null) => void; onOpen: (i: number) => void; paused: boolean }) {
+function Walk({
+  stop,
+  onStop,
+  onOpen,
+  onOpenList,
+  paused,
+}: {
+  stop: number | null;
+  onStop: (i: number | null) => void;
+  onOpen: (i: number) => void;
+  onOpenList: (list: Work[], id: string) => void;
+  paused: boolean;
+}) {
   const box = useRef<HTMLDivElement>(null);
   const [saved, setSaved] = useState<number | null>(null);
   const [finished, setFinished] = useState(false);
@@ -705,6 +767,8 @@ function Walk({ stop, onStop, onOpen, paused }: { stop: number | null; onStop: (
 
   const s = stop === null ? null : STOPS[stop];
   const room = s ? ROOMS[s.room] : null;
+  const sf = s ? COMMONS[s.w.file] : undefined;
+  const tall = !!sf && sf.h > sf.w * 1.05;
   const entering = s && stop !== null && (stop === 0 || STOPS[stop - 1].room !== s.room);
   const first = STOPS[0];
   const last = STOPS[STOPS.length - 1];
@@ -810,12 +874,12 @@ function Walk({ stop, onStop, onOpen, paused }: { stop: number | null; onStop: (
                 </p>
               </div>
             )}
-            <div className="grid gap-5 md:grid-cols-5">
-              <figure className="space-y-2 md:col-span-3" style={{ touchAction: "pan-y" }} {...swipeHandlers}>
+            <div className={`grid gap-5 ${tall ? "md:grid-cols-2" : "md:grid-cols-5"}`}>
+              <figure className={`space-y-2 ${tall ? "" : "md:col-span-3"}`} style={{ touchAction: "pan-y" }} {...swipeHandlers}>
                 <WalkPicture w={s.w} onOpen={() => onOpen(stop)} />
                 <figcaption className="text-xs text-faint">Tap the picture to look closer; swipe it for the next stop.</figcaption>
               </figure>
-              <div className="space-y-3 md:col-span-2">
+              <div className={`space-y-3 ${tall ? "" : "md:col-span-2"}`}>
                 <h3 className="font-serif text-2xl font-semibold leading-snug text-ink">{s.w.title}</h3>
                 <Facts w={s.w} />
                 <p className="font-serif text-lg leading-relaxed text-ink">
@@ -838,6 +902,7 @@ function Walk({ stop, onStop, onOpen, paused }: { stop: number | null; onStop: (
                   </ul>
                 </div>
                 <Credit w={s.w} />
+                <Related w={s.w} onOpen={onOpenList} />
               </div>
             </div>
           </div>
@@ -877,6 +942,9 @@ function Walk({ stop, onStop, onOpen, paused }: { stop: number | null; onStop: (
 
 /* ---------------- the page ---------------- */
 
+/** The stories' row on wide screens: one column per work, so two or three works fill the row instead of leaving a gap. */
+const STORY_COLS: Record<number, string> = { 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
+
 const CONTENTS: [string, string][] = [
   ["walk", "The walk"],
   ["gallery", "Gallery"],
@@ -908,7 +976,7 @@ export function SacredArtView() {
   return (
     <main className="h-app overflow-y-auto bg-paper">
       <LabTopBar />
-      <div className="mx-auto max-w-5xl space-y-10 px-4 py-8">
+      <div className="mx-auto max-w-5xl space-y-8 px-4 py-6">
         <header className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Private lab</p>
           <h1 className="font-serif text-3xl font-semibold text-ink">Sacred art across the ages</h1>
@@ -939,7 +1007,7 @@ export function SacredArtView() {
           title="The walk"
           intro={`A guided tour through time: ${STOPS.length} stops in ${ROOMS.length} rooms, from the catacombs of Rome to 1898, like walking from room to room in a museum. Each picture loads from Wikimedia Commons as you reach it.`}
         >
-          <Walk stop={stop} onStop={setStop} onOpen={(i) => setViewer({ list: WALK_WORKS, index: i })} paused={!!viewer} />
+          <Walk stop={stop} onStop={setStop} onOpen={(i) => setViewer({ list: WALK_WORKS, index: i })} onOpenList={open} paused={!!viewer} />
         </Section>
 
         <Section id="gallery" title="Gallery" intro="Pick an era on the strip and a tradition to narrow the wall.">
@@ -990,14 +1058,14 @@ export function SacredArtView() {
               </button>
             )}
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="gap-4 sm:columns-2 lg:columns-3">
             {list.map((w) => (
-              <li key={w.id} id={`art-${w.id}`} className="flex flex-col gap-2 rounded-2xl border border-line bg-panel p-3">
+              <li key={w.id} id={`art-${w.id}`} className="mb-4 inline-flex w-full break-inside-avoid flex-col gap-2 rounded-2xl border border-line bg-panel p-3">
                 <Picture w={w} shown={shown.has(w.id)} onShow={() => show(w.id)} onOpen={() => open(list, w.id)} />
                 <h3 className="font-serif text-lg font-semibold leading-snug text-ink">{w.title}</h3>
                 <Facts w={w} />
                 <LookFor w={w} />
-                <div className="mt-auto flex flex-wrap items-center gap-x-3 pt-1">
+                <div className="flex flex-wrap items-center gap-x-3">
                   <button type="button" onClick={() => open(list, w.id)} className="min-h-11 text-sm font-medium text-accent hover:underline">
                     Open in viewer
                   </button>
@@ -1029,9 +1097,9 @@ export function SacredArtView() {
                     Show all {works.length} pictures
                   </button>
                 )}
-                <ol className="flex snap-x gap-3 overflow-x-auto pb-2">
+                <ol className={`flex snap-x gap-3 overflow-x-auto pb-2 lg:grid lg:overflow-visible lg:pb-0 ${STORY_COLS[Math.min(works.length, 4)] ?? ""}`}>
                   {works.map((w) => (
-                    <li key={w.id} className="w-60 shrink-0 snap-start space-y-1 sm:w-64">
+                    <li key={w.id} className="w-60 shrink-0 snap-start space-y-1 sm:w-64 lg:w-auto">
                       <p className="text-sm font-semibold text-accent">{w.date}</p>
                       <Picture w={w} shown={shown.has(w.id)} onShow={() => show(w.id)} onOpen={() => open(works, w.id)} />
                       <p className="text-sm font-medium text-ink">{w.title}</p>
