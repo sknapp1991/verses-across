@@ -13,7 +13,15 @@ let data: Promise<GoMap | null> | null = null;
 const load = () =>
   (data ??= fetch("/go-deeper.json")
     .then((r) => (r.ok ? (r.json() as Promise<GoMap>) : null))
-    .catch(() => null));
+    .then((m) => (m && m.ch && m.titles ? m : null))
+    .then((m) => {
+      if (!m) data = null; // a failed load can be tried again on the next chapter
+      return m;
+    })
+    .catch(() => {
+      data = null;
+      return null;
+    }));
 
 export function GoDeeper({ work, book, chapter }: { work: string; book: string; chapter: number }) {
   const [map, setMap] = useState<GoMap | null>(null);
@@ -31,7 +39,7 @@ export function GoDeeper({ work, book, chapter }: { work: string; book: string; 
     };
   }, [work]);
   if (work !== "bible" || !map) return null;
-  const hit = map.ch[`${book}/${chapter}`];
+  const hit = map.ch?.[`${book}/${chapter}`];
   const articles = (hit?.a ?? []).filter((s) => map.titles[s]).slice(0, 3);
   if (!articles.length && !hit?.p) return null;
   const links = [
