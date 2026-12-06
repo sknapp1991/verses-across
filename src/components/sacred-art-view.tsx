@@ -226,7 +226,25 @@ const MIN = 1;
 const MAX = 6;
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
-function Viewer({ list, index, onIndex, onClose }: { list: Work[]; index: number; onIndex: (i: number) => void; onClose: () => void }) {
+/**
+ * `wrap`: past the last picture comes the first (the gallery); the walk stops at its ends instead. `returnFocus`: where
+ * focus goes on close when the element that opened the viewer is gone (the walk's picture, after stepping along it).
+ */
+function Viewer({
+  list,
+  index,
+  onIndex,
+  onClose,
+  wrap = true,
+  returnFocus,
+}: {
+  list: Work[];
+  index: number;
+  onIndex: (i: number) => void;
+  onClose: () => void;
+  wrap?: boolean;
+  returnFocus?: () => HTMLElement | null;
+}) {
   const w = list[index];
   const f = COMMONS[w.file];
   const [view, setView] = useState<View>({ s: 1, x: 0, y: 0 });
@@ -248,11 +266,16 @@ function Viewer({ list, index, onIndex, onClose }: { list: Work[]; index: number
   const [gesture, setGesture] = useState(false);
 
   // focus the close button on open and give focus back on close
+  const returnRef = useRef(returnFocus);
+  useEffect(() => {
+    returnRef.current = returnFocus;
+  });
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null;
     closeBtn.current?.focus();
     return () => {
-      if (before && before.focus) before.focus();
+      const back = before && before.isConnected ? before : (returnRef.current?.() ?? null);
+      if (back && back.focus) back.focus();
     };
   }, []);
 
@@ -280,7 +303,11 @@ function Viewer({ list, index, onIndex, onClose }: { list: Work[]; index: number
     return () => el.removeEventListener("wheel", onWheel);
   }, [zoomAt]);
 
+  const many = list.length > 1;
+  const canGo = (d: number) => many && (wrap || (index + d >= 0 && index + d < list.length));
   const go = (d: number) => {
+    // one picture: nothing to step to (stepping "to itself" left it stuck on Loading)
+    if (!canGo(d)) return;
     setView({ s: 1, x: 0, y: 0 });
     setLoaded(false);
     setBroken(false);
@@ -288,6 +315,7 @@ function Viewer({ list, index, onIndex, onClose }: { list: Work[]; index: number
   };
 
   const onKey = (e: React.KeyboardEvent) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
     const panning = viewRef.current.s > 1;
     if (e.key === "Escape") {
       e.preventDefault();
@@ -436,22 +464,28 @@ function Viewer({ list, index, onIndex, onClose }: { list: Work[]; index: number
           }}
         />
         {lens}
-        <button
-          type="button"
-          onClick={() => go(-1)}
-          aria-label="Previous picture"
-          className="absolute left-1 top-1/2 min-h-11 min-w-11 -translate-y-1/2 rounded-full bg-black/50 text-2xl hover:bg-black/70"
-        >
-          ‹
-        </button>
-        <button
-          type="button"
-          onClick={() => go(1)}
-          aria-label="Next picture"
-          className="absolute right-1 top-1/2 min-h-11 min-w-11 -translate-y-1/2 rounded-full bg-black/50 text-2xl hover:bg-black/70"
-        >
-          ›
-        </button>
+        {many && (
+          <>
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              disabled={!canGo(-1)}
+              aria-label="Previous picture"
+              className="absolute left-1 top-1/2 min-h-11 min-w-11 -translate-y-1/2 rounded-full bg-black/50 text-2xl hover:bg-black/70 disabled:opacity-30"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              disabled={!canGo(1)}
+              aria-label="Next picture"
+              className="absolute right-1 top-1/2 min-h-11 min-w-11 -translate-y-1/2 rounded-full bg-black/50 text-2xl hover:bg-black/70 disabled:opacity-30"
+            >
+              ›
+            </button>
+          </>
+        )}
       </div>
       {showInfo && (
         <div className="max-h-[38vh] overflow-y-auto border-t border-white/15 px-4 py-3 text-sm">
@@ -525,7 +559,7 @@ function WalkPicture({ w, onOpen }: { w: Work; onOpen: () => void }) {
       </p>
     );
   return (
-    <button type="button" onClick={onOpen} className="group block w-full overflow-hidden rounded-xl" aria-label={`Open ${w.title} full screen to look closer`}>
+    <button type="button" data-walk-picture onClick={onOpen} className="group block w-full overflow-hidden rounded-xl" aria-label={`Open ${w.title} full screen to look closer`}>
       {/* eslint-disable-next-line @next/next/no-img-element -- a public-domain picture served by Wikimedia Commons */}
       <img
         src={f.thumb ?? f.full}
@@ -698,7 +732,8 @@ function Walk({
     });
   };
   const end = () => {
-    setSaved(stop);
+    // ended at the first stop: nothing to continue
+    setSaved(stop !== null && stop > 0 ? stop : null);
     setMapOpen(false);
     onStop(null);
   };
@@ -722,10 +757,12 @@ function Walk({
   useEffect(() => {
     if (stop === null || paused) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.defaultPrevented || e.repeat || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       const t = e.target as HTMLElement | null;
       if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      // a verse card, a menu or a slider has its own use for the arrows
+      if (t && t.closest && t.closest('[role="dialog"], [role="menu"], [role="listbox"], [role="slider"]')) return;
       const r = box.current?.getBoundingClientRect();
       if (!r || r.bottom < 80 || r.top > window.innerHeight - 80) return;
       e.preventDefault();
@@ -749,6 +786,10 @@ function Walk({
       const dy = e.clientY - s.y;
       if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
         swiped.current = true;
+        // a touch swipe sends no click to swallow: let the flag go on its own
+        window.setTimeout(() => {
+          swiped.current = false;
+        }, 400);
         go(stop + (dx < 0 ? 1 : -1));
       }
     },
@@ -1070,7 +1111,10 @@ export function SacredArtView() {
                     Open in viewer
                   </button>
                 </div>
-                {shown.has(w.id) && <Credit w={w} />}
+                {/* the credit's room is kept before the picture loads, so a card doesn't grow and jump columns */}
+                <div className={shown.has(w.id) ? undefined : "invisible"} aria-hidden={shown.has(w.id) ? undefined : true}>
+                  <Credit w={w} />
+                </div>
               </li>
             ))}
           </ul>
@@ -1132,6 +1176,8 @@ export function SacredArtView() {
             if (viewer.list === WALK_WORKS && stop !== null) setStop(i);
           }}
           onClose={() => setViewer(null)}
+          wrap={viewer.list !== WALK_WORKS}
+          returnFocus={() => document.querySelector<HTMLElement>("[data-walk-picture]")}
         />
       )}
     </main>

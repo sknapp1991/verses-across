@@ -914,7 +914,7 @@ export const WORKS: Work[] = [
     kind: "Sketch",
     text: { w: "ggs", b: "opening-banis-japji-so-dar-sohila", c: 1, l: "Guru Granth Sahib, the opening (Japji)" },
     look: [
-      "Simpson drew the inner hall of the Harmandir Sahib, where the Guru Granth Sahib is kept and read aloud.",
+      "Simpson drew the inside of the Harmandir Sahib, where the Guru Granth Sahib is kept and read aloud.",
       "Hymns from the scripture are sung there in kirtan from early morning into the night.",
       "Simpson, a British artist, drew it on his travels in India around 1860.",
     ],
@@ -981,8 +981,8 @@ export const WORKS: Work[] = [
     id: "nataraja",
     title: "Shiva Nataraja, Lord of the Dance",
     artist: "Unknown bronze caster",
-    date: "c. 1000",
-    year: 1000,
+    date: "11th century",
+    year: 1050,
     era: "medieval",
     made: "Tamil Nadu, under the Chola kings",
     now: "The Cleveland Museum of Art",
@@ -1124,7 +1124,7 @@ export const TOUR: TourStop[] = [
   /* room 1: early */
   { id: "good-shepherd", note: "Start underground in Rome, in the third century. Before Christians drew a cross, they drew a shepherd.", closer: 0 },
   { id: "dura-exodus", note: "Same century, far to the east: a synagogue wall on the Euphrates, covered in Bible stories. It shows that Jewish art of the time could be full of people.", closer: 1 },
-  { id: "beth-alpha", note: "Three centuries on, below Mount Gilboa: a village synagogue floor, laid by a father and son who set their names in it. A zodiac wheel sits between the binding of Isaac and the Ark of the Torah.", closer: 0 },
+  { id: "beth-alpha", note: "Nearly three centuries on, below Mount Gilboa: a village synagogue floor, laid by a father and son who set their names in it. A zodiac wheel sits between the binding of Isaac and the Ark of the Torah.", closer: 0 },
   { id: "sinai-pantocrator", note: "An icon that survived because its monastery was so remote. Icons are made to be prayed with, not only looked at.", closer: 0 },
   { id: "ajanta", note: "Meanwhile in India, monks painted caves with the Buddha's past lives and the bodhisattvas. Compassion is the subject here.", closer: 0 },
   /* room 2: medieval */
@@ -1132,24 +1132,24 @@ export const TOUR: TourStop[] = [
   { id: "kells", note: "Around 800 in the islands off Britain: a whole page for three words of Matthew. Writing itself becomes the picture.", closer: 2 },
   { id: "diamond-sutra", note: "868, China: the oldest dated printed book we have. Printing spread sacred texts long before Gutenberg.", closer: 1 },
   { id: "blue-quran", note: "Probably North Africa, around 900: the Qur'an in gold Kufic letters on parchment dyed deep blue. All the beauty is in the writing.", closer: 2 },
-  { id: "nataraja", note: "South India, around 1000: under the Chola kings, bronze casters made Shiva as Lord of the Dance, a god in motion, to be carried through the streets in procession.", closer: 1 },
+  { id: "nataraja", note: "South India, 11th century: under the Chola kings, bronze casters made Shiva as Lord of the Dance, a god in motion, to be carried through the streets in procession.", closer: 1 },
   { id: "giotto-lamentation", note: "Padua, c. 1305: Giotto makes us stand among the mourners. Painting begins to feel like being there.", closer: 0 },
   { id: "golden-haggadah", note: "Catalonia, c. 1320: a book for the family Passover table, gold on every page.", closer: 1 },
   /* room 3: Renaissance */
   { id: "rublev-trinity", note: "Near Moscow, early 1400s: Andrei Rublev paints Abraham's three visitors as one quiet circle. Orthodox Christians read it as an icon of the Trinity.", closer: 2 },
   { id: "eyck-annunciation", note: "Bruges, 1430s: oil paint brings light and tiny detail, and every detail carries a meaning.", closer: 0 },
-  { id: "laozi-ox", note: "Ming China, early 1500s: Zhang Lu paints Laozi leaving through the western pass, the moment when, the legend says, the Tao Te Ching was written down.", closer: 1 },
+  { id: "laozi-ox", note: "Ming China, early 1500s: Zhang Lu paints Laozi on his way to the western pass, where, the legend says, the Tao Te Ching was written down.", closer: 2 },
   { id: "creation-of-adam", note: "Rome, c. 1511: the most famous gap in art. The High Renaissance at its height.", closer: 0 },
-  { id: "karahisari", note: "Istanbul, c. 1550: the great calligrapher of Suleiman's reign writes one chapter of the Qur'an in several scripts on a single page.", closer: 0 },
+  { id: "karahisari", note: "Istanbul, c. 1550: the great calligrapher of Suleiman's reign sets several scripts side by side on one page of a chapter of the Qur'an.", closer: 2 },
   /* room 4: Baroque */
   { id: "caravaggio-isaac", note: "Around 1600: Caravaggio's light and darkness turn a Bible story into a moment of real fear.", closer: 0 },
   { id: "mewar-ramayana", note: "Rajasthan, 1650s: a court workshop paints the whole Ramayana, page after page of heroes, monkeys and demons.", closer: 1 },
-  { id: "tibetan-thangka", note: "Western Tibet, mid-1600s: a thangka, a painting on cloth that can be rolled up and carried. The Buddha touches the earth, calling it to witness his awakening.", closer: 0 },
+  { id: "tibetan-thangka", note: "Western Tibet, mid-1600s: a thangka, a painting on cloth that can be rolled up and carried. Here the Buddha is shown as Lord of the Sages.", closer: 1 },
   { id: "prodigal", note: "Rembrandt near the end of his life: no drama, only a father's hands. 'His father saw him, and had compassion' (Luke 15:20).", closer: 0 },
   /* room 5: modern */
-  { id: "gita-chariot", note: "India, around 1830: the opening of the Bhagavad Gita. On the edge of battle, the charioteer Krishna begins to teach Arjuna.", closer: 1 },
+  { id: "gita-chariot", note: "India, around 1830: on the edge of battle, Arjuna asks for guidance and his charioteer Krishna begins to teach. The Bhagavad Gita's teaching starts here.", closer: 1 },
   { id: "kunisada-amaterasu", note: "Edo Japan, 1856: a print for ordinary buyers telling where Shinto's sacred dance comes from.", closer: 0 },
-  { id: "harmandir-simpson", note: "Amritsar, around 1860: a British traveller sketches the inner hall of the Golden Temple, where the Guru Granth Sahib is read and sung from early morning into the night." },
+  { id: "harmandir-simpson", note: "Amritsar, around 1860: a British artist sketches the inside of the Harmandir Sahib (the Golden Temple), where the Guru Granth Sahib is read and sung from early morning into the night." },
   { id: "tanner-annunciation", note: "1898: an old story told with new plainness. Gabriel is light, and Mary is a girl in her room. The end of our walk.", closer: 0 },
 ];
 
