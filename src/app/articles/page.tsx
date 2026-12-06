@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { permanentRedirect } from "next/navigation";
 import { ORIGINS, SITE_SIDE } from "@/lib/site";
 import { pageMetadata } from "@/lib/page-meta";
-import { HomeAndBack, PageChrome } from "@/components/page-chrome";
+import { PageChrome } from "@/components/page-chrome";
+import { ArticlesIndexBar } from "@/components/article-top-bar";
 import { ArticlesBrowser, LibraryViewToggle } from "@/components/articles-browser";
 import index from "../../../public/articles/index.json";
 import type { ArticleSummary } from "@/lib/articles";
@@ -34,10 +35,10 @@ export default function ArticlesPage() {
   if (SITE_SIDE !== "scriptures") permanentRedirect(`${ORIGINS.scriptures}/articles`); // a Verses Across page
   return (
     <main className="h-app overflow-y-auto bg-paper text-muted">
+      <ArticlesIndexBar />
       <PageChrome fallback="/read" />
-      <div className="mx-auto max-w-4xl space-y-8 px-4 pb-16 pt-8 leading-relaxed md:px-8">
+      <div className="mx-auto max-w-4xl space-y-8 px-4 pb-16 pt-6 leading-relaxed md:px-8">
         <header className="space-y-3">
-          <HomeAndBack fallback="/read" />
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h1 className="font-serif text-3xl font-semibold text-ink">Articles</h1>
             <LibraryViewToggle />

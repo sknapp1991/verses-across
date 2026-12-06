@@ -2,19 +2,17 @@
 /**
  * The article page's top row (my brother's ticket, Dec 3): "⌂ Home / ← Previous page / All articles" on the left;
  * on the right the page's own buttons (Listen, Share & PDF: `actions`), Aa (text size and line spacing), light/dark
- * and Colours. A slim bar that stays reachable: it slides away while reading down and comes back on any scroll up,
- * and at the top (article-ui.ts nextBarState). With reduced motion it shows and hides without sliding. Safe-area
+ * and Colours. A slim bar frozen at the top while you scroll (Dec 6, hub 3f0f602e; it used to slide away). Safe-area
  * insets keep it clear of a phone's notch and rounded corners.
  * Phones (under 640px): light/dark and Colours move into Aa (as on a Kindle), so the row fits a 360px screen.
  * Safari 15.6: position sticky, transforms, env() and max() only; no color-mix or backdrop blur (a solid bar).
  */
 import Link from "next/link";
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { createContext, useCallback, useContext, useRef, useState, type ReactNode, type RefObject } from "react";
 import { HomeAndBack } from "@/components/page-chrome";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ColoursControl } from "@/components/controls";
 import { PaletteIcon } from "@/components/icons";
-import { nextBarState, type BarState } from "@/lib/article-ui";
 import { ARTICLE_LINES, ARTICLE_SIZES, type ArticleType } from "@/lib/article-reading";
 import { setArticleType, useArticleType } from "@/lib/article-study";
 import { useDismiss } from "@/lib/use-dismiss";
@@ -180,22 +178,25 @@ export function ArticleTopBar({
   );
 }
 
-/** The nearest ancestor that scrolls (overflow-y auto or scroll), or null for the page itself. */
-function scrollParent(el: HTMLElement | null): HTMLElement | null {
-  for (let p = el?.parentElement ?? null; p; p = p.parentElement) {
-    const o = getComputedStyle(p).overflowY;
-    if (o === "auto" || o === "scroll") return p;
-  }
-  return null;
+/** The Articles landing page's bar (Dec 6, hub 3f0f602e): the same bar as an article and the Study lab, without the
+ * article-only buttons (Listen, Share, Aa): light/dark and Colours on the right. */
+export function ArticlesIndexBar() {
+  return (
+    <SlimTopBar fallback="/read">
+      <ThemeToggle inline />
+      <BarPopup id="articles-colours" label="Colours" title="Colours: the site's looks" wide icon={<PaletteIcon width={20} height={20} />}>
+        {() => <ColoursControl />}
+      </BarPopup>
+    </SlimTopBar>
+  );
 }
 
 /**
  * The slim sticky bar itself, shared by the articles (ArticleTopBar) and the Study lab (lab-top-bar.tsx): ⌂ Home /
- * ← Previous page / an "all" link on the left (the all link hides under 480px), `children` on the right. Without
- * `scroller` it follows the nearest scrolling ancestor (a page's own <main>); put it first inside that element.
+ * ← Previous page / an "all" link on the left (the all link hides under 480px), `children` on the right. Sticky:
+ * put it first inside the page's scrolling element. (`scroller` is kept for callers; the bar no longer reads it.)
  */
 export function SlimTopBar({
-  scroller,
   fallback,
   allHref,
   allLabel,
@@ -211,47 +212,11 @@ export function SlimTopBar({
   /** The right-hand group (a BarPopup among them keeps the bar while it is open). */
   children?: ReactNode;
 }) {
-  const [hidden, setHidden] = useState(false);
-  const state = useRef<BarState>({ hidden: false, lastY: 0 });
-  const pinned = useRef(new Set<string>()); // the pop-ups open now: the bar stays
-  const bar = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    /** A keyboard user is on one of its controls: the bar stays (:focus-visible is Safari 15.4+; older: no hold). */
-    const holdsFocus = () => {
-      try {
-        return !!bar.current?.querySelector(":focus-visible");
-      } catch {
-        return false;
-      }
-    };
-    const el = scroller ? scroller.current : scrollParent(bar.current);
-    if (!el) return;
-    const onScroll = () => {
-      const next = nextBarState(state.current, el.scrollTop, el.scrollHeight - el.clientHeight);
-      state.current = next;
-      setHidden(next.hidden && !pinned.current.size && !holdsFocus()); // (React skips the render when it did not change)
-    };
-    el.addEventListener("scroll", onScroll, { passive: true });
-    return () => el.removeEventListener("scroll", onScroll);
-  }, [scroller]);
-  const show = () => {
-    state.current = { ...state.current, hidden: false };
-    setHidden(false);
-  };
-  const pin = useCallback<Pin>((id, open) => {
-    if (open) pinned.current.add(id);
-    else pinned.current.delete(id);
-    if (open) setHidden(false);
-  }, []);
+  // Always in place (my brother, Dec 6, hub 3f0f602e: "always be frozen in place, so it doesnt disappear when you scroll
+  // down"); the pin context stays so pop-ups need no change.
+  const pin = useCallback<Pin>(() => {}, []);
   return (
-    <div
-      // a keyboard user tabbing into the hidden bar brings it back
-      ref={bar}
-      onFocusCapture={show}
-      className={`sticky top-0 z-30 border-b border-line bg-paper pt-[env(safe-area-inset-top)] transition-transform duration-200 ease-out motion-reduce:transition-none print:hidden ${
-        hidden ? "-translate-y-full" : ""
-      }`}
-    >
+    <div className="sticky top-0 z-30 border-b border-line bg-paper pt-[env(safe-area-inset-top)] print:hidden">
       <div className="mx-auto flex min-h-[calc(var(--bar-h,3.3125rem)-1px)] max-w-[120rem] items-center justify-between gap-2 py-1 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.5rem,env(safe-area-inset-right))] md:pl-8">
         {/* (taller tap targets for the text links, without changing HomeAndBack elsewhere) */}
         <div className="min-w-0 [&_a]:inline-block [&_a]:py-2.5 [&_button]:py-2.5">
