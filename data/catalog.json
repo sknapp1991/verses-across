@@ -3074,7 +3074,7 @@
     {
       "id": "christianity",
       "name": "Christianity",
-      "layers": { "beyond": "Deuterocanon, wider canons & apocrypha" },
+      "layers": { "beyond": "Deuterocanon / Apocrypha" },
       "collections": [
         {
           "id": "ot",
@@ -3182,10 +3182,10 @@
         },
         {
           "id": "ethiopian-ot",
-          "name": "Old Testament additions",
+          "name": "Old Testament",
           "layer": "beyond",
           "note": "Scripture in the Ethiopian Orthodox Bible",
-          "section": "Ethiopian Orthodox canon",
+          "section": "Ethiopian canon",
           "items": [
             { "id": "1en", "name": "1 Enoch", "work": "enoch", "chapters": 108, "note": "Jewish visions in Enoch's name, usually dated 3rd century BCE-1st century CE, complete only in Ge'ez: fallen angels, heavenly journeys, the Son of Man. In the Ethiopian and Eritrean Orthodox Bible." },
             { "id": "jub", "name": "Jubilees", "work": "jubilees", "chapters": 50, "note": "A retelling of Genesis and early Exodus, presented as revealed to Moses on Sinai, usually dated 2nd century BCE; history counted in jubilees of 49 years. In the Ethiopian and Eritrean Orthodox Bible." },
@@ -3199,10 +3199,10 @@
         },
         {
           "id": "ethiopian-nt",
-          "name": "Broader New Testament",
+          "name": "New Testament",
           "layer": "beyond",
           "note": "Part of the Ethiopian Orthodox Church's broader canon",
-          "section": "Ethiopian Orthodox canon",
+          "section": "Ethiopian canon",
           "items": [
             { "id": "sin-asc", "name": "Sinodos: Canons after the Ascension", "work": "sinodos", "chapters": 1, "chapterName": "Canons after the Ascension", "note": "Opens the Sinodos: the apostles after the Ascension, Pentecost and where each one preached, then thirty commandments for the Church. In the broader Ethiopian and Eritrean Orthodox canon." },
             { "id": "sin-56", "name": "Sinodos: the 56 Apostolic Canons", "work": "sinodos", "chapters": 1, "chapterName": "Apostolic Canons (56)", "note": "The 56 Apostolic Canons, credited to Clement: rules on ordination, clergy conduct and church property; canons 54-55 list the books of Scripture. In the broader Ethiopian and Eritrean Orthodox canon." },

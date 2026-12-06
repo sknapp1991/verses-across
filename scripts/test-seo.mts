@@ -174,8 +174,8 @@ for (const side of ["scriptures", "library"] as Side[]) {
   // Old and New Testament first, then the deuterocanon and the Ethiopian canon, teaching last (Dec 6, hub d11fc53d)
   check("christianity layer order", christianity.layers.map((l) => l.layer), ["scripture", "beyond", "teaching"]);
   // (Christianity names its "beyond" layer itself: data/catalog.json layers)
-  check("christianity labels", christianity.layers.map((l) => l.label), ["Scripture", "Deuterocanon, wider canons & apocrypha", "Teaching & commentary"]);
-  check("Ethiopian canon as one section", christianity.layers[1].groups.filter((g) => g.section).map((g) => [g.section, g.shelves.length]), [["Ethiopian Orthodox canon", 2]]);
+  check("christianity labels", christianity.layers.map((l) => l.label), ["Scripture", "Deuterocanon / Apocrypha", "Teaching & commentary"]);
+  check("Ethiopian canon as one section", christianity.layers[1].groups.filter((g) => g.section).map((g) => [g.section, g.shelves.length]), [["Ethiopian canon", 2]]);
   const sikh = directory("scriptures").find((t) => t.id === "sikhism")!;
   check("a scripture-only tradition shows no layer label", sikh.layers.map((l) => l.label), [null]);
   check("Genesis → its page", christianity.layers[0].groups[0].shelves[0].books[0].href, "/read/bible/gen");

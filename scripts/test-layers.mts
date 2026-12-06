@@ -88,7 +88,7 @@ check("default labels", LAYERS.map((l) => layerLabel({}, l)), ["Scripture", "Bey
 check("Judaism: Oral Torah, commentary & later writings", layerLabel(rel("judaism"), "teaching"), "Oral Torah, commentary & later writings");
 check("Islam: Hadith", layerLabel(rel("islam"), "beyond"), "Hadith");
 check("Islam's teaching keeps the default", layerLabel(rel("islam"), "teaching"), "Teaching & commentary");
-check("Christianity: its own middle row", layerLabel(rel("christianity"), "beyond"), "Deuterocanon, wider canons & apocrypha");
+check("Christianity: its own middle row", layerLabel(rel("christianity"), "beyond"), "Deuterocanon / Apocrypha");
 check("Christianity's teaching keeps the default", layerLabel(rel("christianity"), "teaching"), "Teaching & commentary");
 check("Confucianism: Other classics", layerLabel(rel("confucianism"), "beyond"), "Other classics");
 check("Hinduism: Epics, Puranas & law", layerLabel(rel("hinduism"), "beyond"), "Epics, Puranas & law");

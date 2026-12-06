@@ -357,10 +357,12 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       const sid = `s:${r.id}/${g.section}`;
       return (
         <li key={sid} className="pl-3">
-          <TreeButton level={1} open={isOpen(sid)} onClick={() => toggle(sid)}>
-            <span className={`font-medium ${currentPath.has(sid) ? "text-accent" : ""}`}>{g.section}</span>
-            <Progress {...progressOf(g.cols.flatMap((c) => c.items))} />
-          </TreeButton>
+          <InfoRow name={g.section}>
+            <TreeButton level={1} open={isOpen(sid)} onClick={() => toggle(sid)}>
+              <span className={`font-medium ${currentPath.has(sid) ? "text-accent" : ""}`}>{g.section}</span>
+              <Progress {...progressOf(g.cols.flatMap((c) => c.items))} />
+            </TreeButton>
+          </InfoRow>
           {isOpen(sid) && <ul className="space-y-0.5">{g.cols.map((c) => renderCollection(r, c))}</ul>}
         </li>
       );
@@ -575,6 +577,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               const available = r.collections.some((c) => c.items.some((i) => i.status !== "coming-soon"));
               return (
                 <li key={r.id}>
+                  <InfoRow name={r.name}>
                   <TreeButton level={0} open={isOpen(rid)} onClick={() => toggle(rid)} rid={rid}>
                     {/* the tradition's colour and tag (Warm and Calm palettes only, globals.css .trad-tag; not Library Across's shelves) */}
                     {!LIBRARY_SHELVES.has(r.id) && traditionTag(r.id) && (<span data-trad={r.id} className="trad-tag" aria-hidden="true">{traditionTag(r.id)}</span>)}
@@ -582,6 +585,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                     {!available && <Soon />}
                     <Progress {...progressOf(r.collections.flatMap((c) => c.items))} />
                   </TreeButton>
+                  </InfoRow>
                   {isOpen(rid) && r.intro && <p className="px-3 pb-1 pl-8 text-xs leading-relaxed text-muted">{r.intro}</p>}
                   {isOpen(rid) && (
                     <ul className="space-y-0.5">{renderLayers(r)}</ul>
@@ -672,10 +676,10 @@ function Progress({ done, total }: { done: number; total: number }) {
   const all = done >= total;
   return (
     <span className="ml-auto flex shrink-0 items-center gap-1.5 pl-2" title={`${done} of ${total} chapters studied (${pct < 1 ? "<1" : Math.round(pct)}%)`}>
-      <span className="h-1 w-10 overflow-hidden rounded-full bg-line" aria-hidden>
+      <span className="h-1 w-8 shrink-0 overflow-hidden rounded-full bg-line" aria-hidden>
         <span className={`block h-full rounded-full ${all ? "bg-green-600" : "bg-accent"}`} style={{ width: `${Math.max(4, pct)}%` }} />
       </span>
-      <span className={`text-[11px] tabular-nums ${all ? "font-semibold text-green-700 dark:text-green-400" : "text-faint"}`}>
+      <span className={`w-[4.75rem] shrink-0 whitespace-nowrap text-right text-[11px] tabular-nums ${all ? "font-semibold text-green-700 dark:text-green-400" : "text-faint"}`}>
         ✓ {all ? "All" : `${done.toLocaleString()}/${total.toLocaleString()}`}
       </span>
     </span>
@@ -722,7 +726,15 @@ function TreeButton({
  */
 function InfoRow({ note, name, children }: { note?: string; name: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
-  if (!note) return <>{children}</>;
+  // No note: the same row with an empty slot where (i) would be, so progress bars and counts line up down the menu
+  // (my brother, Dec 6, hub d11fc53d: "making the progress bars align evenly").
+  if (!note)
+    return (
+      <div className="flex items-center">
+        <div className="min-w-0 flex-1">{children}</div>
+        <span aria-hidden className="w-8 shrink-0" />
+      </div>
+    );
   return (
     <div>
       <div className="flex items-center">
