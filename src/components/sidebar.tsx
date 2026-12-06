@@ -679,8 +679,8 @@ function Progress({ done, total }: { done: number; total: number }) {
       <span className="h-1 w-8 shrink-0 overflow-hidden rounded-full bg-line" aria-hidden>
         <span className={`block h-full rounded-full ${all ? "bg-green-600" : "bg-accent"}`} style={{ width: `${Math.max(4, pct)}%` }} />
       </span>
-      <span className={`w-[4.75rem] shrink-0 whitespace-nowrap text-right text-[11px] tabular-nums ${all ? "font-semibold text-green-700 dark:text-green-400" : "text-faint"}`}>
-        ✓ {all ? "All" : `${done.toLocaleString()}/${total.toLocaleString()}`}
+      <span className={`w-16 shrink-0 whitespace-nowrap text-right text-[11px] tabular-nums ${all ? "font-semibold text-green-700 dark:text-green-400" : "text-faint"}`}>
+        {all ? "All" : `${done.toLocaleString()}/${total.toLocaleString()}`}
       </span>
     </span>
   );
@@ -844,7 +844,7 @@ function BookRow({
             }`}
             title={`${studied.size} of ${chapters} chapters studied`}
           >
-            ✓ {studied.size >= chapters ? "All" : `${studied.size}/${chapters}`}
+            {studied.size >= chapters ? "All" : `${studied.size}/${chapters}`}
           </span>
         )}
       </button>
