@@ -1,12 +1,12 @@
 "use client";
 /**
- * "Go deeper" under a Bible chapter in the reader (hub 3f0f602e, in preview with the new landing pages:
- * landing-preview.ts, its cheap check: no founder signature on every chapter): the articles that cite a verse in this chapter, and Time and place when its map has places
- * for it. Only real matches (public/go-deeper.json, built by scripts/build-go-deeper.mts); nothing shows otherwise.
+ * "Go deeper" under a Bible chapter in the reader (hub 3f0f602e): the articles that cite a verse in this chapter, and
+ * Time and place when its map has places for it. Only real matches (public/go-deeper.json, built by
+ * scripts/build-go-deeper.mts, which scripts/build-articles.mts runs); nothing shows otherwise. The JSON (about 15 KB,
+ * 2.5 KB gzipped) is fetched once per visit, only when a Bible chapter is shown and only after it has painted.
  */
 import Link from "next/link";
 import { Fragment, useEffect, useState } from "react";
-import { useNewLandings } from "@/lib/landing-preview";
 
 type GoMap = { titles: Record<string, string>; ch: Record<string, { a?: string[]; p?: 1 }> };
 let data: Promise<GoMap | null> | null = null;
@@ -16,17 +16,21 @@ const load = () =>
     .catch(() => null));
 
 export function GoDeeper({ work, book, chapter }: { work: string; book: string; chapter: number }) {
-  const on = useNewLandings({ cheap: true });
   const [map, setMap] = useState<GoMap | null>(null);
   useEffect(() => {
-    if (!on || work !== "bible") return;
+    if (work !== "bible") return;
     let live = true;
-    void load().then((m) => live && setMap(m));
+    // after the chapter has painted: when the browser is idle (Safari 15.6 has no requestIdleCallback: a short timeout)
+    const go = () => void load().then((m) => live && setMap(m));
+    const idle = typeof window.requestIdleCallback === "function";
+    const id = idle ? window.requestIdleCallback(go, { timeout: 2000 }) : window.setTimeout(go, 300);
     return () => {
       live = false;
+      if (idle) window.cancelIdleCallback(id);
+      else window.clearTimeout(id);
     };
-  }, [on, work]);
-  if (!on || work !== "bible" || !map) return null;
+  }, [work]);
+  if (work !== "bible" || !map) return null;
   const hit = map.ch[`${book}/${chapter}`];
   const articles = (hit?.a ?? []).filter((s) => map.titles[s]).slice(0, 3);
   if (!articles.length && !hit?.p) return null;

@@ -22,7 +22,7 @@ import { noteLabVisit } from "@/lib/lab-last";
 export function LabTopBar({ extra }: { extra?: ReactNode } = {}) {
   const privateHome = useContext(LabHome);
   const path = usePathname() ?? "";
-  // the public tool you were last in, for the Study lab index's "Continue" (lab-last.ts; public tools only, harmless outside the preview)
+  // the public tool you were last in, for the Study lab index's "Continue" (lab-last.ts; public tools only)
   useEffect(() => noteLabVisit(path), [path]);
   const home = privateHome ?? "/study-lab";
   // on an index, the other way out: the private index links to the public lab, the public one needs nothing

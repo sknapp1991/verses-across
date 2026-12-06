@@ -36,7 +36,8 @@ const pub = PUBLIC_LAB_PAGES.map((p) => p.href as string);
 ok(pub.length === 7, `public lab has 7 tools (has ${pub.length})`);
 ok([...pub].sort().join() === [...SEVEN].sort().join(), `public lab is exactly the seven (${pub.join(", ")})`);
 for (const h of SIX) ok(!pub.includes(h), `${h} not in the public lab`);
-ok(read("src/app/study-lab/page.tsx").includes("PUBLIC_LAB_PAGES"), "the Study lab index lists PUBLIC_LAB_PAGES");
+ok(read("src/app/study-lab/page.tsx").includes("<StudyLabLanding"), "the Study lab index is the landing page");
+ok(/PUBLIC_LAB_PAGES\.(find|filter|length)/.test(read("src/components/study-lab-landing.tsx")), "the Study lab index lists PUBLIC_LAB_PAGES");
 
 // the six: gated at their same address, noindex, loadable by the gate
 ok(GRADUATING_PAGES.map((p) => p.href as string).sort().join() === [...SIX].sort().join(), "GRADUATING_PAGES is the six");

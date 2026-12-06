@@ -2,9 +2,9 @@
  * The reader's "Go deeper" line (hub 3f0f602e): for each Bible chapter, the published articles that cite a verse in
  * it ("Genesis 3:5", "1 Corinthians 6:19": book, chapter and verse; a bare "Genesis 3" is not counted) and whether
  * Time and place has places on its map for it (public/places/<book>.json). Written to public/go-deeper.json, which
- * the reader fetches once when the line is on (src/components/go-deeper.tsx).
+ * the reader fetches once, after a Bible chapter is shown (src/components/go-deeper.tsx).
  *
- *   npx tsx scripts/build-go-deeper.mts      (after scripts/build-articles.mts, when articles change)
+ *   npx tsx scripts/build-go-deeper.mts      (also run by scripts/build-articles.mts at its end, so it never goes stale)
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -53,7 +53,8 @@ const plain = (html: string) =>
     .replace(/&#39;/g, "'")
     .replace(/&quot;/g, '"');
 
-function main() {
+/** Writes public/go-deeper.json from the published articles (scripts/build-articles.mts calls this at its end). */
+export function buildGoDeeper() {
   const names = bookNames();
   const index = read("public/articles/index.json") as { slug: string; title: string; status: string }[];
   const titles: Record<string, string> = {};
@@ -90,4 +91,4 @@ function main() {
   console.log(`go-deeper.json: ${counts.size} chapters cited by ${Object.keys(titles).length} articles; ${places.size} chapters with places`);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) main();
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) buildGoDeeper();

@@ -16,7 +16,7 @@ export const PUBLIC_LAB_PAGES = [
 ] as const;
 
 /**
- * The new Study lab index's left rail (hub 3f0f602e, in preview): the public tools in four groups. Every public tool
+ * The new Study lab index's left rail (hub 3f0f602e): the public tools in four groups. Every public tool
  * is in exactly one group (scripts/test-article-badges.mts checks it); a graduating tool joins one when it comes back.
  */
 export const LAB_GROUPS: { id: string; name: string; note: string; hrefs: string[] }[] = [

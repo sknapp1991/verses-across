@@ -1,6 +1,6 @@
 "use client";
 /**
- * The badges button in the new landing pages' top bar (hub 3f0f602e, in preview): a trophy and "earned/all" (the
+ * The badges button in the new landing pages' top bar (hub 3f0f602e): a trophy and "earned/all" (the
  * Articles' five and the Study lab's), opening a panel with what's next, then each set, the page's own first.
  * Article badges: article-badge-rules.ts; lab badges: lab-badges.ts. Both kept on this device and synced together.
  */

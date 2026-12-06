@@ -11,6 +11,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { buildGoDeeper } from "./build-go-deeper.mjs";
 import type { Article, ArticleSummary, Depth, RelatedArticle, StudyRef, Tier, TocEntry } from "../src/lib/articles";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -275,6 +276,7 @@ async function main() {
   for (const [name, body] of files) await writeFile(path.join(OUT, name), body);
   await writeFile(path.join(OUT, "index.json"), JSON.stringify(index, null, 1) + "\n");
   console.log(`articles: ${index.filter((a) => a.status === "published").length} published, ${index.filter((a) => a.status === "review").length} in review`);
+  buildGoDeeper(); // the reader's "Go deeper" line (public/go-deeper.json) follows the articles
 }
 
 if (import.meta.url === `file://${process.argv[1].replace(/\\/g, "/")}` || process.argv[1]?.endsWith("build-articles.mts")) {

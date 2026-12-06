@@ -1,6 +1,6 @@
 "use client";
 /**
- * Small pieces shared by the new Articles and Study lab landing pages (hub 3f0f602e, in preview): the progress ring,
+ * Small pieces shared by the new Articles and Study lab landing pages (hub 3f0f602e): the progress ring,
  * the "New" tag, the "What's inside" line on a card, and the card's hover classes.
  * Safari 15.6: transforms, box-shadow and :focus-within only (no :has, no color-mix in our own CSS).
  */

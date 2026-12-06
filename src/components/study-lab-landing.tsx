@@ -1,17 +1,18 @@
 "use client";
 /**
- * The new Study lab index (hub 3f0f602e, my brother: "good with all"; in preview, see landing-preview.ts): the whole
+ * The Study lab index (hub 3f0f602e, my brother: "good with all"; public since "lets make both landings new and
+ * published for both"), rendered on the server (src/app/study-lab/page.tsx passes the published articles for the
+ * Article badges); this device's progress (rings, earned badges, Continue) fills in after hydration. The whole
  * width on a desktop with the public tools grouped in a left rail (study-lab.ts LAB_GROUPS), a "Continue" strip (the
  * tool you were last in, and one to try today), cards that lift on hover with a "What's inside" line and a ring
  * for a badge you've started, and the badges in a button in the top bar (the full shelf, with any badges given to
  * you, folded at the bottom). Under 1024px the rail becomes a row of chips; phones keep one column.
  */
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { LAB_GROUPS, PUBLIC_LAB_PAGES } from "@/lib/study-lab";
 import { LAB_BADGES, LAB_EVENT, labStatus, type LabStatus } from "@/lib/lab-badges";
 import { readLabLast, useDayNumber } from "@/lib/landing-data";
-import { useArticleIndex } from "@/lib/published-articles";
 import { LabTopBar } from "./lab-top-bar";
 import { LabBadgesShelf } from "./lab-badges-shelf";
 import { BadgesButton } from "./landing-badges";
@@ -24,14 +25,10 @@ type Listed = { slug: string; volume: number; depths: Partial<Record<string, unk
 const toolOf = (href: string) => PUBLIC_LAB_PAGES.find((p) => p.href === href);
 const groupOf = (href: string) => LAB_GROUPS.find((g) => g.hrefs.indexOf(href) >= 0);
 
-/** The published articles, for the Article badges in the badges button (landing-switch.tsx loads this page). */
-export function StudyLabLandingLoader() {
-  const index = useArticleIndex();
-  const articles = useMemo<Listed[]>(() => (index ?? []).filter((a) => a.status === "published"), [index]);
-  return <StudyLabLanding articles={articles} ready={!!index} />;
-}
+/** The published articles' slug, volume and depths: what the Article badges in the badges button count. */
+export type ListedArticle = Listed;
 
-export function StudyLabLanding({ articles, ready }: { articles: Listed[]; ready: boolean }) {
+export function StudyLabLanding({ articles }: { articles: Listed[] }) {
   const [group, setGroup] = useState("");
   const [status, setStatus] = useState<Record<string, LabStatus> | null>(null);
   const [last, setLast] = useState<Tool | undefined>(undefined);
@@ -57,7 +54,7 @@ export function StudyLabLanding({ articles, ready }: { articles: Listed[]; ready
 
   return (
     <main className="h-app overflow-y-auto bg-paper text-muted">
-      <LabTopBar extra={ready ? <BadgesButton articles={articles} first="lab" /> : undefined} />
+      <LabTopBar extra={<BadgesButton articles={articles} first="lab" />} />
       <div className="mx-auto max-w-[88rem] px-4 pb-16 pt-6 leading-relaxed md:px-8">
         <header className="flex flex-wrap items-center gap-x-8 gap-y-3">
           <LabLensArt className="h-20 w-40 shrink-0 text-faint sm:h-24 sm:w-48" />

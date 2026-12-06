@@ -3,11 +3,11 @@
  * - the five Article badges (src/lib/article-badge-rules.ts) from read ticks and reflection answers;
  * - every public Study lab tool is in exactly one rail group (src/lib/study-lab.ts LAB_GROUPS);
  * - the reader's "Go deeper" citations (scripts/build-go-deeper.mts) find "Book C:V" and nothing looser;
- * - the preview stays one switch, off until my brother says go (src/lib/landing-preview.ts).
+ * - the new pages are the pages (public on hub 3f0f602e): server-rendered, no preview switch left.
  *
  *   npx tsx scripts/test-article-badges.mts
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { ARTICLE_BADGES, articleBadgeProgress, articleCounts, newlyEarned, VOLUME_MIN, weekOf } from "../src/lib/article-badge-rules";
 import { LAB_GROUPS, PUBLIC_LAB_PAGES } from "../src/lib/study-lab";
@@ -110,14 +110,32 @@ ok(citedChapters("Genesis 3 tells", names).length === 0, "a bare chapter is not 
 ok(citedChapters("Genesis 99:1", names).length === 0, "a chapter the book doesn't have is dropped");
 ok(citedChapters("Surah 2:255", names).length === 0, "not a Bible book");
 
-// one switch, off for now
-const preview = readFileSync(path.join(root, "src/lib/landing-preview.ts"), "utf8");
-ok(/export const LANDINGS_PUBLIC = false;/.test(preview), "the new landing pages are still in preview");
-for (const f of ["src/app/articles/page.tsx", "src/app/study-lab/page.tsx"]) ok(readFileSync(path.join(root, f), "utf8").includes("LandingSwitch"), `${f} goes through the preview switch`);
-ok(readFileSync(path.join(root, "src/components/go-deeper.tsx"), "utf8").includes("useNewLandings({ cheap: true })"), "Go deeper is behind the same switch, with the cheap check");
-ok(preview.includes('get("landing")') && !preview.includes('get("preview")'), "the preview flag is ?landing=, not ?preview=");
-const sw = readFileSync(path.join(root, "src/components/landing-switch.tsx"), "utf8");
-ok(sw.includes("ssr: false") && !/next\??:/.test(sw), "the new pages load as their own client-only chunks, not prebuilt elements");
+// public (hub 3f0f602e): the new landings are the pages themselves, rendered on the server, and nothing gates them
+const src = (f: string) => readFileSync(path.join(root, f), "utf8");
+const has = (f: string) => existsSync(path.join(root, f));
+const articlesPage = src("src/app/articles/page.tsx");
+const labPage = src("src/app/study-lab/page.tsx");
+ok(/import \{ ArticlesLanding \} from "@\/components\/articles-landing"/.test(articlesPage) && articlesPage.includes("<ArticlesLanding articles={PUBLISHED}"), "/articles renders ArticlesLanding with the published list from the server");
+ok(/import \{ StudyLabLanding[^}]*\} from "@\/components\/study-lab-landing"/.test(labPage) && labPage.includes("<StudyLabLanding articles={ARTICLES}"), "/study-lab renders StudyLabLanding with the articles from the server");
+for (const [f, s] of [["src/app/articles/page.tsx", articlesPage], ["src/app/study-lab/page.tsx", labPage]] as const) {
+  ok(!/LandingSwitch|landing-preview|next\/dynamic|ssr: false/.test(s), `${f}: no preview switch or client-only loader`);
+  ok(!s.startsWith('"use client"'), `${f} is a server component`);
+}
+ok(articlesPage.includes("permanentRedirect(") && labPage.includes("notFound()"), "the SITE_SIDE guards stay");
+for (const f of ["src/components/landing-switch.tsx", "src/lib/landing-preview.ts", "src/lib/published-articles.ts", "src/components/articles-browser.tsx"]) ok(!has(f), `${f} is gone`);
+const landing = src("src/components/articles-landing.tsx");
+ok(!/useArticleIndex|Loader/.test(landing), "the Articles landing takes its list from the server (no client fetch of the list)");
+ok(/get\("preview"\) !== "1"\) return;[\s\S]*fetch\("\/articles\/index\.json"\)/.test(landing), "articles in review: fetched only on ?preview=1");
+ok(/get\("theme"\)/.test(landing) && landing.includes("Has an Extensive read") && landing.includes("<LibraryViewToggle") && landing.includes("<Bookcase"), "search by ?theme=, the Extensive filter and Library view are kept");
+const lab = src("src/components/study-lab-landing.tsx");
+for (const [f, s] of [["articles-landing.tsx", landing], ["study-lab-landing.tsx", lab]] as const) {
+  // localStorage only in effects or useSyncExternalStore hooks, never read while rendering (hydration)
+  ok(!/localStorage|sessionStorage/.test(s), `${f} doesn't touch storage directly (hooks read it after mount)`);
+}
+const go = src("src/components/go-deeper.tsx");
+ok(!/useNewLandings|landing-preview/.test(go), "Go deeper shows for everyone");
+ok(/useEffect\(\(\) => \{\s*if \(work !== "bible"\) return;[\s\S]*requestIdleCallback\(go[\s\S]*setTimeout\(go/.test(go) && /const go = \(\) => void load\(\)/.test(go), "Go deeper fetches its JSON only for a Bible chapter, after paint (when idle; a timeout on Safari 15.6)");
+ok(/buildGoDeeper\(\)/.test(src("scripts/build-articles.mts")), "build-articles runs build-go-deeper, so go-deeper.json follows the articles");
 
 console.log(`${checks - fails}/${checks} checks passed`);
 if (fails) process.exit(1);

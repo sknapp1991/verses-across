@@ -1,6 +1,9 @@
 "use client";
 /**
- * The new Articles landing page (hub 3f0f602e, my brother: "good with all"; in preview, see landing-preview.ts): the
+ * The Articles landing page (hub 3f0f602e, my brother: "good with all"; public since "lets make both landings new and
+ * published for both"), rendered on the server with the published articles (src/app/articles/page.tsx), so every
+ * title and link is in the HTML; this device's reading (rings, Read ticks, badges, Continue) fills in after hydration
+ * (useSyncExternalStore's server snapshot, or effects). The
  * whole width on a desktop, the ten volumes in a left rail (each with how many of its articles you've read), a
  * "Continue" strip, cards that lift on hover with a "What's inside" line, a ring on articles you've started and a
  * "New" tag for the last 14 days, and the badges button in the top bar. Under 1024px the rail becomes a sideways
@@ -9,15 +12,14 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { DEPTH_LABEL, VOLUMES, volumeName, type ArticleSummary } from "@/lib/articles";
+import { coverSvg } from "@/lib/article-cover";
 import { depthHref, depthLinks, filterArticles, setDepthIntent, showingLabel, toggleVolume } from "@/lib/articles-browse";
-import { suggestArticles, useLibraryView, useReadArticles, useSavedRefs } from "@/lib/article-study";
-import { isRead, type ReadMap } from "@/lib/article-reading";
+import { setLibraryView, suggestArticles, useLibraryView, useReadArticles, useSavedRefs } from "@/lib/article-study";
+import { isRead, seriesLine, seriesProgress, type ReadMap, type SeriesProgress } from "@/lib/article-reading";
 import { isNew, useArticleSpots, useDayNumber } from "@/lib/landing-data";
-import { useArticleIndex } from "@/lib/published-articles";
 import { ArticlesIndexBar } from "./article-top-bar";
 import { PageChrome } from "./page-chrome";
 import { Bookcase } from "./article-bookcase";
-import { cardCover, LibraryViewToggle } from "./articles-browser";
 import { BadgesButton } from "./landing-badges";
 import { BookLightArt } from "./landing-hero-art";
 import { AccentEdge, LIVE_CARD, NewTag, ProgressRing, RAIL_ITEM, railItemState, WhatsInside } from "./landing-bits";
@@ -25,20 +27,29 @@ import { RefText } from "./ref-link";
 
 type Start = { slug: string; note?: string };
 
-/** Loads the article list (landing-switch.tsx shows this only where the preview is on). */
-export function ArticlesLandingLoader({ startHere = [] }: { startHere?: Start[] }) {
-  const index = useArticleIndex();
-  const published = useMemo(() => (index ?? []).filter((a) => a.status === "published"), [index]);
-  if (!index)
-    return (
-      <main className="h-app overflow-y-auto bg-paper text-muted">
-        <ArticlesIndexBar />
-        <p role="status" className="px-4 py-8 text-center text-sm text-faint">
-          Loading…
-        </p>
-      </main>
-    );
-  return <ArticlesLanding articles={published} startHere={startHere} />;
+/** The Library view switch, top right of the Articles page (my brother's ticket e555be87). */
+export function LibraryViewToggle() {
+  const on = useLibraryView();
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      onClick={() => setLibraryView(!on)}
+      title={on ? "Back to the list" : "See the articles as books on shelves"}
+      className={`shrink-0 rounded-lg border px-3 py-2 text-sm font-medium transition ${on ? "border-accent bg-accent-soft text-accent" : "border-line bg-panel text-ink hover:border-faint"}`}
+    >
+      <span aria-hidden>📚 </span>Library view
+    </button>
+  );
+}
+
+/** A card's cover (article-cover.ts: the volume's motif in the colours of its traditions), drawn once per article. */
+const covers = new Map<string, string>();
+function cardCover(a: ArticleSummary) {
+  const key = `${a.slug}|${a.volume}|${a.traditions.join(",")}`;
+  let svg = covers.get(key);
+  if (!svg) covers.set(key, (svg = coverSvg(a, { w: 560, h: 100, ground: "var(--raised)", ring: "var(--line)" })));
+  return svg;
 }
 
 export function ArticlesLanding({ articles: published, startHere = [] }: { articles: ArticleSummary[]; startHere?: Start[] }) {
@@ -48,15 +59,30 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
   const day = useDayNumber();
   const library = useLibraryView();
 
-  // articles in review: only on /articles?preview=1 (as on the current page), from the list already fetched
-  const index = useArticleIndex();
-  const [withReview, setWithReview] = useState(false);
+  // Articles in review are listed only on /articles?preview=1 (for checking before publication): their summaries are
+  // fetched then, so they are not in the page every visitor gets.
+  const [review, setReview] = useState<ArticleSummary[]>([]);
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only readable after hydration
-    setWithReview(new URLSearchParams(window.location.search).get("preview") === "1");
+    if (new URLSearchParams(window.location.search).get("preview") !== "1") return;
+    let live = true;
+    fetch("/articles/index.json")
+      .then((r) => r.json() as Promise<ArticleSummary[]>)
+      .then((all) => live && setReview(all.filter((a) => a.status === "review")))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
   }, []);
-  const review = useMemo(() => (withReview ? (index ?? []).filter((a) => a.status === "review") : []), [withReview, index]);
   const articles = useMemo(() => [...review, ...published], [review, published]);
+  // a series (the Pop culture Bible deep dives, hub 70070689): "Part 2 of 5 in … · 1 read" on its cards
+  const seriesBySlug = useMemo(() => {
+    const m = new Map<string, SeriesProgress>();
+    for (const a of published) {
+      const p = seriesProgress(a.slug, published, read);
+      if (p) m.set(a.slug, p);
+    }
+    return m;
+  }, [published, read]);
 
   const [q, setQ] = useState("");
   useEffect(() => {
@@ -276,6 +302,11 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
 
             {shown.length > 0 && library ? (
               <Bookcase articles={shown} current="" wide volumeCounts={Object.fromEntries(VOLUMES.map((v) => [v.n, perVol.get(v.n)?.all ?? 0]))} />
+            ) : articles.length === 0 ? (
+              <section className="rounded-2xl border border-dashed border-line bg-panel px-5 py-8 text-center">
+                <p className="font-serif text-xl text-ink">The first articles are on their way.</p>
+                <p className="mt-2 text-sm">Each will come in up to three depths: a short read, a medium one, and an extensive study.</p>
+              </section>
             ) : shown.length === 0 && vol > 0 && !(perVol.get(vol)?.all ?? 0) ? (
               <section className="rounded-2xl border border-dashed border-line bg-panel px-5 py-8 text-center">
                 <p className="font-serif text-xl text-ink">No articles in {volumeName(vol)} yet.</p>
@@ -286,7 +317,7 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
             ) : (
               <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {shown.map((a) => (
-                  <ArticleCard key={a.slug} a={a} read={isRead(read, a.slug)} started={spots.bySlug[a.slug]} fresh={isNew(a.date, day)} />
+                  <ArticleCard key={a.slug} a={a} read={isRead(read, a.slug)} started={spots.bySlug[a.slug]} fresh={isNew(a.date, day)} series={seriesBySlug.get(a.slug)} />
                 ))}
               </ul>
             )}
@@ -297,7 +328,7 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
   );
 }
 
-function ArticleCard({ a, read, started, fresh }: { a: ArticleSummary; read: boolean; started?: number; fresh: boolean }) {
+function ArticleCard({ a, read, started, fresh, series }: { a: ArticleSummary; read: boolean; started?: number; fresh: boolean; series?: SeriesProgress }) {
   const depths = depthLinks(a);
   return (
     <li className={`${LIVE_CARD} flex flex-col`}>
@@ -325,6 +356,7 @@ function ArticleCard({ a, read, started, fresh }: { a: ArticleSummary; read: boo
           </Link>
         </p>
         <p className="mt-1.5 line-clamp-2 text-sm">{a.summary}</p>
+        {series && <p className="mt-1.5 text-xs">{seriesLine(series)}</p>}
         <WhatsInside>
           <p><RefText text={a.summary} /></p>
           {a.themes.length > 0 && (
