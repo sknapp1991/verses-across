@@ -291,58 +291,20 @@ function RelatedPager({ slug, related }: { slug: string; related: RelatedArticle
   );
 }
 
-/** "Further study", at the end of the article: related articles, the texts it quotes, the books it names. */
-export function FurtherStudy({ article, depth, verses }: { article: Article; depth: Depth; verses: FoundRef[] }) {
+/**
+ * "Further study", at the end of the article: related articles and the books it names. (The texts it quotes, with their
+ * ticks, were here too; my brother, Dec 6, hub 078cf8a8: they're all in the study guide at the side, so they went.)
+ */
+export function FurtherStudy({ article, depth }: { article: Article; depth: Depth; verses?: FoundRef[] }) {
   const ctx = { slug: article.slug, articleTitle: article.title };
   const books = (article.tiers[depth]?.study ?? []).filter((r) => r.kind === "book");
-  // the texts quoted: each book of scripture once, with its chapters
-  const texts = useMemo(() => {
-    const m = new Map<string, { label: string; ref: FoundRef["ref"]; chapters: Set<number> }>();
-    for (const r of verses) {
-      const k = `${r.ref.work}/${r.ref.book}`;
-      const name = r.label.replace(/\s+\d[\d:–\-, ]*$/, "");
-      const e = m.get(k) ?? { label: name, ref: r.ref, chapters: new Set<number>() };
-      e.chapters.add(r.ref.chapter);
-      m.set(k, e);
-    }
-    return [...m.values()];
-  }, [verses]);
-  if (!article.related?.length && !texts.length && !books.length) return null;
+  if (!article.related?.length && !books.length) return null;
   return (
     <section aria-labelledby="further-study" className="space-y-4 rounded-2xl border border-line bg-panel p-4 print:hidden">
       <h2 id="further-study" className="font-serif text-xl font-semibold text-ink">
         Further study
       </h2>
       {article.related && article.related.length > 0 && <RelatedPager slug={article.slug} related={article.related} />}
-      {texts.length > 0 && (
-        <div>
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-faint">Read the texts it quotes</p>
-          <ul className="flex flex-wrap gap-2 text-sm">
-            {texts.map((t) =>
-              [...t.chapters]
-                .sort((a, b) => a - b)
-                .slice(0, 4)
-                .map((c) => {
-                  const href = readHref({ ...t.ref, chapter: c });
-                  const label = `${t.label} ${c}`;
-                  return (
-                    <li key={`${t.label}-${c}`} className="flex items-center gap-1.5 rounded-full border border-line bg-paper py-1 pl-1 pr-3">
-                      <SaveTick item={{ id: `c:${t.ref.work}/${t.ref.book}/${c}`, kind: "text", label, href }} ctx={ctx} label={label} />
-                      {/* in a new tab, so the article stays open where it was (my brother's ticket, Dec 3) */}
-                      <a href={href} target="_blank" rel="noopener" title="Opens in a new tab" className="hover:text-accent">
-                        {label}
-                        <span aria-hidden className="ml-1 text-xs text-faint">
-                          ↗
-                        </span>
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    </li>
-                  );
-                }),
-            )}
-          </ul>
-        </div>
-      )}
       {books.length > 0 && (
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-faint">Books it names</p>
