@@ -110,6 +110,21 @@ function writeEarned(e: Record<string, string>, fromSync = false) {
 }
 /** The earned badges as synced from another device (sync.ts). */
 export const setEarnedFromSync = (e: Record<string, string>) => writeEarned(e, true);
+/**
+ * Remember other badges earned today in the same store (the Articles' badges, article-badges.ts: ids "article-…"), so
+ * they stay once won and sync with the lab's ("lab" area, entry by entry; older clients carry the extra ids as they are).
+ */
+export function rememberEarned(ids: string[]) {
+  if (!ids.length) return;
+  const e = readEarned();
+  let fresh = false;
+  for (const id of ids)
+    if (!e[id]) {
+      e[id] = today();
+      fresh = true;
+    }
+  if (fresh) writeEarned(e);
+}
 
 const today = () => {
   const d = new Date();

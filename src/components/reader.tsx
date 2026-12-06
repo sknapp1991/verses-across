@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createContext, Fragment, memo, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { alignVerses, type AlignedRow } from "@/lib/align";
+import { GoDeeper } from "./go-deeper";
 import { adjacentChapters, catalog, chapterTitle, findBook, gapFillFor, gapFillPlanned, getVersion, readHref, shownVersion, WORK_NOTES, type BookRef } from "@/lib/catalog";
 import { chapterKey, loadChapter, setGapFill, useChapters, type ChapterEntry } from "@/lib/chapter-store";
 import { getLanguage } from "@/lib/languages";
@@ -722,6 +723,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
         {/* the end of a Library book: books like it */}
         {allLoaded && sideOfWork(ref.work) === "library" && ref.chapter === (findBook(ref.work, ref.book)?.chapters ?? 0) && <SimilarBooks work={ref.work} />}
         {themes?.chapter === chapterId && themes.list.length > 0 && <ChapterThemes list={themes.list} />}
+        {allLoaded && <GoDeeper work={ref.work} book={ref.book} chapter={ref.chapter} />}
         <ChapterNav prev={prev} next={next} versions={versions} />
         <Attribution versions={cols.map((c) => c.shown)} />
         {!(flow && next) && <ReadAlongSpacer ra={ra} />}

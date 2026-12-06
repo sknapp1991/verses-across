@@ -88,6 +88,15 @@ export function TimeAndPlace() {
       setBook(b.id);
       if (s?.chapter && s.chapter >= 1 && s.chapter <= (b.chapters ?? 1)) setChapter(s.chapter);
     }
+    // ?ch=gen.3 (the reader's "Go deeper" line, hub 3f0f602e): open the map on that chapter's places
+    const asked = /^([0-9a-z]{3})\.(\d{1,3})$/.exec(new URLSearchParams(location.search).get("ch") ?? "");
+    const ab = asked ? findBook("bible", asked[1]) : undefined;
+    if (asked && ab && ab.collection.id !== "apocrypha" && Number(asked[2]) >= 1 && Number(asked[2]) <= (ab.chapters ?? 1)) {
+      setTab("places");
+      setMode("chapter");
+      setBook(ab.id);
+      setChapter(Number(asked[2]));
+    }
   }, []);
   useEffect(() => {
     if (!ready) return;

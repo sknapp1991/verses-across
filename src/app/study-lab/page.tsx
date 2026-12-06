@@ -5,6 +5,10 @@ import { SITE_SIDE } from "@/lib/site";
 import { LabBadgesShelf } from "@/components/lab-badges-shelf";
 import { PUBLIC_LAB_PAGES } from "@/lib/study-lab";
 import { LabTopBar } from "@/components/lab-top-bar";
+import { LandingSwitch } from "@/components/landing-switch";
+import { StudyLabLanding } from "@/components/study-lab-landing";
+import index from "../../../public/articles/index.json";
+import type { ArticleSummary } from "@/lib/articles";
 
 /**
  * The study lab (my brother's ticket 7a62bb28, Nov 26): the study layers in one place. Linked from the top bar's Study
@@ -19,9 +23,17 @@ export const metadata: Metadata = {
 
 /** The public lab's seven tools (src/lib/study-lab.ts). */
 const LAYERS = PUBLIC_LAB_PAGES;
+/** The published articles, just enough for the Article badges in the new page's badges button. */
+const ARTICLES = (index as ArticleSummary[]).filter((a) => a.status === "published").map((a) => ({ slug: a.slug, volume: a.volume, depths: a.depths }));
 
 export default function Page() {
   if (SITE_SIDE !== "scriptures") notFound();
+  // the redesign (hub 3f0f602e) in preview: founder devices and ?preview=new only (src/lib/landing-preview.ts)
+  return <LandingSwitch current={<CurrentLab />} next={<StudyLabLanding articles={ARTICLES} />} />;
+}
+
+/** The Study lab index everyone sees until the redesign goes public. */
+function CurrentLab() {
   return (
     <main className="h-app overflow-y-auto bg-paper">
       <LabTopBar />

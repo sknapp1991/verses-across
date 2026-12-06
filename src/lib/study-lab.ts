@@ -14,3 +14,14 @@ export const PUBLIC_LAB_PAGES = [
   { href: "/echoes", title: "Echoes", note: "Where later texts quote or retell earlier ones, and a map of the Bible's books by verses closest in meaning." },
   { href: "/speed-reader", title: "Speed reader", note: "One word at a time, at the pace you choose, from slow to very fast." },
 ] as const;
+
+/**
+ * The new Study lab index's left rail (hub 3f0f602e, in preview): the public tools in four groups. Every public tool
+ * is in exactly one group (scripts/test-article-badges.mts checks it); a graduating tool joins one when it comes back.
+ */
+export const LAB_GROUPS: { id: string; name: string; note: string; hrefs: string[] }[] = [
+  { id: "read-deeper", name: "Read deeper", note: "Courses, echoes between the texts, and the Bible in films and books.", hrefs: ["/study-paths", "/echoes", "/pop-culture-bible"] },
+  { id: "maps-time", name: "Maps and time", note: "Where and when: places on a map and the texts in time.", hrefs: ["/time-and-place"] },
+  { id: "words", name: "Words and languages", note: "Follow a Hebrew or Greek word through the whole Bible.", hrefs: ["/word-journeys"] },
+  { id: "play", name: "Play and practise", note: "Letters as numbers with puzzles and tones, and reading at speed.", hrefs: ["/aleph-alpha-alif", "/speed-reader"] },
+];

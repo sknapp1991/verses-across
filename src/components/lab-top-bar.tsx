@@ -9,17 +9,21 @@
  * All tools goes to /study-lab, or to the private lab's index on a private page. The private address never appears in
  * a public bundle: founder-gate.tsx loads it after the founder check and hands it down through LabHome.
  */
-import { useContext } from "react";
+import { useContext, useEffect, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { BarPopup, SlimTopBar } from "./article-top-bar";
 import { LabHome } from "./lab-home";
 import { ThemeToggle } from "./theme-toggle";
 import { ColoursControl } from "./controls";
 import { PaletteIcon } from "./icons";
+import { noteLabVisit } from "@/lib/landing-data";
 
-export function LabTopBar() {
+/** `extra`: buttons before light/dark (the new Study lab index's badges button). */
+export function LabTopBar({ extra }: { extra?: ReactNode } = {}) {
   const privateHome = useContext(LabHome);
   const path = usePathname() ?? "";
+  // the public tool you were last in, for the Study lab index's "Continue" (landing-data.ts; public tools only)
+  useEffect(() => noteLabVisit(path), [path]);
   const home = privateHome ?? "/study-lab";
   // on an index, the other way out: the private index links to the public lab, the public one needs nothing
   const onIndex = path === home;
@@ -27,6 +31,7 @@ export function LabTopBar() {
   const allLabel = onIndex ? "Study lab" : "All tools";
   return (
     <SlimTopBar fallback={onIndex ? "/read" : home} allHref={allHref} allLabel={allLabel}>
+      {extra}
       <ThemeToggle inline />
       <BarPopup id="lab-colours" label="Colours" title="Colours: the site's looks" wide icon={<PaletteIcon width={20} height={20} />}>
         {() => <ColoursControl />}

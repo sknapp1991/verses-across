@@ -35,6 +35,7 @@ export function BarPopup({
   title,
   icon,
   wide = false,
+  pill = false,
   children,
 }: {
   id: string;
@@ -42,6 +43,8 @@ export function BarPopup({
   title: string;
   icon: ReactNode;
   wide?: boolean;
+  /** A pill instead of a circle, for an icon with a few characters beside it (the badges button's "7/11"). */
+  pill?: boolean;
   children: (close: () => void) => ReactNode;
 }) {
   const pin = useContext(PinContext);
@@ -67,7 +70,7 @@ export function BarPopup({
         aria-controls={id}
         aria-label={label}
         title={title}
-        className={`${BAR_BUTTON} ${open ? "bg-accent-soft text-accent" : "bg-panel text-ink"}`}
+        className={`${pill ? BAR_BUTTON.replace("w-11", "min-w-11 gap-1.5 px-3") : BAR_BUTTON} ${open ? "bg-accent-soft text-accent" : "bg-panel text-ink"}`}
       >
         {icon}
       </button>
@@ -179,10 +182,12 @@ export function ArticleTopBar({
 }
 
 /** The Articles landing page's bar (Dec 6, hub 3f0f602e): the same bar as an article and the Study lab, without the
- * article-only buttons (Listen, Share, Aa): light/dark and Colours on the right. */
-export function ArticlesIndexBar() {
+ * article-only buttons (Listen, Share, Aa): light/dark and Colours on the right (`extra` before them: the new landing
+ * page's badges button). */
+export function ArticlesIndexBar({ extra }: { extra?: ReactNode } = {}) {
   return (
     <SlimTopBar fallback="/read">
+      {extra}
       <ThemeToggle inline />
       <BarPopup id="articles-colours" label="Colours" title="Colours: the site's looks" wide icon={<PaletteIcon width={20} height={20} />}>
         {() => <ColoursControl />}

@@ -27,7 +27,7 @@ export function LibraryViewToggle() {
 
 /** A card's cover, drawn once per article (and its volume and traditions) for this page's life. */
 const covers = new Map<string, string>();
-function cardCover(a: ArticleSummary) {
+export function cardCover(a: ArticleSummary) {
   const key = `${a.slug}|${a.volume}|${a.traditions.join(",")}`;
   let svg = covers.get(key);
   if (!svg) covers.set(key, (svg = coverSvg(a, { w: 560, h: 100, ground: "var(--raised)", ring: "var(--line)" })));
