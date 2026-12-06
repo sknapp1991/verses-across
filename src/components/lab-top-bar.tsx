@@ -16,13 +16,13 @@ import { LabHome } from "./lab-home";
 import { ThemeToggle } from "./theme-toggle";
 import { ColoursControl } from "./controls";
 import { PaletteIcon } from "./icons";
-import { noteLabVisit } from "@/lib/landing-data";
+import { noteLabVisit } from "@/lib/lab-last";
 
 /** `extra`: buttons before light/dark (the new Study lab index's badges button). */
 export function LabTopBar({ extra }: { extra?: ReactNode } = {}) {
   const privateHome = useContext(LabHome);
   const path = usePathname() ?? "";
-  // the public tool you were last in, for the Study lab index's "Continue" (landing-data.ts; public tools only)
+  // the public tool you were last in, for the Study lab index's "Continue" (lab-last.ts; public tools only, harmless outside the preview)
   useEffect(() => noteLabVisit(path), [path]);
   const home = privateHome ?? "/study-lab";
   // on an index, the other way out: the private index links to the public lab, the public one needs nothing

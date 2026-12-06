@@ -13,7 +13,7 @@ export type ArticleBadge = { id: string; name: string; icon: string; how: string
 /** The five Article badges (ids start with "article-" so they never meet a lab badge's id). */
 export const ARTICLE_BADGES: ArticleBadge[] = [
   { id: "article-first", name: "First article", icon: "📖", how: "Read your first article (tick it read at the end).", href: "/articles" },
-  { id: "article-volume", name: "A whole volume", icon: "📚", how: "Read every article in one volume.", href: "/articles" },
+  { id: "article-volume", name: "A whole volume", icon: "📚", how: "Read every article in one volume that has at least 3.", href: "/articles" },
   { id: "article-depths", name: "All three depths", icon: "🪜", how: "Read one article in all three depths: Short, Medium and Extensive.", href: "/articles" },
   { id: "article-reflections", name: "Five reflections", icon: "✍️", how: "Write 5 answers to the reflection questions at the end of articles.", href: "/articles" },
   { id: "article-weeks", name: "Four weeks of reading", icon: "🗓️", how: "Read articles in 4 different weeks.", href: "/articles" },
@@ -21,7 +21,27 @@ export const ARTICLE_BADGES: ArticleBadge[] = [
 
 export type BadgeProgress = { have: number; need: number };
 type ReadMap = Record<string, Partial<Record<string, string>> | undefined>;
-type Listed = { slug: string; volume: number; depths: Partial<Record<string, unknown>> };
+type Listed = { slug: string; volume: number };
+
+/** A volume counts for "A whole volume" only with at least this many published articles. */
+export const VOLUME_MIN = 3;
+
+/**
+ * The article counts both the Article badges and Progress (achievements.ts deviceCounts: "First article", "Deep
+ * dive", the reflection badges) use, so the two can't disagree. `reads`: depths ticked read, each counting once;
+ * `articles`: articles read in any depth; `deep`: articles read in all three depths; `maxDepths`: the most depths read
+ * of one article; `reflections`: answers that aren't blank.
+ */
+export function articleCounts(read: ReadMap, answers: Record<string, unknown>) {
+  const per = Object.values(read).map((x) => Object.values(x ?? {}).filter(Boolean).length);
+  return {
+    reads: per.reduce((a, b) => a + b, 0),
+    articles: per.filter((n) => n > 0).length,
+    deep: per.filter((n) => n >= DEPTHS.length).length,
+    maxDepths: per.reduce((a, b) => Math.max(a, b), 0),
+    reflections: Object.values(answers).filter((v) => typeof v === "string" && v.trim().length > 0).length,
+  };
+}
 
 const DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
 
@@ -37,14 +57,14 @@ export function weekOf(day: string): string {
 }
 
 /**
- * Each Article badge's progress (have of need). `articles`: the published ones (a volume counts only when it has at
- * least one); `read`: { slug: { depth: day } }; `answers`: { key: text } (blank answers don't count).
+ * Each Article badge's progress (have of need). `articles`: the published ones (only a volume with VOLUME_MIN or more
+ * counts for the whole-volume badge); `read`: { slug: { depth: day } }; `answers`: { key: text }.
  */
 export function articleBadgeProgress(articles: Listed[], read: ReadMap, answers: Record<string, unknown>): Record<string, BadgeProgress> {
+  const c = articleCounts(read, answers);
   const isRead = (slug: string) => Object.values(read[slug] ?? {}).some(Boolean);
-  const readSlugs = Object.keys(read).filter(isRead);
 
-  // a whole volume: the volume closest to done (by share read), its read count against its size
+  // a whole volume: of the volumes with VOLUME_MIN+ articles, the one closest to done (ties: fewest left to read)
   const byVol = new Map<number, { all: number; done: number }>();
   for (const a of articles) {
     const v = byVol.get(a.volume) ?? { all: 0, done: 0 };
@@ -52,36 +72,27 @@ export function articleBadgeProgress(articles: Listed[], read: ReadMap, answers:
     if (isRead(a.slug)) v.done++;
     byVol.set(a.volume, v);
   }
-  // (ties: the one with the fewest left to read)
   let vol: BadgeProgress | null = null;
   byVol.forEach((v) => {
+    if (v.all < VOLUME_MIN) return;
     const r = v.done / v.all;
     const best = vol ? vol.have / vol.need : -1;
     if (!vol || r > best || (r === best && v.all - v.done < vol.need - vol.have)) vol = { have: v.done, need: v.all };
   });
 
-  // all three depths of one article (only articles that have all three can earn it)
-  let depths = 0;
-  for (const a of articles) {
-    if (!DEPTHS.every((d) => a.depths[d])) continue;
-    const mine = read[a.slug] ?? {};
-    depths = Math.max(depths, DEPTHS.filter((d) => !!mine[d]).length);
-  }
-
-  const reflections = Object.values(answers).filter((v) => typeof v === "string" && v.trim().length > 0).length;
-
   const weeks = new Set<string>();
-  for (const slug of readSlugs)
+  for (const slug of Object.keys(read))
     for (const day of Object.values(read[slug] ?? {})) {
       const w = typeof day === "string" ? weekOf(day) : "";
       if (w) weeks.add(w);
     }
 
   return {
-    "article-first": { have: Math.min(readSlugs.length, 1), need: 1 },
-    "article-volume": vol ?? { have: 0, need: 1 },
-    "article-depths": { have: depths, need: DEPTHS.length },
-    "article-reflections": { have: Math.min(reflections, 5), need: 5 },
+    "article-first": { have: Math.min(c.articles, 1), need: 1 },
+    // (no volume big enough yet: shown as not started, never earned)
+    "article-volume": vol ?? { have: 0, need: VOLUME_MIN },
+    "article-depths": { have: Math.min(c.maxDepths, DEPTHS.length), need: DEPTHS.length },
+    "article-reflections": { have: Math.min(c.reflections, 5), need: 5 },
     "article-weeks": { have: Math.min(weeks.size, 4), need: 4 },
   };
 }

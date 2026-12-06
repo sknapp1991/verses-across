@@ -9,7 +9,7 @@
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { ARTICLE_BADGES, articleBadgeProgress, newlyEarned, weekOf } from "../src/lib/article-badge-rules";
+import { ARTICLE_BADGES, articleBadgeProgress, articleCounts, newlyEarned, VOLUME_MIN, weekOf } from "../src/lib/article-badge-rules";
 import { LAB_GROUPS, PUBLIC_LAB_PAGES } from "../src/lib/study-lab";
 import { ALL_LAB_BADGES } from "../src/lib/lab-badges";
 import { bookNames, citedChapters } from "./build-go-deeper.mjs";
@@ -29,6 +29,7 @@ const all3 = { short: {}, medium: {}, long: {} };
 const arts = [
   { slug: "a", volume: 1, depths: all3 },
   { slug: "b", volume: 1, depths: { medium: {} } },
+  { slug: "f", volume: 1, depths: all3 },
   { slug: "c", volume: 2, depths: { short: {}, medium: {} } },
   { slug: "d", volume: 3, depths: all3 },
   { slug: "e", volume: 3, depths: all3 },
@@ -37,21 +38,25 @@ const arts = [
 // nothing yet
 let p = articleBadgeProgress(arts, {}, {});
 ok(p["article-first"].have === 0 && p["article-first"].need === 1, "first: nothing read");
-ok(p["article-volume"].have === 0 && p["article-volume"].need === 1, "volume: the smallest volume is the target when nothing is read");
+ok(VOLUME_MIN === 3 && p["article-volume"].have === 0 && p["article-volume"].need === 3, "volume: the only volume with 3+ articles (volume 1) is the target");
 ok(p["article-depths"].have === 0 && p["article-depths"].need === 3, "depths: 0 of 3");
 ok(newlyEarned(p, {}).length === 0, "nothing earned with nothing read");
 
 // one article, one depth
 p = articleBadgeProgress(arts, { a: { medium: "2026-12-01" } }, {});
 ok(p["article-first"].have === 1, "first: one read");
-ok(p["article-volume"].have === 1 && p["article-volume"].need === 2, "volume: 1 of the 2 in volume 1");
+ok(p["article-volume"].have === 1 && p["article-volume"].need === 3, "volume: 1 of the 3 in volume 1");
 ok(newlyEarned(p, {}).join() === "article-first", "first article earned");
 ok(newlyEarned(p, { "article-first": "2026-12-01" }).length === 0, "an earned badge isn't earned twice");
 
-// a whole volume (volume 2 has one article)
-p = articleBadgeProgress(arts, { c: { short: "2026-12-01" } }, {});
-ok(p["article-volume"].have === 1 && p["article-volume"].need === 1, "volume: volume 2 is complete");
+// a whole volume: a one-article volume (2) or a two-article one (3) doesn't count, volume 1 (three) does
+p = articleBadgeProgress(arts, { c: { short: "2026-12-01" }, d: { long: "2026-12-01" }, e: { long: "2026-12-01" } }, {});
+ok(newlyEarned(p, {}).indexOf("article-volume") < 0, "volume: small volumes read in full don't earn it");
+p = articleBadgeProgress(arts, { a: { short: "2026-12-01" }, b: { medium: "2026-12-01" }, f: { long: "2026-12-02" } }, {});
+ok(p["article-volume"].have === 3 && p["article-volume"].need === 3, "volume: volume 1 is complete");
 ok(newlyEarned(p, {}).indexOf("article-volume") >= 0, "whole volume earned");
+p = articleBadgeProgress(arts.filter((a) => a.volume !== 1), {}, {});
+ok(p["article-volume"].need === 3 && p["article-volume"].have === 0, "volume: with no volume of 3 yet, not earnable");
 
 // an unticked depth (empty string) doesn't count as read
 p = articleBadgeProgress(arts, { c: { short: "" } }, {});
@@ -61,7 +66,13 @@ ok(p["article-first"].have === 0, "a blank day isn't a read");
 p = articleBadgeProgress(arts, { a: { short: "2026-12-01", medium: "2026-12-02", long: "2026-12-03" } }, {});
 ok(p["article-depths"].have === 3, "depths: all three of a");
 p = articleBadgeProgress(arts, { b: { medium: "2026-12-01" }, c: { short: "2026-12-01", medium: "2026-12-01" } }, {});
-ok(p["article-depths"].have === 0, "depths: articles without all three depths don't count");
+ok(p["article-depths"].have === 2 && newlyEarned(p, {}).indexOf("article-depths") < 0, "depths: two depths is 2 of 3");
+
+// the counts are Progress's too (achievements.ts "First article", "Deep dive", reflections): one function
+const cnt = articleCounts({ a: { short: "2026-12-01", medium: "2026-12-01", long: "2026-12-01" }, b: { medium: "2026-12-02" }, c: { short: "" } }, { q: "x", r: " " });
+ok(cnt.reads === 4 && cnt.articles === 2 && cnt.deep === 1 && cnt.maxDepths === 3 && cnt.reflections === 1, "articleCounts: reads, articles, deep, max depths, reflections");
+const ach = readFileSync(path.join(root, "src/lib/achievements.ts"), "utf8");
+ok(ach.includes("articleCounts(") && ach.includes("articlesDeep: art.deep") && ach.includes("reflections: art.reflections"), "achievements.ts counts articles with articleCounts");
 
 // reflections: blank answers don't count; capped at 5
 p = articleBadgeProgress(arts, {}, { x: "yes", y: "  ", z: 3, w: "more" });
@@ -103,7 +114,10 @@ ok(citedChapters("Surah 2:255", names).length === 0, "not a Bible book");
 const preview = readFileSync(path.join(root, "src/lib/landing-preview.ts"), "utf8");
 ok(/export const LANDINGS_PUBLIC = false;/.test(preview), "the new landing pages are still in preview");
 for (const f of ["src/app/articles/page.tsx", "src/app/study-lab/page.tsx"]) ok(readFileSync(path.join(root, f), "utf8").includes("LandingSwitch"), `${f} goes through the preview switch`);
-ok(readFileSync(path.join(root, "src/components/go-deeper.tsx"), "utf8").includes("useNewLandings"), "Go deeper is behind the same switch");
+ok(readFileSync(path.join(root, "src/components/go-deeper.tsx"), "utf8").includes("useNewLandings({ cheap: true })"), "Go deeper is behind the same switch, with the cheap check");
+ok(preview.includes('get("landing")') && !preview.includes('get("preview")'), "the preview flag is ?landing=, not ?preview=");
+const sw = readFileSync(path.join(root, "src/components/landing-switch.tsx"), "utf8");
+ok(sw.includes("ssr: false") && !/next\??:/.test(sw), "the new pages load as their own client-only chunks, not prebuilt elements");
 
 console.log(`${checks - fails}/${checks} checks passed`);
 if (fails) process.exit(1);

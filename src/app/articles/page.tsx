@@ -9,7 +9,6 @@ import index from "../../../public/articles/index.json";
 import type { ArticleSummary } from "@/lib/articles";
 import { startHere } from "@/lib/article-reading";
 import { START_HERE, START_HERE_NOTE } from "@/lib/articles-start-here";
-import { ArticlesLanding } from "@/components/articles-landing";
 import { LandingSwitch } from "@/components/landing-switch";
 
 /** Only published articles are listed (previews in review: /articles?preview=1 loads them in the browser). */
@@ -37,7 +36,7 @@ export default function ArticlesPage() {
   if (SITE_SIDE !== "scriptures") permanentRedirect(`${ORIGINS.scriptures}/articles`); // a Verses Across page
   const start = START.map((a) => ({ slug: a.slug, note: START_HERE_NOTE[a.slug] }));
   // the redesign (hub 3f0f602e) in preview: founder devices and ?preview=new only (src/lib/landing-preview.ts)
-  return <LandingSwitch current={<CurrentArticlesPage start={start} />} next={<ArticlesLanding articles={PUBLISHED} startHere={start} />} />;
+  return <LandingSwitch page="articles" startHere={start} current={<CurrentArticlesPage start={start} />} />;
 }
 
 /** The Articles page everyone sees until the redesign goes public. */

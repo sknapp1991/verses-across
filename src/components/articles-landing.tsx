@@ -13,6 +13,7 @@ import { depthHref, depthLinks, filterArticles, setDepthIntent, showingLabel, to
 import { suggestArticles, useLibraryView, useReadArticles, useSavedRefs } from "@/lib/article-study";
 import { isRead, type ReadMap } from "@/lib/article-reading";
 import { isNew, useArticleSpots, useDayNumber } from "@/lib/landing-data";
+import { useArticleIndex } from "@/lib/published-articles";
 import { ArticlesIndexBar } from "./article-top-bar";
 import { PageChrome } from "./page-chrome";
 import { Bookcase } from "./article-bookcase";
@@ -23,6 +24,22 @@ import { AccentEdge, LIVE_CARD, NewTag, ProgressRing, RAIL_ITEM, railItemState, 
 
 type Start = { slug: string; note?: string };
 
+/** Loads the article list (landing-switch.tsx shows this only where the preview is on). */
+export function ArticlesLandingLoader({ startHere = [] }: { startHere?: Start[] }) {
+  const index = useArticleIndex();
+  const published = useMemo(() => (index ?? []).filter((a) => a.status === "published"), [index]);
+  if (!index)
+    return (
+      <main className="h-app overflow-y-auto bg-paper text-muted">
+        <ArticlesIndexBar />
+        <p role="status" className="px-4 py-8 text-center text-sm text-faint">
+          Loading…
+        </p>
+      </main>
+    );
+  return <ArticlesLanding articles={published} startHere={startHere} />;
+}
+
 export function ArticlesLanding({ articles: published, startHere = [] }: { articles: ArticleSummary[]; startHere?: Start[] }) {
   const read = useReadArticles() as ReadMap;
   const saved = useSavedRefs();
@@ -30,15 +47,14 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
   const day = useDayNumber();
   const library = useLibraryView();
 
-  // articles in review: only on /articles?preview=1, fetched then (as on the current page)
-  const [review, setReview] = useState<ArticleSummary[]>([]);
+  // articles in review: only on /articles?preview=1 (as on the current page), from the list already fetched
+  const index = useArticleIndex();
+  const [withReview, setWithReview] = useState(false);
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("preview") !== "1") return;
-    fetch("/articles/index.json")
-      .then((r) => r.json() as Promise<ArticleSummary[]>)
-      .then((all) => setReview(all.filter((a) => a.status === "review")))
-      .catch(() => {});
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only readable after hydration
+    setWithReview(new URLSearchParams(window.location.search).get("preview") === "1");
   }, []);
+  const review = useMemo(() => (withReview ? (index ?? []).filter((a) => a.status === "review") : []), [withReview, index]);
   const articles = useMemo(() => [...review, ...published], [review, published]);
 
   const [q, setQ] = useState("");

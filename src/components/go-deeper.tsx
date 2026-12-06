@@ -1,7 +1,7 @@
 "use client";
 /**
  * "Go deeper" under a Bible chapter in the reader (hub 3f0f602e, in preview with the new landing pages:
- * landing-preview.ts): the articles that cite a verse in this chapter, and Time and place when its map has places
+ * landing-preview.ts, its cheap check: no founder signature on every chapter): the articles that cite a verse in this chapter, and Time and place when its map has places
  * for it. Only real matches (public/go-deeper.json, built by scripts/build-go-deeper.mts); nothing shows otherwise.
  */
 import Link from "next/link";
@@ -16,7 +16,7 @@ const load = () =>
     .catch(() => null));
 
 export function GoDeeper({ work, book, chapter }: { work: string; book: string; chapter: number }) {
-  const on = useNewLandings();
+  const on = useNewLandings({ cheap: true });
   const [map, setMap] = useState<GoMap | null>(null);
   useEffect(() => {
     if (!on || work !== "bible") return;

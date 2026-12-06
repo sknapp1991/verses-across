@@ -42,7 +42,7 @@ function BadgeRow({ b, onGo }: { b: Row; onGo: () => void }) {
       <Link
         href={b.href}
         onClick={onGo}
-        className={`flex min-h-11 items-start gap-3 rounded-lg border p-2.5 outline-none focus-visible:ring-2 focus-visible:ring-accent ${b.earned ? "border-accent/60 bg-accent-soft" : "border-line bg-paper hover:bg-raised"}`}
+        className={`flex min-h-11 items-start gap-3 rounded-lg border p-2.5 outline-none focus-visible:ring-2 focus-visible:ring-accent ${b.earned ? "border-accent bg-accent-soft" : "border-line bg-paper hover:bg-raised"}`}
       >
         <span aria-hidden className={`text-xl leading-none ${b.earned ? "" : "opacity-50 grayscale"}`}>
           {b.icon}

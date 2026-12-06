@@ -7,6 +7,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { PUBLIC_LAB_PAGES } from "./study-lab";
+import { LAB_LAST } from "./lab-last";
 import { RESUME_END, RESUME_KEY, RESUME_MAX_AGE, type ResumeSpot } from "./article-reading";
 import { useReadArticles } from "./article-study";
 import { LAB_EVENT, readEarned, rememberEarned } from "./lab-badges";
@@ -14,7 +15,6 @@ import { articleBadgeProgress, newlyEarned, type BadgeProgress } from "./article
 import type { Depth } from "./articles";
 
 const ANSWERS = "va-article-answers:v1"; // (article-reader.tsx writes it)
-const LAB_LAST = "va-lab-last:v1";
 
 function readJson<T>(key: string, empty: T): T {
   try {
@@ -24,15 +24,6 @@ function readJson<T>(key: string, empty: T): T {
   }
 }
 
-/** Remember a public lab tool as the last one visited (other paths are ignored). */
-export function noteLabVisit(path: string) {
-  if (!PUBLIC_LAB_PAGES.some((p) => p.href === path)) return;
-  try {
-    localStorage.setItem(LAB_LAST, JSON.stringify({ href: path, at: Date.now() }));
-  } catch {
-    /* fine without */
-  }
-}
 /** The public lab tool last visited, if any. */
 export function readLabLast(): { href: string; at: number } | null {
   const v = readJson<{ href?: unknown; at?: unknown } | null>(LAB_LAST, null);
@@ -95,9 +86,13 @@ export function useArticleBadges(articles: Listed[]): Record<string, BadgeProgre
   useEffect(() => {
     const load = () => setAnswers(readJson<Record<string, unknown>>(ANSWERS, {}));
     load();
-    // (answers come in from another tab, or from sync, through storage)
+    // answers from another tab (storage), or from sync in this tab (sync.ts fires va-article-study)
     window.addEventListener("storage", load);
-    return () => window.removeEventListener("storage", load);
+    window.addEventListener("va-article-study", load);
+    return () => {
+      window.removeEventListener("storage", load);
+      window.removeEventListener("va-article-study", load);
+    };
   }, []);
   const progress = useMemo(() => (answers ? articleBadgeProgress(articles, read, answers) : null), [articles, read, answers]);
   useEffect(() => {

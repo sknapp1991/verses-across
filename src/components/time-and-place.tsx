@@ -97,6 +97,13 @@ export function TimeAndPlace() {
       setBook(ab.id);
       setChapter(Number(asked[2]));
     }
+    // (then out of the address, so a reload or a shared link opens on what the reader chose next)
+    if (new URLSearchParams(location.search).has("ch")) {
+      const q = new URLSearchParams(location.search);
+      q.delete("ch");
+      const rest = q.toString();
+      history.replaceState(history.state, "", location.pathname + (rest ? `?${rest}` : "") + location.hash);
+    }
   }, []);
   useEffect(() => {
     if (!ready) return;

@@ -9,6 +9,7 @@ import { findBook, scriptureShelves } from "./catalog";
 import { shelvesOf } from "./side";
 import { SITE_SIDE } from "./site";
 import { ALL_LAB_BADGES, LAB_EARNED, LAB_EVENT } from "./lab-badges";
+import { articleCounts } from "./article-badge-rules";
 
 /** This site's shelves: the scriptures on Verses Across, the books on Library Across (collections and breadth count these). */
 const siteShelves = shelvesOf(SITE_SIDE);
@@ -92,9 +93,8 @@ export function deviceCounts(): DeviceCounts {
     }
   };
   if (typeof window === "undefined") return NO_COUNTS;
-  const r = (read("va-article-read:v1") ?? {}) as Record<string, Record<string, string>>;
-  const depths = Object.values(r).map((x) => Object.keys(x ?? {}).length);
-  const answers = (read("va-article-answers:v1") ?? {}) as Record<string, string>;
+  // the same counts as the Articles' own badges (article-badge-rules.ts), so the two never disagree
+  const art = articleCounts((read("va-article-read:v1") ?? {}) as Record<string, Record<string, string>>, (read("va-article-answers:v1") ?? {}) as Record<string, unknown>);
   const groups = read("va-groups:v1");
   const finished = read("va-group-finished:v1"); // (groups.ts records them as it loads each group)
   // Study lab badges once earned stay earned (lab-badges.ts keeps them, and sync carries them), so this only grows
@@ -103,9 +103,9 @@ export function deviceCounts(): DeviceCounts {
   return {
     labBadges: ALL_LAB_BADGES.filter((b) => typeof labEarned[b.id] === "string").length,
     groupBooks: Array.isArray(finished) ? finished.length : 0,
-    articlesRead: depths.reduce((a, b) => a + b, 0),
-    articlesDeep: depths.filter((n) => n >= 3).length,
-    reflections: Object.values(answers).filter((v) => typeof v === "string" && v.trim()).length,
+    articlesRead: art.reads,
+    articlesDeep: art.deep,
+    reflections: art.reflections,
     groups: Array.isArray(groups) ? groups.length : 0,
   };
 }

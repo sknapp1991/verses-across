@@ -24,13 +24,14 @@ export function AccentEdge() {
 }
 
 /** A small ring showing how far through (0–1), with the percentage for screen readers. */
-export function ProgressRing({ frac, size = 36, label }: { frac: number; size?: number; label: string }) {
+/** `unit`: what the percentage is of ("read" for an article, "done" for a badge). */
+export function ProgressRing({ frac, size = 36, label, unit = "read" }: { frac: number; size?: number; label: string; unit?: string }) {
   const f = Math.max(0, Math.min(1, frac));
   const r = size / 2 - 3;
   const c = 2 * Math.PI * r;
   const pct = Math.round(f * 100);
   return (
-    <span role="img" aria-label={`${label}: ${pct}% read`} title={`${pct}% read`} className="inline-flex shrink-0 items-center justify-center rounded-full bg-panel" style={{ width: size, height: size }}>
+    <span role="img" aria-label={`${label}: ${pct}% ${unit}`} title={`${pct}% ${unit}`} className="inline-flex shrink-0 items-center justify-center rounded-full bg-panel" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden>
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--line)" strokeWidth="3" />
         <circle
