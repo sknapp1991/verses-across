@@ -318,12 +318,13 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     const soon = c.items.every((i) => i.status === "coming-soon");
     return (
       <li key={c.id} className="pl-3">
-        <TreeButton level={1} open={isOpen(cid)} onClick={() => toggle(cid)}>
-          <span className={`font-medium ${currentPath.has(cid) ? "text-accent" : ""}`}>{c.name}</span>
-          {soon && <Soon />}
-          <Progress {...progressOf(c.items)} />
-        </TreeButton>
-        {isOpen(cid) && c.note && <p className="pb-1 pl-9 pr-2 text-xs leading-relaxed text-muted">{c.note}</p>}
+        <InfoRow note={c.note} name={c.name}>
+          <TreeButton level={1} open={isOpen(cid)} onClick={() => toggle(cid)}>
+            <span className={`font-medium ${currentPath.has(cid) ? "text-accent" : ""}`}>{c.name}</span>
+            {soon && <Soon />}
+            <Progress {...progressOf(c.items)} />
+          </TreeButton>
+        </InfoRow>
         {isOpen(cid) && renderItems(c)}
       </li>
     );
@@ -406,19 +407,15 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       const flat = flatLayer(g.cols);
       return (
         <li key={lid} className="pl-3">
-          <TreeButton level={1} open={open} onClick={() => toggle(lid)}>
-            <span className="min-w-0">
-              <span className={`font-medium ${currentPath.has(lid) ? "text-accent" : "text-muted"}`}>{label}</span>
-              <span className="text-xs text-faint"> · {count}</span>
-            </span>
-            <Progress {...progressOf(g.cols.flatMap((c) => c.items))} />
-          </TreeButton>
+          <InfoRow note={flat && g.cols[0].note ? `${count}. ${g.cols[0].note}` : count} name={label}>
+            <TreeButton level={1} open={open} onClick={() => toggle(lid)}>
+              <span className={`min-w-0 font-medium ${currentPath.has(lid) ? "text-accent" : "text-muted"}`}>{label}</span>
+              <Progress {...progressOf(g.cols.flatMap((c) => c.items))} />
+            </TreeButton>
+          </InfoRow>
           {open &&
             (flat ? (
-              <>
-                {g.cols[0].note && <p className="pb-1 pl-9 pr-2 text-xs leading-relaxed text-muted">{g.cols[0].note}</p>}
-                {renderItems(g.cols[0])}
-              </>
+              renderItems(g.cols[0])
             ) : (
               <ul className="space-y-0.5">{renderShelves(r, g.cols)}</ul>
             ))}
@@ -719,6 +716,38 @@ function TreeButton({
   );
 }
 
+/**
+ * A row with a small (i) beside it (my brother, Dec 6, hub d11fc53d: the notes under shelves and books "clutter the
+ * menu by default"): the note shows under the row only when (i) is tapped, and as a tooltip on hover. No note, no (i).
+ */
+function InfoRow({ note, name, children }: { note?: string; name: string; children: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  if (!note) return <>{children}</>;
+  return (
+    <div>
+      <div className="flex items-center">
+        <div className="min-w-0 flex-1">{children}</div>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-label={`About ${name}`}
+          title={note}
+          onClick={() => setOpen(!open)}
+          className="flex h-11 w-9 shrink-0 items-center justify-center rounded-lg text-faint outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <span
+            aria-hidden
+            className={`flex h-[18px] w-[18px] items-center justify-center rounded-full border font-serif text-[11px] italic leading-none ${open ? "border-accent text-accent" : "border-line"}`}
+          >
+            i
+          </span>
+        </button>
+      </div>
+      {open && <p className="pb-1 pl-9 pr-2 text-xs leading-relaxed text-muted">{note}</p>}
+    </div>
+  );
+}
+
 function ItemRow({
   item,
   sub,
@@ -741,9 +770,8 @@ function ItemRow({
   if (item.status === "coming-soon" || !item.work || !item.chapters) {
     return (
       <div className="flex min-h-11 items-center gap-2 rounded-lg px-2 pl-7 text-sm text-faint" aria-disabled="true">
-        <span className="min-w-0">
-          <span className="block truncate">{item.name}</span>
-          {sub && <span className="block truncate text-xs">{sub}</span>}
+        <span className="min-w-0 truncate" title={sub}>
+          {item.name}
         </span>
         <Soon />
       </div>
@@ -782,6 +810,7 @@ function BookRow({
   const chapters = item.chapters!;
   return (
     <div>
+      <InfoRow note={sub} name={item.name}>
       <button
         type="button"
         aria-expanded={open}
@@ -795,15 +824,7 @@ function BookRow({
         ) : (
           <ChevronRight width={16} height={16} className="shrink-0 text-faint" />
         )}
-        <span className="min-w-0 flex-1">
-          <span className="block truncate">{item.name}</span>
-          {/* (wraps to two lines at most, so a phone shows the note; -webkit-line-clamp works in Safari 15.6) */}
-          {sub && (
-            <span className="line-clamp-2 text-xs font-normal leading-snug text-faint" title={sub}>
-              {sub}
-            </span>
-          )}
-        </span>
+        <span className="min-w-0 flex-1 truncate">{item.name}</span>
         {studied.size > 0 && (
           <span
             className={`shrink-0 rounded-full px-1.5 text-[11px] font-medium tabular-nums ${
@@ -815,6 +836,7 @@ function BookRow({
           </span>
         )}
       </button>
+      </InfoRow>
       {open && (
         <div className="grid grid-cols-6 gap-1 py-1 pl-7 pr-1" role="list" aria-label={`${item.name} chapters`}>
           {Array.from({ length: chapters }, (_, i) => i + 1).map((n) => {
@@ -850,9 +872,10 @@ function BookRow({
 }
 
 /**
- * The labelled rows at the top of the menu (Simple mode refinement, phase 2; both modes): Home, My Study, Plans,
- * My group (only for a reader in a group; Dec 1: family groups stay in Simple), Settings and More (the other tools;
- * phones only: a computer's top bar has them). Big rows on a phone; two compact columns in a computer's left list.
+ * The labelled rows at the top of the menu (Simple mode refinement, phase 2; both modes): Home, Study, Plans,
+ * Group(s) (only for a reader in a group; Dec 1: family groups stay in Simple), Settings and More (the other tools;
+ * phones only: a computer's top bar has them). One-word labels in two columns (3 x 2) on phones and computers alike
+ * (my brother, Dec 6, hub d11fc53d), so the scripture list below gets more room.
  */
 function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void }) {
   const groups = useGroups();
@@ -863,21 +886,20 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
   };
   const row = "flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] font-medium text-ink hover:bg-raised desk:min-h-9 desk:gap-2 desk:rounded-lg desk:px-2 desk:text-sm";
   const icon = "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent desk:h-6 desk:w-6 desk:rounded-md";
-  const ROW: Record<MenuRow, { label: string; icon: React.ReactNode; act?: () => void; extra?: string; cls?: string }> = {
+  const ROW: Record<MenuRow, { label: string; icon: React.ReactNode; act?: () => void; cls?: string }> = {
     home: { label: "Home", icon: <HomeIcon width={18} height={18} /> },
-    study: { label: "My Study", icon: <LibraryIcon width={18} height={18} />, act: () => openPanel("study") },
+    study: { label: "Study", icon: <LibraryIcon width={18} height={18} />, act: () => openPanel("study") },
     plans: { label: "Plans", icon: <CalendarIcon width={18} height={18} />, act: () => openPanel("plans") },
     group: {
-      label: groups.length > 1 ? "My groups" : "My group",
+      label: groups.length > 1 ? "Groups" : "Group",
       icon: <UsersIcon width={18} height={18} />,
       act: () => openPanel("groups"),
-      extra: groups.length === 1 ? groups[0].name : undefined,
     },
     settings: { label: "Settings", icon: <GearIcon width={18} height={18} />, act: () => openSettings() },
-    more: { label: "More", icon: <MoreIcon width={18} height={18} />, act: () => openSheet(), extra: SITE_SIDE === "library" ? "Themes and other tools" : "Themes, articles and other tools", cls: "desk:hidden" },
+    more: { label: "More", icon: <MoreIcon width={18} height={18} />, act: () => openSheet(), cls: "desk:hidden" },
   };
   return (
-    <ul aria-label="Go to" className="grid gap-0.5 border-b border-line p-2 desk:grid-cols-2 desk:gap-1">
+    <ul aria-label="Go to" className="grid grid-cols-2 gap-1 border-b border-line p-2">
       {rows.map((id) => {
         const r = ROW[id];
         const inner = (
@@ -885,10 +907,7 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
             <span className={icon} aria-hidden>
               {r.icon}
             </span>
-            <span className="min-w-0 flex-1 truncate">
-              {r.label}
-              {r.extra && <span className="font-normal text-muted desk:hidden"> · {r.extra}</span>}
-            </span>
+            <span className="min-w-0 flex-1 truncate">{r.label}</span>
           </>
         );
         return (
