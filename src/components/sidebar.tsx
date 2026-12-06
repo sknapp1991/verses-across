@@ -733,7 +733,7 @@ function InfoRow({ note, name, children }: { note?: string; name: string; childr
           aria-label={`About ${name}`}
           title={note}
           onClick={() => setOpen(!open)}
-          className="flex h-11 w-9 shrink-0 items-center justify-center rounded-lg text-faint outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-accent"
+          className="flex h-11 w-8 shrink-0 items-center justify-center rounded-lg text-faint outline-none hover:text-ink focus-visible:ring-2 focus-visible:ring-accent"
         >
           <span
             aria-hidden
@@ -770,7 +770,7 @@ function ItemRow({
   if (item.status === "coming-soon" || !item.work || !item.chapters) {
     return (
       <div className="flex min-h-11 items-center gap-2 rounded-lg px-2 pl-7 text-sm text-faint" aria-disabled="true">
-        <span className="min-w-0 truncate" title={sub}>
+        <span className="min-w-0 py-1.5 leading-snug [overflow-wrap:anywhere]" title={sub}>
           {item.name}
         </span>
         <Soon />
@@ -824,7 +824,7 @@ function BookRow({
         ) : (
           <ChevronRight width={16} height={16} className="shrink-0 text-faint" />
         )}
-        <span className="min-w-0 flex-1 truncate">{item.name}</span>
+        <span className="min-w-0 flex-1 py-1.5 leading-snug [overflow-wrap:anywhere]">{item.name}</span>
         {studied.size > 0 && (
           <span
             className={`shrink-0 rounded-full px-1.5 text-[11px] font-medium tabular-nums ${
