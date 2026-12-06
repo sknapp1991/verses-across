@@ -14,7 +14,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { readHref } from "@/lib/catalog";
 import type { FoundRef } from "@/lib/refs";
-import { RefLink } from "@/components/ref-link";
+import { GUIDE_VERSE_ID, RefLink, versesOf } from "@/components/ref-link";
+import { getItem, toggle, useStudy } from "@/lib/study";
 import { toggleSaved, useSavedRefs, type SavedKind, type SavedRef } from "@/lib/article-study";
 import type { Article, Depth, RelatedArticle, StudyRef } from "@/lib/articles";
 import { pageOf, pdfAsksAboutAnswers, PRINT_ANSWERS_ATTR, RELATED_PAGE_SIZE } from "@/lib/article-ui";
@@ -36,6 +37,37 @@ export function SaveTick({ item, ctx, label }: { item: Omit<SavedRef, "at" | "sl
       aria-label={on ? `Saved for study: ${label}. Remove` : `Save for study: ${label}`}
       title={on ? "Saved for study (My Study → Articles)" : "Save for study"}
       onClick={() => toggleSaved({ ...item, slug: ctx.slug, articleTitle: ctx.articleTitle }, !on)}
+      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border transition ${
+        on ? "border-accent bg-accent text-paper" : "border-line text-transparent hover:border-accent hover:text-accent"
+      }`}
+    >
+      <CheckIcon width={14} height={14} />
+    </button>
+  );
+}
+
+/**
+ * A verse's tick in the study guide, kept in step with the verse card's "Study later" (my brother, Dec 6, hub
+ * 473d503d): on when either is set; ticking sets both, unticking clears both.
+ */
+function VerseTick({ r, href, ctx }: { r: FoundRef; href: string; ctx: Ctx }) {
+  const saved = useSavedRefs();
+  useStudy(); // re-render when the Study marks change
+  const id = GUIDE_VERSE_ID(r);
+  const refs = r.verse ? versesOf(r) : [];
+  const later = refs.length > 0 && refs.every((x) => getItem("later", x));
+  const on = !!saved[id] || later;
+  return (
+    <button
+      type="button"
+      role="checkbox"
+      aria-checked={on}
+      aria-label={on ? `Saved for study: ${r.label}. Remove` : `Save for study: ${r.label}`}
+      title={on ? "Saved for study (My Study → Articles and Study later)" : "Save for study"}
+      onClick={() => {
+        toggleSaved({ id, kind: "verse", label: r.label, href, slug: ctx.slug, articleTitle: ctx.articleTitle }, !on);
+        for (const x of refs) if (!!getItem("later", x) !== !on) toggle("later", x);
+      }}
       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border transition ${
         on ? "border-accent bg-accent text-paper" : "border-line text-transparent hover:border-accent hover:text-accent"
       }`}
@@ -198,7 +230,7 @@ export function StudyGuide({ article, depth, verses }: { article: Article; depth
         {vs.map((r) => {
           const href = readHref(r.ref, undefined, r.verse && r.to ? `${r.verse}-${r.to}` : r.verse);
           return (
-            <Row key={r.label + r.start} tick={tick(`v:${r.label}`, "verse", r.label, href)}>
+            <Row key={r.label + r.start} tick={<VerseTick r={r} href={href} ctx={ctx} />}>
               <RefLink r={r} target="va-verses" />
             </Row>
           );

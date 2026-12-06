@@ -14,6 +14,7 @@ import { chapterTitle, DEFAULT_LOCATION, defaultVersionIds, findBook, getVersion
 import { fetchBook } from "@/lib/chapter-store";
 import { findRefs, type FoundRef } from "@/lib/refs";
 import { useViewMode, WIDE_QUERY } from "@/lib/settings";
+import { toggleSaved, useSavedRefs } from "@/lib/article-study";
 import { getItem, toggle, useStudy } from "@/lib/study";
 import { toast } from "@/lib/ui-store";
 import { ClockIcon, StarIcon } from "./icons";
@@ -468,16 +469,32 @@ function Preview({ r, versions, columns = false, banded = false }: { r: FoundRef
   );
 }
 
+/** The verses a reference points to (a range: each verse, at most 30), as Study marks. */
+export function versesOf(r: FoundRef) {
+  const from = parseInt(r.verse!, 10);
+  const to = r.to ? Math.max(from, parseInt(r.to, 10)) : from;
+  return Array.from({ length: Math.min(to - from + 1, 30) }, (_, i) => ({ ...r.ref, verse: String(from + i) }));
+}
+
+/**
+ * An article's study guide saves a verse as `v:<label>` (article-study.ts); the card's "Study later" marks each verse.
+ * Both mean "I want to study this", so each shows as on when either is, and turning it off clears both
+ * (my brother, Dec 6, hub 473d503d: "have the boxes sync").
+ */
+export const GUIDE_VERSE_ID = (r: FoundRef) => `v:${r.label}`;
+
 /** Favorite / Study later for the verse (or each verse of the range) the reference points to. */
 function SaveButtons({ r }: { r: FoundRef }) {
   useStudy(); // re-render when the marks change
-  const from = parseInt(r.verse!, 10);
-  const to = r.to ? Math.max(from, parseInt(r.to, 10)) : from;
-  const refs = Array.from({ length: Math.min(to - from + 1, 30) }, (_, i) => ({ ...r.ref, verse: String(from + i) }));
-  const all = (kind: "favorite" | "later") => refs.every((x) => getItem(kind, x));
+  const saved = useSavedRefs();
+  const refs = versesOf(r);
+  const inGuide = !!saved[GUIDE_VERSE_ID(r)];
+  const marked = (kind: "favorite" | "later") => refs.every((x) => getItem(kind, x));
+  const all = (kind: "favorite" | "later") => marked(kind) || (kind === "later" && inGuide);
   const flip = (kind: "favorite" | "later") => {
     const on = !all(kind);
     for (const x of refs) if (!!getItem(kind, x) !== on) toggle(kind, x);
+    if (kind === "later" && !on && inGuide) toggleSaved({ ...saved[GUIDE_VERSE_ID(r)] }, false);
     toast(`${on ? "Saved" : "Removed"} ${r.label} ${on ? "to" : "from"} ${kind === "favorite" ? "Favorites" : "Study later"}`);
   };
   const btn = (on: boolean) =>
