@@ -161,6 +161,7 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   "sepher-yetzirah": ["westcott"],
   kuzari: ["hirschfeld"],
   manu: ["buhler"],
+  "kebra-nagast": ["budge-kn"],
   gilgamesh: ["thompson"],
   "enuma-elish": ["budge"],
   hammurabi: ["johns"],

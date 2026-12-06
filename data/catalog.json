@@ -88,6 +88,7 @@
     { "id": "sepher-yetzirah", "name": "Sepher Yetzirah (The Book of Formation)", "versification": "sepher-yetzirah" },
     { "id": "kuzari", "name": "The Kuzari (Kitab al Khazari)", "versification": "kuzari" },
     { "id": "manu", "name": "The Laws of Manu (Manusmriti)", "versification": "manu" },
+    { "id": "kebra-nagast", "name": "Kebra Nagast (The Glory of Kings)", "versification": "kebra-nagast" },
     { "id": "aeneid", "name": "The Aeneid", "versification": "aeneid" },
     { "id": "metamorphoses", "name": "Metamorphoses", "versification": "metamorphoses" },
     { "id": "republic", "name": "The Republic", "versification": "republic" },
@@ -2804,6 +2805,23 @@
       "versification": "manu"
     },
     {
+      "id": "budge-kn",
+      "work": "kebra-nagast",
+      "abbr": "Budge",
+      "name": "The Queen of Sheba and Her Only Son Menyelek (E. A. Wallis Budge)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1922,
+      "translator": "E. A. Wallis Budge, from the Ethiopic",
+      "license": "Public Domain",
+      "licenseNote": "The Kĕbra Nagast in Budge's 117 numbered chapters, with his chapter titles; verse = paragraph, in order (Budge numbers no verses). His supplied words in square brackets, his glosses in round brackets and his spellings of names (Mâkĕdâ, Tâmrîn, Rômê) are kept, printed without his italics; a paragraph split by a page break is joined again. The opening invocation is chapter 1's note, and the colophon closes chapter 117. His preface, introduction, plates, footnote marks, index and list of Bible passages are left out. From sacred-texts.com's transcription.",
+      "attribution": "The Queen of Sheba and Her Only Son Menyelek (Kebra Nagast), translated by E. A. Wallis Budge (1922), public domain; via sacred-texts.com.",
+      "sourceUrl": "https://sacred-texts.com/book/the-kebra-nagast",
+      "licensed": false,
+      "versification": "kebra-nagast"
+    },
+    {
       "id": "gorfinkle",
       "work": "mishnah",
       "abbr": "Gorfinkle",
@@ -3249,6 +3267,15 @@
           { "id": "prologue", "name": "The Cloud of Unknowing: Prologue and Prayers", "work": "cloud-of-unknowing", "chapters": 3, "chapterName": "Part" },
           { "id": "cloud", "name": "The Cloud of Unknowing", "work": "cloud-of-unknowing", "chapters": 75, "chapterName": "Chapter" }
         ] },
+        {
+          "id": "ethiopian-tradition",
+          "name": "Ethiopian Orthodox Tradition",
+          "layer": "teaching",
+          "note": "Honoured in the Ethiopian Orthodox Church, outside its Bible",
+          "items": [
+            { "id": "kebra-nagast", "name": "Kebra Nagast (The Glory of Kings)", "work": "kebra-nagast", "chapters": 117, "chapterName": "Chapter", "note": "Ethiopia's national epic, put together in Ge'ez in the 14th century: Solomon and the Queen of Sheba (Makeda), their son Menelik, and how the Ark of the Covenant came to Ethiopia with him, founding its line of Solomonic kings. Honoured in the Ethiopian Orthodox Church, though not part of its Bible." }
+          ]
+        },
         {
           "id": "catholic-theology",
           "name": "Catholic Theology",

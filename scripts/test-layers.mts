@@ -120,7 +120,7 @@ check("layer id", layerId("christianity", "beyond"), "l:christianity/beyond");
 check("Christianity", groupsOf("christianity"), [
   ["scripture", ["ot", "nt"]],
   ["beyond", ["apocrypha", "ethiopian-ot", "ethiopian-nt"]],
-  ["teaching", ["early-church", "christian-classics", "catholic-theology"]],
+  ["teaching", ["early-church", "christian-classics", "ethiopian-tradition", "catholic-theology"]],
 ]);
 check("Christianity: Beyond the canon counts", countLine(layerCount(layerGroups("christianity", rel("christianity").collections)[1].cols)), "2 shelves, 32 books");
 check(

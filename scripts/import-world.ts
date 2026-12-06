@@ -4028,7 +4028,101 @@ async function manu() {
   report("manu", 12, total);
 }
 
+/**
+ * The Kebra Nagast (The Glory of Kings), E. A. Wallis Budge's translation (The Queen of Sheba and Her Only Son
+ * Menyelek, 1922), from sacred-texts.com (read in Chrome, Dec 6 2026, saved to data/raw/kebra-nagast/, git-ignored):
+ * one page per chapter, the reader's text as HTML. Chapter = Budge's numbered chapter (1-117); verse = paragraph, in
+ * order (Budge has no verse numbers). Left out: page numbers ("p. 15"), the plates and their captions, the site's ad
+ * slots, footnote marks (the pages carry no footnote text) and Budge's introduction. A paragraph that runs over a page
+ * break is joined again: after "[paragraph continues]", and where the next page starts mid-sentence (lower case, or
+ * the paragraph before has no closing stop). The book's opening invocation, before chapter 1, is chapter 1's note;
+ * the colophon (Isaac the translator's prayer) closes chapter 117 under its own heading.
+ */
+async function kebraNagast() {
+  const raw = JSON.parse(await readFile(path.join(ROOT, "data", "raw", "kebra-nagast", "kebra-nagast-budge-sacred-texts.json"), "utf8")) as {
+    pages: Record<string, { status: number; title: string; html: string }>;
+  };
+  const pages = Object.entries(raw.pages).map(([k, p]) => ({ slug: k.replace("/book/the-kebra-nagast/", ""), ...p }));
+  const BREAK = "\u0000";
+  const text = (h: string) =>
+    decodeEntities(h.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, ""))
+      .replace(/\s+/g, " ")
+      .trim();
+  /** A page's paragraphs: page numbers, plates, captions and ad slots become breaks; joined over the breaks. */
+  const paras = (html: string, label: string) => {
+    const h = html
+      .replace(/<!---->/g, "")
+      .replace(/<div data-ad-vro[^>]*>\s*<div[^>]*><\/div>\s*<\/div>/g, `<p>${BREAK}</p>`)
+      .replace(/<img[^>]*>\s*<br>\s*Click to enlarge\s*<br>[^<]*<br>/g, `<p>${BREAK}</p>`)
+      .replace(/<small>[\s\S]*?<\/small>/g, BREAK)
+      .replace(/<p><a>p\. \w+<\/a><\/p>/g, `<p>${BREAK}</p>`)
+      .replace(/<div>([^<]*[^<\s][^<]*)/g, "<p>$1</p>") // a list's first line, set straight inside its <div> (43)
+      .replace(/<a><\/a>/g, "")
+      .replace(/\s*<a href="#fn-[^"]*"[^>]*>\d+<\/a>/g, "") // footnote marks
+      .replace(/<h\d>[\s\S]*?<\/h\d>/g, "")
+      .replace(/<hr>/g, "");
+    const rest = h.replace(/<p>[\s\S]*?<\/p>/g, "").replace(/<\/?div>/g, "").replace(new RegExp(BREAK, "g"), "").trim();
+    if (rest) throw new Error(`kebra-nagast ${label}: text outside paragraphs: ${rest.slice(0, 120)}`);
+    const out: string[] = [];
+    let broke = false;
+    for (const m of h.matchAll(/<p>([\s\S]*?)<\/p>/g)) {
+      if (m[1].includes(BREAK)) {
+        if (text(m[1].replace(new RegExp(BREAK, "g"), ""))) throw new Error(`kebra-nagast ${label}: text beside a break`);
+        broke = true;
+        continue;
+      }
+      let t = text(m[1]);
+      if (!t) continue;
+      const cont = t.startsWith("[paragraph continues]");
+      if (cont) t = t.replace("[paragraph continues]", "").trim();
+      const prev = out[out.length - 1];
+      if (prev !== undefined && (cont || (broke && (/^[a-zà-ÿ]/.test(t) || !/[.!?:;"”’'\])]$/.test(prev))))) out[out.length - 1] = `${prev} ${t}`;
+      else if (cont) throw new Error(`kebra-nagast ${label}: "[paragraph continues]" with nothing before it`);
+      else out.push(t);
+      broke = false;
+    }
+    return out;
+  };
+  // Budge's capital headings in title case: "HOW THE QUEEN CAME TO SOLOMON THE KING" → "How the Queen Came to Solomon the King"
+  const SMALL = new Set(["a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "of", "on", "or", "the", "to", "unto", "upon", "with"]);
+  const titleCase = (s: string) =>
+    s
+      .toLowerCase()
+      .replace(/\p{L}[\p{L}’']*/gu, (w, at: number) => (at > 0 && SMALL.has(w) ? w : w[0].toUpperCase() + w.slice(1)))
+      .replace(/\bI\.E\./g, "i.e.");
+  await resetVersion("kebra-nagast", "budge-kn");
+  let total = 0;
+  const counts: number[] = [];
+  for (let n = 1; n <= 117; n++) {
+    const page = pages.find((p) => p.slug.startsWith(`${n}-`));
+    if (!page || page.status !== 200) throw new Error(`kebra-nagast: no page for chapter ${n}`);
+    const head = /<h3>(\d+)\.\s*([\s\S]*?)<\/h3>/.exec(page.html);
+    if (!head || Number(head[1]) !== n) throw new Error(`kebra-nagast ${n}: heading ${head?.[1]}`);
+    const list = paras(page.html, String(n));
+    // the opening word set in capitals ("THE interpretation") in normal case
+    if (list.length) list[0] = list[0].replace(/^([A-Z])([A-Z]+)\b/, (_, a: string, b: string) => a + b.toLowerCase());
+    let note: string | undefined;
+    if (n === 1) {
+      const inv = /<h5>([\s\S]*?)<\/h5>/.exec(page.html);
+      if (!inv) throw new Error("kebra-nagast 1: no opening invocation");
+      note = text(inv[1]);
+    }
+    if (n === 117) {
+      const col = pages.find((p) => p.slug === "colophon");
+      if (!col) throw new Error("kebra-nagast: no colophon");
+      list.push("Colophon", ...paras(col.html, "colophon"));
+    }
+    if (!list.length) throw new Error(`kebra-nagast ${n}: no paragraphs`);
+    await writeChapter("kebra-nagast", "budge-kn", "kebra-nagast", n, numbered(list), note, titleCase(text(head[2].replace(/<a><\/a>\s*<a href="#fn-[^"]*"[^>]*>\d+<\/a>/g, ""))));
+    total += list.length;
+    counts.push(list.length);
+  }
+  report("kebra-nagast", 117, total);
+  console.log(`kebra-nagast  verses per chapter: min ${Math.min(...counts)}, max ${Math.max(...counts)}`);
+}
+
 const ALL: Record<string, () => Promise<unknown>> = {
+  kebraNagast,
   manu,
   kuzari,
   sepherYetzirah,

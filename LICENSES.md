@@ -649,6 +649,15 @@ From Project Gutenberg (read from its mirror).
   to the next). His supplied words in round brackets and his spellings of Sanskrit names are kept; a few slips of
   the transcription are corrected; his introduction and footnotes are left out.
 
+## Kebra Nagast (added Dec 6 2026, `scripts/import-world.ts`)
+
+- **The Queen of Sheba and Her Only Son Menyelek (Kebra Nagast)** — translated by E. A. Wallis Budge (London: the
+  Medici Society, 1922); public domain (published 1922; Budge died 1934), text via sacred-texts.com's transcription
+  (raw copy kept private, git-ignored). Budge's 117 numbered chapters with his chapter titles; verse = paragraph, in
+  order, as he numbers no verses. His supplied words in square brackets, his glosses and spellings are kept; the
+  opening invocation is chapter 1's note and the colophon closes chapter 117. His preface, introduction, plates,
+  footnote marks, index and list of Bible passages are left out.
+
 ## Matthew Henry's Concise Commentary (hidden study page `/commentary`, added Nov 26 2026, `scripts/build-commentary-mhc.mts`)
 
 - **Concise Commentary on the Whole Bible** — Matthew Henry (1662–1714), the one-volume abridgement of his
