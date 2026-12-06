@@ -18,7 +18,8 @@ import { useSync } from "@/lib/sync";
 import { useReaderState } from "./use-reader-state";
 import { PanelHeader } from "./panel-header";
 import { ArticlesStudyTab } from "./articles-study-tab";
-import { SITE_SIDE } from "@/lib/site";
+import { OTHER_NAME, SITE_SIDE } from "@/lib/site";
+import { fromOtherSite, inScope, setStudyScope, useStudyScope } from "@/lib/study-scope";
 
 const TABS: { kind: StudyKind; label: string; Icon: typeof StarIcon; empty: string }[] = [
   { kind: "favorite", label: "Favorites", Icon: StarIcon, empty: "Tap a verse number to add it to your favorites." },
@@ -31,6 +32,9 @@ const TABS: { kind: StudyKind; label: string; Icon: typeof StarIcon; empty: stri
 let lastTab: StudyKind | "articles" = "favorite";
 /** The articles are on Verses Across only (on Library Across /articles goes there). */
 const ARTICLES = SITE_SIDE === "scriptures";
+/** The "this site only" choice's name (hub 3398dc66), and what its empty state says. */
+const OWN_LABEL = SITE_SIDE === "library" ? "Library only" : "Verses Across only";
+const OWN_EMPTY = SITE_SIDE === "library" ? "Nothing from the library yet." : "Nothing from Verses Across yet.";
 type Sort = "new" | "old" | "book";
 let lastView: { religion: string | null; book: string | null; sort: Sort } = { religion: null, book: null, sort: "new" };
 
@@ -44,10 +48,14 @@ const bookName = (i: StudyItem) => findBook(i.work, i.book)?.name ?? i.book;
 
 export function StudyPanel({ onNavigate }: { onNavigate?: () => void }) {
   const extra = useSettings().highlightExtra;
-  const { items, ready } = useStudy();
+  const { items: allItems, ready } = useStudy();
+  // this site's items by default, or everything (hub 3398dc66); an item whose site can't be told counts as both
+  const scope = useStudyScope();
+  const items = useMemo(() => [...allItems.values()].filter((i) => inScope(i.work, scope)), [allItems, scope]);
+  const hasOther = useMemo(() => [...allItems.values()].some((i) => fromOtherSite(i.work)), [allItems]);
   // the filter: the five, the ones added with "+", and any colour a highlight still has after it was taken off the
   // palette (my brother's ticket 74253cbe: a teal highlight stays, so teal stays here too)
-  const used = new Set([...items.values()].flatMap((i) => (i.kind === "highlight" && i.color ? [i.color] : [])));
+  const used = new Set(items.flatMap((i) => (i.kind === "highlight" && i.color ? [i.color] : [])));
   const filterColours = highlightColours([...extra, ...EXTRA_HIGHLIGHTS.map((h) => h.id).filter((id) => used.has(id) && !extra.includes(id))]);
   const [tab, setTab] = useState<StudyKind | "articles">(lastTab);
   const [color, setColor] = useState<string | null>(null);
@@ -62,11 +70,11 @@ export function StudyPanel({ onNavigate }: { onNavigate?: () => void }) {
 
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
-    for (const it of items.values()) c[it.kind] = (c[it.kind] ?? 0) + 1;
+    for (const it of items) c[it.kind] = (c[it.kind] ?? 0) + 1;
     return c;
   }, [items]);
   const inTab = useMemo(
-    () => [...items.values()].filter((i) => i.kind === tab && (tab !== "highlight" || !color || i.color === color)),
+    () => items.filter((i) => i.kind === tab && (tab !== "highlight" || !color || i.color === color)),
     [items, tab, color],
   );
   // Religions and books present in this tab (for the filters), in library order.
@@ -147,6 +155,22 @@ export function StudyPanel({ onNavigate }: { onNavigate?: () => void }) {
           Articles
         </button>}
       </div>
+      {/* Library only / Everything (hub 3398dc66): shown once something from the other site is saved */}
+      {hasOther && (
+        <div role="group" aria-label="Which items to show" className="flex gap-1 px-3 pt-2">
+          {([["site", OWN_LABEL], ["all", "Everything"]] as const).map(([s, label]) => (
+            <button
+              key={s}
+              type="button"
+              aria-pressed={scope === s}
+              onClick={() => setStudyScope(s)}
+              className={`min-h-11 flex-1 rounded-lg border px-3 text-sm ${scope === s ? "border-accent bg-accent-soft font-medium text-accent" : "border-line text-muted hover:bg-raised"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       {tab === "highlight" && (counts.highlight ?? 0) > 0 && (
         <div className="flex flex-wrap items-center gap-1 px-3 pt-2" aria-label="Filter by colour">
           <button type="button" onClick={() => setColor(null)} className={`min-h-9 rounded-full px-3 text-xs ${!color ? "bg-raised font-medium" : "text-muted"}`}>
@@ -216,7 +240,15 @@ export function StudyPanel({ onNavigate }: { onNavigate?: () => void }) {
       <div className="px-2 py-2">
         {tab === "articles" && ARTICLES ? (
           <ArticlesStudyTab onNavigate={onNavigate} />
-        ) : !ready ? null : list.length === 0 ? (
+        ) : !ready ? null : !inTab.length && scope === "site" && [...allItems.values()].some((i) => i.kind === tab) ? (
+          <div className="px-4 py-8 text-center text-sm text-faint">
+            <p>{OWN_EMPTY}</p>
+            <button type="button" onClick={() => setStudyScope("all")} className="mt-3 min-h-11 rounded-lg border border-line px-4 text-ink hover:bg-raised">
+              Show everything?
+            </button>
+            <p className="mt-2 text-xs">Items from {OTHER_NAME} open on {OTHER_NAME}.</p>
+          </div>
+        ) : list.length === 0 ? (
           <p className="px-4 py-8 text-center text-sm text-faint">{inTab.length ? "Nothing matches these filters." : TABS.find((t) => t.kind === tab)!.empty}</p>
         ) : (
           sort === "book" ? (
