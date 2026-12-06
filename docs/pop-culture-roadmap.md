@@ -97,6 +97,8 @@ Graduating one: remove its FounderGate wrapper in src/app/<route>/page.tsx (rend
 from GRADUATING_PAGES to PUBLIC_LAB_PAGES, put its path back in src/lib/helper/paths.ts ALLOWED_PAGES and the helper's
 Study lab line (prompt.ts), take its badges out of RESTING_LAB_BADGES, and update scripts/test-lab-seven.mts.
 
+**One free book link per article (my brother, Dec 6, hub 70070689):** every new article and deep dive carries one line like "Read the book itself, free: *Ben-Hur: A Tale of the Christ* on Library Across." pointing at a public-domain book in our library that the piece is about or leans on most. If the book is public domain but not in the library yet, import it (and get it reviewed) before the piece goes out; if nothing fitting is public domain, say so in the approval ticket instead of forcing a link. Books named in the text also get a `read` link in data/articles/references.json.
+
 **Addresses (my brother, Dec 6, hub 47a4dd8d):** a graduating private-lab page gets a short top-level address like
 `versesacross.com/characters`, and its old private-lab link forwards there.
 
