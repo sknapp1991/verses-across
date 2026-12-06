@@ -45,3 +45,35 @@ export function withUnknownAreas<A extends string>(mine: Record<A, Entries>, rem
   for (const [k, e] of Object.entries(remote ?? {})) if (e && !(k in mine)) out[k] = e;
   return { ...out, ...mine };
 }
+
+/**
+ * Entries that carry their own time inside the value (the private lab's learning-path notes, "lp:n:" keys in the "lab"
+ * area): the area-wide stamp would let an older offline edit beat a newer one, so where both sides hold a different
+ * value, keep the one written later by its own time (on a tie, or with no times, the synced copy, as everywhere).
+ * Changes `merged` in place, stamping the kept value just above both sides so every device takes it.
+ */
+export function resolveByOwnTime(
+  merged: Entries,
+  now: Record<string, string>,
+  remote: Entries | null,
+  match: (k: string) => boolean,
+  timeOf: (v: string) => number,
+): void {
+  for (const [k, e] of Object.entries(remote ?? {})) {
+    if (!match(k) || !e.v || !now[k] || e.v === now[k]) continue;
+    const v = timeOf(now[k]) > timeOf(e.v) ? now[k] : e.v;
+    merged[k] = { at: Math.max(e.at, merged[k]?.at ?? 0) + 1, v };
+  }
+}
+
+/** A learning-path note's own time: the entry is JSON of a string that holds JSON {t, x}; older plain notes have none (0). */
+export function noteTime(v: string): number {
+  try {
+    const inner = JSON.parse(v) as unknown;
+    if (typeof inner !== "string") return 0;
+    const t = (JSON.parse(inner) as { t?: unknown }).t;
+    return typeof t === "number" && isFinite(t) ? t : 0;
+  } catch {
+    return 0;
+  }
+}

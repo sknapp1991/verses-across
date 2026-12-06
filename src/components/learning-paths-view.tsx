@@ -1,7 +1,6 @@
 "use client";
 /**
- * My learning paths (private lab, my brother, hub d5c84c05: his own learning, "to help make focus better"). Pick the
- * paths you're on with a pace and a start date; each shows its current week as a focus card with tick boxes, the
+ * My learning paths (private lab, hub d5c84c05). Pick the paths you're on with a pace and a start date; each shows its current week as a focus card with tick boxes, the
  * week's self-check and a notes box; Today picks 1 to 3 tasks across them so the list never gets long. A streak of
  * weeks, a progress ring per path, the full path with stages, weeks and free materials, four badges, and a form to add
  * a path of your own.
@@ -14,6 +13,11 @@ import { LAB_EVENT, readEarned, rememberEarned, setLabEntries } from "@/lib/lab-
 import {
   KEYS,
   LEARNING_BADGES,
+  LIMITS,
+  clampWeeks,
+  noteText,
+  noteValue,
+  toBlocks,
   PACES,
   PATHS,
   badgesMet,
@@ -98,9 +102,9 @@ function Tick({ on, onChange, children }: { on: boolean; onChange: () => void; c
 }
 
 /** A week's notes: saved as you pause typing and when you leave the box. */
-function NoteBox({ value, onSave, label }: { value: string; onSave: (v: string) => void; label: string }) {
+function NoteBox({ value, onSave, label }: { value: string; onSave: (v: string) => boolean; label: string }) {
   const [text, setText] = useState(value);
-  const [saved, setSaved] = useState(true);
+  const [status, setStatus] = useState<"saved" | "saving" | "failed">("saved");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const latest = useRef({ text, value, onSave });
   useEffect(() => {
@@ -110,14 +114,13 @@ function NoteBox({ value, onSave, label }: { value: string; onSave: (v: string) 
   const [shown, setShown] = useState(value);
   if (value !== shown) {
     setShown(value);
-    if (saved) setText(value);
+    if (status === "saved") setText(value);
   }
   const save = () => {
     if (timer.current) clearTimeout(timer.current);
     timer.current = null;
     const { text: t, value: v, onSave: f } = latest.current;
-    if (t !== v) f(t);
-    setSaved(true);
+    setStatus(t === v || f(t) ? "saved" : "failed");
   };
   useEffect(
     () => () => {
@@ -137,18 +140,25 @@ function NoteBox({ value, onSave, label }: { value: string; onSave: (v: string) 
           value={text}
           onChange={(e) => {
             setText(e.target.value);
-            setSaved(false);
+            setStatus("saving");
             if (timer.current) clearTimeout(timer.current);
             timer.current = setTimeout(save, 900);
           }}
           onBlur={save}
           rows={3}
+          maxLength={LIMITS.noteChars}
           className="mt-1 block w-full rounded-xl border border-line bg-paper p-3 text-base text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
           placeholder="What went well, what was hard, what to try next…"
         />
       </label>
       <p className="text-xs text-faint" aria-live="polite">
-        {saved ? (text ? "Saved on this device (and synced if sync is on)." : "") : "Saving…"}
+        {status === "failed"
+          ? "Couldn't save on this device (private browsing, or storage full). Copy your note somewhere safe."
+          : status === "saving"
+            ? "Saving…"
+            : text
+              ? "Saved on this device (and synced if sync is on)."
+              : ""}
       </p>
     </div>
   );
@@ -176,7 +186,7 @@ function WeekBody({ p, r, store, today }: { p: LearningPath; r: WeekRef; store: 
         <span className="font-semibold">Self-check: </span>
         {r.week.check}
       </p>
-      <NoteBox key={nk} value={store[nk] ?? ""} onSave={(v) => setLabEntries({ [nk]: v.trim() ? v : null })} label={`Notes for week ${r.n + 1}`} />
+      <NoteBox key={nk} value={noteText(store[nk])} onSave={(v) => setLabEntries({ [nk]: v.trim() ? noteValue(v) : null })} label={`Notes for week ${r.n + 1}`} />
     </div>
   );
 }
@@ -243,7 +253,7 @@ function StartForm({ p, today, onDone, current }: { p: LearningPath; today: stri
 function OwnForm({ today, onDone }: { today: string; onDone: (id: string) => void }) {
   const [name, setName] = useState("");
   const [goal, setGoal] = useState("");
-  const [weeks, setWeeks] = useState(4);
+  const [weeks, setWeeks] = useState("4");
   const [tasks, setTasks] = useState("");
   const [err, setErr] = useState("");
   return (
@@ -251,21 +261,17 @@ function OwnForm({ today, onDone }: { today: string; onDone: (id: string) => voi
       className="space-y-3"
       onSubmit={(e) => {
         e.preventDefault();
-        const blocks = tasks
-          .split(/\n\s*\n/)
-          .map((b) => b.split("\n").map((t) => t.trim()).filter(Boolean))
-          .filter((b) => b.length);
+        const blocks = toBlocks(tasks);
         if (!name.trim()) return setErr("Give the path a name.");
         if (!blocks.length) return setErr("Add at least one task.");
-        const n = Math.max(1, Math.min(52, Math.round(weeks) || 1));
         // one block repeats every week; several blocks are the weeks in order (the last one repeats if there are fewer)
-        const list: string[][] = [];
-        for (let i = 0; i < n; i++) list.push(blocks[Math.min(i, blocks.length - 1)]);
+        const n = clampWeeks(weeks);
         const id = `own-${Date.now().toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`;
-        setLabEntries({
-          [KEYS.own(id)]: JSON.stringify({ name: name.trim().slice(0, 80), goal: goal.trim().slice(0, 300), weeks: list }),
+        const ok = setLabEntries({
+          [KEYS.own(id)]: JSON.stringify({ name: name.trim().slice(0, LIMITS.nameChars), goal: goal.trim().slice(0, LIMITS.goalChars), n, blocks: blocks.slice(0, n) }),
           [KEYS.on(id)]: JSON.stringify({ pace: "standard", start: today }),
         });
+        if (!ok) return setErr("Couldn't save on this device (private browsing, or storage full).");
         setName("");
         setGoal("");
         setTasks("");
@@ -275,15 +281,15 @@ function OwnForm({ today, onDone }: { today: string; onDone: (id: string) => voi
     >
       <label className="block text-sm font-medium text-muted">
         Name
-        <input value={name} onChange={(e) => setName(e.target.value)} className={`${input} mt-1`} maxLength={80} placeholder="e.g. Sourdough baking" />
+        <input value={name} onChange={(e) => setName(e.target.value)} className={`${input} mt-1`} maxLength={LIMITS.nameChars} placeholder="e.g. Sourdough baking" />
       </label>
       <label className="block text-sm font-medium text-muted">
         Goal
-        <input value={goal} onChange={(e) => setGoal(e.target.value)} className={`${input} mt-1`} maxLength={300} placeholder="What you want to be able to do at the end" />
+        <input value={goal} onChange={(e) => setGoal(e.target.value)} className={`${input} mt-1`} maxLength={LIMITS.goalChars} placeholder="What you want to be able to do at the end" />
       </label>
       <label className="block text-sm font-medium text-muted">
         Weeks
-        <input type="number" min={1} max={52} value={weeks} onChange={(e) => setWeeks(Number(e.target.value))} className={`${input} mt-1 max-w-[8rem]`} />
+        <input type="number" inputMode="numeric" min={1} max={LIMITS.ownWeeks} value={weeks} onChange={(e) => setWeeks(e.target.value)} className={`${input} mt-1 max-w-[8rem]`} />
       </label>
       <label className="block text-sm font-medium text-muted">
         Tasks, one per line
@@ -294,7 +300,7 @@ function OwnForm({ today, onDone }: { today: string; onDone: (id: string) => voi
           className="mt-1 block w-full rounded-xl border border-line bg-paper p-3 text-base text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
           placeholder={"Bake one loaf, timing each step (3 hours)\nRead about hydration (20 minutes)"}
         />
-        <span className="mt-1 block text-xs text-faint">One list repeats every week. For different weeks, leave a blank line between each week&rsquo;s tasks.</span>
+        <span className="mt-1 block text-xs text-faint">One list repeats every week. For different weeks, leave a blank line between each week&rsquo;s tasks. Up to {LIMITS.ownTasks} tasks a week, {LIMITS.taskChars} characters each.</span>
       </label>
       {err && (
         <p className="text-sm text-accent-text" role="alert">
@@ -312,7 +318,20 @@ function OwnForm({ today, onDone }: { today: string; onDone: (id: string) => voi
 
 export function LearningPathsView() {
   const store = useStore();
-  const [today] = useState(() => ymd(new Date()));
+  const [today, setToday] = useState(() => ymd(new Date()));
+  // a new day while the page stays open (or comes back from the background)
+  useEffect(() => {
+    const check = () => setToday(ymd(new Date()));
+    const onVis = () => document.visibilityState === "visible" && check();
+    document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("focus", check);
+    const id = window.setInterval(check, 60_000);
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("focus", check);
+      window.clearInterval(id);
+    };
+  }, []);
   const [open, setOpen] = useState<string | null>(null);
   const [starting, setStarting] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
@@ -322,7 +341,7 @@ export function LearningPathsView() {
   const mine = useMemo(() => all.filter((p) => !!enrolmentOf(store, p.id)), [all, store]);
   const n = Math.max(1, Math.min(3, Number(store[KEYS.today]) || 2));
   const picks = useMemo(() => todayPicks(store, mine, today, n), [store, mine, today, n]);
-  const streak = useMemo(() => streaks(store, today), [store, today]);
+  const streak = useMemo(() => streaks(store, today, all), [store, today, all]);
 
   // remember a badge once met (kept and synced with the lab's badges, even if ticks are cleared later)
   useEffect(() => {
@@ -485,6 +504,7 @@ export function LearningPathsView() {
                 {openP.goal}
               </p>
             )}
+            {openP.notice && <p className="text-sm text-muted">{openP.notice}</p>}
             {openP.materials.length > 0 && (
               <details className="rounded-xl border border-line bg-paper p-3">
                 <summary className="min-h-11 cursor-pointer py-2 font-medium text-ink">Free materials ({openP.materials.length})</summary>
@@ -558,6 +578,7 @@ export function LearningPathsView() {
                         {p.own && <span className="ml-2 rounded-full border border-line px-2 py-0.5 text-xs font-medium text-muted">Yours</span>}
                       </h3>
                       {p.goal && <p className="text-sm text-muted">{p.goal}</p>}
+                      {p.notice && <p className="text-xs text-faint">{p.notice}</p>}
                       <p className="text-xs text-faint">
                         {p.stages.length > 1 ? `${p.stages.length} stages, ` : ""}
                         {weeks} week{weeks > 1 ? "s" : ""} at the standard pace

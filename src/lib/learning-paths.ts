@@ -1,7 +1,6 @@
 /**
- * My learning paths (private lab, my brother, hub d5c84c05: "to help make focus better"). Plain data and small pure
- * helpers, read only by the private page (src/components/learning-paths-view.tsx, loaded after the Founder gate), so
- * none of it reaches a public bundle. The seed of a possible EducationAcross later; for now private.
+ * My learning paths (private lab, hub d5c84c05). Plain data and small pure helpers, read only by the private page
+ * (src/components/learning-paths-view.tsx, loaded after the Founder gate), so none of it reaches a public bundle.
  *
  * A path has a goal, stages, weeks and 3-6 concrete tasks a week, each saying what to do and for about how long, plus a
  * weekly self-check. Tasks are written as a number of sessions, so the pace can change: Standard spreads one week of
@@ -9,6 +8,7 @@
  *
  * Materials are free and legal only, linked (never copied): public-domain books, open courses, government guides.
  * Each link was opened before it went in (Dec 6, 2026); a few sites refuse scripted checks and are known homepages.
+ * Paths on money, tax or property carry a one-line `notice` (general information, not advice).
  *
  * Progress lives in the lab's earned store (lab-badges.ts va-lab-earned:v1, synced entry by entry as the "lab" area),
  * as plain string values under "lp:" keys, so older clients carry them as they are (the same way they carry the
@@ -31,6 +31,8 @@ export type LearningPath = {
   suggested?: boolean;
   /** a path made on this page ("Add your own path") */
   own?: boolean;
+  /** a short line shown with the path (general information, not advice) */
+  notice?: string;
   materials: Material[];
   stages: Stage[];
 };
@@ -46,6 +48,8 @@ export const calendarWeeks = (n: number, pace: Pace) => Math.max(1, Math.ceil((n
 /* ---------------- the paths ---------------- */
 
 const W = (title: string, tasks: string[], check: string): Week => ({ title, tasks, check });
+
+const NOT_ADVICE = "General information, not tax, legal or financial advice; rules vary by state.";
 
 const LT = { title: "Language Transfer", url: "https://www.languagetransfer.org/", why: "Free audio courses that teach you to build sentences by thinking them through, not by memorising lists." };
 const GUT = { title: "Project Gutenberg", url: "https://www.gutenberg.org/", why: "Free public-domain books, the classics included; search by title or author." };
@@ -272,7 +276,7 @@ export const PATHS: LearningPath[] = [
             "musictheory.net lessons on triads and chord inversions (25 minutes).",
           ], "Can you play I, IV and V in C, G and F without looking for the notes?"),
           W("A first classical piece", [
-            "Download the Minuet in G (BWV Anh. 114) from the Anna Magdalena Bach Notebook on IMSLP; learn bars 1 to 8, hands separately, then together, slowly (5 sessions of 15 minutes).",
+            "Download the Minuet in G (BWV Anh. 114) by Christian Petzold (long credited to Bach), from the Anna Magdalena Bach Notebook on IMSLP; learn bars 1 to 8, hands separately, then together, slowly (5 sessions of 15 minutes).",
             "Count aloud while playing, at a speed where you make no mistakes, then raise it a little.",
             "Play your scales (C, G, F) hands together, one octave (3 sessions of 5 minutes).",
             "Listen to two recordings of the Minuet and notice where the players shape the phrases (15 minutes).",
@@ -507,7 +511,7 @@ export const PATHS: LearningPath[] = [
     area: "hands",
     goal: "Work safely, understand wood, sharpen and use a few basic tools, cut good joints, and build a cutting board, a small box and a simple stool.",
     materials: [
-      { title: "Wood Handbook (US Forest Products Laboratory)", url: "https://research.fs.usda.gov/treesearch/37440", why: "The free standard reference on how wood behaves: grain, moisture, movement, strength and glues (2010 edition, free PDF)." },
+      { title: "Wood Handbook (US Forest Products Laboratory)", url: "https://research.fs.usda.gov/treesearch/62200", why: "The free standard reference on how wood behaves: grain, moisture, movement, strength and glues (2021 edition, FPL-GTR-282, free PDF)." },
       { title: "Paul Sellers' blog", url: "https://paulsellers.com/", why: "Free, plain hand-tool lessons: sharpening, sawing, planing and simple joints." },
       { ...GUT, why: "Old public-domain woodworking books (search 'woodwork' or 'carpentry'); good for joinery drawings." },
       { title: "Khan Academy", url: "https://www.khanacademy.org/", why: "Free refreshers on measuring, fractions and geometry if the math gets rusty." },
@@ -576,7 +580,7 @@ export const PATHS: LearningPath[] = [
           ], "Does the stool sit flat on the floor without rocking?"),
           W("Finishing and the next step", [
             "Level the legs if needed, sand and soften every edge (1 hour).",
-            "Apply a finish (oil, or a wipe-on varnish for wear), at least 2 coats with light sanding between (3 short sessions).",
+            "Apply a finish (oil, or a wipe-on varnish for wear), at least 2 coats with light sanding between (3 short sessions). Rags with drying oil or oil-based finish can catch fire on their own as they dry: lay them flat outdoors to dry, or keep them in a closed metal can filled with water.",
             "Stand on it, use it, and write down 3 things you'd do differently next time (15 minutes).",
             "Pick your next project (a shelf, a small table, a tool tote) and draw it (30 minutes).",
           ], "What did the stool teach you that the box didn't?"),
@@ -590,6 +594,7 @@ export const PATHS: LearningPath[] = [
     icon: "🏠",
     area: "project",
     goal: "A short project path: price it well, get it ready, choose how to sell, and get to closing with the paperwork and taxes understood.",
+    notice: NOT_ADVICE,
     materials: [
       { title: "IRS Publication 523: Selling Your Home", url: "https://www.irs.gov/publications/p523", why: "The official guide to tax on a home sale, including the exclusion of up to $250,000 of gain ($500,000 for most married couples filing jointly) if you qualify." },
       { title: "EPA: Real estate disclosures about lead", url: "https://www.epa.gov/lead/real-estate-disclosure", why: "What a seller must disclose for homes built before 1978." },
@@ -776,6 +781,7 @@ export const PATHS: LearningPath[] = [
     area: "life",
     suggested: true,
     goal: "Know where your money goes, have a simple budget and a starter emergency fund, a plan for any debt, and a first understanding of saving for later.",
+    notice: NOT_ADVICE,
     materials: [
       { title: "Khan Academy: Personal finance", url: "https://www.khanacademy.org/college-careers-more/personal-finance", why: "Free short lessons on budgeting, saving, credit, debt and investing." },
       { title: "Consumer Financial Protection Bureau", url: "https://www.consumerfinance.gov/", why: "Plain, free guides on credit reports, debt collection, loans and budgeting tools." },
@@ -851,7 +857,47 @@ export const KEYS = {
 export const isLearningKey = (k: string) => k.indexOf("lp:") === 0;
 
 export type Enrolment = { pace: Pace; start: string };
-export type OwnPath = { name: string; goal: string; weeks: string[][] };
+/**
+ * A path made on this page: `blocks` are the weeks' task lists in order, the last one repeating up to `n` weeks (so a
+ * list that repeats every week is stored once). Older entries (first version) had `weeks`, one list per week.
+ */
+export type OwnPath = { name: string; goal: string; n: number; blocks: string[][] };
+/** Size caps (the store syncs whole entries, so keep them small). */
+export const LIMITS = { noteChars: 4000, ownWeeks: 52, ownTasks: 12, taskChars: 200, nameChars: 80, goalChars: 300 } as const;
+
+/** Tasks as typed (a blank line starts the next week) to blocks within the caps. */
+export function toBlocks(text: string): string[][] {
+  return text
+    .split(/\n\s*\n/)
+    .map((b) =>
+      b
+        .split("\n")
+        .map((t) => t.trim().slice(0, LIMITS.taskChars))
+        .filter(Boolean)
+        .slice(0, LIMITS.ownTasks),
+    )
+    .filter((b) => b.length)
+    .slice(0, LIMITS.ownWeeks);
+}
+/** A weeks count from a form field: whole, 1 to 52 (1 when empty or not a number). */
+export const clampWeeks = (v: unknown) => {
+  const n = Math.round(Number(v));
+  return isFinite(n) && n >= 1 ? Math.min(LIMITS.ownWeeks, n) : 1;
+};
+
+/** A week's note as stored: a JSON string {t: when written, x: the text}, so sync keeps the later-written one. */
+export const noteValue = (text: string, t = Date.now()) => JSON.stringify({ t, x: text.slice(0, LIMITS.noteChars) });
+/** A stored note's text (older plain-text notes read as they are). */
+export function noteText(raw: string | undefined): string {
+  if (!raw) return "";
+  try {
+    const o = JSON.parse(raw) as { x?: unknown };
+    if (o && typeof o === "object" && typeof o.x === "string") return o.x;
+  } catch {
+    /* a plain note */
+  }
+  return raw;
+}
 
 const parse = <T,>(s: string | undefined): T | null => {
   try {
@@ -872,10 +918,18 @@ export function ownPaths(store: Record<string, string>): LearningPath[] {
   const out: LearningPath[] = [];
   for (const k of Object.keys(store)) {
     if (k.indexOf("lp:own:") !== 0) continue;
-    const o = parse<Partial<OwnPath>>(store[k]);
-    if (!o || typeof o.name !== "string" || !Array.isArray(o.weeks)) continue;
-    const weeks = o.weeks.filter((w) => Array.isArray(w)).map((w, i) => W(`Week ${i + 1}`, w.filter((t) => typeof t === "string" && !!t.trim()), "How did this week go? What will you keep or change?"));
-    if (!weeks.length) continue;
+    const o = parse<Partial<OwnPath> & { weeks?: unknown }>(store[k]);
+    if (!o || typeof o.name !== "string") continue;
+    const clean = (list: unknown): string[][] =>
+      (Array.isArray(list) ? list : [])
+        .map((w) => (Array.isArray(w) ? w.filter((t): t is string => typeof t === "string" && !!t.trim()).slice(0, LIMITS.ownTasks) : []))
+        .filter((w) => w.length);
+    // new form: blocks + n (the last block repeats); first-version form: one list per week
+    const blocks = clean(o.blocks ?? o.weeks);
+    if (!blocks.length) continue;
+    const n = Array.isArray(o.blocks) ? clampWeeks(o.n) : Math.min(blocks.length, LIMITS.ownWeeks);
+    const weeks: Week[] = [];
+    for (let i = 0; i < n; i++) weeks.push(W(`Week ${i + 1}`, blocks[Math.min(i, blocks.length - 1)], "How did this week go? What will you keep or change?"));
     out.push({ id: k.slice("lp:own:".length), name: o.name, icon: "🌱", area: "life", goal: typeof o.goal === "string" ? o.goal : "", own: true, materials: [], stages: [{ title: "Your plan", weeks }] });
   }
   return out.sort((a, b) => a.name.localeCompare(b.name));
@@ -933,9 +987,12 @@ const weekOfDay = (d: number) => Math.floor((d + 3) / 7);
  * Weeks in a row with at least one task ticked, ending this week (or last week, if nothing is ticked yet this week),
  * and the best run ever.
  */
-export function streaks(store: Record<string, string>, today: string): { current: number; best: number } {
+export function streaks(store: Record<string, string>, today: string, paths: LearningPath[]): { current: number; best: number } {
+  // only ticks of tasks that still exist (a deleted path's leftovers don't count)
+  const valid = new Set<string>();
+  for (const p of paths) for (const r of weeksOf(p)) r.week.tasks.forEach((_, t) => valid.add(KEYS.tick(p.id, r.s, r.w, t)));
   const weeks = new Set<number>();
-  for (const [k, v] of Object.entries(store)) if (k.indexOf("lp:t:") === 0) {
+  for (const [k, v] of Object.entries(store)) if (valid.has(k)) {
     const d = dayNumber(v);
     if (isFinite(d)) weeks.add(weekOfDay(d));
   }
@@ -983,7 +1040,7 @@ export function badgesMet(store: Record<string, string>, paths: LearningPath[], 
   }
   const out: string[] = [];
   if (week) out.push("learn-first-week");
-  if (streaks(store, today).best >= 4) out.push("learn-four-weeks");
+  if (streaks(store, today, paths).best >= 4) out.push("learn-four-weeks");
   if (stage) out.push("learn-stage");
   if (whole) out.push("learn-path");
   return out;

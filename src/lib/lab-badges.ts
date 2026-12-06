@@ -99,14 +99,17 @@ export function readEarned(): Record<string, string> {
   for (const [k, v] of Object.entries(e)) if (typeof v === "string") out[k] = v;
   return out;
 }
-function writeEarned(e: Record<string, string>, fromSync = false) {
+/** Saves the store; false when the device refused (private mode, or storage full). */
+function writeEarned(e: Record<string, string>, fromSync = false): boolean {
+  let ok = true;
   try {
     localStorage.setItem(LAB_EARNED, JSON.stringify(e));
   } catch {
-    /* private mode */
+    ok = false; /* private mode, or full */
   }
-  if (!fromSync) touch("lab");
+  if (!fromSync && ok) touch("lab");
   if (typeof window !== "undefined") window.dispatchEvent(new Event(LAB_EVENT));
+  return ok;
 }
 /** The earned badges as synced from another device (sync.ts). */
 export const setEarnedFromSync = (e: Record<string, string>) => writeEarned(e, true);
@@ -130,8 +133,9 @@ export function rememberEarned(ids: string[]) {
  * Set or remove other entries kept in the same store (the private lab's learning paths, learning-paths.ts: keys "lp:…",
  * values plain strings), so they sync with the lab's entry by entry; older clients keep string values whatever the id,
  * just as they carry the Articles' badge ids. `null` removes an entry (sync then carries the removal).
+ * Returns false if the device couldn't save it.
  */
-export function setLabEntries(changes: Record<string, string | null>) {
+export function setLabEntries(changes: Record<string, string | null>): boolean {
   const e = readEarned();
   let changed = false;
   for (const [k, v] of Object.entries(changes)) {
@@ -145,7 +149,7 @@ export function setLabEntries(changes: Record<string, string | null>) {
       changed = true;
     }
   }
-  if (changed) writeEarned(e);
+  return changed ? writeEarned(e) : true;
 }
 
 const today = () => {

@@ -26,7 +26,7 @@ import { deriveKeys, newCode, normalizeCode, open, seal, type CodeKeys } from ".
 import { getSettings, SYNCED_SETTINGS, updateSettings, type Settings } from "./settings";
 import { cleanChoice } from "./my-scriptures";
 import { onLocalChange, stampOf } from "./stamps";
-import { mergeEntries, TOMBSTONE_DAYS, withUnknownAreas, type Entries } from "./sync-merge";
+import { mergeEntries, noteTime, resolveByOwnTime, TOMBSTONE_DAYS, withUnknownAreas, type Entries } from "./sync-merge";
 import { allItems, getDeleted, mergeFromSync, onStudyChange, type StudyItem } from "./study";
 import { toast } from "./ui-store";
 import { isPrivate, PrivateModeError } from "./privacy";
@@ -277,6 +277,8 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
       if (typeof a !== "string" || typeof b !== "string") continue;
       merged[k] = { at: Math.max(e.at, merged[k]?.at ?? 0) + 1, v: JSON.stringify(a.includes(b) ? a : b.includes(a) ? b : b + "\n\n" + a) };
     }
+  // the private lab's learning-path notes carry their own time: the later-written note wins, not the later sync
+  if (area === "lab") resolveByOwnTime(merged, now, remote, (k) => k.startsWith("lp:n:"), noteTime);
 
   const changed = Object.keys(merged).some((k) => (merged[k].v ?? undefined) !== now[k]);
   if (changed) {

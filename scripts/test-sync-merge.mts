@@ -1,7 +1,7 @@
 // Checks for src/lib/sync-merge.ts (sync's entry-by-entry merge), above all that highlights ("marks", an area of
 // their own) survive a device still on an older version that doesn't know them.
 // Run: npx tsx scripts/test-sync-merge.mts
-import { mergeEntries, TOMBSTONE_DAYS, withUnknownAreas, type Entries } from "../src/lib/sync-merge";
+import { mergeEntries, noteTime, resolveByOwnTime, TOMBSTONE_DAYS, withUnknownAreas, type Entries } from "../src/lib/sync-merge";
 let pass = 0, fail = 0;
 const check = (name: string, got: unknown, want: unknown) => {
   const g = JSON.stringify(got), w = JSON.stringify(want);
@@ -55,6 +55,36 @@ for (const [name, up] of [["an old build's upload", oldUploadPre], ["a pass-thro
 }
 // 5. a second new device that never had the highlight gets it from the pass-through upload
 check("a second new device receives it", mergeEntries({}, oldUploadNew.marks, {}, { stamp: 0 })["worship/x"]?.v, mark(60));
+
+/* learning-path notes ("lp:n:" in the lab area) keep their own time */
+const note = (t: number, x: string) => JSON.stringify(JSON.stringify({ t, x }));
+const K = "lp:n:spanish:0.1";
+check("a note's own time is read", noteTime(note(123, "hola")), 123);
+check("an older plain note has no time", noteTime(JSON.stringify("plain")), 0);
+// device A wrote its note at 100 while offline, then ticked something at 300 (the area stamp); device B wrote at 200
+{
+  const now = { [K]: note(100, "old offline note") };
+  const remote: Entries = { [K]: { at: 200, v: note(200, "newer note") } };
+  const merged = mergeEntries(now, remote, {}, { stamp: 300 });
+  check("the area stamp alone would keep the older note", merged[K].v, note(100, "old offline note"));
+  resolveByOwnTime(merged, now, remote, (k) => k.startsWith("lp:n:"), noteTime);
+  check("by its own time the newer note wins", merged[K].v, note(200, "newer note"));
+  check("and is stamped above both sides", merged[K].at, 301);
+}
+{
+  const now = { [K]: note(500, "newest here") };
+  const remote: Entries = { [K]: { at: 400, v: note(400, "older there") } };
+  const merged = mergeEntries(now, remote, {}, { stamp: 450 });
+  resolveByOwnTime(merged, now, remote, (k) => k.startsWith("lp:n:"), noteTime);
+  check("a newer local note stays", merged[K].v, note(500, "newest here"));
+}
+{
+  const now = { "lp:t:spanish:0.0.0": JSON.stringify("2026-12-06") };
+  const remote: Entries = { "lp:t:spanish:0.0.0": { at: 900, v: JSON.stringify("2026-12-05") } };
+  const merged = mergeEntries(now, remote, {}, { stamp: 100 });
+  resolveByOwnTime(merged, now, remote, (k) => k.startsWith("lp:n:"), noteTime);
+  check("other keys keep the plain merge", merged["lp:t:spanish:0.0.0"].v, JSON.stringify("2026-12-05"));
+}
 
 console.log(`${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

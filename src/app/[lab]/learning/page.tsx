@@ -4,7 +4,7 @@ import { SITE_SIDE } from "@/lib/site";
 import { PRIVATE_LAB_SEGMENT } from "@/lib/private-lab";
 import { FounderGate } from "@/components/founder-gate";
 
-/** My learning paths in the private lab (my brother, hub d5c84c05; src/app/[lab]/page.tsx explains the address and the gate). */
+/** My learning paths in the private lab (hub d5c84c05; src/app/[lab]/page.tsx explains the address and the gate). */
 export const metadata: Metadata = {
   title: "Private",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
