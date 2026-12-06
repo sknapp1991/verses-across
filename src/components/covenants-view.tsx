@@ -29,6 +29,7 @@ import {
   type Row,
   type View,
 } from "@/lib/covenants";
+import { RefText, foundRef, LAB_REF_CLASS, RefLink as VerseLink } from "./ref-link";
 import { LabTopBar } from "./lab-top-bar";
 
 const hebrewFont = { fontFamily: "var(--font-hebrew), 'SBL Hebrew', serif" };
@@ -36,12 +37,16 @@ const greekFont = { fontFamily: "var(--font-greek), var(--font-serif)" };
 
 /* ---------------- small pieces ---------------- */
 
+/** A reference: hover (or tap on a phone) shows the verse in a card; click opens it in the reader. */
 function RefLink({ r }: { r: Ref }) {
-  return (
-    <Link href={refHref(r)} className="whitespace-nowrap text-accent hover:underline">
-      {refLabel(r)}
-    </Link>
-  );
+  const p = parseRef(r);
+  if (!p)
+    return (
+      <Link href={refHref(r)} className={LAB_REF_CLASS}>
+        {refLabel(r)}
+      </Link>
+    );
+  return <VerseLink r={foundRef(p, refLabel(r))} className={LAB_REF_CLASS} />;
 }
 
 function Refs({ refs }: { refs?: Ref[] }) {
@@ -63,7 +68,7 @@ function Refs({ refs }: { refs?: Ref[] }) {
 
 const LineText = ({ l }: { l: Line }) => (
   <>
-    {l.t}
+    <RefText text={l.t} />
     <Refs refs={l.refs} />
   </>
 );
@@ -121,7 +126,7 @@ function Views({ title, views }: { title: string; views?: View[] }) {
       <ul className="space-y-1.5">
         {views.map((v) => (
           <li key={v.who + v.t.slice(0, 20)} className="text-sm text-muted">
-            <span className="font-semibold text-ink">{v.who}:</span> {v.t}
+            <span className="font-semibold text-ink">{v.who}:</span> <RefText text={v.t} />
             <Refs refs={v.refs} />
           </li>
         ))}
@@ -283,7 +288,7 @@ function CovenantCard({ c, open, onToggle }: { c: Covenant; open: boolean; onTog
             <ul className="space-y-1">
               {c.passages.map((p) => (
                 <li key={p.ref}>
-                  <RefLink r={p.ref} /> <span className="text-muted">{p.note}</span>
+                  <RefLink r={p.ref} /> <span className="text-muted"><RefText text={p.note} /></span>
                 </li>
               ))}
             </ul>
@@ -317,7 +322,7 @@ function RowList({ rows }: { rows: Row[] }) {
         <li key={r.name} className="rounded-xl border border-line bg-panel p-3">
           <p className="font-semibold text-ink">{r.name}</p>
           <p className="text-sm text-muted">
-            {r.t}
+            <RefText text={r.t} />
             <Refs refs={r.refs} />
           </p>
         </li>
@@ -338,7 +343,7 @@ function MomentList({ items }: { items: Moment[] }) {
             </span>
           </p>
           <p className="text-sm text-muted">
-            {m.t}
+            <RefText text={m.t} />
             <Refs refs={m.more} />
           </p>
         </li>
@@ -512,7 +517,7 @@ export function CovenantsView() {
         </Section>
 
         <Section id="treaty" title="The ancient Near Eastern treaty form">
-          <p className="text-muted">{TREATY.intro}</p>
+          <p className="text-muted"><RefText text={TREATY.intro} /></p>
           <div className="space-y-2">
             {TREATY.parts.map((p, i) => (
               <div key={p.name} className="rounded-xl border border-line bg-panel p-3">
@@ -533,7 +538,7 @@ export function CovenantsView() {
               </div>
             ))}
           </div>
-          <p className="text-sm text-muted">{TREATY.note}</p>
+          <p className="text-sm text-muted"><RefText text={TREATY.note} /></p>
         </Section>
 
         <Section id="words" title="Hebrew and Greek words" intro="Tap a word to follow it through the whole Bible in Word journeys. Counts are from the site's Strong's data.">
@@ -560,7 +565,7 @@ export function CovenantsView() {
                   {w.count ? ` · about ${w.count} times` : ""}
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  {w.t}
+                  <RefText text={w.t} />
                   <Refs refs={w.refs} />
                 </p>
               </li>
@@ -577,7 +582,7 @@ export function CovenantsView() {
                   <span className="font-semibold text-ink">{w.word}</span>
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  {w.t}
+                  <RefText text={w.t} />
                   <Refs refs={w.refs} />
                 </p>
               </li>

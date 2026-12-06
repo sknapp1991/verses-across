@@ -36,6 +36,7 @@ import {
   type Ref,
   type View,
 } from "@/lib/battles";
+import { RefText, foundRef, LAB_REF_CLASS, RefLink as VerseLink } from "./ref-link";
 import { MapView, fitBox, loadJson, type Box, type MapApi, type MapDot } from "./time-and-place-map";
 import { LabTopBar } from "./lab-top-bar";
 
@@ -46,12 +47,16 @@ const yr = (y: number) => (y < 0 ? `${-y} BCE` : `${y} CE`);
 
 /* ---------------- small pieces ---------------- */
 
+/** A reference: hover (or tap on a phone) shows the verse in a card; click opens it in the reader. */
 function RefLink({ r }: { r: Ref }) {
-  return (
-    <Link href={refHref(r)} className="whitespace-nowrap text-accent hover:underline">
-      {refLabel(r)}
-    </Link>
-  );
+  const p = parseRef(r);
+  if (!p)
+    return (
+      <Link href={refHref(r)} className={LAB_REF_CLASS}>
+        {refLabel(r)}
+      </Link>
+    );
+  return <VerseLink r={foundRef(p, refLabel(r))} className={LAB_REF_CLASS} />;
 }
 
 function Refs({ refs }: { refs?: Ref[] }) {
@@ -76,7 +81,7 @@ function Lines({ lines }: { lines: Line[] }) {
     <ul className="list-disc space-y-2 pl-5 text-sm text-ink">
       {lines.map((l) => (
         <li key={l.t}>
-          {l.t}
+          <RefText text={l.t} />
           <Refs refs={l.refs} />
         </li>
       ))}
@@ -127,9 +132,7 @@ function KeyVerse({ r }: { r: Ref }) {
     <blockquote className="rounded-xl border-l-4 border-accent bg-raised px-4 py-3">
       <p className="font-serif text-ink">{text ?? "…"}</p>
       <p className="mt-1 text-sm">
-        <Link href={refHref(r)} className="text-accent hover:underline">
-          {label}
-        </Link>{" "}
+        <VerseLink r={foundRef(first, label)} className="text-accent hover:underline" />{" "}
         <span className="text-faint">KJV</span>
       </p>
     </blockquote>
@@ -141,7 +144,7 @@ function Views({ views }: { views: View[] }) {
     <ul className="space-y-2">
       {views.map((v) => (
         <li key={v.who} className="text-sm text-muted">
-          <span className="font-semibold text-ink">{v.who}:</span> {v.t}
+          <span className="font-semibold text-ink">{v.who}:</span> <RefText text={v.t} />
           <Refs refs={v.refs} />
         </li>
       ))}
@@ -450,7 +453,7 @@ function BattleCard({ b, open, onToggle }: { b: Battle; open: boolean; onToggle:
       {open && (
         <div className="space-y-3 border-t border-line p-3">
           {key && parseRef(key).work === "bible" && <KeyVerse r={key} />}
-          <p className="text-sm text-ink">{b.t}</p>
+          <p className="text-sm text-ink"><RefText text={b.t} /></p>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="When">{b.date}</Field>
             <Field label="Where">{b.where}</Field>
@@ -693,7 +696,7 @@ export function BattlesView() {
                   {w.hebrew && <span className="text-sm italic text-muted">{w.hebrew}</span>}
                 </p>
                 <p className="text-sm text-ink">
-                  {w.t}
+                  <RefText text={w.t} />
                   <Refs refs={w.refs} />
                 </p>
                 {w.finds && (
@@ -712,7 +715,7 @@ export function BattlesView() {
               <li key={a.id} className="space-y-1 rounded-xl border border-line bg-panel p-3">
                 <p className="font-serif text-lg font-semibold text-ink">{a.name}</p>
                 <p className="text-sm text-ink">
-                  {a.t}
+                  <RefText text={a.t} />
                   <Refs refs={a.refs} />
                 </p>
                 <p className="text-xs text-faint">
@@ -740,7 +743,7 @@ export function BattlesView() {
               <li key={l.name} className="rounded-xl border border-line bg-panel p-3">
                 <p className="font-semibold text-ink">{l.name}</p>
                 <p className="text-sm text-muted">
-                  {l.t}
+                  <RefText text={l.t} />
                   <Refs refs={l.refs} />
                 </p>
               </li>

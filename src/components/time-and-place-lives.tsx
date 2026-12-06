@@ -6,9 +6,8 @@
  * map (Bible places open their place page), and the texts on the site where they appear. Data:
  * src/lib/time-and-place-lives.ts.
  */
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { booksOfWork, findBook, readHref } from "@/lib/catalog";
+import { booksOfWork, findBook } from "@/lib/catalog";
 import { noteLab } from "@/lib/lab-badges";
 import { PROJ, fold, matchScore, project, type IndexPlace, type MapOutline, type Span } from "@/lib/time-and-place";
 import { T0, TICKS, field, pct, placeFromHash, placePushed, setPlacePushed, squash, tickLabel } from "@/lib/time-and-place-axis";
@@ -24,6 +23,7 @@ import {
 } from "@/lib/time-and-place-lives";
 import { MapView, fitBox, loadJson, type MapDot } from "./time-and-place-map";
 import { PlacePage } from "./time-and-place-page";
+import { RefText, foundRef, RefLink } from "./ref-link";
 
 const ROLES = Object.keys(ROLE_LABEL) as LifeRole[];
 
@@ -380,7 +380,7 @@ function LifeCard({
       <div>
         <h3 className="font-serif text-2xl font-semibold text-ink">{l.name}</h3>
         {l.also && <p className="text-xs text-faint">Also: {l.also}</p>}
-        <p className="mt-2 text-sm text-ink">{l.summary}</p>
+        <p className="mt-2 text-sm text-ink"><RefText text={l.summary} /></p>
       </div>
 
       {l.agreed ? (
@@ -401,7 +401,7 @@ function LifeCard({
           </div>
         </div>
       )}
-      <p className="text-xs text-faint">Sources: {l.source}</p>
+      <p className="text-xs text-faint">Sources: <RefText text={l.source} /></p>
 
       <div className="space-y-2">
         <h4 className="text-sm font-semibold text-ink">Where they lived</h4>
@@ -455,7 +455,7 @@ function LifeCard({
                 ) : (
                   <span className="inline-block rounded-xl bg-panel px-3 py-1.5 text-sm text-ink">
                     {p.n}
-                    {p.note && <span className="text-muted">: {p.note}</span>}
+                    {p.note && <span className="text-muted">: <RefText text={p.note} /></span>}
                   </span>
                 )}
               </li>
@@ -486,12 +486,9 @@ function LifeCard({
           <ul className="space-y-1">
             {texts.map((t) => (
               <li key={`${t.work}/${t.book}/${t.chapter}/${t.verse ?? ""}`}>
-                <Link
-                  href={readHref({ work: t.work, book: t.book, chapter: t.chapter }, undefined, t.verse ? String(t.verse) : undefined)}
-                  className="text-sm text-accent hover:underline"
-                >
-                  {t.label} →
-                </Link>
+                <span className="text-sm">
+                  <RefLink r={foundRef(t, t.label)} className="text-accent hover:underline" /> <span aria-hidden="true" className="text-accent">→</span>
+                </span>
               </li>
             ))}
           </ul>

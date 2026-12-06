@@ -4,12 +4,14 @@
  * in canonical order and paged (each page loads only the KJV books it needs), the names it goes by, how far it is
  * from Jerusalem, the books that name it most, and an openly licensed photo when OpenBible.info's metadata has one.
  */
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { findBook, readHref } from "@/lib/catalog";
+import { findBook } from "@/lib/catalog";
 import { fetchBook, type BookFile } from "@/lib/chapter-store";
 import { SURE_LABEL, SURE_NOTE, kmBetween, type IndexPlace, type PlaceFile } from "@/lib/time-and-place";
 import { loadJson } from "./time-and-place-map";
+import { foundRef, RefLink } from "./ref-link";
+
+const KJV = ["kjv"];
 
 const PAGE = 25;
 
@@ -211,12 +213,9 @@ export function PlacePage({
             <ul className="space-y-3">
               {slice.map((s) => (
                 <li key={`${s.book}.${s.chapter}.${s.verse}`} className="text-ink">
-                  <Link
-                    href={readHref({ work: "bible", book: s.book, chapter: s.chapter }, ["kjv"], String(s.verse))}
-                    className="mr-1 text-sm font-semibold text-accent hover:underline"
-                  >
-                    {bookName(s.book)} {s.chapter}:{s.verse}
-                  </Link>
+                  <span className="mr-1 text-sm font-semibold">
+                    <RefLink r={foundRef({ book: s.book, chapter: s.chapter, verse: s.verse }, `${bookName(s.book)} ${s.chapter}:${s.verse}`)} versions={KJV} className="text-accent hover:underline" />
+                  </span>
                   <span className="font-serif">{text(s.book, s.chapter, s.verse) ?? "…"}</span>{" "}
                   <button onClick={() => showChapter(s.book, s.chapter)} className="text-xs text-accent hover:underline">
                     map

@@ -46,6 +46,9 @@ import { Legend, MapView, WIDE, boxAround, fitBox, loadJson, type MapApi, type M
 import { PlacePage } from "./time-and-place-page";
 import { Search } from "./time-and-place-search";
 import { LabTopBar } from "./lab-top-bar";
+import { foundRef, RefLink } from "./ref-link";
+
+const KJV = ["kjv"];
 
 const STORE = "va-time-place:v1";
 type Tab = "places" | "time" | "lives";
@@ -668,7 +671,7 @@ function ChapterMap({
               chapter={chapter}
               bookName={entry?.name ?? book}
               verseText={verseText}
-              verseHref={chapterHref}
+              book={book}
               go={(c) => go(book, c, sel.id)}
               open={() => {
                 location.hash = `place=${sel.id.split("/")[0]}`;
@@ -720,7 +723,7 @@ function PlaceCard({
   chapter,
   bookName,
   verseText,
-  verseHref,
+  book,
   go,
   open,
   close,
@@ -729,7 +732,7 @@ function PlaceCard({
   chapter: number;
   bookName: string;
   verseText: (v: number) => string | undefined;
-  verseHref: (v: number) => string;
+  book: string;
   go: (chapter: number) => void;
   open: () => void;
   close: () => void;
@@ -753,9 +756,9 @@ function PlaceCard({
       <ul className="space-y-2">
         {verses.map((v) => (
           <li key={v} className="text-ink">
-            <Link href={verseHref(v)} className="mr-1 text-sm font-semibold text-accent hover:underline">
-              {bookName} {chapter}:{v}
-            </Link>
+            <span className="mr-1 text-sm font-semibold">
+              <RefLink r={foundRef({ book, chapter, verse: v }, `${bookName} ${chapter}:${v}`)} versions={KJV} className="text-accent hover:underline" />
+            </span>
             <span className="font-serif">{verseText(v) ?? "…"}</span>
           </li>
         ))}

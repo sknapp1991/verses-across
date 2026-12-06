@@ -9,11 +9,14 @@
  * Old Safari safe: Pointer Events, no newer APIs.
  */
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ART_ERAS, STORIES, TOUR, TRADITIONS, WORKS, textHref, workById, type ArtEra, type ArtTradition, type TextRef, type Work } from "@/lib/sacred-art";
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { ART_ERAS, STORIES, TOUR, TRADITIONS, WORKS, textParts, workById, type ArtEra, type ArtTradition, type TextRef, type Work } from "@/lib/sacred-art";
 import { COMMONS } from "@/lib/sacred-commons";
 import { SACRED_MUSIC_PATH } from "@/lib/private-lab";
+import { useMediaQuery } from "@/lib/settings";
 import { LabTopBar } from "./lab-top-bar";
+import { foundRef, RefLink, RefText } from "./ref-link";
 
 const TRAD_NAME = new Map<string, string>(TRADITIONS.map((t) => [t.id, t.name]));
 const ERA_NAME = new Map<string, string>(ART_ERAS.map((e) => [e.id, e.name]));
@@ -21,6 +24,65 @@ const ERA_NAME = new Map<string, string>(ART_ERAS.map((e) => [e.id, e.name]));
 const SHOWN = WORKS.filter((w) => !!COMMONS[w.file]).sort((a, b) => a.year - b.year);
 
 const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------------- the magnifier ---------------- */
+
+/**
+ * Hover zoom (my brother, hub b085989b): with a mouse over a loaded picture, a round lens follows the cursor and shows
+ * that spot at 2.5x. It draws the picture already on screen as its background (no new download), never takes a
+ * click or a drag (pointer-events: none), and stays off on touch screens. Static, so nothing to slow for reduced motion.
+ */
+const LENS = 180;
+const LENS_ZOOM = 2.5;
+type LensAt = { x: number; y: number; src: string; bw: number; bh: number; bx: number; by: number };
+
+/** Where the lens goes for this pointer, or null (not a mouse, not loaded, or off the picture's drawn area). */
+function lensAt(e: ReactPointerEvent<HTMLImageElement>): LensAt | null {
+  const img = e.currentTarget;
+  if (e.pointerType !== "mouse" || e.buttons || !img.complete || !img.naturalWidth || !img.naturalHeight) return null;
+  const r = img.getBoundingClientRect();
+  // object-fit: contain: the picture is drawn centred inside the element's box
+  const k = Math.min(r.width / img.naturalWidth, r.height / img.naturalHeight);
+  const cw = img.naturalWidth * k;
+  const ch = img.naturalHeight * k;
+  const px = e.clientX - r.left - (r.width - cw) / 2;
+  const py = e.clientY - r.top - (r.height - ch) / 2;
+  if (px < 0 || py < 0 || px > cw || py > ch) return null;
+  return { x: e.clientX, y: e.clientY, src: img.currentSrc || img.src, bw: cw * LENS_ZOOM, bh: ch * LENS_ZOOM, bx: LENS / 2 - px * LENS_ZOOM, by: LENS / 2 - py * LENS_ZOOM };
+}
+
+/** The lens's pointer handlers for an <img>, and the lens itself (drawn into the body, above the viewer). */
+function useLens(enabled = true) {
+  const mouse = useMediaQuery("(hover: hover) and (pointer: fine)", false);
+  const [at, setAt] = useState<LensAt | null>(null);
+  const on = mouse && enabled;
+  const handlers = {
+    onPointerMove: (e: ReactPointerEvent<HTMLImageElement>) => setAt(on ? lensAt(e) : null),
+    onPointerLeave: () => setAt(null),
+    onPointerDown: () => setAt(null),
+  };
+  const lens =
+    on && at
+      ? createPortal(
+          <div
+            aria-hidden
+            className="pointer-events-none fixed z-[70] rounded-full border-2 border-line bg-paper shadow-2xl"
+            style={{
+              left: at.x - LENS / 2,
+              top: at.y - LENS / 2,
+              width: LENS,
+              height: LENS,
+              backgroundImage: `url("${at.src.replace(/["\\]/g, "\\$&")}")`,
+              backgroundRepeat: "no-repeat",
+              backgroundSize: `${at.bw}px ${at.bh}px`,
+              backgroundPosition: `${at.bx}px ${at.by}px`,
+            }}
+          />,
+          document.body,
+        )
+      : null;
+  return { handlers, lens };
+}
 
 /* ---------------- small pieces ---------------- */
 
@@ -34,12 +96,9 @@ function Section({ id, title, intro, children }: { id: string; title: string; in
   );
 }
 
-function TextLink({ r }: { r: TextRef }) {
-  return (
-    <Link href={textHref(r)} className="text-accent hover:underline">
-      {r.l}
-    </Link>
-  );
+/** The text a work shows: hover (or tap on a phone) shows the passage in a card; click opens it in the reader. */
+function TextLink({ r, className = "text-accent hover:underline" }: { r: TextRef; className?: string }) {
+  return <RefLink r={foundRef(textParts(r), r.l)} className={className} />;
 }
 
 function Chip({ on, onClick, children, label }: { on: boolean; onClick: () => void; children: ReactNode; label?: string }) {
@@ -64,6 +123,7 @@ function Chip({ on, onClick, children, label }: { on: boolean; onClick: () => vo
 function Picture({ w, shown, onShow, onOpen, tall }: { w: Work; shown: boolean; onShow: () => void; onOpen: () => void; tall?: boolean }) {
   const f = COMMONS[w.file];
   const [failed, setFailed] = useState(false);
+  const { handlers: lensHandlers, lens } = useLens();
   if (!f) return null;
   const ratio = f.w && f.h ? Math.min(Math.max(f.h / f.w, 0.5), 1.6) : 0.75;
   const box = tall ? "max-h-[60vh]" : "";
@@ -96,9 +156,11 @@ function Picture({ w, shown, onShow, onOpen, tall }: { w: Work; shown: boolean; 
         height={f.h}
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
+        {...lensHandlers}
         className={`mx-auto block h-auto w-full object-contain transition-opacity group-hover:opacity-90 motion-reduce:transition-none ${box}`}
         style={{ aspectRatio: `${f.w} / ${f.h}` }}
       />
+      {lens}
     </button>
   );
 }
@@ -160,6 +222,8 @@ function Viewer({ list, index, onIndex, onClose }: { list: Work[]; index: number
   const [view, setView] = useState<View>({ s: 1, x: 0, y: 0 });
   const [loaded, setLoaded] = useState(false);
   const [broken, setBroken] = useState(false);
+  // the hover lens, only while the picture is at its fitted size (zoomed in, the picture itself is the zoom)
+  const { handlers: lensHandlers, lens } = useLens(view.s <= 1);
   const stage = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
@@ -342,12 +406,14 @@ function Viewer({ list, index, onIndex, onClose }: { list: Work[]; index: number
           draggable={false}
           onLoad={() => setLoaded(true)}
           onError={() => setBroken(true)}
+          {...lensHandlers}
           className="absolute inset-0 m-auto max-h-full max-w-full select-none object-contain"
           style={{
             transform: `translate(${view.x}px, ${view.y}px) scale(${view.s})`,
             transition: gesture || reducedMotion() ? "none" : "transform 120ms ease-out",
           }}
         />
+        {lens}
         <button
           type="button"
           onClick={() => go(-1)}
@@ -370,6 +436,12 @@ function Viewer({ list, index, onIndex, onClose }: { list: Work[]; index: number
           <p className="font-semibold">
             {w.title} <span className="font-normal text-white/70">· {w.artist} · {w.date}</span>
           </p>
+          {w.text && (
+            <p className="mt-1 text-white/85">
+              <span className="text-white/60">Shows: </span>
+              <TextLink r={w.text} className="text-white underline decoration-white/50 underline-offset-2 hover:decoration-white" />
+            </p>
+          )}
           <ul className="mt-1 list-disc space-y-0.5 pl-5 text-white/85">
             {w.look.map((l) => (
               <li key={l}>{l}</li>
@@ -540,7 +612,7 @@ export function SacredArtView() {
                   <h3 className="font-serif text-xl font-semibold text-ink">{st.title}</h3>
                   <TextLink r={st.text} />
                 </div>
-                <p className="text-sm text-muted">{st.intro}</p>
+                <p className="text-sm text-muted"><RefText text={st.intro} /></p>
                 {hidden && (
                   <button type="button" onClick={() => showMany(works.map((w) => w.id))} className="min-h-11 text-sm text-accent hover:underline">
                     Show all {works.length} pictures

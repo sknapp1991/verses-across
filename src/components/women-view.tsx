@@ -37,16 +37,21 @@ import {
   type WRole,
   type Woman,
 } from "@/lib/women";
+import { RefText, foundRef, LAB_REF_CLASS, RefLink as VerseLink } from "./ref-link";
 import { LabTopBar } from "./lab-top-bar";
 
 /* ---------------- small pieces ---------------- */
 
+/** A reference: hover (or tap on a phone) shows the verse in a card; click opens it in the reader. */
 function RefLink({ r }: { r: Ref }) {
-  return (
-    <Link href={refHref(r)} className="whitespace-nowrap text-accent hover:underline">
-      {refLabel(r)}
-    </Link>
-  );
+  const p = parseRef(r);
+  if (!p)
+    return (
+      <Link href={refHref(r)} className={LAB_REF_CLASS}>
+        {refLabel(r)}
+      </Link>
+    );
+  return <VerseLink r={foundRef(p, refLabel(r))} className={LAB_REF_CLASS} />;
 }
 
 function Refs({ refs }: { refs?: Ref[] }) {
@@ -68,7 +73,7 @@ function Refs({ refs }: { refs?: Ref[] }) {
 
 const LineText = ({ l }: { l: Line }) => (
   <>
-    {l.t}
+    <RefText text={l.t} />
     <Refs refs={l.refs} />
   </>
 );
@@ -126,7 +131,7 @@ function Views({ title, views }: { title: string; views?: View[] }) {
       <ul className="space-y-1.5">
         {views.map((v) => (
           <li key={v.who + v.t.slice(0, 20)} className="text-sm text-muted">
-            <span className="font-semibold text-ink">{v.who}:</span> {v.t}
+            <span className="font-semibold text-ink">{v.who}:</span> <RefText text={v.t} />
             <Refs refs={v.refs} />
           </li>
         ))}
@@ -206,7 +211,7 @@ function WomanCard({ w, open, onToggle, onJump }: { w: Woman; open: boolean; onT
           <KeyVerse r={w.keyVerse} />
           {profile && (
             <div className="space-y-2 rounded-xl bg-raised p-3 text-sm">
-              <p className="text-ink">{profile.summary}</p>
+              <p className="text-ink"><RefText text={profile.summary} /></p>
               <Link href={`${CHARACTERS_PATH}#c=${profile.id}`} className="inline-block font-semibold text-accent hover:underline">
                 Open her full profile: family, key moments, places →
               </Link>
@@ -248,7 +253,7 @@ function WomanCard({ w, open, onToggle, onJump }: { w: Woman; open: boolean; onT
               <Views title="How traditions remember her" views={views} />
             </div>
           )}
-          {w.note && <p className="text-sm text-muted">{w.note}</p>}
+          {w.note && <p className="text-sm text-muted"><RefText text={w.note} /></p>}
           {w.related && w.related.length > 0 && (
             <Field label="Related people">
               <p className="flex flex-wrap gap-1.5">
@@ -500,7 +505,7 @@ export function WomenView() {
                     <RefLink r={g.ref} />
                   </span>
                 </p>
-                <p className="text-sm text-muted">{g.t}</p>
+                <p className="text-sm text-muted"><RefText text={g.t} /></p>
               </li>
             ))}
           </ol>
@@ -525,7 +530,7 @@ export function WomenView() {
                     <RefLink r={s.ref} />
                   </span>
                 </p>
-                <p className="text-sm text-muted">{s.t}</p>
+                <p className="text-sm text-muted"><RefText text={s.t} /></p>
               </li>
             ))}
           </ul>
@@ -582,7 +587,7 @@ export function WomenView() {
                   <span className="font-semibold text-ink">{c.name}</span>
                 )}
                 <p className="text-sm text-muted">
-                  {c.t}
+                  <RefText text={c.t} />
                   <Refs refs={c.refs} />
                 </p>
               </li>
@@ -628,7 +633,7 @@ export function WomenView() {
           <ul className="space-y-2">
             {DEBATED.map((d) => (
               <li key={d.ref} className="rounded-xl border border-line bg-panel p-3 text-sm">
-                <RefLink r={d.ref} /> <span className="text-ink">{d.t}</span>
+                <RefLink r={d.ref} /> <span className="text-ink"><RefText text={d.t} /></span>
               </li>
             ))}
           </ul>

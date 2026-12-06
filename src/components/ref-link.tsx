@@ -6,12 +6,13 @@
  * passage and lowers the AI sheet so the reader can be seen (✦ at the top brings it back).
  */
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { minimizeAi } from "@/lib/ai-chat";
 import { chapterTitle, DEFAULT_VERSIONS, findBook, getVersion, readHref } from "@/lib/catalog";
 import { fetchBook } from "@/lib/chapter-store";
-import type { FoundRef } from "@/lib/refs";
+import { findRefs, type FoundRef } from "@/lib/refs";
 import { useMediaQuery, useViewMode, WIDE_QUERY } from "@/lib/settings";
 import { getItem, toggle, useStudy } from "@/lib/study";
 import { toast } from "@/lib/ui-store";
@@ -21,25 +22,81 @@ import { useReaderState } from "./use-reader-state";
 /** Only one card at a time, across all references. */
 let closeOpen: (() => void) | null = null;
 
+/** A reference already split into parts (the lab pages' own "gen 16:7-13" data), as findRefs would find it. */
+export type RefParts = { work?: string; book: string; chapter: number; verse?: number | string; endChapter?: number; endVerse?: number | string };
+export function foundRef(p: RefParts, label: string): FoundRef {
+  const verse = p.verse !== undefined ? String(p.verse) : undefined;
+  const crosses = p.endChapter !== undefined && p.endChapter > p.chapter;
+  return {
+    start: 0,
+    end: label.length,
+    label,
+    ref: { work: p.work ?? "bible", book: p.book, chapter: p.chapter },
+    verse,
+    // "gen 16:7-13": the verses; "gen 2-3": the chapters; "gen 16:7-17:3": from its first verse
+    to: verse && !crosses && p.endVerse !== undefined ? String(p.endVerse) : undefined,
+    ...(!verse && crosses ? { toChapter: p.endChapter } : {}),
+  };
+}
+
+/** The study lab's plain reference look (accent, underline on hover), for pages that had plain links before. */
+export const LAB_REF_CLASS = "whitespace-nowrap text-accent hover:underline";
+
+/**
+ * Prose with references in it ("Genesis 3:24 does not describe them", "Gen 4:26"): each reference findRefs finds
+ * becomes a RefLink, the rest stays plain text. For the study lab's notes; not for text inside a button or a link.
+ */
+export function RefText({ text, versions, className = LAB_REF_CLASS }: { text?: string | null; versions?: string[]; className?: string }) {
+  const refs = useMemo(() => (text ? findRefs(text) : []), [text]);
+  if (!text || !refs.length) return <>{text}</>;
+  const out: ReactNode[] = [];
+  let at = 0;
+  for (const r of refs) {
+    out.push(text.slice(at, r.start));
+    out.push(<RefLink key={r.start} r={r} versions={versions} className={className} />);
+    at = r.end;
+  }
+  out.push(text.slice(at));
+  return <>{out}</>;
+}
+
 /**
  * `target`: open the passage in that named browser tab instead of this page (articles: "va-verses", so a
- * reader who opens three verses gets one tab, reused, not three).
+ * reader who opens three verses gets one tab, reused, not three). `versions`: show and open these versions
+ * (Names of God: the Vulgate beside the KJV). `className`: the link's look, when a page has its own.
+ * The card is drawn into the page's body (or the open <dialog>), so a lightbox, a table or a transformed parent
+ * can't clip it or push it under the dialog.
  */
-export function RefLink({ r, target }: { r: FoundRef; target?: string }) {
+export function RefLink({
+  r,
+  target,
+  versions: only,
+  className,
+  children,
+}: {
+  r: FoundRef;
+  target?: string;
+  versions?: string[];
+  className?: string;
+  /** What the link shows, when it isn't just the label (a study path's reading card). */
+  children?: ReactNode;
+}) {
   const touch = useMediaQuery("(hover: none)", false);
   const wide = useMediaQuery(WIDE_QUERY, true);
   const router = useRouter();
   const view = useViewMode();
   const { ref: here, versions: current } = useReaderState();
-  const versions = r.ref.work === here.work && current.length ? current : (DEFAULT_VERSIONS[r.ref.work] ?? []);
+  const versions = only?.length ? only : r.ref.work === here.work && current.length ? current : (DEFAULT_VERSIONS[r.ref.work] ?? []);
   // The card follows the reader's layout: versions side by side in Column view, one under another otherwise.
   const columns = view === "column" && versions.length > 1;
   // "#v30-35": the reader puts verse 30 at the top and marks the whole passage.
-  const href = readHref(r.ref, r.ref.work === here.work ? undefined : versions, r.verse && r.to ? `${r.verse}-${r.to}` : r.verse);
-  const sameChapter = r.ref.work === here.work && r.ref.book === here.book && r.ref.chapter === here.chapter;
+  const href = readHref(r.ref, only?.length ? only : r.ref.work === here.work ? undefined : versions, r.verse && r.to ? `${r.verse}-${r.to}` : r.verse);
+  // Off the reader (a study lab page, an article) "here" is only the default place, never the same chapter.
+  const onReader = (usePathname() ?? "").startsWith("/read/");
+  const sameChapter = onReader && r.ref.work === here.work && r.ref.book === here.book && r.ref.chapter === here.chapter;
   // "Genesis 2–3": each chapter of the range (at most three in the card)
   const chapters = Array.from({ length: r.toChapter ? Math.min(r.toChapter - r.ref.chapter + 1, 3) : 1 }, (_, i) => r.ref.chapter + i);
-  const hrefFor = (c: number) => readHref({ ...r.ref, chapter: c }, r.ref.work === here.work ? undefined : versions);
+  const hrefFor = (c: number) => readHref({ ...r.ref, chapter: c }, only?.length ? only : r.ref.work === here.work ? undefined : versions);
   const chapterName = (c: number) => chapterTitle(findBook(r.ref.work, r.ref.book), c, r.ref.book);
   /**
    * Same chapter: only the #hash changes, which the router doesn't treat as a navigation — so set it
@@ -72,7 +129,8 @@ export function RefLink({ r, target }: { r: FoundRef; target?: string }) {
       router.push(href, { scroll: false });
     }
   };
-  const [pos, setPos] = useState<{ left: number; top?: number; bottom?: number; max?: number } | null>(null);
+  // host: where the card is drawn: the open <dialog> the link is in (its top layer), else the body
+  const [pos, setPos] = useState<{ left: number; top?: number; bottom?: number; max?: number; host: Element } | null>(null);
   const link = useRef<HTMLAnchorElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -86,12 +144,13 @@ export function RefLink({ r, target }: { r: FoundRef; target?: string }) {
     const left = Math.max(8, Math.min(b.left, window.innerWidth - W - 8));
     const below = window.innerHeight - b.bottom - 14;
     const above = b.top - 14;
+    const host = el.closest("dialog[open]") ?? document.body;
     if (chapters.length > 1) {
       // A range card is tall: the side with more room, capped to it so the buttons stay on screen.
-      setPos(below >= above ? { left, top: b.bottom + 6, max: below } : { left, bottom: window.innerHeight - b.top + 6, max: above });
+      setPos(below >= above ? { left, top: b.bottom + 6, max: below, host } : { left, bottom: window.innerHeight - b.top + 6, max: above, host });
     } else {
       // Below the link when there's room, else above it.
-      setPos(window.innerHeight - b.bottom > 220 ? { left, top: b.bottom + 6 } : { left, bottom: window.innerHeight - b.top + 6 });
+      setPos(window.innerHeight - b.bottom > 220 ? { left, top: b.bottom + 6, host } : { left, bottom: window.innerHeight - b.top + 6, host });
     }
     closeOpen = () => setPos(null);
   };
@@ -150,72 +209,74 @@ export function RefLink({ r, target }: { r: FoundRef; target?: string }) {
           clearTimeout(timer.current);
           timer.current = setTimeout(hide, 200);
         }}
-        className="font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent"
+        className={className ?? "font-medium text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent"}
       >
-        {r.label}
+        {children ?? r.label}
       </Link>
-      {pos && (
-        <div
-          ref={card}
-          role="dialog"
-          aria-label={r.label}
-          onMouseEnter={() => clearTimeout(timer.current)}
-          onMouseLeave={() => {
-            if (!touch) timer.current = setTimeout(hide, 200);
-          }}
-          style={{ left: pos.left, top: pos.top, bottom: pos.bottom, ...(pos.max ? { maxHeight: pos.max, display: "flex", flexDirection: "column" } : {}) }}
-          className={`fixed z-[60] ${columns ? "w-[min(560px,calc(100vw-16px))]" : "w-[min(320px,calc(100vw-16px))]"} rounded-xl border border-line bg-panel p-3 text-left text-sm font-normal not-italic text-ink shadow-2xl`}
-        >
-          {/* A range of chapters ("Genesis 2–3", ticket b6bd30ae): the start of each (up to three), one under another. */}
-          <div className={chapters.length > 1 ? "min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain" : undefined}>
-            {chapters.map((c) => (
-              <Preview key={c} r={{ ...r, ref: { ...r.ref, chapter: c }, toChapter: undefined }} versions={versions.slice(0, columns ? 3 : 2)} columns={columns} banded />
-            ))}
-            {r.toChapter && r.toChapter > chapters[chapters.length - 1] && (
-              <p className="text-xs text-muted">
-                …and {r.toChapter - chapters[chapters.length - 1]} more {r.toChapter - chapters[chapters.length - 1] === 1 ? "chapter" : "chapters"}, to{" "}
-                {chapterName(r.toChapter)}: open them in the reader.
-              </p>
-            )}
-          </div>
-          <div className="mt-2 flex shrink-0 flex-wrap items-center gap-1.5">
-            <Link
-              href={href}
-              scroll={false}
-              onClick={open}
-              className="inline-flex min-h-9 items-center rounded-lg bg-accent px-3 text-xs font-medium text-accent-ink">
-              Open {chapters.length > 1 ? chapterName(chapters[0]) : r.label} {target ? "in a new tab" : "in the reader"} →
-            </Link>
-            {chapters.slice(1).map((c) => (
+      {pos &&
+        createPortal(
+          <div
+            ref={card}
+            role="dialog"
+            aria-label={r.label}
+            onMouseEnter={() => clearTimeout(timer.current)}
+            onMouseLeave={() => {
+              if (!touch) timer.current = setTimeout(hide, 200);
+            }}
+            style={{ left: pos.left, top: pos.top, bottom: pos.bottom, ...(pos.max ? { maxHeight: pos.max, display: "flex", flexDirection: "column" } : {}) }}
+            className={`fixed z-[80] ${columns ? "w-[min(560px,calc(100vw-16px))]" : "w-[min(320px,calc(100vw-16px))]"} rounded-xl border border-line bg-panel p-3 text-left text-sm font-normal not-italic text-ink shadow-2xl`}
+          >
+            {/* A range of chapters ("Genesis 2–3", ticket b6bd30ae): the start of each (up to three), one under another. */}
+            <div className={chapters.length > 1 ? "min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain" : undefined}>
+              {chapters.map((c) => (
+                <Preview key={c} r={{ ...r, ref: { ...r.ref, chapter: c }, toChapter: undefined }} versions={versions.slice(0, columns ? 3 : 2)} columns={columns} banded />
+              ))}
+              {r.toChapter && r.toChapter > chapters[chapters.length - 1] && (
+                <p className="text-xs text-muted">
+                  …and {r.toChapter - chapters[chapters.length - 1]} more {r.toChapter - chapters[chapters.length - 1] === 1 ? "chapter" : "chapters"}, to{" "}
+                  {chapterName(r.toChapter)}: open them in the reader.
+                </p>
+              )}
+            </div>
+            <div className="mt-2 flex shrink-0 flex-wrap items-center gap-1.5">
               <Link
-                key={c}
-                href={hrefFor(c)}
+                href={href}
                 scroll={false}
-                onClick={(e) => {
-                  if (target) return inTab(e, hrefFor(c));
-                  hide();
-                  if (!wide) minimizeAi();
-                  if (r.ref.work === here.work && r.ref.book === here.book && c === here.chapter) {
-                    // Already on this chapter: only the #hash changes (see jumpHere)
-                    e.preventDefault();
-                    window.history.pushState(window.history.state, "", "#v1");
-                    window.dispatchEvent(new Event("va-jump"));
-                    return;
-                  }
-                  if (touch) {
-                    e.preventDefault();
-                    router.push(hrefFor(c), { scroll: false });
-                  }
-                }}
-                className="inline-flex min-h-9 items-center rounded-lg border border-accent px-3 text-xs font-medium text-accent hover:bg-accent-soft"
-              >
-                Open {chapterName(c)} →
+                onClick={open}
+                className="inline-flex min-h-9 items-center rounded-lg bg-accent px-3 text-xs font-medium text-accent-ink">
+                Open {chapters.length > 1 ? chapterName(chapters[0]) : r.label} {target ? "in a new tab" : "in the reader"} →
               </Link>
-            ))}
-            {r.verse && <SaveButtons r={r} />}
-          </div>
-        </div>
-      )}
+              {chapters.slice(1).map((c) => (
+                <Link
+                  key={c}
+                  href={hrefFor(c)}
+                  scroll={false}
+                  onClick={(e) => {
+                    if (target) return inTab(e, hrefFor(c));
+                    hide();
+                    if (!wide) minimizeAi();
+                    if (onReader && r.ref.work === here.work && r.ref.book === here.book && c === here.chapter) {
+                      // Already on this chapter: only the #hash changes (see jumpHere)
+                      e.preventDefault();
+                      window.history.pushState(window.history.state, "", "#v1");
+                      window.dispatchEvent(new Event("va-jump"));
+                      return;
+                    }
+                    if (touch) {
+                      e.preventDefault();
+                      router.push(hrefFor(c), { scroll: false });
+                    }
+                  }}
+                  className="inline-flex min-h-9 items-center rounded-lg border border-accent px-3 text-xs font-medium text-accent hover:bg-accent-soft"
+                >
+                  Open {chapterName(c)} →
+                </Link>
+              ))}
+              {r.verse && <SaveButtons r={r} />}
+            </div>
+          </div>,
+          pos.host,
+        )}
     </>
   );
 }

@@ -26,7 +26,9 @@ import {
   type Pt,
   type Ref,
   type Region,
+  parseRef,
 } from "@/lib/kingdoms";
+import { RefText, foundRef, LAB_REF_CLASS, RefLink as VerseLink } from "./ref-link";
 import { MapView, fitBox, loadJson, type Box, type MapApi, type MapDot, type MapRegion } from "./time-and-place-map";
 import { LabTopBar } from "./lab-top-bar";
 
@@ -43,12 +45,16 @@ function range([a, b]: [number, number]) {
 
 /* ---------------- small pieces ---------------- */
 
+/** A reference: hover (or tap on a phone) shows the verse in a card; click opens it in the reader. */
 function RefLink({ r }: { r: Ref }) {
-  return (
-    <Link href={refHref(r)} className="whitespace-nowrap text-accent hover:underline">
-      {refLabel(r)}
-    </Link>
-  );
+  const p = parseRef(r);
+  if (!p)
+    return (
+      <Link href={refHref(r)} className={LAB_REF_CLASS}>
+        {refLabel(r)}
+      </Link>
+    );
+  return <VerseLink r={foundRef(p, refLabel(r))} className={LAB_REF_CLASS} />;
 }
 
 function Refs({ refs }: { refs?: Ref[] }) {
@@ -73,7 +79,7 @@ function Lines({ lines }: { lines: Line[] }) {
     <ul className="list-disc space-y-1.5 pl-5 text-ink">
       {lines.map((l, i) => (
         <li key={i}>
-          {l.t}
+          <RefText text={l.t} />
           <Refs refs={l.refs} />
         </li>
       ))}
@@ -412,7 +418,7 @@ function Profile({ k, outline, index, pick }: { k: Kingdom; outline: MapOutline 
             <Fragment key={c.n}>
               {j > 0 && "; "}
               {c.n}
-              {c.note && <span className="text-muted"> ({c.note})</span>}
+              {c.note && <span className="text-muted"> (<RefText text={c.note} />)</span>}
             </Fragment>
           ))}
         </dd>
@@ -429,7 +435,7 @@ function Profile({ k, outline, index, pick }: { k: Kingdom; outline: MapOutline 
             <li key={r.n} className="text-ink">
               <span className="font-semibold">{r.n}</span>
               {r.years && <span className="text-muted">, {r.years}</span>}
-              {r.note && <span className="text-muted">: {r.note}</span>}
+              {r.note && <span className="text-muted">: <RefText text={r.note} /></span>}
               <Refs refs={r.refs} />
             </li>
           ))}
@@ -461,7 +467,7 @@ function Profile({ k, outline, index, pick }: { k: Kingdom; outline: MapOutline 
         <ul className="space-y-1.5 text-sm">
           {k.evidence.map((e) => (
             <li key={e.n} className="text-ink">
-              <span className="font-semibold">{e.n}</span>: {e.t}
+              <span className="font-semibold">{e.n}</span>: <RefText text={e.t} />
               <Refs refs={e.refs} />
             </li>
           ))}
@@ -589,7 +595,7 @@ export function KingdomsView() {
           <Profile k={k} outline={outline} index={index} pick={pick} />
         </div>
 
-        <Section id="daniel" title="Daniel's kingdoms" intro={<>{DANIEL.intro} <Refs refs={DANIEL.introRefs} /></>}>
+        <Section id="daniel" title="Daniel's kingdoms" intro={<><RefText text={DANIEL.intro} /> <Refs refs={DANIEL.introRefs} /></>}>
           <ol className="space-y-2">
             {DANIEL.rows.map((r) => (
               <li key={r.n} className="rounded-2xl border border-line bg-panel p-3">
@@ -617,13 +623,13 @@ export function KingdomsView() {
             <div key={v.who} className="space-y-1 rounded-2xl border border-line bg-panel p-4">
               <h3 className="font-semibold text-ink">{v.who}</h3>
               <p className="text-ink">
-                {v.t}
+                <RefText text={v.t} />
                 <Refs refs={v.refs} />
               </p>
             </div>
           ))}
           <p className="text-ink">
-            {DANIEL.note}
+            <RefText text={DANIEL.note} />
             <Refs refs={DANIEL.pointRefs} />
           </p>
         </Section>
@@ -640,7 +646,7 @@ export function KingdomsView() {
                   <span className="font-semibold">{p.book}</span> <span className="text-muted">to {p.to}</span>
                   <Refs refs={p.refs} />
                 </p>
-                <p className="text-sm text-ink">{p.t}</p>
+                <p className="text-sm text-ink"><RefText text={p.t} /></p>
                 <div className="flex flex-wrap gap-1.5">
                   {p.kingdoms.map((id) => (
                     <Chip key={id} id={id} pick={pick} on={id === sel} />
@@ -664,7 +670,7 @@ export function KingdomsView() {
                   <span className="text-muted">{e.kind === "back" ? "· return and rebuilding" : e.kind === "out" ? "· taken away" : ""}</span>
                 </p>
                 <p className="text-ink">
-                  {e.t}
+                  <RefText text={e.t} />
                   <Refs refs={e.refs} />
                 </p>
                 <div className="flex flex-wrap gap-1.5">

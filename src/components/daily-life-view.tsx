@@ -28,16 +28,21 @@ import {
   type Item,
   type Ref,
 } from "@/lib/daily-life";
+import { RefText, foundRef, LAB_REF_CLASS, RefLink as VerseLink } from "./ref-link";
 import { LabTopBar } from "./lab-top-bar";
 
 /* ---------------- small pieces ---------------- */
 
+/** A reference: hover (or tap on a phone) shows the verse in a card; click opens it in the reader. */
 function RefLink({ r }: { r: Ref }) {
-  return (
-    <Link href={refHref(r)} className="whitespace-nowrap text-accent hover:underline">
-      {refLabel(r)}
-    </Link>
-  );
+  const p = parseRef(r);
+  if (!p)
+    return (
+      <Link href={refHref(r)} className={LAB_REF_CLASS}>
+        {refLabel(r)}
+      </Link>
+    );
+  return <VerseLink r={foundRef(p, refLabel(r))} className={LAB_REF_CLASS} />;
 }
 
 function Refs({ refs }: { refs?: Ref[] }) {
@@ -116,13 +121,13 @@ function ItemRow({ i }: { i: Item }) {
     <li className="rounded-xl border border-line bg-panel p-3">
       <p className="font-semibold text-ink">{i.name}</p>
       <p className="text-sm text-muted">
-        {i.t}
+        <RefText text={i.t} />
         <Refs refs={i.refs} />
       </p>
       {i.note && (
         <p className="mt-2 rounded-lg bg-raised p-2 text-sm text-muted">
           <span className="font-semibold text-ink">Archaeology and scholarship: </span>
-          {i.note}
+          <RefText text={i.note} />
         </p>
       )}
     </li>
@@ -152,7 +157,7 @@ function GroupCard({ g, open, onToggle }: { g: Group; open: boolean; onToggle: (
       </button>
       {open && (
         <div className="space-y-3 border-t border-line p-4">
-          {g.intro && <p className="text-sm text-muted">{g.intro}</p>}
+          {g.intro && <p className="text-sm text-muted"><RefText text={g.intro} /></p>}
           {g.keyVerse && <KeyVerse r={g.keyVerse} />}
           <ItemList items={g.items} />
         </div>
@@ -323,7 +328,7 @@ export function DailyLifeView() {
           <ul className="space-y-1.5 rounded-xl bg-raised p-3">
             {TODAY.map((v) => (
               <li key={v.who} className="text-sm text-muted">
-                <span className="font-semibold text-ink">{v.who}:</span> {v.t}
+                <span className="font-semibold text-ink">{v.who}:</span> <RefText text={v.t} />
                 <Refs refs={v.refs} />
               </li>
             ))}
@@ -349,13 +354,13 @@ export function DailyLifeView() {
                   <span className="text-xs text-faint">{s.when}</span>
                 </p>
                 <p className="text-sm text-muted">
-                  {s.t}
+                  <RefText text={s.t} />
                   <Refs refs={s.refs} />
                 </p>
                 {s.note && (
                   <p className="mt-2 rounded-lg bg-raised p-2 text-sm text-muted">
                     <span className="font-semibold text-ink">Archaeology and scholarship: </span>
-                    {s.note}
+                    <RefText text={s.note} />
                   </p>
                 )}
               </li>
@@ -407,7 +412,7 @@ export function DailyLifeView() {
               <li key={d.time} className="rounded-xl border border-line bg-panel p-3">
                 <p className="font-semibold text-ink">{d.time}</p>
                 <p className="text-sm text-muted">
-                  {d.t}
+                  <RefText text={d.t} />
                   <Refs refs={d.refs} />
                 </p>
               </li>

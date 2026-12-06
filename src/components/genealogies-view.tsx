@@ -69,7 +69,9 @@ import {
   type Person,
   type Ref,
   type View,
+  parseRef,
 } from "@/lib/genealogies";
+import { RefText, foundRef, LAB_REF_CLASS, RefLink as VerseLink } from "./ref-link";
 import { MapView, fitBox, loadJson, type Box, type MapApi, type MapDot } from "./time-and-place-map";
 import { LabTopBar } from "./lab-top-bar";
 
@@ -77,12 +79,16 @@ const fmt = (n: number) => n.toLocaleString("en-US");
 
 /* ---------------- small pieces ---------------- */
 
-function RefLink({ r }: { r: Ref }) {
-  return (
-    <Link href={refHref(r)} className="whitespace-nowrap text-accent hover:underline">
-      {refLabel(r)}
-    </Link>
-  );
+/** A reference: hover (or tap on a phone) shows the verse in a card; click opens it in the reader. */
+function RefLink({ r, label = refLabel(r), className = LAB_REF_CLASS }: { r: Ref; label?: string; className?: string }) {
+  const p = parseRef(r);
+  if (!p)
+    return (
+      <Link href={refHref(r)} className={className}>
+        {label}
+      </Link>
+    );
+  return <VerseLink r={foundRef(p, label)} className={className} />;
 }
 
 function Refs({ refs }: { refs?: Ref[] }) {
@@ -104,7 +110,7 @@ function Refs({ refs }: { refs?: Ref[] }) {
 
 const LineText = ({ l }: { l: Line }) => (
   <>
-    {l.t}
+    <RefText text={l.t} />
     <Refs refs={l.refs} />
   </>
 );
@@ -126,7 +132,7 @@ function Views({ views }: { views: View[] }) {
     <ul className="space-y-2">
       {views.map((v) => (
         <li key={v.who} className="rounded-xl border border-line bg-panel p-3 text-sm text-muted">
-          <span className="font-semibold text-ink">{v.who}:</span> {v.t}
+          <span className="font-semibold text-ink">{v.who}:</span> <RefText text={v.t} />
           <Refs refs={v.refs} />
         </li>
       ))}
@@ -166,7 +172,7 @@ function PersonList({ people, numbered = false }: { people: Person[]; numbered?:
           {numbered && <span className="w-6 shrink-0 text-right text-faint">{i + 1}.</span>}
           <span className="min-w-0">
             <Who n={p.n} id={p.id} />
-            {p.note && <span className="text-muted"> {p.note}</span>}
+            {p.note && <span className="text-muted"> <RefText text={p.note} /></span>}
             <Refs refs={p.refs} />
           </span>
         </li>
@@ -229,7 +235,7 @@ function AgeTable({ rows }: { rows: AgeRow[] }) {
           .filter((r) => r.note)
           .map((r) => (
             <li key={r.n}>
-              <span className="font-semibold text-ink">{r.n}:</span> {r.note}
+              <span className="font-semibold text-ink">{r.n}:</span> <RefText text={r.note} />
             </li>
           ))}
       </ul>
@@ -316,7 +322,7 @@ function PinMap({ pins, index, outline, label, legend }: { pins: Pin[]; index: M
       <div className="text-xs text-faint">{legend}</div>
       {pin && (
         <p className="rounded-xl border border-line bg-panel p-3 text-sm text-muted">
-          <span className="font-semibold text-ink">{pin.label}:</span> {pin.note}
+          <span className="font-semibold text-ink">{pin.label}:</span> <RefText text={pin.note} />
           <Refs refs={pin.refs} />{" "}
           <a href={`/time-and-place#place=${pin.place.split("/")[0]}`} className="text-accent hover:underline">
             Open on Time and place
@@ -386,7 +392,7 @@ function KingRow({ k, max }: { k: King; max: number }) {
       </div>
       <p className="mt-1 text-xs text-muted">
         <RefLink r={k.ref} />
-        {k.note && <> {k.note}</>}
+        {k.note && <> <RefText text={k.note} /></>}
         {k.refs && <Refs refs={k.refs} />}
       </p>
     </li>
@@ -571,7 +577,7 @@ export function GenealogiesView() {
                     <RefLink r={s.ref} />
                   </span>
                 </p>
-                <p className="text-xs text-muted">{s.t}</p>
+                <p className="text-xs text-muted"><RefText text={s.t} /></p>
                 <NationTree of={s.name} son={s.son} depth={0} open={openNation} toggle={(k) => setOpenNation((o) => (o === k ? null : k))} />
               </div>
             ))}
@@ -617,7 +623,7 @@ export function GenealogiesView() {
               return (
                 <div key={m} className="rounded-2xl border border-line bg-panel p-3">
                   <p>
-                    <Who n={m} id={mother.id} /> <span className="text-xs text-muted">{mother.t}</span> <span className="text-xs"><RefLink r={mother.ref} /></span>
+                    <Who n={m} id={mother.id} /> <span className="text-xs text-muted"><RefText text={mother.t} /></span> <span className="text-xs"><RefLink r={mother.ref} /></span>
                   </p>
                   <ul className="mt-2 space-y-1.5">
                     {JACOB_CHILDREN.filter((c) => c.mother === m).map((c) => (
@@ -645,9 +651,7 @@ export function GenealogiesView() {
                   <th className="p-2 text-left">Tribe</th>
                   {TRIBE_LISTS.map((l) => (
                     <th key={l.id} className="p-2 text-center font-semibold">
-                      <Link href={refHref(l.ref)} className="text-accent hover:underline">
-                        {l.label}
-                      </Link>
+                      <RefLink r={l.ref} label={l.label} className="text-accent hover:underline" />
                     </th>
                   ))}
                 </tr>
@@ -673,7 +677,7 @@ export function GenealogiesView() {
           <ul className="space-y-1 text-sm text-muted">
             {TRIBE_LISTS.map((l) => (
               <li key={l.id}>
-                <span className="font-semibold text-ink">{l.label}:</span> {l.note} <RefLink r={l.ref} />
+                <span className="font-semibold text-ink">{l.label}:</span> <RefText text={l.note} /> <RefLink r={l.ref} />
               </li>
             ))}
           </ul>
@@ -698,14 +702,10 @@ export function GenealogiesView() {
                     <tr key={c.tribe} className="border-b border-line">
                       <td className="p-2 font-semibold text-ink">{c.tribe}</td>
                       <td className="p-2 text-right tabular-nums">
-                        <Link href={refHref(c.r1)} className="text-ink hover:text-accent">
-                          {fmt(c.n1)}
-                        </Link>
+                        <RefLink r={c.r1} label={fmt(c.n1)} className="text-ink hover:text-accent" />
                       </td>
                       <td className="p-2 text-right tabular-nums">
-                        <Link href={refHref(c.r26)} className="text-ink hover:text-accent">
-                          {fmt(c.n26)}
-                        </Link>
+                        <RefLink r={c.r26} label={fmt(c.n26)} className="text-ink hover:text-accent" />
                       </td>
                       <td className={`p-2 text-right tabular-nums ${d < 0 ? "text-muted" : "text-accent"}`}>
                         {d > 0 ? "+" : d < 0 ? "−" : ""}
@@ -750,7 +750,7 @@ export function GenealogiesView() {
               <li key={a.tribe} className="flex gap-2 text-sm">
                 <span className="w-6 shrink-0 text-right text-faint">{i + 1}.</span>
                 <span className="min-w-0 text-muted">
-                  <span className="font-semibold text-ink">{a.tribe}:</span> {a.t}
+                  <span className="font-semibold text-ink">{a.tribe}:</span> <RefText text={a.t} />
                   <Refs refs={a.refs} />
                 </span>
               </li>
@@ -811,7 +811,7 @@ export function GenealogiesView() {
                   </div>
                 </div>
                 <p className="mt-2 text-sm text-muted">
-                  {s.note}
+                  <RefText text={s.note} />
                   <Refs refs={s.refs} />
                 </p>
               </div>
@@ -831,7 +831,7 @@ export function GenealogiesView() {
                   <Who n={w.n} id={w.id} /> <span className="text-muted">&ldquo;{w.q}&rdquo;</span> <RefLink r={w.ref} />
                 </p>
                 <p className="text-muted">
-                  {w.t} <RefLink r={w.story} />
+                  <RefText text={w.t} /> <RefLink r={w.story} />
                 </p>
               </li>
             ))}
@@ -851,7 +851,7 @@ export function GenealogiesView() {
                   <span className="font-semibold text-ink">{c.title}</span>
                 </p>
                 <p className="text-sm text-muted">
-                  {c.t}
+                  <RefText text={c.t} />
                   <Refs refs={c.refs} />
                 </p>
               </li>
@@ -874,9 +874,7 @@ export function GenealogiesView() {
                   const differ = !r.ezra || !r.neh || r.ezra[1] !== r.neh[1];
                   const cell = (v?: [Ref, number]) =>
                     v ? (
-                      <Link href={refHref(v[0])} className={differ ? "font-semibold text-accent hover:underline" : "text-ink hover:text-accent"}>
-                        {fmt(v[1])}
-                      </Link>
+                      <RefLink r={v[0]} label={fmt(v[1])} className={differ ? "font-semibold text-accent hover:underline" : "text-ink hover:text-accent"} />
                     ) : (
                       <span className="text-faint">–</span>
                     );
@@ -884,7 +882,7 @@ export function GenealogiesView() {
                     <tr key={r.n} className="border-b border-line align-top">
                       <td className="p-2 text-ink">
                         {r.n}
-                        {r.note && <span className="block text-xs text-faint">{r.note}</span>}
+                        {r.note && <span className="block text-xs text-faint"><RefText text={r.note} /></span>}
                       </td>
                       <td className="p-2 text-right tabular-nums">{cell(r.ezra)}</td>
                       <td className="p-2 text-right tabular-nums">{cell(r.neh)}</td>
@@ -924,7 +922,7 @@ export function GenealogiesView() {
               <li key={w.name} className="rounded-xl border border-line bg-panel p-3">
                 <p className="font-semibold text-ink">{w.name}</p>
                 <p className="text-sm text-muted">
-                  {w.t}
+                  <RefText text={w.t} />
                   <Refs refs={w.refs} />
                 </p>
               </li>
@@ -948,7 +946,7 @@ export function GenealogiesView() {
                   />
                   <span className="shrink-0 text-xs tabular-nums text-ink">
                     {l.age} <RefLink r={l.ref} />
-                    {l.note && <span className="ml-1 hidden text-muted sm:inline">{l.note}</span>}
+                    {l.note && <span className="ml-1 hidden text-muted sm:inline"><RefText text={l.note} /></span>}
                   </span>
                 </span>
               </li>

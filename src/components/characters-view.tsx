@@ -9,11 +9,12 @@
  */
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { findBook, readHref } from "@/lib/catalog";
+import { findBook } from "@/lib/catalog";
 import { CHARACTERS, CHAR_BY_ID, ERAS, ROLE_NAME, inIslam, kinName, namedInQuran, parseRef, type CharEra, type CharRole, type Character } from "@/lib/characters";
 import { MENTIONS } from "@/lib/character-mentions";
 import { LIVES } from "@/lib/time-and-place-lives";
 import { LabTopBar } from "./lab-top-bar";
+import { RefText, foundRef, LAB_REF_CLASS, RefLink as VerseLink } from "./ref-link";
 
 const field = "min-h-11 w-full rounded-xl border border-line bg-paper px-3 text-ink";
 const chip = "inline-flex min-h-9 items-center rounded-full border border-line bg-panel px-3 text-sm";
@@ -29,17 +30,11 @@ function refLabel(r: string) {
   const p = parseRef(r);
   return `${findBook("bible", p.book)?.name ?? p.book} ${p.chapter}:${p.verse}${p.to ? `-${p.to}` : ""}`;
 }
-const refHref = (r: string) => {
-  const p = parseRef(r);
-  return readHref({ work: "bible", book: p.book, chapter: p.chapter }, undefined, String(p.verse));
-};
 
+/** A reference: hover (or tap on a phone) shows the verse in a card; click opens it in the reader. */
 function Ref({ r }: { r: string }) {
-  return (
-    <a href={refHref(r)} className="whitespace-nowrap text-accent hover:underline">
-      {refLabel(r)}
-    </a>
-  );
+  const p = parseRef(r);
+  return <VerseLink r={foundRef({ book: p.book, chapter: p.chapter, verse: p.verse, endVerse: p.to }, refLabel(r))} className={LAB_REF_CLASS} />;
 }
 
 /** The Time and place page opens on its last tab; this sets it to "When they lived" before going there. */
@@ -331,7 +326,7 @@ function ByEra({ list, onOpen }: { list: Character[]; onOpen: (id: string) => vo
         return (
           <section key={e.id} className="space-y-2">
             <h2 className="font-serif text-xl font-semibold text-ink">
-              {e.name} <span className="text-sm font-normal text-muted">{e.note}</span>
+              {e.name} <span className="text-sm font-normal text-muted"><RefText text={e.note} /></span>
             </h2>
             <ul className="space-y-2">
               {items.map((c) => (
@@ -390,16 +385,16 @@ function Profile({ c, onOpen }: { c: Character; onOpen: (id: string) => void }) 
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{c.roles.map((r) => ROLE_NAME[r]).join(" · ")}</p>
         <h1 className="font-serif text-3xl font-semibold text-ink">{c.name}</h1>
         {c.also ? <p className="text-sm text-muted">Also: {c.also}</p> : null}
-        <p className="text-ink">{c.summary}</p>
+        <p className="text-ink"><RefText text={c.summary} /></p>
       </header>
 
       <Section title="The name">
-        <p className="text-ink">{c.meaning}</p>
+        <p className="text-ink"><RefText text={c.meaning} /></p>
       </Section>
 
       <Section title="When">
         <p className="text-ink">
-          {era.name} <span className="text-muted">({era.note}), {c.testament === "ot" ? "Old Testament" : "New Testament"}</span>
+          {era.name} <span className="text-muted">(<RefText text={era.note} />), {c.testament === "ot" ? "Old Testament" : "New Testament"}</span>
         </p>
         {life ? (
           <p className="text-sm text-muted">
@@ -460,7 +455,7 @@ function Profile({ c, onOpen }: { c: Character; onOpen: (id: string) => void }) 
             {m.approx ? "About " : ""}
             {m.n} {m.n === 1 ? "verse names" : "verses name"} {c.name.split(",")[0]}. First: <Ref r={m.first} />. Last: <Ref r={m.last} />.
           </p>
-          {m.note ? <p className="text-sm text-muted">{m.note}</p> : null}
+          {m.note ? <p className="text-sm text-muted"><RefText text={m.note} /></p> : null}
         </Section>
       ) : null}
 
@@ -498,7 +493,7 @@ function Profile({ c, onOpen }: { c: Character; onOpen: (id: string) => void }) 
                   {islam.named ? <span className="font-normal text-muted"> (named in the Quran)</span> : null}
                 </dt>
                 <dd className="text-muted">
-                  {islam.note}
+                  <RefText text={islam.note} />
                   {islam.quran?.length ? (
                     <>
                       {" "}
@@ -508,9 +503,10 @@ function Profile({ c, onOpen }: { c: Character; onOpen: (id: string) => void }) 
                         return (
                           <span key={q}>
                             {i ? ", " : ""}
-                            <a href={readHref({ work: "quran", book: "quran", chapter: Number(s) }, undefined, v)} className="text-accent hover:underline">
-                              Quran {q}
-                            </a>
+                            <VerseLink
+                              r={foundRef({ work: "quran", book: "quran", chapter: Number(s), verse: v?.split("-")[0], endVerse: v?.split("-")[1] }, `Quran ${q}`)}
+                              className="text-accent hover:underline"
+                            />
                           </span>
                         );
                       })}
@@ -532,7 +528,7 @@ function Profile({ c, onOpen }: { c: Character; onOpen: (id: string) => void }) 
 
       {c.note ? (
         <Section title="Worth knowing">
-          <p className="text-muted">{c.note}</p>
+          <p className="text-muted"><RefText text={c.note} /></p>
         </Section>
       ) : null}
 

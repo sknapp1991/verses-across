@@ -39,6 +39,7 @@ import {
   type View,
   type Worker,
 } from "@/lib/miracles";
+import { RefText, foundRef, LAB_REF_CLASS, RefLink as VerseLink } from "./ref-link";
 import { MapView, fitBox, loadJson, type Box, type MapApi, type MapDot } from "./time-and-place-map";
 import { LabTopBar } from "./lab-top-bar";
 
@@ -50,12 +51,16 @@ const NT_ERAS = new Set<Era>(ERAS.filter((e) => e.nt).map((e) => e.id));
 
 /* ---------------- small pieces ---------------- */
 
+/** A reference: hover (or tap on a phone) shows the verse in a card; click opens it in the reader. */
 function RefLink({ r }: { r: Ref }) {
-  return (
-    <Link href={refHref(r)} className="whitespace-nowrap text-accent hover:underline">
-      {refLabel(r)}
-    </Link>
-  );
+  const p = parseRef(r);
+  if (!p)
+    return (
+      <Link href={refHref(r)} className={LAB_REF_CLASS}>
+        {refLabel(r)}
+      </Link>
+    );
+  return <VerseLink r={foundRef(p, refLabel(r))} className={LAB_REF_CLASS} />;
 }
 
 function Refs({ refs }: { refs?: Ref[] }) {
@@ -80,7 +85,7 @@ function Lines({ lines }: { lines: Line[] }) {
     <ul className="list-disc space-y-2 pl-5 text-sm text-ink">
       {lines.map((l) => (
         <li key={l.t}>
-          {l.t}
+          <RefText text={l.t} />
           <Refs refs={l.refs} />
         </li>
       ))}
@@ -131,9 +136,7 @@ function KeyVerse({ r }: { r: Ref }) {
     <blockquote className="rounded-xl border-l-4 border-accent bg-raised px-4 py-3">
       <p className="font-serif text-ink">{text ?? "…"}</p>
       <p className="mt-1 text-sm">
-        <Link href={refHref(r)} className="text-accent hover:underline">
-          {label}
-        </Link>{" "}
+        {first ? <VerseLink r={foundRef(first, label)} className="text-accent hover:underline" /> : label}{" "}
         <span className="text-faint">KJV</span>
       </p>
     </blockquote>
@@ -145,7 +148,7 @@ function Views({ views }: { views: View[] }) {
     <ul className="space-y-2">
       {views.map((v) => (
         <li key={v.who} className="text-sm text-muted">
-          <span className="font-semibold text-ink">{v.who}:</span> {v.t}
+          <span className="font-semibold text-ink">{v.who}:</span> <RefText text={v.t} />
           <Refs refs={v.refs} />
         </li>
       ))}
@@ -453,7 +456,7 @@ function MiracleCard({ m, open, onToggle }: { m: Miracle; open: boolean; onToggl
       {open && (
         <div className="space-y-3 border-t border-line p-3">
           <KeyVerse r={m.refs[0]} />
-          <p className="text-sm text-ink">{m.t}</p>
+          <p className="text-sm text-ink"><RefText text={m.t} /></p>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Who acted">{m.by}</Field>
             <Field label="For or on">{m.helped}</Field>
@@ -481,7 +484,7 @@ function MiracleCard({ m, open, onToggle }: { m: Miracle; open: boolean; onToggl
           )}
           {m.said && (
             <Field label="The text's own word">
-              <span className="font-semibold">{m.said.word}</span>: {m.said.t} <Refs refs={[m.said.ref]} />
+              <span className="font-semibold">{m.said.word}</span>: <RefText text={m.said.t} /> <Refs refs={[m.said.ref]} />
             </Field>
           )}
           <People ids={m.ids} />
@@ -594,7 +597,7 @@ export function MiraclesView() {
           <ul className="grid gap-2 text-sm sm:grid-cols-2">
             {KINDS.map((k) => (
               <li key={k.id} className="text-muted">
-                <span className="font-semibold text-ink">{k.label}:</span> {k.t}
+                <span className="font-semibold text-ink">{k.label}:</span> <RefText text={k.t} />
               </li>
             ))}
           </ul>
@@ -691,7 +694,7 @@ export function MiraclesView() {
                     {m.n}
                   </button>{" "}
                   <RefLink r={m.refs[0]} />
-                  <span className="block text-muted">{m.t}</span>
+                  <span className="block text-muted"><RefText text={m.t} /></span>
                 </span>
               </li>
             ))}
@@ -719,7 +722,7 @@ export function MiraclesView() {
                   {w.count ? ` · about ${w.count} times` : ""}
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  {w.t}
+                  <RefText text={w.t} />
                   <Refs refs={w.refs} />
                 </p>
               </li>
@@ -736,7 +739,7 @@ export function MiraclesView() {
                   <span className="font-semibold text-ink">{w.word}</span>
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  {w.t}
+                  <RefText text={w.t} />
                   <Refs refs={w.refs} />
                 </p>
               </li>
@@ -750,7 +753,7 @@ export function MiraclesView() {
               <li key={p.name} className="rounded-xl border border-line bg-panel p-3">
                 <p className="font-semibold text-ink">{p.name}</p>
                 <p className="text-sm text-muted">
-                  {p.t}
+                  <RefText text={p.t} />
                   <Refs refs={p.refs} />
                 </p>
               </li>
@@ -765,7 +768,7 @@ export function MiraclesView() {
               <li key={p.name} className="rounded-xl border border-line bg-panel p-3">
                 <p className="font-semibold text-ink">{p.name}</p>
                 <p className="text-sm text-muted">
-                  {p.t}
+                  <RefText text={p.t} />
                   <Refs refs={p.refs} />
                 </p>
               </li>
@@ -777,7 +780,7 @@ export function MiraclesView() {
               <li key={p.name} className="rounded-xl border border-line bg-panel p-3">
                 <p className="font-semibold text-ink">{p.name}</p>
                 <p className="text-sm text-muted">
-                  {p.t}
+                  <RefText text={p.t} />
                   <Refs refs={p.refs} />
                 </p>
               </li>

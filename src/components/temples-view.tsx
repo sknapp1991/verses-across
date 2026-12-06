@@ -42,6 +42,7 @@ import {
   type Row,
   type View,
 } from "@/lib/temples";
+import { RefText, foundRef, LAB_REF_CLASS, RefLink as VerseLink } from "./ref-link";
 import { LabTopBar } from "./lab-top-bar";
 
 const hebrewFont = { fontFamily: "var(--font-hebrew), 'SBL Hebrew', serif" };
@@ -49,12 +50,16 @@ const greekFont = { fontFamily: "var(--font-greek), var(--font-serif)" };
 
 /* ---------------- small pieces ---------------- */
 
+/** A reference: hover (or tap on a phone) shows the verse in a card; click opens it in the reader. */
 function RefLink({ r }: { r: Ref }) {
-  return (
-    <Link href={refHref(r)} className="whitespace-nowrap text-accent hover:underline">
-      {refLabel(r)}
-    </Link>
-  );
+  const p = parseRef(r);
+  if (!p)
+    return (
+      <Link href={refHref(r)} className={LAB_REF_CLASS}>
+        {refLabel(r)}
+      </Link>
+    );
+  return <VerseLink r={foundRef(p, refLabel(r))} className={LAB_REF_CLASS} />;
 }
 
 function Refs({ refs }: { refs?: Ref[] }) {
@@ -76,7 +81,7 @@ function Refs({ refs }: { refs?: Ref[] }) {
 
 const LineText = ({ l }: { l: Line }) => (
   <>
-    {l.t}
+    <RefText text={l.t} />
     <Refs refs={l.refs} />
   </>
 );
@@ -147,7 +152,7 @@ function Views({ title, views }: { title: string; views?: View[] }) {
       <ul className="space-y-1.5">
         {views.map((v) => (
           <li key={v.who + v.t.slice(0, 20)} className="text-sm text-muted">
-            <span className="font-semibold text-ink">{v.who}:</span> {v.t}
+            <span className="font-semibold text-ink">{v.who}:</span> <RefText text={v.t} />
             <Refs refs={v.refs} />
           </li>
         ))}
@@ -172,7 +177,7 @@ function RowList({ rows }: { rows: Row[] }) {
         <li key={r.name} className="rounded-xl border border-line bg-panel p-3">
           <p className="font-semibold text-ink">{r.name}</p>
           <p className="text-sm text-muted">
-            {r.t}
+            <RefText text={r.t} />
             <Refs refs={r.refs} />
           </p>
           <LabLinks links={r.links} />
@@ -197,7 +202,7 @@ function MomentList({ items }: { items: Moment[] }) {
             )}
           </p>
           <p className="text-sm text-muted">
-            {m.t}
+            <RefText text={m.t} />
             <Refs refs={m.more} />
           </p>
           <LabLinks links={m.links} />
@@ -213,7 +218,7 @@ function MomentList({ items }: { items: Moment[] }) {
 function DimRow({ d }: { d: Dim }) {
   return (
     <li>
-      <span className="font-semibold text-ink">{d.what}:</span> <span className="font-serif">&ldquo;{d.kjv}&rdquo;</span>
+      <span className="font-semibold text-ink"><RefText text={d.what} />:</span> <span className="font-serif">&ldquo;{d.kjv}&rdquo;</span>
       {d.ref && (
         <span className="text-sm">
           {" "}
@@ -468,7 +473,7 @@ function CampDiagram() {
         </text>
       </svg>
       <figcaption className="px-2 pb-1 text-sm text-muted">
-        {CAMP.note} <Refs refs={CAMP.refs} /> The tribes: {CAMP.sides.map((s, i) => (
+        <RefText text={CAMP.note} /> <Refs refs={CAMP.refs} /> The tribes: {CAMP.sides.map((s, i) => (
           <span key={s.side}>
             {i > 0 && "; "}
             <RefLink r={s.ref} />
@@ -724,7 +729,7 @@ function TimelineSvg({ goTo }: { goTo: (id: string) => void }) {
             </text>
             <text x={128} y={y + 13} className="fill-muted" style={{ fontSize: 9 }}>
               {e.approx ? "c. " : ""}
-              {yearText(e.year)} · {e.note}
+              {yearText(e.year)} · <RefText text={e.note} />
             </text>
           </g>
         ))}
@@ -895,7 +900,7 @@ export function TemplesView() {
                     {w.count ? ` · about ${w.count} times` : ""}
                   </p>
                   <p className="mt-1 text-sm text-muted">
-                    {w.t}
+                    <RefText text={w.t} />
                     <Refs refs={w.refs} />
                   </p>
                 </li>

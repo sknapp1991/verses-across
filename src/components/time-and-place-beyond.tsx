@@ -10,6 +10,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { BEYOND, BEYOND_SIZE, BEYOND_SURE, beyondProject, type BeyondPlace } from "@/lib/time-and-place-beyond";
 import type { MapOutline } from "@/lib/time-and-place";
 import { Dot, MapView, fitBox, loadJson, type Box, type MapApi, type MapDot, type MapRoute } from "./time-and-place-map";
+import { RefText } from "./ref-link";
 
 const WORLD = {
   size: BEYOND_SIZE,
@@ -89,7 +90,7 @@ export function Beyond({ set: setId, setSet }: { set: string; setSet: (id: strin
           ))}
         </ul>
         <h2 className="font-serif text-xl font-semibold text-ink">{set.title}</h2>
-        <p className="text-sm text-ink">{set.intro}</p>
+        <p className="text-sm text-ink"><RefText text={set.intro} /></p>
         <p className="text-xs text-muted">{set.caution}</p>
       </div>
 
@@ -167,7 +168,7 @@ function PlaceCard({ place, close }: { place: BeyondPlace; close: () => void }) 
           ✕
         </button>
       </div>
-      <p className="text-ink">{place.note}</p>
+      <p className="text-ink"><RefText text={place.note} /></p>
       <p className="text-sm text-muted">
         <span className="font-semibold text-ink">{BEYOND_SURE[place.c]}.</span> {place.basis}
         {place.a ? " The dot marks a rough centre of a wider area." : ""}

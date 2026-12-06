@@ -38,6 +38,7 @@ import {
   type View,
   type Word,
 } from "@/lib/sin-study";
+import { RefText, foundRef, LAB_REF_CLASS, RefLink as VerseLink } from "./ref-link";
 import { LabTopBar } from "./lab-top-bar";
 
 const hebrewFont = { fontFamily: "var(--font-hebrew), 'SBL Hebrew', serif" };
@@ -45,12 +46,16 @@ const greekFont = { fontFamily: "var(--font-greek), var(--font-serif)" };
 
 /* ---------------- small pieces ---------------- */
 
+/** A reference: hover (or tap on a phone) shows the verse in a card; click opens it in the reader. */
 function RefLink({ r }: { r: Ref }) {
-  return (
-    <Link href={refHref(r)} className="whitespace-nowrap text-accent hover:underline">
-      {refLabel(r)}
-    </Link>
-  );
+  const p = parseRef(r);
+  if (!p)
+    return (
+      <Link href={refHref(r)} className={LAB_REF_CLASS}>
+        {refLabel(r)}
+      </Link>
+    );
+  return <VerseLink r={foundRef(p, refLabel(r))} className={LAB_REF_CLASS} />;
 }
 
 function Refs({ refs }: { refs?: Ref[] }) {
@@ -72,7 +77,7 @@ function Refs({ refs }: { refs?: Ref[] }) {
 
 const LineText = ({ l }: { l: Line }) => (
   <>
-    {l.t}
+    <RefText text={l.t} />
     <Refs refs={l.refs} />
   </>
 );
@@ -124,7 +129,7 @@ function Passage({ r }: { r: Ref }) {
           ? verses.map((x, i) => (
               <span key={x.v}>
                 {verses.length > 1 && <sup className="mr-0.5 text-faint">{x.v}</sup>}
-                {x.t}
+                <RefText text={x.t} />
                 {i < verses.length - 1 ? " " : ""}
               </span>
             ))
@@ -143,7 +148,7 @@ function Views({ views }: { views?: View[] }) {
     <ul className="space-y-1.5">
       {views.map((v) => (
         <li key={v.who + v.t.slice(0, 24)} className="text-sm text-muted">
-          <span className="font-semibold text-ink">{v.who}:</span> {v.t}
+          <span className="font-semibold text-ink">{v.who}:</span> <RefText text={v.t} />
           <Refs refs={v.refs} />
         </li>
       ))}
@@ -217,7 +222,7 @@ function WordList({ words }: { words: Word[] }) {
             {` · about ${w.count} times`}
           </p>
           <p className="mt-1 text-sm text-muted">
-            {w.t}
+            <RefText text={w.t} />
             <Refs refs={w.refs} />
           </p>
         </li>
@@ -231,13 +236,13 @@ function WordList({ words }: { words: Word[] }) {
 function ActCard({ a, open, onToggle }: { a: Act; open: boolean; onToggle: () => void }) {
   return (
     <Card id={`act-${a.id}`} title={a.name} sub={a.short} open={open} onToggle={onToggle}>
-      <p className="text-sm text-ink">{a.t}</p>
+      <p className="text-sm text-ink"><RefText text={a.t} /></p>
       <div className="space-y-1">
         <Label>Key passages</Label>
         <ul className="space-y-1 text-sm">
           {a.refs.map((r) => (
             <li key={r.ref}>
-              <RefLink r={r.ref} /> <span className="text-muted">{r.note}</span>
+              <RefLink r={r.ref} /> <span className="text-muted"><RefText text={r.note} /></span>
             </li>
           ))}
         </ul>
@@ -245,7 +250,7 @@ function ActCard({ a, open, onToggle }: { a: Act; open: boolean; onToggle: () =>
       {a.note && (
         <div className="space-y-1 rounded-xl bg-raised p-3">
           <Label>How it is read today</Label>
-          <p className="text-sm text-muted">{a.note}</p>
+          <p className="text-sm text-muted"><RefText text={a.note} /></p>
         </div>
       )}
     </Card>
@@ -293,7 +298,7 @@ function PersonCard({ p, open, onToggle }: { p: Person; open: boolean; onToggle:
         <Label>Repentance or restoration</Label>
         <p className="text-sm text-ink">{p.restored ? <LineText l={p.restored} /> : <span className="text-muted">The text records none.</span>}</p>
       </div>
-      {p.note && <p className="rounded-xl bg-raised p-3 text-sm text-muted">{p.note}</p>}
+      {p.note && <p className="rounded-xl bg-raised p-3 text-sm text-muted"><RefText text={p.note} /></p>}
     </Card>
   );
 }
@@ -402,7 +407,7 @@ function ArcView() {
           </li>
         ))}
       </ol>
-      <figcaption className="text-sm text-muted">{arc.note} Tap a point to read its verse.</figcaption>
+      <figcaption className="text-sm text-muted"><RefText text={arc.note} /> Tap a point to read its verse.</figcaption>
     </figure>
   );
 }
@@ -484,7 +489,7 @@ export function SinView() {
                   <span className="font-semibold text-ink">{w.word}</span>
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  {w.t}
+                  <RefText text={w.t} />
                   <Refs refs={w.refs} />
                 </p>
               </li>
@@ -533,7 +538,7 @@ export function SinView() {
               <article key={l.id} className="space-y-2 rounded-2xl border border-line bg-panel p-4">
                 <h3 className="font-serif text-lg font-semibold text-ink">{l.name}</h3>
                 <p className="text-sm text-ink">
-                  {l.t}
+                  <RefText text={l.t} />
                   <Refs refs={l.refs} />
                 </p>
                 {l.views && (
@@ -589,7 +594,7 @@ export function SinView() {
               <li key={r.name} className="rounded-xl border border-line bg-panel p-3">
                 <p className="font-semibold text-ink">{r.name}</p>
                 <p className="text-sm text-muted">
-                  {r.t}
+                  <RefText text={r.t} />
                   <Refs refs={r.refs} />
                 </p>
               </li>
@@ -601,7 +606,7 @@ export function SinView() {
               <div key={r.title} className="rounded-xl border border-line bg-panel p-3">
                 <p className="font-semibold text-ink">{r.title}</p>
                 <p className="mt-1 text-sm text-muted">
-                  {r.t}
+                  <RefText text={r.t} />
                   <Refs refs={r.refs} />
                 </p>
               </div>
@@ -622,14 +627,14 @@ export function SinView() {
         </Section>
 
         <Section id="deadly" title="The seven deadly sins, and Proverbs 6">
-          <p className="text-muted">{DEADLY.intro}</p>
+          <p className="text-muted"><RefText text={DEADLY.intro} /></p>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-2 rounded-2xl border border-line bg-panel p-3">
               <Label>The later Christian list</Label>
               <ol className="list-decimal space-y-1 pl-5 text-sm">
                 {DEADLY.seven.map((s) => (
                   <li key={s.name}>
-                    <span className="font-semibold text-ink">{s.name}</span> <span className="text-muted">{s.note}</span>
+                    <span className="font-semibold text-ink">{s.name}</span> <span className="text-muted"><RefText text={s.note} /></span>
                   </li>
                 ))}
               </ol>
@@ -645,7 +650,7 @@ export function SinView() {
               </ol>
             </div>
           </div>
-          <p className="text-sm text-muted">{DEADLY.note}</p>
+          <p className="text-sm text-muted"><RefText text={DEADLY.note} /></p>
           <Passage r={DEADLY.proverbsRef} />
         </Section>
 

@@ -44,6 +44,7 @@ import {
   type Row,
   type View,
 } from "@/lib/angels";
+import { RefText, foundRef, LAB_REF_CLASS, RefLink as VerseLink } from "./ref-link";
 import { LabTopBar } from "./lab-top-bar";
 
 const hebrewFont = { fontFamily: "var(--font-hebrew), 'SBL Hebrew', serif" };
@@ -54,12 +55,16 @@ const labHref = (l: LabLink) => `${LAB_PATH[l.page]}${l.hash ? `#${l.hash}` : ""
 
 /* ---------------- small pieces ---------------- */
 
+/** A reference: hover (or tap on a phone) shows the verse in a card; click opens it in the reader. */
 function RefLink({ r }: { r: Ref }) {
-  return (
-    <Link href={refHref(r)} className="whitespace-nowrap text-accent hover:underline">
-      {refLabel(r)}
-    </Link>
-  );
+  const p = parseRef(r);
+  if (!p)
+    return (
+      <Link href={refHref(r)} className={LAB_REF_CLASS}>
+        {refLabel(r)}
+      </Link>
+    );
+  return <VerseLink r={foundRef(p, refLabel(r))} className={LAB_REF_CLASS} />;
 }
 
 function Refs({ refs }: { refs?: Ref[] }) {
@@ -81,7 +86,7 @@ function Refs({ refs }: { refs?: Ref[] }) {
 
 const LineText = ({ l }: { l: Line }) => (
   <>
-    {l.t}
+    <RefText text={l.t} />
     <Refs refs={l.refs} />
   </>
 );
@@ -141,7 +146,7 @@ function Views({ title, views }: { title?: string; views?: View[] }) {
       <ul className="space-y-1.5">
         {views.map((v) => (
           <li key={v.who + v.t.slice(0, 20)} className="text-sm text-muted">
-            <span className="font-semibold text-ink">{v.who}:</span> {v.t}
+            <span className="font-semibold text-ink">{v.who}:</span> <RefText text={v.t} />
             <Refs refs={v.refs} />
           </li>
         ))}
@@ -199,7 +204,7 @@ function RowList({ rows }: { rows: Row[] }) {
         <li key={r.name} className="rounded-xl border border-line bg-panel p-3">
           <p className="font-semibold text-ink">{r.name}</p>
           <p className="text-sm text-muted">
-            {r.t}
+            <RefText text={r.t} />
             <Refs refs={r.refs} />
           </p>
         </li>
@@ -223,7 +228,7 @@ function MomentList({ items, numbered }: { items: Moment[]; numbered?: boolean }
             </span>
           </p>
           <p className="text-sm text-muted">
-            {m.t}
+            <RefText text={m.t} />
             <Refs refs={m.more} />
           </p>
         </li>
@@ -298,7 +303,7 @@ function KindCard({ k, open, onToggle }: { k: Kind; open: boolean; onToggle: () 
   return (
     <Card id={`kind-${k.id}`} title={k.name} sub={k.hebrew} short={k.short} open={open} onToggle={onToggle}>
       <Field label="Form in the text">
-        <p className="text-muted">{k.form}</p>
+        <p className="text-muted"><RefText text={k.form} /></p>
       </Field>
       <Field label="Where they appear">
         <Lines lines={k.lines} />
@@ -361,7 +366,7 @@ function Appearances() {
                   )}
                 </td>
                 <td className="p-2 text-muted">{a.where}</td>
-                <td className="p-2 text-muted">{a.form}</td>
+                <td className="p-2 text-muted"><RefText text={a.form} /></td>
                 <td className="p-2">
                   <RefLink r={a.ref} />
                   {a.more?.map((r) => (
@@ -405,7 +410,7 @@ function Exorcisms() {
                   </span>
                 ))}
               </td>
-              <td className="p-2 text-muted">{e.note}</td>
+              <td className="p-2 text-muted"><RefText text={e.note} /></td>
             </tr>
           ))}
         </tbody>
@@ -622,7 +627,7 @@ export function AngelsView() {
                   {w.count ? ` · ${w.count} ${w.count === 1 ? "verse" : "verses"}` : ""}
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  {w.t}
+                  <RefText text={w.t} />
                   <Refs refs={w.refs} />
                 </p>
               </li>
@@ -639,7 +644,7 @@ export function AngelsView() {
                   <span className="font-semibold text-ink">{w.word}</span>
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  {w.t}
+                  <RefText text={w.t} />
                   <Refs refs={w.refs} />
                 </p>
               </li>

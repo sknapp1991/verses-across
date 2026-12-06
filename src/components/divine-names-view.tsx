@@ -44,6 +44,7 @@ import {
   type Tally,
   type View,
 } from "@/lib/divine-names";
+import { RefText, foundRef, LAB_REF_CLASS, RefLink as VerseLink } from "./ref-link";
 import { QURAN_INTRO_NOTE, TRADS, VERSION_LABEL, WORLD, type Trad, type WorldName } from "@/lib/divine-names-world";
 import { LabTopBar } from "./lab-top-bar";
 
@@ -270,12 +271,16 @@ function useMedia(query: string) {
 
 /* ---------------- small pieces ---------------- */
 
+/** A reference: hover (or tap on a phone) shows the verse in a card (in `versions`, if given); click opens it. */
 function RefLink({ r, versions }: { r: Ref; versions?: string[] }) {
-  return (
-    <Link href={refHref(r, versions)} className="whitespace-nowrap text-accent hover:underline">
-      {refLabel(r)}
-    </Link>
-  );
+  const p = parseRef(r);
+  if (!p)
+    return (
+      <Link href={refHref(r, versions)} className={LAB_REF_CLASS}>
+        {refLabel(r)}
+      </Link>
+    );
+  return <VerseLink r={foundRef(p, refLabel(r))} versions={versions} className={LAB_REF_CLASS} />;
 }
 
 function Refs({ refs }: { refs?: Ref[] }) {
@@ -297,7 +302,7 @@ function Refs({ refs }: { refs?: Ref[] }) {
 
 const LineText = ({ l }: { l: Line }) => (
   <>
-    {l.t}
+    <RefText text={l.t} />
     <Refs refs={l.refs} />
   </>
 );
@@ -402,7 +407,7 @@ function Views({ title, views }: { title: string; views?: View[] }) {
       <ul className="space-y-1.5">
         {views.map((v) => (
           <li key={v.who + v.t.slice(0, 20)} className="leading-relaxed text-muted">
-            <span className="font-semibold text-ink">{v.who}:</span> {v.t}
+            <span className="font-semibold text-ink">{v.who}:</span> <RefText text={v.t} />
             <Refs refs={v.refs} />
           </li>
         ))}
@@ -452,7 +457,7 @@ function BibleDetail({ n, onJump }: { n: DivineName; onJump: (id: string) => voi
         </Field>
         <Field label="First appears">
           <p>
-            <RefLink r={n.first.ref} /> <span className="text-muted">{n.first.note}</span>
+            <RefLink r={n.first.ref} /> <span className="text-muted"><RefText text={n.first.note} /></span>
           </p>
         </Field>
         <Field label="How often" wide>
@@ -471,7 +476,7 @@ function BibleDetail({ n, onJump }: { n: DivineName; onJump: (id: string) => voi
           <ul className="space-y-1">
             {n.verses.map((v) => (
               <li key={v.ref}>
-                <RefLink r={v.ref} /> <span className="text-muted">{v.note}</span>
+                <RefLink r={v.ref} /> <span className="text-muted"><RefText text={v.note} /></span>
               </li>
             ))}
           </ul>
@@ -524,7 +529,7 @@ function WorldDetail({ w, onJump }: { w: WorldName; onJump: (id: string) => void
         </Field>
         <Field label="First appears">
           <p>
-            <RefLink r={w.first.ref} versions={w.tab === "latin" ? ["vulgate", "kjv"] : undefined} /> <span className="text-muted">{w.first.note}</span>
+            <RefLink r={w.first.ref} versions={w.tab === "latin" ? ["vulgate", "kjv"] : undefined} /> <span className="text-muted"><RefText text={w.first.note} /></span>
           </p>
         </Field>
         {w.count && (
@@ -794,11 +799,11 @@ function KjvPanel() {
         {KJV_FORMS.map((f) => (
           <li key={f.form} className="rounded-xl border border-line bg-panel p-3">
             <p className="flex flex-wrap items-baseline gap-x-3">
-              <span className="font-serif text-lg font-semibold text-ink">{f.form}</span>
+              <span className="font-serif text-lg font-semibold text-ink"><RefText text={f.form} /></span>
               <span className="text-sm text-muted">= {f.hebrew}</span>
             </p>
             <p className="mt-1 text-sm text-muted">
-              {f.t}
+              <RefText text={f.t} />
               <Refs refs={f.refs} />
             </p>
           </li>
@@ -831,7 +836,7 @@ function ProclaimedPanel() {
               <span className="font-semibold text-ink">&ldquo;{w.kjv}&rdquo;</span>
             </p>
             <p className="mt-1 text-sm text-muted">
-              {w.note && <>{w.note} </>}
+              {w.note && <><RefText text={w.note} /> </>}
               {w.strongs.map((s, i) => (
                 <span key={s}>
                   {i > 0 && " · "}
@@ -850,7 +855,7 @@ function ProclaimedPanel() {
           <ul className="mt-1 space-y-1 text-sm">
             {PROCLAIMED_ECHOES.map((e) => (
               <li key={e.ref}>
-                <RefLink r={e.ref} /> <span className="text-muted">{e.note}</span>
+                <RefLink r={e.ref} /> <span className="text-muted"><RefText text={e.note} /></span>
               </li>
             ))}
           </ul>

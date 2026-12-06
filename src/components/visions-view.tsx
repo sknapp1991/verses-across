@@ -37,6 +37,7 @@ import {
   type Seeing,
   type View,
 } from "@/lib/visions";
+import { RefText, foundRef, LAB_REF_CLASS, RefLink as VerseLink } from "./ref-link";
 import { LabTopBar } from "./lab-top-bar";
 
 const hebrewFont = { fontFamily: "var(--font-hebrew), 'SBL Hebrew', serif" };
@@ -65,12 +66,16 @@ const KIND_NAME: Record<Kind, string> = { dream: "Dream", vision: "Vision", call
 
 /* ---------------- small pieces ---------------- */
 
+/** A reference: hover (or tap on a phone) shows the verse in a card; click opens it in the reader. */
 function RefLink({ r }: { r: Ref }) {
-  return (
-    <Link href={refHref(r)} className="whitespace-nowrap text-accent hover:underline">
-      {refLabel(r)}
-    </Link>
-  );
+  const p = parseRef(r);
+  if (!p)
+    return (
+      <Link href={refHref(r)} className={LAB_REF_CLASS}>
+        {refLabel(r)}
+      </Link>
+    );
+  return <VerseLink r={foundRef(p, refLabel(r))} className={LAB_REF_CLASS} />;
 }
 
 function Refs({ refs }: { refs?: Ref[] }) {
@@ -92,7 +97,7 @@ function Refs({ refs }: { refs?: Ref[] }) {
 
 const LineText = ({ l }: { l: Line }) => (
   <>
-    {l.t}
+    <RefText text={l.t} />
     <Refs refs={l.refs} />
   </>
 );
@@ -150,7 +155,7 @@ function Views({ title, views }: { title: string; views?: View[] }) {
       <ul className="space-y-1.5">
         {views.map((v) => (
           <li key={v.who + v.t.slice(0, 20)} className="text-sm text-muted">
-            <span className="font-semibold text-ink">{v.who}:</span> {v.t}
+            <span className="font-semibold text-ink">{v.who}:</span> <RefText text={v.t} />
             <Refs refs={v.refs} />
           </li>
         ))}
@@ -330,7 +335,7 @@ function SeeingCard({ s, open, onToggle }: { s: Seeing; open: boolean; onToggle:
             <p>{s.seen}</p>
           </Field>
           <Field label={s.kind === "dream" ? "The interpretation" : "What it meant"}>
-            <p>{s.meaning}</p>
+            <p><RefText text={s.meaning} /></p>
           </Field>
           <Field label="What happened">
             <LineText l={s.outcome} />
@@ -348,7 +353,7 @@ function SeeingCard({ s, open, onToggle }: { s: Seeing; open: boolean; onToggle:
                 {REVELATION.map((p) => (
                   <li key={p.ref} className="rounded-lg bg-raised p-2">
                     <span className="font-semibold">{p.part}</span> <RefLink r={p.ref} />
-                    <span className="block text-muted">{p.t}</span>
+                    <span className="block text-muted"><RefText text={p.t} /></span>
                   </li>
                 ))}
               </ol>
@@ -538,7 +543,7 @@ function RowList({ rows }: { rows: Row[] }) {
         <li key={r.name} className="rounded-xl border border-line bg-panel p-3">
           <p className="font-semibold text-ink">{r.name}</p>
           <p className="text-sm text-muted">
-            {r.t}
+            <RefText text={r.t} />
             <Refs refs={r.refs} />
           </p>
         </li>
@@ -585,12 +590,12 @@ function FulfilmentCard({ f, open, onToggle }: { f: Fulfilment; open: boolean; o
             <ul className="space-y-1">
               {f.nt.map((n) => (
                 <li key={n.ref}>
-                  <RefLink r={n.ref} /> <span className="text-muted">{n.note}</span>
+                  <RefLink r={n.ref} /> <span className="text-muted"><RefText text={n.note} /></span>
                 </li>
               ))}
             </ul>
           </Field>
-          {f.note && <p className="text-sm text-muted">{f.note}</p>}
+          {f.note && <p className="text-sm text-muted"><RefText text={f.note} /></p>}
           {f.covenant && (
             <div className="flex flex-wrap gap-1.5">
               <Chip href={`${COVENANTS_PATH}#cov-${f.covenant}`}>Covenants: {f.covenant === "david" ? "David" : "the new covenant"}</Chip>
@@ -726,7 +731,7 @@ export function VisionsView() {
           {HOW.map((t) => (
             <div key={t.id} id={`how-${t.id}`} className="scroll-mt-16 space-y-2 pt-2">
               <h3 className="font-serif text-lg font-semibold text-ink">{t.title}</h3>
-              <p className="text-sm text-muted">{t.intro}</p>
+              <p className="text-sm text-muted"><RefText text={t.intro} /></p>
               <RowList rows={t.rows} />
             </div>
           ))}
@@ -808,7 +813,7 @@ export function VisionsView() {
                     {` · about ${w.count} times`}
                   </p>
                   <p className="mt-1 text-sm text-muted">
-                    {w.t}
+                    <RefText text={w.t} />
                     <Refs refs={w.refs} />
                   </p>
                 </li>

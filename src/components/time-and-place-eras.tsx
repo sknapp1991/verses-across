@@ -8,6 +8,7 @@ import { useMemo, useState } from "react";
 import { project, spanLabel, type IndexPlace, type MapOutline } from "@/lib/time-and-place";
 import { ERAS, POWERS } from "@/lib/time-and-place-eras";
 import { MapView, WIDE, type MapDot, type MapRegion } from "./time-and-place-map";
+import { RefText } from "./ref-link";
 
 export function Eras({
   outline,
@@ -66,7 +67,7 @@ export function Eras({
           <span>Rome</span>
         </div>
         <p className="text-sm text-ink">{era.dates}</p>
-        {era.note && <p className="text-sm text-muted">{era.note}</p>}
+        {era.note && <p className="text-sm text-muted"><RefText text={era.note} /></p>}
         <ul className="space-y-1 text-sm text-muted">
           {regions.map((g) => (
             <li key={g.id} className="flex items-center gap-2">

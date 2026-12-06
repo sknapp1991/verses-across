@@ -35,6 +35,7 @@ import {
   type Ref,
   type View,
 } from "@/lib/parables";
+import { RefText, foundRef, LAB_REF_CLASS, RefLink as VerseLink } from "./ref-link";
 import { LabTopBar } from "./lab-top-bar";
 
 const hebrewFont = { fontFamily: "var(--font-hebrew), 'SBL Hebrew', serif" };
@@ -42,12 +43,16 @@ const greekFont = { fontFamily: "var(--font-greek), var(--font-serif)" };
 
 /* ---------------- small pieces ---------------- */
 
-function RefLink({ r }: { r: Ref }) {
-  return (
-    <Link href={refHref(r)} className="whitespace-nowrap text-accent hover:underline">
-      {refLabel(r)}
-    </Link>
-  );
+/** A reference: hover (or tap on a phone) shows the verse in a card; click opens it in the reader. */
+function RefLink({ r, label = refLabel(r), className = LAB_REF_CLASS }: { r: Ref; label?: string; className?: string }) {
+  const p = parseRef(r);
+  if (!p)
+    return (
+      <Link href={refHref(r)} className={className}>
+        {label}
+      </Link>
+    );
+  return <VerseLink r={foundRef(p, label)} className={className} />;
 }
 
 function Refs({ refs }: { refs?: Ref[] }) {
@@ -69,7 +74,7 @@ function Refs({ refs }: { refs?: Ref[] }) {
 
 const LineText = ({ l }: { l: Line }) => (
   <>
-    {l.t}
+    <RefText text={l.t} />
     <Refs refs={l.refs} />
   </>
 );
@@ -124,7 +129,7 @@ function Views({ views }: { views: View[] }) {
     <ul className="space-y-2">
       {views.map((v) => (
         <li key={v.who} className="rounded-xl border border-line bg-panel p-3 text-sm text-muted">
-          <span className="font-semibold text-ink">{v.who}:</span> {v.t}
+          <span className="font-semibold text-ink">{v.who}:</span> <RefText text={v.t} />
           <Refs refs={v.refs} />
         </li>
       ))}
@@ -176,9 +181,7 @@ function RefList({ refs }: { refs?: Ref[] }) {
       {refs.map((r, i) => (
         <span key={r} className="block">
           {i > 0 && <span className="sr-only">; </span>}
-          <Link href={refHref(r)} className="whitespace-nowrap text-accent hover:underline">
-            {r.split(" ")[1]}
-          </Link>
+          <RefLink r={r} label={r.split(" ")[1]} />
         </span>
       ))}
     </>
@@ -246,7 +249,7 @@ function ParableCard({ p, open, onToggle }: { p: Parable; open: boolean; onToggl
               ))}
             </span>
           </Field>
-          {p.note && <p className="rounded-xl bg-raised p-3 text-sm text-muted">{p.note}</p>}
+          {p.note && <p className="rounded-xl bg-raised p-3 text-sm text-muted"><RefText text={p.note} /></p>}
           <People ids={p.people} />
         </div>
       )}
@@ -291,7 +294,7 @@ function OtCard({ p, open, onToggle }: { p: OtParable; open: boolean; onToggle: 
           <Field label="The meaning in the text">
             <LineText l={p.meaning} />
           </Field>
-          {p.note && <p className="rounded-xl bg-raised p-3 text-sm text-muted">{p.note}</p>}
+          {p.note && <p className="rounded-xl bg-raised p-3 text-sm text-muted"><RefText text={p.note} /></p>}
           <People ids={p.people} />
         </div>
       )}
@@ -481,7 +484,7 @@ export function ParablesView() {
           {shown.map((g) => (
             <div key={g.id} className="space-y-3 pt-2">
               <h3 className="font-serif text-xl font-semibold text-ink">{g.name}</h3>
-              <p className="text-sm text-muted">{g.intro}</p>
+              <p className="text-sm text-muted"><RefText text={g.intro} /></p>
               <div className="space-y-3">
                 {PARABLES.filter((p) => p.group === g.id).map((p) => (
                   <ParableCard key={p.id} p={p} open={open.has("par-" + p.id)} onToggle={() => toggle("par-" + p.id)} />
@@ -576,7 +579,7 @@ export function ParablesView() {
                   {` · ${w.count} times`}
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  {w.t}
+                  <RefText text={w.t} />
                   <Refs refs={w.refs} />
                 </p>
               </li>
@@ -610,7 +613,7 @@ export function ParablesView() {
             {PEOPLE.map((g) => (
               <li key={g.name} className="rounded-xl border border-line bg-panel p-3">
                 <p className="font-semibold text-ink">{g.name}</p>
-                <p className="text-sm text-muted">{g.t}</p>
+                <p className="text-sm text-muted"><RefText text={g.t} /></p>
                 <p className="mt-2 flex flex-wrap gap-2">
                   {g.ids.map((id) => {
                     const p = PARABLES.find((x) => x.id === id);
@@ -637,7 +640,7 @@ export function ParablesView() {
               <li key={r.name} className="rounded-xl border border-line bg-panel p-3">
                 <p className="font-semibold text-ink">{r.name}</p>
                 <p className="text-sm text-muted">
-                  {r.t}
+                  <RefText text={r.t} />
                   <Refs refs={r.refs} />
                 </p>
               </li>

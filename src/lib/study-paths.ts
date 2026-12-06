@@ -567,7 +567,8 @@ export const STUDY_PATHS: StudyPath[] = [
 
 /* ---------------- resolved for the page (server side) ---------------- */
 
-export type ResolvedReading = { label: string; tradition: string; href: string };
+/** `parts`: the passage, for its verse card (study-paths.tsx). */
+export type ResolvedReading = { label: string; tradition: string; href: string; parts: { work: string; book: string; chapter: number; verse?: string; endVerse?: string } };
 export type ResolvedDay = Omit<Day, "readings" | "article"> & { readings: ResolvedReading[]; article?: { title: string; href: string } };
 export type ResolvedPath = Omit<StudyPath, "weeks"> & { weeks: (Omit<Week, "days"> & { days: ResolvedDay[] })[] };
 
@@ -579,8 +580,15 @@ function resolveReading(r: Reading): ResolvedReading | null {
   const base = r.label ?? chapterTitle(b, r.chapter);
   let label = !r.v ? base : !r.label && COLON.has(r.work) ? `${base}:${r.v}` : `${base}, verse${/[-,]/.test(r.v) ? "s" : ""} ${r.v}`;
   if (r.name) label += ` (${r.name})`;
-  const anchor = r.v ? r.v.split(/[-,]/)[0] : undefined;
-  return { label, tradition: b.religion.name, href: readHref({ work: r.work, book: r.book, chapter: r.chapter }, undefined, anchor) };
+  const vs = r.v ? r.v.split(/[-,]/) : [];
+  const anchor = vs[0];
+  const last = vs.length > 1 ? vs[vs.length - 1] : undefined;
+  return {
+    label,
+    tradition: b.religion.name,
+    href: readHref({ work: r.work, book: r.book, chapter: r.chapter }, undefined, anchor),
+    parts: { work: r.work, book: r.book, chapter: r.chapter, verse: anchor, ...(last ? { endVerse: last } : {}) },
+  };
 }
 
 type ArticleMeta = { slug: string; title: string; status: string };

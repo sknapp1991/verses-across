@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { ResolvedDay, ResolvedPath } from "@/lib/study-paths";
 import { LabTopBar } from "./lab-top-bar";
+import { foundRef, RefLink, RefText } from "./ref-link";
 
 type PathState = { start?: string; done: Record<string, boolean>; notes: Record<string, string> };
 type Saved = { open?: string; paths: Record<string, PathState> };
@@ -135,10 +136,11 @@ function DayView({
         <ul className="space-y-2">
           {day.readings.map((r) => (
             <li key={r.href}>
-              <a href={r.href} className="block rounded-xl border border-line bg-panel px-4 py-3 hover:bg-raised">
+              {/* hover (or a first tap on a phone) shows the passage in a card; a click opens it */}
+              <RefLink r={foundRef(r.parts, r.label)} className="block rounded-xl border border-line bg-panel px-4 py-3 hover:bg-raised">
                 <span className="block font-medium text-ink">{r.label}</span>
                 <span className="block text-xs text-muted">{r.tradition}</span>
-              </a>
+              </RefLink>
             </li>
           ))}
           {day.article && (
@@ -154,7 +156,7 @@ function DayView({
 
       <section className="space-y-1 rounded-xl bg-accent-soft px-4 py-3">
         <h3 className="text-sm font-semibold text-ink">Why these together</h3>
-        <p className="text-sm leading-relaxed text-ink">{day.note}</p>
+        <p className="text-sm leading-relaxed text-ink"><RefText text={day.note} /></p>
       </section>
 
       <section className="space-y-2">

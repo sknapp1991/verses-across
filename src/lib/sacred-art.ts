@@ -14,6 +14,12 @@ import { readHref } from "./catalog";
 /** A passage in one of the site's texts: work, book and chapter ids are the reader's (data/catalog.json). */
 export type TextRef = { w: string; b: string; c: number; v?: number; l: string };
 export const textHref = (r: TextRef) => readHref({ work: r.w, book: r.b, chapter: r.c }, undefined, r.v ? String(r.v) : undefined);
+/** The passage for its verse card: "Genesis 22:9-13" → verses 9 to 13 of that chapter, else the verse (or chapter) linked. */
+export function textParts(r: TextRef) {
+  const m = /\b(\d+):(\d+)\s?[-–](\d+)$/.exec(r.l);
+  const range = m && Number(m[1]) === r.c && Number(m[3]) > Number(m[2]);
+  return { work: r.w, book: r.b, chapter: r.c, verse: range ? Number(m[2]) : r.v, endVerse: range ? Number(m[3]) : undefined };
+}
 
 const bible = (b: string, c: number, v: number | undefined, l: string): TextRef => ({ w: "bible", b, c, v, l });
 

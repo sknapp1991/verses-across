@@ -15,6 +15,7 @@ import { findBook, readHref } from "@/lib/catalog";
 import { fetchBook } from "@/lib/chapter-store";
 import { ECHO_BOOKS, ECHO_VERSION, NT_START, PARALLELS, QUOTATIONS, parseVerse, type Parallel, type Quotation } from "@/lib/echoes";
 import { LabTopBar } from "./lab-top-bar";
+import { RefText, foundRef, RefLink } from "./ref-link";
 
 /* ---------------- texts ---------------- */
 
@@ -90,9 +91,7 @@ function VerseBlock({ refId, texts, sub }: { refId: string; texts: ReturnType<ty
   return (
     <div className="space-y-1">
       <p className="text-xs">
-        <Link href={hrefOf(refId)} className="font-semibold text-accent hover:underline">
-          {labelOf(refId)}
-        </Link>
+        <RefLink r={foundRef(r, labelOf(refId))} versions={[ECHO_VERSION[r.work] ?? "kjv"]} className="font-semibold text-accent hover:underline" />
         <span className="text-faint">
           {own}
           {sub ? ` · ${sub}` : ""}
@@ -492,7 +491,7 @@ function ParallelBody({ p }: { p: Parallel }) {
   const texts = useVerses(refs);
   return (
     <div className="space-y-4 border-t border-line p-4">
-      <p className="text-sm text-muted">{p.note}</p>
+      <p className="text-sm text-muted"><RefText text={p.note} /></p>
       {!texts && <p className="text-xs text-faint">Loading the texts{p.tellings.some((t) => t.tradition === "Quran") ? " (the whole Quran comes as one file, so this can take a moment)" : ""}…</p>}
       <div className={`grid gap-4 ${p.tellings.length > 2 ? "lg:grid-cols-3" : "sm:grid-cols-2"}`}>
         {p.tellings.map((t) => (

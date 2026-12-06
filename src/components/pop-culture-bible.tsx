@@ -13,12 +13,14 @@
  */
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { readHref } from "@/lib/catalog";
 import { POP_SECTIONS, type PopItem, type PopRef } from "@/lib/pop-culture";
 import { DEEP_DIVES, isReleased, libraryBookHref, releaseLabel, type DeepDive } from "@/lib/deep-dives";
 import { LabTopBar } from "./lab-top-bar";
+import { RefText, foundRef, RefLink } from "./ref-link";
 
-const hrefOf = (r: PopRef) => readHref({ work: "bible", book: r.book, chapter: r.chapter }, ["kjv"], r.verse);
+const KJV = ["kjv"];
+/** "Matthew 5:39-41" with verse "39": the card shows the whole range the label names. */
+const refOf = (r: PopRef) => foundRef({ book: r.book, chapter: r.chapter, verse: r.verse, endVerse: r.verse ? /:\d+\s?[-–](\d+)$/.exec(r.label)?.[1] : undefined }, r.label);
 
 const FACTS = POP_SECTIONS.filter((s) => s.id === "facts")[0];
 const BROWSE = POP_SECTIONS.filter((s) => s.id !== "facts");
@@ -35,9 +37,7 @@ function VerseLinks({ refs }: { refs: PopRef[] }) {
     <p className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
       <span className="text-faint">Read the verse:</span>
       {refs.map((r) => (
-        <Link key={r.label} href={hrefOf(r)} className="text-accent hover:underline">
-          {r.label}
-        </Link>
+        <RefLink key={r.label} r={refOf(r)} versions={KJV} className="text-accent hover:underline" />
       ))}
     </p>
   );
@@ -61,7 +61,7 @@ function ItemCard({ item, section }: { item: PopItem; section?: string }) {
         <Basis basis={item.basis} />
       </div>
       {item.by && <p className="text-sm text-muted">{item.by}</p>}
-      <p className="mt-1 text-ink">{item.note}</p>
+      <p className="mt-1 text-ink"><RefText text={item.note} /></p>
       {item.kjv && (
         <p className="mt-2 border-l-2 border-line pl-3 font-serif text-sm italic text-muted">
           &ldquo;{item.kjv}&rdquo; <span className="not-italic text-faint">(KJV)</span>
@@ -80,7 +80,7 @@ function FactStrip() {
         {FACTS.items.map((f) => (
           <li key={f.id} className="w-72 shrink-0 snap-start rounded-2xl border border-line bg-raised p-4">
             <p className="font-serif font-semibold text-ink">{f.title}</p>
-            <p className="mt-1 text-sm text-muted">{f.note}</p>
+            <p className="mt-1 text-sm text-muted"><RefText text={f.note} /></p>
             {f.kjv && (
               <p className="mt-2 font-serif text-sm italic text-muted">
                 &ldquo;{f.kjv}&rdquo; <span className="not-italic text-faint">(KJV)</span>
@@ -120,7 +120,7 @@ function DeepDiveView({ dive, asArticle }: { dive: DeepDive; asArticle: boolean 
           </p>
         )}
       </header>
-      <p className="text-ink">{dive.intro}</p>
+      <p className="text-ink"><RefText text={dive.intro} /></p>
       {dive.parts.map((p) => (
         <section key={p.heading} className="space-y-2">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -135,7 +135,7 @@ function DeepDiveView({ dive, asArticle }: { dive: DeepDive; asArticle: boolean 
           <VerseLinks refs={p.refs} />
         </section>
       ))}
-      <p className="border-t border-line pt-3 text-sm text-faint">{dive.note}</p>
+      <p className="border-t border-line pt-3 text-sm text-faint"><RefText text={dive.note} /></p>
     </article>
   );
 }
@@ -330,7 +330,7 @@ export function PopCultureBible({ articleDives = [], released }: { articleDives?
               <DeepDives dives={dives} open={dive} setOpen={setDive} articleDives={articleDives} ready={ready} />
             ) : section ? (
               <section className="space-y-3">
-                <p className="text-muted">{section.intro}</p>
+                <p className="text-muted"><RefText text={section.intro} /></p>
                 <ul className="space-y-3">
                   {section.items.map((i) => (
                     <ItemCard key={i.id} item={i} />

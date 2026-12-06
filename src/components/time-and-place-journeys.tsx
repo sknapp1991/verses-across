@@ -4,14 +4,16 @@
  * following, each stop with its KJV verses. Stops and references are curated in src/lib/time-and-place-journeys.ts
  * and resolved (coordinates, checked references) into public/places/journeys.json by scripts/build-places.mts.
  */
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { findBook, readHref } from "@/lib/catalog";
+import { findBook } from "@/lib/catalog";
 import { fetchBook, type BookFile } from "@/lib/chapter-store";
 import { noteLab } from "@/lib/lab-badges";
 import { SURE_LABEL, type MapOutline } from "@/lib/time-and-place";
 import type { Journey } from "@/lib/time-and-place-journeys";
 import { MapView, fitBox, loadJson, type MapApi, type MapDot, type MapRoute } from "./time-and-place-map";
+import { RefText, foundRef, RefLink } from "./ref-link";
+
+const KJV = ["kjv"];
 
 const STEP_MS = 3500;
 const field = "min-h-11 w-full rounded-xl border border-line bg-paper px-3 text-ink";
@@ -141,7 +143,7 @@ export function Journeys({ outline, openPlace }: { outline: MapOutline | null; o
           ))}
         </select>
       </label>
-      <p className="text-sm text-muted">{journey.summary}</p>
+      <p className="text-sm text-muted"><RefText text={journey.summary} /></p>
       {journey.caution && <p className="rounded-xl bg-accent-soft p-3 text-sm text-ink">{journey.caution}</p>}
       {journey.routes.length > 1 && (
         <div
@@ -176,7 +178,7 @@ export function Journeys({ outline, openPlace }: { outline: MapOutline | null; o
           ))}
         </div>
       )}
-      {route.note && <p className="text-xs text-muted">{route.note}</p>}
+      {route.note && <p className="text-xs text-muted"><RefText text={route.note} /></p>}
 
       <MapView
         outline={outline}
@@ -239,7 +241,7 @@ export function Journeys({ outline, openPlace }: { outline: MapOutline | null; o
           <h3 className="font-serif text-2xl font-semibold text-ink">
             {at + 1}. {stop.n}
           </h3>
-          {stop.note && <p className="text-ink">{stop.note}</p>}
+          {stop.note && <p className="text-ink"><RefText text={stop.note} /></p>}
           {stop.g ? (
             <p className="text-sm text-muted">The region of {stop.n}: the dot only marks roughly where it lay.</p>
           ) : (
@@ -256,13 +258,13 @@ export function Journeys({ outline, openPlace }: { outline: MapOutline | null; o
             const vs = Array.from({ length: v1 - v0 + 1 }, (_, k) => v0 + k);
             return (
               <li key={`${b}${c}:${v0}`} className="text-ink">
-                <Link
-                  href={readHref({ work: "bible", book: b, chapter: c }, ["kjv"], String(v0))}
-                  className="mr-1 text-sm font-semibold text-accent hover:underline"
-                >
-                  {name(b)} {c}:{v0}
-                  {v1 > v0 ? `-${v1}` : ""}
-                </Link>
+                <span className="mr-1 text-sm font-semibold">
+                  <RefLink
+                    r={foundRef({ book: b, chapter: c, verse: v0, endVerse: v1 > v0 ? v1 : undefined }, `${name(b)} ${c}:${v0}${v1 > v0 ? `-${v1}` : ""}`)}
+                    versions={KJV}
+                    className="text-accent hover:underline"
+                  />
+                </span>
                 <span className="font-serif">
                   {vs.map((v) => (
                     <span key={v}>

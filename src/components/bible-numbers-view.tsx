@@ -29,6 +29,7 @@ import {
   type SeeAlso,
   type View,
 } from "@/lib/bible-numbers";
+import { RefText, foundRef, LAB_REF_CLASS, RefLink as VerseLink } from "./ref-link";
 import { LabTopBar } from "./lab-top-bar";
 
 const hebrewFont = { fontFamily: "var(--font-hebrew), 'SBL Hebrew', serif" };
@@ -36,12 +37,16 @@ const greekFont = { fontFamily: "var(--font-greek), var(--font-serif)" };
 
 /* ---------------- small pieces ---------------- */
 
+/** A reference: hover (or tap on a phone) shows the verse in a card; click opens it in the reader. */
 function RefLink({ r }: { r: Ref }) {
-  return (
-    <Link href={refHref(r)} className="whitespace-nowrap text-accent hover:underline">
-      {refLabel(r)}
-    </Link>
-  );
+  const p = parseRef(r);
+  if (!p)
+    return (
+      <Link href={refHref(r)} className={LAB_REF_CLASS}>
+        {refLabel(r)}
+      </Link>
+    );
+  return <VerseLink r={foundRef(p, refLabel(r))} className={LAB_REF_CLASS} />;
 }
 
 function Refs({ refs }: { refs?: Ref[] }) {
@@ -63,7 +68,7 @@ function Refs({ refs }: { refs?: Ref[] }) {
 
 const LineText = ({ l }: { l: Line }) => (
   <>
-    {l.t}
+    <RefText text={l.t} />
     <Refs refs={l.refs} />
   </>
 );
@@ -134,7 +139,7 @@ function Views({ title, views }: { title: string; views?: View[] }) {
       <ul className="space-y-1.5">
         {views.map((v) => (
           <li key={v.who + v.t.slice(0, 20)} className="text-sm text-muted">
-            <span className="font-semibold text-ink">{v.who}:</span> {v.t}
+            <span className="font-semibold text-ink">{v.who}:</span> <RefText text={v.t} />
             <Refs refs={v.refs} />
           </li>
         ))}
@@ -399,7 +404,7 @@ export function BibleNumbersView() {
             {PATTERNS.map((p) => (
               <div key={p.id} id={`pat-${p.id}`} className="scroll-mt-16 space-y-2 rounded-2xl border border-line bg-panel p-4">
                 <h3 className="font-serif text-lg font-semibold text-ink">{p.name}</h3>
-                <p className="text-sm text-muted">{p.intro}</p>
+                <p className="text-sm text-muted"><RefText text={p.intro} /></p>
                 <ul className="list-disc space-y-1 pl-5 text-sm text-ink">
                   {p.items.map((l) => (
                     <li key={l.t}>
@@ -407,7 +412,7 @@ export function BibleNumbersView() {
                     </li>
                   ))}
                 </ul>
-                {p.note && <p className="text-sm text-muted">{p.note}</p>}
+                {p.note && <p className="text-sm text-muted"><RefText text={p.note} /></p>}
                 <SeeLinks see={p.see} />
               </div>
             ))}
@@ -419,13 +424,13 @@ export function BibleNumbersView() {
             {SYMBOLS.map((g) => (
               <div key={g.id} id={`sym-${g.id}`} className="scroll-mt-16 space-y-2">
                 <h3 className="font-serif text-lg font-semibold text-ink">{g.name}</h3>
-                <p className="text-sm text-muted">{g.note}</p>
+                <p className="text-sm text-muted"><RefText text={g.note} /></p>
                 <ul className="space-y-2">
                   {g.items.map((s) => (
                     <li key={s.name} className="space-y-1.5 rounded-xl border border-line bg-panel p-3">
                       <p className="font-semibold text-ink">{s.name}</p>
                       <p className="text-sm text-muted">
-                        {s.t}
+                        <RefText text={s.t} />
                         <Refs refs={s.refs} />
                       </p>
                       <Views title="How it is read" views={s.views} />
@@ -458,7 +463,7 @@ export function BibleNumbersView() {
                   {` · about ${w.count} times`}
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  {w.t}
+                  <RefText text={w.t} />
                   <Refs refs={w.refs} />
                 </p>
               </li>
@@ -481,7 +486,7 @@ export function BibleNumbersView() {
             </Link>
           </p>
           <h3 className="pt-2 font-serif text-lg font-semibold text-ink">Numbers that differ between passages</h3>
-          <p className="text-sm text-muted">{ANCIENT.copying.intro}</p>
+          <p className="text-sm text-muted"><RefText text={ANCIENT.copying.intro} /></p>
           <ul className="list-disc space-y-1 pl-5 text-sm text-ink">
             {ANCIENT.copying.items.map((l) => (
               <li key={l.t}>
@@ -491,7 +496,7 @@ export function BibleNumbersView() {
           </ul>
           <h3 className="pt-2 font-serif text-lg font-semibold text-ink">Large numbers: a thousand, or a clan?</h3>
           <p className="text-sm text-muted">
-            {ANCIENT.eleph.intro}
+            <RefText text={ANCIENT.eleph.intro} />
             <Refs refs={ANCIENT.eleph.refs} />
           </p>
           <div className="rounded-xl bg-raised p-3">
@@ -502,12 +507,12 @@ export function BibleNumbersView() {
 
         <Section id="caution" title="A caution on numerology">
           <div className="space-y-3 rounded-2xl border-2 border-accent bg-panel p-4">
-            <p className="text-sm text-muted">{CAUTION.intro}</p>
+            <p className="text-sm text-muted"><RefText text={CAUTION.intro} /></p>
             {CAUTION.items.map((c) => (
               <div key={c.name} className="space-y-1">
                 <h3 className="font-semibold text-ink">{c.name}</h3>
                 <p className="text-sm text-muted">
-                  {c.t}
+                  <RefText text={c.t} />
                   <Refs refs={c.refs} />
                 </p>
               </div>

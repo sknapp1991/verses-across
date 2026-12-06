@@ -12,10 +12,11 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { EDGES, ERAS, LINES, NOTES, noteById, type Listen, type MusicNote, type Scale } from "@/lib/sacred-music";
-import { textHref } from "@/lib/sacred-art";
+import { textParts } from "@/lib/sacred-art";
 import { COMMONS } from "@/lib/sacred-commons";
 import { ART_PATH, MUSIC_PATH } from "@/lib/private-lab";
 import { LabTopBar } from "./lab-top-bar";
+import { RefText, foundRef, RefLink } from "./ref-link";
 
 const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -216,9 +217,7 @@ function NoteDetail({ n, onPick }: { n: MusicNote; onPick: (id: string) => void 
         <div className="space-y-4">
           <Field label="What it sets">
             {n.text ? (
-              <Link href={textHref(n.text)} className="text-accent hover:underline">
-                {n.text.l}
-              </Link>
+              <RefLink r={foundRef(textParts(n.text), n.text.l)} className="text-accent hover:underline" />
             ) : (
               n.textNote
             )}
@@ -247,7 +246,7 @@ function NoteDetail({ n, onPick }: { n: MusicNote; onPick: (id: string) => void 
                 <div className="overflow-x-auto rounded-xl border border-line bg-paper p-2">
                   <ScaleStaff scale={n.scale} />
                 </div>
-                <p className="mt-1 text-xs text-muted">{n.scale.note}</p>
+                <p className="mt-1 text-xs text-muted"><RefText text={n.scale.note} /></p>
               </>
             ) : (
               <p className="text-muted">{n.scaleNote}</p>
@@ -283,7 +282,7 @@ function NoteDetail({ n, onPick }: { n: MusicNote; onPick: (id: string) => void 
                       <button type="button" onClick={() => onPick(x.id)} className="min-h-11 text-left text-accent hover:underline">
                         {noteById.get(x.id)?.name}
                       </button>
-                      <span className="block text-xs text-muted">{x.why}</span>
+                      <span className="block text-xs text-muted"><RefText text={x.why} /></span>
                     </li>
                   ))}
                 </ul>

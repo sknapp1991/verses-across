@@ -21,6 +21,7 @@ import { cardCover, LibraryViewToggle } from "./articles-browser";
 import { BadgesButton } from "./landing-badges";
 import { BookLightArt } from "./landing-hero-art";
 import { AccentEdge, LIVE_CARD, NewTag, ProgressRing, RAIL_ITEM, railItemState, WhatsInside } from "./landing-bits";
+import { RefText } from "./ref-link";
 
 type Start = { slug: string; note?: string };
 
@@ -325,7 +326,7 @@ function ArticleCard({ a, read, started, fresh }: { a: ArticleSummary; read: boo
         </p>
         <p className="mt-1.5 line-clamp-2 text-sm">{a.summary}</p>
         <WhatsInside>
-          <p>{a.summary}</p>
+          <p><RefText text={a.summary} /></p>
           {a.themes.length > 0 && (
             <p>
               <span className="font-semibold text-ink">Themes: </span>

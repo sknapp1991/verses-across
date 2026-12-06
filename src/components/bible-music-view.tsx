@@ -33,6 +33,7 @@ import {
   type Ref,
   type Shape,
 } from "@/lib/bible-music";
+import { RefText, foundRef, LAB_REF_CLASS, RefLink as VerseLink } from "./ref-link";
 import { LabTopBar } from "./lab-top-bar";
 
 const hebrewFont = { fontFamily: "var(--font-hebrew), 'SBL Hebrew', serif" };
@@ -40,12 +41,16 @@ const greekFont = { fontFamily: "var(--font-greek), var(--font-serif)" };
 
 /* ---------------- small pieces ---------------- */
 
+/** A reference: hover (or tap on a phone) shows the verse in a card; click opens it in the reader. */
 function RefLink({ r }: { r: Ref }) {
-  return (
-    <Link href={refHref(r)} className="whitespace-nowrap text-accent hover:underline">
-      {refLabel(r)}
-    </Link>
-  );
+  const p = parseRef(r);
+  if (!p)
+    return (
+      <Link href={refHref(r)} className={LAB_REF_CLASS}>
+        {refLabel(r)}
+      </Link>
+    );
+  return <VerseLink r={foundRef(p, refLabel(r))} className={LAB_REF_CLASS} />;
 }
 
 function Refs({ refs }: { refs?: Ref[] }) {
@@ -67,7 +72,7 @@ function Refs({ refs }: { refs?: Ref[] }) {
 
 const LineText = ({ l }: { l: Line }) => (
   <>
-    {l.t}
+    <RefText text={l.t} />
     <Refs refs={l.refs} />
   </>
 );
@@ -360,7 +365,7 @@ function Timeline({ onPick }: { onPick: (id: string) => void }) {
         <ul className="mt-2 space-y-1.5">
           {TIMELINE.map((m) => (
             <li key={m.title} className="text-muted">
-              <span className="text-faint">{m.when}:</span> <span className="font-semibold text-ink">{m.title}</span>. {m.t}
+              <span className="text-faint">{m.when}:</span> <span className="font-semibold text-ink">{m.title}</span>. <RefText text={m.t} />
               <Refs refs={m.refs} />
             </li>
           ))}
@@ -397,7 +402,7 @@ function InstrumentCard({ ins, open, onToggle }: { ins: Instrument; open: boolea
       {open && (
         <div className="space-y-4 border-t border-line p-4">
           <KeyVerse r={ins.keyVerse} />
-          <Field label="What it probably was">{ins.what}</Field>
+          <Field label="What it probably was"><RefText text={ins.what} /></Field>
           {ins.dig && <Field label="What archaeology adds">{ins.dig}</Field>}
           <Field label="Who played it">
             <LineText l={ins.played} />
@@ -433,7 +438,7 @@ function PersonCard({ p, open, onToggle }: { p: Person; open: boolean; onToggle:
         <div className="space-y-3 border-t border-line p-4">
           {p.keyVerse && <KeyVerse r={p.keyVerse} />}
           <p className="text-sm text-ink">
-            {p.t}
+            <RefText text={p.t} />
             <Refs refs={p.refs} />
           </p>
         </div>
@@ -606,7 +611,7 @@ export function BibleMusicView() {
                   <span className="font-semibold text-ink">{d.name}</span>
                   <span className="text-muted">KJV &ldquo;{d.kjv}&rdquo;</span>
                 </p>
-                <p className="mt-1 text-muted">{d.t}</p>
+                <p className="mt-1 text-muted"><RefText text={d.t} /></p>
                 <p className="mt-1 text-xs text-faint">
                   <StrongLink s={d.strong} />
                 </p>
@@ -665,7 +670,7 @@ export function BibleMusicView() {
                   )}
                 </p>
                 <p className="mt-1 text-muted">
-                  {t.t}
+                  <RefText text={t.t} />
                   <Refs refs={t.refs} />
                 </p>
               </li>
@@ -682,7 +687,7 @@ export function BibleMusicView() {
                 <span className="font-semibold text-ink">
                   {b.name}, {b.range}:
                 </span>{" "}
-                {b.note} Closing blessing: <RefLink r={b.doxology} />.
+                <RefText text={b.note} /> Closing blessing: <RefLink r={b.doxology} />.
               </li>
             ))}
           </ul>
@@ -700,7 +705,7 @@ export function BibleMusicView() {
                   <span className="block font-semibold text-ink">{c.who}</span>
                   <span className="block text-xs text-faint">Psalms {c.psalms}</span>
                   <span className="mt-1 block text-muted">
-                    {c.t}
+                    <RefText text={c.t} />
                     <Refs refs={c.refs} />
                   </span>
                 </span>
@@ -731,7 +736,7 @@ export function BibleMusicView() {
             {TRADITIONS.map((t) => (
               <li key={t.title} className="rounded-xl border border-line bg-panel p-3 text-sm">
                 <p className="font-semibold text-ink">{t.title}</p>
-                <p className="mt-1 text-muted">{t.t}</p>
+                <p className="mt-1 text-muted"><RefText text={t.t} /></p>
               </li>
             ))}
           </ul>
@@ -748,7 +753,7 @@ export function BibleMusicView() {
                 <a href={l.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent hover:underline">
                   {l.title} ↗
                 </a>
-                <p className="mt-1 text-muted">{l.t}</p>
+                <p className="mt-1 text-muted"><RefText text={l.t} /></p>
                 <p className="mt-1 text-xs text-faint">
                   {l.licenceUrl ? (
                     <a href={l.licenceUrl} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">

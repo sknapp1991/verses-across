@@ -7,7 +7,7 @@
  * to the reader. The chosen acrostic is kept on this device.
  */
 import { useEffect, useState } from "react";
-import { getVersion, readHref } from "@/lib/catalog";
+import { getVersion } from "@/lib/catalog";
 import { fetchBook } from "@/lib/chapter-store";
 import {
   ACROSTICS,
@@ -25,6 +25,7 @@ import {
   type Parallel,
 } from "@/lib/literary-shape";
 import { LabTopBar } from "./lab-top-bar";
+import { RefText, foundRef, RefLink } from "./ref-link";
 
 const STORE = "va-literary-shape";
 const NAMES: Record<string, string> = { gen: "Genesis", psa: "Psalm", pro: "Proverbs", isa: "Isaiah", lam: "Lamentations", mrk: "Mark" };
@@ -39,7 +40,8 @@ async function chapterOf(version: string, book: string, chapter: number): Promis
   return (b.chapters[String(chapter)]?.verses ?? []) as Verse[];
 }
 
-const link = (l: { book: string; chapter: number; verse: number }) => readHref({ work: "bible", book: l.book, chapter: l.chapter }, ["kjv", "hebrew"], String(l.verse));
+/** References open (and show their card) in the KJV beside the Hebrew. */
+const KJV_HEBREW = ["kjv", "hebrew"];
 
 export function LiteraryShape() {
   return (
@@ -233,9 +235,9 @@ function AcrosticView({ a }: { a: Acrostic }) {
                 </div>
               ))}
               <p className="mt-1 flex gap-2 border-t border-line pt-2 text-sm text-muted">
-                <a href={link({ book: a.book, chapter: a.chapter, verse: Number(g.v) })} className="shrink-0 tabular-nums text-accent hover:underline">
-                  {a.chapter}:{g.v}
-                </a>
+                <span className="shrink-0 tabular-nums">
+                  <RefLink r={foundRef({ book: a.book, chapter: a.chapter, verse: g.v }, `${a.chapter}:${g.v}`)} versions={KJV_HEBREW} className="text-accent hover:underline" />
+                </span>
                 <span>{english.get(g.v) ?? ""}</span>
               </p>
             </div>
@@ -316,9 +318,13 @@ function ParallelCard({ p, verses }: { p: Parallel; verses: Verse[] }) {
   return (
     <li className="space-y-2 rounded-xl border border-line bg-paper p-3">
       <div className="flex flex-wrap items-center gap-2">
-        <a href={link({ book: p.book, chapter: p.chapter, verse: p.verses[0] })} className="font-serif text-lg font-semibold text-accent hover:underline">
-          {p.ref}
-        </a>
+        <span className="font-serif text-lg font-semibold">
+          <RefLink
+            r={foundRef({ book: p.book, chapter: p.chapter, verse: p.verses[0], endVerse: p.verses.length > 1 ? p.verses[p.verses.length - 1] : undefined }, p.ref)}
+            versions={KJV_HEBREW}
+            className="text-accent hover:underline"
+          />
+        </span>
         <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">{KIND_NAME[p.kind].name}</span>
       </div>
       {p.verses.map((n, i) => {
@@ -340,7 +346,7 @@ function ParallelCard({ p, verses }: { p: Parallel; verses: Verse[] }) {
           </div>
         );
       })}
-      <p className="text-sm text-muted">{p.note}</p>
+      <p className="text-sm text-muted"><RefText text={p.note} /></p>
     </li>
   );
 }
@@ -406,9 +412,9 @@ function ChiasmRow({ l, mark, indent, centre }: { l: ChiasmLine; mark: string; i
               {l.label ? " " : ""}“{l.quote}”
             </span>
           )}{" "}
-          <a href={link(l)} className="whitespace-nowrap text-xs text-accent hover:underline">
-            {refOf(NAMES, l)}
-          </a>
+          <span className="text-xs">
+            <RefLink r={foundRef(l, refOf(NAMES, l))} versions={KJV_HEBREW} className="whitespace-nowrap text-accent hover:underline" />
+          </span>
         </span>
       </div>
     </li>

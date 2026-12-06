@@ -38,6 +38,7 @@ import {
   type Ref,
   type View,
 } from "@/lib/feasts";
+import { RefText, foundRef, LAB_REF_CLASS, RefLink as VerseLink } from "./ref-link";
 import { LabTopBar } from "./lab-top-bar";
 
 const hebrewFont = { fontFamily: "var(--font-hebrew), 'SBL Hebrew', serif" };
@@ -45,12 +46,16 @@ const greekFont = { fontFamily: "var(--font-greek), var(--font-serif)" };
 
 /* ---------------- small pieces ---------------- */
 
+/** A reference: hover (or tap on a phone) shows the verse in a card; click opens it in the reader. */
 function RefLink({ r }: { r: Ref }) {
-  return (
-    <Link href={refHref(r)} className="whitespace-nowrap text-accent hover:underline">
-      {refLabel(r)}
-    </Link>
-  );
+  const p = parseRef(r);
+  if (!p)
+    return (
+      <Link href={refHref(r)} className={LAB_REF_CLASS}>
+        {refLabel(r)}
+      </Link>
+    );
+  return <VerseLink r={foundRef(p, refLabel(r))} className={LAB_REF_CLASS} />;
 }
 
 function Refs({ refs }: { refs?: Ref[] }) {
@@ -72,7 +77,7 @@ function Refs({ refs }: { refs?: Ref[] }) {
 
 const LineText = ({ l }: { l: Line }) => (
   <>
-    {l.t}
+    <RefText text={l.t} />
     <Refs refs={l.refs} />
   </>
 );
@@ -142,7 +147,7 @@ function Views({ title, views }: { title: string; views?: View[] }) {
       <ul className="space-y-1.5">
         {views.map((v) => (
           <li key={v.who + v.t.slice(0, 20)} className="text-sm text-muted">
-            <span className="font-semibold text-ink">{v.who}:</span> {v.t}
+            <span className="font-semibold text-ink">{v.who}:</span> <RefText text={v.t} />
             <Refs refs={v.refs} />
           </li>
         ))}
@@ -371,7 +376,7 @@ function FeastCard({ f, open, onToggle }: { f: Feast; open: boolean; onToggle: (
             <ul className="space-y-1">
               {f.verses.map((p) => (
                 <li key={p.ref}>
-                  <RefLink r={p.ref} /> <span className="text-muted">{p.note}</span>
+                  <RefLink r={p.ref} /> <span className="text-muted"><RefText text={p.note} /></span>
                 </li>
               ))}
             </ul>
@@ -472,7 +477,7 @@ function ThisYear() {
               <tr key={d.name} className="border-b border-line last:border-0">
                 <td className="p-2 text-ink">
                   {d.name}
-                  {d.note && <span className="block text-xs text-faint">{d.note}</span>}
+                  {d.note && <span className="block text-xs text-faint"><RefText text={d.note} /></span>}
                 </td>
                 <td className="whitespace-nowrap p-2 text-muted">{dayWords(d.day)}</td>
                 <td className="whitespace-nowrap p-2 text-muted">{dayWords(b.dates[i].day)}</td>
@@ -610,7 +615,7 @@ export function FeastsView() {
             ))}
           </ol>
           <h3 className="pt-2 font-serif text-lg font-semibold text-ink">The Gezer Calendar</h3>
-          <p className="text-sm text-muted">{GEZER.intro}</p>
+          <p className="text-sm text-muted"><RefText text={GEZER.intro} /></p>
           <div className="overflow-x-auto rounded-2xl border border-line bg-panel">
             <table className="w-full text-left text-sm">
               <thead>
@@ -631,7 +636,7 @@ export function FeastsView() {
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-faint">{GEZER.note}</p>
+          <p className="text-xs text-faint"><RefText text={GEZER.note} /></p>
         </Section>
 
         <Section id="wheel" title="The year as a wheel" intro="Tap a feast to see it here, then open its card. Turn the wheel to start the year in spring or in autumn.">
@@ -651,7 +656,7 @@ export function FeastsView() {
 
         <Section id="pilgrim" title="The three pilgrimage feasts">
           <p className="text-muted">
-            {PILGRIM.intro}
+            <RefText text={PILGRIM.intro} />
             <Refs refs={PILGRIM.refs} />
           </p>
           <div className="grid gap-2 sm:grid-cols-3">
@@ -678,7 +683,7 @@ export function FeastsView() {
               <li key={s.name} className="rounded-xl border border-line bg-panel p-3">
                 <p className="font-semibold text-ink">{s.name}</p>
                 <p className="text-sm text-muted">
-                  {s.t}
+                  <RefText text={s.t} />
                   <Refs refs={s.refs} />
                 </p>
               </li>
@@ -702,7 +707,7 @@ export function FeastsView() {
                   </span>
                 </p>
                 <p className="text-sm text-muted">
-                  {s.t}
+                  <RefText text={s.t} />
                   <Refs refs={s.more} />
                 </p>
               </li>
@@ -762,7 +767,7 @@ export function FeastsView() {
                   {` · about ${w.count} times`}
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  {w.t}
+                  <RefText text={w.t} />
                   <Refs refs={w.refs} />
                 </p>
               </li>
