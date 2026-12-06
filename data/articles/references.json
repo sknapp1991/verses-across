@@ -360,7 +360,8 @@
  "books": {
   "Republic": {
    "wiki": "Republic (Plato)",
-   "by": "Plato"
+   "by": "Plato",
+   "read": "/read/republic/republic/1"
   },
   "Metaphysics": {
    "wiki": "Metaphysics (Aristotle)",
@@ -369,11 +370,12 @@
   "Theogony": {
    "wiki": "Theogony",
    "by": "Hesiod",
-   "read": "/read/theogony/theogony/1"
+   "read": "/read/hesiod/theogony/1"
   },
   "Works and Days": {
    "wiki": "Works and Days",
-   "by": "Hesiod"
+   "by": "Hesiod",
+   "read": "/read/hesiod/works-days/1"
   },
   "I and Thou": {
    "wiki": "I and Thou",
