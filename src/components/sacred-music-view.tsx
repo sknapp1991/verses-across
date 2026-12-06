@@ -200,8 +200,9 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 }
 
 function NoteDetail({ n, onPick }: { n: MusicNote; onPick: (id: string) => void }) {
-  const from = EDGES.filter((e) => e[1] === n.id);
-  const to = EDGES.filter((e) => e[0] === n.id);
+  const from = EDGES.filter((e) => !e[3] && e[1] === n.id);
+  const to = EDGES.filter((e) => !e[3] && e[0] === n.id);
+  const beside = EDGES.filter((e) => e[3] === "parallel" && (e[0] === n.id || e[1] === n.id));
   return (
     <div className="space-y-4">
       <header className="space-y-1">
@@ -266,11 +267,12 @@ function NoteDetail({ n, onPick }: { n: MusicNote; onPick: (id: string) => void 
           </Field>
         </div>
       </div>
-      {(from.length > 0 || to.length > 0) && (
+      {(from.length > 0 || to.length > 0 || beside.length > 0) && (
         <div className="grid gap-3 sm:grid-cols-2">
           {[
             { label: "Came from", list: from.map((e) => ({ id: e[0], why: e[2] })) },
             { label: "Led to", list: to.map((e) => ({ id: e[1], why: e[2] })) },
+            { label: "Alongside (parallel, not descent)", list: beside.map((e) => ({ id: e[0] === n.id ? e[1] : e[0], why: e[2] })) },
           ]
             .filter((g) => g.list.length)
             .map((g) => (
@@ -299,6 +301,8 @@ const ZOOMS = [0.6, 0.8, 1, 1.25, 1.5];
 
 export function SacredMusicView() {
   const [sel, setSel] = useState<string | null>(null);
+  // roving focus: only one note is in the Tab order; the arrow keys move between notes
+  const [focusId, setFocusId] = useState<string>(ORDER[0].id);
   const isPhone = () => window.matchMedia("(max-width: 639px)").matches;
   // a little smaller on phones to start
   const [zoom, setZoom] = useState(() => (isPhone() ? 1 : 2));
@@ -328,6 +332,7 @@ export function SacredMusicView() {
 
   const pick = (id: string, scroll = true) => {
     setSel(id);
+    setFocusId(id);
     // bring the note into view in the staff
     const p = LAYOUT.pos.get(id);
     const sc = scroller.current;
@@ -352,8 +357,8 @@ export function SacredMusicView() {
     else if (e.key === "End") next = ORDER[ORDER.length - 1].id;
     if (next) {
       e.preventDefault();
+      setFocusId(next);
       noteRefs.current.get(next)?.focus();
-      pick(next, false);
     }
   };
 
@@ -481,7 +486,7 @@ export function SacredMusicView() {
                 <line x1={W - 9} x2={W - 9} y1={TREBLE_TOP} y2={staffBottom} stroke="currentColor" strokeWidth={3} className="text-faint" />
 
                 {/* slurs: lines of influence */}
-                {EDGES.map(([a, b]) => {
+                {EDGES.map(([a, b, , kind]) => {
                   const p = LAYOUT.pos.get(a);
                   const q = LAYOUT.pos.get(b);
                   if (!p || !q) return null;
@@ -496,6 +501,7 @@ export function SacredMusicView() {
                       fill="none"
                       stroke="currentColor"
                       strokeWidth={lit ? 2.4 : 1.4}
+                      strokeDasharray={kind === "parallel" ? "5 5" : undefined}
                       strokeLinecap="round"
                       className={lit ? "text-accent" : "text-faint"}
                       opacity={sel && !lit ? 0.35 : 0.9}
@@ -520,7 +526,7 @@ export function SacredMusicView() {
                       }}
                       transform={`translate(${p.x} ${p.y})`}
                       role="button"
-                      tabIndex={0}
+                      tabIndex={note.id === focusId ? 0 : -1}
                       aria-pressed={on}
                       aria-label={`${note.name}. ${lineName(note.line)}, ${note.date}.${full ? " Has a recording." : ""}`}
                       onClick={() => pick(note.id)}
@@ -549,7 +555,7 @@ export function SacredMusicView() {
             </div>
           </div>
           <p className="text-xs text-faint">
-            Scroll sideways along the staff{phone ? " (or zoom out)" : ""}. Keyboard: Tab to the staff, then the arrow keys move note to note; Enter opens one.
+            Scroll sideways along the staff{phone ? " (or zoom out)" : ""}. Solid curves: one grew from the other. Dashed curves: parallel traditions that met or ran side by side, not descent. Keyboard: Tab once to reach the staff, then the arrow keys (and Home, End) move from note to note; Enter or Space opens one.
           </p>
         </section>
 

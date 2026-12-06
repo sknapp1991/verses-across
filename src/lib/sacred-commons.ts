@@ -589,42 +589,12 @@ export const COMMONS: Record<string, CommonsFile> = {
     "h": 0,
     "mime": "application/ogg"
   },
-  "Byzantine Ecclesiastical Hymn part1.ogg": {
-    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/46/Byzantine_Ecclesiastical_Hymn_part1.ogg/Byzantine_Ecclesiastical_Hymn_part1.ogg.mp3",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/4/46/Byzantine_Ecclesiastical_Hymn_part1.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "page": "https://commons.wikimedia.org/wiki/File:Byzantine_Ecclesiastical_Hymn_part1.ogg",
-    "licence": "CC0",
-    "credit": "Unknown author Unknown author · https://archive.org/details/Ecclesiastical_Byzantine_Hymns",
-    "w": 0,
-    "h": 0,
-    "mime": "application/ogg"
-  },
   "O frondens 2.ogg": {
     "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ad/O_frondens_2.ogg/O_frondens_2.ogg.mp3",
     "full": "https://upload.wikimedia.org/wikipedia/commons/a/ad/O_frondens_2.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "page": "https://commons.wikimedia.org/wiki/File:O_frondens_2.ogg",
     "licence": "Public domain",
     "credit": "User:Makemi · Edited version (applause at end removed) of File:O frondens.ogg ; Originally uploaded by creator",
-    "w": 0,
-    "h": 0,
-    "mime": "application/ogg"
-  },
-  "02 Carju Nebesnyj znamennyj raspev grind Moscow Patriarchal Choir.ogg": {
-    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/98/02_Carju_Nebesnyj_znamennyj_raspev_grind_Moscow_Patriarchal_Choir.ogg/02_Carju_Nebesnyj_znamennyj_raspev_grind_Moscow_Patriarchal_Choir.ogg.mp3",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/9/98/02_Carju_Nebesnyj_znamennyj_raspev_grind_Moscow_Patriarchal_Choir.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "page": "https://commons.wikimedia.org/wiki/File:02_Carju_Nebesnyj_znamennyj_raspev_grind_Moscow_Patriarchal_Choir.ogg",
-    "licence": "CC0",
-    "credit": "\"Old Russian Chant\" ( Drevnerusskij raspev ), a choir of the Moscow Patriarchate of the Russian Orthodox Chur…",
-    "w": 0,
-    "h": 0,
-    "mime": "application/ogg"
-  },
-  "Samuel Corwin - 09 - Tibetan Monks Chanting at Gyuto Branch Monastery House No 422 McLeod Ganj.ogg": {
-    "mp3": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/72/Samuel_Corwin_-_09_-_Tibetan_Monks_Chanting_at_Gyuto_Branch_Monastery_House_No_422_McLeod_Ganj.ogg/Samuel_Corwin_-_09_-_Tibetan_Monks_Chanting_at_Gyuto_Branch_Monastery_House_No_422_McLeod_Ganj.ogg.mp3",
-    "full": "https://upload.wikimedia.org/wikipedia/commons/7/72/Samuel_Corwin_-_09_-_Tibetan_Monks_Chanting_at_Gyuto_Branch_Monastery_House_No_422_McLeod_Ganj.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "page": "https://commons.wikimedia.org/wiki/File:Samuel_Corwin_-_09_-_Tibetan_Monks_Chanting_at_Gyuto_Branch_Monastery_House_No_422_McLeod_Ganj.ogg",
-    "licence": "CC BY 4.0",
-    "credit": "Samuel Corwin · Tibetan Monks Chanting at Gyuto Branch Monastery House No. 422, McLeod Ganj by Samuel Corwin",
     "w": 0,
     "h": 0,
     "mime": "application/ogg"

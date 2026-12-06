@@ -159,6 +159,7 @@ function Viewer({ list, index, onIndex, onClose }: { list: Work[]; index: number
   const f = COMMONS[w.file];
   const [view, setView] = useState<View>({ s: 1, x: 0, y: 0 });
   const [loaded, setLoaded] = useState(false);
+  const [broken, setBroken] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
@@ -206,6 +207,7 @@ function Viewer({ list, index, onIndex, onClose }: { list: Work[]; index: number
   const go = (d: number) => {
     setView({ s: 1, x: 0, y: 0 });
     setLoaded(false);
+    setBroken(false);
     onIndex((index + d + list.length) % list.length);
   };
 
@@ -282,6 +284,7 @@ function Viewer({ list, index, onIndex, onClose }: { list: Work[]; index: number
   return (
     <div
       role="dialog"
+      tabIndex={-1}
       aria-modal="true"
       aria-label={`${w.title}: picture viewer`}
       onKeyDown={onKey}
@@ -321,7 +324,15 @@ function Viewer({ list, index, onIndex, onClose }: { list: Work[]; index: number
           else zoomAt(2.5, e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2);
         }}
       >
-        {!loaded && <p className="absolute inset-0 flex items-center justify-center text-sm text-white/70">Loading from Wikimedia Commons…</p>}
+        {!loaded && !broken && <p className="absolute inset-0 flex items-center justify-center text-sm text-white/70">Loading from Wikimedia Commons…</p>}
+        {broken && (
+          <p className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center text-sm text-white/80">
+            Couldn&rsquo;t load the picture.
+            <a href={f.page} target="_blank" rel="noopener noreferrer" className="underline">
+              See it on Wikimedia Commons ↗
+            </a>
+          </p>
+        )}
         {/* eslint-disable-next-line @next/next/no-img-element -- a public-domain picture served by Wikimedia Commons */}
         <img
           key={src}
@@ -330,6 +341,7 @@ function Viewer({ list, index, onIndex, onClose }: { list: Work[]; index: number
           referrerPolicy="no-referrer"
           draggable={false}
           onLoad={() => setLoaded(true)}
+          onError={() => setBroken(true)}
           className="absolute inset-0 m-auto max-h-full max-w-full select-none object-contain"
           style={{
             transform: `translate(${view.x}px, ${view.y}px) scale(${view.s})`,

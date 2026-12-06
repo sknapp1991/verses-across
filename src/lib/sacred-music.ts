@@ -103,8 +103,8 @@ export const NOTES: MusicNote[] = [
     text: { w: "vedas", b: "rv1", c: 1, l: "Rig Veda 1.1, to Agni" },
     scale: {
       name: "Three pitch accents",
-      notes: ["E4", "F4", "G4"],
-      note: "An approximation: the low accent (anudatta), the base pitch (udatta) and the higher, falling accent (svarita), as most reciters sound them today.",
+      notes: ["D4", "E4", "F4"],
+      note: "An approximation: the base pitch (udatta) in the middle, the low accent (anudatta) about a tone below it, and the higher, falling accent (svarita) about a semitone above, as many reciters sound them today.",
     },
     instruments: "Voice alone.",
     history:
@@ -141,8 +141,8 @@ export const NOTES: MusicNote[] = [
     id: "samaveda",
     name: "Sama Veda chant",
     line: "vedic",
-    era: "classical",
-    at: 0.1,
+    era: "ancient",
+    at: 0.95,
     date: "collected by c. 1000 BCE or later; chanted ever since",
     text: { w: "vedas", b: "sv", c: 1, l: "Sama Veda, part 1" },
     scale: {
@@ -324,8 +324,8 @@ export const NOTES: MusicNote[] = [
       {
         kind: "link",
         href: "https://commons.wikimedia.org/wiki/File:Oldest_recording_of_the_Quran_1885.oga",
-        title: "The oldest known recording of Qur'an recitation, Mecca 1885 (opens on Wikimedia Commons)",
-        by: "recorded by Christiaan Snouck Hurgronje",
+        title: "An early recording of Qur'an recitation in Mecca, commissioned by Christiaan Snouck Hurgronje, date uncertain (opens on Wikimedia Commons)",
+        by: "Snouck Hurgronje's recordings",
         licence: "Public domain",
       },
     ],
@@ -338,7 +338,7 @@ export const NOTES: MusicNote[] = [
     at: 0.95,
     date: "from c. 622, in Medina",
     text: { w: "hadith", b: "bukhari", c: 10, l: "Sahih al-Bukhari, book 10 (the Call to Prayers)" },
-    scaleNote: "Sung freely by one voice; each muezzin and each city has its own way.",
+    scaleNote: "Called freely by one voice; each muezzin and each city has its own way.",
     instruments: "One voice, from a minaret or, today, a loudspeaker.",
     history:
       "The hadith tell how the first Muslims in Medina chose a human voice to call to prayer, rather than a bell or a horn. Bilal ibn Rabah, a freed slave from Abyssinia, was the first muezzin. Its words are not a Qur'an verse.",
@@ -401,7 +401,6 @@ export const NOTES: MusicNote[] = [
     instruments: "Voices, over a held drone note (the ison).",
     history:
       "Byzantine hymns are sorted into eight modes (the Octoechos), a system tradition links to John of Damascus. A written notation of signs grew from the 10th century. Greek Orthodox churches sing in this tradition today.",
-    listen: [{ kind: "play", file: "Byzantine Ecclesiastical Hymn part1.ogg", title: "Byzantine church hymns", by: "Eastern Orthodox chanters" }],
   },
   {
     id: "cantillation",
@@ -492,7 +491,6 @@ export const NOTES: MusicNote[] = [
     instruments: "Men's voices in unison.",
     history:
       "When Kyivan Rus became Christian (988), it took Byzantine chant and grew its own. Znamenny chant is named after its notation signs. Old Believers still sing it, and Russian composers drew on its melodies.",
-    listen: [{ kind: "play", file: "02 Carju Nebesnyj znamennyj raspev grind Moscow Patriarchal Choir.ogg", title: "O Heavenly King (Znamenny chant)", by: "Moscow Patriarchal Choir" }],
   },
   {
     id: "mevlevi",
@@ -548,7 +546,15 @@ export const NOTES: MusicNote[] = [
     instruments: "Voices, long horns (dungchen), double-reed oboes (gyaling), drums, cymbals and bells.",
     history:
       "Tibetan Buddhism took its chant from Indian teachers and grew its own styles. Monks of the Gyume and Gyuto colleges are known for deep 'chord' chanting. The chant is written in a notation of curved lines (yang-yig) showing the rise and fall of the voice.",
-    listen: [{ kind: "play", file: "Samuel Corwin - 09 - Tibetan Monks Chanting at Gyuto Branch Monastery House No 422 McLeod Ganj.ogg", title: "Monks chanting at a Gyuto branch house, McLeod Ganj", by: "Samuel Corwin" }],
+    listen: [
+      {
+        kind: "link",
+        href: "https://commons.wikimedia.org/wiki/File:Samuel_Corwin_-_09_-_Tibetan_Monks_Chanting_at_Gyuto_Branch_Monastery_House_No_422_McLeod_Ganj.ogg",
+        title: "Monks chanting at a Gyuto branch house, McLeod Ganj (opens on Wikimedia Commons)",
+        by: "Samuel Corwin",
+        licence: "CC BY 4.0",
+      },
+    ],
   },
   {
     id: "gurbani-kirtan",
@@ -752,8 +758,12 @@ export const NOTES: MusicNote[] = [
   },
 ];
 
-/** Lines of influence: [from, to, why]. */
-export const EDGES: [string, string, string][] = [
+/**
+ * Lines between notes: [from, to, why, kind]. Without a kind, a line of influence (drawn solid, from the earlier to the
+ * later). "parallel": traditions that met or ran side by side, not one descending from the other (drawn dashed).
+ */
+export type EdgeKind = "parallel";
+export const EDGES: [string, string, string, EdgeKind?][] = [
   ["temple-psalmody", "second-temple", "the same psalms, sung again in the rebuilt Temple"],
   ["second-temple", "cantillation", "reading Scripture aloud in synagogue"],
   ["cantillation", "hazzanut", "synagogue song"],
@@ -764,7 +774,7 @@ export const EDGES: [string, string, string][] = [
   ["octoechos", "znamenny", "Byzantine chant came to Rus"],
   ["znamenny", "rachmaninoff", "old chant melodies in new choral music"],
   ["early-church", "ambrosian", "psalms and hymns in the Latin West"],
-  ["ambrosian", "gregorian", "Latin chant"],
+  ["ambrosian", "gregorian", "two Latin chant traditions side by side: Gregorian grew from Roman and Frankish chant, not from Milan's", "parallel"],
   ["gregorian", "hildegard", "chant"],
   ["gregorian", "organum", "new voices added over the chant"],
   ["organum", "machaut", "polyphony"],
@@ -779,13 +789,13 @@ export const EDGES: [string, string, string][] = [
   ["spirituals", "gospel", "spirituals and blues became gospel"],
   ["rigveda", "samaveda", "Rig Veda verses set to melody"],
   ["rigveda", "pali-chant", "monks kept texts by memory, like Vedic reciters before them"],
-  ["pali-chant", "fanbai", "Buddhism reached China"],
+  ["pali-chant", "fanbai", "both Buddhist; Chinese chant came from Indian and Central Asian monks, not from the Pali line", "parallel"],
   ["fanbai", "shomyo", "from China to Japan"],
   ["kagura", "gagaku", "kagura songs are part of the court repertoire"],
   ["alvars", "bhajan", "the bhakti movement spread north"],
-  ["bhajan", "gurbani-kirtan", "hymns of the bhakti saints Kabir and Namdev are in the Guru Granth Sahib"],
-  ["mevlevi", "qawwali", "Sufi listening (sama)"],
-  ["qawwali", "gurbani-kirtan", "shared ragas; Sheikh Farid's verses are in the Guru Granth Sahib"],
+  ["gurbani-kirtan", "bhajan", "the same age and the same devotion; hymns of the bhakti saints Kabir and Namdev are in the Guru Granth Sahib", "parallel"],
+  ["mevlevi", "qawwali", "two Sufi traditions of listening (sama), in different orders and lands", "parallel"],
+  ["qawwali", "gurbani-kirtan", "neighbours sharing ragas; Sheikh Farid's verses are in the Guru Granth Sahib", "parallel"],
   ["quran-recitation", "adhan", "the voice alone, calling and reciting"],
 ];
 

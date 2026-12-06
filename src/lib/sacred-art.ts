@@ -507,6 +507,7 @@ export const WORKS: Work[] = [
       "Curling waves and clouds show the Chinese styles that reached Iran under the Mongols.",
     ],
     file: '"Jonah and the Whale", Folio from a Jami al-Tavarikh (Compendium of Chronicles) MET DP245132.jpg',
+    pictureNote: "Some Muslims object to pictures of any prophet; this page is shown here as a historical manuscript.",
   },
 
   /* ---------------- renaissance (1400–1600) ---------------- */
@@ -518,7 +519,7 @@ export const WORKS: Work[] = [
     year: 1420,
     era: "renaissance",
     made: "Trinity Monastery of Saint Sergius, near Moscow",
-    now: "Tretyakov Gallery, Moscow",
+    now: "Trinity Lavra of St Sergius, Sergiev Posad (in the Tretyakov Gallery until it was handed to the Church in 2023)",
     tradition: "christian",
     kind: "Icon (tempera on wood)",
     text: bible("gen", 18, 1, "Genesis 18:1-8"),
@@ -1114,8 +1115,8 @@ export const TOUR: { id: string; note: string }[] = [
   { id: "dome-of-the-rock", note: "Jerusalem, 691: one of the first great buildings of Islam. Its beauty is in pattern, plants and words, not figures." },
   { id: "kells", note: "Around 800 in the islands off Britain: a whole page for three words of Matthew. Writing itself becomes the picture." },
   { id: "diamond-sutra", note: "868, China: the oldest dated printed book we have. Printing spread sacred texts long before Gutenberg." },
-  { id: "golden-haggadah", note: "Catalonia, c. 1320: a book for the family Passover table, gold on every page." },
   { id: "giotto-lamentation", note: "Padua, c. 1305: Giotto makes us stand among the mourners. Painting begins to feel like being there." },
+  { id: "golden-haggadah", note: "Catalonia, c. 1320: a book for the family Passover table, gold on every page." },
   { id: "eyck-annunciation", note: "Bruges, 1430s: oil paint brings light and tiny detail, and every detail carries a meaning." },
   { id: "creation-of-adam", note: "Rome, c. 1511: the most famous gap in art. The High Renaissance at its height." },
   { id: "caravaggio-isaac", note: "Around 1600: Caravaggio's light and darkness turn a Bible story into a moment of real fear." },
