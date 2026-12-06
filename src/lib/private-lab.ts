@@ -69,8 +69,8 @@ const PRIVATE_STATUS: Record<string, string> = {
   [BATTLES_PATH]: "Queued: 2028",
   [SIN_PATH]: "Queued: 2028",
   [GARLAND_PATH]: "Launches on its own (the game)",
-  [ART_PATH]: "In the private lab",
-  [SACRED_MUSIC_PATH]: "In the private lab",
+  [ART_PATH]: "New: first version (Dec 6)",
+  [SACRED_MUSIC_PATH]: "New: first version (Dec 6)",
 };
 export const READY_STATUS = "Ready, graduating later";
 
