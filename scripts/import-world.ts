@@ -4030,13 +4030,14 @@ async function manu() {
 
 /**
  * The Kebra Nagast (The Glory of Kings), E. A. Wallis Budge's translation (The Queen of Sheba and Her Only Son
- * Menyelek, 1922), from sacred-texts.com (read in Chrome, Dec 6 2026, saved to data/raw/kebra-nagast/, git-ignored):
- * one page per chapter, the reader's text as HTML. Chapter = Budge's numbered chapter (1-117); verse = paragraph, in
+ * Menyelek, 1922), from sacred-texts.com (fetched in Chrome Dec 6 2026 under Skylar's standing OK for Sacred Texts B11
+ * (one a day, docs/texts-to-add.md), saved to data/raw/kebra-nagast/, git-ignored): one page per chapter, the reader's text as HTML. Chapter = Budge's numbered chapter (1-117); verse = paragraph, in
  * order (Budge has no verse numbers). Left out: page numbers ("p. 15"), the plates and their captions, the site's ad
  * slots, footnote marks (the pages carry no footnote text) and Budge's introduction. A paragraph that runs over a page
  * break is joined again: after "[paragraph continues]", and where the next page starts mid-sentence (lower case, or
  * the paragraph before has no closing stop). The book's opening invocation, before chapter 1, is chapter 1's note;
- * the colophon (Isaac the translator's prayer) closes chapter 117 under its own heading.
+ * the colophon (Isaac the translator's prayer) closes chapter 117 under its own heading. A few slips of the
+ * transcription are corrected (FIXES), and a few chapter titles (TITLE_FIXES).
  */
 async function kebraNagast() {
   const raw = JSON.parse(await readFile(path.join(ROOT, "data", "raw", "kebra-nagast", "kebra-nagast-budge-sacred-texts.json"), "utf8")) as {
@@ -4044,6 +4045,7 @@ async function kebraNagast() {
   };
   const pages = Object.entries(raw.pages).map(([k, p]) => ({ slug: k.replace("/book/the-kebra-nagast/", ""), ...p }));
   const BREAK = "\u0000";
+  const FOOTNOTE = /\s*<a href="[^"]*#fn[-_][^"]*"[^>]*>\d+<\/a>/g;
   const text = (h: string) =>
     decodeEntities(h.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, ""))
       .replace(/\s+/g, " ")
@@ -4058,7 +4060,7 @@ async function kebraNagast() {
       .replace(/<p><a>p\. \w+<\/a><\/p>/g, `<p>${BREAK}</p>`)
       .replace(/<div>([^<]*[^<\s][^<]*)/g, "<p>$1</p>") // a list's first line, set straight inside its <div> (43)
       .replace(/<a><\/a>/g, "")
-      .replace(/\s*<a href="#fn-[^"]*"[^>]*>\d+<\/a>/g, "") // footnote marks
+      .replace(FOOTNOTE, "") // footnote marks ("#fn-…", and links to "/book/…#fn_266")
       .replace(/<h\d>[\s\S]*?<\/h\d>/g, "")
       .replace(/<hr>/g, "");
     const rest = h.replace(/<p>[\s\S]*?<\/p>/g, "").replace(/<\/?div>/g, "").replace(new RegExp(BREAK, "g"), "").trim();
@@ -4090,6 +4092,26 @@ async function kebraNagast() {
       .toLowerCase()
       .replace(/\p{L}[\p{L}’']*/gu, (w, at: number) => (at > 0 && SMALL.has(w) ? w : w[0].toUpperCase() + w.slice(1)))
       .replace(/\bI\.E\./g, "i.e.");
+  // the transcription's slips (review, Dec 6): "chapter:verse" → [as printed, corrected], each matching exactly once
+  const FIXES: Record<string, [string, string][]> = {
+    "29:3": [["the Queen. saying", "the Queen, saying"]],
+    "29:4": [["increase In me", "increase in me"]],
+    "30:4": [["cast Him.. And", "cast Him. And"]],
+    "38:2": [["thou a, canst", "thou canst"]],
+    "60:2": [["he who Lath gone", "he who hath gone"]],
+    "60:3": [
+      ["neglected rue.", "neglected me."],
+      ["Woe he unto us", "Woe be unto us"],
+    ],
+    "60:4": [["and these is none", "and there is none"]],
+    "60:7": [["thy Father, For God", "thy Father, for God"]],
+  };
+  // headings: a stray full stop (72), Mâkĕdâ as Budge spells her in the text (85: "MÂKEDÂ"), "about" in lower case (96)
+  const TITLE_FIXES: Record<number, [string, string][]> = {
+    72: [["Rome. (Constantinople)", "Rome (Constantinople)"]],
+    85: [["Mâkedâ", "Mâkĕdâ"]],
+    96: [["Prophecy About", "Prophecy about"]],
+  };
   await resetVersion("kebra-nagast", "budge-kn");
   let total = 0;
   const counts: number[] = [];
@@ -4113,7 +4135,20 @@ async function kebraNagast() {
       list.push("Colophon", ...paras(col.html, "colophon"));
     }
     if (!list.length) throw new Error(`kebra-nagast ${n}: no paragraphs`);
-    await writeChapter("kebra-nagast", "budge-kn", "kebra-nagast", n, numbered(list), note, titleCase(text(head[2].replace(/<a><\/a>\s*<a href="#fn-[^"]*"[^>]*>\d+<\/a>/g, ""))));
+    for (const [k, t] of list.entries()) {
+      for (const [a, b] of FIXES[`${n}:${k + 1}`] ?? []) {
+        if (list[k].split(a).length !== 2) throw new Error(`kebra-nagast ${n}:${k + 1}: fix "${a}" matches ${list[k].split(a).length - 1} times`);
+        list[k] = list[k].replace(a, b);
+      }
+      // a footnote number left behind ('fornication." 1')
+      if (/[."”] \d+(\s|$)/.test(list[k])) throw new Error(`kebra-nagast ${n}:${k + 1}: a footnote number in the text: …${t.slice(-60)}`);
+    }
+    let title = titleCase(text(head[2].replace(/<a><\/a>/g, "").replace(FOOTNOTE, "")));
+    for (const [a, b] of TITLE_FIXES[n] ?? []) {
+      if (title.split(a).length !== 2) throw new Error(`kebra-nagast ${n}: title fix "${a}" matches ${title.split(a).length - 1} times`);
+      title = title.replace(a, b);
+    }
+    await writeChapter("kebra-nagast", "budge-kn", "kebra-nagast", n, numbered(list), note, title);
     total += list.length;
     counts.push(list.length);
   }
