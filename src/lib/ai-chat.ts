@@ -51,6 +51,10 @@ type Chat = {
   messages: ChatMsg[];
   attached: AttachedVerse | null;
   box: WinBox | null;
+  /** Desktop (hub c86e65d7): docked as a full-height panel at the right, beside the reading, instead of floating. */
+  docked: boolean;
+  /** The docked panel's width (px); null = the default. */
+  dockW: number | null;
   /** Server has a helper service configured (null = not checked yet). */
   ready: boolean | null;
   /** "In depth": longer, more thorough answers (slower). */
@@ -59,9 +63,9 @@ type Chat = {
   draft: { text: string; id: number } | null;
 };
 
-const KEY = "gs:ai:v1"; // this device: open / minimized, the window box, In depth
+const KEY = "gs:ai:v1"; // this device: open / minimized, the window box, docked (and its width), In depth
 const TALK = "va-helper-talk:v1"; // this tab: the conversation
-let chat: Chat = { open: false, minimized: false, busy: false, messages: [], attached: null, box: null, ready: null, deep: false, draft: null };
+let chat: Chat = { open: false, minimized: false, busy: false, messages: [], attached: null, box: null, docked: false, dockW: null, ready: null, deep: false, draft: null };
 const SERVER = chat;
 let loaded = false;
 let readingCtx: ReadingContext | null = null;
@@ -69,8 +73,8 @@ const subs = new Set<() => void>();
 
 function persist() {
   try {
-    const { open, minimized, box, deep } = chat;
-    localStorage.setItem(KEY, JSON.stringify({ open, minimized, box, deep }));
+    const { open, minimized, box, docked, dockW, deep } = chat;
+    localStorage.setItem(KEY, JSON.stringify({ open, minimized, box, docked, dockW, deep }));
   } catch {
     /* private mode */
   }
@@ -114,6 +118,8 @@ function load() {
             .map((m) => (m.role === "model" && !m.text && !m.actions?.length ? { ...m, text: "(no answer — the page was closed)", error: true } : m))
         : [],
       box: s.box ?? null,
+      docked: s.docked === true,
+      dockW: typeof s.dockW === "number" && isFinite(s.dockW) ? s.dockW : null,
       deep: s.deep === true,
     };
     // The conversation used to be kept on the device (before Dec 2): it now lasts only for the tab.
@@ -150,6 +156,22 @@ export function useAiChat() {
   );
 }
 
+/**
+ * Just "the helper is showing and set to dock" (the app shell makes room for it): a yes / no, so the shell re-renders
+ * only when that changes, not on every word of an answer streaming in.
+ */
+export function useAiDockShowing() {
+  return useSyncExternalStore(
+    (l) => {
+      load();
+      subs.add(l);
+      return () => subs.delete(l);
+    },
+    () => chat.docked && !!chat.ready && chat.open && !chat.minimized,
+    () => false,
+  );
+}
+
 export const setReadingContext = (c: ReadingContext | null) => {
   readingCtx = c;
   set({}, false); // new snapshot: the window's title shows the chapter
@@ -183,6 +205,20 @@ export const takeAiDraft = () => set({ draft: null }, false);
 export const minimizeAi = () => set({ minimized: true });
 export const closeAi = () => set({ open: false, minimized: false });
 export const setAiBox = (box: WinBox) => set({ box });
+/**
+ * Desktop: the helper docked at the right as a full-height side panel (true) or a floating window (false). Only where
+ * it is drawn changes (same window, same conversation, an answer still streaming keeps streaming); remembered on this
+ * device. Phones and narrow screens always float (AI_DOCK_QUERY), the choice kept for a wider screen.
+ */
+export const setAiDocked = (docked: boolean) => set({ docked });
+export const setAiDockW = (dockW: number | null) => set({ dockW });
+/** Wide enough to dock the helper beside the reading (narrower: it floats, and the dock button is hidden). */
+export const AI_DOCK_QUERY = "(min-width: 1024px) and (min-height: 501px)";
+export const AI_DOCK_W = 400;
+export const AI_DOCK_MIN_W = 300;
+/** The docked width kept between the minimum and the most it may take (45% of the screen, at most 640 px). */
+export const clampDockW = (w: number | null, vw: number) =>
+  Math.round(Math.max(AI_DOCK_MIN_W, Math.min(w ?? AI_DOCK_W, Math.min(640, vw * 0.45))));
 export const setAiDeep = (deep: boolean) => set({ deep });
 export const detachVerse = () => set({ attached: null }, false);
 export const clearAiChat = () => set({ messages: [], attached: null });

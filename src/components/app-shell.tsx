@@ -29,6 +29,8 @@ import { DayFilledBuzz } from "./day-buzz";
 import { useModeSync, useSimpleHides } from "@/lib/mode";
 import { pageColor, setThemeColor } from "@/lib/theme-color";
 import { applyCustomLook, colourEditorOpen } from "@/lib/custom-look";
+import { AI_DOCK_QUERY, useAiDockShowing } from "@/lib/ai-chat";
+import { usePrivate } from "@/lib/privacy";
 
 /*
  * Loaded when first shown, not with the page (docs/seo-plan.md 1.8, speed; Dec 3): the Search, My Study, Plans &
@@ -115,7 +117,15 @@ export function AppShell({ children }: { children: ReactNode }) {
   // Room for the Library list, the reading and a side panel together (an upright iPad hasn't): with a panel open
   // on a narrower screen the list folds away and the ☰ button opens it as a drawer instead.
   const roomy = useMediaQuery("(min-width: 1100px)", true);
-  const listFolded = wide && !roomy && (tabs.length > 0 || xrefMode);
+  // The helper docked at the right (hub c86e65d7) takes room like a side panel. With it and another side panel both
+  // open, the list folds away unless the screen is very wide, so the reading keeps a usable width.
+  const aiDockShowing = useAiDockShowing();
+  const privateMode = usePrivate();
+  const dockWide = useMediaQuery(AI_DOCK_QUERY, false);
+  const aiDocked = wide && dockWide && aiDockShowing && !privateMode;
+  const veryRoomy = useMediaQuery("(min-width: 1500px)", false);
+  const sidePanel = tabs.length > 0 || xrefMode;
+  const listFolded = wide && ((!roomy && (sidePanel || aiDocked)) || (aiDocked && sidePanel && !veryRoomy));
   // "/" opens search (desktop keyboard shortcut).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -158,6 +168,10 @@ export function AppShell({ children }: { children: ReactNode }) {
         </aside>
         <main className="relative min-w-0 flex-1">{children}</main>
         {wide && <Dock />}
+        {/* The helper's window: floating (fixed, so it takes no room here) or, docked, the right-most panel of this
+            row, full height beside the reading and any side panel (ai-window.tsx). Always rendered here, so docking
+            and floating never remount it. */}
+        <AiWindow dockable />
       </div>
 
       <Modal open={!wide && !!panel} onClose={() => closePanel()} variant="sheet" label={panel ? PANEL_LABEL[panel] : "Panel"} noSwipe>
@@ -168,7 +182,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
       </Modal>
 
-      <AiWindow />
       <ProgressWatcher />
       <FindsSlot />
       <SyncDialog />

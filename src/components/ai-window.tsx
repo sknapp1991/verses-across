@@ -4,6 +4,11 @@
  * the reader (a chapter, Settings, a plan…), each shown as a short line under the answer, tappable to redo.
  * Desktop: a floating window — drag the title bar to move, the corner to resize, – to minimize
  * (it becomes the Ask button in the top bar). Phone: a sheet over the bottom of the reader.
+ * Desktop, docked (hub c86e65d7): the title bar's dock button turns the same window into a full-height panel at the
+ * right, beside the reading (app-shell.tsx renders it in the row with the reading and the side panels, so it takes
+ * its own room there and the reading narrows); the float button turns it back. Only its frame changes: the component
+ * stays mounted in the same place, so the conversation, the question being typed and an answer still streaming carry
+ * over. Remembered on this device (ai-chat.ts, setAiDocked). Phones and narrow screens: always floating, no button.
  * Every question includes where the reader is (chapter, versions, Simple or Advanced), and optionally a verse.
  */
 import { SITE_NAME, SITE_SIDE } from "@/lib/site";
@@ -20,8 +25,12 @@ import {
   minimizeAi,
   runAction,
   sendAi,
+  AI_DOCK_QUERY,
+  clampDockW,
   setAiBox,
   setAiDeep,
+  setAiDocked,
+  setAiDockW,
   stopAi,
   takeAiDraft,
   useAiChat,
@@ -39,7 +48,7 @@ import { ENTITY, stripEntities } from "@/lib/entities";
 import { findRefs } from "@/lib/refs";
 import { getItem, saveNote, type StudyRef } from "@/lib/study";
 import { buildShareText, shareText } from "@/lib/ai-share";
-import { CloseIcon, CopyIcon, MinusIcon, NoteIcon, SendIcon, ShareIcon, SparkIcon, StopIcon, TrashIcon } from "./icons";
+import { CloseIcon, CopyIcon, DockRightIcon, FloatIcon, MinusIcon, NoteIcon, SendIcon, ShareIcon, SparkIcon, StopIcon, TrashIcon } from "./icons";
 import { useReaderState } from "./use-reader-state";
 import { HELPER_PRIVACY, usePrivate } from "@/lib/privacy";
 
@@ -86,10 +95,18 @@ function ActionLines({ actions }: { actions: ActionLine[] }) {
   );
 }
 
-export function AiWindow() {
+/**
+ * `dockable`: this window may dock at the right (only the app shell's, which renders it in the row beside the reading;
+ * the stand-alone pages' windows, echoes.tsx and layers-view.tsx, always float).
+ */
+export function AiWindow({ dockable = false }: { dockable?: boolean }) {
   const chat = useAiChat();
   const privateMode = usePrivate();
   const wide = useMediaQuery(WIDE_QUERY, true);
+  const dockWide = useMediaQuery(AI_DOCK_QUERY, false);
+  /** The dock button shows: desktop, wide enough, in the app shell. */
+  const canDock = dockable && wide && dockWide;
+  const docked = canDock && chat.docked;
   const [box, setBox] = useState<WinBox | null>(null);
   const [input, setInput] = useState("");
   const scroller = useRef<HTMLDivElement>(null);
@@ -109,13 +126,23 @@ export function AiWindow() {
 
   // Position: saved box (kept inside the screen) or a default at the right.
   useEffect(() => {
-    if (!showing || !wide) return;
+    if (!showing || !wide || docked) return;
     const fit = () => setBox((b) => clampBox(b ?? chat.box ?? defaultBox()));
     fit();
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- chat.box only seeds the first position
-  }, [showing, wide]);
+  }, [showing, wide, docked]);
+  // Docked: its width, kept within the screen as the window is resized.
+  const [vw, setVw] = useState(1280);
+  useEffect(() => {
+    if (!docked) return;
+    const on = () => setVw(window.innerWidth);
+    on();
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, [docked]);
+  const dockW = clampDockW(chat.dockW, vw);
 
   // Scrolling: a new question puts that question (and the start of its answer) at the top, and the
   // view then stays put while the answer streams in — read from the beginning. Opening the window (or
@@ -131,7 +158,7 @@ export function AiWindow() {
     }
     seen.current = count;
   }, [count]);
-  const sized = !wide || !!box; // desktop: wait until the window has its size, or there's nothing to scroll yet
+  const sized = !wide || docked || !!box; // desktop: wait until the window has its size, or there's nothing to scroll yet
   // Opening: the window itself first (the tap answered at once), the saved conversation a frame later (up to 40
   // answers, each scanned for verse references and words, used to hold up the tap by seconds on slow phones).
   const [filled, setFilled] = useState(false);
@@ -251,7 +278,29 @@ export function AiWindow() {
     window.addEventListener("pointerup", onUp);
   };
 
-  const frame = wide
+  /** Docked: drag the left edge to make the panel wider or narrower (double-click: back to the default). */
+  const dockResize = (e: React.PointerEvent) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const startX = e.clientX;
+    const startW = dockW;
+    const onMove = (ev: PointerEvent) => {
+      window.getSelection()?.removeAllRanges();
+      setAiDockW(clampDockW(startW - (ev.clientX - startX), window.innerWidth));
+    };
+    const onUp = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+  };
+
+  const frame = docked
+    ? { width: dockW }
+    : wide
     ? box
       ? { left: box.x, top: box.y, width: box.w, height: box.h }
       : { visibility: "hidden" as const }
@@ -263,13 +312,17 @@ export function AiWindow() {
     <section
       aria-label="Ask the helper"
       style={frame}
-      className={`fixed z-40 flex flex-col overflow-hidden border border-line bg-panel shadow-2xl ${
-        wide ? "rounded-xl" : "inset-x-0 bottom-0 h-[72dvh] rounded-t-2xl pb-[env(safe-area-inset-bottom)]"
+      data-ai-docked={docked ? "" : undefined}
+      // Docked: in the row beside the reading (app-shell.tsx), full height, taking its own room like the side panels.
+      className={`flex flex-col overflow-hidden bg-panel print:hidden ${
+        docked
+          ? "relative shrink-0 border-l border-line"
+          : `fixed z-40 border border-line shadow-2xl ${wide ? "rounded-xl" : "inset-x-0 bottom-0 h-[72dvh] rounded-t-2xl pb-[env(safe-area-inset-bottom)]"}`
       }`}
     >
       <header
-        onPointerDown={wide ? (e) => dragFrom(e, "move") : phoneResize}
-        className={`flex shrink-0 items-center gap-1 border-b border-line bg-raised py-1 pl-3 pr-1 ${wide ? "cursor-move select-none" : "touch-none select-none"}`}
+        onPointerDown={docked ? undefined : wide ? (e) => dragFrom(e, "move") : phoneResize}
+        className={`flex shrink-0 items-center gap-1 border-b border-line bg-raised py-1 pl-3 pr-1 ${docked ? "" : wide ? "cursor-move select-none" : "touch-none select-none"}`}
       >
         <SparkIcon className="shrink-0 text-accent" width={18} height={18} />
         <h2 className="min-w-0 flex-1 truncate text-sm font-semibold">
@@ -278,6 +331,17 @@ export function AiWindow() {
         {chat.messages.length > 0 && (
           <button type="button" onClick={clearAiChat} aria-label="Clear conversation" title="Clear conversation" className="flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-panel hover:text-ink">
             <TrashIcon width={17} height={17} />
+          </button>
+        )}
+        {canDock && (
+          <button
+            type="button"
+            onClick={() => setAiDocked(!docked)}
+            aria-label={docked ? "Float window" : "Dock to the side"}
+            title={docked ? "Float window" : "Dock to the side (a panel beside the reading)"}
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-panel hover:text-ink"
+          >
+            {docked ? <FloatIcon width={18} height={18} /> : <DockRightIcon width={18} height={18} />}
           </button>
         )}
         <button type="button" onClick={minimizeAi} aria-label="Minimize" title="Minimize (reopen with ✦ at the top)" className="flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-panel hover:text-ink">
@@ -501,7 +565,16 @@ export function AiWindow() {
         </p>
       </div>
 
-      {wide && (
+      {docked && (
+        <div
+          onPointerDown={dockResize}
+          onDoubleClick={() => setAiDockW(null)}
+          title="Drag to resize (double-click to reset)"
+          aria-hidden
+          className="absolute inset-y-0 left-0 z-10 w-1.5 cursor-ew-resize hover:bg-accent/30"
+        />
+      )}
+      {wide && !docked && (
         <>
           {/* Resize from any side but the title bar; the corner grip is drawn so it's easy to find. */}
           <div onPointerDown={(e) => dragFrom(e, "left")} aria-hidden className="absolute inset-y-8 left-0 w-1.5 cursor-ew-resize hover:bg-accent/30" />

@@ -178,6 +178,14 @@ export const UsersIcon = (p: P) => (
 export const WidthIcon = (p: P) => (
   <svg {...base(p)}><path d="M4 4v16M20 4v16M7.5 12h9M10 9.5L7.5 12l2.5 2.5M14 9.5l2.5 2.5-2.5 2.5" /></svg>
 );
+/** Dock to the side: a window with its right-hand column filled (the helper as a side panel, hub c86e65d7). */
+export const DockRightIcon = (p: P) => (
+  <svg {...base(p)}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M15 4v16" /><path d="M15 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4z" fill="currentColor" fillOpacity={0.35} /></svg>
+);
+/** Float window: a small window raised off a larger one (the helper back as a floating window). */
+export const FloatIcon = (p: P) => (
+  <svg {...base(p)}><rect x="3" y="7" width="13" height="13" rx="2" /><path d="M8 7V5a1 1 0 011-1h11a1 1 0 011 1v10a1 1 0 01-1 1h-4" /></svg>
+);
 /** More (⋯): the menu's row for the other tools (the More sheet). */
 export const MoreIcon = (p: P) => (
   <svg {...base(p)}><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" /><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none" /></svg>
