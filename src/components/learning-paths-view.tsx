@@ -28,6 +28,7 @@ import {
   pathCounts,
   standing,
   streaks,
+  todayCount,
   todayPicks,
   weeksOf,
   ymd,
@@ -339,7 +340,7 @@ export function LearningPathsView() {
 
   const all = useMemo(() => PATHS.concat(ownPaths(store)), [store]);
   const mine = useMemo(() => all.filter((p) => !!enrolmentOf(store, p.id)), [all, store]);
-  const n = Math.max(1, Math.min(3, Number(store[KEYS.today]) || 2));
+  const n = todayCount(store);
   const picks = useMemo(() => todayPicks(store, mine, today, n), [store, mine, today, n]);
   const streak = useMemo(() => streaks(store, today, all), [store, today, all]);
 

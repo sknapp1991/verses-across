@@ -213,14 +213,17 @@ export { dayIndex };
 /**
  * Where a started plan stands today (Plans & Goals and the lab's Today page read it the same way): `next` is the first
  * day not finished (-1 when all are), `calendar` the day the start date points to (0-based), `behind` how many days
- * the reader is behind it, and `doneForToday` true once every day up to today's is finished (or the plan is).
+ * the reader is behind it, and `doneForToday` true once today's day is read (or the plan is finished; days to catch up
+ * are shown beside it, but do not hold it back).
  */
 export function planStanding(days: BookRef[][], start: number, isDone: (r: BookRef) => boolean, now = Date.now()) {
   const dayDone = (d: BookRef[]) => d.every(isDone);
   const finished = days.filter(dayDone).length;
   const total = days.length;
   const next = days.findIndex((d) => !dayDone(d));
-  const calendar = Math.min(total - 1, dayIndex(start, now));
+  // (clamped: a clock set back before the start still points at day 1, never at "day 0")
+  const calendar = Math.max(0, Math.min(total - 1, dayIndex(start, now)));
   const behind = next >= 0 ? calendar - next : 0;
-  return { finished, total, next, calendar, behind, doneForToday: next < 0 || next > calendar };
+  // done for today: today's day is read (days to catch up are shown beside it, but don't hold it back)
+  return { finished, total, next, calendar, behind, doneForToday: next < 0 || (total > 0 && dayDone(days[calendar])) };
 }

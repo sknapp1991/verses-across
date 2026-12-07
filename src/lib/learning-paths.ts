@@ -16,6 +16,9 @@
  * the end of a stage or path, so existing ticks keep pointing at the same task.
  * Old Safari safe: no .at, no structuredClone, no flatMap needed.
  */
+import { ymd } from "./local-day";
+
+import { FRENCH_READER, SPANISH_READER, type StoryReader } from "./reader-guides";
 
 export type Material = { title: string; url: string; why: string };
 export type Week = { title: string; tasks: string[]; check: string };
@@ -33,6 +36,8 @@ export type LearningPath = {
   own?: boolean;
   /** a short line shown with the path (general information, not advice) */
   notice?: string;
+  /** a school reader of public-domain stories in the library, with study guides (reader-guides.ts) */
+  readers?: StoryReader;
   materials: Material[];
   stages: Stage[];
 };
@@ -61,6 +66,7 @@ export const PATHS: LearningPath[] = [
     icon: "🗣️",
     area: "language",
     goal: "Hold a slow, simple conversation about yourself, your day and your plans, and read a short easy story.",
+    readers: SPANISH_READER,
     materials: [
       { ...LT, why: "Its free Complete Spanish course is the spine of the first stages: short tracks you answer aloud." },
       { title: "Dreaming Spanish", url: "https://www.dreamingspanish.com/", why: "Free videos sorted by level (superbeginner up), for easy listening you can mostly follow." },
@@ -147,6 +153,7 @@ export const PATHS: LearningPath[] = [
     icon: "🥖",
     area: "language",
     goal: "Introduce yourself, talk about your day and your plans, follow slow French news, and read a short easy text.",
+    readers: FRENCH_READER,
     materials: [
       { ...LT, why: "Its free Introduction to French course teaches you to build sentences by thinking them through." },
       { title: "TV5MONDE: Apprendre le français", url: "https://apprendre.tv5monde.com/", why: "Free lessons and exercises built on real video clips, sorted by level (A1 up)." },
@@ -841,20 +848,39 @@ export const PATHS: LearningPath[] = [
 
 /* ---------------- progress (stored in the lab's earned store, as strings) ---------------- */
 
+/** The start of every task tick's key (KEYS.tick). */
+export const TICK_PREFIX = "lp:t:";
+
 /** The keys in va-lab-earned:v1 (all values strings, so older clients keep them through sync). */
 export const KEYS = {
   /** a path you're on -> JSON {pace, start} */
   on: (pid: string) => `lp:on:${pid}`,
   /** a task ticked -> the day it was ticked (YYYY-MM-DD) */
-  tick: (pid: string, s: number, w: number, t: number) => `lp:t:${pid}:${s}.${w}.${t}`,
+  tick: (pid: string, s: number, w: number, t: number) => `${TICK_PREFIX}${pid}:${s}.${w}.${t}`,
   /** a week's notes -> the text */
   note: (pid: string, s: number, w: number) => `lp:n:${pid}:${s}.${w}`,
   /** a path made on this page -> JSON of OwnPath */
   own: (id: string) => `lp:own:${id}`,
   /** how many tasks Today picks (1 to 3) */
   today: "lp:today",
+  /** a reader's story read -> the day it was ticked (YYYY-MM-DD); n = the story's chapter in the book (added Dec 7) */
+  read: (pid: string, n: number) => `lp:r:${pid}:${n}`,
 };
 export const isLearningKey = (k: string) => k.indexOf("lp:") === 0;
+
+/** Stories of a path's reader ticked as read, and how many it has. */
+export function readerCounts(store: Record<string, string>, p: LearningPath): { done: number; total: number } {
+  const stories = p.readers ? p.readers.stories : [];
+  return { done: stories.filter((x) => !!store[KEYS.read(p.id, x.n)]).length, total: stories.length };
+}
+/** How many tasks Today picks: the saved choice, 1 to 3 (2 when unset). */
+export const todayCount = (store: Record<string, string>) => Math.max(1, Math.min(3, Number(store[KEYS.today]) || 2));
+/** How many tasks were ticked on `day` (YYYY-MM-DD; a tick's value is the day it was ticked). */
+export function ticksOn(store: Record<string, string>, day: string): number {
+  let n = 0;
+  for (const [k, v] of Object.entries(store)) if (k.indexOf(TICK_PREFIX) === 0 && v === day) n++;
+  return n;
+}
 
 export type Enrolment = { pace: Pace; start: string };
 /**
@@ -963,9 +989,8 @@ export function dayNumber(ymd: string): number {
   if (!m) return NaN;
   return Math.round(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / 86_400_000);
 }
-export function ymd(d: Date): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
+/** Local YYYY-MM-DD (one implementation, shared with the site's other day counts: local-day.ts). */
+export { ymd };
 
 /**
  * Where a path stands: `focus` is the first week not finished (what to do now; the last week once all are done) and

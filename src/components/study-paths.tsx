@@ -24,6 +24,8 @@ import {
   afterDone,
   focusAfter,
   restartFromToday,
+  REST_LINE,
+  startedOn,
   todayOf,
   whenLabel,
   loadPaths,
@@ -110,7 +112,7 @@ function DayView({
   const n = dayNumber(path, w, d);
   const t = todayOf(path, st, now);
   // a day still to come, opened to read ahead
-  const ahead = t.started && n > t.today ? whenText(st, n, now) : null;
+  const ahead = t.started && n > (t.today ?? t.due) ? whenText(st, n, now) : null;
   const after = st.done[dayKey(w, d)] ? afterDone(path, st, n, now) : null;
   const day: ResolvedDay = path.weeks[w].days[d];
   const k = dayKey(w, d);
@@ -245,7 +247,7 @@ function PathView({
   const done = doneCount(path, st);
   // today's day by the calendar (my brother, Dec 7: ticking a day no longer makes the next one "today")
   const t = todayOf(path, st, now);
-  const todayAt = dayAt(path, t.today)!;
+  const todayAt = t.today !== null ? dayAt(path, t.today) : null;
   const openN = (n: number) => {
     const at = dayAt(path, n);
     if (at) open(at.w, at.d);
@@ -265,7 +267,7 @@ function PathView({
       <header className="space-y-2">
         <h2 className="font-serif text-2xl font-semibold text-ink">{path.title}</h2>
         <p className="text-muted">{path.blurb}</p>
-        <p className="text-xs text-faint">4 weeks, 5 days a week. Each day: a few readings, a short note, one question.</p>
+        <p className="text-xs text-faint">4 weeks, 5 days a week (Monday to Friday; weekends are for rest or catching up). Each day: a few readings, a short note, one question.</p>
       </header>
 
       <div className="space-y-3 rounded-xl border border-line bg-panel px-4 py-4">
@@ -288,14 +290,18 @@ function PathView({
           </div>
         ) : (
           <div className="space-y-2" aria-live="polite">
-            {t.todayDone ? (
+            {t.doneForToday ? (
               <div className="space-y-1">
-                <p className="font-semibold text-ink">
-                  <span aria-hidden className="mr-1 text-accent">
-                    ✓
-                  </span>
-                  Done for today
-                </p>
+                {t.rest ? (
+                  <p className="font-semibold text-ink">{REST_LINE}</p>
+                ) : (
+                  <p className="font-semibold text-ink">
+                    <span aria-hidden className="mr-1 text-accent">
+                      ✓
+                    </span>
+                    Done for today
+                  </p>
+                )}
                 {t.upNext !== null && (
                   <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
                     <span>
@@ -307,11 +313,11 @@ function PathView({
                   </p>
                 )}
               </div>
-            ) : (
-              <button type="button" onClick={() => openN(t.today)} className="min-h-10 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-ink">
+            ) : t.today !== null && todayAt ? (
+              <button type="button" onClick={() => openN(t.today!)} className="min-h-10 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-ink">
                 Today: Day {t.today} · {path.weeks[todayAt.w].days[todayAt.d].title}
               </button>
-            )}
+            ) : null}
             {t.catchUp.length > 0 && (
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink">
                 <span>
@@ -322,7 +328,7 @@ function PathView({
                 </button>
               </p>
             )}
-            <p className="text-xs text-muted">Started {niceDate(st.start)}</p>
+            <p className="text-xs text-muted">Started {niceDate(startedOn(st))}</p>
           </div>
         )}
       </div>
@@ -338,7 +344,7 @@ function PathView({
               const n = dayNumber(path, wi, di);
               const isToday = !!st.start && !t.finished && n === t.today;
               // a day still to come: its date ("tomorrow", "Thu, Dec 10"); still openable, to read ahead
-              const later = !!st.start && n > t.today ? whenText(st, n, now) : null;
+              const later = !!st.start && n > (t.today ?? t.due) ? whenText(st, n, now) : null;
               const lit = focus === k;
               return (
                 <li

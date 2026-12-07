@@ -178,39 +178,57 @@ check("bar's mark-done on it", P.markDayDone("creation", path, 1)?.paths.creatio
 const at = (y: number, m: number, d: number, h = 12, min = 0) => new Date(y, m - 1, d, h, min).getTime();
 const started = (startMs: number, done: string[] = []): import("../src/lib/study-path-progress").PathState => ({ start: new Date(startMs).toISOString(), done: Object.fromEntries(done.map((k) => [k, true])), notes: {} });
 const T = (st: import("../src/lib/study-path-progress").PathState, now: number) => P.todayOf(path, st, now);
+const keys5 = () => ["0-0", "0-1", "0-2", "0-3", "0-4"];
+const iso = (ms: number) => new Date(ms).toISOString();
 check("tz is New York", new Date(at(2026, 7, 1)).getTimezoneOffset(), 240);
 
-// due-day math: by local calendar day, across month ends and both clock changes
+// the calendar this uses (2026-27)
+const wd = (ms: number) => new Date(ms).toLocaleDateString("en-US", { weekday: "short" });
+check("calendar", [wd(at(2026, 12, 7)), wd(at(2026, 12, 11)), wd(at(2026, 12, 12)), wd(at(2026, 1, 30)), wd(at(2026, 12, 31)), wd(at(2027, 1, 1)), wd(at(2026, 3, 6)), wd(at(2026, 10, 30))], ["Mon", "Fri", "Sat", "Fri", "Thu", "Fri", "Fri", "Fri"]);
+
+// due-day math: weekdays only (Monday to Friday), by local calendar day, across month ends and both clock changes
 check("start day = day 1", T(started(at(2026, 12, 7, 9)), at(2026, 12, 7, 23, 59)).today, 1);
 check("late start, just past midnight = day 2", T(started(at(2026, 12, 7, 23, 50)), at(2026, 12, 8, 0, 5)).today, 2);
-check("month end: Jan 31 -> Feb 1 is day 2", T(started(at(2026, 1, 31)), at(2026, 2, 1, 0, 1)).today, 2);
-check("Feb 28 -> Mar 1 is day 2 (2026 not leap)", T(started(at(2026, 2, 28)), at(2026, 3, 1, 8)).today, 2);
-check("year end: Dec 31 -> Jan 1", T(started(at(2026, 12, 31, 22)), at(2027, 1, 1, 0, 30)).today, 2);
-check("spring forward (Mar 8): Mar 7 23:30 -> Mar 8 00:30 is day 2", T(started(at(2026, 3, 7, 23, 30)), at(2026, 3, 8, 0, 30)).today, 2);
-check("spring forward: Mar 8 23:59 still day 2", T(started(at(2026, 3, 7, 0, 10)), at(2026, 3, 8, 23, 59)).today, 2);
-check("fall back (Nov 1): Oct 31 00:30 -> Nov 1 23:30 is day 2", T(started(at(2026, 10, 31, 0, 30)), at(2026, 11, 1, 23, 30)).today, 2);
-check("fall back: Nov 2 00:00 is day 3", T(started(at(2026, 10, 31, 0, 30)), at(2026, 11, 2, 0, 0)).today, 3);
-check("due date of day 3 across the change", P.dueDate(started(at(2026, 10, 31, 0, 30)), 3)!.getDate(), 2);
-check("after four weeks: the last day", T(started(at(2026, 1, 1)), at(2026, 6, 1)).today, 20);
-check("not started: day 1, nothing due", [T({ done: {}, notes: {} }, at(2026, 12, 7)).started, T({ done: {}, notes: {} }, at(2026, 12, 7)).today], [false, 1]);
-check("before the start (clock moved back): day 1", T(started(at(2026, 12, 9)), at(2026, 12, 7)).today, 1);
+check("Friday -> Monday is the next day", T(started(at(2026, 12, 11, 9)), at(2026, 12, 14, 8)).today, 2);
+let w2 = T(started(at(2026, 12, 11, 9)), at(2026, 12, 12, 10));
+check("Saturday: rest, nothing due, day 1 counted", [w2.rest, w2.today, w2.due, w2.doneForToday], [true, null, 1, true]);
+w2 = T(started(at(2026, 12, 12, 10)), at(2026, 12, 12, 18));
+check("started on a Saturday: rest, nothing due yet", [w2.rest, w2.today, w2.due, w2.upNext], [true, null, 0, 1]);
+check("started on a Saturday: day 1 is Monday", [T(started(at(2026, 12, 12, 10)), at(2026, 12, 14, 7)).today, P.dueDate(started(at(2026, 12, 12, 10)), 1)!.getDate()], [1, 14]);
+check("started on a Sunday: day 1 is the next day", T(started(at(2026, 12, 13, 22)), at(2026, 12, 14, 0, 1)).today, 1);
+check("weekend start, reading ahead counts", T(started(at(2026, 12, 12, 10), ["0-0"]), at(2026, 12, 12, 18)).ahead, 1);
+check("month end: Fri Jan 30 -> Mon Feb 2 is day 2", T(started(at(2026, 1, 30)), at(2026, 2, 2, 0, 1)).today, 2);
+check("year end: Thu Dec 31 -> Fri Jan 1 is day 2", T(started(at(2026, 12, 31, 22)), at(2027, 1, 1, 0, 30)).today, 2);
+check("spring forward (Sun Mar 8) is a rest day", T(started(at(2026, 3, 6, 23, 30)), at(2026, 3, 8, 12)).rest, true);
+check("spring forward: Fri Mar 6 late -> Mon Mar 9 00:30 is day 2", T(started(at(2026, 3, 6, 23, 30)), at(2026, 3, 9, 0, 30)).today, 2);
+check("fall back (Sun Nov 1): Mon Nov 2 00:00 is day 2", T(started(at(2026, 10, 30, 0, 30)), at(2026, 11, 2, 0, 0)).today, 2);
+check("due date of day 3 across the change: Tue Nov 3", P.dueDate(started(at(2026, 10, 30, 0, 30)), 3)!.getDate(), 3);
+check("day 6 of a Monday start is the next Monday", P.dueDate(started(at(2026, 12, 7)), 6)!.getDate(), 14);
+check("day 20 of a Monday start: Fri of week 4", P.dueDate(started(at(2026, 12, 7)), 20)!.toDateString(), new Date(2027, 0, 1).toDateString());
+check("after four weeks: the last day", T(started(at(2026, 1, 5)), at(2026, 6, 1)).today, 20);
+check("not started: nothing due", [T({ done: {}, notes: {} }, at(2026, 12, 7)).started, T({ done: {}, notes: {} }, at(2026, 12, 7)).today], [false, null]);
+w2 = T(started(at(2026, 12, 9)), at(2026, 12, 7));
+check("before the start (clock moved back): nothing due", [w2.today, w2.due, w2.rest], [null, 0, true]);
 
-// done for today: today's day ticked and nothing earlier open
+// done for today: today's day ticked
 const mon = at(2026, 12, 7, 9); // Monday Dec 7
 let st2 = started(mon, ["0-0"]);
 let t2 = T(st2, at(2026, 12, 7, 20));
 check("day 1 ticked on day 1: done for today", [t2.today, t2.todayDone, t2.doneForToday, t2.upNext], [1, true, true, 2]);
 check("tomorrow's label", P.whenLabel(st2, 2, at(2026, 12, 7, 20), "en-US"), "tomorrow");
-check("a later day's label", P.whenLabel(st2, 3, at(2026, 12, 7, 20), "en-US"), "Wed, Dec 9");
+check("a later day's label", P.whenLabel(st2, 3, at(2026, 12, 7, 20), "en-US"), "Wednesday, Dec 9");
 check("today's label", P.whenLabel(st2, 1, at(2026, 12, 7, 20), "en-US"), "today");
+check("Friday's next is Monday", P.whenLabel(started(mon, keys5()), 6, at(2026, 12, 11, 20), "en-US"), "Monday, Dec 14");
 t2 = T(st2, at(2026, 12, 8, 7));
 check("next morning: day 2 is today, not done", [t2.today, t2.todayDone, t2.doneForToday, t2.catchUp], [2, false, false, []]);
 
-// catching up: earlier days not done, the earliest first
-t2 = T(started(mon, ["0-1"]), at(2026, 12, 10, 9)); // day 4; days 1 and 3 open
+// catching up: earlier days not done, the earliest first; they don't hold back "done for today"
+t2 = T(started(mon, ["0-1"]), at(2026, 12, 10, 9)); // Thursday: day 4; days 1 and 3 open
 check("catching up", [t2.today, t2.catchUp, t2.todayDone, t2.doneForToday], [4, [1, 3], false, false]);
 t2 = T(started(mon, ["0-3"]), at(2026, 12, 10, 9));
-check("today done but 3 to catch up: not done for today", [t2.todayDone, t2.catchUp.length, t2.doneForToday], [true, 3, false]);
+check("today done, 3 to catch up: done for today all the same", [t2.todayDone, t2.catchUp.length, t2.doneForToday], [true, 3, true]);
+t2 = T(started(mon, ["0-0", "0-1"]), at(2026, 12, 12, 11)); // Saturday
+check("weekend with days to catch up: rest, catch-up listed", [t2.rest, t2.due, t2.catchUp, t2.doneForToday, t2.upNext], [true, 5, [3, 4, 5], true, 6]);
 
 // ticking ahead: counts as done; today stays today
 t2 = T(started(mon, ["0-0", "0-1", "0-2"]), at(2026, 12, 7, 21));
@@ -219,11 +237,18 @@ check("ahead days count as done", P.doneCount(path, started(mon, ["0-0", "0-1", 
 t2 = T(started(mon, ["0-1"]), at(2026, 12, 7, 21));
 check("day 2 ticked early, day 1 not: today is day 1, open", [t2.today, t2.todayDone, t2.ahead], [1, false, 1]);
 
-// restart from today: ticks kept, the first open day becomes today's
-let rs = P.restartFromToday({ paths: { creation: started(at(2026, 11, 1), ["0-0", "0-1", "0-2"]) } }, "creation", path, at(2026, 12, 7, 15));
+// restart from today: ticks kept, the first open day becomes today's; the first start date is kept for display
+const first = iso(at(2026, 11, 2));
+let rs = P.restartFromToday({ paths: { creation: { start: first, done: Object.fromEntries(["0-0", "0-1", "0-2"].map((k) => [k, true])), notes: {} } } }, "creation", path, at(2026, 12, 7, 15));
 t2 = T(P.stateOf(rs, "creation"), at(2026, 12, 7, 15));
 check("restart: day 4 is today, ticks kept", [t2.today, t2.todayDone, t2.catchUp, P.doneCount(path, P.stateOf(rs, "creation"))], [4, false, [], 3]);
 check("restart: day 5 tomorrow", P.whenLabel(P.stateOf(rs, "creation"), 5, at(2026, 12, 7, 15), "en-US"), "tomorrow");
+check("restart keeps the first start date (old record: its start)", [P.stateOf(rs, "creation").started, P.startedOn(P.stateOf(rs, "creation"))], [first, first]);
+const rs2 = P.restartFromToday(rs, "creation", path, at(2026, 12, 9, 10));
+check("a second restart still keeps the first", P.startedOn(P.stateOf(rs2, "creation")), first);
+check("old record without `started`: shown as its start", P.startedOn({ start: first, done: {}, notes: {} }), first);
+rs = P.restartFromToday({ paths: { creation: started(at(2026, 11, 2), ["0-0", "0-1", "0-2"]) } }, "creation", path, at(2026, 12, 12, 15)); // Saturday
+check("restart on a Saturday: rest today, day 4 on Monday", [T(P.stateOf(rs, "creation"), at(2026, 12, 12, 16)).rest, T(P.stateOf(rs, "creation"), at(2026, 12, 14, 9)).today], [true, 4]);
 rs = P.restartFromToday({ paths: {} }, "creation", path, at(2026, 12, 7, 15));
 check("restart of nothing: day 1 today", T(P.stateOf(rs, "creation"), at(2026, 12, 7, 23)).today, 1);
 
@@ -231,12 +256,14 @@ check("restart of nothing: day 1 today", T(P.stateOf(rs, "creation"), at(2026, 1
 st2 = started(mon, ["0-0"]);
 check("bar: next day not due yet", P.afterDone(path, st2, 1, at(2026, 12, 7, 20), "en-US"), { text: "Day 1 done. Day 2 is for tomorrow", next: 2, link: "ahead" });
 st2 = started(mon, ["0-0", "0-1"]);
-check("bar: reading two ahead", P.afterDone(path, st2, 2, at(2026, 12, 7, 20), "en-US"), { text: "Day 2 done. Day 3 is for Wed, Dec 9", next: 3, link: "ahead" });
+check("bar: reading two ahead", P.afterDone(path, st2, 2, at(2026, 12, 7, 20), "en-US"), { text: "Day 2 done. Day 3 is for Wednesday, Dec 9", next: 3, link: "ahead" });
+check("bar: next skips days ticked ahead", P.afterDone(path, st2, 1, at(2026, 12, 7, 20), "en-US"), { text: "Day 1 done. Day 3 is for Wednesday, Dec 9", next: 3, link: "ahead" });
+check("bar: Friday's day done, next is Monday", P.afterDone(path, started(mon, keys5()), 5, at(2026, 12, 11, 20), "en-US"), { text: "Day 5 done. Day 6 is for Monday, Dec 14", next: 6, link: "ahead" });
 st2 = started(mon, ["0-0"]);
 check("bar: catching up, next already due", P.afterDone(path, st2, 1, at(2026, 12, 10, 9), "en-US"), { text: "Day 1 done", next: 2, link: "next" });
 check("bar: the day due today ticked, next tomorrow", P.afterDone(path, started(mon, ["0-3"]), 4, at(2026, 12, 10, 9), "en-US").link, "ahead");
 const all = Array.from({ length: 4 }, (_, w) => Array.from({ length: 5 }, (__, d) => `${w}-${d}`)).flat();
-check("bar: the last day finishes the path", P.afterDone(path, started(mon, all), 20, at(2026, 12, 26), "en-US"), { text: "Path finished", next: null, link: null });
+check("bar: the last day finishes the path", P.afterDone(path, started(mon, all), 20, at(2027, 1, 1), "en-US"), { text: "Path finished", next: null, link: null });
 
 /* ---- moving between a day's readings (C) and the way back (D) ---- */
 const reach = (count: number, start: number) => {

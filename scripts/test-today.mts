@@ -26,14 +26,14 @@ const doneMap = (ks: string[]) => Object.fromEntries(ks.map((k) => [k, true]));
 /* ---- heading ---- */
 check("heading", T.todayTitle(at(2026, 12, 7), "en-US"), "Today, Mon Dec 7");
 
-/* ---- study paths ---- */
-const now = at(2026, 12, 7, 18);
+/* ---- study paths (days due Monday to Friday) ---- */
+const now = at(2026, 12, 7, 18); // Monday
 const saved = {
   paths: {
     // started today, day 1 ticked: done for today, day 2 tomorrow
     creation: { start: iso(at(2026, 12, 7, 9)), done: doneMap(["0-0"]), notes: {} },
-    // started 4 days ago, only day 1 done: today is day 5, three to catch up
-    word: { start: iso(at(2026, 12, 3, 9)), done: doneMap(["0-0"]), notes: {} },
+    // started the Monday before, only day 1 done: today is day 6, four to catch up
+    word: { start: iso(at(2026, 11, 30, 9)), done: doneMap(["0-0"]), notes: {} },
     // finished: not listed
     mercy: { start: iso(at(2026, 11, 1)), done: doneMap(keys(20)), notes: {} },
   },
@@ -41,36 +41,66 @@ const saved = {
 const sp = T.studyPathsToday(saved, STUDY_PATHS, now, "en-US");
 check("started, unfinished paths only", sp.map((p) => p.id), ["creation", "word"]);
 const c = sp.find((p) => p.id === "creation")!;
-check("creation: day 1 done, next tomorrow", [c.day, c.done, c.catchUp, c.upNext], [1, true, 0, { day: 2, when: "tomorrow" }]);
+check("creation: day 1 done, next tomorrow", [c.day, c.done, c.rest, c.catchUp, c.upNext], [1, true, false, 0, { day: 2, when: "tomorrow" }]);
 check("creation: day title and link", [c.title, c.href], [STUDY_PATHS[0].weeks[0].days[0].title, "/study-paths?path=creation&day=1&view=day"]);
 const w = sp.find((p) => p.id === "word")!;
-check("word: day 5 due, 3 to catch up", [w.day, w.done, w.catchUp, w.upNext], [5, false, 3, null]);
+check("word: day 6 due, 4 to catch up from day 2", [w.day, w.done, w.catchUp, w.catchUpFrom, w.upNext], [6, false, 4, 2, null]);
+// catch-up days don't hold back done for today
+const caught = { paths: { word: { start: iso(at(2026, 11, 30, 9)), done: doneMap(["0-0", "1-0"]), notes: {} } } };
+const cw = T.studyPathsToday(caught, STUDY_PATHS, now, "en-US")[0];
+check("today's day done, 4 to catch up: done for today", [cw.day, cw.done, cw.catchUp], [6, true, 4]);
+// a weekend: rest, nothing due, the next day on Monday
+const sat = at(2026, 12, 12, 10);
+const rest = T.studyPathsToday({ paths: { creation: { start: iso(at(2026, 12, 7, 9)), done: doneMap(keys(5)), notes: {} } } }, STUDY_PATHS, sat, "en-US")[0];
+check("Saturday: rest, done, next Monday", [rest.rest, rest.day, rest.done, rest.upNext], [true, null, true, { day: 6, when: "Monday, Dec 14" }]);
+check("Saturday: links the next day's page", rest.href, "/study-paths?path=creation&day=6&view=day");
+check("the rest line", T.REST_LINE, "Rest day: nothing due (catch up or read ahead if you like)");
+const restBehind = T.studyPathsToday({ paths: { creation: { start: iso(at(2026, 12, 7, 9)), done: doneMap(["0-0"]), notes: {} } } }, STUDY_PATHS, sat, "en-US")[0];
+check("Saturday with days to catch up: still done for today, catch-up from day 2", [restBehind.done, restBehind.catchUp, restBehind.href], [true, 4, "/study-paths?path=creation&day=2&view=day"]);
 check("nothing started: nothing listed", T.studyPathsToday({ paths: {} }, STUDY_PATHS, now).length, 0);
 
-/* ---- reading plans ---- */
+/* ---- reading plans (their own daily rule) ---- */
 const ch = (n: number): BookRef => ({ work: "bible", book: "psa", chapter: n });
-const days = [[ch(1), ch(2)], [ch(3)], [ch(4)]];
-const plan = (id: string) => ({ id, name: id, blurb: "", days: 3, chapters: () => days.flat() });
+const days = [[ch(1), ch(2)], [ch(3)], [ch(4)], [ch(5)]];
+const plan = (id: string) => ({ id, name: id, blurb: "", days: 4, chapters: () => days.flat() });
 const read = new Set<number>();
 const isDone = (r: BookRef) => read.has(r.chapter);
 const start = at(2026, 12, 7, 8);
-let pl = T.plansToday([{ plan: plan("p"), start, days }], isDone, now);
+const P1 = (t: number) => T.plansToday([{ plan: plan("p"), start, days }], isDone, t, "en-US");
+let pl = P1(now);
 check("plan: day 1 due, first chapter linked", [pl[0].day, pl[0].done, pl[0].go, T.refsLabel(pl[0].refs)], [1, false, ch(1), "Psalm 1–2"]);
 read.add(1);
-check("plan: half read, links the chapter left", T.plansToday([{ plan: plan("p"), start, days }], isDone, now)[0].go, ch(2));
+check("plan: half read, links the chapter left", P1(now)[0].go, ch(2));
 read.add(2);
-pl = T.plansToday([{ plan: plan("p"), start, days }], isDone, now);
-check("plan: today's read = done for today (next is day 2)", [pl[0].day, pl[0].done], [2, true]);
-pl = T.plansToday([{ plan: plan("p"), start, days }], isDone, at(2026, 12, 9, 9));
-check("plan: two days later, day 2 due and 1 behind", [pl[0].day, pl[0].done, pl[0].behind], [2, false, 1]);
-read.add(3); read.add(4);
-check("plan: finished, not listed", T.plansToday([{ plan: plan("p"), start, days }], isDone, now).length, 0);
+pl = P1(now);
+check("plan: today's read = done for today, day 2 tomorrow", [pl[0].day, pl[0].done, pl[0].nextLine], [2, true, "Day 2 is for tomorrow"]);
+read.add(3);
+pl = P1(now);
+check("plan: read ahead: not 'tomorrow', the date", [pl[0].day, pl[0].done, pl[0].nextLine], [3, true, "You're ahead ✓ Day 3 is for Wed, Dec 9"]);
+read.delete(3);
+pl = P1(at(2026, 12, 9, 9));
+check("plan: two days later, day 2 to read, today's (day 3) not: not done", [pl[0].day, pl[0].done, pl[0].behind], [2, false, 1]);
+read.add(4);
+pl = P1(at(2026, 12, 9, 9));
+check("plan: today's day read but day 2 not: done for today, catch-up shown", [pl[0].day, pl[0].done, pl[0].behind, pl[0].nextLine], [2, true, 1, null]);
+read.add(3); read.add(5);
+check("plan: finished, not listed", P1(now).length, 0);
+// (11) a clock set back before the start: day 1, never "done" for an unread day
+read.clear();
+const back = T.plansToday([{ plan: plan("p"), start, days }], isDone, at(2026, 12, 5, 9));
+check("plan: clock set back: day 1, not done", [back[0].day, back[0].done], [1, false]);
+const { planStanding } = await import("../src/lib/plans");
+check("planStanding: calendar clamped at 0", planStanding(days, start, isDone, at(2026, 12, 1)).calendar, 0);
+check("planStanding: no negative behind", planStanding(days, start, isDone, at(2026, 12, 1)).behind, 0);
 
-/* ---- learning paths ---- */
-const store = { "lp:t:spanish:0.0.0": "2026-12-07", "lp:t:spanish:0.0.1": "2026-12-06", "lp:on:spanish": "{}", other: "2026-12-07" };
-check("learning: one ticked today of 2", T.learningToday(store, "2026-12-07", 2, 3), { tickedToday: 1, done: false });
-check("learning: one of 1 = done", T.learningToday(store, "2026-12-07", 1, 3).done, true);
-check("learning: nothing left to pick = done", T.learningToday({}, "2026-12-07", 2, 0).done, true);
+/* ---- learning paths (the learning page's own rules) ---- */
+const LP = await import("../src/lib/learning-paths");
+const store = { [LP.KEYS.tick("spanish", 0, 0, 0)]: "2026-12-07", [LP.KEYS.tick("spanish", 0, 0, 1)]: "2026-12-06", "lp:on:spanish": "{}", other: "2026-12-07" };
+check("learning: ticks today counted by its own key", LP.ticksOn(store, "2026-12-07"), 1);
+check("learning: tick prefix", LP.KEYS.tick("x", 1, 2, 3).indexOf(LP.TICK_PREFIX), 0);
+check("learning: tasks a day, clamped 1-3, 2 when unset", [LP.todayCount({}), LP.todayCount({ [LP.KEYS.today]: "9" }), LP.todayCount({ [LP.KEYS.today]: "1" })], [2, 3, 1]);
+const { ymd } = await import("../src/lib/local-day");
+check("one ymd", [LP.ymd === ymd, ymd(new Date(2026, 11, 7))], [true, "2026-12-07"]);
 
 /* ---- lists ---- */
 const item = (kind: string, chapter: number, createdAt: number, verse?: string) => ({ id: `${kind}:bible/jhn/${chapter}${verse ? `:${verse}` : ""}`, kind, work: "bible", book: "jhn", chapter, verse, createdAt }) as never;
@@ -79,7 +109,14 @@ check("Study later: only later items, newest first", [later.total, later.list.ma
 check("Study later label", T.laterLabel(later.list[0]), "John 3:16");
 check("Study later: capped", T.laterList(Array.from({ length: 8 }, (_, i) => item("later", i + 1, i)), 5).list.length, 5);
 
-/* ---- all done ---- */
+/* ---- all done, and no verdict until everything is read (1) ---- */
+check("loading: no verdict", T.todayStatus(false, [{ done: true }]).kind, "loading");
+check("loaded, all done", T.todayStatus(true, [{ done: true }, { done: true }]).kind, "all-done");
+check("loaded, one left", T.todayStatus(true, [{ done: true }, { done: false }]), { kind: "left", left: 1 });
+check("loaded, nothing daily", T.todayStatus(true, []).kind, "none");
+const viewSrc = readFileSync(new URL("../src/components/today-view.tsx", import.meta.url), "utf8");
+check("the page waits for every source", /todayStatus\(!!saved && !!store && study\.ready && !!lp, daily\)/.test(viewSrc), true);
+
 check("all done", T.allDoneToday([{ done: true }, { done: true }]), true);
 check("one left", T.allDoneToday([{ done: true }, { done: false }]), false);
 check("nothing daily: not 'all done'", T.allDoneToday([]), false);

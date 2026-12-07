@@ -18,8 +18,8 @@ import { STUDY_PATHS } from "@/lib/study-paths";
 import { LAB_EVENT, readEarned, setLabEntries } from "@/lib/lab-badges";
 import { useArticleSpots } from "@/lib/landing-data";
 import { depthHref } from "@/lib/articles-browse";
-import { ymdOf } from "@/lib/local-day";
-import { allDoneToday, laterLabel, laterList, learningToday, plansToday, refsLabel, studyPathsToday, todayTitle } from "@/lib/today";
+import { ymd } from "@/lib/local-day";
+import { laterLabel, laterList, plansToday, refsLabel, REST_LINE, studyPathsToday, todayStatus, todayTitle } from "@/lib/today";
 import type { LearningPath, TodayTask } from "@/lib/learning-paths";
 import { LabTopBar } from "./lab-top-bar";
 import { useNow } from "./use-now";
@@ -28,8 +28,8 @@ const card = "rounded-2xl border border-line bg-panel p-4 sm:p-5";
 type LearningLib = typeof import("@/lib/learning-paths");
 
 /** The study paths' record on this device, following ticks made here, in the reader's bar or in another tab. */
-function useSavedPaths(): Saved {
-  const [s, setS] = useState<Saved>({ paths: {} });
+function useSavedPaths(): Saved | null {
+  const [s, setS] = useState<Saved | null>(null);
   useEffect(() => {
     const load = () => setS(loadPaths());
     load();
@@ -44,8 +44,8 @@ function useSavedPaths(): Saved {
 }
 
 /** The lab's store (learning paths' ticks live there as "lp:" entries), following changes and sync. */
-function useLabStore(): Record<string, string> {
-  const [s, setS] = useState<Record<string, string>>({});
+function useLabStore(): Record<string, string> | null {
+  const [s, setS] = useState<Record<string, string> | null>(null);
   useEffect(() => {
     const load = () => setS(readEarned());
     load();
@@ -93,7 +93,7 @@ const doneCount = (xs: { done: boolean }[]) => xs.filter((x) => x.done).length;
 
 export function TodayView() {
   const now = useNow();
-  const today = ymdOf(new Date(now));
+  const today = ymd(new Date(now));
   const saved = useSavedPaths();
   const store = useLabStore();
   const study = useStudy();
@@ -112,7 +112,8 @@ export function TodayView() {
   }, []);
 
   /* study paths */
-  const paths = useMemo(() => studyPathsToday(saved, STUDY_PATHS, now), [saved, now]);
+  const paths = useMemo(() => (saved ? studyPathsToday(saved, STUDY_PATHS, now) : []), [saved, now]);
+  const resting = paths.some((p) => p.rest);
 
   /* reading plans (Plans & Goals' own list: the reader's own plans first) */
   const planList = useMemo(() => {
@@ -122,20 +123,29 @@ export function TodayView() {
   const studied = (r: BookRef) => !!getItem("studied", r);
   // (study.items changes when a chapter is ticked anywhere)
   const plans = useMemo(() => (study.ready ? plansToday(planList, studied, now) : []), [planList, study, now]);
-  const markPlanDay = (refs: BookRef[], on: boolean) => {
-    for (const r of refs) if (!!getItem("studied", r) !== on) toggle("studied", r);
+  // "Mark day N as read" ticks the day's chapters not ticked yet; Undo takes back just those (as Plans & Goals does)
+  const [undo, setUndo] = useState<{ plan: string; day: number; refs: BookRef[] } | null>(null);
+  const markPlanDay = (plan: string, day: number, refs: BookRef[]) => {
+    const ticked = refs.filter((r) => !getItem("studied", r));
+    ticked.forEach((r) => toggle("studied", r));
+    setUndo({ plan, day, refs: ticked });
+  };
+  const undoPlanDay = () => {
+    undo?.refs.forEach((r) => getItem("studied", r) && toggle("studied", r));
+    setUndo(null);
   };
 
   /* learning paths (founders; this page is behind the gate) */
   const learning = useMemo(() => {
-    if (!lp) return null;
+    if (!lp || !store) return null;
     const all: LearningPath[] = lp.PATHS.concat(lp.ownPaths(store));
     const on = all.filter((p) => !!lp.enrolmentOf(store, p.id));
     if (!on.length) return null;
-    const n = Math.max(1, Math.min(3, Number(store[lp.KEYS.today]) || 2));
+    // the learning page's own rules: how many a day (todayCount), what to pick (todayPicks), what was ticked (ticksOn)
+    const n = lp.todayCount(store);
     const picks: TodayTask[] = lp.todayPicks(store, on, today, n);
-    const st = learningToday(store, today, n, picks.length);
-    return { n, picks: picks.slice(0, Math.max(0, n - st.tickedToday)), ...st };
+    const tickedToday = lp.ticksOn(store, today);
+    return { n, tickedToday, done: tickedToday >= n || picks.length === 0, picks: picks.slice(0, Math.max(0, n - tickedToday)) };
   }, [lp, store, today]);
 
   /* lists */
@@ -143,8 +153,9 @@ export function TodayView() {
   const article = spots.last ? (articleIndex as { slug: string; title: string }[]).find((a) => a.slug === spots.last!.slug) : undefined;
 
   const daily = [...paths.map((p) => ({ done: p.done })), ...plans.map((p) => ({ done: p.done })), ...(learning ? [{ done: learning.done }] : [])];
-  const allDone = allDoneToday(daily);
-  const left = daily.length - doneCount(daily);
+  // every source read (this device's records, the study items, the learning paths' code): until then, no verdict
+  const status = todayStatus(!!saved && !!store && study.ready && !!lp, daily);
+  const left = status.left;
 
   return (
     <main className="h-app overflow-y-auto bg-paper">
@@ -154,14 +165,16 @@ export function TodayView() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Private lab</p>
           <h1 className="font-serif text-3xl font-semibold text-ink">{todayTitle(now)}</h1>
           <p aria-live="polite" className="text-muted">
-            {allDone ? (
+            {status.kind === "loading" ? (
+              "Gathering today…"
+            ) : status.kind === "all-done" ? (
               <span className="font-semibold text-ink">
                 <span aria-hidden className="mr-1 text-accent">
                   ✓
                 </span>
                 All done for today
               </span>
-            ) : daily.length ? (
+            ) : status.kind === "left" ? (
               `${left} ${left === 1 ? "thing" : "things"} for today. A little at a time.`
             ) : (
               "Nothing daily is going yet. Start a study path or a reading plan, and today's part shows here."
@@ -171,17 +184,29 @@ export function TodayView() {
 
         {paths.length > 0 && (
           <Section id="today-paths" title="Study paths" count={`${doneCount(paths)} of ${paths.length} done`}>
+            {resting && <p className="text-sm text-muted">{REST_LINE}.</p>}
             <ul className="space-y-2">
               {paths.map((p) => {
                 const path = STUDY_PATHS.find((x) => x.id === p.id)!;
+                const day = p.day;
                 return (
                   <li key={p.id} className="flex items-start gap-3">
-                    <Tick on={p.done} onClick={() => markDayDone(p.id, path, p.day, !p.done)} label={p.done ? `Untick day ${p.day}` : `Mark day ${p.day} done`} />
+                    {day !== null ? (
+                      <Tick on={p.done} onClick={() => markDayDone(p.id, path, day, !p.done)} label={p.done ? `Untick day ${day}` : `Mark day ${day} done`} />
+                    ) : (
+                      <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-faint">
+                        ☾
+                      </span>
+                    )}
                     <Link href={p.href} className="min-w-0 flex-1 rounded-lg py-1 hover:underline">
                       <span className="block text-xs font-semibold uppercase tracking-wide text-accent">{p.name}</span>
-                      <span className={`block ${p.done ? "text-muted line-through decoration-faint" : "text-ink"}`}>
-                        Day {p.day} of {p.total}: {p.title}
-                      </span>
+                      {day !== null ? (
+                        <span className={`block ${p.done ? "text-muted line-through decoration-faint" : "text-ink"}`}>
+                          Day {day} of {p.total}: {p.title}
+                        </span>
+                      ) : (
+                        <span className="block text-muted">Nothing due today</span>
+                      )}
                       {p.upNext && (
                         <span className="block text-xs text-muted">
                           Next: Day {p.upNext.day}, {p.upNext.when}
@@ -189,7 +214,7 @@ export function TodayView() {
                       )}
                       {p.catchUp > 0 && (
                         <span className="block text-xs text-muted">
-                          {p.catchUp} {p.catchUp === 1 ? "day" : "days"} to catch up, whenever suits you
+                          {p.catchUp} {p.catchUp === 1 ? "day" : "days"} to catch up, whenever suits you (from Day {p.catchUpFrom})
                         </span>
                       )}
                     </Link>
@@ -210,17 +235,18 @@ export function TodayView() {
                       ✓
                     </span>
                   ) : (
-                    <Tick on={false} onClick={() => markPlanDay(p.refs, true)} label={`Mark day ${p.day} as read`} />
+                    <Tick on={false} onClick={() => markPlanDay(p.id, p.day, p.refs)} label={`Mark day ${p.day} as read`} />
                   )}
-                  {p.done ? (
+                  {p.done && p.nextLine ? (
                     <span className="min-w-0 flex-1 py-1">
                       <span className="block text-xs font-semibold uppercase tracking-wide text-accent">{p.name}</span>
-                      <span className="block text-muted">Read for today. Day {p.day} is for tomorrow.</span>
+                      <span className="block text-muted">Read for today. {p.nextLine}.</span>
                     </span>
                   ) : (
                     <Link href={readHref(p.go, DEFAULT_VERSIONS[p.go.work])} className="min-w-0 flex-1 rounded-lg py-1 hover:underline">
                       <span className="block text-xs font-semibold uppercase tracking-wide text-accent">{p.name}</span>
-                      <span className="block text-ink">
+                      {p.done && <span className="block text-muted">Read for today.</span>}
+                      <span className={`block ${p.done ? "text-sm text-muted" : "text-ink"}`}>
                         Day {p.day} of {p.total}: {refsLabel(p.refs)}
                       </span>
                       {p.behind > 0 && (
@@ -233,6 +259,14 @@ export function TodayView() {
                 </li>
               ))}
             </ul>
+            {undo && (
+              <p role="status" className="flex items-center justify-between gap-2 rounded-lg bg-accent-soft px-3 py-1.5 text-sm text-ink">
+                <span>Day {undo.day} marked as read.</span>
+                <button type="button" onClick={undoPlanDay} className="min-h-9 rounded-md px-2 font-semibold text-accent hover:underline">
+                  Undo
+                </button>
+              </p>
+            )}
           </Section>
         )}
 
@@ -276,7 +310,7 @@ export function TodayView() {
                 <ul className="space-y-1">
                   {later.list.map((it) => (
                     <li key={it.id}>
-                      <Link href={readHref(it, DEFAULT_VERSIONS[it.work], it.verse)} className="block min-h-10 content-center rounded-lg px-2 text-accent hover:bg-raised">
+                      <Link href={readHref(it, DEFAULT_VERSIONS[it.work], it.verse)} className="flex min-h-10 items-center rounded-lg px-2 text-accent hover:bg-raised">
                         {laterLabel(it)}
                       </Link>
                     </li>
