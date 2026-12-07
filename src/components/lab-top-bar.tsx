@@ -6,10 +6,13 @@
  * page / All tools on the left and light/dark and Colours on the right, on the public Study lab and the private lab
  * alike. Put it first inside the page's scrolling <main>.
  *
+ * "Articles" (hub 21f5c6fa) follows from 640px up (phones keep the bar short; the index has an Articles pill).
+ *
  * All tools goes to /study-lab, or to the private lab's index on a private page. The private address never appears in
  * a public bundle: founder-gate.tsx loads it after the founder check and hands it down through LabHome.
  */
 import { useContext, useEffect, type ReactNode } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BarPopup, SlimTopBar } from "./article-top-bar";
 import { LabHome } from "./lab-home";
@@ -17,6 +20,8 @@ import { ThemeToggle } from "./theme-toggle";
 import { ColoursControl } from "./controls";
 import { PaletteIcon } from "./icons";
 import { noteLabVisit } from "@/lib/lab-last";
+import { ARTICLES_CROSS, crossLinksOn } from "@/lib/cross-links";
+import { SITE_SIDE } from "@/lib/site";
 
 /** `extra`: buttons before light/dark (the new Study lab index's badges button). */
 export function LabTopBar({ extra }: { extra?: ReactNode } = {}) {
@@ -30,7 +35,18 @@ export function LabTopBar({ extra }: { extra?: ReactNode } = {}) {
   const allHref = onIndex ? (privateHome ? "/study-lab" : undefined) : home;
   const allLabel = onIndex ? "Study lab" : "All tools";
   return (
-    <SlimTopBar fallback={onIndex ? "/read" : home} allHref={allHref} allLabel={allLabel}>
+    <SlimTopBar
+      fallback={onIndex ? "/read" : home}
+      allHref={allHref}
+      allLabel={allLabel}
+      more={
+        crossLinksOn(SITE_SIDE) && (
+          <Link href={ARTICLES_CROSS.href} className="underline underline-offset-2 hover:text-ink max-sm:hidden!">
+            {ARTICLES_CROSS.name}
+          </Link>
+        )
+      }
+    >
       {extra}
       <ThemeToggle inline />
       <BarPopup id="lab-colours" label="Colours" title="Colours: the site's looks" wide icon={<PaletteIcon width={20} height={20} />}>

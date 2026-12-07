@@ -17,12 +17,14 @@ import { depthHref, depthLinks, filterArticles, setDepthIntent, showingLabel, to
 import { setLibraryView, suggestArticles, useLibraryView, useReadArticles, useSavedRefs } from "@/lib/article-study";
 import { isRead, seriesLine, seriesProgress, type ReadMap, type SeriesProgress } from "@/lib/article-reading";
 import { isNew, useArticleSpots, useDayNumber } from "@/lib/landing-data";
+import { crossLinksOn, LAB_CROSS } from "@/lib/cross-links";
+import { SITE_SIDE } from "@/lib/site";
 import { ArticlesIndexBar } from "./article-top-bar";
 import { PageChrome } from "./page-chrome";
 import { Bookcase } from "./article-bookcase";
 import { BadgesButton } from "./landing-badges";
 import { BookLightArt } from "./landing-hero-art";
-import { AccentEdge, LIVE_CARD, NewTag, ProgressRing, RAIL_ITEM, railItemState, WhatsInside } from "./landing-bits";
+import { AccentEdge, CrossLink, LIVE_CARD, NewTag, ProgressRing, RAIL_ITEM, railItemState, WhatsInside } from "./landing-bits";
 import { RefText } from "./ref-link";
 
 type Start = { slug: string; note?: string };
@@ -138,6 +140,8 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
               Articles on the world&rsquo;s scriptures, symbols and ideas: what the traditions say, where they meet and where they
               differ. Each comes in up to three depths: a short read, a medium one and an extensive study.
             </p>
+            {/* the Study lab, next door (hub 21f5c6fa; Verses Across only) */}
+            {crossLinksOn(SITE_SIDE) && <CrossLink href={LAB_CROSS.href} name={LAB_CROSS.name} line={LAB_CROSS.line} />}
             {readCount > 0 && (
               <p className="text-sm text-faint">
                 You&rsquo;ve read {readCount} of {published.length}.

@@ -20,6 +20,8 @@ import { toggleSaved, useReadArticles, useSavedRefs, type SavedKind, type SavedR
 import type { Article, Depth, RelatedArticle, StudyRef } from "@/lib/articles";
 import { pageOf, pdfAsksAboutAnswers, PRINT_ANSWERS_ATTR, RELATED_PAGE_SIZE } from "@/lib/article-ui";
 import { isRead, pdfMineLabel } from "@/lib/article-reading";
+import { crossLinksOn, labLineFor } from "@/lib/cross-links";
+import { SITE_SIDE } from "@/lib/site";
 import { BarPopup } from "@/components/article-top-bar";
 import { ProfileSlot } from "@/components/founder-gate";
 import { CheckIcon, CloseIcon, ShareIcon } from "./icons";
@@ -338,11 +340,13 @@ function RelatedPager({ slug, related }: { slug: string; related: RelatedArticle
 /**
  * "Further study", at the end of the article: related articles and the books it names. (The texts it quotes, with their
  * ticks, were here too; my brother, Dec 6, hub 078cf8a8: they're all in the study guide at the side, so they went.)
+ * Last, one quiet line to the Study lab, or to the lab tool the article fits (hub 21f5c6fa, src/lib/cross-links.ts).
  */
 export function FurtherStudy({ article, depth }: { article: Article; depth: Depth; verses?: FoundRef[] }) {
   const ctx = { slug: article.slug, articleTitle: article.title };
   const books = (article.tiers[depth]?.study ?? []).filter((r) => r.kind === "book");
-  if (!article.related?.length && !books.length) return null;
+  const lab = crossLinksOn(SITE_SIDE) ? labLineFor(article, depth) : null;
+  if (!article.related?.length && !books.length && !lab) return null;
   return (
     <section aria-labelledby="further-study" className="space-y-4 rounded-2xl border border-line bg-panel p-4 print:hidden">
       <h2 id="further-study" className="font-serif text-xl font-semibold text-ink">
@@ -358,6 +362,13 @@ export function FurtherStudy({ article, depth }: { article: Article; depth: Dept
             ))}
           </div>
         </div>
+      )}
+      {lab && (
+        <p className="text-sm">
+          <Link href={lab.href} className="text-accent underline-offset-2 hover:underline">
+            {lab.text} <span aria-hidden>→</span>
+          </Link>
+        </p>
       )}
     </section>
   );

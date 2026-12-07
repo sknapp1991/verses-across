@@ -13,11 +13,13 @@ import { useEffect, useState } from "react";
 import { LAB_GROUPS, PUBLIC_LAB_PAGES } from "@/lib/study-lab";
 import { LAB_BADGES, LAB_EVENT, labStatus, type LabStatus } from "@/lib/lab-badges";
 import { readLabLast, useDayNumber } from "@/lib/landing-data";
+import { ARTICLES_CROSS, crossLinksOn } from "@/lib/cross-links";
+import { SITE_SIDE } from "@/lib/site";
 import { LabTopBar } from "./lab-top-bar";
 import { LabBadgesShelf } from "./lab-badges-shelf";
 import { BadgesButton } from "./landing-badges";
 import { LabLensArt } from "./landing-hero-art";
-import { AccentEdge, LIVE_CARD, ProgressRing, RAIL_ITEM, railItemState, WhatsInside } from "./landing-bits";
+import { AccentEdge, CrossLink, LIVE_CARD, ProgressRing, RAIL_ITEM, railItemState, WhatsInside } from "./landing-bits";
 
 type Tool = (typeof PUBLIC_LAB_PAGES)[number];
 type Listed = { slug: string; volume: number; depths: Partial<Record<string, unknown>> };
@@ -62,6 +64,12 @@ export function StudyLabLanding({ articles }: { articles: Listed[] }) {
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Study lab</p>
             <h1 className="font-serif text-3xl font-semibold text-ink">Deeper ways in</h1>
             <p className="max-w-3xl">Tools for going further into the texts: maps and time, the original words, courses, echoes between the books, and a little play.</p>
+            {/* the articles, next door (hub 21f5c6fa; Verses Across only) */}
+            {crossLinksOn(SITE_SIDE) && (
+              <div className="pt-1">
+                <CrossLink href={ARTICLES_CROSS.href} name={ARTICLES_CROSS.name} line={ARTICLES_CROSS.line} />
+              </div>
+            )}
           </div>
         </header>
 

@@ -4,6 +4,7 @@
  * the "New" tag, the "What's inside" line on a card, and the card's hover classes.
  * Safari 15.6: transforms, box-shadow and :focus-within only (no :has, no color-mix in our own CSS).
  */
+import Link from "next/link";
 import { useId, useState, type ReactNode } from "react";
 
 /**
@@ -89,3 +90,23 @@ export function WhatsInside({ children }: { children: ReactNode }) {
 export const RAIL_ITEM =
   "flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-left text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none lg:w-full lg:shrink lg:rounded-xl lg:px-3 lg:py-2";
 export const railItemState = (on: boolean) => (on ? "border-accent bg-accent-soft text-ink" : "border-line bg-panel text-ink hover:border-accent lg:border-transparent lg:bg-transparent lg:hover:bg-panel");
+
+/**
+ * The pill under a landing's title that goes to the other landing (hub 21f5c6fa): "Study lab: hands-on tools for going
+ * deeper →" on Articles, "Articles: essays that read across traditions →" on the Study lab (src/lib/cross-links.ts).
+ */
+export function CrossLink({ href, name, line }: { href: string; name: string; line: string }) {
+  return (
+    <Link
+      href={href}
+      className="group inline-flex min-h-11 max-w-full items-center gap-2 rounded-2xl border border-line bg-panel px-4 py-2 text-sm shadow-sm outline-none transition duration-200 hover:border-accent hover:shadow-md focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none"
+    >
+      <span className="min-w-0">
+        <span className="font-semibold text-ink">{name}:</span> {line}
+      </span>
+      <span aria-hidden className="shrink-0 text-accent transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none">
+        →
+      </span>
+    </Link>
+  );
+}

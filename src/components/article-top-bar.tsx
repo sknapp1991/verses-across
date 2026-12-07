@@ -206,6 +206,7 @@ export function SlimTopBar({
   allHref,
   allLabel,
   hideAllOnPhone = false,
+  more,
   children,
 }: {
   scroller?: RefObject<HTMLElement | null>;
@@ -214,6 +215,8 @@ export function SlimTopBar({
   allLabel?: string;
   /** Articles only: "All articles" tucks away under 480px (Previous page goes there anyway). The lab keeps "All tools". */
   hideAllOnPhone?: boolean;
+  /** More links after the "all" link (the lab's "Articles", hub 21f5c6fa). */
+  more?: ReactNode;
   /** The right-hand group (a BarPopup among them keeps the bar while it is open). */
   children?: ReactNode;
 }) {
@@ -231,6 +234,7 @@ export function SlimTopBar({
                 {allLabel}
               </Link>
             )}
+            {more}
           </HomeAndBack>
         </div>
         {/* (relative: the pop-ups line up with this group's right edge) */}
