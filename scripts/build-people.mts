@@ -53,7 +53,7 @@ export const WORKS: Record<string, { work: string; version?: string; note?: stri
 const fold = (s: string) =>
   s
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 const names = (name: string, r: RefSpec) => [name, ...(r.aka ?? [])].map(fold);
 const says = (text: string | undefined, forms: string[]) => !!text && forms.some((f) => new RegExp(`(^|[^a-z])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-z])`).test(fold(text)));

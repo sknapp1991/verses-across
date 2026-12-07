@@ -1,0 +1,392 @@
+{
+  "Meister Eckhart": {
+    "bio": "Eckhart von Hochheim, called Meister (\"Master\") for his degree from the University of Paris, was a German Dominican friar who lived around 1260 to 1328. He held high offices in his order, taught twice in Paris, and spent his last years preaching in Strasbourg and Cologne. He wrote learned Latin treatises, but he is best remembered for his German sermons, preached to ordinary listeners, nuns and laypeople. In them he spoke of letting go of self-will, of the birth of God in the soul, and of a \"ground\" where the soul and God meet. His bold wording drew an accusation of heresy. He defended himself, saying he had never meant to teach error, and he died before the case ended; in 1329 Pope John XXII condemned a list of statements drawn from his work. Today he is read across traditions, by Christians, Buddhists, Hindus and philosophers alike, as one of the great voices of mysticism.",
+    "kind": "person",
+    "tradition": "Christianity",
+    "born": 1260,
+    "died": 1328,
+    "circa": true,
+    "era": 1260,
+    "eraNote": "Born c. 1260; died c. 1328, before the papal bull of 1329.",
+    "oneLine": "German Dominican mystic whose sermons on God's birth in the soul still speak."
+  },
+  "Mencius": {
+    "bio": "Mencius (Meng Ke, or Mengzi, \"Master Meng\") was a Chinese philosopher of the fourth century BCE, born in the small state of Zou, close to Confucius' home state of Lu. Tradition says he studied under students of Confucius' grandson, so he stands about four generations after Confucius himself. He spent years traveling among the courts of the Warring States, urging rulers to govern with kindness rather than force. His central teaching is that human nature is good: every person has four \"sprouts\" of compassion, shame, courtesy and a sense of right and wrong, which grow into virtue when they are cared for, as a farmer tends young grain. He also taught that a ruler who cruelly oppresses the people has lost Heaven's mandate. His sayings, gathered in the book that bears his name, became one of the Four Books of Confucian education, and he is honored as the \"Second Sage\" after Confucius.",
+    "kind": "person",
+    "tradition": "Confucianism",
+    "born": -372,
+    "died": -289,
+    "circa": true,
+    "era": -372,
+    "eraNote": "Traditional dates, c. 372-289 BCE.",
+    "oneLine": "Confucian philosopher who taught that human nature is good, the \"Second Sage.\""
+  },
+  "Mircea Eliade": {
+    "bio": "Mircea Eliade (1907-1986) was a Romanian historian of religion and novelist. As a young man he studied in India, at Calcutta, and wrote on yoga. After the Second World War he settled first in Paris and then, from 1957, at the University of Chicago, where he helped make the comparative study of religion a field of its own. His best-known books include The Myth of the Eternal Return, Shamanism, Yoga: Immortality and Freedom, The Sacred and the Profane and a multi-volume History of Religious Ideas, and he was editor in chief of the first edition of the Encyclopedia of Religion. He argued that religious people experience the sacred breaking into ordinary space and time, and he gathered images such as the world tree and the sacred mountain under the name axis mundi, the center of the world. Many scholars now question how broadly he generalized, and he publicly supported the Iron Guard, Romania's fascist and antisemitic movement, in the late 1930s, and how much that bears on his scholarship is still debated, but his terms remain widely used.",
+    "kind": "person",
+    "tradition": "Modern scholarship",
+    "born": 1907,
+    "died": 1986,
+    "era": 1907,
+    "eraNote": "Born 1907 in Bucharest; died 1986 in Chicago.",
+    "oneLine": "Romanian-born historian of religion who named the axis mundi, the world's sacred center."
+  },
+  "Moctezuma": {
+    "bio": "Moctezuma II (about 1466-1520), also spelled Montezuma, was the ruler (tlatoani) of the Mexica city of Tenochtitlan, at the head of the Aztec empire, from 1502. He was a seasoned war leader and was known for strict court ceremony and his care for the temples and rites of the gods. In November 1519 he received the Spanish expedition of Hernán Cortés into his city; within days the Spaniards held him captive, and he died in June 1520 in circumstances that the sources tell differently, some blaming the Spanish and some his own people. A famous story says Moctezuma took Cortés for the god Quetzalcoatl returning from the east. That story appears in accounts written decades after the conquest, and many historians today doubt it, seeing it as a later explanation of the city's fall rather than what Moctezuma actually believed.",
+    "kind": "person",
+    "tradition": "Mesoamerican religion",
+    "born": 1466,
+    "died": 1520,
+    "circa": true,
+    "era": 1466,
+    "eraNote": "Born c. 1466; ruled 1502-1520; died 1520.",
+    "oneLine": "Aztec ruler of Tenochtitlan who met Cortés in 1519 and died in 1520."
+  },
+  "Mucalinda": {
+    "bio": "Mucalinda is a naga king, a great serpent being of Buddhist and Indian story. The Udana, a book of the Pali canon, tells that in the weeks after his awakening the Buddha sat in meditation at the foot of a Mucalinda tree, which shares the serpent's name. A storm rose out of season, with seven days of cold wind and rain. Mucalinda came out from his home, wrapped the Buddha's body seven times in his coils and spread his great hood over the Buddha's head like an umbrella. When the sky cleared, he took the form of a young man and bowed before the Buddha. The scene is one of the most loved images in Buddhist art, above all in Thailand, Cambodia and Laos, where the seated Buddha sheltered by a many-headed naga is a common statue. In the story, a creature often feared becomes a protector of the awakened one.",
+    "kind": "creature",
+    "tradition": "Buddhism",
+    "born": null,
+    "died": null,
+    "era": -50,
+    "eraNote": "Udana 2.1, Pali canon: passed down orally, written down in Sri Lanka in the 1st century BCE.",
+    "oneLine": "Serpent king who sheltered the newly awakened Buddha from a seven-day storm."
+  },
+  "Nagarjuna": {
+    "bio": "Nagarjuna was an Indian Buddhist philosopher, usually placed in the second century CE, perhaps in the south of India. Almost nothing about his life is certain, and later legends add much (one says he brought scriptures back from the realm of the nagas, the serpent beings). He is the founder of the Madhyamaka, or \"Middle Way,\" school. His most important work, the Fundamental Verses on the Middle Way (Mulamadhyamakakarika), argues that nothing exists by its own independent nature: everything arises in dependence on other things, and so is \"empty\" (shunyata) of fixed essence. Emptiness, for him, is not nothingness but the middle way between saying things exist absolutely and saying they do not exist at all. He also taught the two truths: ordinary, conventional truth and ultimate truth. Mahayana Buddhists in Tibet, China, Korea and Japan often call him a \"second Buddha,\" and his thought shapes Buddhist philosophy to this day.",
+    "kind": "person",
+    "tradition": "Buddhism",
+    "born": 150,
+    "died": 250,
+    "circa": true,
+    "era": 150,
+    "eraNote": "Usually dated to the 2nd-3rd centuries CE (c. 150-250); his dates are uncertain.",
+    "oneLine": "Buddhist philosopher of emptiness who founded the Madhyamaka, the Middle Way school."
+  },
+  "Nithhogg": {
+    "bio": "Nithhogg (Old Norse Níðhöggr, often explained as \"the one who strikes in malice\") is a dragon or great serpent of Norse myth. The poems of the Poetic Edda and Snorri Sturluson's Prose Edda say he lies beneath the world tree Yggdrasil, gnawing at one of its roots, along with many other serpents. The squirrel Ratatosk runs up and down the trunk carrying words between Nithhogg and the eagle at the top. In the poem Voluspa, the seeress sees him in a grim hall of the dead, where he sucks the corpses of oath-breakers and murderers. At the poem's end, after the world is renewed, the dark dragon comes flying with the dead in his wings before the seeress sinks down. Readers have taken him as a picture of the slow decay that threatens even the center of the world, though the sources say little about him beyond these few scenes.",
+    "kind": "creature",
+    "tradition": "Norse religion",
+    "born": null,
+    "died": null,
+    "era": 1220,
+    "eraNote": "Snorri's Prose Edda, c. 1220; the older Eddic poems survive in the Codex Regius, c. 1270.",
+    "oneLine": "Dragon of Norse myth who gnaws the roots of the world tree Yggdrasil."
+  },
+  "Norns": {
+    "bio": "The Norns are the women of fate in Norse myth. The poem Voluspa and Snorri Sturluson's Prose Edda describe three of them, Urth, Verthandi and Skuld, living by the well of Urth beneath the world tree Yggdrasil. Their names are often read as \"what has become,\" \"what is becoming\" and \"what shall be,\" though scholars debate those meanings. Voluspa says they made laws and allotted life to human beings and set their fates. Snorri adds that every day they draw water from the well and pour it, with the clay around it, over the ash tree, so that its branches do not wither or rot. The sources also speak of many other norns, some kindly and some cruel, who come to each child at birth to shape its life. The Norns have often been compared with the Greek Fates, the Moirai, who also spin and measure out human lives.",
+    "kind": "group",
+    "tradition": "Norse religion",
+    "born": null,
+    "died": null,
+    "era": 1220,
+    "eraNote": "Snorri's Prose Edda, c. 1220; Voluspa survives in the Codex Regius, c. 1270.",
+    "oneLine": "The three women of fate who tend the well and world tree of Norse myth."
+  },
+  "Odin": {
+    "bio": "Odin is the chief of the Aesir, the main family of gods in Norse myth, known to other Germanic peoples as Woden or Wodan; Wednesday is named after him. The Eddas show him as a god of wisdom, poetry, war, death and magic, always hungry for knowledge. He gave one of his eyes for a drink from Mimir's well. In the poem Havamal he says he hung on a wind-swept tree for nine nights, wounded with a spear, \"myself to myself,\" and won the runes. Two ravens, Thought and Memory, fly over the world and bring him news, and he rides the eight-legged horse Sleipnir. He gathers fallen warriors into Valhalla to fight beside the gods at Ragnarok, the end of the world, where the wolf Fenrir swallows him. Modern followers of Heathenry, or Asatru, honor Odin today as one of their gods.",
+    "kind": "deity",
+    "tradition": "Norse religion",
+    "born": null,
+    "died": null,
+    "era": 600,
+    "eraNote": "The Nordendorf brooch (southern Germany, 6th-7th century) names Wodan; the main myths come from the Eddas, c. 1220-1270.",
+    "oneLine": "Chief Norse god, who gave an eye and hung on a tree for wisdom."
+  },
+  "Pandora": {
+    "bio": "Pandora is the first woman in the Greek poet Hesiod's account of the human condition, written around 700 BCE. In the Theogony and in Works and Days, Zeus is angry that Prometheus has stolen fire for humans, so he has the gods craft a woman as a \"beautiful evil\" to set against that gift. Hephaestus shapes her from earth and water, and the gods give her beauty, skill and a deceiving mind; her name means \"all gifts\" or \"gift of all.\" In Works and Days she lifts the lid of a great storage jar and lets out sickness, toil and countless sorrows, which until then had been kept away from humankind. Only Hope stays inside, under the rim. The familiar \"Pandora's box\" comes from a mistranslation of the Renaissance; in Hesiod it is a jar (pithos). Readers have long debated whether the Hope left in the jar is a comfort or a further trial.",
+    "kind": "legendary",
+    "tradition": "Greek religion",
+    "born": null,
+    "died": null,
+    "era": -700,
+    "eraNote": "Hesiod's Theogony and Works and Days, c. 700 BCE.",
+    "oneLine": "Hesiod's first woman, whose opened jar loosed sorrows on the world but kept Hope."
+  },
+  "Patanjali": {
+    "bio": "Patanjali is the name tradition gives to the compiler of the Yoga Sutras, the classic Indian text of yoga as a path of meditation and liberation. Its 195 or so short sayings define yoga as the stilling of the movements of the mind, and set out an eight-limbed path that begins with ethical commitments such as non-harm and truthfulness and ends in absorption (samadhi), where the seer rests in its own nature. Who Patanjali was is uncertain. Many scholars date the Yoga Sutras to the early centuries CE, often around 400 CE, while others put them earlier. Hindu tradition identifies him with Patanjali the grammarian, who wrote a great commentary on Sanskrit grammar in the second century BCE, but many scholars think these were two different people. Legend also calls him an incarnation of Shesha, the serpent on whom Vishnu rests. The Yoga Sutras remain a foundation of yoga philosophy and practice worldwide.",
+    "kind": "person",
+    "tradition": "Hinduism",
+    "born": null,
+    "died": null,
+    "era": 400,
+    "eraNote": "Yoga Sutras: dates proposed range from the 2nd century BCE to the 5th century CE; c. 400 CE is a common scholarly estimate.",
+    "oneLine": "Traditional compiler of the Yoga Sutras, the classic text of the eight-limbed path."
+  },
+  "Paul Tillich": {
+    "bio": "Paul Tillich (1886-1965) was a German-American Protestant theologian and philosopher. The son of a Lutheran pastor, he served as an army chaplain in the First World War and then taught in several German universities. In 1933, after he spoke against the Nazi movement, he was dismissed from his chair at Frankfurt, and he moved to the United States to teach at Union Theological Seminary in New York, later at Harvard and the University of Chicago. In The Courage to Be and Dynamics of Faith, and in his three-volume Systematic Theology, he tried to relate Christian faith to modern culture, philosophy and psychology. He described faith as \"being ultimately concerned,\" and God not as one being among others but as the \"ground of being\" itself. He warned that when something finite, such as a nation or success, is treated as ultimate, it becomes an idol and in the end disappoints. His ideas reached a wide public beyond the churches.",
+    "kind": "person",
+    "tradition": "Christianity",
+    "born": 1886,
+    "died": 1965,
+    "era": 1886,
+    "eraNote": "Born 1886 in Germany; died 1965 in Chicago.",
+    "oneLine": "Protestant theologian who called faith \"ultimate concern\" and God the ground of being."
+  },
+  "Plato": {
+    "bio": "Plato (about 428-348 BCE) was an Athenian philosopher, a student of Socrates and the teacher of Aristotle. After Socrates' execution he wrote philosophical dialogues, most of them with Socrates as the main speaker, and founded the Academy in Athens, often called the first school of higher learning in the West. In works such as the Republic, Phaedo, Symposium and Timaeus he asks what justice, love, knowledge and the soul really are. He taught that the changing things we see are images of unchanging realities, the Forms, above all the Good, and in the Republic's allegory of the cave he pictures people mistaking shadows on a wall for the real world until one is freed and turns toward the light. His thought shaped later Greek philosophy and, through Neoplatonism, deeply influenced Jewish, Christian and Islamic theology. A later thinker famously called the whole European tradition of philosophy \"a series of footnotes to Plato.\"",
+    "kind": "person",
+    "tradition": "Philosophy",
+    "born": -428,
+    "died": -348,
+    "circa": true,
+    "era": -428,
+    "eraNote": "Born c. 428/427 BCE; died c. 348/347 BCE.",
+    "oneLine": "Athenian philosopher, student of Socrates, who wrote the allegory of the cave."
+  },
+  "Prometheus": {
+    "bio": "Prometheus is a Titan of Greek myth whose name is often explained as \"forethought.\" The poet Hesiod, around 700 BCE, tells how he tricked Zeus at a sacrifice, so that humans kept the meat and gave the gods the bones wrapped in fat. When Zeus hid fire from humankind in return, Prometheus stole it back, carrying it in a hollow fennel stalk. Zeus punished humanity by sending Pandora, and punished Prometheus by chaining him to a rock, where an eagle ate his liver each day and it grew back each night, until the hero Heracles set him free. In later writers, such as the tragedy Prometheus Bound and Plato's Protagoras, he also gives humans crafts and skills, and some stories say he shaped the first people from clay. Over the centuries he has stood for the gift of technology and its cost, and for defiance of unjust power on behalf of humanity.",
+    "kind": "legendary",
+    "tradition": "Greek religion",
+    "born": null,
+    "died": null,
+    "era": -700,
+    "eraNote": "Hesiod's Theogony and Works and Days, c. 700 BCE.",
+    "oneLine": "Greek Titan who stole fire from the gods for humankind and suffered for it."
+  },
+  "Pythagoras": {
+    "bio": "Pythagoras of Samos lived in the sixth century BCE, roughly from 570 to 495. Around 530 BCE he moved to Croton in southern Italy, where he founded a community whose members shared a strict way of life, with rules about food, silence and purity. He wrote nothing, and his followers revered him so much that legends soon grew around him: that he had a golden thigh, could be in two places at once, and remembered his past lives. Early witnesses say he taught that the soul is immortal and is reborn in other bodies, including animals. Later tradition credits him with the famous theorem about right triangles and with discovering the number ratios behind musical harmony, but historians cannot tell how much was his own work and how much came from later Pythagoreans. His school's belief that number underlies the order of the cosmos, the \"music of the spheres,\" influenced Plato and much later religious and scientific thought.",
+    "kind": "person",
+    "tradition": "Philosophy",
+    "born": -570,
+    "died": -495,
+    "circa": true,
+    "era": -570,
+    "eraNote": "Approximate dates, c. 570-495 BCE; ancient sources differ.",
+    "oneLine": "Greek sage of number, harmony and rebirth, whose life is wrapped in legend."
+  },
+  "Quetzalcoatl": {
+    "bio": "Quetzalcoatl, the \"Feathered Serpent\" or \"Quetzal-feather Serpent\" in the Nahuatl language, is one of the great deities of ancient Mexico. Feathered serpent images already decorate a temple at Teotihuacan built around 200 CE, and among the Maya a related god was called Kukulkan. For the Aztecs he was linked with wind, as Ehecatl, and with learning, the calendar, the priesthood and the morning star. In one Aztec account of the creation of the present age, he travels to the land of the dead, recovers the bones of earlier people and gives his own blood to bring a new humanity to life. Tradition also tells of a priest-king of Tollan called Topiltzin Quetzalcoatl, who was driven out and left toward the east, promising, in some versions, to return. The later story that the Aztecs took Hernán Cortés for him is now doubted by many historians.",
+    "kind": "deity",
+    "tradition": "Mesoamerican religion",
+    "born": null,
+    "died": null,
+    "era": 200,
+    "eraNote": "Temple of the Feathered Serpent at Teotihuacan, c. 200 CE; the Aztec stories come from 16th-century sources.",
+    "oneLine": "The Feathered Serpent of ancient Mexico, god of wind, learning and new life."
+  },
+  "Ra": {
+    "bio": "Ra (also written Re) is the sun god of ancient Egypt, one of its most important deities for nearly three thousand years. His great center of worship was Heliopolis, near modern Cairo, and from the Old Kingdom on, Egypt's kings called themselves \"son of Ra.\" Egyptians pictured him in many forms, often as a man with a falcon's head crowned by the sun disk. He was joined with other gods too, as Ra-Horakhty with Horus, and as Amun-Ra, king of the gods in the New Kingdom. In the texts he creates and rules the world, and every day he crosses the sky in his boat. Each night he sails through the underworld, the Duat, where the great serpent Apophis (Apep) tries to swallow him and is defeated, so that the sun rises again at dawn. The Book of the Dead and other funeral texts hope that the dead may join him on that journey.",
+    "kind": "deity",
+    "tradition": "Egyptian religion",
+    "born": null,
+    "died": null,
+    "era": -2400,
+    "eraNote": "Pyramid Texts, c. 2400 BCE; his cult is older.",
+    "oneLine": "Egyptian sun god who sails the sky by day and the underworld by night."
+  },
+  "Ramakrishna": {
+    "bio": "Ramakrishna (1836-1886) was a Bengali Hindu mystic and saint, born Gadadhar Chattopadhyay in the village of Kamarpukur. As a young man he became a priest at the Kali temple of Dakshineswar, near Calcutta, and gave himself to an intense love for the goddess Kali, whom he called Mother. Followers report long states of spiritual absorption. He later practiced under several teachers, including Tantric and Advaita Vedanta disciplines, and according to his followers he also spent periods following Muslim and Christian devotion. From these experiences he taught that the different religions are different paths to the same God. He spoke in simple stories and images, many of them recorded by a disciple in the book known in English as The Gospel of Sri Ramakrishna. His wife, Sarada Devi, is revered by his followers as the Holy Mother. His disciple Swami Vivekananda carried his message to the West and founded the Ramakrishna Mission in 1897.",
+    "kind": "person",
+    "tradition": "Hinduism",
+    "born": 1836,
+    "died": 1886,
+    "era": 1836,
+    "eraNote": "Born 1836 in Kamarpukur, Bengal; died 1886 near Calcutta.",
+    "oneLine": "Bengali devotee of Kali who taught that many religions lead to one God."
+  },
+  "Ramana Maharshi": {
+    "bio": "Ramana Maharshi (1879-1950) was a South Indian Hindu sage, born Venkataraman Iyer in Tiruchuli, in Tamil Nadu. At sixteen, he later said, he had a sudden and vivid experience of dying, in which he understood that his true self was not the body and could not die. A few weeks later he left home for the holy mountain Arunachala at Tiruvannamalai, where he stayed for the rest of his life, at first in deep silence. An ashram grew up around him, and seekers from India and abroad came to sit with him, especially after the writer Paul Brunton described him in a book in 1934. His central teaching was self-enquiry: turning attention back to the sense of \"I\" and asking \"Who am I?\" until the ego-thought dissolves into its source. His teaching is close to Advaita Vedanta, the non-dual school of Hindu thought. He taught as much through silence as through words.",
+    "kind": "person",
+    "tradition": "Hinduism",
+    "born": 1879,
+    "died": 1950,
+    "era": 1879,
+    "eraNote": "Born 1879 in Tiruchuli, Tamil Nadu; died 1950 at Tiruvannamalai.",
+    "oneLine": "South Indian sage of Arunachala who taught self-enquiry: \"Who am I?\""
+  },
+  "Ramprasad": {
+    "bio": "Ramprasad Sen was an eighteenth-century Bengali poet and devotee of the goddess Kali, born in Halisahar near Calcutta. His exact dates are uncertain; he is usually placed from around 1718 or 1723 to around 1775. Stories say he worked as a clerk and filled his account books with songs to the Mother, until his employer, moved by them, freed him to devote himself to poetry, and that the Raja Krishnachandra of Nadia became his patron. His songs, called Ramprasadi, speak to Kali with the intimacy of a child: pleading, teasing, complaining and trusting all at once. They set a pattern for the devotional poetry of Bengal's Shakta tradition and are still sung widely in Bengal today. The saint Ramakrishna loved them and often sang them. One idea linked with Ramprasad, and quoted by Ramakrishna, is that the devotee would rather taste sugar than become sugar: to love God, not to dissolve into God.",
+    "kind": "person",
+    "tradition": "Hinduism",
+    "born": 1718,
+    "died": 1775,
+    "circa": true,
+    "era": 1718,
+    "eraNote": "Usually dated c. 1718 (or 1723) to c. 1775; uncertain.",
+    "oneLine": "Bengali poet whose loving, intimate songs to the goddess Kali are still sung."
+  },
+  "Ratatosk": {
+    "bio": "Ratatosk is a squirrel in Norse myth who lives on the world tree Yggdrasil. The Eddic poem Grimnismal says he runs up and down the tree, carrying the words of the eagle that sits at the top down to the dragon Nithhogg gnawing at the roots below. Snorri Sturluson's Prose Edda, written around 1220, adds that the words he carries are envious and quarrelsome, so that the squirrel keeps the two at odds. His name is often explained as \"drill-tooth,\" though its meaning is not certain. The sources say nothing more about him, but this small creature has captured many imaginations: a messenger who links the top of the world with its depths, and a picture of how gossip and spite can travel through a whole living system. He is one of several animals that the poems place in and around the great ash tree.",
+    "kind": "creature",
+    "tradition": "Norse religion",
+    "born": null,
+    "died": null,
+    "era": 1220,
+    "eraNote": "Snorri's Prose Edda, c. 1220; Grimnismal survives in the Codex Regius, c. 1270.",
+    "oneLine": "Squirrel of Norse myth carrying quarrelsome words up and down the world tree."
+  },
+  "Samael": {
+    "bio": "Samael is an angel known from Jewish tradition, often named as the angel of death, an accuser and an adversary of humankind; some sources treat him as the chief of the satans. He appears in early Jewish and Christian writings from around the first centuries CE and many times in rabbinic literature. A well-known midrash, in Pirke de-Rabbi Eliezer, tells that Samael was a great angel in heaven who came down with his company, found the serpent in Eden and rode it like a mount, speaking through it to lead Eve astray. Other midrashim show him seeking Moses' soul at his death and accusing Israel before God, with the archangel Michael as Israel's defender. In later Kabbalah, including the Zohar, he stands for the forces of the \"other side\" and is paired with Lilith. The traditions differ, and he is a figure of story and interpretation rather than of scripture: the Hebrew Bible never names him.",
+    "kind": "spirit",
+    "tradition": "Judaism",
+    "born": null,
+    "died": null,
+    "era": 100,
+    "eraNote": "Early Jewish and Christian writings of the first centuries CE (e.g. the Ascension of Isaiah, 3 Baruch); later rabbinic midrash.",
+    "oneLine": "Angel of death and accuser in Jewish tradition, said to ride Eden's serpent."
+  },
+  "Sanghamitta": {
+    "bio": "Sanghamitta (Sanskrit Sanghamitra) is remembered in Buddhist tradition as a daughter of the Indian emperor Ashoka who became a Buddhist nun. The Sri Lankan chronicles, the Dipavamsa and Mahavamsa, tell that in the third century BCE, after her brother Mahinda brought Buddhism to Sri Lanka, Queen Anula and many women of the court wished to be ordained. Sanghamitta sailed to the island with other nuns, carrying a branch of the Bodhi tree under which the Buddha had awakened. It was planted at Anuradhapura, and the Sri Maha Bodhi tree there is honored as its living descendant. She founded the order of nuns in Sri Lanka, and the full moon of December, Unduvap Poya, is kept as Sanghamitta Day. The chronicles were written down several centuries after these events, and Ashoka's own inscriptions do not name her, so historians debate how much of the story is history; Theravada Buddhists honor her as a founding mother of their tradition.",
+    "kind": "legendary",
+    "tradition": "Buddhism",
+    "born": null,
+    "died": null,
+    "era": -250,
+    "eraNote": "The chronicles set her mission in the mid-3rd century BCE; they were written in the 4th-5th centuries CE.",
+    "oneLine": "Ashoka's daughter, a nun said to have carried the Bodhi tree to Sri Lanka."
+  },
+  "Shantarakshita": {
+    "bio": "Shantarakshita was an Indian Buddhist philosopher and abbot of the eighth century, associated with the great monastery of Nalanda. In his later years the Tibetan king Trisong Detsen invited him to Tibet. Tibetan tradition says that resistance to the new faith led him to advise the king to invite the tantric master Padmasambhava, and together they founded Samye, the first Buddhist monastery in Tibet, built in the 770s and by tradition completed in 779, where Shantarakshita ordained the first Tibetan monks. Tibetans remember him, the king and Padmasambhava together as the founders of Buddhism in Tibet. As a thinker, he joined Nagarjuna's Middle Way with the Yogacara or \"mind-only\" school, most famously in his Ornament of the Middle Way. His long Compendium on Reality examines the views of rival schools, Buddhist and non-Buddhist, and argues against anything permanent and unchanging, such as an eternal self or a creator god. His disciple Kamalashila carried on his work in Tibet.",
+    "kind": "person",
+    "tradition": "Buddhism",
+    "born": 725,
+    "died": 788,
+    "circa": true,
+    "era": 725,
+    "eraNote": "Commonly dated c. 725-788 CE; sources vary.",
+    "oneLine": "Indian Buddhist abbot and philosopher who helped found Buddhism in Tibet."
+  },
+  "Shesha": {
+    "bio": "Shesha, also called Adishesha and Ananta (\"Endless\"), is the great many-headed serpent of Hindu tradition, the king of the nagas. Hindu texts and art picture Vishnu resting on his coils upon the cosmic ocean between the ages of the world, with Shesha's hoods spread above him like a canopy. The Puranas say he holds the earth, or all the worlds, on his hoods, and that at the end of a kalpa, a great world cycle, fire comes from his mouths and consumes the three worlds. His name can mean \"remainder,\" for what remains when all else has passed away. In the Bhagavad Gita, Krishna says that among the nagas he is Ananta. Vaishnava tradition honors Shesha as Vishnu's devoted companion, who takes human form beside him: as Lakshmana, brother of Rama, and as Balarama, brother of Krishna. Some traditions also say the sage Patanjali was his incarnation. Temples such as Padmanabhaswamy in Kerala show Vishnu reclining on him.",
+    "kind": "creature",
+    "tradition": "Hinduism",
+    "born": null,
+    "died": null,
+    "era": -300,
+    "eraNote": "Mahabharata, composed over roughly 400 BCE-400 CE; later the Puranas.",
+    "oneLine": "Endless many-headed serpent on whose coils Vishnu rests upon the cosmic ocean."
+  },
+  "Shiva": {
+    "bio": "Shiva is one of the principal deities of Hinduism. For Shaivas, the many Hindus who worship him as supreme, he is the one God who creates, sustains and dissolves the universe; in the well-known trio with Brahma and Vishnu, he is the god of dissolution and transformation. His roots reach back to Rudra, a fierce storm god of the Rig Veda. He is pictured as an ascetic yogi meditating on Mount Kailash, with ash on his skin, a crescent moon and the river Ganga in his matted hair, a serpent at his neck and a third eye on his brow; as Nataraja, the Lord of Dance, he dances the cosmic dance of creation and destruction. With his wife Parvati and their sons Ganesha and Skanda he is also a householder. A famous story tells that when the ocean was churned, he swallowed a deadly poison to save the world, and it turned his throat blue. He is widely worshipped in the form of the linga.",
+    "kind": "deity",
+    "tradition": "Hinduism",
+    "born": null,
+    "died": null,
+    "era": -1200,
+    "eraNote": "Rudra, with whom Shiva is identified, appears in the Rig Veda (c. 1500-1200 BCE).",
+    "oneLine": "Great Hindu god of yoga and dance, who swallowed the poison to save the world."
+  },
+  "Snorri Sturluson": {
+    "bio": "Snorri Sturluson (1179-1241) was an Icelandic chieftain, lawspeaker, poet and historian, and one of the most important writers of medieval Scandinavia. Raised at Oddi, a center of learning, he became one of the richest and most powerful men in Iceland and twice served as lawspeaker of its assembly. He was drawn into the politics of the Norwegian court, and in 1241 he was killed at his farm at Reykholt by enemies acting with the Norwegian king's approval. Around 1220 he wrote the Prose Edda, a handbook for poets that retells the old myths of the gods, the world tree, Ragnarok and the creation of the world, quoting older poems as it goes. He also wrote Heimskringla, the history of the kings of Norway. Snorri was a Christian, writing two centuries after Iceland's conversion, and he frames the old gods as figures of the past, but without his work much of Norse mythology would be lost.",
+    "kind": "person",
+    "tradition": "Norse religion",
+    "born": 1179,
+    "died": 1241,
+    "era": 1179,
+    "eraNote": "Born 1179; Prose Edda written c. 1220; killed 1241.",
+    "oneLine": "Icelandic writer of the Prose Edda, the main source for Norse myth."
+  },
+  "Socrates": {
+    "bio": "Socrates (about 470-399 BCE) was an Athenian philosopher who wrote nothing himself. We know him through others, above all through the dialogues of his student Plato, and through the writer Xenophon and the comic playwright Aristophanes, and the portraits do not always agree. He spent his life questioning people in the streets and markets of Athens about justice, courage, piety and the good life, showing how little they, and he, truly knew. He spoke of a divine inner voice, his daimonion, that warned him when he was about to go wrong. In 399 BCE he was put on trial for not honoring the city's gods, introducing new divine beings and corrupting the young. He was found guilty and died by drinking hemlock, refusing a chance to escape. In Plato's Apology he says that \"the unexamined life is not worth living,\" and he has been honored ever since as a model of following truth whatever it costs.",
+    "kind": "person",
+    "tradition": "Philosophy",
+    "born": -470,
+    "died": -399,
+    "circa": true,
+    "era": -470,
+    "eraNote": "Born c. 470/469 BCE; executed 399 BCE.",
+    "oneLine": "Athenian philosopher who questioned everything and died rather than abandon the truth."
+  },
+  "Stephanie Dalley": {
+    "bio": "Stephanie Dalley is a British Assyriologist, a scholar of the languages, texts and history of ancient Mesopotamia. She taught Akkadian and Sumerian at the University of Oxford for close to three decades and was appointed Shillito Fellow in Assyriology there; she is now retired and holds an honorary senior research fellowship at Somerville College, Oxford. Her book Myths from Mesopotamia (Oxford University Press) gives English translations of major Babylonian and Assyrian myths, among them the Epic of Gilgamesh, Atrahasis and the Epic of Creation, and it is widely used by students and general readers; this site cites it. She has also edited and published cuneiform tablets, and her other books include The Mystery of the Hanging Garden of Babylon (2013), which argues that the famous garden stood at Nineveh in Assyria rather than at Babylon, and The City of Babylon: A History, c. 2000 BC - AD 116 (2021). She is a Fellow of the Society of Antiquaries.",
+    "kind": "person",
+    "tradition": "Modern scholarship",
+    "born": null,
+    "died": null,
+    "era": 1989,
+    "eraNote": "Living scholar; era from the first edition of Myths from Mesopotamia (1989).",
+    "oneLine": "Oxford Assyriologist whose Myths from Mesopotamia translates Babylon's great myths."
+  },
+  "Thor": {
+    "bio": "Thor is the Norse god of thunder, the son of Odin and of Jord, the Earth, known to other Germanic peoples as Thunor or Donar; Thursday is named after him. In the Eddas he is the strongest of the gods, quick to anger, who rides in a chariot drawn by goats and guards gods and humans against the giants with his hammer, Mjolnir. Many Viking Age people seem to have trusted him especially: small hammer pendants were widely worn, and runestones ask Thor to hallow them. Several stories tell of his long struggle with the Midgard serpent, Jormungandr, including a fishing trip in which he hooks the serpent from the sea. At Ragnarok, the end of the world, he kills the serpent but walks only nine steps before falling dead from its venom. Modern followers of Heathenry, or Asatru, honor Thor today as one of their gods.",
+    "kind": "deity",
+    "tradition": "Norse religion",
+    "born": null,
+    "died": null,
+    "era": 900,
+    "eraNote": "Danish runestones of the 10th century invoke Thor; the main myths come from the Eddas, c. 1220-1270.",
+    "oneLine": "Norse thunder god with the hammer Mjolnir, foe of the Midgard serpent."
+  },
+  "Vasuki": {
+    "bio": "Vasuki is a king of the nagas, the serpent beings of Hindu tradition, and is often counted as a brother of Shesha. Hindu art usually shows him coiled around the neck of the god Shiva. His best-known story is the churning of the ocean of milk, told in the Mahabharata and the Puranas. The gods and their rivals, the asuras, wanted the drink of immortality hidden in the ocean, so they used Mount Mandara as a churning stick and Vasuki as the rope, pulling him back and forth from either end. As they churned, many treasures came up from the ocean, but also a deadly poison, which Shiva drank to protect the world. In the Bhagavad Gita, when Krishna names the best of each kind of being as a sign of himself, he says that among serpents he is Vasuki. Vasuki is honored at serpent festivals such as Nag Panchami.",
+    "kind": "creature",
+    "tradition": "Hinduism",
+    "born": null,
+    "died": null,
+    "era": -300,
+    "eraNote": "Mahabharata, composed over roughly 400 BCE-400 CE; later the Puranas.",
+    "oneLine": "Serpent king who served as the rope when gods and asuras churned the ocean."
+  },
+  "Venantius Fortunatus": {
+    "bio": "Venantius Fortunatus (about 530 to about 600/610) was a Latin poet and Christian bishop. Born in northern Italy and educated at Ravenna, he traveled to Gaul around 565, where he wrote poems for kings, bishops and friends. He settled in Poitiers, where he became a close friend and adviser of Radegund, a former Frankish queen who had founded a convent there, and of its abbess. When a relic of the True Cross was sent to the convent from Constantinople around 569, Fortunatus wrote hymns for its arrival, among them Vexilla regis prodeunt (\"The royal banners forward go\") and Pange lingua gloriosi proelium certaminis (\"Sing, my tongue, the glorious battle\"). Both are still sung in churches during Holy Week, and they picture the cross as a noble tree, adorned with royal purple. Near the end of his life he became bishop of Poitiers. He also wrote lives of saints, and he is honored as a saint himself.",
+    "kind": "person",
+    "tradition": "Christianity",
+    "born": 530,
+    "died": 600,
+    "circa": true,
+    "era": 530,
+    "eraNote": "Born c. 530; died c. 600-610.",
+    "oneLine": "Sixth-century Latin poet whose hymns to the cross are still sung in Holy Week."
+  },
+  "Viktor Frankl": {
+    "bio": "Viktor Frankl (1905-1997) was an Austrian psychiatrist and neurologist from Vienna. Before the Second World War he worked with suicidal patients and began developing logotherapy, an approach built on the idea that the deepest human drive is the search for meaning. As a Jew, he was deported by the Nazis in 1942 and survived Theresienstadt, Auschwitz and camps of the Dachau system; his parents, his brother and his first wife all died in the camps. After liberation he returned to Vienna and in 1946 published the book known in English as Man's Search for Meaning, which describes life in the camps and argues that even there a person keeps the freedom to choose an attitude toward suffering. It became one of the most widely read books of the twentieth century. Frankl taught for decades at the University of Vienna and lectured around the world. His work bridges psychology and religion, though he wrote as a doctor and left faith to each reader.",
+    "kind": "person",
+    "tradition": "Psychology",
+    "born": 1905,
+    "died": 1997,
+    "era": 1905,
+    "eraNote": "Born 1905 in Vienna; died 1997 in Vienna.",
+    "oneLine": "Austrian psychiatrist and Holocaust survivor who wrote Man's Search for Meaning."
+  },
+  "Vishnu": {
+    "bio": "Vishnu is one of the principal deities of Hinduism. For Vaishnavas, the many Hindus who worship him as supreme, he is the one God, the source and sustainer of all; in the well-known trio with Brahma and Shiva, he is the preserver. In the Rig Veda he is a god who measures out the universe in three great strides. Later texts teach that whenever goodness declines, he comes down into the world in a form, an avatar, to restore order. Among the best-known avatars are Rama, hero of the Ramayana, and Krishna, who speaks the Bhagavad Gita. He is pictured with dark blue skin, holding a conch, a discus, a mace and a lotus, with the goddess Lakshmi as his consort and the eagle Garuda as his mount. Between the ages of the world he rests on the serpent Shesha upon the cosmic ocean, and from his navel grows a lotus from which Brahma is born.",
+    "kind": "deity",
+    "tradition": "Hinduism",
+    "born": null,
+    "died": null,
+    "era": -1200,
+    "eraNote": "Rig Veda (c. 1500-1200 BCE).",
+    "oneLine": "Hindu preserver god who descends as avatars like Rama and Krishna to restore order."
+  },
+  "Wadjet": {
+    "bio": "Wadjet is the cobra goddess of ancient Egypt, the protector of Lower Egypt, the Nile Delta. Her chief cult center was the delta city the Greeks called Buto, whose Egyptian name, Per-Wadjet, means \"House of Wadjet.\" Her own name is linked to the word for green or fresh, the color of papyrus. From the earliest dynasties she was paired with the vulture goddess Nekhbet of Upper Egypt as the \"Two Ladies,\" who together guarded the king, and one of the king's official names was the \"Two Ladies\" name. She was pictured as a rearing cobra, the uraeus, worn on the king's brow and crown, ready, as Egyptians imagined it, to spit fire at his enemies. She was also identified with the Eye of Ra, the fiery power of the sun god. In this way the cobra, a dangerous animal, became one of Egypt's great signs of royal and divine protection.",
+    "kind": "deity",
+    "tradition": "Egyptian religion",
+    "born": null,
+    "died": null,
+    "era": -3000,
+    "eraNote": "Early Dynastic period, c. 3000 BCE: the kings' \"Two Ladies\" name.",
+    "oneLine": "Egyptian cobra goddess of Lower Egypt, worn on the king's brow as the uraeus."
+  },
+  "Xquiq": {
+    "bio": "Xquiq (also written Xquic, and in Spanish Ixquic) is a heroine of the Popol Vuh, the sacred book of the K'iche' Maya of Guatemala, written down in the K'iche' language in the 1550s. Her name is usually translated \"Blood Woman\" or \"Lady Blood.\" She is the daughter of a lord of Xibalba, the underworld. After the lords of Xibalba kill the hero Hun Hunahpu, they hang his head in a calabash tree, which suddenly bears fruit. Xquiq, curious, goes alone to see it. The skull speaks to her and spits into her hand, and she becomes pregnant. Her father denounces her to the lords, who order her death, but she persuades the messengers to spare her and escapes to the world above, where she proves herself to Hun Hunahpu's mother by gathering a net full of corn from a single plant. She gives birth to the hero twins, Hunahpu and Xbalanque, who later defeat the lords of Xibalba.",
+    "kind": "legendary",
+    "tradition": "Mesoamerican religion",
+    "born": null,
+    "died": null,
+    "era": 1554,
+    "eraNote": "Popol Vuh, written down in K'iche' c. 1554-1558; the stories are older.",
+    "oneLine": "Popol Vuh heroine from the underworld, mother of the Maya hero twins."
+  },
+  "Yggdrasil": {
+    "bio": "Yggdrasil is the world tree of Norse myth, a vast ash whose branches spread over all the worlds. The Eddic poems and Snorri Sturluson's Prose Edda give it three roots, though they place them a little differently: one reaches to the realm of the dead, one to the frost giants and one to humankind or to the gods. Beneath it lie wells, among them the well of Urth, where the Norns live and water the tree each day, and the well of Mimir, the source of wisdom. Many creatures live on it: an eagle at the top, the squirrel Ratatosk, stags eating its leaves and the dragon Nithhogg gnawing its roots, so that the tree suffers even as it holds the world. Its name is usually read as \"Ygg's horse\": Ygg is a name of Odin, and \"horse\" is likely a poetic word for the gallows, recalling Odin's nine nights hanging on a tree. The tree trembles at Ragnarok.",
+    "kind": "place-thing",
+    "tradition": "Norse religion",
+    "born": null,
+    "died": null,
+    "era": 1220,
+    "eraNote": "Snorri's Prose Edda, c. 1220; Voluspa and Grimnismal survive in the Codex Regius, c. 1270.",
+    "oneLine": "The great ash of Norse myth that joins and holds up all the worlds."
+  },
+  "al-Khidr": {
+    "bio": "Al-Khidr, \"the Green One,\" is a revered figure of Islamic tradition. The Qur'an (18:65-82) tells how the prophet Moses traveled to the meeting of the two seas to find \"one of Our servants,\" to whom God had given mercy and knowledge from His own presence. The Qur'an does not name him. Moses asks to follow and learn, and he agrees on condition that Moses ask nothing. He then holes a boat, kills a boy and rebuilds a falling wall without pay, and Moses protests each time. Before they part, he explains the hidden reasons: the boat was saved from a king who seized ships, the boy would have burdened his believing parents with rebellion and disbelief, and the wall hid two orphans' treasure. Hadith reports in the collection of al-Bukhari name him Khidr. Scholars have debated whether he was a prophet or a saint, and whether he still lives. Sufis honor him as a guide who teaches seekers directly, beyond ordinary chains of teachers.",
+    "kind": "legendary",
+    "tradition": "Islam",
+    "born": null,
+    "died": null,
+    "era": 615,
+    "eraNote": "Qur'an, surah 18 (a Meccan surah, c. 610-622 CE).",
+    "oneLine": "Mysterious servant of God who taught Moses in the Qur'an, honored by Sufis."
+  }
+}

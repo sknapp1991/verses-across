@@ -24,6 +24,9 @@ import path from "node:path";
  */
 export const SKIP: Record<string, string> = {
   "al-Khidr": "no figural image of al-Khidr (Islamic sensitivities)",
+  "Ibn Arabi": "no figural portrait of a revered Sufi master (Islamic sensitivities)",
+  Lotan: "Wikipedia's lead image is Doré's biblical Leviathan, not the Ugaritic Lotan",
+  Vasuki: "Wikipedia's lead image is a statue of Shiva, not of Vasuki",
 };
 
 export type PersonImage = { thumbUrl: string; pageUrl: string; artist: string; license: string; licenseUrl: string };
