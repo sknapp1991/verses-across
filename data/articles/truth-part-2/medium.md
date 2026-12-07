@@ -83,56 +83,10 @@ Truth was never meant to stay in a textbook, a doctrine or a feed. In every trad
 - What fruit does your faith or philosophy actually bear, day to day?
 - Which map do you trust most (science, theology, intuition), and where might it be standing in for the territory?
 
-## Further study
+## Further reading
 
-Traditions, texts and thinkers for further study, from Parts 1 and 2 and beyond.
-
-### Judaism and the Hebrew Bible
-
-- *Emet*: firmness, reliability, faithfulness.
-- Proverbs 23:23: "Buy the truth, and sell it not".
-- Amos 7:7–8: the plumb line.
-- Psalm 119:160: "Thy word is true from the beginning".
-
-### Christianity and the New Testament
-
-- *Aletheia* (the un-hidden) and *Logos* (the Word).
-- John 14:6: the way, the truth and the life.
-- John 8:31–32: "the truth shall make you free".
-- Matthew 7:24–27: the wise and foolish builders.
-- Matthew 7:16 and Galatians 5:22–23: known by their fruits.
-- Matthew 23:23–28: the rebuke of outward religion.
-
-### Islam and the Qur'an
-
-- *Al-Haqq* (the Truth, a name of God), *tawhid* (oneness), *sirat al-mustaqim* (the straight path).
-- Qur'an 24:35: the Verse of Light.
-- Qur'an 1:6: "Show us the straight path".
-- Qur'an 17:81: "Truth hath come and falsehood hath vanished away".
-
-### Hinduism and Yoga
-
-- *Satya*, Brahman, *maya*, Ishvara, *prana*.
-- Mundaka Upanishad 3.1.6: "The true prevails".
-- Bhagavad Gita 2:16 (the real and the unreal) and 9:18 (the Path).
-- Yoga Sutras 2.30 and 2.36: truthfulness among the first commitments.
-
-### Buddhism
-
-- Dharma, *nirvana*, *anicca* (impermanence).
-- The Four Noble Truths (the Dhammacakkappavattana Sutta).
-- The Eightfold Path, especially right view and right speech.
-- The Dhammapada, chapter 1: the twin verses on the mind.
-
-### Taoism and Confucianism
-
-- Tao Te Ching 1: "The Tao that can be trodden is not the enduring and unchanging Tao."
-- Tao Te Ching 81: "Sincere words are not fine; fine words are not sincere."
-- *Cheng*, sincerity, in the Doctrine of the Mean and Mencius.
-
-### Philosophy and psychology
-
-- Plato, *Republic* Book VII: the allegory of the cave.
-- Aristotle, *Metaphysics* (1011b): the correspondence view of truth.
-- Carl Jung: the shadow and individuation.
-- Viktor Frankl, *Man's Search for Meaning*: the will to meaning.
+- Plato, *Republic*, Book VII: the allegory of the cave (Jowett's translation, on this site).
+- Aristotle, *Metaphysics*, Book 4: the correspondence view of truth (Ross's translation, on this site).
+- The *Tao Te Ching*, chapters 1 and 81, and the *Dhammapada*, chapter 1 (both on this site).
+- The Mundaka Upanishad, 3.1.6: "The true prevails" (on this site).
+- Viktor Frankl, *Man's Search for Meaning* (1946).
