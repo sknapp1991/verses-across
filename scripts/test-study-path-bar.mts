@@ -127,5 +127,49 @@ check("junk active ignored", P.parseActive('{"path":"x y","day":2}'), null);
 P.setActive({ path: "word", day: 2 });
 check("blocked storage: still shown", P.parseActive(P.readActiveRaw()), { path: "word", day: 2 });
 
+/* ---- review fixes ---- */
+// (1) a page's older copy never writes over a tick made elsewhere: every write starts from the saved record
+(g.window as Record<string, unknown>).sessionStorage = session;
+local.clear();
+P.updatePaths((x) => P.withDayDone(x, "creation", 0, 0, true)); // the page ticks day 1
+const pageCopy = P.loadPaths(); // what the old tab holds
+P.markDayDone("creation", path, 2); // the reader's bar (another tab) ticks day 2
+P.updatePaths((x) => ({ ...x, paths: { ...x.paths, creation: { ...P.stateOf(x, "creation"), notes: { "0-0": "typed in the old tab" } } } }));
+check("old tab's note keeps the bar's tick", P.loadPaths().paths.creation.done, { "0-0": true, "0-1": true });
+check("old tab's note saved", P.loadPaths().paths.creation.notes, { "0-0": "typed in the old tab" });
+check("(the old copy itself lacked the tick)", pageCopy.paths.creation.done["0-1"], undefined);
+
+// (2) the active day expires after 12 hours, and an entry with no time is ignored
+const t0 = 1_800_000_000_000;
+P.setActive({ path: "creation", day: 4 }, t0);
+const raw = P.readActiveRaw();
+check("active an hour later", P.parseActive(raw, t0 + 3_600_000), { path: "creation", day: 4 });
+check("active just under 12 h", P.parseActive(raw, t0 + P.ACTIVE_MAX_AGE - 1), { path: "creation", day: 4 });
+check("gone after 12 h", P.parseActive(raw, t0 + P.ACTIVE_MAX_AGE), null);
+check("gone weeks later", P.parseActive(raw, t0 + 21 * 86_400_000), null);
+check("no time stored: ignored", P.parseActive('{"path":"creation","day":4}', t0), null);
+P.setActive(null);
+check("cleared (the Study paths page does this on opening)", P.parseActive(P.readActiveRaw()), null);
+// (8) the address loses ?path=&day= but keeps ?v= and the verse
+check("strip path day", P.withoutPathDay("/read/bible/gen/1", "?v=kjv,web&path=creation&day=7", "#v3"), "/read/bible/gen/1?v=kjv,web#v3");
+check("strip: nothing left", P.withoutPathDay("/read/bible/gen/1", "?path=creation&day=7", ""), "/read/bible/gen/1");
+
+// (5) the list's tick goes through withDayDone: sets the start date, and unticking removes the key (no false)
+local.clear();
+let rec = P.updatePaths((x) => P.withDayDone(x, "word", 1, 2, true));
+check("list tick sets start", typeof rec.paths.word.start, "string");
+check("list tick", rec.paths.word.done, { "1-2": true });
+rec = P.updatePaths((x) => P.withDayDone(x, "word", 1, 2, !P.stateOf(x, "word").done["1-2"]));
+check("list untick removes, stores no false", rec.paths.word.done, {});
+
+// (7) a path entry without done or notes
+local.setItem(P.KEY, JSON.stringify({ paths: { creation: { start: "2026-12-01T00:00:00.000Z" }, word: { done: null, notes: [1] }, mercy: 5 } }));
+const odd = P.loadPaths();
+check("missing done/notes default", [P.stateOf(odd, "creation").done, P.stateOf(odd, "creation").notes], [{}, {}]);
+check("null done, array notes", [P.stateOf(odd, "word").done, P.stateOf(odd, "word").notes], [{}, {}]);
+check("not an object", P.stateOf(odd, "mercy"), P.EMPTY);
+check("counts work", P.doneCount(path, P.stateOf(odd, "creation")), 0);
+check("bar's mark-done on it", P.markDayDone("creation", path, 1)?.paths.creation.done, { "0-0": true });
+
 console.log(`${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

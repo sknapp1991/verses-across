@@ -70,7 +70,24 @@ export function savePaths(s: Saved) {
   }
 }
 
-export const stateOf = (s: Saved, id: string): PathState => s.paths[id] ?? EMPTY;
+const rec = <T>(x: unknown): Record<string, T> => (x && typeof x === "object" && !Array.isArray(x) ? (x as Record<string, T>) : {});
+
+/** One path's state, with `done` and `notes` always there (a record from elsewhere may lack them). */
+export function stateOf(s: Saved, id: string): PathState {
+  const st = rec<PathState | undefined>(s.paths)[id];
+  if (!st || typeof st !== "object") return EMPTY;
+  return { ...st, done: rec<boolean>(st.done), notes: rec<string>(st.notes) };
+}
+
+/**
+ * Change the record as it is saved now (not as a page last read it), and save it: a tick made in another tab or
+ * by the reader's bar is never written over by an older copy.
+ */
+export function updatePaths(fn: (s: Saved) => Saved): Saved {
+  const s = fn(loadPaths());
+  savePaths(s);
+  return s;
+}
 
 /* ---------------- counting days ---------------- */
 
@@ -143,9 +160,7 @@ export function withDayDone(s: Saved, id: string, w: number, d: number, done: bo
 export function markDayDone(id: string, p: PathShape, n: number, done = true): Saved | null {
   const at = dayAt(p, n);
   if (!at) return null;
-  const s = withDayDone(loadPaths(), id, at.w, at.d, done);
-  savePaths(s);
-  return s;
+  return updatePaths((s) => withDayDone(s, id, at.w, at.d, done));
 }
 
 /* ---------------- the link into the reader, and back ---------------- */
@@ -184,6 +199,17 @@ export function parsePathDay(search: string): PathDay | null {
   return day >= 1 ? { path, day } : null;
 }
 
+/** The address without ?path=&day= (kept: ?v= and the #verse), so a copied or shared address carries no path bar. */
+export function withoutPathDay(pathname: string, search: string, hash: string): string {
+  // (by hand: URLSearchParams would rewrite "?v=kjv,web" as "?v=kjv%2Cweb")
+  const rest = search
+    .replace(/^\?/, "")
+    .split("&")
+    .filter((kv) => kv && !/^(path|day)(=|$)/.test(kv))
+    .join("&");
+  return `${pathname}${rest ? `?${rest}` : ""}${hash}`;
+}
+
 /** The Study paths page opened on this path, scrolled to the day after n (`open`: open day n itself). */
 export const pathPageHref = (id: string, n: number, open = false) => `/study-paths?${pathDayQuery(id, n)}${open ? "&view=day" : ""}`;
 
@@ -191,6 +217,8 @@ export const pathPageHref = (id: string, n: number, open = false) => `/study-pat
 
 const ACTIVE = "study-paths:active";
 export const ACTIVE_EVENT = "va-study-path-active";
+/** An active path day is forgotten after this long (a phone's tab can stay open for weeks). */
+export const ACTIVE_MAX_AGE = 12 * 60 * 60 * 1000;
 
 /** Kept here too, for a browser that blocks storage (the bar then lasts until the page is reloaded). */
 let mem: string | null = null;
@@ -204,18 +232,20 @@ export function readActiveRaw(): string | null {
   }
 }
 
-export function parseActive(raw: string | null): PathDay | null {
+/** The active path day, if it's well formed and was set less than ACTIVE_MAX_AGE ago. */
+export function parseActive(raw: string | null, now = Date.now()): PathDay | null {
   if (!raw) return null;
   try {
-    const a = JSON.parse(raw) as PathDay;
-    return a && typeof a.path === "string" && ID.test(a.path) && Number.isInteger(a.day) && a.day >= 1 ? { path: a.path, day: a.day } : null;
+    const a = JSON.parse(raw) as PathDay & { at?: number };
+    if (!a || typeof a.at !== "number" || !(now - a.at < ACTIVE_MAX_AGE) || a.at > now + 60_000) return null;
+    return typeof a.path === "string" && ID.test(a.path) && Number.isInteger(a.day) && a.day >= 1 ? { path: a.path, day: a.day } : null;
   } catch {
     return null;
   }
 }
 
-export function setActive(a: PathDay | null) {
-  mem = a ? JSON.stringify({ path: a.path, day: a.day }) : null;
+export function setActive(a: PathDay | null, now = Date.now()) {
+  mem = a ? JSON.stringify({ path: a.path, day: a.day, at: now }) : null;
   try {
     const s = store("session");
     if (mem) s?.setItem(ACTIVE, mem);

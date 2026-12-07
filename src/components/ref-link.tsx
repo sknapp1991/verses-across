@@ -13,7 +13,7 @@ import { minimizeAi } from "@/lib/ai-chat";
 import { chapterTitle, DEFAULT_LOCATION, defaultVersionIds, findBook, getVersion, readHref } from "@/lib/catalog";
 import { fetchBook } from "@/lib/chapter-store";
 import { findRefs, type FoundRef } from "@/lib/refs";
-import { withQuery } from "@/lib/study-path-progress";
+import { parsePathDay, setActive, withQuery } from "@/lib/study-path-progress";
 import { useViewMode, WIDE_QUERY } from "@/lib/settings";
 import { toggleSaved, useSavedRefs } from "@/lib/article-study";
 import { getItem, toggle, useStudy } from "@/lib/study";
@@ -160,9 +160,15 @@ export const RefLink = memo(function RefLink({ r, target, versions: only, classN
     window.open(url, window.name === target ? "_blank" : target)?.focus();
   };
   /** Go to `url` (the passage, or one chapter of a range); on a phone the AI sheet covers the reader, so tuck it away. */
+  /** Really leaving for the reader with a study path day (`query`): the reader's bar follows that day. */
+  const follow = () => {
+    const pd = query ? parsePathDay(query) : null;
+    if (pd) setActive(pd);
+  };
   const go = (e: React.MouseEvent, url: string, same: boolean) => {
     if (target) return inTab(e, url);
     hide();
+    follow();
     if (!isWide()) minimizeAi();
     if (jump(e, url, same)) return;
     if (isTouch()) {
@@ -228,6 +234,8 @@ export const RefLink = memo(function RefLink({ r, target, versions: only, classN
             inTab(e, href);
           } else {
             hide();
+            // (a plain click; Ctrl/Cmd/Shift/middle opens another tab, whose reader reads ?path=&day= itself)
+            if (!(e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1)) follow();
             jump(e, href, sameChapter);
           }
         }}
@@ -299,6 +307,7 @@ function sameLink(a: LinkProps, b: LinkProps) {
     a.target === b.target &&
     a.className === b.className &&
     a.children === b.children &&
+    a.query === b.query &&
     (a.versions ?? []).join(",") === (b.versions ?? []).join(",")
   );
 }

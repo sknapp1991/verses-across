@@ -26,8 +26,9 @@ import {
   loadPaths,
   parsePathDay,
   pathDayQuery,
-  savePaths,
+  PATHS_EVENT,
   setActive,
+  updatePaths,
   stateOf,
   withDayDone,
   type PathState,
@@ -119,16 +120,7 @@ function DayView({
 
       <section className="space-y-2">
         <h3 className="text-sm font-semibold text-ink">Read</h3>
-        {/* Opening a reading (its link, or the passage card's link, which is inside this list in React's tree): the
-            reader's Study path bar follows this day. The link's ?path=&day= says the same; this is for the moment
-            the reader starts before the address bar has changed. */}
-        <ul
-          className="space-y-2"
-          onClickCapture={(e) => {
-            const a = (e.target as Element).closest?.("a[href]");
-            if (a && /^\/read\//.test(a.getAttribute("href") ?? "") && /[?&]path=/.test(a.getAttribute("href") ?? "")) setActive({ path: path.id, day: dayNumber(path, w, d) });
-          }}
-        >
+        <ul className="space-y-2">
           {day.readings.map((r) => (
             <li key={r.href}>
               {/* hover (or a first tap on a phone) shows the passage in a card; a click opens it */}
@@ -320,6 +312,8 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
   const mainRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    // Here on the Study paths page: the reader's bar no longer follows a day (a reading opened from here sets it again).
+    setActive(null);
     let s = loadPaths();
     // Back from the reader's Study path bar: /study-paths?path=<id>&day=<n>[&view=day]. Read from the address here,
     // after hydration (no useSearchParams: this page is built ahead of time), then taken out of the address.
@@ -334,29 +328,32 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
         /* (the address keeps its query: harmless) */
       }
     }
-    if (p && at) {
-      s = { ...s, open: p.id };
-      savePaths(s);
-    }
+    if (p && at) s = updatePaths((x) => ({ ...x, open: p.id }));
     // eslint-disable-next-line react-hooks/set-state-in-effect -- this device's record is only readable after hydration
     setSaved(s);
     if (s.open && paths.some((x) => x.id === s.open)) setOpenPath(s.open);
     if (p && at && back) {
       if (openIt) setOpenDay(at);
-      else setFocus(toKey(focusAfter(p, s.paths[p.id] ?? EMPTY, back.day)));
+      else setFocus(toKey(focusAfter(p, stateOf(s, p.id), back.day)));
     }
   }, [paths]);
 
-  const update = (fn: (s: Saved) => Saved) =>
-    setSaved((old) => {
-      const s = fn(old);
-      savePaths(s);
-      return s;
-    });
+  // Ticked elsewhere (the reader's bar, another tab): show it.
+  useEffect(() => {
+    const reload = () => setSaved(loadPaths());
+    window.addEventListener(PATHS_EVENT, reload);
+    window.addEventListener("storage", reload);
+    return () => {
+      window.removeEventListener(PATHS_EVENT, reload);
+      window.removeEventListener("storage", reload);
+    };
+  }, []);
 
-  const stOf = (id: string): PathState => saved.paths[id] ?? EMPTY;
-  const setPath = (id: string, fn: (st: PathState) => PathState) =>
-    update((s) => ({ ...s, paths: { ...s.paths, [id]: fn(s.paths[id] ?? EMPTY) } }));
+  /** Every change starts from the record as saved now (updatePaths), never from this page's older copy. */
+  const update = (fn: (s: Saved) => Saved) => setSaved(updatePaths(fn));
+
+  const stOf = (id: string): PathState => stateOf(saved, id);
+  const setPath = (id: string, fn: (st: PathState) => PathState) => update((s) => ({ ...s, paths: { ...s.paths, [id]: fn(stateOf(s, id)) } }));
 
   const toTop = () => {
     if (mainRef.current) mainRef.current.scrollTop = 0;
@@ -433,7 +430,7 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
               }
               if (ok) update((s) => ({ ...s, paths: { ...s.paths, [path.id]: EMPTY } }));
             }}
-            onTick={(w, d) => setPath(path.id, (st) => ({ ...st, done: { ...st.done, [dayKey(w, d)]: !st.done[dayKey(w, d)] } }))}
+            onTick={(w, d) => update((s) => withDayDone(s, path.id, w, d, !stateOf(s, path.id).done[dayKey(w, d)]))}
             open={goDay}
             back={() => choosePath(null)}
             focus={focus}

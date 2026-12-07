@@ -2,7 +2,8 @@
 /**
  * The reader's Study path bar (my brother's ticket fc612d6f: "how can we easily get back to mark as done?"). A
  * reading opened from a study path's day carries ?path=<id>&day=<n> (study-paths.tsx); the bar keeps that as the
- * tab's active path day (sessionStorage, lib/study-path-progress.ts), so it stays while the reader moves through the
+ * tab's active path day (sessionStorage, lib/study-path-progress.ts; forgotten after 12 hours, or on the Study paths
+ * page), so it stays while the reader moves through the
  * day's readings ("Reading 2 of 3 →"). It shows the path, "Day N of M" and "Mark day N done", which ticks the same
  * record the Study paths page keeps; once done, "Next: Day N+1"; always "Back to the path"; × closes it.
  *
@@ -31,6 +32,7 @@ import {
   readSavedRaw,
   setActive,
   stateOf,
+  withoutPathDay,
   withPathDay,
 } from "@/lib/study-path-progress";
 import { CloseIcon } from "./icons";
@@ -53,10 +55,18 @@ type Loaded = { paths: StudyPath[]; resolve: (r: StudyPath["weeks"][number]["day
 
 export function StudyPathBar({ bookRef }: { bookRef: BookRef }) {
   const chapterId = `${bookRef.work}/${bookRef.book}/${bookRef.chapter}`;
-  // A reading opened from a study path: remember its path day for this tab.
+  // A reading opened from a study path: remember its path day for this tab, and take ?path=&day= out of the
+  // address (?v= and the #verse stay), so a copied or shared address doesn't bring the bar to someone else.
   useEffect(() => {
-    const pd = parsePathDay(window.location.search);
-    if (pd) setActive(pd);
+    const { pathname, search, hash } = window.location;
+    const pd = parsePathDay(search);
+    if (!pd) return;
+    setActive(pd);
+    try {
+      window.history.replaceState(window.history.state, "", withoutPathDay(pathname, search, hash));
+    } catch {
+      /* (the address keeps them: harmless) */
+    }
   }, [chapterId]);
 
   const active = parseActive(useSyncExternalStore(onActive, readActiveRaw, none));
