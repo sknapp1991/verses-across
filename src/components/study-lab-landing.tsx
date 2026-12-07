@@ -22,12 +22,12 @@ import { LabLensArt } from "./landing-hero-art";
 import { AccentEdge, CrossLink, LIVE_CARD, ProgressRing, RAIL_ITEM, railItemState, WhatsInside } from "./landing-bits";
 
 type Tool = (typeof PUBLIC_LAB_PAGES)[number];
-type Listed = { slug: string; volume: number; depths: Partial<Record<string, unknown>> };
+type Listed = { slug: string; volume: number; title?: string; series?: string; depths: Partial<Record<string, unknown>> };
 
 const toolOf = (href: string) => PUBLIC_LAB_PAGES.find((p) => p.href === href);
 const groupOf = (href: string) => LAB_GROUPS.find((g) => g.hrefs.indexOf(href) >= 0);
 
-/** The published articles' slug, volume and depths: what the Article badges in the badges button count. */
+/** The published articles' slug, volume, depths, title and series: what the Article badges in the badges button count. */
 export type ListedArticle = Listed;
 
 export function StudyLabLanding({ articles }: { articles: Listed[] }) {
@@ -169,7 +169,9 @@ function StripCard({ tool, kicker, mark }: { tool: Tool; kicker: string; mark: s
 }
 
 function ToolCard({ tool, status }: { tool: Tool; status: Record<string, LabStatus> | null }) {
-  const badge = LAB_BADGES.find((b) => b.href === tool.href);
+  // the tool's next badge not earned yet (Far traveler after Cartographer); its last one once all are earned
+  const mine = LAB_BADGES.filter((b) => b.href === tool.href);
+  const badge = mine.find((b) => !status?.[b.id]?.earned) ?? mine[mine.length - 1];
   const s = badge ? status?.[badge.id] : undefined;
   const started = !!s && !s.earned && s.have > 0;
   return (

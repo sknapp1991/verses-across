@@ -182,5 +182,21 @@ local.clear();
 setEarnedFromSync(Object.fromEntries(Object.entries(merged).map(([k, e]) => [k, JSON.parse(e.v as string) as string])));
 ok(await earnedAt("word-wanderer", 0, 10), "another device shows it earned from sync");
 
+// a device that refuses to save (private mode, storage full): no LAB_EVENT, so listeners don't reload in a loop
+const fired: string[] = [];
+const refusing = { getItem: (k: string) => local.getItem(k), setItem: (k: string, v: string) => { if (k === LAB_EARNED) throw new Error("full"); local.setItem(k, v); }, removeItem: (k: string) => local.removeItem(k) };
+g.localStorage = refusing;
+g.window = { localStorage: refusing, dispatchEvent: (e: { type: string }) => (fired.push(e.type), true), addEventListener() {}, removeEventListener() {} };
+local.clear();
+for (let i = 0; i < 10; i++) noteLab("journeys", `H${i + 1}`);
+const refused = await labStatus();
+ok(refused["word-wanderer"].have === 10 && fired.indexOf("va-lab-badges") < 0, "storage refused: met but not saved, and no va-lab-badges event");
+setEarnedFromSync({ "word-wanderer": "2026-12-01" });
+ok(fired.indexOf("va-lab-badges") < 0, "storage refused: sync's write fires no event either");
+g.localStorage = local;
+g.window = { localStorage: local, dispatchEvent: (e: { type: string }) => (fired.push(e.type), true), addEventListener() {}, removeEventListener() {} };
+await labStatus();
+ok(fired.filter((t) => t === "va-lab-badges").length === 1, "storage saving again: one event for the newly earned badges");
+
 console.log(`${checks - fails}/${checks} checks passed`);
 if (fails) process.exit(1);

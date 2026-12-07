@@ -34,17 +34,23 @@ function read<T>(key: string, empty: T): T {
   }
 }
 
+/** A storage listener (another tab) that runs only when `key` changed, or when the whole store was cleared (key null). */
+const onlyFor = (key: string, on: () => void) => (e: StorageEvent) => {
+  if (e.key === null || e.key === key) on();
+};
+
 let snapshot: Record<string, SavedRef> | null = null;
 const subscribe = (cb: () => void) => {
   const on = () => {
     snapshot = null;
     cb();
   };
+  const onStorage = onlyFor(SAVED, on);
   window.addEventListener(EVENT, on);
-  window.addEventListener("storage", on);
+  window.addEventListener("storage", onStorage);
   return () => {
     window.removeEventListener(EVENT, on);
-    window.removeEventListener("storage", on);
+    window.removeEventListener("storage", onStorage);
   };
 };
 const get = () => (snapshot ??= read<Record<string, SavedRef>>(SAVED, {}));
@@ -82,11 +88,12 @@ const subscribeRead = (cb: () => void) => {
     readSnap = null;
     cb();
   };
+  const onStorage = onlyFor(READ, on);
   window.addEventListener(EVENT, on);
-  window.addEventListener("storage", on);
+  window.addEventListener("storage", onStorage);
   return () => {
     window.removeEventListener(EVENT, on);
-    window.removeEventListener("storage", on);
+    window.removeEventListener("storage", onStorage);
   };
 };
 const EMPTY_READ: Record<string, Partial<Record<string, string>>> = {};
@@ -214,11 +221,12 @@ const subscribeMarks = (cb: () => void) => {
     marksSnap = null;
     cb();
   };
+  const onStorage = onlyFor(MARKS_KEY, on);
   window.addEventListener(EVENT, on);
-  window.addEventListener("storage", on);
+  window.addEventListener("storage", onStorage);
   return () => {
     window.removeEventListener(EVENT, on);
-    window.removeEventListener("storage", on);
+    window.removeEventListener("storage", onStorage);
   };
 };
 const EMPTY_MARKS: Record<string, ArticleMark> = {};

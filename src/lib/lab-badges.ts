@@ -116,7 +116,8 @@ function writeEarned(e: Record<string, string>, fromSync = false): boolean {
     ok = false; /* private mode, or full */
   }
   if (!fromSync && ok) touch("lab");
-  if (typeof window !== "undefined") window.dispatchEvent(new Event(LAB_EVENT));
+  // only when saved: a refused write would make every listener's labStatus try (and fail, and fire) again
+  if (ok && typeof window !== "undefined") window.dispatchEvent(new Event(LAB_EVENT));
   return ok;
 }
 /** The earned badges as synced from another device (sync.ts). */

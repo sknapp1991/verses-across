@@ -95,7 +95,7 @@ ok(p["article-weeks"].have === 4 && newlyEarned(p, {}).indexOf("article-weeks") 
 
 // ids: the first five never change (an earned one is kept by its id), all unique, never a lab badge's
 const FIRST_FIVE = ["article-first", "article-volume", "article-depths", "article-reflections", "article-weeks"];
-const MORE = ["article-five", "article-every-volume", "article-series", "article-ponder", "article-highlights", "article-gathered"];
+const MORE = ["article-five", "article-three-volumes", "article-series", "article-ponder", "article-highlights", "article-gathered"];
 ok(ARTICLE_BADGES.map((b) => b.id).join() === [...FIRST_FIVE, ...MORE].join(), "the five first badges keep their ids and places; the six new ones follow");
 ok(new Set(ARTICLE_BADGES.map((b) => b.id)).size === ARTICLE_BADGES.length, "Article badge ids are unique");
 ok(ARTICLE_BADGES.every((b) => b.id.startsWith("article-") && !ALL_LAB_BADGES.some((l) => l.id === b.id)), "Article badge ids never clash with lab badge ids");
@@ -129,25 +129,30 @@ ok(p["article-five"].have === 5 && earns(p, "article-five"), "five: 5 different 
 p = articleBadgeProgress(pub, { t1: { short: day, medium: day, long: day }, t2: { short: day, medium: day } }, {});
 ok(p["article-five"].have === 2, "five: depths of one article count once");
 
-// Every volume: one in each of 1, 7, 9
+// Three volumes: a fixed 3, whatever is published
 p = articleBadgeProgress(pub, reads("t1", "t2", "t3", "v1a"), {});
-ok(p["article-every-volume"].have === 2 && p["article-every-volume"].need === 3 && !earns(p, "article-every-volume"), "every volume: 2 of 3 volumes");
+ok(p["article-three-volumes"].have === 2 && p["article-three-volumes"].need === 3 && !earns(p, "article-three-volumes"), "three volumes: 2 volumes is 2 of 3");
 p = articleBadgeProgress(pub, reads("t1", "v1a", "pop"), {});
-ok(p["article-every-volume"].have === 3 && earns(p, "article-every-volume"), "every volume: one in each volume earns it");
-p = articleBadgeProgress([], reads("t1"), {});
-ok(p["article-every-volume"].have === 0 && !earns(p, "article-every-volume"), "every volume: nothing published, never earned");
+ok(p["article-three-volumes"].have === 3 && earns(p, "article-three-volumes"), "three volumes: a third volume earns it");
+const more = [...pub, { slug: "v2", volume: 2, title: "Animals" }, { slug: "v4", volume: 4, title: "Stars" }, { slug: "v5", volume: 5, title: "Numbers" }];
+p = articleBadgeProgress(more, reads("t1", "v1a", "pop"), {});
+ok(p["article-three-volumes"].need === 3 && earns(p, "article-three-volumes"), "three volumes: more volumes published don't move the target");
+p = articleBadgeProgress(pub, { ...reads("t1", "v1a"), preview: { medium: day } }, {});
+ok(p["article-three-volumes"].have === 2, "three volumes: a preview article's volume doesn't count");
 
-// The whole series: On Truth's three parts; the one-article Pop culture Bible series doesn't count
-p = articleBadgeProgress(pub, reads("pop"), {});
-ok(p["article-series"].need === 3 && p["article-series"].have === 0 && !earns(p, "article-series"), "series: a series of one isn't a series");
+// The whole series: 3 published parts of one series read
+p = articleBadgeProgress(pub, reads("pop", "t1"), {});
+ok(p["article-series"].need === 3 && p["article-series"].have === 1 && !earns(p, "article-series"), "series: one part each of two series is 1 of 3");
 p = articleBadgeProgress(pub, reads("t1", "t3"), {});
-ok(p["article-series"].have === 2 && p["article-series"].need === 3 && !earns(p, "article-series"), "series: 2 of On Truth's 3");
+ok(p["article-series"].have === 2 && p["article-series"].need === 3 && !earns(p, "article-series"), "series: 2 parts of On Truth is 2 of 3");
 p = articleBadgeProgress(pub, reads("t1", "t2", "t3"), {});
-ok(earns(p, "article-series"), "series: every part of On Truth earns it");
-p = articleBadgeProgress(pub.filter((a) => a.volume !== 9), reads("pop", "v1a"), {});
-ok(p["article-series"].have === 0 && !earns(p, "article-series"), "series: no series of two published, never earned");
-p = articleBadgeProgress([...pub, { slug: "pop2", volume: 7, title: "Another film", series: "Pop culture Bible" }], reads("pop", "pop2"), {});
-ok(earns(p, "article-series"), "series: a series field with two articles counts once both are read");
+ok(p["article-series"].have === 3 && earns(p, "article-series"), "series: 3 parts of On Truth earn it");
+p = articleBadgeProgress(pub, reads("pop", "v1a", "v1b", "v1c"), {});
+ok(p["article-series"].have === 1 && !earns(p, "article-series"), "series: stand-alone articles aren't a series");
+p = articleBadgeProgress([...pub, { slug: "pop2", volume: 7, title: "Another film", series: "Pop culture Bible" }, { slug: "pop3", volume: 7, title: "A third film", series: "Pop culture Bible" }], reads("pop", "pop2", "pop3"), {});
+ok(earns(p, "article-series"), "series: a series field counts too (3 Pop culture Bible articles)");
+p = articleBadgeProgress(pub.filter((a) => a.slug !== "t3"), { ...reads("t1", "t2"), t3: { medium: day } }, {});
+ok(p["article-series"].have === 2 && !earns(p, "article-series"), "series: a part that isn't published doesn't count");
 
 // Ponderer: answers in 5 different articles (keys "slug/q/…"); more answers in one article count once
 const ans = (...slugs: string[]) => Object.fromEntries(slugs.map((s, i) => [`${s}/q/question ${i}`, "an answer"]));
@@ -163,6 +168,9 @@ p = articleBadgeProgress(pub, {}, {}, { marks: { ...marks(9), junk: { quote: " "
 ok(p["article-highlights"].have === 9 && !earns(p, "article-highlights"), "highlights: 9 (plus junk) is 9 of 10");
 p = articleBadgeProgress(pub, {}, {}, { marks: marks(10) });
 ok(p["article-highlights"].have === 10 && earns(p, "article-highlights"), "highlights: 10 earn it");
+const previewMark = { id: "preview/1", slug: "preview", quote: "in review", color: "yellow", at: 1 };
+p = articleBadgeProgress(pub, {}, {}, { marks: { ...marks(9), "preview/1": previewMark, "nos/1": { quote: "no slug" } } });
+ok(p["article-highlights"].have === 9 && !earns(p, "article-highlights"), "highlights: ones in a preview article (or with no article) don't count");
 
 // Gatherer: 25 verses, words, names or books saved (themes, related articles and passages don't count)
 const saves = (n: number, kind: string) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`${kind}${i}`, { id: `${kind}${i}`, kind, label: "x", slug: "t1", articleTitle: "T", at: i }]));
@@ -170,6 +178,9 @@ p = articleBadgeProgress(pub, {}, {}, { saved: { ...saves(10, "verse"), ...saves
 ok(p["article-gathered"].have === 24 && !earns(p, "article-gathered"), "gathered: 24 verses and words (themes, articles, passages aside)");
 p = articleBadgeProgress(pub, {}, {}, { saved: { ...saves(10, "verse"), ...saves(10, "word"), ...saves(3, "name"), ...saves(2, "book") } });
 ok(p["article-gathered"].have === 25 && earns(p, "article-gathered"), "gathered: 25 earn it");
+const previewSave = { id: "pv", kind: "verse", label: "x", slug: "preview", articleTitle: "In review", at: 1 };
+p = articleBadgeProgress(pub, {}, {}, { saved: { ...saves(24, "verse"), pv: previewSave } });
+ok(p["article-gathered"].have === 24 && !earns(p, "article-gathered"), "gathered: a save from a preview article doesn't count");
 
 // the old call (no extras) still works, and the first five read the same as before
 p = articleBadgeProgress(arts, { a: { short: "2026-12-01", medium: "2026-12-02", long: "2026-12-03" } }, {});
