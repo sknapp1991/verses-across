@@ -32,7 +32,7 @@ export const personHref = (slug: string) => `${PEOPLE_PATH}/${slug}`;
 /** Names that alone could be more than one profile or not a person at all: never linked on their own. */
 export const AMBIGUOUS = ["Mary", "John", "James", "Joseph", "Herod", "Philip", "Agrippa", "Herod Agrippa", "Simon", "Judah", "Mark"];
 /** Other names in characters.ts `also` that are left out (another person, a nation, or a place as often as not). */
-const SKIP_ALSO = ["Israel", "Edom", "Levi", "Simeon", "Simon", "Zechariah", "Jonas", "Jeremy", "Juda", "Judas", "Jesus", "Mara", "Herod the king"];
+const SKIP_ALSO = ["Israel", "Edom", "Levi", "Simeon", "Simon", "Zechariah", "Jonas", "Jeremy", "Juda", "Judas", "Jesus", "Mara", "Herod the king", "Joses"];
 
 /** Fuller forms and other spellings to add, by character id. */
 const EXTRA: Record<string, string[]> = {
@@ -62,7 +62,7 @@ const EXTRA: Record<string, string[]> = {
 /** Per-name rules (characters and people alike): what rules a reading out. */
 const RULES: Record<string, Omit<AliasRule, "key">> = {
   // King Saul, unless the answer is about Paul ("Saul of Tarsus" always means Paul)
-  Saul: { unless: /\b(Paul|Tarsus|Damascus|Ananias|Gamaliel|Barnabas)\b/ },
+  Saul: { unless: /\b(Paul|Tarsus|Damascus|Ananias|Gamaliel|Barnabas|Stephen|Pharisee)|persecut/ },
   // "Eli, Eli, lama sabachthani" is Jesus' cry, not the priest
   Eli: { notBefore: /^,?[  ]*(Eli|lama|lema)\b/i, notAfter: /\bEli,?[  ]*$/ },
   // the rich man's Lazarus is a parable's
@@ -72,9 +72,17 @@ const RULES: Record<string, Omit<AliasRule, "key">> = {
   Eve: { notAfter: /\b(Christmas|Year['’]s|Years|Hallows['’]?|Easter)[  ]+$/ },
   Ruth: { notAfter: /\bBabe[  ]+$/ },
   Elizabeth: { notAfter: /\b(Queen|Princess)[  ]+$/ },
-  Judas: { notBefore: /^,?[  ]*\(?(not|son|the son|brother|the brother|of Galilee|called|surnamed)\b/ },
+  Judas: { notBefore: /^,?[  ]*\(?(not|son|the son|brother|the brother|of Galilee|the Galilean|called|also called|surnamed)\b/ },
   Thomas: { notBefore: /^[  ]+(à|a)[  ]+Kempis/ },
   Augustine: { notBefore: /^[  ]+of[  ]+Canterbury/ },
+  // Antipas the martyr of Pergamum (Revelation 2:13), not Herod Antipas
+  Antipas: { unless: /Pergam|martyr|witness/ },
+  // a plain "Jeroboam" in an answer about Jeroboam II is his
+  Jeroboam: { unless: /Jeroboam II\b/ },
+  // Aquila the Greek translator of the Hebrew Bible, not Priscilla's husband
+  Aquila: { unless: /translat|version|Septuagint|Greek Old Testament/ },
+  // the kingdom of Lydia, not the seller of purple
+  Lydia: { unless: /kingdom|Croesus|Sardis|Lydian/ },
   Jesus: { notBefore: /^[  ]+(ben|bar)\b/ },
 };
 
@@ -123,7 +131,11 @@ export function makeProfileIndex(): { index: ProfileIndex; report: IndexReport }
   for (const p of PEOPLE) {
     const key = `person:${p.slug}`;
     targets.push({ key, name: p.name, href: personHref(p.slug), set: "person" });
-    for (const n of [p.name].concat(p.aka)) add(n, key, true);
+    for (const n of [p.name].concat(p.aka)) {
+      add(n, key, true);
+      // "al-Khidr" also as "Al-Khidr" (a sentence's first word)
+      if (/^al-/.test(n)) add(`A${n.slice(1)}`, key, true);
+    }
   }
   // "Mara": Naomi's other name (Ruth 1:20) when the answer is about her, else the Buddhist Mara of People
   if (aliases.Mara) {

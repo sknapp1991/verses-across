@@ -7,6 +7,9 @@
  *   People at PEOPLE_PATH/<slug>), and a name in both goes to the Character profile;
  * - founders only: useProfileIndex runs the same check as ProfileSlot and loads the names only after it, the answer
  *   links only a finished answer, and no public component imports the lab, the people data or the character data;
+ * - review fixes: "Ibn Ezra", "Moses ben Maimon", "1 Samuel" (a book), Saul in Acts 7-8, Antipas of Pergamum, Jeroboam
+ *   II, Aquila the translator, Lydia the kingdom, Judas the Galilean, "**Thomas** Aquinas", "Al-Khidr"; links print
+ *   as plain text; answer pieces keyed by position;
  * - old Safari: no lookbehind in the matcher or the index.
  *
  *   npx tsx scripts/test-ask-profiles.mts
@@ -109,6 +112,50 @@ ok(keys("Lazarus of Bethany was raised").indexOf("character:lazarus") >= 0, "Laz
 ok(findProfiles(index, "Mara", "Naomi said, call me Mara.")[0]?.key === "character:naomi", "Mara with Naomi in the answer is Naomi");
 ok(findProfiles(index, "Mara", "Mara tempted the Buddha.")[0]?.key === "person:mara", "Mara otherwise is People's Mara");
 
+// --- review fixes (hub 65500de8): longer names, book titles, context
+// 1. Ibn / ben / bar / Rabbi / Targum before, ben / bar / ibn / de after
+ok(keys("Ibn Ezra wrote").length === 0, "Ibn Ezra is not Ezra");
+ok(keys("Moses ben Maimon").length === 0, "Moses ben Maimon is not Moses");
+ok(keys("Moses de León").length === 0, "Moses de León is not Moses");
+ok(keys("the Targum Jonathan").length === 0, "Targum Jonathan is not Jonathan");
+ok(keys("Rabbi Ishmael taught").length === 0, "Rabbi Ishmael is not Ishmael");
+ok(keys("Simon bar Jonah").length === 0, "bar Jonah is not the prophet");
+// 2. book names with no chapter
+for (const b of ["1 Samuel", "2 Timothy", "1 Peter", "1 Enoch", "3 John", "I Samuel", "II Samuel", "2 Esther"]) ok(keys(`as ${b} says`).length === 0, `"${b}" (a book) links nothing`);
+ok(keys("Samuel anointed David").indexOf("character:samuel") >= 0, "Samuel alone still links");
+// 3. Saul in Acts 7-8 answers
+for (const w of ["Stephen", "the Pharisee", "persecuted the church", "persecution"]) ok(keys(`Saul and ${w}`).indexOf("character:saul") < 0, `Saul with "${w}" is not King Saul`);
+// 4. Antipas of Pergamum
+ok(keys("Antipas, my faithful martyr").indexOf("character:herod-antipas") < 0, "Antipas the martyr is not Herod");
+ok(keys("Antipas in Pergamum").indexOf("character:herod-antipas") < 0, "Antipas of Pergamum is not Herod");
+ok(keys("Antipas beheaded John").indexOf("character:herod-antipas") >= 0, "Antipas otherwise is Herod Antipas");
+// 5. Jeroboam in a Jeroboam II answer
+ok(keys("Jeroboam II reigned long; Jeroboam built cities").length === 0, "Jeroboam in a Jeroboam II answer links nothing");
+ok(keys("Jeroboam set up golden calves").indexOf("character:jeroboam") >= 0, "Jeroboam otherwise is Jeroboam I");
+// 6. Joses, Aquila the translator, Lydia the kingdom
+ok(!index.aliases.Joses, "Joses is not a name in the index");
+ok(keys("Aquila made a Greek translation").indexOf("character:aquila") < 0, "Aquila the translator is not Priscilla's husband");
+ok(keys("Aquila's version of the Septuagint").indexOf("character:aquila") < 0, "Aquila's version links nothing");
+ok(keys("Priscilla and Aquila taught Apollos").indexOf("character:aquila") >= 0, "Aquila otherwise is Priscilla's husband");
+ok(keys("Lydia, the kingdom of Croesus").indexOf("character:lydia") < 0, "the kingdom of Lydia is not the seller of purple");
+ok(keys("Lydia sold purple cloth").indexOf("character:lydia") >= 0, "Lydia otherwise links");
+// 7. Judas the Galilean, Judas also called
+ok(keys("Judas the Galilean rose up").indexOf("character:judas-iscariot") < 0, "Judas the Galilean is not Iscariot");
+ok(keys("Judas, also called Barsabbas").indexOf("character:judas-iscariot") < 0, "Judas also called Barsabbas is not Iscariot");
+// 10. bold and italic marks don't hide a longer name
+ok(findProfiles(index, "Thomas", "x", "", "** Aquinas wrote").length === 0, "**Thomas** Aquinas: the run-on check looks past the closing marks");
+ok(findProfiles(index, "Thomas", "x", "", "* Aquinas").length === 0, "*Thomas* Aquinas too");
+ok(findProfiles(index, "Thomas", "x", "", "** doubted").length === 1, "**Thomas** doubted still links");
+ok(findProfiles(index, "Ezra", "x", "Ibn **", "**").length === 0, "Ibn **Ezra**: the rules see past the opening marks");
+ok(findProfiles(index, "Isaac", "x", "", " Newton").length === 0, "a longer name across the piece's end is not cut short");
+{
+  const L = newLinker(index, "x");
+  ok(firstMentions(L, "Thomas", undefined, "", "** Aquinas").length === 0 && !L.seen.size, "first mentions pass the line around a piece to the rules");
+}
+// 11. Al- with a capital
+ok(keys("Al-Khidr appears").indexOf("person:al-khidr") >= 0, "Al-Khidr at a sentence start links");
+ok(keys("al-Khidr appears").indexOf("person:al-khidr") >= 0, "al-Khidr still links");
+
 // --- marked names: the title first
 ok(entityProfile(index, "Mary, mother of Jesus", "Mary") === "character:mary", "[[Mary, mother of Jesus|Mary]] is Mary");
 ok(entityProfile(index, "Mary (mother of Jesus)", "Mary") === "character:mary", "[[Mary (mother of Jesus)|Mary]] is Mary");
@@ -155,6 +202,16 @@ ok(win.includes("const L = profiles ? newLinker(profiles, stripEntities(text)) :
 ok(win.includes("if (L && L.order.length)"), "the Profiles row shows only when something matched");
 const ent = read("src/components/entity-link.tsx");
 ok(ent.includes("{profile && ("), "a marked name's card shows a profile link only when given one");
+// 9. never the lab's address in print
+{
+  const pl = win.slice(win.indexOf("function ProfileLink"), win.indexOf("function inlineRich"));
+  ok(/<Link [^>]*className="[^"]*\bprint:hidden\b/.test(pl), "a profile link is hidden in print");
+  ok(/<span className="hidden print:inline">\{text\}<\/span>/.test(pl), "and printed as plain text");
+  ok(/<p key="profiles" className="[^"]*\bprint:hidden\b/.test(win), "the Profiles row is hidden in print");
+}
+// 8. stable keys: profile links added at the end don't remount the verse links and word cards
+ok(win.includes("out.push(p.node(p.start));") && !/p\.node\(k\+\+\)/.test(win), "answer pieces are keyed by where they start");
+ok(win.includes("firstMentions(L, s, (a, b) => taken.some((p) => a < p.end && b > p.start), pre, post)"), "the line around each piece reaches the matcher");
 
 // --- no public file imports the lab, the people data or the character data
 const staticImports = (src: string) =>

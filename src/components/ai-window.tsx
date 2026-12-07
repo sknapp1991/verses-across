@@ -683,12 +683,16 @@ const Rich = memo(function Rich({ text: raw, preferWork, profiles }: { text: str
   return <div className="space-y-2">{blocks}</div>;
 });
 
-/** A name with a profile (founders only while private): a plain link to it. */
+/** A name with a profile (founders only while private): a plain link to it. Printed as plain text, so a founder's
+ * printout or PDF never carries the private lab's address. */
 function ProfileLink({ href, text }: { href: string; text: string }) {
   return (
-    <Link href={href} className="text-accent underline decoration-dotted underline-offset-2 hover:decoration-solid">
-      {text}
-    </Link>
+    <>
+      <Link href={href} className="text-accent underline decoration-dotted underline-offset-2 hover:decoration-solid print:hidden">
+        {text}
+      </Link>
+      <span className="hidden print:inline">{text}</span>
+    </>
   );
 }
 
@@ -696,22 +700,26 @@ function ProfileLink({ href, text }: { href: string; text: string }) {
 function inlineRich(s: string, preferWork?: string, L?: ProfileLinker): ReactNode {
   // a name marked just before a chapter, across bold too ("**[[Daniel]]** 7:13"): plain text, for the verse link
   s = s.replace(new RegExp(`${ENTITY.source}(?=\\*{0,2}[\\s  ]?\\*{0,2}\\d)`, "g"), (_, t: string, shown?: string) => shown ?? t);
-  return s.split(/(\*\*(?:[^*]|\*(?!\*)|\*(?=\*\*))+\*\*)/g).map((part, i) =>
-    part.startsWith("**") && part.endsWith("**") && part.length > 4 ? (
-      <strong key={i}>{withEntities(part.slice(2, -2), preferWork, L)}</strong>
+  const parts = s.split(/(\*\*(?:[^*]|\*(?!\*)|\*(?=\*\*))+\*\*)/g);
+  // the line around each part, for the profile rules ("**Thomas** Aquinas" is not the apostle)
+  const around = (i: number): [string, string] => (L ? [stripEntities(parts.slice(0, i).join("")), stripEntities(parts.slice(i + 1).join(""))] : ["", ""]);
+  return parts.map((part, i) => {
+    const [pre, post] = around(i);
+    return part.startsWith("**") && part.endsWith("**") && part.length > 4 ? (
+      <strong key={i}>{withEntities(part.slice(2, -2), preferWork, L, `${pre}**`, `**${post}`)}</strong>
     ) : (
-      <Fragment key={i}>{withEntities(part, preferWork, L)}</Fragment>
-    ),
-  );
+      <Fragment key={i}>{withEntities(part, preferWork, L, pre, post)}</Fragment>
+    );
+  });
 }
 
 /** People and places the model marked [[Title|text]]: blue, with a Wikipedia card (entity-link.tsx, ticket 839c4446). */
-function withEntities(s: string, preferWork?: string, L?: ProfileLinker): ReactNode {
-  if (!s.includes("[[")) return withWords(s, preferWork, L);
+function withEntities(s: string, preferWork?: string, L?: ProfileLinker, pre = "", post = ""): ReactNode {
+  if (!s.includes("[[")) return withWords(s, preferWork, L, pre, post);
   // "[[Isaiah]] 53" or "[[Mark the Evangelist|Mark]] 1:1": a book with a chapter, so plain text for the verse link
   // (any space, a no-break one too; hub e3260164: "Daniel 7:13" became a card about Daniel).
   s = s.replace(new RegExp(`${ENTITY.source}(?=[\\s  ]?\\d)`, "g"), (_, t: string, shown?: string) => shown ?? t);
-  if (!s.includes("[[")) return withWords(s, preferWork, L);
+  if (!s.includes("[[")) return withWords(s, preferWork, L, pre, post);
   // and never a name inside a verse reference the text holds: that stays the verse link
   {
     let plainAt = 0;
@@ -727,19 +735,20 @@ function withEntities(s: string, preferWork?: string, L?: ProfileLinker): ReactN
     const refs = findRefs(stripEntities(s), preferWork);
     for (const sp of spans.filter((x) => refs.some((rf) => x.start < rf.end && x.end > rf.start)).reverse())
       s = s.slice(0, sp.at) + sp.shown + s.slice(sp.at + sp.len);
-    if (!s.includes("[[")) return withWords(s, preferWork, L);
+    if (!s.includes("[[")) return withWords(s, preferWork, L, pre, post);
   }
   const out: ReactNode[] = [];
   let last = 0;
   for (const m of s.matchAll(ENTITY)) {
-    if (m.index! > last) out.push(<Fragment key={`t${last}`}>{withWords(s.slice(last, m.index), preferWork, L)}</Fragment>);
+    if (m.index! > last)
+      out.push(<Fragment key={`t${last}`}>{withWords(s.slice(last, m.index), preferWork, L, pre + stripEntities(s.slice(0, last)), stripEntities(s.slice(m.index)) + post)}</Fragment>);
     // a marked name with a profile keeps its Wikipedia card, and the card links the profile (first mention only)
     const pk = L ? entityProfile(L.idx, m[1].trim(), (m[2] ?? m[1]).trim(), L.ctx) : null;
     const profile = L && pk && claim(L, pk) ? L.idx.targets[pk].href : undefined;
     out.push(<EntityLink key={`e${m.index}`} title={m[1].trim()} text={(m[2] ?? m[1]).trim()} context={stripEntities(s).slice(0, 400)} profile={profile} />);
     last = m.index! + m[0].length;
   }
-  if (last < s.length) out.push(<Fragment key={`t${last}`}>{withWords(s.slice(last), preferWork, L)}</Fragment>);
+  if (last < s.length) out.push(<Fragment key={`t${last}`}>{withWords(s.slice(last), preferWork, L, pre + stripEntities(s.slice(0, last)), post)}</Fragment>);
   return out;
 }
 
@@ -753,7 +762,7 @@ const marked = (w: string, before: string) => /[^\x00-\x7F]|['’‘]/.test(w) |
  * that is looked up only if it isn't an everyday English word (*very*, *holy*). */
 const lookupable = (w: string, before: string): "sure" | "check" | null =>
   !looksForeign(w) || w.length < 3 ? null : marked(w, before) ? "sure" : w.length >= 4 ? "check" : null;
-function withWords(s: string, preferWork?: string, L?: ProfileLinker): ReactNode {
+function withWords(s: string, preferWork?: string, L?: ProfileLinker, pre = "", post = ""): ReactNode {
   const refs = findRefs(s, preferWork);
   type Piece = { start: number; end: number; node: (k: number) => ReactNode };
   const pieces: Piece[] = refs.map((r) => ({ start: r.start, end: r.end, node: (k) => <RefLink key={k} r={r} /> }));
@@ -772,7 +781,7 @@ function withWords(s: string, preferWork?: string, L?: ProfileLinker): ReactNode
   // names with a profile (founders only): first mentions, never inside a verse link or a word card
   if (L) {
     const taken = pieces.slice();
-    for (const h of firstMentions(L, s, (a, b) => taken.some((p) => a < p.end && b > p.start))) {
+    for (const h of firstMentions(L, s, (a, b) => taken.some((p) => a < p.end && b > p.start), pre, post)) {
       const href = L.idx.targets[h.key].href;
       const shown = s.slice(h.start, h.end);
       pieces.push({ start: h.start, end: h.end, node: (k) => <ProfileLink key={k} href={href} text={shown} /> });
@@ -781,11 +790,12 @@ function withWords(s: string, preferWork?: string, L?: ProfileLinker): ReactNode
   pieces.sort((x, y) => x.start - y.start);
   const out: ReactNode[] = [];
   let at = 0;
-  let k = 0;
+  // keyed by where each piece starts, so the profile links added when an answer finishes don't remount the verse
+  // links and word cards around them (an open word card stays open)
   for (const p of pieces) {
     if (p.start < at) continue;
     out.push(s.slice(at, p.start));
-    out.push(p.node(k++));
+    out.push(p.node(p.start));
     at = p.end;
   }
   out.push(s.slice(at));
