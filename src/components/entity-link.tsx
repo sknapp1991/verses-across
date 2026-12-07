@@ -7,7 +7,10 @@
  * The card is put on document.body (a portal), not inside the answer's paragraph or list item.
  * No Wikipedia article (or only a list of people with that name, like "Valentinus"): a short summary from our own AI,
  * written for the sentence the name is in, labelled as such (the brother's follow-up on the ticket).
+ * `profile`: the name's own profile on the site (hub 65500de8), a link at the foot of the card; ai-window.tsx passes
+ * it only on a founder's device while the profiles are private.
  */
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useMediaQuery } from "@/lib/settings";
@@ -78,7 +81,7 @@ let closeOpen: (() => void) | null = null;
 
 type Pos = { left: number; top?: number; bottom?: number; max: number };
 
-export function EntityLink({ title, text, context = "" }: { title: string; text: string; context?: string }) {
+export function EntityLink({ title, text, context = "", profile }: { title: string; text: string; context?: string; profile?: string }) {
   const touch = useMediaQuery("(hover: none)", false);
   const [pos, setPos] = useState<Pos | null>(null);
   const [data, setData] = useState<Summary | undefined>(undefined);
@@ -212,6 +215,13 @@ export function EntityLink({ title, text, context = "" }: { title: string; text:
                 </a>
               )}
             </p>
+            {profile && (
+              <p className="mt-1.5 shrink-0 text-xs">
+                <Link href={profile} onClick={hide} className="font-medium text-accent underline underline-offset-2">
+                  Their profile →
+                </Link>
+              </p>
+            )}
           </div>,
           document.body,
         )}

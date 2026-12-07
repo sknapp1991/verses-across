@@ -44,6 +44,9 @@ import { clampDockW } from "@/lib/dock-layout";
 import { toast } from "@/lib/ui-store";
 import { RefLink } from "./ref-link";
 import { EntityLink } from "./entity-link";
+import { useProfileIndex } from "./founder-gate";
+import { claim, entityProfile, firstMentions, newLinker, type ProfileIndex, type ProfileLinker } from "@/lib/profile-match";
+import Link from "next/link";
 import { ENTITY, stripEntities } from "@/lib/entities";
 
 import { findRefs } from "@/lib/refs";
@@ -103,6 +106,8 @@ function ActionLines({ actions }: { actions: ActionLine[] }) {
 export function AiWindow({ dockable = false }: { dockable?: boolean }) {
   const chat = useAiChat();
   const privateMode = usePrivate();
+  // Names with a profile become links (hub 65500de8): founders only while the profiles are private; null for everyone else
+  const profiles = useProfileIndex();
   const wide = useMediaQuery(WIDE_QUERY, true);
   // One rule with the app shell (ai-dock.ts): a desktop screen with room beside the reading and any side panel.
   const layout = useAiDockLayout();
@@ -403,7 +408,12 @@ export function AiWindow({ dockable = false }: { dockable?: boolean }) {
               )}
               {!!m.actions?.length && <ActionLines actions={m.actions} />}
               {m.text ? (
-                <Rich text={splitNext(m.text).body} preferWork={m.at?.work ?? ctx?.at.work} />
+                <Rich
+                  text={splitNext(m.text).body}
+                  preferWork={m.at?.work ?? ctx?.at.work}
+                  // on the finished answer only, so nothing shifts while it streams in
+                  profiles={chat.busy && i === chat.messages.length - 1 ? null : profiles}
+                />
               ) : m.actions?.length && !(chat.busy && i === chat.messages.length - 1) ? null : (
                 <span role="status" className="animate-pulse text-muted">
                   {m.status ?? "Thinking…"}
@@ -611,11 +621,15 @@ export function AiWindow({ dockable = false }: { dockable?: boolean }) {
  * Light formatting for answers: paragraphs, "-"/"*"/"1." lists, ### headings and **bold**. Memoised: every answer
  * is scanned for verse references and Hebrew / Greek words, so typing a question (or one answer streaming in)
  * re-renders only what changed, not every saved answer.
+ * `profiles` (founders only, on a finished answer): the first mention of each name with a profile links to it, and a
+ * Profiles row under the answer lists them (hub 65500de8).
  */
-const Rich = memo(function Rich({ text: raw, preferWork }: { text: string; preferWork?: string }) {
+const Rich = memo(function Rich({ text: raw, preferWork, profiles }: { text: string; preferWork?: string; profiles?: ProfileIndex | null }) {
   // A person / place mark still being written ("[[Mount Sinai|Si") stays hidden until it closes.
   const text = raw.replace(/\[\[[^\]\n]*\]?$/, "");
-  const inline = (t: string) => inlineRich(t, preferWork);
+  // rendering runs in reading order, so the linker sees each name's first mention first
+  const L = profiles ? newLinker(profiles, stripEntities(text)) : undefined;
+  const inline = (t: string) => inlineRich(t, preferWork, L);
   const blocks: ReactNode[] = [];
   let list: { ordered: boolean; items: string[] } | null = null;
   const flush = () => {
@@ -655,29 +669,49 @@ const Rich = memo(function Rich({ text: raw, preferWork }: { text: string; prefe
     );
   }
   flush();
+  if (L && L.order.length)
+    blocks.push(
+      <p key="profiles" className="flex flex-wrap items-center gap-1.5 pt-1 text-xs print:hidden">
+        <span className="font-semibold uppercase tracking-wide text-faint">Profiles</span>
+        {L.order.map((k) => (
+          <Link key={k} href={L.idx.targets[k].href} className="rounded-full border border-line bg-raised px-2.5 py-0.5 text-ink hover:border-accent hover:text-accent">
+            {L.idx.targets[k].name}
+          </Link>
+        ))}
+      </p>,
+    );
   return <div className="space-y-2">{blocks}</div>;
 });
 
+/** A name with a profile (founders only while private): a plain link to it. */
+function ProfileLink({ href, text }: { href: string; text: string }) {
+  return (
+    <Link href={href} className="text-accent underline decoration-dotted underline-offset-2 hover:decoration-solid">
+      {text}
+    </Link>
+  );
+}
+
 /** **bold**, *emphasis* in italics, Hebrew / Greek words tappable (a word card), and scripture references as links. */
-function inlineRich(s: string, preferWork?: string): ReactNode {
+function inlineRich(s: string, preferWork?: string, L?: ProfileLinker): ReactNode {
   // a name marked just before a chapter, across bold too ("**[[Daniel]]** 7:13"): plain text, for the verse link
   s = s.replace(new RegExp(`${ENTITY.source}(?=\\*{0,2}[\\s  ]?\\*{0,2}\\d)`, "g"), (_, t: string, shown?: string) => shown ?? t);
   return s.split(/(\*\*(?:[^*]|\*(?!\*)|\*(?=\*\*))+\*\*)/g).map((part, i) =>
     part.startsWith("**") && part.endsWith("**") && part.length > 4 ? (
-      <strong key={i}>{withEntities(part.slice(2, -2), preferWork)}</strong>
+      <strong key={i}>{withEntities(part.slice(2, -2), preferWork, L)}</strong>
     ) : (
-      <Fragment key={i}>{withEntities(part, preferWork)}</Fragment>
+      <Fragment key={i}>{withEntities(part, preferWork, L)}</Fragment>
     ),
   );
 }
 
 /** People and places the model marked [[Title|text]]: blue, with a Wikipedia card (entity-link.tsx, ticket 839c4446). */
-function withEntities(s: string, preferWork?: string): ReactNode {
-  if (!s.includes("[[")) return withWords(s, preferWork);
+function withEntities(s: string, preferWork?: string, L?: ProfileLinker): ReactNode {
+  if (!s.includes("[[")) return withWords(s, preferWork, L);
   // "[[Isaiah]] 53" or "[[Mark the Evangelist|Mark]] 1:1": a book with a chapter, so plain text for the verse link
   // (any space, a no-break one too; hub e3260164: "Daniel 7:13" became a card about Daniel).
   s = s.replace(new RegExp(`${ENTITY.source}(?=[\\s  ]?\\d)`, "g"), (_, t: string, shown?: string) => shown ?? t);
-  if (!s.includes("[[")) return withWords(s, preferWork);
+  if (!s.includes("[[")) return withWords(s, preferWork, L);
   // and never a name inside a verse reference the text holds: that stays the verse link
   {
     let plainAt = 0;
@@ -693,16 +727,19 @@ function withEntities(s: string, preferWork?: string): ReactNode {
     const refs = findRefs(stripEntities(s), preferWork);
     for (const sp of spans.filter((x) => refs.some((rf) => x.start < rf.end && x.end > rf.start)).reverse())
       s = s.slice(0, sp.at) + sp.shown + s.slice(sp.at + sp.len);
-    if (!s.includes("[[")) return withWords(s, preferWork);
+    if (!s.includes("[[")) return withWords(s, preferWork, L);
   }
   const out: ReactNode[] = [];
   let last = 0;
   for (const m of s.matchAll(ENTITY)) {
-    if (m.index! > last) out.push(<Fragment key={`t${last}`}>{withWords(s.slice(last, m.index), preferWork)}</Fragment>);
-    out.push(<EntityLink key={`e${m.index}`} title={m[1].trim()} text={(m[2] ?? m[1]).trim()} context={stripEntities(s).slice(0, 400)} />);
+    if (m.index! > last) out.push(<Fragment key={`t${last}`}>{withWords(s.slice(last, m.index), preferWork, L)}</Fragment>);
+    // a marked name with a profile keeps its Wikipedia card, and the card links the profile (first mention only)
+    const pk = L ? entityProfile(L.idx, m[1].trim(), (m[2] ?? m[1]).trim(), L.ctx) : null;
+    const profile = L && pk && claim(L, pk) ? L.idx.targets[pk].href : undefined;
+    out.push(<EntityLink key={`e${m.index}`} title={m[1].trim()} text={(m[2] ?? m[1]).trim()} context={stripEntities(s).slice(0, 400)} profile={profile} />);
     last = m.index! + m[0].length;
   }
-  if (last < s.length) out.push(<Fragment key={`t${last}`}>{withWords(s.slice(last), preferWork)}</Fragment>);
+  if (last < s.length) out.push(<Fragment key={`t${last}`}>{withWords(s.slice(last), preferWork, L)}</Fragment>);
   return out;
 }
 
@@ -716,7 +753,7 @@ const marked = (w: string, before: string) => /[^\x00-\x7F]|['’‘]/.test(w) |
  * that is looked up only if it isn't an everyday English word (*very*, *holy*). */
 const lookupable = (w: string, before: string): "sure" | "check" | null =>
   !looksForeign(w) || w.length < 3 ? null : marked(w, before) ? "sure" : w.length >= 4 ? "check" : null;
-function withWords(s: string, preferWork?: string): ReactNode {
+function withWords(s: string, preferWork?: string, L?: ProfileLinker): ReactNode {
   const refs = findRefs(s, preferWork);
   type Piece = { start: number; end: number; node: (k: number) => ReactNode };
   const pieces: Piece[] = refs.map((r) => ({ start: r.start, end: r.end, node: (k) => <RefLink key={k} r={r} /> }));
@@ -730,6 +767,15 @@ function withWords(s: string, preferWork?: string): ReactNode {
       const inner = m[2];
       const how = /\s/.test(inner) ? null : lookupable(inner, s.slice(0, start));
       pieces.push({ start, end, node: (k) => (how ? <AiWord key={k} word={inner} italic notEnglish={how === "check"} /> : <em key={k}>{inner}</em>) });
+    }
+  }
+  // names with a profile (founders only): first mentions, never inside a verse link or a word card
+  if (L) {
+    const taken = pieces.slice();
+    for (const h of firstMentions(L, s, (a, b) => taken.some((p) => a < p.end && b > p.start))) {
+      const href = L.idx.targets[h.key].href;
+      const shown = s.slice(h.start, h.end);
+      pieces.push({ start: h.start, end: h.end, node: (k) => <ProfileLink key={k} href={href} text={shown} /> });
     }
   }
   pieces.sort((x, y) => x.start - y.start);

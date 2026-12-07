@@ -9,13 +9,15 @@
  * (greyed with the unlock table below level 5). The same gate holds Garland v2's finds watcher (FindsSlot, app-wide:
  * milestone, world and secret finds and their quiet toast) and the small garland on the reader's own study-group card
  * (GroupGarlandSlot): nothing of either loads for anyone else. ProfileSlot is the founder-only Profile link on an
- * article's name card (People in the articles, hub b81ba4ff).
+ * article's name card (People in the articles, hub b81ba4ff). useProfileIndex gives Ask AI the names that have a
+ * profile (hub 65500de8), the same way.
  */
 import Link from "next/link";
 import { useEffect, useState, type ComponentType } from "react";
 import { BADGES_EVENT, keptFounder } from "@/lib/issued-badges";
 import { SITE_SIDE } from "@/lib/site";
 import type { GraduatingPage } from "@/lib/private-lab";
+import type { ProfileIndex } from "@/lib/profile-match";
 import { LabHome } from "./lab-home";
 
 /**
@@ -231,4 +233,24 @@ export function ProfileSlot({ name }: { name: string }) {
       <span className="text-faint">(private lab)</span>
     </span>
   ) : null;
+}
+
+/**
+ * The names with a profile, for Ask AI's answers (ai-window.tsx; my brother, hub 65500de8): null unless this device is
+ * a founder's, the same check as ProfileSlot. The names, their rules and the lab's addresses (profile-index.ts) load
+ * only after it passes, built once, so no public bundle carries them and everyone else sees the answers as before.
+ */
+export function useProfileIndex(): ProfileIndex | null {
+  const ok = useFounder();
+  const [idx, setIdx] = useState<ProfileIndex | null>(null);
+  const open = SITE_SIDE === "scriptures" && ok === true;
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    void import("@/lib/profile-index").then((m) => live && setIdx(m.profileIndex()));
+    return () => {
+      live = false;
+    };
+  }, [open]);
+  return open ? idx : null;
 }
