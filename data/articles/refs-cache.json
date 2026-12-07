@@ -13,6 +13,20 @@
   "url": "https://en.wikipedia.org/wiki/Adi_Shankara",
   "fetched": "2026-11-23"
  },
+ "wiki:Aesop's Fables": {
+  "source": "Wikipedia",
+  "title": "Aesop's Fables",
+  "text": "Aesop's Fables, or the Aesopica, is a collection of fables credited to Aesop, a slave and storyteller who lived in ancient Greece between 620 and 564 BCE. Of varied and unclear origins, the stories associated with his name have descended to modern times through several sources and continue to be reinterpreted in different verbal registers and in popular as well as artistic media.",
+  "url": "https://en.wikipedia.org/wiki/Aesop's_Fables",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Against Heresies (Irenaeus)": {
+  "source": "Wikipedia",
+  "title": "Against Heresies",
+  "text": "Against Heresies is a work of Christian theology written in Greek by Irenaeus, the bishop of Lugdunum .\nDue to its reference to Eleutherus as the current bishop of Rome, the work is usually dated c. 180.\nIn it, Irenaeus identifies and describes several schools of Gnosticism, and other schools of Christian thought, whose beliefs he rejects as heresy. He contrasts them with orthodox Christianity.",
+  "url": "https://en.wikipedia.org/wiki/Against_Heresies",
+  "fetched": "2026-12-07"
+ },
  "wiki:Al-Haqq": {
   "source": "Wikipedia",
   "title": "Al-Haqq",
@@ -27,12 +41,26 @@
   "url": "https://en.wikipedia.org/wiki/Aletheia",
   "fetched": "2026-11-23"
  },
+ "wiki:Amrita": {
+  "source": "Wikipedia",
+  "title": "Amrita",
+  "text": "Amrita or Amruta, also rendered Amrit or Amata in Pali is a concept in Indian religions denoting \"immortality\" and, by extension, the nectar or elixir of immortality. The term is cognate with, and shares similarities with, ambrosia, both deriving from a common Proto-Indo-European source. Its earliest occurrence is in the Rigveda, where amrita is one of several terms associated with soma, the drink of the devas. It also occupies a central place in the account of the Samudra Manthana, in which possession of amrita and the immortality it confers becomes the object of conflict between the devas and the asuras.",
+  "url": "https://en.wikipedia.org/wiki/Amrita",
+  "fetched": "2026-12-07"
+ },
  "wiki:Angra Mainyu": {
   "source": "Wikipedia",
   "title": "Ahriman",
   "text": "In Zoroastrianism, Ahriman, also written Ahreman or as Ahrimanes, is the destructive evil spirit who functions as the main adversary either of the Spenta Mainyu or directly of Ahura Mazda, the highest Zoroastrian deity. His Avestan name is Angra Mainyu.",
   "url": "https://en.wikipedia.org/wiki/Ahriman",
   "fetched": "2026-11-23"
+ },
+ "wiki:Apep": {
+  "source": "Wikipedia",
+  "title": "Apophis",
+  "text": "Apophis, also known as Apep or Aphoph is the ancient Egyptian deity of chaos, darkness and fire, and is thus the opponent of light and Maat (order/truth). Ra was the bringer of light and hence the greatest opposer of Apophis, who was usually depicted as a giant snake or serpent.",
+  "url": "https://en.wikipedia.org/wiki/Apophis",
+  "fetched": "2026-12-07"
  },
  "wiki:Apkallu": {
   "source": "Wikipedia",
@@ -54,6 +82,20 @@
   "text": "Arjuna is one of the central characters of the ancient Hindu epic Mahabharata. He is the third oldest of the five Pandava brothers and is widely recognised as the most distinguished among them. He is the son of Indra, the king of the gods, and Kunti, wife of King Pandu of Kuru dynasty, making him a divine-born hero. Arjuna is famed for his extraordinary prowess in archery and mastery over celestial weapons. Throughout the epic, Arjuna sustains a close friendship with his maternal cousin, Krishna, who serves as his mentor and spiritual guide.",
   "url": "https://en.wikipedia.org/wiki/Arjuna",
   "fetched": "2026-11-23"
+ },
+ "wiki:Asclepius": {
+  "source": "Wikipedia",
+  "title": "Asclepius",
+  "text": "Asclepius is a hero and god of medicine in ancient Greek religion and mythology. He is the son of Apollo and Coronis, or Arsinoe, or of Apollo alone. Asclepius represents the healing aspect of the medical arts; his daughters, the Asclepiades, are: Hygieia, Iaso, Aceso, Aegle and Panacea. He has several sons as well. He was associated with the Roman/Etruscan god Vediovis and the Egyptian Imhotep. The rod of Asclepius, a snake-entwined staff remains a symbol of medicine today. Those physicians and attendants who served this god were known as the Therapeutae of Asclepius.",
+  "url": "https://en.wikipedia.org/wiki/Asclepius",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Ashoka": {
+  "source": "Wikipedia",
+  "title": "Ashoka",
+  "text": "Ashoka, also known as Asoka or Aśoka, most commonly known as Ashoka the Great, was Emperor of Magadha from c. 268 BCE until his death, and the third ruler of the Maurya Empire. His empire covered a large part of the Indian subcontinent, stretching from present-day Afghanistan in the west to present-day Bangladesh in the east, with its capital at Pataliputra. A patron of Buddhism, he is credited with an important role in the spread of Buddhism across ancient Asia.",
+  "url": "https://en.wikipedia.org/wiki/Ashoka",
+  "fetched": "2026-12-07"
  },
  "wiki:Attributes of God in Islam": {
   "source": "Wikipedia",
@@ -83,6 +125,13 @@
   "url": "https://en.wikipedia.org/wiki/Avodah",
   "fetched": "2026-11-23"
  },
+ "wiki:Axis mundi": {
+  "source": "Wikipedia",
+  "title": "Axis mundi",
+  "text": "In astronomy, axis mundi is the Latin term for the axis of Earth between the celestial poles. In a geocentric coordinate system, this is the axis of rotation of the celestial sphere. Consequently, in ancient Greco-Roman astronomy, the axis mundi is the axis of rotation of the planetary spheres within the classical geocentric model of the cosmos.",
+  "url": "https://en.wikipedia.org/wiki/Axis_mundi",
+  "fetched": "2026-12-07"
+ },
  "wiki:Barzakh": {
   "source": "Wikipedia",
   "title": "Barzakh",
@@ -96,6 +145,20 @@
   "text": "Bhakti is a concept common in Indian religions which means attachment, fondness for, devotion to, trust, homage, worship, piety, faith, or love. In Indian religions, it may refer to loving devotion for a personal God, a formless ultimate reality or an enlightened being. Bhakti is often a deeply emotional devotion based on a relationship between a devotee and the object of devotion. A devotee is a bhakta or bhakt.",
   "url": "https://en.wikipedia.org/wiki/Bhakti",
   "fetched": "2026-11-23"
+ },
+ "wiki:Bodhi": {
+  "source": "Wikipedia",
+  "title": "Enlightenment in Buddhism",
+  "text": "The English term enlightenment is the Western translation of various Buddhist terms, most notably bodhi and vimutti. The abstract noun bodhi means the knowledge or wisdom, or awakened intellect, of a Buddha. The verbal root budh- means \"to awaken\", and its literal meaning is closer to awakening. Although the term buddhi is also used in other Indian philosophies and traditions, its most common usage is in the context of Buddhism. Vimutti is the freedom from or release of the fetters and hindrances.",
+  "url": "https://en.wikipedia.org/wiki/Enlightenment_in_Buddhism",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Book of the Dead": {
+  "source": "Wikipedia",
+  "title": "Book of the Dead",
+  "text": "The Book of the Dead is the name given to an ancient Egyptian funerary text generally written on papyrus and used from the beginning of the New Kingdom to around 50 BC. \"Book\" is the closest term to describe the loose collection of texts consisting of a number of magic spells intended to assist a dead person's journey through the Duat, or underworld, and into the afterlife. It was written by many priests over a period of about 1,000 years. In 1842, the Egyptologist Karl Richard Lepsius introduced for these texts the German name Todtenbuch, translated to English as 'Book of the Dead'. The original Egyptian name for the text, transliterated rw nw prt m hrw, is translated as Spells of Coming Forth by Day.",
+  "url": "https://en.wikipedia.org/wiki/Book_of_the_Dead",
+  "fetched": "2026-12-07"
  },
  "wiki:Carl Jung": {
   "source": "Wikipedia",
@@ -167,6 +230,13 @@
   "url": "https://en.wikipedia.org/wiki/Enoch",
   "fetched": "2026-11-23"
  },
+ "wiki:Epic of Gilgamesh": {
+  "source": "Wikipedia",
+  "title": "Epic of Gilgamesh",
+  "text": "The Epic of Gilgamesh is an epic from ancient Mesopotamia that is the world's oldest surviving example of narrative literature. The literary history of Gilgamesh begins with five Sumerian poems about Gilgamesh, king of Uruk, some of which may date to the Third Dynasty of Ur. These independent stories were later used as source material for a combined epic in Akkadian. The first surviving version of this combined epic, known as the \"Old Babylonian\" version, dates to the 18th century BCE and is titled after its incipit, Shūtur eli sharrī. Only a few tablets of it have survived. The later Standard Babylonian version compiled by Sîn-lēqi-unninni dates to somewhere between the 13th and 10th centuries BCE and bears the incipit Sha naqba īmuru. About two-thirds of this longer, 12-tablet version has been recovered. Some of the best copies were discovered in the library ruins of the 7th-century BCE Assyrian King Ashurbanipal.",
+  "url": "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh",
+  "fetched": "2026-12-07"
+ },
  "wiki:Fana (Sufism)": {
   "source": "Wikipedia",
   "title": "Fana (Sufism)",
@@ -174,12 +244,61 @@
   "url": "https://en.wikipedia.org/wiki/Fana_(Sufism)",
   "fetched": "2026-11-23"
  },
+ "wiki:Ficus religiosa": {
+  "source": "Wikipedia",
+  "title": "Ficus religiosa",
+  "text": "Ficus religiosa or sacred fig is a species of fig native to the Indian subcontinent and Indochina that belongs to the fig and mulberry family Moraceae. It is also known as the bodhi tree, bo tree, peepul tree, peepal tree, pipala tree or ashvattha tree. The sacred fig is considered to have religious significance in four major religions that originated on the Indian subcontinent: Hinduism, Buddhism, Sikhism and Jainism. Hindu and Jain ascetics consider the species to be sacred and often meditate under it. Gautama Buddha is believed to have attained enlightenment under a tree of this species. The sacred fig is the state tree of the Indian states of Odisha, Bihar and Haryana.",
+  "url": "https://en.wikipedia.org/wiki/Ficus_religiosa",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Golden Legend": {
+  "source": "Wikipedia",
+  "title": "Golden Legend",
+  "text": "The Golden Legend is a collection of 153 hagiographies by Jacobus de Voragine that was widely read in Europe during the Late Middle Ages. More than a thousand manuscripts of the text have survived. It was probably compiled around 1259 to 1266, although the text was added to over the centuries.",
+  "url": "https://en.wikipedia.org/wiki/Golden_Legend",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Guṇa": {
+  "source": "Wikipedia",
+  "title": "Guṇa",
+  "text": "Guṇa refers to the three fundamental tendencies or forces that constitute nature, or the matrix of material existence in Hindu philosophies. It can be translated as \"quality, peculiarity, attribute, property\".",
+  "url": "https://en.wikipedia.org/wiki/Gu%E1%B9%87a",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Hayyim Vital": {
+  "source": "Wikipedia",
+  "title": "Hayyim ben Joseph Vital",
+  "text": "Hayyim ben Joseph Vital was a rabbi in Safed and the foremost disciple of Isaac Luria. He recorded much of his master's teachings. After Vital's death, his writings began to spread and led to a \"powerful impact on various circles throughout the Jewish world.\"",
+  "url": "https://en.wikipedia.org/wiki/Hayyim_ben_Joseph_Vital",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Hermes": {
+  "source": "Wikipedia",
+  "title": "Hermes",
+  "text": "Hermes is an Olympian deity in ancient Greek religion and mythology considered the herald of the gods. He is also widely considered the protector of human heralds, travelers, thieves, merchants, and orators. He is able to move quickly and freely between the worlds of the mortal and the divine aided by his winged sandals. Hermes plays the role of the psychopomp or \"soul guide\"—a conductor of souls into the afterlife.",
+  "url": "https://en.wikipedia.org/wiki/Hermes",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Hernán Cortés": {
+  "source": "Wikipedia",
+  "title": "Hernán Cortés",
+  "text": "Hernán Cortés, 1st Marquis of the Valley of Oaxaca was a Spanish conquistador, military commander, explorer, captain general, and writer, best known for his expedition that led to the Spanish conquest of the Aztec Empire and brought large portions of what is now mainland Mexico under the rule of the King of Castile in the early 16th century. Cortés had been part of the generation of Spanish explorers and conquistadors who began the first phase of the Spanish colonization of the Americas.",
+  "url": "https://en.wikipedia.org/wiki/Hern%C3%A1n_Cort%C3%A9s",
+  "fetched": "2026-12-07"
+ },
  "wiki:Hesiod": {
   "source": "Wikipedia",
   "title": "Hesiod",
   "text": "Hesiod was an Ancient Greek poet generally thought to have been active between 750 and 650 BC, around the same time as Homer.",
   "url": "https://en.wikipedia.org/wiki/Hesiod",
   "fetched": "2026-11-23"
+ },
+ "wiki:Hun Hunahpu": {
+  "source": "Wikipedia",
+  "title": "Hun Hunahpu",
+  "text": "Hun Hunahpu \"One Hunahpu\" is a figure of Late Postclassic Maya mythology whose name connects him to the XXth day of the day count, Hunahpu. His tale is part of the early-colonial \"Popol Vuh\" manuscript. According to this source, Hun Hunahpu is the father of the Maya Hero Twins, Hunahpu and Xbalanque. He is also the father of the twins' half-brothers, the patrons of artisans and writers, Hun-Chowen and Hun-Batz. Hun Hunahpu is paired with his brother, Vucub-Hunahpu \"Seven Hunahpu\". These two brothers of the generation preceding that of the hero twins were tricked into the Dark House by the lords of the Underworld (Xibalba) and sacrificed. Hun Hunahpu's head was suspended in a trophy tree and changed to a calabash. Its saliva impregnated Xquic, a daughter of one of the lords of Xibalba. She fled the Underworld and conceived the Twins. After defeating the Underworld lords, the twins recovered the remains of their father and their father's brother, but could not resuscitate them.",
+  "url": "https://en.wikipedia.org/wiki/Hun_Hunahpu",
+  "fetched": "2026-12-07"
  },
  "wiki:I and Thou": {
   "source": "Wikipedia",
@@ -216,6 +335,20 @@
   "url": "https://en.wikipedia.org/wiki/Impermanence",
   "fetched": "2026-11-23"
  },
+ "wiki:Irenaeus": {
+  "source": "Wikipedia",
+  "title": "Irenaeus",
+  "text": "Irenaeus of Lyon was a Greek bishop in the second century, noted for his role in guiding and expanding Christian communities in the southern regions of present-day France and, more widely, for the development of Christian theology by opposing Gnostic interpretations of Christian Scripture and defending orthodoxy. Originating from Smyrna, he had seen and heard the preaching of Polycarp, who in turn was said to have heard John the Evangelist.",
+  "url": "https://en.wikipedia.org/wiki/Irenaeus",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Isaac Luria": {
+  "source": "Wikipedia",
+  "title": "Isaac Luria",
+  "text": "Isaac ben Solomon Ashkenazi Luria, commonly known in Jewish religious circles as Ha'ari, Ha'ari Hakadosh or Arizal, was a leading rabbi and Jewish mystic in the community of Safed in the Galilee region of Ottoman Palestine, now Israel. He is considered the father of contemporary Kabbalah. His teachings are referred to as Lurianic Kabbalah.",
+  "url": "https://en.wikipedia.org/wiki/Isaac_Luria",
+  "fetched": "2026-12-07"
+ },
  "wiki:Isaac Newton": {
   "source": "Wikipedia",
   "title": "Isaac Newton",
@@ -243,6 +376,13 @@
   "text": "Johannes Kepler was a German polymath who was an astronomer, mathematician, astrologer, natural philosopher and music theorist. He is a key figure in the 17th-century Scientific Revolution, best known for his laws of planetary motion, and his books Astronomia nova, Harmonice Mundi, and Epitome Astronomiae Copernicanae. The variety and impact of his work made Kepler one of the founders and fathers of modern astronomy, the scientific method, natural science, and modern science. He has been described as the \"father of science fiction\" for his novel Somnium.",
   "url": "https://en.wikipedia.org/wiki/Johannes_Kepler",
   "fetched": "2026-11-23"
+ },
+ "wiki:Jörmungandr": {
+  "source": "Wikipedia",
+  "title": "Jörmungandr",
+  "text": "In Norse mythology, Jörmungandr, also known as the Midgard Serpent or World Serpent, is an unfathomably large and monstrous sea serpent who dwells in the world sea, encircling the Earth (Midgard) and biting his own tail, an example of an ouroboros. As a result of him surrounding Midgard, the beast is referred to as the World Serpent. Jörmungandr releasing his tail is one of the signs of the beginning of Ragnarök.",
+  "url": "https://en.wikipedia.org/wiki/J%C3%B6rmungandr",
+  "fetched": "2026-12-07"
  },
  "wiki:Kairos": {
   "source": "Wikipedia",
@@ -286,6 +426,13 @@
   "url": "https://en.wikipedia.org/wiki/Krishna",
   "fetched": "2026-11-23"
  },
+ "wiki:Kukulcan": {
+  "source": "Wikipedia",
+  "title": "Kukulkan",
+  "text": "Kukulkan, also spelled K’uk’ulkan, is the serpent deity of Maya mythology. It is closely related to the deity Qʼuqʼumatz of the Kʼicheʼ people and to Quetzalcoatl of Aztec mythology. Prominent temples to Kukulkan are found at archaeological sites in the Yucatán Peninsula, such as Chichen Itza, Uxmal and Mayapan.",
+  "url": "https://en.wikipedia.org/wiki/Kukulkan",
+  "fetched": "2026-12-07"
+ },
  "wiki:Latria": {
   "source": "Wikipedia",
   "title": "Latria",
@@ -293,12 +440,47 @@
   "url": "https://en.wikipedia.org/wiki/Latria",
   "fetched": "2026-11-23"
  },
+ "wiki:Leviathan": {
+  "source": "Wikipedia",
+  "title": "Leviathan",
+  "text": "Leviathan is a giant sea serpent noted in theology and mythology. It is referenced in the Hebrew Bible, as a metaphor for a powerful enemy, notably Babylon. It is referred to in Psalms, the Book of Job, the Book of Isaiah, and the Book of Enoch. Leviathan is often an embodiment of chaos, threatening to eat the damned when their lives are over. In the end, it is annihilated. Christian theologians identified Leviathan with the demon of the deadly sin envy. According to Ophite Diagrams, Leviathan encapsulates the space of the material world.",
+  "url": "https://en.wikipedia.org/wiki/Leviathan",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Lewis Spence": {
+  "source": "Wikipedia",
+  "title": "Lewis Spence",
+  "text": "James Lewis Thomas Chalmers Spence was a Scottish journalist, poet, author, folklorist and occult scholar. Spence was a Fellow of the Royal Anthropological Institute of Great Britain and Ireland, and vice-president of the Scottish Anthropological and Folklore Society. He founded the Scottish National Movement.",
+  "url": "https://en.wikipedia.org/wiki/Lewis_Spence",
+  "fetched": "2026-12-07"
+ },
  "wiki:Logos (Christianity)": {
   "source": "Wikipedia",
   "title": "Logos (Christianity)",
   "text": "In Christianity, the Logos is a name or title of Jesus Christ, seen as the pre-existent second person of the Trinity. In the Douay–Rheims, King James, New International, and other versions of the Bible, the first verse of the Gospel of John reads:In the beginning was the Word, and the Word was with God, and the Word was God.",
   "url": "https://en.wikipedia.org/wiki/Logos_(Christianity)",
   "fetched": "2026-11-23"
+ },
+ "wiki:Loki": {
+  "source": "Wikipedia",
+  "title": "Loki",
+  "text": "Loki is a god in Norse mythology. Loki engineers the death of the beloved god Baldr and is bound by the gods and suffers from serpent venom. His wife Sigyn collects the venom in a bowl. However, she must empty the bowl when it is full and the venom that drips in the meantime causes Loki to writhe in pain, thereby causing earthquakes.",
+  "url": "https://en.wikipedia.org/wiki/Loki",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Lotan": {
+  "source": "Wikipedia",
+  "title": "Lotan",
+  "text": "Lotan, also transliterated Lôtān, Litan, or Litānu, is a servant of the sea god Yam defeated by the storm god Hadad-Baʿal in the Ugaritic Baal Cycle.\nLotan seems to have been prefigured by the serpent Têmtum represented in Syrian seals of the 18th–16th century BC, and finds a later reflex in the sea monster Leviathan, whose defeat at the hands of Yahweh is alluded to in the biblical Book of Job and in Isaiah 27:1.\nLambert (2003) went as far as the claim that Isaiah 27:1 is a direct quote lifted from the Ugaritic text, correctly rendering Ugaritic bṯn \"snake\" as Hebrew nḥš \"snake\".",
+  "url": "https://en.wikipedia.org/wiki/Lotan",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Mahabharata": {
+  "source": "Wikipedia",
+  "title": "Mahabharata",
+  "text": "The Mahābhārata is one of the two major Sanskrit epics of ancient India revered in Hinduism, the other being the Ramayana. Both are considered smṛti and itihasa texts. The Mahābhārata narrates the events around the Kurukshetra War, while also discussing philosophical concepts, such as the four \"goals of life\" or puruṣārtha. A principal element of the Mahābhārata is the Bhagavad Gita, which is a prominent sacred text in Hindu traditions.",
+  "url": "https://en.wikipedia.org/wiki/Mahabharata",
+  "fetched": "2026-12-07"
  },
  "wiki:Mahatma Gandhi": {
   "source": "Wikipedia",
@@ -349,6 +531,13 @@
   "url": "https://en.wikipedia.org/wiki/Maya_(religion)",
   "fetched": "2026-11-23"
  },
+ "wiki:Mehen": {
+  "source": "Wikipedia",
+  "title": "Mehen",
+  "text": "In Egyptian mythology, the name Mehen, meaning 'coiled one', referred to a mythological snake-god and to a board game.",
+  "url": "https://en.wikipedia.org/wiki/Mehen",
+  "fetched": "2026-12-07"
+ },
  "wiki:Meister Eckhart": {
   "source": "Wikipedia",
   "title": "Meister Eckhart",
@@ -370,6 +559,20 @@
   "url": "https://en.wikipedia.org/wiki/Metaphysics_(Aristotle)",
   "fetched": "2026-11-23"
  },
+ "wiki:Mircea Eliade": {
+  "source": "Wikipedia",
+  "title": "Mircea Eliade",
+  "text": "Mircea Eliade was a Romanian historian of religion, fiction writer, philosopher, and professor at the University of Chicago. One of the most influential scholars of religion of the 20th century and interpreter of religious experience, he established paradigms in religious studies. His theory that hierophanies form the basis of religion, splitting the human experience of reality into sacred and profane space and time, has proved influential. One of his most instrumental contributions to religious studies was his theory of eternal return, which holds that myths and rituals do not simply commemorate hierophanies, but actually participate in them.",
+  "url": "https://en.wikipedia.org/wiki/Mircea_Eliade",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Moctezuma II": {
+  "source": "Wikipedia",
+  "title": "Moctezuma II",
+  "text": "Moctezuma Xocoyotzin, retroactively referred to in European sources as Moctezuma II, and often called Montezuma, was the ninth emperor of the Aztec Empire, reigning from 1502 or 1503 to 1520. Through his marriage with Queen Tlapalizquixochtzin of Ecatepec, one of his two wives, he was also the king consort of the altepetl.",
+  "url": "https://en.wikipedia.org/wiki/Moctezuma_II",
+  "fetched": "2026-12-07"
+ },
  "wiki:Moksha": {
   "source": "Wikipedia",
   "title": "Moksha",
@@ -377,12 +580,26 @@
   "url": "https://en.wikipedia.org/wiki/Moksha",
   "fetched": "2026-11-23"
  },
+ "wiki:Mucalinda": {
+  "source": "Wikipedia",
+  "title": "Mucilinda",
+  "text": "Mucilinda is a nāga who protected Śākyamuni Buddha from the elements after his enlightenment.",
+  "url": "https://en.wikipedia.org/wiki/Mucilinda",
+  "fetched": "2026-12-07"
+ },
  "wiki:Musica universalis": {
   "source": "Wikipedia",
   "title": "Musica universalis",
   "text": "The musica universalis, also called music of the spheres or harmony of the spheres, is a philosophical concept that regards proportions in the movements of celestial bodies—the Sun, Moon, and planets—as a form of music. The theory, originating in ancient Greece, was a tenet of Pythagoreanism, and was later developed by 16th-century astronomer Johannes Kepler. Kepler did not believe this \"music\" to be audible, but felt that it could nevertheless be heard by the soul. The idea continued to appeal to scholars until the end of the Renaissance, influencing many schools of thought, including humanism.",
   "url": "https://en.wikipedia.org/wiki/Musica_universalis",
   "fetched": "2026-11-23"
+ },
+ "wiki:Nāga": {
+  "source": "Wikipedia",
+  "title": "Nāga",
+  "text": "In various Asian religious traditions, the Nāgas are a divine or semi-divine race of half-human, half-serpent beings that reside in the netherworld (Patala), and can occasionally take human or part-human form, or are so depicted in art. Furthermore, nāgas are also known as dragons and water spirits. A female nāga is called a Nagini. According to legend, they are the children of the sage Kashyapa and Kadru. Rituals devoted to these supernatural beings have been taking place throughout South Asia for at least 2,000 years. They are principally depicted in three forms: as entirely human with snakes on the heads and necks, as common serpents, or as half-human, half-snake beings in Hinduism and Buddhism.",
+  "url": "https://en.wikipedia.org/wiki/N%C4%81ga",
+  "fetched": "2026-12-07"
  },
  "wiki:Nagarjuna": {
   "source": "Wikipedia",
@@ -398,6 +615,13 @@
   "url": "https://en.wikipedia.org/wiki/Names_of_God_in_Islam",
   "fetched": "2026-11-23"
  },
+ "wiki:Níðhöggr": {
+  "source": "Wikipedia",
+  "title": "Nidhogg",
+  "text": "Nidhogg is a Germanic dragon in Norse mythology who is said to gnaw at the roots of the world tree, Yggdrasil, and is likewise associated with the dead in Hel and Niflheim.",
+  "url": "https://en.wikipedia.org/wiki/Nidhogg",
+  "fetched": "2026-12-07"
+ },
  "wiki:Nirguna Brahman": {
   "source": "Wikipedia",
   "title": "Para Brahman",
@@ -411,6 +635,20 @@
   "text": "Nirvana, in the Indian religions, is the concept of an individual's passions being extinguished as the ultimate state of salvation, release, or liberation from suffering (duḥkha) and from the cycle of birth and rebirth (saṃsāra).",
   "url": "https://en.wikipedia.org/wiki/Nirvana",
   "fetched": "2026-11-23"
+ },
+ "wiki:Norns": {
+  "source": "Wikipedia",
+  "title": "Norns",
+  "text": "The Norns are a group of deities in Norse mythology responsible for shaping the course of human destinies.\nThe Norns are often represented as three goddesses known as Urðr, Verðandi, and Skuld, who weave the threads of fate and tend to the world tree, Yggdrasil, ensuring it stays alive at the center of the cosmos.",
+  "url": "https://en.wikipedia.org/wiki/Norns",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Odin": {
+  "source": "Wikipedia",
+  "title": "Odin",
+  "text": "Odin is a widely revered god in Norse mythology and Germanic paganism. Most surviving information on Odin comes from Norse mythology, but he figures prominently in the recorded history of Northern Europe. This includes the Roman Empire's partial occupation of Germania, the Migration Period and the Viking Age. Consequently, Odin has hundreds of names and titles. Several of these stem from the reconstructed Proto-Germanic theonym Wōðanaz, meaning \"lord of frenzy\" or \"leader of the possessed\", which may relate to the god's strong association with poetry.",
+  "url": "https://en.wikipedia.org/wiki/Odin",
+  "fetched": "2026-12-07"
  },
  "wiki:Pandora": {
   "source": "Wikipedia",
@@ -440,6 +678,20 @@
   "url": "https://en.wikipedia.org/wiki/Plato",
   "fetched": "2026-11-23"
  },
+ "wiki:Poetic Edda": {
+  "source": "Wikipedia",
+  "title": "Poetic Edda",
+  "text": "\nThe Poetic Edda is the modern name for a collection of Old Norse anonymous narrative poems written in alliterative verse. It is distinct from the closely related Prose Edda, although both works are seminal to the study of Old Norse poetry.",
+  "url": "https://en.wikipedia.org/wiki/Poetic_Edda",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Popol Vuh": {
+  "source": "Wikipedia",
+  "title": "Popol Vuh",
+  "text": "Popol Vuh is a text recounting the mythology and history of the Kʼicheʼ people of Guatemala, one of the Maya peoples who also inhabit the Mexican states of Chiapas, Campeche, Yucatan and Quintana Roo, as well as areas of Belize, Honduras and El Salvador.",
+  "url": "https://en.wikipedia.org/wiki/Popol_Vuh",
+  "fetched": "2026-12-07"
+ },
  "wiki:Prana": {
   "source": "Wikipedia",
   "title": "Prana",
@@ -461,12 +713,26 @@
   "url": "https://en.wikipedia.org/wiki/Prometheus",
   "fetched": "2026-11-23"
  },
+ "wiki:Prose Edda": {
+  "source": "Wikipedia",
+  "title": "Prose Edda",
+  "text": "The Prose Edda, also known as the Younger Edda, Snorri's Edda or, historically, simply as Edda, is an Old Norse textbook written in Iceland during the early 13th century. The work is often considered to have been to some extent written, or at least compiled, by the Icelandic scholar, lawspeaker, and historian Snorri Sturluson c. 1220. It is considered the fullest and most detailed source for modern knowledge of Norse mythology, the body of myths of the North Germanic peoples, and draws from a wide variety of sources, including versions of poems that survive into today in a collection known as the Poetic Edda.",
+  "url": "https://en.wikipedia.org/wiki/Prose_Edda",
+  "fetched": "2026-12-07"
+ },
  "wiki:Proskynesis": {
   "source": "Wikipedia",
   "title": "Proskynesis",
   "text": "Proskynesis, also called proscynesis or proskinesis, was a solemn gesture of respect towards gods and people in many societies. Among the Persians, it referred to a man prostrating himself and kissing the hand or the limbs of a respected person. It was also one of the religious rites among both Greeks and Romans.",
   "url": "https://en.wikipedia.org/wiki/Proskynesis",
   "fetched": "2026-11-23"
+ },
+ "wiki:Protevangelium": {
+  "source": "Wikipedia",
+  "title": "Seed of the woman",
+  "text": "Seed of the woman or offspring of the woman is a phrase from the Book of Genesis: as a result of the serpent's temptation of Eve, which resulted in the fall of man, God announces that he will put enmity between the seed of the serpent and the seed of the woman. In Judaism, the \"seed of the woman\" is taken as a collective reference to humankind in general. In Christianity, however, this verse is known as the protoevangelium, and is interpreted as a prophecy of the coming of Jesus.",
+  "url": "https://en.wikipedia.org/wiki/Seed_of_the_woman",
+  "fetched": "2026-12-07"
  },
  "wiki:Puja (Hinduism)": {
   "source": "Wikipedia",
@@ -489,6 +755,27 @@
   "url": "https://en.wikipedia.org/wiki/Pythagoras",
   "fetched": "2026-11-23"
  },
+ "wiki:Quetzalcoatl": {
+  "source": "Wikipedia",
+  "title": "Quetzalcōātl",
+  "text": "Quetzalcoatl is a deity in Aztec culture and literature. Among the Aztecs, he was related to wind, the planet Venus, the Sun, merchants, arts, crafts, knowledge, and learning. He was also the patron god of the Aztec priesthood. He is also a god of wisdom, learning and intelligence. He was one of several important gods in the Aztec pantheon, along with the gods Tlaloc, Tezcatlipoca and Huitzilopochtli. The two other gods represented by the planet Venus are Tlaloc and Xolotl.",
+  "url": "https://en.wikipedia.org/wiki/Quetzalc%C5%8D%C4%81tl",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Qʼuqʼumatz": {
+  "source": "Wikipedia",
+  "title": "Qʼuqʼumatz",
+  "text": "Qʼuqʼumatz was a god of wind and rain of the Postclassic Kʼicheʼ Maya. It was the Feathered Serpent that according to the Popol Vuh created the world and humanity, together with the god Tepeu. It carried the sun across the sky and down into the underworld and acted as a mediator between the various powers in the Maya cosmos. It is considered to be the equivalent of the Aztec god Quetzalcoatl and of Kukulkan, of the Yucatec Maya.",
+  "url": "https://en.wikipedia.org/wiki/Q%CA%BCuq%CA%BCumatz",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Ra": {
+  "source": "Wikipedia",
+  "title": "Ra",
+  "text": "Ra or Re was the ancient Egyptian deity of the Sun. By the Fifth Dynasty, in the 25th and 24th centuries BC, Ra had become one of the most important gods in ancient Egyptian religion, identified primarily with the noon-day Sun. Ra ruled in all parts of the created world: the sky, the Earth, and the Duat (underworld). He was believed to have ruled as the second pharaoh of Ancient Egypt, succeeding Ptah. He was the god of the Sun, order, kings and the sky.",
+  "url": "https://en.wikipedia.org/wiki/Ra",
+  "fetched": "2026-12-07"
+ },
  "wiki:Ramakrishna": {
   "source": "Wikipedia",
   "title": "Ramakrishna",
@@ -510,6 +797,13 @@
   "url": "https://en.wikipedia.org/wiki/Ramprasad_Sen",
   "fetched": "2026-11-23"
  },
+ "wiki:Ratatoskr": {
+  "source": "Wikipedia",
+  "title": "Ratatoskr",
+  "text": "In Norse mythology, Ratatoskr is a squirrel who runs up and down the world tree Yggdrasil to carry messages between the eagles perched atop it and the dragon Níðhöggr who dwells beneath one of the three roots of the tree. Ratatoskr is attested in the Poetic Edda, compiled in the 13th century from earlier traditional sources, and the Prose Edda, written in the 13th century by Snorri Sturluson.",
+  "url": "https://en.wikipedia.org/wiki/Ratatoskr",
+  "fetched": "2026-12-07"
+ },
  "wiki:Republic (Plato)": {
   "source": "Wikipedia",
   "title": "Republic (Plato)",
@@ -530,6 +824,20 @@
   "text": "Saguna Brahman is a concept of ultimate reality in Hinduism.",
   "url": "https://en.wikipedia.org/wiki/Saguna_brahman",
   "fetched": "2026-11-23"
+ },
+ "wiki:Samael": {
+  "source": "Wikipedia",
+  "title": "Samael",
+  "text": "Samael, also spelled Smil, Samil, or Samiel, is an archangel in Talmudic and post-Talmudic tradition‍—‍‌a figure who is the accuser or adversary, seducer, and destroying angel.",
+  "url": "https://en.wikipedia.org/wiki/Samael",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Sanghamitta": {
+  "source": "Wikipedia",
+  "title": "Sanghamitta",
+  "text": "Saṅghamittā was an Indian Buddhist nun and believed to be the eldest daughter of Emperor Ashoka from his first wife Queen Devi. Together with her brother Mahinda, she entered an order of Buddhist monks. The two siblings later went to Sri Lanka to spread the teachings of Buddha at the request of Sri Lankan King Devanampiya Tissa who was a contemporary of Ashoka. Ashoka was initially reluctant to send his daughter on an overseas mission. However, because of the insistence of Sangamitta herself, he finally agreed. She was sent to Sri Lanka together with several other nuns to start the nun-lineage of Bhikkhunis at the request of King Tissa to ordain queen Anulā and other women of Tissa's court at Anuradhapura who desired to be ordained as nuns after Mahinda converted them to Buddhism.",
+  "url": "https://en.wikipedia.org/wiki/Sanghamitta",
+  "fetched": "2026-12-07"
  },
  "wiki:Śāntarakṣita": {
   "source": "Wikipedia",
@@ -559,12 +867,33 @@
   "url": "https://en.wikipedia.org/wiki/Satyameva_Jayate",
   "fetched": "2026-11-23"
  },
+ "wiki:Sefirot": {
+  "source": "Wikipedia",
+  "title": "Sefirot",
+  "text": "Sefirot are the ten emanations or creative attributes of God in Kabbalah. The sefirot are the modes through which the Ein Sof reveals itself and continuously creates both the physical realm and the seder hishtalshelut —the descending sequence of the metaphysical Four Worlds.",
+  "url": "https://en.wikipedia.org/wiki/Sefirot",
+  "fetched": "2026-12-07"
+ },
  "wiki:Self-enquiry (Ramana Maharshi)": {
   "source": "Wikipedia",
   "title": "Self-enquiry (Ramana Maharshi)",
   "text": "Self-enquiry, also spelled self-inquiry, is the constant attention to the inner awareness of \"I\" or \"I am\" recommended by Ramana Maharshi as the most efficient and direct way of discovering the unreality of the \"I\"-thought.",
   "url": "https://en.wikipedia.org/wiki/Self-enquiry_(Ramana_Maharshi)",
   "fetched": "2026-11-23"
+ },
+ "wiki:Seraph": {
+  "source": "Wikipedia",
+  "title": "Seraph",
+  "text": "A seraph is a celestial or heavenly being originating in Ancient Judaism. The term plays a role in subsequent Judaism, Christianity, and Islam.",
+  "url": "https://en.wikipedia.org/wiki/Seraph",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Shesha": {
+  "source": "Wikipedia",
+  "title": "Shesha",
+  "text": "Shesha, also called Sheshanaga, Adishesha, and Ananta, is a nagaraja (serpent-king) in Hinduism. Alongside Garuda, he is described as a vahana (mount) of Vishnu, upon whom the deity reclines in the Ocean of Milk with his consort, Lakshmi.",
+  "url": "https://en.wikipedia.org/wiki/Shesha",
+  "fetched": "2026-12-07"
  },
  "wiki:Shirk (Islam)": {
   "source": "Wikipedia",
@@ -573,12 +902,26 @@
   "url": "https://en.wikipedia.org/wiki/Shirk_(Islam)",
   "fetched": "2026-11-23"
  },
+ "wiki:Shiva": {
+  "source": "Wikipedia",
+  "title": "Shiva",
+  "text": "Shiva, also known as Mahadeva and Hara, is one of the principal deities of Hinduism. He is the Supreme Being in Shaivism, one of the major traditions within Hinduism.",
+  "url": "https://en.wikipedia.org/wiki/Shiva",
+  "fetched": "2026-12-07"
+ },
  "wiki:Sirat al-Mustaqim": {
   "source": "Wikipedia",
   "title": "Sirat al-Mustaqim",
   "text": "Sirat al-Mustaqim is an Arabic term that means 'the straight path'. It is commonly understood as the path that leads to God. In Islamic thought, the straight path is variously used as a reference to the Quran or Muhammad, or Islam as a whole.",
   "url": "https://en.wikipedia.org/wiki/Sirat_al-Mustaqim",
   "fetched": "2026-11-23"
+ },
+ "wiki:Snorri Sturluson": {
+  "source": "Wikipedia",
+  "title": "Snorri Sturluson",
+  "text": "Snorri Sturluson was an Icelandic historian, poet, knight, and politician. He was elected twice as lawspeaker of the Icelandic parliament, the Althing. He is commonly thought to have authored or compiled portions of the Prose Edda, which is a major source for what is today known about Norse mythology and alliterative verse, and Heimskringla, a history of the Norse kings that begins with legendary material in Ynglinga saga and moves through to early medieval Scandinavian history. For stylistic and methodological reasons, Snorri is often taken to be the author of Egil's Saga. He was assassinated in 1241 by men claiming to be agents of the King of Norway.",
+  "url": "https://en.wikipedia.org/wiki/Snorri_Sturluson",
+  "fetched": "2026-12-07"
  },
  "wiki:Socrates": {
   "source": "Wikipedia",
@@ -622,6 +965,13 @@
   "url": "https://en.wikipedia.org/wiki/Tawhid",
   "fetched": "2026-11-23"
  },
+ "wiki:The Dream of the Rood": {
+  "source": "Wikipedia",
+  "title": "The Dream of the Rood",
+  "text": "The Dream of the Rood is one of the Christian poems in the corpus of Old English literature and an example of the genre of dream poetry. Like most Old English poetry, it is written in alliterative verse. The word Rood is derived from the Old English word rōd 'pole', or more specifically 'crucifix'. Preserved in the tenth-century Vercelli Book, the poem may be as old as the eighth-century Ruthwell Cross and is considered one of the oldest extant works of Old English literature.",
+  "url": "https://en.wikipedia.org/wiki/The_Dream_of_the_Rood",
+  "fetched": "2026-12-07"
+ },
  "wiki:The unanswerable questions": {
   "source": "Wikipedia",
   "title": "The unanswerable questions",
@@ -635,6 +985,13 @@
   "text": "The Theogony is a poem by Hesiod describing the origins and genealogies of the Greek gods, composed c. 730–700 BC. It is written in the epic dialect of Ancient Greek and contains 1,022 lines. It is one of the most important sources for the understanding of early Greek cosmology.",
   "url": "https://en.wikipedia.org/wiki/Theogony",
   "fetched": "2026-11-23"
+ },
+ "wiki:Thor": {
+  "source": "Wikipedia",
+  "title": "Thor",
+  "text": "Thor is a prominent god in Germanic paganism. In Norse mythology, he is a hammer-wielding god associated with thunder, storms, strength, protection, fertility, and farmers. Besides Old Norse Þórr, the deity occurs in Old English as Thunor, in Old Frisian as Thuner, in Old Saxon as Thunar, and in Old High German as Donar, all ultimately stemming from the Proto-Germanic theonym *Þun(a)raz, meaning 'Thunder'.",
+  "url": "https://en.wikipedia.org/wiki/Thor",
+  "fetched": "2026-12-07"
  },
  "wiki:Tohu wa-bohu": {
   "source": "Wikipedia",
@@ -657,12 +1014,54 @@
   "url": "https://en.wikipedia.org/wiki/Tumah_and_taharah",
   "fetched": "2026-11-23"
  },
+ "wiki:Uraeus": {
+  "source": "Wikipedia",
+  "title": "Uraeus",
+  "text": "The uraeus or ouraeus is the stylized, upright form of an Egyptian cobra, used as a symbol of sovereignty, royalty, deity and divine authority in ancient Egypt.",
+  "url": "https://en.wikipedia.org/wiki/Uraeus",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Vasuki": {
+  "source": "Wikipedia",
+  "title": "Vasuki",
+  "text": "Vasuki is the king of the nagas in Hinduism. He is described as having a gem called Nāgamani on his head. Shesha, another king of the nagas and the bed on which Vishnu rests, is his elder brother, and Manasa, another naga, is his sister. In Hindu iconography, he is generally depicted coiling around the neck of Shiva, who is believed to have blessed and worn him as an ornament.",
+  "url": "https://en.wikipedia.org/wiki/Vasuki",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Venantius Fortunatus": {
+  "source": "Wikipedia",
+  "title": "Venantius Fortunatus",
+  "text": "Venantius Honorius Clementianus Fortunatus, known as Saint Venantius Fortunatus, was a Latin poet and hymnographer in the Merovingian Court, and a Christian bishop who has been venerated since the Middle Ages.",
+  "url": "https://en.wikipedia.org/wiki/Venantius_Fortunatus",
+  "fetched": "2026-12-07"
+ },
  "wiki:Viktor Frankl": {
   "source": "Wikipedia",
   "title": "Viktor Frankl",
   "text": "Viktor Emil Frankl \nwas an Austrian neurologist, psychiatrist, philosopher, and Holocaust survivor, who founded logotherapy, a school of psychotherapy that describes a search for a life's meaning as the central human motivational force. Logotherapy is part of existential and humanistic psychology theories.",
   "url": "https://en.wikipedia.org/wiki/Viktor_Frankl",
   "fetched": "2026-11-23"
+ },
+ "wiki:Vishnu": {
+  "source": "Wikipedia",
+  "title": "Vishnu",
+  "text": "Vishnu, also known as Narayana and Hari, is one of the principal deities of Hinduism. He is the Supreme Being within Vaishnavism, one of the major traditions within contemporary Hinduism, and the god of preservation (sattva). Though not prominently represented in the Vedas, Vishnu was possibly already a significant non-elite divine figure in early Vedic times. Vishnu rose to prominence in post-Vedic times, and was identified with various local traditions and deities, particularly the Bhāgavata-deities Vāsudeva-Krishna and Gopala-Krishna and the Pāñcarātra-deity Narayana, in the last centuries BCE and the early centuries CE.",
+  "url": "https://en.wikipedia.org/wiki/Vishnu",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Vishnu Purana": {
+  "source": "Wikipedia",
+  "title": "Vishnu Purana",
+  "text": "The Vishnu Purana is one of the eighteen Mahapuranas, a genre of ancient and medieval texts in Hinduism. It is a primary source for the theology of Vishishtadvaita and other Vaishnava traditions.",
+  "url": "https://en.wikipedia.org/wiki/Vishnu_Purana",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Wadjet": {
+  "source": "Wikipedia",
+  "title": "Wadjet",
+  "text": "Wadjet, known to the Greek world as Uto or Buto among other renderings including Wedjat, Uadjet, and Udjo, was originally the ancient Egyptian local goddess of the city of Dep or Buto in Lower Egypt, which was an important site in prehistoric Egypt. Wadjet's worship originally started in the Predynastic period, but evolved over time from a local goddess to a patron goddess.",
+  "url": "https://en.wikipedia.org/wiki/Wadjet",
+  "fetched": "2026-12-07"
  },
  "wiki:Works and Days": {
   "source": "Wikipedia",
@@ -677,6 +1076,20 @@
   "text": "Wu wei is a concept from ancient Chinese philosophy that literally means not-acting or non-doing, variously interpreted and translated as actionlessness, inaction, or effortless action. In Taoism, it denotes the nature of Tao, meaning that while Tao is the source of all existence and manifestation of all phenomena, its intrinsic formless essence is that it acts or moves in a silent, invisible, ineffable, often-unnoticed manner that may even seem motionless and effortless. Accordingly, Taoists aspire to live their lives in alignment with such a harmonious state of free flowing and unforced activity. In a political context, it also refers to an ideal form or principle of spontaneous and non-aggressive governance.",
   "url": "https://en.wikipedia.org/wiki/Wu_wei",
   "fetched": "2026-11-23"
+ },
+ "wiki:Xquic": {
+  "source": "Wikipedia",
+  "title": "Xquic",
+  "text": "Xquic is a mythological figure in the myth of the Hero Twins known from the stelae of Izapa, Mexico and the 16th century Kʼicheʼ manuscript Popol Vuh. She was a maiden and the daughter of one of the lords of Xibalba, who became pregnant by the god Hun Hunahpu while being a virgin and became the mother goddess of the Hero Twins, Hunahpu and Xbalanque. The myth of Ixquic and the Twin Gods originated at the ancient site of Izapa in Mexico dating back to the Preclassic period of Mesoamerica, her earliest representation is found on the stela 10 from Izapa, which contains a complex mythological scene depicting Ixquic after giving birth to the twins Hunahpú and Ixbalanqué, who appear at her side and under the tree into which the head of Hun-Hunahpú was transformed after being severed.",
+  "url": "https://en.wikipedia.org/wiki/Xquic",
+  "fetched": "2026-12-07"
+ },
+ "wiki:Yggdrasil": {
+  "source": "Wikipedia",
+  "title": "Yggdrasil",
+  "text": "Yggdrasil is an immense and central sacred tree in Norse cosmology. Around it exists all else, including the Nine Worlds.",
+  "url": "https://en.wikipedia.org/wiki/Yggdrasil",
+  "fetched": "2026-12-07"
  },
  "wikt:Ancient Greek:ἅγιος": {
   "source": "Wiktionary",
@@ -720,6 +1133,20 @@
   "url": "https://en.wiktionary.org/wiki/%CE%BA%CE%B1%CE%B8%CE%B1%CF%81%CF%8C%CF%82#Ancient_Greek",
   "fetched": "2026-11-23"
  },
+ "wikt:Ancient Greek:ξύλον": {
+  "source": "Wiktionary",
+  "title": "ξύλον",
+  "text": "noun: cut wood, timber; piece of wood, log, beam, post; cudgel, club, stick",
+  "url": "https://en.wiktionary.org/wiki/%CE%BE%CF%8D%CE%BB%CE%BF%CE%BD#Ancient_Greek",
+  "fetched": "2026-12-07"
+ },
+ "wikt:Ancient Greek:φάρμακον": {
+  "source": "Wiktionary",
+  "title": "φάρμακον",
+  "text": "noun: drug; healing drug; medicine; remedy; potion; charm; spell",
+  "url": "https://en.wiktionary.org/wiki/%CF%86%CE%AC%CF%81%CE%BC%CE%B1%CE%BA%CE%BF%CE%BD#Ancient_Greek",
+  "fetched": "2026-12-07"
+ },
  "wikt:Ancient Greek:χρόνος": {
   "source": "Wiktionary",
   "title": "χρόνος",
@@ -747,6 +1174,13 @@
   "text": "noun: truth",
   "url": "https://en.wiktionary.org/wiki/%D7%90%D7%9E%D7%AA#Hebrew",
   "fetched": "2026-11-23"
+ },
+ "wikt:Hebrew:נחש": {
+  "source": "Wiktionary",
+  "title": "נחש",
+  "text": "noun: snake (any of the suborder Serpentes of legless reptiles with elongated bodies and fork-shaped tongues) · noun: magic, sorcery, spell, enchantment, augury",
+  "url": "https://en.wiktionary.org/wiki/%D7%A0%D7%97%D7%A9#Hebrew",
+  "fetched": "2026-12-07"
  },
  "wikt:Hebrew:נשבע": {
   "source": "Wiktionary",
@@ -782,5 +1216,12 @@
   "text": "numeral: two; 2",
   "url": "https://en.wiktionary.org/wiki/duo#Latin",
   "fetched": "2026-11-23"
+ },
+ "wikt:Latin:malum": {
+  "source": "Wiktionary",
+  "title": "malum",
+  "text": "adjective: nominative/accusative/vocative neuter singular; accusative masculine singular · noun: evil, adversity, hardship, misfortune, calamity, disaster, mischief; punishment, harm, injury, torment, misery; disease, illness, infirmity",
+  "url": "https://en.wiktionary.org/wiki/malum#Latin",
+  "fetched": "2026-12-07"
  }
 }

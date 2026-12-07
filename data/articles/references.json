@@ -339,6 +339,87 @@
   "wu wei": {
    "lang": "Chinese",
    "wiki": "Wu wei"
+  },
+  "arum": {
+   "lang": "Hebrew"
+  },
+  "arummim": {
+   "lang": "Hebrew"
+  },
+  "nachash": {
+   "lang": "Hebrew",
+   "wikt": "נחש",
+   "wiktLang": "Hebrew"
+  },
+  "nechoshet": {
+   "lang": "Hebrew"
+  },
+  "saraph": {
+   "lang": "Hebrew",
+   "wiki": "Seraph"
+  },
+  "protoevangelium": {
+   "lang": "Latin",
+   "wiki": "Protevangelium"
+  },
+  "uraeus": {
+   "lang": "Greek",
+   "wiki": "Uraeus"
+  },
+  "nagas": {
+   "lang": "Sanskrit",
+   "wiki": "Nāga",
+   "aka": [
+    "naga"
+   ]
+  },
+  "amrita": {
+   "lang": "Sanskrit",
+   "wiki": "Amrita"
+  },
+  "coatl": {
+   "lang": "Nahuatl",
+   "wikt": "cōātl",
+   "wiktLang": "Classical Nahuatl"
+  },
+  "pharmakon": {
+   "lang": "Greek",
+   "wikt": "φάρμακον",
+   "wiktLang": "Ancient Greek"
+  },
+  "axis mundi": {
+   "lang": "Latin",
+   "wiki": "Axis mundi"
+  },
+  "malum": {
+   "lang": "Latin",
+   "wikt": "malum",
+   "wiktLang": "Latin"
+  },
+  "xylon": {
+   "lang": "Greek",
+   "wikt": "ξύλον",
+   "wiktLang": "Ancient Greek"
+  },
+  "bodhi": {
+   "lang": "Pali",
+   "wiki": "Bodhi"
+  },
+  "ashvattha": {
+   "lang": "Sanskrit",
+   "wiki": "Ficus religiosa"
+  },
+  "gunas": {
+   "lang": "Sanskrit",
+   "wiki": "Guṇa"
+  },
+  "sefirot": {
+   "lang": "Hebrew",
+   "wiki": "Sefirot"
+  },
+  "yaxche": {
+   "lang": "Yucatec Maya",
+   "show": "yaxche'"
   }
  },
  "skip": [
@@ -391,6 +472,55 @@
   },
   "Tattvasangraha": {
    "by": "Shantarakshita"
+  },
+  "Aesop's Fables": {
+   "wiki": "Aesop's Fables",
+   "by": "Aesop",
+   "read": "/read/aesop/aesop/1"
+  },
+  "Book of the Dead": {
+   "wiki": "Book of the Dead",
+   "read": "/read/book-of-the-dead/book-of-the-dead/1"
+  },
+  "Poetic Edda": {
+   "wiki": "Poetic Edda",
+   "aka": [
+    "The Poetic Edda"
+   ],
+   "read": "/read/edda/poetic-edda/1"
+  },
+  "Prose Edda": {
+   "wiki": "Prose Edda",
+   "by": "Snorri Sturluson",
+   "read": "/read/prose-edda/gylfaginning/1"
+  },
+  "Vishnu Purana": {
+   "wiki": "Vishnu Purana",
+   "read": "/read/vishnu-purana/vp1/1"
+  },
+  "Mahabharata": {
+   "wiki": "Mahabharata",
+   "read": "/read/mahabharata/mbh1/1"
+  },
+  "Popol Vuh": {
+   "wiki": "Popol Vuh",
+   "read": "/read/popol-vuh/popol-vuh/1"
+  },
+  "Epic of Gilgamesh": {
+   "wiki": "Epic of Gilgamesh",
+   "read": "/read/gilgamesh/gilgamesh/1"
+  },
+  "Against Heresies": {
+   "wiki": "Against Heresies (Irenaeus)",
+   "by": "Irenaeus",
+   "read": "/read/ante-nicene-fathers/irenaeus-1/1"
+  },
+  "Golden Legend": {
+   "wiki": "Golden Legend",
+   "by": "Jacobus de Voragine"
+  },
+  "The Dream of the Rood": {
+   "wiki": "The Dream of the Rood"
   }
  },
  "names": {
@@ -549,6 +679,129 @@
    "aka": [
     "Newton"
    ]
+  },
+  "Quetzalcoatl": {
+   "wiki": "Quetzalcoatl"
+  },
+  "Kukulkan": {
+   "wiki": "Kukulcan"
+  },
+  "Gucumatz": {
+   "wiki": "Qʼuqʼumatz"
+  },
+  "Mucalinda": {
+   "wiki": "Mucalinda"
+  },
+  "Shesha": {
+   "wiki": "Shesha"
+  },
+  "Vasuki": {
+   "wiki": "Vasuki"
+  },
+  "Vishnu": {
+   "wiki": "Vishnu"
+  },
+  "Shiva": {
+   "wiki": "Shiva"
+  },
+  "Apophis": {
+   "wiki": "Apep",
+   "aka": [
+    "Apep"
+   ]
+  },
+  "Mehen": {
+   "wiki": "Mehen"
+  },
+  "Wadjet": {
+   "wiki": "Wadjet"
+  },
+  "Ra": {
+   "wiki": "Ra"
+  },
+  "Leviathan": {
+   "wiki": "Leviathan"
+  },
+  "Lotan": {
+   "wiki": "Lotan"
+  },
+  "Samael": {
+   "wiki": "Samael"
+  },
+  "Jormungandr": {
+   "wiki": "Jörmungandr"
+  },
+  "Thor": {
+   "wiki": "Thor"
+  },
+  "Odin": {
+   "wiki": "Odin"
+  },
+  "Loki": {
+   "wiki": "Loki"
+  },
+  "Snorri Sturluson": {
+   "wiki": "Snorri Sturluson"
+  },
+  "Asclepius": {
+   "wiki": "Asclepius"
+  },
+  "Hermes": {
+   "wiki": "Hermes"
+  },
+  "Hernán Cortés": {
+   "wiki": "Hernán Cortés",
+   "aka": [
+    "Cortés"
+   ]
+  },
+  "Moctezuma": {
+   "wiki": "Moctezuma II"
+  },
+  "Yggdrasil": {
+   "wiki": "Yggdrasil"
+  },
+  "Nithhogg": {
+   "wiki": "Níðhöggr"
+  },
+  "Ratatosk": {
+   "wiki": "Ratatoskr"
+  },
+  "Norns": {
+   "wiki": "Norns"
+  },
+  "Irenaeus": {
+   "wiki": "Irenaeus"
+  },
+  "Venantius Fortunatus": {
+   "wiki": "Venantius Fortunatus"
+  },
+  "Mircea Eliade": {
+   "wiki": "Mircea Eliade",
+   "aka": [
+    "Eliade"
+   ]
+  },
+  "Ashoka": {
+   "wiki": "Ashoka"
+  },
+  "Sanghamitta": {
+   "wiki": "Sanghamitta"
+  },
+  "Isaac Luria": {
+   "wiki": "Isaac Luria"
+  },
+  "Hayyim Vital": {
+   "wiki": "Hayyim Vital"
+  },
+  "Xquiq": {
+   "wiki": "Xquic"
+  },
+  "Hunhun-Ahpu": {
+   "wiki": "Hun Hunahpu"
+  },
+  "Lewis Spence": {
+   "wiki": "Lewis Spence"
   }
  }
 }

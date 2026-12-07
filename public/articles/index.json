@@ -1,5 +1,93 @@
 [
  {
+  "slug": "world-tree",
+  "title": "The World Tree: Roots Below, Branches Above",
+  "spine": "The World Tree",
+  "subtitle": "Eden's two trees, Yggdrasil, the Bodhi tree, the upside-down ashvattha, the Kabbalistic tree, the great ceiba and the cross: why so many traditions put a tree at the center of the world.",
+  "volume": 3,
+  "traditions": [
+   "Judaism",
+   "Christianity",
+   "Hinduism",
+   "Buddhism",
+   "Norse religion",
+   "Mesoamerican religion"
+  ],
+  "themes": [
+   "trees",
+   "the tree of life",
+   "Eden",
+   "the cross",
+   "cosmology",
+   "renewal",
+   "knowledge"
+  ],
+  "status": "review",
+  "date": "2026-12-18",
+  "summary": "A tree joins the three levels of the world: roots in the dark below, a trunk in our middle world, branches in the sky. Eden's tree of life and Revelation's healing leaves, the Norse ash Yggdrasil, the tree of the Buddha's awakening, the Gita's tree with its roots above, the Kabbalistic tree of the sefirot, the Maya ceiba and the cross read as a tree.",
+  "aiNote": "Rough draft for review: drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture is quoted from the public-domain translations on this site (King James Version, Bellows's Poetic Edda, Anderson's Prose Edda, Besant's Bhagavad Gita, Max Müller's Upanishads, Griffith's Rig Veda, Spence's Popol Vuh, the Ante-Nicene Fathers) and from Bhikkhu Sujato's Udana. Links drawn between traditions are the essay's reading, not claims that one borrowed from another.",
+  "depths": {
+   "short": {
+    "words": 500,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2292,
+    "minutes": 11
+   },
+   "long": {
+    "words": 3811,
+    "minutes": 19
+   }
+  }
+ },
+ {
+  "slug": "serpent",
+  "title": "The Serpent: Poison and Cure",
+  "spine": "The Serpent",
+  "subtitle": "Eden's tempter, Moses' bronze healer, the naga who sheltered the Buddha, the feathered serpent and the snake that eats its own tail: one creature, read as both danger and remedy.",
+  "volume": 2,
+  "traditions": [
+   "Judaism",
+   "Christianity",
+   "Hinduism",
+   "Buddhism",
+   "Islam",
+   "Egyptian religion",
+   "Norse religion",
+   "Mesoamerican religion",
+   "Greek religion",
+   "Mesopotamian religion"
+  ],
+  "themes": [
+   "serpents",
+   "healing",
+   "chaos",
+   "wisdom",
+   "temptation",
+   "Eden",
+   "renewal"
+  ],
+  "status": "review",
+  "date": "2026-12-16",
+  "summary": "The snake bites, and the snake heals. Eden's crafty serpent, the bronze serpent Moses lifted up, the nagas who shelter the Buddha and carry the world, Apophis and Jormungandr in the deep, Quetzalcoatl the feathered serpent, the ouroboros and the healer's staff: why one animal stands for poison and cure, chaos and wisdom.",
+  "aiNote": "Rough draft for review: drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture is quoted from the public-domain translations on this site (King James Version, Pickthall's Qur'an, Besant's Bhagavad Gita, Renouf's Book of the Dead, Anderson's Prose Edda, Wilson's Vishnu Purana, Ganguli's Mahabharata, Spence's Popol Vuh, Townsend's Aesop) and from Bhikkhu Sujato's Udana and Joshua Kulp's Mishnah. Links drawn between traditions are the essay's reading, not claims that one borrowed from another.",
+  "depths": {
+   "short": {
+    "words": 513,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2138,
+    "minutes": 11
+   },
+   "long": {
+    "words": 3547,
+    "minutes": 18
+   }
+  }
+ },
+ {
   "slug": "pop-t2",
   "title": "The Bible behind Terminator 2: Judgment Day",
   "spine": "Terminator 2",
