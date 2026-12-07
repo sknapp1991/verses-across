@@ -79,6 +79,14 @@ export const ALL_LAB_BADGES: LabBadge[] = [
   { id: "echo-hunter", name: "Echo hunter", icon: "🔔", how: "Open 25 pairs of books in Echoes.", href: "/echoes" },
   { id: "swift-reader", name: "Swift reader", icon: "⚡", how: "Read a whole chapter at 600 words a minute or faster in the Speed reader.", href: "/speed-reader" },
   { id: "letters-as-numbers", name: "Letters as numbers", icon: "🔢", how: "Solve all 4 puzzles in Letters as numbers.", href: "/aleph-alpha-alif" },
+  // more (my brother, hub 4de9ca22): public tools only, from what they already keep. Ids never change once out; new ones
+  // go at the end.
+  { id: "word-wanderer", name: "Word wanderer", icon: "🔤", how: "Follow 10 different words in Word journeys.", href: "/word-journeys" },
+  { id: "hebrew-and-greek", name: "Hebrew and Greek", icon: "🌐", how: "Follow a Hebrew word and a Greek word in Word journeys.", href: "/word-journeys" },
+  { id: "two-paths", name: "Two paths", icon: "🥾", how: "Tick every day of 2 Study paths.", href: "/study-paths" },
+  { id: "path-journal", name: "Path journal", icon: "📓", how: "Write answers to 7 days' Reflect questions in Study paths.", href: "/study-paths" },
+  { id: "far-traveler", name: "Far traveler", icon: "🧳", how: "Open 250 places in Time and place.", href: "/time-and-place" },
+  { id: "echo-trail", name: "Echo trail", icon: "🏔️", how: "Open 75 pairs of books in Echoes.", href: "/echoes" },
 ];
 
 /**
@@ -165,6 +173,10 @@ export async function labStatus(): Promise<Record<string, LabStatus>> {
   const got: Record<string, [number, number]> = {};
 
   got["first-journey"] = [size("journeys"), 1];
+  got["word-wanderer"] = [size("journeys"), 10];
+  // one Hebrew word (H…) and one Greek word (G…): the journeys set keeps Strong's bases like "H2617", "G0026"
+  const words = Array.isArray(c.s.journeys) ? c.s.journeys : [];
+  got["hebrew-and-greek"] = [(words.some((w) => /^H\d/.test(String(w))) ? 1 : 0) + (words.some((w) => /^G\d/.test(String(w))) ? 1 : 0), 2];
   got["seven-translations"] = [size("verses"), 7];
 
   // Learn the alphabets: every lesson and the last reading (index lessons.length) done
@@ -177,17 +189,29 @@ export async function labStatus(): Promise<Record<string, LabStatus>> {
     if (ids[a.id]) got[ids[a.id]] = [n, total];
   }
 
-  // Study paths: the most days ticked on any one path, against its length
+  // Study paths: the most days ticked on any one path, against its length; paths ticked in full; days with an answer
   const paths = obj(obj(readJson("study-paths:v1")).paths);
   let bestPath: [number, number] = [0, STUDY_PATHS.length ? STUDY_PATHS[0].weeks.reduce((n, w) => n + w.days.length, 0) : 1];
+  let pathsDone = 0;
+  let answered = 0;
   for (const p of STUDY_PATHS) {
     const done = obj(obj(paths[p.id]).done);
+    const notes = obj(obj(paths[p.id]).notes);
     const total = p.weeks.reduce((n, w) => n + w.days.length, 0);
     let n = 0;
-    p.weeks.forEach((w, wi) => w.days.forEach((_, di) => (done[`${wi}-${di}`] === true ? n++ : 0)));
+    p.weeks.forEach((w, wi) =>
+      w.days.forEach((_, di) => {
+        if (done[`${wi}-${di}`] === true) n++;
+        const note = notes[`${wi}-${di}`];
+        if (typeof note === "string" && note.trim()) answered++; // (only days the path has; blank answers don't count)
+      }),
+    );
     if (total && n / total > bestPath[0] / bestPath[1]) bestPath = [n, total];
+    if (total && n === total) pathsDone++;
   }
   got["path-walked"] = bestPath;
+  got["two-paths"] = [pathsDone, 2];
+  got["path-journal"] = [answered, 7];
 
   // Memorize: cards reviewed until they're due a week or more away
   const cards = obj(readJson("va-memorize:v1")).cards;
@@ -201,6 +225,8 @@ export async function labStatus(): Promise<Record<string, LabStatus>> {
 
   got["cartographer"] = [size("places"), 100];
   got["echo-hunter"] = [size("echoes"), 25];
+  got["far-traveler"] = [size("places"), 250];
+  got["echo-trail"] = [size("echoes"), 75];
   got["swift-reader"] = [Math.min(c.b.wpm ?? 0, 600), 600];
 
   const solved = readJson("va-layers:v1");

@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState } from "react";
 import { PUBLIC_LAB_PAGES } from "./study-lab";
 import { LAB_LAST } from "./lab-last";
 import { RESUME_END, RESUME_KEY, RESUME_MAX_AGE, type ResumeSpot } from "./article-reading";
-import { useReadArticles } from "./article-study";
+import { useArticleMarks, useReadArticles, useSavedRefs } from "./article-study";
 import { LAB_EVENT, readEarned, rememberEarned } from "./lab-badges";
 import { articleBadgeProgress, newlyEarned, type BadgeProgress } from "./article-badge-rules";
 import type { Depth } from "./articles";
@@ -65,7 +65,7 @@ export function useArticleSpots(): { bySlug: Record<string, number>; last: Readi
   return v;
 }
 
-type Listed = { slug: string; volume: number; depths: Partial<Record<string, unknown>> };
+type Listed = { slug: string; volume: number; title?: string; series?: string; depths: Partial<Record<string, unknown>> };
 
 /** Every earned badge id (lab and articles) -> its day; follows changes here and from sync. */
 export function useEarned(): Record<string, string> {
@@ -82,6 +82,9 @@ export function useEarned(): Record<string, string> {
 /** The Article badges' progress on this device, remembering any newly earned one. */
 export function useArticleBadges(articles: Listed[]): Record<string, BadgeProgress> | null {
   const read = useReadArticles();
+  // highlights and Study guide saves (hub 4de9ca22): empty on the server and first paint, which only delays a badge
+  const marks = useArticleMarks();
+  const saved = useSavedRefs();
   const [answers, setAnswers] = useState<Record<string, unknown> | null>(null);
   useEffect(() => {
     const load = () => setAnswers(readJson<Record<string, unknown>>(ANSWERS, {}));
@@ -94,7 +97,7 @@ export function useArticleBadges(articles: Listed[]): Record<string, BadgeProgre
       window.removeEventListener("va-article-study", load);
     };
   }, []);
-  const progress = useMemo(() => (answers ? articleBadgeProgress(articles, read, answers) : null), [articles, read, answers]);
+  const progress = useMemo(() => (answers ? articleBadgeProgress(articles, read, answers, { marks, saved }) : null), [articles, read, answers, marks, saved]);
   useEffect(() => {
     if (progress) rememberEarned(newlyEarned(progress, readEarned()));
   }, [progress]);

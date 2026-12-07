@@ -1,6 +1,7 @@
 /**
  * The new landing pages' rules (hub 3f0f602e):
- * - the five Article badges (src/lib/article-badge-rules.ts) from read ticks and reflection answers;
+ * - the Article badges (src/lib/article-badge-rules.ts) from read ticks and reflection answers, and the six more of hub
+ *   4de9ca22 (also from highlights and Study guide saves): each earned exactly at its threshold, kept in the lab's store;
  * - every public Study lab tool is in exactly one rail group (src/lib/study-lab.ts LAB_GROUPS);
  * - the reader's "Go deeper" citations (scripts/build-go-deeper.mts) find "Book C:V" and nothing looser;
  * - the new pages are the pages (public on hub 3f0f602e): server-rendered, no preview switch left.
@@ -11,7 +12,8 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { ARTICLE_BADGES, articleBadgeProgress, articleCounts, newlyEarned, VOLUME_MIN, weekOf } from "../src/lib/article-badge-rules";
 import { LAB_GROUPS, PUBLIC_LAB_PAGES } from "../src/lib/study-lab";
-import { ALL_LAB_BADGES } from "../src/lib/lab-badges";
+import { ALL_LAB_BADGES, LAB_EARNED, readEarned, rememberEarned, setEarnedFromSync } from "../src/lib/lab-badges";
+import { mergeEntries } from "../src/lib/sync-merge";
 import { bookNames, citedChapters } from "./build-go-deeper.mjs";
 
 let fails = 0;
@@ -91,10 +93,112 @@ ok(p["article-weeks"].have === 2, "weeks: three days in two weeks");
 p = articleBadgeProgress(arts, { a: { short: "2026-11-02" }, b: { medium: "2026-11-09" }, d: { long: "2026-11-16" }, e: { short: "2026-11-23" } }, {});
 ok(p["article-weeks"].have === 4 && newlyEarned(p, {}).indexOf("article-weeks") >= 0, "weeks: four weeks earns it");
 
-// ids: five, unique, never a lab badge's
-ok(ARTICLE_BADGES.length === 5, "five Article badges");
-ok(new Set(ARTICLE_BADGES.map((b) => b.id)).size === 5, "Article badge ids are unique");
+// ids: the first five never change (an earned one is kept by its id), all unique, never a lab badge's
+const FIRST_FIVE = ["article-first", "article-volume", "article-depths", "article-reflections", "article-weeks"];
+const MORE = ["article-five", "article-every-volume", "article-series", "article-ponder", "article-highlights", "article-gathered"];
+ok(ARTICLE_BADGES.map((b) => b.id).join() === [...FIRST_FIVE, ...MORE].join(), "the five first badges keep their ids and places; the six new ones follow");
+ok(new Set(ARTICLE_BADGES.map((b) => b.id)).size === ARTICLE_BADGES.length, "Article badge ids are unique");
 ok(ARTICLE_BADGES.every((b) => b.id.startsWith("article-") && !ALL_LAB_BADGES.some((l) => l.id === b.id)), "Article badge ids never clash with lab badge ids");
+ok(ARTICLE_BADGES.every((b) => b.name && b.icon && b.how.endsWith(".") && b.href === "/articles"), "every Article badge has a name, an icon, a one-line how and a link");
+
+/* ---- the six more (hub 4de9ca22) ---- */
+// a published list like the real one: volumes 1, 7 and 9; On Truth in three parts; one Pop culture Bible article
+const pub = [
+  { slug: "t1", volume: 9, title: "On Truth, Part 1: What Is Truth?" },
+  { slug: "t2", volume: 9, title: "On Truth, Part 2: The Crucible of Truth" },
+  { slug: "t3", volume: 9, title: "On Truth, Part 3: Past Yes and No" },
+  { slug: "pop", volume: 7, title: "The Bible behind a film", series: "Pop culture Bible" },
+  { slug: "v1a", volume: 1, title: "Clean and pure" },
+  { slug: "v1b", volume: 1, title: "Rhythm" },
+  { slug: "v1c", volume: 1, title: "Worship" },
+];
+const day = "2026-12-01";
+const reads = (...slugs: string[]) => Object.fromEntries(slugs.map((s) => [s, { medium: day }]));
+const earns = (prog: Record<string, { have: number; need: number }>, id: string) => newlyEarned(prog, {}).indexOf(id) >= 0;
+
+// nothing kept: none of the six
+p = articleBadgeProgress(pub, {}, {}, {});
+for (const id of MORE) ok(!earns(p, id), `${id}: not earned with nothing kept`);
+ok(MORE.every((id) => p[id].have === 0), "the six start at 0");
+
+// Five articles: 4 no, 5 yes; a preview article (not in the list) and a blank tick don't count
+p = articleBadgeProgress(pub, { ...reads("t1", "t2", "pop", "v1a"), preview: { medium: day }, v1b: { medium: "" } }, {});
+ok(p["article-five"].have === 4 && p["article-five"].need === 5 && !earns(p, "article-five"), "five: 4 published (plus a preview and a blank) is 4 of 5");
+p = articleBadgeProgress(pub, reads("t1", "t2", "pop", "v1a", "v1b"), {});
+ok(p["article-five"].have === 5 && earns(p, "article-five"), "five: 5 different articles earns it");
+p = articleBadgeProgress(pub, { t1: { short: day, medium: day, long: day }, t2: { short: day, medium: day } }, {});
+ok(p["article-five"].have === 2, "five: depths of one article count once");
+
+// Every volume: one in each of 1, 7, 9
+p = articleBadgeProgress(pub, reads("t1", "t2", "t3", "v1a"), {});
+ok(p["article-every-volume"].have === 2 && p["article-every-volume"].need === 3 && !earns(p, "article-every-volume"), "every volume: 2 of 3 volumes");
+p = articleBadgeProgress(pub, reads("t1", "v1a", "pop"), {});
+ok(p["article-every-volume"].have === 3 && earns(p, "article-every-volume"), "every volume: one in each volume earns it");
+p = articleBadgeProgress([], reads("t1"), {});
+ok(p["article-every-volume"].have === 0 && !earns(p, "article-every-volume"), "every volume: nothing published, never earned");
+
+// The whole series: On Truth's three parts; the one-article Pop culture Bible series doesn't count
+p = articleBadgeProgress(pub, reads("pop"), {});
+ok(p["article-series"].need === 3 && p["article-series"].have === 0 && !earns(p, "article-series"), "series: a series of one isn't a series");
+p = articleBadgeProgress(pub, reads("t1", "t3"), {});
+ok(p["article-series"].have === 2 && p["article-series"].need === 3 && !earns(p, "article-series"), "series: 2 of On Truth's 3");
+p = articleBadgeProgress(pub, reads("t1", "t2", "t3"), {});
+ok(earns(p, "article-series"), "series: every part of On Truth earns it");
+p = articleBadgeProgress(pub.filter((a) => a.volume !== 9), reads("pop", "v1a"), {});
+ok(p["article-series"].have === 0 && !earns(p, "article-series"), "series: no series of two published, never earned");
+p = articleBadgeProgress([...pub, { slug: "pop2", volume: 7, title: "Another film", series: "Pop culture Bible" }], reads("pop", "pop2"), {});
+ok(earns(p, "article-series"), "series: a series field with two articles counts once both are read");
+
+// Ponderer: answers in 5 different articles (keys "slug/q/…"); more answers in one article count once
+const ans = (...slugs: string[]) => Object.fromEntries(slugs.map((s, i) => [`${s}/q/question ${i}`, "an answer"]));
+p = articleBadgeProgress(pub, {}, { ...ans("t1", "t2", "t3", "pop"), "t1/q/another": "more", "v1a/q/x": "  ", "preview/q/x": "yes" });
+ok(p["article-ponder"].have === 4 && !earns(p, "article-ponder"), "ponder: 4 articles (repeats, blanks and previews don't add)");
+p = articleBadgeProgress(pub, {}, ans("t1", "t2", "t3", "pop", "v1a"));
+ok(p["article-ponder"].have === 5 && earns(p, "article-ponder"), "ponder: answers in 5 articles earn it");
+ok(!earns(articleBadgeProgress(pub, {}, Object.fromEntries(Array.from({ length: 9 }, (_, i) => [`t1/q/${i}`, "x"]))), "article-ponder"), "ponder: 9 answers in one article don't");
+
+// Ten highlights: marks with a passage
+const marks = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`t1/${i}`, { id: `t1/${i}`, slug: "t1", quote: `passage ${i}`, color: "yellow", at: i }]));
+p = articleBadgeProgress(pub, {}, {}, { marks: { ...marks(9), junk: { quote: " " }, also: 5 } });
+ok(p["article-highlights"].have === 9 && !earns(p, "article-highlights"), "highlights: 9 (plus junk) is 9 of 10");
+p = articleBadgeProgress(pub, {}, {}, { marks: marks(10) });
+ok(p["article-highlights"].have === 10 && earns(p, "article-highlights"), "highlights: 10 earn it");
+
+// Gatherer: 25 verses, words, names or books saved (themes, related articles and passages don't count)
+const saves = (n: number, kind: string) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`${kind}${i}`, { id: `${kind}${i}`, kind, label: "x", slug: "t1", articleTitle: "T", at: i }]));
+p = articleBadgeProgress(pub, {}, {}, { saved: { ...saves(10, "verse"), ...saves(14, "word"), ...saves(5, "theme"), ...saves(5, "article"), ...saves(5, "text") } });
+ok(p["article-gathered"].have === 24 && !earns(p, "article-gathered"), "gathered: 24 verses and words (themes, articles, passages aside)");
+p = articleBadgeProgress(pub, {}, {}, { saved: { ...saves(10, "verse"), ...saves(10, "word"), ...saves(3, "name"), ...saves(2, "book") } });
+ok(p["article-gathered"].have === 25 && earns(p, "article-gathered"), "gathered: 25 earn it");
+
+// the old call (no extras) still works, and the first five read the same as before
+p = articleBadgeProgress(arts, { a: { short: "2026-12-01", medium: "2026-12-02", long: "2026-12-03" } }, {});
+ok(p["article-highlights"].have === 0 && p["article-gathered"].have === 0 && p["article-depths"].have === 3, "no extras: 0 highlights and saves, the old badges unchanged");
+
+/* ---- kept and synced in the lab's store (va-lab-earned:v1, the "lab" area) ---- */
+class Mem {
+  m = new Map<string, string>();
+  getItem(k: string) { return this.m.has(k) ? this.m.get(k)! : null; }
+  setItem(k: string, v: string) { this.m.set(k, String(v)); }
+  removeItem(k: string) { this.m.delete(k); }
+}
+const local = new Mem();
+const g = globalThis as Record<string, unknown>;
+g.localStorage = local;
+g.window = { localStorage: local, dispatchEvent: () => true, addEventListener() {}, removeEventListener() {} };
+local.setItem(LAB_EARNED, JSON.stringify({ "article-first": "2026-11-01", "first-journey": "2026-11-02" }));
+rememberEarned(MORE);
+const kept = readEarned();
+ok(MORE.every((id) => /^\d{4}-\d{2}-\d{2}$/.test(kept[id] ?? "")), "the six are remembered in va-lab-earned:v1 with the day");
+ok(kept["article-first"] === "2026-11-01" && kept["first-journey"] === "2026-11-02", "badges earned before keep their ids and days");
+ok(Number(JSON.parse(local.getItem("va-stamps:v1") ?? "{}").lab) > 0, "remembering them marks the lab area changed (sync uploads it)");
+// what sync sends for the lab area (sync.ts localValues: id -> JSON day) merges and comes back on another device
+const values = Object.fromEntries(Object.entries(kept).map(([k, v]) => [k, JSON.stringify(v)]));
+const merged = mergeEntries(values, null, {}, { stamp: 5 });
+ok(MORE.every((id) => merged[id] && merged[id].v === JSON.stringify(kept[id])), "the six go through sync's merge entry by entry");
+local.setItem(LAB_EARNED, "{}");
+setEarnedFromSync(Object.fromEntries(Object.entries(merged).map(([k, e]) => [k, JSON.parse(e.v as string) as string])));
+ok(MORE.every((id) => readEarned()[id] === kept[id]), "another device keeps them from sync");
 
 // the lab rail: every public tool in exactly one group, and nothing else
 const grouped = LAB_GROUPS.flatMap((g) => g.hrefs);

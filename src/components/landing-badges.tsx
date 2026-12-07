@@ -1,7 +1,7 @@
 "use client";
 /**
  * The badges button in the new landing pages' top bar (hub 3f0f602e): a trophy and "earned/all" (the
- * Articles' five and the Study lab's), opening a panel with what's next, then each set, the page's own first.
+ * Articles' and the Study lab's), opening a panel with what's next, then each set, the page's own first.
  * Article badges: article-badge-rules.ts; lab badges: lab-badges.ts. Both kept on this device and synced together.
  */
 import Link from "next/link";
@@ -12,7 +12,7 @@ import { ARTICLE_BADGES, type BadgeProgress } from "@/lib/article-badge-rules";
 import { LAB_BADGES, LAB_EVENT, labStatus, type LabStatus } from "@/lib/lab-badges";
 import { useArticleBadges, useEarned } from "@/lib/landing-data";
 
-type Listed = { slug: string; volume: number; depths: Partial<Record<string, unknown>> };
+type Listed = { slug: string; volume: number; title?: string; series?: string; depths: Partial<Record<string, unknown>> };
 type Row = { id: string; name: string; icon: string; how: string; href: string; earned: boolean; since?: string; have: number; need: number; set: "articles" | "lab" };
 
 function useLabStatus(): Record<string, LabStatus> | null {

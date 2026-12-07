@@ -17,12 +17,18 @@ export const metadata: Metadata = {
 };
 
 /**
- * The published articles, cut to what the Article badges in the top bar's badges button count (slug, volume and which
- * depths it has), so the page doesn't carry the summaries.
+ * The published articles, cut to what the Article badges in the top bar's badges button count (slug, volume, which
+ * depths it has, and the title and series that tell a series), so the page doesn't carry the summaries.
  */
 const ARTICLES: ListedArticle[] = (index as ArticleSummary[])
   .filter((a) => a.status === "published")
-  .map((a) => ({ slug: a.slug, volume: a.volume, depths: Object.fromEntries(Object.keys(a.depths).map((d) => [d, 1])) }));
+  .map((a) => ({
+    slug: a.slug,
+    volume: a.volume,
+    title: a.title,
+    ...(a.series ? { series: a.series } : {}),
+    depths: Object.fromEntries(Object.keys(a.depths).map((d) => [d, 1])),
+  }));
 
 /**
  * The index (redesigned on hub 3f0f602e): the public lab's seven tools (src/lib/study-lab.ts PUBLIC_LAB_PAGES) in
