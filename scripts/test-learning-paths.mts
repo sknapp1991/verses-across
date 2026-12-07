@@ -6,7 +6,8 @@
  *    English glosses in the story text, the shelf (Library Across, Literature › Language Readers)
  *  - the readers (src/lib/reader-guides.ts): every story listed once, a guide for the first six, "coming" for the rest
  *  - every guide: all parts there, 15-25 words with a gender for each noun, quotes and verb forms found in the story,
- *    six forms a table, 5 questions, no empty fields
+ *    six forms a table, 5 questions, no empty fields; Spanish feminine nouns with a stressed a- (el hacha) glossed
+ *    "feminine"
  *  - the "lp:" keys: the existing ones unchanged, the story ticks added at the end
  */
 import { readdirSync, readFileSync } from "node:fs";
@@ -76,6 +77,9 @@ check("contes: about 33,000 words (no story lost)", Math.round(words("contes-et-
 check("the Spanish ending is there", chapters("cuentos-y-leyendas").get(17)!.verses.length > 20, true);
 check("Guerber's notes gone, his song kept", chapters("contes-et-legendes").get(13)!.verses.some((x) => x.t === `"Celui qui a été battu\nPorte celui qui n'a pas été battu."`), true);
 
+/** Spanish feminine nouns with a stressed first a- (or ha-): el agua, el hacha, el hambre... */
+const STRESSED_A = new Set(["agua", "águila", "ala", "alba", "alma", "ama", "ancla", "arca", "área", "arma", "arpa", "asa", "ascua", "aula", "ave", "haba", "habla", "hacha", "hada", "hambre", "hampa"]);
+
 /* ---- the readers ---- */
 const paths = Object.fromEntries(PATHS.map((p) => [p.id, p]));
 check("Spanish path has the Spanish reader", paths.spanish.readers === SPANISH_READER, true);
@@ -112,6 +116,15 @@ function checkGuide(r: StoryReader, n: number, g: StoryGuide, c: Chapter) {
   check(`${id}: words once each`, new Set(g.vocab.map((v) => v.w)).size, g.vocab.length);
   const article = r.lang === "es" ? /^(el|la|los|las) / : /^(le |la |les |l')/;
   check(`${id}: every noun has a gender, and only nouns`, g.vocab.filter((v) => article.test(v.w) !== !!v.noun).map((v) => v.w), []);
+  if (r.lang === "es") {
+    // Feminine nouns that start with a stressed a- or ha- take el/un in the singular (el hacha, el ascua) and stay
+    // feminine; the gloss must say so, since the article doesn't.
+    const bare = (w: string) => w.replace(/^(el|la|los|las|un|una) /, "");
+    const stressedA = g.vocab.filter((v) => STRESSED_A.has(bare(v.w)));
+    check(`${id}: stressed-a feminine nouns take el and are glossed feminine`, stressedA.filter((v) => !/^(el|un) /.test(v.w) || v.noun !== "f" || !/feminine/.test(v.en)).map((v) => v.w), []);
+    check(`${id}: el + feminine only for stressed-a nouns`, g.vocab.filter((v) => /^el /.test(v.w) && v.noun === "f" && !STRESSED_A.has(bare(v.w))).map((v) => v.w), []);
+    check(`${id}: no la before a stressed-a noun`, g.vocab.filter((v) => /^la [aá]|^la ha/i.test(v.w) && STRESSED_A.has(bare(v.w))).map((v) => v.w), []);
+  }
   check(`${id}: 2-3 grammar points`, g.grammar.length >= 2 && g.grammar.length <= 3, true);
   check(`${id}: grammar examples quoted from the story`, g.grammar.filter((x) => !has(x.example)).map((x) => x.example), []);
   check(`${id}: at least 12 verbs`, g.verbs.length >= 12, true);

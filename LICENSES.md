@@ -672,12 +672,14 @@ From Project Gutenberg (read from its mirror).
   was transcribed from the Internet Archive's OCR of the University of Toronto copy
   (archive.org/details/cuentosyleyendas00hilluoft), cleaned up and proofread line by line against the page scans
   (data/language-readers/cuentos-y-leyendas.es.txt). 17 stories, chapter = story, verse = paragraph. The book's
-  spelling and accents are kept ("fué", "dió"); spacing around ¡ ¿ ! ? is normalised. Left out: the editors'
+  spelling, accents and punctuation are kept ("fué", "dió"); only spacing is normalised (no space after ¡ ¿,
+  none before ! ? ; : , .). Left out: the editors'
   footnotes and "Véase" notes, English glosses in brackets, picture captions, the Exercises and the Vocabulary.
 - **Contes et légendes, 1re partie** — H. A. Guerber (New York: American Book Company, 1895), public domain; text from
   Project Gutenberg #18873 (produced by the Distributed Proofreading Team), with thanks to Project Gutenberg. 25
   stories, chapter = story, verse = paragraph. Left out: Gutenberg's header and licence, the preface, Guerber's
-  English notes and the Vocabulary; Gutenberg's "--" is printed as a dash.
+  English notes and the Vocabulary; Gutenberg's "--" is printed as a dash, and one slip of its transcription
+  ("assez; gras.") is corrected against the 1895 printing (archive.org contesetlgende00guer, page 66).
 - The study guides for these stories on the private learning paths are written by us (not part of either book).
 
 ## Matthew Henry's Concise Commentary (hidden study page `/commentary`, added Nov 26 2026, `scripts/build-commentary-mhc.mts`)

@@ -9,13 +9,14 @@
  *    (cuentosyleyendas00hilluoft_djvu.txt, cached in data/raw/language-readers/, git-ignored) was cleaned up by a script
  *    and then proofread line by line against the page scans; the result is data/language-readers/cuentos-y-leyendas.es.txt
  *    ("## <n> <title>" per story, a blank line between paragraphs), which this script reads. The book's spelling and
- *    punctuation are kept; spacing is normalised (no space after ¡ ¿ or before ! ? ; :). Left out: running heads, page
+ *    punctuation are kept; spacing is normalised (no space after ¡ ¿, none before ! ? ; : , .). Left out: running heads, page
  *    and margin line numbers, footnotes and their marks, illustration captions, the "Véase ..." notes, English glosses
  *    in brackets such as "(big)", and the Exercises and Vocabulary at the back.
  *  - French: H. A. Guerber, "Contes et légendes, 1re partie" (New York: American Book Company, 1895), Project Gutenberg
  *    #18873 (plain text, cached in data/raw/language-readers/pg18873.txt). Left out: Gutenberg's header and licence,
  *    the preface and table of contents, Guerber's English notes ("[Note 3: ...]") and their marks, and the Vocabulary.
- *    Gutenberg's "--" is printed as a dash "—"; the French glosses Guerber put in the text, "(=parler)", stay.
+ *    Gutenberg's "--" is printed as a dash "—", and one slip of its transcription is corrected
+ *    against the 1895 printing (FR_FIXES); the French glosses Guerber put in the text, "(=parler)", stay.
  *
  * Chapter = story, verse = paragraph (a song keeps its line breaks).
  *
@@ -51,6 +52,12 @@ export function parseSpanish(txt: string): Story[] {
   });
 }
 
+/**
+ * Slips in Gutenberg's transcription, each checked against the 1895 printing (archive.org contesetlgende00guer):
+ * page 66 reads "si vous êtes assez gras." with no semicolon.
+ */
+export const FR_FIXES: [string, string][] = [["si vous êtes assez; gras.", "si vous êtes assez gras."]];
+
 /** The Gutenberg file → Guerber's stories, titled as in the book's table of contents ("La Cabane au Toit de Fromage"). */
 export function parseFrench(raw: string): Story[] {
   const body = gutenbergBody(raw);
@@ -68,7 +75,9 @@ export function parseFrench(raw: string): Story[] {
     .replace(/\[\d+\]/g, "") // their marks
     .replace(/^\s*(\*\s+)+\*\s*$/gm, "")
     .replace(/--/g, "—");
-  const chunks = text.split(/^([A-ZÀ-Ý][A-ZÀ-Ý' ,-]+)\.\s*$/m).slice(1);
+  for (const [from] of FR_FIXES) if (!text.includes(from)) throw new Error(`contes: fix not found in the text: ${from}`);
+  const fixed = FR_FIXES.reduce((t, [from, to]) => t.split(from).join(to), text);
+  const chunks = fixed.split(/^([A-ZÀ-Ý][A-ZÀ-Ý' ,-]+)\.\s*$/m).slice(1);
   if (chunks.length / 2 !== titles.length) throw new Error(`contes: ${chunks.length / 2} stories, ${titles.length} in the contents`);
   const stories: Story[] = [];
   for (let k = 0; k < chunks.length; k += 2) {

@@ -290,7 +290,7 @@ const aliciaPrudente: StoryGuide = {
     { q: "¿Quiénes bajan a la bodega, uno tras otro?", en: "Who go down to the cellar, one after another?" },
     { q: "¿Por qué se casa Juan con Alicia?", en: "Why does Juan marry Alicia?" },
   ],
-  task: "Be the one sensible person who walks into the cellar. Say aloud what you see and what you do, in the present, with one si-sentence: Veo un hacha. Si la quito, no puede caerse... Then retell the story in 6 sentences, one for each person who comes down.",
+  task: "Be the one sensible person who walks into the cellar. Say aloud what you see and what you do, in the present, with one si-sentence: Veo un hacha. Si la quito, no puede caerse... Then retell the story in 5 sentences, one for each person who comes down.",
 };
 
 const caperucita: StoryGuide = {
@@ -382,7 +382,7 @@ const musicosBremen: StoryGuide = {
     { w: "la colocación", en: "job, position", noun: "f" },
     { w: "el teatro", en: "theatre", noun: "m" },
     { w: "el perro", en: "dog", noun: "m" },
-    { w: "el amo", en: "master, owner (la ama, el ama: mistress)", noun: "m" },
+    { w: "el amo", en: "master, owner (el ama: mistress, feminine)", noun: "m" },
     { w: "el gato", en: "cat", noun: "m" },
     { w: "el ratón", en: "mouse", noun: "m" },
     { w: "la propuesta", en: "proposal, offer", noun: "f" },
@@ -392,7 +392,7 @@ const musicosBremen: StoryGuide = {
     { w: "la ventana", en: "window", noun: "f" },
     { w: "la señal", en: "signal", noun: "f" },
     { w: "el ruido", en: "noise", noun: "m" },
-    { w: "la ascua", en: "glowing coal, ember", noun: "f" },
+    { w: "el ascua", en: "glowing coal, ember (feminine: las ascuas)", noun: "f" },
     { w: "el fósforo", en: "match", noun: "m" },
     { w: "la coz", en: "kick (of a horse or donkey)", noun: "f" },
     { w: "el juez", en: "judge", noun: "m" },
@@ -528,7 +528,7 @@ const lechera: StoryGuide = {
     { inf: "poder", tense: "conditional", en: "to be able, can", forms: ["podría", "podrías", "podría", "podríamos", "podríais", "podrían"] },
   ],
   theme:
-    "An old fable (Aesop's milkmaid, retold by La Fontaine and by Samaniego in Spanish). The milkmaid builds a whole life on one jug of milk, and one stone in the road takes it all. Don't count your chickens before they hatch: dreaming is good, but watch the road you are walking on.",
+    "An old fable, often credited to Aesop and retold by La Fontaine and, in Spanish, by Samaniego. The milkmaid builds a whole life on one jug of milk, and one stone in the road takes it all. Don't count your chickens before they hatch: dreaming is good, but watch the road you are walking on.",
   questions: [
     { q: "¿Qué lleva la lechera a la cabeza?", en: "What does the milkmaid carry on her head?" },
     { q: "¿Qué comprará con los dos pesos?", en: "What will she buy with the two pesos?" },
@@ -781,7 +781,7 @@ const chatRenard: StoryGuide = {
     "A Russian folk tale. A small, bad-tempered cat becomes 'terrible' only because the fox tells everyone he is, and the wolf and the bear, each afraid, run from a cat who is just as afraid of them. It is a story about reputation and rumour: fear grows in the telling, and a good story can count for more than strength.",
   questions: [
     { q: "Pourquoi le paysan met-il le chat dans un sac?", en: "Why does the farmer put the cat in a sack?" },
-    { q: "Qui le chat dit-il qu'il est?", en: "Who does the cat say he is?" },
+    { q: "Qui le chat prétend-il être?", en: "Who does the cat say he is?" },
     { q: "Qu'est-ce que le loup et l'ours apportent au chat?", en: "What do the wolf and the bear bring the cat?" },
     { q: "Où se cachent le loup et l'ours?", en: "Where do the wolf and the bear hide?" },
     { q: "Pourquoi le chat saute-t-il sur le museau du loup?", en: "Why does the cat jump at the wolf's snout?" },
@@ -1084,7 +1084,7 @@ export const FRENCH_READER: StoryReader = {
     S(6, "Blanche-Neige", "Snow-White (the Snow Maiden)", 1, blancheNeige),
     S(11, "Le Vrai Héritier", "The True Heir", 2),
     S(25, "Le Grain de Moutarde", "The Mustard Seed", 2),
-    S(20, "Les Deux Aumônes", "The Two Gifts to the Poor", 2),
+    S(20, "Les Deux Aumônes", "The Two Alms", 2),
     S(21, "L'Amour d'une Mère", "A Mother's Love", 2),
     S(22, "Le Cheveu Merveilleux", "The Wonderful Hair", 2),
     S(3, "La Rose Mousseuse", "The Moss Rose", 2),
