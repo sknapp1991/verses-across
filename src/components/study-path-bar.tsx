@@ -13,7 +13,7 @@
  * Shown in Simple and Advanced mode alike, under the reader's toolbar.
  */
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { BookRef } from "@/lib/catalog";
 import type { ResolvedReading, StudyPath } from "@/lib/study-paths";
 import {
@@ -27,6 +27,9 @@ import {
   markDayDone,
   parseActive,
   markReadingRead,
+  marksHere,
+  migrateStoredReadMarks,
+  readingHere,
   readingsPrompt,
   readingsRead,
   readingSteps,
@@ -58,15 +61,25 @@ const onSaved = (fn: () => void) => {
 };
 const none = () => null;
 
-type Loaded = { paths: StudyPath[]; resolve: (r: StudyPath["weeks"][number]["days"][number]["readings"][number]) => ResolvedReading | null };
+type Loaded = { paths: StudyPath[]; resolveAll: (rs: StudyPath["weeks"][number]["days"][number]["readings"]) => ResolvedReading[] };
+const onHash = (fn: () => void) => {
+  window.addEventListener("hashchange", fn);
+  return () => window.removeEventListener("hashchange", fn);
+};
+const readHash = () => window.location.hash;
+const noHash = () => "";
 
 export function StudyPathBar({ bookRef }: { bookRef: BookRef }) {
   const chapterId = `${bookRef.work}/${bookRef.book}/${bookRef.chapter}`;
   // A reading opened from a study path: remember its path day for this tab, and take ?path=&day= out of the
   // address (?v= and the #verse stay), so a copied or shared address doesn't bring the bar to someone else.
+  // (the chapter that arrived from the path, with its path day: only that one is marked read; a chapter reached by
+  // search or the next-chapter arrow, or a link for another day, never marks the active day's readings)
+  const arrived = useRef<{ path: string; day: number; chapterId: string } | null>(null);
   useEffect(() => {
     const { pathname, search, hash } = window.location;
     const pd = parsePathDay(search);
+    arrived.current = pd ? { ...pd, chapterId } : null;
     if (!pd) return;
     setActive(pd);
     try {
@@ -85,7 +98,11 @@ export function StudyPathBar({ bookRef }: { bookRef: BookRef }) {
     if (!want || data) return;
     let live = true;
     import("@/lib/study-paths").then(
-      (m) => live && setData({ paths: m.STUDY_PATHS, resolve: m.resolveReading }),
+      (m) => {
+        if (!live) return;
+        setData({ paths: m.STUDY_PATHS, resolveAll: m.resolveReadings });
+        migrateStoredReadMarks(m.dayReadingIds); // (marks kept by position on Dec 7, moved to reading ids once)
+      },
       () => {
         /* (offline and not cached: no bar) */
       },
@@ -98,24 +115,28 @@ export function StudyPathBar({ bookRef }: { bookRef: BookRef }) {
   const path = active && data ? data.paths.find((p) => p.id === active.path) : undefined;
   const at = path && active ? dayAt(path, active.day) : null;
   // (two or three readings: cheap enough to resolve on each render)
-  const readings = path && at && data ? path.weeks[at.w].days[at.d].readings.map(data.resolve).filter((r): r is ResolvedReading => !!r) : [];
-  const here = readings.findIndex((r) => r.parts.work === bookRef.work && r.parts.book === bookRef.book && r.parts.chapter === bookRef.chapter);
-  // each reading's read mark, kept with the path (study-paths:v1, the same ticks the day page shows): a reading
-  // opened from the path is marked read here
+  const readings = path && at && data ? data.resolveAll(path.weeks[at.w].days[at.d].readings) : [];
+  // (the verse in the address tells apart the same chapter twice in a day)
+  const hash = useSyncExternalStore(onHash, readHash, noHash);
+  const here = readingHere(readings, bookRef, hash);
+  const ids = readings.map((r) => r.id);
+  // each reading's read mark, kept with the path by the reading's id (study-paths:v1, the same ticks the day page
+  // shows): the reading this chapter arrived as, from the path, is marked read here
   const st = stateOf(parseSaved(savedRaw), active?.path ?? "");
-  const read = at ? readingsRead(st, at.w, at.d, readings.length) : [];
-  const readHere = here < 0 || !!read[here];
+  const read = at ? readingsRead(st, at.w, at.d, ids) : [];
+  const hereId = here >= 0 ? ids[here] : "";
+  const readHere = !hereId || !!read[here];
   const aDay = active?.day ?? 0;
   useEffect(() => {
-    if (!readHere && path) markReadingRead(path.id, path, aDay, here);
-  }, [readHere, path, aDay, here]);
+    if (path && marksHere(arrived.current, { path: path.id, day: aDay }, chapterId, hereId, readHere)) markReadingRead(path.id, path, aDay, hereId);
+  }, [readHere, path, aDay, hereId, chapterId]);
   if (!active || !path || !at || !data) return null;
 
   const n = active.day;
   const total = dayCount(path);
   const seen = read.flatMap((on, i) => (on ? [i] : []));
   // every reading read, the day not ticked: a gentle prompt (never ticked for the reader: the question comes first)
-  const prompt = readingsPrompt(st, at.w, at.d, readings.length);
+  const prompt = readingsPrompt(st, at.w, at.d, ids);
   const done = !!st.done[dayKey(at.w, at.d)];
   // after the tick: "Day 4 done. Day 5 is for tomorrow" + Read ahead, or Next when that day is already due (catching up)
   const after = afterDone(path, st, n, now);

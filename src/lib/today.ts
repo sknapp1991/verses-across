@@ -14,7 +14,7 @@ import { chapterTitle, findBook, type BookRef } from "./catalog";
 import { planStanding, type PlanDef } from "./plans";
 import { addDays, dayIndex, shortDay } from "./local-day";
 import { dayAt, dayCount, pathPageHref, readingsRead, REST_LINE, stateOf, todayOf, whenLabel, type PathState, type Saved } from "./study-path-progress";
-import type { StudyPath } from "./study-paths";
+import { resolveReadings, type StudyPath } from "./study-paths";
 import type { StudyItem } from "./storage";
 
 /* ---------------- the heading ---------------- */
@@ -63,8 +63,9 @@ const dayTitle = (p: StudyPath, n: number) => {
 function readingCount(p: StudyPath, st: PathState, n: number): { read: number; total: number } | null {
   const at = dayAt(p, n);
   if (!at) return null;
-  const total = p.weeks[at.w].days[at.d].readings.length;
-  return { read: readingsRead(st, at.w, at.d, total).filter(Boolean).length, total };
+  // (the readings that resolve, as the day page and the bar count them: study-paths.ts resolveReadings)
+  const ids = resolveReadings(p.weeks[at.w].days[at.d].readings).map((r) => r.id);
+  return { read: readingsRead(st, at.w, at.d, ids).filter(Boolean).length, total: ids.length };
 }
 
 /** The paths started and not finished, each with today's day (or a rest day). */

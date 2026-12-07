@@ -13,8 +13,8 @@ import articleIndex from "../../public/articles/index.json";
 import { DEFAULT_VERSIONS, readHref, type BookRef } from "@/lib/catalog";
 import { ALL_PLANS, customPlanDef, planDays, useCustomPlans, useStartedPlans } from "@/lib/plans";
 import { getItem, toggle, useStudy } from "@/lib/study";
-import { loadPaths, markDayDone, PATHS_EVENT, type Saved } from "@/lib/study-path-progress";
-import { STUDY_PATHS } from "@/lib/study-paths";
+import { loadPaths, markDayDone, migrateStoredReadMarks, PATHS_EVENT, type Saved } from "@/lib/study-path-progress";
+import { dayReadingIds, STUDY_PATHS } from "@/lib/study-paths";
 import { LAB_EVENT, readEarned, setLabEntries } from "@/lib/lab-badges";
 import { useArticleSpots } from "@/lib/landing-data";
 import { depthHref } from "@/lib/articles-browse";
@@ -32,6 +32,7 @@ function useSavedPaths(): Saved | null {
   const [s, setS] = useState<Saved | null>(null);
   useEffect(() => {
     const load = () => setS(loadPaths());
+    migrateStoredReadMarks(dayReadingIds); // (read marks kept by position on Dec 7, moved to reading ids once)
     load();
     window.addEventListener(PATHS_EVENT, load);
     window.addEventListener("storage", load);

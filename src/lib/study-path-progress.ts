@@ -23,7 +23,7 @@ export type PathState = {
   started?: string;
   done: Record<string, boolean>;
   notes: Record<string, string>;
-  /** each reading of a day read (readKey: "w-d:i"); added Dec 7, so older records have none (stateOf gives {}) */
+  /** each reading of a day read (readKey: "w-d:<reading id>"); added Dec 7, so older records have none (stateOf gives {}) */
   read?: Record<string, boolean>;
 };
 export type Saved = { open?: string; paths: Record<string, PathState> };
@@ -178,39 +178,114 @@ export function markDayDone(id: string, p: PathShape, n: number, done = true, no
 
 /* ---------------- each reading of a day read (my brother, fc612d6f: ticks beside the readings too) ---------------- */
 
-/** The key of reading i (0-based) of week w, day d. */
-export const readKey = (w: number, d: number, i: number) => `${dayKey(w, d)}:${i}`;
+/**
+ * A reading's own id: "work/book/chapter", plus ":verses" when the reading names some (so the same chapter twice in a
+ * day stays two readings). Marks are kept by this id, not by position, so reordering or editing a day's readings never
+ * moves a mark onto another reading. lib/study-paths.ts gives each resolved reading this id.
+ */
+export const readingId = (r: { work: string; book: string; chapter: number; v?: string }) => `${r.work}/${r.book}/${r.chapter}${r.v ? `:${r.v}` : ""}`;
 
-/** The record with reading i of that day marked read (or not). The path's start date is left as it is. */
-export function withReadingRead(s: Saved, id: string, w: number, d: number, i: number, on: boolean): Saved {
+/** The key of one reading of week w, day d: "w-d:<reading id>". */
+export const readKey = (w: number, d: number, id: string) => `${dayKey(w, d)}:${id}`;
+/** The first version's keys ("w-d:<position>", Dec 7 for a few hours), moved over by migrateReadMarks. */
+const OLD_KEY = /^(\d+)-(\d+):(\d+)$/;
+
+/** The record with that reading of that day marked read (or not). The path's start date is left as it is. */
+export function withReadingRead(s: Saved, id: string, w: number, d: number, reading: string, on: boolean): Saved {
   const st = stateOf(s, id);
   const read = { ...st.read };
-  if (on) read[readKey(w, d, i)] = true;
-  else delete read[readKey(w, d, i)];
+  if (on) read[readKey(w, d, reading)] = true;
+  else delete read[readKey(w, d, reading)];
   return { ...s, paths: { ...s.paths, [id]: { ...st, read } } };
 }
 
-/** Mark reading i of day n read (opened from the path, or ticked by hand), in the saved record. Null if no such day. */
-export function markReadingRead(id: string, p: PathShape, n: number, i: number, on = true): Saved | null {
+/** Mark one reading of day n read (opened from the path, or ticked by hand), in the saved record. Null if no such day. */
+export function markReadingRead(id: string, p: PathShape, n: number, reading: string, on = true): Saved | null {
   const at = dayAt(p, n);
-  if (!at || !Number.isInteger(i) || i < 0) return null;
-  return updatePaths((s) => withReadingRead(s, id, at.w, at.d, i, on));
+  if (!at || !reading) return null;
+  return updatePaths((s) => withReadingRead(s, id, at.w, at.d, reading, on));
 }
 
-/** Which of a day's `count` readings are read. */
-export function readingsRead(st: PathState, w: number, d: number, count: number): boolean[] {
+/** Which of a day's readings (their ids, in order) are read. */
+export function readingsRead(st: PathState, w: number, d: number, ids: string[]): boolean[] {
   const read = st.read ?? {};
-  const out: boolean[] = [];
-  for (let i = 0; i < count; i++) out.push(!!read[readKey(w, d, i)]);
-  return out;
+  return ids.map((id) => !!read[readKey(w, d, id)]);
 }
 
 /**
  * The gentle prompt: every reading of the day read, but the day not ticked done ("All readings done · Mark day N
  * done"). Never ticked for the reader, so the day's question still gets its chance.
  */
-export function readingsPrompt(st: PathState, w: number, d: number, count: number): boolean {
-  return count > 0 && !st.done[dayKey(w, d)] && readingsRead(st, w, d, count).every(Boolean);
+export function readingsPrompt(st: PathState, w: number, d: number, ids: string[]): boolean {
+  return ids.length > 0 && !st.done[dayKey(w, d)] && readingsRead(st, w, d, ids).every(Boolean);
+}
+
+/**
+ * Old position keys ("0-3:1") to reading ids, using each day's current readings (`idsFor`: the day's reading ids in
+ * order, as the first version counted them: the readings that resolve). A key with no reading at its position is
+ * dropped. Returns null when there was nothing to move.
+ */
+export function migrateReadMarks(s: Saved, idsFor: (path: string, w: number, d: number) => string[] | null): Saved | null {
+  let changed = false;
+  const paths: Record<string, PathState> = { ...s.paths };
+  for (const pid of Object.keys(s.paths)) {
+    const st = stateOf(s, pid);
+    const read = st.read ?? {};
+    if (!Object.keys(read).some((k) => OLD_KEY.test(k))) continue;
+    const next: Record<string, boolean> = {};
+    for (const [k, v] of Object.entries(read)) {
+      const m = OLD_KEY.exec(k);
+      if (!m) {
+        next[k] = v;
+        continue;
+      }
+      const ids = idsFor(pid, Number(m[1]), Number(m[2]));
+      const rid = ids ? ids[Number(m[3])] : undefined;
+      if (rid && v) next[readKey(Number(m[1]), Number(m[2]), rid)] = true;
+    }
+    paths[pid] = { ...st, read: next };
+    changed = true;
+  }
+  return changed ? { ...s, paths } : null;
+}
+
+/** Move old position keys in the saved record, once (nothing is written when there are none). */
+export function migrateStoredReadMarks(idsFor: (path: string, w: number, d: number) => string[] | null): boolean {
+  const moved = migrateReadMarks(loadPaths(), idsFor);
+  if (!moved) return false;
+  updatePaths((s) => migrateReadMarks(s, idsFor) ?? s);
+  return true;
+}
+
+/**
+ * Whether the reader's bar marks the reading here read: only the chapter that arrived from the path (with ?path=&day=,
+ * `arrived`) for the active day, and only once. A chapter reached by search or the next-chapter arrow (no arrival),
+ * or a link for another day while this one is active, marks nothing.
+ */
+export function marksHere(arrived: (PathDay & { chapterId: string }) | null, active: PathDay | null, chapterId: string, hereId: string, alreadyRead: boolean): boolean {
+  return !!arrived && !!active && !!hereId && !alreadyRead && arrived.path === active.path && arrived.day === active.day && arrived.chapterId === chapterId;
+}
+
+/**
+ * Which of a day's readings the reader is on: the one in this chapter; when the day has the same chapter twice, the
+ * one whose verses hold the verse in the address (#v12, #v30-35), else the first of them. -1 when none.
+ */
+export function readingHere(readings: { parts: { work: string; book: string; chapter: number; verse?: string; endVerse?: string } }[], ref: { work: string; book: string; chapter: number }, hash = ""): number {
+  const same: number[] = [];
+  readings.forEach((r, i) => {
+    if (r.parts.work === ref.work && r.parts.book === ref.book && r.parts.chapter === ref.chapter) same.push(i);
+  });
+  if (same.length <= 1) return same.length ? same[0] : -1;
+  const m = /^#v(\d+)/.exec(hash);
+  const v = m ? Number(m[1]) : NaN;
+  if (isFinite(v))
+    for (const i of same) {
+      const { verse, endVerse } = readings[i].parts;
+      const from = Number(verse);
+      const to = endVerse ? Number(endVerse) : from;
+      if (isFinite(from) && v >= from && v <= to) return i;
+    }
+  return same[0];
 }
 
 /* ---------------- the schedule: which day is today's ---------------- */
@@ -406,36 +481,19 @@ export function readActiveRaw(): string | null {
 
 /** The active path day, if it's well formed and was set less than ACTIVE_MAX_AGE ago. */
 export function parseActive(raw: string | null, now = Date.now()): PathDay | null {
-  const a = parseActiveFull(raw, now);
-  return a ? { path: a.path, day: a.day } : null;
-}
-
-/** The active path day with the day's readings already opened in this tab (0-based positions, `seen`). */
-export function parseActiveFull(raw: string | null, now = Date.now()): (PathDay & { seen: number[] }) | null {
   if (!raw) return null;
   try {
-    const a = JSON.parse(raw) as PathDay & { at?: number; seen?: unknown };
+    const a = JSON.parse(raw) as PathDay & { at?: number };
     if (!a || typeof a.at !== "number" || !(now - a.at < ACTIVE_MAX_AGE) || a.at > now + 60_000) return null;
-    if (!(typeof a.path === "string" && ID.test(a.path) && Number.isInteger(a.day) && a.day >= 1)) return null;
-    const seen = Array.isArray(a.seen) ? a.seen.filter((x): x is number => Number.isInteger(x) && x >= 0 && x < 50) : [];
-    return { path: a.path, day: a.day, seen };
+    return typeof a.path === "string" && ID.test(a.path) && Number.isInteger(a.day) && a.day >= 1 ? { path: a.path, day: a.day } : null;
   } catch {
     return null;
   }
 }
 
-/**
- * Set (or clear) the tab's active path day. The same path day again keeps the readings already seen; another day
- * starts with none. `seenNow`: a reading just opened (its position in the day).
- */
-export function setActive(a: PathDay | null, now = Date.now(), seenNow?: number) {
-  let seen: number[] = [];
-  if (a) {
-    const was = parseActiveFull(readActiveRaw(), now);
-    if (was && was.path === a.path && was.day === a.day) seen = was.seen;
-    if (seenNow !== undefined && seen.indexOf(seenNow) < 0) seen = seen.concat(seenNow).sort((x, y) => x - y);
-  }
-  mem = a ? JSON.stringify({ path: a.path, day: a.day, at: now, seen }) : null;
+/** Set (or clear) the tab's active path day. */
+export function setActive(a: PathDay | null, now = Date.now()) {
+  mem = a ? JSON.stringify({ path: a.path, day: a.day, at: now }) : null;
   try {
     const s = store("session");
     if (mem) s?.setItem(ACTIVE, mem);
@@ -455,8 +513,8 @@ export function setActive(a: PathDay | null, now = Date.now(), seenNow?: number)
 export type Step = { i: number; here: boolean; seen: boolean };
 
 /**
- * A day's readings as numbered steps ("Readings: 1 2 3"), the one open here marked, the ones opened in this tab
- * ticked, and the one before and after this one (so any reading reaches every other, starting anywhere). `here` is -1
+ * A day's readings as numbered steps ("Readings: 1 2 3"), the one open here marked, the ones read (`seen`: their
+ * positions, from the read marks) ticked, and the one before and after this one (so any reading reaches every other, starting anywhere). `here` is -1
  * when the reader is on none of them: then "next" is the first.
  */
 export function readingSteps(count: number, here: number, seen: number[]): { steps: Step[]; prev: number | null; next: number | null } {

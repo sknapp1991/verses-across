@@ -286,15 +286,9 @@ check("steps: here and seen", P.readingSteps(3, 2, [0]).steps, [{ i: 0, here: fa
 const days = path.weeks.flatMap((w) => w.days);
 check("creation day 4 has 2 readings", days[3].readings.length, 2);
 check("a 3-reading day exists (the mercy path's surahs or creation)", STUDY_PATHS.some((p) => p.weeks.some((w) => w.days.some((d) => d.readings.length === 3))), true);
-// readings seen in this tab: kept for the same day, cleared for another
-P.setActive(null);
-P.setActive({ path: "creation", day: 4 }, undefined, 1);
-P.setActive({ path: "creation", day: 4 }, undefined, 0);
-check("seen kept for the same day", P.parseActiveFull(P.readActiveRaw())?.seen, [0, 1]);
+// (the tab's active day keeps no list of its own any more: the read marks are kept with the path)
 P.setActive({ path: "creation", day: 4 });
-check("the link again keeps them", P.parseActiveFull(P.readActiveRaw())?.seen, [0, 1]);
-P.setActive({ path: "creation", day: 5 });
-check("another day starts fresh", P.parseActiveFull(P.readActiveRaw())?.seen, []);
+check("active day: path, day and time only", Object.keys(JSON.parse(P.readActiveRaw()!)).sort(), ["at", "day", "path"]);
 P.setActive(null);
 // D: the bar's Back (done or not) opens that day's own page
 const back = new URL(P.pathPageHref("creation", 4, true), "https://versesacross.com");
@@ -303,39 +297,54 @@ const bar = (await import("node:fs")).readFileSync(new URL("../src/components/st
 check("the bar's Back link uses the day page", /href=\{pathPageHref\(path\.id, n, true\)\}[^>]*>\s*Back to the path/.test(bar), true);
 check("no list-view Back left in the bar", /pathPageHref\(path\.id, n\)/.test(bar), false);
 
-/* ---- read marks on each of a day's readings (fc612d6f, Dec 7) ---- */
+/* ---- read marks on each of a day's readings (fc612d6f, Dec 7), kept by the reading itself ---- */
+const RP = await import("../src/lib/study-paths");
+const ids4 = RP.dayReadingIds("creation", 0, 3)!;
+check("reading ids: work/book/chapter[:verses]", ids4, path.weeks[0].days[3].readings.map((r) => P.readingId(r)));
+check("reading id with verses", P.readingId({ work: "bible", book: "luk", chapter: 10, v: "25-37" }), "bible/luk/10:25-37");
+check("resolved readings carry the same id", RP.resolveReadings([{ work: "bible", book: "luk", chapter: 10, v: "25-37" }])[0].id, "bible/luk/10:25-37");
 local.clear();
 // old records (no `read`): nothing read, and nothing breaks
 local.setItem(P.KEY, JSON.stringify({ paths: { creation: { start: "2026-12-01T00:00:00.000Z", done: { "0-0": true }, notes: { "0-0": "kept" } } } }));
 const old = P.stateOf(P.loadPaths(), "creation");
-check("old record: no marks", [old.read, P.readingsRead(old, 0, 3, 2)], [{}, [false, false]]);
-check("old record: no prompt", P.readingsPrompt(old, 0, 3, 2), false);
+check("old record: no marks", [old.read, P.readingsRead(old, 0, 3, ids4)], [{}, [false, false]]);
+check("old record: no prompt", P.readingsPrompt(old, 0, 3, ids4), false);
+check("old record: nothing to migrate", P.migrateStoredReadMarks(RP.dayReadingIds), false);
 // persistence: written through the shared store, kept with the path, beside its ticks and answers
 const before = events.length;
-P.markReadingRead("creation", path, 4, 1);
+P.markReadingRead("creation", path, 4, ids4[1]);
 const saved1 = JSON.parse(local.getItem(P.KEY)!);
-check("mark saved in study-paths:v1", saved1.paths.creation.read, { "0-3:1": true });
+check("mark saved in study-paths:v1, by the reading's id", saved1.paths.creation.read, { [`0-3:${ids4[1]}`]: true });
 check("ticks, answers and start kept", [saved1.paths.creation.done, saved1.paths.creation.notes, saved1.paths.creation.start], [{ "0-0": true }, { "0-0": "kept" }, "2026-12-01T00:00:00.000Z"]);
 check("pages told", events.length > before && events[events.length - 1] === P.PATHS_EVENT, true);
-check("read back", P.readingsRead(P.stateOf(P.loadPaths(), "creation"), 0, 3, 2), [false, true]);
-P.markReadingRead("creation", path, 4, 1, false);
+check("read back", P.readingsRead(P.stateOf(P.loadPaths(), "creation"), 0, 3, ids4), [false, true]);
+// (2) reorder-safe: the mark follows the reading, not its place
+check("readings reordered: the mark stays with its reading", P.readingsRead(P.stateOf(P.loadPaths(), "creation"), 0, 3, [ids4[1], ids4[0]]), [true, false]);
+check("a reading added before it: still its own", P.readingsRead(P.stateOf(P.loadPaths(), "creation"), 0, 3, ["bible/gen/50", ids4[0], ids4[1]]), [false, false, true]);
+P.markReadingRead("creation", path, 4, ids4[1], false);
 check("untick by hand", P.loadPaths().paths.creation.read, {});
-check("no such day: nothing", [P.markReadingRead("creation", path, 21, 0), P.markReadingRead("creation", path, 1, -1)], [null, null]);
-// a later write elsewhere doesn't lose a mark (every write starts from the saved record)
-P.markReadingRead("creation", path, 4, 0);
+check("no such day / no id: nothing", [P.markReadingRead("creation", path, 21, ids4[0]), P.markReadingRead("creation", path, 1, "")], [null, null]);
+P.markReadingRead("creation", path, 4, ids4[0]);
 P.markDayDone("creation", path, 2);
-check("a day tick keeps the marks", P.loadPaths().paths.creation.read, { "0-3:0": true });
-// a reading marked doesn't start a path
+check("a day tick keeps the marks", P.loadPaths().paths.creation.read, { [`0-3:${ids4[0]}`]: true });
 local.clear();
-P.markReadingRead("word", path, 1, 0);
+P.markReadingRead("word", path, 1, "bible/jhn/1");
 check("a read mark alone doesn't start the path", P.loadPaths().paths.word.start, undefined);
+
+// (2) migration from the first version's position keys ("0-3:1"), once, with the current readings
+local.clear();
+local.setItem(P.KEY, JSON.stringify({ paths: { creation: { start: "2026-12-01T00:00:00.000Z", done: {}, notes: {}, read: { "0-3:1": true, "0-3:7": true, "0-0:bible/gen/1": true } } } }));
+check("migrated", P.migrateStoredReadMarks(RP.dayReadingIds), true);
+check("position 1 -> that reading's id; a position past the end dropped; new keys kept", Object.keys(P.loadPaths().paths.creation.read!).sort(), ["0-0:bible/gen/1", `0-3:${ids4[1]}`].sort());
+check("only once", P.migrateStoredReadMarks(RP.dayReadingIds), false);
+check("unknown path: dropped", P.migrateReadMarks({ paths: { gone: { done: {}, notes: {}, read: { "0-0:0": true } } } }, RP.dayReadingIds)?.paths.gone.read, {});
 
 // 1-, 2- and 3-reading days, and the prompt (all read, the day not ticked; never ticked for you)
 const dayN = (k: number) => {
   for (const p of STUDY_PATHS)
     for (let n = 1; n <= P.dayCount(p); n++) {
       const a = P.dayAt(p, n)!;
-      if (p.weeks[a.w].days[a.d].readings.length === k) return { p, n, a };
+      if (RP.resolveReadings(p.weeks[a.w].days[a.d].readings).length === k) return { p, n, a, ids: RP.dayReadingIds(p.id, a.w, a.d)! };
     }
   return null;
 };
@@ -344,17 +353,39 @@ for (const k of [1, 2, 3]) {
   if (!f) { check(`a ${k}-reading day exists`, false, true); continue; }
   local.clear();
   const S = () => P.stateOf(P.loadPaths(), f.p.id);
-  for (let i = 0; i < k - 1; i++) P.markReadingRead(f.p.id, f.p, f.n, i);
-  check(`${k}-reading day: ${k - 1} read, no prompt`, [P.readingsRead(S(), f.a.w, f.a.d, k).filter(Boolean).length, P.readingsPrompt(S(), f.a.w, f.a.d, k)], [k - 1, false]);
-  P.markReadingRead(f.p.id, f.p, f.n, k - 1);
-  check(`${k}-reading day: all read, prompt shown`, [P.readingsRead(S(), f.a.w, f.a.d, k).every(Boolean), P.readingsPrompt(S(), f.a.w, f.a.d, k)], [true, true]);
+  for (let i = 0; i < k - 1; i++) P.markReadingRead(f.p.id, f.p, f.n, f.ids[i]);
+  check(`${k}-reading day: ${k - 1} read, no prompt`, [P.readingsRead(S(), f.a.w, f.a.d, f.ids).filter(Boolean).length, P.readingsPrompt(S(), f.a.w, f.a.d, f.ids)], [k - 1, false]);
+  P.markReadingRead(f.p.id, f.p, f.n, f.ids[k - 1]);
+  check(`${k}-reading day: all read, prompt shown`, [P.readingsRead(S(), f.a.w, f.a.d, f.ids).every(Boolean), P.readingsPrompt(S(), f.a.w, f.a.d, f.ids)], [true, true]);
   check(`${k}-reading day: not ticked for you`, !!S().done[P.dayKey(f.a.w, f.a.d)], false);
   P.markDayDone(f.p.id, f.p, f.n);
-  check(`${k}-reading day: ticked done, prompt gone`, P.readingsPrompt(S(), f.a.w, f.a.d, k), false);
+  check(`${k}-reading day: ticked done, prompt gone`, P.readingsPrompt(S(), f.a.w, f.a.d, f.ids), false);
 }
-check("no readings: no prompt", P.readingsPrompt({ done: {}, notes: {}, read: {} }, 0, 0, 0), false);
-// the bar uses these marks for its steps (not the tab's own list)
-check("bar reads the saved marks", /readingsRead\(st, at\.w, at\.d, readings\.length\)/.test(bar) && /markReadingRead\(path\.id, path, aDay, here\)/.test(bar), true);
+check("no readings: no prompt", P.readingsPrompt({ done: {}, notes: {}, read: {} }, 0, 0, []), false);
+
+// (1) only a chapter that arrived from the path marks its reading
+const act = { path: "creation", day: 4 };
+const arr = { path: "creation", day: 4, chapterId: "bible/jhn/1" };
+check("arrived from the path: marks", P.marksHere(arr, act, "bible/jhn/1", "bible/jhn/1", false), true);
+check("already read: no second write", P.marksHere(arr, act, "bible/jhn/1", "bible/jhn/1", true), false);
+check("reached by search or the next-chapter arrow (no ?path=&day=): no mark", P.marksHere(null, act, "bible/jhn/1", "bible/jhn/1", false), false);
+check("moved on from the arrival chapter (next chapter): no mark", P.marksHere(arr, act, "bible/jhn/2", "bible/jhn/2", false), false);
+check("a link for another day while this one is active: no mark", P.marksHere({ ...arr, day: 5 }, act, "bible/jhn/1", "bible/jhn/1", false), false);
+check("another path: no mark", P.marksHere({ ...arr, path: "word" }, act, "bible/jhn/1", "bible/jhn/1", false), false);
+check("not one of the day's readings: no mark", P.marksHere(arr, act, "bible/jhn/1", "", false), false);
+
+// (4) the same chapter twice in a day: told apart by the verse in the address
+const twice = [{ parts: { work: "bible", book: "luk", chapter: 10, verse: "1", endVerse: "12" } }, { parts: { work: "bible", book: "luk", chapter: 10, verse: "25", endVerse: "37" } }, { parts: { work: "quran", book: "quran", chapter: 2 } }];
+const luk10 = { work: "bible", book: "luk", chapter: 10 };
+check("same chapter twice: #v25 is the second", P.readingHere(twice, luk10, "#v25"), 1);
+check("same chapter twice: #v30-35 inside the second", P.readingHere(twice, luk10, "#v30-35"), 1);
+check("same chapter twice: #v3 is the first", P.readingHere(twice, luk10, "#v3"), 0);
+check("same chapter twice, no verse: the first", P.readingHere(twice, luk10, ""), 0);
+check("one match: that one", P.readingHere(twice, { work: "quran", book: "quran", chapter: 2 }, "#v99"), 2);
+check("none", P.readingHere(twice, { work: "bible", book: "jhn", chapter: 1 }, ""), -1);
+check("their ids differ", P.readingId({ work: "bible", book: "luk", chapter: 10, v: "1-12" }) !== P.readingId({ work: "bible", book: "luk", chapter: 10, v: "25-37" }), true);
+// the bar uses these: the saved marks, the arrival rule, the verse match
+check("bar: saved marks by id, arrival rule, verse match", [/readingsRead\(st, at\.w, at\.d, ids\)/.test(bar), /marksHere\(arrived\.current/.test(bar), /readingHere\(readings, bookRef, hash\)/.test(bar)], [true, true, true]);
 check("bar shows the prompt wording", bar.includes("All readings done · Mark day ${n} done"), true);
 
 console.log(`${pass} passed, ${fail} failed`);

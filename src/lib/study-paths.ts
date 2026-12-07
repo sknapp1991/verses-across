@@ -9,6 +9,7 @@
  * (Psalm 19:2 = KJV 19:1); New Testament and deuterocanonical books link to the Bible.
  */
 import { chapterTitle, findBook, readHref } from "./catalog";
+import { readingId } from "./study-path-progress";
 import articleIndex from "../../public/articles/index.json";
 
 /** A chapter to read. `v` is the verses to look at (shown, and the first one is the link's anchor). */
@@ -568,7 +569,7 @@ export const STUDY_PATHS: StudyPath[] = [
 /* ---------------- resolved for the page (server side) ---------------- */
 
 /** `parts`: the passage, for its verse card (study-paths.tsx). */
-export type ResolvedReading = { label: string; tradition: string; href: string; parts: { work: string; book: string; chapter: number; verse?: string; endVerse?: string } };
+export type ResolvedReading = { id: string; label: string; tradition: string; href: string; parts: { work: string; book: string; chapter: number; verse?: string; endVerse?: string } };
 export type ResolvedDay = Omit<Day, "readings" | "article"> & { readings: ResolvedReading[]; article?: { title: string; href: string } };
 export type ResolvedPath = Omit<StudyPath, "weeks"> & { weeks: (Omit<Week, "days"> & { days: ResolvedDay[] })[] };
 
@@ -584,6 +585,7 @@ export function resolveReading(r: Reading): ResolvedReading | null {
   const anchor = vs[0];
   const last = vs.length > 1 ? vs[vs.length - 1] : undefined;
   return {
+    id: readingId(r),
     label,
     tradition: b.religion.name,
     href: readHref({ work: r.work, book: r.book, chapter: r.chapter }, undefined, anchor),
@@ -594,6 +596,20 @@ export function resolveReading(r: Reading): ResolvedReading | null {
 type ArticleMeta = { slug: string; title: string; status: string };
 const PUBLISHED = new Map((articleIndex as ArticleMeta[]).filter((a) => a.status === "published").map((a) => [a.slug, a.title]));
 
+/**
+ * A day's readings as the site shows them: the ones that resolve (a book gone missing is left out). The day page
+ * (through resolvedPaths), the reader's bar and the lab's Today page all count readings with this, so "1 of 2" agrees.
+ */
+export function resolveReadings(readings: Reading[]): ResolvedReading[] {
+  return readings.map(resolveReading).filter((x): x is ResolvedReading => !!x);
+}
+
+/** The reading ids of week w, day d of a path, in order (for the read marks: study-path-progress.ts). */
+export function dayReadingIds(pathId: string, w: number, d: number): string[] | null {
+  const day = STUDY_PATHS.find((p) => p.id === pathId)?.weeks[w]?.days[d];
+  return day ? resolveReadings(day.readings).map((r) => r.id) : null;
+}
+
 export function resolvedPaths(): ResolvedPath[] {
   return STUDY_PATHS.map((p) => ({
     ...p,
@@ -603,7 +619,7 @@ export function resolvedPaths(): ResolvedPath[] {
         const title = article ? PUBLISHED.get(article) : undefined;
         return {
           ...d,
-          readings: readings.map(resolveReading).filter((x): x is ResolvedReading => !!x),
+          readings: resolveReadings(readings),
           ...(article && title ? { article: { title, href: `/articles/${article}` } } : {}),
         };
       }),

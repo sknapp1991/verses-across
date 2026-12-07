@@ -35,6 +35,7 @@ import {
   setActive,
   updatePaths,
   stateOf,
+  migrateStoredReadMarks,
   readingsPrompt,
   readingsRead,
   withDayDone,
@@ -109,7 +110,7 @@ function DayView({
   st: PathState;
   onTick: () => void;
   onNote: (text: string) => void;
-  onRead: (i: number, on: boolean) => void;
+  onRead: (readingId: string, on: boolean) => void;
   go: (w: number, d: number) => void;
   back: () => void;
   now: number;
@@ -120,9 +121,10 @@ function DayView({
   const ahead = t.started && n > (t.today ?? t.due) ? whenText(st, n, now) : null;
   const after = st.done[dayKey(w, d)] ? afterDone(path, st, n, now) : null;
   const day: ResolvedDay = path.weeks[w].days[d];
-  const read = readingsRead(st, w, d, day.readings.length);
+  const ids = day.readings.map((r) => r.id);
+  const read = readingsRead(st, w, d, ids);
   // every reading read, the day not ticked yet: a gentle prompt (never ticked for you: the question still gets its turn)
-  const prompt = readingsPrompt(st, w, d, day.readings.length);
+  const prompt = readingsPrompt(st, w, d, ids);
   const k = dayKey(w, d);
   const done = !!st.done[k];
   const flat = path.weeks.flatMap((wk, wi) => wk.days.map((_, di) => ({ w: wi, d: di })));
@@ -157,7 +159,7 @@ function DayView({
           {day.readings.map((r, i) => (
             <li key={r.href} className="flex items-center gap-3">
               {/* the same tick as the weekly view: marked when opened from here (the reader's bar), or by hand */}
-              <Tick on={read[i]} onClick={() => onRead(i, !read[i])} label={read[i] ? `Mark reading ${i + 1} as not read` : `Mark reading ${i + 1} as read`} />
+              <Tick on={read[i]} onClick={() => onRead(r.id, !read[i])} label={read[i] ? `Mark reading ${i + 1} as not read` : `Mark reading ${i + 1} as read`} />
               {/* hover (or a first tap on a phone) shows the passage in a card; a click opens it */}
               <RefLink r={foundRef(r.parts, r.label)} query={pathDayQuery(path.id, dayNumber(path, w, d))} className="block min-w-0 flex-1 rounded-xl border border-line bg-panel px-4 py-3 hover:bg-raised">
                 <span className="block font-medium text-ink">{r.label}</span>
@@ -466,6 +468,8 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
   useEffect(() => {
     // Here on the Study paths page: the reader's bar no longer follows a day (a reading opened from here sets it again).
     setActive(null);
+    // read marks kept by position on Dec 7 (a few hours): moved to reading ids, once, with these days' readings
+    migrateStoredReadMarks((pid, w, d) => paths.find((x) => x.id === pid)?.weeks[w]?.days[d]?.readings.map((r) => r.id) ?? null);
     let s = loadPaths();
     // Back from the reader's Study path bar: /study-paths?path=<id>&day=<n>[&view=day]. Read from the address here,
     // after hydration (no useSearchParams: this page is built ahead of time), then taken out of the address.
@@ -591,7 +595,7 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
             st={stOf(path.id)}
             onTick={() => update((s) => withDayDone(s, path.id, openDay.w, openDay.d, !stateOf(s, path.id).done[dayKey(openDay.w, openDay.d)]))}
             onNote={(text) => setPath(path.id, (st) => ({ ...st, notes: { ...st.notes, [dayKey(openDay.w, openDay.d)]: text } }))}
-            onRead={(i, on) => update((s) => withReadingRead(s, path.id, openDay.w, openDay.d, i, on))}
+            onRead={(id, on) => update((s) => withReadingRead(s, path.id, openDay.w, openDay.d, id, on))}
             go={goDay}
             now={now}
             back={() => {

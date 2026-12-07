@@ -59,8 +59,15 @@ const restBehind = T.studyPathsToday({ paths: { creation: { start: iso(at(2026, 
 check("Saturday with days to catch up: still done for today, catch-up from day 2", [restBehind.done, restBehind.catchUp, restBehind.href], [true, 4, "/study-paths?path=creation&day=2&view=day"]);
 check("nothing started: nothing listed", T.studyPathsToday({ paths: {} }, STUDY_PATHS, now).length, 0);
 // "1 of 2 readings": today's day's read marks
-const twoReadings = STUDY_PATHS[0].weeks[0].days[0].readings.length;
-const withMarks = { paths: { creation: { start: iso(at(2026, 12, 7, 9)), done: {}, notes: {}, read: { "0-0:0": true } } } };
+// (counted as the day page and the bar count them: the readings that resolve, marks by reading id)
+const { dayReadingIds, resolveReadings } = await import("../src/lib/study-paths");
+const day1 = dayReadingIds("creation", 0, 0)!;
+const twoReadings = resolveReadings(STUDY_PATHS[0].weeks[0].days[0].readings).length;
+check("Today counts the same readings as the day page", day1.length, twoReadings);
+// a reading whose book is missing isn't counted (as on the day page)
+const fake = { ...STUDY_PATHS[0], id: "fake", weeks: [{ ...STUDY_PATHS[0].weeks[0], days: [{ ...STUDY_PATHS[0].weeks[0].days[0], readings: [...STUDY_PATHS[0].weeks[0].days[0].readings, { work: "bible", book: "no-such-book", chapter: 1 }] }] }] };
+check("a reading that doesn't resolve isn't counted", T.studyPathsToday({ paths: { fake: { start: iso(at(2026, 12, 7, 9)), done: {}, notes: {} } } }, [fake], now)[0].readings, { read: 0, total: twoReadings });
+const withMarks = { paths: { creation: { start: iso(at(2026, 12, 7, 9)), done: {}, notes: {}, read: { [`0-0:${day1[0]}`]: true } } } };
 check("readings progress", T.studyPathsToday(withMarks, STUDY_PATHS, now)[0].readings, { read: 1, total: twoReadings });
 check("old record: 0 read", T.studyPathsToday({ paths: { creation: { start: iso(at(2026, 12, 7, 9)), done: {}, notes: {} } } }, STUDY_PATHS, now)[0].readings, { read: 0, total: twoReadings });
 check("rest day: no readings line", rest.readings, null);
