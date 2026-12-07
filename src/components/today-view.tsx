@@ -207,6 +207,11 @@ export function TodayView() {
                       ) : (
                         <span className="block text-muted">Nothing due today</span>
                       )}
+                      {day !== null && p.readings && p.readings.total > 0 && !p.done && (
+                        <span className="block text-xs text-muted">
+                          {p.readings.read} of {p.readings.total} {p.readings.total === 1 ? "reading" : "readings"}
+                        </span>
+                      )}
                       {p.upNext && (
                         <span className="block text-xs text-muted">
                           Next: Day {p.upNext.day}, {p.upNext.when}

@@ -18,7 +18,14 @@
 import { addWeekdays, dayIndex, dayStart, isWeekend, longDay, onOrNextWeekday, weekdaysFromTo } from "./local-day";
 
 /** `start`: where the schedule runs from; `started`: the first start, kept by Restart from today (shown as "Started"). */
-export type PathState = { start?: string; started?: string; done: Record<string, boolean>; notes: Record<string, string> };
+export type PathState = {
+  start?: string;
+  started?: string;
+  done: Record<string, boolean>;
+  notes: Record<string, string>;
+  /** each reading of a day read (readKey: "w-d:i"); added Dec 7, so older records have none (stateOf gives {}) */
+  read?: Record<string, boolean>;
+};
 export type Saved = { open?: string; paths: Record<string, PathState> };
 /** Just the shape these functions need (a raw StudyPath or a ResolvedPath). */
 export type PathShape = { weeks: { days: unknown[] }[] };
@@ -82,7 +89,7 @@ const rec = <T>(x: unknown): Record<string, T> => (x && typeof x === "object" &&
 export function stateOf(s: Saved, id: string): PathState {
   const st = rec<PathState | undefined>(s.paths)[id];
   if (!st || typeof st !== "object") return EMPTY;
-  return { ...st, done: rec<boolean>(st.done), notes: rec<string>(st.notes) };
+  return { ...st, done: rec<boolean>(st.done), notes: rec<string>(st.notes), read: rec<boolean>(st.read) };
 }
 
 /**
@@ -167,6 +174,43 @@ export function markDayDone(id: string, p: PathShape, n: number, done = true, no
   const at = dayAt(p, n);
   if (!at) return null;
   return updatePaths((s) => withDayDone(s, id, at.w, at.d, done, now));
+}
+
+/* ---------------- each reading of a day read (my brother, fc612d6f: ticks beside the readings too) ---------------- */
+
+/** The key of reading i (0-based) of week w, day d. */
+export const readKey = (w: number, d: number, i: number) => `${dayKey(w, d)}:${i}`;
+
+/** The record with reading i of that day marked read (or not). The path's start date is left as it is. */
+export function withReadingRead(s: Saved, id: string, w: number, d: number, i: number, on: boolean): Saved {
+  const st = stateOf(s, id);
+  const read = { ...st.read };
+  if (on) read[readKey(w, d, i)] = true;
+  else delete read[readKey(w, d, i)];
+  return { ...s, paths: { ...s.paths, [id]: { ...st, read } } };
+}
+
+/** Mark reading i of day n read (opened from the path, or ticked by hand), in the saved record. Null if no such day. */
+export function markReadingRead(id: string, p: PathShape, n: number, i: number, on = true): Saved | null {
+  const at = dayAt(p, n);
+  if (!at || !Number.isInteger(i) || i < 0) return null;
+  return updatePaths((s) => withReadingRead(s, id, at.w, at.d, i, on));
+}
+
+/** Which of a day's `count` readings are read. */
+export function readingsRead(st: PathState, w: number, d: number, count: number): boolean[] {
+  const read = st.read ?? {};
+  const out: boolean[] = [];
+  for (let i = 0; i < count; i++) out.push(!!read[readKey(w, d, i)]);
+  return out;
+}
+
+/**
+ * The gentle prompt: every reading of the day read, but the day not ticked done ("All readings done · Mark day N
+ * done"). Never ticked for the reader, so the day's question still gets its chance.
+ */
+export function readingsPrompt(st: PathState, w: number, d: number, count: number): boolean {
+  return count > 0 && !st.done[dayKey(w, d)] && readingsRead(st, w, d, count).every(Boolean);
 }
 
 /* ---------------- the schedule: which day is today's ---------------- */

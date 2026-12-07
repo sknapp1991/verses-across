@@ -303,5 +303,59 @@ const bar = (await import("node:fs")).readFileSync(new URL("../src/components/st
 check("the bar's Back link uses the day page", /href=\{pathPageHref\(path\.id, n, true\)\}[^>]*>\s*Back to the path/.test(bar), true);
 check("no list-view Back left in the bar", /pathPageHref\(path\.id, n\)/.test(bar), false);
 
+/* ---- read marks on each of a day's readings (fc612d6f, Dec 7) ---- */
+local.clear();
+// old records (no `read`): nothing read, and nothing breaks
+local.setItem(P.KEY, JSON.stringify({ paths: { creation: { start: "2026-12-01T00:00:00.000Z", done: { "0-0": true }, notes: { "0-0": "kept" } } } }));
+const old = P.stateOf(P.loadPaths(), "creation");
+check("old record: no marks", [old.read, P.readingsRead(old, 0, 3, 2)], [{}, [false, false]]);
+check("old record: no prompt", P.readingsPrompt(old, 0, 3, 2), false);
+// persistence: written through the shared store, kept with the path, beside its ticks and answers
+const before = events.length;
+P.markReadingRead("creation", path, 4, 1);
+const saved1 = JSON.parse(local.getItem(P.KEY)!);
+check("mark saved in study-paths:v1", saved1.paths.creation.read, { "0-3:1": true });
+check("ticks, answers and start kept", [saved1.paths.creation.done, saved1.paths.creation.notes, saved1.paths.creation.start], [{ "0-0": true }, { "0-0": "kept" }, "2026-12-01T00:00:00.000Z"]);
+check("pages told", events.length > before && events[events.length - 1] === P.PATHS_EVENT, true);
+check("read back", P.readingsRead(P.stateOf(P.loadPaths(), "creation"), 0, 3, 2), [false, true]);
+P.markReadingRead("creation", path, 4, 1, false);
+check("untick by hand", P.loadPaths().paths.creation.read, {});
+check("no such day: nothing", [P.markReadingRead("creation", path, 21, 0), P.markReadingRead("creation", path, 1, -1)], [null, null]);
+// a later write elsewhere doesn't lose a mark (every write starts from the saved record)
+P.markReadingRead("creation", path, 4, 0);
+P.markDayDone("creation", path, 2);
+check("a day tick keeps the marks", P.loadPaths().paths.creation.read, { "0-3:0": true });
+// a reading marked doesn't start a path
+local.clear();
+P.markReadingRead("word", path, 1, 0);
+check("a read mark alone doesn't start the path", P.loadPaths().paths.word.start, undefined);
+
+// 1-, 2- and 3-reading days, and the prompt (all read, the day not ticked; never ticked for you)
+const dayN = (k: number) => {
+  for (const p of STUDY_PATHS)
+    for (let n = 1; n <= P.dayCount(p); n++) {
+      const a = P.dayAt(p, n)!;
+      if (p.weeks[a.w].days[a.d].readings.length === k) return { p, n, a };
+    }
+  return null;
+};
+for (const k of [1, 2, 3]) {
+  const f = dayN(k);
+  if (!f) { check(`a ${k}-reading day exists`, false, true); continue; }
+  local.clear();
+  const S = () => P.stateOf(P.loadPaths(), f.p.id);
+  for (let i = 0; i < k - 1; i++) P.markReadingRead(f.p.id, f.p, f.n, i);
+  check(`${k}-reading day: ${k - 1} read, no prompt`, [P.readingsRead(S(), f.a.w, f.a.d, k).filter(Boolean).length, P.readingsPrompt(S(), f.a.w, f.a.d, k)], [k - 1, false]);
+  P.markReadingRead(f.p.id, f.p, f.n, k - 1);
+  check(`${k}-reading day: all read, prompt shown`, [P.readingsRead(S(), f.a.w, f.a.d, k).every(Boolean), P.readingsPrompt(S(), f.a.w, f.a.d, k)], [true, true]);
+  check(`${k}-reading day: not ticked for you`, !!S().done[P.dayKey(f.a.w, f.a.d)], false);
+  P.markDayDone(f.p.id, f.p, f.n);
+  check(`${k}-reading day: ticked done, prompt gone`, P.readingsPrompt(S(), f.a.w, f.a.d, k), false);
+}
+check("no readings: no prompt", P.readingsPrompt({ done: {}, notes: {}, read: {} }, 0, 0, 0), false);
+// the bar uses these marks for its steps (not the tab's own list)
+check("bar reads the saved marks", /readingsRead\(st, at\.w, at\.d, readings\.length\)/.test(bar) && /markReadingRead\(path\.id, path, aDay, here\)/.test(bar), true);
+check("bar shows the prompt wording", bar.includes("All readings done · Mark day ${n} done"), true);
+
 console.log(`${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

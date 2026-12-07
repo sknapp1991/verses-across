@@ -13,7 +13,7 @@
 import { chapterTitle, findBook, type BookRef } from "./catalog";
 import { planStanding, type PlanDef } from "./plans";
 import { addDays, dayIndex, shortDay } from "./local-day";
-import { dayCount, pathPageHref, REST_LINE, stateOf, todayOf, whenLabel, type Saved } from "./study-path-progress";
+import { dayAt, dayCount, pathPageHref, readingsRead, REST_LINE, stateOf, todayOf, whenLabel, type PathState, type Saved } from "./study-path-progress";
 import type { StudyPath } from "./study-paths";
 import type { StudyItem } from "./storage";
 
@@ -37,6 +37,8 @@ export type PathToday = {
   /** today's day and its title (null on a rest day) */
   day: number | null;
   title: string;
+  /** today's day's readings: how many are read ("1 of 2 readings"; null on a rest day) */
+  readings: { read: number; total: number } | null;
   /** done for today (study-path-progress.ts todayOf: today's day ticked, or nothing due) */
   done: boolean;
   /** earlier days not done yet, and the first of them */
@@ -57,6 +59,14 @@ const dayTitle = (p: StudyPath, n: number) => {
   return "";
 };
 
+/** How many of day n's readings are read (the read marks the day page and the reader's bar keep). */
+function readingCount(p: StudyPath, st: PathState, n: number): { read: number; total: number } | null {
+  const at = dayAt(p, n);
+  if (!at) return null;
+  const total = p.weeks[at.w].days[at.d].readings.length;
+  return { read: readingsRead(st, at.w, at.d, total).filter(Boolean).length, total };
+}
+
 /** The paths started and not finished, each with today's day (or a rest day). */
 export function studyPathsToday(saved: Saved, paths: StudyPath[], now = Date.now(), locale?: string): PathToday[] {
   const out: PathToday[] = [];
@@ -72,6 +82,7 @@ export function studyPathsToday(saved: Saved, paths: StudyPath[], now = Date.now
       rest: t.rest,
       day: t.today,
       title: t.today !== null ? dayTitle(p, t.today) : "",
+      readings: t.today !== null ? readingCount(p, st, t.today) : null,
       done: t.doneForToday,
       catchUp: t.catchUp.length,
       catchUpFrom: t.catchUp.length ? t.catchUp[0] : null,

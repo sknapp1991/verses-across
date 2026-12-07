@@ -35,7 +35,10 @@ import {
   setActive,
   updatePaths,
   stateOf,
+  readingsPrompt,
+  readingsRead,
   withDayDone,
+  withReadingRead,
   type PathState,
   type Saved,
   type WeekDay,
@@ -95,6 +98,7 @@ function DayView({
   st,
   onTick,
   onNote,
+  onRead,
   go,
   back,
   now,
@@ -105,6 +109,7 @@ function DayView({
   st: PathState;
   onTick: () => void;
   onNote: (text: string) => void;
+  onRead: (i: number, on: boolean) => void;
   go: (w: number, d: number) => void;
   back: () => void;
   now: number;
@@ -115,6 +120,9 @@ function DayView({
   const ahead = t.started && n > (t.today ?? t.due) ? whenText(st, n, now) : null;
   const after = st.done[dayKey(w, d)] ? afterDone(path, st, n, now) : null;
   const day: ResolvedDay = path.weeks[w].days[d];
+  const read = readingsRead(st, w, d, day.readings.length);
+  // every reading read, the day not ticked yet: a gentle prompt (never ticked for you: the question still gets its turn)
+  const prompt = readingsPrompt(st, w, d, day.readings.length);
   const k = dayKey(w, d);
   const done = !!st.done[k];
   const flat = path.weeks.flatMap((wk, wi) => wk.days.map((_, di) => ({ w: wi, d: di })));
@@ -137,14 +145,26 @@ function DayView({
       </header>
 
       <section className="space-y-2">
-        <h3 className="text-sm font-semibold text-ink">Read</h3>
+        <h3 className="text-sm font-semibold text-ink">
+          Read
+          {day.readings.length > 1 && (
+            <span className="ml-2 font-normal text-muted">
+              {read.filter(Boolean).length} of {day.readings.length} read
+            </span>
+          )}
+        </h3>
         <ul className="space-y-2">
-          {day.readings.map((r) => (
-            <li key={r.href}>
+          {day.readings.map((r, i) => (
+            <li key={r.href} className="flex items-center gap-3">
+              {/* the same tick as the weekly view: marked when opened from here (the reader's bar), or by hand */}
+              <Tick on={read[i]} onClick={() => onRead(i, !read[i])} label={read[i] ? `Mark reading ${i + 1} as not read` : `Mark reading ${i + 1} as read`} />
               {/* hover (or a first tap on a phone) shows the passage in a card; a click opens it */}
-              <RefLink r={foundRef(r.parts, r.label)} query={pathDayQuery(path.id, dayNumber(path, w, d))} className="block rounded-xl border border-line bg-panel px-4 py-3 hover:bg-raised">
+              <RefLink r={foundRef(r.parts, r.label)} query={pathDayQuery(path.id, dayNumber(path, w, d))} className="block min-w-0 flex-1 rounded-xl border border-line bg-panel px-4 py-3 hover:bg-raised">
                 <span className="block font-medium text-ink">{r.label}</span>
-                <span className="block text-xs text-muted">{r.tradition}</span>
+                <span className="block text-xs text-muted">
+                  {r.tradition}
+                  {read[i] && " · read"}
+                </span>
               </RefLink>
             </li>
           ))}
@@ -180,6 +200,19 @@ function DayView({
         <p className="text-xs text-faint">Your answer stays private: it is kept only on this device and never sent anywhere.</p>
       </section>
 
+      {prompt && (
+        <p aria-live="polite" className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl bg-accent-soft px-4 py-2 text-sm text-ink">
+          <span>
+            <span aria-hidden className="mr-1 text-accent">
+              ✓
+            </span>
+            All readings done ·
+          </span>
+          <button type="button" onClick={onTick} className="min-h-9 font-semibold text-accent underline-offset-2 hover:underline">
+            Mark day {n} done
+          </button>
+        </p>
+      )}
       <button
         type="button"
         onClick={onTick}
@@ -558,6 +591,7 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
             st={stOf(path.id)}
             onTick={() => update((s) => withDayDone(s, path.id, openDay.w, openDay.d, !stateOf(s, path.id).done[dayKey(openDay.w, openDay.d)]))}
             onNote={(text) => setPath(path.id, (st) => ({ ...st, notes: { ...st.notes, [dayKey(openDay.w, openDay.d)]: text } }))}
+            onRead={(i, on) => update((s) => withReadingRead(s, path.id, openDay.w, openDay.d, i, on))}
             go={goDay}
             now={now}
             back={() => {

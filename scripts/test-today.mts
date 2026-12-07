@@ -58,6 +58,12 @@ check("the rest line", T.REST_LINE, "Rest day: nothing due (catch up or read ahe
 const restBehind = T.studyPathsToday({ paths: { creation: { start: iso(at(2026, 12, 7, 9)), done: doneMap(["0-0"]), notes: {} } } }, STUDY_PATHS, sat, "en-US")[0];
 check("Saturday with days to catch up: still done for today, catch-up from day 2", [restBehind.done, restBehind.catchUp, restBehind.href], [true, 4, "/study-paths?path=creation&day=2&view=day"]);
 check("nothing started: nothing listed", T.studyPathsToday({ paths: {} }, STUDY_PATHS, now).length, 0);
+// "1 of 2 readings": today's day's read marks
+const twoReadings = STUDY_PATHS[0].weeks[0].days[0].readings.length;
+const withMarks = { paths: { creation: { start: iso(at(2026, 12, 7, 9)), done: {}, notes: {}, read: { "0-0:0": true } } } };
+check("readings progress", T.studyPathsToday(withMarks, STUDY_PATHS, now)[0].readings, { read: 1, total: twoReadings });
+check("old record: 0 read", T.studyPathsToday({ paths: { creation: { start: iso(at(2026, 12, 7, 9)), done: {}, notes: {} } } }, STUDY_PATHS, now)[0].readings, { read: 0, total: twoReadings });
+check("rest day: no readings line", rest.readings, null);
 
 /* ---- reading plans (their own daily rule) ---- */
 const ch = (n: number): BookRef => ({ work: "bible", book: "psa", chapter: n });

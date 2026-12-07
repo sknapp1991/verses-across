@@ -25,7 +25,10 @@ import {
   dayCount,
   dayKey,
   markDayDone,
-  parseActiveFull,
+  parseActive,
+  markReadingRead,
+  readingsPrompt,
+  readingsRead,
   readingSteps,
   parsePathDay,
   parseSaved,
@@ -73,8 +76,7 @@ export function StudyPathBar({ bookRef }: { bookRef: BookRef }) {
     }
   }, [chapterId]);
 
-  const activeFull = parseActiveFull(useSyncExternalStore(onActive, readActiveRaw, none));
-  const active = activeFull ? { path: activeFull.path, day: activeFull.day } : null;
+  const active = parseActive(useSyncExternalStore(onActive, readActiveRaw, none));
   const savedRaw = useSyncExternalStore(onSaved, readSavedRaw, none);
   const [data, setData] = useState<Loaded | null>(null);
   const now = useNow();
@@ -98,19 +100,22 @@ export function StudyPathBar({ bookRef }: { bookRef: BookRef }) {
   // (two or three readings: cheap enough to resolve on each render)
   const readings = path && at && data ? path.weeks[at.w].days[at.d].readings.map(data.resolve).filter((r): r is ResolvedReading => !!r) : [];
   const here = readings.findIndex((r) => r.parts.work === bookRef.work && r.parts.book === bookRef.book && r.parts.chapter === bookRef.chapter);
-  // the readings of the day opened in this tab get a tick in the steps
-  const seen = activeFull?.seen ?? [];
-  const seenHere = here < 0 || seen.indexOf(here) >= 0;
-  const aPath = active?.path ?? null;
+  // each reading's read mark, kept with the path (study-paths:v1, the same ticks the day page shows): a reading
+  // opened from the path is marked read here
+  const st = stateOf(parseSaved(savedRaw), active?.path ?? "");
+  const read = at ? readingsRead(st, at.w, at.d, readings.length) : [];
+  const readHere = here < 0 || !!read[here];
   const aDay = active?.day ?? 0;
   useEffect(() => {
-    if (!seenHere && aPath) setActive({ path: aPath, day: aDay }, undefined, here);
-  }, [seenHere, aPath, aDay, here]);
+    if (!readHere && path) markReadingRead(path.id, path, aDay, here);
+  }, [readHere, path, aDay, here]);
   if (!active || !path || !at || !data) return null;
 
   const n = active.day;
   const total = dayCount(path);
-  const st = stateOf(parseSaved(savedRaw), path.id);
+  const seen = read.flatMap((on, i) => (on ? [i] : []));
+  // every reading read, the day not ticked: a gentle prompt (never ticked for the reader: the question comes first)
+  const prompt = readingsPrompt(st, at.w, at.d, readings.length);
   const done = !!st.done[dayKey(at.w, at.d)];
   // after the tick: "Day 4 done. Day 5 is for tomorrow" + Read ahead, or Next when that day is already due (catching up)
   const after = afterDone(path, st, n, now);
@@ -162,12 +167,12 @@ export function StudyPathBar({ bookRef }: { bookRef: BookRef }) {
             <button
               type="button"
               onClick={() => markDayDone(path.id, path, n, true)}
-              className={`${btn} ${steps.next === null ? "bg-accent text-accent-ink hover:opacity-90" : "border border-line bg-panel text-ink hover:bg-raised"}`}
+              className={`${btn} ${steps.next === null || prompt ? "bg-accent text-accent-ink hover:opacity-90" : "border border-line bg-panel text-ink hover:bg-raised"}`}
             >
               <span aria-hidden className="mr-1">
                 ✓
               </span>
-              Mark day {n} done
+              {prompt ? `All readings done · Mark day ${n} done` : `Mark day ${n} done`}
             </button>
           )}
           {/* back to this day's own page (done or not), not the path's list (my brother, fc612d6f) */}
@@ -205,7 +210,7 @@ export function StudyPathBar({ bookRef }: { bookRef: BookRef }) {
                   href={stepHref(x.i)}
                   scroll={false}
                   aria-current={x.here ? "step" : undefined}
-                  aria-label={`Reading ${x.i + 1} of ${readings.length}: ${readings[x.i].label}${x.seen && !x.here ? " (opened)" : ""}`}
+                  aria-label={`Reading ${x.i + 1} of ${readings.length}: ${readings[x.i].label}${x.seen && !x.here ? " (read)" : ""}`}
                   title={readings[x.i].label}
                   className={`relative flex h-8 w-8 items-center justify-center rounded-full border text-sm font-semibold ${
                     x.here ? "border-accent bg-accent text-accent-ink" : x.seen ? "border-accent bg-panel text-accent" : "border-line bg-panel text-ink hover:bg-raised"
