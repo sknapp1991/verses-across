@@ -4,54 +4,40 @@
  * traditions. A path shows its weeks and days with ticks, a progress bar, "Start this path" (keeps the start date)
  * and "Today" (the first day not done yet). A day shows its readings (links into the reader), a short note on why
  * they sit together, one reflection question with a private answer box, and a "Done" tick. Each week has a folded
- * question for a study group. Everything you do here is kept only on this device (localStorage).
- * The course content is in src/lib/study-paths.ts.
+ * question for a study group. Everything you do here is kept only on this device (localStorage, through
+ * src/lib/study-path-progress.ts, which the reader's Study path bar uses too). The course content is in src/lib/study-paths.ts.
+ *
+ * A reading opened from a day carries ?path=<id>&day=<n>, so the reader shows a bar to tick the day done and come
+ * back (study-path-bar.tsx, my brother's ticket fc612d6f). Coming back (/study-paths?path=<id>&day=<n>) opens that
+ * path and scrolls to the next day not done, highlighted; with &view=day it opens day n itself.
  */
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { ResolvedDay, ResolvedPath } from "@/lib/study-paths";
+import {
+  dayAt,
+  dayCount,
+  dayKey,
+  dayNumber,
+  doneCount,
+  EMPTY,
+  firstOpen,
+  focusAfter,
+  loadPaths,
+  parsePathDay,
+  pathDayQuery,
+  savePaths,
+  setActive,
+  stateOf,
+  withDayDone,
+  type PathState,
+  type Saved,
+  type WeekDay,
+} from "@/lib/study-path-progress";
 import { LabTopBar } from "./lab-top-bar";
 import { foundRef, RefLink, RefText } from "./ref-link";
 
-type PathState = { start?: string; done: Record<string, boolean>; notes: Record<string, string> };
-type Saved = { open?: string; paths: Record<string, PathState> };
-
-const KEY = "study-paths:v1";
-const EMPTY: PathState = { done: {}, notes: {} };
-const dayKey = (w: number, d: number) => `${w}-${d}`;
-
-function load(): Saved {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) {
-      const s = JSON.parse(raw) as Saved;
-      if (s && typeof s === "object" && s.paths) return s;
-    }
-  } catch {
-    /* (private window or blocked storage: start fresh) */
-  }
-  return { paths: {} };
-}
-
-function save(s: Saved) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(s));
-  } catch {
-    /* (not saved: the page still works for this visit) */
-  }
-}
-
-const dayCount = (p: ResolvedPath) => p.weeks.reduce((n, w) => n + w.days.length, 0);
-const doneCount = (p: ResolvedPath, st: PathState) =>
-  p.weeks.reduce((n, w, wi) => n + w.days.filter((_, di) => st.done[dayKey(wi, di)]).length, 0);
-
-/** The first day not yet done (or the last day when all are done). */
-function firstOpen(p: ResolvedPath, st: PathState): { w: number; d: number } {
-  for (let wi = 0; wi < p.weeks.length; wi++)
-    for (let di = 0; di < p.weeks[wi].days.length; di++) if (!st.done[dayKey(wi, di)]) return { w: wi, d: di };
-  const w = p.weeks.length - 1;
-  return { w, d: p.weeks[w].days.length - 1 };
-}
+const toKey = (at: WeekDay | null) => (at ? dayKey(at.w, at.d) : null);
 
 function niceDate(iso?: string) {
   if (!iso) return "";
@@ -133,11 +119,20 @@ function DayView({
 
       <section className="space-y-2">
         <h3 className="text-sm font-semibold text-ink">Read</h3>
-        <ul className="space-y-2">
+        {/* Opening a reading (its link, or the passage card's link, which is inside this list in React's tree): the
+            reader's Study path bar follows this day. The link's ?path=&day= says the same; this is for the moment
+            the reader starts before the address bar has changed. */}
+        <ul
+          className="space-y-2"
+          onClickCapture={(e) => {
+            const a = (e.target as Element).closest?.("a[href]");
+            if (a && /^\/read\//.test(a.getAttribute("href") ?? "") && /[?&]path=/.test(a.getAttribute("href") ?? "")) setActive({ path: path.id, day: dayNumber(path, w, d) });
+          }}
+        >
           {day.readings.map((r) => (
             <li key={r.href}>
               {/* hover (or a first tap on a phone) shows the passage in a card; a click opens it */}
-              <RefLink r={foundRef(r.parts, r.label)} className="block rounded-xl border border-line bg-panel px-4 py-3 hover:bg-raised">
+              <RefLink r={foundRef(r.parts, r.label)} query={pathDayQuery(path.id, dayNumber(path, w, d))} className="block rounded-xl border border-line bg-panel px-4 py-3 hover:bg-raised">
                 <span className="block font-medium text-ink">{r.label}</span>
                 <span className="block text-xs text-muted">{r.tradition}</span>
               </RefLink>
@@ -216,6 +211,7 @@ function PathView({
   onTick,
   open,
   back,
+  focus,
 }: {
   path: ResolvedPath;
   st: PathState;
@@ -224,10 +220,17 @@ function PathView({
   onTick: (w: number, d: number) => void;
   open: (w: number, d: number) => void;
   back: () => void;
+  /** Back from the reader: the day to scroll to and highlight ("w-d"). */
+  focus: string | null;
 }) {
   const total = dayCount(path);
   const done = doneCount(path, st);
   const today = firstOpen(path, st);
+  const focusRow = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    // (block "center": Safari 15.6 knows the options form; no smooth scrolling, so it lands at once)
+    if (focus) focusRow.current?.scrollIntoView({ block: "center" });
+  }, [focus]);
   return (
     <article className="space-y-5">
       <button type="button" onClick={back} className="text-sm text-accent hover:underline">
@@ -268,8 +271,14 @@ function PathView({
             {wk.days.map((day, di) => {
               const k = dayKey(wi, di);
               const isToday = !!st.start && today.w === wi && today.d === di && !st.done[k];
+              const lit = focus === k;
               return (
-                <li key={k} className="flex items-center gap-3 px-3 py-2">
+                <li
+                  key={k}
+                  ref={lit ? focusRow : undefined}
+                  aria-current={lit ? "step" : undefined}
+                  className={`flex items-center gap-3 px-3 py-2 ${lit ? "bg-accent-soft ring-2 ring-inset ring-accent" : ""}`}
+                >
                   <Tick on={!!st.done[k]} onClick={() => onTick(wi, di)} label={st.done[k] ? "Mark as not done" : "Mark as done"} />
                   <button type="button" onClick={() => open(wi, di)} className="min-w-0 flex-1 py-1 text-left">
                     <span className="block text-xs text-faint">
@@ -306,20 +315,42 @@ function PathView({
 export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
   const [saved, setSaved] = useState<Saved>({ paths: {} });
   const [openPath, setOpenPath] = useState<string | null>(null);
-  const [openDay, setOpenDay] = useState<{ w: number; d: number } | null>(null);
+  const [openDay, setOpenDay] = useState<WeekDay | null>(null);
+  const [focus, setFocus] = useState<string | null>(null);
   const mainRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const s = load();
+    let s = loadPaths();
+    // Back from the reader's Study path bar: /study-paths?path=<id>&day=<n>[&view=day]. Read from the address here,
+    // after hydration (no useSearchParams: this page is built ahead of time), then taken out of the address.
+    const back = parsePathDay(window.location.search);
+    const openIt = new URLSearchParams(window.location.search).get("view") === "day";
+    const p = back && paths.find((x) => x.id === back.path);
+    const at = p && back ? dayAt(p, back.day) : null;
+    if (back) {
+      try {
+        window.history.replaceState(window.history.state, "", window.location.pathname);
+      } catch {
+        /* (the address keeps its query: harmless) */
+      }
+    }
+    if (p && at) {
+      s = { ...s, open: p.id };
+      savePaths(s);
+    }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- this device's record is only readable after hydration
     setSaved(s);
-    if (s.open && paths.some((p) => p.id === s.open)) setOpenPath(s.open);
+    if (s.open && paths.some((x) => x.id === s.open)) setOpenPath(s.open);
+    if (p && at && back) {
+      if (openIt) setOpenDay(at);
+      else setFocus(toKey(focusAfter(p, s.paths[p.id] ?? EMPTY, back.day)));
+    }
   }, [paths]);
 
   const update = (fn: (s: Saved) => Saved) =>
     setSaved((old) => {
       const s = fn(old);
-      save(s);
+      savePaths(s);
       return s;
     });
 
@@ -333,11 +364,13 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
   const choosePath = (id: string | null) => {
     setOpenPath(id);
     setOpenDay(null);
+    setFocus(null);
     update((s) => ({ ...s, open: id ?? undefined }));
     toTop();
   };
   const goDay = (w: number, d: number) => {
     setOpenDay({ w, d });
+    setFocus(null);
     toTop();
   };
 
@@ -403,6 +436,7 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
             onTick={(w, d) => setPath(path.id, (st) => ({ ...st, done: { ...st.done, [dayKey(w, d)]: !st.done[dayKey(w, d)] } }))}
             open={goDay}
             back={() => choosePath(null)}
+            focus={focus}
           />
         )}
 
@@ -412,12 +446,7 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
             w={openDay.w}
             d={openDay.d}
             st={stOf(path.id)}
-            onTick={() =>
-              setPath(path.id, (st) => {
-                const k = dayKey(openDay.w, openDay.d);
-                return { ...st, start: st.start ?? new Date().toISOString(), done: { ...st.done, [k]: !st.done[k] } };
-              })
-            }
+            onTick={() => update((s) => withDayDone(s, path.id, openDay.w, openDay.d, !stateOf(s, path.id).done[dayKey(openDay.w, openDay.d)]))}
             onNote={(text) => setPath(path.id, (st) => ({ ...st, notes: { ...st.notes, [dayKey(openDay.w, openDay.d)]: text } }))}
             go={goDay}
             back={() => {

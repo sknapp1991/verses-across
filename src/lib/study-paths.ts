@@ -574,7 +574,7 @@ export type ResolvedPath = Omit<StudyPath, "weeks"> & { weeks: (Omit<Week, "days
 
 const COLON = new Set(["bible", "tanakh", "quran"]);
 
-function resolveReading(r: Reading): ResolvedReading | null {
+export function resolveReading(r: Reading): ResolvedReading | null {
   const b = findBook(r.work, r.book);
   if (!b || !b.chapters || r.chapter < 1 || r.chapter > b.chapters) return null; // (never shown if it went missing)
   const base = r.label ?? chapterTitle(b, r.chapter);

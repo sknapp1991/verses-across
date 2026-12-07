@@ -13,6 +13,7 @@ import { minimizeAi } from "@/lib/ai-chat";
 import { chapterTitle, DEFAULT_LOCATION, defaultVersionIds, findBook, getVersion, readHref } from "@/lib/catalog";
 import { fetchBook } from "@/lib/chapter-store";
 import { findRefs, type FoundRef } from "@/lib/refs";
+import { withQuery } from "@/lib/study-path-progress";
 import { useViewMode, WIDE_QUERY } from "@/lib/settings";
 import { toggleSaved, useSavedRefs } from "@/lib/article-study";
 import { getItem, toggle, useStudy } from "@/lib/study";
@@ -67,10 +68,10 @@ function readerAt(pathname: string | null) {
   return m ? { work: m[1], book: m[2], chapter: Number(m[3]) } : null;
 }
 /** A reference's address: in `only` when given; the reader's own versions for the work being read; else the defaults. */
-function refHref(r: FoundRef, only: string[] | undefined, readingWork: string, chapter = r.ref.chapter, withVerse = true) {
+function refHref(r: FoundRef, only: string[] | undefined, readingWork: string, chapter = r.ref.chapter, withVerse = true, query?: string) {
   const versions = only?.length ? only : r.ref.work === readingWork ? undefined : defaultVersionIds(r.ref.work);
   // "#v30-35": the reader puts verse 30 at the top and marks the whole passage.
-  return readHref({ ...r.ref, chapter }, versions, withVerse ? (r.verse && r.to ? `${r.verse}-${r.to}` : r.verse) : undefined);
+  return withQuery(readHref({ ...r.ref, chapter }, versions, withVerse ? (r.verse && r.to ? `${r.verse}-${r.to}` : r.verse) : undefined), query);
 }
 const isTouch = () => typeof window !== "undefined" && window.matchMedia("(hover: none)").matches;
 const isWide = () => typeof window === "undefined" || window.matchMedia(WIDE_QUERY).matches;
@@ -84,6 +85,8 @@ type LinkProps = {
   className?: string;
   /** What the link shows, when it isn't just the label (a study path's reading card). */
   children?: ReactNode;
+  /** More for the address (a study path's reading: "path=creation&day=3", so the reader shows the path bar). */
+  query?: string;
 };
 
 /**
@@ -94,11 +97,11 @@ type LinkProps = {
  * The link itself keeps its hooks few (pages have hundreds) and reads no search params, so static pages still
  * prerender; the card (RefCard), mounted only while open, reads the reader's versions and layout.
  */
-export const RefLink = memo(function RefLink({ r, target, versions: only, className, children }: LinkProps) {
+export const RefLink = memo(function RefLink({ r, target, versions: only, className, children, query }: LinkProps) {
   const router = useRouter();
   const here = readerAt(usePathname());
   const readingWork = here?.work ?? DEFAULT_LOCATION.work;
-  const href = refHref(r, only, readingWork);
+  const href = refHref(r, only, readingWork, r.ref.chapter, true, query);
   const sameChapter = !!here && r.ref.work === here.work && r.ref.book === here.book && r.ref.chapter === here.chapter;
   const [pos, setPos] = useState<Pos | null>(null);
   const id = useId();
@@ -261,7 +264,7 @@ export const RefLink = memo(function RefLink({ r, target, versions: only, classN
               pos={pos}
               cardRef={card}
               target={target}
-              hrefFor={(c) => (c === r.ref.chapter ? href : refHref(r, only, readingWork, c, false))}
+              hrefFor={(c) => (c === r.ref.chapter ? href : refHref(r, only, readingWork, c, false, query))}
               isHere={(c) => !!here && r.ref.work === here.work && r.ref.book === here.book && c === here.chapter}
               go={go}
               onMouseEnter={() => clearTimeout(timer.current)}

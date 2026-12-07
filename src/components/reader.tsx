@@ -52,6 +52,7 @@ import { ColoursNewsAtChapterEnd } from "./colours-news";
 import { FROM_HOME } from "./page-chrome";
 import { ShowNotesButton, VersionNote } from "./version-note";
 import { directoryHref } from "@/lib/directory";
+import { StudyPathBar } from "./study-path-bar";
 
 /** `shown`: the version whose text is in the column (the AI gap filler where it stands in for a missing book). */
 type Col = { version: Version; entry: ChapterEntry; retry: () => void; book: string; shown: Version };
@@ -674,6 +675,8 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
     <div className="absolute inset-0 flex flex-col">
     {/* Desktop: the chapter's name and the text settings stay at the top while the text scrolls. */}
     <ReaderToolbar title={title} subtitle={subtitle} bookRef={ref} versions={versions} prev={prev} next={next} />
+    {/* opened from a study path's day: tick the day done here, and get back to the path (study-path-bar.tsx) */}
+    <StudyPathBar bookRef={ref} />
     <div className="relative min-h-0 flex-1">
     {/* under the chapter's toolbar: how far through the chapter */}
     {allLoaded && <ReadingProgress scroller={scroller} end={chapterEnd} chapter={chapterId} versions={cols.length} />}
