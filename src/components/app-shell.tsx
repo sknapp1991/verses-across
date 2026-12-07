@@ -29,8 +29,8 @@ import { DayFilledBuzz } from "./day-buzz";
 import { useModeSync, useSimpleHides } from "@/lib/mode";
 import { pageColor, setThemeColor } from "@/lib/theme-color";
 import { applyCustomLook, colourEditorOpen } from "@/lib/custom-look";
-import { AI_DOCK_QUERY, useAiDockShowing } from "@/lib/ai-chat";
-import { usePrivate } from "@/lib/privacy";
+import { useAiDockLayout, useViewportWidth } from "@/lib/ai-dock";
+import { listFolds } from "@/lib/dock-layout";
 
 /*
  * Loaded when first shown, not with the page (docs/seo-plan.md 1.8, speed; Dec 3): the Search, My Study, Plans &
@@ -116,16 +116,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { xrefMode } = useSettings();
   // Room for the Library list, the reading and a side panel together (an upright iPad hasn't): with a panel open
   // on a narrower screen the list folds away and the ☰ button opens it as a drawer instead.
-  const roomy = useMediaQuery("(min-width: 1100px)", true);
   // The helper docked at the right (hub c86e65d7) takes room like a side panel. With it and another side panel both
-  // open, the list folds away unless the screen is very wide, so the reading keeps a usable width.
-  const aiDockShowing = useAiDockShowing();
-  const privateMode = usePrivate();
-  const dockWide = useMediaQuery(AI_DOCK_QUERY, false);
-  const aiDocked = wide && dockWide && aiDockShowing && !privateMode;
-  const veryRoomy = useMediaQuery("(min-width: 1500px)", false);
-  const sidePanel = tabs.length > 0 || xrefMode;
-  const listFolded = wide && ((!roomy && (sidePanel || aiDocked)) || (aiDocked && sidePanel && !veryRoomy));
+  // open, the list folds away unless the screen is very wide, so the reading keeps a usable width (dock-layout.ts,
+  // the same rule the helper's width is worked out from; ai-dock.ts says when it docks).
+  const vw = useViewportWidth();
+  const { dockedShowing: aiDocked } = useAiDockLayout();
+  const listFolded = wide && listFolds({ vw, sidePanel: tabs.length > 0 || xrefMode, aiDocked });
   // "/" opens search (desktop keyboard shortcut).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -329,6 +325,7 @@ function Dock() {
     <aside
       aria-label={split ? "Side panels" : PANEL_LABEL[active]}
       // Side by side never takes more than about half the screen, so the text keeps room to read.
+      // (dock-layout.ts sideDockWidth repeats this in px: the docked helper's width allows for it; change both.)
       style={{ width: cols > 1 ? `min(${each * cols}px, max(50vw, calc(100vw - 44rem)))` : `min(${each}px, 60vw)` }}
       className="relative flex shrink-0 flex-col border-l border-line bg-panel"
     >

@@ -208,17 +208,10 @@ export const setAiBox = (box: WinBox) => set({ box });
 /**
  * Desktop: the helper docked at the right as a full-height side panel (true) or a floating window (false). Only where
  * it is drawn changes (same window, same conversation, an answer still streaming keeps streaming); remembered on this
- * device. Phones and narrow screens always float (AI_DOCK_QUERY), the choice kept for a wider screen.
+ * device. Phones, narrow screens and too little room left beside the reading always float (ai-dock.ts), the choice kept.
  */
 export const setAiDocked = (docked: boolean) => set({ docked });
 export const setAiDockW = (dockW: number | null) => set({ dockW });
-/** Wide enough to dock the helper beside the reading (narrower: it floats, and the dock button is hidden). */
-export const AI_DOCK_QUERY = "(min-width: 1024px) and (min-height: 501px)";
-export const AI_DOCK_W = 400;
-export const AI_DOCK_MIN_W = 300;
-/** The docked width kept between the minimum and the most it may take (45% of the screen, at most 640 px). */
-export const clampDockW = (w: number | null, vw: number) =>
-  Math.round(Math.max(AI_DOCK_MIN_W, Math.min(w ?? AI_DOCK_W, Math.min(640, vw * 0.45))));
 export const setAiDeep = (deep: boolean) => set({ deep });
 export const detachVerse = () => set({ attached: null }, false);
 export const clearAiChat = () => set({ messages: [], attached: null });

@@ -8,10 +8,13 @@
  *  - one chat state: the conversation lives in ai-chat.ts's one store; the window is rendered once in the app shell,
  *    in the row beside the reading, so docking only changes its frame (never a second window, never a remount)
  *  - room: docked, it is an in-flow flex item (not fixed) in the reading's row, after the side panels' Dock
- *  - the docked width is kept within bounds
+ *  - the docked width is kept within bounds, and within the room left: the reading keeps READING_MIN_W beside the
+ *    Library list and the side panels; with no room for the minimum it floats (dock-layout.ts, ai-dock.ts)
+ *  - one rule for the window and the app shell (useAiDockLayout); the width drag saves once, on letting go
  *  - nothing newer than Safari 15.6 can run (no :has(), container units, structuredClone, Array.at, etc. in the change)
  */
 import { readFileSync } from "node:fs";
+import { AI_DOCK_MIN_W, aiDockMax, clampDockW, listFolds, LIST_W, READING_MIN_W, sideDockWidth } from "../src/lib/dock-layout";
 
 let failed = 0;
 let passed = 0;
@@ -28,6 +31,8 @@ const src = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), "ut
 const win = src("src/components/ai-window.tsx");
 const shell = src("src/components/app-shell.tsx");
 const store = src("src/lib/ai-chat.ts");
+const rule = src("src/lib/ai-dock.ts");
+const layoutSrc = src("src/lib/dock-layout.ts");
 const icons = src("src/components/icons.tsx");
 
 /* ---------- the button ---------- */
@@ -40,10 +45,14 @@ truthy("icons.tsx: FloatIcon", icons.includes("export const FloatIcon"));
 truthy("button: only where it can dock", /\{canDock && \(\s*<button/.test(win));
 
 /* ---------- desktop only ---------- */
-truthy("canDock = dockable, wide and the dock query", /const canDock = dockable && wide && dockWide;/.test(win));
+truthy("canDock = dockable and the shared rule", /const canDock = dockable && layout\.canDock;/.test(win));
+truthy("the rule: wide, the dock query and room for the minimum", /const canDock = wide && dockWide && maxW >= AI_DOCK_MIN_W;/.test(rule));
+truthy("one rule: the window uses useAiDockLayout", win.includes("useAiDockLayout()"));
+truthy("one rule: the app shell uses useAiDockLayout", shell.includes("useAiDockLayout()"));
+check("no second copy of the dock query in the window or the shell", [/AI_DOCK_QUERY/.test(win), /AI_DOCK_QUERY/.test(shell)], [false, false]);
 truthy("docked only where it can dock", /const docked = canDock && chat\.docked;/.test(win));
-truthy("dock query: a desktop width", /AI_DOCK_QUERY = "\(min-width: 1024px\) and \(min-height: 501px\)"/.test(store));
-truthy("dock query read with a false server value (phones never start docked)", win.includes("useMediaQuery(AI_DOCK_QUERY, false)"));
+truthy("dock query: a desktop width", /AI_DOCK_QUERY = "\(min-width: 1024px\) and \(min-height: 501px\)"/.test(layoutSrc));
+truthy("dock query read with a false server value (phones never start docked)", rule.includes("useMediaQuery(AI_DOCK_QUERY, false)"));
 truthy("dockable defaults to false", win.includes("dockable = false"));
 check("stand-alone pages: never dockable", ["src/components/echoes.tsx", "src/components/layers-view.tsx"].map((p) => /<AiWindow dockable/.test(src(p))), [false, false]);
 
@@ -63,30 +72,58 @@ truthy("the app shell's window is dockable", shell.includes("<AiWindow dockable 
 const row = shell.slice(shell.indexOf('<main className="relative min-w-0 flex-1">'), shell.indexOf("<ProgressWatcher />"));
 truthy("in the row beside the reading, after the Dock", /\{wide && <Dock \/>\}[\s\S]*<AiWindow dockable \/>\s*<\/div>/.test(row));
 check("one <section> frame for both (no second tree when docked)", (win.match(/<section\b/g) ?? []).length, 1);
-truthy("the app shell watches only a yes / no (no re-render per streamed word)", shell.includes("useAiDockShowing()") && !/\buseAiChat\(/.test(shell));
+truthy("the app shell watches only a yes / no (no re-render per streamed word)", rule.includes("useAiDockShowing()") && !/\buseAiChat\(/.test(shell) && !/\buseAiChat\(/.test(rule));
 
 /* ---------- room for the reading ---------- */
 truthy("docked: in flow, shrink-0 (takes room like the Dock), not fixed", /docked\s*\?\s*"relative shrink-0 border-l border-line"/.test(win));
 truthy("floating: fixed", /: `fixed z-40 border/.test(win));
 truthy("docked: its width", /const frame = docked\s*\?\s*\{ width: dockW \}/.test(win));
 truthy("docked: no dragging the title bar", /onPointerDown=\{docked \? undefined :/.test(win));
-truthy("docked: the list folds when it and a side panel are both open", /aiDocked && sidePanel && !veryRoomy/.test(shell));
+truthy("docked: the app shell folds the list by the shared rule", /listFolds\(\{ vw, sidePanel: [^}]*aiDocked \}\)/.test(shell));
+check("list: a side panel under 1100 folds it", listFolds({ vw: 1050, sidePanel: true, aiDocked: false }), true);
+check("list: the helper alone at 1200 keeps it", listFolds({ vw: 1200, sidePanel: false, aiDocked: true }), false);
+check("list: both at 1400 fold it", listFolds({ vw: 1400, sidePanel: true, aiDocked: true }), true);
+check("list: both at 1600 keep it", listFolds({ vw: 1600, sidePanel: true, aiDocked: true }), false);
+
+/* ---------- the reading keeps its room ---------- */
+// Every case: Library list (if it stays) + side panels + the docked helper at its widest + READING_MIN_W fits the screen.
+for (const vw of [1024, 1100, 1280, 1440, 1500, 1680, 1920, 2560])
+  for (const count of [0, 1, 2, 3])
+    for (const split of [false, true])
+      for (const each of [null, 260, 500, 900]) {
+        const sideW = sideDockWidth({ count, split, each, vw });
+        const max = aiDockMax({ vw, sideW, sidePanel: count > 0 });
+        if (max < AI_DOCK_MIN_W) continue; // floats: nothing to check beside the reading
+        const list = listFolds({ vw, sidePanel: count > 0, aiDocked: true }) ? 0 : LIST_W;
+        const w = clampDockW(9999, max);
+        const reading = vw - list - sideW - w;
+        if (reading < READING_MIN_W) check(`reading keeps ${READING_MIN_W}px (vw ${vw}, ${count} panels, split ${split}, each ${each})`, reading, `>= ${READING_MIN_W}`);
+        else passed++;
+      }
+check("1024 px, one 384 px side panel: no room, it floats", aiDockMax({ vw: 1024, sideW: sideDockWidth({ count: 1, split: false, each: null, vw: 1024 }), sidePanel: true }) < AI_DOCK_MIN_W, true);
+check("1024 px, no side panel: it docks", aiDockMax({ vw: 1024, sideW: 0, sidePanel: false }) >= AI_DOCK_MIN_W, true);
+check("1440 px, one side panel: room for the default 400", clampDockW(null, aiDockMax({ vw: 1440, sideW: 384, sidePanel: true })), 400);
+check("side panels' width: one panel", sideDockWidth({ count: 1, split: false, each: null, vw: 1440 }), 384);
+check("side panels' width: one panel, capped at 60%", sideDockWidth({ count: 1, split: false, each: 900, vw: 1000 }), 600);
+check("side panels' width: two side by side", sideDockWidth({ count: 2, split: true, each: 300, vw: 1440 }), 600);
+check("side panels' width: none", sideDockWidth({ count: 0, split: false, each: null, vw: 1440 }), 0);
+truthy("Dock's CSS width matches sideDockWidth's", shell.includes("min(${each * cols}px, max(50vw, calc(100vw - 44rem)))") && shell.includes("min(${each}px, 60vw)") && layoutSrc.includes("Math.max(vw * 0.5, vw - 704)") && layoutSrc.includes("Math.min(w, vw * 0.6)"));
+
+/* ---------- the width drag ---------- */
+truthy("drag: the width lives in local state while dragging", /setDragW\(cur\)/.test(win));
+truthy("drag: saved once, on letting go", /const onUp = \(\) => \{\s*setAiDockW\(cur\);\s*setDragW\(null\);/.test(win));
+check("drag: nothing saved while moving", /const onMove = [^;]*;[\s\S]{0,200}?setAiDockW[\s\S]{0,40}?const onUp/.test(win.slice(win.indexOf("const dockResize"))), false);
+truthy("width from the first render (no effect-set 1280)", rule.includes("() => window.innerWidth") && !/useState\(1280\)/.test(win));
 
 /* ---------- width bounds ---------- */
-const m = /export const clampDockW = \(w: number \| null, vw: number\) =>\s*([\s\S]*?\);)/.exec(store);
-truthy("clampDockW found", m);
-if (m) {
-  const AI_DOCK_W = 400;
-  const AI_DOCK_MIN_W = 300;
-  const clampDockW = new Function("AI_DOCK_W", "AI_DOCK_MIN_W", "w", "vw", `return ${m[1].replace(/;$/, "")};`) as (a: number, b: number, w: number | null, vw: number) => number;
-  check("default width", clampDockW(AI_DOCK_W, AI_DOCK_MIN_W, null, 1600), 400);
-  check("never under the minimum", clampDockW(AI_DOCK_W, AI_DOCK_MIN_W, 100, 1600), 300);
-  check("at most 45% of the screen", clampDockW(AI_DOCK_W, AI_DOCK_MIN_W, 900, 1200), 540);
-  check("at most 640 px", clampDockW(AI_DOCK_W, AI_DOCK_MIN_W, 900, 2400), 640);
-}
+check("default width", clampDockW(null, 640), 400);
+check("never under the minimum", clampDockW(100, 640), 300);
+check("within the room left", clampDockW(900, 540), 540);
+check("at most 640 px", aiDockMax({ vw: 2560, sideW: 0, sidePanel: false }), 640);
+check("at most 45% of the screen", aiDockMax({ vw: 1200, sideW: 0, sidePanel: false }), 528);
 
 /* ---------- old Safari ---------- */
-const changed = [win, shell, store].join("\n");
+const changed = [win, shell, store, rule, layoutSrc].join("\n");
 for (const [name, re] of [
   ["structuredClone", /structuredClone\(/],
   ["Array.prototype.at", /\.at\(-?\d/],
@@ -95,6 +132,11 @@ for (const [name, re] of [
   ["dvw/svw units in the dock", /\d(dvw|svw|lvw)\b/],
 ] as const)
   check(`no ${name}`, re.test(changed), false);
+
+// Container queries (@container, Safari 16+): none in the helper's window or its dock rule. (The side panels' Dock tabs
+// in app-shell.tsx have used them since before the dock, so the shell is not checked here; on Safari 15.6 those tabs
+// should keep just their icons, with no small close X.)
+check("no container queries in the helper's window or the dock rule", /@container|@min-\[/.test([win, rule, layoutSrc, store].join("\n")), false);
 
 console.log(`${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);

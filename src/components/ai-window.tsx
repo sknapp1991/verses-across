@@ -8,7 +8,8 @@
  * right, beside the reading (app-shell.tsx renders it in the row with the reading and the side panels, so it takes
  * its own room there and the reading narrows); the float button turns it back. Only its frame changes: the component
  * stays mounted in the same place, so the conversation, the question being typed and an answer still streaming carry
- * over. Remembered on this device (ai-chat.ts, setAiDocked). Phones and narrow screens: always floating, no button.
+ * over. Remembered on this device (ai-chat.ts, setAiDocked). Phones, narrow screens, or too little room beside the
+ * reading and the side panels (ai-dock.ts, dock-layout.ts): floating, no button, the choice kept.
  * Every question includes where the reader is (chapter, versions, Simple or Advanced), and optionally a verse.
  */
 import { SITE_NAME, SITE_SIDE } from "@/lib/site";
@@ -25,8 +26,6 @@ import {
   minimizeAi,
   runAction,
   sendAi,
-  AI_DOCK_QUERY,
-  clampDockW,
   setAiBox,
   setAiDeep,
   setAiDocked,
@@ -40,6 +39,8 @@ import {
 import { setHelperNavigate } from "@/lib/helper-actions";
 import { MAX_QUESTION } from "@/lib/helper/protocol";
 import { useMediaQuery, WIDE_QUERY } from "@/lib/settings";
+import { useAiDockLayout } from "@/lib/ai-dock";
+import { clampDockW } from "@/lib/dock-layout";
 import { toast } from "@/lib/ui-store";
 import { RefLink } from "./ref-link";
 import { EntityLink } from "./entity-link";
@@ -103,9 +104,10 @@ export function AiWindow({ dockable = false }: { dockable?: boolean }) {
   const chat = useAiChat();
   const privateMode = usePrivate();
   const wide = useMediaQuery(WIDE_QUERY, true);
-  const dockWide = useMediaQuery(AI_DOCK_QUERY, false);
-  /** The dock button shows: desktop, wide enough, in the app shell. */
-  const canDock = dockable && wide && dockWide;
+  // One rule with the app shell (ai-dock.ts): a desktop screen with room beside the reading and any side panel.
+  const layout = useAiDockLayout();
+  /** The dock button shows: in the app shell, where there's room to dock. */
+  const canDock = dockable && layout.canDock;
   const docked = canDock && chat.docked;
   const [box, setBox] = useState<WinBox | null>(null);
   const [input, setInput] = useState("");
@@ -133,16 +135,10 @@ export function AiWindow({ dockable = false }: { dockable?: boolean }) {
     return () => window.removeEventListener("resize", fit);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- chat.box only seeds the first position
   }, [showing, wide, docked]);
-  // Docked: its width, kept within the screen as the window is resized.
-  const [vw, setVw] = useState(1280);
-  useEffect(() => {
-    if (!docked) return;
-    const on = () => setVw(window.innerWidth);
-    on();
-    window.addEventListener("resize", on);
-    return () => window.removeEventListener("resize", on);
-  }, [docked]);
-  const dockW = clampDockW(chat.dockW, vw);
+  // Docked: its width, within the room left (dock-layout.ts). While its edge is dragged, the width lives here and is
+  // saved once on letting go (saving writes the whole conversation to storage).
+  const [dragW, setDragW] = useState<number | null>(null);
+  const dockW = clampDockW(dragW ?? chat.dockW, layout.maxW);
 
   // Scrolling: a new question puts that question (and the start of its answer) at the top, and the
   // view then stays put while the answer streams in — read from the beginning. Opening the window (or
@@ -284,11 +280,16 @@ export function AiWindow({ dockable = false }: { dockable?: boolean }) {
     e.preventDefault();
     const startX = e.clientX;
     const startW = dockW;
+    const max = layout.maxW;
+    let cur = startW;
     const onMove = (ev: PointerEvent) => {
       window.getSelection()?.removeAllRanges();
-      setAiDockW(clampDockW(startW - (ev.clientX - startX), window.innerWidth));
+      cur = clampDockW(startW - (ev.clientX - startX), max);
+      setDragW(cur);
     };
     const onUp = () => {
+      setAiDockW(cur);
+      setDragW(null);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
