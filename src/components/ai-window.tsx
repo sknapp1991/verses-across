@@ -345,7 +345,7 @@ export function AiWindow({ dockable = false }: { dockable?: boolean | "page" }) 
             type="button"
             onClick={() => setAiDocked(!docked)}
             aria-label={docked ? "Float window" : "Dock to the side"}
-            title={docked ? "Float window" : "Dock to the side (a panel beside the reading)"}
+            title={docked ? "Float window" : "Dock to the side"}
             className="flex h-9 w-9 items-center justify-center rounded-lg text-muted hover:bg-panel hover:text-ink"
           >
             {docked ? <FloatIcon width={18} height={18} /> : <DockRightIcon width={18} height={18} />}

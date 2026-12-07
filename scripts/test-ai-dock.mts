@@ -7,7 +7,7 @@
  *  - phones and narrow screens: no button, always floating (AI_DOCK_QUERY)
  *  - the Study lab pages (hub 65500de8): every page that renders the window docks, through lab-page.tsx's row (the
  *    tool's <main> and the window side by side), with the private lab's Translation lab behind FounderGate too
- *  - one chat state: the conversation lives in ai-chat.ts's one store; the window is rendered once in the app shell,
+ *  - one chat state: the conversation lives in ai-chat.ts's one store; the window is rendered once per page (the app shell, or a lab page),
  *    in the row beside the reading, so docking only changes its frame (never a second window, never a remount)
  *  - room: docked, it is an in-flow flex item (not fixed) in the reading's row, after the side panels' Dock
  *  - the docked width is kept within bounds, and within the room left: the reading keeps READING_MIN_W beside the
