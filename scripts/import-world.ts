@@ -4156,7 +4156,190 @@ async function kebraNagast() {
   console.log(`kebra-nagast  verses per chapter: min ${Math.min(...counts)}, max ${Math.max(...counts)}`);
 }
 
+/**
+ * Pirkei Avot, Charles Taylor's translation (Sayings of the Jewish Fathers, comprising Pirqe Aboth in Hebrew and
+ * English, Cambridge, 2nd ed. 1897), a second English version of the Mishnah's tractate Avot beside Gorfinkle. Text
+ * from sacred-texts.com's transcription (fetched in Chrome Dec 7 2026 under Skylar's standing OK for Sacred Texts B11,
+ * docs/texts-to-add.md; saved as plain text to data/raw/pirkei-avot-taylor/chapter-i.txt … chapter-vi.txt,
+ * git-ignored), checked against the 1897 printing on archive.org (sayingsofjewish00tayl, sayingsofthejewi00unknuoft,
+ * sayingsofjewishf00char: their OCR full text).
+ *
+ * Left out: the "URL:"/"---" header, page numbers ("p. 12"), the site's ad slots, chapter I's typographic note
+ * ("Some passages of doubtful genuineness are printed in italics…": the italics and small type are not kept), and
+ * Taylor's notes and excursuses. A saying that runs over a page break is joined again (the next paragraph starts
+ * lower case, or the one before has no closing stop); an unnumbered paragraph that Taylor prints on its own (3:1
+ * "Know whence thou camest…", 5:14 "Captivity comes…", 5:27 "Jerobe'am sinned…", 6:8 "Rabbi Shime'on ben
+ * Manasia…", 6:11 "Rabbi Chanania ben 'Aqashia…") stays a new line of the saying before it, which is where the
+ * Mishnah (and Kulp) has it.
+ *
+ * Numbering. Taylor numbers more, smaller sayings than the Mishnah. The site's numbering is Kulp's (the Vilna
+ * edition's), so his sayings are placed under the mishnah they belong to by the hand-checked MAP below (Kulp verse →
+ * Taylor's numbers), his own numbers kept as `n`:
+ *   I   (19 → 18) 5+6 → 5 (his §6 is the parenthesis "(His own wife, they meant…)" that ends 1:5); 7-19 → 6-18
+ *   II  (19 → 16) 4+5 → 4; 6 → 5 … 8 → 7; 9+10+11 → 8; 12+13 → 9; 14-18 → 10-14; 19 split at "He said, It is not
+ *                 for thee to finish" → 15, 16
+ *   III (28 → 18) 2+3+4 → 2; 5+6 → 3; 7 → 4; 8 → 5; 9 → 6; 10+11 → 7; 12 → 8; 13+14 → 9; 15+16 → 10; 17 → 11;
+ *                 18 → 12; 19+20 → 13; 21+22+23 → 14; 24 → 15; 25 → 16; 26+27 → 17; 28 → 18
+ *   IV  (32 → 22) 1-4 → 1; 5-7 → 2-4; 8+9 → 5; 10-14 → 6-10; 15+16 → 11; 17 → 12; 18+19 → 13; 20 → 14;
+ *                 21+22 → 15; 23-26 → 16-19; 27+28+29 → 20; 30 → 21; 31+32 → 22
+ *   V   (33 + the Addenda → 23) 1 → 1; 2+3 → 2; 4 → 3; 5+6+7 → 4; 8-10 → 5-7; 11+12+13 → 8; 14+15 → 9;
+ *                 16-21 → 10-15; 22+23 → 16; 24+25 → 17; 26+27 → 18; 28+29 → 19; 30+31 → 20; the Addenda "The Ages
+ *                 of Man" ("At five years old, Scripture…") → 21; 32 → 22; 33 → 23
+ *   VI  (11 → 11) one to one. "All Israel have a portion…" and "Wise men have taught in the Mishnah tongue…",
+ *                 which Taylor prints before §1 of chapter VI only, are chapter 6's note.
+ *
+ * FIXES: slips of the Sacred Texts transcription, each checked against the 1897 printing; the modern explanatory
+ * glosses Sacred Texts added in round brackets (not in Taylor) are taken out, and where one stood in place of
+ * Taylor's Scripture reference (3:5) his reference is put back. 3:21 breaks off on Sacred Texts after "Beloved is man
+ * that he was created"; the rest of the saying is taken from the 1897 printing (all three scans agree). Taylor's own
+ * brackets ("(or teach)", "(Ps. lxxxii. 1)", "(Mishnah)" in 3:11, "These (?)" in 6:8), his "R. said" (4:29) and
+ * his spellings (Thorah, Shime'on, Çaddiq) are kept. Sacred Texts leaves out some of Taylor's Scripture references
+ * (e.g. 3:6 "(Ezek. xli. 22)"); those are not restored, except where a gloss had replaced one.
+ */
+async function pirkeiAvotTaylor() {
+  const FIXES: Record<string, [string, string][]> = {
+    "1:3": [["without a view to receives recompense", "without a view to receive recompense"]],
+    "1:8": [["the wicked;. and", "the wicked; and"]],
+    "1:6": [["His own wife, they meant", "(His own wife, they meant"]], // Taylor: "6. (His own wife, …"; the "(" was lost
+    "2:1": [["reward of precepts,;", "reward of precepts;"], ["above thee-a seeing eye", "above thee—a seeing eye"]],
+    "2:10": [["Jochanan 'ben Zakai", "Jochanan ben Zakai"]],
+    "2:12": [["which Is the good way", "which is the good way"]],
+    "3:5": [[`without MAQOM ("without mention of the name of God")`, "without MAQOM (Is. xxviii. 8)"]],
+    "3:8": [["the yokel, of Thorah", "the yoke of Thorah"]],
+    "3:9": [["Because! it is said", "Because it is said"]],
+    "3:21": [
+      [
+        "Beloved is man that he was created",
+        `Beloved is man that he was created "in imagine"; greater love (was it that it) was made known to him that he was created "in imagine Dei," as it is said, For in the image of God made He man (Gen. ix. 6).`,
+      ],
+    ],
+    "3:28": [
+      [`"Qinnim" (Mishnah about bird-sacrifices) and`, `"Qinnim" and`],
+      [`Niddah" (Mishnah relating to menstruation) are`, `Niddah" are`],
+      ["Gematria (Numerology) are after courses of wisdom", "Gematria are aftercourses of wisdom"],
+    ],
+    "4:3": [["in the world to comes.", "in the world to come."]],
+    "5:9": [
+      ["the bow (Gen. lx. 13)", "the bow (Gen. ix. 13)"],
+      ["the rod (a rod of power given to Adam, passed down to Joseph and eventually to Pharaoh; Moses alone could read the letters on it);", "the rod;"],
+      ["the shamir-worm (a magical worm Moses used to engrave the tablets of the law and split stones);", "the shamir-worm;"],
+    ],
+    "5:15": [["in every year,, on account", "in every year, on account"]],
+    "6:1": [["RABBI MEIR said", "Rabbi Meir said"], ["(Prov, viii. 14)", "(Prov. viii. 14)"]], // small capitals
+    "6:4": [
+      ["A morsel with salt (This is a Talmudic phrase for a poor man's fare—Berakoth 2 b), shalt thou eat", "A morsel with salt shalt thou eat"],
+      [`well with thee "in the world to come`, `well with thee" in the world to come`],
+    ],
+    "6:9": [["and be gave me", "and he gave me"], ["(Hang. ii. 8)", "(Hagg. ii. 8)"]],
+    "6:10": [["Five, possessions", "Five possessions"]],
+    pre6: [["(Sanhedrin xi. 1; Isaiah Ix. 21)", "(Sanhedrin xi. 1; Isaiah lx. 21; Rom. xi. 26)"]],
+  };
+  const fix = (key: string, s: string) => {
+    for (const [a, b] of FIXES[key] ?? []) {
+      if (s.split(a).length !== 2) throw new Error(`avot-taylor ${key}: fix "${a}" matches ${s.split(a).length - 1} times`);
+      s = s.replace(a, b);
+    }
+    return s;
+  };
+  // Kulp's verse → Taylor's sayings ("19a"/"19b": his §19 split in two).
+  const r = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => String(a + i));
+  const MAP: Record<number, string[][]> = {
+    1: [["1"], ["2"], ["3"], ["4"], ["5", "6"], ...r(7, 19).map((n) => [n])],
+    2: [["1"], ["2"], ["3"], ["4", "5"], ["6"], ["7"], ["8"], ["9", "10", "11"], ["12", "13"], ...r(14, 18).map((n) => [n]), ["19a"], ["19b"]],
+    3: [["1"], ["2", "3", "4"], ["5", "6"], ["7"], ["8"], ["9"], ["10", "11"], ["12"], ["13", "14"], ["15", "16"], ["17"], ["18"], ["19", "20"], ["21", "22", "23"], ["24"], ["25"], ["26", "27"], ["28"]],
+    4: [r(1, 4), ["5"], ["6"], ["7"], ["8", "9"], ...r(10, 14).map((n) => [n]), ["15", "16"], ["17"], ["18", "19"], ["20"], ["21", "22"], ...r(23, 26).map((n) => [n]), ["27", "28", "29"], ["30"], ["31", "32"]],
+    5: [["1"], ["2", "3"], ["4"], ["5", "6", "7"], ["8"], ["9"], ["10"], ["11", "12", "13"], ["14", "15"], ...r(16, 21).map((n) => [n]), ["22", "23"], ["24", "25"], ["26", "27"], ["28", "29"], ["30", "31"], ["Addenda"], ["32"], ["33"]],
+    6: r(1, 11).map((n) => [n]),
+  };
+  const ROMAN = ["i", "ii", "iii", "iv", "v", "vi"];
+  await resetVersion("mishnah", "taylor");
+  let total = 0;
+  for (let ch = 1; ch <= 6; ch++) {
+    let raw = (await readFile(path.join(ROOT, "data", "raw", "pirkei-avot-taylor", `chapter-${ROMAN[ch - 1]}.txt`), "utf8")).replace(/\r/g, "");
+    const dash = raw.indexOf("\n---\n");
+    if (!raw.startsWith("URL:") || dash < 0) throw new Error(`avot-taylor ${ch}: no header`);
+    raw = raw.slice(dash + 5).replace(/\nADVERTISEMENT\nJoin free, go ad-free\nWhy\?\n/g, "\n");
+    // Paragraphs; a page number between two of them marks a page break.
+    const blocks: { t: string; afterBreak: boolean }[] = [];
+    let brk = false;
+    for (const b of raw.split(/\n\s*\n/).map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean)) {
+      if (/^p\. \d+$/.test(b)) {
+        brk = true;
+        continue;
+      }
+      blocks.push({ t: b.replace(/--/g, "—"), afterBreak: brk });
+      brk = false;
+    }
+    if (blocks.some((b) => /ADVERTISEMENT|Join free|^p\. \d/.test(b.t))) throw new Error(`avot-taylor ${ch}: site text left`);
+    const head: string[] = [];
+    let title: string | undefined;
+    const units = new Map<string, string>();
+    let cur = "";
+    for (const b of blocks) {
+      const hm = /^(?:PIRQE ABOTH\. )?CHAPTER [IVX]+\.( PEREQ R\. MEIR\. ON THE ACQUISITION OF THORAH\.)?$/.exec(b.t);
+      if (hm) {
+        if (hm[1]) title = "Pereq R. Meir: On the Acquisition of Thorah";
+        continue;
+      }
+      if (/^Some passages of doubtful genuineness/.test(b.t)) continue;
+      const m = /^(\d{1,2})\. (.*)$/.exec(b.t);
+      if (m) {
+        cur = m[1];
+        if (units.has(cur) || Number(cur) !== units.size + (units.has("Addenda") ? 0 : 1)) throw new Error(`avot-taylor ${ch}: saying ${cur} out of order`);
+        units.set(cur, m[2]);
+      } else if (b.t === "ADDENDA. THE AGES OF MAN.") {
+        cur = "Addenda";
+      } else if (cur === "Addenda" && !units.has("Addenda")) {
+        units.set("Addenda", b.t);
+      } else if (!cur) {
+        head.push(b.t);
+      } else {
+        const prev = units.get(cur)!;
+        // a page break mid-sentence joins; a paragraph Taylor sets apart stays a new line
+        const join = /^[a-z(]/.test(b.t) || !/[.?!)"]$/.test(prev);
+        if (!join && b.afterBreak && !/^(Know whence|Captivity comes|Jerobe'am sinned|Rabbi Shime'on ben Manasia|Rabbi Chanania ben)/.test(b.t))
+          throw new Error(`avot-taylor ${ch}:${cur}: unexpected paragraph after a page break: ${b.t.slice(0, 60)}`);
+        if (!join) console.log(`  avot-taylor ${ch}:${cur}: own paragraph: ${b.t.slice(0, 50)}…`);
+        units.set(cur, prev + (join ? " " : "\n") + b.t);
+      }
+    }
+    for (const [n, t] of units) units.set(n, fix(`${ch}:${n}`, t));
+    const sayings = units.size;
+    if (ch === 2) {
+      // his §19 holds Kulp's 2:15 and 2:16 (R. Tarphon's two sayings)
+      const t = units.get("19")!;
+      const at = t.indexOf(" He said, It is not for thee to finish");
+      if (at < 0) throw new Error("avot-taylor 2:19: split point");
+      units.set("19a", t.slice(0, at));
+      units.set("19b", t.slice(at + 1));
+      units.delete("19");
+    }
+    let note: string | undefined;
+    if (ch === 6) {
+      if (!title || head.length !== 2) throw new Error(`avot-taylor 6: heading ${head.join(" | ")}`);
+      note = `Said before the chapter: ${fix("pre6", head[0])} ${head[1]}`;
+    } else if (head.length) throw new Error(`avot-taylor ${ch}: text before §1: ${head[0].slice(0, 60)}`);
+    const kulp = JSON.parse(await readFile(path.join(ROOT, "data", "texts", "mishnah", "kulp", "pirkei-avot", `${ch}.json`), "utf8")).verses as Verse[];
+    const map = MAP[ch];
+    if (map.length !== kulp.length) throw new Error(`avot-taylor ${ch}: ${map.length} cells for ${kulp.length} mishnayot`);
+    const used = map.flat();
+    if (used.length !== units.size || used.some((n) => !units.has(n))) throw new Error(`avot-taylor ${ch}: map ≠ sayings (${[...units.keys()].join(",")})`);
+    const verses: Verse[] = map.map((ns, k) => {
+      const label = ns.map((n) => n.replace(/^(\d+)[ab]$/, "$1"));
+      const n = label.length > 1 ? `${label[0]}–${label[label.length - 1]}` : label[0];
+      const v: Verse = { v: kulp[k].v, t: ns.map((x) => units.get(x)!).join("\n") };
+      if (n !== v.v) v.n = n;
+      return v;
+    });
+    await writeChapter("mishnah", "taylor", "pirkei-avot", ch, verses, note, title);
+    total += sayings;
+    console.log(`  Avot ${ch}: ${sayings} sayings of Taylor → ${verses.length} mishnayot (Kulp ${kulp.length})`);
+  }
+  console.log(`mishnah/taylor/pirkei-avot: ${total} sayings`);
+}
+
 const ALL: Record<string, () => Promise<unknown>> = {
+  pirkeiAvotTaylor,
   kebraNagast,
   manu,
   kuzari,

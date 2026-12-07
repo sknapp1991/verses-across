@@ -742,6 +742,19 @@ footnote markers are left out; each version's note in `data/catalog.json` says h
 
 - **Pirkei Avot** — Joseph I. Gorfinkle, The Sayings of the Jewish Fathers (1913), Gutenberg #8547; a version of the
   Mishnah's tractate Avot, his sayings placed under the site's mishnah numbers.
+- **Pirkei Avot (Taylor)** — Charles Taylor, Sayings of the Jewish Fathers, comprising Pirqe Aboth in Hebrew and
+  English (2nd ed., Cambridge, 1897); public domain (Taylor died 1908). Added Dec 7 2026 (`scripts/import-world.ts`,
+  `pirkeiAvotTaylor`) from sacred-texts.com's transcription
+  (https://sacred-texts.com/book/sayings-of-the-jewish-fathers-pirqe-aboth; raw copy git-ignored), checked against the
+  1897 printing on the Internet Archive (sayingsofjewish00tayl and two other scans). A second version of tractate Avot
+  beside Gorfinkle: his 143 sayings placed under the site's (Kulp's) mishnah numbers by a hand-checked map, his own
+  numbers kept beside them; his chapter I §6, the parenthesis "(His own wife, they meant…)", stays with 1:5, and the
+  addendum "The Ages of Man" is 5:21. Dropped: page numbers, the site's ads, chapter I's note on italics and small
+  type, Taylor's notes, excursuses and Hebrew, and the modern explanatory glosses Sacred Texts added in brackets (3:5,
+  3:28, 5:9, 6:4; at 3:5 Taylor's reference "(Is. xxviii. 8)" is put back). About twenty transcription slips are
+  corrected (such as "receives" for "receive", "yokel" for "yoke", "Gen. lx. 13" for "ix. 13", "Hang." for
+  "Hagg."), and the end of his §21 of chapter III (3:14, "Beloved is man…"), cut short on Sacred Texts, is supplied
+  from the printed book.
 - **The Apostolic Fathers** — A. Roberts, J. Donaldson and F. Crombie, Ante-Nicene Christian Library vol. 1 (1867;
   1870 printing), Gutenberg #77576; Ignatius in both the shorter and the longer form.
 - **Pistis Sophia** — George Horner (SPCK, 1924), Gutenberg #76266.
