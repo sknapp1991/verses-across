@@ -9,6 +9,7 @@ import { useSyncExternalStore } from "react";
 import { booksOfWork, type BookRef } from "./catalog";
 import { SITE_SIDE, type Side } from "./site";
 import { touch } from "./stamps";
+import { dayIndex } from "./local-day";
 
 /** side: the site the plan's texts are on (each site offers only its own plans; scriptures when left out). */
 /** `fixedDays`: the reader's own plan, already split into days (with a note each); planDays uses it as it is. */
@@ -206,9 +207,20 @@ export const customPlanDef = (p: CustomPlan): PlanDef => ({
   fixedDays: p.days,
 });
 
-/** 0-based day number since the plan started (calendar days, local time). */
-export function dayIndex(start: number, now = Date.now()) {
-  const a = new Date(start);
-  const b = new Date(now);
-  return Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 86_400_000);
+/** 0-based day number since the plan started (calendar days, local time; lib/local-day.ts, shared with the study paths). */
+export { dayIndex };
+
+/**
+ * Where a started plan stands today (Plans & Goals and the lab's Today page read it the same way): `next` is the first
+ * day not finished (-1 when all are), `calendar` the day the start date points to (0-based), `behind` how many days
+ * the reader is behind it, and `doneForToday` true once every day up to today's is finished (or the plan is).
+ */
+export function planStanding(days: BookRef[][], start: number, isDone: (r: BookRef) => boolean, now = Date.now()) {
+  const dayDone = (d: BookRef[]) => d.every(isDone);
+  const finished = days.filter(dayDone).length;
+  const total = days.length;
+  const next = days.findIndex((d) => !dayDone(d));
+  const calendar = Math.min(total - 1, dayIndex(start, now));
+  const behind = next >= 0 ? calendar - next : 0;
+  return { finished, total, next, calendar, behind, doneForToday: next < 0 || next > calendar };
 }

@@ -21,8 +21,11 @@ import {
   dayNumber,
   doneCount,
   EMPTY,
-  firstOpen,
+  afterDone,
   focusAfter,
+  restartFromToday,
+  todayOf,
+  whenLabel,
   loadPaths,
   parsePathDay,
   pathDayQuery,
@@ -36,9 +39,13 @@ import {
   type WeekDay,
 } from "@/lib/study-path-progress";
 import { LabTopBar } from "./lab-top-bar";
+import { useNow } from "./use-now";
 import { foundRef, RefLink, RefText } from "./ref-link";
 
 const toKey = (at: WeekDay | null) => (at ? dayKey(at.w, at.d) : null);
+
+/** "tomorrow", "Tue, Dec 8" ("today" and "yesterday" too). */
+const whenText = (st: PathState, n: number, now: number) => whenLabel(st, n, now) ?? "";
 
 function niceDate(iso?: string) {
   if (!iso) return "";
@@ -88,6 +95,7 @@ function DayView({
   onNote,
   go,
   back,
+  now,
 }: {
   path: ResolvedPath;
   w: number;
@@ -97,7 +105,13 @@ function DayView({
   onNote: (text: string) => void;
   go: (w: number, d: number) => void;
   back: () => void;
+  now: number;
 }) {
+  const n = dayNumber(path, w, d);
+  const t = todayOf(path, st, now);
+  // a day still to come, opened to read ahead
+  const ahead = t.started && n > t.today ? whenText(st, n, now) : null;
+  const after = st.done[dayKey(w, d)] ? afterDone(path, st, n, now) : null;
   const day: ResolvedDay = path.weeks[w].days[d];
   const k = dayKey(w, d);
   const done = !!st.done[k];
@@ -116,6 +130,8 @@ function DayView({
           Week {w + 1}, day {d + 1} · {path.weeks[w].title}
         </p>
         <h2 className="font-serif text-2xl font-semibold text-ink">{day.title}</h2>
+        {ahead && <p className="text-sm text-muted">For {ahead}. Reading ahead is fine: ticking it now counts.</p>}
+        {t.started && !t.finished && n === t.today && <p className="text-sm text-muted">Today&rsquo;s day.</p>}
       </header>
 
       <section className="space-y-2">
@@ -172,6 +188,12 @@ function DayView({
       >
         {done ? "✓ Done" : "Mark this day done"}
       </button>
+      {/* back from the reader's bar this day opens here: what comes next, by the calendar */}
+      {after && (after.link === "ahead" || after.next === null) && (
+        <p aria-live="polite" className="-mt-2 text-center text-sm text-muted">
+          {after.text}.
+        </p>
+      )}
 
       <nav className="flex items-center justify-between gap-2 text-sm">
         {prev ? (
@@ -204,6 +226,8 @@ function PathView({
   open,
   back,
   focus,
+  onRestart,
+  now,
 }: {
   path: ResolvedPath;
   st: PathState;
@@ -214,10 +238,20 @@ function PathView({
   back: () => void;
   /** Back from the reader: the day to scroll to and highlight ("w-d"). */
   focus: string | null;
+  onRestart: () => void;
+  now: number;
 }) {
   const total = dayCount(path);
   const done = doneCount(path, st);
-  const today = firstOpen(path, st);
+  // today's day by the calendar (my brother, Dec 7: ticking a day no longer makes the next one "today")
+  const t = todayOf(path, st, now);
+  const todayAt = dayAt(path, t.today)!;
+  const openN = (n: number) => {
+    const at = dayAt(path, n);
+    if (at) open(at.w, at.d);
+  };
+  // the inline "are you sure?" for Restart and Clear (no window.confirm: dialogs block the page)
+  const [asking, setAsking] = useState<"restart" | "clear" | null>(null);
   const focusRow = useRef<HTMLLIElement>(null);
   useEffect(() => {
     // (block "center": Safari 15.6 knows the options form; no smooth scrolling, so it lands at once)
@@ -236,21 +270,60 @@ function PathView({
 
       <div className="space-y-3 rounded-xl border border-line bg-panel px-4 py-4">
         <Progress done={done} total={total} />
-        {st.start ? (
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => open(today.w, today.d)}
-              className="min-h-10 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-ink"
-            >
-              {done === total ? "Look back at the last day" : `Today: week ${today.w + 1}, day ${today.d + 1}`}
-            </button>
-            <span className="text-xs text-muted">Started {niceDate(st.start)}</span>
-          </div>
-        ) : (
+        {!st.start ? (
           <button type="button" onClick={onStart} className="min-h-10 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-ink">
             Start this path
           </button>
+        ) : t.finished ? (
+          <div className="flex flex-wrap items-center gap-2" aria-live="polite">
+            <p className="font-semibold text-ink">
+              <span aria-hidden className="mr-1 text-accent">
+                ✓
+              </span>
+              Path finished
+            </p>
+            <button type="button" onClick={() => openN(total)} className="min-h-10 rounded-lg border border-line px-3 text-sm text-ink hover:bg-raised">
+              Look back at the last day
+            </button>
+          </div>
+        ) : (
+          <div className="space-y-2" aria-live="polite">
+            {t.todayDone ? (
+              <div className="space-y-1">
+                <p className="font-semibold text-ink">
+                  <span aria-hidden className="mr-1 text-accent">
+                    ✓
+                  </span>
+                  Done for today
+                </p>
+                {t.upNext !== null && (
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+                    <span>
+                      Next: Day {t.upNext}, {whenText(st, t.upNext, now)}
+                    </span>
+                    <button type="button" onClick={() => openN(t.upNext!)} className="text-accent underline-offset-2 hover:underline">
+                      Read ahead
+                    </button>
+                  </p>
+                )}
+              </div>
+            ) : (
+              <button type="button" onClick={() => openN(t.today)} className="min-h-10 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-ink">
+                Today: Day {t.today} · {path.weeks[todayAt.w].days[todayAt.d].title}
+              </button>
+            )}
+            {t.catchUp.length > 0 && (
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink">
+                <span>
+                  {t.catchUp.length} {t.catchUp.length === 1 ? "day" : "days"} to catch up, whenever suits you
+                </span>
+                <button type="button" onClick={() => openN(t.catchUp[0])} className="text-accent underline-offset-2 hover:underline">
+                  Start with Day {t.catchUp[0]}
+                </button>
+              </p>
+            )}
+            <p className="text-xs text-muted">Started {niceDate(st.start)}</p>
+          </div>
         )}
       </div>
 
@@ -262,7 +335,10 @@ function PathView({
           <ol className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
             {wk.days.map((day, di) => {
               const k = dayKey(wi, di);
-              const isToday = !!st.start && today.w === wi && today.d === di && !st.done[k];
+              const n = dayNumber(path, wi, di);
+              const isToday = !!st.start && !t.finished && n === t.today;
+              // a day still to come: its date ("tomorrow", "Thu, Dec 10"); still openable, to read ahead
+              const later = !!st.start && n > t.today ? whenText(st, n, now) : null;
               const lit = focus === k;
               return (
                 <li
@@ -276,6 +352,7 @@ function PathView({
                     <span className="block text-xs text-faint">
                       Day {di + 1}
                       {isToday && <span className="ml-2 font-semibold text-accent">Today</span>}
+                      {later && <span className="ml-2">· {later}</span>}
                     </span>
                     <span className="block truncate text-ink">{day.title}</span>
                   </button>
@@ -294,9 +371,44 @@ function PathView({
       ))}
 
       {(st.start || done > 0) && (
-        <button type="button" onClick={onReset} className="text-xs text-faint underline hover:text-muted">
-          Clear my progress and answers for this path
-        </button>
+        <section aria-label="Path settings" className="space-y-2 border-t border-line pt-4 text-sm">
+          {asking ? (
+            <div role="group" aria-label="Are you sure?" className="space-y-2 rounded-xl border border-line bg-panel px-4 py-3">
+              <p className="text-ink">
+                {asking === "restart"
+                  ? "Restart from today? Your ticks and answers stay; the first day you haven't done becomes today's, and the rest follow a day at a time."
+                  : "Clear your ticks, start date and answers for this path?"}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (asking === "restart") onRestart();
+                    else onReset();
+                    setAsking(null);
+                  }}
+                  className="min-h-10 rounded-lg bg-accent px-4 font-semibold text-accent-ink"
+                >
+                  {asking === "restart" ? "Restart from today" : "Clear"}
+                </button>
+                <button type="button" onClick={() => setAsking(null)} className="min-h-10 rounded-lg border border-line px-4 text-ink hover:bg-raised">
+                  Keep as it is
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="flex flex-wrap gap-x-4 gap-y-1">
+              {st.start && !t.finished && (
+                <button type="button" onClick={() => setAsking("restart")} className="min-h-9 text-muted underline underline-offset-2 hover:text-ink">
+                  Restart from today
+                </button>
+              )}
+              <button type="button" onClick={() => setAsking("clear")} className="min-h-9 text-xs text-faint underline hover:text-muted">
+                Clear my progress and answers for this path
+              </button>
+            </div>
+          )}
+        </section>
       )}
     </article>
   );
@@ -310,6 +422,7 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
   const [openDay, setOpenDay] = useState<WeekDay | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
   const mainRef = useRef<HTMLElement>(null);
+  const now = useNow();
 
   useEffect(() => {
     // Here on the Study paths page: the reader's bar no longer follows a day (a reading opened from here sets it again).
@@ -421,15 +534,9 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
             path={path}
             st={stOf(path.id)}
             onStart={() => setPath(path.id, (st) => ({ ...st, start: new Date().toISOString() }))}
-            onReset={() => {
-              let ok = true;
-              try {
-                ok = window.confirm("Clear your ticks, start date and answers for this path?");
-              } catch {
-                /* (no dialogs here: go ahead) */
-              }
-              if (ok) update((s) => ({ ...s, paths: { ...s.paths, [path.id]: EMPTY } }));
-            }}
+            onReset={() => update((s) => ({ ...s, paths: { ...s.paths, [path.id]: EMPTY } }))}
+            onRestart={() => update((s) => restartFromToday(s, path.id, path))}
+            now={now}
             onTick={(w, d) => update((s) => withDayDone(s, path.id, w, d, !stateOf(s, path.id).done[dayKey(w, d)]))}
             open={goDay}
             back={() => choosePath(null)}
@@ -446,6 +553,7 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
             onTick={() => update((s) => withDayDone(s, path.id, openDay.w, openDay.d, !stateOf(s, path.id).done[dayKey(openDay.w, openDay.d)]))}
             onNote={(text) => setPath(path.id, (st) => ({ ...st, notes: { ...st.notes, [dayKey(openDay.w, openDay.d)]: text } }))}
             go={goDay}
+            now={now}
             back={() => {
               setOpenDay(null);
               toTop();

@@ -9,8 +9,13 @@
  * ?path=<id>&day=<n> (withPathDay), and the reader keeps that as the tab's "active path day" (sessionStorage), so
  * the bar stays while the reader walks through the day's readings.
  *
+ * A real "today" (my brother, fc612d6f reopened, Dec 7): day k of a started path is due on the start date + (k-1)
+ * calendar days, in the reader's own time zone (lib/local-day.ts, the same count the reading plans use). Ticking a
+ * day early is fine: it counts as done, and today's day stays today's. See todayOf.
+ *
  * Plain storage calls and URLSearchParams only (Safari 15.6, my brother's test browser).
  */
+import { addDays, dayIndex, shortDay } from "./local-day";
 
 export type PathState = { start?: string; done: Record<string, boolean>; notes: Record<string, string> };
 export type Saved = { open?: string; paths: Record<string, PathState> };
@@ -147,20 +152,109 @@ export function focusAfter(p: PathShape, st: PathState, n: number): WeekDay | nu
 /* ---------------- ticking a day ---------------- */
 
 /** The record with week w, day d of path `id` ticked (or not); the path's start date is set if it had none. */
-export function withDayDone(s: Saved, id: string, w: number, d: number, done: boolean): Saved {
+export function withDayDone(s: Saved, id: string, w: number, d: number, done: boolean, now = Date.now()): Saved {
   const st = stateOf(s, id);
   const k = dayKey(w, d);
   const doneMap = { ...st.done };
   if (done) doneMap[k] = true;
   else delete doneMap[k];
-  return { ...s, paths: { ...s.paths, [id]: { ...st, start: st.start ?? new Date().toISOString(), done: doneMap } } };
+  return { ...s, paths: { ...s.paths, [id]: { ...st, start: st.start ?? new Date(now).toISOString(), done: doneMap } } };
 }
 
 /** Tick (or untick) day n of a path in the saved record. Returns the new record, or null if there's no such day. */
-export function markDayDone(id: string, p: PathShape, n: number, done = true): Saved | null {
+export function markDayDone(id: string, p: PathShape, n: number, done = true, now = Date.now()): Saved | null {
   const at = dayAt(p, n);
   if (!at) return null;
-  return updatePaths((s) => withDayDone(s, id, at.w, at.d, done));
+  return updatePaths((s) => withDayDone(s, id, at.w, at.d, done, now));
+}
+
+/* ---------------- the schedule: which day is today's ---------------- */
+
+const isDone = (p: PathShape, st: PathState, n: number) => {
+  const at = dayAt(p, n);
+  return !!at && !!st.done[dayKey(at.w, at.d)];
+};
+const startMs = (st: PathState) => {
+  const t = st.start ? Date.parse(st.start) : NaN;
+  return isFinite(t) ? t : null;
+};
+
+/** The local date day n of a started path is due (null before the path is started). */
+export function dueDate(st: PathState, n: number): Date | null {
+  const t = startMs(st);
+  return t === null ? null : addDays(t, n - 1);
+}
+
+/**
+ * How day n's date reads next to today: "today", "tomorrow", "yesterday", else "Tue, Dec 8". Null when the path
+ * hasn't started.
+ */
+export function whenLabel(st: PathState, n: number, now = Date.now(), locale?: string): string | null {
+  const d = dueDate(st, n);
+  if (!d) return null;
+  const k = dayIndex(now, d.getTime());
+  return k === 0 ? "today" : k === 1 ? "tomorrow" : k === -1 ? "yesterday" : shortDay(d, locale);
+}
+
+export type TodayOf = {
+  started: boolean;
+  finished: boolean;
+  /** today's day (1 to the length; the last day once the path's four weeks have passed) */
+  today: number;
+  todayDone: boolean;
+  /** days due before today and not done, the earliest first */
+  catchUp: number[];
+  /** the first day after today's not done yet (ticked-ahead days are skipped), or null */
+  upNext: number | null;
+  /** days after today already ticked */
+  ahead: number;
+  /** every day due so far is done (and the path goes on): "Done for today" */
+  doneForToday: boolean;
+};
+
+/** Where a path stands today. Before it's started, day 1 is "today" and nothing is due yet. */
+export function todayOf(p: PathShape, st: PathState, now = Date.now()): TodayOf {
+  const total = dayCount(p);
+  const t = startMs(st);
+  const started = t !== null;
+  const today = started ? Math.max(1, Math.min(total, dayIndex(t, now) + 1)) : 1;
+  const finished = isFinished(p, st);
+  const catchUp: number[] = [];
+  for (let n = 1; n < today; n++) if (!isDone(p, st, n)) catchUp.push(n);
+  let upNext: number | null = null;
+  let ahead = 0;
+  for (let n = today + 1; n <= total; n++) {
+    if (isDone(p, st, n)) ahead++;
+    else if (upNext === null) upNext = n;
+  }
+  const todayDone = isDone(p, st, today);
+  return { started, finished, today, todayDone, catchUp, upNext, ahead, doneForToday: started && !finished && todayDone && catchUp.length === 0 };
+}
+
+/**
+ * What the reader's bar says once day n is ticked: "Day 4 done. Day 5 is for tomorrow" with Read ahead when the next
+ * day isn't due yet; "Day 4 done" with Next when it is (catching up); "Path finished" after the last day.
+ */
+export function afterDone(p: PathShape, st: PathState, n: number, now = Date.now(), locale?: string): { text: string; next: number | null; link: "next" | "ahead" | null } {
+  if (isFinished(p, st)) return { text: "Path finished", next: null, link: null };
+  const next = nextDay(p, n);
+  if (next === null) return { text: `Day ${n} done`, next: null, link: null };
+  const due = todayOf(p, st, now).today;
+  if (next <= due) return { text: `Day ${n} done`, next, link: "next" };
+  const when = whenLabel(st, next, now, locale);
+  return { text: `Day ${n} done. Day ${next} is for ${when ?? "later"}`, next, link: "ahead" };
+}
+
+/**
+ * Restart from today (kept gentle: no ticks are lost): the schedule moves so the first day not done yet is today's.
+ * A path with nothing ticked starts again at day 1 today.
+ */
+export function restartFromToday(s: Saved, id: string, p: PathShape, now = Date.now()): Saved {
+  const st = stateOf(s, id);
+  let first = 1;
+  while (first < dayCount(p) && isDone(p, st, first)) first++;
+  const start = addDays(now, -(first - 1));
+  return { ...s, paths: { ...s.paths, [id]: { ...st, start: start.toISOString() } } };
 }
 
 /* ---------------- the link into the reader, and back ---------------- */
@@ -234,18 +328,36 @@ export function readActiveRaw(): string | null {
 
 /** The active path day, if it's well formed and was set less than ACTIVE_MAX_AGE ago. */
 export function parseActive(raw: string | null, now = Date.now()): PathDay | null {
+  const a = parseActiveFull(raw, now);
+  return a ? { path: a.path, day: a.day } : null;
+}
+
+/** The active path day with the day's readings already opened in this tab (0-based positions, `seen`). */
+export function parseActiveFull(raw: string | null, now = Date.now()): (PathDay & { seen: number[] }) | null {
   if (!raw) return null;
   try {
-    const a = JSON.parse(raw) as PathDay & { at?: number };
+    const a = JSON.parse(raw) as PathDay & { at?: number; seen?: unknown };
     if (!a || typeof a.at !== "number" || !(now - a.at < ACTIVE_MAX_AGE) || a.at > now + 60_000) return null;
-    return typeof a.path === "string" && ID.test(a.path) && Number.isInteger(a.day) && a.day >= 1 ? { path: a.path, day: a.day } : null;
+    if (!(typeof a.path === "string" && ID.test(a.path) && Number.isInteger(a.day) && a.day >= 1)) return null;
+    const seen = Array.isArray(a.seen) ? a.seen.filter((x): x is number => Number.isInteger(x) && x >= 0 && x < 50) : [];
+    return { path: a.path, day: a.day, seen };
   } catch {
     return null;
   }
 }
 
-export function setActive(a: PathDay | null, now = Date.now()) {
-  mem = a ? JSON.stringify({ path: a.path, day: a.day, at: now }) : null;
+/**
+ * Set (or clear) the tab's active path day. The same path day again keeps the readings already seen; another day
+ * starts with none. `seenNow`: a reading just opened (its position in the day).
+ */
+export function setActive(a: PathDay | null, now = Date.now(), seenNow?: number) {
+  let seen: number[] = [];
+  if (a) {
+    const was = parseActiveFull(readActiveRaw(), now);
+    if (was && was.path === a.path && was.day === a.day) seen = was.seen;
+    if (seenNow !== undefined && seen.indexOf(seenNow) < 0) seen = seen.concat(seenNow).sort((x, y) => x - y);
+  }
+  mem = a ? JSON.stringify({ path: a.path, day: a.day, at: now, seen }) : null;
   try {
     const s = store("session");
     if (mem) s?.setItem(ACTIVE, mem);
@@ -258,4 +370,19 @@ export function setActive(a: PathDay | null, now = Date.now()) {
   } catch {
     /* (no window: a test) */
   }
+}
+
+/* ---------------- moving between a day's readings (the reader bar) ---------------- */
+
+export type Step = { i: number; here: boolean; seen: boolean };
+
+/**
+ * A day's readings as numbered steps ("Readings: 1 2 3"), the one open here marked, the ones opened in this tab
+ * ticked, and the one before and after this one (so any reading reaches every other, starting anywhere). `here` is -1
+ * when the reader is on none of them: then "next" is the first.
+ */
+export function readingSteps(count: number, here: number, seen: number[]): { steps: Step[]; prev: number | null; next: number | null } {
+  const steps: Step[] = [];
+  for (let i = 0; i < count; i++) steps.push({ i, here: i === here, seen: seen.indexOf(i) >= 0 || i === here });
+  return { steps, prev: here > 0 ? here - 1 : null, next: here + 1 < count ? here + 1 : null };
 }

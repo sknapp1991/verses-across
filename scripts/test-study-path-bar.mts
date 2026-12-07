@@ -1,6 +1,8 @@
 // Checks for the reader's Study path bar (src/lib/study-path-progress.ts, components/study-path-bar.tsx; my brother's
 // ticket fc612d6f): the reading link carries path/day, the bar's "Mark day done" writes the same record the Study
 // paths page reads, next-day logic, and the last day finishing the path. Run: npx tsx scripts/test-study-path-bar.mts
+// A time zone with daylight saving, so the day math is checked across the clock changes (set before any date is made).
+process.env.TZ = "America/New_York";
 class Mem {
   m = new Map<string, string>();
   getItem(k: string) { return this.m.has(k) ? this.m.get(k)! : null; }
@@ -170,6 +172,109 @@ check("null done, array notes", [P.stateOf(odd, "word").done, P.stateOf(odd, "wo
 check("not an object", P.stateOf(odd, "mercy"), P.EMPTY);
 check("counts work", P.doneCount(path, P.stateOf(odd, "creation")), 0);
 check("bar's mark-done on it", P.markDayDone("creation", path, 1)?.paths.creation.done, { "0-0": true });
+
+/* ---- a real today (fc612d6f reopened, Dec 7) ---- */
+(g.window as Record<string, unknown>).sessionStorage = session;
+const at = (y: number, m: number, d: number, h = 12, min = 0) => new Date(y, m - 1, d, h, min).getTime();
+const started = (startMs: number, done: string[] = []): import("../src/lib/study-path-progress").PathState => ({ start: new Date(startMs).toISOString(), done: Object.fromEntries(done.map((k) => [k, true])), notes: {} });
+const T = (st: import("../src/lib/study-path-progress").PathState, now: number) => P.todayOf(path, st, now);
+check("tz is New York", new Date(at(2026, 7, 1)).getTimezoneOffset(), 240);
+
+// due-day math: by local calendar day, across month ends and both clock changes
+check("start day = day 1", T(started(at(2026, 12, 7, 9)), at(2026, 12, 7, 23, 59)).today, 1);
+check("late start, just past midnight = day 2", T(started(at(2026, 12, 7, 23, 50)), at(2026, 12, 8, 0, 5)).today, 2);
+check("month end: Jan 31 -> Feb 1 is day 2", T(started(at(2026, 1, 31)), at(2026, 2, 1, 0, 1)).today, 2);
+check("Feb 28 -> Mar 1 is day 2 (2026 not leap)", T(started(at(2026, 2, 28)), at(2026, 3, 1, 8)).today, 2);
+check("year end: Dec 31 -> Jan 1", T(started(at(2026, 12, 31, 22)), at(2027, 1, 1, 0, 30)).today, 2);
+check("spring forward (Mar 8): Mar 7 23:30 -> Mar 8 00:30 is day 2", T(started(at(2026, 3, 7, 23, 30)), at(2026, 3, 8, 0, 30)).today, 2);
+check("spring forward: Mar 8 23:59 still day 2", T(started(at(2026, 3, 7, 0, 10)), at(2026, 3, 8, 23, 59)).today, 2);
+check("fall back (Nov 1): Oct 31 00:30 -> Nov 1 23:30 is day 2", T(started(at(2026, 10, 31, 0, 30)), at(2026, 11, 1, 23, 30)).today, 2);
+check("fall back: Nov 2 00:00 is day 3", T(started(at(2026, 10, 31, 0, 30)), at(2026, 11, 2, 0, 0)).today, 3);
+check("due date of day 3 across the change", P.dueDate(started(at(2026, 10, 31, 0, 30)), 3)!.getDate(), 2);
+check("after four weeks: the last day", T(started(at(2026, 1, 1)), at(2026, 6, 1)).today, 20);
+check("not started: day 1, nothing due", [T({ done: {}, notes: {} }, at(2026, 12, 7)).started, T({ done: {}, notes: {} }, at(2026, 12, 7)).today], [false, 1]);
+check("before the start (clock moved back): day 1", T(started(at(2026, 12, 9)), at(2026, 12, 7)).today, 1);
+
+// done for today: today's day ticked and nothing earlier open
+const mon = at(2026, 12, 7, 9); // Monday Dec 7
+let st2 = started(mon, ["0-0"]);
+let t2 = T(st2, at(2026, 12, 7, 20));
+check("day 1 ticked on day 1: done for today", [t2.today, t2.todayDone, t2.doneForToday, t2.upNext], [1, true, true, 2]);
+check("tomorrow's label", P.whenLabel(st2, 2, at(2026, 12, 7, 20), "en-US"), "tomorrow");
+check("a later day's label", P.whenLabel(st2, 3, at(2026, 12, 7, 20), "en-US"), "Wed, Dec 9");
+check("today's label", P.whenLabel(st2, 1, at(2026, 12, 7, 20), "en-US"), "today");
+t2 = T(st2, at(2026, 12, 8, 7));
+check("next morning: day 2 is today, not done", [t2.today, t2.todayDone, t2.doneForToday, t2.catchUp], [2, false, false, []]);
+
+// catching up: earlier days not done, the earliest first
+t2 = T(started(mon, ["0-1"]), at(2026, 12, 10, 9)); // day 4; days 1 and 3 open
+check("catching up", [t2.today, t2.catchUp, t2.todayDone, t2.doneForToday], [4, [1, 3], false, false]);
+t2 = T(started(mon, ["0-3"]), at(2026, 12, 10, 9));
+check("today done but 3 to catch up: not done for today", [t2.todayDone, t2.catchUp.length, t2.doneForToday], [true, 3, false]);
+
+// ticking ahead: counts as done; today stays today
+t2 = T(started(mon, ["0-0", "0-1", "0-2"]), at(2026, 12, 7, 21));
+check("ticked days 2-3 early: today is still day 1", [t2.today, t2.todayDone, t2.ahead, t2.upNext, t2.doneForToday], [1, true, 2, 4, true]);
+check("ahead days count as done", P.doneCount(path, started(mon, ["0-0", "0-1", "0-2"])), 3);
+t2 = T(started(mon, ["0-1"]), at(2026, 12, 7, 21));
+check("day 2 ticked early, day 1 not: today is day 1, open", [t2.today, t2.todayDone, t2.ahead], [1, false, 1]);
+
+// restart from today: ticks kept, the first open day becomes today's
+let rs = P.restartFromToday({ paths: { creation: started(at(2026, 11, 1), ["0-0", "0-1", "0-2"]) } }, "creation", path, at(2026, 12, 7, 15));
+t2 = T(P.stateOf(rs, "creation"), at(2026, 12, 7, 15));
+check("restart: day 4 is today, ticks kept", [t2.today, t2.todayDone, t2.catchUp, P.doneCount(path, P.stateOf(rs, "creation"))], [4, false, [], 3]);
+check("restart: day 5 tomorrow", P.whenLabel(P.stateOf(rs, "creation"), 5, at(2026, 12, 7, 15), "en-US"), "tomorrow");
+rs = P.restartFromToday({ paths: {} }, "creation", path, at(2026, 12, 7, 15));
+check("restart of nothing: day 1 today", T(P.stateOf(rs, "creation"), at(2026, 12, 7, 23)).today, 1);
+
+// the bar's wording after Mark done
+st2 = started(mon, ["0-0"]);
+check("bar: next day not due yet", P.afterDone(path, st2, 1, at(2026, 12, 7, 20), "en-US"), { text: "Day 1 done. Day 2 is for tomorrow", next: 2, link: "ahead" });
+st2 = started(mon, ["0-0", "0-1"]);
+check("bar: reading two ahead", P.afterDone(path, st2, 2, at(2026, 12, 7, 20), "en-US"), { text: "Day 2 done. Day 3 is for Wed, Dec 9", next: 3, link: "ahead" });
+st2 = started(mon, ["0-0"]);
+check("bar: catching up, next already due", P.afterDone(path, st2, 1, at(2026, 12, 10, 9), "en-US"), { text: "Day 1 done", next: 2, link: "next" });
+check("bar: the day due today ticked, next tomorrow", P.afterDone(path, started(mon, ["0-3"]), 4, at(2026, 12, 10, 9), "en-US").link, "ahead");
+const all = Array.from({ length: 4 }, (_, w) => Array.from({ length: 5 }, (__, d) => `${w}-${d}`)).flat();
+check("bar: the last day finishes the path", P.afterDone(path, started(mon, all), 20, at(2026, 12, 26), "en-US"), { text: "Path finished", next: null, link: null });
+
+/* ---- moving between a day's readings (C) and the way back (D) ---- */
+const reach = (count: number, start: number) => {
+  // follow only the bar's arrows from `start`: every reading must be reachable both ways
+  const got = new Set<number>([start]);
+  let i = start;
+  while (P.readingSteps(count, i, []).prev !== null) got.add((i = P.readingSteps(count, i, []).prev!));
+  i = start;
+  while (P.readingSteps(count, i, []).next !== null) got.add((i = P.readingSteps(count, i, []).next!));
+  return [...got].sort();
+};
+check("2 readings, start at 1", reach(2, 0), [0, 1]);
+check("2 readings, start at 2: back to 1", reach(2, 1), [0, 1]);
+for (let k = 0; k < 3; k++) check(`3 readings, start at ${k + 1}: all reachable`, reach(3, k), [0, 1, 2]);
+check("from reading 2 of 2: ← Reading 1, no next", (({ prev, next }) => [prev, next])(P.readingSteps(2, 1, [])), [0, null]);
+check("from reading 2 of 3: both arrows", (({ prev, next }) => [prev, next])(P.readingSteps(3, 1, [])), [0, 2]);
+check("somewhere else: next is reading 1", (({ prev, next }) => [prev, next])(P.readingSteps(3, -1, [])), [null, 0]);
+check("steps: here and seen", P.readingSteps(3, 2, [0]).steps, [{ i: 0, here: false, seen: true }, { i: 1, here: false, seen: false }, { i: 2, here: true, seen: true }]);
+// the creation path really has 2- and 3-reading days, and the bar's step links carry the day
+const days = path.weeks.flatMap((w) => w.days);
+check("creation day 4 has 2 readings", days[3].readings.length, 2);
+check("a 3-reading day exists (the mercy path's surahs or creation)", STUDY_PATHS.some((p) => p.weeks.some((w) => w.days.some((d) => d.readings.length === 3))), true);
+// readings seen in this tab: kept for the same day, cleared for another
+P.setActive(null);
+P.setActive({ path: "creation", day: 4 }, undefined, 1);
+P.setActive({ path: "creation", day: 4 }, undefined, 0);
+check("seen kept for the same day", P.parseActiveFull(P.readActiveRaw())?.seen, [0, 1]);
+P.setActive({ path: "creation", day: 4 });
+check("the link again keeps them", P.parseActiveFull(P.readActiveRaw())?.seen, [0, 1]);
+P.setActive({ path: "creation", day: 5 });
+check("another day starts fresh", P.parseActiveFull(P.readActiveRaw())?.seen, []);
+P.setActive(null);
+// D: the bar's Back (done or not) opens that day's own page
+const back = new URL(P.pathPageHref("creation", 4, true), "https://versesacross.com");
+check("back goes to the day page", [back.pathname, P.parsePathDay(back.search), back.searchParams.get("view")], ["/study-paths", { path: "creation", day: 4 }, "day"]);
+const bar = (await import("node:fs")).readFileSync(new URL("../src/components/study-path-bar.tsx", import.meta.url), "utf8");
+check("the bar's Back link uses the day page", /href=\{pathPageHref\(path\.id, n, true\)\}[^>]*>\s*Back to the path/.test(bar), true);
+check("no list-view Back left in the bar", /pathPageHref\(path\.id, n\)/.test(bar), false);
 
 console.log(`${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

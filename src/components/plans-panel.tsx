@@ -10,8 +10,8 @@ import { useMode } from "@/lib/mode";
 import {
   ALL_PLANS,
   customPlanDef,
-  dayIndex,
   planDays,
+  planStanding,
   PLANS,
   recordFinished,
   removeCustomPlan,
@@ -84,13 +84,8 @@ function ActivePlan({ plan, start, onNavigate }: { plan: PlanDef; start: number;
   const { ref, versions } = useReaderState();
   const days = useMemo(() => planDays(plan), [plan]);
   const done = (r: BookRef) => !!getItem("studied", r);
-  const dayDone = (d: BookRef[]) => d.every(done);
-  const finished = days.filter(dayDone).length;
-  const total = days.length;
   // Show the first day not finished yet (catch up at your own pace); "on track" compares with the calendar.
-  const next = days.findIndex((d) => !dayDone(d));
-  const calendar = Math.min(total - 1, dayIndex(start));
-  const behind = next >= 0 ? calendar - next : 0;
+  const { finished, total, next, behind } = planStanding(days, start, done);
   const today = next >= 0 ? days[next] : null;
   // The chapters the last "Mark day N as read" ticked, so it can be undone.
   const [undo, setUndo] = useState<{ day: number; refs: BookRef[]; at: number } | null>(null);
