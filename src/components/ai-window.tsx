@@ -100,19 +100,20 @@ function ActionLines({ actions }: { actions: ActionLine[] }) {
 }
 
 /**
- * `dockable`: this window may dock at the right (only the app shell's, which renders it in the row beside the reading;
- * the stand-alone pages' windows, echoes.tsx and layers-view.tsx, always float).
+ * `dockable`: this window may dock at the right, as the last column of the row it is rendered in. true: the reader's
+ * (app-shell.tsx, beside the Library list, the reading and the side panels); "page": a Study lab page's (lab-page.tsx,
+ * beside the tool, hub 65500de8). Wherever it's left out, the window only floats.
  */
-export function AiWindow({ dockable = false }: { dockable?: boolean }) {
+export function AiWindow({ dockable = false }: { dockable?: boolean | "page" }) {
   const chat = useAiChat();
   const privateMode = usePrivate();
   // Names with a profile become links (hub 65500de8): founders only while the profiles are private; null for everyone else
   const profiles = useProfileIndex();
   const wide = useMediaQuery(WIDE_QUERY, true);
   // One rule with the app shell (ai-dock.ts): a desktop screen with room beside the reading and any side panel.
-  const layout = useAiDockLayout();
-  /** The dock button shows: in the app shell, where there's room to dock. */
-  const canDock = dockable && layout.canDock;
+  const layout = useAiDockLayout(dockable === "page" ? "page" : "shell");
+  /** The dock button shows: in a row it can dock in, where there's room to dock. */
+  const canDock = !!dockable && layout.canDock;
   const docked = canDock && chat.docked;
   const [box, setBox] = useState<WinBox | null>(null);
   const [input, setInput] = useState("");

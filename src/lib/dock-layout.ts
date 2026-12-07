@@ -36,9 +36,10 @@ export function listFolds({ vw, sidePanel, aiDocked }: { vw: number; sidePanel: 
 /**
  * The most the docked helper may take: 45% of the screen (at most 640 px), and never so much that the reading gets
  * under READING_MIN_W beside the Library list (if it stays) and the side panels. Under AI_DOCK_MIN_W: it can't dock.
+ * `list: false`: a page with no Library list (the Study lab pages, lab-page.tsx).
  */
-export function aiDockMax({ vw, sideW, sidePanel }: { vw: number; sideW: number; sidePanel: boolean }): number {
-  const listW = listFolds({ vw, sidePanel, aiDocked: true }) ? 0 : LIST_W;
+export function aiDockMax({ vw, sideW, sidePanel, list = true }: { vw: number; sideW: number; sidePanel: boolean; list?: boolean }): number {
+  const listW = !list || listFolds({ vw, sidePanel, aiDocked: true }) ? 0 : LIST_W;
   return Math.floor(Math.min(640, vw * 0.45, vw - listW - sideW - READING_MIN_W));
 }
 

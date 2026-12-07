@@ -7,9 +7,9 @@
  * Data: STEP Bible (lib/word-journeys.ts), the KJV's Strong's tags and Strong's dictionary (lib/strongs.ts).
  */
 import Link from "next/link";
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { noteLab } from "@/lib/lab-badges";
-import { AiWindow } from "./ai-window";
+import { LabPage } from "./lab-page";
 import { askAboutVerse, openAi } from "@/lib/ai-chat";
 import { chapterTitle, findBook, readHref } from "@/lib/catalog";
 import { lettersOf, valueOf } from "@/lib/letter-values";
@@ -981,7 +981,7 @@ export function WordJourneys() {
   };
 
   return (
-    <main className="h-app overflow-y-auto bg-paper">
+    <LabPage>
       <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
         <header className="space-y-2">
@@ -1023,9 +1023,6 @@ export function WordJourneys() {
           </p>
         </footer>
       </div>
-      <Suspense fallback={null}>
-        <AiWindow />
-      </Suspense>
-    </main>
+    </LabPage>
   );
 }

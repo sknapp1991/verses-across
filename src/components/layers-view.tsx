@@ -7,8 +7,8 @@
  * Art and puzzle, built on the real traditions (gematria, isopsephy, abjad): never offered as hidden prophecy.
  */
 import Link from "next/link";
-import { createContext, memo, Suspense, useDeferredValue, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { AiWindow } from "./ai-window";
+import { createContext, memo, useDeferredValue, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { LabPage } from "./lab-page";
 import { askAboutVerse, openAi } from "@/lib/ai-chat";
 import { LAYER_VERSES } from "@/lib/layer-verses";
 import { lettersOf, tokensOf, valueOf, wordsOf, type Letter, type Script } from "@/lib/letter-values";
@@ -837,7 +837,7 @@ export function LayersView() {
   const [view, setView] = useState<View>("helix");
   return (
     <ViewCtx.Provider value={{ view, setView }}>
-    <main className="h-app overflow-y-auto bg-paper">
+    <LabPage>
       <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
       <header className="space-y-2">
@@ -886,10 +886,7 @@ export function LayersView() {
         </p>
       </footer>
       </div>
-      <Suspense fallback={null}>
-        <AiWindow />
-      </Suspense>
-    </main>
+    </LabPage>
     </ViewCtx.Provider>
   );
 }

@@ -31,7 +31,11 @@ export type AiDockLayout = {
   dockedShowing: boolean;
 };
 
-export function useAiDockLayout(): AiDockLayout {
+/**
+ * `scope`: "shell", the reader's row (the Library list and the side panels share it); "page", a Study lab page
+ * (lab-page.tsx: just the tool and the helper; side panels left open in the reader don't count there).
+ */
+export function useAiDockLayout(scope: "shell" | "page" = "shell"): AiDockLayout {
   const wide = useMediaQuery(WIDE_QUERY, true);
   const dockWide = useMediaQuery(AI_DOCK_QUERY, false);
   const vw = useViewportWidth();
@@ -40,9 +44,9 @@ export function useAiDockLayout(): AiDockLayout {
   const hides = useSimpleHides();
   const showing = useAiDockShowing();
   const privateMode = usePrivate();
-  const count = tabs.filter((t) => !hides(t)).length + (xrefMode ? 1 : 0);
+  const count = scope === "page" ? 0 : tabs.filter((t) => !hides(t)).length + (xrefMode ? 1 : 0);
   const sideW = sideDockWidth({ count, split, each: panelWidth ?? null, vw });
-  const maxW = aiDockMax({ vw, sideW, sidePanel: count > 0 });
+  const maxW = aiDockMax({ vw, sideW, sidePanel: count > 0, list: scope === "shell" });
   const canDock = wide && dockWide && maxW >= AI_DOCK_MIN_W;
   return { canDock, maxW, dockedShowing: canDock && showing && !privateMode };
 }

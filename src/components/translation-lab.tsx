@@ -6,8 +6,8 @@
  * see why the translations part ways. Texts are shown exactly as written; only the marks around words are added.
  */
 import Link from "next/link";
-import { Suspense, useEffect, useMemo, useState } from "react";
-import { AiWindow } from "./ai-window";
+import { useEffect, useMemo, useState } from "react";
+import { LabPage } from "./lab-page";
 import { askAboutVerse, sendAi } from "@/lib/ai-chat";
 import { booksOfWork, chapterTitle, findBook, getVersion, readHref, versionsForWork } from "@/lib/catalog";
 import { getLanguage } from "@/lib/languages";
@@ -285,7 +285,7 @@ export function TranslationLab() {
 
   const sel = "min-h-10 rounded-lg border border-line bg-raised px-2 text-sm text-ink";
   return (
-    <main className="h-app overflow-y-auto bg-paper">
+    <LabPage>
       <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
         <header className="space-y-2">
@@ -557,10 +557,7 @@ left out: {getVersion(base)?.abbr} words listed under a verse
           </p>
         </footer>
       </div>
-      <Suspense fallback={null}>
-        <AiWindow />
-      </Suspense>
-    </main>
+    </LabPage>
   );
 }
 

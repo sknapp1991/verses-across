@@ -7,9 +7,9 @@
  * (scripts/build-echoes.mts). Texts load only when shown.
  */
 import Link from "next/link";
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { noteLab } from "@/lib/lab-badges";
-import { AiWindow } from "./ai-window";
+import { LabPage } from "./lab-page";
 import { askAboutVerse, openAi } from "@/lib/ai-chat";
 import { findBook, readHref } from "@/lib/catalog";
 import { fetchBook } from "@/lib/chapter-store";
@@ -553,7 +553,7 @@ const TABS: [Tab, string][] = [
 export function Echoes() {
   const [tab, setTab] = useState<Tab>("map");
   return (
-    <main className="h-app overflow-y-auto bg-paper">
+    <LabPage>
       <LabTopBar />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
         <header className="space-y-2">
@@ -607,9 +607,6 @@ export function Echoes() {
           </p>
         </footer>
       </div>
-      <Suspense fallback={null}>
-        <AiWindow />
-      </Suspense>
-    </main>
+    </LabPage>
   );
 }
