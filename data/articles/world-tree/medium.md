@@ -76,7 +76,7 @@ The diagram is read in two directions. It describes how the hidden, infinite God
 
 In the Maya world the great ceiba tree, *yaxche* (green tree, or first tree), stands at the center. Ancient and colonial Maya sources picture a tree at each of the four directions, each with its own color, and a green one in the middle. At Palenque, the Tablet of the Cross shows a cross-shaped world tree with a sacred bird perched on top. The ceiba is still honored; it is Guatemala's national tree, and farmers often leave it standing when they clear a field.
 
-The *Popol Vuh* has its own tree at the edge of death. In Lewis Spence's retelling, the lords of the underworld kill the hero Hunhun-Ahpu and hang his head in a tree, "which speedily became covered with gourds," and "All in Xibalba were forbidden the fruit of that tree." A young woman, Xquiq, disobeys and reaches for the fruit; the head spits into her palm, and she conceives the Hero Twins, who will defeat the lords of death. A forbidden tree, a hand reaching for fruit, and life coming out of death: the echoes with Eden and the cross are hard to miss, though the stories grew up entirely apart.
+The *Popol Vuh* has its own tree at the edge of death. In Lewis Spence's retelling, the lords of the underworld kill the hero Hunhun-Ahpu and hang his head in a tree, "which speedily became covered with gourds," and "All in Xibalba were forbidden the fruit of that tree." A young woman, Xquiq, disobeys and reaches for the fruit; the head spits into her palm, and she conceives the Hero Twins, who will defeat the lords of death. A forbidden tree, a hand reaching for fruit, and life coming out of death: the echoes with Eden and the cross are hard to miss, though the stories grew up apart.
 
 ## What the tree teaches
 
@@ -98,7 +98,7 @@ Set side by side, the world trees say several things at once. This essay's readi
 
 - Mircea Eliade, *Patterns in Comparative Religion* (1958).
 - Roger Cook, *The Tree of Life: Image for the Cosmos* (1974).
-- John Lindow, *Norse Mythology: A Guide to the Gods, Heroes, Rituals, and Beliefs* (Oxford, 2001).
+- John Lindow, *Norse Mythology: A Guide to the Gods, Heroes, Rituals, and Beliefs* (Oxford, 2002).
 - Gershom Scholem, *Kabbalah* (1974).
 - Linda Schele and David Freidel, *A Forest of Kings* (1990).
 - On this site: *The Poetic Edda* (Bellows), the *Prose Edda* (Anderson), the Bhagavad Gita (Besant), the Upanishads (Max Müller), the Udana (Sujato), the *Popol Vuh* (Spence) and Irenaeus's *Against Heresies*.

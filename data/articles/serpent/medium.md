@@ -20,7 +20,7 @@ Almost every meaning the serpent carries grows out of those facts. Danger, cunni
 
 The Hebrew word for "subtil" is *arum* (crafty, shrewd), and it sits one verse after the man and woman are described as *arummim* (naked) in Genesis 2:25. Many scholars see a deliberate play on words: the naked pair meet the crafty one.
 
-The serpent's speech is a half-truth. "Ye shall not surely die: for God doth know that in the day ye eat thereof, then your eyes shall be opened, and ye shall be as gods, knowing good and evil." (Genesis 3:4–5) Their eyes are opened; they do not die that day; and yet death enters the story. The curse that follows sets the snake on its belly and puts "enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel." (Genesis 3:15)
+The serpent's speech is a half-truth. "Ye shall not surely die: For God doth know that in the day ye eat thereof, then your eyes shall be opened, and ye shall be as gods, knowing good and evil." (Genesis 3:4–5) Their eyes are opened; they do not die that day; and yet death enters the story. The curse that follows sets the snake on its belly and puts "enmity between thee and the woman, and between thy seed and her seed; it shall bruise thy head, and thou shalt bruise his heel." (Genesis 3:15)
 
 Genesis itself never calls the serpent Satan. That link is made later. The Wisdom of Solomon says "through envy of the devil came death into the world" (Wisdom 2:24), and Revelation speaks of "that old serpent, called the Devil, and Satan" (Revelation 12:9). Some later Jewish midrash has the angel Samael ride the serpent like a mount. Many Christians read Genesis 3:15 as the first promise of a redeemer who will crush the serpent's head; Jewish readers have more often taken it as a picture of the lasting struggle between people and snakes, or between people and the impulse to do wrong. Those are readings; the text itself gives a talking animal, a question, and a curse.
 
@@ -46,7 +46,7 @@ The setting matters. Egypt's kings wore the *uraeus* (the rearing cobra) on thei
 
 In many ancient myths the great serpent is the enemy of order.
 
-- **Leviathan.** Isaiah promises that the LORD "shall punish leviathan the piercing serpent, even leviathan that crooked serpent" (Isaiah 27:1), and a psalm remembers that God "brakest the heads of leviathan in pieces" (Psalm 74:14). The older Canaanite texts from Ugarit describe a sea monster, Lotan, in almost the same words.
+- **Leviathan.** Isaiah promises that the LORD "shall punish leviathan the piercing serpent, even leviathan that crooked serpent" (Isaiah 27:1), and a psalm remembers that God "brakest the heads of leviathan in pieces" (Psalm 74:14). The older Canaanite texts from Ugarit describe a sea monster, Lotan, in almost the same words as Isaiah's Hebrew.
 - **Apophis.** In Egypt the serpent Apophis (Apep) attacks the sun god Ra's boat every night as it passes through the underworld. Chapter 39 of the *Book of the Dead* is a spell to drive a serpent back: "Apep falleth down, the enemy of Râ." Yet Egypt also pictured a coiled serpent, Mehen, wrapped around Ra to protect him on that same journey.
 - **Jormungandr.** In the Norse myths told in the *Prose Edda*, the gods throw Loki's child, the Midgard serpent, into the deep sea, where it grows until "he lies in the midst of the ocean, surrounds all the earth, and bites his own tail." At Ragnarok, Thor kills it, then "retreats only nine paces when he falls to the earth dead, poisoned by the venom that the serpent blows on him."
 

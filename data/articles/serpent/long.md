@@ -23,7 +23,7 @@ Almost every meaning the serpent carries grows from these facts: danger, cunning
 
 Genesis was not the first ancient story in which a snake comes between a human being and life. In the Mesopotamian *Epic of Gilgamesh*, the hero, grieving his friend Enkidu, seeks out the flood survivor Utnapishtim to learn the secret of life. On the way home he carries a plant that restores youth. He stops to bathe in a pool, and, in R. Campbell Thompson's translation, "here was a serpent who snuff'd the plant's fragrance, Darted he up ... and snatch'd the plant." In most modern translations the snake sheds its skin as it goes. Gilgamesh sits down and weeps (Gilgamesh, Tablet XI).
 
-Here the snake is not a tempter. It is simply the animal that gets the renewal humans wanted. Readers of Genesis in the ancient Near East already knew a snake that cheated a man of life.
+Here the snake is not a tempter. It is simply the animal that gets the renewal humans wanted. Readers of Genesis in the ancient Near East may already have known a snake that cheated a man of life.
 
 ## Eden: the crafty one
 
@@ -45,7 +45,7 @@ The serpent is cursed to go on its belly and eat dust, and God says: "I will put
 
 ### Who was the serpent?
 
-Genesis never calls the serpent Satan, an angel or a demon; it is one of the "beast[s] of the field." The identification came later. The Wisdom of Solomon, a Jewish book from the last centuries BCE that is in the Catholic and Orthodox Old Testament and in the King James Apocrypha, says "through envy of the devil came death into the world" (Wisdom 2:24). Paul writes of how "the serpent beguiled Eve through his subtilty" (2 Corinthians 11:3), and Revelation names "that old serpent, called the Devil, and Satan" (Revelation 12:9; compare Revelation 20:2). Some later Jewish midrash tells that the angel Samael rode the serpent as a mount.
+Genesis never calls the serpent Satan, an angel or a demon; it is one of the "beast[s] of the field." The identification came later. The Wisdom of Solomon, a Jewish book from around the first century BCE that is in the Catholic and Orthodox Old Testament and in the King James Apocrypha, says "through envy of the devil came death into the world" (Wisdom 2:24). Paul writes of how "the serpent beguiled Eve through his subtilty" (2 Corinthians 11:3), and Revelation names "that old serpent, called the Devil, and Satan" (Revelation 12:9; compare Revelation 20:2). Some later Jewish midrash tells that the angel Samael rode the serpent as a mount.
 
 From early on, many Christians have read Genesis 3:15 as the *protoevangelium* (the first gospel): a promise that a descendant of Eve would crush the serpent's head. Jewish readers have more often taken it as a picture of the lasting struggle between people and snakes, or between people and the inclination to do wrong. Both are interpretations. The text itself gives a talking animal, a question, a half-truth and a curse.
 
@@ -85,11 +85,11 @@ In many ancient myths the great serpent is the enemy of the ordered world.
 
 Isaiah promises: "In that day the LORD with his sore and great and strong sword shall punish leviathan the piercing serpent, even leviathan that crooked serpent; and he shall slay the dragon that is in the sea." (Isaiah 27:1) A psalm looks back to creation: "Thou didst divide the sea by thy strength: thou brakest the heads of the dragons in the waters. Thou brakest the heads of leviathan in pieces" (Psalm 74:13–14). In Job, God asks, "Canst thou draw out leviathan with an hook?" (Job 41:1)
 
-The texts from ancient Ugarit, on the Syrian coast, describe a sea monster called Lotan in nearly the same words as Isaiah, "the fleeing serpent ... the twisting serpent." Scholars widely agree that the biblical writers drew on a shared Canaanite picture of the sea serpent as chaos, and used it to say that the LORD rules over it.
+The texts from ancient Ugarit, on the Syrian coast, describe a sea monster called Lotan in nearly the same words as Isaiah's Hebrew, which modern translations render "the fleeing serpent ... the twisting serpent." Scholars widely agree that the biblical writers drew on a shared Canaanite picture of the sea serpent as chaos, and used it to say that the LORD rules over it.
 
 ### Apophis and the night journey of Ra
 
-In Egyptian religion the sun god Ra sails through the underworld every night, and the great serpent Apophis (Apep) tries to stop him. Spells to defeat the serpent were recited in temples and written in funerary texts. Chapter 39 of the *Book of the Dead*, in Renouf's translation, ends in triumph: "Apep falleth; Apep goeth down; the enemy of Râ."
+In Egyptian religion the sun god Ra sails through the underworld every night, and the great serpent Apophis (Apep) tries to stop him. Spells to defeat the serpent were recited in temples and written in funerary texts. Chapter 39 of the *Book of the Dead*, in Renouf's translation, declares: "Apep falleth; Apep goeth down; the enemy of Râ," and ends with "Râ is triumphant over Apep."
 
 Yet Egypt never made the serpent simply evil. The coiled serpent Mehen wraps around Ra to protect him on the same night journey, and the cobra on the king's crown is a guardian. Chaos and protection wear the same form.
 

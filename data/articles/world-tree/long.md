@@ -4,7 +4,7 @@
 
 The Bible begins in a garden with a tree of life at its center, and it ends in a city with the same tree growing beside a river. Between those two trees stands a third that the first Christians called a tree: the cross. Far to the north, Norse poets sang of an ash called Yggdrasil whose roots reach the realm of the dead and whose branches hold up the worlds. In India the Buddha awoke beneath a fig tree, and the Bhagavad Gita describes a tree of that very kind growing upside down, its roots in heaven. Jewish mystics drew the powers of God as a tree. The Maya pictured a great ceiba standing at the center of the world, with four more trees at its corners.
 
-This study looks at these trees one at a time. It keeps apart what each text says and what readers, including this essay, have made of it. And it asks why so many peoples, with no contact between them, put a tree at the center of everything.
+This study looks at these trees one at a time. It keeps apart what each text says and what readers, including this essay, have made of it. And it asks why so many peoples, many with no contact between them, put a tree at the center of everything.
 
 Read the book itself, free: [The Poetic Edda](/read/edda/poetic-edda/1) in our library.
 
@@ -163,7 +163,7 @@ The K'iche' Maya *Popol Vuh* has its own tree at the edge of death. In Lewis Spe
 
 A young woman of Xibalba, Xquiq, goes alone to the tree. "Standing under the branches gazing at the fruit, the maiden stretched out her hand, and the head of Hunhun-Ahpu spat into the palm. The spittle caused her to conceive." She escapes the underworld and gives birth to the Hero Twins, who will one day defeat the lords of death.
 
-A forbidden tree, a hand reaching for fruit, a death that becomes a beginning: the echoes of Eden and of the cross are hard to miss. The stories grew up entirely apart, and their meanings differ; but they reach for the same picture.
+A forbidden tree, a hand reaching for fruit, a death that becomes a beginning: the echoes of Eden and of the cross are hard to miss. The stories grew up apart, and their meanings differ; but they reach for the same picture.
 
 ## What the tree teaches
 
@@ -187,7 +187,7 @@ Set side by side, the world trees say several things at once. This essay's readi
 
 - Mircea Eliade, *Patterns in Comparative Religion* (1958).
 - Roger Cook, *The Tree of Life: Image for the Cosmos* (1974).
-- John Lindow, *Norse Mythology: A Guide to the Gods, Heroes, Rituals, and Beliefs* (Oxford, 2001).
+- John Lindow, *Norse Mythology: A Guide to the Gods, Heroes, Rituals, and Beliefs* (Oxford, 2002).
 - Gershom Scholem, *Kabbalah* (1974).
 - Linda Schele and David Freidel, *A Forest of Kings* (1990).
 - On this site: *The Poetic Edda* (Bellows), the *Prose Edda* (Anderson), the Bhagavad Gita (Besant), the Upanishads (Max Müller), the Rig Veda (Griffith), the Udana (Sujato), the *Popol Vuh* (Spence) and Irenaeus's *Against Heresies*.
