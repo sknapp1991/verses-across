@@ -29,6 +29,8 @@ export const BATTLES_PATH = `${PRIVATE_LAB_PATH}/battles`;
 export const ART_PATH = `${PRIVATE_LAB_PATH}/art`;
 export const SACRED_MUSIC_PATH = `${PRIVATE_LAB_PATH}/sacred-music`;
 export const LEARNING_PATH = `${PRIVATE_LAB_PATH}/learning`;
+/** People profiles (hub b81ba4ff): the index here, each profile at PEOPLE_PATH/<slug> (src/lib/people.ts personSlug). */
+export const PEOPLE_PATH = `${PRIVATE_LAB_PATH}/people`;
 
 /**
  * Ready, graduating later (my brother, Dec 2): study tools that left the public Study lab for the private one, whole and
@@ -73,6 +75,7 @@ const PRIVATE_STATUS: Record<string, string> = {
   [ART_PATH]: "New: first version (Dec 6)",
   [SACRED_MUSIC_PATH]: "New: first version (Dec 6)",
   [LEARNING_PATH]: "New: first version (Dec 6)",
+  [PEOPLE_PATH]: "New: first version (Dec 7)",
 };
 export const READY_STATUS = "Ready, graduating later";
 
@@ -99,6 +102,7 @@ export const PRIVATE_PAGES = [
   { href: ART_PATH, title: "Sacred art across the ages", note: "About fifty works from the catacombs to 1900, Jewish, Christian, Islamic, Hindu, Buddhist, Sikh, Daoist and Shinto: the story each tells with a link to the text, things to look for, an era strip and tradition filters, a zoomable viewer, the same story by many hands, and a guided walk through time." },
   { href: SACRED_MUSIC_PATH, title: "Sacred music across the ages", note: "A grand staff where each tradition is a line or space and each chant, hymn or form is a note you tap: Vedic chant to gospel, Temple psalms to Bach, Qur'anic recitation, Sufi, Sikh, Buddhist and Shinto music, joined by lines of influence, with scales drawn on a staff and open recordings to play." },
   { href: LEARNING_PATH, title: "My learning paths", note: "Personal learning paths: languages, music, history, skills. Pick paths and a pace; this week's tasks as a focus card, a short Today list, notes for each week, streaks and badges, and room to add your own." },
+  { href: PEOPLE_PATH, title: "People in the articles", note: "Profiles of the people the articles name: who they were, a short summary, the articles that mention them, and their works in the library." },
 ];
 
 /**

@@ -1,0 +1,154 @@
+/**
+ * People profiles for the private lab (my brother, hub b81ba4ff; src/lib/people.ts): one profile for every name in
+ * data/articles/references.json `names`, written to src/lib/people-data.ts. Each has
+ * - the cached Wikipedia summary from data/articles/refs-cache.json (scripts/article-refs.mts fetched it; nothing is
+ *   fetched here), with its source, title and link for the CC BY-SA credit, exactly as the article cards show it;
+ * - the articles that name them, from the built public/articles/*.json (the depths whose study guide lists the
+ *   name), published ones in `mentions` and ones still in review in `review`;
+ * - their works in our library: the references.json books `by` them with a `read` link, and the catalog works in
+ *   WORKS below. The catalog has no author field, so WORKS is a hand-checked list, and the build stops if a work
+ *   doesn't exist or its catalog name (or its version's name or translator) doesn't name the person. Left out on
+ *   purpose: works only attributed to someone by tradition (the Golden Verses of Pythagoras, 1 Enoch) and
+ *   collections that hold other people's writing too (Hesiod and the Homeric Hymns: his two poems come from the
+ *   books list instead).
+ *
+ *   npx tsx scripts/build-people.mts      (also run by scripts/build-articles.mts at its end, so it never goes stale)
+ */
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { personSlug, type Person, type PersonMention, type PersonWork } from "../src/lib/people";
+import type { Depth } from "../src/lib/articles";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const read = (f: string) => JSON.parse(readFileSync(path.join(ROOT, f), "utf8"));
+const DEPTHS: Depth[] = ["short", "medium", "long"];
+
+type RefSpec = { wiki?: string; wikt?: string; wiktLang?: string; aka?: string[]; by?: string; read?: string };
+type Cat = {
+  works: { id: string; name: string }[];
+  versions: { id: string; work: string; name: string; translator?: string }[];
+  religions: { collections: { items: { id: string; work?: string; name: string }[] }[] }[];
+};
+
+/** Catalog works by the person (checked against the catalog when built; see the note at the top). */
+export const WORKS: Record<string, { work: string; version?: string; note?: string }[]> = {
+  Plato: [{ work: "republic" }, { work: "plato-dialogues" }],
+  Aristotle: [{ work: "metaphysics" }, { work: "nicomachean" }],
+  Augustine: [{ work: "confessions" }],
+  Confucius: [{ work: "analects", note: "his sayings, gathered by his disciples" }],
+  Mencius: [{ work: "mencius" }],
+  Patanjali: [{ work: "yoga-sutras" }],
+  "Carl Jung": [{ work: "jung-unconscious" }],
+  "David Hume": [{ work: "hume-dialogues" }],
+  "Martin Luther": [{ work: "bible", version: "luther1912", note: "his German Bible, in its 1912 revision" }],
+  "Lewis Spence": [{ work: "popol-vuh", version: "spence", note: "his retelling" }],
+};
+
+const fold = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase();
+const names = (name: string, r: RefSpec) => [name, ...(r.aka ?? [])].map(fold);
+const says = (text: string | undefined, forms: string[]) => !!text && forms.some((f) => new RegExp(`(^|[^a-z])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-z])`).test(fold(text)));
+
+/** The people, in references.json order. */
+export function buildPeople(): Person[] {
+  const refs = read("data/articles/references.json") as { names: Record<string, RefSpec>; books: Record<string, RefSpec> };
+  const cache = read("data/articles/refs-cache.json") as Record<string, { source: "Wikipedia" | "Wiktionary"; title: string; text: string; url: string }>;
+  const cat = read("data/catalog.json") as Cat;
+  const index = read("public/articles/index.json") as { slug: string; title: string; status: string }[];
+
+  // who each article names, depth by depth (its study guide's "n:<name>" entries)
+  const named = new Map<string, { published: PersonMention[]; review: PersonMention[] }>();
+  const built = new Set(readdirSync(path.join(ROOT, "public", "articles")));
+  for (const a of index) {
+    if (a.status !== "published" && a.status !== "review") continue;
+    if (!built.has(`${a.slug}.json`)) throw new Error(`people: public/articles/${a.slug}.json is missing`);
+    const art = read(`public/articles/${a.slug}.json`) as { tiers: Partial<Record<Depth, { study?: { key: string; kind: string; label: string }[] }>> };
+    const by = new Map<string, Depth[]>();
+    for (const d of DEPTHS)
+      for (const s of art.tiers[d]?.study ?? [])
+        if (s.kind === "name") {
+          const list = by.get(s.label) ?? [];
+          if (!list.includes(d)) list.push(d);
+          by.set(s.label, list);
+        }
+    for (const [name, depths] of by) {
+      const m = named.get(name) ?? { published: [], review: [] };
+      (a.status === "published" ? m.published : m.review).push({ slug: a.slug, title: a.title, depths });
+      named.set(name, m);
+    }
+  }
+
+  const firstBook = (work: string) => {
+    for (const r of cat.religions) for (const c of r.collections) for (const i of c.items) if (i.work === work) return i.id;
+    return null;
+  };
+  const people: Person[] = [];
+  for (const [name, r] of Object.entries(refs.names)) {
+    const forms = names(name, r);
+    const works: PersonWork[] = [];
+    // the books list: written by them, and in the library
+    for (const [title, b] of Object.entries(refs.books)) {
+      if (!b.by || fold(b.by) !== fold(name) || !b.read) continue;
+      const m = /^\/read\/([^/?#]+)\/([^/?#]+)\/(\d+)$/.exec(b.read);
+      if (!m) throw new Error(`people: ${title}: an unexpected read link ${b.read}`);
+      works.push({ title, work: m[1], book: m[2], chapter: Number(m[3]) });
+    }
+    // the hand-checked catalog works
+    for (const w of WORKS[name] ?? []) {
+      const work = cat.works.find((x) => x.id === w.work);
+      if (!work) throw new Error(`people: ${name}: no work "${w.work}" in the catalog`);
+      const version = w.version ? cat.versions.find((v) => v.id === w.version && v.work === w.work) : undefined;
+      if (w.version && !version) throw new Error(`people: ${name}: no version "${w.version}" of ${w.work}`);
+      const vs = version ? [version] : cat.versions.filter((v) => v.work === w.work);
+      if (!says(work.name, forms) && !vs.some((v) => says(v.name, forms) || says(v.translator, forms)))
+        throw new Error(`people: ${name}: the catalog doesn't name them for ${w.work}; check before listing it`);
+      const book = firstBook(w.work);
+      if (!book) throw new Error(`people: ${name}: ${w.work} has no books`);
+      // (a book from the books list already opens this work: keep that one, it names the book)
+      if (!w.version && works.some((x) => x.work === w.work && !x.version)) continue;
+      works.push({ title: version ? version.name : work.name, work: w.work, book, chapter: 1, ...(w.version ? { version: w.version } : {}), ...(w.note ? { note: w.note } : {}) });
+    }
+    const c = r.wiki ? cache[`wiki:${r.wiki}`] : undefined;
+    const m = named.get(name);
+    people.push({
+      slug: personSlug(name),
+      name,
+      aka: r.aka ?? [],
+      ...(c ? { summary: { source: c.source, title: c.title, text: c.text, url: c.url } } : {}),
+      mentions: m?.published ?? [],
+      review: m?.review ?? [],
+      works,
+    });
+  }
+  const slugs = new Set<string>();
+  for (const p of people) {
+    if (!p.slug || slugs.has(p.slug)) throw new Error(`people: slug "${p.slug}" (${p.name}) is empty or taken`);
+    slugs.add(p.slug);
+  }
+  return people;
+}
+
+/** Writes src/lib/people-data.ts (scripts/build-articles.mts calls this at its end). */
+export function writePeople() {
+  const people = buildPeople();
+  const body = [
+    "/**",
+    " * Generated by scripts/build-people.mts from data/articles/references.json, refs-cache.json (Wikipedia text, CC BY-SA",
+    " * 4.0: credit and link each summary where it is shown), the built public/articles and data/catalog.json. Do not edit",
+    " * by hand. Loaded only by the private lab's people pages, after the founder check.",
+    " */",
+    'import type { Person } from "./people";',
+    "",
+    "export const PEOPLE: Person[] = [",
+    ...people.map((p) => `  ${JSON.stringify(p)},`),
+    "];",
+    "",
+  ].join("\n");
+  writeFileSync(path.join(ROOT, "src", "lib", "people-data.ts"), body);
+  console.log(`people-data.ts: ${people.length} people, ${people.filter((p) => p.mentions.length).length} in published articles, ${people.filter((p) => p.works.length).length} with works in the library`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) writePeople();

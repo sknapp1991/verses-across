@@ -50,6 +50,7 @@ const SHORT: Record<string, string> = {
   art: "Sacred art",
   "sacred-music": "Sacred music",
   learning: "Learning paths",
+  people: "Article people",
 };
 
 /** The game among the study pages: drawn as a flower in every view and placed apart. */
@@ -176,6 +177,8 @@ export const PAGE_META: Record<string, PageMeta> = {
   "sacred-music": { theme: "worship", era: "kingdom", span: ["kingdom", "church"], place: null, tree: "worship", sky: "harp" },
   // not a Bible page: personal learning, downstream on the river where life carries on; everywhere on the map
   learning: { theme: "teaching", era: "church", span: ["church", "church"], place: null, tree: "teaching", sky: "lamp" },
+  // the people the articles name: thinkers, writers and figures of many traditions, most after the Bible's days
+  people: { theme: "people", era: "church", span: ["kingdom", "church"], place: null, tree: "people", sky: "shepherd" },
 };
 
 /**

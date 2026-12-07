@@ -21,6 +21,7 @@ import type { Article, Depth, RelatedArticle, StudyRef } from "@/lib/articles";
 import { pageOf, pdfAsksAboutAnswers, PRINT_ANSWERS_ATTR, RELATED_PAGE_SIZE } from "@/lib/article-ui";
 import { isRead, pdfMineLabel } from "@/lib/article-reading";
 import { BarPopup } from "@/components/article-top-bar";
+import { ProfileSlot } from "@/components/founder-gate";
 import { CheckIcon, CloseIcon, ShareIcon } from "./icons";
 
 type Ctx = { slug: string; articleTitle: string };
@@ -134,6 +135,8 @@ export function RefCard({ r, ctx, onClose }: { r: StudyRef; ctx: Ctx; onClose?: 
           </Link>
         </span>
       )}
+      {/* a founder's device only: the person's profile in the private lab (hub b81ba4ff) */}
+      {r.kind === "name" && <ProfileSlot name={r.label} />}
       {!text && !r.gloss && <span className="block text-muted">No summary yet.</span>}
     </span>
   );

@@ -8,7 +8,8 @@
  * GarlandSlot is the Progress entry: for now only a founder's device sees it; GARLAND_LAUNCHED opens it to everyone
  * (greyed with the unlock table below level 5). The same gate holds Garland v2's finds watcher (FindsSlot, app-wide:
  * milestone, world and secret finds and their quiet toast) and the small garland on the reader's own study-group card
- * (GroupGarlandSlot): nothing of either loads for anyone else.
+ * (GroupGarlandSlot): nothing of either loads for anyone else. ProfileSlot is the founder-only Profile link on an
+ * article's name card (People in the articles, hub b81ba4ff).
  */
 import Link from "next/link";
 import { useEffect, useState, type ComponentType } from "react";
@@ -58,10 +59,16 @@ const GRADUATING: Record<GraduatingPage, () => Promise<ComponentType>> = {
   commentary: () => import("./commentary").then((m) => m.Commentary),
 };
 
-type Page = "index" | "garland" | "covenants" | "music" | "kingdoms" | "sin" | "characters" | "feasts" | "visions" | "temples" | "names" | "genealogies" | "women" | "parables" | "angels" | "miracles" | "daily-life" | "numbers" | "battles" | "art" | "sacred-music" | "learning" | GraduatingPage;
-const load = (page: Page): Promise<ComponentType> =>
+type Page = "index" | "garland" | "covenants" | "music" | "kingdoms" | "sin" | "characters" | "feasts" | "visions" | "temples" | "names" | "genealogies" | "women" | "parables" | "angels" | "miracles" | "daily-life" | "numbers" | "battles" | "art" | "sacred-music" | "learning" | "people" | "person" | GraduatingPage;
+/** What a page is handed: a person's profile gets its slug (src/app/[lab]/people/[person]/page.tsx); the rest nothing. */
+type ViewProps = { slug?: string };
+const load = (page: Page): Promise<ComponentType<ViewProps>> =>
   page in GRADUATING
     ? GRADUATING[page as GraduatingPage]()
+    : page === "people"
+    ? import("./people-view").then((m) => m.PeopleView)
+    : page === "person"
+    ? import("./people-view").then((m) => m.PersonProfile)
     : page === "learning"
     ? import("./learning-paths-view").then((m) => m.LearningPathsView)
     : page === "art"
@@ -106,9 +113,9 @@ const load = (page: Page): Promise<ComponentType> =>
         ? import("./bible-music-view").then((m) => m.BibleMusicView)
         : import("./private-lab-index").then((m) => m.PrivateLabIndex);
 
-export function FounderGate({ page }: { page: Page }) {
+export function FounderGate({ page, slug }: { page: Page; slug?: string }) {
   const ok = useFounder();
-  const [View, setView] = useState<ComponentType | null>(null);
+  const [View, setView] = useState<ComponentType<ViewProps> | null>(null);
   const [home, setHome] = useState<string | null>(null);
   useEffect(() => {
     if (!ok) return;
@@ -126,7 +133,7 @@ export function FounderGate({ page }: { page: Page }) {
   if (ok && View && home)
     return (
       <LabHome.Provider value={home}>
-        <View />
+        <View slug={slug} />
       </LabHome.Provider>
     );
   return (
@@ -196,4 +203,32 @@ export function GroupGarlandSlot() {
     };
   }, [open]);
   return open && C ? <C /> : null;
+}
+
+/**
+ * The Profile link on an article's name card (article-study.tsx RefCard; my brother, hub b81ba4ff): nothing at all
+ * unless this device is a founder's, the same check as the lab's gate. The lab's address and the people helpers load
+ * only after it passes, so no public bundle names them. Its own small component, so the name card reads no search
+ * params and still prerenders.
+ */
+export function ProfileSlot({ name }: { name: string }) {
+  const ok = useFounder();
+  const [href, setHref] = useState<string | null>(null);
+  const open = SITE_SIDE === "scriptures" && ok === true;
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    void Promise.all([import("@/lib/private-lab"), import("@/lib/people")]).then(([lab, people]) => live && setHref(`${lab.PEOPLE_PATH}/${people.personSlug(name)}`));
+    return () => {
+      live = false;
+    };
+  }, [open, name]);
+  return open && href ? (
+    <span className="mt-1 block text-xs">
+      <Link href={href} className="text-accent underline underline-offset-2">
+        Profile
+      </Link>{" "}
+      <span className="text-faint">(private lab)</span>
+    </span>
+  ) : null;
 }
