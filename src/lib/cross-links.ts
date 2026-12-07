@@ -33,5 +33,5 @@ export function labLineFor(article: Pick<Article, "series" | "tiers">, depth: De
   const words = (article.tiers[depth]?.study ?? []).filter((r) => r.kind === "word");
   const biblical = words.filter((r) => r.lang === "Hebrew" || r.lang === "Greek").length;
   if (biblical >= WORD_STUDY_MIN && biblical * 2 >= words.length) return { href: "/word-journeys", text: "Follow a Hebrew or Greek word through the Bible in Word journeys" };
-  return { href: LAB_CROSS.href, text: "Try the Study lab" };
+  return { href: LAB_CROSS.href, text: "More ways in: the Study lab" };
 }

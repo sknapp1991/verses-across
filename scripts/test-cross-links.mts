@@ -50,7 +50,9 @@ const lab = src("src/components/study-lab-landing.tsx");
 ok(/crossLinksOn\(SITE_SIDE\) && <CrossLink href=\{LAB_CROSS\.href\} name=\{LAB_CROSS\.name\} line=\{LAB_CROSS\.line\} \/>/.test(landing), "Articles landing: the Study lab pill, gated on the site");
 ok(/crossLinksOn\(SITE_SIDE\) && \(\s*<div[^>]*>\s*<CrossLink href=\{ARTICLES_CROSS\.href\} name=\{ARTICLES_CROSS\.name\} line=\{ARTICLES_CROSS\.line\} \/>/.test(lab), "Study lab landing: the Articles pill, gated on the site");
 const bits = src("src/components/landing-bits.tsx");
-const cross = bits.slice(bits.indexOf("export function CrossLink"));
+const crossAt = bits.indexOf("export function CrossLink");
+const crossEnd = bits.indexOf("\nexport ", crossAt + 1);
+const cross = bits.slice(crossAt, crossEnd < 0 ? undefined : crossEnd);
 ok(/<Link\s+href=\{href\}/.test(cross) && !/useState|useEffect|onClick/.test(cross), "CrossLink is a plain Link with no client state");
 ok(articlesPage.includes("<ArticlesLanding") && !articlesPage.startsWith('"use client"'), "/articles is still a server page");
 ok(labPage.includes("<StudyLabLanding") && !labPage.startsWith('"use client"'), "/study-lab is still a server page");
@@ -75,7 +77,7 @@ ok(labLineFor(art(heb(WORD_STUDY_MIN - 1)), "medium").href === "/study-lab", "fe
 ok(labLineFor(art([...heb(4), ...other(4)]), "medium").href === "/word-journeys", "half the words Hebrew/Greek is a word study");
 ok(labLineFor(art([...heb(4), ...other(5)]), "medium").href === "/study-lab", "mostly other languages -> the Study lab");
 ok(labLineFor(art(heb(6)), "long").href === "/study-lab", "the signal is this depth's study guide only");
-ok(labLineFor(art([]), "medium").text === "Try the Study lab", "the plain line reads Try the Study lab");
+ok(labLineFor(art([]), "medium").text === "More ways in: the Study lab", "the plain line reads More ways in: the Study lab");
 
 // the real published articles: every line goes to a public lab page or the lab itself
 const index = JSON.parse(src("public/articles/index.json")) as { slug: string; status: string }[];
