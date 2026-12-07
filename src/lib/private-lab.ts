@@ -65,7 +65,7 @@ const PRIVATE_STATUS: Record<string, string> = {
   [WOMEN_PATH]: "Queued: Sep 7",
   [VISIONS_PATH]: "Queued: Oct 5",
   [MUSIC_PATH]: "Queued: Nov 2",
-  [DAILY_LIFE_PATH]: "Queued: Dec 7",
+  [DAILY_LIFE_PATH]: "Queued: Dec 6",
   [GENEALOGIES_PATH]: "Queued: 2028",
   [ANGELS_PATH]: "Queued: 2028",
   [NUMBERS_PATH]: "Queued: 2028",
@@ -75,7 +75,7 @@ const PRIVATE_STATUS: Record<string, string> = {
   [ART_PATH]: "New: first version (Dec 6)",
   [SACRED_MUSIC_PATH]: "New: first version (Dec 6)",
   [LEARNING_PATH]: "New: first version (Dec 6)",
-  [PEOPLE_PATH]: "New: first version (Dec 7)",
+  [PEOPLE_PATH]: "New: first version (Dec 6)",
 };
 export const READY_STATUS = "Ready, graduating later";
 

@@ -1,5 +1,5 @@
 /**
- * People profiles (my brother, hub b81ba4ff, Dec 7: the start of a future "HistoryAcross"): every name the articles'
+ * People profiles (my brother, hub b81ba4ff, Dec 6: the start of a future "HistoryAcross"): every name the articles'
  * study guides know (data/articles/references.json `names`) gets a profile of its own in the private lab. The data is
  * built by scripts/build-people.mts into src/lib/people-data.ts; this file holds only the types and the slug, so the
  * founder-only Profile link on an article's name card (founder-gate.tsx ProfileSlot) can load it after the check.

@@ -224,7 +224,7 @@ export function ProfileSlot({ name }: { name: string }) {
     };
   }, [open, name]);
   return open && href ? (
-    <span className="mt-1 block text-xs">
+    <span className="mt-1 block text-xs print:hidden">
       <Link href={href} className="text-accent underline underline-offset-2">
         Profile
       </Link>{" "}

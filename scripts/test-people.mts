@@ -116,7 +116,7 @@ for (const [file, page] of [
 ok(gate.includes('page === "people"\n    ? import("./people-view")') && gate.includes('page === "person"\n    ? import("./people-view")'), "the gate loads the people pages after the check");
 ok(PEOPLE_PATH === `/${PRIVATE_LAB_SEGMENT}/people`, "PEOPLE_PATH is in the private lab");
 ok(PRIVATE_PAGES.some((p) => p.href === PEOPLE_PATH), "listed in the private lab");
-ok(PENDING_RELEASES.some((p) => p.href === PEOPLE_PATH && p.status === "New: first version (Dec 7)"), 'status "New: first version (Dec 7)"');
+ok(PENDING_RELEASES.some((p) => p.href === PEOPLE_PATH && p.status === "New: first version (Dec 6)"), 'status "New: first version (Dec 6)"');
 for (const side of ["scriptures", "library"] as const) {
   const urls = sitemapParts(side).flatMap((p) => p.entries.map((e) => e.url));
   ok(!urls.some((u) => u.includes(PRIVATE_LAB_SEGMENT)), `${side}: no private lab address in the sitemap`);
