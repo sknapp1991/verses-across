@@ -16,10 +16,10 @@ import { readHref } from "@/lib/catalog";
 import type { FoundRef } from "@/lib/refs";
 import { GUIDE_VERSE_ID, RefLink, versesOf } from "@/components/ref-link";
 import { getItem, toggle, useStudy } from "@/lib/study";
-import { toggleSaved, useSavedRefs, type SavedKind, type SavedRef } from "@/lib/article-study";
+import { toggleSaved, useReadArticles, useSavedRefs, type SavedKind, type SavedRef } from "@/lib/article-study";
 import type { Article, Depth, RelatedArticle, StudyRef } from "@/lib/articles";
 import { pageOf, pdfAsksAboutAnswers, PRINT_ANSWERS_ATTR, RELATED_PAGE_SIZE } from "@/lib/article-ui";
-import { pdfMineLabel } from "@/lib/article-reading";
+import { isRead, pdfMineLabel } from "@/lib/article-reading";
 import { BarPopup } from "@/components/article-top-bar";
 import { CheckIcon, CloseIcon, ShareIcon } from "./icons";
 
@@ -286,6 +286,7 @@ function RelatedPager({ slug, related }: { slug: string; related: RelatedArticle
   const [at, setAt] = useState({ slug, page: 0 });
   const view = pageOf(related, at.slug === slug ? at.page : 0, RELATED_PAGE_SIZE);
   const go = (to: number) => setAt({ slug, page: to });
+  const read = useReadArticles(); // this device's read marks (empty on the server, so no hydration mismatch)
   const first = view.page * RELATED_PAGE_SIZE + 1;
   const last = first + view.items.length - 1;
   return (
@@ -313,7 +314,15 @@ function RelatedPager({ slug, related }: { slug: string; related: RelatedArticle
         {view.items.map((a) => (
           <li key={a.slug}>
             <Link href={`/articles/${a.slug}`} className="flex h-full min-h-11 flex-col rounded-xl border border-line bg-paper p-3 hover:border-accent">
-              <span className="block font-serif text-ink">{a.title}</span>
+              <span className="flex items-start justify-between gap-2">
+                <span className="block font-serif text-ink">{a.title}</span>
+                {isRead(read, a.slug) && (
+                  <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full bg-accent/10 px-2 py-0.5 text-xs text-accent">
+                    <CheckIcon width={12} height={12} aria-hidden />
+                    Read
+                  </span>
+                )}
+              </span>
               {a.shared.length > 0 && <span className="mt-0.5 block text-xs text-faint">{a.shared.join(" · ")}</span>}
             </Link>
           </li>
