@@ -4188,25 +4188,61 @@ async function kebraNagast() {
  *   VI  (11 → 11) one to one. "All Israel have a portion…" and "Wise men have taught in the Mishnah tongue…",
  *                 which Taylor prints before §1 of chapter VI only, are chapter 6's note.
  *
- * FIXES: slips of the Sacred Texts transcription, each checked against the 1897 printing; the modern explanatory
- * glosses Sacred Texts added in round brackets (not in Taylor) are taken out, and where one stood in place of
- * Taylor's Scripture reference (3:5) his reference is put back. 3:21 breaks off on Sacred Texts after "Beloved is man
- * that he was created"; the rest of the saying is taken from the 1897 printing (all three scans agree). Taylor's own
- * brackets ("(or teach)", "(Ps. lxxxii. 1)", "(Mishnah)" in 3:11, "These (?)" in 6:8), his "R. said" (4:29) and
- * his spellings (Thorah, Shime'on, Çaddiq) are kept. Sacred Texts leaves out some of Taylor's Scripture references
- * (e.g. 3:6 "(Ezek. xli. 22)"); those are not restored, except where a gloss had replaced one.
+ * FIXES (keyed by Taylor's chapter:§, not the site's numbers), each checked against the 1897 printing:
+ *  - slips of the Sacred Texts transcription;
+ *  - glosses Sacred Texts put into the text in round brackets: the modern explanations at his §III 28 (site 3:18) and
+ *    V 9 (site 5:6) are not in Taylor and are taken out; at VI 4 it inlined Taylor's own footnote ("This is a
+ *    Talmudic phrase for a poor man's fare"), which is left out with his other notes; at III 5 (site 3:3) a gloss
+ *    stood in place of his reference "(Is. xxviii. 8)", which is put back;
+ *  - Taylor's Scripture references that the transcription dropped (REFS below), restored where they stand in the
+ *    print, so all his references in the text are kept (references in his notes are not);
+ *  - his cross-references to his own sections, renumbered to the site's numbering: "(iii. 18)" at I 16 → "(iii. 12)",
+ *    "(i. 14)" at IV 9 → "(i. 13)", "(iv. 3)" at VI 4 → "(iv. 1)", "(i. 19)" at VI 6 → "(i. 18)", "(§ 3)" at III 9
+ *    → "(§ 2)"; "(iii. 1)" at II 1 and "(ii. 1)" at III 1 keep their numbers (the same in both);
+ *  - III 21 breaks off on Sacred Texts after "Beloved is man that he was created"; the rest of the saying is taken
+ *    from the print (all three scans agree);
+ *  - chapter VI's heading reference: "Ix. 21" → "lx. 21", and the dropped "Rom. xi. 26" restored.
+ * Taylor's own brackets ("(or teach)", "(Mishnah)" in III 11, "These (?)" in VI 8), his "R. said" (IV 29) and his
+ * spellings (Thorah, Shime'on, Çaddiq) are kept.
  */
 async function pirkeiAvotTaylor() {
   const FIXES: Record<string, [string, string][]> = {
+    "1:1": [["and Jehoshua' to the elders,", "and Jehoshua' to the elders (Josh. xxiv. 31; Jud. ii. 7),"]], // REFS
+    "1:2": [["and on the Worship,", "and on the Worship (Rom. ix. 4),"]], // REFS
     "1:3": [["without a view to receives recompense", "without a view to receive recompense"]],
-    "1:8": [["the wicked;. and", "the wicked; and"]],
     "1:6": [["His own wife, they meant", "(His own wife, they meant"]], // Taylor: "6. (His own wife, …"; the "(" was lost
-    "2:1": [["reward of precepts,;", "reward of precepts;"], ["above thee-a seeing eye", "above thee—a seeing eye"]],
+    "1:8": [["the wicked;. and", "the wicked; and"]],
+    "1:13": [["bringing them nigh to the Thorah", "bringing them nigh (Deut. xxx. 14; Eph. ii. 17) to the Thorah"]], // REFS
+    "1:16": [["expression of countenance.", "expression of countenance (iii. 12)."]], // REFS; his "(iii. 18)" = site 3:12
+    "2:1": [
+      ["brings him honour from men", "brings him honour (Phil. iv. 8) from men"], // REFS
+      ["reward of precepts,;", "reward of precepts;"],
+      ["the hands of transgression: know", "the hands of transgression (iii. 1): know"], // REFS
+      ["above thee-a seeing eye, and a hearing ear, and", "above thee—a seeing eye, and a hearing ear (1 Pet. iii. 12), and"], // REFS
+      ["written in a book.", "written in a book (Dan. vii. 10)."], // REFS
+    ],
+    "2:7": [["he saw a skull which", "he saw a skull (Matt. xxvii. 33) which"]], // REFS
+    "2:8": [["more witchcrafts: more Thorah, more life:", "more witchcrafts (Nah. iii. 4): more Thorah, more life (Prov. iii. 1, 2):"]], // REFS
+    "2:9": [["wast thou created.", "wast thou created (Luke xvii. 10; 1 Cor. ix. 16)."]], // REFS
     "2:10": [["Jochanan 'ben Zakai", "Jochanan ben Zakai"]],
     "2:12": [["which Is the good way", "which is the good way"]],
+    "2:13": [["merciful and giveth:", "merciful and giveth (Ps. xxxvii. 21):"]], // REFS
+    "2:14": [["as coals of fire.", "as coals of fire (Jer. v. 14)."]], // REFS
+    "2:16": [["Let the property of thy friend", "Let the property (Luke xvi. 11, 12) of thy friend"]], // REFS
+    "2:18": [["make answer to Epicurus", "make answer (1 Pet. iii. 15) to Epicurus"]], // REFS
+    "3:1": [
+      ["the hands of transgression. Know", "the hands of transgression (ii. 1). Know"], // REFS
+      ["to worm and maggot;", "to worm and maggot (Job xxv. 6);"], // REFS
+    ],
+    "3:2": [["peace of the kingdom, since", "peace of the kingdom (1 Tim. ii. 1, 2), since"]], // REFS
+    "3:3": [["seat of the scornful;", "seat of the scornful (Ps. i. 1);"], ["one to another, &c.", "one to another, &c. (Mal. iii. 16)."]], // REFS
+    "3:4": [["borne it upon him.", "borne it upon him (Lam. iii. 28)."]], // REFS
     "3:5": [[`without MAQOM ("without mention of the name of God")`, "without MAQOM (Is. xxviii. 8)"]],
+    "3:6": [["before the Lord.", "before the Lord (Ezek. xli. 22)."]], // REFS
     "3:8": [["the yokel, of Thorah", "the yoke of Thorah"]],
-    "3:9": [["Because! it is said", "Because it is said"]],
+    "3:9": [["Because! it is said", "Because it is said"], ["one to another (§ 3)", "one to another (§ 2)"]], // his §3 = site 3:2
+    "3:11": [["this fallow? they", "this fallow! they"]],
+    "3:18": [["yielding to impressment,", "yielding to impressment (Matt. v. 41),"]], // REFS
     "3:21": [
       [
         "Beloved is man that he was created",
@@ -4219,17 +4255,24 @@ async function pirkeiAvotTaylor() {
       ["Gematria (Numerology) are after courses of wisdom", "Gematria are aftercourses of wisdom"],
     ],
     "4:3": [["in the world to comes.", "in the world to come."]],
+    "4:9": [["the tiara perishes.", "the tiara perishes (i. 13)."]], // REFS; his "(i. 14)" = site 1:13
+    "4:13": [["neglect it in poverty.", "neglect it in poverty (Luke vi. 21, 25)."]], // REFS
+    "5:2": [["His longsuffering;", "His longsuffering (1 Pet. iii. 20);"]], // REFS
     "5:9": [
       ["the bow (Gen. lx. 13)", "the bow (Gen. ix. 13)"],
       ["the rod (a rod of power given to Adam, passed down to Joseph and eventually to Pharaoh; Moses alone could read the letters on it);", "the rod;"],
       ["the shamir-worm (a magical worm Moses used to engrave the tablets of the law and split stones);", "the shamir-worm;"],
     ],
     "5:15": [["in every year,, on account", "in every year, on account"]],
+    "5:16": [["in men, He that saith", "in men. He that saith"]],
+    "5:25": [["gainsaying of Qorach.", "gainsaying of Qorach (Jude 11)."]], // REFS
+    "5:29": [["Bile'am, go down", "Bile'am go down"]],
     "6:1": [["RABBI MEIR said", "Rabbi Meir said"], ["(Prov, viii. 14)", "(Prov. viii. 14)"]], // small capitals
     "6:4": [
       ["A morsel with salt (This is a Talmudic phrase for a poor man's fare—Berakoth 2 b), shalt thou eat", "A morsel with salt shalt thou eat"],
-      [`well with thee "in the world to come`, `well with thee" in the world to come`],
+      [`well with thee "in the world to come.`, `well with thee" in the world to come (iv. 1).`], // REFS; his "(iv. 3)" = site 4:1
     ],
+    "6:6": [["grounds him upon peace;", "grounds him upon peace (i. 18);"]], // REFS; his "(i. 19)" = site 1:18
     "6:9": [["and be gave me", "and he gave me"], ["(Hang. ii. 8)", "(Hagg. ii. 8)"]],
     "6:10": [["Five, possessions", "Five possessions"]],
     pre6: [["(Sanhedrin xi. 1; Isaiah Ix. 21)", "(Sanhedrin xi. 1; Isaiah lx. 21; Rom. xi. 26)"]],
