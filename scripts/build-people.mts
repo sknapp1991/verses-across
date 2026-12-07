@@ -12,12 +12,18 @@
  *   collections that hold other people's writing too (Hesiod and the Homeric Hymns: his two poems come from the
  *   books list instead).
  *
+ * - our own bio, when one is written (data/people/bios-*.json, objects keyed by the exact name; every field optional
+ *   here, so the build works with no bio files at all; set PEOPLE_NO_BIOS=1 to build without them);
+ * - a freely licensed picture from Wikimedia Commons (data/people/images.json, written by
+ *   scripts/fetch-people-images.mts; a name on its SKIP list never gets one, and a non-free licence is dropped here too).
+ *
  *   npx tsx scripts/build-people.mts      (also run by scripts/build-articles.mts at its end, so it never goes stale)
  */
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { personSlug, type Person, type PersonMention, type PersonWork } from "../src/lib/people";
+import { KINDS, personSlug, type Person, type PersonBio, type PersonImage, type PersonMention, type PersonWork } from "../src/lib/people";
 import type { Depth } from "../src/lib/articles";
+import { freeLicense, SKIP } from "./fetch-people-images.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const read = (f: string) => JSON.parse(readFileSync(path.join(ROOT, f), "utf8"));
@@ -52,8 +58,44 @@ const fold = (s: string) =>
 const names = (name: string, r: RefSpec) => [name, ...(r.aka ?? [])].map(fold);
 const says = (text: string | undefined, forms: string[]) => !!text && forms.some((f) => new RegExp(`(^|[^a-z])${f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-z])`).test(fold(text)));
 
+export const PEOPLE_DIR = path.join(ROOT, "data", "people");
+
+/** A bio we can show: the text, the one line and a known kind. */
+export const bioProblem = (b: Partial<PersonBio> | null | undefined): string | null =>
+  !b || typeof b !== "object"
+    ? "not an object"
+    : typeof b.bio !== "string" || !b.bio.trim()
+      ? "no bio text"
+      : typeof b.oneLine !== "string" || !b.oneLine.trim()
+        ? "no oneLine"
+        : !KINDS.includes(b.kind as PersonBio["kind"])
+          ? `unknown kind "${String(b.kind)}"`
+          : null;
+
+/** Every data/people/bios-*.json, merged in file-name order (a later file wins a name, with a warning). */
+export function readBios(dir = PEOPLE_DIR): Record<string, PersonBio> {
+  const out: Record<string, PersonBio> = {};
+  if ((dir === PEOPLE_DIR && process.env.PEOPLE_NO_BIOS === "1") || !existsSync(dir)) return out;
+  for (const f of readdirSync(dir).filter((x) => /^bios-.*\.json$/.test(x)).sort()) {
+    const data = JSON.parse(readFileSync(path.join(dir, f), "utf8")) as Record<string, PersonBio>;
+    for (const [name, b] of Object.entries(data)) {
+      if (out[name]) console.warn(`people: ${name} has a bio in more than one file; ${f} wins`);
+      out[name] = b;
+    }
+  }
+  return out;
+}
+
+/** data/people/images.json, or nothing. */
+export function readImages(dir = PEOPLE_DIR): Record<string, PersonImage> {
+  const f = path.join(dir, "images.json");
+  return existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as Record<string, PersonImage>) : {};
+}
+
 /** The people, in references.json order. */
-export function buildPeople(): Person[] {
+export function buildPeople(opts: { bios?: Record<string, PersonBio>; images?: Record<string, PersonImage> } = {}): Person[] {
+  const bios = opts.bios ?? readBios();
+  const images = opts.images ?? readImages();
   const refs = read("data/articles/references.json") as { names: Record<string, RefSpec>; books: Record<string, RefSpec> };
   const cache = read("data/articles/refs-cache.json") as Record<string, { source: "Wikipedia" | "Wiktionary"; title: string; text: string; url: string }>;
   const cat = read("data/catalog.json") as Cat;
@@ -121,8 +163,12 @@ export function buildPeople(): Person[] {
       mentions: m?.published ?? [],
       review: m?.review ?? [],
       works,
+      ...bioFor(name, bios[name]),
+      ...imageFor(name, images[name]),
     });
   }
+  for (const n of Object.keys(bios)) if (!refs.names[n]) console.warn(`people: a bio for "${n}", who is not a name in references.json`);
+  for (const n of Object.keys(images)) if (!refs.names[n]) console.warn(`people: a picture for "${n}", who is not a name in references.json`);
   const slugs = new Set<string>();
   for (const p of people) {
     if (!p.slug || slugs.has(p.slug)) throw new Error(`people: slug "${p.slug}" (${p.name}) is empty or taken`);
@@ -131,14 +177,36 @@ export function buildPeople(): Person[] {
   return people;
 }
 
+const BIO_FIELDS = ["bio", "kind", "tradition", "born", "died", "circa", "era", "eraNote", "oneLine"] as const;
+function bioFor(name: string, b: PersonBio | undefined): { bio?: PersonBio } {
+  if (!b) return {};
+  const problem = bioProblem(b);
+  if (problem) {
+    console.warn(`people: ${name}: bio left out (${problem})`);
+    return {};
+  }
+  const out: Record<string, unknown> = {};
+  for (const k of BIO_FIELDS) if (b[k] !== undefined && b[k] !== null && b[k] !== "") out[k] = typeof b[k] === "string" ? (b[k] as string).trim() : b[k];
+  return { bio: out as PersonBio };
+}
+function imageFor(name: string, i: PersonImage | undefined): { image?: PersonImage } {
+  if (!i || SKIP[name]) return {};
+  if (!freeLicense(i.license) || !i.artist || !/^https:\/\/upload\.wikimedia\.org\//.test(i.thumbUrl) || !/^https:\/\/commons\.wikimedia\.org\//.test(i.pageUrl)) {
+    console.warn(`people: ${name}: picture left out (${i.license}, ${i.thumbUrl})`);
+    return {};
+  }
+  return { image: { thumbUrl: i.thumbUrl, pageUrl: i.pageUrl, artist: i.artist, license: i.license, licenseUrl: i.licenseUrl } };
+}
+
 /** Writes src/lib/people-data.ts (scripts/build-articles.mts calls this at its end). */
 export function writePeople() {
   const people = buildPeople();
   const body = [
     "/**",
     " * Generated by scripts/build-people.mts from data/articles/references.json, refs-cache.json (Wikipedia text, CC BY-SA",
-    " * 4.0: credit and link each summary where it is shown), the built public/articles and data/catalog.json. Do not edit",
-    " * by hand. Loaded only by the private lab's people pages, after the founder check.",
+    " * 4.0: credit and link each summary where it is shown), the built public/articles, data/catalog.json and data/people",
+    " * (our bios; Wikimedia Commons pictures, hotlinked, credit each one). Do not edit by hand. Loaded only by the private",
+    " * lab's people pages, after the founder check.",
     " */",
     'import type { Person } from "./people";',
     "",
@@ -148,7 +216,7 @@ export function writePeople() {
     "",
   ].join("\n");
   writeFileSync(path.join(ROOT, "src", "lib", "people-data.ts"), body);
-  console.log(`people-data.ts: ${people.length} people, ${people.filter((p) => p.mentions.length).length} in published articles, ${people.filter((p) => p.works.length).length} with works in the library`);
+  console.log(`people-data.ts: ${people.length} people, ${people.filter((p) => p.mentions.length).length} in published articles, ${people.filter((p) => p.works.length).length} with works in the library, ${people.filter((p) => p.bio).length} with a bio, ${people.filter((p) => p.image).length} with a picture`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) writePeople();

@@ -6,17 +6,23 @@
  * - each summary is the cached Wikipedia text with its source, title and link, and the page credits it (CC BY-SA 4.0);
  * - the works are real catalog works, and a hand-listed work's catalog entry names the person;
  * - the pages are founder-gated and noindex, in the private lab's list, and nowhere in the sitemap;
- * - the Profile link on an article's name card is founder-only, and no public file names the lab or the people data.
+ * - the Profile link on an article's name card is founder-only, and no public file names the lab or the people data;
+ * - pictures (data/people/images.json): Commons only, a free licence (PD, CC0, CC BY, CC BY-SA) with its author, the
+ *   SKIP list kept (al-Khidr never gets one), credited on the profile, lazy-loaded with alt text;
+ * - our bios (data/people/bios-*.json) merge in, with the files or without them; every bio shown is one in the files;
+ * - the sorts (A-Z, era, kind, tradition), the filters, and the dates line.
  *
  *   npx tsx scripts/test-people.mts      (after npx tsx scripts/build-articles.mts, which writes src/lib/people-data.ts)
  */
-import { readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { PEOPLE } from "../src/lib/people-data";
-import { personSlug } from "../src/lib/people";
+import { datesLine, eraDetail, filterPeople, lifeDates, personSlug, sortPeople, yearOf, type Person, type PersonBio } from "../src/lib/people";
 import { PEOPLE_PATH, PENDING_RELEASES, PRIVATE_LAB_SEGMENT, PRIVATE_PAGES } from "../src/lib/private-lab";
 import { sitemapParts } from "../src/lib/sitemap-parts";
-import { buildPeople, WORKS } from "./build-people.mjs";
+import { buildPeople, readBios, readImages, WORKS } from "./build-people.mjs";
+import { freeLicense, SKIP, tidyArtist, uploadThumb } from "./fetch-people-images.mjs";
 
 let fails = 0;
 let checks = 0;
@@ -136,6 +142,119 @@ ok(!/^import [^;]*"@\/lib\/(private-lab|people|people-data)";/m.test(gate.replac
 for (const f of ["src/components/article-study.tsx", "src/components/article-reader.tsx", "src/components/ref-link.tsx", "src/components/founder-gate.tsx", "src/lib/people.ts"])
   ok(!read(f).includes(PRIVATE_LAB_SEGMENT), `${f}: doesn't name the lab's address`);
 for (const f of ["src/components/article-study.tsx", "src/components/article-reader.tsx"]) ok(!read(f).includes("people-data"), `${f}: doesn't load the people data`);
+
+// pictures: free, credited, from Commons, SKIP kept
+const images = readImages();
+ok(existsSync(path.join(root, "data/people/images.json")), "data/people/images.json exists (scripts/fetch-people-images.mts)");
+for (const [n, i] of Object.entries(images)) {
+  ok(!!refs.names[n], `images.json: ${n} is a name in references.json`);
+  ok(freeLicense(i.license), `${n}: picture licence "${i.license}" is free (PD, CC0, CC BY, CC BY-SA)`);
+  ok(!!i.artist && i.artist.trim().length > 0 && !/[<>]/.test(i.artist), `${n}: picture has an author/credit, no HTML`);
+  ok(/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//.test(i.thumbUrl) && !i.thumbUrl.includes("?"), `${n}: picture is a Commons file on upload.wikimedia.org (a thumb, or the original when it is smaller)`);
+  ok(!/^(.+?) \1$/.test(i.artist) && !/\[\d+\]/.test(i.artist), `${n}: credit is tidy (${i.artist})`);
+  ok(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(i.pageUrl), `${n}: links its Commons file page`);
+  ok(/^https?:\/\//.test(i.licenseUrl), `${n}: has a licence link`);
+  const p = PEOPLE.find((x) => x.name === n);
+  ok(JSON.stringify(p?.image) === JSON.stringify(i), `${n}: the profile shows exactly the images.json picture`);
+}
+for (const p of PEOPLE) if (p.image) ok(JSON.stringify(images[p.name]) === JSON.stringify(p.image), `${p.name}: picture comes from images.json`);
+ok(!!SKIP["al-Khidr"], "SKIP lists al-Khidr");
+for (const n of Object.keys(SKIP)) {
+  ok(!images[n], `${n}: on the SKIP list, no picture in images.json`);
+  ok(!PEOPLE.find((p) => p.name === n)?.image, `${n}: on the SKIP list, no picture on the profile`);
+}
+const skipBuilt = buildPeople({ bios: {}, images: { "al-Khidr": { thumbUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/X.jpg/330px-X.jpg", pageUrl: "https://commons.wikimedia.org/wiki/File:X.jpg", artist: "A", license: "Public domain", licenseUrl: "https://commons.wikimedia.org/wiki/File:X.jpg" } } });
+ok(!skipBuilt.find((p) => p.name === "al-Khidr")?.image, "the build drops a SKIP name's picture even if images.json had one");
+const nonFree = buildPeople({ bios: {}, images: { Plato: { thumbUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/X.jpg/330px-X.jpg", pageUrl: "https://commons.wikimedia.org/wiki/File:X.jpg", artist: "A", license: "Fair use", licenseUrl: "https://example.org" } } });
+ok(!nonFree.find((p) => p.name === "Plato")?.image, "the build drops a non-free picture");
+for (const l of ["Public domain", "PD-old", "PDM-owner", "CC0", "CC BY 4.0", "CC BY 2.0", "CC BY-SA 3.0", "CC BY-SA 2.5", "CC BY-SA 4.0", "CC BY-SA 3.0 de"]) ok(freeLicense(l), `freeLicense accepts "${l}"`);
+for (const l of ["Fair use", "Non-free", "CC BY-NC 4.0", "CC BY-ND 4.0", "CC BY-NC-SA 3.0", "GFDL", "All rights reserved", "", "Copyrighted"]) ok(!freeLicense(l), `freeLicense rejects "${l}"`);
+ok(tidyArtist("Unknown author Unknown author") === "Unknown author" && tidyArtist("August Köhler [1]") === "August Köhler", "credits are tidied");
+ok(uploadThumb("https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/P.jpg/330px-P.jpg?utm_source=x") === "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/P.jpg/330px-P.jpg", "thumbnails move to upload.wikimedia.org, no tracking query");
+const fetcher = read("scripts/fetch-people-images.mts");
+ok(fetcher.includes('"VersesAcross/1.0 (build script)"') && fetcher.includes("await sleep("), "the fetch script is polite (User-Agent, a pause)");
+ok(fetcher.indexOf("if (SKIP[name])") > 0 && fetcher.indexOf("if (SKIP[name])") < fetcher.indexOf("prop: \"pageimages\""), "the fetch script skips SKIP names before asking");
+ok(fetcher.includes('page.imagerepository !== "local"') && fetcher.includes("pilicense: \"any\""), "the fetch script rejects files not on Commons itself");
+ok(view.includes("Image: {p.image.artist}, {p.image.license} via Wikimedia Commons") && view.includes("href={p.image.pageUrl}"), "the profile credits and links each picture");
+ok(view.includes('loading="lazy"') && view.includes("`${p.name}, ${p.image.artist}`") && view.includes('referrerPolicy="no-referrer"'), "pictures are lazy, with alt text, and send no referrer");
+ok(view.includes("onError={() => setFailed(true)}") && /if \(!p\.image \|\| failed\)/.test(view), "no picture (or a failed one): the initial card");
+
+// bios: with and without the files, and nothing made up
+const bios = readBios();
+ok(!readdirSync(path.join(root, "data/people")).some((f) => /sample|fake|test/i.test(f)), "no sample or fake files in data/people");
+for (const [n, b] of Object.entries(bios)) {
+  ok(!!refs.names[n], `bios: "${n}" is a name in references.json`);
+  ok(typeof b.bio === "string" && b.bio.trim().length > 40 && typeof b.oneLine === "string" && !!b.oneLine.trim(), `${n}: bio and oneLine are written`);
+  ok(!/lorem|ipsum|placeholder|TODO|sample bio/i.test(`${b.bio} ${b.oneLine}`), `${n}: no placeholder text`);
+}
+for (const p of PEOPLE) {
+  if (!p.bio) continue;
+  const b = bios[p.name];
+  ok(!!b && p.bio.bio === b.bio.trim() && p.bio.oneLine === b.oneLine.trim() && p.bio.kind === b.kind, `${p.name}: the bio shown is the one in data/people`);
+}
+const none = buildPeople({ bios: {} });
+ok(none.every((p) => !p.bio), "without bio files nobody has a bio");
+ok(JSON.stringify(none.map((p) => ({ ...p, bio: undefined }))) === JSON.stringify(buildPeople().map((p) => ({ ...p, bio: undefined }))), "bios change nothing else");
+const tmp = path.join(tmpdir(), `people-bios-${process.pid}`);
+mkdirSync(tmp, { recursive: true });
+try {
+  ok(JSON.stringify(readBios(path.join(tmp, "missing"))) === "{}", "no data/people folder: no bios, no error");
+  ok(JSON.stringify(readBios(tmp)) === "{}", "an empty folder: no bios");
+  const t1: PersonBio = { bio: "Test text one, only in a temporary folder for this check.", kind: "person", tradition: "Greek philosophy", born: -428, died: -348, circa: true, era: "Classical Greece", oneLine: "Test line" };
+  const t2: PersonBio = { bio: "Test text two, only in a temporary folder for this check.", kind: "deity", tradition: "Greek religion", era: -700, eraNote: "Hesiod, Theogony, c. 700 BCE", oneLine: "Test line two" };
+  writeFileSync(path.join(tmp, "bios-1.json"), JSON.stringify({ Plato: t1 }));
+  writeFileSync(path.join(tmp, "bios-2.json"), JSON.stringify({ Prometheus: t2, Thor: { bio: "x", kind: "nope", oneLine: "y" } }));
+  writeFileSync(path.join(tmp, "notes.json"), JSON.stringify({ Odin: t2 }));
+  const merged = readBios(tmp);
+  ok(Object.keys(merged).sort().join(",") === "Plato,Prometheus,Thor", "bios-*.json files merge (other files ignored)");
+  const built = buildPeople({ bios: merged });
+  ok(built.find((p) => p.name === "Plato")?.bio?.bio === t1.bio && built.find((p) => p.name === "Plato")?.bio?.born === -428, "a bio lands on its profile");
+  ok(built.find((p) => p.name === "Prometheus")?.bio?.eraNote === t2.eraNote, "optional fields come through");
+  ok(!built.find((p) => p.name === "Thor")?.bio, "a broken bio (unknown kind) is left out");
+  ok(!built.find((p) => p.name === "Odin")?.bio && !built.find((p) => p.name === "Socrates")?.bio, "nobody else gets a bio");
+} finally {
+  rmSync(tmp, { recursive: true, force: true });
+}
+ok(view.includes("Our own bio, written for Verses Across.") && view.includes(">From Wikipedia</summary>"), "a bio is labelled as ours; Wikipedia's text moves to a credited block");
+
+// dates
+ok(yearOf(-470) === -470 && yearOf("470 BCE") === -470 && yearOf("c. 1483") === 1483 && yearOf("5th century BCE") === -450 && yearOf("AD 30") === 30, "yearOf reads numbers and text");
+ok(yearOf("Mahabharata", true) === null && yearOf("1200", true) === null && yearOf("c. 700 BCE", true) === -700, "loose text needs BCE/CE or a century");
+ok(lifeDates({ born: -470, died: -399, circa: true }) === "c. 470–399 BCE", "c. 470–399 BCE");
+ok(lifeDates({ born: 1483, died: 1546 }) === "1483–1546 CE", "1483–1546 CE");
+ok(lifeDates({ born: -4, died: 30, circa: "born" }) === "c. 4 BCE – 30 CE", "c. 4 BCE – 30 CE");
+ok(lifeDates({ born: 1943 }) === "born 1943 CE" && lifeDates({ died: -399 }) === "died 399 BCE" && lifeDates({}) === null, "one year, or none");
+ok(datesLine({ bio: "b", oneLine: "o", kind: "deity", tradition: "Norse", era: 1220, eraNote: "Snorri's Prose Edda, c. 1220" }) === "earliest source: Snorri's Prose Edda, c. 1220", "myth figures: the earliest source");
+ok(datesLine({ bio: "b", oneLine: "o", kind: "creature", tradition: "Hinduism", era: -400, eraNote: "earliest source: the Mahabharata" }) === "earliest source: the Mahabharata", "earliest source not doubled");
+ok(datesLine({ bio: "b", oneLine: "o", kind: "person", tradition: "Hinduism", era: 400, eraNote: "Yoga Sutras: dates debated" }) === "Yoga Sutras: dates debated", "a person without years: the note as it is");
+ok(datesLine({ bio: "b", oneLine: "o", kind: "person", tradition: "Philosophy", born: -384, died: -322, era: -384, eraNote: "born 384 BCE" }) === "384–322 BCE", "a person with years: the years");
+ok(eraDetail({ bio: "b", oneLine: "o", kind: "person", tradition: "x", born: 700, died: 750, circa: true, eraNote: "tradition gives 788-820 CE" }) === "tradition gives 788-820 CE" && eraDetail({ bio: "b", oneLine: "o", kind: "person", tradition: "x", born: 1875, died: 1961, eraNote: "born 1875" }) === "", "the profile adds the era note only when it says more");
+for (const p of PEOPLE) if (p.bio) ok(datesLine(p.bio).length > 0, `${p.name}: the card has a dates line`);
+
+// sorts and filters (made-up people in memory only, never written)
+const mk = (name: string, bio?: Partial<PersonBio>): Person => ({ slug: personSlug(name), name, aka: [], mentions: [], review: [], works: [], ...(bio ? { bio: { bio: "b", oneLine: "o", kind: "person", tradition: "", ...bio } as PersonBio } : {}) });
+const pool = [
+  mk("Zed", { born: 1900, kind: "person", tradition: "Secular" }),
+  mk("al-Beta", { born: -500, kind: "deity", tradition: "Greek" }),
+  mk("Alpha", { era: -1200, eraNote: "c. 1200 BCE", kind: "creature", tradition: "Norse" }),
+  mk("Mu"),
+  mk("Gamma", { kind: "person", tradition: "Greek", eraNote: "dates unknown" }),
+  mk("Delta", { kind: "deity", tradition: "Norse", eraNote: "Prose Edda, c. 1220 CE" }),
+];
+const order = (l: Person[]) => l.map((p) => p.name).join(",");
+ok(order(sortPeople(pool, "az")) === "Alpha,al-Beta,Delta,Gamma,Mu,Zed", `A–Z, al- filed under its name (${order(sortPeople(pool, "az"))})`);
+ok(order(sortPeople(pool, "era")) === "Alpha,al-Beta,Delta,Zed,Gamma,Mu", `by era: oldest first, undated last (${order(sortPeople(pool, "era"))})`);
+ok(order(sortPeople(pool, "kind")) === "Gamma,Zed,al-Beta,Delta,Alpha,Mu", `by kind: person, deity, …, creature, then no bio (${order(sortPeople(pool, "kind"))})`);
+ok(order(sortPeople(pool, "tradition")) === "al-Beta,Gamma,Alpha,Delta,Zed,Mu", `by tradition, then no tradition (${order(sortPeople(pool, "tradition"))})`);
+ok(order(pool) === "Zed,al-Beta,Alpha,Mu,Gamma,Delta", "sorting doesn't change the list it was given");
+ok(order(filterPeople(pool, { kinds: ["person"] })) === "Zed,Gamma", "kind filter");
+ok(order(filterPeople(pool, { trads: ["Greek"] })) === "al-Beta,Gamma", "tradition filter");
+ok(order(filterPeople(pool, { kinds: ["person"], trads: ["Greek"] })) === "Gamma", "filters together");
+ok(order(filterPeople(pool, { q: "BETA" })) === "al-Beta" && filterPeople(pool, {}).length === pool.length, "search, and no filter = everyone");
+ok(filterPeople(PEOPLE, { q: "apep" }).some((p) => p.name === "Apophis"), "search finds other spellings");
+for (const s of ["az", "era", "kind", "tradition"] as const) ok(sortPeople(PEOPLE, s).length === PEOPLE.length, `${s}: everyone is still there`);
+ok(view.includes('const STORE_KEY = "lab-people-v1"') && view.includes("localStorage.setItem(STORE_KEY, JSON.stringify({ sort }))") && view.includes("useState<PeopleSort>(readSort)"), "the sort choice is remembered in this browser");
+ok(!/\.at\(|\.findLast|structuredClone|toSorted|replaceAll|\?\.\[|Object\.hasOwn/.test(view), "no APIs newer than Safari 15.6 in the view");
 
 console.log(`${checks - fails}/${checks} checks passed`);
 if (fails) process.exit(1);
