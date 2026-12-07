@@ -813,7 +813,8 @@ async function main() {
         const b = done.get(e.gid);
         if (b) items.push({ id: b.bookSlug, name: b.title, work: b.work, chapters: b.chapters, chapterName: b.title });
       }
-      if (items.length) out.collections.push({ id: col.id, name: col.name, ...(col.section ? { section: col.section } : {}), items });
+      // a collection of books shelved only by reference (the Language Readers) stays too
+      if (items.length || prevColRefs.has(col.id)) out.collections.push({ id: col.id, name: col.name, ...(col.section ? { section: col.section } : {}), items });
     }
     shelvesOut.push(out);
   }

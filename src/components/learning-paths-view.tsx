@@ -37,6 +37,7 @@ import {
   type WeekRef,
 } from "@/lib/learning-paths";
 import { LabTopBar } from "./lab-top-bar";
+import { StoryReaderSection } from "./story-reader-section";
 
 const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -521,6 +522,7 @@ export function LearningPathsView() {
                 </ul>
               </details>
             )}
+            <StoryReaderSection p={openP} store={store} today={today} />
             {openP.stages.map((stage, s) => {
               const refs = weeksOf(openP).filter((r) => r.s === s);
               const e = enrolmentOf(store, openP.id);

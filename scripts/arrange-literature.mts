@@ -79,7 +79,8 @@ function arrange<B>(shelvesIn: Shelf<B>[], gidOf: (b: B) => number, byGid: (gid:
 
 /**
  * Books whose texts are not Gutenberg imports but belong on a book shelf: Paine's Age of Reason (work
- * "age-of-reason", moved from Philosophy to Freethought › Deism & Biblical criticism on Nov 8). In
+ * "age-of-reason", moved from Philosophy to Freethought › Deism & Biblical criticism on Nov 8), and the Spanish and
+ * French school readers (Literature › Language Readers, scripts/import-readers.ts). In
  * literature-catalog.json the shelf entry "ref:<work>/<book>" names it, and `refs` holds its catalog item
  * (src/lib/catalog.ts reads both). The importer's list doesn't need them.
  */
@@ -95,6 +96,11 @@ const REFS: Record<string, Item[]> = {
   "ft-deism": [
     { id: "aor1", name: "Paine, The Age of Reason, Part I", work: "age-of-reason", chapters: 17, chapterName: "Age of Reason I, Chapter" },
     { id: "aor2", name: "Paine, The Age of Reason, Part II", work: "age-of-reason", chapters: 3, chapterName: "Age of Reason II, Chapter" },
+  ],
+  // the school readers of stories (scripts/import-readers.ts, hub 78e33bc6)
+  "lit-language-readers": [
+    { id: "cuentos-y-leyendas", name: "Cuentos y leyendas (Spanish reader)", work: "cuentos-y-leyendas", chapters: 17, chapterName: "Cuentos y leyendas" },
+    { id: "contes-et-legendes", name: "Contes et légendes (French reader)", work: "contes-et-legendes", chapters: 25, chapterName: "Contes et légendes" },
   ],
 };
 

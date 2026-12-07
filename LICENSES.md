@@ -665,6 +665,21 @@ From Project Gutenberg (read from its mirror).
   chapter 1's note and the colophon closes chapter 117. His preface, introduction, plates,
   footnote marks (the pages carry no footnote text), index and list of Bible passages are left out.
 
+## Language readers: Spanish and French stories (Literature › Language Readers, added Dec 7 2026, `scripts/import-readers.ts`)
+
+- **Cuentos y leyendas** — E. C. Hills and Juan Cano, *Cuentos y leyendas, with exercises and vocabulary* (Boston:
+  D. C. Heath, 1922); published in the US in 1922, so public domain there. Not on Project Gutenberg: the story text
+  was transcribed from the Internet Archive's OCR of the University of Toronto copy
+  (archive.org/details/cuentosyleyendas00hilluoft), cleaned up and proofread line by line against the page scans
+  (data/language-readers/cuentos-y-leyendas.es.txt). 17 stories, chapter = story, verse = paragraph. The book's
+  spelling and accents are kept ("fué", "dió"); spacing around ¡ ¿ ! ? is normalised. Left out: the editors'
+  footnotes and "Véase" notes, English glosses in brackets, picture captions, the Exercises and the Vocabulary.
+- **Contes et légendes, 1re partie** — H. A. Guerber (New York: American Book Company, 1895), public domain; text from
+  Project Gutenberg #18873 (produced by the Distributed Proofreading Team), with thanks to Project Gutenberg. 25
+  stories, chapter = story, verse = paragraph. Left out: Gutenberg's header and licence, the preface, Guerber's
+  English notes and the Vocabulary; Gutenberg's "--" is printed as a dash.
+- The study guides for these stories on the private learning paths are written by us (not part of either book).
+
 ## Matthew Henry's Concise Commentary (hidden study page `/commentary`, added Nov 26 2026, `scripts/build-commentary-mhc.mts`)
 
 - **Concise Commentary on the Whole Bible** — Matthew Henry (1662–1714), the one-volume abridgement of his
