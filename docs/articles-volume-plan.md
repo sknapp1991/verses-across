@@ -56,3 +56,15 @@ dives keep their own weekly slot in volume 7).
 
 How each is made: he gives facts or a direction (or OKs the topic), I draft all three depths, a fact-check runs,
 and the preview goes on the hub the day before for "approved".
+
+## Paintings: three in every article (my brother, Dec 8, hub 8f5d7081: "Lets adopt this strategy of 3 images per each article ... apply to previous articles and plan for future")
+
+- Three paintings per article, each placed inside the section it illustrates (beside the text on a computer, full width
+  on a phone), in every depth that has that section (Short can carry two).
+- Made on our own PC with FLUX.2 klein 4B (Apache 2.0), offline, house style "warm, muted classical oil, no text, no
+  faces"; captioned "Illustration made with AI for this article."; files in `public/article-img/<slug>/<name>.webp`
+  (1216x832, about 90 KB each); markdown `![alt](/article-img/<slug>/<name>.webp "caption")` on its own line.
+- Symbolic scenes only: no depictions of God or Muhammad, no recognisable faces, nothing gory. Pop-culture articles
+  never show a film's or book's characters, creatures, costumes, logos or well-known scenes (copyright): only the
+  article's ideas.
+- New articles get their three paintings before they are published; one GPU job at a time via heavy-jobs.md.

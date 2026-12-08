@@ -20,7 +20,7 @@ import type { Depth } from "@/lib/articles";
 /** The article text's container (ArticleBody). */
 export const ARTICLE_TEXT_ID = "article-text";
 /** What a paragraph says aloud: its words, without answer boxes, open cards or note markers. */
-const NOT_SAID = "textarea, .answer-print, .answer-blank, [aria-live], [role=region], [data-mark-note], .sr-only";
+const NOT_SAID = "textarea, .answer-print, .answer-blank, [aria-live], [role=region], [data-mark-note], .sr-only, [data-not-said]";
 
 /** The text's blocks in reading order (a list item or quotation once, not again for the paragraphs inside it). */
 function blocks(root: HTMLElement) {

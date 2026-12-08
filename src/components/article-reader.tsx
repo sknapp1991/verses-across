@@ -54,6 +54,49 @@ function save(key: string, value: unknown) {
   if (key === ANSWERS || key === READ) touch("articles"); // (sync carries read ticks and answers to the other devices)
 }
 
+/** Reflection folded away (this device): the questions and answers hide behind the heading's Show button. */
+const FOLD_KEY = "va-reflection-hidden:v1";
+const FOLD_EVENT = "va-reflection-fold";
+const foldSubscribe = (fn: () => void) => {
+  window.addEventListener(FOLD_EVENT, fn);
+  window.addEventListener("storage", fn);
+  return () => {
+    window.removeEventListener(FOLD_EVENT, fn);
+    window.removeEventListener("storage", fn);
+  };
+};
+const foldHidden = () => {
+  try {
+    return localStorage.getItem(FOLD_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+
+function ReflectionFold() {
+  const hidden = useSyncExternalStore(foldSubscribe, foldHidden, () => false);
+  useEffect(() => {
+    document.getElementById(ARTICLE_TEXT_ID)?.classList.toggle("reflection-hidden", hidden);
+  }, [hidden]);
+  return (
+    <button
+      type="button"
+      aria-expanded={!hidden}
+      data-not-said=""
+      onClick={() => {
+        try {
+          if (hidden) localStorage.removeItem(FOLD_KEY);
+          else localStorage.setItem(FOLD_KEY, "1");
+        } catch {}
+        window.dispatchEvent(new Event(FOLD_EVENT));
+      }}
+      className="ml-3 rounded-full border border-line px-2.5 py-0.5 align-middle font-sans text-xs font-medium text-muted hover:text-ink print:hidden"
+    >
+      {hidden ? "Show" : "Hide"}
+    </button>
+  );
+}
+
 /**
  * A box under a reflection question; the answer is kept on this device as it's typed. `id` is the article and the
  * question's own words, so the same question in Short, Medium and Extensive shares one answer (hub e9965564).
@@ -223,7 +266,15 @@ const ArticleBody = memo(function ArticleBody({
     // An answer box under each question of the Reflection section (the list right after its heading).
     const questions: { q: string; key: string }[] = [];
     const head = [...root.querySelectorAll("h2")].find((h) => /^reflection$/i.test(h.textContent?.trim() ?? ""));
+    if (head) {
+      // a Hide / Show button on the heading: the questions and answers fold away from anyone sitting nearby (my
+      // brother, hub 1e39c4d5), remembered on this device
+      const slot = newSlot();
+      head.append(slot);
+      out.push({ el: slot, node: <ReflectionFold /> });
+    }
     for (let el = head?.nextElementSibling; el && el.tagName !== "H2"; el = el.nextElementSibling) {
+      el.setAttribute("data-reflection", "");
       if (el.tagName !== "UL" && el.tagName !== "OL") continue;
       [...el.children].forEach((li, n) => {
         const slot = newSlot();
@@ -253,7 +304,7 @@ const a = "underline underline-offset-2 hover:text-ink";
 
 /** Prose styles for the article body (no typography plugin: the few elements articles use). */
 const PROSE =
-  "space-y-4 leading-relaxed text-ink/90 [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:border-l-4 [&_blockquote]:border-line [&_blockquote]:pl-4 [&_blockquote]:italic [&_h2]:scroll-mt-[calc(var(--bar-h)+env(safe-area-inset-top)+0.75rem)] [&_h2]:pt-4 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-ink [&_h3]:scroll-mt-[calc(var(--bar-h)+env(safe-area-inset-top)+0.75rem)] [&_h3]:pt-2 [&_h3]:font-serif [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-ink [&_hr]:my-8 [&_hr]:border-line [&_li]:my-1 [&_ol]:list-decimal [&_ol]:pl-6 [&_strong]:text-ink [&_ul]:list-disc [&_ul]:pl-6 [&_h2]:clear-both [&_h3]:clear-both [&_hr]:clear-both [&_figure]:my-2 [&_figure]:overflow-hidden [&_figure]:rounded-xl [&_figure]:border [&_figure]:border-line [&_figure]:bg-panel md:[&_figure]:float-right md:[&_figure]:ml-6 md:[&_figure]:w-[46%] [&_img]:block [&_img]:h-auto [&_img]:w-full [&_figcaption]:px-3 [&_figcaption]:py-2 [&_figcaption]:text-xs [&_figcaption]:not-italic [&_figcaption]:text-muted [&_.art-table]:overflow-x-auto [&_.art-table]:rounded-xl [&_.art-table]:border [&_.art-table]:border-line [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_th]:p-2.5 [&_th]:text-left [&_th]:align-top [&_td]:p-2.5 [&_td]:align-top [&_thead_th]:bg-panel [&_thead_th]:font-semibold [&_thead_th]:text-ink [&_tbody_tr]:border-t [&_tbody_tr]:border-line [&_tbody_th]:font-semibold [&_tbody_th]:text-ink";
+  "space-y-4 leading-relaxed text-ink/90 [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:border-l-4 [&_blockquote]:border-line [&_blockquote]:pl-4 [&_blockquote]:italic [&_h2]:scroll-mt-[calc(var(--bar-h)+env(safe-area-inset-top)+0.75rem)] [&_h2]:pt-4 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-ink [&_h3]:scroll-mt-[calc(var(--bar-h)+env(safe-area-inset-top)+0.75rem)] [&_h3]:pt-2 [&_h3]:font-serif [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-ink [&_hr]:my-8 [&_hr]:border-line [&_li]:my-1 [&_ol]:list-decimal [&_ol]:pl-6 [&_strong]:text-ink [&_ul]:list-disc [&_ul]:pl-6 [&_h2]:clear-both [&_h3]:clear-both [&_hr]:clear-both [&_figure]:my-2 [&_figure]:overflow-hidden [&_figure]:rounded-xl [&_figure]:border [&_figure]:border-line [&_figure]:bg-panel md:[&_figure]:float-right md:[&_figure]:ml-6 md:[&_figure]:w-[46%] [&_img]:block [&_img]:h-auto [&_img]:w-full [&_figcaption]:px-3 [&_figcaption]:py-2 [&_figcaption]:text-xs [&_figcaption]:not-italic [&_figcaption]:text-muted [&_.art-table]:overflow-x-auto [&_.art-table]:rounded-xl [&_.art-table]:border [&_.art-table]:border-line [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_th]:p-2.5 [&_th]:text-left [&_th]:align-top [&_td]:p-2.5 [&_td]:align-top [&_thead_th]:bg-panel [&_thead_th]:font-semibold [&_thead_th]:text-ink [&_tbody_tr]:border-t [&_tbody_tr]:border-line [&_tbody_th]:font-semibold [&_tbody_th]:text-ink [@media_screen]:[&.reflection-hidden_[data-reflection]]:hidden";
 
 const noSubscribe = () => () => {};
 
