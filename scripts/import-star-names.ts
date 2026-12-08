@@ -75,6 +75,7 @@ function poemLines(h: string): string {
  * that runs on into the next paragraph ("Ophiuchus vel Serpentarius, the Serpent-holder," / "γ, 4.3," then "has been
  * called …") is joined to it. Thayer's "★" separators are dropped.
  */
+let pageJoins = 0;
 function units(body: string): string[] {
   const blocks: string[] = [];
   const hold = (t: string) => (t ? `\n\n\u0001${blocks.push(t) - 1}\u0001\n\n` : "\n\n");
@@ -82,6 +83,17 @@ function units(body: string): string[] {
     .replace(/<TABLE[^>]*CLASS="[^"]*\bimage\b[^"]*"[\s\S]*?<\/TABLE>/gi, "") // Thayer's pictures and captions
     .replace(/<TABLE[^>]*CLASS="(?:verse|exergue)"[^>]*>([\s\S]*?)<\/TABLE>/gi, (_, h: string) => hold(poemLines(h)))
     .replace(/<DIV[^>]*CLASS="[^"]*\bverse\b[^"]*"[^>]*>([\s\S]*?)<\/DIV>/gi, (_, h: string) => hold(poemLines(h)))
+    // the Introduction's closing epigraphs: each one with its source (a "right" paragraph) as "— source"
+    .replace(/<TABLE[^>]*CLASS="caps"[^>]*>([\s\S]*?)<\/TABLE>/gi, (_, h: string) => {
+      const lines: string[] = [];
+      for (const p of h.split(/(?=<P\b)/i)) {
+        const t = prose(p);
+        if (!t) continue;
+        if (/^<P\b[^>]*\bright\b/i.test(p) && lines.length) lines[lines.length - 1] += `\n— ${t}`;
+        else lines.push(t);
+      }
+      return lines.map(hold).join("");
+    })
     .replace(/<TABLE\b[^>]*>([\s\S]*?)<\/TABLE>/gi, (_, h: string) =>
       /\u0001/.test(h) ? `\n\n${h.replace(/<\/?(TR|TD|TH|TBODY)\b[^>]*>/gi, "\n\n")}\n\n` : // a layout table around a poem
       hold(
@@ -95,6 +107,7 @@ function units(body: string): string[] {
     .replace(/<H[23]\b[^>]*>([\s\S]*?)<\/H[23]>/gi, (_, h: string) => `\n\n\u0003${prose(h)}\n\n`)
     .replace(/<\/?(P|DIV|BLOCKQUOTE|UL|OL|LI|HR|CENTER)\b[^>]*>/gi, "\n\n");
   const out: string[] = [];
+  const kept = new Set<number>(); // units that were held blocks (poems, tables, epigraphs): never joined
   let heading = "";
   for (const chunk of body.split(/\n\s*\n/)) {
     const held = /^\s*\u0001(\d+)\u0001\s*$/.exec(chunk);
@@ -110,6 +123,14 @@ function units(body: string): string[] {
       else out.push(heading);
       heading = "";
     }
+    // a paragraph the transcription broke at a page break (no closing stop, next part lower case): joined again
+    const k = out.length - 1;
+    if (!held && k >= 0 && !kept.has(k) && !/[.!?:;"'”’)\]—]$/.test(out[k]) && /^[a-z]/.test(t)) {
+      out[k] = `${out[k]} ${t}`;
+      pageJoins++;
+      continue;
+    }
+    if (held) kept.add(out.length);
     out.push(t);
   }
   if (heading) out.push(heading);
@@ -123,6 +144,10 @@ function units(body: string): string[] {
  */
 const FIXES: [string, string][] = [
   ["published at Venetian in", "published at Venice in"],
+  ["is not greatly about three thousand", "is not greatly above three thousand"],
+  ["obligations for this useful suggestions", "obligations for useful suggestions"],
+  ["690  1500  , —", "690  1500,—"],
+  ["our dictionaries, without exception, are singularly", "our dictionaries are, without exception, singularly"],
   ["thus stimulating obstructs more", "thus stimulating others more"],
   ["I have as been aided", "I have also been aided"],
   ["Al Razi, are his birthplace", "Al Razi, from his birthplace"],
@@ -194,7 +219,7 @@ async function main() {
     console.log(`${String(i + 1).padStart(3)} ${title.padEnd(28)} ${String(text.length).padStart(4)} paras ${String(notes.length).padStart(3)} notes`);
   }
   for (const [a] of FIXES) if (!fixUsed.has(a)) throw new Error(`star-names: fix not found: ${a}`);
-  console.log(`star-names: ${names.length} chapters, ${total} units`);
+  console.log(`star-names: ${names.length} chapters, ${total} units, ${pageJoins} paragraphs joined across page breaks`);
 }
 
 if (process.argv[1]?.endsWith("import-star-names.ts")) main().catch((e) => {
