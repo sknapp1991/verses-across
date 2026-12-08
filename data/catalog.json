@@ -3228,9 +3228,9 @@
       "dir": "ltr",
       "year": 1885,
       "yearNote": "American edition, ed. A. Roberts, J. Donaldson and A. C. Coxe (Buffalo, 1885-86): vols. I, III and VII",
-      "translator": "Various, as Wikisource credits them: Sydney Thelwall (Tertullian's Apology), Peter Holmes (Tertullian's Prescription and Against Marcion); Justin, Irenaeus and the Didache are credited to the series (Philip Schaff et al.)",
+      "translator": "Various, as Wikisource credits them: Sydney Thelwall (Tertullian's Apology), Peter Holmes (Tertullian's Prescription, Against Marcion and Against Praxeas); Justin, Irenaeus and the Didache are credited to the series (Philip Schaff et al.)",
       "license": "Public Domain",
-      "licenseNote": "Justin Martyr's two Apologies and Dialogue with Trypho, Irenaeus's Against Heresies (Books I-V), Tertullian's Apology, Prescription against Heretics and Five Books against Marcion, and the Didache. Chapter = the edition's chapter, with its summary as the title; verse = paragraph (Irenaeus's and the Didache's own numbered sections). From Wikisource's transcription; footnotes, the editors' introductions and the 'Elucidations' left out; Irenaeus's preface to each book is the note of its first chapter.",
+      "licenseNote": "Justin Martyr's two Apologies and Dialogue with Trypho, Irenaeus's Against Heresies (Books I-V), Tertullian's Apology, Prescription against Heretics, Five Books against Marcion and Against Praxeas, and the Didache. Chapter = the edition's chapter, with its summary as the title; verse = paragraph (Irenaeus's and the Didache's own numbered sections). From Wikisource's transcription; footnotes, the editors' introductions and the 'Elucidations' left out; Irenaeus's preface to each book is the note of its first chapter.",
       "attribution": "The Ante-Nicene Fathers, ed. Alexander Roberts, James Donaldson and A. Cleveland Coxe (1885-86), public domain; transcription from Wikisource (Ante-Nicene Fathers, Volumes I, III and VII).",
       "sourceUrl": "https://en.wikisource.org/wiki/Ante-Nicene_Fathers",
       "licensed": false,
@@ -3681,7 +3681,7 @@
         {
           "id": "early-church",
           "name": "Early Church",
-          "about": "Christian writings from after the New Testament, c. AD 90 to 220: the Apostolic Fathers (1 and 2 Clement, Ignatius, Polycarp, the Didache, Barnabas, Diognetus, the Shepherd of Hermas, Papias) and the early apologists and theologians Justin Martyr, Irenaeus (Against Heresies) and Tertullian (Apology, Against Marcion).",
+          "about": "Christian writings from after the New Testament, c. AD 90 to 220: the Apostolic Fathers (1 and 2 Clement, Ignatius, Polycarp, the Didache, Barnabas, Diognetus, the Shepherd of Hermas, Papias) and the early apologists and theologians Justin Martyr, Irenaeus (Against Heresies) and Tertullian (Apology, Against Marcion, Against Praxeas).",
           "layer": "teaching",
           "items": [
             { "id": "1-clement", "name": "1 Clement (Clement of Rome to the Corinthians)", "work": "apostolic-fathers", "chapters": 59, "chapterName": "1 Clement" },
@@ -3717,7 +3717,8 @@
             { "id": "tertullian-marcion-2", "name": "Tertullian, Against Marcion, Book II", "work": "ante-nicene-fathers", "chapters": 29, "chapterName": "Tertullian, Against Marcion II" },
             { "id": "tertullian-marcion-3", "name": "Tertullian, Against Marcion, Book III", "work": "ante-nicene-fathers", "chapters": 24, "chapterName": "Tertullian, Against Marcion III" },
             { "id": "tertullian-marcion-4", "name": "Tertullian, Against Marcion, Book IV", "work": "ante-nicene-fathers", "chapters": 43, "chapterName": "Tertullian, Against Marcion IV" },
-            { "id": "tertullian-marcion-5", "name": "Tertullian, Against Marcion, Book V", "work": "ante-nicene-fathers", "chapters": 21, "chapterName": "Tertullian, Against Marcion V" }
+            { "id": "tertullian-marcion-5", "name": "Tertullian, Against Marcion, Book V", "work": "ante-nicene-fathers", "chapters": 21, "chapterName": "Tertullian, Against Marcion V" },
+            { "id": "tertullian-praxeas", "name": "Tertullian, Against Praxeas", "work": "ante-nicene-fathers", "chapters": 31, "chapterName": "Tertullian, Against Praxeas" }
           ]
         },
         { "id": "christian-classics", "name": "Christian Classics", "about": "Three works of Christian devotion: Augustine's Confessions (c. 397 to 400), an account of his life and conversion addressed to God; The Imitation of Christ (15th century, attributed to Thomas à Kempis), four books on the inner life; and The Cloud of Unknowing, an anonymous 14th-century English guide to contemplation.", "layer": "teaching", "items": [

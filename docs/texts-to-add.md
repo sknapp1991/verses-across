@@ -20,7 +20,7 @@ catalog under *Broader New Testament*.
 **Skylar OK for ALL downloads (chat, Dec 3 2026 ~9:40 PM ET: "OK for all downloads"):** covers batch C (C1-C12; licence checks for C10 Lane and C11 BDB still first) and the source texts for batch D / section 3. Sacred Texts books (C2, C9, B11) stay on the one-a-day Chrome rule.
 
 **Batch B (Dec 3 2026, B1-B10; B11 not part of it):** on the site: Summa Supplement (B2), Ante-Nicene Fathers
-(B3: Didache, Justin's Apologies and Trypho, Irenaeus I-V, Tertullian's Apology, Prescription, Against Marcion I-V),
+(B3: Didache, Justin's Apologies and Trypho, Irenaeus I-V, Tertullian's Apology, Prescription, Against Marcion I-V; Against Praxeas added Dec 8 2026),
 Vivekananda's Yoga Sutras (B7), the Rameses-Hittite treaty and the Moabite Stone (B10). Data only: the four
 commentaries MHC, JFB, Clarke, Barnes (B1, `data/commentary/<id>/`, local and git-ignored) and Vivekananda's commentary. Held (reasons in
 LICENSES.md "Batch B texts"): Swete LXX (OCR, CC BY-SA), Trent (the scan is the 1934 edition), Telang and Besant-Das,

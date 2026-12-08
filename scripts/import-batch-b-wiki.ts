@@ -7,13 +7,14 @@
  *               (Benziger, 1920s), en.wikisource "Summa Theologiae/Supplement to the Third Part/Question N"
  *               → data/texts/summa/dominican/summa-supp/<question>.json, the same shape as scripts/import-summa.ts
  *   anf     B3  Ante-Nicene Fathers (American edition, 1885-86; Roberts, Donaldson and Coxe): Justin Martyr and
- *               Irenaeus (vol. I), Tertullian's Apology, Prescription against Heretics and Five Books against
- *               Marcion (vol. III), the Didache (vol. VII) → data/texts/church-fathers/anf/<book>/<chapter>.json
+ *               Irenaeus (vol. I), Tertullian's Apology, Prescription against Heretics, Five Books against
+ *               Marcion and Against Praxeas (vol. III; Praxeas added Dec 8 2026), the Didache (vol. VII)
+ *               → data/texts/ante-nicene-fathers/anf/<book>/<chapter>.json
  *
  * Left out: Wikisource's header boxes, the tables of contents, the editors' introductory notes, "Elucidations" and
  * footnotes (and their marks); the translators' own chapter summaries in brackets are kept as the chapter title.
  *
- *   npx tsx scripts/import-batch-b-wiki.ts [summa|anf]
+ *   npx tsx scripts/import-batch-b-wiki.ts [summa|anf [<book>]]   (a book id rewrites that book only)
  */
 import { readdir, readFile, rm } from "node:fs/promises";
 import path from "node:path";
@@ -121,6 +122,7 @@ export const ANF_BOOKS: AnfBook[] = [
     pages: new RegExp(`^${esc(V3)}Anti-Marcion_The Five Books Against Marcion_Book ${b}_[IVXL]+\\.json$`),
     chapters: [29, 29, 24, 43, 21][i],
   })),
+  { id: "tertullian-praxeas", pages: new RegExp(`^${esc(V3)}Anti-Marcion_Against Praxeas_[IVXL]+\.json$`), chapters: 31 },
 ];
 
 const pageOrder = (f: string) => {
@@ -128,12 +130,16 @@ const pageOrder = (f: string) => {
   return m ? roman(m[1]) : 0;
 };
 
-async function anf() {
+async function anf(onlyBook?: string) {
   const dir = "b3-blocks";
   const all = await readdir(path.join(RAW, dir));
-  await resetVersion("ante-nicene-fathers", "anf");
+  // One book only (`anf <book>`): rewrite just its folder, so the other books' raw pages needn't be on disk.
+  if (onlyBook) {
+    if (!ANF_BOOKS.some((b) => b.id === onlyBook)) throw new Error(`no ANF book "${onlyBook}"`);
+    await rm(path.join(ROOT, "data", "texts", "ante-nicene-fathers", "anf", onlyBook), { recursive: true, force: true });
+  } else await resetVersion("ante-nicene-fathers", "anf");
   const problems: string[] = [];
-  for (const book of ANF_BOOKS) {
+  for (const book of ANF_BOOKS.filter((b) => !onlyBook || b.id === onlyBook)) {
     const files = all.filter((f) => book.pages.test(f)).sort((a, b) => pageOrder(a) - pageOrder(b));
     if (!files.length) throw new Error(`${book.id}: no pages`);
     const stream: Block[] = [];
@@ -213,7 +219,7 @@ async function anf() {
 const only = process.argv[2];
 (async () => {
   if (!only || only === "summa") await summa();
-  if (!only || only === "anf") await anf();
+  if (!only || only === "anf") await anf(process.argv[3]);
 })().catch((e) => {
   console.error(e);
   process.exit(1);

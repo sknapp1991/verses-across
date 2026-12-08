@@ -991,7 +991,8 @@ gives permission: `CCEL_PERMISSION` in `src/lib/commentary.ts` switches them on,
 - **The Ante-Nicene Fathers** (American edition, ed. A. Roberts, J. Donaldson and A. C. Coxe, 1885-86; public
   domain), from Wikisource's transcription ("Ante-Nicene Fathers/Volume I", "/Volume III", "/Volume VII"): Justin
   Martyr's First and Second Apologies and Dialogue with Trypho, Irenaeus's Against Heresies I-V, Tertullian's
-  Apology, Prescription against Heretics and Five Books against Marcion, and the Didache. Footnotes, the editors'
+  Apology, Prescription against Heretics, Five Books against Marcion and Against Praxeas (Peter Holmes's
+  translation; added Dec 8 2026), and the Didache. Footnotes, the editors'
   introductions and "Elucidations" left out; one duplicated chapter on the Trypho page (116) kept once.
 
 ### Texts on the site (`scripts/import-ia-batch-b.ts`)
