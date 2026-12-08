@@ -436,6 +436,18 @@ Sacred-texts.com now turns automated downloads away, so these come from Project 
   and inline source references left out; where Perseus marks an editor's correction, only the corrected reading is
   shown; three typing slips in the Perseus file are corrected in the script ("0" for "O", "bout", "kilIer"). Books VI–X come from vols. III–IV (1933, 1935), which are not clearly public domain yet, so they are
   not included.
+- **Diodorus Siculus, The Library of History, Books I–V** (`scripts/import-diodorus-oldfather.ts`, added Dec 8 2026;
+  Library Across, Non-fiction › Science) — translated by C. H. Oldfather (Loeb Classical Library, Harvard University
+  Press / Heinemann, vol. I 1933, vol. II 1935, vol. III 1939). **Public Domain in the US (copyright not renewed, per
+  LacusCurtius)**: Bill Thayer's copyright note on the Diodorus home page
+  (https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/home.html) says each volume is in the public
+  domain "since the copyright was not renewed at the appropriate time, which would have been in 1960/1961 for Vol. I,
+  in 1962/1963 for Vol. II, in 1966/1967 for Vol. III", and each book page says "The text is in the public domain."
+  The text was taken from Thayer's proofread transcription (his own notes, comments, links and conversions left out; his
+  corrections of a few printing slips kept and listed in the script). Chapter = Diodorus's chapters, numbered through
+  Books I–V (401); verse = Oldfather's section; Oldfather's notes after each chapter. Each book's ancient table of
+  contents is left out. One section number missing on Thayer's page (IV.79.4) is restored where the Greek text starts
+  that section (inferred; not checked against the printed Loeb). Books VI–XX (Oldfather vols. IV–VI and later translators) and the fragments are not included.
 - **Manilius, Astronomica** (`scripts/import-manilius.ts`, added Dec 8 2026; Verses Across, Greek & Roman › Manilius) —
   "The Five Books of M. Manilius, containing a system of the ancient astronomy and astrology", Thomas Creech's English
   verse translation (London: Jacob Tonson, 1697; public domain). The OCR of the 1697 type was too rough to clean, so

@@ -105,6 +105,7 @@
     { "id": "astronomica", "name": "Manilius, Astronomica", "versification": "astronomica" },
     { "id": "ptolemy-catalogue", "name": "Ptolemy's Catalogue of Stars", "versification": "ptolemy-catalogue" },
     { "id": "hippocrates", "name": "Hippocrates", "versification": "hippocrates" },
+    { "id": "diodorus", "name": "Diodorus Siculus, The Library of History", "versification": "diodorus" },
     { "id": "callimachus", "name": "Callimachus, Hymns and Epigrams", "versification": "callimachus" },
     { "id": "alexandra", "name": "Lycophron, Alexandra", "versification": "alexandra" },
     { "id": "phaenomena", "name": "Aratus, Phaenomena", "versification": "phaenomena" },
@@ -1703,6 +1704,22 @@
       "sourceUrl": "https://archive.org/details/hippocrates01hippuoft",
       "licensed": false,
       "versification": "hippocrates"
+    },
+    {
+      "id": "oldfather-diod",
+      "work": "diodorus",
+      "abbr": "Oldfather",
+      "name": "Diodorus Siculus, The Library of History I–V (C. H. Oldfather, 1933–1939)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1933,
+      "translator": "C. H. Oldfather",
+      "license": "Public Domain in the US (copyright not renewed, per LacusCurtius)",
+      "attribution": "Diodorus Siculus, The Library of History, Books I–V, translated by C. H. Oldfather (Loeb Classical Library, Harvard University Press / Heinemann, vol. I 1933, vol. II 1935, vol. III 1939). Public Domain in the US (copyright not renewed, per LacusCurtius: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/home.html). The text was taken from Bill Thayer's proofread transcription on LacusCurtius, with Oldfather's notes; Thayer's own notes, comments and links are left out, his corrections of a few printing slips are kept.",
+      "sourceUrl": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/home.html",
+      "licensed": false,
+      "versification": "diodorus"
     },
     {
       "id": "mair-call",
