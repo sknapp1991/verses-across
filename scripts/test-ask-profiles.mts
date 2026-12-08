@@ -205,8 +205,10 @@ ok(ent.includes("{profile && ("), "a marked name's card shows a profile link onl
 // 9. never the lab's address in print
 {
   const pl = win.slice(win.indexOf("function ProfileLink"), win.indexOf("function inlineRich"));
-  ok(/<Link [^>]*className="[^"]*\bprint:hidden\b/.test(pl), "a profile link is hidden in print");
-  ok(/<span className="hidden print:inline">\{text\}<\/span>/.test(pl), "and printed as plain text");
+  // (hub 5989b768) the orange name is the same card button as the blue names: no address of its own in the page,
+  // only the text; the profile link sits in the card, and the card is never printed
+  ok(/<EntityLink [^>]*profile=\{href\}[^>]*accent/.test(pl) && !/<Link\b/.test(pl), "a profile name opens the card (no link of its own)");
+  ok(/role="dialog"[\s\S]{0,600}className="[^"]*\bprint:hidden\b/.test(ent), "and the card, with the profile link, is hidden in print");
   ok(/<p key="profiles" className="[^"]*\bprint:hidden\b/.test(win), "the Profiles row is hidden in print");
 }
 // 8. stable keys: profile links added at the end don't remount the verse links and word cards

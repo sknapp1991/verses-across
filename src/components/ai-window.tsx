@@ -690,17 +690,11 @@ const Rich = memo(function Rich({ text: raw, preferWork, profiles }: { text: str
   return <div className="space-y-2">{blocks}</div>;
 });
 
-/** A name with a profile (founders only while private): a plain link to it. Printed as plain text, so a founder's
- * printout or PDF never carries the private lab's address. */
-function ProfileLink({ href, text }: { href: string; text: string }) {
-  return (
-    <>
-      <Link href={href} className="text-accent underline decoration-dotted underline-offset-2 hover:decoration-solid print:hidden">
-        {text}
-      </Link>
-      <span className="hidden print:inline">{text}</span>
-    </>
-  );
+/** A name with a profile (founders only while private): in orange, and like the blue names it opens a short card
+ * (hub 5989b768), with "Their profile" at its foot. The card is not printed, so a founder's printout or PDF never
+ * carries the private lab's address. */
+function ProfileLink({ href, name, text, context }: { href: string; name: string; text: string; context: string }) {
+  return <EntityLink title={name} text={text} context={context} profile={href} accent />;
 }
 
 /** **bold**, *emphasis* in italics, Hebrew / Greek words tappable (a word card), and scripture references as links. */
@@ -791,7 +785,8 @@ function withWords(s: string, preferWork?: string, L?: ProfileLinker, pre = "", 
     for (const h of firstMentions(L, s, (a, b) => taken.some((p) => a < p.end && b > p.start), pre, post)) {
       const href = L.idx.targets[h.key].href;
       const shown = s.slice(h.start, h.end);
-      pieces.push({ start: h.start, end: h.end, node: (k) => <ProfileLink key={k} href={href} text={shown} /> });
+      const name = L.idx.targets[h.key].name;
+      pieces.push({ start: h.start, end: h.end, node: (k) => <ProfileLink key={k} href={href} name={name} text={shown} context={stripEntities(s).slice(0, 400)} /> });
     }
   }
   pieces.sort((x, y) => x.start - y.start);

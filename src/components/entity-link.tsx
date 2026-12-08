@@ -8,7 +8,8 @@
  * No Wikipedia article (or only a list of people with that name, like "Valentinus"): a short summary from our own AI,
  * written for the sentence the name is in, labelled as such (the brother's follow-up on the ticket).
  * `profile`: the name's own profile on the site (hub 65500de8), a link at the foot of the card; ai-window.tsx passes
- * it only on a founder's device while the profiles are private.
+ * it only on a founder's device while the profiles are private. `accent`: drawn in the site's orange, for a name the
+ * answer links to its profile (hub 5989b768: the orange names open the same card, with the profile link at its foot).
  */
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -81,7 +82,7 @@ let closeOpen: (() => void) | null = null;
 
 type Pos = { left: number; top?: number; bottom?: number; max: number };
 
-export function EntityLink({ title, text, context = "", profile }: { title: string; text: string; context?: string; profile?: string }) {
+export function EntityLink({ title, text, context = "", profile, accent }: { title: string; text: string; context?: string; profile?: string; accent?: boolean }) {
   const touch = useMediaQuery("(hover: none)", false);
   const [pos, setPos] = useState<Pos | null>(null);
   const [data, setData] = useState<Summary | undefined>(undefined);
@@ -161,7 +162,7 @@ export function EntityLink({ title, text, context = "", profile }: { title: stri
           timer.current = setTimeout(hide, 200);
         }}
         onFocus={() => !touch && show()}
-        className="inline cursor-pointer p-0 font-[inherit] text-[#5f8fc4] underline decoration-[#5f8fc4]/60 decoration-dotted underline-offset-2 hover:decoration-solid"
+        className={`inline cursor-pointer p-0 font-[inherit] underline decoration-dotted underline-offset-2 hover:decoration-solid ${accent ? "text-accent decoration-accent/60" : "text-[#5f8fc4] decoration-[#5f8fc4]/60"}`}
       >
         {text}
       </button>
@@ -176,7 +177,7 @@ export function EntityLink({ title, text, context = "", profile }: { title: stri
               if (!touch) timer.current = setTimeout(hide, 200);
             }}
             style={{ left: pos.left, top: pos.top, bottom: pos.bottom, maxHeight: pos.max }}
-            className="fixed z-[60] flex w-[min(340px,calc(100vw-16px))] flex-col rounded-xl border border-line bg-panel p-3 text-left text-sm font-normal not-italic text-ink shadow-2xl"
+            className="fixed z-[60] flex w-[min(340px,calc(100vw-16px))] print:hidden flex-col rounded-xl border border-line bg-panel p-3 text-left text-sm font-normal not-italic text-ink shadow-2xl"
           >
             {data === undefined ? (
               <p className="animate-pulse text-muted">Looking up {text}…</p>
