@@ -104,6 +104,7 @@
     { "id": "pausanias", "name": "Pausanias, Description of Greece", "versification": "pausanias" },
     { "id": "astronomica", "name": "Manilius, Astronomica", "versification": "astronomica" },
     { "id": "ptolemy-catalogue", "name": "Ptolemy's Catalogue of Stars", "versification": "ptolemy-catalogue" },
+    { "id": "hippocrates", "name": "Hippocrates", "versification": "hippocrates" },
     { "id": "contes-et-legendes", "name": "Contes et légendes", "versification": "contes-et-legendes" },
     { "id": "seneca-morals", "name": "Seneca's Morals", "versification": "seneca-morals" },
     { "id": "montaigne", "name": "Essays of Montaigne", "versification": "montaigne" },
@@ -1681,6 +1682,22 @@
       "sourceUrl": "https://archive.org/details/cu31924012300491",
       "licensed": false,
       "versification": "ptolemy-catalogue"
+    },
+    {
+      "id": "jones-hipp",
+      "work": "hippocrates",
+      "abbr": "Jones",
+      "name": "Hippocrates, vol. I (W. H. S. Jones, 1923)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1923,
+      "translator": "W. H. S. Jones",
+      "license": "Public Domain in the US (translation); Perseus encoding CC BY-SA 4.0",
+      "attribution": "Hippocrates, vol. I, translated by W. H. S. Jones (Loeb Classical Library, London: Heinemann, 1923), public domain in the US. Ancient Medicine, Airs Waters Places and Epidemics I and III from the Perseus Digital Library (Tufts University, https://www.perseus.tufts.edu/), CC BY-SA 4.0, the text checked word by word against the scan; Jones's notes as Perseus has them, with a few slips corrected (their Greek not checked). The Oath, Precepts and Nutriment from the archive.org scan's OCR, with a list of corrections checked on the page images, without notes.",
+      "sourceUrl": "https://archive.org/details/hippocrates01hippuoft",
+      "licensed": false,
+      "versification": "hippocrates"
     },
     {
       "id": "hills-cano",

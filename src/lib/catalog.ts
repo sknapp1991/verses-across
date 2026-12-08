@@ -183,6 +183,7 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   pausanias: ["jones-paus"],
   astronomica: ["creech-man"],
   "ptolemy-catalogue": ["peters-knobel"],
+  hippocrates: ["jones-hipp"],
   "seneca-morals": ["lestrange"],
   montaigne: ["cotton"],
   pensees: ["trotter"],

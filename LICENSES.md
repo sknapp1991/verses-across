@@ -458,6 +458,18 @@ Sacred-texts.com now turns automated downloads away, so these come from Project 
   column is out of step (Leo, Sagittarius's unformed stars) one number is given per row (inferred from the count, which then runs on unbroken). Chapter
   = constellation in Ptolemy's order (48); verse = star. The introduction, notes, Catalogues II–III and the
   collations are left out.
+- **Hippocrates, vol. I** (`scripts/import-hippocrates.ts`, added Dec 8 2026; Library Across, Non-fiction › Science) —
+  translated by W. H. S. Jones (Loeb Classical Library, London: Heinemann, 1923; public domain in the US); scan
+  archive.org hippocrates01hippuoft. Ancient Medicine, Airs Waters Places and Epidemics I and III come from the Perseus
+  Digital Library's TEI of Jones's translation (perseus.tufts.edu; tlg0627), **CC BY-SA 4.0** as above, the text checked
+  word by word against the scan's OCR, with Jones's footnotes kept at the end of each chapter (tied to his chapter or
+  case number, since Perseus keeps no note numbers). The notes are as Perseus has them, with nine slips and three
+  broken Greek words corrected and repeated notes dropped; the rest of their Greek is not checked, and some refer to
+  pages not included.
+  The Oath, Precepts and Nutriment are not in Perseus and come from the scan's OCR, with each correction checked on the
+  page images; their footnotes and Nutriment's running paraphrase are left out. Corrections to both sources (18 to the
+  Perseus text, mostly lost dashes; 27 to the OCR) are listed in the script. Chapter = work (7); verse = Jones's
+  numbered chapter, or a paragraph in the Epidemics. The introductions, appendix and Greek text are not included.
 - **The Quran in Spanish** — Julio Cortés, from the Tanzil Project's translations, which allow
   non-commercial use with credit.
 

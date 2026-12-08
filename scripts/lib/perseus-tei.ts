@@ -1,6 +1,6 @@
 /**
- * Perseus Digital Library TEI (PerseusDL/canonical-*Lit on GitHub) → plain sections. Used by the Apollodorus and
- * Pausanias importers. The encoding is CC BY-SA 4.0 (credit Perseus in LICENSES.md); the translations are public domain.
+ * Perseus Digital Library TEI (PerseusDL/canonical-*Lit on GitHub) → plain sections. Used by the Apollodorus,
+ * Pausanias and Hippocrates importers. The encoding is CC BY-SA 4.0 (credit Perseus in LICENSES.md); the translations are public domain.
  */
 
 /** TEI fragment → plain text: notes out, lost gaps "…", verse lines on their own lines, tags out, entities decoded. */
