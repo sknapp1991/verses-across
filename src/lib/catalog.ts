@@ -178,6 +178,7 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   nicomachean: ["chase"],
   metaphysics: ["ross-meta"],
   "star-names": ["allen-sn"],
+  tetrabiblos: ["ashmand-tb"],
   "seneca-morals": ["lestrange"],
   montaigne: ["cotton"],
   pensees: ["trotter"],

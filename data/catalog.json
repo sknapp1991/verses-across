@@ -99,6 +99,7 @@
     { "id": "metaphysics", "name": "Metaphysics", "versification": "metaphysics" },
     { "id": "cuentos-y-leyendas", "name": "Cuentos y leyendas", "versification": "cuentos-y-leyendas" },
     { "id": "star-names", "name": "Star-Names and Their Meanings", "versification": "star-names" },
+    { "id": "tetrabiblos", "name": "Tetrabiblos", "versification": "tetrabiblos" },
     { "id": "contes-et-legendes", "name": "Contes et légendes", "versification": "contes-et-legendes" },
     { "id": "seneca-morals", "name": "Seneca's Morals", "versification": "seneca-morals" },
     { "id": "montaigne", "name": "Essays of Montaigne", "versification": "montaigne" },
@@ -1580,6 +1581,22 @@
       "sourceUrl": "https://archive.org/details/starnamesandthe00allegoog",
       "licensed": false,
       "versification": "star-names"
+    },
+    {
+      "id": "ashmand-tb",
+      "work": "tetrabiblos",
+      "abbr": "Ashmand",
+      "name": "Ptolemy's Tetrabiblos (J. M. Ashmand, 1822)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1822,
+      "translator": "James Murray Ashmand (from Proclus's Greek paraphrase)",
+      "license": "Public Domain",
+      "attribution": "Ptolemy's Tetrabiblos, or Quadripartite, translated by J. M. Ashmand (London: Davis and Dickson, 1822), public domain; text from the sacred-texts.com transcription, compared by script with the 1822 printing on archive.org, and four slips in the appendix tables corrected. Ashmand's notes are gathered at the end of each chapter.",
+      "sourceUrl": "https://archive.org/details/ptolemystetrabi00procgoog",
+      "licensed": false,
+      "versification": "tetrabiblos"
     },
     {
       "id": "hills-cano",

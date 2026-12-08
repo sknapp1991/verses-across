@@ -400,6 +400,15 @@ Sacred-texts.com now turns automated downloads away, so these come from Project 
   (starnamesandthe00allegoog) to confirm the text is Allen's (8 of 4,166 matched weakly, all lists of foreign star
   names the OCR garbles), and a word check against that OCR found 13 typing slips, corrected to the 1899 printing
   (FIXES in the script). The transcription was not read line by line against the scan, so other slips may remain.
+- **Tetrabiblos** (`scripts/import-tetrabiblos.ts`, added Dec 8 2026; Library Across, Non-fiction › Science) —
+  Ptolemy's Tetrabiblos, or Quadripartite, translated by J. M. Ashmand from Proclus's Greek paraphrase (London: Davis
+  and Dickson, 1822; public domain). Text from the sacred-texts.com transcription, read in the browser; its own
+  page furniture, image caption and errata page (already applied in its text) left out. Ashmand's footnotes are
+  gathered at the end of each chapter, marks taken out of the text; the tables come from the page's table rows. A
+  script compared every paragraph with the OCR of the 1822 printing on archive.org (ptolemystetrabi00procgoog): 22 of
+  893 matched weakly, all small-print notes or headings the OCR garbles. Four slips in the Appendix II tables, each
+  forced by the table's own arithmetic, were corrected (TABLE_FIXES in the script). Chapter = preface, chapters of
+  Books I–IV and the four appendices (75); verse = paragraph. Not read line by line against the scan.
   Chapter = one constellation (plus the Introduction, Zodiac, Lunar
   Mansions, Constellations and Galaxy chapters); verse = paragraph, star heading, poem or epigraph; Allen's footnotes are
   gathered under "The Author's Notes" at the end of each chapter. Asked for by SkiesAcross, which cites it.
