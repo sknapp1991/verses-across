@@ -1,3 +1,5 @@
+Read a book about it, free: Milton’s [Paradise Lost](https://libraryacross.com/read/lit-paradise-lost/paradise-lost/9) on Library Across (Book IX is the Fall).
+
 ## The two trees
 
 The Eden story turns on two trees: the tree of life and the tree of knowledge of good and evil (Genesis 2:9). Most theology dwells on what happened: the wrong choice, then exile. But imagining other orders of events reveals a lot about freedom, conscience, morality and death. (The sayings and parables below are the essay's own.)

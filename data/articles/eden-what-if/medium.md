@@ -1,3 +1,5 @@
+Read a book about it, free: Milton’s [Paradise Lost](https://libraryacross.com/read/lit-paradise-lost/paradise-lost/9) on Library Across (Book IX is the Fall).
+
 ## The two trees
 
 At the center of the Genesis story stand two trees: "the tree of life also in the midst of the garden, and the tree of knowledge of good and evil." (Genesis 2:9) In Hebrew they are the *etz ha-chayyim* and the *etz ha-da'at tov va-ra*. The first humans were told: "Of every tree of the garden thou mayest freely eat: But of the tree of the knowledge of good and evil, thou shalt not eat of it: for in the day that thou eatest thereof thou shalt surely die." (Genesis 2:16–17)
