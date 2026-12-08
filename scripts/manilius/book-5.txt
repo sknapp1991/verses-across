@@ -1,0 +1,1069 @@
+@pdf 266 printed 49
+@heading The Fifth Book.
+@arg Having explain'd the general influence of the Twelve Signs of the Zodiack, and given a particular account of their interchanges with one another, and how they incline when they rise; after a short Preface, in which he magnifies his own Industry, and unweary'd diligence in this Subject: He goes on, 1. To shew what Constellations rise with the several Degrees of the Twelve Signs, and then what Tempers they bestow, and to what Studies they incline: For instance, 2. The Northern Rudder of the Ship, riseth with the fourth Degree of Aries, and those that are then Born, shall be inclin'd to Sail, and prove good Pilots: 3. Orion riseth with the same Degree of Aries, and those that are Born under his Influence, shall be Men of busie, active Tempers, Solicitors, cringing Parasites and Flatterers: 4. Heniochus or the Driver, riseth with the fifteenth Degree of Aries, and makes Charioteers, Horse-Racers, and Men
+
+@pdf 267 printed 50
+@arg skill'd in all sorts of Horseman-ship: 5. With the Twentieth Degree of Aries, the Hœdi or the Kids rise, and those, being wanton Stars, produce nothing that is Vertuous or Noble: Their Births are wanton, light, and lustful, and never Couragious, but in pursuit of some shameful lewd Pleasure; some of their Births, are peculiarly delighted in feeding and keeping Goats: 7. With the Twenty-seventh Degree of Aries, rise the Hyades: And their Births are always turbulent and Seditious, prone to Factions, restless Phanaticks, or else, they give their Minds to Country Affairs, feed Cattle, or turn Waggoners: 7. With the Thirtieth Degree of Aries, the Goat riseth; and those that are Born under that influence, shall be fearful, jealous, suspicious, and inconstant, or else inclin'd to Travel: 8. He says the Pleiades rise with the sixth Degree of Taurus; and the Men that are then Born, shall be gay, and humorous, witty, but too effeminate and soft, minding nothing but Dress, Gate, and Love: 9. The Hare riseth with the seventh Degree of Gemini or the Twins; and her Births are active and nimble, fit for all sports, all feats of activity, and slight of hand: 10. The Asses rise with the first Degree of Cancer; and those that are Born under
+@doubt the print numbers two items "7." in a row ("7. With the Twenty-seventh Degree" and "7. With the Thirtieth Degree"); the first should be 6; kept as printed
+
+@pdf 268 printed 51
+@arg their influence, shall be employ'd in all sorts of Hunting and Fishing: 11. With the twenty-seventh Degree of Cancer, Procyon or the little Dog rises, and that produceth such as weave Nets, make Spears, and all other Instruments of Huntsmen: 12. The Great Dog riseth with Leo, and being himself a Constellation of excessive heat; those that are Born under his influence, shall be full of Passion, Hate, Jealousie, and ungovernable suspicion, and given to excess in Wine; their Heat shall lead them on to to dangers, and engage them to hunt wild Beasts. 13. With the last Degree of Leo, the Bowl appears, and inclines to plant and dress Vines; the Births shall be somewhat intemperate, inclin'd to Merchandise, and to trade in those Commodities, which cannot be brought to perfection without moisture: 14. With the fifteenth Degree of Virgo, the Crown of Ariadne riseth, and then the Births shall be Florists; they shall delight in making and perfuming Garlands, be Gay, Amorous, and affect neatness in their Habit. 15. The Sheaf riseth with the tenth Degree of Virgo, and inclines Men to look after Corn, to build Barns, to Grind and Bake Grain, and make it useful: 16. With the eighth Degree of Libra, the Arrow rises, and then
+@doubt "lead them on to to dangers": the print repeats "to" across the line break ("on to" / "to dangers"); kept as printed
+@doubt "look after Corn, to build Barns": the mark after "Corn" is blurred, comma or semicolon
+
+@pdf 269 printed 52
+@arg are Born expert Darters, and good Bow-Men, such as Philoctetes, Teucer, and Alcon. 17. The Goat or Hœdus, riseth with some part of Libra, and produceth Tempers quick and active, fit for Business, and covetous of Employment: somewhat loose, but honest to their Country, and Enemies to Knaves. 18. The Harp rising with some part of Libra, breeds Songsters and Musicians; such as affect to Sing in Company, and are always humming to themselves. 19. The Altar rising with the eighth Degree of Scorpio, breeds Priests, Servants in Temples, and such as take care of and consult Oracles. 20. The Southern Centaur rising with the twelfth Degree of Scorpio, breeds Horse-Men, Charioteers, and Farriers. 21. With the fifth Degree of Sagittarius, Arcturus appears, and breeds Collectors of Customs, Treasurers for Kings, or Stewards for private Mens Estates. 22. With the thirtieth Degree of Sagittarius, the Swan rises; and then are Born all kinds of Fowlers; such as Teach Birds to speak, to sing, or to decoy, &c. all their Employments shall be about Birds. 23. With some part of Capricon, Ophieuchus, or the Snake-holder riseth, and produceth such as are skill'd in curing poison'd Persons, and such as cannot
+@doubt "Bow-Men" and "Horse-Men" are both broken at the line end with a hyphen ("Bow-" / "Men", "Horse-" / "Men"); kept the hyphen because the second part is capitalized (compound), but could be "BowMen"/"HorseMen" or "Bowmen"
+@doubt "some part of Capricon": print reads "Ca-" / "pricon" (misprint for Capricorn?); kept as printed
+
+@pdf 270 printed 53
+@arg be poison'd themselves. 24. With the last Degrees of Capricorn, the Southern Fish rising, breeds Anglers, Divers, Fishers for Pearls, &c. or at least, Traders for Fish and Pearls. 25. With some part of Capricorn the Harp, (or rather the Strings of it, for of the Shell Manilius hath already spoken) riseth, and produceth subtle Accusers, Justices that shall examine nicely, and determine justly; or such as shall torture, and force the Guilty to Confession. 26. With some Degree of Capricon, the Dolphin riseth, and breeds all sorts of Swimmers, such as are nimble and active, and perform feats of activity, either in the Water, or on Land. 27. Cepheus rising with some Degree of Aquarius, breeds Men of Morose Tempers, such as are design'd for Guardians, or Tutors, Tragick Poets, and sometimes Comedians, Stage-Players, Pantomimes, and all sorts of Actors. 28. With the twelfth Degree of Aquarius, the Eagle riseth, and breeds Men of the most violent Tempers, head-strong, and bloody, greedy of spoyl, and destroying every thing that opposeth them; under-Officers in an Army, and Armor-bearers to a General. 29. Cassiopeia rising with the twentieth Degree of Aquarius, breeds Founders in Metals, Goldsmiths, Jewellers, &c. 30. With the twelfth Degree
+@doubt "With some Degree of Capricon": misprint for Capricorn again in the print; kept as printed
+@doubt "With the twelfth De-": the w is broken/missing in the print ("t velfth"); typed "twelfth"
+@doubt stray specks in the print taken as noise: "Water.," (typed "Water,"), "Actors.." (typed "Actors."), "head-strong,.and" (typed "head-strong, and")
+
+@pdf 271 printed 54
+@arg of Pisces, Andromeda riseth, and breeds Goalers, and all sorts of Executioners, cruel, pitiless and bloody. 31. With the twenty-first Degree of Pisces, the Horse riseth, and breeds strong, vigorous, active Men, excellent Horsemen, either for the Race or War, Farriers, and Physitians. 32. With the thirtieth Degree of Pisces, the kneeling Constellation, or Hercules appears; and his Births are Lewd, Treacherous Villains, given to no useful Arts, at best Juglers and Rope-dancers. 33. With the same Degree of Pisces, the Whale riseth, and produceth Fishers, Fishmongers, makers of Salt, &c. 34 The Bears (Manilius tells us, what he means by their rising) are joyn'd with Leo and Scorpio, and breed such as are employ'd in breeding Beasts, and particularly Bears. 35. There follows a fragment, in which the Poet Treats of the several magnitudes or sizes of the Stars, that make up the several Constellations.
+@arg It is confess'd that Manilius shews no great exactness in the Astronomical part of this Book. but the Astrology is perfect and. may for the most part be apply'd to the most correct Astronomy.
+@doubt "34 The Bears": no period visible after 34 (faint print); typed as seen
+@doubt last paragraph is faintly printed: "M" of "Manilius" and "a" of "part" barely visible; "this Book. but the Astrology is perfect and. may" has the marks as they appear (period after "Book" and after "and" could be faint commas: "Book, but ... perfect, and may"?)
+
+@pdf 272 printed 55
+@margin The design of the Fifth Book.
+¶Here at the Signs, those Paths of yearly light,
+Weak Minds would stop; nor dare a farther flight:
+But through the Planets Orbs would take their Course
+At one full stoop from Heaven, and mark their force;
+What Mercury design'd, what Mars did dare,
+Or Luna thought on in her Gloomy care:
+What Sol would work, how Saturn look'd on Jove,
+And Venus manag'd her Intriegue of Love:
+No farther would their feeble Thoughts aspire,
+And other Stars had roul'd unheeded Fire.
+¶But since I'm once on wing, and rais'd on high,
+I'll boldly soar, and compass all the Sky;
+I'll visit every Star, and strive to know
+Their proper Powers, and how they Rule below:
+Avoid no labour, and no toyl refuse,
+Whilst constant Industry can aid my Muse.
+@margin The Southern Constellations.
+¶Here vast Orion Heaven's great part, the Streams,
+Whose Spacious Windings mix agreeing Beams;
+The Hero's Ship which now midst Stars doth Sail,
+The frightful Centaur, and the gaping Whale,
+The Dog, whose Fires o're all the World are rould,
+The watchful Keeper of the growing Gold;
+And Heaven's high Altar grac't with Gifts invite
+My eager Muse to take a larger flight.
+@margin The Northern Constellations.
+¶There where the Serpent twines betwixt the Bears,
+Where rouls the Driver, and still minds his Cares:
+Where slow Bootes drives his lingring Teams,
+Or Ariadne's Crown spreads Heavenly Beams:
+
+@pdf 273 printed 56
+Where Perseus soars with Gorgon's Spoyls above,
+And weilds his Fauchion to secure his Love:
+Where wretched Cepheus and his Wife beside
+The fair Andromeda still Curse their Pride;
+Or where oppos'd the scaly Dolphin lies
+To the swift Shaft, or where the Eagle flies,
+Or Starry Horse still runs, my Muse must move,
+And boldly visit every Star above.
+¶These I must Sing, their proper Powers explain,
+How when they rise, how when they set they Reign:
+And what Degrees they claim from every Sign,
+And what extend their force, and what confine:
+For when the World was Fram'd, the Mighty Cause
+These Powers bestow'd, and did Enact these Laws;
+How Signs should singly work, how Stars agree,
+And settled all things by a firm Decree.
+@margin II. What Constellations rise with Aries.
+¶First Golden Aries Shines, (who whilst he swam
+Lost part of's Freight, and gave the Sea a Name:
+Whose Skin destroy'd himself, whose Golden Spoyl
+Forc't fierce Medea, from her Native Soyl;
+Then Magick Arts to Cholchis Shores confin'd
+First Sail'd abroad, and Poyson swell'd the Wind:)
+And now as Victor o're the Conquer'd Deep
+@margin The Ship.
+He keeps his Power, and still Commands the Ship:
+For when the Northern Rudder rears its Flame,
+And in the fourth Degree, first joyns the Ram:
+Who ever's born, shall be to Sail inclin'd,
+He'll Plow the Ocean, and he'll tempt the Wind;
+He o're the Seas shall Love, or Fame pursue;
+And other Months, another Phasis view:
+Fixt to the Rudder, he shall boldly Steer,
+And pass those Rocks which Tiphys us'd to fear.
+
+@pdf 274 printed 57
+¶Had no such Births been born Troy's Walls had stood,
+No Wind-bound Navy, bought a Gale with Blood;
+No Xerxes Persia o're the Ocean roul'd,
+Dug a new Sea, nor yet confin'd an old.
+No Athens sunk by Syracusian Shores,
+Nor Lybia's Seas been choakt with Punick Oars,
+Nor had the World in doubt at Actium stood,
+Nor Heaven's great Fortune floated on the Flood:
+Such Births as these their hopes to Seas resign,
+Ships spread their Sails, and distant Nations joyn,
+The World divided, mutual Wants invite
+To close again; and Friendly Ships unite.
+@margin III. Orion.
+¶But when Orion on the left doth rise,
+Orion the large Portion of the Skies;
+At whose appearance Day the Night invades,
+And frighted Darkness folds her Gloomy Shades:
+One fit for Business, quick of Mind is wrought,
+Of Body nimble, and of Active Thought:
+As if he were the People, all the Town
+He shall inhabit, every House his own:
+And one Salute, when Morning peeps, extend
+Through every Street, to All a Common Friend.
+@margin IV. Heniochus, or the Driver.
+¶But when the Ram first shews thrice five Degrees,
+The Driver rears his Chariot from the Seas;
+And climbs that Steep, whence blustering Boreas brings
+His North-East Blasts, and shakes their freezing Wings.
+He keeps his old Concern, and thence bestows
+Those various Arts which here on Earth he chose.
+@doubt first line "Had no such Births been born Troy's Walls had stood," looks indented (new paragraph after the catchword page break); typed with ¶
+
+@pdf 275 printed 58
+To drive the Chariot, to direct the Course,
+And hang with forward Lashes on the Horse;
+Now press directly, now wheel nimbly round,
+Out-strip the Wind, nor raise the dusty Ground;
+Or cross athwart, and force the rest to yield,
+Disperse the Crowd, and clear the gapeing Field:
+And tho' outstript, yet scorn to stoop to Fear,
+But, drive on Hope, and leave behind Despair.
+¶Or midst the Race from Horse to Horse to leap,
+Sport o're their Backs, and fix the dangerous step:
+Or singly mounted break the Foaming Jaws,
+Throw, well the Dart, and force a just applause.
+¶Hence influenc't at his Birth Salmoneus strove
+To vye with Lightning, and to Rival Jove;
+His Brazen Bridge, and Chariots fiercely hurl'd
+Must roar like Thunder, and must shake the World.
+Vain the attempt: But yet his Pride was high,
+And now he thought he had brought down the Sky:
+Proudly he rode, but winged Bolts pursue,
+And his feign'd Thunder's noise provok'd the True;
+He fell, and by his sad Example shew'd
+'Twas Fate for Man, to be esteem'd a God.
+The fam'd Bellerophon first view'd the Light
+When this appear'd, and took his Aery Flight:
+O're Seas and Land he fled, and first began
+Through pathless Skies, a way unknown to Man.
+@margin V. The Hœdi, or the Kids.
+¶But when the Ram twice Ten Degrees doth shew,
+Where on the Right rough Boreas Tempests blow;
+The Kids appear: But never hope to find
+Severe in Manners, nor correct in Mind
+Their Births; from them no Censuring Catos come
+To settle Vertue, and adorn their Rome.
+@doubt "Throw, well the Dart": the mark after "Throw" is a small blurred raised mark (comma? semicolon? speck); typed as a comma
+
+@pdf 276 printed 59
+No temperate Scipio's, whose obliging Charms
+The Spaniards Conquer'd, and excell'd their Arms:
+Too great a work for them, their Rays inspire
+Soft Love, then heat that Love to fierce Desire:
+Still urging on, they boyl that Lust to Rage,
+And Lust, not Courage, make the Youth engage:
+By Death base Pleasure is ignobly bought,
+And the Misfortune hightned by the Fault:
+By them are some to keeping Goats inclin'd,
+The Kids being always mindful of their Kind:
+Thence Goatherds rise, whose Pipes in every Vale
+Soft Love inspire, and tell the moving Tale.
+@margin VI. The Hyades.
+¶But when the Ram hath doubled Ten Degrees,
+And joyn'd seven more, then rise the Hyades;
+Whose Births delight in Tumults, hate soft Peace,
+Seditions seek, and live averse to Ease:
+The Desks the Gracchi, Souldiers crowd the Town
+They love to see, and scorn the peaceful Gown.
+They seek Contention, and when none appears
+They heighten Jealousies, and nourish Fears.
+Or meanly bent, they o're the fruitful Plain
+Their Cattel feed, or drive the lazy Wain:
+Such Minds these give, such Tempers these bestow,
+Curst Influence! rais'd too high, or bent too low.
+@margin VII. The Goat.
+¶But when the Ram hath trebled Ten Degrees,
+Shines all above, excluded all from Seas;
+The Goat (whose Bruitish Dugs did once improve
+The mighty Babe, and nurst the growing Jove;
+Who gave him strength to Thunder) first appears,
+Breeds timorous Births, and fills their Breasts with Fears.
+On slight Occasions, they with Doubts are Curst,
+Suspicious, jealous, fearing still the worst.
+@doubt "The Desks the Gracchi, Souldiers": the mark after "Gracchi" is a comma or a faint semicolon
+
+@pdf 277 printed 60
+¶Or Travellers bent on foreign Lands they breed;
+Thus o're the Rocks Goats wander as they feed:
+Now seek this Plain, and then as fast pursue
+What tempts their sight, leave old, and seize the new.
+@margin VIII. What Constellations rise with Taurus.
+¶Thus far the Ram's concern'd, and next the Bull
+Joyns other Stars, and varies in its Rule:
+For mounting upward in his backward rise
+When Six Degrees appear, and grace the Skies,
+@margin The Pleiades.
+He shews the Pleiades: Whose Rays incline
+To Joys of Venus, and the Charms of Wine:
+Feasts their delight, where witty biting Drolls
+Raise Mirth, and Health swims round in flowing Bowls.
+Such are these Stars gay Births; their Face, their Dress
+They chiefly mind, and 'tis their work to please:
+Offended with their Sex, their Manly Hair
+With Pumice kill, and Curse those Limbs that bear.
+Female they seem; now borrow'd Curls must raise
+Their Heads, and Love must play in every Maze:
+Now Gems must bind them up, now loose behind
+Their Locks must flow, and wanton in the Wind:
+Affected in their Gate, grow Fops by Rule,
+And with great study, finish Nature's Fool.
+Yet high Ambition, and a Thirst to please
+(The Name of Vertue covers the Disease:)
+Still fire their Breasts, nor from their Souls remove,
+They would not only Love, but would be known to Love.
+@margin IX. What Constellations rise with the Twins.
+¶The Twins succeed, and when their Seventh Degree
+Swims rising o're the Surface of the Sea;
+@doubt first line "Or Travellers bent on foreign Lands they breed;" is set indented like a paragraph start, though the sense continues the Goat passage from the previous page; typed with ¶ as printed
+@doubt turnovers "(new." and "(bear." are set at the end of the line ABOVE the one they complete; joined by rhyme to "seize the new." and "Limbs that bear."
+
+@pdf 278 printed 61
+@margin The Hare.
+The Hare appears, whose active Rays supply
+A nimble force, and hardly Wings deny:
+The Whirlbats falling Blow they nimbly shun;
+And win the Race, e're they begin to run.
+Let Feasts unbend the Clowns, let Labour yield
+To Sport and Mirth, and Pastime Crown the Field;
+None give so sure, and none avoid the Fall
+So well; or catch and turn the flying Ball.
+To vigorous stroak their active Arms command,
+Or with their Foot supply the place of Hand.
+Or when in Sport they shall the Balls divide
+From Hand to Hand, and toss on every side;
+Now throw the flying Globes, and now retain,
+Or play them back upon themselves again:
+Now back, now forward, round, and every way
+O're all their Limbs the active Balls shall play,
+As taught to know their meaning, and obey.
+Whilst Crowds admire, and think the constant cares
+Of Art effect what is the work of Stars.
+Wak't whilst asleep, they tame by active Pleasure
+Their growing Troubles, and Sports employ their leisure.
+@margin X. What Constellations rise with Cancer.
+¶Thus those agree. And next my Songs comprise
+Stars near the Crab, with whom the Asses rise:
+Then Births appear, whose Skill infests the Woods,
+@margin The Asses.
+Lay Snares for Beasts; nor do they spare the Floods:
+On all they Prey, they boldly search the Caves;
+Nor are the Fish secure in deepest Waves:
+Then Meleager rose, whose fatal Brand,
+And Life too wasted in his Mother's Hand;
+@doubt "Now back, now forward ... / O're all their Limbs ... / As taught to know ..." is a triplet marked with a brace in the right margin; brace not typed
+@doubt turnover "(cares" is set on the line below ("Of Art effect ...") but completes "Whilst Crowds admire, and think the constant cares" (rhyme cares/Stars)
+
+@pdf 279 printed 62
+Unhappy Noble Youth! who must attone
+Her wretched Brothers Slaughter by thy own!
+Half bury'd whilst alive! Whom Love betray'd
+To give the Hero's Honors to the Maid;
+To rob thy jealous Uncles of their Fame,
+And by their Death secure the Beauty's claim.
+Then Atalante rose, who prest for Fame
+Through thickest Woods, and saw and overcame;
+Her Dart first reacht the Boar, and wan the Prize,
+She Conquer'd with her Arrow, and her Eyes;
+The Monster groan'd, and Meleager found
+As much disquiet, and as deep a Wound.
+¶Some pitch strong Nets, and some the Woods surround
+With fear of Death, or slip the faithful Hound:
+Some dig the treacherous Pits, some spread the Toyls,
+Or hunt with Spears, and Grace their House with Spoyls.
+¶Another puts to Sea, infests the Lakes,
+Draws monstrous Fish, and starts at what he Takes.
+Whilst some through Nets the wandring Waters strein,
+Their Game they follow thro' the pathless Main,
+Where no Scent lies, yet seldom Hunt in vain.
+As if the Earth were not profusely stor'd,
+They fly to Seas, they search what Floods afford,
+And Nereus from his Waves supplies the Glutton's Board:
+@margin XI. Procyon, or the little Dog.
+¶But when the Crab hath doubled Ten Degrees,
+And rear'd seven more, bright Procyon leaves the Seas:
+His Influence mean; But tho' his feeble Flame
+No Hunters breeds, yet it supports the Game:
+@doubt two triplets marked with braces in the right margin ("Whilst some through Nets ... / Their Game ... / Where no Scent ..." and "As if the Earth ... / They fly to Seas ... / And Nereus ..."); braces not typed
+
+@pdf 280 printed 63
+Inclines to Weave strong Nets, to Train the Hound,
+To know the Breed, and to improve the Sound.
+To shave the Spear, and follow every Trade,
+That Love of Sport, and Hope of Gain persuade.
+@margin XII. What Constellations rise with the Lion.
+¶But when the Lion's gaping Jaws aspire,
+The Dog appears, and foams unruly Fire.
+In Caves scorcht Neptune mourns contracted Floods,
+@margin The great Dog.
+Herbs dye, and Beauteous Greenness leaves the Woods;
+To other Climates Beasts and Birds retire,
+And Feverish Nature burns in her own Fire.
+So vast the Heat, such Flames increase the Sun,
+As if all Heaven's great Fires were joyn'd in one.
+Air's turn'd to Dust, the Earth's low Entrails burn,
+And dying Nature fears one common Urn.
+¶When this appears, his rising Beams presage
+Ungovern'd Fury, and unruly Rage;
+A flaming Anger, universal Hate
+With Jealousie make up his Births unhappy Fate:
+Each little Cause doth scorching Thoughts inspire,
+Their Soul's inflam'd, and Words break out in Fire:
+Yet crowd so fast, they justle as they rise,
+And part flies out in Sparkles through their Eyes.
+Their Tongue's on Foam, and with their Teeth they break
+Their Words, and Bark when they design to Speak.
+Besides, excess in Wine inflames their Fire,
+And Bacchus makes their Fury blaze the higher.
+They fear no Rocks, nor Woods, but love to Gore
+The furious Lion, and the Foaming Boar;
+
+@pdf 281 printed 64
+They dread no Beasts, but with blind Warmth engage,
+And to their natural strength infuse their Rage:
+Nor is it strange that from his Beams should rise
+Such Tempers; for above through yielding Skies
+Averse to Peace, he cuts his furious way,
+And hunts the Hare, intent upon his Prey.
+@margin XIII. The Bowl.
+¶The Lion mounts, and with his last the Bowl
+Studded with Stars comes up, and cheers the Pole:
+And then who e're are born, their Minds incline
+To water Meadows, and to dress the Vine.
+To Hills, Lakes, Rivers: To what e're produce
+The generous Liquor, and improve the Juice:
+Now Bridegroom Elms they shall in order place,
+And bring the blushing Brides to their embrace;
+Entwine their Boughs: Or when the Stock's display'd
+Without support, nor needs a Foreign Aid,
+In Branches lead it; and uncurious grown
+Trust reeling Bacchus to himself alone.
+Or from the Stock, the hopeful Tendrils tear,
+Plant them anew, and teach the Twigs to bear.
+Use all improving ways that Art hath sought,
+By long Experience, or wise Nature taught:
+When ripe their Bowls the generous Wine shall Crown,
+Soften their Cares, and all their Wishes drown;
+They largely shall enjoy their Fruits, nor spare
+The pleasing Recompences of their Care:
+Happy this State; but Stars still force them on,
+And urge their greedy Minds to be undone:
+For Corn, and Foreign Stores which moisture yields,
+They'll Plow the Ocean, and forsake their Fields
+@doubt "comes up, and", "in order place," and "Tendrils tear,": each comma has a speck above it that could make it a semicolon; read as commas
+
+@pdf 282 printed 65
+Till tost by Storms, they midst the Waves resign
+Their baffled Hopes: And thus the Bowl inclines.
+@margin XIV. What Constellations rise with Virgo.
+¶Next Shines the Maid, and when the Maid ascends
+Thrice Five Degrees, the glorious Crown attends.
+The Crown, since Theseus first his Faith betray'd,
+@margin The Crown.
+The Monument of the forsaken Maid:
+They give Soft Arts, for here the Virgin Shines,
+And there the Virgin's Crown, and each combines
+Soft Beams agreeing in the same Designs.
+Births influenc'd then shall raise fine Beds of Flowers,
+And twine their creeping Jasmine round their Bowers;
+The Lillies, Violets in Banks dispose,
+The Purple Poppy, and the blushing Rose:
+For Pleasure shades their rising Mounts shall yield,
+And real Figures paint the gawdy Field:
+Or they shall wreath their Flowers, their Sweets entwine,
+To Grace their Mistress, or to Crown their Wine;
+The Odors fair Arabia's Groves dispense
+Sovereign for Health, or grateful to the Sense,
+Shall bath these Wreaths; for when the Sweets unite,
+The new Adultery heightens the delight,
+Besides they'll study Neatness, learn to dress,
+Affected grow, and think it Art to please:
+The present Pleasures Court, and gay desires;
+For this the Virgin's Age, and this the Crown requires.
+@margin XV. The Sheaf.
+¶When with her Tenth Degree, the Sheaf appears,
+Shews her full Corn, and shakes her loaden Ears:
+@doubt this page is heavily speckled and smudged; several marks are uncertain: "Wine;" (could be ":"), "Field:", "Rose:", "please:" (could be ";"), and commas after "Poppy", "Flowers", "Court", "Age", "Corn" carry specks that could make them semicolons
+@doubt "think it Art to please": the t of "Art" is blotted in the print
+@doubt "They give Soft Arts ... / And there the Virgin's Crown ... / Soft Beams agreeing ..." is a triplet marked with a brace; brace not typed
+@doubt turnover "(nite," is set on the line below; joined to "when the Sweets u-" as "unite,"
+@doubt margin note "The Crown." is smudged (reads like "The Crowth"); typed "The Crown."
+
+@pdf 283 printed 66
+The Fields may fear, for those that shall be born
+Shall Plough the Ground, and be intent on Corn:
+They'll trust their Seed to Clods, whose large produce
+Shall yield the Sum, and give increase by Use.
+Build Barns for Grain, for Nature those contrives,
+And in the Ear it self a Pattern gives;
+In that the Corn lies safe, her Laws ordain
+A proper different Cell for every Grain:
+How blest the World, had this been only known,
+Had Gold lain hid, and Corn been born alone!
+Then Men were rich, when they could Want suffice,
+And knew no Baits for Lust, and Avarice.
+Yet had they still employ'd their Cares on Corn
+Alone, those Arts would have been slowly born,
+Which make Grain useful, and for Common good
+Grind, Mould, and Bake, and work it up to Food.
+@margin XVI. What Constellations rise with Libra.
+¶Now Southward bend, and see in Southern Skies
+With Libra's Eighth Degree the Arrow rise:
+Their Beams are strong: They curious Arts bestow,
+To dart the Javelin, and to draw the Bow;
+Or fling the Bullet; from the lofty Clouds
+Swift Birds shall drop, nor shall the deepest Floods
+Secure their Fish: But both shall surely feel
+The fatal force of the unerring Steel;
+What powerful Stars but these drew here below
+Brave Philoctete's and sure Teucer's Bow?
+One Hector's Flames repell'd, the angry Fire
+Did fear his Shafts, and sullenly retire;
+The other bore Troy's Fate, more dreadful far,
+He sate Exil'd, than all the Greeks in War.
+¶He own'd those Stars, who when the Serpent lay
+Twin'd round his Child, and Suckt the Bleeding Prey;
+@doubt "The Fields may fear, for": the comma after "fear" has a speck beside it; read as a comma
+
+@pdf 284 printed 67
+Ventur'd to shoot: The pious Arrow fled
+As sent by Fate, and pierc'd the Dragon's Head:
+To be a Father then was Art, and Love
+By Stars unaided, had but vainly strove;
+They drew the Bow, restor'd the flying Breath
+To the lost Boy, and wak'd the Youth from Death.
+@margin XVII. The Goat.
+¶But when the heedless Goat Exalts his Beard,
+Alone, as stragling from the other Herd;
+Then Tempers quick, and piercing Minds are wrought,
+With Cares unweary'd, and of active Thought:
+They scorn that Rest, which private Minds enjoy,
+But fawn upon the Crowd, and Court Employ;
+That's their delight, and they're enlarg'd by Fate
+To serve the Many, and be Slaves of State.
+Whilst they survive, smooth Knaves shall fear to Cheat
+In hopes of scapeing, or of grownig Great;
+They shall espouse their injur'd Country's Cause,
+And be severe, yet not exceed the Laws;
+Imprison Cheats, or else with rigorous Fines
+Break their Estates, and curb their lewd Designs.
+¶Happy this Temper, would they still pursue
+These useful Pleasures, and affect the True;
+But they'll from Business, and from Court retire,
+(Loose are their Words, and looser their Desire;)
+Lewd Love and Wine indulge, and wast their Age
+In Mimick Dancing, or affect the Stage.
+@margin XVIII. The Harp.
+¶Next shines the Harp, and through the Liquid Skies
+The Shell as lightest, first begins to rise;
+This when sweet Orpheus struck, to listning Rocks
+He Senses gave, and Ears to wither'd Oaks;
+@doubt "In hopes of scapeing, or of grownig Great;" - "grownig" is so printed (misprint for "growing"), kept.
+@doubt "Lewd Love and Wine indulge" - the print sets "Loveand" with almost no space; typed as two words.
+
+@pdf 285 printed 68
+Parch'd Pluto's Cheeks grew moist, and Death resign'd
+Her Spoil, and unrelenting Fates grew kind.
+These skill in Musick, and in Songs impart;
+How Sound is vary'd into Notes by Art
+Their Births shall know: Their Mouths shall Pipes inspire
+With voice; Their Hands shall strike the speaking Lyre:
+At merry Feasts they shall the Guests delight,
+Smooth Wine with Songs, and stay the flying Night.
+Nay e'en when Troubles, and when Cares oppress,
+Their Mournful Lays, shall give their Sorrows Ease.
+Low Murmurs shall employ their warbling Tongue,
+And their own Ears shall always hear a Song:
+@margin XIX. What Constellations rise with Scorpio.
+¶Below fierce Scorpio, when his Eighth Degree
+Appears, the Altar riseth from the Sea:
+No Lightning arm'd Jove's Hand, no Thunder roard
+@margin The Altar.
+Till here as Priest he stood, and first ador'd;
+Then Powers unknown assisted, Clouds did swell
+With Fire, and the Devoted Giants fell:
+And who should then be born, but those that wait
+On Sacred Temples, and converse with Fate?
+That Hymn in Holy Quires, know what's to come,
+Are almost Gods, and can dispose of Doom?
+@margin XX. The Centaur.
+¶With Twelve Degrees the Centaur's Form appears,
+And gives a Temper from the shape he bears;
+For he that then is born, and feels his force,
+Shall harness Mules, or he shall drive the Horse;
+Or he shall proudly mount the ratling Car,
+Or Arm the Steed, and lead him forth to War;
+@doubt "How Sound is vary'd into Notes by Art" - no stop printed at the line end (none visible in the scan).
+@doubt The side-note "XIX. What Constellations rise with Scorpio. The Altar." is one block in the margin from "Below fierce Scorpio" down to "Till here as Priest"; split here into the section title and "The Altar." beside its own line.
+@doubt "No Lightning arm'd Jove's Hand, no Thunder roard" - printed "roard" with no apostrophe, kept.
+
+@pdf 286 printed 69
+Or he shall study what Disease infests,
+And Ease apply to uncomplaining Beasts;
+Or he shall keep them sound, his Art be shown
+In sure Prevention, nor expect a Groan.
+@margin XXI. What Constellations rise with Sagittarius. Arcturus.
+¶Next Sagittarius mounts with threatning Bow,
+Whose Fifth Degree doth bright Arcturus show:
+And he that then is born shall ne're be Poor,
+To him rich Fortune shall entrust her Store;
+King's Treasures he shall keep, and Reign alone,
+Whilst those sit only higher in the Throne:
+Or if a Private House confine his Care,
+Blest he shall live, and see the thriving Heir
+In Wealth increast; Or he shall still defend
+The People's Right, and be a Common Friend.
+@margin XXII. The Swan.
+¶But when this Centaur hath advanc'd his Fire
+Thrice Ten Degrees, and shews his Horse entire;
+The Swan displays his Wings; And then by Fate
+The Birds for an Enployment, and Estate
+Are given to every Birth: Nor can the Skies
+Make better claim to every Fowl that flies;
+And hence to seize their own, they oft declare
+Against the Sky it self an open War;
+They take them flying, or they set their Toyls
+On Boughs or Fields, and catch the Feather'd Spoils.
+Sometimes besiege their Nests with treach'rous Reed,
+Or draw the Net, and take them whilst they feed:
+Thus Luxury toyls; bold Luxury ventures far
+To Foreign Lands, and Travels more than War:
+Numidia's Plains, and Cholcos Woods afford
+Delicious Tribute to the Glutton's Board.
+¶Or Nature's stubborn Laws their Art shall break,
+Enlarge Converse, and teach the Birds to speak.
+@doubt "The Birds for an Enployment, and Estate" - "Enployment" so printed (for "Employment"), kept.
+@doubt "Numidia's Plains, and Cholcos Woods afford" - "Cholcos" so printed (for "Colchos"?), kept.
+@doubt "Sometimes besiege their Nests with treach'rous Reed," - set with almost no spaces in the print ("theirNestswith treach'rousReed"); typed with normal spaces.
+
+@pdf 287 printed 70
+The Swan still shrouds a God, 'tis more than Fowl,
+The Feather'd part confines a noble Soul;
+And when cold Death comes on, the God dilates
+His Powers, and softly murmurs o're his Fates.
+¶Or they on Doves shall all their Cares employ,
+To make them Thrive, or teach them to decoy,
+Or carry Messages; the Birds convey
+Their Masters Orders, nor mistake their way:
+They know this Star, and they this Influence own,
+Who carry sportive Birds about the Town;
+Who with one Sparrow wretched Life maintain;
+These are his Powers, and thus inclines the Swan,
+@margin XXIII. With Capricorn riseth Ophieuchus.
+¶When Ophieuchus. mounts, and joyns the Goat,
+Those that are born shall live an Antidote
+To strongest Poyson; they may safely take
+The frightful Serpent, and the Venom'd Snake
+Into their Bosom: Whilst the Monster's Cling
+About their Bodies kils their fiercest Sting.
+@margin XXIV. The South Fish.
+¶When the South Fish doth leave the Floods, and rise
+To Airy Seats, and swims in Liquid Skies;
+Those that are born in every Shore shall lay
+Their Lines and Hooks, and catch the hanging Prey;
+No Fish in their own Shells shall safely live.
+By Nature fortify'd, whilst these can dive,
+All shall be dar'd; and they immerst shall rove
+Thro' Depths, despair'd, and lost to those above;
+Till with their dancing Prey they mount again;
+So small is the reward of all this Pain!
+Or Fish for Pearls, for Avarice cheats the Mind
+By valuing Things not for their Worth, but Kind.
+¶Vile Shells, which Nature midst the Floods hath laid,
+Asham'd of the mean work that she hath made;
+@doubt "These are his Powers, and thus inclines the Swan," - the mark after "Swan" is faint; comma or period.
+@doubt "When Ophieuchus. mounts, and joyns the Goat," - a stray period is printed after "Ophieuchus", kept.
+@doubt "No Fish in their own Shells shall safely live." - the stop after "live" is faint; period or comma.
+@doubt "Into their Bosom: Whilst the Monster's Cling" - "Monster's" so printed (plural sense), kept.
+
+@pdf 288 printed 71
+When drawn up hither equal Provinces;
+Nor can the Land now bear the Riches of the Seas:
+Such are the Tempers, and Success that waits
+On these Stars Influence, and compleats their Fates.
+¶Or free from danger they incline to gain
+By Merchandise, what others get by Pain.
+@margin XXV. The Strings of the Harp.
+¶Before I sung the Harp's Commanding Powers,
+And taught the Influence of its fatal Hours;
+Back to the same my Muse doth now retire,
+Pleas'd with the sounding Vertues of the Lyre:
+For when its gay Harmonious Strings appear,
+Let Sin grow Pale, and Villains learn to fear:
+For subtle Judges, whose Demands shall draw
+Pale sculking Guilt within the reach of Law,
+Shall then be born; or else the Births shall dare
+To screw the Rack, and make the Wretch his Sin declare;
+Steel'd against Pity, and averse to spare.
+All Pains inflict, be Cruel without Hate,
+And make stern Justice wield the Sword of Fate:
+Or if soft Methods can prevail, the Cause
+They gravely shall determine by the Laws:
+As Wisdom gave the Sentence, Strife shall cease,
+Both sides be pleas'd, at least consent to Peace.
+@margin XXVI. The Dolphin.
+¶But when the Dolphin's Fires begin to rise
+With Stars like Scales, and swim in Liquid Skies;
+It shall be doubtful which shall most Command
+The Inclination for the Sea or Land:
+Both shall conspire, and in one Mass combind,
+Now this way draw, now that way force the Mind:
+For as the Dolphin mounts, now dives again,
+Now turns, now leaps, and figures all the Main;
+@doubt "And make stern Justice wield the Sword of Fate:" - a small dot stands between "of" and "Fate" (likely a speck, not typed).
+@doubt "Both shall conspire, and in one Mass combind," - "combind" so printed, kept.
+@doubt "Shall then be born; ... / To screw the Rack ... Sin declare; / Steel'd against Pity ..." - a brace in the print marks these three lines as a triplet (not typed).
+@doubt "Now turns, now leaps, and figures all the Main;" - the end stop is blurred; semicolon or colon.
+
+@pdf 289 printed 72
+So those that shall be born shall now divide
+With wide stretcht Arms, and beat the swelling Tide;
+Now thrust them downward, and with secret Oars
+Their Bodies row, and visit Foreign Shores;
+Now tread the Water, with their Feet maintain
+Themselves Erect, and wade the deepest Main,
+As t'were a shallow; like the firmest Field,
+The Floods shall bear them, and refuse to yield:
+Now on their Backs or Sides securely keep
+One constant place, and lie upon the Deep:
+No Oar to Boy them up; but Floods forget
+Their natural yielding, and sustain the Weight:
+Or they shall dive, through boundless Oceans go,
+And visit Nereus, and the Nymphs below;
+Or take up Shipwracks, Merchants Spoils restore,
+And rob the greedy Ocean of its Oar.
+¶To these joyn those, who from an Engine tost
+Pierce through the Air, and in the Clouds are lost;
+Or poize on Timber, where by turns they rise
+And sink, and mount each other to the Skies:
+Or leap through Fire, and fall on hardest Ground
+As on soft Seas, unhurt, and safe from Wound:
+Tho' void of Wings, their Bodies boldly rear,
+And imitate their Dolphin in the Air.
+Or if they want the skill, yet Nature's part
+Perform'd, they shall be nimble without Art:
+Not run, but rather fly, be swiftly born
+O're Fields of Wheat, nor bend the standing Corn.
+@margin XXVII. What Constellations rise with Aquarius. Cepheus.
+¶When with Aquarius Cepheus mounts, require
+No sportive Tempers from so grave a Fire:
+But stiff, morose, severe, affected Fools,
+With Looks as starcht, and heavy as their Souls:
+Whose Guardian's roughness, or an Uncle's force
+Praise, and in Cato's Sentences Discourse:
+@doubt "Praise, and in Cato's Sentences Discourse:" - the first letter of "Praise" is damaged in the scan; read as P.
+@doubt "As t'were a shallow; like the firmest Field," - apostrophe so placed ("t'were"), kept.
+@doubt Catchword at the foot is "De-" (a hyphenated catchword), not typed.
+
+@pdf 290 printed 73
+Design'd for Tutors, whom the noble Heir,
+Altho' he keeps them, shall be forc'd to fear;
+Shrink at their Nods, and of their Looks afraid,
+Worship th' Imperious Idol he hath made.
+Or Tragick Poets; Those whose Style must slay
+In Paper, and be Barbarous in a Play:
+Who must kill Heroes to delight the Crowd,
+And seek to please with Horror, and with Blood:
+Antigone must fall the Tyrant's Spoil,
+And Brothers disagree upon their Pile:
+Thyestes eat his Babes, the Sun retire,
+And jealous Rage the mad Medea Fire;
+Her Father, Brother, Sons must Murder'd lie,
+Whilst Dragons bear her through the Guilty Sky:
+Or she must Youth renew; such Themes as these
+Shall raise their Thoughts, and make them strive to please.
+¶But then if softer Themes their Fancies move
+In Comedy, the heated Youth shall Love;
+The Maid be stoln, the witty Slave defeat
+The covetous Father, and enjoy the Cheat.
+Thus fam'd Menander in immortal Rhymes
+Exposeth Humour and instructs the Times;
+Nature to him her Parts might safely trust,
+His Words expressive, and his Thoughts were just;
+And when he copy'd her, she hardly knew
+Her own Original; he wrought so true.
+¶But if unequal to a Poet's Rage
+They cannot Write, yet they shall serve the Stage.
+Their graceful action and their voice shall raise
+The native value of another's Plays;
+The School's Simplicity, the Court's Address,
+The Souldier's Huff so decently express;
+@doubt The page number is heavily inked; read as 73 (follows 72).
+@doubt The whole page is heavily over-inked; letters checked word by word, but punctuation at "Spoil," "Crowd," and "made." is smudged.
+
+@pdf 291 printed 74
+As if they acted not another's part;
+And all was simple Nature, and not Art.
+In one short view they shall present to sight
+Whole Crowds, make Kings engage, and Armies fight:
+Before the pleas'd Spectators Troy shall lye
+In ruins, and the wretched Priam dye.
+@margin XXVIII. The Eagle.
+¶But now the Eagle must my Songs employ,
+He shines upon the left hand of the Boy,
+Whom first from Earth he did to Skies convey,
+And now with wide stretcht Wings hovers o're his Prey.
+This Bird, the Armour-bearer of the Skies,
+Brings back thrown Thunder, Jove with Arms supplies,
+And with the Youth's twelfth part begins to rise.
+And then shall spring a violent ravenous Brood,
+Eager to rob, and purchase Spoil with Blood:
+On Men and Beasts with equal Lust they seize,
+Nor make a difference between War and Peace.
+Their Friends and Enemies alike they awe,
+They every thing to wild contention draw,
+Their Will their Ruler, and their Sword their Law.
+But if their Violence aright they place,
+Their Vice turns Vertue; conquer'd Spoils shall grace
+Their happy Country; when in Arms they dare,
+Success shall wait, and Victory crown their War.
+But since the Eagle is employ'd above
+Not to throw Thunder, but to wait on Jove,
+And bring him Arms, they hope in vain to bear
+The highest Office, and Command in War;
+They must be meaner, equal to their Star:
+Wait on a General, bear his ponderous Shield,
+And serve him bravely in the dangerous Field.
+@doubt Braces in the print mark three triplets ("This Bird ... rise.", "Their Friends ... Law.", "And bring him Arms ... Star:"); not typed.
+@doubt "Eager to rob, and purchase Spoil with Blood:" - a stray dot follows the comma after "rob" (speck?), not typed.
+
+@pdf 292 printed 75
+@margin XXIX. Cassiopeia.
+¶When mourning Cassiopeia, grac'd with Stars,
+Upon the left hand of the Youth appears,
+And joins twice ten Degrees, her Beams impart
+In Metals skill, and fill the Births with Art:
+The precious Matter they shall nobly mold,
+And raise the native value of the Gold;
+Hence shine our Temples, and our Roman Jove
+Fills here a Heaven as bright as that above;
+Happy this Art employ'd on things Divine,
+To frame a Statue, or adorn a Shrine;
+But now how low her Head she strives to hide,
+Whilst chain'd to Luxury, and a Slave to pride!
+Now precious Metals common Roofs enfold,
+Rival the Temples, and we feast in Gold.
+But great Augustus doth its state maintain,
+Shews its old worth, and makes it rise again;
+His Temples shine, and now such Works are wrought
+As Mithridates lost when Sylla fought;
+The Sun's outshone, and Cæsar's glorious Gems
+Excel the native lustre of his Beams:
+And hence with joy we view that wondrous Prize,
+The Monuments of Pompey's Victories;
+Though those did first a Lust for Gems inspire,
+Which still burns new, and spreads a growing fire;
+The Ornaments of Kings now serve to grace
+A shape, and raise the value of a Face;
+Now Neck, Feet, Hands are deckt, and every Dress
+Shines with the Spoils of groaning Provinces;
+Yet 'tis the Ladies Sign, their wants supply'd
+Advance its worth, they love what decks their Pride:
+¶Lest want of Matter should the Work restrain,
+The Art grow idle, and the Sign be vain,
+@doubt "But now how low her Head she strives to hide," - a blot covers the "d" of "Head".
+
+@pdf 293 printed 76
+By the same Powers are wretched Men decoy'd
+To dig for Oar, and work to be employ'd;
+To turn the Globe to search where Metals breed,
+And see young Gold first blushing in its Seed;
+Harmless it lies, 'till the mistaken worth
+Deludes poor Man, and brings the Monster forth.
+And lest Temptations too obscure should lye,
+Too far remov'd from every common Eye,
+Mixt with the Sands they shine on every Shore,
+These he shall gather, and extract the Oar,
+Or dive for Jewels, and, intent on Gain,
+Pierce thro the Floods, and search the deepest Main;
+Draw Gold and Silver from the Waves embrace,
+And work them singly, and adorn the Mass;
+Or in Electrum both ignobly join:
+These are the Powers and Tempers of this Sign.
+@margin XXX. What Constellations rise with Pisces. Andromeda.
+¶Next shines Andromeda; she leaves the Sea,
+And on the Right joins Pisces twelfth Degree.
+Bright she appears, and gay with sparkling Fires,
+As when young Perseus first felt warm desires.
+Unhappy Maid! expos'd to rage Divine,
+A faultless Victim for her Mother's Sin:
+When Seas let loose o'reflow'd the fruitful Plain,
+And Earth now fear'd its ruin from the Main;
+Nought could appease, but to the injur'd Flood
+The Maid resign'd, to quench its rage with Blood.
+This was her Bridal, in her Robes of State;
+But not provided for so sad a Fate,
+Glorious she lookt, and like the setting Sun,
+Greater, tho not so fierce, her Beauty shone.
+No joyful Torch its ominous Flames did spread,
+No Vows were heard to crown her fruitful Bed;
+But Groans and Tears, e're Death pronounc'd her doom
+The Maid was born alive to her own Tomb.
+
+@pdf 294 printed 77
+¶Hence fly my Muse, and on the naked Shore
+Leave the poor Maid, and dare to look no more;
+'Twill melt thy Song to turn again to view,
+The weeping Parents bid their last adieu;
+To see her fetter'd, and expos'd to pain,
+Design'd by Nature for another Chain:
+To see her hang on Rocks, and by her side
+Grim Death appear, and point to the swoln Tide.
+¶Yet turn, and view how she her Shape retains,
+How fair she looks, and glorious in her Chains:
+With what becoming fear her flowing Vest
+Forsakes her Limbs, and leaves her naked Breast:
+What hidden Beauties are expos'd to sight,
+Like Lightning glare, but must be lost in night.
+By her the Halcyons mourn'd, and round the Coast,
+That so much Beauty should in vain be lost,
+The Nymphs repin'd; and Nereis from the Deep
+Bewail'd her Fate, and did consent to weep:
+The gentle Breeze that fann'd her golden Locks,
+Turn'd into Sighs, and murmur'd to the Rocks:
+All Nature seem'd concern'd, despairing Grief
+Was general, but too weak to yield relief.
+Then Perseus, glorious with the Gorgon's Spoil,
+By Love directed to a nobler Toil,
+Kind Fortune brought; and at the wondrous sight
+He checkt his Horse, and stopt his airy flight;
+His Hand scarce held his Spoil, Medusa's Eyes
+He bore, but now grew stiff at this surprise;
+The Chains that held her, and the burth'ned Stone
+He happy call'd, and envy'd joys unknown.
+Amaz'd a while he hung, her Form survey'd,
+Then heard the Story from the weeping Maid;
+Streight in his Breast high generous thoughts were bred,
+To spoil the Ocean to adorn his Bed:
+@doubt "Bewail'd her Fate, and did consent to weep:" - a stray dot follows the comma after "Fate" (speck?), not typed.
+@doubt The page is heavily inked; "mourn'd," "lost," and "Toil," punctuation is smudged.
+
+@pdf 295 printed 78
+And should a thousand frightful Gorgons rise,
+He would oppose them for so vast a Prize:
+Fixt on these Thoughts he leaves the mournful Shore,
+Her Parents chears, and bids them weep no more,
+For Aid was come: And their Consent desir'd
+Was granted soon, and nobler warmth inspir'd.
+Back he returns: Now teeming Seas did roar,
+Waves fled the Monster, and o'reflow'd the Shore;
+High rais'd his Head, he spouts the Floods around,
+All Nereus ecchoes, and the Shores resound:
+Wide gapes his Mouth, and as on a vast Rock
+Dasht on each Tooth the foaming Billows broke:
+His winding Tail o're half the Main was spread,
+The Ocean groan'd, Rocks fear'd, and Mountains fled:
+¶Unhappy Maid! though such an Aid was near,
+What was thy Mind, and how surpris'd with fear?
+How pale thy Look? and how thy Spirit fled
+In a deep sigh, and hover'd round thy Head?
+How bloodless all thy Limbs, when from deep Caves
+The Monster rush'd, and bore the foaming Waves
+And Fate along? and all design'd for thee
+A Prey how little, for so vast a Sea!
+¶But Perseus nimble Aid descends, and hides
+The Gorgon's Fauchion in his scaly Sides;
+He twists upon the Wound, then strives to rear
+His head, and shoots up forward thro the Air:
+Perseus retires, and still deludes his Foe,
+Hangs in the Sky, and aims a surer Blow:
+He presses on, and casts his Jaws around,
+Bites at the Air, but bites without a Wound.
+Then tosses Seas to Heaven, spouts purple Floods
+At his high Foe, and drowns him in the Clouds.
+@doubt "But Perseus nimble Aid descends, and hides" - no apostrophe after "Perseus" (a faint mark only), typed without.
+
+@pdf 296 printed 79
+The Maid beheld this Fight, and, grateful grown,
+Fear'd for his danger, but forgot her own;
+Doubtful which way the various Fate inclin'd,
+In Body less suspended than in Mind:
+Her doubt not long; for now Success did prove
+The great advantage, and the force of Love;
+The Monster groan'd, and from his Wounds there flow'd
+A mighty Stream, and stain'd the Seas with Blood.
+Down deep he sinks, but soon he floats again,
+And his vast Carcass covers all the Main;
+Breathless he lay, yet then his shape did fright;
+Tho dead, he was too dreadful for her sight.
+Now big with Conquest, from the cleansing Flood
+Bright Perseus rose, and more August he stood;
+Then to the Rocks with eager haste he flies,
+Unbinds the Virgin, and enjoys the Prize.
+¶And hence Andromeda now shines a Star,
+The Cause, and the Reward of such a War,
+As freed the Ocean, and restor'd the Main
+To Neptune's sway, and fixt him in his Reign.
+¶And he that sees her rising Beams, shall draw
+The Sword of Justice, and shall smite by Law;
+Dungeons shall be, and Whips and Racks his care,
+Steel'd against Pity, and averse to spare.
+At his stern feet shall wretched Wives complain,
+And weeping Mothers tell their grief in vain:
+Though late at night to kiss a parting Son,
+And draw his flying Soul into his own;
+A Father sues, in unrelenting Ears,
+His Prayers are lost, nor shall he yield to Tears.
+Or lean pale Hangmen shall her Beams create,
+Those solemn Murderers and Slaves to Fate:
+@doubt The side-notes visible in the outer margin are mirror-image show-through from the other side of the leaf, not printed on this page; not typed.
+
+@pdf 297 printed 80
+Who on the Curses of the pitying Crowd
+Ignobly thrive, and live on shedding Blood.
+¶But he that sees her chain'd to Rocks, shall find
+A meaner Fortune, though as fierce a Mind;
+A Goaler he shall be, secure for pains
+Poor Slaves, and be a partner of their Chains.
+@margin XXXI. The Horse.
+¶With Pisces twenty first Degree to fly
+The Horse begins, and beats the yielding Sky;
+His Births shall Health, and vigorous Strength enjoy,
+For Action quick, and nimble for employ.
+They in thick rounds shall rein the manag'd Steed,
+Or sweep the Plain, deceiving with their speed:
+Or proudly mounted they shall boldly dare
+Heroick Acts, and lead the Crowd to War:
+Or else be nimble Messengers, and move
+With greater swiftness than a flying Dove;
+Send both with like Advice, the one shall bring
+Returns, whilst t'other lags with lazy Wing.
+Or they shall study Herbs, and strength impart
+To Beasts, and e'en to Man enlarge their Art.
+@margin XXXII. Hercules, or the Kneeling Constellation.
+¶But now go on; with Pisces last Degrees,
+The humble Constellation on his Knees
+O'th' Right appears: And those that then are born
+No vertuous Powers, nor useful Arts adorn,
+But they're for treachery, mischief, spoil design'd,
+Guilt's in their looks and Rapine in their mind.
+¶Or if to Arts he shall incline the Breed,
+Such, where the Danger doth the Skill exceed,
+They chiefly follow; 'tis their only scope
+To mount a Precipice, or dance a Rope;
+Tread Airy steps, and whilst thro Clouds they reel,
+Draw up the Crowd, and hang them at their heel.
+@margin XXXIII. The Whale.
+¶But on the Left is open'd to our view
+The Whale, who now doth thro the Skies pursue
+@doubt "Ignobly thrive, and live on shedding Blood." - the stop after "thrive" is blurred; comma or semicolon.
+
+@pdf 298 printed 81
+With eager haste, as thro' the injur'd Flood
+The fair Andromeda, and still thirsts for Blood.
+And He that then is born shall be inclin'd
+To spoil the Sea, and kill the Scaly Kind,
+No Fish shall swim secure whilst Nets can sweep
+The troubled Ocean, and confine the Deep:
+Those that but now could wanton or'e the Main
+Shall lye fast bound, and wonder at their chain;
+Till with a touch He shall the Cords command,
+And draw the Dancing Captives to the Land.
+Or whilst He shoals expects e'en midst the Flood
+Destroy, and stain the Ocean with their Blood.
+Yet then his works not cease, or pains decay,
+His various Arts encreasing with his prey:
+For on the Shore He shall his spoil divide
+For different uses. This when lightly dry'd
+Is better Meat; and that when moist is good,
+Whilst other parts are hardned into Food.
+Could Gluttons see, they would not bear the sight
+Of preparations for their Appetite,
+Whilst Blood and Guts in a polluted Mass
+Lye mixt, and are corrupted into Sauce;
+Till all in filthy Gore distils to treat
+The fashionable Palate of the Great.
+¶Or if to meaner Arts his Thoughts encline,
+Then Salt's his care; he shall the Floods confine
+In narrow Pitts, and to the Beams expose,
+Till what was liquid now a solid grows,
+Then lay the crusted froth with careful hand
+In heaps, and cleanse it, and divide the Sand.
+And thus the brackish and unwholesom Flood
+Proves vital Salt, and Poyson's turn'd to Food.
+@doubt "Then Salt's his care; he shall the Floods confine" - a raised dot follows "confine" (speck or misplaced stop), not typed.
+@doubt "Those that but now could wanton or'e the Main" - "or'e" so printed (for "o're"), kept.
+
+@pdf 299 printed 82
+@margin The rising of the two Bears.
+¶The Great and Lesser Bear which still maintain
+One constant Round, and never touch the Main,
+Scarce know a Rise; yet when each front appears,
+Take that to be the rising of the Bears.
+The First with Leo, and the last is join'd
+With Scorpio, and prove friendly to their kind.
+For those that then are born to Beasts shall bear
+Kind tempers, and oblige them by their Care;
+Give Law to Lions, with a Panther play,
+Teach Tigers peace, and make a Wolf obey;
+Maintain Converse, and give them Arts unknown,
+And such as Nature never thought her own.
+But yet their thoughts to Bears shall most incline,
+And there improve the Kindred of their Sign.
+Or ride the Elephant, his Bulk command,
+And make the Monster tremble at their Wand.
+Base the submission, where such strength in vain
+Possess't must tamely yield to feeble Man:
+@doubt Here the print has a full row of seventeen asterisks (* * * ...) across the column, marking a gap in the text, followed by a blank line; not typed as verse.
+@margin The several magnitudes of the Stars.
+¶The third siz'd Stars the Pleiad's form do grace,
+They shine with virgin blushes in their face:
+Four in the Dolphin are observ'd to rise,
+And in Deltoton Three of equal size:
+The same the Eagle, and the Bear display,
+Nor can the Draco boast a greater ray;
+Of size the Fourth and Fifth securely take
+A measure from the others of the Snake.
+¶But yet the greatest part we spare to note,
+Too small to be discern'd, or too remote:
+These lye obscure, and seldom spread their light,
+But when the Moon's withdrawn to lower Night,
+
+@pdf 300 printed 83
+When great Orion from the Skies retires,
+Plunges in Waves, and quenches his bright Fires;
+Or when gay Phœbus doth his sway resign
+To shades, then They have a short leave to shine,
+Then Heaven with little Lights is spangled o're,
+That not the Sand upon the crooked Shore,
+That not the Billows in Tempestuous Floods,
+That not the leaves when Autumn shakes the Woods,
+Can equal the great Train; they all surmount,
+E'en Number is too short for the account.
+¶And as in Cities, where in ranks decreed
+First Nobles go, and then the Knights succeed,
+The next in order may the People claim;
+The Rabble next, a Croud without a Name:
+So is the Heaven by different ranks possest;
+Some like the Nobles with more rays are drest,
+Some shine with less, the numerous crowd with least:
+Were these endow'd with a proportion'd heat,
+Were they in Power, as they're in number great;
+They long ago must have dissolv'd the Frame,
+Nor could the world have born so fierce a Flame.
+@end The End of the fifth Book.
+@doubt A brace in the print marks "So is the Heaven ... / Some like the Nobles ... / Some shine with less ..." as a triplet (not typed). Below the End line: signature "G 2" and catchword "Notes." (not typed).
+
+@pdf 301 printed 84
+@notes
+

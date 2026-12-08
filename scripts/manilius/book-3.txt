@@ -1,0 +1,1012 @@
+@pdf 176 printed 95
+@heading The Third Book.
+@arg Manilius begins this Third Book as he did the Second, reckoning up and slighting the several Subjects which have imploy'd other Poets, and declaring his Design to be new and difficult: Then he proceeds to shew, 1. That the Twelve Signs of the Zodiack are the chief Disposers, and principal Governours of Fortunes. 2. That there are Twelve Lots belonging to these Twelve Signs. 3. He names and describes these Lots: The first is Fortune: The Second Warfare and Travelling: The Third, Civil Employments: The Fourth, Pleadings, and all the concerns of the Bar: The Fifth, Marriage Acquaintance, Guests: The Sixth, Plenty, Wealth, and the means of preserving it. The Seventh, Dangers: The Eighth, Nobility, Honour, Reputation: The Ninth, Children, Education. The Tenth, Manners, Institution, Family. The Eleventh, state
+@doubt the argument paragraph continues on the next page (pdf 177) mid-sentence ("state" / "of ..."); "Manilius" has its M cut off by the binding in the scan; "Marriage Acquaintance" printed without a comma between the words.
+
+@pdf 177 printed 96
+@arg of Health, Physick: The Twelfth, Wishes, and the ends of them. 4. He teaches how to suit these Lots, Labours, or Athla to the several Signs, when the Birth belongs either to Day, or Night. 5. He proposeth Rules how to find the Horoscope. 6. Refuting the Method prescrib'd by the Chaldæans. 7. And shewing how to find the different lengths of Days and Nights, together with the several Risings and Settings of the Signs in order to find the Horoscope. 8. He resumes the Dispute against the Chaldæans, and subjoins an Account of the several lengths of Days and Nights, in the three different Positions of the Sphere, Direct, Oblique, and Parallel. 9. He proposes another way to find the time of the Signs Rising and Setting. 10. He particularly Discourses of the Days Encrease from Capricorn to Cancer. 11. He shews what are the proper Years, Months, Days, and Hours of the Signs, and Confutes the Opinion of some Astrologers concerning them. 12. He sings how many Years belong to each Sign, and station. 13. And Concludes the Book with an Account of the Tropick Signs.
+@arg I am not to Answer for the Astronomy; it is enough if I have made the Poet speak intelligible English.
+@doubt this page continues the argument paragraph from pdf 176 (first @arg here begins mid-sentence "of Health"). The right edge of the page runs into the gutter: line-end words "how", "to the", "to", "Rules", "Refuting", "different", "with", "Signs", "lengths", "different", "way", "the", "Years", "and", "concerning", "Years", "And", "the", "Astronomy", "speak" are partly cut and completed from sense; the punctuation after "Astronomy" is not visible (";" supplied as a guess), and line-end punctuation after "Signs" (Risings line), "Chaldæans." , "Cancer." , "Years," is partly cut. "them." after "ends of" has a stray mark (could be "them:").
+
+@pdf 178 printed 97
+¶Whilst I new ways attempt my groveling Name
+To raise from Earth, and wing my Flight for Fame;
+Thro' Woods untrodden whilst I take my way,
+Ye Muses lead; for I extend your Sway
+To larger Bounds, and make the World obey.
+No Heaven's besieg'd, no Thunder thrown from far
+[I]ntombs the Giants, and concludes the War:
+No fierce Achilles tells brave Hector's Spoil,
+Nor Priam bears the Hero to his Pile.
+No barbarous Maid betrays her Father's trust,
+Nor tears her Brother to secure her Lust.
+No Bulls breath Fire, no Dragons guard the Prize;
+Nor from the poysnous seed Arm'd Harvests rise:
+No Youth returning here renews the Old,
+Nor treacherous Presents carry Flame in Gold.
+Nor will I sing the Babes Medea bore,
+Not by much Guilt, but ah! destroy'd by more.
+The Theban Siege, the highest Pride of Fame,
+Nor how the Town by Thunder sav'd from Flame
+[L]ost whilst it conquer'd; nor how Spartans fought
+Round old Messana, shall enlarge my thought.
+No Sons and Brothers shall be joyn'd in one,
+Nor Mother bear a Granchild in a Son;
+No Murder'd Babes shall feast their injur'd Sire;
+Nor Days break off, and frighted Suns retire.
+None shall defy the Sea, the Floods enslave,
+[Sa]il o're the Mountains, and walk o're the Wave:
+No Asian Kings. And thee, O mighty Rome,
+Thy Arms, thy Conquests, and thy World o'recome
+Thy Laws, thy Wars, thy Leagues my Verse refuse,
+Those claim the leisure of a greater Muse.
+@doubt the left edge of this page is lost in the binding gutter: the first 1-3 letters of nearly every line after the first are cut off and were completed from sense ("To", "Thro'", "Ye", "No", "Intombs", "Nor", "Not", "The", "Lost", "Round", "None", "Sail", "Thy", "Those"); for that reason no paragraph indentation can be seen on this page except the drop-capital first line. Uncertain readings: "Intombs" (only "ntombs" visible), "Sail o're the Mountains" (only "il" visible), "Lost whilst it" (only "ost" visible). Line-end marks after "Prize" and "Sire" look like ";" but could be ","; "Granchild" is as printed. Print has "Earth,and" and "Mountains ,and" with the space misplaced (normalized here).
+
+@pdf 179 printed 98
+¶Smooth Seas the Artless Sailer safely tries,
+And Flowers undress'd in fruitful Gardens rise;
+He works securely, who in Gold designs,
+When e'en the rude unpolisht Metal Shines;
+On specious Subjects common Wits compose,
+For where the Matter takes, the Fancy flows;
+And every vulgar Author writes with ease,
+Secure of Credit, where the Themes can please.
+¶This way some take to Fame: Thro' Words unknown,
+And things abstruse my Muse goes boldly on,
+Observes all Interchange of Times, compares
+The fatal turns, and views the Leagues of Stars,
+Things so remote, so intermixt, and wrought
+With Parts in Parts; they are too fine for thought.
+To know them is too much, but to explain
+How great! to bind in Verse shews more than Man.
+¶Then come, who e're thou art that bring'st a Mind
+To know high Truth, and patient Thoughts to find;
+Hear solid Reason, and go on to gain
+True serious Knowledge, but neglect the vain:
+No Kings at Aulis sworn, no tales of Troy
+With Priam's tears, or Helen's fatal Joy,
+Nor hope sweet Verse, and curious turns to find,
+I'll leave thy Passions, and instruct thy Mind:
+And tho' some Words of foreign Stamp appear,
+Seem harsh, untun'd, uneasie to thy Ear;
+This is the Subject's not the Writer's fault,
+Some things are stiff, and will not yield to thought
+I must be plain: And if our Art hath found
+Expressions proper, it neglects the Sound.
+¶Thy Mind well purg'd from vainer Cares compose,
+For now my Muse is eager to disclose,
+@doubt the right edge runs into the gutter: "thought." (Parts in Parts line), "Man." (end of "shews more than"), "Mind" (bring'st a), "to" (patient Thoughts), "thought" (will not yield to) and "compose," (turnover "(pose" set under the gutter) are partly cut and completed from sense; the line-end punctuation after "Man", "Mind", "thought" (yield line) and "compose" cannot be seen. Running head misprinted "Boook III." (not transcribed). Print has "come,who", "Verse,and", "stiff,and" without a space (normalized).
+
+@pdf 180 printed 99
+The nicest Secrets; which observ'd, impart
+Fate's Laws, and prove the surest Guides to Art.
+@margin 1.
+¶When Nature order'd this vast Frame to rise,
+Nature, the Guardian of these Mysteries,
+And scatter'd Lucid Bodies o'er the Skies;
+When she the Concave, whence directly fall
+Streight Lines of Influence round the solid Ball,
+Had fill'd with Stars; and made Earth, Water, Air;
+And Fire, each other mutually repair;
+That Concord might these differing parts controul,
+And Leagues of mutual Aid support the whole;
+That nothing which the Skies embrace might be
+From Heaven's supreme Command and Guidance free,
+On Man the chiefest Object of her Cares
+Long time she thought, then hung his Fates on Stars;
+Those Stars, which plac'd i'th' Heart of Heaven, display
+The brightest Beams, and share the greatest sway;
+Which keep a constant Course, and now restrain
+The Planets Power, now yield to them again;
+Thus sometimes ruling, sometimes rul'd, create
+The strange and various Intercourse of Fate.
+@margin 2. The twelve Lots of the twelve Signs.
+¶To these her Powers wise Nature's Laws dispense
+Submitting all things to their Influence:
+But then as Emperours their Realms divide,
+And every Province hath its proper Guide,
+So 'tis in Signs; they have not equal Shares
+Of common Power, each Fortune claims its Stars;
+Our Studies, Poverty, Wealth, Joy and Grief,
+With all the other Accidents of Life
+She parcels out; to proper Stars confines
+The Lots in number equal to the Signs.
+@doubt the mark after "Earth, Water, Air" looks like ";" but may be "," (a comma would read better before "And Fire"); print spacing "Earth,Water,Air", "thought,then", "Beams,and" normalized. The margin "1." stands alone beside "When Nature" (a section number keyed to the argument); kept as @margin.
+
+@pdf 181 printed 100
+These grac'd with proper Names and Place contain
+The various Fortunes incident to Man,
+Yet so contriv'd, that they are always found
+In the same Order, in the fatal Round.
+¶Yet are not Lots thus fixt to Signs to lie
+Possessing the same Station in the Sky;
+And from one place directing down to Earth
+An equal Influence work on every Birth;
+But still the Time of every Birth confines
+These Lots to Seats, and makes them change their Signs,
+That every Lot from every Sign may flow,
+And vary the Nativity below.
+But lest Confusion too much Change produce,
+And make the Art too intricate for Use;
+'Tis order'd thus:——
+That when the Birth's first Minute hath decreed
+The first Lot's Station, then the rest succeed
+In following Signs; each Fortune takes its Seat
+In proper Order, till the Round's compleat:
+Take these short Rules till flowing Verse dilate,
+Unfolding all the Mysteries of Fate.
+¶These Lots which thus decreed to Signs contain
+The various Fortunes incident to Man;
+As Planets joyn with a malignant Ray,
+Or Kind; or as the rolling Skies convey
+To different Hinges, so the Fortune spreads,
+And well or ill the whole Design succeeds:
+@margin 3.
+¶Their Names and Kinds obliging Muse reherse,
+And sing their Titles in no vulgar Verse,
+That late Posterity with Joy may throng
+To Themes unknown, and crowd to learn my Song.
+¶Fortune's the first: This Name our Art bestows,
+@margin First Lot.
+And what it signifies the Title shows.
+@doubt the right edge runs into the gutter: "contain" (first line and "to Signs contain"), "their" (change their), "Song" are partly cut, and any punctuation after "contain" (both lines) and "Song" is not visible ("Song." taken from a faint dot). The mark after "reherse" is blurred ("," or ";"). "'Tis order'd thus:" is followed by a printed long rule, typed "——". "reherse" as printed. Print has "unknown,and" (normalized). Running head "Book III." cut off by the gutter.
+
+@pdf 182 printed ?
+@figure Plate with two figures: "Fig. 10." (square house diagram with the twelve places numbered I-XII, marked "pag. 80.") and "Fig. 11." (circle of the twelve signs with the twelve Lots: For:, War:, Ci: Em:, Plead:, Mar:, Plent:, Dan:, Nob:, Child:, Man:, Hea:, Wish:, and the Horizon; marked "pag. 100.")
+@doubt inserted plate page with no printed page number, between printed pages 100 and 101.
+
+@pdf 183 printed ?
+@doubt blank page (back of the plate on pdf 182); no text.
+
+@pdf 184 printed 101
+Here House is found, with all that may conduce
+@margin Vid. Fig. 11
+To House, either for Ornament or Use:
+What train of Servants, what extent of Field
+Shall aid the Birth, or give him room to build:
+When large Foundations may be safely laid,
+Or Houses roof'd; if Friendly Planets aid.
+@margin Second Lot.
+¶Warfare's the next: And 'tis in This decreed
+How every Native shall in Arms succeed:
+What Dangers wait them when abroad they roam,
+To pick up Follies which they miss at home.
+@margin Third Lot.
+¶Civil Employments in the Third we find,
+Tho those too justly may be styl'd a kind
+Of Warfare; when two different Interests jarr,
+Oppos'd in sides, and make a sort of War.
+Here's Patronage, and here our Art descries
+What breaks its bands, what draws the closer ties,
+Shows what Rewards our Services may gain,
+And how too often we may court in vain:
+All this as Planets friendly Aids conspire,
+Or temper Signs with their unlucky Fire.
+@margin Fourth Lot.
+¶Proceed, my Muse, for in the next appear
+The Court Concerns, and Fortunes of the Bar,
+The pleading Patron with the fearful Throng
+Of trembling Clients hanging on his Tongue.
+The smooth Perswader who shall teach the Laws,
+And settle Right, whilst Truth supports the Cause;
+For from this Lot the Planets Rays dispense
+The various Powers of winning Eloquence.
+@margin Fifth Lot.
+¶The Fifth to Marriage Sacred yet pretends
+To Guests, Acquaintance, Company, and Friends;
+Here we discern the Common League that binds
+The Equal Souls, and joyns agreeing Minds.
+@doubt margin reference printed "Vid.Fig.11" (spacing normalized; any final stop not visible). Print has "Right,whilst" (normalized). "appear" / "Bar" rhyme as printed.
+
+@pdf 185 printed 102
+@margin Sixth Lot.
+¶But in the sixth, rich Plenty takes her Throne,
+With Preservation: And from this 'tis known
+What stores of Wealth shall come, how long their stay,
+¶As Planets tamper with their ruling Ray:
+@margin Seventh Lot.
+¶The Seventh in horrid Dangers shall engage
+The Birth, if Planets not correct its Rage.
+@margin Eighth Lot.
+¶The Eighth Nobility pretends to claim,
+Where Honour sits with her attendant Fame;
+Where Family erect maintains her Place,
+And smiling Favour with her winning Face.
+@margin Ninth Lot.
+¶The Ninth the doubtful Lot of Children bears
+With all the Pious Parents hopes and Fears,
+The Tutor's Industry, and Guardian's Cares.
+@margin Tenth Lot.
+¶The next to this the Act of Life contains,
+And shews how far a good Example reigns:
+How by their Masters form'd Slaves take their way
+To Tasks assign'd, and chearfully Obey.
+@margin Eleventh Lot.
+¶The following is a Lot of high concern,
+For hence the state of strength and Health we learn,
+When griev'd, we live obnoxious to Disease,
+Or free from Sickness, and consign'd to Ease:
+Let none who value Health, this Lot refuse,
+When they would time for wholsome Physick choose;
+For hence we are with most exactness taught
+To gather Drugs, or mix the saving Draught.
+@margin Twelfth Lot.
+¶The Last, and which the Round concludes, contains
+The End of all our Wishes and our Pains,
+Shews if to what our several Aims address
+Obtain'd, shall crown our Studies with Success;
+Whether with fauning Arts we court the Great,
+Or shunning Crouds, to Privacy retreat;
+@doubt "As Planets tamper with their ruling Ray:" is set indented like a paragraph opening although it continues the sentence ("how long their stay, / As Planets ..."); typed with ¶ as the print shows it, possibly a setting slip. Print has "wholsomePhysick" and "exactne ss" (spacing normalized).
+
+@pdf 186 printed 103
+Whether we Plead at the Contentious Barr,
+Or Plough the Sea, and gather Wealth from far;
+Or tear the Earth, to crowd our stores with Grain,
+Or bring unruly Bacchus to the Press again.
+For these, if Planets prosper the Effect,
+You may fit moments, and fit Days expect
+From this one Lot, and all the rest neglect.
+¶These Planets Powers, and how their Rays infuse,
+Or Good, or Bad, shall then engage my Muse,
+When their Effects she Sings——
+But now lest hudled things confusedly wrought,
+Distract thy Mind, and discompose thy Thought;
+Let Verse in Method orderly impart
+The single naked Elements of Art;
+¶And since my ventrous Muse hath bound in Rhime,
+The various Labours of the Round of Time,
+(What Greece calls Athla, happy Greece in Song,
+Are now call'd Labours in a meaner Tongue)
+Which to Twelve Lots conveniently assign'd
+Determine all the Fortune of Mankind:
+¶Her Theme pursuing, she will next comprise
+@margin IV. How the Lots are to be suited to the Signs.
+The several Signs with which the Labours rise;
+For to one Seat they are not always ty'd,
+Nor from one Sign at every Birth preside;
+They change their station, as the Round they move,
+Yet still their Order is the same above.
+¶But lest you should imperfect Schemes compleat,
+Nor justly suit each Labour to its Seat;
+First find the place by Fortune's Lot possest,
+(Fortune the first, and Leader of the rest)
+@doubt "These Planets 8 Powers": the "8" (set full size, not superscript) is taken as Creech's note number and left out. "When their Effects she Sings——" is a short line ending in a printed rule (typed "——"). Margin printed "to theSigns." (spacing normalized). Print has "infu se" (joined).
+
+@pdf 187 printed 104
+That done, to following Signs in order join
+The Lots, and give each Labour to its Sign:
+And to secure thy search for Fortune's place
+Two Rules shall guide thee, and enfold the Maze.
+@margin When the Birth belongs to Day.
+¶The moment known when first the Birth began,
+The Planets join'd to Signs to form the Plan,
+And Scheme erected for the future Man;
+If then the Sun with an exalted Ray
+Above the East and West commands his way,
+Then safely fix, and give the Birth to Day:
+But if through lower Skies he wheels the Light,
+The Day resigns, and yields the Birth to Night.
+¶This settled, if the Birth belongs to Day,
+The Rule is short, and not obscure the Way;
+From that Degree, where then the Sun presides,
+To that Degree where gloomy Luna rides:
+Count thro' the following signs, and as you pass,
+Exactly mark what Numbers fill the space:
+Thence from the Eastern point, which artful Greece
+Hath stil'd the Horoscope, an equal number of Degrees,
+Following the circling Zodiack as it bends,
+Count thro' the Signs; and where the Number ends,
+There fix the Seat of Fortune; thence confine
+In order, every Labor to its Sign.
+¶But if when Night her sable Wings hath spread,
+@margin When to Night.
+The Birth starts forward from his Genial Bed;
+In different manner, then thy Numbers range,
+With Nature's Order, let thy Method change;
+The Moon, who imitates her Brother's Light,
+And governs in her own Dominion, Night,
+Observe: Thence thro' the Signs in order run,
+To find how far she's distant from the Sun.
+@doubt the right edge runs into the gutter: "Maze.", "presides,", "Greece", "ends,", "spread," and "change;" are partly cut, and their line-end punctuation is read from fragments ("Greece" may have a mark after it that is lost). "enfold the Maze" (perhaps for "unfold") is as printed. Print has "theSigns;and" and "theNumber" (spacing normalized). A stray mark stands before "The Day resigns" in the left margin (ignored).
+
+@pdf 188 printed 105
+The Native's Horoscope be next thy Care,
+And from that Point, begin to count as far
+As those Degrees permit thy Thoughts to pass;
+And where they stop, there settle Fortune's place.
+And then to following Signs the rest confine
+In order, every Labor to its Sign.
+@margin V. How to find the Horoscope
+¶Perhaps these Precepts may appear too nice,
+For who can find the Horoscope in Skies
+Immense, still circling with impetuous force,
+In Motion restless, and so swift in Course?
+Yet this not rightly fixt, our Art can boast
+No certainty, and all our Labour's lost:
+As wretched Travellers are doom'd to stray,
+When those mistake, who should direct the Way.
+Because the Points which all the rest controul,
+Misplac'd at first, must influence the whole,
+And since the rouling Skies move swiftly on,
+A different Face is every moment shown,
+The Scheme must be uncertain, and the Birth unknown.
+Yet tho' of greatest Use, 'tis hard to gain
+This Knowledge; and our Search is oft in vain:
+For who can in his narrow Breast comprise
+The World immense, and who observe the Skies,
+Which with eternal Revolutions move,
+And Circling, measure the vast Orb above?
+What Diligence can e're describe its Face,
+What Art can fix in so immense a space?
+Those Points where East and West exactly fall,
+Which Crowns the Top, and which supports the Ball?
+@margin VI. The Chaldæans refuted.
+¶I know the Method, the Chaldæan Schools
+Prescribe, but who can safely trust their Rules?
+@doubt the margin "V. How to find the Horoscope" shows no closing stop. "far" / "Care" and "place" / "pass" rhymes as printed.
+
+@pdf 189 printed 106
+To each ascending Sign, to find their Powers,
+They equal time allow, that time two Hours:
+And then from that Degree, from which the Sun
+Begins to start, his daily Course to run,
+Two Hours to each succeeding Sign they give;
+Still thus allowing, 'till their search arrive
+At the Degree and Sign they seek, for where
+The Number ends, the Horoscope is there.
+¶But false the Rule; Oblique the Zodiack lies,
+@margin The first Argument against the Chaldæans.
+And Signs as near, or far remov'd in Skies,
+Obliquely mount, or else directly rise:
+In Cancer, so immense his Round, the Ray
+Continues long, and slowly ends the Day;
+Whilst Winter's Caper in a shorter Track
+Soon wheels it round, and hardly brings it back.
+Aries and Libra, equal Day with Night,
+Thus middle Signs to the Extreams are opposite
+And Signs Extream too, vary in their Light.
+Nor are the Nights less various than the Days
+Equal their measure, only Darkness sways,
+In Signs adverse to those that bore the Rays:
+Then who can think when Days and Nights are found,
+In length so differing thro' the Yearly Round,
+There should be given to every Sign in Skies,
+An equal Space, an equal Time to rise?
+@margin The Second Argument.
+¶But more than this: The Hours no certain space
+Of time contain, but vary with the Days:
+Yet every Day in what e're Sign begun,
+Beholds six Signs above the Horizon,
+Leaves six below; and therefore Rules despise,
+Because the Hours no equal time comprise,
+Which give two Hours to every Sign to rise.
+@doubt the mark after "they give" looks like ";" but may be ","; no punctuation is visible after "opposite" (it touches the printed brace) or after "Days" (Nor are the Nights line). The margin reads "Argument?" with a stray mark after it (taken as damage). "Caper" (for Capricorn) is as printed.
+
+@pdf 190 printed 107
+The Hours in number Twelve divide the Day,
+And yet the Sun with an unequal Ray
+Now makes a shorter, now a longer stay.
+¶Nay farther, tho' you many ways pursue
+To find their length you'l never meet the true,
+@margin VII. How to find the different lengths of Days and Nights, and to find the Horoscope.
+But thus: Take all that space of time the Sun
+Meets out, when every daily Round is Run,
+Let equal Portions next that time divide;
+And then those Portions orderly apply'd
+To Days, will shew their length, from thence appears
+Their varying Measures through the rouling Years.
+The Standard this, by which our Art Essays
+Winter's slow Nights, and tries the Summer's Days.
+¶This must be fixt, when from th' Autumnal Scales,
+The Day declines, and Winter's Night prevails:
+Or in the Ram whence Winter's Nights retire
+The Hours restoring to the Summer's Fire:
+In those two Points, the Day and Night contain
+Twelve equal Hours. For with an even rein
+The Sun then guides, and whilst his Care doth roul
+Thro' Heaven's midd Line, he leans to neither Pole:
+But when remov'd, he to the South declines,
+And in the Eighth Degree of Caper shines,
+The Winter's hasty Day moves nimbly on,
+Nine Hours and half; so soon the Light is gone.
+But Night drives slowly in her gloomy Carr,
+Takes fourteen Hours and half for her unequal share;
+Thus twice twelve Hours in Day and Night are found,
+To fill the natural Measure of the daily Round.
+@doubt the mark after "a longer stay" is blurred (read as "." but could be ";" or ":"). Print has "Nights,and" (margin), "guides,and", "fourteenHours", "isgone" (spacing normalized). "you'l", "midd Line", "Meets out" as printed.
+
+@pdf 191 printed 108
+Thence Light encreases still, as Nights decay,
+'Till Cancer meets her in the Fiery way,
+And sets sure bounds to her encroaching sway.
+Then turns the Scene, and Summers day descends
+Thro' Winter's Hours, still losing as it bends:
+And then the Days of equal length appear,
+With Nights, 'th' adverse Season of the Year,
+And Nights with Days: For by the same Degrees
+That once they lengthened, now the Times decrease,
+These Times our Art can shew, but these belong
+To future Rhimes, and claim another Song.
+¶Thus measure those, who live where fruitful Nile,
+With Summer Torrents swoln o'reflows the Soil;
+Whose seven large Mouths, the Skies can boast no more
+@margin The rising and Setting of the Signs first. By Stadia: and Hours.
+Of Planets, vomit with impetuous Roar,
+And beat the Ocean from the foaming Shore.
+¶Now learn what Stadia, learn what times in Skies
+Signs ask to Sett, and what they claim to Rise:
+Observe, short rules my Muse, but full she brings;
+And Words roul from Her, crowded up with Things.
+¶For Aries, Prince of all the Signs comprise
+Full forty Stadia, for his time to rise,
+But Eighty give him when He leaves the Skies:
+One Hour, and one third part his rise compleats,
+This space of time, He doubles when He sets.
+The following Signs to Libra rising, claim
+Eight Stadia more, and Setting lose the same.
+@doubt "Now learn what Stadia" is indented less than the other paragraph openings on this page (it sits beside the start of the margin note); taken as a new paragraph. The mark after "she brings" looks like ";" but may be ",". "'th' adverse" is as printed. Print has "Stadia,learn" and "inSkies" (spacing normalized).
+
+@pdf 192 printed 109
+And thus in order following Signs require
+Still sixteen Minutes more to raise their Fire,
+And lose as much, when setting they retire:
+¶Thus signs to Libra, as they rise increase;
+And thus they lose when they descend to Seas:
+For all the Signs that do from Libra range,
+Take equal measures, but the Order change;
+For Signs adverse to equal times engross,
+But setting Gain, and still arise with loss.
+Thus Hours and Stadia which bright Aries gets
+When rising, Libra loseth when she sets;
+And all the time, which when He leaves the Skies,
+The Ram possesses, Libra takes to rise:
+By this Example, all the rest define,
+The following imitate the leading Sign.
+¶This rightly fixt, if you these Rules pursue,
+The Horoscope lies open to thy view;
+Securely work, since you can fix in Skies
+The times, and Stadia, for the Signs to rise:
+From that Degree and Sign, in which the Sun
+Begins to start, his daily Course to run,
+Count fairly on, and all the work is done.
+¶Another method, if you this refuse,
+@margin Another Method.
+Shall lead thee right, and be as plain to use:
+For if the Horoscope you seek by Day,
+Observe these Rules, which shew the surest Way;
+First find what Hour, the Birth is born, and then
+Add five to that, and multiply by Ten:
+Add five, for every Hour the Signs ascend
+Thrice five Degrees, in the Celestial Bend:
+
+@pdf 193 printed 110
+This done, take that Degree in which the Sign
+Then rouls the Sun, and to this Number join;
+From this whole Sum, one Thirty parts apply'd
+To the Sun's Sign, nor to the rest deny'd,
+As following they in order lie, will show
+The thing you sought for, and design to know:
+For where the Number ends, that Sign and Part
+Is Horoscope: Thus speak the Rules of Art.
+¶By Night your search demands a different way;
+To the Nights Hour, add all the twelve of Day,
+From this whole Sum the Thirty parts apply
+To following Signs as they in order lie;
+And where the Number ends, that Sign and Part
+Is Horoscope: Thus speak the Rules of Art.
+¶Thus you may find the Horoscope in Skies,
+And tho' Oblique the Circling Zodiack lies,
+This Point determin'd, you may fix them all,
+What Crowns the Top, and what supports the Ball:
+The Signs true Setting, and true Rising trace,
+Assign to each their proper Powers and Place,
+And thus what stubborn Nature's Laws deny,
+Our Art shall force, and fix the rowling Skie.
+@margin VIII. Third Argument against the Chaldæans.
+¶Nor is o're all the Earth, the length of Night,
+And Day the same; they vary with the sight;
+Nor, would the Ram alone and Scales agree,
+In Day and Night; in every Sign would be
+The Equinox, if as these Rules devise,
+Two Hours were given to every Sign to rise.
+@margin The length of Days and Nights in a Direct Sphere.
+¶In that Position where Direct's the Sphere,
+And in the Horizon both Poles appear;
+The Day maintains an equal length to Night,
+And that Usurps not on the others Right:
+@doubt margin "Sphere." is printed with a damaged or wrong letter (looks like "Spheie." / "Sphe:e."); typed "Sphere."
+
+@pdf 194 printed 111
+No Inequality in Skies is found,
+But equal Day, and equal Night goes round.
+Those Days and Nights which Spring and Autumn bear,
+They see unvary'd thro' the rowling Year,
+Because the circling Sun in every Sign
+Runs round, and measures still an equal Line;
+Whether thro' Cancer's height he bears the Day,
+Or thro' the Goat oppos'd He bends his way,
+The Day's alike, nor do the Nights decay.
+For tho' Oblique the Zodiack Circle lies,
+Yet all the Zones do at right Angles rise
+Still Parallel; and whilst the Sphere is Right
+Half Heaven is Hid, and half expos'd to sight.
+@margin In an Oblique Sphere.
+¶Hence take thy way, and o're Earth's mighty Bend
+From this midst Region move to either End,
+[A]s weary Steps convey thee up the Ball
+By Nature rounded and hung midst the All
+To either Pole; whilst you your way pursue
+Some parts withdraw, and others rise to view.
+[T]o you thus mounting as the Earth doth rise
+[S]o varies the Position of the Skies,
+And all the Signs that rose Direct before
+Obliquely mount, and keep that Site no more;
+Oblique the Zodiack grows, for whilst we range,
+[T]ho fixt its place, yet ours we freely change;
+['T]is therefore plain that here the Days must prove
+Of different Lengths, since Signs obliquely move,
+Some nearer roul, whilst some remoter rove,
+And measure still unequal Rounds above.
+@margin On this side the Arctick Circle.
+¶As nearer to the Arctick Round you go
+The Hours increase, and Day appears to grow;
+@doubt the first letter(s) of every line on this page are lost in the gutter of the scan; the line-initial letters were restored from the visible remainder. Most are certain (No, But, Those, Runs, Whether, Still, Half, From...), but these are guesses: "As weary Steps" (only "s weary" visible; could be "As" or another word), "To you thus mounting" (only "o you" visible; could be "So you"), "So varies the Position" (only the right edge of an "o"-like letter visible before "varies"), "Tho fixt its place" (only "ho fixt" visible; could be "Tho'" with apostrophe, or "Who"), "'Tis therefore" (only "is therefore" visible).
+
+@pdf 195 printed 112
+The Summer Signs in ample Arch invade
+Our Sight, the Winter lie immerst in Shade;
+The more you Northward move, the more your Eyes
+Their Lustre lose; they set as soon as rise:
+@margin Beyond the Arctick Circle.
+¶But pass this Round, as you your way pursue,
+Each Sign withdraws with all its parts from view,
+Then Darkness comes, and chaces Light away,
+And thirty Nights excludes the Dawn of Day:
+Thus by degrees Day wasts, Signs cease to rise.
+For bellying Earth still rising up denies
+Their Light a Passage, and confines our Eyes.
+Continued Nights, continued Days appear,
+And Months no more fill up the rouling Year.
+@margin In an erect or parallel Sphere.
+¶Should Nature place us where the Northern Skies
+Creak round the Pole, and grind the propping Ice
+Midst Snows eternal, where th' impending Bear
+Congeal'd leans forward on the frozen Air;
+The World would seem, if we survey'd the whole
+Erect, and standing on the nether Pole.
+Its sides, as when a Top spins round, incline
+Nor here nor there, but keep an even Line,
+And there Six Signs of Twelve would fill the sight
+And never setting at an equal Hight,
+Wheel with the Heavens, and spread a constant Light.
+And whilst thro' those the Sun directs his way
+For long Six Months with a continued Ray
+He chaces Darkness, and extends the Day.
+¶But when the Sun below the Line descends
+With full Career, and to the lower bends,
+Then one long Night continued Darkness joins,
+And whilst he wanders thro' the Winter's Signs
+@doubt the right edge of the page runs into the gutter: the end of "would fill the sight" is covered by the brace mark, so any punctuation after "sight" (and after "the whole", "constant") cannot be seen; typed without. After "joins" a comma is likely but partly hidden.
+
+@pdf 196 printed 113
+The Arctick Circle lies immerst in Shade,
+And vainly calls to feeble Stars for Aid:
+Because the Eyes that from the Pole survey
+The bellying Globe, scarce measure half the way;
+The Orb still rising stops the Sight from far,
+And whilst we forward look, we find a Bar:
+For from the Eyes the Lines directly fall,
+And Lines direct can ne'er surround the Ball;
+Therefore the Sun to those low Signs confin'd
+Bearing all Day and leaving Night behind,
+To those that from the Pole survey denies
+His chearful Face, and Darkness fills their Eyes:
+Till having spent as many Months, as past
+Thro' Signs, he turns, and riseth to the North at last:
+And thus, in this Position of the Sphere
+One only Day, one only Night appear
+On either side the Line, and make the Year.
+¶What different sorts of Days and Nights are known
+In all Positions thus my Muse hath shown;
+Her Work goes on, and she must next comprise
+What Signs appear, what Times they claim to rise
+In all Positions of the moving Skies:
+That when you follow Art, and boldly press
+To find the Horoscope, a just Success
+May meet thy search, and into knowledge raise thy guess.
+¶But who can all their various times reherse?
+Compute so much, and state Accounts in Verse?
+Therefore this part let general Rules define,
+Let those that follow my advanc'd Design
+Apply them right, but let the Rules be mine.
+
+@pdf 197 printed 114
+@margin 9. Another way to find the Trine the Signs Rising and Setting by Hours.
+¶Where-ever plac'd, by these few Rules proceed,
+By Nature settled, and by Art decreed;
+First count how many Hours compleat the Night
+Or Day, when Cancer in the Summer's height
+Bears Phœbus, and short darkness bounds the light.
+Day's Hours by Six divide, one sixth devise
+To following Leo as his time to rise:
+Night so divided too one Sixth bestow
+On Taurus, that his rising time will show:
+But then observe the difference of the time
+Which Leo takes, and which the Bull to climb,
+That into Three divide, and thence apply,
+Beside the time which Taurus takes to mount the Sky,
+One single Third to Naked Gemini.
+The like to Cancer, and the like Account
+To fiery Leo as his time to mount;
+Then reckon all, you'll find the Sum the same
+Which from the first Division to Leo came,
+When one sixth part of Day was given to raise his Flame.
+By the same Method Virgo's time define:
+But this Condition runs thro' every Sign,
+The following keeps those Hours the Sign before
+Obtain'd to rise, and vulgarly adds more:
+¶As these an orderly Encrease maintain,
+So Signs from Libra still decrease again:
+But different Order they observe in Skies,
+The Hours these claim to Set, those take to Rise.
+@margin By Stadia.
+¶But if you count by Stadia, change the Name,
+But keep the Method, for the Rule's the same:
+Seven Hundred Twenty Stadia fill the Round,
+No more in Day, no more in Night are found:
+@doubt margin "the Trine" is clearly printed, but the sense wants "the Time" (misprint in the print?); kept as printed.
+@doubt the margin numbers this section "9." in arabic, while the previous section on PDF 193 was "VIII." in roman; kept as printed.
+@doubt running head on this page is misprinted "Boook III." (left out as usual).
+
+@pdf 198 printed 115
+Hence take as many as compleat the Night,
+When glowing Cancer in the Summer's hight
+Bears Phœbus, and short darkness bounds the light.
+The rest by Six divide, one Sixth devise
+To fiery Leo as his time to rise;
+Night's Stadia so divide, one Sixth bestow
+On Taurus: Take the Difference twixt the Two,
+That Sum divide by Three, and thence apply,
+Beside the Stadia Taurus takes to mount the Sky,
+One single Third to naked Gemini.
+Thus to the rest proceed, but still confine
+To following Signs the Stadia of the former Sign,
+With one Third Part's Encrease; till Libra's Ray
+This Reckoning stops, and shews another way:
+For Signs from Libra different Rules comprise,
+A different Order they observe in Skies,
+The Stadia others claim to Set they take to Rise.
+Those Stadia too in which the rest ascend
+These Winter Signs in slowly setting spend.
+¶Thus having fixt the Stadia, now pursue
+The Horoscope, 'tis open to thy view;
+From that Degree in which the Sun doth mount
+Observe my Method, and begin to count;
+Give proper Hours to every Sign to rise,
+And proper Stadia to ascend the Skies,
+Work by those Rules which I have shewn before,
+Securely work, for you can err no more.
+@margin 10. How Days encrease from Capricorn to Cancer.
+¶By what advance the Winter Months encrease,
+(For they advance not by the same Degrees
+Thro' every Sign, till on the Ram they light,
+Which equals Time, and Day adjusts to Night)
+Must next be shewn to all that press to learn,
+Short are the Rules, but yet of great Concern.
+@doubt the margin note's edge is worn: "Days" (last letter blurred) and "to" (only a fragment before "Cancer") are read from what is visible.
+
+@pdf 199 printed 116
+¶First take the measure of the shortest Day
+And longest Night, when with unequal Ray
+Thro' Caper Phœbus drives the narrow way.
+Then count the Hours which Day must yield to Shade,
+And in three Portions let the Sum be laid;
+One of these Parts to th' Middle Sign apply'd
+Shews the Increase of Day on either side:
+For as the First is by the Midst surpass'd
+One Half, so that's exceeded by the last.
+Thus thro' Three Signs the Day's Increase is shown,
+The following takes what to the Last was grown,
+And adds an equal Portion of its own.
+¶For Instance: To the Conquest Night assign
+Full Fifteen Hours, and give the Day but Nine:
+Three Hours the difference. Now the Goat hath Power
+To lengthen Day the space of half an Hour,
+One Hour Aquarius adds, the Fishes joyn
+As much as Both, and with the rest combine;
+Thus three Hours fill'd, adjusted Time they bring
+To Aries; and he equals Day and Night in Spring,
+¶The Sixth part of the Time, or more or less,
+Whate're it proves, is the first Sign's Increase;
+The Second doubles what the First surpass'd,
+And gives it to be trebled by the last.
+But from the Equinoctial point the Day
+Receives increase, but in another way;
+For Aries takes as many Hours from Night,
+As Pisces seiz'd before in their own Right;
+And to compleat the Rapine Taurus joins
+One Hour, one Half is added by the Twins;
+Thus whilst these Signs the Time to Day restore,
+Night justly loses, as it gain'd before.
+¶From Caper thus Decreasing Nights appear,
+And Heaven turns up the right side of the Year;
+@doubt the right edge of the page runs into the gutter; line ends "bring", "Spring," were checked on the facing scan (PDF 200), but final punctuation there is faint.
+@doubt an ink blot covers "by the last." and "Increase" (lines 9-10) and "Last" (line 11); read through the blot, fairly sure.
+
+@pdf 200 printed 117
+The Day proceeds to lengthen all the way,
+Till high in Cancer rais'd it finds a Stay;
+The Solstice then: when Day and Night are found
+Equal to Night and Day that drove the Winter round.
+Then by the same degrees again the Light
+Decreasing, what it took returns to Night.
+@margin 11. The Years, Months, Days, and Hours of Signs.
+¶Thus far advanc't in Art my Verse defines
+The proper Years, Months, Hours, and Days of Signs:
+These must be shewn; for Signs have Days & Hours,
+And Months, and Years when they exert their Powers.
+First then, that Sign in which the Sun appears,
+Because the Sun measures out the time in Years,
+Claims the first Year: On following Signs bestow
+The following Years as they in Order go.
+¶And so the Moon, for as she rounds the Skies,
+She measures Months, to Signs the Months applies.
+Of Days and Hours the Horoscope possest
+Of the first parts, to following Signs commits the rest.
+¶This Nature orders, all her Months and Years,
+And Days, and Hours, she parcels out to Stars;
+That as they run their Course they all may find
+The different Signs, and vary in their kind.
+¶This Nature orders too; and hence there springs
+That various Discord that is seen in Things;
+In one continued Stream no Fortune flows,
+Joy mixes Grief, and Pleasures urg'd by Woes:
+Inconstancy in every part appears,
+Which Wisdom never trusts, but Folly fears.
+¶Thus Years from Years, and as they roul the round
+The Months from Months, and Days from Days are found
+To differ: no returning Hours restore
+That sort of Fortune which they brought before:
+Because the Times, as round their Course they run,
+Meet different Signs, and are not bound to One;
+
+@pdf 201 printed 118
+The Days and Hours their ruling Signs obey,
+The Month's the influence which they give convey
+And temper all things by their fatal Ray.
+@margin Some Astrologers Opinion. concerning the Years, Months and Days of Signs.
+¶Some Author's Write, (for who can hope to see
+Opinions join, or find the World agree?)
+That from the Horoscope our Art defines
+The Days, the Hours, the Years, and Months of Signs;
+From that alone let the Account begin,
+And all the rest will orderly fall in:
+And whilst the others, as before 'twas shown,
+Three Heads of reckoning ask, the Moon, the Sun,
+And Horoscope, these still demand but One:
+Yet still as great, their difference must appear,
+Month disagrees with Month, and Year with Year,
+And Hours and Days: For with uneven pace,
+Tho' starting all together, they run the Race,
+And never make Returns in equal space:
+Twice to the Signs each Hour the Days restore
+Twice every Month, brings round the Days, and more:
+Once every Year the Months to Signs are born,
+And when Twelve Years are run, the Years return.
+@margin Refuted.
+¶'Tis hard to think, and Nature's Laws reject
+One single Time, so differing in effect:
+That when one Sign for Years and Months appears,
+Bad Fate should clog the Months, Good Crown the Years:
+Or that the Sign which thro' the Months conveys
+Bright Fortune, should with Black infest the Days:
+@doubt "should with Black" in the last line is badly printed (the letters of "with" and "Bl" are broken/faint); reading fairly sure from sense.
+@doubt "The Month's the influence which they give convey" ends at the gutter under a brace; no punctuation visible after "convey".
+
+@pdf 202 printed 119
+Or that the Star, which with afflicting Power,
+The Day oppresseth, should exalt the Hour.
+Vain therefore their attempt, who fondly hope,
+The Times to reckon from the Horoscope,
+And think because with an unequal Date,
+They come to Signs, that these Returns create
+Their different, odd varieties of Fate.
+Absurd Opinion! which with fruitless pain,
+They strive to prop with mighty Names in vain,
+It sinks, and falls with its own stupid weight again.
+@margin 12. How many Years belong to each Sign and Station.
+¶This sung, and Times to Signs apply'd, the Muse
+Would beg release, and further Task refuse;
+But lo the Subject grows: The next must show
+What length of Times the several Signs bestow:
+This must be known when in your search for Fate
+You measure Life, and fix the gloomy Date.
+¶Ten Years and One, but one third part withdrawn,
+The Ram extends the wretched Life of Man;
+Poorly he gives, as frugal of his Store,
+Whilst Taurus adds two Years to these; the Twins two more.
+Full sixteen Years Eight Months, from Cancer flow,
+But two Years more the Lion's rays bestow.
+From Virgo twenty Years, eight Months convey'd,
+Enlarge the Birth: The Scales give equal to the Maid:
+Scorpio's as much as Leo's Rays dispense,
+The Centaur equals Cancer's influence:
+
+@pdf 203 printed 120
+Of Years, twice seven, eight Months the Goat conveys;
+Though young Aquarius shines with feebler rays,
+Four Years he trebles, and doubles six score Days.
+To the same space, with which the Ram began,
+The Fish plac't, next extend the Age of Man.
+¶But farther yet, 'tis not enough to know
+The length of time which single signs bestow;
+For you may Err, when in your search for Fate,
+You measure Life, and fix the gloomy Date;
+Because the Heavenly Stations claim their share,
+As Planets intermix their Force declare,
+In this Contrivance, and make Life their Care.
+¶To single stations now what Years belong,
+(With Planets join'd, they claim another Song)
+In well wrought Numbers let the Muse impart,
+And teach the simplest Elements of Art;
+This done, these things prepar'd and fitly join'd,
+With greater Ease, she'll raise the Work design'd.
+¶If when the Moon is in the Hinge at East,
+The Birth breaks forward from its native rest;
+Full Eighty Years, if you two Years abate,
+This Station gives, and long defers its Fate:
+But if in Heav'ns midst point, this large Decree
+She shortens, giving fewer Years by three:
+With Eighty Courses in the Zodiack Round,
+Substracting Four, the Western Hinge is Crown'd.
+The lowest Hinge on all its Births, derives
+Years sixty two, and then concludes their Lives.
+@margin Vid. Fig. 9.
+¶The ninth, which makes upon the Right the Trine,
+Gives sixty Years, and bates but One of Nine.
+
+@pdf 204 printed 121
+The Fifth o'th' Left, as frugal of its store,
+Gives sixty three, and can enlarge no more;
+Th' Eleventh station, that which rises high,
+Almost an equal of the Middle Skie,
+Yields six score Springs, and lest that Gift should be
+Too scanty, lengthens that vast Summ by Three.
+The Third which lies at equal space below
+The Eastern point, doth fifty Years bestow,
+Mean is the station, and its Gift is so.
+The second Forty Courses of the Sun,
+And two bestows, and when that term is done,
+The Man goes off, e're half his race be run.
+The Twelfth gives twenty three, then hasty Death,
+Comes on, and in his Bloom, the Youth resigns his Breath.
+The Eighth next o're the Western Hinge can bring
+But fourteen Years, nor adds another Spring.
+The sixth but Twelve bestows, then Death destroys
+The Parents Hopes, and crops the growing Boys;
+Diseases following, from their Birth create
+A feeble Frame, and fit the Prey for Fate.
+@margin 13. The Tropick Signs
+¶Now nicely view the Tropick Signs that lie
+Oppos'd in the four Quarters of the Skie;
+Call'd Tropick Signs, because when these appear,
+The World then Turns the Seasons of the Year:
+Thus Spring in Cancer, in Autumnal Scales
+The Summer turns, in Caper Autumn fails;
+Thence shivering Winter creeps congeal'd with Frost,
+Yet melts again; and in the Ram is lost:
+These loose the Seasons, to their full Career,
+And make the Course of the Revolving Year;
+@doubt an ink blot covers "the Seasons" and "the Course" in the last two lines; read through it, fairly sure.
+@doubt margin "13. The Tropick Signs" has no visible closing period (edge of the note is blurred).
+
+@pdf 205 printed 122
+And these being Hingers of the World, create
+New Powers in Stars; and fix new Rules for Fate.
+@margin Cancer.
+¶In Heavens high Arch, and on the utmost Line
+Of Summers progross, Cancer seats his Sign:
+There stretches out the greatest length of Day,
+And then declines, and makes it soon decay;
+But all the time which, as he bears the Light
+He takes from Day, He still conveys to Night.
+Then Corn grows yellow on the fruitful Soil,
+And lusty Reapers bare their Limbs for toil:
+Then Seas grow warm, the Floods forbear to roar,
+And Billows languish on the quiet Shore.
+¶Then Mars goes forth, nor is the Scythian Coast
+From Roman Arms defended by her Frost:
+And whilst their Pools and Marshy Grounds are dry,
+Fearing our Force, the conquer'd Germans fly:
+Then Nile o'reflows, and Egypt's fruitful Plain,
+Rich Harvests yields, nor needs the aid of Rain.
+Thus lies the World, when with exalted Ray,
+I'th' Summer Solstice Phœbus bears the Day
+Thro' Cancer's Sign, and drives the highest Way.
+@margin Capricorn
+¶Oppos'd the Goat in narrowest rounds of Light,
+Wheels Winter on, but long extends the Night;
+Yet soon Ascending, He contracts the Shade,
+To Day returning all the waste he made;
+The Fields unwrought, then lie, unplough'd the Seas,
+And Mars in Quarters, lies consign'd to Ease:
+Rocks cleave with Frost; and by the Cold, opprest,
+All Nature's Powers, are stiffned into Rest.
+@doubt "these being Hingers of the World" (line 1): "Hingers" is clearly printed; probably a misprint for "Hinges"; kept as printed.
+@doubt "Of Summers progross" (line 4): "progross" is clearly printed; probably a misprint for "progress"; kept as printed.
+@doubt margin "Capricorn" shows no closing period (the other side-notes on this page, "Cancer.", have one).
+
+@pdf 206 printed 123
+¶The next in Power are those two Signs that rise
+With equal Revolutions of the Skies;
+@margin Aries.
+Which times of Day and Night adjust, and bring
+The Autumn on, or else advance the Spring.
+The Sun returning in his Yearly Race,
+To Cancer's Sign meets Aries midst the Space,
+Seated between the Point, from whence he bends
+His upward Course, and that in which he ends.
+There plac'd as Umpire in the midst oth' way,
+Contracted Night, he well adjusts to Day.
+And as thro' him the Sun goes on to climb
+The Heavenly steep, He makes a change in time;
+For Day, that shorten'd in the Winter Bend,
+The Ram first lengthens; and the next extend,
+'Till rais'd in Cancer, to the utmost height
+Of Summer's pitch, He wheels the longest Light.
+Then Seas lie husht: Then Earth grows bold to bear,
+And trusts young Flowers to the serener Air:
+Then Beasts in Fields, and Birds in every Grove,
+Press on with Fury to consummate Love.
+With joyful Songs the vocal Forests Ring,
+And various Leaves adorn the gawdy Spring:
+With such brisk Powers are Nature's parts possest,
+When wak'd, she rouses from her Winter's Rest.
+¶Oppos'd to Aries, Libra's Stars appear
+@margin Libra.
+With the like power to sway the rouling Year,
+She equals Day and Night: But soon the Scale
+O'repois'd by Darkness, lets the Night prevail;
+And Day, that lengthned in the Summer's height,
+Shortens 'till Winter, and is lost in Night.
+Then from the burthen'd Elms, the generous Vine
+Descends, and Presses over-flow with Wine:
+@doubt "Seated between the Point, from whence" (line 7): after "Point," there is a stray mark (looks like a broken semicolon or a note sign); typed only the comma.
+@doubt "When wak'd" (line 24): an ink blot covers the "k"; reading from sense.
+
+@pdf 207 printed 124
+Then Wheat is sown, whilst Autumn's heats remain
+To loose the Clods, and mollifie the Grain.
+¶These have their Powers, and as these Signs create
+A turn in Seasons, so they doe in Fate:
+From Tropick Signs (for by their name, we guess
+Their turning Natures) who can hope for less?
+¶But wide in their mistake, who think to see
+These Powers spread equally in each Degree;
+@margin What Degrees in the Tropick Signs are to be considered.
+Not every Portion of the Tropick Signs
+Turns Seasons, and the Planets force confines,
+But one Day only, in the blooming Prime
+Of Spring, in Autumn One adjusts the Time,
+One Day in Aries doth to Time restore
+Equality, and Libra boasts no more;
+One Longest Day in Cancer's Sign is born,
+One Night of equal length in Capricorn:
+The other Days roul on with different Light,
+Now gaining from, now losing time to Night.
+¶Thus One Degree in Tropick Signs creates
+A change in Heaven, and turns the Rules of Fates;
+No fixt Decree's secure, their boundless sway,
+Extends to all, and makes the Stars obey.
+¶But which that is that governs, Fate's Decree,
+There Authors differ, nor can Art agree;
+For some the Eighth, and some the Tenth assign,
+The First Degree —— is only Thine,
+Thine, but the Muse with scorn, forbears the Name;
+¶Unworthy mention, and too mean for Fame.
+@end The End of the Third Book.
+@doubt "Unworthy mention, and too mean for Fame." is set indented in the print (so typed with ¶), but by sense it ends the sentence of the line above ("forbears the Name;"); the indent may be a setting slip.
+@doubt "The First Degree —— is only Thine," has a printed long dash (two em dashes' length); typed as "——".
+@doubt "remain" at the end of line 1 runs into the gutter; no punctuation visible.
+

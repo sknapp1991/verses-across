@@ -1,0 +1,1540 @@
+@pdf 118 printed 47
+@heading MANILIUS.
+@heading The Second Book.
+@arg Manilius takes care frequently to tell his Reader that he is the first that ever ventur'd on an Astrological Poem; He seems mightily pleas'd with his undertaking, hugs it as his First-born, and the Son of his strength, and is very troublesome in acquainting us with the pains which he suffered at its Birth; and then reckons up the Beauties of the Child, and what great hopes he conceives of it: If ever he deserv'd Scaliger's Character, that he knew not when to leave off, it must be acknowledged that this is the Case in which it may be chiefly apply'd: We need look no farther than the beginning of this Book to be satisfied in this matter; He spends about sixty Verses in reckoning up the chief Subjects of Homer, Hesiod, Theocritus and others; all which being laid aside, he declares his design to be wholly new; and then begins, 1. To prove the World to be one Animal: 2. The Influence of the Heavens:
+@doubt DUPLICATE SETTING: PDF 118-119 (printed 47-48) are an earlier/alternate setting of the opening of Book II; PDF 120 repeats printed page 47 in a different, longer setting (argument numbered 1-33, starting "Manilius takes care frequently to tell his Reader, that He is the first who ventur'd..."). The argument here is shorter and worded differently (8 numbered heads vs 33). No verse on this page. The @arg paragraph continues on PDF 119 (catchword "3. He").
+
+@pdf 119 printed 48
+@arg 3. He Describes the several species of the Signs. 4. The various configurations or aspects of the Signs; and tells us what are Trines, what Quadrates or Squares; what Hexagons or Sextiles; and what are Right and Left in each of these. 5. What Signs are said to be conjoyn'd, what not, and what oppos'd; to what Sign each part of Man's body is appropriate; what Signs are said to hear, what to see one another; what are friendly, and what not. 6. The friendly and unfriendly aspects of the Signs, and the various aspects of the Planets in the Signs. 7. The Twelfths or Dodecatemoria of the Signs and Planets. 8. The twelve Celestial Houses, and assigns to each its proper Planet.
+@margin Homer.
+¶In lasting Verse the mighty Homer sings
+The Trojan Wars, the King of fifty Kings,
+Stout Hector's brand, the bloody dreadfull Field,
+And Troy secure behind the Hero's Shield:
+Vlysses wandrings, and his travelling years,
+In time and glory equal to his Wars:
+How twice with conquering Fleets he plough'd the Main,
+Whilst Scylla roar'd, and Neptune rag'd in vain.
+And how at Home he fixt his tottering Throne,
+Redeem'd his honour, and secur'd his Son:
+Usurping Woers felt his thundring Sword,
+And willing Nations knew their Native Lord.
+His Subjects these, and from his boundless Spring
+@doubt DUPLICATE SETTING: same printed page 48 as PDF 121, but PDF 121 holds only argument (no verse). The 13 verse lines here correspond to lines 1-13 of the other setting's verse on PDF 122 (printed 49), and are NOT word-for-word the same: "In lasting Verse the mighty Homer sings" vs "The mighty Bard in lasting Numbers sings"; "The Trojan Wars, the King of fifty Kings," vs "Ilium's long Wars, the King of fifty Kings;"; "Stout Hector's brand, the bloody dreadfull Field," vs "Brave Hector's Brand, the bloody dreadful Field,"; "Shield:" vs "Shield."; "Vlysses wandrings, and his travelling years," vs "He sings Vlysses, and his wandring Years"; "In time and glory" vs "In Time and Glory"; "How twice with conquering Fleets he plough'd the Main," vs "He sings how twice He conquering plough'd the Main"; "in vain." vs "in vain,"; "he fixt" vs "He fixt"; "his honour" vs "his Honour"; "thundring Sword" vs "thundering Sword"; "His Subjects these, and from his boundless Spring" vs "His Subjects these, from whose abundant Spring" (indented as a new paragraph only in the PDF 122 setting). Lines 9 and 12 otherwise identical.
+@doubt The right edge of the argument is cut off in the gutter of the scan; these line-end words are partly hidden and were completed from the visible letters: "the" (Signs), "or", "what", "are", "What", "and", "of", "are", "what", "friend-" (friendly), "and", "the", "Dodecatemoria", "twelve", "pro-" (proper). "Planets." is followed by a small stray mark (probably a speck), not typed.
+@doubt "Vlysses": the italic capital is a V-form (as printed; could be the period's italic U). "Usurping" has a roman U.
+
+@pdf 120 printed 47
+@heading MANILIUS.
+@heading The Second Book.
+@arg Manilius takes care frequently to tell his Reader, that He is the first who ventur'd on an Astrological Poem: He seems mightily pleas'd with his Vndertaking, hugs it as his First-born, and the Son of his Strength: He at large acquaints us with the Pains which He suffer'd in bringing it to Perfection, and then reckons up the Beauty of the Child, and what great Hopes He conceives of it: If ever he deserves Scaliger's Character, That he knew not when to leave off, it must be principally then when He speaks of himself and his own Performance. We need look no further than the Beginning of this Book to be satisfied in this matter: He spends about Sixty Verses in reckoning up the chief Subjects of Homer, Hesiod, Theocritus, and other Poets, all which being laid aside. He declares his Design to be wholly new, and then begins, 1. To assert, that the whole Word is Animate, and God the Soul
+@doubt Second setting of printed page 47 (the first is PDF 118). No verse on this page; the @arg continues on PDF 121 (catchword "of"). Signature "E" at the foot.
+@doubt "the whole Word is Animate": "Word" as printed (probably a misprint for "World"; PDF 118 has "the World to be one Animal").
+@doubt "laid aside. He declares": the mark after "aside" is blotted; read as a period (could be a comma). "Vndertaking": italic V-form capital as printed. "Perfor-mance" is broken with a colon-like hyphen; typed "Performance".
+
+@pdf 121 printed 48
+@arg of it 2. The Influence of the Heavens. 3. He reckons up the several kinds or sorts of Signs, as, 4. Male and Female Signs: 5. Human and Brute Signs. 6. Single and Double Signs. 7. Pairs. 8. Double Signs made up of different Species. 9. Signs Double by Place, viz. Those that immediately precede the Four Tropick Signs. 10. Signs of Natural or Unnatural Postures. 11. Day and Night Signs. 12. Earth and Water Signs. 13. Fruitful and Barren Signs. 14. Signs of different Postures. 15. Maim'd and intire Signs. 16. Season Signs. 17. He sings the various Configurations or Aspects of the Signs: As, 18. Trines. 19. Quadrates or Squares; shews what are to be accounted Right and what Left in these Figures: And, 20. Adds several Cautions concerning Squares and Trines. 21. He describes the Intercourse or Agreement of Trines and Quadrates. 22. Of Hexagons or Sextiles, of which he gives a particular Account. 23. Of Contiguous Signs. 24. Of Unequal Signs. 25. Of Opposites. 26. He shews what Gods are the Guardians of each Sign. 27. The Signs for the several parts of the Body. 28. What Signs See, Hear, Love, or Hate each other. 29. He makes a short Digression about Friendship. 30. He treats of the Friendly and Unfriendly Aspects. 31. Of
+@doubt Same printed page 48 as PDF 119 (the other setting); this page has no verse, only the continued argument (it continues from PDF 120 and on to PDF 122, catchword "the").
+@doubt "of it 2. The Influence": no punctuation is printed after "it" (as printed). "22.Of" printed without a space; typed "22. Of". "27. The": the point after 27 looks like a colon/blot; read as a period. Running head misprinted "Boook II." (not transcribed).
+
+@pdf 122 printed 49
+@arg the Dodecatemoria, or Twelfths. 32. Of the Dodecatemoria of the Planets, and proposes two ways to find them. 33. He describes the Celestial Houses, assigning them their Proper Charges and their Titles, together with the Planets which presided in them; and then concludes this Second Book.
+@margin Homer.
+¶The mighty Bard in lasting Numbers sings
+Ilium's long Wars, the King of fifty Kings;
+Brave Hector's Brand, the bloody dreadful Field,
+And Troy secure behind the Hero's Shield.
+He sings Vlysses, and his wandring Years
+In Time and Glory equal to his Wars:
+He sings how twice He conquering plough'd the Main
+Whilst Scylla roar'd, and Neptune rag'd in vain,
+And how at Home He fixt his tottering Throne,
+Redeem'd his Honour, and secur'd his Son:
+Usurping Woers felt his thundering Sword,
+And willing Nations knew their Native Lord.
+¶His Subjects these, from whose abundant Spring
+Succeeding Poets draw the Songs they sing;
+From Him they take, from Him adorn their Themes,
+And into little Channels cut his Streams,
+Rich in his store——
+@margin Hesiod.
+¶Next Hesiod sings the Gods Immortal Race,
+He sings how Chaos bore the Earthy Mass;
+How Light from Darkness struck did Beams display,
+And Infant-Stars first stagger'd in their way:
+How Name of Brother vail'd an Husband's Love,
+And Juno bore unaided by her Jove:
+How twice-born Bacchus burst the Thunderer's Thigh,
+And all the Gods that wander through the Sky.
+@doubt "32. Of": the point after 32 looks like a colon (32:); read as a period. "these,from" printed without a space after the comma. "Beams di-" + turnover "(splay," joined as "display,". A dot-like speck after "Infant-Stars" not typed. The first letters of the lines from "Succeeding" down are partly in the gutter shadow but readable.
+@doubt Compare PDF 119 (other setting): lines 1-13 here differ in wording from PDF 119's verse; see the @doubt there.
+
+@pdf 123 printed 50
+Hence He to Fields descends, manures the Soil,
+Instructs the Plowman, and rewards his Toil:
+He sings how Corn in Plains, how Vines in Hills
+Delight, how Both with vast Encrease the Olive fills:
+How Foreign Graffs th' Adulterous Stock receives,
+Bears stranger Fruit, and wonders at her Leaves:
+An useful Work, when Peace and Plenty reign,
+And Art joyns Nature to improve the Plain.
+@margin Eratosthenes.
+¶The Constellation's Shapes some make their Themes,
+Sing whence they came, and how adorn'd with Beams,
+Andromeda enjoys kind Perseu's Aid,
+The Sire unbinds, the Mother mourns the Maid:
+Callisto ravisht now the Pole surveys,
+Nor grieves to change her Honor for her Rays:
+The Little Bear that rock'd the mighty Jove,
+The Swan whose borrow'd Shape conceal'd his Love
+Are grac'd with Light, the Nursing Goat's repaid
+With Heaven, and Duty rais'd the Pious Maid;
+The Lion for the Honors of his Skin,
+The squeezing Crab, and stinging Scorpion shine
+For aiding Heaven, when Giants dar'd to brave,
+The threatned Stars; and Thunder fail'd to save:
+And now the Fish ignoble Fates escape
+Since Venus ow'd her Safety to their Shape:
+The Ram having pass'd the Sea, serenely shines,
+And leads the Year, the Prince of all the Signs.
+¶Thus whilst by Fables They the Stars advance,
+They vainly make the Heaven one large Romance;
+Earth fills the Sky, the Mass ignobly reigns,
+And Heaven's upheld by that which it sustains:
+Fables absurd, which Nature's Laws reject,
+To make the Cause depend on the Effect,
+@doubt "Delight,how" and "th'Adulterous" printed without a space; typed with one space. "Perseu's" as printed. "Effect," ends with what looks like a comma (could be a period). Turnovers "Themes," and "Beams," set on their own lines below; joined.
+
+@pdf 124 printed 51
+@margin Theocritus.
+¶The sweet Theocritus with softest Strains
+Makes piping Pan delight Sicilian Swains;
+Thro' his smooth Reed no Rustick Numbers move,
+But all is Tenderness, and all is Love;
+As if the Muses sate in every Vale,
+Inspir'd the Song, and told the melting Tale.
+@margin Macer.
+¶Some Birds, some Wars of Beasts, or Serpents write,
+Snakes in their Poems hiss, and Lions fight:
+@margin Nicander.
+¶Some Fate in Herbs describe, some Sovereign Roots,
+Or see gay Health spring up in saving Fruits:
+@margin Some old Poet who describ'd Hell.
+¶One breaks thro' Nature's stubborn Bars, invades
+The rest, and sacred Silence of the Shades,
+Turns up the inside of the World, and Night,
+And brings Eternal Darkness into Light.
+¶Of every Subject now the Muses sing,
+And Floods confus'd come tumbling from their Spring,
+Yet dry as fast, nor can Parnassian Streams
+Suffice the Throngs that crowd to common Themes.
+¶I seek new Springs which roul refreshing Waves
+Thro' Plains untrod, and Purls in hidden Caves,
+Kept pure for Me, which Birds did ne'er profane,
+And thirsty Phœbus oft hath sought in vain:
+My Verse shall be my Own, not stoln, but wrought;
+Mine, not the Labor of Another's Thought.
+My Vessel's trimm'd, tho' never launch'd before,
+I spread my Sails, and boldly leave the Shore:
+@margin 1. The World an Animal, and God the Soul of it.
+¶I'll sing how God the World's Almighty Mind
+Thro' All infus'd, and to that All confin'd,
+Directs the Parts, and with an equal Hand
+Supports the whole, enjoying his Command:
+How All agree, and how the Parts have made
+Strict Leagues, subsisting by each others Aid;
+@doubt "Some Fate in Herbs describe": "Fate" as printed (sense suggests a misprint, perhaps for "Sate"/"Seat"?); kept. "Another's": the italic o is damaged and looks like "Anvther's"; read as "Another's". "Labor of" has a blot between the words. Turnovers "write,", "Roots,", "(vades" (with "in-" = "invades"), "(Spring," joined. A stray "o" mark in the right margin near "As if the Muses" ignored.
+
+@pdf 125 printed 52
+How All by Reason move, because one Soul
+Lives in the Parts, diffusing thro' the whole.
+¶For did not all the Friendly Parts conspire
+To make one Whole, and keep the Frame intire;
+And did not Reason guide, and Sense controul
+The vast stupendous Machine of the whole,
+Earth would not keep its place, the Skies would fall,
+And universal Stiffness deaden All;
+Stars would not wheel their Round, nor Day, nor Night,
+Their Course perform, be put, and put to flight:
+Rains would not feed the Fields, and Earth deny
+Mists to the Clouds, and Vapors to the Sky;
+Seas would not fill the Springs, nor Springs return
+Their grateful Tribnte from their flowing Urn:
+Nor would the All, unless contriv'd by Art,
+So justly be proportion'd in each part,
+That neither Seas, nor Skies, nor Stars exceed
+Our Wants, nor are too scanty for our Need:
+Thus stands the Frame, and the Almighty Soul
+Thro' all diffus'd so turns, and guides the whole,
+That nothing from its setled Station swerves,
+And Motion alters not the Frame, but still preserves.
+@margin 2. The Influence of the Heavens.
+¶This God or Reason, which the Orbs doth move,
+Makes Things below depend on Signs above;
+Tho' far remov'd, tho' hid in Shades of Night,
+And scarce to be descry'd by their own Light;
+Yet Nations own, and Men their Influence feel;
+They rule the Publick, and the Private Will:
+The Proofs are plain. Thus from a different Star
+We find a fruitful, or a barren Year;
+Now Grains encrease, and now refuse to grow;
+Now quickly ripen, now their growth is slow:
+@doubt "Their grateful Tribnte": printed "Tribnte" (turned u = misprint for "Tribute"); kept as printed. "place,the" and "Reason,which" printed without a space; typed with one. "proportion'd" has a blurred apostrophe. Turnovers "Night," and "serves." (pre-serves) joined. A stray "o" mark in the left margin ignored.
+
+@pdf 126 printed 53
+The Moon commands the Seas, she drives the Main
+To pass the Shores, then drives it back again:
+And this Sedition chiefly swells the Streams,
+When opposite she views her Brother's Beams;
+Or when she neer in close Conjunction rides
+She rears the Flood, and swells the flowing Tides;
+Or when attending on his yearly Race
+The Equinoctial sees her borrow'd Face.
+¶Her Power sinks deep, it searches all the Main,
+Testaceous Fish, as she her Light regains,
+Increase, and still diminish in her Wain:
+For as the Moon in deepest Darkness mourns,
+Then Rays receives, and points her borrow'd Horns,
+Then turns her Face, and with a Smile invites
+The full Effusions of her Brother's Lights;
+They to her Changes due proportion keep,
+And shew her various Phases in the Deep.
+¶So Brutes, whom Nature did in sport create,
+Ignorant both of themselves, and of their Fate,
+A secret Instinct still erects their Eyes
+To Parent Heaven, and seems to make them wise:
+One at the New Moons rise to distant Shores
+Retires, his Body sprinkles, and adores:
+Some see Storms gathering, or Serenes foretel,
+And scarce our Reason guides us half so well.
+¶Then who can doubt that Man, the glorious Pride
+Of All, is nearer to the Skies ally'd?
+Nature in Man capacious Souls hath wrought,
+And given them Voice expressive of their Thought;
+In Man the God descends, and joys to find
+The narrow Image of his greater Mind.
+¶But why should all the other Arts be shown,
+Too various for Productions of our own?
+@doubt A brace (triplet mark) joins the three lines "Her Power sinks deep, it searches all the Main, / Testaceous Fish... / Increase, and still diminish in her Wain:" (not typed). "she drives", "Shores,then", "Then Rays", "receives,and", "of his" printed without spaces; typed with one. "Flood," has a smudge that could be read as a semicolon; read as a comma. "Then who": the n is blotted. Turnover "Pride" joined.
+
+@pdf 127 printed 54
+Why should I sing how different Tempers fall,
+And Inequality is seen in All?
+How many strive with equal Care to gain
+The highest Prize, and yet how few obtain?
+Which proves not Matter sways, but Wisdom rules,
+And measures out the Bigness of our Souls:
+Sure Fate stands fixt, nor can its Laws decay,
+'Tis Heaven's to rule, and Matter's Essence to obey.
+¶Who could know Heaven, unless that Heaven bestow'd
+The Knowledge? or find God, but part of God?
+How could the Space immense be e're confin'd
+Within the compass of a narrow Mind?
+How could the Skies, the Dances of the Stars,
+Their Motions adverse, and eternal Wars,
+Unless kind Nature in our Breasts had wrought
+Proportion'd Souls, be subject to our Thought?
+Were Heaven not interessed to advance our Mind,
+To know Fate's Laws, and teach the way to find,
+Did not the Skies their kindred Souls improve,
+Direct, and lead them thro' the Maze above;
+Discover Nature, shew its secret Springs,
+And tell the Sacred Intercourse of things,
+How impious were our Search, how bold our Course,
+Thus to assault, and take the Skies by force?
+¶But to insist on tedious Proofs is vain,
+The Art defends it self, the Art is plain;
+For Art well grounded forces to believe,
+It cannot be deceived, nor can deceive;
+Events foretold fulfil the Prophesie,
+What Fortune seconds, how can Man deny?
+The Proofs are Sacred, and to doubt would be
+Not Reason's Action, but Impiety.
+@doubt "Wisdom rules,": the mark after "rules" is crowded at the gutter edge (comma, possibly semicolon). "rule,and" and "to obey" (printed "toobey") lack spaces; typed with one. "immense" has damaged m's ("imuense"). "how can": a stray tick before "can". Turnovers "bestow'd" and "Course," joined.
+
+@pdf 128 printed 55
+¶Whilst on these Themes my Songs sublimely soar,
+And take their Flight, where Wing ne're beat before;
+Where none will meet, none guide my first Essay,
+Partake my Labors, or direct my way,
+I rise above the Crowd, I leave the Rude,
+Nor are my Poems for the Multitude.
+Heaven shall rejoyce, nor shall my Praise refuse,
+But see the Subject equall'd by the Muse;
+At least those favour'd few, whose Minds it shows,
+The Sacred Maze, but ah! how few are Those!
+Gold, Power, soft Luxury, vain Sports, and Ease
+Possess the World, and have the luck to please:
+Few study Heaven, unmindful of their state,
+Vain stupid Man! but this it self is Fate.
+¶My Subject this, and I must this pursue,
+@margin 3.
+This wondrous Theme, tho read, and prais'd by few;
+And first the Signs in various Ranks dispose,
+As Nature prompts, or their Position shows:
+@margin 4. Male and Female Signs.
+¶Six Male from Aries, from the Bull comprise
+(See how he rises backward in the Skies)
+Six Female Signs; but intermixt they fall
+In order turn'd, one Female, and one Male.
+@margin 5. Humane and Brute Signs.
+¶Some Signs bear Humane Shapes, some Signs exprest
+In single Figures bear the Form of Beast:
+These Shapes direct us, and from those we know
+How each inclines, what Tempers Signs bestow;
+Their Figures will not let their Force escape,
+Their Tempers are agreeing to their Shape.
+@margin 6. Single and Double Signs.
+¶These Signs are Single, now observe the Pairs,
+Double Shapes confess a double Force in Stars:
+And each Companion still in each creates
+A Change, and vast Variety in Fates:
+@doubt Paragraph start on the first line: "Whilst" is indented (the previous page ends "Impiety."). "these Themes" and "Theme,tho read,and" printed without spaces; typed with one. "shows," after "Minds it" has an odd raised comma. The margin "3." (no title) stands beside "This wondrous Theme..."; "4." beside "Six Male"/"(See how"; "5." beside "Some Signs"/"exprest". Note numbers 6, 7, 8 in the verse omitted. Turnovers "be-fore;" and "exprest" joined. Catchword "Am-".
+
+@pdf 129 printed 56
+Ambiguous Force from both exprest combines,
+No Single Influence flows from Double Signs.
+What Powers, or good or bad, one Part displays,
+They may be alter'd by the others Rays:
+@margin 7. Pairs.
+Two of this kind in all the round of Sky
+Appear, the Pisces and the naked Gemini:
+These different Powers, tho both Pair Signs, possess,
+Because their Parts Position disagrees;
+For tender Gemini in strict embrace
+Stand clos'd, and smiling in each others Face:
+Whilst Pisces glide in two divided Streams,
+Nor friendly seem, nor mix agreeing Beams.
+Thus tho in Both two parts compose the Frame,
+In Form alike, their Nature's not the same.
+@margin 8. Double Signs of different Species.
+¶These Pairs alone an equal Frame can boast,
+No stranger parts are mixt, no parts are lost
+From their due Form; whilst other Pairs are join'd
+Of Natures disagreeing in their kind;
+Such is the Goat, he twists a Scaly Train,
+The Centaur such, half Horse, and half a Man.
+¶Observe this well, in these Mysterious Arts
+Whether the Signs are fram'd of different parts,
+Or only Pairs, it much imports to know,
+For hence comes great Variety below.
+@margin 9. Double Signs by Place.
+¶Midst double Signs the Pious Maid may claim
+A place, not from the Figure of her Frame,
+But 'cause in Her the Summer's Heats decay,
+And gentler Autumn spreads a weaker Ray.
+¶But to be short; the same account defines
+That Double still precede the Tropick Signs,
+Because in those two Seasons mixt unite
+Their Powers, and make them double by their Site.
+¶Thus of the Twins the one the Bull requires,
+The other feels the Crab's unruly Fires;
+@doubt "Whether" is printed with two V's ("VVhether"), a W substitute; typed "Whether". A brace in the left margin joins the four lines "Observe this well... / ... / For hence comes great Variety below." (not typed). "possess," at the gutter: the mark after it may be a semicolon or comma. "Powers,tho", "Signs,possess", "Powers,and" printed without spaces; typed with one. Margin "7. Pairs." stands beside "They may be alter'd"/"Two of this kind"; "9." beside "Midst"/"A place".
+
+@pdf 130 printed 57
+One sees the fading Flowers, and Spring decline,
+The other Boy leads on the hottest Sign:
+But naked both, for both feel scorching Rays
+As Summer comes, or as the Spring decays.
+¶Thy Face, bright Centaur, Autumn's Heats retain,
+The softer Season suiting to the Man;
+Whilst Winter's shivering Goat afflicts the Horse
+With Frost, and makes him an uneasie Course.
+Thus thou midst double Signs mightst doubly claim
+A place, both from thy Seat, and from thy Frame:
+The like in Pisces is observ'd, one brings
+The Winter's end, the other leads the Springs;
+In them Spring's Dews, with Winter's Rage combine,
+Both moist, and both agreeing to the Sign:
+How wise, and how obliging in her Grants
+Is Nature's Bounty suited to our Wants!
+With Moisture she the Watry Signs supplies,
+And they enjoy their Ocean in the Skies.
+@margin 10. Signs of natural or unnatural Postures.
+¶But there is War, Sign disagrees with Sign,
+And Three rise adverse to the other Nine:
+Bull's Back, Twins Feet, Crab's Shell do first appear,
+And stop the progress of the rising year;
+Whilst others in their usual Postures rise,
+Nor shew unnatural Figures in the Skies:
+Since then thro' adverse Signs the Summer's Sun
+Makes way, no wonder that he drives so slowly on.
+¶How vast this Knowledge, and how hard to gain,
+The Subject still encreasing with the Pain;
+Yet my swift Muse, like Larks on towring Wings
+@margin 11. Day Signs and Night Signs.
+Mounts to the Skies, and as she mounts she sings:
+She sees Signs various in her Aiery Flight,
+Some Signs of Day, and other Signs of Night:
+Not so distinguish'd Cause those Signs maintain
+Those times distinctly, and then choose to reign:
+@doubt "combine," at the gutter: the mark could be a comma or semicolon. "Face,bright Centaur,Autumn's", "Dews,with", "way,no", "Knowledge,and" printed without spaces; typed with one. Turnover "(appear," joined to "do first". Note numbers 10, 11 in the verse omitted. "Not so distinguish'd Cause" as printed.
+
+@pdf 131 printed 58
+For then as Years roul round, the Circling Lights
+Would all be of one kind Day's all, or all the Night's.
+But 'cause wise Nature in her first Designs
+By Laws Eternal fixt them to these Times:
+The Centaur, Lion, and the golden Ram,
+Fish, Crab, and Scorpio with his venom'd Flame
+Or near in Site, or in an equal space
+By two alike divided, are the Day's:
+The rest the Night's. But who can hope to see
+Opinion's join, or find the World agree!
+¶Some with the Ram begin, and thence convey
+The Five in Order following to the Day.
+The rest from Libra are to Night confin'd:
+Whilst others sing Male Signs affect the Light,
+And Female safely wanton in the Night.
+@margin 12. Earth and Water Signs.
+¶But others, this is plain from common sense, demand
+Some Signs for Sea, and other Signs for Land:
+Thus watery Pisces, and the Crab retain
+Their proper Nature, and respect the Main:
+The Bull and Ram possess their old Command,
+They led the Herds, and still they love the Land,
+Tho' there the Lion's Force their Rest invades,
+And poysnous Scorpio lurks in gloomy Shades;
+The Danger is despis'd, the Ram, the Bull
+Keep Land, so powerful is the Lust of Rule:
+The Twins, the Centaur, and the Scales dispose
+In the same Rank; and join the Maid with those.
+¶Of middle Nature some with Both agree,
+One part respects the Land, and one the Sea:
+The double Goat is such, whose wild Command
+Now Sea affects, and now enjoys the Land:
+And young Aquarius pouring out his Stream
+Here spreads a watry, there an Earthy Beam.
+@doubt "Lust of Rnle": printed "Rnle" (turned u; misprint for "Rule"); kept as printed. Words at the right edge are partly lost in the gutter and completed from the visible letters: "Lights" (Ligh..), "the" (all the), "Land," (the mark after it may be a comma or semicolon), "those." Several words in lines 3-6 are faintly inked ("wise", "fixt", "Times", "golden", "Scorpio with", "Site") but readable. Turnovers "Night's." and "(mand" (with "de-" = "demand") joined. Note number 12 in the verse omitted.
+
+@pdf 132 printed 59
+@margin 13. Fruitful and Barren Signs.
+¶How small these things, yet they reward thy pain,
+Reason's in All, and nothing's fram'd in vain:
+The Crab is fruitful, and a numerous Brood
+Fierce Scorpio yields, and Pisces fill the Flood;
+The Lion's barren, and no Vows can gain
+The Maid; Aquarius spends his Youth in vain,
+Ah too remov'd, too far disjoyn'd to prove
+The fruitful Pleasures of encreasing Love!
+Twixt these two kinds a Third nor fruitful Beams
+Nor Barren spreads, but joyns the two Extreams:
+The Goat all Beast above, and Fish below,
+The Centaur glorious in his Cretian Bow,
+The Scales that Autumn's Equinoctial rule,
+The Twins, and Ram, to whom we join the Bull.
+@margin 14. Signs of different Postures.
+¶Nor must you think it undesign'd, a Cast
+Of busie Nature as she wrought in haste;
+That some shew running Postures in their frame,
+The Lion, Centaur, and the turning Ram;
+Erected some, Aquarius rears his Head,
+The Twins are upright, and the pious Maid:
+Some crouching Signs a lazy Posture show,
+Thus Taurus bends, as wearied by the Plough;
+The Scales press'd down appear, and Caper lies
+By his own Frost contracted in the Skies:
+The Crab and Scorpio flat are found, they show
+The Postures there which they maintain below;
+Whilst watry Pisces low, and gently glide
+In Streams divided, always on their side.
+@margin 15. Maimed and intire Signs.
+¶But search minutely, and yon find a Maim.
+In many Signs, the mighty Bull is lame,
+His Leg turns under, Scorpio's Claws are lost
+In Libra's Scales, nor can the Centaur boast
+@doubt "and yon find a Maim.": "yon" as printed (turned u? misprint for "you"); the mark after "Maim" looks like a period. The first letters of many lines are lost in the gutter shadow and completed: "Reason's", "The", "Fierce", "Ah", "Nor", "Of", "Erected", "Some", "By". Running head is damaged ("M A[N I]L I V S"). Turnover "pain," joined. Note numbers 13, 14, 15 in the verse omitted. Catchword "A".
+
+@pdf 133 printed 60
+A Form compleat, tho' we distinctly find
+One Eye, the other's lost, and Cancer's blind.
+¶Thus Heaven to wretched Mortals sends Relief
+By these Examples it corrects our Grief,
+Since Signs, on which our Fates depend, do share
+The like Misfortunes, which we grieve to bear.
+@margin 16. Season Signs.
+¶The different Seasons likewise share the Signs,
+From Pisces Spring, and Summer from the Twins,
+From Centaur Winter, Autumn from the Maid begins:
+Each hath three Signs, and as the Seasons fight
+In the Years Round, so these lie opposite.
+@margin 17. The various Configurations or Aspects.
+¶Nor is't sufficient that my Muse defines
+The Kinds, and Figures of the Single Signs,
+They work by Compact, they their Beams unite
+To mutual Aid determin'd by their site.
+@margin 18. Trines.
+¶From Aries rightways draw a Line, to end
+In the same Round, and let that Line subtend
+An equal Triangle; now since the Lines
+Must three times touch the Round, and meet three Signs,
+@margin See Fig. 1.
+Where e're they meet in Angles those are Trines.
+Because they are at equal distance seen
+On either side, and leave three Signs between.
+Thus Aries sees on either side below
+The Lion roar, and Centaur draw his Bow:
+The Bull with Caper and the Maid are found
+In Trine: Thus fix the others of the Round.
+¶Signs Left and Right are in the Trines agreed,
+The Left still follow, and the Right precede;
+The Maid is Left, and Caper to the Bull
+Is Right: Thus fix the others by this Rule.
+@doubt Braces in the right margin join the triplet "The different Seasons... / From Pisces Spring... / From Centaur Winter... begins:" and the pair "Must three times touch... three Signs, / Where e're they meet... Trines." (not typed). Stray dots after "share the Signs," ignored. "Each hath three Signs," and "On either side," have a smudge that could be a semicolon; read as commas. "agreed," sits at the gutter edge (comma, possibly semicolon). Turnovers "begins:", "three Signs,", "Trines." joined. Note numbers 16, 17, 18 in the verse omitted.
+
+@pdf 134 printed ?
+@doubt Blank page (back of the inserted plate on PDF 135); only show-through of the facing page at the left edge. No text.
+
+@pdf 135 printed ?
+@figure Folding plate with two zodiac wheel diagrams: "Fig. 1." (four trines drawn as triangles in the circle of the twelve sign symbols, with a table "Tr: 1." to "Tr: 4." listing the signs of each trine; labelled "pag. 60. et 74.") and "Fig. 2." (three quadrates/squares drawn in the circle, numbered 1-3, with a table "Q: 1:" to "Q: 3:"; labelled "pag. 61.").
+@doubt Unnumbered plate page, inserted between printed pages 60 and 61. The verse continues on the next page with catchword "But" from PDF 133.
+
+@pdf 136 printed 61
+@margin Quadrates.
+¶But more, in Quadrates, not in Trines alone
+Signs Right and Left are by Position shown;
+@margin See Fig.2
+In Quadrates: which to know, the Round divide
+By Squares exactly equal on each side;
+Where Angles close the Perpendiculars
+There lie the Signs agreeing in the Squares.
+To give an Instance then, observe the Site,
+The narrow Goat sees Libra on the Right,
+Oth' Left the Ram, at equal distance lies
+@doubt "Oth' Left the Ram" - the print seems to read "Oth'" (for "O' th'"?); the line edge at the gutter is tight but the O looks complete
+The Crab, and on the Left sees Libra rise,
+To make a Square agreeing in the Skies.
+This single Instance all the rest declares,
+And shews that twice six Signs compose three Squares.
+@margin Cautions concerning Squares and Trines.
+¶But now should any think their Skill designs
+The Squares aright, and well describes the Trines,
+And that they hit the Rule when e're they give
+Four Signs to Squares, to Trines allotting Five;
+And thence presume to guess what mutual Aid
+The Signs afford, they'll find their Work betray'd:
+For though on every side five Signs are found
+To make the several Trines that fill the Round,
+Yet Births in each Fifth Sign no Fates design
+To share th'united Influence of the Trine.
+They lose the Thing, though they preserve the Name,
+For Place and Number still oppose their Claim:
+For since the Round where Phœbus guides his Reins
+Three hundred, and thrice twenty parts contains,
+One third of those, as we the Round divide
+By Trines, to every Trine must make one side;
+But Sign apply to Sign, not Part to Part,
+This Number's lost; and therefore false the Art.
+For tho Three Signs appear to interpose
+Between the Two in which the Angles close;
+
+@pdf 137 printed 62
+Yet take the Scheme as 'tis expos'd to sight,
+And joyn the utmost parts of Left and Right;
+Then count the number; on the slightest view
+You'll quickly find it much exceeds the true:
+Thrice fifty parts it holds, and thus one Line
+Defrauds the other, and destroys the Trine;
+And therefore though the several Signs retain
+The Name of Trines, they claim the Parts in vain.
+¶The like Mistake, when you design a Square,
+Thy Art may baffle, and elude thy Care;
+For as the Round we by Degrees divide
+To every Quadrate Ninety make one side:
+Now from the first from which begins the Line,
+Toth' last degree of the succeeding Sign
+If you count on, twice sixty parts prepare
+To crowd upon thee, and deform the Square:
+Or from preceding Signs last parts descend
+To Signs succeeding, let the Reckoning end
+I'th' first Degree of those: the space confines
+But sixty parts, the number of Two Signs;
+¶Thus count from Fourth to Fourth, Degrees too few,
+@doubt "Thus count from Fourth to Fourth, Degrees too few," - this line is indented (so marked ¶) but it also opens a triplet marked by a brace; the indent may only belong to the triplet
+Or else too many will thy Work pursue,
+Elude thy Skill, and prove the Scheme untrue.
+¶Then take Advice, nor from my Rules depart,
+Nor think thy Figures well design'd by Art,
+'Cause Four in Squares, Three equal Lines in Trines
+In Angles meeting there divide the Signs;
+For in all Trines the single sides require
+Sixscore Degrees to make the Scheme intire
+@doubt "Sixscore Degrees to make the Scheme intire" - any stop after "intire" is lost in show-through; none typed
+Squares ninety ask: but more or less proclaim
+The Figure faulty, and destroy the Frame.
+And where the several Lines in Angles close,
+They there the Trines, or else the Squares dispose;
+
+@pdf 138 printed ?
+@doubt blank page (no text, no page number); probably the blank side of an inserted leaf or plate
+
+@pdf 139 printed ?
+@figure Plate with Fig. 3 (zodiac circle with Earth at centre, a triangle of trines and dotted square; marked "pag. 63.") and Fig. 4 (zodiac circle with hexagon of sextiles and lines marked "une.", "adv.", "une."; marked "pag. 63. et 65."), plus a two-column table of sign symbols headed "Sext:1:"
+
+@pdf 140 printed 63
+These mutual Aid by Nature's Laws convey,
+And jointly act with an agreeing Ray.
+¶And therefore every Birth, that Squares or Trines
+Enjoys, not always carries all the Lines;
+And tho' the Signs the name of Squares may gain,
+Or Trines, they never shall their Force obtain:
+They cannot jointly act, their Rays unite,
+@doubt "They cannot jointly act, their Rays unite," - printed so; the sense wants "nor their Rays unite" (possible misprint in the print)
+Tho Trines they seem, and shew like Squares to sight:
+For wide the difference, whether those Degrees,
+The Line takes up, which to it Art decrees;
+Or from the Numbers, which the Circle fill,
+Detracting somewhat, it eludes thy Skill:
+For then of Signs too many or too few
+It will possess; and make the Scheme untrue.
+@margin The Intercourse of Trines and Squares.
+¶Thus far of these: But now expect to share
+More vigorous Influence from the Trine than Square;
+For Lines that measure Squares remotely tend,
+And almost close with the Celestial Bend;
+But those that make up Trines to Earth repair,
+@margin See Fig. 3.
+Downwards they shoot, from Signs the Influence bear,
+And with a nearer Ray infect our Air.
+@margin Of Sextiles.
+¶From Signs Alternate little Friendship's due,
+Asquint they look, and with a partial view;
+The Line that measures them obliquely drawn,
+@margin See Fig. 4.
+Thro' various Angles goes not freely on;
+Many its stops, in every other Sign
+The Angle closing still diverts the Line;
+Forward it darts, but soon it meets a Bound,
+And six times broak, it leisurely creeps round:
+From Taurus stretcht to Cancer, thence it bends
+To Virgo's Sign, and thence to Scorpio tends;
+@doubt left edge of the lower lines is cut off at the gutter ("squint", "he Line", "hro'", "any", "orward", "nd six", "om Taurus", "o Virgo's"); first letters supplied from the visible traces and the sense
+
+@pdf 141 printed 64
+Cold Caper meets it next, and thence it goes
+To Aries, upward then to Taurus flows,
+Where, whence it first began, we find the Figure close.
+The Other, for the Round contains no more,
+Meets all the Signs the Second mist before;
+Then passing those already sung, go on,
+To all the Others let the Lines be drawn,
+And equal Angles make the other Hexagon.
+¶You see their Site, and thus Oblique they lie,
+And view each other with a squinting Eye,
+Too near, because thus plac'd, for mutual Aid,
+Which freely flows in Lines direct convey'd.
+¶High in the Concave Signs Alternate lie,
+The Lines that mark them almost touch the Sky;
+And therefore far from Earth thro' distant way
+They dart their Influence with a feeble Ray.
+¶And yet some Intercourse in these we find,
+For Signs Alternate are alike in Kind;
+In the first Hexagon six Males are found,
+With Females only is the Second crown'd:
+Thus Nature works, and, when the Place denies,
+Sex makes Agreement, and unites the Skies.
+@margin Of Contiguous Signs.
+¶In Concord no Contiguous Signs agree,
+For what can love when 'tis deny'd to see?
+They to themselves, which they behold alone,
+Their Passion bend, and all their Love's their own:
+Alternately of different Kinds they lie,
+One Male one Female fill the Round of Sky.
+@margin Of Unequal Signs.
+¶From Signs unequal any way remove
+All Thoughts of Union, they're averse to Love:
+Thus never think between the Sixths to find
+An Intercourse, nor hope to see them kind;
+
+@pdf 142 printed 65
+Because the Lines, by which we mark their place,
+In length unlike stretch thro' unequal space.
+@margin See Fig. 4.
+For take the Zodiack, from the Ram begin,
+And thence on either side extend the Line
+To meet the Sixth from Aries, then dispose
+A Third, and let the Three in Angles close;
+Between the Two first Lines Four Signs are found,
+The Third includes but One, for that fills up the Round.
+@doubt "The Third includes but One" - the italic h of "Third" is broken in the print (looks like "Toird"); read as "Third"
+@margin Of Opposites.
+¶But more, the Signs oppos'd in Site, that lie
+With Beams directly darting thro' the Sky;
+Tho' much remov'd they seem, yet mix from far
+Their friendly Influence, or declare for War;
+As the Sun's Aspect and the Planet's Fire
+For Peace determine, or to Rage inspire.
+¶These Signs adverse would you distinctly note?
+Let Summer's Crab oppose the Winter's Goat.
+@margin See Fig. 4.
+The Scales, the Ram where Day and Night appear
+Equal in adverse Seasons of the Year:
+The Fish oppose the Maid, the watry Urn
+With adverse Fires sees raging Leo burn.
+When Scorpio fills the highest Arch of Skies,
+Then bending Taurus in the lowest lies,
+And when the Centaur sets the Twins arise.
+Yet though in Site oppos'd these rowl above,
+Yet joyn'd by Nature or by Sex they love:
+Thus Males to Males strict Leagues of Friendship bind,
+And Female Signs to their own Sex are kind.
+The Fish and Maid oppos'd are friendly Signs,
+For Nature couples what the Place disjoyns:
+But Nature sometimes yields, the Trines prevail,
+And Females Females fight, and Males the Male:
+Tho' Female both the Goat the Crab defies
+Winter in this, in that the Summer lies;
+
+@pdf 143 printed 66
+Here Snow makes white, and Frost binds up the Fields;
+There Sweat o'reflows, and Winter's Rigor yields;
+Here Day exults, there Night extends her Sway,
+And Winter's Darkness equals Summer's Day:
+Thus Nature fights, nor must we hope to find
+The Signs of disagreeing Seasons kind.
+¶Tho' differing Seasons hold the Scales and Ram,
+They are half Friends, and mix agreeing Flame:
+In this gay Flowers the painted Beds adorn,
+This fills the Plains, and stores the Barns with Corn;
+Their Days and Nights in equal Balance meet,
+Not vext with too much Cold, nor too much Heat:
+They Summer's Wars and Winter's Rage compose,
+Nor will these Seasons let their Signs be Foes.
+¶Thus are the several Aspects taught——
+@margin The Guardians of the Signs.
+¶These things considered, press no more Divine,
+And know the Gods the Guardians of each Sign
+Whom Nature order'd to controul their Course,
+Direct their Influence, and assist their Force;
+Great Powers are Godlike, we at least assign
+Gods to great Powers, to make them seem Divine;
+For where Things want, high Titles there bestow
+Admir'd Worth, and makes them great in show.
+Pallas the Ram, and Venus guides the Bull,
+The Twins share Phœbus, and enjoy his Rule;
+The Crab is Mercury's, and Jove divides
+His Mother's Servant, and the Lion guides:
+Ceres the Maid, for this her Sheaf declares,
+And fighting Scorpio owns the God of Wars:
+Juno pours out the Urn, and Vulcan claims
+The Scales, as the just Product of his Flames:
+The frozen Goat kind Vesta's Aid requires,
+She cheers his cold, and warms him with her Fires:
+@doubt "Thus are the several Aspects taught——" is a deliberately short broken line ending in a long dash in the print
+
+@pdf 144 printed 67
+Diana draws the hunting Centaur's Bow,
+And mighty Neptune now is prov'd to know
+The Fish above, which He had fed below.
+¶And now that Reason guides, that Gods do move
+The various Orbs, and govern all above,
+Must needs erect thy Mind, it must impart
+Strong Inclinations to pursue the Art;
+Since Man securely may his Thoughts advance,
+And hope to find, when undisturb'd by Chance.
+@margin Signs for the several parts of the Body.
+¶Now learn what Signs the several Limbs obey,
+Whose Powers they feel, and where Obedience pay.
+The Ram defends the Head, the Neck the Bull,
+The Arms, bright Twins, are subject to your Rule:
+I'th' Shoulders Leo, and the Crab's obey'd
+I'th' Breast, and in the Guts the modest Maid:
+I'th' Buttocks Libra, Scorpio warms Desires
+In Secret Parts, and spreads unruly Fires:
+The Thighs the Centaur, and the Goat commands
+The Knees, and binds them up with double Bands.
+The parted Legs in moist Aquarius meet,
+And Pisces gives Protection to the Feet.
+@margin Signs that See, Hear, Love, or Hate.
+¶But Stars have proper Laws, and Signs maintain
+An Intercourse, and Compact in their Reign;
+Some Hear each other, some each other See,
+Some fight and Hate, whilst some in Leagues agree:
+Some Foreign Passions cautiously remove,
+But make Themselves the Object of their Love.
+Thus Signs in Sex by Nature closely join'd
+Are Foes, whilst Signs in Sex oppos'd are kind;
+And Signs, whose opposite Position tends
+To Disagreement, breed the greatest Friends.
+¶When God ordain'd this mighty Frame to rise,
+He setled these Affections in the Skies,
+
+@pdf 145 printed 68
+That some might Hear, and some each other See,
+Some Hate and fight, and some in Leagues agree;
+Some Love themselves alone; All this appears
+In Men, who take their Tempers from the Stars.
+¶The Ram, as it becomes the Prince of Stars,
+@margin See Fig. 5, 6, 7, and 8.
+Is his own Council, and Himself he hears;
+He Libra sees, but unsuccessful proves
+In loving Taurus, for in vain he Loves;
+Taurus (for Aries finds but cold returns
+For all those Fires with which he freely burns;
+Nay more, by Treachery all his Love's repaid)
+Sees, Hears the Fishes, and adores the Maid:
+Thus from the Tyrian Pastures lin'd with Jove
+He bore Europa, and still keeps his Love:
+The Twins see Leo, and they hear the Urn
+Pouring out his Streams, but for the Fishes burn.
+The Crab (as Caper adverse in the Skies)
+First makes himself the Object of his Eyes;
+He loves Aquarius Urn, and then repays
+The friendly Goat by hearkning to his Rays.
+The Lion sees the Twins embracing Fires,
+He hears the Centaur, and the Goat admires:
+Mischief the Maid for Sagittarius brews,
+She hears the Scorpion, and the Bull she views.
+But Libra hears her self, her Mind applies
+To following Scorpio, to the Ram her Eyes:
+The Scorpion sees the Fish, the Maid he hears;
+To Leo Sagittarius bends his Ears;
+To young Aquarius he his Eyes resigns,
+His Love prefers the Maid to other Signs.
+The Goat admires, and loves himself alone,
+(For since at Cæsar's Birth Serene he shone;
+What Glory can be greater than his own?
+@doubt "That some might Hear, and some each other See," - the end of "See" and its stop are cut at the right edge; comma assumed
+@doubt "(For since at Cæsar's Birth Serene he shone;" - the parenthesis opens but no closing bracket is printed
+
+@pdf 146 printed ?
+@figure Plate with Fig. 5 (zodiac circle with lines marked "Sees", "pag. 68."), Fig. 6 (zodiac circle with lines marked "Hears", "pag. 68.") and Fig. 7 (two-column table of sign symbols headed "Loves", "pag. 68.")
+
+@pdf 147 printed ?
+@doubt blank page (back of the plate on PDF page 146); no text, no page number
+
+@pdf 148 printed 69
+He hears the Crab: Aquarius hears the Twins,
+And sees the Centaur, and amidst the Signs
+The towring Crab alone his Mind can move,
+And is the only Object of his Love.
+Whilst Pisces to the Bull their Ears apply,
+And view the Scorpion with a longing Eye.
+¶These Powers the Tempers of their Births define,
+Each carries the Affection of his Sign;
+These love to See and love to Hear create,
+And all the Intercourse of Love and Hate:
+Hence some embrace, and some as odly fly
+Each other; Love and Hate, but know not why.
+¶Thus far of single Signs: But Trines engage
+With Trines, and all the Heaven is full of Rage:
+Signs War in Bodies, and in Parties fight,
+As adverse in their Manners, as in Site:
+The Ram, Lion, Centaur joyn'd in Trine oppose
+The Heavenly Scales, and to their Trine are Foes.
+And this on two Accounts; Three Signs to Three
+Shine opposite, and who can hope to see
+Two differing Natures, Man and Beast agree?
+For he that holds the Scales Celestial, bears
+A Humane Shape, a Brute the Lion wears,
+And therefore yields, for Reason's Force controuls
+Brute Strength, and Bodies still submit to Souls.
+The Lion conquer'd to the Skies was thrown,
+And fleecy Aries flead before he shone;
+The Centaur's Forepart still commands the rest,
+So much the Humane Form exceeds the Beast.
+No wonder therefore that with great Success
+The Scales fight Aries, and his Trine oppress.
+¶But this we may in one short rule comprise,
+For view the Signs that fill the round of Skies,
+@doubt "These Powers the Tempers of their Births define," - printed "de-" with the turnover "(fine," set on the next line; joined as "define,"
+
+@pdf 149 printed 70
+And those that are in Humane Forms exprest
+Are conquering Foes to all the shapes of Beast.
+¶But yet their Hate not equally extends,
+Signs have their proper Foes, as well as Friends;
+The Ram's Productions Friendly Leagues refuse
+To all the Fishes, Maid, or Scales produce:
+What Scorpio, Cancer, Pisces, Scales create
+Are Foes to Taurus, and his Births they hate:
+Whilst those Productions that the Twins design
+Are Enemies to Aries, and his Trine.
+Against the Crab and Bull the Goat declares,
+And Virgo too, and Libra feels his Wars:
+Nor shall (could I write curious Verse, my Muse
+To shew her Art in Precepts would refuse;
+I teach an Art, and 'tis by all confest
+Instruction when 'tis plainest than 'tis best:)
+The furious Lion rous'd with desperate Rage
+With fewer Enemies than the Ram engage.
+The double Centaur with his threatning Bow
+Affrights the Maid, the Bull that bends his Brow,
+With Caper, and with Pisces is her Foe.
+O're Libra's Sign a Crowd of Foes prevails,
+The Icy Goat, the Crab which square the Scales,
+With those of Aries Trine consent to hate
+The Scales of Libra, and her Rays rebate.
+Nor doth the Sign of fiery Scorpio find
+Foes less in number, or of better Mind;
+The Urn, Twins, Lion, Bull, the Scales, the Maid
+He frights; and they of him are equally afraid:
+Nor can the Centaur's Bow his Peace defend,
+The Twins, Urn, Virgin force his Sign to bend
+By Nature's Law, nor are the Scales his Friend.
+The same oppress thy Sign with equal Hate
+Contracted Caper, and thy Force rebate.
+@doubt "Instruction when 'tis plainest than 'tis best:)" - printed so; the sense wants "Instruction 'tis when plainest..." or "then 'tis best" (possible misprint, kept)
+
+@pdf 150 printed 71
+Whilst those that are in Brutal Forms exprest
+Afflict the Urn, and all his Trine molest.
+The neighbouring Fish the Urn with Hate pursues,
+And those the Maid, and those the Twins produce.
+And those that own the Centaur's angry Star
+He treats as Foes, and still afflicts with War.
+¶These Rules are true, but somewhat else defines
+The Friendship and the Enmity of Signs:
+Thus Thirds are Foes, for with a squinting Ray
+They view each other, and their Hate convey:
+Signs opposite, whatever place they fill
+Averse to Peace, and are unfriendly still:
+Thus Sevenths their adverse Sevenths are doom'd to loath,
+And Thirds from both, and which are Trines to both:
+Nor is it strange that Trines unfriendly prove
+When Kin to Signs that are averse to Love.
+@margin A short digression concerning Friendship.
+¶So many sorts of differing Signs dispose
+Mens Tempers, and produce such Crowds of Foes;
+Look o're the World, see Force and Fraud increase,
+Rapine in War, and Treachery in Peace;
+But look for Truth and Faith, the Search were vain,
+No Mind is Honest, and no Thoughts are plain:
+What bulky Villanies bestride the Age!
+What Envy pusheth on Mankind to rage!
+Envy not to be dispossest, her Throne
+Is firmly fixt, and all the World's her own:
+Friends kill their Friends, a Husband stabs his Wife,
+Sons sell their Father's and their Mother's Life;
+Bold Atreus feasts, and at the barbarous sight
+The Sun retires, and leaves the World to night.
+Whilst Brothers poyson, with a smiling Face
+They mix the Cup, and kill where they embrace:
+
+@pdf 151 printed 72
+No place is safe, no Temple yields Defence
+Against secret Stabs, or open Violence;
+And many a slaughter'd Priest profanely dies
+On the same Altar with his Sacrifice.
+Those most betray who kindness most pretend,
+And Crowds of Villains skulk behind the Name of Friend.
+The World's infected, Wrong and Fraud prevails,
+Whilst Honesty retires, and Justice fails;
+Nay Laws support those Crimes they checkt before,
+And Executions now affright no more.
+For disagreeing Stars that Men produce,
+Their Tempers fashion, and their own infuse:
+Hence Peace is lost, pure Faith we seldom find,
+Kind Leagues are rare, and then but feebly bind;
+For as the Signs above, so Things below
+Do differing Minds and Inclinations show;
+They form Men's Thoughts, and the obedient Clay
+Takes disagreeing Tempers from their Ray.
+¶Hence 'tis that Friendship is so thinly sown,
+It thrives but ill, nor can it last when grown;
+Rare it's Production: and the World pretends
+To boast but one poor single pair of Friends:
+One Pylades and one Orestes name,
+And you have all the Instances of Fame;
+Once Death was strove for, 'twas a generous Strife,
+Not who should keep, but who should lose a Life
+Was their Dispute, contending to deny
+Each other the great Priviledge to die.
+The Surety fear'd his guilty Friend's return,
+The Guilty Friend did his own Absence mourn;
+Careless of Life, impatient of Delay,
+He broak thro' hindring Friends that choak'd his way,
+
+@pdf 152 printed 73
+And ran to Danger: Here they disagreed,
+One hop'd to free, One fear'd to be so freed.
+¶But now if you would know what Signs dispose
+To Leagues, and Peace, and friendly Thoughts disclose;
+The Ram's bright Births you may securely joyn
+As Friends to the Productions of his Trine:
+But the Ram's Births are more sincerely plain,
+They give more Love than they receive again
+From thine fierce Leo, or than his can show
+That strides thro' Heaven, and draws the Cretan Bow:
+For 'tis a Sign of thoughtless Innocence,
+Expos'd to Harms, unpractis'd in Defence;
+Unus'd to Fraud or Wrong, but gentle, kind,
+And not more soft in Body than in Mind.
+The others carry Fierceness in their Ray,
+Their Nature's bruitish, and intent on Prey;
+Ungrateful still, nor can they long retain
+A sense of Kindness, and unjust for Gain:
+But tho' by Nature these are both enclin'd
+To frequent Quarrels, yet expect to find
+More Force in that which is of double kind,
+Than in the Single Lion: Hence increase
+Some sudden Heats, but intermixt with Peace.
+¶The Bull and Goat are equally inclin'd
+To mutual Friendship, both alike are kind;
+The Bull's Productions love fair Virgo's Race,
+Yet frequent Jarrs disjoin their close Embrace.
+The Scales and Urn one friendly Soul inspire,
+Their Love is setled, and their Faith intire;
+To both their Births the Twins productions prove
+The surest Friends, and meet an equal Love.
+¶The Crab and Scorpion to their Births impart
+A friendly Temper, and an open Heart;
+
+@pdf 153 printed 74
+Yet Scorpio's (Fraud amongst the Stars is found)
+Tho' Friends they seem, yet give a secret Wound.
+¶But those whom Pisces watry Rays create,
+Are constant neither in their Love, nor Hate;
+They change their Minds, now quarrel, now embrace,
+And Treachery lurks behind their fawning Face.
+¶Thus Signs or Love, or Hate: and These bestow
+Their differing Tempers on their Births below.
+@margin The friendly and unfriendly Aspects.
+¶Nor is't enough to know the Signs alone,
+The Planets Stations must be justly known,
+And all Heaven's parts, because the Site and Line
+And Aspect change the Influence of the Sign:
+Thus when Oppos'd the Signs this Influence bear,
+In Trine a different they are known to share,
+In Sextile this, another when in Square.
+And thus the Sky now gives, now takes away
+The Influence, now it points, now blunts the Ray
+Here Hate infects them, when they thence remove;
+They lose that Hate, or change the Rage to Love.
+¶For Signs, or when they rise, or culminate,
+Or set, send down a different sort of Fate.
+¶To Hatred Signs oppos'd in Site incline,
+The Quadrates Kinsmen aid, and Friends the Trine;
+The Reason's obvious: The Celestial Round
+@margin See Fig. 1.
+Observe, there Signs of the same kind are found
+In each fourth place: In each fourth Sign appear
+The several Seasons that command the Year;
+Thus Aries gives the Spring, flat Cancer glows
+With Summer's Heat; the generous Bowl o'reflows
+In Libra, Caper scatters Winter's Snows.
+Besides, by Signs in double Forms exprest
+Each fourth Celestial place is found possest,
+@doubt "Observe, there Signs of the same kind are found": "there" as printed (perhaps for "three"?); kept.
+@doubt "The Influence, now it points, now blunts the Ray": no stop at line end in the print.
+@doubt margin "30." above the side-note "The friendly and unfriendly Aspects." taken as a note number and left out.
+
+@pdf 154 printed 75
+Two Fishes glide; two smiling Boys embrace,
+A double Figure we in Virgo trace,
+The Centaur's double with a single Face.
+Next Simple Signs with their refulgent Stars
+Fill each fourth space, and still are found in Squares.
+Without a Rival Taurus fills his Throne,
+The dreadful Lion shakes his Mane alone,
+Th' unbodied Scorpion no Companion fears,
+And still the Urn a simple Sign appears.
+¶Therefore to each fourth place the Stars assign'd
+In Time agree, in Number, or in Kind;
+This makes them Kindred Signs, and these preside
+O're Kinsmen's Minds, and their Affections guide.
+¶But those four Signs on which the Hinges move
+Belong to Neighbours, and direct their Love.
+¶The other Square with all its Stars attends
+On Guests, Acquaintance, and remoter Friends.
+Thus all the Signs as they are plac't obtain
+Their Rule, and with unequal Vigor reign.
+For tho' the Site and Form of Squares they bear,
+They work not like the other Signs in Square;
+For whilst the Cardinals more Force confess,
+The rest, which we from Number nam'd express
+Double or Simple Signs, still work with less.
+¶The Line extended thro' the larger space
+@margin Trines. See Fig. 1.
+With Trines determines, and makes out their place,
+Presides o're Friends, whose mutual Faiths supply
+The room of Blood, and draw a closer Tie:
+For as it measures a long space, to joyn
+The distant, stretching out from Sign to Sign.
+So those, whom Nature doth in spight remove,
+It brings together; and knits in Bands of Love.
+@doubt "Two Fishes glide": a stray dot before "Two" in the scan, ignored.
+@doubt "On Guests, Acquaintance,": the italic second letter is blurred (c or e); read as "Acquaintance".
+
+@pdf 155 printed 76
+¶And these before the others most commend,
+For tho' the nearest Kinsmen oft pretend
+Deluding Kindness; who deceives a Friend?
+¶No Sign nor Planet serves it self alone,
+Each blends the others Vertues with its own.
+Mixing their Force, and interchang'd they reign,
+Signs Planets bound, and Planets Signs again.
+All this my Muse shall orderly reveal,
+And keep the Method she begun so well;
+She'll sing what Parts the several Signs require,
+In what the Planets spread commanding Fire;
+This must be shown, if in your search for Fate
+The Signs of Love you'd know from those of Hate.
+@margin Dodecatemorion.
+¶Now with expanded Thought go on to know
+A Secret great in Use, tho' small in show;
+For which our scanty Language, poor in words,
+No single fit expressive Term affords,
+But Greek supplies, a Language born to frame
+Fit Words, and show their Reason in the Name.
+¶'Tis Dodecatemorion, thus describ'd—
+Thrice ten Degrees with every Sign contains.
+Let Twelve exhaust, that not one part remains;
+It follows streight that every Twelfth confines
+Two whole, and one half Portion of the Signs:
+These Twelfths in Number, as the Signs, are Twelve,
+And these the wise contriver of the Frame
+Plac't in each Sign, that all may be the same.
+The World may be alike, each Star may guide,
+And every Sign in every Sign preside;
+That all may govern by agreeing Laws,
+And friendly Aids be mutual as their Cause.
+¶And therefore Births, o're which one Sign aspires,
+In Powers are various, different in Desires;
+@doubt "And these before the others most commend,": first line of the page is indented in the print, so marked as a new paragraph.
+@doubt "'Tis Dodecatemorion, thus describ'd—": the print has a long rule after "describ'd" (typed as one dash); note number 27 and margin number 31 left out.
+@doubt "Thrice ten Degrees with every Sign contains.": the stop after "contains" is a faint low dot; read as a period.
+
+@pdf 156 printed 77
+Males follow Females, and from Man deprest
+Weak Nature sinks, and errs into a Beast:
+For all on Signs depend, in which succeed
+The different Twelfths, and vary in the Breed.
+¶Now whose, and how dispos'd, the Muse must sing,
+And draw deep Knowledge from its secret Spring;
+Lest this unknown you should from Truth decline,
+Mistaking the chang'd Influence of the Sign:
+Each Sign's first Twelfths is by its self possest,
+The others shar'd in Order by the rest;
+Each hath its Twelfth, they take their equal Shares,
+(Ambition is a Vice too mean for Stars)
+Thus every Sign hath for its proper Throne
+Two whole, and one half Portion of its own;
+Of other Signs that rowl in order on
+Each takes as much, till all the thirty parts are gone.
+¶But there are many sorts, to find the true
+Wise Nature orders we must all pursue;
+This is her Will: Tho partial Search may fail,
+Yet He's secure of Truth who seeks for All.
+¶For Instance, grant it were thy great Concern
+@margin The Dodecatemoria of the Planets.
+To know the Planet's Twelfths; securely learn;
+I'll shew the Method: As you count the Signs,
+First mark that Sign's Degree where Phœbe shines,
+And views the new-born Child; that multiply
+By Twelve: (because Twelve Signs adorn the Sky)
+Observe the Product, and from thence assign
+To those gay Stars where Phœbe's found to shine
+Thrice ten Degrees: Then go in Order on,
+Assigning Thirty till the Number's done;
+And where the Number ends there fix the Moon:
+@doubt "Each Sign's first Twelfths is by its self possest,": "Twelfths is" as printed.
+@doubt "This is her Will: Tho partial Search may fail,": "Tho" without apostrophe as printed.
+
+@pdf 157 printed 78
+That is her Twelfth. The following Planets lie
+In following Twelfths, and there enjoy the Sky.
+¶Another Method claims my next Essay,
+Another differing from the former way;
+This too I must explain, its Rules impart,
+And fix the subtle Niceties of Art.
+First take the Sun's true place, and that confest,
+Observe the Portion by the Moon possest:
+Count those Degrees the middle Space contains,
+Take all the Thirtys thence, and what remains
+Dividing into Twelfths, from thence assign
+To those gay Stars in which the Moon does shine
+One Twelfth: To Signs that orderly come on
+Apply their Twelfths, till all the Number's done,
+And where the number ends there fix the Moon.
+That is her Twelfth. The following Planets lie
+In following Twelfths, and there enjoy the Sky.
+¶The Task's not done: The Muse must next unfold
+A nicer thing, in fewer Numbers told:
+Which less in show and in extent appears,
+Yet than the Greater more of Force it bears:
+In every Twelfth a Twelfth the Planets claim,
+The Thing is different though we use the Name;
+'Tis thus describ'd. Five half Degrees do lie
+In every Twelfth, Five Planets grace the Sky,
+And every Planet in its proper Course
+One half Degree possessing there exerts its Force.
+¶'Tis useful therefore to observe the Sign,
+And mark the Twelfth in which the Planets shine;
+For where the Planets, as they rowl their Course,
+A Twelfth possess, they there exert their Force.
+¶These must be jointly sung: yet these belong
+To future Thoughts, and claim another Song:
+@doubt "That is her Twelfth. The following Planets lie / In following Twelfths, and there enjoy the Sky.": this couplet is printed twice on the page (lines 1-2 and again after "And where the number ends there fix the Moon."); both kept as printed.
+@doubt "Which less in show and in extent appears,": a small mark between "in" and "show" (hyphen or speck); typed "in show".
+@doubt "In every Twelfth a Twelfth the Planets claim,": note number 30 left out (also note 29 after "First take the").
+
+@pdf 158 printed 79
+'Tis now enough that I have clearly shown
+Things hid before, and made their Uses known;
+Let it suffice, that I have brought the Muse
+Materials proper, and prepar'd for Use:
+When all is ready, let her build the Frame,
+And raise a lasting Monument of Fame:
+The single Elements distinctly known
+Shee sees her Way, and may go safely on;
+And all the Parts describ'd the Verse will roul
+With freer Force, and orderly erect the whole.
+¶For as to Boys at School we first propound
+The Letters, show their Form, and teach their Sound,
+And then go on, instruct them how to Spell,
+And join their Letters in a Syllable;
+Then to frame Words, and thence their Fancies raise,
+To bind these words in Verse, and reach the Bays.
+And as the Boys proceed, they find their past,
+And first Acquirements useful to their last;
+For Precepts without Method got by pain,
+Prove empty, and the labour is in vain:
+So since my Songs Fate's dark Intrigues reherse,
+Their Influence show, and bind the Stars in Verse;
+Since they mount high, and from the Signs above,
+Bring down the God, and open hidden Jove:
+All must be taught, and I must first impart
+The Elements peculiar to this Art;
+That thence, as she proceeds, my labouring Muse
+May draw Materials, and go on to Use.
+¶And as wise Builders, who design a Town,
+First clear the Field, and cut the Forest down,
+And streight new Stars behold as new a Sun:
+@doubt the left edge of the page is lost in the binding: the first letters of most lines are cut ("'Tis", "Shee", "So since", "Bring" etc.); read from the visible remains and from the same letters showing through at the right edge of PDF page 157.
+@doubt "And streight new Stars behold as new a Sun:": third line of a braced triplet that does not fit the sense or rhyme pattern of "Town/down" (the sentence goes on "From Antient Seats" on the next page); typed as printed, possibly a misplaced line in the print.
+@doubt "With freer Force, and orderly erect the whole.": the mark after "whole" is blurred (period with a speck above); read as a period.
+
+@pdf 159 printed 80
+From Antient Seats, and Hospitable Glades
+The Beasts are forc'd, and Birds forsake their Shades.
+Some Stones for Walls, some Marble square for Shrines,
+And suit Materials to their great Designs;
+And when they have provided fit Supplies
+For future Art, the Piles begin to rise;
+Nor doth the interrupted work disgrac't
+By any stop, accuse their foolish haste:
+So I, that raise this mighty Work, must choose
+Materials proper to employ my Muse,
+Bare fit Materials; and not build one part
+'Till all lies ready to compleat the Art;
+Lest whilst my Thoughts the noble work pursue,
+As all Materials lay expos'd to view,
+They start surpriz'd, and stop amaz'd with new.
+¶Be careful then, and with a curious Eye,
+@margin The Celestial Houses.
+Observe the four fixt Hinges of the Sky;
+One constant point their settled place defines,
+Altho' they vary in their moving Signs:
+@margin The Hinges. See Fig. 10.
+¶One fixt i'th' East, where with a gentle Ray
+The Sun views half the Earth on either way,
+And here brings on, and there bears off the Day.
+¶One in the West, from whose declining steep
+The Sun falls head-long, and enjoys the Deep:
+¶The Third in Heaven's high point, where midst the Course
+Bright Phœbus stops, and breaths his weary Horse;
+He stands a while, and with an equal Ray,
+Views East and West, and then drives down the Day.
+¶Oppos'd to this, the Fourth securely lies,
+The immoveable Foundation of the Skies;
+@doubt the right edge is lost in the binding: "their" (Shades), "for" (Shrines), "choose", "midst", "Horse;" and "the" (Day) are partly cut; the final letters and the stop after "Horse" are supplied from the sense.
+@doubt "And when they have provided fit Supplies / For future Art, the Piles begin to rise;": a blot over "Supplies" and "to rise"; read through it.
+@doubt margin "XXXIII." (section/note number) left out, and note number 31 before "four fixt Hinges".
+@doubt "Bare fit Materials; and not build one part": "Bare" as printed (perhaps for "Bear"); the stop after "Materials" looks like a semicolon with an extra speck.
+
+@pdf 160 printed ?
+@figure Inserted plate, no verse: Fig. 8 (table of zodiac signs and the signs they "Hates", marked "pag. 68.") and Fig. 9 (circle of the twelve houses with the four Hinges, quadrants and planets, marked "pag. 80. et 82.").
+
+@pdf 161 printed ?
+@figure Blank back of the inserted plate (Figs. 8 and 9 show through faintly); no text.
+
+@pdf 162 printed 81
+The lowest point, to which with steddy Rein
+The Stars descend, and whence they mount again:
+¶These Points in Fate the greatest Interest claim,
+Because they settle, and support the Frame;
+In these fixt Points were not the Quarters ty'd.
+Oth' Top, oth' Bottom, and on either side,
+The Ball would cleave, the whirls would dissipate
+The agitated parts; and break strong Fate.
+@margin The Medium Cœli.
+¶Now different Powers these several Hinges grace
+And vary with the dignity of Place;
+The chiefest that which on the Top doth lie,
+And with a narrow limit parts the Skye,
+There Glory sits in all her Pomp and state,
+The highest place requires the highest Fate;
+Thence Places, Dignities, Preferments flow,
+And all that Men admire and wish below;
+High Honours, Offices, in Suits success,
+Right to make Laws, and Power to give Peace;
+Thence Scepters, and supreme Command accrue,
+And Power to give them, where Rewards are due.
+@margin The Imum Cœli.
+¶The next, (tho' lowest and contemn'd it lies)
+The fixt, and sure Foundation of the Skies,
+Great in effect, altho' it seems but small;
+It governs Wealth, and Wealth's the stay of all:
+It rules Estates, it shows what Mines contain,
+What secret Treasures we may hope to gain,
+Without this Power the other Fates were vain.
+@margin The Horoscope. or Eastern Point.
+¶As great in Power is that where Beams display
+Their rising luster, and renew the Day;
+The Greek (no other scanty Tongues afford
+A single proper and expressive Word)
+Names this the Horoscope.
+This governs, Life, and this marks out our Parts,
+Our Humours, Manners, Qualities, and Arts;
+@doubt "In these fixt Points were not the Quarters ty'd.": period at line end as printed (the sense runs on).
+@doubt "Names this the Horoscope.": a short half-line in the print, kept as its own line.
+@doubt "Our Humours, Manners,": a black spot between "Humours," and "Manners" (ink speck), ignored.
+@doubt "The next, (tho' lowest and contemn'd it lies)": "contemn'd" as printed; "tho'" has a blurred h.
+
+@pdf 163 printed 82
+This when and where the Birth is born declares,
+And guides the various Vertues of the Stars:
+By this they are settled, and as this defines
+The Birth, enjoys the influence of the Signs.
+@margin The Western Point.
+¶The Last, the Point, whence Stars descending fall,
+And view the lower surface of the Ball;
+This rules the Ends of things, this Point declares
+The Period, and Result of all Affairs;
+This governs Marriage, and on this depends
+Religion, Recreation, Death, and Friends.
+¶These Points considered, Their Powers distinctly seen,
+Observe the Spaces that are plac't between;
+The Points are little, but the Spaces large,
+And every space has a proportion'd Charge.
+@margin The intermediate Spacers.
+¶First then the Space that rising from the East
+Mounts upward, is by Infancy possest,
+There Childhood plays: From thence the Western space
+Gay Youth demands, and fills the second place.
+@margin See Fig. 9.
+Next from the Western Point a space descends,
+Thro' under Heaven, and in the Lowest ends;
+There Manhood, having past the various Maze
+Of Infancy and Youth, compleats its Race:
+To finish this; The space that upward tends,
+And creeping slowly o're the steep Ascends
+To join the Round at East, is made the way
+Of feeble Age and flitting Life's decay.
+¶But more all Signs, whatever Form they bear,
+The several Vertues of their Stations wear;
+With good or hurtful Powers those points their Ray,
+The Places govern, and the Signs obey:
+@doubt running head misprinted "Boook II." (not transcribed).
+@doubt margin "The intermediate Spacers.": "Spacers" as printed (for "Spaces"?).
+@doubt "This governs Marriage": an asterisk note mark after "This" left out; also a blot between "Signs" and "obey" in the last line, ignored.
+@doubt "With good or hurtful Powers those points their Ray,": no verb in the line as printed (sense unclear); typed as printed.
+@doubt "First then the Space": the "r" of "First" is broken in the print.
+
+@pdf 164 printed 83
+They turn the Round, and as they wheel their Course,
+The Place now gives, and now takes off their Force;
+For as the Planets thro' the stations Err,
+Those Places their own Ifluence transfer;
+And force them, whilst within their bounds, to take
+Their ruling Vertues, and their own forsake.
+Hence now they smile, and now severely frown
+With Foreign Influence that Commands their own:
+Here sovereign send, there showr malignant Rays,
+And spread the fatal Venom of their Place.
+¶That station which above the East doth lie,
+@margin The Twelfth and Sixth Houses.
+The Third in order from the middle Sky,
+Is an unhappy Seat; destructive still
+To all Events, and too replete with Ill.
+Nor is this bad alone, the Seat that lies
+Below the Western Hinge oppos'd to this,
+Is like it: Nor doth this that Seat surpass,
+By Vertue of its Dignity of Place,
+@margin See fig 9th.
+As near the nobler Hinge: But both decline,
+From both begin a wretched Round of time,
+Of Labor full, for here you fall, and there you climb.
+@margin The Second and Eighth Houses.
+¶Nor is the World with better stations blest
+Above the West, nor yet below the East,
+That hangs above, this downward seems to bend,
+This in the neighbouring Hinge still fears an end,
+@margin See fig. 9th.
+That unsustain'd is eager to descend.
+Unhappy Seats! Here Typho rules alone
+And fills a dark inhospitable Throne:
+This Typho Earth produc't, when Giants strove
+To Conquer Heaven, and shook the Throne of Jove.
+@doubt "Those Places their own Ifluence transfer;": "Ifluence" (fl ligature, no n) as printed; misprint for "Influence".
+@doubt "The Third in order from the middle Sky,": wide gap inside "fr om" in the print, typed "from".
+@doubt "As near the nobler Hinge: But both decline,": the "u" of "But" is damaged (looks like "Bat"); read "But".
+@doubt margin "The Second and Eighth Houses.": "Second" looks like "Secord" (damaged n); read "Second".
+
+@pdf 165 printed 84
+When Monsters rose, and at a wondrous Birth
+In bigness equal to their Mother Earth,
+Vast Sons broke forth: But Thunder stopt their Course,
+And tumbling Mountains dasht the Rebells Force.
+Typhorus fell: Earth was too weak to save,
+And War and He lay buried in one Grave;
+Yet now he heaves in his Ætnean Tomb,
+And Earth still fears new struglings in her Womb.
+@margin The Eleventh house
+¶That next Heaven's topmost point, which riseth high,
+Almost it's equal in the middle Sky
+With fairer Hopes, and better Fortune blest,
+Erects its Head, and much excells the rest;
+Plac't near the highest Hinge, it riseth higher,
+This Empire's Seat, and almost fills desire:
+It's Title, the exalted Place may claim
+A glorious Patron, and as great a Name,
+Is Happy; Happy, if that word can fill
+The Greek Expression and commend my skill.
+@margin See fig. 9th.
+Here Jove presides in all his Pomp and State,
+And to this ruling Fortune trust thy Fate.
+@margin The fifth House. See fig. 9th.
+¶Oppos'd, and next the bottom of the Ball
+There lies a Seat as wearied with its fall;
+And yet prepar'd, tho' with a world of Pain
+For other Labour, and to mount again:
+About to bear, and destin'd to obey
+The Hinge's Power, submitting to its sway;
+Yet prest not by the World, it gives a Scope
+To haughty Thoughts, and still permits to hope;
+In Greek Demonie: But our scanty Tongue
+Affords no proper word to grace my Song:
+Yet mind this station, it thy Thoughts may claim,
+Observe its Patron, nor forget the Name:
+@doubt running head on this page is only "MANILIUS." (no "Book II."), as printed.
+@doubt "Typhorus fell: Earth was too weak to save,": "Typhorus" as printed (Typhoeus/Typho elsewhere).
+@doubt "Yet prest not by the World, it gives a Scope": the comma after "World" is smudged with a mark above it.
+
+@pdf 166 printed 85
+Tho' troublesome it seems, no toil refuse
+The Labour's great, but equal'd by the Use.
+@margin The third and ninth Houses.
+¶Ith' Ninth, and Third gay strength and health Delight,
+¶Or Sickness arms its venom'd Darts for fight;
+Why Contraries should thus these Seats possess
+'Tis hard to find, but Phœbus aids my guess;
+The mighty Patrons, whom these Seats obey,
+@margin See fig. 9.
+In one determin'd time bear different sway
+And Day succeeds the Night, and Night the Day.
+@margin The ninth House.
+¶That Seat which next the Highest Hinge doth lie
+The first declining from the middle Sky
+The Sun possesses: From his Rays we draw
+Our state of Health, He gives our Bodies Law:
+Its Title God.
+@margin The third House.
+¶Oppos'd to this, which first begins to rise
+From Heaven's low bottom, and brings up the Skies,
+A Seat appears just tipt with Light, and guides
+The Starry Night, in this the Moon presides.
+The Moon that sees her Brother's adverse Ray,
+That looks up to him as he guides the Day.
+And imitates his Influence the wrong way:
+She rules our Bodies, but her Face derives
+Moist rotting Powers, and wastes the Health He gives.
+It's Title Goddess: But how mean these words
+Compar'd with those, expressive Greece affords?
+@margin The tenth House. See fig. 9.
+¶But as for Heaven's high top, the utmost point
+Of Rising, and beginning of Descent,
+Where 'twixt the Eastern rise, and Western fall
+Jove hangs the Beam at which He weighs the Ball;
+@doubt "Or Sickness arms its venom'd Darts for fight;": indented like a paragraph start although the sentence runs on from the line above; marked ¶ as printed, may be a setting slip.
+@doubt "Its Title God.": a short half-line as printed; the "G" of "God" is faint.
+@doubt "That looks up to him as he guides the Day.": period at line end inside the braced triplet, as printed.
+@doubt running head on this page is only "MANILIUS." (no "Book II.").
+
+@pdf 167 printed 86
+This Venus graceth, here she seats her Throne,
+And in the World's high Face erects her own;
+That Face, whose awful force Mankind admires,
+And yields Obedience to her pleasing Fires:
+Her Charge is Marriage, for what else can prove
+The Office of the beauteous Queen of Love?
+Pleasure's her aim, yet she forgets her Ease,
+And puts on Providence on design to please.
+Fortune's the station's Name; observe the Place;
+My Muse grows weary, and contracts her pace,
+Refusing to expatiate in her Race.
+@margin The fourth House.
+¶But now go on, the lowest point of all
+The fixt Foundation of the solid Ball,
+Which looking upward, sees the circling Light,
+And lies it self immerst in deepest Night,
+@margin See fig. 9.
+Is Saturn's Seat; tho' once he rul'd above,
+Enjoy'd that Power, and fill'd the Throne of Jove;
+But thence thrown down, he makes his last retreat
+To this low place, and fills this humble Seat:
+Himself a Father, He pretends to bear
+Respect to Fathers, and makes Age his care:
+This only station double Cares enlarge,
+For Sons and Fathers Fortune are its charge:
+Severe and thrifty; This the Greeks proclaim
+Demonium, its power expressing in its Name.
+@margin The first House.
+¶Now turn thine Eye, and view the Eastern Plain,
+The space whence Stars renew their Course again;
+Where moistned Phæbus from the Floods retires,
+Climbs up, and shakes the Water from his Fires,
+Then gathers Beauties, whose enlivening Heat
+@margin See fig. 9.
+First strike thee, Mercury, and refresh thy Seat.
+O happy Seat, on whom the Art that sways
+O're Heaven it self, bestows its Authors rays!
+@doubt "Where moistned Phæbus from the Floods retires,": the ligature looks like æ here ("Phæbus"), not œ as elsewhere; typed æ as seen.
+@doubt "To this low place, and fills this humble Seat:": the stop is blurred (colon or period with a speck); read as colon.
+@doubt "O happy Seat, on whom the Art that sways": "on" is broken in the print ("o:i"); note number 32 after "its" left out.
+@doubt "The fixt Foundation of the solid Ball,": "Ball" is damaged ("Bıll"); read "Ball".
+
+@pdf 168 printed 87
+The Fates of Children this is doom'd to bear,
+And all the Hopes of Parents are its care.
+@margin The seventh House.
+¶One Seat remains, from whose declining steep,
+The Stars fall headlong, and enjoy the Deep,
+Which turns the World, and now can only trace
+The back of Phœbus, that once view'd his Face:
+No wonder Nature doth this Seat bequeath
+To Pluto, and inexorable Death;
+For here the Day expires, this draws the light
+From all the World, and buries Day in Night,
+Nor is this all its care, on this depends,
+Faith, solid Constancy, and Friends,
+So great that Place's power, which waste the Ray,
+Which takes in Phœbus, and puts out the Day.
+¶The stations these, to which in constant Course
+The Stars arriving give and take new Force,
+Where Planets touching as they wheel their round,
+Mix foreign Powers, and with their own confound:
+Admitted once they make the Seat their own,
+And turn Usurpers in another's Throne.
+¶But this, if Fate my Life and Health prolong,
+Shall make the subject of a future Song:
+Now ends the Book, which hath describ'd at large
+The Heavenly Houses, Guardians, and their Charge;
+For which the Masters of the Art have found
+A proper Name, but of a foreign Sound;
+'Tis Octotopos.
+With mighty labour I these Rules prepare,
+Forgetting Pleasure, and possest with Care:
+So hard it is in numerous Verse to close
+Unwieldy Words, and smooth uneven Prose.
+@end The End of the Second Book.
+@doubt "Faith, solid Constancy, and Friends,": a short (eight-syllable) line as printed; nothing seems lost.
+@doubt "Which takes in Phœbus, and puts out the Day.": the ligature in "Phœbus" is blurred (œ or æ); read œ as in the line above.
+@doubt "Mix foreign Powers, and with their own confound:": stop blurred (a dot with a speck above); read as colon.
+@doubt "'Tis Octotopos.": a short half-line as printed; the word is blotted ("Octotopos" with a mark over the o), read "Octotopos" (Creech's form of the Greek name).
+@doubt "Shall make the subject of a future Song:": note number (32 or 33, blurred) before "subject" left out.
+
+@pdf 169 printed 88
+@notes
+

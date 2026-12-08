@@ -102,6 +102,8 @@
     { "id": "argonautica", "name": "The Argonautica", "versification": "argonautica" },
     { "id": "apollodorus", "name": "Apollodorus, The Library", "versification": "apollodorus" },
     { "id": "pausanias", "name": "Pausanias, Description of Greece", "versification": "pausanias" },
+    { "id": "astronomica", "name": "Manilius, Astronomica", "versification": "astronomica" },
+    { "id": "ptolemy-catalogue", "name": "Ptolemy's Catalogue of Stars", "versification": "ptolemy-catalogue" },
     { "id": "contes-et-legendes", "name": "Contes et légendes", "versification": "contes-et-legendes" },
     { "id": "seneca-morals", "name": "Seneca's Morals", "versification": "seneca-morals" },
     { "id": "montaigne", "name": "Essays of Montaigne", "versification": "montaigne" },
@@ -1647,6 +1649,38 @@
       "sourceUrl": "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0525",
       "licensed": false,
       "versification": "pausanias"
+    },
+    {
+      "id": "creech-man",
+      "work": "astronomica",
+      "abbr": "Creech",
+      "name": "Manilius, The Five Books (Thomas Creech, 1697)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1697,
+      "translator": "Thomas Creech",
+      "license": "Public Domain",
+      "attribution": "The Five Books of M. Manilius, containing a system of the ancient astronomy and astrology, translated into English verse by Thomas Creech (London: Jacob Tonson, 1697), public domain; typed page by page from the archive.org scan of an Early English Books copy and checked line by line against its OCR. Spelling, capitals and punctuation as printed (long s shown as s); letters lost in the binding are supplied in [brackets] at eight places. Creech's preface, arguments, side-notes and notes are left out.",
+      "sourceUrl": "https://archive.org/details/bim_early-english-books-1641-1700_the-five-books-of-m-man_manilius-marcus_1697",
+      "licensed": false,
+      "versification": "astronomica"
+    },
+    {
+      "id": "peters-knobel",
+      "work": "ptolemy-catalogue",
+      "abbr": "Peters & Knobel",
+      "name": "Ptolemy's Catalogue of Stars (Peters & Knobel, 1915)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1915,
+      "translator": "C. H. F. Peters and E. B. Knobel (eds.)",
+      "license": "Public Domain",
+      "attribution": "Ptolemy's Catalogue of Stars: a revision of the Almagest, by C. H. F. Peters and E. B. Knobel (Washington: Carnegie Institution, 1915), public domain. Catalogue I only: its 1,028 entries in Baily's numbering (Ptolemy counts 1,022 stars; a few shared stars are listed under both figures), with the Latin description, modern identification, longitude, latitude and magnitude, typed from the page images of the archive.org scan of Cornell's copy and checked against them. The zodiac sign and latitude sign, printed only where they change, are carried down to every star; an asterisk marks a value where Peters and Knobel depart from Baily.",
+      "sourceUrl": "https://archive.org/details/cu31924012300491",
+      "licensed": false,
+      "versification": "ptolemy-catalogue"
     },
     {
       "id": "hills-cano",
@@ -4387,6 +4421,14 @@
           "items": [
             { "id": "metamorphoses", "name": "Metamorphoses (Books I–VII)", "work": "metamorphoses", "chapters": 7, "chapterName": "Metamorphoses" },
             { "id": "metamorphoses-2", "name": "Metamorphoses (Books VIII–XV)", "work": "metamorphoses", "chapters": 8, "chapterName": "Metamorphoses II" }
+          ]
+        },
+        {
+          "id": "manilius",
+          "name": "Manilius",
+          "layer": "scripture",
+          "items": [
+            { "id": "astronomica", "name": "Manilius, Astronomica (Creech's verse)", "work": "astronomica", "chapters": 5, "chapterName": "Astronomica" }
           ]
         },
         {

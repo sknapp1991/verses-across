@@ -181,6 +181,8 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   argonautica: ["seaton-arg"],
   apollodorus: ["frazer-apd"],
   pausanias: ["jones-paus"],
+  astronomica: ["creech-man"],
+  "ptolemy-catalogue": ["peters-knobel"],
   "seneca-morals": ["lestrange"],
   montaigne: ["cotton"],
   pensees: ["trotter"],

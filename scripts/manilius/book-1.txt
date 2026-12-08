@@ -1,0 +1,1353 @@
+@pdf 72 printed 1
+@heading The First Book.
+@arg After a short Account of his Design, and a complemental Address to Augustus, he begins, 1. With the Rise and Progress of Astronomy, and other Arts: 2. Discourseth of the several Opinions concerning the Beginning of the World: 3. Describes the Order of it: 4. Proves the Earth to be the Centre of the World: 5. Proves it to be round: 6. Asserts the Soul of the World: 7. Reckons up the Signs of the Zodiack: 8. Describes the Axis: 9. The Northern Constellations; 10. The Constellations between the Tropicks and the South-pole: 11. Explains the Figures of the Constellations: 12. Asserts Providence against Epicurus: 13. Discovers the Bigness of the World: 14. Treats of the movable and immovable Circles: 15. Makes a long description of the Milky-way: 16. Reckons up the Planets: 17. Discourseth of Comets and Meteors, and concludes that they presage.
+@doubt "9. The Northern Constellations;" the mark after Constellations is faint: semicolon (lower dot has a small tail) or colon like the others.
+@doubt Above "The First Book." the page has a large title "MANILIUS." (with page number "(1)" in parentheses); not typed as a heading.
+
+@pdf 73 printed 2
+@margin The Subject of the Poem.
+¶Stars conscious of our Fates and Arts Divine,
+The wondrous work of Heaven's first wise design,
+In numerous Verse I boldly first inclose;
+Too high a Subject, and too great for Prose.
+At what the Ancients with a wild amaze
+And ignorant wonder were content to gaze,
+My Verse brings down from Heav'n, design'd to show
+Celestial secrets to the World below:
+What yet the Muses Groves ne'er heard, I sing,
+And bring unusual offerings to their spring.
+@margin The Invocation.
+¶Rome's Prince and Father, Thou whose wide command
+With awfull sway is stretcht o'er Sea and Land,
+Who dost deserve that Heaven thy Love bestow'd
+On thy great Father, Thou thy self a God,
+Now give me Courage, make my Fancy strong,
+And yield me vigour for so great a Song.
+¶Nor doth the World this curious search refuse,
+It kindly courts the daring of my Muse,
+And will be known; whilst You serenely reign,
+Instruct our Labour, and reward our Pain.
+¶Wings raise my Feet, I'm pleas'd to mount on high,
+Trace all the Mazes of the liquid Sky,
+Their various turnings, and their whirls declare,
+And live in the vast regions of the Air:
+I'll know the Stars, which yet alone to gain
+Is knowledge mean, unequal to the Pain;
+For doubts resolv'd it no delight affords,
+But fills soft empty heads with ratling words:
+I'll search the Depths, the most remote recess,
+And flying Nature to Confession press;
+
+@pdf 74 printed 3
+I'll find what Sign and Constellation rule,
+And make the difference 'twixt the Wise and Fool;
+My Verse shall sing what various Aspect reigns
+When Kings are doom'd to Crowns and Slaves to Chains.
+I'll turn Fate's Books, there reade proud Parthia's doom,
+And see the sure Eternity of Rome.
+@margin The Difficulty.
+¶Two Temples rais'd with sacred Incense shine,
+I bow at Nature's and the Muses shrine;
+Both aids I need, for double Cares do throng,
+And fill my Thought; the Subject and the Song:
+And whilst I'm bound to Verse with Orbs immense
+The World rouls round me, and distracts my sense;
+Vast is my Theme, yet unconceiv'd, and brings
+Untoward words scarce loosned from the Things.
+¶Who first below these wondrous secrets knew?
+Who stole that knowledge which the World withdrew?
+Whose soaring mind those Airy mazes trod
+And spight of Heaven desir'd to seem a God!
+Open the Skies, and teach how Stars obey,
+And run their race as Nature marks the way,
+Their Power and Influence, what directs their Course
+What whirls them round, and what confines their force.
+@margin I. The Rise and Progress of Astronomy.
+¶First Mercury disclos'd these mysteries,
+By Him we view the Inside of the Skies,
+And know the Stars, and now Mankind admires
+The Power, not onely Lustre of their Fires:
+By Him all know how great, how just and wise,
+And good is the Contriver of the Skies;
+At whose Command the Stars in order met,
+Who times appointed when to rise and set;
+That Heaven's great secrets may lie hid no more,
+And Man instructed gratefully Adore.
+@doubt "By Him all know how great, how just and wise," the mark after "great" is faint and low: probably a comma, could be a period.
+@doubt "Their Power and Influence, what directs their Course" has no punctuation after "Course" in the print (turnover "Course" set alone on the next line).
+
+@pdf 75 printed 4
+¶Nature disclos'd her self, and from her Springs
+Pure streams deriv'd o'erflow'd the Minds of Kings,
+Kings next to Heaven, who o'er the East did sway,
+Where swift Euphrates cuts his rapid way,
+Where Nile o'erflows, and whence the Whirl restores
+The Day to Us, and passing burns the Moors.
+¶And next o'er Priests, whose constant Cares employd
+In publick service did obleige the God,
+His Presence did their holy minds inspire
+With sacred flames, and rais'd their fancies higher,
+Till by degrees to due perfection wrought
+He made himself the Object of their thought:
+¶Such were those wondrous Men who first from far
+Lookt up, and saw Fates hanging at each Star:
+Their thoughts extended did at once comprise
+Ten thousand revolutions of the Skies,
+They markt the Influence, and observ'd the Power
+Of every Sign, and every fatal Hour;
+What Tempers they bestow'd, what Fortunes gave,
+And who was doom'd a King, who born a Slave;
+How Aspects vary, and their change creates,
+Though little, great variety in Fates.
+¶Thus when the Stars their mighty Round had run,
+And all were fixt whence first their Race begun,
+What Hints Experience did to search impart
+They join'd, and Observation grew to Art;
+Thus Rules were fram'd, for by Example shown
+They knew what would be, from what had been done;
+They saw the Stars their constant Round maintain,
+Perform their Course, and then return again;
+They on their Aspects saw the Fates attend,
+Their change on their Variety depend;
+@doubt "Where swift Euphrates cuts his rapid way," / "Where Nile o'erflows, and whence the Whirl restores": "re-" ends the Nile line and "(stores" is set on the Euphrates line above it; joined as "restores". Likewise "em-" / "(ployd" (set on the "Moors" line above) joined as "employd" (no apostrophe in the print). Note number "2" before "Nile" dropped.
+
+@pdf 76 printed 5
+And thence they fixt unalterable Laws,
+Settling the same Effect on the same Cause.
+¶Before that time Life was an artless State
+Of Reason void, and thoughtless in debate:
+Nature lay hid in deepest Night below,
+None knew her wonders, and none car'd to know:
+Upward men look, they saw the circling light,
+Pleas'd with the Fires, and wondred at the sight:
+The Sun, when Night came on, withdrawn, they griev'd,
+As dead, and joy'd next Morn when He reviv'd;
+But why the Nights grow long or short, the Day
+Is chang'd, and the Shades vary with the Ray,
+Shorter at his approach, and longer grown
+At his remove, the Causes were unknown:
+For Wit lay unimprov'd, the desart plains
+Were unmanur'd, nor fed the idle Swains:
+Ev'n Gold dwelt safe in Hills, and none resign'd
+Their lives to Seas or wishes to the Wind;
+Confin'd their search, they knew themselves alone;
+And thought that onely worthy to be known:
+But when long time the Wretches thoughts refin'd,
+When Want had set an edge upon their Mind;
+When Men encreast, and Want did boldly press,
+And forc'd them to be witty for redress;
+Then various Cares their working thoughts employ'd,
+And that which each invented all enjoy'd.
+¶Then Corn first grew, then Fruit enricht the grounds,
+And barbarous noise was first confin'd to sounds:
+Through Seas unknown the Sailer then was hurl'd,
+And gainfull Traffick joyn'd the distant World:
+Then Arts of War were found, and Arts of Peace,
+For Use is always fruitfull in encrease.
+
+@pdf 77 printed 6
+New hints from settled Arts Experience gains,
+Instructs our Labour, and rewards our Pains:
+Thus into many Streams one Spring divides,
+And through the Valleys rouls refreshing Tides.
+But these were little things compar'd, they knew
+The voice of Birds, in Entrails Fates could view;
+Burst Snakes with charms, and in a Bullock's bloud,
+See Rage appeas'd, or fear an angry God.
+They call'd up Ghosts, mov'd deepest Hell, the Sun
+Could stop, and force a Night upon his Noon;
+Then make him rise at Night, for all submit
+To constant Industry, and piercing Wit.
+Nor stopt they here, unwearied Industry
+Rose boldly up and mounted through the Sky,
+Saw all that could be seen, view'd Nature's Laws,
+And young Effects still lying in their Cause.
+What wings the Lightning, why from watry Clouds
+The Thunder breaks, and roars the wrath of Gods.
+What raiseth Storms, what makes the Winds to blow,
+Why Summer's Hail's more stiff than Winter's Snow:
+What fires Earth's Entrails, what doth shake the Ball,
+Why Tempests rattle, and why Rain doth fall:
+All this she view'd, and did their modes explain,
+And taught us to admire no more in vain.
+Heaven was disarm'd, mad Whirlwinds rul'd above,
+And Clouds and Vapors thundred instead of Jove.
+¶These things explain'd, their hidden Causes known,
+The Mind grew strong, and ventur'd boldly on;
+For rais'd so high, from that convenient rise
+She took her flight, and quickly reacht the Skies;
+To every Constellation Shapes and Names
+Assign'd, and markt them out their proper frames;
+
+@pdf 78 printed 7
+Then view'd their Course, and saw the Orbs were mov'd
+As Heaven did guide, and as the World approv'd;
+That Chance was baffled whilst their Whirls create
+The interchang'd Variety of Fate.
+¶This is my Theme, ne'er yet in Numbers wrought,
+Assist me, Fortune, and improve my thought;
+Equal my Mind to my vast task; prolong
+My life in ease, smooth as my flowing Song;
+That while my Muse is working o'er the Heap,
+And forms this Chaos to a pleasing shape,
+I may with equal care, and equal heat,
+Declare the Little and disclose the Great.
+¶But now since Fate and Verse do joyntly flow
+From Heaven, and both rule equally below.
+First let my Muse whole Nature's Face design,
+Its Figure draw, and finish every Line.
+@margin II. Different Opinions about the beginning of the World.
+Whether from Seed it ne'er began to be,
+Secure from Fate, and from Corruption free;
+Knew no Beginning, and no Ending fears,
+But was, and will be, as it now appears.
+Or huddled Chaos by a wondrous Birth
+Archt the vast Sky and fixt the solid Earth;
+And when this shining World once rais'd its Head
+To Shades Infernal banisht Darkness fled.
+Or whether unseen Atoms blindly thrown
+Compos'd it, and as Years whirle nimbly on,
+It must dissolve, and as it first was wrought
+From almost Nothing, fall to almost Nought.
+Or rose from working Fire's enlivening Rays,
+Which form Heaven's Eyes, and live in every Mass,
+In Thunder roar, and in the Lightning blaze.
+@doubt The last three lines ("Or rose from working Fire's enlivening Rays," / "Which form Heaven's Eyes, and live in every Mass," / "In Thunder roar, and in the Lightning blaze.") are marked in the print with a triplet brace at the right; brace not typed. "Mass" does not rhyme with "Rays"/"blaze" (as printed).
+@doubt "This is my Theme" is preceded by an extra blank space in the print (larger gap than usual) as well as the indent.
+@doubt "From Heaven, and both rule equally below." ends with a period in the print where a comma might be expected; kept as printed.
+
+@pdf 79 printed 8
+Or whether Water which combines the Frame
+Compos'd, and keeps it from the loosning Flame.
+Or whether Water, Air, and Flame and Earth
+Knew no beginning, no first seeds of Birth;
+But first in Being from themselves arose,
+And as four Members the vast God compose;
+In which Thin, Thick, Hot, Cold, and Moist and Dry,
+For mutual Actions mutual parts supply.
+From whose agreeing disagreement springs,
+The numerous odd Variety of Things.
+These Qualities to act provoke the Seed,
+Make Vital Elements and Bodies breed.
+@margin III. The Order of the Frame.
+¶What 'twas at first, and whence the All began
+Is doubted, and the Doubt too deep for Man;
+And let it be, but whencesoe'er it came
+Its Face is certain, 'tis an order'd Frame.
+Upward the Flame on active Pinions fled,
+To Heaven's high Arch it rais'd its shining Head,
+There stopt as weary grown, and round the Frame
+For Nature's Bullwark roll'd a Wall of Flame.
+Then liquid Air spread through the empty space
+Less light and active took the second place.
+But next the Flame the lightest parts aspire
+To waste themselves, and feed the greedy Fire.
+The heavyer Water makes an humbler Claim,
+And lies the third in order in the Frame;
+That Vapours rising may, like Seed, repair
+What Fire destroys, and feed decaying Air:
+Weight sank round Earth to the remotest place,
+And floating Sand in clinging Mud's embrace
+Stuck fast, whilst Seas squeez'd out flow'd o'er the Mass:
+As those grew limpid, and diffus'd the Waves,
+Through spacious Hollows and descending Caves
+@doubt "Weight sank round Earth to the remotest place," / "And floating Sand in clinging Mud's embrace" / "Stuck fast, whilst Seas squeez'd out flow'd o'er the Mass:" carry a triplet brace in the print (not typed).
+@doubt "The numerous odd Variety of Things." a dot-like speck after "of" (taken as a blemish, not punctuation).
+
+@pdf 80 printed 9
+Rocks started forth, their Heads the Mountains rear'd,
+And Earth surrounded by the Floud appear'd.
+Lowest of all, and in the midst it lies
+Compass'd by Seas, and cover'd by the Skies.
+The Place doth fix it, for still rising higher
+The other Elements equally retire,
+And that by falling stops its farther fall,
+And hangs the midst and lowest of them all,
+Its parts to one fixt point press jointly down,
+And meet, and stop each other from moving on.
+@margin IV. The Earth lies in the midst of the World.
+¶For did not Earth hang midst the airy space,
+How could the Sun perform his constant race?
+Drive on the Day, fall headlong down the West,
+Force up the Stars, and rise again at East?
+How could the Moon her usual Round maintain,
+Rise, set, and rise near the same point again?
+Or He that leads the Stars at Night return
+To East again, and usher forth the Morn?
+But since Earth did not to a Bottom fall,
+But hangs, and yielding Air surrounds the Ball,
+The way is open, and no stop to force
+The Stars return, or to impede their course.
+¶For who can think that when the Sun doth rise
+He's born anew, or when He sets He dies?
+That when one Day He hath display'd his Light
+His Race is finisht, and goes out at Night?
+Since He the same doth every Morn appear,
+And as He drives a Day He whirls a Year.
+From the same East He comes with equal pace,
+To the same West He still directs his Race;
+And not one Change is seen in Nature's Face.
+The same Moon shines, and at a certain Day,
+Her light encreases, and Her Horns decay.
+@doubt "From the same East He comes with equal pace," / "To the same West He still directs his Race;" / "And not one Change is seen in Nature's Face." carry a triplet brace in the print (not typed).
+
+@pdf 81 printed 10
+The track she made Nature doth still pursue,
+Nor like a Novice wanders in a new.
+Phœbus still warms those signs where first he shone,
+And Day goes round with one eternal Sun.
+Thus prov'd: because by just Degrees the Hours
+In different Countries are the same with Ours.
+The Eastern Nations view the rising Fires
+Whilst Night shades us, and lazily retires.
+And as to distant West we nimbly run,
+That still removes, nor can we reach the Sun.
+No East begins, no West his race doth bound,
+But he drives on in one continued Round.
+¶Nor is it wondrous that one single Ball
+Should hang, since 'tis the Nature of the All.
+No prop supports, but as their motions prove,
+The whole World hangs, and all that whirls above.
+¶The Sun doth drive his Race through yielding Skies,
+Wheel round the liquid Bound, and set and rise.
+Through Æther, Moon and Stars direct their Race,
+Like these Earth unsupported keeps its place,
+Though no fixt Bottom props the weighty Mass.
+@margin V. The Earth is round.
+¶Well then, the Earth hangs midst the yielding Air
+Not stretcht into a Plain, but every where
+It rises and declines into a Sphere.
+¶In other Parts this Figure Nature drew,
+The Sun and Stars, if we exactly view,
+Seem round, the Moon is vary'd every Night,
+Nor with an equal Face receives her Brother's Light.
+This proves her round since different rays adorn,
+Now shape, now bend, now fill her borrow'd Horn.
+¶This Form's Eternal and may justly claim
+A Godlike Nature, all its parts the same;
+@doubt Two triplets carry a brace in the print (not typed): "Through Æther, Moon and Stars direct their Race," / "Like these Earth unsupported keeps its place," / "Though no fixt Bottom props the weighty Mass." and "Well then, the Earth hangs midst the yielding Air" / "Not stretcht into a Plain, but every where" / "It rises and declines into a Sphere." ("Air" is a turnover set on the "Not stretcht" line).
+
+@pdf 82 printed 11
+Alike and equal to its self 'tis found,
+No End's and no Beginning in a Round.
+Nought can molest its Being nought controul,
+And this enobles and confines the Whole.
+@margin First Argument.
+Hence every Countrey sees not every Sign,
+What Sailer views the bright Canopus shine
+O'er Egypt's Shores, and when its Rays appear
+Who sees the little Circles of the Bear?
+For Earth still rising to a Round denies,
+A larger Scene, and bounds our feeble Eyes.
+@margin Second Argument.
+¶This Truth the Moon confirms when deep in Night
+Earth interposes, and diverts her Light,
+She doth not all the World at once surprize,
+But now seems dark to these, now other Eyes.
+The Eastern Parts first view her darkned Face,
+Then o'er the South she rolls her broken Rays;
+And then still prest by the obscuring shade,
+She hears the Western Brass resounding to her Aid.
+¶Now if the Earth were flat the darkned Moon
+Would seem to all Eclypst as well as one.
+At once presenting to the common view
+Her gloomy looks, and prove this fancy true.
+But since its Figure's round, dim Cynthia's beams
+By just degrees must visit the Extremes;
+Not all at once; she must divide the Skies,
+And while she sets to some, to others rise.
+For in the mighty Concave whirl'd above
+She rising must, and must declining move;
+Now climb this rising, and her Glories show,
+Then sink again, and scatter Beams below.
+This proves (nor shall the subtlest Wits escape
+These twining Reasons) the disputed Shape.
+¶By various Animals this Globe's possest,
+The Common House of Man, of Bird, and Beast;
+@doubt "Then o'er the South she rolls her broken Rays;" the "h" of "her" is broken/faint in the print.
+
+@pdf 83 printed 12
+The Northern parts rise high, the Southern fall
+Beneath our Fee, the Adverse of the Ball.
+Yet as it lies its surface seems a Flat,
+Though false, its bigness doth improve the Cheat,
+And take the Roundness off, though every where
+It riseth and declines into a Sphere.
+¶Hence when with setting Beams the Sun withdrawn
+Beholds our East, they see the Morning dawn;
+And when their Toils He with his Light restores,
+Sleep sits on Us, and gently easeth Ours.
+@margin VI. God the Soul of the World.
+¶The Sea runs round, and with its circling Waves
+The Floud at once divides, and joyns the Halves.
+¶To this vast Frame in which four parts conspire
+Of different form, Air, Water, Earth and Fire,
+United God the World's Almighty Soul
+By secret methods rules and guides the Whole;
+By unseen passes He himself conveys
+Through all the Mass, and every part obeys.
+To proper Patients He kind Agents brings
+In various Leagues binds disagreeing Things.
+Makes some Powers act, and some receive their Force;
+And thus whilst Nature keeps her Vital Course,
+Though different Powers the several Things divide,
+The World seems One, and all its parts ally'd.
+@margin VII. The Signs of the Zodiack.
+¶Now Constellations, Muse, and Signs rehearse,
+In order, let them sparkle in thy Verse.
+Those which obliquely bound the burning Zone,
+And bear the Summer and the Winter Sun,
+Those first: then those which roll a different way
+From West: nor Heaven's Diurnal whirl obey:
+Which Nights serene disclose, and which create
+The steddy Rules, and fix the Laws of Fate.
+@doubt "Beneath our Fee, the Adverse of the Ball." the print reads "Fee" (misprint for "Feet"?); kept as printed.
+@doubt "Hence when with setting Beams the Sun withdrawn": "with-" ends the line and "(drawn" is set on the "Sphere." line above it; joined as "withdrawn".
+
+@pdf 84 printed 13
+¶First Aries, glorious in his Golden Wool,
+Looks back, and wonders at the mighty Bull,
+Whose back-parts first appear: He bending lies
+With threatning Head, and calls the Twins to rise,
+They clasp for fear, and mutually embrace;
+And next the Twins with an unsteady pace
+Bright Cancer rolls: Then Leo shakes his Mane:
+And following Virgo calms his Rage again:
+Then Day and Night are weigh'd in Libra's Scales,
+Equal a while, at last the Night prevails,
+And longer grown the heavyer Scale inclines
+And draws bright Scorpio from the Winter Signs:
+Him Centaur follows with an aiming Eye
+His Bow full drawn and ready to let fly:
+Next narrow Horns the twisted Caper shows,
+And from Aquarius Urn a floud o'erflows.
+Near their lov'd Waves cold Pisces take their Seat,
+With Aries joyn and make the Round compleat.
+@margin VIII. The Axis.
+¶Now view the point where turn the shining Bears,
+And from their height look down on other Stars.
+Which never set but onely change their Sites
+To the same point; and whirl the meaner Lights;
+Thither the Axis runs, whose adverse Poles
+Bears the poiz'd World, and Heaven about it rolls;
+No solid substance that the weight might bear
+But an imagin'd Line stretcht through the Air;
+Begun from either Pole the Line extends
+Earth's Centre through, and in the other ends.
+For since the frame turns round, that fancy'd Line
+Which cuts the middle, too minutely thin
+By turning round it self to measure space,
+But still confin'd to one imagin'd place,
+@doubt Margin "The Axis." the stop after "Axis" is faint (comma or period).
+
+@pdf 85 printed 14
+Is call'd the Axis; cause unapt to move
+It sees Stars whirl, the shining Planets rove,
+And swiftly measure the vast space above.
+@margin IX. The great Bear.
+¶Fixt near the Pole appear those friendly Stars
+Well known to wretched greedy Mariners;
+Which guide their Sails, and which direct their Oars,
+When mad for gain they fly to foreign Shores.
+(Whilst Heaven it self befriends their Avarice,
+What Pleas may wretched Mortals make for Vice?)
+Seven equal Stars adorn the greater Bear,
+Which measure larger Circles of the Sphere,
+And teach the Grecian Sailers how to steer.
+@margin The little Bear.
+The smaller Bear, though less in size and light
+In narrower Circles she commands the Night,
+Yet Tyre prefers, for through the Ocean tost
+They sail by her and find the foreign Coast;
+These stand not front to front, but each doth view
+The others Tayl, pursu'd as they pursne.
+@margin The Serpent.
+¶Betwixt and round these two the Serpent twines,
+At once divides, and to their place confines;
+Secure from meeting they're distinctly roll'd,
+Nor leave their Seats, and pass the dreadfull fold:
+These keep the Vertex, but betwixt the Bear
+And shining Zodiack where the Planets Err,
+A Thousand Figur'd Constellations roll,
+Some near the Zodiack, some plac'd near the Pole:
+Whose differing Powers by tempering Skies combin'd
+Make Seasons fruitfull, and refresh Mankind.
+@margin Hercules.
+¶First near the North, as conscious of his shame
+A Constellation kneels without a Name;
+@margin Bootes.
+And next Bootes comes, whose order'd Beams
+Present a Figure driving of his Teams.
+Below his Girdle, near his Knees, He bears
+@margin Arcturus.
+The bright Arcturus, fairest of the Stars.
+@doubt "The others Tayl, pursu'd as they pursne." the print reads "pursne" (turned/wrong letter for "pursue"); kept as printed.
+@doubt Two triplets carry a brace in the print (not typed): "Is call'd the Axis; ... above." (first three lines) and "Seven equal Stars adorn the greater Bear," / "Which measure larger Circles of the Sphere," / "And teach the Grecian Sailers how to steer."
+@doubt "Is call'd the Axis; cause unapt to move" a stray mark sits beside the semicolon after "Axis".
+
+@pdf 86 printed 15
+@margin The Crown.
+Behind his Back the radiant Crown is view'd,
+And shines with Stars of different magnitude;
+One plac'd i'th' front above the rest displays
+A vigorous light, and darts surprizing rays.
+This shone since Theseus first his faith betray'd,
+The Monument of the forsaken Maid.
+@margin The Harp.
+¶Nor far from these distended Lyra lies,
+Well strung, the sounding glory of the Skies.
+This Orpheus struck when with his wondrous Song
+He charm'd the Woods, and drew the Rocks along;
+When Hell obey'd, when Death resign'd her Chain,
+And loos'd his dear Eurydice again;
+This gain'd it Heaven, and still its force appears,
+As then the Rocks it now draws on the Stars.
+The Planets dance, and to the tunefull sound,
+The Heaven consents, and moves the fatal Round.
+@margin Ophiuchus.
+¶Next Ophiuchus strides the mighty Snake,
+Untwists his winding Folds, and smooths his Back,
+Extends its Bulk, and o'er the slippery Scale
+His wide stretcht Hands on either side prevail:
+The Snake turns back his Head, and seems to rage,
+That War must last where equal Powers engage.
+@margin The Swan.
+¶Next view the Swan, whom Jove advanc'd above,
+That Form's reward by which He caught his Love.
+When shrouded in the fair deceitfull shape,
+He cheated trusting Leda to a Rape:
+Now grac'd with Stars his Wings stretcht o'er the Skies.
+@margin The Arrow.
+¶And next the Swan the shining Arrow flies:
+@margin The Eagle.
+The towring Eagle next doth boldly soar,
+As if the thunder in his Glaws he bore:
+He's worthy Jove, since He, a Bird, supplies
+The Heaven with sacred Bolts, and arms the Skies.
+@margin The Dolphin.
+Next rais'd from Seas the Dolphin's Tail appears,
+The Glory of the Floud and of the Stars.
+@doubt "As if the thunder in his Glaws he bore:" the print reads "Glaws" (misprint for "Claws"?); kept as printed.
+@doubt "The Planets dance, and to the tunefull sound," the comma after "sound" is blotted (comma or period).
+@doubt "Now grac'd with Stars his Wings stretcht o'er the Skies." / "And next the Swan the shining Arrow flies:" — the turnover "(Skies." is set on the line above ("Rape:" line); "And next the Swan" is indented in the print.
+
+@pdf 87 printed 16
+@margin The Horse.
+Whom while the Horse (one radiant Star doth grace
+His generous Breast) pursues with eager pace,
+His Legs before, as running, He extends;
+@margin Andromeda.
+But clos'd in fair Andromeda he ends.
+@margin Perseus.
+¶Her Perseus joyns, her Foot his Shoulder bears
+Proud of the weight, and mixes with her Stars.
+@margin The Triangle.
+¶Five splendid Stars in its unequal Frame
+Deltoton bears, and from the shape a Name;
+But those that grace the sides dim Light display
+And yield unto the Basis brighter Ray.
+@margin Cepheus and Cassiopeia.
+¶Next with her Cepheus Cassiopeia shines,
+Her posture sad, and mourns amongst the Signs;
+She sees her Daughter chain'd, the rolling Tide
+The Monster spout, and curses her old Pride:
+She fears that Perseus will inconstant prove,
+And now in Heaven forget his former Love;
+But He attends, and bears the Gorgon's head,
+His Spoil, and witness of a coming aid.
+@margin Heniochus.
+Near the bent Bull a seat the Driver claims,
+Whose skill conferr'd his Honour and his Names,
+His Art great Jove admir'd, when first he drove
+His rattling Carr, and fixt the Youth above.
+@margin The Hœdi.
+¶Next stormy Hœdi shine which shut the Main,
+And stop the Sailers hot pursuit of gain.
+@margin The Goat.
+Then shines the Goat, whose Brutish Duggs supply'd
+The Infant Jove, and nurst his growing Pride.
+From that wild Food He did to Heaven aspire,
+Fierce Thunder throw, and dart the blasting Fire.
+Then mindfull of her Care the gratefull God
+Repaid her with those Skies which she bestow'd.
+@margin The Pleiades and Hyades.
+¶Then Pleiades and Hyades appear,
+The sad Companions of the turning Year.
+Born by the Bull they lead they Tempests forth,
+And close the Constellations of the North.
+@doubt "Whom while the Horse (one radiant Star doth grace" the last letters of "grace" are lost in the gutter (only "grac" visible); "supply'd" is also partly in the gutter.
+@doubt "Born by the Bull they lead they Tempests forth," the print reads "they Tempests" (misprint for "the"?); kept as printed.
+@doubt "Then mindfull of her Care the gratefull God" a faint mark after "God" (blemish or faint comma/colon); typed with no stop.
+
+@pdf 88 printed 17
+@margin X.
+¶Farewell cold North, thy Ice benums my Muse,
+I fly from Thee, and warmer Regions chuse;
+Betwixt the Tropicks of the Traveling Sun,
+I'll trace the Signs that burn the torrid Zone,
+Then pass those bounds and view the Stars that roll
+Between cold Caper and the lower Pole.
+@margin Orion.
+¶First next the Twins, see great Orion rise,
+His Armes extended stretch o'er half the Skies:
+His stride as large, and with a stately pace
+He marches on, and measures a vast space.
+On each broad Shoulder a bright Star's display'd,
+And three obliquely grace his hanging Blade.
+In his vast Head immerst in boundless spheres
+Three Stars less bright, but yet as great, he bears.
+But farther off remov'd, their Splendor's lost,
+Thus grac'd and arm'd He leads the Starry Host.
+@margin The Dog-Star.
+¶Next barks the Dog, and from his Nature flow
+The most afflicting Powers that rule below,
+Heat burns his Rise, Frost chills his setting Beams,
+And vex the World with opposite Extremes.
+He keeps his Course, nor from the Sun retreats,
+Now bringing Frost, and now encreasing Heats:
+Those that from Taurus view this rising Star,
+Guess thence the following state of Peace and War,
+Health, Plagues, a fruitfull or a barren Year.
+He makes shrill Trumpets sound, and frightens Peace,
+Then calms and binds up Iron War in Ease.
+As he determines, so the Causes draw,
+His Aspect is the World's supremest Law.
+This Power proceeds from the vast Orb He runs,
+His Brightness equals or exceeds the Sun's.
+But far remov'd he through the distant space
+Darts feeble splendour from his Azure face.
+@doubt The left edge of this page is shadowed by the gutter: the first letter of many lines from "In his vast Head" down ("In", "Three", "But", "Thus", "The", "Heat", "And", "He", "Now", "Those", "Guess", "Health", "He", "Then", "As", "His", "This", "His", "But", "Darts") is partly hidden; read from the visible remains and the OCR.
+@doubt Margin "X." stands beside "Farewell cold North" with no side-note text under it.
+@doubt "Those that from Taurus view this rising Star," / "Guess thence the following state of Peace and War," / "Health, Plagues, a fruitfull or a barren Year." carry a triplet brace in the print (not typed).
+
+@pdf 89 printed 18
+Yet others He excells, no fairer Light
+Ascends the Skies, none sets so clear a bright.
+@margin Procyon.
+¶Next Procyon view, and next the nimble Hare,
+@margin The Hare.
+@margin Argo.
+Then Argo sailing through the liquid Air;
+Advanc'd from all the Dangers of the Tides,
+Which first she stem'd, she now securely rides.
+Heaven is her Port, and now she rules the Flouds,
+A Goddess made for saving of the Gods.
+@margin The Serpent.
+¶Close by the Serpent spreads; whose winding Spires
+With order'd Stars resemble scaly Fires.
+@margin The Crow.
+¶Next flies the Crow, and next the generous Bowl
+@margin The Cup.
+Of Bacchus flows, and chears the thirsty Pole.
+The Centaur next in double shapes exprest,
+A Humane Body joyns a Horse's Breast.
+@margin The Altar.
+¶The World's great Temple next, and Altar lies
+Grac'd with the Gifts of conquering Deities,
+When Earth-born Giants did the Skies invade,
+The lesser Gods implor'd the greater's Aid;
+His Power Jove doubted when he view'd from far
+The threatning force of the unequal War.
+When He inverted Nature's Frame beheld,
+That Earth rose upward, and that All rebell'd.
+That Hills on Hills heap'd, rais'd their threatning Head,
+And frighted Stars approaching Mountains fled;
+When impious Armies at a monstrous Birth
+Broke through the Bowels of the gaping Earth,
+Of disagreeing Forms, and frightfull Makes,
+Vast Humane Bodies twisted into Snakes.
+E'er this no Danger and no fear was known,
+And wanton Jove sate idly in his Throne.
+But lest some greater Power (soft ease betray'd
+His Mind to doubt) should yield the Rebels aid,
+@doubt "Ascends the Skies, none sets so clear a bright." reads oddly ("a bright") but is clearly so in the print.
+@doubt "The Centaur next in double shapes exprest," is not indented in the print and has no side-note, so no paragraph mark.
+@doubt Catchword "He" at the bottom right is partly in the gutter.
+
+@pdf 90 printed 19
+He rais'd this Altar, and the Form appears
+With Incense loaded, and adorn'd with Stars.
+@margin The Whale.
+¶Next on his Belly floats the mighty Whale
+He twists his Back, and rears his threatning Tail;
+He spouts the Tide, and cuts the foaming Way,
+Wide gapes his Mouth, as eager on his Prey;
+Such on Andromede He rusht, and bore
+The troubled Waves beyond their usual shore.
+@margin The Southern Fish.
+¶Next Swims the Southern Fish, which bears a Name
+From the South-wind, and spreads a feeble Flame.
+@margin The Flouds.
+To him the Flouds in spacious windings turn,
+One Fountain flows from cold Aquarius Urn;
+And meets the other where they joyn their Streams
+One Chanel keep, and mix the Starry Beams.
+¶Betwixt th' Eclyptick and the latent Bears
+Whose creaking Axis turns the rolling Spheres,
+Those stranger Skies are painted with these Stars.
+Which ancient Artists in their wondrous Lines
+Transmit to Fame, and call the Southern Signs.
+The other part lies hid, the vast abode
+Of unknown Nations, by our Feet untrod.
+From the same Sun they take their common Light,
+But different Shades: in an inverted site,
+Their Signs o'th' left Hand set, and rise o'th' right.
+Their Skies as large, their Stars as splendid run,
+Equal i'th' rest, but are excell'd by One,
+By Cæsar's Star which doth o'er us preside,
+Earth's present joy, and Heaven's future pride.
+@margin The Southern Pole.
+¶For that the lower Pole resemblance bears
+To this Above, and shines with equal Stars;
+With Bears averse, round which the Draco twines,
+At once divides them, and at once confines,
+@doubt margin notes "The Whale", "The Southern Fish", "The Flouds", "The Southern Pole": the final stop is cut off at the gutter edge (only a bracket-like mark visible); period assumed.
+
+@pdf 91 printed 20
+That there as many Constellations move,
+We must believe from what we find above.
+For Fancy, which decaying Sense supplies,
+Not onely feigns a Vertex like to This,
+But all resembling Beauties of the Skies.
+@margin XI. The Figures of the Constellations onely fansied.
+¶These are the Stars which scattered o'er the Pole
+In different Places fixt complete the Whole;
+But raise thy thought from sense, nor think to find
+Such Figures there, as are in Globes design'd;
+Nor think that Stars set close compose the Frames,
+Or that the Signs are all continned Flames.
+For then we soon should see the World expire,
+Frail Nature could not bear so great a Fire;
+Some Places vacant conscious of her State
+She leaves, unable for so vast a Heat.
+¶For 'tis her kind intent alone to show
+By certain Stars, those Signs that rule below;
+Such notice give, and such fair hints impart;
+As Men may take, and may improve to Art:
+The Stars mark out the Shapes, the lower Beams
+Answer the high, the middle the extremes.
+Fansie those parts that lie obscur'd between,
+For 'tis enough that some of them are seen:
+But chiefly then when Cynthia's beams are clear,
+And full, but few, though still the same, appear;
+And whilst the vulgar fly, their place possess;
+Nor lose their Light, nor mingle with the Less.
+¶Yet these still keep one Course, They still pursue
+Their constant track nor vary in a New.
+From one fixt point they start, their Course maintain
+Repeat their whirl, and visit it again:
+And this is strange, and this doth more surprize
+Than all the other wonders of the Skies,
+@doubt "Or that the Signs are all continned Flames.": print clearly reads "continned" (misprint for "continued"); kept as printed.
+
+@pdf 92 printed 21
+That such unwieldy frames their signs should draw,
+As mov'd by Reason, and confin'd by Law;
+No change in distance nor in site appear,
+Though great their Number, long the rolling year.
+@margin XII. Providence against the Epicureans.
+¶A most convincing Reason drawn from Sense,
+That this vast Frame is mov'd by Providence.
+Which like the Soul doth every Whirl advance;
+It must be God, nor was it made by Chance;
+As Epicurus dreamt, He madly thought
+This beauteous Frame of heedless Atoms wrought,
+That Seas and Earth, the Stars and spacious Air
+Which forms New Worlds, or doth the Old repair,
+First rose from these, and still supply'd remain,
+And All must be, when Chance shall break the Chain,
+Dissolv'd to these wild Principles again.
+Absurd and Nonsense! Atheist use thine Eyes,
+And having view'd the order of the Skies,
+Think, if Thou canst, that Matter blindly hurld,
+Without a Guide should frame this wondrous World.
+¶But did Chance make, and Chance still rule the Whole
+Why do the Signs in constant order roll?
+Observe set Times to shut and open Day,
+Nor meet, and justle, and mistake their Way?
+Perform their Course as if by Laws confin'd,
+None hasten on, and leave the rest behind.
+Why every Day doth the discovering Flame,
+Show the same World, and leave it still the same?
+E'en then when Troy was by the Greeks o'erthrown,
+The Bear oppos'd to bright Orion shone;
+She near the Pole in narrow Rounds did move,
+He fac'd her then, and measur'd the vast space above.
+¶And e'en at Night when Time in secret flies,
+And veils himself in Shades from humane Eyes;
+
+@pdf 93 printed 22
+They by the Signs could know how fast He fled,
+And in the Skies the hasty Minutes read.
+How many Towns have fall'n, what well-built States,
+Since Troy, have sunk below oppressing Fates?
+How many Times hath sporting Fortune hurld
+The Chance of Rule and Slavery through the World?
+How hath she now reverst Troy's ancient Doom,
+And built her Relicks greater up in Rome?
+Reviv'd old Ilium doth new Spoyls enjoy,
+And Greece now bends beneath the Fate of Troy.
+Why should I count how oft the Earth hath mourn'd
+The Sun's retreat, and smil'd when he return'd?
+How oft he doth his various Course divide
+'Twixt Winter's Nakedness and Summer's Pride?
+All Mortal Things must change. The fruitfull Plain,
+As Seasons turn, scarce knows her self again;
+Such various forms she bears: large Empires too
+Put off their former Face, and take a new.
+Yet safe the World, and free from Change doth last,
+No Years encrease it, and no Years can waste;
+Its Course it urges on, and keeps its Frame,
+And still will be, because 'twas still the same.
+It stands secure from Time's devouring Rage,
+For 'tis a God, nor can it change with Age.
+¶And that the Sun ne'er drives the rising Day
+From North to South, nor leaves the beaten way;
+That weary grown He still falls down the West
+At Night, nor turns his Horses to the East;
+That Light by just Degrees the Moon adorns,
+First shews, then bends, then fills her borrow'd Horns,
+And that the Stars in constant order roll,
+Hang there, nor fall, and leave the liquid Pole;
+'Tis not from Chance; The Motion speaks aloud
+The wise and steddy conduct of the God.
+@doubt "First shews, then bends, then fills her borrow'd Horns,": the end-of-line point is at the page edge; looks like a comma.
+
+@pdf 94 printed 23
+These equally dispos'd in Order lye,
+Make various Shapes, and chequer all the Skie.
+Above them nought; To the World's Top they rose,
+Painting the Roof of Natures Common House;
+Which in a wide Embrace doth all contain,
+The spatious Air, the Earth, and raging Main;
+These Set in order, and in order Rise,
+As West drives down, or East brings up the Skies.
+@margin XIII. The bigness of the World.
+¶But now how vast the Arch, how next immense
+The Zodiack's Round, though far remov'd from Sense,
+Plain Reason shews; whose Active Force can pierce,
+The deep Recesses of the Universe.
+No Bars can stop it, through the World it flies,
+And Heaven it self lies open to its Eyes.
+As great a space as Earth, and humble Seas
+From Heaven divide, so great two Signs possess.
+¶The World's Diameter by Art is found,
+Almost the third Division of the Round.
+Therefore as far as four bright Signs comprize,
+The distant Zenith from the Nadir lies.
+And two thirds more almost surround the Pole,
+The Twelve Signs measure, and complete the Whole.
+¶But since the Earth hangs midst the spacious All,
+The Solid Centre of the Liquid Ball,
+Therefore as far as e'er our Eyes can pass
+Upward, or downward, could they pierce the Mass,
+Till bounding Sky the wearied Sight confines,
+Is equal to the distance of two Signs.
+And six such spaces the vast Round complete
+Where All the Signs their constant Whirls repeat,
+And each lies distant in an equal Seat.
+@doubt "The spatious Air": the letter before "ious" looks like t (so "spatious", not "spacious"); the u is faint and could be read as n.
+
+@pdf 95 printed 24
+¶Nor must you wonder such Varieties
+Of different Fates from the same Stars should rise.
+Since great their Empire, and unlike their force,
+Their Seats so large, and so immense their Course.
+@margin XIV.
+¶Thus far advanc't my towring Muse must rise,
+And sing the Circles that confine the Skies,
+Describe the track, and mark the shining Way,
+Where Planets Err, and Phœbus bears the Day.
+@margin The Northern Polar Circle.
+¶One towards the North sustains the Shining Bear
+And lies divided from the Polar Star;
+Exactly six divisions of the Sphere.
+@margin The Tropical Circle of Cancer, or Summer Solstice.
+¶Another drawn through Cancer's Claws confines,
+The utmost Limits of the Fatal Signs;
+There when the Sun ascends his greatest height
+In largest Rounds He whirls the lazy Night.
+Pleas'd with his Station there He seems to stay,
+And neither lengthens nor contracts the Day.
+The Summer's Tropick call'd. ——
+It lies the fiery Sun's remotest Bound,
+Just five Divisions from the other Round.
+@margin The Equinoctial.
+¶A third twines round, and in the midst divides
+The Sphere, and see the Pole on both its sides.
+And there when Phœbus drives, He spreads his Light,
+On All alike, and equals Day and Night.
+For in the midst, He doth the Skies divide,
+And chears the Spring, and warms the Autumn's Pride.
+And this large Circle drawn from Cancer's Flame,
+Just four Divisions parts the Starry Frame.
+@margin The Tropick of Capricorn.
+¶Another Southward drawn exactly sets
+The Utmost Limits to the Sun's retreats;
+When hoary Winter calls his Beams away,
+Obliquely warms us with a feeble Ray,
+And whirls in narrow Rounds the freezing Day.
+@doubt "The Summer's Tropick call'd. ——": a short line ending in a printed rule (dash), typed as "——".
+
+@pdf 96 printed 25
+To Us his Journey's short, but where He stands
+With Rays direct, He burns the barren Sands.
+To wisht-for Night he scarce resigns the Day,
+But in vast Heats extends his hated Sway.
+@margin The Southern Polar Circle.
+¶The last drawn round the Southern point confines
+Those Bears, and lies the Utmost of the Lines.
+Wise Nature constant in her Work is found:
+As five Divisions part the Northern Round;
+From the North point, This Southern Round appears
+Just five Divisions distant from its Bears.
+¶Thus Heaven's divided, and from Pole to Pole
+Four Quadrants are the Measure of the Whole.
+¶The Circles five, by these are justly shown,
+The Frigid, Temperate and the Torrid Zone.
+All these move Parallel, they set, they rise,
+At equal Distance moving with the Skies;
+Turn'd with the Orbs the common Whirl repeat,
+Are fixt, nor vary their allotted Seat.
+@margin The Colure.
+¶From Pole all round to Pole two Lines exprest,
+Adversely drawn, which intersect the rest
+And one another; They surround the Whole,
+And crossing make right Angles at each Pole:
+These into four just parts, by Signs, the Sphere
+Divide, and mark the Seasons of the Year.
+@margin The Æquinoctial Colure.
+¶One drawn from Heaven's high top descends from far,
+And cuts the Serpent's Tail, and the dry Bear:
+The Equinoctial Scales, the Snake's Extremes,
+And next the Southern Centaur's middle Beams;
+Then thwarts the Adverse Pole, and next divides
+The mighty Whale, and parts its scaly sides;
+Bright Aries point, and splendid Trigon past,
+The fair Andromeda below the Waste,
+And next her Mother's Head it cuts, and then
+The Pole, and closeth in it self agen.
+
+@pdf 97 printed 26
+@margin The Solsticial Colure.
+¶Cross this, and from the Pole doth first appear
+The Other, through the forefeet of the Bear,
+And through its Neck; (which when the Sun retires
+First shines, and spreads black Night with feeble Fires)
+Then parts the Twins and Crab, the Dog divides,
+And Argo's keel that broke the frothy tides.
+And then the Pole and other Circle crost
+To Caper turns contracted in his Frost:
+The Eagle cuts, and the inverted Lyre,
+Black Draco's folds ——
+The hinder Paws o'th' Bear, and near the Pole
+It's Tail, and closing there compleats the Whole.
+¶These Rounds immovable, their site the same,
+Here Seasons fix, nor vary in the frame.
+@margin The Meridian.
+¶Two more are movable: one from the Bear
+Describ'd surrounds the middle of the Sphere,
+Divides the Day, and marks exactly Noon
+Betwixt the rising and the setting Sun:
+The Signs it changes as we move below,
+Run East or West, it varies as You go;
+For 'tis that Line, which way soe'er we tread,
+That cuts the Heaven exactly o'er our head,
+And marks the Vertex; which doth plainly prove
+That it must change as often as we move.
+Not one Meridian can the World suffice,
+It passes through each portion of the Skies;
+Thus when the Sun is dawning o'er the East
+'Tis their sixth hour, and sets their sixth at West:
+Though those two hours we count our days extremes,
+Which feebly warm us with their distant Beams.
+@margin The Horizon.
+¶To find the other Line cast round thine Eyes,
+And where the Earth's high surface joyns the Skies,
+@doubt "And through its Neck; (which when the Sun retires" and "...with feeble" (turnover "Fires)"): line ends are at the cut page edge; any final point after "retires" cannot be seen.
+@doubt "Black Draco's folds ——": short line ending in a printed rule, typed "——".
+
+@pdf 98 printed 27
+Where Stars first set, and first begin to shine,
+There draw the fancy'd Image of this Line:
+Which way soe'er you move 'twill still be new,
+Another Circle opening to the view;
+For now this half, and now that half of Sky
+It shews, its Bounds still varying with the Eye.
+This Round's Terrestrial, for its bounds contain
+That Globe, and cut the middle with a Plain;
+'Tis call'd the Horizon, the Round's design,
+(For 'tis to bound) gives title to the Line.
+@margin The Zodiack.
+¶Two more Oblique, and which in adverse Lines
+Surround the Globe, Observe: One bears the Signs
+Where Phœbus drives and guides his fiery Horse
+And varying Luna follows in her Course.
+Where Planets err as Nature leads the Dance,
+Keep various measures undisturb'd by Chance;
+Its highest Arch with Cancer's beams do glow,
+Whilst Caper lies, and freezes in the low:
+Twice it divides the Equinoctial line,
+Where fleecy Aries, and where Libra shine.
+Three Lines compose it, and th' Eclyptick's found
+Ith' midst; and all decline into a Round.
+Nor is it hid, nor is it hard to find,
+Like others open onely to the Mind;
+For like a Belt with studs of Stars the Skies
+It girds and graces; and invites the Eyes:
+To twelve Degrees its Breadth, to thrice sixscore
+Its Length extends, and comprehends no more:
+Within these bounds the wandring Planets rove,
+Make Seasons here, and settle Fate above.
+@margin XV. The Milky way.
+¶The other Round from Bears oppos'd begun
+Runs adverse to the Chariot of the Sun,
+It leaves the Pole, and from its Round retires,
+And cuts inverted Casiopeia's Fires:
+
+@pdf 99 printed 28
+Thence still descending and obliquely drawn
+It passes through the Body of the Swan,
+Then Cancer's fires, the headlong Bird of Jove,
+The Line and Zodiack where the Planets rove:
+And thence in various windings turns to meet
+The other Centaur, and entwines his feet:
+And thence to mount through Argo's Sails begins,
+The Line, and lowest portion of the Twins;
+Then joyns the Driver, and from thence ascends
+O'er Perseus, and to Cassiopeia tends,
+There 'tis receiv'd in her inverted Chair,
+In her the Round begins, and ends in Her.
+Twice cuts the Tropicks, Zodiack and the Line,
+And is as often cut by those agen.
+Nor need we with a prying Eye survey
+The distant Skies to find the Milky way,
+It must be seen by All, for every night
+It forcibly intrudes upon our sight,
+And will be mark'd for shining streaks adorn
+The Skies as opening to let forth the Morn.
+And as a beaten Path that spreads between
+A troden Meadow, and divides the Green.
+Or as when Seas are plow'd behind the Ship,
+Foam curls on the green surface of the Deep.
+In Heaven's dark surface such this Circle lies,
+And parts with various Light the Azure Skies.
+Or as when Iris draws her radiant Bow
+Such seems this Circle to the World below.
+It all surpriseth, our inquiring sight
+It upward draws, when through the Shades of Night
+It spreads its Rays, and darts amazing Light.
+¶Fond Men the sacred Causes strive to find,
+And vainly measure with a feeble Mind:
+
+@pdf 100 printed 29
+And yet they strive, they madly whirl about
+Through various Causes, still condemn'd to Doubt.
+@margin Various Opinions about the Milky way.
+¶Whether the Skies grown old, here shrink their Frame,
+And through the Chinks admit an upper Flame.
+¶Or whether here the Heavens two Halves are joyn'd
+But odly clos'd, still leave a Seam behind:
+Or here the parts in Wedges closely prest,
+To fix the Frame, are thicker than the Rest,
+Like Clouds condens'd appear, and bound the Sight,
+The Azure being thickned into White.
+¶Or whether that old Tale deserves our Faith,
+Which boldly says, that this was once the Path
+Where Phœbus drove; and that in length of Years
+The heated track took Fire and burnt the Stars.
+The Colour chang'd, the Ashes strew'd the Way,
+And still preserve the marks of the Decay:
+¶Besides, Fame tells, by Age Fame reverend grown,
+That Phœbus gave his Chariot to his Son,
+And whilst the Youngster from the Path declines
+Admiring the strange Beauty of the Signs;
+Proud of his Charge, He drove the fiery Horse,
+And would outdoe his Father in his Course.
+The North grew warm, and the unusual Fire
+Dissolv'd its Snow, and made the Bears retire;
+Nor was the Earth secure, each Countrey mourn'd
+The Common Fate, and in its City's burn'd.
+Then from the scatter'd Chariot Lightning came,
+And the whole Skies were one continued Flame.
+The World took Fire, and in new kindled Stars
+The bright remembrance of its Fate it bears.
+¶Thus Fame, nor must the softer Fable die
+That Juno's Breast o'erflowing stain'd the Skie,
+@doubt "Besides, Fame tells, by Age Fame reverend grown,": between "tells," and "by" are two tiny dots and after "by" a comma-like mark, all smaller and lower than real points; read as specks and left out. Check.
+@doubt "The Azure being thickned into White.": a second dot follows the period after a space; taken as a speck.
+
+@pdf 101 printed 30
+And made that Milky way, which justly draws
+Its Name, the Milky Circle from its Cause.
+¶Or is the spatious Bend serenely bright
+From little Stars, which there their Beams unite,
+And make one solid and continued Light?
+¶Or Souls which loos'd from the ignoble Chain
+Of Clay, and sent to their own Heaven again,
+Purg'd from all dross by Vertue, nobly rise
+In Æther wanton, and enjoy the Skies.
+Great Atreus Sons, Tydides fixt above,
+And stout Achilles equal to our Jove;
+With three-ag'd Nestor: He that bravely stood
+The Dangers of the Land and of the Floud.
+Vlysses, Nature's Conquerour, enjoy
+The Skies deserv'd; with all the Chiefs at Troy.
+Jove's Son Sarpedon, He that Lycia sway'd:
+The black Merione, the Martial Maid,
+Had Fate stood Neuter, Troy's securest Aid.
+With all those Kings that Greece or Asia bore,
+Or Pella greatest in her Conquerour.
+¶Next these the grave and prudent Heroes rise,
+Whose solid Riches lay in being Wise;
+There good Zeleucus, stout Lycurgus shine,
+Solon the just, and Plato the Divine.
+His Master next, whose Bloud unjustly spilt
+On Athens still reflects a real Guilt.
+¶Next Persia's Scourge who strew'd the joyfull Floud
+With Xerxes fleet, and check'd the growing God:
+Who broke his Force, when Neptune bore the chain,
+And prov'd his juster Title o'er the Main.
+¶Here Romans joyn'd, the greatest Croud, reside,
+The Kings, e'er Tarquin stain'd the Throne with Pride.
+The Horaces our Army in our Wars,
+The Town which he defended, Cocles bears;
+@doubt "Vlysses, Nature's Conquerour, enjoy": italic capital V used for U, typed as printed ("Vlysses"); normalize to "Ulysses" if that is the house rule.
+@doubt "The Skies deserv'd; with all the Chiefs at Troy.": the apostrophe in "deserv'd" is very faint but present.
+
+@pdf 102 printed 31
+Next Clelia rides, the brightest Maid in Fame,
+And Scevola more glorious by his Maim.
+Then He on whom the Helping Crow bestow'd
+A Name, and in the Figure brought a God.
+Camillus who the Stars deserv'd to gain
+For saving Jove, when Thunder roar'd in vain;
+Patient of wrongs, and whilst alive ador'd,
+The Founder of that Rome that He restor'd.
+Next Brutus sits, and next, unlearn'd in Fear,
+The fierce Revenger of the Pyrrick War,
+Papyrius shines; The Decii, o'er their Foes
+In Triumphs Equal, Rivals in their Vows.
+Fabritius, Curius, for their Country bold,
+Alike in Courage, and too great for Gold.
+¶Marcellus, Sword of Rome, the third that bore
+A Royal spoyl, and Cossus grac'd before:
+Next Fabius sits, who left the Common way
+To Victory, and Conquer'd by Delay.
+Livy and Nero glorious for the fall
+Of haughty Carthage in her Asdrubal.
+The Scipio's Africks Fate both joyn'd in One,
+The latter ending what the first begun.
+Pompey by Thrice the Conquer'd World ador'd,
+Before God Cæsar stoopt to be our Lord:
+The fam'd Metelli; Tully, Rome's defence,
+Deserving Heaven for pretious Eloquence.
+The Claudian Race, and the Emilian Line
+With Fortune's Conquerour great Cato shine.
+But Venus Julian race, who drew their rise
+From Heaven, return again and fill the Skies;
+Where great Augustus, with his partner Jove
+Presides, and views his Father fixt above.
+Quirinus joyns him, and is pleas'd to see
+The Cæsars grow Rome's Founders more than He.
+
+@pdf 103 printed 32
+The highest Arch contains the greater Gods,
+The Godlike Heroes fill these next Abodes;
+Those generous Souls, that ran an equal race
+In Vertues Paths, and claim a second place.
+¶Thus far my Muse hath with success been crown'd,
+Or found no stops, or vanquisht those she found.
+And thus incourag'd now she boldly dares
+To sing the Fatal compacts of the Stars.
+But stop thy flight, sing all the Fires that shine
+And influence too, and finish thy design.
+@margin XVI. The Planets.
+¶Seven Fires refuse the Worlds Diurnal force,
+From West to East they roll their proper Course.
+Cold Saturn, Jove, fierce Mars, the fiery Sun,
+With Mercury 'twixt Venus and the Moon.
+Some swift, some slow, they measure different Years,
+And make the wondrous Musick of the Spheres.
+@margin XVII. Meteors.
+¶But these are constant, these adorn the Night,
+Whilst Others seldom shine and then affright.
+For few have view'd a Comet's dreadfull train,
+Which Wars foretells, and never shines in vain,
+Soon catch on Fire, and die as soon again.
+The Reason's this; when days serenely fair
+Have chas'd the Clouds, and cleans'd the lower Air,
+And mists breath'd out from Earth rise through the Sky,
+The moister parts are conquer'd by the Dry.
+And Fire entic'd by the Convenient Mass
+Descends, and lights it with a sudden blaze:
+But since the Body's thin, the Parts are rare
+And Mists, like smoak, lie scattered through the Air;
+As soon as e'er begun, the feeble fire
+Must waste, and with the blazing Mass expire.
+For did they long exist, their constant Light
+Would seem to bring new Day upon the Night;
+
+@pdf 104 printed 33
+Whole Nature's Course would change, and from the Deep
+The Sun would rise, and find the World a-sleep.
+@margin Several sorts of Meteors.
+¶But since in various Forms the Mists must rise,
+And shine in the same Figures o'er the Skies,
+These sudden Flames thus born by Chance at Night,
+Must shew as much variety of Light.
+@margin Stella Crinita.
+¶Some equally diffus'd, like flaming Hair,
+Draw fiery Tresses through the Liquid Air.
+And streight the Mass that fiery Locks appear'd
+@margin Barbata.
+Grows short, and is contracted to a Beard.
+¶Whilst some in even and continu'd streams,
+@margin Trabs.
+Are round like Pillars, or are squar'd like Beams.
+@margin Pithetes.
+¶And some with Belly'd Flames large Tuns present,
+Alike in shape, and equal in extent.
+@margin Bostruchias.
+¶Some ty'd in knots like hairy Curls are spread,
+A narrow Covering o'er the Comets Head.
+@margin Lampadias.
+¶The Meteor Lamp in parted Flames appears,
+The Sheaf uneven shakes her bended Ears.
+@margin Stipulæ ardentes.
+¶But still when wandring Stars adorn the Night,
+@margin Stella cadens.
+The falling Meteors draw long trains of Light.
+Like Arrows shot from the Celestial Bow,
+@margin Acontiæ.
+They cut the Air, and strike our Eyes below:
+Fire lies in every thing, in Clouds it forms
+The frightfull Thunder, and descends in storms.
+It passes through the Earth, in Ætna raves,
+And imitates Heaven's Thunder in its Caves.
+In hollow vales it boyls the rising Flouds,
+In Flints 'tis found, and lodges in the Woods,
+For tost by storms, the Trees in Flames expire,
+So warm are Nature's parts, so fill'd with Fire.
+¶Therefore when Mists, which wandring Flames retain,
+Pursue and catch, and leave as soon again,
+@doubt margin "Stipulæ ardentes." (burning stubble) is printed beside "But still when wandring Stars adorn the Night," just under "Lampadias."; by sense it glosses the line above ("The Sheaf uneven shakes her bended Ears."), but placed here by position. Similarly "Stella cadens." begins beside "The falling Meteors" and "Acontiæ." stands beside "They cut the Air" (sense: "Like Arrows").
+@doubt margin "Acontiæ.": the final point looks more like a comma; typed as a period.
+@doubt "The Sun would rise, and find the World a-sleep.": "a-sleep" is hyphenated mid-line in the print; kept.
+
+@pdf 105 printed 34
+Blaze o'er the Skies when through the parted Frame
+The Meteors break in one continued Flame,
+Or when midst Rain, or through a Watry Cloud
+Quick Lightning flies, or Thunder roars aloud,
+Wonder no more; for o'er the spatious All
+Is fire diffus'd, and must consume the Ball.
+When eating Time shall waste confining Clay,
+And fret the feeble Body to decay.
+¶Thus far through paths untrod my Muse has gone,
+Found different Causes, but not fixt on One,
+Such various Flowers in Nature's field invite
+Her gathering Hand, and tempt her greedy sight;
+That drawn by many she scarce one enjoys,
+Lost in the great Variety of Choice.
+@margin Different Opinions about Meteors.
+¶For Earthy Mists involving Seeds of Flame
+May rise on high, and fiery Comets frame;
+Or little Stars by Nature joyn'd in One
+May shine, though undiscover'd when alone.
+¶Or they are constant Stars, whose Natural Course
+The Sun o'erpowers by his prevailing Force,
+Draws from their Orbs, and shadows by his Light,
+Then frees again, and opens to our sight.
+Thus Mercury, thus Venus disappears,
+Then shines again, and leads the Evening Stars.
+@margin Comets presage.
+¶Or God in pity to our Mortal state
+Hangs out these Lights to shew approaching Fate;
+They never idly blaze, but still presage
+Some coming Plague on the unhappy Age.
+No Crop rewards the cheated Farmer's toil,
+He mourns, and curses the ungratefull Soil;
+The meagre Ox to the successless Plow
+He yoaks, and scarce dares make another Vow.
+Or wasting Plagues their deadly Poisons spread,
+Encreasing the large Empire of the Dead.
+
+@pdf 106 printed 35
+Men die by Numbers, and by heaps they fall,
+And mighty Cities make one Funeral.
+On groaning Piles whole huddled Nations burn,
+And Towns lie blended in one Common Urn.
+@margin The Plague of Athens.
+¶Such Plagues Achaia felt, the fierce Disease
+Laid Athens waste, and spoil'd the Town in Peace.
+It bore the helpless Nation to the Grave,
+No Physick could assist, no Vows could save;
+Heaps fell on Heaps, and whilst they gasp'd for Breath,
+Heaps fell on those, and finisht half their Death.
+None nurst the Sick, the nearest Kinsmen fled;
+None stay'd to bury, or to mourn the Dead.
+The Fires grown weary dy'd beneath their Spoils,
+And heapt-up Limbs supply'd the place of Piles.
+Vast Emptiness and Desolation reign'd,
+And to so great a People scarce one Heir remain'd.
+Such are the Plagues that blazing Stars proclaim,
+They light to Funerals their unlucky Flame.
+They shew not onely private Plagues to come,
+But threaten Mortals with the Day of Doom.
+When Piles Eternal Heaven and Earth shall burn,
+And sickly Nature fall into her Urn.
+@margin Wars.
+¶They sudden Tumults, and strange Arms declare,
+And when close Treach'ry shall start up to War.
+When faithless Germans did of late rebell,
+And tempt their Fate, when Generous Varus fell,
+And three brave Legions bloud the Plains did drown,
+O'er all the Skies the threatning Comets shone.
+E'en Nature seem'd at War, and Fire was hurld
+At Fire, and Ruin threatned to the World.
+¶These things are strange, but why should these surprize,
+The Fault is Ours, since we with heedless Eyes
+View Heaven, and want the Faith to trust the Skies.
+@doubt margin "Wars.": the final point is blurred (could be ";" or "."); typed ".".
+@doubt "Men die by Numbers, and by heaps they fall,": the comma after "Numbers" has a speck above it (could look like ";"); read as ",".
+
+@pdf 107 printed 36
+¶They Civil-Wars foretell, and Brothers rage,
+The Curse and the disgraces of an Age.
+Never more Comets drew their dreadfull Hair
+Than when Philippi saw the World at War.
+Scarce had the Plains drunk up the former Bloud,
+On scatter'd Bones and Limbs the Romans stood
+And fought again; disdaining meaner Foes,
+(A wretched Conquest where the Victors lose)
+Our Empire's power did its own self oppose;
+And great Augustus o'er the slaughter'd Heaps
+Pursu'd bright Victory in his Father's steps.
+Nor did the Rage end here, the Actian fight,
+That bloudy dowry of a wanton Night,
+Remain'd, and rais'd by Cleopatra's Charms
+The headlong Nations ran again to Arms.
+The Chance for the whole World was thrown again,
+And the Skies Ruler fought upon the Main,
+Then War obey'd a Woman, Timbrels strove
+With Thunder, Isis with the Roman Jove.
+Nor stopt it here, but the degenerate Son
+Stain'd all the Glory that his Father won.
+The Seas great Pompey freed He seiz'd again,
+His Pirates lay like Tempests on the Main.
+The Relicks of the Wars, the Impious Slaves
+Were arm'd for fight, and ravag'd o'er the Waves
+Till the torn fleet di'd all the Seas with Bloud,
+And Asia's Chains reveng'd the injur'd Floud.
+¶Let this, O Fates! suffice; Let Discord cease,
+And raging Tumults be confin'd by Peace.
+Let Cæsar triumph, let the World obey,
+And long let Rome be happy in his Sway.
+Long have him here, and when she shall bestow
+A God on Heaven enjoy his Aid below.
+@end The End of the First Book.
+@doubt "Then War obey'd a Woman, Timbrels strove": the point after "Woman" is small and low, between a comma and a period; typed ",".
+@doubt "Were arm'd for fight, and ravag'd o'er the Waves": line runs to the cut page edge; any final point after "Waves" cannot be seen.
+@doubt "Till the torn fleet di'd all the Seas with Bloud,": "di'd" (= dy'd) as printed.
+

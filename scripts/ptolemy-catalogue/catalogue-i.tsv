@@ -1,0 +1,1253 @@
+#page 48 printed 27
+#section Northern Constellations
+#const URSA MINOR
+1	1	Quæ est in extremitate caudæ	1 α	Gem 0 10	+66 0	3
+2	2	Quæ post ipsam in cauda est	23 δ	2 30	70 0	4
+3	3	Quæ post istam prope radicem caudæ	22 ε	*10 10	74 20	4
+4	4	Australis stella præcedentis lateris figuræ quadrilateræ	16 ζ	29 40	75 40	4
+5	5	Borealis ejusdem lateris	21 η	Cnc 3 40	77 40	4
+6	6	Australis earum quæ in sequenti latere sunt	7 β	*17 10	72 50	2
+7	7	Borealis ejusdem lateris	13 γ	26 10	+74 50	2
+#inf INFORMATA
+8	1	Australissima extra figuram in recta sequentis lateris	5 A	Cnc 13 0	+71 10	4
+#const URSA MAJOR
+9	1	Quæ est in extremitate rictus	1 o	Gem 25 20	+39 50	4
+10	2	Præcedens earum quæ in duobus oculis sunt	2 A	25 50	43 0	5
+11	3	Sequens earum	4 π²	26 20	43 0	5
+12	4	Præcedens earum quæ in fronte sunt	8 ρ	*26 10	47 10	5
+13	5	Sequens earum	13 σ²	*27 40	47 0	5
+14	6	Quæ in extremitate præcedentis auris est	24 d	28 10	50 30	5
+15	7	Præcedens earum quæ in collo sunt	14 τ	Cnc 0 30	43 50	4
+16	8	Sequens earum	23 h	2 30	44 20	4
+17	9	Borealior de duabus quæ in pectore sunt.	29 υ	9 0	42 0	4
+18	10	Australior ipsarum	30 φ	11 0	*37 15	4-5
+19	11	Quæ in genu sinistro est	25 θ	10 40	35 0	3
+20	12	Borealis earum quæ in anterioris extremitate pedis sinistri sunt	9 ι	5 30	29 20	3
+21	13	Australior ipsarum	12 κ	6 20	28 20	3
+22	14	Quæ supra genu dextrum est.	18 e	5 40	36 0	4
+23	15	Quæ infra genu dextrum est	15 f	5 50	33 0	4
+24	16	Earum quæ sunt in quadrilatera figura, illa in dorso est	50 α	17 40	49 0	2
+25	17	Quæ de istis in ursæ latere est	48 β	*22 10	44 30	2
+26	18	Quæ in radice caudæ	69 δ	Leo *3 10	51 0	3
+27	19	Reliqua quæ est in posteriori sinistra coxa	64 γ	3 0	46 30	2
+28	20	Præcedens earum quæ in extremitate posteriorum sinistri pedis sunt	33 λ	Cnc 22 40	29 20	3
+29	21	Quæ istam sequitur	34 μ	24 10	28 15	3
+30	22	Quæ est in poplite sinistro	52 ψ	Leo 1 40	35 15	4-3
+31	23	Borealium earum quæ in extremitate posterioris dextri pedis sunt	54 ν	9 50	25 50	3
+32	24	Australior earum	53 ξ	Leo 10 20	25 0	3
+33	25	De tribus in cauda locatarum, prima post caudæ radicem	77 ε	12 10	53 30	2
+34	26	Media ipsarum	79 ζ	18 0	55 40	2
+35	27	Tertia, et in ipsa extremitate caudæ	85 η	29 50	+54 0	2
+#doubt row 17 "Borealior de duabus quæ in pectore sunt." and row 22 "Quæ supra genu dextrum est." : a period seems printed before the dot leaders; kept
+#doubt row 32 "Leo 10 20": the ♌ sign is printed again although row 30 already set Leo; copied as printed
+#page 49 printed 28
+#section Northern Constellations—continued
+#inf INFORMATÆ
+36	1	Quæ sub cauda procul ad austrum est	12 Can. Ven.	Leo 27 50	+39 45	3
+37	2	Quæ istam præcedit obscurior	8 Can. Ven.	20 10	41 20	5
+38	3	Australior quæ inter anteriores ursæ pedes et caput Leonis est	40 Lyncis	Cnc 15 0	17 15	4
+39	4	Borealior hac	38 Lyncis	13 20	19 10	4
+40	5	Sequens reliquarum trium obscurarum	10 Leo Min.	16 10	20 0	obs.
+41	6	Præcedens istam	IX 115	*15 10	*22 45	obs.
+42	7	Hanc etiam præcedens	{36 Lyncis | VIII 245}	11 10	*20 20	obs.
+43	8	Quæ inter anteriores pedes et Geminos est	31 Lyncis	0 0	+22 15	obs.
+#const DRACO
+44	1	Quæ in lingua draconis est	21 μ	Lib 26 40	+76 30	4
+45	2	Quæ in ore est	{24 | 25} ν	Sco 11 50	78 30	4-3
+46	3	Quæ supra oculum	23 β	13 10	75 40	3
+47	4	Quæ in maxilla	32 ξ	27 20	80 20	4
+48	5	Quæ supra caput	33 γ	29 40	75 30	3
+49	6	Borealis de tribus quæ sunt in recta linea et in prima flexione colli	39 b	Sgr 24 40	82 20	4
+50	7	Australis ipsarum	46 c	Cap 2 20	78 15	4
+51	8	Media ipsarum	45 d	Sgr 28 50	80 20	4
+52	9	Sequens istas versus ortum	47 o	Cap 19 30	81 10	4
+53	10	Quæ in sequenti fluxu est, australior earum quæ sunt in præcedente latere quadrilateræ	58 π	Psc 8 0	81 40	4
+54	11	Borealior earum quæ sunt in antecedente latere.	57 δ	20 30	83 0	4
+55	12	Borealis earum quæ sunt in latere sequente	63 ε	Ari 7 40	78 50	4
+56	13	Australis lateris sequentis	67 ρ	Psc 22 50	77 50	4
+57	14	Australis sequenti fluxu, trianguli	61 σ	Ari 10 40	80 30	5
+58	15	Præcedens de reliquis duabus trianguli	52 υ	21 40	*81 40	5
+59	16	Sequens de ipsis	60 τ	26 10	80 15	5
+60	17	Sequens de tribus quæ in antecedente deinceps triangulo sunt	31 ψ	Gem 13 20	84 30	4
+61	18	Australis de reliquis duabus trianguli	44 χ	Tau 20 20	83 30	4
+62	19	Borealior reliquis duabus	43 φ	11 50	84 50	4
+63	20	Quæ de duabus parvis ad occidentalem partem trianguli sequitur	27 f	Cnc 28 40	87 30	6
+64	21	Præcedens de ipsis	28 ω	21 40	86 50	6
+65	22	Australior de tribus quæ deinceps per rectam lineam sunt	18 g	Vir 9 0	81 15	5
+66	23	Media ipsarum	19 h	9 20	83 0	5
+67	24	Borealior ipsarum	22 ζ	8 20	84 50	3
+68	25	Borealior duarum quæ deinceps ad occasum sunt.	14 η	10 0	78 0	3
+69	26	Australior ipsarum	13 θ	13 0	74 40	4-3
+70	27	Quæ de istis in flexu caudæ ad occasum est	12 ι	12 40	70 0	3
+71	28	Præcedens de duabus satis ab ista distantibus	10 i	Leo 7 20	64 40	4
+72	29	Quæ ipsas sequitur	11 α	11 10	65 30	3
+73	30	Quæ istis prope caudam adhæret	5 κ	Cnc 19 10	61 15	3
+74	31	Reliqua quæ in extremitate caudæ est	1 λ	13 10	+56 15	3
+#const CEPHEUS
+75	1	Quæ in pede dextro est	1 κ	Tau *5 0	+75 40	4
+76	2	Quæ in pede sinistro	35 γ	3 0	64 15	4
+77	3	Quæ ad cingulum est in dextro latere	8 β	Ari 7 20	71 10	4
+78	4	Quæ super dextrum humerum est tangens ipsum	5 α	Psc 16 40	69 0	3
+79	5	Quæ supra dextrum cubitum tangens ipsum	3 η	9 20	+72 0	4
+#doubt row 42 modern: braces on both sides of "36 Lyncis" / "VIII 245" (left brace and a right brace pointing to the numbers); written "{36 Lyncis | VIII 245}"
+#doubt row 45 modern: "24" and "25" stacked in a brace followed by "ν"; written "{24 | 25} ν"
+#doubt rows 54 and 68: a period printed at the end of the description before the leaders ("latere." / "sunt."); kept. Row 78 has a stray dot after "ipsum" ("ipsum .") read as leader, not kept
+#doubt row 71 modern "10 i": printed as italic Latin i (no Greek iota), unlike row 70 "12 ι"
+#page 50 printed 29
+#section Northern Constellations—continued
+#const CEPHEUS—continued
+80	6	Quæ sub hoc cubito ipsum quoque tangens	2 θ	Psc 10 0	+74 0	4
+81	7	Quæ in pectore	17 ξ	28 30	65 30	5
+82	8	Quæ in sinistro brachio	32 ι	Ari 7 30	62 30	4-3
+83	9	Australis de tribus quæ in tiara sunt	23 ε	Psc 16 20	60 15	5
+84	10	Media ipsarum	21 ζ	17 20	61 15	4
+85	11	Borealis ipsarum	22 λ	19 0	+61 20	5
+#inf INFORMATÆ
+86	1	Præcedens tiaram	μ	Psc 13 40	+64 0	5
+87	2	Sequens tiaram	27 δ	21 20	59 30	4
+#const BOOTES
+88	1	Præcedens de tribus quæ sunt in manu sinistra	17 κ	Vir 2 20	+58 40	5
+89	2	Media et australior de tribus	21 ι	4 10	58 20	5
+90	3	Sequens de tribus	23 θ	5 40	60 10	5
+91	4	Quæ in sinistro cubito est	19 λ	9 40	54 40	5
+92	5	Quæ est in humero sinistro	27 γ	19 40	49 0	3
+93	6	Quæ est in capite	42 β	26 40	53 50	4-3
+94	7	Quæ in humero dextro	49 δ	Lib 5 40	48 40	4-3
+95	8	Borealior ipsarum et in collorobo	51 μ	5 40	53 15	4
+96	9	Adhuc borealior ista et in extremitate collorobi	{52 ν¹ | 53 ν²}	5 0	57 30	4
+97	10	Borealior duarum quæ sunt in clava sub humero.	2 η Coronæ	7 40	*46 30	4-3
+98	11	Australior ipsarum	1 o Coronæ	8 30	45 30	5
+99	12	Quæ in extremitate dextræ manus est	45 c	8 10	41 40	5
+100	13	Præcedens de duabus quæ in vola manus sunt	43 ψ	6 40	41 40	5
+101	14	Sequens ipsarum	46 b	7 0	42 30	5
+102	15	Quæ in extremitate capuli collorobi	41 ω	7 40	40 20	5
+103	16	Quæ in crure dextro juxta cingulum	36 ε	0 0	40 15	3
+104	17	Sequens de duabus quæ in cingulo sunt	28 σ	Vir 25 40	41 40	4
+105	18	Præcedens ipsarum	25 ρ	25 0	42 10	4-3
+106	19	Quæ est in dextro calcaneo	30 ζ	Lib 5 20	28 0	3
+107	20	Borealis de tribus quæ sunt in sinistra tibia	8 η	Vir 21 20	28 0	3
+108	21	Media ipsarum	4 τ	20 30	26 30	4
+109	22	Australis ipsarum	5 υ	21 20	+25 0	4
+#inf INFORMATA
+110	1	Quæ est inter crura et vocatur Arcturus subrufa	16 α	Vir 27 0	+31 30	1
+#const CORONA BOREALIS
+111	1	Fulgens earum quæ sunt in corona	5 α	Lib 14 40	+44 30	2-1
+112	2	Quæ omnes istas præcedit	3 β	11 40	*46 10	4-3
+113	3	Borealior quæ istam sequitur	4 θ	11 50	48 0	5
+114	4	Sequens istam et borealior ista	9 π	13 40	50 30	6
+115	5	Quæ fulgentem a meridie sequitur	8 γ	17 10	44 45	4
+116	6	Quæ istam propius sequitur	10 δ	19 10	44 50	4
+117	7	Quæ post istas rursus sequitur	13 ε	21 20	46 10	4
+118	8	Sequens cunctas quæ in corona sunt	14 ι	21 40	+49 20	4
+#const HERCULES
+119	1	Quæ in capite	64 α	Sco 17 40	+37 30	3
+120	2	Quæ in humero dextro penes axillam seu scapulam	27 β	3 40	43 0	3
+121	3	Quæ in brachio dextro	20 γ	1 40	40 10	3
+122	4	Quæ in cubito dextro	7 κ	Lib 28 0	37 10	4
+123	5	Quæ in humero sinistro	65 δ	Sco 16 40	48 0	3
+124	6	Quæ in brachio sinistro	76 λ	22 0	+49 30	4-3
+#doubt row 86 modern: only "μ" printed, no Flamsteed number
+#doubt row 96 modern: "52 ν¹" and "53 ν²" in a brace (right brace pointing to the numbers); written "{52 ν¹ | 53 ν²}"
+#doubt row 97 "humero.": a period appears printed at the end of the description (no leaders); kept
+#doubt row 102 long "7 40": a small stray mark before the 7 (print blemish, not an asterisk as far as visible); written without asterisk
+#doubt row 98 modern "1 o Coronæ": italic Latin o (omicron-looking); written as Latin "o"
+#page 51 printed 30
+#section Northern Constellations—continued
+#const HERCULES—continued
+125	7	Quæ in sinistro cubito	86 μ	Sco 27 40	+52 0	4-3
+126	8	De tribus quæ sunt in sinistra manus vola illa quæ sequitur	103 o	Sgr 5 30	52 50	4-3
+127	9	Borealis de duabus reliquis	94 ν	1 40	54 0	4-3
+128	10	Australior ipsarum	92 ξ	1 30	53 0	4-3
+129	11	Quæ in dextro latere	40 ζ	Sco *3 50	*53 10	3
+130	12	Quæ in latere sinistro	58 ε	10 10	53 30	4-3
+131	13	Borealior ista in vertebro sinistræ coxæ	59 d	10 0	*56 10	5
+132	14	Quæ in capite cruris ejusdem	61 c	11 10	58 30	5
+133	15	Præcedens de tribus quæ sunt in sinistro crure	67 π	14 0	59 50	4
+134	16	Sequens istam	69 e	15 20	60 20	4
+135	17	Quæ adhuc istam sequitur	75 ρ	16 20	61 15	4-3
+136	18	Quæ in genu sinistro	91 θ	Sgr 0 50	61 0	4
+137	19	Quæ in sinistra sura	85 ι	Sco 22 10	69 20	4
+138	20	Præcedens de tribus quæ sunt in extremitate pedis sinistri	74	15 20	70 15	6
+139	21	Media de tribus	77 x	16 50	71 15	6
+140	22	Sequens ipsarum	82 y	19 40	*72 0	6
+141	23	Quæ in vertebro coxæ dextræ	44 η	0 40	60 15	4-3
+142	24	Borealior ista in eodem crure	35 σ	Lib 25 20	63 0	4
+143	25	Quæ in genu dextro	22 τ	15 40	65 30	4-3
+144	26	Australior duarum quæ in genu dextro sunt	11 φ	13 40	63 40	4
+145	27	Borealior ipsarum	6 υ	10 10	64 15	4
+146	28	Quæ in tibia dextra	1 χ	11 10	60 0	4
+147	29	Quæ in extremitate dextri pedis est ipsa eadem in extremitate collorobi	{52 ν¹ | 53 ν²} Bootis	5 0	+57 30	4
+#inf INFORMATA
+148	1	Australior illa quæ est in brachio dextro.	24 ω	Sco 2 40	+38 10	5
+#const LYRA
+149	1	Fulgens quæ in testa est et vocatur Lyra	3 α	Sgr 17 20	+62 0	1
+150	2	Borealis de duabus quæ isti adhærent	{4 ε¹ | 5 ε²}	20 20	62 40	4-3
+151	3	Australior ipsarum	{6 ζ¹ | 7 ζ²}	20 20	61 0	4-3
+152	4	Quæ istas sequitur et media inter ortum cornuum.	12 δ²	23 40	60 0	4
+153	5	Borealior de duabus contiguis quæ sunt ad orientalem testæ partem	20 η	Cap 2 0	61 20	4
+154	6	Australior ipsarum	21 θ	*2 40	60 20	4-5
+155	7	Borealior duarum præcedentium quæ in jugo lyræ sunt	10 β	Sgr 21 0	56 10	3
+156	8	Australior ipsarum	9 ν²	20 50	55 0	4-5
+157	9	Borealior duarum sequentium quæ in jugo lyræ sunt	14 γ	24 10	55 20	3
+158	10	Australior ipsarum	15 λ	24 0	+54 45	4-5
+#const CYGNUS
+159	1	Quæ est in ore	6 β	Cap 4 30	+*49 20	3
+160	2	Quæ istam sequitur et est in capite	12 φ	9 0	50 30	5
+161	3	Quæ in medio collo	21 η	16 20	54 30	4-3
+162	4	Quæ in pectore	37 γ	28 30	57 20	3
+163	5	Fulgens quæ in cauda est	50 α	Aqr 9 10	60 0	2
+164	6	Quæ in cubito alæ dextræ est	18 δ	Cap *19 40	64 40	3
+165	7	Australis de tribus quæ sunt in pectine dextræ alæ	13 θ	22 30	69 40	4
+166	8	Media de tribus	10 ι	21 10	+71 30	4-3
+#doubt this page has handwritten pencil marks from a reader (lines near rows 153-158, margin notes "/ 4. r" by row 154 and "24 10" by row 158); only the printed text is transcribed
+#doubt row 153 long "Cap 2 0": a short pencil stroke before the "2" looks like a minus but is handwritten; ignored
+#doubt row 154 long "*2 40": a pencil bracket "(" is drawn before the asterisk; asterisk is printed
+#doubt row 158 long "24 0": circled in pencil, with "24 10" handwritten in the margin; printed reading is "24 0"
+#doubt row 159 lat "+*49 20": printed with the plus sign before the asterisk
+#doubt row 163 long sign is ♒ (Aquarius, checked at 600 dpi), then row 164 goes back to ♑ "Cap *19 40" as printed
+#doubt rows 138 modern "74" (number only), 139 "77 x" and 140 "82 y" are Latin letters as printed
+#doubt rows 148 "dextro." and 152 "cornuum.": a period is printed at the end of the description; kept
+#page 52 printed 31
+#section Northern Constellations—continued
+#const CYGNUS—continued
+167	9	Borealis ipsarum quæ est in extremitate pectinis.	1 κ	Cap 16 40	+74 0	4-3
+168	10	Quæ in cubito alæ sinistræ	53 ε	Aqr 0 50	49 30	3
+169	11	Borealior ipsarum et in medio ejusdem alæ	54 λ	3 50	52 10	4-3
+170	12	Quæ in extremitate pectinis alæ sinistræ	64 ζ	6 40	44 0	3
+171	13	Quæ in pede sinistro	58 ν	10 0	55 10	4-3
+172	14	Quæ in genu sinistro	62 ξ	14 30	57 0	4-3
+173	15	Præcedens de duabus quæ sunt in pede dextro	{30 o¹ | 31}	1 10	64 0	4
+174	16	Sequens ipsarum	32 o²	2 40	64 30	4
+175	17	Quæ in genu dextro nubi similis	{45 ω¹ | 46 ω²}	12 10	+*63 45	5
+#inf INFORMATÆ
+176	1	Australior duarum quæ sunt sub ala sinistra	{65 τ | 66 υ}	Aqr 10 40	+49 40	4-3
+177	2	Borealior ipsarum	67 σ	13 50	51 40	4-3
+#const CASSIOPEIA
+178	1	Quæ in capite	17 ζ	Ari 7 50	+45 20	4-3
+179	2	Quæ in pectore	18 α	10 50	46 45	3
+180	3	Borealior ipsa et est in cingulo	24 η	13 0	47 50	4
+181	4	Quæ supra sedem in cruribus est	27 γ	16 40	49 0	3-2
+182	5	Quæ in genibus	37 δ	20 40	45 30	3
+183	6	Quæ in tibia	45 ε	27 0	47 45	4
+184	7	Quæ in extremitate pedis	35 Hev. ι	Tau 1 40	47 20	4
+185	8	Quæ in sinistro brachio	33 θ	Ari 14 40	44 20	4
+186	9	Quæ sub cubito sinistro	34 φ	17 40	45 0	5
+187	10	Quæ in brachio dextro	8 σ	2 20	50 0	6
+188	11	Quæ supra pedem sedis est	15 κ	15 0	52 40	4-5
+189	12	Quæ in media sede seu cathedra	11 β	7 50	51 40	3
+190	13	Quæ in extremitate sedis	7 ρ	*3 40	+51 40	6
+#const PERSEUS
+191	1	Quæ in dextræ manus extremitate et est nebulosa	7 χ (cum)	Ari 26 40	+40 30	Neb.
+192	2	Quæ in dextro cubito	15 η	Tau 1 10	37 30	4
+193	3	Quæ in humero dextro	23 γ	2 40	34 30	3-4
+194	4	Quæ in humero sinistro	13 θ	Ari 27 30	32 20	4
+195	5	Quæ in capite	18 τ	Tau 0 40	34 30	4
+196	6	Quæ in occipite	18 Hev. ι	1 30	31 10	4
+197	7	Fulgens quæ est in dextro latere Persei	33 α	4 50	30 0	2
+198	8	Præcedens de tribus quæ sunt post illam quæ est in latere	35 σ	5 20	27 50	4
+199	9	Media de tribus	37 ψ	7 0	27 40	4
+200	10	Sequens ipsarum	39 δ	7 40	27 20	3
+201	11	Quæ in cubito sinistro	27 κ	0 30	27 0	4
+202	12	Fulgens quæ est in Gorgoneo	26 β	Ari 29 40	23 0	2
+203	13	Quæ istam sequitur	28 ω	29 10	21 0	4
+204	14	Quæ splendidam præcedit	25 ρ	27 40	21 0	4
+205	15	Reliqua quæ istam adhuc præcedit	22 π	26 50	22 15	4
+206	16	Quæ in genu dextro	72 b (21 Hev.)	Tau 14 50	*28 15	4
+207	17	Præcedens ipsam et est supra genu	47 λ	13 0	28 10	4
+208	18	Præcedens de duabus quæ supra poplitem	48 c	12 20	25 0	4
+209	19	Sequens quæ in ipso poplite est	51 μ	14 0	26 15	4
+210	20	Quæ in dextra sura	53 d	14 10	24 30	5
+211	21	Quæ in talo dextro	58 e	16 20	18 45	5-4
+212	22	Quæ in crure sinistro	41 ν	6 50	21 50	4-3
+213	23	Quæ in genu sinistro	45 ε	8 40	+19 15	3
+#doubt row 167 "pectinis.": a period is printed at the end of the description (no leaders); kept
+#doubt row 173 modern: brace with "30 o¹" and "31" (second line number only); written "{30 o¹ | 31}"
+#doubt row 175 lat "+*63 45": plus sign printed before the asterisk
+#doubt Cassiopeia rows 178-190: the Baily numbers are printed about half a line above their description lines (misaligned type); matched one-to-one in order with Ptolemy 1-13
+#doubt row 191 modern "7 χ (cum)" and mag "Neb." copied as printed (capital N)
+#doubt row 184 "35 Hev. ι" and row 196 "18 Hev. ι" copied as printed
+#page 53 printed 32
+#section Northern Constellations—continued
+#const PERSEUS—continued
+214	24	Quæ in tibia sinistra	46 ξ	Tau 8 20	+14 45	4
+215	25	Quæ in sinistro calcaneo	38 o	4 10	12 0	3-4
+216	26	Quæ istam sequitur et est in extremitate pedis sinistri	44 ζ	6 20	+11 0	3-2
+#inf INFORMATÆ
+217	1	Quæ ad ortum respectu ejus quæ in genu sinistro est	52 f	Tau 11 50	+18 0	5
+218	2	Quæ ad septentrionem respectu earum quæ in genu dextro est	14 Hev. Camel	15 0	31 0	5
+219	3	Præcedens earum quæ in Gorgoneo sunt	16 p¹	Ari 24 40	+20 40	obs.
+#const AURIGA
+220	1	Australior de tribus quæ sunt in capite	33 δ	Gem 2 30	+30 0	4
+221	2	Borealior et est supra caput	30 ξ	2 20	31 50	4
+222	3	Quæ in humero sinistro et vocatur Capella	13 α	Tau 25 0	22 30	1
+223	4	Quæ in humero dextro	34 β	Gem 2 50	20 0	2
+224	5	Quæ in cubito dextro	32 ν	1 10	15 15	4
+225	6	Quæ in vola dextra	37 θ	2 50	13 20	4-3
+226	7	Quæ in cubito sinistro	7 ε	Tau 22 0	20 40	4-3
+227	8	Sequens de duabus quæ sunt in vola sinistra et vocantur hœdi	10 η	22 10	18 0	4-3
+228	9	Præcedens ipsas	8 ζ	22 0	18 0	4
+229	10	Quæ in talo sinistro	3 ι	19 50	10 10	3-4
+230	11	Quæ in talo dextro communis cum Tauri cornu	23 γ=β Taur.	25 40	5 0	3-2
+231	12	Quæ ad septentrionem respectu ejus est in extremitate pedis	25 χ	26 0	8 30	5
+232	13	Adhuc borealior ista et est in vertebro	24 φ	26 20	12 10	5
+233	14	Parva quæ est supra sinistrum pedem	14	*23 0	+*10 20	6
+#const OPHIUCHUS
+234	1	Quæ in capite	55 α	Sco 24 50	+36 0	3-2
+235	2	Præcedens de duabus quæ sunt in humero dextro.	60 β	28 0	27 15	4-3
+236	3	Sequens ipsarum	62 γ	29 0	26 30	4
+237	4	Præcedens de duabus quæ sunt in humero sinistro	25 ι	13 20	33 0	4
+238	5	Sequens ipsarum	27 κ	14 40	31 50	4
+239	6	Quæ in cubito sinistro	10 λ	8 20	*23 45	4
+240	7	Præcedens de duabus quæ sunt in extremitate manus sinistræ	1 δ	5 0	17 0	3
+241	8	Sequens ipsarum	2 ε	6 0	16 30	3
+242	9	Quæ in cubito dextro	57 μ	26 40	15 0	4
+243	10	Præcedens de duabus quæ sunt in extremitate manus dextræ	64 ν	Sgr 2 20	13 40	4-5
+244	11	Sequens ipsarum	69 τ	3 20	14 20	4
+245	12	Quæ in genu dextro	35 η	Sco 21 10	7 30	3
+246	13	Quæ in tibia dextra	40 ξ	*23 40	2 15	4-3
+247	14	Præcedens de quatuor quæ sunt in pede dextro.	36 A	23 0	-2 15	4
+248	15	Quæ istam sequitur	42 θ	24 20	1 30	4-3
+249	16	Quæ adhuc istam sequitur	44 b	25 0	0 20	4
+250	17	Reliqua de quatuor quæ omnes sequitur.	51 c	25 50	*0 15	5
+251	18	Quæ istas sequitur et tangit calcaneum	52 ? 2 Sagitt.	27 10	+1 0	5
+252	19	Quæ in sinistro genu	13 ζ	12 10	11 50	3
+253	20	Borealior de tribus quæ sunt in sinistra tibia secundum rectam lineam	8 φ	11 40	5 20	5-4
+254	21	Media ipsarum	7 χ	10 40	3 10	5
+255	22	Australior de tribus	4 ψ	9 50	*1 40	5-4
+256	23	Quæ in sinistro calcaneo.	9 ω	12 20	0 40	5
+257	24	Quæ tangit plantam sinistri pedis	5 ρ	10 40	-0 45	4
+#doubt row 216 description is printed with very tight word spacing ("Quæistamsequituretestinextremitatepedissinistri"); written with normal spaces
+#doubt row 233 lat "+*10 20": plus sign printed before the asterisk; modern "14" is a number only
+#doubt row 247 lat "-2 15", row 251 "+1 0", row 257 "-0 45": the sign stands alone at the left of the cell; rows 248-250 have no sign printed
+#doubt row 251 modern "52 ? 2 Sagitt." copied as printed (question mark between 52 and 2)
+#doubt rows 235 "dextro.", 247 "dextro.", 250 "sequitur.", 256 "calcaneo.": a period seems printed at the end of the description before/without leaders; kept
+#doubt row 218 modern "14 Hev. Camel" printed without a final period
+#page 54 printed 33
+#section Northern Constellations—continued
+#inf INFORMATÆ
+258	1	Borealior de tribus quæ sunt ad ortum humeri dextri	66 n	Sgr 2 0	+28 10	4
+259	2	Media de tribus	67	2 40	26 20	4
+260	3	Australior ipsarum	68	3 0	25 0	4
+261	4	Sequens de tribus quasi supra mediam	70	3 40	27 0	4
+262	5	Borealior de quatuor et est solitaria	72	4 40	+33 0	4
+#const SERPENS
+263	1	Quæ in extremitate maxillæ est de illis quæ in capite quadrilateræ sunt	21 ι	Lib 18 50	+38 0	4
+264	2	Quæ nares tangit	38 ρ	21 40	40 0	4
+265	3	Quæ in tempore	41 γ	24 20	36 0	3
+266	4	Quæ in radice colli	28 β	22 0	34 15	3
+267	5	Media quadrilateri et est in ore	35 κ	21 20	37 15	4
+268	6	Exterior et ad septentrionem capitis	44 π	23 10	42 30	4
+269	7	Quæ post primum colli flexum est	13 δ	21 40	29 15	3
+270	8	Borealis de tribus deinceps sequentibus	27 λ	24 50	26 30	4
+271	9	Media de tribus	24 α	24 20	25 20	3
+272	10	Australis ipsarum	37 ε	26 20	24 0	3
+273	11	Præcedens manum sinistram Ophiuchi post sequentem flexum	32 μ	28 50	16 30	4
+274	12	Sequens eas quæ in manu sunt	3 υ Oph.	Sco 8 10	*13 15?	5
+275	13	Quæ post posteriorem partem dextri cruris Ophiuchi	53 ν	23 40	10 30	4
+276	14	Australior de duabus sequentibus istam	55 ξ	27 0	8 30	4-3
+277	15	Borealior ipsarum	56 o	27 50	10 50	4
+278	16	Quæ post manum dextram in flexu caudæ	57 ζ	Sgr 3 40	20 0	4
+279	17	Quæ istam sequitur et est in cauda similiter	58 η	8 40	21 10	4-3
+280	18	Quæ in extrema cauda est	63 θ	18 20	+27 0	4
+#const SAGITTA
+281	1	Quæ in ferro sagittæ solitaria est	12 γ	Cap 10 10	+39 20	4
+282	2	Sequens de tribus quæ in arundine sunt	8 ζ	6 40	39 10	6
+283	3	Media ipsarum	7 δ	5 50	39 50	5
+284	4	Præcedens de tribus	5 α	4 40	39 0	5
+285	5	Quæ in extremitate γλυφίδου sagittæ	6 β	3 20	+*38 40	5
+#const AQUILA
+286	1	Quæ in medio capite	63 τ	Cap 7 10	+26 50	4
+287	2	Quæ istam præcedit et est in collo	60 β	4 50	27 10	3
+288	3	Fulgens quæ in occipite et vocatur Aquila	53 α	3 50	29 10	2-1
+289	4	Quæ prope hanc ad septentrionem est.	59 ξ	4 40	30 0	3-4
+290	5	Præcedens de duabus quæ sunt in humero sinistro	50 γ	3 10	31 30	3
+291	6	Quæ istam sequitur	61 φ	6 0	31 30	5
+292	7	Præcedens de duabus quæ sunt in humero dextro	38 μ	Sgr 29 40	28 40	5
+293	8	Quæ hanc sequitur	44 σ	Cap 1 10	*26 40	5-4
+294	9	Quæ sub Aquilæ cauda remotior est et lacteum circulum tangit	17 ζ	Sgr 22 10	+36 20	3
+#inf INFORMATÆ
+295	1	Præcedens de duabus quæ sunt ab australi capitis parte	55 η	Cap 3 40	+21 40	3
+296	2	Quæ istam sequitur	65 θ	8 50	19 10	3
+297	3	Quæ ab austro et africo dextri aquilæ humeri est	30 δ	Sgr 26 0	25 0	4-3
+298	4	Quæ a meridie hujus est	41 ι	28 10	20 0	3
+299	5	Quæ australior hac adhuc est	39 κ	29 40	15 30	5
+300	6	Quæ cunctas præcedit	16 λ	*20 10	+18 10	3
+#doubt row 274 lat "*13 15?": a question mark is printed after the minutes (checked at 600 dpi); copied as printed
+#doubt row 274 modern "3 υ Oph." copied as printed; row 258 "66 n" is a Latin n; rows 259-262 modern are numbers only (67, 68, 70, 72)
+#doubt row 285 description contains Greek "γλυφίδου" (italic Greek in print); accent read as ί
+#doubt row 285 lat "+*38 40": plus sign printed before the asterisk
+#doubt row 289 "est.": a period seems printed at the end of the description before the leaders; kept
+#page 55 printed 34
+#section Northern Constellations—continued
+#const DELPHINUS
+301	1	Præcedens de tribus quæ in cauda sunt	2 ε	Cap 17 40	+29 10	3-4
+302	2	Borealior de duabus reliquis	5 ι	18 40	29 0	4-5
+303	3	Australior ipsarum	7 κ	18 40	27 45	4
+304	4	Australis earum quæ sunt in antecedente latere quadrilateri rhomboidis	6 β	18 30	32 0	3-4
+305	5	Borealior antecedentis lateris	9 α	20 10	*33 20	3-4
+306	6	Australis sequentis lateris rhombi	11 δ	21 20	32 0	3-4
+307	7	Borealis sequentis lateris	12 γ	23 10	33 10	3-4
+308	8	Australis de tribus quæ sunt inter caudam et rhombum.	3 η	17 30	30 15	6
+309	9	Præcedens de duabus reliquis borealibus.	4 ζ	*17 30	31 50	6
+310	10	Reliqua de ipsis et sequens	8 θ	19 0	+31 30	6
+#const EQUULEUS
+311	1	Præcedens duarum quæ sunt in capite	8 α	Cap 26 20	+20 30	obs.
+312	2	Quæ ipsam sequitur	10 β	28 0	20 40	obs.
+313	3	Præcedens duarum quæ in ore sunt	5 γ	26 20	25 30	obs.
+314	4	Quæ ipsam sequitur	7 δ	27 40	+25 0	obs.
+#const PEGASUS
+315	1	Quæ in umbilico est et communis cum capite Andromedæ	δ=21 α And.	Psc 17 50	+26 0	2-3
+316	2	Quæ in lumbis et extremitate pennæ	88 γ	12 10	12 30	2-3
+317	3	Quæ in humero dextro et in ipsa pedis radice	53 β	2 10	31 0	2-3
+318	4	Quæ in occipite et humero alæ	54 α	Aqr 26 40	19 40	2-3
+319	5	Borealior duarum quæ sunt in corpore sub ala	62 τ	Psc 4 30	25 30	4
+320	6	Australior ipsarum	68 υ	5 0	25 0	4
+321	7	Borealior duarum quæ in genu dextro sunt	44 η	Aqr 29 0	35 0	3
+322	8	Australior ipsarum	43 o	28 30	34 30	5
+323	9	Antecedens duarum propinquarum quæ in pectore sunt.	47 λ	26 10	29 0	4
+324	10	Sequens ipsarum	48 μ	27 0	29 30	4
+325	11	Præcedens duarum propinquarum quæ in collo sunt	42 ζ	18 50	18 0	3
+326	12	Sequens ipsarum	46 ξ	20 30	19 0	4
+327	13	Australior duarum quæ in juba sunt	50 ρ	21 20	15 0	5
+328	14	Borealior ipsarum	49 σ	20 30	16 0	5
+329	15	Borealior duarum propinquarum quæ in capite sunt	26 θ	*9 20	16 50	3
+330	16	Australior ipsarum	22 ν	8 0	16 0	4
+331	17	Quæ in rictu est	8 ε	5 20	22 30	3-2
+332	18	Quæ in dextro talo	29 π	23 40	41 10	4-3
+333	19	Quæ in genu sinistro	24 ι	17 40	34 15	4-3
+334	20	Quæ in talo sinistro	10 κ	12 20	+36 50	4-3
+#const ANDROMEDA
+335	1	Quæ in occipite	31 δ	Psc 25 20	+24 30	3
+336	2	Quæ in humero dextro	29 π	26 20	27 0	4
+337	3	Quæ in humero sinistro	30 ε	24 20	23 0	4
+338	4	Australis de tribus quæ sunt in dextro brachio	25 σ	23 40	32 0	4
+339	5	Borealior ipsarum	24 θ	24 40	33 30	4
+340	6	Media de tribus.	27 ρ	25 0	32 20	5
+341	7	Australis de tribus quæ sunt in extremitate manus dextræ	17 ι	19 40	41 0	4
+342	8	Media ipsarum	19 κ	20 40	42 0	4
+343	9	Borealis de tribus	16 λ	22 10	44 0	4
+344	10	Quæ in brachio sinistro	34 ζ	24 10	17 30	4
+345	11	Quæ in cubito sinistro	38 η	25 40	15 50	4
+346	12	Australior de tribus quæ sunt supra cingulum.	43 β	Ari 3 50	+*26 20	3
+#doubt row 308 mag "6": a stray dot is printed to the right of the 6 (print speck); written "6"
+#doubt rows 308 "rhombum.", 309 "borealibus.", 323 "sunt.", 340 "tribus.", 346 "cingulum.": a period seems printed at the end of the description; kept
+#doubt row 315 modern "δ=21 α And." copied as printed
+#doubt row 346 lat "+*26 20": plus sign printed before the asterisk
+#page 56 printed 35
+#section Northern Constellations—continued.
+#const ANDROMEDA—continued.
+347	13	Media ipsarum	37 μ	Ari 1 50	+30 0	4
+348	14	Borealis de tribus	35 ν	2 0	32 30	4
+349	15	Quæ supra pedem sinistrum	57 γ	16 50	28 0	3
+350	16	Quæ in pede dextro	54=φ Pers.	17 10	37 20	4-3
+351	17	Australior hac	51=υ Pers.	15 10	35 40	4-3
+352	18	Borealior duarum quæ sunt in poplite sinistro	50 υ	12 20	29 0	4-3
+353	19	Australior ipsarum	53 τ	12 0	28 0	4
+354	20	Quæ in genu dextro	42 φ	10 10	35 30	5
+355	21	Borealior duarum quæ sunt in syrmate	49 A	12 40	34 30	5
+356	22	Australior ipsarum	52 χ	14 10	32 30	5
+357	23	Exterior præcedensque de tribus quæ sunt in extremitate manus dextræ	1 o	Psc 11 40	+44 0	3
+#const TRIANGULUM.
+358	1	Quæ in vertice trianguli est	2 α	Ari 11 0	+16 30	3
+359	2	Præcedens de tribus quæ sunt in basi	4 β	16 0	20 40	3
+360	3	Media ipsarum	8 δ	*16 20	19 40	4
+361	4	Sequens de tribus	9 γ	16 50	+19 0	3
+#section Zodiacal Constellations.
+#const ARIES.
+362	1	Præcedens duarum quæ sunt in cornu	5 γ	Ari 6 40	+7 20	3-4
+363	2	Sequens ipsarum	6 β	7 40	8 20	3
+364	3	Borealior duarum quæ in rictu sunt	17 η	11 0	7 40	5
+365	4	Australior ipsarum	22 θ¹	11 30	6 0	5
+366	5	Quæ in collo est	8 ι	6 30	5 30	5
+367	6	Quæ in lumbo est	32 ν	17 40	6 0	6
+368	7	Quæ in radice caudæ	48 ε	21 20	4 50	5
+369	8	Præcedens de tribus quæ in cauda sunt	57 δ	23 50	1 40	4
+370	9	Media de tribus	58 ζ	25 20	2 30	4
+371	10	Sequens ipsarum	63 τ²	27 0	1 50	4
+372	11	Quæ in posteriore parte cruris est	{45 ρ² | 46 ρ³}	19 40	*1 10	5
+373	12	Quæ sub poplite	43 σ	18 0	-1 30	5
+374	13	Quæ in extremitate posterioris pedis	87 μ Ceti	15 0	5 15	4-3
+#inf INFORMATÆ.
+375	1	Quæ supra caput est quam Hipparchus in collo dicit	13 α	Ari 10 40	+*10 0	3-2
+376	2	Sequens fulgentiorque de quatuor quæ supra lumbos sunt	41 c	21 40	10 10	4
+377	3	Borealior reliquarum trium minusque splendidarum	39	21 20	12 40	5
+378	4	Media de tribus	35	19 40	11 10	5
+379	5	Australis ipsarum	33	19 10	+10 40	5
+#const TAURUS.
+380	1	Borealis de quatuor quæ sunt in abscissione	5 f	Ari 26 20	-6 0	4
+381	2	Sequens ipsam	4 s	26 0	7 15	4
+382	3	Quæ istam adhuc sequitur	2 ξ	*24 40	8 30	4
+383	4	Australissima de quatuor	1 o	24 20	9 15	4
+384	5	Quæ istas sequitur et est in dextra scapula	30 e	29 40	9 30	5
+385	6	Quæ in pectore	35 λ	Tau 3 40	8 0	3
+386	7	Quæ in genu dextro	49 μ	6 40	12 40	4
+387	8	Quæ in talo dextro	38 ν	3 0	14 50	4
+388	9	Quæ in genu sinistro	90 c¹	12 10	-10 0	4
+#doubt 355 modern "49 A": glyph looks like Λ (Greek capital lambda) but 49 Andromedae is A And; written Latin "A"
+#page 57 printed 36
+#section Zodiacal Constellations—continued.
+#const TAURUS—continued.
+389	10	Quæ in cubito sinistro	88 d	Tau 13 0	-13 0	4
+390	11	De Hyades, sic enim vocantur quæ in facie sunt, ea quæ in naribus	54 γ	9 0	5 45	3-4
+391	12	Quæ inter hanc et borealem oculum est	61 δ¹	10 20	4 15	3-4
+392	13	Quæ inter istam et australem oculum	{77 θ¹ | 78 θ²}	10 50	5 50	3-4
+393	14	Fulgens de Hyades, et est in oculo australi subrufa	87 α	12 40	5 10	1
+394	15	Reliqua quæ est in oculo boreali	74 ε	*11 50	3 0	3-4
+395	16	Quæ est in radice australis cornu et in aure	97 i	*17 10	4 0	4
+396	17	Australior duarum quæ sunt in cornu australi	104 m	20 20	5 0	5
+397	18	Borealior ipsarum	106 l¹	20 0	3 30	5
+398	19	Quæ est in extremitate cornu australis	123 ζ	27 40	2 30	3
+399	20	Quæ est in radice cornu borealis	94 τ	15 40	*0 15	4
+400	21	Quæ est in extremitate borealis cornu, eademque in dextro pede Aurigæ	112 β	25 40	+5 0	3
+401	22	Borealior duarum propinquarum quæ sunt in aure boreali	69 υ¹	12 0	0 30	5
+402	23	Australior ipsarum	65 κ	11 40	0 15	5
+403	24	Præcedens duarum parvarum quæ in collo sunt	37 A¹	7 0	0 40	5
+404	25	Quæ ipsam sequitur	50 ω²	9 0	-*1 0	6
+405	26	Australior antecedentis lateris quadrilateræ figuræ quæ in collo est	44 p	8 0	+5 0	5
+406	27	Borealior antecedentis lateris	42 ψ	8 30	*7 10	5
+407	28	Australior sequentis lateris	59 χ	12 0	3 0	5
+408	29	Borealior sequentis lateris	52 φ	11 40	5 0	5
+409	30	Borealis terminus antecedentis Pleiadum lateris	19 Taygeta	2 10	4 30	5
+410	31	Australis terminus antecedentis lateris	23 Merope.	*2 30	3 40	5
+411	32	Sequens et angustissimus Pleiadum terminus	27 Atlas	3 40	3 40	5
+412	33	Exterior et parva Pleiadum a septentrione	III 170	3 40	+5 0	4
+#inf INFORMATÆ.
+413	1	Quæ sub pede dextro est et scapula	10	Ari 25 0	-17 30	4
+414	2	Præcedens de tribus quæ supra cornu australe	102 ι	Tau 20 0	2 0	5
+415	3	Media de tribus	109 n	*24 0	1 45	5
+416	4	Sequens ipsarum	114 o	26 0	2 0	5
+417	5	Borealior de duabus quæ sunt sub extremitate cornu australis	126	29 0	6 20	5
+418	6	Australior ipsarum	129	29 0	7 40	5
+419	7	Præcedens de quinque quæ sub cornu boreali sequuntur	121	27 0	+0 40	5
+420	8	Quæ istam sequitur	125	29 0	1 0	5
+421	9	Quæ istam adhuc sequitur	132	Gem 1 0	1 20	5
+422	10	Borealior reliquarum duarum sequentium	136	2 20	3 20	5
+423	11	Australior ipsarum	139	3 20	+1 15	5
+#const GEMINI.
+424	1	Quæ est in capite præcedentis Geminorum	66 α	Gem 23 20	+*9 40	2
+425	2	Quæ est in capite sequentis Geminorum, subrufa	78 β	26 40	6 15	2
+426	3	Quæ est in sinistro præcedentis Geminorum cubito	34 θ	16 40	10 0	4
+427	4	Quæ in eodem brachio	46 τ	18 40	7 20	4
+428	5	Quæ ipsam sequitur et est in occipite	60 ι	22 0	5 30	4
+429	6	Quæ istam sequitur et est in dextro humero ejusdem	69 υ	24 0	4 50	4
+430	7	Quæ in humero sequenti sequentis Geminorum	77 κ	26 40	2 40	4
+431	8	Quæ in dextro latere antecedentis Geminorum	57 A	21 40	2 40	5
+432	9	Quæ in sinistro latere sequentis Geminorum	58	*23 10	*0 20	5
+433	10	Quæ in sinistro genu præcedentis Geminorum	27 ε	13 0	+1 30	3
+#doubt 410 modern printed "23 Merope." with a period after the name (kept as printed; may be a stray leader dot)
+#page 58 printed 37
+#section Zodiacal Constellations—continued.
+#const GEMINI—continued.
+434	11	Quæ sub sinistro genu sequentis Geminorum	43 ζ	Gem *18 10	-2 30	3
+435	12	Quæ in sinistra sequentis Geminorum axilla	55 δ	21 40	0 30	3
+436	13	Quæ supra dextrum poplitem ejusdem Geminorum	54 λ	*21 40	*6 0	3
+437	14	Quæ in extremo pede præcedentis Geminorum	7 η	6 30	1 30	4-3
+438	15	Quæ hanc in eodem pede sequitur	13 μ	*8 10	1 15	4-3
+439	16	Quæ in extremitate dextri pedis præcedentis Geminorum	18 ν	10 10	3 30	4-3
+440	17	Quæ in extremitate sinistri pedis sequentis Geminorum.	24 γ	12 0	7 30	3
+441	18	Quæ in extremitate dextri pedis sequentis Geminorum	31 ξ	14 40	-10 30	4
+#inf INFORMATÆ.
+442	1	Præcedens extremitatem pedum antecedentis Geminorum	1 H	Gem 4 10	-0 40	4
+443	2	Præcedens eam quæ est in genu antecedentis Geminorum et est splendida	44 κ Aurigæ.	6 30	+5 50	4-3
+444	3	Quæ præcedit genu sinistrum sequentis Geminorum	36 d	15 10	-2 15	5
+445	4	Borealis trium sequentium dextram sequentis Geminorum per rectam lineam	85	28 20	1 20	5
+446	5	Media de tribus	81 g	26 20	3 20	5
+447	6	Australis ipsarum et ad cubitum manus	74 f	26 0	4 30	5
+448	7	Quæ dictas tres sequitur et est splendida	16 ζ Cancri.	Cnc 5 40	-2 40	4
+#const CANCER.
+449	1	Media nubiformis convolutionis quæ in pectore dicta Præsepe	41 ε	Cnc 10 20	+*0 40	Neb.
+450	2	Borealior duarum præcedentium quadrilateræ figuræ, quæ est in nebula	33 η	7 40	1 15	4-5
+451	3	Australior præcedentium duarum	31 θ	8 0	-1 10	4-5
+452	4	Borealis duarum sequentium quadrilateræ quæ vocantur Aselli	43 γ	10 20	+2 40	4-3
+453	5	Australis ipsarum	47 δ	11 20	-0 10	4-3
+454	6	Quæ in australi forfice	65 α	16 30	5 30	4
+455	7	Quæ in boreali forfice	48 ι	8 20	+11 50	4
+456	8	Quæ in posteriore pede boreali	10 μ	2 40	1 0	5
+457	9	Quæ in posteriore pede australi	17 β	7 10	-*10 30	4-3
+#inf INFORMATÆ.
+458	1	Quæ super cubitum australis forficis est	{62 o¹ | 63 o²}	Cnc *15 40	-2 20	4-5
+459	2	Quæ sequitur extremitatem australis forficis	76 κ	21 10	5 40	4-5
+460	3	Præcedens duarum sequentium quæ sunt super nebulam	69 ν	14 0	+*7 15	5
+461	4	Sequens ipsarum	77 ξ	17 0	*4 50	5
+#const LEO.
+462	1	Quæ in extremitate naris	1 κ	Cnc 18 20	+10 0	4
+463	2	Quæ in apertione oris	4 λ	21 10	7 30	4
+464	3	Borealior duarum quæ sunt in capite	24 μ	24 20	12 0	3
+465	4	Australior ipsarum	17 ε	24 10	9 30	3-2
+466	5	Borealis de tribus quæ in collo sunt	36 ζ	Leo 0 10	11 0	3
+467	6	Sequens et media de tribus	41 γ	2 10	8 30	2
+468	7	Australis ipsarum	30 η	0 40	4 30	3
+469	8	Quæ est in corde et vocatur Regulus	32 α	2 30	0 10	1
+470	9	Australior ipsa et est quasi in pectore	31 A	3 30	-1 50	4
+471	10	Parum antecedens illam quæ in corde est	27 ν	0 0	0 15	5
+#doubt 440 description ends with a printed period ("...sequentis Geminorum.") before the column rule, no dot leaders; kept the period
+#doubt 443 modern printed "44κAurigæ." (no space before Aurigæ, trailing period); written "44 κ Aurigæ."
+#doubt 448 modern printed "16ζCancri." with trailing period; written "16 ζ Cancri."
+#doubt 452 description is spaced out in print ("Borealis duarum sequentium quadrilateræ quæ vocantur Aselli"); no "figuræ" printed
+#page 59 printed 38
+#section Zodiacal Constellations—continued.
+#const LEO—continued.
+472	11	Quæ in genu dextro	16 ψ	Cnc 27 20	-0 0	5
+473	12	Quæ in anteriore dextræ vola	5 ξ	24 10	3 40	6
+474	13	Quæ in anteriore sinistræ vola	14 o	27 20	4 10	4
+475	14	Quæ in genu sinistro	29 π	Leo 2 30	4 15	4
+476	15	Quæ in axilla sinistra	47 ρ	9 10	0 10	4
+477	16	Præcedens de tribus quæ sunt in ventre	46 i	7 0	+4 0	6
+478	17	Borealis reliquarum et sequentium duarum	52 k	10 20	5 20	6
+479	18	Australior ipsarum	53 l	*12 20	2 20	6
+480	19	Præcedens de duabus quæ sunt in lumbis	60 b	11 20	12 15	5
+481	20	Sequens ipsarum	68 δ	14 10	13 40	2-3
+482	21	Borealior duarum quæ sunt in vertebris	?	14 20	*11 {20 | 10}	5
+483	22	Australior ipsarum	70 θ	16 20	9 40	3
+484	23	Quæ in posterioribus cruribus	78 ι	20 20	5 50	3
+485	24	Quæ in posterioribus poplitibus	77 σ	21 40	1 15	4
+486	25	Australior hac et quasi in cubitis	84 τ	24 40	-0 50	4
+487	26	Quæ in posterioribus volis	91 υ	27 30	-*3 0	5
+488	27	Quæ in extremitate caudæ	94 β	24 30	+11 50	1-2
+#inf INFORMATÆ.
+489	1	Præcedens de duabus quæ sunt super scapulam	41 Leo Min.	Leo 6 0	+13 20	5
+490	2	Sequens ipsarum	54	8 10	15 30	5
+491	3	Borealis de tribus, quæ sunt sub latere	63 χ	17 30	1 10	4-5
+492	4	Media ipsarum	59 c	17 10	-0 30	5
+493	5	Australis ipsarum	58 d	18 0	2 40	5
+494	6	Borealissimum convolutionis nubilosæ quæ Coma Berenices vocatur, et est inter extrema Leonis et Ursæ	15 c Com. Ber.	24 50	+30 0	obs.
+495	7	Præcedens de australibus eminentibus Comæ Berenices	7 h Com. Ber.	24 20	25 0	obs.
+496	8	Sequens de ipsis in figura folii edere	23 k Com. Ber.	28 30	+25 30	obs.
+#const VIRGO.
+497	1	Australis de duabus quæ sunt in extremo craneo Virginis	3 ν	Leo *27 0	+4 15	5
+498	2	Borealior ipsarum	2 ξ	*26 20	5 40	5
+499	3	Borealior de sequentibus ipsas in facie	9 o	Vir 0 40	8 0	5
+500	4	Australior ipsarum	8 π	0 10	5 30	5
+501	5	Quæ est in extremitate australis alæ atque sinistræ	5 β	Leo 29 0	0 10	3
+502	6	Præcedens de quatuor, quæ sunt in ala sinistra	15 η	Vir 8 15	1 10	3
+503	7	Quæ ipsam sequitur	29 γ	13 10	2 50	3
+504	8	Quæ adhuc istam sequitur	46	17 10	2 50	5
+505	9	Ultima et sequens de quatuor	51 θ	21 0	1 40	4
+506	10	Quæ est sub cingulo in dextro latere	43 δ	14 20	8 30	3
+507	11	Præcedens de tribus quæ in dextra borealique ala sunt	30 ρ	8 10	13 50	5
+508	12	Australis reliquarum duarum	32 d²	10 10	11 40	6
+509	13	Borealis ipsarum et vocatur Previndemiatrix	47 ε	12 10	16 0?	3-2
+510	14	Quæ in extremitate manus sinistræ et vocatur Spica	67 α	26 40	-2 0	1
+511	15	Quæ sub cingulo juxta dextrum vertebrum	79 ζ	24 50	+8 40	3
+512	16	Borealis antecedentis lateris quadrilateræ figuræ quæ est in crure sinistro	74 l	26 20	3 20	5
+513	17	Australis antecedentis lateris	76 h	27 15	0 10	6
+514	18	Borealior de duabus, quæ in sequenti latere sunt.	82 m	Lib 0 0	1 30	4-5
+515	19	Australior lateris sequentis	68 i	Vir 28 0	-3 0	5
+516	20	Quæ in genu sinistro	86	Lib 1 40	1 30	5
+#doubt LAYOUT: the Baily column is printed out of step here. "482" and "483" are both printed beside Ptolemy 21 (the row with "?" and lat "*11{20/10}"), 484-488 beside Ptolemy 22-26, and Ptolemy 27 ("Quæ in extremitate caudæ", 94 β, 24 30, +11 50, 1-2) has NO Baily number printed; 489-496 sit about half a line high against INFORMATÆ 1-8. I assigned 482=21, 483=22 ... 488=27 (one number per row, no gap; count matches 482-496 = 15 rows). Alternative reading: Baily 482+483 both = Ptolemy 21 (two Baily entries for the lat variants 20/10) and Ptolemy 27 has no Baily number. Chosen because the count then runs on unbroken (Virgo starts at the next number); not checked against Baily's own catalogue.
+#doubt 482 lat printed "*11" followed by a brace holding "20" over "10" (two readings of the minutes); written "*11 {20 | 10}"
+#doubt 509 lat printed "16 0?" with a question mark; kept
+#doubt 494-496 modern printed "Com. Ber ." (space then dot, maybe a leader); written "Com. Ber."
+#doubt 514 description ends with a printed period ("...sunt."); kept
+#page 60 printed 39
+#section Zodiacal Constellations—continued.
+#const VIRGO—continued.
+517	21	Quæ in dextro crure posteriore	90 p	Vir 28 0	+8 30	5
+518	22	Media de tribus quæ sunt in syrmate	99 ι	Lib *6 40	7 30	4
+519	23	Australis ipsarum	98 κ	7 20	2 40	4
+520	24	Borealis ipsarum	105 φ	8 20	11 40	4
+521	25	Quæ in extremitate sinistri pedis atque australis	100 λ	10 0	0 30	4
+522	26	Quæ in extremitate dextri pedis atque borealis	107 μ	12 40	+9 50	3
+#inf INFORMATÆ.
+523	1	Præcedens de tribus quæ ad rectam lineam sub sinistro cubito sunt	26 χ	Vir 14 40	-3 30	5
+524	2	Media ipsarum	40 ψ	19 0	3 30	5
+525	3	Sequens ipsarum	49	22 15	3 20	5
+526	4	Præcedens de tribus quæ quasi ad rectam lineam sub Spica sunt	53	27 10	*7 20	6
+527	5	Media ipsarum et duplex	{61 | 63}	28 10	8 20	5
+528	6	Sequens trium	89	Lib *5 0	-7 50	6
+#const LIBRA.
+529	1	Fulgens earum quæ sunt in extremitate australis forficis	9 α	Lib 18 0	+0 40	2
+530	2	Borealior ipsa et minus splendida	7 μ	17 0	2 30	5
+531	3	Fulgens earum quæ sunt in extremitate borealis forficis	27 β	22 10	8 50	2
+532	4	Præcedens ipsas et obscura	19 δ	*17 40	8 30	5
+533	5	Quæ est in medio australis forficis	24 ι	24 0	-1 40	4
+534	6	Quæ istam præcedit in eadem forfice	21 ν	21 20	+1 15	4
+535	7	Quæ est in medio borealis forficis	38 γ	27 50	4 45	4
+536	8	Quæ istam in eadem forfice sequitur	46 θ	Sco 3 0	+3 30	4-5
+#inf INFORMATÆ.
+537	1	Antecedens de tribus borealibus quæ sunt in forfice boreali	37	Lib 26 10	+9 0	5
+538	2	Australis sequentium duarum	48 ψ	Sco 3 40	6 40	4-5
+539	3	Borealis ipsarum	51=ξ Scorp.	4 20	9 15	4-5
+540	4	Sequens de tribus intermediis	45 λ	3 30	0 30	6
+541	5	Borealis reliquarum duarum præcedentium	43 κ	0 20	0 20	5
+542	6	Australis ipsarum	0ʰ Arg. 14782.	1 10	-1 30	4
+543	7	Præcedens de tribus australioribus, quæ sunt in forfice australi	20=γ Scorp.	Lib 23 0	7 30	3
+544	8	Borealior duarum reliquarum sequentium	39	Sco 1 10	*8 10	4
+545	9	Australior ipsarum	40 τ	*2 0	-9 40	4
+#const SCORPIUS.
+546	1	Borealis de tribus splendidis, quæ sunt in fronte	8 β	Sco 6 20	+1 20	3
+547	2	Media ipsarum	7 δ	5 40	-1 40	3
+548	3	Australior de tribus	6 π	5 40	5 0	3
+549	4	Australior adhuc ista in altero pedum	5 ρ	6 0	-7 50	3
+550	5	Borealior duarum, quæ borealissimæ splendidarum adhæret	14 ν	7 0	+1 40	4
+551	6	Australis ipsarum	{9 ω¹ | 10 ω²}	6 20	0 30	4
+552	7	Præcedens de tribus splendidis, quæ sunt in corpore	20 σ	10 40	-3 45	3
+553	8	Media ipsarum et subrufa quæ vocatur Antares	21 α	12 40	4 0	2
+554	9	Sequens de tribus	23 τ	14 30	-5 30	3
+#doubt 542 modern printed "0ʰArg. 14782." (superscript h, no space, trailing period that may be a leader); written "0ʰ Arg. 14782."
+#doubt 539 / 543 modern printed "51=ξScorp.." and "20=γ Scorp ." (trailing dots may be leaders); written "51=ξ Scorp." and "20=γ Scorp."
+#page 61 printed 40
+#section Zodiacal Constellations—continued.
+#const SCORPIUS—continued.
+555	10	Præcedens duarum quæ sub ipsis in extremo pede sunt.	13 c²	Sco 9 20	-*6 10	5
+556	11	Sequens ipsarum	XVI 31 d	10 40	6 40	5
+557	12	Quæ in primo spondilo a corpore	26 ε	18 30	11 0	3
+558	13	Quæ post hanc in secundo spondilo	{XVI 189 μ¹ | XVI 193 μ²}	18 50	15 0	3
+559	14	Borealis de binis quæ in tertio spondilo sunt	XVI 198 ζ¹	20 0	18 40	4
+560	15	Australior de binis	XVI 206 ζ²	20 10	*19 0	4
+561	16	Quæ deinceps in quarto spondilo est	XVI 302 η	23 10	19 30	3
+562	17	Quæ post ipsam in quinto spondilo est	XVII 138 θ	28 10	18 50	3
+563	18	Quæ deinceps in sexto spondilo	XVII 210 ι¹	Sgr 0 30	16 40	3
+564	19	Quæ in septimo spondilo juxta aculeum	XVII 174 κ	Sco 29 0	15 10	3
+565	20	Sequens de duabus quæ in aculeo sunt	35 λ	27 30	13 20	3
+566	21	Præcedens ipsarum	34 υ	27 0	-13 30	4
+#inf INFORMATÆ.
+567	1	Quæ aculeum sequitur et est nebulosa	{γ Telescopii | XVII 229}	Sgr 1 10	-13 15	Neb.
+568	2	Præcedens duarum, quæ a septentrione aculei sunt	45 d. Oph	Sco 25 30	6 10	5-4
+569	3	Sequens ipsarum	3 Sagittarii.	*29 30	-*4 10	5
+#const SAGITTARIUS.
+570	1	Quæ in ferro sagittæ	10 γ	Sgr 4 30	-6 20	3
+571	2	Quæ in capulo sinistræ manus est	19 δ	7 40	6 30	3
+572	3	Quæ in australi parte Sagittarii est	20 ε	8 0	10 50	3
+573	4	Australior earum quæ sunt in boreali parte Sagittarii.	22 λ	9 0	1 30	3
+574	5	Borealior ipsarum et in extremitate arcus	{13 μ¹ | 15 μ²}	6 40	+2 50	4
+575	6	Quæ in humero sinistro	34 σ	15 20	-3 10	3
+576	7	Quæ hanc præcedit et est in sagitta	27 φ	13 0	*3 50	4-3
+577	8	Quæ in oculo est nebulosa et bina	{32 ν¹ | 35 ν²}	15 10	+0 45	Neb.
+578	9	Præcedens de tribus quæ sunt in capite	37 ξ²	15 40	2 10	4
+579	10	Media ipsarum	39 o	17 40	1 30	4
+580	11	Sequens de tribus	41 π	19 10	2 0	4
+581	12	Australior de tribus, quæ in boreali interscapilio sunt.	43 d	21 20	2 50	5
+582	13	Media ipsarum	44 ρ	22 20	4 30	4
+583	14	Borealis ipsarum	46 υ	22 50	6 30	4
+584	15	Obscura quæ tres istas sequitur	{54 e¹ | 55 e²}	*25 40	5 30	6
+585	16	Borealior de duabus quæ in australi interscapilio sunt.	61 g	29 30	5 50	5
+586	17	Australior ipsarum	56 f	27 40	2 0	6
+587	18	Quæ in humero dextro	{47 χ¹ | 49 χ³}	*22 20	-1 50	5
+588	19	Quæ in cubito dextro	{51 h¹ | 52 h²}	24 50	2 50	4
+589	20	De tribus quæ sunt in scapula, quæ prope occiput est.	42 ψ	20 0	2 30	5
+590	21	Media ipsarum et in ipsa latitudine scapulæ	40 τ	17 40	4 30	4-3
+591	22	Reliqua et quasi sub axilla	38 ζ	16 20	6 45	3
+592	23	Quæ in anteriori sinistro talo	{XIX 54 β¹ | XIX 62 β²}	17 40	23 0	2
+593	24	Quæ in genu ejusdem pedis	XIX 68 α	17 0	18 0	2-3
+594	25	Quæ in anteriori dextro talo	XVIII 17 η	6 40	13 0	3
+595	26	Quæ in crure sinistro	{XIX 330 κ¹ | XIX 333 κ²}	27 20	13 30	3
+596	27	Quæ in posteriore dextro cubito	XIX 297 ι	*26 50	-20 10	3
+#doubt LAYOUT 567-569: "568" is printed between INFORMATÆ rows 1 and 2, "569" beside row 2, and row 3 ("Sequens ipsarum", 3 Sagittarii) has no number beside it; assigned 567=1, 568=2, 569=3 (no gap; Sagittarius 1 = 570)
+#doubt 568 modern printed "45 d. Oph" (period after d); kept as printed
+#doubt 569 modern printed "3 Sagittarii." with trailing period; kept
+#doubt 555, 573, 581, 585, 589 descriptions end with a printed period right at the column rule (no leaders); kept the period
+#page 62 printed 41
+#section Zodiacal Constellations—continued.
+#const SAGGITARIUS—continued.
+597	28	Præcedens borealis lateris de quatuor quæ sunt in radice caudæ	58 ω	Sgr *27 40	-4 50	5
+598	29	Sequens borealis lateris	60 A	28 50	4 50	5
+599	30	Antecedens australis lateris	59 b	28 50	5 50	5
+600	31	Sequens australis lateris	62 c	29 40	-6 30	5
+#const CAPRICORNUS.
+601	1	Borealis de tribus quæ sunt in sequenti cornu	{5 α¹ | 6 α²}	Cap 7 20	+7 20	3
+602	2	Media ipsarum	8 ν	7 40	6 40	6
+603	3	Australis de tribus	9 β	7 20	5 0	3
+604	4	Quæ in extremitate antecedentis cornu est	{1 ξ¹ | 2 ξ²}	*6 0	8 0	6
+605	5	Australis de tribus quæ sunt in rictu	12 o	9 0	0 45	6
+606	6	Præcedens reliquarum duarum	10 π	8 40	1 45	6
+607	7	Sequens ipsarum	11 ρ	8 50	1 30	6
+608	8	Præcedens de tribus quæ sunt sub oculo dextro	7 σ	6 10	0 40	5
+609	9	Borealior duarum quæ sunt in collo	{13 τ¹ | 14 τ²}	11 40	3 50	6
+610	10	Australior earum	15 υ	11 50	*0 50	5
+611	11	Quæ sub genu dextro	16 ψ	10 50	-6 30	4
+612	12	Quæ est in genu sinistro atque flexo	18 ω	11 40	8 40	4
+613	13	Quæ in humero sinistro	24 A	16 40	7 40	4
+614	14	Præcedens duarum contiguarum quæ sunt sub ventre.	34 ζ	20 10	6 50	4
+615	15	Sequens ipsarum	36 b	20 20	6 0	5
+616	16	Sequens de tribus quæ sunt in medio corpore	28 φ	18 40	4 15	5
+617	17	Australior reliquarum duarum antecedentium	25 χ	16 40	4 0	5
+618	18	Borealior ipsarum	22 η	16 40	2 50	5
+619	19	Antecedens duarum, quæ sunt in scapula	23 θ	16 40	0 0	4
+620	20	Sequens ipsarum	32 ι	21 0	0 50	4
+621	21	Antecedens duarum, quæ sunt in spina australi	39 ε	23 20	4 45	4
+622	22	Sequens ipsarum	43 κ	25 0	4 30	4
+623	23	Antecedens duarum, quæ sunt apud caudam	40 γ	24 50	2 10	3
+624	24	Sequens ipsarum	49 δ	26 20	2 0	3
+625	25	Antecedens de quatuor, quæ sunt in boreali caudæ parte	42 d	26 50	+0 20	4
+626	26	Australis reliquarum trium	51 μ	28 40	0 0	5
+627	27	Media ipsarum	48 λ	27 40	2 50	5
+628	28	Borealis ipsarum	46 c¹	28 40	+4 20	5
+#const AQUARIUS.
+629	1	Quæ est in capite Aquarii	25 d	Aqr 0 20	+15 45	5
+630	2	Fulgentior duarum, quæ sunt in humero dextro	34 α	6 20	11 0	3
+631	3	Quæ sub ipsa obscurior	31 o	5 10	9 40	5
+632	4	Quæ in humero sinistro	22 β	Cap 26 30	8 50	3
+633	5	Quæ sub ipsa in scapula et quasi sub axilla	23 ξ	27 20	6 15	5
+634	6	Sequens de tribus, quæ sunt in vestimento manus sinistræ	13 ν	17 40	5 30	3
+635	7	Media ipsarum	6 μ	16 10	8 0	4
+636	8	Antecedens de tribus	2 ε	14 40	8 40	3
+637	9	Quæ in cubito dextro	48 γ	Aqr 9 30	8 45	3
+638	10	Borealis de tribus, quæ sunt in extremitate manus dextræ	52 π	11 40	10 45	3
+639	11	Antecedens duarum reliquarum et borealium	55 ζ dup	12 0	9 0	3
+640	12	Sequens ipsarum	62 η	13 20	+8 30	3
+#doubt constellation heading printed "SAGGITARIUS—continued." (misspelt in print, cf. "SAGITTARIUS." on p. 40); copied as printed
+#doubt 614 description ends with a printed period ("...sub ventre."); kept
+#page 63 printed 42
+#section Zodiacal Constellations—continued.
+#const AQUARIUS—continued.
+641	13	Præcedens duarum contiguarum, quæ sunt in dextro vertebro	43 θ	Aqr 6 10	+3 0	4
+642	14	Sequens ipsarum	46 ρ	7 0	*3 10	5
+643	15	Quæ in dextro clune	57 σ	8 40	-0 50	4
+644	16	Australis duarum quæ sunt in sinistro clune	33 ι	1 40	1 40	4
+645	17	Borealior ipsarum	38 e	3 10	+0 15	6
+646	18	Australior duarum quæ sunt in tibia dextra	76 δ	11 40	-7 30	3
+647	19	Borealior ipsarum et est sub poplite	71 τ	11 20	5 0	4
+648	20	Quæ in posteriori sinistri cruris parte	53 f	4 40	-5 40	5
+649	21	Australior duarum quæ sunt in tibia sinistra	68 g²	8 20	10 0	5
+650	22	Borealior ipsarum et est sub genu	66 g¹	7 50	9 0	5
+651	23	Antecedens duarum quæ sunt in ipso aquæ fluxu à manu	63 κ?	15 0	+2 0	4
+652	24	Quæ istam ex austro sequitur	73 λ	14 50	0 10	4
+653	25	Adhuc quæ istam sequitur et est post flexum	83 h	17 40	-1 10	4
+654	26	Quæ istam adhuc sequitur	90 φ	20 0	0 30	4
+655	27	Quæ est in flexu à meridie istius	92 χ	20 30	1 40	4
+656	28	Borealior duarum quæ adhuc à meridie istius sunt	91 ψ¹	19 0	3 30	4
+657	29	Australior ipsarum	{93 ψ² | 95 ψ³}	19 50	4 10	4
+658	30	Solitaria ad meridiem istarum	94	*17 50	8 15	5
+659	31	Antecedens duarum contiguarum post ipsam	102 ω¹	*22 40	11 0	5
+660	32	Sequens ipsarum	105 ω²	23 10	10 50	5
+661	33	Borealis de tribus quæ sunt in convolutione sequenti	{103 A¹ | 104 A²}	21 40	14 0	5
+662	34	Media de tribus	106 i¹	22 10	14 45	5
+663	35	Sequens ipsarum	108 i³	23 10	15 40	5
+664	36	Borealis de tribus quæ deinceps similiter sunt	98 b¹	17 0	14 10	4
+665	37	Media ipsarum	99 b²	17 30	15 0	4
+666	38	Australior ipsis de tribus	101 b³	18 20	15 45	4
+667	39	Præcedens de tribus, quæ sunt in reliqua convolutione.	86 c¹	11 50	*16 15	4
+668	40	Australior reliquarum duarum	89 c³	*12 40	15 20	4
+669	41	Borealior ipsarum	88 c²	13 10	14 0	4
+670	42	Aquæ ipsius ultima et est in ore Piscis Austrinus	79=α Pis. Aust.	7 0	-20 20	1
+#inf INFORMATÆ.
+671	1	Præcedens de tribus, quæ flexum id est curvaturam aquæ sequuntur	2 Ceti	Aqr 26 40	-15 30	4-3
+672	2	Borealior reliquarum duarum	6 Ceti	29 40	14 40	4-3
+673	3	Australior ipsarum	7 Ceti	29 0	-18 15	4-3
+#const PISCES.
+674	1	Quæ in antecedentis Piscis ore	4 β	Aqr 21 40	+9 15	4-3
+675	2	Australior duarum quæ sunt in cranio ejus	6 γ	24 10	7 30	4
+676	3	Borealior ipsarum	7 b	26 0	9 20	4
+677	4	Antecedens duarum quæ sunt in dorso	10 θ	28 10	9 30	4
+678	5	Sequens ipsarum	17 ι	Psc 0 40	7 30	4
+679	6	Antecedens duarum quæ sunt in ventre	8 κ	Aqr 26 0	4 30	4
+680	7	Sequens ipsarum	18 λ	29 40	3 30	4
+681	8	Quæ est in cauda Piscis ejusdem	28 ω	Psc 6 0	6 20	4
+682	9	Prima post caudam in lino	41 d	11 0	5 45	6
+683	10	Sequens ipsarum	51 dup	13 0	3 45	6
+684	11	Antecedens de tribus splendidis, quæ deinceps sunt	63 δ	17 10	2 15	4
+685	12	Media ipsarum	71 ε	*20 30	1 10	4
+686	13	Sequens de tribus	86 ζ dup	23 0	-0 10	4
+#doubt 648 lat printed "- .5 40" (a stray dot between the minus and the 5; also a small mark in the right margin beside this row); written "-5 40"
+#doubt 651 modern printed "63 κ?" with a question mark; kept
+#doubt 670 modern printed over two lines "79=α Pis." / "Aust."; joined "79=α Pis. Aust."
+#doubt 667 description ends with a printed period ("...convolutione."); kept
+#page 64 printed 43
+#section Zodiacal Constellations—continued.
+#const PISCES—continued.
+687	14	Borealior duarum parvarum, quæ sub ipsis in flexu sunt	80 e²	Psc *22 20	-2 0	6
+688	15	Australior ipsarum	89 f	*23 0	5 0	6
+689	16	Præcedens de tribus quæ sunt post flexum	98 μ	26 30	2 20	4
+690	17	Media ipsarum	106 ν	*28 40	4 40	4
+691	18	Sequens de tribus	111 ξ	Ari 0 40	7 45	4
+692	19	Quæ est in nodo linorum duorum	113 α dup.	2 30	8 30	3
+693	20	Antecedens earum quæ sunt à nodo in boreali lino	110 ο	0 30	1 40	4
+694	21	Australis de tribus quæ deinceps post ipsam sunt	102 π	0 10	+*1 50	5
+695	22	Media ipsarum	99 η	*0 20	5 20	3
+696	23	Borealis de tribus et est in extremitate caudæ	{93 | 94} ρ	0 30	9 0	4
+#doubt 696: Modern cell prints "93" over "94" in a brace followed by "ρ"; written "{93 | 94} ρ".
+697	24	Borealior duarum quæ sunt in ore piscis sequentis	82 g	2 0	21 45	5
+698	25	Australior ipsarum	83 τ	1 40	21 40	5
+699	26	Sequens de tribus parvis quæ sunt in capite	68 h	Psc 28 40	20 0	6
+700	27	Media ipsarum	67 k	27 40	19 50	6
+701	28	Antecedens de tribus	65 i dup.	27 0	20 20	6
+#doubt 701: a stray dot follows the lat "20 20" (looks like a printing speck); read as "20 20".
+702	29	Præcedens de tribus quæ in australi spina, post cubitum Andromedæ	74 ψ¹ dup	25 40	14 20	4
+#doubt 702: Modern printed "74 ψ¹dup" with no period after "dup" (unlike 692/701 "dup."); copied as "dup".
+703	30	Media ipsarum	79 ψ²	26 40	*13 0	4
+704	31	Sequens ipsarum	81 ψ³	27 40	12 0	4
+705	32	Borealior duarum quæ sunt in ventre	90 υ	Ari 2 10	17 0	4
+706	33	Australior ipsarum	85 φ	Psc 29 50	15 20	4
+707	34	Quæ est in spina sequenti juxta caudam	84 χ	Ari 0 0	+11 45	4
+#inf INFORMATÆ.
+708	1	Præcedens de duabus borealibus quadrilateræ figuræ quæ est sub Pisce antecedente	27	Psc 1 10	-2 40	4
+709	2	Sequens earum	29	2 15	2 30	4
+710	3	Præcedens australis lateris	30	0 40	5 30	4
+711	4	Sequens australis lateris	33	2 20	-5 30	4
+#section Southern Constellations.
+#const CETUS.
+712	1	Quæ in extremitate naris	91 λ	Ari 17 40	-7 45	4
+713	2	Sequens de tribus quæ sunt in rictu, et est in extrema maxilla	92 α	17 40	12 20	3
+714	3	Media ipsarum et est in ore medio	86 γ	12 40	11 30	3
+715	4	Præcedens de tribus et est in mento	82 δ	10 30	14 0	3
+716	5	Quæ est in supercilio et in oculo	?	*10 10	8 10	4
+717	6	Borealior hac et est quasi in capillis	?	12 40	6 20	4
+718	7	Præcedens hanc, et est quasi in juba	65 ξ¹	7 20	4 10	4
+719	8	Borealis antecedentis lateris quadrilateræ figuræ quæ est in pectore	72 ρ	3 0	24 30	4
+720	9	Australis antecedentis lateris	76 σ	3 20	28 0	4
+721	10	Borealis sequentis lateris	83 ε	6 40	25 10	4
+722	11	Australis sequentis lateris	89 π	7 0	27 30	3
+723	12	Media de tribus quæ sunt in corpore	52 τ	Psc 22 0	25 20	3
+724	13	Australis ipsarum	59 υ	23 0	30 50	4
+725	14	Borealis de tribus	55 ζ	25 0	20 0	3
+726	15	Sequens duarum quæ sunt juxta caudam	45 θ	19 40	*15 20	3
+727	16	Antecedens ipsarum	31 η	15 0	15 40	3
+728	17	Borealis sequentis lateris figuræ quadrilateræ, quæ est in cauda	19 φ²	11 0	-13 40	5
+#page 65 printed 44
+#section Southern Constellations—continued.
+#const CETUS—continued.
+729	18	Australis sequentis lateris	O. 198	Psc 10 40	-14 40	5
+730	19	Borealis præcedentis lateris	17 φ¹	9 20	13 0	5-4
+731	20	Australis præcedentis lateris	O. 161	9 0	14 0	5-4
+732	21	De duabus quæ sunt in extremis caudæ, quæ in boreali est	8 ι	4 40	9 40	3-4
+733	22	Quæ in extremitate australi caudæ	16 β	5 40	-20 20	3
+#const ORION.
+734	1	Nebulosa quæ in capite Orionis est	39 λ dup.	Tau 27 0	-*13 50	Neb.
+735	2	Splendida quæ in humero dextro et est subrufa	58 α	Gem 2 0	17 0	1-2
+736	3	Quæ in humero sinistro	24 γ	Tau 24 0	17 30	2-1
+737	4	Quæ sub ista sequitur	32 A	25 0	18 0	4-5
+738	5	Quæ est in cubito dextro	61 μ	Gem 4 20	14 30	4
+739	6	Quæ in brachio dextro	74 k	6 20	11 50	6
+740	7	Sequens et bina australis lateris figuræ quadrilateræ quæ est in extremitate manus dextræ	70 ξ	6 30	10 0	4
+741	8	Antecedens australis lateris	67 ν	6 0	9 45	4
+742	9	Sequens borealis lateris	72 f²	7 20	8 15	6
+743	10	Præcedens borealis lateris	69 f¹	6 40	8 15	6
+744	11	Præcedens de duabus quæ sunt in collorobo	54 χ¹	1 40	3 45	5
+745	12	Sequens ipsarum	62 χ²	*4 20	4 15	5
+746	13	Sequens de quatuor quæ sunt in scapula quasi ad rectam lineam	47 ω	Tau 27 50	19 40	4
+747	14	Præcedens istam	38 n²	26 20	20 0	6
+748	15	Quæ adhuc hanc præcedit	33 n¹	25 20	*20 20	6
+749	16	Reliqua et antecedens de quatuor	30 ψ²	24 10	20 40	5
+750	17	Borealissima earum quæ sunt in pelle manus sinistræ	15 y²	20 30	8 0	4
+751	18	Secunda a borealissima	11 y¹	19 20	8 10	4
+752	19	Tertia a borealissima	9 ο²	18 0	10 15	4
+753	20	Quarta a borealissima	7 π¹	16 20	12 50	4
+754	21	Quinta a borealissima	2 π²	15 10	14 15	4
+755	22	Sexta a borealissima	1 π³	14 50	15 50	3
+756	23	Septima a borealissima	3 π⁴	14 50	17 10	3
+757	24	Octava a borealissima	8 π⁵	15 20	20 20	3
+758	25	Reliqua et australissima earum quæ sunt in pelle	10 π⁶	16 20	21 30	3
+759	26	Antecedens de tribus quæ sunt in cingulo	34 δ	25 20	24 10	2
+760	27	Media ipsarum	46 ε	27 20	24 50	2
+761	28	Sequens de tribus	50 ζ dup.	28 10	25 40	2
+762	29	Quæ in ensis capulo	28 η	23 50	25 50	3
+763	30	Borealis de tribus conjunctis quæ sunt in ensis extremitate	{42 | 45} c	26 30	*28 40	4
+764	31	Media ipsarum	{41 θ¹ | 43 θ²}	26 40	29 10	3-4
+#doubt 764: Modern cell is "41 θ¹" over "43 θ²" with an opening brace on the left and a closing brace on the right; written "{41 θ¹ | 43 θ²}".
+765	32	Australis de tribus	44 ι	27 0	29 50	3
+766	33	Sequens de duabus quæ sunt sub ensis extremitate	49 d	27 40	30 40	4
+767	34	Præcedens ipsarum	36 υ	*26 10	30 50	4
+768	35	Splendida quæ est in extremitate pedis sinistri communis cum aqua	19 β	19 50	31 30	1
+769	36	Borealior ipsarum supra talum in tibia	20 τ	21 0	30 15	4-3
+770	37	Exterior sub sinistro calcaneo	29 e	23 20	31 10	4
+771	38	Quæ sub dextro et sequenti genu	53 κ	Gem 0 10	-33 30	3-2
+#const ERIDANUS.
+772	1	Quæ post illam quæ est in extremo pede Orionis in principio fluvii	69 λ	Tau 18 20	-31 50	4-3
+773	2	Borealior hac in flexu juxta suram Orionis	67 β	18 50	-28 15	4
+#page 66 printed 45
+#section Southern Constellations—continued.
+#const ERIDANUS—continued.
+774	3	Sequens de duabus quæ post istam deinceps sunt	65 ψ	Tau 18 0	-29 50	4
+775	4	Præcedens ipsarum	61 ω	14 40	28 15	4
+776	5	Sequens duarum quæ rursus deinceps sunt	57 μ	13 10	25 50	4
+777	6	Præcedens ipsarum	48 ν	*10 10	25 20	4
+778	7	Sequens de tribus quæ post ipsam sunt	42 ξ	6 20	26 0	5
+779	8	Media ipsarum	40 ο²	*5 30	*27 0	4
+780	9	Præcedens de tribus	38 ο¹	2 50	27 50	4
+781	10	Sequens de quatuor quæ parum deinceps distant	34 γ	Ari 27 0	32 50	3
+782	11	Præcedens istam	26 π	24 20	31 0	4
+783	12	Præcedens adhuc istam	23 δ	24 10	28 50	3
+784	13	Præcedens de quatuor	18 ε	22 0	28 0	3
+785	14	Sequens de quatuor quæ parum deinceps distantia distant	13 ζ	17 10	25 30	3
+786	15	Præcedens istam	{9 ρ² | 10 ρ³}	14 50	23 50	4
+#doubt 786: Modern cell is "9 ρ²" over "10 ρ³" with an opening brace left and a closing brace right; written "{9 ρ² | 10 ρ³}".
+787	16	Præcedens adhuc istam	3 η	12 10	*23 50	3
+788	17	Præcedens de quatuor	?	10 30	23 15	4
+789	18	Quæ in flexu fluvii est, primumque tangit pectus Ceti	1 τ¹	5 10	32 10	4
+790	19	Sequens istam	2 τ²	5 50	34 50	4
+791	20	Præcedens de tribus quæ deinceps sunt	11 τ³	8 50	38 30	4
+792	21	Media ipsarum	16 τ⁴	13 50	38 10	4
+793	22	Sequens de tribus	19 τ⁵	17 30	39 0	4
+794	23	Borealis antecedentis lateris de quatuor quæ deinceps quasi quadrangulum faciunt	27 τ⁶	21 20	41 20	4
+795	24	Australior antecedentis lateris	28 τ⁷	21 30	42 30	5
+796	25	Antecedens sequentis lateris	33 τ⁸	22 10	43 15	4
+797	26	Sequens hujus lateris et reliqua de quatuor	36 τ⁹	24 40	43 20	4
+798	27	Boreali sede duabus contiguis quæ ab istis ad ortum distant	50 υ⁶	Tau 4 10	50 20	4
+#doubt 798: description printed "Boreali sede duabus" (probably a misprint for "Borealis de duabus"); copied as printed.
+799	28	Australior ipsarum	52 υ⁷	5 0	51 45	4
+800	29	Sequens duarum quæ deinceps post flexum sunt	43 υ⁵	Ari 28 10	53 50	4
+801	30	Præcedens ipsarum	41 υ⁴	25 50	53 10	4
+802	31	Sequens de tribus quæ deinceps in nonnulla distantia sunt	III 202 υ³	17 50	53 0	4
+803	32	Media ipsarum	III 189 υ²	14 50	53 30	4
+804	33	Præcedens de tribus	III 149 υ¹	11 50	52 0	4
+805	34	Ultima fluvii et est splendida	{II 238 | II 239} dup | θ Eridani	0 10	-53 30	1
+#doubt 805: Modern cell: inner brace "II 238"/"II 239" then "dup", with "θ Eridani" below; an outer brace spans all three lines (left and right); written "{II 238 | II 239} dup | θ Eridani".
+#const LEPUS.
+806	1	Borealis antecedentis lateris quadrangulæ figuræ quæ in auribus	3 ι	Tau *19 40	-35 0	5
+807	2	Australis antecedentis lateris	4 κ	19 50	36 30	5
+808	3	Borealis sequentis lateris	7 ν	21 20	35 40	5
+809	4	Australis sequentis lateris	6 λ	21 20	36 40	5
+810	5	Quæ in mento est	5 μ	19 10	39 15	4-3
+811	6	Quæ in extremitate anterioris sinistri pedis	2 ε	16 10	45 15	4-3
+812	7	Quæ in medio corpore	11 α	25 50	41 30	3
+813	8	Quæ sub ventre	9 β	*24 20	44 20	3
+814	9	Borealior duarum, quæ sunt in posterioribus pedibus	15 δ	Gem 1 0	44 0	4-3
+815	10	Australior ipsarum	13 γ	Tau 29 0	45 50	4-3
+816	11	Quæ in lumbis	14 ζ	Gem 0 0	38 20	4-3
+817	12	Quæ in extremitate caudæ	16 η	2 40	-38 10	4-3
+#page 67 printed 46
+#section Southern Constellations—continued.
+#const CANIS MAJOR.
+818	1	Quæ in ore fulgentissima est, et vocatur Sirius, et est subrufa	9 α	Gem 17 40	-39 10	1
+819	2	Quæ in auribus	14 θ	19 40	35 0	4
+820	3	Quæ in capite	18 μ	21 20	36 30	5
+821	4	Borealis duarum quæ sunt in collo	23 γ	23 20	37 45	4
+822	5	Australis ipsarum	20 ι	20 20	40 0	4
+823	6	Quæ in pectore	15 π¹	20 30	42 40	5
+824	7	Borealis duarum quæ sunt in genu dextro	8 ν³	16 10	41 15	5
+825	8	Australior ipsarum	7 ν²	16 0	42 30	5
+826	9	Quæ in extremitate anterioris pedis	2 β	11 0	41 20	3
+827	10	Antecedens duarum quæ sunt in genu sinistro	4 ξ¹	14 40	46 30	5
+828	11	Sequens ipsarum	5 ξ²	16 10	45 50	5
+829	12	Sequens duarum quæ sunt in humero sinistro	24 ο²	24 40	46 10	4
+830	13	Præcedens ipsarum	16 ο¹	21 40	47 0	5
+831	14	Quæ est in cruris sinistri radice	25 δ	26 40	48 45	3-4
+832	15	Quæ sub ventre inter crura	21 ε	23 40	51 30	3
+833	16	Quæ in poplite pedis dextri	13 κ	*21 0	55 10	4
+834	17	Quæ in extremitate pedis dextri	1 ζ	9 40	53 45	3
+835	18	Quæ in cauda	31 η	Cnc 2 10	-50 40	3-4
+#inf INFORMATÆ.
+836	1	Quæ a septentrione capite canis	22 Monoc	Gem 19 30	-25 15	4
+837	2	Australissima de quatuor quæ sunt sub posterioribus pedibus quasi ad rectam lineam	θ Columbæ	*7 0	61 30	4
+838	3	Borealior hac	κ Col.	11 20	58 45	4
+839	4	Borealior adhuc ista	{δ Col. | =3 Can. Maj.}	13 0	57 0	4
+#doubt 839: Modern cell is "δ Col." over "=3Can. Maj." (no space printed after "3") with an opening brace left and a closing brace right; written "{δ Col. | =3 Can. Maj.}".
+840	5	Reliqua et borealior de quatuor	λ	14 10	56 0	4
+#doubt 840: Modern printed as a bare "λ" (no "Col."), apparently ditto for Columba; copied as "λ".
+841	6	Præcedens de tribus quæ sunt ad occasum rerum istarum quatuor quasi ad rectam lineam	μ Col.	Tau 28 0	55 30	4
+842	7	Media ipsarum	λ Col.	Gem 0 20	57 40	4
+843	8	Sequens de tribus	γ Col.	2 20	*59 30	4
+844	9	Sequens de duabus splendidis quæ sunt sub istis	β Col.	Tau 29 0	59 40	2
+845	10	Præcedens ipsarum	α Col.	26 0	57 40	2
+846	11	Reliqua et australior supradictis	ε Col.	22 10	-59 30	4
+#doubt 842: Modern printed "λ Col." although 840 already has "λ"; copied as printed.
+#const CANIS MINOR.
+847	1	Quæ in collo	3 β	Gem 25 0	-14 0	4
+848	2	Fulgens quæ est in posterioribus et vocatur Procyon	10 α	*29 10	16 10	1
+#const ARGO NAVIS.
+849	1	Præcedens duarum quæ sunt in extremitate navis	11 e	Cnc 10 20	-42 30	5
+850	2	Sequens earum	15 ρ Pup	14 20	43 20	3
+851	3	Borealior duarum contiguarum quæ sunt supra scutulum in puppi	7 ξ Pup	8 50	45 0	4
+852	4	Australior ipsarum	VII 220	8 40	46 0	4
+853	5	Præcedens istarum	VII 173	5 20	45 30	4
+854	6	Splendida quæ est in medio scutulo	VII 175 dup.	6 20	47 15	3
+855	7	Præcedens de tribus quæ sunt sub scutulo	VII 163	5 20	*49 30	4
+856	8	Sequens ipsarum	3 Pup	9 20	*49 30	4
+857	9	Media de tribus	VII 200 1 Pup.	8 30	49 15	4
+858	10	Quæ in χηνίσκου sive anserculo est	VII 277	14 0	49 50	4
+859	11	Borealior duarum quæ sunt in carina puppis	{VII 99 | VII 108} group	4 0	53 0	4
+860	12	Australior ipsarum	VII 68 π Pup.	4 0	-58 40	3
+#page 68 printed 47
+#section Southern Constellations—continued.
+#const ARGO NAVIS—continued.
+861	13	Borealior earum quæ sunt in foris puppis	VII 172 f Pup.	Cnc 10 10	-*55 30	5
+862	14	Præcedens de tribus quæ deinceps sunt	VII 186 {d¹ | d² Pup | d³}	12 10	58 40	5
+#doubt 862: Modern cell is "VII 186" followed by a brace over three lines "d¹" / "d²Pup" / "d³", with a closing brace right of the cell; written "VII 186 {d¹ | d² Pup | d³}".
+863	15	Media ipsarum	VII 214 c Pup.	13 40	57 15	4
+864	16	Sequens de tribus	VII 254 b Pup.	16 30	57 45	4
+865	17	Splendida quæ istas in foris sequitur	VII 306 ζ Pup.	21 10	*58 20	2
+866	18	Præcedens de duabus obscuris, quæ sunt sub splendida	VII 253 a Pup.	18 10	60 0	5
+867	19	Sequens ipsarum	Lac. 3128	21 0	59 20	5
+868	20	Præcedens de duabus quæ sunt supra splendidam dictam	VIII 21 h¹ Pup.	*23 0	56 40	5
+869	21	Sequens ipsarum	VIII 35 h² Pup.	24 20	57 40	5
+870	22	Borealis de tribus quæ sunt in scutulis et est quasi in malo	Lac. 3580	Leo 5 40	51 30	4-3
+871	23	Media ipsarum	VIII 168 d Vel.	6 10	55 40	4-3
+872	24	Australis de tribus	VIII 139 e Vel.	4 0	57 10	4-3
+873	25	Borealior de duabus contiguis quæ sunt sub istis	VIII 176 a Vel.	9 10	60 0	4-3
+874	26	Australior ipsarum	VIII 155 b Vel.	9 0	61 15	4-3
+875	27	Australis de duabus, quæ sunt in medio malo	VIII 145 β Pyx	0 10	*51 30	3
+876	28	Borealior ipsarum	VIII 162 α Pyx	Cnc 29 20	49 0	3
+877	29	Præcedens de duabus quæ sunt in extremitate mali	VIII 193 γ Pyx	28 0	43 20	4
+878	30	Sequens ipsarum	VIII 220 δ Pyx	29 0	43 30	4
+879	31	Quæ est sub tertia in sequento scutulo	IX 1 λ Vel.	Leo *14 10	54 30	2
+880	32	Quæ in abscissione fororum est	IX 116 ψ Vel.	17 30	51 15	2-3
+881	33	Quæ inter gubernacula in carina	VII 135 σ Pup.	Cnc 11 10	63 0	4
+882	34	Sequens istam obscura	VII 235 P. Pup.	19 0	64 30	6
+883	35	Splendida sequens istam sub foris	γ Vel	Leo 0 0	63 50	2
+884	36	Splendida quæ ad meridiem istius est in inferiore carina	χ Car.	8 30	69 40	2
+885	37	Antecedens de tribus, quæ istam sequuntur	ο Pup.	15 10	65 40	3
+886	38	Media ipsarum	δ Vel.	21 20	65 50	3
+887	39	Sequens de tribus	f Car.	26 0	67 20	2
+888	40	Præcedens de duabus sequentibus has juxta abscissionem	κ Vel.	Vir 1 0	62 50	3
+889	41	Sequens ipsarum	N. Vel.	8 0	*62 15	3
+890	42	Antecedens de duabus quæ sunt in boreali et præcedenti gubernaculo	V 315 = η Col.	Gem 4 0	65 50	4-3
+891	43	Sequens ipsarum	VI 205 ν Pup.	20 10	65 40	3-2
+892	44	Præcedens duarum reliquarum in gubernaculo et vocatur Canopus	α Argus	17 10	75 0	1
+893	45	Reliqua et sequens ipsarum	τ Pup.	29 0	-71 45	3-2
+#doubt 875: long "0 10" follows 874 "9 0" with no sign printed; sign Leo carries on, then 876 prints Cnc 29 20; copied as printed.
+#doubt 878: a stray apostrophe-like mark after "ipsarum" in the description; left out.
+#doubt 890: long sign read as Gem (♊) "4 0" after 889 Vir 8 0; sign looks clearly ♊ at 300 dpi; copied as read.
+#const HYDRA.
+894	1	Australis duarum præcedentium de quinque quæ sunt in capite et est in naribus	5 σ	Cnc 14 0	-15 0	4
+895	2	Borealior ipsarum et est supra oculum	4 δ	13 20	*13 10	4
+896	3	Borealis de duabus sequentibus et est quasi in cranio.	11 ε	15 20	11 30	4
+897	4	Australior ipsarum et est in oris hiatu	7 η	15 30	*14 45	4
+898	5	Quæ omnes istas sequitur et est quasi in mento	16 ζ	17 50	*12 0	4
+899	6	Præcedens duarum quæ sunt in radice colli	18 ω	20 20	11 50	5
+900	7	Sequens ipsarum	22 θ	23 20	13 40	4
+901	8	Media de tribus quæ deinceps in flexu colli sunt	32 τ²	28 50	15 20	4
+902	9	Sequens de tribus	35 ι	Leo 0 40	14 50	4
+903	10	Australissima ipsarum	31 τ¹	Cnc 28 30	17 10	4
+904	11	Borealis et obscura de duabus contiguis quæ sunt ab austro	{LL. 18657 | W. 9ʰ 439}	29 10	-19 45	6
+#page 69 printed 48
+#section Southern Constellations—continued.
+#const HYDRA—continued.
+905	12	Splendida de duabus contiguis	30 α	Leo 0 0	-*23 0	2
+906	13	Præcedens de tribus sequentibus post flexum	38 κ	6 0	26 30	4
+907	14	Media ipsarum	39 υ¹	8 40	26 0	4
+908	15	Sequens de tribus	40 υ²	11 10	*23 15	4
+909	16	Præcedens de tribus quæ deinceps quasi ad rectam lineam sunt	42 μ	18 0	24 40	3
+910	17	Media ipsarum	φ (2 Crat.)	20 0	23 0	4
+911	18	Sequens de tribus	ν (4 Crat.)	23 0	22 10	3
+912	19	Borealis de duabus quæ sunt post basim Crateræ.	(11 β Crat.)	Vir 1 30	25 45	4-3
+913	20	Australior ipsarum	χ¹ (9 Crat.)	2 20	30 10	4
+914	21	Præcedens de tribus post istas quæ sunt quasi in triangulo	ξ (19 Crat.)	12 10	31 20	4
+915	22	Media et australior ipsarum	ο (25 Crat.)	14 30	33 10	4
+916	23	Sequens de tribus	β (28 Crat.)	16 10	31 20	3
+917	24	Quæ post corvum est prope caudam	46 γ	Lib 0 0	13 40	4-3
+918	25	Quæ in extremitate caudæ	49 π	13 30	-17 40	4-3
+#doubt 912: Modern printed "(11 β Crat.)" with the opening parenthesis before "11" (other rows have the Greek letter outside); copied as printed.
+#inf INFORMATÆ.
+919	1	Quæ a meridie capitis	30 Mon	Cnc 12 30	-23 15	3
+920	2	Sequens eas quæ in collo sunt non multum ab illis distans	{24 Sextan | 15 α Sextan}	Leo 11 0	*10 10	3
+#doubt 920: Modern cell is "24 Sextan" over "15 α Sextan" with an opening brace left and a closing brace right; written "{24 Sextan | 15 α Sextan}".
+#const CRATER.
+921	1	Quæ in basi Crateræ est communis cum Hydro	7 α	Leo 26 20	-23 0	4
+922	2	Australior de duabus quæ sunt in medio Crateræ.	15 γ	Vir 2 30	19 30	4
+923	3	Borealior ipsarum	12 δ	0 0	18 0	4
+924	4	Quæ est in australi arcu oris	27 ζ	7 0	18 30	4-3
+925	5	Quæ est in boreali arcu oris	14 ε	Leo 29 20	13 40	4
+926	6	Quæ est in ansa australi	30 η	Vir 9 10	16 10	4-5
+927	7	Quæ est in ansa boreali	21 θ	*1 40	-11 50	4
+#const CORVUS.
+928	1	Quæ in rostro communis cum Hydro	1 α	Vir 15 20	-21 40	3
+929	2	Quæ est in collo juxta caput	2 ε	14 20	19 40	3
+930	3	Quæ in pectore	5 ζ	16 40	18 10	5
+931	4	Quæ in antecedente dextraque ala	4 γ	13 30	14 50	3
+932	5	Præcedens de duabus quæ sunt in ala sequenti	7 δ	16 40	12 30	3
+933	6	Sequens ipsarum	8 η	17 0	11 45	4
+934	7	Quæ in extremo pede communis cum Hydro	9 β	20 30	-18 10	3
+#const CENTAURUS.
+935	1	Australissima de quatuor quæ sunt in capite	2 g	Lib 10 30	-21 40	5-4
+936	2	Borealior ipsarum	4 h	10 0	18 50	5-4
+937	3	Antecedens de duabus reliquis et mediis	1 i	9 10	20 30	4-3
+938	4	Sequens ipsarum et reliqua de quatuor	3 k	10 0	20 0	5-4
+939	5	Quæ in sinistro antecedentique humero	XIII 53 ι	6 10	25 40	3
+940	6	Quæ in humero dextro	5 θ	15 40	22 30	3
+941	7	Quæ in sinistra scapula	XIII 99 d	9 10	27 30	4
+942	8	Borealior de duabus præcedentibus quæ sunt in Thyrso	XIV 40 ψ	18 10	22 20	4
+#doubt 942: the numbers and modern name of 942 are printed on the FIRST line of the wrapped description (not the last); assigned to 942.
+943	9	Australior ipsarum	XIV 55 a	19 10	23 45	4
+944	10	De reliquis duabus quæ est in extremo Thyrsi	XIV 150 c¹	22 0	18 15	4
+945	11	Reliqua et australior hac	XIV 141 b	22 30	20 50	4
+946	12	Præcedens de tribus quæ sunt in dextro latere	XIII 197 ν	13 20	28 20	4-3
+947	13	Media ipsarum	XIII 198 μ	14 0	29 20	4-3
+948	14	Sequens de tribus	XIII 246 φ	15 10	-28 0	4-3
+#page 70 printed 49
+#section Southern Constellations—continued.
+#const CENTAURUS—continued.
+949	15	Quæ est in dextro brachio	XIII 288 χ	Lib 16 20	-26 30	4-3
+950	16	Quæ in dextro cubito	XIV 109 η	22 50	25 15	3
+951	17	Quæ in extremitate manus dextræ	XIV 216 κ	27 30	24 0	4
+952	18	Splendida quæ est in conjunctione humani corporis	XIII 231 ζ	18 0	33 30	3-2
+953	19	Sequens de duabus obscuris, quæ sunt borealiores hac.	XIII 267 υ²	17 40	31 0	5
+954	20	Præcedens ipsarum	XIII 249.υ¹	16 50	30 20	5
+#doubt 954: Modern printed "XIII 249.υ¹" with a dot between 249 and υ¹ (other rows have a space); copied as printed.
+955	21	Quæ est in principio scapulæ	ω cum	12 10	34 50	5
+#doubt 955: Modern printed "ω cum" (sic); copied as printed.
+956	22	Antecedens hanc in dorso equi	f	9 0	37 40	5
+957	23	Sequens de tribus quæ sunt in lumbis	γ	5 50	40 0	3
+958	24	Media ipsarum	τ	5 0	40 20	4
+959	25	Antecedens de tribus	σ	2 40	41 0	5
+960	26	Præcedens de duabus contiguis quæ sunt in crure dextro	δ	2 40	46 10	3
+961	27	Sequens ipsarum	ρ	3 30	46 45	4
+962	28	Quæ in pectore sub axilla equi	M	18 20	40 45	4
+963	29	Præcedens de duabus quæ sunt sub ventre	ε	16 20	43 0	2
+964	30	Sequens ipsarum	Q	17 40	43 45	3
+965	31	Quæ est in poplite pedis dextri	γ Crucis	10 0	51 10	2
+966	32	Quæ est in talo ejusdem pedis	β Crucis	15 20	51 40	2
+967	33	Quæ sub poplite sinistri pedis	δ Crucis	6 20	55 10	4
+968	34	Quæ in sura ejusdem pedis	α Crucis	11 10	55 20	2
+969	35	Quæ in extremo anterioris dextri pedis	α Centauri	Sco 8 20	*44 10	1
+970	36	Quæ in genu sinistri pedis	β Centauri	Lib 24 10	45 20	2
+971	37	Quæ est extra sub dextro posteriore pede	μ Crucis	14 40	-49 10	4
+#const LUPUS.
+972	1	Quæ in extremo posteriore pede apud manum Centauri.	XIV 211 β	Lib 28 0	-24 50	3
+973	2	Quæ in poplite ejusdem pedis	α	25 50	29 10	3
+974	3	Præcedens de duabus quæ sunt in scapula	XV 31 δ	Sco 1 0	21 15	4
+975	4	Sequens earum	XV 98 γ	4 10	21 0	4
+976	5	Quæ in medio feræ corpore	XV 35 ε	3 0	25 10	4
+977	6	Quæ in ventre sub latere	λ	0 10	27 0	5
+978	7	Quæ in crure	XV 242 π	0 40	29 0	5
+979	8	Borealior de duabus quæ sunt juxta radicem cruris	μ	4 40	28 30	5
+980	9	Australior ipsarum	κ	3 40	30 10	5
+981	10	Quæ in extremis lumbis	ζ	5 40	33 10	5
+982	11	Australis de tribus quæ sunt in extrema cauda	ρ?	Lib {20 20 | *26 0 | 22 0}	31 20	5
+#doubt 982: Long. cell prints the Libra sign then a brace with three values stacked "20 20" / "*26 0" / "22 0", and a closing brace before the lat "31 20"; written "Lib {20 20 | *26 0 | 22 0}".
+983	12	Media de tribus	ι	*21 50	30 30	4
+984	13	Borealior ipsarum	{XIV 66 τ¹ | XIV 67 τ²}	23 0	29 20	4-3
+985	14	Australior de duabus quæ sunt in collo	XV 217 η	Sco 8 50	17 0	4
+986	15	Borealior ipsarum	XV 248 θ	9 20	15 20	4-3
+987	16	Præcedens de duabus quæ sunt in rictu	XV 174 Fl. 5 χ	5 40	13 20	4
+988	17	Sequens ipsarum	XV 204 ξ	6 40	11 50	4
+989	18	Australior de duabus quæ sunt in anteriore pede	XV 10 Fl. 1 i	Lib *27 20	*11 30	4-3
+990	19	Borealior ipsarum	XV 22 Fl. 2 f	*27 30?	-10 0	4-3
+#doubt 990: Long. printed "*27 30" followed by a "?" in the cell; written "*27 30?".
+#doubt 978-981: faint stray dots beside the Mag. "5" of 978/980; read as plain "5".
+#const ARA.
+991	1	Borealior de duabus quæ sunt in basi	σ	Sco 27 40	-22 40	5
+992	2	Australior ipsarum	θ	Sgr *3 0	25 45	4
+993	3	Quæ est in media aræ	α	Sco *26 10	26 30	4-3
+994	4	Borealis de tribus quæ sunt in foco	ε¹	20 40	-30 20	5
+#page 71 printed 50
+#section Southern Constellations—continued.
+#const ARA—continued.
+995	5	Australior reliquarum et contiguarum duarum	γ	Sco 25 10	-34 10	4-3
+996	6	Borealior ipsarum	β	25 0	33 20	4
+997	7	Quæ est in extremitate	ζ	20 50	-*34 0	4
+#const CORONA AUSTRALIS.
+998	1	Antecedens extra australem arcum	{XVIII 73 δ¹ | XVIII 76 δ²} Tel.	Sgr 9 10	-21 30	4
+999	2	Quæ ipsam sequitur et est in corona	{XVIII 166 η¹ | XVIII 169 η²}	11 40	21 0	5
+#doubt 999: Mag. printed "•5" with a raised dot before the 5 (likely a stray mark); written "5". Modern is "XVIII 166 η¹" over "XVIII 169 η²" with a closing brace right; written "{XVIII 166 η¹ | XVIII 169 η²}".
+1000	3	Quæ istam sequitur	Lac. 7909	13 10	20 20	5
+1001	4	Sequens adhuc istam	XVIII 250 ζ	14 50	20 0	4
+1002	5	Quæ post istam est ante Sagittarii genu	XVIII 291 δ	16 10	18 30	5
+1003	6	Quæ post istam est borealior quam fulgens quæ est in genu	XVIII 305 β	17 0	17 10	4
+1004	7	Borealior hac	XVIII 300 α	*16 50	16 0	4
+1005	8	Adhuc borealior ista	XVIII 280 γ	16 30	15 10	4
+1006	9	Sequens de duabus præcedentibus istam in boreali arcu	XVIII 230 ε	15 10	15 20	6
+1007	10	Præcedens de duabus obscuris	XVIII 222 ν	14 40	14 50	6
+1008	11	Hanc etiam satis præcedens	XVIII 142 λ	11 50	*14 40	5
+1009	12	Adhuc istam præcedens	Lac. 7748	9 40	15 50	5
+1010	13	Reliqua et australior quam supradicta	XVIII 85 θ	9 10	-18 30	5
+#const PISCIS AUSTRINUS.
+1011	1	Quæ est in ore, est eadem cum principio aquæ.	24 α	Aqr 7 0	-*20 20	1
+1012	2	Præcedens de tribus quæ sunt in australi capitis circumferentia	17 β	0 40	20 20	4
+1013	3	Media ipsarum	22 γ	4 10	22 15	4
+1014	4	Sequens de tribus	23 δ	5 20	22 30	4
+1015	5	Quæ est ad branchias	18 ε	4 20	16 15	4-3
+1016	6	Quæ est in dorsali australique spina	14 μ	Cap 25 10	19 30	5
+1017	7	Sequens de duabus quæ sunt in ventre	ζ	Aqr 1 10	15 10	5
+1018	8	Antecedens ipsarum	16 λ	Cap 28 50	14 40	4
+1019	9	Sequens de tribus quæ sunt in boreali spina	12 η	25 10	15 0	4
+1020	10	Media ipsarum	10 θ	21 50	16 30	4
+1021	11	Præcedens de tribus	9 ι	21 0	18 10	4
+1022	12	Quæ in extrema cauda	γ Gruis	20 10	-22 15	4
+#inf INFORMATÆ.
+1023	1	Præcedens de tribus splendidis antecedentibus Piscem	α Micros	Cap 8 0	-22 20	3-4
+1024	2	Media ipsarum	γ Micros	11 10	22 10	3-4
+1025	3	Sequens de tribus	ε Micros	14 0	21 10	3-4
+1026	4	Præcedens hanc et est obscura	XX 445	12 0	20 50	5
+1027	5	Australior de duabus reliquis quæ sunt in septentrione	XXI 12	13 50	17 0	4
+1028	6	Borealis ipsarum	24 A Capric.	13 50	-14 50	4

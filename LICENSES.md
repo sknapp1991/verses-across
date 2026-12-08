@@ -436,6 +436,28 @@ Sacred-texts.com now turns automated downloads away, so these come from Project 
   and inline source references left out; where Perseus marks an editor's correction, only the corrected reading is
   shown; three typing slips in the Perseus file are corrected in the script ("0" for "O", "bout", "kilIer"). Books VI–X come from vols. III–IV (1933, 1935), which are not clearly public domain yet, so they are
   not included.
+- **Manilius, Astronomica** (`scripts/import-manilius.ts`, added Dec 8 2026; Verses Across, Greek & Roman › Manilius) —
+  "The Five Books of M. Manilius, containing a system of the ancient astronomy and astrology", Thomas Creech's English
+  verse translation (London: Jacob Tonson, 1697; public domain). The OCR of the 1697 type was too rough to clean, so
+  the text was typed page by page from the archive.org scan of an Early English Books copy
+  (bim_early-english-books-1641-1700_the-five-books-of-m-man_manilius-marcus_1697; typed source in
+  `scripts/manilius/`), with the OCR as a draft, then checked line by line against that OCR by script and spot-checked
+  against the page images; no full second proofreading. Spelling, capitals, punctuation and misprints as printed; long s
+  shown as s, the V-shaped italic U as U, ligatures as plain letters. Letters lost in the binding gutter are supplied
+  in [brackets] at eight places; some faint punctuation is uncertain. Of the two settings of Book II's opening in the scan,
+  the one that runs on into the book is used. Chapter = book (5); verse = verse paragraph. The dedication, Creech's
+  preface, prose arguments, side-notes, notes and errata are left out.
+- **Ptolemy's Catalogue of Stars** (`scripts/import-ptolemy-catalogue.ts`, added Dec 8 2026; Library Across,
+  Non-fiction › Science) — C. H. F. Peters and E. B. Knobel, "Ptolemy's Catalogue of Stars: a revision of the
+  Almagest" (Washington: Carnegie Institution of Washington, Publication 86, 1915; public domain). Catalogue I only:
+  its 1,028 entries (Baily's numbering; Ptolemy counts 1,022 stars, and a few shared stars appear under both figures) with Ptolemy's number, the Latin description, the modern identification,
+  longitude, latitude and magnitude. The OCR of the table is unusable, so it was typed from the page images of the archive.org
+  scan of Cornell's copy (cu31924012300491; typed table in `scripts/ptolemy-catalogue/`), every number read at 300 dpi
+  and checked against the images; the script checks the numbering, counts and ranges. The zodiac sign and latitude sign, printed only where they change, are carried down to
+  every star; asterisks (Peters and Knobel's departures from Baily) are kept; in two places where the printed Baily
+  column is out of step (Leo, Sagittarius's unformed stars) one number is given per row (inferred from the count, which then runs on unbroken). Chapter
+  = constellation in Ptolemy's order (48); verse = star. The introduction, notes, Catalogues II–III and the
+  collations are left out.
 - **The Quran in Spanish** — Julio Cortés, from the Tanzil Project's translations, which allow
   non-commercial use with credit.
 
