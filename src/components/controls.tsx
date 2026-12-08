@@ -1069,15 +1069,18 @@ export function LanguageColors() {
         checked={s.langColors}
         onChange={(on) => updateSettings({ langColors: on })}
         label="Coloured text"
-        hint={
-          <>
-            Each version can have its own colour (colour block in “Your columns”); otherwise its language colour is used. “Normal” is black
-            in light mode and white in dark mode.
-          </>
-        }
+        hint="Give each version on screen its own text colour, so the columns are easy to tell apart."
       />
+      {/* (my brother, hub 449aef59: less to read) the versions on screen first; language colours folded below */}
       {s.langColors && (
-        <div className="grid grid-cols-2 gap-1">
+        <div className="space-y-2">
+          <SelectedVersionColors />
+          <details className="rounded-lg border border-line">
+            <summary className="flex min-h-10 cursor-pointer select-none items-center px-3 text-sm text-muted hover:text-ink">
+              Colours by language
+            </summary>
+            <p className="px-3 text-[11px] text-faint">Used for any version you haven&rsquo;t given its own colour.</p>
+            <div className="grid grid-cols-2 gap-1 p-1">
           {LANGUAGES.map((l) => {
             const color = s.palette[l.code] ?? DEFAULT_PALETTE[l.code] ?? "";
             return (
@@ -1090,21 +1093,21 @@ export function LanguageColors() {
                   <span
                     className={`h-7 w-7 shrink-0 cursor-pointer rounded border border-line ${color ? "" : "bg-ink"}`}
                     style={{ background: color || undefined }}
-                    title={color ? undefined : "Normal text colour: black in light mode, white in dark mode"}
+                    title={color ? undefined : "The normal text colour"}
                   />
                 </ColorPicker>
-                <span style={{ color: color || undefined }}>
+                <span className="min-w-0 truncate" style={{ color: color || undefined }}>
                   {l.name}
-                  {!color && <span className="block text-[11px] leading-tight text-faint">Normal (black / white in dark mode)</span>}
                 </span>
               </div>
             );
           })}
-          <SelectedVersionColors />
+            </div>
+          </details>
           <button
             type="button"
             onClick={() => updateSettings({ palette: {}, versionColors: {} })}
-            className="col-span-2 min-h-11 rounded-lg text-sm text-accent hover:bg-raised"
+            className="min-h-10 w-full rounded-lg text-sm text-accent hover:bg-raised"
           >
             Reset colours
           </button>
@@ -1119,8 +1122,8 @@ function SelectedVersionColors() {
   const { versions } = useReaderState();
   const s = useSettings();
   return (
-    <div className="col-span-2 space-y-1 border-t border-line pt-2">
-      <p className="px-2 text-[11px] font-semibold uppercase tracking-wide text-faint">Your versions</p>
+    <div className="space-y-1">
+      <p className="px-2 text-[11px] font-semibold uppercase tracking-wide text-faint">On screen</p>
       <div className="grid grid-cols-2 gap-1">
         {versions.map((id) => {
           const v = getVersion(id);
@@ -1150,7 +1153,6 @@ function SelectedVersionColors() {
           );
         })}
       </div>
-      <p className="px-2 pt-1 text-[11px] font-semibold uppercase tracking-wide text-faint">Languages</p>
     </div>
   );
 }
