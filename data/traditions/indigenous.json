@@ -1,0 +1,307 @@
+{
+  "id": "indigenous",
+  "name": "Indigenous & Shamanic Traditions",
+  "tagline": "The religious ways of many Indigenous peoples, rooted in land, ancestors, spirits and ceremony, and kept mostly by word of mouth.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "Ancient and ongoing; each people's tradition has its own history"
+    },
+    {
+      "label": "Peoples on our shelf",
+      "value": "Aboriginal Australian (Euahlayi), Navajo (Diné), Lakota and Dakota (Sioux), and K'iche' Maya"
+    },
+    {
+      "label": "Texts",
+      "value": "Mostly oral; the K'iche' Maya Popol Vuh was written down in the 16th century"
+    },
+    {
+      "label": "Languages",
+      "value": "Thousands of Indigenous languages; our texts are English translations and retellings"
+    },
+    {
+      "label": "Followers today",
+      "value": "Not a single community; about 476 million Indigenous people live around the world (International Labour Organization, 2020), and they follow many different religions"
+    },
+    {
+      "label": "Main regions",
+      "value": "Every inhabited continent; on our shelf, Australia, North America and Guatemala"
+    }
+  ],
+  "intro": "This shelf gathers the religious traditions of many different Indigenous peoples. They are not one religion. Each people has its own beings, stories, ceremonies and laws, tied to its own lands and language, and most have been handed down by word of mouth for countless generations. \"Shamanic\" comes from the word shaman, borrowed from the Evenki people of Siberia for a person who deals with the spirit world on behalf of the community; scholars debate how widely the word should be applied.\n\nScholars note some themes that many of these traditions share: the land and particular places are sacred; animals, plants and natural forces are relatives with whom people have duties; the ancestors and the spirit world are close; and ceremony keeps the world in balance. Many Indigenous people today also practice Christianity or another faith, and many keep their own traditions alongside it.\n\nOur shelf holds stories from four peoples, mostly recorded by outsiders around 1900: Aboriginal Australian tales collected by K. Langloh Parker, Navajo legends recorded by Washington Matthews, Sioux stories gathered by Marie L. McLaughlin, and the Popol Vuh of the K'iche' Maya. Communities today may tell these stories differently, and some knowledge is meant only for certain people.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "Shared themes",
+      "points": [
+        {
+          "term": "Sacred land",
+          "text": "In many Indigenous traditions, land is not property but a living relative, full of places where sacred events happened and where spirits dwell."
+        },
+        {
+          "term": "All my relatives",
+          "text": "Many traditions see animals, plants, waters and stars as kin; the Lakota prayer \"Mitakuye oyasin\" means \"all my relatives\"."
+        },
+        {
+          "term": "Ancestral beings",
+          "text": "Many Aboriginal Australians speak of the Dreaming, when ancestral beings shaped the land and set down the law, which remains present today."
+        },
+        {
+          "term": "Spirits and healers",
+          "text": "Medicine people, clever men and women, and shamans are believed to work with spirits to heal, guide and protect the community."
+        },
+        {
+          "term": "Balance and beauty",
+          "text": "The Navajo ideal of hozho, often rendered \"beauty\" or \"harmony\", names a right order that ceremonies seek to restore."
+        },
+        {
+          "term": "Made to remember",
+          "text": "In the Popol Vuh, the gods try several times to make people who will speak their names and honor them, and at last form humans from maize."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins",
+      "body": "These traditions have no founders or starting dates. Many Indigenous peoples hold that they have been in their lands since the beginning, or that they emerged there from earlier worlds, as in the Navajo account of the emergence. Scientists date the presence of Aboriginal people in Australia to at least 50,000 years ago, and of people in the Americas to more than 15,000 years ago; Indigenous and scientific accounts of these beginnings are both important to many people today.\n\nSince the 15th century, colonization brought disease, loss of land, missions and, in many places, laws against Indigenous ceremonies and languages. Some traditions were broken; many were kept in secret or adapted, and many are being renewed today. Much of what was written down was recorded by outsiders, such as missionaries and anthropologists, which shaped what was kept and how it was told."
+    },
+    {
+      "id": "figures",
+      "title": "Holy beings and figures",
+      "points": [
+        {
+          "term": "Baiame (Byamee)",
+          "text": "In the traditions of the Euahlayi and neighboring peoples of southeastern Australia, a great ancestral being and sky father; he appears in several of Parker's tales."
+        },
+        {
+          "term": "Changing Woman",
+          "text": "A Navajo holy being linked with the earth and its seasons, mother of the hero twins (Estsánatlehi, \"the Woman Who Changes\", in Matthews)."
+        },
+        {
+          "term": "Monster Slayer and Born for Water",
+          "text": "The Navajo hero twins, who in the origin legend rid the world of monsters."
+        },
+        {
+          "term": "White Buffalo Calf Woman",
+          "text": "In Lakota tradition, the holy woman who brought the sacred pipe and its ceremonies to the people."
+        },
+        {
+          "term": "Iktomi (Unktomi)",
+          "text": "The spider trickster of Lakota and Dakota stories, clever and often foolish."
+        },
+        {
+          "term": "Heart of Sky, Tepeu and Gucumatz",
+          "text": "In the Popol Vuh, creator gods who speak the world into being and shape humankind."
+        },
+        {
+          "term": "Hunahpu and Xbalanque",
+          "text": "The Popol Vuh's hero twins, who defeat the lords of the underworld, Xibalba, and rise as the sun and the moon."
+        },
+        {
+          "term": "Black Elk",
+          "text": "An Oglala Lakota holy man (1863 to 1950) whose visions and teachings were published in Black Elk Speaks (1932)."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Texts and oral tradition",
+      "body": "Most Indigenous traditions are oral. Sacred knowledge lives in stories, songs, dances, designs, ceremonies and the land itself, and it is often bound by rules about who may tell it, when and where. Some stories are public; others belong to particular families, clans, genders or initiated people. The main exception on our shelf is the Popol Vuh (\"Book of the Community\" or \"Council Book\"), written in the K'iche' Maya language in Latin letters around 1554 to 1558 by K'iche' nobles, and copied with a Spanish translation by the friar Francisco Ximénez around 1701.\n\nOur shelf holds Australian Legendary Tales (1896), stories of the Euahlayi people retold by K. Langloh Parker; Navaho Legends (1897) by the army surgeon and ethnographer Washington Matthews; Myths and Legends of the Sioux (1916) by Marie L. McLaughlin; and two versions of the Popol Vuh: a full AI translation from Ximénez's Spanish and Lewis Spence's shorter retelling (1908). These are outsiders' records from their time, and their wording and attitudes reflect that.",
+      "shelves": [
+        "aboriginal",
+        "native-american",
+        "mesoamerican"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "At least 50,000 years ago",
+          "what": "Aboriginal people are living in Australia (scientific dating)."
+        },
+        {
+          "when": "More than 15,000 years ago",
+          "what": "People are living in the Americas (scientific dating)."
+        },
+        {
+          "when": "c. 250 to 900 CE",
+          "what": "Classic Maya cities flourish in Mesoamerica, with temples, calendars and writing."
+        },
+        {
+          "when": "1492 onward",
+          "what": "European colonization of the Americas begins."
+        },
+        {
+          "when": "c. 1554 to 1558",
+          "what": "K'iche' nobles write down the Popol Vuh in their own language."
+        },
+        {
+          "when": "c. 1701",
+          "what": "Francisco Ximénez copies the Popol Vuh and translates it into Spanish."
+        },
+        {
+          "when": "1788",
+          "what": "Britain founds a colony at Sydney, beginning the colonization of Australia."
+        },
+        {
+          "when": "1883",
+          "what": "United States rules for reservations ban the Sun Dance and other Native ceremonies."
+        },
+        {
+          "when": "1978",
+          "what": "The American Indian Religious Freedom Act affirms Native Americans' right to practice their religions."
+        },
+        {
+          "when": "2007",
+          "what": "The United Nations adopts the Declaration on the Rights of Indigenous Peoples, including rights to spiritual traditions and sacred sites."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "Indigenous traditions live on every inhabited continent: among Aboriginal and Torres Strait Islander peoples in Australia, Native nations across North and South America, the Sami and Inuit of the Arctic, the peoples of Siberia and Central Asia, and the peoples of Africa, Asia and the Pacific. The peoples on our shelf are the Euahlayi of north-western New South Wales; the Navajo (Diné), whose nation lies in Arizona, New Mexico and Utah; the Lakota and Dakota of the northern Great Plains; and the K'iche' Maya of highland Guatemala, where Maya daykeepers still keep the sacred calendar."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Ceremony",
+          "text": "Rituals such as Navajo healing chants with sand paintings, and the Lakota sweat lodge, vision quest and Sun Dance, renew bonds with the holy beings."
+        },
+        {
+          "term": "Story and song",
+          "text": "Stories teach law, history and the meaning of places; some may be told only in certain seasons or by certain people."
+        },
+        {
+          "term": "Healing",
+          "text": "Medicine people and shamans use prayer, song, plants and ritual to heal body, mind and community."
+        },
+        {
+          "term": "Initiation",
+          "text": "Young people are brought into adult knowledge through ceremonies, such as the bora gatherings of southeastern Australia."
+        },
+        {
+          "term": "Caring for country",
+          "text": "Looking after land, water and living things is a sacred duty in many traditions."
+        },
+        {
+          "term": "Sacred calendars",
+          "text": "Maya daykeepers (ajq'ij) keep the 260-day calendar and perform ceremonies on its days."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Some traditions",
+      "points": [
+        {
+          "term": "Aboriginal Australian traditions",
+          "text": "Hundreds of peoples, each with its own country, language and Dreaming stories."
+        },
+        {
+          "term": "Diné (Navajo) religion",
+          "text": "Centered on the Holy People, hozho and the ceremonial chantways."
+        },
+        {
+          "term": "Lakota and Dakota religion",
+          "text": "Centered on Wakan Tanka, the Great Mystery, the sacred pipe and the seven sacred rites."
+        },
+        {
+          "term": "Maya religion",
+          "text": "Practiced today in Guatemala and southern Mexico, often alongside Catholic or Protestant Christianity."
+        },
+        {
+          "term": "Siberian and Arctic shamanism",
+          "text": "The traditions from which the word shaman comes, in which a specialist travels in spirit to heal and guide."
+        },
+        {
+          "term": "Native American Church",
+          "text": "A pan-tribal faith, incorporated in 1918, that uses peyote as a sacrament and blends Native and Christian elements."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "popol-vuh-full",
+          "book": "popol-vuh-full",
+          "chapter": 2,
+          "verse": "1-2",
+          "why": "The Popol Vuh's account of the time before creation, when there was only the calm sea and the empty sky."
+        },
+        {
+          "work": "popol-vuh-full",
+          "book": "popol-vuh-full",
+          "chapter": 25,
+          "verse": "1-2",
+          "why": "The makers search for the right flesh for humankind, and animals show them the yellow and white maize of Paxil and Cayala."
+        },
+        {
+          "work": "navaho",
+          "book": "navaho",
+          "chapter": 1,
+          "verse": "1",
+          "why": "The opening of the Navajo origin legend: white, blue, yellow and dark rise in the east, south, west and north of the first world."
+        },
+        {
+          "work": "sioux",
+          "book": "sioux",
+          "chapter": 11,
+          "verse": "4-7",
+          "why": "A holy woman, who becomes a buffalo, gives the sacred pipe, to be offered \"to the Great Mystery and to mother earth\". Lakota tradition knows her as White Buffalo Calf Woman; this version does not name her."
+        },
+        {
+          "work": "australian",
+          "book": "alt",
+          "chapter": 10,
+          "verse": "16-17",
+          "why": "The seven Meamei sisters are carried up into the sky on growing pine trees and become the Pleiades."
+        },
+        {
+          "work": "australian",
+          "book": "alt",
+          "chapter": 7,
+          "verse": "1-2",
+          "why": "How the crane and the kangaroo rat first made fire by rubbing sticks together."
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "Popol Vuh: The Creation of the World",
+      "work": "popol-vuh-full",
+      "book": "popol-vuh-full",
+      "chapter": 2,
+      "why": "The K'iche' Maya account of how the gods spoke the earth into being."
+    },
+    {
+      "label": "Navaho Legends: The Story of the Emergence",
+      "work": "navaho",
+      "book": "navaho",
+      "chapter": 1,
+      "why": "The journey up through the lower worlds into this one, as told to Matthews."
+    },
+    {
+      "label": "Australian Legendary Tales: Meamei the Seven Sisters",
+      "work": "australian",
+      "book": "alt",
+      "chapter": 10,
+      "why": "A short story of the stars, one of many Aboriginal tellings about the Pleiades."
+    }
+  ],
+  "sources": [
+    "Graham Harvey (ed.), Indigenous Religions: A Companion (Cassell, 2000)",
+    "Lee Irwin (ed.), Native American Spirituality: A Critical Reader (University of Nebraska Press, 2000)",
+    "Dennis Tedlock (trans.), Popol Vuh: The Mayan Book of the Dawn of Life (Simon and Schuster, rev. ed. 1996)",
+    "Tony Swain, A Place for Strangers: Towards a History of Australian Aboriginal Being (Cambridge University Press, 1993)",
+    "International Labour Organization, Implementing the ILO Indigenous and Tribal Peoples Convention No. 169: Towards an inclusive, sustainable and just future (2020)",
+    "United Nations, Declaration on the Rights of Indigenous Peoples (2007)"
+  ]
+}

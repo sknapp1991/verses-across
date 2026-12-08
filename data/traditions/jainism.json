@@ -1,0 +1,304 @@
+{
+  "id": "jainism",
+  "name": "Jainism",
+  "tagline": "An ancient Indian path of nonviolence and self-discipline, taught by the Tirthankaras, that seeks the soul's freedom from karma.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "Ancient India; in its present form with Mahavira in the 6th or 5th century BCE"
+    },
+    {
+      "label": "Key figures",
+      "value": "The 24 Tirthankaras, from Rishabhanatha to Parshvanatha and Mahavira"
+    },
+    {
+      "label": "Scriptures",
+      "value": "The Agamas (Svetambara canon); Digambaras follow other early texts"
+    },
+    {
+      "label": "Original languages",
+      "value": "Ardhamagadhi and other Prakrits; later Sanskrit and regional languages"
+    },
+    {
+      "label": "Followers today",
+      "value": "About 4.5 million in India (Census of India, 2011), with smaller communities abroad"
+    },
+    {
+      "label": "Main regions",
+      "value": "Western and southern India, especially Gujarat, Rajasthan, Maharashtra and Karnataka"
+    }
+  ],
+  "intro": "Jainism is the religion of the Jains, followers of the Jinas (\"conquerors\"): teachers who conquered attachment and aversion and so won liberation. Jains call these teachers Tirthankaras, \"ford-makers\", who make a crossing over the river of rebirth. In Jain belief there are 24 in our time cycle, the last being Mahavira, an older contemporary of the Buddha.\n\nJains believe that every living being has an eternal soul (jiva) bound by karma, which they understand as a fine matter that clings to the soul through harmful acts and passions. Freedom comes through right faith, right knowledge and right conduct. Jainism has no creator God; liberated souls (siddhas) dwell at the top of the universe in endless knowledge and bliss.\n\nNonviolence (ahimsa) toward all living beings, down to the smallest, stands at the heart of Jain life. With it go non-possessiveness (aparigraha) and many-sidedness (anekantavada), the teaching that truth has many aspects and no single view grasps all of it.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "What Jains believe",
+      "points": [
+        {
+          "term": "Souls and matter",
+          "text": "The universe is uncreated and eternal. It holds countless souls (jiva), each by nature all-knowing and blissful, and non-living substances (ajiva), including matter."
+        },
+        {
+          "term": "Karma",
+          "text": "Jains understand karma as a subtle matter drawn to the soul by actions and passions such as anger, pride, deceit and greed. It clouds the soul and binds it to rebirth."
+        },
+        {
+          "term": "Nonviolence (ahimsa)",
+          "text": "Harming any living being, even insects and plants, binds karma. Jains try to avoid harm in thought, word and deed, and not to cause or approve it in others."
+        },
+        {
+          "term": "The Three Jewels",
+          "text": "Right faith, right knowledge and right conduct together form the path to liberation."
+        },
+        {
+          "term": "Many-sidedness (anekantavada)",
+          "text": "Reality is complex, and every view captures only part of the truth; Jains see this as a reason for humility and tolerance in debate."
+        },
+        {
+          "term": "Liberation (moksha)",
+          "text": "When all karma is shed, the soul rises to the top of the universe and dwells there as a perfected being (siddha), never to be reborn."
+        },
+        {
+          "term": "No creator God",
+          "text": "Jains do not worship a creator. They honor the Tirthankaras as perfect teachers and examples, not as beings who intervene in the world."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins and founders",
+      "body": "In the Jain view, Jainism is eternal and is taught again in each time cycle by 24 Tirthankaras. The first in our cycle was Rishabhanatha, and the 23rd was Parshvanatha, who Jain tradition says lived some 250 years before Mahavira. Many historians accept Parshvanatha as a historical teacher, and some see in him the beginning of the tradition.\n\nMahavira (\"great hero\"), born Vardhamana, was the 24th Tirthankara. In the Jain account he was born a prince near Vaishali in today's Bihar, left home at 30, practiced severe austerities for more than twelve years, then reached omniscience (kevala jnana) and taught for some 30 years until his death at Pavapuri aged 72. Svetambara tradition dates his life to 599 to 527 BCE; many historians place it somewhat later, in the 5th century BCE. Digambara and Svetambara accounts differ on some points, such as whether Mahavira married."
+    },
+    {
+      "id": "figures",
+      "title": "Tirthankaras and teachers",
+      "points": [
+        {
+          "term": "Rishabhanatha (Adinatha)",
+          "text": "The first Tirthankara of our time cycle, who in Jain belief taught people farming, crafts and the arts of civilization."
+        },
+        {
+          "term": "Parshvanatha",
+          "text": "The 23rd Tirthankara, often shown sheltered by a many-headed serpent; widely accepted by historians as a historical teacher."
+        },
+        {
+          "term": "Mahavira",
+          "text": "The 24th Tirthankara, whose teaching shapes Jainism today."
+        },
+        {
+          "term": "Indrabhuti Gautama",
+          "text": "Mahavira's chief disciple, a Brahmin who became a Jain monk; many of Mahavira's teachings are addressed to him."
+        },
+        {
+          "term": "Sudharman",
+          "text": "A disciple of Mahavira through whom, in Svetambara tradition, the Agamas were handed down."
+        },
+        {
+          "term": "Bhadrabahu",
+          "text": "An early leader of the community, credited by tradition with the Kalpa Sutra; Digambaras remember him leading monks to the south during a famine."
+        },
+        {
+          "term": "Kundakunda",
+          "text": "An early Digambara teacher (dates debated) whose works on the soul are central to Digambara thought."
+        },
+        {
+          "term": "Umasvati",
+          "text": "Author of the Tattvartha Sutra, a summary of Jain teaching accepted by both main branches."
+        },
+        {
+          "term": "Hemachandra",
+          "text": "A Svetambara monk and scholar (1088 to 1172 by common dating) who wrote on grammar, poetry, history and Jain conduct."
+        },
+        {
+          "term": "Virchand Gandhi",
+          "text": "A Jain scholar (1864 to 1901) who represented Jainism at the World's Parliament of Religions in Chicago in 1893."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Scriptures",
+      "body": "Jains believe the Tirthankaras' teaching was passed on orally by their disciples. Svetambara Jains hold that much of it survives in the Agamas, a canon of about 45 texts (32 for some Svetambara groups), written down at a council at Valabhi in Gujarat in the 5th century CE. Digambara Jains hold that the original canon was lost over time, and they treat other early works as scripture, such as the Shatkhandagama and the writings of Kundakunda. The Tattvartha Sutra of Umasvati is accepted by both.\n\nOur shelf holds four Svetambara texts translated by Hermann Jacobi in the Sacred Books of the East (1884 and 1895). The Akaranga Sutra, on the conduct of monks, and the Sutrakritanga, on the refutation of other views, are the first two of the Angas. The Uttaradhyayana Sutra gathers teachings in verse and story. The Kalpa Sutra, credited to Bhadrabahu, tells the lives of the Tirthankaras and is read aloud during the festival of Paryushana.",
+      "shelves": [
+        "agamas"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "c. 8th century BCE",
+          "what": "Parshvanatha, the 23rd Tirthankara, teaches (dating based on Jain tradition)."
+        },
+        {
+          "when": "599 to 527 BCE (Svetambara dates)",
+          "what": "Life of Mahavira; many historians place him in the 5th century BCE."
+        },
+        {
+          "when": "c. 3rd century BCE",
+          "what": "By Digambara tradition, during a famine Bhadrabahu leads monks south, joined by the emperor Chandragupta Maurya."
+        },
+        {
+          "when": "Early centuries CE",
+          "what": "The division between Digambara and Svetambara Jains becomes settled."
+        },
+        {
+          "when": "5th century CE",
+          "what": "The Svetambara canon is written down at a council at Valabhi."
+        },
+        {
+          "when": "c. 983 CE",
+          "what": "A statue of Bahubali (Gommateshwara), about 17 meters tall, is raised at Shravanabelagola in Karnataka."
+        },
+        {
+          "when": "12th century",
+          "what": "Hemachandra writes at the court of the Chaulukya kings of Gujarat."
+        },
+        {
+          "when": "15th to 18th century",
+          "what": "Reform movements that reject image worship give rise to the Sthanakvasi and Terapanthi traditions (Terapanth founded 1760)."
+        },
+        {
+          "when": "1893",
+          "what": "Virchand Gandhi speaks for Jainism at the World's Parliament of Religions in Chicago."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "Almost all Jains live in India, where the 2011 census counted about 4.45 million, most in Maharashtra, Rajasthan, Gujarat, Madhya Pradesh and Karnataka. Many Jain families have long worked in trade, banking and the professions. Migration has brought communities to East Africa, the United Kingdom, the United States, Canada and Belgium. Places of pilgrimage include the temple-covered hills of Shatrunjaya at Palitana in Gujarat, Sammed Shikhar in Jharkhand, where Jains believe twenty Tirthankaras reached liberation, and Shravanabelagola in Karnataka."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "The five vows",
+          "text": "Nonviolence, truthfulness, not stealing, chastity and non-possessiveness: kept fully by monks and nuns (the great vows) and in lesser form by lay people."
+        },
+        {
+          "term": "Diet",
+          "text": "Jains are strictly vegetarian; many also avoid root vegetables, honey and eating after sunset, to reduce harm to living things."
+        },
+        {
+          "term": "Worship and meditation",
+          "text": "Many Jains venerate images of the Tirthankaras in temples, and practice samayika, a period of calm meditation and equanimity."
+        },
+        {
+          "term": "Fasting",
+          "text": "Fasting is a central discipline, practiced especially during Paryushana, the yearly festival of reflection and asking forgiveness."
+        },
+        {
+          "term": "Monks and nuns",
+          "text": "Renunciants own almost nothing, walk barefoot, and depend on lay households for food; the lay community supports them."
+        },
+        {
+          "term": "Festivals",
+          "text": "Mahavir Jayanti marks Mahavira's birth; Jains also observe Diwali as the day of his liberation."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Branches",
+      "points": [
+        {
+          "term": "Digambara (\"sky-clad\")",
+          "text": "Its fully initiated monks wear no clothing as a sign of complete non-possession. Digambaras hold that the original scriptures were lost."
+        },
+        {
+          "term": "Svetambara (\"white-clad\")",
+          "text": "Monks and nuns wear white robes. Svetambaras keep the Agamas as scripture and hold that women can reach liberation."
+        },
+        {
+          "term": "Murtipujaka",
+          "text": "The Svetambara majority, who worship images of the Tirthankaras in temples."
+        },
+        {
+          "term": "Sthanakvasi and Terapanthi",
+          "text": "Svetambara groups that do not worship images and focus on meditation and the teaching; their monks and nuns wear a cloth over the mouth."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "jaina",
+          "book": "akaranga",
+          "chapter": 2,
+          "verse": "16",
+          "why": "The ground of nonviolence: \"All beings are fond of life, like pleasure, hate pain ... To all life is dear.\""
+        },
+        {
+          "work": "jaina",
+          "book": "akaranga",
+          "chapter": 1,
+          "verse": "8",
+          "why": "A wise person should not harm even beings that live in the earth, nor cause others to, nor allow others to."
+        },
+        {
+          "work": "jaina",
+          "book": "uttaradhyayana",
+          "chapter": 10,
+          "verse": "3",
+          "why": "Life is as brief as a dewdrop on a blade of grass: \"Gautama, be careful all the while!\""
+        },
+        {
+          "work": "jaina",
+          "book": "uttaradhyayana",
+          "chapter": 9,
+          "verse": "35",
+          "why": "\"Fight with your Self; why fight with external foes?\": the inner conquest that gives the Jina his name."
+        },
+        {
+          "work": "jaina",
+          "book": "uttaradhyayana",
+          "chapter": 28,
+          "verse": "2-3",
+          "why": "The road to liberation: right knowledge, faith and conduct, with austerities listed here as a fourth cause."
+        },
+        {
+          "work": "jaina",
+          "book": "kalpa",
+          "chapter": 1,
+          "verse": "166-168",
+          "why": "Mahavira reaches perfect knowledge (kevala) and becomes a Jina, all-knowing, in the thirteenth year of his ascetic life."
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "Uttaradhyayana Sutra, Lecture 10",
+      "work": "jaina",
+      "book": "uttaradhyayana",
+      "chapter": 10,
+      "why": "A short poem on the shortness of life, with the refrain \"Gautama, be careful all the while!\""
+    },
+    {
+      "label": "Akaranga Sutra, Book I, Lecture 1",
+      "work": "jaina",
+      "book": "akaranga",
+      "chapter": 1,
+      "why": "The opening teaching on the many kinds of living beings and why a wise person does not harm them."
+    },
+    {
+      "label": "Kalpa Sutra: Lives of the Jinas",
+      "work": "jaina",
+      "book": "kalpa",
+      "chapter": 1,
+      "why": "The life of Mahavira, from his birth to his liberation, as read during Paryushana."
+    }
+  ],
+  "sources": [
+    "Paul Dundas, The Jains (Routledge, 2nd ed. 2002)",
+    "Padmanabh S. Jaini, The Jaina Path of Purification (University of California Press, 1979)",
+    "Jeffery D. Long, Jainism: An Introduction (I. B. Tauris, 2009)",
+    "Encyclopaedia Britannica, \"Jainism\" (Encyclopaedia Britannica, Inc.)",
+    "Census of India 2011, religion tables (Office of the Registrar General and Census Commissioner, India)"
+  ]
+}

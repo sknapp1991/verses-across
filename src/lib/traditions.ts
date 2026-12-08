@@ -9,6 +9,20 @@ import islam from "../../data/traditions/islam.json";
 import yoga from "../../data/traditions/yoga.json";
 import buddhism from "../../data/traditions/buddhism.json";
 import sikhism from "../../data/traditions/sikhism.json";
+import hinduism from "../../data/traditions/hinduism.json";
+import jainism from "../../data/traditions/jainism.json";
+import zoroastrianism from "../../data/traditions/zoroastrianism.json";
+import bahai from "../../data/traditions/bahai.json";
+import taoism from "../../data/traditions/taoism.json";
+import confucianism from "../../data/traditions/confucianism.json";
+import shinto from "../../data/traditions/shinto.json";
+import african from "../../data/traditions/african.json";
+import indigenous from "../../data/traditions/indigenous.json";
+import secular from "../../data/traditions/secular.json";
+import grecoRoman from "../../data/traditions/greco-roman.json";
+import european from "../../data/traditions/european.json";
+import ancientNearEast from "../../data/traditions/ancient-near-east.json";
+import psychology from "../../data/traditions/psychology.json";
 import type { TraditionPageId } from "./tradition-ids";
 
 export type TradPoint = { term: string; text: string };
@@ -38,4 +52,18 @@ export const TRADITION_PAGES: Record<TraditionPageId, TraditionPage> = {
   yoga: yoga as TraditionPage,
   buddhism: buddhism as TraditionPage,
   sikhism: sikhism as TraditionPage,
+  hinduism: hinduism as TraditionPage,
+  jainism: jainism as TraditionPage,
+  zoroastrianism: zoroastrianism as TraditionPage,
+  bahai: bahai as TraditionPage,
+  taoism: taoism as TraditionPage,
+  confucianism: confucianism as TraditionPage,
+  shinto: shinto as TraditionPage,
+  african: african as TraditionPage,
+  indigenous: indigenous as TraditionPage,
+  secular: secular as TraditionPage,
+  "greco-roman": grecoRoman as TraditionPage,
+  european: european as TraditionPage,
+  "ancient-near-east": ancientNearEast as TraditionPage,
+  psychology: psychology as TraditionPage,
 };

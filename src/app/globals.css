@@ -1129,6 +1129,34 @@ html:not([data-notes="hidden"]) .version-note-hidden {
 .trad-landing[data-trad="buddhism"] { --trad-pattern-size: 52px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52'%3E%3Cpath d='M26 6C14 6 8 16 14 26c4 7 12 10 12 22c0-12 8-15 12-22c6-10 0-20-12-20zM26 10v34' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E"); }
 /* Sikhism: diamonds of phulkari embroidery (Punjabi folk art) */
 .trad-landing[data-trad="sikhism"] { --trad-pattern-size: 40px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M20 2l18 18-18 18L2 20z'/%3E%3Cpath d='M20 10l10 10-10 10-10-10z'/%3E%3C/g%3E%3Cpath d='M20 17l3 3-3 3-3-3z' fill='black'/%3E%3C/svg%3E"); }
+/* Hi: a kolam, dots and a looping line */
+.trad-landing[data-trad="hinduism"] { --trad-pattern-size: 48px 48px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='black'%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='36' cy='12' r='2'/%3E%3Ccircle cx='12' cy='36' r='2'/%3E%3Ccircle cx='36' cy='36' r='2'/%3E%3Ccircle cx='24' cy='24' r='2'/%3E%3C/g%3E%3Cpath d='M24 6q12 6 18 18q-6 12-18 18q-12-6-18-18q6-12 18-18z' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E"); }
+/* Ja: interlaced circles */
+.trad-landing[data-trad="jainism"] { --trad-pattern-size: 40px 40px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='black' stroke-width='1.5'%3E%3Ccircle cx='20' cy='20' r='10'/%3E%3Ccircle cx='0' cy='20' r='10'/%3E%3Ccircle cx='40' cy='20' r='10'/%3E%3Ccircle cx='20' cy='0' r='10'/%3E%3Ccircle cx='20' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E"); }
+/* Zo: a flame */
+.trad-landing[data-trad="zoroastrianism"] { --trad-pattern-size: 36px 44px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='44'%3E%3Cpath d='M18 40c-9 0-12-8-8-15c2 4 4 5 5 4c-2-7 1-14 7-19c-1 6 2 9 5 12c3 4 4 8 2 12c-2 4-6 6-11 6z' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E"); }
+/* Ba: a nine-pointed star */
+.trad-landing[data-trad="bahai"] { --trad-pattern-size: 48px 48px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24.0 6.0L27.1 15.5L35.6 10.2L31.8 19.5L41.7 20.9L32.9 25.6L39.6 33.0L29.8 30.9L30.2 40.9L24.0 33.0L17.8 40.9L18.2 30.9L8.4 33.0L15.1 25.6L6.3 20.9L16.2 19.5L12.4 10.2L20.9 15.5z' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E"); }
+/* Ta: a cloud scroll */
+.trad-landing[data-trad="taoism"] { --trad-pattern-size: 56px 32px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='32'%3E%3Cpath d='M6 24c0-6 6-9 10-6c1-7 11-9 14-2c4-4 11-1 10 5c5 0 7 6 2 8H8c-2 0-2-3-2-5z M20 22c2-2 5-2 6 1' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E"); }
+/* Co: a lattice window */
+.trad-landing[data-trad="confucianism"] { --trad-pattern-size: 40px 40px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 4h32v32H4z M4 20h10V10h12v10h10 M14 36V28h12v8' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E"); }
+/* Sh: waves */
+.trad-landing[data-trad="shinto"] { --trad-pattern-size: 48px 24px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cg fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M0 24a12 12 0 0 1 24 0a12 12 0 0 1 24 0'/%3E%3Cpath d='M4 24a8 8 0 0 1 16 0M28 24a8 8 0 0 1 16 0'/%3E%3Cpath d='M-12 12a12 12 0 0 1 24 0a12 12 0 0 1 24 0a12 12 0 0 1 24 0'/%3E%3C/g%3E%3C/svg%3E"); }
+/* Af: a woven band */
+.trad-landing[data-trad="african"] { --trad-pattern-size: 48px 32px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='32'%3E%3Cg fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M0 4h48M0 28h48'/%3E%3Cpath d='M0 24l8-16l8 16l8-16l8 16l8-16l8 16'/%3E%3C/g%3E%3Cpath d='M6 20h4l-2-4z M22 20h4l-2-4z M38 20h4l-2-4z' fill='black'/%3E%3C/svg%3E"); }
+/* In: a spiral */
+.trad-landing[data-trad="indigenous"] { --trad-pattern-size: 48px 48px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 24m0-2a2 2 0 1 1-2 2a5 5 0 0 1 5-5a8 8 0 0 1 8 8a11 11 0 0 1-11 11a14 14 0 0 1-14-14a17 17 0 0 1 17-17' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E"); }
+/* Ph: an open book */
+.trad-landing[data-trad="secular"] { --trad-pattern-size: 48px 36px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='36'%3E%3Cpath d='M24 10c-5-4-12-5-18-3v22c6-2 13-1 18 3c5-4 12-5 18-3V7c-6-2-13-1-18 3zM24 10v22' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E"); }
+/* Gr: a meander */
+.trad-landing[data-trad="greco-roman"] { --trad-pattern-size: 40px 24px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='24'%3E%3Cpath d='M0 20h8V4h24v12H16V8h8M24 8v0M32 4v16h8' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E"); }
+/* Eu: an interlace knot */
+.trad-landing[data-trad="european"] { --trad-pattern-size: 40px 40px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M8 20c0-10 12-10 12 0s12 10 12 0s-12-10-12 0s-12 10-12 0z'/%3E%3Cpath d='M20 8c10 0 10 12 0 12s-10 12 0 12s10-12 0-12s-10-12 0-12z'/%3E%3C/g%3E%3C/svg%3E"); }
+/* An: a stepped tower over water */
+.trad-landing[data-trad="ancient-near-east"] { --trad-pattern-size: 56px 40px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='40'%3E%3Cg fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M8 30h40v-6H40v-6H32v-6h-8v6h-8v6H8z'/%3E%3Cpath d='M0 37l7-4l7 4l7-4l7 4l7-4l7 4l7-4l7 4'/%3E%3C/g%3E%3C/svg%3E"); }
+/* Ps: ripples */
+.trad-landing[data-trad="psychology"] { --trad-pattern-size: 48px 48px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='black' stroke-width='1.5'%3E%3Ccircle cx='24' cy='24' r='4'/%3E%3Ccircle cx='24' cy='24' r='10'/%3E%3Ccircle cx='24' cy='24' r='17'/%3E%3C/g%3E%3C/svg%3E"); }
 @media (prefers-reduced-motion: reduce) {
   .trad-page-ring, .trad-page-ring circle, .trad-page-ring path { transition: none; }
 }

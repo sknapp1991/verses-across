@@ -1,0 +1,296 @@
+{
+  "id": "shinto",
+  "name": "Shinto",
+  "tagline": "The native religious tradition of Japan, centered on the kami, purity and the shrines where people honor them.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "Prehistoric Japan; no founding date"
+    },
+    {
+      "label": "Founder",
+      "value": "None"
+    },
+    {
+      "label": "Key texts",
+      "value": "No single scripture; the Kojiki (712) and Nihon Shoki (720) hold the myths of the kami"
+    },
+    {
+      "label": "Original language",
+      "value": "Japanese (the chronicles are written in Chinese characters)"
+    },
+    {
+      "label": "Followers today",
+      "value": "Shrines report about 87 million adherents (Japan's Agency for Cultural Affairs, 2022), but most Japanese also take part in Buddhism and few name Shinto as their religion in surveys"
+    },
+    {
+      "label": "Main regions",
+      "value": "Japan, with some shrines among Japanese communities abroad, such as in Hawaii and Brazil"
+    }
+  ],
+  "intro": "Shinto, \"the way of the kami\", is the native religious tradition of Japan. Kami are the sacred powers and beings honored in Shinto: gods of the myths such as the sun goddess Amaterasu, spirits of mountains, rivers, trees and rocks, the ancestors of clans, and some great people of the past. In Shinto, kami are present in this world and are honored at shrines (jinja), marked by their gates (torii).\n\nShinto has no founder, no single sacred book and no fixed creed. It is lived mainly through ritual: purification, offerings, prayers and festivals that renew the bond between people, kami and the land. Purity and renewal matter more than doctrine.\n\nFor more than a thousand years Shinto and Buddhism were closely blended in Japan, and most Japanese today take part in both: shrine visits for birth, New Year and blessings, and Buddhist rites for funerals and the dead. Many do not think of this as belonging to a religion at all.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "Core ideas",
+      "points": [
+        {
+          "term": "Kami",
+          "text": "In Shinto, kami are sacred presences found in nature, in places and in people; the old phrase \"eight hundred myriad kami\" expresses their countless number."
+        },
+        {
+          "term": "Amaterasu",
+          "text": "The sun goddess, central kami of the myths and, in the ancient chronicles, ancestor of the imperial family; she is enshrined at Ise."
+        },
+        {
+          "term": "Purity and pollution",
+          "text": "In Shinto, contact with death, blood and wrongdoing is believed to bring pollution (kegare), which is removed by purification (harae) and ritual washing (misogi)."
+        },
+        {
+          "term": "Sincerity (makoto)",
+          "text": "Shinto values a bright, honest and sincere heart above set beliefs."
+        },
+        {
+          "term": "Harmony with nature",
+          "text": "Mountains, forests, waterfalls and old trees may be honored as dwelling places of kami, and many shrines stand in groves."
+        },
+        {
+          "term": "Ancestors and community",
+          "text": "Kami are believed to protect families, villages and the nation, and festivals bind the community to its local kami."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins",
+      "body": "Shinto has no founder. Its roots lie in the worship of nature and of clan ancestors in prehistoric Japan, and in the rites of the early royal court. In the Shinto myths the world began with kami born in the Plain of High Heaven; the divine pair Izanagi and Izanami formed the islands of Japan, and Amaterasu's grandson Ninigi came down to rule the land, the ancestor of Jimmu, the first emperor.\n\nHistorians see these myths as gathered and written down in the early 8th century, when the court ordered the Kojiki (712) and the Nihon Shoki (720), partly to support the authority of the imperial house. The word \"Shinto\" first appears in the Nihon Shoki, naming kami worship beside Buddhism, which had reached Japan in the 6th century. For centuries the two were closely joined, until the Meiji government separated them by law in 1868."
+    },
+    {
+      "id": "figures",
+      "title": "Kami and key figures",
+      "points": [
+        {
+          "term": "Izanagi and Izanami",
+          "text": "The divine couple who, in the myths, stirred the ocean with a jeweled spear and gave birth to the islands and many kami."
+        },
+        {
+          "term": "Amaterasu",
+          "text": "The sun goddess, born from Izanagi's washing after his return from the land of the dead."
+        },
+        {
+          "term": "Susanoo",
+          "text": "Amaterasu's stormy brother, whose misdeeds drive her into a cave; later he slays an eight-headed serpent in Izumo."
+        },
+        {
+          "term": "Okuninushi",
+          "text": "The \"Great Land Master\" of Izumo, a kami of nation-building, medicine and good relationships."
+        },
+        {
+          "term": "Inari",
+          "text": "Kami of rice, harvest and prosperity, honored at many thousands of shrines with fox guardians."
+        },
+        {
+          "term": "O no Yasumaro",
+          "text": "The court official who compiled the Kojiki in 712 from the recitations of Hieda no Are."
+        },
+        {
+          "term": "Motoori Norinaga",
+          "text": "A scholar (1730 to 1801) of the \"national learning\" movement, whose long study of the Kojiki sought an ancient Japanese way apart from Chinese and Buddhist ideas."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Texts",
+      "body": "Shinto has no scripture in the sense of a revealed, authoritative book. Its oldest texts, and the main sources of its myths, are two court chronicles: the Kojiki (\"Record of Ancient Matters\", 712), and the Nihon Shoki or Nihongi (\"Chronicles of Japan\", 720). Both begin with the age of the kami, from creation to the descent of Amaterasu's grandson, then tell the reigns of the early emperors. Other early texts include the Engishiki (927), which records court rituals and prayers (norito).\n\nOur Kojiki is Basil Hall Chamberlain's translation (1882), which turns the names of kami into English: Izanagi is \"the Male-Who-Invites\", Izanami \"the Female-Who-Invites\", Amaterasu \"the Heaven-Shining-Great-August-Deity\" and Susanoo \"His-Swift-Impetuous-Male-Augustness\". Each chapter is one of his numbered sections. Our Nihongi is W. G. Aston's translation (1896), one chapter for each of its 30 books.",
+      "shelves": [
+        "chronicles"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "Prehistory",
+          "what": "Worship of nature spirits and clan ancestors in the Japanese islands."
+        },
+        {
+          "when": "6th century",
+          "what": "Buddhism reaches Japan from Korea (538 or 552, commonly cited dates)."
+        },
+        {
+          "when": "712",
+          "what": "O no Yasumaro presents the Kojiki to the court."
+        },
+        {
+          "when": "720",
+          "what": "The Nihon Shoki is completed."
+        },
+        {
+          "when": "927",
+          "what": "The Engishiki records the court's rituals, prayers and official shrines."
+        },
+        {
+          "when": "c. 9th to 19th century",
+          "what": "Shinto and Buddhism are closely joined; kami are often seen as local forms of buddhas."
+        },
+        {
+          "when": "1868",
+          "what": "The Meiji government orders the separation of Shinto and Buddhism and makes shrine rites a state institution."
+        },
+        {
+          "when": "1945",
+          "what": "The Shinto Directive of the Allied occupation ends state support for Shinto."
+        },
+        {
+          "when": "1946",
+          "what": "The Association of Shinto Shrines (Jinja Honcho) is founded."
+        },
+        {
+          "when": "2013",
+          "what": "The inner shrine of Ise is rebuilt in its 62nd ritual renewal, a rebuilding held about every 20 years."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "Shinto is found throughout Japan, from large national shrines to small roadside shrines and household altars. There are about 80,000 shrines, most of them linked to the Association of Shinto Shrines. The Grand Shrine of Ise, dedicated to Amaterasu, holds a special place as the shrine of the imperial ancestor; other well-known shrines include Izumo Taisha, Fushimi Inari in Kyoto with its thousands of red gates, and Meiji Jingu in Tokyo. A few shrines serve Japanese communities abroad, especially in Hawaii and Brazil. Shinto shrines and festivals also draw many visitors who do not see themselves as religious."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Shrine visits",
+          "text": "Visitors rinse hands and mouth at a water basin, make an offering, bow twice, clap twice and bow once before the kami."
+        },
+        {
+          "term": "Festivals (matsuri)",
+          "text": "Local festivals carry the kami through the streets in a portable shrine (mikoshi), with music, dance and food."
+        },
+        {
+          "term": "Life rites",
+          "text": "Shrine visits mark a baby's first outing, the Shichi-Go-San blessing of young children, coming of age and weddings."
+        },
+        {
+          "term": "New Year",
+          "text": "Hatsumode, the first shrine visit of the year, is made by tens of millions of people."
+        },
+        {
+          "term": "Charms and prayers",
+          "text": "People buy amulets (omamori), draw fortunes (omikuji) and write wishes on wooden plaques (ema); many homes keep a small kami altar (kamidana)."
+        },
+        {
+          "term": "Purification rites",
+          "text": "Priests wave a purification wand over people, cars and building sites; great purifications are held twice a year."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Forms of Shinto",
+      "points": [
+        {
+          "term": "Shrine Shinto",
+          "text": "The worship carried on at shrines by priests and local communities; the main form today."
+        },
+        {
+          "term": "Imperial household Shinto",
+          "text": "Rites performed by the emperor and court ritualists within the palace."
+        },
+        {
+          "term": "Sect Shinto",
+          "text": "Thirteen groups recognized in the Meiji era, founded by teachers or around particular practices, such as Kurozumikyo and Izumo Oyashirokyo."
+        },
+        {
+          "term": "Folk Shinto",
+          "text": "Local and household customs honoring kami, often mixed with Buddhist and folk beliefs."
+        },
+        {
+          "term": "State Shinto (1868 to 1945)",
+          "text": "The modern system that made shrine rites a duty of citizenship and linked them to the emperor; historians often discuss its role in Japanese nationalism. It ended in 1945."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "nihongi",
+          "book": "nihongi",
+          "chapter": 1,
+          "verse": "1",
+          "why": "The Nihongi's opening: before heaven and earth were separated, all was a chaotic mass \"like an egg\". Scholars note the Chinese ideas of yin and yang (In and Yo) in this passage."
+        },
+        {
+          "work": "kojiki",
+          "book": "kojiki",
+          "chapter": 3,
+          "verse": "1",
+          "why": "Izanagi and Izanami, standing on the Floating Bridge of Heaven, stir the sea with a jeweled spear, and the brine that drips from it forms the first island."
+        },
+        {
+          "work": "kojiki",
+          "book": "kojiki",
+          "chapter": 10,
+          "verse": "1",
+          "why": "Izanagi returns from the polluted land of the dead and washes himself in a river: the model for Shinto purification (misogi)."
+        },
+        {
+          "work": "kojiki",
+          "book": "kojiki",
+          "chapter": 11,
+          "verse": "1",
+          "why": "Izanagi gives Amaterasu (\"the Heaven-Shining-Great-August-Deity\") his necklace and charges her to rule the Plain of High Heaven."
+        },
+        {
+          "work": "kojiki",
+          "book": "kojiki",
+          "chapter": 16,
+          "verse": "1-3",
+          "why": "Amaterasu hides in the Heavenly Rock-Dwelling and the world goes dark, until the gods draw her out with a mirror, jewels, dance and laughter."
+        },
+        {
+          "work": "kojiki",
+          "book": "kojiki",
+          "chapter": 33,
+          "verse": "2",
+          "why": "Amaterasu's grandson descends from heaven bearing the jewels, the mirror and the sword, the regalia later held by Japan's emperors."
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "Kojiki: The Beginning of Heaven and Earth",
+      "work": "kojiki",
+      "book": "kojiki",
+      "chapter": 1,
+      "why": "The first kami born in the Plain of High Heaven; the opening sections are only a few lines each."
+    },
+    {
+      "label": "Kojiki: The Door of the Heavenly Rock-Dwelling",
+      "work": "kojiki",
+      "book": "kojiki",
+      "chapter": 16,
+      "why": "The story of Amaterasu in the cave, retold at shrines and festivals to this day."
+    },
+    {
+      "label": "Nihongi, Book 1: The Age of the Gods",
+      "work": "nihongi",
+      "book": "nihongi",
+      "chapter": 1,
+      "why": "The second chronicle's account of creation, with its many variant versions."
+    }
+  ],
+  "sources": [
+    "John Breen and Mark Teeuwen, A New History of Shinto (Wiley-Blackwell, 2010)",
+    "Helen Hardacre, Shinto: A History (Oxford University Press, 2017)",
+    "Stuart D. B. Picken, Essentials of Shinto (Greenwood Press, 1994)",
+    "Encyclopaedia Britannica, \"Shintō\" (Encyclopaedia Britannica, Inc.)",
+    "Agency for Cultural Affairs, Japan, Religious Yearbook (Shūkyō Nenkan), 2022 edition"
+  ]
+}

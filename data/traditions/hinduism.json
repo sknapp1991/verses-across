@@ -1,0 +1,327 @@
+{
+  "id": "hinduism",
+  "name": "Hinduism",
+  "tagline": "A family of traditions from India, rooted in the Vedas, that many Hindus call Sanatana Dharma, \"the eternal way\".",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "No single starting point; roots in the Vedic religion of ancient India (from c. 1500 BCE, commonly cited dates)"
+    },
+    {
+      "label": "Founder",
+      "value": "None; Hindus regard the Vedas as revealed truth \"heard\" by ancient sages (rishis)"
+    },
+    {
+      "label": "Scriptures",
+      "value": "The Vedas and Upanishads (shruti); the epics, the Bhagavad Gita, the Puranas and law books (smriti)"
+    },
+    {
+      "label": "Original languages",
+      "value": "Sanskrit, with later scriptures in Tamil and other Indian languages"
+    },
+    {
+      "label": "Followers today",
+      "value": "About 1.2 billion (Pew, 2020)"
+    },
+    {
+      "label": "Main regions",
+      "value": "India and Nepal, with communities in Bangladesh, Sri Lanka, Bali, Mauritius, the Caribbean, the UK and North America"
+    }
+  ],
+  "intro": "Hinduism is the name given, mostly since the 19th century, to the many related religious traditions of India. Many Hindus prefer the name Sanatana Dharma, \"the eternal way\". It has no single founder, creed or central authority, and it holds a great variety of schools, gods and practices.\n\nMany Hindus understand ultimate reality as Brahman, present in every being as the inner self (atman). Many worship one supreme God in a personal form, such as Vishnu, Shiva or the Goddess (Devi), and honor other deities as forms or helpers of the divine. Most Hindus believe that the soul is reborn according to its actions (karma) until it reaches liberation (moksha).\n\nThis shelf holds the core of the Sanskrit tradition: the four Vedas, the Upanishads, the two epics, the Mahabharata (which contains the Bhagavad Gita) and the Ramayana, the Vishnu Purana, the Laws of Manu, and classical works on astronomy and astrology (jyotisha).",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "What Hindus believe",
+      "points": [
+        {
+          "term": "Brahman",
+          "text": "Many Hindus believe in one ultimate reality, Brahman, the ground of all that exists. Schools differ on whether Brahman is best understood as a personal God or as beyond all qualities."
+        },
+        {
+          "term": "The self (atman)",
+          "text": "Each living being has an eternal self. The Upanishads teach that this self is, in its depths, one with Brahman; other schools hold that souls are distinct from God and depend on him."
+        },
+        {
+          "term": "God and the gods",
+          "text": "Many Hindus worship a supreme God, such as Vishnu (often in his descents, or avatars, Rama and Krishna), Shiva or the Goddess, and honor many deities (devas) as forms or servants of the divine."
+        },
+        {
+          "term": "Karma and rebirth (samsara)",
+          "text": "Hindus believe that actions bear fruit in this life and in later lives, and that the soul passes through a long cycle of births and deaths."
+        },
+        {
+          "term": "Dharma",
+          "text": "Right order and duty: the moral order of the universe, and the duties of each person according to stage of life and place in society."
+        },
+        {
+          "term": "Liberation (moksha)",
+          "text": "Release from the cycle of rebirth is the highest goal. Different teachings say it is reached through knowledge, devotion or selfless action, or a mix of these."
+        },
+        {
+          "term": "Four aims of life",
+          "text": "Tradition names four aims of a human life (purusharthas): duty (dharma), prosperity (artha), pleasure (kama) and liberation (moksha)."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins",
+      "body": "Hinduism has no single founder or date of origin. Hindus regard the Vedas as eternal and not composed by any human author: inspired sages (rishis) \"heard\" them and handed them down orally with great care. Many Hindus therefore see their tradition as timeless.\n\nHistorians trace its roots to the religion of the Vedas, composed in Sanskrit from about 1500 to 500 BCE (commonly cited dates), and to older and local traditions of South Asia. Most historians connect the Vedas with Indo-Aryan speaking peoples who came into northwest India in the 2nd millennium BCE; some Hindus and Indian writers dispute this and see Vedic culture as native to India. Some scholars also see links with the Indus Valley civilization (c. 2600 to 1900 BCE), though its script is undeciphered. Over the following centuries the Upanishads, the epics, the Puranas, temple worship and devotional (bhakti) movements shaped the traditions known today."
+    },
+    {
+      "id": "figures",
+      "title": "Sages and teachers",
+      "points": [
+        {
+          "term": "Vyasa",
+          "text": "Honored by tradition as the one who arranged the Vedas and as the author of the Mahabharata and the Puranas."
+        },
+        {
+          "term": "Valmiki",
+          "text": "Honored as the \"first poet\" (adikavi) and the author of the Ramayana."
+        },
+        {
+          "term": "Yajnavalkya",
+          "text": "A sage of the Brihadaranyaka Upanishad, known for his teaching on the self and on Brahman."
+        },
+        {
+          "term": "The Alvars and Nayanars",
+          "text": "Tamil poet-saints (c. 6th to 9th centuries) whose hymns to Vishnu and to Shiva helped spread devotional worship."
+        },
+        {
+          "term": "Shankara",
+          "text": "A philosopher commonly placed in the 8th century, who taught Advaita (non-dual) Vedanta in commentaries on the Upanishads, the Gita and the Brahma Sutras."
+        },
+        {
+          "term": "Ramanuja",
+          "text": "A South Indian philosopher (11th to 12th century) who taught a qualified non-dualism and devotion to Vishnu as a personal God."
+        },
+        {
+          "term": "Madhva",
+          "text": "A 13th-century philosopher whose Dvaita (dualist) Vedanta holds that God and souls are eternally distinct."
+        },
+        {
+          "term": "Chaitanya",
+          "text": "A Bengali saint (1486 to 1534) who taught ecstatic devotion to Krishna through chanting the divine names."
+        },
+        {
+          "term": "Swami Vivekananda",
+          "text": "A monk (1863 to 1902) who presented Vedanta to the West at the World's Parliament of Religions in Chicago in 1893."
+        },
+        {
+          "term": "Mohandas K. Gandhi",
+          "text": "The Indian independence leader (1869 to 1948), who drew on the Bhagavad Gita in his teaching of nonviolence."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Scriptures",
+      "body": "Hindu scriptures are usually divided into two groups. Shruti (\"what is heard\") are the four Vedas: the Rig, Sama, Yajur and Atharva Vedas. Each has a collection of hymns (samhita) and later layers of ritual texts and philosophical teachings, the Upanishads. Smriti (\"what is remembered\") includes the two epics, the Mahabharata and the Ramayana, the Puranas, and law books such as the Laws of Manu. The Bhagavad Gita, a dialogue inside the Mahabharata, is widely read on its own.\n\nHinduism has no single closed canon, and communities also hold dear other texts, such as Tamil hymns, the Agamas and the Tantras. Our English texts are older public-domain translations: the Vedas and the Ramayana by Ralph Griffith, the Upanishads by Max Müller, the Gita by Annie Besant, the Mahabharata by Kisari Mohan Ganguli, the Vishnu Purana by H. H. Wilson and the Laws of Manu by Georg Bühler. For the Upanishads our pages number the sections in one run, so a chapter number may differ from the usual reference.",
+      "shelves": [
+        "rigveda",
+        "samaveda",
+        "yajurveda",
+        "atharvaveda",
+        "upanishads",
+        "gita",
+        "mahabharata",
+        "ramayana",
+        "puranas",
+        "dharmashastra",
+        "jyotisha"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "c. 2600 to 1900 BCE",
+          "what": "The Indus Valley civilization flourishes; some scholars see links with later Hindu practice."
+        },
+        {
+          "when": "c. 1500 to 1200 BCE",
+          "what": "The hymns of the Rig Veda are composed (commonly cited dates)."
+        },
+        {
+          "when": "c. 700 to 300 BCE",
+          "what": "The early Upanishads are composed."
+        },
+        {
+          "when": "c. 400 BCE to 400 CE",
+          "what": "The Mahabharata, with the Bhagavad Gita, and the Ramayana take their classical form (scholarly dating varies)."
+        },
+        {
+          "when": "c. 300 to 1000 CE",
+          "what": "Many Puranas are compiled, and temple worship of Vishnu, Shiva and the Goddess spreads."
+        },
+        {
+          "when": "c. 6th to 9th century",
+          "what": "The Tamil poet-saints spread devotional (bhakti) worship in South India."
+        },
+        {
+          "when": "8th century",
+          "what": "Shankara teaches Advaita Vedanta (his dates are debated)."
+        },
+        {
+          "when": "1893",
+          "what": "Swami Vivekananda speaks at the World's Parliament of Religions in Chicago."
+        },
+        {
+          "when": "1947",
+          "what": "India becomes independent; the Partition divides British India, and millions of Hindus, Muslims and Sikhs are uprooted."
+        },
+        {
+          "when": "1966",
+          "what": "A. C. Bhaktivedanta Swami Prabhupada founds ISKCON, the Hare Krishna movement, in New York."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "Most Hindus live in India, where they were 79.8 percent of the population in the 2011 census, and in Nepal, where they are also the majority. There are long-standing communities in Bangladesh, Sri Lanka and on the island of Bali in Indonesia. Migration in the 19th and 20th centuries brought Hindus to Mauritius, Fiji, Guyana, Trinidad and Tobago, Suriname and South Africa, and more recently to the UK, the US, Canada and the Gulf states. Places of pilgrimage include Varanasi on the river Ganges, the four sacred sites (char dham) and temples such as those at Tirupati and Madurai."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Worship (puja)",
+          "text": "Offerings of flowers, light, food and water to a deity, at a home shrine or in a temple, often before a sacred image (murti)."
+        },
+        {
+          "term": "Darshan",
+          "text": "Seeing, and being seen by, the deity in a temple image is a central act of devotion."
+        },
+        {
+          "term": "Festivals",
+          "text": "Diwali, the festival of lights; Holi, the festival of colors; Navaratri, honoring the Goddess; and many regional festivals."
+        },
+        {
+          "term": "Pilgrimage",
+          "text": "Journeys to sacred rivers, mountains and cities; the Kumbh Mela gathers vast crowds of pilgrims at river confluences."
+        },
+        {
+          "term": "Rites of life (samskaras)",
+          "text": "Ceremonies mark the stages of life, from naming and the sacred thread to marriage and cremation."
+        },
+        {
+          "term": "Yoga and meditation",
+          "text": "Disciplines of body, breath and mind aimed at stillness and liberation; see the Yoga shelf."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Main traditions",
+      "points": [
+        {
+          "term": "Vaishnavism",
+          "text": "Devotion to Vishnu and his avatars, especially Krishna and Rama."
+        },
+        {
+          "term": "Shaivism",
+          "text": "Devotion to Shiva as the supreme God, with its own scriptures, the Shaiva Agamas."
+        },
+        {
+          "term": "Shaktism",
+          "text": "Devotion to the Goddess (Devi or Shakti) in forms such as Durga and Kali."
+        },
+        {
+          "term": "Smarta tradition",
+          "text": "Worship of several deities as forms of the one Brahman, linked by tradition with Shankara."
+        },
+        {
+          "term": "Vedanta and the six schools",
+          "text": "Six classical schools of philosophy (darshanas). Vedanta, based on the Upanishads, has schools such as Advaita, Vishishtadvaita and Dvaita."
+        },
+        {
+          "term": "Modern movements",
+          "text": "Reform and devotional groups such as the Arya Samaj, the Ramakrishna Mission and ISKCON."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "vedas",
+          "book": "rv1",
+          "chapter": 164,
+          "verse": "46",
+          "why": "Rig Veda 1.164.46: the many gods as names of one reality. Griffith: \"To what is One, sages give many a title\"; often quoted as \"Truth is one, the wise call it by many names\"."
+        },
+        {
+          "work": "vedas",
+          "book": "rv10",
+          "chapter": 129,
+          "verse": "6-7",
+          "why": "The close of the Hymn of Creation (Nasadiya Sukta), which asks who truly knows how the world began: \"he verily knows it, or perhaps he knows not\"."
+        },
+        {
+          "work": "upanishads",
+          "book": "chandogya",
+          "chapter": 109,
+          "verse": "1-3",
+          "why": "Chandogya Upanishad 6.12 (chapter 109 in our numbering): Uddalaka shows his son the unseen essence in a banyan seed, ending \"thou, O Svetaketu, art it\", the teaching known as tat tvam asi, \"you are that\"."
+        },
+        {
+          "work": "gita",
+          "book": "gita",
+          "chapter": 2,
+          "verse": "20",
+          "why": "Krishna on the self: \"He is not born, nor doth he die ... he is not slain when the body is slaughtered.\""
+        },
+        {
+          "work": "gita",
+          "book": "gita",
+          "chapter": 2,
+          "verse": "47",
+          "why": "Acting without attachment to results: \"Thy business is with the action only, never with its fruits.\""
+        },
+        {
+          "work": "gita",
+          "book": "gita",
+          "chapter": 9,
+          "verse": "26",
+          "why": "Devotion in simple things: a leaf, a flower, a fruit or water, offered with love, is accepted."
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "Bhagavad Gita, Chapter 2",
+      "work": "gita",
+      "book": "gita",
+      "chapter": 2,
+      "why": "Krishna answers Arjuna's despair on the battlefield with teaching on the undying self and on action without attachment."
+    },
+    {
+      "label": "Isha Upanishad",
+      "work": "upanishads",
+      "book": "isha",
+      "chapter": 1,
+      "why": "A short Upanishad of 18 verses on seeing the Lord in all things."
+    },
+    {
+      "label": "Katha Upanishad, Part 1",
+      "work": "upanishads",
+      "book": "katha",
+      "chapter": 1,
+      "why": "The boy Nachiketas (Nakiketas in Müller) questions Yama, the god of death, about what lies beyond death."
+    }
+  ],
+  "sources": [
+    "Gavin Flood, An Introduction to Hinduism (Cambridge University Press, 1996)",
+    "Kim Knott, Hinduism: A Very Short Introduction (Oxford University Press, 2nd ed. 2016)",
+    "Axel Michaels, Hinduism: Past and Present (Princeton University Press, 2004)",
+    "Encyclopaedia Britannica, \"Hinduism\" (Encyclopaedia Britannica, Inc.)",
+    "Pew Research Center, \"How the Global Religious Landscape Changed From 2010 to 2020\" (2025)",
+    "Census of India 2011, religion tables (Office of the Registrar General and Census Commissioner, India)"
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "id": "secular",
+  "name": "Philosophy & Secular Thought",
+  "tagline": "Thinkers who reasoned about how to live, what is real and what can be known, from ancient Athens to the modern age.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "On our shelf, ancient Greece from the 6th century BCE, through the Enlightenment to the early 20th century"
+    },
+    {
+      "label": "Thinkers",
+      "value": "Plato, Aristotle, Lucretius, Epictetus, Marcus Aurelius, Descartes, Spinoza, Hume, Kant, Mill, Nietzsche and others"
+    },
+    {
+      "label": "Texts",
+      "value": "Dialogues, treatises, essays and notebooks; no scripture"
+    },
+    {
+      "label": "Original languages",
+      "value": "Greek, Latin, French, German and English"
+    },
+    {
+      "label": "Followers today",
+      "value": "Not a religion or community; read by people of every faith and none (Pew counted about 1.9 billion religiously unaffiliated people in 2020)"
+    },
+    {
+      "label": "Main regions",
+      "value": "Began around the Mediterranean and in Europe; studied worldwide"
+    }
+  ],
+  "intro": "This shelf gathers many thinkers from different ages who often disagreed with one another. They do not form one tradition, school or belief system, and they are not a religion. Some were religious in their own ways, such as Socrates, the Stoics with their divine reason, Pascal and Spinoza; others, such as Lucretius and Hume, questioned religious claims. What links them is a method: they tried to answer the big questions by argument and evidence rather than by appeal to revelation.\n\nTheir questions are old ones. How should I live? What is a good life, and what makes an action right? What is real, and what can I truly know? Is there a God, and what happens at death? How should a society be governed? The ancient Greek and Roman schools also offered philosophy as a way of life, with practices for calming fear and living well.\n\nOur shelf runs from the Epicureans and Stoics, Plato and Aristotle, through early modern thinkers such as Montaigne, Descartes, Spinoza and Kant, to political philosophers and modern writers such as Mill, Nietzsche and Russell. The philosophies of India and China are found on our Hinduism, Buddhism, Jainism, Taoism and Confucianism shelves.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "Main ideas",
+      "points": [
+        {
+          "term": "The examined life",
+          "text": "In Plato's Apology, Socrates tells his judges that the unexamined life is not worth living."
+        },
+        {
+          "term": "Virtue and happiness",
+          "text": "Aristotle taught that happiness (eudaimonia) is a life of activity in keeping with virtue; the Stoics held that virtue is the only true good."
+        },
+        {
+          "term": "What is in our power",
+          "text": "Epictetus taught that only our own judgments, aims and desires are in our power, and that peace comes from not being disturbed by the rest."
+        },
+        {
+          "term": "Atoms and the void",
+          "text": "Epicurus and Lucretius taught that everything is made of atoms moving in empty space, that the gods do not meddle in the world, and that death is nothing to fear."
+        },
+        {
+          "term": "Reason and its limits",
+          "text": "Descartes sought a certain foundation in \"I think, therefore I am\"; Hume argued that much of what we believe rests on habit; Kant asked what reason can and cannot know."
+        },
+        {
+          "term": "Duty and dignity",
+          "text": "Kant held that we should act only on principles we could will to be universal laws, and treat every person as an end, never merely as a means."
+        },
+        {
+          "term": "Liberty",
+          "text": "Mill argued that society may limit a person's freedom only to prevent harm to others."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins",
+      "body": "Greek tradition names Thales of Miletus, in the 6th century BCE, as the first philosopher, one of several thinkers in the Greek cities of Ionia who sought natural explanations for the world. In Athens, Socrates turned philosophy toward ethics and the question of how to live; he wrote nothing, and is known mainly through Plato's dialogues. Plato and his student Aristotle founded schools that shaped Western thought for two thousand years, and after them the Epicureans and Stoics offered whole ways of life. Writers of the Roman age such as Lucretius, Seneca, Epictetus and Marcus Aurelius carried these schools into the Roman world, in Latin and in Greek.\n\nIn the Middle Ages, Greek philosophy was studied and developed by Christian, Muslim and Jewish thinkers. From the 16th and 17th centuries, with the rise of modern science, philosophers such as Montaigne, Descartes and Spinoza began to work more independently of church authority, and the 18th-century Enlightenment made reason and free inquiry central ideals. The word \"secular\" comes from the Latin saeculum, \"age\" or \"world\", and came to mean what is not under religious authority."
+    },
+    {
+      "id": "figures",
+      "title": "Thinkers",
+      "points": [
+        {
+          "term": "Socrates (c. 470 to 399 BCE)",
+          "text": "An Athenian who questioned his fellow citizens about justice and virtue, and was sentenced to death for impiety and corrupting the young."
+        },
+        {
+          "term": "Plato (c. 428 to 348 BCE)",
+          "text": "Socrates's student, whose dialogues, such as the Republic and the Phaedo, explore justice, love, the soul and the Forms."
+        },
+        {
+          "term": "Aristotle (384 to 322 BCE)",
+          "text": "Plato's student, who wrote on ethics, politics, logic, nature and metaphysics."
+        },
+        {
+          "term": "Epicurus and Lucretius",
+          "text": "Epicurus (341 to 270 BCE) taught a life of simple pleasures and freedom from fear; the Roman poet Lucretius (1st century BCE) set his teaching in verse."
+        },
+        {
+          "term": "The Stoics",
+          "text": "Seneca, the former slave Epictetus and the emperor Marcus Aurelius taught living in agreement with nature and reason."
+        },
+        {
+          "term": "Descartes and Spinoza",
+          "text": "Rationalists of the 17th century: Descartes (1596 to 1650) sought certainty through doubt; Spinoza (1632 to 1677) identified God with Nature."
+        },
+        {
+          "term": "David Hume (1711 to 1776)",
+          "text": "A Scottish empiricist and skeptic who questioned causation, miracles and the arguments for God's existence."
+        },
+        {
+          "term": "Immanuel Kant (1724 to 1804)",
+          "text": "A German philosopher who examined the limits of reason and grounded morality in duty and human dignity."
+        },
+        {
+          "term": "John Stuart Mill (1806 to 1873)",
+          "text": "An English philosopher of liberty and of utilitarianism, the view that right actions are those that promote happiness."
+        },
+        {
+          "term": "Friedrich Nietzsche (1844 to 1900)",
+          "text": "A German philosopher who announced the \"death of God\" in Western culture and called for a revaluation of values."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Texts",
+      "body": "Philosophy has no scripture. Its classic texts are arguments, offered to be tested and disputed, in many forms: Plato's dialogues, Aristotle's lecture notes, Lucretius's long poem, Epictetus's handbook and discourses taken down by a student, Marcus Aurelius's private notebook, Montaigne's essays, Pascal's notes, Spinoza's geometrical proofs and Kant's critiques.\n\nOur shelf is arranged by period: ancient Epicurean and Stoic writers with the Pythagorean Golden Verses; classical philosophy (Plato, Aristotle and Seneca); skeptics and freethinkers (Hume's Dialogues Concerning Natural Religion); early modern, modern and political philosophy. Our English texts are older public-domain translations, such as Benjamin Jowett's Plato and George Long's Marcus Aurelius and Discourses of Epictetus. Our pages number paragraphs or sections in each translation, not the standard reference numbers that scholars use, such as Stephanus pages for Plato.",
+      "shelves": [
+        "ancient-philosophy",
+        "classical-philosophy",
+        "freethought",
+        "early-modern",
+        "modern-philosophy",
+        "political-philosophy"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "6th century BCE",
+          "what": "Thales and other thinkers of Miletus seek natural explanations of the world."
+        },
+        {
+          "when": "399 BCE",
+          "what": "Socrates is tried and executed in Athens."
+        },
+        {
+          "when": "c. 387 BCE",
+          "what": "Plato founds the Academy in Athens."
+        },
+        {
+          "when": "335 BCE",
+          "what": "Aristotle founds the Lyceum."
+        },
+        {
+          "when": "c. 306 to 300 BCE",
+          "what": "Epicurus opens his Garden and Zeno of Citium begins teaching at the Stoa in Athens."
+        },
+        {
+          "when": "161 to 180 CE",
+          "what": "Marcus Aurelius rules Rome and writes his Meditations."
+        },
+        {
+          "when": "1637",
+          "what": "Descartes publishes the Discourse on Method."
+        },
+        {
+          "when": "1779",
+          "what": "Hume's Dialogues Concerning Natural Religion are published, three years after his death."
+        },
+        {
+          "when": "1781",
+          "what": "Kant publishes the Critique of Pure Reason."
+        },
+        {
+          "when": "1859",
+          "what": "Mill publishes On Liberty."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "The thinkers on this shelf lived around the Mediterranean and in Europe, but their books are read and taught in universities and schools around the world. Ancient practical philosophy, especially Stoicism, has found many new readers in recent decades. Secular ideas from this tradition, such as free inquiry, human rights and the separation of religion and state, shaped many modern constitutions. Humanist and secular organizations, such as Humanists International (founded in 1952), promote ethics without religion, while many religious believers also study these same philosophers."
+    },
+    {
+      "id": "practice",
+      "title": "Ways of practice",
+      "points": [
+        {
+          "term": "Dialogue and questioning",
+          "text": "The Socratic method tests ideas by asking questions and following the argument wherever it leads."
+        },
+        {
+          "term": "Daily exercises",
+          "text": "Stoics practiced reviewing the day each evening, rehearsing hardships in advance and reminding themselves of what is in their power."
+        },
+        {
+          "term": "Friendship and simple living",
+          "text": "Epicureans lived together in a community of friends and sought peace of mind through simple pleasures."
+        },
+        {
+          "term": "Methodical doubt",
+          "text": "Descartes set aside every belief that could be doubted in order to find what is certain."
+        },
+        {
+          "term": "Free debate",
+          "text": "Mill held that open discussion, even of unpopular views, is the best way to find and keep the truth."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Schools and movements",
+      "points": [
+        {
+          "term": "Platonism and Aristotelianism",
+          "text": "The schools of Plato and Aristotle, which deeply influenced Christian, Muslim and Jewish thought."
+        },
+        {
+          "term": "Epicureanism",
+          "text": "A school of atoms, friendship and freedom from fear of the gods and of death."
+        },
+        {
+          "term": "Stoicism",
+          "text": "A school of virtue, reason and calm acceptance of what lies outside our control."
+        },
+        {
+          "term": "Rationalism",
+          "text": "The view, held by Descartes and Spinoza, that reason alone can reach important truths."
+        },
+        {
+          "term": "Empiricism and skepticism",
+          "text": "The view, developed by Locke and Hume, that knowledge comes from experience, with doubt about what goes beyond it."
+        },
+        {
+          "term": "Secular humanism",
+          "text": "A modern outlook that bases ethics on human reason and welfare without belief in God."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "plato-dialogues",
+          "book": "apology",
+          "chapter": 1,
+          "verse": "68",
+          "why": "Socrates at his trial: daily discussion of virtue is \"the greatest good of man\", and \"the unexamined life is not worth living\"."
+        },
+        {
+          "work": "lucretius",
+          "book": "dnr",
+          "chapter": 1,
+          "verse": "6",
+          "why": "Lucretius's first principle against the fear of the gods: \"Nothing from nothing ever yet was born.\""
+        },
+        {
+          "work": "enchiridion",
+          "book": "ench",
+          "chapter": 1,
+          "verse": "1",
+          "why": "The opening of Epictetus's handbook: some things are within our power and others are not."
+        },
+        {
+          "work": "meditations",
+          "book": "med",
+          "chapter": 2,
+          "verse": "1",
+          "why": "Marcus Aurelius prepares each morning to meet difficult people without anger, since the wrongdoer \"is akin to me\"."
+        },
+        {
+          "work": "kant-groundwork",
+          "book": "kant-groundwork",
+          "chapter": 3,
+          "verse": "32",
+          "why": "The categorical imperative: \"Act only on that maxim whereby thou canst at the same time will that it should become a universal law.\" (Our chapter 3 is Kant's Second Section.)"
+        },
+        {
+          "work": "hume-dialogues",
+          "book": "dnr-hume",
+          "chapter": 10,
+          "verse": "29-30",
+          "why": "Philo, one of Hume's speakers, restates \"EPICURUS's old questions\" about God and evil: \"whence then is evil?\""
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "Plato, Apology",
+      "work": "plato-dialogues",
+      "book": "apology",
+      "chapter": 1,
+      "why": "Socrates's defense at his trial: a short, vivid entry into philosophy."
+    },
+    {
+      "label": "Epictetus, The Enchiridion",
+      "work": "enchiridion",
+      "book": "ench",
+      "chapter": 1,
+      "why": "A brief handbook of Stoic practice in 51 short sections."
+    },
+    {
+      "label": "Marcus Aurelius, Meditations, Book 2",
+      "work": "meditations",
+      "book": "med",
+      "chapter": 2,
+      "why": "An emperor's notes to himself on patience, death and doing one's work well."
+    }
+  ],
+  "sources": [
+    "Anthony Kenny, A New History of Western Philosophy (Oxford University Press, 2010)",
+    "Pierre Hadot, Philosophy as a Way of Life (Blackwell, 1995)",
+    "Bertrand Russell, A History of Western Philosophy (Simon and Schuster, 1945)",
+    "Stanford Encyclopedia of Philosophy (Stanford University)",
+    "Pew Research Center, \"How the Global Religious Landscape Changed From 2010 to 2020\" (2025)"
+  ]
+}

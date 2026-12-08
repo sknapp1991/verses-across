@@ -1,0 +1,294 @@
+{
+  "id": "taoism",
+  "name": "Taoism & Chinese Folk Religion",
+  "tagline": "China's native traditions of the Tao, the Way behind all things, together with the gods, ancestors and festivals of folk religion.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "Ancient China; the Tao Te Ching by c. 300 BCE, organized Taoist religion from the 2nd century CE"
+    },
+    {
+      "label": "Key figures",
+      "value": "Laozi and Zhuangzi; Zhang Daoling, first Celestial Master"
+    },
+    {
+      "label": "Texts",
+      "value": "The Tao Te Ching (Daodejing), the Zhuangzi and the Liezi; the Taoist Canon (Daozang)"
+    },
+    {
+      "label": "Original language",
+      "value": "Classical Chinese"
+    },
+    {
+      "label": "Followers today",
+      "value": "Hard to count, since many people mix Taoist, Buddhist and folk practice; Pew estimated about 405 million followers of folk religions worldwide (2010), most in China"
+    },
+    {
+      "label": "Main regions",
+      "value": "China, Taiwan, Hong Kong and Chinese communities in Southeast Asia and beyond"
+    }
+  ],
+  "intro": "This shelf gathers two closely linked parts of Chinese religious life. Taoism (also spelled Daoism) takes its name from the Tao (Dao), \"the Way\": the nameless source and pattern of all things. It includes both the philosophy of the classic texts and an organized religion with priests, temples, rituals and many gods. Chinese folk religion is the wider, local world of ancestor veneration, community temples, festivals and protective gods, shared by most Chinese families whatever else they practice.\n\nThe Tao Te Ching, credited to Laozi, teaches that the Tao cannot be fully named, and that the wise person follows it by simplicity, humility and wu wei, acting without forcing. The Zhuangzi adds stories and humor about freedom, change and the limits of words.\n\nFrom the 2nd century CE, Taoist religious movements grew up around revealed scriptures, priestly lineages and practices aimed at health, long life and harmony with the cosmos. In daily life many Chinese people combine Taoist, Buddhist, Confucian and folk practice without seeing them as rival religions.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "What Taoists believe",
+      "points": [
+        {
+          "term": "The Tao",
+          "text": "The Way: the source of heaven, earth and all things, beyond names and forms, which Taoists seek to follow in their own lives."
+        },
+        {
+          "term": "De (virtue, power)",
+          "text": "The power of the Tao at work in each thing; in a person, the quiet strength of living in accord with the Way."
+        },
+        {
+          "term": "Wu wei and naturalness",
+          "text": "Acting without forcing, like water that yields and yet wears away stone; letting things be \"so of themselves\" (ziran)."
+        },
+        {
+          "term": "Yin and yang, and qi",
+          "text": "In Chinese thought, all things arise from the interplay of two complementary forces, yin and yang, and are made of qi, vital energy, which practice seeks to nourish."
+        },
+        {
+          "term": "Long life and immortals",
+          "text": "Religious Taoism seeks health, long life and spiritual transformation, and honors immortals (xian) who are believed to have reached union with the Tao."
+        },
+        {
+          "term": "Gods and ritual",
+          "text": "Taoist religion venerates the Three Pure Ones, the deified Laozi and many other gods, whom priests address in ritual on behalf of the community."
+        },
+        {
+          "term": "Folk religion",
+          "text": "In Chinese folk religion, families care for their ancestors with offerings, and local gods such as the Earth God, Mazu and Guandi are asked for protection and blessing."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins",
+      "body": "Chinese tradition holds that Laozi (\"Old Master\") was an archivist at the Zhou court in the 6th century BCE, an older contemporary of Confucius, who wrote the Tao Te Ching for a gatekeeper as he left China for the west. The historian Sima Qian, who recorded this story around 100 BCE, already noted doubts about it. Many scholars now see the Tao Te Ching as a collection that took shape over time, in the 4th and 3rd centuries BCE; bamboo slips found at Guodian in 1993, from about 300 BCE, hold parts of it. Zhuangzi (c. 369 to 286 BCE) was a historical thinker; the first seven chapters of the book named after him are usually credited to him, and the rest to later writers.\n\nTaoism as an organized religion began in 142 CE, when, by the tradition, Laozi appeared as a god to Zhang Daoling in Sichuan, who then founded the Way of the Celestial Masters. New revealed scriptures followed in the 4th century, and the Quanzhen order of monks arose in the 12th. Chinese folk religion is older than any of these; its roots in ancestor worship and local gods reach back to the earliest Chinese records."
+    },
+    {
+      "id": "figures",
+      "title": "Sages, masters and gods",
+      "points": [
+        {
+          "term": "Laozi",
+          "text": "The sage credited with the Tao Te Ching; in Taoist religion he is also honored as a god, Lord Lao the Most High (Taishang Laojun)."
+        },
+        {
+          "term": "Zhuangzi",
+          "text": "A thinker of the 4th century BCE, known for parables such as the butterfly dream and the cook who carves an ox by following the Tao."
+        },
+        {
+          "term": "Liezi",
+          "text": "A sage named in the Zhuangzi; the book under his name was probably compiled around the 3rd or 4th century CE."
+        },
+        {
+          "term": "Zhang Daoling",
+          "text": "Founder of the Way of the Celestial Masters in the 2nd century CE; the Celestial Master lineage claims descent from him."
+        },
+        {
+          "term": "Ge Hong",
+          "text": "A scholar (283 to 343) whose book the Baopuzi describes methods of alchemy and the search for immortality."
+        },
+        {
+          "term": "Wang Chongyang",
+          "text": "Founder of the Quanzhen (\"Complete Perfection\") school in the 12th century, which joins Taoist practice with monastic life."
+        },
+        {
+          "term": "The Eight Immortals",
+          "text": "Legendary figures, such as Lu Dongbin and He Xiangu, who are popular in both Taoist and folk religion."
+        },
+        {
+          "term": "Mazu",
+          "text": "A goddess of the sea, said to have been a young woman of Fujian in the 10th century; she is widely worshipped along the coast and in Taiwan."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Texts",
+      "body": "The Tao Te Ching (\"Classic of the Way and Its Power\") is a short book of 81 chapters in terse verse and prose, on the Tao, on wise rule and on the power of yielding. The Zhuangzi, in 33 chapters, teaches through stories, dialogues and paradox. The Liezi, a later book in a similar spirit, is also counted among the Taoist classics. Taoist religion has a much larger scripture: the Taoist Canon (Daozang), printed in 1445 under the Ming dynasty, holds about 1,400 texts of revelation, ritual, alchemy, medicine and philosophy.\n\nFolk religion has no single scripture; its stories pass through temples, theater, festivals and families. On our shelf, the Tao Te Ching is in James Legge's translation (1891), the Zhuangzi in Herbert Giles's (1889) and the Liezi in Lionel Giles's selections. E. T. C. Werner's Myths and Legends of China (1922) retells many of the gods and stories of Chinese folk religion; it is an outsider's survey from its time, not a scripture.",
+      "shelves": [
+        "taoist",
+        "folk"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "6th century BCE (by tradition)",
+          "what": "Laozi teaches, as an older contemporary of Confucius."
+        },
+        {
+          "when": "4th to 3rd century BCE",
+          "what": "The Tao Te Ching takes shape; Zhuangzi teaches (c. 369 to 286 BCE)."
+        },
+        {
+          "when": "c. 300 BCE",
+          "what": "Date of the Guodian bamboo slips, the oldest known copy of parts of the Tao Te Ching (found in 1993)."
+        },
+        {
+          "when": "142 CE",
+          "what": "By tradition, Laozi reveals himself to Zhang Daoling, who founds the Way of the Celestial Masters."
+        },
+        {
+          "when": "4th century",
+          "what": "The Shangqing (Highest Clarity) and Lingbao (Numinous Treasure) scriptures appear."
+        },
+        {
+          "when": "618 to 907",
+          "what": "Tang dynasty emperors, who share Laozi's surname Li, honor him as their ancestor."
+        },
+        {
+          "when": "12th century",
+          "what": "Wang Chongyang founds the Quanzhen school."
+        },
+        {
+          "when": "1445",
+          "what": "The Taoist Canon (Daozang) is printed under the Ming dynasty."
+        },
+        {
+          "when": "1966 to 1976",
+          "what": "During the Cultural Revolution, temples are closed or destroyed and religious practice is suppressed; many revive from the 1980s."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "Taoism and folk religion are at home in China, Taiwan and Hong Kong, and among Chinese communities in Singapore, Malaysia, Indonesia and around the world. Taiwan has many thousands of temples, where Taoist priests and folk practice meet. In mainland China, Taoism is one of five officially recognized religions, overseen by the Chinese Taoist Association; known centers include the White Cloud Temple in Beijing, the Wudang Mountains and Mount Longhu, the traditional home of the Celestial Masters. Taoist ideas, such as yin and yang and the practices of tai chi and qigong, have also spread far beyond Chinese communities."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Temple ritual",
+          "text": "Taoist priests perform rites of offering, renewal (jiao) and healing for communities, with incense, chant and music."
+        },
+        {
+          "term": "Self-cultivation",
+          "text": "Meditation, breathing practice, inner alchemy (neidan) and movement arts such as tai chi and qigong aim to nourish qi and calm the mind."
+        },
+        {
+          "term": "Ancestors",
+          "text": "Families keep ancestral tablets, make offerings and sweep the graves at the Qingming festival."
+        },
+        {
+          "term": "Festivals",
+          "text": "The Lunar New Year, the Ghost Festival of the seventh month and the birthdays of gods such as Mazu draw crowds to temples."
+        },
+        {
+          "term": "Divination",
+          "text": "People seek guidance from the gods with divination blocks, fortune sticks or the I Ching, and arrange homes and graves by feng shui."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Schools and streams",
+      "points": [
+        {
+          "term": "Zhengyi (Orthodox Unity)",
+          "text": "The Celestial Master tradition; its priests usually marry, live at home and serve local communities."
+        },
+        {
+          "term": "Quanzhen (Complete Perfection)",
+          "text": "A monastic order of celibate monks and nuns who focus on inner cultivation."
+        },
+        {
+          "term": "Philosophical Taoism",
+          "text": "Reading of the Tao Te Ching and Zhuangzi as philosophy and a way of life, often apart from temple religion; scholars debate how sharply to separate the two."
+        },
+        {
+          "term": "Chinese folk religion",
+          "text": "Local, family and temple practice centered on ancestors and many gods, which draws on Taoist, Buddhist and Confucian elements."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "tao-te-ching",
+          "book": "ttc",
+          "chapter": 1,
+          "verse": "1-2",
+          "why": "The opening: the Tao that can be named is not the eternal Tao. Legge: \"The Tao that can be trodden is not the enduring and unchanging Tao.\""
+        },
+        {
+          "work": "tao-te-ching",
+          "book": "ttc",
+          "chapter": 8,
+          "verse": "1",
+          "why": "The highest good is like water, which benefits all things and takes the low place without striving."
+        },
+        {
+          "work": "tao-te-ching",
+          "book": "ttc",
+          "chapter": 25,
+          "verse": "1-2",
+          "why": "Something formless and complete, existing before heaven and earth: \"I do not know its name, and I give it the designation of the Tao.\""
+        },
+        {
+          "work": "tao-te-ching",
+          "book": "ttc",
+          "chapter": 37,
+          "verse": "1",
+          "why": "Wu wei in a line: the Tao \"does nothing (for the sake of doing it), and so there is nothing which it does not do\"."
+        },
+        {
+          "work": "zhuangzi",
+          "book": "zhuangzi",
+          "chapter": 2,
+          "verse": "86",
+          "why": "Zhuangzi dreams he is a butterfly, and wakes not knowing whether he is a man who dreamed of a butterfly or a butterfly dreaming he is a man."
+        },
+        {
+          "work": "zhuangzi",
+          "book": "zhuangzi",
+          "chapter": 3,
+          "verse": "3-5",
+          "why": "Prince Hui's cook, often called Cook Ding, carves an ox (a \"bullock\" in Giles) with perfect ease because he follows the Tao, which \"is better than skill\"."
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "Tao Te Ching, Chapter 1",
+      "work": "tao-te-ching",
+      "book": "ttc",
+      "chapter": 1,
+      "why": "The short opening chapter; the 81 chapters are brief and can be read one at a time."
+    },
+    {
+      "label": "Zhuangzi, Chapter 1",
+      "work": "zhuangzi",
+      "book": "zhuangzi",
+      "chapter": 1,
+      "why": "The giant fish that becomes a great bird, and other stories of freedom and perspective."
+    },
+    {
+      "label": "Myths and Legends of China: P'an Ku and creation",
+      "work": "chinese-myths",
+      "book": "mlc",
+      "chapter": 3,
+      "why": "The folk story of Pan Gu, who shaped heaven and earth from chaos, as Werner retold it."
+    }
+  ],
+  "sources": [
+    "Livia Kohn, Daoism and Chinese Culture (Three Pines Press, 2001)",
+    "Isabelle Robinet, Taoism: Growth of a Religion (Stanford University Press, 1997)",
+    "James Miller, Daoism: A Beginner's Guide (Oneworld, 2003)",
+    "Stephan Feuchtwang, Popular Religion in China: The Imperial Metaphor (Curzon, 2001)",
+    "Encyclopaedia Britannica, \"Daoism\" (Encyclopaedia Britannica, Inc.)",
+    "Pew Research Center, \"The Global Religious Landscape\" (2012)"
+  ]
+}

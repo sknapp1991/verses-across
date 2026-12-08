@@ -1,0 +1,298 @@
+{
+  "id": "european",
+  "name": "European Mythology",
+  "tagline": "Myths of the Norse, the Finns and the Welsh: gods, giants, heroes and otherworlds from Europe's pre-Christian past.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "Pre-Christian religions of northern and western Europe; their myths were written down mostly after conversion"
+    },
+    {
+      "label": "Peoples on our shelf",
+      "value": "The Norse (Scandinavians and Icelanders), the Finns and Karelians, and the Welsh"
+    },
+    {
+      "label": "Texts",
+      "value": "No scripture; the Poetic Edda and Prose Edda (13th-century Iceland), the Kalevala (1835 and 1849) and the Mabinogion (medieval Welsh tales)"
+    },
+    {
+      "label": "Original languages",
+      "value": "Old Norse, Finnish and Karelian, and Middle Welsh"
+    },
+    {
+      "label": "Followers today",
+      "value": "The old religions gave way to Christianity; small modern revival groups exist, such as Iceland's Ásatrúarfélagið, recognized in 1973"
+    },
+    {
+      "label": "Main regions",
+      "value": "Scandinavia and Iceland, Finland and Karelia, and Wales"
+    }
+  ],
+  "intro": "This shelf gathers the myths of several different European peoples. They are not one religion. The Norse, the Finns and the Welsh spoke unrelated or distantly related languages, worshipped different gods and had their own customs. What they share is that their old religions were largely replaced by Christianity, and that their myths survive mainly in texts written down later, often by Christians.\n\nThe Norse honored gods such as Odin, Thor, Frey and Freyja, and told of a world tree, Yggdrasil, joining nine worlds, and of Ragnarok, a final battle in which the world is destroyed and then rises again. Finnish and Karelian folk poetry, gathered into the Kalevala, sings of the creation of the world from an egg and of the deeds of the sage Väinämöinen and the smith Ilmarinen. The Welsh tales of the Mabinogion tell of kings and enchanters and of Annwn, the otherworld.\n\nThis page describes these traditions historically, as the religions of their peoples. Scholars debate how much of the written myths reflects pre-Christian belief and how much was shaped by the medieval and modern writers who preserved them.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "Main ideas",
+      "points": [
+        {
+          "term": "Many gods",
+          "text": "The Norse spoke of two families of gods, the Aesir, such as Odin, Thor and Frigg, and the Vanir, such as Njord, Frey and Freyja, linked with fertility and wealth."
+        },
+        {
+          "term": "The world tree and nine worlds",
+          "text": "In the Eddas, the ash tree Yggdrasil joins the worlds of gods, giants, humans and the dead."
+        },
+        {
+          "term": "Fate and the end of the world",
+          "text": "In Norse myth the Norns shape fate; at Ragnarok the gods fight the giants and monsters, the world burns, and a new green earth rises from the sea."
+        },
+        {
+          "term": "Honor and memory",
+          "text": "Norse wisdom poetry teaches that wealth and life pass away, but a person's good name lives on."
+        },
+        {
+          "term": "The power of song",
+          "text": "In Finnish and Karelian tradition, sages sang the origins of things to gain power over them; the Kalevala's heroes win contests by singing."
+        },
+        {
+          "term": "The otherworld",
+          "text": "Welsh tales tell of Annwn, an otherworld ruled by its own kings, which mortals may enter and leave."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins",
+      "body": "The religions behind these myths have no founders. Norse religion grew from older Germanic religion, which Roman writers such as Tacitus described in the 1st century CE. It was practiced in Scandinavia until conversion to Christianity between the 10th and 12th centuries; Iceland's assembly accepted Christianity around the year 1000. The myths were written down in Iceland two centuries later, in the Poetic Edda and in Snorri Sturluson's Prose Edda. Snorri was a Christian, and scholars debate how far he reshaped the myths he recorded.\n\nFinnish and Karelian myths survived in oral poetry sung for centuries after Finland became Christian. In the 19th century Elias Lönnrot collected these songs, especially in Karelia, and wove them into the Kalevala, a national epic that helped shape Finnish identity. The Welsh tales of the Mabinogion survive in manuscripts of the 14th century, though many are older. Celtic religion itself is known mainly from archaeology, inscriptions and Roman writers such as Julius Caesar, who described the druids."
+    },
+    {
+      "id": "figures",
+      "title": "Gods, heroes and writers",
+      "points": [
+        {
+          "term": "Odin",
+          "text": "Chief of the Norse gods, a seeker of wisdom who gave an eye for knowledge and, in the Hávamál, hung on the world tree to win the runes."
+        },
+        {
+          "term": "Thor",
+          "text": "God of thunder and strength, protector of gods and humans against the giants, armed with his hammer."
+        },
+        {
+          "term": "Freyja and Frey",
+          "text": "Sister and brother of the Vanir, linked with love, fertility, peace and plenty."
+        },
+        {
+          "term": "Loki",
+          "text": "A trickster among the gods, helper and enemy by turns, who fights against them at Ragnarok."
+        },
+        {
+          "term": "Väinämöinen",
+          "text": "The wise old singer and central hero of the Kalevala."
+        },
+        {
+          "term": "Ilmarinen and Louhi",
+          "text": "The smith who forges the magic Sampo in the Kalevala, and the mistress of the northern land of Pohjola."
+        },
+        {
+          "term": "Rhiannon and Pwyll",
+          "text": "The otherworldly woman and the prince of Dyfed whose story opens the Four Branches of the Mabinogi."
+        },
+        {
+          "term": "Snorri Sturluson",
+          "text": "An Icelandic chieftain and writer (1179 to 1241) who wrote the Prose Edda as a guide to Norse myth and poetry."
+        },
+        {
+          "term": "Elias Lönnrot",
+          "text": "A Finnish doctor and scholar (1802 to 1884) who compiled the Kalevala from folk songs."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Texts",
+      "body": "None of these traditions had a scripture. The Poetic Edda is a collection of Old Norse poems about gods and heroes, preserved mainly in an Icelandic manuscript of about 1270, the Codex Regius. It opens with the Völuspá, a seeress's vision of the world from creation to Ragnarok and rebirth, followed by the Hávamál, wisdom sayings credited to Odin. The Prose Edda, written by Snorri Sturluson around 1220, retells the myths in prose. The Kalevala is Elias Lönnrot's arrangement of Finnish and Karelian folk poems, first published in 1835 and expanded to 50 poems in 1849. The Mabinogion is a modern name for eleven medieval Welsh tales, including the Four Branches of the Mabinogi.\n\nOur texts are public-domain translations: the Poetic Edda by Henry Adams Bellows (1923), the Prose Edda by Rasmus B. Anderson, the Kalevala by W. F. Kirby (1907) and the Mabinogion by Lady Charlotte Guest (in parts from 1838 to 1845; in three volumes in 1849). Guest also included the tale of Taliesin, and her order of the tales differs from many later editions; on our pages the Four Branches are chapters 6 to 9. Verse numbers in the Poetic Edda follow Bellows's stanzas.",
+      "shelves": [
+        "norse",
+        "finnish",
+        "welsh"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "c. 50 BCE",
+          "what": "Julius Caesar describes the druids of Gaul and Britain."
+        },
+        {
+          "when": "98 CE",
+          "what": "Tacitus describes the religion of the Germanic peoples in his Germania."
+        },
+        {
+          "when": "834",
+          "what": "Two women of high rank are buried in a richly furnished ship at Oseberg, Norway."
+        },
+        {
+          "when": "c. 1000",
+          "what": "The Icelandic assembly (Althing) accepts Christianity."
+        },
+        {
+          "when": "c. 1220",
+          "what": "Snorri Sturluson writes the Prose Edda."
+        },
+        {
+          "when": "c. 1270",
+          "what": "The Codex Regius, the main manuscript of the Poetic Edda, is written in Iceland."
+        },
+        {
+          "when": "14th century",
+          "what": "The White Book of Rhydderch and the Red Book of Hergest preserve the Welsh tales."
+        },
+        {
+          "when": "1835 and 1849",
+          "what": "Elias Lönnrot publishes the first and the expanded Kalevala."
+        },
+        {
+          "when": "1838 to 1845",
+          "what": "Lady Charlotte Guest publishes her English Mabinogion."
+        },
+        {
+          "when": "1973",
+          "what": "Iceland officially recognizes the Ásatrúarfélagið, a modern association honoring the Norse gods."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "Norse religion was practiced in Denmark, Norway, Sweden and Iceland and in lands settled by the Vikings; Old Uppsala in Sweden and the assembly site of Thingvellir in Iceland are among its remembered places. Finnish and Karelian folk poetry was sung in Finland and in Karelia, now divided between Finland and Russia. The Mabinogion belongs to Wales. Today these myths are part of national culture and are read in schools, retold in literature, film and games, and celebrated on days such as Kalevala Day in Finland (28 February). Small modern movements, such as Heathenry in Scandinavia, Britain and North America, worship the Norse gods again."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Sacrifice and feasting (blót)",
+          "text": "Norse communities offered animals, food and drink to the gods at seasonal feasts, sharing the meal."
+        },
+        {
+          "term": "Holy places",
+          "text": "Worship took place in groves, at springs and stones, in halls and, in some places, in temples."
+        },
+        {
+          "term": "Seers and magic",
+          "text": "Norse seeresses (völur) practiced seidr, a kind of trance and prophecy; Finnish sages (tietäjä) healed and protected through sung spells."
+        },
+        {
+          "term": "Burial customs",
+          "text": "The dead were buried or burned with goods for the afterlife, sometimes in ships or under mounds."
+        },
+        {
+          "term": "Offerings in water",
+          "text": "Across Celtic and Germanic lands, people placed weapons and precious objects in lakes, rivers and bogs as offerings."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Traditions",
+      "points": [
+        {
+          "term": "Norse religion",
+          "text": "The religion of the Viking-age Scandinavians, part of the wider family of Germanic religions, which also included the Anglo-Saxons."
+        },
+        {
+          "term": "Finnish and Karelian religion",
+          "text": "A tradition of nature spirits, ancestors, the sky god Ukko and the power of song, kept in folk poetry."
+        },
+        {
+          "term": "Celtic religion",
+          "text": "The religions of the Gauls, Britons and Irish, known from archaeology, Roman writers and later Irish and Welsh tales."
+        },
+        {
+          "term": "Modern revivals",
+          "text": "Heathenry (Ásatrú), Finnish native faith and modern Druidry, which draw on these traditions today."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "edda",
+          "book": "poetic-edda",
+          "chapter": 1,
+          "verse": "3",
+          "why": "The Völuspá on the time before creation, when Ymir lived and there was only \"a yawning gap, and grass nowhere\"."
+        },
+        {
+          "work": "edda",
+          "book": "poetic-edda",
+          "chapter": 1,
+          "verse": "19",
+          "why": "\"An ash I know, Yggdrasil its name\": the world tree, ever green by Urth's well."
+        },
+        {
+          "work": "edda",
+          "book": "poetic-edda",
+          "chapter": 1,
+          "verse": "57-59",
+          "why": "Ragnarok and after: the sun turns black and the earth sinks into the sea, then the seeress sees \"the earth anew\" rise green from the waves."
+        },
+        {
+          "work": "edda",
+          "book": "poetic-edda",
+          "chapter": 2,
+          "verse": "77",
+          "why": "From the Hávamál: \"Cattle die, and kinsmen die ... But a noble name will never die.\""
+        },
+        {
+          "work": "kalevala",
+          "book": "kalevala",
+          "chapter": 1,
+          "verse": "22-24",
+          "why": "The Kalevala's creation: a teal lays its eggs on the knee of the Water-Mother, and from the broken egg come the earth, the sky, the sun and the moon."
+        },
+        {
+          "work": "mabinogion",
+          "book": "mabinogion",
+          "chapter": 6,
+          "verse": "3",
+          "why": "Pwyll meets Arawn, \"a King of Annwvyn\": the otherworld enters the first of the Four Branches."
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "Poetic Edda: The Wise-Woman's Prophecy (Völuspá)",
+      "work": "edda",
+      "book": "poetic-edda",
+      "chapter": 1,
+      "why": "The whole sweep of Norse myth, from creation to Ragnarok and the world's rebirth, in 66 stanzas."
+    },
+    {
+      "label": "Kalevala, Rune 1",
+      "work": "kalevala",
+      "book": "kalevala",
+      "chapter": 1,
+      "why": "The singer's opening and the Finnish story of creation."
+    },
+    {
+      "label": "The Mabinogion: Pwyll Prince of Dyved",
+      "work": "mabinogion",
+      "book": "mabinogion",
+      "chapter": 6,
+      "why": "The First Branch of the Mabinogi: a prince trades places with an otherworld king and wins Rhiannon."
+    }
+  ],
+  "sources": [
+    "John Lindow, Norse Mythology: A Guide to the Gods, Heroes, Rituals, and Beliefs (Oxford University Press, 2001)",
+    "Terry Gunnell and Annette Lassen (eds.), The Nordic Apocalypse: Approaches to Völuspá and Nordic Days of Judgement (Brepols, 2013)",
+    "Ronald Hutton, Pagan Britain (Yale University Press, 2013)",
+    "Sioned Davies (trans.), The Mabinogion (Oxford World's Classics, 2007)",
+    "Encyclopaedia Britannica, \"Germanic religion and mythology\" and \"Kalevala\" (Encyclopaedia Britannica, Inc.)"
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "id": "ancient-near-east",
+  "name": "Ancient Egypt & Near East",
+  "tagline": "The religions of ancient Egypt, Mesopotamia and their neighbors, known from hymns, spells, epics, laws and inscriptions.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "Before 3000 BCE; these religions faded in late antiquity"
+    },
+    {
+      "label": "Peoples",
+      "value": "Egyptians, Sumerians, Babylonians and Assyrians, Hittites, and the peoples of Canaan and Moab"
+    },
+    {
+      "label": "Texts",
+      "value": "No single scripture; hymns, spells, epics, wisdom books, laws and inscriptions, such as the Book of the Dead and the Epic of Gilgamesh"
+    },
+    {
+      "label": "Original languages",
+      "value": "Egyptian, Sumerian, Akkadian, Hittite, and Northwest Semitic languages such as Moabite"
+    },
+    {
+      "label": "Followers today",
+      "value": "These religions ended in late antiquity; small modern revival groups exist, such as Kemetic groups honoring the Egyptian gods, with no reliable count"
+    },
+    {
+      "label": "Main regions",
+      "value": "Egypt, Mesopotamia (today's Iraq and Syria), Anatolia and the Levant"
+    }
+  ],
+  "intro": "This shelf gathers writings from several ancient peoples of Egypt and the Near East, across some three thousand years. They are not one religion. Egypt, the cities of Mesopotamia, the Hittite kingdom and the small states of Canaan and Moab each had their own gods, temples and priesthoods, which changed greatly over time. This page describes these religions historically, as their peoples practiced them.\n\nThe Egyptians honored many gods, such as the sun god Ra, Osiris, lord of the dead, his wife Isis and their son Horus. They believed that the king upheld maat, the right order of the world, and that the dead could live on if they passed a judgment before the gods. In Mesopotamia, Sumerians, Babylonians and Assyrians served the gods of their cities in temples, believing that humans were made to serve the gods, and sought their will through omens.\n\nThese religions faded in late antiquity, and their scripts were forgotten. Scholars began to read Egyptian hieroglyphs and Mesopotamian cuneiform again in the 19th century, uncovering religious writings thousands of years old that also shed light on the world of the Hebrew Bible.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "Main ideas",
+      "points": [
+        {
+          "term": "Many gods",
+          "text": "Both Egyptians and Mesopotamians honored many gods, each linked with powers of nature, cities and crafts, and often grouped in families."
+        },
+        {
+          "term": "Maat",
+          "text": "In Egypt, maat was truth, justice and cosmic order, personified as a goddess; the king's duty was to uphold it against chaos."
+        },
+        {
+          "term": "Judgment of the dead",
+          "text": "Egyptians believed the heart of the dead was weighed against maat before Osiris; the righteous lived on in the afterlife."
+        },
+        {
+          "term": "Humans as servants of the gods",
+          "text": "Mesopotamian myths, such as the Enuma Elish, tell that people were created to bear the gods' labor and provide them with offerings."
+        },
+        {
+          "term": "Kingship and law from the gods",
+          "text": "Kings claimed that the gods chose them to bring justice; the top of Hammurabi's law stele shows him standing before Shamash, the god of justice."
+        },
+        {
+          "term": "Mortality",
+          "text": "In Mesopotamian belief the dead went to a dim underworld; the Epic of Gilgamesh tells of a hero's failed search for everlasting life."
+        },
+        {
+          "term": "Omens and divination",
+          "text": "Mesopotamians read the will of the gods in the livers of sacrificed animals, in dreams and in the stars."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins",
+      "body": "These religions had no founders. They grew out of the prehistoric beliefs of the Nile valley and of Mesopotamia, the land between the Tigris and Euphrates rivers, and took written form after writing was invented there, around 3200 BCE. In Egypt, the Pyramid Texts of about 2400 BCE are the oldest known Egyptian religious texts; later versions became the Coffin Texts and then the Book of the Dead. In Mesopotamia, Sumerian gods and myths were taken over and reworked by the Akkadian-speaking Babylonians and Assyrians.\n\nOver three thousand years these religions changed: new gods rose, such as Marduk of Babylon and Amun of Thebes, and the pharaoh Akhenaten briefly promoted the worship of the sun disk, the Aten, above all other gods. Under Persian, Greek and Roman rule the old cults continued, but as Christianity spread they faded; the last hieroglyphic inscription known is dated 394 CE, and knowledge of the scripts was lost until modern times."
+    },
+    {
+      "id": "figures",
+      "title": "Gods, kings and heroes",
+      "points": [
+        {
+          "term": "Ra (Re)",
+          "text": "The Egyptian sun god, who in many myths sails across the sky by day and through the underworld by night."
+        },
+        {
+          "term": "Osiris and Isis",
+          "text": "In Egyptian myth, the king who was murdered and brought back to life as ruler of the dead, and his devoted wife, a goddess of magic."
+        },
+        {
+          "term": "Horus",
+          "text": "Son of Osiris and Isis, the falcon god with whom each living king was identified."
+        },
+        {
+          "term": "Akhenaten",
+          "text": "A pharaoh of the 14th century BCE who promoted worship of the Aten, the sun disk, above the other gods; his reform did not last."
+        },
+        {
+          "term": "Marduk",
+          "text": "The god of Babylon, who in the Enuma Elish defeats the sea goddess Tiamat and becomes king of the gods."
+        },
+        {
+          "term": "Ishtar (Inanna)",
+          "text": "The Mesopotamian goddess of love, war and the planet Venus."
+        },
+        {
+          "term": "Shamash (Utu)",
+          "text": "The Mesopotamian sun god and god of justice."
+        },
+        {
+          "term": "Gilgamesh",
+          "text": "A king of Uruk, remembered in a Sumerian king list, who became the hero of epic poems."
+        },
+        {
+          "term": "Hammurabi",
+          "text": "King of Babylon in the 18th century BCE, known for his law code."
+        },
+        {
+          "term": "Chemosh",
+          "text": "The national god of Moab, to whom King Mesha gives thanks on the Moabite Stone; he is also named in the Hebrew Bible."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Texts",
+      "body": "None of these religions had a single scripture. Their writings include temple hymns, ritual and magical spells, myths and epics, wisdom teachings, laws and royal inscriptions. On our Egypt shelf, the Book of the Dead is a collection of spells (chapters) that, from about 1550 BCE, were written on papyrus and placed with the dead to guide them through the afterlife; no two copies are exactly alike. The Instruction of Ptahhotep is a book of advice in the name of a vizier of the Old Kingdom, and the treaty between Ramesses II and the Hittite king Hattusili III calls on the gods of both lands as witnesses.\n\nFrom Mesopotamia come the Epic of Gilgamesh, whose fullest version survives on twelve tablets from the library of the Assyrian king Ashurbanipal; the Enuma Elish, the Babylonian creation epic; and the laws of Hammurabi. The Moabite Stone records King Mesha's thanks to Chemosh. Our texts are older translations: the Book of the Dead by Renouf and Naville, Ptahhotep by Battiscombe Gunn, Gilgamesh by R. Campbell Thompson, the Enuma Elish by E. A. Wallis Budge, and Hammurabi by C. H. W. Johns. Many of these tablets are broken, so translations show gaps, and our verse numbers follow each translator; in Hammurabi they follow Johns's law numbers.",
+      "shelves": [
+        "egypt",
+        "mesopotamia",
+        "levant"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "c. 3200 BCE",
+          "what": "Writing appears in Sumer and in Egypt."
+        },
+        {
+          "when": "c. 2400 BCE",
+          "what": "The Pyramid Texts are carved inside the pyramid of King Unas."
+        },
+        {
+          "when": "c. 2100 BCE",
+          "what": "Sumerian poems about Gilgamesh are written down (commonly cited date)."
+        },
+        {
+          "when": "18th century BCE",
+          "what": "Hammurabi of Babylon issues his laws."
+        },
+        {
+          "when": "c. 1550 BCE onward",
+          "what": "Book of the Dead papyri are placed in Egyptian burials."
+        },
+        {
+          "when": "c. 1350 BCE",
+          "what": "Akhenaten promotes the worship of the Aten."
+        },
+        {
+          "when": "c. 1259 BCE",
+          "what": "Ramesses II and the Hittite king Hattusili III make a peace treaty."
+        },
+        {
+          "when": "c. 840 BCE",
+          "what": "King Mesha of Moab sets up the Moabite Stone."
+        },
+        {
+          "when": "7th century BCE",
+          "what": "The library of Ashurbanipal at Nineveh gathers copies of Gilgamesh, the Enuma Elish and many other texts."
+        },
+        {
+          "when": "1822 and 1872",
+          "what": "Champollion deciphers Egyptian hieroglyphs; George Smith identifies the flood story of Gilgamesh among the Nineveh tablets."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "These religions were practiced along the Nile in Egypt and Sudan, in Mesopotamia (today's Iraq and parts of Syria), in Anatolia (today's Turkey) and in the Levant. Their temples and cities, such as Karnak and Abydos in Egypt, Babylon, Ur and Nineveh in Iraq, and the Hittite capital Hattusa in Turkey, are now archaeological sites, and their texts are kept in museums such as the British Museum, the Louvre and the Egyptian Museum in Cairo. Their influence lives on in the Hebrew Bible, in Greek thought and in the calendar and astronomy. Small modern groups in Europe and North America seek to revive the worship of the Egyptian gods."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Temple service",
+          "text": "Priests cared for the gods' statues each day, washing, clothing and offering them food, in temples ordinary people seldom entered."
+        },
+        {
+          "term": "Festivals",
+          "text": "Processions carried the gods through the streets, as in Egypt's Opet festival and the Babylonian New Year festival (Akitu)."
+        },
+        {
+          "term": "Burial and the afterlife",
+          "text": "Egyptians mummified the dead and supplied tombs with food, goods and spells for the life to come."
+        },
+        {
+          "term": "Divination",
+          "text": "Mesopotamian experts read omens in animal livers, dreams and the heavens, and kept large omen collections."
+        },
+        {
+          "term": "Magic and amulets",
+          "text": "Spells and amulets were widely used to protect the living and the dead."
+        },
+        {
+          "term": "Wisdom and right conduct",
+          "text": "Teaching books such as Ptahhotep taught honesty, humility and justice as the way to a good life."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Civilizations on this shelf",
+      "points": [
+        {
+          "term": "Egyptian religion",
+          "text": "The religion of the Nile valley from before 3000 BCE to late antiquity."
+        },
+        {
+          "term": "Sumerian religion",
+          "text": "The religion of the first cities of southern Mesopotamia, whose gods and myths passed to later peoples."
+        },
+        {
+          "term": "Babylonian and Assyrian religion",
+          "text": "The Akkadian-speaking religions of Mesopotamia, centered on gods such as Marduk and Ashur."
+        },
+        {
+          "term": "Hittite religion",
+          "text": "The religion of a kingdom in Anatolia that took in gods from many neighboring peoples."
+        },
+        {
+          "term": "Canaanite and Moabite religion",
+          "text": "The religions of the Levant, honoring gods such as El, Baal and Chemosh, neighbors of ancient Israel."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "enuma-elish",
+          "book": "enuma-elish",
+          "chapter": 1,
+          "verse": "1-4",
+          "why": "The opening of the Babylonian creation epic: \"When the heavens above were yet unnamed\", only Apsu and Tiamat existed."
+        },
+        {
+          "work": "gilgamesh",
+          "book": "gilgamesh",
+          "chapter": 11,
+          "verse": "2",
+          "why": "Uta-Napishtim, the survivor of the flood, begins to tell Gilgamesh \"the (whole) hidden story\" of the gods' decision to send the flood."
+        },
+        {
+          "work": "gilgamesh",
+          "book": "gilgamesh",
+          "chapter": 11,
+          "verse": "21",
+          "why": "A serpent steals the plant of renewed youth while Gilgamesh bathes, and he sits down and weeps."
+        },
+        {
+          "work": "book-of-the-dead",
+          "book": "book-of-the-dead",
+          "chapter": 125,
+          "verse": "6-9",
+          "why": "Before the judges of the dead: \"I bring to thee Right and have put a stop to Wrong. I am not a doer of wrong to men.\" Renouf renders maat as \"Right\" or \"Righteousness\"."
+        },
+        {
+          "work": "ptahhotep",
+          "book": "ptahhotep",
+          "chapter": 1,
+          "verse": "7",
+          "why": "\"Be not proud because thou art learned\": \"Fair speech is more rare than the emerald that is found by slave-maidens on the pebbles.\""
+        },
+        {
+          "work": "hammurabi",
+          "book": "hammurabi",
+          "chapter": 1,
+          "verse": "196-198",
+          "why": "Laws 196 to 198: an eye for an eye between equals, but a fine for injuring a poor man, showing how penalties depended on social rank."
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "The Epic of Gilgamesh, Tablet 1",
+      "work": "gilgamesh",
+      "book": "gilgamesh",
+      "chapter": 1,
+      "why": "The tyrant king of Uruk and the creation of his rival and friend, the wild man Enkidu."
+    },
+    {
+      "label": "Enuma Elish, the First Tablet",
+      "work": "enuma-elish",
+      "book": "enuma-elish",
+      "chapter": 1,
+      "why": "The first gods are born from the waters, and conflict begins among them."
+    },
+    {
+      "label": "Book of the Dead, Chapter 125",
+      "work": "book-of-the-dead",
+      "book": "book-of-the-dead",
+      "chapter": 125,
+      "why": "The judgment hall of the dead, with the declarations of innocence before the gods."
+    }
+  ],
+  "sources": [
+    "Erik Hornung, Conceptions of God in Ancient Egypt: The One and the Many (Cornell University Press, 1982)",
+    "John H. Taylor (ed.), Journey Through the Afterlife: Ancient Egyptian Book of the Dead (British Museum Press, 2010)",
+    "Thorkild Jacobsen, The Treasures of Darkness: A History of Mesopotamian Religion (Yale University Press, 1976)",
+    "Andrew George (trans.), The Epic of Gilgamesh (Penguin Classics, 1999)",
+    "Jean Bottéro, Religion in Ancient Mesopotamia (University of Chicago Press, 2001)"
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "id": "psychology",
+  "name": "Psychology",
+  "tagline": "The scientific study of mind and behavior, and classic works by early psychologists who studied religion, dreams and crowds.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "As a science in the late 19th century; Wilhelm Wundt opened his psychology laboratory in Leipzig in 1879"
+    },
+    {
+      "label": "Thinkers on our shelf",
+      "value": "William James, Sigmund Freud, Carl Jung and Gustave Le Bon"
+    },
+    {
+      "label": "Texts",
+      "value": "Lectures, case studies and theoretical works; no scripture"
+    },
+    {
+      "label": "Original languages",
+      "value": "English, German and French"
+    },
+    {
+      "label": "Followers today",
+      "value": "Not a religion or community; a field of science and therapy, taught and practiced worldwide"
+    },
+    {
+      "label": "Main regions",
+      "value": "Began in Europe and North America; now worldwide"
+    }
+  ],
+  "intro": "Psychology is the scientific study of the mind and behavior. It is not a religion, and this shelf is not a religious tradition. It is here because psychologists have long studied religion, and because some of their classic works, like scripture, deal with the inner life, meaning, dreams and the human search for wholeness.\n\nOur shelf holds four books by thinkers who did not form one school and often disagreed. William James studied religious experience with sympathy and openness. Sigmund Freud founded psychoanalysis and saw religion largely as a product of human wishes. Carl Jung, once Freud's close colleague, broke with him and treated myths and religious symbols as expressions of the deep psyche. Gustave Le Bon wrote on how people think and act in crowds.\n\nThese are historical works from about 1895 to 1917. Psychology has changed greatly since then, and many of their ideas have been debated, revised or set aside by later research, while others remain influential in psychology, the study of religion and the wider culture.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "Main ideas",
+      "points": [
+        {
+          "term": "Religion as experience",
+          "text": "James chose to study \"personal religion\": the feelings, acts and experiences of individuals in relation to whatever they consider divine."
+        },
+        {
+          "term": "Judging by fruits",
+          "text": "James held that religious experiences should be judged by their effects on life, not by their origins in the body or mind."
+        },
+        {
+          "term": "The unconscious",
+          "text": "Freud argued that most mental processes are unconscious and that hidden wishes shape dreams, slips of the tongue and symptoms."
+        },
+        {
+          "term": "Religion as illusion",
+          "text": "Freud saw religious belief as rooted in childhood longing for a protecting father; believers and many scholars have disputed this view."
+        },
+        {
+          "term": "Symbols and myth",
+          "text": "Jung saw in myths, dreams and religious images symbols that express and transform the energies of the psyche."
+        },
+        {
+          "term": "The crowd",
+          "text": "Le Bon claimed that people in a crowd lose their individual judgment and act on emotion and suggestion; later social psychologists have challenged much of this."
+        },
+        {
+          "term": "Studying belief",
+          "text": "The psychology of religion studies religious experience and behavior; many of its scholars hold that psychology alone cannot settle whether religious beliefs are true."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins",
+      "body": "Questions about the mind are as old as philosophy, but psychology became a separate science in the late 19th century. In 1879 Wilhelm Wundt opened a laboratory for experimental psychology at Leipzig, and in 1890 William James published The Principles of Psychology in the United States. Around the same time, the Viennese doctor Sigmund Freud developed psychoanalysis, a method of treating nervous illness by exploring the patient's unconscious through talk, dreams and memories.\n\nThe psychology of religion arose in the same years, with studies of conversion and mystical experience; James's Gifford Lectures of 1901 and 1902 became The Varieties of Religious Experience. Carl Jung worked closely with Freud until their break in 1913, partly over the book on our shelf, Psychology of the Unconscious. In the 20th century psychology grew into a broad science, with schools such as behaviorism and cognitive psychology and many forms of therapy."
+    },
+    {
+      "id": "figures",
+      "title": "Thinkers",
+      "points": [
+        {
+          "term": "Wilhelm Wundt (1832 to 1920)",
+          "text": "A German scientist often called the founder of experimental psychology."
+        },
+        {
+          "term": "William James (1842 to 1910)",
+          "text": "An American psychologist and philosopher, author of The Principles of Psychology and The Varieties of Religious Experience."
+        },
+        {
+          "term": "Sigmund Freud (1856 to 1939)",
+          "text": "An Austrian neurologist, founder of psychoanalysis, who wrote on dreams, sexuality, civilization and religion."
+        },
+        {
+          "term": "Carl Gustav Jung (1875 to 1961)",
+          "text": "A Swiss psychiatrist, founder of analytical psychology, known for his ideas of archetypes and the collective unconscious."
+        },
+        {
+          "term": "Gustave Le Bon (1841 to 1931)",
+          "text": "A French writer whose book The Crowd (1895) shaped early ideas about mass behavior."
+        },
+        {
+          "term": "G. Stanley Hall (died 1924)",
+          "text": "An American psychologist, first president of the American Psychological Association (1892), who invited Freud and Jung to lecture in the United States in 1909."
+        },
+        {
+          "term": "Beatrice M. Hinkle (1874 to 1953)",
+          "text": "An American psychiatrist who translated Jung's Psychology of the Unconscious into English (1916)."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Books on our shelf",
+      "body": "Psychology has no scripture; its works are offered as theories to be tested. Our shelf holds four classic books. William James's The Varieties of Religious Experience (1902) gathers first-person accounts of conversion, saintliness and mysticism and asks what they mean for life. Freud's A General Introduction to Psychoanalysis gives his lectures at the University of Vienna (1915 to 1917) on slips, dreams and neuroses, in an English translation of 1920 with a preface by G. Stanley Hall. Jung's Psychology of the Unconscious (1912; English 1916) studies myths and symbols of transformation. Le Bon's The Crowd (1895; English 1896) describes the psychology of crowds.\n\nOn our pages James's twenty lectures are grouped into fourteen chapters, some of which join two or more lectures; mysticism, for example, is chapter 11. Verse numbers count paragraphs in each book.",
+      "shelves": [
+        "psych-classics"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "1879",
+          "what": "Wilhelm Wundt opens his psychology laboratory in Leipzig."
+        },
+        {
+          "when": "1890",
+          "what": "William James publishes The Principles of Psychology."
+        },
+        {
+          "when": "1892",
+          "what": "The American Psychological Association is founded, with G. Stanley Hall as its first president."
+        },
+        {
+          "when": "1895",
+          "what": "Gustave Le Bon publishes The Crowd."
+        },
+        {
+          "when": "1899",
+          "what": "Freud publishes The Interpretation of Dreams (dated 1900)."
+        },
+        {
+          "when": "1901 to 1902",
+          "what": "James gives the Gifford Lectures in Edinburgh, published as The Varieties of Religious Experience."
+        },
+        {
+          "when": "1909",
+          "what": "Freud and Jung lecture at Clark University in Massachusetts."
+        },
+        {
+          "when": "1912 to 1913",
+          "what": "Jung publishes the book later translated as Psychology of the Unconscious, and breaks with Freud."
+        },
+        {
+          "when": "1915 to 1917",
+          "what": "Freud gives his introductory lectures at the University of Vienna."
+        },
+        {
+          "when": "1927",
+          "what": "Freud publishes The Future of an Illusion, his critique of religion."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "Psychology began in German, Austrian, British, French and American universities and clinics, and is now taught and practiced in nearly every country, in research, education, health care, business and the law. Psychoanalysis and Jungian analysis continue as forms of therapy with their own training institutes, such as the C. G. Jung Institute in Zurich. The psychology of religion is a field of research with its own journals and societies, and James's Varieties is still widely read in religious studies. Freud's last home in London and his apartment in Vienna are now museums."
+    },
+    {
+      "id": "practice",
+      "title": "Methods",
+      "points": [
+        {
+          "term": "Personal accounts",
+          "text": "James built his study on diaries, letters and testimonies of people describing their own religious experiences."
+        },
+        {
+          "term": "Free association",
+          "text": "In psychoanalysis the patient says whatever comes to mind, and the analyst listens for hidden patterns."
+        },
+        {
+          "term": "Dream interpretation",
+          "text": "Freud and Jung both treated dreams as meaningful, though they read them in different ways."
+        },
+        {
+          "term": "Comparing myths",
+          "text": "Jung compared myths and symbols from many cultures to understand the psyche."
+        },
+        {
+          "term": "Experiment and survey",
+          "text": "Modern psychology relies mainly on controlled experiments, surveys and statistics, including in the study of religion."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Schools and fields",
+      "points": [
+        {
+          "term": "Psychoanalysis",
+          "text": "Freud's theory and therapy of the unconscious, developed by many later analysts."
+        },
+        {
+          "term": "Analytical psychology",
+          "text": "Jung's school, centered on archetypes, the collective unconscious and individuation."
+        },
+        {
+          "term": "Psychology of religion",
+          "text": "The study of religious experience, belief and practice, begun by James and others around 1900."
+        },
+        {
+          "term": "Social psychology",
+          "text": "The study of how people think and act in groups, to which Le Bon's crowd theory was an early contribution."
+        },
+        {
+          "term": "Behaviorism and cognitive psychology",
+          "text": "Later schools, not on our shelf, that focus on observable behavior and on mental processes such as memory and reasoning."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "varieties",
+          "book": "varieties",
+          "chapter": 2,
+          "verse": "13",
+          "why": "James's working definition of religion: \"the feelings, acts, and experiences of individual men in their solitude, so far as they apprehend themselves to stand in relation to whatever they may consider the divine\"."
+        },
+        {
+          "work": "varieties",
+          "book": "varieties",
+          "chapter": 1,
+          "verse": "37",
+          "why": "James's test for beliefs: not their origin, but \"the way in which it works on the whole\"; in his words, \"By their fruits ye shall know them, not by their roots.\""
+        },
+        {
+          "work": "varieties",
+          "book": "varieties",
+          "chapter": 11,
+          "verse": "4-5",
+          "why": "Two marks of mystical states, ineffability and a noetic (knowing) quality, from James's lectures on mysticism."
+        },
+        {
+          "work": "freud-intro",
+          "book": "freud-intro",
+          "chapter": 1,
+          "verse": "15",
+          "why": "Freud's first \"displeasing assertion\" of psychoanalysis: that mental processes are in themselves unconscious."
+        },
+        {
+          "work": "jung-unconscious",
+          "book": "jung-unconscious",
+          "chapter": 1,
+          "verse": "1",
+          "why": "Jung's opening principle: dream images are to be understood symbolically, with a hidden meaning behind them."
+        },
+        {
+          "work": "the-crowd",
+          "book": "the-crowd",
+          "chapter": 1,
+          "verse": "25",
+          "why": "Le Bon's claim that a person in a crowd \"descends several rungs in the ladder of civilisation\", a view later researchers have questioned."
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "James, Varieties, Lecture 2: Circumscription of the Topic",
+      "work": "varieties",
+      "book": "varieties",
+      "chapter": 2,
+      "why": "How James decides what he will mean by religion, and why he studies individuals rather than institutions."
+    },
+    {
+      "label": "Freud, General Introduction: Introduction",
+      "work": "freud-intro",
+      "book": "freud-intro",
+      "chapter": 1,
+      "why": "Freud's own opening to his lectures, setting out what psychoanalysis claims."
+    },
+    {
+      "label": "Le Bon, The Crowd, Chapter 1",
+      "work": "the-crowd",
+      "book": "the-crowd",
+      "chapter": 1,
+      "why": "The general characteristics of crowds, in a short and readable chapter."
+    }
+  ],
+  "sources": [
+    "Ralph W. Hood Jr., Peter C. Hill and Bernard Spilka, The Psychology of Religion: An Empirical Approach (Guilford Press, 5th ed. 2018)",
+    "David M. Wulff, Psychology of Religion: Classic and Contemporary (Wiley, 2nd ed. 1997)",
+    "Peter Gay, Freud: A Life for Our Time (W. W. Norton, 1988)",
+    "Sonu Shamdasani, Jung and the Making of Modern Psychology (Cambridge University Press, 2003)",
+    "Encyclopaedia Britannica, \"Psychology\" (Encyclopaedia Britannica, Inc.)"
+  ]
+}

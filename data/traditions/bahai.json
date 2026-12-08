@@ -1,0 +1,295 @@
+{
+  "id": "bahai",
+  "name": "Bahá'í Faith",
+  "tagline": "A faith founded by Bahá'u'lláh in the 19th century, teaching the oneness of God, of religion and of humanity.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "1863, when Bahá'u'lláh declared his mission in Baghdad; its forerunner, the Báb, began teaching in Iran in 1844"
+    },
+    {
+      "label": "Founder",
+      "value": "Bahá'u'lláh (1817 to 1892), after the Báb (1819 to 1850)"
+    },
+    {
+      "label": "Scripture",
+      "value": "The writings of the Báb, Bahá'u'lláh and 'Abdu'l-Bahá, including the Kitáb-i-Aqdas and the Hidden Words"
+    },
+    {
+      "label": "Original languages",
+      "value": "Persian and Arabic"
+    },
+    {
+      "label": "Followers today",
+      "value": "Estimates range from about 5 to 8 million (community figures and the World Religion Database)"
+    },
+    {
+      "label": "Main regions",
+      "value": "Worldwide; its world center is in Haifa and Akka, Israel"
+    }
+  ],
+  "intro": "The Bahá'í Faith grew out of the Bábí movement in 19th-century Iran. Its founder, Bahá'u'lláh (\"the Glory of God\"), taught that he was the messenger foretold by the Báb and by earlier religions. Bahá'ís follow his writings and the guidance of the institutions he set up.\n\nBahá'ís believe in one God who has revealed himself through a series of messengers, called Manifestations of God, including Abraham, Moses, Krishna, Zoroaster, the Buddha, Jesus, Muhammad, the Báb and Bahá'u'lláh. In this view the world's religions share one source and are stages in a single, unfolding revelation.\n\nBahá'u'lláh taught that humanity is one family and that the time has come for it to unite. Bahá'í principles include the equality of women and men, the harmony of science and religion, the independent search for truth, universal education, and the removal of all forms of prejudice.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "What Bahá'ís believe",
+      "points": [
+        {
+          "term": "The oneness of God",
+          "text": "There is one God, creator of all, whose essence is beyond human understanding and is known through his messengers."
+        },
+        {
+          "term": "Progressive revelation",
+          "text": "God sends Manifestations in different ages, each bringing teachings suited to the needs of the time; Bahá'ís see Bahá'u'lláh as the messenger for this age."
+        },
+        {
+          "term": "The oneness of humanity",
+          "text": "All people belong to one human family; prejudice of race, class, nation or creed must be overcome."
+        },
+        {
+          "term": "Equality of women and men",
+          "text": "Women and men are equal in God's sight, and their equality is needed for the progress of society."
+        },
+        {
+          "term": "Science and religion",
+          "text": "True science and true religion agree; each person should investigate truth for themselves rather than follow blindly."
+        },
+        {
+          "term": "The soul and the afterlife",
+          "text": "Each person has a rational soul that lives on after death and continues to progress toward God."
+        },
+        {
+          "term": "World peace and order",
+          "text": "Bahá'u'lláh called for a peaceful world civilization, with a shared world government and a universal auxiliary language."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins and founders",
+      "body": "In 1844 a young merchant of Shiraz, Siyyid 'Alí-Muhammad, took the title the Báb (\"the Gate\") and announced a new revelation, foretelling one greater than himself. His movement spread quickly in Iran and was harshly persecuted; the Báb was executed in Tabriz in 1850, and thousands of his followers were killed.\n\nMírzá Husayn-'Alí of Núr, a follower of the Báb, was imprisoned in Tehran in 1852, where, by his own account, he first became aware of his mission. Exiled to Baghdad, he declared himself in 1863 as the one the Báb had promised and took the name Bahá'u'lláh. Further exiles took him to Constantinople, Adrianople (Edirne) and finally the prison city of Akka in Ottoman Palestine, where he wrote much of his work. He died near Akka in 1892, naming his son 'Abdu'l-Bahá as the interpreter of his writings and head of the faith. Historians generally accept this outline, which rests on the faith's records and on contemporary Iranian and Western sources."
+    },
+    {
+      "id": "figures",
+      "title": "Central figures",
+      "points": [
+        {
+          "term": "The Báb (1819 to 1850)",
+          "text": "The forerunner, honored by Bahá'ís as a Manifestation of God in his own right."
+        },
+        {
+          "term": "Bahá'u'lláh (1817 to 1892)",
+          "text": "The founder, whose writings are the faith's scripture."
+        },
+        {
+          "term": "'Abdu'l-Bahá (1844 to 1921)",
+          "text": "Bahá'u'lláh's eldest son, appointed as interpreter of his writings; he traveled in Europe and North America from 1911 to 1913."
+        },
+        {
+          "term": "Shoghi Effendi (1897 to 1957)",
+          "text": "'Abdu'l-Bahá's grandson, appointed Guardian of the faith; he translated key writings into English and built up its administration."
+        },
+        {
+          "term": "Bahíyyih Khánum (1846 to 1932)",
+          "text": "Bahá'u'lláh's daughter, who led the community at times during 'Abdu'l-Bahá's travels and after his death."
+        },
+        {
+          "term": "Táhirih (c. 1814 to 1852)",
+          "text": "A poet and early follower of the Báb, who appeared unveiled at a gathering in 1848; she was executed in Tehran."
+        },
+        {
+          "term": "The Universal House of Justice",
+          "text": "The elected body that has led the worldwide community since 1963."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Scripture",
+      "body": "Bahá'ís regard the writings of the Báb and Bahá'u'lláh as revealed scripture, and the writings of 'Abdu'l-Bahá as authoritative interpretation. Bahá'u'lláh's works fill many volumes in Persian and Arabic. Among them are the Kitáb-i-Aqdas (\"the Most Holy Book\", c. 1873), which sets out the laws of the faith and its institutions; the Kitáb-i-Íqán (\"the Book of Certitude\"), on God's messengers; and the Hidden Words, a short book of spiritual counsels.\n\nOur shelf holds two of these. The Hidden Words, written in Baghdad around 1858, has two parts, one in Arabic and one in Persian; it is read here in Shoghi Effendi's English translation (1929), with one chapter for each part. The Kitáb-i-Aqdas is read in the authorized English translation published in 1992, numbered by its 190 paragraphs.",
+      "shelves": [
+        "bahaullah"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "1844",
+          "what": "The Báb declares his mission in Shiraz, Iran."
+        },
+        {
+          "when": "1850",
+          "what": "The Báb is executed in Tabriz."
+        },
+        {
+          "when": "1852 to 1853",
+          "what": "Bahá'u'lláh is imprisoned in the Black Pit (Síyáh-Chál) of Tehran, then exiled to Baghdad."
+        },
+        {
+          "when": "1863",
+          "what": "Bahá'u'lláh declares his mission in the Garden of Ridván in Baghdad, before a further exile."
+        },
+        {
+          "when": "1868",
+          "what": "Bahá'u'lláh arrives as a prisoner in Akka."
+        },
+        {
+          "when": "c. 1873",
+          "what": "Bahá'u'lláh writes the Kitáb-i-Aqdas."
+        },
+        {
+          "when": "1892",
+          "what": "Bahá'u'lláh dies at Bahjí, near Akka; 'Abdu'l-Bahá leads the faith."
+        },
+        {
+          "when": "1921",
+          "what": "'Abdu'l-Bahá dies; Shoghi Effendi becomes Guardian."
+        },
+        {
+          "when": "1963",
+          "what": "The Universal House of Justice is first elected."
+        },
+        {
+          "when": "2008",
+          "what": "The Bahá'í holy places in Haifa and western Galilee are listed as a UNESCO World Heritage Site."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "Bahá'ís live in nearly every country and territory, in communities of every size; the faith has spread especially in India, Africa, Latin America and the Pacific as well as in Iran, North America and Europe. In Iran, where the faith began, Bahá'ís are the largest non-Muslim religious minority and have faced long and severe persecution. The Bahá'í World Centre in Haifa and Akka, Israel, holds the Shrine of the Báb on Mount Carmel, the Shrine of Bahá'u'lláh at Bahjí, and the seat of the Universal House of Justice. Bahá'í Houses of Worship stand on every inhabited continent, such as those in Wilmette near Chicago and in New Delhi (the Lotus Temple)."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Daily prayer",
+          "text": "Each Bahá'í says one of three obligatory prayers daily, recites verses morning and evening, and repeats the Greatest Name, Alláh-u-Abhá."
+        },
+        {
+          "term": "The Fast",
+          "text": "From sunrise to sunset for the 19 days before Naw-Rúz, the Bahá'í New Year at the March equinox."
+        },
+        {
+          "term": "The Nineteen Day Feast",
+          "text": "The local community meets once in every 19-day Bahá'í month for prayer, consultation and fellowship."
+        },
+        {
+          "term": "No clergy",
+          "text": "The faith has no priests; it is run by elected councils (Spiritual Assemblies) at local and national level, which decide by consultation."
+        },
+        {
+          "term": "Personal conduct",
+          "text": "Bahá'ís avoid alcohol and drugs, backbiting and partisan politics, and see work done in a spirit of service as worship."
+        },
+        {
+          "term": "Holy days and pilgrimage",
+          "text": "Holy days include the Festival of Ridván and the births of the Báb and Bahá'u'lláh; pilgrims visit the shrines in Haifa and Akka."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Institutions and unity",
+      "points": [
+        {
+          "term": "The Covenant",
+          "text": "Bahá'ís believe Bahá'u'lláh's appointment of successors keeps the faith united and prevents it from splitting into sects."
+        },
+        {
+          "term": "The Universal House of Justice",
+          "text": "The elected world governing body, seated in Haifa, which Bahá'ís believe is guided by God."
+        },
+        {
+          "term": "Spiritual Assemblies",
+          "text": "Elected nine-member councils that guide each local and national community; elections have no candidates or campaigning."
+        },
+        {
+          "term": "Small separate groups",
+          "text": "A few small groups formed after Shoghi Effendi's death, claiming a continued line of Guardians; the main Bahá'í community does not recognize them."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "hidden-words",
+          "book": "hw",
+          "chapter": 1,
+          "verse": "1",
+          "why": "The first of the Arabic Hidden Words: \"Possess a pure, kindly and radiant heart.\""
+        },
+        {
+          "work": "hidden-words",
+          "book": "hw",
+          "chapter": 1,
+          "verse": "2",
+          "why": "Justice as the best-beloved of all things in God's sight, so that each may \"see with thine own eyes and not through the eyes of others\"."
+        },
+        {
+          "work": "hidden-words",
+          "book": "hw",
+          "chapter": 1,
+          "verse": "3-4",
+          "why": "Why God created humanity: \"I knew My love for thee; therefore I created thee.\""
+        },
+        {
+          "work": "aqdas",
+          "book": "aqdas",
+          "chapter": 1,
+          "verse": "1",
+          "why": "The opening of the Most Holy Book: the first duty is to recognize the Manifestation of God, and with it comes the duty to observe his laws."
+        },
+        {
+          "work": "aqdas",
+          "book": "aqdas",
+          "chapter": 1,
+          "verse": "30",
+          "why": "The command to establish a House of Justice in every city, whose members are to be \"the trusted ones of the Merciful among men\"."
+        },
+        {
+          "work": "aqdas",
+          "book": "aqdas",
+          "chapter": 1,
+          "verse": "144",
+          "why": "\"Consort with all religions with amity and concord.\""
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "The Hidden Words, from the Arabic",
+      "work": "hidden-words",
+      "book": "hw",
+      "chapter": 1,
+      "why": "Short counsels, each a few lines long, addressed to the human soul."
+    },
+    {
+      "label": "The Hidden Words, from the Persian",
+      "work": "hidden-words",
+      "book": "hw",
+      "chapter": 2,
+      "why": "The second part, richer in images of the nightingale, the rose and the garden of the heart."
+    },
+    {
+      "label": "The Kitáb-i-Aqdas",
+      "work": "aqdas",
+      "book": "aqdas",
+      "chapter": 1,
+      "why": "Bahá'u'lláh's book of laws, on prayer, fasting, inheritance, marriage and the institutions of the faith."
+    }
+  ],
+  "sources": [
+    "Peter Smith, An Introduction to the Baha'i Faith (Cambridge University Press, 2008)",
+    "Moojan Momen, The Baha'i Faith: A Beginner's Guide (Oneworld, 2007)",
+    "Encyclopaedia Britannica, \"Bahāʾī Faith\" (Encyclopaedia Britannica, Inc.)",
+    "World Religion Database (Brill), estimates for the Bahá'í Faith"
+  ]
+}

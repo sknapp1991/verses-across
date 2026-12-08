@@ -1,0 +1,293 @@
+{
+  "id": "african",
+  "name": "African & Diaspora Traditions",
+  "tagline": "The religions of Africa's many peoples and of the African diaspora, honoring God, spirits, ancestors and community.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "Ancient and ongoing; each people's tradition has its own long history"
+    },
+    {
+      "label": "Peoples and traditions",
+      "value": "Many, such as Yoruba, Akan, Igbo, Fon and Zulu religion; in the Americas, Candomblé, Santería (Lucumí) and Vodou"
+    },
+    {
+      "label": "Texts",
+      "value": "Mostly oral: myths, praise poetry, proverbs, songs and the verses of Ifá divination"
+    },
+    {
+      "label": "Languages",
+      "value": "Hundreds of African languages; in the diaspora also Portuguese, Spanish, French and Haitian Creole"
+    },
+    {
+      "label": "Followers today",
+      "value": "Not a single community; Pew counted about 27 million people in sub-Saharan Africa whose religion was a traditional or folk religion (2010), and many Christians and Muslims also keep traditional practices"
+    },
+    {
+      "label": "Main regions",
+      "value": "Sub-Saharan Africa; Brazil, Cuba, Haiti, Trinidad and other parts of the Americas"
+    }
+  ],
+  "intro": "This shelf gathers the religious traditions of many different African peoples and of the African diaspora in the Americas. They are not one religion. Each people, such as the Yoruba, the Akan, the Igbo, the Fon or the Zulu, has its own gods, rituals, stories and history, handed down mostly by word of mouth rather than in books.\n\nScholars note some themes that many of these traditions share: a supreme creator God, in many traditions approached through lesser powers; spirits and deities linked with nature and human life; the continuing presence of the ancestors; divination to learn the will of the unseen world; and a strong tie between religion, family and community.\n\nThrough the Atlantic slave trade, African traditions, above all those of the Yoruba, Fon and Kongo peoples, crossed to the Americas. There, often in secret and often alongside Catholic saints, they grew into new religions such as Candomblé in Brazil, Santería (Lucumí) in Cuba and Vodou in Haiti. Our shelf now holds one book, Yoruba Legends, stories of the Yoruba people of southwest Nigeria.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "Shared themes",
+      "points": [
+        {
+          "term": "A supreme God",
+          "text": "Many African traditions speak of one creator above all, such as Olodumare among the Yoruba, Nyame among the Akan and Chukwu among the Igbo; this God is often approached through other powers."
+        },
+        {
+          "term": "Deities and spirits",
+          "text": "Powers linked with nature, crafts and the moral order are honored, such as the orisha of the Yoruba, the vodun of the Fon and Ewe, and the abosom of the Akan."
+        },
+        {
+          "term": "Ancestors",
+          "text": "In many traditions the dead remain part of the family; ancestors are honored with offerings and are believed to guide and protect the living."
+        },
+        {
+          "term": "Divination",
+          "text": "Diviners read signs to learn the causes of events and the right offerings to make; Yoruba Ifá divination draws on a large body of memorized verses."
+        },
+        {
+          "term": "Power and balance",
+          "text": "Yoruba thought speaks of ase, the power that makes things happen; in many traditions illness and misfortune are seen as a loss of balance between people and the unseen world."
+        },
+        {
+          "term": "Religion in daily life",
+          "text": "Scholars often note that in these traditions religion is woven into farming, kingship, family and healing rather than set apart."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins",
+      "body": "These traditions have no single founder or starting date. Each grew over many centuries within a people's own history and was passed down orally by elders, priests, diviners and praise singers. Their own stories often place their beginning at a sacred site: Yoruba tradition holds that the world began, and the first kings were born, at Ile-Ife, a city whose bronze and terracotta heads of the 12th to 15th centuries come from its royal and religious life.\n\nChristianity reached Egypt and Ethiopia in the first centuries CE; Islam spread from the 7th century, and Christian missions grew from the 15th. Across Africa many people combined the new faiths with older practice. The Atlantic slave trade of the 16th to 19th centuries forced about 12.5 million Africans onto ships bound for the Americas; about 10.7 million survived the crossing. Enslaved people kept their gods and rites alive, often by linking orisha with Catholic saints, and from this came the diaspora religions of Brazil, Cuba, Haiti, Trinidad and elsewhere."
+    },
+    {
+      "id": "figures",
+      "title": "Deities and figures",
+      "points": [
+        {
+          "term": "Olodumare",
+          "text": "In Yoruba religion, the supreme God and source of all things, also called Olorun, \"owner of the heavens\"."
+        },
+        {
+          "term": "Obatala",
+          "text": "In Yoruba tradition, the orisha who shapes human bodies; in many versions of the myth he begins the making of the earth."
+        },
+        {
+          "term": "Oduduwa",
+          "text": "Honored as the ancestor of the Yoruba kings and founder of Ile-Ife; some versions of the creation story credit him with making the land."
+        },
+        {
+          "term": "Orunmila",
+          "text": "The orisha of wisdom and of Ifá divination."
+        },
+        {
+          "term": "Eshu (Elegba)",
+          "text": "The messenger between people and the orisha, honored at crossroads; known in Haitian Vodou as Papa Legba."
+        },
+        {
+          "term": "Shango",
+          "text": "The orisha of thunder and lightning, remembered in Oyo tradition as one of its early kings."
+        },
+        {
+          "term": "Oshun",
+          "text": "The orisha of the Osun river, of love, beauty and fertility; her sacred grove at Osogbo is a World Heritage Site."
+        },
+        {
+          "term": "Yemoja (Yemanjá)",
+          "text": "A mother orisha of the waters, widely honored in Brazil and Cuba as a goddess of the sea."
+        },
+        {
+          "term": "Anansi",
+          "text": "The spider trickster of Akan stories, whose tales traveled to the Caribbean."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Texts and oral tradition",
+      "body": "African religions are mainly oral. Their sacred knowledge lives in myths, praise poems (such as Yoruba oriki), proverbs, songs, prayers and ritual, learned from elders and priests. The Yoruba Ifá corpus is a vast body of verses arranged under 256 signs (odu), memorized by diviners (babalawo) over years of training; UNESCO recognized the Ifá divination system as part of humanity's intangible heritage in 2005. Written collections began in the 19th century, made by missionaries, colonial officials and, increasingly, African scholars.\n\nOur shelf holds Yoruba Legends by M. I. Ogumefu (1929), short retellings for English readers. Many are folktales and legends rather than sacred texts, but some touch on Yoruba religion, such as the stories of Shango and of Ile-Ife. In Ogumefu's opening story the land is spread over the waters by Oranyan; other Yoruba versions give this act to Obatala or Oduduwa.",
+      "shelves": [
+        "yoruba"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "From the 7th century",
+          "what": "Islam spreads across North Africa and along trade routes into West Africa."
+        },
+        {
+          "when": "c. 12th to 15th century",
+          "what": "Ile-Ife, sacred city of the Yoruba, produces its bronze and terracotta heads."
+        },
+        {
+          "when": "1491",
+          "what": "The king of Kongo is baptized, beginning a long meeting of Kongo religion and Christianity."
+        },
+        {
+          "when": "16th to 19th century",
+          "what": "The Atlantic slave trade forces about 12.5 million Africans onto ships bound for the Americas; about 10.7 million survive the crossing."
+        },
+        {
+          "when": "1791",
+          "what": "The Haitian Revolution begins, by tradition after a Vodou ceremony at Bois Caiman."
+        },
+        {
+          "when": "19th century",
+          "what": "The first Candomblé houses (terreiros) are founded in Salvador da Bahia, Brazil."
+        },
+        {
+          "when": "2003",
+          "what": "Haiti officially recognizes Vodou as a religion."
+        },
+        {
+          "when": "2005",
+          "what": "UNESCO honors the Ifá divination system and lists the Osun-Osogbo Sacred Grove as a World Heritage Site."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "Traditional religions are practiced across sub-Saharan Africa, sometimes as a person's main faith and often alongside Christianity or Islam. Yoruba religion is centered in southwest Nigeria, Benin and Togo; Vodun is strong in Benin and Togo, where Benin marks a national Vodun day each January. In the Americas, Candomblé and Umbanda are found throughout Brazil, Santería (Lucumí) in Cuba and among Cubans abroad, Vodou in Haiti and its diaspora, and Orisha worship in Trinidad and Tobago. Communities in the United States and Europe include both people of African descent and new followers."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Offerings",
+          "text": "Food, drink and sometimes animal sacrifice are offered to deities and ancestors at shrines in homes, groves and temples."
+        },
+        {
+          "term": "Divination",
+          "text": "Diviners such as the Yoruba babalawo cast palm nuts or a divining chain and recite verses to guide a person's choices."
+        },
+        {
+          "term": "Drumming, song and dance",
+          "text": "Ceremonies call the deities with music and dance; devotees believe a deity may come to dance through a possessed person."
+        },
+        {
+          "term": "Initiation",
+          "text": "Priests and devotees go through long training and initiation into the service of a particular deity."
+        },
+        {
+          "term": "Festivals and masquerades",
+          "text": "Public festivals, such as the yearly Osun-Osogbo festival and Egungun masquerades for the ancestors, gather whole communities."
+        },
+        {
+          "term": "Healing",
+          "text": "Traditional healers use herbs, ritual and counsel to restore health and balance."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Some traditions",
+      "points": [
+        {
+          "term": "Yoruba religion (Isese)",
+          "text": "The worship of Olodumare and the orisha in southwest Nigeria and neighboring lands."
+        },
+        {
+          "term": "Akan religion",
+          "text": "The religion of the Akan peoples of Ghana and Ivory Coast, honoring Nyame, the abosom and the ancestors."
+        },
+        {
+          "term": "Vodun",
+          "text": "The religion of the Fon and Ewe peoples of Benin and Togo, and a root of Haitian Vodou."
+        },
+        {
+          "term": "Candomblé",
+          "text": "A Brazilian religion of African origin, with houses (nations) drawing on Yoruba, Fon and Bantu traditions."
+        },
+        {
+          "term": "Santería (Lucumí)",
+          "text": "A Cuban religion of Yoruba origin, in which the orisha were long linked with Catholic saints."
+        },
+        {
+          "term": "Haitian Vodou",
+          "text": "A Haitian religion that serves spirits called lwa, joining Fon, Kongo and other African traditions with Catholic elements."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "yoruba",
+          "book": "yl",
+          "chapter": 1,
+          "verse": "2-4",
+          "why": "When the earth was covered with water, soil and a cock scattered over the waters make dry land: Ogumefu's version of the Yoruba story of how the land began."
+        },
+        {
+          "work": "yoruba",
+          "book": "yl",
+          "chapter": 6,
+          "verse": "6",
+          "why": "Shango, in this telling a king, comes to be worshipped as the god of thunder and lightning, and people cry \"Long live the King!\" when thunder follows lightning."
+        },
+        {
+          "work": "yoruba",
+          "book": "yl",
+          "chapter": 8,
+          "verse": "1",
+          "why": "The spirit believed to live in the great Iroko tree: an example of sacred trees in Yoruba belief."
+        },
+        {
+          "work": "yoruba",
+          "book": "yl",
+          "chapter": 10,
+          "verse": "3-4",
+          "why": "Moremi, heroine of Ile-Ife, vows an offering to the god of a stream before setting out to save her people."
+        },
+        {
+          "work": "yoruba",
+          "book": "yl",
+          "chapter": 25,
+          "verse": "10",
+          "why": "The Staff of Oranyan, a stone obelisk that still stands at Ile-Ife, explained in this story as a son's memorial to his father."
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "Yoruba Legends: The Kingdom of the Yorubas",
+      "work": "yoruba",
+      "book": "yl",
+      "chapter": 1,
+      "why": "A short creation and kingship story that opens the book."
+    },
+    {
+      "label": "Yoruba Legends: Shango and the thunder",
+      "work": "yoruba",
+      "book": "yl",
+      "chapter": 6,
+      "why": "How, in this telling, King Shango became honored as the god of thunder."
+    },
+    {
+      "label": "Yoruba Legends: Moremi",
+      "work": "yoruba",
+      "book": "yl",
+      "chapter": 10,
+      "why": "The story of a woman of Ile-Ife who gave everything for her people."
+    }
+  ],
+  "sources": [
+    "Jacob K. Olupona, African Religions: A Very Short Introduction (Oxford University Press, 2014)",
+    "Benjamin C. Ray, African Religions: Symbol, Ritual, and Community (Prentice Hall, 2nd ed. 2000)",
+    "Margarite Fernández Olmos and Lizabeth Paravisini-Gebert, Creole Religions of the Caribbean (New York University Press, 2nd ed. 2011)",
+    "Encyclopaedia Britannica, \"Yoruba religion\" and \"African religions\" (Encyclopaedia Britannica, Inc.)",
+    "Pew Research Center, \"The Global Religious Landscape\" (2012)"
+  ]
+}

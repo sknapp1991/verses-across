@@ -3,7 +3,28 @@
  * segmented, clear and concise"). Kept apart from the pages' content (src/lib/traditions.ts) so the library menu can
  * show the button without loading every page. Add an id here when its data/traditions/<id>.json is reviewed.
  */
-export const TRADITION_PAGE_IDS = ["christianity", "judaism", "islam", "yoga", "buddhism", "sikhism"] as const;
+export const TRADITION_PAGE_IDS = [
+  "christianity",
+  "judaism",
+  "islam",
+  "hinduism",
+  "yoga",
+  "buddhism",
+  "sikhism",
+  "jainism",
+  "zoroastrianism",
+  "bahai",
+  "taoism",
+  "confucianism",
+  "shinto",
+  "african",
+  "indigenous",
+  "secular",
+  "greco-roman",
+  "european",
+  "ancient-near-east",
+  "psychology",
+] as const;
 export type TraditionPageId = (typeof TRADITION_PAGE_IDS)[number];
 
 export const hasTraditionPage = (id: string): id is TraditionPageId => (TRADITION_PAGE_IDS as readonly string[]).includes(id);

@@ -1,0 +1,283 @@
+{
+  "id": "zoroastrianism",
+  "name": "Zoroastrianism",
+  "tagline": "The ancient faith of Iran, taught by the prophet Zarathustra: worship of the Wise Lord and a life of good thoughts, words and deeds.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "Ancient Iran; dates for Zarathustra range from c. 1500 to c. 600 BCE"
+    },
+    {
+      "label": "Founder",
+      "value": "The prophet Zarathustra (Zoroaster in Greek)"
+    },
+    {
+      "label": "Scripture",
+      "value": "The Avesta, whose oldest part is the Gathas, hymns credited to Zarathustra"
+    },
+    {
+      "label": "Original languages",
+      "value": "Avestan; later religious books in Middle Persian (Pahlavi)"
+    },
+    {
+      "label": "Followers today",
+      "value": "About 110,000 to 120,000 worldwide (FEZANA survey, 2012)"
+    },
+    {
+      "label": "Main regions",
+      "value": "India (the Parsis) and Iran, with communities in North America, the UK and Australia"
+    }
+  ],
+  "intro": "Zoroastrianism is the religion taught by the prophet Zarathustra, known in Greek as Zoroaster. Its followers call it the Good Religion of the worshippers of Mazda (Mazdayasna). It was the religion of ancient Iranian rulers and the state religion of the Sasanian empire, and today it is kept by a small community, above all the Parsis of India and the Zoroastrians of Iran.\n\nZoroastrians worship Ahura Mazda, the Wise Lord, creator of all that is good. They believe the world is a meeting ground between truth and order (asha) and the lie (druj), and that every person is free to choose between them. Good thoughts, good words and good deeds (humata, hukhta, hvarshta) sum up the way of life.\n\nZoroastrians believe that after death each soul is judged at the Chinvat Bridge, and that at the end of time evil will be defeated and the world made new (frashokereti). Fire, as a symbol of Ahura Mazda's light and truth, burns in every Zoroastrian temple.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "What Zoroastrians believe",
+      "points": [
+        {
+          "term": "Ahura Mazda",
+          "text": "The Wise Lord, uncreated and wholly good, creator of the spiritual and material worlds."
+        },
+        {
+          "term": "Two spirits",
+          "text": "The Gathas speak of two primal spirits, the bountiful one and the destructive one (Angra Mainyu, later called Ahriman), who chose good and evil. Zoroastrians differ on how far to read this as cosmic dualism or as a choice within each mind."
+        },
+        {
+          "term": "Asha and druj",
+          "text": "Asha is truth, right order and righteousness; druj is the lie and disorder. People are called to side with asha."
+        },
+        {
+          "term": "The Bountiful Immortals",
+          "text": "The Amesha Spentas, divine powers or aspects of Ahura Mazda, such as Good Mind (Vohu Manah), Best Righteousness (Asha Vahishta) and Holy Devotion (Spenta Armaiti)."
+        },
+        {
+          "term": "Free choice",
+          "text": "Every person is free and responsible to choose good or evil, and is judged by thoughts, words and deeds."
+        },
+        {
+          "term": "Judgment and renewal",
+          "text": "After death the soul crosses the Chinvat Bridge, wide for the righteous and narrow for the wicked. At the end of time a savior (Saoshyant) will come, the dead will rise, and the world will be renewed."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins and founders",
+      "body": "In the Zoroastrian account, Zarathustra of the Spitama family was a priest who received revelation from Ahura Mazda and preached worship of the Wise Lord alone, rejecting the daevas, gods he saw as false. He met opposition at first, but King Vishtaspa accepted his teaching and protected him. His hymns, the Gathas, are kept in the liturgy to this day.\n\nMost scholars hold that Zarathustra lived in eastern Iran or Central Asia but differ on when. Many date him to about 1200 to 1000 BCE or earlier, because the language of the Gathas is close to that of the Rig Veda. Others, following later Zoroastrian tradition that places him \"258 years before Alexander\", date him to the 7th or 6th century BCE. His religion spread across the Iranian plateau and became tied to the royal houses of Iran."
+    },
+    {
+      "id": "figures",
+      "title": "Prophet and key figures",
+      "points": [
+        {
+          "term": "Zarathustra",
+          "text": "The prophet, credited with the Gathas; Zoroastrians honor him as the one who received Ahura Mazda's revelation."
+        },
+        {
+          "term": "Kavi Vishtaspa",
+          "text": "The king who, in tradition, accepted Zarathustra's teaching and became its protector; he is named in the Gathas."
+        },
+        {
+          "term": "Frashaoshtra and Jamaspa",
+          "text": "Two brothers named in the Gathas as close companions of the prophet."
+        },
+        {
+          "term": "Pouruchista",
+          "text": "Zarathustra's youngest daughter, whose marriage is the setting of the last Gatha (Yasna 53)."
+        },
+        {
+          "term": "Kirder (Kartir)",
+          "text": "A powerful high priest of the 3rd-century Sasanian empire, known from his rock inscriptions."
+        },
+        {
+          "term": "Adurbad Mahraspandan",
+          "text": "A 4th-century high priest who, in tradition, set the Avesta's teaching in order under King Shapur II."
+        },
+        {
+          "term": "Manushchihr and Zadspram",
+          "text": "Brothers and priests of the 9th century whose Middle Persian writings, the Dadestan-i Denig and the Selections of Zadspram, are on our shelf."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Scripture",
+      "body": "The Avesta is the scripture of Zoroastrianism. Its oldest part is the Gathas, seventeen hymns credited to Zarathustra himself, set inside the Yasna, the main act of worship (Yasna 28 to 34, 43 to 51 and 53). The rest of the Avesta includes the other chapters of the Yasna, the Yashts (hymns to divine beings), the Vendidad (laws of purity against evil powers) and the Khordeh Avesta, a book of daily prayers. The texts were passed down orally for centuries and written down in a special alphabet in Sasanian times, around the 5th or 6th century CE. Much of the Sasanian Avesta was later lost.\n\nAfter the Arab conquest, priests wrote many religious books in Middle Persian (Pahlavi), explaining the faith; two of them are on our shelf. Our English texts are 19th-century translations from the Sacred Books of the East: the Gathas and Yasna by L. H. Mills, the Yashts and Vendidad by James Darmesteter, and the Pahlavi texts by E. W. West. Each of our Gathas chapters is one chapter of the Yasna; in the first, Yasna 28, Mills counts the opening line of praise as verse 1.",
+      "shelves": [
+        "avesta",
+        "pahlavi"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "c. 1500 to 600 BCE (dates debated)",
+          "what": "Zarathustra teaches in eastern Iran or Central Asia."
+        },
+        {
+          "when": "550 to 330 BCE",
+          "what": "The Achaemenid Persian empire; its kings, from Darius I, honor Ahuramazda in their inscriptions."
+        },
+        {
+          "when": "330 BCE",
+          "what": "Alexander the Great conquers the Persian empire; later tradition blames him for destroying sacred texts."
+        },
+        {
+          "when": "224 to 651 CE",
+          "what": "The Sasanian empire makes Zoroastrianism its state religion, with a strong priesthood."
+        },
+        {
+          "when": "5th or 6th century CE",
+          "what": "The Avesta is written down in a special alphabet (dating approximate)."
+        },
+        {
+          "when": "7th century",
+          "what": "The Arab conquest of Iran; over the following centuries most Iranians become Muslim."
+        },
+        {
+          "when": "c. 8th to 10th century (dates debated)",
+          "what": "A group of Zoroastrians settles at Sanjan in Gujarat, by the tradition of the Qissa-i Sanjan; their descendants are the Parsis."
+        },
+        {
+          "when": "9th to 10th century",
+          "what": "Priests compose the main Pahlavi books, such as the Denkard and the Bundahishn."
+        },
+        {
+          "when": "19th century",
+          "what": "Parsis flourish in Bombay (Mumbai) in trade and industry, and support Zoroastrians in Iran."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "Zoroastrians today are a small community. The largest group is the Parsis of India, centered on Mumbai and Gujarat; India's 2011 census counted 57,264 Parsis. Zoroastrians in Iran live mainly in Tehran, Yazd and Kerman, and Iran's constitution recognizes them as a religious minority with a seat in parliament. Migration has created communities in North America, the United Kingdom, Australia and Pakistan. Holy places include the Atash Behram fire temples, such as the one at Udvada in Gujarat, and shrines near Yazd such as Chak Chak."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Prayer",
+          "text": "Prayers are said through the five watches of the day (gahs), facing a source of light, often while untying and retying the sacred cord."
+        },
+        {
+          "term": "Sudreh and kusti",
+          "text": "A white undershirt and a woven sacred cord, received at initiation (navjote among Parsis, sedreh-pushi in Iran) and worn for life."
+        },
+        {
+          "term": "Fire temples",
+          "text": "Fire is kept burning in temples as a symbol of Ahura Mazda's light and purity; Zoroastrians do not worship the fire itself."
+        },
+        {
+          "term": "Purity",
+          "text": "Keeping the good creation clean, including water, earth and fire, is a religious duty."
+        },
+        {
+          "term": "Festivals",
+          "text": "Nowruz, the New Year at the spring equinox, and six seasonal feasts (gahambars) shared by the community."
+        },
+        {
+          "term": "Funeral customs",
+          "text": "Traditionally the dead were laid in towers of silence (dakhmas) so as not to defile earth or fire; many now use burial or cremation."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Communities and groups",
+      "points": [
+        {
+          "term": "Parsis",
+          "text": "Descendants of Zoroastrians who settled in India, most following Parsi priestly traditions."
+        },
+        {
+          "term": "Iranian Zoroastrians",
+          "text": "The community that remained in Iran, with its own customs and priesthood; some later moved to India, where they are called Iranis."
+        },
+        {
+          "term": "Calendar groups",
+          "text": "Shahanshahi, Kadmi and Fasli Zoroastrians follow different religious calendars, so some festival dates differ."
+        },
+        {
+          "term": "Traditionalists and reformists",
+          "text": "Communities differ on questions such as whether to accept converts and the children of mixed marriages."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "gathas",
+          "book": "gathas",
+          "chapter": 3,
+          "verse": "2",
+          "why": "Yasna 30.2: the prophet calls each person to hear and decide \"as to religions, man and man, each individually for himself\"."
+        },
+        {
+          "work": "gathas",
+          "book": "gathas",
+          "chapter": 3,
+          "verse": "3-5",
+          "why": "Yasna 30.3 to 5: the two primal spirits, the better and the worse \"as to thought, as to word, and as to deed\", and the choice each made."
+        },
+        {
+          "work": "gathas",
+          "book": "gathas",
+          "chapter": 9,
+          "verse": "3-5",
+          "why": "Yasna 44.3 to 5, \"This I ask Thee, O Ahura! tell me aright\": who set the sun and stars on their way, held up the earth, and made light and darkness?"
+        },
+        {
+          "work": "yasna",
+          "book": "yasna",
+          "chapter": 12,
+          "verse": "1",
+          "why": "The Zoroastrian creed (Fravarane), confessing oneself a Mazda-worshipper of the order of Zarathustra."
+        },
+        {
+          "work": "yasna",
+          "book": "yasna",
+          "chapter": 12,
+          "verse": "8",
+          "why": "The creed praises \"the well-thought thought, the word well spoken, and the deed well done\"."
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "The Gathas: Yasna 30",
+      "work": "gathas",
+      "book": "gathas",
+      "chapter": 3,
+      "why": "Zarathustra's teaching on the two spirits and the choice every person must make."
+    },
+    {
+      "label": "The Gathas: Yasna 44",
+      "work": "gathas",
+      "book": "gathas",
+      "chapter": 9,
+      "why": "A hymn of questions to the Wise Lord about creation, faith and right living."
+    },
+    {
+      "label": "Yasna 12: the creed",
+      "work": "yasna",
+      "book": "yasna",
+      "chapter": 12,
+      "why": "The short confession of faith still recited by Zoroastrians."
+    }
+  ],
+  "sources": [
+    "Mary Boyce, Zoroastrians: Their Religious Beliefs and Practices (Routledge, 1979; 2nd ed. 2001)",
+    "Jenny Rose, Zoroastrianism: An Introduction (I. B. Tauris, 2011)",
+    "Michael Stausberg and Yuhan Sohrab-Dinshaw Vevaina (eds.), The Wiley Blackwell Companion to Zoroastrianism (Wiley Blackwell, 2015)",
+    "Encyclopaedia Iranica, \"Zoroastrianism\" (Encyclopaedia Iranica Foundation)",
+    "Roshan Rivetna, \"The Zarathushti World: A 2012 Demographic Picture\" (FEZANA Journal, 2013)",
+    "Census of India 2011, religion tables (Office of the Registrar General and Census Commissioner, India)"
+  ]
+}

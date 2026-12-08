@@ -1,0 +1,305 @@
+{
+  "id": "greco-roman",
+  "name": "Greek & Roman Mythology",
+  "tagline": "The myths and religion of the ancient Greeks and Romans: many gods, heroes, rites and the poems that told their stories.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "Greek religion by the 2nd millennium BCE; Roman religion from the early centuries of Rome"
+    },
+    {
+      "label": "Peoples",
+      "value": "The ancient Greeks, in many independent cities, and the Romans, each with their own cults and shrines"
+    },
+    {
+      "label": "Texts",
+      "value": "No scripture; myths told by poets such as Homer, Hesiod, the tragedians, Virgil and Ovid"
+    },
+    {
+      "label": "Original languages",
+      "value": "Ancient Greek and Latin"
+    },
+    {
+      "label": "Followers today",
+      "value": "Not a living public religion since late antiquity; small modern revival groups exist, with no reliable count"
+    },
+    {
+      "label": "Main regions",
+      "value": "Greece, Italy and the wider Mediterranean world"
+    }
+  ],
+  "intro": "This shelf holds the myths and sacred poetry of two ancient peoples, the Greeks and the Romans. Their religions were not one system: each Greek city had its own festivals, local gods and versions of the myths, and Roman religion had its own gods and rites before it took over many Greek stories. For more than a thousand years these were living religions, and this page describes them historically, as their followers practiced them.\n\nThe Greeks and Romans honored many gods, such as Zeus, whom the Romans identified with their Jupiter, Athena (Minerva), Apollo and Demeter (Ceres). Their religion centered on ritual rather than on creed or scripture: sacrifices, prayers, festivals, oracles and the care of temples, carried out by families, cities and the state.\n\nThe myths that poets told about gods and heroes were part of this religious world, though Greeks did not treat them as fixed doctrine, and some philosophers criticized them. After Christianity became the religion of the Roman empire, the old cults faded and were banned in the 390s, but the myths lived on in literature and art.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "Main ideas",
+      "points": [
+        {
+          "term": "Many gods",
+          "text": "Greeks honored many gods, led by the twelve Olympians of Mount Olympus, along with local deities, nymphs, river gods and heroes."
+        },
+        {
+          "term": "Gods like people",
+          "text": "In the myths the gods have human form and feelings, and quarrel, love and take sides, but they are deathless and far more powerful than mortals."
+        },
+        {
+          "term": "Giving and receiving",
+          "text": "Worshippers offered gifts and sacrifices and hoped for favor in return; a Latin saying sums it up as \"I give so that you may give\"."
+        },
+        {
+          "term": "Hospitality and oaths",
+          "text": "Zeus was believed to protect guests, strangers and suppliants, and to punish those who broke oaths."
+        },
+        {
+          "term": "Human limits",
+          "text": "Many myths warn against hubris, arrogance that oversteps human limits, and tell of fate (moira) that even heroes cannot escape."
+        },
+        {
+          "term": "Death and the underworld",
+          "text": "Most of the dead were thought to go to the shadowy realm of Hades; mystery cults such as those at Eleusis promised initiates a better lot."
+        },
+        {
+          "term": "Piety",
+          "text": "Proper respect for the gods, family and city (eusebeia in Greek, pietas in Latin) was seen as the core of a good life."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins",
+      "body": "Greek religion has no founder. Clay tablets in the Linear B script from Mycenaean Greece (c. 1400 to 1200 BCE) already name gods such as Zeus, Hera, Poseidon and Dionysus. The Greek historian Herodotus wrote that Homer and Hesiod gave the Greeks the family tree of their gods; their poems, of about 700 BCE (commonly cited dates), shaped how later Greeks pictured the gods. Historians also see links with older Near Eastern myths, such as Hittite and Babylonian stories of gods overthrowing earlier gods.\n\nRoman religion grew from the worship of Latin and Italian gods, such as Jupiter, Mars, Janus and Vesta, with Etruscan and Greek influence. Roman tradition said King Numa had set up its priesthoods and rites. As Rome came into contact with Greece, Romans matched their gods with Greek ones and took over many Greek myths, while keeping their own state rites. Under the empire, new cults such as those of Isis and Mithras spread, and the emperors themselves came to be honored."
+    },
+    {
+      "id": "figures",
+      "title": "Gods, heroes and poets",
+      "points": [
+        {
+          "term": "Zeus (Jupiter)",
+          "text": "King of the gods, ruler of the sky and thunder, and guardian of justice, guests and oaths."
+        },
+        {
+          "term": "Hera (Juno)",
+          "text": "Queen of the gods and goddess of marriage."
+        },
+        {
+          "term": "Athena (Minerva)",
+          "text": "Goddess of wisdom, crafts and war, patron of Athens, honored in the Parthenon."
+        },
+        {
+          "term": "Apollo",
+          "text": "God of prophecy, music and healing, who spoke through his oracle at Delphi."
+        },
+        {
+          "term": "Demeter (Ceres) and Persephone",
+          "text": "Mother and daughter at the heart of the Eleusinian Mysteries, linked with grain and the seasons."
+        },
+        {
+          "term": "Dionysus (Bacchus)",
+          "text": "God of wine, ecstasy and theater, in whose festivals the Athenian tragedies were performed."
+        },
+        {
+          "term": "Heracles (Hercules)",
+          "text": "The hero of the twelve labors, honored after death as a god."
+        },
+        {
+          "term": "Homer",
+          "text": "The poet credited with the Iliad and the Odyssey; scholars debate whether he was one person."
+        },
+        {
+          "term": "Hesiod",
+          "text": "A Boeotian poet of about 700 BCE, author of the Theogony and Works and Days."
+        },
+        {
+          "term": "Virgil and Ovid",
+          "text": "Roman poets of the age of Augustus: Virgil wrote the Aeneid, and Ovid the Metamorphoses and the Fasti."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Texts",
+      "body": "Greek and Roman religion had no scripture or official creed. The myths come down to us mostly through poetry and drama: Homer's Iliad and Odyssey; Hesiod's Theogony, on the birth of the gods, and Works and Days; the Homeric Hymns, praise poems to single gods; Pindar's victory odes; the tragedies of Aeschylus, Sophocles and Euripides, staged at festivals of Dionysus in 5th-century Athens; and later poets and mythographers such as Callimachus, Apollonius of Rhodes and Apollodorus. In Latin, Virgil's Aeneid tells of Rome's Trojan ancestor Aeneas, and Ovid's Metamorphoses and Fasti retell myths and explain Roman festivals.\n\nOur English texts are public-domain translations. Samuel Butler's Iliad and Odyssey use the Roman names of the gods, such as Jove for Zeus and Minerva for Athena. In H. G. Evelyn-White's Hesiod and Homeric Hymns, each verse on our pages is a passage of the poem, with its line numbers shown at the start.",
+      "shelves": [
+        "homer",
+        "hesiod",
+        "virgil",
+        "ovid",
+        "pindar",
+        "manilius",
+        "mythographers",
+        "aesop",
+        "tragedy"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "c. 1400 to 1200 BCE",
+          "what": "Linear B tablets from Mycenaean Greece name gods such as Zeus, Hera and Poseidon."
+        },
+        {
+          "when": "776 BCE",
+          "what": "The first Olympic Games, held in honor of Zeus at Olympia, by the traditional dating."
+        },
+        {
+          "when": "753 BCE",
+          "what": "The founding of Rome by Romulus, by Roman tradition."
+        },
+        {
+          "when": "c. 750 to 650 BCE",
+          "what": "Homer's epics and Hesiod's poems take shape (commonly cited dates)."
+        },
+        {
+          "when": "5th century BCE",
+          "what": "Athenian tragedy flourishes; the Parthenon is built on the Acropolis (447 to 432 BCE)."
+        },
+        {
+          "when": "19 BCE",
+          "what": "Virgil dies, leaving the Aeneid nearly finished."
+        },
+        {
+          "when": "c. 8 CE",
+          "what": "Ovid completes the Metamorphoses around the time of his exile."
+        },
+        {
+          "when": "313",
+          "what": "The emperors Constantine and Licinius grant toleration to Christians."
+        },
+        {
+          "when": "391 to 392",
+          "what": "The emperor Theodosius I bans sacrifice and the old public cults."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "The religion of the Greeks and Romans was practiced across the Mediterranean and the Roman empire, from Spain and Britain to Egypt and Syria. Many of its sanctuaries can still be visited: Delphi, home of Apollo's oracle; Olympia, sanctuary of Zeus; Eleusis, site of the Mysteries; the Acropolis of Athens; and in Rome, the Capitoline Hill and the Pantheon. Its myths live on in Western literature, art and language, and in the names of the planets and of some months. Small modern groups in Greece and elsewhere seek to revive the worship of the ancient gods."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Sacrifice and offerings",
+          "text": "Animals were sacrificed at altars before temples, and the meat often shared in a feast; wine, cakes and incense were offered too."
+        },
+        {
+          "term": "Festivals",
+          "text": "Cities held yearly festivals with processions, games and plays, such as the Panathenaea and the Dionysia in Athens and the Saturnalia in Rome."
+        },
+        {
+          "term": "Oracles and divination",
+          "text": "People sought the gods' will at oracles such as Delphi; Romans read signs in the flight of birds and the organs of sacrificed animals."
+        },
+        {
+          "term": "Mysteries",
+          "text": "Secret initiations, such as those of Demeter at Eleusis, promised a closer bond with the gods and hope after death."
+        },
+        {
+          "term": "Household worship",
+          "text": "Families honored the hearth (Hestia, Vesta) and, in Rome, the household gods (lares and penates) with daily offerings."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Cults and movements",
+      "points": [
+        {
+          "term": "Civic cult",
+          "text": "The public worship of each city's gods by magistrates and priests on behalf of the community."
+        },
+        {
+          "term": "Mystery cults",
+          "text": "Initiatory cults such as the Eleusinian Mysteries and, later, those of Isis and Mithras."
+        },
+        {
+          "term": "Orphism",
+          "text": "A movement linked with the mythical singer Orpheus, with its own poems and teachings on the soul's fate."
+        },
+        {
+          "term": "Roman state religion and imperial cult",
+          "text": "Rome's priestly colleges and public rites, and from Augustus onward the honoring of emperors."
+        },
+        {
+          "term": "Philosophical religion",
+          "text": "Philosophers such as the Pythagoreans, Stoics and Neoplatonists reinterpreted the gods and myths in their own ways."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "hesiod",
+          "book": "theogony",
+          "chapter": 1,
+          "verse": "8",
+          "why": "Theogony lines 116 to 138: \"Verily at the first Chaos came to be\", then Earth, Tartarus and Eros, and the first generations of gods."
+        },
+        {
+          "work": "hesiod",
+          "book": "works-days",
+          "chapter": 1,
+          "verse": "5",
+          "why": "Works and Days lines 42 to 53: why life is hard. Zeus hid the means of life, and fire, because Prometheus deceived him."
+        },
+        {
+          "work": "hesiod",
+          "book": "homeric-hymns",
+          "chapter": 2,
+          "verse": "40-41",
+          "why": "From the Hymn to Demeter: Persephone will spend part of each year below, and Demeter teaches the rites of Eleusis: \"Happy is he among men upon earth who has seen these mysteries.\""
+        },
+        {
+          "work": "iliad",
+          "book": "iliad",
+          "chapter": 1,
+          "verse": "2",
+          "why": "The opening of the Iliad: \"Sing, O goddess, the anger of Achilles\", in which the counsels of Zeus (Jove, in Butler) are fulfilled."
+        },
+        {
+          "work": "odyssey",
+          "book": "odyssey",
+          "chapter": 14,
+          "verse": "5",
+          "why": "The swineherd Eumaeus welcomes a ragged stranger, \"for all strangers and beggars are from Jove\": the sacred duty of hospitality."
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "Hesiod, Theogony",
+      "work": "hesiod",
+      "book": "theogony",
+      "chapter": 1,
+      "why": "The birth of the world and the family of the gods, as one Greek poet told it."
+    },
+    {
+      "label": "Homeric Hymn to Demeter",
+      "work": "hesiod",
+      "book": "homeric-hymns",
+      "chapter": 2,
+      "why": "The taking of Persephone and her mother's search, the story behind the Eleusinian Mysteries."
+    },
+    {
+      "label": "The Odyssey, Book 1",
+      "work": "odyssey",
+      "book": "odyssey",
+      "chapter": 1,
+      "why": "The gods meet in council, and Athena (Minerva in Butler) sets out to help Odysseus's son."
+    }
+  ],
+  "sources": [
+    "Walter Burkert, Greek Religion (Harvard University Press, 1985)",
+    "Mary Beard, John North and Simon Price, Religions of Rome (Cambridge University Press, 1998)",
+    "Jon D. Mikalson, Ancient Greek Religion (Wiley-Blackwell, 2nd ed. 2010)",
+    "Simon Price and Emily Kearns (eds.), The Oxford Dictionary of Classical Myth and Religion (Oxford University Press, 2003)",
+    "Encyclopaedia Britannica, \"Greek religion\" and \"Roman religion\" (Encyclopaedia Britannica, Inc.)"
+  ]
+}

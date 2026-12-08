@@ -1,0 +1,298 @@
+{
+  "id": "confucianism",
+  "name": "Confucianism",
+  "tagline": "The tradition of Confucius and his followers, teaching humaneness, ritual, family duty and learning as the path to a good life.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "China, with Confucius (551 to 479 BCE, commonly cited dates)"
+    },
+    {
+      "label": "Key figures",
+      "value": "Confucius (Kongzi), Mencius, Xunzi and, later, Zhu Xi"
+    },
+    {
+      "label": "Texts",
+      "value": "The Four Books (Analects, Mencius, Great Learning, Doctrine of the Mean) and the Five Classics"
+    },
+    {
+      "label": "Original language",
+      "value": "Classical Chinese"
+    },
+    {
+      "label": "Followers today",
+      "value": "Not a membership religion; few people are counted as Confucians, but its values shape family and social life across East Asia"
+    },
+    {
+      "label": "Main regions",
+      "value": "China, Taiwan, Korea, Japan, Vietnam and Singapore"
+    }
+  ],
+  "intro": "Confucianism is the tradition that looks to Confucius (Kongzi, \"Master Kong\"), a teacher of ancient China, and to the classic books he and his followers handed down. In Chinese it is often called Rujia, \"the school of the scholars\". For about two thousand years it shaped government, education and family life in China and, later, in Korea, Japan and Vietnam.\n\nConfucius taught that a good society begins with good people. Through learning and self-cultivation anyone can become a junzi, an exemplary person, marked by humaneness (ren), right conduct in ritual and manners (li), and devotion to family (xiao). Rulers, he said, should govern by moral example rather than by force.\n\nWhether Confucianism is a religion is a long-standing debate. It has no church or creed, and Confucius spoke little about the gods. Yet it honors Heaven (Tian), keeps rites for ancestors, and in many places Confucius himself is honored in temples. Many people in East Asia live by Confucian values while practicing Buddhism, Taoism, Christianity or no religion.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "Core ideas",
+      "points": [
+        {
+          "term": "Humaneness (ren)",
+          "text": "The central virtue: goodness and care toward others. Confucius sums it up as not doing to others what you would not want done to yourself (Analects 15.23; 15.24 in some editions)."
+        },
+        {
+          "term": "Ritual propriety (li)",
+          "text": "The rites, customs and manners that give form to respect, from sacrifices to ancestors to everyday courtesy; practicing them shapes character."
+        },
+        {
+          "term": "Filial piety (xiao)",
+          "text": "Respect and care for parents and ancestors, in life and after death, seen as the root of all virtue."
+        },
+        {
+          "term": "The exemplary person (junzi)",
+          "text": "The ideal of a person made noble by character and learning rather than by birth."
+        },
+        {
+          "term": "Heaven and its mandate",
+          "text": "Confucians look to Heaven (Tian) as the moral order above all; in Confucian political thought, rulers hold power by the Mandate of Heaven, which can be lost through misrule."
+        },
+        {
+          "term": "Human nature",
+          "text": "Mencius taught that human nature is good and needs to be nurtured; Xunzi taught that it inclines to selfishness and must be shaped by ritual and learning."
+        },
+        {
+          "term": "Learning and self-cultivation",
+          "text": "Study of the classics and steady effort to improve oneself are lifelong duties, and the basis of order in the family and the state."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins and founders",
+      "body": "Confucius was born in 551 BCE in the small state of Lu, in today's Shandong province, and died in 479 BCE (commonly cited dates). He lived in an age of war between rival states and looked back to the early Zhou dynasty as a time of order. He worked as a minor official, traveled for years seeking a ruler who would follow his advice, and taught many students. He saw himself as a transmitter of ancient wisdom rather than an innovator (Analects 7.1).\n\nWhat we know of his teaching comes mainly from the Analects, a collection of his sayings and conversations put together by disciples and later followers, probably over several generations after his death. Tradition also credits him with editing the Five Classics; most historians doubt that he did so in the way tradition describes, though he clearly taught from them. His teaching was carried on by Mencius and Xunzi, and from the Han dynasty became the basis of state learning in China."
+    },
+    {
+      "id": "figures",
+      "title": "Teachers and scholars",
+      "points": [
+        {
+          "term": "Confucius (Kongzi)",
+          "text": "The teacher whose sayings fill the Analects; honored in China as the \"First Teacher\"."
+        },
+        {
+          "term": "Yan Hui",
+          "text": "A disciple praised in the Analects for his love of learning; he died young."
+        },
+        {
+          "term": "Zengzi",
+          "text": "A disciple linked by tradition with filial piety and with the Great Learning."
+        },
+        {
+          "term": "Mencius (Mengzi)",
+          "text": "A 4th-century BCE thinker who taught that human nature is good and that a cruel ruler may rightly be overthrown."
+        },
+        {
+          "term": "Xunzi",
+          "text": "A 3rd-century BCE thinker who taught that people become good through ritual, music and learning."
+        },
+        {
+          "term": "Dong Zhongshu",
+          "text": "A Han dynasty scholar (2nd century BCE) who helped make Confucian learning the state's official teaching."
+        },
+        {
+          "term": "Zhu Xi",
+          "text": "A Song dynasty scholar (1130 to 1200) who grouped the Four Books and wrote the commentaries that became the standard for the civil service exams."
+        },
+        {
+          "term": "Wang Yangming",
+          "text": "A Ming dynasty scholar and official (1472 to 1529) who taught the unity of knowledge and action and the innate knowing of the good."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Texts",
+      "body": "The Five Classics are older books that Confucians studied and taught: the Book of Changes (I Ching), the Book of Documents (Shu King), the Book of Poetry (Shih King), the Book of Rites and the Spring and Autumn Annals. In the 12th century Zhu Xi grouped the Four Books as the way into the tradition: the Analects of Confucius, the Mencius, and the Great Learning and the Doctrine of the Mean, two short works taken from the Book of Rites. From 1313 until 1905 the Four Books, with Zhu Xi's commentary, were the core of China's civil service examinations. The Classic of Filial Piety was also widely taught.\n\nMost of our English texts are by James Legge, a Scottish missionary scholar of the 19th century; the Book of Poetry is his selection of religious odes. The Mencius is an AI translation from the Chinese. Our Other Classics shelf also holds Sun Tzu's The Art of War, a classic of military strategy that is not itself a Confucian text.",
+      "shelves": [
+        "four-books",
+        "five-classics",
+        "other-classics"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "551 to 479 BCE",
+          "what": "Life of Confucius (commonly cited dates)."
+        },
+        {
+          "when": "c. 372 to 289 BCE",
+          "what": "Life of Mencius (commonly cited dates)."
+        },
+        {
+          "when": "213 BCE",
+          "what": "The Qin dynasty orders the burning of many books, including Confucian classics, by the traditional account."
+        },
+        {
+          "when": "136 to 124 BCE",
+          "what": "Under Emperor Wu of Han, Confucian classics become the basis of official learning, and an Imperial Academy is founded."
+        },
+        {
+          "when": "11th to 12th century",
+          "what": "Neo-Confucianism develops in the Song dynasty; Zhu Xi (1130 to 1200) groups the Four Books."
+        },
+        {
+          "when": "1313",
+          "what": "The Four Books with Zhu Xi's commentary become the basis of the civil service exams."
+        },
+        {
+          "when": "1392",
+          "what": "The Joseon dynasty in Korea makes Neo-Confucianism its guiding ideology."
+        },
+        {
+          "when": "1905",
+          "what": "China abolishes the civil service examination system."
+        },
+        {
+          "when": "1973 to 1976",
+          "what": "The \"Criticize Lin Biao, Criticize Confucius\" campaign in China attacks Confucian values."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "Confucian ideas live on across East Asia: in respect for parents and elders, ancestral rites, the high value placed on education, and ideals of public service. Confucius's hometown of Qufu in Shandong, with his temple, the Kong family mansion and the family cemetery, is a UNESCO World Heritage Site. Temples to Confucius stand in many Chinese, Korean, Japanese and Vietnamese cities, and in Seoul the Sungkyunkwan holds a twice-yearly ceremony in his honor. Since the 1980s there has been a revival of interest in Confucian learning in mainland China, and scholars abroad have developed Confucian thought in dialogue with Western philosophy."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Ancestral rites",
+          "text": "Families honor their forebears with offerings and remembrance at home altars and graves, as in the Korean jesa."
+        },
+        {
+          "term": "Honoring Confucius",
+          "text": "Ceremonies with music, dance and offerings are held at Confucian temples, especially on his traditional birthday in September."
+        },
+        {
+          "term": "Study",
+          "text": "Reading and reciting the classics, and lifelong learning, as a way to cultivate the self."
+        },
+        {
+          "term": "Rites of life",
+          "text": "Traditional ceremonies for coming of age, marriage, mourning and burial follow Confucian ritual books."
+        },
+        {
+          "term": "Everyday conduct",
+          "text": "Courtesy, loyalty, honesty and proper relations between parents and children, rulers and subjects, spouses, siblings and friends."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Schools and periods",
+      "points": [
+        {
+          "term": "Classical Confucianism",
+          "text": "The teaching of Confucius, Mencius and Xunzi before the unification of China in 221 BCE."
+        },
+        {
+          "term": "Han Confucianism",
+          "text": "The state learning of the Han dynasty, which joined the classics with ideas of yin and yang and the cosmos."
+        },
+        {
+          "term": "Neo-Confucianism",
+          "text": "The renewal from the Song dynasty onward, with the school of principle of Zhu Xi and the school of mind of Wang Yangming."
+        },
+        {
+          "term": "Korean and Japanese Confucianism",
+          "text": "Traditions shaped by scholars such as Yi Hwang (Toegye) in Korea and by schools of the Tokugawa era in Japan."
+        },
+        {
+          "term": "New Confucianism",
+          "text": "A 20th-century movement of scholars who restated Confucian thought for the modern world."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "analects",
+          "book": "analects",
+          "chapter": 1,
+          "verse": "1",
+          "why": "The opening of the Analects: the joy of learning and of friends coming from afar, and the calm of the exemplary person who goes unrecognized."
+        },
+        {
+          "work": "analects",
+          "book": "analects",
+          "chapter": 2,
+          "verse": "4",
+          "why": "Confucius's life in stages: \"At fifteen, I had my mind bent on learning ... At seventy, I could follow what my heart desired, without transgressing what was right.\""
+        },
+        {
+          "work": "analects",
+          "book": "analects",
+          "chapter": 15,
+          "verse": "23",
+          "why": "One word for a whole life, reciprocity: \"What you do not want done to yourself, do not do to others.\""
+        },
+        {
+          "work": "mencius",
+          "book": "mencius",
+          "chapter": 3,
+          "verse": "6",
+          "why": "Mencius 2A.6 (chapter 3 in our numbering): anyone who sees a child about to fall into a well feels alarm and compassion, the sprout of goodness in human nature."
+        },
+        {
+          "work": "great-learning",
+          "book": "great-learning",
+          "chapter": 1,
+          "verse": "4",
+          "why": "From the self to the world: to order the state, first regulate the family; to regulate the family, first cultivate the person."
+        },
+        {
+          "work": "mean",
+          "book": "mean",
+          "chapter": 1,
+          "verse": "1",
+          "why": "\"What Heaven has conferred is called The Nature; an accordance with this nature is called The Path of duty.\""
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "Analects, Book 1",
+      "work": "analects",
+      "book": "analects",
+      "chapter": 1,
+      "why": "Short sayings on learning, friendship, filial piety and character; each book of the Analects can be read in a few minutes."
+    },
+    {
+      "label": "The Great Learning: the classic text",
+      "work": "great-learning",
+      "book": "great-learning",
+      "chapter": 1,
+      "why": "A short outline of the whole Confucian program, from investigating things to bringing peace to the world."
+    },
+    {
+      "label": "Mencius, Gongsun Chou, Part I",
+      "work": "mencius",
+      "book": "mencius",
+      "chapter": 3,
+      "why": "Mencius on courage, on nourishing a steady heart, and on the four sprouts of goodness in every person."
+    }
+  ],
+  "sources": [
+    "Daniel K. Gardner, Confucianism: A Very Short Introduction (Oxford University Press, 2014)",
+    "Xinzhong Yao, An Introduction to Confucianism (Cambridge University Press, 2000)",
+    "Edward Slingerland (trans.), Confucius: Analects (Hackett, 2003)",
+    "Bryan W. Van Norden, Introduction to Classical Chinese Philosophy (Hackett, 2011)",
+    "Encyclopaedia Britannica, \"Confucianism\" (Encyclopaedia Britannica, Inc.)"
+  ]
+}
