@@ -843,7 +843,7 @@ function GroupCard({ g }: { g: MyGroup }) {
                     const level = !simple && m.profile && typeof m.profile === "object" && typeof m.profile.level === "number" ? m.profile.level : null;
                     return (
                       <li key={m.id} className="py-2">
-                        <p className="flex items-baseline justify-between gap-2">
+                        <p className="flex min-w-0 items-baseline justify-between gap-2">
                           {!simple && m.profile && typeof m.profile === "object" ? (
                             // tap a name for that person's scorecard (hub 65b00b23)
                             <button
@@ -866,12 +866,17 @@ function GroupCard({ g }: { g: MyGroup }) {
                               {m.mine ? " (you)" : ""}
                             </span>
                           )}
-                          {/* badges the team gave this member: only ones that verify (src/lib/issued-badges.ts) */}
-                          {m.badges && <BadgeMarks list={m.badges} gid={view.gid} mid={m.id} who={m.name} />}
                           {r && <span className="shrink-0 rounded-full bg-accent-soft px-2 text-[10px] font-semibold text-accent">{r}</span>}
                           {/* names with level only (my brother, hub 9e229ae8); streak, time and totals are in the scorecard */}
                           {level != null && <span className="ml-auto shrink-0 text-xs font-medium tabular-nums text-muted">Lv {level}</span>}
                         </p>
+                        {/* badges the team gave this member (only ones that verify, src/lib/issued-badges.ts): their own
+                            line, wrapping, so labelled chips never push the row off-screen (hub 9e229ae8, reopened) */}
+                        {m.badges && (
+                          <div className="mt-1 flex flex-wrap items-center gap-1 empty:hidden">
+                            <BadgeMarks list={m.badges} gid={view.gid} mid={m.id} who={m.name} max={6} />
+                          </div>
+                        )}
                         {/* my own garland, on this device only (Garland v2; nothing unless Garland is open here) */}
                         {m.mine && <GroupGarlandSlot />}
                         {!simple && shown === m.id && m.profile && (
