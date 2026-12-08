@@ -391,6 +391,15 @@ Sacred-texts.com now turns automated downloads away, so these come from Project 
   web presentation). Checked against the archive.org scan of the 1928 printing; 14 typing slips corrected. Project
   Gutenberg has no Metaphysics, and Wikisource's 1908 first edition is only partly transcribed. Chapter = Book (I–XIV),
   verse = paragraph; Ross's chapter numbers left out.
+- **Star-Names and Their Meanings** (`scripts/import-star-names.ts`, added Dec 8 2026; Library Across, Non-fiction ›
+  Science) — Richard Hinckley Allen (New York: G. E. Stechert, 1899; public domain in the US). Text from Bill Thayer's
+  proofread transcription on LacusCurtius (penelope.uchicago.edu): only its pages marked public domain by his own rule
+  (one asterisk in the address), and only Allen's text: Thayer's notes, comments, pictures, captions and added links
+  are left out. Every paragraph was compared by script with the archive.org scan of the 1899 printing
+  (starnamesandthe00allegoog): 9 of 3,876 matched weakly, all lists of foreign star names the scan's OCR garbles. A few
+  printer's slips stay corrected as Thayer has them. Chapter = one constellation (plus the Introduction, Zodiac, Lunar
+  Mansions, Constellations and Galaxy chapters); verse = paragraph, star heading, poem or epigraph; Allen's footnotes are
+  gathered under "The Author's Notes" at the end of each chapter. Asked for by SkiesAcross, which cites it.
 - **The Quran in Spanish** — Julio Cortés, from the Tanzil Project's translations, which allow
   non-commercial use with credit.
 

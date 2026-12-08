@@ -98,6 +98,7 @@
     { "id": "nicomachean", "name": "Nicomachean Ethics", "versification": "nicomachean" },
     { "id": "metaphysics", "name": "Metaphysics", "versification": "metaphysics" },
     { "id": "cuentos-y-leyendas", "name": "Cuentos y leyendas", "versification": "cuentos-y-leyendas" },
+    { "id": "star-names", "name": "Star-Names and Their Meanings", "versification": "star-names" },
     { "id": "contes-et-legendes", "name": "Contes et légendes", "versification": "contes-et-legendes" },
     { "id": "seneca-morals", "name": "Seneca's Morals", "versification": "seneca-morals" },
     { "id": "montaigne", "name": "Essays of Montaigne", "versification": "montaigne" },
@@ -1563,6 +1564,22 @@
       "sourceUrl": "https://classics.mit.edu/Aristotle/metaphysics.html",
       "licensed": false,
       "versification": "metaphysics"
+    },
+    {
+      "id": "allen-sn",
+      "work": "star-names",
+      "abbr": "Allen",
+      "name": "Star-Names and Their Meanings (Richard Hinckley Allen, 1899)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1899,
+      "translator": "Richard Hinckley Allen (written in English)",
+      "license": "Public Domain",
+      "attribution": "Richard Hinckley Allen, Star-Names and Their Meanings (New York: G. E. Stechert, 1899), public domain in the US; text from Bill Thayer’s proofread transcription on LacusCurtius (its public-domain pages; his own notes, pictures and links left out), checked against the archive.org scan of the 1899 printing. Allen’s footnotes are gathered at the end of each chapter.",
+      "sourceUrl": "https://archive.org/details/starnamesandthe00allegoog",
+      "licensed": false,
+      "versification": "star-names"
     },
     {
       "id": "hills-cano",
