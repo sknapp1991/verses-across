@@ -1,0 +1,9 @@
+{"work":"panchasiddhantika","version":"thibaut-ps","book":"panchasiddhantika","chapter":10,"title":"Lunar Eclipses, according to the Sûrya Siddhânta","verses":[
+{"v":"1","t":"Multiply the true distance of the sun by 90, and divide by 276; the result is to be employed as the divisor of the true distance of the moon multiplied by 36. Deduct the result from 36."},
+{"v":"2","t":"Multiply the remainder by 120, and divide by the true distance of the moon; the corresponding arc is the diameter of the shadow."},
+{"v":"3","t":"Deduct therefrom the square of the latitude, and take the approximate square root. Multiply the latter by 120, and divide by the difference of the motions of sun and moon; the result are the nâḍikâs of the duration of the eclipse."},
+{"v":"4","t":"Calculate therefrom the latitude of the moon at the moment of first contact, and therewith again, in the manner described above, the duration of the eclipse. Repeat this operation again and again, until there is no longer any difference with regard to the duration."},
+{"v":"5","t":"Multiply the difference of the motions of sun and moon by the given nâḍikâs, and divide by sixty. Take the difference of the minutes of that (result) and of the minutes of duration (as calculated above), and further take the latitude of the moon at the given time;"},
+{"v":"6","t":"Deduct the square root of. the sum of the squares of those two quantities from half the sum of the measure, expressed in minutes, etc., of the moon and the shadow. The remainder indicates the part of the moon or the sun which is obscured at the time."},
+{"v":"7","t":"Take (1) half the difference of (the diameters of) the eclipsed and the eclipsing bodies, and (2) the latitude; multiply the square root of the difference of the squares of those two quantities by two and treat it in the manner of the tithi. The result is the time of complete obscuration of the sun and the moon."}
+]}

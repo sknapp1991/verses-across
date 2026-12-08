@@ -140,6 +140,7 @@ check("Islam: Hadith shows its books under the row", flatLayer(layerGroups("isla
 check("Hinduism", groupsOf("hinduism"), [
   ["scripture", ["gita", "upanishads", "rigveda", "samaveda", "yajurveda", "atharvaveda"]],
   ["beyond", ["mahabharata", "ramayana", "puranas", "dharmashastra"]],
+  ["teaching", ["jyotisha"]],
 ]);
 check("Yoga", groupsOf("yoga"), [["scripture", ["yoga-sutras"]], ["teaching", ["hyp"]]]);
 check("Yoga: the teaching layer is one book, shown as the book", soleBook(layerGroups("yoga", rel("yoga").collections)[1].cols), true);

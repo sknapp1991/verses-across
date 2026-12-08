@@ -682,6 +682,43 @@ From Project Gutenberg (read from its mirror).
   ("assez; gras.") is corrected against the 1895 printing (archive.org contesetlgende00guer, page 66).
 - The study guides for these stories on the private learning paths are written by us (not part of either book).
 
+## Jyotisha: Vedic astrology and astronomy (Hinduism › Jyotisha, added Dec 7 2026, `scripts/import-jyotisha.ts`)
+
+All are US public domain (published before 1931; the earliest editions were used, with no later introduction or
+notes). Each was read from the Internet Archive's OCR of a scan, cleaned (running heads, page numbers, line-break
+hyphens, footnote marks), mended word by word against a second OCR of the same printing where one exists, and
+proofread against the page images; the corrections made by hand are the FIXES lists in `scripts/jyotisha/*.ts`. The
+translators' spellings, brackets and diacritics are kept; their notes, commentaries, footnotes, introductions,
+appendices, indexes and figures are left out of the text (the figures are kept aside, not on the site yet). Raw
+downloads are kept private (git-ignored).
+
+- **The Brihat Jataka of Varaha Mihira** — translated by N. Chidambaram Iyer (Madras: Foster Press, 1885);
+  archive.org/details/b2488442x (Wellcome Library copy), checked against brihatjatakavar00iyergoog and wg1079 (other
+  scans of the 1885 printing). The 1905 "second edition, revised and enlarged" (brihatjataka00varaiala, preface by
+  N. Visvanatha Aiyar) was not used. 28 chapters with Iyer's titles; verse = his numbered stanza (stanzas he
+  translates together are one verse running on). His Notes after the stanzas, the appendix and tables are left out;
+  the body-parts table after 5:24 is kept aside as a picture, and the direction numbers printed as a small table in
+  26:16 are typed into the verse. A few plain printer's slips are corrected ("Sceince", "coverd").
+- **Translation of the Sûrya-Siddhânta** — by Ebenezer Burgess, with notes chiefly by W. D. Whitney (Journal of the
+  American Oriental Society, vol. 6, 1860); archive.org/details/jstor-592174 (JSTOR Early Journal Content), checked
+  against the separate 1860 issue (archive.org/details/in.ernet.dli.2015.96668). 14 chapters, 500 verses, with
+  Burgess's chapter titles. Where he breaks a verse for a note ("12. . . .") the halves are joined; a speaker's line
+  opens the verse it introduces; his transliterated Sanskrit in brackets keeps his diacritics. The notes, chapter
+  contents lists, introduction, appendix, figures and index are left out.
+- **The Panchasiddhantika** — the English translation by G. Thibaut and Mahamahopadhyaya Sudhakara Dvivedi
+  (Benares: E. J. Lazarus, 1889); archive.org/details/dli.csl.6388, checked against wg1078. 18 chapters, with
+  Thibaut's titles where he gives one; verse = his numbered stanza. Where he sums up stanzas instead of translating
+  them, his summary stands as printed; stanzas he leaves blank or marks only "?" are absent, and one stanza the scan's
+  OCR lost (IV 13) is typed from the page. His commentary, the introduction,
+  the Sanskrit text and Dvivedi's Sanskrit commentary are left out.
+- **Not added (optional second versions):** Swami Vijnanananda's Brihat Jataka (Allahabad: Pâṇini Office, 1912;
+  b3136259x_0001, in.ernet.dli.2015.102786): the OCR is too rough to proofread (about 21–24% unknown words, with the
+  Sanskrit text and Bhattotpala's commentary interleaved). B. Suryanarain Rao's Brihat Jataka (1919;
+  in.ernet.dli.2015.312667, .406251): both OCRs are Devanagari-script garbage with no usable English text (the 1957
+  reissue would not be public domain anyway). Bapu Deva Sastri's Surya Siddhanta (Benares, 1860; dli.csl.7956, with
+  in.ernet.dli.2015.181816 the 1861 Bibliotheca Indica printing): the OCR runs the printed margin headings into the
+  verse lines and loses most stanza numbers (only about 100 of 500 found on a first pass), so it would need retyping.
+
 ## Matthew Henry's Concise Commentary (hidden study page `/commentary`, added Nov 26 2026, `scripts/build-commentary-mhc.mts`)
 
 - **Concise Commentary on the Whole Bible** — Matthew Henry (1662–1714), the one-volume abridgement of his
