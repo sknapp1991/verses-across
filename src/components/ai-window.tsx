@@ -44,6 +44,7 @@ import { clampDockW } from "@/lib/dock-layout";
 import { toast } from "@/lib/ui-store";
 import { RefLink } from "./ref-link";
 import { EntityLink } from "./entity-link";
+import { openProfileWindow, ProfileWindowHost } from "./profile-window";
 import { useProfileIndex } from "./founder-gate";
 import { claim, entityProfile, firstMentions, newLinker, type ProfileIndex, type ProfileLinker } from "@/lib/profile-match";
 import Link from "next/link";
@@ -620,6 +621,8 @@ export function AiWindow({ dockable = false }: { dockable?: boolean | "page" }) 
           <span className="mt-1 h-1 w-10 rounded-full bg-line" />
         </div>
       )}
+      {/* a profile opened from an answer, in a window over the page (hub 1e7e3859); founders only, like the links */}
+      {profiles && <ProfileWindowHost />}
     </section>
   );
 }
@@ -681,7 +684,7 @@ const Rich = memo(function Rich({ text: raw, preferWork, profiles }: { text: str
       <p key="profiles" className="flex flex-wrap items-center gap-1.5 pt-1 text-xs print:hidden">
         <span className="font-semibold uppercase tracking-wide text-faint">Profiles</span>
         {L.order.map((k) => (
-          <Link key={k} href={L.idx.targets[k].href} className="rounded-full border border-line bg-raised px-2.5 py-0.5 text-ink hover:border-accent hover:text-accent">
+          <Link key={k} href={L.idx.targets[k].href} onClick={(e) => openProfileWindow(e, L.idx.targets[k].href, L.idx.targets[k].name)} className="rounded-full border border-line bg-raised px-2.5 py-0.5 text-ink hover:border-accent hover:text-accent">
             {L.idx.targets[k].name}
           </Link>
         ))}

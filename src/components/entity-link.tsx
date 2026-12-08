@@ -16,6 +16,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useMediaQuery } from "@/lib/settings";
 import { ENTITY } from "@/lib/entities";
+import { openProfileWindow } from "./profile-window";
 
 type Summary = { title: string; description?: string; extract: string; image?: string; url: string; ai?: boolean } | null;
 const cache = new Map<string, Promise<Summary>>();
@@ -218,7 +219,13 @@ export function EntityLink({ title, text, context = "", profile, accent }: { tit
             </p>
             {profile && (
               <p className="mt-1.5 shrink-0 text-xs">
-                <Link href={profile} onClick={hide} className="font-medium text-accent underline underline-offset-2">
+                <Link
+                  href={profile}
+                  onClick={(e) => {
+                    hide();
+                    openProfileWindow(e, profile, data?.title ?? text);
+                  }}
+                  className="font-medium text-accent underline underline-offset-2">
                   Their profile →
                 </Link>
               </p>

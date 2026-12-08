@@ -11,7 +11,7 @@
  * All tools goes to /study-lab, or to the private lab's index on a private page. The private address never appears in
  * a public bundle: founder-gate.tsx loads it after the founder check and hands it down through LabHome.
  */
-import { useContext, useEffect, type ReactNode } from "react";
+import { useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BarPopup, SlimTopBar } from "./article-top-bar";
@@ -25,18 +25,26 @@ import { ARTICLES_CROSS, crossLinksOn } from "@/lib/cross-links";
 import { SITE_SIDE } from "@/lib/site";
 
 /** `extra`: buttons before light/dark (the new Study lab index's badges button). */
+const noop = () => () => {};
+
 export function LabTopBar({ extra }: { extra?: ReactNode } = {}) {
   const privateHome = useContext(LabHome);
   const path = usePathname() ?? "";
+  // shown inside another page's window (Ask AI's profile window, hub 1e7e3859): no bar of its own, and the visit
+  // isn't counted twice (the page around it already counts)
+  const framed = useSyncExternalStore(noop, () => window.self !== window.top, () => false);
   // the public tool you were last in, for the Study lab index's "Continue" (lab-last.ts; public tools only)
-  useEffect(() => noteLabVisit(path), [path]);
+  useEffect(() => {
+    if (window.self === window.top) noteLabVisit(path);
+  }, [path]);
   // time on a lab page counts toward the level, like reading time (my brother, hub b7a80a20; activity.ts)
-  useEffect(() => studyLabOpened(), []);
+  useEffect(() => (window.self === window.top ? studyLabOpened() : undefined), []);
   const home = privateHome ?? "/study-lab";
   // on an index, the other way out: the private index links to the public lab, the public one needs nothing
   const onIndex = path === home;
   const allHref = onIndex ? (privateHome ? "/study-lab" : undefined) : home;
   const allLabel = onIndex ? "Study lab" : "All tools";
+  if (framed) return null;
   return (
     <SlimTopBar
       fallback={onIndex ? "/read" : home}
