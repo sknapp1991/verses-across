@@ -1,0 +1,313 @@
+{
+  "id": "sikhism",
+  "name": "Sikhism",
+  "tagline": "A faith founded by Guru Nanak in Punjab, teaching devotion to one Creator, honest work and sharing with others.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "c. 1500 CE, in Punjab (now divided between India and Pakistan)"
+    },
+    {
+      "label": "Founder",
+      "value": "Guru Nanak (1469 to 1539), followed by nine more Gurus"
+    },
+    {
+      "label": "Scripture",
+      "value": "The Guru Granth Sahib (also called the Adi Granth)"
+    },
+    {
+      "label": "Original languages",
+      "value": "Punjabi and related north Indian languages, written in the Gurmukhi script"
+    },
+    {
+      "label": "Followers today",
+      "value": "About 25 to 30 million (common estimate); 20.8 million in India (Census of India, 2011)"
+    },
+    {
+      "label": "Main regions",
+      "value": "Punjab in India, with large communities in Canada, the UK, the US and Australia"
+    }
+  ],
+  "intro": "Sikhism, called Sikhi by Sikhs, is the faith of the Sikhs (\"disciples\" or \"learners\"). It began with Guru Nanak in Punjab, in northwest India, about 500 years ago, and was shaped by the nine Gurus who followed him.\n\nSikhs believe in one Creator, expressed in the opening words of their scripture, Ik Onkar: \"One Universal Creator\". For Sikhs, God is without form, beyond birth and death, and present in all creation, and the aim of life is to overcome self-centeredness (haumai) and grow close to God by remembering the divine Name, by God's grace, while living an ordinary family and working life.\n\nSikhs sum up the way of life in three duties: remember God (naam japna), earn an honest living (kirat karni) and share with others (vand chakna). Since 1708 Sikhs have honored their scripture, the Guru Granth Sahib, as their living Guru.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "What Sikhs believe",
+      "points": [
+        {
+          "term": "One Creator (Ik Onkar)",
+          "text": "There is one God, the Creator of all, without form or gender, eternal and present in everything."
+        },
+        {
+          "term": "The Name (Naam)",
+          "text": "Remembering and meditating on the divine Name (naam simran) brings a person close to God."
+        },
+        {
+          "term": "Divine order (Hukam)",
+          "text": "All things happen within God's will and order; Sikhs seek to live in harmony with it."
+        },
+        {
+          "term": "Ego (haumai)",
+          "text": "Self-centeredness separates people from God and leads to the five vices: lust, anger, greed, attachment and pride."
+        },
+        {
+          "term": "Grace and liberation",
+          "text": "Sikhs believe that by God's grace (nadar) a person can be freed from the cycle of rebirth (mukti) and united with God."
+        },
+        {
+          "term": "Equality",
+          "text": "All people are equal before God, regardless of caste, gender or religion; the Gurus rejected caste distinctions."
+        },
+        {
+          "term": "Service (seva)",
+          "text": "Selfless service to others, in the community and beyond, is a central expression of faith."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins and founders",
+      "body": "In the Sikh account, Guru Nanak was born in 1469 at Talwandi (now Nankana Sahib, Pakistan). As a young man working at Sultanpur Lodhi, he went to bathe in the river Bein and disappeared for three days. He returned saying \"There is no Hindu, there is no Muslim\", meaning that God sees beyond such labels. He then traveled widely, teaching through hymns, and later founded a community at Kartarpur, where followers worked, prayed and ate together.\n\nBefore he died, Nanak named a successor, beginning a line of ten human Gurus. The tenth, Guru Gobind Singh, founded the Khalsa in 1699 and, before his death in 1708, declared that the scripture would be the Guru from then on. Historians accept the main outline of Nanak's life but note that the janamsakhis, the traditional life stories, were written down later and mix history with devotion. Scholars also discuss how Nanak's teaching relates to the Sant devotional movement of north India; Sikhs understand it as a new revelation."
+    },
+    {
+      "id": "figures",
+      "title": "The Gurus",
+      "points": [
+        {
+          "term": "Guru Nanak (1469 to 1539)",
+          "text": "The founder, whose hymns, including the Japji, open the scripture."
+        },
+        {
+          "term": "Guru Angad (Guru 1539 to 1552)",
+          "text": "Developed the Gurmukhi script, by tradition, and continued the communal kitchen (langar)."
+        },
+        {
+          "term": "Guru Amar Das (Guru 1552 to 1574)",
+          "text": "Organized the growing community and insisted that all visitors eat together in the langar."
+        },
+        {
+          "term": "Guru Ram Das (Guru 1574 to 1581)",
+          "text": "Founded the city of Amritsar."
+        },
+        {
+          "term": "Guru Arjan (Guru 1581 to 1606)",
+          "text": "Compiled the Adi Granth in 1604, built the Harmandir Sahib (Golden Temple), and was executed under the Mughal emperor Jahangir."
+        },
+        {
+          "term": "Guru Hargobind (Guru 1606 to 1644)",
+          "text": "Taught that the Guru holds both spiritual and worldly authority (miri and piri) and built the Akal Takht."
+        },
+        {
+          "term": "Guru Har Rai and Guru Har Krishan",
+          "text": "The seventh Guru (1644 to 1661), known for gentleness and care for the sick, and the eighth (1661 to 1664), who became Guru as a child."
+        },
+        {
+          "term": "Guru Tegh Bahadur (Guru 1664 to 1675)",
+          "text": "The ninth Guru, executed in Delhi on Mughal orders; Sikhs honor him as giving his life for religious freedom."
+        },
+        {
+          "term": "Guru Gobind Singh (Guru 1675 to 1708)",
+          "text": "The tenth Guru, who founded the Khalsa and named the Guru Granth Sahib as the eternal Guru."
+        },
+        {
+          "term": "Guru Granth Sahib",
+          "text": "The scripture itself, honored since 1708 as the living Guru of the Sikhs."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Scripture",
+      "body": "The Guru Granth Sahib is a book of hymns meant to be sung. Its standard printed edition has 1,430 pages, which Sikhs call angs (limbs). It holds the compositions of six Gurus (Nanak, Angad, Amar Das, Ram Das, Arjan and Tegh Bahadur) together with hymns of Hindu and Muslim saints (bhagats) such as Kabir, Ravidas, Namdev and Sheikh Farid, and poets at the Gurus' court (the Bhatts). After the opening prayers, the hymns are arranged by 31 raags (musical measures), then by author.\n\nGuru Arjan compiled the first version, the Adi Granth, in 1604. Guru Gobind Singh added the hymns of Guru Tegh Bahadur, and this final form became the Guru in 1708. Sikhs treat the scripture with the respect due to a living Guru: it is placed on a raised throne under a canopy in every gurdwara. Our pages follow the raags, and each chapter is one ang of the standard edition.",
+      "shelves": [
+        "ggs"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "1469",
+          "what": "Guru Nanak is born at Talwandi, Punjab."
+        },
+        {
+          "when": "c. 1499",
+          "what": "Guru Nanak's experience at the river Bein at Sultanpur Lodhi begins his mission, by tradition."
+        },
+        {
+          "when": "1539",
+          "what": "Guru Nanak dies at Kartarpur; Guru Angad succeeds him."
+        },
+        {
+          "when": "1604",
+          "what": "Guru Arjan installs the Adi Granth in the Harmandir Sahib at Amritsar."
+        },
+        {
+          "when": "1606",
+          "what": "Guru Arjan is executed in Lahore under the Mughal emperor Jahangir."
+        },
+        {
+          "when": "1699",
+          "what": "Guru Gobind Singh founds the Khalsa at Anandpur on the festival of Vaisakhi."
+        },
+        {
+          "when": "1708",
+          "what": "Guru Gobind Singh dies after naming the Guru Granth Sahib as Guru."
+        },
+        {
+          "when": "1799 to 1849",
+          "what": "Maharaja Ranjit Singh's Sikh Empire rules from Lahore, until annexed by the British in 1849."
+        },
+        {
+          "when": "1947",
+          "what": "The Partition of India divides Punjab; most Sikhs in the west move to India."
+        },
+        {
+          "when": "1984",
+          "what": "The Indian army's assault on the Golden Temple complex, and after Prime Minister Indira Gandhi's assassination, mass killings of Sikhs in Delhi and other cities."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "Most Sikhs live in India, above all in the state of Punjab, where they are the majority (about 58 percent in the 2011 census). Many Sikh holy places lie in Pakistan, including Nankana Sahib, Guru Nanak's birthplace, and Kartarpur, where he died. Sikhs began to settle abroad in the late 19th century, and today there are large communities in Canada (about 770,000 in the 2021 census), the United Kingdom (about 520,000 in England and Wales, 2021 census), the United States and Australia, and smaller ones in East Africa and Southeast Asia. The Harmandir Sahib (Golden Temple) in Amritsar is the faith's most important shrine."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Daily prayers (nitnem)",
+          "text": "Set prayers recited morning, evening and night, beginning with Guru Nanak's Japji Sahib at dawn."
+        },
+        {
+          "term": "The gurdwara",
+          "text": "The Sikh place of worship, open to all, where the scripture is read and hymns are sung (kirtan)."
+        },
+        {
+          "term": "Langar",
+          "text": "The free communal kitchen in every gurdwara, where everyone sits and eats together as equals."
+        },
+        {
+          "term": "The Five Ks",
+          "text": "Initiated Sikhs keep uncut hair (kesh), a wooden comb (kangha), a steel bracelet (kara), cotton undershorts (kachera) and a small sword (kirpan). Many Sikh men, and some women, wear a turban."
+        },
+        {
+          "term": "Amrit initiation",
+          "text": "The ceremony by which a Sikh joins the Khalsa, taking on its discipline and code of conduct."
+        },
+        {
+          "term": "Festivals (gurpurbs)",
+          "text": "Celebrations of the Gurus' births and martyrdoms, and Vaisakhi, which marks the founding of the Khalsa."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Branches and groups",
+      "points": [
+        {
+          "term": "Amritdhari (Khalsa)",
+          "text": "Sikhs who have taken Amrit initiation and keep the Five Ks and the Khalsa code."
+        },
+        {
+          "term": "Keshdhari",
+          "text": "Sikhs who keep uncut hair and the outward form but have not been initiated."
+        },
+        {
+          "term": "Sahajdhari",
+          "text": "Sikhs who follow the Gurus' teachings but do not keep uncut hair."
+        },
+        {
+          "term": "Nihangs",
+          "text": "An order of Khalsa Sikhs known for blue robes, tall turbans and traditional martial customs."
+        },
+        {
+          "term": "Namdharis",
+          "text": "A 19th-century reform movement that, unlike most Sikhs, follows a line of living Gurus after Guru Gobind Singh."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "ggs",
+          "book": "opening-banis-japji-so-dar-sohila",
+          "chapter": 1,
+          "verse": "1",
+          "why": "The Mul Mantar (\"root verse\"), the opening statement of the scripture: One Universal Creator, whose Name is Truth."
+        },
+        {
+          "work": "ggs",
+          "book": "opening-banis-japji-so-dar-sohila",
+          "chapter": 1,
+          "verse": "9-10",
+          "why": "From the first stanza of the Japji: how to become truthful? By walking in the way of God's will (Hukam)."
+        },
+        {
+          "work": "ggs",
+          "book": "opening-banis-japji-so-dar-sohila",
+          "chapter": 8,
+          "verse": "33-34",
+          "why": "The closing salok of the Japji: air is the Guru, water the father, earth the mother of all."
+        },
+        {
+          "work": "ggs",
+          "book": "opening-banis-japji-so-dar-sohila",
+          "chapter": 13,
+          "verse": "8-9",
+          "why": "From Guru Nanak's Aarti in Sohila: one Light shines within all."
+        },
+        {
+          "work": "ggs",
+          "book": "raag-kaanraa",
+          "chapter": 6,
+          "verse": "32",
+          "why": "Guru Arjan: \"No one is my enemy, and no one is a stranger. I get along with everyone.\""
+        },
+        {
+          "work": "ggs",
+          "book": "raag-prabhaatee",
+          "chapter": 23,
+          "verse": "44-45",
+          "why": "Bhagat Kabir: all people come from the One Light, \"so who is good, and who is bad?\""
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "Japji Sahib (Ang 1)",
+      "work": "ggs",
+      "book": "opening-banis-japji-so-dar-sohila",
+      "chapter": 1,
+      "why": "Guru Nanak's morning prayer begins here, with the Mul Mantar and the teaching on God's will."
+    },
+    {
+      "label": "Sohila: the Aarti (Ang 13)",
+      "work": "ggs",
+      "book": "opening-banis-japji-so-dar-sohila",
+      "chapter": 13,
+      "why": "Guru Nanak's hymn where the sky is the worship plate and the sun and moon its lamps; part of the bedtime prayer."
+    },
+    {
+      "label": "Kabir in Raag Prabhaatee (Ang 1349)",
+      "work": "ggs",
+      "book": "raag-prabhaatee",
+      "chapter": 23,
+      "why": "Hymns of a non-Sikh saint included by the Gurus, on the one Light in every person."
+    }
+  ],
+  "sources": [
+    "W. Owen Cole and Piara Singh Sambhi, The Sikhs: Their Religious Beliefs and Practices (Sussex Academic Press, 2nd ed. 1995)",
+    "Eleanor Nesbitt, Sikhism: A Very Short Introduction (Oxford University Press, 2nd ed. 2016)",
+    "Pashaura Singh and Louis E. Fenech (eds.), The Oxford Handbook of Sikh Studies (Oxford University Press, 2014)",
+    "W. H. McLeod, Historical Dictionary of Sikhism (Scarecrow Press)",
+    "Encyclopaedia Britannica, \"Sikhism\" (Encyclopaedia Britannica, Inc.)",
+    "Census of India 2011, religion tables (Office of the Registrar General and Census Commissioner, India)"
+  ]
+}

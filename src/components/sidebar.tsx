@@ -19,6 +19,7 @@ import { usePinch } from "./use-gestures";
 import { useReaderState } from "./use-reader-state";
 import { formatStamp, useStudy } from "@/lib/study";
 import { ADV, useMode } from "@/lib/mode";
+import { hasTraditionPage, traditionHref } from "@/lib/tradition-ids";
 import { ProgressGlyph } from "./trophy-icon";
 import { useLevel } from "./progress-panel";
 import { totalUnread, useGroupsUnread } from "@/lib/group-unread";
@@ -581,7 +582,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               const available = r.collections.some((c) => c.items.some((i) => i.status !== "coming-soon"));
               return (
                 <li key={r.id}>
-                  <InfoRow name={r.name}>
+                  <InfoRow name={r.name} slot={hasTraditionPage(r.id) ? <TraditionPageButton id={r.id} name={r.name} onNavigate={onNavigate} /> : undefined}>
                   <TreeButton level={0} open={isOpen(rid)} onClick={() => toggle(rid)} rid={rid}>
                     {/* the tradition's colour and tag (Warm and Calm palettes only, globals.css .trad-tag; not Library Across's shelves) */}
                     {!LIBRARY_SHELVES.has(r.id) && traditionTag(r.id) && (<span data-trad={r.id} className="trad-tag" aria-hidden="true">{traditionTag(r.id)}</span>)}
@@ -731,6 +732,28 @@ function TreeButton({
  * A row with a small (i) beside it (my brother, Dec 6, hub d11fc53d: the notes under shelves and books "clutter the
  * menu by default"): the note shows under the row only when (i) is tapped, and as a tooltip on hover. No note, no (i).
  */
+/**
+ * A tradition's landing page, from its row (my brother, hub 7de366c3): a ring in the tradition's hue that turns and
+ * fills on hover (globals.css .trad-page-btn), opening the page in the main area.
+ */
+function TraditionPageButton({ id, name, onNavigate }: { id: string; name: string; onNavigate?: () => void }) {
+  return (
+    <Link
+      href={traditionHref(id)}
+      onClick={onNavigate}
+      data-trad={id}
+      aria-label={`About ${name}: an overview`}
+      title={`About ${name}`}
+      className="trad-page-btn flex h-11 w-8 shrink-0 items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent"
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden className="trad-page-ring">
+        <circle cx="12" cy="12" r="9.5" fill="none" strokeWidth="2.2" strokeDasharray="44 16" strokeLinecap="round" />
+        <path d="M8 13.2 12 9.6l4 3.6M9.4 12.2V16h5.2v-3.8" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </Link>
+  );
+}
+
 /** A shelf's (i) text: what it is, then any note about this shelf (hub 7de366c3). */
 const aboutOf = (c: { about?: string; note?: string }) => [c.about, c.note].filter(Boolean).join(" ") || undefined;
 

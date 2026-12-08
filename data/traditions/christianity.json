@@ -1,0 +1,317 @@
+{
+  "id": "christianity",
+  "name": "Christianity",
+  "tagline": "A faith centered on Jesus of Nazareth, whom Christians believe is the Son of God and the savior of the world.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "c. 30 CE, in Roman Judea and Galilee"
+    },
+    {
+      "label": "Key figure",
+      "value": "Jesus of Nazareth (born c. 6 to 4 BCE; died c. 30 to 33 CE)"
+    },
+    {
+      "label": "Scripture",
+      "value": "The Bible: the Old Testament and the New Testament"
+    },
+    {
+      "label": "Original languages",
+      "value": "Hebrew and some Aramaic (Old Testament); Greek (New Testament)"
+    },
+    {
+      "label": "Followers today",
+      "value": "About 2.3 billion (Pew, 2020)"
+    },
+    {
+      "label": "Main regions",
+      "value": "Worldwide; largest numbers in sub-Saharan Africa, Latin America, Europe and North America"
+    }
+  ],
+  "intro": "Christianity is the religion of people who follow Jesus of Nazareth, a Jewish teacher of the 1st century CE. Christians call him the Christ (from the Greek for \"anointed one\", the same meaning as the Hebrew \"Messiah\").\n\nChristians believe that God made the world and loves it, that people are cut off from God by sin, and that Jesus came to restore that bond. They believe he died by crucifixion, rose from the dead on the third day, and will come again. Through faith in him and God's grace, Christians hope for forgiveness and eternal life.\n\nThe faith began as a movement within Judaism and soon spread across the Roman Empire. Today it is the largest religion in the world, with many churches that share the Bible and belief in Jesus but differ in worship, leadership and some teachings.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "What Christians believe",
+      "points": [
+        {
+          "term": "One God, the Trinity",
+          "text": "Most Christians believe in one God who exists as three persons: the Father, the Son (Jesus) and the Holy Spirit."
+        },
+        {
+          "term": "Jesus, God made human",
+          "text": "Christians believe Jesus is fully God and fully human: God come among people in a human life (the Incarnation)."
+        },
+        {
+          "term": "Sin and salvation",
+          "text": "Christians believe humans fall short of God's goodness (sin), and that Jesus' death and resurrection open the way to forgiveness, received by faith through God's grace."
+        },
+        {
+          "term": "Resurrection",
+          "text": "Christians believe Jesus rose bodily from the dead, and that the dead will one day be raised."
+        },
+        {
+          "term": "Love of God and neighbor",
+          "text": "Jesus named these two commandments as the greatest, and Christians see them as the heart of the moral life."
+        },
+        {
+          "term": "The Bible",
+          "text": "Christians regard the Bible as inspired by God. Churches differ on how it is read together with church tradition and teaching."
+        },
+        {
+          "term": "The life to come",
+          "text": "Christians believe Jesus will return, that God will judge the world, and that God's kingdom will be made complete."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins and founders",
+      "body": "In the Christian account, Jesus was born in Bethlehem to Mary, grew up in Nazareth, and around age 30 began teaching and healing in Galilee and Judea. He gathered twelve close disciples, taught about the kingdom of God, and was crucified in Jerusalem under the Roman governor Pontius Pilate. His followers proclaimed that he rose from the dead and sent them to share the message with all nations. The apostle Paul carried it to non-Jews across the eastern Mediterranean.\n\nHistorians widely agree that Jesus was a real Jewish teacher from Galilee, that he was baptized by John the Baptist, and that he was crucified under Pilate around 30 to 33 CE. The earliest Christian writings are Paul's letters (c. 50 to 60 CE). Most scholars date the four Gospels to c. 65 to 100 CE. Within about three centuries the faith became legal in the Roman Empire and then its official religion."
+    },
+    {
+      "id": "figures",
+      "title": "Key figures",
+      "points": [
+        {
+          "term": "Jesus of Nazareth",
+          "text": "The central figure of the faith, believed by Christians to be the Son of God, the Messiah and savior."
+        },
+        {
+          "term": "Mary",
+          "text": "The mother of Jesus, honored in all churches and especially venerated in Catholic and Orthodox Christianity."
+        },
+        {
+          "term": "John the Baptist",
+          "text": "A Jewish prophet who baptized Jesus and, in the Gospels, prepared the way for him."
+        },
+        {
+          "term": "Peter",
+          "text": "A fisherman and leading disciple of Jesus; Catholics regard him as the first bishop of Rome."
+        },
+        {
+          "term": "Mary Magdalene",
+          "text": "A follower of Jesus who, in the Gospels, is among the first witnesses of the empty tomb."
+        },
+        {
+          "term": "Paul",
+          "text": "An early Jewish convert and missionary whose letters make up much of the New Testament."
+        },
+        {
+          "term": "Abraham, Moses and the prophets",
+          "text": "Figures of the Hebrew Bible, shared with Judaism, whom Christians read as part of one story leading to Jesus."
+        },
+        {
+          "term": "Augustine of Hippo",
+          "text": "A North African bishop (354 to 430) whose writings, including the Confessions, shaped Western Christian thought."
+        },
+        {
+          "term": "Thomas Aquinas",
+          "text": "A 13th-century Italian friar whose Summa Theologiae is a classic of Catholic theology."
+        },
+        {
+          "term": "Martin Luther",
+          "text": "A German monk and professor (1483 to 1546) whose call for reform in 1517 began the Protestant Reformation."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Scripture",
+      "body": "The Christian Bible has two parts. The Old Testament contains the scriptures of ancient Israel, shared with Judaism. The New Testament has 27 books written in Greek: four Gospels about Jesus, the Acts of the Apostles, letters to early churches, and the Revelation to John. All major churches accept these 27 books (the Ethiopian and Eritrean Orthodox broader canon adds further church-order books); a list matching them first appears in a letter of Athanasius of Alexandria in 367 CE.\n\nChurches differ on the Old Testament. Protestant Bibles have 39 books (66 in all). Catholic Bibles add seven deuterocanonical books, such as Tobit and Sirach (73 in all). Orthodox Bibles add a few more. The Ethiopian and Eritrean Orthodox churches keep the broadest canon, including 1 Enoch and Jubilees. These shelves follow that order, from the shared books to the wider canons.",
+      "shelves": [
+        "ot",
+        "nt",
+        "apocrypha",
+        "ethiopian-ot",
+        "ethiopian-nt"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "c. 6 to 4 BCE",
+          "what": "Birth of Jesus (scholarly estimate; the calendar year 1 was a later miscalculation)."
+        },
+        {
+          "when": "c. 27 to 33 CE",
+          "what": "Ministry and crucifixion of Jesus in Jerusalem; his followers proclaim his resurrection."
+        },
+        {
+          "when": "c. 50 to 60 CE",
+          "what": "Paul writes his letters, the oldest books of the New Testament."
+        },
+        {
+          "when": "c. 65 to 100 CE",
+          "what": "The four Gospels are written (scholarly dating)."
+        },
+        {
+          "when": "313",
+          "what": "The Edict of Milan grants Christians legal toleration across the Roman Empire."
+        },
+        {
+          "when": "325",
+          "what": "The Council of Nicaea produces the first form of the Nicene Creed."
+        },
+        {
+          "when": "380",
+          "what": "Emperor Theodosius I makes Nicene Christianity the official religion of the empire."
+        },
+        {
+          "when": "1054",
+          "what": "The Great Schism divides the Western (Catholic) and Eastern (Orthodox) churches."
+        },
+        {
+          "when": "1517",
+          "what": "Martin Luther's 95 Theses begin the Protestant Reformation."
+        },
+        {
+          "when": "1962 to 1965",
+          "what": "The Second Vatican Council reforms Catholic worship and practice."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "Christianity began in the eastern Mediterranean and became the main religion of Europe, then spread to the Americas, Africa, Asia and Oceania. Countries with very large Christian populations include the United States, Brazil, Mexico, the Philippines, Russia, Nigeria and the Democratic Republic of the Congo. Pew Research found that by 2020 sub-Saharan Africa had overtaken Europe as the region with the most Christians. Ancient churches also continue in Egypt, Ethiopia, Armenia, Syria, Iraq, India and the Holy Land."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Worship",
+          "text": "Christians gather to worship, usually on Sunday, which they keep as the day of the resurrection, with prayer, Bible readings, hymns and preaching."
+        },
+        {
+          "term": "Sacraments",
+          "text": "Rites through which Christians believe God acts. Baptism and the Eucharist (Communion, the Lord's Supper) are the most widely shared; Catholic and Orthodox churches count seven."
+        },
+        {
+          "term": "Prayer",
+          "text": "Personal and shared prayer, including the Lord's Prayer that Jesus taught his disciples."
+        },
+        {
+          "term": "Reading Scripture",
+          "text": "Reading and studying the Bible, alone or together, is central in most churches."
+        },
+        {
+          "term": "The Christian year",
+          "text": "Christmas marks Jesus' birth; Lent, a season of fasting, leads to Easter, which celebrates his resurrection."
+        },
+        {
+          "term": "Service",
+          "text": "Care for the poor, the sick and strangers, following Jesus' teaching, through charity, hospitals and schools."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Branches",
+      "points": [
+        {
+          "term": "Catholic",
+          "text": "The largest church, about half of all Christians, led by the Pope as bishop of Rome."
+        },
+        {
+          "term": "Eastern Orthodox",
+          "text": "A family of self-governing churches, such as the Greek and Russian Orthodox, sharing the faith of the first seven councils."
+        },
+        {
+          "term": "Oriental Orthodox",
+          "text": "Ancient churches including the Coptic, Ethiopian, Eritrean, Armenian and Syriac Orthodox, separated from the others after 451."
+        },
+        {
+          "term": "Protestant",
+          "text": "Churches rooted in the 16th-century Reformation and later movements: Lutheran, Reformed, Anglican, Baptist, Methodist, Pentecostal and many independent churches."
+        },
+        {
+          "term": "Church of the East",
+          "text": "An ancient church of Mesopotamia and Persia that once reached China and India, continued today by the Assyrian Church of the East and related churches."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "bible",
+          "book": "jhn",
+          "chapter": 3,
+          "verse": "16",
+          "why": "Often called the Gospel in one verse: God's love and eternal life through belief in the Son."
+        },
+        {
+          "work": "bible",
+          "book": "mat",
+          "chapter": 22,
+          "verse": "37-40",
+          "why": "Jesus names the two greatest commandments: love God, and love your neighbor as yourself."
+        },
+        {
+          "work": "bible",
+          "book": "mat",
+          "chapter": 5,
+          "verse": "3-10",
+          "why": "The Beatitudes, the opening blessings of the Sermon on the Mount."
+        },
+        {
+          "work": "bible",
+          "book": "mat",
+          "chapter": 6,
+          "verse": "9-13",
+          "why": "The Lord's Prayer, the prayer Jesus taught, said by Christians of every church."
+        },
+        {
+          "work": "bible",
+          "book": "mat",
+          "chapter": 7,
+          "verse": "12",
+          "why": "The Golden Rule: treat others as you would want them to treat you."
+        },
+        {
+          "work": "bible",
+          "book": "1co",
+          "chapter": 13,
+          "verse": "4-7",
+          "why": "Paul's description of love (charity in the KJV), often read at weddings."
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "The Gospel of Mark, chapter 1",
+      "work": "bible",
+      "book": "mrk",
+      "chapter": 1,
+      "why": "The shortest and probably earliest Gospel opens fast: John the Baptist, Jesus' baptism, and the start of his work."
+    },
+    {
+      "label": "The Sermon on the Mount",
+      "work": "bible",
+      "book": "mat",
+      "chapter": 5,
+      "why": "The start of Jesus' best-known teaching: the Beatitudes, salt and light, and love for enemies."
+    },
+    {
+      "label": "Three parables of the lost",
+      "work": "bible",
+      "book": "luk",
+      "chapter": 15,
+      "why": "The lost sheep, the lost coin and the prodigal son: Jesus' picture of God's welcome."
+    }
+  ],
+  "sources": [
+    "Encyclopaedia Britannica, \"Christianity\" (Encyclopaedia Britannica, Inc.)",
+    "Pew Research Center, \"How the Global Religious Landscape Changed From 2010 to 2020\" (2025)",
+    "Diarmaid MacCulloch, A History of Christianity: The First Three Thousand Years (Allen Lane, 2009)",
+    "Linda Woodhead, Christianity: A Very Short Introduction (Oxford University Press, 2nd ed. 2014)",
+    "E. P. Sanders, The Historical Figure of Jesus (Penguin, 1993)",
+    "F. L. Cross and E. A. Livingstone (eds.), The Oxford Dictionary of the Christian Church (Oxford University Press)"
+  ]
+}

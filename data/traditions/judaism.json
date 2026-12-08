@@ -1,0 +1,326 @@
+{
+  "id": "judaism",
+  "name": "Judaism",
+  "tagline": "The religion of the Jewish people, built on a covenant with one God and the study and practice of the Torah.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "In ancient Israel; tradition traces it to Abraham and to Moses at Mount Sinai"
+    },
+    {
+      "label": "Key figures",
+      "value": "Abraham, Moses, and later the rabbis who shaped the Oral Torah"
+    },
+    {
+      "label": "Scripture",
+      "value": "The Tanakh (Hebrew Bible), with the Oral Torah in the Mishnah and Talmud"
+    },
+    {
+      "label": "Original languages",
+      "value": "Hebrew, with some Aramaic"
+    },
+    {
+      "label": "Followers today",
+      "value": "About 14.8 million (Pew, 2020)"
+    },
+    {
+      "label": "Main regions",
+      "value": "Israel and the United States, with smaller communities worldwide"
+    }
+  ],
+  "intro": "Judaism is the religion of the Jewish people. Jews understand themselves as a people in a covenant (brit) with the one God, who made the world, chose Abraham's descendants, freed Israel from slavery in Egypt, and gave them the Torah at Mount Sinai.\n\n\"Torah\" means teaching or instruction. In the narrow sense it is the Five Books of Moses; in the wide sense it is the whole body of Jewish teaching, written and oral. Jewish life centers on living by God's commandments (mitzvot), studying Torah, prayer, and keeping the Sabbath and festivals, in the home as much as in the synagogue.\n\nJudaism is both a faith and a people. Someone is Jewish by birth to a Jewish mother (or, in some movements, a Jewish father) or by conversion. Jews hold a wide range of views and practices, from strictly observant to secular.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "What Jews believe",
+      "points": [
+        {
+          "term": "One God",
+          "text": "Jews believe in one God, creator of all, who cannot be divided or pictured. The Shema (\"Hear, O Israel\") states this daily."
+        },
+        {
+          "term": "Covenant",
+          "text": "God made a lasting covenant with Abraham and with Israel at Sinai, giving the Jewish people a special task and responsibility."
+        },
+        {
+          "term": "Torah, written and oral",
+          "text": "Jews believe God gave the Written Torah and, in rabbinic teaching, an Oral Torah that explains it, later recorded in the Mishnah and Talmud."
+        },
+        {
+          "term": "Commandments (mitzvot)",
+          "text": "Rabbinic tradition counts 613 commandments in the Torah, covering worship, ethics, food, family and justice."
+        },
+        {
+          "term": "Repentance (teshuvah)",
+          "text": "People can turn back to God and repair wrongs at any time; the High Holy Days focus on this."
+        },
+        {
+          "term": "Justice and kindness",
+          "text": "Acts of loving-kindness (chesed), charity (tzedakah) and pursuing justice are central duties."
+        },
+        {
+          "term": "Messiah and the world to come",
+          "text": "Traditional Judaism looks for a future Messiah and an age of peace. Modern movements interpret this in different ways."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins and founders",
+      "body": "In the Jewish account, God called Abraham to leave his home and go to the land of Canaan, promising that his descendants would become a great nation. Generations later, Moses led the Israelites out of slavery in Egypt, and at Mount Sinai God gave them the Torah. They settled in the land of Israel, where later kings built the Temple in Jerusalem and prophets called the people back to the covenant.\n\nHistorians see Israel's religion taking shape in Canaan in the Iron Age (from c. 1200 BCE), with belief in one God developing and sharpening over centuries. Most scholars think the Torah reached its final form around the 5th century BCE, after the Babylonian exile. When Rome destroyed the Second Temple in 70 CE, the rabbis rebuilt Jewish life around study, prayer and the synagogue. This rabbinic Judaism is the basis of nearly all Jewish practice today."
+    },
+    {
+      "id": "figures",
+      "title": "Patriarchs, prophets and sages",
+      "points": [
+        {
+          "term": "Abraham and Sarah",
+          "text": "The first patriarch and matriarch, with whom God made the covenant."
+        },
+        {
+          "term": "Moses",
+          "text": "The leader of the Exodus and the greatest prophet in Jewish tradition, through whom the Torah was given."
+        },
+        {
+          "term": "David",
+          "text": "The second king of Israel, who made Jerusalem his capital; tradition credits him with many of the Psalms."
+        },
+        {
+          "term": "Isaiah, Jeremiah and the prophets",
+          "text": "Messengers who called Israel to justice and faithfulness and spoke of hope after disaster."
+        },
+        {
+          "term": "Ezra",
+          "text": "A priest and scribe who, in the Bible's account, read the Torah publicly and renewed it as the law of the returned exiles (5th century BCE)."
+        },
+        {
+          "term": "Hillel",
+          "text": "A leading sage of the 1st century BCE, remembered for patience and for summing up the Torah as not doing to others what is hateful to you."
+        },
+        {
+          "term": "Rabbi Akiva",
+          "text": "A great sage and teacher of the early 2nd century CE, martyred under Roman rule."
+        },
+        {
+          "term": "Judah ha-Nasi",
+          "text": "The head of the Jewish community in the land of Israel who compiled the Mishnah around 200 CE."
+        },
+        {
+          "term": "Rashi",
+          "text": "A French rabbi (1040 to 1105) whose commentaries on the Bible and Talmud are still the first a student reads."
+        },
+        {
+          "term": "Maimonides",
+          "text": "A rabbi, philosopher and physician (1138 to 1204) who wrote a great law code and the Guide for the Perplexed."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Scripture",
+      "body": "The Hebrew Bible is called the Tanakh, an acronym of its three parts: Torah (Teaching, the Five Books of Moses), Nevi'im (Prophets) and Ketuvim (Writings). Jews count 24 books; they are the same texts as the 39 books of the Protestant Old Testament, counted and ordered differently. The Torah is read aloud from a handwritten scroll in the synagogue over the course of a year.\n\nThe Oral Torah was written down later. The Mishnah (c. 200 CE) sets out Jewish law in six orders. The Talmud adds the Gemara, centuries of rabbinic discussion of the Mishnah; the Jerusalem Talmud was completed c. 400 CE and the larger Babylonian Talmud c. 500 to 600 CE. The Babylonian Talmud became the main text of Jewish study.",
+      "shelves": [
+        "torah",
+        "neviim",
+        "ketuvim",
+        "mishnah-zeraim",
+        "mishnah-moed",
+        "mishnah-nashim",
+        "mishnah-nezikin",
+        "mishnah-kodashim",
+        "mishnah-tahorot",
+        "talmud-zeraim",
+        "talmud-moed",
+        "talmud-nashim",
+        "talmud-nezikin",
+        "talmud-kodashim",
+        "talmud-tahorot"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "c. 1200 to 1000 BCE",
+          "what": "Israelite tribes emerge in Canaan (historians' view; tradition places Abraham and Moses earlier)."
+        },
+        {
+          "when": "c. 10th century BCE",
+          "what": "Kingdom of David and Solomon; Solomon builds the First Temple in Jerusalem, in the biblical account."
+        },
+        {
+          "when": "586 BCE",
+          "what": "The Babylonians destroy Jerusalem and the First Temple; many Judeans are exiled to Babylon."
+        },
+        {
+          "when": "c. 516 BCE",
+          "what": "The Second Temple is completed after the return from exile under Persian rule."
+        },
+        {
+          "when": "70 CE",
+          "what": "The Romans destroy the Second Temple; rabbinic Judaism grows in its place."
+        },
+        {
+          "when": "c. 200 CE",
+          "what": "Judah ha-Nasi compiles the Mishnah."
+        },
+        {
+          "when": "c. 500 to 600 CE",
+          "what": "The Babylonian Talmud is completed."
+        },
+        {
+          "when": "1492",
+          "what": "The Jews are expelled from Spain; Sephardic communities spread across the Mediterranean."
+        },
+        {
+          "when": "1933 to 1945",
+          "what": "The Holocaust: Nazi Germany and its collaborators murder about six million Jews."
+        },
+        {
+          "when": "1948",
+          "what": "The State of Israel is founded."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "Most of the world's Jews live in two countries, Israel and the United States. Other sizable communities are in France, Canada, the United Kingdom, Argentina, Russia, Germany and Australia. For most of the last two thousand years Jews lived in a diaspora (dispersion) across the Middle East, North Africa and Europe, which gave rise to different heritages: Ashkenazi (Central and Eastern Europe), Sephardi (Spain and Portugal, then the Mediterranean) and Mizrahi (the Middle East and North Africa). Jerusalem remains the spiritual center of Jewish prayer."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Shabbat",
+          "text": "From Friday sunset to Saturday nightfall Jews rest from work, with candles, blessings, family meals and synagogue prayer."
+        },
+        {
+          "term": "Prayer",
+          "text": "Traditional Jews pray three times a day, ideally with a minyan (a quorum of ten), and recite the Shema morning and evening."
+        },
+        {
+          "term": "Torah study",
+          "text": "Learning Torah, Mishnah and Talmud is itself a form of worship, often done in pairs or groups."
+        },
+        {
+          "term": "Kashrut",
+          "text": "Dietary laws, for example no pork or shellfish and no mixing meat with dairy."
+        },
+        {
+          "term": "Festivals",
+          "text": "Passover (the Exodus), Shavuot (the giving of the Torah), Sukkot (the wilderness journey), Rosh Hashanah (the new year) and Yom Kippur (the Day of Atonement)."
+        },
+        {
+          "term": "Life cycle",
+          "text": "Circumcision for baby boys (brit milah), bar and bat mitzvah at coming of age, the wedding canopy, and set customs of mourning."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Branches",
+      "points": [
+        {
+          "term": "Orthodox",
+          "text": "Holds that the Written and Oral Torah were given by God and keeps Jewish law in full; includes Modern Orthodox and Haredi (ultra-Orthodox) communities."
+        },
+        {
+          "term": "Conservative (Masorti)",
+          "text": "Sees Jewish law as binding but developing over history; founded in the 19th and 20th centuries."
+        },
+        {
+          "term": "Reform (Progressive)",
+          "text": "Began in 19th-century Germany; treats ethics as central and individual choice in practice as legitimate."
+        },
+        {
+          "term": "Reconstructionist",
+          "text": "A 20th-century American movement that sees Judaism as the evolving civilization of the Jewish people."
+        },
+        {
+          "term": "Ashkenazi, Sephardi and Mizrahi",
+          "text": "These are heritages with their own customs and prayer styles, not denominations; each includes people of every movement."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "tanakh",
+          "book": "gen",
+          "chapter": 1,
+          "verse": "1-3",
+          "why": "The opening of the Torah: God creates heaven and earth and calls light into being."
+        },
+        {
+          "work": "tanakh",
+          "book": "deu",
+          "chapter": 6,
+          "verse": "4-9",
+          "why": "The Shema, Judaism's central statement of faith in one God, recited morning and evening."
+        },
+        {
+          "work": "tanakh",
+          "book": "exo",
+          "chapter": 20,
+          "verse": "2-14",
+          "why": "The Ten Commandments as given at Sinai (Hebrew verse numbers; English Bibles number them 20:2-17)."
+        },
+        {
+          "work": "tanakh",
+          "book": "lev",
+          "chapter": 19,
+          "verse": "18",
+          "why": "\"Love thy neighbour as thyself\", which Rabbi Akiva called a great principle of the Torah."
+        },
+        {
+          "work": "tanakh",
+          "book": "mic",
+          "chapter": 6,
+          "verse": "8",
+          "why": "The prophet's summary of what God asks: do justly, love mercy, walk humbly."
+        },
+        {
+          "work": "mishnah",
+          "book": "pirkei-avot",
+          "chapter": 1,
+          "verse": "14",
+          "why": "Hillel's famous questions: \"If I am not for myself, who is for me? ... And if not now, when?\""
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "Genesis 1: Creation",
+      "work": "tanakh",
+      "book": "gen",
+      "chapter": 1,
+      "why": "The first chapter of the Torah, the start of the story Jews read through every year."
+    },
+    {
+      "label": "Deuteronomy 6: the Shema",
+      "work": "tanakh",
+      "book": "deu",
+      "chapter": 6,
+      "why": "Moses teaches the Shema and the command to pass these words on to one's children."
+    },
+    {
+      "label": "Pirkei Avot 1: Ethics of the Fathers",
+      "work": "mishnah",
+      "book": "pirkei-avot",
+      "chapter": 1,
+      "why": "Short sayings of the early sages, from Moses at Sinai through Hillel and Shammai and their successors; the easiest way into the Mishnah."
+    }
+  ],
+  "sources": [
+    "Encyclopaedia Britannica, \"Judaism\" (Encyclopaedia Britannica, Inc.)",
+    "Pew Research Center, \"How the Global Religious Landscape Changed From 2010 to 2020\" (2025)",
+    "Nicholas de Lange, An Introduction to Judaism (Cambridge University Press, 2nd ed. 2010)",
+    "Norman Solomon, Judaism: A Very Short Introduction (Oxford University Press, 2nd ed. 2014)",
+    "Adele Berlin (ed.), The Oxford Dictionary of the Jewish Religion (Oxford University Press, 2nd ed. 2011)"
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "id": "buddhism",
+  "name": "Buddhism",
+  "tagline": "A path of teaching and practice from the Buddha that aims to end suffering through ethics, meditation and wisdom.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "c. 5th century BCE, in the Ganges plain of northeast India"
+    },
+    {
+      "label": "Founder",
+      "value": "Siddhartha Gautama, the Buddha (commonly cited dates c. 563 to 483 BCE; many scholars c. 480 to 400 BCE)"
+    },
+    {
+      "label": "Scripture",
+      "value": "The Pali Canon (Tipitaka); the Mahayana sutras; the Chinese and Tibetan canons"
+    },
+    {
+      "label": "Original languages",
+      "value": "Pali and Sanskrit, with large canons in Chinese and Tibetan"
+    },
+    {
+      "label": "Followers today",
+      "value": "About 324 million (Pew, 2020)"
+    },
+    {
+      "label": "Main regions",
+      "value": "East, Southeast and South Asia, with growing communities worldwide"
+    }
+  ],
+  "intro": "Buddhism follows the teaching (Dhamma in Pali, Dharma in Sanskrit) of Siddhartha Gautama, known as the Buddha, \"the awakened one\". Buddhists do not see him as a creator god; he is honored as one who awakened to the way out of suffering and taught it to others.\n\nAt its center are the Four Noble Truths: life involves suffering (dukkha); suffering arises from craving; suffering can end; and there is a path to its end, the Noble Eightfold Path. That path joins ethical conduct, meditation and wisdom. Its goal is nirvana (nibbana), the end of craving and of the cycle of rebirth.\n\nBuddhists take refuge in the Three Jewels: the Buddha, the Dharma (his teaching) and the Sangha (the community of practitioners). Over 2,500 years the tradition has taken many forms, from the forest monasteries of Sri Lanka and Thailand to Zen in Japan and the lamas of Tibet.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "What Buddhists believe",
+      "points": [
+        {
+          "term": "The Four Noble Truths",
+          "text": "Suffering; its origin in craving; its cessation; and the path that leads to its cessation."
+        },
+        {
+          "term": "The Middle Way",
+          "text": "The Buddha taught a path between indulgence in pleasure and harsh self-denial: the Noble Eightfold Path of right view, intention, speech, action, livelihood, effort, mindfulness and concentration."
+        },
+        {
+          "term": "Three marks of existence",
+          "text": "All conditioned things are impermanent (anicca), unsatisfying (dukkha), and not a lasting self (anatta)."
+        },
+        {
+          "term": "Karma and rebirth",
+          "text": "Intentional actions have results, shaping future experience in this life and in rebirths."
+        },
+        {
+          "term": "Dependent origination",
+          "text": "Everything arises in dependence on conditions; seeing this clearly breaks the chain that leads to suffering."
+        },
+        {
+          "term": "Nirvana",
+          "text": "The goal: the \"blowing out\" of greed, hatred and delusion, and freedom from the cycle of birth and death (samsara)."
+        },
+        {
+          "term": "Compassion",
+          "text": "Loving-kindness and compassion for all beings are central; in Mahayana Buddhism the bodhisattva vows to awaken for the sake of all."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins and founders",
+      "body": "In the Buddhist account, Siddhartha Gautama was born a prince of the Shakya clan at Lumbini, in today's Nepal. At 29, troubled by old age, sickness and death, he left home to seek liberation. After years of meditation and severe austerities, he chose a middle way and attained awakening (bodhi) while meditating under a tree at Bodh Gaya, aged 35. He gave his first teaching in the deer park at Sarnath, near Varanasi, then taught for 45 years and died at Kushinagar at the age of 80.\n\nHistorians accept that the Buddha was a real teacher in northeast India, but his dates are uncertain: the traditional reckoning places his death around 483 BCE, while many scholars now place it around 400 BCE. His teachings were passed down orally for centuries; the Pali Canon was first written down in Sri Lanka in the 1st century BCE. The Mahayana sutras appear from around the 1st century BCE onward; Mahayana Buddhists understand them as the Buddha's word."
+    },
+    {
+      "id": "figures",
+      "title": "The Buddha and key figures",
+      "points": [
+        {
+          "term": "Siddhartha Gautama, the Buddha",
+          "text": "The founder, also called Shakyamuni, \"sage of the Shakyas\"."
+        },
+        {
+          "term": "Kondanna",
+          "text": "One of the Buddha's first five disciples and the first to understand his teaching, at the first sermon."
+        },
+        {
+          "term": "Sariputta and Moggallana",
+          "text": "The Buddha's two chief disciples, known for wisdom and for meditative powers."
+        },
+        {
+          "term": "Ananda",
+          "text": "The Buddha's cousin and attendant, who by tradition recited the discourses after the Buddha's death."
+        },
+        {
+          "term": "Mahapajapati Gotami",
+          "text": "The Buddha's aunt and foster mother, the first Buddhist nun."
+        },
+        {
+          "term": "Ashoka",
+          "text": "An Indian emperor of the 3rd century BCE who supported Buddhism and helped spread it beyond India."
+        },
+        {
+          "term": "Nagarjuna",
+          "text": "An Indian philosopher (c. 2nd century CE) who founded the Madhyamaka (Middle Way) school of Mahayana thought."
+        },
+        {
+          "term": "Buddhaghosa",
+          "text": "A 5th-century scholar in Sri Lanka whose commentaries shaped Theravada Buddhism."
+        },
+        {
+          "term": "Avalokiteshvara",
+          "text": "In Mahayana Buddhism, the bodhisattva of compassion, known as Guanyin in China and Chenrezig in Tibet."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Scripture",
+      "body": "The Pali Canon, kept by Theravada Buddhists, is called the Tipitaka, \"three baskets\": the Vinaya (rules for monks and nuns), the Suttas (the Buddha's discourses, in five collections) and the Abhidhamma (systematic analysis of mind and matter). The Dhammapada, a short collection of 423 verses, and the Jataka tales of the Buddha's past lives belong to the Minor Collection of the Suttas.\n\nMahayana Buddhists also revere sutras such as the Lotus Sutra, the Diamond Sutra and the Heart Sutra, first composed in Indian languages and preserved mainly in Chinese and Tibetan. The Chinese canon and the Tibetan Kangyur and Tengyur are large collections that include these texts alongside early discourses and commentaries. On our Jataka shelf, the stories come from the later commentary built around the canonical verses.",
+      "shelves": [
+        "dhammapada",
+        "sutta-dn-mn",
+        "sutta-sn",
+        "sutta-an",
+        "sutta-kn",
+        "vinaya",
+        "abhidhamma",
+        "jataka-tales",
+        "mahayana"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "c. 5th century BCE",
+          "what": "The life of the Buddha (commonly cited dates c. 563 to 483 BCE; many scholars place his death c. 400 BCE)."
+        },
+        {
+          "when": "Soon after the Buddha's death",
+          "what": "The First Council at Rajagaha recites his teachings and rules, by tradition."
+        },
+        {
+          "when": "c. 268 to 232 BCE",
+          "what": "Reign of the emperor Ashoka, who supports Buddhism and sends missions abroad."
+        },
+        {
+          "when": "3rd century BCE",
+          "what": "Buddhism reaches Sri Lanka, by tradition through Ashoka's son Mahinda."
+        },
+        {
+          "when": "1st century BCE",
+          "what": "The Pali Canon is written down in Sri Lanka; early Mahayana sutras begin to appear."
+        },
+        {
+          "when": "c. 1st century CE",
+          "what": "Buddhism reaches China along the trade routes of Central Asia."
+        },
+        {
+          "when": "6th century",
+          "what": "Buddhism reaches Japan from Korea (traditionally 538 or 552)."
+        },
+        {
+          "when": "7th to 8th century",
+          "what": "Buddhism takes root in Tibet."
+        },
+        {
+          "when": "c. 1200",
+          "what": "Buddhism declines in India; the great monastic university of Nalanda is sacked."
+        },
+        {
+          "when": "1956",
+          "what": "B. R. Ambedkar and hundreds of thousands of followers convert to Buddhism in Nagpur, India."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "Buddhism began in northeast India and spread across Asia. Theravada Buddhism is the main religion of Sri Lanka, Myanmar, Thailand, Laos and Cambodia. Mahayana forms are found in China, Taiwan, Vietnam, Korea and Japan, and Vajrayana in Tibet, Bhutan, Mongolia and the Himalayan regions of Nepal and India. China has the largest number of Buddhists, though counts there are hard to make because many people mix Buddhist practice with other traditions. Since the 19th century Buddhism has also grown in Europe, North America and Australia, through Asian immigrant communities and Western converts."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Refuge",
+          "text": "Buddhists formally take refuge in the Buddha, the Dharma and the Sangha, often by reciting a set formula."
+        },
+        {
+          "term": "The Five Precepts",
+          "text": "Lay Buddhists undertake to refrain from killing, stealing, sexual misconduct, false speech and intoxicants."
+        },
+        {
+          "term": "Meditation",
+          "text": "Practices to calm the mind (samatha) and to see clearly (vipassana, insight), including mindfulness and loving-kindness meditation."
+        },
+        {
+          "term": "Generosity",
+          "text": "Giving (dana), especially supporting monks and nuns with food and needs, is a basic practice that makes merit."
+        },
+        {
+          "term": "Monastic life",
+          "text": "Monks and nuns follow the Vinaya rules and preserve and teach the Dharma; in some countries many young men ordain for a short time."
+        },
+        {
+          "term": "Devotion and festivals",
+          "text": "Chanting, offerings at shrines and stupas, pilgrimage to the Buddha's sites, and festivals such as Vesak, marking his birth, awakening and death."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Branches",
+      "points": [
+        {
+          "term": "Theravada",
+          "text": "\"The way of the elders\", based on the Pali Canon; centered on the monastic community in Sri Lanka and mainland Southeast Asia."
+        },
+        {
+          "term": "Mahayana",
+          "text": "\"The great vehicle\", which honors the bodhisattva ideal and the Mahayana sutras; the largest branch, in East Asia and Vietnam."
+        },
+        {
+          "term": "Zen (Chan) and Pure Land",
+          "text": "Two major Mahayana schools of East Asia: Zen stresses meditation and direct insight; Pure Land stresses faith in the Buddha Amitabha."
+        },
+        {
+          "term": "Vajrayana",
+          "text": "\"The diamond vehicle\", developing within Mahayana, using tantric practice, mantras and teachers (lamas); the main form in Tibet and Mongolia."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "dhammapada",
+          "book": "dhp",
+          "chapter": 1,
+          "verse": "1-2",
+          "why": "The opening pair: the mind (intention) leads, and suffering or happiness follows from it."
+        },
+        {
+          "work": "dhammapada",
+          "book": "dhp",
+          "chapter": 1,
+          "verse": "5",
+          "why": "Hatred is never ended by hatred, only by love: \"an ancient teaching\"."
+        },
+        {
+          "work": "dhammapada",
+          "book": "dhp",
+          "chapter": 14,
+          "verse": "183",
+          "why": "A summary of the teaching of all Buddhas: avoid evil, do good, purify the mind."
+        },
+        {
+          "work": "tipitaka",
+          "book": "sn56",
+          "chapter": 11,
+          "verse": "2-8",
+          "why": "From the first sermon: the Middle Way, the Eightfold Path and the Four Noble Truths."
+        },
+        {
+          "work": "tipitaka",
+          "book": "kp",
+          "chapter": 9,
+          "verse": "7-8",
+          "why": "From the Metta Sutta: love for all beings like a mother's love for her only child."
+        },
+        {
+          "work": "diamond-sutra",
+          "book": "diamond-sutra",
+          "chapter": 32,
+          "verse": "2",
+          "why": "The Diamond Sutra's closing image: all phenomena are like a dream, a bubble, dew or a lightning flash."
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "Dhammapada, Chapter 1: Pairs",
+      "work": "dhammapada",
+      "book": "dhp",
+      "chapter": 1,
+      "why": "Twenty short verses that set out the Buddha's ethics in paired sayings; one of the best-known Buddhist texts."
+    },
+    {
+      "label": "The first sermon",
+      "work": "tipitaka",
+      "book": "sn56",
+      "chapter": 11,
+      "why": "\"Rolling Forth the Wheel of Dhamma\": the Buddha's first teaching on the Four Noble Truths."
+    },
+    {
+      "label": "The Discourse on Love (Metta Sutta)",
+      "work": "tipitaka",
+      "book": "kp",
+      "chapter": 9,
+      "why": "Ten verses on loving-kindness, chanted daily in many Buddhist countries."
+    }
+  ],
+  "sources": [
+    "Rupert Gethin, The Foundations of Buddhism (Oxford University Press, 1998)",
+    "Peter Harvey, An Introduction to Buddhism: Teachings, History and Practices (Cambridge University Press, 2nd ed. 2013)",
+    "Damien Keown, Buddhism: A Very Short Introduction (Oxford University Press, 2nd ed. 2013)",
+    "Richard Gombrich, Theravada Buddhism: A Social History from Ancient Benares to Modern Colombo (Routledge, 2nd ed. 2006)",
+    "Pew Research Center, \"How the Global Religious Landscape Changed From 2010 to 2020\" (2025)",
+    "Encyclopaedia Britannica, \"Buddhism\" (Encyclopaedia Britannica, Inc.)"
+  ]
+}

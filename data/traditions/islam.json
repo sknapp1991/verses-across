@@ -1,0 +1,306 @@
+{
+  "id": "islam",
+  "name": "Islam",
+  "tagline": "The faith of Muslims, who worship one God (Allah) and follow the Quran and the example of the Prophet Muhammad.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "610 CE in Mecca, Arabia, with the first revelation to Muhammad (traditional date)"
+    },
+    {
+      "label": "Key figure",
+      "value": "The Prophet Muhammad (c. 570 to 632 CE)"
+    },
+    {
+      "label": "Scripture",
+      "value": "The Quran, with the hadith (reports of the Prophet's words and deeds)"
+    },
+    {
+      "label": "Original language",
+      "value": "Arabic"
+    },
+    {
+      "label": "Followers today",
+      "value": "About 2.0 billion (Pew, 2020)"
+    },
+    {
+      "label": "Main regions",
+      "value": "The Middle East and North Africa, South and Southeast Asia, Central Asia and much of Africa"
+    }
+  ],
+  "intro": "Islam is the religion of Muslims. The Arabic word islam means \"submission\" or \"surrender\" to God, and a Muslim is \"one who submits\". Muslims call God Allah, the Arabic word for God, also used by Arabic-speaking Christians and Jews.\n\nMuslims believe that God is one and has no partner, and that he sent prophets to every people, beginning with Adam and including Noah, Abraham, Moses and Jesus. They believe Muhammad was the last of these prophets and that the Quran, revealed to him over about 23 years, is God's own word.\n\nIslam is a whole way of life as well as a belief. Its core duties, known as the Five Pillars, are bearing witness to the faith, prayer, giving to those in need, fasting in Ramadan, and pilgrimage to Mecca. Muslim law and ethics (sharia) draw on the Quran and the Prophet's example (the Sunnah).",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "What Muslims believe",
+      "points": [
+        {
+          "term": "Oneness of God (tawhid)",
+          "text": "God is one, unique and without partner or equal. This is the center of Muslim faith."
+        },
+        {
+          "term": "Prophets",
+          "text": "God sent many prophets with the same core message. Muslims believe Muhammad is the final prophet, the \"seal of the prophets\"."
+        },
+        {
+          "term": "Revealed books",
+          "text": "God gave scriptures to earlier prophets, including the Torah and the Gospel. Muslims believe the Quran is the final, preserved revelation."
+        },
+        {
+          "term": "Angels",
+          "text": "God created angels as his messengers and servants. The angel Gabriel (Jibril) brought the Quran to Muhammad."
+        },
+        {
+          "term": "The Day of Judgment",
+          "text": "All people will be raised and judged by God for their deeds, leading to paradise or hell, under God's justice and mercy."
+        },
+        {
+          "term": "God's decree (qadar)",
+          "text": "Muslims believe nothing happens outside God's knowledge and will, while people remain responsible for their choices."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins and founders",
+      "body": "In the Muslim account, Muhammad was born in Mecca around 570 CE and orphaned young. In 610, while praying in a cave on Mount Hira, he received the first revelation through the angel Gabriel, who told him to \"Read\" (or \"Recite\"). He preached in Mecca that there is one God and called people away from idol worship, and met strong opposition. In 622 he and his followers moved to Medina; this migration, the Hijra, marks the first year of the Islamic calendar. Muhammad led the community in Medina, returned to Mecca in 630, and died in 632.\n\nMuslims see Islam not as a new religion but as the original faith of Abraham and all the prophets, restored and completed. Muslim tradition holds that the Quran was gathered into a single standard text under the caliph Uthman around 650 CE. Most historians also date the Quran's text to the 7th century, while studying in detail how the written text and its readings were transmitted."
+    },
+    {
+      "id": "figures",
+      "title": "Prophets and key figures",
+      "points": [
+        {
+          "term": "Muhammad",
+          "text": "The final prophet in Islam, who received the Quran and whose example (Sunnah) guides Muslim life."
+        },
+        {
+          "term": "Abraham (Ibrahim)",
+          "text": "Honored as a model of pure faith in one God; with his son Ishmael he built the Kaaba in Mecca, in Muslim tradition."
+        },
+        {
+          "term": "Moses (Musa)",
+          "text": "The prophet mentioned most often by name in the Quran, who brought the Torah."
+        },
+        {
+          "term": "Jesus (Isa)",
+          "text": "A great prophet and the Messiah in Islam, born of the virgin Mary; Muslims do not regard him as God or the son of God."
+        },
+        {
+          "term": "Mary (Maryam)",
+          "text": "The mother of Jesus, the only woman named in the Quran; chapter 19 bears her name."
+        },
+        {
+          "term": "Khadijah",
+          "text": "Muhammad's first wife and the first person to accept his message."
+        },
+        {
+          "term": "Abu Bakr",
+          "text": "Muhammad's close companion and the first caliph (632 to 634)."
+        },
+        {
+          "term": "Umar",
+          "text": "The second caliph (634 to 644), under whom the Muslim state expanded rapidly."
+        },
+        {
+          "term": "Ali ibn Abi Talib",
+          "text": "Muhammad's cousin and son-in-law, the fourth caliph for Sunnis and the first Imam for Shia Muslims."
+        },
+        {
+          "term": "Aisha",
+          "text": "A wife of Muhammad and a major source of hadith and early religious knowledge."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Scripture",
+      "body": "The Quran (\"recitation\") has 114 chapters called surahs, made up of verses called ayahs (6,236 in the standard count). After the short opening surah, al-Fatiha, the surahs are arranged roughly from longest to shortest, not in the order they were revealed. Muslims hold that the Quran is the word of God in Arabic; translations are seen as interpretations of its meaning. Many Muslims memorize all or part of it, and it is recited in every prayer.\n\nThe hadith are reports of what the Prophet said, did or approved, each passed down with a chain of narrators. Sunni Muslims give special weight to six collections, above all those of al-Bukhari and Muslim. Shia Muslims rely on their own collections, which also include teachings of the Imams. Our hadith shelf holds the six Sunni collections, Malik's Muwatta, an-Nawawi's Forty Hadith and hadith qudsi.",
+      "shelves": [
+        "quran",
+        "hadith"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "c. 570",
+          "what": "Muhammad is born in Mecca."
+        },
+        {
+          "when": "610",
+          "what": "The first revelation on Mount Hira, in the Muslim account."
+        },
+        {
+          "when": "622",
+          "what": "The Hijra: Muhammad and his followers move to Medina; year 1 of the Islamic calendar."
+        },
+        {
+          "when": "630",
+          "what": "Muhammad returns to Mecca and the Kaaba is cleared of idols."
+        },
+        {
+          "when": "632",
+          "what": "Muhammad dies in Medina; Abu Bakr becomes the first caliph."
+        },
+        {
+          "when": "c. 650",
+          "what": "The standard written Quran is issued under the caliph Uthman, by Muslim tradition."
+        },
+        {
+          "when": "680",
+          "what": "Muhammad's grandson Husayn is killed at Karbala, a defining event for Shia Islam."
+        },
+        {
+          "when": "c. 750 to 1258",
+          "what": "The Abbasid caliphate in Baghdad; a flowering of law, science and philosophy. The major hadith collections are compiled in the 9th century."
+        },
+        {
+          "when": "1453",
+          "what": "The Ottomans take Constantinople, which becomes Istanbul."
+        },
+        {
+          "when": "1924",
+          "what": "The Ottoman caliphate is abolished by the Turkish Republic."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "Islam began in Arabia and within about a century spread from Spain to Central Asia. Today Muslims are the majority in about 50 countries (53 in Pew's 2020 count), across the Middle East, North Africa, Central Asia, parts of South and Southeast Asia, and much of West and East Africa. Most Muslims are not Arab. The countries with the largest Muslim populations are in Asia: Indonesia, Pakistan, India and Bangladesh. Large communities also live in Nigeria, Egypt, Iran and Turkey, and growing ones in Europe and North America. Mecca and Medina, in Saudi Arabia, are Islam's holiest cities, and Muslims everywhere face Mecca to pray."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Shahada (witness)",
+          "text": "Saying with conviction: \"There is no god but God, and Muhammad is the messenger of God.\""
+        },
+        {
+          "term": "Salat (prayer)",
+          "text": "Ritual prayer five times a day facing Mecca, with a congregational prayer at the mosque at midday on Friday."
+        },
+        {
+          "term": "Zakat (almsgiving)",
+          "text": "Giving a set share of one's wealth each year, usually 2.5 percent of savings, to the poor and others in need."
+        },
+        {
+          "term": "Sawm (fasting)",
+          "text": "Fasting from dawn to sunset during the month of Ramadan, ending with the festival of Eid al-Fitr."
+        },
+        {
+          "term": "Hajj (pilgrimage)",
+          "text": "The pilgrimage to Mecca, required once in a lifetime of every adult Muslim who is able to make it."
+        },
+        {
+          "term": "Daily life",
+          "text": "Muslims also keep dietary laws (halal food, no pork or alcohol) and look to sharia for guidance on worship, family and ethics."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Branches",
+      "points": [
+        {
+          "term": "Sunni",
+          "text": "The large majority of Muslims (about 85 to 90 percent), who follow the Sunnah as handed down by the community and its scholars."
+        },
+        {
+          "term": "Shia",
+          "text": "Muslims who hold that leadership passed to Ali and a line of Imams from the Prophet's family; the largest group is the Twelvers, centered in Iran and Iraq."
+        },
+        {
+          "term": "Ibadi",
+          "text": "A small, early branch, mainly in Oman and parts of North and East Africa."
+        },
+        {
+          "term": "Sufism",
+          "text": "The mystical path of Islam, found within both Sunni and Shia Islam, seeking closeness to God through remembrance (dhikr), poetry and devotion to a teacher."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "quran",
+          "book": "quran",
+          "chapter": 1,
+          "verse": "1-7",
+          "why": "Al-Fatiha, \"The Opening\", recited in every unit of the daily prayers."
+        },
+        {
+          "work": "quran",
+          "book": "quran",
+          "chapter": 96,
+          "verse": "1-5",
+          "why": "\"Read: In the name of thy Lord\", by tradition the first words revealed to Muhammad."
+        },
+        {
+          "work": "quran",
+          "book": "quran",
+          "chapter": 2,
+          "verse": "255",
+          "why": "The Throne Verse (Ayat al-Kursi), on God's living, all-knowing power; often recited for protection."
+        },
+        {
+          "work": "quran",
+          "book": "quran",
+          "chapter": 112,
+          "verse": "1-4",
+          "why": "Surah al-Ikhlas, a short statement of God's oneness."
+        },
+        {
+          "work": "quran",
+          "book": "quran",
+          "chapter": 49,
+          "verse": "13",
+          "why": "Humanity made of nations and tribes \"that ye may know one another\"; the noblest is the most righteous."
+        },
+        {
+          "work": "hadith",
+          "book": "nawawi",
+          "chapter": 1,
+          "verse": "3",
+          "why": "\"Islam is built on five\": the hadith that lists the Five Pillars (shown in Arabic; an AI English translation is in the version picker)."
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "Surah 1: The Opening",
+      "work": "quran",
+      "book": "quran",
+      "chapter": 1,
+      "why": "Seven verses that every Muslim says many times a day: praise, worship, and a prayer for guidance."
+    },
+    {
+      "label": "Surah 19: Mary",
+      "work": "quran",
+      "book": "quran",
+      "chapter": 19,
+      "why": "Stories of Zachariah, John, Mary and the birth of Jesus, Abraham and other prophets; a good window on how the Quran tells sacred history."
+    },
+    {
+      "label": "Surah 55: The Beneficent",
+      "work": "quran",
+      "book": "quran",
+      "chapter": 55,
+      "why": "A poetic surah on God's gifts in creation, with its repeated refrain asking which of them people would deny."
+    }
+  ],
+  "sources": [
+    "Encyclopaedia Britannica, \"Islam\" (Encyclopaedia Britannica, Inc.)",
+    "Pew Research Center, \"How the Global Religious Landscape Changed From 2010 to 2020\" (2025)",
+    "John L. Esposito, Islam: The Straight Path (Oxford University Press)",
+    "Malise Ruthven, Islam: A Very Short Introduction (Oxford University Press, 2nd ed. 2012)",
+    "Jonathan A. C. Brown, Hadith: Muhammad's Legacy in the Medieval and Modern World (Oneworld, 2009)",
+    "The Encyclopaedia of Islam, Three (Brill)"
+  ]
+}

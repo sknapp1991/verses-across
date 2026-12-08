@@ -1,0 +1,305 @@
+{
+  "id": "yoga",
+  "name": "Yoga",
+  "tagline": "An Indian tradition of practice and philosophy that trains body, breath and mind toward stillness and liberation.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "Ancient India; yoga teachings appear in the Upanishads (from c. 5th century BCE)"
+    },
+    {
+      "label": "Key figures",
+      "value": "Patanjali (Yoga Sutras) and Svatmarama (Hatha Yoga Pradipika)"
+    },
+    {
+      "label": "Texts",
+      "value": "The Yoga Sutras of Patanjali; the Hatha Yoga Pradipika; also the Bhagavad Gita and Upanishads"
+    },
+    {
+      "label": "Original language",
+      "value": "Sanskrit"
+    },
+    {
+      "label": "Practitioners today",
+      "value": "Not a membership religion; yoga is practiced in nearly every country"
+    },
+    {
+      "label": "Main regions",
+      "value": "India, where it began, and worldwide"
+    }
+  ],
+  "intro": "Yoga comes from the Sanskrit root yuj, \"to yoke\" or \"to join\". In India it names a family of disciplines for training the body, breath and mind. It is one of the six classical schools of Hindu philosophy (darshanas), and yoga practices are also found in Buddhist, Jain and Sikh settings. This shelf holds two of its key texts.\n\nThe Yoga Sutras of Patanjali define yoga as the stilling of the movements of the mind (Yoga Sutra 1.2). When the mind is still, the seer, pure consciousness, rests in its own nature. The Sutras teach a path of eight limbs, from ethics and posture to breath control, meditation and absorption, aimed at liberation (kaivalya).\n\nHatha yoga, described in the Hatha Yoga Pradipika, adds detailed methods for the body and breath: postures, breathing, locks and seals. The Pradipika presents these as a staircase to raja yoga, the meditative goal. Modern studio yoga took shape in the 20th century, drawing on these sources and on modern exercise systems.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "Core ideas",
+      "points": [
+        {
+          "term": "Stilling the mind",
+          "text": "Patanjali defines yoga as the stopping of the mind's fluctuations (citta-vritti-nirodha), so that true awareness can shine."
+        },
+        {
+          "term": "Consciousness and matter",
+          "text": "Classical yoga, like the Samkhya school, distinguishes pure consciousness (purusha) from changing matter and mind (prakriti). Suffering comes from confusing the two."
+        },
+        {
+          "term": "The afflictions (kleshas)",
+          "text": "Ignorance, ego-sense, attachment, aversion and clinging to life are the roots of suffering that practice wears away."
+        },
+        {
+          "term": "Practice and letting go",
+          "text": "Steady practice (abhyasa) and non-attachment (vairagya) together bring the mind under control (Yoga Sutra 1.12)."
+        },
+        {
+          "term": "Ishvara",
+          "text": "The Yoga Sutras speak of Ishvara, a special Self untouched by affliction, and present devotion to Ishvara as one way to absorption."
+        },
+        {
+          "term": "Liberation (kaivalya)",
+          "text": "The goal is freedom: consciousness standing alone, no longer bound by the mind's patterns."
+        },
+        {
+          "term": "Body and breath as a path",
+          "text": "Hatha yoga teaches that steadying the breath steadies the mind (Hatha Yoga Pradipika 2.2), so bodily practice prepares for meditation."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins and founders",
+      "body": "Yoga has no single founder. Indian tradition sees it as very old: the Hatha Yoga Pradipika names the god Shiva (Adinatha) as its first teacher, and the Bhagavad Gita presents Krishna teaching yoga to Arjuna. The word appears as a discipline of mind and senses in the Upanishads, such as the Katha Upanishad, and meditation methods developed alongside it among ascetics, including early Buddhists and Jains.\n\nPatanjali gathered and systematized the teaching in the Yoga Sutras. Some Indian tradition identifies him with the grammarian Patanjali of the 2nd century BCE. Scholars date the Yoga Sutras anywhere from c. 2nd century BCE to the 5th century CE, and many now favor around 400 CE. Hatha yoga developed later, linked with the Nath yogis such as Matsyendranath and Gorakhnath. Svatmarama compiled the Hatha Yoga Pradipika in the 15th century, drawing on earlier texts."
+    },
+    {
+      "id": "figures",
+      "title": "Teachers",
+      "points": [
+        {
+          "term": "Patanjali",
+          "text": "The compiler of the Yoga Sutras, the classic text of yoga philosophy."
+        },
+        {
+          "term": "Vyasa",
+          "text": "The name tradition gives to the author of the Yoga Bhashya, the oldest commentary on the Yoga Sutras."
+        },
+        {
+          "term": "Krishna",
+          "text": "In the Bhagavad Gita, the divine teacher who explains the yogas of action, knowledge, meditation and devotion."
+        },
+        {
+          "term": "Shiva (Adinatha)",
+          "text": "Honored in hatha yoga as the first teacher of yoga; the Hatha Yoga Pradipika opens with a salutation to him."
+        },
+        {
+          "term": "Matsyendranath and Gorakhnath",
+          "text": "Early masters of the Nath tradition, credited with founding hatha yoga."
+        },
+        {
+          "term": "Svatmarama",
+          "text": "The 15th-century yogi who compiled the Hatha Yoga Pradipika."
+        },
+        {
+          "term": "Swami Vivekananda",
+          "text": "A Bengali monk (1863 to 1902) whose talks and book Raja Yoga (1896) introduced yoga philosophy to the West."
+        },
+        {
+          "term": "T. Krishnamacharya",
+          "text": "A South Indian teacher (1888 to 1989) whose students shaped much of modern posture-based yoga."
+        },
+        {
+          "term": "B. K. S. Iyengar",
+          "text": "A student of Krishnamacharya (1918 to 2014) whose book Light on Yoga (1966) made yoga postures known worldwide."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Texts",
+      "body": "Yoga has no single closed scripture. Its foundational text is the Yoga Sutras of Patanjali: 195 short aphorisms (some editions count 196) in four parts, on absorption (samadhi), practice (sadhana), powers (vibhuti) and liberation (kaivalya). The sutras are terse and were meant to be learned with a teacher and a commentary.\n\nThe Hatha Yoga Pradipika (\"Light on Hatha Yoga\") is the best-known manual of hatha yoga. Its four chapters cover postures (asana), breath control (pranayama), seals and locks (mudra and bandha), and absorption (samadhi), including meditation on inner sound. Other important texts include the Bhagavad Gita and the Upanishads, on our Hinduism shelves, and later manuals such as the Gheranda Samhita. Verse numbers in the Pradipika vary between editions.",
+      "shelves": [
+        "yoga-sutras",
+        "hyp"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "c. 5th to 3rd century BCE",
+          "what": "Upanishads such as the Katha describe yoga as the steady control of the senses and mind."
+        },
+        {
+          "when": "c. 2nd century BCE to 2nd century CE",
+          "what": "The Bhagavad Gita teaches several paths of yoga (scholarly dating varies)."
+        },
+        {
+          "when": "c. 2nd century BCE to 5th century CE",
+          "what": "Patanjali compiles the Yoga Sutras; many scholars now favor c. 400 CE."
+        },
+        {
+          "when": "c. 11th to 13th century",
+          "what": "Early hatha yoga texts appear; Nath yogis such as Gorakhnath become associated with hatha yoga."
+        },
+        {
+          "when": "15th century",
+          "what": "Svatmarama compiles the Hatha Yoga Pradipika."
+        },
+        {
+          "when": "1893 to 1896",
+          "what": "Swami Vivekananda speaks at the World's Parliament of Religions in Chicago (1893) and publishes Raja Yoga (1896)."
+        },
+        {
+          "when": "1930s",
+          "what": "T. Krishnamacharya teaches at the Mysore palace, developing flowing posture sequences."
+        },
+        {
+          "when": "1966",
+          "what": "B. K. S. Iyengar publishes Light on Yoga."
+        },
+        {
+          "when": "2014",
+          "what": "The United Nations declares 21 June the International Day of Yoga, first held in 2015."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "Yoga began in India and is still taught there in ashrams, monasteries, family lineages and schools; places such as Rishikesh in the Himalayan foothills and Mysore in the south are known centers. From the late 19th century Indian teachers brought it to Europe and North America, and today yoga classes are found in nearly every country. Many people practice yoga mainly for health and calm, while others follow it as a spiritual path within Hindu, Buddhist, Jain or other settings."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Ethics (yama and niyama)",
+          "text": "The first two limbs: restraints such as non-harming, truthfulness and non-stealing, and observances such as purity, contentment and study (Yoga Sutras 2.30 to 2.32)."
+        },
+        {
+          "term": "Posture (asana)",
+          "text": "For Patanjali, a seat that is steady and comfortable (Yoga Sutra 2.46); hatha yoga adds many postures for health and strength."
+        },
+        {
+          "term": "Breath (pranayama)",
+          "text": "Regulating the breath to steady the mind and energy; a central method in hatha yoga."
+        },
+        {
+          "term": "Turning inward",
+          "text": "Withdrawing the senses (pratyahara), then concentration (dharana), meditation (dhyana) and absorption (samadhi), the last four limbs."
+        },
+        {
+          "term": "Hatha techniques",
+          "text": "Cleansing practices (shatkarma), locks (bandha) and seals (mudra) to purify the body and direct inner energy."
+        },
+        {
+          "term": "Teacher and student",
+          "text": "Yoga has traditionally been learned from a guru, in person, over time; the texts often say a method should be learned from a teacher."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Schools and lineages",
+      "points": [
+        {
+          "term": "Raja yoga (classical yoga)",
+          "text": "The meditative path of Patanjali's eight limbs; the name was used for it in later texts and by Vivekananda."
+        },
+        {
+          "term": "Hatha yoga",
+          "text": "The path of body and breath developed by the Nath yogis and described in the Hatha Yoga Pradipika."
+        },
+        {
+          "term": "Karma, jnana and bhakti yoga",
+          "text": "The yogas of selfless action, knowledge and devotion, taught especially in the Bhagavad Gita."
+        },
+        {
+          "term": "Tantric and kundalini yoga",
+          "text": "Traditions that work with subtle energy centers and the awakening of kundalini energy; hatha yoga draws on them."
+        },
+        {
+          "term": "Modern postural yoga",
+          "text": "20th-century styles centered on asana, such as Iyengar yoga and Ashtanga Vinyasa, both rooted in Krishnamacharya's teaching."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "yoga-sutras",
+          "book": "ys",
+          "chapter": 1,
+          "verse": "2",
+          "why": "The definition of yoga: control (stilling) of the movements of the mind. Johnston translates it as \"Union ... is gained through control of the versatile psychic nature\"."
+        },
+        {
+          "work": "yoga-sutras",
+          "book": "ys",
+          "chapter": 1,
+          "verse": "12",
+          "why": "Steady practice and non-attachment, the two pillars of yoga practice (Johnston: \"right use of the will\" and \"ceasing from self-indulgence\")."
+        },
+        {
+          "work": "yoga-sutras",
+          "book": "ys",
+          "chapter": 2,
+          "verse": "29",
+          "why": "The eight limbs of yoga, the outline of the whole path."
+        },
+        {
+          "work": "yoga-sutras",
+          "book": "ys",
+          "chapter": 2,
+          "verse": "46",
+          "why": "Posture should be steady and easy (\"firm and without strain\" in Johnston)."
+        },
+        {
+          "work": "hyp",
+          "book": "hyp",
+          "chapter": 1,
+          "verse": "1",
+          "why": "The Pradipika opens by honoring Shiva and calling hatha yoga a staircase to raja yoga."
+        },
+        {
+          "work": "hyp",
+          "book": "hyp",
+          "chapter": 2,
+          "verse": "2",
+          "why": "\"Respiration being disturbed, the mind becomes disturbed\": why hatha yoga works with the breath."
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "Yoga Sutras, Book 1: Absorption",
+      "work": "yoga-sutras",
+      "book": "ys",
+      "chapter": 1,
+      "why": "The definition of yoga, the movements of the mind, and how practice and non-attachment calm them."
+    },
+    {
+      "label": "Yoga Sutras, Book 2: Practice",
+      "work": "yoga-sutras",
+      "book": "ys",
+      "chapter": 2,
+      "why": "The afflictions that cause suffering, and the eight limbs that lead beyond them."
+    },
+    {
+      "label": "Hatha Yoga Pradipika, Chapter 1",
+      "work": "hyp",
+      "book": "hyp",
+      "chapter": 1,
+      "why": "The masters of hatha yoga, the right place and habits for practice, and the first postures."
+    }
+  ],
+  "sources": [
+    "Edwin F. Bryant, The Yoga Sutras of Patanjali: A New Edition, Translation, and Commentary (North Point Press, 2009)",
+    "David Gordon White, The Yoga Sutra of Patanjali: A Biography (Princeton University Press, 2014)",
+    "James Mallinson and Mark Singleton, Roots of Yoga (Penguin Classics, 2017)",
+    "Mark Singleton, Yoga Body: The Origins of Modern Posture Practice (Oxford University Press, 2010)",
+    "Encyclopaedia Britannica, \"Yoga\" (Encyclopaedia Britannica, Inc.)"
+  ]
+}

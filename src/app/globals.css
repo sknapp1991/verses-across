@@ -1082,3 +1082,53 @@ html:not([data-notes="hidden"]) .version-note-hidden {
 }
 .levelup-card { animation: levelup-in 350ms cubic-bezier(0.2, 0.9, 0.3, 1.2); }
 @media (prefers-reduced-motion: reduce) { .levelup-card { animation: none; } }
+
+/* ---------- Tradition landing pages (my brother, hub 7de366c3; src/components/tradition-landing.tsx) ----------
+   The menu's ring button: turns and fills with the tradition's hue on hover. Each page's hero carries a pattern from
+   that tradition's decorative art (no sacred emblems), drawn in its hue by a mask, so it follows every palette. */
+.trad-page-btn { color: var(--tc, var(--accent)); }
+.trad-page-ring { stroke: currentColor; transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.6, 1); }
+.trad-page-ring circle { transition: stroke-dasharray 0.45s ease, fill 0.3s ease; }
+.trad-page-btn:hover .trad-page-ring,
+.trad-page-btn:focus-visible .trad-page-ring { transform: rotate(200deg) scale(1.12); }
+.trad-page-btn:hover .trad-page-ring circle,
+.trad-page-btn:focus-visible .trad-page-ring circle { stroke-dasharray: 60 0; fill: var(--tc-soft, var(--accent-soft)); }
+.trad-page-btn:hover .trad-page-ring path { transform-origin: 12px 12px; transform: rotate(-200deg); }
+.trad-page-ring path { transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.6, 1); }
+
+.trad-hero { position: relative; overflow: hidden; isolation: isolate; }
+.trad-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--tc, var(--accent));
+  opacity: 0.13;
+  -webkit-mask-image: var(--trad-pattern);
+  mask-image: var(--trad-pattern);
+  -webkit-mask-size: var(--trad-pattern-size, 48px);
+  mask-size: var(--trad-pattern-size, 48px);
+}
+.trad-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 30%, var(--paper) 100%);
+}
+.trad-rule { height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--tc, var(--accent)), transparent); }
+/* Christianity: a row of pointed (Gothic) arches */
+.trad-landing[data-trad="christianity"] { --trad-pattern-size: 40px 48px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='48'%3E%3Cpath d='M5 48V26Q5 8 20 3Q35 8 35 26V48M12 48V30Q12 18 20 14Q28 18 28 30V48' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E"); }
+/* Judaism: courses of dressed stone, with an olive sprig */
+.trad-landing[data-trad="judaism"] { --trad-pattern-size: 64px 32px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32'%3E%3Cpath d='M1 1h40v14H1zM45 1h18v14H45zM1 17h18v14H1zM23 17h40v14H23z' fill='none' stroke='black' stroke-width='1.6'/%3E%3Cpath d='M28 9q4-4 8 0q-4 4-8 0z' fill='black'/%3E%3C/svg%3E"); }
+/* Islam: the eight-pointed star of geometric tiling */
+.trad-landing[data-trad="islam"] { --trad-pattern-size: 44px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 4l5 8 9-1-1 9 8 5-8 5 1 9-9-1-5 8-5-8-9 1 1-9-8-5 8-5-1-9 9 1z' fill='none' stroke='black' stroke-width='1.6' transform='translate(0 -3)'/%3E%3Ccircle cx='22' cy='22' r='4' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E"); }
+/* Yoga: a ring of lotus petals */
+.trad-landing[data-trad="yoga"] { --trad-pattern-size: 56px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M28 8q7 10 0 20q-7-10 0-20zM28 48q7-10 0-20q-7 10 0 20zM8 28q10-7 20 0q-10 7-20 0zM48 28q-10-7-20 0q10 7 20 0z'/%3E%3Ccircle cx='28' cy='28' r='3'/%3E%3C/g%3E%3C/svg%3E"); }
+/* Buddhism: leaves of the bodhi (sacred fig) tree */
+.trad-landing[data-trad="buddhism"] { --trad-pattern-size: 52px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52'%3E%3Cpath d='M26 6C14 6 8 16 14 26c4 7 12 10 12 22c0-12 8-15 12-22c6-10 0-20-12-20zM26 10v34' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E"); }
+/* Sikhism: diamonds of phulkari embroidery (Punjabi folk art) */
+.trad-landing[data-trad="sikhism"] { --trad-pattern-size: 40px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M20 2l18 18-18 18L2 20z'/%3E%3Cpath d='M20 10l10 10-10 10-10-10z'/%3E%3C/g%3E%3Cpath d='M20 17l3 3-3 3-3-3z' fill='black'/%3E%3C/svg%3E"); }
+@media (prefers-reduced-motion: reduce) {
+  .trad-page-ring, .trad-page-ring circle, .trad-page-ring path { transition: none; }
+}
