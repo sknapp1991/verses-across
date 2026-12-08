@@ -8,10 +8,12 @@ The story as written records one choice: they ate from the tree of knowledge, an
 
 ### The two trees compared
 
-- **What each gives.** The tree of life: unending life and vitality. The tree of knowledge: the power to tell good from evil, moral self-rule, awareness of opposites.
-- **What each makes of us.** Life: unbroken closeness to God and the world. Knowledge: self-consciousness, shame, agency, discernment.
-- **The risk in each.** Life alone: standing still, without growth or moral choice. Knowledge: death, sorrow, estrangement, sin.
-- **What God said.** Life: not forbidden before the Fall, since "every tree" was allowed. Knowledge: forbidden, on pain of death.
+| | The tree of life | The tree of knowledge |
+|---|---|---|
+| What it gives | Unending life and vitality | The power to tell good from evil, moral self-rule, awareness of opposites |
+| What it makes of us | Unbroken closeness to God and the world | Self-consciousness, shame, agency, discernment |
+| The risk | Standing still, without growth or moral choice | Death, sorrow, estrangement, sin |
+| What God said | Not forbidden before the Fall, since "every tree" was allowed | Forbidden, on pain of death |
 
 ### The three paths
 
@@ -47,6 +49,8 @@ Picture a caterpillar that never spins its cocoon, because it fears the dark of 
 
 ### Parable: the untuned lute
 
+![An ornate lute lying untouched on a velvet cushion in a stone alcove, a still garden beyond the arch](/article-img/eden-what-if/untuned-lute.webp "The untuned lute: kept forever, never played. Illustration made with AI for this article.")
+
 In a quiet valley stood a palace built by a master craftsman. In its great hall lay a magnificent lute of cedar, strung with gold. The master told his servant to tend it every day, dusting and polishing it, but never to tune the pegs or pluck the strings to play a song of his own.
 
 For centuries the servant polished the lute. Its wood gleamed and its strings never rusted. Visitors came from far away to admire how perfectly it was kept. But no sound ever came from it.
@@ -55,11 +59,13 @@ One evening the servant looked at the lute and wept. When the master asked why, 
 
 ### Unawakened Eden and our world
 
-- **Awareness.** Unawakened Eden: unconscious unity, before any ego. Our world: a divided self, keenly aware of itself.
-- **Suffering.** Eden: none, in body or mind. Our world: pain and decay everywhere.
-- **Moral choice.** Eden: none; actions carry no moral weight. Our world: the constant weight of ethical choice.
-- **Relation to God.** Eden: a child's direct dependence. Our world: longing at a distance, faith in the dark.
-- **Where it ends.** Eden: a standstill without end. Our world: redemption won through history's struggle.
+| | Unawakened Eden | Our world |
+|---|---|---|
+| Awareness | Unconscious unity, before any ego | A divided self, keenly aware of itself |
+| Suffering | None, in body or mind | Pain and decay everywhere |
+| Moral choice | None; actions carry no moral weight | The constant weight of ethical choice |
+| Relation to God | A child's direct dependence | Longing at a distance, faith in the dark |
+| Where it ends | A standstill without end | Redemption won through history's struggle |
 
 ### What path one shows
 
@@ -101,10 +107,12 @@ He asked the mountains to fall on him, but the rocks broke against his skin. He 
 
 ### The story as written, and path two
 
-- **Death.** As written: yes, "for dust thou art, and unto dust shalt thou return" (Genesis 3:19). Path two: none.
-- **The weight of wrongdoing.** As written: limited by time and a lifespan. Path two: piling up forever.
-- **What God does.** As written: the cherubim guard the way to the tree of life. Path two: God must deal with fallen beings who cannot die.
-- **The road to redemption.** As written: death breaks the hold of wrongdoing. Path two: some far harder healing would be needed.
+| | The story as written | Path two |
+|---|---|---|
+| Death | Yes: "for dust thou art, and unto dust shalt thou return" (Genesis 3:19) | None |
+| The weight of wrongdoing | Limited by time and a lifespan | Piling up forever |
+| What God does | The cherubim guard the way to the tree of life | Deals with fallen beings who cannot die |
+| The road to redemption | Death breaks the hold of wrongdoing | Some far harder healing would be needed |
 
 ### What path two shows
 
@@ -136,6 +144,8 @@ As the essay puts it: *the tree of life gives its sweetest fruit only to the han
 
 ### The golden-mended cup
 
+![A white ceramic cup whose cracks are mended with seams of gold, on a wooden table in window light](/article-img/eden-what-if/golden-mended-cup.webp "The golden-mended cup: the seams shine brighter than the clay. Illustration made with AI for this article.")
+
 A potter makes a plain clay cup. It falls from the table and shatters. Instead of throwing the pieces away, a master craftsman joins them again with lacquer and powdered gold, the Japanese art called *kintsugi*. The mended seams shine brighter than the clay. The cup is no longer just a container; it is a story of breaking and restoring, stronger and more beautiful than before it fell.
 
 ### Parable: the king's two sons
@@ -147,6 +157,8 @@ To the second son the king gave only a staff and a traveler's coat, and sent him
 After forty years the king called both sons home. To the first he said: "You have kept my castle safe, but you do not know what a castle is for." On the second son, covered in dust and scars, he set the golden crown, and gave him the key of everlasting life, saying: "You have tasted the bitter soil, and now you know how to build a kingdom that will never end."
 
 ## The three paths together
+
+![One great tree dividing into three branches: a still golden garden, a dark storm, and a branch in blossom and fruit at dawn](/article-img/eden-what-if/three-paths-tree.webp "The three paths as one tree: the still garden, the storm, the blossoming branch. Illustration made with AI for this article.")
 
 - **Path one, life only:** innocence that stands still, without real moral choice or growth.
 - **Path two, life then knowledge:** a tragic nightmare, fallenness that cannot die and has no mercy of an end.

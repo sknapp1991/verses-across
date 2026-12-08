@@ -32,6 +32,8 @@ On this path, people become self-aware, feel their nakedness and weakness, and p
 
 ## What the three paths show
 
+![One great tree dividing into three branches: a still golden garden, a dark storm, and a branch in blossom and fruit at dawn](/article-img/eden-what-if/three-paths-tree.webp "The three paths as one tree: the still garden, the storm, the blossoming branch. Illustration made with AI for this article.")
+
 Path one keeps peace at the cost of awareness. Path two risks endless inner torment in an undying body. Path three traces the whole arc of the spiritual journey: from unconscious innocence, through the testing of choice, into a conscious life that lasts forever. And the Bible's last book promises exactly that: "Blessed are they that do his commandments, that they may have right to the tree of life" (Revelation 22:14).
 
 ## Reflection

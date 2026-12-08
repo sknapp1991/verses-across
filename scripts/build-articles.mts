@@ -6,7 +6,9 @@
  *   npx tsx scripts/build-articles.mts
  *
  * Markdown supported (all an article needs, nothing that can carry markup in): # / ## / ### headings, paragraphs,
- * **bold**, *italic*, [links](https://…), > quotes, "- " and "1. " lists, "---" rules. Text is HTML-escaped first.
+ * **bold**, *italic*, [links](https://…), > quotes, "- " and "1. " lists, "---" rules, "| a | b |" tables (first row
+ * the header, first cell of each row its label) and ![alt](/article-img/<slug>/<file> "caption") pictures. Text is
+ * HTML-escaped first.
  */
 import { execFileSync } from "node:child_process";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -60,7 +62,19 @@ export function markdown(md: string): { html: string; toc: TocEntry[]; words: nu
   let para: string[] = [];
   let list: { tag: "ul" | "ol"; items: string[] } | null = null;
   let quote: string[] = [];
+  // a comparison table (hub 8f5d7081: "| A | B | C |" rows, the second a |---| line under the header)
+  let table: string[][] | null = null;
+  const cells = (l: string) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
   const flush = () => {
+    if (table) {
+      const [head, ...body] = table;
+      out.push(
+        `<div class="art-table"><table><thead><tr>${head.map((c) => `<th scope="col">${inline(c)}</th>`).join("")}</tr></thead><tbody>${body
+          .map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`)).join("")}</tr>`)
+          .join("")}</tbody></table></div>`,
+      );
+      table = null;
+    }
     if (para.length) out.push(`<p>${inline(para.join(" "))}</p>`);
     para = [];
     if (list) out.push(`<${list.tag}>${list.items.map((i) => `<li>${inline(i)}</li>`).join("")}</${list.tag}>`);
@@ -85,6 +99,23 @@ export function markdown(md: string): { html: string; toc: TocEntry[]; words: nu
       used.add(id);
       toc.push({ id, text: h[2].replace(/[*_]/g, ""), level: level as 2 | 3 });
       out.push(`<h${level} id="${id}">${inline(h[2])}</h${level}>`);
+      continue;
+    }
+    if (/^\|.*\|$/.test(line.trim())) {
+      if (para.length || list || quote.length) flush();
+      if (/^\|[\s:|-]+\|$/.test(line.trim())) continue; // the |---| line
+      (table ??= []).push(cells(line));
+      continue;
+    }
+    if (table) flush();
+    // a picture made for the article (hub 8f5d7081): ![alt](/article-img/<slug>/<file> "caption"), site files only
+    // (public/article-img: public/articles is rebuilt from scratch), beside the text on a wide screen (reader PROSE)
+    const img = /^!\[([^\]]*)\]\((\/article-img\/[a-z0-9/._-]+)(?:\s+"([^"]*)")?\)$/.exec(line.trim());
+    if (img) {
+      flush();
+      out.push(
+        `<figure><img src="${img[2]}" alt="${esc(img[1])}" loading="lazy" decoding="async" width="1216" height="832">${img[3] ? `<figcaption>${inline(img[3])}</figcaption>` : ""}</figure>`,
+      );
       continue;
     }
     if (/^-{3,}$/.test(line.trim())) {
@@ -119,7 +150,7 @@ export function markdown(md: string): { html: string; toc: TocEntry[]; words: nu
     para.push(line.trim());
   }
   flush();
-  const words = md.replace(/[#>*_\-[\]()]/g, " ").split(/\s+/).filter((w) => /\w/.test(w)).length;
+  const words = md.replace(/^!\[.*$/gm, "").replace(/[#>*_\-[\]()]/g, " ").split(/\s+/).filter((w) => /\w/.test(w)).length;
   return { html: out.join("\n"), toc, words };
 }
 
