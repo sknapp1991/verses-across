@@ -228,7 +228,7 @@ export default function AboutPage() {
                 address with each message, used only to block someone and never shown.
               </li>
             )}
-            <li>
+            <li id="helper-privacy" className="scroll-mt-20">
               When you ask the helper a question, your question, the earlier questions and answers in that conversation,
               where you are in the app (the chapter and versions on screen), a verse you attach (&ldquo;Ask about this
               verse&rdquo;) and the text of the chapter on screen are sent to Anthropic&rsquo;s Claude to get an answer. As a

@@ -573,7 +573,13 @@ export function AiWindow({ dockable = false }: { dockable?: boolean | "page" }) 
             In depth
           </button>
           {/* One helper, no model picker: Claude, with Google's and OpenAI's models only as a fallback (src/app/api/ask). */}
-          <span>Free. Answers can be wrong, so check them against the text. {HELPER_PRIVACY}</span>
+          {/* Short on purpose (my brother, hub e919501c, Dec 8): the full "what is sent where" is on the About page. */}
+          <span>
+            Free. Answers can be wrong.{" "}
+            <Link href="/about#helper-privacy" title={HELPER_PRIVACY} className="underline decoration-dotted underline-offset-2 hover:text-accent">
+              What&rsquo;s sent where
+            </Link>
+          </span>
         </p>
       </div>
 
