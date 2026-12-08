@@ -108,6 +108,8 @@
     { "id": "callimachus", "name": "Callimachus, Hymns and Epigrams", "versification": "callimachus" },
     { "id": "alexandra", "name": "Lycophron, Alexandra", "versification": "alexandra" },
     { "id": "phaenomena", "name": "Aratus, Phaenomena", "versification": "phaenomena" },
+    { "id": "pindar", "name": "Pindar, Odes", "versification": "pindar" },
+    { "id": "fasti", "name": "Ovid, Fasti", "versification": "fasti" },
     { "id": "contes-et-legendes", "name": "Contes et légendes", "versification": "contes-et-legendes" },
     { "id": "seneca-morals", "name": "Seneca's Morals", "versification": "seneca-morals" },
     { "id": "montaigne", "name": "Essays of Montaigne", "versification": "montaigne" },
@@ -1749,6 +1751,38 @@
       "sourceUrl": "https://archive.org/details/callimachuslycop00calluoft",
       "licensed": false,
       "versification": "phaenomena"
+    },
+    {
+      "id": "sandys-pin",
+      "work": "pindar",
+      "abbr": "Sandys",
+      "name": "The Odes of Pindar (Sir John Sandys, 1915)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1915,
+      "translator": "Sir John Sandys",
+      "license": "Public Domain in the US",
+      "attribution": "The Odes of Pindar, including the principal fragments, translated by Sir John Sandys (Loeb Classical Library, London: Heinemann, 1915), public domain in the US. English only, from the archive.org scan odesofpindarsand00pinduoft: two OCR readings merged word by word and corrected from fix lists checked against the page images; checked by script and spot-checked, not proofread in full. Sandys's introductions, the victory subtitles and his notes are left out.",
+      "sourceUrl": "https://archive.org/details/odesofpindarsand00pinduoft",
+      "licensed": false,
+      "versification": "pindar"
+    },
+    {
+      "id": "riley-fasti",
+      "work": "fasti",
+      "abbr": "Riley",
+      "name": "Ovid's Fasti (Henry T. Riley, 1851)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1851,
+      "translator": "Henry T. Riley",
+      "license": "Public Domain",
+      "attribution": "Ovid's Fasti, translated into English prose with notes by Henry T. Riley (London: Bohn, 1851), public domain. From the archive.org scan fastitristiapont00ovid (Fasti only): the translation proofread against the page images; Riley's notes, which follow each book, corrected by script and spot-checked. A pale streak on one page of Book III makes a few words unreadable, shown as […].",
+      "sourceUrl": "https://archive.org/details/fastitristiapont00ovid",
+      "licensed": false,
+      "versification": "fasti"
     },
     {
       "id": "hills-cano",
@@ -4488,7 +4522,16 @@
           "layer": "scripture",
           "items": [
             { "id": "metamorphoses", "name": "Metamorphoses (Books I–VII)", "work": "metamorphoses", "chapters": 7, "chapterName": "Metamorphoses" },
-            { "id": "metamorphoses-2", "name": "Metamorphoses (Books VIII–XV)", "work": "metamorphoses", "chapters": 8, "chapterName": "Metamorphoses II" }
+            { "id": "metamorphoses-2", "name": "Metamorphoses (Books VIII–XV)", "work": "metamorphoses", "chapters": 8, "chapterName": "Metamorphoses II" },
+            { "id": "fasti", "name": "Fasti (Ovid's calendar)", "work": "fasti", "chapters": 6, "chapterName": "Fasti" }
+          ]
+        },
+        {
+          "id": "pindar",
+          "name": "Pindar",
+          "layer": "scripture",
+          "items": [
+            { "id": "pindar", "name": "Pindar, Odes and Fragments", "work": "pindar", "chapters": 55, "chapterName": "Pindar" }
           ]
         },
         {

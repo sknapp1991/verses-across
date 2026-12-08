@@ -187,6 +187,8 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   callimachus: ["mair-call"],
   alexandra: ["mair-lyc"],
   phaenomena: ["mair-ar"],
+  pindar: ["sandys-pin"],
+  fasti: ["riley-fasti"],
   "seneca-morals": ["lestrange"],
   montaigne: ["cotton"],
   pensees: ["trotter"],

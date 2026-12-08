@@ -482,6 +482,22 @@ Sacred-texts.com now turns automated downloads away, so these come from Project 
   (64, numbered in order); Alexandra and Phaenomena in spans of about 100–150 lines. The Greek, introductions,
   Callimachus' fragments, the index and the translators' notes (mixed with the Greek apparatus on the page) are left
   out.
+- **Pindar** (`scripts/import-pindar.ts`, added Dec 8 2026; Verses Across, Greek & Roman › Pindar) — "The Odes of
+  Pindar, including the principal fragments", translated by Sir John Sandys (Loeb Classical Library, London:
+  Heinemann, 1915; public domain in the US). English translation pages only, from the archive.org scan
+  odesofpindarsand00pinduoft: two OCR readings (archive.org's and a second Windows OCR pass of the page images) merged
+  word by word, running heads, page and line numbers, footnote marks, footnotes and Greek removed, and slips corrected
+  from fix tables checked against the page images. Checked by script (stray marks, accents, and a whole-text alignment with the OCR
+  so nothing is dropped) and spot-checked, not proofread in full; a few OCR slips may remain. Chapter = ode (45) or class of fragments (10); verse = paragraph. Sandys's
+  introductions, the victory subtitles and his notes are left out.
+- **Ovid's Fasti** (`scripts/import-fasti.ts`, added Dec 8 2026; Verses Across, Greek & Roman › Ovid) — translated into
+  English prose with notes by Henry T. Riley (London: Bohn's Classical Library, 1851; public domain), Fasti only, from
+  the archive.org scan fastitristiapont00ovid (which also holds the Tristia, Pontic Epistles, Ibis and Halieuticon).
+  Running heads, page numbers and line-break hyphens removed; the translation (148 paragraphs) proofread against the
+  page images, and the whole text aligned by script with the scan's OCR to make sure nothing was dropped. Riley's notes
+  are corrected by script and spot-checked, not proofread in full; their Greek was retyped. A pale streak on printed
+  p. 87 (Book III) wipes a few words of the text and of note 5 there; they are shown as […]. Chapter = book
+  (January–June); verse = paragraph, with Riley's notes after each book, each headed by the words it explains.
 - **The Quran in Spanish** — Julio Cortés, from the Tanzil Project's translations, which allow
   non-commercial use with credit.
 
