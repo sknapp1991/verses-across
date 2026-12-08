@@ -54,6 +54,7 @@ import {
   PICK_KEYS,
   presetPalette,
   START_FROM,
+  startFromPalette,
   TOKEN_KEYS,
   type CustomSet,
 } from "../src/lib/custom-palette";
@@ -235,7 +236,7 @@ check("tags are two letters and unique", tags.every((t) => /^[A-Z][a-z]$/.test(t
 
 /* ---------- Custom (Dec 2) ---------- */
 // the shared OKLCH maths round-trips every preset colour and some edge colours
-const roundTrip = ["#000000", "#ffffff", "#7f7f7f", "#ff0000", "#00ff00", "#0000ff", "#123456", ...START_FROM.flatMap(({ id }) => [...Object.values(presetPalette(id).light), ...Object.values(presetPalette(id).dark)])];
+const roundTrip = ["#000000", "#ffffff", "#7f7f7f", "#ff0000", "#00ff00", "#0000ff", "#123456", ...START_FROM.flatMap(({ id }) => [...Object.values(startFromPalette(id).light), ...Object.values(startFromPalette(id).dark)])];
 check("oklch round-trips", roundTrip.filter((x) => hex(hexToOklch(x)) !== x), []);
 
 // hex validation
@@ -264,7 +265,7 @@ check("cleanCustomTokens rejects a bad value", cleanCustomTokens({ light: all.li
 // accent as link text is its known shortfall, check-contrast.mts)
 for (const { id } of START_FROM)
   for (const m of ["light", "dark"] as const) {
-    const set = presetPalette(id)[m];
+    const set = startFromPalette(id)[m];
     const t = deriveTokens(set);
     check(`derive ${id} ${m}: every token`, TOKEN_KEYS.filter((k) => !isHex(t[k])), []);
     check(`derive ${id} ${m}: picks kept`, PICK_KEYS.map((k) => t[k]), PICK_KEYS.map((k) => set[k]));

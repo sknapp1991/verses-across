@@ -89,13 +89,37 @@ export function cleanCustomTokens(v: unknown): CustomTokens | null {
 /* ---------- "Start from" ---------- */
 
 export type PresetId = keyof typeof PRESET_PICKS;
-export const START_FROM: readonly { id: PresetId; name: string }[] = [
+/**
+ * More places to start, only in this editor (my brother, hub e3012803: "another 6 more additional color options ...
+ * a scarlet/gold, 5 more others you suggest"). Each passes checkTokens in light and dark as written.
+ */
+const MORE_PICKS = {
+  scarlet: { light: { paper: "#fbf6ef", ink: "#24150f", accent: "#a3141f", panel: "#f4e9dc", glow: "#a86b00" }, dark: { paper: "#170d0c", ink: "#efe2d4", accent: "#f0727a", panel: "#221413", glow: "#e3b341" } },
+  forest: { light: { paper: "#f6f7f1", ink: "#1a2119", accent: "#2f6b3a", panel: "#ebeee2", glow: "#8a5a12" }, dark: { paper: "#0e140f", ink: "#dfe7dc", accent: "#86c99a", panel: "#151d16", glow: "#d9a855" } },
+  ocean: { light: { paper: "#f4f8fa", ink: "#14202a", accent: "#0b5f8a", panel: "#e6eff4", glow: "#00777a" }, dark: { paper: "#0a1219", ink: "#dbe6ee", accent: "#6cb8e6", panel: "#111c25", glow: "#4fd1c5" } },
+  lavender: { light: { paper: "#f9f7fb", ink: "#1f1a26", accent: "#6a3fa0", panel: "#efebf5", glow: "#a2466b" }, dark: { paper: "#121018", ink: "#e5e0ee", accent: "#bca2ec", panel: "#1a1722", glow: "#ee9ab8" } },
+  desert: { light: { paper: "#faf4ec", ink: "#271c14", accent: "#a2471f", panel: "#f2e6d6", glow: "#6d6a10" }, dark: { paper: "#18110c", ink: "#eee2d3", accent: "#f09a6b", panel: "#221912", glow: "#cfc46a" } },
+  royal: { light: { paper: "#f7f7fb", ink: "#151a2e", accent: "#283c9c", panel: "#eaebf4", glow: "#9a6a00" }, dark: { paper: "#0c0e18", ink: "#dfe2f0", accent: "#9fb0ff", panel: "#141726", glow: "#e8c25a" } },
+} as const;
+export type StartId = PresetId | keyof typeof MORE_PICKS;
+export const START_FROM: readonly { id: StartId; name: string }[] = [
   { id: "warm", name: "Warm" },
   { id: "calm", name: "Calm" },
   { id: "classic", name: "Classic" },
   { id: "sepia", name: "Sepia" },
   { id: "night", name: "Night" },
+  { id: "scarlet", name: "Scarlet & gold" },
+  { id: "forest", name: "Forest" },
+  { id: "ocean", name: "Ocean" },
+  { id: "lavender", name: "Lavender" },
+  { id: "desert", name: "Desert" },
+  { id: "royal", name: "Royal blue" },
 ];
+/** A "Start from" choice's five picks, light and dark, as a fresh custom palette. */
+export const startFromPalette = (id: StartId): CustomPalette => {
+  const p = id in MORE_PICKS ? MORE_PICKS[id as keyof typeof MORE_PICKS] : PRESET_PICKS[id as PresetId];
+  return { light: { ...p.light }, dark: { ...p.dark } };
+};
 /** A preset look's five picks, light and dark, as a fresh custom palette. */
 export const presetPalette = (id: PresetId): CustomPalette => ({ light: { ...PRESET_PICKS[id].light }, dark: { ...PRESET_PICKS[id].dark } });
 /** What the editor starts with when nothing is saved: Warm. */

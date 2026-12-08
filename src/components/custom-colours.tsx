@@ -31,6 +31,7 @@ import {
   PICK_LABELS,
   presetPalette,
   START_FROM,
+  startFromPalette,
   TOKEN_KEYS,
   tokenVars,
   type CustomPalette,
@@ -281,12 +282,12 @@ function Editor({ onClose, asking, onKeepEditing }: { onClose: () => void; askin
                   onClick={() => {
                     setWarned(false);
                     setFixNote(false);
-                    setPalette(presetPalette(id));
+                    setPalette(startFromPalette(id));
                   }}
                   className="flex min-h-11 items-center gap-1.5 rounded-lg border border-line bg-raised px-2.5 text-sm hover:border-accent"
                 >
-                  <span aria-hidden className="h-4 w-4 rounded-full ring-1 ring-line" style={{ background: presetPalette(id)[mode].paper }}>
-                    <span className="m-1 block h-2 w-2 rounded-full" style={{ background: presetPalette(id)[mode].accent }} />
+                  <span aria-hidden className="h-4 w-4 rounded-full ring-1 ring-line" style={{ background: startFromPalette(id)[mode].paper }}>
+                    <span className="m-1 block h-2 w-2 rounded-full" style={{ background: startFromPalette(id)[mode].accent }} />
                   </span>
                   {name}
                 </button>
