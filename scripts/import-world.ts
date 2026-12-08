@@ -4381,7 +4381,186 @@ async function pirkeiAvotTaylor() {
   console.log(`mishnah/taylor/pirkei-avot: ${total} sayings`);
 }
 
+/**
+ * The Lotus Sutra, complete: H. Kern's translation from the Sanskrit (Saddharma-Pundarîka or the Lotus of the True Law,
+ * Sacred Books of the East 21, Oxford 1884), from sacred-texts.com (fetched in Chrome Dec 8 2026 under Skylar's
+ * standing OK for Sacred Texts B11 (one a day, docs/texts-to-add.md), saved to data/raw/lotus-kern/, git-ignored).
+ * Kern follows the Sanskrit's 27 chapters (Kumarajiva's Chinese, which Soothill abridges, has 28 in another order),
+ * so it is its own book, not a column beside Soothill. Chapter = Kern's chapter; verse = paragraph, in order: his prose
+ * paragraphs and his numbered stanzas (the stanza numbers kept in the text, as he prints them). The book's title page
+ * and homage are chapter 1's note; chapter 1's title is printed as its first paragraph ("INTRODUCTORY."). Left out:
+ * the site's ad slots. A few slips of the transcription are corrected (FIXES).
+ */
+async function lotusKern() {
+  const raw = JSON.parse(await readFile(path.join(ROOT, "data", "raw", "lotus-kern", "lotus-kern-sacred-texts.json"), "utf8")) as {
+    pages: Record<string, { status: number; title: string; html: string }>;
+  };
+  const text = (h: string) =>
+    decodeEntities(h.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, ""))
+      .replace(/\s+/g, " ")
+      .trim();
+  const SMALL = new Set(["a", "an", "and", "as", "at", "by", "for", "from", "in", "into", "of", "on", "or", "the", "to", "with"]);
+  const titleCase = (s: string) =>
+    s
+      .toLowerCase()
+      .replace(/\p{L}[\p{L}’']*/gu, (w, at: number) => (at > 0 && SMALL.has(w) ? w : w[0].toUpperCase() + w.slice(1)));
+  // the transcription's slips (Dec 8 scan): "chapter:verse" → [as printed, corrected], each matching exactly once
+  const FIXES: Record<string, [string, string][]> = {
+    "1:2": [["BrahmakAyika", "Brahmakâyika"]],
+    "1:37": [["28. joyfully", "28. Joyfully"]],
+    "2:53": [["this. just", "this. Just"]],
+    "2:72": [["sonsof", "sons of"]],
+    "3:126": [["in. so far", "in so far"]],
+    "4:3": [["work. and", "work, and"]],
+    "11:5": [["MahApratibhâna", "Mahâpratibhâna"]],
+    "11:51": [["ouick in arrivinLy", "quick in arriving"]],
+    "13:56": [["this. just", "this. Just"]],
+    "13:63": [["Thou. hast", "Thou hast"]],
+    "15:3": [["utters. these", "utters these"]],
+    "16:2": [["agallochum. trickled", "agallochum trickled"]],
+    "16:43": [["infinite. just", "infinite. Just"]],
+    "19:5": [["of .Æons", "of Æons"]],
+    "21:5": [["svâhâ .With", "svâhâ. With"]],
+    "22:11": [["Tathâgata. just", "Tathâgata. Just"]],
+    "23:1": [["[I.e.", "[i.e."]],
+    "23:8": [["Tathâgata. &c.. replied", "Tathâgata, &c., replied"]],
+    "23:11": [["facultyof", "faculty of"]],
+    "24:21": [[".sharp", "sharp"]],
+    "25:14": [["AbhyudgatarAga", "Abhyudgatarâga"]],
+  };
+  // more slips (Dec 8 review): a stanza's tail repeated from the next one (2:127), stray hyphens and footnote-mark
+  // apostrophes, run-together words
+  Object.assign(FIXES, {
+    "2:42": [["for the the world", "for the world"]],
+    "2:53": [...(FIXES["2:53"] ?? []), ["Tathâgata -knowledge", "Tathâgata-knowledge"]],
+    "2:127": [["blessed rest.vious actions; with due regard to their strenuousness and vigour, as well as their inclination, the Buddhas impart their lights to them.", "blessed rest."]],
+    "3:105": [["promised',", "promised,"]],
+    "4:1": [["MahâKâtyâyana", "Mahâ-Kâtyâyana"]],
+    "4:8": [["What - work", "What work"]],
+    "7:47": [
+      ["whose -voice", "whose voice"],
+      ["lark's'.", "lark's."],
+    ],
+    "8:26": [
+      ["Uruvilvâ.-Kâsyapa", "Uruvilvâ-Kâsyapa"],
+      ["KâIodâyin", "Kâlodâyin"],
+    ],
+    "9:10": [["Ananda, heard", "Ânanda heard"]],
+    "10:2": [["become'", "become"]],
+    "11:64": [["educated'", "educated"]],
+    "13:3": [["he -sees", "he sees"]],
+    "13:46": [["ease'", "ease"]],
+    "16:58": [["suitable'", "suitable"]],
+    "18:9": [["goats. cars", "goats, cars"]],
+    "18:61": [["lie is used", "he is used"]],
+    "22:10": [["sacrifices'", "sacrifices"]],
+    "22:11": [...(FIXES["22:11"] ?? []), ["horizons, So,", "horizons, so,"]],
+    "24:25": [["himself'", "himself"]],
+    "25:1": [["adheres, to", "adheres to"]],
+    "25:14": [...(FIXES["25:14"] ?? []), ["kingsubbavyûha", "king Subhavyûha"], ["Buddha- knowledge", "Buddha-knowledge"], ["Tath âgataimage", "Tathâgata image"]],
+    "27:3": [["spoke in, one voice", "spoke in one voice"]],
+  } satisfies Record<string, [string, string][]>);
+  // misread names and dropped circumflexes, everywhere (Kern's own spellings as he prints them elsewhere in the book)
+  const WORDS: [RegExp, string][] = [
+    [/\bTath(?:igata|algata|dgata|agâta|agata|\.âgata|âgatna)(s?)\b/g, "Tathâgata$1"],
+    [/\bTatbâgata(s?)\b/g, "Tathâgata$1"],
+    [/\b(?:Siriputra|Sariputra)\b/g, "Sâriputra"],
+    [/\bNigas\b/g, "Nâgas"],
+    [/\bNaga(s?)\b/g, "Nâga$1"],
+    [/\bMah(?:i|a)sattva(s?)\b/g, "Mahâsattva$1"],
+    [/\bSakyamuni\b/g, "Sâkyamuni"],
+    [/\bDharmapar(?:yaya|vâya)(s?)\b/g, "Dharmaparyâya$1"],
+    [/\bKasyapa\b/g, "Kâsyapa"],
+    [/\bRahula\b/g, "Râhula"],
+    [/\bSubhavy(?:aha|fiha|u'ha)\b/g, "Subhavyûha"],
+    [/\bVimala,crarbha\b/g, "Vimalagarbha"],
+    [/\bVinialadattâ\b/g, "Vimaladattâ"],
+    [/\bVimaladatta\b(?!â)/g, "Vimaladattâ"],
+    [/\bMañgusri\b(?!î)/g, "Mañgusrî"],
+    [/\bBoddhisattva(s?)\b/g, "Bodhisattva$1"],
+    [/\bkolis\b/g, "kotis"],
+    [/\bthc\b/g, "the"],
+    [/\bsinale\b/g, "single"],
+    [/\bcircumarnbulated\b/g, "circumambulated"],
+    [/\benlio,htenment\b/g, "enlightenment"],
+    [/\bsplendo,ur\b/g, "splendour"],
+    [/\beverlasti\.ngly\b/g, "everlastingly"],
+    [/\bephitet\b/g, "epithet"],
+    [/\bofÆons\b/g, "of Æons"],
+    // a dictionary pass (Dec 8): misread words, each a form that is no English word, fixed wherever it stands
+    ...Object.entries({
+      strivinor: "striving", tbeyare: "they are", wre: "were", investiage: "investigate", femal: "female", faultess: "faultless",
+      theat: "that", congregatino: "congregation", ncur: "incur", reeurring: "recurring", leant: "learnt", benigh: "benign",
+      disousted: "disgusted", villave: "village", looge: "loose", acriel: "aerial", quarteir: "quarter", djestiny: "destiny",
+      orreat: "great", beinas: "beings", pericd: "period", gyood: "good", followino: "following", uncertaint: "uncertainty",
+      ean: "ear", pyinces: "princes", efferts: "effects", manygood: "many good", amazcment: "amazement", knowledue: "knowledge",
+      overwhclming: "overwhelming", rnyriads: "myriads", reallv: "really", mywill: "my will", anunwavering: "an unwavering",
+      tothe: "to the", Bodhisvattva: "Bodhisattva", Tathâgatha: "Tathâgata",
+      // and compounds whose hyphen the transcription lost (Kern prints "great-flowered" elsewhere in the same book)
+      allsurpassing: "all-surpassing", bullockcarts: "bullock-carts", kindhearted: "kind-hearted", allknowing: "all-knowing",
+      wellspoken: "well-spoken", blindborn: "blind-born", jeweltrees: "jewel-trees", welltrained: "well-trained",
+      goldcoloured: "gold-coloured", thirtytwo: "thirty-two", fourcontinental: "four-continental", halfnecklaces: "half-necklaces",
+      wellshaped: "well-shaped", horsecarriages: "horse-carriages", greatflowered: "great-flowered", jasminescented: "jasmine-scented",
+      seventytwo: "seventy-two", crosslegged: "cross-legged", sandalpowder: "sandal-powder", eightyfour: "eighty-four", footboys: "foot-boys",
+    }).map(([a, b]): [RegExp, string] => [new RegExp(`(?<!\\p{L})${a}(?!\\p{L})`, "gu"), b]),
+  ];
+  // and kinds throughout: a stanza's "I" read as "1" ("13. 1 see"), a space before punctuation ("back ."), none
+  // after a comma or semicolon ("hero,who")
+  let general = 0;
+  const tidy = (t: string) => {
+    for (const [re, to] of WORDS) t = t.replace(re, (...m) => (general++, to.replace("$1", typeof m[1] === "string" ? m[1] : "")));
+    return t
+      .replace(/\b1 (know|see|am|will|have|shall|should)\b/g, (_, w: string) => (general++, `I ${w}`))
+      .replace(/ +([,.;:])(?=\s|$)/g, (_, p: string) => (general++, p))
+      .replace(/([,;])(?=\p{L})/gu, (_, p: string) => (general++, `${p} `));
+  };
+  await resetVersion("lotus-kern", "kern");
+  let total = 0;
+  const counts: number[] = [];
+  for (let n = 1; n <= 27; n++) {
+    const page = raw.pages[`/book/saddharma-pundarika-or-the-lotus-of-the-true-law/chapter-${n}`];
+    if (!page || page.status !== 200) throw new Error(`lotus-kern: no page for chapter ${n}`);
+    let h = page.html.replace(/<!---->/g, "").replace(/<div data-ad-vro[^>]*>\s*<div[^>]*><\/div>\s*<\/div>/g, "");
+    let note: string | undefined;
+    if (n === 1) {
+      const front = [...h.matchAll(/<h[12]>([\s\S]*?)<\/h[12]>/g)].map((m) => text(m[1]));
+      note = `${titleCase(front.slice(0, 3).join(" ").replace(/\.$/, ""))}. ${titleCase(front.slice(3).join(" ").replace(/\.$/, ""))}.`;
+      h = h.replace(/<h[12]>[\s\S]*?<\/h[12]>/g, "");
+    } else {
+      const head = /<h1>CHAPTER ([IVXL]+)\.<\/h1>/.exec(h);
+      if (!head || roman(head[1]) !== n) throw new Error(`lotus-kern ${n}: heading ${head?.[1]}`);
+      h = h.replace(head[0], "");
+    }
+    const div = /<div role="heading"[^>]*>([\s\S]*?)<\/div>/.exec(h);
+    if (!div) throw new Error(`lotus-kern ${n}: no title`);
+    h = h.replace(div[0], "");
+    const list = [...h.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => tidy(text(m[1]))).filter(Boolean);
+    const rest = h.replace(/<p>[\s\S]*?<\/p>/g, "").trim();
+    if (rest) throw new Error(`lotus-kern ${n}: text outside paragraphs: ${rest.slice(0, 120)}`);
+    let title = text(div[1]);
+    if (n === 1) {
+      if (title !== "CHAPTER I" || list[0] !== "INTRODUCTORY.") throw new Error(`lotus-kern 1: opening ${title} / ${list[0]}`);
+      title = list.shift()!;
+    }
+    title = tidy(titleCase(title.replace(/\.$/, ""))); // (after the casing: "RAHULA" → "Rahula" → "Râhula")
+    for (const k of list.keys()) {
+      for (const [a, b] of FIXES[`${n}:${k + 1}`] ?? []) {
+        if (list[k].split(a).length !== 2) throw new Error(`lotus-kern ${n}:${k + 1}: fix "${a}" matches ${list[k].split(a).length - 1} times`);
+        list[k] = list[k].replace(a, b);
+      }
+    }
+    if (!list.length) throw new Error(`lotus-kern ${n}: no paragraphs`);
+    await writeChapter("lotus-kern", "kern", "lotus-kern", n, numbered(list), note, title);
+    total += list.length;
+    counts.push(list.length);
+  }
+  report("lotus-kern", 27, total);
+  console.log(`lotus-kern  general fixes: ${general}`);
+  console.log(`lotus-kern  verses per chapter: min ${Math.min(...counts)}, max ${Math.max(...counts)}`);
+}
+
 const ALL: Record<string, () => Promise<unknown>> = {
+  lotusKern,
   pirkeiAvotTaylor,
   kebraNagast,
   manu,

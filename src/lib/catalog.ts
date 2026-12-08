@@ -140,6 +140,7 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   kalevala: ["kirby"],
   "book-of-the-dead": ["renouf"],
   lotus: ["soothill"],
+  "lotus-kern": ["kern"],
   jataka: ["rhys-davids"],
   masnavi: ["redhouse"],
   "diamond-sutra": ["gemmell"],

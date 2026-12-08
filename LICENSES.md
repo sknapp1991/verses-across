@@ -784,6 +784,19 @@ From Project Gutenberg (read from its mirror).
   chapter 1's note and the colophon closes chapter 117. His preface, introduction, plates,
   footnote marks (the pages carry no footnote text), index and list of Bible passages are left out.
 
+## The Lotus Sutra, complete (Kern) (added Dec 8 2026, `scripts/import-world.ts lotusKern`)
+
+- **Saddharma-Pundarîka or the Lotus of the True Law** — translated from the Sanskrit by H. Kern, Sacred Books of the
+  East vol. 21 (Oxford: Clarendon Press, 1884); public domain (published 1884; Kern died 1917); text from
+  sacred-texts.com's transcription (raw copy kept private, git-ignored). Kern's 27 chapters, which follow the Sanskrit
+  (the Chinese of Kumarajiva, which Soothill abridges above, has 28 in another order), so it is its own book rather than
+  a column beside Soothill; verse = paragraph, in order: his prose and his numbered stanzas, the stanza numbers kept as
+  he prints them. His chapter titles, spellings, round-bracket glosses and the short notes he sets in square brackets
+  inside the text are kept; the title page and homage are chapter 1's note. About 260 slips of the transcription are
+  corrected after a scan, a review and a dictionary pass (a stanza's "I" read as "1", misread names such as "Tathigata"
+  and "Siriputra", dropped circumflexes, spacing, lost hyphens in compounds, a stanza's tail repeated from the next
+  one at 2:127, stray footnote-mark apostrophes). His introduction and footnotes are left out.
+
 ## Language readers: Spanish and French stories (Literature › Language Readers, added Dec 7 2026, `scripts/import-readers.ts`)
 
 - **Cuentos y leyendas** — E. C. Hills and Juan Cano, *Cuentos y leyendas, with exercises and vocabulary* (Boston:

@@ -66,6 +66,7 @@
     { "id": "shih-king", "name": "The Shih King (Book of Poetry)", "versification": "shih-king" },
     { "id": "hsiao-king", "name": "The Hsiao King (Classic of Filial Piety)", "versification": "hsiao-king" },
     { "id": "lotus", "name": "The Lotus Sutra", "versification": "lotus" },
+    { "id": "lotus-kern", "name": "The Lotus Sutra (Kern, complete)", "versification": "lotus-kern" },
     { "id": "jataka", "name": "The Jataka Tales", "versification": "jataka" },
     { "id": "masnavi", "name": "The Masnavi of Rumi", "versification": "masnavi" },
     { "id": "diamond-sutra", "name": "The Diamond Sutra", "versification": "diamond-sutra" },
@@ -2583,6 +2584,23 @@
       "versification": "lotus"
     },
     {
+      "id": "kern",
+      "work": "lotus-kern",
+      "abbr": "Kern",
+      "name": "Saddharma-Pundarika, or the Lotus of the True Law (H. Kern)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1884,
+      "translator": "H. Kern, from the Sanskrit",
+      "license": "Public Domain",
+      "licenseNote": "The whole Lotus Sutra in Kern's 27 chapters, which follow the Sanskrit (Kumarajiva's Chinese, abridged by Soothill on this site, has 28 in another order); verse = paragraph, in order: his prose and his numbered stanzas, with the stanza numbers kept as he prints them. His chapter titles, spellings (Sâriputra, Tathâgata), round-bracket glosses and the short notes he sets in square brackets inside the text are kept; about 260 slips of the transcription are corrected; the title page and homage are chapter 1's note. His introduction and footnotes are left out. From sacred-texts.com's transcription.",
+      "attribution": "Saddharma-Pundarîka or the Lotus of the True Law, translated by H. Kern, Sacred Books of the East vol. 21 (Oxford: Clarendon Press, 1884), public domain; text from sacred-texts.com.",
+      "sourceUrl": "https://sacred-texts.com/book/saddharma-pundarika-or-the-lotus-of-the-true-law",
+      "licensed": false,
+      "versification": "lotus-kern"
+    },
+    {
       "id": "rhys-davids",
       "work": "jataka",
       "abbr": "Rhys Davids",
@@ -4200,10 +4218,11 @@
         {
           "id": "mahayana",
           "name": "Mahayana Sutras",
-          "about": "Two Mahayana Buddhist sutras composed in India c. 1st century BC to 4th century AD and widely read in East Asia: the Lotus Sutra (abridged), which teaches through parables a single vehicle to buddhahood and the Buddha's immeasurable lifespan, and the Diamond Sutra, a short dialogue on the perfection of wisdom.",
+          "about": "Mahayana Buddhist sutras composed in India c. 1st century BC to 4th century AD and widely read in East Asia: the Lotus Sutra (Soothill's abridgement and Kern's complete translation), which teaches through parables a single vehicle to buddhahood and the Buddha's immeasurable lifespan, and the Diamond Sutra, a short dialogue on the perfection of wisdom.",
           "layer": "scripture",
           "items": [
             { "id": "lotus", "name": "The Lotus Sutra (Soothill, abridged)", "work": "lotus", "chapters": 28, "chapterName": "Lotus Sutra" },
+            { "id": "lotus-kern", "name": "The Lotus Sutra (Kern, complete)", "work": "lotus-kern", "chapters": 27, "chapterName": "Chapter", "note": "The whole sutra in H. Kern's 1884 translation from the Sanskrit, in its 27 chapters: the parables of the burning house, the lost son and the healing herbs, and the Buddha's endless lifespan. Soothill's abridgement above follows the Chinese order of 28 chapters." },
             { "id": "diamond-sutra", "name": "The Diamond Sutra", "work": "diamond-sutra", "chapters": 32, "chapterName": "Diamond Sutra" }
           ]
         },
