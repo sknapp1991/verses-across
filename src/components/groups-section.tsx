@@ -5,8 +5,9 @@
  * is opened.
  */
 import { GroupChat } from "./group-chat";
+import { useStudy, type StudyItem } from "@/lib/study";
+import { clearGroupFocus, GROUP_FOCUS, takeGroupFocus } from "@/lib/group-share";
 import { sendChat } from "@/lib/group-chat";
-import { StreakIcon } from "./streak-icon";
 import { useMode } from "@/lib/mode";
 import { SITE_NAME } from "@/lib/site";
 import Link from "next/link";
@@ -73,18 +74,10 @@ export const rememberName = (n: string) => {
 const field = "h-10 w-full rounded-lg border border-line bg-raised px-3 text-base outline-none focus:ring-2 focus:ring-accent/50 md:text-sm";
 const btn = "min-h-10 rounded-lg px-3 text-sm";
 
+// (moved to src/lib/group-share.ts so the verse menu can use it too; still exported from here)
+export { openGroupChat } from "@/lib/group-share";
+
 /** The Study groups panel (side dock on a wide screen, a sheet on a phone). */
-/**
- * Open the Study groups panel with one group's card open at its chat (the home page's Study groups tile: my
- * brother's ticket f3779423, "1 click" to a group's chat). A group of one has no chat yet: its card opens.
- */
-const FOCUS = "va-group-focus";
-let focusCode: string | null = null;
-export function openGroupChat(code: string) {
-  focusCode = code;
-  openPanel("groups");
-  window.dispatchEvent(new CustomEvent(FOCUS, { detail: code }));
-}
 
 export function GroupsPanel() {
   return (
@@ -260,14 +253,6 @@ function JoinForm({ onDone, code }: { onDone: () => void; code?: string }) {
   );
 }
 
-function ago(t: number) {
-  const m = Math.round((Date.now() - t) / 60000);
-  if (m < 2) return "now";
-  if (m < 60) return `${m} min ago`;
-  const h = Math.round(m / 60);
-  if (h < 24) return `${h} h ago`;
-  return `${Math.round(h / 24)} d ago`;
-}
 
 /** Progress in the group's book: "Studied" (chapters marked studied) in the accent colour, "Heard" (listened all the way through) in teal. */
 /** The first time a group is opened on this device: how groups work, in three lines (hub a92da77c). */
@@ -393,6 +378,23 @@ function Scorecard({ id, m, onClose }: { id: string; m: Member; onClose: () => v
   );
 }
 
+/** The first chapter of a book I haven't studied (null: all of them, or an unknown book). */
+function firstUnstudied(items: Map<string, StudyItem>, work: string, book: string): number | null {
+  const total = findBook(work, book)?.chapters ?? 0;
+  const done = new Set<number>();
+  for (const it of items.values()) if (it.kind === "studied" && it.work === work && it.book === book) done.add(Number(it.chapter));
+  for (let c = 1; c <= total; c++) if (!done.has(c)) return c;
+  return null;
+}
+
+/** A group's tabs (chat v2, my brother's hub 9e229ae8). */
+type GroupTab = "chat" | "reading" | "people";
+const GROUP_TABS: [GroupTab, string][] = [
+  ["chat", "Chat"],
+  ["reading", "Reading"],
+  ["people", "People"],
+];
+
 /** Which of a group's readings this device shows progress for: { group code: "work/book" } (none: the focus). */
 const VIEWING = "va-group-viewing:v1";
 
@@ -400,6 +402,7 @@ function GroupCard({ g }: { g: MyGroup }) {
   // Simple mode (Dec 1): no levels, streaks or scorecards on screen, just names and this week's reading
   const { simple } = useMode();
   const { ref } = useReaderState();
+  const { items: studyItems } = useStudy();
   const [view, setView] = useState<GroupView | null>(null);
   const [err, setErr] = useState<string | null>(null);
   // badges the team gave me (kept on this device): only then is "Show the badges I've been given" offered
@@ -411,29 +414,28 @@ function GroupCard({ g }: { g: MyGroup }) {
     return () => window.removeEventListener(BADGES_EVENT, on);
   }, []);
   // (opened at its chat from the home page: a card mounting now, or one already on screen)
-  const [wantChat, setWantChat] = useState(() => {
-    if (focusCode !== g.code) return false;
-    focusCode = null;
-    return true;
-  });
+  const [wantChat, setWantChat] = useState(() => takeGroupFocus(g.code));
   const [open, setOpen] = useState(wantChat);
   useEffect(() => {
     const on = (e: Event) => {
       if ((e as CustomEvent<string>).detail !== g.code) return;
-      focusCode = null;
+      clearGroupFocus();
       setOpen(true);
       setWantChat(true);
     };
-    window.addEventListener(FOCUS, on);
-    return () => window.removeEventListener(FOCUS, on);
+    window.addEventListener(GROUP_FOCUS, on);
+    return () => window.removeEventListener(GROUP_FOCUS, on);
   }, [g.code]);
   // the card under the buttons: the invite (QR) or the chat, one at a time (hub a3b33a99)
-  const [card, setCard] = useState<null | "invite" | "chat">(null);
+  const [card, setCard] = useState<null | "invite">(null);
   if (wantChat && view) {
     setWantChat(false);
-    if (view.members.length >= 2) setCard("chat");
+    if (view.members.length >= 2) setTab("chat");
   }
   const [settings, setSettings] = useState(false);
+  // Group chat v2 (my brother, hub 9e229ae8): three tabs, Chat first; a group of one opens at People (Invite)
+  const [tab, setTab] = useState<GroupTab | null>(null);
+  const tabNow: GroupTab = tab ?? (view && view.members.length < 2 ? "people" : "chat");
   // whose scorecard is open (one at a time)
   const [shown, setShown] = useState<string | null>(null);
   const refresh = useCallback(
@@ -471,7 +473,6 @@ function GroupCard({ g }: { g: MyGroup }) {
   useEffect(() => {
     try {
       const v = (JSON.parse(localStorage.getItem(VIEWING) ?? "{}") as Record<string, string>)[g.code];
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- this device's choice is only readable after hydration
       if (v) setViewingState(v);
     } catch {
       /* fine without */
@@ -503,8 +504,6 @@ function GroupCard({ g }: { g: MyGroup }) {
   // finished together: at least two people sharing their progress of the book shown, every one at every chapter
   const sharing = view?.members.map(progressOf).filter((x): x is { studied: number; heard: number; total: number } => !!x) ?? [];
   const allDone = !!shownBook && !finishedShown && sharing.length >= 2 && sharing.every((x) => x.studied >= x.total);
-  // the members and their progress fold away, so the chat is easy to read (hub a92da77c)
-  const [membersOpen, setMembersOpen] = useState(true);
   const [askOwner, setAskOwner] = useState<string | null>(null);
   // the group's listing in the open groups directory (loaded when Settings opens; see open-group-settings.tsx)
   const [listing, setListing] = useState<ListingState | null>(null);
@@ -554,6 +553,8 @@ function GroupCard({ g }: { g: MyGroup }) {
     }
   };
   const nameOf = (id: string) => view?.members.find((m) => m.id === id)?.name ?? "someone";
+  // my next chapter of the focus: the first one I haven't studied (chat v2's pinned line)
+  const nextChapter = book ? firstUnstudied(studyItems, book.work, book.book) : null;
 
   return (
     <div className="rounded-xl border border-line">
@@ -576,7 +577,8 @@ function GroupCard({ g }: { g: MyGroup }) {
             type="button"
             onClick={() => {
               setOpen(true);
-              setTimeout(() => document.getElementById(`group-chat-${g.code}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+              setTab("chat");
+              setTimeout(() => document.getElementById(`group-chat-${g.code}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
             }}
             aria-label={unread ? `Chat: ${unread} new` : "Chat"}
             className="relative flex min-h-9 shrink-0 items-center gap-1 rounded-full border border-line px-3 text-xs font-medium text-ink hover:bg-raised"
@@ -592,7 +594,6 @@ function GroupCard({ g }: { g: MyGroup }) {
       </div>
       {open && (
         <div className="space-y-3 border-t border-line px-3 py-2 text-sm">
-          <HowGroupsWork />
           {role?.takeover && view?.roles && (
             <div className="rounded-lg border border-accent/50 bg-accent-soft px-3 py-2 text-xs">
               <p className="text-ink">
@@ -618,6 +619,77 @@ function GroupCard({ g }: { g: MyGroup }) {
             </div>
           )}
 
+          {/* Chat · Reading · People, with Refresh and Settings as small icons (chat v2, hub 9e229ae8) */}
+          <div className="flex items-center gap-1">
+            <div role="tablist" aria-label={`${view?.meta?.name ?? g.name}: show`} className="flex flex-1 gap-1 rounded-lg bg-raised p-0.5">
+              {GROUP_TABS.map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={tabNow === id}
+                  onClick={() => setTab(id)}
+                  className={`min-h-9 flex-1 rounded-md text-sm ${tabNow === id ? "bg-surface font-semibold text-ink shadow-sm" : "text-muted hover:text-ink"}`}
+                >
+                  {label}
+                  {id === "chat" && unread > 0 && tabNow !== "chat" && (
+                    <span className="ml-1 rounded-full bg-accent px-1.5 text-[10px] font-semibold tabular-nums text-accent-ink">{unread > 9 ? "9+" : unread}</span>
+                  )}
+                </button>
+              ))}
+            </div>
+            <button type="button" onClick={() => void refresh()} aria-label="Refresh" title="Refresh" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-raised hover:text-ink">
+              ↻
+            </button>
+            <button
+              type="button"
+              onClick={() => setSettings(!settings)}
+              aria-pressed={settings}
+              aria-label="Group settings"
+              title="Settings"
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-raised ${settings ? "bg-accent-soft text-accent" : "text-muted hover:text-ink"}`}
+            >
+              ⚙
+            </button>
+          </div>
+
+          {/* ---- Chat ---- */}
+          {tabNow === "chat" && (
+            <>
+              {book && (
+                // pinned: this week's focus and my next chapter of it, one tap away
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-accent-soft px-3 py-1.5 text-xs text-ink">
+                  <span>
+                    📌 Focus: <strong className="font-semibold">{bookLabel(book)}</strong>
+                  </span>
+                  {nextChapter && (
+                    <Link
+                      href={readHref({ work: book.work, book: book.book, chapter: nextChapter }, DEFAULT_VERSIONS[book.work] ?? [])}
+                      className="ml-auto font-semibold text-accent underline-offset-2 hover:underline"
+                    >
+                      Read {chapterTitle(findBook(book.work, book.book), nextChapter, book.book)} →
+                    </Link>
+                  )}
+                </p>
+              )}
+              {view && view.members.length >= 2 ? (
+                <div id={`group-chat-${g.code}`} className="scroll-mt-4">
+                  <GroupChat g={g} members={view.members} onKeysMade={onKeysMade} onStale={onStale} tall />
+                </div>
+              ) : view ? (
+                <div className="rounded-lg border border-dashed border-line px-3 py-4 text-center text-xs text-muted">
+                  <p>The chat starts when someone joins.</p>
+                  <button type="button" onClick={() => { setTab("people"); setCard("invite"); }} className={`${btn} mt-2 bg-accent font-medium text-accent-ink`}>
+                    Invite someone
+                  </button>
+                </div>
+              ) : null}
+            </>
+          )}
+
+          {/* ---- Reading ---- */}
+          {tabNow === "reading" && (
+          <>
           {/* the group's readings: tap one to see everyone's progress in it (your own view; the ★ is the group's focus) */}
           {view?.meta && chips.length > 0 && (
             <div className="space-y-1.5">
@@ -654,12 +726,6 @@ function GroupCard({ g }: { g: MyGroup }) {
                   )}
                 </p>
               )}
-            </div>
-          )}
-          {/* the chat, right under the readings and above the goal (hub 994d98e9), always shown: no button (hub e233bcc5) */}
-          {view && view.members.length >= 2 && (
-            <div id={`group-chat-${g.code}`} className="scroll-mt-4">
-              <GroupChat g={g} members={view.members} onKeysMade={onKeysMade} onStale={onStale} />
             </div>
           )}
           {view && (
@@ -732,26 +798,48 @@ function GroupCard({ g }: { g: MyGroup }) {
             </div>
           )}
 
-          {view && (
-            <div>
-              <button
-                type="button"
-                onClick={() => setMembersOpen(!membersOpen)}
-                aria-expanded={membersOpen}
-                className="flex w-full items-center justify-between rounded-md bg-raised px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-muted hover:text-ink"
-              >
-                <span>
-                  Members &amp; progress <span className="font-normal text-faint">{view.members.length}</span>
-                </span>
-                <span aria-hidden className={`transition ${membersOpen ? "rotate-90" : ""}`}>
-                  ›
-                </span>
-              </button>
-              {membersOpen && (
+          {/* everyone's progress in the book shown: a name and one bar each */}
+          {view && shownBook && (
+            <ul className="divide-y divide-line/70">
+              {view.members.map((m) => {
+                const p = progressOf(m);
+                return (
+                  <li key={m.id} className="py-1.5">
+                    <p className="truncate text-xs font-medium text-ink">
+                      {m.name}
+                      {m.mine ? " (you)" : ""}
+                    </p>
+                    {p ? (
+                      <BookBar kind="Studied" done={p.studied} total={p.total} book={bookLabel(shownBook) ?? "the book"} />
+                    ) : (
+                      <p className="text-[11px] text-faint">{m.weekMins != null ? "No progress here yet." : "Progress not shared"}</p>
+                    )}
+                    {m.reading && !m.mine && (
+                      <Link
+                        href={readHref({ work: m.reading.work, book: m.reading.book, chapter: m.reading.chapter }, DEFAULT_VERSIONS[m.reading.work] ?? [])}
+                        className="block text-[11px] text-accent underline-offset-2 hover:underline"
+                      >
+                        Reading {chapterTitle(findBook(m.reading.work, m.reading.book), m.reading.chapter, m.reading.book)}: join them
+                      </Link>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          </>
+          )}
+
+          {/* ---- People: names with level; tap a name for the scorecard ---- */}
+          {tabNow === "people" && view && (
+            <div className="space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+                {view.members.length} {view.members.length === 1 ? "person" : "people"}
+              </p>
                 <ul className="divide-y divide-line/70">
                   {view.members.map((m) => {
-                    const p = progressOf(m);
                     const r = roleOf(view.roles, m.id);
+                    const level = !simple && m.profile && typeof m.profile === "object" && typeof m.profile.level === "number" ? m.profile.level : null;
                     return (
                       <li key={m.id} className="py-2">
                         <p className="flex items-baseline justify-between gap-2">
@@ -780,28 +868,11 @@ function GroupCard({ g }: { g: MyGroup }) {
                           {/* badges the team gave this member: only ones that verify (src/lib/issued-badges.ts) */}
                           {m.badges && <BadgeMarks list={m.badges} gid={view.gid} mid={m.id} who={m.name} />}
                           {r && <span className="shrink-0 rounded-full bg-accent-soft px-2 text-[10px] font-semibold text-accent">{r}</span>}
-                          <span className="ml-auto shrink-0 text-[11px] text-faint">{ago(m.at)}</span>
+                          {/* names with level only (my brother, hub 9e229ae8); streak, time and totals are in the scorecard */}
+                          {level != null && <span className="ml-auto shrink-0 text-xs font-medium tabular-nums text-muted">Lv {level}</span>}
                         </p>
-                        {m.weekMins != null ? (
-                          <p className="text-xs text-muted">
-                            {/* spelled out (hub 994d98e9): the level, the streak, then this week's time and chapters (any book) */}
-                            {!simple && m.profile && typeof m.profile.level === "number" ? `Level ${m.profile.level} · ` : ""}
-                            {!simple && (
-                              <>
-                                {m.streak ?? 0} day streak <StreakIcon days={m.streak ?? 0} /> ·{" "}
-                              </>
-                            )}
-                            {m.weekMins} min this week · {m.weekChapters ?? 0}{" "}
-                            {m.weekChapters === 1 ? "chapter" : "chapters"} this week (any book)
-                          </p>
-                        ) : (
-                          <p className="text-xs text-faint">Progress not shared</p>
-                        )}
                         {/* my own garland, on this device only (Garland v2; nothing unless Garland is open here) */}
                         {m.mine && <GroupGarlandSlot />}
-                        {shownBook && p && <BookBar kind="Studied" done={p.studied} total={p.total} book={bookLabel(shownBook) ?? "the book"} />}
-                        {shownBook && p && <BookBar kind="Heard" done={p.heard} total={p.total} book={bookLabel(shownBook) ?? "the book"} />}
-                        {shownBook && !p && m.weekMins != null && <p className="mt-1 text-[11px] text-faint">No progress in {bookLabel(shownBook)} shown yet.</p>}
                         {!simple && shown === m.id && m.profile && (
                           <Scorecard
                             id={`scorecard-${m.id}`}
@@ -812,41 +883,22 @@ function GroupCard({ g }: { g: MyGroup }) {
                             }}
                           />
                         )}
-                        {m.reading && !m.mine && (
-                          <Link
-                            href={readHref({ work: m.reading.work, book: m.reading.book, chapter: m.reading.chapter }, DEFAULT_VERSIONS[m.reading.work] ?? [])}
-                            className="mt-0.5 block text-xs text-accent underline-offset-2 hover:underline"
-                          >
-                            Reading {chapterTitle(findBook(m.reading.work, m.reading.book), m.reading.chapter, m.reading.book)}: join them
-                          </Link>
-                        )}
                       </li>
                     );
                   })}
                 </ul>
-              )}
+              <button
+                type="button"
+                onClick={() => setCard(card === "invite" ? null : "invite")}
+                aria-pressed={card === "invite"}
+                className={`${btn} w-full border border-line ${card === "invite" ? "bg-accent-soft text-accent" : "text-ink hover:bg-raised"}`}
+              >
+                Invite someone
+              </button>
+              {card === "invite" && <Invite g={g} />}
+              <HowGroupsWork />
             </div>
           )}
-
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setCard(card === "invite" ? null : "invite")}
-              aria-pressed={card === "invite"}
-              className={`${btn} flex-1 border border-line ${card === "invite" ? "bg-accent-soft text-accent" : "text-ink hover:bg-raised"}`}
-            >
-              Invite
-            </button>
-            <button type="button" onClick={() => void refresh()} className={`${btn} border border-line text-ink hover:bg-raised`}>
-              Refresh
-            </button>
-            <button type="button" onClick={() => setSettings(!settings)} className={`${btn} border border-line text-ink hover:bg-raised`}>
-              Settings
-            </button>
-          </div>
-
-          {card === "invite" && <Invite g={g} />}
-          {/* (the chat sits higher up, above the goal: hub 994d98e9) */}
 
           {settings && (
             <div className="space-y-2 rounded-lg border border-line px-3 py-2">

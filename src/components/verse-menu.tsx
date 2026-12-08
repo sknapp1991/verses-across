@@ -19,7 +19,9 @@ import { MAIL_CHOICES, mailWith, openEmail, setMailWith } from "@/lib/email-with
 import { askAboutVerse, sendAi, useAiChat } from "@/lib/ai-chat";
 import { useSettings, versionColor } from "@/lib/settings";
 import { renderVerseImage, shareVerseImage } from "@/lib/verse-image";
-import { ChatIcon, CloseIcon, ClockIcon, CopyIcon, HeadphonesIcon, ImageIcon, LinkIcon, MailIcon, SparkIcon, StarIcon } from "./icons";
+import { ChatIcon, CloseIcon, ClockIcon, CopyIcon, HeadphonesIcon, ImageIcon, LinkIcon, MailIcon, SparkIcon, StarIcon, UsersIcon } from "./icons";
+import { useGroups } from "@/lib/groups";
+import { shareVerseToGroup } from "@/lib/group-share";
 import { Modal } from "./modal";
 import { usePrivate } from "@/lib/privacy";
 import { hasInterlinear, showInterlinear } from "./interlinear-panel";
@@ -82,6 +84,7 @@ function MenuBody({
   useStudy(); // re-render on changes
   const ai = useAiChat();
   const privateMode = usePrivate(); // no "Ask in ChatGPT / Claude" links either: they send the verse to another site
+  const groups = useGroups(); // "Send to group" only for a reader in a study group (chat v2, hub 9e229ae8)
   const settings = useSettings();
   // Simple mode (src/lib/mode.ts): no Interlinear, and Ask AI is one button, "Ask about this verse"
   const simple = settings.uiMode === "simple";
@@ -280,6 +283,18 @@ function MenuBody({
           <button type="button" onClick={share} className={`${pill} border-line`}>
             <LinkIcon width={18} height={18} /> Share
           </button>
+          {groups.length > 0 && !privateMode && texts[0] && (
+            <button
+              type="button"
+              onClick={() => {
+                closeVerseMenu();
+                shareVerseToGroup({ label: `${reference}${texts[0].abbr ? ` (${texts[0].abbr})` : ""}`, text: texts[0].text, href: link() });
+              }}
+              className={`${pill} border-line`}
+            >
+              <UsersIcon width={18} height={18} /> {groups.length === 1 ? "Send to my group" : "Send to a group"}
+            </button>
+          )}
           <button type="button" onClick={email} aria-expanded={askMail} className={`${pill} border-line`}>
             <MailIcon width={18} height={18} /> Email
           </button>

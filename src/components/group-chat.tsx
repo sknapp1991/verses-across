@@ -10,6 +10,28 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ensureWhisperKeys, loadChat, sendChat, type ChatLine } from "@/lib/group-chat";
 import { getGroups, type Member, type MyGroup } from "@/lib/groups";
 import { markChatSeen } from "@/lib/group-unread";
+import { parseVerseMessage, setPendingVerse, usePendingVerse, verseMessage } from "@/lib/group-share";
+import Link from "next/link";
+
+/** A verse sent from the verse menu (chat v2, hub 9e229ae8): a card; tap it and you're at that passage. */
+function VerseCard({ text }: { text: string }) {
+  const v = parseVerseMessage(text);
+  if (!v) return <span className="text-ink">{text}</span>;
+  const body = (
+    <>
+      <span className="block text-xs font-semibold text-accent">📖 {v.label}</span>
+      <span className="mt-0.5 block font-serif text-[15px] leading-snug text-ink">“{v.text}”</span>
+    </>
+  );
+  return v.path ? (
+    <Link href={v.path} className="mt-1 block rounded-lg border border-line bg-raised px-3 py-2 hover:border-accent">
+      {body}
+      <span className="mt-1 block text-[11px] text-faint">Open the passage →</span>
+    </Link>
+  ) : (
+    <span className="mt-1 block rounded-lg border border-line bg-raised px-3 py-2">{body}</span>
+  );
+}
 
 /** A colour per person (the same on every device): a hue from their member id, lightness from the theme. */
 const hue = (id: string) => parseInt(id.slice(0, 6), 16) % 360;
@@ -21,7 +43,8 @@ const time = (t: number) => {
 const SLOW = 15_000;
 const FAST = 5_000;
 
-export function GroupChat({ g, members, onKeysMade, onStale }: { g: MyGroup; members: Member[]; onKeysMade: () => void; onStale: () => void }) {
+export function GroupChat({ g, members, onKeysMade, onStale, tall = false }: { g: MyGroup; members: Member[]; onKeysMade: () => void; onStale: () => void; tall?: boolean }) {
+  const pendingVerse = usePendingVerse();
   const [lines, setLines] = useState<ChatLine[] | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
@@ -94,19 +117,21 @@ export function GroupChat({ g, members, onKeysMade, onStale }: { g: MyGroup; mem
     if (el && nearBottom.current) el.scrollTop = el.scrollHeight;
   }, [lines, sending]);
 
-  const send = async () => {
-    const text = draft.trim();
+  const send = async (verse = false) => {
+    // a verse waiting from the verse menu goes as its own card; anything typed follows as a message
+    const text = verse && pendingVerse ? verseMessage(pendingVerse) : draft.trim();
     if (!text || sending) return;
+    if (verse) setPendingVerse(null);
     busyUntil.current = Date.now() + 60_000;
     nearBottom.current = true;
     setSending(text);
-    setDraft("");
+    if (!verse) setDraft("");
     const me = getGroups().find((x) => x.code === g.code) ?? g;
     const e = await sendChat(me, members, text).catch((x) => (x as Error).message);
     setSending(null);
     if (e) {
       setErr(e);
-      setDraft(text);
+      if (!verse) setDraft(text);
       if (/hasn’t opened the chat/.test(e)) onStale(); // they may have, since the list was loaded
       return;
     }
@@ -164,7 +189,7 @@ export function GroupChat({ g, members, onKeysMade, onStale }: { g: MyGroup; mem
           const el = e.currentTarget;
           nearBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
         }}
-        className="max-h-72 min-h-24 space-y-1.5 overflow-y-auto overscroll-contain py-1 text-sm"
+        className={`${tall ? "max-h-[55vh] min-h-48" : "max-h-72 min-h-24"} space-y-1.5 overflow-y-auto overscroll-contain py-1 text-sm`}
       >
         {lines === null && !err && <p className="text-xs text-faint">Loading the chat…</p>}
         {lines?.length === 0 && <p className="text-xs text-faint">No messages yet. Say hello! To whisper to one person: /w name message</p>}
@@ -180,7 +205,7 @@ export function GroupChat({ g, members, onKeysMade, onStale }: { g: MyGroup; mem
                 </span>
               )}
               <span className={l.whisper ? "" : "text-faint"}>: </span>
-              <span className={l.whisper ? "" : "text-ink"}>{l.text}</span>
+              {l.text.startsWith("📖 ") && !l.whisper ? <VerseCard text={l.text} /> : <span className={l.whisper ? "" : "text-ink"}>{l.text}</span>}
               <span className="ml-1.5 whitespace-nowrap text-[11px] text-faint">
                 {time(l.at)}
                 {l.mine && (
@@ -216,6 +241,20 @@ export function GroupChat({ g, members, onKeysMade, onStale }: { g: MyGroup; mem
         <p role="alert" className="text-xs text-red-600">
           {err}
         </p>
+      )}
+      {pendingVerse && (
+        <div className="rounded-lg border border-accent/50 bg-accent-soft px-3 py-2 text-xs">
+          <p className="font-semibold text-ink">📖 {pendingVerse.label}</p>
+          <p className="mt-0.5 line-clamp-2 text-muted">“{pendingVerse.text}”</p>
+          <div className="mt-1.5 flex gap-2">
+            <button type="button" onClick={() => void send(true)} disabled={!!sending} className="min-h-9 flex-1 rounded-lg bg-accent px-3 text-sm font-medium text-accent-ink disabled:opacity-50">
+              Send to {g.name}
+            </button>
+            <button type="button" onClick={() => setPendingVerse(null)} className="min-h-9 rounded-lg border border-line px-3 text-sm text-ink hover:bg-raised">
+              Cancel
+            </button>
+          </div>
+        </div>
       )}
       <form
         className="flex gap-2"
