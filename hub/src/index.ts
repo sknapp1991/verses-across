@@ -241,7 +241,7 @@ export default {
       if (path === "/api/comments" && m === "POST") return addComment(env, me, owner, await req.json());
 
       // Uploads (to R2, 10 MB parts) and media
-      if (path === "/api/uploads" && m === "POST") return startUpload(env, me, worker, await req.json());
+      if (path === "/api/uploads" && m === "POST") return startUpload(env, me, worker, await req.json(), approver);
       r = /^\/api\/uploads\/([a-f0-9]{16})\/part\/(\d{1,5})$/.exec(path);
       if (r && m === "PUT") return uploadPart(env, req, me, r[1], Number(r[2]));
       r = /^\/api\/uploads\/([a-f0-9]{16})\/complete$/.exec(path);
@@ -661,7 +661,7 @@ async function uatResult(env: Env, me: string, b: Row, tester = false) {
 
 /* ---------------- Uploads and media ---------------- */
 
-async function startUpload(env: Env, me: string, owner: boolean, b: Row) {
+async function startUpload(env: Env, me: string, owner: boolean, b: Row, team = false) {
   const kind = b.ownerKind === "approval" ? "approval" : "report";
   const ownerId = clip(b.ownerId, 16);
   const size = Number(b.size);
@@ -676,8 +676,9 @@ async function startUpload(env: Env, me: string, owner: boolean, b: Row) {
   const table = kind === "report" ? "reports" : "approvals";
   const exists = await env.DB.prepare(`SELECT id, ${kind === "report" ? "author" : "created_by"} AS who FROM ${table} WHERE id = ?`).bind(ownerId).first<{ who: string }>();
   if (!exists) return bad("Not found", 404);
-  // A report's files come from its author (or the owner); Claude only adds clips to approvals.
-  if (kind === "report" && (me === "claude" || (exists.who !== me && !owner))) return bad("Not your report", 403);
+  // A report's files come from its author, the owner or anyone on the team (my brother could not add a picture to a
+  // ticket Claude had opened, hub 8f5d7081); a tester only to their own; Claude only adds clips to approvals.
+  if (kind === "report" && (me === "claude" || (exists.who !== me && !owner && !team))) return bad("Not your report", 403);
   const id = uid();
   const key = `${kind}/${ownerId}/${id}-${name}`;
   const up = await env.MEDIA.createMultipartUpload(key, { httpMetadata: { contentType: type } });
