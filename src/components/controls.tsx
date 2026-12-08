@@ -1333,14 +1333,36 @@ export function AccentSwatches({ labelledBy }: { labelledBy: string }) {
 
 /** "Colours" (Dec 1, src/lib/palette.ts): in Settings (Reading) and Display options. Per device. */
 export function ColoursControl({ showLabel = true }: { showLabel?: boolean }) {
-  const { uiPalette, uiAccent } = useSettings();
+  const { uiPalette, uiAccent, theme } = useSettings();
   const id = useId();
   const accentId = useId();
+  const lightId = useId();
+  const night = paletteForcesDark(uiPalette);
   return (
     <div className="space-y-1.5">
       <span id={id} className={showLabel ? "block text-sm font-medium" : "sr-only"}>
         Colours
       </span>
+      {/* light or dark here too, so every colour choice is in one place (my brother, hub e3012803) */}
+      <div className="space-y-1">
+        <span id={lightId} className="block px-1 text-xs font-medium text-muted">
+          Light or dark{night ? ": the Night look is always dark" : ""}
+        </span>
+        {!night && (
+          <RadioPills
+            labelledBy={lightId}
+            value={theme}
+            options={[
+              ["light", "Light"],
+              ["dark", "Dark"],
+              ["system", "Auto"],
+            ]}
+            onPick={(t) => updateSettings({ theme: t })}
+            className="grid-cols-3"
+            pillClassName="min-h-9 px-2 text-sm"
+          />
+        )}
+      </div>
       <ColourSwatches labelledBy={id} />
       {uiPalette === "custom" ? (
         <div className="flex flex-wrap items-center gap-x-2 px-1">

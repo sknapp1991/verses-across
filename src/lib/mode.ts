@@ -69,6 +69,8 @@ export function useSimpleHides(): (panel: string) => boolean {
 
 /** The class for anything shown only in Advanced mode (hidden by CSS before the first paint). */
 export const ADV = "adv-only";
+/** The class for anything shown only in Simple mode (my brother, hub 652ff0a9: Advanced's top bar drops what the left menu has). */
+export const SIMPLE = "simple-only";
 
 export function useMode(): { mode: UiMode; simple: boolean } {
   const { uiMode } = useSettings();

@@ -9,7 +9,7 @@ import { LIBRARY_SHELVES, ORIGINS, SITE_SIDE, type Side } from "./site";
 
 type LitEdition = [gid: number, language: string, abbr: string, year: number, author: string, translator: string | null, yearNote: string | null];
 type LitBook = [work: string, book: string, title: string, chapters: number, editions: LitEdition[]];
-type LitCatalog = { books: LitBook[]; refs?: Record<string, CatalogItem>; shelves: { id: string; name: string; intro?: string; collections: { id: string; name: string; section?: string; books: string[] }[] }[] };
+type LitCatalog = { books: LitBook[]; refs?: Record<string, CatalogItem>; shelves: { id: string; name: string; intro?: string; collections: { id: string; name: string; section?: string; about?: string; books: string[] }[] }[] };
 
 /**
  * The scripture catalog, plus the Literature shelf (and its sections) expanded from its compact file
@@ -53,6 +53,7 @@ function withLiterature(base: Catalog, l: LitCatalog): Catalog {
       id: c.id,
       name: c.name,
       ...(c.section ? { section: c.section } : {}),
+      ...(c.about ? { about: c.about } : {}),
       items: c.books.map((w) => items.get(w)!).filter(Boolean),
     })),
   }));

@@ -3,14 +3,13 @@ import { SITE_NAME, SITE_SIDE } from "@/lib/site";
 import Link from "next/link";
 import { chapterTitle } from "@/lib/catalog";
 import { useEffect, useRef, useState } from "react";
-import { totalUnread, useGroupsUnread } from "@/lib/group-unread";
-import { ArticlesIcon, CalendarIcon, FlaskIcon, LanguagesIcon, LibraryIcon, HomeIcon, MenuIcon, SearchIcon, ShareIcon, SlidersIcon, UsersIcon } from "./icons";
+import { ArticlesIcon, CalendarIcon, FlaskIcon, LanguagesIcon, LibraryIcon, HomeIcon, MenuIcon, SearchIcon, ShareIcon, SlidersIcon } from "./icons";
 import { ReadTogether } from "./read-together";
 import { isShowing, openSettings, togglePanel, useUi, type PanelId } from "@/lib/ui-store";
-import { useMediaQuery, useSettings, WIDE_QUERY } from "@/lib/settings";
+import { useSettings } from "@/lib/settings";
 import { openSearch } from "./search-store";
-import { ChapterSwipeControl, ColoursControl, ModeControl, PrivacyControl, SavedSetups, ThemeToggle, VersionChooser, ZoomControl } from "./controls";
-import { ADV, useMode } from "@/lib/mode";
+import { ChapterSwipeControl, ColoursControl, ModeControl, PrivacyControl, SavedSetups, VersionChooser, ZoomControl } from "./controls";
+import { ADV, SIMPLE, useMode } from "@/lib/mode";
 import { useReaderState } from "./use-reader-state";
 import { AiButton } from "./ai-button";
 import { OfflineDownloadsButton } from "./downloads-dialog";
@@ -33,7 +32,6 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
     if (!home) noteVisit(`${ref.work}/${ref.book}/${ref.chapter}`);
   }, [ref.work, ref.book, ref.chapter, home]);
   // (the Study groups button, and its unread check, only where the bar shows it: a computer)
-  const wideBar = useMediaQuery(WIDE_QUERY, false);
 
   return (
     // Phone (Simple mode refinement, phase 2): Menu, Home, where you are, Search and Listen, each with a short label
@@ -90,8 +88,8 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
       {/* Buttons in groups of related ones (a thin line between groups on a wide screen). */}
       <Group label="Search and study panels">
         <PanelButton id="search" label="Search the text" title="Search (/)" icon={<SearchIcon />} onOpen={() => openSearch()} short="Search" />
-        {/* (on a phone, My Study is a row in the menu) */}
-        <PanelButton id="study" label="My Study" title="My Study: favorites, notes, highlights" icon={<LibraryIcon />} className="hidden desk:flex" />
+        {/* (on a phone, My Study is a row in the menu; in Advanced on a computer, a tile in the left menu: hub 652ff0a9) */}
+        <PanelButton id="study" label="My Study" title="My Study: favorites, notes, highlights" icon={<LibraryIcon />} className={`hidden desk:flex ${SIMPLE}`} />
         {/* Articles (my brother, hub 0ce4b4a3, Nov 23): a page of its own, so a link; on a phone it is in the More sheet.
             Verses Across only: on Library Across /articles leaves the site. */}
         {SITE_SIDE === "scriptures" && (
@@ -123,14 +121,8 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
         <span className={`${ADV} contents`}>
           <ProgressButton />
         </span>
-        <PanelButton id="plans" label="Plans and goals" title="Plans & Goals: reading plans and daily goals" icon={<CalendarIcon />} className="hidden desk:flex" />
-        {/* Study groups straight to their panel, and Read together (share this spot) on its own button beside it
-            (my brother's ticket 62f7e444, Nov 23; they had been one menu since hub 1e79e2c3) */}
-        {wideBar && (
-          <span className={`${ADV} contents`}>
-            <GroupsButton />
-          </span>
-        )}
+        <PanelButton id="plans" label="Plans and goals" title="Plans & Goals: reading plans and daily goals" icon={<CalendarIcon />} className={`hidden desk:flex ${SIMPLE}`} />
+        {/* (Study groups: a tile in the left menu, with the chat's new-message count; it was a button here, Advanced only, until hub 652ff0a9) */}
         <span className={`${ADV} hidden desk:flex`}>
           <TopPopover label="Read together: share this page" title="Read together: send a link to this exact spot" icon={<ShareIcon />}>
             <ReadTogether />
@@ -153,7 +145,7 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
         </Group>
         <Divider />
         <Group label="More">
-          <ThemeToggle />
+          {/* (light / dark: now in Display options → Colours, hub e3012803) */}
           <TopPopover label="Display options" title={SITE_SIDE === "library" ? "Saved setups, swiping, offline and more" : "Saved setups, words of Jesus in red, swiping, offline and more"} icon={<SlidersIcon />}>
             {(close) => (
             <>
@@ -231,17 +223,6 @@ function Group({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 const Divider = () => <span aria-hidden className="hidden h-7 w-px shrink-0 bg-line desk:block" />;
-
-/** Study groups, with a dot when a group's chat has something new (hub a92da77c). */
-function GroupsButton() {
-  const n = totalUnread(useGroupsUnread());
-  return (
-    <span className="relative flex">
-      <PanelButton id="groups" label={n ? `Study groups: ${n} new in the chat` : "Study groups"} title="Study groups: shared progress and a group chat" icon={<UsersIcon />} />
-      {n > 0 && <span aria-hidden className="pointer-events-none absolute right-1 top-1 h-2.5 w-2.5 rounded-full border-2 border-panel bg-accent" />}
-    </span>
-  );
-}
 
 /** A top-bar button for a panel of the side dock (pressed while it shows). */
 function PanelButton({ id, label, title, icon, onOpen, className = "flex", short }: { id: PanelId; label: string; title: string; icon: React.ReactNode; onOpen?: () => void; className?: string; short?: string }) {

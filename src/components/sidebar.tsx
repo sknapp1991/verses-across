@@ -18,7 +18,9 @@ import { CalendarIcon, ChevronDown, ChevronRight, CloseIcon, CollapseIcon, Expan
 import { usePinch } from "./use-gestures";
 import { useReaderState } from "./use-reader-state";
 import { formatStamp, useStudy } from "@/lib/study";
-import { useMode } from "@/lib/mode";
+import { ADV, useMode } from "@/lib/mode";
+import { ProgressGlyph } from "./trophy-icon";
+import { totalUnread, useGroupsUnread } from "@/lib/group-unread";
 import { useGroups } from "@/lib/groups";
 import { openPanel, openSettings, openSheet } from "@/lib/ui-store";
 import { openJoinWithCode } from "./groups-section";
@@ -306,6 +308,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         <li key={c.id} className="pl-3">
           <ItemRow
             item={{ ...c.items[0], name: c.name }}
+            sub={aboutOf(c)}
             open={isOpen(`b:${c.items[0].work}/${c.items[0].id}`)}
             onToggle={() => toggle(`b:${c.items[0].work}/${c.items[0].id}`)}
             current={ref}
@@ -318,7 +321,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     const soon = c.items.every((i) => i.status === "coming-soon");
     return (
       <li key={c.id} className="pl-3">
-        <InfoRow note={c.note} name={c.name}>
+        <InfoRow note={aboutOf(c)} name={c.name}>
           <TreeButton level={1} open={isOpen(cid)} onClick={() => toggle(cid)}>
             <span className={`font-medium ${currentPath.has(cid) ? "text-accent" : ""}`}>{c.name}</span>
             {soon && <Soon />}
@@ -393,7 +396,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           <li key={lid} className="pl-3">
             <ItemRow
               item={{ ...it, name: c.name }}
-              sub={label}
+              sub={[label, aboutOf(c)].filter(Boolean).join(". ")}
               open={isOpen(`b:${it.work}/${it.id}`)}
               onToggle={() => toggle(`b:${it.work}/${it.id}`)}
               current={ref}
@@ -409,7 +412,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       const flat = flatLayer(g.cols);
       return (
         <li key={lid} className="pl-3">
-          <InfoRow note={flat && g.cols[0].note ? `${count}. ${g.cols[0].note}` : count} name={label}>
+          <InfoRow note={flat && aboutOf(g.cols[0]) ? `${count}. ${aboutOf(g.cols[0])}` : count} name={label}>
             <TreeButton level={1} open={open} onClick={() => toggle(lid)}>
               <span className={`min-w-0 font-medium ${currentPath.has(lid) ? "text-accent" : "text-muted"}`}>{label}</span>
               <Progress {...progressOf(g.cols.flatMap((c) => c.items))} />
@@ -727,6 +730,9 @@ function TreeButton({
  * A row with a small (i) beside it (my brother, Dec 6, hub d11fc53d: the notes under shelves and books "clutter the
  * menu by default"): the note shows under the row only when (i) is tapped, and as a tooltip on hover. No note, no (i).
  */
+/** A shelf's (i) text: what it is, then any note about this shelf (hub 7de366c3). */
+const aboutOf = (c: { about?: string; note?: string }) => [c.about, c.note].filter(Boolean).join(" ") || undefined;
+
 function InfoRow({ note, name, children }: { note?: string; name: string; children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   // No note: the same row with an empty slot where (i) would be, so progress bars and counts line up down the menu
@@ -894,22 +900,30 @@ function BookRow({
  */
 function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void }) {
   const groups = useGroups();
-  const rows = menuRows(groups.length > 0);
+  const unread = totalUnread(useGroupsUnread());
+  // A computer in Advanced (my brother, hub 652ff0a9): an even 3 x 2, with Groups (also for joining one) and Progress
+  // here instead of in the top bar. Phones and Simple keep menuRows as it is.
+  const DESK_ADV = `hidden desk:block ${ADV}`;
+  const rows: (MenuRow | "progress")[] = [...menuRows(true)];
+  rows.splice(rows.indexOf("settings"), 0, "progress");
   const go = (f: () => void) => () => {
     onNavigate?.();
     f();
   };
   const row = "flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] font-medium text-ink hover:bg-raised desk:min-h-9 desk:gap-2 desk:rounded-lg desk:px-2 desk:text-sm";
   const icon = "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent desk:h-6 desk:w-6 desk:rounded-md";
-  const ROW: Record<MenuRow, { label: string; icon: React.ReactNode; act?: () => void; cls?: string }> = {
+  const ROW: Record<MenuRow | "progress", { label: string; icon: React.ReactNode; act?: () => void; cls?: string }> = {
     home: { label: "Home", icon: <HomeIcon width={18} height={18} /> },
     study: { label: "Study", icon: <LibraryIcon width={18} height={18} />, act: () => openPanel("study") },
     plans: { label: "Plans", icon: <CalendarIcon width={18} height={18} />, act: () => openPanel("plans") },
     group: {
-      label: groups.length > 1 ? "Groups" : "Group",
+      label: groups.length === 1 ? "Group" : "Groups",
       icon: <UsersIcon width={18} height={18} />,
       act: () => openPanel("groups"),
+      // in no group: only on a computer in Advanced (to find or start one)
+      cls: groups.length ? undefined : DESK_ADV,
     },
+    progress: { label: "Progress", icon: <ProgressGlyph size={18} />, act: () => openPanel("progress"), cls: DESK_ADV },
     settings: { label: "Settings", icon: <GearIcon width={18} height={18} />, act: () => openSettings() },
     more: { label: "More", icon: <MoreIcon width={18} height={18} />, act: () => openSheet(), cls: "desk:hidden" },
   };
@@ -923,6 +937,12 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
               {r.icon}
             </span>
             <span className="min-w-0 flex-1 truncate">{r.label}</span>
+            {/* something new in a group's chat (the dot the top bar's Groups button had) */}
+            {id === "group" && unread > 0 && (
+              <span className="shrink-0 rounded-full bg-accent px-1.5 text-[10px] font-semibold tabular-nums text-accent-ink" aria-label={`${unread} new`}>
+                {unread > 9 ? "9+" : unread}
+              </span>
+            )}
           </>
         );
         return (

@@ -73,6 +73,11 @@ export const collectionSchema = z.object({
   layer: z.enum(["scripture", "beyond", "teaching"]).optional(),
   /** A short neutral note shown under the shelf when it is open (Ethiopian Orthodox canon: whose scripture it is). */
   note: z.string().min(1).optional(),
+  /**
+   * What the shelf or work is, behind the (i) by its name in the library menu (my brother, hub 7de366c3: every shelf has
+   * one, "precise yet comprehensive"). Neutral, 1-3 sentences.
+   */
+  about: z.string().min(1).max(400).optional(),
   items: z.array(itemSchema),
 });
 

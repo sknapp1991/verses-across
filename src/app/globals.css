@@ -1020,6 +1020,9 @@ html[data-mode="simple"] .adv-only,
 html[data-mode="simple"] .tabbar-slot {
   display: none !important;
 }
+html:not([data-mode="simple"]) .simple-only {
+  display: none !important;
+}
 html[data-mode="simple"] {
   --simple-room: 1.3; /* × the space between verses (reader.tsx) */
 }
