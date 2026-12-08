@@ -763,7 +763,7 @@ function GroupCard({ g }: { g: MyGroup }) {
                               onClick={() => setShown(shown === m.id ? null : m.id)}
                               aria-expanded={shown === m.id}
                               aria-controls={`scorecard-${m.id}`}
-                              className="-my-1 min-w-0 truncate py-1 text-left font-medium text-ink underline-offset-2 hover:underline"
+                              className="-my-1 min-w-[5rem] truncate py-1 text-left font-medium text-ink underline-offset-2 hover:underline"
                             >
                               {m.name}
                               {m.mine ? " (you)" : ""}
@@ -772,7 +772,7 @@ function GroupCard({ g }: { g: MyGroup }) {
                               </span>
                             </button>
                           ) : (
-                            <span className="truncate font-medium text-ink">
+                            <span className="min-w-[5rem] truncate font-medium text-ink">
                               {m.name}
                               {m.mine ? " (you)" : ""}
                             </span>

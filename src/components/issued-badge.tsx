@@ -231,7 +231,7 @@ export function BadgeDetails({ b }: { b: Verified }) {
 
 /** The marks next to a member's name in a study group: only the ones that verify, with a proof from the badge's
  * holder for this group and this member id; tap one to see what it is. */
-export function BadgeMarks({ list: raw, gid, mid, who }: { list: unknown; gid: string; mid: string; who: string }) {
+export function BadgeMarks({ list: raw, gid, mid, who, max = 3 }: { list: unknown; gid: string; mid: string; who: string; max?: number }) {
   const key = Array.isArray(raw) && raw.length ? `${gid}|${mid}|${JSON.stringify(raw.slice(0, 5))}` : "";
   const [got, setGot] = useState<{ key: string; list: Verified[] } | null>(null);
   const [open, setOpen] = useState<Verified | null>(null);
@@ -245,13 +245,26 @@ export function BadgeMarks({ list: raw, gid, mid, who }: { list: unknown; gid: s
   }, [key, gid, mid]);
   const list = got && got.key === key ? got.list : [];
   if (!list.length) return null;
+  // At most `max` chips by a name, then "+N" (my brother, hub 9e229ae8: with many badges the name itself was squeezed out)
+  const more = list.slice(max);
   return (
     <>
-      {list.map((b) => (
+      {list.slice(0, max).map((b) => (
         <button key={b.id} type="button" onClick={() => setOpen(b)} aria-label={`${who}: ${b.def.label} badge. What is this?`} className="shrink-0 rounded-full">
           <BadgeChip def={b.def} />
         </button>
       ))}
+      {more.length > 0 && (
+        <button
+          type="button"
+          onClick={() => setOpen(more[0])}
+          title={more.map((b) => b.def.label).join(", ")}
+          aria-label={`${who}: ${more.length} more ${more.length === 1 ? "badge" : "badges"}: ${more.map((b) => b.def.label).join(", ")}`}
+          className="shrink-0 rounded-full bg-raised px-1.5 text-[10px] font-semibold text-muted"
+        >
+          +{more.length}
+        </button>
+      )}
       <Modal open={!!open} onClose={() => setOpen(null)} variant="card" label="Badge">
         {open && (
           <div className="space-y-4 p-5">
