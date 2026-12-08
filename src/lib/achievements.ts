@@ -18,6 +18,9 @@ import type { StudyItem } from "./storage";
 
 export type Stats = {
   readSecs: number;
+  /** seconds reading articles, and in the Study lab (Dec 8) */
+  articleSecs: number;
+  labSecs: number;
   listenSecs: number;
   verses: number;
   chaptersRead: number;
@@ -180,6 +183,8 @@ export function computeStats(a: Activity, items: Map<string, StudyItem>, extras:
   }
   return {
     readSecs: t.read,
+    articleSecs: t.articles,
+    labSecs: t.lab,
     listenSecs: t.listen,
     verses: t.verses,
     chaptersRead: t.chapters,
@@ -363,6 +368,10 @@ export const XP_RULES: { label: string; xp: number; of: (s: Stats) => number; va
   { label: "each chapter heard", xp: 10, of: (s) => s.chaptersHeard },
   { label: "each book heard from start to end", xp: 150, of: (s) => s.booksHeard },
   { label: "each minute reading or listening", xp: 2, of: (s) => Math.floor((s.readSecs + s.listenSecs) / 60) },
+  // articles and the Study lab (my brother, hub b7a80a20): time there counts like reading time. Only adds XP. Counted on
+  // both sites (the level is the same everywhere); the lines show only on Verses Across, where articles and the lab are.
+  { label: "each minute reading an article", xp: 2, of: (s) => Math.floor((s.articleSecs ?? 0) / 60), vaOnly: true },
+  { label: "each minute in the Study lab", xp: 2, of: (s) => Math.floor((s.labSecs ?? 0) / 60), vaOnly: true },
   { label: "each chapter marked as studied", xp: 25, of: (s) => s.studied },
   { label: "each book studied from start to end", xp: 250, of: (s) => s.booksDone },
   { label: "each chapter studied again", xp: 15, of: (s) => s.rereads },

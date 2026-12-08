@@ -18,6 +18,7 @@ import { ARTICLE_TEXT_ID, ArticleListen } from "@/components/article-listen";
 import { ARTICLE_LINES, ARTICLE_SIZES, resumeId, resumeTarget, seriesProgress, upNext, withRead, type ArticleMark, type ReadMap } from "@/lib/article-reading";
 import { FinishedCard, ResumePill, SeriesLine, UpNextCard } from "@/components/article-end";
 import { countArticle } from "@/lib/count";
+import { startActivityTracking } from "@/lib/activity";
 import { FurtherStudy, RefMention, ShareMenu, StudyGuide } from "@/components/article-study";
 import { Bookcase } from "@/components/article-bookcase";
 import { touch } from "@/lib/stamps";
@@ -330,6 +331,8 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
   useEffect(() => {
     if (article.status === "published") countArticle(article.slug);
   }, [article.slug, article.status]);
+  // time reading here counts toward the level, like reading time (my brother, hub b7a80a20; activity.ts)
+  useEffect(() => startActivityTracking(), []);
   const have = DEPTHS.filter((d) => article.tiers[d]);
   // Hydrating a fresh load: the server's default (the inline script hides the text until the switch below). Mounted
   // by a client-side navigation (no hydration, so nothing to agree with): the depth the link asked for, at once.

@@ -20,6 +20,7 @@ import { ThemeToggle } from "./theme-toggle";
 import { ColoursControl } from "./controls";
 import { PaletteIcon } from "./icons";
 import { noteLabVisit } from "@/lib/lab-last";
+import { studyLabOpened } from "@/lib/activity";
 import { ARTICLES_CROSS, crossLinksOn } from "@/lib/cross-links";
 import { SITE_SIDE } from "@/lib/site";
 
@@ -29,6 +30,8 @@ export function LabTopBar({ extra }: { extra?: ReactNode } = {}) {
   const path = usePathname() ?? "";
   // the public tool you were last in, for the Study lab index's "Continue" (lab-last.ts; public tools only)
   useEffect(() => noteLabVisit(path), [path]);
+  // time on a lab page counts toward the level, like reading time (my brother, hub b7a80a20; activity.ts)
+  useEffect(() => studyLabOpened(), []);
   const home = privateHome ?? "/study-lab";
   // on an index, the other way out: the private index links to the public lab, the public one needs nothing
   const onIndex = path === home;

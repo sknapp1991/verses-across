@@ -21,6 +21,8 @@ export type Day = {
   /** seconds per work */ w: Record<string, number>;
   /** verses heard */ hv?: number;
   /** chapters heard: "work/book/chapter" */ hc?: string[];
+  /** seconds reading an article (added Dec 8, hub b7a80a20) */ a?: number;
+  /** seconds in the Study lab, public or private (added Dec 8, hub b7a80a20) */ s?: number;
 };
 export type Activity = { v: 1; days: Record<string, Day> };
 
@@ -78,6 +80,8 @@ function addInto(into: Record<string, Day>, from: Record<string, Day>) {
     t.l += d.l || 0;
     t.v += d.v || 0;
     t.hv = (t.hv ?? 0) + (d.hv || 0);
+    if (d.a) t.a = (t.a ?? 0) + d.a;
+    if (d.s) t.s = (t.s ?? 0) + d.s;
     for (const c of d.ch ?? []) if (!t.ch.includes(c)) t.ch.push(c);
     for (const c of d.hc ?? []) if (!(t.hc ??= []).includes(c)) t.hc.push(c);
     for (const [w, n] of Object.entries(d.w ?? {})) t.w[w] = (t.w[w] ?? 0) + n;
@@ -141,6 +145,15 @@ function bump(fn: (d: Day) => void) {
 const TICK = 5000;
 let lastInput = 0;
 let started = false;
+/** Study lab pages open (each lab page's top bar: useStudyLabTime), so their time counts. */
+let labOpen = 0;
+export function studyLabOpened() {
+  startActivityTracking(); // (the reader's frame starts it elsewhere; a lab page may be the first page opened)
+  labOpen++;
+  return () => {
+    labOpen--;
+  };
+}
 const seenToday = new Set<string>(); // verse keys counted today
 let seenDay = "";
 const onScreenSince = new Map<string, number>();
@@ -239,12 +252,18 @@ function tick() {
   const sp = getSpeech();
   const listening = sp.status === "playing";
   const ch = currentChapter();
-  const reading = !!ch && document.visibilityState === "visible" && now - lastInput < 60_000;
-  if (!listening && !reading) return;
+  const here = document.visibilityState === "visible" && now - lastInput < 60_000;
+  const reading = !!ch && here;
+  // an article open (not the Articles index), or a Study lab page
+  const article = here && !ch && /^\/articles\/[^/]+\/?$/.test(location.pathname);
+  const lab = here && !ch && !article && labOpen > 0;
+  if (!listening && !reading && !article && !lab) return;
   const secs = TICK / 1000;
   const verses = reading && ch ? countVerses(ch.key, now) : 0;
   bump((d) => {
     if (listening) d.l += secs;
+    if (article) d.a = (d.a ?? 0) + secs;
+    if (lab) d.s = (d.s ?? 0) + secs;
     if (reading && ch) {
       d.r += secs;
       d.v += verses;
@@ -278,6 +297,9 @@ export function startActivityTracking() {
 export type Totals = {
   read: number;
   listen: number;
+  /** seconds reading articles, and in the Study lab */
+  articles: number;
+  lab: number;
   verses: number;
   chapters: number;
   days: number;
@@ -290,11 +312,13 @@ export type Totals = {
 
 /** Totals over days from `from` to `to` (inclusive "YYYY-MM-DD"; omit for all time). */
 export function totals(a: Activity, from?: string, to?: string): Totals {
-  const t: Totals = { read: 0, listen: 0, verses: 0, chapters: 0, days: 0, works: new Set(), versesHeard: 0, chaptersHeard: 0, heard: new Map() };
+  const t: Totals = { read: 0, listen: 0, articles: 0, lab: 0, verses: 0, chapters: 0, days: 0, works: new Set(), versesHeard: 0, chaptersHeard: 0, heard: new Map() };
   for (const [k, d] of Object.entries(a.days)) {
     if ((from && k < from) || (to && k > to)) continue;
     t.read += d.r;
     t.listen += d.l;
+    t.articles += d.a ?? 0;
+    t.lab += d.s ?? 0;
     t.verses += d.v;
     t.chapters += d.ch.length;
     t.versesHeard += d.hv ?? 0;
