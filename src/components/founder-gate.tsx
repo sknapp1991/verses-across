@@ -260,3 +260,35 @@ export function useProfileIndex(): ProfileIndex | null {
   }, [open]);
   return open ? idx : null;
 }
+
+/**
+ * An article's links to the private Study lab pages on its subject (article-lab-links.ts; my brother, hub 2eb87843):
+ * nothing unless this device is a founder's, the same check as ProfileSlot. The map names the lab's addresses, so it
+ * loads only after the check passes.
+ */
+export function LabLinksSlot({ slug }: { slug: string }) {
+  const ok = useFounder();
+  const [links, setLinks] = useState<{ href: string; text: string }[] | null>(null);
+  const open = SITE_SIDE === "scriptures" && ok === true;
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    void import("@/lib/article-lab-links").then((m) => live && setLinks(m.ARTICLE_LAB_LINKS[slug] ?? []));
+    return () => {
+      live = false;
+    };
+  }, [open, slug]);
+  if (!open || !links?.length) return null;
+  return (
+    <>
+      {links.map((l) => (
+        <p key={l.href} className="text-sm">
+          <Link href={l.href} className="text-accent underline-offset-2 hover:underline">
+            {l.text} <span aria-hidden>→</span>
+          </Link>{" "}
+          <span className="text-xs text-faint">(private lab)</span>
+        </p>
+      ))}
+    </>
+  );
+}

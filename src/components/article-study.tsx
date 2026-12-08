@@ -23,7 +23,7 @@ import { isRead, pdfMineLabel } from "@/lib/article-reading";
 import { crossLinksOn, labLineFor } from "@/lib/cross-links";
 import { SITE_SIDE } from "@/lib/site";
 import { BarPopup } from "@/components/article-top-bar";
-import { ProfileSlot } from "@/components/founder-gate";
+import { LabLinksSlot, ProfileSlot } from "@/components/founder-gate";
 import { CheckIcon, CloseIcon, ShareIcon } from "./icons";
 
 type Ctx = { slug: string; articleTitle: string };
@@ -370,6 +370,8 @@ export function FurtherStudy({ article, depth }: { article: Article; depth: Dept
           </Link>
         </p>
       )}
+      {/* a founder's device only: the private lab pages on the same subject (hub 2eb87843) */}
+      <LabLinksSlot slug={article.slug} />
     </section>
   );
 }
