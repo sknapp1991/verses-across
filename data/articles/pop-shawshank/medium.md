@@ -4,7 +4,7 @@ The word redemption is in the title, and the film is full of Bibles: one is read
 
 ## Into bondage
 
-![A towering stone wall with one small barred window showing a sliver of sky and a bird.](/article-img/pop-shawshank/wall-with-sliver-of-sky.webp "Illustration made with AI for this article.")
+![A towering stone wall with one small barred window showing a sliver of sky and a bird.](/article-img/pop-shawshank/wall-with-sliver-of-sky.webp "A prison wall with a sliver of sky, for the prophets' promise of liberty to the captives.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 
@@ -42,7 +42,7 @@ The placement is the film's clearest biblical joke and its deepest image: the wa
 
 ## Through the pit
 
-![A dark tunnel opening onto a green field and a clear stream at dawn.](/article-img/pop-shawshank/tunnel-to-green-field.webp "Illustration made with AI for this article.")
+![A dark tunnel opening onto a green field and a clear stream at dawn.](/article-img/pop-shawshank/tunnel-to-green-field.webp "A dark tunnel opening onto a stream and field: brought up out of the pit, and baptism as rising new.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 
@@ -58,7 +58,7 @@ The escape is also the moment the warden's world collapses. Andy has taken the l
 
 ## Hope
 
-![A green shoot growing from a crack in an old grey stone wall, lit by dawn light.](/article-img/pop-shawshank/shoot-in-the-stone.webp "Illustration made with AI for this article.")
+![A green shoot growing from a crack in an old grey stone wall, lit by dawn light.](/article-img/pop-shawshank/shoot-in-the-stone.webp "A green shoot in a stone wall, the hope that is not seen which the story argues for inside prison.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 

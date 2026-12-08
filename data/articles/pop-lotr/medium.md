@@ -16,7 +16,7 @@ That refusal echoes the first temptation in Genesis, the promise of being like g
 
 ## Carrying the burden
 
-![Two walking staffs leaning together on a steep mountain path at dawn, a worn pack at their foot.](/article-img/pop-lotr/two-staffs-on-the-path.webp "Illustration made with AI for this article.")
+![Two walking staffs leaning together on a steep mountain path at dawn, a worn pack at their foot.](/article-img/pop-lotr/two-staffs-on-the-path.webp "Two staffs together on a mountain path, for Sam carrying Frodo and Paul's call to bear one another's burdens.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 
@@ -30,7 +30,7 @@ Tolkien's own interest lay in the cost of the journey: Frodo is wounded in ways 
 
 ## Mercy and Providence
 
-![An unused blade laid down on a mossy rock while a small bird drinks from a puddle beside it.](/article-img/pop-lotr/blade-laid-down.webp "Illustration made with AI for this article.")
+![An unused blade laid down on a mossy rock while a small bird drinks from a puddle beside it.](/article-img/pop-lotr/blade-laid-down.webp "A blade laid down unused: the mercy shown to Gollum that, in Tolkien's telling, saves the quest at the end.")
 
 Early on, Frodo wishes Bilbo had killed the wretched Gollum when he had the chance. Gandalf answers that pity stayed Bilbo's hand, and that Gollum may yet have a part to play. At the very end Frodo fails: at the edge of the fire he claims the Ring for himself. It is Gollum, biting it from his hand and falling, who destroys it.
 
@@ -70,7 +70,7 @@ Tolkien also gives the returning king a long road: Aragorn has to take the Paths
 
 ## Eucatastrophe and the date
 
-![Golden sunrise bursting through storm clouds over a valley in spring blossom.](/article-img/pop-lotr/dawn-breaking-through-storm.webp "Illustration made with AI for this article.")
+![Golden sunrise bursting through storm clouds over a valley in spring blossom.](/article-img/pop-lotr/dawn-breaking-through-storm.webp "Sunrise breaking through storm clouds, Tolkien's eucatastrophe: the sudden joyful turn when all seems lost.")
 
 In his essay On Fairy-Stories, Tolkien coined the word eucatastrophe for the sudden, joyful turn when all seems lost, and he called the Resurrection the greatest such turn. The Lord of the Rings is built toward such a turn: the eagles come, the Ring is unmade, and those thought dead are alive.
 

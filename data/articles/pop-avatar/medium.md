@@ -4,7 +4,7 @@ Avatar is a story about a paradise, the people who live in it, and the company t
 
 ## A garden
 
-![An ancient tree at the centre of a lush garden, a river winding past its roots and deer grazing nearby.](/article-img/pop-avatar/tree-in-the-garden.webp "Illustration made with AI for this article.")
+![An ancient tree at the centre of a lush garden, a river winding past its roots and deer grazing nearby.](/article-img/pop-avatar/tree-in-the-garden.webp "A great tree in a garden by a river, the Eden that viewers see in Pandora's Tree of Souls.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 
@@ -33,7 +33,7 @@ The company's chief administrator sees the Na'vi as an obstacle on a balance she
 
 ## Creation groaning
 
-![A single green seedling growing between felled trunks on a cleared hillside.](/article-img/pop-avatar/seedling-among-stumps.webp "Illustration made with AI for this article.")
+![A single green seedling growing between felled trunks on a cleared hillside.](/article-img/pop-avatar/seedling-among-stumps.webp "A seedling among felled trees: a forest's destruction set beside Paul's creation that groans, waiting to be set free.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 
@@ -62,7 +62,7 @@ The closest biblical parallel is Moses, raised in Pharaoh's palace, who chose to
 
 ## Born again
 
-![A butterfly unfolding its wings beside its empty cocoon on a twig at sunrise.](/article-img/pop-avatar/butterfly-from-cocoon.webp "Illustration made with AI for this article.")
+![A butterfly unfolding its wings beside its empty cocoon on a twig at sunrise.](/article-img/pop-avatar/butterfly-from-cocoon.webp "New life from an empty cocoon, for the story's ending rebirth and Jesus telling Nicodemus to be born again.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 

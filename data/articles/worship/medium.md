@@ -1,6 +1,6 @@
 ## What worship is
 
-![A worn kneeling cushion on a stone floor, lit by a shaft of light from a high window.](/article-img/worship/worn-kneeler-in-light.webp "Illustration made with AI for this article.")
+![A worn kneeling cushion on a stone floor, lit by a shaft of light from a high window.](/article-img/worship/worn-kneeler-in-light.webp "A worn kneeler in a shaft of light: everyone kneels somewhere, giving attention, affection and agency to something.")
 
 We usually think of worship as something that happens in a building: songs, prayers, a sermon, incense, a bowed head. But underneath every form it takes, worship is simpler and more universal than that. It is the active surrender of three things, our **attention**, our **affection** and our **agency**, to whatever we treat as ultimate.
 
@@ -37,7 +37,7 @@ These are noble loves, and people of faith share them. The question this essay a
 
 ## Finite and infinite
 
-![A sandcastle crumbling in the incoming tide, gold coins in the sand, the endless ocean beyond.](/article-img/worship/sandcastle-and-ocean.webp "Illustration made with AI for this article.")
+![A sandcastle crumbling in the incoming tide, gold coins in the sand, the endless ocean beyond.](/article-img/worship/sandcastle-and-ocean.webp "A sandcastle and coins against the endless ocean, the line the traditions draw between finite and infinite worship.")
 
 Here is the dividing line. What you worship will either **free** you or **imprison** you, and much depends on whether it is finite or infinite.
 
@@ -74,7 +74,7 @@ You don't learn what someone worships by asking what they believe. You learn it 
 
 ## How worship has changed over history
 
-![A landscape of standing stones, a temple, a cathedral spire and a city of glass towers stretching to the horizon at dusk.](/article-img/worship/altars-through-the-ages.webp "Illustration made with AI for this article.")
+![A landscape of standing stones, a temple, a cathedral spire and a city of glass towers stretching to the horizon at dusk.](/article-img/worship/altars-through-the-ages.webp "Standing stones, temple, cathedral and glass towers: a broad sketch of how worship's forms have changed through history.")
 
 The objects and forms of worship have shifted again and again. What follows is a broad sketch, not a precise timeline; scholars debate the details, especially for the earliest periods, where we have only bones, cave paintings and burial goods to go on.
 

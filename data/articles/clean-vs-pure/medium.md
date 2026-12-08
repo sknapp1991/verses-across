@@ -6,7 +6,7 @@ This essay separates four words that English tends to blur (clean, pure, dirty a
 
 ## Four words that are not the same
 
-![An ancient stone basin of clear water in a courtyard, with folded white linen and a clay jar beside it.](/article-img/clean-vs-pure/basin-and-linen.webp "Illustration made with AI for this article.")
+![An ancient stone basin of clear water in a courtyard, with folded white linen and a clay jar beside it.](/article-img/clean-vs-pure/basin-and-linen.webp "Water, linen and a jar for washing: the ritual world behind the four words clean, pure, dirty and impure.")
 
 ### Clean (Hebrew *tahor*, Greek *katharos*)
 
@@ -47,7 +47,7 @@ So the pig's status is fixed: it is not food for Israel. A living pig in a villa
 
 ## Why the pig?
 
-![A pig by a stone wall in an ancient farmyard at dusk, with sheep and cattle penned separately beyond.](/article-img/clean-vs-pure/pig-by-the-wall.webp "Illustration made with AI for this article.")
+![A pig by a stone wall in an ancient farmyard at dusk, with sheep and cattle penned separately beyond.](/article-img/clean-vs-pure/pig-by-the-wall.webp "A pig apart from the penned sheep and cattle, for the question of why the pig became the picture of unclean.")
 
 Why did the pig become the very picture of the unclean in biblical imagination? Some modern writers point to health, such as the parasite that causes trichinosis, or to pigs' scavenging habits. The anthropologist Mary Douglas, in her book *Purity and Danger* (1966), offered a different explanation.
 
@@ -82,7 +82,7 @@ Most Christians (Catholic, Eastern Orthodox and Protestant) read the New Testame
 
 ### The wall comes down
 
-![A stone dividing wall with a gap broken through it, opening onto a long table set with bread and figs.](/article-img/clean-vs-pure/wall-and-shared-table.webp "Illustration made with AI for this article.")
+![A stone dividing wall with a gap broken through it, opening onto a long table set with bread and figs.](/article-img/clean-vs-pure/wall-and-shared-table.webp "A dividing wall broken open onto a shared table: the Christian reading that Christ reconciled Jew and Gentile.")
 
 The food laws, on this reading, were a God-given teaching tool that marked Israel off from the nations around it, a wall of separation. Once Christ reconciled Jew and Gentile on the cross, the reality those signs pointed to had come, and the outward markers of separation were no longer needed.
 

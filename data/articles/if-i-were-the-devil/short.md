@@ -10,7 +10,7 @@ I would call rebellion "being true to yourself" and help you build a god who agr
 
 I would put the brightest screen in your pocket and the loneliest hours in your night, and trade your friends for followers.
 
-![A phone glowing blue on a pillow in a dark bedroom, a moth circling the light and an unopened book in shadow.](/article-img/if-i-were-the-devil/phone-glow-in-the-dark.webp "Illustration made with AI for this article.")
+![A phone glowing blue on a pillow in a dark bedroom, a moth circling the light and an unopened book in shadow.](/article-img/if-i-were-the-devil/phone-glow-in-the-dark.webp "A phone glowing in a dark bedroom, the screen where the essay's tempter goes to work on what you see.")
 
 I would sell you something to take the edge off, and keep you tired but never rested, busy but never fruitful.
 
@@ -28,7 +28,7 @@ If I were the devil, I would not have to do most of this myself. I would only ha
 
 ## The last word
 
-![A single oil lamp lighting a dark room, beside a door open onto the first light of dawn.](/article-img/if-i-were-the-devil/lamp-in-the-dark.webp "Illustration made with AI for this article.")
+![A single oil lamp lighting a dark room, beside a door open onto the first light of dawn.](/article-img/if-i-were-the-devil/lamp-in-the-dark.webp "One lamp and an open door at dawn: the traditions agree the tempter can be resisted and does not win.")
 
 The devil does not get it. "Submit yourselves therefore to God. Resist the devil, and he will flee from you." (James 4:7)
 

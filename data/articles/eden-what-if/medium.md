@@ -49,7 +49,7 @@ Picture a caterpillar that never spins its cocoon, because it fears the dark of 
 
 ### Parable: the untuned lute
 
-![An ornate lute lying untouched on a velvet cushion in a stone alcove, a still garden beyond the arch](/article-img/eden-what-if/untuned-lute.webp "The untuned lute: kept forever, never played. Illustration made with AI for this article.")
+![An ornate lute lying untouched on a velvet cushion in a stone alcove, a still garden beyond the arch](/article-img/eden-what-if/untuned-lute.webp "The untuned lute: kept forever, never played.")
 
 In a quiet valley stood a palace built by a master craftsman. In its great hall lay a magnificent lute of cedar, strung with gold. The master told his servant to tend it every day, dusting and polishing it, but never to tune the pegs or pluck the strings to play a song of his own.
 
@@ -144,7 +144,7 @@ As the essay puts it: *the tree of life gives its sweetest fruit only to the han
 
 ### The golden-mended cup
 
-![A white ceramic cup whose cracks are mended with seams of gold, on a wooden table in window light](/article-img/eden-what-if/golden-mended-cup.webp "The golden-mended cup: the seams shine brighter than the clay. Illustration made with AI for this article.")
+![A white ceramic cup whose cracks are mended with seams of gold, on a wooden table in window light](/article-img/eden-what-if/golden-mended-cup.webp "The golden-mended cup: the seams shine brighter than the clay.")
 
 A potter makes a plain clay cup. It falls from the table and shatters. Instead of throwing the pieces away, a master craftsman joins them again with lacquer and powdered gold, the Japanese art called *kintsugi*. The mended seams shine brighter than the clay. The cup is no longer just a container; it is a story of breaking and restoring, stronger and more beautiful than before it fell.
 
@@ -158,7 +158,7 @@ After forty years the king called both sons home. To the first he said: "You hav
 
 ## The three paths together
 
-![One great tree dividing into three branches: a still golden garden, a dark storm, and a branch in blossom and fruit at dawn](/article-img/eden-what-if/three-paths-tree.webp "The three paths as one tree: the still garden, the storm, the blossoming branch. Illustration made with AI for this article.")
+![One great tree dividing into three branches: a still golden garden, a dark storm, and a branch in blossom and fruit at dawn](/article-img/eden-what-if/three-paths-tree.webp "The three paths as one tree: the still garden, the storm, the blossoming branch.")
 
 - **Path one, life only:** innocence that stands still, without real moral choice or growth.
 - **Path two, life then knowledge:** a tragic nightmare, fallenness that cannot die and has no mercy of an end.

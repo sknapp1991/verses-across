@@ -113,8 +113,10 @@ export function markdown(md: string): { html: string; toc: TocEntry[]; words: nu
     const img = /^!\[([^\]]*)\]\((\/article-img\/[a-z0-9/._-]+)(?:\s+"([^"]*)")?\)$/.exec(line.trim());
     if (img) {
       flush();
+      // our own paintings (every /article-img/ path) say so after the caption, so the caption itself can be about the scene
+      const caption = img[3] && img[2].startsWith("/article-img/") ? `${inline(img[3])} <span class="text-faint">· AI illustration</span>` : img[3] ? inline(img[3]) : "";
       out.push(
-        `<figure><img src="${img[2]}" alt="${esc(img[1])}" loading="lazy" decoding="async" width="1216" height="832">${img[3] ? `<figcaption>${inline(img[3])}</figcaption>` : ""}</figure>`,
+        `<figure><img src="${img[2]}" alt="${esc(img[1])}" loading="lazy" decoding="async" width="1216" height="832">${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`,
       );
       continue;
     }

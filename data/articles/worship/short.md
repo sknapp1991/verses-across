@@ -1,6 +1,6 @@
 ## Everyone kneels somewhere
 
-![A worn kneeling cushion on a stone floor, lit by a shaft of light from a high window.](/article-img/worship/worn-kneeler-in-light.webp "Illustration made with AI for this article.")
+![A worn kneeling cushion on a stone floor, lit by a shaft of light from a high window.](/article-img/worship/worn-kneeler-in-light.webp "A worn kneeler in a shaft of light: everyone kneels somewhere, giving attention, affection and agency to something.")
 
 We usually picture worship as something that happens in a building: songs, prayers, a bowed head. Underneath every form, it is simpler than that. To worship something is to give it your **attention**, your **love** and your **effort**, and to treat it as the thing that matters most.
 
@@ -18,7 +18,7 @@ The Psalms say it bluntly about idols of silver and gold: "They that make them a
 
 A finite object of worship (money, status, our own image) can be lost, so it keeps us anxious and guarded. It makes a life smaller. Worship of what the traditions call the infinite tends to do the opposite: it makes a life larger, more generous and less afraid, because what it loves cannot be taken away.
 
-![A sandcastle crumbling in the incoming tide, gold coins in the sand, the endless ocean beyond.](/article-img/worship/sandcastle-and-ocean.webp "Illustration made with AI for this article.")
+![A sandcastle crumbling in the incoming tide, gold coins in the sand, the endless ocean beyond.](/article-img/worship/sandcastle-and-ocean.webp "A sandcastle and coins against the endless ocean, the line the traditions draw between finite and infinite worship.")
 
 ## The test
 

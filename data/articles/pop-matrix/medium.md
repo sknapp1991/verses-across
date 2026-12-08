@@ -4,7 +4,7 @@ The Matrix wears its religious names on its sleeve: a saviour called Neo, a woma
 
 ## A world that is not what it seems
 
-![An old smoky mirror with one patch wiped clear, showing a bright sunlit landscape through it.](/article-img/pop-matrix/dark-glass-wiped-clear.webp "Illustration made with AI for this article.")
+![An old smoky mirror with one patch wiped clear, showing a bright sunlit landscape through it.](/article-img/pop-matrix/dark-glass-wiped-clear.webp "A smoky mirror wiped clear to show a sunlit world: Paul's seeing now only dimly, as in a poor mirror.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 
@@ -31,7 +31,7 @@ The rebels' ship is the Nebuchadnezzar, named after the Babylonian king. In Dani
 
 ## Born again
 
-![A seed splitting open in dark soil, its new shoot climbing toward the light.](/article-img/pop-matrix/seed-splitting-toward-light.webp "Illustration made with AI for this article.")
+![A seed splitting open in dark soil, its new shoot climbing toward the light.](/article-img/pop-matrix/seed-splitting-toward-light.webp "A seed breaking open toward the light, for the new birth Jesus describes to Nicodemus and the story's waking.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 
@@ -58,7 +58,7 @@ Cypher is the Judas of the story. Tired of the hard real world, he strikes a dea
 
 ## Death and rising
 
-![An empty rock-cut tomb at dawn, its round stone rolled aside and light spilling across the grass.](/article-img/pop-matrix/empty-tomb-at-dawn.webp "Illustration made with AI for this article.")
+![An empty rock-cut tomb at dawn, its round stone rolled aside and light spilling across the grass.](/article-img/pop-matrix/empty-tomb-at-dawn.webp "An empty tomb at dawn, the death and rising the story moves through, as the angel says he is risen.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 

@@ -4,7 +4,7 @@ Dumas' novel is one of the great revenge stories, and it is soaked in the Bible'
 
 ## Betrayed and buried alive
 
-![A view up from the bottom of a deep stone pit to a small square of blue sky, a rope hanging down.](/article-img/pop-monte-cristo/light-into-the-pit.webp "Illustration made with AI for this article.")
+![A view up from the bottom of a deep stone pit to a small square of blue sky, a rope hanging down.](/article-img/pop-monte-cristo/light-into-the-pit.webp "Looking up from a deep pit: Dantès betrayed and buried, as Joseph was sold off and forgotten in prison.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 
@@ -29,7 +29,7 @@ That gift cuts both ways. Faria later regrets it, because the knowledge turns Da
 
 ## An instrument of Providence
 
-![A brass balance scale by candlelight, a purse of gold on one pan and a white feather on the other.](/article-img/pop-monte-cristo/scales-and-candle.webp "Illustration made with AI for this article.")
+![A brass balance scale by candlelight, a purse of gold on one pan and a white feather on the other.](/article-img/pop-monte-cristo/scales-and-candle.webp "Scales weighing gold against a feather, for the Count who believes Providence sent him to reward and punish.")
 
 Rich beyond measure, Dantès returns as the Count of Monte Cristo, and he does not think of his plan as mere spite. He thanks God for his freedom and his fortune, and he comes to believe that Providence has spared and enriched him for a purpose: to reward the good and punish the wicked. He first rewards. In secret he saves the shipowner Morrel, who had tried to help him, from ruin, even replacing the lost ship that would have saved the firm.
 
@@ -64,7 +64,7 @@ Earlier he had also spared Mercédès' son Albert, whom he had planned to kill i
 
 ## Wait and hope
 
-![A small boat drawn up on a rocky shore at sunrise, calm sea stretching to the horizon.](/article-img/pop-monte-cristo/boat-on-quiet-shore.webp "Illustration made with AI for this article.")
+![A small boat drawn up on a rocky shore at sunrise, calm sea stretching to the horizon.](/article-img/pop-monte-cristo/boat-on-quiet-shore.webp "A small boat on a calm shore at sunrise, for the novel's last lesson: wait and hope.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 

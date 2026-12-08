@@ -4,13 +4,13 @@ The snake bites, and the snake heals. In Genesis the serpent is "more subtil tha
 
 Then, in the wilderness, poisonous snakes bite the people, and God tells Moses: "Make thee a fiery serpent, and set it upon a pole: and it shall come to pass, that every one that is bitten, when he looketh upon it, shall live." (Numbers 21:8) The image of the killer becomes the cure. Jesus uses the scene of himself: "as Moses lifted up the serpent in the wilderness, even so must the Son of man be lifted up" (John 3:14). And when the people later burned incense to that bronze serpent, King Hezekiah broke it in pieces (2 Kings 18:4): a sign of healing had become an idol.
 
-![A bronze serpent on a tall pole raised over a desert camp at sunset.](/article-img/serpent/bronze-serpent-on-pole.webp "Illustration made with AI for this article.")
+![A bronze serpent on a tall pole raised over a desert camp at sunset.](/article-img/serpent/bronze-serpent-on-pole.webp "Moses' bronze serpent raised on a pole in Numbers 21, where the image of the wound becomes the cure.")
 
 Read the book itself, free: [Aesop's Fables](/read/aesop/aesop/1) in our library.
 
 ## Around the world
 
-![A carved seven-headed cobra hood sheltering an empty lotus seat in a rain-soaked temple courtyard.](/article-img/serpent/naga-canopy-in-rain.webp "Illustration made with AI for this article.")
+![A carved seven-headed cobra hood sheltering an empty lotus seat in a rain-soaked temple courtyard.](/article-img/serpent/naga-canopy-in-rain.webp "A seven-headed naga hood sheltering a seat in the rain, as Mucalinda sheltered the Buddha in the Udana.")
 
 - **Shelter.** In the Buddhist Udana, a storm breaks while the Buddha meditates, and the naga king Mucalinda wraps him in seven coils and spreads his hood over his head (Udana 2.1).
 - **Foundation.** In Hindu tradition Vishnu rests on the endless serpent Shesha, who bears the world on his head. When the gods and their rivals, the asuras, churn the ocean with the serpent Vasuki as their rope, up come both a deadly poison and the nectar of immortality.

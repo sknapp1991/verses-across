@@ -62,7 +62,9 @@ and the preview goes on the hub the day before for "approved".
 - Three paintings per article, each placed inside the section it illustrates (beside the text on a computer, full width
   on a phone), in every depth that has that section (Short can carry two).
 - Made on our own PC with FLUX.2 klein 4B (Apache 2.0), offline, house style "warm, muted classical oil, no text, no
-  faces"; captioned "Illustration made with AI for this article."; files in `public/article-img/<slug>/<name>.webp`
+  faces"; captioned with one short line about the scene (8-22 words: what it shows and the story, verse or idea in the
+  text around it; same caption in every depth), and the build adds "· AI illustration" after it; files in
+  `public/article-img/<slug>/<name>.webp`
   (1216x832, about 90 KB each); markdown `![alt](/article-img/<slug>/<name>.webp "caption")` on its own line.
 - Symbolic scenes only: no depictions of God or Muhammad, no recognisable faces, nothing gory. Pop-culture articles
   never show a film's or book's characters, creatures, costumes, logos or well-known scenes (copyright): only the

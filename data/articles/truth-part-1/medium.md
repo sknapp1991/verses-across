@@ -20,7 +20,7 @@ Classical philosophy defines truth by correspondence (matching reality) and cohe
 
 ## The pillars of truth
 
-![Four stone pillars of an ancient temple standing in a desert at dawn.](/article-img/truth-part-1/four-pillars-at-dawn.webp "Illustration made with AI for this article.")
+![Four stone pillars of an ancient temple standing in a desert at dawn.](/article-img/truth-part-1/four-pillars-at-dawn.webp "Four pillars holding up the temple of truth: correspondence, lived coherence, universality and a transcendent anchor.")
 
 If truth is a temple, what keeps it standing?
 
@@ -41,7 +41,7 @@ The opposite of truth is not just a factual mistake. It is deception and distort
 
 ### The parable of the painted well
 
-![A desert courtyard wall painted with a lifelike well, travellers' staffs beside it and a path leading on to a real oasis.](/article-img/truth-part-1/painted-well.webp "Illustration made with AI for this article.")
+![A desert courtyard wall painted with a lifelike well, travellers' staffs beside it and a path leading on to a real oasis.](/article-img/truth-part-1/painted-well.webp "The parable of the painted well: water painted on stone in the desert, while a path leads to a real oasis.")
 
 Two travelers crossed an endless desert under a relentless sun. Halfway across they came upon a grand courtyard built around a stone well. Banners hung from the pillars: *Here lies the water of life.* Overjoyed, the first traveler lowered his bucket and pulled up dry dust. Looking closer, he saw that the sparkling blue water at the bottom was painted onto flat stone, and the cool breeze came from hidden bellows.
 
@@ -69,7 +69,7 @@ Truth itself, as ultimate reality, does not change. But our grasp of it and our 
 
 ## Where does truth lead?
 
-![An iron gate open at the end of a dark passage, broken chains on the floor and bright fields beyond.](/article-img/truth-part-1/open-gate-to-light.webp "Illustration made with AI for this article.")
+![An iron gate open at the end of a dark passage, broken chains on the floor and bright fields beyond.](/article-img/truth-part-1/open-gate-to-light.webp "An open gate and broken chains, for where truth leads: the truth shall make you free, in John 8:32.")
 
 Across sacred texts and human experience, truth is never meant to stay an idea. It has a destination:
 

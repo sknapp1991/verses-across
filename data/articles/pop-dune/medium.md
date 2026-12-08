@@ -14,7 +14,7 @@ Herbert's point is that the prophecy was engineered. The Bible itself warns agai
 
 ## Into the desert
 
-![A line of footprints leading across endless dunes at dusk under a rising moon.](/article-img/pop-dune/footprints-into-desert.webp "Illustration made with AI for this article.")
+![A line of footprints leading across endless dunes at dusk under a rising moon.](/article-img/pop-dune/footprints-into-desert.webp "Footprints into the deep desert, the Bible's testing ground for Israel and for Jesus, where Paul is tested too.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 
@@ -41,7 +41,7 @@ Herbert pushes the idea further in the sequels, where Paul's son follows a path 
 
 ## The false messiah
 
-![An empty stone throne with a crown on its seat, sand drifting over the steps of a ruined hall.](/article-img/pop-dune/empty-throne-in-sand.webp "Illustration made with AI for this article.")
+![An empty stone throne with a crown on its seat, sand drifting over the steps of a ruined hall.](/article-img/pop-dune/empty-throne-in-sand.webp "An empty throne half buried in sand, for the false messiah and the Bible's warnings about kings and princes.")
 
 By the end of Dune, Paul has become emperor and the Fremen are ready to carry his name across the universe. Dune Messiah, which Herbert described as the planned inversion of the first book's heroic theme, shows the result: a holy war that kills billions, a religion built around Paul that he cannot control, and Paul himself trapped in his own legend.
 
@@ -54,7 +54,7 @@ This is Herbert's stated aim, and it matches some of the Bible's sharpest warnin
 
 ## Water and a green desert
 
-![A spring among desert rocks with grass and wild roses blooming around it.](/article-img/pop-dune/desert-blossoming.webp "Illustration made with AI for this article.")
+![A spring among desert rocks with grass and wild roses blooming around it.](/article-img/pop-dune/desert-blossoming.webp "A spring blooming in the desert, Isaiah's desert that blossoms like a rose, set beside the dream of a green Arrakis.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 

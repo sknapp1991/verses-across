@@ -26,7 +26,7 @@ Genesis itself never calls the serpent Satan. That link is made later. The Wisdo
 
 ## The bronze serpent: the wound becomes the cure
 
-![A bronze serpent on a tall pole raised over a desert camp at sunset.](/article-img/serpent/bronze-serpent-on-pole.webp "Illustration made with AI for this article.")
+![A bronze serpent on a tall pole raised over a desert camp at sunset.](/article-img/serpent/bronze-serpent-on-pole.webp "Moses' bronze serpent raised on a pole in Numbers 21, where the image of the wound becomes the cure.")
 
 In Numbers the people complain in the wilderness, and "the LORD sent fiery serpents among the people, and they bit the people" (Numbers 21:6). The word for "fiery" is *saraph* (burning), the same root as the seraphim of Isaiah's vision. Moses prays, and the answer is strange:
 
@@ -56,7 +56,7 @@ The pattern is clear: the serpent is the chaos that the world's order holds back
 
 ## The nagas: guardians of the Buddha and the world
 
-![A carved seven-headed cobra hood sheltering an empty lotus seat in a rain-soaked temple courtyard.](/article-img/serpent/naga-canopy-in-rain.webp "Illustration made with AI for this article.")
+![A carved seven-headed cobra hood sheltering an empty lotus seat in a rain-soaked temple courtyard.](/article-img/serpent/naga-canopy-in-rain.webp "A seven-headed naga hood sheltering a seat in the rain, as Mucalinda sheltered the Buddha in the Udana.")
 
 In the traditions of India the serpent is often holy. The *nagas* (serpent beings) live in waters and below the earth, guard treasure and rain, and are honored to this day in festivals like Nag Panchami.
 
@@ -76,7 +76,7 @@ A popular story says the Aztecs took Hernán Cortés for the returning Quetzalco
 
 ## The circle: the ouroboros
 
-![A bronze serpent curled into a ring on dark carved stone, its open jaws at its own tail.](/article-img/serpent/ouroboros-circle.webp "Illustration made with AI for this article.")
+![A bronze serpent curled into a ring on dark carved stone, its open jaws at its own tail.](/article-img/serpent/ouroboros-circle.webp "The ouroboros, a serpent biting its own tail, one of the oldest symbols known, from Egypt to the Norse world-serpent.")
 
 A snake biting its own tail is one of the oldest symbols we know. An early example circles a figure on a gilded shrine from Tutankhamun's tomb, in the 14th century BCE. Greek alchemists later drew it with the words "One is the All," and the name ouroboros comes from Greek for "tail-eater." The Norse world-serpent, as we saw, also bites its tail.
 

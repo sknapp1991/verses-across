@@ -40,7 +40,7 @@ The dual matters. Because two is not a plural, a pair is treated as a relationsh
 
 ### The barzakh: the third space in Islamic thought
 
-![Two seas of different colours meeting beside a narrow strip of sand, their waters touching but not mixing.](/article-img/beyond-the-binary/barzakh-two-seas.webp "Illustration made with AI for this article.")
+![Two seas of different colours meeting beside a narrow strip of sand, their waters touching but not mixing.](/article-img/beyond-the-binary/barzakh-two-seas.webp "Two seas that touch without mixing: the barzakh, the in-between realm of Ibn Arabi's Sufi thought that joins two sides.")
 
 In the Sufi metaphysics of Ibn Arabi, this grammar has a cosmic counterpart: the *barzakh*, the isthmus or in-between realm. A *barzakh* stands between two realities, like the line between sunlight and shadow, or the world of imagination between pure spirit and matter. It belongs fully to neither side, yet joins both. It keeps opposites from collapsing into war or splitting apart forever.
 
@@ -56,7 +56,7 @@ This is more than a warning against hypocrisy. It challenges a split way of seei
 
 ### The rope and the snake (Advaita Vedanta)
 
-![A coiled rope on a dusky road, lit by a lantern so its snake-like shadow is shown to be only rope.](/article-img/beyond-the-binary/rope-at-dusk.webp "Illustration made with AI for this article.")
+![A coiled rope on a dusky road, lit by a lantern so its snake-like shadow is shown to be only rope.](/article-img/beyond-the-binary/rope-at-dusk.webp "Shankara's rope at dusk: a lamp shows the feared snake was only a coil of old rope.")
 
 In the teaching of Adi Shankara, a traveler walks a dusty road at dusk. Suddenly he sees a coiled snake in his path. His heart races and he freezes in fear. Then someone brings a lamp, and he sees that the "snake" was only a coil of old rope.
 
@@ -86,7 +86,7 @@ Here the distance between Creator and creature is kept as holy ground, the space
 
 ### Love as the ocean (Advaita and Sufi *fana*)
 
-![A river flowing into a calm ocean at sunrise until the two become one shining surface.](/article-img/beyond-the-binary/river-into-ocean.webp "Illustration made with AI for this article.")
+![A river flowing into a calm ocean at sunrise until the two become one shining surface.](/article-img/beyond-the-binary/river-into-ocean.webp "A river becoming one with the ocean, a picture of Advaita and the Sufi fana, where separation proves never final.")
 
 In non-dual paths, such as the *jnana* of Advaita or the Sufi *fana* (passing away of the self), the distinction is seen as scaffolding. Love is not a link between two separate things; it is the discovery that the separation was never final.
 

@@ -4,7 +4,7 @@ Artificial intelligence now writes fluent prose, paints striking pictures and pr
 
 ## The Blind Sculptor
 
-![A half-carved marble horse in a dark stone room, lit by one thin beam from a peephole, with hammer and chisel at its base.](/article-img/blind-sculptor/dark-room-marble-horse.webp "Illustration made with AI for this article.")
+![A half-carved marble horse in a dark stone room, lit by one thin beam from a peephole, with hammer and chisel at its base.](/article-img/blind-sculptor/dark-room-marble-horse.webp "The Blind Sculptor's dark room: a marble horse carved by someone who has never seen a horse.")
 
 Imagine an artisan shut in a pitch-black, soundproof room with a block of marble, a hammer and a chisel. He has never seen the sun, never met a living creature, and has no idea what a horse is.
 
@@ -22,7 +22,7 @@ It masters the *patterns* of human language and art. It can write a sonnet or pi
 
 ## Adam names the animals
 
-![Animals gathered peacefully at a stream in a morning garden, an open hand reaching toward them.](/article-img/blind-sculptor/animals-gather-at-stream.webp "Illustration made with AI for this article.")
+![Animals gathered peacefully at a stream in a morning garden, an open hand reaching toward them.](/article-img/blind-sculptor/animals-gather-at-stream.webp "The animals brought to Adam in the garden, who in Genesis 2:19 and Qur'an 2:31 knows their names.")
 
 The scriptures describe the opposite: knowing from the **inside out**.
 
@@ -53,7 +53,7 @@ In building AI we are making something in our own image. But we cannot breathe t
 
 We can admire the statue and use it well, in medicine, science and art. But the machine does not feel the sun, does not weep, does not pray, and does not know the horse. Our dignity rests on the breath of God within us.
 
-![A perfect marble horse statue beside a living horse grazing in a meadow, its breath visible in the cool air.](/article-img/blind-sculptor/statue-and-living-horse.webp "Illustration made with AI for this article.")
+![A perfect marble horse statue beside a living horse grazing in a meadow, its breath visible in the cool air.](/article-img/blind-sculptor/statue-and-living-horse.webp "The marble horse beside the living stallion, the difference the essay warns an age of machines may forget.")
 
 > "Who teacheth by the pen, Teacheth man that which he knew not." (Qur'an 96:4–5)
 

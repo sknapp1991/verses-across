@@ -8,7 +8,7 @@ This essay follows that thread: from the base-12 and base-60 numbers of the anci
 
 ## Enoch's gates and the cosmic temple
 
-![A row of great stone gateways on the horizon with the sun rising through one of them.](/article-img/sanctity-of-rhythm/gates-of-the-sun.webp "Illustration made with AI for this article.")
+![A row of great stone gateways on the horizon with the sun rising through one of them.](/article-img/sanctity-of-rhythm/gates-of-the-sun.webp "The sun rising through one of Enoch's gates, the portals of 1 Enoch 72 that mark the seasons.")
 
 At the heart of Enoch's Astronomical Book are the gates, or portals, through which the sun, moon and stars rise and set across the seasons: "And I saw six portals in which the sun rises, and six portals in which the sun sets" (1 Enoch 72:3). As the sun moves through them over the year, the lengths of day and night change in exact steps, counted in eighteen parts.
 
@@ -66,7 +66,7 @@ Twelve stands for wholeness and good order. It joins the heavenly three with the
 
 ## The bridge of music
 
-![An ancient lyre on a stone windowsill at night, its strings lit by candlelight under a starry sky.](/article-img/sanctity-of-rhythm/lyre-under-the-stars.webp "Illustration made with AI for this article.")
+![An ancient lyre on a stone windowsill at night, its strings lit by candlelight under a starry sky.](/article-img/sanctity-of-rhythm/lyre-under-the-stars.webp "A lyre under the stars, for the Pythagorean music of the spheres, where number orders both sound and heavens.")
 
 The followers of Pythagoras discovered that simple number ratios govern musical harmony: an octave is 2:1, a fifth 3:2. From this grew the old idea of the "music of the spheres" (*musica universalis*): that the same proportions that order sound also order the heavens. Christian writers from Boethius to Kepler took up the idea.
 
@@ -85,7 +85,7 @@ A quiet but deep change came when people moved the start of the day.
 
 ### The day that begins at evening
 
-![A table set with bread and candles at dusk, village windows lit and the first stars appearing.](/article-img/sanctity-of-rhythm/evening-table-first-stars.webp "Illustration made with AI for this article.")
+![A table set with bread and candles at dusk, village windows lit and the first stars appearing.](/article-img/sanctity-of-rhythm/evening-table-first-stars.webp "A table set as the first stars appear: in Jewish tradition and Genesis 1, the day begins at evening.")
 
 In Genesis, every day of creation begins in darkness and moves toward light: "And the evening and the morning were the first day" (Genesis 1:5). In Jewish tradition, and in the church's ancient liturgical calendar, the day begins at sunset. This is not a technicality; it carries a whole way of seeing:
 

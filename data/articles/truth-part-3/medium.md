@@ -12,7 +12,7 @@ When Indian Buddhist thought meets this binary, it does not simply vote 0. Its t
 
 ### First picture: the computer and the candle flame
 
-![A candle just blown out, a thin thread of smoke curling up in a moonlit room.](/article-img/truth-part-3/candle-just-blown-out.webp "Illustration made with AI for this article.")
+![A candle just blown out, a thin thread of smoke curling up in a moonlit room.](/article-img/truth-part-3/candle-just-blown-out.webp "A candle just blown out: its flame is neither here nor there, a question no 1 or 0 can answer.")
 
 Imagine a machine built to evaluate logic gates. You enter the statement: *"The flame of the blown-out candle is hiding under the table."* The machine tries to answer 1 or 0. If it says 0, it implies the flame is hiding somewhere else, say in the closet. If it says 1, the flame is under the table. But the flame is neither: it has gone back into the heat and air it came from. To answer truly, the operator has to break the switch.
 
@@ -46,7 +46,7 @@ In that void, you could say, interaction both was and was not. It was not, becau
 
 ### Second picture: the blank canvas
 
-![A blank canvas on an easel in a sunlit studio, brushes and paints waiting on a table.](/article-img/truth-part-3/blank-canvas-studio.webp "Illustration made with AI for this article.")
+![A blank canvas on an easel in a sunlit studio, brushes and paints waiting on a table.](/article-img/truth-part-3/blank-canvas-studio.webp "The blank canvas: empty of form, yet holding every painting that could be made.")
 
 Think of a white canvas before the painter touches it. Is it empty or full? It holds no painted scene (0, as to form), yet it holds every painting that could ever be made (1, as to potential). The void is not a barren desert. Physicists say something similar of the vacuum: even "empty" space is never perfectly still, but restless with possibility.
 
@@ -73,7 +73,7 @@ Letting go of an outside architect, the Buddhist says, does not drop us into a c
 
 ### Third picture: Indra's net
 
-![A vast web of threads across a night sky, a shining dewdrop at every knot reflecting all the others.](/article-img/truth-part-3/indras-net-of-dew.webp "Illustration made with AI for this article.")
+![A vast web of threads across a night sky, a shining dewdrop at every knot reflecting all the others.](/article-img/truth-part-3/indras-net-of-dew.webp "Indra's net, a jewel at every knot reflecting all the others, so that each holds all and all hold each.")
 
 In the heaven of the god Indra hangs a vast net stretching endlessly in every direction. At every knot hangs a single polished jewel, and in each jewel every other jewel is reflected, reflections within reflections without end. No jewel is the first; no jewel is the master. Each holds all the others, and all hold each.
 

@@ -51,7 +51,7 @@ From early on, many Christians have read Genesis 3:15 as the *protoevangelium* (
 
 ## The bronze serpent: the wound becomes the cure
 
-![A bronze serpent on a tall pole raised over a desert camp at sunset.](/article-img/serpent/bronze-serpent-on-pole.webp "Illustration made with AI for this article.")
+![A bronze serpent on a tall pole raised over a desert camp at sunset.](/article-img/serpent/bronze-serpent-on-pole.webp "Moses' bronze serpent raised on a pole in Numbers 21, where the image of the wound becomes the cure.")
 
 ### The story
 
@@ -103,7 +103,7 @@ Thor once fishes for it, in a story told both in the *Prose Edda* and in the *Po
 
 ## The nagas: shelter, foundation and the churning of the sea
 
-![A carved seven-headed cobra hood sheltering an empty lotus seat in a rain-soaked temple courtyard.](/article-img/serpent/naga-canopy-in-rain.webp "Illustration made with AI for this article.")
+![A carved seven-headed cobra hood sheltering an empty lotus seat in a rain-soaked temple courtyard.](/article-img/serpent/naga-canopy-in-rain.webp "A seven-headed naga hood sheltering a seat in the rain, as Mucalinda sheltered the Buddha in the Udana.")
 
 In the traditions of India the serpent is often holy. The *nagas* (serpent beings) live in waters and under the earth. They guard treasures and bring rain, and they are honored to this day, for example at the festival of Nag Panchami.
 
@@ -139,7 +139,7 @@ The K'iche' Maya *Popol Vuh* names a creator, Gucumatz (Q'ukumatz), whose name a
 
 ## The circle: the ouroboros
 
-![A bronze serpent curled into a ring on dark carved stone, its open jaws at its own tail.](/article-img/serpent/ouroboros-circle.webp "Illustration made with AI for this article.")
+![A bronze serpent curled into a ring on dark carved stone, its open jaws at its own tail.](/article-img/serpent/ouroboros-circle.webp "The ouroboros, a serpent biting its own tail, one of the oldest symbols known, from Egypt to the Norse world-serpent.")
 
 A snake biting its own tail is one of the oldest symbols we know. An early example encircles a figure on one of the gilded shrines from Tutankhamun's tomb, in the 14th century BCE. Greek alchemists of late antiquity drew it with the words "One is the All," and the name ouroboros comes from the Greek for "tail-eater." The Norse world-serpent, as we have seen, also "bites his own tail."
 

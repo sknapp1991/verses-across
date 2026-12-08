@@ -4,7 +4,7 @@ On its surface T2 is a chase film: two machines from the future, one sent to kil
 
 ## Judgment Day
 
-![A wheat field under a darkened sun ringed with fire and a low red moon.](/article-img/pop-t2/darkened-sun-over-wheat.webp "Illustration made with AI for this article.")
+![A wheat field under a darkened sun ringed with fire and a low red moon.](/article-img/pop-t2/darkened-sun-over-wheat.webp "A darkened sun and a red moon over wheat: the prophets' day of the LORD behind the name Judgment Day.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 
@@ -66,7 +66,7 @@ The film has spent two hours teaching a machine what a human life is worth, and 
 
 ## No fate: free will
 
-![A crossroads where one road leads to sunlit hills and the other toward a storm.](/article-img/pop-t2/two-roads.webp "Illustration made with AI for this article.")
+![A crossroads where one road leads to sunlit hills and the other toward a storm.](/article-img/pop-t2/two-roads.webp "A crossroads between sunlight and storm, for no fate and Moses' call to choose life.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 
@@ -100,7 +100,7 @@ Fire runs through the film: Sarah's dream of the burning playground, the explosi
 
 ## Hope at the end
 
-![A sword being hammered into a ploughshare on a glowing anvil, sparks flying.](/article-img/pop-t2/sword-into-ploughshare.webp "Illustration made with AI for this article.")
+![A sword being hammered into a ploughshare on a glowing anvil, sparks flying.](/article-img/pop-t2/sword-into-ploughshare.webp "A sword hammered into a ploughshare, Isaiah's picture of nations learning war no more.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 
