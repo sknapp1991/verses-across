@@ -428,13 +428,13 @@ function GroupCard({ g }: { g: MyGroup }) {
   }, [g.code]);
   // the card under the buttons: the invite (QR) or the chat, one at a time (hub a3b33a99)
   const [card, setCard] = useState<null | "invite">(null);
+  // Group chat v2 (my brother, hub 9e229ae8): three tabs, Chat first; a group of one opens at People (Invite)
+  const [tab, setTab] = useState<GroupTab | null>(null);
   if (wantChat && view) {
     setWantChat(false);
     if (view.members.length >= 2) setTab("chat");
   }
   const [settings, setSettings] = useState(false);
-  // Group chat v2 (my brother, hub 9e229ae8): three tabs, Chat first; a group of one opens at People (Invite)
-  const [tab, setTab] = useState<GroupTab | null>(null);
   const tabNow: GroupTab = tab ?? (view && view.members.length < 2 ? "people" : "chat");
   // whose scorecard is open (one at a time)
   const [shown, setShown] = useState<string | null>(null);
@@ -473,6 +473,7 @@ function GroupCard({ g }: { g: MyGroup }) {
   useEffect(() => {
     try {
       const v = (JSON.parse(localStorage.getItem(VIEWING) ?? "{}") as Record<string, string>)[g.code];
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- this device's choice is only readable after hydration
       if (v) setViewingState(v);
     } catch {
       /* fine without */
