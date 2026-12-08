@@ -4,7 +4,7 @@ import { AskHelperButton } from "./ask-helper-button";
 import { findPrompt } from "@/lib/helper-showcase";
 import Link from "next/link";
 import { openFeedback } from "@/lib/feedback";
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { OTHER_NAME, OTHER_ORIGIN, OTHER_SHORT, SITE_SIDE } from "@/lib/site";
 import { chooseSide, LIBRARY_SHELVES, SIDE_NAME, shelvesOf, sideOfWork, useSide, type Side } from "@/lib/side";
 import { recentChapters } from "@/lib/reading-position";
@@ -14,12 +14,13 @@ import { catalog, chapterTitle, DEFAULT_VERSIONS, isLiteratureWork, readHref, ty
 import { findRefs } from "@/lib/refs";
 import { DailyVerse } from "./daily-verse";
 import type { CatalogItem, Collection, Religion } from "@/lib/schema";
-import { CalendarIcon, ChevronDown, ChevronRight, CloseIcon, CollapseIcon, ExpandIcon, GearIcon, HomeIcon, LibraryIcon, MoreIcon, PinIcon, SearchIcon, UsersIcon } from "./icons";
+import { ArticlesIcon, CalendarIcon, ChevronDown, ChevronRight, CloseIcon, CollapseIcon, ExpandIcon, FlaskIcon, GearIcon, HomeIcon, LibraryIcon, MoreIcon, PinIcon, SearchIcon, UsersIcon } from "./icons";
 import { usePinch } from "./use-gestures";
 import { useReaderState } from "./use-reader-state";
 import { formatStamp, useStudy } from "@/lib/study";
 import { ADV, useMode } from "@/lib/mode";
 import { ProgressGlyph } from "./trophy-icon";
+import { useLevel } from "./progress-panel";
 import { totalUnread, useGroupsUnread } from "@/lib/group-unread";
 import { useGroups } from "@/lib/groups";
 import { openPanel, openSettings, openSheet } from "@/lib/ui-store";
@@ -733,15 +734,15 @@ function TreeButton({
 /** A shelf's (i) text: what it is, then any note about this shelf (hub 7de366c3). */
 const aboutOf = (c: { about?: string; note?: string }) => [c.about, c.note].filter(Boolean).join(" ") || undefined;
 
-function InfoRow({ note, name, children }: { note?: string; name: string; children: React.ReactNode }) {
+function InfoRow({ note, name, children, slot }: { note?: string; name: string; children: React.ReactNode; slot?: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   // No note: the same row with an empty slot where (i) would be, so progress bars and counts line up down the menu
-  // (my brother, Dec 6, hub d11fc53d: "making the progress bars align evenly").
+  // (my brother, Dec 6, hub d11fc53d: "making the progress bars align evenly"). `slot` fills it (a tradition's page).
   if (!note)
     return (
       <div className="flex items-center">
         <div className="min-w-0 flex-1">{children}</div>
-        <span aria-hidden className="w-8 shrink-0" />
+        {slot ?? <span aria-hidden className="w-8 shrink-0" />}
       </div>
     );
   return (
@@ -901,18 +902,21 @@ function BookRow({
 function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void }) {
   const groups = useGroups();
   const unread = totalUnread(useGroupsUnread());
-  // A computer in Advanced (my brother, hub 652ff0a9): an even 3 x 2, with Groups (also for joining one) and Progress
-  // here instead of in the top bar. Phones and Simple keep menuRows as it is.
+  // A computer in Advanced (my brother, hub 652ff0a9): an even grid, with Groups (also for joining one), Progress
+  // (with the level), Articles and the Study lab here instead of in the top bar: 4 x 2 on Verses Across, 3 x 2 on
+  // Library Across. Phones and Simple keep menuRows as it is.
   const DESK_ADV = `hidden desk:block ${ADV}`;
-  const rows: (MenuRow | "progress")[] = [...menuRows(true)];
-  rows.splice(rows.indexOf("settings"), 0, "progress");
+  const { level } = useLevel();
+  const folded = useGridFolded();
+  const rows: (MenuRow | "progress" | "articles" | "lab")[] = [...menuRows(true)];
+  rows.splice(rows.indexOf("settings"), 0, "progress", ...(SITE_SIDE === "scriptures" ? (["articles", "lab"] as const) : []));
   const go = (f: () => void) => () => {
     onNavigate?.();
     f();
   };
   const row = "flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] font-medium text-ink hover:bg-raised desk:min-h-9 desk:gap-2 desk:rounded-lg desk:px-2 desk:text-sm";
   const icon = "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent desk:h-6 desk:w-6 desk:rounded-md";
-  const ROW: Record<MenuRow | "progress", { label: string; icon: React.ReactNode; act?: () => void; cls?: string }> = {
+  const ROW: Record<MenuRow | "progress" | "articles" | "lab", { label: string; icon: React.ReactNode; act?: () => void; href?: string; cls?: string }> = {
     home: { label: "Home", icon: <HomeIcon width={18} height={18} /> },
     study: { label: "Study", icon: <LibraryIcon width={18} height={18} />, act: () => openPanel("study") },
     plans: { label: "Plans", icon: <CalendarIcon width={18} height={18} />, act: () => openPanel("plans") },
@@ -924,11 +928,24 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
       cls: groups.length ? undefined : DESK_ADV,
     },
     progress: { label: "Progress", icon: <ProgressGlyph size={18} />, act: () => openPanel("progress"), cls: DESK_ADV },
+    articles: { label: "Articles", icon: <ArticlesIcon width={18} height={18} />, href: "/articles", cls: DESK_ADV },
+    lab: { label: "Study lab", icon: <FlaskIcon width={18} height={18} />, href: "/study-lab", cls: DESK_ADV },
     settings: { label: "Settings", icon: <GearIcon width={18} height={18} />, act: () => openSettings() },
     more: { label: "More", icon: <MoreIcon width={18} height={18} />, act: () => openSheet(), cls: "desk:hidden" },
   };
   return (
-    <ul aria-label="Go to" className="grid grid-cols-2 gap-1 border-b border-line p-2">
+    <div className="border-b border-line">
+    {/* fold the grid away on a computer, for more room for the library list (my brother, hub 652ff0a9 D; remembered) */}
+    <button
+      type="button"
+      onClick={() => setGridFolded(!folded)}
+      aria-expanded={!folded}
+      className={`${ADV} hidden w-full items-center justify-between px-4 pt-1.5 text-[10px] font-semibold uppercase tracking-wide text-faint hover:text-muted desk:flex`}
+    >
+      Shortcuts
+      <span aria-hidden className={`transition ${folded ? "" : "rotate-90"}`}>›</span>
+    </button>
+    <ul aria-label="Go to" className={`grid grid-cols-2 gap-1 p-2 ${folded ? "desk:hidden" : ""}`}>
       {rows.map((id) => {
         const r = ROW[id];
         const inner = (
@@ -937,6 +954,12 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
               {r.icon}
             </span>
             <span className="min-w-0 flex-1 truncate">{r.label}</span>
+            {/* the level (it was the top bar's Progress button's corner badge: hub 652ff0a9 A) */}
+            {id === "progress" && level > 0 && (
+              <span className="shrink-0 rounded-full bg-accent px-1.5 text-[10px] font-bold tabular-nums text-accent-ink" aria-label={`level ${level}`}>
+                {level}
+              </span>
+            )}
             {/* something new in a group's chat (the dot the top bar's Groups button had) */}
             {id === "group" && unread > 0 && (
               <span className="shrink-0 rounded-full bg-accent px-1.5 text-[10px] font-semibold tabular-nums text-accent-ink" aria-label={`${unread} new`}>
@@ -947,8 +970,8 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
         );
         return (
           <li key={id} className={r.cls}>
-            {id === "home" ? (
-              <Link href="/read" onClick={onNavigate} aria-current={home ? "page" : undefined} className={row}>
+            {id === "home" || r.href ? (
+              <Link href={r.href ?? "/read"} onClick={onNavigate} aria-current={id === "home" && home ? "page" : undefined} className={row}>
                 {inner}
               </Link>
             ) : (
@@ -960,6 +983,36 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
         );
       })}
     </ul>
+    </div>
+  );
+}
+
+/* The shortcut grid folded away (this device; a computer only). */
+const GRID_KEY = "va-menu-grid-folded:v1";
+const gridSubs = new Set<() => void>();
+function setGridFolded(on: boolean) {
+  try {
+    if (on) localStorage.setItem(GRID_KEY, "1");
+    else localStorage.removeItem(GRID_KEY);
+  } catch {
+    /* private mode: just for now */
+  }
+  gridSubs.forEach((l) => l());
+}
+function useGridFolded() {
+  return useSyncExternalStore(
+    (l) => {
+      gridSubs.add(l);
+      return () => gridSubs.delete(l);
+    },
+    () => {
+      try {
+        return localStorage.getItem(GRID_KEY) === "1";
+      } catch {
+        return false;
+      }
+    },
+    () => false,
   );
 }
 

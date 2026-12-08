@@ -3,7 +3,7 @@ import { SITE_NAME, SITE_SIDE } from "@/lib/site";
 import Link from "next/link";
 import { chapterTitle } from "@/lib/catalog";
 import { useEffect, useRef, useState } from "react";
-import { ArticlesIcon, CalendarIcon, FlaskIcon, LanguagesIcon, LibraryIcon, HomeIcon, MenuIcon, SearchIcon, ShareIcon, SlidersIcon } from "./icons";
+import { ArticlesIcon, CalendarIcon, LanguagesIcon, LibraryIcon, HomeIcon, MenuIcon, SearchIcon, ShareIcon, SlidersIcon } from "./icons";
 import { ReadTogether } from "./read-together";
 import { isShowing, openSettings, togglePanel, useUi, type PanelId } from "@/lib/ui-store";
 import { useSettings } from "@/lib/settings";
@@ -17,7 +17,6 @@ import { InstallAppButton } from "./install-app";
 import { TourButton } from "./tour";
 import { ListenTopButton } from "./audio-player";
 import { RedLetterToggle } from "./red-letter";
-import { ProgressButton } from "./progress-button";
 import { MoreSheet } from "./more-sheet";
 import { setPageWork } from "@/lib/side";
 import { noteVisit } from "@/lib/reading-position";
@@ -96,31 +95,17 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
           <Link
             href="/articles"
             title="Articles: essays across the traditions, in up to three depths"
-            className="hidden h-11 items-center gap-2 rounded-lg border border-line bg-raised px-3 text-sm text-muted hover:text-ink desk:flex"
+            className={`${SIMPLE} hidden h-11 items-center gap-2 rounded-lg border border-line bg-raised px-3 text-sm text-muted hover:text-ink desk:flex`}
           >
             <ArticlesIcon width={18} height={18} />
             <span className="sr-only xl:not-sr-only">Articles</span>
           </Link>
         )}
-        {/* The Study lab (my brother, Nov 28): a visible tab, but its pages stay out of search (noindex, not in the
-            sitemap). Verses Across only (on Library Across the lab's pages don't exist). From 1024px up: at 768-1023
-            the bar is full, so there it's in the left menu's links (sidebar.tsx); on a phone, in the More sheet. */}
-        {SITE_SIDE === "scriptures" && (
-          <Link
-            href="/study-lab"
-            title="Study lab: deeper ways into the texts, being tried out"
-            className={`${ADV} hidden h-11 items-center gap-2 rounded-lg border border-line bg-raised px-3 text-sm text-muted hover:text-ink lg:flex`}
-          >
-            <FlaskIcon width={18} height={18} />
-            <span className="sr-only xl:not-sr-only">Study lab</span>
-          </Link>
-        )}
+        {/* (Articles in Advanced, and the Study lab: tiles in the left menu's grid since hub 652ff0a9 B) */}
       </Group>
       <Divider />
       <Group label="Progress, plans, goals and reading together">
-        <span className={`${ADV} contents`}>
-          <ProgressButton />
-        </span>
+        {/* (Progress, with the level: a tile in the left menu's grid since hub 652ff0a9 A) */}
         <PanelButton id="plans" label="Plans and goals" title="Plans & Goals: reading plans and daily goals" icon={<CalendarIcon />} className={`hidden desk:flex ${SIMPLE}`} />
         {/* (Study groups: a tile in the left menu, with the chat's new-message count; it was a button here, Advanced only, until hub 652ff0a9) */}
         <span className={`${ADV} hidden desk:flex`}>
@@ -150,6 +135,8 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
             {(close) => (
             <>
             <ModeControl />
+            {/* three headings, so the pop-up reads in parts (my brother, hub 652ff0a9 C) */}
+            <PopHeading>Look</PopHeading>
             <ColoursControl />
             {/* the whole app's zoom (hub c3ae6ef4) */}
             <div className="flex items-center justify-between gap-3">
@@ -157,8 +144,10 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
               <ZoomControl />
             </div>
             <SavedSetups />
+            <PopHeading>Reading</PopHeading>
             <RedLetterToggle />
             <ChapterSwipeControl />
+            <PopHeading>This device</PopHeading>
             <PrivacyControl heading />
             <OfflineDownloadsButton />
             <InstallAppButton />
@@ -344,3 +333,7 @@ function TopPopover({ label, title, icon, children }: { label: string; title: st
   );
 }
 
+/** A heading inside a top-bar pop-up (Display options: Look, Reading, This device). */
+function PopHeading({ children }: { children: React.ReactNode }) {
+  return <p className="-mb-1 border-t border-line pt-3 text-[11px] font-semibold uppercase tracking-wide text-faint">{children}</p>;
+}
