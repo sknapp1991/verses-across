@@ -4,6 +4,8 @@ The word redemption is in the title, and the film is full of Bibles: one is read
 
 ## Into bondage
 
+![A towering stone wall with one small barred window showing a sliver of sky and a bird.](/article-img/pop-shawshank/wall-with-sliver-of-sky.webp "Illustration made with AI for this article.")
+
 *Interpretation: a reading of the story, not something its makers have said.*
 
 In 1947 Andy Dufresne, a quiet banker, is convicted of murdering his wife and her lover, a crime he did not commit, and sent to Shawshank State Prison for two life sentences. The story is told by Red, a long-term prisoner who can get things from outside. Shawshank is brutal: a guard beats a man to death and the warden runs it as his own little kingdom.
@@ -40,6 +42,8 @@ The placement is the film's clearest biblical joke and its deepest image: the wa
 
 ## Through the pit
 
+![A dark tunnel opening onto a green field and a clear stream at dawn.](/article-img/pop-shawshank/tunnel-to-green-field.webp "Illustration made with AI for this article.")
+
 *Interpretation: a reading of the story, not something its makers have said.*
 
 On a stormy night Andy escapes through the tunnel and crawls the length of the prison's sewage pipe, a long way through filth, to come out in a stream outside the walls. He stands in the pouring rain, arms raised, washed clean. Many viewers see a baptism in it: going down into death and dirt, and coming up new.
@@ -53,6 +57,8 @@ The escape is also the moment the warden's world collapses. Andy has taken the l
 - Romans 6:4 ("we are buried with him by baptism into death")
 
 ## Hope
+
+![A green shoot growing from a crack in an old grey stone wall, lit by dawn light.](/article-img/pop-shawshank/shoot-in-the-stone.webp "Illustration made with AI for this article.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 

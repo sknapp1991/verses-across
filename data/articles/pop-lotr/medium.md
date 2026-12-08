@@ -16,6 +16,8 @@ That refusal echoes the first temptation in Genesis, the promise of being like g
 
 ## Carrying the burden
 
+![Two walking staffs leaning together on a steep mountain path at dawn, a worn pack at their foot.](/article-img/pop-lotr/two-staffs-on-the-path.webp "Illustration made with AI for this article.")
+
 *Interpretation: a reading of the story, not something its makers have said.*
 
 Frodo takes the Ring to Mordor, and it grows heavier with every mile. In the last stage of the climb up Mount Doom he cannot go on, and Sam carries him. Many readers have seen a road to Calvary in that climb, and in Sam the friend who bears another's burden.
@@ -27,6 +29,8 @@ Tolkien's own interest lay in the cost of the journey: Frodo is wounded in ways 
 - 2 Corinthians 12:9 ("my strength is made perfect in weakness")
 
 ## Mercy and Providence
+
+![An unused blade laid down on a mossy rock while a small bird drinks from a puddle beside it.](/article-img/pop-lotr/blade-laid-down.webp "Illustration made with AI for this article.")
 
 Early on, Frodo wishes Bilbo had killed the wretched Gollum when he had the chance. Gandalf answers that pity stayed Bilbo's hand, and that Gollum may yet have a part to play. At the very end Frodo fails: at the edge of the fire he claims the Ring for himself. It is Gollum, biting it from his hand and falling, who destroys it.
 
@@ -65,6 +69,8 @@ Tolkien also gives the returning king a long road: Aragorn has to take the Paths
 - Isaiah 53:5 ("with his stripes we are healed")
 
 ## Eucatastrophe and the date
+
+![Golden sunrise bursting through storm clouds over a valley in spring blossom.](/article-img/pop-lotr/dawn-breaking-through-storm.webp "Illustration made with AI for this article.")
 
 In his essay On Fairy-Stories, Tolkien coined the word eucatastrophe for the sudden, joyful turn when all seems lost, and he called the Resurrection the greatest such turn. The Lord of the Rings is built toward such a turn: the eagles come, the Ring is unmade, and those thought dead are alive.
 

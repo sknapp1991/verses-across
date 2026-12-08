@@ -24,6 +24,8 @@ The historian of religion Mircea Eliade gathered images like this under the name
 
 ## Eden's two trees
 
+![Two great trees in a morning garden, one with golden fruit and one with red, a river flowing between them.](/article-img/world-tree/edens-two-trees.webp "Illustration made with AI for this article.")
+
 ### What the text says
 
 Genesis plants two trees at the heart of the garden: "And out of the ground made the LORD God to grow every tree that is pleasant to the sight, and good for food; the tree of life also in the midst of the garden, and the tree of knowledge of good and evil." (Genesis 2:9)
@@ -68,6 +70,8 @@ Medieval legend made the connection literal. The *Golden Legend*, a thirteenth-c
 On this Christian reading, the tree that brought death becomes the tree that brings life, and the leaves "for the healing of the nations" grow from it.
 
 ## Yggdrasil, the Norse world ash
+
+![A colossal ash tree with roots in misty depths by a well and branches among the stars, an eagle at its top.](/article-img/world-tree/world-ash.webp "Illustration made with AI for this article.")
 
 ### The seeress remembers
 
@@ -114,6 +118,8 @@ Buddhist chronicles say that in the third century BCE the nun Sanghamitta, daugh
 The Udana's next stories also happen under trees, including the Mucalinda tree, where the naga king shelters the Buddha from a storm with his coils (Udana 2.1). In Buddhism the tree is not a ladder between worlds. It is a place to sit still and see clearly, and Buddhists honor it as a living reminder that awakening is possible.
 
 ## The upside-down tree
+
+![A great fig tree upside down, roots spreading in a luminous sky and branches reaching down, mirrored in a lake.](/article-img/world-tree/upside-down-tree.webp "Illustration made with AI for this article.")
 
 ### The Gita's ashvattha
 

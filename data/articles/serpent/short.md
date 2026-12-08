@@ -4,6 +4,8 @@ The snake bites, and the snake heals. In Genesis the serpent is "more subtil tha
 
 Then, in the wilderness, poisonous snakes bite the people, and God tells Moses: "Make thee a fiery serpent, and set it upon a pole: and it shall come to pass, that every one that is bitten, when he looketh upon it, shall live." (Numbers 21:8) The image of the killer becomes the cure. Jesus uses the scene of himself: "as Moses lifted up the serpent in the wilderness, even so must the Son of man be lifted up" (John 3:14). And when the people later burned incense to that bronze serpent, King Hezekiah broke it in pieces (2 Kings 18:4): a sign of healing had become an idol.
 
+![A bronze serpent on a tall pole raised over a desert camp at sunset.](/article-img/serpent/bronze-serpent-on-pole.webp "Illustration made with AI for this article.")
+
 Read the book itself, free: [Aesop's Fables](/read/aesop/aesop/1) in our library.
 
 ## Around the world

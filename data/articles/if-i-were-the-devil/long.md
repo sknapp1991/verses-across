@@ -50,6 +50,8 @@ And for the older and wiser, I would swap one hope for another. I would make pol
 
 ### The screen
 
+![A phone glowing blue on a pillow in a dark bedroom, a moth circling the light and an unopened book in shadow.](/article-img/if-i-were-the-devil/phone-glow-in-the-dark.webp "Illustration made with AI for this article.")
+
 Then I would go to work on everything you see and hear.
 
 I would make cheap stories thrilling, so that good ones felt slow.
@@ -121,6 +123,8 @@ I would push God out of public life one room at a time, and then out of your wee
 I would make busyness a badge of honor, and keep you running on a wheel that goes nowhere near eternity.
 
 ### The church
+
+![Stage lights blazing in an empty church while a basin and towel for washing feet sit dusty in a dim corner.](/article-img/if-i-were-the-devil/dusty-basin-bright-stage.webp "Illustration made with AI for this article.")
 
 In the churches, I would quietly replace repentance with self-improvement, and worship with performance.
 
@@ -197,6 +201,8 @@ Paul wrote that the struggle is not finally with people at all: "For we wrestle 
 Some of the whispers in this piece touch questions on which sincere people, including sincere believers, disagree: abortion, the end of life, how to care for children who struggle with their bodies, marriage, money and war. This piece takes the positions of the traditional Christian teaching it comes from, and says so plainly. Readers who see these things differently are invited to read it as what it is: a call, first of all, to examine our own hearts rather than to condemn anyone else's.
 
 ## But the devil does not get the last word
+
+![A single oil lamp lighting a dark room, beside a door open onto the first light of dawn.](/article-img/if-i-were-the-devil/lamp-in-the-dark.webp "Illustration made with AI for this article.")
 
 The traditions that name the tempter are not, in the end, about him. They are about how to resist him, and every one of them says it can be done.
 

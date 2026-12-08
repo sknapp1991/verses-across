@@ -8,6 +8,8 @@ This study explores the gap between these two ways of being: the **outside-in** 
 
 ## The parable of the Blind Sculptor in the dark box
 
+![A half-carved marble horse in a dark stone room, lit by one thin beam from a peephole, with hammer and chisel at its base.](/article-img/blind-sculptor/dark-room-marble-horse.webp "Illustration made with AI for this article.")
+
 Imagine an artisan shut inside a pitch-black, soundproof room. Before him stands a great block of marble, and in his hands a hammer and chisel. He has spent his whole existence in this dark. He has never seen the sun, never walked on grass, never smelled autumn rain, never met a living creature. Above all, he has no idea of a horse: he does not know the warmth of its flank, the drum of its gallop, the smell of hay on its breath, or the wild spirit in its eyes.
 
 Outside the room stands a panel of overseers watching through a tiny one-way peephole. They want a marble horse. They cannot speak to the sculptor or describe a horse to him: he has no words to understand them. They can only answer each blow with a chime, low when it misses and high when it comes closer.
@@ -38,6 +40,8 @@ At each step the network compares its output with the human target and nudges it
 So modern AI is the height of **outside-in making**. It begins with noise, works without any inner sense of what it shapes, and carves inward until it matches the outside contours of human intelligence.
 
 ## The first naming: Adam in the garden
+
+![Animals gathered peacefully at a stream in a morning garden, an open hand reaching toward them.](/article-img/blind-sculptor/animals-gather-at-stream.webp "Illustration made with AI for this article.")
 
 For the opposite way of knowing we turn to the oldest accounts of human beginnings, in Genesis and in the Qur'an's second surah. Here knowing works the other way round: from the **inside out**.
 
@@ -98,6 +102,8 @@ In making artificial intelligence, humanity is itself making: trying to fashion 
 We build dark boxes (neural networks), hand the machine a hammer and chisel (computing power and optimization), and stand outside as supervisors, chiming correction after correction until it gives back a flawless reflection of our own writing, art and reasoning.
 
 ### The great temptation: mistaking the statue for the soul
+
+![A perfect marble horse statue beside a living horse grazing in a meadow, its breath visible in the cool air.](/article-img/blind-sculptor/statue-and-living-horse.webp "Illustration made with AI for this article.")
 
 The deepest danger of the AI age is not that machines will become conscious. It is that we will forget the difference between the **marble horse** and the **living stallion**. Because the machine's imitation is so breathtakingly good, we are tempted to shrink our idea of intelligence, meaning and the soul down to statistical output.
 

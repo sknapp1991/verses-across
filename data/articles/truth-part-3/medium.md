@@ -44,6 +44,8 @@ In that void, you could say, interaction both was and was not. It was not, becau
 
 ### Second picture: the blank canvas
 
+![A blank canvas on an easel in a sunlit studio, brushes and paints waiting on a table.](/article-img/truth-part-3/blank-canvas-studio.webp "Illustration made with AI for this article.")
+
 Think of a white canvas before the painter touches it. Is it empty or full? It holds no painted scene (0, as to form), yet it holds every painting that could ever be made (1, as to potential). The void is not a barren desert. Physicists say something similar of the vacuum: even "empty" space is never perfectly still, but restless with possibility.
 
 On this reading, the theological puzzle loosens: **the ultimate cannot be trapped in fixed attributes.** Call God purely permanent, and God seems lifeless, incapable of creating. Call God purely changing, and God seems chaotic, without identity. Call God complete, and creation seems unnecessary; incomplete, and God seems flawed. The absolute will not be pinned to permanent or impermanent, changing or unchanging, complete or incomplete. Read this way, the void of Genesis is where all these pairs fold back into their unmanifest source.
@@ -68,6 +70,8 @@ On this view, truth is not a statement to be confirmed with a 1 or refuted with 
 Letting go of an outside architect, the Buddhist says, does not drop us into a cold, empty cosmos. We find instead that **the whole cosmos is its own living, self-arising architecture.** Every point in the web, every star, every seed, every human thought, is at once maker and made, cause and effect, observer and observed.
 
 ### Third picture: Indra's net
+
+![A vast web of threads across a night sky, a shining dewdrop at every knot reflecting all the others.](/article-img/truth-part-3/indras-net-of-dew.webp "Illustration made with AI for this article.")
 
 In the heaven of the god Indra hangs a vast net stretching endlessly in every direction. At every knot hangs a single polished jewel, and in each jewel every other jewel is reflected, reflections within reflections without end. No jewel is the first; no jewel is the master. Each holds all the others, and all hold each.
 

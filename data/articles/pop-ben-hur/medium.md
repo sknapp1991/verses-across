@@ -6,6 +6,8 @@ Read the book itself, free: [Ben-Hur: A Tale of the Christ](https://libraryacros
 
 ## Wise men from the east
 
+![Three camels resting by a tent in a moonlit desert under one bright star.](/article-img/pop-ben-hur/camels-under-the-star.webp "Illustration made with AI for this article.")
+
 The novel opens not with Judah but with three strangers meeting in the Arabian desert: Balthasar from Egypt, Gaspar from Greece and Melchior from India. Each has been led there by the Spirit, and together they follow a star to Bethlehem to worship a newborn king. By Wallace's own account this was the first part he wrote, as a story on its own. The film, too, begins with the Nativity.
 
 Matthew tells the visit in a few lines. He does not say there were three men or give their names; the number comes from the three gifts and the names from later tradition. Wallace keeps Balthasar in the story for decades, an old man still waiting to see what kind of kingdom the child will bring.
@@ -38,6 +40,8 @@ Jesus promises that even a cup of cold water given to one of these little ones w
 - Matthew 25:35 ("I was thirsty, and ye gave me drink")
 
 ## The galley slave made a son
+
+![A broken iron shackle beside a gold signet ring on a wooden table in warm light.](/article-img/pop-ben-hur/shackle-and-signet-ring.webp "Illustration made with AI for this article.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 
@@ -74,6 +78,8 @@ In the novel they stand in Jesus' path as he rides into Jerusalem among the palm
 - Matthew 15:28 ("great is thy faith")
 
 ## Father, forgive them
+
+![Three small crosses on a distant hill at dusk, a shaft of light breaking through storm clouds.](/article-img/pop-ben-hur/three-crosses-distant-hill.webp "Illustration made with AI for this article.")
 
 Meanwhile Judah prepares for a king. Sure that the child the wise men worshipped will drive out Rome, he trains bands of Galileans in secret to fight for him, though Balthasar keeps telling him to expect a spiritual kingdom. When Jesus is arrested and does not resist, the plans come to nothing.
 

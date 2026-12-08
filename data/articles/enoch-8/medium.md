@@ -4,6 +4,8 @@ Chapter 8 of the Book of Enoch lists the arts that the fallen Watchers taught hu
 
 ## The Watchers' catalog as history in disguise
 
+![An ancient forge-lit workbench with bronze blades, gemstones, dried herbs and a star-marked clay tablet.](/article-img/enoch-8/watchers-workbench.webp "Illustration made with AI for this article.")
+
 The Book of Enoch, and especially its first part, the *Book of the Watchers* (1 Enoch 1–36), has a unique place among the ancient writings outside the Bible. Much modern history tells technological progress as a straight line of victories; the Enoch story is deeply skeptical. Chapter 8 is a catalog of forbidden knowledge brought to humankind by heavenly beings. Read beneath its mythic surface, it works as a personification of historical ages: each Watcher stands for a kind of human innovation that changed society while also making it more fragile.
 
 Humanity in this story is not simply a victim. Read this way, the text shows a feedback loop between technical mastery and moral confusion. Metalwork, cosmetics, herb-lore and star-lore mirror the real transitions of early civilization. As ancient communities mastered the forces of nature, their capacity for large-scale war, vanity-driven inequality and harm to the land grew in step.
@@ -41,6 +43,8 @@ Enoch's critique is not alone. Stories across the world's religions and philosop
 
 ## The mirror of our own time
 
+![An ancient bronze mirror on a stone ledge reflecting a modern city lit up at night.](/article-img/enoch-8/bronze-mirror-city.webp "Illustration made with AI for this article.")
+
 Laid over the 21st century, Enoch 8 fits uncomfortably well. Humanity now holds the Watchers' gifts at their height. Azazel's metalwork has become automated warfare and nuclear arsenals; his cosmetics have become attention-grabbing algorithms, deepfakes and synthetic online identities designed to capture the mind.
 
 Kokabel's star-lore has its modern counterpart in artificial intelligence and predictive systems: machines that sift vast amounts of data to forecast human behavior, trade on markets and pick military targets. The risk Enoch names has not changed. When technique outruns wisdom, the tools made to master nature turn to master their makers.
@@ -54,6 +58,8 @@ Enoch's central warning is that powerful knowledge, used in competition and with
 3. **Public say over technology.** The direction of technology should be shaped by public deliberation and honest study of its effects, not by a few powerful experts or companies.
 
 ## Conclusion: Enoch's horizon of hope
+
+![A cold forge and anvil at the edge of a green valley at dawn, with a young tree growing beside it.](/article-img/enoch-8/cold-forge-young-tree.webp "Illustration made with AI for this article.")
 
 Enoch 8 is a sobering diagnosis of human weakness, but the wider story of 1 Enoch is hopeful. Its ending does not call for knowledge to be destroyed, but for the world to be healed. God sends the archangels against the Watchers, and tells Raphael: "heal the earth which the angels have corrupted, and proclaim the healing of the earth, that they may heal the plague, and that all the children of men may not perish through all the secret things that the Watchers have disclosed". (1 Enoch 10:6–7) The promise that follows is of an earth "tilled in righteousness, and shall all be planted with trees and be full of blessing." (1 Enoch 10:18)
 

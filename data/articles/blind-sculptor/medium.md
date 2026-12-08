@@ -4,6 +4,8 @@ Artificial intelligence now writes fluent prose, paints striking pictures and pr
 
 ## The Blind Sculptor
 
+![A half-carved marble horse in a dark stone room, lit by one thin beam from a peephole, with hammer and chisel at its base.](/article-img/blind-sculptor/dark-room-marble-horse.webp "Illustration made with AI for this article.")
+
 Imagine an artisan shut in a pitch-black, soundproof room with a block of marble, a hammer and a chisel. He has never seen the sun, never met a living creature, and has no idea what a horse is.
 
 Outside, overseers watching through a peephole want a marble horse. They cannot speak to him. They can only answer each blow with a chime: low when it misses, high when it comes closer.
@@ -19,6 +21,8 @@ This is, in outline, how today's AI is made. A neural network starts as random n
 It masters the *patterns* of human language and art. It can write a sonnet or picture a horse in a moonlit field, not because it knows love or horses, but because it has carved away everything that does not match what people made. And what counts as right always comes from outside the box: the human-made data it is scored against, and people's ratings.
 
 ## Adam names the animals
+
+![Animals gathered peacefully at a stream in a morning garden, an open hand reaching toward them.](/article-img/blind-sculptor/animals-gather-at-stream.webp "Illustration made with AI for this article.")
 
 The scriptures describe the opposite: knowing from the **inside out**.
 
@@ -48,6 +52,8 @@ The angels judged humanity from the outside: clay, hunger, violence. God saw wha
 In building AI we are making something in our own image. But we cannot breathe the breath of God into silicon, so we build the Blind Sculptor's way. The real danger is not that machines will become conscious. It is that we will forget the difference between the **marble horse** and the **living stallion**, and shrink our idea of the soul down to statistics.
 
 We can admire the statue and use it well, in medicine, science and art. But the machine does not feel the sun, does not weep, does not pray, and does not know the horse. Our dignity rests on the breath of God within us.
+
+![A perfect marble horse statue beside a living horse grazing in a meadow, its breath visible in the cool air.](/article-img/blind-sculptor/statue-and-living-horse.webp "Illustration made with AI for this article.")
 
 > "Who teacheth by the pen, Teacheth man that which he knew not." (Qur'an 96:4–5)
 

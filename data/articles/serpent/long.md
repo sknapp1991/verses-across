@@ -51,6 +51,8 @@ From early on, many Christians have read Genesis 3:15 as the *protoevangelium* (
 
 ## The bronze serpent: the wound becomes the cure
 
+![A bronze serpent on a tall pole raised over a desert camp at sunset.](/article-img/serpent/bronze-serpent-on-pole.webp "Illustration made with AI for this article.")
+
 ### The story
 
 Late in the wilderness wandering the people complain against God and Moses, and "the LORD sent fiery serpents among the people, and they bit the people; and much people of Israel died." (Numbers 21:6) The word for "fiery" is *saraph* (burning), the same root as the seraphim, the burning ones of Isaiah's vision (Isaiah 6:2). The people confess and ask Moses to pray. The answer is not to take the serpents away:

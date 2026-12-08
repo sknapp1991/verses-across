@@ -26,6 +26,8 @@ Genesis itself never calls the serpent Satan. That link is made later. The Wisdo
 
 ## The bronze serpent: the wound becomes the cure
 
+![A bronze serpent on a tall pole raised over a desert camp at sunset.](/article-img/serpent/bronze-serpent-on-pole.webp "Illustration made with AI for this article.")
+
 In Numbers the people complain in the wilderness, and "the LORD sent fiery serpents among the people, and they bit the people" (Numbers 21:6). The word for "fiery" is *saraph* (burning), the same root as the seraphim of Isaiah's vision. Moses prays, and the answer is strange:
 
 > "Make thee a fiery serpent, and set it upon a pole: and it shall come to pass, that every one that is bitten, when he looketh upon it, shall live." (Numbers 21:8)

@@ -8,6 +8,8 @@ This essay follows that thread: from the base-12 and base-60 numbers of the anci
 
 ## Enoch's gates and the cosmic temple
 
+![A row of great stone gateways on the horizon with the sun rising through one of them.](/article-img/sanctity-of-rhythm/gates-of-the-sun.webp "Illustration made with AI for this article.")
+
 At the heart of Enoch's Astronomical Book are the gates, or portals, through which the sun, moon and stars rise and set across the seasons: "And I saw six portals in which the sun rises, and six portals in which the sun sets" (1 Enoch 72:3). As the sun moves through them over the year, the lengths of day and night change in exact steps, counted in eighteen parts.
 
 In Enoch's picture the universe is a great temple. The lights of heaven are not random masses of burning gas in a cold void; they are obedient servants keeping a covenant. Uriel teaches Enoch that the seasons, the harvest and the moral health of society are bound up with keeping these appointed cycles.
@@ -64,6 +66,8 @@ Twelve stands for wholeness and good order. It joins the heavenly three with the
 
 ## The bridge of music
 
+![An ancient lyre on a stone windowsill at night, its strings lit by candlelight under a starry sky.](/article-img/sanctity-of-rhythm/lyre-under-the-stars.webp "Illustration made with AI for this article.")
+
 The followers of Pythagoras discovered that simple number ratios govern musical harmony: an octave is 2:1, a fifth 3:2. From this grew the old idea of the "music of the spheres" (*musica universalis*): that the same proportions that order sound also order the heavens. Christian writers from Boethius to Kepler took up the idea.
 
 ### Seven notes and twelve tones
@@ -80,6 +84,8 @@ The interval that gives music its reflective, tender quality is the minor third,
 A quiet but deep change came when people moved the start of the day.
 
 ### The day that begins at evening
+
+![A table set with bread and candles at dusk, village windows lit and the first stars appearing.](/article-img/sanctity-of-rhythm/evening-table-first-stars.webp "Illustration made with AI for this article.")
 
 In Genesis, every day of creation begins in darkness and moves toward light: "And the evening and the morning were the first day" (Genesis 1:5). In Jewish tradition, and in the church's ancient liturgical calendar, the day begins at sunset. This is not a technicality; it carries a whole way of seeing:
 

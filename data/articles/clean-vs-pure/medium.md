@@ -6,6 +6,8 @@ This essay separates four words that English tends to blur (clean, pure, dirty a
 
 ## Four words that are not the same
 
+![An ancient stone basin of clear water in a courtyard, with folded white linen and a clay jar beside it.](/article-img/clean-vs-pure/basin-and-linen.webp "Illustration made with AI for this article.")
+
 ### Clean (Hebrew *tahor*, Greek *katharos*)
 
 In the Bible, "clean" is not about hygiene. *Tahor* describes a thing in its normal, whole state, in line with the order of creation and free from anything that would disqualify it. It is the ordinary condition needed to take part in everyday life and in worship. In the New Testament, *katharos* keeps that sense and turns it inward too, toward a heart and conscience that are undivided: "Blessed are the pure in heart: for they shall see God." (Matthew 5:8)
@@ -45,6 +47,8 @@ So the pig's status is fixed: it is not food for Israel. A living pig in a villa
 
 ## Why the pig?
 
+![A pig by a stone wall in an ancient farmyard at dusk, with sheep and cattle penned separately beyond.](/article-img/clean-vs-pure/pig-by-the-wall.webp "Illustration made with AI for this article.")
+
 Why did the pig become the very picture of the unclean in biblical imagination? Some modern writers point to health, such as the parasite that causes trichinosis, or to pigs' scavenging habits. The anthropologist Mary Douglas, in her book *Purity and Danger* (1966), offered a different explanation.
 
 Douglas argued that ancient purity rules rest on classification. God's holiness is reflected in wholeness, order and clear boundaries, so a clean animal is one that fits the pattern of its kind. For land animals the Bible gives two marks: "Whatsoever parteth the hoof, and is clovenfooted, and cheweth the cud, among the beasts, that shall ye eat." (Leviticus 11:3)
@@ -77,6 +81,8 @@ Isaiah's vision of the Lord coming in judgment includes this: "They that sanctif
 Most Christians (Catholic, Eastern Orthodox and Protestant) read the New Testament as fulfilling the law rather than tearing it up. On this view, the cross, the resurrection and Pentecost transform the boundaries of the old covenant.
 
 ### The wall comes down
+
+![A stone dividing wall with a gap broken through it, opening onto a long table set with bread and figs.](/article-img/clean-vs-pure/wall-and-shared-table.webp "Illustration made with AI for this article.")
 
 The food laws, on this reading, were a God-given teaching tool that marked Israel off from the nations around it, a wall of separation. Once Christ reconciled Jew and Gentile on the cross, the reality those signs pointed to had come, and the outward markers of separation were no longer needed.
 

@@ -4,6 +4,8 @@ On its surface T2 is a chase film: two machines from the future, one sent to kil
 
 ## Judgment Day
 
+![A wheat field under a darkened sun ringed with fire and a low red moon.](/article-img/pop-t2/darkened-sun-over-wheat.webp "Illustration made with AI for this article.")
+
 *Interpretation: a reading of the story, not something its makers have said.*
 
 The title names the day the film fears: the day a defence computer called Skynet launches nuclear war and most of humanity dies in a single day. The film dates it to August 1997. It is a chosen phrase. "Judgment Day" is the Christian name for the final judgment, when, in John's vision in Revelation, the dead stand before a great white throne and the books are opened.
@@ -64,6 +66,8 @@ The film has spent two hours teaching a machine what a human life is worth, and 
 
 ## No fate: free will
 
+![A crossroads where one road leads to sunlit hills and the other toward a storm.](/article-img/pop-t2/two-roads.webp "Illustration made with AI for this article.")
+
 *Interpretation: a reading of the story, not something its makers have said.*
 
 The film's best-known idea comes from John's father, passed on through Sarah: the future is not fixed, and there is no fate except what people make for themselves. Sarah carves the words "no fate" into a picnic table, and the whole second half turns on it, as Sarah stops running and sets out to change history, first alone and then with John and the T-800, by destroying the research that will become Skynet.
@@ -95,6 +99,8 @@ Fire runs through the film: Sarah's dream of the burning playground, the explosi
 - 2 Peter 3:10 ("the elements shall melt with fervent heat")
 
 ## Hope at the end
+
+![A sword being hammered into a ploughshare on a glowing anvil, sparks flying.](/article-img/pop-t2/sword-into-ploughshare.webp "Illustration made with AI for this article.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 

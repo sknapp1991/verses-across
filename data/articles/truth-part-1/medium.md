@@ -20,6 +20,8 @@ Classical philosophy defines truth by correspondence (matching reality) and cohe
 
 ## The pillars of truth
 
+![Four stone pillars of an ancient temple standing in a desert at dawn.](/article-img/truth-part-1/four-pillars-at-dawn.webp "Illustration made with AI for this article.")
+
 If truth is a temple, what keeps it standing?
 
 - **Correspondence with reality.** Truth does not bend to what we want; it describes what is actually there, in the physical world and the moral one. A bridge built on wishful sums falls down no matter how sincerely the engineer believed them; a lie told to a friend corrodes the friendship whether or not it is ever found out.
@@ -38,6 +40,8 @@ And people live by meaning, which cannot be built on falsehood. Deception brings
 The opposite of truth is not just a factual mistake. It is deception and distortion: something that wears the mask of reality while draining the life from those who trust it.
 
 ### The parable of the painted well
+
+![A desert courtyard wall painted with a lifelike well, travellers' staffs beside it and a path leading on to a real oasis.](/article-img/truth-part-1/painted-well.webp "Illustration made with AI for this article.")
 
 Two travelers crossed an endless desert under a relentless sun. Halfway across they came upon a grand courtyard built around a stone well. Banners hung from the pillars: *Here lies the water of life.* Overjoyed, the first traveler lowered his bucket and pulled up dry dust. Looking closer, he saw that the sparkling blue water at the bottom was painted onto flat stone, and the cool breeze came from hidden bellows.
 
@@ -64,6 +68,8 @@ Truth itself, as ultimate reality, does not change. But our grasp of it and our 
 - **Science and culture.** Our understanding of the cosmos deepens over centuries. What once seemed impossible becomes known, enlarging our sense of the universe's complexity without changing the laws that govern it.
 
 ## Where does truth lead?
+
+![An iron gate open at the end of a dark passage, broken chains on the floor and bright fields beyond.](/article-img/truth-part-1/open-gate-to-light.webp "Illustration made with AI for this article.")
 
 Across sacred texts and human experience, truth is never meant to stay an idea. It has a destination:
 

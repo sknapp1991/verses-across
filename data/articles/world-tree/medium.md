@@ -16,6 +16,8 @@ The historian of religion Mircea Eliade called this kind of image the *axis mund
 
 ## Eden's two trees
 
+![Two great trees in a morning garden, one with golden fruit and one with red, a river flowing between them.](/article-img/world-tree/edens-two-trees.webp "Illustration made with AI for this article.")
+
 Genesis puts two trees in the middle of the garden: "the tree of life also in the midst of the garden, and the tree of knowledge of good and evil." (Genesis 2:9) Of every tree the man may eat, "But of the tree of the knowledge of good and evil, thou shalt not eat of it: for in the day that thou eatest thereof thou shalt surely die." (Genesis 2:17)
 
 Genesis never says what fruit it was. The apple came later, in European art, probably helped by a Latin pun: *malum* means both "apple" and "evil." The rabbis of the Talmud suggested the grape, the fig or wheat (Talmud Berakhot 40a).
@@ -36,6 +38,8 @@ Early Christian writers drew the line from Eden to Golgotha. Irenaeus, in the se
 
 ## Yggdrasil, the Norse world ash
 
+![A colossal ash tree with roots in misty depths by a well and branches among the stars, an eagle at its top.](/article-img/world-tree/world-ash.webp "Illustration made with AI for this article.")
+
 The *Poetic Edda* opens with a seeress remembering the beginning of the world: "Nine worlds I knew, the nine in the tree / With mighty roots beneath the mold." Then she names it:
 
 > "An ash I know, Yggdrasil its name, / With water white is the great tree wet; / Thence come the dews that fall in the dales, / Green by Urth's well does it ever grow." (The Wise-Woman's Prophecy, stanza 19, Bellows's translation)
@@ -53,6 +57,8 @@ The Buddhist Udana opens: "At one time, when he was first awakened, the Buddha w
 Here the tree is not a ladder between worlds. It is a place to sit still. The Buddha's awakening happened under its shade, and Buddhists honor the tree as a living reminder that awakening is possible.
 
 ## The upside-down tree
+
+![A great fig tree upside down, roots spreading in a luminous sky and branches reaching down, mirrored in a lake.](/article-img/world-tree/upside-down-tree.webp "Illustration made with AI for this article.")
 
 The sacred fig has another name in Sanskrit: the *ashvattha*. And in the Bhagavad Gita, the same kind of tree appears upside down.
 

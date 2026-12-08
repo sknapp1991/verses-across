@@ -1,5 +1,7 @@
 ## The test of transformation: how do you know you have found truth?
 
+![An old fruit tree heavy with ripe pomegranates and figs, a basket at its roots.](/article-img/truth-part-2/tree-heavy-with-fruit.webp "Illustration made with AI for this article.")
+
 Across scripture, philosophy and psychology, truth is never proven just by agreeing with it. It is proven by the fruit it bears in a life.
 
 - **The fruit of alignment (the Bible and Confucius).** "Ye shall know them by their fruits." (Matthew 7:16) In the New Testament the test is fruit: "love, joy, peace, longsuffering, gentleness, goodness, faith, Meekness, temperance." (Galatians 5:22–23) If a belief produces arrogance, cruelty or division, it has been made into a weapon rather than lived. In the same way, Confucian thought holds that sincerity (*cheng*) shows itself when inner integrity matches outward conduct.
@@ -47,6 +49,8 @@ Artificial intelligence holds up a mirror to us, and puts our hold on truth to t
 
 ### Light upon light: signal and noise (the Qur'an)
 
+![A glass oil lamp glowing like a star in a carved stone niche, an olive branch beside it.](/article-img/truth-part-2/lamp-in-the-niche.webp "Illustration made with AI for this article.")
+
 "Allah is the Light of the heavens and the earth. The similitude of His light is as a niche wherein is a lamp. The lamp is in a glass. The glass is as it were a shining star... Light upon light." (Qur'an 24:35) Modern life drowns the mind in static, notifications and outrage. Truth is not the loudest broadcast in the room; it is the clear signal that lights up everything it touches without blinding the eye.
 
 ### Rock and digital sand (the Gospels)
@@ -74,6 +78,8 @@ In the end, truth is not territory to conquer, a weapon to win an argument, or a
 Across centuries and civilizations, the human search for truth has pointed toward one horizon: alignment with ultimate reality. We read different maps, through theology, philosophy or science, and we live in a digital age that blurs real substance and synthetic imitation. Yet the test of truth has not changed. It is not measured by how much information we gather or by the walls we build around our camps, but by whether our lives grow freer, humbler and more compassionate. When truth moves from an idea in the mind to the bedrock under our feet, it stops being something we merely debate and becomes the very thing that sets us free.
 
 ### The practical close: walking in the real
+
+![A footpath through a dewy meadow at sunrise, a pair of old boots at its start.](/article-img/truth-part-2/path-through-morning-field.webp "Illustration made with AI for this article.")
 
 Truth was never meant to stay in a textbook, a doctrine or a feed. In every tradition and age, its final test is transformation: noise into clarity, ego into humility, illusion into real life. As you step back into a world of competing voices and counterfeit comforts, hold to the plumb line. Seek what is real, live with integrity, and let the truth you know be seen in the way you love.
 

@@ -1,5 +1,7 @@
 ## Everyone kneels somewhere
 
+![A worn kneeling cushion on a stone floor, lit by a shaft of light from a high window.](/article-img/worship/worn-kneeler-in-light.webp "Illustration made with AI for this article.")
+
 We usually think of worship as something that happens in a building: songs, prayers, a sermon, incense, a bowed head. But underneath every form it takes, worship is simpler and more universal than that. It is the surrender of three things, our **attention**, our **affection** and our **agency**, to whatever we treat as ultimate.
 
 To worship something is to step outside yourself, to give it ultimate worth, and to arrange your life in its service. Seen that way, the question is not *whether* we worship, but *what*. There is a hard truth inside it: we all get to choose what we worship, but if we don't choose, something will choose for us. Society, culture, fear or plain survival will happily take the empty seat.
@@ -93,6 +95,8 @@ None of this proves any tradition true. It does suggest that the question "what 
 
 ## Finite and infinite
 
+![A sandcastle crumbling in the incoming tide, gold coins in the sand, the endless ocean beyond.](/article-img/worship/sandcastle-and-ocean.webp "Illustration made with AI for this article.")
+
 Here is the dividing line the traditions draw again and again. What you worship will either free you or imprison you, and much depends on whether it is finite or infinite.
 
 A **finite** object of worship is fragile. It is fleeting; it can be lost, stolen or devalued; and so it breeds scarcity and anxiety. Money, status, power, a career, youth, our own image: none of these can love us back, and all of them must be constantly produced and defended. They are conditional masters.
@@ -102,6 +106,8 @@ The **infinite**, as the great traditions describe it, is the opposite. It is un
 Worship of the finite tends to make a life **smaller**: defensive, walled-in, suspicious, always guarding what could be lost, and often lonelier. Worship of the infinite tends to make a life **larger**: outward-facing, generous, humble and connected. That is a tendency, not a law: religious people can be small and fearful, and people with no religion can be generous and free. But the direction of the pull is real.
 
 ## How worship has changed over history
+
+![A landscape of standing stones, a temple, a cathedral spire and a city of glass towers stretching to the horizon at dusk.](/article-img/worship/altars-through-the-ages.webp "Illustration made with AI for this article.")
 
 The objects and forms of worship have shifted again and again. What follows is a broad sketch, not a precise timeline; scholars debate the details, especially for the earliest periods, where we have only bones, cave paintings and burial goods to go on.
 

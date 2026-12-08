@@ -24,6 +24,8 @@ And for the older and wiser, I would swap one hope for another. I would make pol
 
 ## The screen
 
+![A phone glowing blue on a pillow in a dark bedroom, a moth circling the light and an unopened book in shadow.](/article-img/if-i-were-the-devil/phone-glow-in-the-dark.webp "Illustration made with AI for this article.")
+
 Then I would go to work on everything you see and hear.
 
 I would make cheap stories thrilling, so that good ones felt slow.
@@ -96,6 +98,8 @@ I would make busyness a badge of honor, and keep you running on a wheel that goe
 
 ## The church
 
+![Stage lights blazing in an empty church while a basin and towel for washing feet sit dusty in a dim corner.](/article-img/if-i-were-the-devil/dusty-basin-bright-stage.webp "Illustration made with AI for this article.")
+
 In the churches, I would quietly replace repentance with self-improvement, and worship with performance.
 
 I would turn pulpits into stages for pep talks, trading conviction for comfort and truth for applause.
@@ -155,6 +159,8 @@ And here is the hardest part. If I were the devil, I would not have to do most o
 I would just stand back and watch you break your Father's heart with a smile on your face: trading your birthright for a grave, His image for a lie, and eternity for ashes.
 
 ## But the devil does not get the last word
+
+![A single oil lamp lighting a dark room, beside a door open onto the first light of dawn.](/article-img/if-i-were-the-devil/lamp-in-the-dark.webp "Illustration made with AI for this article.")
 
 "Submit yourselves therefore to God. Resist the devil, and he will flee from you." (James 4:7)
 

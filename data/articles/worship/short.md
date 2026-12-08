@@ -1,5 +1,7 @@
 ## Everyone kneels somewhere
 
+![A worn kneeling cushion on a stone floor, lit by a shaft of light from a high window.](/article-img/worship/worn-kneeler-in-light.webp "Illustration made with AI for this article.")
+
 We usually picture worship as something that happens in a building: songs, prayers, a bowed head. Underneath every form, it is simpler than that. To worship something is to give it your **attention**, your **love** and your **effort**, and to treat it as the thing that matters most.
 
 Seen that way, the question is not *whether* we worship, but *what*. If we don't choose, something will choose for us: money, approval, fear, comfort or plain habit will happily take the empty seat.
@@ -15,6 +17,8 @@ The traditions agree on the danger. The first commandment is "Thou shalt have no
 The Psalms say it bluntly about idols of silver and gold: "They that make them are like unto them; so is every one that trusteth in them." (Psalm 115:8)
 
 A finite object of worship (money, status, our own image) can be lost, so it keeps us anxious and guarded. It makes a life smaller. Worship of what the traditions call the infinite tends to do the opposite: it makes a life larger, more generous and less afraid, because what it loves cannot be taken away.
+
+![A sandcastle crumbling in the incoming tide, gold coins in the sand, the endless ocean beyond.](/article-img/worship/sandcastle-and-ocean.webp "Illustration made with AI for this article.")
 
 ## The test
 

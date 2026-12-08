@@ -4,6 +4,8 @@ The Matrix wears its religious names on its sleeve: a saviour called Neo, a woma
 
 ## A world that is not what it seems
 
+![An old smoky mirror with one patch wiped clear, showing a bright sunlit landscape through it.](/article-img/pop-matrix/dark-glass-wiped-clear.webp "Illustration made with AI for this article.")
+
 *Interpretation: a reading of the story, not something its makers have said.*
 
 Thomas Anderson is a software programmer by day and a hacker called Neo by night, with a sense that something is wrong with the world. He learns that it is: what people take for reality is a computer simulation, the Matrix, built by machines that keep human bodies in pods as a power source. The real world is a ruin.
@@ -29,6 +31,8 @@ The rebels' ship is the Nebuchadnezzar, named after the Babylonian king. In Dani
 
 ## Born again
 
+![A seed splitting open in dark soil, its new shoot climbing toward the light.](/article-img/pop-matrix/seed-splitting-toward-light.webp "Illustration made with AI for this article.")
+
 *Interpretation: a reading of the story, not something its makers have said.*
 
 Neo is offered a choice between two pills: one returns him to his ordinary life, the other shows him the truth. He chooses the truth and wakes in a pod, hairless and weak, then is flushed out and pulled into the rebels' ship. It is filmed like a birth.
@@ -53,6 +57,8 @@ Cypher is the Judas of the story. Tired of the hard real world, he strikes a dea
 - Matthew 26:15 ("they covenanted with him for thirty pieces of silver")
 
 ## Death and rising
+
+![An empty rock-cut tomb at dawn, its round stone rolled aside and light spilling across the grass.](/article-img/pop-matrix/empty-tomb-at-dawn.webp "Illustration made with AI for this article.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 

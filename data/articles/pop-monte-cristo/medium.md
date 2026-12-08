@@ -4,6 +4,8 @@ Dumas' novel is one of the great revenge stories, and it is soaked in the Bible'
 
 ## Betrayed and buried alive
 
+![A view up from the bottom of a deep stone pit to a small square of blue sky, a rope hanging down.](/article-img/pop-monte-cristo/light-into-the-pit.webp "Illustration made with AI for this article.")
+
 *Interpretation: a reading of the story, not something its makers have said.*
 
 Edmond Dantès is a young sailor from Marseille with everything ahead of him: a promotion to captain and a wedding to Mercédès. Three men bring him down. Danglars envies his promotion, Fernand wants his bride, and the neighbour Caderousse watches and says nothing. A letter accusing him of carrying messages for the exiled Napoleon reaches the deputy prosecutor Villefort, who buries the case, and Dantès with it, to protect his own father. Dantès vanishes into the island fortress of the Château d'If without a trial.
@@ -26,6 +28,8 @@ That gift cuts both ways. Faria later regrets it, because the knowledge turns Da
 - Jonah 2:2 ("out of the belly of hell cried I, and thou heardest my voice")
 
 ## An instrument of Providence
+
+![A brass balance scale by candlelight, a purse of gold on one pan and a white feather on the other.](/article-img/pop-monte-cristo/scales-and-candle.webp "Illustration made with AI for this article.")
 
 Rich beyond measure, Dantès returns as the Count of Monte Cristo, and he does not think of his plan as mere spite. He thanks God for his freedom and his fortune, and he comes to believe that Providence has spared and enriched him for a purpose: to reward the good and punish the wicked. He first rewards. In secret he saves the shipowner Morrel, who had tried to help him, from ruin, even replacing the lost ship that would have saved the firm.
 
@@ -59,6 +63,8 @@ Earlier he had also spared Mercédès' son Albert, whom he had planned to kill i
 - Matthew 5:7 ("Blessed are the merciful")
 
 ## Wait and hope
+
+![A small boat drawn up on a rocky shore at sunrise, calm sea stretching to the horizon.](/article-img/pop-monte-cristo/boat-on-quiet-shore.webp "Illustration made with AI for this article.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 

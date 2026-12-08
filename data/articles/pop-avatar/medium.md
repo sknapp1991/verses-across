@@ -4,6 +4,8 @@ Avatar is a story about a paradise, the people who live in it, and the company t
 
 ## A garden
 
+![An ancient tree at the centre of a lush garden, a river winding past its roots and deer grazing nearby.](/article-img/pop-avatar/tree-in-the-garden.webp "Illustration made with AI for this article.")
+
 *Interpretation: a reading of the story, not something its makers have said.*
 
 Pandora is a moon of glowing forests, floating mountains and creatures that live in balance. Its people, the tall blue Na'vi, live in a giant tree and believe in Eywa, a living network that connects every plant and animal on the moon. Their holiest place is the Tree of Souls.
@@ -31,6 +33,8 @@ The company's chief administrator sees the Na'vi as an obstacle on a balance she
 
 ## Creation groaning
 
+![A single green seedling growing between felled trunks on a cleared hillside.](/article-img/pop-avatar/seedling-among-stumps.webp "Illustration made with AI for this article.")
+
 *Interpretation: a reading of the story, not something its makers have said.*
 
 Cameron meant the film as a warning about how people treat the earth, and the destruction of Pandora's forest mirrors real forests and peoples. The film asks its audience to see the natural world as precious, not as a store of resources.
@@ -57,6 +61,8 @@ The closest biblical parallel is Moses, raised in Pharaoh's palace, who chose to
 - John 1:14 ("the Word was made flesh, and dwelt among us")
 
 ## Born again
+
+![A butterfly unfolding its wings beside its empty cocoon on a twig at sunrise.](/article-img/pop-avatar/butterfly-from-cocoon.webp "Illustration made with AI for this article.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 
