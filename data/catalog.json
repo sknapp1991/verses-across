@@ -3405,6 +3405,7 @@
         {
           "id": "ot",
           "name": "Old Testament",
+          "about": "The first part of the Christian Bible: 39 books in the Protestant count, the texts of the Hebrew Bible in a different order, written c. 10th to 2nd century BC. It runs from creation and the Law through Israel's histories, poetry and wisdom to the prophets. Catholic and Orthodox Bibles add the deuterocanonical books.",
           "layer": "scripture",
           "items": [
             { "id": "gen", "name": "Genesis", "work": "bible", "chapters": 50 },
@@ -3451,6 +3452,7 @@
         {
           "id": "nt",
           "name": "New Testament",
+          "about": "The second part of the Christian Bible, accepted by all major churches: 27 books written in Greek c. AD 50 to 120. Four Gospels on the life and teaching of Jesus, the Acts of the Apostles, 21 letters (13 traditionally attributed to Paul) and the Revelation to John.",
           "layer": "scripture",
           "items": [
             { "id": "mat", "name": "Matthew", "work": "bible", "chapters": 28 },
@@ -3485,6 +3487,7 @@
         {
           "id": "apocrypha",
           "name": "Apocrypha & Deuterocanon",
+          "about": "Books Protestant Bibles omit or set apart as apocrypha. Tobit, Judith, Wisdom, Sirach, Baruch, 1 and 2 Maccabees, Susanna and Bel are scripture for Catholics and Orthodox; 1 and 2 Esdras, Manasseh and 3 and 4 Maccabees are in some Orthodox Bibles. Also 1 Enoch, the Gospel of Thomas and the Gnostic Pistis Sophia.",
           "layer": "beyond",
           "items": [
             { "id": "tob", "name": "Tobit", "work": "bible", "chapters": 14, "note": "A Jewish tale, usually dated 3rd-2nd century BCE: the angel Raphael guides young Tobias, frees Sarah from a demon and cures his father Tobit's blindness. In Catholic and Orthodox Bibles." },
@@ -3509,6 +3512,7 @@
         {
           "id": "ethiopian-ot",
           "name": "Old Testament",
+          "about": "Eight Old Testament books of the Ethiopian Orthodox Tewahedo canon that most other Bibles lack: 1 Enoch (c. 3rd century BC to 1st century AD) and Jubilees (2nd century BC), Jewish works complete only in Ge'ez; 3 and 4 Ezra; the Prayer of Manasseh; and 1 to 3 Meqabyan, Ethiopian books distinct from the Greek Maccabees.",
           "layer": "beyond",
           "note": "Scripture in the Ethiopian Orthodox Bible",
           "section": "Ethiopian canon",
@@ -3526,6 +3530,7 @@
         {
           "id": "ethiopian-nt",
           "name": "New Testament",
+          "about": "Books the Ethiopian broader canon adds to the New Testament, eight by its count: the Sinodos (apostolic canons; three of four parts here), the Book of the Covenant (Testament of Our Lord, a Galilee discourse, Epistle of the Apostles), Qalēmentos (Peter's revelations to Clement; books 1 to 3) and the Didascalia.",
           "layer": "beyond",
           "note": "Part of the Ethiopian Orthodox Church's broader canon",
           "section": "Ethiopian canon",
@@ -3546,6 +3551,7 @@
         {
           "id": "early-church",
           "name": "Early Church",
+          "about": "Christian writings from after the New Testament, c. AD 90 to 220: the Apostolic Fathers (1 and 2 Clement, Ignatius, Polycarp, the Didache, Barnabas, Diognetus, the Shepherd of Hermas, Papias) and the early apologists and theologians Justin Martyr, Irenaeus (Against Heresies) and Tertullian (Apology, Against Marcion).",
           "layer": "teaching",
           "items": [
             { "id": "1-clement", "name": "1 Clement (Clement of Rome to the Corinthians)", "work": "apostolic-fathers", "chapters": 59, "chapterName": "1 Clement" },
@@ -3584,7 +3590,7 @@
             { "id": "tertullian-marcion-5", "name": "Tertullian, Against Marcion, Book V", "work": "ante-nicene-fathers", "chapters": 21, "chapterName": "Tertullian, Against Marcion V" }
           ]
         },
-        { "id": "christian-classics", "name": "Christian Classics", "layer": "teaching", "items": [
+        { "id": "christian-classics", "name": "Christian Classics", "about": "Three works of Christian devotion: Augustine's Confessions (c. 397 to 400), an account of his life and conversion addressed to God; The Imitation of Christ (15th century, attributed to Thomas à Kempis), four books on the inner life; and The Cloud of Unknowing, an anonymous 14th-century English guide to contemplation.", "layer": "teaching", "items": [
           { "id": "confessions", "name": "Augustine, Confessions", "work": "confessions", "chapters": 13, "chapterName": "Confessions, Book" },
           { "id": "imitation-1", "name": "The Imitation of Christ, Book I", "work": "imitation", "chapters": 25, "chapterName": "Imitation of Christ I" },
           { "id": "imitation-2", "name": "The Imitation of Christ, Book II", "work": "imitation", "chapters": 12, "chapterName": "Imitation of Christ II" },
@@ -3596,6 +3602,7 @@
         {
           "id": "ethiopian-tradition",
           "name": "Ethiopian Orthodox Tradition",
+          "about": "The Kebra Nagast ('Glory of Kings'), a Ge'ez work compiled in the early 14th century, its colophon names Yeshaq of Aksum as translator. It tells of the Queen of Sheba's visit to Solomon, the birth of their son Menelik I, and the Ark of the Covenant's journey to Ethiopia, the basis of the Solomonic dynasty's claim.",
           "layer": "teaching",
           "note": "Honoured in the Ethiopian Orthodox Church, outside its Bible",
           "items": [
@@ -3605,6 +3612,7 @@
         {
           "id": "catholic-theology",
           "name": "Catholic Theology",
+          "about": "Two works of Catholic teaching: Thomas Aquinas's Summa Theologiae (1265 to 1273, unfinished; the Supplement was compiled after his death from his Sentences commentary), a question-and-answer work on God, ethics, Christ and the sacraments; and the Baltimore Catechism (1885), long the standard US Catholic catechism.",
           "layer": "teaching",
           "items": [
             { "id": "summa-1", "name": "Aquinas, Summa Theologiae, First Part", "work": "summa", "chapters": 119, "chapterName": "Summa I, Question" },
@@ -3625,14 +3633,14 @@
       "name": "Judaism",
       "layers": { "teaching": "Oral Torah, commentary & later writings" },
       "collections": [
-        { "id": "torah", "name": "Torah (Pentateuch)", "layer": "scripture", "items": [
+        { "id": "torah", "name": "Torah (Pentateuch)", "about": "The Five Books of Moses (Genesis, Exodus, Leviticus, Numbers, Deuteronomy), the first and central part of the Hebrew Bible. Traditionally ascribed to Moses; scholars see a composite text finished c. 5th century BC. It runs from creation and the patriarchs through the Exodus and the laws given at Sinai to Moses' death.", "layer": "scripture", "items": [
             { "id": "gen", "name": "Genesis · Bereshit", "work": "tanakh", "chapters": 50, "chapterName": "Genesis" },
             { "id": "exo", "name": "Exodus · Shemot", "work": "tanakh", "chapters": 40, "chapterName": "Exodus" },
             { "id": "lev", "name": "Leviticus · Vayikra", "work": "tanakh", "chapters": 27, "chapterName": "Leviticus" },
             { "id": "num", "name": "Numbers · Bamidbar", "work": "tanakh", "chapters": 36, "chapterName": "Numbers" },
             { "id": "deu", "name": "Deuteronomy · Devarim", "work": "tanakh", "chapters": 34, "chapterName": "Deuteronomy" }
           ] },
-        { "id": "neviim", "name": "Prophets (Nevi'im)", "layer": "scripture", "items": [
+        { "id": "neviim", "name": "Prophets (Nevi'im)", "about": "The second part of the Hebrew Bible (21 books here, 8 in the traditional Jewish count): the Former Prophets (Joshua, Judges, Samuel, Kings), telling Israel's history from the conquest of Canaan to the Babylonian exile, and the Latter Prophets (Isaiah, Jeremiah, Ezekiel, the Twelve), oracles of c. 8th to 5th century BC.", "layer": "scripture", "items": [
             { "id": "jos", "name": "Joshua · Yehoshua", "work": "tanakh", "chapters": 24, "chapterName": "Joshua" },
             { "id": "jdg", "name": "Judges · Shoftim", "work": "tanakh", "chapters": 21, "chapterName": "Judges" },
             { "id": "1sa", "name": "1 Samuel · Shmuel I", "work": "tanakh", "chapters": 31, "chapterName": "1 Samuel" },
@@ -3655,7 +3663,7 @@
             { "id": "zec", "name": "Zechariah", "work": "tanakh", "chapters": 14 },
             { "id": "mal", "name": "Malachi", "work": "tanakh", "chapters": 3 }
           ] },
-        { "id": "ketuvim", "name": "Writings (Ketuvim)", "layer": "scripture", "items": [
+        { "id": "ketuvim", "name": "Writings (Ketuvim)", "about": "The third part of the Hebrew Bible: Psalms, Proverbs and Job; the Five Scrolls read on festivals (Song of Songs, Ruth, Lamentations, Ecclesiastes, Esther); Daniel; and the histories Ezra, Nehemiah and Chronicles. Written mostly c. 6th to 2nd century BC with some older material, it was the last section to be closed.", "layer": "scripture", "items": [
             { "id": "psa", "name": "Psalms · Tehillim", "work": "tanakh", "chapters": 150, "chapterName": "Psalm" },
             { "id": "pro", "name": "Proverbs · Mishlei", "work": "tanakh", "chapters": 31, "chapterName": "Proverbs" },
             { "id": "job", "name": "Job · Iyov", "work": "tanakh", "chapters": 42, "chapterName": "Job" },
@@ -3670,7 +3678,7 @@
             { "id": "1ch", "name": "1 Chronicles · Divrei HaYamim I", "work": "tanakh", "chapters": 29, "chapterName": "1 Chronicles" },
             { "id": "2ch", "name": "2 Chronicles · Divrei HaYamim II", "work": "tanakh", "chapters": 36, "chapterName": "2 Chronicles" }
           ] },
-        { "id": "mishnah-zeraim", "name": "Mishnah · Zeraim (Seeds)", "layer": "teaching", "items": [
+        { "id": "mishnah-zeraim", "name": "Mishnah · Zeraim (Seeds)", "about": "The first of the Mishnah's six orders, part of the code of rabbinic oral law edited by Rabbi Judah ha-Nasi c. AD 200. Its 11 tractates open with Berakhot (blessings and daily prayer), then cover farming law: gifts for the poor (Peah), tithes, mixed seeds (Kilayim), the sabbatical year and offerings from crops.", "layer": "teaching", "items": [
           {"id": "berakhot", "name": "Berakhot", "work": "mishnah", "chapters": 9, "chapterName": "Berakhot"},
           {"id": "peah", "name": "Peah", "work": "mishnah", "chapters": 8, "chapterName": "Peah"},
           {"id": "demai", "name": "Demai", "work": "mishnah", "chapters": 7, "chapterName": "Demai"},
@@ -3683,7 +3691,7 @@
           {"id": "orlah", "name": "Orlah", "work": "mishnah", "chapters": 3, "chapterName": "Orlah"},
           {"id": "bikkurim", "name": "Bikkurim", "work": "mishnah", "chapters": 4, "chapterName": "Bikkurim"}
         ] },
-        { "id": "mishnah-moed", "name": "Mishnah · Moed (Appointed Times)", "layer": "teaching", "items": [
+        { "id": "mishnah-moed", "name": "Mishnah · Moed (Appointed Times)", "about": "The second order of the Mishnah (edited c. AD 200), 12 tractates on the Sabbath and the calendar: Sabbath work and boundaries (Shabbat, Eruvin), Passover (Pesachim), the Temple shekel tax, Yom Kippur (Yoma), Sukkot, festival days, the new year (Rosh Hashanah), fast days, Purim (Megillah) and the pilgrim festivals.", "layer": "teaching", "items": [
           {"id": "shabbat", "name": "Shabbat", "work": "mishnah", "chapters": 24, "chapterName": "Shabbat"},
           {"id": "eruvin", "name": "Eruvin", "work": "mishnah", "chapters": 10, "chapterName": "Eruvin"},
           {"id": "pesachim", "name": "Pesachim", "work": "mishnah", "chapters": 10, "chapterName": "Pesachim"},
@@ -3697,7 +3705,7 @@
           {"id": "moed-katan", "name": "Moed Katan", "work": "mishnah", "chapters": 3, "chapterName": "Moed Katan"},
           {"id": "chagigah", "name": "Chagigah", "work": "mishnah", "chapters": 3, "chapterName": "Chagigah"}
         ] },
-        { "id": "mishnah-nashim", "name": "Mishnah · Nashim (Women)", "layer": "teaching", "items": [
+        { "id": "mishnah-nashim", "name": "Mishnah · Nashim (Women)", "about": "The third order of the Mishnah (edited c. AD 200), seven tractates on marriage and family law: levirate marriage (Yevamot), marriage contracts (Ketubot), vows (Nedarim), the Nazirite (Nazir), the suspected adulteress (Sotah), divorce (Gittin) and betrothal (Kiddushin).", "layer": "teaching", "items": [
           {"id": "yevamot", "name": "Yevamot", "work": "mishnah", "chapters": 16, "chapterName": "Yevamot"},
           {"id": "ketubot", "name": "Ketubot", "work": "mishnah", "chapters": 13, "chapterName": "Ketubot"},
           {"id": "nedarim", "name": "Nedarim", "work": "mishnah", "chapters": 11, "chapterName": "Nedarim"},
@@ -3706,7 +3714,7 @@
           {"id": "gittin", "name": "Gittin", "work": "mishnah", "chapters": 9, "chapterName": "Gittin"},
           {"id": "kiddushin", "name": "Kiddushin", "work": "mishnah", "chapters": 4, "chapterName": "Kiddushin"}
         ] },
-        { "id": "mishnah-nezikin", "name": "Mishnah · Nezikin (Damages)", "layer": "teaching", "items": [
+        { "id": "mishnah-nezikin", "name": "Mishnah · Nezikin (Damages)", "about": "The fourth order of the Mishnah (edited c. AD 200), 10 tractates on civil and criminal law: damages, property and commerce (Bava Kamma, Bava Metzia, Bava Batra), courts and punishments (Sanhedrin, Makkot), oaths, idolatry (Avodah Zarah), and Pirkei Avot, the ethical sayings of the sages.", "layer": "teaching", "items": [
           {"id": "bava-kamma", "name": "Bava Kamma", "work": "mishnah", "chapters": 10, "chapterName": "Bava Kamma"},
           {"id": "bava-metzia", "name": "Bava Metzia", "work": "mishnah", "chapters": 10, "chapterName": "Bava Metzia"},
           {"id": "bava-batra", "name": "Bava Batra", "work": "mishnah", "chapters": 10, "chapterName": "Bava Batra"},
@@ -3718,7 +3726,7 @@
           {"id": "pirkei-avot", "name": "Pirkei Avot (Ethics of the Fathers)", "work": "mishnah", "chapters": 6, "chapterName": "Pirkei Avot"},
           {"id": "horayot", "name": "Horayot", "work": "mishnah", "chapters": 3, "chapterName": "Horayot"}
         ] },
-        { "id": "mishnah-kodashim", "name": "Mishnah · Kodashim (Holy Things)", "layer": "teaching", "items": [
+        { "id": "mishnah-kodashim", "name": "Mishnah · Kodashim (Holy Things)", "about": "The fifth order of the Mishnah (edited c. AD 200), 11 tractates on the Temple and its sacrifices: animal and meal offerings, slaughter of animals for ordinary food (Chullin), firstborn animals, vows of valuation, sacrilege, the daily offering (Tamid), and the Temple's layout and measurements (Middot).", "layer": "teaching", "items": [
           {"id": "zevachim", "name": "Zevachim", "work": "mishnah", "chapters": 14, "chapterName": "Zevachim"},
           {"id": "menachot", "name": "Menachot", "work": "mishnah", "chapters": 13, "chapterName": "Menachot"},
           {"id": "chullin", "name": "Chullin", "work": "mishnah", "chapters": 12, "chapterName": "Chullin"},
@@ -3731,7 +3739,7 @@
           {"id": "middot", "name": "Middot", "work": "mishnah", "chapters": 5, "chapterName": "Middot"},
           {"id": "kinnim", "name": "Kinnim", "work": "mishnah", "chapters": 3, "chapterName": "Kinnim"}
         ] },
-        { "id": "mishnah-tahorot", "name": "Mishnah · Tahorot (Purities)", "layer": "teaching", "items": [
+        { "id": "mishnah-tahorot", "name": "Mishnah · Tahorot (Purities)", "about": "The sixth order of the Mishnah (edited c. AD 200), 12 tractates on ritual purity: impurity of vessels (Kelim) and of the dead (Oholot), skin afflictions (Negaim), the red heifer (Parah), ritual baths (Mikvaot), menstrual purity (Niddah), bodily discharges (Zavim) and the washing of hands (Yadayim).", "layer": "teaching", "items": [
           {"id": "kelim", "name": "Kelim", "work": "mishnah", "chapters": 30, "chapterName": "Kelim"},
           {"id": "oholot", "name": "Oholot", "work": "mishnah", "chapters": 18, "chapterName": "Oholot"},
           {"id": "negaim", "name": "Negaim", "work": "mishnah", "chapters": 14, "chapterName": "Negaim"},
@@ -3745,10 +3753,10 @@
           {"id": "yadayim", "name": "Yadayim", "work": "mishnah", "chapters": 4, "chapterName": "Yadayim"},
           {"id": "oktzin", "name": "Oktzin", "work": "mishnah", "chapters": 3, "chapterName": "Oktzin"}
         ] },
-        { "id": "talmud-zeraim", "name": "Talmud · Zeraim (Seeds)", "layer": "teaching", "items": [
+        { "id": "talmud-zeraim", "name": "Talmud · Zeraim (Seeds)", "about": "Berakhot, the only tractate of the Babylonian Talmud's first order with Gemara: the Shema, daily prayer (the Amidah) and blessings over food and other occasions. The Talmud pairs each Mishnah passage with rabbinic discussion (Gemara) in Hebrew and Aramaic, edited in Babylonia c. AD 500 to 600.", "layer": "teaching", "items": [
           {"id": "berakhot", "name": "Berakhot", "work": "talmud", "chapters": 64, "chapterName": "Berakhot"}
         ] },
-        { "id": "talmud-moed", "name": "Talmud · Moed (Appointed Times)", "layer": "teaching", "items": [
+        { "id": "talmud-moed", "name": "Talmud · Moed (Appointed Times)", "about": "The Babylonian Talmud on the Mishnah's order of Appointed Times: Sabbath law, eruv boundaries, Passover, the new year, Yom Kippur, Sukkot, festival days, fasts, Purim and the pilgrim festivals, with the Gemara's legal argument, stories and lore. Edited in Babylonia c. AD 500 to 600.", "layer": "teaching", "items": [
           {"id": "shabbat", "name": "Shabbat", "work": "talmud", "chapters": 157, "chapterName": "Shabbat"},
           {"id": "eruvin", "name": "Eruvin", "work": "talmud", "chapters": 105, "chapterName": "Eruvin"},
           {"id": "pesachim", "name": "Pesachim", "work": "talmud", "chapters": 121, "chapterName": "Pesachim"},
@@ -3761,7 +3769,7 @@
           {"id": "moed-katan", "name": "Moed Katan", "work": "talmud", "chapters": 29, "chapterName": "Moed Katan"},
           {"id": "chagigah", "name": "Chagigah", "work": "talmud", "chapters": 27, "chapterName": "Chagigah"}
         ] },
-        { "id": "talmud-nashim", "name": "Talmud · Nashim (Women)", "layer": "teaching", "items": [
+        { "id": "talmud-nashim", "name": "Talmud · Nashim (Women)", "about": "The Babylonian Talmud on the Mishnah's order of Women, covering marriage and family law: levirate marriage, marriage contracts (Ketubot), vows, the Nazirite, the suspected adulteress (Sotah), divorce (Gittin) and betrothal (Kiddushin), argued at length by the rabbis of the Babylonian academies. Edited c. AD 500 to 600.", "layer": "teaching", "items": [
           {"id": "yevamot", "name": "Yevamot", "work": "talmud", "chapters": 122, "chapterName": "Yevamot"},
           {"id": "ketubot", "name": "Ketubot", "work": "talmud", "chapters": 112, "chapterName": "Ketubot"},
           {"id": "nedarim", "name": "Nedarim", "work": "talmud", "chapters": 91, "chapterName": "Nedarim"},
@@ -3770,7 +3778,7 @@
           {"id": "gittin", "name": "Gittin", "work": "talmud", "chapters": 90, "chapterName": "Gittin"},
           {"id": "kiddushin", "name": "Kiddushin", "work": "talmud", "chapters": 82, "chapterName": "Kiddushin"}
         ] },
-        { "id": "talmud-nezikin", "name": "Talmud · Nezikin (Damages)", "layer": "teaching", "items": [
+        { "id": "talmud-nezikin", "name": "Talmud · Nezikin (Damages)", "about": "The Babylonian Talmud on civil and criminal law: torts, lost property, sales, partnerships and inheritance (the three Bava tractates), courts and capital cases (Sanhedrin), flogging and exile (Makkot), oaths, relations with idolatry (Avodah Zarah) and mistaken rulings (Horayot). Edited in Babylonia c. AD 500 to 600.", "layer": "teaching", "items": [
           {"id": "bava-kamma", "name": "Bava Kamma", "work": "talmud", "chapters": 119, "chapterName": "Bava Kamma"},
           {"id": "bava-metzia", "name": "Bava Metzia", "work": "talmud", "chapters": 119, "chapterName": "Bava Metzia"},
           {"id": "bava-batra", "name": "Bava Batra", "work": "talmud", "chapters": 176, "chapterName": "Bava Batra"},
@@ -3780,7 +3788,7 @@
           {"id": "avodah-zarah", "name": "Avodah Zarah", "work": "talmud", "chapters": 76, "chapterName": "Avodah Zarah"},
           {"id": "horayot", "name": "Horayot", "work": "talmud", "chapters": 14, "chapterName": "Horayot"}
         ] },
-        { "id": "talmud-kodashim", "name": "Talmud · Kodashim (Holy Things)", "layer": "teaching", "items": [
+        { "id": "talmud-kodashim", "name": "Talmud · Kodashim (Holy Things)", "about": "The Babylonian Talmud on the Mishnah's order of Holy Things: animal and meal offerings, slaughter and food law (Chullin), firstborn animals, valuations, substitutions, sins punished by karet, sacrilege and the daily Temple offering (Tamid). Studied long after the Temple's fall; edited c. AD 500 to 600.", "layer": "teaching", "items": [
           {"id": "zevachim", "name": "Zevachim", "work": "talmud", "chapters": 120, "chapterName": "Zevachim"},
           {"id": "menachot", "name": "Menachot", "work": "talmud", "chapters": 110, "chapterName": "Menachot"},
           {"id": "chullin", "name": "Chullin", "work": "talmud", "chapters": 142, "chapterName": "Chullin"},
@@ -3791,12 +3799,13 @@
           {"id": "meilah", "name": "Meilah", "work": "talmud", "chapters": 22, "chapterName": "Meilah"},
           {"id": "tamid", "name": "Tamid", "work": "talmud", "chapters": 33, "chapterName": "Tamid"}
         ] },
-        { "id": "talmud-tahorot", "name": "Talmud · Tahorot (Purities)", "layer": "teaching", "items": [
+        { "id": "talmud-tahorot", "name": "Talmud · Tahorot (Purities)", "about": "Niddah, the only tractate of the Babylonian Talmud's order of Purities with Gemara: the laws of menstrual impurity, childbirth and marital separation, with related medical and legal discussion. The rest of the order has Mishnah only. Edited in Babylonia c. AD 500 to 600.", "layer": "teaching", "items": [
           {"id": "niddah", "name": "Niddah", "work": "talmud", "chapters": 73, "chapterName": "Niddah"}
         ] },
         {
           "id": "legends-of-the-jews",
           "name": "Legends of the Jews (Ginzberg)",
+          "about": "Louis Ginzberg's Legends of the Jews (volumes I to IV, 1909 to 1913), which weaves midrash, Talmud, apocrypha and later folklore into one continuous retelling in biblical order: creation and Adam, the patriarchs, Moses, the judges and kings, the prophets Elijah and Elisha, the exile and the return, and Esther.",
           "layer": "teaching",
           "items": [
             { "id": "the-creation-of-the-world", "name": "The Creation of the World", "work": "legends-jews", "chapters": 9, "chapterName": "Section" },
@@ -3827,6 +3836,7 @@
         {
           "id": "jewish-philosophy",
           "name": "Jewish Philosophy",
+          "about": "Two medieval works of Jewish philosophy written in Arabic: Maimonides' Guide for the Perplexed (c. 1190), on biblical language about God, proofs of God, prophecy, providence and the reasons for the commandments; and Judah Halevi's Kuzari (c. 1140), where a Khazar king weighs philosophy, Christianity, Islam and Judaism.",
           "layer": "teaching",
           "items": [
             { "id": "introduction", "name": "Guide for the Perplexed: Introduction", "work": "guide-perplexed", "chapters": 4, "chapterName": "Section" },
@@ -3841,6 +3851,7 @@
         {
           "id": "josephus",
           "name": "Josephus",
+          "about": "The histories of Flavius Josephus, a 1st-century Jewish priest who wrote in Greek in Rome: The Jewish War (c. AD 75), seven books on the revolt against Rome and the fall of Jerusalem in AD 70, which he witnessed; and Antiquities of the Jews (c. AD 93), 20 books of Jewish history from creation to the eve of the revolt.",
           "layer": "teaching",
           "items": [
             { "id": "antiquities-preface", "name": "Antiquities of the Jews: Preface", "work": "josephus", "chapters": 1, "chapterName": "Chapter" },
@@ -3877,6 +3888,7 @@
         {
           "id": "kabbalah",
           "name": "Kabbalah",
+          "about": "Sefer Yetzirah ('Book of Formation'), a short Hebrew text traditionally attributed to Abraham and dated by scholars anywhere from c. 2nd to 9th century AD. It describes creation through 32 paths of wisdom: the ten sefirot (primal numbers) and the 22 Hebrew letters. It became a foundation of later Kabbalah.",
           "layer": "teaching",
           "items": [
             { "id": "sepher-yetzirah", "name": "Sepher Yetzirah (The Book of Formation)", "work": "sepher-yetzirah", "chapters": 6, "chapterName": "Chapter" }
@@ -3889,8 +3901,8 @@
       "name": "Islam",
       "layers": { "beyond": "Hadith" },
       "collections": [
-        { "id": "quran", "name": "Quran", "layer": "scripture", "items": [ { "id": "quran", "name": "The Quran", "work": "quran", "chapters": 114, "chapterName": "Surah" } ] },
-        { "id": "hadith", "name": "Hadith", "layer": "beyond", "note": "The Prophet's sayings and example, read beside the Quran", "items": [
+        { "id": "quran", "name": "Quran", "about": "The scripture of Islam, held by Muslims to be God's word revealed to the Prophet Muhammad c. 610 to 632 in Mecca and Medina, and compiled as a book by c. 650. Its 114 surahs (chapters) in Arabic address God's oneness, the prophets from Adam to Jesus, the Last Day, law, worship and community life.", "layer": "scripture", "items": [ { "id": "quran", "name": "The Quran", "work": "quran", "chapters": 114, "chapterName": "Surah" } ] },
+        { "id": "hadith", "name": "Hadith", "about": "Reports of Muhammad's words and deeds, each passed down with its chain of transmitters: the six Sunni canonical collections of the 9th century (Bukhari, Muslim, Abu Dawud, Tirmidhi, Nasa'i, Ibn Majah), Malik's earlier Muwatta, al-Nawawi's Forty Hadith (13th century) and forty hadith qudsi (sayings attributed to God).", "layer": "beyond", "note": "The Prophet's sayings and example, read beside the Quran", "items": [
           {"id": "bukhari", "name": "Sahih al-Bukhari", "work": "hadith", "chapters": 97, "chapterName": "Bukhari, book"},
           {"id": "muslim", "name": "Sahih Muslim", "work": "hadith", "chapters": 56, "chapterName": "Muslim, book"},
           {"id": "abudawud", "name": "Sunan Abi Dawud", "work": "hadith", "chapters": 43, "chapterName": "Abu Dawud, book"},
@@ -3901,7 +3913,7 @@
           {"id": "nawawi", "name": "Forty Hadith of an-Nawawi", "work": "hadith", "chapters": 1, "chapterName": "Forty Hadith of an-Nawawi"},
           {"id": "qudsi", "name": "Forty Hadith Qudsi", "work": "hadith", "chapters": 1, "chapterName": "Forty Hadith Qudsi"}
         ] },
-        { "id": "tafsir", "name": "Tafsir & Ta'wil (commentary)", "layer": "teaching", "items": [
+        { "id": "tafsir", "name": "Tafsir & Ta'wil (commentary)", "about": "Quran commentaries planned for this shelf (not yet available): Sunni (Ibn Kathir, 14th century; al-Jalalayn, 15th), Shia (al-Qummi, 9th to 10th; Tabataba'i's al-Mizan, 20th), Sufi (al-Tustari, 9th; al-Qushayri, 11th), the esoteric ta'wil of al-Kashani (14th), the Salafi al-Sa'di (20th) and the modern Wahiduddin Khan.", "layer": "teaching", "items": [
           { "id": "tafsir-sunni", "name": "Sunni — al-Jalalayn, Ibn Kathir", "status": "coming-soon" },
           { "id": "tafsir-shia", "name": "Shia — al-Mizan, al-Qummi", "status": "coming-soon" },
           { "id": "tafsir-sufi", "name": "Sufi — al-Qushayri, al-Tustari", "status": "coming-soon" },
@@ -3912,6 +3924,7 @@
         {
           "id": "sufi",
           "name": "Sufi Poetry & Prose",
+          "about": "Classics of Persian poetry, mostly Sufi: Book I of Rumi's Masnavi (13th century), mystical teaching through stories; Attar's Conference of the Birds (12th century), an allegory of the soul's journey; Sa'di's Bustan and Gulistan (1250s), verse and prose on ethics; the ghazals of Hafiz (14th century); and Omar Khayyam's quatrains.",
           "layer": "teaching",
           "items": [
             { "id": "masnavi-1", "name": "Rumi's Masnavi, Book I", "work": "masnavi", "chapters": 18, "chapterName": "Masnavi I" },
@@ -3927,6 +3940,7 @@
         {
           "id": "islamic-thought",
           "name": "Islamic Thought",
+          "about": "Two works by al-Ghazali (d. 1111), Persian theologian, jurist and Sufi: Deliverance from Error, an account of his crisis of doubt and his examination of theology, philosophy, Ismaili teaching and Sufism; and The Alchemy of Happiness, on knowledge of the self, of God, of this world and of the next.",
           "layer": "teaching",
           "items": [
             { "id": "confessions", "name": "Al-Ghazali, The Confessions (Deliverance from Error)", "work": "ghazali", "chapters": 8, "chapterName": "Section" },
@@ -3940,8 +3954,8 @@
       "name": "Hinduism",
       "layers": { "beyond": "Epics, Puranas & law" },
       "collections": [
-        { "id": "gita", "name": "Bhagavad Gita", "layer": "scripture", "items": [ { "id": "gita", "name": "Bhagavad Gita", "work": "gita", "chapters": 18, "chapterName": "Bhagavad Gita, Chapter" } ] },
-        { "id": "mahabharata", "name": "Mahabharata", "layer": "beyond", "note": "The Bhagavad Gita is part of its sixth book (Bhishma Parva)", "items": [
+        { "id": "gita", "name": "Bhagavad Gita", "about": "A 700-verse Sanskrit dialogue in 18 chapters, part of the Mahabharata, usually dated c. 2nd century BC to 2nd century AD. On the eve of battle, Krishna counsels the warrior Arjuna on duty (dharma), the eternal self, and the paths of action (karma), knowledge (jnana), meditation and devotion (bhakti).", "layer": "scripture", "items": [ { "id": "gita", "name": "Bhagavad Gita", "work": "gita", "chapters": 18, "chapterName": "Bhagavad Gita, Chapter" } ] },
+        { "id": "mahabharata", "name": "Mahabharata", "about": "The great Sanskrit epic of India, traditionally ascribed to the sage Vyasa and composed over centuries (c. 4th century BC to 4th century AD), in 18 books (parvas). It tells of the feud between the Pandava and Kaurava cousins and the war at Kurukshetra, with long teachings on dharma, kingship and liberation.", "layer": "beyond", "note": "The Bhagavad Gita is part of its sixth book (Bhishma Parva)", "items": [
           {"id": "mbh1", "name": "1. Adi Parva", "work": "mahabharata", "chapters": 236, "chapterName": "Adi Parva, section"},
           {"id": "mbh2", "name": "2. Sabha Parva", "work": "mahabharata", "chapters": 80, "chapterName": "Sabha Parva, section"},
           {"id": "mbh3", "name": "3. Vana Parva", "work": "mahabharata", "chapters": 313, "chapterName": "Vana Parva, section"},
@@ -3961,7 +3975,7 @@
           {"id": "mbh17", "name": "17. Mahaprasthanika Parva", "work": "mahabharata", "chapters": 3, "chapterName": "Mahaprasthanika Parva, section"},
           {"id": "mbh18", "name": "18. Svargarohana Parva", "work": "mahabharata", "chapters": 6, "chapterName": "Svargarohana Parva, section"}
         ] },
-        { "id": "ramayana", "name": "Ramayana", "layer": "beyond", "items": [
+        { "id": "ramayana", "name": "Ramayana", "about": "The Sanskrit epic attributed to the poet Valmiki, composed c. 5th century BC to 3rd century AD: Prince Rama's exile to the forest, the abduction of his wife Sita by the demon king Ravana, his alliance with the monkeys Sugriva and Hanuman, and the war in Lanka. Here are six of its seven books (kandas), Bala to Yuddha.", "layer": "beyond", "items": [
           {"id": "ry1", "name": "Bala Kanda (Childhood)", "work": "ramayana", "chapters": 75, "chapterName": "Bala Kanda, canto"},
           {"id": "ry2", "name": "Ayodhya Kanda (Ayodhya)", "work": "ramayana", "chapters": 119, "chapterName": "Ayodhya Kanda, canto"},
           {"id": "ry3", "name": "Aranya Kanda (The Forest)", "work": "ramayana", "chapters": 76, "chapterName": "Aranya Kanda, canto"},
@@ -3969,7 +3983,7 @@
           {"id": "ry5", "name": "Sundara Kanda (Beautiful)", "work": "ramayana", "chapters": 55, "chapterName": "Sundara Kanda, canto"},
           {"id": "ry6", "name": "Yuddha Kanda (War)", "work": "ramayana", "chapters": 102, "chapterName": "Yuddha Kanda, canto"}
         ] },
-        { "id": "puranas", "name": "Puranas", "layer": "beyond", "items": [
+        { "id": "puranas", "name": "Puranas", "about": "The Vishnu Purana, one of the 18 major Puranas, a Sanskrit text variously dated c. 4th to 10th century AD. Its six books cover the creation of the cosmos and cycles of time, the geography of the worlds, the Vedas and social duties, the solar and lunar dynasties, the life of Krishna, and the dissolution of the world.", "layer": "beyond", "items": [
           {"id": "vp1", "name": "Vishnu Purana, Book I", "work": "vishnu-purana", "chapters": 22, "chapterName": "Vishnu Purana I, chapter"},
           {"id": "vp2", "name": "Vishnu Purana, Book II", "work": "vishnu-purana", "chapters": 16, "chapterName": "Vishnu Purana II, chapter"},
           {"id": "vp3", "name": "Vishnu Purana, Book III", "work": "vishnu-purana", "chapters": 18, "chapterName": "Vishnu Purana III, chapter"},
@@ -3977,7 +3991,7 @@
           {"id": "vp5", "name": "Vishnu Purana, Book V", "work": "vishnu-purana", "chapters": 38, "chapterName": "Vishnu Purana V, chapter"},
           {"id": "vp6", "name": "Vishnu Purana, Book VI", "work": "vishnu-purana", "chapters": 8, "chapterName": "Vishnu Purana VI, chapter"}
         ] },
-        { "id": "upanishads", "name": "Upanishads", "layer": "scripture", "items": [
+        { "id": "upanishads", "name": "Upanishads", "about": "Twelve principal Upanishads, Sanskrit philosophical texts that close the Vedas (hence 'Vedanta'), the oldest from c. 7th to 5th century BC. In dialogues and teachings, from the Brihadaranyaka and Chandogya to the Katha and Svetasvatara, they explore the self (atman), ultimate reality (brahman), karma and liberation.", "layer": "scripture", "items": [
           {"id": "isha", "name": "Isha Upanishad", "work": "upanishads", "chapters": 1, "chapterName": "Isha Upanishad"},
           {"id": "kena", "name": "Kena Upanishad", "work": "upanishads", "chapters": 4, "chapterName": "Kena, part"},
           {"id": "katha", "name": "Katha Upanishad", "work": "upanishads", "chapters": 6, "chapterName": "Katha, part"},
@@ -3991,7 +4005,7 @@
           {"id": "kaushitaki", "name": "Kaushitaki Upanishad", "work": "upanishads", "chapters": 4, "chapterName": "Kaushitaki, part"},
           {"id": "maitri", "name": "Maitrayaniya Upanishad", "work": "upanishads", "chapters": 7, "chapterName": "Maitrayaniya, part"}
         ] },
-        { "id": "rigveda", "name": "Vedas \u00b7 Rig Veda", "layer": "scripture", "items": [
+        { "id": "rigveda", "name": "Vedas \u00b7 Rig Veda", "about": "The oldest Vedic text, composed in early Sanskrit c. 1500 to 1000 BC in northwest India: 1,028 hymns in ten books (mandalas) addressed to deities such as Agni, Indra, Soma and Varuna and recited at sacrifices. Book 10 includes speculative hymns on creation, among them the Nasadiya and Purusha hymns.", "layer": "scripture", "items": [
           {"id": "rv1", "name": "Rig Veda, Book 1", "work": "vedas", "chapters": 191, "chapterName": "Rig Veda 1."},
           {"id": "rv2", "name": "Rig Veda, Book 2", "work": "vedas", "chapters": 43, "chapterName": "Rig Veda 2."},
           {"id": "rv3", "name": "Rig Veda, Book 3", "work": "vedas", "chapters": 62, "chapterName": "Rig Veda 3."},
@@ -4003,13 +4017,13 @@
           {"id": "rv9", "name": "Rig Veda, Book 9", "work": "vedas", "chapters": 114, "chapterName": "Rig Veda 9."},
           {"id": "rv10", "name": "Rig Veda, Book 10", "work": "vedas", "chapters": 191, "chapterName": "Rig Veda 10."}
         ] },
-        { "id": "samaveda", "name": "Vedas \u00b7 Sama Veda", "layer": "scripture", "items": [
+        { "id": "samaveda", "name": "Vedas \u00b7 Sama Veda", "about": "The Veda of chants: a Sanskrit collection of verses for singing at the soma sacrifice, nearly all drawn from the Rig Veda (especially books 8 and 9) and arranged for the melodies (saman) sung by the Udgatri priests. Compiled c. 1200 to 1000 BC.", "layer": "scripture", "items": [
           {"id": "sv", "name": "Sama Veda", "work": "vedas", "chapters": 34, "chapterName": "Sama Veda, part"}
         ] },
-        { "id": "yajurveda", "name": "Vedas \u00b7 Yajur Veda", "layer": "scripture", "items": [
+        { "id": "yajurveda", "name": "Vedas \u00b7 Yajur Veda", "about": "The White Yajur Veda (Vajasaneyi Samhita), linked by tradition to the sage Yajnavalkya: Sanskrit formulas (yajus) and verses spoken by the priest who performs the ritual acts, in 40 chapters ordered by rite (new and full moon, soma, the fire altar, the horse sacrifice). Its last chapter is the Isha Upanishad.", "layer": "scripture", "items": [
           {"id": "wyv", "name": "White Yajur Veda (Vajasaneyi Samhita)", "work": "vedas", "chapters": 40, "chapterName": "White Yajur Veda, Book"}
         ] },
-        { "id": "atharvaveda", "name": "Vedas \u00b7 Atharva Veda", "layer": "scripture", "items": [
+        { "id": "atharvaveda", "name": "Vedas \u00b7 Atharva Veda", "about": "The fourth Veda, compiled c. 1200 to 900 BC: about 730 hymns in 20 books, many of them charms and spells for healing, long life, love and protection against enemies and demons, alongside hymns on the cosmos, kingship, marriage and funerals. Book 20 largely repeats Rig Veda hymns for the soma rite.", "layer": "scripture", "items": [
           {"id": "av1", "name": "Atharva Veda, Book 1", "work": "vedas", "chapters": 35, "chapterName": "Atharva Veda 1."},
           {"id": "av2", "name": "Atharva Veda, Book 2", "work": "vedas", "chapters": 32, "chapterName": "Atharva Veda 2."},
           {"id": "av3", "name": "Atharva Veda, Book 3", "work": "vedas", "chapters": 31, "chapterName": "Atharva Veda 3."},
@@ -4034,6 +4048,7 @@
         {
           "id": "dharmashastra",
           "name": "Dharmashastra (Law)",
+          "about": "The Laws of Manu (Manusmriti), a Sanskrit treatise in verse attributed to Manu, the first man, composed c. 2nd century BC to 3rd century AD. Its 12 chapters cover creation, the duties of the four classes (varna) and the stages of life, marriage, kingship, civil and criminal law, penances, and karma and rebirth.",
           "layer": "beyond",
           "items": [
             { "id": "manu", "name": "The Laws of Manu (Manusmriti)", "work": "manu", "chapters": 12, "chapterName": "Chapter" }
@@ -4042,6 +4057,7 @@
         {
           "id": "jyotisha",
           "name": "Jyotisha: astrology and astronomy",
+          "about": "Two Sanskrit astronomical treatises: the Surya Siddhanta, presented as revealed by the Sun and revised over centuries from c. 4th to 5th century AD, on planetary motion, eclipses, cycles of time and instruments; and Varahamihira's Panchasiddhantika (6th century), a digest of five earlier schools, some Greek-influenced.",
           "layer": "teaching",
           "note": "Jyotisha, the Vedanga of time-reckoning: classical Indian astronomy and astrology",
           "items": [
@@ -4055,20 +4071,20 @@
       "id": "yoga",
       "name": "Yoga",
       "collections": [
-        { "id": "yoga-sutras", "name": "Yoga Sutras of Patanjali", "layer": "scripture", "items": [ { "id": "ys", "name": "Yoga Sutras of Patanjali", "work": "yoga-sutras", "chapters": 4, "chapterName": "Yoga Sutras, Book" } ] },
-        { "id": "hyp", "name": "Hatha Yoga Pradipika", "layer": "teaching", "items": [ { "id": "hyp", "name": "Hatha Yoga Pradipika", "work": "hyp", "chapters": 4, "chapterName": "Hatha Yoga Pradipika, Chapter" } ] }
+        { "id": "yoga-sutras", "name": "Yoga Sutras of Patanjali", "about": "The Yoga Sutras attributed to Patanjali: 195 or 196 terse Sanskrit aphorisms compiled c. 2nd century BC to 5th century AD, in four chapters (padas) on concentration (samadhi), practice (sadhana, including the eight limbs from ethics to absorption), powers (vibhuti) and liberation (kaivalya).", "layer": "scripture", "items": [ { "id": "ys", "name": "Yoga Sutras of Patanjali", "work": "yoga-sutras", "chapters": 4, "chapterName": "Yoga Sutras, Book" } ] },
+        { "id": "hyp", "name": "Hatha Yoga Pradipika", "about": "A 15th-century Sanskrit manual of hatha yoga by Svātmārāma, in four chapters: postures (asana) and diet; breath control (pranayama) and the six cleansing practices; mudras and bandhas for awakening kundalini; and samadhi through inner sound (nada). It presents hatha practice as a ladder to raja yoga.", "layer": "teaching", "items": [ { "id": "hyp", "name": "Hatha Yoga Pradipika", "work": "hyp", "chapters": 4, "chapterName": "Hatha Yoga Pradipika, Chapter" } ] }
       ]
     },
     {
       "id": "buddhism",
       "name": "Buddhism",
       "collections": [
-        { "id": "dhammapada", "name": "Dhammapada", "layer": "scripture", "items": [ { "id": "dhp", "name": "Dhammapada", "work": "dhammapada", "chapters": 26 } ] },
-        { "id": "sutta-dn-mn", "name": "Sutta Pitaka · Long & Middle Discourses", "layer": "scripture", "items": [
+        { "id": "dhammapada", "name": "Dhammapada", "about": "A Pali anthology of 423 verses attributed to the Buddha, in 26 chapters (such as the Mind, the Fool, the Wise, Anger, Happiness), part of the Khuddaka Nikaya of the Pali Canon. Compiled c. 3rd century BC, it teaches ethics, mental discipline and the path to nibbana in short sayings.", "layer": "scripture", "items": [ { "id": "dhp", "name": "Dhammapada", "work": "dhammapada", "chapters": 26 } ] },
+        { "id": "sutta-dn-mn", "name": "Sutta Pitaka · Long & Middle Discourses", "about": "The first two collections of the Pali Sutta Pitaka, the Theravada record of the Buddha's teaching (oral at first, written down c. 1st century BC in Sri Lanka): the Digha Nikaya, 34 long discourses including the Buddha's last days, and the Majjhima Nikaya, 152 middle-length discourses on meditation, ethics and the path.", "layer": "scripture", "items": [
           {"id": "dn", "name": "Long Discourses (Dīgha Nikāya)", "work": "tipitaka", "chapters": 34, "chapterName": "DN"},
           {"id": "mn", "name": "Middle Discourses (Majjhima Nikāya)", "work": "tipitaka", "chapters": 152, "chapterName": "MN"}
         ] },
-        { "id": "sutta-sn", "name": "Sutta Pitaka · Linked Discourses (Saṁyutta)", "layer": "scripture", "items": [
+        { "id": "sutta-sn", "name": "Sutta Pitaka · Linked Discourses (Saṁyutta)", "about": "The Samyutta Nikaya, third collection of the Pali Sutta Pitaka: thousands of short discourses grouped into 56 chapters (samyuttas) by topic or person, such as deities, Mara, King Pasenadi, dependent origination, the five aggregates, the six senses, the eightfold path and the four noble truths.", "layer": "scripture", "items": [
           {"id": "sn1", "name": "1. Linked Discourses With Deities (Devatāsaṁyutta)", "work": "tipitaka", "chapters": 81, "chapterName": "SN 1."},
           {"id": "sn2", "name": "2. Linked Discourses on Godlings (Devaputtasaṁyutta)", "work": "tipitaka", "chapters": 30, "chapterName": "SN 2."},
           {"id": "sn3", "name": "3. Linked Discourses With King Pasenadi of Kosala (Kosalasaṁyutta)", "work": "tipitaka", "chapters": 25, "chapterName": "SN 3."},
@@ -4126,7 +4142,7 @@
           {"id": "sn55", "name": "55. Linked Discourses on Stream-Entry (Sotāpattisaṁyutta)", "work": "tipitaka", "chapters": 74, "chapterName": "SN 55."},
           {"id": "sn56", "name": "56. Linked Discourses on the Truths (Saccasaṁyutta)", "work": "tipitaka", "chapters": 131, "chapterName": "SN 56."}
         ] },
-        { "id": "sutta-an", "name": "Sutta Pitaka · Numbered Discourses (Aṅguttara)", "layer": "scripture", "items": [
+        { "id": "sutta-an", "name": "Sutta Pitaka · Numbered Discourses (Aṅguttara)", "about": "The Anguttara Nikaya, fourth collection of the Pali Sutta Pitaka: thousands of short discourses arranged by number in 11 books, from teachings with one item up to eleven (for example the three unwholesome roots, the five hindrances, the eight worldly conditions). Much of it addresses lay ethics and practical training.", "layer": "scripture", "items": [
           {"id": "an1", "name": "The Book of the Ones (Ekakanipāta)", "work": "tipitaka", "chapters": 627, "chapterName": "AN 1."},
           {"id": "an2", "name": "The Book of the Twos (Dukanipāta)", "work": "tipitaka", "chapters": 479, "chapterName": "AN 2."},
           {"id": "an3", "name": "The Book of the Threes (Tikanipāta)", "work": "tipitaka", "chapters": 352, "chapterName": "AN 3."},
@@ -4139,7 +4155,7 @@
           {"id": "an10", "name": "The Book of the Tens (Dasakanipāta)", "work": "tipitaka", "chapters": 746, "chapterName": "AN 10."},
           {"id": "an11", "name": "The Book of the Elevens (Ekādasakanipāta)", "work": "tipitaka", "chapters": 1151, "chapterName": "AN 11."}
         ] },
-        { "id": "sutta-kn", "name": "Sutta Pitaka · Minor Collection (Khuddaka)", "layer": "scripture", "items": [
+        { "id": "sutta-kn", "name": "Sutta Pitaka · Minor Collection (Khuddaka)", "about": "Six texts from the Khuddaka Nikaya, the Pali Canon's 'minor' collection of varied works: the Khuddakapatha (short liturgical texts), the Udana (inspired utterances), the Itivuttaka (sayings), the Sutta Nipata (early verse discourses), and the Theragatha and Therigatha, poems by early monks and nuns.", "layer": "scripture", "items": [
           {"id": "kp", "name": "Short Passages (Khuddakapāṭha)", "work": "tipitaka", "chapters": 9, "chapterName": "Kp"},
           {"id": "ud", "name": "Heartfelt Sayings (Udāna)", "work": "tipitaka", "chapters": 80, "chapterName": "Ud, part"},
           {"id": "iti", "name": "So It Was Said (Itivuttaka)", "work": "tipitaka", "chapters": 112, "chapterName": "Iti"},
@@ -4147,7 +4163,7 @@
           {"id": "thag", "name": "Verses of the Senior Monks (Theragāthā)", "work": "tipitaka", "chapters": 264, "chapterName": "Thag, poem"},
           {"id": "thig", "name": "Verses of the Senior Nuns (Therīgāthā)", "work": "tipitaka", "chapters": 73, "chapterName": "Thig, poem"}
         ] },
-        { "id": "vinaya", "name": "Vinaya Pitaka · Monastic Discipline", "layer": "scripture", "items": [
+        { "id": "vinaya", "name": "Vinaya Pitaka · Monastic Discipline", "about": "The Vinaya Pitaka, the Pali Canon's basket of monastic discipline: the Patimokkha rules for monks (227) and nuns (311), the Vibhanga's explanation of each rule and how it arose, the Khandhakas on ordination, ceremonies and procedure (with early history such as the first councils), and the later Parivara summary.", "layer": "scripture", "items": [
           {"id": "bu-pm", "name": "Monks’ Pātimokkha (the rules)", "work": "tipitaka", "chapters": 1, "chapterName": "Part"},
           {"id": "bu-vb", "name": "Monks’ Analysis (Bhikkhu Vibhaṅga)", "work": "tipitaka", "chapters": 221, "chapterName": "Rule"},
           {"id": "bi-pm", "name": "Nuns’ Pātimokkha (the rules)", "work": "tipitaka", "chapters": 1, "chapterName": "Part"},
@@ -4155,7 +4171,7 @@
           {"id": "kd", "name": "Chapters (Khandhaka)", "work": "tipitaka", "chapters": 22, "chapterName": "Khandhaka"},
           {"id": "pvr", "name": "Compendium (Parivāra)", "work": "tipitaka", "chapters": 51, "chapterName": "Parivāra, part"}
         ] },
-        { "id": "abhidhamma", "name": "Abhidhamma Pitaka (Pāli only)", "layer": "scripture", "items": [
+        { "id": "abhidhamma", "name": "Abhidhamma Pitaka (Pāli only)", "about": "The Abhidhamma Pitaka, third basket of the Pali Canon: seven books of systematic analysis classifying mind, mental factors, matter and causal conditions, compiled c. 3rd to 1st century BC, from the Dhammasangani's list of mental states to the Patthana's 24 conditional relations. The Kathavatthu debates rival schools.", "layer": "scripture", "items": [
           {"id": "ds", "name": "Dhammasaṅgaṇī", "work": "abhidhamma", "chapters": 21, "chapterName": "Ds, part"},
           {"id": "vb", "name": "Vibhaṅga", "work": "abhidhamma", "chapters": 18, "chapterName": "Vb"},
           {"id": "dt", "name": "Dhātukathā", "work": "abhidhamma", "chapters": 19, "chapterName": "Dt, part"},
@@ -4167,6 +4183,7 @@
         {
           "id": "mahayana",
           "name": "Mahayana Sutras",
+          "about": "Two Mahayana Buddhist sutras composed in India c. 1st century BC to 4th century AD and widely read in East Asia: the Lotus Sutra (abridged), which teaches through parables a single vehicle to buddhahood and the Buddha's immeasurable lifespan, and the Diamond Sutra, a short dialogue on the perfection of wisdom.",
           "layer": "scripture",
           "items": [
             { "id": "lotus", "name": "The Lotus Sutra (Soothill, abridged)", "work": "lotus", "chapters": 28, "chapterName": "Lotus Sutra" },
@@ -4176,6 +4193,7 @@
         {
           "id": "jataka-tales",
           "name": "Jataka Tales",
+          "about": "Stories of the Buddha's previous lives as a human, animal or god: the first 40 of the 547 tales in the Pali Jataka collection. Each opens with an incident in the Buddha's time and ends by naming who was who. With the Nidanakatha, an introduction on his past lives and his life up to the gift of the Jetavana monastery.",
           "layer": "scripture",
           "items": [
             { "id": "nidana", "name": "The Lineage (Nidanakatha)", "work": "jataka", "chapters": 3, "chapterName": "Epoch" },
@@ -4191,6 +4209,7 @@
         {
           "id": "ggs",
           "name": "Guru Granth Sahib",
+          "about": "The scripture of Sikhism, compiled by Guru Arjan in 1604 and completed by Guru Gobind Singh, who named it the perpetual Guru in 1708. About 1,430 pages of hymns by six Sikh Gurus and by Hindu and Muslim saints such as Kabir and Farid, arranged by raga (musical mode) after the opening Japji.",
           "layer": "scripture",
           "items": [
             { "id": "opening-banis-japji-so-dar-sohila", "name": "Opening Banis (Japji, So Dar, Sohila)", "work": "ggs", "chapters": 13 },
@@ -4241,6 +4260,7 @@
         {
           "id": "agamas",
           "name": "Agamas",
+          "about": "Four Jain scriptures of the Shvetambara canon, in Prakrit: the Akaranga and Sutrakritanga (oldest, c. 4th to 3rd century BC) on monastic conduct, non-violence and rival doctrines; the Kalpa Sutra, lives of the Jinas (chiefly Mahavira) and monastic rules; and the Uttaradhyayana, traditionally Mahavira's last teachings.",
           "layer": "scripture",
           "items": [
             { "id": "akaranga", "name": "Akaranga Sutra", "work": "jaina", "chapters": 24, "chapterName": "Akaranga Sutra" },
@@ -4258,6 +4278,7 @@
         {
           "id": "avesta",
           "name": "Avesta",
+          "about": "Scriptures of Zoroastrianism in the Avestan language: the Gathas, 17 hymns attributed to Zarathustra himself (dated by scholars anywhere from c. 1500 to 500 BC), set within the Yasna liturgy; the Yashts, hymns to divine beings such as Mithra and Anahita; and the Vendidad, a code of purity laws against the demons.",
           "layer": "scripture",
           "items": [
             { "id": "gathas", "name": "The Gathas of Zarathustra", "work": "gathas", "chapters": 17, "chapterName": "Gathas" },
@@ -4269,6 +4290,7 @@
         {
           "id": "pahlavi",
           "name": "Pahlavi Texts",
+          "about": "Two 9th-century Zoroastrian works in Middle Persian (Pahlavi): the Dadestan-i Denig, the high priest Manushchihr's answers to 92 questions on religious law, ritual and the afterlife; and the Selections of Zadspram by his brother, on creation, the life of Zarathustra and the final renovation of the world.",
           "layer": "teaching",
           "items": [
             { "id": "dadestan-i-denig", "name": "Dadestan-i Denig (Religious Decisions)", "work": "dadestan-i-denig", "chapters": 94, "chapterName": "Dadestan-i Denig" },
@@ -4284,6 +4306,7 @@
         {
           "id": "bahaullah",
           "name": "Writings of Bahá'u'lláh",
+          "about": "Two works by Bahá'u'lláh (1817 to 1892), founder of the Bahá'í Faith: The Hidden Words (c. 1858), short Arabic and Persian sayings on the spiritual life; and the Kitáb-i-Aqdas (c. 1873), the 'Most Holy Book', which sets out Bahá'í law on prayer, fasting, marriage and inheritance and the institutions of the faith.",
           "layer": "scripture",
           "items": [
             { "id": "hw", "name": "The Hidden Words", "work": "hidden-words", "chapters": 2, "chapterName": "Hidden Words, Part" },
@@ -4301,6 +4324,7 @@
         {
           "id": "taoist",
           "name": "Taoist Classics",
+          "about": "Three founding texts of Taoism: the Tao Te Ching, 81 short chapters traditionally credited to Laozi (compiled c. 4th century BC), on the Way (Tao), virtue and non-action; the Zhuangzi (c. 4th to 3rd century BC), stories and dialogues on spontaneity and the relativity of views; and the Liezi, a later book of fables.",
           "layer": "scripture",
           "items": [
             { "id": "ttc", "name": "Tao Te Ching", "work": "tao-te-ching", "chapters": 81, "chapterName": "Tao Te Ching" },
@@ -4311,6 +4335,7 @@
         {
           "id": "folk",
           "name": "Chinese Folk Religion",
+          "about": "E. T. C. Werner's Myths and Legends of China (1922), a survey of Chinese popular religion and myth: creation and the cosmos, the gods of the stars, thunder, fire and water, the Eight Immortals, city and household gods, the Buddhist and Taoist pantheons, and tales of ghosts, fox spirits and heroes.",
           "layer": "teaching",
           "items": [
             { "id": "mlc", "name": "Myths and Legends of China", "work": "chinese-myths", "chapters": 16, "chapterName": "Myths and Legends of China" }
@@ -4326,6 +4351,7 @@
         {
           "id": "four-books",
           "name": "The Four Books",
+          "about": "The Four Books, grouped by Zhu Xi in the 12th century as the core of Confucian education and the civil exams: the Analects (sayings of Confucius, 551 to 479 BC, compiled by his followers), the Mencius (4th century BC), and two chapters of the Book of Rites, the Great Learning and the Doctrine of the Mean.",
           "layer": "scripture",
           "items": [
             { "id": "analects", "name": "Analects", "work": "analects", "chapters": 20, "chapterName": "Analects, Book" },
@@ -4337,6 +4363,7 @@
         {
           "id": "five-classics",
           "name": "The Five Classics",
+          "about": "Three of the Five Classics, ancient texts Confucius was traditionally said to have edited: the I Ching, a divination manual of 64 hexagrams with commentaries; the Shu King (Book of Documents), speeches and records of early kings; and the religious odes of the Shi King (Book of Odes), poems of c. 11th to 7th century BC.",
           "layer": "scripture",
           "items": [
             { "id": "i-ching", "name": "I Ching (Book of Changes)", "work": "i-ching", "chapters": 64, "chapterName": "I Ching, Hexagram" },
@@ -4347,6 +4374,7 @@
         {
           "id": "other-classics",
           "name": "Other Classics",
+          "about": "Two classical Chinese texts outside the Four Books and Five Classics: the Classic of Filial Piety (c. 4th to 3rd century BC), a short dialogue of Confucius and a disciple on duty to parents, rulers and ancestors; and The Art of War, attributed to Sun Tzu (c. 5th century BC), 13 chapters on strategy, terrain and spies.",
           "layer": "beyond",
           "items": [
             { "id": "hsiao-king", "name": "Classic of Filial Piety (Hsiao King)", "work": "hsiao-king", "chapters": 18, "chapterName": "Hsiao King" },
@@ -4362,6 +4390,7 @@
         {
           "id": "chronicles",
           "name": "Ancient Chronicles",
+          "about": "Japan's oldest chronicles: the Kojiki (712), three books from the creation of the islands by Izanagi and Izanami and the sun goddess Amaterasu to the reign of Empress Suiko (628); and the Nihongi or Nihon Shoki (720), a longer official history in Chinese that gives variant myths and a year-by-year record to 697.",
           "layer": "scripture",
           "items": [
             { "id": "kojiki", "name": "Kojiki", "work": "kojiki", "chapters": 180, "chapterName": "Kojiki, Section" },
@@ -4378,6 +4407,7 @@
         {
           "id": "yoruba",
           "name": "Yoruba (Ifá, Orisha)",
+          "about": "Yoruba Legends (1929), a short collection by M. I. Ogumefu of traditional tales of the Yoruba of what is now southwestern Nigeria: stories of the gods (orisha) and the founding of Ife, legendary kings such as Shango, and animal fables, many about the cunning tortoise.",
           "layer": "scripture",
           "items": [
             { "id": "yl", "name": "Yoruba Legends", "work": "yoruba", "chapters": 40, "chapterName": "Yoruba Legend" }
@@ -4393,6 +4423,7 @@
         {
           "id": "aboriginal",
           "name": "Aboriginal Australian",
+          "about": "Australian Legendary Tales (1896), stories of the Yuwaalaraay (Euahlayi) people of northern New South Wales gathered by K. Langloh Parker: Dreaming stories that explain the features and habits of animals and birds, the stars and the land, such as the emu Dinewan and the bustard Goomblegubbon.",
           "layer": "scripture",
           "items": [
             { "id": "alt", "name": "Australian Legendary Tales", "work": "australian", "chapters": 31, "chapterName": "Tale" }
@@ -4401,6 +4432,7 @@
         {
           "id": "native-american",
           "name": "Native American",
+          "about": "Two collections of Native American traditional narratives: Navaho Legends (1897) by Washington Matthews, with the Diné origin story of emergence through lower worlds and the adventures of the Hero Twins; and Myths and Legends of the Sioux (1916), Lakota and Dakota tales gathered by Marie L. McLaughlin.",
           "layer": "scripture",
           "items": [
             { "id": "navaho", "name": "Navaho Legends", "work": "navaho", "chapters": 6, "chapterName": "Navaho Legends" },
@@ -4410,6 +4442,7 @@
         {
           "id": "mesoamerican",
           "name": "Mesoamerican",
+          "about": "The Popol Vuh, the K'iche' Maya book of origins from highland Guatemala, written in K'iche' in Latin letters c. 1550s from older tradition: the gods' attempts to make humans, the Hero Twins Hunahpu and Xbalanque against the lords of the underworld Xibalba, and the history of the K'iche' lineages.",
           "layer": "scripture",
           "items": [
             { "id": "popol-vuh-full", "name": "Popol Vuh (K'iche' Maya), full text", "work": "popol-vuh-full", "chapters": 46, "chapterName": "Popol Vuh" },
@@ -4426,6 +4459,7 @@
         {
           "id": "ancient-philosophy",
           "name": "Ancient Philosophy (Epicurean & Stoic)",
+          "about": "Epicurean and Stoic writings of the Greek and Roman world: Lucretius's On the Nature of Things (1st century BC), a poem on atoms and freedom from the fear of death; Epictetus's Discourses and Enchiridion (c. AD 108, recorded by Arrian); Marcus Aurelius's Meditations (c. 170 to 180); and the Pythagorean Golden Verses.",
           "layer": "scripture",
           "items": [
             { "id": "dnr", "name": "Lucretius, On the Nature of Things", "work": "lucretius", "chapters": 6, "chapterName": "On the Nature of Things, Book" },
@@ -4441,6 +4475,7 @@
         {
           "id": "freethought",
           "name": "Skeptics & Freethinkers",
+          "about": "David Hume's Dialogues Concerning Natural Religion (published 1779, after his death), a conversation among Cleanthes, Philo and Demea that tests the argument from design and other proofs of God and takes up the problem of evil, with Philo voicing skeptical objections.",
           "layer": "scripture",
           "items": [
             {
@@ -4452,7 +4487,7 @@
             }
           ]
         },
-        { "id": "classical-philosophy", "name": "Classical Philosophy", "layer": "scripture", "items": [
+        { "id": "classical-philosophy", "name": "Classical Philosophy", "about": "Greek and Roman philosophy: five dialogues of Plato (4th century BC): the Republic on justice and the ideal city, the Apology and Phaedo on Socrates' trial and death, the Symposium and Phaedrus on love; Aristotle's Nicomachean Ethics and Metaphysics; and Seneca's moral essays (1st century AD).", "layer": "scripture", "items": [
           { "id": "republic", "name": "Plato, The Republic", "work": "republic", "chapters": 10, "chapterName": "Republic" },
           { "id": "apology", "name": "Plato, Apology", "work": "plato-dialogues", "chapters": 1, "chapterName": "Apology" },
           { "id": "symposium", "name": "Plato, Symposium", "work": "plato-dialogues", "chapters": 1, "chapterName": "Symposium" },
@@ -4462,7 +4497,7 @@
           { "id": "metaphysics", "name": "Aristotle, Metaphysics", "work": "metaphysics", "chapters": 14, "chapterName": "Metaphysics", "note": "Aristotle's inquiry into being as being, 4th century BC: first causes, substance, potency and actuality, and the unmoved mover of Book 12. Fourteen books, named Alpha to Nu." },
           { "id": "seneca-morals", "name": "Seneca's Morals", "work": "seneca-morals", "chapters": 57, "chapterName": "Seneca" }
         ] },
-        { "id": "early-modern", "name": "Early Modern Philosophy", "layer": "scripture", "items": [
+        { "id": "early-modern", "name": "Early Modern Philosophy", "about": "European philosophy of the 16th to 18th centuries on doubt, faith, mind, God and morality: Montaigne's Essays (1580 to 1595), Pascal's Pensées (1670), Descartes' Discourse on Method (1637), Spinoza's Ethics (1677), and Kant's Groundwork (1785) and Critiques of Pure (1781) and Practical (1788) Reason.", "layer": "scripture", "items": [
           { "id": "montaigne-1", "name": "Montaigne, Essays I", "work": "montaigne", "chapters": 57, "chapterName": "Montaigne I" },
           { "id": "montaigne-2", "name": "Montaigne, Essays II", "work": "montaigne", "chapters": 36, "chapterName": "Montaigne II" },
           { "id": "montaigne-3", "name": "Montaigne, Essays III", "work": "montaigne", "chapters": 13, "chapterName": "Montaigne III" },
@@ -4473,7 +4508,7 @@
           { "id": "kant-pure", "name": "Kant, Critique of Pure Reason", "work": "kant-pure", "chapters": 50, "chapterName": "Critique of Pure Reason" },
           { "id": "kant-practical", "name": "Kant, Critique of Practical Reason", "work": "kant-practical", "chapters": 21, "chapterName": "Critique of Practical Reason" }
         ] },
-        { "id": "modern-philosophy", "name": "Modern Philosophy", "layer": "scripture", "items": [
+        { "id": "modern-philosophy", "name": "Modern Philosophy", "about": "Philosophy of the 19th and early 20th centuries: Emerson's Essays: First Series (1841), Mill's On Liberty (1859), Schopenhauer's The Wisdom of Life (1851), Nietzsche's Thus Spake Zarathustra (1883 to 1885) and Beyond Good and Evil (1886), and Russell's The Problems of Philosophy (1912).", "layer": "scripture", "items": [
           { "id": "emerson-essays", "name": "Emerson, Essays: First Series", "work": "emerson-essays", "chapters": 12, "chapterName": "Emerson" },
           { "id": "on-liberty", "name": "Mill, On Liberty", "work": "on-liberty", "chapters": 5, "chapterName": "On Liberty" },
           { "id": "wisdom-of-life", "name": "Schopenhauer, The Wisdom of Life", "work": "wisdom-of-life", "chapters": 4, "chapterName": "Schopenhauer" },
@@ -4481,7 +4516,7 @@
           { "id": "beyond-good-evil", "name": "Nietzsche, Beyond Good and Evil", "work": "beyond-good-evil", "chapters": 9, "chapterName": "Beyond Good and Evil" },
           { "id": "russell-problems", "name": "Russell, The Problems of Philosophy", "work": "russell-problems", "chapters": 15, "chapterName": "Russell" }
         ] },
-        { "id": "political-philosophy", "name": "Political Philosophy", "layer": "scripture", "items": [
+        { "id": "political-philosophy", "name": "Political Philosophy", "about": "Classic works on the state and the social contract: Hobbes's Leviathan (1651), on sovereign power as the cure for a war of all against all; Locke's Second Treatise (1690), on natural rights and consent; Rousseau's The Social Contract (1762), on the general will; and Kant's Perpetual Peace (1795).", "layer": "scripture", "items": [
           { "id": "leviathan", "name": "Hobbes, Leviathan", "work": "leviathan", "chapters": 46, "chapterName": "Leviathan" },
           { "id": "second-treatise", "name": "Locke, Second Treatise of Government", "work": "second-treatise", "chapters": 19, "chapterName": "Second Treatise" },
           { "id": "social-contract", "name": "Rousseau, The Social Contract", "work": "social-contract", "chapters": 48, "chapterName": "Social Contract" },
@@ -4497,6 +4532,7 @@
         {
           "id": "homer",
           "name": "Homer",
+          "about": "The two Greek epics attributed to Homer, composed c. 8th to 7th century BC out of oral tradition: the Iliad, 24 books on the wrath of Achilles in the Trojan War, and the Odyssey, 24 books on Odysseus' ten-year journey home to Ithaca and his return to his household.",
           "layer": "scripture",
           "items": [
             { "id": "iliad", "name": "The Iliad", "work": "iliad", "chapters": 24, "chapterName": "Iliad" },
@@ -4506,6 +4542,7 @@
         {
           "id": "hesiod",
           "name": "Hesiod & the Homeric Hymns",
+          "about": "Early Greek poems on the gods: Hesiod's Theogony (c. 700 BC), on the origins and family tree of the gods and Zeus's rise to power; his Works and Days, on farming, justice and the myths of Prometheus, Pandora and the ages of man; and the Homeric Hymns, 33 anonymous hymns to gods such as Demeter, Apollo and Hermes.",
           "layer": "scripture",
           "items": [
             { "id": "theogony", "name": "Theogony", "work": "hesiod", "chapters": 1, "chapterName": "Theogony" },
@@ -4516,6 +4553,7 @@
         {
           "id": "virgil",
           "name": "Virgil",
+          "about": "Virgil's Aeneid (29 to 19 BC), a Latin epic in 12 books about the Trojan prince Aeneas: his escape from burning Troy, his love affair with Dido of Carthage, his descent to the underworld and his war in Italy, presented as the legendary origin of Rome under Augustus.",
           "layer": "scripture",
           "items": [
             { "id": "aeneid", "name": "The Aeneid", "work": "aeneid", "chapters": 12, "chapterName": "Aeneid" }
@@ -4524,6 +4562,7 @@
         {
           "id": "ovid",
           "name": "Ovid",
+          "about": "Two Latin poems by Ovid (43 BC to AD 17): the Metamorphoses, 15 books weaving some 250 myths of transformation from the creation of the world to the deification of Julius Caesar; and the Fasti, six books (January to June) on the festivals of the Roman calendar and their legendary origins.",
           "layer": "scripture",
           "items": [
             { "id": "metamorphoses", "name": "Metamorphoses (Books I–VII)", "work": "metamorphoses", "chapters": 7, "chapterName": "Metamorphoses" },
@@ -4534,6 +4573,7 @@
         {
           "id": "pindar",
           "name": "Pindar",
+          "about": "Pindar (c. 518 to 438 BC), Greek lyric poet: his victory odes for winners at the Olympian, Pythian, Nemean and Isthmian games, built around myths of gods and heroes, with surviving fragments of his other poems such as hymns, paeans and dirges.",
           "layer": "scripture",
           "items": [
             { "id": "pindar", "name": "Pindar, Odes and Fragments", "work": "pindar", "chapters": 55, "chapterName": "Pindar" }
@@ -4542,6 +4582,7 @@
         {
           "id": "manilius",
           "name": "Manilius",
+          "about": "Manilius's Astronomica (early 1st century AD), a Latin didactic poem in five books and the oldest surviving extended work on astrology: the heavens and constellations, the zodiac signs and their influences, the twelve houses, and the stars that rise with each sign and the characters they produce.",
           "layer": "scripture",
           "items": [
             { "id": "astronomica", "name": "Manilius, Astronomica (Creech's verse)", "work": "astronomica", "chapters": 5, "chapterName": "Astronomica" }
@@ -4550,6 +4591,7 @@
         {
           "id": "mythographers",
           "name": "Later Greek Poets & Mythographers",
+          "about": "Hellenistic and later Greek writing on myth: Apollonius's Argonautica (3rd century BC) on Jason and the Golden Fleece; Callimachus's Hymns and Epigrams; Aratus's Phaenomena, a poem on the constellations; Lycophron's riddling Alexandra; and the Library of 'Apollodorus' (1st to 2nd century AD), a handbook of Greek myths.",
           "layer": "scripture",
           "items": [
             { "id": "argonautica", "name": "Apollonius Rhodius, The Argonautica", "work": "argonautica", "chapters": 4, "chapterName": "Argonautica" },
@@ -4562,6 +4604,7 @@
         {
           "id": "aesop",
           "name": "Aesop",
+          "about": "Aesop's Fables, short moral tales mostly about animals, credited to Aesop, said to have been a slave in 6th-century BC Greece. The collection grew over centuries through Greek and Latin retellers such as Phaedrus and Babrius, and includes the Tortoise and the Hare and the Fox and the Grapes.",
           "layer": "scripture",
           "items": [
             { "id": "aesop", "name": "Aesop's Fables", "work": "aesop", "chapters": 313, "chapterName": "Fable" }
@@ -4570,6 +4613,7 @@
         {
           "id": "tragedy",
           "name": "Greek Tragedy",
+          "about": "Athenian tragedies of the 5th century BC: all seven surviving plays of Aeschylus (including the Oresteia trilogy and Prometheus Bound), all seven of Sophocles (the Theban plays, Ajax, Electra, Philoctetes, Women of Trachis), and ten of Euripides (among them Medea, Hippolytus, Alcestis and the Bacchae).",
           "layer": "scripture",
           "items": [
             { "id": "antigone", "name": "Sophocles, Antigone", "work": "sophocles", "chapters": 13, "chapterName": "Part" },
@@ -4608,6 +4652,7 @@
         {
           "id": "norse",
           "name": "Norse",
+          "about": "The two main sources of Norse mythology, written down in 13th-century Iceland: the Poetic Edda, anonymous poems on the gods (such as the Voluspa and Havamal) and heroes such as Sigurd; and Snorri Sturluson's Prose Edda (c. 1220), a handbook retelling the myths from creation to Ragnarok and explaining poetic diction.",
           "layer": "scripture",
           "items": [
             { "id": "poetic-edda", "name": "The Poetic Edda", "work": "edda", "chapters": 35, "chapterName": "Poem" },
@@ -4620,6 +4665,7 @@
         {
           "id": "finnish",
           "name": "Finnish",
+          "about": "The Kalevala (1835, enlarged 1849), the Finnish national epic compiled by Elias Lönnrot from folk songs he collected, largely in Karelia: 50 poems on the creation of the world, the sage singer Väinämöinen, the smith Ilmarinen who forges the Sampo, the reckless Lemminkäinen and the tragic Kullervo.",
           "layer": "scripture",
           "items": [
             { "id": "kalevala", "name": "The Kalevala", "work": "kalevala", "chapters": 50, "chapterName": "Runo" }
@@ -4628,6 +4674,7 @@
         {
           "id": "welsh",
           "name": "Welsh",
+          "about": "The Mabinogion: eleven medieval Welsh prose tales from the 14th-century White and Red Books (the Four Branches of the Mabinogi, Culhwch and Olwen, the Dream of Macsen Wledig, three Arthurian romances and others), plus the later tale of Taliesin, which Lady Guest added to her edition.",
           "layer": "scripture",
           "items": [
             { "id": "mabinogion", "name": "The Mabinogion", "work": "mabinogion", "chapters": 12, "chapterName": "Tale" }
@@ -4643,6 +4690,7 @@
         {
           "id": "egypt",
           "name": "Egypt",
+          "about": "Three ancient Egyptian texts: the Book of the Dead, funerary spells (c. 1550 BC onward) to guide the dead through the underworld to the judgment of the heart; the Instruction of Ptahhotep, wisdom sayings set in the Old Kingdom (earliest copies c. 1900 BC); and Ramesses II's peace treaty with the Hittites (c. 1259 BC).",
           "layer": "scripture",
           "items": [
             { "id": "book-of-the-dead", "name": "The Book of the Dead", "work": "book-of-the-dead", "chapters": 186, "chapterName": "Chapter" },
@@ -4653,6 +4701,7 @@
         {
           "id": "levant",
           "name": "Moab and Canaan",
+          "about": "The Mesha Stele (Moabite Stone), a basalt inscription of c. 840 BC by Mesha, king of Moab, found in 1868 at Dhiban in Jordan. In 34 lines of Moabite it credits the god Chemosh with freeing Moab from Israel after the reign of Omri; it parallels the account in 2 Kings 3.",
           "layer": "scripture",
           "items": [
             { "id": "mesha-stele", "name": "The Moabite Stone (Mesha Stele)", "work": "mesha-stele", "chapters": 1, "chapterName": "Inscription", "note": "King Mesha of Moab's own account (about 840 BC) of the revolt told in 2 Kings 3; verse = line of the stone." }
@@ -4661,6 +4710,7 @@
         {
           "id": "mesopotamia",
           "name": "Mesopotamia",
+          "about": "Three Mesopotamian texts: the Epic of Gilgamesh, the Akkadian epic of the king of Uruk who seeks immortality, with its flood story (standard version c. 1200 BC, older Sumerian roots); the Enuma Elish, the Babylonian creation epic of Marduk's victory over Tiamat; and the Code of Hammurabi (c. 1754 BC), about 282 laws.",
           "layer": "scripture",
           "items": [
             { "id": "gilgamesh", "name": "The Epic of Gilgamesh", "work": "gilgamesh", "chapters": 12, "chapterName": "Tablet" },
@@ -4677,6 +4727,7 @@
         {
           "id": "psych-classics",
           "name": "Classic Works",
+          "about": "Classics of early psychology: William James's The Varieties of Religious Experience (1902), on conversion, mysticism and saintliness; Freud's lectures A General Introduction to Psychoanalysis (1916 to 1917), on slips, dreams and neurosis; Jung's Psychology of the Unconscious (1912); and Le Bon's The Crowd (1895).",
           "layer": "scripture",
           "items": [
             { "id": "varieties", "name": "William James, The Varieties of Religious Experience", "work": "varieties", "chapters": 14, "chapterName": "Varieties" },
