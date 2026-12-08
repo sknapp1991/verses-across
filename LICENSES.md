@@ -393,11 +393,14 @@ Sacred-texts.com now turns automated downloads away, so these come from Project 
   verse = paragraph; Ross's chapter numbers left out.
 - **Star-Names and Their Meanings** (`scripts/import-star-names.ts`, added Dec 8 2026; Library Across, Non-fiction ›
   Science) — Richard Hinckley Allen (New York: G. E. Stechert, 1899; public domain in the US). Text from Bill Thayer's
-  proofread transcription on LacusCurtius (penelope.uchicago.edu): only its pages marked public domain by his own rule
-  (one asterisk in the address), and only Allen's text: Thayer's notes, comments, pictures, captions and added links
-  are left out. Every paragraph was compared by script with the archive.org scan of the 1899 printing
-  (starnamesandthe00allegoog): 9 of 3,876 matched weakly, all lists of foreign star names the scan's OCR garbles. A few
-  printer's slips stay corrected as Thayer has them. Chapter = one constellation (plus the Introduction, Zodiac, Lunar
+  transcription on LacusCurtius (penelope.uchicago.edu), made from Dover's 1963 reprint (an unaltered republication of
+  the 1899 text; Dover's new front matter is not used): only its pages marked public domain by his own rule (one
+  asterisk in the address), and only Allen's text: Thayer's notes, comments, pictures, captions and added citation
+  links are left out. A script compared every paragraph with the OCR of the 1899 printing on archive.org
+  (starnamesandthe00allegoog) to confirm the text is Allen's (8 of 4,166 matched weakly, all lists of foreign star
+  names the OCR garbles), and a word check against that OCR found 13 typing slips, corrected to the 1899 printing
+  (FIXES in the script). The transcription was not read line by line against the scan, so other slips may remain.
+  Chapter = one constellation (plus the Introduction, Zodiac, Lunar
   Mansions, Constellations and Galaxy chapters); verse = paragraph, star heading, poem or epigraph; Allen's footnotes are
   gathered under "The Author's Notes" at the end of each chapter. Asked for by SkiesAcross, which cites it.
 - **The Quran in Spanish** — Julio Cortés, from the Tanzil Project's translations, which allow

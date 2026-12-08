@@ -33,7 +33,7 @@ function inline(h: string): string {
   return decodeEntities(
     h
       .replace(/<!--[\s\S]*?-->/g, "")
-      .replace(/<A\s+CLASS="added_link"[\s\S]*?<\/A>/gi, "")
+      .replace(/<A\s+CLASS="added_link"[^>]*>\s*\[[\s\S]{0,300}?\]\s*(<\/A>|(?=<\/SPAN>))/gi, "") // only a link that is just "[…]"
       .replace(/<A\s+CLASS="ref"[\s\S]*?<\/A>/gi, "")
       .replace(/<A\s+ID="p\d+[a-z]?"\s*>\s*<SPAN CLASS="pagenum">[\s\S]*?<\/SPAN>\s*<\/A>/gi, "")
       .replace(/<SPAN CLASS="pagenum">[\s\S]*?<\/SPAN>/gi, "")
@@ -42,49 +42,111 @@ function inline(h: string): string {
   )
     .replace(/&shy;|­/g, "")
     .replace(/⁠/g, "")
-    .replace(/[ \t\r]+/g, " ")
+    .replace(/[ \t\r ]+/g, " ")
     .replace(/ ?\n ?/g, "\n")
     .replace(/ ([,.;:!?])/g, "$1")
     .trim();
 }
 
-/** A page → its units in order: paragraphs, star headings (H3) and poems (TABLE CLASS="verse"). */
-function units(body: string): string[] {
+const prose = (h: string) => inline(h).replace(/\s*\n\s*/g, " ").replace(/\s+([,.;:!?])/g, "$1").trim();
+
+/** A poem's lines (one per <P>); a "signature" line names the source ("— Milton's Paradise Lost."); a "start"
+ *  paragraph after the first begins a new stanza (blank line). */
+function poemLines(h: string): string {
+  const parts = h.split(/(?=<P\b)/i);
   const out: string[] = [];
-  // Thayer's pictures: <TABLE … CLASS="… image" …> … </TABLE> (no nested tables inside).
-  body = body.replace(/<TABLE[^>]*CLASS="[^"]*\bimage\b[^"]*"[\s\S]*?<\/TABLE>/gi, "");
-  const re =
-    /<TABLE[^>]*CLASS="(?:verse|exergue)"[^>]*>([\s\S]*?)<\/TABLE>|<H3[^>]*>([\s\S]*?)<\/H3>|<H2[^>]*>([\s\S]*?)<\/H2>|<P\b[^>]*>([\s\S]*?)(?=<P\b|<\/DIV>|<H[23]|<TABLE|<HR|$)/gi;
-  let heading = ""; // an H2 that opens Allen's first sentence ("Ophiuchus vel Serpentarius, the Serpent-holder,") joins it
-  for (const m of body.matchAll(re)) {
-    if (m[1] !== undefined) {
-      // A poem, or an epigraph whose last line (P CLASS="signature") names its source.
-      const lines = [...m[1].matchAll(/<P\b([^>]*)>([\s\S]*?)(?=<P\b|<\/TD>|<\/DIV>|$)/gi)]
-        .map((x) => (/signature/i.test(x[1]) ? "— " : "") + inline(x[2]).replace(/\n/g, " "))
-        .filter((l) => l && l !== "— ");
-      if (lines.length) out.push(lines.join("\n"));
-    } else if (m[3] !== undefined) {
-      heading = inline(m[3]).replace(/\n/g, " ");
-    } else {
-      let t = inline(m[2] ?? m[4]).replace(/\n/g, " ");
-      if (heading) {
-        t = /[,;:—-]$/.test(heading) || /^[a-z]/.test(t) ? `${heading} ${t}` : (out.push(heading), t);
-        heading = "";
-      }
-      if (t) out.push(t);
+  for (const p of parts) {
+    const attrs = /^<P\b([^>]*)>/i.exec(p)?.[1] ?? "";
+    const t = prose(p);
+    if (!t) continue;
+    if (/signature/i.test(attrs)) out.push(`— ${t}`);
+    else {
+      if (out.length && /\bstart|halfstart/i.test(attrs)) out.push("");
+      out.push(t);
     }
   }
+  return out.join("\n").trim();
+}
+
+/**
+ * A page → its units in order. Nothing is captured by pattern: the whole body is turned into text, block tags
+ * becoming paragraph breaks, so no text of Allen's outside a <P> (after a table, in a table cell) is lost.
+ * Poems (verse DIVs and verse/exergue tables) and data tables become one unit each, kept line by line; an H2 or H3
+ * that runs on into the next paragraph ("Ophiuchus vel Serpentarius, the Serpent-holder," / "γ, 4.3," then "has been
+ * called …") is joined to it. Thayer's "★" separators are dropped.
+ */
+function units(body: string): string[] {
+  const blocks: string[] = [];
+  const hold = (t: string) => (t ? `\n\n\u0001${blocks.push(t) - 1}\u0001\n\n` : "\n\n");
+  body = body
+    .replace(/<TABLE[^>]*CLASS="[^"]*\bimage\b[^"]*"[\s\S]*?<\/TABLE>/gi, "") // Thayer's pictures and captions
+    .replace(/<TABLE[^>]*CLASS="(?:verse|exergue)"[^>]*>([\s\S]*?)<\/TABLE>/gi, (_, h: string) => hold(poemLines(h)))
+    .replace(/<DIV[^>]*CLASS="[^"]*\bverse\b[^"]*"[^>]*>([\s\S]*?)<\/DIV>/gi, (_, h: string) => hold(poemLines(h)))
+    .replace(/<TABLE\b[^>]*>([\s\S]*?)<\/TABLE>/gi, (_, h: string) =>
+      /\u0001/.test(h) ? `\n\n${h.replace(/<\/?(TR|TD|TH|TBODY)\b[^>]*>/gi, "\n\n")}\n\n` : // a layout table around a poem
+      hold(
+        h
+          .split(/<TR\b[^>]*>/i)
+          .map((row) => row.split(/<T[DH]\b[^>]*>/i).map(prose).filter(Boolean).join("  "))
+          .filter(Boolean)
+          .join("\n"),
+      ),
+    )
+    .replace(/<H[23]\b[^>]*>([\s\S]*?)<\/H[23]>/gi, (_, h: string) => `\n\n\u0003${prose(h)}\n\n`)
+    .replace(/<\/?(P|DIV|BLOCKQUOTE|UL|OL|LI|HR|CENTER)\b[^>]*>/gi, "\n\n");
+  const out: string[] = [];
+  let heading = "";
+  for (const chunk of body.split(/\n\s*\n/)) {
+    const held = /^\s*\u0001(\d+)\u0001\s*$/.exec(chunk);
+    let t = held ? blocks[Number(held[1])] : prose(chunk);
+    if (!t || /^[★*·\s]+$/.test(t)) continue;
+    if (t.startsWith("\u0003")) {
+      if (heading) out.push(heading);
+      heading = t.slice(1);
+      continue;
+    }
+    if (heading) {
+      if (!held && (/[,;:—-]$/.test(heading) || /^[a-z]/.test(t))) t = `${heading} ${t}`;
+      else out.push(heading);
+      heading = "";
+    }
+    out.push(t);
+  }
   if (heading) out.push(heading);
+  for (const t of out) if (/[\u0001\u0003]|<[A-Za-z/]/.test(t)) throw new Error(`star-names: markup left: ${t.slice(0, 80)}`);
   return out;
 }
+
+/**
+ * Typing slips in the transcription → the 1899 printing (each checked in the scan's text). Found by a word check
+ * against the scan and by review; the transcription was not read through line by line against the scan.
+ */
+const FIXES: [string, string][] = [
+  ["published at Venetian in", "published at Venice in"],
+  ["thus stimulating obstructs more", "thus stimulating others more"],
+  ["I have as been aided", "I have also been aided"],
+  ["Al Razi, are his birthplace", "Al Razi, from his birthplace"],
+  ["was collaborator was his noted fellow-countryman Nasssr", "was collaborator with his noted fellow-countryman Nasr"],
+  ["opinions of the ac philosophers", "opinions of the ancient philosophers"],
+  ["tennyson's", "Tennyson's"],
+  ["Some of these letters maybe from", "Some of these letters may be from"],
+  ["Ita variability", "Its variability"],
+  ["Tune oritur", "Tunc oritur"],
+  ["Someone, however, has", "Some one, however, has"],
+  ["came across anyone of them", "came across any one of them"],
+  ["the maps of today", "the maps of to-day"],
+];
+const fixUsed = new Set<string>();
+const fix = (t: string) => FIXES.reduce((s, [a, b]) => (s.includes(a) ? (fixUsed.add(a), s.split(a).join(b)) : s), t);
 
 /** Whole page, before splitting: Thayer's popups carry HTML ("<P CLASS=center>sic") inside their attributes. */
 const prep = (html: string) =>
   html
     .replace(/<!--\s*<A CLASS="added_link"[\s\S]*?-->\s*\[[\s\S]*?\]\s*<!--[\s\S]*?-->/gi, "") // a disabled added link, bracket still shown
     .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<A\s+HREF="[^"]*"[^>]*>\s*\[(?:(?!<\/A>)[\s\S]){0,200}?\]\s*<\/A>/gi, "") // an added "[I.32]" link without its class
     .replace(/<A\s+CLASS="(comment|correction)"[\s\S]*?nd\(\);"\s*>[\s\S]*?<\/A>/gi, "") // Thayer's "º" marks (sic …)
-    .replace(/<SPAN CLASS="added_link">\s*\[[\s\S]*?\]\s*(<\/A>\s*)?<\/SPAN>/gi, "") // his added "[Hdt. I.131]" links
+    .replace(/<SPAN CLASS="added_link">[\s\S]{0,3000}?\]\s*(<\/A>\s*)?<\/SPAN>/gi, "") // his added "[Hdt. I.131]" links
     .replace(/\sonMouseOver="[\s\S]*?"\s*onMouseOut="nd\(\);"/gi, ""); // other popups: keep the link text
 
 async function main() {
@@ -120,17 +182,18 @@ async function main() {
       if (a >= 0) {
         const block = tail.slice(a, b > a ? b : undefined);
         for (const m of block.matchAll(/<A CLASS="note" ID="note(\d+)"[\s\S]*?<\/A>([\s\S]*?)(?=<A CLASS="note" ID="note\d|<\/BODY>|<HR|<H2|$)/gi)) {
-          const t = inline(m[2].replace(/<A CLASS="note"[\s\S]*$/i, "")).replace(/\n/g, " ");
+          const t = prose(m[2].replace(/<A CLASS="note"[\s\S]*$/i, "")).replace(/\s*★\s*/g, " ").trim();
           if (t) notes.push(`Note ${m[1]}. ${t}`);
         }
       }
     }
     for (const t of text) if (/LacusCurtius|Bill Thayer|Thayer's Note|public domain ONLY|onMouse|HREF=/i.test(t)) throw new Error(`star-names: site text left in ${name}: ${t.slice(Math.max(0, t.search(/LacusCurtius|Bill Thayer|Thayer.s Note|public domain ONLY|onMouse|HREF=/i) - 150), t.search(/LacusCurtius|Bill Thayer|Thayer.s Note|public domain ONLY|onMouse|HREF=/i) + 80)}`);
-    const verses: Verse[] = [...text, ...(notes.length ? ["The Author's Notes", ...notes] : [])].map((t, k) => ({ v: String(k + 1), t }));
+    const verses: Verse[] = [...text, ...(notes.length ? ["The Author's Notes", ...notes] : [])].map((t, k) => ({ v: String(k + 1), t: fix(t) }));
     await writeChapter(WORK, VERSION, BOOK, i + 1, verses, undefined, title);
     total += verses.length;
     console.log(`${String(i + 1).padStart(3)} ${title.padEnd(28)} ${String(text.length).padStart(4)} paras ${String(notes.length).padStart(3)} notes`);
   }
+  for (const [a] of FIXES) if (!fixUsed.has(a)) throw new Error(`star-names: fix not found: ${a}`);
   console.log(`star-names: ${names.length} chapters, ${total} units`);
 }
 
