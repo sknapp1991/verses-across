@@ -11,6 +11,7 @@ export const LAB_EDGES: LabEdge[] = [
   { a: "temples", b: "angels", kind: "link" },
   { a: "visions", b: "angels", kind: "link" },
   { a: "art", b: "sacred-music", kind: "link" },
+  { a: "art", b: "trees", kind: "link" },
   { a: "characters", b: "battles", kind: "link" },
   { a: "kingdoms", b: "battles", kind: "link" },
   { a: "miracles", b: "battles", kind: "link" },
@@ -39,6 +40,7 @@ export const LAB_EDGES: LabEdge[] = [
   { a: "visions", b: "names", kind: "link" },
   { a: "temples", b: "numbers", kind: "link" },
   { a: "visions", b: "numbers", kind: "link" },
+  { a: "parables", b: "trees", kind: "link" },
   { a: "sin", b: "temples", kind: "thematic", label: "sacrifice and atonement" },
   { a: "genealogies", b: "women", kind: "thematic", label: "women in the family lines" },
   { a: "parables", b: "miracles", kind: "thematic", label: "Jesus' teaching and signs" },
@@ -46,4 +48,5 @@ export const LAB_EDGES: LabEdge[] = [
   { a: "kingdoms", b: "genealogies", kind: "thematic", label: "the kings' lines" },
   { a: "names", b: "angels", kind: "thematic", label: "the angel of the LORD" },
   { a: "characters", b: "art", kind: "thematic", label: "Bible people in art" },
+  { a: "sin", b: "councils", kind: "thematic", label: "grace and justification" },
 ];

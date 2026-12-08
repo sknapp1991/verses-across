@@ -61,12 +61,16 @@ const GRADUATING: Record<GraduatingPage, () => Promise<ComponentType>> = {
   commentary: () => import("./commentary").then((m) => m.Commentary),
 };
 
-type Page = "index" | "garland" | "covenants" | "music" | "kingdoms" | "sin" | "characters" | "feasts" | "visions" | "temples" | "names" | "genealogies" | "women" | "parables" | "angels" | "miracles" | "daily-life" | "numbers" | "battles" | "art" | "sacred-music" | "learning" | "people" | "person" | "today" | GraduatingPage;
+type Page = "index" | "garland" | "covenants" | "music" | "kingdoms" | "sin" | "characters" | "feasts" | "visions" | "temples" | "names" | "genealogies" | "women" | "parables" | "angels" | "miracles" | "daily-life" | "numbers" | "battles" | "art" | "sacred-music" | "learning" | "people" | "person" | "today" | "councils" | "trees" | GraduatingPage;
 /** What a page is handed: a person's profile gets its slug (src/app/[lab]/people/[person]/page.tsx); the rest nothing. */
 type ViewProps = { slug?: string };
 const load = (page: Page): Promise<ComponentType<ViewProps>> =>
   page in GRADUATING
     ? GRADUATING[page as GraduatingPage]()
+    : page === "councils"
+    ? import("./councils-view").then((m) => m.CouncilsView)
+    : page === "trees"
+    ? import("./trees-view").then((m) => m.TreesView)
     : page === "today"
     ? import("./today-view").then((m) => m.TodayView)
     : page === "people"

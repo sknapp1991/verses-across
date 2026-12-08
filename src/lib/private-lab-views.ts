@@ -52,6 +52,8 @@ const SHORT: Record<string, string> = {
   learning: "Learning paths",
   people: "Article people",
   today: "Today",
+  councils: "Councils",
+  trees: "Sacred trees",
 };
 
 /** The game among the study pages: drawn as a flower in every view and placed apart. */
@@ -182,6 +184,10 @@ export const PAGE_META: Record<string, PageMeta> = {
   people: { theme: "people", era: "church", span: ["kingdom", "church"], place: null, tree: "people", sky: "shepherd" },
   // not a Bible page: the reader's own day (paths, plans, tasks), beside the learning paths downstream on the river
   today: { theme: "teaching", era: "church", span: ["church", "church"], place: null, tree: "teaching", sky: "lamp" },
+  // from the Jerusalem council of Acts 15 to today; the creeds are foundations, so the roots of the tree
+  councils: { theme: "history", era: "church", span: ["church", "church"], place: "jerusalem", placeNote: "the council of Acts 15", tree: "root", sky: "crown" },
+  // Eden's two trees to the tree of life in Revelation, and trees of many faiths; everywhere on the map
+  trees: { theme: "symbols", era: "creation", span: ["creation", "end"], place: null, tree: "crown", sky: "ark" },
 };
 
 /**
