@@ -1,0 +1,58 @@
+{
+  "$comment": "Our own pictures for people with no free Commons picture (my brother, hub 8f5d7081, Dec 8). Made with FLUX.2 klein 4B (Apache 2.0) on our PC; files in public/people-img/<slug>.webp. Never a likeness of a real person: real people get an emblem of their work, al-Khidr and Ibn Arabi no figure at all (see SKIP in scripts/fetch-people-images.mts). prompt is what the picture was made from.",
+  "al-Khidr": {
+    "slug": "al-khidr",
+    "alt": "A green spring in the desert where two seas meet",
+    "prompt": "A small spring of clear water rising in a sandy desert, ringed by bright green grass and one green tree, where two seas meet on the horizon, evening light. No people, no figures."
+  },
+  "Ibn Arabi": {
+    "slug": "ibn-arabi",
+    "alt": "An open manuscript and a lamp beneath an Andalusian arch",
+    "prompt": "An open handwritten manuscript and a lit brass oil lamp on a low wooden desk beneath a carved Andalusian horseshoe arch with geometric star tilework, soft night light. No people, no figures."
+  },
+  "Patanjali": {
+    "slug": "patanjali",
+    "alt": "A palm-leaf manuscript beside a still mountain lake at dawn",
+    "prompt": "A still mountain lake at dawn reflecting the sky perfectly, a bound palm-leaf manuscript resting on a flat stone at the water's edge, calm and quiet. No people."
+  },
+  "Paul Tillich": {
+    "slug": "paul-tillich",
+    "alt": "A scholar's desk by a window with an old oak's deep roots",
+    "prompt": "A mid-twentieth-century scholar's desk with stacked books and a fountain pen beside a tall window; outside, an old oak tree whose deep roots grip a riverbank. No people."
+  },
+  "Mary Douglas": {
+    "slug": "mary-douglas",
+    "alt": "A field notebook, a clay bowl and woven baskets on a table",
+    "prompt": "An anthropologist's field table with an open notebook, a clay bowl, woven baskets and a pressed leaf, sunlight through the doorway of a thatched house. No people."
+  },
+  "Stephanie Dalley": {
+    "slug": "stephanie-dalley",
+    "alt": "A scholar's desk with an open book and a magnifying glass by lamplight",
+    "prompt": "An ancient cuneiform clay tablet resting on a scholar's desk beside a magnifying glass and open notebooks, warm lamplight. No people."
+  },
+  "Vasuki": {
+    "slug": "vasuki",
+    "alt": "A great serpent coiled around a mountain standing in a milky ocean",
+    "prompt": "A great serpent king with a raised many-hooded head, its long body coiled around a tall mountain standing in a milky white ocean, in the manner of a classical Indian painting."
+  },
+  "Lotan": {
+    "slug": "lotan",
+    "alt": "A great sea serpent rising from stormy waves under lightning",
+    "prompt": "A seven-headed sea serpent rising from dark stormy waves under a lightning-lit sky, an ancient Near Eastern myth of the sea."
+  },
+  "Yggdrasil": {
+    "slug": "yggdrasil",
+    "alt": "A vast ash tree holding up the sky, its roots reaching down to a well",
+    "prompt": "An immense ash tree whose branches hold up the sky and whose great roots reach down to a well, an eagle at its crown, a stag on a branch and a squirrel on the trunk, a mythic northern landscape."
+  },
+  "Norns": {
+    "slug": "norns",
+    "alt": "Three hooded women, seen from behind, weaving threads by a well under a great tree",
+    "prompt": "Three hooded women seen from behind, spinning and weaving long threads beside a well among the roots of a vast tree, misty twilight."
+  },
+  "Venantius Fortunatus": {
+    "slug": "venantius-fortunatus",
+    "alt": "A quill, wax tablet and processional cross in a candlelit scriptorium",
+    "prompt": "A candlelit monastery scriptorium with a wax tablet and a quill on a desk, a wooden processional cross with cloth banners leaning against the stone wall. No people."
+  }
+}

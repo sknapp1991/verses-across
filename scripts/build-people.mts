@@ -92,10 +92,28 @@ export function readImages(dir = PEOPLE_DIR): Record<string, PersonImage> {
   return existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as Record<string, PersonImage>) : {};
 }
 
+/** data/people/ai-images.json: our own pictures for names with no free Commons one (hub 8f5d7081). */
+export function readAiImages(dir = PEOPLE_DIR): Record<string, { slug: string; alt: string; prompt: string }> {
+  const f = path.join(dir, "ai-images.json");
+  if (!existsSync(f)) return {};
+  const all = JSON.parse(readFileSync(f, "utf8")) as Record<string, unknown>;
+  return Object.fromEntries(Object.entries(all).filter(([k]) => !k.startsWith("$"))) as Record<string, { slug: string; alt: string; prompt: string }>;
+}
+function aiImageFor(name: string, a: { slug: string; alt: string } | undefined): { image?: PersonImage } {
+  if (!a) return {};
+  const file = path.join(ROOT, "public", "people-img", `${a.slug}.webp`);
+  if (!existsSync(file)) {
+    console.warn(`people: ${name}: no ${file} yet`);
+    return {};
+  }
+  return { image: { thumbUrl: `/people-img/${a.slug}.webp`, pageUrl: "", artist: "Illustration made with AI", license: "", licenseUrl: "", ai: true, alt: a.alt } };
+}
+
 /** The people, in references.json order. */
 export function buildPeople(opts: { bios?: Record<string, PersonBio>; images?: Record<string, PersonImage> } = {}): Person[] {
   const bios = opts.bios ?? readBios();
   const images = opts.images ?? readImages();
+  const ai = readAiImages();
   const refs = read("data/articles/references.json") as { names: Record<string, RefSpec>; books: Record<string, RefSpec> };
   const cache = read("data/articles/refs-cache.json") as Record<string, { source: "Wikipedia" | "Wiktionary"; title: string; text: string; url: string }>;
   const cat = read("data/catalog.json") as Cat;
@@ -164,7 +182,7 @@ export function buildPeople(opts: { bios?: Record<string, PersonBio>; images?: R
       review: m?.review ?? [],
       works,
       ...bioFor(name, bios[name]),
-      ...imageFor(name, images[name]),
+      ...(imageFor(name, images[name]).image ? imageFor(name, images[name]) : aiImageFor(name, ai[name])),
     });
   }
   for (const n of Object.keys(bios)) if (!refs.names[n]) console.warn(`people: a bio for "${n}", who is not a name in references.json`);

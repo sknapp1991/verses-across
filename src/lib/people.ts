@@ -58,7 +58,9 @@ export type PersonBio = {
   oneLine: string;
 };
 /** A Wikimedia Commons picture: hotlinked ~320 px thumbnail, its Commons page, and the credit (author, free licence). */
-export type PersonImage = { thumbUrl: string; pageUrl: string; artist: string; license: string; licenseUrl: string };
+/** Or, where Commons has none, our own (ai: true; data/people/ai-images.json, served from public/people-img): never a
+ * likeness of a real person; pageUrl, license and licenseUrl empty. */
+export type PersonImage = { thumbUrl: string; pageUrl: string; artist: string; license: string; licenseUrl: string; ai?: true; alt?: string };
 
 /**
  * A year from a bio field: a number as it is (negative = BCE), or text: "470 BCE", "c. 1483", "-470", "5th century

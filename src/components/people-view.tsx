@@ -49,10 +49,10 @@ function Portrait({ p, size }: { p: Person; size: "thumb" | "large" }) {
       </span>
     );
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- a freely licensed picture served by Wikimedia Commons
+    // eslint-disable-next-line @next/next/no-img-element -- a freely licensed picture served by Wikimedia Commons (or our own)
     <img
       src={p.image.thumbUrl}
-      alt={size === "thumb" ? "" : `${p.name}, ${p.image.artist}`}
+      alt={size === "thumb" ? "" : p.image.ai ? (p.image.alt ?? p.name) : `${p.name}, ${p.image.artist}`}
       loading="lazy"
       decoding="async"
       referrerPolicy="no-referrer"
@@ -277,7 +277,12 @@ export function PersonProfile({ slug }: { slug?: string }) {
             <header className="flex flex-col gap-4 sm:flex-row sm:items-start">
               <figure className="shrink-0 space-y-1">
                 <Portrait p={p} size="large" />
-                {p.image && (
+                {p.image?.ai && (
+                  <figcaption className="max-w-40 text-xs leading-snug text-faint">
+                    Illustration made with AI{p.bio?.kind === "person" ? ", not a portrait" : ""}
+                  </figcaption>
+                )}
+                {p.image && !p.image.ai && (
                   <figcaption className="max-w-40 text-xs leading-snug text-faint">
                     <a href={p.image.pageUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
                       Image: {p.image.artist}, {p.image.license} via Wikimedia Commons ↗

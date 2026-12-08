@@ -157,14 +157,19 @@ for (const [n, i] of Object.entries(images)) {
   const p = PEOPLE.find((x) => x.name === n);
   ok(JSON.stringify(p?.image) === JSON.stringify(i), `${n}: the profile shows exactly the images.json picture`);
 }
-for (const p of PEOPLE) if (p.image) ok(JSON.stringify(images[p.name]) === JSON.stringify(p.image), `${p.name}: picture comes from images.json`);
+for (const p of PEOPLE) if (p.image && !p.image.ai) ok(JSON.stringify(images[p.name]) === JSON.stringify(p.image), `${p.name}: picture comes from images.json`);
+for (const p of PEOPLE) if (p.image?.ai) {
+  ok(!images[p.name] || !freeLicense(images[p.name].license) || !!SKIP[p.name], `${p.name}: our own picture only where Commons has none`);
+  ok(/^\/people-img\/[a-z0-9-]+\.webp$/.test(p.image.thumbUrl) && existsSync(path.join(root, "public", p.image.thumbUrl)), `${p.name}: our picture is a file in public/people-img`);
+  ok(!!p.image.alt, `${p.name}: our picture has alt text`);
+}
 ok(!!SKIP["al-Khidr"], "SKIP lists al-Khidr");
 for (const n of Object.keys(SKIP)) {
   ok(!images[n], `${n}: on the SKIP list, no picture in images.json`);
-  ok(!PEOPLE.find((p) => p.name === n)?.image, `${n}: on the SKIP list, no picture on the profile`);
+  ok(!PEOPLE.find((p) => p.name === n)?.image || !!PEOPLE.find((p) => p.name === n)?.image?.ai, `${n}: on the SKIP list, no Commons picture on the profile (only our own, a scene)`);
 }
 const skipBuilt = buildPeople({ bios: {}, images: { "al-Khidr": { thumbUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/X.jpg/330px-X.jpg", pageUrl: "https://commons.wikimedia.org/wiki/File:X.jpg", artist: "A", license: "Public domain", licenseUrl: "https://commons.wikimedia.org/wiki/File:X.jpg" } } });
-ok(!skipBuilt.find((p) => p.name === "al-Khidr")?.image, "the build drops a SKIP name's picture even if images.json had one");
+ok(!skipBuilt.find((p) => p.name === "al-Khidr")?.image || !!skipBuilt.find((p) => p.name === "al-Khidr")?.image?.ai, "the build drops a SKIP name's Commons picture even if images.json had one");
 const nonFree = buildPeople({ bios: {}, images: { Plato: { thumbUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/X.jpg/330px-X.jpg", pageUrl: "https://commons.wikimedia.org/wiki/File:X.jpg", artist: "A", license: "Fair use", licenseUrl: "https://example.org" } } });
 ok(!nonFree.find((p) => p.name === "Plato")?.image, "the build drops a non-free picture");
 for (const l of ["Public domain", "PD-old", "PDM-owner", "CC0", "CC BY 4.0", "CC BY 2.0", "CC BY-SA 3.0", "CC BY-SA 2.5", "CC BY-SA 4.0", "CC BY-SA 3.0 de"]) ok(freeLicense(l), `freeLicense accepts "${l}"`);
