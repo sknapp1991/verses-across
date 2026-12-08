@@ -28,7 +28,8 @@ const POOL = scriptureShelves.flatMap((r) =>
       return i.work && i.chapters && i.status !== "coming-soon" && v?.language === "en" && v.kind !== "ai" ? [{ work: i.work, book: i.id, chapters: i.chapters }] : [];
     }),
   ),
-);
+  // a book on several shelves (Genesis: the Old Testament and the Catholic canon) is in the pool once
+).filter((b, i, all) => all.findIndex((x) => x.work === b.work && x.book === b.book) === i);
 
 /** A random verse from anywhere in the library: a readable length, not a heading or a blank. */
 async function randomVerse(): Promise<{ d: Daily; text: string } | null> {

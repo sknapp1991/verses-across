@@ -10,6 +10,7 @@ import { touch } from "./stamps";
 import { deviceMode, startMode, type OpenOn, type UiMode } from "./simple-home";
 import { coloursNewsDue, paletteForcesDark, startAccent, startPalette, type UiAccent, type UiPalette } from "./palette";
 import { cleanChoice, scripturesCardDue } from "./my-scriptures";
+import { isCanon, type Canon } from "./library-layers";
 import { cleanCustomPalette, cleanCustomTokens, CUSTOM_TOKENS_V, deriveAll, type CustomPalette, type CustomTokens } from "./custom-palette";
 
 export type ViewMode = "column" | "stacked";
@@ -197,6 +198,11 @@ export type Settings = {
   libraryAccordion: boolean;
   /** Advanced: the menu shows every tradition's layers open (Beyond the canon, Teaching & commentary; library-layers.ts). Simple never does. Per device. */
   libraryLayersOpen: boolean;
+  /**
+   * Which Bible do you read? (library-layers.ts CANONS): which of Christianity's shelves the menu shows as Scripture.
+   * "any" (the default) is the menu as the catalog places it. Synced (SYNCED_SETTINGS). Verses Across only.
+   */
+  bibleCanon: Canon;
 };
 export type { OpenOn, UiMode, UiPalette };
 
@@ -286,6 +292,7 @@ const DEFAULTS: Settings = {
   scripturesAsked: true,
   libraryAccordion: false,
   libraryLayersOpen: false,
+  bibleCanon: "any",
 };
 
 const num = (v: unknown, lo: number, hi: number) =>
@@ -392,6 +399,7 @@ function read(): Settings {
       scripturesAsked: !scripturesCardDue(p),
       libraryAccordion: (p as { libraryAccordion?: unknown }).libraryAccordion === true,
       libraryLayersOpen: (p as { libraryLayersOpen?: unknown }).libraryLayersOpen === true,
+      bibleCanon: cleanCanon((p as { bibleCanon?: unknown }).bibleCanon),
     };
   } catch {
     // (storage unreadable or broken: the pre-paint script sets no palette either, which shows Classic)
@@ -432,7 +440,10 @@ export function getSettings(): Settings {
 }
 
 /** Settings that follow you to other devices with sync (sizes and layout stay per device). */
-export const SYNCED_SETTINGS = ["versions", "setups", "activeSetup", "palette", "versionColors", "langColors", "redLetter", "levelMarks", "highlightColor", "highlightExtra", "theme", "xrefOthers", "xrefOtherSide", "ttsMix", "ttsMixOrder", "ttsRecorded", "myScriptures"] as const;
+export const SYNCED_SETTINGS = ["versions", "setups", "activeSetup", "palette", "versionColors", "langColors", "redLetter", "levelMarks", "highlightColor", "highlightExtra", "theme", "xrefOthers", "xrefOtherSide", "ttsMix", "ttsMixOrder", "ttsRecorded", "myScriptures", "bibleCanon"] as const;
+
+/** A saved or synced "Which Bible do you read?" (anything unknown: "any"). */
+export const cleanCanon = (x: unknown): Canon => (isCanon(x) ? x : "any");
 
 export function updateSettings(patch: Partial<Settings>, fromSync = false) {
   current = { ...snapshot(), ...patch };

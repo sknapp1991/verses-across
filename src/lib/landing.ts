@@ -84,6 +84,24 @@ export function landingPaths(side: Side): { path: string; work: string; book?: s
 
 /* ---------- the facts a page shows ---------- */
 
+/**
+ * Shelves that only regroup books already on an earlier shelf of their tradition (Christianity's Catholic canon: every
+ * book of it is on the Old or New Testament or Apocrypha shelf). A page names the book's own shelves, not these:
+ * Genesis is "on Christianity's Old Testament shelf", not "Old Testament and Old Testament".
+ */
+const REGROUPED: ReadonlySet<string> = (() => {
+  const out = new Set<string>();
+  for (const r of catalog.religions) {
+    const seen = new Set<string>();
+    for (const c of r.collections) {
+      const books = c.items.filter((i) => i.work && i.status !== "coming-soon").map((i) => `${i.work}/${i.id}`);
+      if (books.length && books.every((k) => seen.has(k))) out.add(`${r.id}/${c.id}`);
+      for (const k of books) seen.add(k);
+    }
+  }
+  return out;
+})();
+
 /** Where a list of books sits: each tradition (shelf) once, with its shelves in order. */
 export function shelvesOf(books: readonly BookEntry[]): { religion: BookEntry["religion"]; collections: BookEntry["collection"][] }[] {
   const out: { religion: BookEntry["religion"]; collections: BookEntry["collection"][] }[] = [];
@@ -91,7 +109,7 @@ export function shelvesOf(books: readonly BookEntry[]): { religion: BookEntry["r
     // every shelf the book is on (1 Enoch: Christianity's Ethiopian canon and Judaism's books beyond the canon)
     for (const r of catalog.religions)
       for (const c of r.collections)
-        if (c.items.some((it) => it.work === b.work && it.id === b.id && it.status !== "coming-soon")) {
+        if (!REGROUPED.has(`${r.id}/${c.id}`) && c.items.some((it) => it.work === b.work && it.id === b.id && it.status !== "coming-soon")) {
           let at = out.find((x) => x.religion.id === r.id);
           if (!at) out.push((at = { religion: r, collections: [] }));
           if (!at.collections.some((x) => x.id === c.id)) at.collections.push(c);

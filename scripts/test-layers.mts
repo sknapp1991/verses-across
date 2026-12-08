@@ -7,9 +7,12 @@
  *  - labels (defaults and a tradition's own)
  *  - which layer rows are open (Scripture; the book being read always; Advanced's "Show all layers open"; Simple)
  *  - opening another book reopens its layer; the canon hook (overrides)
+ *  - the Catholic canon shelves (46 + 27 books, every one a readable book) and "Which Bible do you read?" (each canon's
+ *    menu, nothing lost, the Douay-Rheims for a Catholic reader with no saved versions)
  *  - the catalog: every scripture tradition's placements as agreed, and Library Across's shelves have no layers
  */
-import { countLine, flatLayer, forgetForBook, hasLayers, layerCount, layerGroups, layerId, layerLabel, layerOf, layerOpen, LAYERS, soleBook } from "../src/lib/library-layers";
+import { CANONS, canonOverrides, canonVersions, countLine, flatLayer, forgetForBook, hasLayers, isCanon, layerCount, layerGroups, layerId, layerLabel, layerOf, layerOpen, LAYERS, shownCols, soleBook } from "../src/lib/library-layers";
+import { booksOfWork, DEFAULT_VERSIONS, findBook, versionsForWork } from "../src/lib/catalog";
 import { catalog } from "../src/lib/catalog";
 import { LIBRARY_SHELVES } from "../src/lib/site";
 
@@ -51,6 +54,8 @@ check("LAYERS order", LAYERS, ["scripture", "beyond", "teaching"]);
 check("override moves a shelf", layerOf("x", cols[2], { "x/b": "scripture" }), "scripture");
 check("override is per tradition", layerOf("y", cols[2], { "x/b": "scripture" }), "beyond");
 check("override regroups", layerGroups("x", cols, { "x/b": "scripture" }).map((g) => g.layer), ["scripture", "teaching"]);
+check("a hidden shelf is in no layer", layerGroups("x", cols, { "x/b": "hidden" }).flatMap((g) => g.cols.map((c) => c.id)), ["a", "c", "t"]);
+check("shown shelves: layer by layer", shownCols("x", cols).map((c) => c.id), ["a", "c", "b", "t"]);
 
 /* ---- counts ---- */
 check("count: shelves and books", layerCount(cols), { shelves: 4, books: 5 });
@@ -119,10 +124,11 @@ check("layer id", layerId("christianity", "beyond"), "l:christianity/beyond");
 /* ---- the catalog's placements ---- */
 check("Christianity", groupsOf("christianity"), [
   ["scripture", ["ot", "nt"]],
-  ["beyond", ["apocrypha", "ethiopian-ot", "ethiopian-nt"]],
+  ["beyond", ["apocrypha", "catholic-ot", "catholic-nt", "ethiopian-ot", "ethiopian-nt"]],
   ["teaching", ["early-church", "christian-classics", "ethiopian-tradition", "catholic-theology"]],
 ]);
-check("Christianity: Beyond the canon counts", countLine(layerCount(layerGroups("christianity", rel("christianity").collections)[1].cols)), "2 shelves, 32 books");
+// (the Catholic canon is one more row; its books are on the Testaments' shelves too, and count once)
+check("Christianity: Beyond the canon counts", countLine(layerCount(layerGroups("christianity", rel("christianity").collections)[1].cols)), "3 shelves, 98 books");
 check(
   "Judaism",
   groupsOf("judaism").map(([l, c]) => [l, (c as string[]).length]),
@@ -157,5 +163,99 @@ check(
   true,
 );
 
+/* ---- the Catholic canon ---- */
+{
+  const chr = rel("christianity");
+  const col = (id: string) => chr.collections.find((c) => c.id === id)!;
+  const ids = (id: string) => col(id).items.map((i) => i.id);
+  // Susanna and Bel and the Dragon are Daniel 13 and 14 in Catholic Bibles: listed after Daniel, not counted as books
+  const PARTS_OF_DANIEL = ["sus", "bel"];
+  const books = (id: string) => ids(id).filter((x) => !PARTS_OF_DANIEL.includes(x));
+  check("Catholic Old Testament: 46 books in Catholic order", books("catholic-ot"), [
+    "gen", "exo", "lev", "num", "deu", "jos", "jdg", "rut", "1sa", "2sa", "1ki", "2ki", "1ch", "2ch", "ezr", "neh", "tob", "jdt", "est", "1ma", "2ma",
+    "job", "psa", "pro", "ecc", "sng", "wis", "sir", "isa", "jer", "lam", "bar", "ezk", "dan", "hos", "jol", "amo", "oba", "jon", "mic", "nam", "hab",
+    "zep", "hag", "zec", "mal",
+  ]);
+  check("Catholic Old Testament: Daniel 13 and 14 right after Daniel", ids("catholic-ot").slice(ids("catholic-ot").indexOf("dan"), ids("catholic-ot").indexOf("dan") + 3), ["dan", "sus", "bel"]);
+  check("Catholic New Testament: the 27 books", ids("catholic-nt"), ids("nt"));
+  check("Catholic canon: 73 = 46 + 27", books("catholic-ot").length + books("catholic-nt").length, 73);
+  check("Catholic canon: 39 + 7 deuterocanonical", books("catholic-ot").filter((x) => !ids("ot").includes(x)), ["tob", "jdt", "1ma", "2ma", "wis", "sir", "bar"]);
+  check("Catholic canon: every Old Testament book is in it", ids("ot").every((x) => ids("catholic-ot").includes(x)), true);
+  check("Catholic canon: one section, beyond the canon", ["catholic-ot", "catholic-nt"].map((id) => [col(id).section, col(id).layer]), [["Catholic canon", "beyond"], ["Catholic canon", "beyond"]]);
+  const bad: string[] = [];
+  for (const id of ["catholic-ot", "catholic-nt"])
+    for (const it of col(id).items) {
+      // each book is an existing Bible book with the same chapters, readable in the Douay-Rheims
+      const b = it.work === "bible" ? findBook("bible", it.id) : undefined;
+      if (!b || b.chapters !== it.chapters || it.status === "coming-soon") bad.push(`${id}/${it.id}`);
+    }
+  check("Catholic canon: every book exists and reads", bad, []);
+  check("Catholic canon: no new books (a book on two shelves counts once)", booksOfWork("bible").length, new Set(["ot", "nt", "apocrypha", "ethiopian-ot"].flatMap((id) => col(id).items.filter((i) => i.work === "bible").map((i) => i.id))).size);
+  check("the Douay-Rheims is a Bible version", versionsForWork("bible").some((v) => v.id === "dra"), true);
+}
+
+/* ---- Which Bible do you read? ---- */
+{
+  const chr = rel("christianity");
+  const menu = (canon: Parameters<typeof canonOverrides>[0]) => layerGroups("christianity", chr.collections, canonOverrides(canon)).map((g) => [g.layer, g.cols.map((c) => c.id)]);
+  const readable = (cols: typeof chr.collections) => new Set(cols.flatMap((c) => c.items.filter((i) => i.work && i.chapters && i.status !== "coming-soon").map((i) => `${i.work}/${i.id}`)));
+  const all = readable(chr.collections);
+  check("canons: five, Any first", CANONS.map((c) => c.id), ["any", "protestant", "catholic", "orthodox", "ethiopian"]);
+  check("canon labels", CANONS.map((c) => c.label), ["Any / show all", "Protestant (66 books)", "Catholic (73 books)", "Orthodox", "Ethiopian Orthodox"]);
+  check("isCanon", [isCanon("catholic"), isCanon("anglican"), isCanon(undefined)], [true, false, false]);
+  check("Any: the menu as the catalog places it", menu("any"), groupsOf("christianity"));
+  check("Protestant", menu("protestant"), [
+    ["scripture", ["ot", "nt"]],
+    ["beyond", ["apocrypha", "ethiopian-ot", "ethiopian-nt"]],
+    ["teaching", ["early-church", "christian-classics", "ethiopian-tradition", "catholic-theology"]],
+  ]);
+  check("Catholic: the Catholic Bible is Scripture", menu("catholic"), [
+    ["scripture", ["catholic-ot", "catholic-nt"]],
+    ["beyond", ["apocrypha", "ethiopian-ot", "ethiopian-nt"]],
+    ["teaching", ["early-church", "christian-classics", "ethiopian-tradition", "catholic-theology"]],
+  ]);
+  // (not the whole Apocrypha shelf: it holds books no church reads as Scripture, like the Gospel of Thomas)
+  check("Orthodox: the shared 73 as Scripture, the extra Orthodox books beyond", menu("orthodox"), [
+    ["scripture", ["catholic-ot", "catholic-nt"]],
+    ["beyond", ["apocrypha", "ethiopian-ot", "ethiopian-nt"]],
+    ["teaching", ["early-church", "christian-classics", "ethiopian-tradition", "catholic-theology"]],
+  ]);
+  check("Ethiopian: the Ethiopian canon into Scripture", menu("ethiopian"), [
+    ["scripture", ["ot", "nt", "ethiopian-ot", "ethiopian-nt"]],
+    ["beyond", ["apocrypha"]],
+    ["teaching", ["early-church", "christian-classics", "ethiopian-tradition", "catholic-theology"]],
+  ]);
+  for (const c of CANONS) {
+    const shown = layerGroups("christianity", chr.collections, canonOverrides(c.id)).flatMap((g) => g.cols);
+    check(`${c.id}: nothing lost (every book still on a shelf)`, readable(shown).size, all.size);
+    check(`${c.id}: Scripture first`, layerGroups("christianity", chr.collections, canonOverrides(c.id))[0].layer, "scripture");
+    check(`${c.id}: only Christianity changes`, Object.keys(canonOverrides(c.id)).every((k) => k.startsWith("christianity/")), true);
+  }
+  check("Catholic: Scripture holds 73 books, Susanna and Bel with Daniel", layerCount(layerGroups("christianity", chr.collections, canonOverrides("catholic"))[0].cols).books, 75);
+  // the menu finds a book on its first shelf as shown: Genesis in Scripture whichever canon
+  const firstShelf = (canon: Parameters<typeof canonOverrides>[0], book: string) => shownCols("christianity", chr.collections, canonOverrides(canon)).find((c) => c.items.some((i) => i.work === "bible" && i.id === book))?.id;
+  check("Genesis: the Old Testament (Any)", firstShelf("any", "gen"), "ot");
+  check("Genesis: the Catholic canon (Catholic)", firstShelf("catholic", "gen"), "catholic-ot");
+  check("Tobit: the Apocrypha (Any)", firstShelf("any", "tob"), "apocrypha");
+  check("Tobit: the Catholic canon (Catholic)", firstShelf("catholic", "tob"), "catholic-ot");
+  check("2 Esdras: the Apocrypha (Catholic)", firstShelf("catholic", "2es"), "apocrypha");
+  // the version: the Douay-Rheims only when nothing is saved, in the first default's place
+  const d = DEFAULT_VERSIONS.bible;
+  check("Catholic, nothing saved: DRA first", canonVersions("catholic", undefined, d), ["dra", ...d.slice(1)]);
+  check("Catholic, nothing saved: as many columns", canonVersions("catholic", [], d)?.length, d.length);
+  check("Catholic, versions saved: left as they are", canonVersions("catholic", ["kjv"], d), null);
+  check("other canons: no version change", ["any", "protestant", "orthodox", "ethiopian"].map((c) => canonVersions(c as "any", undefined, d)), [null, null, null, null]);
+}
+
+// the "Beyond the canon" count leaves out books already shown above it (the Catholic canon repeats the shared 66)
+{
+  const groups = layerGroups("christianity", catalog.religions.find((r) => r.id === "christianity")!.collections);
+  const scripture = groups.find((g) => g.layer === "scripture")!.cols;
+  const beyond = groups.find((g) => g.layer === "beyond")!.cols;
+  const n = layerCount(beyond, scripture).books;
+  check("Beyond the canon counts only books not shown in Scripture", n < 66, true);
+}
+
 console.log(`${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);
+

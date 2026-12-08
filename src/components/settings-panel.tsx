@@ -45,13 +45,14 @@ import { InstallAppButton } from "./install-app";
 import { FeedbackButton } from "./feedback-dialog";
 import { openTour } from "./tour";
 import { MyScripturesControl } from "./my-scriptures";
+import { BibleCanonControl } from "./bible-canon";
 
 const TITLES: Record<SettingsSection, { title: string; hint: string }> = {
   reading: { title: "Reading", hint: "Text size, light or dark, colours, font and spacing" },
   display: { title: "Layout & display", hint: "Columns, width, alignment, reading levels, language colours" },
   versions: { title: "Versions & languages", hint: "Which versions show" },
   mode: { title: "Mode", hint: "Simple or Advanced, and what the app opens on" },
-  scriptures: { title: "My scriptures", hint: "Which traditions show in the menu and on Home" },
+  scriptures: { title: "My scriptures", hint: "Which traditions show in the menu and on Home, and which Bible you read" },
   privacy: { title: "Privacy", hint: "Private mode: nothing leaves this device" },
   offline: { title: "Offline & install", hint: "Read with no signal; add the app to your home screen" },
   about: { title: "About & help", hint: "The tour, feedback, help and about" },
@@ -205,7 +206,14 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
         )}
       </>
     );
-  if (id === "scriptures") return <MyScripturesControl />;
+  if (id === "scriptures")
+    return (
+      <>
+        <MyScripturesControl />
+        {/* Which Bible do you read? (both modes: it sits with My scriptures, which Simple shows too) */}
+        <BibleCanonControl />
+      </>
+    );
   if (id === "privacy") return <PrivacyControl />;
   if (id === "offline")
     return (

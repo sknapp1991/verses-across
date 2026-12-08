@@ -29,7 +29,8 @@ import { openJoinWithCode } from "./groups-section";
 import { accordionNext, chosenFirst, hiddenCount, menuRows, visibleTraditions, type MenuRow } from "@/lib/my-scriptures";
 import { ShowingLine, useMyScriptures } from "./my-scriptures";
 import { DIRECTORY_NAME, DIRECTORY_PATH } from "@/lib/directory";
-import { countLine, flatLayer, forgetForBook, hasLayers, layerCount, layerGroups, layerId, layerLabel, layerOf, layerOpen, soleBook, type Layer } from "@/lib/library-layers";
+import { countLine, flatLayer, forgetForBook, hasLayers, layerCount, layerGroups, layerId, layerLabel, layerOf, layerOpen, shownCols, soleBook, type Layer, type LayerOverrides } from "@/lib/library-layers";
+import { useCanonOverrides } from "./bible-canon";
 
 const norm = (s: string) =>
   s
@@ -129,14 +130,15 @@ function lastRead(side: Side, now: BookRef): { ref: BookRef; title: string } | n
 /** Stands in for "no chapter open" (the home page). */
 const NO_CHAPTER: BookRef = { work: "", book: "", chapter: 0 };
 
-function whereIs(ref: BookRef) {
+/** (`overrides`: the reader's Bible canon, bible-canon.tsx; a book is found on its first shelf as the menu shows them) */
+function whereIs(ref: BookRef, overrides?: LayerOverrides) {
   for (const r of catalog.religions)
-    for (const c of r.collections)
+    for (const c of shownCols(r.id, r.collections, overrides))
       for (const it of c.items)
         if (it.work === ref.work && it.id === ref.book) {
           // (the layer, when the tradition shows layers and the book isn't in Scripture: "Christianity › Beyond the canon › …")
-          const layer = layerOf(r.id, c);
-          const shown = layer !== "scripture" && hasLayers(layerGroups(r.id, r.collections));
+          const layer = layerOf(r.id, c, overrides) as Layer; // (shownCols leaves hidden shelves out)
+          const shown = layer !== "scripture" && hasLayers(layerGroups(r.id, r.collections, overrides));
           return { religion: r.name, layer: shown ? layerLabel(r, layer) : null, section: c.section ?? null, collection: c.items.length === 1 ? null : c.name, chapter: chapterTitle(it, ref.chapter) };
         }
   return null;
@@ -162,23 +164,26 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const [toggled, setToggled] = useState<Record<string, boolean>>({});
   const activeRef = useRef<HTMLAnchorElement>(null);
 
+  // Which Bible the reader reads (bible-canon.tsx): Christianity's shelves move between the layers, or are set aside.
+  const overrides = useCanonOverrides();
   // The path to the current book: its first shelf only (a book on several shelves, like Pride and Prejudice in
-  // Classic Novels and Romance, opens just the first; the others open if you tap them).
+  // Classic Novels and Romance, opens just the first; the others open if you tap them). First as the menu shows them,
+  // layer by layer: Genesis opens in Scripture, not in the Catholic canon beyond it (unless that is the Scripture).
   const currentPath = useMemo(() => {
     const ids = new Set<string>();
     for (const r of catalog.religions)
-      for (const c of r.collections)
+      for (const c of shownCols(r.id, r.collections, overrides))
         for (const it of c.items)
           if (it.work === ref.work && it.id === ref.book) {
             ids.add(`r:${r.id}`);
-            ids.add(layerId(r.id, layerOf(r.id, c))); // (the book being read always opens its layer)
+            ids.add(layerId(r.id, layerOf(r.id, c, overrides) as Layer)); // (the book being read always opens its layer)
             if (c.section) ids.add(`s:${r.id}/${c.section}`);
             ids.add(`c:${r.id}/${c.id}`);
             ids.add(`b:${it.work}/${it.id}`);
             return ids;
           }
     return ids;
-  }, [ref.work, ref.book]);
+  }, [ref.work, ref.book, overrides]);
   // Another book opened: its layer opens even if the reader had closed that layer row before (library-layers.ts).
   const bookKey = `${ref.work}/${ref.book}`;
   const [layersBook, setLayersBook] = useState(bookKey);
@@ -191,7 +196,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const { libraryAccordion, libraryLayersOpen } = useSettings();
 
   // "You are here": the shelf path to the chapter being read (first match, for a book on several shelves).
-  const here = whereIs(ref);
+  const here = whereIs(ref, overrides);
   // Open the path to the current chapter again (whatever was collapsed) and scroll it into view.
   const showHere = () => {
     setToggled((t) => {
@@ -261,7 +266,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
     for (const r of shelves) {
       next[`r:${r.id}`] = open && (!accordion || r.id === keep);
       // layers: expand opens them all; collapse closes all but Scripture (which a tradition always shows open)
-      for (const g of layerGroups(r.id, r.collections)) {
+      for (const g of layerGroups(r.id, r.collections, overrides)) {
         if (g.layer === "scripture") delete next[layerId(r.id, g.layer)];
         else next[layerId(r.id, g.layer)] = open;
       }
@@ -379,8 +384,8 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
    * one book shows that book instead. Only scripture: just its shelves.
    */
   const renderLayers = (r: Religion) => {
-    const groups = layerGroups(r.id, r.collections);
-    if (!hasLayers(groups)) return renderShelves(r, r.collections);
+    const groups = layerGroups(r.id, r.collections, overrides);
+    if (!hasLayers(groups)) return renderShelves(r, groups.flatMap((g) => g.cols));
     // A layer row the tradition places inside Scripture (layerAfter: Christianity's deuterocanon between the Testaments).
     const placed = (layer: string) => {
       const after = (r.layerAfter as Record<string, string | undefined> | undefined)?.[layer];
@@ -410,7 +415,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         );
       }
       const open = isOpen(lid);
-      const count = countLine(layerCount(g.cols));
+      const count = countLine(layerCount(g.cols, groups.slice(0, groups.indexOf(g)).flatMap((x) => x.cols)));
       const flat = flatLayer(g.cols);
       return (
         <li key={lid} className="pl-3">

@@ -9,7 +9,7 @@
  *  - the works' and books' own pages (src/lib/landing.ts): which addresses are pages, forward or 404; all in the sitemap
  *  - theme pages (src/lib/theme-titles.ts): the search-style title, the description, related themes, a chapter's themes
  */
-import { bareLinkVersions, booksOfWork, catalog, DEFAULT_VERSIONS, defaultVersionIds, isLiteratureWork, plainLinkVersions, serverReadHref, sideOfWork, sortVersions } from "../src/lib/catalog";
+import { bareLinkVersions, booksOfWork, catalog, findBook, DEFAULT_VERSIONS, defaultVersionIds, isLiteratureWork, plainLinkVersions, serverReadHref, sideOfWork, sortVersions } from "../src/lib/catalog";
 import { chapterPath, parseChapter, SITE } from "../src/lib/seo-shared";
 import { PAGE_PARTS, partOf, partPath, sitemapIndexXml, sitemapPartXml, sitemapParts } from "../src/lib/sitemap-parts";
 import { dirBooks, directory, directoryBookCount } from "../src/lib/directory";
@@ -18,7 +18,7 @@ import type { Side } from "../src/lib/site";
 import themes from "../public/themes/index.json";
 import articleIndex from "../public/articles/index.json";
 import type { ArticleSummary } from "../src/lib/articles";
-import { bookLandingPath, landingCrumbs, landingDescription, landingIntro, landingPaths, landingTitle, resolveLanding, versionBookCounts, versionsWithBook, workLandingPath } from "../src/lib/landing";
+import { bookLandingPath, landingCrumbs, landingDescription, landingIntro, landingPaths, landingTitle, resolveLanding, shelvesOf, versionBookCounts, versionsWithBook, workLandingPath } from "../src/lib/landing";
 import { chapterThemes, relatedThemes, themeMetaDescription, themeQueryTitle, themeSearchTitle, themeShape, themeSpeakers, themesUnder, themeTopic, type ThemeShape } from "../src/lib/theme-titles";
 import type { Theme, ThemeSummary } from "../src/lib/themes";
 import { readFileSync } from "node:fs";
@@ -175,10 +175,14 @@ for (const side of ["scriptures", "library"] as Side[]) {
   check("christianity layer order", christianity.layers.map((l) => l.layer), ["scripture", "beyond", "teaching"]);
   // (Christianity names its "beyond" layer itself: data/catalog.json layers)
   check("christianity labels", christianity.layers.map((l) => l.label), ["Scripture", "Deuterocanon / Apocrypha", "Teaching & commentary"]);
-  check("Ethiopian canon as one section", christianity.layers[1].groups.filter((g) => g.section).map((g) => [g.section, g.shelves.length]), [["Ethiopian canon", 2]]);
+  check("Catholic and Ethiopian canons, each one section", christianity.layers[1].groups.filter((g) => g.section).map((g) => [g.section, g.shelves.length]), [["Catholic canon", 2], ["Ethiopian canon", 2]]);
   const sikh = directory("scriptures").find((t) => t.id === "sikhism")!;
   check("a scripture-only tradition shows no layer label", sikh.layers.map((l) => l.label), [null]);
   check("Genesis → its page", christianity.layers[0].groups[0].shelves[0].books[0].href, "/read/bible/gen");
+  // (a page names a book's own shelves, not the Catholic canon that regroups them: landing.ts REGROUPED)
+  const gen = findBook("bible", "gen")!;
+  check("Genesis's shelves: the Old Testament only", shelvesOf([gen]).map((s) => [s.religion.id, s.collections.map((c) => c.id)]), [["christianity", ["ot"]]]);
+  check("Tobit's shelves: the Apocrypha only", shelvesOf([findBook("bible", "tob")!]).map((s) => s.collections.map((c) => c.id)), [["apocrypha"]]);
   const books = dirBooks(directory("scriptures"));
   check("the Quran → the work's page (one book)", books.find((b) => b.work === "quran")?.href, "/read/quran");
   check("the Gospel of Thomas → its one chapter", books.find((b) => b.work === "thomas")?.href, "/read/thomas/gth/1");
