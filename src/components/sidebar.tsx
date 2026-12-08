@@ -581,7 +581,10 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                   <TreeButton level={0} open={isOpen(rid)} onClick={() => toggle(rid)} rid={rid}>
                     {/* the tradition's colour and tag (Warm and Calm palettes only, globals.css .trad-tag; not Library Across's shelves) */}
                     {!LIBRARY_SHELVES.has(r.id) && traditionTag(r.id) && (<span data-trad={r.id} className="trad-tag" aria-hidden="true">{traditionTag(r.id)}</span>)}
-                    <span className={`font-semibold ${currentPath.has(rid) ? "text-accent" : ""}`}>{r.name}</span>
+                    {/* one line per shelf (hub 68c10d30): the short name if it has one, never wrapping */}
+                    <span title={r.short ? r.name : undefined} className={`min-w-0 truncate font-semibold ${currentPath.has(rid) ? "text-accent" : ""}`}>
+                      {r.short ?? r.name}
+                    </span>
                     {!available && <Soon />}
                     <Progress {...progressOf(r.collections.flatMap((c) => c.items))} />
                   </TreeButton>

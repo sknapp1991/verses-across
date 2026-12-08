@@ -79,6 +79,11 @@ export const collectionSchema = z.object({
 export const religionSchema = z.object({
   id: idSchema,
   name: z.string().min(1),
+  /**
+   * A shorter name for the library menu, so every shelf there fits on one line (my brother, hub 68c10d30: "Taoism &
+   * Chinese Folk Religion" wrapped). The full name stays everywhere else and is the row's tooltip.
+   */
+  short: z.string().min(1).max(20).optional(),
   /** One or two neutral sentences shown under the name in the library when it is open (Freethought). */
   intro: z.string().optional(),
   /** The tradition's own names for its layers, when the defaults don't fit (Judaism: "Oral Torah, commentary & later writings"). */

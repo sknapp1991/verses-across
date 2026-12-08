@@ -4295,6 +4295,7 @@
     {
       "id": "taoism",
       "name": "Taoism & Chinese Folk Religion",
+      "short": "Taoism & Folk",
       "layers": { "teaching": "Folk religion & legends" },
       "collections": [
         {
@@ -4372,6 +4373,7 @@
     {
       "id": "african",
       "name": "African & Diaspora Traditions",
+      "short": "African & Diaspora",
       "collections": [
         {
           "id": "yoruba",
@@ -4386,6 +4388,7 @@
     {
       "id": "indigenous",
       "name": "Indigenous & Shamanic Traditions",
+      "short": "Indigenous",
       "collections": [
         {
           "id": "aboriginal",
@@ -4418,6 +4421,7 @@
     {
       "id": "secular",
       "name": "Philosophy & Secular Thought",
+      "short": "Philosophy",
       "collections": [
         {
           "id": "ancient-philosophy",
@@ -4488,6 +4492,7 @@
     {
       "id": "greco-roman",
       "name": "Greek & Roman Mythology",
+      "short": "Greek & Roman",
       "collections": [
         {
           "id": "homer",
@@ -4598,6 +4603,7 @@
     {
       "id": "european",
       "name": "European Mythology",
+      "short": "European Myths",
       "collections": [
         {
           "id": "norse",
@@ -4632,6 +4638,7 @@
     {
       "id": "ancient-near-east",
       "name": "Ancient Egypt & Near East",
+      "short": "Ancient Near East",
       "collections": [
         {
           "id": "egypt",
