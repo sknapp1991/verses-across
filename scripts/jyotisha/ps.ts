@@ -368,3 +368,17 @@ FIXES["4:36"].push(["of the sun.", "of the sun.."]);
 FIXES["4:51"].push(["reasoning.", "reasoning.."]);
 FIXES["9:26"].push(["a tithi.", "a tithi.."]);
 FIXES["4:55"].push(["amplitude.", "amplitude..."]);
+
+/** Review fixes (Dec 8 2026): OCR slips, each checked against the second OCR (wg1078) or the page image. Left as
+ *  printed: 1:10 "Siddhânta, So", 4:40 "found in 114", 4:42 "nothern", 14:8 "no shadow Cp.", 14:34 "kṛittikâ". */
+const REVIEW: Record<string, [string, string][]> = {
+  "1:5": [["sun I am", "sun 1 am"]],
+  "4:2": [["(dhruva);", "(dhruva)';"]],
+  "4:3": [["double of the arc", "double of the are"]],
+  "4:8": [["13; 19", "13;. 19"]],
+  "4:19": [["the west-east", "the', west-east"]],
+  "4:27": [["(kujyâ)", "(kujyA)"]],
+  "4:52": [["amplitude. Deduct", "amplitude. _ Deduct"]],
+  "14:26": [["From what", "Prom what"]],
+};
+for (const [at, list] of Object.entries(REVIEW)) (FIXES[at] ??= []).push(...list);

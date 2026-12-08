@@ -162,7 +162,6 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   kuzari: ["hirschfeld"],
   manu: ["buhler"],
   "kebra-nagast": ["budge-kn"],
-  "brihat-jataka": ["iyer-bj"],
   "surya-siddhanta": ["burgess-ss"],
   panchasiddhantika: ["thibaut-ps"],
   gilgamesh: ["thompson"],

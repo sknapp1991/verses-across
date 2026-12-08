@@ -357,3 +357,14 @@ export const FIXES: Record<string, [string, string][]> = {
   "14:18": [["(sâvana) reckoning", "(sdvana) reckoning"], ["(sâvana)", "(sdvana)"]],
   "14:21": [["Prajâpati", "Prajapati"], ["Æon (kalpa)", "iEon (Jcalpa)"]],
 };
+
+/** Review fixes (Dec 8 2026): Burgess's dotted ṛ and ṭ, as he writes them elsewhere (Brahmahṛdaya; Çravishṭhâ in 8:17
+ *  and 3 other places), and the full stop that ends the first half of 3:42 before the note that splits the verse.
+ *  Left as printed: the commas in "fish-figures, (matsya)" (3:42) and "Uttara-Ashâḍhâ, (vâiçva)" (8:4). */
+const REVIEW: Record<string, [string, string][]> = {
+  "3:42": [["the path of the shadow. Multiply", "the path of the shadow... Multiply"]],
+  "8:5": [["Çravishṭhâ, on the other hand", "Çravishthâ, on the other hand"]],
+  "8:10": [["Mṛgavyâdha", "Mrgavyâdha"]],
+  "9:12": [["Mṛgavyâdha", "Mrgavyâdha"]],
+};
+for (const [at, list] of Object.entries(REVIEW)) (FIXES[at] ??= []).push(...list);

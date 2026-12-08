@@ -398,20 +398,25 @@ Sacred-texts.com now turns automated downloads away, so these come from Project 
   asterisk in the address), and only Allen's text: Thayer's notes, comments, pictures, captions and added citation
   links are left out. A script compared every paragraph with the OCR of the 1899 printing on archive.org
   (starnamesandthe00allegoog) to confirm the text is Allen's (8 of 4,166 matched weakly, all lists of foreign star
-  names the OCR garbles), and a word check against that OCR found 13 typing slips, corrected to the 1899 printing
-  (FIXES in the script). The transcription was not read line by line against the scan, so other slips may remain.
-- **Tetrabiblos** (`scripts/import-tetrabiblos.ts`, added Dec 8 2026; Library Across, Non-fiction › Science) —
-  Ptolemy's Tetrabiblos, or Quadripartite, translated by J. M. Ashmand from Proclus's Greek paraphrase (London: Davis
-  and Dickson, 1822; public domain). Text from the sacred-texts.com transcription, read in the browser; its own
-  page furniture, image caption and errata page (already applied in its text) left out. Ashmand's footnotes are
-  gathered at the end of each chapter, marks taken out of the text; the tables come from the page's table rows. A
-  script compared every paragraph with the OCR of the 1822 printing on archive.org (ptolemystetrabi00procgoog): 22 of
-  893 matched weakly, all small-print notes or headings the OCR garbles. Four slips in the Appendix II tables, each
-  forced by the table's own arithmetic, were corrected (TABLE_FIXES in the script). Chapter = preface, chapters of
-  Books I–IV and the four appendices (75); verse = paragraph. Not read line by line against the scan.
+  names the OCR garbles); a word check against that OCR and a review found 17 typing slips, corrected to the 1899
+  printing (FIXES in the script), and paragraphs the transcription broke at page breaks were joined again. The
+  transcription was not read line by line against the scan, so other slips may remain.
   Chapter = one constellation (plus the Introduction, Zodiac, Lunar
   Mansions, Constellations and Galaxy chapters); verse = paragraph, star heading, poem or epigraph; Allen's footnotes are
   gathered under "The Author's Notes" at the end of each chapter. Asked for by SkiesAcross, which cites it.
+- **Tetrabiblos** (`scripts/import-tetrabiblos.ts`, added Dec 8 2026; Library Across, Non-fiction › Science) —
+  Ptolemy's Tetrabiblos, or Quadripartite, translated by J. M. Ashmand from Proclus's Greek paraphrase (London: Davis
+  and Dickson, 1822; public domain). Text from the sacred-texts.com transcription (of a later reprint that has the 1822
+  corrigenda worked in and its own page numbers, which the "Note (p. N)" labels and Ashmand's cross-references follow),
+  read in the browser; its page furniture, image caption and errata page left out. Ashmand's footnotes are gathered at
+  the end of each chapter, marks taken out of the text; the tables come from the page's table rows. A script aligned
+  the whole text with the OCR of the 1822 printing on archive.org (ptolemystetrabi00procgoog): it found four passages
+  the transcription skipped (the eye jumping between two like words), restored in Ashmand's words; elsewhere the
+  differences were the OCR's own errors or the corrigenda. Other corrections are listed in the script (TEXT_FIXES,
+  TABLE_FIXES): small slips, five zodiac signs lost from the planisphere appendix (read from the page images), two
+  footnote marks run into table cells, and two table figures ("I" for 1; 269.5 for 259.5, which the column's sums
+  require). Chapter = preface, chapters of Books I–IV and the four appendices (75); verse = paragraph. Not read line by
+  line against the scan.
 - **The Quran in Spanish** — Julio Cortés, from the Tanzil Project's translations, which allow
   non-commercial use with credit.
 
@@ -708,18 +713,11 @@ From Project Gutenberg (read from its mirror).
 All are US public domain (published before 1931; the earliest editions were used, with no later introduction or
 notes). Each was read from the Internet Archive's OCR of a scan, cleaned (running heads, page numbers, line-break
 hyphens, footnote marks), mended word by word against a second OCR of the same printing where one exists, and
-proofread against the page images; the corrections made by hand are the FIXES lists in `scripts/jyotisha/*.ts`. The
+partly proofread against the page images; the corrections made by hand are the FIXES lists in `scripts/jyotisha/*.ts`. The
 translators' spellings, brackets and diacritics are kept; their notes, commentaries, footnotes, introductions,
 appendices, indexes and figures are left out of the text (the figures are kept aside, not on the site yet). Raw
 downloads are kept private (git-ignored).
 
-- **The Brihat Jataka of Varaha Mihira** — translated by N. Chidambaram Iyer (Madras: Foster Press, 1885);
-  archive.org/details/b2488442x (Wellcome Library copy), checked against brihatjatakavar00iyergoog and wg1079 (other
-  scans of the 1885 printing). The 1905 "second edition, revised and enlarged" (brihatjataka00varaiala, preface by
-  N. Visvanatha Aiyar) was not used. 28 chapters with Iyer's titles; verse = his numbered stanza (stanzas he
-  translates together are one verse running on). His Notes after the stanzas, the appendix and tables are left out;
-  the body-parts table after 5:24 is kept aside as a picture, and the direction numbers printed as a small table in
-  26:16 are typed into the verse. A few plain printer's slips are corrected ("Sceince", "coverd").
 - **Translation of the Sûrya-Siddhânta** — by Ebenezer Burgess, with notes chiefly by W. D. Whitney (Journal of the
   American Oriental Society, vol. 6, 1860); archive.org/details/jstor-592174 (JSTOR Early Journal Content), checked
   against the separate 1860 issue (archive.org/details/in.ernet.dli.2015.96668). 14 chapters, 500 verses, with

@@ -88,7 +88,6 @@
     { "id": "sepher-yetzirah", "name": "Sepher Yetzirah (The Book of Formation)", "versification": "sepher-yetzirah" },
     { "id": "kuzari", "name": "The Kuzari (Kitab al Khazari)", "versification": "kuzari" },
     { "id": "manu", "name": "The Laws of Manu (Manusmriti)", "versification": "manu" },
-    { "id": "brihat-jataka", "name": "Brihat Jataka (Varahamihira)", "versification": "brihat-jataka" },
     { "id": "surya-siddhanta", "name": "Surya Siddhanta", "versification": "surya-siddhanta" },
     { "id": "panchasiddhantika", "name": "Panchasiddhantika (Varahamihira)", "versification": "panchasiddhantika" },
     { "id": "kebra-nagast", "name": "Kebra Nagast (The Glory of Kings)", "versification": "kebra-nagast" },
@@ -1591,9 +1590,9 @@
       "kind": "native",
       "dir": "ltr",
       "year": 1822,
-      "translator": "James Murray Ashmand (from Proclus's Greek paraphrase)",
+      "translator": "J. M. Ashmand (from Proclus's Greek paraphrase)",
       "license": "Public Domain",
-      "attribution": "Ptolemy's Tetrabiblos, or Quadripartite, translated by J. M. Ashmand (London: Davis and Dickson, 1822), public domain; text from the sacred-texts.com transcription, compared by script with the 1822 printing on archive.org, and four slips in the appendix tables corrected. Ashmand's notes are gathered at the end of each chapter.",
+      "attribution": "Ptolemy's Tetrabiblos, or Quadripartite, translated by J. M. Ashmand (London: Davis and Dickson, 1822), public domain; text from the sacred-texts.com transcription, aligned by script with the 1822 printing on archive.org: four passages it skipped restored and a few slips corrected. Ashmand's notes are gathered at the end of each chapter.",
       "sourceUrl": "https://archive.org/details/ptolemystetrabi00procgoog",
       "licensed": false,
       "versification": "tetrabiblos"
@@ -2893,23 +2892,6 @@
       "versification": "manu"
     },
     {
-      "id": "iyer-bj",
-      "work": "brihat-jataka",
-      "abbr": "Iyer",
-      "name": "The Brihat Jataka of Varaha Mihira (N. Chidambaram Iyer)",
-      "language": "en",
-      "kind": "native",
-      "dir": "ltr",
-      "year": 1885,
-      "translator": "N. Chidambaram Iyer, from the Sanskrit",
-      "license": "Public Domain",
-      "licenseNote": "Varahamihira's Bṛhat Jātaka in Iyer's 28 chapters, with his chapter titles; verse = his numbered stanza (in chapter 28 he translates stanzas 1–3 and 4–6 together, so each is one verse running on). His words in round brackets and his spellings of Sanskrit terms (Drekkana, Navamsa, Sagittari) are kept. His Notes after the stanzas, footnote marks, preface, appendix and tables are left out. Read from the archive.org scan of the 1885 Madras edition (Wellcome Library copy), checked against two other OCRs of the same printing and proofread against the page images; OCR slips are corrected.",
-      "attribution": "The Brihat Jataka of Varaha Mihira, translated into English by N. Chidambaram Iyer (Madras: Foster Press, 1885), public domain; scan via the Internet Archive (Wellcome Library).",
-      "sourceUrl": "https://archive.org/details/b2488442x",
-      "licensed": false,
-      "versification": "brihat-jataka"
-    },
-    {
       "id": "burgess-ss",
       "work": "surya-siddhanta",
       "abbr": "Burgess",
@@ -2920,7 +2902,7 @@
       "year": 1860,
       "translator": "Ebenezer Burgess, with W. D. Whitney, from the Sanskrit",
       "license": "Public Domain",
-      "licenseNote": "The Sūrya Siddhānta in its 14 chapters and 500 verses, with Burgess's chapter titles; verse = his numbered verse. Where he breaks a verse for a note and takes it up again (\"12. . . .\") the two halves are joined; a speaker's line (\"The blessed Sun spoke:\") opens the verse it introduces. His Sanskrit terms in round brackets keep his transliteration and diacritics. The notes by Burgess and Whitney, the chapter contents lists, the introduction, the appendix and the figures are left out. Read from the archive.org (JSTOR Early Journal Content) scan of the Journal of the American Oriental Society, vol. 6, checked against the OCR of the separate 1860 issue and proofread against the page images.",
+      "licenseNote": "The Sūrya Siddhānta in its 14 chapters and 500 verses, with Burgess's chapter titles; verse = his numbered verse. Where he breaks a verse for a note and takes it up again (\"12. . . .\") the two halves are joined; a speaker's line (\"The blessed Sun spoke:\") opens the verse it introduces. His Sanskrit terms in round brackets keep his transliteration and diacritics. The notes by Burgess and Whitney, the chapter contents lists, the introduction, the appendix and the figures are left out. Read from the archive.org (JSTOR Early Journal Content) scan of the Journal of the American Oriental Society, vol. 6, checked against the OCR of the separate 1860 issue and partly proofread against the page images.",
       "attribution": "Translation of the Sûrya-Siddhânta, a Text-Book of Hindu Astronomy, with notes and an appendix, by Rev. Ebenezer Burgess (Journal of the American Oriental Society 6, 1860; notes chiefly by W. D. Whitney), public domain; scan via the Internet Archive (JSTOR Early Journal Content).",
       "sourceUrl": "https://archive.org/details/jstor-592174",
       "licensed": false,
@@ -2937,7 +2919,7 @@
       "year": 1889,
       "translator": "G. Thibaut and Mahamahopadhyaya Sudhakara Dvivedi, from the Sanskrit",
       "license": "Public Domain",
-      "licenseNote": "Varahamihira's Pañcasiddhāntikā in Thibaut's English translation, 18 chapters, with his chapter titles where he gives one; verse = his numbered stanza. Stanzas he translates together are one verse running on, and where he only sums up stanzas he could not translate (\"Three stanzas apparently containing …\") his summary stands as printed; stanza numbers he does not print are absent. His spellings and diacritics are kept. His commentary, the introduction, the Sanskrit text and Dvivedi's Sanskrit commentary are left out. Read from the archive.org scan of the 1889 Benares edition (Digital Library of India), checked against a second OCR and proofread against the page images.",
+      "licenseNote": "Varahamihira's Pañcasiddhāntikā in Thibaut's English translation, 18 chapters, with his chapter titles where he gives one; verse = his numbered stanza. Stanzas he translates together are one verse running on, and where he only sums up stanzas he could not translate (\"Three stanzas apparently containing …\") his summary stands as printed; stanza numbers he does not print are absent. His spellings and diacritics are kept. His commentary, the introduction, the Sanskrit text and Dvivedi's Sanskrit commentary are left out. Read from the archive.org scan of the 1889 Benares edition (Digital Library of India), checked against a second OCR and partly proofread against the page images.",
       "attribution": "The Panchasiddhantika, the Astronomical Work of Varaha Mihira, the text edited with an original commentary in Sanskrit and an English translation and introduction by G. Thibaut and Mahamahopadhyaya Sudhakara Dvivedi (Benares: E. J. Lazarus, 1889), public domain; scan via the Internet Archive.",
       "sourceUrl": "https://archive.org/details/dli.csl.6388",
       "licensed": false,
@@ -3877,8 +3859,7 @@
           "note": "Jyotisha, the Vedanga of time-reckoning: classical Indian astronomy and astrology",
           "items": [
             { "id": "surya-siddhanta", "name": "Surya Siddhanta", "work": "surya-siddhanta", "chapters": 14, "chapterName": "Chapter", "note": "The classic textbook of Hindu astronomy, presented as the Sun's revelation to the asura Maya: the great cycles of time, the planets' mean and true motions, eclipses, the asterisms, the cosmos and instruments. The text in its current form dates from roughly the 4th–11th centuries." },
-            { "id": "panchasiddhantika", "name": "Panchasiddhantika", "work": "panchasiddhantika", "chapters": 18, "chapterName": "Chapter", "note": "Varahamihira's \"Five Treatises\" (6th century), a digest of the five astronomical systems of his day (Paulisa, Romaka, Vasishtha, Saura and Paitamaha), with eclipse rules, instruments and planetary motions." },
-            { "id": "brihat-jataka", "name": "Brihat Jataka", "work": "brihat-jataka", "chapters": 28, "chapterName": "Chapter", "note": "Varahamihira's \"Great Book of Nativities\" (6th century), the classic manual of Indian natal astrology: signs, planets and houses, conception and birth, length of life, planetary periods, yogas and the decanates." }
+            { "id": "panchasiddhantika", "name": "Panchasiddhantika", "work": "panchasiddhantika", "chapters": 18, "chapterName": "Chapter", "note": "Varahamihira's \"Five Treatises\" (6th century), a digest of the five astronomical systems of his day (Paulisa, Romaka, Vasishtha, Saura and Paitamaha), with eclipse rules, instruments and planetary motions." }
           ]
         }
       ]
