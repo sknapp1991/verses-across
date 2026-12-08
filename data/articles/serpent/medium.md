@@ -56,6 +56,8 @@ The pattern is clear: the serpent is the chaos that the world's order holds back
 
 ## The nagas: guardians of the Buddha and the world
 
+![A carved seven-headed cobra hood sheltering an empty lotus seat in a rain-soaked temple courtyard.](/article-img/serpent/naga-canopy-in-rain.webp "Illustration made with AI for this article.")
+
 In the traditions of India the serpent is often holy. The *nagas* (serpent beings) live in waters and below the earth, guard treasure and rain, and are honored to this day in festivals like Nag Panchami.
 
 The Buddhist Udana tells that soon after his awakening the Buddha sat in meditation for seven days when a storm blew up, and "Mucalinda, the dragon king, came out from his abode, encircled the Buddha's body with seven coils and spread his large hood over his head" (Udana 2.1). Here the serpent is a shelter, not a threat.
@@ -73,6 +75,8 @@ The K'iche' Maya *Popol Vuh* names a creator called Gucumatz among the first god
 A popular story says the Aztecs took Hernán Cortés for the returning Quetzalcoatl. Many historians now doubt it, since the clearest versions were written down decades after the conquest.
 
 ## The circle: the ouroboros
+
+![A bronze serpent curled into a ring on dark carved stone, its open jaws at its own tail.](/article-img/serpent/ouroboros-circle.webp "Illustration made with AI for this article.")
 
 A snake biting its own tail is one of the oldest symbols we know. An early example circles a figure on a gilded shrine from Tutankhamun's tomb, in the 14th century BCE. Greek alchemists later drew it with the words "One is the All," and the name ouroboros comes from Greek for "tail-eater." The Norse world-serpent, as we saw, also bites its tail.
 

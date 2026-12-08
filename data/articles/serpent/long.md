@@ -103,6 +103,8 @@ Thor once fishes for it, in a story told both in the *Prose Edda* and in the *Po
 
 ## The nagas: shelter, foundation and the churning of the sea
 
+![A carved seven-headed cobra hood sheltering an empty lotus seat in a rain-soaked temple courtyard.](/article-img/serpent/naga-canopy-in-rain.webp "Illustration made with AI for this article.")
+
 In the traditions of India the serpent is often holy. The *nagas* (serpent beings) live in waters and under the earth. They guard treasures and bring rain, and they are honored to this day, for example at the festival of Nag Panchami.
 
 ### Mucalinda and the Buddha
@@ -136,6 +138,8 @@ A popular story says the Aztec ruler Moctezuma took Hernán Cortés for the retu
 The K'iche' Maya *Popol Vuh* names a creator, Gucumatz (Q'ukumatz), whose name also means feathered serpent. In Lewis Spence's retelling, the gods who take counsel at the beginning are "Hurakan, Gucumatz, the serpent covered with green feathers, and Xpiyacoc and Xmucane, the mother and father gods." The serpent sits in the council that makes the world.
 
 ## The circle: the ouroboros
+
+![A bronze serpent curled into a ring on dark carved stone, its open jaws at its own tail.](/article-img/serpent/ouroboros-circle.webp "Illustration made with AI for this article.")
 
 A snake biting its own tail is one of the oldest symbols we know. An early example encircles a figure on one of the gilded shrines from Tutankhamun's tomb, in the 14th century BCE. Greek alchemists of late antiquity drew it with the words "One is the All," and the name ouroboros comes from the Greek for "tail-eater." The Norse world-serpent, as we have seen, also "bites his own tail."
 

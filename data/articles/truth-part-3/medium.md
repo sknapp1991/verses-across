@@ -12,6 +12,8 @@ When Indian Buddhist thought meets this binary, it does not simply vote 0. Its t
 
 ### First picture: the computer and the candle flame
 
+![A candle just blown out, a thin thread of smoke curling up in a moonlit room.](/article-img/truth-part-3/candle-just-blown-out.webp "Illustration made with AI for this article.")
+
 Imagine a machine built to evaluate logic gates. You enter the statement: *"The flame of the blown-out candle is hiding under the table."* The machine tries to answer 1 or 0. If it says 0, it implies the flame is hiding somewhere else, say in the closet. If it says 1, the flame is under the table. But the flame is neither: it has gone back into the heat and air it came from. To answer truly, the operator has to break the switch.
 
 The Buddha used this very image. Asked where an enlightened one goes after death, he asked in return which direction a fire goes when it goes out: north, south, east or west? The question, he said, does not fit the case.

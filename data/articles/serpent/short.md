@@ -10,6 +10,8 @@ Read the book itself, free: [Aesop's Fables](/read/aesop/aesop/1) in our library
 
 ## Around the world
 
+![A carved seven-headed cobra hood sheltering an empty lotus seat in a rain-soaked temple courtyard.](/article-img/serpent/naga-canopy-in-rain.webp "Illustration made with AI for this article.")
+
 - **Shelter.** In the Buddhist Udana, a storm breaks while the Buddha meditates, and the naga king Mucalinda wraps him in seven coils and spreads his hood over his head (Udana 2.1).
 - **Foundation.** In Hindu tradition Vishnu rests on the endless serpent Shesha, who bears the world on his head. When the gods and their rivals, the asuras, churn the ocean with the serpent Vasuki as their rope, up come both a deadly poison and the nectar of immortality.
 - **Chaos.** Egypt's Apophis attacks the sun god Ra every night; the Norse world-serpent Jormungandr rings the earth, and at the end of the world it and Thor kill each other. The Bible's Leviathan is "that crooked serpent" (Isaiah 27:1).
