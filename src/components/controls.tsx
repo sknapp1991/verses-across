@@ -413,6 +413,12 @@ function OrderList({ versions, setVersions }: { versions: string[]; setVersions:
 export function SavedSetups() {
   return useMode().simple ? null : <SavedSetupsFull />;
 }
+/**
+ * Saved setups are off for now (my brother, hub 1b9d6fa1: "clunky when switching between multiple literatures,
+ * versions, texts"); only "Reset to default" shows. Setups already saved stay in settings, so turning this back on
+ * brings them back.
+ */
+export const SETUPS_ON = false;
 function SavedSetupsFull() {
   const s = useSettings();
   const { ref, versions, setVersions } = useReaderState();
@@ -485,6 +491,17 @@ function SavedSetupsFull() {
     });
     setVersions(DEFAULT_VERSIONS[ref.work] ?? versionsForWork(ref.work).slice(0, 1).map((v) => v.id));
   };
+  if (!SETUPS_ON)
+    return (
+      <button
+        type="button"
+        onClick={reset}
+        className="min-h-10 w-full rounded-lg border border-line px-3 text-sm text-muted hover:border-faint hover:text-ink"
+        title="Default versions, text size, view, widths and colours (your highlights and notes stay)"
+      >
+        Reset the look to default
+      </button>
+    );
   return (
     <div className="space-y-2">
       <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Saved setups</h3>

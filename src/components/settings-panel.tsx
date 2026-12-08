@@ -49,7 +49,7 @@ import { MyScripturesControl } from "./my-scriptures";
 const TITLES: Record<SettingsSection, { title: string; hint: string }> = {
   reading: { title: "Reading", hint: "Text size, light or dark, colours, font and spacing" },
   display: { title: "Layout & display", hint: "Columns, width, alignment, reading levels, language colours" },
-  versions: { title: "Versions & languages", hint: "Which versions show, and saved setups" },
+  versions: { title: "Versions & languages", hint: "Which versions show" },
   mode: { title: "Mode", hint: "Simple or Advanced, and what the app opens on" },
   scriptures: { title: "My scriptures", hint: "Which traditions show in the menu and on Home" },
   privacy: { title: "Privacy", hint: "Private mode: nothing leaves this device" },

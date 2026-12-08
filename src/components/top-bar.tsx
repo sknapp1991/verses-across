@@ -8,7 +8,7 @@ import { ReadTogether } from "./read-together";
 import { isShowing, openSettings, togglePanel, useUi, type PanelId } from "@/lib/ui-store";
 import { useSettings } from "@/lib/settings";
 import { openSearch } from "./search-store";
-import { ChapterSwipeControl, ColoursControl, ModeControl, PrivacyControl, SavedSetups, VersionChooser, ZoomControl } from "./controls";
+import { ChapterSwipeControl, ColoursControl, ModeControl, PrivacyControl, SavedSetups, SETUPS_ON, VersionChooser, ZoomControl } from "./controls";
 import { ADV, SIMPLE, useMode } from "@/lib/mode";
 import { useReaderState } from "./use-reader-state";
 import { AiButton } from "./ai-button";
@@ -146,7 +146,7 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
         <Divider />
         <Group label="More">
           {/* (light / dark: now in Display options → Colours, hub e3012803) */}
-          <TopPopover label="Display options" title={SITE_SIDE === "library" ? "Saved setups, swiping, offline and more" : "Saved setups, words of Jesus in red, swiping, offline and more"} icon={<SlidersIcon />}>
+          <TopPopover label="Display options" title={SITE_SIDE === "library" ? "Colours, zoom, swiping, offline and more" : "Colours, zoom, words of Jesus in red, swiping, offline and more"} icon={<SlidersIcon />}>
             {(close) => (
             <>
             <ModeControl />
@@ -188,7 +188,7 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
 }
 
 function SetupsHint() {
-  return useMode().simple ? null : <p className="px-2 text-xs text-faint">Saved setups (your favourite sets of versions) are in Display options.</p>;
+  return useMode().simple || !SETUPS_ON ? null : <p className="px-2 text-xs text-faint">Saved setups (your favourite sets of versions) are in Display options.</p>;
 }
 
 /**
