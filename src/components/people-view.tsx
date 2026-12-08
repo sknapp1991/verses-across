@@ -15,7 +15,7 @@ import { readHref } from "@/lib/catalog";
 import { DEPTH_LABEL } from "@/lib/articles";
 import { PEOPLE_PATH } from "@/lib/private-lab";
 import { PEOPLE } from "@/lib/people-data";
-import { datesLine, eraDetail, filterPeople, KIND_LABEL, KINDS, nameKey, sortPeople, sortYear, SORTS, type PeopleSort, type Person, type PersonKind, type PersonMention } from "@/lib/people";
+import { datesLine, eraDetail, filterPeople, KIND_LABEL, KIND_TONE, KINDS, nameKey, sortPeople, sortYear, SORTS, type PeopleSort, type Person, type PersonKind, type PersonMention } from "@/lib/people";
 import { LabTopBar } from "./lab-top-bar";
 
 const field = "min-h-11 w-full rounded-xl border border-line bg-paper px-3 text-ink";
@@ -24,17 +24,6 @@ const STORE_KEY = "lab-people-v1";
 const profileHref = (p: Person) => `${PEOPLE_PATH}/${p.slug}`;
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
 
-/** The soft card colour for each kind (light and dark), for the initial card and the kind tag. */
-const KIND_TONE: Record<PersonKind | "none", string> = {
-  person: "bg-[#eaf0f7] text-[#2c3e55] dark:bg-[#272c31] dark:text-[#c9d6e6]",
-  deity: "bg-[#fbedd8] text-[#6b4307] dark:bg-[#38280a] dark:text-[#f3d29b]",
-  spirit: "bg-[#f1ecff] text-[#4a3780] dark:bg-[#2e2641] dark:text-[#d7cbff]",
-  creature: "bg-[#ddf6e9] text-[#165a3e] dark:bg-[#103324] dark:text-[#a6e6c7]",
-  legendary: "bg-[#ffe9eb] text-[#7d2236] dark:bg-[#412025] dark:text-[#f5bcc6]",
-  group: "bg-[#def3ff] text-[#16506e] dark:bg-[#0b2f40] dark:text-[#a9dcf5]",
-  "place-thing": "bg-[#eaf3dc] text-[#435a17] dark:bg-[#263012] dark:text-[#cfe3a6]",
-  none: "bg-panel text-muted",
-};
 const tone = (p: Person) => KIND_TONE[p.bio?.kind ?? "none"] ?? KIND_TONE.none;
 const initial = (p: Person) => nameKey(p).charAt(0).toUpperCase();
 

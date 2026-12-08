@@ -1117,6 +1117,11 @@ html:not([data-notes="hidden"]) .version-note-hidden {
   background: linear-gradient(180deg, transparent 30%, var(--paper) 100%);
 }
 .trad-rule { height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--tc, var(--accent)), transparent); }
+/* Ask AI's profile window (profile-window.tsx, hub 1e7e3859): a bottom sheet that slides up on a phone, a window that
+   settles in on larger screens; its header band is a .trad-hero. */
+.profile-win { animation: levelup-in 180ms ease-out; }
+@media (max-width: 639.98px) { .profile-win { animation: sheet-in 220ms ease-out; } }
+@media (prefers-reduced-motion: reduce) { .profile-win { animation: none; } }
 /* Christianity: a row of pointed (Gothic) arches */
 .trad-landing[data-trad="christianity"] { --trad-pattern-size: 40px 48px; --trad-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='48'%3E%3Cpath d='M5 48V26Q5 8 20 3Q35 8 35 26V48M12 48V30Q12 18 20 14Q28 18 28 30V48' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E"); }
 /* Judaism: courses of dressed stone, with an olive sprig */

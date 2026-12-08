@@ -40,6 +40,17 @@ export const KIND_LABEL: Record<PersonKind, string> = {
   group: "Group",
   "place-thing": "Place or thing",
 };
+/** The soft card colour for each kind (light and dark), for the initial card and the kind tag. */
+export const KIND_TONE: Record<PersonKind | "none", string> = {
+  person: "bg-[#eaf0f7] text-[#2c3e55] dark:bg-[#272c31] dark:text-[#c9d6e6]",
+  deity: "bg-[#fbedd8] text-[#6b4307] dark:bg-[#38280a] dark:text-[#f3d29b]",
+  spirit: "bg-[#f1ecff] text-[#4a3780] dark:bg-[#2e2641] dark:text-[#d7cbff]",
+  creature: "bg-[#ddf6e9] text-[#165a3e] dark:bg-[#103324] dark:text-[#a6e6c7]",
+  legendary: "bg-[#ffe9eb] text-[#7d2236] dark:bg-[#412025] dark:text-[#f5bcc6]",
+  group: "bg-[#def3ff] text-[#16506e] dark:bg-[#0b2f40] dark:text-[#a9dcf5]",
+  "place-thing": "bg-[#eaf3dc] text-[#435a17] dark:bg-[#263012] dark:text-[#cfe3a6]",
+  none: "bg-panel text-muted",
+};
 /**
  * Our own bio, written for the site (data/people/bios-*.json, keyed by the exact name). Years are numbers (negative
  * for BCE) or short text ("c. 470 BCE", "5th century BCE"); null or missing when unknown. `circa`: true for both

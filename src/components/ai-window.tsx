@@ -46,7 +46,7 @@ import { RefLink } from "./ref-link";
 import { EntityLink } from "./entity-link";
 import { openProfileWindow, ProfileWindowHost } from "./profile-window";
 import { useProfileIndex } from "./founder-gate";
-import { claim, entityProfile, firstMentions, newLinker, type ProfileIndex, type ProfileLinker } from "@/lib/profile-match";
+import { claim, entityProfile, firstMentions, newLinker, type ProfileIndex, type ProfileLinker, type ProfileTarget } from "@/lib/profile-match";
 import Link from "next/link";
 import { ENTITY, stripEntities } from "@/lib/entities";
 
@@ -684,7 +684,7 @@ const Rich = memo(function Rich({ text: raw, preferWork, profiles }: { text: str
       <p key="profiles" className="flex flex-wrap items-center gap-1.5 pt-1 text-xs print:hidden">
         <span className="font-semibold uppercase tracking-wide text-faint">Profiles</span>
         {L.order.map((k) => (
-          <Link key={k} href={L.idx.targets[k].href} onClick={(e) => openProfileWindow(e, L.idx.targets[k].href, L.idx.targets[k].name)} className="rounded-full border border-line bg-raised px-2.5 py-0.5 text-ink hover:border-accent hover:text-accent">
+          <Link key={k} href={L.idx.targets[k].href} onClick={(e) => openProfileWindow(e, L.idx.targets[k])} className="rounded-full border border-line bg-raised px-2.5 py-0.5 text-ink hover:border-accent hover:text-accent">
             {L.idx.targets[k].name}
           </Link>
         ))}
@@ -696,8 +696,8 @@ const Rich = memo(function Rich({ text: raw, preferWork, profiles }: { text: str
 /** A name with a profile (founders only while private): in orange, and like the blue names it opens a short card
  * (hub 5989b768), with "Their profile" at its foot. The card is not printed, so a founder's printout or PDF never
  * carries the private lab's address. */
-function ProfileLink({ href, name, text, context }: { href: string; name: string; text: string; context: string }) {
-  return <EntityLink title={name} text={text} context={context} profile={href} accent />;
+function ProfileLink({ target, text, context }: { target: ProfileTarget; text: string; context: string }) {
+  return <EntityLink title={target.name} text={text} context={context} profile={target} accent />;
 }
 
 /** **bold**, *emphasis* in italics, Hebrew / Greek words tappable (a word card), and scripture references as links. */
@@ -748,7 +748,7 @@ function withEntities(s: string, preferWork?: string, L?: ProfileLinker, pre = "
       out.push(<Fragment key={`t${last}`}>{withWords(s.slice(last, m.index), preferWork, L, pre + stripEntities(s.slice(0, last)), stripEntities(s.slice(m.index)) + post)}</Fragment>);
     // a marked name with a profile keeps its Wikipedia card, and the card links the profile (first mention only)
     const pk = L ? entityProfile(L.idx, m[1].trim(), (m[2] ?? m[1]).trim(), L.ctx) : null;
-    const profile = L && pk && claim(L, pk) ? L.idx.targets[pk].href : undefined;
+    const profile = L && pk && claim(L, pk) ? L.idx.targets[pk] : undefined;
     out.push(<EntityLink key={`e${m.index}`} title={m[1].trim()} text={(m[2] ?? m[1]).trim()} context={stripEntities(s).slice(0, 400)} profile={profile} />);
     last = m.index! + m[0].length;
   }
@@ -786,10 +786,9 @@ function withWords(s: string, preferWork?: string, L?: ProfileLinker, pre = "", 
   if (L) {
     const taken = pieces.slice();
     for (const h of firstMentions(L, s, (a, b) => taken.some((p) => a < p.end && b > p.start), pre, post)) {
-      const href = L.idx.targets[h.key].href;
+      const target = L.idx.targets[h.key];
       const shown = s.slice(h.start, h.end);
-      const name = L.idx.targets[h.key].name;
-      pieces.push({ start: h.start, end: h.end, node: (k) => <ProfileLink key={k} href={href} name={name} text={shown} context={stripEntities(s).slice(0, 400)} /> });
+      pieces.push({ start: h.start, end: h.end, node: (k) => <ProfileLink key={k} target={target} text={shown} context={stripEntities(s).slice(0, 400)} /> });
     }
   }
   pieces.sort((x, y) => x.start - y.start);

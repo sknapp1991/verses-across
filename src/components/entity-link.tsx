@@ -7,7 +7,8 @@
  * The card is put on document.body (a portal), not inside the answer's paragraph or list item.
  * No Wikipedia article (or only a list of people with that name, like "Valentinus"): a short summary from our own AI,
  * written for the sentence the name is in, labelled as such (the brother's follow-up on the ticket).
- * `profile`: the name's own profile on the site (hub 65500de8), a link at the foot of the card; ai-window.tsx passes
+ * `profile`: the name's own profile on the site (hub 65500de8), a link at the foot of the card that opens it in the
+ * profile window (profile-window.tsx, hub 1e7e3859); ai-window.tsx passes
  * it only on a founder's device while the profiles are private. `accent`: drawn in the site's orange, for a name the
  * answer links to its profile (hub 5989b768: the orange names open the same card, with the profile link at its foot).
  */
@@ -16,6 +17,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useMediaQuery } from "@/lib/settings";
 import { ENTITY } from "@/lib/entities";
+import type { ProfileTarget } from "@/lib/profile-match";
 import { openProfileWindow } from "./profile-window";
 
 type Summary = { title: string; description?: string; extract: string; image?: string; url: string; ai?: boolean } | null;
@@ -83,7 +85,7 @@ let closeOpen: (() => void) | null = null;
 
 type Pos = { left: number; top?: number; bottom?: number; max: number };
 
-export function EntityLink({ title, text, context = "", profile, accent }: { title: string; text: string; context?: string; profile?: string; accent?: boolean }) {
+export function EntityLink({ title, text, context = "", profile, accent }: { title: string; text: string; context?: string; profile?: ProfileTarget; accent?: boolean }) {
   const touch = useMediaQuery("(hover: none)", false);
   const [pos, setPos] = useState<Pos | null>(null);
   const [data, setData] = useState<Summary | undefined>(undefined);
@@ -220,10 +222,11 @@ export function EntityLink({ title, text, context = "", profile, accent }: { tit
             {profile && (
               <p className="mt-1.5 shrink-0 text-xs">
                 <Link
-                  href={profile}
+                  href={profile.href}
                   onClick={(e) => {
                     hide();
-                    openProfileWindow(e, profile, data?.title ?? text);
+                    // focus comes back to the name (the card closes as the window opens)
+                    openProfileWindow(e, profile, link.current);
                   }}
                   className="font-medium text-accent underline underline-offset-2">
                   Their profile →

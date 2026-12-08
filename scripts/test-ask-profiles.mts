@@ -10,7 +10,9 @@
  * - review fixes: "Ibn Ezra", "Moses ben Maimon", "1 Samuel" (a book), Saul in Acts 7-8, Antipas of Pergamum, Jeroboam
  *   II, Aquila the translator, Lydia the kingdom, Judas the Galilean, "**Thomas** Aquinas", "Al-Khidr"; links print
  *   as plain text; answer pieces keyed by position;
- * - old Safari: no lookbehind in the matcher or the index.
+ * - the profile window (hub 1e7e3859): drawn by the window itself (no iframe), print-hidden, its data loaded with
+ *   import() only once it opens, no static import of the lab, the people or the characters;
+ * - old Safari: no lookbehind in the matcher, the index or the window.
  *
  *   npx tsx scripts/test-ask-profiles.mts
  */
@@ -207,7 +209,7 @@ ok(ent.includes("{profile && ("), "a marked name's card shows a profile link onl
   const pl = win.slice(win.indexOf("function ProfileLink"), win.indexOf("function inlineRich"));
   // (hub 5989b768) the orange name is the same card button as the blue names: no address of its own in the page,
   // only the text; the profile link sits in the card, and the card is never printed
-  ok(/<EntityLink [^>]*profile=\{href\}[^>]*accent/.test(pl) && !/<Link\b/.test(pl), "a profile name opens the card (no link of its own)");
+  ok(/<EntityLink [^>]*profile=\{target\}[^>]*accent/.test(pl) && !/<Link\b/.test(pl), "a profile name opens the card (no link of its own)");
   ok(/role="dialog"[\s\S]{0,600}className="[^"]*\bprint:hidden\b/.test(ent), "and the card, with the profile link, is hidden in print");
   ok(/<p key="profiles" className="[^"]*\bprint:hidden\b/.test(win), "the Profiles row is hidden in print");
 }
@@ -223,7 +225,7 @@ const staticImports = (src: string) =>
     .filter((l) => /^import\b/.test(l) || /^\s*} from /.test(l))
     .join("\n");
 const PRIVATE = /["'](@\/lib\/|\.\.?\/(lib\/)?)(private-lab|people-data|characters|character-mentions|profile-index|people)["']/;
-for (const f of ["src/components/ai-window.tsx", "src/components/founder-gate.tsx", "src/components/entity-link.tsx", "src/lib/profile-match.ts"]) {
+for (const f of ["src/components/ai-window.tsx", "src/components/founder-gate.tsx", "src/components/entity-link.tsx", "src/lib/profile-match.ts", "src/components/profile-window.tsx"]) {
   const src = read(f);
   ok(!PRIVATE.test(staticImports(src)), `${f}: no static import of the lab, people, characters or the index`);
   ok(!src.includes(PRIVATE_LAB_SEGMENT), `${f}: doesn't name the lab's address`);
@@ -236,8 +238,30 @@ for (const f of walk("src")) {
   ok(!/["'](@\/lib\/|\.\.?\/(lib\/)?)profile-index["']/.test(staticImports(read(f))), `${f}: doesn't import profile-index statically`);
 }
 
+// --- the profile window (hub 1e7e3859): a real window, not a frame of the lab page; its data loads only once it opens
+{
+  const pw = read("src/components/profile-window.tsx");
+  const body = read("src/components/profile-window-body.tsx");
+  ok(!/<iframe\b/i.test(pw) && !/<iframe\b/i.test(body), "no iframe of the lab page: the window draws the profile itself");
+  ok(/className="[^"]*\bfixed inset-0\b[^"]*\bprint:hidden\b/.test(pw), "the window (and its lab link) is hidden in print");
+  ok(/role="dialog"[^>]*aria-modal="true"/.test(pw), "a modal dialog");
+  ok(pw.includes('import("./profile-window-body")') && pw.includes("if (!opened || Body) return;"), "the people and character data load with import() only once a window opens");
+  ok(!/^import (?!type )[^;]*profile-window-body/m.test(pw), "profile-window.tsx imports the body only as a type");
+  ok(win.includes("{profiles && <ProfileWindowHost />}"), "the host mounts only with the founder-only names");
+  ok(!body.includes("private-lab") && !body.includes(PRIVATE_LAB_SEGMENT), "the body names no lab address (the caller hands it in)");
+  ok(!/useSyncExternalStore|window\.self !== window\.top/.test(read("src/components/lab-top-bar.tsx")), "the lab top bar no longer checks for a frame");
+  for (const f of walk("src"))
+    if (f !== "src/components/profile-window.tsx" && f !== "src/components/profile-window-body.tsx")
+      ok(!/profile-window-body/.test(staticImports(read(f))) && !read(f).includes('import("./profile-window-body")'), `${f}: doesn't load the profile window's body`);
+  ok(win.includes("openProfileWindow(e, L.idx.targets[k])"), "the Profiles row opens the window with its whole target");
+  ok(ent.includes("openProfileWindow(e, profile, link.current)"), "a name's card opens the window with its target, focus back to the name");
+  ok(!/[–—]/.test(pw), "profile-window.tsx: no en or em dashes");
+  const texts: string[] = [...(body.match(/>[^<>{}]*</g) ?? []), ...(body.match(/"[^"\n]*"/g) ?? [])];
+  ok(!texts.some((x) => /[–—]/.test(x)), "profile-window-body.tsx: no en or em dashes in its text");
+}
+
 // --- old Safari
-for (const f of ["src/lib/profile-match.ts", "src/lib/profile-index.ts"]) ok(!/\(\?<[=!]/.test(read(f)), `${f}: no lookbehind`);
+for (const f of ["src/lib/profile-match.ts", "src/lib/profile-index.ts", "src/components/profile-window.tsx", "src/components/profile-window-body.tsx"]) ok(!/\(\?<[=!]/.test(read(f)), `${f}: no lookbehind`);
 
 console.log(`${report.profiles} profiles, ${report.names} names indexed; left out alone: ${AMBIGUOUS.join(", ")}`);
 console.log(fails ? `${fails} of ${checks} checks failed` : `all ${checks} checks passed`);
