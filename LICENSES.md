@@ -470,6 +470,18 @@ Sacred-texts.com now turns automated downloads away, so these come from Project 
   page images; their footnotes and Nutriment's running paraphrase are left out. Corrections to both sources (18 to the
   Perseus text, mostly lost dashes; 27 to the OCR) are listed in the script. Chapter = work (7); verse = Jones's
   numbered chapter, or a paragraph in the Epidemics. The introductions, appendix and Greek text are not included.
+- **Callimachus, Lycophron, Aratus** (`scripts/import-mair.ts`, added Dec 8 2026; Verses Across, Greek & Roman ›
+  Later Greek Poets & Mythographers) — A. W. Mair (Callimachus' Hymns and Epigrams; Lycophron's Alexandra) and
+  G. R. Mair (Aratus' Phaenomena), Loeb Classical Library (London: Heinemann, 1921; public domain in the US). English
+  translation only, from the archive.org scan callimachuslycop00calluoft: the scan's OCR text layer read by position
+  on the page, line-break hyphens rejoined and note marks removed by rule, OCR slips corrected from a table of fixes
+  checked against the page images. The whole output is aligned by script with the scan's OCR to make sure no line of
+  the English was dropped; checked by script and spot-checked, not proofread in full; a few real-word OCR slips may
+  remain. Alexandra and Phaenomena paragraphs carry the Greek line number they begin at, worked
+  out from the facing Greek pages (possibly off by one in a few stretches). Chapters: the six hymns and the epigrams
+  (64, numbered in order); Alexandra and Phaenomena in spans of about 100–150 lines. The Greek, introductions,
+  Callimachus' fragments, the index and the translators' notes (mixed with the Greek apparatus on the page) are left
+  out.
 - **The Quran in Spanish** — Julio Cortés, from the Tanzil Project's translations, which allow
   non-commercial use with credit.
 

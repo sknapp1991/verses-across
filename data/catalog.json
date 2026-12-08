@@ -105,6 +105,9 @@
     { "id": "astronomica", "name": "Manilius, Astronomica", "versification": "astronomica" },
     { "id": "ptolemy-catalogue", "name": "Ptolemy's Catalogue of Stars", "versification": "ptolemy-catalogue" },
     { "id": "hippocrates", "name": "Hippocrates", "versification": "hippocrates" },
+    { "id": "callimachus", "name": "Callimachus, Hymns and Epigrams", "versification": "callimachus" },
+    { "id": "alexandra", "name": "Lycophron, Alexandra", "versification": "alexandra" },
+    { "id": "phaenomena", "name": "Aratus, Phaenomena", "versification": "phaenomena" },
     { "id": "contes-et-legendes", "name": "Contes et légendes", "versification": "contes-et-legendes" },
     { "id": "seneca-morals", "name": "Seneca's Morals", "versification": "seneca-morals" },
     { "id": "montaigne", "name": "Essays of Montaigne", "versification": "montaigne" },
@@ -1698,6 +1701,54 @@
       "sourceUrl": "https://archive.org/details/hippocrates01hippuoft",
       "licensed": false,
       "versification": "hippocrates"
+    },
+    {
+      "id": "mair-call",
+      "work": "callimachus",
+      "abbr": "Mair",
+      "name": "Callimachus, Hymns and Epigrams (A. W. Mair, 1921)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1921,
+      "translator": "A. W. Mair",
+      "license": "Public Domain in the US",
+      "attribution": "Callimachus, Hymns and Epigrams, translated by A. W. Mair (Loeb Classical Library, London: Heinemann, 1921), public domain in the US; English only, from the archive.org scan callimachuslycop00calluoft, the scan's OCR read by position and corrected from a fix list checked against the page images (not proofread in full). The translators' notes are left out. The fragments are not included.",
+      "sourceUrl": "https://archive.org/details/callimachuslycop00calluoft",
+      "licensed": false,
+      "versification": "callimachus"
+    },
+    {
+      "id": "mair-lyc",
+      "work": "alexandra",
+      "abbr": "Mair",
+      "name": "Lycophron, Alexandra (A. W. Mair, 1921)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1921,
+      "translator": "A. W. Mair",
+      "license": "Public Domain in the US",
+      "attribution": "Lycophron, Alexandra, translated by A. W. Mair (Loeb Classical Library, London: Heinemann, 1921), public domain in the US; English only, from the archive.org scan callimachuslycop00calluoft, the scan's OCR read by position and corrected from a fix list checked against the page images (not proofread in full). The translators' notes are left out. Paragraphs are labelled with the Greek line they begin at, read from the facing Greek pages.",
+      "sourceUrl": "https://archive.org/details/callimachuslycop00calluoft",
+      "licensed": false,
+      "versification": "alexandra"
+    },
+    {
+      "id": "mair-ar",
+      "work": "phaenomena",
+      "abbr": "Mair",
+      "name": "Aratus, Phaenomena (G. R. Mair, 1921)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1921,
+      "translator": "G. R. Mair",
+      "license": "Public Domain in the US",
+      "attribution": "Aratus, Phaenomena, translated by G. R. Mair (Loeb Classical Library, London: Heinemann, 1921), public domain in the US; English only, from the archive.org scan callimachuslycop00calluoft, the scan's OCR read by position and corrected from a fix list checked against the page images (not proofread in full). The translators' notes are left out. Paragraphs are labelled with the Greek line they begin at, read from the facing Greek pages.",
+      "sourceUrl": "https://archive.org/details/callimachuslycop00calluoft",
+      "licensed": false,
+      "versification": "phaenomena"
     },
     {
       "id": "hills-cano",
@@ -4454,7 +4505,10 @@
           "layer": "scripture",
           "items": [
             { "id": "argonautica", "name": "Apollonius Rhodius, The Argonautica", "work": "argonautica", "chapters": 4, "chapterName": "Argonautica" },
-            { "id": "apollodorus", "name": "Apollodorus, The Library", "work": "apollodorus", "chapters": 40, "chapterName": "Library" }
+            { "id": "apollodorus", "name": "Apollodorus, The Library", "work": "apollodorus", "chapters": 40, "chapterName": "Library" },
+            { "id": "phaenomena", "name": "Aratus, Phaenomena", "work": "phaenomena", "chapters": 9, "chapterName": "Phaenomena" },
+            { "id": "callimachus", "name": "Callimachus, Hymns and Epigrams", "work": "callimachus", "chapters": 7, "chapterName": "Callimachus" },
+            { "id": "alexandra", "name": "Lycophron, Alexandra", "work": "alexandra", "chapters": 12, "chapterName": "Alexandra" }
           ]
         },
         {
