@@ -99,6 +99,9 @@
     { "id": "cuentos-y-leyendas", "name": "Cuentos y leyendas", "versification": "cuentos-y-leyendas" },
     { "id": "star-names", "name": "Star-Names and Their Meanings", "versification": "star-names" },
     { "id": "tetrabiblos", "name": "Tetrabiblos", "versification": "tetrabiblos" },
+    { "id": "argonautica", "name": "The Argonautica", "versification": "argonautica" },
+    { "id": "apollodorus", "name": "Apollodorus, The Library", "versification": "apollodorus" },
+    { "id": "pausanias", "name": "Pausanias, Description of Greece", "versification": "pausanias" },
     { "id": "contes-et-legendes", "name": "Contes et légendes", "versification": "contes-et-legendes" },
     { "id": "seneca-morals", "name": "Seneca's Morals", "versification": "seneca-morals" },
     { "id": "montaigne", "name": "Essays of Montaigne", "versification": "montaigne" },
@@ -1596,6 +1599,54 @@
       "sourceUrl": "https://archive.org/details/ptolemystetrabi00procgoog",
       "licensed": false,
       "versification": "tetrabiblos"
+    },
+    {
+      "id": "seaton-arg",
+      "work": "argonautica",
+      "abbr": "Seaton",
+      "name": "The Argonautica (R. C. Seaton, 1912)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1912,
+      "translator": "R. C. Seaton",
+      "license": "Public Domain",
+      "attribution": "Apollonius Rhodius, The Argonautica, translated by R. C. Seaton (Loeb Classical Library, London: Heinemann, 1912), public domain; Project Gutenberg #13977 (Distributed Proofreaders). Seaton's summaries and footnotes are kept.",
+      "sourceUrl": "https://www.gutenberg.org/ebooks/13977",
+      "licensed": false,
+      "versification": "argonautica"
+    },
+    {
+      "id": "frazer-apd",
+      "work": "apollodorus",
+      "abbr": "Frazer",
+      "name": "Apollodorus, The Library (J. G. Frazer, 1921)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1921,
+      "translator": "Sir James George Frazer",
+      "license": "Public Domain in the US (translation); Perseus encoding CC BY-SA 4.0",
+      "attribution": "Apollodorus, The Library and Epitome, translated by Sir James George Frazer (Loeb Classical Library, London: Heinemann, 1921), public domain in the US; text from the Perseus Digital Library (Tufts University, https://www.perseus.tufts.edu/), CC BY-SA 4.0. Frazer's notes are left out.",
+      "sourceUrl": "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0548",
+      "licensed": false,
+      "versification": "apollodorus"
+    },
+    {
+      "id": "jones-paus",
+      "work": "pausanias",
+      "abbr": "Jones",
+      "name": "Pausanias, Description of Greece I–V (W. H. S. Jones, 1918–1926)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1918,
+      "translator": "W. H. S. Jones (with H. A. Ormerod)",
+      "license": "Public Domain in the US (translation); Perseus encoding CC BY-SA 4.0",
+      "attribution": "Pausanias, Description of Greece, Books I–V, translated by W. H. S. Jones and H. A. Ormerod (Loeb Classical Library, London: Heinemann, vol. I 1918, vol. II 1926), public domain in the US; text from the Perseus Digital Library (Tufts University, https://www.perseus.tufts.edu/), CC BY-SA 4.0. Books VI–X (1933–1935 volumes) are not included yet; the notes are left out.",
+      "sourceUrl": "https://github.com/PerseusDL/canonical-greekLit/tree/master/data/tlg0525",
+      "licensed": false,
+      "versification": "pausanias"
     },
     {
       "id": "hills-cano",
@@ -4336,6 +4387,15 @@
           "items": [
             { "id": "metamorphoses", "name": "Metamorphoses (Books I–VII)", "work": "metamorphoses", "chapters": 7, "chapterName": "Metamorphoses" },
             { "id": "metamorphoses-2", "name": "Metamorphoses (Books VIII–XV)", "work": "metamorphoses", "chapters": 8, "chapterName": "Metamorphoses II" }
+          ]
+        },
+        {
+          "id": "mythographers",
+          "name": "Later Greek Poets & Mythographers",
+          "layer": "scripture",
+          "items": [
+            { "id": "argonautica", "name": "Apollonius Rhodius, The Argonautica", "work": "argonautica", "chapters": 4, "chapterName": "Argonautica" },
+            { "id": "apollodorus", "name": "Apollodorus, The Library", "work": "apollodorus", "chapters": 40, "chapterName": "Library" }
           ]
         },
         {

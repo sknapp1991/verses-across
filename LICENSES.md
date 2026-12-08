@@ -417,6 +417,25 @@ Sacred-texts.com now turns automated downloads away, so these come from Project 
   footnote marks run into table cells, and two table figures ("I" for 1; 269.5 for 259.5, which the column's sums
   require). Chapter = preface, chapters of Books I–IV and the four appendices (75); verse = paragraph. Not read line by
   line against the scan.
+- **The Argonautica** (`scripts/import-argonautica.ts`, added Dec 8 2026; Verses Across, Greek & Roman › Later Greek
+  Poets & Mythographers) — Apollonius Rhodius, translated by R. C. Seaton (Loeb Classical Library, London: Heinemann,
+  1912; public domain). Text from Project Gutenberg #13977, the Distributed Proofreaders' transcription of the Loeb
+  English. Chapter = one of the four books, with Seaton's summary as its note; verse = paragraph; his footnotes are
+  gathered at the end of each book. Introduction, bibliography, Stemma Medeae and index left out.
+- **Apollodorus, The Library** (`scripts/import-apollodorus.ts`, added Dec 8 2026; same shelf) — the Library and the
+  Epitome, translated by Sir James George Frazer (Loeb Classical Library, London: Heinemann, 1921; public domain in
+  the US). Text from the Perseus Digital Library's TEI edition (Tufts University, perseus.tufts.edu; PerseusDL/canonical-greekLit,
+  tlg0548.tlg001 and tlg002), **CC BY-SA 4.0**: the digital encoding is shared under the same licence, with credit
+  shown. Chapter = Frazer's chapters (Library I.1–III.16, Epitome 1–7; 40); verse = his numbered section. Frazer's
+  notes and Perseus's inline source references are left out; words he supplied are shown in ⟨ ⟩; a stray "0" and one prose
+  passage encoded as verse (Epitome 2.15) are corrected in the script.
+- **Pausanias, Description of Greece, Books I–V** (`scripts/import-pausanias.ts`, added Dec 8 2026; Library Across,
+  Non-fiction › Science) — translated by W. H. S. Jones and H. A. Ormerod (Loeb Classical Library, London: Heinemann,
+  vol. I 1918, vol. II 1926; public domain in the US). Text from the Perseus Digital Library's TEI edition
+  (tlg0525.tlg001), **CC BY-SA 4.0** as above. Chapter = Pausanias's chapters (171); verse = numbered section; notes
+  and inline source references left out; where Perseus marks an editor's correction, only the corrected reading is
+  shown; three typing slips in the Perseus file are corrected in the script ("0" for "O", "bout", "kilIer"). Books VI–X come from vols. III–IV (1933, 1935), which are not clearly public domain yet, so they are
+  not included.
 - **The Quran in Spanish** — Julio Cortés, from the Tanzil Project's translations, which allow
   non-commercial use with credit.
 
