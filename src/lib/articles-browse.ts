@@ -1,6 +1,6 @@
 /**
  * The /articles landing page's state, kept out of the component so it can be tested (scripts/test-articles.mts):
- * the filters, the ten volumes' buttons (my brother's ask, Dec 2: show what you are hovering and what is chosen) and
+ * the filters, choosing a volume, the order and the ox-plough grid (Articles v3), and
  * the depth links on each card (Short / Medium / Extensive open the article at that depth).
  */
 import { DEPTH_LABEL, DEPTHS, volumeName, type ArticleSummary, type Depth } from "./articles";
@@ -25,18 +25,6 @@ export function filterArticles(articles: ArticleSummary[], f: ArticleFilters) {
 
 /** Clicking a volume: choose it, or (when it is already the one shown) go back to all. */
 export const toggleVolume = (current: number, n: number) => (current === n ? 0 : n);
-
-/** A volume button's words: its count (or "Coming soon"), the hover/tooltip line, and whether it has nothing yet. */
-export function volumeStatus(v: { n: number; name: string }, count: number, current: number) {
-  const empty = count === 0;
-  const countLabel = empty ? "Coming soon" : `${count} article${count === 1 ? "" : "s"}`;
-  const selected = current === v.n;
-  const hint = empty ? `${v.name}: no articles yet, coming soon` : selected ? `Showing ${v.name} (${countLabel}). Choose again to show all` : `Show ${v.name} (${countLabel})`;
-  return { empty, selected, countLabel, hint };
-}
-
-/** The "Showing: Volume 1 · Pillars of the Soul" line above the list. */
-export const showingLabel = (vol: number) => `Volume ${vol} · ${volumeName(vol)}`;
 
 /**
  * A depth's own address. The article page reads ?depth= (article-reader.tsx pickDepth) and its canonical stays the
@@ -78,3 +66,63 @@ export function firstDepth(have: Depth[], asked: Depth | null, saved: string | n
   if (saved && have.includes(saved as Depth)) return saved as Depth;
   return have.includes("medium") ? "medium" : have[0];
 }
+
+/* ---------- Articles v3 (hub b7f7ef6bd6e44c97): newest first, other orders, and the ox-plough grid ---------- */
+
+/** The list's order: newest first (the publish day), or grouped by volume or by tradition. */
+export type ArticleSort = "newest" | "volume" | "tradition";
+export const SORTS: { id: ArticleSort; label: string }[] = [
+  { id: "newest", label: "Newest first" },
+  { id: "volume", label: "By volume" },
+  { id: "tradition", label: "By tradition" },
+];
+
+/** Newest first by publish day (an empty day, in review, sorts last); then by title. */
+export const byNewest = <T extends Pick<ArticleSummary, "date" | "title">>(list: T[]) =>
+  [...list].sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title));
+
+/** The newest published article (the big feature at the top), if any. */
+export const newestPublished = (list: ArticleSummary[]) => byNewest(list.filter((a) => a.status === "published" && a.date))[0];
+
+export type ArticleGroup = { key: string; label: string; note?: string; items: ArticleSummary[] };
+
+/**
+ * The list in its chosen order: one group (newest first), or a group per volume (in volume order, with its scope)
+ * or per tradition (an article under its first tradition, so no card shows twice), newest first inside each.
+ */
+export function groupArticles(list: ArticleSummary[], sort: ArticleSort, volumes: { n: number; name: string; scope: string }[]): ArticleGroup[] {
+  const sorted = byNewest(list);
+  if (sort === "newest") return sorted.length ? [{ key: "all", label: "All articles", items: sorted }] : [];
+  const groups = new Map<string, ArticleGroup>();
+  for (const a of sorted) {
+    const key = sort === "volume" ? String(a.volume) : a.traditions[0] ?? "Other";
+    let g = groups.get(key);
+    if (!g) {
+      const v = volumes.find((x) => x.n === a.volume);
+      g = sort === "volume" ? { key, label: v?.name ?? volumeName(a.volume), note: v?.scope, items: [] } : { key, label: key, items: [] };
+      groups.set(key, g);
+    }
+    g.items.push(a);
+  }
+  const out = [...groups.values()];
+  return sort === "volume" ? out.sort((a, b) => Number(a.key) - Number(b.key)) : out.sort((a, b) => a.label.localeCompare(b.label));
+}
+
+/**
+ * Where the i-th article (0 = newest) sits in a grid of `cols` columns laid out as the ox ploughs (boustrophedon, my
+ * brother's idea): row 1 left to right, row 2 right to left, and so on. 1-based grid row and column. The page keeps
+ * the newest-first order in the HTML (screen readers, tab order) and places each card with these.
+ */
+export function plowCell(i: number, cols: number) {
+  const c = Math.max(1, Math.floor(cols));
+  const row = Math.floor(i / c);
+  const at = i % c;
+  return { row: row + 1, col: (row % 2 ? c - 1 - at : at) + 1 };
+}
+
+/** The grid's column counts and the widths they start at (articles-landing.tsx's classes: 1, sm: 2, lg: 3). */
+export const PLOW_COLUMNS = [
+  { cols: 1, minPx: 0 },
+  { cols: 2, minPx: 640 },
+  { cols: 3, minPx: 1024 },
+];

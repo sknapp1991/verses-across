@@ -26,6 +26,11 @@
   "date": "2026-12-18",
   "summary": "A tree joins the three levels of the world: roots in the dark below, a trunk in our middle world, branches in the sky. Eden's tree of life and Revelation's healing leaves, the Norse ash Yggdrasil, the tree of the Buddha's awakening, the Gita's tree with its roots above, the Kabbalistic tree of the sefirot, the Maya ceiba and the cross read as a tree.",
   "aiNote": "Rough draft for review: drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture is quoted from the public-domain translations on this site (King James Version, Bellows's Poetic Edda, Anderson's Prose Edda, Besant's Bhagavad Gita, Max Müller's Upanishads, Griffith's Rig Veda, Spence's Popol Vuh, the Ante-Nicene Fathers) and from Bhikkhu Sujato's Udana. Links drawn between traditions are the essay's reading, not claims that one borrowed from another.",
+  "cover": {
+   "src": "/article-img/world-tree/edens-two-trees.webp",
+   "alt": "Two great trees in a morning garden, one with golden fruit and one with red, a river flowing between them.",
+   "caption": "The two trees of Genesis 2:9 in the midst of the garden: the tree of life and the tree of knowledge."
+  },
   "depths": {
    "short": {
     "words": 500,
@@ -72,6 +77,11 @@
   "date": "2026-12-16",
   "summary": "The snake bites, and the snake heals. Eden's crafty serpent, the bronze serpent Moses lifted up, the nagas who shelter the Buddha and carry the world, Apophis and Jormungandr in the deep, Quetzalcoatl the feathered serpent, the ouroboros and the healer's staff: why one animal stands for poison and cure, chaos and wisdom.",
   "aiNote": "Rough draft for review: drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture is quoted from the public-domain translations on this site (King James Version, Pickthall's Qur'an, Besant's Bhagavad Gita, Renouf's Book of the Dead, Anderson's Prose Edda, Wilson's Vishnu Purana, Ganguli's Mahabharata, Spence's Popol Vuh, Thompson's Epic of Gilgamesh, Townsend's Aesop) and from Bhikkhu Sujato's Udana and Joshua Kulp's Mishnah. Links drawn between traditions are the essay's reading, not claims that one borrowed from another.",
+  "cover": {
+   "src": "/article-img/serpent/bronze-serpent-on-pole.webp",
+   "alt": "A bronze serpent on a tall pole raised over a desert camp at sunset.",
+   "caption": "Moses' bronze serpent raised on a pole in Numbers 21, where the image of the wound becomes the cure."
+  },
   "depths": {
    "short": {
     "words": 513,
@@ -111,6 +121,11 @@
   "summary": "Genesis tells of one choice: the fruit of knowledge, then exile. What if Adam and Eve had eaten only from the tree of life? Or from life first, then knowledge? Or knowledge first, and life afterward? Three thought experiments, with parables.",
   "aiNote": "Rough draft for review: the Verses Across team's own essay, edited and fact-checked with AI. The three scenarios, proverbs and parables are the essay's own imaginative reflections, not traditional texts. Scripture is quoted from the King James Version on this site.",
   "modified": "2026-12-09",
+  "cover": {
+   "src": "/article-img/eden-what-if/three-paths-tree.webp",
+   "alt": "One great tree dividing into three branches: a still golden garden, a dark storm, and a branch in blossom and fruit at dawn",
+   "caption": "The three paths as one tree: the still garden, the storm, the blossoming branch."
+  },
   "depths": {
    "short": {
     "words": 610,
@@ -146,6 +161,11 @@
   "summary": "We treat time as a commodity on a clock. The Astronomical Book of Enoch, the old base-12 and base-60 numbers, the patterns of 3, 7 and 12, music, and the evening-first day of Genesis all point to time as something living, and to ways of getting that rhythm back.",
   "aiNote": "Rough draft for review: the Verses Across team's own essay, edited and fact-checked with AI. 1 Enoch is quoted from R. H. Charles's public-domain translation on this site, and the Bible from the King James Version. The number symbolism is the essay's own reflection, not a scientific claim.",
   "modified": "2026-12-09",
+  "cover": {
+   "src": "/article-img/sanctity-of-rhythm/gates-of-the-sun.webp",
+   "alt": "A row of great stone gateways on the horizon with the sun rising through one of them.",
+   "caption": "The sun rising through one of Enoch's gates, the portals of 1 Enoch 72 that mark the seasons."
+  },
   "depths": {
    "medium": {
     "words": 2574,
@@ -180,6 +200,11 @@
   "summary": "In 1 Enoch 8 fallen angels teach humanity metalwork, cosmetics, herb-lore and star-lore, and the world is corrupted. Read as an allegory of human ages, from the forge to the algorithm, with parallels from Greece, Mesopotamia, Genesis and India.",
   "aiNote": "Rough draft for review: the Verses Across team's own essay, edited and fact-checked with AI. 1 Enoch is quoted from R. H. Charles's public-domain translation on this site, and Genesis from the King James Version. The Watcher-to-age mapping is the essay's interpretation, not the text's.",
   "modified": "2026-12-09",
+  "cover": {
+   "src": "/article-img/enoch-8/watchers-workbench.webp",
+   "alt": "An ancient forge-lit workbench with bronze blades, gemstones, dried herbs and a star-marked clay tablet.",
+   "caption": "Blades, gems, herbs and a star tablet: the forbidden arts the Watchers teach humankind in 1 Enoch 8."
+  },
   "depths": {
    "medium": {
     "words": 1631,
@@ -211,6 +236,11 @@
   "summary": "On its surface T2 is a chase film: two machines from the future, one sent to kill a boy and one sent to protect him. Underneath, it borrows the Bible's biggest pictures: the end of the world, a prophet nobody believes, a saviour, a deceiver, and a sacrifice that changes the ending. Cameron has not presented the film as a religious one, so most of what follows is a reading of the film, the kind critics and viewers have often made, set beside the verses it echoes.",
   "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
   "modified": "2026-12-09",
+  "cover": {
+   "src": "/article-img/pop-t2/darkened-sun-over-wheat.webp",
+   "alt": "A wheat field under a darkened sun ringed with fire and a low red moon.",
+   "caption": "A darkened sun and a red moon over wheat: the prophets' day of the LORD behind the name Judgment Day."
+  },
   "depths": {
    "medium": {
     "words": 1606,
@@ -243,6 +273,11 @@
   "summary": "A sculptor in a dark room carves a perfect horse without ever having seen one: the way machines learn. Adam looks at the animals and names them: the way the scriptures describe human knowing. What the difference means in an age of AI.",
   "aiNote": "From the Verses Across team's own essay, arranged into three lengths with AI and checked by the team. Scripture is quoted from the public-domain translations on this site (King James Version, Pickthall's Qur'an).",
   "modified": "2026-12-09",
+  "cover": {
+   "src": "/article-img/blind-sculptor/dark-room-marble-horse.webp",
+   "alt": "A half-carved marble horse in a dark stone room, lit by one thin beam from a peephole, with hammer and chisel at its base.",
+   "caption": "The Blind Sculptor's dark room: a marble horse carved by someone who has never seen a horse."
+  },
   "depths": {
    "short": {
     "words": 314,
@@ -282,6 +317,11 @@
   "summary": "Clean is not the same as holy, and dirty is not the same as impure. The four words, the difference between ritual impurity and forbidden food, why the pig stood out, and the strongest case on each side of the Christian debate over eating pork.",
   "aiNote": "The Verses Across team's own essay, edited and fact-checked with AI. Scripture is quoted from the King James Version and Pickthall's Qur'an on this site. Both Christian positions are presented in their own terms; the site does not take a side.",
   "modified": "2026-12-09",
+  "cover": {
+   "src": "/article-img/clean-vs-pure/basin-and-linen.webp",
+   "alt": "An ancient stone basin of clear water in a courtyard, with folded white linen and a clay jar beside it.",
+   "caption": "Water, linen and a jar for washing: the ritual world behind the four words clean, pure, dirty and impure."
+  },
   "depths": {
    "medium": {
     "words": 2059,
@@ -319,6 +359,11 @@
   "summary": "What do the scriptures and the philosophers mean by truth? Its pillars, why we are drawn to it, the parable of the painted well, how believers and non-believers see it, and what it asks of us.",
   "aiNote": "The Verses Across team's own text, edited and fact-checked with AI. Scripture is quoted from the public-domain translations on this site (King James Version, Pickthall's Qur'an, Muller's Upanishads, Legge's Tao Te Ching).",
   "modified": "2026-12-09",
+  "cover": {
+   "src": "/article-img/truth-part-1/four-pillars-at-dawn.webp",
+   "alt": "Four stone pillars of an ancient temple standing in a desert at dawn.",
+   "caption": "Four pillars holding up the temple of truth: correspondence, lived coherence, universality and a transcendent anchor."
+  },
   "depths": {
    "medium": {
     "words": 1321,
@@ -356,6 +401,11 @@
   "summary": "The test of truth is the fruit it bears. How each tradition locates truth, a common thread without tribalism, truth in the age of AI, modern parables, science and theology as maps, and a further-study index.",
   "aiNote": "The Verses Across team's own text, edited and fact-checked with AI. Scripture is quoted from the public-domain translations on this site (King James Version, Pickthall's Qur'an, Muller's Upanishads, Legge's Tao Te Ching, Besant's Bhagavad Gita, Johnston's Yoga Sutras).",
   "modified": "2026-12-09",
+  "cover": {
+   "src": "/article-img/truth-part-2/tree-heavy-with-fruit.webp",
+   "alt": "An old fruit tree heavy with ripe pomegranates and figs, a basket at its roots.",
+   "caption": "A tree heavy with fruit: across traditions, truth is proven by the fruit it bears in a life."
+  },
   "depths": {
    "medium": {
     "words": 1585,
@@ -388,6 +438,11 @@
   "summary": "Is every question a yes or a no? How Buddhist logic answers the question of a creator, the seed and the tree, the “without form, and void” of Genesis read as potential, four classical critiques, and Indra's net.",
   "aiNote": "The Verses Across team's own text, edited and fact-checked with AI. It sets out a Buddhist line of thought in its own voice, beside the Bible; it is one tradition's view, not the site's verdict. Scripture is quoted from the King James Version on this site.",
   "modified": "2026-12-09",
+  "cover": {
+   "src": "/article-img/truth-part-3/candle-just-blown-out.webp",
+   "alt": "A candle just blown out, a thin thread of smoke curling up in a moonlit room.",
+   "caption": "A candle just blown out: its flame is neither here nor there, a question no 1 or 0 can answer."
+  },
   "depths": {
    "medium": {
     "words": 1604,
@@ -422,6 +477,11 @@
   "summary": "Worship is not only what happens in a temple: it is where we give our attention, love and effort. How the traditions describe it, how it has changed through history, and one test that shows what any of us really serves.",
   "aiNote": "Drafted with AI from the Verses Across team's own outline, then edited and checked by the team. Scripture is quoted from the public-domain translations on this site (King James Version, Pickthall's Qur'an, Besant's Bhagavad Gita, Pusey's Augustine).",
   "modified": "2026-12-09",
+  "cover": {
+   "src": "/article-img/worship/worn-kneeler-in-light.webp",
+   "alt": "A worn kneeling cushion on a stone floor, lit by a shaft of light from a high window.",
+   "caption": "A worn kneeler in a shaft of light: everyone kneels somewhere, giving attention, affection and agency to something."
+  },
   "depths": {
    "short": {
     "words": 482,
@@ -465,6 +525,11 @@
   "summary": "We see the world in pairs: light and dark, self and other. The contemplative traditions say duality is real but not ultimate. How Arabic grammar treats two as neither one nor many, three parables that see through surface opposites, the two ways of divine love, and practices for living rooted in the One.",
   "aiNote": "Rough draft for review: the Verses Across team's own essay, edited and fact-checked with AI. Scripture is quoted from the public-domain translations on this site (King James Version, Pickthall's Qur'an, Legge's Tao Te Ching).",
   "modified": "2026-12-08",
+  "cover": {
+   "src": "/article-img/beyond-the-binary/barzakh-two-seas.webp",
+   "alt": "Two seas of different colours meeting beside a narrow strip of sand, their waters touching but not mixing.",
+   "caption": "Two seas that touch without mixing: the barzakh, the in-between realm of Ibn Arabi's Sufi thought that joins two sides."
+  },
   "depths": {
    "medium": {
     "words": 2112,
@@ -494,6 +559,11 @@
   "summary": "How evil might quietly take a society apart, written as a mirror rather than a finger pointed at others, and then a way back.",
   "aiNote": "Drafted with AI from the Verses Across team's outline, in its own words, inspired by Paul Harvey's 1965 broadcast. Scripture is quoted from the King James Version on this site.",
   "modified": "2026-12-08",
+  "cover": {
+   "src": "/article-img/if-i-were-the-devil/phone-glow-in-the-dark.webp",
+   "alt": "A phone glowing blue on a pillow in a dark bedroom, a moth circling the light and an unopened book in shadow.",
+   "caption": "A phone glowing in a dark bedroom, the screen where the essay's tempter goes to work on what you see."
+  },
   "depths": {
    "short": {
     "words": 395,
@@ -530,6 +600,11 @@
   "summary": "Avatar is a story about a paradise, the people who live in it, and the company that wants to dig it up. Cameron has spoken often about the film's environmental message. The biblical echoes many viewers notice, an Eden, a tree of life, a fall, and an outsider who becomes the people's champion, are a common reading rather than his stated intent, and some Christian critics noted that the film's nature-worship differs from the Bible's view of a Creator distinct from creation.",
   "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
   "modified": "2026-12-08",
+  "cover": {
+   "src": "/article-img/pop-avatar/tree-in-the-garden.webp",
+   "alt": "An ancient tree at the centre of a lush garden, a river winding past its roots and deer grazing nearby.",
+   "caption": "A great tree in a garden by a river, the Eden that viewers see in Pandora's Tree of Souls."
+  },
   "depths": {
    "medium": {
     "words": 1048,
@@ -559,6 +634,11 @@
   "summary": "Lew Wallace's subtitle says what his novel is about: A Tale of the Christ. Yet Jesus is seldom on its pages. The story belongs to Judah Ben-Hur, a young Jewish prince ruined by a Roman friend, who lives for years on the hope of revenge while his road keeps crossing that of a carpenter from Nazareth. The Christian frame is Wallace's own, and the novel takes several scenes and words straight from the Gospels; other links to particular verses are readings, and each part says which.",
   "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
   "modified": "2026-12-08",
+  "cover": {
+   "src": "/article-img/pop-ben-hur/camels-under-the-star.webp",
+   "alt": "Three camels resting by a tent in a moonlit desert under one bright star.",
+   "caption": "Camels under one bright star, for the wise men from the east who open Wallace's novel on the way to Bethlehem."
+  },
   "depths": {
    "medium": {
     "words": 1705,
@@ -589,6 +669,11 @@
   "summary": "Dune has a messiah, a desert people waiting for him, prophecies, holy war and even its own scripture, the Orange Catholic Bible. But Herbert meant it as a warning, not a celebration.",
   "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
   "modified": "2026-12-08",
+  "cover": {
+   "src": "/article-img/pop-dune/footprints-into-desert.webp",
+   "alt": "A line of footprints leading across endless dunes at dusk under a rising moon.",
+   "caption": "Footprints into the deep desert, the Bible's testing ground for Israel and for Jesus, where Paul is tested too."
+  },
   "depths": {
    "medium": {
     "words": 1104,
@@ -619,6 +704,11 @@
   "summary": "Dumas' novel is one of the great revenge stories, and it is soaked in the Bible's language about justice, Providence and the limits of human vengeance. Its hero believes for most of the book that God has made him an instrument of judgment, and the novel slowly asks whether he is right.",
   "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
   "modified": "2026-12-08",
+  "cover": {
+   "src": "/article-img/pop-monte-cristo/light-into-the-pit.webp",
+   "alt": "A view up from the bottom of a deep stone pit to a small square of blue sky, a rope hanging down.",
+   "caption": "Looking up from a deep pit: Dantès betrayed and buried, as Joseph was sold off and forgotten in prison."
+  },
   "depths": {
    "medium": {
     "words": 1226,
@@ -648,6 +738,11 @@
   "summary": "Tolkien was a devout Catholic, and he said so about his book. In a 1953 letter to a Jesuit friend, Father Robert Murray, he described the book as religious and Catholic at its root, not by design at first, but deliberately once he revised it. He also disliked allegory and said the story was not one. Some links below are Tolkien's own; others are readings.",
   "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
   "modified": "2026-12-08",
+  "cover": {
+   "src": "/article-img/pop-lotr/two-staffs-on-the-path.webp",
+   "alt": "Two walking staffs leaning together on a steep mountain path at dawn, a worn pack at their foot.",
+   "caption": "Two staffs together on a mountain path, for Sam carrying Frodo and Paul's call to bear one another's burdens."
+  },
   "depths": {
    "medium": {
     "words": 1101,
@@ -676,6 +771,11 @@
   "summary": "The Matrix wears its religious names on its sleeve: a saviour called Neo, a woman called Trinity, a last human city called Zion, a ship called the Nebuchadnezzar. So the Bible connections below are readings, set beside the verses they echo, not a key to the film.",
   "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
   "modified": "2026-12-08",
+  "cover": {
+   "src": "/article-img/pop-matrix/dark-glass-wiped-clear.webp",
+   "alt": "An old smoky mirror with one patch wiped clear, showing a bright sunlit landscape through it.",
+   "caption": "A smoky mirror wiped clear to show a sunlit world: Paul's seeing now only dimly, as in a poor mirror."
+  },
   "depths": {
    "medium": {
     "words": 1160,
@@ -704,6 +804,11 @@
   "summary": "The word redemption is in the title, and the film is full of Bibles: one is read, one is quoted, one is hollowed out. Underneath its prison story is an old pattern of bondage and deliverance, false piety and real hope. The film is not presented as a religious parable, so the readings below are interpretation.",
   "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
   "modified": "2026-12-08",
+  "cover": {
+   "src": "/article-img/pop-shawshank/wall-with-sliver-of-sky.webp",
+   "alt": "A towering stone wall with one small barred window showing a sliver of sky and a bird.",
+   "caption": "A prison wall with a sliver of sky, for the prophets' promise of liberty to the captives."
+  },
   "depths": {
    "medium": {
     "words": 1104,

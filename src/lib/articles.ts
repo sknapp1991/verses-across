@@ -58,7 +58,17 @@ export type ArticleSummary = {
   /** e.g. "Written with AI from the team's outline; quotations checked against the texts on this site." */
   aiNote?: string;
   depths: Partial<Record<Depth, TierInfo>>;
+  /**
+   * Its cover on the Articles page and over its title (Articles v3, hub b7f7ef6bd6e44c97): one of its own paintings
+   * (public/article-img/<slug>/, 1216×832), chosen by scripts/build-articles.mts, with its caption from the Markdown.
+   * The reader shows it over the title and leaves its figure out of the text. None: the drawn pattern (article-cover.ts).
+   */
+  cover?: { src: string; alt: string; caption?: string };
 };
+
+/** The paintings' own size (scripts/build-articles.mts writes it on every article picture too). */
+export const COVER_W = 1216;
+export const COVER_H = 832;
 
 export type Article = ArticleSummary & { tiers: Partial<Record<Depth, Tier>>; related?: RelatedArticle[] };
 

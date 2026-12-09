@@ -10,7 +10,7 @@ import { RefLink } from "@/components/ref-link";
 import { AiWord, looksForeign } from "@/components/ai-word";
 import { PageChrome } from "@/components/page-chrome";
 import { ArticleTopBar } from "@/components/article-top-bar";
-import { DEPTH_LABEL, DEPTHS, SERIES, volumeName, type Article, type ArticleSummary, type Depth, type StudyRef } from "@/lib/articles";
+import { COVER_H, COVER_W, DEPTH_LABEL, DEPTHS, SERIES, volumeName, type Article, type ArticleSummary, type Depth, type StudyRef } from "@/lib/articles";
 import type { FoundRef } from "@/lib/refs";
 import { articleStudyChanged, loadSpot, saveSpot, useArticleMarks, useArticleType, useReadArticles } from "@/lib/article-study";
 import { applyMarks, MarkTools } from "@/components/article-marks";
@@ -556,8 +556,27 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
           </p>
         )}
         <header className="space-y-3">
+          {/* its painting, wide over the title (Articles v3, hub b7f7ef6bd6e44c97): low on a phone, a little taller from sm */}
+          {article.cover && (
+            <figure className="mb-5 print:hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element -- our own painting, already a small webp at its one size */}
+              <img
+                src={article.cover.src}
+                alt={article.cover.alt}
+                width={COVER_W}
+                height={COVER_H}
+                fetchPriority="high"
+                decoding="async"
+                className="aspect-[2/1] w-full rounded-2xl border border-line bg-raised object-cover sm:aspect-[12/5]"
+              />
+              <figcaption className="mt-1.5 text-sm">
+                {article.cover.caption && <>{article.cover.caption} </>}
+                <span className="text-faint">{article.cover.caption ? "· " : ""}AI illustration</span>
+              </figcaption>
+            </figure>
+          )}
           <p className="text-xs uppercase tracking-wide">
-            Volume {article.volume} · {volumeName(article.volume)}
+            {volumeName(article.volume)}
             {article.series && (
               <>
                 {" · "}

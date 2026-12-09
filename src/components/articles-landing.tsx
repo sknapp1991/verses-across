@@ -3,17 +3,32 @@
  * The Articles landing page (hub 3f0f602e, my brother: "good with all"; public since "lets make both landings new and
  * published for both"), rendered on the server with the published articles (src/app/articles/page.tsx), so every
  * title and link is in the HTML; this device's reading (rings, Read ticks, badges, Continue) fills in after hydration
- * (useSyncExternalStore's server snapshot, or effects). The
- * whole width on a desktop, the ten volumes in a left rail (each with how many of its articles you've read), a
- * "Continue" strip, cards that lift on hover with a "What's inside" line, a ring on articles you've started and a
- * "New" tag for the last 14 days, and the badges button in the top bar. Under 1024px the rail becomes a sideways
- * row of chips; phones keep one column. The filters and their rules are the current page's (articles-browse.ts).
+ * (useSyncExternalStore's server snapshot, or effects).
+ *
+ * Articles v3 (hub b7f7ef6bd6e44c97, my brother: "let's try all to see how it feels"): the newest published article on
+ * top as a big feature; every card shows one of its own paintings (ArticleSummary.cover; the drawn pattern when it has
+ * none); newest first by default, or grouped by volume or tradition; volumes by name, explained once in "What are the
+ * volumes?"; the filters folded into one calm Browse row; and the newest-first grid laid out as the ox ploughs (row 1
+ * left to right, row 2 right to left, …) with a painted vine winding from card to card, newest to oldest (PlowGrid).
+ * Phones keep one column, the vine down its side. The filters and their rules are articles-browse.ts's.
  */
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import { DEPTH_LABEL, VOLUMES, volumeName, type ArticleSummary } from "@/lib/articles";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { COVER_H, COVER_W, DEPTH_LABEL, VOLUMES, volumeName, type ArticleSummary } from "@/lib/articles";
 import { coverSvg } from "@/lib/article-cover";
-import { depthHref, depthLinks, filterArticles, setDepthIntent, showingLabel, toggleVolume } from "@/lib/articles-browse";
+import {
+  depthHref,
+  depthLinks,
+  filterArticles,
+  groupArticles,
+  newestPublished,
+  plowCell,
+  setDepthIntent,
+  SORTS,
+  toggleVolume,
+  type ArticleSort,
+} from "@/lib/articles-browse";
+import { leafPath, veinPath, vinePath, type Vine } from "@/lib/plow-vine";
 import { setLibraryView, suggestArticles, useLibraryView, useReadArticles, useSavedRefs } from "@/lib/article-study";
 import { isRead, seriesLine, seriesProgress, type ReadMap, type SeriesProgress } from "@/lib/article-reading";
 import { isNew, useArticleSpots, useDayNumber } from "@/lib/landing-data";
@@ -24,7 +39,7 @@ import { PageChrome } from "./page-chrome";
 import { Bookcase } from "./article-bookcase";
 import { BadgesButton } from "./landing-badges";
 import { BookLightArt } from "./landing-hero-art";
-import { AccentEdge, CrossLink, LIVE_CARD, NewTag, ProgressRing, RAIL_ITEM, railItemState, WhatsInside } from "./landing-bits";
+import { AccentEdge, CrossLink, LIVE_CARD, NewTag, ProgressRing, WhatsInside } from "./landing-bits";
 import { RefText } from "./ref-link";
 
 type Start = { slug: string; note?: string };
@@ -45,13 +60,34 @@ export function LibraryViewToggle() {
   );
 }
 
-/** A card's cover (article-cover.ts: the volume's motif in the colours of its traditions), drawn once per article. */
+/** The drawn cover (article-cover.ts: the volume's motif in its traditions' colours), for an article with no painting. */
 const covers = new Map<string, string>();
 function cardCover(a: ArticleSummary) {
   const key = `${a.slug}|${a.volume}|${a.traditions.join(",")}`;
   let svg = covers.get(key);
-  if (!svg) covers.set(key, (svg = coverSvg(a, { w: 560, h: 100, ground: "var(--raised)", ring: "var(--line)" })));
+  if (!svg) covers.set(key, (svg = coverSvg(a, { w: 560, h: 315, ground: "var(--raised)", ring: "var(--line)" })));
   return svg;
+}
+
+/**
+ * An article's cover, filling its (positioned, fixed-ratio) box: its own painting, cropped to fit, or the drawn
+ * pattern. `alt`: describe the painting (the feature); a card's is decorative (its title says it).
+ */
+function Cover({ a, eager = false, alt = false }: { a: ArticleSummary; eager?: boolean; alt?: boolean }) {
+  if (!a.cover) return <span aria-hidden className="absolute inset-0 [&>svg]:block" dangerouslySetInnerHTML={{ __html: cardCover(a) }} />;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- our own painting, already a small webp at its one size
+    <img
+      src={a.cover.src}
+      alt={alt ? a.cover.alt : ""}
+      width={COVER_W}
+      height={COVER_H}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+      fetchPriority={eager ? "high" : undefined}
+      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+    />
+  );
 }
 
 export function ArticlesLanding({ articles: published, startHere = [] }: { articles: ArticleSummary[]; startHere?: Start[] }) {
@@ -96,10 +132,14 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
   const [trad, setTrad] = useState("");
   const [deep, setDeep] = useState(false);
   const [series, setSeries] = useState("");
+  const [sort, setSort] = useState<ArticleSort>("newest");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const filtersId = useId();
   const traditions = useMemo(() => [...new Set(articles.flatMap((a) => a.traditions))].sort(), [articles]);
   const allSeries = useMemo(() => [...new Set(articles.flatMap((a) => (a.series ? [a.series] : [])))].sort(), [articles]);
   const shown = useMemo(() => filterArticles(articles, { q, vol, trad, series, deep }), [articles, vol, trad, series, deep, q]);
   const filtered = !!(q.trim() || vol || trad || series || deep);
+  const activeFilters = [vol, trad, series, deep].filter(Boolean).length;
 
   const perVol = useMemo(() => {
     const m = new Map<number, { all: number; read: number }>();
@@ -113,19 +153,44 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
   }, [articles, read]);
   const readCount = published.filter((a) => isRead(read, a.slug)).length;
 
+  // the big feature on top: the newest published article (while nothing is filtered, and not in Library view);
+  // newest first, it isn't repeated as the grid's first card
+  const feature = !filtered && !library ? newestPublished(published) : undefined;
+  const groups = useMemo(
+    () => groupArticles(sort === "newest" && feature ? shown.filter((a) => a.slug !== feature.slug) : shown, sort, VOLUMES),
+    [shown, sort, feature],
+  );
+
   // Continue: the article you were last part-way through; and today's suggestion (unread, like what you read)
   const last = spots.last ? published.find((a) => a.slug === spots.last!.slug) : undefined;
-  const suggestion = suggestArticles(published, read, saved, 2).filter((a) => a.slug !== last?.slug)[0];
+  const suggestion = suggestArticles(published, read, saved, 2).filter((a) => a.slug !== last?.slug && a.slug !== feature?.slug)[0];
   const starters = startHere.flatMap((s) => {
     const a = published.find((x) => x.slug === s.slug);
     return a ? [{ a, note: s.note }] : [];
   });
 
-  const field = "min-h-11 rounded-lg border border-line bg-panel px-3 py-2 text-sm text-ink";
+  const field = "min-h-11 rounded-lg border border-line bg-paper px-3 py-2 text-sm text-ink";
   const pick = (n: number) => setVol((cur) => toggleVolume(cur, n));
+  const clearFilters = () => {
+    setVol(0);
+    setTrad("");
+    setSeries("");
+    setDeep(false);
+  };
+  const card = (a: ArticleSummary, place?: { style: CSSProperties; className: string }) => (
+    <ArticleCard
+      key={a.slug}
+      a={a}
+      read={isRead(read, a.slug)}
+      started={spots.bySlug[a.slug]}
+      fresh={isNew(a.date, day)}
+      series={seriesBySlug.get(a.slug)}
+      place={place}
+    />
+  );
 
   return (
-    <main className="h-app overflow-y-auto bg-paper text-muted">
+    <main className="h-app overflow-y-auto overflow-x-hidden bg-paper text-muted">
       <ArticlesIndexBar extra={<BadgesButton articles={published} first="articles" />} />
       <PageChrome fallback="/read" />
       <div className="mx-auto max-w-[88rem] px-4 pb-16 pt-6 leading-relaxed md:px-8">
@@ -149,6 +214,10 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
             )}
           </div>
         </header>
+
+        {feature && (
+          <Feature a={feature} read={isRead(read, feature.slug)} started={spots.bySlug[feature.slug]} fresh={isNew(feature.date, day)} />
+        )}
 
         {/* Continue: where you left off, and one suggestion for today */}
         {(last || suggestion) && !filtered && (
@@ -177,97 +246,97 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
                   ✦
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-xs font-semibold uppercase tracking-wide text-accent">{readCount ? "Suggested for you today" : "Newest"}</span>
+                  <span className="block text-xs font-semibold uppercase tracking-wide text-accent">{readCount ? "Suggested for you today" : "Also new"}</span>
                   <span className="block truncate font-serif text-lg font-semibold text-ink">{suggestion.title}</span>
-                  <span className="block truncate text-xs">
-                    Volume {suggestion.volume} · {volumeName(suggestion.volume)}
-                  </span>
+                  <span className="block truncate text-xs">{volumeName(suggestion.volume)}</span>
                 </span>
               </Link>
             )}
           </section>
         )}
 
-        <div className="mt-8 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8 xl:grid-cols-[17rem_minmax(0,1fr)]">
-          {/* the ten volumes: a left rail on a desktop, a row of chips below 1024px */}
-          <nav aria-label="Volumes" className="lg:sticky lg:top-[calc(var(--bar-h,3.3125rem)+1rem)] lg:max-h-[calc(var(--app-h,100dvh)-var(--bar-h,3.3125rem)-2rem)] lg:self-start lg:overflow-y-auto">
-            <p className="mb-2 hidden text-xs font-semibold uppercase tracking-wide text-faint lg:block">The ten volumes</p>
-            <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 lg:mx-0 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:px-0 lg:pb-0">
-              <li className="shrink-0 lg:shrink">
-                <button type="button" aria-pressed={vol === 0} onClick={() => setVol(0)} className={`${RAIL_ITEM} ${railItemState(vol === 0)}`}>
-                  <span className="font-medium">All articles</span>
-                  <span className="ml-auto pl-2 text-xs text-faint tabular-nums">{articles.length}</span>
-                </button>
-              </li>
-              {VOLUMES.map((v) => {
-                const c = perVol.get(v.n) ?? { all: 0, read: 0 };
-                const on = vol === v.n;
-                return (
-                  <li key={v.n} className="shrink-0 lg:shrink">
-                    <button
-                      type="button"
-                      aria-pressed={on}
-                      onClick={() => pick(v.n)}
-                      title={`${v.name}: ${v.scope}`}
-                      aria-label={`Volume ${v.n}, ${v.name}: ${c.all ? `${c.all} article${c.all === 1 ? "" : "s"}, ${c.read} read` : "coming soon"}`}
-                      className={`${RAIL_ITEM} ${railItemState(on)} ${c.all ? "" : "opacity-70"}`}
-                    >
-                      <span aria-hidden className="text-xs text-faint tabular-nums">
-                        {v.n}
+        <div className="mt-8 min-w-0 space-y-6">
+          {/* first visit: the hand-picked starting points */}
+          {starters.length > 0 && readCount === 0 && !filtered && !library && (
+            <section aria-labelledby="start-here" className="space-y-3">
+              <h2 id="start-here" className="font-serif text-xl font-semibold text-ink">
+                New here? Start with these
+              </h2>
+              <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                {starters.map(({ a, note }, i) => (
+                  <li key={a.slug}>
+                    <Link href={`/articles/${a.slug}`} className={`${LIVE_CARD} flex h-full gap-3 p-3 outline-none focus-visible:ring-2 focus-visible:ring-accent`}>
+                      <AccentEdge />
+                      <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-soft font-serif text-sm font-semibold text-accent">
+                        {i + 1}
                       </span>
-                      <span className="min-w-0 whitespace-nowrap lg:flex-1 lg:whitespace-normal lg:leading-snug">
-                        <span className="block">{v.name}</span>
-                        {c.all > 0 && (
-                          <span aria-hidden className="mt-1 hidden h-1 overflow-hidden rounded-full bg-line lg:block">
-                            <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.round((c.read / c.all) * 100)}%` }} />
-                          </span>
-                        )}
+                      <span className="min-w-0">
+                        <span className="block font-serif font-semibold leading-snug text-ink">{a.spine || a.title}</span>
+                        <span className="mt-0.5 block text-xs">{note ?? a.subtitle}</span>
                       </span>
-                      <span aria-hidden className="ml-auto pl-1 text-xs text-faint tabular-nums">
-                        {c.all ? `${c.read}/${c.all}` : "soon"}
-                      </span>
-                    </button>
+                    </Link>
                   </li>
-                );
-              })}
-            </ul>
-          </nav>
+                ))}
+              </ol>
+            </section>
+          )}
 
-          <div className="mt-4 min-w-0 space-y-6 lg:mt-0">
-            {/* first visit: the hand-picked starting points */}
-            {starters.length > 0 && readCount === 0 && !filtered && !library && (
-              <section aria-labelledby="start-here" className="space-y-3">
-                <h2 id="start-here" className="font-serif text-xl font-semibold text-ink">
-                  New here? Start with these
-                </h2>
-                <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                  {starters.map(({ a, note }, i) => (
-                    <li key={a.slug}>
-                      <Link href={`/articles/${a.slug}`} className={`${LIVE_CARD} flex h-full gap-3 p-3 outline-none focus-visible:ring-2 focus-visible:ring-accent`}>
-                        <AccentEdge />
-                        <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-soft font-serif text-sm font-semibold text-accent">
-                          {i + 1}
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block font-serif font-semibold leading-snug text-ink">{a.spine || a.title}</span>
-                          <span className="mt-0.5 block text-xs">{note ?? a.subtitle}</span>
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            )}
-
+          {/* Browse: one calm row (search, order, and the other filters folded away) */}
+          <section aria-labelledby="browse" className="rounded-2xl border border-line bg-panel p-3">
             <div className="flex flex-wrap items-center gap-2">
+              <h2 id="browse" className="px-1 font-serif text-lg font-semibold text-ink">
+                Browse
+              </h2>
               <input
                 type="search"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search articles (a theme, a word, a tradition)…"
                 aria-label="Search articles"
-                className={`${field} min-w-0 flex-1 basis-64`}
+                className={`${field} min-w-0 flex-1 basis-56`}
               />
+              {/* (Library view shelves the books by volume itself: no order to choose) */}
+              <label className={`items-center gap-2 text-sm ${library ? "hidden" : "flex"}`}>
+                <span className="sr-only sm:not-sr-only">Order</span>
+                <select value={sort} onChange={(e) => setSort(e.target.value as ArticleSort)} aria-label="Order" className={field}>
+                  {SORTS.map((o) => (
+                    <option key={o.id} value={o.id}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button
+                type="button"
+                aria-expanded={filtersOpen}
+                aria-controls={filtersId}
+                onClick={() => setFiltersOpen(!filtersOpen)}
+                className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${activeFilters ? "border-accent bg-accent-soft text-ink" : "border-line bg-paper text-ink hover:border-accent"}`}
+              >
+                Filters
+                {activeFilters > 0 && (
+                  <span className="rounded-full bg-accent px-1.5 text-xs text-accent-ink tabular-nums">
+                    {activeFilters}
+                    <span className="sr-only"> on</span>
+                  </span>
+                )}
+                <span aria-hidden className={`inline-block transition-transform motion-reduce:transition-none ${filtersOpen ? "rotate-180" : ""}`}>
+                  ▾
+                </span>
+              </button>
+            </div>
+            <div id={filtersId} hidden={!filtersOpen} className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
+              <select value={vol} onChange={(e) => setVol(Number(e.target.value))} aria-label="Volume" className={field}>
+                <option value={0}>All volumes</option>
+                {VOLUMES.map((v) => {
+                  const c = perVol.get(v.n)?.all ?? 0;
+                  return (
+                    <option key={v.n} value={v.n}>
+                      {v.name} ({c || "soon"})
+                    </option>
+                  );
+                })}
+              </select>
               {traditions.length > 1 && (
                 <select value={trad} onChange={(e) => setTrad(e.target.value)} aria-label="Tradition" className={field}>
                   <option value="">All traditions</option>
@@ -284,51 +353,112 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
                   ))}
                 </select>
               )}
-              <label className="flex min-h-11 items-center gap-2 text-sm">
+              <label className="flex min-h-11 items-center gap-2 px-1 text-sm">
                 <input type="checkbox" checked={deep} onChange={(e) => setDeep(e.target.checked)} /> Has an Extensive read
               </label>
-            </div>
-
-            <p role="status" className="sr-only">
-              {vol > 0 ? `Showing ${showingLabel(vol)}: ${shown.length ? `${shown.length} article${shown.length === 1 ? "" : "s"}` : "no articles yet"}` : ""}
-            </p>
-            {vol > 0 && (
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-accent bg-accent-soft px-4 py-2 text-sm text-ink">
-                <span>
-                  Showing: <span className="font-semibold">{showingLabel(vol)}</span>
-                  <span className="text-faint"> · {VOLUMES.find((v) => v.n === vol)?.scope}</span>
-                </span>
-                <button type="button" onClick={() => setVol(0)} className="ml-auto inline-flex min-h-11 items-center gap-1 rounded-lg border border-line bg-panel px-3 font-medium outline-none hover:border-accent focus-visible:ring-2 focus-visible:ring-accent">
-                  <span aria-hidden>✕</span> Show all
+              {activeFilters > 0 && (
+                <button type="button" onClick={clearFilters} className="ml-auto inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-accent outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent">
+                  Clear filters
                 </button>
-              </div>
-            )}
+              )}
+            </div>
+            <VolumesGuide vol={vol} perVol={perVol} onPick={pick} />
+          </section>
 
-            {shown.length > 0 && library ? (
-              <Bookcase articles={shown} current="" wide volumeCounts={Object.fromEntries(VOLUMES.map((v) => [v.n, perVol.get(v.n)?.all ?? 0]))} />
-            ) : articles.length === 0 ? (
-              <section className="rounded-2xl border border-dashed border-line bg-panel px-5 py-8 text-center">
-                <p className="font-serif text-xl text-ink">The first articles are on their way.</p>
-                <p className="mt-2 text-sm">Each will come in up to three depths: a short read, a medium one, and an extensive study.</p>
+          <p role="status" className="sr-only">
+            {vol > 0 ? `Showing ${volumeName(vol)}: ${shown.length ? `${shown.length} article${shown.length === 1 ? "" : "s"}` : "no articles yet"}` : ""}
+          </p>
+          {vol > 0 && (
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-accent bg-accent-soft px-4 py-2 text-sm text-ink">
+              <span>
+                Showing: <span className="font-semibold">{volumeName(vol)}</span>
+                <span className="text-faint"> · {VOLUMES.find((v) => v.n === vol)?.scope}</span>
+              </span>
+              <button type="button" onClick={() => setVol(0)} className="ml-auto inline-flex min-h-11 items-center gap-1 rounded-lg border border-line bg-panel px-3 font-medium outline-none hover:border-accent focus-visible:ring-2 focus-visible:ring-accent">
+                <span aria-hidden>✕</span> Show all
+              </button>
+            </div>
+          )}
+
+          {shown.length > 0 && library ? (
+            <Bookcase articles={shown} current="" wide volumeCounts={Object.fromEntries(VOLUMES.map((v) => [v.n, perVol.get(v.n)?.all ?? 0]))} />
+          ) : articles.length === 0 ? (
+            <section className="rounded-2xl border border-dashed border-line bg-panel px-5 py-8 text-center">
+              <p className="font-serif text-xl text-ink">The first articles are on their way.</p>
+              <p className="mt-2 text-sm">Each will come in up to three depths: a short read, a medium one, and an extensive study.</p>
+            </section>
+          ) : shown.length === 0 && vol > 0 && !(perVol.get(vol)?.all ?? 0) ? (
+            <section className="rounded-2xl border border-dashed border-line bg-panel px-5 py-8 text-center">
+              <p className="font-serif text-xl text-ink">No articles in {volumeName(vol)} yet.</p>
+              <p className="mt-2 text-sm">Coming in this volume: {VOLUMES.find((v) => v.n === vol)?.scope.toLowerCase()}.</p>
+            </section>
+          ) : shown.length === 0 ? (
+            <p className="text-sm">No article matches. Try fewer words or another volume.</p>
+          ) : sort === "newest" ? (
+            groups.length > 0 && <PlowGrid items={groups[0].items} card={card} label={feature ? "More articles, newest first" : "Articles, newest first"} />
+          ) : (
+            groups.map((g) => (
+              <section key={g.key} aria-labelledby={groupId(g.key)} className="space-y-3">
+                <h3 id={groupId(g.key)} className="flex flex-wrap items-baseline gap-x-2 font-serif text-xl font-semibold text-ink">
+                  {g.label}
+                  {g.note && <span className="font-sans text-sm font-normal text-faint">{g.note}</span>}
+                </h3>
+                <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{g.items.map((a) => card(a))}</ul>
               </section>
-            ) : shown.length === 0 && vol > 0 && !(perVol.get(vol)?.all ?? 0) ? (
-              <section className="rounded-2xl border border-dashed border-line bg-panel px-5 py-8 text-center">
-                <p className="font-serif text-xl text-ink">No articles in {volumeName(vol)} yet.</p>
-                <p className="mt-2 text-sm">Coming in this volume: {VOLUMES.find((v) => v.n === vol)?.scope.toLowerCase()}.</p>
-              </section>
-            ) : shown.length === 0 ? (
-              <p className="text-sm">No article matches. Try fewer words or another volume.</p>
-            ) : (
-              <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {shown.map((a) => (
-                  <ArticleCard key={a.slug} a={a} read={isRead(read, a.slug)} started={spots.bySlug[a.slug]} fresh={isNew(a.date, day)} series={seriesBySlug.get(a.slug)} />
-                ))}
-              </ul>
-            )}
-          </div>
+            ))
+          )}
         </div>
       </div>
     </main>
+  );
+}
+
+/** A group heading's id: "Greek religion" -> "group-greek-religion". */
+const groupId = (key: string) => `group-${key.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "other"}`;
+
+/** "What are the volumes?": the ten volumes explained once, each with its count; choosing one shows it. */
+function VolumesGuide({ vol, perVol, onPick }: { vol: number; perVol: Map<number, { all: number; read: number }>; onPick: (n: number) => void }) {
+  return (
+    <details className="group mt-2 px-1 text-sm">
+      {/* (inline-flex hides the built-in marker, so it has its own: ▾, turned when open) */}
+      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 font-medium text-accent-text [&::-webkit-details-marker]:hidden">
+        What are the volumes?
+        <span aria-hidden className="inline-block transition-transform group-open:rotate-180 motion-reduce:transition-none">
+          ▾
+        </span>
+      </summary>
+      <p className="mb-3 max-w-3xl">
+        Every article sits in one of ten volumes, the library&rsquo;s shelves: each gathers one kind of subject across the traditions. The
+        numbers are only their place on the shelf, not a ranking. Choose one to see its articles.
+      </p>
+      <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+        {VOLUMES.map((v) => {
+          const c = perVol.get(v.n) ?? { all: 0, read: 0 };
+          const on = vol === v.n;
+          return (
+            <li key={v.n}>
+              <button
+                type="button"
+                aria-pressed={on}
+                onClick={() => onPick(v.n)}
+                className={`flex h-full min-h-11 w-full flex-col items-start rounded-xl border px-3 py-2 text-left outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${on ? "border-accent bg-accent-soft" : "border-line bg-paper hover:border-accent"} ${c.all ? "" : "opacity-75"}`}
+              >
+                <span className="flex w-full items-baseline gap-2">
+                  <span className="font-semibold text-ink">{v.name}</span>
+                  <span className="ml-auto shrink-0 text-xs text-faint tabular-nums">{c.all ? `${c.read}/${c.all} read` : "coming soon"}</span>
+                </span>
+                <span className="text-xs">{v.scope}</span>
+                {c.all > 0 && (
+                  <span aria-hidden className="mt-1.5 block h-1 w-full overflow-hidden rounded-full bg-line">
+                    <span className="block h-full rounded-full bg-accent" style={{ width: `${Math.round((c.read / c.all) * 100)}%` }} />
+                  </span>
+                )}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
   );
 }
 
@@ -339,32 +469,221 @@ function publishedOn(d: string) {
   return `${MONTHS[m - 1]} ${day}, ${y}`;
 }
 
-function ArticleCard({ a, read, started, fresh, series }: { a: ArticleSummary; read: boolean; started?: number; fresh: boolean; series?: SeriesProgress }) {
+/** The feature's one line: the subtitle (a series article's is its film credits, so its summary instead). */
+const oneLine = (a: ArticleSummary) => (a.series || !a.subtitle ? a.summary : a.subtitle);
+
+/** The newest published article, big, on top: its painting, title, one line and the day it went out. */
+function Feature({ a, read, started, fresh }: { a: ArticleSummary; read: boolean; started?: number; fresh: boolean }) {
+  return (
+    <section aria-labelledby="newest-article" className={`${LIVE_CARD} mt-6 grid md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]`}>
+      <AccentEdge />
+      <div className="relative aspect-[16/9] overflow-hidden bg-raised md:aspect-auto md:min-h-[20rem]">
+        <Cover a={a} eager alt />
+        {!read && started !== undefined && (
+          <span className="absolute right-3 top-3">
+            <ProgressRing frac={started} size={44} label={a.title} />
+          </span>
+        )}
+      </div>
+      <div className="flex flex-col justify-center gap-2 p-5 md:p-8">
+        <p className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide text-accent-text">
+          Newest article
+          {fresh && <NewTag />}
+        </p>
+        <h2 id="newest-article" className="font-serif text-2xl font-semibold leading-tight text-ink md:text-3xl">
+          <Link href={`/articles/${a.slug}`} className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent">
+            {a.title}
+          </Link>
+        </h2>
+        <p className="line-clamp-3 md:text-lg">{oneLine(a)}</p>
+        <p className="flex flex-wrap items-center gap-x-2 text-sm text-faint">
+          <time dateTime={a.date}>{publishedOn(a.date)}</time>
+          <span aria-hidden>·</span>
+          <span>{volumeName(a.volume)}</span>
+          {read && (
+            <span className="rounded-full border border-accent bg-accent-soft px-2 py-0.5 text-xs text-accent">
+              <span aria-hidden>✓ </span>Read
+            </span>
+          )}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * The newest-first grid laid out as the ox ploughs (my brother's idea): 1, 2 or 3 columns (sm 640px, lg 1024px; the
+ * same breakpoints as articles-browse.ts PLOW_COLUMNS), every other row running right to left. Each card's place for
+ * 2 and 3 columns is in CSS variables (so the server's HTML is already laid out, nothing moves after hydration), and
+ * the HTML keeps newest-first order for screen readers and the keyboard. The vine (plow-vine.ts) is drawn once the
+ * cards are measured, behind them, and grows in when the grid comes into view (not with reduced motion).
+ */
+function PlowGrid({ items, card, label }: { items: ArticleSummary[]; card: (a: ArticleSummary, place: { style: CSSProperties; className: string }) => ReactNode; label: string }) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const svg = useRef<SVGSVGElement>(null);
+  const [vine, setVine] = useState<Vine | null>(null);
+  const [grow, setGrow] = useState<"wait" | "go" | "done">("wait");
+  const key = items.map((a) => a.slug).join("|");
+
+  // measure the cards (again whenever the grid changes size: a breakpoint, a card opening "What's inside", fonts)
+  useEffect(() => {
+    const ul = list.current;
+    const box = wrap.current;
+    if (!ul || !box) return;
+    let raf = 0;
+    const measure = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const base = box.getBoundingClientRect();
+        const boxes = Array.from(ul.children).map((li) => {
+          const r = li.getBoundingClientRect();
+          const c = li.querySelector("[data-cover]")?.getBoundingClientRect();
+          return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height, ay: c ? c.top - r.top + c.height / 2 : r.height * 0.3 };
+        });
+        const v = vinePath(boxes);
+        setVine((prev) => (prev && v && prev.d === v.d && prev.leaves.length === v.leaves.length ? prev : v));
+      });
+    };
+    measure();
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    ro?.observe(ul);
+    window.addEventListener("resize", measure);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro?.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [key]);
+
+  // grow in once, when it comes into view; at once with reduced motion or without the APIs (Safari 15.6 has them)
+  useEffect(() => {
+    if (!vine || grow !== "wait") return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still || typeof IntersectionObserver === "undefined" || !svg.current || typeof svg.current.animate !== "function") {
+      setGrow("done");
+      return;
+    }
+    const io = new IntersectionObserver(
+      (es) => {
+        if (es.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          setGrow("go");
+        }
+      },
+      { rootMargin: "0px 0px -12% 0px" },
+    );
+    if (wrap.current) io.observe(wrap.current);
+    return () => io.disconnect();
+  }, [vine, grow]);
+  useEffect(() => {
+    const el = svg.current;
+    if (grow !== "go" || !el) return;
+    const D = Math.min(4200, 1400 + items.length * 260);
+    const stems = Array.from(el.querySelectorAll<SVGPathElement>("[data-stem]"));
+    const anims: Animation[] = [];
+    for (const p of stems) {
+      const len = Math.ceil(p.getTotalLength());
+      p.style.strokeDasharray = `${len} ${len}`;
+      anims.push(p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: D, easing: "ease-in-out", fill: "backwards" }));
+    }
+    el.querySelectorAll<SVGGElement>("[data-at]").forEach((g) => {
+      const at = Number(g.dataset.at) || 0;
+      anims.push(g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: at * D * 0.95, easing: "ease-out", fill: "backwards" }));
+    });
+    const t = window.setTimeout(() => setGrow("done"), D + 600);
+    return () => {
+      window.clearTimeout(t);
+      for (const a of anims) a.cancel();
+      for (const p of stems) p.style.strokeDasharray = "";
+    };
+    // (the vine redrawn mid-growth, after a resize: start again with the new length)
+  }, [grow, items.length, vine]);
+
+  return (
+    <div ref={wrap} className="relative">
+      {vine && (
+        <svg
+          ref={svg}
+          aria-hidden
+          focusable="false"
+          className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+          style={grow === "wait" ? { visibility: "hidden" } : undefined}
+        >
+          <g style={{ fill: "none", stroke: "var(--vine)", strokeLinecap: "round", strokeLinejoin: "round" }}>
+            {/* a soft wide stroke under a firm one, and a thin light one along it: a brush's body and edge */}
+            <path data-stem d={vine.d + vine.curl} style={{ strokeWidth: 7, strokeOpacity: 0.16 }} />
+            <path data-stem d={vine.d + vine.curl} style={{ strokeWidth: 2.6, strokeOpacity: 0.9 }} />
+            <path data-stem d={vine.d} style={{ stroke: "var(--vine-leaf)", strokeWidth: 0.9, strokeOpacity: 0.7 }} />
+          </g>
+          {vine.leaves.map((l, i) => (
+            <g key={i} data-at={l.at} transform={`translate(${l.x} ${l.y}) rotate(${l.a})`}>
+              <path d={leafPath(l.s)} style={{ fill: "var(--vine-leaf)", fillOpacity: 0.92, stroke: "var(--vine)", strokeWidth: 0.8 }} />
+              <path d={veinPath(l.s)} style={{ fill: "none", stroke: "var(--vine)", strokeWidth: 0.7, strokeOpacity: 0.75 }} />
+            </g>
+          ))}
+          {/* the end: a small flower in the accent, past the oldest card */}
+          <g data-at={1} transform={`translate(${vine.bud.x} ${vine.bud.y})`}>
+            {[0, 72, 144, 216, 288].map((a) => (
+              <circle key={a} cx={Math.round(Math.cos((a * Math.PI) / 180) * 34) / 10} cy={Math.round(Math.sin((a * Math.PI) / 180) * 34) / 10} r={2.8} style={{ fill: "var(--accent)", fillOpacity: 0.85 }} />
+            ))}
+            <circle r={1.8} style={{ fill: "var(--accent-soft)" }} />
+          </g>
+        </svg>
+      )}
+      <ul ref={list} aria-label={label} className="relative grid gap-x-8 gap-y-10 pl-6 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
+        {items.map((a, i) => {
+          const two = plowCell(i, 2);
+          const three = plowCell(i, 3);
+          return card(a, {
+            style: { "--r2": two.row, "--c2": two.col, "--r3": three.row, "--c3": three.col } as CSSProperties,
+            className:
+              "sm:[grid-row-start:var(--r2)] sm:[grid-column-start:var(--c2)] lg:[grid-row-start:var(--r3)] lg:[grid-column-start:var(--c3)]",
+          });
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function ArticleCard({
+  a,
+  read,
+  started,
+  fresh,
+  series,
+  place,
+}: {
+  a: ArticleSummary;
+  read: boolean;
+  started?: number;
+  fresh: boolean;
+  series?: SeriesProgress;
+  place?: { style: CSSProperties; className: string };
+}) {
   const depths = depthLinks(a);
   return (
-    <li className={`${LIVE_CARD} flex flex-col`}>
+    <li className={`${LIVE_CARD} flex flex-col ${place?.className ?? ""}`} style={place?.style}>
       <AccentEdge />
-      <span className="relative block">
-        <span aria-hidden className="block aspect-[28/5] border-b border-line [&>svg]:block" dangerouslySetInnerHTML={{ __html: cardCover(a) }} />
+      <span data-cover className="relative block aspect-[16/9] overflow-hidden border-b border-line bg-raised">
+        <Cover a={a} />
         {!read && started !== undefined && (
-          <span className="absolute right-2 top-1/2 -translate-y-1/2">
+          <span className="absolute right-2 top-2">
             <ProgressRing frac={started} label={a.title} />
           </span>
         )}
       </span>
       <div className="flex flex-1 flex-col p-4">
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs uppercase tracking-wide">
-          <span>
-            Volume {a.volume} · {volumeName(a.volume)}
-          </span>
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+          <span className="font-medium text-faint">{volumeName(a.volume)}</span>
           {a.status === "published" && a.date && (
-            <time dateTime={a.date} className="normal-case tracking-normal">
+            <time dateTime={a.date}>
               <span aria-hidden>· </span>
               {publishedOn(a.date)}
             </time>
           )}
           {fresh && <NewTag />}
-          {a.series && <span className="rounded-full border border-line px-1.5 normal-case tracking-normal">{a.series}</span>}
+          {a.series && <span className="rounded-full border border-line px-1.5">{a.series}</span>}
           {a.status !== "published" && <span className="rounded bg-amber-500/20 px-1.5 text-ink">In review</span>}
         </p>
         <p className="mt-1 font-serif text-lg font-semibold leading-snug text-ink">

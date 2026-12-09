@@ -7,8 +7,11 @@ import {
   allSeries, cleanType, DEFAULT_TYPE, findQuote, hookOf, isRead, markId, pdfMineLabel, RESUME_MAX_AGE, resumeId, resumeTarget, seriesKey, seriesLine, seriesOf, seriesProgress, startHere, upNext, withRead, withSpot,
 } from "../src/lib/article-reading";
 import { coverColours, coverSvg, motifOf, TRADITION_COLOURS, VOLUME_MOTIF } from "../src/lib/article-cover";
-import { clearDepthIntent, DEPTH_INTENT_MS, depthHref, depthIntent, depthLinks, filterArticles, firstDepth, NO_FILTERS, setDepthIntent, showingLabel, toggleVolume, volumeStatus } from "../src/lib/articles-browse";
+import { clearDepthIntent, DEPTH_INTENT_MS, depthHref, depthIntent, depthLinks, filterArticles, firstDepth, NO_FILTERS, setDepthIntent, toggleVolume } from "../src/lib/articles-browse";
 import { VOLUMES } from "../src/lib/articles";
+import { byNewest, groupArticles, newestPublished, plowCell, PLOW_COLUMNS } from "../src/lib/articles-browse";
+import { vineColumns, vinePath, type VineBox } from "../src/lib/plow-vine";
+import { articleCover, articlePictures, markdown } from "./build-articles.mjs";
 import { START_HERE, START_HERE_NOTE } from "../src/lib/articles-start-here";
 import type { ArticleSummary } from "../src/lib/articles";
 let pass = 0, fail = 0;
@@ -174,12 +177,6 @@ check("filter: an empty volume shows nothing", filterArticles(vlib, { ...NO_FILT
 check("filter: volume and tradition", filterArticles(vlib, { ...NO_FILTERS, vol: 1, trad: "Islam" }).map((a) => a.slug), ["p2"]);
 check("filter: has an Extensive read", filterArticles(vlib, { ...NO_FILTERS, deep: true }).map((a) => a.slug), ["f1"]);
 check("filter: search by the volume's name, any case and accent", filterArticles(vlib, { ...NO_FILTERS, q: "  FLÓRA " }).map((a) => a.slug), ["f1"]);
-const pillarsV = VOLUMES[0];
-check("volume status: some articles", volumeStatus(pillarsV, 7, 0), { empty: false, selected: false, countLabel: "7 articles", hint: "Show Pillars of the Soul (7 articles)" });
-check("volume status: one article", volumeStatus(pillarsV, 1, 0).countLabel, "1 article");
-check("volume status: chosen", volumeStatus(pillarsV, 7, 1).selected && volumeStatus(pillarsV, 7, 1).hint.includes("Choose again to show all"), true);
-check("volume status: empty says coming soon", volumeStatus(VOLUMES[1], 0, 0), { empty: true, selected: false, countLabel: "Coming soon", hint: "The Sacred Bestiary: no articles yet, coming soon" });
-check("showing line", showingLabel(1), "Volume 1 · Pillars of the Soul");
 check("depth link", depthHref("worship", "long"), "/articles/worship?depth=long");
 check("depth links: only the depths it has, in order", depthLinks(vlib[2]), [
   { depth: "short", label: "Short · 3 min", href: "/articles/f1?depth=short" },
@@ -221,6 +218,70 @@ for (const v of VOLUMES) {
 }
 check("cover: volumes differ for one slug", new Set(VOLUMES.map((v) => coverSvg({ slug: "worship", traditions: tr3, volume: v.n }, opts))).size, 10);
 check("cover: no NaN anywhere", VOLUMES.every((v) => [1, 2, 3, 4].every((n) => !coverSvg({ slug: `n${n}`, traditions: tr3.slice(0, n), volume: v.n }, opts).includes("NaN"))), true);
+
+
+/* ---------- Articles v3 (hub b7f7ef6bd6e44c97): covers, newest first, the ox-plough grid and its vine ---------- */
+const pics = '![A lute](/article-img/eden/lute.webp "The lute")\r\ntext\n![A cup](/article-img/eden/cup.webp)\n![Other](/article-img/other/x.webp "x")';
+check("pictures: found in order, CRLF too", articlePictures(pics).map((p) => p.src), ["/article-img/eden/lute.webp", "/article-img/eden/cup.webp", "/article-img/other/x.webp"]);
+check("cover: the first in the Medium read", articleCover("eden", { short: '![S](/article-img/eden/s.webp "s")', medium: pics }), { src: "/article-img/eden/lute.webp", alt: "A lute", caption: "The lute" });
+check("cover: article.json picks one it shows", articleCover("eden", { medium: pics }, "cup.webp"), { src: "/article-img/eden/cup.webp", alt: "A cup" });
+check("cover: a pick it doesn't show falls back", articleCover("eden", { medium: pics }, "nope.webp")?.src, "/article-img/eden/lute.webp");
+check("cover: then the Extensive, then the Short", articleCover("eden", { short: "![S](/article-img/eden/s.webp)", long: "![L](/article-img/eden/l.webp)" })?.src, "/article-img/eden/l.webp");
+check("cover: only its own folder", articleCover("eden", { medium: "![Other](/article-img/other/x.webp)" }), undefined);
+check("cover: none, no cover", articleCover("eden", { medium: "just text" }), undefined);
+const built = JSON.parse(readFileSync(new URL("../public/articles/index.json", import.meta.url), "utf8")) as ArticleSummary[];
+check("cover: keeps its caption for the banner", articleCover("eden", { medium: pics })?.caption, "The lute");
+check("cover: left out of the text, the others kept", [markdown(pics, "/article-img/eden/lute.webp").html.includes("lute.webp"), markdown(pics, "/article-img/eden/lute.webp").html.includes("cup.webp")], [false, true]);
+check("eden-what-if: article.json picks the three paths", built.find((a) => a.slug === "eden-what-if")?.cover?.src, "/article-img/eden-what-if/three-paths-tree.webp");
+for (const a of built.filter((x) => x.cover)) {
+  const full = JSON.parse(readFileSync(new URL(`../public/articles/${a.slug}.json`, import.meta.url), "utf8")) as { tiers: Record<string, { html: string }> };
+  check(`${a.slug}: its cover isn't shown twice`, Object.values(full.tiers).some((t) => t.html.includes(`src="${a.cover!.src}"`)), false);
+}
+check("index.json: every cover is the article's own", built.every((a) => !a.cover || a.cover.src.startsWith(`/article-img/${a.slug}/`)), true);
+
+const dated = (slug: string, date: string, status: ArticleSummary["status"] = "published", extra: Partial<ArticleSummary> = {}) =>
+  ({ slug, title: slug.toUpperCase(), volume: 1, traditions: ["Judaism"], themes: [], status, date, summary: "", depths: {}, ...extra }) as ArticleSummary;
+const mix = [dated("old", "2026-11-01"), dated("rev", "", "review"), dated("new", "2026-12-09"), dated("mid", "2026-12-01"), dated("soon", "2026-12-20", "review")];
+check("newest first, no day last", byNewest(mix).map((a) => a.slug), ["soon", "new", "mid", "old", "rev"]);
+check("feature: the newest published", newestPublished(mix)?.slug, "new");
+check("feature: none published", newestPublished([dated("r", "2026-12-01", "review")]), undefined);
+const vols = [dated("a", "2026-12-01", "published", { volume: 7 }), dated("b", "2026-12-05", "published", { volume: 1, traditions: ["Islam", "Judaism"] }), dated("c", "2026-12-03", "published", { volume: 7, traditions: ["Christianity"] })];
+check("by volume: in volume order, newest first inside", groupArticles(vols, "volume", VOLUMES).map((g) => [g.label, g.items.map((a) => a.slug)]), [["Pillars of the Soul", ["b"]], ["Parables, Myths & Narratives", ["c", "a"]]]);
+check("by tradition: under the first one, no repeats", groupArticles(vols, "tradition", VOLUMES).map((g) => [g.label, g.items.map((a) => a.slug)]), [["Christianity", ["c"]], ["Islam", ["b"]], ["Judaism", ["a"]]]);
+check("newest: one group", groupArticles(vols, "newest", VOLUMES).map((g) => g.items.map((a) => a.slug)), [["b", "c", "a"]]);
+check("newest: nothing, no group", groupArticles([], "newest", VOLUMES), []);
+
+// as the ox ploughs: 3 columns -> 1 2 3 / 6 5 4 / 7 8
+const cells = (n: number, cols: number) => Array.from({ length: n }, (_, i) => plowCell(i, cols)).map((c) => `${c.row}.${c.col}`);
+check("plough, 3 columns", cells(8, 3), ["1.1", "1.2", "1.3", "2.3", "2.2", "2.1", "3.1", "3.2"]);
+check("plough, 3 columns, a short back row starts at the right", cells(5, 3), ["1.1", "1.2", "1.3", "2.3", "2.2"]);
+check("plough, 2 columns", cells(5, 2), ["1.1", "1.2", "2.2", "2.1", "3.1"]);
+check("plough, 1 column", cells(3, 1), ["1.1", "2.1", "3.1"]);
+check("plough: every cell once", new Set(cells(30, 3)).size, 30);
+check("plough: the page's breakpoints", PLOW_COLUMNS.map((c) => c.cols), [1, 2, 3]);
+const landingSrc = readFileSync(new URL("../src/components/articles-landing.tsx", import.meta.url), "utf8");
+check("plough: the grid's classes match the breakpoints", /sm:grid-cols-2 sm:px-8 lg:grid-cols-3/.test(landingSrc) && /sm:\[grid-row-start:var\(--r2\)\][\s\S]*lg:\[grid-column-start:var\(--c3\)\]/.test(landingSrc), true);
+
+// the vine: boxes laid out as the page would (300×400 cards, 32px gaps)
+const grid = (n: number, cols: number): VineBox[] =>
+  Array.from({ length: n }, (_, i) => {
+    const c = plowCell(i, cols);
+    return { x: 32 + (c.col - 1) * 332, y: (c.row - 1) * 440, w: 300, h: 400, ay: 84 };
+  });
+for (const [n, cols] of [[1, 1], [4, 1], [3, 3], [7, 3], [8, 3], [5, 2], [2, 2]] as const) {
+  const v = vinePath(grid(n, cols))!;
+  check(`vine ${n} cards/${cols} cols: columns seen`, v.cols, Math.min(n, cols));
+  check(`vine ${n}/${cols}: a path, no NaN`, v.d.startsWith("M") && !/NaN|Infinity/.test(v.d + v.curl + JSON.stringify(v.leaves)), true);
+  check(`vine ${n}/${cols}: leaves along it, in order`, v.leaves.length > 0 && v.leaves.every((l, i, all) => l.at >= 0 && l.at <= 1 && (!i || l.at >= all[i - 1].at - 0.2)), true);
+  const xs = [...v.d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => Number(m[1]));
+  check(`vine ${n}/${cols}: stays near the grid`, Math.min(...xs) > -60 && Math.max(...xs) < 32 + cols * 332 + 60, true);
+}
+check("vine: no cards, none", vinePath([]), null);
+check("vine: one column runs down the side", [...vinePath(grid(3, 1))!.d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].every((m) => Number(m[1]) < 32), true);
+// 7 cards in 3 columns: rows turn at the right (after 3) and the left (after 6), ending past the 7th to the right
+const v7 = vinePath(grid(7, 3))!;
+check("vine: the oldest's flower is past its right edge", v7.bud.x > 32 + 300 && v7.bud.x < 32 + 332, true);
+check("vine: columns from boxes", vineColumns(grid(7, 3)), 3);
 
 console.log(`${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

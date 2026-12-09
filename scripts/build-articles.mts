@@ -15,7 +15,7 @@ import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { buildGoDeeper } from "./build-go-deeper.mjs";
 import { writePeople } from "./build-people.mjs";
-import type { Article, ArticleSummary, Depth, RelatedArticle, StudyRef, Tier, TocEntry } from "../src/lib/articles";
+import { COVER_H, COVER_W, type Article, type ArticleSummary, type Depth, type RelatedArticle, type StudyRef, type Tier, type TocEntry } from "../src/lib/articles";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -54,7 +54,8 @@ function inline(s: string) {
     .replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, "$1<em>$2</em>");
 }
 
-export function markdown(md: string): { html: string; toc: TocEntry[]; words: number } {
+/** `skip`: a picture's src left out of the text (the cover, shown as the banner over the title instead). */
+export function markdown(md: string, skip?: string): { html: string; toc: TocEntry[]; words: number } {
   const lines = md.replace(/\r\n/g, "\n").split("\n");
   const out: string[] = [];
   const toc: TocEntry[] = [];
@@ -113,10 +114,11 @@ export function markdown(md: string): { html: string; toc: TocEntry[]; words: nu
     const img = /^!\[([^\]]*)\]\((\/article-img\/[a-z0-9/._-]+)(?:\s+"([^"]*)")?\)$/.exec(line.trim());
     if (img) {
       flush();
+      if (skip && img[2] === skip) continue; // the cover: the reader shows it, with its caption, over the title
       // our own paintings (every /article-img/ path) say so after the caption, so the caption itself can be about the scene
       const caption = img[3] && img[2].startsWith("/article-img/") ? `${inline(img[3])} <span class="text-faint">· AI illustration</span>` : img[3] ? inline(img[3]) : "";
       out.push(
-        `<figure><img src="${img[2]}" alt="${esc(img[1])}" loading="lazy" decoding="async" width="1216" height="832">${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`,
+        `<figure><img src="${img[2]}" alt="${esc(img[1])}" loading="lazy" decoding="async" width="${COVER_W}" height="${COVER_H}">${caption ? `<figcaption>${caption}</figcaption>` : ""}</figure>`,
       );
       continue;
     }
@@ -154,6 +156,22 @@ export function markdown(md: string): { html: string; toc: TocEntry[]; words: nu
   flush();
   const words = md.replace(/^!\[.*$/gm, "").replace(/[#>*_\-[\]()]/g, " ").split(/\s+/).filter((w) => /\w/.test(w)).length;
   return { html: out.join("\n"), toc, words };
+}
+
+/** The pictures an article's Markdown shows, in order: ![alt](/article-img/<slug>/<file> "caption"). */
+export function articlePictures(md: string) {
+  return [...md.matchAll(/^!\[([^\]]*)\]\((\/article-img\/[a-z0-9/._-]+)(?:\s+"([^"]*)")?\)\s*$/gm)].map((m) => ({ src: m[2], alt: m[1], caption: m[3] }));
+}
+
+/**
+ * An article's cover: `pick` (a file name in its public/article-img/<slug>/ folder, from article.json "cover") when the
+ * article shows that picture, else the first picture in the Medium read, then the Extensive, then the Short. Only the
+ * article's own folder counts. None: undefined (the cards keep the drawn pattern).
+ */
+export function articleCover(slug: string, sources: Partial<Record<Depth, string>>, pick?: string): ArticleSummary["cover"] {
+  const own = (["medium", "long", "short"] as Depth[]).flatMap((d) => articlePictures(sources[d] ?? "")).filter((p) => p.src.startsWith(`/article-img/${slug}/`));
+  const chosen = (pick && own.find((p) => p.src === `/article-img/${slug}/${pick}`)) || own[0];
+  return chosen ? { src: chosen.src, alt: chosen.alt, ...(chosen.caption ? { caption: chosen.caption } : {}) } : undefined;
 }
 
 // ── Study guide (hub 9c346b55, b53fdab9) ─────────────────────────────────────────────────────────────────────────
@@ -271,10 +289,20 @@ async function main() {
     if (meta.status === "draft") continue;
     if (meta.status === "published" && !/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) throw new Error(`${d.name}: a published article needs its date (YYYY-MM-DD)`);
     const tiers: Article["tiers"] = {};
+    const sources: Partial<Record<Depth, string>> = {};
     for (const depth of DEPTHS) {
       const md = await readFile(path.join(SRC, d.name, `${depth}.md`), "utf8").catch(() => "");
-      if (!md.trim()) continue;
-      const built = markdown(md);
+      if (md.trim()) sources[depth] = md;
+    }
+    // its cover (Articles v3, hub b7f7ef6bd6e44c97): one of its own paintings; article.json "cover": "<file>.webp" picks
+    // which, else the first in the Medium read (then Extensive, then Short); none: the cards draw the old pattern. The
+    // reader shows it as a banner over the title, so its figure is left out of the text (not shown twice).
+    const coverPick = (meta as { cover?: unknown }).cover;
+    const cover = articleCover(d.name, sources, typeof coverPick === "string" ? coverPick : undefined);
+    for (const depth of DEPTHS) {
+      const md = sources[depth];
+      if (!md) continue;
+      const built = markdown(md, cover?.src);
       // (a series article, e.g. the Pop culture Bible, names fictional people and places: no name cards for them)
       const { html, refs } = meta.series ? { html: built.html, refs: [] as StudyRef[] } : studyRefs(built.html);
       tiers[depth] = { html, toc: built.toc, words: built.words, minutes: Math.max(1, Math.round(built.words / WPM)), study: refs } satisfies Tier;
@@ -283,7 +311,9 @@ async function main() {
     const depths = Object.fromEntries(Object.entries(tiers).map(([k, t]) => [k, { words: t!.words, minutes: t!.minutes }]));
     // when the text last changed: article.json's "modified", else the last commit to its folder (no git: left out)
     const modified = meta.modified || lastCommitDay(path.join(SRC, d.name));
-    const summary: ArticleSummary = { ...meta, ...(modified && modified >= (meta.date || "") ? { modified } : {}), depths };
+    const { cover: _drop, ...metaRest } = meta as typeof meta & { cover?: unknown };
+    void _drop;
+    const summary: ArticleSummary = { ...metaRest, ...(modified && modified >= (meta.date || "") ? { modified } : {}), ...(cover ? { cover } : {}), depths };
     index.push(summary);
     built.push({ name: d.name, article: { ...summary, tiers } });
   }
