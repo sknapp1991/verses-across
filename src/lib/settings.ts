@@ -7,6 +7,8 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { STORAGE_KEY } from "./theme-script";
 import { touch } from "./stamps";
+import { cleanTabs, MAX_TABS } from "./tab-kinds";
+import { SITE_SIDE } from "./site";
 import { deviceMode, startMode, type OpenOn, type UiMode } from "./simple-home";
 import { coloursNewsDue, paletteForcesDark, startAccent, startPalette, type UiAccent, type UiPalette } from "./palette";
 import { cleanChoice, scripturesCardDue } from "./my-scriptures";
@@ -88,6 +90,8 @@ export type Settings = {
   tabs: string[];
   /** Books by most recent use ("bible/mat"), to return to the last tab of a tradition. */
   tabsRecent: string[];
+  /** Names of the open article and Study lab tabs, by tab id (tab-kinds.ts): "Truth Pt 1", "Echoes". Per device. */
+  tabLabels: Record<string, string>;
   /** Read-along: speech rate (0.5–2), chosen voice per language (voiceURI), keep going into the next chapter. */
   ttsRate: number;
   ttsVoices: Record<string, string>;
@@ -210,8 +214,8 @@ export const FONT_MIN = 10;
 export const FONT_MAX = 32;
 export const COL_MIN = 10, COL_MAX = 40; // rem
 export const STACK_MIN = 24, STACK_MAX = 100; // rem
-/** Open book tabs kept (across every tradition); past this the oldest is closed. */
-export const MAX_TABS = 60;
+/** Open tabs kept (books of every tradition, articles and Study lab pages); past this the oldest is closed. */
+export { MAX_TABS };
 export const TTS_RATE_MIN = 0.5, TTS_RATE_MAX = 2;
 
 /** Colour-blind-friendly defaults (Okabe–Ito based), tuned for both themes via CSS mix. */
@@ -245,6 +249,7 @@ const DEFAULTS: Settings = {
   versionColors: {},
   tabs: [],
   tabsRecent: [],
+  tabLabels: {},
   ttsRate: 1,
   ttsVoices: {},
   ttsRates: {},
@@ -348,8 +353,10 @@ function read(): Settings {
       langColors: p.langColors === true,
       palette: p.palette && typeof p.palette === "object" ? p.palette : {},
       versionColors: p.versionColors && typeof p.versionColors === "object" ? p.versionColors : {},
-      tabs: Array.isArray(p.tabs) ? p.tabs.filter((t): t is string => typeof t === "string").slice(0, MAX_TABS) : [],
-      tabsRecent: Array.isArray(p.tabsRecent) ? p.tabsRecent.filter((t): t is string => typeof t === "string").slice(0, MAX_TABS) : [],
+      // (page tabs only as tab-kinds.ts allows: a path on this site; none on Library Across)
+      tabs: Array.isArray(p.tabs) ? cleanTabs(p.tabs.filter((t): t is string => typeof t === "string"), SITE_SIDE === "scriptures").slice(0, MAX_TABS) : [],
+      tabsRecent: Array.isArray(p.tabsRecent) ? cleanTabs(p.tabsRecent.filter((t): t is string => typeof t === "string"), SITE_SIDE === "scriptures").slice(0, MAX_TABS) : [],
+      tabLabels: cleanLabels(p.tabLabels),
       ttsRate: num(p.ttsRate, TTS_RATE_MIN, TTS_RATE_MAX) ?? 1,
       ttsVoices: p.ttsVoices && typeof p.ttsVoices === "object" ? p.ttsVoices : {},
       ttsRates: p.ttsRates && typeof p.ttsRates === "object" ? p.ttsRates : {},
@@ -440,6 +447,14 @@ export function getSettings(): Settings {
 }
 
 /** Settings that follow you to other devices with sync (sizes and layout stay per device). */
+/** Saved tab names: strings only, kept short (an odd entry is dropped). */
+function cleanLabels(x: unknown): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (!x || typeof x !== "object" || Array.isArray(x)) return out;
+  for (const [k, v] of Object.entries(x as Record<string, unknown>)) if (typeof v === "string" && v) out[k] = v.slice(0, 80);
+  return out;
+}
+
 export const SYNCED_SETTINGS = ["versions", "setups", "activeSetup", "palette", "versionColors", "langColors", "redLetter", "levelMarks", "highlightColor", "highlightExtra", "theme", "xrefOthers", "xrefOtherSide", "ttsMix", "ttsMixOrder", "ttsRecorded", "myScriptures", "bibleCanon"] as const;
 
 /** A saved or synced "Which Bible do you read?" (anything unknown: "any"). */

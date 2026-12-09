@@ -62,7 +62,9 @@ function settingsSummary(): unknown {
     if (!s || typeof s !== "object") return null;
     // Preferences only; saved setups' names and colours aren't needed to fix a problem.
     const rest = { ...(s as Record<string, unknown>) };
-    for (const k of ["setups", "palette", "versionColors", "tabsRecent"]) delete rest[k];
+    for (const k of ["setups", "palette", "versionColors", "tabsRecent", "tabLabels"]) delete rest[k];
+    // (founder-only lab tabs carry the private lab's address: never in a report; tab-kinds.ts)
+    if (Array.isArray(rest.tabs)) rest.tabs = rest.tabs.filter((t) => !(typeof t === "string" && t.startsWith("f:")));
     const out = JSON.stringify(rest);
     return out.length > 3000 ? `${out.slice(0, 3000)}…` : rest;
   } catch {

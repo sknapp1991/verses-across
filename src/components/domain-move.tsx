@@ -10,6 +10,17 @@
  */
 import { useEffect } from "react";
 import { OTHER_ORIGIN, SITE_HOST, SITE_SIDE } from "@/lib/site";
+import { withoutPageTabs } from "@/lib/tab-kinds";
+
+/** Saved settings (JSON) without page tabs; unreadable: as it was (the receiving side checks again on load). */
+function settingsWithoutPageTabs(json: string): string {
+  try {
+    const s = JSON.parse(json);
+    return s && typeof s === "object" && !Array.isArray(s) ? JSON.stringify(withoutPageTabs(s)) : json;
+  } catch {
+    return json;
+  }
+}
 
 const OFFICIAL = SITE_HOST;
 const OLD_HOSTS = SITE_SIDE === "library" ? /^www\.libraryacross\.com$/ : /^(www\.)?snoopwiggy\.com$|^www\.versesacross\.com$/;
@@ -116,6 +127,9 @@ async function forward(origin = `https://${OFFICIAL}`, target?: string, everyTim
     const v = localStorage.getItem(k);
     if (v) local[k] = v;
   }
+  // To the other site: no article or Study lab tabs (Verses Across only; a founder-only one carries the private
+  // lab's address). tab-kinds.ts
+  if (everyTime || SITE_SIDE === "library") local["gs:settings:v1"] &&= settingsWithoutPageTabs(local["gs:settings:v1"]);
   const study = await readStudy();
   const { pathname, search, hash } = window.location;
   const dest = target ?? pathname + search + hash;
@@ -145,8 +159,10 @@ async function receive(encoded: string) {
   try {
     const data = JSON.parse(await gunzip(fromB64(encoded))) as Bundle;
     const first = localStorage.getItem(RECEIVED) !== "1";
-    for (const [k, v] of Object.entries(data.local ?? {})) {
+    for (const [k, raw] of Object.entries(data.local ?? {})) {
       if (!KEYS.includes(k)) continue;
+      // (Library Across keeps no article or lab tabs, whatever was sent)
+      const v = k === "gs:settings:v1" && SITE_SIDE === "library" ? settingsWithoutPageTabs(raw) : raw;
       const mine = localStorage.getItem(k);
       if (data.cross) {
         // Between the two sites: this site's own data always wins. Settings: keep these, add the other site's

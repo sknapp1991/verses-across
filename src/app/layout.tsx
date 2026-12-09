@@ -4,6 +4,7 @@ import { STORAGE_KEY, THEME_INIT_SCRIPT } from "@/lib/theme-script";
 import { SCRIPTURE_WORK_IDS } from "@/lib/catalog";
 import { SITE_NAME, SITE_ORIGIN, SITE_SIDE, SITE_TAGLINE } from "@/lib/site";
 import { resumeRuleJs } from "@/lib/simple-home";
+import { MAX_TABS } from "@/lib/tab-kinds";
 import { DomainMove } from "@/components/domain-move";
 import { LinkHydration } from "@/components/link-hydration";
 import { OfflineSupport } from "@/components/offline";
@@ -76,7 +77,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         {/* The open-books tab bar (tabs.tsx) shows only once the saved settings are read, after the first paint, and
             pushed the whole page down as it appeared (layout shift). Same test as tabs.tsx, before the first paint:
-            two or more of this site's books open (of the first 60, MAX_TABS in settings.ts) → <html data-tabs>, and its space is kept (globals.css).
+            two or more of this site's tabs open (of the first MAX_TABS, tab-kinds.ts; on Verses Across the article and
+            Study lab tabs count too, tab-kinds.ts) → <html data-tabs>, and its space is kept (globals.css). `n` counts the
+            books only: the resume rule below asks whether a chapter was read before.
             Also "/" (src/app/page.tsx, root-home.tsx): a reader who will be sent on to a chapter (Open on: where I left
             off, unset in Advanced, with a book open; or a #sync= / #group= link) → <html data-resume>, which hides the
             plain Home so it never flashes (simple-home.ts resumeRuleJs, tested against rootChoice; data-mode is set just
@@ -84,7 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             (its space kept), so a phone doesn't see one set of links swap for another. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||"{}");var t=Array.isArray(s.tabs)?s.tabs.filter(function(x){return typeof x==="string"}).slice(0,60):[];var S=${JSON.stringify(SCRIPTURE_WORK_IDS)},lib=${JSON.stringify(SITE_SIDE === "library")},n=0;for(var i=0;i<t.length;i++)if((S.indexOf(t[i].split("/")[0])<0)===lib)n++;var D=document.documentElement;if(n>1)D.setAttribute("data-tabs","");if(location.pathname==="/"){D.setAttribute("data-root-js","");if(${resumeRuleJs("s", "n", 'D.getAttribute("data-mode")==="simple"')})D.setAttribute("data-resume","")}}catch(e){}})();`,
+            __html: `(function(){try{var s=JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})||"{}");var t=Array.isArray(s.tabs)?s.tabs.filter(function(x){return typeof x==="string"}).slice(0,${JSON.stringify(MAX_TABS)}):[];var S=${JSON.stringify(SCRIPTURE_WORK_IDS)},lib=${JSON.stringify(SITE_SIDE === "library")},n=0,m=0;for(var i=0;i<t.length;i++){if(/^[apf]:\\//.test(t[i])){if(!lib)m++}else if((S.indexOf(t[i].split("/")[0])<0)===lib)n++}var D=document.documentElement;if(n+m>1)D.setAttribute("data-tabs","");if(location.pathname==="/"){D.setAttribute("data-root-js","");if(${resumeRuleJs("s", "n", 'D.getAttribute("data-mode")==="simple"')})D.setAttribute("data-resume","")}}catch(e){}})();`,
           }}
         />
         {/* Desktop Safari (older versions) keeps 100dvh at the size the window had when the page loaded, so after

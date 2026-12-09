@@ -511,6 +511,8 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
       <ArticleTopBar
         scroller={scroller}
         fallback="/articles"
+        // its tab in the tab row (hub 531db170): the depth it's read at, named by its short title (as on its spine)
+        tab={{ t: `a:/articles/${article.slug}${have.length > 1 ? `?depth=${depth}` : ""}`, label: article.spine || article.title.split(":")[0] }}
         actions={
           <>
             <ArticleListen slug={article.slug} title={article.title} depth={depth} />

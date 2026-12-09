@@ -7,10 +7,12 @@
 import { sideOfWork, type BookRef } from "./catalog";
 import { getSettings } from "./settings";
 import { SITE_SIDE } from "./site";
+import { isBookTab } from "./tab-kinds";
 
 export function lastRead(): BookRef | null {
   const s = getSettings();
-  const onThisSite = (t: string) => sideOfWork(t.split("/")[0]) === SITE_SIDE;
+  // (books only: an article or Study lab tab is not a place in a book; tab-kinds.ts)
+  const onThisSite = (t: string) => isBookTab(t) && sideOfWork(t.split("/")[0]) === SITE_SIDE;
   const recent = s.tabsRecent.find((r) => s.tabs.some((t) => t.startsWith(`${r}/`) && onThisSite(t)));
   const tab = s.tabs.find((t) => recent && t.startsWith(`${recent}/`) && onThisSite(t)) ?? [...s.tabs].reverse().find(onThisSite);
   if (!tab) return null;
