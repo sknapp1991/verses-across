@@ -122,8 +122,8 @@ function DayView({
   w: number;
   d: number;
   st: PathState;
-  /** "Done with today" (true), or taking the tick back (false). */
-  onDone: (done: boolean) => void;
+  /** "Done" (true: then on to the next day, or back to the path's list), or taking the tick back (false). */
+  onDone: (done: boolean, then?: "next" | "path") => void;
   onNote: (text: string) => void;
   go: (w: number, d: number) => void;
   back: () => void;
@@ -252,17 +252,27 @@ function DayView({
 
       {/* the one button of the day: ticks it (and its readings) and opens the next day */}
       {!done ? (
-        <button
-          type="button"
-          onClick={() => {
-            finishing.current = true;
-            onDone(true);
-          }}
-          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 font-semibold text-accent-ink"
-        >
-          {isToday ? "Done with today" : `Done with day ${n}`}
-          {next && <span aria-hidden>→</span>}
-        </button>
+        // two ways on from Done (hub 67f64799): the next day, or back to the path's list of days
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <button
+            type="button"
+            onClick={() => {
+              finishing.current = true;
+              onDone(true, "next");
+            }}
+            className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-4 font-semibold text-accent-ink"
+          >
+            {next ? (isToday ? "Done, next day" : `Done with day ${n}, next day`) : isToday ? "Done with today" : `Done with day ${n}`}
+            {next && <span aria-hidden>→</span>}
+          </button>
+          <button
+            type="button"
+            onClick={() => onDone(true, "path")}
+            className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line bg-panel px-4 font-semibold text-ink hover:border-accent sm:flex-none"
+          >
+            <span aria-hidden>←</span> Done, back to the path
+          </button>
+        </div>
       ) : (
         <div className="space-y-2 rounded-xl border border-line bg-panel px-4 py-3">
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
@@ -288,6 +298,9 @@ function DayView({
               {after.link === "ahead" ? `Read ahead: day ${after.next}` : `Go to day ${after.next}`} →
             </button>
           )}
+          <button type="button" onClick={back} className="ml-2 min-h-10 rounded-lg border border-line px-4 text-sm font-semibold text-ink hover:border-accent">
+            <span aria-hidden>← </span>Back to the path
+          </button>
         </div>
       )}
     </article>
@@ -710,7 +723,20 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
             w={openDay.w}
             d={openDay.d}
             st={stOf(path.id)}
-            onDone={(on) => (on ? finishDay(path, openDay.w, openDay.d) : update((s) => withDayDone(s, path.id, openDay.w, openDay.d, false)))}
+            onDone={(on, then) => {
+              if (!on) return update((s) => withDayDone(s, path.id, openDay.w, openDay.d, false));
+              if (then === "path") {
+                // ticked, then back to the path's days (the next one waiting is highlighted there)
+                const s = updatePaths((x) => withDayFinished(x, path.id, openDay.w, openDay.d, path.weeks[openDay.w].days[openDay.d].readings.map((r) => r.id), true));
+                setSaved(s);
+                setOpenDay(null);
+                setNotice(null);
+                setFocus(toKey(focusAfter(path, stateOf(s, path.id), dayNumber(path, openDay.w, openDay.d))));
+                toTop();
+                return;
+              }
+              finishDay(path, openDay.w, openDay.d);
+            }}
             onNote={(text) => setPath(path.id, (st) => ({ ...st, notes: { ...st.notes, [dayKey(openDay.w, openDay.d)]: text } }))}
             go={(w, d) => goDay(w, d)}
             notice={notice}
