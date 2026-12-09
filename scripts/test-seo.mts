@@ -72,6 +72,9 @@ for (const side of ["scriptures", "library"] as Side[]) {
   check(`${side}: every part under 50,000`, parts.filter((p) => p.entries.length > 50000).map((p) => p.id), []);
   check(`${side}: no ?v= or # in any address`, all.filter((u) => /[?#]/.test(u)).slice(0, 3), []);
   check(`${side}: dates look like dates`, parts.flatMap((p) => p.entries.filter((e) => e.lastModified && !/^\d{4}-\d{2}-\d{2}/.test(e.lastModified)).map((e) => e.url)), []);
+  // A floor, so a catalog or data mistake can't quietly shrink what search engines are told about (Dec 9: VA ~33,400, LA ~3,050).
+  const floor = side === "scriptures" ? 30000 : 2500;
+  check(`${side}: sitemap has at least ${floor} addresses`, all.length >= floor ? "ok" : `only ${all.length}`, "ok");
   check(`${side}: "pages" first, with the home page first`, [parts[0]?.id, parts[0]?.entries[0]?.url], ["pages", `${SITE}/`]);
   console.log(`${side}: ${all.length} addresses in ${parts.length} parts (${parts.map((p) => `${p.id} ${p.entries.length}`).join(", ")})`);
 }
