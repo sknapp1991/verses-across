@@ -159,9 +159,41 @@ function DayView({
     finishing.current = false;
   }, [done, w, d]);
 
+  // ← / → keys on a keyboard (not while typing), and a sideways swipe on a phone, change the day (hub 67f64799)
+  useEffect(() => {
+    const typing = (el: EventTarget | null) =>
+      el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || typing(e.target)) return;
+      const to = e.key === "ArrowLeft" ? prev : e.key === "ArrowRight" ? next : null;
+      if (!to) return;
+      e.preventDefault();
+      go(to.w, to.d);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [prev, next, go]);
+  const touch = useRef<{ x: number; y: number; t: number } | null>(null);
+  const onTouchStart = (e: React.TouchEvent) => {
+    const el = e.target as HTMLElement;
+    // not from a text box, or from anything that scrolls sideways or is being selected
+    touch.current = e.touches.length === 1 && !el.closest("textarea,input,select,[data-no-swipe]") ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() } : null;
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const s0 = touch.current;
+    touch.current = null;
+    if (!s0 || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - s0.x;
+    const dy = e.changedTouches[0].clientY - s0.y;
+    const sel = typeof window !== "undefined" ? window.getSelection() : null;
+    if (Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.5 || Date.now() - s0.t > 600 || (sel && !sel.isCollapsed)) return;
+    const to = dx < 0 ? next : prev;
+    if (to) go(to.w, to.d);
+  };
+
   const navBtn = "inline-flex min-h-10 items-center rounded-lg border border-line px-3 text-sm text-ink hover:bg-raised";
   return (
-    <article className="space-y-5">
+    <article className="space-y-5" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <nav aria-label="Days" className="flex flex-wrap items-center justify-between gap-2">
         <button type="button" onClick={back} className="min-h-10 text-sm text-accent hover:underline">
           ← {path.title}
@@ -179,6 +211,29 @@ function DayView({
           )}
         </span>
       </nav>
+      {/* this week's days as numbered dots: done ones ticked, this one filled; tap to jump */}
+      <ol aria-label={`Week ${w + 1}`} className="flex flex-wrap items-center gap-2" data-no-swipe>
+        {path.weeks[w].days.map((dd, di) => {
+          const dn = dayNumber(path, w, di);
+          const ok = !!st.done[dayKey(w, di)];
+          const here = di === d;
+          return (
+            <li key={di}>
+              <button
+                type="button"
+                onClick={() => go(w, di)}
+                aria-current={here ? "step" : undefined}
+                aria-label={`Day ${dn}: ${dd.title}${ok ? " (done)" : ""}`}
+                className={`inline-flex h-10 min-w-10 items-center justify-center rounded-full border px-2 text-sm font-semibold ${
+                  here ? "border-accent bg-accent text-accent-ink" : ok ? "border-accent bg-accent-soft text-accent" : "border-line text-muted hover:border-accent"
+                }`}
+              >
+                {ok && !here ? <span aria-hidden>✓</span> : dn}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
       {/* always there (empty when there's nothing to say), so screen readers hear a change rather than a new region */}
       <p role="status" className={notice ? "rounded-xl bg-accent-soft px-4 py-2 text-sm text-ink" : "sr-only"}>
         {notice && (
