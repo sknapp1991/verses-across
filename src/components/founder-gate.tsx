@@ -18,6 +18,7 @@ import { BADGES_EVENT, keptFounder } from "@/lib/issued-badges";
 import { SITE_SIDE } from "@/lib/site";
 import type { GraduatingPage } from "@/lib/private-lab";
 import type { ProfileIndex } from "@/lib/profile-match";
+import type { LabPageIndex } from "@/lib/own-pages";
 import { LabHome } from "./lab-home";
 
 /**
@@ -254,6 +255,26 @@ export function useProfileIndex(): ProfileIndex | null {
     if (!open) return;
     let live = true;
     void import("@/lib/profile-index").then((m) => live && setIdx(m.profileIndex()));
+    return () => {
+      live = false;
+    };
+  }, [open]);
+  return open ? idx : null;
+}
+
+/**
+ * The private lab's pages a name in Ask AI can open (own-pages-lab.ts: Councils and creeds, Sacred trees; roadmap OL,
+ * hub 8c87ee80): null unless this device is a founder's, the same check as useProfileIndex. The names and the lab's
+ * addresses load only after it passes, so no public bundle carries them.
+ */
+export function useLabPageIndex(): LabPageIndex | null {
+  const ok = useFounder();
+  const [idx, setIdx] = useState<LabPageIndex | null>(null);
+  const open = SITE_SIDE === "scriptures" && ok === true;
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    void import("@/lib/own-pages-lab").then((m) => live && setIdx(m.labPageIndex()));
     return () => {
       live = false;
     };

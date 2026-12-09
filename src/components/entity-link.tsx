@@ -11,12 +11,17 @@
  * profile window (profile-window.tsx, hub 1e7e3859); ai-window.tsx passes
  * it only on a founder's device while the profiles are private. `accent`: drawn in the site's orange, for a name the
  * answer links to its profile (hub 5989b768: the orange names open the same card, with the profile link at its foot).
+ * A name we have a page for (own-pages.ts: a tradition, a book in our library; on a founder's device also the private
+ * lab's councils and trees, own-pages-lab.ts via LabPagesContext) opens OUR card instead (roadmap OL, hub 8c87ee80):
+ * the page's title, a short line from our own data and "Open on Verses Across", with Wikipedia only as a small
+ * fallback when we have no text of our own.
  */
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useMediaQuery } from "@/lib/settings";
 import { ENTITY } from "@/lib/entities";
+import { ownPage, ownPageText, type LabPageIndex, type OwnPage } from "@/lib/own-pages";
 import type { ProfileTarget } from "@/lib/profile-match";
 import { openProfileWindow } from "./profile-window";
 
@@ -80,6 +85,56 @@ function snapshot(title: string, text: string, context: string): Promise<Summary
   return p;
 }
 
+/** The private lab's pages (founders only, founder-gate.tsx useLabPageIndex); null for everyone else. */
+export const LabPagesContext = createContext<LabPageIndex | null>(null);
+
+const clip = (s: string) => (s.length > 600 ? `${s.slice(0, 600).replace(/\s+\S*$/, "")}…` : s);
+
+/** The card of a name we have a page for: our page first, Wikipedia only when we have no text of our own. */
+function OwnCard({ page, wiki, text, onGo }: { page: OwnPage | undefined; wiki: Summary | undefined; text: string; onGo: () => void }) {
+  if (!page) return <p className="animate-pulse text-muted">Looking up {text}…</p>;
+  const away = /^https?:\/\//.test(page.href);
+  const cls = "inline-flex items-center rounded-full border border-[#5f8fc4]/60 px-3 py-1 font-medium text-[#5f8fc4] hover:bg-[#5f8fc4]/10";
+  return (
+    <>
+      <div className="min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain">
+        <div className="min-w-0">
+          <p className="font-serif text-base font-semibold leading-tight">{page.title}</p>
+          {page.description && <p className="mt-0.5 text-xs text-muted">{page.description}</p>}
+        </div>
+        {page.extract ? (
+          <p className="leading-snug">{clip(page.extract)}</p>
+        ) : wiki ? (
+          <div className="rounded-lg border border-line p-2 text-xs">
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-faint">From Wikipedia</p>
+            <p className="mt-1 leading-snug text-muted">{clip(wiki.extract)}</p>
+            <p className="mt-1 text-[11px] text-faint">
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                CC BY-SA 4.0
+              </a>{" "}
+              <a href={wiki.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                Read more
+              </a>
+            </p>
+          </div>
+        ) : null}
+      </div>
+      <p className="mt-2 flex shrink-0 flex-wrap items-center gap-2 text-sm">
+        {away ? (
+          <a href={page.href} className={cls}>
+            Open on {page.site} →
+          </a>
+        ) : (
+          <Link href={page.href} onClick={onGo} className={cls}>
+            Open on {page.site} →
+          </Link>
+        )}
+        {page.lab && <span className="text-xs text-faint">(private lab)</span>}
+      </p>
+    </>
+  );
+}
+
 /** Only one card at a time: the open card's own closer. */
 let closeOpen: (() => void) | null = null;
 
@@ -93,6 +148,10 @@ export function EntityLink({ title, text, context = "", profile, accent }: { tit
   const card = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const mine = useRef<(() => void) | null>(null);
+  // a page of ours for this name (roadmap OL): its card shows our page first
+  const lab = useContext(LabPagesContext);
+  const own = ownPage(title, text, lab);
+  const [ours, setOurs] = useState<OwnPage | undefined>(undefined);
 
   const place = (): Pos | null => {
     const el = link.current;
@@ -114,7 +173,13 @@ export function EntityLink({ title, text, context = "", profile, accent }: { tit
     setPos(p);
     mine.current = () => setPos(null);
     closeOpen = mine.current;
-    void summary(title).then((s) => (s ? s : snapshot(title, text, context))).then(setData);
+    if (own)
+      void ownPageText(own).then((p) => {
+        setOurs(p);
+        // Wikipedia only when we have no text of our own
+        if (!p.extract) void summary(title).then((s) => setData(s ?? undefined));
+      });
+    else void summary(title).then((s) => (s ? s : snapshot(title, text, context))).then(setData);
   };
   const hide = () => {
     setPos(null);
@@ -182,7 +247,9 @@ export function EntityLink({ title, text, context = "", profile, accent }: { tit
             style={{ left: pos.left, top: pos.top, bottom: pos.bottom, maxHeight: pos.max }}
             className="fixed z-[60] flex w-[min(340px,calc(100vw-16px))] print:hidden flex-col rounded-xl border border-line bg-panel p-3 text-left text-sm font-normal not-italic text-ink shadow-2xl"
           >
-            {data === undefined ? (
+            {own ? (
+              <OwnCard page={ours} wiki={data ?? undefined} text={text} onGo={hide} />
+            ) : data === undefined ? (
               <p className="animate-pulse text-muted">Looking up {text}…</p>
             ) : data === null ? (
               <p className="text-muted">Couldn’t look up {text} just now. Try again in a minute.</p>
@@ -198,27 +265,29 @@ export function EntityLink({ title, text, context = "", profile, accent }: { tit
                     {data.description && <p className="mt-0.5 text-xs text-muted">{data.description}</p>}
                   </div>
                 </div>
-                <p className="leading-snug">{data.extract.length > 600 ? `${data.extract.slice(0, 600).replace(/\s+\S*$/, "")}…` : data.extract}</p>
+                <p className="leading-snug">{clip(data.extract)}</p>
               </div>
             )}
-            <p className="mt-2 flex shrink-0 flex-wrap items-center justify-between gap-2 text-[11px] text-faint">
-              {data?.ai ? (
-                <span>A short AI summary (Wikipedia has no single article for this name). It can be wrong.</span>
-              ) : (
-                <span>
-                  From Wikipedia,{" "}
-                  <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-                    CC BY-SA 4.0
+            {!own && (
+              <p className="mt-2 flex shrink-0 flex-wrap items-center justify-between gap-2 text-[11px] text-faint">
+                {data?.ai ? (
+                  <span>A short AI summary (Wikipedia has no single article for this name). It can be wrong.</span>
+                ) : (
+                  <span>
+                    From Wikipedia,{" "}
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                      CC BY-SA 4.0
+                    </a>
+                    {data?.image ? " (picture: see the article)" : ""}
+                  </span>
+                )}
+                {data && (
+                  <a href={data.url} target="_blank" rel="noopener noreferrer" className="font-medium text-[#5f8fc4] hover:underline">
+                    {data.ai ? "Search Wikipedia →" : "Read more →"}
                   </a>
-                  {data?.image ? " (picture: see the article)" : ""}
-                </span>
-              )}
-              {data && (
-                <a href={data.url} target="_blank" rel="noopener noreferrer" className="font-medium text-[#5f8fc4] hover:underline">
-                  {data.ai ? "Search Wikipedia →" : "Read more →"}
-                </a>
-              )}
-            </p>
+                )}
+              </p>
+            )}
             {profile && (
               <p className="mt-1.5 shrink-0 text-xs">
                 <Link

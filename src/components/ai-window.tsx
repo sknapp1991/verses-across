@@ -43,9 +43,9 @@ import { useAiDockLayout } from "@/lib/ai-dock";
 import { clampDockW } from "@/lib/dock-layout";
 import { toast } from "@/lib/ui-store";
 import { RefLink } from "./ref-link";
-import { EntityLink } from "./entity-link";
+import { EntityLink, LabPagesContext } from "./entity-link";
 import { openProfileWindow, ProfileWindowHost } from "./profile-window";
-import { useProfileIndex } from "./founder-gate";
+import { useLabPageIndex, useProfileIndex } from "./founder-gate";
 import { claim, entityProfile, firstMentions, newLinker, type ProfileIndex, type ProfileLinker, type ProfileTarget } from "@/lib/profile-match";
 import Link from "next/link";
 import { ENTITY, stripEntities } from "@/lib/entities";
@@ -110,6 +110,8 @@ export function AiWindow({ dockable = false }: { dockable?: boolean | "page" }) 
   const privateMode = usePrivate();
   // Names with a profile become links (hub 65500de8): founders only while the profiles are private; null for everyone else
   const profiles = useProfileIndex();
+  // Names in the private lab (Councils and creeds, Sacred trees) open its page (roadmap OL): founders only, null otherwise
+  const labPages = useLabPageIndex();
   const wide = useMediaQuery(WIDE_QUERY, true);
   // One rule with the app shell (ai-dock.ts): a desktop screen with room beside the reading and any side panel.
   const layout = useAiDockLayout(dockable === "page" ? "page" : "shell");
@@ -410,12 +412,15 @@ export function AiWindow({ dockable = false }: { dockable?: boolean | "page" }) 
               )}
               {!!m.actions?.length && <ActionLines actions={m.actions} />}
               {m.text ? (
-                <Rich
-                  text={splitNext(m.text).body}
-                  preferWork={m.at?.work ?? ctx?.at.work}
-                  // on the finished answer only, so nothing shifts while it streams in
-                  profiles={chat.busy && i === chat.messages.length - 1 ? null : profiles}
-                />
+                // the private lab's pages its names can open (founders only; null for everyone else)
+                <LabPagesContext.Provider value={labPages}>
+                  <Rich
+                    text={splitNext(m.text).body}
+                    preferWork={m.at?.work ?? ctx?.at.work}
+                    // on the finished answer only, so nothing shifts while it streams in
+                    profiles={chat.busy && i === chat.messages.length - 1 ? null : profiles}
+                  />
+                </LabPagesContext.Provider>
               ) : m.actions?.length && !(chat.busy && i === chat.messages.length - 1) ? null : (
                 <span role="status" className="animate-pulse text-muted">
                   {m.status ?? "Thinking…"}
