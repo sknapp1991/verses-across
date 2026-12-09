@@ -332,6 +332,13 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
   );
 }
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "2026-12-09" -> "Dec 9, 2026" (by hand, so server and every time zone agree: hub f61090bf) */
+function publishedOn(d: string) {
+  const [y, m, day] = d.split("-").map(Number);
+  return `${MONTHS[m - 1]} ${day}, ${y}`;
+}
+
 function ArticleCard({ a, read, started, fresh, series }: { a: ArticleSummary; read: boolean; started?: number; fresh: boolean; series?: SeriesProgress }) {
   const depths = depthLinks(a);
   return (
@@ -350,6 +357,12 @@ function ArticleCard({ a, read, started, fresh, series }: { a: ArticleSummary; r
           <span>
             Volume {a.volume} · {volumeName(a.volume)}
           </span>
+          {a.status === "published" && a.date && (
+            <time dateTime={a.date} className="normal-case tracking-normal">
+              <span aria-hidden>· </span>
+              {publishedOn(a.date)}
+            </time>
+          )}
           {fresh && <NewTag />}
           {a.series && <span className="rounded-full border border-line px-1.5 normal-case tracking-normal">{a.series}</span>}
           {a.status !== "published" && <span className="rounded bg-amber-500/20 px-1.5 text-ink">In review</span>}

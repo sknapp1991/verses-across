@@ -495,8 +495,8 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
   const allMarks = useArticleMarks();
   const marks = useMemo(() => Object.values(allMarks).filter((m) => m.slug === article.slug).sort((x, y) => x.at - y.at), [allMarks, article.slug]);
 
-  // (a preview may not have its date yet)
-  const date = article.date ? new Date(`${article.date}T12:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : "";
+  // the day it went out (a preview shows none: its date is a plan or a draft date; hub f61090bf)
+  const date = article.status === "published" && article.date ? new Date(`${article.date}T12:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : "";
 
   return (
     <main ref={scroller} className="h-app overflow-y-auto [--bar-h:3.3125rem] bg-paper text-muted print:h-auto print:overflow-visible">

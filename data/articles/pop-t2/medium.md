@@ -100,7 +100,7 @@ Fire runs through the film: Sarah's dream of the burning playground, the explosi
 
 ## Hope at the end
 
-![A sword being hammered into a ploughshare on a glowing anvil, sparks flying.](/article-img/pop-t2/sword-into-ploughshare.webp "A sword hammered into a ploughshare, Isaiah's picture of nations learning war no more.")
+![A broad iron blade with a sword's hilt and crossguard, set in turned soil between rows of ripe wheat.](/article-img/pop-t2/sword-become-ploughshare.webp "A sword's hilt on a blade for the soil, Isaiah's picture of nations learning war no more.")
 
 *Interpretation: a reading of the story, not something its makers have said.*
 
