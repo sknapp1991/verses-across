@@ -199,6 +199,17 @@ export function withReadingRead(s: Saved, id: string, w: number, d: number, read
   return { ...s, paths: { ...s.paths, [id]: { ...st, read } } };
 }
 
+/**
+ * Study paths v2 (hub 67f64799): the day page's one "Done with today" button. The day is ticked done and each of its
+ * readings marked read too (the readings are shown on the day itself now), so the reader's bar and the "1 of 2 read"
+ * counts agree with it. Unticking only takes the day's tick away: the read marks stay, as they would in the reader.
+ */
+export function withDayFinished(s: Saved, id: string, w: number, d: number, readings: string[], done: boolean, now = Date.now()): Saved {
+  let next = withDayDone(s, id, w, d, done, now);
+  if (done) for (const r of readings) if (r) next = withReadingRead(next, id, w, d, r, true);
+  return next;
+}
+
 /** Mark one reading of day n read (opened from the path, or ticked by hand), in the saved record. Null if no such day. */
 export function markReadingRead(id: string, p: PathShape, n: number, reading: string, on = true): Saved | null {
   const at = dayAt(p, n);

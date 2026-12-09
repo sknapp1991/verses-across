@@ -388,5 +388,19 @@ check("their ids differ", P.readingId({ work: "bible", book: "luk", chapter: 10,
 check("bar: saved marks by id, arrival rule, verse match", [/readingsRead\(st, at\.w, at\.d, ids\)/.test(bar), /marksHere\(arrived\.current/.test(bar), /readingHere\(readings, bookRef, hash\)/.test(bar)], [true, true, true]);
 check("bar shows the prompt wording", bar.includes("All readings done · Mark day ${n} done"), true);
 
+// (v2, hub 67f64799) the day page's one "Done with today": the day ticked and its readings marked read
+{
+  const base: import("../src/lib/study-path-progress").Saved = { paths: { creation: { done: {}, notes: { "0-0": "kept" }, read: { "0-0:bible/jhn/1:1-5": true } } } };
+  const ids = ["tanakh/gen/1", "bible/jhn/1:1-5"];
+  const f = P.withDayFinished(base, "creation", 0, 0, ids, true, Date.UTC(2026, 11, 7, 15));
+  const st = P.stateOf(f, "creation");
+  check("v2 done: day ticked", st.done["0-0"], true);
+  check("v2 done: every reading read", P.readingsRead(st, 0, 0, ids), [true, true]);
+  check("v2 done: no prompt left", P.readingsPrompt(st, 0, 0, ids), false);
+  check("v2 done: answer kept, start set", [st.notes["0-0"], !!st.start], ["kept", true]);
+  const u = P.stateOf(P.withDayFinished(f, "creation", 0, 0, ids, false), "creation");
+  check("v2 undo: tick gone, read marks stay", [u.done["0-0"], P.readingsRead(u, 0, 0, ids)], [undefined, [true, true]]);
+}
+
 console.log(`${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

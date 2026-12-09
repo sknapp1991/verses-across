@@ -2,9 +2,11 @@
 /**
  * Study paths (/study-paths, part of the Study lab): guided four-week courses that read across
  * traditions. A path shows its weeks and days with ticks, a progress bar, "Start this path" (keeps the start date)
- * and "Today" (the first day not done yet). A day shows its readings (links into the reader), a short note on why
- * they sit together, one reflection question with a private answer box, and a "Done" tick. Each week has a folded
- * question for a study group. Everything you do here is kept only on this device (localStorage, through
+ * and "Today" (the first day not done yet). A day shows its readings' text right there (Study paths v2, my brother's
+ * hub ticket 67f64799: study-path-passage.tsx; each still opens in the reader), a short note on why they sit together,
+ * one reflection question with a private answer box, and one "Done with today" button that ticks the day (and marks
+ * its readings read) and opens the next day. Opening a path you're on goes straight to today's day while it isn't
+ * done. Each week has a folded question for a study group. Everything you do here is kept only on this device (localStorage, through
  * src/lib/study-path-progress.ts, which the reader's Study path bar uses too). The course content is in src/lib/study-paths.ts.
  *
  * A reading opened from a day carries ?path=<id>&day=<n>, so the reader shows a bar to tick the day done and come
@@ -30,23 +32,22 @@ import {
   whenLabel,
   loadPaths,
   parsePathDay,
-  pathDayQuery,
   PATHS_EVENT,
   setActive,
   updatePaths,
   stateOf,
   migrateStoredReadMarks,
-  readingsPrompt,
-  readingsRead,
   withDayDone,
-  withReadingRead,
+  withDayFinished,
+  withPathDay,
   type PathState,
   type Saved,
   type WeekDay,
 } from "@/lib/study-path-progress";
 import { LabTopBar } from "./lab-top-bar";
 import { useNow } from "./use-now";
-import { foundRef, RefLink, RefText } from "./ref-link";
+import { RefText } from "./ref-link";
+import { StudyPathPassage } from "./study-path-passage";
 
 const toKey = (at: WeekDay | null) => (at ? dayKey(at.w, at.d) : null);
 
@@ -92,93 +93,139 @@ function Tick({ on, onClick, label }: { on: boolean; onClick: () => void; label:
 
 /* ---------------- one day ---------------- */
 
+/**
+ * The day to open, opening a path: today's day while it isn't done. Null otherwise (not started, finished, a rest
+ * day, or today's day done): the path's own page shows then, with "Done for today" and the days to catch up or read
+ * ahead one tap away.
+ */
+function currentDay(path: ResolvedPath, st: PathState, now: number): WeekDay | null {
+  const t = todayOf(path, st, now);
+  if (!t.started || t.finished || t.today === null || t.todayDone) return null;
+  return dayAt(path, t.today);
+}
+
 function DayView({
   path,
   w,
   d,
   st,
-  onTick,
+  onDone,
   onNote,
-  onRead,
   go,
   back,
+  notice,
+  focusOnOpen,
   now,
 }: {
   path: ResolvedPath;
   w: number;
   d: number;
   st: PathState;
-  onTick: () => void;
+  /** "Done with today" (true), or taking the tick back (false). */
+  onDone: (done: boolean) => void;
   onNote: (text: string) => void;
-  onRead: (readingId: string, on: boolean) => void;
   go: (w: number, d: number) => void;
   back: () => void;
+  /** What just happened, shown at the top ("Day 4 done. Day 5 is for tomorrow"). */
+  notice: string | null;
+  /** Opened by a button here (not on arrival): move focus to the day's title. */
+  focusOnOpen: boolean;
   now: number;
 }) {
   const n = dayNumber(path, w, d);
   const t = todayOf(path, st, now);
   // a day still to come, opened to read ahead
   const ahead = t.started && n > (t.today ?? t.due) ? whenText(st, n, now) : null;
+  const isToday = t.started && !t.finished && n === t.today;
   const after = st.done[dayKey(w, d)] ? afterDone(path, st, n, now) : null;
   const day: ResolvedDay = path.weeks[w].days[d];
-  const ids = day.readings.map((r) => r.id);
-  const read = readingsRead(st, w, d, ids);
-  // every reading read, the day not ticked yet: a gentle prompt (never ticked for you: the question still gets its turn)
-  const prompt = readingsPrompt(st, w, d, ids);
   const k = dayKey(w, d);
   const done = !!st.done[k];
   const flat = path.weeks.flatMap((wk, wi) => wk.days.map((_, di) => ({ w: wi, d: di })));
   const i = flat.findIndex((x) => x.w === w && x.d === d);
   const prev = i > 0 ? flat[i - 1] : null;
   const next = i < flat.length - 1 ? flat[i + 1] : null;
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    // (preventScroll: the page has already been put back at the top, at once, so reduced motion is respected)
+    if (focusOnOpen) title.current?.focus({ preventScroll: true });
+  }, [w, d, focusOnOpen]);
+  // "Done with today" on a day that stays open (the last one): focus moves to the line that replaces the button
+  const finishing = useRef(false);
+  const doneLine = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (done && finishing.current) doneLine.current?.focus();
+    finishing.current = false;
+  }, [done, w, d]);
 
+  const navBtn = "inline-flex min-h-10 items-center rounded-lg border border-line px-3 text-sm text-ink hover:bg-raised";
   return (
     <article className="space-y-5">
-      <button type="button" onClick={back} className="text-sm text-accent hover:underline">
-        ← {path.title}
-      </button>
+      <nav aria-label="Days" className="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onClick={back} className="min-h-10 text-sm text-accent hover:underline">
+          ← {path.title}
+        </button>
+        <span className="flex gap-2">
+          {prev && (
+            <button type="button" onClick={() => go(prev.w, prev.d)} aria-label={`Previous day (day ${n - 1})`} className={navBtn}>
+              ← Day {n - 1}
+            </button>
+          )}
+          {next && (
+            <button type="button" onClick={() => go(next.w, next.d)} aria-label={`Next day (day ${n + 1})`} className={navBtn}>
+              Day {n + 1} →
+            </button>
+          )}
+        </span>
+      </nav>
+      {/* always there (empty when there's nothing to say), so screen readers hear a change rather than a new region */}
+      <p role="status" className={notice ? "rounded-xl bg-accent-soft px-4 py-2 text-sm text-ink" : "sr-only"}>
+        {notice && (
+          <>
+            <span aria-hidden className="mr-1 text-accent">
+              ✓
+            </span>
+            {notice}
+          </>
+        )}
+      </p>
       <header className="space-y-1">
         <p className="text-xs font-semibold uppercase tracking-[0.15em] text-accent">
-          Week {w + 1}, day {d + 1} · {path.weeks[w].title}
+          Day {n} of {dayCount(path)} · Week {w + 1}: {path.weeks[w].title}
         </p>
-        <h2 className="font-serif text-2xl font-semibold text-ink">{day.title}</h2>
-        {ahead && <p className="text-sm text-muted">For {ahead}. Reading ahead is fine: ticking it now counts.</p>}
-        {t.started && !t.finished && n === t.today && <p className="text-sm text-muted">Today&rsquo;s day.</p>}
+        <h2 ref={title} tabIndex={-1} className="font-serif text-2xl font-semibold text-ink outline-none">
+          {day.title}
+        </h2>
+        {ahead && <p className="text-sm text-muted">For {ahead}. Reading ahead is fine: it counts.</p>}
+        {isToday && <p className="text-sm text-muted">Today&rsquo;s day.</p>}
       </header>
 
-      <section className="space-y-2">
-        <h3 className="text-sm font-semibold text-ink">
-          Read
-          {day.readings.length > 1 && (
-            <span className="ml-2 font-normal text-muted">
-              {read.filter(Boolean).length} of {day.readings.length} read
-            </span>
-          )}
-        </h3>
-        <ul className="space-y-2">
-          {day.readings.map((r, i) => (
-            <li key={r.href} className="flex items-center gap-3">
-              {/* the same tick as the weekly view: marked when opened from here (the reader's bar), or by hand */}
-              <Tick on={read[i]} onClick={() => onRead(r.id, !read[i])} label={read[i] ? `Mark reading ${i + 1} as not read` : `Mark reading ${i + 1} as read`} />
-              {/* hover (or a first tap on a phone) shows the passage in a card; a click opens it */}
-              <RefLink r={foundRef(r.parts, r.label)} query={pathDayQuery(path.id, dayNumber(path, w, d))} className="block min-w-0 flex-1 rounded-xl border border-line bg-panel px-4 py-3 hover:bg-raised">
-                <span className="block font-medium text-ink">{r.label}</span>
-                <span className="block text-xs text-muted">
-                  {r.tradition}
-                  {read[i] && " · read"}
-                </span>
-              </RefLink>
-            </li>
-          ))}
-          {day.article && (
-            <li>
-              <Link href={day.article.href} className="block rounded-xl border border-line bg-panel px-4 py-3 hover:bg-raised">
-                <span className="block font-medium text-ink">{day.article.title}</span>
-                <span className="block text-xs text-muted">Article on Verses Across (optional)</span>
-              </Link>
-            </li>
-          )}
-        </ul>
+      {/* the readings, right here (v2): no trip to the reader and back for a few verses */}
+      <section aria-label="Readings" className="space-y-4">
+        {day.readings.map((r) => {
+          const href = withPathDay(r.href, path.id, n);
+          return (
+            <section key={r.id} aria-label={r.label} className="space-y-2 rounded-xl border border-line bg-panel px-4 py-3">
+              <header className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                <h3 className="font-medium text-ink">
+                  {r.label}
+                  <span className="ml-2 text-xs font-normal text-muted">{r.tradition}</span>
+                </h3>
+                {/* for context: the whole chapter, the other versions, the notes (the reader's bar brings you back) */}
+                <Link href={href} className="text-xs text-accent underline-offset-2 hover:underline">
+                  Open in the reader
+                </Link>
+              </header>
+              <StudyPathPassage parts={r.parts} href={href} label={r.label} />
+            </section>
+          );
+        })}
+        {day.article && (
+          <Link href={day.article.href} className="block rounded-xl border border-line bg-panel px-4 py-3 hover:bg-raised">
+            <span className="block font-medium text-ink">{day.article.title}</span>
+            <span className="block text-xs text-muted">Article on Verses Across (optional)</span>
+          </Link>
+        )}
       </section>
 
       <section className="space-y-1 rounded-xl bg-accent-soft px-4 py-3">
@@ -194,7 +241,7 @@ function DayView({
           <textarea
             value={st.notes[k] ?? ""}
             onChange={(e) => onNote(e.target.value)}
-            rows={5}
+            rows={4}
             placeholder="Write a few lines, if you like."
             className="w-full rounded-xl border border-line bg-panel px-3 py-2 text-base text-ink placeholder:text-faint focus:border-accent focus:outline-none"
           />
@@ -202,52 +249,46 @@ function DayView({
         <p className="text-xs text-faint">Your answer stays private: it is kept only on this device and never sent anywhere.</p>
       </section>
 
-      {prompt && (
-        <p aria-live="polite" className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-xl bg-accent-soft px-4 py-2 text-sm text-ink">
-          <span>
-            <span aria-hidden className="mr-1 text-accent">
-              ✓
+      {/* the one button of the day: ticks it (and its readings) and opens the next day */}
+      {!done ? (
+        <button
+          type="button"
+          onClick={() => {
+            finishing.current = true;
+            onDone(true);
+          }}
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 font-semibold text-accent-ink"
+        >
+          {isToday ? "Done with today" : `Done with day ${n}`}
+          {next && <span aria-hidden>→</span>}
+        </button>
+      ) : (
+        <div className="space-y-2 rounded-xl border border-line bg-panel px-4 py-3">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+            <span ref={doneLine} tabIndex={-1} className="font-semibold text-ink outline-none">
+              <span aria-hidden className="mr-1 text-accent">
+                ✓
+              </span>
+              {after ? after.text : `Day ${n} done`}
             </span>
-            All readings done ·
-          </span>
-          <button type="button" onClick={onTick} className="min-h-9 font-semibold text-accent underline-offset-2 hover:underline">
-            Mark day {n} done
-          </button>
-        </p>
+            <button type="button" onClick={() => onDone(false)} className="min-h-9 text-xs text-muted underline underline-offset-2 hover:text-ink">
+              Mark not done
+            </button>
+          </p>
+          {after?.next != null && (
+            <button
+              type="button"
+              onClick={() => {
+                const at = dayAt(path, after.next!);
+                if (at) go(at.w, at.d);
+              }}
+              className="min-h-10 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-ink"
+            >
+              {after.link === "ahead" ? `Read ahead: day ${after.next}` : `Go to day ${after.next}`} →
+            </button>
+          )}
+        </div>
       )}
-      <button
-        type="button"
-        onClick={onTick}
-        aria-pressed={done}
-        className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border px-4 text-sm font-semibold ${
-          done ? "border-accent bg-accent text-accent-ink" : "border-line bg-panel text-ink hover:bg-raised"
-        }`}
-      >
-        {done ? "✓ Done" : "Mark this day done"}
-      </button>
-      {/* back from the reader's bar this day opens here: what comes next, by the calendar */}
-      {after && (after.link === "ahead" || after.next === null) && (
-        <p aria-live="polite" className="-mt-2 text-center text-sm text-muted">
-          {after.text}.
-        </p>
-      )}
-
-      <nav className="flex items-center justify-between gap-2 text-sm">
-        {prev ? (
-          <button type="button" onClick={() => go(prev.w, prev.d)} className="rounded-lg border border-line px-3 py-2 text-ink hover:bg-raised">
-            ← Previous day
-          </button>
-        ) : (
-          <span />
-        )}
-        {next ? (
-          <button type="button" onClick={() => go(next.w, next.d)} className="rounded-lg border border-line px-3 py-2 text-ink hover:bg-raised">
-            Next day →
-          </button>
-        ) : (
-          <span />
-        )}
-      </nav>
     </article>
   );
 }
@@ -462,6 +503,9 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
   const [openPath, setOpenPath] = useState<string | null>(null);
   const [openDay, setOpenDay] = useState<WeekDay | null>(null);
   const [focus, setFocus] = useState<string | null>(null);
+  // v2: what "Done with today" just did (shown on the day it opened), and whether that day's title takes focus
+  const [notice, setNotice] = useState<string | null>(null);
+  const [focusDay, setFocusDay] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
   const now = useNow();
 
@@ -487,10 +531,15 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
     if (p && at) s = updatePaths((x) => ({ ...x, open: p.id }));
     // eslint-disable-next-line react-hooks/set-state-in-effect -- this device's record is only readable after hydration
     setSaved(s);
-    if (s.open && paths.some((x) => x.id === s.open)) setOpenPath(s.open);
+    const restored = s.open ? paths.find((x) => x.id === s.open) : undefined;
+    if (restored) setOpenPath(restored.id);
     if (p && at && back) {
       if (openIt) setOpenDay(at);
       else setFocus(toKey(focusAfter(p, stateOf(s, p.id), back.day)));
+    } else if (restored) {
+      // v2: a path you're on opens on today's day while it isn't done
+      const cur = currentDay(restored, stateOf(s, restored.id), Date.now());
+      if (cur) setOpenDay(cur);
     }
   }, [paths]);
 
@@ -514,17 +563,45 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
   const toTop = () => {
     if (mainRef.current) mainRef.current.scrollTop = 0;
   };
+  /** A path opens on the day waiting for you, if one is (else its own page: weeks, ticks, Start). */
   const choosePath = (id: string | null) => {
+    const p = id ? paths.find((x) => x.id === id) : undefined;
     setOpenPath(id);
-    setOpenDay(null);
+    const cur = p ? currentDay(p, stOf(p.id), now) : null;
+    setOpenDay(cur);
     setFocus(null);
+    setNotice(null);
+    setFocusDay(!!cur); // a day opened: focus goes to its title
     update((s) => ({ ...s, open: id ?? undefined }));
     toTop();
   };
-  const goDay = (w: number, d: number) => {
+  const goDay = (w: number, d: number, note: string | null = null) => {
     setOpenDay({ w, d });
     setFocus(null);
+    setNotice(note);
+    setFocusDay(true);
     toTop();
+  };
+  /**
+   * "Done with today": the day ticked (its readings marked read too), then on to the next day not done (wrapping
+   * back to one still to catch up), with a line saying what happened. The last one: stays, saying the path is finished.
+   */
+  const finishDay = (p: ResolvedPath, w: number, d: number) => {
+    // (the last day stays open: the day view moves focus to its "Path finished" line)
+    const s = updatePaths((x) => withDayFinished(x, p.id, w, d, p.weeks[w].days[d].readings.map((r) => r.id), true));
+    setSaved(s);
+    const st = stateOf(s, p.id);
+    const n = dayNumber(p, w, d);
+    const a = afterDone(p, st, n, now);
+    const to = focusAfter(p, st, n);
+    if (!to || (to.w === w && to.d === d)) {
+      setNotice(a.text);
+      return;
+    }
+    const k = dayNumber(p, to.w, to.d);
+    const line =
+      a.link === "ahead" ? `${a.text}: here it is, if you'd like to read ahead.` : k < n ? `Day ${n} done. Day ${k} is still to catch up.` : `${a.text}.`;
+    goDay(to.w, to.d, line);
   };
 
   const path = openPath ? paths.find((p) => p.id === openPath) : undefined;
@@ -576,12 +653,15 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
           <PathView
             path={path}
             st={stOf(path.id)}
-            onStart={() => setPath(path.id, (st) => ({ ...st, start: new Date().toISOString() }))}
+            onStart={() => {
+              setPath(path.id, (st) => ({ ...st, start: new Date().toISOString() }));
+              goDay(0, 0); // v2: straight into day 1
+            }}
             onReset={() => update((s) => ({ ...s, paths: { ...s.paths, [path.id]: EMPTY } }))}
             onRestart={() => update((s) => restartFromToday(s, path.id, path))}
             now={now}
             onTick={(w, d) => update((s) => withDayDone(s, path.id, w, d, !stateOf(s, path.id).done[dayKey(w, d)]))}
-            open={goDay}
+            open={(w, d) => goDay(w, d)}
             back={() => choosePath(null)}
             focus={focus}
           />
@@ -593,13 +673,15 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
             w={openDay.w}
             d={openDay.d}
             st={stOf(path.id)}
-            onTick={() => update((s) => withDayDone(s, path.id, openDay.w, openDay.d, !stateOf(s, path.id).done[dayKey(openDay.w, openDay.d)]))}
+            onDone={(on) => (on ? finishDay(path, openDay.w, openDay.d) : update((s) => withDayDone(s, path.id, openDay.w, openDay.d, false)))}
             onNote={(text) => setPath(path.id, (st) => ({ ...st, notes: { ...st.notes, [dayKey(openDay.w, openDay.d)]: text } }))}
-            onRead={(id, on) => update((s) => withReadingRead(s, path.id, openDay.w, openDay.d, id, on))}
-            go={goDay}
+            go={(w, d) => goDay(w, d)}
+            notice={notice}
+            focusOnOpen={focusDay}
             now={now}
             back={() => {
               setOpenDay(null);
+              setNotice(null);
               toTop();
             }}
           />
@@ -607,8 +689,10 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
 
         <footer className="space-y-1 pt-4 text-xs text-faint">
           <p>
-            Readings open in the reader in the site&rsquo;s own translations. Hebrew Bible passages open in the Tanakh (JPS
-            1917), so a few psalm verse numbers differ by one from Christian Bibles.
+            Each day&rsquo;s readings are shown right on the day, in the first version you chose in the reader for that
+            scripture (the Bible, the Quran, the Gita…; else the site&rsquo;s own), and open in the reader for the whole
+            chapter. Hebrew Bible passages are from the
+            Tanakh (JPS 1917), so a few psalm verse numbers differ by one from Christian Bibles.
           </p>
           <p>Your ticks, start dates and answers are saved only in this browser.</p>
         </footer>
