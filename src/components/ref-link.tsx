@@ -5,6 +5,7 @@
  * another reference to switch, tap outside to close); a second tap, or "Open" in the card, goes to the
  * passage and lowers the AI sheet so the reader can be seen (✦ at the top brings it back).
  */
+import { onStudyPage, readerTarget, standalone } from "@/lib/browser-tabs";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { memo, Suspense, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
@@ -90,8 +91,9 @@ type LinkProps = {
 };
 
 /**
- * `target`: open the passage in that named browser tab instead of this page (articles: "va-verses", so a
- * reader who opens three verses gets one tab, reused, not three). `versions`: show and open these versions
+ * `target`: open the passage in that named browser tab instead of this page. On an article or Study lab page the
+ * passage opens in the reader's tab without one (browser-tabs.ts readerTarget, hub 531db170: one tab, reused, not
+ * three); the installed app keeps everything in its one window. `versions`: show and open these versions
  * (Names of God: the Vulgate beside the KJV). `className`: the link's look, when a page has its own.
  * Keyboard: focus shows the card too, Tab moves into it, Escape closes it (only it, not a dialog under it).
  * The link itself keeps its hooks few (pages have hundreds) and reads no search params, so static pages still
@@ -150,14 +152,19 @@ export const RefLink = memo(function RefLink({ r, target, versions: only, classN
     window.dispatchEvent(new Event("va-jump"));
     return true;
   };
+  /** The named tab the passage opens in (see `target`), if any: none in the installed app. */
+  const tabTarget = (): string | undefined => {
+    if (standalone()) return undefined;
+    return target ?? (onStudyPage() ? (readerTarget() ?? undefined) : undefined);
+  };
   /** Open `url` in the shared tab (see `target`), bringing it to the front. */
-  const inTab = (e: React.MouseEvent, url: string) => {
+  const inTab = (e: React.MouseEvent, url: string, t: string) => {
     // Ctrl/Cmd/Shift/middle click: the browser's own new tab or window, as with any link
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
     e.preventDefault();
     hide();
     // Already in the shared tab (an article opened there): don't replace this page, use a fresh tab.
-    window.open(url, window.name === target ? "_blank" : target)?.focus();
+    window.open(url, window.name === t ? "_blank" : t)?.focus();
   };
   /** Go to `url` (the passage, or one chapter of a range); on a phone the AI sheet covers the reader, so tuck it away. */
   /** Really leaving for the reader with a study path day (`query`): the reader's bar follows that day. */
@@ -166,7 +173,8 @@ export const RefLink = memo(function RefLink({ r, target, versions: only, classN
     if (pd) setActive(pd);
   };
   const go = (e: React.MouseEvent, url: string, same: boolean) => {
-    if (target) return inTab(e, url);
+    const t = tabTarget();
+    if (t) return inTab(e, url, t);
     hide();
     follow();
     if (!isWide()) minimizeAi();
@@ -230,8 +238,8 @@ export const RefLink = memo(function RefLink({ r, target, versions: only, classN
             if (pos) return go(e, href, sameChapter); // second tap: open it
             e.preventDefault();
             show();
-          } else if (target) {
-            inTab(e, href);
+          } else if (tabTarget()) {
+            inTab(e, href, tabTarget()!);
           } else {
             hide();
             // (a plain click; Ctrl/Cmd/Shift/middle opens another tab, whose reader reads ?path=&day= itself)
@@ -271,7 +279,7 @@ export const RefLink = memo(function RefLink({ r, target, versions: only, classN
               only={only}
               pos={pos}
               cardRef={card}
-              target={target}
+              target={tabTarget()}
               hrefFor={(c) => (c === r.ref.chapter ? href : refHref(r, only, readingWork, c, false, query))}
               isHere={(c) => !!here && r.ref.work === here.work && r.ref.book === here.book && c === here.chapter}
               go={go}

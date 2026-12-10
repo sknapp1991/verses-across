@@ -236,7 +236,7 @@ export function StudyGuide({ article, depth, verses }: { article: Article; depth
           const href = readHref(r.ref, undefined, r.verse && r.to ? `${r.verse}-${r.to}` : r.verse);
           return (
             <Row key={r.label + r.start} tick={<VerseTick r={r} href={href} ctx={ctx} />}>
-              <RefLink r={r} target="va-verses" />
+              <RefLink r={r} />
             </Row>
           );
         })}

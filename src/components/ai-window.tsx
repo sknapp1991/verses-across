@@ -12,6 +12,8 @@
  * reading and the side panels (ai-dock.ts, dock-layout.ts): floating, no button, the choice kept.
  * Every question includes where the reader is (chapter, versions, Simple or Advanced), and optionally a verse.
  */
+import { onStudyPage, openIn, readerTarget } from "@/lib/browser-tabs";
+import { isReaderPath } from "@/lib/section-last";
 import { SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { useMode } from "@/lib/mode";
 import { EMPTY_LINE, helperChips } from "@/lib/helper-showcase";
@@ -131,7 +133,10 @@ export function AiWindow({ dockable = false }: { dockable?: boolean | "page" }) 
   // The helper opens chapters and pages with the app's own router (no full page load).
   const router = useRouter();
   useEffect(() => {
-    setHelperNavigate((href) => router.push(href));
+    // (from an article or lab page, a reader address opens in the reader's tab: browser-tabs.ts, hub 531db170)
+    setHelperNavigate((href) =>
+      onStudyPage() && href.startsWith("/") && isReaderPath(href.split(/[?#]/)[0]) ? openIn(readerTarget(), href, () => router.push(href)) : router.push(href),
+    );
     return () => setHelperNavigate(null);
   }, [router]);
 

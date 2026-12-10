@@ -11,6 +11,7 @@
 import { useEffect } from "react";
 import { OTHER_ORIGIN, SITE_HOST, SITE_SIDE } from "@/lib/site";
 import { withoutPageTabs } from "@/lib/tab-kinds";
+import { siteWindowName } from "@/lib/browser-tabs";
 
 /** Saved settings (JSON) without page tabs; unreadable: as it was (the receiving side checks again on load). */
 function settingsWithoutPageTabs(json: string): string {
@@ -115,7 +116,7 @@ export async function forwardTo(origin: string, path?: string, newTab = false) {
   // what lets the browser find it again.
   let tab: Window | null = null;
   if (newTab) {
-    tab = window.open("", `site-${new URL(origin).host.replace(/^www\./, "")}`);
+    tab = window.open("", siteWindowName(new URL(origin).host));
     tab?.focus();
   }
   return forward(origin, path ?? pathname + search + hash, true, tab);
@@ -220,7 +221,7 @@ export function DomainMove() {
     if (window.location.hash.startsWith(MARK)) receive(window.location.hash.slice(MARK.length));
     // One tab per site (ticket 83ae5216): this tab carries the site's name, so a link from the other site comes
     // back here rather than opening another tab. (A tab already sent elsewhere keeps its own name.)
-    if (!window.name || window.name.startsWith("site-")) window.name = `site-${window.location.host.replace(/^www\./, "")}`;
+    if (!window.name || window.name.startsWith("site-")) window.name = siteWindowName(window.location.host);
     // The other site sent this tab its data while it was already on that very page: only the #part changed.
     const onHash = () => {
       if (window.location.hash.startsWith(MARK)) receive(window.location.hash.slice(MARK.length));

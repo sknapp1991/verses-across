@@ -9,6 +9,7 @@
  * openSheet("text") / openSheet("versions") open the reader's two quick sheets instead (the Aa button: text, layout
  * and reading settings; the versions chip under the chapter name: versions & languages).
  */
+import { openStudy } from "./link-targets";
 import { ProgressGlyph } from "./trophy-icon";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
@@ -324,7 +325,7 @@ function Tiles() {
           onClick={() => {
             leaveSheetFor("");
             closeSheet();
-            router.push("/articles");
+            openStudy("/articles", () => router.push("/articles")); // (in the study tab: link-targets.ts)
           }}
         />
       )}
@@ -337,7 +338,7 @@ function Tiles() {
           onClick={() => {
             leaveSheetFor("");
             closeSheet();
-            router.push("/study-lab");
+            openStudy("/study-lab", () => router.push("/study-lab"));
           }}
         />
       )}

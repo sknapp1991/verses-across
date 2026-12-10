@@ -258,7 +258,7 @@ const ArticleBody = memo(function ArticleBody({
         frag.append(t.data.slice(at, r.start));
         const slot = newSlot();
         frag.append(slot);
-        out.push({ el: slot, node: <RefLink r={r} target="va-verses" /> });
+        out.push({ el: slot, node: <RefLink r={r} /> });
         at = r.end;
       }
       frag.append(t.data.slice(at));
@@ -511,8 +511,8 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
       <ArticleTopBar
         scroller={scroller}
         fallback="/articles"
-        // its tab in the tab row (hub 531db170): the depth it's read at, named by its short title (as on its spine)
-        tab={{ t: `a:/articles/${article.slug}${have.length > 1 ? `?depth=${depth}` : ""}`, label: article.spine || article.title.split(":")[0] }}
+        // where the Articles tab comes back to (section-tabs.tsx, hub 531db170): this article, at the depth it's read at
+        spot={`/articles/${article.slug}${have.length > 1 ? `?depth=${depth}` : ""}`}
         actions={
           <>
             <ArticleListen slug={article.slug} title={article.title} depth={depth} />

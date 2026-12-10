@@ -22,66 +22,22 @@ import { PaletteIcon } from "./icons";
 import { noteLabVisit } from "@/lib/lab-last";
 import { studyLabOpened } from "@/lib/activity";
 import { ARTICLES_CROSS, crossLinksOn } from "@/lib/cross-links";
-import { SITE_NAME, SITE_SIDE } from "@/lib/site";
-import { PUBLIC_LAB_PAGES } from "@/lib/study-lab";
-import { fallbackLabel, LAB_GROUP, pageTab } from "@/lib/tab-kinds";
+import { SITE_SIDE } from "@/lib/site";
 
 /**
- * A lab page's name for its tab (tabs.tsx): the public tools by their Study lab name; else the page's own title (the
- * private pages are all titled "Private", so their heading instead); else its address, "daily-life" → "Daily life".
+ * `extra`: buttons before light/dark (the new Study lab index's badges button). `spot`: the address the Study lab tab
+ * comes back to (section-tabs.tsx, hub 531db170), when the page knows it better than its address does (a study path at
+ * its day); left out, this page's address, read again as you leave (a lab page that keeps its place there).
  */
-function labLabel(path: string, privateHome: string | null, t: string, title: string | null): string {
-  if (path === "/study-lab") return "Study lab";
-  if (privateHome && path === privateHome) return "Private lab";
-  const pub = PUBLIC_LAB_PAGES.find((p) => p.href === path);
-  if (pub) return pub.title;
-  const doc = title?.split(" · ")[0].trim();
-  if (doc && doc !== "Private" && doc !== SITE_NAME) return doc;
-  const h1 = document.querySelector("main h1")?.textContent?.replace(/\s+/g, " ").trim();
-  if (h1) return h1.length > 40 ? `${h1.slice(0, 38).trim()}…` : h1;
-  return fallbackLabel(t);
-}
-
-/**
- * The page title last seen and the lab page it was read on. Right after a client-side visit the title can still be the
- * previous page's: then it isn't used until the second look (the heading or the address name the tab meanwhile).
- */
-let seenTitle = { path: "", title: "" };
-function currentTitle(path: string, first: boolean): string | null {
-  const title = document.title;
-  if (first && seenTitle.path && seenTitle.path !== path && seenTitle.title === title) return null;
-  seenTitle = { path, title };
-  return title;
-}
-
-/**
- * `extra`: buttons before light/dark (the new Study lab index's badges button). `tab`: this page's tab in the tab row
- * (hub 531db170), when the page knows it better than its address does (a study path and its day; null: no tab, the
- * Study paths list); left out, the page's address and title make it, the founder-only pages as "f:" tabs.
- */
-export function LabTopBar({ extra, tab }: { extra?: ReactNode; tab?: { href: string; label: string } | null } = {}) {
+export function LabTopBar({ extra, spot }: { extra?: ReactNode; spot?: string } = {}) {
   const privateHome = useContext(LabHome);
   const path = usePathname() ?? "";
-  const kind: "p" | "f" = privateHome ? "f" : "p";
-  // From the address (with its query: a lab page keeps its place there), once in the browser; the title again a
-  // moment later, as a page's title can follow its first paint on a client-side visit.
-  const [auto, setAuto] = useState<{ t: string; label: string } | null>(null);
+  // (the address with its query, once in the browser: the server renders none)
+  const [auto, setAuto] = useState<string | null>(null);
   useEffect(() => {
-    if (tab !== undefined) return;
-    const read = (first: boolean) => {
-      const t = pageTab(kind, path + window.location.search);
-      if (t) setAuto({ t, label: labLabel(path, privateHome, t, currentTitle(path, first)) });
-    };
-    read(true);
-    const id = setTimeout(() => read(false), 800);
-    return () => clearTimeout(id);
-  }, [tab, kind, path, privateHome]);
-  const own = tab ? pageTab(kind, tab.href) : null;
-  const pageTabs = {
-    tab: tab === undefined ? auto : own && tab ? { t: own, label: tab.label } : null,
-    group: LAB_GROUP.id,
-    live: tab === undefined ? kind : undefined,
-  };
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the address's query is only readable in the browser
+    setAuto(path + window.location.search);
+  }, [path]);
   // the public tool you were last in, for the Study lab index's "Continue" (lab-last.ts; public tools only)
   useEffect(() => noteLabVisit(path), [path]);
   // time on a lab page counts toward the level, like reading time (my brother, hub b7a80a20; activity.ts)
@@ -96,7 +52,7 @@ export function LabTopBar({ extra, tab }: { extra?: ReactNode; tab?: { href: str
       fallback={onIndex ? "/read" : home}
       allHref={allHref}
       allLabel={allLabel}
-      tabs={pageTabs}
+      section={{ here: "lab", spot: spot ?? auto, founderPage: !!privateHome, live: spot === undefined }}
       more={
         crossLinksOn(SITE_SIDE) && (
           <Link href={ARTICLES_CROSS.href} className="underline underline-offset-2 hover:text-ink max-sm:hidden!">

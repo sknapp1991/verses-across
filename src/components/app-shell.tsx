@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic";
 import { ProgressGlyph } from "./trophy-icon";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { BackupNudge } from "./backup-nudge";
 import { themeIsDark, updateSettings, useMediaQuery, usePaletteSync, useSettings, WIDE_QUERY } from "@/lib/settings";
 import { Modal } from "./modal";
@@ -31,6 +31,14 @@ import { pageColor, setThemeColor } from "@/lib/theme-color";
 import { applyCustomLook, colourEditorOpen } from "@/lib/custom-look";
 import { useAiDockLayout, useViewportWidth } from "@/lib/ai-dock";
 import { listFolds } from "@/lib/dock-layout";
+import { isStudyPath } from "@/lib/section-last";
+import { studyTarget } from "@/lib/browser-tabs";
+import { PUBLIC_LAB_PAGES } from "@/lib/study-lab";
+import { useLinkTargets } from "./link-targets";
+
+/** From the reader, the articles and Study lab open in their own browser tab, one reused (link-targets.ts, hub 531db170). */
+const LAB_PATHS = PUBLIC_LAB_PAGES.map((p) => p.href);
+const toStudy = (pathname: string) => (isStudyPath(pathname, LAB_PATHS) ? studyTarget() : null);
 
 /*
  * Loaded when first shown, not with the page (docs/seo-plan.md 1.8, speed; Dec 3): the Search, My Study, Plans &
@@ -111,6 +119,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   useModeSync();
   useTabsSync();
   usePreloadPanels();
+  useLinkTargets(toStudy, SITE_SIDE === "scriptures"); // (this tab keeps the site's name: DomainMove)
   const { panel, toast, tabs } = useUi();
   const wide = useMediaQuery(WIDE_QUERY, true);
   const { xrefMode } = useSettings();

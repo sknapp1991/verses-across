@@ -4,6 +4,8 @@
  * Back from a page opened on the home page goes back to the home page, scrolled where it was (home-page.tsx keeps
  * its scroll and notes which page a tile opened). Opened any other way, Back goes to `fallback` as before.
  */
+import { onStudyPage, openIn, readerTarget } from "@/lib/browser-tabs";
+import { isReaderPath } from "@/lib/section-last";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LAST_READING, NAV_STEPS, PREV_PATH } from "./nav-steps";
@@ -84,6 +86,8 @@ export function HomeAndBack({ fallback, children }: { fallback: string; children
             steps = Number(sessionStorage.getItem(NAV_STEPS) ?? "0");
           } catch {}
           if (steps > 1 && window.history.length > 1) router.back();
+          // (from an article or lab page, a reader address opens in the reader's tab: browser-tabs.ts)
+          else if (onStudyPage() && isReaderPath(fallback.split(/[?#]/)[0])) openIn(readerTarget(), fallback, () => router.push(fallback));
           else router.push(fallback);
         }}
         className="text-muted underline-offset-2 hover:text-ink hover:underline"

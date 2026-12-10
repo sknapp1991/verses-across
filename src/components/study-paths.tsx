@@ -45,7 +45,6 @@ import {
   type WeekDay,
 } from "@/lib/study-path-progress";
 import { LabTopBar } from "./lab-top-bar";
-import { TAB_HERE } from "@/lib/tab-kinds";
 import { useNow } from "./use-now";
 import { RefText } from "./ref-link";
 import { StudyPathPassage } from "./study-path-passage";
@@ -675,45 +674,15 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
 
   const path = openPath ? paths.find((p) => p.id === openPath) : undefined;
 
-  // Another study path's tab, tapped here (tabs.tsx, hub 531db170): same address, so it opens in place, as the address
-  // would on arriving (the effect above). Not one of these paths or days: left to the tab row (it loads the address).
-  useEffect(() => {
-    const on = (e: Event) => {
-      const href = String((e as CustomEvent<string>).detail ?? "");
-      const search = href.includes("?") ? href.slice(href.indexOf("?")) : "";
-      const back = parsePathDay(search);
-      const p = back ? paths.find((x) => x.id === back.path) : undefined;
-      const at = p && back ? dayAt(p, back.day) : null;
-      if (!p || !at || !back) return;
-      e.preventDefault();
-      const s = updatePaths((x) => ({ ...x, open: p.id }));
-      setSaved(s);
-      setOpenPath(p.id);
-      setNotice(null);
-      if (new URLSearchParams(search).get("view") === "day") {
-        setOpenDay(at);
-        setFocus(null);
-        setFocusDay(true);
-      } else {
-        setOpenDay(null);
-        setFocus(toKey(focusAfter(p, stateOf(s, p.id), back.day)));
-      }
-      if (mainRef.current) mainRef.current.scrollTop = 0;
-    };
-    window.addEventListener(TAB_HERE, on);
-    return () => window.removeEventListener(TAB_HERE, on);
-  }, [paths]);
-
-  // This path's tab (one per path): the day open, or the day it's at, so its tab comes back there. The list: no tab.
+  // Where the Study lab tab comes back to (section-tabs.tsx, hub 531db170): this path at the day open (or the day it's
+  // at), the address this page reads on arriving; the list: the list.
   const tabDay = path ? (openDay ?? currentDay(path, stOf(path.id), now)) : null;
   const tabN = path && tabDay ? dayNumber(path, tabDay.w, tabDay.d) : 1;
-  const tab = path
-    ? { href: `/study-paths?path=${encodeURIComponent(path.id)}&day=${tabN}${openDay ? "&view=day" : ""}`, label: openDay ? `${path.title} · Day ${tabN}` : path.title }
-    : null;
+  const spot = path ? `/study-paths?path=${encodeURIComponent(path.id)}&day=${tabN}${openDay ? "&view=day" : ""}` : "/study-paths";
 
   return (
     <main ref={mainRef} className="h-app overflow-y-auto bg-paper">
-      <LabTopBar tab={tab} />
+      <LabTopBar spot={spot} />
       <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
         <header className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Study paths</p>

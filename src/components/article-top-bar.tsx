@@ -16,8 +16,7 @@ import { PaletteIcon } from "@/components/icons";
 import { ARTICLE_LINES, ARTICLE_SIZES, type ArticleType } from "@/lib/article-reading";
 import { setArticleType, useArticleType } from "@/lib/article-study";
 import { useDismiss } from "@/lib/use-dismiss";
-import { ARTICLES_GROUP } from "@/lib/tab-kinds";
-import { PageTabs } from "@/components/tabs";
+import { SectionTabs } from "@/components/section-tabs";
 
 /** A round 44px button in the bar. */
 export const BAR_BUTTON =
@@ -163,17 +162,17 @@ export function ArticleTopBar({
   scroller,
   fallback,
   actions,
-  tab,
+  spot,
 }: {
   scroller: RefObject<HTMLElement | null>;
   fallback: string;
   /** The page's own buttons, before Aa (a BarPopup among them keeps the bar while it is open). */
   actions?: ReactNode;
-  /** This article's tab in the tab row (tabs.tsx PageTabs): "a:/articles/<slug>?depth=…" and its short title. */
-  tab?: { t: string; label: string };
+  /** This article's address for the Articles tab to come back to ("/articles/<slug>?depth=…"; section-tabs.tsx). */
+  spot?: string;
 }) {
   return (
-    <SlimTopBar scroller={scroller} fallback={fallback} allHref="/articles" allLabel="All articles" hideAllOnPhone tabs={{ tab: tab ?? null, group: ARTICLES_GROUP.id }}>
+    <SlimTopBar scroller={scroller} fallback={fallback} allHref="/articles" allLabel="All articles" hideAllOnPhone section={{ here: "articles", spot: spot ?? null }}>
       {actions}
       <TypeButton />
       <span className="hidden sm:contents">
@@ -191,7 +190,7 @@ export function ArticleTopBar({
  * page's badges button). */
 export function ArticlesIndexBar({ extra }: { extra?: ReactNode } = {}) {
   return (
-    <SlimTopBar fallback="/read" tabs={{ tab: null, group: ARTICLES_GROUP.id }}>
+    <SlimTopBar fallback="/read" section={{ here: "articles", spot: "/articles" }}>
       {extra}
       <ThemeToggle inline />
       <BarPopup id="articles-colours" label="Colours" title="Colours: the site's looks" wide icon={<PaletteIcon width={20} height={20} />}>
@@ -212,7 +211,7 @@ export function SlimTopBar({
   allLabel,
   hideAllOnPhone = false,
   more,
-  tabs,
+  section,
   children,
 }: {
   scroller?: RefObject<HTMLElement | null>;
@@ -225,11 +224,8 @@ export function SlimTopBar({
   more?: ReactNode;
   /** The right-hand group (a BarPopup among them keeps the bar while it is open). */
   children?: ReactNode;
-  /**
-   * The tab row under the bar (tabs.tsx PageTabs, hub 531db170): this page's tab, if it has one, and the group shown
-   * when it hasn't. Shows with two or more tabs open, on Verses Across only.
-   */
-  tabs?: Parameters<typeof PageTabs>[0];
+  /** The Articles | Study lab tabs under the bar (section-tabs.tsx, hub 531db170): this page's section and address. */
+  section?: Parameters<typeof SectionTabs>[0];
 }) {
   // Always in place (my brother, Dec 6, hub 3f0f602e: "always be frozen in place, so it doesnt disappear when you scroll
   // down"); the pin context stays so pop-ups need no change.
@@ -253,8 +249,8 @@ export function SlimTopBar({
           <PinContext.Provider value={pin}>{children}</PinContext.Provider>
         </div>
       </div>
-      {/* (in the same sticky block as the bar: one header, as in the reader) */}
-      {tabs && <PageTabs {...tabs} />}
+      {/* (in the same sticky block as the bar: one header) */}
+      {section && <SectionTabs {...section} />}
     </div>
   );
 }
