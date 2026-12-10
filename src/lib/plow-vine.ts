@@ -50,7 +50,7 @@ export function vinePath(boxes: VineBox[], m = 28): Vine | null {
   const leaves: VineLeaf[] = [];
   // leaves are placed per segment; their `at` is fixed once the segments are all known
   const pending: { seg: number; t: number; side: number; s: number; tilt?: number }[] = [];
-  const leaf = (seg: number, t: number, side: number, s = 14, tilt = 58) => pending.push({ seg, t, side, s, tilt });
+  const leaf = (seg: number, t: number, side: number, s = 18, tilt = 58) => pending.push({ seg, t, side, s, tilt });
 
   let end: Pt;
   let dir: number;

@@ -612,13 +612,13 @@ function PlowGrid({ items, card, label }: { items: ArticleSummary[]; card: (a: A
         >
           <g style={{ fill: "none", stroke: "var(--vine)", strokeLinecap: "round", strokeLinejoin: "round" }}>
             {/* a soft wide stroke under a firm one, and a thin light one along it: a brush's body and edge */}
-            <path data-stem d={vine.d + vine.curl} style={{ strokeWidth: 7, strokeOpacity: 0.16 }} />
-            <path data-stem d={vine.d + vine.curl} style={{ strokeWidth: 2.6, strokeOpacity: 0.9 }} />
-            <path data-stem d={vine.d} style={{ stroke: "var(--vine-leaf)", strokeWidth: 0.9, strokeOpacity: 0.7 }} />
+            <path data-stem d={vine.d + vine.curl} style={{ strokeWidth: 12, strokeOpacity: 0.22 }} />
+            <path data-stem d={vine.d + vine.curl} style={{ strokeWidth: 4.5, strokeOpacity: 1 }} />
+            <path data-stem d={vine.d} style={{ stroke: "var(--vine-leaf)", strokeWidth: 1.4, strokeOpacity: 0.8 }} />
           </g>
           {vine.leaves.map((l, i) => (
             <g key={i} data-at={l.at} transform={`translate(${l.x} ${l.y}) rotate(${l.a})`}>
-              <path d={leafPath(l.s)} style={{ fill: "var(--vine-leaf)", fillOpacity: 0.92, stroke: "var(--vine)", strokeWidth: 0.8 }} />
+              <path d={leafPath(l.s)} style={{ fill: "var(--vine-leaf)", fillOpacity: 1, stroke: "var(--vine)", strokeWidth: 1.2 }} />
               <path d={veinPath(l.s)} style={{ fill: "none", stroke: "var(--vine)", strokeWidth: 0.7, strokeOpacity: 0.75 }} />
             </g>
           ))}
