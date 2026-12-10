@@ -167,7 +167,7 @@ export function ArticleTopBar({
   spot?: string;
 }) {
   return (
-    <SlimTopBar scroller={scroller} fallback={fallback} section={{ here: "articles", spot: spot ?? null }}>
+    <SlimTopBar scroller={scroller} fallback={fallback} allHref="/articles" allLabel="All articles" hideAllOnPhone section={{ here: "articles", spot: spot ?? null }}>
       {actions}
       <TypeButton />
       <span className="hidden sm:contents">

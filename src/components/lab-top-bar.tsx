@@ -41,9 +41,8 @@ export function LabTopBar({ extra, spot }: { extra?: ReactNode; spot?: string } 
   const home = privateHome ?? "/study-lab";
   // on an index, the other way out: the private index links to the public lab, the public one needs nothing
   const onIndex = path === home;
-  // the Articles | Study lab tabs (hub 531db170) replace "All tools" and "Articles" here; a private page keeps its own
-  // way back to the private index (the Study lab tab goes to the public lab)
-  const allHref = privateHome ? (onIndex ? "/study-lab" : home) : undefined;
+  // "All tools" stays; the bar's "Articles" link went (the Articles | Study lab tabs show it, my brother, hub 531db170)
+  const allHref = onIndex ? (privateHome ? "/study-lab" : undefined) : home;
   const allLabel = onIndex ? "Study lab" : "All tools";
   return (
     <SlimTopBar
