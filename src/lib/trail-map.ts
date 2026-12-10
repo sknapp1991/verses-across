@@ -43,20 +43,42 @@ export function stoneShape(cx: number, cy: number, rx: number, ry: number, seed:
   return `${d}Z`;
 }
 
-/** A smooth line through the points (Catmull-Rom as cubic Béziers). */
-export function smoothPath(p: Pt[]): string {
-  if (!p.length) return "";
-  let d = `M${r1(p[0].x)} ${r1(p[0].y)}`;
+/** The smooth line through the points as cubic Béziers (Catmull-Rom): [from, control 1, control 2, to] each. */
+export function smoothSegments(p: Pt[]): [Pt, Pt, Pt, Pt][] {
+  const out: [Pt, Pt, Pt, Pt][] = [];
   for (let i = 0; i < p.length - 1; i++) {
     const p0 = p[i - 1] ?? p[i];
     const p1 = p[i];
     const p2 = p[i + 1];
     const p3 = p[i + 2] ?? p2;
-    const c1 = { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 };
-    const c2 = { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 };
-    d += `C${r1(c1.x)} ${r1(c1.y)} ${r1(c2.x)} ${r1(c2.y)} ${r1(p2.x)} ${r1(p2.y)}`;
+    out.push([p1, { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 }, { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 }, p2]);
   }
+  return out;
+}
+
+/** A smooth line through the points (Catmull-Rom as cubic Béziers), as an SVG path. */
+export function smoothPath(p: Pt[]): string {
+  if (!p.length) return "";
+  let d = `M${r1(p[0].x)} ${r1(p[0].y)}`;
+  for (const [, c1, c2, p2] of smoothSegments(p)) d += `C${r1(c1.x)} ${r1(c1.y)} ${r1(c2.x)} ${r1(c2.y)} ${r1(p2.x)} ${r1(p2.y)}`;
   return d;
+}
+
+/** Points along that same smooth line, about every `step` units (for walking it: the lab landing's footfalls). */
+export function sampleSmooth(p: Pt[], step = 4): Pt[] {
+  const out: Pt[] = [];
+  smoothSegments(p).forEach(([p1, c1, c2, p2], i) => {
+    const n = Math.max(2, Math.ceil(Math.hypot(p2.x - p1.x, p2.y - p1.y) / step));
+    for (let k = i ? 1 : 0; k <= n; k++) {
+      const t = k / n;
+      const u = 1 - t;
+      out.push({
+        x: u * u * u * p1.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * p2.x,
+        y: u * u * u * p1.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * p2.y,
+      });
+    }
+  });
+  return out;
 }
 
 /** A week title in lines of at most `max` characters, two lines at most (the second ends in "…" if it had to stop). */

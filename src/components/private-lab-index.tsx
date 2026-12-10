@@ -10,6 +10,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PENDING_RELEASES, READY_STATUS } from "@/lib/private-lab";
+import { LAB_IMG_H, LAB_IMG_W } from "@/lib/lab-paintings";
+import { graduatingPainting } from "@/lib/lab-paintings-graduating";
 import { VIEWS, isViewId, type ViewId } from "@/lib/private-lab-views";
 import { PrivateLabWeb } from "./private-lab-web";
 import { LabTopBar } from "./lab-top-bar";
@@ -102,17 +104,27 @@ export function PrivateLabIndex() {
             </h2>
             <p className="text-sm text-muted">Everything not yet public, in release order, with its status.</p>
             <ul className="space-y-3">
-              {PENDING_RELEASES.map((p) => (
-                <li key={p.href}>
-                  <Link href={p.href} className="block rounded-2xl border border-line bg-panel p-4 hover:bg-raised">
-                    <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <span className="font-serif text-xl font-semibold text-ink">{p.title} →</span>
-                      <span className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${p.status === READY_STATUS ? "border-accent text-accent" : "border-line text-muted"}`}>{p.status}</span>
-                    </span>
-                    <span className="mt-1 block text-sm text-muted">{p.note}</span>
-                  </Link>
-                </li>
-              ))}
+              {PENDING_RELEASES.map((p) => {
+                // the graduating tools' paintings (lab-paintings-graduating.ts): shown here, where those tools already show
+                const pic = graduatingPainting(p.href);
+                return (
+                  <li key={p.href}>
+                    <Link href={p.href} className="flex gap-4 rounded-2xl border border-line bg-panel p-4 hover:bg-raised">
+                      {pic && (
+                        // eslint-disable-next-line @next/next/no-img-element -- our own painting, a small webp at its one size
+                        <img src={pic.src} alt="" width={LAB_IMG_W} height={LAB_IMG_H} loading="lazy" decoding="async" className="aspect-[16/11] h-auto w-24 shrink-0 self-start rounded-lg border border-line object-cover sm:w-32" />
+                      )}
+                      <span className="min-w-0">
+                        <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                          <span className="font-serif text-xl font-semibold text-ink">{p.title} →</span>
+                          <span className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${p.status === READY_STATUS ? "border-accent text-accent" : "border-line text-muted"}`}>{p.status}</span>
+                        </span>
+                        <span className="mt-1 block text-sm text-muted">{p.note}</span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </section>
         )}
