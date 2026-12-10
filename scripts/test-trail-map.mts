@@ -1,0 +1,73 @@
+// Checks for Study paths v3's trail map (src/lib/trail-map.ts, hub 67f64799): the same trail every time, one stone a
+// day and a cairn a week, in reading order, inside the drawing, week names clear of the trail, and the lit / today /
+// lamp states. Run: npx tsx scripts/test-trail-map.mts
+const T = await import("../src/lib/trail-map");
+const { STUDY_PATHS } = await import("../src/lib/study-paths");
+
+let pass = 0, fail = 0;
+const check = (name: string, got: unknown, want: unknown) => {
+  const a = JSON.stringify(got), b = JSON.stringify(want);
+  if (a === b) pass++;
+  else { fail++; console.log(`FAIL ${name}: got ${a}, want ${b}`); }
+};
+
+const sizes = [5, 5, 5, 5];
+const titles = ["In the beginning", "Before anything was", "Many tellings", "Questions about beginnings"];
+
+/* ---- the desktop's column ---- */
+const v = T.verticalTrail(sizes, titles);
+check("vertical: 20 stones, 4 waymarks, 4 labels", [v.stones.length, v.waymarks.length, v.labels.length], [20, 4, 4]);
+check("vertical: deterministic", JSON.stringify(T.verticalTrail(sizes, titles)) === JSON.stringify(v), true);
+check("vertical: days numbered 1..20 with week and day", v.stones.map((s) => `${s.n}:${s.w}-${s.d}`).join(","), Array.from({ length: 20 }, (_, i) => `${i + 1}:${Math.floor(i / 5)}-${i % 5}`).join(","));
+check("vertical: stones go down the page", v.stones.every((s, i) => i === 0 || s.y > v.stones[i - 1].y), true);
+check("vertical: each cairn after its week's last stone, before the next week", v.waymarks.every((m) => {
+  const last = v.stones.filter((s) => s.w === m.w).pop()!;
+  const nextFirst = v.stones.find((s) => s.w === m.w + 1);
+  return m.y > last.y && (!nextFirst || m.y < nextFirst.y);
+}), true);
+check("vertical: inside the drawing (stone radius kept clear)", [...v.stones, ...v.waymarks].every((p) => p.x >= 20 && p.x <= v.width - 20 && p.y >= 20 && p.y <= v.height - 20), true);
+check("vertical: stones far enough apart to tap (40+ units)", v.stones.every((s, i) => i === 0 || Math.hypot(s.x - v.stones[i - 1].x, s.y - v.stones[i - 1].y) >= 40), true);
+check("vertical: every stone outline is a closed path", v.stones.every((s) => /^M[\d. -]+(Q[\d. -]+){7}Z$/.test(s.shape)), true);
+check("vertical: the trail is one smooth line", /^M[\d. -]+(C[\d. -]+)+$/.test(v.trail), true);
+check("vertical: labels on the far side, anchored to the edge", v.labels.every((l) => (l.anchor === "start" ? l.x === 8 : l.x === v.width - 8)), true);
+check("vertical: label lines", v.labels.map((l) => l.lines), [["Week 1", "In the beginning"], ["Week 2", "Before anything was"], ["Week 3", "Many tellings"], ["Week 4", "Questions about", "beginnings"]]);
+
+/* ---- the phone's strip ---- */
+const h = T.horizontalTrail(sizes);
+check("horizontal: 20 stones, 4 waymarks", [h.stones.length, h.waymarks.length], [20, 4]);
+check("horizontal: deterministic", JSON.stringify(T.horizontalTrail(sizes)) === JSON.stringify(h), true);
+check("horizontal: left to right, cairns between weeks", [...h.stones.map((s) => ({ x: s.x, k: `s${s.n}` })), ...h.waymarks.map((m) => ({ x: m.x, k: `w${m.w}` }))].sort((a, b) => a.x - b.x).map((p) => p.k).join(","),
+  "s1,s2,s3,s4,s5,w0,s6,s7,s8,s9,s10,w1,s11,s12,s13,s14,s15,w2,s16,s17,s18,s19,s20,w3");
+check("horizontal: inside the strip, buttons too (22 each way)", [...h.stones, ...h.waymarks].every((p) => p.y >= 22 && p.y <= h.height - 22 && p.x > 22 && p.x < h.width - 22), true);
+check("horizontal: a 'Week n' over each week's first stone", h.labels.map((l) => l.lines[0]), ["Week 1", "Week 2", "Week 3", "Week 4"]);
+
+/* ---- every real path draws ---- */
+for (const p of STUDY_PATHS) {
+  const s = p.weeks.map((w) => w.days.length);
+  const g = T.verticalTrail(s, p.weeks.map((w) => w.title));
+  check(`${p.id}: a stone a day, a cairn a week`, [g.stones.length, g.waymarks.length], [s.reduce((a, b) => a + b, 0), p.weeks.length]);
+  check(`${p.id}: titles fit two lines`, g.labels.every((l) => l.lines.length <= 3 && l.lines.every((x) => x.length <= 20)), true);
+}
+
+/* ---- titles ---- */
+check("wrap: short", T.wrapTitle("Many tellings"), ["Many tellings"]);
+check("wrap: three lines become two, ending in …", T.wrapTitle("One two three four five six seven eight nine ten eleven"), ["One two three four", "five six seven…"]);
+
+/* ---- states ---- */
+const done = new Set([1, 2, 3, 4, 5, 7]);
+const st = T.trailState(sizes, (n) => done.has(n), 8, 8);
+check("state: lit count", st.lit, 6);
+check("state: week 1's cairn lit, week 2's not", st.waymarks.map((w) => w.lit), [true, false, false, false]);
+check("state: today and the lamp on day 8", st.stones.filter((s) => s.today || s.here).map((s) => s.n), [8]);
+check("state: not all lit", st.allLit, false);
+const all = T.trailState(sizes, () => true, null, 20);
+check("state: the whole path lit", [all.allLit, all.lit, all.waymarks.every((w) => w.lit)], [true, 20, true]);
+check("state: nothing done, no cairns", T.trailState(sizes, () => false, null, 1).waymarks.some((w) => w.lit), false);
+check("state: an empty week's cairn never lights", T.trailState([0], () => true, null, null).waymarks[0].lit, false);
+
+/* ---- names ---- */
+check("label: done", T.stoneLabel(7, "When the heavens were unnamed", { done: true, today: false, here: false }), "Day 7: When the heavens were unnamed, done");
+check("label: today, here", T.stoneLabel(8, "Order out of struggle", { done: false, today: true, here: true }), "Day 8: Order out of struggle, today, you are here");
+
+console.log(`${pass} passed, ${fail} failed`);
+if (fail) process.exit(1);
