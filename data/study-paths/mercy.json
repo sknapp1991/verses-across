@@ -1,0 +1,214 @@
+{
+  "id": "mercy",
+  "title": "Mercy",
+  "blurb": "Mercy received and mercy given: Exodus and the Psalms, the prophets, the Gospels, the Quran, the Dhammapada and the Discourse on Love, Confucius, the Jains and the Sikh Gurus.",
+  "flora": ["hyssop", "gourd", "carob", "olive", "vine"],
+  "weeks": [
+    {
+      "title": "Merciful and gracious",
+      "group": "The same short description of God, \"gracious and merciful, slow to anger,\" is repeated across many books. Why might a tradition keep coming back to one phrase like this?",
+      "days": [
+        {
+          "title": "The LORD passed by",
+          "readings": [
+            { "work": "tanakh", "book": "exo", "chapter": 34, "v": "6-7" }
+          ],
+          "note": "God's self-description to Moses, \"merciful and gracious, long-suffering, and abundant in goodness and truth,\" is known in Jewish tradition as the Thirteen Attributes of Mercy and is echoed again and again in the Hebrew Bible.",
+          "question": "Merciful, gracious, slow to anger: which of these would you most like to grow into?"
+        },
+        {
+          "title": "As a father has compassion",
+          "readings": [
+            { "work": "tanakh", "book": "psa", "chapter": 103, "v": "8-13" },
+            { "work": "tanakh", "book": "psa", "chapter": 145, "v": "8-9" }
+          ],
+          "note": "Both psalms take up the words of Exodus 34. Psalm 103: \"Like as a father hath compassion upon his children.\" Psalm 145: \"His tender mercies are over all His works.\"",
+          "question": "\"As far as the east is from the west.\" Is there something you need to let be carried that far from you?"
+        },
+        {
+          "title": "The Beneficent, the Merciful",
+          "readings": [
+            { "work": "quran", "book": "quran", "chapter": 1, "name": "Al-Fatiha" },
+            { "work": "quran", "book": "quran", "chapter": 39, "v": "53", "name": "Az-Zumar" }
+          ],
+          "note": "Every surah but one opens \"In the name of Allah, the Beneficent, the Merciful\"; both names come from the Arabic root r-h-m, which also gives the word for womb. Surah 39: \"Despair not of the mercy of Allah, Who forgiveth all sins.\"",
+          "question": "Have you ever come close to despair? What reached you there?"
+        },
+        {
+          "title": "Mercy that embraces all things",
+          "readings": [
+            { "work": "quran", "book": "quran", "chapter": 7, "v": "156", "name": "Al-A'raf" },
+            { "work": "quran", "book": "quran", "chapter": 6, "v": "12", "name": "Al-An'am" },
+            { "work": "quran", "book": "quran", "chapter": 21, "v": "107", "name": "Al-Anbiya" }
+          ],
+          "note": "\"My mercy embraceth all things.\" Twice in Surah 6 God has \"prescribed for Himself mercy\" (verses 12 and 54), and the Prophet is sent \"as a mercy for the peoples.\"",
+          "question": "If mercy embraces all things, who is hardest for you to include?"
+        },
+        {
+          "title": "Rend your heart",
+          "readings": [
+            { "work": "tanakh", "book": "jol", "chapter": 2, "v": "12-13" },
+            { "work": "tanakh", "book": "jon", "chapter": 4 }
+          ],
+          "note": "Joel calls, \"rend your heart, and not your garments,\" with the words of Exodus 34. Jonah uses the same words in complaint, angry that Nineveh is spared, and his book ends with God's question.",
+          "question": "Jonah is upset when mercy reaches people he dislikes. Whose being shown mercy would be hard for you to welcome?"
+        }
+      ]
+    },
+    {
+      "title": "What mercy asks of us",
+      "group": "Several of this week's texts set mercy above sacrifice or ritual. Do mercy and religious practice ever pull against each other? How might they belong together?",
+      "days": [
+        {
+          "title": "Love mercy",
+          "readings": [
+            { "work": "tanakh", "book": "mic", "chapter": 6, "v": "8" },
+            { "work": "tanakh", "book": "hos", "chapter": 6, "v": "6" },
+            { "work": "bible", "book": "mat", "chapter": 9, "v": "10-13" }
+          ],
+          "note": "\"To do justly, and to love mercy, and to walk humbly with thy God.\" Hosea: \"I desire mercy, and not sacrifice,\" words Jesus quotes when he is criticized for eating with sinners.",
+          "question": "Doing justice, loving mercy, walking humbly: which comes easiest to you, and which is hardest?"
+        },
+        {
+          "title": "Blessed are the merciful",
+          "readings": [
+            { "work": "bible", "book": "mat", "chapter": 5 },
+            { "work": "bible", "book": "luk", "chapter": 6, "v": "27-36" }
+          ],
+          "note": "\"Blessed are the merciful: for they shall obtain mercy.\" In Luke's version of the sermon: \"Be ye therefore merciful, as your Father also is merciful.\"",
+          "question": "Both passages ask for love of enemies. What would one small step toward that look like this week?"
+        },
+        {
+          "title": "The steep path",
+          "readings": [
+            { "work": "quran", "book": "quran", "chapter": 90, "v": "11-17", "name": "Al-Balad" },
+            { "work": "quran", "book": "quran", "chapter": 93, "name": "Ad-Duha" },
+            { "work": "quran", "book": "quran", "chapter": 107, "name": "Al-Ma'un" }
+          ],
+          "note": "Three short surahs ask for mercy in deeds: to free a slave, to feed the orphan and the poor, not to drive the beggar away, not to \"refuse small kindnesses.\" Surah 93 reminds the Prophet that he too was once an orphan, and was sheltered.",
+          "question": "Which small kindness have you been putting off?"
+        },
+        {
+          "title": "Treating others like oneself",
+          "readings": [
+            { "work": "analects", "book": "analects", "chapter": 15, "v": "23" },
+            { "work": "jaina", "book": "akaranga", "chapter": 4, "v": "1", "label": "Akaranga Sutra, Book I, Lecture 4" },
+            { "work": "dhammapada", "book": "dhp", "chapter": 10, "v": "129-130", "label": "Dhammapada 10: The Rod" }
+          ],
+          "note": "Three ways of putting yourself in another's place: Confucius's \"What you do not want done to yourself, do not do to others\"; the Jain teaching that no living being \"should be slain, nor treated with violence\"; and the Dhammapada's \"All tremble at the rod... Treating others like oneself.\"",
+          "question": "Pick one person you will meet tomorrow. What might they fear, and what might they love?"
+        },
+        {
+          "title": "Deeds of lovingkindness",
+          "readings": [
+            { "work": "mishnah", "book": "pirkei-avot", "chapter": 1, "v": "2", "label": "Pirkei Avot 1 (Mishnah)" },
+            { "work": "bible", "book": "jas", "chapter": 2, "v": "13" },
+            { "work": "quran", "book": "quran", "chapter": 2, "v": "263", "name": "Al-Baqarah" }
+          ],
+          "note": "Shimon the Righteous taught that the world stands on three things, the last of them \"the practice of acts of piety\" (gemilut chasadim, often rendered deeds of lovingkindness). James: \"mercy rejoiceth against judgment.\" The Quran: \"A kind word with forgiveness is better than almsgiving followed by injury.\"",
+          "question": "Have you ever given something with a sting attached? How could you give it differently?"
+        }
+      ]
+    },
+    {
+      "title": "Coming home",
+      "group": "Forgiveness is sometimes mistaken for pretending harm did not happen. How do these texts hold mercy and honesty about wrongdoing together?",
+      "days": [
+        {
+          "title": "Lost and found",
+          "readings": [
+            { "work": "bible", "book": "luk", "chapter": 15 }
+          ],
+          "note": "Three parables of things lost and found: a sheep, a coin, a son. The father runs to meet the younger son; the elder son stands outside and is invited in. The story ends before we hear his answer.",
+          "question": "In the story of the two sons, where do you find yourself today: the younger, the elder, or the father?"
+        },
+        {
+          "title": "How shall I give thee up?",
+          "readings": [
+            { "work": "tanakh", "book": "hos", "chapter": 11, "v": "1-9" },
+            { "work": "tanakh", "book": "isa", "chapter": 49, "v": "14-16" }
+          ],
+          "note": "Mercy pictured as a parent's love that cannot let go: \"How shall I give thee up, Ephraim?\" and \"Can a woman forget her sucking child?\"",
+          "question": "Who has refused to give up on you?"
+        },
+        {
+          "title": "Seventy times seven",
+          "readings": [
+            { "work": "bible", "book": "mat", "chapter": 18, "v": "21-35" },
+            { "work": "bible", "book": "jhn", "chapter": 8, "v": "1-11" }
+          ],
+          "note": "Peter asks how often to forgive; the answer is \"seventy times seven,\" followed by the parable of a servant forgiven a vast debt who will not forgive a small one. In John 8 (a passage missing from some early manuscripts): \"Neither do I condemn thee: go, and sin no more.\"",
+          "question": "Is there a debt, large or small, that you are still holding against someone?"
+        },
+        {
+          "title": "New every morning",
+          "readings": [
+            { "work": "tanakh", "book": "lam", "chapter": 3, "v": "22-23" },
+            { "work": "tanakh", "book": "psa", "chapter": 136 }
+          ],
+          "note": "Written among ruins, Lamentations still says \"His compassions fail not. They are new every morning.\" Psalm 136 answers every line with \"for His mercy endureth for ever.\"",
+          "question": "What is new this morning that you could give thanks for?"
+        },
+        {
+          "title": "Thou lover of souls",
+          "readings": [
+            { "work": "bible", "book": "wis", "chapter": 11, "v": "24-26" },
+            { "work": "gita", "book": "gita", "chapter": 12, "v": "13-14" }
+          ],
+          "note": "The Wisdom of Solomon (in Catholic and Orthodox Bibles): \"thou lovest all the things that are... thou sparest all: for they are thine, O Lord, thou lover of souls.\" The Gita describes the one dear to Krishna as \"friendly and compassionate... and forgiving.\"",
+          "question": "Wisdom says nothing that was made is hated. Is there something in yourself you find hard to love?"
+        }
+      ]
+    },
+    {
+      "title": "A boundless heart",
+      "group": "After a month on mercy, what is one practice your group could take on together, and how would you help each other keep it?",
+      "days": [
+        {
+          "title": "May all beings be happy",
+          "readings": [
+            { "work": "tipitaka", "book": "kp", "chapter": 9, "label": "The Discourse on Love (Metta Sutta), Kp 9" }
+          ],
+          "note": "The Metta Sutta, recited in many Buddhist communities: \"May all beings be happy!\" and \"Even as a mother would protect with her life her child, her only child, so too for all creatures unfold a boundless heart.\" Bhikkhu Sujato translates metta as love.",
+          "question": "Try the wish slowly: for yourself, someone you love, a stranger, someone difficult. Which was hardest, and why?"
+        },
+        {
+          "title": "Hatred is laid to rest by love",
+          "readings": [
+            { "work": "dhammapada", "book": "dhp", "chapter": 1, "v": "5", "label": "Dhammapada 1: Pairs" },
+            { "work": "dhammapada", "book": "dhp", "chapter": 17, "v": "223", "label": "Dhammapada 17: Anger" }
+          ],
+          "note": "\"For never is hatred laid to rest by hate, it's laid to rest by love: this is an ancient teaching.\" And: \"Defeat anger with kindness.\"",
+          "question": "Where has anger been answered with more anger in your life? What would breaking that chain look like?"
+        },
+        {
+          "title": "The simile of the saw",
+          "readings": [
+            { "work": "tipitaka", "book": "mn", "chapter": 21, "name": "The Simile of the Saw" },
+            { "work": "tipitaka", "book": "an8", "chapter": 1, "name": "The Benefits of Love" }
+          ],
+          "note": "The Buddha asks his followers to keep a heart of love even toward those who harm them, with the hardest example he could find: bandits with a saw. AN 8.1 lists the benefits of love that is \"cultivated, developed, and practiced.\"",
+          "question": "Love that is cultivated sounds like a garden. What practice could water it this week?"
+        },
+        {
+          "title": "The son of compassion",
+          "readings": [
+            { "work": "ggs", "book": "opening-banis-japji-so-dar-sohila", "chapter": 3, "v": "44", "label": "Japji Sahib (Guru Granth Sahib, Ang 3)" },
+            { "work": "tao-te-ching", "book": "ttc", "chapter": 67 }
+          ],
+          "note": "In the Japji, the bull said to hold up the earth is \"Dharma, the son of compassion.\" The Tao Te Ching names three treasures; Legge translates the first as \"gentleness,\" a word (ci) others render as compassion.",
+          "question": "What would change if you treated compassion as something that holds the world up?"
+        },
+        {
+          "title": "Go, and do thou likewise",
+          "readings": [
+            { "work": "bible", "book": "luk", "chapter": 10, "v": "25-37" },
+            { "work": "hidden-words", "book": "hw", "chapter": 1, "v": "1", "label": "The Hidden Words, Part 1 (from the Arabic)" }
+          ],
+          "note": "Asked \"who is my neighbour?\", Jesus tells of a Samaritan, an outsider to his listeners, who \"shewed mercy.\" From the Baha'i Hidden Words: \"Possess a pure, kindly and radiant heart.\"",
+          "question": "Who is the Samaritan in your world: someone outside your circle whose mercy might surprise you?"
+        }
+      ]
+    }
+  ]
+}

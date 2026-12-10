@@ -1,0 +1,221 @@
+{
+  "id": "word",
+  "title": "The Word",
+  "blurb": "Creation by speech, sacred sound, revelation, and the words we use every day: the Bible and Tanakh, the Quran, the Gita and Upanishads, the Guru Granth Sahib, the Buddha and Confucius.",
+  "flora": ["almond", "reed", "wheat", "olive", "mustard"],
+  "weeks": [
+    {
+      "title": "Spoken into being",
+      "group": "Many traditions picture creation as speech. Why do you think speaking, rather than building or giving birth, became such a strong image?",
+      "days": [
+        {
+          "title": "And God said",
+          "readings": [
+            { "work": "tanakh", "book": "gen", "chapter": 1, "v": "1-5" },
+            { "work": "tanakh", "book": "psa", "chapter": 33, "v": "6-9" }
+          ],
+          "note": "In Genesis each day begins with speech: \"And God said.\" The psalm gathers it into one line: \"By the word of the LORD were the heavens made.\"",
+          "question": "Words begin things. What has a single sentence started in your life?"
+        },
+        {
+          "title": "The Word was made flesh",
+          "readings": [
+            { "work": "bible", "book": "jhn", "chapter": 1, "v": "1-18" },
+            { "work": "bible", "book": "heb", "chapter": 11, "v": "3" }
+          ],
+          "note": "John's Gospel speaks of the Word (Greek logos) present in the beginning, then says \"the Word was made flesh, and dwelt among us.\" Hebrews: \"the worlds were framed by the word of God.\"",
+          "question": "John speaks of the Word dwelling among people. When have words become something you could almost touch?"
+        },
+        {
+          "title": "Be! and it is",
+          "readings": [
+            { "work": "quran", "book": "quran", "chapter": 2, "v": "117", "name": "Al-Baqarah" },
+            { "work": "quran", "book": "quran", "chapter": 3, "v": "59", "name": "Al Imran" }
+          ],
+          "note": "In the Quran God's creating command is a single word: \"Be!\" (kun) \"and it is.\" The same words are used of the creation of Adam in Surah 3.",
+          "question": "\"Be!\" and it is. Is there something you keep waiting to begin that one word from you could start?"
+        },
+        {
+          "title": "Ten utterances",
+          "readings": [
+            { "work": "mishnah", "book": "pirkei-avot", "chapter": 5, "v": "1", "label": "Pirkei Avot 5 (Mishnah)" },
+            { "work": "bible", "book": "wis", "chapter": 9, "v": "1" }
+          ],
+          "note": "The sages of the Mishnah teach, \"With ten utterances the world was created,\" and ask why ten, when one would have done. The Wisdom of Solomon (in Catholic and Orthodox Bibles) prays to the one \"who hast made all things with thy word.\"",
+          "question": "The Mishnah asks why ten sayings and not one. Why do you think good things often take many words rather than one?"
+        },
+        {
+          "title": "With one word",
+          "readings": [
+            { "work": "ggs", "book": "opening-banis-japji-so-dar-sohila", "chapter": 3, "v": "56", "label": "Japji Sahib (Ang 3)" },
+            { "work": "ggs", "book": "opening-banis-japji-so-dar-sohila", "chapter": 4, "v": "24-30", "label": "Japji Sahib (Ang 4)" },
+            { "work": "popol-vuh-full", "book": "popol-vuh-full", "chapter": 2, "label": "Popol Vuh: The Creation of the World" }
+          ],
+          "note": "The Japji praises the One who \"created the vast expanse of the Universe with One Word!\" and goes on, \"From the Word, comes the Naam.\" In the Maya Popol Vuh, the makers speak and the earth is made by their word.",
+          "question": "If the world is spoken, what in your surroundings feels most like a word being said?"
+        }
+      ]
+    },
+    {
+      "title": "Sacred sound",
+      "group": "Sacred words are repeated in many traditions: Om, a psalm, a divine name, a short prayer. What does repetition do to a word, and to the one who repeats it?",
+      "days": [
+        {
+          "title": "It is Om",
+          "readings": [
+            { "work": "upanishads", "book": "chandogya", "chapter": 1, "label": "Chandogya Upanishad 1.1" },
+            { "work": "upanishads", "book": "katha", "chapter": 2, "v": "15-17", "label": "Katha Upanishad 1.2" }
+          ],
+          "note": "The Chandogya opens with meditation on the syllable Om. In the Katha, Yama, lord of death, tells the boy Nachiketas: \"That word which all the Vedas record... that word I tell thee briefly, it is Om.\"",
+          "question": "Is there a word or sound that quiets you? What is it, and why does it work?"
+        },
+        {
+          "title": "Of speech I am the one syllable",
+          "readings": [
+            { "work": "gita", "book": "gita", "chapter": 10, "v": "25" },
+            { "work": "gita", "book": "gita", "chapter": 8, "v": "13" },
+            { "work": "gita", "book": "gita", "chapter": 17, "v": "23-24" }
+          ],
+          "note": "Krishna says, \"of speech I am the one syllable; of sacrifices I am the sacrifice of silent repetitions.\" Elsewhere the Gita ties Om to remembrance at the hour of death and to the start of every act of sacrifice, gift and austerity.",
+          "question": "Silent repetition is named among the highest offerings. What do you repeat to yourself most days, aloud or not?"
+        },
+        {
+          "title": "The bow and the arrow",
+          "readings": [
+            { "work": "upanishads", "book": "mundaka", "chapter": 4, "v": "3-4", "label": "Mundaka Upanishad 2.2" },
+            { "work": "gita", "book": "gita", "chapter": 7, "v": "8" }
+          ],
+          "note": "\"Om is the bow, the Self is the arrow, Brahman is called its aim.\" In the Gita, Krishna is \"the Word of Power in all the Vedas.\"",
+          "question": "The Mundaka pictures attention as an arrow. What is your attention aimed at right now?"
+        },
+        {
+          "title": "Words in the body",
+          "readings": [
+            { "work": "tanakh", "book": "jer", "chapter": 1, "v": "9" },
+            { "work": "tanakh", "book": "ezk", "chapter": 3, "v": "1-3" },
+            { "work": "tanakh", "book": "psa", "chapter": 19, "v": "2-5" }
+          ],
+          "note": "The Hebrew prophets receive words bodily: Jeremiah's mouth is touched, Ezekiel eats a scroll that is \"as honey for sweetness.\" Psalm 19 hears the heavens speak: \"There is no speech, there are no words.\"",
+          "question": "Ezekiel eats the scroll. What words have you taken in so deeply that they became part of you?"
+        },
+        {
+          "title": "A still small voice",
+          "readings": [
+            { "work": "tao-te-ching", "book": "ttc", "chapter": 1 },
+            { "work": "tao-te-ching", "book": "ttc", "chapter": 56 },
+            { "work": "tanakh", "book": "1ki", "chapter": 19, "v": "11-12" }
+          ],
+          "note": "Some passages honor the limits of words: \"The name that can be named is not the enduring and unchanging name\"; \"He who knows (the Tao) does not (care to) speak (about it).\" Elijah meets God not in wind, earthquake or fire but in \"a still small voice.\"",
+          "question": "When did silence say more to you than any words could?"
+        }
+      ]
+    },
+    {
+      "title": "Revelation",
+      "group": "Traditions describe revelation in different ways: words given to a prophet, inspiration, a vision, a voice, a teacher's memory. How does your view of how a text came about shape the way you read it?",
+      "days": [
+        {
+          "title": "Read!",
+          "readings": [
+            { "work": "quran", "book": "quran", "chapter": 96, "v": "1-5", "name": "Al-Alaq" },
+            { "work": "quran", "book": "quran", "chapter": 97, "name": "Al-Qadr" }
+          ],
+          "note": "Muslim tradition holds that the first verses revealed to the Prophet Muhammad were the opening of Surah 96: \"Read: In the name of thy Lord who createth.\" Surah 97 speaks of the Night of Power, \"better than a thousand months.\"",
+          "question": "The first word is \"Read!\" What are you reading in this season of life, and what is it doing to you?"
+        },
+        {
+          "title": "If the trees were pens",
+          "readings": [
+            { "work": "quran", "book": "quran", "chapter": 42, "v": "51", "name": "Ash-Shura" },
+            { "work": "quran", "book": "quran", "chapter": 31, "v": "27", "name": "Luqman" },
+            { "work": "quran", "book": "quran", "chapter": 55, "v": "1-4", "name": "Ar-Rahman" }
+          ],
+          "note": "The Quran describes how God speaks to people, \"by revelation or from behind a veil,\" or through a messenger, and says that if all the trees were pens and the sea ink, \"the words of Allah could not be exhausted.\" Surah 55 opens: the Beneficent \"hath made known the Qur'an... He hath taught him utterance.\"",
+          "question": "If the words of God cannot run out, what would it mean for you to keep listening?"
+        },
+        {
+          "title": "Not by bread only",
+          "readings": [
+            { "work": "tanakh", "book": "deu", "chapter": 8, "v": "3" },
+            { "work": "bible", "book": "mat", "chapter": 4, "v": "1-4" },
+            { "work": "tanakh", "book": "psa", "chapter": 119, "v": "105" }
+          ],
+          "note": "\"Man doth not live by bread only\" (Deuteronomy) is the answer Jesus gives in the wilderness. Psalm 119, the longest psalm, is a long meditation on God's word: \"Thy word is a lamp unto my feet.\"",
+          "question": "What feeds you that is not bread?"
+        },
+        {
+          "title": "Rain, a sword, a fire",
+          "readings": [
+            { "work": "tanakh", "book": "isa", "chapter": 55, "v": "10-11" },
+            { "work": "bible", "book": "heb", "chapter": 4, "v": "12" },
+            { "work": "tanakh", "book": "jer", "chapter": 23, "v": "29" }
+          ],
+          "note": "Isaiah likens God's word to rain that does not return empty; Hebrews calls it \"sharper than any twoedged sword\"; Jeremiah: \"Is not My word like as fire?\"",
+          "question": "Rain, a sword, fire: which image fits the way words of faith or wisdom have worked in you?"
+        },
+        {
+          "title": "Thought, word and deed",
+          "readings": [
+            { "work": "gathas", "book": "gathas", "chapter": 1, "label": "Gathas: Yasna 28" },
+            { "work": "ggs", "book": "opening-banis-japji-so-dar-sohila", "chapter": 2, "v": "21", "label": "Japji Sahib (Ang 2)" }
+          ],
+          "note": "Yasna 28 begins with a blessing on \"the thought... the word... the deed,\" the triad Zoroastrians still keep as good thoughts, good words, good deeds. Sikhs honor the Guru Granth Sahib, the written Word, as their living Guru; the Japji says \"the Guru's Word is the Sound-current of the Naad.\"",
+          "question": "Thought, word, deed: where do yours most often come apart, and where do they line up?"
+        }
+      ]
+    },
+    {
+      "title": "Our words",
+      "group": "If words can create, what responsibility comes with the ordinary words we use every day, in person and online? What would your group want to practice?",
+      "days": [
+        {
+          "title": "True, beneficial, timely",
+          "readings": [
+            { "work": "tipitaka", "book": "mn", "chapter": 58, "name": "With Prince Abhaya" },
+            { "work": "dhammapada", "book": "dhp", "chapter": 8, "v": "100", "label": "Dhammapada 8: Thousands" }
+          ],
+          "note": "The Buddha says he speaks only what is \"true, correct, and beneficial,\" and knows the right time to say it, even when it is unwelcome. The Dhammapada: \"Better than a thousand meaningless sayings is a single meaningful saying.\"",
+          "question": "Think of something true you need to say. Is it beneficial? Is now the right time?"
+        },
+        {
+          "title": "Death and life in the tongue",
+          "readings": [
+            { "work": "bible", "book": "jas", "chapter": 3 },
+            { "work": "tanakh", "book": "pro", "chapter": 18, "v": "21" },
+            { "work": "gita", "book": "gita", "chapter": 17, "v": "15" }
+          ],
+          "note": "James: \"the tongue is a little member, and boasteth great things.\" Proverbs: \"Death and life are in the power of the tongue.\" The Gita counts kind and truthful speech as \"the austerity of speech.\"",
+          "question": "Which of your words this week gave life, and which did not?"
+        },
+        {
+          "title": "One word for a whole life",
+          "readings": [
+            { "work": "analects", "book": "analects", "chapter": 15, "v": "23" },
+            { "work": "analects", "book": "analects", "chapter": 13, "v": "3" }
+          ],
+          "note": "Asked for \"one word which may serve as a rule of practice for all one's life,\" Confucius answers \"reciprocity.\" Asked what he would do first in government, he says: \"rectify names,\" so that words match what is real.",
+          "question": "Where do your words and the reality they describe not quite match?"
+        },
+        {
+          "title": "What is truth?",
+          "readings": [
+            { "work": "bible", "book": "jhn", "chapter": 18, "v": "33-38" }
+          ],
+          "article": "truth-part-1",
+          "note": "Pilate asks \"What is truth?\" and goes out without waiting for an answer. Our article On Truth, Part 1 gathers how scriptures and philosophers have answered him.",
+          "question": "Where in your speech is it hardest for you to be fully truthful?"
+        },
+        {
+          "title": "The words of my mouth",
+          "readings": [
+            { "work": "tanakh", "book": "psa", "chapter": 19, "v": "15" },
+            { "work": "tanakh", "book": "isa", "chapter": 40, "v": "8" },
+            { "work": "ggs", "book": "opening-banis-japji-so-dar-sohila", "chapter": 4, "v": "24-30", "label": "Japji Sahib (Ang 4)" }
+          ],
+          "note": "A prayer many still say: \"Let the words of my mouth and the meditation of my heart be acceptable before Thee.\" Isaiah: \"the word of our God shall stand for ever.\" And the Japji: \"From the Word, comes spiritual wisdom.\"",
+          "question": "After four weeks, what one word or line will you carry with you?"
+        }
+      ]
+    }
+  ]
+}

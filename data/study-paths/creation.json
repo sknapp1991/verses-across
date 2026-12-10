@@ -1,0 +1,209 @@
+{
+  "id": "creation",
+  "title": "Creation across traditions",
+  "blurb": "How the world began, told by Genesis and John, the Quran, Babylon, the Vedas and Upanishads, the Tao, the Maya, the Norse and more.",
+  "flora": ["cedar", "reed", "fig", "lotus"],
+  "weeks": [
+    {
+      "title": "In the beginning",
+      "group": "Genesis tells creation as a sequence of days, John as a Word, the Quran as signs spread through the whole book. What does each way of telling help you notice that the others might not?",
+      "days": [
+        {
+          "title": "Two openings",
+          "readings": [
+            { "work": "tanakh", "book": "gen", "chapter": 1 },
+            { "work": "bible", "book": "jhn", "chapter": 1, "v": "1-5" }
+          ],
+          "note": "Both books begin with the same words, \"In the beginning.\" Genesis tells six days and a seventh of rest; John's Gospel returns to that beginning and places the Word at its center.",
+          "question": "Genesis keeps saying \"it was good.\" What in your own day would you call good, if you stopped to look at it?"
+        },
+        {
+          "title": "Dust and breath",
+          "readings": [
+            { "work": "tanakh", "book": "gen", "chapter": 2 }
+          ],
+          "note": "A second telling, closer to the ground: dust, breath, a garden, a name for every animal. Readers have long noticed how different it feels from chapter 1; the book keeps both side by side.",
+          "question": "The human is formed from dust and given breath. Which feels truer of you today: the dust or the breath?"
+        },
+        {
+          "title": "A hymn of everything alive",
+          "readings": [
+            { "work": "tanakh", "book": "psa", "chapter": 104 }
+          ],
+          "note": "Genesis 1 lists creation in order; this psalm sings it, from springs and birds to lions, ships and the sea, and ends with every creature waiting on the breath that is sent (verses 29-30).",
+          "question": "The psalm notices small things: a stork in the fir trees, wild goats on the hills. What small living thing did you notice this week?"
+        },
+        {
+          "title": "Where were you?",
+          "readings": [
+            { "work": "tanakh", "book": "job", "chapter": 38 },
+            { "work": "tanakh", "book": "pro", "chapter": 8, "v": "22-31" }
+          ],
+          "note": "Two more biblical pictures of the beginning: God answers Job out of the whirlwind with questions, and Wisdom speaks as one who was there: \"When He established the heavens, I was there.\"",
+          "question": "Job is answered with questions, not explanations. Is there a question you have learned to live with rather than solve?"
+        },
+        {
+          "title": "Signs in the heavens and the earth",
+          "readings": [
+            { "work": "quran", "book": "quran", "chapter": 21, "v": "30", "name": "Al-Anbiya" },
+            { "work": "quran", "book": "quran", "chapter": 41, "v": "9-12", "name": "Fussilat" },
+            { "work": "quran", "book": "quran", "chapter": 2, "v": "30", "name": "Al-Baqarah" }
+          ],
+          "note": "The Quran speaks of creation in many places rather than in one long story: the heavens and the earth \"of one piece, then We parted them,\" every living thing made of water, and the human placed on earth as khalifa (Pickthall: \"viceroy\"), one entrusted with it.",
+          "question": "The Quran calls the human a khalifa, one entrusted with the earth. What has been entrusted to you?"
+        }
+      ]
+    },
+    {
+      "title": "Before anything was",
+      "group": "The Rig Veda ends its creation hymn with a question; the Babylonian epic ends with Marduk's victory and the praise of his names. What does each ending leave you with? Can one story hold both?",
+      "days": [
+        {
+          "title": "When the heavens were unnamed",
+          "readings": [
+            { "work": "enuma-elish", "book": "enuma-elish", "chapter": 1, "label": "Enuma Elish, Tablet 1" }
+          ],
+          "note": "The Babylonian creation epic opens \"When the heavens above were yet unnamed,\" with Apsu and Tiamat, the waters, \"merged into a single mass.\" It is one of the oldest creation stories that survives in writing.",
+          "question": "Here the world begins before anything has a name. What changes for you when something is given a name?"
+        },
+        {
+          "title": "Order out of struggle",
+          "readings": [
+            { "work": "enuma-elish", "book": "enuma-elish", "chapter": 4, "label": "Enuma Elish, Tablet 4" },
+            { "work": "enuma-elish", "book": "enuma-elish", "chapter": 6, "label": "Enuma Elish, Tablet 6" }
+          ],
+          "note": "Marduk defeats Tiamat and makes the heavens from one half of her body; in the sixth tablet he forms humankind so that \"the service of the gods shall be established.\" Readers often set this beside Genesis, where the human is made in God's image and set in a garden.",
+          "question": "These stories give people different purposes: to serve, to bear an image, to tend a garden. What do you think you are for?"
+        },
+        {
+          "title": "Who knows?",
+          "readings": [
+            { "work": "vedas", "book": "rv10", "chapter": 129 }
+          ],
+          "note": "The Rig Veda's hymn of creation (the Nasadiya) begins before being and non-being, and ends with an open question: the one who looks on from highest heaven \"verily knows it, or perhaps he knows not.\"",
+          "question": "The hymn ends in honest not-knowing. Where in your life is \"perhaps no one knows\" an answer you can accept?"
+        },
+        {
+          "title": "The golden germ and the great Person",
+          "readings": [
+            { "work": "vedas", "book": "rv10", "chapter": 121 },
+            { "work": "vedas", "book": "rv10", "chapter": 90 }
+          ],
+          "note": "Two more Vedic hymns of the beginning: Hiranyagarbha, the golden germ that rose first, with its refrain \"What God shall we adore with our oblation?\", and Purusha, the cosmic Person of a thousand heads from whom the world is made.",
+          "question": "Purusha is the world as one great body. Do you feel more like a separate piece, or part of one body?"
+        },
+        {
+          "title": "One, without a second",
+          "readings": [
+            { "work": "upanishads", "book": "chandogya", "chapter": 99, "v": "1-4", "label": "Chandogya Upanishad 6.2" },
+            { "work": "upanishads", "book": "brihadaranyaka", "chapter": 3, "v": "1-3", "label": "Brihadaranyaka Upanishad 1.4" },
+            { "work": "upanishads", "book": "taittiriya", "chapter": 27, "label": "Taittiriya Upanishad 3.6" }
+          ],
+          "note": "The Upanishads ask what was there in the beginning: \"that only which is, one only, without a second,\" which thought, \"may I be many.\" The Taittiriya adds that beings are born from bliss and return to it.",
+          "question": "\"May I be many.\" If the world began as one wishing to become many, how might that change the way you see a stranger?"
+        }
+      ]
+    },
+    {
+      "title": "Many tellings",
+      "group": "This week's stories come from peoples with very different histories: China, Japan, the Maya, Scandinavia, Finland, Persia. What do they seem to share, and what is unmistakably their own?",
+      "days": [
+        {
+          "title": "The nameless origin",
+          "readings": [
+            { "work": "tao-te-ching", "book": "ttc", "chapter": 1 },
+            { "work": "tao-te-ching", "book": "ttc", "chapter": 42 }
+          ],
+          "note": "The Tao Te Ching speaks of origins without a maker who acts: the nameless is \"the Originator of heaven and earth,\" and \"The Tao produced One; One produced Two; Two produced Three; Three produced All things.\"",
+          "question": "The nameless comes first. Is there something in your life you understand better by not naming it?"
+        },
+        {
+          "title": "The Plain of High Heaven",
+          "readings": [
+            { "work": "kojiki", "book": "kojiki", "chapter": 1 }
+          ],
+          "note": "Japan's oldest surviving chronicle, the Kojiki (712), begins with the deities born \"in the Plain of High Heaven when the Heaven and Earth began.\"",
+          "question": "The Kojiki begins with a list of names. Whose names would you put at the start of your own story?"
+        },
+        {
+          "title": "Made by speaking",
+          "readings": [
+            { "work": "popol-vuh-full", "book": "popol-vuh-full", "chapter": 2, "label": "Popol Vuh: The Creation of the World" },
+            { "work": "popol-vuh-full", "book": "popol-vuh-full", "chapter": 3, "label": "Popol Vuh: The Animals, the Man of Mud and the Men of Wood" }
+          ],
+          "note": "The Popol Vuh, the K'iche' Maya book of origins: in silence and stillness the makers speak, and the earth comes into being by their word. Then come several attempts to make people, of mud and of wood. (The site's English is an AI-made translation from Ximénez's Spanish.)",
+          "question": "The makers in the Popol Vuh try more than once to make people. What have you had to try more than once?"
+        },
+        {
+          "title": "Ice, fire and an egg",
+          "readings": [
+            { "work": "prose-edda", "book": "gylfaginning", "chapter": 4, "label": "Prose Edda: Gylfaginning 4" },
+            { "work": "kalevala", "book": "kalevala", "chapter": 1, "label": "Kalevala, Runo 1" }
+          ],
+          "note": "Two northern beginnings: the Prose Edda tells of the yawning gap, Ginungagap, before the world, with cold Niflheim on one side; the Finnish Kalevala tells of the daughter of the air and the eggs from which earth, heaven, sun and moon are made.",
+          "question": "These stories build the world from things meeting: cold and heat, sea and air. What opposites meet in you?"
+        },
+        {
+          "title": "This I ask Thee",
+          "readings": [
+            { "work": "gathas", "book": "gathas", "chapter": 9, "v": "3-5", "label": "Gathas: Yasna 44" },
+            { "work": "hidden-words", "book": "hw", "chapter": 1, "v": "3-4", "label": "The Hidden Words, Part 1 (from the Arabic)" }
+          ],
+          "note": "Zarathustra asks God a chain of questions: who gave the sun and stars their way, who holds up the earth, who made light and darkness? And from the Baha'i Hidden Words: \"I loved thy creation, hence I created thee.\"",
+          "question": "Zarathustra meets creation with questions full of wonder. Write down one question you would ask about the world if you could."
+        }
+      ]
+    },
+    {
+      "title": "Questions about beginnings",
+      "group": "Some readers take these accounts as history, some as poetry, some as both, some as neither. How do you read them, and how can a group read well together when its members read differently?",
+      "days": [
+        {
+          "title": "What was God doing before?",
+          "readings": [
+            { "work": "confessions", "book": "confessions", "chapter": 11, "label": "Augustine, Confessions, Book 11" }
+          ],
+          "note": "Augustine takes up the old question \"What did God before He made heaven and earth?\", sets aside the joking answer, and argues that time itself was made with the world, so there was no \"before.\"",
+          "question": "Augustine says time began with the world. How do you live time most days: as a river, a gift, or a weight?"
+        },
+        {
+          "title": "The poisoned arrow",
+          "readings": [
+            { "work": "tipitaka", "book": "mn", "chapter": 63, "name": "The Shorter Discourse With Māluṅkyaputta" },
+            { "work": "tipitaka", "book": "sn15", "chapter": 1, "name": "Grass and Sticks" }
+          ],
+          "note": "The Buddha leaves questions such as whether the world is eternal undeclared, likening them to a man struck by a poisoned arrow who will not be treated until he knows who shot it. Elsewhere: \"this transmigration has no known beginning.\"",
+          "question": "Which questions do you most want answered, and which matter most for how you live today? Are they the same ones?"
+        },
+        {
+          "title": "What came first",
+          "readings": [
+            { "work": "tipitaka", "book": "dn", "chapter": 27, "name": "What Came First" }
+          ],
+          "article": "truth-part-3",
+          "note": "In \"What Came First\" (the Aggañña Sutta) the Buddha tells of a cosmos that contracts and expands over vast ages, and how human society took shape. Part 3 of our article On Truth looks at how Buddhist thought answers the question of a creator.",
+          "question": "The sutta speaks of long cycles. Do you see more cycles or more straight lines in your own life?"
+        },
+        {
+          "title": "Two Roman voices",
+          "readings": [
+            { "work": "lucretius", "book": "dnr", "chapter": 5, "label": "Lucretius, On the Nature of Things, Book 5" },
+            { "work": "metamorphoses", "book": "metamorphoses", "chapter": 1, "label": "Ovid, Metamorphoses, Book 1" }
+          ],
+          "note": "Lucretius, following Epicurus, explains the forming of the world by atoms and nature rather than by divine design. Ovid's Metamorphoses opens with Chaos divided into the elements and the human made from earth and water.",
+          "question": "Lucretius found calm in explaining the world without gods; others find it in a Creator. What steadies you when you think about where everything came from?"
+        },
+        {
+          "title": "With one word",
+          "readings": [
+            { "work": "tanakh", "book": "psa", "chapter": 8 },
+            { "work": "bible", "book": "col", "chapter": 1, "v": "15-20" },
+            { "work": "ggs", "book": "opening-banis-japji-so-dar-sohila", "chapter": 3, "v": "56", "label": "Japji Sahib (Guru Granth Sahib, Ang 3)" }
+          ],
+          "note": "To close: a psalm's wonder at the heavens and at how small we are beside them, a hymn on Christ in whom \"all things were created,\" and the Sikh Japji: \"You created the vast expanse of the Universe with One Word!\"",
+          "question": "After four weeks, which telling of the beginning stays with you most, and why?"
+        }
+      ]
+    }
+  ]
+}

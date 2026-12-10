@@ -58,6 +58,37 @@ for (const p of STUDY_PATHS) {
   check(`${p.id}: titles fit two lines`, g.labels.every((l) => l.lines.length <= 3 && l.lines.every((x) => x.length <= 20)), true);
 }
 
+/* ---- plants on the verge (floraSpots) ---- */
+for (const p of STUDY_PATHS) {
+  const s = p.weeks.map((w) => w.days.length);
+  const g = T.verticalTrail(s, p.weeks.map((w) => w.title));
+  const seed = T.seedOf(p.id);
+  for (const count of [3, 4, 5, 6]) {
+    const f = T.floraSpots(g, count, seed);
+    check(`${p.id} flora ${count}: every plant finds room`, f.map((x) => x.i), [...Array(count).keys()]);
+    check(`${p.id} flora ${count}: the same every time`, JSON.stringify(T.floraSpots(g, count, seed)), JSON.stringify(f));
+    const mid = (x: { x: number; y: number }) => ({ x: x.x, y: x.y - 12 });
+    const d = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
+    check(`${p.id} flora ${count}: clear of every stone and its button`, f.every((x) => g.stones.every((st) => d(mid(x), st) >= 36)), true);
+    check(`${p.id} flora ${count}: clear of every cairn`, f.every((x) => g.waymarks.every((w) => d(mid(x), { x: w.x, y: w.y - 4 }) >= 39)), true);
+    check(`${p.id} flora ${count}: clear of each other`, f.every((x, i) => f.every((y, j) => i === j || d(mid(x), mid(y)) >= 38)), true);
+    check(`${p.id} flora ${count}: inside the drawing`, f.every((x) => x.x >= 17 && x.x <= g.width - 17 && x.y - 26 >= 2 && x.y <= g.height), true);
+    check(
+      `${p.id} flora ${count}: off every week's label`,
+      f.every((x) => g.labels.every((l) => {
+        const b = T.labelBox(l);
+        const m = mid(x);
+        return Math.hypot(Math.max(b.x0 - m.x, 0, m.x - b.x1), Math.max(b.y0 - m.y, 0, m.y - b.y1)) >= T.FLORA_R;
+      })),
+      true,
+    );
+  }
+  const strip = T.floraSpots(T.horizontalTrail(s), 6, seed);
+  check(`${p.id} flora on the phone strip: inside its height`, strip.every((x) => x.y <= 92 && x.y - 26 >= 2), true);
+}
+check("flora: none asked, none given", T.floraSpots(T.verticalTrail(sizes), 0, 1), []);
+check("seedOf: steady", [T.seedOf("creation") === T.seedOf("creation"), T.seedOf("creation") !== T.seedOf("word")], [true, true]);
+
 /* ---- titles ---- */
 check("wrap: short", T.wrapTitle("Many tellings"), ["Many tellings"]);
 check("wrap: three lines become two, ending in …", T.wrapTitle("One two three four five six seven eight nine ten eleven"), ["One two three four", "five six seven…"]);

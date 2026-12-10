@@ -1,0 +1,198 @@
+{
+  "default": ["olive", "fig", "wheat", "vine"],
+  "plants": {
+    "olive": {
+      "name": "Olive",
+      "names": "Hebrew zayit · Greek elaia · Latin Olea europaea",
+      "lesson": "One of the oldest cultivated trees of the eastern Mediterranean, grown there for thousands of years. Its pressed oil was food, medicine, the fuel of lamps and the oil of anointing. Olive trees grow slowly and can live for centuries, sending up new shoots from an old stump.",
+      "refs": [
+        { "work": "tanakh", "book": "gen", "chapter": 8, "v": "11" },
+        { "work": "tanakh", "book": "deu", "chapter": 8, "v": "8" },
+        { "work": "quran", "book": "quran", "chapter": 24, "v": "35" }
+      ],
+      "why": {
+        "word": "Lamps in the ancient Near East commonly burned olive oil, and this path reads \"Thy word is a lamp unto my feet\" (Psalm 119:105).",
+        "mercy": "The dove's fresh olive leaf was Noah's sign that the flood was over (Genesis 8:11); the olive branch has long been read as a sign of peace.",
+        "*": "A tree that runs through many of the texts on this site."
+      }
+    },
+    "fig": {
+      "name": "Fig",
+      "names": "Hebrew te'enah · Greek sykē · Latin Ficus carica",
+      "lesson": "One of the earliest fruit trees people cultivated in the Near East. Figs were eaten fresh, dried, and pressed into cakes that kept for a journey. Sitting under your own vine and fig tree became a biblical picture of peace and safety.",
+      "refs": [
+        { "work": "tanakh", "book": "gen", "chapter": 3, "v": "7" },
+        { "work": "tanakh", "book": "mic", "chapter": 4, "v": "4" },
+        { "work": "quran", "book": "quran", "chapter": 95, "v": "1" }
+      ],
+      "why": {
+        "creation": "The fig is the first plant the garden story names by kind (Genesis 3:7), just after this path's reading of Genesis 2.",
+        "*": "A tree that runs through many of the texts on this site."
+      }
+    },
+    "vine": {
+      "name": "Grapevine",
+      "names": "Hebrew gefen · Greek ampelos · Latin Vitis vinifera",
+      "lesson": "The grapevine was grown across the ancient Mediterranean for fresh grapes, raisins and wine. A vineyard took years of work before it bore well. Prophets and teachers used the vine and the one who tends it as a picture of a people and of patient care.",
+      "refs": [
+        { "work": "tanakh", "book": "isa", "chapter": 5, "v": "1-2" },
+        { "work": "tanakh", "book": "mic", "chapter": 4, "v": "4" },
+        { "work": "bible", "book": "jhn", "chapter": 15, "v": "1-2" }
+      ],
+      "why": {
+        "mercy": "Micah's picture of everyone under their own vine (Micah 4:4) comes from the same short book as this path's reading of Micah 6:8.",
+        "*": "A plant that runs through many of the texts on this site."
+      }
+    },
+    "wheat": {
+      "name": "Wheat",
+      "names": "Hebrew chittah · Greek sitos (grain) · Latin Triticum",
+      "lesson": "Wheat was among the first crops farmed in the Fertile Crescent, and bread made from it was the everyday food. Barley ripened first; wheat was harvested in early summer. In the Hebrew calendar the Feast of Weeks marked the first fruits of the wheat harvest.",
+      "refs": [
+        { "work": "tanakh", "book": "deu", "chapter": 8, "v": "8" },
+        { "work": "tanakh", "book": "exo", "chapter": 34, "v": "22" },
+        { "work": "bible", "book": "jhn", "chapter": 12, "v": "24" }
+      ],
+      "why": {
+        "word": "This path reads \"man doth not live by bread only\" (Deuteronomy 8:3, quoted in Matthew 4:4): bread, made from wheat, set beside the word.",
+        "*": "A crop that runs through many of the texts on this site."
+      }
+    },
+    "hyssop": {
+      "name": "Hyssop",
+      "names": "Hebrew ezov · Greek hyssopos",
+      "lesson": "A small bushy plant whose stems, tied in a bunch, were used for sprinkling in the Hebrew Bible's rites of cleansing. Which plant ezov names is debated; many scholars identify it with a wild marjoram (Origanum syriacum) that grows from cracks in rock and walls. It is probably not the plant sold as hyssop in Europe today.",
+      "refs": [
+        { "work": "tanakh", "book": "exo", "chapter": 12, "v": "22" },
+        { "work": "tanakh", "book": "1ki", "chapter": 5, "v": "13" },
+        { "work": "tanakh", "book": "psa", "chapter": 51, "v": "9" }
+      ],
+      "why": {
+        "mercy": "\"Purge me with hyssop\" comes from Psalm 51, a psalm that opens by asking for mercy (51:3).",
+        "*": "A small plant the Hebrew Bible names in its rites of cleansing."
+      }
+    },
+    "cedar": {
+      "name": "Cedar of Lebanon",
+      "names": "Hebrew erez · Latin Cedrus libani",
+      "lesson": "A tall, long-lived evergreen of the mountains of Lebanon. Its fragrant, lasting timber was prized across the ancient Near East: rulers of Egypt and Mesopotamia sent for it, and Solomon's temple was built with it. Only a few groves of the old forests remain.",
+      "refs": [
+        { "work": "tanakh", "book": "1ki", "chapter": 5, "v": "20" },
+        { "work": "tanakh", "book": "psa", "chapter": 104, "v": "16" },
+        { "work": "tanakh", "book": "psa", "chapter": 92, "v": "13" }
+      ],
+      "why": {
+        "creation": "Psalm 104, one of this path's readings, sings of \"the cedars of Lebanon, which He hath planted\" (104:16).",
+        "*": "A tree the Hebrew Bible names often, from Solomon's temple to the Psalms."
+      }
+    },
+    "almond": {
+      "name": "Almond",
+      "names": "Hebrew shaqed · Latin Prunus dulcis",
+      "lesson": "The almond is among the first trees to blossom in the land of Israel, flowering in late winter. Its Hebrew name, shaqed, sounds like shoqed, \"watching\", and Jeremiah's vision turns on that play of words. In Numbers, Aaron's rod buds and bears almonds overnight.",
+      "refs": [
+        { "work": "tanakh", "book": "jer", "chapter": 1, "v": "11-12" },
+        { "work": "tanakh", "book": "num", "chapter": 17, "v": "23" }
+      ],
+      "why": {
+        "word": "Jeremiah's almond rod comes two verses after this path's reading of his calling (Jeremiah 1:9): \"I watch over My word to perform it.\"",
+        "*": "A tree the Hebrew Bible ties to watching and to new life."
+      }
+    },
+    "acacia": {
+      "name": "Acacia",
+      "names": "Hebrew shittah (plural shittim) · Latin Vachellia (formerly Acacia)",
+      "lesson": "Thorny acacias are among the few trees that grow in the deserts of Sinai and the Arabah (botanists now place these species in the genus Vachellia). Their wood is hard and slow to decay. In Exodus the ark of the covenant and much of the tabernacle are made of acacia wood.",
+      "refs": [{ "work": "tanakh", "book": "exo", "chapter": 25, "v": "10" }],
+      "why": {
+        "*": "A desert tree whose wood Exodus chose for the ark."
+      }
+    },
+    "reed": {
+      "name": "Reeds and papyrus",
+      "names": "Hebrew gome (papyrus), qaneh (reed) · Greek papyros · Latin Cyperus papyrus",
+      "lesson": "Papyrus and reeds grew thick in the marshes of the Nile and the Near East. Egyptians made boats, baskets, rope and writing sheets from papyrus, and the Greek papyros gives English the word paper. Cut reeds served as measuring rods and as pens.",
+      "refs": [
+        { "work": "tanakh", "book": "exo", "chapter": 2, "v": "3" },
+        { "work": "tanakh", "book": "job", "chapter": 8, "v": "11" }
+      ],
+      "why": {
+        "creation": "In the Kojiki, one of this path's readings, gods are born \"from a thing that sprouted up like unto a reed-shoot\" when the earth was young.",
+        "word": "Many ancient texts were first written on papyrus with reed pens, including the earliest surviving copies of the New Testament.",
+        "*": "A marsh plant that gave the ancient world boats, baskets and paper."
+      }
+    },
+    "mustard": {
+      "name": "Mustard",
+      "names": "Greek sinapi · Latin Brassica nigra (usually)",
+      "lesson": "The Gospels' mustard is usually identified as black mustard (Brassica nigra), which grows wild around the Sea of Galilee; other identifications are argued. Its seeds are tiny, yet in one season the plant can grow taller than a person. That contrast made the mustard seed a saying for the smallest thing.",
+      "refs": [
+        { "work": "bible", "book": "mat", "chapter": 13, "v": "31-32" },
+        { "work": "quran", "book": "quran", "chapter": 31, "v": "16" },
+        { "work": "quran", "book": "quran", "chapter": 21, "v": "47" }
+      ],
+      "why": {
+        "word": "The Gospels and the Quran both use the mustard seed for something very small that still counts, much as this path's last week weighs small words.",
+        "*": "The Gospels and the Quran both use its seed for the smallest thing."
+      }
+    },
+    "palm": {
+      "name": "Date palm",
+      "names": "Hebrew tamar · Arabic nakhl · Latin Phoenix dactylifera",
+      "lesson": "The date palm has been grown in the oases and river valleys of the Near East for thousands of years. Its fruit was everyday food, and its fronds and fibres were used for roofs, mats and rope. A palm bears fruit for many decades.",
+      "refs": [
+        { "work": "tanakh", "book": "psa", "chapter": 92, "v": "13" },
+        { "work": "quran", "book": "quran", "chapter": 19, "v": "25" },
+        { "work": "quran", "book": "quran", "chapter": 50, "v": "10" }
+      ],
+      "why": {
+        "*": "A tree the Psalms and the Quran both name."
+      }
+    },
+    "lotus": {
+      "name": "Lotus",
+      "names": "Sanskrit padma · Latin Nelumbo nucifera",
+      "lesson": "The sacred lotus roots in the mud of ponds and opens its flower above the water. Its leaves shed water in beads, which the Bhagavad Gita uses as a picture of acting without being stained. In Hindu and Buddhist art the lotus became a sign of purity and awakening.",
+      "refs": [
+        { "work": "gita", "book": "gita", "chapter": 5, "v": "10" },
+        { "work": "dhammapada", "book": "dhp", "chapter": 4, "v": "58-59" }
+      ],
+      "why": {
+        "creation": "Waters come early in several of this path's tellings (Genesis 1 and the Enuma Elish; the Rig Veda's hymn 10.129 asks whether there was water), and the lotus is the flower that opens from water.",
+        "*": "A flower the Gita and the Dhammapada both use as a picture."
+      }
+    },
+    "bodhi": {
+      "name": "Bodhi tree",
+      "names": "Sanskrit ashvattha · Pali assattha · Latin Ficus religiosa",
+      "lesson": "A fig tree of India, also called the pipal or sacred fig, with heart-shaped leaves that end in a long tip. The early texts say only that the Buddha awakened at the root of \"the tree of awakening\" (bodhi); later tradition identifies it as an assattha, this fig. The Bhagavad Gita pictures the world as an ashvattha with its roots above.",
+      "refs": [
+        { "work": "tipitaka", "book": "ud", "chapter": 1, "v": "1" },
+        { "work": "gita", "book": "gita", "chapter": 15, "v": "1" }
+      ],
+      "why": {
+        "*": "The tree of the Buddha's awakening, as later tradition identifies it, and the Gita's picture of the world."
+      }
+    },
+    "carob": {
+      "name": "Carob",
+      "names": "Greek keratia · Latin Ceratonia siliqua",
+      "lesson": "An evergreen tree of the Mediterranean with long brown pods. The pods were fed to animals, and eaten by people when food was short. The \"husks\" the hungry son longs for in Luke's parable are, in Greek, keratia: carob pods.",
+      "refs": [{ "work": "bible", "book": "luk", "chapter": 15, "v": "16" }],
+      "why": {
+        "mercy": "The parable of the son who comes home (Luke 15) is one of this path's readings; carob pods are where his hunger turns him toward home.",
+        "*": "The pods in the parable of the son who comes home."
+      }
+    },
+    "gourd": {
+      "name": "Jonah's plant",
+      "names": "Hebrew qiqayon",
+      "lesson": "The plant that shades Jonah grows up in a night and withers the next day. Which plant the Hebrew qiqayon names is uncertain: the ancient Greek translation reads a gourd, Jerome's Latin an ivy, and many modern scholars suggest the fast-growing castor-oil plant.",
+      "refs": [{ "work": "tanakh", "book": "jon", "chapter": 4, "v": "6-7" }],
+      "why": {
+        "mercy": "Jonah 4, one of this path's readings, turns on this plant: Jonah grieves for it, and God asks whether He should not have pity on the great city.",
+        "*": "The plant at the end of the book of Jonah."
+      }
+    }
+  }
+}

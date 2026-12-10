@@ -20,7 +20,7 @@ time, while building out design and functionality in short term"
 4. **Go deeper stones.** Each day can have optional side stones branching off the trail: the classic commentary on the
    reading, a word journey for a key Hebrew or Greek word, a related article, the original language. They never count
    against "done" for the day; they light up when visited.
-5. **A steady stream of new paths** (his order, Dec 10: Water first, then Light, "following genesis"). Proposal: one new four-week path a month, picked by my brother from a list such as
+5. **A steady stream of new paths** (his order, Dec 10: Water first, then Light, "following genesis"; plus a 4-week path through one tradition each, starting with Christianity, Islam, Buddhism). Proposal: one new four-week path a month, picked by my brother from a list such as
    Prayer, Light, Water, Covenant, Wisdom, Forgiveness, The stranger and the neighbour, Fasting, Pilgrimage, Death and
    what comes after. Each new path is drafted, fact-checked against our texts and reviewed before it goes on the map.
 

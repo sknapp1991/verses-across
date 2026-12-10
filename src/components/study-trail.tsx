@@ -10,9 +10,10 @@
  * phone's strip (scrolls sideways). Either keeps the lamp's stone in view, without smooth scrolling.
  * The geometry is lib/trail-map.ts (pure, tested by scripts/test-trail-map.mts); the colours are globals.css --trail-*.
  */
-import { useEffect, useId, useRef, useState } from "react";
-import { horizontalTrail, stoneLabel, trailState, verticalTrail, type TrailGeo, type TrailState } from "@/lib/trail-map";
-import { Cairn, GlowDef, Lamp, Pebble, TrailBand } from "./trail-art";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { floraSpots, horizontalTrail, seedOf, stoneLabel, trailState, verticalTrail, type TrailGeo, type TrailState } from "@/lib/trail-map";
+import { Cairn, GlowDef, Lamp, Pebble, PlantArt, TrailBand } from "./trail-art";
+import { dayLit, useSetTrailHl, useTrailHl, type TrailHl } from "./trail-highlight";
 
 type Props = {
   sizes: number[];
@@ -28,11 +29,49 @@ type Props = {
   onStone: (n: number) => void;
   onWaymark: (w: number) => void;
   vertical?: boolean;
+  /** The path's id (its plants' places come from it) and the plants along its verge, in order. */
+  pathId?: string;
+  plants?: { id: string; name: string }[];
+  /** The plant whose lesson is open. */
+  plantOpen?: string | null;
+  onPlant?: (id: string, from: HTMLElement) => void;
 };
 
-export function StudyTrail({ sizes, dayTitles, weekTitles, isDone, today, here, week, onStone, onWaymark, vertical = false }: Props) {
-  const g: TrailGeo = vertical ? verticalTrail(sizes, weekTitles) : horizontalTrail(sizes);
+export function StudyTrail({
+  sizes,
+  dayTitles,
+  weekTitles,
+  isDone,
+  today,
+  here,
+  week,
+  onStone,
+  onWaymark,
+  vertical = false,
+  pathId = "",
+  plants = [],
+  plantOpen = null,
+  onPlant,
+}: Props) {
+  // the geometry and the plants' places, worked out again only when the path's shape changes (not on every hover)
+  const sizesKey = sizes.join(",");
+  const titlesKey = weekTitles.join("\n");
+  const g: TrailGeo = useMemo(() => {
+    const sz = sizesKey ? sizesKey.split(",").map(Number) : [];
+    return vertical ? verticalTrail(sz, titlesKey ? titlesKey.split("\n") : []) : horizontalTrail(sz);
+  }, [vertical, sizesKey, titlesKey]);
   const s: TrailState = trailState(sizes, isDone, today, here);
+  const flora = useMemo(() => floraSpots(g, plants.length, seedOf(pathId)), [g, plants.length, pathId]);
+  // the panel's row pointed at lights its stone (and the stone pointed at lights its row): trail-highlight.tsx
+  const hl: TrailHl = useTrailHl();
+  const setHl = useSetTrailHl();
+  const point = (h: TrailHl) => ({
+    onMouseEnter: () => setHl(h),
+    onFocus: () => setHl(h),
+    onMouseLeave: () => setHl((cur) => (cur && h && cur.n === h.n && cur.w === h.w ? null : cur)),
+    onBlur: () => setHl((cur) => (cur && h && cur.n === h.n && cur.w === h.w ? null : cur)),
+  });
+  const weekHl = (w: number) => !!hl && hl.w === w && hl.n === undefined;
   const glow = `trail-glow-${useId().replace(/[^a-zA-Z0-9-]/g, "")}`;
   const scroller = useRef<HTMLDivElement>(null);
   const hereBtn = useRef<HTMLButtonElement>(null);
@@ -92,7 +131,29 @@ export function StudyTrail({ sizes, dayTitles, weekTitles, isDone, today, here, 
     if (el) btns.current.set(k, el);
     else btns.current.delete(k);
   };
-  const btn = "absolute -ml-[22px] -mt-[22px] h-11 w-11 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper";
+  // the plants' own roving tab stop
+  const [plantAt, setPlantAt] = useState(0);
+  const plantBtns = useRef(new Map<number, HTMLButtonElement>());
+  const onPlantKey = (e: React.KeyboardEvent) => {
+    const last = flora.length - 1;
+    const to =
+      e.key === "ArrowRight" || e.key === "ArrowDown"
+        ? Math.min(last, plantAt + 1)
+        : e.key === "ArrowLeft" || e.key === "ArrowUp"
+          ? Math.max(0, plantAt - 1)
+          : e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? last
+              : null;
+    if (to === null || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault();
+    e.stopPropagation();
+    setPlantAt(to);
+    plantBtns.current.get(to)?.focus();
+  };
+  const btn =
+    "absolute z-10 -ml-[22px] -mt-[22px] h-11 w-11 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper";
 
   return (
     <div
@@ -116,13 +177,20 @@ export function StudyTrail({ sizes, dayTitles, weekTitles, isDone, today, here, 
           <TrailBand d={g.trail} prints={g.footfalls} band={vertical ? 13 : 10} lit={s.allLit} />
 
           {g.labels.map((l) => (
-            <text key={l.w} x={l.x} y={l.y} textAnchor={l.anchor} style={{ fill: "var(--trail-ink)" }}>
+            // a halo in the page's colour, so the footpath or a plant behind a letter never blurs it
+            <text
+              key={l.w}
+              x={l.x}
+              y={l.y}
+              textAnchor={l.anchor}
+              style={{ fill: "var(--trail-ink)", stroke: "var(--paper)", strokeWidth: 3.5, strokeLinejoin: "round", paintOrder: "stroke" }}
+            >
               {l.lines.map((line, i) => (
                 <tspan
                   key={i}
                   x={l.x}
                   dy={i === 0 ? 0 : 14}
-                  style={i === 0 ? { fontSize: 9.5, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase" } : { fontSize: 12.5, fontFamily: "var(--font-serif, Georgia, serif)" }}
+                  style={i === 0 ? { fontSize: 10.5, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase" } : { fontSize: 12.5, fontFamily: "var(--font-serif, Georgia, serif)" }}
                 >
                   {line}
                 </tspan>
@@ -135,7 +203,16 @@ export function StudyTrail({ sizes, dayTitles, weekTitles, isDone, today, here, 
             return (
               <g key={`w${m.w}`}>
                 {lit && <circle cx={m.x} cy={m.y} r={28} fill={`url(#${glow})`} opacity={0.6} />}
-                {week === m.w && <circle cx={m.x} cy={m.y - 2} r={24} style={{ fill: "none", stroke: "var(--accent)", strokeWidth: 2 }} />}
+                <circle className="trail-hl" cx={m.x} cy={m.y - 4} r={30} fill={`url(#${glow})`} opacity={weekHl(m.w) ? 0.8 : 0} />
+                {week === m.w && <circle cx={m.x} cy={m.y - 4} r={25} style={{ fill: "none", stroke: "var(--accent)", strokeWidth: 2 }} />}
+                <circle
+                  className="trail-hl"
+                  cx={m.x}
+                  cy={m.y - 4}
+                  r={week === m.w ? 28.5 : 25}
+                  style={{ fill: "none", stroke: "var(--trail-lit-edge)", strokeWidth: 1.6, strokeDasharray: "3 3" }}
+                  opacity={weekHl(m.w) ? 1 : 0}
+                />
                 <Cairn x={m.x} y={m.y} lit={lit} s={vertical ? 1 : 0.85} />
               </g>
             );
@@ -147,10 +224,19 @@ export function StudyTrail({ sizes, dayTitles, weekTitles, isDone, today, here, 
               <g key={st.n}>
                 {x?.done && <circle cx={st.x} cy={st.y} r={st.rx + 9} fill={`url(#${glow})`} opacity={0.55} />}
                 {x?.today && <circle className="trail-breathe" cx={st.x} cy={st.y} r={st.rx + 12} fill={`url(#${glow})`} />}
-                <Pebble x={st.x} y={st.y} rx={st.rx} ry={st.ry} rot={st.rot} lit={!!x?.done} today={!!x?.today} label={st.n} />
+                {/* pointed at from the panel (or hovered): a glow and a ring, faded in, no size change */}
+                <g className="trail-hl" opacity={dayLit(hl, st.n, st.w) ? 1 : 0}>
+                  <circle cx={st.x} cy={st.y} r={st.rx + 13} fill={`url(#${glow})`} opacity={hl?.n === st.n ? 0.9 : 0.5} />
+                  {hl?.n === st.n && <circle cx={st.x} cy={st.y} r={st.rx + 5} style={{ fill: "none", stroke: "var(--trail-lit-edge)", strokeWidth: 1.8 }} />}
+                </g>
+                <Pebble x={st.x} y={st.y} rx={st.rx} ry={st.ry} rot={st.rot} lit={!!x?.done} today={!!x?.today} label={st.n} worn={st.n} />
               </g>
             );
           })}
+
+          {flora.map((f) => (
+            <PlantArt key={f.i} id={plants[f.i].id} x={f.x} y={f.y} s={(vertical ? 1.1 : 0.8) * f.s} flip={f.flip} />
+          ))}
 
           {lampAt && <Lamp x={lampAt.x + (vertical ? 23 : 16)} y={lampAt.y - (vertical ? 17 : 21)} glow={glow} s={vertical ? 1 : 0.9} />}
         </svg>
@@ -175,6 +261,7 @@ export function StudyTrail({ sizes, dayTitles, weekTitles, isDone, today, here, 
                   aria-pressed={week === w}
                   className={btn}
                   style={pos(m.x, m.y)}
+                  {...point({ w })}
                 />
               );
             }
@@ -197,10 +284,41 @@ export function StudyTrail({ sizes, dayTitles, weekTitles, isDone, today, here, 
                 aria-current={x.here ? "step" : undefined}
                 className={btn}
                 style={pos(st.x, st.y)}
+                {...point({ n: st.n })}
               />
             );
           })}
         </div>
+
+        {/* the plants: one more tab stop (the arrow keys walk them); each opens a short lesson */}
+        {flora.length > 0 && onPlant && (
+          <div role="group" aria-label="Plants along the trail: arrow keys move between them" onKeyDown={onPlantKey} data-trail-plants>
+            {flora.map((f, i) => {
+              const pl = plants[f.i];
+              return (
+                <button
+                  key={pl.id}
+                  ref={(el) => {
+                    if (el) plantBtns.current.set(i, el);
+                    else plantBtns.current.delete(i);
+                  }}
+                  type="button"
+                  tabIndex={i === plantAt ? 0 : -1}
+                  onClick={(e) => {
+                    setPlantAt(i);
+                    onPlant(pl.id, e.currentTarget);
+                  }}
+                  aria-label={`${pl.name}: a short lesson`}
+                  aria-haspopup="dialog"
+                  aria-expanded={plantOpen === pl.id}
+                  // (the phone's strip: a full 44px to tap, under the stones' buttons where they meet, so a stone always wins)
+                  className={`absolute rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper ${vertical ? "-ml-4 -mt-4 h-8 w-8 hover:bg-[rgba(157,178,122,0.2)]" : "-ml-[22px] -mt-[22px] h-11 w-11"}`}
+                  style={pos(f.x, f.y - (vertical ? 12 : 10))}
+                />
+              );
+            })}
+          </div>
+        )}
       </div>
       {vertical && (
         <p className="px-6 pt-2 pb-6 text-center font-serif text-sm italic leading-snug text-muted">

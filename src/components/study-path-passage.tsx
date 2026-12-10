@@ -11,17 +11,15 @@
  */
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { defaultVersionIds, getVersion, parseVersionParam } from "@/lib/catalog";
+import { getVersion, parseVersionParam } from "@/lib/catalog";
 import { fetchBook } from "@/lib/chapter-store";
+import { passageLines, passageVersions, type PassageChapters, type PassageLine } from "@/lib/passage-lines";
 import { useSettings } from "@/lib/settings";
 
 /** A whole chapter shows this many verses until "Show the whole chapter" (a few more than this show at once). */
 const FIRST = 12;
 
-/** `id`: "chapter:verse" of the cell; `label`: its number as this version prints it; `note`: why it is here. */
-type Line = { id: string; label: string; t: string; note?: string };
-type Cell = { v: string; t: string; n?: string; to?: string; cont?: string };
-type Got = { key: string; version: string; lines: Line[] } | { key: string; failed: true };
+type Got = { key: string; version: string; lines: PassageLine[] } | { key: string; failed: true };
 
 export function StudyPathPassage({
   parts,
@@ -36,7 +34,7 @@ export function StudyPathPassage({
   const settings = useSettings();
   const saved = parseVersionParam(parts.work, settings.versions[parts.work]?.join(","));
   // the reader's own choice first, then the defaults (one version: the day stays short on a phone)
-  const tries = [...new Set([...saved, ...defaultVersionIds(parts.work)])];
+  const tries = passageVersions(parts.work, saved);
   const key = `${parts.work}/${parts.book}/${parts.chapter}:${parts.verse ?? ""}-${parts.endVerse ?? ""}/${tries.join(",")}`;
   const [got, setGot] = useState<Got | null>(null);
   const [whole, setWhole] = useState(false);
@@ -50,43 +48,11 @@ export function StudyPathPassage({
 
   useEffect(() => {
     let live = true;
-    const from = parts.verse ? parseInt(parts.verse, 10) : NaN;
-    const to = parts.endVerse ? parseInt(parts.endVerse, 10) : from;
-    const ch = parts.chapter;
-    const label = (x: Cell, c: number) => x.n ?? `${c === ch ? "" : `${c}:`}${x.v}${x.to ? `–${x.to}` : ""}`;
-    /**
-     * The verses asked for (all of them, for a whole chapter). A verse this version has combined with an earlier one
-     * (`cont`: "c:v", the reader's "↑ see v. 2") brings in that cell, once, so the text is whole and in this version.
-     */
-    const pick = (chapters: Record<string, { verses: Cell[] } | undefined>) => {
-      const out: Line[] = [];
-      const seen = new Set<string>();
-      for (const x of chapters[String(ch)]?.verses ?? []) {
-        const n = parseInt(x.v, 10);
-        if (isFinite(from) && !(n >= from && n <= (isFinite(to) ? to : from))) continue;
-        if (x.cont) {
-          const [c, vv] = x.cont.split(":");
-          const at = chapters[c]?.verses.find((y) => y.v === vv && !y.cont && y.t);
-          const id = `${c}:${vv}`;
-          if (at && !seen.has(id)) {
-            seen.add(id);
-            out.push({ id, label: label(at, Number(c)), t: at.t, note: `Verse ${x.v} is part of ${Number(c) === ch ? `verse ${vv}` : x.cont} in this version.` });
-          }
-          continue;
-        }
-        const id = `${ch}:${x.v}`;
-        if (x.t && !seen.has(id)) {
-          seen.add(id);
-          out.push({ id, label: label(x, ch), t: x.t });
-        }
-      }
-      return out;
-    };
     (async () => {
       for (const id of tries) {
         try {
           const b = await fetchBook(parts.work, id, parts.book);
-          const lines = pick(b.chapters as Record<string, { verses: Cell[] } | undefined>);
+          const lines = passageLines(b.chapters as PassageChapters, parts.chapter, parts.verse, parts.endVerse);
           if (lines.length) return { key, version: id, lines };
         } catch {
           /* (this version lacks the book, or the network failed: try the next) */

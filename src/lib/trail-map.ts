@@ -20,7 +20,17 @@ export type TrailStone = { n: number; w: number; d: number; x: number; y: number
 export type Waymark = { w: number; x: number; y: number };
 /** A week's name beside the trail: "Week 2" and the title in up to two lines, on the side the trail isn't. */
 export type WeekLabel = { w: number; x: number; y: number; anchor: "start" | "end"; lines: string[] };
-export type TrailGeo = { width: number; height: number; trail: string; stones: TrailStone[]; waymarks: Waymark[]; labels: WeekLabel[]; footfalls: Footfall[] };
+/** `spine`: the trail's centre line, sampled every 8 units (for placing things beside it: floraSpots). */
+export type TrailGeo = {
+  width: number;
+  height: number;
+  trail: string;
+  stones: TrailStone[];
+  waymarks: Waymark[];
+  labels: WeekLabel[];
+  footfalls: Footfall[];
+  spine: Pt[];
+};
 
 const r1 = (x: number) => Math.round(x * 10) / 10;
 
@@ -188,7 +198,7 @@ export function verticalTrail(sizes: number[], titles: string[] = []): TrailGeo 
   const line: Pt[] = [];
   for (let yy = 0; yy < height; yy += 8) line.push({ x: fx(yy), y: yy });
   line.push({ x: fx(height), y: height });
-  return { width, height, trail: smoothPath(line), stones, waymarks, labels, footfalls: footfalls(line) };
+  return { width, height, trail: smoothPath(line), stones, waymarks, labels, footfalls: footfalls(line), spine: line.map((p) => ({ x: r1(p.x), y: r1(p.y) })) };
 }
 
 /**
@@ -221,7 +231,90 @@ export function horizontalTrail(sizes: number[]): TrailGeo {
   const line: Pt[] = [];
   for (let xx = 0; xx < width; xx += 8) line.push({ x: xx, y: fy(xx) });
   line.push({ x: width, y: fy(width) });
-  return { width, height, trail: smoothPath(line), stones, waymarks, labels, footfalls: footfalls(line, 12, 2.6) };
+  return {
+    width,
+    height,
+    trail: smoothPath(line),
+    stones,
+    waymarks,
+    labels,
+    footfalls: footfalls(line, 12, 2.6),
+    spine: line.map((p) => ({ x: r1(p.x), y: r1(p.y) })),
+  };
+}
+
+/* ---------------- plants on the verge ---------------- */
+
+/**
+ * Where a plant stands beside the trail (my brother, hub 1f114941: "add flora to the path"): (x, y) is the foot of the
+ * plant, which grows up about 26 units from there; `s` its scale, `flip` mirrored. `i`: which of the path's plants.
+ */
+export type FloraSpot = { i: number; x: number; y: number; s: number; flip: boolean };
+
+/** A word's seed: the same path id, the same plants in the same places. */
+export const seedOf = (id: string) => [...id].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7);
+
+/** The room a week's label takes (an estimate of its text box, a little generous). */
+export function labelBox(l: WeekLabel): { x0: number; y0: number; x1: number; y1: number } {
+  const w = Math.max(l.lines[0].length * 9, ...l.lines.slice(1).map((x) => x.length * 6.9));
+  const x0 = l.anchor === "start" ? l.x : l.x - w;
+  return { x0: x0 - 3, y0: l.y - 13, x1: x0 + w + 3, y1: l.y + 14 * (l.lines.length - 1) + 6 };
+}
+
+/** The plant's own room: a circle around the middle of its height (its button is a little smaller). */
+export const FLORA_R = 15;
+const floraMid = (p: Pt) => ({ x: p.x, y: p.y - 12 });
+
+/**
+ * `count` plants spread along the trail's verge, deterministic for `seed`: each near its share of the trail's length,
+ * on either side, never over a stone or a cairn (or their buttons), the lamp beside any stone, a week's label, another
+ * plant, or the edge. A plant that finds no room is left out (the overview still lists every plant).
+ */
+export function floraSpots(g: TrailGeo, count: number, seed: number): FloraSpot[] {
+  const out: FloraSpot[] = [];
+  const sp = g.spine;
+  if (sp.length < 3 || count < 1) return out;
+  const vertical = g.height > g.width;
+  const far = (a: Pt, b: Pt, r: number) => Math.hypot(a.x - b.x, a.y - b.y) >= r;
+  const boxes = g.labels.map(labelBox);
+  const fits = (foot: Pt) => {
+    const m = floraMid(foot);
+    if (m.x < FLORA_R + 2 || m.x > g.width - FLORA_R - 2 || foot.y - 26 < 2 || foot.y > g.height - 2) return false;
+    if (!g.stones.every((st) => far(m, st, FLORA_R + 21) && far(m, { x: st.x + (vertical ? 23 : 16), y: st.y - (vertical ? 17 : 21) }, FLORA_R + 12)))
+      return false;
+    if (!g.waymarks.every((w) => far(m, { x: w.x, y: w.y - 4 }, FLORA_R + 24))) return false;
+    if (!out.every((o) => far(m, floraMid(o), FLORA_R * 2 + 8))) return false;
+    return boxes.every((b) => {
+      const dx = Math.max(b.x0 - m.x, 0, m.x - b.x1);
+      const dy = Math.max(b.y0 - m.y, 0, m.y - b.y1);
+      return Math.hypot(dx, dy) >= FLORA_R;
+    });
+  };
+  for (let i = 0; i < count; i++) {
+    const t = 0.06 + (0.88 * (i + 0.5)) / count;
+    const at = Math.round(t * (sp.length - 1));
+    const side0 = seeded(seed * 7 + i) < 0.5 ? 1 : -1;
+    let found: Pt | null = null;
+    for (let k = 0; k <= 40 && !found; k++) {
+      const j = at + (k % 2 ? 1 : -1) * Math.ceil(k / 2);
+      if (j < 1 || j > sp.length - 2) continue;
+      const dx = sp[j + 1].x - sp[j - 1].x;
+      const dy = sp[j + 1].y - sp[j - 1].y;
+      const len = Math.hypot(dx, dy) || 1;
+      for (const side of [side0, -side0]) {
+        for (const off of [34, 42, 50]) {
+          const p = { x: sp[j].x - (dy / len) * off * side, y: sp[j].y + (dx / len) * off * side };
+          if (fits(p)) {
+            found = p;
+            break;
+          }
+        }
+        if (found) break;
+      }
+    }
+    if (found) out.push({ i, x: r1(found.x), y: r1(found.y), s: r1(0.9 + seeded(seed * 11 + i) * 0.2), flip: seeded(seed * 17 + i) < 0.5 });
+  }
+  return out;
 }
 
 /* ---------------- states ---------------- */

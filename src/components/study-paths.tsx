@@ -21,8 +21,8 @@
  * path with the lamp on the next day not done; with &view=day it opens day n itself.
  */
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import type { ResolvedDay, ResolvedPath } from "@/lib/study-paths";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import type { ResolvedDay, ResolvedPath, ResolvedPlant } from "@/lib/study-paths";
 import {
   dayAt,
   dayCount,
@@ -57,6 +57,9 @@ import { useNow } from "./use-now";
 import { RefText } from "./ref-link";
 import { StudyPathPassage } from "./study-path-passage";
 import { StudyTrail } from "./study-trail";
+import { FloraLesson, PlantIcon } from "./flora-lesson";
+import { LampMotes } from "./lamp-motes";
+import { dayLit, HL_RING, HlReset, HlSpan, TrailHighlight, useHlHandlers, useTrailHl } from "./trail-highlight";
 import { StudyPathsMap, type MapItem } from "./study-paths-map";
 
 /** "tomorrow", "Tue, Dec 8" ("today" and "yesterday" too). */
@@ -229,13 +232,17 @@ function DayView({
               </li>
               <li aria-hidden>›</li>
               <li>
-                <button type="button" onClick={() => toWeek(w)} className="min-h-9 hover:text-ink hover:underline">
-                  Week {w + 1}: {path.weeks[w].title}
-                </button>
+                <HlSpan w={w}>
+                  <button type="button" onClick={() => toWeek(w)} className="min-h-9 hover:text-ink hover:underline">
+                    Week {w + 1}: {path.weeks[w].title}
+                  </button>
+                </HlSpan>
               </li>
               <li aria-hidden>›</li>
               <li aria-current="page" className="font-semibold text-ink">
-                Day {n}
+                <HlSpan n={n} className="px-0.5">
+                  Day {n}
+                </HlSpan>
               </li>
             </ol>
           </nav>
@@ -403,31 +410,70 @@ function WeekView({ path, w, st, open, toPath }: { path: ResolvedPath; w: number
       <section className="space-y-2">
         <h3 className="text-sm font-semibold text-ink">This week&rsquo;s days</h3>
         <ol className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
-          {wk.days.map((day, di) => {
-            const n = dayNumber(path, w, di);
-            const ok = !!st.done[dayKey(w, di)];
-            return (
-              <li key={di}>
-                <button type="button" onClick={() => open(w, di)} className="flex min-h-12 w-full items-center gap-3 px-4 py-2 text-left hover:bg-raised">
-                  <span
-                    aria-hidden
-                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold"
-                    style={ok ? { background: "var(--trail-lit)", borderColor: "var(--trail-lit-edge)", color: "#4a3108" } : { borderColor: "var(--trail-stone-edge)" }}
-                  >
-                    {n}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate text-ink">{day.title}</span>
-                  <span className="sr-only">{ok ? ", done" : ""}</span>
-                  <span aria-hidden className="text-faint">
-                    ›
-                  </span>
-                </button>
-              </li>
-            );
-          })}
+          {wk.days.map((day, di) => (
+            <DayRow key={di} n={dayNumber(path, w, di)} title={day.title} ok={!!st.done[dayKey(w, di)]} onOpen={() => open(w, di)} />
+          ))}
         </ol>
       </section>
     </article>
+  );
+}
+
+/** A day's row in the week view: pointing at it lights its stone on the trail, and its stone lights it. */
+function DayRow({ n, title, ok, onOpen }: { n: number; title: string; ok: boolean; onOpen: () => void }) {
+  const lit = dayLit(useTrailHl(), n);
+  const h = useHlHandlers({ n });
+  return (
+    <li>
+      <button
+        type="button"
+        onClick={onOpen}
+        {...h}
+        className={`flex min-h-12 w-full items-center gap-3 px-4 py-2 text-left transition-colors hover:bg-raised motion-reduce:transition-none ${lit ? "bg-raised" : ""}`}
+      >
+        <span
+          aria-hidden
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold transition-shadow motion-reduce:transition-none"
+          style={{
+            ...(ok ? { background: "var(--trail-lit)", borderColor: "var(--trail-lit-edge)", color: "#4a3108" } : { borderColor: "var(--trail-stone-edge)" }),
+            boxShadow: lit ? HL_RING : undefined,
+          }}
+        >
+          {n}
+        </span>
+        <span className="min-w-0 flex-1 truncate text-ink">{title}</span>
+        <span className="sr-only">{ok ? ", done" : ""}</span>
+        <span aria-hidden className="text-faint">
+          ›
+        </span>
+      </button>
+    </li>
+  );
+}
+
+/** A week's row in the overview: pointing at it lights its cairn and stones, and its cairn lights it. */
+function WeekRow({ wi, wk, st, onOpen }: { wi: number; wk: ResolvedPath["weeks"][number]; st: PathState; onOpen: () => void }) {
+  const hl = useTrailHl();
+  const lit = !!hl && hl.w === wi && hl.n === undefined;
+  const h = useHlHandlers({ w: wi });
+  const all = wk.days.length > 0 && wk.days.every((_, di) => st.done[dayKey(wi, di)]);
+  const n = wk.days.filter((_, di) => st.done[dayKey(wi, di)]).length;
+  return (
+    <li>
+      <button
+        type="button"
+        onClick={onOpen}
+        {...h}
+        className={`block w-full space-y-1 rounded-xl border bg-panel px-4 py-3 text-left transition-colors hover:bg-raised motion-reduce:transition-none ${lit ? "bg-raised" : ""}`}
+        style={{ borderColor: lit ? "var(--trail-lit-edge)" : "var(--line)" }}
+      >
+        <span className="block text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: "var(--trail-ink)" }}>
+          Week {wi + 1} · {all ? "waymark lit" : `${n} of ${wk.days.length}`}
+        </span>
+        <span className="block font-serif text-lg font-semibold text-ink">{wk.title}</span>
+        <span className="block text-sm leading-snug text-muted">{wk.group}</span>
+      </button>
+    </li>
   );
 }
 
@@ -445,6 +491,7 @@ function PathOverview({
   back,
   focusTitle,
   now,
+  onPlant,
 }: {
   path: ResolvedPath;
   st: PathState;
@@ -459,6 +506,7 @@ function PathOverview({
   toWeek: (w: number) => void;
   back: () => void;
   now: number;
+  onPlant: (p: ResolvedPlant, from: HTMLElement) => void;
 }) {
   const total = dayCount(path);
   const done = doneCount(path, st);
@@ -543,23 +591,34 @@ function PathOverview({
       <section className="space-y-3">
         <h3 className="text-sm font-semibold text-ink">The way, week by week</h3>
         <ol className="space-y-2">
-          {path.weeks.map((wk, wi) => {
-            const lit = wk.days.length > 0 && wk.days.every((_, di) => st.done[dayKey(wi, di)]);
-            const n = wk.days.filter((_, di) => st.done[dayKey(wi, di)]).length;
-            return (
-              <li key={wi}>
-                <button type="button" onClick={() => toWeek(wi)} className="block w-full space-y-1 rounded-xl border border-line bg-panel px-4 py-3 text-left hover:bg-raised">
-                  <span className="block text-xs font-semibold uppercase tracking-[0.12em]" style={{ color: "var(--trail-ink)" }}>
-                    Week {wi + 1} · {lit ? "waymark lit" : `${n} of ${wk.days.length}`}
-                  </span>
-                  <span className="block font-serif text-lg font-semibold text-ink">{wk.title}</span>
-                  <span className="block text-sm leading-snug text-muted">{wk.group}</span>
-                </button>
-              </li>
-            );
-          })}
+          {path.weeks.map((wk, wi) => (
+            <WeekRow key={wi} wi={wi} wk={wk} st={st} onOpen={() => toWeek(wi)} />
+          ))}
         </ol>
       </section>
+
+      {path.flora.length > 0 && (
+        <section className="space-y-2">
+          <h3 className="text-sm font-semibold text-ink">Along the way</h3>
+          <p className="text-sm text-muted">Plants these texts know, drawn beside the trail. Each has a short lesson.</p>
+          <ul className="flex flex-wrap gap-2">
+            {path.flora.map((pl) => (
+              <li key={pl.id}>
+                <button
+                  type="button"
+                  onClick={(e) => onPlant(pl, e.currentTarget)}
+                  aria-haspopup="dialog"
+                  aria-label={`${pl.name}: a short lesson`}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-panel py-1 pr-3.5 pl-2 text-sm text-ink hover:bg-raised"
+                >
+                  <PlantIcon id={pl.id} size={22} />
+                  {pl.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {(st.start || done > 0) && (
         <section aria-label="Path settings" className="space-y-2 border-t border-line pt-4 text-sm">
@@ -624,6 +683,8 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
   const [cameFrom, setCameFrom] = useState<string | null>(null);
   // the top bar's height, so the phone's trail strip sticks just under it
   const [barH, setBarH] = useState(0);
+  // a plant's lesson open (and the button that opened it, for focus on closing)
+  const [plantOpen, setPlantOpen] = useState<{ id: string; from: HTMLElement | null } | null>(null);
   const mainRef = useRef<HTMLElement>(null);
   const paneRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -704,7 +765,18 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
     if (paneRef.current) paneRef.current.scrollTop = 0;
   };
   /** A path opens on today's day while it isn't done (else its overview). */
+  // Escape or ×: back to the plant that opened it (if it's still there); a click elsewhere leaves focus where it went
+  const plantFrom = plantOpen?.from ?? null;
+  const closePlant = useCallback(
+    (refocus: boolean) => {
+      setPlantOpen(null);
+      if (refocus && plantFrom && plantFrom.isConnected) setTimeout(() => plantFrom.focus(), 0);
+    },
+    [plantFrom],
+  );
+
   const choosePath = (id: string | null) => {
+    setPlantOpen(null);
     const p = id ? paths.find((x) => x.id === id) : undefined;
     // back out to the map: it zooms out from the path you were on
     setCameFrom(id ? null : openPath);
@@ -804,14 +876,16 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
       <p>
         Each day&rsquo;s readings are shown right on the day, in the first version you chose in the reader for that scripture
         (the Bible, the Quran, the Gita…; else the site&rsquo;s own), and open in the reader for the whole chapter. Hebrew
-        Bible passages are from the Tanakh (JPS 1917), so a few psalm verse numbers differ by one from Christian Bibles.
+        Bible passages (and the plants&rsquo; lessons) use the Tanakh (JPS 1917) and its Jewish verse numbers, which sometimes
+        differ from Christian Bibles: many psalms by one verse, and a few chapters more (1 Kings 5:13 is KJV 1 Kings 4:33).
       </p>
       <p>Your ticks, start dates and answers are saved only in this browser.</p>
     </footer>
   );
 
   return (
-    <main ref={mainRef} className="h-app overflow-y-auto bg-paper lg:flex lg:flex-col lg:overflow-hidden">
+    // --trail-col: the trail column's width on a desktop (the grid below, and the plant lesson beside it)
+    <main ref={mainRef} style={{ "--trail-col": "22rem" } as CSSProperties} className="h-app overflow-y-auto bg-paper lg:flex lg:flex-col lg:overflow-hidden">
       <LabTopBar spot={spot} />
 
       {/* the map of all paths (hub 1f114941): every trail meets the others at the light */}
@@ -834,115 +908,135 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
       )}
 
       {path && (
-        <div className="lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[22rem_minmax(0,1fr)]">
-          {/* the trail: a strip under the top bar on a phone, the left column on a desktop */}
-          <aside
-            aria-label={`${path.title}: the trail, a stone a day`}
-            style={{ top: barH }}
-            className="sticky z-20 border-b border-line bg-paper lg:relative lg:top-auto! lg:flex lg:min-h-0 lg:flex-col lg:border-r lg:border-b-0"
-          >
-            {/* past the trail with one key press (shown when it has focus) */}
-            <a
-              href="#study-path-panel"
-              onClick={(e) => {
-                e.preventDefault();
-                panelRef.current?.focus();
-              }}
-              className="sr-only rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-accent-ink focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-30"
+        <TrailHighlight>
+          {/* a click that opened another view: the row pointed at is gone, so is its highlight */}
+          <HlReset k={`${path.id}/${openDay ? `${openDay.w}-${openDay.d}` : ""}/${openWeek ?? ""}`} />
+          <div className="lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[var(--trail-col)_minmax(0,1fr)]">
+            {/* the trail: a strip under the top bar on a phone, the left column on a desktop */}
+            <aside
+              aria-label={`${path.title}: the trail, a stone a day`}
+              style={{ top: barH }}
+              className="sticky z-20 border-b border-line bg-paper lg:relative lg:top-auto! lg:flex lg:min-h-0 lg:flex-col lg:border-r lg:border-b-0"
             >
-              Skip to the day
-            </a>
-            <div className="hidden space-y-2 px-5 pt-4 pb-2 lg:block">
-              <button type="button" onClick={() => choosePath(null)} className="min-h-9 text-sm text-accent hover:underline">
-                ← All paths
-              </button>
-              <button type="button" onClick={() => toOverview()} className="block text-left font-serif text-xl font-semibold leading-tight text-ink hover:underline">
-                {path.title}
-              </button>
-              <Lit done={doneCount(path, pst)} total={dayCount(path)} />
-            </div>
-            {[false, true].map((vertical) => (
-              <div key={String(vertical)} className={vertical ? "hidden min-h-0 flex-1 lg:block" : "lg:hidden"}>
-                <StudyTrail
-                  vertical={vertical}
-                  sizes={sizesOf(path)}
-                  dayTitles={path.weeks.flatMap((w) => w.days.map((d) => d.title))}
-                  weekTitles={path.weeks.map((w) => w.title)}
-                  isDone={doneN(path, pst)}
-                  today={pt && pt.started && !pt.finished ? pt.today : null}
-                  here={here}
-                  week={openWeek}
-                  onStone={(n) => {
-                    const at = dayAt(path, n);
-                    if (at) goDay(at.w, at.d);
-                  }}
-                  onWaymark={toWeek}
-                />
+              {/* past the trail with one key press (shown when it has focus) */}
+              <a
+                href="#study-path-panel"
+                onClick={(e) => {
+                  e.preventDefault();
+                  panelRef.current?.focus();
+                }}
+                className="sr-only rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-accent-ink focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-30"
+              >
+                Skip to the day
+              </a>
+              <div className="hidden space-y-2 px-5 pt-4 pb-2 lg:block">
+                <button type="button" onClick={() => choosePath(null)} className="min-h-9 text-sm text-accent hover:underline">
+                  ← All paths
+                </button>
+                <button
+                  type="button"
+                  onClick={() => toOverview()}
+                  className="block text-left font-serif text-xl font-semibold leading-tight text-ink hover:underline"
+                >
+                  {path.title}
+                </button>
+                <Lit done={doneCount(path, pst)} total={dayCount(path)} />
               </div>
-            ))}
-          </aside>
+              {[false, true].map((vertical) => (
+                <div key={String(vertical)} className={vertical ? "hidden min-h-0 flex-1 lg:block" : "lg:hidden"}>
+                  <StudyTrail
+                    vertical={vertical}
+                    sizes={sizesOf(path)}
+                    dayTitles={path.weeks.flatMap((w) => w.days.map((d) => d.title))}
+                    weekTitles={path.weeks.map((w) => w.title)}
+                    isDone={doneN(path, pst)}
+                    today={pt && pt.started && !pt.finished ? pt.today : null}
+                    here={here}
+                    week={openWeek}
+                    onStone={(n) => {
+                      const at = dayAt(path, n);
+                      if (at) goDay(at.w, at.d);
+                    }}
+                    onWaymark={toWeek}
+                    pathId={path.id}
+                    plants={path.flora}
+                    plantOpen={plantOpen?.id ?? null}
+                    onPlant={(id, from) => setPlantOpen((cur) => (cur?.id === id ? null : { id, from }))}
+                  />
+                </div>
+              ))}
+            </aside>
 
-          <div ref={paneRef} className="lg:min-h-0 lg:overflow-y-auto">
-            <div id="study-path-panel" ref={panelRef} tabIndex={-1} className="mx-auto max-w-3xl space-y-4 px-4 py-6 outline-none lg:px-8">
-              {/* always there (empty when there's nothing to say), so screen readers hear a change rather than a new region */}
-              <p role="status" className={notice ? "rounded-xl bg-accent-soft px-4 py-2 text-sm text-ink" : "sr-only"}>
-                {notice && (
-                  <>
-                    <span aria-hidden className="mr-1" style={{ color: "var(--trail-lit-edge)" }}>
-                      ●
-                    </span>
-                    {notice}
-                  </>
-                )}
-              </p>
+            {/* the panel, over a faint lamplight (lamp-motes.tsx) that stays put while the panel scrolls */}
+            <div className="relative lg:grid lg:min-h-0">
+              <LampMotes />
+              <div ref={paneRef} className="relative lg:min-h-0 lg:overflow-y-auto">
+                <div id="study-path-panel" ref={panelRef} tabIndex={-1} className="mx-auto max-w-3xl space-y-4 px-4 py-6 outline-none lg:px-8">
+                  {/* always there (empty when there's nothing to say), so screen readers hear a change rather than a new region */}
+                  <p role="status" className={notice ? "rounded-xl bg-accent-soft px-4 py-2 text-sm text-ink" : "sr-only"}>
+                    {notice && (
+                      <>
+                        <span aria-hidden className="mr-1" style={{ color: "var(--trail-lit-edge)" }}>
+                          ●
+                        </span>
+                        {notice}
+                      </>
+                    )}
+                  </p>
 
-              {openDay ? (
-                <DayView
-                  path={path}
-                  w={openDay.w}
-                  d={openDay.d}
-                  st={pst}
-                  onDone={(on, then) => {
-                    if (!on) return update((s) => withDayDone(s, path.id, openDay.w, openDay.d, false));
-                    finishDay(path, openDay.w, openDay.d, then ?? "next");
-                  }}
-                  onNote={(text) => setPath(path.id, (st) => ({ ...st, notes: { ...st.notes, [dayKey(openDay.w, openDay.d)]: text } }))}
-                  go={(w, d, focus) => goDay(w, d, focus)}
-                  toPath={() => toOverview()}
-                  toWeek={toWeek}
-                  focusOnOpen={focusDay}
-                  now={now}
-                />
-              ) : openWeek !== null && path.weeks[openWeek] ? (
-                <WeekView path={path} w={openWeek} st={pst} open={(w, d) => goDay(w, d, true)} toPath={() => toOverview()} />
-              ) : (
-                <PathOverview
-                  path={path}
-                  st={pst}
-                  cont={cont}
-                  now={now}
-                  onStart={() => {
-                    setPath(path.id, (st) => ({ ...st, start: new Date().toISOString() }));
-                    goDay(0, 0, true); // straight onto the first stone
-                  }}
-                  onReset={() => {
-                    update((s) => ({ ...s, paths: { ...s.paths, [path.id]: EMPTY } }));
-                    setSuggest(null);
-                  }}
-                  onRestart={() => update((s) => restartFromToday(s, path.id, path))}
-                  open={(n) => {
-                    const at = dayAt(path, n);
-                    if (at) goDay(at.w, at.d, true);
-                  }}
-                  toWeek={toWeek}
-                  back={() => choosePath(null)}
-                  focusTitle={focusOverview}
-                />
-              )}
-              {footer}
+                  {openDay ? (
+                    <DayView
+                      path={path}
+                      w={openDay.w}
+                      d={openDay.d}
+                      st={pst}
+                      onDone={(on, then) => {
+                        if (!on) return update((s) => withDayDone(s, path.id, openDay.w, openDay.d, false));
+                        finishDay(path, openDay.w, openDay.d, then ?? "next");
+                      }}
+                      onNote={(text) => setPath(path.id, (st) => ({ ...st, notes: { ...st.notes, [dayKey(openDay.w, openDay.d)]: text } }))}
+                      go={(w, d, focus) => goDay(w, d, focus)}
+                      toPath={() => toOverview()}
+                      toWeek={toWeek}
+                      focusOnOpen={focusDay}
+                      now={now}
+                    />
+                  ) : openWeek !== null && path.weeks[openWeek] ? (
+                    <WeekView path={path} w={openWeek} st={pst} open={(w, d) => goDay(w, d, true)} toPath={() => toOverview()} />
+                  ) : (
+                    <PathOverview
+                      path={path}
+                      st={pst}
+                      cont={cont}
+                      now={now}
+                      onStart={() => {
+                        setPath(path.id, (st) => ({ ...st, start: new Date().toISOString() }));
+                        goDay(0, 0, true); // straight onto the first stone
+                      }}
+                      onReset={() => {
+                        update((s) => ({ ...s, paths: { ...s.paths, [path.id]: EMPTY } }));
+                        setSuggest(null);
+                      }}
+                      onRestart={() => update((s) => restartFromToday(s, path.id, path))}
+                      open={(n) => {
+                        const at = dayAt(path, n);
+                        if (at) goDay(at.w, at.d, true);
+                      }}
+                      toWeek={toWeek}
+                      back={() => choosePath(null)}
+                      focusTitle={focusOverview}
+                      onPlant={(pl, from) => setPlantOpen({ id: pl.id, from })}
+                    />
+                  )}
+                  {footer}
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+          {plantOpen && path.flora.some((x) => x.id === plantOpen.id) && (
+            <FloraLesson plant={path.flora.find((x) => x.id === plantOpen.id)!} from={plantOpen.from} onClose={closePlant} />
+          )}
+        </TrailHighlight>
       )}
     </main>
   );
