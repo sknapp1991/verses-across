@@ -6,6 +6,8 @@ Yet across the great contemplative traditions, from Hindu Advaita to Taoist harm
 
 This essay explores duality and non-duality through language, metaphysics, scripture and devotion. In particular, it looks at something built into classical Arabic: two is not a plural. The pair is a mirror, a **third space** between the undivided One and the endless Many.
 
+Read the book itself, free: [The Tao Te Ching](/read/tao-te-ching/ttc/42) in our library.
+
 ## Before there were two: is God above duality or within it?
 
 Before asking how to go beyond duality, we can ask what came before it, and where the Divine stands in relation to it.
