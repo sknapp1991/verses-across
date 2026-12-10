@@ -12,17 +12,13 @@
  * a public bundle: founder-gate.tsx loads it after the founder check and hands it down through LabHome.
  */
 import { useContext, useEffect, useState, type ReactNode } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BarPopup, SlimTopBar } from "./article-top-bar";
 import { LabHome } from "./lab-home";
-import { ThemeToggle } from "./theme-toggle";
 import { ColoursControl } from "./controls";
 import { PaletteIcon } from "./icons";
 import { noteLabVisit } from "@/lib/lab-last";
 import { studyLabOpened } from "@/lib/activity";
-import { ARTICLES_CROSS, crossLinksOn } from "@/lib/cross-links";
-import { SITE_SIDE } from "@/lib/site";
 
 /**
  * `extra`: buttons before light/dark (the new Study lab index's badges button). `spot`: the address the Study lab tab
@@ -45,7 +41,9 @@ export function LabTopBar({ extra, spot }: { extra?: ReactNode; spot?: string } 
   const home = privateHome ?? "/study-lab";
   // on an index, the other way out: the private index links to the public lab, the public one needs nothing
   const onIndex = path === home;
-  const allHref = onIndex ? (privateHome ? "/study-lab" : undefined) : home;
+  // the Articles | Study lab tabs (hub 531db170) replace "All tools" and "Articles" here; a private page keeps its own
+  // way back to the private index (the Study lab tab goes to the public lab)
+  const allHref = privateHome ? (onIndex ? "/study-lab" : home) : undefined;
   const allLabel = onIndex ? "Study lab" : "All tools";
   return (
     <SlimTopBar
@@ -53,16 +51,8 @@ export function LabTopBar({ extra, spot }: { extra?: ReactNode; spot?: string } 
       allHref={allHref}
       allLabel={allLabel}
       section={{ here: "lab", spot: spot ?? auto, founderPage: !!privateHome, live: spot === undefined }}
-      more={
-        crossLinksOn(SITE_SIDE) && (
-          <Link href={ARTICLES_CROSS.href} className="underline underline-offset-2 hover:text-ink max-sm:hidden!">
-            {ARTICLES_CROSS.name}
-          </Link>
-        )
-      }
     >
       {extra}
-      <ThemeToggle inline />
       <BarPopup id="lab-colours" label="Colours" title="Colours: the site's looks" wide icon={<PaletteIcon width={20} height={20} />}>
         {() => <ColoursControl />}
       </BarPopup>

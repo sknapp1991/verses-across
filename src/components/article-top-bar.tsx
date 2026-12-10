@@ -10,7 +10,6 @@
 import Link from "next/link";
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode, type RefObject } from "react";
 import { HomeAndBack } from "@/components/page-chrome";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { ColoursControl } from "@/components/controls";
 import { PaletteIcon } from "@/components/icons";
 import { ARTICLE_LINES, ARTICLE_SIZES, type ArticleType } from "@/lib/article-reading";
@@ -144,12 +143,8 @@ function TypeButton() {
             options={(Object.keys(ARTICLE_LINES) as ArticleType["line"][]).map((k) => ({ v: k, name: ARTICLE_LINES[k].label, text: ARTICLE_LINES[k].label }))}
           />
           <p className="text-xs text-muted">For the article&rsquo;s text, kept on this device.</p>
-          {/* phones: the bar has no room for these two, so they live here */}
+          {/* phones: the bar has no room for Colours (light or dark is inside it), so it lives here */}
           <div className="space-y-3 border-t border-line pt-3 sm:hidden">
-            <div className="flex items-center justify-between gap-2">
-              <span>Light or dark</span>
-              <ThemeToggle inline />
-            </div>
             <ColoursControl />
           </div>
         </div>
@@ -172,11 +167,10 @@ export function ArticleTopBar({
   spot?: string;
 }) {
   return (
-    <SlimTopBar scroller={scroller} fallback={fallback} allHref="/articles" allLabel="All articles" hideAllOnPhone section={{ here: "articles", spot: spot ?? null }}>
+    <SlimTopBar scroller={scroller} fallback={fallback} section={{ here: "articles", spot: spot ?? null }}>
       {actions}
       <TypeButton />
       <span className="hidden sm:contents">
-        <ThemeToggle inline />
         <BarPopup id="article-colours" label="Colours" title="Colours: the site's looks" wide icon={<PaletteIcon width={20} height={20} />}>
           {() => <ColoursControl />}
         </BarPopup>
@@ -192,7 +186,6 @@ export function ArticlesIndexBar({ extra }: { extra?: ReactNode } = {}) {
   return (
     <SlimTopBar fallback="/read" section={{ here: "articles", spot: "/articles" }}>
       {extra}
-      <ThemeToggle inline />
       <BarPopup id="articles-colours" label="Colours" title="Colours: the site's looks" wide icon={<PaletteIcon width={20} height={20} />}>
         {() => <ColoursControl />}
       </BarPopup>

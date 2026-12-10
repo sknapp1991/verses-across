@@ -59,7 +59,8 @@ ok(labPage.includes("<StudyLabLanding") && !labPage.startsWith('"use client"'), 
 
 // the lab's top bar
 const bar = src("src/components/lab-top-bar.tsx");
-ok(/more=\{\s*crossLinksOn\(SITE_SIDE\) && \(\s*<Link href=\{ARTICLES_CROSS\.href\}[^>]*max-sm:hidden!/.test(bar), "lab top bar: Articles, gated, hidden on phones");
+// (the Articles | Study lab tabs replaced the bar's Articles link, hub 531db170)
+ok(!/ARTICLES_CROSS/.test(bar) && /section=\{\{ here: "lab"/.test(bar), "lab top bar: no Articles link; the section tabs instead");
 ok(/\{more\}\s*<\/HomeAndBack>/.test(src("src/components/article-top-bar.tsx")), "SlimTopBar puts `more` after the all link");
 
 // the end of an article
