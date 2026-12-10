@@ -314,12 +314,15 @@ window.addEventListener("hashchange", () => {
 
 /* ---------- sorting: site, priority, area, device ---------- */
 const PRIOS = [["urgent", "Urgent"], ["normal", "Normal"], ["someday", "Someday"]];
-const AREA_LIST = [["reader", "Reader"], ["library", "Books & shelves"], ["search", "Search"], ["audio", "Audio"], ["study", "Study"], ["phone", "Phone layout"], ["hub", "This hub"], ["other", "Other"]];
+/** Which part of the site (my brother, Dec 10, hub 96d6ca61): five broad parts; "Other" asks what it is. */
+const AREA_LIST = [["layout", "Layout"], ["content", "Content / literature"], ["search", "Search / functionality"], ["audio", "Audio / reader"], ["other", "Other"]];
+/** Older tickets' parts, still shown by name. */
+const AREA_OLD = [["reader", "Reader"], ["library", "Books & shelves"], ["study", "Study"], ["phone", "Phone layout"], ["hub", "This hub"]];
 const DEVICE_LIST = [["iPhone", "iPhone"], ["Android", "Android"], ["computer", "Computer"]];
 /** Which site the ticket is about (HB8, Nov 11). Old tickets are Verses Across. */
-const SITE_LIST = [["verses", "Verses Across"], ["library", "Library Across"]];
-const siteOf = (r) => (r.site === "library" ? "library" : "verses");
-const labelOf = (list, v) => (list.find((x) => x[0] === v) || [v, v])[1];
+const SITE_LIST = [["verses", "Verses Across"], ["library", "Library Across"], ["lab", "Study lab / Articles"], ["hub", "This hub"]];
+const siteOf = (r) => (SITE_LIST.some((x) => x[0] === r.site) ? r.site : "verses");
+const labelOf = (list, v) => (list.find((x) => x[0] === v) || (list === AREA_LIST ? AREA_OLD.find((x) => x[0] === v) : null) || [v, v])[1];
 function guessDevice() {
   const ua = navigator.userAgent;
   return /iPhone|iPad|iPod/.test(ua) ? "iPhone" : /Android/.test(ua) ? "Android" : "computer";
@@ -398,7 +401,12 @@ async function showReport() {
   const prioHint = h("div.faint", { style: "margin-top:4px" }, PRIO_MEANING.normal);
   const prio = chipChoice("How soon?", PRIOS, "normal", false, (v) => { prioHint.textContent = PRIO_MEANING[v] || ""; });
   prio.el.append(prioHint);
-  const area = chipChoice("Which part of the site? (optional)", AREA_LIST, "", true);
+  const otherWhat = h("input", { type: "text", placeholder: "What part is it? e.g. Study paths, groups, the app" });
+  const otherAdd = h("input", { type: "checkbox" });
+  const otherBox = h("div.hidden", { style: "margin-top:6px" }, otherWhat,
+    h("label", { style: "display:flex;gap:6px;align-items:center;margin-top:6px;font-weight:normal" }, otherAdd, "Add it to the \"Which part of the site?\" list"));
+  const area = chipChoice("Which part of the site?", AREA_LIST, "", true, (v) => otherBox.classList.toggle("hidden", v !== "other"));
+  area.el.append(otherBox);
   const device = chipChoice("On which device?", DEVICE_LIST, guessDevice(), true);
   const picker = filePicker();
   const bar = h("div.bar.hidden", {}, h("i"));
@@ -408,7 +416,8 @@ async function showReport() {
     if (!body.value.trim()) return toast("Write what it is first");
     send.disabled = true; send.textContent = "Sending…";
     try {
-      const { id } = await post("/api/reports", { type, body: body.value, place: place.value, priority: prio.value(), area: area.value(), device: device.value(), site: site.value(), browser: browserName() });
+      const other = area.value() === "other" && otherWhat.value.trim() ? "\n\nPart of the site (Other): " + otherWhat.value.trim() + (otherAdd.checked ? " (please add it to the list)" : "") : "";
+      const { id } = await post("/api/reports", { type, body: body.value + other, place: place.value, priority: prio.value(), area: area.value(), device: device.value(), site: site.value(), browser: browserName() });
       const files = picker.files();
       if (files.length) {
         bar.classList.remove("hidden");
@@ -419,11 +428,11 @@ async function showReport() {
       go("inbox", id);
     } catch (err) { toast(err.message); send.disabled = false; send.textContent = "Send"; }
   } },
-    site.el,
+    site.el, area.el,
     h("label", {}, "Type"), chips,
     h("label", {}, "What is it?"), body,
     h("label", {}, "Where? (optional)"), place,
-    prio.el, area.el, device.el,
+    prio.el, device.el,
     h("label", {}, "Photos or a screen recording (optional)"), picker.el, bar, send);
   show(h("h2", {}, "Report a bug or idea"), h("p.muted", {}, isTester()
     ? "Thanks for testing! The team reads every report and decides what gets built. Follow yours in Tickets."
@@ -468,8 +477,8 @@ function renderTickets(list, target) {
         r.media ? h("span.faint", {}, "📎" + r.media) : null, r.comments ? h("span.faint", {}, "💬" + r.comments) : null,
         isFresh(r) ? h("span.fresh", { title: "Changed since you last opened it" }, "● New activity") : null),
       h("div.pre", { style: "margin-top:6px" }, r.body.length > 220 ? r.body.slice(0, 220) + "…" : r.body),
-      siteOf(r) === "library" || r.area || r.device || r.browser || age >= 3 ? h("div.row", { style: "margin-top:6px" },
-        siteOf(r) === "library" ? tag("Library Across", "color:var(--accent);border-color:var(--accent)") : null,
+      siteOf(r) !== "verses" || r.area || r.device || r.browser || age >= 3 ? h("div.row", { style: "margin-top:6px" },
+        siteOf(r) !== "verses" ? tag(labelOf(SITE_LIST, siteOf(r)), "color:var(--accent);border-color:var(--accent)") : null,
         r.area ? tag(labelOf(AREA_LIST, r.area)) : null, r.device ? tag(labelOf(DEVICE_LIST, r.device)) : null, r.browser ? tag(r.browser) : null,
         age >= 3 ? tag("Waiting " + age + " days", "color:var(--warn);border-color:var(--warn)") : null) : null,
       r.dup_of ? h("div.faint", { style: "margin-top:6px" }, "Same as " + num(r.dup_of)) : null,
@@ -681,7 +690,7 @@ async function showOne(id) {
     h("button.back", { onclick: () => go("inbox") }, "← " + (isTester() ? "Your tickets" : "Tickets")),
     okCard,
     h("div.card", {},
-      h("div.row", {}, status(r.status), siteOf(r) === "library" ? h("span.tag", { style: "color:var(--accent);border-color:var(--accent)" }, "Library Across") : null,
+      h("div.row", {}, status(r.status), siteOf(r) !== "verses" ? h("span.tag", { style: "color:var(--accent);border-color:var(--accent)" }, labelOf(SITE_LIST, siteOf(r))) : null,
         r.priority === "urgent" ? h("span.tag", { style: "color:var(--bad);border-color:var(--bad)" }, "Urgent") : null,
         h("span.faint", {}, num(r.id) + " · " + r.type + " · " + who(r.author) + " · " + when(r.created))),
       r.place ? h("div.faint", { style: "margin-top:6px" }, "Where: " + r.place) : null,

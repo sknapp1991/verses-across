@@ -18,6 +18,7 @@ import pathOrder from "../../data/study-paths/index.json";
 import creation from "../../data/study-paths/creation.json";
 import word from "../../data/study-paths/word.json";
 import mercy from "../../data/study-paths/mercy.json";
+import water from "../../data/study-paths/water.json";
 // the plants along the trails and their short lessons (hub 1f114941)
 import floraFile from "../../data/study-paths/flora.json";
 
@@ -49,7 +50,7 @@ export const floraOf = (p: Pick<StudyPath, "flora">): string[] => (p.flora ?? FL
  */
 
 /** Every path file by id (the files' shape is checked by scripts/check-study-paths.mts, not by the compiler). */
-export const PATH_FILES: Record<string, StudyPath> = { creation, word, mercy } as unknown as Record<string, StudyPath>;
+export const PATH_FILES: Record<string, StudyPath> = { creation, word, mercy, water } as unknown as Record<string, StudyPath>;
 /** The order on the map (data/study-paths/index.json). */
 export const PATH_ORDER: string[] = pathOrder;
 

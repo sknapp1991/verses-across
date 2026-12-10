@@ -14,7 +14,9 @@ import {
   getVersion,
   serverReadHref,
 } from "@/lib/catalog";
+import { findRefs } from "@/lib/refs";
 import { loadChapterServer } from "@/lib/seo";
+import { TraditionNav } from "@/components/tradition-nav";
 import type { TradPoint, TradRef, TraditionPage } from "@/lib/traditions";
 
 /** The verse text of a reference ("16", or a range "1-2"), from the work's default version. */
@@ -47,9 +49,36 @@ const href = (work: string, book: string, chapter: number, verse?: string) =>
     verse?.split("-")[0],
   );
 
+/**
+ * Text with its references made into reader links ("Analects 7.1", "Yasna 28"; my brother, hub 6cd64bea): found by the
+ * site's own reference finder, linked only when the book and chapter exist here.
+ */
+function Linked({ text }: { text: string }) {
+  const out: React.ReactNode[] = [];
+  let at = 0;
+  for (const r of findRefs(text)) {
+    const b = findBook(r.ref.work, r.ref.book);
+    if (!b?.chapters || r.ref.chapter < 1 || r.ref.chapter > b.chapters || r.start < at) continue;
+    out.push(text.slice(at, r.start));
+    out.push(
+      <Link
+        key={r.start}
+        href={href(r.ref.work, r.ref.book, r.ref.chapter, r.verse)}
+        className="font-medium underline decoration-1 underline-offset-2"
+        style={{ color: "var(--tc, var(--accent))" }}
+      >
+        {text.slice(r.start, r.end)}
+      </Link>,
+    );
+    at = r.end;
+  }
+  out.push(text.slice(at));
+  return <>{out}</>;
+}
+
 function Heading({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <div className="mb-3 scroll-mt-20" id={id}>
+    <div className="mb-3 scroll-mt-32" id={id}>
       <h2 className="font-serif text-xl font-semibold text-ink md:text-2xl">
         {children}
       </h2>
@@ -68,7 +97,7 @@ function Points({ points }: { points: TradPoint[] }) {
         >
           <dt className="font-semibold text-ink">{p.term}</dt>
           <dd className="mt-0.5 text-sm leading-relaxed text-muted">
-            {p.text}
+            <Linked text={p.text} />
           </dd>
         </div>
       ))}
@@ -79,7 +108,9 @@ function Points({ points }: { points: TradPoint[] }) {
 const Paras = ({ text }: { text: string }) => (
   <div className="space-y-3 leading-relaxed text-ink">
     {text.split(/\n\n+/).map((p, i) => (
-      <p key={i}>{p}</p>
+      <p key={i}>
+        <Linked text={p} />
+      </p>
     ))}
   </div>
 );
@@ -96,7 +127,10 @@ export async function TraditionLanding({ page }: { page: TraditionPage }) {
   return (
     // its own scroll box, as Home has (the frame's <main> does not scroll: without it the whole window scrolled, and
     // opening a tradition in the menu slid the top bar away; my brother, hub 34737874)
-    <div className="absolute inset-0 overflow-y-auto overscroll-contain bg-paper">
+    <div
+      data-trad-scroll
+      className="absolute inset-0 overflow-y-auto overscroll-contain bg-paper"
+    >
       <article
         data-trad={page.id}
         className="trad-landing mx-auto w-full max-w-4xl pb-16"
@@ -133,26 +167,10 @@ export async function TraditionLanding({ page }: { page: TraditionPage }) {
         </header>
 
         {/* ---- on this page ---- */}
-        <nav
-          aria-label="On this page"
-          className="sticky top-0 z-10 -mx-1 flex gap-1.5 overflow-x-auto border-b border-line bg-paper/95 px-5 py-2 backdrop-blur md:px-10"
-        >
-          {nav.map((n) => (
-            <a
-              key={n.id}
-              href={`#${n.id}`}
-              className="shrink-0 rounded-full border border-line px-3 py-1 text-xs text-muted hover:border-[var(--tc,var(--accent))] hover:text-ink"
-            >
-              {n.title}
-            </a>
-          ))}
-          <a
-            href="#start"
-            className="shrink-0 rounded-full border border-line px-3 py-1 text-xs text-muted hover:text-ink"
-          >
-            Start reading
-          </a>
-        </nav>
+        <TraditionNav
+          trad={page.id}
+          items={[...nav, { id: "start", title: "Start reading" }]}
+        />
 
         <div className="space-y-12 px-5 pt-8 md:px-10">
           <section aria-label="Overview">
@@ -212,7 +230,7 @@ export async function TraditionLanding({ page }: { page: TraditionPage }) {
                       />
                       <p className="text-sm font-semibold text-ink">{e.when}</p>
                       <p className="text-sm leading-relaxed text-muted">
-                        {e.what}
+                        <Linked text={e.what} />
                       </p>
                     </li>
                   ))}

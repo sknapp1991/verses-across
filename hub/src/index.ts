@@ -51,10 +51,10 @@ const TYPES = new Set(["Bug", "Idea", "Content", "Question"]);
 const STATUSES = new Set(["New", "Seen", "Working", "Live", "Question", "Roadmap", "Done", "Reopened", "Pending"]);
 /** Sorting (HB1): how soon, which part of the site, and which device it happened on. */
 const PRIORITIES = new Set(["urgent", "normal", "someday"]);
-const AREAS = new Set(["reader", "library", "search", "audio", "study", "phone", "hub", "other"]);
+const AREAS = new Set(["layout", "content", "search", "audio", "other", "reader", "library", "study", "phone", "hub"]); // first five: the list since Dec 10 (hub 96d6ca61); the rest: older tickets
 const DEVICES = new Set(["iPhone", "Android", "computer"]);
 /** Which site a ticket is about (HB8, Nov 11): one hub for every "…Across" site. */
-const SITES = new Set(["verses", "library"]);
+const SITES = new Set(["verses", "library", "lab", "hub"]); // lab = Study lab / Articles, hub = this hub (Dec 10, hub 96d6ca61)
 const PART = 10 * 1024 * 1024; // upload parts (the page sends 10 MB at a time)
 const MAX_FILE = 2 * 1024 * 1024 * 1024; // 2 GB per file
 /** Documents (hub 3e4fb130: articles sent in as PDF or Word): always downloaded, never shown inside the hub. */

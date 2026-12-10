@@ -98,6 +98,40 @@
   }
  },
  {
+  "slug": "pop-monte-cristo",
+  "title": "The Bible behind The Count of Monte Cristo",
+  "spine": "The Count of Monte Cristo",
+  "subtitle": "A novel by Alexandre Dumas (with Auguste Maquet), published as a serial in 1844 to 1846",
+  "volume": 7,
+  "series": "Pop culture Bible",
+  "traditions": [
+   "Christianity",
+   "Judaism"
+  ],
+  "themes": [
+   "vengeance",
+   "providence",
+   "hope",
+   "judgment",
+   "mercy"
+  ],
+  "status": "published",
+  "date": "2026-12-10",
+  "summary": "Dumas' novel is one of the great revenge stories, and it is soaked in the Bible's language about justice, Providence and the limits of human vengeance. Its hero believes for most of the book that God has made him an instrument of judgment, and the novel slowly asks whether he is right.",
+  "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
+  "cover": {
+   "src": "/article-img/pop-monte-cristo/light-into-the-pit.webp",
+   "alt": "A view up from the bottom of a deep stone pit to a small square of blue sky, a rope hanging down.",
+   "caption": "Looking up from a deep pit: Dantès betrayed and buried, as Joseph was sold off and forgotten in prison."
+  },
+  "depths": {
+   "medium": {
+    "words": 1226,
+    "minutes": 6
+   }
+  }
+ },
+ {
   "slug": "eden-what-if",
   "title": "What If? The Untrodden Paths of Eden",
   "spine": "Eden: What If?",
@@ -677,41 +711,6 @@
   "depths": {
    "medium": {
     "words": 1104,
-    "minutes": 6
-   }
-  }
- },
- {
-  "slug": "pop-monte-cristo",
-  "title": "The Bible behind The Count of Monte Cristo",
-  "spine": "The Count of Monte Cristo",
-  "subtitle": "A novel by Alexandre Dumas (with Auguste Maquet), published as a serial in 1844 to 1846",
-  "volume": 7,
-  "series": "Pop culture Bible",
-  "traditions": [
-   "Christianity",
-   "Judaism"
-  ],
-  "themes": [
-   "vengeance",
-   "providence",
-   "hope",
-   "judgment",
-   "mercy"
-  ],
-  "status": "review",
-  "date": "",
-  "summary": "Dumas' novel is one of the great revenge stories, and it is soaked in the Bible's language about justice, Providence and the limits of human vengeance. Its hero believes for most of the book that God has made him an instrument of judgment, and the novel slowly asks whether he is right.",
-  "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
-  "modified": "2026-12-08",
-  "cover": {
-   "src": "/article-img/pop-monte-cristo/light-into-the-pit.webp",
-   "alt": "A view up from the bottom of a deep stone pit to a small square of blue sky, a rope hanging down.",
-   "caption": "Looking up from a deep pit: Dantès betrayed and buried, as Joseph was sold off and forgotten in prison."
-  },
-  "depths": {
-   "medium": {
-    "words": 1226,
     "minutes": 6
    }
   }
