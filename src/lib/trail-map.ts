@@ -7,16 +7,20 @@
  * Two shapes of the same trail: `verticalTrail` (the desktop's left column, winding down the page, the week names
  * beside it) and `horizontalTrail` (the phone's strip under the top bar, winding left to right).
  * Coordinates are in the SVG's own units (viewBox 0 0 width height), rounded to tenths.
+ *
+ * Polish (my brother, hub 1f114941: "it looks raggedy and janky"): the trail is one analytic curve sampled closely (no
+ * kinks at the stones or the week joins), footfalls are spaced by length along it and alternate sides, and stones are
+ * smooth pebbles (an ellipse with a slight turn), drawn with a highlight and a shadow.
  */
 
 export type Pt = { x: number; y: number };
-/** One day's stone: day number n (from 1), week w and day d (from 0), its centre and its outline (an SVG path). */
-export type TrailStone = { n: number; w: number; d: number; x: number; y: number; shape: string };
+/** One day's stone, a smooth pebble: day number n (from 1), week w and day d (from 0), its centre, radii and turn. */
+export type TrailStone = { n: number; w: number; d: number; x: number; y: number; rx: number; ry: number; rot: number };
 /** The cairn closing week w. */
 export type Waymark = { w: number; x: number; y: number };
 /** A week's name beside the trail: "Week 2" and the title in up to two lines, on the side the trail isn't. */
 export type WeekLabel = { w: number; x: number; y: number; anchor: "start" | "end"; lines: string[] };
-export type TrailGeo = { width: number; height: number; trail: string; stones: TrailStone[]; waymarks: Waymark[]; labels: WeekLabel[] };
+export type TrailGeo = { width: number; height: number; trail: string; stones: TrailStone[]; waymarks: Waymark[]; labels: WeekLabel[]; footfalls: Footfall[] };
 
 const r1 = (x: number) => Math.round(x * 10) / 10;
 
@@ -28,7 +32,8 @@ export function seeded(seed: number): number {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
 
-/** An irregular rounded stone around (cx, cy): seven points on a tilted ellipse, each pushed in or out a little. */
+/** An irregular rounded stone around (cx, cy): seven points on a tilted ellipse, each pushed in or out a little (v3's
+ * stones; the trail now draws smooth pebbles, kept for anything else that wants a rough stone). */
 export function stoneShape(cx: number, cy: number, rx: number, ry: number, seed: number): string {
   const k = 7;
   const tilt = (seeded(seed * 13 + 1) - 0.5) * 0.8;
@@ -104,91 +109,119 @@ export function wrapTitle(title: string, max = 20): string[] {
   return [lines[0], `${(sp > 0 ? cut.slice(0, sp) : cut).trimEnd()}…`];
 }
 
+/** A footfall along the trail: its centre and the way the trail runs there (degrees), for a small oval print. */
+export type Footfall = { x: number; y: number; a: number };
+
+/**
+ * Points every `step` units of length along a smooth line (its dense samples), with the direction there: footfalls
+ * the same distance apart however the trail bends, each a little to the left or right of the centre in turn.
+ */
+export function footfalls(line: Pt[], step = 13, side = 3.2): Footfall[] {
+  const out: Footfall[] = [];
+  let need = step / 2;
+  let k = 0;
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1];
+    const b = line[i];
+    let len = Math.hypot(b.x - a.x, b.y - a.y);
+    if (!len) continue;
+    const ux = (b.x - a.x) / len;
+    const uy = (b.y - a.y) / len;
+    let at = 0;
+    while (len - at >= need) {
+      at += need;
+      const s = k % 2 ? side : -side;
+      out.push({ x: r1(a.x + ux * at - uy * s), y: r1(a.y + uy * at + ux * s), a: Math.round((Math.atan2(uy, ux) * 180) / Math.PI) });
+      k++;
+      need = step;
+    }
+    need -= len - at;
+    len = 0;
+  }
+  return out;
+}
+
+/** A smooth pebble at (x, y): its radii and a slight turn (degrees), the same for the same day every time. */
+const pebble = (n: number, x: number, y: number, rx: number, ry: number): TrailStone => ({
+  n: 0,
+  w: 0,
+  d: 0,
+  x: r1(x),
+  y: r1(y),
+  rx: r1(rx + (seeded(n * 3) - 0.5) * 2),
+  ry: r1(ry + (seeded(n * 5) - 0.5) * 1.5),
+  rot: Math.round((seeded(n * 13) - 0.5) * 24),
+});
+
 /**
  * The desktop's trail, top to bottom: for each week a label row, its stones and its cairn. `sizes`: each week's number
- * of days; `titles`: each week's title. The trail sways from side to side (a sine with a little jitter at each
- * stone); each week's label sits on the side away from the trail at that height.
+ * of days; `titles`: each week's title. The trail is one curve, x = a gentle sine of y, drawn from close samples, so it
+ * has no corners anywhere (week joins included); the stones and cairns sit on it. Each week's label sits on the side
+ * away from the trail at that height.
  */
 export function verticalTrail(sizes: number[], titles: string[] = []): TrailGeo {
   const width = 300;
   const cx = 150;
-  const amp = 62;
-  const at = (t: number) => cx + amp * Math.sin(t * 0.85 + 0.5);
+  const amp = 58;
+  const fx = (y: number) => cx + amp * Math.sin(y * 0.0105 + 0.4);
   const stones: TrailStone[] = [];
   const waymarks: Waymark[] = [];
   const labels: WeekLabel[] = [];
-  const pts: Pt[] = [];
   let y = 18;
-  let t = 0;
   let n = 0;
-  pts.push({ x: at(-0.6), y: 0 });
   sizes.forEach((count, w) => {
     // the label row: the trail passes on one side, the name sits on the other
     y += 26;
-    const tx = at(t);
-    pts.push({ x: tx, y });
-    const right = tx < cx;
+    const right = fx(y + 10) < cx;
     labels.push({ w, x: right ? width - 8 : 8, y: y - 8, anchor: right ? "end" : "start", lines: [`Week ${w + 1}`, ...wrapTitle(titles[w] ?? "")] });
-    t += 1;
     y += 22;
     for (let d = 0; d < count; d++) {
       n++;
-      y += 44;
-      const x = r1(at(t) + (seeded(n * 7) - 0.5) * 12);
-      const sy = r1(y + (seeded(n * 11) - 0.5) * 6);
-      stones.push({ n, w, d, x, y: sy, shape: stoneShape(x, sy, 15 + seeded(n * 3) * 3, 11 + seeded(n * 5) * 2, n) });
-      pts.push({ x, y: sy });
-      t += 1;
+      y += 46;
+      stones.push({ ...pebble(n, fx(y), y, 15.5, 11.5), n, w, d });
     }
     y += 56;
-    const wx = r1(at(t));
-    waymarks.push({ w, x: wx, y: r1(y) });
-    pts.push({ x: wx, y });
-    t += 1.2;
+    waymarks.push({ w, x: r1(fx(y)), y: r1(y) });
     y += 14;
   });
   const height = Math.ceil(y + 24);
-  pts.push({ x: at(t), y: height });
-  return { width, height, trail: smoothPath(pts), stones, waymarks, labels };
+  const line: Pt[] = [];
+  for (let yy = 0; yy < height; yy += 8) line.push({ x: fx(yy), y: yy });
+  line.push({ x: fx(height), y: height });
+  return { width, height, trail: smoothPath(line), stones, waymarks, labels, footfalls: footfalls(line) };
 }
 
 /**
- * The phone's strip, left to right: each week a short "Week n" over its first stone, then its stones, then its cairn.
+ * The phone's strip, left to right: each week a short "Week n" over its first stone, then its stones, then its cairn,
+ * on one gentle curve (y = a sine of x).
  */
 export function horizontalTrail(sizes: number[]): TrailGeo {
   // (tall enough that a stone's 44px button never pokes out of the strip)
   const height = 92;
-  const cy = 50;
-  const amp = 12;
-  const at = (t: number) => cy + amp * Math.sin(t * 1.1);
+  const cy = 52;
+  const amp = 9;
+  const fy = (x: number) => cy + amp * Math.sin(x * 0.024);
   const stones: TrailStone[] = [];
   const waymarks: Waymark[] = [];
   const labels: WeekLabel[] = [];
-  const pts: Pt[] = [{ x: 0, y: at(-1) }];
   let x = 6;
-  let t = 0;
   let n = 0;
   sizes.forEach((count, w) => {
     for (let d = 0; d < count; d++) {
       n++;
       x += 44;
-      const sx = r1(x + (seeded(n * 7) - 0.5) * 6);
-      const y = r1(at(t) + (seeded(n * 11) - 0.5) * 4);
-      if (d === 0) labels.push({ w, x: r1(sx - 14), y: 12, anchor: "start", lines: [`Week ${w + 1}`] });
-      stones.push({ n, w, d, x: sx, y, shape: stoneShape(sx, y, 13 + seeded(n * 3) * 2, 10 + seeded(n * 5) * 1.5, n) });
-      pts.push({ x: sx, y });
-      t += 1;
+      if (d === 0) labels.push({ w, x: r1(x - 14), y: 14, anchor: "start", lines: [`Week ${w + 1}`] });
+      stones.push({ ...pebble(n, x, fy(x), 13.5, 10.5), n, w, d });
     }
     x += 48;
-    const wy = r1(at(t));
-    waymarks.push({ w, x: r1(x), y: wy });
-    pts.push({ x, y: wy });
-    t += 1;
+    waymarks.push({ w, x: r1(x), y: r1(fy(x)) });
     x += 6;
   });
   const width = Math.ceil(x + 30);
-  pts.push({ x: width, y: at(t) });
-  return { width, height, trail: smoothPath(pts), stones, waymarks, labels };
+  const line: Pt[] = [];
+  for (let xx = 0; xx < width; xx += 8) line.push({ x: xx, y: fy(xx) });
+  line.push({ x: width, y: fy(width) });
+  return { width, height, trail: smoothPath(line), stones, waymarks, labels, footfalls: footfalls(line, 12, 2.6) };
 }
 
 /* ---------------- states ---------------- */

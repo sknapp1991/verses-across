@@ -4,7 +4,7 @@
  *
  * v3 (my brother, hub 67f64799: "each stand alone study lab item being a core/centralized view... in a single desktop
  * screen view, any navigation is built into the widget... This is a study 'path', so let's go with that theme"):
- * - The page's entry is the list of paths, each card with a small trail of its days (the days done lit).
+ * - The page's entry is the map of all paths (study-paths-map.tsx): every trail meets the others at the light.
  * - A path is one screen on a desktop (lg and up): on the left its trail map (study-trail.tsx: a stepping stone a day,
  *   a cairn closing each week, a lamp where you are), on the right a panel that scrolls by itself: the path's overview,
  *   a day, or a week's study group question. On a phone the trail is a strip under the top bar and the panel below it.
@@ -56,7 +56,8 @@ import { LabTopBar } from "./lab-top-bar";
 import { useNow } from "./use-now";
 import { RefText } from "./ref-link";
 import { StudyPathPassage } from "./study-path-passage";
-import { MiniTrail, StudyTrail } from "./study-trail";
+import { StudyTrail } from "./study-trail";
+import { StudyPathsMap, type MapItem } from "./study-paths-map";
 
 /** "tomorrow", "Tue, Dec 8" ("today" and "yesterday" too). */
 const whenText = (st: PathState, n: number, now: number) => whenLabel(st, n, now) ?? "";
@@ -619,6 +620,8 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
   const [notice, setNotice] = useState<string | null>(null);
   const [focusDay, setFocusDay] = useState(false);
   const [focusOverview, setFocusOverview] = useState(false);
+  // the path just left for the map of all paths (the map zooms out from its trail)
+  const [cameFrom, setCameFrom] = useState<string | null>(null);
   // the top bar's height, so the phone's trail strip sticks just under it
   const [barH, setBarH] = useState(0);
   const mainRef = useRef<HTMLElement>(null);
@@ -703,6 +706,8 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
   /** A path opens on today's day while it isn't done (else its overview). */
   const choosePath = (id: string | null) => {
     const p = id ? paths.find((x) => x.id === id) : undefined;
+    // back out to the map: it zooms out from the path you were on
+    setCameFrom(id ? null : openPath);
     setOpenPath(id);
     const cur = p ? currentDay(p, stOf(p.id), now) : null;
     setOpenDay(cur);
@@ -710,7 +715,7 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
     setSuggest(null);
     setNotice(null);
     setFocusDay(!!cur); // a day opened: focus goes to its title
-    setFocusOverview(false);
+    setFocusOverview(!!p && !cur); // walked in to the overview: its heading takes focus
     update((s) => ({ ...s, open: id ?? undefined }));
     toTop();
   };
@@ -777,6 +782,23 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
   const tabN = path && tabDay ? dayNumber(path, tabDay.w, tabDay.d) : 1;
   const spot = path ? `/study-paths?path=${encodeURIComponent(path.id)}&day=${tabN}${openDay ? "&view=day" : ""}` : "/study-paths";
 
+  // the map's cards: each path's title, progress and the way in
+  const mapItems: MapItem[] = paths.map((p) => {
+    const st = stOf(p.id);
+    const total = dayCount(p);
+    const done = doneCount(p, st);
+    const t = todayOf(p, st, now);
+    const c = continueN(p, st, now, null);
+    return {
+      id: p.id,
+      title: p.title,
+      meta: `${p.weeks.length} weeks · ${done === total ? "the whole path is lit" : st.start || done > 0 ? `${done} of ${total} lit` : `${total} days`}`,
+      action: !t.started ? "Start" : t.finished ? "Look back" : c !== null ? `Continue: Day ${c}` : "Continue",
+      sizes: sizesOf(p),
+      isDone: doneN(p, st),
+    };
+  });
+
   const footer = (
     <footer className="space-y-1 pt-6 text-xs text-faint">
       <p>
@@ -792,40 +814,22 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
     <main ref={mainRef} className="h-app overflow-y-auto bg-paper lg:flex lg:flex-col lg:overflow-hidden">
       <LabTopBar spot={spot} />
 
+      {/* the map of all paths (hub 1f114941): every trail meets the others at the light */}
       {!path && (
-        <div className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
-          <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
-            <header className="space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Study paths</p>
-              <h1 className="font-serif text-3xl font-semibold text-ink">Read across traditions, a little each day</h1>
-              <p className="text-muted">
-                Each path is a four-week walk: five days a week, a few short readings from different traditions, a note on why
-                they sit together, and one question to think over. Each week ends at a waymark with a question for a study group.
-              </p>
-              <p className="text-xs text-faint">The notes compare; they do not rank. Every text is shown exactly as written, in its own words.</p>
-            </header>
-            {paths.map((p) => {
-              const st = stOf(p.id);
-              const total = dayCount(p);
-              const done = doneCount(p, st);
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => choosePath(p.id)}
-                  className="block w-full space-y-2 rounded-xl border border-line bg-panel px-4 py-4 text-left hover:border-accent hover:bg-raised"
-                >
-                  <span className="block font-serif text-xl font-semibold text-ink">{p.title}</span>
-                  <span className="block text-sm text-muted">{p.blurb}</span>
-                  <MiniTrail sizes={sizesOf(p)} isDone={doneN(p, st)} />
-                  <span className="block text-xs text-faint">
-                    {done === total ? "The whole path is lit" : st.start || done > 0 ? `${done} of ${total} stones lit` : `${total} days · not started`}
-                  </span>
-                </button>
-              );
-            })}
-            {footer}
+        <div className="lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
+          <header className="mx-auto w-full max-w-3xl space-y-2 px-4 pt-6 pb-2 lg:max-w-5xl lg:pt-4 lg:text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Study paths</p>
+            <h1 className="font-serif text-3xl font-semibold text-ink lg:text-2xl">Read across traditions, a little each day</h1>
+            <p className="text-muted lg:text-sm">
+              Each path is a four-week walk: five days a week, a few short readings from different traditions, a note on why
+              they sit together, and one question to think over. Each week ends at a waymark with a question for a study group.
+            </p>
+            <p className="text-xs text-faint">The notes compare; they do not rank. Every text is shown exactly as written, in its own words.</p>
+          </header>
+          <div className="px-2 py-4 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:px-6 lg:pb-6">
+            <StudyPathsMap items={mapItems} onChoose={(id) => choosePath(id)} from={cameFrom} />
           </div>
+          <div className="mx-auto w-full max-w-3xl px-4 pb-8 lg:hidden">{footer}</div>
         </div>
       )}
 

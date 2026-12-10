@@ -582,15 +582,20 @@ html.dark { --vine: #86b36b; --vine-leaf: #5e8f48; }
 html {
   --trail-earth: #dccbac; --trail-dust: #a88d66; --trail-stone: #efe9df; --trail-stone-edge: #a59584;
   --trail-lit: #f5c46a; --trail-lit-edge: #c4861f; --trail-glow: #ffb43a; --trail-ink: #6b5639; --trail-cairn: #cfc5b7;
+  --trail-shine: rgba(255, 255, 255, 0.6); --trail-shade: rgba(70, 48, 20, 0.18);
 }
 html.dark {
   --trail-earth: #4b3f2f; --trail-dust: #8a7354; --trail-stone: #39352f; --trail-stone-edge: #75695c;
   --trail-lit: #f2b24c; --trail-lit-edge: #ffd27c; --trail-glow: #ffab2b; --trail-ink: #d9c5a3; --trail-cairn: #5d564d;
+  --trail-shine: rgba(255, 255, 255, 0.14); --trail-shade: rgba(0, 0, 0, 0.4);
 }
 /* today's stone breathes, slowly; still with reduced motion */
 @keyframes trail-breathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.85; } }
 .trail-breathe { animation: trail-breathe 3.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .trail-breathe { animation: none; opacity: 0.6; } }
+/* Walking into a path from the map of all paths, and back out (study-paths-map.tsx): a short zoom; none with reduced motion */
+.paths-zoom { transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1), opacity 400ms ease; }
+@media (prefers-reduced-motion: reduce) { .paths-zoom { transition: none; } }
 
 /* Tradition -> hue (palette.ts TRADITIONS; the test checks the two agree). Set data-trad on a row or tile, then use
    var(--tc), var(--tc-soft) and var(--tc-on). Classic defines no --t-* hues and shows no tradition colours. */

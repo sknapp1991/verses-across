@@ -27,7 +27,16 @@ check("vertical: each cairn after its week's last stone, before the next week", 
 }), true);
 check("vertical: inside the drawing (stone radius kept clear)", [...v.stones, ...v.waymarks].every((p) => p.x >= 20 && p.x <= v.width - 20 && p.y >= 20 && p.y <= v.height - 20), true);
 check("vertical: stones far enough apart to tap (40+ units)", v.stones.every((s, i) => i === 0 || Math.hypot(s.x - v.stones[i - 1].x, s.y - v.stones[i - 1].y) >= 40), true);
-check("vertical: every stone outline is a closed path", v.stones.every((s) => /^M[\d. -]+(Q[\d. -]+){7}Z$/.test(s.shape)), true);
+check("vertical: every stone a smooth pebble (radii 14-17 by 10.5-12.5, turned at most 12 degrees)", v.stones.every((s) => s.rx >= 14 && s.rx <= 17 && s.ry >= 10.5 && s.ry <= 12.5 && Math.abs(s.rot) <= 12), true);
+// (hub 1f114941: "raggedy and janky") footfalls evenly spaced along the trail, alternating sides, and no corners
+for (const [name, g, step] of [["vertical", v, 13], ["horizontal", T.horizontalTrail(sizes), 12]] as const) {
+  const f = g.footfalls;
+  const gaps = f.slice(1).map((p, i) => Math.hypot(p.x - f[i].x, p.y - f[i].y));
+  check(`${name}: footfalls all along (${f.length})`, f.length > (name === "vertical" ? 90 : 60), true);
+  check(`${name}: footfalls evenly spaced`, gaps.every((d) => d > step * 0.85 && d < step * 1.3), true);
+  check(`${name}: no corners (direction turns under 12 degrees between footfalls)`, f.slice(1).every((p, i) => Math.abs(p.a - f[i].a) < 12), true);
+  check(`${name}: stones sit on the trail line (between neighbouring footfalls)`, g.stones.every((s) => f.some((p) => Math.hypot(p.x - s.x, p.y - s.y) < step)), true);
+}
 check("vertical: the trail is one smooth line", /^M[\d. -]+(C[\d. -]+)+$/.test(v.trail), true);
 check("vertical: labels on the far side, anchored to the edge", v.labels.every((l) => (l.anchor === "start" ? l.x === 8 : l.x === v.width - 8)), true);
 check("vertical: label lines", v.labels.map((l) => l.lines), [["Week 1", "In the beginning"], ["Week 2", "Before anything was"], ["Week 3", "Many tellings"], ["Week 4", "Questions about", "beginnings"]]);
