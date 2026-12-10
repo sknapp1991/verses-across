@@ -1,0 +1,219 @@
+{
+  "id": "water",
+  "title": "Water across traditions",
+  "blurb": "Water in the old texts: the deep before the world, the flood, the well and the river, the rain and the washing, and the water that is called living. Read in Genesis and the Psalms, the Quran, Babylon, the Vedas, Greece, the Gospels, the Tao and more.",
+  "flora": ["reed", "lotus", "olive", "palm"],
+  "weeks": [
+    {
+      "title": "The waters at the beginning",
+      "group": "In several of these tellings there is water before there is anything else. What does it mean to you that so many peoples picture the start of the world as water rather than, say, stone or fire?",
+      "days": [
+        {
+          "title": "Over the face of the waters",
+          "readings": [
+            { "work": "tanakh", "book": "gen", "chapter": 1, "v": "1-10" },
+            { "work": "tanakh", "book": "psa", "chapter": 104, "v": "5-9" }
+          ],
+          "note": "Genesis 1 begins with darkness \"upon the face of the deep\" and the spirit of God hovering \"over the face of the waters.\" Then the waters are divided and gathered to one place so the dry land can appear. Psalm 104 sings the same moment: the deep covered the earth like a garment, and then a bound was set \"which they should not pass over.\"",
+          "question": "In these texts the water is already there and is shaped, not made from nothing in the telling. What is already there in your life, waiting to be given a shape?"
+        },
+        {
+          "title": "When the heavens were yet unnamed",
+          "readings": [
+            { "work": "enuma-elish", "book": "enuma-elish", "chapter": 1, "v": "1-8", "label": "Enuma Elish, Tablet 1" }
+          ],
+          "note": "The Babylonian epic opens before the heavens or the earth had names. Apsu, the fresh water, and Tiamat, the sea, are there, and \"their waters were merged into a single mass.\" The gods come out of that mingled water. Here the waters are the parents, not just the setting.",
+          "question": "Here the first beings come out of waters mixed together. Where in your own life did something new come out of things that had been mixed together?"
+        },
+        {
+          "title": "Was water there?",
+          "readings": [
+            { "work": "vedas", "book": "rv10", "chapter": 129, "v": "1-3" },
+            { "work": "tanakh", "book": "gen", "chapter": 2, "v": "5-6" }
+          ],
+          "note": "The Rig Veda's hymn of creation asks about the time before being: \"Was water there, unfathomed depth of water?\" It does not answer, and its first verses go on to darkness and warmth. Genesis 2 gives a second, smaller picture of a world before rain, where a mist goes up from the earth and waters the whole face of the ground.",
+          "question": "The hymn asks the question and leaves it open. Is there a question about beginnings you are glad to leave open?"
+        },
+        {
+          "title": "Made of water",
+          "readings": [
+            { "work": "quran", "book": "quran", "chapter": 11, "v": "7", "name": "Hud" },
+            { "work": "quran", "book": "quran", "chapter": 21, "v": "30", "name": "Al-Anbiya" },
+            { "work": "quran", "book": "quran", "chapter": 24, "v": "45", "name": "An-Nur" }
+          ],
+          "note": "The Quran touches water at the beginning in three short places. In Pickthall's English, God's Throne \"was upon the water\" when the heavens and earth were made (11:7), \"We made every living thing of water\" (21:30), and \"Allah hath created every animal of water\" (24:45). These are single verses inside longer passages, not one continuous story.",
+          "question": "Your own body is mostly water, and so are the plants on your windowsill. What do you notice when you think of yourself that way?"
+        },
+        {
+          "title": "Only the sea, held back",
+          "readings": [
+            { "work": "popol-vuh-full", "book": "popol-vuh-full", "chapter": 2, "v": "1-2", "label": "Popol Vuh: The Creation of the World" },
+            { "work": "tanakh", "book": "gen", "chapter": 1, "v": "9-10" }
+          ],
+          "note": "The Popol Vuh, the K'iche' Maya book of origins, begins in stillness and silence: \"there was only the sky,\" and the face of the earth had not appeared; \"there was only the sea, held back.\" (The site's English is an AI-made translation from Ximenez's Spanish.) Genesis 1:9-10 is set beside it: the waters gathered so the dry land could appear.",
+          "question": "In both tellings the world needs the water to be held back or gathered before life can stand. What helps you keep a steady place to stand?"
+        }
+      ]
+    },
+    {
+      "title": "Flood stories",
+      "group": "Many peoples remember a flood that ended an age. Each telling gives its own reason for the waters and its own account of who is saved. What do the differences teach you that one telling alone would not?",
+      "days": [
+        {
+          "title": "The deep breaks open",
+          "readings": [
+            { "work": "tanakh", "book": "gen", "chapter": 6, "v": "5-8" },
+            { "work": "tanakh", "book": "gen", "chapter": 7, "v": "11-12" },
+            { "work": "quran", "book": "quran", "chapter": 71, "v": "1-4", "name": "Nuh" }
+          ],
+          "note": "Genesis gives its reason plainly: the wickedness of humankind was great, and Noah \"found grace in the eyes of the LORD.\" Then \"all the fountains of the great deep\" break up and the windows of heaven open. In the Quran's Surah Nuh, Noah is sent to warn his people and call them to serve God, with time allowed until an appointed term.",
+          "question": "Both tellings begin with a warning or a grace before the waters come. What warnings have you been given that you only understood later?"
+        },
+        {
+          "title": "A dove and an olive leaf",
+          "readings": [
+            { "work": "tanakh", "book": "gen", "chapter": 8, "v": "1-12" },
+            { "work": "quran", "book": "quran", "chapter": 11, "v": "40-44", "name": "Hud" }
+          ],
+          "note": "In Genesis God remembers Noah, a wind passes over the earth, and the ark rests on the mountains of Ararat. Noah sends out a raven and then a dove, and the dove comes back with \"an olive-leaf freshly plucked.\" In Surah Hud the ark sails \"amid waves like mountains\" and comes to rest upon Al-Judi, after the command: \"O earth! Swallow thy water.\"",
+          "question": "Noah waits seven days and sends the dove again. What is something you have had to wait out, and send hope toward, more than once?"
+        },
+        {
+          "title": "Utnapishtim's boat",
+          "readings": [
+            { "work": "gilgamesh", "book": "gilgamesh", "chapter": 11, "label": "Gilgamesh, Tablet 11: The Flood" }
+          ],
+          "note": "In the eleventh tablet of the Gilgamesh epic, Utnapishtim tells Gilgamesh how he was told to pull down his house and build a ship, and how the storm lasted six days and a seventh before it was stilled. When the ship grounds on Mount Nisir, he sends out a dove, a swallow and a raven, and then makes an offering. Readers have long compared this with Genesis, where the same birds and the same offering appear in a different arrangement.",
+          "question": "In this telling the gods themselves sit weeping over the flood. What do you make of powers that grieve what they have done?"
+        },
+        {
+          "title": "A chest on the sea",
+          "readings": [
+            { "work": "apollodorus", "book": "apollodorus", "chapter": 7, "v": "2", "label": "Apollodorus, Library 1.7" }
+          ],
+          "note": "The Greek handbook of myths tells of Deucalion, son of Prometheus. Warned that Zeus would destroy the people of the Bronze Age, he builds a chest, stocks it with food and goes in with his wife Pyrrha. They float nine days and nights and land on Parnassus, where Deucalion sacrifices when the rain stops. Another Greek author, Ovid, tells the same flood in his Metamorphoses, Book 1.",
+          "question": "Deucalion is saved by the advice of his father, Prometheus. Who has given you the right advice at the right moment?"
+        },
+        {
+          "title": "After the waters",
+          "readings": [
+            { "work": "tanakh", "book": "gen", "chapter": 8, "v": "20-22" },
+            { "work": "tanakh", "book": "gen", "chapter": 9, "v": "11-16" }
+          ],
+          "note": "Noah builds an altar and makes offerings. In Genesis 9 God promises that \"neither shall there any more be a flood to destroy the earth,\" and sets a bow in the cloud as the token. The promise is made to \"every living creature,\" not only to people. A story that began with water ending an age ends with a sign in the clouds.",
+          "question": "A rainbow is a promise you can look at. What sign in your own life reminds you that something has been promised to you?"
+        }
+      ]
+    },
+    {
+      "title": "Wells, rivers, rain and washing",
+      "group": "Water is for drinking, for growing, and for getting clean. Which of those three do these texts seem most concerned with, and which matters most in your own tradition or daily life?",
+      "days": [
+        {
+          "title": "A well and a stranger",
+          "readings": [
+            { "work": "tanakh", "book": "gen", "chapter": 24, "v": "10-20" },
+            { "work": "bible", "book": "jhn", "chapter": 4, "v": "5-15" }
+          ],
+          "note": "Two meetings at wells. At the well outside Nahor's city, Abraham's servant asks Rebekah for a drink, and she offers to draw for his camels too. At Jacob's well in Sychar, Jesus asks a Samaritan woman for water, and she is surprised that a Jew would ask. In both, the ordinary work of drawing water opens a conversation between strangers.",
+          "question": "A request for water is about the easiest favor there is. When did a small ask open a larger conversation for you?"
+        },
+        {
+          "title": "A tree by streams, a river for the city",
+          "readings": [
+            { "work": "tanakh", "book": "psa", "chapter": 1, "v": "1-3" },
+            { "work": "tanakh", "book": "psa", "chapter": 46, "v": "5" },
+            { "work": "vedas", "book": "rv10", "chapter": 75, "v": "1-6", "label": "Rig Veda 10.75, the Rivers" }
+          ],
+          "note": "Psalm 1 says the one who delights in the law is \"like a tree planted by streams of water,\" and Psalm 46 speaks of \"a river, the streams whereof make glad the city of God.\" (Psalm 46 is numbered as in the Hebrew text.) The Rig Veda hymn to the Rivers names the Ganga, Yamuna, Sarasvati and others and praises the Sindhu, whose channels, it says, Varuna cut.",
+          "question": "A tree by a stream does not strain to reach the water. What is it in your life that you are planted beside?"
+        },
+        {
+          "title": "Rain for a dry land",
+          "readings": [
+            { "work": "tanakh", "book": "deu", "chapter": 11, "v": "10-12" },
+            { "work": "vedas", "book": "rv5", "chapter": 83, "v": "1-6", "label": "Rig Veda 5.83, Parjanya" },
+            { "work": "quran", "book": "quran", "chapter": 25, "v": "48-49", "name": "Al-Furqan" }
+          ],
+          "note": "Deuteronomy contrasts Egypt, where seed was watered by foot from the river, with a land of hills and valleys that \"drinketh water as the rain of heaven cometh down.\" The Rig Veda calls to Parjanya, the rain-god, whose thunder wakes the plants. The Quran speaks of the winds that bring good news of mercy and of \"purifying water from the sky\" that gives life to a dead land.",
+          "question": "Rain cannot be earned or scheduled. What in your life has come to you like rain, unasked?"
+        },
+        {
+          "title": "Washing before you approach",
+          "readings": [
+            { "work": "tanakh", "book": "exo", "chapter": 30, "v": "17-21" },
+            { "work": "quran", "book": "quran", "chapter": 5, "v": "6", "name": "Al-Ma'idah" },
+            { "work": "mishnah", "book": "mikvaot", "chapter": 1, "v": "8", "label": "Mishnah Mikvaot 1:8" }
+          ],
+          "note": "Exodus sets a bronze basin between the tent of meeting and the altar, so that Aaron and his sons wash their hands and feet before they serve. The Quran tells believers rising for prayer to wash their faces, hands and feet, and adds that God \"would purify you.\" The Mishnah, in its tractate on ritual pools, ranks kinds of water, up to \"living waters,\" which are valid even for the hardest purifications.",
+          "question": "Each of these makes a pause for washing part of coming close. What small act of getting ready do you keep, or wish you kept?"
+        },
+        {
+          "title": "Wash and be clean",
+          "readings": [
+            { "work": "tanakh", "book": "isa", "chapter": 1, "v": "16-18" },
+            { "work": "bible", "book": "mrk", "chapter": 1, "v": "4-9" }
+          ],
+          "note": "Isaiah uses washing as a call to act: \"Wash you, make you clean,\" then \"seek justice, relieve the oppressed.\" The Gospel of Mark describes John baptizing in the Jordan, with people confessing their sins, and Jesus coming from Nazareth to be baptized. In both, the water marks a turn, and the turn is meant to show in how people live.",
+          "question": "Washing marks a fresh start, and Isaiah asks that it show in what a person does. What fresh start would you want to show in your actions?"
+        }
+      ]
+    },
+    {
+      "title": "Living water and wisdom",
+      "group": "Several traditions here call some water living, deep, or soft and strong, and mean something beyond drink. When water becomes a picture of wisdom or of God, which of its qualities is the text asking you to notice?",
+      "days": [
+        {
+          "title": "Rivers of living water",
+          "readings": [
+            { "work": "bible", "book": "jhn", "chapter": 7, "v": "37-39" },
+            { "work": "tanakh", "book": "ezk", "chapter": 47, "v": "1-9" }
+          ],
+          "note": "At the feast, Jesus cries out in John 7: \"If any man thirst, let him come unto me, and drink,\" and promises that rivers of living water will flow from within. The Gospel explains this as the Spirit. Ezekiel's vision of a stream flowing from the house, deepening from ankle to knee to a river too deep to cross, and giving life wherever it goes, is a likely background that readers often bring.",
+          "question": "In Ezekiel the water gets deeper the farther he walks in it. Where in your life are you still at the ankles, and where have you gone deeper?"
+        },
+        {
+          "title": "Soft and strong",
+          "readings": [
+            { "work": "tao-te-ching", "book": "ttc", "chapter": 8 },
+            { "work": "tao-te-ching", "book": "ttc", "chapter": 78, "v": "1-2" }
+          ],
+          "note": "The Tao Te Ching says \"The highest excellence is like that of water,\" because it benefits all things and takes \"the low place which all men dislike.\" Chapter 78 adds that nothing is softer than water, yet nothing is better at wearing down what is hard, and \"the soft overcomes the hard.\" Here water teaches a way of living, not only a way of the world.",
+          "question": "Water takes the low place without complaint. Where could you be more like that, and where would that be unwise?"
+        },
+        {
+          "title": "Deep waters",
+          "readings": [
+            { "work": "tanakh", "book": "pro", "chapter": 18, "v": "4" },
+            { "work": "tanakh", "book": "pro", "chapter": 20, "v": "5" },
+            { "work": "dhammapada", "book": "dhp", "chapter": 6, "v": "80-82" }
+          ],
+          "note": "Proverbs says a person's words \"are as deep waters,\" a fountain of wisdom, and that counsel in the heart is like deep water, which an understanding person will \"draw out.\" In the Dhammapada's chapter on the wise, irrigators guide water as the wise tame themselves, and the wise are \"like a deep lake, clear and unclouded.\"",
+          "question": "Both texts value depth over noise. Who do you know who is like deep water, and what do you notice about how they listen?"
+        },
+        {
+          "title": "Rivers into the sea",
+          "readings": [
+            { "work": "upanishads", "book": "chandogya", "chapter": 107, "v": "1-2", "label": "Chandogya Upanishad 6.10" },
+            { "work": "quran", "book": "quran", "chapter": 31, "v": "27", "name": "Luqman" },
+            { "work": "quran", "book": "quran", "chapter": 18, "v": "109", "name": "Al-Kahf" },
+            { "work": "tanakh", "book": "isa", "chapter": 11, "v": "9" }
+          ],
+          "note": "In the Chandogya Upanishad a father tells his son that rivers run to the sea and become sea, no longer knowing which river they were, as all creatures return to the True. The Quran uses the sea another way: if it were ink, it would run dry before the words of the Lord were exhausted. Isaiah pictures the whole earth \"full of the knowledge of the LORD, as the waters cover the sea.\"",
+          "question": "The sea here stands for something too big to finish. What is one thing you would be content never to finish learning?"
+        },
+        {
+          "title": "Come, all who thirst",
+          "readings": [
+            { "work": "tanakh", "book": "psa", "chapter": 42, "v": "2-3" },
+            { "work": "tanakh", "book": "isa", "chapter": 55, "v": "1-3" },
+            { "work": "bible", "book": "rev", "chapter": 22, "v": "1-2" },
+            { "work": "bible", "book": "rev", "chapter": 22, "v": "17" }
+          ],
+          "note": "To close, three voices of thirst and invitation. The psalmist pants \"after the water brooks\" like a deer. Isaiah calls everyone who thirsts to come for water, with or without money. The last chapter of Revelation shows a \"pure river of water of life\" with a tree on either side, and ends with an invitation: \"let him that is athirst come.\"",
+          "question": "After four weeks with water, which picture stays with you: the deep at the beginning, the flood, the well, the washing, or the river, and why?"
+        }
+      ]
+    }
+  ]
+}
