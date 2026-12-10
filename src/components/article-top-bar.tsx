@@ -11,6 +11,7 @@ import Link from "next/link";
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode, type RefObject } from "react";
 import { HomeAndBack } from "@/components/page-chrome";
 import { ColoursControl } from "@/components/controls";
+import { useStandaloneThemeSync } from "@/components/theme-toggle";
 import { PaletteIcon } from "@/components/icons";
 import { ARTICLE_LINES, ARTICLE_SIZES, type ArticleType } from "@/lib/article-reading";
 import { setArticleType, useArticleType } from "@/lib/article-study";
@@ -223,6 +224,7 @@ export function SlimTopBar({
   // Always in place (my brother, Dec 6, hub 3f0f602e: "always be frozen in place, so it doesnt disappear when you scroll
   // down"); the pin context stays so pop-ups need no change.
   const pin = useCallback<Pin>(() => {}, []);
+  useStandaloneThemeSync(); // Colours changes show at once on these pages (hub 44b018ff)
   return (
     <div className="sticky top-0 z-30 border-b border-line bg-paper pt-[env(safe-area-inset-top)] print:hidden">
       <div className="mx-auto flex min-h-[calc(var(--bar-h,3.3125rem)-1px)] max-w-[120rem] items-center justify-between gap-2 py-1 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.5rem,env(safe-area-inset-right))] md:pl-8">
