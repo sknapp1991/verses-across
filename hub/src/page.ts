@@ -404,7 +404,7 @@ async function showReport() {
   const otherWhat = h("input", { type: "text", placeholder: "What part is it? e.g. Study paths, groups, the app" });
   const otherAdd = h("input", { type: "checkbox" });
   const otherBox = h("div.hidden", { style: "margin-top:6px" }, otherWhat,
-    h("label", { style: "display:flex;gap:6px;align-items:center;margin-top:6px;font-weight:normal" }, otherAdd, "Add it to the \"Which part of the site?\" list"));
+    h("label", { style: "display:flex;gap:6px;align-items:center;margin-top:6px;font-weight:normal" }, otherAdd, "Add it to the “Which part of the site?” list"));
   const area = chipChoice("Which part of the site?", AREA_LIST, "", true, (v) => otherBox.classList.toggle("hidden", v !== "other"));
   area.el.append(otherBox);
   const device = chipChoice("On which device?", DEVICE_LIST, guessDevice(), true);
@@ -416,7 +416,7 @@ async function showReport() {
     if (!body.value.trim()) return toast("Write what it is first");
     send.disabled = true; send.textContent = "Sending…";
     try {
-      const other = area.value() === "other" && otherWhat.value.trim() ? "\n\nPart of the site (Other): " + otherWhat.value.trim() + (otherAdd.checked ? " (please add it to the list)" : "") : "";
+      const other = area.value() === "other" && otherWhat.value.trim() ? "\\n\\nPart of the site (Other): " + otherWhat.value.trim() + (otherAdd.checked ? " (please add it to the list)" : "") : "";
       const { id } = await post("/api/reports", { type, body: body.value + other, place: place.value, priority: prio.value(), area: area.value(), device: device.value(), site: site.value(), browser: browserName() });
       const files = picker.files();
       if (files.length) {

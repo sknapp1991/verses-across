@@ -139,5 +139,7 @@ Revoke it any time in Service credentials; the hub then refuses Claude.
 
 ## Local test
 
+**Before every deploy:** `npx tsx hub/check-page-script.mts` (the page script lives in a template literal in src/page.ts: a `\"` or `\n` there breaks the whole page in the browser; it did on Dec 10).
+
 See the top of `test.mjs` (fake Access keys on :8799, `wrangler dev --local` with `.dev.vars`, and a throwaway badge
 key that `node test.mjs serve` writes to `.test-badge.env`).
