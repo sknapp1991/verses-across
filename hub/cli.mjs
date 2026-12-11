@@ -24,6 +24,9 @@
 //   node hub/cli.mjs autoreview                     (tickets closed automatically a week+ ago, to check they stayed fixed)
 //   node hub/cli.mjs watch [--minutes 29] [--every 60]  (constant ticket watch for the Monitor tool: NEW TICKET / NEW REPLY /
 //                                                     REOPENED lines, HUB UNREACHABLE, then WATCH ENDED → re-arm)
+//   node hub/cli.mjs watch --until-news --minutes 960 --every 120  (the quiet watch, Skylar Dec 11: run in the background;
+//                                                     it costs Claude nothing while idle and exits right after the first
+//                                                     check that found something, so Claude wakes only for real news)
 import { readFileSync, statSync, openSync, readSync, closeSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
@@ -164,6 +167,16 @@ ${r.type} · ${r.status} · by ${r.author.split("@")[0]} · ${r.created}\nWhere:
     // neither repeats nor misses anything; the first run ever lists what is already waiting.
     const flag = (n, d) => (a.includes(n) ? Number(a[a.indexOf(n) + 1]) || d : d);
     const minutes = flag("--minutes", 29), every = flag("--every", 60);
+    // --until-news: stop as soon as a check has printed anything worth waking Claude for
+    const untilNews = a.includes("--until-news");
+    let news = false;
+    if (untilNews) {
+      const log = console.log;
+      console.log = (...x) => {
+        if (!String(x[0]).startsWith("WATCHING")) news = true;
+        log(...x);
+      };
+    }
     const stateFile = path.join(dir, "watch-state.json");
     let state = null;
     try {
@@ -243,9 +256,10 @@ ${r.type} · ${r.status} · by ${r.author.split("@")[0]} · ${r.created}\nWhere:
     const end = Date.now() + minutes * 60_000;
     while (Date.now() < end) {
       await tick();
+      if (news) break;
       await new Promise((res) => setTimeout(res, Math.min(every * 1000, Math.max(0, end - Date.now()))));
     }
-    console.log("WATCH ENDED");
+    console.log(news ? "WATCH STOPPED FOR NEWS (handle it, then start the quiet watch again)" : "WATCH ENDED");
   } else if (cmd === "chat") {
     // a message in the hub's team chat (Test & chat), as Claude
     await send("/api/comments", { thread: "chat:team", body: a.join(" ") });
