@@ -111,7 +111,14 @@ function Points({ points }: { points: TradPoint[] }) {
  * tree in mobile version, instead of just scrollable boxes"): the trunk (the tradition's root) at the top, each branch
  * on a twig with its "when", and the ones that split from a branch indented under it (data: `parent`, `when`).
  */
-function Tree({ root, points }: { root: string; points: TradPoint[] }) {
+/** A branch's small round painting (decorative: the name sits right beside it). */
+const Pic = ({ src, size }: { src?: string; size: number }) =>
+  src ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt="" width={size} height={size} loading="lazy" decoding="async" className="shrink-0 rounded-full border border-line object-cover" style={{ width: size, height: size }} />
+  ) : null;
+
+function Tree({ root, rootImg, points }: { root: string; rootImg?: string; points: TradPoint[] }) {
   const byTerm = new Map(points.map((p) => [p.term, p]));
   // a branch's parent, if its chain reaches the trunk; a misspelt parent or a loop puts it on the trunk instead
   const up = (p: TradPoint): string | undefined => {
@@ -131,7 +138,9 @@ function Tree({ root, points }: { root: string; points: TradPoint[] }) {
       <ul>
         {list.map((p) => (
           <li key={p.term}>
-            <div className="rounded-xl border border-line bg-panel px-3.5 py-2.5">
+            <div className="flex gap-3 rounded-xl border border-line bg-panel px-3.5 py-2.5">
+              <Pic src={p.img} size={48} />
+              <div className="min-w-0">
               <p className="flex flex-wrap items-baseline gap-x-2">
                 <span className="font-semibold text-ink">{p.term}</span>
                 {p.when && (
@@ -143,6 +152,7 @@ function Tree({ root, points }: { root: string; points: TradPoint[] }) {
               <p className="mt-0.5 text-sm leading-relaxed text-muted">
                 <Linked text={p.text} />
               </p>
+              </div>
             </div>
             {branch(p.term)}
           </li>
@@ -153,9 +163,10 @@ function Tree({ root, points }: { root: string; points: TradPoint[] }) {
   return (
     <div className="trad-tree">
       <p
-        className="inline-block rounded-full px-3 py-1 text-sm font-semibold text-ink"
-        style={{ background: "color-mix(in srgb, var(--tc, var(--accent)) 22%, transparent)" }}
+        className="inline-flex items-center gap-2 rounded-full py-1 pr-3 text-sm font-semibold text-ink"
+        style={{ paddingLeft: rootImg ? 4 : 12, background: "color-mix(in srgb, var(--tc, var(--accent)) 22%, transparent)" }}
       >
+        <Pic src={rootImg} size={36} />
         {root}
       </p>
       <div className="ml-3 pt-2">
@@ -243,7 +254,7 @@ export async function TraditionLanding({ page }: { page: TraditionPage }) {
                 <span id={`${s.id}-h`}>{s.title}</span>
               </Heading>
               {s.id === "branches" ? (
-                <Tree root={s.root ?? page.name} points={s.points} />
+                <Tree root={s.root ?? page.name} rootImg={s.rootImg} points={s.points} />
               ) : s.id === "figures" ? (
                 <TradFigures
                   figures={s.points.map((p) => ({

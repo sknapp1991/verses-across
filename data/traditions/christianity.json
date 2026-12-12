@@ -215,31 +215,37 @@
         {
           "term": "Church of the East",
           "when": "after 431",
-          "text": "An ancient church of Mesopotamia and Persia that once reached China and India, continued today by the Assyrian Church of the East and related churches."
+          "text": "An ancient church of Mesopotamia and Persia that once reached China and India, continued today by the Assyrian Church of the East and related churches.",
+          "img": "/trad-img/christianity/church-of-the-east.webp"
         },
         {
           "term": "Oriental Orthodox",
           "when": "after 451",
-          "text": "Ancient churches including the Coptic, Ethiopian, Eritrean, Armenian and Syriac Orthodox, separated from the others after 451. The Ethiopian and Eritrean Orthodox Bible is the broadest, with 1 Enoch and Jubilees: see the Ethiopian canon shelf."
+          "text": "Ancient churches including the Coptic, Ethiopian, Eritrean, Armenian and Syriac Orthodox, separated from the others after 451. The Ethiopian and Eritrean Orthodox Bible is the broadest, with 1 Enoch and Jubilees: see the Ethiopian canon shelf.",
+          "img": "/trad-img/christianity/oriental-orthodox.webp"
         },
         {
           "term": "Catholic",
           "when": "East-West split, 1054",
-          "text": "The largest church, about half of all Christians, led by the Pope as bishop of Rome. Its Bible has 73 books, with Tobit, Judith, Wisdom, Sirach, Baruch and 1 and 2 Maccabees in the Old Testament. In the menu, Christianity's Catholic canon shelf has that Bible in Catholic order, and the Catholic Theology shelf has Thomas Aquinas's Summa Theologiae and the Baltimore Catechism. Choose Catholic under \"Which Bible do you read?\" in Settings to show the Catholic canon as Scripture."
+          "text": "The largest church, about half of all Christians, led by the Pope as bishop of Rome. Its Bible has 73 books, with Tobit, Judith, Wisdom, Sirach, Baruch and 1 and 2 Maccabees in the Old Testament. In the menu, Christianity's Catholic canon shelf has that Bible in Catholic order, and the Catholic Theology shelf has Thomas Aquinas's Summa Theologiae and the Baltimore Catechism. Choose Catholic under \"Which Bible do you read?\" in Settings to show the Catholic canon as Scripture.",
+          "img": "/trad-img/christianity/catholic.webp"
         },
         {
           "term": "Eastern Orthodox",
           "when": "East-West split, 1054",
-          "text": "A family of self-governing churches, such as the Greek and Russian Orthodox, sharing the faith of the first seven councils. Their Bibles include the deuterocanonical books and a few more, such as 1 Esdras and 3 Maccabees; the list varies from church to church. These are on the Apocrypha & Deuterocanon shelf."
+          "text": "A family of self-governing churches, such as the Greek and Russian Orthodox, sharing the faith of the first seven councils. Their Bibles include the deuterocanonical books and a few more, such as 1 Esdras and 3 Maccabees; the list varies from church to church. These are on the Apocrypha & Deuterocanon shelf.",
+          "img": "/trad-img/christianity/eastern-orthodox.webp"
         },
         {
           "term": "Protestant",
           "parent": "Catholic",
           "when": "from 1517",
-          "text": "Churches rooted in the 16th-century Reformation and later movements: Lutheran, Reformed, Anglican, Baptist, Methodist, Pentecostal and many independent churches. Their Bible has 66 books, the Old and New Testament shelves; some editions print the Apocrypha apart, as books to read but not to base doctrine on."
+          "text": "Churches rooted in the 16th-century Reformation and later movements: Lutheran, Reformed, Anglican, Baptist, Methodist, Pentecostal and many independent churches. Their Bible has 66 books, the Old and New Testament shelves; some editions print the Apocrypha apart, as books to read but not to base doctrine on.",
+          "img": "/trad-img/christianity/protestant.webp"
         }
       ],
-      "root": "The early church"
+      "root": "The early church",
+      "rootImg": "/trad-img/christianity/root.webp"
     },
     {
       "id": "passages",
