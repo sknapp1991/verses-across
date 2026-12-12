@@ -918,12 +918,16 @@ dialog.sheet[open] {
   background: linear-gradient(to top, var(--panel), transparent);
 }
 
+/* the verse a link opened (my brother, hub 6cd64bea, Dec 12: "can the verse stay highlighted for longer so we know if we
+   click John 3:16"): held ~6 s, then a slow fade; a thin accent bar stays so it can still be found (and is the only
+   mark with reduced motion, where animations are off) */
 :target .verse-flash,
 .verse-flash.is-target {
-  animation: flash 1.6s ease-out;
+  animation: flash 9s ease-out;
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 @keyframes flash {
-  from { background: var(--accent-soft); }
+  0%, 65% { background: var(--accent-soft); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1169,6 +1173,13 @@ html:not([data-notes="hidden"]) .version-note-hidden {
   background: linear-gradient(180deg, transparent 30%, var(--paper) 100%);
 }
 .trad-rule { height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--tc, var(--accent)), transparent); }
+/* Branches as a family tree (my brother, hub 6cd64bea, Dec 12): a trunk line down the left, each branch on a short
+   twig off it, a branch's own offshoots indented under it. Plain borders, old Safari safe. */
+.trad-tree ul { margin: 0; padding: 0; list-style: none; }
+.trad-tree li { position: relative; padding: 0 0 0.75rem 1.25rem; border-left: 2px solid var(--tc, var(--accent)); }
+.trad-tree li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.trad-tree li::before { content: ""; position: absolute; left: -2px; top: 0; width: 1.05rem; height: 1.15rem; border-left: 2px solid var(--tc, var(--accent)); border-bottom: 2px solid var(--tc, var(--accent)); border-bottom-left-radius: 0.6rem; }
+.trad-tree li > ul { margin-top: 0.75rem; }
 /* Ask AI's profile window (profile-window.tsx, hub 1e7e3859): a bottom sheet that slides up on a phone, a window that
    settles in on larger screens; its header band is a .trad-hero. */
 .profile-win { animation: levelup-in 180ms ease-out; }

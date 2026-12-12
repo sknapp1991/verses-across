@@ -49,20 +49,50 @@ export function SeriesLine({ p }: { p: SeriesProgress }) {
 }
 
 /** The end of the article: "Finished? Mark as read" (or "Read on Dec 2 · Undo"). */
-export function FinishedCard({ depth, many, readOn, onMark }: { depth: Depth; many: boolean; readOn?: string; onMark: (on: boolean) => void }) {
+export function FinishedCard({
+  depth,
+  many,
+  readOn,
+  earlier = [],
+  onMark,
+  onAgain,
+}: {
+  depth: Depth;
+  many: boolean;
+  readOn?: string;
+  /** earlier days it was read (oldest first), not counting readOn */
+  earlier?: string[];
+  onMark: (on: boolean) => void;
+  /** read it again today (hub 0a1e0aaf): today becomes the latest, the old day joins the earlier ones */
+  onAgain?: () => void;
+}) {
   const which = many ? `the ${DEPTH_LABEL[depth]} version` : "this article";
+  const today = typeof window === "undefined" ? "" : new Date().toLocaleDateString("en-CA");
   return (
     <section aria-labelledby="finished" className="rounded-2xl border border-line bg-panel p-4 print:hidden">
       <div aria-live="polite" className="flex flex-wrap items-center justify-between gap-3">
         {readOn ? (
           <>
-            <p id="finished" className="text-ink">
-              <span aria-hidden className="mr-1.5 text-accent">✓</span>
-              You read {which} on {day(readOn)}.
-            </p>
-            <button type="button" onClick={() => onMark(false)} className="min-h-11 rounded-full px-3 text-sm text-muted underline underline-offset-2 hover:text-ink">
-              Undo
-            </button>
+            <div>
+              <p id="finished" className="text-ink">
+                <span aria-hidden className="mr-1.5 text-accent">✓</span>
+                You read {which} on {day(readOn)}
+                {earlier.length ? ` (${earlier.length + 1} times)` : ""}.
+              </p>
+              {earlier.length > 0 && (
+                <p className="mt-0.5 text-sm text-muted">Also read on {earlier.slice().reverse().map(day).join(", ")}.</p>
+              )}
+            </div>
+            <span className="flex flex-wrap items-center gap-1">
+              {onAgain && readOn !== today && (
+                <button type="button" onClick={onAgain} className="min-h-11 rounded-full border border-line px-4 text-sm font-medium text-ink hover:bg-paper">
+                  <span aria-hidden>↻ </span>Read again today
+                </button>
+              )}
+              <button type="button" onClick={() => onMark(false)} className="min-h-11 rounded-full px-3 text-sm text-muted underline underline-offset-2 hover:text-ink">
+                Undo
+              </button>
+            </span>
           </>
         ) : (
           <>

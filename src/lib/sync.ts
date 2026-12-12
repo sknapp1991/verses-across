@@ -57,7 +57,7 @@ const GARLAND = { key: "va-garland:v1", event: "va-garland" } as const;
 const FINDS = { key: "va-finds:v1", event: "va-finds" } as const;
 const FINDS_DAY = "@day";
 /** Articles' storage on the device (article-study.ts, article-reader.tsx): what's saved, read, answered and highlighted. */
-const ART = { saved: "va-article-saved:v1", read: "va-article-read:v1", answers: "va-article-answers:v1", marks: "va-article-marks:v1" } as const;
+const ART = { saved: "va-article-saved:v1", read: "va-article-read:v1", answers: "va-article-answers:v1", marks: "va-article-marks:v1", rereads: "va-article-rereads:v1" } as const;
 const readJson = <T,>(key: string, empty: T): T => {
   try {
     return (JSON.parse(localStorage.getItem(key) ?? "null") as T) ?? empty;
@@ -155,6 +155,8 @@ function localValues(area: Area): Record<string, string> {
     for (const [slug, depths] of Object.entries(readJson<Record<string, Record<string, string>>>(ART.read, {})))
       for (const [d, day] of Object.entries(depths ?? {})) if (day) out[`r:${slug}|${d}`] = JSON.stringify(day);
     for (const [k, v] of Object.entries(readJson<Record<string, string>>(ART.answers, {}))) if (v) out[`a:${k}`] = JSON.stringify(v);
+    // h:<slug>|<depth> the earlier days it was read (hub 0a1e0aaf: read again)
+    for (const [k, days] of Object.entries(readJson<Record<string, string[]>>(ART.rereads, {}))) if (Array.isArray(days) && days.length) out[`h:${k}`] = JSON.stringify(days);
   } else if (area === "marks")
     // each highlight or note in the articles' text, by its id
     for (const [id, m] of Object.entries(readJson<Record<string, unknown>>(ART.marks, {}))) out[id] = JSON.stringify(m);
@@ -184,6 +186,7 @@ function applyArticles(live: [string, { at: number; v: string }][]) {
   const saved: Record<string, unknown> = {};
   const read: Record<string, Record<string, string>> = {};
   const answers: Record<string, string> = {};
+  const rereads: Record<string, string[]> = {};
   for (const [k, e] of live) {
     const v = JSON.parse(e.v);
     if (k.startsWith("s:")) saved[k.slice(2)] = v;
@@ -191,11 +194,13 @@ function applyArticles(live: [string, { at: number; v: string }][]) {
       const [slug, d] = [k.slice(2, k.lastIndexOf("|")), k.slice(k.lastIndexOf("|") + 1)];
       (read[slug] ??= {})[d] = v;
     } else if (k.startsWith("a:")) answers[k.slice(2)] = v;
+    else if (k.startsWith("h:") && Array.isArray(v)) rereads[k.slice(2)] = [...new Set(v.filter((d: unknown): d is string => typeof d === "string"))].sort();
   }
   try {
     localStorage.setItem(ART.saved, JSON.stringify(saved));
     localStorage.setItem(ART.read, JSON.stringify(read));
     localStorage.setItem(ART.answers, JSON.stringify(answers));
+    localStorage.setItem(ART.rereads, JSON.stringify(rereads));
   } catch {
     /* private mode */
   }

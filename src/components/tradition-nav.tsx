@@ -6,10 +6,26 @@
  * - tapping a chip lands on that section's heading, just under the bar (not under it, not a screen too far);
  * - your place is kept: follow a link to the reader and come back (Back), and the page opens where you left it.
  * The page is its own scroll box (tradition-landing.tsx), so the browser can't restore the place by itself.
+ * Dec 12 (hub 6cd64bea, reopened): "the chips are now uneven - can they fill the viewable space without uneven gaps?
+ * ... more condensed": on phones the chips are an even 5-column grid with short names (two tidy rows); from sm up
+ * they wrap with their full titles.
  */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 type Item = { id: string; title: string };
+/** Short chip names for phones (the full titles vary per tradition: "Teachers and scholars", "Deities and figures"). */
+const SHORT: Record<string, string> = {
+  beliefs: "Ideas",
+  origins: "Origins",
+  figures: "People",
+  canon: "Texts",
+  timeline: "Timeline",
+  where: "Where",
+  practice: "Practice",
+  branches: "Branches",
+  passages: "Passages",
+  start: "Read",
+};
 const KEY = (trad: string) => `va-trad-scroll:${trad}`;
 
 export function TraditionNav({ trad, items }: { trad: string; items: Item[] }) {
@@ -94,7 +110,7 @@ export function TraditionNav({ trad, items }: { trad: string; items: Item[] }) {
     <nav
       ref={nav}
       aria-label="On this page"
-      className="sticky top-0 z-10 flex flex-wrap gap-1.5 border-b border-line bg-paper/95 px-5 py-2 backdrop-blur md:px-10"
+      className="sticky top-0 z-10 grid grid-cols-5 gap-1 border-b border-line bg-paper/95 px-3 py-1.5 backdrop-blur sm:flex sm:flex-wrap sm:gap-1.5 sm:px-5 sm:py-2 md:px-10"
     >
       {items.map((n) => {
         const on = n.id === active;
@@ -105,7 +121,8 @@ export function TraditionNav({ trad, items }: { trad: string; items: Item[] }) {
             href={`#${n.id}`}
             onClick={(e) => go(e, n.id)}
             aria-current={on ? "location" : undefined}
-            className={`rounded-full border px-2.5 py-1 text-xs transition-colors ${
+            title={n.title}
+            className={`truncate rounded-full border px-1 py-1 text-center text-[11px] leading-tight transition-colors sm:px-2.5 sm:text-xs ${
               on
                 ? "border-[var(--tc,var(--accent))] font-semibold text-ink"
                 : "border-line text-muted hover:border-[var(--tc,var(--accent))] hover:text-ink"
@@ -119,7 +136,8 @@ export function TraditionNav({ trad, items }: { trad: string; items: Item[] }) {
                 : undefined
             }
           >
-            {n.title}
+            <span className="sm:hidden">{SHORT[n.id] ?? n.title}</span>
+            <span className="hidden sm:inline">{n.title}</span>
           </a>
         );
       })}

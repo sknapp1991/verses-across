@@ -224,25 +224,32 @@
       "points": [
         {
           "term": "Orthodox",
+          "when": "19th century on",
           "text": "Holds that the Written and Oral Torah were given by God and keeps Jewish law in full; includes Modern Orthodox and Haredi (ultra-Orthodox) communities."
         },
         {
           "term": "Conservative (Masorti)",
+          "when": "19th and 20th centuries",
           "text": "Sees Jewish law as binding but developing over history; founded in the 19th and 20th centuries."
         },
         {
           "term": "Reform (Progressive)",
+          "when": "19th-century Germany",
           "text": "Began in 19th-century Germany; treats ethics as central and individual choice in practice as legitimate."
         },
         {
           "term": "Reconstructionist",
+          "parent": "Conservative (Masorti)",
+          "when": "20th century",
           "text": "A 20th-century American movement that sees Judaism as the evolving civilization of the Jewish people."
         },
         {
           "term": "Ashkenazi, Sephardi and Mizrahi",
+          "when": "heritages, not movements",
           "text": "These are heritages with their own customs and prayer styles, not denominations; each includes people of every movement."
         }
-      ]
+      ],
+      "root": "Rabbinic Judaism"
     },
     {
       "id": "passages",

@@ -207,21 +207,26 @@
       "points": [
         {
           "term": "Sunni",
+          "when": "after 632",
           "text": "The large majority of Muslims (about 85 to 90 percent), who follow the Sunnah as handed down by the community and its scholars."
         },
         {
           "term": "Shia",
+          "when": "after 632",
           "text": "Muslims who hold that leadership passed to Ali and a line of Imams from the Prophet's family; the largest group is the Twelvers, centered in Iran and Iraq."
         },
         {
           "term": "Ibadi",
+          "when": "7th century",
           "text": "A small, early branch, mainly in Oman and parts of North and East Africa."
         },
         {
           "term": "Sufism",
+          "when": "a path within both",
           "text": "The mystical path of Islam, found within both Sunni and Shia Islam, seeking closeness to God through remembrance (dhikr), poetry and devotion to a teacher."
         }
-      ]
+      ],
+      "root": "The first Muslim community"
     },
     {
       "id": "passages",

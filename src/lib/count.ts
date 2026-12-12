@@ -42,3 +42,24 @@ export function countOnce(kind: "view" | "play", key: string, work: string, vers
   seen.add(k);
   count(kind, work, versions);
 }
+
+/** One visitor a day: the first page a browser opens each (UTC) day sends one "visit", nothing else (no ID, no cookie,
+ *  just today's date kept in this browser so it isn't sent twice). Skylar's ask, Dec 12: "how many people a day". */
+const VISIT_DAY = "va-visit-day";
+export function countVisit(side: "scriptures" | "library") {
+  if (typeof window === "undefined" || process.env.NODE_ENV !== "production" || isPrivate()) return;
+  const day = new Date().toISOString().slice(0, 10);
+  try {
+    if (localStorage.getItem(VISIT_DAY) === day) return;
+    localStorage.setItem(VISIT_DAY, day);
+  } catch {
+    return; // storage blocked: skip rather than count the same browser on every page
+  }
+  const body = JSON.stringify({ kind: "visit", side });
+  try {
+    if (navigator.sendBeacon?.("/api/count", new Blob([body], { type: "application/json" }))) return;
+  } catch {
+    /* fall through */
+  }
+  void fetch("/api/count", { method: "POST", body, headers: { "content-type": "application/json" }, keepalive: true }).catch(() => {});
+}

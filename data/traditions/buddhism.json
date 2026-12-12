@@ -214,21 +214,28 @@
       "points": [
         {
           "term": "Theravada",
+          "when": "from the early schools",
           "text": "\"The way of the elders\", based on the Pali Canon; centered on the monastic community in Sri Lanka and mainland Southeast Asia."
         },
         {
           "term": "Mahayana",
+          "when": "from about the 1st century BCE",
           "text": "\"The great vehicle\", which honors the bodhisattva ideal and the Mahayana sutras; the largest branch, in East Asia and Vietnam."
         },
         {
           "term": "Zen (Chan) and Pure Land",
+          "parent": "Mahayana",
+          "when": "in China",
           "text": "Two major Mahayana schools of East Asia: Zen stresses meditation and direct insight; Pure Land stresses faith in the Buddha Amitabha."
         },
         {
           "term": "Vajrayana",
+          "parent": "Mahayana",
+          "when": "India, from about the 7th century",
           "text": "\"The diamond vehicle\", developing within Mahayana, using tantric practice, mantras and teachers (lamas); the main form in Tibet and Mongolia."
         }
-      ]
+      ],
+      "root": "The Buddha's early community"
     },
     {
       "id": "passages",

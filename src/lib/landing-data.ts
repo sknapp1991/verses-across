@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState } from "react";
 import { PUBLIC_LAB_PAGES } from "./study-lab";
 import { LAB_LAST } from "./lab-last";
 import { RESUME_END, RESUME_KEY, RESUME_MAX_AGE, type ResumeSpot } from "./article-reading";
-import { useArticleMarks, useReadArticles, useSavedRefs } from "./article-study";
+import { READ, useArticleMarks, useReadArticles, useSavedRefs } from "./article-study";
 import { LAB_EVENT, readEarned, rememberEarned } from "./lab-badges";
 import { articleBadgeProgress, newlyEarned, type BadgeProgress } from "./article-badge-rules";
 import type { Depth } from "./articles";
@@ -47,16 +47,22 @@ export type Reading = { slug: string; depth: Depth; frac: number; at: number };
 
 /**
  * Where this device is in the articles: the furthest spot in each started article (0–1) and the latest one (for
- * "Continue"). Empty on the server and the first paint.
+ * "Continue"). Empty on the server and the first paint. "Continue" skips a depth already marked read (my brother, hub
+ * 0a1e0aaf, Dec 12: "if an article has already been read, lets not have it as a 'continued' reading").
  */
 export function useArticleSpots(): { bySlug: Record<string, number>; last: Reading | null } {
   const [v, setV] = useState<{ bySlug: Record<string, number>; last: Reading | null }>({ bySlug: {}, last: null });
   useEffect(() => {
     const spots = liveSpots(Date.now());
+    let done: Record<string, Partial<Record<string, string>> | undefined> = {};
+    try {
+      done = JSON.parse(localStorage.getItem(READ) || "{}") || {};
+    } catch {}
     const bySlug: Record<string, number> = {};
     let last: Reading | null = null;
     for (const s of spots) {
       bySlug[s.slug] = Math.max(bySlug[s.slug] ?? 0, Math.max(0, s.spot.frac));
+      if (done[s.slug]?.[s.depth]) continue;
       if (!last || s.spot.at > last.at) last = { slug: s.slug, depth: s.depth, frac: s.spot.frac, at: s.spot.at };
     }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- this device's storage is only readable after hydration

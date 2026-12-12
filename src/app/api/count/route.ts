@@ -20,9 +20,13 @@ const KINDS = new Set(["view", "play", "download"]);
 /** Crawlers and headless browsers run the page's scripts too (Meta's AI crawler sent ~4,500 counts a week, Nov 27):
  *  they get a quiet 204 and are not counted, so "Most read" and the reading totals reflect people. */
 const BOT = /bot|crawl|spider|slurp|externalagent|externalfetcher|facebookexternalhit|headless|phantom|puppeteer|playwright|selenium|python|curl|wget|node-fetch|axios|go-http|java\/|okhttp|preview|scrapy|lighthouse|chrome-lighthouse|pagespeed|gtmetrix/i;
+/** Meta's crawler also comes dressed as an ordinary Chrome (Dec 12: ~37,000 requests a day, half of all traffic, from
+ *  Meta's own addresses 2a03:2880::/32 and 57.141.0.0/16 with a plain "Chrome/145" user agent): known by address. */
+const META_NET = /^(2a03:2880:|57\.141\.)/i;
 const isBot = (r: Request) => {
   const ua = r.headers.get("user-agent") ?? "";
   if (!ua || BOT.test(ua)) return true;
+  if (META_NET.test(r.headers.get("cf-connecting-ip") ?? "")) return true;
   const cf = (r as Request & { cf?: { verifiedBotCategory?: string; botManagement?: { verifiedBot?: boolean } } }).cf;
   return !!(cf?.verifiedBotCategory || cf?.botManagement?.verifiedBot);
 };
@@ -50,6 +54,16 @@ export async function POST(request: Request) {
     body = JSON.parse(raw);
   } catch {
     return new Response(null, { status: 400 });
+  }
+  // a visitor: one per browser per day (the browser keeps only today's date so it sends once), per site (Dec 12)
+  if (body.kind === "visit") {
+    const side = (body as { side?: unknown }).side;
+    if (side !== "scriptures" && side !== "library") return new Response(null, { status: 400 });
+    const day = new Date().toISOString().slice(0, 10);
+    await env.STATS_DB.batch([
+      env.STATS_DB.prepare("INSERT INTO daily (day, kind, work, version, lang, n) VALUES (?, 'visit', 'site', ?, '*', 1) ON CONFLICT (day, kind, work, version) DO UPDATE SET n = n + 1").bind(day, side),
+    ]);
+    return new Response(null, { status: 204 });
   }
   // an article read: one more for that article today (same table; version = the article's slug)
   if (body.kind === "article") {

@@ -63,7 +63,18 @@ export async function GET(request: Request) {
   const byWork = new Map<string, Counts>();
   const byVersion = new Map<string, Counts & { work: string; version: string; lang: string }>();
   const byLang = new Map<string, Counts>();
+  // Visitors (Dec 12): browsers that opened the site that day, once each, per site (VersesAcross / LibraryAcross).
+  const visits = { scriptures: 0, library: 0 };
+  const visitDaily = new Map<string, { scriptures: number; library: number }>();
   for (const r of results) {
+    if ((r.kind as string) === "visit") {
+      const side = r.version === "library" ? "library" : "scriptures";
+      visits[side] += r.n;
+      const d = visitDaily.get(r.day) ?? { scriptures: 0, library: 0 };
+      d[side] += r.n;
+      visitDaily.set(r.day, d);
+      continue;
+    }
     if (!(r.kind in totals)) continue;
     // "*" rows are the events themselves (a chapter read, a play, a download): totals, days and works.
     if (r.version === "*") {
@@ -92,7 +103,11 @@ export async function GET(request: Request) {
     from: iso(from),
     to: iso(to),
     totals,
-    daily: [...daily.entries()].map(([day, c]) => ({ day, ...c })),
+    visits,
+    daily: [...daily.entries()].map(([day, c]) => {
+      const v = visitDaily.get(day) ?? { scriptures: 0, library: 0 };
+      return { day, ...c, visit: v.scriptures + v.library, visit_scriptures: v.scriptures, visit_library: v.library };
+    }),
     by_work: [...byWork.entries()].map(([work, c]) => ({ work, name: catalog.works.find((w) => w.id === work)?.name ?? work, ...c })).sort(byViews),
     by_version: [...byVersion.values()]
       .map((v) => {

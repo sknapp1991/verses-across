@@ -23,19 +23,21 @@ before on the hub, and each with one free "Read the book itself" link to Library
 
 ## Schedule (proposed; topics and order are my brother's to change)
 
-Already set: Mon Dec 7 sanctity-of-rhythm (1), Wed Dec 9 eden-what-if (1), Fri Dec 11 beyond-the-binary (1),
-Mon Dec 14 if-i-were-the-devil (6).
+Already set: Mon Dec 7 sanctity-of-rhythm (1), Wed Dec 9 eden-what-if (1), Fri Dec 11 beyond-the-binary (1).
+Dec 12 (my brother, hub 70070689): if-i-were-the-devil moves to Mon Jan 18; its Dec 14 slot goes to a volume with no
+article yet, so everything below moves up one slot.
 
 Round 1, one in each empty volume:
 
 | Date | Vol | Topic | Free book in our library |
 |---|---|---|---|
-| Wed Dec 16 | 2 | The serpent: Eden, the bronze serpent, the nagas, Quetzalcoatl, the ouroboros | Aesop or the Panchatantra |
-| Fri Dec 18 | 3 | The world tree: Tree of Life, Yggdrasil, the Bodhi tree, the ashvattha | Poetic Edda (Bellows) |
-| Mon Dec 21 | 4 | The waters: chaos waters, the flood, baptism, the Ganges | Gilgamesh (Thompson) |
-| Wed Dec 23 | 5 | Letters as numbers: gematria, abjad, the Sefer Yetzirah | Sefer Yetzirah (Westcott) |
-| Mon Dec 28 | 8 | Fasting: Yom Kippur, Lent, Ramadan, Ekadashi, the middle way | al-Ghazali, Alchemy of Happiness |
-| Wed Dec 30 | 10 | The weighing of the soul: Ma'at, Michael's scales, the Mizan, the Chinvat bridge | Book of the Dead |
+| Mon Dec 14 | 2 | The serpent: Eden, the bronze serpent, the nagas, Quetzalcoatl, the ouroboros | Aesop or the Panchatantra |
+| Wed Dec 16 | 3 | The world tree: Tree of Life, Yggdrasil, the Bodhi tree, the ashvattha | Poetic Edda (Bellows) |
+| Fri Dec 18 | 4 | The waters: chaos waters, the flood, baptism, the Ganges | Gilgamesh (Thompson) |
+| Mon Dec 21 | 5 | Letters as numbers: gematria, abjad, the Sefer Yetzirah | Sefer Yetzirah (Westcott) |
+| Wed Dec 23 | 8 | Fasting: Yom Kippur, Lent, Ramadan, Ekadashi, the middle way | al-Ghazali, Alchemy of Happiness |
+| Mon Dec 28 | 10 | The weighing of the soul: Ma'at, Michael's scales, the Mizan, the Chinvat bridge | Book of the Dead |
+| Wed Dec 30 | 6 | The shepherd: Abel, David, Krishna the cowherd, the Good Shepherd | Bhagavad Gita or Psalms |
 
 (Fri Dec 25 skipped for Christmas.)
 

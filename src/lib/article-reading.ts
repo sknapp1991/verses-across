@@ -22,6 +22,45 @@ export function withRead(read: ReadMap, slug: string, depth: Depth, on: boolean,
   return all;
 }
 
+/**
+ * Reading an article again (my brother, hub 0a1e0aaf, Dec 12: "can i select read/studied again and that date also
+ * shown? similar to verses"): the read map keeps the latest day; the earlier days of each "slug|depth" are kept here
+ * (va-article-rereads:v1, synced as h:<slug>|<depth>), oldest first.
+ */
+export const REREADS = "va-article-rereads:v1";
+export type Rereads = Record<string, string[] | undefined>;
+const rid = (slug: string, depth: Depth) => `${slug}|${depth}`;
+
+/**
+ * The earlier days one depth of one article was read (oldest first, each once), not counting the latest; with
+ * `latest`, only days before it (two devices' syncs can briefly disagree).
+ */
+export const earlierReads = (rereads: Rereads, slug: string, depth: Depth, latest?: string): string[] =>
+  [...new Set(rereads[rid(slug, depth)] ?? [])].filter((d) => typeof d === "string" && (!latest || d < latest)).sort();
+
+/** Read again today: the latest day moves into the earlier ones (once a day at most), today becomes the latest. */
+export function withReadAgain(read: ReadMap, rereads: Rereads, slug: string, depth: Depth, day: string): { read: ReadMap; rereads: Rereads } {
+  const last = read[slug]?.[depth];
+  const next = { ...rereads };
+  // only an earlier day moves back (a clock set backwards must not put the latest before the earlier ones)
+  if (last && last < day) next[rid(slug, depth)] = [...earlierReads(rereads, slug, depth, day).filter((d) => d !== last), last].sort();
+  return { read: withRead(read, slug, depth, true, day), rereads: next };
+}
+
+/** Undo the latest read: the day before it (if any) becomes the latest again; else the depth is unread. */
+export function withUndoRead(read: ReadMap, rereads: Rereads, slug: string, depth: Depth): { read: ReadMap; rereads: Rereads } {
+  const earlier = earlierReads(rereads, slug, depth);
+  const next = { ...rereads };
+  if (!earlier.length) {
+    delete next[rid(slug, depth)];
+    return { read: withRead(read, slug, depth, false, ""), rereads: next };
+  }
+  const prev = earlier[earlier.length - 1];
+  if (earlier.length > 1) next[rid(slug, depth)] = earlier.slice(0, -1);
+  else delete next[rid(slug, depth)];
+  return { read: withRead(read, slug, depth, true, prev), rereads: next };
+}
+
 /* ---------- series ---------- */
 
 /** "On Truth, Part 2: The Crucible of Truth" → "On Truth", 2. */

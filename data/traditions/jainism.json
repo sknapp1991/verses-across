@@ -206,21 +206,27 @@
       "points": [
         {
           "term": "Digambara (\"sky-clad\")",
+          "when": "split about 2,000 years ago",
           "text": "Its fully initiated monks wear no clothing as a sign of complete non-possession. Digambaras hold that the original scriptures were lost."
         },
         {
           "term": "Svetambara (\"white-clad\")",
+          "when": "split about 2,000 years ago",
           "text": "Monks and nuns wear white robes. Svetambaras keep the Agamas as scripture and hold that women can reach liberation."
         },
         {
           "term": "Murtipujaka",
+          "parent": "Svetambara (\"white-clad\")",
           "text": "The Svetambara majority, who worship images of the Tirthankaras in temples."
         },
         {
           "term": "Sthanakvasi and Terapanthi",
+          "parent": "Svetambara (\"white-clad\")",
+          "when": "15th to 18th centuries",
           "text": "Svetambara groups that do not worship images and focus on meditation and the teaching; their monks and nuns wear a cloth over the mouth."
         }
-      ]
+      ],
+      "root": "Mahavira's community"
     },
     {
       "id": "passages",

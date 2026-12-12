@@ -15,7 +15,7 @@ import type { FoundRef } from "@/lib/refs";
 import { articleStudyChanged, loadSpot, saveSpot, useArticleMarks, useArticleType, useReadArticles } from "@/lib/article-study";
 import { applyMarks, MarkTools } from "@/components/article-marks";
 import { ARTICLE_TEXT_ID, ArticleListen } from "@/components/article-listen";
-import { ARTICLE_LINES, ARTICLE_SIZES, resumeId, resumeTarget, seriesProgress, upNext, withRead, type ArticleMark, type ReadMap } from "@/lib/article-reading";
+import { ARTICLE_LINES, ARTICLE_SIZES, earlierReads, REREADS, resumeId, resumeTarget, seriesProgress, upNext, withRead, withReadAgain, withUndoRead, type ArticleMark, type ReadMap, type Rereads } from "@/lib/article-reading";
 import { FinishedCard, ResumePill, SeriesLine, UpNextCard } from "@/components/article-end";
 import { countArticle } from "@/lib/count";
 import { startActivityTracking } from "@/lib/activity";
@@ -38,6 +38,7 @@ function PanelTitle({ children, action }: { children: ReactNode; action?: ReactN
 }
 const ANSWERS = "va-article-answers:v1"; // localStorage: { "slug/q/<question words>": answer } (synced, Nov 25)
 const READ = "va-article-read:v1"; // localStorage: { slug: { depth: "YYYY-MM-DD" } }
+const HIST = REREADS; // localStorage: { "slug|depth": earlier days read } (synced)
 
 function load<T>(key: string, empty: T): T {
   try {
@@ -52,7 +53,7 @@ function save(key: string, value: unknown) {
   } catch {
     /* storage blocked: nothing kept */
   }
-  if (key === ANSWERS || key === READ) touch("articles"); // (sync carries read ticks and answers to the other devices)
+  if (key === ANSWERS || key === READ || key === HIST) touch("articles"); // (sync carries read ticks and answers to the other devices)
 }
 
 /** Reflection folded away (this device): the questions and answers hide behind the heading's Show button. */
@@ -370,9 +371,24 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
       /* fine without */
     }
   };
-  const markRead = (d: Depth, on: boolean) => {
+  const [rereads, setRereads] = useState<Rereads>({});
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- this device's storage is only readable after hydration
+    setRereads(load<Rereads>(HIST, {}));
+  }, []);
+  const markRead = (d: Depth, on: boolean, again = false) => {
     // this device's date, YYYY-MM-DD
-    save(READ, withRead(load<ReadMap>(READ, {}), article.slug, d, on, new Date().toLocaleDateString("en-CA")));
+    const today = new Date().toLocaleDateString("en-CA");
+    const r0 = load<ReadMap>(READ, {});
+    const h0 = load<Rereads>(HIST, {});
+    const next = on
+      ? again
+        ? withReadAgain(r0, h0, article.slug, d, today)
+        : { read: withRead(r0, article.slug, d, true, today), rereads: h0 }
+      : withUndoRead(r0, h0, article.slug, d);
+    save(HIST, next.rereads);
+    save(READ, next.read);
+    setRereads(next.rereads);
     progressChanged();
     articleStudyChanged(); // the bookcase greys it, My Study lists it
   };
@@ -649,7 +665,14 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
         <MarkTools slug={article.slug} title={article.title} depth={depth} marks={allMarks} />
 
         {/* a single-depth article has no versions to tell apart (my brother, hub 49b14379) */}
-        <FinishedCard depth={depth} many={have.length > 1} readOn={read[depth]} onMark={(on) => markRead(depth, on)} />
+        <FinishedCard
+          depth={depth}
+          many={have.length > 1}
+          readOn={read[depth]}
+          earlier={earlierReads(rereads, article.slug, depth, read[depth])}
+          onMark={(on) => markRead(depth, on)}
+          onAgain={() => markRead(depth, true, true)}
+        />
 
         {next && <UpNextCard next={next} depth={depth} read={readAll} series={next.why === "series" ? series : null} />}
 

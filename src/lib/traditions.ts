@@ -25,10 +25,17 @@ import ancientNearEast from "../../data/traditions/ancient-near-east.json";
 import psychology from "../../data/traditions/psychology.json";
 import type { TraditionPageId } from "./tradition-ids";
 
-export type TradPoint = { term: string; text: string };
+/**
+ * A point (a belief, a figure, a branch). Branches may also say where they grew from (hub 6cd64bea, Dec 12: "show this
+ * as a vertical branch/split like a family tree"): `parent` = the term of the branch it split from (none = from the
+ * trunk), `when` = a short "after 451" / "from 1517" label on the twig.
+ */
+export type TradPoint = { term: string; text: string; parent?: string; when?: string };
 export type TradRef = { work: string; book: string; chapter: number; verse: string; why: string };
 export type TradSection =
-  | { id: "beliefs" | "figures" | "practice" | "branches"; title: string; points: TradPoint[] }
+  | { id: "beliefs" | "figures" | "practice"; title: string; points: TradPoint[] }
+  /** `root` names the trunk of the tree (default: the tradition's name) */
+  | { id: "branches"; title: string; points: TradPoint[]; root?: string }
   | { id: "origins" | "where"; title: string; body: string }
   | { id: "canon"; title: string; body: string; shelves: string[] }
   | { id: "timeline"; title: string; events: { when: string; what: string }[] }

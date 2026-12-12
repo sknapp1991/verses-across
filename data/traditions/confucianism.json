@@ -196,25 +196,34 @@
       "points": [
         {
           "term": "Classical Confucianism",
+          "when": "before 221 BCE",
           "text": "The teaching of Confucius, Mencius and Xunzi before the unification of China in 221 BCE."
         },
         {
           "term": "Han Confucianism",
+          "parent": "Classical Confucianism",
+          "when": "206 BCE to 220 CE",
           "text": "The state learning of the Han dynasty, which joined the classics with ideas of yin and yang and the cosmos."
         },
         {
           "term": "Neo-Confucianism",
+          "parent": "Han Confucianism",
+          "when": "Song dynasty on",
           "text": "The renewal from the Song dynasty onward, with the school of principle of Zhu Xi and the school of mind of Wang Yangming."
         },
         {
           "term": "Korean and Japanese Confucianism",
+          "parent": "Neo-Confucianism",
           "text": "Traditions shaped by scholars such as Yi Hwang (Toegye) in Korea and by schools of the Tokugawa era in Japan."
         },
         {
           "term": "New Confucianism",
+          "parent": "Neo-Confucianism",
+          "when": "20th century",
           "text": "A 20th-century movement of scholars who restated Confucian thought for the modern world."
         }
-      ]
+      ],
+      "root": "Confucius (551 to 479 BCE)"
     },
     {
       "id": "passages",

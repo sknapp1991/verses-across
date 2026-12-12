@@ -17,6 +17,7 @@ import {
 import { findRefs } from "@/lib/refs";
 import { loadChapterServer } from "@/lib/seo";
 import { TraditionNav } from "@/components/tradition-nav";
+import { TradFigures } from "@/components/trad-figures";
 import type { TradPoint, TradRef, TraditionPage } from "@/lib/traditions";
 
 /** The verse text of a reference ("16", or a range "1-2"), from the work's default version. */
@@ -105,6 +106,65 @@ function Points({ points }: { points: TradPoint[] }) {
   );
 }
 
+/**
+ * Branches as a family tree (my brother, hub 6cd64bea, Dec 12: "show this as a vertical branch/split like a family
+ * tree in mobile version, instead of just scrollable boxes"): the trunk (the tradition's root) at the top, each branch
+ * on a twig with its "when", and the ones that split from a branch indented under it (data: `parent`, `when`).
+ */
+function Tree({ root, points }: { root: string; points: TradPoint[] }) {
+  const byTerm = new Map(points.map((p) => [p.term, p]));
+  // a branch's parent, if its chain reaches the trunk; a misspelt parent or a loop puts it on the trunk instead
+  const up = (p: TradPoint): string | undefined => {
+    let at: TradPoint | undefined = p;
+    for (let i = 0; at?.parent && i <= points.length; i++) {
+      at = byTerm.get(at.parent);
+      if (!at) return undefined;
+      if (!at.parent) return p.parent;
+    }
+    return at && !at.parent ? p.parent : undefined;
+  };
+  const kids = (parent: string | undefined) => points.filter((p) => up(p) === parent);
+  const branch = (parent: string | undefined): React.ReactNode => {
+    const list = kids(parent);
+    if (!list.length) return null;
+    return (
+      <ul>
+        {list.map((p) => (
+          <li key={p.term}>
+            <div className="rounded-xl border border-line bg-panel px-3.5 py-2.5">
+              <p className="flex flex-wrap items-baseline gap-x-2">
+                <span className="font-semibold text-ink">{p.term}</span>
+                {p.when && (
+                  <span className="text-xs font-medium" style={{ color: "var(--tc, var(--accent))" }}>
+                    {p.when}
+                  </span>
+                )}
+              </p>
+              <p className="mt-0.5 text-sm leading-relaxed text-muted">
+                <Linked text={p.text} />
+              </p>
+            </div>
+            {branch(p.term)}
+          </li>
+        ))}
+      </ul>
+    );
+  };
+  return (
+    <div className="trad-tree">
+      <p
+        className="inline-block rounded-full px-3 py-1 text-sm font-semibold text-ink"
+        style={{ background: "color-mix(in srgb, var(--tc, var(--accent)) 22%, transparent)" }}
+      >
+        {root}
+      </p>
+      <div className="ml-3 pt-2">
+        {branch(undefined)}
+      </div>
+    </div>
+  );
+}
+
 const Paras = ({ text }: { text: string }) => (
   <div className="space-y-3 leading-relaxed text-ink">
     {text.split(/\n\n+/).map((p, i) => (
@@ -182,35 +242,68 @@ export async function TraditionLanding({ page }: { page: TraditionPage }) {
               <Heading id={s.id}>
                 <span id={`${s.id}-h`}>{s.title}</span>
               </Heading>
-              {"points" in s && <Points points={s.points} />}
+              {s.id === "branches" ? (
+                <Tree root={s.root ?? page.name} points={s.points} />
+              ) : s.id === "figures" ? (
+                <TradFigures
+                  figures={s.points.map((p) => ({
+                    term: p.term,
+                    plain: p.text,
+                    text: <Linked text={p.text} />,
+                  }))}
+                />
+              ) : (
+                "points" in s && <Points points={s.points} />
+              )}
               {"body" in s && <Paras text={s.body} />}
               {s.id === "canon" && (
                 <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                   {s.shelves.map((id) => {
                     const c = religion?.collections.find((x) => x.id === id);
-                    const first = c?.items.find(
-                      (i) => i.work && i.status !== "coming-soon",
-                    );
-                    if (!c || !first?.work) return null;
+                    // the whole group, not just its first book (hub 6cd64bea, Dec 12: "when i click the four books, it
+                    // just loads one"): the card opens into the list of its books, each straight into the reader
+                    const books = (c?.items ?? []).filter((i) => i.work);
+                    if (!c || !books.length) return null;
                     return (
                       <li key={id}>
-                        <Link
-                          href={href(first.work, first.id, 1)}
-                          className="block rounded-xl border border-line bg-panel px-4 py-3 hover:border-[var(--tc,var(--accent))]"
-                        >
-                          <span className="font-semibold text-ink">
-                            {c.name}
-                          </span>
-                          <span className="ml-1.5 text-xs text-faint">
-                            {c.items.length}{" "}
-                            {c.items.length === 1 ? "book" : "books"} →
-                          </span>
-                          {c.about && (
-                            <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-muted">
-                              {c.about}
+                        <details className="group rounded-xl border border-line bg-panel open:border-[var(--tc,var(--accent))]">
+                          <summary className="cursor-pointer list-none px-4 py-3 [&::-webkit-details-marker]:hidden">
+                            <span className="font-semibold text-ink">
+                              {c.name}
                             </span>
-                          )}
-                        </Link>
+                            <span className="ml-1.5 text-xs text-faint">
+                              {books.length}{" "}
+                              {books.length === 1 ? "book" : "books"}{" "}
+                              <span className="inline-block transition-transform group-open:rotate-90">
+                                ›
+                              </span>
+                            </span>
+                            {c.about && (
+                              <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-muted group-open:line-clamp-none">
+                                {c.about}
+                              </span>
+                            )}
+                          </summary>
+                          <ul className="border-t border-line px-2 py-1.5">
+                            {books.map((b) =>
+                              b.status === "coming-soon" ? (
+                                <li key={b.id} className="px-2 py-1.5 text-sm text-faint">
+                                  {b.name} <span className="text-xs">(coming soon)</span>
+                                </li>
+                              ) : (
+                                <li key={b.id}>
+                                  <Link
+                                    href={href(b.work!, b.id, 1)}
+                                    className="block rounded-lg px-2 py-1.5 text-sm text-ink hover:bg-paper"
+                                  >
+                                    {b.name}{" "}
+                                    <span style={{ color: "var(--tc, var(--accent))" }}>→</span>
+                                  </Link>
+                                </li>
+                              ),
+                            )}
+                          </ul>
+                        </details>
                       </li>
                     );
                   })}
