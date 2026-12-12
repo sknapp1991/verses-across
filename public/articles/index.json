@@ -98,6 +98,40 @@
   }
  },
  {
+  "slug": "pop-ben-hur",
+  "title": "The Bible behind Ben-Hur",
+  "spine": "Ben-Hur",
+  "subtitle": "Novel by Lew Wallace, 1880, subtitled A Tale of the Christ; film directed by William Wyler, 1959",
+  "volume": 7,
+  "series": "Pop culture Bible",
+  "traditions": [
+   "Christianity",
+   "Judaism"
+  ],
+  "themes": [
+   "vengeance",
+   "forgiveness",
+   "hope",
+   "faith"
+  ],
+  "status": "published",
+  "date": "2026-12-12",
+  "summary": "Lew Wallace's subtitle says what his novel is about: A Tale of the Christ. Yet Jesus is seldom on its pages. The story belongs to Judah Ben-Hur, a young Jewish prince ruined by a Roman friend, who lives for years on the hope of revenge while his road keeps crossing that of a carpenter from Nazareth. The Christian frame is Wallace's own, and the novel takes several scenes and words straight from the Gospels; other links to particular verses are readings, and each part says which.",
+  "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
+  "modified": "2026-12-12",
+  "cover": {
+   "src": "/article-img/pop-ben-hur/camels-under-the-star.webp",
+   "alt": "Three camels resting by a tent in a moonlit desert under one bright star.",
+   "caption": "Camels under one bright star, for the wise men from the east who open Wallace's novel on the way to Bethlehem."
+  },
+  "depths": {
+   "medium": {
+    "words": 1705,
+    "minutes": 9
+   }
+  }
+ },
+ {
   "slug": "beyond-the-binary",
   "title": "Beyond the Binary: Duality, Non-Duality and the Semitic Third Space",
   "spine": "Beyond the Binary",
@@ -124,6 +158,7 @@
   "date": "2026-12-11",
   "summary": "We see the world in pairs: light and dark, self and other. The contemplative traditions say duality is real but not ultimate. How Arabic grammar treats two as neither one nor many, three parables that see through surface opposites, the two ways of divine love, and practices for living rooted in the One.",
   "aiNote": "Rough draft for review: the Verses Across team's own essay, edited and fact-checked with AI. Scripture is quoted from the public-domain translations on this site (King James Version, Pickthall's Qur'an, Legge's Tao Te Ching).",
+  "modified": "2026-12-11",
   "cover": {
    "src": "/article-img/beyond-the-binary/barzakh-two-seas.webp",
    "alt": "Two seas of different colours meeting beside a narrow strip of sand, their waters touching but not mixing.",
@@ -643,40 +678,6 @@
    "medium": {
     "words": 1048,
     "minutes": 5
-   }
-  }
- },
- {
-  "slug": "pop-ben-hur",
-  "title": "The Bible behind Ben-Hur",
-  "spine": "Ben-Hur",
-  "subtitle": "Novel by Lew Wallace, 1880, subtitled A Tale of the Christ; film directed by William Wyler, 1959",
-  "volume": 7,
-  "series": "Pop culture Bible",
-  "traditions": [
-   "Christianity",
-   "Judaism"
-  ],
-  "themes": [
-   "vengeance",
-   "forgiveness",
-   "hope",
-   "faith"
-  ],
-  "status": "review",
-  "date": "",
-  "summary": "Lew Wallace's subtitle says what his novel is about: A Tale of the Christ. Yet Jesus is seldom on its pages. The story belongs to Judah Ben-Hur, a young Jewish prince ruined by a Roman friend, who lives for years on the hope of revenge while his road keeps crossing that of a carpenter from Nazareth. The Christian frame is Wallace's own, and the novel takes several scenes and words straight from the Gospels; other links to particular verses are readings, and each part says which.",
-  "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
-  "modified": "2026-12-08",
-  "cover": {
-   "src": "/article-img/pop-ben-hur/camels-under-the-star.webp",
-   "alt": "Three camels resting by a tent in a moonlit desert under one bright star.",
-   "caption": "Camels under one bright star, for the wise men from the east who open Wallace's novel on the way to Bethlehem."
-  },
-  "depths": {
-   "medium": {
-    "words": 1705,
-    "minutes": 9
    }
   }
  },
