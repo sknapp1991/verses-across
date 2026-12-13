@@ -53,6 +53,13 @@ Round 2, the second article in each:
 | Wed Jan 13 | 8 | Pilgrimage: Jerusalem, Mecca, Varanasi, Santiago | Bunyan, The Pilgrim's Progress (add to the library if missing) |
 | Fri Jan 15 | 10 | The underworld journey: Inanna, Orpheus, the harrowing of hell, the Bardo | Gilgamesh or Book of the Dead |
 
+Added later (my brother's own topics):
+
+| Date | Vol | Topic | Free book in our library |
+|---|---|---|---|
+| Mon Jan 18 | 6 | If I were the devil (moved from Dec 14) | (as drafted) |
+| Wed Jan 20 | 5 | God and music, a treatise (my brother, Dec 13, hub adb47233): the fifth and the circle of fifths, the comma and temperament, the modes, home and longing; lenses from Pythagoras, Boethius, Kepler, Genesis 1 and John 1, the eighth day, Augustine, Hildegard, Bach, Messiaen; and the cautions. His full prompt is on the ticket. Long ~5,000 words (his 4,000-6,000), Medium and Short as usual | Augustine, Confessions (Pusey): the restless heart (Book 1) and his worry about music in worship (Book 10) |
+
 After that every volume has 2-3, and new articles go wherever the library needs them (and the Pop culture deep
 dives keep their own weekly slot in volume 7).
 
