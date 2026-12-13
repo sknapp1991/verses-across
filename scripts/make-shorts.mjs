@@ -13,7 +13,7 @@
  * Needs Chrome and ffmpeg.
  */
 import { spawn } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -355,8 +355,25 @@ function readClip(work, book, ch, vspec) {
   const vword = vs.length > 1 ? `verses ${words(vs[0])} to ${words(vs[vs.length - 1])}` : `verse ${words(vs[0])}`;
   const intro = one ? `${spokenName}, ${vword}.` : `${spokenName} ${words(ch)}, ${vword}.`;
   const verseLines = get(ids[0]).split(/(?<=[.;:?!])\s+/).map((l) => l.trim()).filter(Boolean);
+  // Caption: names the translation and the source, in plain English (no RTL script), built from the version names.
+  const LANG_EN = { en: "English", es: "Spanish", el: "Greek", he: "Hebrew", ar: "Arabic", sa: "Sanskrit", pi: "Pali" };
+  const enDesc = /^[A-Z0-9 ]+$/.test(en.abbr) ? en.abbr : `${en.abbr}'s translation`; // "KJV", "JPS 1917"; else "Pickthall's translation"
+  const origDesc = (v) => { // "Masoretic Text (WLC)" -> "Masoretic Text, WLC"; "The Quran (Arabic, Uthmani script)" -> "Uthmani script"
+    const n = srcName(v.name), m = n.match(/^(.*?)\s*\((.*)\)$/);
+    if (!m) return n;
+    const segs = m[2].split(", "), lang = LANG_EN[v.language];
+    return segs[0] === lang ? segs.slice(1).join(", ") || m[1] : `${m[1]}, ${m[2]}`;
+  };
+  const caption = `${title}, read aloud in ${LANG_EN[en.language] ?? en.language} (${enDesc})${orig ? `, with the original ${LANG_EN[orig.language] ?? orig.language} (${origDesc(orig)}) on screen` : ""}.`;
+  const tag = (x) => "#" + x.replace(/[^\p{L}\p{N}]+/gu, "");
+  const TRAD = { quran: ["Quran", "Islam"], gita: ["BhagavadGita", "Hinduism"], dhammapada: ["Dhammapada", "Buddhism"], tanakh: ["Tanakh", "Judaism"], mishnah: ["Mishnah", "Judaism"] };
+  const SPECIAL = { "quran/quran/2/255": "AyatAlKursi", "quran/quran/1/1": "AlFatiha", "bible/jhn/3/16": "John316" };
+  const special = SPECIAL[`${work}/${book}/${ch}/${vs[0]}`] && vs.length === 1 ? tag(SPECIAL[`${work}/${book}/${ch}/${vs[0]}`]) : null;
+  const chapterTag = special ?? tag(work === "quran" ? `Surah${ch}` : `${spokenName}${one ? vs[0] : ch}`);
+  const origLang = orig ? tag(LANG_EN[orig.language] ?? orig.language) : null;
+  const tags = (work === "bible" ? [chapterTag, "#Bible", tag(en.abbr), origLang] : [tag(TRAD[work]?.[0] ?? work), chapterTag, tag(TRAD[work]?.[1] ?? en.abbr), origLang]).filter(Boolean);
   return {
-    name: `read-${book}-${ch}-${range}`.toLowerCase(), work, book, ch, range, title, intro, verseLines,
+    caption, tags, name: `read-${book}-${ch}-${range}`.toLowerCase(), work, book, ch, range, title, intro, verseLines,
     english: { label: `${LANG[en.language] ?? en.language} · ${srcName(en.name)}` },
     orig: orig ? { label: `${LANG[orig.language] ?? orig.language} · ${srcName(orig.name)}`, t: get(ids[1]), rtl: ["he", "ar"].includes(orig.language) } : null,
   };
@@ -366,7 +383,7 @@ function readPage(clip, cues, D) {
   const lines = clip.verseLines.map((l, i) => `<div class="en" style="animation-delay:${cues[i + 1].start}s">${esc(l)}</div>`).join("");
   const o = clip.orig;
   const olen = o ? o.t.length : 0;
-  const osize = olen > 400 ? 36 : olen > 200 ? 50 : olen > 100 ? 65 : 88;
+  const osize = olen > 400 ? 40 : olen > 200 ? 56 : olen > 100 ? 72 : 96;
   const end = Math.max(cues[cues.length - 1].end, D - 1.5) + 0.1;
   return `<!doctype html><meta charset="utf-8"><style>
   *{box-sizing:border-box;margin:0}
@@ -374,7 +391,7 @@ function readPage(clip, cues, D) {
   .wrap{position:absolute;inset:0;padding:64px 30px 40px;display:flex;flex-direction:column}
   .kicker{font:600 15px "Segoe UI",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:${C.accent}}
   h1{font-size:46px;margin:8px 0 18px;font-weight:700}
-  .body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:48px;min-height:0;padding-bottom:20px}
+  .body{flex:1;margin-bottom:112px;display:flex;flex-direction:column;justify-content:center;gap:48px;min-height:0;padding-bottom:20px}
   .orig{background:${C.panel};border:1px solid ${C.line};border-radius:16px;padding:20px 22px;opacity:0;animation:in .9s ease .2s forwards;display:flex;flex-direction:column;justify-content:center;min-height:0;flex:0 0 auto}
   .label{font:600 15px "Segoe UI",Arial,sans-serif;margin-bottom:10px}
   .ot{font-size:${osize}px;line-height:1.5;font-family:"Times New Roman",serif;text-align:center}
@@ -394,21 +411,26 @@ function readPage(clip, cues, D) {
   ${o ? `<div class="orig"><div class="label" style="color:${HUES[1]}">${esc(o.label)}</div><div class="ot" id="ot" dir="${o.rtl ? "rtl" : "auto"}">${esc(o.t)}</div></div>` : ""}
   <div class="enwrap"><div class="label">${esc(clip.english.label)}</div>${lines}</div></div>
   <div class="foot"><img src="${icon}"><div><b>Verses Across</b><span>versesacross.com</span></div></div></div>
-  <div class="end"><img src="${icon}"><h2>Verses Across</h2><p>The world’s scriptures side by side,<br>in many languages.<br>Free · no ads · no account</p><div class="url">versesacross.com</div></div>
+  <div class="end"><img src="${icon}"><h2>Verses Across</h2><p>The world’s scriptures side by side,<br>in many languages.<br>Free · no ads · no sign-up</p><div class="url">versesacross.com</div></div>
   <script>{const body=document.querySelector(".body"),ot=document.getElementById("ot"),ens=[...document.querySelectorAll(".en")];let k=1;const fit=()=>{if(ot)ot.style.fontSize=${osize}*k+"px";ens.forEach(e=>e.style.fontSize=53*k+"px")};while(body.scrollHeight>body.clientHeight+1&&k>.3){k-=.04;fit()}}</script></body>`;
 }
 
 async function makeRead(b, clip) {
   const dir = path.join(OUT, ".frames", clip.name);
-  rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
+  for (const f of readdirSync(dir)) if (/^f\d+\.jpg$/.test(f)) rmSync(path.join(dir, f)); // old frames
   const script = path.join(dir, "script.txt"), wav = path.join(dir, "narration.wav");
-  writeFileSync(script, `# ${clip.title}\n${clip.intro}\n[pause 1.0]\n${clip.verseLines.join("\n")}\n`);
-  await heavyJob(true);
-  try {
-    await run("python", ["-I", path.join(ROOT, "scripts", "voice", "narrate.py"), script, wav]);
-  } finally {
-    await heavyJob(false);
+  const scriptText = `# ${clip.title}\n${clip.intro}\n[pause 1.0]\n${clip.verseLines.join("\n")}\n`;
+  const reuse = existsSync(script) && readFileSync(script, "utf8") === scriptText && existsSync(wav) && existsSync(wav.replace(/\.wav$/, ".json"));
+  if (reuse) console.log("same script as the existing narration: reusing it");
+  else {
+    writeFileSync(script, scriptText);
+    await heavyJob(true);
+    try {
+      await run("python", ["-I", path.join(ROOT, "scripts", "voice", "narrate.py"), script, wav]);
+    } finally {
+      await heavyJob(false);
+    }
   }
   const tj = JSON.parse(readFileSync(wav.replace(/\.wav$/, ".json"), "utf8"));
   const cues = tj.lines;
@@ -426,8 +448,7 @@ async function makeRead(b, clip) {
   }
   const mp4 = path.join(OUT, `${clip.name}.mp4`);
   await ffmpeg(["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(dir, "f%04d.jpg"), "-i", wav, "-vf", "scale=1080:1920:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-crf", "19", "-c:a", "aac", "-b:a", "160k", "-af", "apad", "-t", D.toFixed(3), "-movflags", "+faststart", mp4]);
-  const ref = clip.title;
-  writeFileSync(path.join(OUT, `${clip.name}.txt`), `${ref}, read aloud${clip.orig ? ` with the original (${clip.orig.label.split(" · ")[0]}) on screen` : ""}.\n\n${clip.verseLines.join(" ")}\n\nThe world's scriptures side by side, in many languages. Free, no ads, no account: versesacross.com\n`);
+  writeFileSync(path.join(OUT, `${clip.name}.txt`), `${clip.caption}\n\n${clip.verseLines.join(" ")}\n\nThe world's scriptures side by side, in many languages. Free, no ads, no sign-up: versesacross.com\n\n${clip.tags.join(" ")}\n`);
   return n;
 }
 
