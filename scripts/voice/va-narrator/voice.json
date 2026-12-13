@@ -1,0 +1,11 @@
+{
+  "name": "Verses Across narrator (P2 quiet reader)",
+  "picked": "Skylar, VA chat 2026-12-13: 'i liked the P2 quiet reader'",
+  "engine": "Qwen3-TTS 12Hz 1.7B Base (voice clone), Apache 2.0; python C:/Users/sknap/ai-tools/qwen-tts/Scripts/python",
+  "designed_with": "Qwen3-TTS 12Hz 1.7B VoiceDesign, seed 1",
+  "design_prompt": "A man in his forties with a calm, clear, medium-low voice and a neutral American accent, reading aloud slowly and reverently to a friend in a quiet room, warm and plain, never dramatic.",
+  "ref_audio": "ref.wav",
+  "ref_text": "Come, sit a while, and I will tell you something very old. The Lord is my shepherd; I shall not want. He leadeth me beside the still waters, and he restoreth my soul.",
+  "render": "line by line; 3 takes per line (seeds take*100+line); keep best by Whisper word accuracy x10 + pitch movement (semitone std); trim; pauses 0.3 s comma-continuation, 0.7 s sentence, 0.8 s colon/verse, 1.3 s passage break; 0.3 s head, 0.4 s tail; level to RMS 0.1",
+  "use": "Verses Across shorts only. Never for other brands; not Claude C, not Vela."
+}
