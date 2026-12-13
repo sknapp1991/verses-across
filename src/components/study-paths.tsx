@@ -6,7 +6,7 @@
  *
  * v3 (my brother, hub 67f64799: "each stand alone study lab item being a core/centralized view... in a single desktop
  * screen view, any navigation is built into the widget... This is a study 'path', so let's go with that theme"):
- * - The page's entry is the map of all paths (study-paths-map.tsx): every trail meets the others at the light.
+ * - The page's entry is the map of all paths (study-world-map.tsx): an inked world map, one homebase and route for each path.
  * - A path is one screen on a desktop (lg and up): on the left its trail map (study-trail.tsx: a stepping stone a lesson,
  *   a cairn closing each part, a lamp where you are), on the right a panel that scrolls by itself: the path's overview,
  *   a lesson, or a part's study group question. On a phone the trail is a strip under the top bar and the panel below it.
@@ -34,7 +34,6 @@ import {
   EMPTY,
   afterDone,
   focusAfter,
-  firstOpen,
   progressOf,
   startedOn,
   loadPaths,
@@ -58,7 +57,7 @@ import { StudyTrail } from "./study-trail";
 import { FloraLesson, PlantIcon } from "./flora-lesson";
 import { LampMotes } from "./lamp-motes";
 import { dayLit, HL_RING, HlReset, HlSpan, TrailHighlight, useHlHandlers, useTrailHl } from "./trail-highlight";
-import { StudyPathsMap, type MapItem } from "./study-paths-map";
+import { StudyWorldMap, type MapItem } from "./study-world-map";
 
 function niceDate(iso?: string) {
   if (!iso) return "";
@@ -715,13 +714,14 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
     [plantFrom],
   );
 
-  const choosePath = (id: string | null) => {
+  /** `lesson`: a waymarker on the map was clicked, so that lesson opens (else the first one not done, or the overview). */
+  const choosePath = (id: string | null, lesson?: number) => {
     setPlantOpen(null);
     const p = id ? paths.find((x) => x.id === id) : undefined;
     // back out to the map: it zooms out from the path you were on
     setCameFrom(id ? null : openPath);
     setOpenPath(id);
-    const cur = p ? currentDay(p, stOf(p.id)) : null;
+    const cur = p ? ((lesson && dayAt(p, lesson)) || currentDay(p, stOf(p.id))) : null;
     setOpenDay(cur);
     setOpenWeek(null);
     setSuggest(null);
@@ -827,7 +827,7 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
     <main ref={mainRef} style={{ "--trail-col": "22rem" } as CSSProperties} className="h-app overflow-y-auto bg-paper lg:flex lg:flex-col lg:overflow-hidden">
       <LabTopBar spot={spot} />
 
-      {/* the map of all paths (hub 1f114941): every trail meets the others at the light */}
+      {/* the map of all paths (hub 1f114941, redrawn as an inked world map, hub bcb361d0, Dec 13): each path has its own homebase and route */}
       {!path && (
         <div className="lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
           <header className="mx-auto w-full max-w-3xl space-y-2 px-4 pt-6 pb-2 lg:max-w-5xl lg:pt-4 lg:text-center">
@@ -840,7 +840,7 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
             <p className="text-xs text-faint">The notes compare; they do not rank. Every text is shown exactly as written, in its own words.</p>
           </header>
           <div className="px-2 py-4 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:px-6 lg:pb-6">
-            <StudyPathsMap items={mapItems} onChoose={(id) => choosePath(id)} from={cameFrom} />
+            <StudyWorldMap items={mapItems} onChoose={(id, n) => choosePath(id, n)} from={cameFrom} />
           </div>
           <div className="mx-auto w-full max-w-3xl px-4 pb-8 lg:hidden">{footer}</div>
         </div>

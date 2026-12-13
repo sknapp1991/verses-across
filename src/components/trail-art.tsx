@@ -1,6 +1,6 @@
 /**
  * The study trail's drawing pieces, shared by a path's trail map (study-trail.tsx) and the map of all paths
- * (study-paths-map.tsx): the worn path itself, smooth pebbles, cairns and the lamp, in the --trail-* colours
+ * (the old converging map, study-paths-map.tsx, now study-world-map.tsx): the worn path itself, smooth pebbles, cairns and the lamp, in the --trail-* colours
  * (globals.css). Polished after my brother's "it looks raggedy and janky" (hub 1f114941): a soft verge either side of a
  * clean band, small even footfalls, pebbles with a highlight and a shadow, and the number set in the middle.
  * All decoration: put them inside an aria-hidden <svg>.
