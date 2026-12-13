@@ -51,6 +51,8 @@ def respell(s, lex):
 
 
 norm = lambda s: re.sub(r"[^a-z0-9 ]", " ", s.lower()).split()
+NUMBER_WORDS = set("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+                   "seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand".split())
 
 
 def pitch_movement(x, sr):
@@ -86,7 +88,10 @@ def main():
                 f = pathlib.Path(tmp) / f"l{i}_t{k}.wav"
                 x, sr = sf.read(f); sr0 = sr
                 heard = norm(" ".join(s.text for s in asr.transcribe(str(f))[0]))
-                acc = sum(1 for w in want if w in heard) / max(1, len(want))
+                # Whisper writes numbers as digits ("23") where the script says "twenty three": count number words as
+                # heard when the transcript has any digits (12-13: the intro "Psalm twenty-three, verse one" false alarm)
+                digits = any(h.isdigit() for h in heard)
+                acc = sum(1 for w in want if w in heard or (digits and w in NUMBER_WORDS)) / max(1, len(want))
                 score = acc * 10 + pitch_movement(x, sr)
                 if best is None or score > best[0]:
                     best = (score, trim(x, sr), acc, k)

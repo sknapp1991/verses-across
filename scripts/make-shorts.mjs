@@ -3,6 +3,7 @@
  *
  *   node scripts/make-shorts.mjs <out-dir> [name ...]
  *   node scripts/make-shorts.mjs <out-dir> --votd 2026-11-08 21     (verse of the day for 21 days from that date)
+ *   node scripts/make-shorts.mjs --read bible psa 23 1 [--out <dir>]   (VOICED: one verse (or 1-3) read aloud with the original language on screen; needs the GPU narrator, scripts/voice/narrate.py)
  *
  * Two kinds of clip:
  *   - "cards": a passage in several languages (or one idea across traditions) fading in one by one,
@@ -17,7 +18,9 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const OUT = path.resolve(process.argv[2] ?? path.join(ROOT, ".cache-shorts"));
+const READ_AT = process.argv.indexOf("--read");
+const OUT_FLAG = process.argv.indexOf("--out");
+const OUT = path.resolve(OUT_FLAG > 0 ? process.argv[OUT_FLAG + 1] : process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : path.join(ROOT, ".cache-shorts"));
 const VOTD_AT = process.argv.indexOf("--votd");
 const ONLY = new Set(process.argv.slice(3).filter((a, i) => !a.startsWith("--") && (VOTD_AT < 0 || i + 3 > VOTD_AT + 2)));
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
@@ -248,7 +251,7 @@ function cardsPage(clip) {
   .cards{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding-bottom:40px}
   .card{background:${C.panel};border:1px solid ${C.line};border-radius:16px;padding:14px 18px;opacity:0;transform:translateY(14px)}
   .go .card{animation:in .7s ease forwards}
-  .label{font:600 15px "Segoe UI",Arial,sans-serif;margin-bottom:6px}
+  .label{font:600 19px "Segoe UI",Arial,sans-serif;margin-bottom:6px}
   .t{font-size:${size}px;line-height:1.36;font-family:Georgia,"Palatino Linotype",serif}
   .t:lang(el),.t.el{font-family:"Palatino Linotype",Georgia,serif}
   .t[dir=rtl]{font-family:"Times New Roman",serif;font-size:${size + 6}px;text-align:right}
@@ -324,20 +327,133 @@ async function makeWordClip(b, clip) {
   });
 }
 
+
+/* ---------------- read mode: one verse read aloud (voiced), original language on screen ---------------- */
+
+const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+const words = (n) => n < 20 ? ONES[n] : n < 100 ? TENS[Math.floor(n / 10)] + (n % 10 ? "-" + ONES[n % 10] : "") : n < 1000 ? ONES[Math.floor(n / 100)] + " hundred" + (n % 100 ? " " + words(n % 100) : "") : String(n);
+const NT = ["mat", "mrk", "luk", "jhn", "act", "rom", "1co", "2co", "gal", "eph", "php", "col", "1th", "2th", "1ti", "2ti", "tit", "phm", "heb", "jas", "1pe", "2pe", "1jn", "2jn", "3jn", "jud", "rev"];
+
+function readClip(work, book, ch, vspec) {
+  const [v1, v2] = String(vspec).split("-").map(Number);
+  const vs = Array.from({ length: (v2 ?? v1) - v1 + 1 }, (_, i) => v1 + i);
+  const ids = work === "bible" ? ["kjv", NT.includes(book) ? "greek" : "hebrew"]
+    : VOTD_VERSIONS[work] ?? [...catalog.versions.filter((v) => v.work === work && v.language === "en").slice(0, 1).map((v) => v.id)];
+  const srcName = (n) => { // a version name like "Masoretic Text (WLC) + Salkinson–Ginsburg NT": keep only the source that applies to this book
+    const parts = n.split(" + ");
+    return parts.length === 2 && work === "bible" ? parts[NT.includes(book) ? 1 : 0].replace(/^Septuagint \(OT\)$/, "Septuagint") : n;
+  };
+  const get = (id) => vs.map((v) => text(work, id, book, ch, v)).join(" ");
+  const meta = (id) => catalog.versions.find((x) => x.work === work && x.id === id);
+  const en = meta(ids[0]), orig = ids[1] ? meta(ids[1]) : null;
+  const name = itemName(work, book).split(" · ")[0];
+  const spokenName = name === "Psalms" ? "Psalm" : name;
+  const range = vs.length > 1 ? `${vs[0]}-${vs[vs.length - 1]}` : String(vs[0]);
+  const title = refTitle(work, book, spokenName, ch, range);
+  const one = catalogItem(work, book)?.chapters === 1;
+  const vword = vs.length > 1 ? `verses ${words(vs[0])} to ${words(vs[vs.length - 1])}` : `verse ${words(vs[0])}`;
+  const intro = one ? `${spokenName}, ${vword}.` : `${spokenName} ${words(ch)}, ${vword}.`;
+  const verseLines = get(ids[0]).split(/(?<=[.;:?!])\s+/).map((l) => l.trim()).filter(Boolean);
+  return {
+    name: `read-${book}-${ch}-${range}`.toLowerCase(), work, book, ch, range, title, intro, verseLines,
+    english: { label: `${LANG[en.language] ?? en.language} · ${srcName(en.name)}` },
+    orig: orig ? { label: `${LANG[orig.language] ?? orig.language} · ${srcName(orig.name)}`, t: get(ids[1]), rtl: ["he", "ar"].includes(orig.language) } : null,
+  };
+}
+
+function readPage(clip, cues, D) {
+  const lines = clip.verseLines.map((l, i) => `<div class="en" style="animation-delay:${cues[i + 1].start}s">${esc(l)}</div>`).join("");
+  const o = clip.orig;
+  const olen = o ? o.t.length : 0;
+  const osize = olen > 400 ? 36 : olen > 200 ? 50 : olen > 100 ? 65 : 88;
+  const end = Math.max(cues[cues.length - 1].end, D - 1.5) + 0.1;
+  return `<!doctype html><meta charset="utf-8"><style>
+  *{box-sizing:border-box;margin:0}
+  html,body{width:${W}px;height:${H}px;background:${C.paper};color:${C.ink};font-family:Georgia,"Times New Roman",serif;overflow:hidden}
+  .wrap{position:absolute;inset:0;padding:64px 30px 40px;display:flex;flex-direction:column}
+  .kicker{font:600 15px "Segoe UI",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:${C.accent}}
+  h1{font-size:46px;margin:8px 0 18px;font-weight:700}
+  .body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:48px;min-height:0;padding-bottom:20px}
+  .orig{background:${C.panel};border:1px solid ${C.line};border-radius:16px;padding:20px 22px;opacity:0;animation:in .9s ease .2s forwards;display:flex;flex-direction:column;justify-content:center;min-height:0;flex:0 0 auto}
+  .label{font:600 15px "Segoe UI",Arial,sans-serif;margin-bottom:10px}
+  .ot{font-size:${osize}px;line-height:1.5;font-family:"Times New Roman",serif;text-align:center}
+  .ot:not([dir=rtl]){font-family:"Palatino Linotype",Georgia,serif;line-height:1.4}
+  .enwrap{display:flex;flex-direction:column;gap:18px;min-height:0}
+  .enwrap .label{color:${HUES[0]};margin:0 0 2px;opacity:0;animation:in .6s ease 0.4s forwards}
+  .en{font-size:53px;line-height:1.35;opacity:0;transform:translateY(12px);animation:in .6s ease forwards}
+  .foot{display:flex;align-items:center;gap:12px;opacity:.9}
+  .foot img{width:40px;height:40px;border-radius:10px}
+  .foot b{font-size:20px} .foot span{display:block;font:14px "Segoe UI",Arial,sans-serif;color:${C.muted}}
+  .end{position:absolute;inset:0;background:${C.paper};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;opacity:0;text-align:center;padding:40px;animation:in .5s ease ${end}s forwards}
+  .end img{width:120px;height:120px;border-radius:28px}
+  .end h2{font-size:42px} .end p{font:20px "Segoe UI",Arial,sans-serif;color:${C.muted};line-height:1.5}
+  .end .url{font:600 26px "Segoe UI",Arial,sans-serif;color:${C.accent}}
+  @keyframes in{to{opacity:1;transform:none}}
+  </style><body><div class="wrap"><div class="kicker">Read aloud</div><h1>${esc(clip.title)}</h1><div class="body">
+  ${o ? `<div class="orig"><div class="label" style="color:${HUES[1]}">${esc(o.label)}</div><div class="ot" id="ot" dir="${o.rtl ? "rtl" : "auto"}">${esc(o.t)}</div></div>` : ""}
+  <div class="enwrap"><div class="label">${esc(clip.english.label)}</div>${lines}</div></div>
+  <div class="foot"><img src="${icon}"><div><b>Verses Across</b><span>versesacross.com</span></div></div></div>
+  <div class="end"><img src="${icon}"><h2>Verses Across</h2><p>The world’s scriptures side by side,<br>in many languages.<br>Free · no ads · no account</p><div class="url">versesacross.com</div></div>
+  <script>{const body=document.querySelector(".body"),ot=document.getElementById("ot"),ens=[...document.querySelectorAll(".en")];let k=1;const fit=()=>{if(ot)ot.style.fontSize=${osize}*k+"px";ens.forEach(e=>e.style.fontSize=53*k+"px")};while(body.scrollHeight>body.clientHeight+1&&k>.3){k-=.04;fit()}}</script></body>`;
+}
+
+async function makeRead(b, clip) {
+  const dir = path.join(OUT, ".frames", clip.name);
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  const script = path.join(dir, "script.txt"), wav = path.join(dir, "narration.wav");
+  writeFileSync(script, `# ${clip.title}\n${clip.intro}\n[pause 1.0]\n${clip.verseLines.join("\n")}\n`);
+  await heavyJob(true);
+  try {
+    await run("python", ["-I", path.join(ROOT, "scripts", "voice", "narrate.py"), script, wav]);
+  } finally {
+    await heavyJob(false);
+  }
+  const tj = JSON.parse(readFileSync(wav.replace(/\.wav$/, ".json"), "utf8"));
+  const cues = tj.lines;
+  if (cues.length !== clip.verseLines.length + 1) throw new Error(`narrator returned ${cues.length} lines, expected ${clip.verseLines.length + 1}`);
+  const D = tj.duration + 1.5; // narration + 1.5 s
+  const file = path.join(dir, "page.html");
+  writeFileSync(file, readPage(clip, cues, D));
+  await b.send("Page.navigate", { url: pathToFileURL(file).href });
+  await sleep(1200);
+  const FPS = 25, n = Math.ceil(D * FPS);
+  for (let i = 0; i < n; i++) { // deterministic: set every animation to time t, then screenshot
+    await b.ev(`(() => { for (const a of document.getAnimations()) { a.pause(); a.currentTime = ${(i / FPS) * 1000}; } return true })()`);
+    const r = await b.send("Page.captureScreenshot", { format: "jpeg", quality: 92 });
+    writeFileSync(path.join(dir, `f${String(i).padStart(4, "0")}.jpg`), Buffer.from(r.result.data, "base64"));
+  }
+  const mp4 = path.join(OUT, `${clip.name}.mp4`);
+  await ffmpeg(["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(dir, "f%04d.jpg"), "-i", wav, "-vf", "scale=1080:1920:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-crf", "19", "-c:a", "aac", "-b:a", "160k", "-af", "apad", "-t", D.toFixed(3), "-movflags", "+faststart", mp4]);
+  const ref = clip.title;
+  writeFileSync(path.join(OUT, `${clip.name}.txt`), `${ref}, read aloud${clip.orig ? ` with the original (${clip.orig.label.split(" · ")[0]}) on screen` : ""}.\n\n${clip.verseLines.join(" ")}\n\nThe world's scriptures side by side, in many languages. Free, no ads, no account: versesacross.com\n`);
+  return n;
+}
+
+const run = (cmd, args) => new Promise((res, rej) => spawn(cmd, args, { stdio: "inherit" }).on("exit", (c) => (c ? rej(new Error(`${cmd} ${c}`)) : res())));
+const HEAVY = "C:/Users/sknap/Desktop/Claude Projects/Claude HQ/state/heavy-jobs.md";
+const HEAVY_TAG = "VA make-shorts --read (narrator)";
+async function heavyJob(on) { // one line in heavy-jobs.md while the narrator holds the GPU
+  let t = readFileSync(HEAVY, "utf8").split("\n").filter((l) => !l.includes(HEAVY_TAG));
+  if (on) { while (t.length && t[t.length - 1] === "") t.pop(); t.push(`| VA | ${HEAVY_TAG} | GPU ~8 GB / RAM ~4 GB | ${new Date().toISOString().slice(0, 16)}Z | ~5 min |`, ""); }
+  writeFileSync(HEAVY, t.join("\n"));
+}
+
 /* ---------------- run ---------------- */
 
 mkdirSync(OUT, { recursive: true });
 const b = await browser(9371, path.join(OUT, ".frames", "profile"));
 try {
   const votd = process.argv.indexOf("--votd");
-  const list = votd > 0
+  const list = READ_AT > 0 ? [readClip(...process.argv.slice(READ_AT + 1, READ_AT + 5))] : votd > 0
     ? Array.from({ length: Number(process.argv[votd + 2] ?? 1) }, (_, i) => {
         const [y, m, d] = process.argv[votd + 1].split("-").map(Number);
         return votdClip(new Date(Date.UTC(y, m - 1, d + i)).toISOString().slice(0, 10));
       })
     : CLIPS.filter((c) => !ONLY.size || ONLY.has(c.name));
   for (const clip of list) {
-    const frames = clip.kind === "app" ? await makeWordClip(b, clip) : await makeCards(b, clip);
+    const frames = clip.intro ? await makeRead(b, clip) : clip.kind === "app" ? await makeWordClip(b, clip) : await makeCards(b, clip);
     console.log(`${clip.name}.mp4  ${(frames / 25).toFixed(1)} s`);
   }
 } finally {
