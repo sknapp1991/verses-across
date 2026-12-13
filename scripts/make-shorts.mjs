@@ -122,8 +122,18 @@ const CLIPS = [
 /* ---------------- verse of the day (same list and same day rule as src/lib/daily.ts) ---------------- */
 
 const catalog = JSON.parse(readFileSync(path.join(ROOT, "data", "catalog.json"), "utf8"));
-const DAILY = [...readFileSync(path.join(ROOT, "src", "lib", "daily.ts"), "utf8").matchAll(/\{ work: "([^"]+)", book: "([^"]+)", chapter: (\d+), verse: "([^"]+)" \}/g)].map((m) => ({ work: m[1], book: m[2], chapter: Number(m[3]), verse: m[4] }));
-const dailyFor = (y, m, d) => DAILY[Math.floor(Date.UTC(y, m - 1, d) / 86_400_000) % DAILY.length];
+const DAILY_SRC = readFileSync(path.join(ROOT, "src", "lib", "daily.ts"), "utf8");
+const dailyList = (name) => { // the entries of `const <name>: Daily[] = [ ... ];` in daily.ts
+  const start = DAILY_SRC.indexOf(`const ${name}: Daily[] = [`);
+  const body = DAILY_SRC.slice(start, DAILY_SRC.indexOf("\n];", start));
+  return [...body.matchAll(/\{ work: "([^"]+)", book: "([^"]+)", chapter: (\d+), verse: "([^"]+)" \}/g)].map((m) => ({ work: m[1], book: m[2], chapter: Number(m[3]), verse: m[4] }));
+};
+const DAILY_V1 = dailyList("LIST_V1"), DAILY_V2 = dailyList("LIST");
+const V2_START = Math.floor(Date.UTC(2026, 11, 21) / 86_400_000); // LIST_V2_START in daily.ts: before it the v1 list, from it v2 counted from 0
+const dailyFor = (y, m, d) => {
+  const day = Math.floor(Date.UTC(y, m - 1, d) / 86_400_000);
+  return day < V2_START ? DAILY_V1[day % DAILY_V1.length] : DAILY_V2[(day - V2_START) % DAILY_V2.length];
+};
 const LANG = { en: "English", es: "Español", el: "Ελληνικά", he: "עברית", ar: "العربية", sa: "संस्कृतम्", pi: "Pāli" };
 /** Versions shown for a work's verse of the day: its English, plus the original language (and Spanish for the Bible). */
 const VOTD_VERSIONS = { bible: null, tanakh: ["jps1917", "mt"], quran: ["pickthall", "tanzil"], gita: ["besant", "sanskrit"], dhammapada: ["sujato", "pli"], mishnah: ["kulp", "mishnah-he"] };

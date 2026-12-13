@@ -58,7 +58,7 @@ import {
   visibleTraditions,
   workAllowed,
 } from "../src/lib/my-scriptures";
-import { DAILY_LIST, dailyVerse } from "../src/lib/daily";
+import { DAILY_LIST, DAILY_LIST_V1, LIST_V2_START, dailyOnDay, dailyVerse } from "../src/lib/daily";
 
 let failed = 0;
 let passed = 0;
@@ -282,6 +282,11 @@ const REL: Record<string, string[]> = {
   vedas: ["hinduism"],
   "yoga-sutras": ["yoga"],
   dhammapada: ["buddhism"],
+  "tao-te-ching": ["taoism"],
+  analects: ["confucianism"],
+  ggs: ["sikhism"],
+  "hidden-words": ["bahai"],
+  meditations: ["secular"],
 };
 const relOf = (w: string) => REL[w] ?? [];
 check("every verse-of-the-day work is mapped in this test", DAILY_LIST.every((d) => relOf(d.work).length > 0), true);
@@ -296,8 +301,22 @@ for (let day = 20000; day < 20000 + 60; day++) {
 }
 check("Christian days: every day a Christian work", Array.from({ length: 60 }, (_, i) => dailyFrom(DAILY_LIST, 20000 + i, ["christianity"], relOf)).every((v) => relOf(v.work).includes("christianity")), true);
 check("Islam and Buddhism days", Array.from({ length: 30 }, (_, i) => dailyFrom(DAILY_LIST, 20000 + i, ["islam", "buddhism"], relOf).work).every((w) => w === "quran" || w === "dhammapada"), true);
-check("a choice with nothing in the list: the whole list", dailyFrom(DAILY_LIST, 20005, ["sikhism"], relOf), dailyFrom(DAILY_LIST, 20005, [], relOf));
-check("no choice: the same as before", dailyVerse(tue), DAILY_LIST[Math.floor(Date.UTC(2026, 11, 1) / 86_400_000) % DAILY_LIST.length]);
+check("a choice with nothing in the list: the whole list", dailyFrom(DAILY_LIST, 20005, ["zoroastrianism"], relOf), dailyFrom(DAILY_LIST, 20005, [], relOf));
+check("no choice: the same as before", dailyVerse(tue), DAILY_LIST_V1[Math.floor(Date.UTC(2026, 11, 1) / 86_400_000) % DAILY_LIST_V1.length]);
+/* the v2 list starts Mon 21 Dec 2026; every date before it shows what the original list always did */
+check("v2 starts on Mon 21 Dec 2026", LIST_V2_START, Math.floor(Date.UTC(2026, 11, 21) / 86_400_000));
+check("Sun 20 Dec 2026: the v1 formula", dailyVerse(new Date(2026, 11, 20, 12)), DAILY_LIST_V1[Math.floor(Date.UTC(2026, 11, 20) / 86_400_000) % DAILY_LIST_V1.length]);
+check("Mon 21 Dec 2026: the first of v2", dailyVerse(new Date(2026, 11, 21, 0, 5)), DAILY_LIST[0]);
+check("Tue 22 Dec 2026: the second of v2", dailyVerse(new Date(2026, 11, 22, 23, 50)), DAILY_LIST[1]);
+check("v2 wraps after its last day", dailyOnDay(LIST_V2_START + DAILY_LIST.length), DAILY_LIST[0]);
+check("every day before the start is the v1 formula", Array.from({ length: 400 }, (_, i) => LIST_V2_START - 1 - i).every((d) => dailyOnDay(d) === DAILY_LIST_V1[((d % DAILY_LIST_V1.length) + DAILY_LIST_V1.length) % DAILY_LIST_V1.length]), true);
+const refKey = (d: { work: string; book: string; chapter: number; verse: string }) => `${d.work}/${d.book}/${d.chapter}:${d.verse}`;
+check("v2 has no duplicate references", new Set(DAILY_LIST.map(refKey)).size, DAILY_LIST.length);
+check("v1 has no duplicate references", new Set(DAILY_LIST_V1.map(refKey)).size, DAILY_LIST_V1.length);
+check("v2 keeps every v1 passage", DAILY_LIST_V1.every((d) => DAILY_LIST.some((e) => refKey(e) === refKey(d))), true);
+check("v2 is a bigger list", DAILY_LIST.length >= 100, true);
+check("v2: never the same work two days running", DAILY_LIST.every((d, i) => d.work !== DAILY_LIST[(i + 1) % DAILY_LIST.length].work), true);
+check("a choice works on a v2 day too", relOf(dailyVerse(new Date(2026, 11, 28), ["islam"], relOf).work), ["islam"]);
 check("the same day, the same verse", dailyVerse(tue, ["judaism"], relOf), dailyVerse(new Date(2026, 11, 1, 22), ["judaism"], relOf));
 check("a choice changes over the days", new Set(Array.from({ length: 10 }, (_, i) => JSON.stringify(dailyFrom(DAILY_LIST, 20000 + i, ["christianity"], relOf)))).size > 1, true);
 check("negative day numbers still pick", !!dailyFrom(DAILY_LIST, -3, ["christianity"], relOf), true);
