@@ -5,13 +5,13 @@ import { resolvedPaths } from "@/lib/study-paths";
 import { StudyPaths } from "@/components/study-paths";
 
 /**
- * Study paths (Study lab): four-week courses reading across traditions, with a daily question and a weekly group
- * prompt. Linked from the top bar's Study lab tab (Nov 28); still noindex and not in the sitemap. The readings are
+ * Study paths (Study lab): courses of lessons reading across traditions, at your own pace (no schedule: my brother, hub
+ * bcb361d0, Dec 13), with a question for each lesson and a group prompt for each part. Linked from the top bar's Study lab tab (Nov 28); still noindex and not in the sitemap. The readings are
  * resolved here on the server (labels and reader links from the catalog), so the page itself doesn't ship the catalog.
  */
 export const metadata: Metadata = {
   title: "Study paths",
-  description: "Guided four-week readings across traditions.",
+  description: "Guided lessons reading across traditions, at your own pace.",
   robots: { index: false, follow: false },
 };
 

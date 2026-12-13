@@ -19,7 +19,7 @@ import { Cairn, GlowDef, Lamp, Pebble, TrailBand } from "./trail-art";
 export type MapItem = {
   id: string;
   title: string;
-  /** "4 weeks · 7 of 20 lit" */
+  /** "20 lessons · 7 of 20 lit" */
   meta: string;
   /** "Start", "Continue: Day 8", "Look back" */
   action: string;

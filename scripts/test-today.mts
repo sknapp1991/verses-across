@@ -26,38 +26,33 @@ const doneMap = (ks: string[]) => Object.fromEntries(ks.map((k) => [k, true]));
 /* ---- heading ---- */
 check("heading", T.todayTitle(at(2026, 12, 7), "en-US"), "Today, Mon Dec 7");
 
-/* ---- study paths (days due Monday to Friday) ---- */
+/* ---- study paths (lessons at your own pace: my brother, hub bcb361d0, Dec 13) ---- */
 const now = at(2026, 12, 7, 18); // Monday
 const saved = {
   paths: {
-    // started today, day 1 ticked: done for today, day 2 tomorrow
+    // started, lesson 1 done: next is lesson 2
     creation: { start: iso(at(2026, 12, 7, 9)), done: doneMap(["0-0"]), notes: {} },
-    // started the Monday before, only day 1 done: today is day 6, four to catch up
-    word: { start: iso(at(2026, 11, 30, 9)), done: doneMap(["0-0"]), notes: {} },
+    // started weeks ago, one lesson done: not "behind", just lesson 2 next
+    word: { start: iso(at(2026, 11, 2, 9)), done: doneMap(["0-0"]), notes: {} },
     // finished: not listed
     mercy: { start: iso(at(2026, 11, 1)), done: doneMap(keys(20)), notes: {} },
   },
 };
-const sp = T.studyPathsToday(saved, STUDY_PATHS, now, "en-US");
+const sp = T.studyPathsToday(saved, STUDY_PATHS);
 check("started, unfinished paths only", sp.map((p) => p.id), ["creation", "word"]);
 const c = sp.find((p) => p.id === "creation")!;
-check("creation: day 1 done, next tomorrow", [c.day, c.done, c.rest, c.catchUp, c.upNext], [1, true, false, 0, { day: 2, when: "tomorrow" }]);
-check("creation: day title and link", [c.title, c.href], [STUDY_PATHS[0].weeks[0].days[0].title, "/study-paths?path=creation&day=1&view=day"]);
+check("creation: next lesson 2 of 20, 1 done", [c.lesson, c.done, c.total], [2, 1, 20]);
+check("creation: lesson title and link", [c.title, c.href], [STUDY_PATHS[0].weeks[0].days[1].title, "/study-paths?path=creation&day=2&view=day"]);
 const w = sp.find((p) => p.id === "word")!;
-check("word: day 6 due, 4 to catch up from day 2", [w.day, w.done, w.catchUp, w.catchUpFrom, w.upNext], [6, false, 4, 2, null]);
-// catch-up days don't hold back done for today
-const caught = { paths: { word: { start: iso(at(2026, 11, 30, 9)), done: doneMap(["0-0", "1-0"]), notes: {} } } };
-const cw = T.studyPathsToday(caught, STUDY_PATHS, now, "en-US")[0];
-check("today's day done, 4 to catch up: done for today", [cw.day, cw.done, cw.catchUp], [6, true, 4]);
-// a weekend: rest, nothing due, the next day on Monday
-const sat = at(2026, 12, 12, 10);
-const rest = T.studyPathsToday({ paths: { creation: { start: iso(at(2026, 12, 7, 9)), done: doneMap(keys(5)), notes: {} } } }, STUDY_PATHS, sat, "en-US")[0];
-check("Saturday: rest, done, next Monday", [rest.rest, rest.day, rest.done, rest.upNext], [true, null, true, { day: 6, when: "Monday, Dec 14" }]);
-check("Saturday: links the next day's page", rest.href, "/study-paths?path=creation&day=6&view=day");
-check("the rest line", T.REST_LINE, "Rest day: nothing due (catch up or read ahead if you like)");
-const restBehind = T.studyPathsToday({ paths: { creation: { start: iso(at(2026, 12, 7, 9)), done: doneMap(["0-0"]), notes: {} } } }, STUDY_PATHS, sat, "en-US")[0];
-check("Saturday with days to catch up: still done for today, catch-up from day 2", [restBehind.done, restBehind.catchUp, restBehind.href], [true, 4, "/study-paths?path=creation&day=2&view=day"]);
-check("nothing started: nothing listed", T.studyPathsToday({ paths: {} }, STUDY_PATHS, now).length, 0);
+check("word: a path started long ago is just at lesson 2", [w.lesson, w.done], [2, 1]);
+check("no schedule words in what a path says", Object.keys(c).sort(), ["done", "href", "id", "lesson", "name", "readings", "title", "total"]);
+// a lesson ticked out of order: the first one not done is next
+const gap = T.studyPathsToday({ paths: { creation: { start: iso(at(2026, 12, 7, 9)), done: doneMap(["0-1", "0-2"]), notes: {} } } }, STUDY_PATHS)[0];
+check("lessons 2-3 done, 1 open: next is lesson 1", [gap.lesson, gap.done], [1, 2]);
+check("nothing started: nothing listed", T.studyPathsToday({ paths: {} }, STUDY_PATHS).length, 0);
+check("no REST_LINE any more", (T as Record<string, unknown>).REST_LINE, undefined);
+// study paths never hold up "All done for today": the page leaves them out of the daily list (components/today-view.tsx)
+check("today-view: paths not in the daily list", /const daily = \[\.\.\.plans/.test(readFileSync("src/components/today-view.tsx", "utf8")), true);
 // "1 of 2 readings": today's day's read marks
 // (counted as the day page and the bar count them: the readings that resolve, marks by reading id)
 const { dayReadingIds, resolveReadings } = await import("../src/lib/study-paths");
@@ -66,11 +61,10 @@ const twoReadings = resolveReadings(STUDY_PATHS[0].weeks[0].days[0].readings).le
 check("Today counts the same readings as the day page", day1.length, twoReadings);
 // a reading whose book is missing isn't counted (as on the day page)
 const fake = { ...STUDY_PATHS[0], id: "fake", weeks: [{ ...STUDY_PATHS[0].weeks[0], days: [{ ...STUDY_PATHS[0].weeks[0].days[0], readings: [...STUDY_PATHS[0].weeks[0].days[0].readings, { work: "bible", book: "no-such-book", chapter: 1 }] }] }] };
-check("a reading that doesn't resolve isn't counted", T.studyPathsToday({ paths: { fake: { start: iso(at(2026, 12, 7, 9)), done: {}, notes: {} } } }, [fake], now)[0].readings, { read: 0, total: twoReadings });
+check("a reading that doesn't resolve isn't counted", T.studyPathsToday({ paths: { fake: { start: iso(at(2026, 12, 7, 9)), done: {}, notes: {} } } }, [fake])[0].readings, { read: 0, total: twoReadings });
 const withMarks = { paths: { creation: { start: iso(at(2026, 12, 7, 9)), done: {}, notes: {}, read: { [`0-0:${day1[0]}`]: true } } } };
-check("readings progress", T.studyPathsToday(withMarks, STUDY_PATHS, now)[0].readings, { read: 1, total: twoReadings });
-check("old record: 0 read", T.studyPathsToday({ paths: { creation: { start: iso(at(2026, 12, 7, 9)), done: {}, notes: {} } } }, STUDY_PATHS, now)[0].readings, { read: 0, total: twoReadings });
-check("rest day: no readings line", rest.readings, null);
+check("readings progress", T.studyPathsToday(withMarks, STUDY_PATHS)[0].readings, { read: 1, total: twoReadings });
+check("old record: 0 read", T.studyPathsToday({ paths: { creation: { start: iso(at(2026, 12, 7, 9)), done: {}, notes: {} } } }, STUDY_PATHS)[0].readings, { read: 0, total: twoReadings });
 
 /* ---- reading plans (their own daily rule) ---- */
 const ch = (n: number): BookRef => ({ work: "bible", book: "psa", chapter: n });

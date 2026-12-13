@@ -72,7 +72,7 @@ export const ALL_LAB_BADGES: LabBadge[] = [
   { id: "aleph-bet", name: "Aleph-bet", icon: "א", how: "Finish every Hebrew lesson in Learn the alphabets, reading included.", href: "/learn-alphabets" },
   { id: "alpha-beta", name: "Alpha-beta", icon: "α", how: "Finish every Greek lesson in Learn the alphabets, reading included.", href: "/learn-alphabets" },
   { id: "alif-ba", name: "Alif-ba", icon: "ا", how: "Finish every Arabic lesson in Learn the alphabets, reading included.", href: "/learn-alphabets" },
-  { id: "path-walked", name: "The whole path", icon: "🛤️", how: "Tick every day of one Study path.", href: "/study-paths" },
+  { id: "path-walked", name: "The whole path", icon: "🛤️", how: "Tick every lesson of one Study path.", href: "/study-paths" },
   { id: "by-heart", name: "By heart", icon: "💛", how: "Learn 10 verses in Memorize (each one due a week or more away).", href: "/memorize" },
   { id: "still-waters", name: "Still waters", icon: "🌊", how: "Sit with a passage 7 times in Slow reading.", href: "/slow-reading" },
   { id: "cartographer", name: "Cartographer", icon: "🗺️", how: "Open 100 places in Time and place.", href: "/time-and-place" },
@@ -83,7 +83,7 @@ export const ALL_LAB_BADGES: LabBadge[] = [
   // go at the end.
   { id: "word-wanderer", name: "Word wanderer", icon: "🔤", how: "Follow 10 different words in Word journeys.", href: "/word-journeys" },
   { id: "hebrew-and-greek", name: "Hebrew and Greek", icon: "🌐", how: "Follow a Hebrew word and a Greek word in Word journeys.", href: "/word-journeys" },
-  { id: "two-paths", name: "Two paths", icon: "🥾", how: "Tick every day of 2 Study paths.", href: "/study-paths" },
+  { id: "two-paths", name: "Two paths", icon: "🥾", how: "Tick every lesson of 2 Study paths.", href: "/study-paths" },
   { id: "path-journal", name: "Path journal", icon: "📓", how: "Write answers to 7 days' Reflect questions in Study paths.", href: "/study-paths" },
   { id: "far-traveler", name: "Far traveler", icon: "🧳", how: "Open 250 places in Time and place.", href: "/time-and-place" },
   { id: "echo-trail", name: "Echo trail", icon: "🏔️", how: "Open 75 pairs of books in Echoes.", href: "/echoes" },

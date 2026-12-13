@@ -4,20 +4,19 @@
  * either place is the same tick. The lab's "The whole path" badge reads the same record (lab-badges.ts).
  * Not part of sync (sync.ts): ticks, start dates and answers stay on this device, as the page says.
  *
- * Days are counted two ways: (week, day) inside a path (the page's "Week 2, day 3"), and a day number from 1 to
- * the path's length (the reader bar's "Day 8 of 20"). A reading opened from a study path carries
- * ?path=<id>&day=<n> (withPathDay), and the reader keeps that as the tab's "active path day" (sessionStorage), so
- * the bar stays while the reader walks through the day's readings.
+ * Lessons are counted two ways: (part, lesson) inside a path (storage keeps week/day: "w-d", unchanged, so saved ticks
+ * keep working), and a lesson number from 1 to the path's length (the reader bar's "Lesson 8 of 20"). A reading opened
+ * from a study path carries ?path=<id>&day=<n> (withPathDay; the address keeps the name "day"), and the reader keeps
+ * that as the tab's "active path day" (sessionStorage), so the bar stays while the reader walks through the lesson's
+ * readings.
  *
- * A real "today" (my brother, fc612d6f reopened, Dec 7): days are due Monday to Friday, in the reader's own time
- * zone (lib/local-day.ts); weekends are rest or catch-up days. Ticking a day early is fine: it counts as done, and
- * today's day stays today's. See todayOf.
+ * Lessons at your own pace (my brother, hub bcb361d0, Dec 13): each step is a lesson, done whenever; no schedule, no due
+ * dates, no today, no weekends, no ahead or behind. The current lesson is the first not done (progressOf). This
+ * replaced the weekday schedule of fc612d6f (Dec 7).
  *
  * Plain storage calls and URLSearchParams only (Safari 15.6, my brother's test browser).
  */
-import { addWeekdays, dayIndex, dayStart, isWeekend, longDay, onOrNextWeekday, weekdaysFromTo } from "./local-day";
-
-/** `start`: where the schedule runs from; `started`: the first start, kept by Restart from today (shown as "Started"). */
+/** `start`: when the path was begun (no schedule now); `started`: an older first start kept by the retired Restart (shown as "Started"). */
 export type PathState = {
   start?: string;
   started?: string;
@@ -117,7 +116,7 @@ export function firstOpen(p: PathShape, st: PathState): WeekDay {
   return { w, d: p.weeks[w].days.length - 1 };
 }
 
-/** Day number n (1 = week 1, day 1) as week and day, or null when the path has no such day. */
+/** Lesson number n (1 = part 1, lesson 1) as week and day, or null when the path has no such day. */
 export function dayAt(p: PathShape, n: number): WeekDay | null {
   if (!Number.isInteger(n) || n < 1) return null;
   let left = n;
@@ -200,7 +199,7 @@ export function withReadingRead(s: Saved, id: string, w: number, d: number, read
 }
 
 /**
- * Study paths v2 (hub 67f64799): the day page's one "Done with today" button. The day is ticked done and each of its
+ * Study paths v2 (hub 67f64799): the day page's one "Done with this lesson" button. The day is ticked done and each of its
  * readings marked read too (the readings are shown on the day itself now), so the reader's bar and the "1 of 2 read"
  * counts agree with it. Unticking only takes the day's tick away: the read marks stay, as they would in the reader.
  */
@@ -224,7 +223,7 @@ export function readingsRead(st: PathState, w: number, d: number, ids: string[])
 }
 
 /**
- * The gentle prompt: every reading of the day read, but the day not ticked done ("All readings done · Mark day N
+ * The gentle prompt: every reading of the day read, but the day not ticked done ("All readings done · Mark lesson N
  * done"). Never ticked for the reader, so the day's question still gets its chance.
  */
 export function readingsPrompt(st: PathState, w: number, d: number, ids: string[]): boolean {
@@ -299,127 +298,50 @@ export function readingHere(readings: { parts: { work: string; book: string; cha
   return same[0];
 }
 
-/* ---------------- the schedule: which day is today's ---------------- */
+/* ---------------- where a path stands (no schedule) ---------------- */
 
 const isDone = (p: PathShape, st: PathState, n: number) => {
   const at = dayAt(p, n);
   return !!at && !!st.done[dayKey(at.w, at.d)];
 };
-const startMs = (st: PathState) => {
-  const t = st.start ? Date.parse(st.start) : NaN;
-  return isFinite(t) ? t : null;
-};
 
-/** The local date day 1 is due: the start date, or the Monday after when the path was started on a weekend. */
-const firstDue = (t: number) => onOrNextWeekday(t);
-
-/** The local date day n of a started path is due, Monday to Friday (null before the path is started). */
-export function dueDate(st: PathState, n: number): Date | null {
-  const t = startMs(st);
-  return t === null ? null : addWeekdays(firstDue(t), n - 1);
-}
-
-/**
- * How day n's date reads next to today: "today", "tomorrow", "yesterday", else "Monday, Dec 14". Null when the path
- * hasn't started.
- */
-export function whenLabel(st: PathState, n: number, now = Date.now(), locale?: string): string | null {
-  const d = dueDate(st, n);
-  if (!d) return null;
-  const k = dayIndex(now, d.getTime());
-  return k === 0 ? "today" : k === 1 ? "tomorrow" : k === -1 ? "yesterday" : longDay(d, locale);
-}
-
-export type TodayOf = {
+export type PathProgress = {
   started: boolean;
   finished: boolean;
-  /** a Saturday or Sunday (or before day 1's Monday): nothing is due today */
-  rest: boolean;
-  /** how many days are due by now (0 to the length) */
-  due: number;
-  /** the day due today (null on a rest day) */
-  today: number | null;
-  todayDone: boolean;
-  /** days due before today and not done, the earliest first */
-  catchUp: number[];
-  /** the first day after today's (or, resting, after the last one due) not done yet, or null */
-  upNext: number | null;
-  /** days not due yet and already ticked */
-  ahead: number;
-  /**
-   * The one rule for "done for today" (paths and plans alike): the day due today is done, or nothing is due today.
-   * Days to catch up are shown beside it but don't hold it back.
-   */
-  doneForToday: boolean;
+  /** lessons done, and how many there are */
+  done: number;
+  total: number;
+  /** the lesson to do next: the first not done (null once the path is finished) */
+  current: number | null;
 };
 
 /**
- * Where a path stands today. Days are due Monday to Friday (four weeks, five days a week): day 1 on the start date (the
- * Monday after, when started on a weekend), each next day on the next weekday. Weekends have nothing due: rest, or
- * catch up, or read ahead. Ticking ahead is fine: it counts as done, and today's day stays today's.
+ * Where a path stands. Lessons at your own pace (my brother, hub bcb361d0, Dec 13): no due dates, no today, no rest
+ * days, no ahead or behind; the current lesson is simply the first one not done. Replaces the weekday schedule
+ * (todayOf, Dec 7), which is gone; the saved record is the same (`start` is only "when you began" now).
  */
-export function todayOf(p: PathShape, st: PathState, now = Date.now()): TodayOf {
+export function progressOf(p: PathShape, st: PathState): PathProgress {
   const total = dayCount(p);
-  const t = startMs(st);
+  const done = doneCount(p, st);
   const finished = isFinished(p, st);
-  if (t === null) return { started: false, finished, rest: false, due: 0, today: null, todayDone: false, catchUp: [], upNext: null, ahead: 0, doneForToday: false };
-  const day = dayStart(now);
-  const weekend = isWeekend(day);
-  // days due so far: the weekdays from day 1's date to today (none yet before day 1's Monday, or a clock set back)
-  const due = Math.min(total, weekdaysFromTo(firstDue(t), day));
-  const rest = weekend || due === 0;
-  const today = rest ? null : due;
-  const last = today ?? due; // the last day due (today's, or before a rest day)
-  const catchUp: number[] = [];
-  for (let n = 1; n <= last; n++) if (n !== today && !isDone(p, st, n)) catchUp.push(n);
-  let upNext: number | null = null;
-  let ahead = 0;
-  for (let n = last + 1; n <= total; n++) {
-    if (isDone(p, st, n)) ahead++;
-    else if (upNext === null) upNext = n;
-  }
-  const todayDone = today !== null && isDone(p, st, today);
-  return { started: true, finished, rest, due, today, todayDone, catchUp, upNext, ahead, doneForToday: !finished && (rest || todayDone) };
+  const f = firstOpen(p, st);
+  return { started: !!st.start || done > 0, finished, done, total, current: finished || total === 0 ? null : dayNumber(p, f.w, f.d) };
 }
 
 /**
- * What the reader's bar says once day n is ticked: "Day 4 done. Day 5 is for tomorrow" with Read ahead when the next
- * open day isn't due yet; "Day 4 done" with Next when it is (catching up); "Path finished" after the last day.
- * "Next" is the first day after n not done yet (days ticked ahead are skipped).
+ * What the reader's bar says once lesson n is ticked: "Lesson 4 done" with a link to the next lesson not done (the first
+ * one after n, lessons ticked out of order are skipped), or "Path finished" after the last.
  */
-export function afterDone(p: PathShape, st: PathState, n: number, now = Date.now(), locale?: string): { text: string; next: number | null; link: "next" | "ahead" | null } {
+export function afterDone(p: PathShape, st: PathState, n: number): { text: string; next: number | null; link: "next" | null } {
   if (isFinished(p, st)) return { text: "Path finished", next: null, link: null };
-  let next: number | null = null;
-  for (let k = n + 1; k <= dayCount(p); k++)
-    if (!isDone(p, st, k)) {
-      next = k;
-      break;
-    }
-  if (next === null) return { text: `Day ${n} done`, next: null, link: null };
-  if (next <= todayOf(p, st, now).due) return { text: `Day ${n} done`, next, link: "next" };
-  const when = whenLabel(st, next, now, locale);
-  return { text: `Day ${n} done. Day ${next} is for ${when ?? "later"}`, next, link: "ahead" };
+  for (let k = n + 1; k <= dayCount(p); k++) if (!isDone(p, st, k)) return { text: `Lesson ${n} done`, next: k, link: "next" };
+  // all later lessons done but an earlier one still open: wrap back to it (not finished, so one exists)
+  for (let k = 1; k < n; k++) if (!isDone(p, st, k)) return { text: `Lesson ${n} done`, next: k, link: "next" };
+  return { text: `Lesson ${n} done`, next: null, link: null };
 }
 
-/** The line a rest day shows (the path page and the lab's Today page). */
-export const REST_LINE = "Rest day: nothing due (catch up or read ahead if you like)";
-
-/** The date the path was first started (a restart keeps it; the schedule runs from `start`). */
+/** The date the path was first started ("Started Nov 2"; kept from the old schedule's `started`, else `start`). */
 export const startedOn = (st: PathState) => st.started ?? st.start;
-
-/**
- * Restart from today (kept gentle: no ticks are lost): the schedule moves so the first day not done yet is due today
- * (or on Monday, on a weekend). A path with nothing ticked starts again at day 1. The first start date is kept in
- * `started`, for "Started Nov 2" (a record from before this field keeps its old `start` as the first one).
- */
-export function restartFromToday(s: Saved, id: string, p: PathShape, now = Date.now()): Saved {
-  const st = stateOf(s, id);
-  let first = 1;
-  while (first < dayCount(p) && isDone(p, st, first)) first++;
-  const start = addWeekdays(onOrNextWeekday(now), -(first - 1));
-  const started = st.started ?? st.start ?? new Date(now).toISOString();
-  return { ...s, paths: { ...s.paths, [id]: { ...st, started, start: start.toISOString() } } };
-}
 
 /* ---------------- the link into the reader, and back ---------------- */
 

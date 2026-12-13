@@ -1,6 +1,6 @@
 /**
  * Study paths v3's trail map (my brother, hub 67f64799: "This is a study 'path', so let's go with that theme"): the
- * whole path drawn as a footpath of stepping stones, one stone a day, with a waymark (a cairn) closing each week.
+ * whole path drawn as a footpath of stepping stones, one stone a lesson, with a waymark (a cairn) closing each part.
  * This module is only the geometry and the states, pure and deterministic (the same path always draws the same trail,
  * on the server and in the browser): components/study-trail.tsx draws it, scripts/test-trail-map.mts checks it.
  *
@@ -18,7 +18,7 @@ export type Pt = { x: number; y: number };
 export type TrailStone = { n: number; w: number; d: number; x: number; y: number; rx: number; ry: number; rot: number };
 /** The cairn closing week w. */
 export type Waymark = { w: number; x: number; y: number };
-/** A week's name beside the trail: "Week 2" and the title in up to two lines, on the side the trail isn't. */
+/** A part's name beside the trail: "Part 2" and the title in up to two lines, on the side the trail isn't. */
 export type WeekLabel = { w: number; x: number; y: number; anchor: "start" | "end"; lines: string[] };
 /** `spine`: the trail's centre line, sampled every 8 units (for placing things beside it: floraSpots). */
 export type TrailGeo = {
@@ -183,7 +183,7 @@ export function verticalTrail(sizes: number[], titles: string[] = []): TrailGeo 
     // the label row: the trail passes on one side, the name sits on the other
     y += 26;
     const right = fx(y + 10) < cx;
-    labels.push({ w, x: right ? width - 8 : 8, y: y - 8, anchor: right ? "end" : "start", lines: [`Week ${w + 1}`, ...wrapTitle(titles[w] ?? "")] });
+    labels.push({ w, x: right ? width - 8 : 8, y: y - 8, anchor: right ? "end" : "start", lines: [`Part ${w + 1}`, ...wrapTitle(titles[w] ?? "")] });
     y += 22;
     for (let d = 0; d < count; d++) {
       n++;
@@ -202,7 +202,7 @@ export function verticalTrail(sizes: number[], titles: string[] = []): TrailGeo 
 }
 
 /**
- * The phone's strip, left to right: each week a short "Week n" over its first stone, then its stones, then its cairn,
+ * The phone's strip, left to right: each part a short "Part n" over its first stone, then its stones, then its cairn,
  * on one gentle curve (y = a sine of x).
  */
 export function horizontalTrail(sizes: number[]): TrailGeo {
@@ -220,7 +220,7 @@ export function horizontalTrail(sizes: number[]): TrailGeo {
     for (let d = 0; d < count; d++) {
       n++;
       x += 44;
-      if (d === 0) labels.push({ w, x: r1(x - 14), y: 14, anchor: "start", lines: [`Week ${w + 1}`] });
+      if (d === 0) labels.push({ w, x: r1(x - 14), y: 14, anchor: "start", lines: [`Part ${w + 1}`] });
       stones.push({ ...pebble(n, x, fy(x), 13.5, 10.5), n, w, d });
     }
     x += 48;
@@ -319,14 +319,15 @@ export function floraSpots(g: TrailGeo, count: number, seed: number): FloraSpot[
 
 /* ---------------- states ---------------- */
 
-export type StoneState = { n: number; done: boolean; today: boolean; here: boolean };
+/** `current`: the lesson to do next (the first not done); lessons at your own pace, no "today" (my brother, hub bcb361d0, Dec 13). */
+export type StoneState = { n: number; done: boolean; current: boolean; here: boolean };
 export type TrailState = { stones: StoneState[]; waymarks: { w: number; lit: boolean }[]; lit: number; allLit: boolean };
 
 /**
- * Which stones are lit (done), which is today's, and where the lamp stands (`here`: the day open, or the day waiting).
+ * Which stones are lit (done), which is the current lesson, and where the lamp stands (`here`: the day open, or the day waiting).
  * A week's cairn is lit once every day of that week is done; `allLit` when the whole path is.
  */
-export function trailState(sizes: number[], isDone: (n: number) => boolean, today: number | null, here: number | null): TrailState {
+export function trailState(sizes: number[], isDone: (n: number) => boolean, current: number | null, here: number | null): TrailState {
   const stones: StoneState[] = [];
   const waymarks: { w: number; lit: boolean }[] = [];
   let n = 0;
@@ -336,7 +337,7 @@ export function trailState(sizes: number[], isDone: (n: number) => boolean, toda
       n++;
       const done = isDone(n);
       if (!done) all = false;
-      stones.push({ n, done, today: n === today, here: n === here });
+      stones.push({ n, done, current: n === current, here: n === here });
     }
     waymarks.push({ w, lit: all });
   });
@@ -344,7 +345,7 @@ export function trailState(sizes: number[], isDone: (n: number) => boolean, toda
   return { stones, waymarks, lit, allLit: stones.length > 0 && lit === stones.length };
 }
 
-/** A stone's name for screen readers: "Day 7: When the heavens were unnamed, done" (", today", ", you are here"). */
-export function stoneLabel(n: number, title: string, s: { done: boolean; today: boolean; here: boolean }): string {
-  return `Day ${n}: ${title}${s.done ? ", done" : ""}${s.today ? ", today" : ""}${s.here ? ", you are here" : ""}`;
+/** A stone's name for screen readers: "Lesson 7: When the heavens were unnamed, done" (", next lesson", ", you are here"). */
+export function stoneLabel(n: number, title: string, s: { done: boolean; current: boolean; here: boolean }): string {
+  return `Lesson ${n}: ${title}${s.done ? ", done" : ""}${s.current ? ", next lesson" : ""}${s.here ? ", you are here" : ""}`;
 }

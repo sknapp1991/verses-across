@@ -1,8 +1,8 @@
 "use client";
 /**
  * Study paths v3's trail map (my brother, hub 67f64799: "This is a study 'path', so let's go with that theme"): the whole
- * path as a footpath of stepping stones, one a day, each week closed by a waymark (a cairn) that holds the week's study
- * group question. Days done are lit in the lamp's amber, today's stone breathes (still with reduced motion), and a
+ * path as a footpath of stepping stones, one a lesson, each part closed by a waymark (a cairn) that holds the part's study
+ * group question. Lessons done are lit in the lamp's amber, the next lesson's stone breathes (still with reduced motion), and a
  * small lamp stands where you are ("Thy word is a lamp unto my feet, and a light unto my path", Psalm 119:105).
  *
  * The drawing is decoration (aria-hidden); every stone and cairn is a real button laid over it at the same spot, in
@@ -20,8 +20,8 @@ type Props = {
   dayTitles: string[];
   weekTitles: string[];
   isDone: (n: number) => boolean;
-  /** today's day (null: none due, or not started) */
-  today: number | null;
+  /** the lesson to do next, the first not done (null: not started, or finished) */
+  current: number | null;
   /** where the lamp stands: the day open, or the day waiting */
   here: number | null;
   /** the week whose cairn is open in the panel */
@@ -42,7 +42,7 @@ export function StudyTrail({
   dayTitles,
   weekTitles,
   isDone,
-  today,
+  current,
   here,
   week,
   onStone,
@@ -60,7 +60,7 @@ export function StudyTrail({
     const sz = sizesKey ? sizesKey.split(",").map(Number) : [];
     return vertical ? verticalTrail(sz, titlesKey ? titlesKey.split("\n") : []) : horizontalTrail(sz);
   }, [vertical, sizesKey, titlesKey]);
-  const s: TrailState = trailState(sizes, isDone, today, here);
+  const s: TrailState = trailState(sizes, isDone, current, here);
   const flora = useMemo(() => floraSpots(g, plants.length, seedOf(pathId)), [g, plants.length, pathId]);
   // the panel's row pointed at lights its stone (and the stone pointed at lights its row): trail-highlight.tsx
   const hl: TrailHl = useTrailHl();
@@ -223,13 +223,13 @@ export function StudyTrail({
             return (
               <g key={st.n}>
                 {x?.done && <circle cx={st.x} cy={st.y} r={st.rx + 9} fill={`url(#${glow})`} opacity={0.55} />}
-                {x?.today && <circle className="trail-breathe" cx={st.x} cy={st.y} r={st.rx + 12} fill={`url(#${glow})`} />}
+                {x?.current && <circle className="trail-breathe" cx={st.x} cy={st.y} r={st.rx + 12} fill={`url(#${glow})`} />}
                 {/* pointed at from the panel (or hovered): a glow and a ring, faded in, no size change */}
                 <g className="trail-hl" opacity={dayLit(hl, st.n, st.w) ? 1 : 0}>
                   <circle cx={st.x} cy={st.y} r={st.rx + 13} fill={`url(#${glow})`} opacity={hl?.n === st.n ? 0.9 : 0.5} />
                   {hl?.n === st.n && <circle cx={st.x} cy={st.y} r={st.rx + 5} style={{ fill: "none", stroke: "var(--trail-lit-edge)", strokeWidth: 1.8 }} />}
                 </g>
-                <Pebble x={st.x} y={st.y} rx={st.rx} ry={st.ry} rot={st.rot} lit={!!x?.done} today={!!x?.today} label={st.n} worn={st.n} />
+                <Pebble x={st.x} y={st.y} rx={st.rx} ry={st.ry} rot={st.rot} lit={!!x?.done} today={!!x?.current} label={st.n} worn={st.n} />
               </g>
             );
           })}
@@ -242,7 +242,7 @@ export function StudyTrail({
         </svg>
 
         {/* the real buttons, over the drawing, in the trail's order: one tab stop, the arrow keys walk it */}
-        <div role="group" aria-label="The trail: arrow keys move between days and waymarks" onKeyDown={onKey} data-trail>
+        <div role="group" aria-label="The trail: arrow keys move between lessons and waymarks" onKeyDown={onKey} data-trail>
           {items.map((k) => {
             if (k[0] === "w") {
               const w = Number(k.slice(1));
@@ -257,7 +257,7 @@ export function StudyTrail({
                     setActive(k);
                     onWaymark(w);
                   }}
-                  aria-label={`Week ${w + 1} waymark: ${weekTitles[w] ?? ""}, a question for a study group${s.waymarks[w]?.lit ? ", week done" : ""}`}
+                  aria-label={`Part ${w + 1} waymark: ${weekTitles[w] ?? ""}, a question for a study group${s.waymarks[w]?.lit ? ", part done" : ""}`}
                   aria-pressed={week === w}
                   className={btn}
                   style={pos(m.x, m.y)}

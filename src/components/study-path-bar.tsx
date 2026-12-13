@@ -4,9 +4,9 @@
  * reading opened from a study path's day carries ?path=<id>&day=<n> (study-paths.tsx); the bar keeps that as the
  * tab's active path day (sessionStorage, lib/study-path-progress.ts; forgotten after 12 hours, or on the Study paths
  * page), so it stays while the reader moves through the
- * day's readings ("Reading 2 of 3 →"). It shows the path, "Day N of M" and "Mark day N done", which ticks the same
- * record the Study paths page keeps; once done, "Day N done. Day N+1 is for tomorrow" with Read ahead (or "Next: Day
- * N+1" when that day is already due, catching up; lib/study-path-progress.ts afterDone); always "Back to the path"; ×.
+ * lesson's readings ("Reading 2 of 3 →"). It shows the path, "Lesson N of M" and "Mark lesson N done", which ticks the
+ * same record the Study paths page keeps; once done, "Lesson N done" with "Next: Lesson N+1" (lib/study-path-progress.ts
+ * afterDone); always "Back to the path"; ×. Lessons at your own pace: no due dates (my brother, hub bcb361d0, Dec 13).
  *
  * The address is read in an effect from window.location (no useSearchParams), so nothing here affects how the page
  * is rendered on the server. The course data (lib/study-paths.ts) is loaded only when a path day is active.
@@ -19,8 +19,6 @@ import type { ResolvedReading, StudyPath } from "@/lib/study-paths";
 import {
   ACTIVE_EVENT,
   afterDone,
-  todayOf,
-  whenLabel,
   dayAt,
   dayCount,
   dayKey,
@@ -45,7 +43,6 @@ import {
   withPathDay,
 } from "@/lib/study-path-progress";
 import { CloseIcon } from "./icons";
-import { useNow } from "./use-now";
 
 const onActive = (fn: () => void) => {
   window.addEventListener(ACTIVE_EVENT, fn);
@@ -92,7 +89,6 @@ export function StudyPathBar({ bookRef }: { bookRef: BookRef }) {
   const active = parseActive(useSyncExternalStore(onActive, readActiveRaw, none));
   const savedRaw = useSyncExternalStore(onSaved, readSavedRaw, none);
   const [data, setData] = useState<Loaded | null>(null);
-  const now = useNow();
   const want = !!active;
   useEffect(() => {
     if (!want || data) return;
@@ -138,10 +134,8 @@ export function StudyPathBar({ bookRef }: { bookRef: BookRef }) {
   // every reading read, the day not ticked: a gentle prompt (never ticked for the reader: the question comes first)
   const prompt = readingsPrompt(st, at.w, at.d, ids);
   const done = !!st.done[dayKey(at.w, at.d)];
-  // after the tick: "Day 4 done. Day 5 is for tomorrow" + Read ahead, or Next when that day is already due (catching up)
-  const after = afterDone(path, st, n, now);
-  const t = todayOf(path, st, now);
-  const when = t.started && n !== t.today ? whenLabel(st, n, now) : null;
+  // after the tick: "Lesson 4 done" + Next: Lesson 5 (lessons at your own pace, my brother, hub bcb361d0, Dec 13)
+  const after = afterDone(path, st, n);
   // the day's readings as steps, with the one before and after this one (my brother: from reading 2, a way back to 1)
   const steps = readingSteps(readings.length, here, seen);
   const stepHref = (i: number) => withPathDay(readings[i].href, path.id, n);
@@ -155,8 +149,7 @@ export function StudyPathBar({ bookRef }: { bookRef: BookRef }) {
         <p className="min-w-0 flex-1 basis-40 text-sm leading-tight text-ink">
           <span className="block truncate text-[11px] font-semibold uppercase tracking-wider text-accent">Study path · {path.title}</span>
           <span className="block truncate">
-            Day {n} of {total}
-            {when && <span className="text-muted"> · for {when}</span>}
+            Lesson {n} of {total}
           </span>
         </p>
         <div aria-live="polite" className="flex flex-wrap items-center gap-1.5">
@@ -175,9 +168,9 @@ export function StudyPathBar({ bookRef }: { bookRef: BookRef }) {
                 <Link
                   href={pathPageHref(path.id, after.next, true)}
                   onClick={leave}
-                  className={`${btn} ${after.link === "next" ? "bg-accent text-accent-ink hover:opacity-90" : "border border-line bg-panel text-ink hover:bg-raised"}`}
+                  className={`${btn} bg-accent text-accent-ink hover:opacity-90`}
                 >
-                  {after.link === "next" ? `Next: Day ${after.next}` : "Read ahead"}
+                  Next: Lesson {after.next}
                   <span aria-hidden className="ml-1">
                     →
                   </span>
@@ -193,10 +186,10 @@ export function StudyPathBar({ bookRef }: { bookRef: BookRef }) {
               <span aria-hidden className="mr-1">
                 ✓
               </span>
-              {prompt ? `All readings done · Mark day ${n} done` : `Mark day ${n} done`}
+              {prompt ? `All readings done · Mark lesson ${n} done` : `Mark lesson ${n} done`}
             </button>
           )}
-          {/* back to this day's own page (done or not), not the path's list (my brother, fc612d6f) */}
+          {/* back to this lesson's own page (done or not), not the path's list (my brother, fc612d6f) */}
           <Link href={pathPageHref(path.id, n, true)} onClick={leave} className={`${btn} text-accent underline-offset-2 hover:underline`}>
             Back to the path
           </Link>
@@ -213,7 +206,7 @@ export function StudyPathBar({ bookRef }: { bookRef: BookRef }) {
       </div>
       {readings.length > 1 && (
         // one line, phones too: "← Reading 1 · ① ② ③ · Reading 3 →" (the steps scroll sideways if ever too long)
-        <nav aria-label="This day's readings" className="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap px-3 pb-1.5 text-xs md:px-6">
+        <nav aria-label="This lesson's readings" className="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap px-3 pb-1.5 text-xs md:px-6">
           {steps.prev !== null ? (
             <Link href={stepHref(steps.prev)} scroll={false} className="inline-flex min-h-8 shrink-0 items-center rounded-full px-2 font-medium text-accent hover:bg-raised">
               <span aria-hidden className="mr-0.5">

@@ -1,7 +1,7 @@
 "use client";
 /**
- * Today (private lab, my brother's ticket fc612d6f, Dec 7): everything due today in one place. Study paths (today's
- * day), reading plans (today's reading), and on a founder's device the learning paths' tasks for today, each with a
+ * Today (private lab, my brother's ticket fc612d6f, Dec 7): everything due today in one place. Study paths (the next
+ * lesson, at your own pace: nothing due, hub bcb361d0, Dec 13), reading plans (today's reading), and on a founder's device the learning paths' tasks for today, each with a
  * tick; then the lists that aren't daily: Study later and the article you were reading. "All done for today ✓" once
  * every daily thing is ticked. Each tool's own idea of today is used as it is (lib/today.ts says where each comes from).
  * Loaded only after the Founder gate (founder-gate.tsx), like the rest of the private lab; the learning paths' code
@@ -19,7 +19,7 @@ import { LAB_EVENT, readEarned, setLabEntries } from "@/lib/lab-badges";
 import { useArticleSpots } from "@/lib/landing-data";
 import { depthHref } from "@/lib/articles-browse";
 import { ymd } from "@/lib/local-day";
-import { laterLabel, laterList, plansToday, refsLabel, REST_LINE, studyPathsToday, todayStatus, todayTitle } from "@/lib/today";
+import { laterLabel, laterList, plansToday, refsLabel, studyPathsToday, todayStatus, todayTitle } from "@/lib/today";
 import type { LearningPath, TodayTask } from "@/lib/learning-paths";
 import { LabTopBar } from "./lab-top-bar";
 import { useNow } from "./use-now";
@@ -113,8 +113,7 @@ export function TodayView() {
   }, []);
 
   /* study paths */
-  const paths = useMemo(() => (saved ? studyPathsToday(saved, STUDY_PATHS, now) : []), [saved, now]);
-  const resting = paths.some((p) => p.rest);
+  const paths = useMemo(() => (saved ? studyPathsToday(saved, STUDY_PATHS) : []), [saved]);
 
   /* reading plans (Plans & Goals' own list: the reader's own plans first) */
   const planList = useMemo(() => {
@@ -153,7 +152,8 @@ export function TodayView() {
   const later = useMemo(() => laterList(study.items.values()), [study]);
   const article = spots.last ? (articleIndex as { slug: string; title: string }[]).find((a) => a.slug === spots.last!.slug) : undefined;
 
-  const daily = [...paths.map((p) => ({ done: p.done })), ...plans.map((p) => ({ done: p.done })), ...(learning ? [{ done: learning.done }] : [])];
+  // (study paths aren't daily now: no lesson is due, so they never hold up "All done for today")
+  const daily = [...plans.map((p) => ({ done: p.done })), ...(learning ? [{ done: learning.done }] : [])];
   // every source read (this device's records, the study items, the learning paths' code): until then, no verdict
   const status = todayStatus(!!saved && !!store && study.ready && !!lp, daily);
   const left = status.left;
@@ -178,51 +178,30 @@ export function TodayView() {
             ) : status.kind === "left" ? (
               `${left} ${left === 1 ? "thing" : "things"} for today. A little at a time.`
             ) : (
-              "Nothing daily is going yet. Start a study path or a reading plan, and today's part shows here."
+              paths.length > 0
+                ? "Nothing due today. Your study paths go at your own pace, below."
+                : "Nothing daily is going yet. Start a reading plan, and today's part shows here. Study paths go at your own pace."
             )}
           </p>
         </header>
 
         {paths.length > 0 && (
-          <Section id="today-paths" title="Study paths" count={`${doneCount(paths)} of ${paths.length} done`}>
-            {resting && <p className="text-sm text-muted">{REST_LINE}.</p>}
+          <Section id="today-paths" title="Study paths" count="at your own pace">
             <ul className="space-y-2">
               {paths.map((p) => {
                 const path = STUDY_PATHS.find((x) => x.id === p.id)!;
-                const day = p.day;
                 return (
                   <li key={p.id} className="flex items-start gap-3">
-                    {day !== null ? (
-                      <Tick on={p.done} onClick={() => markDayDone(p.id, path, day, !p.done)} label={p.done ? `Untick day ${day}` : `Mark day ${day} done`} />
-                    ) : (
-                      <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-faint">
-                        ☾
-                      </span>
-                    )}
+                    <Tick on={false} onClick={() => markDayDone(p.id, path, p.lesson, true)} label={`Mark lesson ${p.lesson} done`} />
                     <Link href={p.href} className="min-w-0 flex-1 rounded-lg py-1 hover:underline">
                       <span className="block text-xs font-semibold uppercase tracking-wide text-accent">{p.name}</span>
-                      {day !== null ? (
-                        <span className={`block ${p.done ? "text-muted line-through decoration-faint" : "text-ink"}`}>
-                          Day {day} of {p.total}: {p.title}
-                        </span>
-                      ) : (
-                        <span className="block text-muted">Nothing due today</span>
-                      )}
-                      {day !== null && p.readings && p.readings.total > 0 && !p.done && (
-                        <span className="block text-xs text-muted">
-                          {p.readings.read} of {p.readings.total} {p.readings.total === 1 ? "reading" : "readings"}
-                        </span>
-                      )}
-                      {p.upNext && (
-                        <span className="block text-xs text-muted">
-                          Next: Day {p.upNext.day}, {p.upNext.when}
-                        </span>
-                      )}
-                      {p.catchUp > 0 && (
-                        <span className="block text-xs text-muted">
-                          {p.catchUp} {p.catchUp === 1 ? "day" : "days"} to catch up, whenever suits you (from Day {p.catchUpFrom})
-                        </span>
-                      )}
+                      <span className="block text-ink">
+                        Next: Lesson {p.lesson} · {p.title}
+                      </span>
+                      <span className="block text-xs text-muted">
+                        {p.done} of {p.total} lessons done
+                        {p.readings && p.readings.total > 0 && ` · ${p.readings.read} of ${p.readings.total} ${p.readings.total === 1 ? "reading" : "readings"}`}
+                      </span>
                     </Link>
                   </li>
                 );

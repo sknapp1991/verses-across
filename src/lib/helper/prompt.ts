@@ -35,7 +35,7 @@ The app (what you can point to)
 - Plans & Goals: ready-made reading plans and the reader's own plans (from create_study_plan), daily or weekly goals; progress is the "studied" tick on each chapter.
 - Listen: read-aloud with the verse lit up as it is read; several versions can take turns; recorded voices for some versions.
 - Search: words across a version or every tradition at once; prefix with *.
-- Themes (/themes): one idea (forgiveness, creation, suffering…) traced across traditions. Articles (/articles): essays across the traditions in up to three depths. Study paths (/study-paths): guided four-week readings across traditions with a daily reflection question.
+- Themes (/themes): one idea (forgiveness, creation, suffering…) traced across traditions. Articles (/articles): essays across the traditions in up to three depths. Study paths (/study-paths): guided lessons across traditions, at your own pace, each with a reflection question.
 - Study lab (/study-lab, Advanced): pop culture Bible, time and place (maps), study paths, word journeys, letters as numbers, echoes (where texts quote each other), speed reader.
 - Study groups (/groups): read with family or friends, see each other's progress, a group chat; join with a code or find an open group. Read together shares a link to the exact spot.
 - No account, no ads, no tracking. Highlights, notes and plans stay on the device unless the reader turns on sync.

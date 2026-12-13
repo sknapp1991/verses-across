@@ -2,18 +2,19 @@
  * The private lab's Today page (my brother, fc612d6f reopened Dec 7: "do we have a section where we can look at all our
  * daily todos/study/plans goals in a single spot?"): what each daily tool says is due today, gathered in one list.
  * Each tool keeps its own idea of today; nothing is worked out twice:
- *   - Study paths: study-path-progress.ts todayOf (days due Monday to Friday; weekends are rest days).
+ *   - Study paths: study-path-progress.ts progressOf (lessons at your own pace: the next lesson, nothing due).
  *   - Reading plans: plans.ts planStanding (the same as Plans & Goals).
  *   - Learning paths (founders): learning-paths.ts todayPicks, todayCount and ticksOn, loaded by the page after the
  *     gate (not imported here).
- * One rule for "done for today" across them: the thing due today is done (days to catch up don't hold it back).
+ * One rule for "done for today" across the plans and learning paths: the thing due today is done (days to catch up don't
+ * hold it back). Study paths have no "today" now, so they never hold it up.
  *   - Study later and Continue reading (an article): lists, not daily, so they never hold up "All done for today".
  * Pure helpers on plain data, so scripts/test-today.mts can check them; components/today-view.tsx draws the page.
  */
 import { chapterTitle, findBook, type BookRef } from "./catalog";
 import { planStanding, type PlanDef } from "./plans";
 import { addDays, dayIndex, shortDay } from "./local-day";
-import { dayAt, dayCount, pathPageHref, readingsRead, REST_LINE, stateOf, todayOf, whenLabel, type PathState, type Saved } from "./study-path-progress";
+import { dayAt, pathPageHref, progressOf, readingsRead, stateOf, type PathState, type Saved } from "./study-path-progress";
 import { resolveReadings, type StudyPath } from "./study-paths";
 import type { StudyItem } from "./storage";
 
@@ -32,21 +33,14 @@ export type PathToday = {
   id: string;
   name: string;
   total: number;
-  /** a Saturday or Sunday (or before day 1's Monday): nothing due */
-  rest: boolean;
-  /** today's day and its title (null on a rest day) */
-  day: number | null;
+  /** lessons done */
+  done: number;
+  /** the next lesson (the first not done) and its title */
+  lesson: number;
   title: string;
-  /** today's day's readings: how many are read ("1 of 2 readings"; null on a rest day) */
+  /** that lesson's readings: how many are read ("1 of 2 readings") */
   readings: { read: number; total: number } | null;
-  /** done for today (study-path-progress.ts todayOf: today's day ticked, or nothing due) */
-  done: boolean;
-  /** earlier days not done yet, and the first of them */
-  catchUp: number;
-  catchUpFrom: number | null;
-  /** once today's is done (or resting): the next day not done and when it's for ("tomorrow", "Monday, Dec 14") */
-  upNext: { day: number; when: string } | null;
-  /** the day page to open: today's, else the first to catch up, else the next one */
+  /** the lesson's page to open */
   href: string;
 };
 
@@ -68,34 +62,29 @@ function readingCount(p: StudyPath, st: PathState, n: number): { read: number; t
   return { read: readingsRead(st, at.w, at.d, ids).filter(Boolean).length, total: ids.length };
 }
 
-/** The paths started and not finished, each with today's day (or a rest day). */
-export function studyPathsToday(saved: Saved, paths: StudyPath[], now = Date.now(), locale?: string): PathToday[] {
+/**
+ * The paths started and not finished, each with its next lesson. Lessons at your own pace (my brother, hub bcb361d0,
+ * Dec 13): nothing is due, so these never count toward "All done for today", and a finished path isn't listed.
+ */
+export function studyPathsToday(saved: Saved, paths: StudyPath[]): PathToday[] {
   const out: PathToday[] = [];
   for (const p of paths) {
     const st = stateOf(saved, p.id);
-    const t = todayOf(p, st, now);
-    if (!t.started || t.finished) continue;
-    const open = t.today ?? t.catchUp[0] ?? t.upNext ?? 1;
+    const t = progressOf(p, st);
+    if (!t.started || t.finished || t.current === null) continue;
     out.push({
       id: p.id,
       name: p.title,
-      total: dayCount(p),
-      rest: t.rest,
-      day: t.today,
-      title: t.today !== null ? dayTitle(p, t.today) : "",
-      readings: t.today !== null ? readingCount(p, st, t.today) : null,
-      done: t.doneForToday,
-      catchUp: t.catchUp.length,
-      catchUpFrom: t.catchUp.length ? t.catchUp[0] : null,
-      upNext: t.doneForToday && t.upNext !== null ? { day: t.upNext, when: whenLabel(st, t.upNext, now, locale) ?? "" } : null,
-      href: pathPageHref(p.id, open, true),
+      total: t.total,
+      done: t.done,
+      lesson: t.current,
+      title: dayTitle(p, t.current),
+      readings: readingCount(p, st, t.current),
+      href: pathPageHref(p.id, t.current, true),
     });
   }
   return out;
 }
-
-/** The line a rest day shows (study-path-progress.ts, shared with the path page). */
-export { REST_LINE };
 
 /* ---------------- reading plans ---------------- */
 

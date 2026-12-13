@@ -1,5 +1,6 @@
 /**
- * Study paths (/study-paths, Study lab): guided four-week courses that read across traditions. Each day
+ * Study paths (/study-paths, Study lab): guided courses of lessons that read across traditions, at your own pace (my
+ * brother, hub bcb361d0, Dec 13: no schedule; the data still stores weeks of days, shown as "parts" of "lessons"). Each day
  * pairs a few chapters that are on the site, with a short neutral note on why they sit together, one reflection
  * question, and each week a question a study group could talk over. Every reading in the path files was checked with findBook
  * (the work, book and chapter exist) and every quoted line against the site's own text (Nov 26). Notes keep to what
