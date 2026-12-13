@@ -6,7 +6,7 @@ No animal in the world's scriptures carries more meanings than the snake. In Gen
 
 This essay follows the serpent through those traditions and asks why one creature can stand for poison and cure, chaos and wisdom, at once.
 
-Read the book itself, free: [Aesop's Fables](/read/aesop/aesop/1) in our library.
+Not every tradition makes the snake a healer or a sage. Aesop's fables keep its plain danger in view (we come back to his farmer and the frozen snake near the end), and you can read them free in our library: [Aesop's Fables](/read/aesop/aesop/1).
 
 ## A creature of edges
 

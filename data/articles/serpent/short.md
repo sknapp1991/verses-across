@@ -6,7 +6,7 @@ Then, in the wilderness, poisonous snakes bite the people, and God tells Moses: 
 
 ![A bronze serpent on a tall pole raised over a desert camp at sunset.](/article-img/serpent/bronze-serpent-on-pole.webp "Moses' bronze serpent raised on a pole in Numbers 21, where the image of the wound becomes the cure.")
 
-Read the book itself, free: [Aesop's Fables](/read/aesop/aesop/1) in our library.
+Not every tradition makes the snake a healer or a sage. Aesop's fables keep its plain danger in view (his farmer and the frozen snake come near the end), and you can read them free in our library: [Aesop's Fables](/read/aesop/aesop/1).
 
 ## Around the world
 
