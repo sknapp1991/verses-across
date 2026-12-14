@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE_NAME, SITE_SIDE } from "@/lib/site";
 
+const SHORTCUT_ICON = [{ src: "/icon-192.png", sizes: "192x192", type: "image/png" }];
+
 /** "Add to Home Screen" / install, and the Android app (a Trusted Web Activity of this site). */
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -29,10 +31,14 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts:
       SITE_SIDE === "library"
-        ? [{ name: "Continue reading", url: "/", icons: [{ src: "/icon-192.png", sizes: "192x192" }] }]
+        ? [{ name: "Continue reading", url: "/", icons: SHORTCUT_ICON }]
         : [
-            { name: "Verse of the day", url: "/", icons: [{ src: "/icon-192.png", sizes: "192x192" }] },
-            { name: "John 3", url: "/read/bible/jhn/3", icons: [{ src: "/icon-192.png", sizes: "192x192" }] },
+            // Long-press shortcuts in the Android app (Play build 1.0.2). Today itself is still founder-only, so its
+            // public stand-in is the verse of the day on Home.
+            { name: "Verse of the day", short_name: "Today", description: "Today's verse", url: "/", icons: SHORTCUT_ICON },
+            { name: "Read", short_name: "Read", description: "Open the reader", url: "/read", icons: SHORTCUT_ICON },
+            { name: "Study paths", short_name: "Study", description: "Lessons at your own pace", url: "/study-paths", icons: SHORTCUT_ICON },
+            { name: "Articles", short_name: "Articles", description: "Short, medium and long reads", url: "/articles", icons: SHORTCUT_ICON },
           ],
   };
 }
