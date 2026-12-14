@@ -1,5 +1,51 @@
 [
  {
+  "slug": "waters",
+  "title": "The Waters: Deep, Flood and River",
+  "spine": "The Waters",
+  "subtitle": "The deep over which the Spirit moved, Tiamat's sea, the floods of Noah, Utnapishtim and Manu, the Red Sea and the Jordan, baptism, living water and the Ganges falling from heaven: why so many traditions begin and end with water.",
+  "volume": 4,
+  "traditions": [
+   "Judaism",
+   "Christianity",
+   "Islam",
+   "Hinduism",
+   "Egyptian religion",
+   "Mesopotamian religion",
+   "Greek religion",
+   "Norse religion",
+   "Mesoamerican religion"
+  ],
+  "themes": [
+   "water",
+   "creation",
+   "the flood",
+   "baptism",
+   "purification",
+   "the Ganges",
+   "chaos",
+   "renewal"
+  ],
+  "status": "review",
+  "date": "2026-12-18",
+  "summary": "Water comes first and water comes last. Genesis's dark deep, Apsu and Tiamat, Egypt's Nu and the Rig Veda's question about the waters; the floods of Noah, Utnapishtim and Manu and the fish; the Red Sea, the Jordan and Jonah; baptism and other washings; living water from Eden to Revelation; and the Ganges coming down from heaven on Shiva's hair.",
+  "aiNote": "Rough draft for review: drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture is quoted from the public-domain translations on this site (King James Version, Pickthall's Qur'an, Budge's Enuma Elish, Thompson's Epic of Gilgamesh, Griffith's Rig Veda and Ramayana, Bühler's Laws of Manu, Ganguli's Mahabharata, Wilson's Vishnu Purana, Renouf's Book of the Dead, Anderson's Prose Edda, Spence's Popol Vuh, Frazer's Apollodorus). The Shatapatha Brahmana, where the story of Manu and the fish first appears, is not on this site, so it is described and not quoted. Links drawn between traditions are the essay's reading, not claims that one borrowed from another.",
+  "depths": {
+   "short": {
+    "words": 553,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2694,
+    "minutes": 13
+   },
+   "long": {
+    "words": 4417,
+    "minutes": 22
+   }
+  }
+ },
+ {
   "slug": "world-tree",
   "title": "The World Tree: Roots Below, Branches Above",
   "spine": "The World Tree",
@@ -77,6 +123,7 @@
   "date": "2026-12-14",
   "summary": "The snake bites, and the snake heals. Eden's crafty serpent, the bronze serpent Moses lifted up, the nagas who shelter the Buddha and carry the world, Apophis and Jormungandr in the deep, Quetzalcoatl the feathered serpent, the ouroboros and the healer's staff: why one animal stands for poison and cure, chaos and wisdom.",
   "aiNote": "Rough draft for review: drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture is quoted from the public-domain translations on this site (King James Version, Pickthall's Qur'an, Besant's Bhagavad Gita, Renouf's Book of the Dead, Anderson's Prose Edda, Wilson's Vishnu Purana, Ganguli's Mahabharata, Spence's Popol Vuh, Thompson's Epic of Gilgamesh, Townsend's Aesop) and from Bhikkhu Sujato's Udana and Joshua Kulp's Mishnah. Links drawn between traditions are the essay's reading, not claims that one borrowed from another.",
+  "modified": "2026-12-14",
   "cover": {
    "src": "/article-img/serpent/bronze-serpent-on-pole.webp",
    "alt": "A bronze serpent on a tall pole raised over a desert camp at sunset.",
