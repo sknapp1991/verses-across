@@ -142,15 +142,16 @@ export const menuRows = (inGroup: boolean): MenuRow[] => ["home", "study", "plan
 
 /* ---------- the Settings screen ---------- */
 
-export type SettingsSection = "reading" | "display" | "mode" | "scriptures" | "privacy" | "offline" | "versions" | "about";
+export type SettingsSection = "reading" | "display" | "mode" | "scriptures" | "notifications" | "privacy" | "offline" | "versions" | "about";
 /**
  * The Settings screen's sections, in order. Simple: Reading, Mode, My scriptures, Privacy, About & help (which then
  * also holds Install and Offline downloads, so Simple loses nothing). Advanced adds Layout & display, Versions &
  * languages and Offline & install. Library Across has no My scriptures.
  */
 export function settingsSections(simple: boolean, library: boolean): SettingsSection[] {
-  const all: SettingsSection[] = simple ? ["reading", "mode", "scriptures", "privacy", "about"] : ["reading", "display", "versions", "mode", "scriptures", "privacy", "offline", "about"];
-  return library ? all.filter((s) => s !== "scriptures") : all;
+  const all: SettingsSection[] = simple ? ["reading", "mode", "scriptures", "notifications", "privacy", "about"] : ["reading", "display", "versions", "mode", "scriptures", "notifications", "privacy", "offline", "about"];
+  // (Notifications: the daily verse, Dec 14; Verses Across only)
+  return library ? all.filter((s) => s !== "scriptures" && s !== "notifications") : all;
 }
 
 /* ---------- a day's dot filling in (Android haptics) ---------- */

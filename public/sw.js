@@ -144,3 +144,68 @@ self.addEventListener("fetch", (event) => {
   if (req.headers.get("Next-Router-Prefetch") || req.headers.get("Next-Router-Segment-Prefetch")) return;
   if (req.mode === "navigate" || req.headers.get("RSC")) return event.respondWith(networkFirst(event, url));
 });
+
+/*
+ * Daily verse notification (src/lib/push.ts, src/lib/push-server.ts; Skylar's OK, Dec 14). The push is an empty
+ * knock; the day's verse comes from /daily-push.json (scripts/build-daily-push.mts: the Verse of the day lists, in
+ * the same order). Tapping it opens the verse; "Turn off" forgets this device on the server and unsubscribes.
+ */
+async function todaysVerse() {
+  let j = null;
+  try {
+    const res = await fetch("/daily-push.json", { cache: "no-cache" });
+    if (res.ok) {
+      j = await res.json();
+      (await caches.open(DATA)).put("/daily-push.json", new Response(JSON.stringify(j))).catch(() => {});
+    }
+  } catch {}
+  if (!j) {
+    const hit = await (await caches.open(DATA)).match("/daily-push.json");
+    if (hit) j = await hit.json();
+  }
+  if (!j) return null;
+  const now = new Date();
+  const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  const list = day < j.v2Start ? j.v1 : j.v2;
+  const i = day < j.v2Start ? day : day - j.v2Start;
+  return list[((i % list.length) + list.length) % list.length];
+}
+
+self.addEventListener("push", (event) => {
+  event.waitUntil(
+    (async () => {
+      let v = null;
+      try {
+        v = await todaysVerse();
+      } catch {}
+      // A push must always show something (browsers require it); without the list, a plain invitation.
+      const title = v ? `Verse of the day · ${v.ref}` : "Verse of the day";
+      await self.registration.showNotification(title, {
+        body: v ? `“${v.text}”` : "Today’s verse is waiting for you.",
+        icon: "/icon-192.png",
+        badge: "/badge-96.png",
+        tag: "va-daily",
+        data: { url: v ? v.url : "/" },
+        actions: [{ action: "off", title: "Turn off" }],
+      });
+    })(),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  if (event.action === "off") {
+    event.waitUntil(
+      (async () => {
+        const sub = await self.registration.pushManager.getSubscription();
+        if (!sub) return;
+        await fetch("/api/push", { method: "DELETE", headers: { "content-type": "application/json" }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {});
+        await sub.unsubscribe().catch(() => {});
+      })(),
+    );
+    return;
+  }
+  // A new window (or tab in the app): the reader's open page stays where it was.
+  const url = new URL((event.notification.data && event.notification.data.url) || "/", self.location.origin).href;
+  event.waitUntil(self.clients.openWindow(url));
+});

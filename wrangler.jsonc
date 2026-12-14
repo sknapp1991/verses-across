@@ -1,7 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "snoopwiggy",
-  "main": ".open-next/worker.js",
+  "main": "custom-worker.ts",
+  // Hourly: the daily verse notifications (custom-worker.ts scheduled → src/lib/push-server.ts). Verses Across only.
+  "triggers": { "crons": ["0 * * * *"] },
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
@@ -61,6 +63,7 @@
   "env": {
     "library": {
       "name": "libraryacross",
+      "triggers": { "crons": [] },
       "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "libraryacross" }],
       "r2_buckets": [
         { "binding": "AUDIO", "bucket_name": "snoopwiggy-audio" },

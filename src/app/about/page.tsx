@@ -158,7 +158,7 @@ export default function AboutPage() {
             <li>
               <strong className="text-ink">Private mode.</strong> Nothing is collected unless you send it (a feedback report or a
               question to the helper). To switch even that off, turn on Private mode (Settings, from the menu ☰ on a phone or Display options on a computer, then Privacy): the helper, the
-              feedback form, the anonymous counts, sync, study groups and the testers&rsquo; chat stop, and nothing leaves your device.
+              feedback form, the anonymous counts, sync, study groups{LIB ? "" : ", the daily verse notification"} and the testers&rsquo; chat stop, and nothing leaves your device.
             </li>
             <li>
               When you open or hover over a name in one of the helper&rsquo;s answers (a person or place in blue), your browser asks Wikipedia for
@@ -179,6 +179,15 @@ export default function AboutPage() {
               Offline downloads (versions and read-along audio you save to read or listen without a signal) are stored only
               on your device. Downloading them sends nothing about you; you can delete them at any time.
             </li>
+            {!LIB && (
+              <li id="notification-privacy" className="scroll-mt-20">
+                <strong className="text-ink">Daily verse notification.</strong> Off unless you turn it on (Settings, then
+                Notifications). To send it, we keep your browser&rsquo;s notification address for this device, the hour you
+                picked, your time zone, the day you turned it on and the last day it was sent, nothing about you. The notification itself carries no information about you; your
+                device shows the day&rsquo;s verse. Turning it off (in Settings, from the notification, or with Private mode)
+                deletes them (if you&rsquo;re offline at that moment, they&rsquo;re deleted at the next send). Your browser&rsquo;s push service (Google, Apple, Mozilla or Microsoft) delivers it.
+              </li>
+            )}
             <li>
               Progress, goals and badges (reading and listening time, verses and chapters read, streaks) are worked out
               and stored on your device too.

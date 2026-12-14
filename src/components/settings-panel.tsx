@@ -46,6 +46,7 @@ import { FeedbackButton } from "./feedback-dialog";
 import { openTour } from "./tour";
 import { MyScripturesControl } from "./my-scriptures";
 import { BibleCanonControl } from "./bible-canon";
+import { DailyPushControl } from "./daily-push-control";
 
 const TITLES: Record<SettingsSection, { title: string; hint: string }> = {
   reading: { title: "Reading", hint: "Text size, light or dark, colours, font and spacing" },
@@ -53,6 +54,7 @@ const TITLES: Record<SettingsSection, { title: string; hint: string }> = {
   versions: { title: "Versions & languages", hint: "Which versions show" },
   mode: { title: "Mode", hint: "Simple or Advanced, and what the app opens on" },
   scriptures: { title: "My scriptures", hint: "Which traditions show in the menu and on Home, and which Bible you read" },
+  notifications: { title: "Notifications", hint: "A daily verse at the hour you pick (off unless you turn it on)" },
   privacy: { title: "Privacy", hint: "Private mode: nothing leaves this device" },
   offline: { title: "Offline & install", hint: "Read with no signal; add the app to your home screen" },
   about: { title: "About & help", hint: "The tour, feedback, help and about" },
@@ -214,6 +216,7 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
         <BibleCanonControl />
       </>
     );
+  if (id === "notifications") return <DailyPushControl />;
   if (id === "privacy") return <PrivacyControl />;
   if (id === "offline")
     return (

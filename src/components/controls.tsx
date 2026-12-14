@@ -39,6 +39,7 @@ import { pickOneVersion } from "@/lib/mode-versions";
 import { effectiveOpenOn } from "@/lib/simple-home";
 import { openCustomColours } from "./custom-colours";
 import { ACCENT_NAMES, ACCENT_SWATCH, PALETTE_PREVIEW, paletteForcesDark, UI_ACCENTS, UI_PALETTES, type UiAccent, type UiPalette } from "@/lib/palette";
+import { disableDailyPush } from "@/lib/push";
 
 /** An on/off switch (a sliding pill), used for the yes/no settings. */
 export function Switch({ checked, onChange, label, hint }: { checked: boolean; onChange: (on: boolean) => void; label: React.ReactNode; hint?: React.ReactNode }) {
@@ -683,12 +684,15 @@ export function PrivacyControl({ heading = false }: { heading?: boolean }) {
       {heading && <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Privacy</h3>}
       <Switch
         checked={privateMode}
-        onChange={(on) => updateSettings({ privateMode: on })}
+        onChange={(on) => {
+          updateSettings({ privateMode: on });
+          if (on) disableDailyPush().catch(() => {}); // the daily verse notification stops too (push.ts)
+        }}
         label="Private mode: nothing leaves this device"
-        hint="Turns off the helper (Ask), the feedback form (you get our email address instead), the anonymous reading counts, sync and study groups. Reading, listening, notes and downloads all keep working."
+        hint="Turns off the helper (Ask), the feedback form (you get our email address instead), the anonymous reading counts, sync, study groups and the daily verse notification. Reading, listening, notes and downloads all keep working."
       />
       <p className="text-xs text-faint">
-        Even with it off, nothing is collected unless you send it: a feedback report or a question to the helper. No account, no ads, no tracking.
+        Even with it off, nothing is collected unless you send it: a feedback report, a question to the helper, or turning on the daily verse notification. No account, no ads, no tracking.
       </p>
     </div>
   );
