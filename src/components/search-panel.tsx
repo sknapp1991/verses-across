@@ -5,10 +5,12 @@
  * when it is expanded, from the same cached book files the reader uses.
  */
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { findJump } from "@/lib/ref-jump";
 import { chosenFirst } from "@/lib/my-scriptures";
 import { useMyScriptures } from "./my-scriptures";
 import { Fragment, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
-import { catalog, DEFAULT_VERSIONS, findBook, getVersion, readHref, type BookEntry } from "@/lib/catalog";
+import { catalog, chapterTitle, DEFAULT_VERSIONS, findBook, getVersion, readHref, type BookEntry } from "@/lib/catalog";
 import { searchLibrary, type LibraryResult } from "@/lib/library-search";
 import { sideOfWork } from "@/lib/side";
 import { fetchBook, type BookFile } from "@/lib/chapter-store";
@@ -167,6 +169,17 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
   const chosen = useMyScriptures();
   const tree = useMemo(() => (result ? chosenFirst(groupHits(everywhere ? null : work, result.hits), chosen, (r) => r.id) : []), [result, work, everywhere, chosen]);
   const total = result?.hits.length ?? 0;
+  // "John 3:16" typed here is a place, not a word: offer to go there, above the word results below.
+  const router = useRouter();
+  const anyJump = findJump(query, ref.work);
+  const jump = anyJump && (everywhere || sideOfWork(anyJump.hit.item.work!) === sideOfWork(ref.work)) ? anyJump : null;
+  const jumpHref = jump
+    ? readHref(
+        { work: jump.hit.item.work!, book: jump.hit.item.id, chapter: jump.chapter },
+        jump.hit.item.work === ref.work ? readerVersions : (DEFAULT_VERSIONS[jump.hit.item.work!] ?? []),
+        jump.verse,
+      )
+    : "";
   const showSuggestions = suggestions.length > 0 && !(suggestions.length === 1 && suggestions[0].word === lastWord.toLowerCase());
 
   return (
@@ -182,8 +195,15 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
               type="search"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Search words, e.g. darkness or dark*"
-              enterKeyHint="search"
+              onKeyDown={(e) => {
+                // Enter takes the first "Go to" row (word results update as you type anyway)
+                if (e.key !== "Enter" || !jump || e.nativeEvent.isComposing) return;
+                e.preventDefault();
+                router.push(jumpHref);
+                onNavigate?.();
+              }}
+              placeholder="Word, theme or verse (John 3:16)"
+              enterKeyHint={jump ? "go" : "search"}
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
@@ -261,6 +281,17 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
           </div>
         )}
         </div>
+        )}
+
+        {jump && (
+          <Link
+            href={jumpHref}
+            onClick={onNavigate}
+            className="mx-1 mb-2 flex min-h-11 items-center rounded-lg bg-accent-soft px-3 font-medium text-accent"
+          >
+            Go to {chapterTitle(jump.hit.item, jump.chapter)}
+            {jump.verse ? `:${jump.verse}` : ""}
+          </Link>
         )}
 
         {libMode ? (

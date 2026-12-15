@@ -153,12 +153,7 @@ function Body({ section }: { section: string }) {
                 <ThemeToggle />
               </div>
             </div>
-            <div className="space-y-1">
-              <h4 className="text-xs font-semibold uppercase tracking-wide text-faint">
-                Layout
-              </h4>
-              <ViewToggle full />
-            </div>
+            <ViewToggle full heading />
             {/* the width right under the layout, as in the Aa panel (hub 814f3560) */}
             <WidthControl />
             <TypographyControls />

@@ -35,6 +35,7 @@ import { DiffMark } from "./diff-mark";
 import { StudiedBox } from "./studied-box";
 import { FloatingNav } from "./floating-nav";
 import { TapModesButton } from "./tap-modes";
+import { useMode } from "@/lib/mode";
 import { showXref, XrefPanel } from "./xref-panel";
 import { wordAt } from "./use-gestures";
 import { chapterMarks, getItem, highlightBg, setHighlight, toggle, useStudy } from "@/lib/study";
@@ -1106,7 +1107,10 @@ function ColumnView({
   const { colWidth, stackWidth } = useSettings();
   const wideScreen = useMediaQuery(WIDE_QUERY, true);
   // (one version: the Reading width slider sets it, exactly, centred; Auto fills the page. Hub ad620ded.)
-  const fixedSingle = n === 1 && stackWidth != null && wideScreen;
+  // Simple mode, one version (UX study, Dec 15): a comfortable reading width, centred, whatever the screen.
+  const { simple } = useMode();
+  const simpleSingle = simple && n === 1 && wideScreen;
+  const fixedSingle = simpleSingle || (n === 1 && stackWidth != null && wideScreen);
   // Several versions with a chosen width (computer): each column is exactly that wide, centred, so the slider can
   // make them narrower than the page as well as wider (ticket 19916b22); "Auto" fills the page as before.
   const fixedMulti = n > 1 && colWidth != null && wideScreen;
@@ -1122,7 +1126,9 @@ function ColumnView({
       style={{
         // "safe": wider than the screen (3 wide columns), start at the left edge instead of spilling off both sides
         justifyContent: fixedSingle || fixedMulti ? "safe center" : undefined,
-        gridTemplateColumns: fixedSingle
+        gridTemplateColumns: simpleSingle
+          ? "minmax(0, min(100%, 46rem))"
+          : fixedSingle
           ? "minmax(0, min(100%, var(--stackw)))"
           : fixedMulti
             ? `repeat(${n}, var(--colmin))`

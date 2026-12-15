@@ -409,8 +409,8 @@ check("accordion: never more than one open", (() => {
 /* ---- the menu rows and the Settings sections ---- */
 check("menu rows, no group", menuRows(false), ["home", "study", "plans", "settings", "more"]);
 check("menu rows, in a group", menuRows(true), ["home", "study", "plans", "group", "settings", "more"]);
-check("Settings in Simple", settingsSections(true, false), ["reading", "mode", "scriptures", "privacy", "about"]);
-check("Settings in Advanced", settingsSections(false, false), ["reading", "display", "versions", "mode", "scriptures", "privacy", "offline", "about"]);
+check("Settings in Simple", settingsSections(true, false), ["reading", "mode", "scriptures", "notifications", "privacy", "about"]);
+check("Settings in Advanced", settingsSections(false, false), ["reading", "display", "versions", "mode", "scriptures", "notifications", "privacy", "offline", "about"]);
 check("Settings on Library Across: no My scriptures", settingsSections(true, true).includes("scriptures") || settingsSections(false, true).includes("scriptures"), false);
 check("Simple's sections are all in Advanced", settingsSections(true, false).every((x) => settingsSections(false, false).includes(x)), true);
 

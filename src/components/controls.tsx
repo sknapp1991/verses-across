@@ -78,13 +78,21 @@ export function Switch({ checked, onChange, label, hint }: { checked: boolean; o
   );
 }
 
-export function ViewToggle({ full = false, compact = false }: { full?: boolean; compact?: boolean }) {
+/** True when the reader shows one version (always in Simple): columns, stacking and column width do nothing then. */
+function useOneVersion() {
+  return useReaderState().versions.length <= 1;
+}
+
+/** (`heading`: a "Layout" title above it, which goes with it when there is nothing to choose) */
+export function ViewToggle({ full = false, compact = false, heading = false }: { full?: boolean; compact?: boolean; heading?: boolean }) {
   const view = useViewMode();
+  const one = useOneVersion();
+  if (one) return null; // (UX study, Dec 15: Columns / Stacked with one version just confused readers)
   const opts = [
     { id: "column" as const, label: "Columns", Icon: ColumnsIcon },
     { id: "stacked" as const, label: "Stacked", Icon: RowsIcon },
   ];
-  return (
+  const group = (
     <div role="group" aria-label="Layout" className={`flex rounded-lg border border-line bg-raised p-0.5 ${full ? "w-full" : ""}`}>
       {opts.map(({ id, label, Icon }) => (
         <button
@@ -103,6 +111,14 @@ export function ViewToggle({ full = false, compact = false }: { full?: boolean; 
         </button>
       ))}
     </div>
+  );
+  return heading ? (
+    <div className="space-y-2">
+      <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Layout</h3>
+      {group}
+    </div>
+  ) : (
+    group
   );
 }
 
@@ -706,6 +722,7 @@ export function WidthControl() {
   // One version in Column view on a computer: its one column is a reading width, like Stacked (my brother's ticket
   // ad620ded: the column slider did nothing there, the single column being at least 44rem wide)
   const { versions } = useReaderState();
+  const { simple } = useMode();
   const wideScreen = useMediaQuery(WIDE_QUERY, true);
   const single = view === "column" && versions.length === 1 && wideScreen && !landscape;
   const column = view === "column" && !single;
@@ -759,6 +776,8 @@ export function WidthControl() {
     if (on) document.documentElement.dataset.peek = "1";
     else delete document.documentElement.dataset.peek;
   };
+  // Simple mode with its one version: the reading width is fixed (reader.tsx ColumnView), nothing to set.
+  if (simple && versions.length <= 1) return null;
   return (
     <div className="peek-keep space-y-1">
       <div className="flex items-center justify-between">
@@ -895,6 +914,9 @@ const AlignGlyph = ({ id }: { id: TextAlign }) => {
 /** Reading toolbar: column width (Column view) or reading width (Stacked view). */
 export function WidthButton() {
   const column = useViewMode() === "column";
+  const { simple } = useMode();
+  const one = useOneVersion();
+  if (simple && one) return null;
   return (
     <ToolPopover label={column ? "Column width" : "Reading width"} title={column ? "Column width" : "Reading width"} text="Width" icon={<WidthIcon width={18} height={18} />}>
       <WidthControl />
@@ -1031,10 +1053,7 @@ export function TextMenuButton() {
 export function TextSettingsButton() {
   return (
     <ToolPopover label="Text settings" title="Columns or stacked, width, alignment, size and colours" wide icon={<span aria-hidden className="font-serif text-base font-semibold leading-none">Aa</span>}>
-      <div className="space-y-2">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Layout</h3>
-        <ViewToggle full />
-      </div>
+      <ViewToggle full heading />
       {/* the width right under the layout (columns or stacked): like things together (hub 814f3560) */}
       <WidthControl />
       {/* the whole app's zoom, above Text size, as in the phone's More sheet (hub ba7299ae) */}
@@ -1067,6 +1086,8 @@ export function ColoursButton() {
 /** Colour each language's text; each colour can be changed. */
 export function LanguageColors() {
   const s = useSettings();
+  const one = useOneVersion();
+  if (one) return null; // (colours tell columns apart: nothing to tell apart with one version)
   return (
     <div className="space-y-2">
       <Switch
@@ -1161,6 +1182,10 @@ function SelectedVersionColors() {
   );
 }
 
+/** Greek and Hebrew texts are the originals: the choosers list them first, as one group (UX study, Dec 15). */
+const ORIGINAL_LANGS = ["el", "he"];
+const ORIGINALS_TITLE = "Original languages (Greek, Hebrew)";
+
 /** Choose which versions/languages appear as columns. Used in the desktop popover and the mobile sheet. */
 export function VersionChooser() {
   return useMode().simple ? <OneVersionChooser /> : <FullVersionChooser />;
@@ -1174,33 +1199,39 @@ function OneVersionChooser() {
   const { ref, versions, allVersions, setVersions } = useReaderState();
   const all = versionsForWork(ref.work);
   const current = versions[0];
+  const originals = all.filter((v) => ORIGINAL_LANGS.includes(v.language));
+  const row = (v: (typeof all)[number]) => {
+    const on = v.id === current;
+    return (
+      <button
+        key={v.id}
+        type="button"
+        role="radio"
+        aria-checked={on}
+        onClick={() => !on && setVersions(pickOneVersion(allVersions, v.id))}
+        className={`flex min-h-12 w-full items-center gap-3 rounded-lg px-2 text-left hover:bg-raised ${on ? "bg-accent-soft" : ""}`}
+      >
+        <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${on ? "border-accent bg-accent text-accent-ink" : "border-faint"}`}>
+          {on && <CheckIcon width={12} height={12} strokeWidth={3} />}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="font-medium">{v.abbr}</span> <span className="text-muted">— {v.name}</span>
+        </span>
+      </button>
+    );
+  };
   return (
     <div className="space-y-1" role="radiogroup" aria-label="Version">
-      {LANGUAGES.filter((lang) => all.some((v) => v.language === lang.code)).map((lang) => (
+      {originals.length > 0 && (
+        <section aria-label={ORIGINALS_TITLE}>
+          <h3 className="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-faint">{ORIGINALS_TITLE}</h3>
+          {originals.map(row)}
+        </section>
+      )}
+      {LANGUAGES.filter((lang) => !ORIGINAL_LANGS.includes(lang.code) && all.some((v) => v.language === lang.code)).map((lang) => (
         <section key={lang.code} aria-label={lang.name}>
           <h3 className="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-faint">{lang.name}</h3>
-          {all
-            .filter((v) => v.language === lang.code)
-            .map((v) => {
-              const on = v.id === current;
-              return (
-                <button
-                  key={v.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={on}
-                  onClick={() => !on && setVersions(pickOneVersion(allVersions, v.id))}
-                  className={`flex min-h-12 w-full items-center gap-3 rounded-lg px-2 text-left hover:bg-raised ${on ? "bg-accent-soft" : ""}`}
-                >
-                  <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${on ? "border-accent bg-accent text-accent-ink" : "border-faint"}`}>
-                    {on && <CheckIcon width={12} height={12} strokeWidth={3} />}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="font-medium">{v.abbr}</span> <span className="text-muted">— {v.name}</span>
-                  </span>
-                </button>
-              );
-            })}
+          {all.filter((v) => v.language === lang.code).map(row)}
         </section>
       ))}
       <p className="px-2 pt-2 text-xs text-faint">Simple mode shows one version. Advanced mode puts several side by side.</p>
@@ -1535,7 +1566,17 @@ function FullVersionChooser() {
     <div className="space-y-4">
       <OrderList versions={versions} setVersions={setVersions} />
       {/* Languages this book has, together at the top; the rest fold into one "coming soon" line (ticket 8ff7bbd1). */}
-      {LANGUAGES.filter((lang) => all.some((v) => v.language === lang.code)).map((lang) => {
+      {all.some((v) => ORIGINAL_LANGS.includes(v.language)) && (
+        <section aria-label={ORIGINALS_TITLE}>
+          <h3 className="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-faint">{ORIGINALS_TITLE}</h3>
+          {all
+            .filter((v) => ORIGINAL_LANGS.includes(v.language))
+            .map((v) => (
+              <VersionRow key={v.id} v={v} checked={selected.has(v.id)} onChange={(c) => toggle(v.id, c)} disableUncheck={lastOne} />
+            ))}
+        </section>
+      )}
+      {LANGUAGES.filter((lang) => !ORIGINAL_LANGS.includes(lang.code) && all.some((v) => v.language === lang.code)).map((lang) => {
         const vs = all.filter((v) => v.language === lang.code);
         const isBase = lang.code === "en";
         return (

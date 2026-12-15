@@ -14,7 +14,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { openAi, useAiChat } from "@/lib/ai-chat";
 import { usePrivate } from "@/lib/privacy";
-import { openPanel, openSettings } from "@/lib/ui-store";
+import { getUi, openPanel, openSettings } from "@/lib/ui-store";
 import { openDownloads } from "./downloads-dialog";
 import { BookIcon, ColumnsIcon, GearIcon, HeadphonesIcon, LanguagesIcon, LibraryIcon, SparkIcon, StarIcon, TrophyIcon } from "./icons";
 import { Modal } from "./modal";
@@ -211,17 +211,21 @@ const ALL_STEPS: Step[] = [
   },
 ];
 
-/** Opens the tour once for a first-time visitor, a few seconds after the first chapter appears. */
+/** Opens the tour once for a first-time visitor, ten seconds after Home appears. */
 function useAutoOpen() {
   useEffect(() => {
     if (get(KEY) || get(TIPS) || get("gs:settings:v1")) return; // returning reader, or already shown
     // Simple mode (Skylar, Dec 1: "keep popups to a minimum"): never by itself; Home has a "Take a 30-second tour" link
     if (isSimple()) return;
+    // Only on Home (UX study, Dec 15: it popped up over a reading panel on a chapter page), and not in the first
+    // moments of the visit: ten seconds, then only if nothing else is open.
     const t = setTimeout(() => {
-      // Not over anything else, and not while the person is typing or using a menu.
-      const busy = document.querySelector("dialog[open], [role=dialog]") || (document.activeElement && document.activeElement !== document.body);
+      if (window.location.pathname !== "/") return;
+      const ui = getUi();
+      const panelOpen = !!ui.panel || ui.tabs.length > 0 || ui.sheet !== null || !!ui.menu || ui.settingsSection !== null;
+      const busy = panelOpen || document.querySelector("dialog[open], [role=dialog]") || (document.activeElement && document.activeElement !== document.body);
       if (!busy) openTour();
-    }, 4000);
+    }, 10000);
     return () => clearTimeout(t);
   }, []);
 }

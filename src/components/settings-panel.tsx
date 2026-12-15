@@ -14,7 +14,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { SITE_SIDE } from "@/lib/site";
 import { useMode } from "@/lib/mode";
-import { closePanel, useUi } from "@/lib/ui-store";
+import { closePanel, openSheet, useUi } from "@/lib/ui-store";
 import { updateSettings, useSettings } from "@/lib/settings";
 import { settingsSections, type SettingsSection } from "@/lib/my-scriptures";
 import { PanelHeader } from "./panel-header";
@@ -148,6 +148,21 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
   if (id === "reading")
     return (
       <>
+        {/* (UX study, Dec 15: readers looked here for a language setting) */}
+        <p className="rounded-lg bg-raised px-3 py-2 text-xs leading-relaxed text-muted">
+          The app&rsquo;s menus are in English for now. Scripture comes in many languages:{" "}
+          <button
+            type="button"
+            onClick={() => {
+              closePanel("settings");
+              openSheet("versions");
+            }}
+            className="font-medium text-accent underline underline-offset-2"
+          >
+            see Versions &amp; languages
+          </button>
+          .
+        </p>
         <Row label="Text size">
           <FontSizeControl />
         </Row>
@@ -166,10 +181,7 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
   if (id === "display")
     return (
       <>
-        <div className="space-y-1">
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-faint">Layout</h4>
-          <ViewToggle full />
-        </div>
+        <ViewToggle full heading />
         <WidthControl />
         <AlignControl />
         <LevelMarksControl />

@@ -197,6 +197,14 @@ export function InterlinearPanel() {
     };
   }, [w]);
 
+  // A tapped word's card can sit below the fold of a tall word grid: bring it into view (nearest = no jump if it's visible).
+  const card = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!w) return;
+    const id = requestAnimationFrame(() => card.current?.scrollIntoView({ block: "nearest", behavior: "auto" }));
+    return () => cancelAnimationFrame(id);
+  }, [w, lex]);
+
   const entry = r ? findBook(r.work, r.book) : undefined;
   const hebrew = entry?.collection.id === "ot";
   const verseKeys = data?.key === key && data.verses ? Object.keys(data.verses).sort((a, b) => parseInt(a, 10) - parseInt(b, 10)) : [];
@@ -267,7 +275,7 @@ export function InterlinearPanel() {
               ))}
             </ol>
             {w && (
-              <div className="space-y-1.5 rounded-xl border border-line bg-panel px-3 py-2.5" aria-live="polite">
+              <div ref={card} className="scroll-mb-3 space-y-1.5 rounded-xl border border-line bg-panel px-3 py-2.5" aria-live="polite">
                 <p>
                   <span lang={hebrew ? "he" : "grc"} className="text-xl text-ink" style={{ fontFamily: hebrew ? "var(--font-hebrew)" : "var(--font-greek)" }}>
                     {w[0]}
@@ -311,17 +319,23 @@ export function InterlinearPanel() {
           </>
         )}
       </div>
-      <p className="shrink-0 border-t border-line px-3 py-2 text-[11px] leading-snug text-faint">
-        Hebrew (Leningrad Codex) and Greek (the words of the Textus Receptus behind the KJV) adapted from{" "}
-        <a href="https://www.stepbible.org" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-          STEPBible.org
-        </a>{" "}
-        data by Tyndale House, Cambridge (TAHOT, TAGNT, TBESH, TBESG, TEHMC, TEGMC), under{" "}
-        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-          CC BY 4.0
-        </a>
-        ; definitions shortened.
-      </p>
+      {/* One line; the full credit opens on tap (it took a third of a phone sheet) */}
+      <details className="shrink-0 border-t border-line px-3 py-1.5 text-[11px] leading-snug text-faint">
+        <summary className="cursor-pointer list-none">
+          Data: STEPBible.org, Tyndale House, CC BY 4.0 <span className="underline underline-offset-2">Details</span>
+        </summary>
+        <p className="pt-1">
+          Hebrew (Leningrad Codex) and Greek (the words of the Textus Receptus behind the KJV) adapted from{" "}
+          <a href="https://www.stepbible.org" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+            STEPBible.org
+          </a>{" "}
+          data by Tyndale House, Cambridge (TAHOT, TAGNT, TBESH, TBESG, TEHMC, TEGMC), under{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+            CC BY 4.0
+          </a>
+          ; definitions shortened.
+        </p>
+      </details>
     </div>
   );
 }

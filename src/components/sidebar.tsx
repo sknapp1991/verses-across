@@ -3,6 +3,7 @@ import { openTour } from "./tour";
 import { AskHelperButton } from "./ask-helper-button";
 import { findPrompt } from "@/lib/helper-showcase";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { openFeedback } from "@/lib/feedback";
 import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { OTHER_NAME, OTHER_ORIGIN, OTHER_SHORT, SITE_SIDE } from "@/lib/site";
@@ -11,7 +12,7 @@ import { recentChapters } from "@/lib/reading-position";
 import { getSettings, useSettings } from "@/lib/settings";
 import { traditionTag } from "@/lib/palette";
 import { catalog, chapterTitle, DEFAULT_VERSIONS, isLiteratureWork, readHref, type BookRef } from "@/lib/catalog";
-import { findRefs } from "@/lib/refs";
+import { ALL, norm, parseJump, refJump, type Hit } from "@/lib/ref-jump";
 import { DailyVerse } from "./daily-verse";
 import type { CatalogItem, Collection, Religion } from "@/lib/schema";
 import { ArticlesIcon, CalendarIcon, ChevronDown, ChevronRight, CloseIcon, CollapseIcon, ExpandIcon, FlaskIcon, GearIcon, HomeIcon, LibraryIcon, MoreIcon, PinIcon, SearchIcon, UsersIcon } from "./icons";
@@ -31,20 +32,6 @@ import { ShowingLine, useMyScriptures } from "./my-scriptures";
 import { DIRECTORY_NAME, DIRECTORY_PATH } from "@/lib/directory";
 import { countLine, flatLayer, forgetForBook, hasLayers, layerCount, layerGroups, layerId, layerLabel, layerOf, layerOpen, shownCols, soleBook, type Layer, type LayerOverrides } from "@/lib/library-layers";
 import { useCanonOverrides } from "./bible-canon";
-
-const norm = (s: string) =>
-  s
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .trim();
-
-type Hit = { religion: Religion; collection: Collection; item: CatalogItem };
-
-const ALL: Hit[] = catalog.religions
-  .flatMap((religion) => religion.collections.flatMap((collection) => collection.items.map((item) => ({ religion, collection, item }))))
-  // A book on several Literature / Fiction shelves is one search result (its first shelf).
-  .filter((h, i, all) => !h.item.work || all.findIndex((x) => x.item.work === h.item.work && x.item.id === h.item.id) === i);
 
 /** Who wrote (or translated) each work, for the finder: "dante" finds the Divine Comedy, "alcott" Little Women. */
 const AUTHORS = new Map<string, { names: string[]; text: string }>();
@@ -70,31 +57,6 @@ function authorMatch(h: Hit, q: string): string | null {
   return a.names.find((n) => norm(n).includes(q)) ?? null;
 }
 const matches = (h: Hit, q: string) => norm(h.item.name).includes(q) || norm(h.collection.name).includes(q) || (q.length >= 3 && !!authorMatch(h, q));
-
-/** "john 3:16", "1 cor 13", "gen" → a jump target when the book is unambiguous. */
-function parseJump(q: string): { hit: Hit; chapter: number; verse?: string } | null {
-  const m = /^(.+?)\s+(\d+)(?:\s*[:.]\s*(\d+))?$/.exec(q.trim());
-  if (!m) return null;
-  const name = norm(m[1]).replace(/\s+/g, " ");
-  const avail = ALL.filter((h) => h.item.work && h.item.chapters && h.item.status !== "coming-soon");
-  const exact = avail.filter((h) => norm(h.item.name) === name || h.item.id === name.replace(/\s/g, ""));
-  const prefix = avail.filter((h) => norm(h.item.name).startsWith(name));
-  // "joh 3:16" is John, not "John Splendid" on the Fiction shelf: scripture wins a shared prefix.
-  const scripturePrefix = prefix.filter((h) => sideOfWork(h.item.work!) !== "library");
-  const hit = exact[0] ?? (prefix.length === 1 ? prefix[0] : scripturePrefix.length === 1 ? scripturePrefix[0] : undefined);
-  if (!hit) return null;
-  const chapter = Number(m[2]);
-  if (chapter < 1 || chapter > (hit.item.chapters ?? 0)) return null;
-  return { hit, chapter, verse: m[3] };
-}
-
-/** "MN 10", "SN 12.2", "Surah 2:255", "Gita 2.47"… (the reference finder used for AI answers). */
-function refJump(q: string, preferWork: string): { hit: Hit; chapter: number; verse?: string } | null {
-  const r = findRefs(q.trim(), preferWork)[0];
-  if (!r || r.start > 0 || r.end < q.trim().length) return null;
-  const hit = ALL.find((h) => h.item.work === r.ref.work && h.item.id === r.ref.book);
-  return hit ? { hit, chapter: r.ref.chapter, verse: r.verse } : null;
-}
 
 /** A tradition's shelves in order, those with a `section` gathered under it (at the section's first shelf). */
 function sectionsOf(cols: Collection[]): { section?: string; cols: Collection[] }[] {
@@ -306,6 +268,14 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const elsewhere = q && !bothSides ? ALL.filter((h) => LIBRARY_SHELVES.has(h.religion.id) !== (side === "library") && matches(h, q)).length + (anyJump && !jumpHere ? 1 : 0) : 0;
 
   const href = (r: BookRef, verse?: string) => readHref(r, versions, verse);
+  const router = useRouter();
+  // Enter takes the first "Go to" row (the same place the row links to).
+  const enterGo = (e: React.KeyboardEvent) => {
+    if (e.key !== "Enter" || !jump || e.nativeEvent.isComposing) return;
+    e.preventDefault();
+    router.push(href({ work: jump.hit.item.work!, book: jump.hit.item.id, chapter: jump.chapter }, jump.verse));
+    onNavigate?.();
+  };
 
   /** One shelf (collection) of a tradition: its books, or the book itself when it holds just one. */
   const renderCollection = (r: Religion, c: Collection) => {
@@ -468,6 +438,8 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={enterGo}
+            enterKeyHint={jump ? "go" : "search"}
             placeholder={side === "library" ? "Search books or authors" : "Search books, or “John 3:16”"}
             className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-faint md:text-sm [&::-webkit-search-cancel-button]:hidden"
           />
