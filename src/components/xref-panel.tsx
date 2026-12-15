@@ -7,7 +7,7 @@
  * (with Search and My Study); phone: a sheet over the bottom of the reader.
  */
 import Link from "next/link";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { selectXref, useUi } from "@/lib/ui-store";
 import { useReaderState } from "./use-reader-state";
 import { askAboutVerse, sendAi, useAiChat } from "@/lib/ai-chat";
@@ -16,7 +16,7 @@ import { BOOK_SHELVES, catalog, chapterTitle, isLiteratureWork, DEFAULT_VERSIONS
 import { fetchBook } from "@/lib/chapter-store";
 import { loadThemeIndex, loadThemeRefs } from "@/lib/themes";
 import { updateSettings, useMediaQuery, useSettings, WIDE_QUERY } from "@/lib/settings";
-import { CloseIcon, SparkIcon } from "./icons";
+import { ChevronDown, CloseIcon, SparkIcon } from "./icons";
 import { modeButtonClass } from "./highlight-mode";
 import { PanelHeader } from "./panel-header";
 import { setBackChip } from "@/lib/back-chip";
@@ -40,10 +40,27 @@ export function showXref(r: Sel) {
   const has = selected.some((x) => x.verse === r.verse);
   emit(has ? selected.filter((x) => x.verse !== r.verse) : [...selected, r].sort((a, b) => parseInt(a.verse, 10) - parseInt(b.verse, 10)));
 }
+// ── the phone sheet's two resting places: PEEK (just the title bar, low) and OPEN (the list) ──
+type Snap = "peek" | "open";
+const PEEK_H = 60; // px of title bar showing in PEEK (above the safe area)
+const RAISE_PX = 112; // the sheet's lift while read-along is open (bottom-28)
+let snapState: Snap = "peek";
+const snapSubs = new Set<() => void>();
+const subSnap = (l: () => void) => {
+  snapSubs.add(l);
+  return () => void snapSubs.delete(l);
+};
+function setSnap(next: Snap) {
+  snapState = next;
+  snapSubs.forEach((l) => l());
+}
+/** Back to the low bar (after jumping to a related verse, so the target verse is visible). */
+export const peekXref = () => setSnap("peek");
 /** "Related verses" in a verse's menu: turn the panel on and show this one verse's matches (not a tap-to-toggle). */
 export function openRelated(r: Sel) {
   updateSettings({ xrefMode: true, wordMode: false, highlightMode: false });
   selectXref(true);
+  setSnap("open"); // asked for outright: show the list
   emit([r]);
 }
 /**
@@ -100,6 +117,7 @@ export function XrefToggle({ full = false, tile = false, onToggle }: { full?: bo
         }
         updateSettings({ xrefMode: true, wordMode: false, highlightMode: false });
         selectXref(true);
+        setSnap("peek"); // phone: starts as the low bar so the book stays in view
         onToggle?.(true);
       }}
       title="Cross references: tap a verse to see similar verses (in this religion or others)"
@@ -156,10 +174,15 @@ function useVerseText(h: Hit | null) {
 export function XrefPanel({ bookRef, versions, raised }: { bookRef: BookRef; versions: string[]; raised: boolean }) {
   const settings = useSettings();
   const wide = useMediaQuery(WIDE_QUERY, true);
-  const [sheetH, setSheetH] = useState<number | null>(null);
+  const reduce = useMediaQuery("(prefers-reduced-motion: reduce)", false);
+  const snap = useSyncExternalStore(subSnap, () => snapState, () => "peek" as Snap);
+  const [off, setOff] = useState<number | null>(null); // px from the open position while a finger drags
+  const [pulse, setPulse] = useState(false);
+  const el = useRef<HTMLElement>(null);
   const all = useXrefSelection();
   const sel = all.filter((x) => x.work === bookRef.work && x.book === bookRef.book && x.chapter === bookRef.chapter);
   const key = sel.map((x) => x.verse).join(",");
+  const shown = settings.xrefMode && !wide;
 
   // Keep the chosen verses marked in the text.
   useEffect(() => {
@@ -171,47 +194,133 @@ export function XrefPanel({ bookRef, versions, raised }: { bookRef: BookRef; ver
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, settings.xrefMode, bookRef.work, bookRef.book, bookRef.chapter]);
 
-  if (!settings.xrefMode || wide) return null;
-  return (
-    <section
-      aria-label="Cross references"
-      data-no-swipe
-      style={sheetH ? { height: sheetH } : undefined}
-      // Phone: drag the title bar (or the handle above it) up or down, like the other sheets (my brother's ticket
-      // 59e0d9fe: only a thin top edge moved this one); drag it right down to close.
-      onPointerDown={(e) => {
-        const t = e.target as HTMLElement;
-        const top = e.clientY - e.currentTarget.getBoundingClientRect().top;
-        if (!(t.closest("header") || top < 28) || t.closest("button, a, input, select, textarea")) return;
-        const startY = e.clientY;
-        const startH = sheetH ?? window.innerHeight * 0.55;
-        let last = startH;
-        const onMove = (ev: PointerEvent) => {
-          last = Math.min(window.innerHeight - 40, Math.max(window.innerHeight * 0.12, startH - (ev.clientY - startY)));
-          setSheetH(last);
-        };
+  // Docked: the sheet's settled top (data-top, for the reader's jump logic: the transform is mid-animation right
+  // after a tap) and the room the reader leaves under its last verse (--xref-dock).
+  useLayoutEffect(() => {
+    const n = el.current;
+    const root = document.documentElement;
+    if (!shown || !n) return void root.style.removeProperty("--xref-dock");
+    const pad = parseFloat(getComputedStyle(n).paddingBottom) || 0;
+    const lift = raised ? RAISE_PX : 0;
+    const visible = snap === "peek" ? PEEK_H + pad : n.offsetHeight;
+    n.dataset.top = String(window.innerHeight - lift - visible);
+    root.style.setProperty("--xref-dock", `${visible + lift}px`);
+    return () => void root.style.removeProperty("--xref-dock");
+  }, [shown, snap, raised]);
+
+  // Tapping another verse while docked low: a short ring on the bar instead of opening the sheet.
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) return void (first.current = false);
+    if (snapState !== "peek" || !key) return;
+    setPulse(true);
+    const t = setTimeout(() => setPulse(false), 700);
+    return () => clearTimeout(t);
+  }, [key]);
+
+  // Dragging: the title bar / handle (pointer), or the list itself when it is scrolled to the top and pulled down (touch).
+  useEffect(() => {
+    const n = el.current;
+    if (!shown || !n) return;
+    const travel = () => n.offsetHeight - PEEK_H - (parseFloat(getComputedStyle(n).paddingBottom) || 0);
+    const settle = (from: Snap, dy: number, t: number) => {
+      const fromOff = from === "peek" ? t : 0;
+      const now = Math.min(t, Math.max(0, fromOff + dy));
+      setOff(null);
+      // a clear flick wins; otherwise whichever end is nearer
+      setSnap(Math.abs(dy) > 40 ? (dy < 0 ? "open" : "peek") : now < t / 2 ? "open" : "peek");
+    };
+    const run = (startY: number, onMoveSrc: (f: (y: number) => void, end: () => void) => void) => {
+      const from = snapState;
+      const t = travel();
+      let dy = 0;
+      onMoveSrc(
+        (y) => {
+          dy = y - startY;
+          setOff(Math.min(t, Math.max(0, (from === "peek" ? t : 0) + dy)));
+        },
+        () => (Math.abs(dy) < 6 ? (setOff(null), from === "peek" && setSnap("open")) : settle(from, dy, t)),
+      );
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      const t = e.target as HTMLElement;
+      const top = e.clientY - n.getBoundingClientRect().top;
+      if (!(t.closest("header") || top < 28) || t.closest("button, a, input, select, textarea")) return;
+      run(e.clientY, (move, end) => {
+        const onMove = (ev: PointerEvent) => move(ev.clientY);
         const onUp = () => {
           window.removeEventListener("pointermove", onMove);
           window.removeEventListener("pointerup", onUp);
           window.removeEventListener("pointercancel", onUp);
-          if (last < window.innerHeight * 0.22) {
-            setSheetH(null);
-            closeXref(); // dragged right down: close, as the other sheets do
-          }
+          end();
         };
         window.addEventListener("pointermove", onMove);
         window.addEventListener("pointerup", onUp);
         window.addEventListener("pointercancel", onUp);
+      });
+    };
+    // The list scrolls natively; only a pull down from its very top turns into a drag (non-passive so it can stop the scroll).
+    let list: { y: number; el: HTMLElement; on: boolean } | null = null;
+    let listMove: ((y: number) => void) | null = null;
+    let listEnd: (() => void) | null = null;
+    const onTouchStart = (e: TouchEvent) => {
+      const l = (e.target as HTMLElement).closest<HTMLElement>("[data-xref-list]");
+      list = snapState === "open" && l && l.scrollTop <= 0 ? { y: e.touches[0].clientY, el: l, on: false } : null;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (!list) return;
+      const y = e.touches[0].clientY;
+      if (!list.on) {
+        if (y - list.y < 10 || list.el.scrollTop > 0) return;
+        list.on = true;
+        run(y, (m, end) => ((listMove = m), (listEnd = end)));
+      }
+      e.preventDefault();
+      listMove?.(y);
+    };
+    const onTouchEnd = () => {
+      if (list?.on) listEnd?.();
+      list = null;
+    };
+    n.addEventListener("pointerdown", onPointerDown);
+    n.addEventListener("touchstart", onTouchStart, { passive: true });
+    n.addEventListener("touchmove", onTouchMove, { passive: false });
+    n.addEventListener("touchend", onTouchEnd);
+    n.addEventListener("touchcancel", onTouchEnd);
+    return () => {
+      n.removeEventListener("pointerdown", onPointerDown);
+      n.removeEventListener("touchstart", onTouchStart);
+      n.removeEventListener("touchmove", onTouchMove);
+      n.removeEventListener("touchend", onTouchEnd);
+      n.removeEventListener("touchcancel", onTouchEnd);
+    };
+  }, [shown]);
+
+  if (!shown) return null;
+  const peek = snap === "peek";
+  return (
+    <section
+      ref={el}
+      aria-label="Cross references"
+      data-no-swipe
+      data-snap={snap}
+      // Phone: a docked sheet with two resting places (my brother's/Skylar's ask, Dec 15): PEEK = just the title bar
+      // low on the screen so the book stays in view while verses are tapped; OPEN = the full list. Drag the bar or
+      // handle (or pull the list down from its top) to move between them; only the X closes it.
+      style={{
+        transform:
+          off !== null ? `translateY(${off}px)` : peek ? `translateY(calc(100% - ${PEEK_H}px - env(safe-area-inset-bottom)))` : "translateY(0)",
+        transition: off !== null || reduce ? "none" : "transform 0.22s ease-out",
       }}
-      className={`fixed inset-x-0 z-30 flex h-[55dvh] flex-col overflow-hidden rounded-t-2xl border border-line bg-panel pb-[env(safe-area-inset-bottom)] shadow-2xl [&_header]:cursor-ns-resize [&_header]:touch-none [&_header]:select-none ${
-        raised ? "bottom-28" : "bottom-0"
-      }`}
+      className={`fixed inset-x-0 z-30 flex h-[68dvh] flex-col overflow-hidden rounded-t-2xl border bg-panel pb-[env(safe-area-inset-bottom)] shadow-2xl will-change-transform [&_header]:cursor-ns-resize [&_header]:touch-none [&_header]:select-none ${
+        pulse ? "border-accent" : "border-line"
+      } ${raised ? "bottom-28" : "bottom-0"}`}
     >
       {/* the handle: a bigger grip at the top edge */}
       <div aria-hidden className="absolute inset-x-0 top-0 z-10 flex h-6 cursor-ns-resize touch-none justify-center">
         <span className="mt-1.5 h-1.5 w-12 rounded-full bg-faint/60" />
       </div>
-      <XrefBody bookRef={bookRef} versions={versions} phone />
+      <XrefBody bookRef={bookRef} versions={versions} phone peek={peek} onToggle={() => setSnap(peek ? "open" : "peek")} />
     </section>
   );
 }
@@ -226,9 +335,10 @@ export function XrefDockPanel() {
 export function closeXref() {
   updateSettings({ xrefMode: false });
   selectXref(false);
+  setSnap("peek");
 }
 
-function XrefBody({ bookRef, versions, phone = false }: { bookRef: BookRef; versions: string[]; phone?: boolean }) {
+function XrefBody({ bookRef, versions, phone = false, peek = false, onToggle }: { bookRef: BookRef; versions: string[]; phone?: boolean; peek?: boolean; onToggle?: () => void }) {
   const settings = useSettings();
   const ai = useAiChat();
   const all = useXrefSelection();
@@ -321,6 +431,7 @@ function XrefBody({ bookRef, versions, phone = false }: { bookRef: BookRef; vers
         Show more ({total - shown} more)
       </button>
     ) : null;
+  const matches = groups.reduce((n, g) => n + g.total, 0);
   const otherSide = pageSide === "library" ? "Scriptures" : "Library";
   const otherSwitch = (
     <label className="-mx-3 flex min-h-10 items-center gap-2 border-b border-line px-3 text-xs text-muted">
@@ -353,8 +464,22 @@ function XrefBody({ bookRef, versions, phone = false }: { bookRef: BookRef; vers
     <div className="flex h-full min-h-0 flex-col">
       <PanelHeader
         icon={<XrefIcon />}
-        title="Cross references"
-        extra={verse ? selectionLabel(sel) : undefined}
+        // Phone, low bar: "Related verses · John 3:16 · 6 matches", or a prompt until a verse is tapped.
+        title={peek ? (verse ? "Related verses" : "Tap a verse to see related verses") : "Cross references"}
+        extra={verse ? (peek && hits ? `${selectionLabel(sel)} · ${matches} ${matches === 1 ? "match" : "matches"}` : selectionLabel(sel)) : undefined}
+        action={
+          phone && onToggle ? (
+            <button
+              type="button"
+              onClick={onToggle}
+              aria-label={peek ? "Show related verses" : "Lower to the bottom bar"}
+              aria-expanded={!peek}
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-accent/10 hover:text-ink"
+            >
+              <ChevronDown width={20} height={20} className={peek ? "rotate-180" : ""} />
+            </button>
+          ) : undefined
+        }
         onClose={closeXref}
         closeLabel="Close cross references"
         className={phone ? "pt-3" : ""}
@@ -382,7 +507,7 @@ function XrefBody({ bookRef, versions, phone = false }: { bookRef: BookRef; vers
         </div>
       )}
       {sel.length > 0 && <ThemeChips refs={sel.map((x) => `${x.work}/${x.book}/${x.chapter}:${x.verse}`)} />}
-      <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-3 py-2 text-sm">
+      <div data-xref-list className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-3 py-2 text-sm">
         {/* Which religions to look in: one line until opened (the full list of 20 would fill a phone's sheet).
             A book of literature always looks in every scripture, so it has none. */}
         {book ? (
@@ -521,7 +646,11 @@ function HitRow({ h, versions, from }: { h: Hit; versions?: string[]; from: stri
         <Link
           href={readHref(h, versions, h.v)}
           scroll={false}
-          onClick={() => from && setBackChip(from, `${h.work}/${h.book}/${h.chapter}`)}
+          onClick={() => {
+            if (!from) return;
+            setBackChip(from, `${h.work}/${h.book}/${h.chapter}`);
+            peekXref(); // the sheet drops to its low bar so the verse jumped to is in view
+          }}
           className="font-medium text-accent underline decoration-accent/40 underline-offset-2">
           {label(h)}
         </Link>

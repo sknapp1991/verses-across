@@ -611,7 +611,8 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
       const sheet = document.querySelector<HTMLElement>('section[aria-label="Cross references"]');
       const sc = scroller.current;
       if (sheet && sc) {
-        const room = sheet.getBoundingClientRect().top - sc.getBoundingClientRect().top;
+        // (data-top = where the sheet settles; its own rect is mid-animation just after it drops to the low bar)
+        const room = (Number(sheet.dataset.top) || sheet.getBoundingClientRect().top) - sc.getBoundingClientRect().top;
         if (room > 120) sc.scrollTop += el.getBoundingClientRect().top - sc.getBoundingClientRect().top - Math.min(room * 0.3, 140);
       }
       document.querySelectorAll(".is-target").forEach((n) => n.classList.remove("is-target"));
@@ -766,6 +767,8 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
         />
       )}
       {flow && next && <ReadAlongSpacer ra={ra} />}
+      {/* room for the docked cross references sheet (phone), so the last verses scroll above it */}
+      <div aria-hidden style={{ height: "var(--xref-dock, 0px)" }} />
       </div>
     </div>
     </div>
