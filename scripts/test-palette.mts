@@ -9,6 +9,7 @@
  *  - the one-time "choose your colours" card: who (only readers from before palettes, once) and when (Home or a
  *    chapter's end, never elsewhere)
  *  - the tradition hues: every catalog tradition has a tag and a hue, and globals.css maps the same hues
+ *  - Dec 15: Olive Umber and Seashell added (seven presets; the Settings row is MAIN_PALETTES, six, with no Classic)
  *  - Dec 2: five looks (Sepia and Night added; Night is always dark, in the pre-paint script and in themeIsDark), every
  *    look has its CSS blocks, Night has no pure white, Classic's blocks are byte-for-byte as they were, the generated
  *    tokens are up to date with scripts/build-palettes.mts, and the Accent (startAccent, its pre-paint copy,
@@ -30,6 +31,7 @@ import {
   startAccent,
   startAccentJs,
   startPalette,
+  MAIN_PALETTES,
   startPaletteJs,
   TRADITIONS,
   UI_ACCENTS,
@@ -98,7 +100,7 @@ check("saved null: classic", startPalette({ uiPalette: null }), "classic");
 /* ---------- the pre-paint copy agrees ---------- */
 const js = (raw: string | null) => new Function("r", "s", `return ${startPaletteJs("r", "s")};`)(raw, JSON.parse(raw || "{}")) as string;
 const okPicksJson = JSON.stringify(okPicks);
-const raws: (string | null)[] = [null, "{}", '{"uiPalette":"custom"}', '{"uiPalette":"custom","customTokens":{"light":{},"dark":{}}}', `{"uiPalette":"custom","customTokens":{"light":{},"dark":{}},"customPalette":${okPicksJson}}`, `{"uiPalette":"custom","customTokens":{"light":{},"dark":{}},"customPalette":{"light":${JSON.stringify(okPicks.light)},"dark":{"paper":"#000"}}}`, `{"uiPalette":"custom","customTokens":{"light":{},"dark":{}},"customPalette":{"light":${JSON.stringify(okPicks.light)},"dark":"x"}}`, `{"uiPalette":"custom","customTokens":{"light":{},"dark":{}},"customPalette":{"light":${JSON.stringify(okPicks.light)},"dark":{"paper":1,"ink":"#000000","accent":"#000000","panel":"#000000","glow":"#000000"}}}`, '{"uiPalette":"custom","customTokens":{"light":"x","dark":{}}}', '{"uiPalette":"custom","customTokens":null}', '{"theme":"dark"}', '{"uiPalette":"warm"}', '{"uiPalette":"calm"}', '{"uiPalette":"classic"}', '{"uiPalette":"sepia"}', '{"uiPalette":"night"}', '{"uiPalette":"neon"}', '{"uiPalette":3}', '{"uiPalette":"indexOf"}', '{"uiMode":"simple","tabs":[]}'];
+const raws: (string | null)[] = [null, "{}", '{"uiPalette":"custom"}', '{"uiPalette":"custom","customTokens":{"light":{},"dark":{}}}', `{"uiPalette":"custom","customTokens":{"light":{},"dark":{}},"customPalette":${okPicksJson}}`, `{"uiPalette":"custom","customTokens":{"light":{},"dark":{}},"customPalette":{"light":${JSON.stringify(okPicks.light)},"dark":{"paper":"#000"}}}`, `{"uiPalette":"custom","customTokens":{"light":{},"dark":{}},"customPalette":{"light":${JSON.stringify(okPicks.light)},"dark":"x"}}`, `{"uiPalette":"custom","customTokens":{"light":{},"dark":{}},"customPalette":{"light":${JSON.stringify(okPicks.light)},"dark":{"paper":1,"ink":"#000000","accent":"#000000","panel":"#000000","glow":"#000000"}}}`, '{"uiPalette":"custom","customTokens":{"light":"x","dark":{}}}', '{"uiPalette":"custom","customTokens":null}', '{"theme":"dark"}', '{"uiPalette":"warm"}', '{"uiPalette":"calm"}', '{"uiPalette":"classic"}', '{"uiPalette":"sepia"}', '{"uiPalette":"night"}', '{"uiPalette":"olive"}', '{"uiPalette":"seashell"}', '{"uiPalette":"neon"}', '{"uiPalette":3}', '{"uiPalette":"indexOf"}', '{"uiMode":"simple","tabs":[]}'];
 for (const raw of raws) check(`pre-paint agrees: ${raw}`, js(raw), startPalette(raw ? JSON.parse(raw) : null));
 
 /* ---------- the whole pre-paint script ---------- */
@@ -143,8 +145,11 @@ check("pre-paint string sets data-palette", /setAttribute\("data-palette",/.test
 check("pre-paint string: palette right after the dark class", THEME_INIT_SCRIPT.indexOf('toggle("dark",d)') < THEME_INIT_SCRIPT.indexOf("data-palette"), true);
 
 /* ---------- five looks (Dec 2) ---------- */
-check("five preset looks, in order", PRESET_PALETTES, ["warm", "calm", "classic", "sepia", "night"]);
-check("then Custom", UI_PALETTES, ["warm", "calm", "classic", "sepia", "night", "custom"]);
+check("seven preset looks, in order", PRESET_PALETTES, ["warm", "calm", "classic", "sepia", "night", "olive", "seashell"]);
+check("then Custom", UI_PALETTES, ["warm", "calm", "classic", "sepia", "night", "olive", "seashell", "custom"]);
+check("the Settings row: six looks, no Classic", MAIN_PALETTES, ["warm", "calm", "sepia", "night", "olive", "seashell"]);
+check("olive and seashell are saved as themselves", [startPalette({ uiPalette: "olive" }), startPalette({ uiPalette: "seashell" })], ["olive", "seashell"]);
+check("a saved Classic stays Classic", startPalette({ uiPalette: "classic" }), "classic");
 for (const p of UI_PALETTES) check(`${p} has a preview`, PALETTE_PREVIEW[p].light.length === 4 && PALETTE_PREVIEW[p].dark.length === 4, true);
 check("only Night forces dark", UI_PALETTES.filter(paletteForcesDark), ["night"]);
 check("pre-paint: saved sepia, light", runPrePaint('{"uiPalette":"sepia","theme":"light"}', true), { palette: "sepia", dark: false });
@@ -217,7 +222,7 @@ const tags = Object.values(TRADITIONS).map((t) => t.tag);
 
 /* ---------- the CSS blocks (Dec 2) ---------- */
 const has = (sel: string) => css.includes(`\n${sel} {`);
-for (const p of ["warm", "calm", "sepia"]) check(`${p}: light and dark blocks`, has(`html[data-palette="${p}"]`) && has(`html[data-palette="${p}"].dark`), true);
+for (const p of ["warm", "calm", "sepia", "olive", "seashell"]) check(`${p}: light and dark blocks`, has(`html[data-palette="${p}"]`) && has(`html[data-palette="${p}"].dark`), true);
 check("night: one block (always dark)", has('html[data-palette="night"]') && !has('html[data-palette="night"].dark'), true);
 for (const a of UI_ACCENTS.filter((x) => x !== "auto")) check(`accent ${a}: light and dark blocks`, has(`html[data-accent="${a}"][data-palette]`) && has(`html[data-accent="${a}"][data-palette].dark`), true);
 const nightBlock = css.slice(css.indexOf('\nhtml[data-palette="night"] {'), css.indexOf("}", css.indexOf('\nhtml[data-palette="night"] {')));
@@ -225,7 +230,7 @@ check("night: true black page", /--paper: #000000;/.test(nightBlock), true);
 check("night: softened text", /--ink: #d8d4cc;/.test(nightBlock), true);
 check("night: no pure white", /#fff(fff)?\b/i.test(nightBlock), false);
 check("night: dark colour scheme", /color-scheme: dark;/.test(nightBlock), true);
-for (const p of ["sepia", "night"]) check(`${p} shows tradition tags`, css.includes(`html[data-palette="${p}"] .trad-tag`), true);
+for (const p of ["sepia", "night", "olive", "seashell"]) check(`${p} shows tradition tags`, css.includes(`html[data-palette="${p}"] .trad-tag`), true);
 // Classic is exactly as it was (Dec 1): its two blocks, byte for byte
 const classicBlocks = (s: string) => s.replace(/\r\n/g, "\n").match(/\n:root \{[^}]*\}\n\n\.dark \{[^}]*\}/)?.[0] ?? "missing";
 const before = execFileSync("git", ["show", "e62f01f65:src/app/globals.css"], { encoding: "utf8", cwd: new URL("..", import.meta.url) });

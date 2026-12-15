@@ -1,7 +1,7 @@
 /**
  * Contrast check over the final colour tokens in src/app/globals.css, for every look x mode x accent, as the browser
  * cascades them:
- *  - looks: Classic (= :root / .dark), Warm, Calm, Sepia (light and dark) and Night (always dark: one set);
+ *  - looks: Classic (= :root / .dark), Warm, Calm, Sepia, Olive Umber, Seashell (light and dark) and Night (always dark: one set);
  *  - accents: Auto (the look's own) and the six html[data-accent] choices, each laid over every look and mode.
  * Run: npx tsx scripts/check-contrast.mts   (add --verbose to list every set)
  *
@@ -36,6 +36,10 @@ const looks: Record<string, Record<string, string>> = {
   "calm dark": { ...root, ...dark, ...block('html[data-palette="calm"] {'), ...block('html[data-palette="calm"].dark {') },
   "sepia light": { ...root, ...block('html[data-palette="sepia"] {') },
   "sepia dark": { ...root, ...dark, ...block('html[data-palette="sepia"] {'), ...block('html[data-palette="sepia"].dark {') },
+  "olive light": { ...root, ...block('html[data-palette="olive"] {') },
+  "olive dark": { ...root, ...dark, ...block('html[data-palette="olive"] {'), ...block('html[data-palette="olive"].dark {') },
+  "seashell light": { ...root, ...block('html[data-palette="seashell"] {') },
+  "seashell dark": { ...root, ...dark, ...block('html[data-palette="seashell"] {'), ...block('html[data-palette="seashell"].dark {') },
   // Night forces the dark class: :root, .dark, then its one block
   "night dark": { ...root, ...dark, ...block('html[data-palette="night"] {') },
 };

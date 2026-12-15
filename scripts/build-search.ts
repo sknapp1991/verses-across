@@ -48,8 +48,12 @@ const sizes = new Map<string, number>();
 function sizeOf(words: string[], postings: Map<string, number[]>) {
   let n = 2;
   for (const w of words) {
-    let s = sizes.get(w);
-    if (s === undefined) sizes.set(w, (s = Buffer.byteLength(JSON.stringify(w)) + 2 + JSON.stringify(encode(postings.get(w)!)).length));
+    let s: number | undefined = sizes.get(w);
+    if (s === undefined) {
+      const size: number = Buffer.byteLength(JSON.stringify(w)) + 2 + JSON.stringify(encode(postings.get(w) ?? [])).length;
+      sizes.set(w, size);
+      s = size;
+    }
     n += s;
   }
   return n;

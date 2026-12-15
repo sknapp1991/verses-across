@@ -8,7 +8,9 @@
  *  - Sepia (Dec 2): a warm, low-glare page for long reading; light, plus a dim brown dark.
  *  - Night (Dec 2): true black for OLED screens, softened text, no pure white; always dark (the light/dark choice is
  *    ignored: settings.ts themeIsDark and the pre-paint script both force dark).
- * Warm, Calm, Sepia and Night are built in OKLCH by scripts/build-palettes.mts (docs/design-system.md).
+ *  - Olive Umber (Wada No. 296) and Seashell (Wada No. 176) (Dec 15): fixed paper, panel, ink, accent and glow, light and
+ *    dark; every other token derived as for the rest.
+ * Warm, Calm, Sepia, Night, Olive Umber and Seashell are built in OKLCH by scripts/build-palettes.mts (docs/design-system.md).
  *
  * An Accent (Dec 2, settings.ts uiAccent): one of six curated action colours over any look, or "auto" (the look's own).
  * html[data-accent], set before the first paint like the palette.
@@ -20,12 +22,15 @@
 
 import { ACCENT_COLORS, PREVIEW_COLORS } from "./palette-colors";
 
-export type PresetPalette = "warm" | "calm" | "classic" | "sepia" | "night";
+export type PresetPalette = "warm" | "calm" | "classic" | "sepia" | "night" | "olive" | "seashell";
 /** Custom (Dec 2, custom-palette.ts): the reader's own five colours per mode, the rest derived; its tokens are set
  * inline on <html> (they win over every look's CSS block). */
 export type UiPalette = PresetPalette | "custom";
-/** The five built-in looks (each has CSS blocks and generated swatch colours). */
-export const PRESET_PALETTES: readonly PresetPalette[] = ["warm", "calm", "classic", "sepia", "night"];
+/** The seven built-in looks (each has CSS blocks and generated swatch colours). */
+export const PRESET_PALETTES: readonly PresetPalette[] = ["warm", "calm", "classic", "sepia", "night", "olive", "seashell"];
+/** The looks row in Settings (Dec 15): six cards. Classic stays fully working for readers who have it saved, but is not
+ * on the row (it shows under Customize while it is the saved look); Custom lives under Customize too. */
+export const MAIN_PALETTES: readonly PresetPalette[] = ["warm", "calm", "sepia", "night", "olive", "seashell"];
 export const UI_PALETTES: readonly UiPalette[] = [...PRESET_PALETTES, "custom"];
 export const isUiPalette = (v: unknown): v is UiPalette => typeof v === "string" && (UI_PALETTES as readonly string[]).includes(v);
 export const isPresetPalette = (v: unknown): v is PresetPalette => typeof v === "string" && (PRESET_PALETTES as readonly string[]).includes(v);
@@ -142,6 +147,8 @@ export const PALETTE_PREVIEW: Record<UiPalette, { name: string; hint: string; li
   classic: { name: "Classic", hint: "The original amber", ...PREVIEW_COLORS.classic },
   sepia: { name: "Sepia", hint: "Warm, low-glare paper for long reading", ...PREVIEW_COLORS.sepia },
   night: { name: "Night", hint: "True black for OLED screens. Always dark: the light or dark setting is ignored", ...PREVIEW_COLORS.night },
+  olive: { name: "Olive Umber", hint: "Warm ivory page, umber brown accent", ...PREVIEW_COLORS.olive },
+  seashell: { name: "Seashell", hint: "Pale shell pink, sea blue", ...PREVIEW_COLORS.seashell },
   // (Custom's swatch shows the reader's own colours when saved: controls.tsx; these are the empty swatch's)
   custom: { name: "Custom", hint: "Your own colours. Tap Custom again to change them", light: ["#ffffff", "#8a8a8a", "#c4c4c4", "#c4c4c4"], dark: ["#1c1c1c", "#8a8a8a", "#4a4a4a", "#4a4a4a"] },
 };

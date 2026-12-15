@@ -108,6 +108,8 @@ export const START_FROM: readonly { id: StartId; name: string }[] = [
   { id: "classic", name: "Classic" },
   { id: "sepia", name: "Sepia" },
   { id: "night", name: "Night" },
+  { id: "olive", name: "Olive Umber" },
+  { id: "seashell", name: "Seashell" },
   { id: "scarlet", name: "Scarlet & gold" },
   { id: "forest", name: "Forest" },
   { id: "ocean", name: "Ocean" },

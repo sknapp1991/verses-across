@@ -13,7 +13,7 @@ export const STORAGE_KEY = "gs:settings:v1";
  *   carry over (data already sent once, or none saved) — no blank page while the app loads;
  *   otherwise src/components/domain-move.tsx sends the data first;
  * - applies the dark class so there is no light/dark flash (same rule as settings.ts themeIsDark, used by app-shell.tsx and theme-toggle.tsx);
- * - sets the colour palette, html[data-palette="warm|calm|classic|sepia|night"] (palette.ts startPalette: Warm on a
+ * - sets the colour palette, html[data-palette="warm|calm|classic|sepia|night|olive|seashell"] (palette.ts startPalette: Warm on a
  *   first visit, Classic for settings saved before palettes, else the saved one); unreadable storage sets none, which is
  *   Classic. Night is always dark, so it turns the dark class on whatever the theme (settings.ts themeIsDark);
  * - sets the browser bar's colour (a live <meta name="theme-color">, theme-color.ts) to the look's page, light or dark;

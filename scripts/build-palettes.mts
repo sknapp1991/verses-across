@@ -1,5 +1,5 @@
 /**
- * Builds the Warm, Calm, Sepia and Night colour tokens and the six Accent choices with a perceptual method (OKLCH, the
+ * Builds the Warm, Calm, Sepia, Night, Olive Umber and Seashell colour tokens and the six Accent choices with a perceptual method (OKLCH, the
  * way Adobe Leonardo and Radix Colors work), and writes them as plain hex into src/app/globals.css (between the
  * BEGIN/END markers) and src/lib/palette-colors.ts (the settings swatches). Safari 15.6 has no oklch(), so the browser
  * only ever sees hex. Classic (:root and .dark in globals.css) is never touched: it is read here only so the accents
@@ -22,23 +22,24 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 // the colour maths (OKLCH, WCAG contrast, the lightness solver) is shared with the Custom look's editor in the browser
-import { contrast, hex, lum, passes, solve, type Lch } from "../src/lib/oklch";
+import { contrast, hex, hexToOklch, lum, passes, solve, type Lch } from "../src/lib/oklch";
 export { contrast };
 
 /* ---------- the looks ---------- */
 
 /** The ten tradition hues (palette.ts Hue), as OKLCH hue angles: spread round the wheel, slate a low-chroma blue-grey. */
 const HUES: Record<string, { h: number; chroma?: number }> = {
-  wine: { h: 12 },
-  blue: { h: 262 },
-  green: { h: 162 },
-  orange: { h: 45 },
-  violet: { h: 298 },
-  magenta: { h: 332 },
-  ochre: { h: 80 },
-  sky: { h: 232 },
-  olive: { h: 125 },
-  slate: { h: 255, chroma: 0.035 },
+  // (Dec 15 retune toward a Wada-like family: hues nudged earthy, chroma lowered in each look's `hues.c`)
+  wine: { h: 18 },
+  blue: { h: 260 },
+  green: { h: 158 },
+  orange: { h: 50 },
+  violet: { h: 300 },
+  magenta: { h: 338 },
+  ochre: { h: 85 },
+  sky: { h: 226 },
+  olive: { h: 122 },
+  slate: { h: 255, chroma: 0.03 },
 };
 
 interface ModeSpec {
@@ -57,6 +58,31 @@ interface ModeSpec {
   trad: { h: number; c: number };
   /** Tradition hues: target chroma, the tint's L and C, and the badge text colour ("white" or an OKLCH L, C). */
   hues: { c: number; soft: [number, number]; on: "white" | [number, number] };
+  /** Fixed hexes (Olive Umber, Seashell: Wada palettes, Dec 15): the accent and glow are taken as given, not solved */
+  fixed?: { accent: string; glow: string };
+}
+
+/** A look's mode from the five given hexes (paper, panel, ink, accent, glow); every other token is derived as for the
+ * other looks. Raised and line are stepped from the panel in OKLCH. */
+function fixedMode(dark: boolean, p: { paper: string; panel: string; ink: string; accent: string; glow: string }): ModeSpec {
+  const [pl, pc, ph] = hexToOklch(p.panel);
+  const [, ac, ah] = hexToOklch(p.accent);
+  const [, gc, gh] = hexToOklch(p.glow);
+  const [, ic, ih] = hexToOklch(p.ink);
+  return {
+    dark,
+    paper: p.paper,
+    panel: p.panel,
+    raised: dark ? [pl + 0.035, pc, ph] : "#ffffff",
+    line: dark ? [pl + 0.085, pc, ph] : [pl - 0.055, pc * 1.1, ph],
+    text: { h: ih, c: Math.min(ic, 0.02), ink: p.ink, muted: dark ? 7 : 7.5, faint: 4.6 },
+    accent: { h: ah, c: ac, soft: dark ? [0.3, 0.045, ah] : [0.945, 0.03, ah] },
+    glow: { h: gh, c: Math.max(gc, 0.1), soft: dark ? [0.29, 0.045, gh] : [0.952, 0.035, gh] },
+    heard: { h: 160, c: 0.08 },
+    trad: { h: gh, c: dark ? 0.12 : 0.15 },
+    hues: dark ? { c: 0.1, soft: [0.29, 0.045], on: [0.2, 0.035] } : { c: 0.13, soft: [0.952, 0.03], on: "white" },
+    fixed: { accent: p.accent, glow: p.glow },
+  };
 }
 
 interface Look {
@@ -66,7 +92,7 @@ interface Look {
   dark: ModeSpec;
 }
 
-const LOOKS: Record<"warm" | "calm" | "sepia" | "night", Look> = {
+const LOOKS: Record<"warm" | "calm" | "sepia" | "night" | "olive" | "seashell", Look> = {
   // Warm and vivid: cream paper, a deep teal action colour, bold tradition badges
   warm: {
     name: "Warm",
@@ -81,7 +107,7 @@ const LOOKS: Record<"warm" | "calm" | "sepia" | "night", Look> = {
       glow: { h: 55, c: 0.15, soft: [0.952, 0.035, 75] },
       heard: { h: 55, c: 0.15 },
       trad: { h: 50, c: 0.15 },
-      hues: { c: 0.17, soft: [0.952, 0.032], on: "white" },
+      hues: { c: 0.135, soft: [0.952, 0.032], on: "white" },
     },
     dark: {
       dark: true,
@@ -94,7 +120,7 @@ const LOOKS: Record<"warm" | "calm" | "sepia" | "night", Look> = {
       glow: { h: 70, c: 0.15, soft: [0.29, 0.045, 70] },
       heard: { h: 70, c: 0.15 },
       trad: { h: 70, c: 0.15 },
-      hues: { c: 0.13, soft: [0.29, 0.05], on: [0.2, 0.04] },
+      hues: { c: 0.105, soft: [0.29, 0.05], on: [0.2, 0.04] },
     },
   },
   // Calm and modern: off-white / near-black, one indigo action colour, soft tradition tints
@@ -111,7 +137,7 @@ const LOOKS: Record<"warm" | "calm" | "sepia" | "night", Look> = {
       glow: { h: 55, c: 0.15, soft: [0.958, 0.03, 70] },
       heard: { h: 160, c: 0.08 },
       trad: { h: 50, c: 0.15 },
-      hues: { c: 0.1, soft: [0.958, 0.02], on: "white" },
+      hues: { c: 0.085, soft: [0.958, 0.02], on: "white" },
     },
     dark: {
       dark: true,
@@ -124,7 +150,7 @@ const LOOKS: Record<"warm" | "calm" | "sepia" | "night", Look> = {
       glow: { h: 65, c: 0.12, soft: [0.28, 0.04, 65] },
       heard: { h: 160, c: 0.08 },
       trad: { h: 65, c: 0.12 },
-      hues: { c: 0.075, soft: [0.28, 0.03], on: [0.2, 0.03] },
+      hues: { c: 0.065, soft: [0.28, 0.03], on: [0.2, 0.03] },
     },
   },
   // Sepia: a warm, low-glare page for long reading (light), and a dim brown dark (not black)
@@ -141,7 +167,7 @@ const LOOKS: Record<"warm" | "calm" | "sepia" | "night", Look> = {
       glow: { h: 70, c: 0.13, soft: [0.9, 0.05, 80] },
       heard: { h: 175, c: 0.08 },
       trad: { h: 55, c: 0.13 },
-      hues: { c: 0.11, soft: [0.9, 0.035], on: [0.975, 0.015] },
+      hues: { c: 0.095, soft: [0.9, 0.035], on: [0.975, 0.015] },
     },
     dark: {
       dark: true,
@@ -154,7 +180,7 @@ const LOOKS: Record<"warm" | "calm" | "sepia" | "night", Look> = {
       glow: { h: 75, c: 0.12, soft: [0.39, 0.045, 75] },
       heard: { h: 175, c: 0.07 },
       trad: { h: 75, c: 0.12 },
-      hues: { c: 0.08, soft: [0.39, 0.035], on: [0.24, 0.03] },
+      hues: { c: 0.07, soft: [0.39, 0.035], on: [0.24, 0.03] },
     },
   },
   // Night: true black for OLED screens, softened text (no pure white anywhere); always dark
@@ -171,8 +197,19 @@ const LOOKS: Record<"warm" | "calm" | "sepia" | "night", Look> = {
       glow: { h: 70, c: 0.11, soft: [0.25, 0.04, 70] },
       heard: { h: 70, c: 0.11 },
       trad: { h: 70, c: 0.11 },
-      hues: { c: 0.075, soft: [0.24, 0.03], on: [0.16, 0.02] },
+      hues: { c: 0.065, soft: [0.24, 0.03], on: [0.16, 0.02] },
     },
+  },
+  // Olive Umber (Wada No. 296) and Seashell (Wada No. 176): the five given hexes per mode, the rest derived
+  olive: {
+    name: "Olive Umber",
+    light: fixedMode(false, { paper: "#faf7ea", panel: "#f2edd7", ink: "#1e2c32", accent: "#886348", glow: "#71502f" }),
+    dark: fixedMode(true, { paper: "#1a0c01", panel: "#261504", ink: "#f0ecd5", accent: "#d8a37b", glow: "#7a593a" }),
+  },
+  seashell: {
+    name: "Seashell",
+    light: fixedMode(false, { paper: "#fff4ec", panel: "#fee8db", ink: "#1d2d2e", accent: "#3b7274", glow: "#aa828c" }),
+    dark: fixedMode(true, { paper: "#1b0a03", panel: "#281407", ink: "#efd9cc", accent: "#78cdd0", glow: "#f9c1ce" }),
   },
 };
 
@@ -193,6 +230,18 @@ const TEXT = 4.6; // WCAG AA is 4.5: a hair over, so rounding never lands under
 const DARK_ACCENT = 6;
 const asHex = (v: Lch | string) => (typeof v === "string" ? v : hex(v));
 
+/** A given glow colour, kept as given when it already reads at 3:1 (the "today" ring is UI) on every surface; otherwise
+ * stepped in lightness only (same hue and chroma) the least that does. Olive Umber dark and Seashell light needed it. */
+function nudgeGlow(given: string, surf: string[], dark: boolean): string {
+  if (passes(given, surf, 3.05)) return given;
+  const [L, C, H] = hexToOklch(given);
+  for (let x = L; x > 0 && x < 1; x += dark ? 0.002 : -0.002) {
+    const h2 = hex([x, C, H]);
+    if (passes(h2, surf, 3.05)) return h2;
+  }
+  throw new Error(`glow ${given}: no lightness reads at 3:1`);
+}
+
 function build(m: ModeSpec): Record<string, string> {
   const t: Record<string, string> = {};
   const toward = m.dark ? "light" : "dark";
@@ -210,13 +259,22 @@ function build(m: ModeSpec): Record<string, string> {
   t["accent-soft"] = hex(m.accent.soft);
   const onAccentColour = m.dark ? hex([0.17, Math.min(0.04, m.accent.c), m.accent.h]) : "#ffffff";
   const acc = solve(m.accent.h, m.accent.c, toward, (x) => passes(x, [...surf, t["accent-soft"]], m.dark ? DARK_ACCENT : TEXT) && contrast(onAccentColour, x) >= TEXT);
-  t.accent = acc.hex;
+  t.accent = m.fixed ? m.fixed.accent : acc.hex;
+  if (m.fixed) {
+    if (contrast(onAccentColour, t.accent) < TEXT) throw new Error(`fixed accent ${t.accent}: its button text is under ${TEXT}`);
+    // the tint steps away from the page until the accent reads on it (a chosen pill: accent on accent-soft)
+    let sl = m.accent.soft[0];
+    while (contrast(t.accent, t["accent-soft"]) < TEXT) {
+      sl += m.dark ? -0.005 : 0.005;
+      t["accent-soft"] = hex([sl, m.accent.soft[1], m.accent.soft[2]]);
+    }
+  }
   t["accent-ink"] = onAccentColour;
   t["accent-text"] = solve(m.accent.h, m.accent.c, toward, (x) => passes(x, [...surf, t["accent-soft"]], m.dark ? DARK_ACCENT + 1 : 5.6)).hex;
 
   // the "today" amber (a ring: UI, 3:1, aimed higher so it reads at a glance), its tint, the traditions row, "heard"
   t["glow-soft"] = hex(m.glow.soft);
-  t.glow = solve(m.glow.h, m.glow.c, toward, (x) => passes(x, surf, m.dark ? 6 : 3.6)).hex;
+  t.glow = m.fixed ? nudgeGlow(m.fixed.glow, surf, m.dark) : solve(m.glow.h, m.glow.c, toward, (x) => passes(x, surf, m.dark ? 6 : 3.6)).hex;
   t["trad-soft"] = t["glow-soft"];
   t.trad = solve(m.trad.h, m.trad.c, toward, (x) => passes(x, [...surf, t["trad-soft"]], TEXT) && contrast(t.paper, x) >= TEXT).hex;
   t.heard = solve(m.heard.h, m.heard.c, toward, (x) => passes(x, surf, m.dark ? 4 : 3.4)).hex;
@@ -315,6 +373,8 @@ const NOTES: Record<string, string> = {
   warm: "Warm and vivid (warm)",
   calm: "Calm and modern (calm)",
   sepia: "Sepia (sepia): a warm, low-glare page for long reading",
+  olive: "Olive Umber (olive): Wada No. 296",
+  seashell: "Seashell (seashell): Wada No. 176",
   night: "Night (night): true black for OLED screens, softened text, no pure white; always dark (the pre-paint script and themeIsDark force the dark class)",
 };
 let out = "";

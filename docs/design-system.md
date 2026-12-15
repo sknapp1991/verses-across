@@ -14,7 +14,19 @@ things live and the rules they follow.
 | Classic | the original amber | the original amber | **frozen**: `:root` and `.dark` in globals.css, never regenerated; no tradition colours |
 | Sepia | warm low-glare paper, brown ink (about 11:1) | dim brown page (not black), soft cream ink | for long reading |
 | Night | (none) | true black `#000` page, `#d8d4cc` ink, no pure white anywhere | for OLED screens; **always dark** |
+| Olive Umber (Dec 15, Wada No. 296) | ivory page `#faf7ea`, umber accent `#886348`, ink `#1e2c32` | umber-black page `#1a0c01`, cream ink `#f0ecd5`, clay accent `#d8a37b` | fixed hexes, see below |
+| Seashell (Dec 15, Wada No. 176) | pale shell page `#fff4ec`, sea-blue accent `#3b7274`, ink `#1d2d2e` | `#1b0a03` page, `#efd9cc` ink, aqua accent `#78cdd0` | the eye-catching one; fixed hexes |
 
+- **Settings row (Dec 15)**: six cards (`MAIN_PALETTES` in palette.ts): Warm (default), Calm, Sepia, Night, Olive Umber,
+  Seashell. Classic stays fully working for readers who have it saved (it shows as a selected card under **Customize**)
+  but is not on the row. Accent and Custom live under the one collapsed "Customize" link (open to start with when the
+  reader has Custom, Classic or a non-Auto accent).
+- Olive Umber and Seashell come from the Wada palette library (design file `Claude's Corner/palettes/CHOSEN-2026-12-15.md`).
+  `fixedMode()` in scripts/build-palettes.mts takes the five given hexes per mode (paper, panel, ink, accent, glow) and
+  derives the rest as for every look. One departure: where a given glow misses 3:1 on the panel (the "today" ring), it is
+  stepped in lightness only, the least that passes (Olive Umber dark `#7a593a` to `#876546`, Seashell light `#aa828c` to `#a47c86`).
+- The ten tradition hues were retuned on Dec 15 toward a Wada-like family: hue angles nudged earthy, chroma lowered about
+  20%. Badges are figure work, so the hues stay far apart; every badge pair is still 4.5 or better. Classic is untouched.
 - The setting is `uiPalette` (settings.ts, per device). A first visit gets Warm. Settings saved before palettes
   existed get Classic. A saved choice always wins (palette.ts `startPalette`).
 - The pre-paint script (theme-script.ts) sets `html[data-palette]`, the `dark` class and `html[data-accent]` before

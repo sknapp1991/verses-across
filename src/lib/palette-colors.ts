@@ -3,10 +3,12 @@
 /** Per look, light and dark: page, accent, and two tradition dots (Classic: its two bar colours). */
 export const PREVIEW_COLORS = {
   classic: {light: ["#fbfaf7", "#b45309", "#c2410c", "#0f766e"], dark: ["#15130f", "#f59e0b", "#fb923c", "#2dd4bf"]},
-  warm: {light: ["#fbf7f0", "#00767b", "#b12b4c", "#2b5fc6"], dark: ["#15120e", "#44c0b3", "#db7382", "#6a96e7"]},
-  calm: {light: ["#f9f9f8", "#5b5ae1", "#994f59", "#4868a2"], dark: ["#0e0f12", "#a0a9f5", "#bc8086", "#7993c1"]},
-  sepia: {light: ["#f6ecd7", "#9b4829", "#92404e", "#3b5d9c"], dark: ["#2d261e", "#ffc39a", "#e3a0a7", "#99b6e9"]},
-  night: {light: ["#000000", "#6cadcc", "#b2777d", "#718ab7"], dark: ["#000000", "#6cadcc", "#b2777d", "#718ab7"]},
+  warm: {light: ["#fbf7f0", "#00767b", "#a53f48", "#3564b2"], dark: ["#15120e", "#44c0b3", "#ce7a7d", "#6f96d6"]},
+  calm: {light: ["#f9f9f8", "#5b5ae1", "#945457", "#4c6a9a"], dark: ["#0e0f12", "#a0a9f5", "#b78384", "#7c94bb"]},
+  sepia: {light: ["#f6ecd7", "#9b4829", "#8c464a", "#3e5e94"], dark: ["#2d261e", "#ffc39a", "#dea4a4", "#9bb6e2"]},
+  night: {light: ["#000000", "#6cadcc", "#ae7a7b", "#738bb2"], dark: ["#000000", "#6cadcc", "#ae7a7b", "#738bb2"]},
+  olive: {light: ["#faf7ea", "#886348", "#a24049", "#3663af"], dark: ["#1a0c01", "#d8a37b", "#cc7c7e", "#7196d3"]},
+  seashell: {light: ["#fff4ec", "#3b7274", "#a24049", "#3663af"], dark: ["#1b0a03", "#78cdd0", "#cc7c7e", "#7196d3"]},
 } as const;
 
 /** Per accent, its colour in light and dark. */
@@ -26,4 +28,6 @@ export const PRESET_PICKS = {
   calm: {light: {"paper":"#f9f9f8", "ink":"#1b1d21", "accent":"#5b5ae1", "panel":"#f0f0ee", "glow":"#c26300"}, dark: {"paper":"#0e0f12", "ink":"#e2e4e8", "accent":"#a0a9f5", "panel":"#151619", "glow":"#d08d45"}},
   sepia: {light: {"paper":"#f6ecd7", "ink":"#3d2e22", "accent":"#9b4829", "panel":"#efe2cb", "glow":"#a46700"}, dark: {"paper":"#2d261e", "ink":"#d4c8b4", "accent":"#ffc39a", "panel":"#362d24", "glow":"#e7af5c"}},
   night: {light: {"paper":"#000000", "ink":"#d8d4cc", "accent":"#6cadcc", "panel":"#0f0e0d", "glow":"#c38b45"}, dark: {"paper":"#000000", "ink":"#d8d4cc", "accent":"#6cadcc", "panel":"#0f0e0d", "glow":"#c38b45"}},
+  olive: {light: {"paper":"#faf7ea", "ink":"#1e2c32", "accent":"#886348", "panel":"#f2edd7", "glow":"#71502f"}, dark: {"paper":"#1a0c01", "ink":"#f0ecd5", "accent":"#d8a37b", "panel":"#261504", "glow":"#876546"}},
+  seashell: {light: {"paper":"#fff4ec", "ink":"#1d2d2e", "accent":"#3b7274", "panel":"#fee8db", "glow":"#a47c86"}, dark: {"paper":"#1b0a03", "ink":"#efd9cc", "accent":"#78cdd0", "panel":"#281407", "glow":"#f9c1ce"}},
 } as const;
