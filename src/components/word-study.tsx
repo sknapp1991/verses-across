@@ -419,8 +419,8 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
     <section
       aria-label={`Word: ${pick.word}`}
       data-no-swipe
-      className={`fixed inset-x-0 z-30 max-h-[50dvh] overflow-y-auto border-t border-line bg-panel px-4 pb-[calc(env(safe-area-inset-bottom)+12px)] pt-3 shadow-2xl desk:inset-x-auto desk:right-4 desk:w-[380px] desk:rounded-xl desk:border ${
-        raised ? "bottom-24" : "bottom-0 desk:bottom-4"
+      className={`fixed inset-x-0 z-30 max-h-[50dvh] overflow-y-auto border-t border-line bg-panel px-4 pb-[calc(env(safe-area-inset-bottom)*var(--sab-on,1)+12px)] pt-3 shadow-2xl desk:inset-x-auto desk:right-4 desk:w-[380px] desk:rounded-xl desk:border ${
+        raised ? "bottom-[calc(6rem+var(--tabbar-h,0px))]" : "bottom-[var(--tabbar-h,0px)] desk:bottom-4"
       }`}
     >
       <div className="flex items-start gap-2">

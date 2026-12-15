@@ -137,6 +137,8 @@ export type Settings = {
   autoStudied: boolean;
   /** Floating ‹ › chapter buttons (fade while scrolling). */
   floatingNav: boolean;
+  /** Phone: a bottom tab bar (Read, Search, My Study, Plans, More; bottom-tabs.tsx). Off until the owner has tried it. */
+  bottomTabs: boolean;
   /**
    * Private mode (Skylar, Nov 10): nothing leaves this device. Ask AI is hidden, feedback becomes an email address to
    * copy, the anonymous reading counts stop, sync and study groups pause. Reading, audio, notes, word study and
@@ -273,6 +275,7 @@ const DEFAULTS: Settings = {
   continuousLibrary: true,
   autoStudied: true,
   floatingNav: true,
+  bottomTabs: false,
   privateMode: false,
   textAlign: "start",
   readerFont: "reading",
@@ -387,6 +390,7 @@ function read(): Settings {
       continuousLibrary: (p as { continuousLibrary?: unknown }).continuousLibrary !== false,
       autoStudied: (p as { autoStudied?: unknown }).autoStudied !== false,
       floatingNav: p.floatingNav !== false,
+      bottomTabs: (p as { bottomTabs?: unknown }).bottomTabs === true,
       privateMode: (p as { privateMode?: unknown }).privateMode === true,
       textAlign: (["center", "end", "justify"] as const).find((x) => x === (p as { textAlign?: unknown }).textAlign) ?? "start",
       readerFont: (["literata", "serif", "sans", "mono"] as const).find((x) => x === (p as { readerFont?: unknown }).readerFont) ?? "reading",

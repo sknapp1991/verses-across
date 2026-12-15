@@ -132,7 +132,7 @@ export function LevelLegend({ raised }: { raised: boolean }) {
       role="note"
       data-no-swipe
       className={`absolute left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 rounded-full border border-line bg-panel/95 py-1 pl-4 pr-1 text-xs shadow-lg backdrop-blur ${
-        raised ? "bottom-24" : "bottom-4 mb-[env(safe-area-inset-bottom)]"
+        raised ? "bottom-[calc(6rem+var(--tabbar-h,0px))]" : "bottom-[calc(1rem+max(env(safe-area-inset-bottom),var(--tabbar-h,0px)))]"
       }`}
     >
       {shown.map((l) => (

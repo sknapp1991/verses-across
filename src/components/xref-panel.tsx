@@ -20,6 +20,7 @@ import { ChevronDown, CloseIcon, SparkIcon } from "./icons";
 import { modeButtonClass } from "./highlight-mode";
 import { PanelHeader } from "./panel-header";
 import { setBackChip } from "@/lib/back-chip";
+import { tabbarPx, useTabbarTick } from "@/lib/tabbar";
 
 type Hit = { work: string; book: string; chapter: number; v: string; score: number };
 
@@ -175,6 +176,7 @@ export function XrefPanel({ bookRef, versions, raised }: { bookRef: BookRef; ver
   const settings = useSettings();
   const wide = useMediaQuery(WIDE_QUERY, true);
   const reduce = useMediaQuery("(prefers-reduced-motion: reduce)", false);
+  const tabTick = useTabbarTick(); // (the bottom tab bar slid away or came back: the sheet drops or rises with it)
   const snap = useSyncExternalStore(subSnap, () => snapState, () => "peek" as Snap);
   const [off, setOff] = useState<number | null>(null); // px from the open position while a finger drags
   const [pulse, setPulse] = useState(false);
@@ -203,19 +205,24 @@ export function XrefPanel({ bookRef, versions, raised }: { bookRef: BookRef; ver
     const pad = parseFloat(getComputedStyle(n).paddingBottom) || 0;
     const lift = raised ? RAISE_PX : 0;
     const visible = snap === "peek" ? PEEK_H + pad : n.offsetHeight;
-    n.dataset.top = String(window.innerHeight - lift - visible);
+    // (the bottom tab bar, when it is showing, holds the sheet up by its height: bottom-tabs.tsx)
+    n.dataset.top = String(window.innerHeight - tabbarPx() - lift - visible);
     root.style.setProperty("--xref-dock", `${visible + lift}px`);
     return () => void root.style.removeProperty("--xref-dock");
-  }, [shown, snap, raised]);
+  }, [shown, snap, raised, tabTick]);
 
   // Tapping another verse while docked low: a short ring on the bar instead of opening the sheet.
   const first = useRef(true);
   useEffect(() => {
     if (first.current) return void (first.current = false);
     if (snapState !== "peek" || !key) return;
-    setPulse(true);
-    const t = setTimeout(() => setPulse(false), 700);
-    return () => clearTimeout(t);
+    // (set from a timer, not in the effect body: a synchronous setState here re-renders in a cascade)
+    const on = setTimeout(() => setPulse(true), 0);
+    const off = setTimeout(() => setPulse(false), 700);
+    return () => {
+      clearTimeout(on);
+      clearTimeout(off);
+    };
   }, [key]);
 
   // Dragging: the title bar / handle (pointer), or the list itself when it is scrolled to the top and pulled down (touch).
@@ -312,12 +319,12 @@ export function XrefPanel({ bookRef, versions, raised }: { bookRef: BookRef; ver
       // handle (or pull the list down from its top) to move between them; X closes it, and so does a clear swipe down on the low bar.
       style={{
         transform:
-          off !== null ? `translateY(${off}px)` : peek ? `translateY(calc(100% - ${PEEK_H}px - env(safe-area-inset-bottom)))` : "translateY(0)",
+          off !== null ? `translateY(${off}px)` : peek ? `translateY(calc(100% - ${PEEK_H}px - env(safe-area-inset-bottom))` : "translateY(0)",
         transition: off !== null || reduce ? "none" : "transform 0.22s ease-out",
       }}
       className={`fixed inset-x-0 z-30 flex h-[68dvh] flex-col overflow-hidden rounded-t-2xl border bg-panel pb-[env(safe-area-inset-bottom)] shadow-2xl will-change-transform [&_header]:cursor-ns-resize [&_header]:touch-none [&_header]:select-none ${
         pulse ? "border-accent" : "border-line"
-      } ${raised ? "bottom-28" : "bottom-0"}`}
+      } ${raised ? "bottom-[calc(7rem+var(--tabbar-h,0px))]" : "bottom-[var(--tabbar-h,0px)]"}`}
     >
       {/* the handle: a bigger grip at the top edge */}
       <div aria-hidden className="absolute inset-x-0 top-0 z-10 flex h-6 cursor-ns-resize touch-none justify-center">

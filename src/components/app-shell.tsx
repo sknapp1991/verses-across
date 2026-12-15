@@ -2,6 +2,7 @@
 import dynamic from "next/dynamic";
 import { ProgressGlyph } from "./trophy-icon";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { BackupNudge } from "./backup-nudge";
 import { themeIsDark, updateSettings, useMediaQuery, usePaletteSync, useSettings, WIDE_QUERY } from "@/lib/settings";
@@ -10,6 +11,7 @@ import { Sidebar } from "./sidebar";
 import { TopBar } from "./top-bar";
 import { ModeBanner } from "./highlight-mode";
 import { TabBar, useTabsSync } from "./tabs";
+import { BottomTabs } from "./bottom-tabs";
 import { useEdgeSwipes } from "./use-gestures";
 import { openSearch } from "./search-store";
 import { ProgressPanel, ProgressWatcher } from "./progress-panel";
@@ -121,6 +123,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   usePreloadPanels();
   useLinkTargets(toStudy, SITE_SIDE === "scriptures"); // (this tab keeps the site's name: DomainMove)
   const { panel, toast, tabs } = useUi();
+  // The phone's bottom tab bar (bottom-tabs.tsx) is fixed over the bottom of <main>. A chapter's own scroller pads its
+  // end (reader.tsx); Home and the tradition pages have none, so <main> leaves the bar's room (0 when the bar is off).
+  const onChapter = /^\/read\/[^/]+\/[^/]+\/\d+/.test(usePathname());
   const wide = useMediaQuery(WIDE_QUERY, true);
   const { xrefMode } = useSettings();
   // Room for the Library list, the reading and a side panel together (an upright iPad hasn't): with a panel open
@@ -171,7 +176,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         <aside className={`hidden w-72 shrink-0 border-r border-line bg-panel lg:w-80 ${listFolded ? "" : "desk:block"}`}>
           <Sidebar />
         </aside>
-        <main className="relative min-w-0 flex-1">{children}</main>
+        <main className="relative min-w-0 flex-1" style={onChapter ? undefined : { marginBottom: "var(--tabbar-room, 0px)" }}>
+          {children}
+        </main>
         {wide && <Dock />}
         {/* The helper's window: floating (fixed, so it takes no room here) or, docked, the right-most panel of this
             row, full height beside the reading and any side panel (ai-window.tsx). Always rendered here, so docking
@@ -198,6 +205,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       <DayFilledBuzz />
 
       {toast && <Toast key={toast.id} text={toast.text} />}
+
+      <BottomTabs onMore={() => setDrawerOpen(true)} moreOpen={drawerOpen} />
 
       {/* Phone: the menu (labelled rows, then the Library list); swipe it left, ✕, Esc or tap outside to close.
           Safe areas: the installed app runs under the status bar and beside the notch held sideways. */}

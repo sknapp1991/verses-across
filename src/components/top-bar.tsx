@@ -37,6 +37,8 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
     // Phone (Simple mode refinement, phase 2): Menu, Home, where you are, Search and Listen, each with a short label
     // under its icon; My Study, Plans, Settings and More are labelled rows at the top of the menu (sidebar.tsx MenuRows).
     // Desktop: every tool has its own button (and the left list has the same rows).
+    // Bottom tabs on (bottom-tabs.tsx, html[data-btabs]): the buttons marked bt-drop (Menu, Home, Search) are in the tab bar
+    // or its More (the menu), so the phone bar keeps the title, Listen and Ask.
     // Simple mode (src/lib/mode.ts): the buttons marked ADV hide (by CSS, from the first paint), and the rest get a
     // little more room (globals.css, header[data-top-bar]).
     <header data-top-bar className="flex min-h-14 shrink-0 items-center gap-0 border-b border-line bg-panel px-2 pt-[env(safe-area-inset-top)] desk:gap-2 md:px-4">
@@ -45,7 +47,7 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
         onClick={onOpenLibrary}
         aria-label="Menu"
         title="Menu: Home, My Study, Plans, Settings and the library"
-        className={`flex h-12 w-12 flex-col items-center justify-center gap-0.5 rounded-lg text-muted hover:bg-raised hover:text-ink desk:h-11 desk:w-11 ${menuOnDesk ? "" : "desk:hidden"}`}
+        className={`bt-drop flex h-12 w-12 flex-col items-center justify-center gap-0.5 rounded-lg text-muted hover:bg-raised hover:text-ink desk:h-11 desk:w-11 ${menuOnDesk ? "" : "desk:hidden"}`}
       >
         <MenuIcon />
         <BarLabel>Menu</BarLabel>
@@ -55,7 +57,7 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
         href="/read"
         aria-label="Home"
         aria-current={home ? "page" : undefined}
-        className={`flex h-12 w-12 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg hover:bg-raised hover:text-ink desk:hidden ${home ? "text-accent" : "text-muted"}`}
+        className={`bt-drop flex h-12 w-12 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg hover:bg-raised hover:text-ink desk:hidden ${home ? "text-accent" : "text-muted"}`}
       >
         <HomeIcon />
         <BarLabel>Home</BarLabel>
@@ -87,7 +89,7 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
 
       {/* Buttons in groups of related ones (a thin line between groups on a wide screen). */}
       <Group label="Search and study panels">
-        <PanelButton id="search" label="Search the text" title="Search (/)" icon={<SearchIcon />} onOpen={() => openSearch()} short="Search" />
+        <PanelButton id="search" label="Search the text" title="Search (/)" icon={<SearchIcon />} onOpen={() => openSearch()} short="Search" className="bt-drop flex" />
         {/* (on a phone, My Study is a row in the menu; in Advanced on a computer, a tile in the left menu: hub 652ff0a9) */}
         <PanelButton id="study" label="My Study" title="My Study: favorites, notes, highlights" icon={<LibraryIcon />} className={`hidden desk:flex ${SIMPLE}`} />
         {/* Articles (my brother, hub 0ce4b4a3, Nov 23): a page of its own, so a link; on a phone it is in the More sheet.

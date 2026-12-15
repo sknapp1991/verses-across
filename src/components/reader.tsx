@@ -187,7 +187,7 @@ function ReadingProgress({ scroller, end, chapter, versions }: { scroller: RefOb
       <div
         ref={note}
         aria-hidden
-        className="pointer-events-none absolute bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] right-3 z-40 rounded-full border border-line bg-panel/95 px-2.5 py-1 text-xs tabular-nums text-muted opacity-0 shadow-sm transition-opacity duration-300"
+        className="pointer-events-none absolute bottom-[calc(0.75rem+max(env(safe-area-inset-bottom),var(--tabbar-h,0px)))] right-3 z-40 rounded-full border border-line bg-panel/95 px-2.5 py-1 text-xs tabular-nums text-muted opacity-0 shadow-sm transition-opacity duration-300"
       />
     </>
   );
@@ -697,6 +697,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
     <div
       ref={scroller}
       style={style}
+      data-bt-scroll // the bottom tab bar slides away while this scrolls down (bottom-tabs.tsx)
       data-contrast={settings.textContrast}
       className={`@container absolute inset-0 touch-pan-x touch-pan-y overflow-auto overscroll-contain ${
         column ? "snap-x snap-mandatory desk:snap-none" : ""
@@ -767,8 +768,9 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
         />
       )}
       {flow && next && <ReadAlongSpacer ra={ra} />}
-      {/* room for the docked cross references sheet (phone), so the last verses scroll above it */}
-      <div aria-hidden style={{ height: "var(--xref-dock, 0px)" }} />
+      {/* room for the docked cross references sheet (phone), and the bottom tab bar when it is on (--tabbar-room: kept
+          while the bar is slid away, so the text doesn't jump), so the last verses scroll above them */}
+      <div aria-hidden style={{ height: "calc(var(--xref-dock, 0px) + var(--tabbar-room, 0px))" }} />
       </div>
     </div>
     </div>

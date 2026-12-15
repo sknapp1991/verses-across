@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { chapterTitle, findBook, readHref, type BookRef } from "@/lib/catalog";
 import { NARROW_COLUMNS_QUERY, useMediaQuery, WIDE_QUERY } from "@/lib/settings";
 import { ChevronLeft, ChevronRight } from "./icons";
+import { tabbarPx, useTabbarTick } from "@/lib/tabbar";
 
 const KEY = "gs:navpos:v1"; // { x, y } as fractions of the window (pill centre)
 type Pos = { x: number; y: number };
@@ -45,6 +46,7 @@ export function FloatingNav({ prev, next, versions, faint, raised }: { prev?: Bo
   const [dragging, setDragging] = useState(false);
   const [custom, setCustom] = useState(false); // moved by the user (else the default spot)
   const lastTap = useRef(0);
+  useTabbarTick(); // (the bottom tab bar slid away or came back: the phone corner spot moves with it)
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -117,10 +119,10 @@ export function FloatingNav({ prev, next, versions, faint, raised }: { prev?: Bo
   // Phone default: the bottom right corner (out of the way of the text); above the player, or its chip, while it reads.
   const phoneDefault = (!wide || narrow) && !custom;
   const left = Math.min(W - pw - 6, Math.max(6, phoneDefault ? W - pw - 10 : pos.x * W - pw / 2));
-  const above = !custom && raised ? (barTop != null ? barTop - ph - 10 : !wide ? H - ph - 12 - 60 : null) : null;
+  const above = !custom && raised ? (barTop != null ? barTop - ph - 10 : !wide ? H - ph - 12 - 60 - tabbarPx() : null) : null;
   // Phone default: above the home indicator (the bottom safe area is ~34 px in full screen on iPhones).
   const safeBottom = safeAreaBottom();
-  const top = Math.min(H - ph - 6, Math.max(6, above ?? (phoneDefault ? H - ph - 18 - safeBottom : y * H - ph / 2)));
+  const top = Math.min(H - ph - 6, Math.max(6, above ?? (phoneDefault ? H - ph - 18 - Math.max(safeBottom, tabbarPx()) : y * H - ph / 2)));
   const aside = !wide && navSeen && !dragging;
 
   const startDrag = (e: React.PointerEvent) => {

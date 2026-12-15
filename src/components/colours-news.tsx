@@ -158,7 +158,7 @@ function Card({ onClose }: { onClose: () => void }) {
       role="dialog"
       aria-modal="false"
       aria-labelledby="colours-news-title"
-      style={{ bottom: `calc(max(0.75rem, env(safe-area-inset-bottom)) + ${lift}px)` }}
+      style={{ bottom: `calc(max(0.75rem, env(safe-area-inset-bottom), var(--tabbar-h, 0px)) + ${lift}px)` }}
       className="news-card fixed inset-x-3 z-40 mx-auto max-w-md rounded-2xl border border-line bg-panel p-4 shadow-xl print:hidden"
     >
       <button

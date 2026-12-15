@@ -162,7 +162,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 }
 
 function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
-  const { libraryAccordion, libraryLayersOpen } = useSettings();
+  const { libraryAccordion, libraryLayersOpen, bottomTabs } = useSettings();
   const helpId = useId();
   if (id === "reading")
     return (
@@ -189,6 +189,17 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
         <TypographyControls />
         <RedLetterToggle />
         <ChapterSwipeControl />
+        {/* Phones, Verses Across: the tab bar at the bottom (bottom-tabs.tsx); off until the owner has tried it */}
+        {SITE_SIDE === "scriptures" && (
+          <div className="desk:hidden">
+            <Switch
+              checked={bottomTabs}
+              onChange={(on) => updateSettings({ bottomTabs: on })}
+              label="Bottom tabs (try it)"
+              hint="A bar at the bottom of the screen: Read, Search, My Study, Plans and More. The top bar then keeps just the title, Listen and Ask; Home and the library are under More."
+            />
+          </div>
+        )}
         <ZoomRow />
       </>
     );

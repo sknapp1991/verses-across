@@ -949,7 +949,7 @@ export function ReadAlongBar({ ra }: { ra: ReadAlong }) {
 
   if (tucked)
     return (
-      <div data-no-swipe data-audio-dock className="absolute bottom-3 right-3 z-20 mb-[env(safe-area-inset-bottom)] flex animate-[chip-in_200ms_ease-out] items-center gap-1 rounded-full border border-line bg-panel/90 p-1 shadow-lg backdrop-blur">
+      <div data-no-swipe data-audio-dock className="absolute bottom-[calc(0.75rem+max(env(safe-area-inset-bottom),var(--tabbar-h,0px)))] right-3 z-20 flex animate-[chip-in_200ms_ease-out] items-center gap-1 rounded-full border border-line bg-panel/90 p-1 shadow-lg backdrop-blur">
         <button type="button" onClick={ra.toggle} aria-label={playing ? "Pause" : "Play"} className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-accent-ink">
           {playing ? <PauseIcon width={18} height={18} /> : <PlayIcon width={18} height={18} />}
         </button>
@@ -985,7 +985,7 @@ export function ReadAlongBar({ ra }: { ra: ReadAlong }) {
         setTouches((n) => n + 1); // any touch restarts the few seconds
         if (compact && (e.target as HTMLElement).closest("[data-expand]")) setCompact(false);
       }}
-      className="absolute inset-x-0 bottom-0 z-20 animate-[sheet-in_220ms_ease-out] touch-none border-t border-line bg-panel/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgb(0_0_0/0.08)] backdrop-blur"
+      className="absolute inset-x-0 bottom-[var(--tabbar-h,0px)] z-20 animate-[sheet-in_220ms_ease-out] touch-none border-t border-line bg-panel/95 pb-[calc(env(safe-area-inset-bottom)*var(--sab-on,1))] shadow-[0_-4px_16px_rgb(0_0_0/0.08)] backdrop-blur"
     >
       {/* Grab handle: swipe down to close the options, then to tuck the bar away */}
       {!compact && (

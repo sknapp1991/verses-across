@@ -1419,6 +1419,45 @@ html:not([data-notes="hidden"]) .version-note-hidden {
   }
 }
 
+/* The phone's bottom tab bar (bottom-tabs.tsx; Settings > Reading > Bottom tabs): html[data-btabs] is set before the
+   first paint (theme-script.ts), so the room under the text and the top bar's lighter row are there from the start.
+   --tabbar-room: the bar's height (a tab row plus the home-indicator safe area), always while it is on; --tabbar-h: the
+   same, 0 while it is slid away (html[data-tabbar-hidden]): what the floating things above it (read-aloud bar, Related
+   verses sheet, ‹ › pill) sit on. --sab-on: 0 while the bar is showing, so a bar above it skips the safe-area padding
+   the tab bar already has. `not all and (...)` = the phone (the same query as the desk: variant), Safari 15 safe. */
+.bt-bar {
+  display: none;
+}
+@media not all and (min-width: 768px) and (min-height: 501px) {
+  html[data-btabs] {
+    --tabbar-room: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+    --tabbar-h: var(--tabbar-room);
+    --sab-on: 0;
+  }
+  html[data-btabs][data-tabbar-hidden] {
+    --tabbar-h: 0px;
+    --sab-on: 1;
+  }
+  html[data-btabs] .bt-bar {
+    display: flex;
+  }
+  /* the top bar drops what the tabs hold (Menu, Home, Search); the title, Listen and Ask stay */
+  html[data-btabs] .bt-drop {
+    display: none !important;
+  }
+}
+.bt-bar {
+  transition: transform 0.2s ease-out;
+}
+html[data-tabbar-hidden] .bt-bar {
+  transform: translateY(100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bt-bar {
+    transition: none;
+  }
+}
+
 /* The helper pointing at a button (src/lib/helper-actions.ts pulse): three soft rings in the accent colour. */
 @keyframes helper-pulse {
   0%, 100% { box-shadow: 0 0 0 0 transparent; }
