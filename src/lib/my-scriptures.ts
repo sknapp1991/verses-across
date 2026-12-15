@@ -70,8 +70,100 @@ export function dailyFrom<T extends { work: string }>(list: readonly T[], day: n
   return pool[((day % pool.length) + pool.length) % pool.length];
 }
 
+/* ---------- add-ons inside a tradition, and the presets (canon / scope picker, Dec 15) ---------- */
+
+/**
+ * Many readers want "just the Bible", or the Bible with the Apocrypha, or with Enoch and the Ethiopian books, so a
+ * tradition's shelves can be split into a base (always shown) and add-ons the reader switches on or off. Saved as
+ * `addonsOff` in settings.ts (ids of the add-ons that are OFF): [] = every add-on on = the menu as it always was, so
+ * choices saved before add-ons existed (a tradition alone, "Christianity") keep all of its shelves.
+ * `cols`: the shelves (catalog collection ids) an add-on holds; `except`: every shelf of the tradition but these
+ * (Judaism: Torah, Prophets and Writings are the base, the Mishnah, Talmud and the rest an add-on).
+ */
+export type Addon = { id: string; trad: string; label: string; hint: string; cols?: readonly string[]; except?: readonly string[] };
+export const ADDONS: readonly Addon[] = [
+  // (two add-ons, not one: the catalog's "Apocrypha" shelf also holds 1 Enoch, the Gospel of Thomas and Pistis Sophia,
+  // which a Catholic Bible does not; the Catholic shelves already carry the Deuterocanon in its Old Testament places)
+  { id: "christianity:deuterocanon", trad: "christianity", label: "Deuterocanon (Catholic Old Testament)", hint: "Tobit, Judith, Wisdom, Sirach, Baruch, 1-2 Maccabees, in their Old Testament places", cols: ["catholic-ot", "catholic-nt"] },
+  { id: "christianity:apocrypha", trad: "christianity", label: "Apocrypha & early writings", hint: "3-4 Maccabees, 1-2 Esdras, Manasseh, 1 Enoch, the Gospel of Thomas, Pistis Sophia", cols: ["apocrypha"] },
+  { id: "christianity:ethiopian", trad: "christianity", label: "Enoch & the Ethiopian books", hint: "1 Enoch, Jubilees, the Meqabyan, the Sinodos, Kebra Nagast", cols: ["ethiopian-ot", "ethiopian-nt", "ethiopian-tradition"] },
+  { id: "christianity:writings", trad: "christianity", label: "Other Christian writings", hint: "The Church Fathers, Augustine, Aquinas and other classics", cols: ["early-church", "christian-classics", "catholic-theology"] },
+  { id: "judaism:later", trad: "judaism", label: "Mishnah, Talmud & later writings", hint: "Everything after the Hebrew Bible", except: ["torah", "neviim", "ketuvim"] },
+  { id: "islam:later", trad: "islam", label: "Hadith, commentary & more", hint: "Everything beside the Qur'an", except: ["quran"] },
+];
+const ADDON_IDS = new Set(ADDONS.map((a) => a.id));
+export const addonsFor = (trad: string) => ADDONS.filter((a) => a.trad === trad);
+
+/** Saved add-ons-off: known add-on ids only, each once. Anything else is dropped (everything on). */
+export const cleanOff = (v: unknown): string[] => (Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === "string" && ADDON_IDS.has(x)))] : []);
+/** Only a choice of traditions narrows a tradition's shelves; with none chosen ("everything") every add-on is on. */
+export const effectiveOff = (chosen: readonly string[], off: readonly string[]): string[] => (chosen.length ? cleanOff(off) : []);
+/** Tap an add-on: switch it off, or on again. */
+export const toggleAddon = (off: readonly string[], id: string): string[] => toggleChoice(cleanOff(off), id);
+
+/** The shelves of a tradition that its switched-off add-ons set aside (ids of its collections). */
+export function hiddenShelves(trad: string, shelfIds: readonly string[], off: readonly string[]): Set<string> {
+  const out = new Set<string>();
+  for (const a of addonsFor(trad)) {
+    if (!off.includes(a.id)) continue;
+    for (const id of shelfIds) if (a.cols ? a.cols.includes(id) : !a.except?.includes(id)) out.add(id);
+  }
+  return out;
+}
+
+/**
+ * A tradition's shelves with the switched-off add-ons' left out. `holdsCurrent`: a shelf that holds the book being
+ * read stays (the chapter on screen always has its place in the menu); `showAll` ("Show all scriptures") keeps all.
+ */
+export function visibleShelves<C extends { id: string }>(trad: string, cols: readonly C[], off: readonly string[], holdsCurrent: (c: C) => boolean = () => false, showAll = false): C[] {
+  if (showAll || !off.length) return [...cols];
+  const hide = hiddenShelves(trad, cols.map((c) => c.id), off);
+  return cols.filter((c) => !hide.has(c.id) || holdsCurrent(c));
+}
+
+/** Whether the menu is narrowed inside a tradition (some add-on of a chosen tradition is off). */
+export const narrowed = (chosen: readonly string[], off: readonly string[]): boolean => effectiveOff(chosen, off).some((id) => chosen.includes(id.split(":")[0]));
+
+/** What the picker saves: the traditions, the add-ons that are off and (for a preset) the Bible canon of library-layers.ts. */
+export type Scope = { trads: string[]; off: string[]; canon?: "any" | "protestant" | "catholic" | "orthodox" | "ethiopian" };
+
+/**
+ * One-tap presets, in the words people use. They only set the toggles underneath (the reader can adjust after). Numbers
+ * only where the catalog has exactly that many (66 = the 39 + 27 books of the Old and New Testament shelves); the
+ * Catholic and Orthodox Bibles are named without a count because the catalog's Catholic shelves split Daniel's
+ * Susanna and Bel into their own entries.
+ */
+export const PRESETS: readonly { id: string; label: string; short: string; hint: string; scope: Scope }[] = [
+  { id: "protestant", label: "Protestant Bible (66 books)", short: "Protestant Bible", hint: "The Old and New Testaments, nothing added", scope: { trads: ["christianity"], off: ["christianity:deuterocanon", "christianity:apocrypha", "christianity:ethiopian", "christianity:writings"], canon: "protestant" } },
+  { id: "catholic", label: "Catholic Bible (with the Deuterocanon)", short: "Catholic Bible", hint: "Adds Tobit, Judith, Wisdom, Sirach, Baruch, the Maccabees", scope: { trads: ["christianity"], off: ["christianity:apocrypha", "christianity:ethiopian", "christianity:writings"], canon: "catholic" } },
+  { id: "orthodox", label: "Orthodox / Ethiopian Bible (with Enoch & Jubilees)", short: "Orthodox / Ethiopian Bible", hint: "Adds the Deuterocanon, 1 Enoch, Jubilees and the Ethiopian books; canons vary by church", scope: { trads: ["christianity"], off: ["christianity:apocrypha", "christianity:writings"], canon: "ethiopian" } },
+  { id: "quran", label: "Qur'an", short: "Qur'an", hint: "Just the Qur'an", scope: { trads: ["islam"], off: ["islam:later"], canon: "any" } },
+  { id: "tanakh", label: "Tanakh (Hebrew Bible)", short: "Tanakh", hint: "Torah, Prophets and Writings", scope: { trads: ["judaism"], off: ["judaism:later"], canon: "any" } },
+  { id: "everything", label: "Everything", short: "Everything", hint: "Every tradition, nothing set aside", scope: { trads: [], off: [], canon: "any" } },
+];
+const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x) => b.includes(x));
+/** The preset the current choice is exactly (traditions and add-ons), if any: that button shows as pressed. */
+export function presetOf(chosen: readonly string[], off: readonly string[]) {
+  const o = effectiveOff(chosen, off);
+  return PRESETS.find((p) => sameSet(p.scope.trads, chosen) && sameSet(p.scope.off, o));
+}
+
+/**
+ * The canon the menu uses: a saved Catholic or Orthodox canon needs the Deuterocanon add-on, an Ethiopian canon needs
+ * the Ethiopian one; with that add-on off (set on another device, or after a preset) the canon reads as "any", so
+ * Christianity never ends up with its Scripture shelves set aside.
+ */
+export function effectiveCanon<T extends string>(canon: T, chosen: readonly string[], off: readonly string[]): T | "any" {
+  const o = effectiveOff(chosen, off);
+  if ((canon === "catholic" || canon === "orthodox") && o.includes("christianity:deuterocanon")) return "any";
+  if (canon === "ethiopian" && o.includes("christianity:ethiopian")) return "any";
+  return canon;
+}
+
 /** "Showing: All scriptures", "Showing: Christianity", "Christianity and Judaism", "Christianity +2". */
-export function showingLabel(chosen: readonly string[], nameOf: (id: string) => string | undefined, everything = "All scriptures"): string {
+export function showingLabel(chosen: readonly string[], nameOf: (id: string) => string | undefined, everything = "All scriptures", off: readonly string[] = []): string {
+  const preset = chosen.length ? presetOf(chosen, off) : undefined;
+  if (preset) return preset.short;
   const names = chosen.map(nameOf).filter((n): n is string => !!n);
   if (!names.length) return everything;
   if (names.length === 1) return names[0];

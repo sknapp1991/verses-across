@@ -24,7 +24,7 @@ import { getGoals, setGoals, type Goal } from "./goals";
 import { getStartedPlans, setStartedPlans } from "./plans";
 import { deriveKeys, newCode, normalizeCode, open, seal, type CodeKeys } from "./secret-code";
 import { cleanCanon, getSettings, SYNCED_SETTINGS, updateSettings, type Settings } from "./settings";
-import { cleanChoice } from "./my-scriptures";
+import { cleanChoice, cleanOff } from "./my-scriptures";
 import { onLocalChange, stampOf } from "./stamps";
 import { mergeEntries, noteTime, resolveByOwnTime, TOMBSTONE_DAYS, withUnknownAreas, type Entries } from "./sync-merge";
 import { allItems, getDeleted, mergeFromSync, onStudyChange, type StudyItem } from "./study";
@@ -362,6 +362,7 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
         patch.myScriptures = cleanChoice(patch.myScriptures);
         if ((patch.myScriptures as string[]).length) patch.scripturesAsked = true;
       }
+      if ("addonsOff" in patch) patch.addonsOff = cleanOff(patch.addonsOff);
       // Which Bible do you read? from another device: anything unknown reads as "any"
       if ("bibleCanon" in patch) patch.bibleCanon = cleanCanon(patch.bibleCanon);
       if (Object.keys(patch).length) updateSettings(patch as Partial<Settings>, true);

@@ -3,7 +3,8 @@
  * My scriptures (Simple mode refinement, phase 2, Skylar Dec 1): the reader picks which traditions show. The rules are
  * in src/lib/my-scriptures.ts (checked by scripts/test-simple-mode.mts); this file has the catalog side and the
  * pieces on screen:
- *  - ScripturePicker: colour chips with the tradition tags (palette.ts), multi-select, and "Show me everything";
+ *  - ScripturePicker: presets first (Protestant / Catholic / Orthodox-Ethiopian Bible, Qur'an, Tanakh, Everything), then
+ *    colour chips with the tradition tags (palette.ts), then add-ons inside a chosen tradition (Bible + Apocrypha + Enoch...);
  *  - ScripturesCard: Home's one-time inline card in Simple for new readers (never a modal; at most one Home visit);
  *  - ShowingLine: "Showing: Christianity · Edit" at the top of the menu's Scriptures list (Edit opens the picker in place).
  * Settings has the same picker (settings-panel.tsx).
@@ -14,8 +15,9 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import { scriptureShelves } from "@/lib/catalog";
 import { SITE_SIDE } from "@/lib/site";
-import { getSettings, setMyScriptures, updateSettings, useSettings } from "@/lib/settings";
-import { effectiveChoice, showingLabel, toggleChoice } from "@/lib/my-scriptures";
+import { getSettings, setScriptureScope, updateSettings, useSettings } from "@/lib/settings";
+import { PRESETS, addonsFor, cleanOff, effectiveChoice, effectiveOff, presetOf, showingLabel, toggleAddon, toggleChoice, type Scope } from "@/lib/my-scriptures";
+import { setBibleCanon } from "./bible-canon";
 import { traditionTag } from "@/lib/palette";
 import { CheckIcon, CloseIcon } from "./icons";
 
@@ -48,63 +50,135 @@ export function useMyScriptures(): string[] {
   return useMemo(() => (MY_SCRIPTURES_ON ? effectiveChoice(myScriptures, TRADITION_IDS) : []), [myScriptures]);
 }
 
+/** The add-ons that are off, as they apply (empty with no tradition chosen; always empty on Library Across). Outside React. */
+export const getAddonsOff = (): string[] => (MY_SCRIPTURES_ON ? effectiveOff(getMyScriptures(), getSettings().addonsOff) : []);
+/** The add-ons that are off, as they apply (the menu narrows its shelves by these). */
+export function useAddonsOff(): string[] {
+  const { myScriptures, addonsOff } = useSettings();
+  return useMemo(() => (MY_SCRIPTURES_ON ? effectiveOff(effectiveChoice(myScriptures, TRADITION_IDS), addonsOff) : []), [myScriptures, addonsOff]);
+}
+/** The saved choice as the picker edits it (the add-ons kept even while no tradition is picked). */
+export function useScope(): Scope {
+  const trads = useMyScriptures();
+  const { addonsOff } = useSettings();
+  return useMemo(() => ({ trads, off: cleanOff(addonsOff) }), [trads, addonsOff]);
+}
+/** Saves a choice: the traditions and add-ons at once; a preset also sets the Bible canon (bible-canon.tsx). */
+export function saveScope(s: Scope) {
+  setScriptureScope(s.trads, s.off);
+  if (s.canon) setBibleCanon(s.canon);
+}
+
 /**
- * The chips. `value` / `onChange`: the choice being made (the caller saves it: Settings at once, Home's card on
- * Done). An empty value is "everything", shown as its own pressed button.
+ * What would you like to read? Presets first (one tap, in the words people use; they only set the toggles below),
+ * then the traditions as chips, then, for each chosen tradition that has them, its add-ons (Christianity: Bible base +
+ * Apocrypha, Enoch & the Ethiopian books, other Christian writings). `value` / `onChange`: the choice being made (the
+ * caller saves it: Settings at once, Home's card on Done). `onPreset`: what a preset tap does when that isn't the same
+ * as a change (Home's card finishes at once). Nothing picked = everything.
  */
-export function ScripturePicker({ value, onChange, labelledBy }: { value: string[]; onChange: (next: string[]) => void; labelledBy?: string }) {
-  const everything = value.length === 0;
+export function ScripturePicker({ value, onChange, onPreset, labelledBy }: { value: Scope; onChange: (next: Scope) => void; onPreset?: (next: Scope) => void; labelledBy?: string }) {
+  const active = presetOf(value.trads, value.off)?.id;
+  const chosenWithAddons = TRADITION_LIST.filter((t) => value.trads.includes(t.id) && addonsFor(t.id).length);
   return (
-    <div className="space-y-2">
-      <div role="group" aria-labelledby={labelledBy} className="flex flex-wrap gap-2">
-        {TRADITION_LIST.map((t) => {
-          const on = value.includes(t.id);
+    <div className="space-y-3">
+      <div role="group" aria-labelledby={labelledBy} className="grid gap-2 sm:grid-cols-2">
+        {PRESETS.map((p) => {
+          const on = active === p.id;
           return (
             <button
-              key={t.id}
+              key={p.id}
               type="button"
               aria-pressed={on}
-              data-trad={t.id}
-              onClick={() => onChange(toggleChoice(value, t.id))}
-              className={`flex min-h-11 items-center gap-2 rounded-full border py-1 pl-1.5 pr-3 text-left text-sm ${
-                on ? "border-accent bg-accent-soft font-semibold text-ink" : "border-line bg-raised text-muted hover:border-faint hover:text-ink"
-              }`}
+              data-preset={p.id}
+              onClick={() => (onPreset ?? onChange)(p.scope)}
+              className={`flex min-h-14 flex-col justify-center rounded-xl border px-3 py-2 text-left ${on ? "border-accent bg-accent-soft text-ink" : "border-line bg-raised text-ink hover:border-faint"}`}
             >
-              {traditionTag(t.id) && (
-                <span className="trad-tag" aria-hidden="true">
-                  {traditionTag(t.id)}
-                </span>
-              )}
-              <span>{t.name}</span>
-              {on && <CheckIcon width={16} height={16} className="shrink-0 text-accent" aria-hidden />}
+              <span className="flex items-center gap-2 text-sm font-semibold">
+                <span className="min-w-0 flex-1">{p.label}</span>
+                {on && <CheckIcon width={16} height={16} className="shrink-0 text-accent" aria-hidden />}
+              </span>
+              <span className="text-xs text-muted">{p.hint}</span>
             </button>
           );
         })}
       </div>
-      <button
-        type="button"
-        aria-pressed={everything}
-        onClick={() => onChange([])}
-        className={`flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm ${everything ? "border-accent bg-accent-soft font-semibold text-ink" : "border-line text-muted hover:border-faint hover:text-ink"}`}
-      >
-        Show me everything
-        {everything && <CheckIcon width={16} height={16} className="shrink-0 text-accent" aria-hidden />}
-      </button>
+      <div>
+        <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-faint">Or pick traditions yourself</p>
+        <div role="group" aria-label="Traditions" className="flex flex-wrap gap-2">
+          {TRADITION_LIST.map((t) => {
+            const on = value.trads.includes(t.id);
+            return (
+              <button
+                key={t.id}
+                type="button"
+                aria-pressed={on}
+                data-trad={t.id}
+                onClick={() => onChange({ trads: toggleChoice(value.trads, t.id), off: value.off })}
+                className={`flex min-h-11 items-center gap-2 rounded-full border py-1 pl-1.5 pr-3 text-left text-sm ${
+                  on ? "border-accent bg-accent-soft font-semibold text-ink" : "border-line bg-raised text-muted hover:border-faint hover:text-ink"
+                }`}
+              >
+                {traditionTag(t.id) && (
+                  <span className="trad-tag" aria-hidden="true">
+                    {traditionTag(t.id)}
+                  </span>
+                )}
+                <span>{t.name}</span>
+                {on && <CheckIcon width={16} height={16} className="shrink-0 text-accent" aria-hidden />}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      {chosenWithAddons.map((t) => (
+        <div key={t.id} role="group" aria-label={`${t.name} includes`} className="space-y-1.5 rounded-xl border border-line bg-raised p-2.5">
+          <p className="text-xs font-semibold uppercase tracking-wide text-faint">{t.name} includes</p>
+          {/* the base is always there: the Bible, the Tanakh, the Qur'an */}
+          <p className="text-sm text-muted">{BASE_LINE[t.id] ?? `${t.name}'s scripture`} <span className="text-faint">(always)</span></p>
+          {addonsFor(t.id).map((a) => {
+            const on = !value.off.includes(a.id);
+            return (
+              <button
+                key={a.id}
+                type="button"
+                aria-pressed={on}
+                data-addon={a.id}
+                onClick={() => onChange({ trads: value.trads, off: toggleAddon(value.off, a.id) })}
+                className={`flex min-h-11 w-full items-center gap-2 rounded-lg border px-3 py-1.5 text-left text-sm ${on ? "border-accent bg-accent-soft text-ink" : "border-line text-muted hover:border-faint hover:text-ink"}`}
+              >
+                <span className="min-w-0 flex-1">
+                  <span className={on ? "font-semibold" : ""}>+ {a.label}</span>
+                  <span className="block text-xs text-muted">{a.hint}</span>
+                </span>
+                {on && <CheckIcon width={16} height={16} className="shrink-0 text-accent" aria-hidden />}
+              </button>
+            );
+          })}
+        </div>
+      ))}
+      <p className="text-xs text-faint">Everything stays one tap away: search still finds it all, and the menu has a Show all scriptures row.</p>
     </div>
   );
 }
 
+/** What each tradition's base holds, said plainly (honest counts: the Old and New Testament shelves are 39 + 27 books). */
+const BASE_LINE: Record<string, string> = {
+  christianity: "The Bible: Old and New Testaments (66 books)",
+  judaism: "Tanakh: Torah, Prophets and Writings",
+  islam: "The Qur'an",
+};
+
 /** The picker as a setting (Settings; the menu's Edit): every tap is saved at once. */
 export function MyScripturesControl() {
-  const chosen = useMyScriptures();
+  const scope = useScope();
   const id = useId();
   return (
     <div className="space-y-2">
       <p id={id} className="text-sm text-muted">
-        Pick the traditions you read. The menu, Home, the verse of the day, themes and search follow it. Search still finds
+        What would you like to read? The menu, Home, the verse of the day, themes and search follow it. Search still finds
         everything.
       </p>
-      <ScripturePicker value={chosen} onChange={setMyScriptures} labelledBy={id} />
+      <ScripturePicker value={scope} onChange={saveScope} labelledBy={id} />
     </div>
   );
 }
@@ -116,7 +190,7 @@ let cardsUp = 0;
  * as answered (at most one Home visit), like Simple mode's heads-up note.
  */
 export function ScripturesCard() {
-  const [value, setValue] = useState<string[]>(() => getSettings().myScriptures);
+  const [value, setValue] = useState<Scope>(() => ({ trads: getSettings().myScriptures, off: cleanOff(getSettings().addonsOff) }));
   const id = useId();
   // Folded to one line first, so Verse of the day and Start reading aren't pushed down the phone (UX study, Dec 15)
   const [open, setOpen] = useState(false);
@@ -131,8 +205,8 @@ export function ScripturesCard() {
       }, 0);
     };
   }, []);
-  const done = (next: string[]) => {
-    setMyScriptures(next);
+  const done = (next: Scope) => {
+    saveScope(next);
     document.getElementById("home-today")?.focus();
   };
   const skip = (
@@ -154,7 +228,7 @@ export function ScripturesCard() {
     return (
       <section aria-labelledby={id} data-one-note className="relative mb-4 rounded-2xl border border-line bg-panel shadow-sm">
         <h2 id={id} className="sr-only">
-          Which scriptures do you read?
+          What would you like to read?
         </h2>
         <button
           type="button"
@@ -162,7 +236,7 @@ export function ScripturesCard() {
           onClick={() => setOpen(true)}
           className="flex min-h-12 w-full items-center gap-2 rounded-2xl py-2 pl-3 pr-12 text-left text-sm"
         >
-          <span className="min-w-0 flex-1 truncate text-muted">{value.length ? `Showing ${showingLabel(value, traditionName)}` : "Showing all scriptures"}</span>
+          <span className="min-w-0 flex-1 truncate text-muted">{value.trads.length ? `Showing ${showingLabel(value.trads, traditionName, undefined, value.off)}` : "Showing all scriptures"}</span>
           <span className="shrink-0 font-medium text-accent-text">Choose which</span>
         </button>
         {skip}
@@ -171,18 +245,18 @@ export function ScripturesCard() {
   return (
     <section aria-labelledby={id} data-one-note className="relative mb-4 rounded-2xl border border-line bg-panel p-3 shadow-sm sm:p-4">
       <h2 id={id} className="pr-10 font-serif text-lg font-semibold text-ink">
-        Which scriptures do you read?
+        What would you like to read?
       </h2>
-      <p className="mb-3 mt-0.5 pr-10 text-sm text-muted">Pick one or more and we&apos;ll keep the menu and Home to those. Change it anytime in Settings.</p>
+      <p className="mb-3 mt-0.5 pr-10 text-sm text-muted">Tap one to start, or pick your own below. Everything stays one tap away, and you can change it anytime in Settings.</p>
       {skip}
-      <ScripturePicker value={value} onChange={setValue} labelledBy={id} />
+      <ScripturePicker value={value} onChange={setValue} onPreset={done} labelledBy={id} />
       <button
         type="button"
         onClick={() => done(value)}
         className="mt-3 flex min-h-12 w-full items-center justify-center rounded-xl bg-accent px-4 font-semibold text-accent-ink shadow-sm hover:opacity-90 sm:w-auto"
       >
         {/* (none picked: an explicit "everything", the same as Show me everything) */}
-        {value.length ? "Done" : "Show everything"}
+        {value.trads.length ? "Done" : "Show everything"}
       </button>
     </section>
   );
@@ -199,10 +273,12 @@ export function ScripturesCard() {
  */
 export function ShowingLine({ heading = "Scriptures", filter = true }: { heading?: string; filter?: boolean }) {
   const chosen = useMyScriptures();
+  const scope = useScope();
+  const off = useAddonsOff();
   const [editing, setEditing] = useState(false);
   const id = useId();
   const on = filter && MY_SCRIPTURES_ON;
-  const label = showingLabel(chosen, traditionName, "All");
+  const label = showingLabel(chosen, traditionName, "All", off);
   return (
     <div className="px-4 pt-2">
       <div className="flex min-h-11 items-center gap-2">
@@ -224,7 +300,7 @@ export function ShowingLine({ heading = "Scriptures", filter = true }: { heading
       </div>
       {on && editing && (
         <div className="pb-2">
-          <ScripturePicker value={chosen} onChange={setMyScriptures} labelledBy={id} />
+          <ScripturePicker value={scope} onChange={saveScope} labelledBy={id} />
         </div>
       )}
     </div>

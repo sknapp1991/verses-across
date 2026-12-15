@@ -41,8 +41,18 @@ import {
   resumeRuleJs,
 } from "../src/lib/simple-home";
 import {
+  ADDONS,
+  PRESETS,
   accordionNext,
   chosenFirst,
+  cleanOff,
+  effectiveCanon,
+  effectiveOff,
+  hiddenShelves,
+  narrowed,
+  presetOf,
+  toggleAddon,
+  visibleShelves,
   cleanChoice,
   dailyFrom,
   effectiveChoice,
@@ -420,6 +430,39 @@ check("buzz: already filled on load: none", shouldBuzz(null, true, null, "2026-1
 check("buzz: still empty: none", shouldBuzz(false, false, null, "2026-12-01"), false);
 check("buzz: once a day", shouldBuzz(false, true, "2026-12-01", "2026-12-01"), false);
 check("buzz: a new day may buzz again", shouldBuzz(false, true, "2026-11-30", "2026-12-01"), true);
+
+/* ---- canon / scope picker: presets and add-ons (Dec 15) ---- */
+import { readFileSync } from "node:fs";
+const CAT = JSON.parse(readFileSync(new URL("../data/catalog.json", import.meta.url), "utf8")) as { religions: { id: string; collections: { id: string; items: { work?: string; id: string; status?: string }[] }[] }[] };
+const shelfIds = (r: string) => CAT.religions.find((x) => x.id === r)!.collections.map((c) => c.id);
+const books = (r: string, ids: string[]) => new Set(CAT.religions.find((x) => x.id === r)!.collections.filter((c) => ids.includes(c.id)).flatMap((c) => c.items.map((i) => `${i.work}/${i.id}`))).size;
+const PROT = PRESETS.find((p) => p.id === "protestant")!.scope.off;
+check("add-ons: every shelf id exists in the catalog", ADDONS.every((a) => (a.cols ?? a.except!).every((id) => shelfIds(a.trad).includes(id))), true);
+check("add-ons: the Protestant preset's label count is the real one (39 + 27)", books("christianity", ["ot", "nt"]), 66);
+check("add-ons: old saved choices load with every add-on on", effectiveOff(["christianity"], cleanOff(undefined)), []);
+check("add-ons: unknown ids are dropped", cleanOff(["christianity:ethiopian", "zzz", "christianity:ethiopian", 3]), ["christianity:ethiopian"]);
+check("add-ons: toggle off and on", toggleAddon(toggleAddon([], "islam:later"), "islam:later"), []);
+check("add-ons: with nothing chosen (everything) none are off", effectiveOff([], PROT), []);
+check("Protestant hides apocrypha, Catholic, Ethiopian and writings shelves", [...hiddenShelves("christianity", shelfIds("christianity"), PROT)].sort(), ["apocrypha", "catholic-ot", "catholic-nt", "christian-classics", "catholic-theology", "early-church", "ethiopian-ot", "ethiopian-nt", "ethiopian-tradition"].sort());
+check("Protestant keeps the Testaments", visibleShelves("christianity", shelfIds("christianity").map((id) => ({ id })), PROT).map((c) => c.id), ["ot", "nt"]);
+check("Orthodox/Ethiopian shows Enoch and Jubilees' shelf, not the Fathers", visibleShelves("christianity", shelfIds("christianity").map((id) => ({ id })), PRESETS.find((p) => p.id === "orthodox")!.scope.off).map((c) => c.id).includes("ethiopian-ot"), true);
+check("the shelf with the book being read stays", visibleShelves("christianity", [{ id: "ot" }, { id: "apocrypha" }], PROT, (c) => c.id === "apocrypha").map((c) => c.id), ["ot", "apocrypha"]);
+check("Show all keeps every shelf", visibleShelves("christianity", [{ id: "ot" }, { id: "apocrypha" }], PROT, () => false, true).length, 2);
+check("Tanakh hides the Mishnah, Talmud and later writings", visibleShelves("judaism", shelfIds("judaism").map((id) => ({ id })), ["judaism:later"]).map((c) => c.id), ["torah", "neviim", "ketuvim"]);
+check("Qur'an hides Hadith and the rest", visibleShelves("islam", shelfIds("islam").map((id) => ({ id })), ["islam:later"]).map((c) => c.id), ["quran"]);
+check("an add-on only touches its own tradition", visibleShelves("islam", [{ id: "quran" }, { id: "hadith" }], PROT).length, 2);
+check("presets: each is recognised exactly", PRESETS.map((p) => presetOf(p.scope.trads, p.scope.off)?.id), PRESETS.map((p) => p.id));
+check("presets: Protestant + the Deuterocanon is the Catholic preset", presetOf(["christianity"], toggleAddon(PROT, "christianity:deuterocanon"))?.id, "catholic");
+check("presets: Protestant + Other writings is no preset", presetOf(["christianity"], toggleAddon(PROT, "christianity:writings")), undefined);
+check("presets: all of Christianity, nothing off, is no preset (it is not Everything)", presetOf(["christianity"], []), undefined);
+check("narrowed: Protestant yes, Everything no", [narrowed(["christianity"], PROT), narrowed([], PROT), narrowed(["christianity"], [])], [true, false, false]);
+check("narrowed: an add-on of an unchosen tradition doesn't count", narrowed(["islam"], PROT), false);
+check("canon: Catholic with the Deuterocanon off reads as any", effectiveCanon("catholic", ["christianity"], PROT), "any");
+check("canon: Catholic with it on stays", effectiveCanon("catholic", ["christianity"], PRESETS.find((p) => p.id === "catholic")!.scope.off), "catholic");
+check("canon: Ethiopian with its add-on off reads as any", effectiveCanon("ethiopian", ["christianity"], ["christianity:ethiopian"]), "any");
+check("canon: Protestant is never changed", effectiveCanon("protestant", ["christianity"], PROT), "protestant");
+check("label: a preset names itself", showingLabel(["christianity"], (id) => NAME[id], "All", PROT), "Protestant Bible");
+check("label: no preset keeps the tradition name", showingLabel(["christianity"], (id) => NAME[id], "All", []), "Christianity");
 
 console.log(`${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);

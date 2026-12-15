@@ -10,7 +10,7 @@ import { touch } from "./stamps";
 import { cleanTabs, isBookTab, MAX_TABS } from "./tab-kinds";
 import { deviceMode, startMode, type OpenOn, type UiMode } from "./simple-home";
 import { coloursNewsDue, paletteForcesDark, startAccent, startPalette, type UiAccent, type UiPalette } from "./palette";
-import { cleanChoice, scripturesCardDue } from "./my-scriptures";
+import { cleanChoice, cleanOff, scripturesCardDue } from "./my-scriptures";
 import { isCanon, type Canon } from "./library-layers";
 import { cleanCustomPalette, cleanCustomTokens, CUSTOM_TOKENS_V, deriveAll, type CustomPalette, type CustomTokens } from "./custom-palette";
 
@@ -195,6 +195,12 @@ export type Settings = {
    * default). Synced (SYNCED_SETTINGS). Verses Across only: Library Across ignores it.
    */
   myScriptures: string[];
+  /**
+   * The add-ons that are switched OFF inside the chosen traditions (my-scriptures.ts ADDONS: "christianity:deuterocanon"
+   * = no Apocrypha & Deuterocanon shelves). [] (the default, and every setting saved before add-ons) = all on.
+   * Synced (SYNCED_SETTINGS). Verses Across only.
+   */
+  addonsOff: string[];
   /** Home's one-time "Which scriptures do you read?" card has been answered or skipped (my-scriptures.ts scripturesCardDue). Per device. */
   scripturesAsked: boolean;
   /** Advanced: opening a tradition in the menu closes the others ("Keep one tradition open"); Simple always does. Per device. */
@@ -293,6 +299,7 @@ const DEFAULTS: Settings = {
   customTokensV: CUSTOM_TOKENS_V,
   coloursNewsSeen: true,
   myScriptures: [],
+  addonsOff: [],
   scripturesAsked: true,
   libraryAccordion: false,
   libraryLayersOpen: false,
@@ -407,6 +414,7 @@ function read(): Settings {
       uiAccent: startAccent(p),
       coloursNewsSeen: !coloursNewsDue(p),
       myScriptures: cleanChoice((p as { myScriptures?: unknown }).myScriptures),
+      addonsOff: cleanOff((p as { addonsOff?: unknown }).addonsOff),
       scripturesAsked: !scripturesCardDue(p),
       libraryAccordion: (p as { libraryAccordion?: unknown }).libraryAccordion === true,
       libraryLayersOpen: (p as { libraryLayersOpen?: unknown }).libraryLayersOpen === true,
@@ -452,7 +460,7 @@ export function getSettings(): Settings {
 }
 
 /** Settings that follow you to other devices with sync (sizes and layout stay per device). */
-export const SYNCED_SETTINGS = ["versions", "setups", "activeSetup", "palette", "versionColors", "langColors", "redLetter", "levelMarks", "highlightColor", "highlightExtra", "theme", "xrefOthers", "xrefOtherSide", "ttsMix", "ttsMixOrder", "ttsRecorded", "myScriptures", "bibleCanon"] as const;
+export const SYNCED_SETTINGS = ["versions", "setups", "activeSetup", "palette", "versionColors", "langColors", "redLetter", "levelMarks", "highlightColor", "highlightExtra", "theme", "xrefOthers", "xrefOtherSide", "ttsMix", "ttsMixOrder", "ttsRecorded", "myScriptures", "addonsOff", "bibleCanon"] as const;
 
 /** A saved or synced "Which Bible do you read?" (anything unknown: "any"). */
 export const cleanCanon = (x: unknown): Canon => (isCanon(x) ? x : "any");
@@ -500,6 +508,10 @@ export function setAccent(uiAccent: UiAccent) {
 /** Sets My scriptures ([] = everything); choosing anywhere also answers Home's one-time "Which scriptures" card. */
 export function setMyScriptures(myScriptures: string[]) {
   updateSettings({ myScriptures: cleanChoice(myScriptures), scripturesAsked: true });
+}
+/** Sets the traditions and which of their add-ons are off in one save (the canon picker; presets also set the canon). */
+export function setScriptureScope(myScriptures: string[], addonsOff: string[]) {
+  updateSettings({ myScriptures: cleanChoice(myScriptures), addonsOff: cleanOff(addonsOff), scripturesAsked: true });
 }
 
 function subscribe(l: () => void) {

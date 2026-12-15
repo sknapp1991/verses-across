@@ -27,8 +27,8 @@ import { totalUnread, useGroupsUnread } from "@/lib/group-unread";
 import { useGroups } from "@/lib/groups";
 import { openPanel, openSettings, openSheet } from "@/lib/ui-store";
 import { openJoinWithCode } from "./groups-section";
-import { accordionNext, chosenFirst, hiddenCount, menuRows, visibleTraditions, type MenuRow } from "@/lib/my-scriptures";
-import { ShowingLine, useMyScriptures } from "./my-scriptures";
+import { accordionNext, chosenFirst, hiddenCount, menuRows, narrowed, visibleShelves, visibleTraditions, type MenuRow } from "@/lib/my-scriptures";
+import { ShowingLine, useAddonsOff, useMyScriptures } from "./my-scriptures";
 import { DIRECTORY_NAME, DIRECTORY_PATH } from "@/lib/directory";
 import { countLine, flatLayer, forgetForBook, hasLayers, layerCount, layerGroups, layerId, layerLabel, layerOf, layerOpen, shownCols, soleBook, type Layer, type LayerOverrides } from "@/lib/library-layers";
 import { useCanonOverrides } from "./bible-canon";
@@ -202,6 +202,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const accordion = simple || libraryAccordion;
   // My scriptures (phase 2): only the chosen traditions (and the one being read), unless "Show all" is pressed.
   const chosen = useMyScriptures();
+  const addonsOff = useAddonsOff(); // (add-ons switched off inside a chosen tradition: no Apocrypha shelf for "just the Bible")
   const [showAll, setShowAll] = useState(false);
   const currentTrad = [...currentPath].find((id) => id.startsWith("r:"))?.slice(2) ?? null;
   const shelfIds = shelves.map((r) => r.id);
@@ -354,7 +355,9 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
    * one book shows that book instead. Only scripture: just its shelves.
    */
   const renderLayers = (r: Religion) => {
-    const groups = layerGroups(r.id, r.collections, overrides);
+    // (a shelf the reader's add-ons set aside stays hidden, unless the book being read is on it, or "Show all" is on)
+    const shown = visibleShelves(r.id, r.collections, addonsOff, (c) => c.items.some((i) => i.work === ref.work && i.id === ref.book), showAll);
+    const groups = layerGroups(r.id, shown, overrides);
     if (!hasLayers(groups)) return renderShelves(r, groups.flatMap((g) => g.cols));
     // A layer row the tradition places inside Scripture (layerAfter: Christianity's deuterocanon between the Testaments).
     const placed = (layer: string) => {
@@ -579,14 +582,14 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               );
             })}
             {/* My scriptures: a quiet way to everything else, so a filtered list is never a dead end */}
-            {(moreCount > 0 || showAll) && chosen.length > 0 && (
+            {(moreCount > 0 || showAll || narrowed(chosen, addonsOff)) && chosen.length > 0 && (
               <li>
                 <button
                   type="button"
                   onClick={() => setShowAll((v) => !v)}
                   className="flex min-h-11 w-full items-center gap-1.5 rounded-lg px-2 pl-[1.65rem] text-left text-sm text-muted hover:bg-raised hover:text-ink"
                 >
-                  {showAll ? "Show only my scriptures" : `Show all scriptures (${moreCount} more)`}
+                  {showAll ? "Show only my scriptures" : moreCount > 0 ? `Show all scriptures (${moreCount} more)` : "Show all scriptures"}
                 </button>
               </li>
             )}

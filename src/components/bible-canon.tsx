@@ -6,15 +6,20 @@
  * In Display options (Reading) and in Settings (My scriptures). Verses Across only.
  */
 import { useId, useMemo } from "react";
-import { DEFAULT_VERSIONS } from "@/lib/catalog";
+import { DEFAULT_VERSIONS, scriptureShelves } from "@/lib/catalog";
 import { SITE_SIDE } from "@/lib/site";
 import { getSettings, updateSettings, useSettings } from "@/lib/settings";
+import { effectiveCanon, effectiveChoice } from "@/lib/my-scriptures";
 import { CANONS, canonOverrides, canonVersions, type Canon, type LayerOverrides } from "@/lib/library-layers";
 
 /** The menu's overrides for the reader's canon (none on Library Across). */
 export function useCanonOverrides(): LayerOverrides | undefined {
-  const { bibleCanon } = useSettings();
-  return useMemo(() => (SITE_SIDE === "library" || bibleCanon === "any" ? undefined : canonOverrides(bibleCanon)), [bibleCanon]);
+  const { bibleCanon, myScriptures, addonsOff } = useSettings();
+  // (a canon whose add-on is switched off reads as "any": my-scriptures.ts effectiveCanon)
+  return useMemo(() => {
+    const canon = effectiveCanon(bibleCanon, effectiveChoice(myScriptures, scriptureShelves.map((r) => r.id)), addonsOff);
+    return SITE_SIDE === "library" || canon === "any" ? undefined : canonOverrides(canon);
+  }, [bibleCanon, myScriptures, addonsOff]);
 }
 
 /** Picks a canon (and, for Catholic, the Douay-Rheims when no Bible versions are saved yet). */
