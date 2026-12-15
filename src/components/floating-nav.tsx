@@ -8,12 +8,12 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { chapterTitle, findBook, readHref, type BookRef } from "@/lib/catalog";
-import { useMediaQuery, WIDE_QUERY } from "@/lib/settings";
+import { NARROW_COLUMNS_QUERY, useMediaQuery, WIDE_QUERY } from "@/lib/settings";
 import { ChevronLeft, ChevronRight } from "./icons";
 
 const KEY = "gs:navpos:v1"; // { x, y } as fractions of the window (pill centre)
 type Pos = { x: number; y: number };
-const DEFAULT: Pos = { x: 0.5, y: 0.9 };
+const DEFAULT: Pos = { x: 0.5, y: 0.94 }; // (a computer: low and centred, clear of the text lines above it)
 
 function readPos(): Pos | null {
   try {
@@ -88,6 +88,9 @@ export function FloatingNav({ prev, next, versions, faint, raised }: { prev?: Bo
   // Phone: while the chapter's own ‹ › buttons (under its name, and at its end) are on screen, the pill
   // steps aside, so there's never two sets of arrows at once.
   const wide = useMediaQuery(WIDE_QUERY, true);
+  // A tablet upright (UX batch 4): the text is 5-6 words wide, so a pill in the middle of it covers words: it
+  // takes the phone's corner spot (and fades out while scrolling) until the reader moves it.
+  const narrow = useMediaQuery(NARROW_COLUMNS_QUERY, false);
   const [navSeen, setNavSeen] = useState(false);
   const chapter = `${prev?.work}/${prev?.book}/${prev?.chapter}|${next?.work}/${next?.book}/${next?.chapter}`;
   useEffect(() => {
@@ -112,7 +115,7 @@ export function FloatingNav({ prev, next, versions, faint, raised }: { prev?: Bo
   // The default spot moves up above the read-aloud bar while it's open.
   const y = !custom && raised ? 0.78 : pos.y;
   // Phone default: the bottom right corner (out of the way of the text); above the player, or its chip, while it reads.
-  const phoneDefault = !wide && !custom;
+  const phoneDefault = (!wide || narrow) && !custom;
   const left = Math.min(W - pw - 6, Math.max(6, phoneDefault ? W - pw - 10 : pos.x * W - pw / 2));
   const above = !custom && raised ? (barTop != null ? barTop - ph - 10 : !wide ? H - ph - 12 - 60 : null) : null;
   // Phone default: above the home indicator (the bottom safe area is ~34 px in full screen on iPhones).
@@ -178,7 +181,16 @@ export function FloatingNav({ prev, next, versions, faint, raised }: { prev?: Bo
       // showing or hiding changes the window height it's measured from) counts as a layout shift; a transform doesn't.
       style={{ left: 0, top: 0, transform: `translate(${Math.round(left)}px, ${Math.round(top)}px)` }}
       className={`fixed z-40 flex items-center gap-0.5 rounded-full border border-line/70 bg-panel/55 p-0.5 shadow-lg backdrop-blur-sm transition-opacity duration-300 ${
-        aside ? "pointer-events-none opacity-0" : dragging ? "opacity-100" : faint ? "opacity-40 hover:opacity-100" : "opacity-90"
+        aside
+          ? "pointer-events-none opacity-0"
+          : dragging
+            ? "opacity-100"
+            : faint
+              ? // while scrolling: a phone keeps it faint in its corner; a tablet or computer hides it (a mouse brings it back by hovering; touch can't tap it by accident)
+                wide
+                ? "opacity-0 hover:opacity-100 [@media(hover:none)]:pointer-events-none"
+                : "opacity-40 hover:opacity-100"
+              : "opacity-90"
       }`}
       aria-hidden={aside || undefined}
       inert={aside || undefined}

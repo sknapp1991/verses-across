@@ -31,6 +31,8 @@ import { PanelHeader } from "./panel-header";
 const label = (r: BookRef) => chapterTitle(findBook(r.work, r.book), r.chapter, r.book);
 
 export function PlansPanel({ onNavigate }: { onNavigate?: () => void }) {
+  // the plan just started here: its card shows "Read Day 1 · …" so Start leads straight into reading
+  const [fresh, setFresh] = useState<string | null>(null);
   const started = useStartedPlans();
   const mine = useCustomPlans();
   // a plan started on the other site shows here too (its readings open there); only new ones are this site's.
@@ -47,7 +49,7 @@ export function PlansPanel({ onNavigate }: { onNavigate?: () => void }) {
         </div>
         <section aria-label="Reading plans" className="space-y-4">
       {active.map((p) => (
-        <ActivePlan key={p.id} plan={p} start={started[p.id].start} onNavigate={onNavigate} />
+        <ActivePlan key={p.id} plan={p} start={started[p.id].start} onNavigate={onNavigate} fresh={fresh === p.id} />
       ))}
       <div>
         <h3 className="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-faint">{active.length ? "More plans" : "Start a reading plan"}</h3>
@@ -62,6 +64,7 @@ export function PlansPanel({ onNavigate }: { onNavigate?: () => void }) {
                 type="button"
                 onClick={() => {
                   startPlan(p.id);
+                  setFresh(p.id);
                   toast(`Started: ${p.name}. Day 1 is ready.`);
                 }}
                 className="min-h-10 shrink-0 rounded-lg border border-accent px-3 text-sm font-medium text-accent hover:bg-accent-soft"
@@ -79,7 +82,7 @@ export function PlansPanel({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-function ActivePlan({ plan, start, onNavigate }: { plan: PlanDef; start: number; onNavigate?: () => void }) {
+function ActivePlan({ plan, start, onNavigate, fresh }: { plan: PlanDef; start: number; onNavigate?: () => void; fresh?: boolean }) {
   useStudy(); // re-render when chapters are ticked
   const { ref, versions } = useReaderState();
   const days = useMemo(() => planDays(plan), [plan]);
@@ -113,6 +116,8 @@ function ActivePlan({ plan, start, onNavigate }: { plan: PlanDef; start: number;
       : behind < 0
         ? " · ahead of schedule"
         : " · on track";
+  // the first reading of the day not ticked yet (the primary button right after Start)
+  const go = today ? (today.find((r) => !done(r)) ?? today[0]) : null;
   const pace = today ? `Day ${next + 1}${later}` : "Finished: well done! 🎉";
   return (
     // one look with the goals: a ring, the name and the pace; open it for the day's chapters (hub 777e6ee4)
@@ -132,6 +137,23 @@ function ActivePlan({ plan, start, onNavigate }: { plan: PlanDef; start: number;
           ›
         </span>
       </button>
+      {fresh && today && go && (
+        <div className="px-3 pb-3">
+          <Link
+            href={href(go)}
+            onClick={() => {
+              onNavigate?.();
+              closePanel("plans"); // (on a wide screen the panel sits beside the text: closing it leaves the reading clear)
+            }}
+            className="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl bg-accent px-4 text-accent-ink shadow-sm hover:opacity-90"
+          >
+            <span className="min-w-0 truncate font-semibold">
+              Read Day {next + 1} · {label(go)}
+            </span>
+            <span aria-hidden>→</span>
+          </Link>
+        </div>
+      )}
       {open && (
       <div className="border-t border-line px-3 pb-2 pt-1">
       {today ? (

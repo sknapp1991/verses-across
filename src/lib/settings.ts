@@ -561,6 +561,8 @@ export function useMediaQuery(query: string, serverValue = false) {
 }
 
 export const WIDE_QUERY = "(min-width: 768px) and (min-height: 501px)";
+/** Under this width, beside the 288px menu, several columns come out 5-6 words wide (a tablet upright): the automatic view is stacked. */
+export const NARROW_COLUMNS_QUERY = "(max-width: 999px)";
 /** A phone turned sideways: wide enough for 2–3 columns but short. */
 export const PHONE_LANDSCAPE_QUERY = "(orientation: landscape) and (max-height: 500px)";
 
@@ -575,10 +577,15 @@ export function versionColor(settings: Settings, v: { id: string; language: stri
   return settings.versionColors[v.id] || languageColor(settings, v.language);
 }
 
-/** Effective view: the saved choice, or automatic by screen width. */
+/**
+ * Effective view: the saved choice, or automatic by screen width: Columns on a computer (1000px and wider) and on a
+ * phone turned sideways, else Stacked per verse (UX batch 4: a tablet upright gave 3 columns of 5-6 words). Choosing
+ * Columns yourself always sticks.
+ */
 export function useViewMode(): ViewMode {
   const { view } = useSettings();
   const wide = useMediaQuery(WIDE_QUERY, true);
   const landscape = useMediaQuery(PHONE_LANDSCAPE_QUERY, false);
-  return view ?? (wide || landscape ? "column" : "stacked");
+  const narrow = useMediaQuery(NARROW_COLUMNS_QUERY, false);
+  return view ?? (landscape || (wide && !narrow) ? "column" : "stacked");
 }

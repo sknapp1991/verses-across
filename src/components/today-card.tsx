@@ -13,7 +13,7 @@ import { chapterTitle, DEFAULT_LOCATION, DEFAULT_VERSIONS, findBook, readHref, t
 import { getSettings } from "@/lib/settings";
 import { SITE_SIDE } from "@/lib/site";
 import { headsUpDone, markHeadsUpDone, setMode, useMode } from "@/lib/mode";
-import { ALL_PLANS, planDays, useStartedPlans, type PlanDef } from "@/lib/plans";
+import { ALL_PLANS, customPlanDef, planDays, useCustomPlans, useStartedPlans, type PlanDef } from "@/lib/plans";
 import { getItem, useStudy } from "@/lib/study";
 import { useActivity } from "@/lib/activity";
 import { dotSpoken, firstPick, isReadingDay, weekDots, weekLine } from "@/lib/simple-home";
@@ -176,10 +176,11 @@ function dayLabel(refs: BookRef[]) {
 function PlanStep() {
   const started = useStartedPlans();
   const { ready } = useStudy(); // (re-renders when a chapter is ticked)
+  const own = useCustomPlans(); // (the reader's own plans count too)
   const plan = useMemo(() => {
-    const mine = ALL_PLANS.filter((p) => (p.side ?? "scriptures") === SITE_SIDE && started[p.id]);
+    const mine = [...own.map(customPlanDef), ...ALL_PLANS.filter((p) => (p.side ?? "scriptures") === SITE_SIDE)].filter((p) => started[p.id]);
     return mine.sort((a, b) => started[b.id].start - started[a.id].start)[0] as PlanDef | undefined;
-  }, [started]);
+  }, [started, own]);
   const days = useMemo(() => (plan ? planDays(plan) : []), [plan]);
   if (!plan || !ready || !days.length) return null;
   const next = days.findIndex((d) => !d.every((r) => getItem("studied", r)));
@@ -187,8 +188,8 @@ function PlanStep() {
   const day = days[next];
   const go = day.find((r) => !getItem("studied", r)) ?? day[0];
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-line bg-paper px-3 py-2">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
+    <div className="flex items-center gap-3 rounded-xl border border-accent/60 bg-accent-soft px-3 py-2">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-panel text-accent">
         <CalendarIcon width={16} height={16} />
       </span>
       <Link href={readHref(go, versionsOf(go.work))} className="min-w-0 flex-1 py-1 text-sm hover:underline">
@@ -245,6 +246,8 @@ export function TodayCard({ last }: { last: BookRef | null }) {
   const resume = !!(last && lastEntry);
   return (
     <section id="home-today" tabIndex={-1} aria-label="Today" className="space-y-3 outline-none rounded-2xl border border-line bg-panel p-3 shadow-sm sm:p-4">
+      {/* an active plan's Day card comes first: it is what the reader chose to do today */}
+      <PlanStep />
       {!library && <DailyVerse bare versionsFor={versionsOf} />}
       {/* (until mounted: the button's room, without a chapter that may not be this reader's) */}
       <Link
@@ -266,7 +269,6 @@ export function TodayCard({ last }: { last: BookRef | null }) {
           or pick another
         </button>
       )}
-      <PlanStep />
       {simple && <WeekDots />}
     </section>
   );

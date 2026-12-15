@@ -219,7 +219,10 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
                 type="button"
                 role="radio"
                 aria-checked={everywhere === all}
-                onClick={() => setUi({ everywhere: all })}
+                onClick={() => {
+                  setUi({ everywhere: all });
+                  inputRef.current?.focus(); // (so the word can be edited right away)
+                }}
                 title={all ? "Every religion's texts and the philosophy shelves at once, in one version of each (English where there is one)" : "The text you are reading, in the versions below"}
                 className={`min-h-9 flex-1 rounded-md px-2 ${everywhere === all ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink"}`}
               >
@@ -236,7 +239,10 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
                 type="button"
                 role="radio"
                 aria-checked={state.allBooks === all}
-                onClick={() => setUi({ allBooks: all })}
+                onClick={() => {
+                  setUi({ allBooks: all });
+                  inputRef.current?.focus();
+                }}
                 className={`min-h-9 flex-1 rounded-md px-2 ${state.allBooks === all ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink"}`}
               >
                 {all ? "All books in the Library" : "This book"}
@@ -245,7 +251,7 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
           </div>
         )}
         {everywhere ? (
-          <p className="px-1 text-xs text-faint">In: every text, one version of each (English where there is one), grouped by religion.</p>
+          <p className="px-1 text-xs text-faint">In: every text, one version of each (English where there is one), grouped by religion. Tap a tradition to open it.</p>
         ) : (
           !libMode && <VersionFilter work={work} selected={selected} perVersion={result?.perVersion} />
         )}
@@ -359,6 +365,7 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
               tree={tree}
               result={result}
               shown={state.allVersions && !everywhere ? selected : null}
+              byTradition={everywhere}
               total={total}
               readerVersions={readerVersions}
               onNavigate={onNavigate}
@@ -635,6 +642,7 @@ function ResultTree({
   shown,
   total,
   readerVersions,
+  byTradition,
   onNavigate,
 }: {
   tree: RelGroup[];
@@ -643,6 +651,8 @@ function ResultTree({
   shown: string[] | null;
   total: number;
   readerVersions: string[];
+  /** All texts: start with one closed row per tradition (a colour dot, the name, the count) and a verse or two under it. */
+  byTradition?: boolean;
   onNavigate?: () => void;
 }) {
   // Few results: open every book. Many: books start closed (counts only).
@@ -655,15 +665,29 @@ function ResultTree({
   const isOpen = (id: string, dflt: boolean) => toggled[id] ?? dflt;
   const toggle = (id: string, dflt: boolean) => setToggled((t) => ({ ...t, [id]: !isOpen(id, dflt) }));
   const openBooks = total <= 25;
+  // All texts: every tradition starts closed (the long list was thousands of pixels deep), unless it is the only one.
+  const relDefault = byTradition ? tree.length === 1 : true;
 
   return (
     <ul className="space-y-0.5">
       {tree.map((r) => (
         <li key={r.id}>
-          <GroupButton open={isOpen(`r:${r.id}`, true)} onClick={() => toggle(`r:${r.id}`, true)} count={r.count} level={0}>
+          <GroupButton open={isOpen(`r:${r.id}`, relDefault)} onClick={() => toggle(`r:${r.id}`, relDefault)} count={r.count} level={0} dot={byTradition ? r.id : undefined}>
             {r.name}
           </GroupButton>
-          {isOpen(`r:${r.id}`, true) && (
+          {byTradition && !isOpen(`r:${r.id}`, relDefault) && r.collections[0]?.books[0] && (
+            // a taste of what is inside: the first verse or two of its first book
+            <LazyMount>
+              <BookHits
+                group={{ entry: r.collections[0].books[0].entry, hits: r.collections[0].books[0].hits.slice(0, 2) }}
+                result={result}
+                showVersions={shown}
+                readerVersions={readerVersions}
+                onNavigate={onNavigate}
+              />
+            </LazyMount>
+          )}
+          {isOpen(`r:${r.id}`, relDefault) && (
             <ul className="space-y-0.5 pl-3">
               {r.collections.map((c) => (
                 <li key={c.id}>
@@ -701,12 +725,15 @@ function GroupButton({
   onClick,
   count,
   level,
+  dot,
   children,
 }: {
   open: boolean;
   onClick: () => void;
   count: number;
   level: number;
+  /** A tradition's id: shows its colour dot (the accent-grey when the look has no tradition colours). */
+  dot?: string;
   children: React.ReactNode;
 }) {
   const Icon = open ? ChevronDown : ChevronRight;
@@ -720,10 +747,28 @@ function GroupButton({
       }`}
     >
       <Icon width={16} height={16} className="shrink-0 text-faint" />
+      {dot && <span data-trad={dot} aria-hidden className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: "var(--tc, var(--faint))" }} />}
       <span className="min-w-0 flex-1 truncate">{children}</span>
       <span className="shrink-0 rounded-full bg-raised px-2 text-xs tabular-nums text-muted">{count.toLocaleString()}</span>
     </button>
   );
+}
+
+/**
+ * Mounts its children only once near the screen (the samples under each tradition each load a book file: not all
+ * at once). Without IntersectionObserver it just shows them.
+ */
+function LazyMount({ children }: { children: React.ReactNode }) {
+  const [on, setOn] = useState(typeof IntersectionObserver === "undefined");
+  const el = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = el.current;
+    if (on || !node) return;
+    const io = new IntersectionObserver((es) => es.some((e) => e.isIntersecting) && setOn(true), { rootMargin: "300px" });
+    io.observe(node);
+    return () => io.disconnect();
+  }, [on]);
+  return <div ref={el} className={on ? "" : "min-h-16"}>{on && children}</div>;
 }
 
 function BookHits({

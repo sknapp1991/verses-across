@@ -33,6 +33,7 @@ import { LevelLegend, useLevelMarks } from "./reading-levels";
 import { RedLetterCtx, useRedLetter, VerseWords } from "./red-letter";
 import { DiffMark } from "./diff-mark";
 import { StudiedBox } from "./studied-box";
+import { PlanNextButton, PlanWalkBar } from "./plan-walk-bar";
 import { FloatingNav } from "./floating-nav";
 import { TapModesButton } from "./tap-modes";
 import { BackChip } from "./back-chip";
@@ -160,7 +161,7 @@ function ReadingProgress({ scroller, end, chapter, versions }: { scroller: RefOb
         if (lift) n.style.transform = `translateY(-${Math.round(lift)}px)`;
         n.style.opacity = "1";
         clearTimeout(hide);
-        hide = window.setTimeout(() => note.current && (note.current.style.opacity = "0"), 1400);
+        hide = window.setTimeout(() => note.current && (note.current.style.opacity = "0"), 1100);
       }
     };
     const onScroll = () => {
@@ -687,6 +688,8 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
     <ReaderToolbar title={title} subtitle={subtitle} bookRef={ref} versions={versions} prev={prev} next={next} />
     {/* opened from a study path's day: tick the day done here, and get back to the path (study-path-bar.tsx) */}
     <StudyPathBar bookRef={ref} />
+    {/* today's reading in a started plan: where this chapter sits, and Next (can be closed for the visit) */}
+    <PlanWalkBar bookRef={ref} versions={versions} />
     <div className="relative min-h-0 flex-1">
     {/* under the chapter's toolbar: how far through the chapter */}
     {allLoaded && <ReadingProgress scroller={scroller} end={chapterEnd} chapter={chapterId} versions={cols.length} />}
@@ -737,6 +740,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
         {allLoaded && sideOfWork(ref.work) === "library" && ref.chapter === (findBook(ref.work, ref.book)?.chapters ?? 0) && <SimilarBooks work={ref.work} />}
         {themes?.chapter === chapterId && themes.list.length > 0 && <ChapterThemes list={themes.list} />}
         {allLoaded && <GoDeeper work={ref.work} book={ref.book} chapter={ref.chapter} />}
+        {allLoaded && <PlanNextButton bookRef={ref} versions={versions} />}
         <ChapterNav prev={prev} next={next} versions={versions} />
         <Attribution versions={cols.map((c) => c.shown)} />
         {!(flow && next) && <ReadAlongSpacer ra={ra} />}
