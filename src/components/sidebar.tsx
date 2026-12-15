@@ -259,7 +259,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   }, []);
 
   const q = norm(query);
-  const anyJump = q ? (parseJump(query) ?? refJump(query, readerRef.work)) : null;
+  const anyJump = q ? (parseJump(query, readerRef.work) ?? refJump(query, readerRef.work)) : null;
   // "John 3:16" from the Library side: only with "Include the Scriptures" (otherwise it counts as a match there)
   const jumpHere = !!anyJump && (bothSides || LIBRARY_SHELVES.has(anyJump.hit.religion.id) === (side === "library"));
   const jump = jumpHere ? anyJump : null;
@@ -918,7 +918,7 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
   const icon = "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent desk:h-6 desk:w-6 desk:rounded-md";
   const ROW: Record<MenuRow | "progress" | "articles" | "lab", { label: string; icon: React.ReactNode; act?: () => void; href?: string; cls?: string }> = {
     home: { label: "Home", icon: <HomeIcon width={18} height={18} /> },
-    study: { label: "Study", icon: <LibraryIcon width={18} height={18} />, act: () => openPanel("study") },
+    study: { label: "My Study", icon: <LibraryIcon width={18} height={18} />, act: () => openPanel("study") },
     plans: { label: "Plans", icon: <CalendarIcon width={18} height={18} />, act: () => openPanel("plans") },
     group: {
       label: groups.length === 1 ? "Group" : "Groups",

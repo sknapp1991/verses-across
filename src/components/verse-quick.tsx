@@ -86,8 +86,8 @@ export function VerseQuick({
           className={`${item} ${fav ? "text-accent" : ""}`}
           onClick={() => {
             const on = toggle("favorite", r);
+            // stays open (UX study, Dec 15): the next tap is often Note; the star and the toast show it worked
             toast(on ? `★ ${ref} added to favorites` : `Removed ${ref} from favorites`);
-            onClose();
           }}
         >
           <StarIcon width={18} height={18} fill={fav ? "currentColor" : "none"} />

@@ -29,7 +29,19 @@ const TABS: { kind: StudyKind; label: string; Icon: typeof StarIcon; empty: stri
   { kind: "studied", label: "Studied", Icon: CheckSquareIcon, empty: "Tick “Mark as studied” at the end of a chapter." },
 ];
 
-let lastTab: StudyKind | "articles" = "favorite";
+/** A list entry: one saved item, or in the All tab one verse with every kind saved on it. */
+type Entry = StudyItem & { kinds?: StudyKind[] };
+type TabId = StudyKind | "all" | "articles";
+/** All is first and the default (UX study, Dec 15: five tabs hid what a reader had saved). */
+let lastTab: TabId = "all";
+const KIND_BADGE: Partial<Record<StudyKind, { label: string; Icon: typeof StarIcon }>> = {
+  favorite: { label: "Favorite", Icon: StarIcon },
+  highlight: { label: "Highlight", Icon: MarkerIcon },
+  note: { label: "Note", Icon: NoteIcon },
+  later: { label: "Study later", Icon: ClockIcon },
+};
+// which item stands for a verse in All: the note (it has text), then the highlight (it has a colour), then the rest
+const KIND_RANK: StudyKind[] = ["note", "highlight", "favorite", "later"];
 /** The articles are on Verses Across only (on Library Across /articles goes there). */
 const ARTICLES = SITE_SIDE === "scriptures";
 /** The "this site only" choice's name (hub 3398dc66), and what its empty state says. */
@@ -57,7 +69,7 @@ export function StudyPanel({ onNavigate }: { onNavigate?: () => void }) {
   // palette (my brother's ticket 74253cbe: a teal highlight stays, so teal stays here too)
   const used = new Set(items.flatMap((i) => (i.kind === "highlight" && i.color ? [i.color] : [])));
   const filterColours = highlightColours([...extra, ...EXTRA_HIGHLIGHTS.map((h) => h.id).filter((id) => used.has(id) && !extra.includes(id))]);
-  const [tab, setTab] = useState<StudyKind | "articles">(lastTab);
+  const [tab, setTab] = useState<TabId>(lastTab);
   const [color, setColor] = useState<string | null>(null);
   const [religion, setReligion] = useState<string | null>(lastView.religion);
   const [bookF, setBookF] = useState<string | null>(lastView.book);
@@ -73,9 +85,25 @@ export function StudyPanel({ onNavigate }: { onNavigate?: () => void }) {
     for (const it of items) c[it.kind] = (c[it.kind] ?? 0) + 1;
     return c;
   }, [items]);
-  const inTab = useMemo(
-    () => items.filter((i) => i.kind === tab && (tab !== "highlight" || !color || i.color === color)),
-    [items, tab, color],
+  // All: one entry per verse, with the kinds saved on it (studied chapters are not "saved verses")
+  const merged = useMemo(() => {
+    const m = new Map<string, Entry>();
+    for (const it of items) {
+      if (!KIND_BADGE[it.kind]) continue;
+      const k = `${it.work}/${it.book}/${it.chapter}:${it.verse ?? ""}`;
+      const have = m.get(k);
+      if (!have) {
+        m.set(k, { ...it, kinds: [it.kind] });
+        continue;
+      }
+      const rep = KIND_RANK.indexOf(it.kind) < KIND_RANK.indexOf(have.kind) ? it : have;
+      m.set(k, { ...rep, updatedAt: Math.max(it.updatedAt, have.updatedAt), kinds: [...have.kinds!, it.kind], color: rep.color ?? have.color ?? it.color });
+    }
+    return [...m.values()];
+  }, [items]);
+  const inTab = useMemo<Entry[]>(
+    () => (tab === "all" ? merged : items.filter((i) => i.kind === tab && (tab !== "highlight" || !color || i.color === color))),
+    [items, merged, tab, color],
   );
   // Religions and books present in this tab (for the filters), in library order.
   const religions = useMemo(() => {
@@ -125,6 +153,16 @@ export function StudyPanel({ onNavigate }: { onNavigate?: () => void }) {
           the sync / backup box scroll away with the rest. */}
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
       <div role="tablist" aria-label="My Study" className="sticky top-0 z-10 flex flex-wrap gap-1 border-b border-line bg-panel px-2 py-1.5">
+        <button
+          role="tab"
+          type="button"
+          aria-selected={tab === "all"}
+          onClick={() => setTab("all")}
+          className={`flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-sm ${tab === "all" ? "bg-accent-soft font-medium text-accent" : "text-muted hover:bg-raised"}`}
+        >
+          All
+          {merged.length ? <span className="text-xs tabular-nums opacity-75">{merged.length}</span> : null}
+        </button>
         {TABS.map(({ kind, label, Icon }) => (
           <button
             key={kind}
@@ -240,7 +278,7 @@ export function StudyPanel({ onNavigate }: { onNavigate?: () => void }) {
       <div className="px-2 py-2">
         {tab === "articles" && ARTICLES ? (
           <ArticlesStudyTab onNavigate={onNavigate} />
-        ) : !ready ? null : !inTab.length && scope === "site" && [...allItems.values()].some((i) => i.kind === tab) ? (
+        ) : !ready ? null : !inTab.length && scope === "site" && [...allItems.values()].some((i) => (tab === "all" ? !!KIND_BADGE[i.kind] : i.kind === tab)) ? (
           <div className="px-4 py-8 text-center text-sm text-faint">
             <p>{OWN_EMPTY}</p>
             <button type="button" onClick={() => setStudyScope("all")} className="mt-3 min-h-11 rounded-lg border border-line px-4 text-ink hover:bg-raised">
@@ -249,7 +287,7 @@ export function StudyPanel({ onNavigate }: { onNavigate?: () => void }) {
             <p className="mt-2 text-xs">Items from {OTHER_NAME} open on {OTHER_NAME}.</p>
           </div>
         ) : list.length === 0 ? (
-          <p className="px-4 py-8 text-center text-sm text-faint">{inTab.length ? "Nothing matches these filters." : TABS.find((t) => t.kind === tab)!.empty}</p>
+          <p className="px-4 py-8 text-center text-sm text-faint">{inTab.length ? "Nothing matches these filters." : tab === "all" ? "Nothing saved yet. Tap a verse number to add a favorite, a highlight or a note." : TABS.find((t) => t.kind === tab)!.empty}</p>
         ) : (
           sort === "book" ? (
             // in book order, one folding group per book (hub ffc92c94): grouped by book wherever its items sit, and
@@ -327,13 +365,13 @@ function SyncLine() {
   );
 }
 
-function Row({ item, onNavigate }: { item: StudyItem; onNavigate?: () => void }) {
+function Row({ item, onNavigate }: { item: Entry; onNavigate?: () => void }) {
   const { versions, ref } = useReaderState();
   const book = findBook(item.work, item.book);
   const title = `${chapterTitle(book, item.chapter, item.book)}${item.verse ? `:${item.verse}` : ""}`;
   const vs = item.work === ref.work ? versions : (DEFAULT_VERSIONS[item.work] ?? []);
   const text = useVerseText(item, vs[0]);
-  const bg = item.kind === "highlight" ? highlightBg(item.color) : undefined;
+  const bg = item.kind === "highlight" || item.kinds?.includes("highlight") ? highlightBg(item.color) : undefined;
   return (
     <li className="group flex items-start gap-2 py-2.5 pl-2">
       <Link href={readHref(item, vs, item.verse)} onClick={onNavigate} className="min-w-0 flex-1 rounded-md">
@@ -341,6 +379,19 @@ function Row({ item, onNavigate }: { item: StudyItem; onNavigate?: () => void })
           <span className="font-semibold text-accent">{title}</span>
           <span className="shrink-0 text-[11px] tabular-nums text-faint">{formatStamp(item.kind === "studied" ? item.createdAt : item.updatedAt)}</span>
         </span>
+        {item.kinds && (
+          <span className="mt-0.5 flex flex-wrap gap-1">
+            {KIND_RANK.filter((k) => item.kinds!.includes(k)).map((k) => {
+              const { label, Icon } = KIND_BADGE[k]!;
+              return (
+                <span key={k} className="flex items-center gap-1 rounded-full bg-raised px-2 py-0.5 text-[11px] text-muted">
+                  <Icon width={11} height={11} aria-hidden />
+                  {label}
+                </span>
+              );
+            })}
+          </span>
+        )}
         {item.kind === "note" && <span className="mt-0.5 block whitespace-pre-line text-sm">{item.text}</span>}
         {item.verse && text && (
           <span className="mt-0.5 line-clamp-2 block rounded-sm font-serif text-sm text-muted" style={bg ? { background: bg } : undefined}>
@@ -353,14 +404,15 @@ function Row({ item, onNavigate }: { item: StudyItem; onNavigate?: () => void })
           </span>
         )}
       </Link>
-      <button
+      {/* (in All a verse can hold several kinds: take them off in their own tabs) */}
+      {!item.kinds && <button
         type="button"
         onClick={() => removeItem(item.id)}
         aria-label={`Remove ${title}`}
         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-faint hover:bg-raised hover:text-ink"
       >
         <CloseIcon width={16} height={16} />
-      </button>
+      </button>}
     </li>
   );
 }

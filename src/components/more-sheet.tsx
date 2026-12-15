@@ -42,6 +42,7 @@ import {
   LanguageColors,
   SavedSetups,
   ThemeToggle,
+  ColourSwatches,
   VersionChooser,
   ViewToggle,
   WidthControl,
@@ -152,6 +153,11 @@ function Body({ section }: { section: string }) {
                 <FontSizeControl />
                 <ThemeToggle />
               </div>
+            </div>
+            {/* the six looks, 2 taps from reading (Dec 15 study); tap the chosen one again for light/dark */}
+            <div className="space-y-1">
+              <span id="aa-colours" className="block text-sm font-medium">Colours</span>
+              <ColourSwatches labelledBy="aa-colours" hint moreLink />
             </div>
             <ViewToggle full heading />
             {/* the width right under the layout, as in the Aa panel (hub 814f3560) */}

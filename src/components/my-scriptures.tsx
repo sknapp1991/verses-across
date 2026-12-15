@@ -118,6 +118,8 @@ let cardsUp = 0;
 export function ScripturesCard() {
   const [value, setValue] = useState<string[]>(() => getSettings().myScriptures);
   const id = useId();
+  // Folded to one line first, so Verse of the day and Start reading aren't pushed down the phone (UX study, Dec 15)
+  const [open, setOpen] = useState(false);
   // Leaving Home with the card still up: it has been seen (never shown again). After a tick, and only if no card is
   // on screen then (React's development double mount mustn't count as leaving).
   useEffect(() => {
@@ -133,25 +135,46 @@ export function ScripturesCard() {
     setMyScriptures(next);
     document.getElementById("home-today")?.focus();
   };
+  const skip = (
+    <button
+      type="button"
+      onClick={() => {
+        // Skip: only "asked" (a choice synced from another device, or made in Settings, stays as it is)
+        updateSettings({ scripturesAsked: true });
+        document.getElementById("home-today")?.focus();
+      }}
+      aria-label="Skip"
+      title="Skip"
+      className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center rounded-lg text-faint hover:bg-raised hover:text-ink"
+    >
+      <CloseIcon width={16} height={16} />
+    </button>
+  );
+  if (!open)
+    return (
+      <section aria-labelledby={id} data-one-note className="relative mb-4 rounded-2xl border border-line bg-panel shadow-sm">
+        <h2 id={id} className="sr-only">
+          Which scriptures do you read?
+        </h2>
+        <button
+          type="button"
+          aria-expanded={false}
+          onClick={() => setOpen(true)}
+          className="flex min-h-12 w-full items-center gap-2 rounded-2xl py-2 pl-3 pr-12 text-left text-sm"
+        >
+          <span className="min-w-0 flex-1 truncate text-muted">{value.length ? `Showing ${showingLabel(value, traditionName)}` : "Showing all scriptures"}</span>
+          <span className="shrink-0 font-medium text-accent-text">Choose which</span>
+        </button>
+        {skip}
+      </section>
+    );
   return (
     <section aria-labelledby={id} data-one-note className="relative mb-4 rounded-2xl border border-line bg-panel p-3 shadow-sm sm:p-4">
       <h2 id={id} className="pr-10 font-serif text-lg font-semibold text-ink">
         Which scriptures do you read?
       </h2>
       <p className="mb-3 mt-0.5 pr-10 text-sm text-muted">Pick one or more and we&apos;ll keep the menu and Home to those. Change it anytime in Settings.</p>
-      <button
-        type="button"
-        onClick={() => {
-          // Skip: only "asked" (a choice synced from another device, or made in Settings, stays as it is)
-          updateSettings({ scripturesAsked: true });
-          document.getElementById("home-today")?.focus();
-        }}
-        aria-label="Skip"
-        title="Skip"
-        className="absolute right-1 top-1 flex h-11 w-11 items-center justify-center rounded-lg text-faint hover:bg-raised hover:text-ink"
-      >
-        <CloseIcon width={16} height={16} />
-      </button>
+      {skip}
       <ScripturePicker value={value} onChange={setValue} labelledBy={id} />
       <button
         type="button"
@@ -159,7 +182,7 @@ export function ScripturesCard() {
         className="mt-3 flex min-h-12 w-full items-center justify-center rounded-xl bg-accent px-4 font-semibold text-accent-ink shadow-sm hover:opacity-90 sm:w-auto"
       >
         {/* (none picked: an explicit "everything", the same as Show me everything) */}
-        {value.length ? `Done · ${showingLabel(value, traditionName)}` : "Done · show everything"}
+        {value.length ? "Done" : "Show everything"}
       </button>
     </section>
   );

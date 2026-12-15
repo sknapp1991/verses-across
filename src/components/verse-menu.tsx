@@ -250,7 +250,10 @@ function MenuBody({
           <button
             type="button"
             aria-pressed={fav}
-            onClick={() => toggle("favorite", r)}
+            onClick={() => {
+              const on = toggle("favorite", r);
+              toast(on ? `★ ${reference} added to favorites` : `Removed ${reference} from favorites`);
+            }}
             className={`${pill} ${fav ? "border-accent bg-accent-soft text-accent" : "border-line"}`}
           >
             <StarIcon width={18} height={18} fill={fav ? "currentColor" : "none"} /> {fav ? "Favorited" : "Favorite"}

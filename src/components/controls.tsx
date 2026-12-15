@@ -32,11 +32,13 @@ import {
 import type { Version } from "@/lib/schema";
 import { CheckIcon, CloseIcon, ColumnsIcon, GripIcon, MoonIcon, PaletteIcon, PencilIcon, RowsIcon, SunIcon, WidthIcon } from "./icons";
 import { useReaderState } from "./use-reader-state";
+import { openSettings, toast } from "@/lib/ui-store";
 import { LevelMarksControl } from "./reading-levels";
 import { sideOfWork } from "@/lib/side";
 import { setMode, useMode } from "@/lib/mode";
 import { pickOneVersion } from "@/lib/mode-versions";
 import { effectiveOpenOn } from "@/lib/simple-home";
+import { themeIsDark } from "@/lib/settings";
 import { openCustomColours } from "./custom-colours";
 import { ACCENT_NAMES, ACCENT_SWATCH, MAIN_PALETTES, PALETTE_PREVIEW, paletteForcesDark, UI_ACCENTS, type UiAccent, type UiPalette } from "@/lib/palette";
 import { disableDailyPush } from "@/lib/push";
@@ -1328,8 +1330,20 @@ export function PaletteSwatch({ p }: { p: UiPalette }) {
  * (RadioPills: one tab stop, arrow keys). A pick shows at once. Classic and Custom are not on this row: they live under
  * "Customize" (CustomizeColours below). Three to a row in a narrow panel, all six in one row where there is room (a
  * container query). */
-export function ColourSwatches({ labelledBy }: { labelledBy: string }) {
-  const { uiPalette } = useSettings();
+export function ColourSwatches({ labelledBy, hint = false, moreLink = false }: { labelledBy: string; hint?: boolean; moreLink?: boolean }) {
+  const { uiPalette, theme } = useSettings();
+  const osDark = useMediaQuery("(prefers-color-scheme: dark)");
+  const dark = themeIsDark(theme, osDark, uiPalette);
+  const night = paletteForcesDark(uiPalette);
+  const name = PALETTE_PREVIEW[uiPalette].name;
+  // Tapping the look you already have flips light/dark (the owner's idea). From Auto, the first flip is the explicit
+  // opposite of what is showing now, not back to Auto. Night is always dark, so it only says so.
+  const pick = (p: UiPalette) => {
+    if (p !== uiPalette) return setPalette(p);
+    if (night) return toast("Night is always dark");
+    updateSettings({ theme: dark ? "light" : "dark" });
+    toast(dark ? "Light mode on" : "Dark mode on"); // (the toast is a polite live region, so screen readers hear it)
+  };
   return (
     <div className="@container">
     <RadioPills
@@ -1342,13 +1356,29 @@ export function ColourSwatches({ labelledBy }: { labelledBy: string }) {
             <span key={p} className="flex flex-col items-center gap-1 py-1.5">
               <PaletteSwatch p={p} />
               {PALETTE_PREVIEW[p].name}
+              {/* the mode now showing, on the chosen card only (aria-hidden: the hint line says it in words) */}
+              {p === uiPalette && (
+                <span aria-hidden="true" className="absolute right-1 top-1 text-muted">
+                  {dark ? <MoonIcon width={12} height={12} /> : <SunIcon width={12} height={12} />}
+                </span>
+              )}
             </span>,
           ] as const,
       )}
-      onPick={setPalette}
+      onPick={pick}
       className="grid-cols-3 @[30rem]:grid-cols-6"
-      pillClassName="min-h-11 px-1 text-sm"
+      pillClassName="relative min-h-11 px-1 text-sm"
     />
+    {hint && (
+      <p className="px-1 pt-1.5 text-xs text-faint">
+        {night ? "Night \u00B7 Dark. Night is always dark." : `${name} \u00B7 ${dark ? "Dark" : "Light"}. Tap it again for ${dark ? "Light" : "Dark"}.`}
+      </p>
+    )}
+    {moreLink && (
+      <button type="button" onClick={() => openSettings("reading")} className="flex min-h-11 items-center px-1 text-sm font-medium text-accent underline-offset-2 hover:underline">
+        More colour options
+      </button>
+    )}
     </div>
   );
 }
@@ -1451,7 +1481,7 @@ export function ColoursControl({ showLabel = true }: { showLabel?: boolean }) {
           />
         )}
       </div>
-      <ColourSwatches labelledBy={id} />
+      <ColourSwatches labelledBy={id} hint />
       <p className="px-1 text-xs text-faint">{uiPalette === "custom" ? "Your own colours." : `${PALETTE_PREVIEW[uiPalette].hint}.`}</p>
       {/* Accent and Custom (and Classic, when saved) under one disclosure; open to start with when one is in use */}
       <button

@@ -31,7 +31,6 @@ import {
   PrivacyControl,
   SavedSetups,
   Switch,
-  ThemeToggle,
   TypographyControls,
   VersionChooser,
   ViewToggle,
@@ -165,9 +164,6 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
         </p>
         <Row label="Text size">
           <FontSizeControl />
-        </Row>
-        <Row label="Light or dark">
-          <ThemeToggle />
         </Row>
         <ColoursControl />
         <Row label="Zoom (the whole app)">

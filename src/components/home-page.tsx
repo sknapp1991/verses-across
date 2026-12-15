@@ -336,13 +336,20 @@ export function HomePage() {
           </div>
           <ModeSwitch />
         </div>
-        <div className="mt-5">
-          {note === "scriptures" && <ScripturesCard />}
+        {/* flex + order: on a phone the folded scriptures line comes after Today (verse of the day, Start reading); from md up it stays first, as before */}
+        <div className="mt-5 flex flex-col">
+          {note === "scriptures" && (
+            <div className="order-3 mt-3 md:order-1 md:mt-0">
+              <ScripturesCard />
+            </div>
+          )}
           <SimpleHeadsUp blocked={note !== "headsup"} />
           {/* Continue reading lives here now (with the verse of the day and today's plan) */}
-          <TodayCard last={last && lastEntry ? last : null} />
+          <div className="order-2">
+            <TodayCard last={last && lastEntry ? last : null} />
+          </div>
           {simple && (
-            <div className="mt-3">
+            <div className="order-4 mt-3">
               <SimpleGroupCard />
             </div>
           )}
