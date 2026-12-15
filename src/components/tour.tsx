@@ -186,7 +186,7 @@ const ALL_STEPS: Step[] = [
     title: "Levels, plans and sync",
     advanced: true,
     body: "Follow a reading plan or set a daily goal, and read with family in a study group. If you like, there are also badges and levels as you read; they stay quiet, and you can turn them off in Settings. Sync keeps your notes the same on your phone and computer, encrypted, with no account.",
-    where: "The trophy at the top (level and badges; tap the trophy in Progress to give it another icon) and the calendar (Plans & Goals). Sync is in My Study.",
+    where: "The trophy at the top (level and badges; tap the trophy in Progress to give it another icon) and the calendar (Guided reading: plans, goals, paths, themes). Sync is in My Study.",
     tryIt: { label: "Set up sync", go: openSyncDialog },
   },
   {

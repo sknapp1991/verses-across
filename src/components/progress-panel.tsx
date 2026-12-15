@@ -116,7 +116,7 @@ export function ProgressPanel() {
           className="flex min-h-11 w-full items-center justify-between rounded-xl border border-line px-4 text-sm hover:bg-raised"
         >
           <span>Reading plans and goals</span>
-          <span className="text-accent">Plans &amp; Goals →</span>
+          <span className="text-accent">Guided reading →</span>
         </button>
 
         {/* Streak headline */}

@@ -260,7 +260,7 @@ const PANEL_LABEL: Record<DockId, string> = {
   search: "Search",
   study: "My Study",
   progress: "Progress",
-  plans: "Plans & Goals",
+  plans: "Guided reading",
   groups: "Study groups",
   xref: "Cross references",
   interlinear: "Interlinear",
@@ -268,7 +268,7 @@ const PANEL_LABEL: Record<DockId, string> = {
   settings: "Settings",
 };
 /** Shorter names for the dock's tabs, so every tab fits without scrolling. */
-const TAB_LABEL: Record<DockId, string> = { search: "Search", study: "My Study", progress: "Progress", plans: "Plans & Goals", groups: "Groups", xref: "Cross refs", interlinear: "Interlinear", commentary: "Commentary", settings: "Settings" };
+const TAB_LABEL: Record<DockId, string> = { search: "Search", study: "My Study", progress: "Progress", plans: "Guided reading", groups: "Groups", xref: "Cross refs", interlinear: "Interlinear", commentary: "Commentary", settings: "Settings" };
 const PANEL_ICON: Record<DockId, React.ReactNode> = {
   search: <SearchIcon width={16} height={16} />,
   study: <LibraryIcon width={16} height={16} />,

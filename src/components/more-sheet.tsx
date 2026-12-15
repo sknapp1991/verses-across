@@ -272,7 +272,7 @@ function Tiles() {
       {!simple && <ProgressTile />}
       <Tile
         icon={<CalendarIcon />}
-        label="Plans & Goals"
+        label="Guided reading"
         onClick={() => go("plans")}
       />
       {/* (Simple mode: only for a reader in a group, as "My group"; Dec 1) */}

@@ -150,7 +150,7 @@ export const HELPER_TOOLS: BetaTool[] = [
   {
     name: "open_panel",
     description:
-      "Opens a part of the app on the reader's screen: settings (optionally at a section), my-study (favorites, notes, highlights, sync), plans (Plans & Goals), search (optionally with a query), themes, about, tour (the guided tour), groups (study groups), articles, study-lab. Call this when the reader asks where something is or how to change something, instead of describing the path.",
+      "Opens a part of the app on the reader's screen: settings (optionally at a section), my-study (favorites, notes, highlights, sync), plans (Guided reading: plans, study paths, themes, goals), search (optionally with a query), themes, about, tour (the guided tour), groups (study groups), articles, study-lab. Call this when the reader asks where something is or how to change something, instead of describing the path.",
     eager_input_streaming: true,
     input_schema: {
       type: "object",
@@ -176,7 +176,7 @@ export const HELPER_TOOLS: BetaTool[] = [
   {
     name: "create_study_plan",
     description:
-      "Saves a reading plan on the reader's device (it appears in Plans & Goals, ticked off day by day). Call this when the reader asks you to set up a plan or study guide, after agreeing its shape with them if it's unclear. Each day lists chapter references (\"John 3\", \"Psalm 23\", \"Surah 1\") and an optional one-line note.",
+      "Saves a reading plan on the reader's device (it appears in Guided reading > Plans, ticked off day by day). Call this when the reader asks you to set up a plan or study guide, after agreeing its shape with them if it's unclear. Each day lists chapter references (\"John 3\", \"Psalm 23\", \"Surah 1\") and an optional one-line note.",
     eager_input_streaming: true,
     input_schema: {
       type: "object",

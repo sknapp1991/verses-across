@@ -1,7 +1,7 @@
 "use client";
 /**
  * Phone: the bottom tab bar (Settings > Reading > "Bottom tabs (try it)", off until the owner has tried it): Read,
- * Search, My Study, Plans and More. The top bar then drops Menu, Home and Search (they carry .bt-drop) and keeps the
+ * Search, My Study, Guided (was Plans) and More. The top bar then drops Menu, Home and Search (they carry .bt-drop) and keeps the
  * title, Listen and Ask. More opens the Menu (Home, My Study, Plans, Settings, its More row for the tools, and the
  * library), so nothing the top bar had is out of reach.
  *
@@ -117,7 +117,7 @@ export function BottomTabs({ onMore, moreOpen }: { onMore: () => void; moreOpen:
         </li>
         <li className="flex">
           <button type="button" onClick={() => openPanel("plans")} aria-current={panelOn("plans") ? "page" : undefined} className={tab(panelOn("plans"))}>
-            <Face icon={<CalendarIcon />} label="Plans" />
+            <Face icon={<CalendarIcon />} label="Guided" />
           </button>
         </li>
         <li className="flex">

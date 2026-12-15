@@ -109,7 +109,7 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
       <Divider />
       <Group label="Progress, plans, goals and reading together">
         {/* (Progress, with the level: a tile in the left menu's grid since hub 652ff0a9 A) */}
-        <PanelButton id="plans" label="Plans and goals" title="Plans & Goals: reading plans and daily goals" icon={<CalendarIcon />} className={`hidden desk:flex ${SIMPLE}`} />
+        <PanelButton id="plans" label="Guided reading" title="Guided reading: plans, study paths, themes and daily goals" icon={<CalendarIcon />} className={`hidden desk:flex ${SIMPLE}`} />
         {/* (Study groups: a tile in the left menu, with the chat's new-message count; it was a button here, Advanced only, until hub 652ff0a9) */}
         <span className={`${ADV} hidden desk:flex`}>
           <TopPopover label="Read together: share this page" title="Read together: send a link to this exact spot" icon={<ShareIcon />}>

@@ -31,7 +31,7 @@ const TARGETS: Record<HighlightTarget, string[]> = {
   listen: ['header[data-top-bar] [aria-label^="Listen:"]'],
   ask: ["header[data-top-bar] [data-helper-button]"],
   "my-study": ['header[data-top-bar] [aria-label="My Study"]', 'header[data-top-bar] button[aria-label="Menu"]'],
-  plans: ['header[data-top-bar] [aria-label="Plans and goals"]', 'header[data-top-bar] button[aria-label="Menu"]'],
+  plans: ['header[data-top-bar] [aria-label="Guided reading"]', 'header[data-top-bar] button[aria-label="Menu"]'],
   versions: ['header[data-top-bar] [aria-label="Versions and languages"]', '[aria-label^="Versions"]'],
   "display-options": ['header[data-top-bar] [aria-label="Display options"]', 'header[data-top-bar] button[aria-label="Menu"]'],
   settings: ['header[data-top-bar] [aria-label="Display options"]', 'header[data-top-bar] button[aria-label="Menu"]'],

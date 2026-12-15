@@ -923,7 +923,7 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
   const ROW: Record<MenuRow | "progress" | "articles" | "lab", { label: string; icon: React.ReactNode; act?: () => void; href?: string; cls?: string }> = {
     home: { label: "Home", icon: <HomeIcon width={18} height={18} /> },
     study: { label: "My Study", icon: <LibraryIcon width={18} height={18} />, act: () => openPanel("study") },
-    plans: { label: "Plans", icon: <CalendarIcon width={18} height={18} />, act: () => openPanel("plans") },
+    plans: { label: "Guided", icon: <CalendarIcon width={18} height={18} />, act: () => openPanel("plans") },
     group: {
       label: groups.length === 1 ? "Group" : "Groups",
       icon: <UsersIcon width={18} height={18} />,

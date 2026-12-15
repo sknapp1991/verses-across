@@ -265,7 +265,7 @@ export function catalogLookup(input: ToolInput<"catalog_lookup">): ToolOutcome {
 const PANEL_NAMES: Record<string, string> = {
   settings: "Settings",
   "my-study": "My Study",
-  plans: "Plans & Goals",
+  plans: "Guided reading",
   search: "Search",
   themes: "Themes",
   about: "About",
@@ -291,7 +291,7 @@ const TARGET_NAMES: Record<string, string> = {
   listen: "the Listen button",
   ask: "the Ask button",
   "my-study": "My Study",
-  plans: "Plans & Goals",
+  plans: "Guided reading",
   versions: "the versions button",
   "display-options": "Display options",
   settings: "Settings",
@@ -346,7 +346,7 @@ export function createPlan(input: ToolInput<"create_study_plan">, page?: PageCon
   });
   if (bad.length) return { text: `These references aren't chapters on this site: ${[...new Set(bad)].slice(0, 8).join(", ")}. Fix them and call create_study_plan again.`, isError: true };
   const n = days.length;
-  return done({ kind: "create_plan", title: input.title, days }, `Saved the plan “${input.title}” (${n} day${n === 1 ? "" : "s"}) in Plans & Goals`);
+  return done({ kind: "create_plan", title: input.title, days }, `Saved the plan “${input.title}” (${n} day${n === 1 ? "" : "s"}) in Guided reading`);
 }
 
 export function highlightTarget(input: ToolInput<"highlight">): ToolOutcome {

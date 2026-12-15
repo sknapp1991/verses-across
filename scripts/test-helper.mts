@@ -429,7 +429,7 @@ const readAsset: ReadAsset = async (rel) => (reads.push(rel), files[rel] ?? null
       { refs: [{ work: "quran", book: "quran", chapter: 1 }] },
     ],
   });
-  check("plan: line", plan.line, "Saved the plan “Love” (2 days) in Plans & Goals");
+  check("plan: line", plan.line, "Saved the plan “Love” (2 days) in Guided reading");
   const badPlan = createPlan({ title: "x", days: [{ refs: ["Hezekiah 4", "John 3"] }] }, page);
   check("plan: an unknown reference is sent back to fix", [badPlan.isError, badPlan.text.includes("Hezekiah 4"), !!badPlan.action], [true, true, false]);
 }

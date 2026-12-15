@@ -1,7 +1,9 @@
 "use client";
 /**
- * Plans & Goals (its own top-bar button): start a reading plan, see today's reading, tick chapters off
- * (the "studied" mark), and set daily or weekly goals or a date to finish a book.
+ * Guided reading (was Plans & Goals; same panel id "plans", so old links, the menu and the helper still open it):
+ * a segmented control, For you · Plans · Paths · Themes (guided-reading.tsx, lib/guided.ts). The Plans tab is the old
+ * panel unchanged: start a reading plan, see today's reading, tick chapters off (the "studied" mark), and set daily
+ * or weekly goals or a date to finish a book (Goals stay here).
  */
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -27,6 +29,9 @@ import {
 import { getItem, toggle, useStudy } from "@/lib/study";
 import { closePanel, toast } from "@/lib/ui-store";
 import { CalendarIcon } from "./icons";
+import { GuidedTabs, ForYouTab, PathsTab, ThemesTab } from "./guided-reading";
+import { guidedTabs, type GuidedTab } from "@/lib/guided";
+import { SITE_SIDE } from "@/lib/site";
 import { Goals, Ring } from "./progress-panel";
 import { useReaderState } from "./use-reader-state";
 import { TipsFold } from "./start-here";
@@ -37,6 +42,25 @@ import { PanelHeader } from "./panel-header";
 const label = (r: BookRef) => chapterTitle(findBook(r.work, r.book), r.chapter, r.book);
 
 export function PlansPanel({ onNavigate }: { onNavigate?: () => void }) {
+  const [tab, setTab] = useState<GuidedTab>("foryou"); // opens on "For you"; each tab keeps its own look
+  const shown = guidedTabs(SITE_SIDE === "library").includes(tab) ? tab : "foryou";
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <PanelHeader icon={<CalendarIcon width={18} height={18} />} title="Guided reading" onClose={() => closePanel("plans")} closeLabel="Close Guided reading" />
+      <div className="pt-2">
+        <GuidedTabs tab={shown} onTab={setTab} />
+      </div>
+      <div role="tabpanel" aria-label={shown} className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain py-3">
+        {shown === "foryou" && <ForYouTab onNavigate={onNavigate} onTab={setTab} />}
+        {shown === "plans" && <PlansTab onNavigate={onNavigate} />}
+        {shown === "paths" && <PathsTab onNavigate={onNavigate} />}
+        {shown === "themes" && <ThemesTab />}
+      </div>
+    </div>
+  );
+}
+
+function PlansTab({ onNavigate }: { onNavigate?: () => void }) {
   // the plan just started here: its card shows "Read Day 1 · …" so Start leads straight into reading
   const [fresh, setFresh] = useState<string | null>(null);
   const started = useStartedPlans();
@@ -51,9 +75,7 @@ export function PlansPanel({ onNavigate }: { onNavigate?: () => void }) {
   const order = startersOrdered(chosen).map((x) => x.id);
   const starters = STARTER_PLANS.filter((p) => !started[p.id]).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      <PanelHeader icon={<CalendarIcon width={18} height={18} />} title="Plans & Goals" onClose={() => closePanel("plans")} closeLabel="Close Plans and Goals" />
-      <div className="min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain px-2 py-3">
+    <div className="space-y-6 px-2">
         <div className="px-2">
           <Goals />
         </div>
@@ -73,7 +95,6 @@ export function PlansPanel({ onNavigate }: { onNavigate?: () => void }) {
         <p className="px-2 pt-2 text-xs text-faint">Progress uses the “studied” tick on each chapter, so ticking a chapter anywhere counts.</p>
       </div>
         </section>
-      </div>
     </div>
   );
 }
