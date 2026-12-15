@@ -1,7 +1,7 @@
 "use client";
 /**
- * Verse action menu: highlight colours, favorite, study later, note, read aloud from here,
- * copy, share link, and "Ask in…" (Gemini / ChatGPT / Claude). Bottom sheet on phones,
+ * Verse action menu: three rows: MARK (highlight colours, favorite, study later, note),
+ * UNDERSTAND (related, compare, original words, commentary, ask) and SHARE (copy, share, email, picture, read aloud). Bottom sheet on phones,
  * a centred card on desktop.
  */
 import { SITE_HOST, SITE_NAME, SITE_SIDE } from "@/lib/site";
@@ -23,7 +23,7 @@ import { MAIL_CHOICES, mailWith, openEmail, setMailWith } from "@/lib/email-with
 import { askAboutVerse, sendAi, useAiChat } from "@/lib/ai-chat";
 import { getSettings, updateSettings, useSettings, versionColor } from "@/lib/settings";
 import { renderVerseImage, shareVerseImage } from "@/lib/verse-image";
-import { ChatIcon, CloseIcon, ClockIcon, CopyIcon, HeadphonesIcon, ImageIcon, LinkIcon, MailIcon, SparkIcon, StarIcon, UsersIcon } from "./icons";
+import { ChatIcon, CloseIcon, ClockIcon, CopyIcon, HeadphonesIcon, ImageIcon, LinkIcon, MailIcon, NoteIcon, SparkIcon, StarIcon, UsersIcon } from "./icons";
 import { useGroups } from "@/lib/groups";
 import { shareVerseToGroup } from "@/lib/group-share";
 import { Modal } from "./modal";
@@ -98,6 +98,9 @@ function MenuBody({
   const later = !!getItem("later", r);
   const savedNote = getItem("note", r)?.text ?? "";
   const [note, setNote] = useState(savedNote);
+  // The box shows once there is a note or the reader taps Note (or the menu was opened to write one).
+  const [noteOpen, setNoteOpen] = useState(!!savedNote || r.focus === "note");
+  const noteBox = useRef<HTMLTextAreaElement>(null);
   const [question, setQuestion] = useState("");
   const [pasteIn, setPasteIn] = useState<string | null>(null);
   const reference = verseReference(r);
@@ -232,6 +235,7 @@ function MenuBody({
       toast(`Advanced mode: ${reference} in several translations, side by side`, 5000);
     });
 
+  const groupLabel = "text-xs font-semibold uppercase tracking-wide text-faint";
   const pill = "flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 text-sm";
   return (
     <div className="flex max-h-[85dvh] flex-col desk:max-h-[80vh]">
@@ -256,285 +260,306 @@ function MenuBody({
           </p>
         )}
 
-        <div role="group" aria-label="Highlight colour" className="flex items-center gap-2">
-          {myColours.map((h) => (
-            <button
-              key={h.id}
-              type="button"
-              aria-label={`${h.label} highlight`}
-              aria-pressed={highlight === h.id}
-              onClick={() => setHighlight(r, highlight === h.id ? null : h.id)}
-              className={`flex h-11 w-11 items-center justify-center rounded-full border-2 ${highlight === h.id ? "border-ink" : "border-transparent"}`}
-            >
-              <span className="h-7 w-7 rounded-full" style={{ background: h.dot }} />
-            </button>
-          ))}
-          {highlight && (
-            <button type="button" onClick={() => setHighlight(r, null)} className="min-h-11 px-2 text-sm text-muted underline-offset-2 hover:underline">
-              Clear
-            </button>
-          )}
-        </div>
-
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            aria-pressed={fav}
-            onClick={() => {
-              const on = toggle("favorite", r);
-              toast(on ? `★ ${reference} added to favorites` : `Removed ${reference} from favorites`);
-            }}
-            className={`${pill} ${fav ? "border-accent bg-accent-soft text-accent" : "border-line"}`}
-          >
-            <StarIcon width={18} height={18} fill={fav ? "currentColor" : "none"} /> {fav ? "Favorited" : "Favorite"}
-          </button>
-          <button
-            type="button"
-            aria-pressed={later}
-            onClick={() => toggle("later", r)}
-            className={`${pill} ${later ? "border-accent bg-accent-soft text-accent" : "border-line"}`}
-          >
-            <ClockIcon width={18} height={18} /> Study later
-          </button>
-        </div>
-        {/* (UX study, Dec 15: newcomers couldn't tell these apart) */}
-        <p className="-mt-1 px-1 text-[11px] leading-snug text-faint">Favorite to keep it, Study later to come back to it, the colours to highlight.</p>
-        <div className="flex flex-wrap gap-2">
-          {onReadFrom && (
-            <button
-              type="button"
-              onClick={() => {
-                closeVerseMenu();
-                onReadFrom(r.verse, r.version);
-              }}
-              className={`${pill} border-line`}
-            >
-              <HeadphonesIcon width={18} height={18} /> Read aloud
-            </button>
-          )}
-          <button type="button" onClick={copy} className={`${pill} border-line`}>
-            <CopyIcon width={18} height={18} /> Copy
-          </button>
-          <button type="button" onClick={share} className={`${pill} border-line`}>
-            <LinkIcon width={18} height={18} /> Share
-          </button>
-          {groups.length > 0 && !privateMode && texts[0] && (
-            <button
-              type="button"
-              onClick={() => {
-                closeVerseMenu();
-                shareVerseToGroup({ label: `${reference}${texts[0].abbr ? ` (${texts[0].abbr})` : ""}`, text: texts[0].text, href: link() });
-              }}
-              className={`${pill} border-line`}
-            >
-              <UsersIcon width={18} height={18} /> {groups.length === 1 ? "Send to my group" : "Send to a group"}
-            </button>
-          )}
-          <button type="button" onClick={email} aria-expanded={askMail} className={`${pill} border-line`}>
-            <MailIcon width={18} height={18} /> Email
-          </button>
-          {!askMail && savedMail && (
-            <p className="col-span-full basis-full text-[11px] text-faint">
-              Email opens in {MAIL_CHOICES.find((c) => c.id === savedMail)?.label}
-              {" · "}
-              <button type="button" onClick={() => setAskMail(true)} className="underline underline-offset-2 hover:text-muted">
-                change
+        {/* Three labelled rows (owner-approved mock-up, Dec 15): MARK what you keep, UNDERSTAND it, SHARE it. */}
+        <section aria-label="Mark" className="space-y-2">
+          <h3 className={groupLabel}>Mark</h3>
+          <div role="group" aria-label="Highlight colour" className="flex items-center gap-2">
+            {myColours.map((h) => (
+              <button
+                key={h.id}
+                type="button"
+                aria-label={`${h.label} highlight`}
+                aria-pressed={highlight === h.id}
+                onClick={() => setHighlight(r, highlight === h.id ? null : h.id)}
+                className={`flex h-11 w-11 items-center justify-center rounded-full border-2 ${highlight === h.id ? "border-ink" : "border-transparent"}`}
+              >
+                <span className="h-7 w-7 rounded-full" style={{ background: h.dot }} />
               </button>
-            </p>
-          )}
-          {askMail && (
-            <div role="group" aria-label="Email with" className="col-span-full basis-full space-y-1.5 rounded-lg border border-line p-2 text-sm">
-              <p className="text-xs text-muted">Which email do you use? (Remembered on this device.)</p>
-              <div className="flex flex-wrap gap-1.5">
-                {MAIL_CHOICES.map((c) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => {
-                      setMailWith(c.id);
-                      setAskMail(false);
-                      openEmail(c.id, subject, shareBody());
-                    }}
-                    className="min-h-9 rounded-full border border-line px-3 text-sm hover:border-accent hover:text-accent"
-                  >
-                    {c.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-          <button type="button" onClick={image} disabled={drawing} className={`${pill} border-line disabled:opacity-60`}>
-            <ImageIcon width={18} height={18} /> {drawing ? "Drawing…" : "Picture"}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              saveIfChanged();
-              closeVerseMenu();
-              openRelated({ work: r.work, book: r.book, chapter: r.chapter, verse: r.verse });
-            }}
-            className={`${pill} border-line`}
-            title="Verses close in meaning to this one, in this religion or others (found by an AI similarity model)"
-          >
-            <XrefIcon /> {SITE_SIDE === "library" ? "Related passages" : "Related verses"}
-          </button>
-          {!simple && hasInterlinear(r.work, r.book) && (
-            <button
-              type="button"
-              onClick={() => {
-                saveIfChanged();
-                closeVerseMenu();
-                showInterlinear({ work: r.work, book: r.book, chapter: r.chapter, verse: r.verse });
-              }}
-              className={`${pill} border-line`}
-              title="This verse word by word in Hebrew or Greek"
-            >
-              <span className="w-[18px] text-center font-serif text-base leading-none" aria-hidden>
-                א
-              </span>{" "}
-              Interlinear
-            </button>
-          )}
-          {hasCommentary(r.work, r.book) && (
-            <button
-              type="button"
-              onClick={() => {
-                saveIfChanged();
-                closeVerseMenu();
-                showCommentary({ work: r.work, book: r.book, chapter: r.chapter, verse: r.verse });
-              }}
-              className={`${pill} border-line`}
-              title={`What classic commentators (${commentariesFor(r.work, r.book)
-                .map((c) => c.author)
-                .join(", ")}) wrote on this verse`}
-            >
-              <ChatIcon width={18} height={18} /> {simple ? "What do commentators say?" : "Commentary"}
-            </button>
-          )}
-        </div>
-        {simple && (hasInterlinear(r.work, r.book) || others.length > 0) && (
-          <div className="space-y-2">
-            <div className="flex flex-wrap gap-2">
-              {others.length > 0 && (
-                <button
-                  type="button"
-                  aria-expanded={cmp}
-                  onClick={() => {
-                    setCmp((o) => !o);
-                    setAdv(null);
-                  }}
-                  className={`${pill} border-line`}
-                >
-                  Compare translations <AdvancedTag />
-                </button>
-              )}
-              {hasInterlinear(r.work, r.book) && (
-                <button
-                  type="button"
-                  aria-expanded={adv === "words"}
-                  onClick={() => {
-                    setAdv((a) => (a === "words" ? null : "words"));
-                    setCmp(false);
-                  }}
-                  className={`${pill} border-line`}
-                >
-                  <span className="w-[18px] text-center font-serif text-base leading-none" aria-hidden>
-                    א
-                  </span>{" "}
-                  Original words (Greek/Hebrew) <AdvancedTag />
-                </button>
-              )}
-            </div>
-            {cmp && <CompareHere r={r} list={others} onSideBySide={() => { setCmp(false); setAdv("compare"); }} />}
-            {adv && <AdvancedAsk onSwitch={() => switchFor(adv)} onCancel={() => setAdv(null)} />}
+            ))}
+            {highlight && (
+              <button type="button" onClick={() => setHighlight(r, null)} className="min-h-11 px-2 text-sm text-muted underline-offset-2 hover:underline">
+                Clear
+              </button>
+            )}
           </div>
-        )}
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              aria-pressed={fav}
+              onClick={() => {
+                const on = toggle("favorite", r);
+                toast(on ? `★ ${reference} added to favorites` : `Removed ${reference} from favorites`);
+              }}
+              className={`${pill} ${fav ? "border-accent bg-accent-soft text-accent" : "border-line"}`}
+            >
+              <StarIcon width={18} height={18} fill={fav ? "currentColor" : "none"} /> {fav ? "Favorited" : "Favorite"}
+            </button>
+            <button
+              type="button"
+              aria-pressed={later}
+              onClick={() => toggle("later", r)}
+              className={`${pill} ${later ? "border-accent bg-accent-soft text-accent" : "border-line"}`}
+            >
+              <ClockIcon width={18} height={18} /> Study later
+            </button>
+            <button
+              type="button"
+              aria-expanded={noteOpen}
+              onClick={() => {
+                // the box opens (and takes focus: a state change alone won't on iOS) instead of always taking room
+                setNoteOpen(true);
+                setTimeout(() => noteBox.current?.focus(), 0);
+              }}
+              className={`${pill} ${savedNote ? "border-accent bg-accent-soft text-accent" : "border-line"}`}
+            >
+              <NoteIcon /> Note
+            </button>
+          </div>
+          {/* (UX study, Dec 15: newcomers couldn't tell these apart) */}
+          <p className="px-1 text-[11px] leading-snug text-faint">Favorite to keep it, Study later to come back to it, the colours to highlight.</p>
+          {noteOpen && (
+            <label className="block space-y-1">
+              <span className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-faint">
+                Note
+                <span className="font-normal normal-case tracking-normal">{dirty ? "Saving…" : savedNote ? "Saved on this device" : ""}</span>
+              </span>
+              <textarea
+                ref={noteBox}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                onBlur={saveIfChanged}
+                autoFocus={r.focus === "note"}
+                rows={3}
+                placeholder="Write a note on this verse…"
+                className="block w-full resize-y rounded-lg border border-line bg-raised px-3 py-2 text-base outline-none focus:ring-2 focus:ring-accent/50 md:text-sm"
+              />
+            </label>
+          )}
+        </section>
 
-        <label className="block space-y-1">
-          <span className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-faint">
-            Note
-            <span className="font-normal normal-case tracking-normal">{dirty ? "Saving…" : savedNote ? "Saved on this device" : ""}</span>
-          </span>
-          <textarea
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            onBlur={saveIfChanged}
-            autoFocus={r.focus === "note"}
-            rows={3}
-            placeholder="Write a note on this verse…"
-            className="block w-full resize-y rounded-lg border border-line bg-raised px-3 py-2 text-base outline-none focus:ring-2 focus:ring-accent/50 md:text-sm"
-          />
-        </label>
-
-        {simple && features.askInExternal && !privateMode && ai.ready && (
-          <button
-            type="button"
-            onClick={() => {
-              saveIfChanged();
-              askAboutVerse({ reference, at: { work: r.work, book: r.book, chapter: r.chapter, verse: r.verse }, texts: texts.map(({ abbr, name, language, text }) => ({ abbr, name, language, text })) });
-              closeVerseMenu();
-            }}
-            className={`${pill} w-full border-line font-medium`}
-          >
-            <SparkIcon width={18} height={18} /> Ask about this verse
-          </button>
-        )}
-        {!simple && features.askInExternal && !privateMode && (
-          <div className="space-y-2">
-            <span className="text-xs font-semibold uppercase tracking-wide text-faint">{ai.ready ? "Ask the helper" : "Ask in…"}</span>
-            <input
-              type="text"
-              value={question}
-              onChange={(e) => setQuestion(e.target.value)}
-              autoFocus={r.focus === "ask"}
-              placeholder="Your question (optional)"
-              className="block h-11 w-full rounded-lg border border-line bg-raised px-3 text-base outline-none focus:ring-2 focus:ring-accent/50 md:text-sm"
-            />
-            {ai.ready && (
+        <section aria-label="Understand" className="space-y-2">
+          <h3 className={groupLabel}>Understand</h3>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                saveIfChanged();
+                closeVerseMenu();
+                openRelated({ work: r.work, book: r.book, chapter: r.chapter, verse: r.verse });
+              }}
+              className={`${pill} border-line`}
+              title="Verses close in meaning to this one, in this religion or others (found by an AI similarity model)"
+            >
+              <XrefIcon /> {SITE_SIDE === "library" ? "Related passages" : "Related verses"}
+            </button>
+            {simple && others.length > 0 && (
+              <button
+                type="button"
+                aria-expanded={cmp}
+                onClick={() => {
+                  setCmp((o) => !o);
+                  setAdv(null);
+                }}
+                className={`${pill} border-line`}
+              >
+                Compare translations <AdvancedTag />
+              </button>
+            )}
+            {simple && hasInterlinear(r.work, r.book) && (
+              <button
+                type="button"
+                aria-expanded={adv === "words"}
+                onClick={() => {
+                  setAdv((a) => (a === "words" ? null : "words"));
+                  setCmp(false);
+                }}
+                className={`${pill} border-line`}
+              >
+                <span className="w-[18px] text-center font-serif text-base leading-none" aria-hidden>
+                  א
+                </span>{" "}
+                Original words (Greek/Hebrew) <AdvancedTag />
+              </button>
+            )}
+            {!simple && hasInterlinear(r.work, r.book) && (
               <button
                 type="button"
                 onClick={() => {
-                  askAboutVerse({ reference, at: { work: r.work, book: r.book, chapter: r.chapter, verse: r.verse }, texts: texts.map(({ abbr, name, language, text }) => ({ abbr, name, language, text })) });
+                  saveIfChanged();
                   closeVerseMenu();
-                  if (question.trim()) void sendAi(question);
+                  showInterlinear({ work: r.work, book: r.book, chapter: r.chapter, verse: r.verse });
                 }}
-                className={`${pill} w-full border-accent bg-accent font-medium text-accent-ink`}
+                className={`${pill} border-line`}
+                title="This verse word by word in Hebrew or Greek (Interlinear)"
               >
-                <SparkIcon width={18} height={18} /> Ask the helper
+                <span className="w-[18px] text-center font-serif text-base leading-none" aria-hidden>
+                  א
+                </span>{" "}
+                Original words (Greek/Hebrew)
               </button>
             )}
-            {ai.ready && <span className="block pt-1 text-xs text-faint">or open in…</span>}
-            <div className="flex gap-2">
-              {ASK_SERVICES.map((s, i) => (
+            {hasCommentary(r.work, r.book) && (
+              <button
+                type="button"
+                onClick={() => {
+                  saveIfChanged();
+                  closeVerseMenu();
+                  showCommentary({ work: r.work, book: r.book, chapter: r.chapter, verse: r.verse });
+                }}
+                className={`${pill} border-line`}
+                title={`What classic commentators (${commentariesFor(r.work, r.book)
+                  .map((c) => c.author)
+                  .join(", ")}) wrote on this verse`}
+              >
+                <ChatIcon width={18} height={18} /> {simple ? "What do commentators say?" : "Commentary"}
+              </button>
+            )}
+            {simple && features.askInExternal && !privateMode && ai.ready && (
+              <button
+                type="button"
+                onClick={() => {
+                  saveIfChanged();
+                  askAboutVerse({ reference, at: { work: r.work, book: r.book, chapter: r.chapter, verse: r.verse }, texts: texts.map(({ abbr, name, language, text }) => ({ abbr, name, language, text })) });
+                  closeVerseMenu();
+                }}
+                className={`${pill} border-line`}
+                title="Ask the helper about this verse"
+              >
+                <SparkIcon width={18} height={18} /> Ask
+              </button>
+            )}
+          </div>
+          {simple && cmp && others.length > 0 && <CompareHere r={r} list={others} onSideBySide={() => { setCmp(false); setAdv("compare"); }} />}
+          {simple && adv && <AdvancedAsk onSwitch={() => switchFor(adv)} onCancel={() => setAdv(null)} />}
+          {!simple && features.askInExternal && !privateMode && (
+            <div className="space-y-2 pt-1">
+              <span className="text-xs font-semibold uppercase tracking-wide text-faint">{ai.ready ? "Ask the helper" : "Ask in…"}</span>
+              <input
+                type="text"
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                autoFocus={r.focus === "ask"}
+                placeholder="Your question (optional)"
+                className="block h-11 w-full rounded-lg border border-line bg-raised px-3 text-base outline-none focus:ring-2 focus:ring-accent/50 md:text-sm"
+              />
+              {ai.ready && (
                 <button
-                  key={s.id}
                   type="button"
-                  onClick={() => ask(s.id)}
-                  className={`${pill} flex-col gap-0 font-medium leading-tight ${i === 0 && !ai.ready ? "border-accent bg-accent text-accent-ink" : "border-line"}`}
+                  onClick={() => {
+                    askAboutVerse({ reference, at: { work: r.work, book: r.book, chapter: r.chapter, verse: r.verse }, texts: texts.map(({ abbr, name, language, text }) => ({ abbr, name, language, text })) });
+                    closeVerseMenu();
+                    if (question.trim()) void sendAi(question);
+                  }}
+                  className={`${pill} w-full border-accent bg-accent font-medium text-accent-ink`}
                 >
-                  {s.name}
-                  {!s.url("x") && <span className="text-[10px] font-normal opacity-70">copy &amp; paste</span>}
+                  <SparkIcon width={18} height={18} /> Ask the helper
                 </button>
-              ))}
+              )}
+              {ai.ready && <span className="block pt-1 text-xs text-faint">or open in…</span>}
+              <div className="flex gap-2">
+                {ASK_SERVICES.map((s, i) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => ask(s.id)}
+                    className={`${pill} flex-col gap-0 font-medium leading-tight ${i === 0 && !ai.ready ? "border-accent bg-accent text-accent-ink" : "border-line"}`}
+                  >
+                    {s.name}
+                    {!s.url("x") && <span className="text-[10px] font-normal opacity-70">copy &amp; paste</span>}
+                  </button>
+                ))}
+              </div>
+              {pasteIn && (
+                <p role="status" className="rounded-lg border border-accent bg-accent-soft px-3 py-2 text-sm text-ink">
+                  {pasteIn.startsWith("!") ? (
+                    <>Couldn’t copy automatically. Select the text you want and copy it, then ask in {pasteIn.slice(1)}.</>
+                  ) : (
+                    <>
+                      <strong>Prompt copied.</strong> {pasteIn} can’t be filled in automatically — in its message box, paste
+                      (Ctrl+V, or long-press → Paste on a phone) and send.
+                    </>
+                  )}
+                </p>
+              )}
+              <p className="text-xs text-faint">
+                Opens the service in a new tab with the verse, every visible translation and your question (ChatGPT and Claude
+                fill it in for you). The prompt is always copied too.
+              </p>
             </div>
-            {pasteIn && (
-              <p role="status" className="rounded-lg border border-accent bg-accent-soft px-3 py-2 text-sm text-ink">
-                {pasteIn.startsWith("!") ? (
-                  <>Couldn’t copy automatically. Select the text you want and copy it, then ask in {pasteIn.slice(1)}.</>
-                ) : (
-                  <>
-                    <strong>Prompt copied.</strong> {pasteIn} can’t be filled in automatically — in its message box, paste
-                    (Ctrl+V, or long-press → Paste on a phone) and send.
-                  </>
-                )}
+          )}
+        </section>
+
+        <section aria-label="Share" className="space-y-2">
+          <h3 className={groupLabel}>Share</h3>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={copy} className={`${pill} border-line`}>
+              <CopyIcon width={18} height={18} /> Copy
+            </button>
+            <button type="button" onClick={share} className={`${pill} border-line`}>
+              <LinkIcon width={18} height={18} /> Share
+            </button>
+            {groups.length > 0 && !privateMode && texts[0] && (
+              <button
+                type="button"
+                onClick={() => {
+                  closeVerseMenu();
+                  shareVerseToGroup({ label: `${reference}${texts[0].abbr ? ` (${texts[0].abbr})` : ""}`, text: texts[0].text, href: link() });
+                }}
+                className={`${pill} border-line`}
+              >
+                <UsersIcon width={18} height={18} /> {groups.length === 1 ? "Send to my group" : "Send to a group"}
+              </button>
+            )}
+            <button type="button" onClick={email} aria-expanded={askMail} className={`${pill} border-line`}>
+              <MailIcon width={18} height={18} /> Email
+            </button>
+            <button type="button" onClick={image} disabled={drawing} className={`${pill} border-line disabled:opacity-60`}>
+              <ImageIcon width={18} height={18} /> {drawing ? "Drawing…" : "Picture"}
+            </button>
+            {onReadFrom && (
+              <button
+                type="button"
+                onClick={() => {
+                  closeVerseMenu();
+                  onReadFrom(r.verse, r.version);
+                }}
+                className={`${pill} border-line`}
+              >
+                <HeadphonesIcon width={18} height={18} /> Read aloud
+              </button>
+            )}
+            {!askMail && savedMail && (
+              <p className="col-span-full basis-full text-[11px] text-faint">
+                Email opens in {MAIL_CHOICES.find((c) => c.id === savedMail)?.label}
+                {" · "}
+                <button type="button" onClick={() => setAskMail(true)} className="underline underline-offset-2 hover:text-muted">
+                  change
+                </button>
               </p>
             )}
-            <p className="text-xs text-faint">
-              Opens the service in a new tab with the verse, every visible translation and your question (ChatGPT and Claude
-              fill it in for you). The prompt is always copied too.
-            </p>
+            {askMail && (
+              <div role="group" aria-label="Email with" className="col-span-full basis-full space-y-1.5 rounded-lg border border-line p-2 text-sm">
+                <p className="text-xs text-muted">Which email do you use? (Remembered on this device.)</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {MAIL_CHOICES.map((c) => (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => {
+                        setMailWith(c.id);
+                        setAskMail(false);
+                        openEmail(c.id, subject, shareBody());
+                      }}
+                      className="min-h-9 rounded-full border border-line px-3 text-sm hover:border-accent hover:text-accent"
+                    >
+                      {c.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
-        )}
+        </section>
 
         <button
           type="button"

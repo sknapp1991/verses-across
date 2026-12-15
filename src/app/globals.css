@@ -1143,6 +1143,10 @@ body {
 dialog::backdrop {
   background: rgb(0 0 0 / 0.45);
 }
+/* The verse sheet dims the page less, so the tapped verse stays readable above it */
+dialog[aria-label="Verse actions"]::backdrop {
+  background: rgb(0 0 0 / 0.22);
+}
 dialog.drawer[open] {
   animation: drawer-in 180ms ease-out;
 }

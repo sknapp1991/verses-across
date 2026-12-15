@@ -227,6 +227,9 @@ export function XrefPanel({ bookRef, versions, raised }: { bookRef: BookRef; ver
       const fromOff = from === "peek" ? t : 0;
       const now = Math.min(t, Math.max(0, fromOff + dy));
       setOff(null);
+      // a clear downward swipe on the low bar closes the sheet (same as X); from OPEN it only goes down to the bar.
+      // 40px keeps a wobble while tapping the bar from closing it.
+      if (from === "peek" && dy > 40) return closeXref();
       // a clear flick wins; otherwise whichever end is nearer
       setSnap(Math.abs(dy) > 40 ? (dy < 0 ? "open" : "peek") : now < t / 2 ? "open" : "peek");
     };
@@ -306,7 +309,7 @@ export function XrefPanel({ bookRef, versions, raised }: { bookRef: BookRef; ver
       data-snap={snap}
       // Phone: a docked sheet with two resting places (my brother's/Skylar's ask, Dec 15): PEEK = just the title bar
       // low on the screen so the book stays in view while verses are tapped; OPEN = the full list. Drag the bar or
-      // handle (or pull the list down from its top) to move between them; only the X closes it.
+      // handle (or pull the list down from its top) to move between them; X closes it, and so does a clear swipe down on the low bar.
       style={{
         transform:
           off !== null ? `translateY(${off}px)` : peek ? `translateY(calc(100% - ${PEEK_H}px - env(safe-area-inset-bottom)))` : "translateY(0)",
@@ -465,7 +468,7 @@ function XrefBody({ bookRef, versions, phone = false, peek = false, onToggle }: 
       <PanelHeader
         icon={<XrefIcon />}
         // Phone, low bar: "Related verses · John 3:16 · 6 matches", or a prompt until a verse is tapped.
-        title={peek ? (verse ? "Related verses" : "Tap a verse to see related verses") : "Cross references"}
+        title={peek ? (verse ? "Related verses" : "Tap a verse to see related verses") : "Related verses"}
         extra={verse ? (peek && hits ? `${selectionLabel(sel)} · ${matches} ${matches === 1 ? "match" : "matches"}` : selectionLabel(sel)) : undefined}
         action={
           phone && onToggle ? (
