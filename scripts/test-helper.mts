@@ -22,8 +22,11 @@ import { encodeEvent, isHelperAction, parseEvents, type HelperEvent } from "../s
 import { afterFallback, FALLBACK_BETA, HELPER_MODEL, HelperSDK as Anthropic, MAX_STEPS, OUT_OF_ROOM, runHelperLoop, type HelperClient, type ToolRun } from "../src/lib/helper/loop";
 import { providerOrder, runProviders, type Provider } from "../src/lib/helper/fallback";
 import { HELPER_SYSTEM, pageContextText } from "../src/lib/helper/prompt";
-import { catalogLookup, createPlan, getPassage, openPage, openPanel, openPassage, resolveRef, resolveRefText, searchTexts, type ReadAsset } from "../src/lib/helper/server-tools";
+import { askChoice, askedBefore, catalogLookup, getPassage, proposePlan, proposeSettings, openPage, openPanel, openPassage, resolveRef, resolveRefText, searchTexts, type ReadAsset } from "../src/lib/helper/server-tools";
 import { shardFile } from "../src/lib/search-text";
+import { allowedBooks } from "../src/lib/helper/scope";
+import { cleanChanges, describeChanges, isSettingsChanges } from "../src/lib/helper/setup";
+import { isCardAction } from "../src/lib/helper/protocol";
 
 let failed = 0;
 let passed = 0;
@@ -66,13 +69,13 @@ check("get_passage: verse junk rejected", checkInput("get_passage", { book: "jhn
 check("open_panel: unknown panel", checkInput("open_panel", { panel: "admin" }).ok, false);
 check("open_panel: settings section", checkInput("open_panel", { panel: "settings", section: "privacy" }).ok, true);
 check("highlight: unknown target", checkInput("highlight", { target: "body" }).ok, false);
-check("plan: 31 days ok", checkInput("create_study_plan", { title: "x", days: Array.from({ length: 31 }, () => ({ refs: ["John 1"] })) }).ok, true);
-check("plan: 32 days rejected", checkInput("create_study_plan", { title: "x", days: Array.from({ length: 32 }, () => ({ refs: ["John 1"] })) }).ok, false);
+check("plan: 31 days ok", checkInput("propose_study_plan", { title: "x", days: Array.from({ length: 31 }, () => ({ refs: ["John 1"] })) }).ok, true);
+check("plan: 32 days rejected", checkInput("propose_study_plan", { title: "x", days: Array.from({ length: 32 }, () => ({ refs: ["John 1"] })) }).ok, false);
 check("action shape: a good one", isHelperAction({ kind: "open_passage", ref: { work: "bible", book: "jhn", chapter: 3 } }), true);
 check("action shape: chapter not a number", isHelperAction({ kind: "open_passage", ref: { work: "bible", book: "jhn", chapter: "3" } }), false);
 check("action shape: plan with a broken day", isHelperAction({ kind: "create_plan", title: "x", days: [{ refs: [{ work: "bible" }] }] }), false);
 check("action shape: unknown kind", isHelperAction({ kind: "eval", path: "/" }), false);
-check("plan: empty refs rejected", checkInput("create_study_plan", { title: "x", days: [{ refs: [] }] }).ok, false);
+check("plan: empty refs rejected", checkInput("propose_study_plan", { title: "x", days: [{ refs: [] }] }).ok, false);
 const bad = checkInput("search_texts", {});
 check("bad input → message for Claude", !bad.ok && bad.error.startsWith("Invalid input for search_texts"), true);
 
@@ -420,18 +423,92 @@ const readAsset: ReadAsset = async (rel) => (reads.push(rel), files[rel] ?? null
   check("panel: a section only for settings", openPanel({ panel: "plans", section: "reading" }).action, { kind: "open_panel", panel: "plans" });
   check("page: a theme by name", openPage({ path: "/themes/forgiveness" }).line, "Opened the theme Forgiveness");
   check("page: outside the site refused", openPage({ path: "https://x.y" }).isError, true);
-  const plan = createPlan({ title: "Love", days: [{ refs: ["John 3", "1 Corinthians 13"], note: "Love in two letters" }, { refs: ["Surah 1"] }] }, page);
+  const plan = proposePlan({ title: "Love", days: [{ refs: ["John 3", "1 Corinthians 13"], note: "Love in two letters" }, { refs: ["Surah 1"] }] }, page);
   check("plan: resolved days", plan.action, {
-    kind: "create_plan",
+    kind: "propose_plan",
     title: "Love",
     days: [
       { refs: [{ work: "bible", book: "jhn", chapter: 3 }, { work: "bible", book: "1co", chapter: 13 }], note: "Love in two letters" },
       { refs: [{ work: "quran", book: "quran", chapter: 1 }] },
     ],
   });
-  check("plan: line", plan.line, "Saved the plan “Love” (2 days) in Guided reading");
-  const badPlan = createPlan({ title: "x", days: [{ refs: ["Hezekiah 4", "John 3"] }] }, page);
+  check("plan: line", plan.line, "Proposed the plan “Love” (2 days)");
+  const badPlan = proposePlan({ title: "x", days: [{ refs: ["Hezekiah 4", "John 3"] }] }, page);
   check("plan: an unknown reference is sent back to fix", [badPlan.isError, badPlan.text.includes("Hezekiah 4"), !!badPlan.action], [true, true, false]);
+}
+
+/* ---------- interviews: tap-answer questions, plan preview, "set me up" ---------- */
+{
+  // a question to the reader ends the turn: one model call, the card streamed, no second call
+  const { res, out, calls } = await loop(
+    [{ message: { stop_reason: "tool_use", content: [toolUse("tu_q", "ask_choice", { question: "How many days?", options: ["7", "14"] })] } }, { events: textEvents("should never run") }],
+    async (n, i) => (n === "ask_choice" ? askChoice(i as Parameters<typeof askChoice>[0]) : { text: "x" }),
+  );
+  check("ask_choice in the loop: one call, card streamed", [res.outcome, calls.length, out.filter((e) => e.t === "action").length], ["ok", 1, 1]);
+}
+{
+  // ask_choice: the app adds "Not sure" and "Just set it up"; ends the model's turn
+  check("ask_choice: input ok", checkInput("ask_choice", { question: "How many days?", options: ["7", "14"] }).ok, true);
+  check("ask_choice: one option rejected", checkInput("ask_choice", { question: "x", options: ["7"] }).ok, false);
+  check("ask_choice: seven options rejected", checkInput("ask_choice", { question: "x", options: ["1", "2", "3", "4", "5", "6", "7"] }).ok, false);
+  const q = askChoice({ question: "How many days?", options: ["7", "14", "not sure"], allow_other: true });
+  check("ask_choice: extras added once", q.action, { kind: "ask_choice", question: "How many days?", options: ["7", "14", "not sure", "Just set it up"], allowOther: true });
+  check("ask_choice: ends the turn", [q.endTurn, isCardAction(q.action!)], [true, true]);
+  check("ask_choice: action shape ok / broken", [isHelperAction(q.action), isHelperAction({ kind: "ask_choice", question: "x", options: [3] })], [true, false]);
+  check("questions asked so far counted from history", askedBefore([{ role: "user", text: "hi" }, { role: "assistant", text: "[You asked the reader: A]\n[You asked the reader: B]" }, { role: "assistant", text: "ok" }]), 2);
+
+  // propose_settings: only the whitelist
+  const ok = cleanChanges({ preset: "protestant", text_size: "large", look: "sepia", light_dark: "dark", mode: "simple", start_plan: "start-bible-14", addons_off: ["christianity:writings"] });
+  check("settings: whitelisted changes ok", ok.ok, true);
+  for (const bad of [{ notifications: true }, { private_mode: true }, { sync: "on" }, { account: "x" }, { preset: "protestant", analytics: false }, { uiMode: "simple" }, { fontSize: 99 }])
+    check(`settings: ${Object.keys(bad).join(",")} refused`, cleanChanges(bad).ok, false);
+  check("settings: unknown preset", cleanChanges({ preset: "mormon" }).ok, false);
+  check("settings: unknown look (classic is not offered)", cleanChanges({ look: "classic" }).ok, false);
+  check("settings: custom text size number refused", cleanChanges({ text_size: 40 }).ok, false);
+  check("settings: unknown add-on", cleanChanges({ addons_on: ["christianity:secrets"] }).ok, false);
+  check("settings: unknown starter plan", cleanChanges({ start_plan: "my-evil-plan" }).ok, false);
+  check("settings: empty", cleanChanges({}).ok, false);
+  check("settings: not an object", cleanChanges("mode").ok, false);
+  check("settings: on and off at once", cleanChanges({ addons_on: ["christianity:writings"], addons_off: ["christianity:writings"] }).ok, false);
+  const lines = describeChanges({ preset: "protestant", text_size: "large", mode: "simple" });
+  check("settings: plain words", lines, ["Show only: Protestant Bible", "Text size: large (22 px)", "Mode: Simple (one version, fewer buttons)"]);
+  const sp = proposeSettings({ preset: "catholic", look: "calm" }, page);
+  check("propose_settings: action", sp.action, { kind: "propose_settings", changes: { preset: "catholic", look: "calm" } });
+  check("propose_settings: off-list key is an error with no action", [proposeSettings({ notifications: "on" }, page).isError, !!proposeSettings({ notifications: "on" }, page).action], [true, false]);
+  check("propose_settings: checked again in the browser", [isHelperAction(sp.action), isHelperAction({ kind: "propose_settings", changes: { notifications: true } }), isSettingsChanges({ mode: "simple" })], [true, false, true]);
+  check("propose_settings: add-on needs its tradition", proposeSettings({ addons_off: ["christianity:writings"] }, page).isError, true);
+  check("propose_settings: add-on fine with a preset that has it", !proposeSettings({ preset: "protestant", addons_on: ["christianity:writings"] }, page).isError, true);
+  check("propose_settings: add-on fine when the reader already chose it", !proposeSettings({ addons_off: ["christianity:writings"] }, { scope: { label: "Christianity", trads: ["christianity"], off: [], canon: "any" } }).isError, true);
+
+  // a plan stays inside the reader's scriptures
+  const prot = { scope: { label: "Protestant Bible (66 books)", trads: ["christianity"], off: ["christianity:deuterocanon", "christianity:apocrypha", "christianity:ethiopian", "christianity:writings"], canon: "protestant" } };
+  const cath = { scope: { label: "Catholic Bible", trads: ["christianity"], off: ["christianity:apocrypha", "christianity:ethiopian", "christianity:writings"], canon: "catholic" } };
+  const quran = { scope: { label: "Qur'an", trads: ["islam"], off: ["islam:later"], canon: "any" } };
+  const set = allowedBooks(prot.scope);
+  check("scope: Protestant has John, not Tobit", [set?.has("bible/jhn"), set?.has("bible/tob")], [true, false]);
+  check("scope: Catholic has Tobit", allowedBooks(cath.scope)?.has("bible/tob"), true);
+  check("scope: Catholic keeps Genesis", allowedBooks(cath.scope)?.has("bible/gen"), true);
+  check("scope: no choice = everything", allowedBooks({ trads: [] }), null);
+  check("scope: Qur'an excludes the Bible", [allowedBooks(quran.scope)?.has("bible/jhn"), allowedBooks(quran.scope)?.has("quran/quran")], [false, true]);
+  const inPlan = proposePlan({ title: "Mark", days: [{ refs: ["Mark 1", "Mark 2"], note: "A start" }] }, { ...page, ...prot });
+  check("plan: inside the scriptures is proposed", [inPlan.isError, inPlan.action?.kind], [undefined, "propose_plan"]);
+  const outPlan = proposePlan({ title: "Tobit", days: [{ refs: ["Tobit 1"] }] }, { ...page, ...prot });
+  check("plan: Tobit refused for a Protestant reader, says why", [outPlan.isError, outPlan.text.includes("Outside the reader's scriptures"), !!outPlan.action], [true, true, false]);
+  check("plan: Tobit fine for a Catholic reader", !proposePlan({ title: "Tobit", days: [{ refs: ["Tobit 1"] }] }, { ...page, ...cath }).isError, true);
+  check("plan: the Qur'an refused for a Bible reader", proposePlan({ title: "x", days: [{ refs: ["Surah 1"] }] }, { ...page, ...prot }).isError, true);
+  check("plan: outside books allowed when the reader asked (anywhere)", !proposePlan({ title: "x", anywhere: true, days: [{ refs: ["Surah 1"] }] }, { ...page, ...prot }).isError, true);
+  check("plan: no choice = anything", !proposePlan({ title: "x", days: [{ refs: ["Surah 1", "Tobit 1"] }] }, page).isError, true);
+  check("plan: nonexistent chapter refused", proposePlan({ title: "x", days: [{ refs: ["Mark 99"] }] }, { ...page, ...prot }).isError, true);
+
+  // the page line tells the model the reader's choice
+  const line = pageContextText({ ...page, ...prot, prefs: { size: 18, look: "warm", theme: "light" } });
+  truthy("page line: scriptures and look", line.includes("Protestant Bible (66 books) (plan only from these books)") && line.includes("text 18px, warm look, light"));
+  truthy("page line: no choice says everything", pageContextText({ scope: { label: "Everything", trads: [], off: [], canon: "any" } }).includes("reader's scriptures: everything"));
+  // the prompt: questions optional and gentle, nothing saved or changed without a tap
+  truthy("prompt: interview rules", HELPER_SYSTEM.includes("ask_choice") && HELPER_SYSTEM.includes("3 or 4") && HELPER_SYSTEM.includes("Just set it up"));
+  truthy("prompt: nothing changes until they tap", HELPER_SYSTEM.includes("nothing is saved until they tap Save") && HELPER_SYSTEM.includes("nothing changes until they tap Apply"));
+  truthy("prompt: the personal question is optional", HELPER_SYSTEM.includes("optional question") && HELPER_SYSTEM.includes("No thanks"));
+  truthy("tools: the new ones are client tools, the old one is gone", ["ask_choice", "propose_study_plan", "propose_settings"].every((n) => (CLIENT_TOOLS as readonly string[]).includes(n)) && !(CLIENT_TOOLS as readonly string[]).includes("create_study_plan"));
 }
 
 console.log(`${passed} passed, ${failed} failed`);

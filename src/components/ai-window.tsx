@@ -39,6 +39,8 @@ import {
   type WinBox,
 } from "@/lib/ai-chat";
 import { setHelperNavigate } from "@/lib/helper-actions";
+import { isCardAction } from "@/lib/helper/protocol";
+import { HelperCards } from "./helper-cards";
 import { MAX_QUESTION } from "@/lib/helper/protocol";
 import { useMediaQuery, WIDE_QUERY } from "@/lib/settings";
 import { useAiDockLayout } from "@/lib/ai-dock";
@@ -81,7 +83,7 @@ const defaultBox = (): WinBox => {
 function ActionLines({ actions }: { actions: ActionLine[] }) {
   return (
     <ul className="mb-2 space-y-1" aria-label="What the helper did">
-      {actions.map((a, i) => (
+      {actions.filter((a) => !isCardAction(a.action)).map((a, i) => (
         <li key={i}>
           <button
             type="button"
@@ -415,7 +417,7 @@ export function AiWindow({ dockable = false }: { dockable?: boolean | "page" }) 
                   Share this question and answer
                 </label>
               )}
-              {!!m.actions?.length && <ActionLines actions={m.actions} />}
+              {!!m.actions?.some((a) => !isCardAction(a.action)) && <ActionLines actions={m.actions} />}
               {m.text ? (
                 // the private lab's pages its names can open (founders only; null for everyone else)
                 <LabPagesContext.Provider value={labPages}>
@@ -436,6 +438,8 @@ export function AiWindow({ dockable = false }: { dockable?: boolean | "page" }) 
                   {m.status}
                 </span>
               )}
+              {/* the helper's questions, plan preview and setup suggestions (helper-cards.tsx) */}
+              {!!m.actions?.length && <HelperCards actions={m.actions} msg={i} live={i === chat.messages.length - 1 && !chat.busy} />}
               {/* "Would you like to explore…": follow-ups under the latest answer */}
               {i === chat.messages.length - 1 && !chat.busy && !m.error && splitNext(m.text).next.length > 0 && (
                 <span className="mt-2 flex flex-col items-start gap-1.5">

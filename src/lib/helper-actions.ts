@@ -6,11 +6,14 @@
  * shown as a short line under the answer, tappable to do it again (src/components/ai-window.tsx).
  */
 import { readHref } from "./catalog";
-import { saveCustomPlan } from "./plans";
+import { saveCustomPlan, startPlan } from "./plans";
 import { hiddenNow, openPanel, openSettings } from "./ui-store";
-import { WIDE_QUERY } from "./settings";
+import { getSettings, setPalette, setScriptureScope, updateSettings, WIDE_QUERY } from "./settings";
+import { setMode } from "./mode";
+import { cleanChoice, cleanOff, PRESETS, ADDONS } from "./my-scriptures";
+import { TEXT_SIZES, type SettingsChanges } from "./helper/setup";
 import { safeInternalPath } from "./helper/paths";
-import type { HelperAction, HighlightTarget } from "./helper/protocol";
+import { isCardAction, type HelperAction, type HighlightTarget } from "./helper/protocol";
 // Search and the tour are loaded when used, not imported: tour.tsx → ai-chat.ts → this file → tour.tsx is a cycle that
 // broke the production build ("Cannot access 'C' before initialization" while prerendering).
 
@@ -53,7 +56,7 @@ export function pulse(target: HighlightTarget): boolean {
 }
 
 /** Whether an action takes the reader somewhere (on a phone the helper sheet then steps aside, like a verse link does). */
-export const movesScreen = (a: HelperAction) => a.kind !== "highlight";
+export const movesScreen = (a: HelperAction) => a.kind !== "highlight" && !isCardAction(a);
 
 /**
  * Do one action. Returns false when it couldn't be done here (the line then says so). `again`: the reader tapped the
@@ -113,6 +116,10 @@ export function performAction(a: HelperAction, again = false): boolean {
         return true;
       case "highlight":
         return pulse(a.target);
+      case "ask_choice":
+      case "propose_plan":
+      case "propose_settings":
+        return true; // cards the reader answers in the chat (helper-cards.tsx): nothing happens by itself
     }
   } catch {
     return false;
@@ -121,3 +128,46 @@ export function performAction(a: HelperAction, again = false): boolean {
 }
 
 export const isWide = () => typeof window !== "undefined" && window.matchMedia(WIDE_QUERY).matches;
+
+/** The card's Save: the proposed plan is stored like any plan of the reader's own (plan-walk, Guided reading) and started today. */
+export function saveProposedPlan(a: Extract<HelperAction, { kind: "propose_plan" }>): boolean {
+  try {
+    saveCustomPlan(a.title, a.days);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The confirm card's Apply: only the whitelisted changes (helper/setup.ts; the action was checked again when it arrived),
+ * each through the same setter the Settings screen uses. Nothing runs before the reader taps Apply.
+ */
+export function applySettingChanges(c: SettingsChanges): boolean {
+  try {
+    const s = getSettings();
+    let trads = cleanChoice(s.myScriptures);
+    let off = cleanOff(s.addonsOff);
+    let canon: string | undefined;
+    const preset = PRESETS.find((p) => p.id === c.preset);
+    if (preset) {
+      trads = [...preset.scope.trads];
+      off = [...preset.scope.off];
+      canon = preset.scope.canon;
+    }
+    const tradOf = (id: string) => ADDONS.find((a) => a.id === id)?.trad;
+    for (const id of c.addons_off ?? []) if (trads.includes(tradOf(id) ?? "")) off = [...new Set([...off, id])];
+    for (const id of c.addons_on ?? []) off = off.filter((x) => x !== id);
+    if (preset || c.addons_on?.length || c.addons_off?.length) setScriptureScope(trads, off);
+    // (the canon setter lives in a component file: loaded when used, like search and the tour above)
+    if (canon) void import("@/components/bible-canon").then((m) => m.setBibleCanon(canon as Parameters<typeof m.setBibleCanon>[0]));
+    if (c.text_size) updateSettings({ fontSize: TEXT_SIZES[c.text_size] });
+    if (c.look) setPalette(c.look);
+    if (c.light_dark) updateSettings({ theme: c.light_dark });
+    if (c.mode) setMode(c.mode);
+    if (c.start_plan) startPlan(c.start_plan);
+    return true;
+  } catch {
+    return false;
+  }
+}

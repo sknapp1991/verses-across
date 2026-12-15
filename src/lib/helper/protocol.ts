@@ -6,11 +6,14 @@
  *   {"t":"status","d":"Searching…"} what the helper is doing (a server tool is running); replaced by the next event
  *   {"t":"action","action":{…},"line":"Opened John 3 · Spanish beside it"}
  *                                   something for the browser to do (open a chapter, a panel…); `line` is shown, tappable to redo
+ *                                   Interactive kinds (ask_choice, propose_plan, propose_settings) are cards the reader answers
+ *                                   in the chat: they do nothing by themselves (src/components/helper-cards.tsx)
  *   {"t":"reset"}                   throw away the answer text so far (a refusal, or a fallback model starting over)
  *   {"t":"error","d":"…"}           a plain-words error; the answer ends
  *   {"t":"done"}                    the answer is complete
  */
 import type { BookRef } from "../catalog";
+import { isSettingsChanges, type SettingsChanges } from "./setup";
 
 export type PanelName = "settings" | "my-study" | "plans" | "search" | "themes" | "about" | "tour" | "groups" | "articles" | "study-lab";
 export type HighlightTarget = "menu" | "home" | "search" | "listen" | "ask" | "my-study" | "plans" | "versions" | "display-options" | "settings";
@@ -20,7 +23,16 @@ export type HelperAction =
   | { kind: "open_panel"; panel: PanelName; section?: string; query?: string }
   | { kind: "open_page"; path: string }
   | { kind: "create_plan"; title: string; days: { refs: BookRef[]; note?: string }[] }
-  | { kind: "highlight"; target: HighlightTarget };
+  | { kind: "highlight"; target: HighlightTarget }
+  /** Tap-answer question (owner idea, Dec 15): buttons in the chat; a tap is sent as the reader's reply. */
+  | { kind: "ask_choice"; question: string; options: string[]; allowOther?: boolean }
+  /** A plan to preview; saved only when the reader taps Save (saveCustomPlan). */
+  | { kind: "propose_plan"; title: string; days: { refs: BookRef[]; note?: string }[] }
+  /** Whitelisted setting changes to confirm; nothing changes until the reader taps Apply (setup.ts). */
+  | { kind: "propose_settings"; changes: SettingsChanges };
+
+/** The kinds that are cards in the chat rather than a line under the answer. */
+export const isCardAction = (a: HelperAction) => a.kind === "ask_choice" || a.kind === "propose_plan" || a.kind === "propose_settings";
 
 export type HelperEvent =
   | { t: "text"; d: string }
@@ -51,6 +63,11 @@ export function isHelperAction(a: unknown): a is HelperAction {
       return str(x.panel) && (x.section === undefined || str(x.section)) && (x.query === undefined || str(x.query));
     case "open_page":
       return str(x.path);
+    case "ask_choice":
+      return str(x.question) && Array.isArray(x.options) && x.options.length >= 1 && x.options.length <= 10 && x.options.every(str) && (x.allowOther === undefined || typeof x.allowOther === "boolean");
+    case "propose_settings":
+      return isSettingsChanges(x.changes);
+    case "propose_plan":
     case "create_plan":
       return (
         str(x.title) &&

@@ -16,10 +16,17 @@ import type { StudyRef } from "./storage";
 import { isPrivate, PrivateModeError } from "./privacy";
 import { toast } from "./ui-store";
 import { isSimple } from "./mode";
+import { getSettings } from "./settings";
+import { catalog } from "./catalog";
+import { SITE_SIDE } from "./site";
+import { cleanChoice, cleanOff, effectiveOff, showingLabel } from "./my-scriptures";
+import { describeChanges } from "./helper/setup";
 import { isHelperAction, MAX_QUESTION, parseEvents, type HelperAction } from "./helper/protocol";
 import { isWide, movesScreen, performAction } from "./helper-actions";
 
-export type ActionLine = { action: HelperAction; line: string; failed?: boolean };
+/** `state`/`picked`: how the reader answered a card (a tapped choice, Save, Apply, Not now); kept with the conversation. */
+export type CardState = "answered" | "saved" | "applied" | "dismissed";
+export type ActionLine = { action: HelperAction; line: string; failed?: boolean; state?: CardState; picked?: string };
 /** `at`: the verse (or chapter) the question was about — where "Save as note" puts the answer. */
 export type ChatMsg = {
   role: "user" | "model";
@@ -241,6 +248,21 @@ export function stopAi() {
   controller?.abort();
 }
 
+/** The reader answered a card (tapped Save, Apply, Not now or a choice): kept on that action line, with the conversation. */
+export function setCardState(msg: number, idx: number, patch: Pick<ActionLine, "state" | "picked">) {
+  const msgs = chat.messages.slice();
+  const m = msgs[msg];
+  if (!m?.actions?.[idx]) return;
+  msgs[msg] = { ...m, actions: m.actions.map((a, i) => (i === idx ? { ...a, ...patch } : a)) };
+  set({ messages: msgs });
+}
+/** A tapped answer: marked as picked, and sent as the reader's reply. */
+export function answerChoice(msg: number, idx: number, text: string) {
+  if (chat.busy) return;
+  setCardState(msg, idx, { state: "answered", picked: text });
+  void sendAi(text);
+}
+
 /** Do an action the helper sent (or the reader tapped its line again). On a phone the sheet steps aside to show it. */
 export function runAction(a: ActionLine, again = false): boolean {
   const ok = performAction(a.action, again);
@@ -267,7 +289,34 @@ function pageContext() {
         }
       : {}),
     mode: isSimple() ? "simple" : "advanced",
+    ...scopeContext(),
   };
+}
+
+/** The reader's chosen scriptures and look, so a proposed plan stays inside them (Verses Across only). */
+function scopeContext() {
+  if (SITE_SIDE !== "scriptures") return {};
+  const st = getSettings();
+  const ids = catalog.religions.map((r) => r.id);
+  const trads = cleanChoice(st.myScriptures).filter((id) => ids.includes(id));
+  const off = effectiveOff(trads, cleanOff(st.addonsOff));
+  const label = showingLabel(trads, (id) => catalog.religions.find((r) => r.id === id)?.name, "Everything", off);
+  return {
+    scope: { label: label.slice(0, 80), trads, off, canon: st.bibleCanon },
+    prefs: { size: st.fontSize, look: st.uiPalette, theme: st.theme },
+  };
+}
+
+/** What an earlier turn of the helper looked like in words (cards have no text of their own): the next request carries it. */
+function historyText(m: ChatMsg): string {
+  const notes = (m.actions ?? []).flatMap((a) => {
+    const x = a.action;
+    if (x.kind === "ask_choice") return [`[You asked the reader: ${x.question}]`];
+    if (x.kind === "propose_plan") return [`[You showed a plan preview "${x.title}", ${x.days.length} days: ${a.state === "saved" ? "the reader saved it" : a.state === "dismissed" ? "the reader wants to change it" : "not saved yet"}]`];
+    if (x.kind === "propose_settings") return [`[You proposed these settings (${describeChanges(x.changes).join("; ")}): ${a.state === "applied" ? "the reader applied them" : a.state === "dismissed" ? "the reader said not now" : "not answered yet"}]`];
+    return [];
+  });
+  return [m.text, ...notes].filter(Boolean).join("\n");
 }
 
 export async function sendAi(question: string) {
@@ -279,9 +328,10 @@ export async function sendAi(question: string) {
   const userMsg: ChatMsg = { role: "user", text: q || "Please explain this verse.", ref: attached?.reference, at };
   // Earlier turns: text only, the newest last (the server trims further)
   const history = chat.messages
-    .filter((m) => !m.error && m.text)
-    .slice(-16)
-    .map((m) => ({ role: m.role === "model" ? ("assistant" as const) : ("user" as const), text: (m.ref ? `[About ${m.ref}] ` : "") + m.text.slice(0, 4000) }));
+    .filter((m) => !m.error && (m.text || m.actions?.length))
+    .map((m) => ({ role: m.role === "model" ? ("assistant" as const) : ("user" as const), text: (m.ref ? `[About ${m.ref}] ` : "") + historyText(m).slice(0, 4000) }))
+    .filter((t) => t.text)
+    .slice(-16);
   set({ messages: [...chat.messages, userMsg, { role: "model", text: "", at }], busy: true, attached: null });
 
   controller = new AbortController();

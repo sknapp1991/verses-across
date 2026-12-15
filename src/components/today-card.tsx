@@ -20,6 +20,8 @@ import { dotSpoken, firstPick, isReadingDay, weekDots, weekLine, welcomeBack } f
 import { showStartHere, starterById, tipsDue } from "@/lib/starter-plans";
 import { useMyScriptures } from "./my-scriptures";
 import { BeforeYouStart, StartHereLink } from "./start-here";
+import { AskHelperButton } from "./ask-helper-button";
+import { SET_ME_UP_PROMPT } from "@/lib/helper-showcase";
 import { openLibraryList, openPanel } from "@/lib/ui-store";
 import { openTour } from "./tour";
 import { DailyVerse } from "./daily-verse";
@@ -289,6 +291,12 @@ export function TodayCard({ last }: { last: BookRef | null }) {
         </button>
       )}
       {startHere && <StartHereLink trads={chosen} className="-mt-1" />}
+      {/* a brand-new reader: the helper can set the app up for them, asking a few questions first (nothing without a helper, or in Private mode) */}
+      {startHere && (
+        <AskHelperButton prefill={SET_ME_UP_PROMPT} send className="-mt-1 block min-h-11 text-left text-sm font-medium text-accent-text underline-offset-2 hover:underline">
+          Help me set up
+        </AskHelperButton>
+      )}
       {simple && showProgress && <WeekDots />}
     </section>
   );

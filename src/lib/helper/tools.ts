@@ -5,7 +5,7 @@
  *
  * Two kinds of tool:
  *  - server tools (search_texts, get_passage, catalog_lookup) run in the Worker and return text to Claude;
- *  - client actions (open_passage, open_panel, open_page, create_study_plan, highlight) are done by the browser:
+ *  - client actions (open_passage, open_panel, open_page, propose_study_plan, highlight, ask_choice, propose_settings) are done by the browser:
  *    the Worker checks and resolves them, streams an "action" event, and tells Claude "done" at once, so the
  *    loop never waits on the browser.
  *
@@ -18,7 +18,7 @@ import type { HighlightTarget, PanelName } from "./protocol";
 export { ALLOWED_PAGES, safeInternalPath } from "./paths";
 
 export const SERVER_TOOLS = ["search_texts", "get_passage", "catalog_lookup"] as const;
-export const CLIENT_TOOLS = ["open_passage", "open_panel", "open_page", "create_study_plan", "highlight"] as const;
+export const CLIENT_TOOLS = ["open_passage", "open_panel", "open_page", "propose_study_plan", "highlight", "ask_choice", "propose_settings"] as const;
 export type ServerToolName = (typeof SERVER_TOOLS)[number];
 export type ClientToolName = (typeof CLIENT_TOOLS)[number];
 export const isServerTool = (n: string): n is ServerToolName => (SERVER_TOOLS as readonly string[]).includes(n);
@@ -57,7 +57,15 @@ export const INPUTS = {
     query: shortText(120).optional(),
   }),
   open_page: z.object({ path: shortText(200) }),
-  create_study_plan: z.object({
+  ask_choice: z.object({
+    question: shortText(200),
+    options: z.array(shortText(40)).min(2).max(6),
+    allow_other: z.boolean().optional(),
+  }),
+  // the settings keys are checked field by field in setup.ts (cleanChanges): anything off the whitelist is refused there
+  propose_settings: z.record(z.string(), z.unknown()),
+  propose_study_plan: z.object({
+    anywhere: z.boolean().optional(),
     title: shortText(80),
     days: z
       .array(z.object({ refs: z.array(shortText(60)).min(1).max(6), note: z.string().trim().max(300).optional() }))
@@ -174,14 +182,30 @@ export const HELPER_TOOLS: BetaTool[] = [
     input_schema: { type: "object", properties: { path: { type: "string", description: "e.g. /themes/forgiveness" } }, required: ["path"] },
   },
   {
-    name: "create_study_plan",
+    name: "ask_choice",
     description:
-      "Saves a reading plan on the reader's device (it appears in Guided reading > Plans, ticked off day by day). Call this when the reader asks you to set up a plan or study guide, after agreeing its shape with them if it's unclear. Each day lists chapter references (\"John 3\", \"Psalm 23\", \"Surah 1\") and an optional one-line note.",
+      "Asks the reader one short question with tap-to-answer buttons (2 to 5 answers; the app adds \"Not sure\" and \"Just set it up\"). Use it in the \"build my plan\" and \"set me up\" interviews, at most 3 or 4 questions in all, one per turn. Write no other text with it and stop after calling it: the tapped answer arrives as the reader's next message.",
+    eager_input_streaming: true,
+    input_schema: {
+      type: "object",
+      properties: {
+        question: { type: "string", description: "The question, plain and short." },
+        options: { type: "array", items: { type: "string" }, description: "2 to 5 short answers (a few words each)." },
+        allow_other: { type: "boolean", description: "True when they may also type their own answer." },
+      },
+      required: ["question", "options"],
+    },
+  },
+  {
+    name: "propose_study_plan",
+    description:
+      "Shows the reader a PREVIEW of a reading plan with Save and Change buttons; nothing is saved until they tap Save. Call this when the reader wants a plan or study guide, after agreeing its shape with them (see the interview rules). Each day lists chapter references (\"John 3\", \"Psalm 23\", \"Surah 1\") and an optional one-line note. Only books inside the reader's scriptures are accepted, unless they asked for others and you set anywhere true.",
     eager_input_streaming: true,
     input_schema: {
       type: "object",
       properties: {
         title: { type: "string", description: "A short plan name." },
+        anywhere: { type: "boolean", description: "True only when the reader explicitly asked for books outside their chosen scriptures." },
         days: {
           type: "array",
           description: "1 to 31 days, in order.",
@@ -196,6 +220,26 @@ export const HELPER_TOOLS: BetaTool[] = [
         },
       },
       required: ["title", "days"],
+    },
+  },
+  {
+    name: "propose_settings",
+    description:
+      "Suggests app settings as a confirm card; nothing changes until the reader taps Apply. Only these keys exist: preset (protestant, catholic, orthodox, quran, tanakh, everything), addons_on / addons_off (add-on ids: christianity:deuterocanon, christianity:apocrypha, christianity:ethiopian, christianity:writings, judaism:later, islam:later), text_size (small, normal, large, xlarge), look (warm, calm, sepia, night, olive, seashell), light_dark (light, dark, system), mode (simple, advanced), start_plan (a starter plan id: start-bible-14, start-quran-10, start-gita-6, start-dhammapada-7). Include only what the reader chose or agreed to. Anything else is refused.",
+    eager_input_streaming: true,
+    input_schema: {
+      type: "object",
+      properties: {
+        preset: { type: "string", enum: ["protestant", "catholic", "orthodox", "quran", "tanakh", "everything"] },
+        addons_on: { type: "array", items: { type: "string" } },
+        addons_off: { type: "array", items: { type: "string" } },
+        text_size: { type: "string", enum: ["small", "normal", "large", "xlarge"] },
+        look: { type: "string", enum: ["warm", "calm", "sepia", "night", "olive", "seashell"] },
+        light_dark: { type: "string", enum: ["light", "dark", "system"] },
+        mode: { type: "string", enum: ["simple", "advanced"] },
+        start_plan: { type: "string" },
+      },
+      additionalProperties: false,
     },
   },
   {

@@ -43,7 +43,7 @@ export const OUT_OF_ROOM = "(I ran out of room; ask me to continue.)";
 export type HelperStream = AsyncIterable<BetaRawMessageStreamEvent> & { finalMessage(): Promise<BetaMessage>; abort(): void };
 export type HelperClient = { beta: { messages: { stream(params: BetaMessageStreamParams): HelperStream } } };
 
-export type ToolRun = { text: string; isError?: boolean; status?: string; action?: Extract<HelperEvent, { t: "action" }>["action"]; line?: string };
+export type ToolRun = { text: string; isError?: boolean; endTurn?: boolean; status?: string; action?: Extract<HelperEvent, { t: "action" }>["action"]; line?: string };
 
 export type LoopOptions = {
   client: HelperClient;
@@ -171,6 +171,7 @@ export async function runHelperLoop(o: LoopOptions): Promise<LoopResult> {
 
     messages.push({ role: "assistant", content: echo as BetaContentBlockParam[] });
     const results: BetaToolResultBlockParam[] = [];
+    let ended = false;
     for (const tu of toolUses) {
       let r: ToolRun;
       try {
@@ -179,10 +180,13 @@ export async function runHelperLoop(o: LoopOptions): Promise<LoopResult> {
         log("helper: tool failed", { tool: tu.name, err: String(e).slice(0, 200) });
         r = { text: `The ${tu.name} tool failed on the site's side. Try another way or tell the reader.`, isError: true };
       }
+      if (r.endTurn && !r.isError) ended = true;
       if (r.status) emit({ t: "status", d: r.status });
       if (r.action && r.line) emit({ t: "action", action: r.action, line: r.line });
       results.push({ type: "tool_result", tool_use_id: tu.id, content: r.text, ...(r.isError ? { is_error: true } : {}) });
     }
+    // A question to the reader (ask_choice): the answer comes as their next message, so this one ends here.
+    if (ended) return { outcome: "ok", emitted, usage };
     messages.push({ role: "user", content: results });
   }
   return { outcome: "ok", emitted, usage };

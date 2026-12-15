@@ -103,6 +103,14 @@ export function notFoundPrompt(path: string): string {
 /** Settings → About & help (sent at once). */
 export const SHOW_AROUND = "Show me around: what can I do here, and where is everything?";
 
+/**
+ * The interviews (owner idea, Dec 15): "Build my plan" (Guided reading) and "Help me set up" (Home for a new reader,
+ * Settings → About & help) open the helper with these, sent at once; the helper then asks a few tap-answer questions
+ * (ask_choice) and ends with a preview or a confirm card, never a change by itself. Verses Across only.
+ */
+export const BUILD_PLAN_PROMPT = "Help me build a reading plan. Ask me a few quick questions first.";
+export const SET_ME_UP_PROMPT = "Help me set up the app for me. Ask me a few quick questions first.";
+
 /** The address that opens the app's Home with Ask and a question filled in (the not-found page has no helper of its own). */
 export const askHref = (prefill: string) => `/read?ask=${encodeURIComponent(prefill.slice(0, 400))}`;
 /** The question from such an address (?ask=…), or "". */

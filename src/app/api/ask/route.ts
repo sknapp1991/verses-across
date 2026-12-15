@@ -29,13 +29,17 @@ import { checkInput, HELPER_TOOLS, MAX_QUESTION, MAX_VERSE_BLOCK, trimHistory, t
 import { runHelperLoop, type ToolRun } from "@/lib/helper/loop";
 import { providerOrder, runProviders, type Provider } from "@/lib/helper/fallback";
 import {
+  askChoice,
+  askedBefore,
   catalogLookup,
-  createPlan,
+  MAX_QUESTIONS,
   getPassage,
   highlightTarget,
   openPage,
   openPanel,
   openPassage,
+  proposePlan,
+  proposeSettings,
   searchTexts,
   type ReadAsset,
 } from "@/lib/helper/server-tools";
@@ -59,6 +63,17 @@ const body = z.object({
       reference: z.string().max(200).optional(),
       versions: z.array(z.object({ id: z.string().max(40), abbr: z.string().max(40), language: z.string().max(40) })).max(20).optional(),
       mode: z.enum(["simple", "advanced"]).optional(),
+      // the reader's chosen scriptures and look (a plan stays inside them; a bad one is dropped, not a failed request)
+      scope: z
+        .object({
+          label: z.string().max(80),
+          trads: z.array(z.string().regex(/^[a-z0-9-]{1,40}$/)).max(40),
+          off: z.array(z.string().max(60)).max(20),
+          canon: z.string().max(20),
+        })
+        .optional()
+        .catch(undefined),
+      prefs: z.object({ size: z.number().min(8).max(40), look: z.string().max(20), theme: z.string().max(10) }).optional().catch(undefined),
     })
     .nullable()
     .optional(),
@@ -385,7 +400,8 @@ function assetReader(request: Request): ReadAsset {
   };
 }
 
-function toolRunner(readAsset: ReadAsset, page: Body["page"]) {
+function toolRunner(readAsset: ReadAsset, page: Body["page"], asked = 0) {
+  let askedHere = false;
   return async (name: string, input: unknown): Promise<ToolRun> => {
     switch (name) {
       case "search_texts": {
@@ -412,9 +428,20 @@ function toolRunner(readAsset: ReadAsset, page: Body["page"]) {
         const c = checkInput(name, input);
         return c.ok ? openPage(c.value) : { text: c.error, isError: true };
       }
-      case "create_study_plan": {
+      case "propose_study_plan": {
         const c = checkInput(name, input);
-        return c.ok ? createPlan(c.value, page) : { text: c.error, isError: true };
+        return c.ok ? proposePlan(c.value, page) : { text: c.error, isError: true };
+      }
+      case "propose_settings":
+        return proposeSettings(input, page);
+      case "ask_choice": {
+        const c = checkInput(name, input);
+        if (!c.ok) return { text: c.error, isError: true };
+        // a hard cap behind the prompt's "3 or 4": no more questions, and one at a time
+        if (asked >= MAX_QUESTIONS) return { text: "That is enough questions. Stop asking and propose now with sensible defaults.", isError: true };
+        if (askedHere) return { text: "One question at a time: ask only the first and wait.", isError: true };
+        askedHere = true;
+        return askChoice(c.value);
       }
       case "highlight": {
         const c = checkInput(name, input);
@@ -449,7 +476,7 @@ function claudeProvider(o: {
         effort: o.deep ? "medium" : "low",
         maxTokens: o.deep ? 8000 : 4000, // thinking counts toward it too (review M1)
         emit,
-        runTool: toolRunner(o.readAsset, o.page),
+        runTool: toolRunner(o.readAsset, o.page, askedBefore(o.turns)),
         signal: o.signal,
       });
       // Usage, to the console only (Workers logs): no question text, no reader details.

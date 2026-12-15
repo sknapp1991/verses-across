@@ -17,11 +17,14 @@ import articles from "../../../public/articles/index.json";
 import type { HelperAction } from "./protocol";
 import { safeInternalPath, type ToolInput } from "./tools";
 import type { PageContext } from "./prompt";
+import { allowedBooks } from "./scope";
+import { cleanChanges, describeChanges } from "./setup";
+import { PRESETS } from "../my-scriptures";
 
 /** Reads one static JSON file by its site path ("/texts/bible/kjv/jhn.json"); null when missing. */
 export type ReadAsset = (rel: string) => Promise<unknown | null>;
 export type ToolCtx = { readAsset: ReadAsset; page?: PageContext | null };
-export type ToolOutcome = { text: string; isError?: boolean; action?: HelperAction; line?: string; status?: string };
+export type ToolOutcome = { text: string; isError?: boolean; endTurn?: boolean; action?: HelperAction; line?: string; status?: string };
 
 type BookFile = { chapters: Record<string, { verses: { v: string; t: string; cont?: string }[]; title?: string }> };
 
@@ -333,7 +336,8 @@ export function openPage(input: ToolInput<"open_page">): ToolOutcome {
   return done({ kind: "open_page", path }, `Opened ${PAGE_TITLES[path] ?? path}`);
 }
 
-export function createPlan(input: ToolInput<"create_study_plan">, page?: PageContext | null): ToolOutcome {
+/** A plan to preview (nothing is saved here or by the helper: the reader taps Save). Stays inside the reader's scriptures. */
+export function proposePlan(input: ToolInput<"propose_study_plan">, page?: PageContext | null): ToolOutcome {
   const bad: string[] = [];
   const days = input.days.map((d) => {
     const refs: BookRef[] = [];
@@ -344,9 +348,51 @@ export function createPlan(input: ToolInput<"create_study_plan">, page?: PageCon
     }
     return { refs, ...(d.note ? { note: d.note } : {}) };
   });
-  if (bad.length) return { text: `These references aren't chapters on this site: ${[...new Set(bad)].slice(0, 8).join(", ")}. Fix them and call create_study_plan again.`, isError: true };
+  if (bad.length) return { text: `These references aren't chapters on this site: ${[...new Set(bad)].slice(0, 8).join(", ")}. Fix them and call propose_study_plan again.`, isError: true };
+  // the reader's chosen scriptures (canon, add-ons): books outside them only when the reader asked for them
+  const allowed = input.anywhere ? null : allowedBooks(page?.scope);
+  if (allowed) {
+    const out = [...new Set(days.flatMap((d) => d.refs).filter((r) => !allowed.has(`${r.work}/${r.book}`)).map((r) => refLabel(r)))];
+    if (out.length)
+      return {
+        text: `Outside the reader's scriptures (${page?.scope?.label}): ${out.slice(0, 8).join(", ")}. Use only books inside them and call propose_study_plan again; set anywhere true only if the reader asked for other books.`,
+        isError: true,
+      };
+  }
   const n = days.length;
-  return done({ kind: "create_plan", title: input.title, days }, `Saved the plan “${input.title}” (${n} day${n === 1 ? "" : "s"}) in Guided reading`);
+  return done({ kind: "propose_plan", title: input.title, days }, `Proposed the plan “${input.title}” (${n} day${n === 1 ? "" : "s"})`);
+}
+
+/** The tap-answer question: the app always adds "Not sure" and "Just set it up". Ends the model's turn (the answer comes as the next message). */
+export const EXTRA_OPTIONS = ["Not sure", "Just set it up"] as const;
+export const MAX_QUESTIONS = 4;
+/** Questions already asked in this conversation (the history carries "[You asked the reader: …]", see ai-chat.ts historyText). */
+export const askedBefore = (turns: { role: string; text: string }[]) => turns.filter((t) => t.role === "assistant").reduce((n, t) => n + (t.text.match(/\[You asked the reader:/g)?.length ?? 0), 0);
+export function askChoice(input: ToolInput<"ask_choice">): ToolOutcome {
+  const mine = [...new Set(input.options.map((o) => o.trim()))].slice(0, 5);
+  const options = [...mine, ...EXTRA_OPTIONS.filter((e) => !mine.some((o) => o.toLowerCase() === e.toLowerCase()))];
+  return {
+    action: { kind: "ask_choice", question: input.question, options, ...(input.allow_other ? { allowOther: true } : {}) },
+    line: `Asked: ${input.question}`,
+    text: "The reader now sees these as buttons. Stop here and write nothing more; their tap arrives as their next message.",
+    endTurn: true,
+  };
+}
+
+/** Whitelisted setting changes as a confirm card (cleanChanges); nothing changes until the reader taps Apply. */
+export function proposeSettings(input: unknown, page?: PageContext | null): ToolOutcome {
+  const c = cleanChanges(input);
+  if (!c.ok) return { text: c.error, isError: true };
+  const v = c.value;
+  const addons = [...(v.addons_on ?? []), ...(v.addons_off ?? [])];
+  if (addons.length) {
+    const preset = PRESETS.find((p) => p.id === v.preset);
+    const trads = preset ? preset.scope.trads : (page?.scope?.trads ?? []);
+    const stray = addons.filter((id) => !trads.includes(id.split(":")[0]));
+    if (stray.length) return { text: `Add-ons only apply inside a chosen tradition (${stray.join(", ")}). Include the preset that chooses it, or leave the add-on out.`, isError: true };
+  }
+  const lines = describeChanges(v);
+  return done({ kind: "propose_settings", changes: v }, `Suggested ${lines.length} change${lines.length === 1 ? "" : "s"}`);
 }
 
 export function highlightTarget(input: ToolInput<"highlight">): ToolOutcome {

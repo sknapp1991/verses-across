@@ -19,7 +19,7 @@ import { updateSettings, useSettings } from "@/lib/settings";
 import { settingsSections, type SettingsSection } from "@/lib/my-scriptures";
 import { PanelHeader } from "./panel-header";
 import { AskHelperButton } from "./ask-helper-button";
-import { SHOW_AROUND } from "@/lib/helper-showcase";
+import { SET_ME_UP_PROMPT, SHOW_AROUND } from "@/lib/helper-showcase";
 import { ChevronDown, ChevronRight, GearIcon } from "./icons";
 import {
   AlignControl,
@@ -308,6 +308,11 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
         <AskHelperButton prefill={SHOW_AROUND} send before={() => closePanel("settings")} className={`${btn} col-span-2`}>
           Ask the helper to show you around
         </AskHelperButton>
+        {SITE_SIDE === "scriptures" && (
+          <AskHelperButton prefill={SET_ME_UP_PROMPT} send before={() => closePanel("settings")} className={`${btn} col-span-2`}>
+            Help me set up
+          </AskHelperButton>
+        )}
       </div>
     </>
   );

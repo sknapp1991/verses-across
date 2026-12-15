@@ -20,6 +20,7 @@ import { toast } from "@/lib/ui-store";
 import themeIndex from "../../public/themes/index.json";
 import type { ThemeSummary } from "@/lib/themes";
 import { AskHelperButton } from "./ask-helper-button";
+import { BUILD_PLAN_PROMPT } from "@/lib/helper-showcase";
 import { Ring } from "./progress-panel";
 import { religionsOfWork, useMyScriptures } from "./my-scriptures";
 import { ThemesList } from "./themes-list";
@@ -214,11 +215,19 @@ export function ForYouTab({ onNavigate, onTab }: { onNavigate?: () => void; onTa
         </Card>
       )}
 
-      {/* (the helper's box opens with the question filled in; nothing shows without a helper, as everywhere else) */}
-      <AskHelperButton prefill={ownPlanPrompt(library)} before={onNavigate} className={`${cardCls} border-dashed`}>
-        <span className="block text-sm font-medium text-ink">Make your own plan</span>
-        <span className="block text-xs text-muted">Ask the helper: “{ownPlanPrompt(library)}”.</span>
-      </AskHelperButton>
+      {/* (the helper opens; nothing shows without a helper, as everywhere else). Verses Across: the plan interview, with a preview
+          before anything is saved (helper-cards.tsx); Library Across keeps the plain question in the box */}
+      {library ? (
+        <AskHelperButton prefill={ownPlanPrompt(library)} before={onNavigate} className={`${cardCls} border-dashed`}>
+          <span className="block text-sm font-medium text-ink">Make your own plan</span>
+          <span className="block text-xs text-muted">Ask the helper: “{ownPlanPrompt(library)}”.</span>
+        </AskHelperButton>
+      ) : (
+        <AskHelperButton prefill={BUILD_PLAN_PROMPT} send before={onNavigate} className={`${cardCls} border-dashed`}>
+          <span className="block text-sm font-medium text-ink">Build my plan</span>
+          <span className="block text-xs text-muted">The helper asks a few quick questions, then shows you a plan to save or change.</span>
+        </AskHelperButton>
+      )}
     </div>
   );
 }
