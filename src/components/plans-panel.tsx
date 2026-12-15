@@ -10,9 +10,12 @@ import { useMode } from "@/lib/mode";
 import {
   ALL_PLANS,
   customPlanDef,
+  dayNote,
+  isOwnPlan,
   planDays,
   planStanding,
   PLANS,
+  STARTER_PLANS,
   recordFinished,
   removeCustomPlan,
   startPlan,
@@ -26,6 +29,9 @@ import { closePanel, toast } from "@/lib/ui-store";
 import { CalendarIcon } from "./icons";
 import { Goals, Ring } from "./progress-panel";
 import { useReaderState } from "./use-reader-state";
+import { TipsFold } from "./start-here";
+import { useMyScriptures } from "./my-scriptures";
+import { startersOrdered } from "@/lib/starter-plans";
 import { PanelHeader } from "./panel-header";
 
 const label = (r: BookRef) => chapterTitle(findBook(r.work, r.book), r.chapter, r.book);
@@ -39,7 +45,11 @@ export function PlansPanel({ onNavigate }: { onNavigate?: () => void }) {
   // The reader's own plans (made with the helper) are listed first; they are started when saved.
   const own = useMemo(() => mine.map(customPlanDef), [mine]);
   const active = [...own.filter((p) => started[p.id]), ...ALL_PLANS.filter((p) => started[p.id])];
-  const others = PLANS.filter((p) => !started[p.id]);
+  const others = PLANS.filter((p) => !p.starter && !started[p.id]);
+  // "New here? Start here": the starters not started yet, the reader's own tradition first
+  const chosen = useMyScriptures();
+  const order = startersOrdered(chosen).map((x) => x.id);
+  const starters = STARTER_PLANS.filter((p) => !started[p.id]).sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   return (
     <div className="flex h-full min-h-0 flex-col">
       <PanelHeader icon={<CalendarIcon width={18} height={18} />} title="Plans & Goals" onClose={() => closePanel("plans")} closeLabel="Close Plans and Goals" />
@@ -51,34 +61,46 @@ export function PlansPanel({ onNavigate }: { onNavigate?: () => void }) {
       {active.map((p) => (
         <ActivePlan key={p.id} plan={p} start={started[p.id].start} onNavigate={onNavigate} fresh={fresh === p.id} />
       ))}
+      {starters.length > 0 && (
+        <div>
+          <h3 className="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-faint">New here? Start here</h3>
+          <PlanRows plans={starters} onStart={(p) => { setFresh(p.id); }} />
+        </div>
+      )}
       <div>
         <h3 className="px-2 pb-1 text-xs font-semibold uppercase tracking-wide text-faint">{active.length ? "More plans" : "Start a reading plan"}</h3>
-        <ul className="divide-y divide-line/70">
-          {others.map((p) => (
-            <li key={p.id} className="flex items-center gap-3 px-2 py-2.5">
-              <span className="min-w-0 flex-1">
-                <span className="block font-medium">{p.name}</span>
-                <span className="block text-xs text-muted">{p.blurb}</span>
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  startPlan(p.id);
-                  setFresh(p.id);
-                  toast(`Started: ${p.name}. Day 1 is ready.`);
-                }}
-                className="min-h-10 shrink-0 rounded-lg border border-accent px-3 text-sm font-medium text-accent hover:bg-accent-soft"
-              >
-                Start
-              </button>
-            </li>
-          ))}
-        </ul>
+        <PlanRows plans={others} onStart={(p) => { setFresh(p.id); }} />
         <p className="px-2 pt-2 text-xs text-faint">Progress uses the “studied” tick on each chapter, so ticking a chapter anywhere counts.</p>
       </div>
         </section>
       </div>
     </div>
+  );
+}
+
+function PlanRows({ plans, onStart }: { plans: PlanDef[]; onStart: (p: PlanDef) => void }) {
+  return (
+    <ul className="divide-y divide-line/70">
+      {plans.map((p) => (
+        <li key={p.id} className="flex items-center gap-3 px-2 py-2.5">
+          <span className="min-w-0 flex-1">
+            <span className="block font-medium">{p.name}</span>
+            <span className="block text-xs text-muted">{p.blurb}</span>
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              startPlan(p.id);
+              onStart(p);
+              toast(`Started: ${p.name}. Day 1 is ready.`);
+            }}
+            className="min-h-10 shrink-0 rounded-lg border border-accent px-3 text-sm font-medium text-accent hover:bg-accent-soft"
+          >
+            Start
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -158,7 +180,7 @@ function ActivePlan({ plan, start, onNavigate, fresh }: { plan: PlanDef; start: 
       <div className="border-t border-line px-3 pb-2 pt-1">
       {today ? (
         <>
-          {plan.fixedDays?.[next]?.note && <p className="mt-1.5 text-sm text-muted">{plan.fixedDays[next].note}</p>}
+          {dayNote(plan, next) && <p className="mt-1.5 text-sm text-muted">{dayNote(plan, next)}</p>}
           <ul className="mt-1.5 space-y-1">
             {today.map((r) => {
               const ok = done(r);
@@ -193,12 +215,13 @@ function ActivePlan({ plan, start, onNavigate, fresh }: { plan: PlanDef; start: 
           </button>
         </p>
       )}
+      {plan.starter && <TipsFold planId={plan.id} />}
       <button
         type="button"
         onClick={() => {
           if (!today) recordFinished(plan.id, start); // finished: still counts after stopping
           // the reader's own plan has nothing to restart from, so stopping it deletes it (after asking)
-          if (plan.fixedDays) {
+          if (isOwnPlan(plan)) {
             if (!window.confirm(`Delete your plan “${plan.name}”? Your ticks on its chapters are kept.`)) return;
             removeCustomPlan(plan.id);
             toast(`Deleted ${plan.name} (your ticks are kept)`);
@@ -209,7 +232,7 @@ function ActivePlan({ plan, start, onNavigate, fresh }: { plan: PlanDef; start: 
         }}
         className="mt-1 text-xs text-faint underline-offset-2 hover:text-ink hover:underline"
       >
-        {plan.fixedDays ? "Delete this plan" : "Stop this plan"}
+        {isOwnPlan(plan) ? "Delete this plan" : "Stop this plan"}
       </button>
       </div>
       )}

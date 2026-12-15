@@ -162,7 +162,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 }
 
 function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
-  const { libraryAccordion, libraryLayersOpen, bottomTabs } = useSettings();
+  const { libraryAccordion, libraryLayersOpen, bottomTabs, showProgress } = useSettings();
   const helpId = useId();
   if (id === "reading")
     return (
@@ -201,6 +201,13 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
           </div>
         )}
         <ZoomRow />
+        {/* (calm by default: quiet, never a penalty for a missed day; off hides it all) */}
+        <Switch
+          checked={showProgress}
+          onChange={(on) => updateSettings({ showProgress: on })}
+          label="Show reading progress (dots, levels)"
+          hint="This week's dots, your level and quiet badge notes. Missing a day never costs you anything. Off hides all of it."
+        />
       </>
     );
   if (id === "display")

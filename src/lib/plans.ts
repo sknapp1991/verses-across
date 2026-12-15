@@ -10,6 +10,7 @@ import { booksOfWork, type BookRef } from "./catalog";
 import { SITE_SIDE, type Side } from "./site";
 import { touch } from "./stamps";
 import { dayIndex } from "./local-day";
+import { STARTERS, starterDays } from "./starter-plans";
 
 /** side: the site the plan's texts are on (each site offers only its own plans; scriptures when left out). */
 /** `fixedDays`: the reader's own plan, already split into days (with a note each); planDays uses it as it is. */
@@ -22,7 +23,16 @@ export type PlanDef = {
   weights?: () => number[];
   side?: Side;
   fixedDays?: { refs: BookRef[]; note?: string }[];
+  /** A built-in "New here? Start here" plan (starter-plans.ts): fixed days with a note each, but not the reader's own, so it is stopped, never deleted. */
+  starter?: boolean;
+  /** The tradition (religion id) a starter belongs to. */
+  trad?: string;
 };
+
+/** A day's one-line note (starter plans and the reader's own), or null. */
+export const dayNote = (p: Pick<PlanDef, "fixedDays">, i: number): string | null => p.fixedDays?.[i]?.note?.trim() || null;
+/** The reader's own plan (made with the helper), as opposed to a built-in one: only these are deleted rather than stopped. */
+export const isOwnPlan = (p: Pick<PlanDef, "fixedDays" | "starter">) => !!p.fixedDays && !p.starter;
 
 const QURAN_VERSES = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6]; // prettier-ignore
 
@@ -52,6 +62,8 @@ export const ALL_PLANS: PlanDef[] = [
   { id: "dhp-26", name: "Dhammapada in 26 days", blurb: "One chapter (vagga) a day.", days: 26, chapters: () => chaptersOf("dhammapada", () => true) },
   { id: "mn-76", name: "Middle Discourses in 76 days", blurb: "Two suttas of the Majjhima Nikāya a day.", days: 76, chapters: () => chaptersOf("tipitaka", (b) => b.id === "mn") },
   { id: "ys-4", name: "Yoga Sutras in 4 days", blurb: "One book a day.", days: 4, chapters: () => chaptersOf("yoga-sutras", () => true) },
+  // "New here? Start here" (starter-plans.ts): short plans with a note on each day; Verses Across only
+  ...STARTERS.map((s): PlanDef => ({ id: s.id, name: s.name, blurb: s.blurb, days: s.days.length, chapters: () => starterDays(s).flatMap((x) => x.refs), fixedDays: starterDays(s), starter: true, trad: s.trad })),
   // Library Across (parity audit, Nov 28): a classic novel at an easy pace
   { id: "pride-31", name: "Pride and Prejudice in a month", blurb: "Jane Austen's novel, 2 chapters a day for 31 days.", days: 31, chapters: () => chaptersOf("lit-pride-and-prejudice", () => true), side: "library" },
   { id: "frankenstein-14", name: "Frankenstein in two weeks", blurb: "Mary Shelley's novel, 2 chapters a day.", days: 14, chapters: () => chaptersOf("lit-frankenstein", () => true), side: "library" },
@@ -59,6 +71,8 @@ export const ALL_PLANS: PlanDef[] = [
 ];
 /** The plans this site offers to start. */
 export const PLANS: PlanDef[] = ALL_PLANS.filter((p) => (p.side ?? "scriptures") === SITE_SIDE);
+/** The starters, for the Plans list's "New here? Start here" part (empty on Library Across). */
+export const STARTER_PLANS: PlanDef[] = PLANS.filter((p) => p.starter);
 
 /** Split chapters into `days` readings, balancing by weight (verse counts) when given. */
 export function planDays(p: PlanDef): BookRef[][] {

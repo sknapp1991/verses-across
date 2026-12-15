@@ -6,7 +6,7 @@
  */
 import { useMemo } from "react";
 import type { BookRef } from "./catalog";
-import { ALL_PLANS, customPlanDef, planDays, planStanding, useCustomPlans, useStartedPlans } from "./plans";
+import { ALL_PLANS, customPlanDef, dayNote, planDays, planStanding, useCustomPlans, useStartedPlans } from "./plans";
 import { SITE_SIDE } from "./site";
 import { getItem, useStudy } from "./study";
 
@@ -22,11 +22,13 @@ export type PlanWalk = {
   next: BookRef | null;
   /** The day `next` belongs to (1-based). */
   nextDay: number | null;
+  /** The one-line note on this day (a starter plan's, or the reader's own plan's), or null. */
+  note: string | null;
 };
 
 const same = (a: BookRef, b: BookRef) => a.work === b.work && a.book === b.book && a.chapter === b.chapter;
 
-type Entry = { id: string; name: string; start: number; days: BookRef[][] };
+type Entry = { id: string; name: string; start: number; days: BookRef[][]; /** a note per day, same order as days */ notes?: (string | null)[] };
 
 /**
  * The plan (most recently started first) whose current day, or today's calendar day, holds `ref`. A finished plan
@@ -52,7 +54,7 @@ export function walkOf(plans: Entry[], ref: BookRef, isDone: (r: BookRef) => boo
           nextDay = j + 1;
         }
       }
-      return { planId: p.id, name: p.name, day: i + 1, count: day.length, pos: at + 1, next, nextDay };
+      return { planId: p.id, name: p.name, day: i + 1, count: day.length, pos: at + 1, next, nextDay, note: p.notes?.[i] ?? null };
     }
   }
   return null;
@@ -65,7 +67,7 @@ export function usePlanWalk(ref: BookRef): PlanWalk | null {
   const { ready, items } = useStudy();
   const entries = useMemo<Entry[]>(() => {
     const defs = [...mine.map(customPlanDef), ...ALL_PLANS.filter((p) => (p.side ?? "scriptures") === SITE_SIDE)].filter((p) => started[p.id]);
-    return defs.map((p) => ({ id: p.id, name: p.name, start: started[p.id].start, days: planDays(p) }));
+    return defs.map((p) => ({ id: p.id, name: p.name, start: started[p.id].start, days: planDays(p), notes: planDays(p).map((_, i) => dayNote(p, i)) }));
   }, [started, mine]);
   return useMemo(
     () => (ready && entries.length ? walkOf(entries, ref, (r) => !!getItem("studied", r)) : null),

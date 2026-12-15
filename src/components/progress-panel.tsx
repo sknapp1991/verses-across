@@ -5,7 +5,7 @@
  * All counted on this device (src/lib/activity.ts); nothing is sent anywhere.
  */
 import { ProgressGlyph, ProgressIconPicker } from "./trophy-icon";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { dayKey, fmtDuration, periodStart, startActivityTracking, totals, useActivity, type Activity } from "@/lib/activity";
 import { addGoalMet, BADGES, deviceCountsKey, parseCounts, subscribeDeviceCounts, earned, goalsMetCount, levelOf, markLevel, markSeen, MAX_LEVEL, seenBadges, seenLevel, XP_RULES, xpOf, type Stats } from "@/lib/achievements";
 import { finishedPlans, useStartedPlans } from "@/lib/plans";
@@ -17,6 +17,7 @@ import { addGoal, getGoals, goalProgress, METRICS, removeGoal, useGoals, type Me
 import { StreakIcon } from "./streak-icon";
 import { getItem, toggle, useStudy } from "@/lib/study";
 import { closePanel, openPanel, toast } from "@/lib/ui-store";
+import { useSettings } from "@/lib/settings";
 import { TrashIcon } from "./icons";
 import { useReaderState } from "./use-reader-state";
 import { startSync } from "@/lib/sync";
@@ -690,16 +691,23 @@ function markLabXpCounted() {
   }
 }
 
+/** True once this page load found a first run (no badges or level seen yet): the rest of that visit announces nothing. */
+let quietThisVisit = false;
+
+/** The quiet note for a new level. */
+export const levelNote = (level: number, title: string, max: boolean) => (max ? `Highest level reached: ${title}` : `Level ${level}: ${title}`);
+
 /** Starts activity tracking and announces new badges and goals met (once each). */
 export function ProgressWatcher() {
   const a = useActivity();
   const { items, ready } = useStudy();
   const started = useStartedPlans();
   const counts = useSyncExternalStore(subscribeDeviceCounts, deviceCountsKey, () => ""); // (re-check badges when they change)
-  const [levelUp, setLevelUp] = useState<{ level: number; title: string; max: boolean } | null>(null);
   // Simple mode (src/lib/mode.ts): no badges or levels on screen, so none are announced; nothing is marked as seen,
   // so back in Advanced the ones earned meanwhile are celebrated then. Goals (Plans & Goals stays) still are.
   const { simple } = useMode();
+  // Calm progress (Dec 15): "Show reading progress" off in Settings announces no levels or badges either
+  const { showProgress } = useSettings();
   useEffect(() => {
     startActivityTracking();
     startSync();
@@ -708,7 +716,7 @@ export function ProgressWatcher() {
   useEffect(() => {
     if (!ready) return;
     const t = setTimeout(() => {
-      if (!simple) {
+      if (!simple && showProgress) {
         const stats = statsNow(a, items, started);
         const now = BADGES.filter((b) => earned(b, stats)).map((b) => b.id);
         const seen = seenBadges();
@@ -716,6 +724,12 @@ export function ProgressWatcher() {
         const was = seenLevel();
         if (seen === null || was === null) {
           // first run: don't announce what was already done
+          markSeen(now);
+          markLevel(lvl);
+          quietThisVisit = true; // (nothing is announced during a reader's first visit)
+          return;
+        }
+        if (quietThisVisit) {
           markSeen(now);
           markLevel(lvl);
           return;
@@ -732,8 +746,8 @@ export function ProgressWatcher() {
         }
         if (lvl > was) {
           markLevel(lvl);
-          const title = levelOf(xpOf(stats)).title;
-          setLevelUp({ level: lvl, title, max: lvl === MAX_LEVEL });
+          // a quiet note, never a pop-up over the page (calm progress, Dec 15)
+          toast(levelNote(lvl, levelOf(xpOf(stats)).title, lvl === MAX_LEVEL), 4500);
           return; // a badge earned at the same moment is announced on the next check, a few seconds later
         }
         const fresh = BADGES.filter((b) => now.includes(b.id) && !seen.has(b.id));
@@ -766,50 +780,8 @@ export function ProgressWatcher() {
       }
     }, 1500);
     return () => clearTimeout(t);
-  }, [a, items, ready, started, counts, simple]);
-  return levelUp && !simple ? <LevelUpCelebration key={levelUp.level} {...levelUp} onDone={() => setLevelUp(null)} /> : null;
-}
-
-/**
- * A new level: a card in the middle of the screen for about 3 seconds that then fades by itself; tapping it
- * opens Progress (ticket a3c42cdb). It doesn't block the page: only the card itself takes taps.
- */
-function LevelUpCelebration({ level, title, max, onDone }: { level: number; title: string; max: boolean; onDone: () => void }) {
-  const [leaving, setLeaving] = useState(false);
-  const done = useRef(onDone);
-  useEffect(() => {
-    done.current = onDone;
-  });
-  useEffect(() => {
-    // Timers start once (the parent re-renders often and passes a new onDone each time).
-    const fade = setTimeout(() => setLeaving(true), 2600);
-    const end = setTimeout(() => done.current(), 3200);
-    return () => {
-      clearTimeout(fade);
-      clearTimeout(end);
-    };
-  }, []);
-  return (
-    <div className="pointer-events-none fixed inset-0 z-[70] flex items-center justify-center p-4" role="status" aria-live="polite">
-      <button
-        type="button"
-        onClick={() => {
-          openPanel("progress");
-          onDone();
-        }}
-        className={`levelup-card pointer-events-auto flex max-w-xs flex-col items-center gap-1 rounded-2xl border border-accent bg-panel px-8 py-6 text-center shadow-2xl transition-opacity duration-500 motion-reduce:transition-none ${leaving ? "opacity-0" : "opacity-100"}`}
-        aria-label={`Level ${level}, ${title}. Open Progress`}
-      >
-        <span className="text-4xl" aria-hidden>
-          ⬆️
-        </span>
-        <span className="text-xs font-semibold uppercase tracking-wide text-faint">{max ? "Highest level reached" : "Level up!"}</span>
-        <span className="font-serif text-3xl font-semibold text-ink">Level {level}</span>
-        <span className="text-sm text-muted">{title}</span>
-        <span className="pt-1 text-[11px] text-faint">Tap to see your progress</span>
-      </button>
-    </div>
-  );
+  }, [a, items, ready, started, counts, simple, showProgress]);
+  return null;
 }
 
 /** Today's progress toward the first goal (0–1), or null without a goal. */

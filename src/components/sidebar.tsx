@@ -910,6 +910,7 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
   // Library Across. Phones and Simple keep menuRows as it is.
   const DESK_ADV = `hidden desk:block ${ADV}`;
   const { level } = useLevel();
+  const { showProgress } = useSettings();
   const folded = useGridFolded();
   const rows: (MenuRow | "progress" | "articles" | "lab")[] = [...menuRows(true)];
   rows.splice(rows.indexOf("settings"), 0, "progress", ...(SITE_SIDE === "scriptures" ? (["articles", "lab"] as const) : []));
@@ -958,7 +959,7 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
             </span>
             <span className="min-w-0 flex-1 truncate">{r.label}</span>
             {/* the level (it was the top bar's Progress button's corner badge: hub 652ff0a9 A) */}
-            {id === "progress" && level > 0 && (
+            {id === "progress" && showProgress && level > 0 && (
               <span className="shrink-0 rounded-full bg-accent px-1.5 text-[10px] font-bold tabular-nums text-accent-ink" aria-label={`level ${level}`}>
                 {level}
               </span>

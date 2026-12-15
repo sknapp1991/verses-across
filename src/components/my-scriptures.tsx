@@ -20,6 +20,7 @@ import { PRESETS, addonsFor, cleanOff, effectiveChoice, effectiveOff, presetOf, 
 import { setBibleCanon } from "./bible-canon";
 import { traditionTag } from "@/lib/palette";
 import { CheckIcon, CloseIcon } from "./icons";
+import { StartHereLink } from "./start-here";
 
 /** My scriptures is a Verses Across feature (see above). */
 export const MY_SCRIPTURES_ON = SITE_SIDE === "scriptures";
@@ -250,6 +251,8 @@ export function ScripturesCard() {
       <p className="mb-3 mt-0.5 pr-10 text-sm text-muted">Tap one to start, or pick your own below. Everything stays one tap away, and you can change it anytime in Settings.</p>
       {skip}
       <ScripturePicker value={value} onChange={setValue} onPreset={done} labelledBy={id} />
+      {/* new to scripture? a short starter plan for what is picked above (several picked: a small chooser) */}
+      <StartHereLink trads={value.trads} before={() => saveScope(value)} className="mt-1" />
       <button
         type="button"
         onClick={() => done(value)}

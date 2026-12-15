@@ -376,7 +376,8 @@ function Tile({
 /** Progress: the trophy with the progress to the next level as a ring and the level in the corner, like the desktop button. */
 function ProgressTile() {
   const { level, progress } = useLevel();
-  const ring = level >= 60 ? 1 : progress;
+  const { showProgress } = useSettings(); // (off: the trophy alone, no ring or level)
+  const ring = !showProgress ? 0 : level >= 60 ? 1 : progress;
   const c = 2 * Math.PI * 15;
   const goal = `, ${Math.round(ring * 100)}% to the next level`;
   return (
@@ -386,7 +387,7 @@ function ProgressTile() {
         closeSheet();
         openPanel("progress");
       }}
-      aria-label={`Progress, level and badges (level ${level}${goal})`}
+      aria-label={showProgress ? `Progress, level and badges (level ${level}${goal})` : "Progress, level and badges"}
       className="relative flex h-16 flex-col items-center justify-center gap-1 rounded-xl border border-line bg-raised px-1 text-xs font-medium text-ink hover:border-faint"
     >
       <span
@@ -419,9 +420,11 @@ function ProgressTile() {
             />
           </svg>
         )}
-        <span className="absolute -bottom-1 -right-1.5 min-w-[1.1rem] rounded-full border border-raised bg-accent px-1 text-center text-[10px] font-bold leading-4 tabular-nums text-accent-ink">
-          {level}
-        </span>
+        {showProgress && (
+          <span className="absolute -bottom-1 -right-1.5 min-w-[1.1rem] rounded-full border border-raised bg-accent px-1 text-center text-[10px] font-bold leading-4 tabular-nums text-accent-ink">
+            {level}
+          </span>
+        )}
       </span>
       <span aria-hidden>Progress</span>
     </button>

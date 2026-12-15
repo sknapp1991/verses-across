@@ -4,19 +4,22 @@
  * note, and the Today card: the verse of the day with today's date, a big Continue reading (or Start reading) button,
  * today's step of a started reading plan, and in Simple mode this week's reading as seven dots (Sun-Sat). Everything
  * comes from this device's own data (settings, plans, the "studied" ticks, reading activity); nothing is sent.
- * Gentle by design: missed days are just empty dots, never "streak lost"; no levels or badges in Simple mode.
+ * Gentle by design: missed days are just empty dots, never "streak lost"; no levels or badges in Simple mode. The dots hide with Settings > "Show reading progress".
  * The pure parts (dates, dots, the first pick) are in src/lib/simple-home.ts (checked by scripts/test-simple-mode.mts).
  */
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { chapterTitle, DEFAULT_LOCATION, DEFAULT_VERSIONS, findBook, readHref, type BookRef } from "@/lib/catalog";
-import { getSettings } from "@/lib/settings";
+import { getSettings, useSettings } from "@/lib/settings";
 import { SITE_SIDE } from "@/lib/site";
 import { headsUpDone, markHeadsUpDone, setMode, useMode } from "@/lib/mode";
-import { ALL_PLANS, customPlanDef, planDays, useCustomPlans, useStartedPlans, type PlanDef } from "@/lib/plans";
+import { ALL_PLANS, customPlanDef, dayNote, planDays, useCustomPlans, useStartedPlans, type PlanDef } from "@/lib/plans";
 import { getItem, useStudy } from "@/lib/study";
 import { useActivity } from "@/lib/activity";
-import { dotSpoken, firstPick, isReadingDay, weekDots, weekLine } from "@/lib/simple-home";
+import { dotSpoken, firstPick, isReadingDay, weekDots, weekLine, welcomeBack } from "@/lib/simple-home";
+import { showStartHere, starterById, tipsDue } from "@/lib/starter-plans";
+import { useMyScriptures } from "./my-scriptures";
+import { BeforeYouStart, StartHereLink } from "./start-here";
 import { openLibraryList, openPanel } from "@/lib/ui-store";
 import { openTour } from "./tour";
 import { DailyVerse } from "./daily-verse";
@@ -187,7 +190,9 @@ function PlanStep() {
   if (next < 0) return null; // (finished: Plans & Goals says so)
   const day = days[next];
   const go = day.find((r) => !getItem("studied", r)) ?? day[0];
+  const note = dayNote(plan, next);
   return (
+    <>
     <div className="flex items-center gap-3 rounded-xl border border-accent/60 bg-accent-soft px-3 py-2">
       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-panel text-accent">
         <CalendarIcon width={16} height={16} />
@@ -197,11 +202,15 @@ function PlanStep() {
         <span className="block font-medium text-ink">
           Day {next + 1} of {days.length}: {dayLabel(day)}
         </span>
+        {/* a starter plan's one-line note on the day (quiet) */}
+        {note && <span className="mt-0.5 block text-xs text-muted">{note}</span>}
       </Link>
       <button type="button" onClick={() => openPanel("plans")} className="min-h-11 shrink-0 rounded-lg px-2 text-xs text-muted hover:bg-raised hover:text-ink">
         Plan
       </button>
     </div>
+    {plan.starter && starterById(plan.id) && tipsDue(plan.id, next, []) && <BeforeYouStart planId={plan.id} dayIndex={next} />}
+    </>
   );
 }
 
@@ -244,6 +253,16 @@ export function TodayCard({ last }: { last: BookRef | null }) {
   const start = last && lastEntry ? last : pick;
   const startEntry = findBook(start.work, start.book);
   const resume = !!(last && lastEntry);
+  const { showProgress } = useSettings();
+  const a = useActivity();
+  const chosen = useMyScriptures();
+  const started = useStartedPlans();
+  const own = useCustomPlans();
+  const now = new Date();
+  const active = new Set(Object.entries(a.days).filter(([, d]) => isReadingDay(d)).map(([k]) => k));
+  // "Welcome back. Pick up here." for a reader who has been away a day or more (never says what was missed)
+  const back = mounted && resume && welcomeBack(active, now);
+  const startHere = mounted && showStartHere({ hasLast: resume, anyPlanStarted: Object.keys(started).length > 0 || own.length > 0, library });
   return (
     <section id="home-today" tabIndex={-1} aria-label="Today" className="space-y-3 outline-none rounded-2xl border border-line bg-panel p-3 shadow-sm sm:p-4">
       {/* an active plan's Day card comes first: it is what the reader chose to do today */}
@@ -258,7 +277,7 @@ export function TodayCard({ last }: { last: BookRef | null }) {
       >
         <span className="min-w-0">
           <span className={`block font-semibold ${simple ? "text-lg" : "text-base"}`}>{resume ? "Continue reading" : `Start reading · ${pick.label}`}</span>
-          <span className="block truncate text-sm opacity-90">{resume ? chapterTitle(startEntry, start.chapter, start.book) : "A good place to begin"}</span>
+          <span className="block truncate text-sm opacity-90">{resume ? (back ? `Welcome back. Pick up here · ${chapterTitle(startEntry, start.chapter, start.book)}` : chapterTitle(startEntry, start.chapter, start.book)) : "A good place to begin"}</span>
         </span>
         <span aria-hidden className="shrink-0 text-xl">
           →
@@ -269,7 +288,8 @@ export function TodayCard({ last }: { last: BookRef | null }) {
           or pick another
         </button>
       )}
-      {simple && <WeekDots />}
+      {startHere && <StartHereLink trads={chosen} className="-mt-1" />}
+      {simple && showProgress && <WeekDots />}
     </section>
   );
 }

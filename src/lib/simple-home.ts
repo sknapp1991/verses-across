@@ -125,6 +125,17 @@ export function weekLine(dots: WeekDot[]): string {
   return n === 0 ? "Your reading this week" : `Read ${n} day${n === 1 ? "" : "s"} this week`;
 }
 
+/**
+ * Whether to greet a returning reader with "Welcome back. Pick up here." (calm progress, Dec 15): they have read before,
+ * but not today and not yesterday. Never says anything about what was missed; with no history it is false.
+ */
+export function welcomeBack(active: ReadonlySet<string>, now: Date): boolean {
+  const today = localDay(now);
+  const yesterday = localDay(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 12));
+  if (active.has(today) || active.has(yesterday)) return false;
+  return [...active].some((k) => k < yesterday);
+}
+
 /** A day with reading: half a minute of reading or listening, or a chapter read or heard (activity.ts Day). */
 export const isReadingDay = (d: { r: number; l: number; ch?: string[]; hc?: string[] }) => d.r + d.l >= 30 || (d.ch?.length ?? 0) > 0 || (d.hc?.length ?? 0) > 0;
 

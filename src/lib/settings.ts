@@ -140,6 +140,12 @@ export type Settings = {
   /** Phone: a bottom tab bar (Read, Search, My Study, Plans, More; bottom-tabs.tsx). Off until the owner has tried it. */
   bottomTabs: boolean;
   /**
+   * Show reading progress (Dec 15, calm by default): Simple's weekly dots, the level number and ring on the Progress
+   * buttons, and the quiet level / badge toasts. On by default; off hides all of that. The Progress panel itself stays
+   * one tap away. Per device.
+   */
+  showProgress: boolean;
+  /**
    * Private mode (Skylar, Nov 10): nothing leaves this device. Ask AI is hidden, feedback becomes an email address to
    * copy, the anonymous reading counts stop, sync and study groups pause. Reading, audio, notes, word study and
    * offline downloads are unaffected (they never send anything). See src/lib/privacy.ts.
@@ -282,6 +288,7 @@ const DEFAULTS: Settings = {
   autoStudied: true,
   floatingNav: true,
   bottomTabs: false,
+  showProgress: true,
   privateMode: false,
   textAlign: "start",
   readerFont: "reading",
@@ -398,6 +405,7 @@ function read(): Settings {
       autoStudied: (p as { autoStudied?: unknown }).autoStudied !== false,
       floatingNav: p.floatingNav !== false,
       bottomTabs: (p as { bottomTabs?: unknown }).bottomTabs === true,
+      showProgress: (p as { showProgress?: unknown }).showProgress !== false,
       privateMode: (p as { privateMode?: unknown }).privateMode === true,
       textAlign: (["center", "end", "justify"] as const).find((x) => x === (p as { textAlign?: unknown }).textAlign) ?? "start",
       readerFont: (["literata", "serif", "sans", "mono"] as const).find((x) => x === (p as { readerFont?: unknown }).readerFont) ?? "reading",

@@ -38,7 +38,8 @@ export function PlanWalkBar({ bookRef, versions }: { bookRef: BookRef; versions:
   const off = useSyncExternalStore(subscribe, isOff, () => true); // (closed on the server: shows only after this device's data is read)
   if (!walk || off) return null;
   return (
-    <div role="region" aria-label="Your reading plan" className="flex min-h-10 shrink-0 items-center gap-1 border-b border-line/70 bg-raised/60 pl-3 pr-1 text-xs text-muted">
+    <div role="region" aria-label="Your reading plan" className="shrink-0 border-b border-line/70 bg-raised/60 text-xs text-muted">
+    <div className="flex min-h-10 items-center gap-1 pl-3 pr-1">
       <CalendarIcon width={14} height={14} className="shrink-0 text-faint" aria-hidden />
       <span className="min-w-0 flex-1 truncate">
         {walk.name} · Day {walk.day} · {walk.pos} of {walk.count}
@@ -52,6 +53,9 @@ export function PlanWalkBar({ bookRef, versions }: { bookRef: BookRef; versions:
       <button type="button" onClick={setOff} aria-label="Hide the plan line for now" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-faint hover:text-ink">
         <CloseIcon width={14} height={14} />
       </button>
+    </div>
+    {/* a starter plan's one-line note on today's reading: quiet, under the line */}
+    {walk.note && <p className="px-3 pb-1.5 pl-[2.1rem] text-[11px] leading-snug text-faint">{walk.note}</p>}
     </div>
   );
 }
