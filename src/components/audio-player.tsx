@@ -825,6 +825,21 @@ export function ReadAlongBar({ ra }: { ra: ReadAlong }) {
   // Phone: the bar keeps to the essentials — a one-line hint and only the most important notice at a time.
   const wide = useMediaQuery(WIDE_QUERY, true);
   const { speech, version, lang } = ra;
+  // Phone: a few seconds into playback with nothing touched, the bar folds to its one control row (UX study, Dec 15:
+  // it took ~36% of the screen). Tapping the verse name or the gear opens it again; the controls stay in reach.
+  const [compact, setCompact] = useState(false);
+  const [touches, setTouches] = useState(0);
+  const isPlaying = speech.status === "playing";
+  useEffect(() => {
+    // (the effect only ever turns it on after a delay or off at once, so the lint rule's concern doesn't apply)
+    if (wide || !isPlaying || more || picker || speech.error) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- folding back out when playback stops
+      setCompact(false);
+      return;
+    }
+    const t = setTimeout(() => setCompact(true), 5000);
+    return () => clearTimeout(t);
+  }, [wide, isPlaying, more, picker, speech.error, touches]);
   if (!speech.open || !version) return null;
   const playing = speech.status === "playing";
   const book = findBook(ra.bookRef.work, ra.bookRef.book);
@@ -966,17 +981,23 @@ export function ReadAlongBar({ ra }: { ra: ReadAlong }) {
       data-audio-dock
       {...swipe}
       style={{ transform: slide, transition: `transform ${ease}` }}
+      onPointerDownCapture={(e) => {
+        setTouches((n) => n + 1); // any touch restarts the few seconds
+        if (compact && (e.target as HTMLElement).closest("[data-expand]")) setCompact(false);
+      }}
       className="absolute inset-x-0 bottom-0 z-20 animate-[sheet-in_220ms_ease-out] touch-none border-t border-line bg-panel/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgb(0_0_0/0.08)] backdrop-blur"
     >
       {/* Grab handle: swipe down to close the options, then to tuck the bar away */}
-      <button
-        type="button"
-        onClick={() => (more || picker ? (setMore(false), setPicker(false)) : tuck())}
-        aria-label={more || picker ? "Close the options" : "Tuck the player away (it keeps reading)"}
-        className="mx-auto flex h-4 w-16 items-center justify-center"
-      >
-        <span className="h-1 w-10 rounded-full bg-line" />
-      </button>
+      {!compact && (
+        <button
+          type="button"
+          onClick={() => (more || picker ? (setMore(false), setPicker(false)) : tuck())}
+          aria-label={more || picker ? "Close the options" : "Tuck the player away (it keeps reading)"}
+          className="mx-auto flex h-4 w-16 items-center justify-center"
+        >
+          <span className="h-1 w-10 rounded-full bg-line" />
+        </button>
+      )}
       <div className="mx-auto flex max-w-3xl items-center gap-1 px-2 py-1.5">
         <button type="button" className={btn} onClick={() => ra.step(-1)} aria-label="Previous verse" disabled={!ra.ready}>
           <PrevIcon />
@@ -995,9 +1016,10 @@ export function ReadAlongBar({ ra }: { ra: ReadAlong }) {
         </button>
         <button
           type="button"
-          onClick={() => setPicker((p) => !p)}
+          onClick={() => (compact ? undefined : setPicker((p) => !p))}
+          data-expand
           aria-expanded={picker}
-          title="Choose a verse or a range of verses"
+          title={compact ? "Show all the controls" : "Choose a verse or a range of verses"}
           className="min-w-0 flex-1 rounded-lg px-1 py-0.5 text-left leading-tight hover:bg-raised"
           aria-live="polite"
         >
@@ -1015,6 +1037,7 @@ export function ReadAlongBar({ ra }: { ra: ReadAlong }) {
           type="button"
           className={`${btn} ${more ? "bg-raised text-ink" : ""}`}
           onClick={() => setMore((m) => !m)}
+          data-expand
           aria-expanded={more}
           aria-label="Read-aloud options"
         >
@@ -1031,7 +1054,7 @@ export function ReadAlongBar({ ra }: { ra: ReadAlong }) {
         </button>
       </div>
 
-      {speech.ready && (
+      {speech.ready && !compact && (
         <p className="mx-auto max-w-3xl px-4 pb-1.5 text-xs text-muted" role="status">
           {wide ? (
             <>
@@ -1042,8 +1065,8 @@ export function ReadAlongBar({ ra }: { ra: ReadAlong }) {
           )}
         </p>
       )}
-      {ra.cols.length > 1 && <VersionBubbles ra={ra} more={more} onMore={() => setMore((m) => !m)} />}
-      {ra.cols.length === 1 && (
+      {!compact && ra.cols.length > 1 && <VersionBubbles ra={ra} more={more} onMore={() => setMore((m) => !m)} />}
+      {!compact && ra.cols.length === 1 && (
         <div className="mx-auto flex max-w-3xl px-3 pb-1.5">
           <VerseStopPill />
         </div>
@@ -1121,7 +1144,7 @@ export function ReadAlongBar({ ra }: { ra: ReadAlong }) {
         </div>
       )}
 
-      {(wide ? notices : notices.slice(0, 1)).map((n, i) => (
+      {(compact ? [] : wide ? notices : notices.slice(0, 1)).map((n, i) => (
         <p key={i} className="mx-auto max-w-3xl px-4 pb-1.5 text-xs text-muted" role="status">
           {n}
         </p>

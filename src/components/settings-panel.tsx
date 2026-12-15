@@ -35,7 +35,7 @@ import {
   VersionChooser,
   ViewToggle,
   WidthControl,
-  ZoomControl,
+  ZoomRow,
 } from "./controls";
 import { RedLetterToggle } from "./red-letter";
 import { LevelMarksControl } from "./reading-levels";
@@ -50,7 +50,7 @@ import { DailyPushControl } from "./daily-push-control";
 const TITLES: Record<SettingsSection, { title: string; hint: string }> = {
   reading: { title: "Reading", hint: "Text size, light or dark, colours, font and spacing" },
   display: { title: "Layout & display", hint: "Columns, width, alignment, reading levels, language colours" },
-  versions: { title: "Versions & languages", hint: "Which versions show" },
+  versions: { title: "Translations & languages", hint: "Which versions show" },
   mode: { title: "Mode", hint: "Simple or Advanced, and what the app opens on" },
   scriptures: { title: "My scriptures", hint: "Which traditions show in the menu and on Home, and which Bible you read" },
   notifications: { title: "Notifications", hint: "A daily verse at the hour you pick (off unless you turn it on)" },
@@ -88,7 +88,27 @@ export function SettingsPanel() {
     });
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <PanelHeader icon={<GearIcon width={18} height={18} />} title="Settings" onClose={() => closePanel("settings")} closeLabel="Close Settings" />
+      <PanelHeader
+        icon={<GearIcon width={18} height={18} />}
+        title="Settings"
+        // "?" opens About & help in place (UX study, Dec 15: newcomers looked for Help)
+        action={
+          sections.includes("about") ? (
+            <button
+              type="button"
+              onClick={() => {
+                setOpen((o) => new Set(o).add("about"));
+                requestAnimationFrame(() => body.current?.querySelector("#set-about")?.scrollIntoView({ block: "start" }));
+              }}
+              aria-label="Help: open About & help"
+              title="Help"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg font-serif text-base font-semibold text-muted hover:bg-accent/10 hover:text-ink"
+            >
+              ?
+            </button>
+          ) : undefined
+        }
+        onClose={() => closePanel("settings")} closeLabel="Close Settings" />
       <div ref={body} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-3">
         <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-raised/40">
           {sections.map((s) => (
@@ -158,7 +178,7 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
             }}
             className="font-medium text-accent underline underline-offset-2"
           >
-            see Versions &amp; languages
+            see Translations &amp; languages
           </button>
           .
         </p>
@@ -166,12 +186,10 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
           <FontSizeControl />
         </Row>
         <ColoursControl />
-        <Row label="Zoom (the whole app)">
-          <ZoomControl />
-        </Row>
         <TypographyControls />
         <RedLetterToggle />
         <ChapterSwipeControl />
+        <ZoomRow />
       </>
     );
   if (id === "display")

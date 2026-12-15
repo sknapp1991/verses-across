@@ -22,7 +22,7 @@ import { OTHER_NAME, SITE_SIDE } from "@/lib/site";
 import { fromOtherSite, inScope, setStudyScope, useStudyScope } from "@/lib/study-scope";
 
 const TABS: { kind: StudyKind; label: string; Icon: typeof StarIcon; empty: string }[] = [
-  { kind: "favorite", label: "Favorites", Icon: StarIcon, empty: "Tap a verse number to add it to your favorites." },
+  { kind: "favorite", label: "Saved (favorites)", Icon: StarIcon, empty: "Tap a verse number to add it to your favorites." },
   { kind: "later", label: "Study later", Icon: ClockIcon, empty: "Double-tap a verse number to save it for later." },
   { kind: "highlight", label: "Highlights", Icon: MarkerIcon, empty: "Tap a verse (or turn on highlight mode) to highlight it." },
   { kind: "note", label: "Notes", Icon: NoteIcon, empty: "Tap a verse and write a note." },

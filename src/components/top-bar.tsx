@@ -8,7 +8,7 @@ import { ReadTogether } from "./read-together";
 import { isShowing, openSettings, togglePanel, useUi, type PanelId } from "@/lib/ui-store";
 import { useSettings } from "@/lib/settings";
 import { openSearch } from "./search-store";
-import { ChapterSwipeControl, ColoursControl, ModeControl, PrivacyControl, SavedSetups, SETUPS_ON, VersionChooser, ZoomControl } from "./controls";
+import { ChapterSwipeControl, ColoursControl, ModeControl, PrivacyControl, SavedSetups, SETUPS_ON, VersionChooser, ZoomRow } from "./controls";
 import { ADV, SIMPLE, useMode } from "@/lib/mode";
 import { useReaderState } from "./use-reader-state";
 import { AiButton } from "./ai-button";
@@ -77,7 +77,7 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
         type="button"
         onClick={onOpenLibrary}
         aria-label="Open library"
-        className="min-w-0 flex-1 truncate px-1 text-left font-serif text-[17px] font-semibold desk:hidden"
+        className="min-w-0 flex-1 px-1 text-left font-serif text-[17px] font-semibold leading-tight desk:hidden"
       >
         <TitleKeepsNumber text={entry ? chapterTitle(entry, ref.chapter) : SITE_NAME} />
       </button>
@@ -140,10 +140,7 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
             <PopHeading>Look</PopHeading>
             <ColoursControl />
             {/* the whole app's zoom (hub c3ae6ef4) */}
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-sm font-medium">Zoom</span>
-              <ZoomControl />
-            </div>
+            <ZoomRow />
             <SavedSetups />
             <PopHeading>Reading</PopHeading>
             <RedLetterToggle />
@@ -185,14 +182,14 @@ function SetupsHint() {
 
 /**
  * The phone's chapter title, "1 Thessalonians 4": on a narrow screen the book's name is cut short ("1 Thessalo… 4"),
- * never the chapter number.
+ * never the chapter number. The name wraps to a second line before it is cut (UX study, Dec 15: "Dhammapa… 1").
  */
 function TitleKeepsNumber({ text }: { text: string }) {
   const m = /^(.*\S)\s+(\d+[^\s]*)$/.exec(text);
-  if (!m) return <span className="block truncate">{text}</span>;
+  if (!m) return <span className="line-clamp-2 block break-words">{text}</span>;
   return (
-    <span className="flex min-w-0 items-baseline">
-      <span className="min-w-0 truncate">{m[1]}</span>
+    <span className="flex min-w-0 items-center">
+      <span className="min-w-0 line-clamp-2 break-words text-[15px] leading-[1.15] min-[380px]:text-[17px]">{m[1]}</span>
       <span className="shrink-0">&nbsp;{m[2]}</span>
     </span>
   );

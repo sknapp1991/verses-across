@@ -297,6 +297,8 @@ function MenuBody({
             <ClockIcon width={18} height={18} /> Study later
           </button>
         </div>
+        {/* (UX study, Dec 15: newcomers couldn't tell these apart) */}
+        <p className="-mt-1 px-1 text-[11px] leading-snug text-faint">Favorite to keep it, Study later to come back to it, the colours to highlight.</p>
         <div className="flex flex-wrap gap-2">
           {onReadFrom && (
             <button

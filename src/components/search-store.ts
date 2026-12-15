@@ -24,7 +24,10 @@ export type UiState = {
 };
 let ui: UiState = { query: "", versions: null, nonce: 0, crossLanguage: true, allVersions: true, exclude: [], allBooks: false, everywhere: false };
 const subs = new Set<() => void>();
+/** True when "All texts" was switched on only because search was opened from Home, so a chapter can put it back. */
+let everywhereFromHome = false;
 export const setUi = (patch: Partial<UiState>) => {
+  if ("everywhere" in patch) everywhereFromHome = false; // the reader chose it (openSearch re-marks its own)
   ui = { ...ui, ...patch };
   subs.forEach((l) => l());
 };
@@ -41,15 +44,28 @@ export function useSearchUi() {
   );
 }
 
+const onHomePath = () => typeof window !== "undefined" && ["/", "/read", "/read/"].includes(window.location.pathname);
+
 /** Open the panel, optionally with a query and the versions to search in (e.g. from a double-clicked word). */
 export function openSearch(query?: string, versions?: string[]) {
+  const scope = query === undefined && !versions ? homeScope() : null;
   setUi({
     ...(query !== undefined ? { query } : {}),
     ...(versions ? { versions } : {}),
     // a word double-clicked (or sent from Word study) is searched in this book
     ...(query !== undefined || versions ? { allBooks: false, everywhere: false } : {}),
+    // from Home there is no text to search "in", so it opens on All texts; from a chapter it stays This text
+    // (UX study, Dec 15). A choice the reader made themselves is left alone.
+    ...(scope ?? {}),
     nonce: ui.nonce + 1,
   });
+  if (scope?.everywhere) everywhereFromHome = true;
   openPanel("search");
+}
+function homeScope(): Partial<UiState> {
+  if (onHomePath()) {
+    return ui.everywhere ? {} : { everywhere: true };
+  }
+  return everywhereFromHome && ui.everywhere ? { everywhere: false } : {};
 }
 export const closeSearch = () => closePanel("search");

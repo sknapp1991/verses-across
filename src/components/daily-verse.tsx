@@ -178,7 +178,9 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
     } else setMode("open");
   };
   // Phone: 44px buttons in a row under the verse (thumb-sized); a computer: small ones at the top right
-  const btn = "flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-panel hover:text-ink disabled:opacity-50 desk:h-8 desk:w-8";
+  // (a phone has room for a word beside each icon: UX study, Dec 15, "icon-only buttons")
+  const btn = "flex h-11 min-w-11 items-center justify-center gap-1 rounded-lg px-2 text-muted hover:bg-panel hover:text-ink disabled:opacity-50 desk:h-8 desk:w-8 desk:min-w-0 desk:px-0";
+  const lbl = "text-xs desk:hidden";
 
   if (mode === "hidden")
     return (
@@ -223,8 +225,9 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
       <Link href={readHref(d, versions.length ? versions : undefined, d.verse)} onClick={onNavigate} className="block">
         <span className="block text-[11px] font-semibold uppercase tracking-wide text-accent">{head}</span>
         <span className={`mt-1 line-clamp-3 block font-serif ${bare ? "text-base" : "text-sm"} leading-snug text-ink ${busy ? "opacity-50" : ""}`}>“{shown}”</span>
+        {/* the reference reads as a link: the whole card opens the passage */}
         <span className="mt-1 block text-xs font-medium text-muted">
-          {ref} · {book?.religion.name}
+          <span className="text-accent underline underline-offset-2">{ref} →</span> · {book?.religion.name}
         </span>
       </Link>
       {pick && (
@@ -237,6 +240,7 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
           </svg>
+          <span className={lbl}>Shuffle</span>
         </button>
         <button
           type="button"
@@ -251,6 +255,7 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
             <path d="M5 12h14" />
           </svg>
+          <span className={lbl}>Minimize</span>
         </button>
         <button
           type="button"
@@ -263,6 +268,7 @@ export function DailyVerse({ versionsFor, onNavigate, bare = false }: { versions
           className={btn}
         >
           <CloseIcon width={14} height={14} />
+          <span className={lbl}>Hide</span>
         </button>
       </div>
     </div>

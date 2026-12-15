@@ -16,6 +16,7 @@ export function PanelHeader({
   iconAction,
   title,
   extra,
+  action,
   onClose,
   closeLabel,
   className = "",
@@ -27,6 +28,8 @@ export function PanelHeader({
   title: React.ReactNode;
   /** Small text after the name (e.g. the verse cross references are for). */
   extra?: React.ReactNode;
+  /** A small button before Close (Settings: the "?" Help button). */
+  action?: React.ReactNode;
   onClose: () => void;
   closeLabel: string;
   className?: string;
@@ -68,6 +71,7 @@ export function PanelHeader({
       ) : (
         <h2 className="flex min-w-0 flex-1 items-center gap-2 font-serif text-lg font-semibold">{name}</h2>
       )}
+      {!slim && action}
       <button
         type="button"
         onClick={onClose}

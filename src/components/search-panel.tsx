@@ -676,15 +676,18 @@ function ResultTree({
             {r.name}
           </GroupButton>
           {byTradition && !isOpen(`r:${r.id}`, relDefault) && r.collections[0]?.books[0] && (
-            // a taste of what is inside: the first verse or two of its first book
+            // a taste of what is inside: its first verse, one version, two lines (two full verses per tradition still
+            // left Judaism far down the list on a phone)
             <LazyMount>
+              <div className="[&_p:not(:first-child)]:hidden [&_p]:line-clamp-2">
               <BookHits
-                group={{ entry: r.collections[0].books[0].entry, hits: r.collections[0].books[0].hits.slice(0, 2) }}
+                group={{ entry: r.collections[0].books[0].entry, hits: r.collections[0].books[0].hits.slice(0, 1) }}
                 result={result}
                 showVersions={shown}
                 readerVersions={readerVersions}
                 onNavigate={onNavigate}
               />
+              </div>
             </LazyMount>
           )}
           {isOpen(`r:${r.id}`, relDefault) && (

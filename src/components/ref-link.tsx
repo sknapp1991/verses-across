@@ -175,6 +175,10 @@ export const RefLink = memo(function RefLink({ r, target, versions: only, classN
   const go = (e: React.MouseEvent, url: string, same: boolean) => {
     const t = tabTarget();
     if (t) return inTab(e, url, t);
+    goHere(e, url, same);
+  };
+  /** Open in this tab, whatever `target` says: the card's main action (a phone's new tab has no in-app Back). */
+  const goHere = (e: React.MouseEvent, url: string, same: boolean) => {
     hide();
     follow();
     if (!isWide()) minimizeAi();
@@ -283,6 +287,7 @@ export const RefLink = memo(function RefLink({ r, target, versions: only, classN
               hrefFor={(c) => (c === r.ref.chapter ? href : refHref(r, only, readingWork, c, false, query))}
               isHere={(c) => !!here && r.ref.work === here.work && r.ref.book === here.book && c === here.chapter}
               go={go}
+              goHere={goHere}
               onMouseEnter={() => clearTimeout(timer.current)}
               onMouseLeave={() => !isTouch() && later(hide, 200)}
               onKeyDown={(e) => {
@@ -331,6 +336,7 @@ function RefCard({
   hrefFor,
   isHere,
   go,
+  goHere,
   onMouseEnter,
   onMouseLeave,
   onKeyDown,
@@ -345,6 +351,7 @@ function RefCard({
   hrefFor: (chapter: number) => string;
   isHere: (chapter: number) => boolean;
   go: (e: React.MouseEvent, url: string, same: boolean) => void;
+  goHere: (e: React.MouseEvent, url: string, same: boolean) => void;
   onMouseEnter: () => void;
   onMouseLeave: () => void;
   onKeyDown: (e: React.KeyboardEvent) => void;
@@ -391,7 +398,7 @@ function RefCard({
             key={c}
             href={hrefFor(c)}
             scroll={false}
-            onClick={(e) => go(e, hrefFor(c), isHere(c))}
+            onClick={(e) => goHere(e, hrefFor(c), isHere(c))}
             className={
               i === 0
                 ? "inline-flex min-h-9 items-center rounded-lg bg-accent px-3 text-xs font-medium text-accent-ink"
@@ -399,9 +406,20 @@ function RefCard({
             }
           >
             Open {chapters.length > 1 ? chapterName(c) : r.label}
-            {i === 0 ? (target ? " in a new tab" : " in the reader") : ""} →
+            {i === 0 ? (target ? " here" : " in the reader") : ""} →
           </Link>
         ))}
+        {/* the old way, second: the shared study tab (articles), where this page stays put */}
+        {target && (
+          <Link
+            href={hrefFor(chapters[0])}
+            scroll={false}
+            onClick={(e) => go(e, hrefFor(chapters[0]), isHere(chapters[0]))}
+            className="inline-flex min-h-9 items-center rounded-lg px-2 text-xs text-muted underline underline-offset-2 hover:text-ink"
+          >
+            Open in a new tab
+          </Link>
+        )}
         {r.verse && <SaveButtons r={r} />}
       </div>
     </div>

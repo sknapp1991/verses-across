@@ -38,7 +38,7 @@ import {
   AlignControl,
   ChapterSwipeControl,
   FontSizeControl,
-  ZoomControl,
+  ZoomRow,
   LanguageColors,
   SavedSetups,
   ThemeToggle,
@@ -71,7 +71,7 @@ export function MoreSheet() {
       open={sheet != null}
       onClose={closeSheet}
       variant="sheet"
-      label={sheet === "text" ? "Text settings" : sheet === "versions" ? "Versions and languages" : "More: tools, and the way to Settings"}
+      label={sheet === "text" ? "Text settings" : sheet === "versions" ? "Translations and languages" : "More: tools, and the way to Settings"}
     >
       {sheet != null && <Body section={sheet} />}
     </Modal>
@@ -95,7 +95,7 @@ function Body({ section }: { section: string }) {
           {only === "text"
             ? "Text"
             : only === "versions"
-              ? "Versions & languages"
+              ? "Translations & languages"
               : "More"}
         </h2>
         <button
@@ -135,7 +135,7 @@ function Body({ section }: { section: string }) {
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent" aria-hidden>
                 <LanguagesIcon width={18} height={18} />
               </span>
-              <span className="min-w-0 flex-1 font-medium text-ink">Versions &amp; languages</span>
+              <span className="min-w-0 flex-1 font-medium text-ink">Translations &amp; languages</span>
               <ChevronRight width={18} height={18} className="shrink-0 text-faint" />
             </button>
           </div>
@@ -143,10 +143,6 @@ function Body({ section }: { section: string }) {
 
         {only === "text" && (
           <Section id="text" title="Text" hideTitle>
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-sm font-medium">Zoom</span>
-              <ZoomControl />
-            </div>
             <div className="flex items-center justify-between gap-3">
               <span className="text-sm font-medium">Size and theme</span>
               <div className="flex items-center gap-2">
@@ -166,6 +162,7 @@ function Body({ section }: { section: string }) {
             <AlignControl />
             <LevelMarksControl />
             <LanguageColors />
+            <ZoomRow />
           </Section>
         )}
 
@@ -207,7 +204,7 @@ function Body({ section }: { section: string }) {
         )}
 
         {only === "versions" && (
-          <Section id="versions" title="Versions & languages" hideTitle>
+          <Section id="versions" title="Translations & languages" hideTitle>
             <SavedSetups />
             <VersionChooser />
           </Section>

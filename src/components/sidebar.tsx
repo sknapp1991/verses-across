@@ -719,8 +719,8 @@ function TraditionPageButton({ id, name, onNavigate }: { id: string; name: strin
       href={traditionHref(id)}
       onClick={onNavigate}
       data-trad={id}
-      aria-label={`About ${name}: an overview`}
-      title={`About ${name}`}
+      aria-label={`Tradition home: ${name}, an overview`}
+      title={`Tradition home: about ${name}`}
       className="trad-page-btn flex h-11 w-8 shrink-0 items-center justify-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden className="trad-page-ring">

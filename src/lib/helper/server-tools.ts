@@ -277,7 +277,7 @@ const PANEL_NAMES: Record<string, string> = {
 const SECTION_NAMES: Record<string, string> = {
   reading: "Reading",
   display: "Layout & display",
-  versions: "Versions & languages",
+  versions: "Translations & languages",
   mode: "Mode",
   scriptures: "My scriptures",
   privacy: "Privacy",

@@ -581,7 +581,7 @@ export function AiWindow({ dockable = false }: { dockable?: boolean | "page" }) 
             <span className={`relative h-3.5 w-6 rounded-full ${chat.deep ? "bg-accent" : "bg-line"}`} aria-hidden>
               <span className={`absolute top-0.5 h-2.5 w-2.5 rounded-full bg-surface transition-all ${chat.deep ? "left-3" : "left-0.5"}`} />
             </span>
-            In depth
+            In depth <span className="font-normal text-faint">(longer answer)</span>
           </button>
           {/* One helper, no model picker: Claude, with Google's and OpenAI's models only as a fallback (src/app/api/ask). */}
           {/* Short on purpose (my brother, hub e919501c, Dec 8): the full "what is sent where" is on the About page. */}

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
 import { DEFAULT_VERSIONS, getVersion, versionsForWork } from "@/lib/catalog";
+import { SITE_SIDE } from "@/lib/site";
 import { getLanguage, LANGUAGES } from "@/lib/languages";
 import {
   COL_MAX,
@@ -242,6 +243,7 @@ function VersionRow({ v, checked, onChange, disableUncheck }: { v: Version; chec
       </span>
       <span className="min-w-0 flex-1">
         <span className="font-medium">{v.abbr}</span> <span className="text-muted">— {v.name}</span>
+        <RecommendedTag id={v.id} work={v.work} />
         <span className="block text-xs text-faint">
           {v.yearNote ?? v.year} · {v.license}
         </span>
@@ -1028,6 +1030,19 @@ export function TypographyControls() {
   );
 }
 
+/** Zoom, kept low and explained: Text size is the one most readers want (UX study, Dec 15: two size controls confused). */
+export function ZoomRow() {
+  return (
+    <div className="space-y-1 border-t border-line pt-3">
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Zoom</h3>
+        <ZoomControl />
+      </div>
+      <p className="text-xs text-faint">Makes the whole app bigger, menus too. For just the scripture, use Text size.</p>
+    </div>
+  );
+}
+
 /**
  * Desktop reading toolbar: everything about how the text looks in one Aa menu (size, font, spacing, contrast,
  * alignment, reading levels, colours). Columns/stacked and width keep their own buttons.
@@ -1035,11 +1050,6 @@ export function TypographyControls() {
 export function TextMenuButton() {
   return (
     <ToolPopover label="Text: size, font, spacing, contrast, alignment, reading levels and colours" title="Text: size, font, spacing, contrast, alignment, reading levels and colours" text="Text" wide icon={<span aria-hidden className="font-serif text-base font-semibold leading-none">Aa</span>}>
-      {/* the whole app's zoom here too, above Text size (hub ba7299ae: a wide window shows this panel, not the Aa one) */}
-      <div className="flex items-center justify-between gap-3">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Zoom</h3>
-        <ZoomControl />
-      </div>
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Text size</h3>
         <FontSizeControl />
@@ -1048,6 +1058,7 @@ export function TextMenuButton() {
       <AlignControl />
       <LevelMarksControl />
       <LanguageColors />
+      <ZoomRow />
     </ToolPopover>
   );
 }
@@ -1059,11 +1070,6 @@ export function TextSettingsButton() {
       <ViewToggle full heading />
       {/* the width right under the layout (columns or stacked): like things together (hub 814f3560) */}
       <WidthControl />
-      {/* the whole app's zoom, above Text size, as in the phone's More sheet (hub ba7299ae) */}
-      <div className="flex items-center justify-between gap-3">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Zoom</h3>
-        <ZoomControl />
-      </div>
       <div className="flex items-center justify-between gap-3">
         <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Text size</h3>
         <FontSizeControl />
@@ -1072,6 +1078,7 @@ export function TextSettingsButton() {
       <AlignControl />
       <LevelMarksControl />
       <LanguageColors />
+      <ZoomRow />
     </ToolPopover>
   );
 }
@@ -1189,9 +1196,43 @@ function SelectedVersionColors() {
 const ORIGINAL_LANGS = ["el", "he"];
 const ORIGINALS_TITLE = "Original languages (Greek, Hebrew)";
 
+/**
+ * Newcomer help in the picker (UX study, Dec 15): WEB is marked Recommended (the most readable modern public-domain
+ * English Bible here), and the English Bible's versions are grouped Modern / Literal / Classic. Other works and
+ * languages stay one flat list. Returns null when there's nothing to group.
+ */
+const RECOMMENDED_VERSIONS = new Set(["web"]);
+const ENGLISH_GROUPS: [string, string[]][] = [
+  ["Modern", ["web", "bbe"]],
+  ["Literal", ["ylt", "darby"]],
+];
+function groupEnglish(vs: Version[], lang: string): { label: string; items: Version[] }[] | null {
+  if (lang !== "en" || SITE_SIDE === "library" || !vs.length || vs[0].work !== "bible") return null;
+  const used = new Set<string>();
+  const out = ENGLISH_GROUPS.map(([label, ids]) => {
+    const items = ids.map((id) => vs.find((v) => v.id === id)).filter((v): v is Version => !!v);
+    items.forEach((v) => used.add(v.id));
+    return { label, items };
+  });
+  out.push({ label: "Classic", items: vs.filter((v) => !used.has(v.id)) });
+  return out.filter((g) => g.items.length);
+}
+function RecommendedTag({ id, work }: { id: string; work: string }) {
+  if (work !== "bible" || !RECOMMENDED_VERSIONS.has(id) || SITE_SIDE === "library") return null;
+  return <span className="ml-2 rounded-full bg-accent-soft px-2 py-0.5 align-middle text-[11px] font-medium text-accent">Recommended</span>;
+}
+function GroupLabel({ children }: { children: React.ReactNode }) {
+  return <h4 className="mb-0.5 mt-2 px-2 text-[11px] font-medium text-faint">{children}</h4>;
+}
+
 /** Choose which versions/languages appear as columns. Used in the desktop popover and the mobile sheet. */
 export function VersionChooser() {
-  return useMode().simple ? <OneVersionChooser /> : <FullVersionChooser />;
+  return (
+    <>
+      {SITE_SIDE !== "library" && <p className="px-1 pb-2 text-xs text-faint">Only free-to-use translations are here, which is why NIV or ESV aren&rsquo;t.</p>}
+      {useMode().simple ? <OneVersionChooser /> : <FullVersionChooser />}
+    </>
+  );
 }
 
 /**
@@ -1219,6 +1260,7 @@ function OneVersionChooser() {
         </span>
         <span className="min-w-0 flex-1">
           <span className="font-medium">{v.abbr}</span> <span className="text-muted">— {v.name}</span>
+          <RecommendedTag id={v.id} work={v.work} />
         </span>
       </button>
     );
@@ -1234,7 +1276,12 @@ function OneVersionChooser() {
       {LANGUAGES.filter((lang) => !ORIGINAL_LANGS.includes(lang.code) && all.some((v) => v.language === lang.code)).map((lang) => (
         <section key={lang.code} aria-label={lang.name}>
           <h3 className="mb-1 px-2 text-xs font-semibold uppercase tracking-wide text-faint">{lang.name}</h3>
-          {all.filter((v) => v.language === lang.code).map(row)}
+          {(groupEnglish(all.filter((v) => v.language === lang.code), lang.code) ?? [{ label: "", items: all.filter((v) => v.language === lang.code) }]).map((g) => (
+            <div key={g.label}>
+              {g.label && <GroupLabel>{g.label}</GroupLabel>}
+              {g.items.map(row)}
+            </div>
+          ))}
         </section>
       ))}
       <SeveralVersionsRow />
@@ -1278,9 +1325,18 @@ export function ModeControl() {
       />
       <p className="px-1 text-xs text-faint">
         {mode === "simple"
-          ? "One version, your notes and highlights, read aloud and reading plans. Nothing is deleted: Advanced shows everything again."
+          ? "One version, your notes and highlights, read aloud and reading plans. Nothing is deleted."
           : "Everything: versions side by side, word study, Progress, study groups and more."}
       </p>
+      {/* what Advanced adds, in plain words (UX study, Dec 15: "shows everything again" told newcomers nothing) */}
+      {mode === "simple" && (
+        <ul className="list-disc space-y-0.5 pl-6 pr-1 text-xs text-faint">
+          <li>Several translations side by side</li>
+          <li>Original Greek and Hebrew words, word by word</li>
+          <li>Tap modes for highlighting and related verses</li>
+          <li>More layout options (columns, widths, spacing)</li>
+        </ul>
+      )}
       <OpenOnControl />
     </div>
   );
@@ -1479,7 +1535,7 @@ export function ColoursControl({ showLabel = true }: { showLabel?: boolean }) {
   return (
     <div className="space-y-1.5">
       <span id={id} className={showLabel ? "block text-sm font-medium" : "sr-only"}>
-        Colours
+        Colours &amp; dark mode
       </span>
       {/* light or dark here too, so every colour choice is in one place (my brother, hub e3012803) */}
       <div className="space-y-1">
@@ -1640,8 +1696,13 @@ function FullVersionChooser() {
               )}
               {isBase && <span className="font-normal normal-case tracking-normal">· base language</span>}
             </h3>
-            {vs.map((v) => (
-              <VersionRow key={v.id} v={v} checked={selected.has(v.id)} onChange={(c) => toggle(v.id, c)} disableUncheck={lastOne} />
+            {(groupEnglish(vs, lang.code) ?? [{ label: "", items: vs }]).map((g) => (
+              <div key={g.label}>
+                {g.label && <GroupLabel>{g.label}</GroupLabel>}
+                {g.items.map((v) => (
+                  <VersionRow key={v.id} v={v} checked={selected.has(v.id)} onChange={(c) => toggle(v.id, c)} disableUncheck={lastOne} />
+                ))}
+              </div>
             ))}
           </section>
         );
