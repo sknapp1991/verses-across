@@ -189,13 +189,13 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
         <TypographyControls />
         <RedLetterToggle />
         <ChapterSwipeControl />
-        {/* Phones, Verses Across: the tab bar at the bottom (bottom-tabs.tsx); off until the owner has tried it */}
+        {/* Phones, Verses Across: the tab bar at the bottom (bottom-tabs.tsx); on by default */}
         {SITE_SIDE === "scriptures" && (
           <div className="desk:hidden">
             <Switch
               checked={bottomTabs}
               onChange={(on) => updateSettings({ bottomTabs: on })}
-              label="Bottom tabs (try it)"
+              label="Bottom tabs"
               hint="A bar at the bottom of the screen: Read, Search, My Study, Plans and More. The top bar then keeps just the title, Listen and Ask; Home and the library are under More."
             />
           </div>

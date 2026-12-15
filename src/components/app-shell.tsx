@@ -12,7 +12,7 @@ import { TopBar } from "./top-bar";
 import { ModeBanner } from "./highlight-mode";
 import { TabBar, useTabsSync } from "./tabs";
 import { BottomTabs } from "./bottom-tabs";
-import { useEdgeSwipes } from "./use-gestures";
+import { dragSlideMs, shouldDismissDrag, useEdgeSwipes } from "./use-gestures";
 import { openSearch } from "./search-store";
 import { ProgressPanel, ProgressWatcher } from "./progress-panel";
 import { FindsSlot } from "./founder-gate";
@@ -488,54 +488,56 @@ export function ShellFallback() {
 }
 
 /**
- * Phone: a panel's bottom sheet (Search, My Study, Cross references…). Drag its title bar (or the handle
- * above it) up or down to any height, to see more of the text behind it; drag it right down to close.
- * The height is remembered for the next panel.
+ * Phone: a panel's bottom sheet (Search, My Study, Cross references…). Drag its title bar (or the handle above it)
+ * down: the sheet follows the finger, then on release it closes (dragged past a quarter of its height, or a quick
+ * downward flick) or slides back to its open position. It never rests at an in-between height (owner, Dec 15: the old
+ * free-height drag felt odd). Dragging up does nothing; the sheet is always the same height.
  */
-const SHEET_KEY = "va-sheet-h";
 function ResizableSheet({ children }: { children: ReactNode }) {
-  const [h, setH] = useState(() => {
-    try {
-      const v = Number(localStorage.getItem(SHEET_KEY));
-      return v >= 22 && v <= 80 ? v : 80;
-    } catch {
-      return 80;
-    }
-  });
-  const drag = useRef<{ y: number; h: number } | null>(null);
-  const live = useRef(h);
+  const drag = useRef<{ y: number; t: number; v: number; dy: number; el: HTMLElement } | null>(null);
   const onDown = (e: React.PointerEvent<HTMLDivElement>) => {
     const t = e.target as HTMLElement;
     // From the title bar or the very top edge (the handle), not from its buttons.
     const top = e.clientY - e.currentTarget.getBoundingClientRect().top;
     if (!(t.closest("header") || top < 18) || t.closest("button, a, input, select")) return;
-    drag.current = { y: e.clientY, h: live.current };
+    const el = e.currentTarget.closest("dialog") as HTMLElement | null;
+    if (!el) return;
+    drag.current = { y: e.clientY, t: e.timeStamp, v: 0, dy: 0, el };
     e.currentTarget.setPointerCapture(e.pointerId);
   };
   const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const d = drag.current;
     if (!d) return;
-    const next = Math.min(80, Math.max(12, d.h - ((e.clientY - d.y) / window.innerHeight) * 100));
-    live.current = next;
-    setH(next);
+    const dy = Math.max(0, e.clientY - d.y);
+    const dt = e.timeStamp - d.t;
+    if (dt > 0) d.v = (dy - d.dy) / dt; // recent speed, px/ms
+    d.dy = dy;
+    d.t = e.timeStamp;
+    d.el.style.transition = "none";
+    d.el.style.transform = `translateY(${dy}px)`;
   };
   const onUp = () => {
-    if (!drag.current) return;
+    const d = drag.current;
+    if (!d) return;
     drag.current = null;
-    if (live.current < 22) {
-      closePanel(); // dragged right down: close, as swiping a sheet down does
-      return;
-    }
-    try {
-      localStorage.setItem(SHEET_KEY, String(Math.round(live.current)));
-    } catch {
-      /* private mode */
+    const ms = dragSlideMs();
+    d.el.style.transition = ms ? `transform ${ms}ms ease-out` : "none";
+    if (shouldDismissDrag(d.dy, d.el.offsetHeight, d.v)) {
+      d.el.style.transform = "translateY(100%)";
+      setTimeout(() => {
+        d.el.style.transform = "";
+        d.el.style.transition = "";
+        closePanel();
+      }, ms);
+    } else {
+      d.el.style.transform = "";
+      if (ms) setTimeout(() => (d.el.style.transition = ""), ms);
     }
   };
   return (
     <div
-      style={{ height: `${h}dvh` }}
-      className="[&_header]:cursor-ns-resize [&_header]:touch-none [&_header]:select-none"
+      style={{ height: "80dvh" }}
+      className="[&_header]:cursor-grab [&_header]:touch-none [&_header]:select-none"
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}

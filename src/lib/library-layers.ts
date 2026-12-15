@@ -57,11 +57,11 @@ export const shownCols = <C extends Col>(religionId: string, cols: readonly C[],
  */
 export type Canon = "any" | "protestant" | "catholic" | "orthodox" | "ethiopian";
 export const CANONS: readonly { id: Canon; label: string; hint: string }[] = [
-  { id: "any", label: "Any / show all", hint: "The Old and New Testaments as Scripture; the deuterocanon, the Catholic canon and the Ethiopian canon beyond it." },
-  { id: "protestant", label: "Protestant (66 books)", hint: "The Old and New Testaments (39 + 27 books) as Scripture; the deuterocanon and the Ethiopian canon beyond it." },
-  { id: "catholic", label: "Catholic (73 books)", hint: "The Catholic canon (46 + 27 books, in Catholic order) as Scripture; the other apocrypha and the Ethiopian canon beyond it." },
-  { id: "orthodox", label: "Orthodox", hint: "The Catholic canon's 73 books as Scripture. Orthodox Bibles also include 1 Esdras, 3 Maccabees, the Prayer of Manasseh and Psalm 151 (on the Deuterocanon / Apocrypha shelf), and canons vary from church to church." },
-  { id: "ethiopian", label: "Ethiopian Orthodox", hint: "The Old and New Testaments and the Ethiopian canon as Scripture; the deuterocanon beyond it." },
+  { id: "any", label: "Any / show all", hint: "The Old and New Testaments, with every extra book some Bibles include between them." },
+  { id: "protestant", label: "Protestant (66 books)", hint: "The Old and New Testaments (39 + 27 books); the deuterocanon and the Ethiopian books are set aside." },
+  { id: "catholic", label: "Catholic (73 books)", hint: "The Old and New Testaments with the Deuterocanon between them (the Douay-Rheims is the default version)." },
+  { id: "orthodox", label: "Orthodox", hint: "The Catholic canon's books between the Testaments. Orthodox Bibles also include 1 Esdras, 3 Maccabees, the Prayer of Manasseh and Psalm 151 (on the Deuterocanon / Apocrypha shelf), and canons vary from church to church." },
+  { id: "ethiopian", label: "Ethiopian Orthodox", hint: "The Old and New Testaments with the Deuterocanon and the Ethiopian Bible's books (Enoch, Jubilees, the Meqabyan) between them." },
 ];
 export const isCanon = (x: unknown): x is Canon => typeof x === "string" && CANONS.some((c) => c.id === x);
 

@@ -1,0 +1,91 @@
+/**
+ * Checks for "Between the Testaments" (owner, Dec 15): src/lib/between.ts, the menu's derived view of Christianity.
+ * Run: npx tsx scripts/test-between.mts
+ * Also: the shared sheet-drag release rule (use-gestures.ts) and the bottom-tabs default (settings.ts, theme-script.ts).
+ */
+import { catalog } from "../src/lib/catalog";
+import { christianityShelves } from "../src/lib/between";
+import { PRESETS } from "../src/lib/my-scriptures";
+import { layerGroups } from "../src/lib/library-layers";
+import { shouldDismissDrag } from "../src/components/use-gestures";
+import { THEME_INIT_SCRIPT } from "../src/lib/theme-script";
+
+let failed = 0;
+let passed = 0;
+function check(name: string, got: unknown, want: unknown) {
+  if (JSON.stringify(got) === JSON.stringify(want)) passed++;
+  else {
+    failed++;
+    console.error(`FAIL ${name}\n  got:  ${JSON.stringify(got)}\n  want: ${JSON.stringify(want)}`);
+  }
+}
+
+const chr = catalog.religions.find((r) => r.id === "christianity")!;
+const offOf = (id: string) => PRESETS.find((p) => p.id === id)!.scope.off;
+const view = (off: string[], cur: { work: string; book: string } | null = null, showAll = false) => christianityShelves(chr.collections, off, cur, showAll)!;
+const between = (v: ReturnType<typeof view>) => v.find((c) => c.id === "between")?.items.map((i) => i.name);
+const ids = (v: ReturnType<typeof view>) => v.map((c) => c.id);
+
+const DEUTERO = ["Tobit", "Judith", "Wisdom of Solomon", "Sirach", "Baruch", "Susanna", "Bel and the Dragon", "1 Maccabees", "2 Maccabees"];
+const protestant = view(offOf("protestant"));
+check("Protestant: no Between shelf, just the Testaments", ids(protestant), ["ot", "nt"]);
+const catholic = view(offOf("catholic"));
+check("Catholic: Old Testament, Between, New Testament", ids(catholic), ["ot", "between", "nt"]);
+check("Catholic: Between", between(catholic), DEUTERO);
+const orthodox = view(offOf("orthodox"));
+check("Ethiopian add-on: Between adds the Orthodox and Ethiopian books once each", between(orthodox), [...DEUTERO, "3 Ezra (1 Esdras)", "4 Ezra (2 Esdras)", "Prayer of Manasseh", "1 Enoch", "Jubilees", "1 Meqabyan", "2 Meqabyan", "3 Meqabyan"]);
+check("Ethiopian add-on: church writings beyond the canon, Early writings not shown", ids(orthodox).slice(3), ["ethiopian-writings"]);
+check("Ethiopian writings hold the Sinodos to Kebra Nagast", view(offOf("orthodox")).find((c) => c.id === "ethiopian-writings")!.items.length, 12);
+// the apocrypha add-on alone (Deuterocanon and Ethiopian off)
+const apoc = view(["christianity:deuterocanon", "christianity:ethiopian", "christianity:writings"]);
+check("Apocrypha add-on: biblical apocrypha Between, Thomas and Pistis Sophia in Early writings", [between(apoc)?.length, ids(apoc), apoc.find((c) => c.id === "early-writings")?.items.map((i) => i.id)], [15, ["ot", "between", "nt", "early-writings"], ["gth", "pistis-sophia"]]);
+check("Apocrypha add-on: 1 Enoch is Between, Thomas is not", [between(apoc)?.includes("1 Enoch"), between(apoc)?.includes("Gospel of Thomas")], [true, false]);
+const all = view([]);
+check("Everything: Between is the full union, each book once", [between(all)?.length, new Set(between(all)).size], [19, 19]);
+check("Everything: layers in order", layerGroups("christianity", all).map((g) => [g.layer, g.cols.map((c) => c.id)]), [
+  ["scripture", ["ot", "between", "nt"]],
+  ["beyond", ["ethiopian-writings", "early-writings"]],
+  ["teaching", ["early-church", "christian-classics", "catholic-theology"]],
+]);
+check("the Catholic 48-book shelves are not in the menu", ids(all).some((i) => i.startsWith("catholic-o") || i === "catholic-nt"), false);
+check("Genesis shows once", all.filter((c) => c.items.some((i) => i.id === "gen")).map((c) => c.id), ["ot"]);
+// every readable book of the catalog's Christianity shelves is still in the menu somewhere
+const inMenu = new Set(all.flatMap((c) => c.items.map((i) => `${i.work}/${i.id}`)));
+check("nothing lost", chr.collections.flatMap((c) => c.items).filter((i) => i.work).every((i) => inMenu.has(`${i.work}/${i.id}`)), true);
+// the shelf holding the book on screen stays, even with its add-on off
+const holdsEnoch = view(offOf("protestant"), { work: "enoch", book: "1en" });
+check("Protestant reading 1 Enoch: Between keeps it", between(holdsEnoch)?.includes("1 Enoch"), true);
+const holdsThomas = view(offOf("protestant"), { work: "thomas", book: "gth" });
+check("Protestant reading Thomas: Early writings only", [between(holdsThomas), ids(holdsThomas)], [undefined, ["ot", "nt", "early-writings"]]);
+check("reading Genesis (also on the Catholic shelf) adds nothing", ids(view(offOf("protestant"), { work: "bible", book: "gen" })), ["ot", "nt"]);
+check("Show all keeps every group", between(view(offOf("protestant"), null, true))?.length, 19);
+check("items keep their real ids", all.find((c) => c.id === "between")!.items.find((i) => i.name === "Tobit")!.id, "tob");
+check("no Testaments, no view", christianityShelves([{ id: "x", name: "x", items: [] }], [], null), null);
+
+// sheet release: close past a quarter of the height or on a flick, else snap back
+check("small slow drag snaps back", shouldDismissDrag(100, 600, 0.1), false);
+check("drag past 25% closes", shouldDismissDrag(160, 600, 0.1), true);
+check("short flick closes", shouldDismissDrag(40, 600, 0.8), true);
+check("upward never closes", shouldDismissDrag(-300, 600, 0.9), false);
+
+// bottom tabs: on unless saved settings say false (pre-paint script)
+function btabs(saved: unknown, host = "versesacross.com") {
+  const attrs: Record<string, string> = {};
+  const el = { classList: { toggle() {} }, setAttribute: (k: string, v: string) => (attrs[k] = v), style: { setProperty() {} } };
+  const g = globalThis as unknown as Record<string, unknown>;
+  g.location = { hostname: host, pathname: "/", search: "", hash: "", replace() {} };
+  g.localStorage = { getItem: (k: string) => (k === "gs:settings:v1" && saved !== undefined ? JSON.stringify(saved) : null) };
+  g.matchMedia = () => ({ matches: true });
+  g.document = { documentElement: el, querySelector: () => null, head: { appendChild() {} }, createElement: () => ({}), getElementById: () => null };
+  g.screen = { width: 390 };
+  g.innerWidth = 390;
+  new Function(THEME_INIT_SCRIPT)();
+  return attrs["data-btabs"] === "1";
+}
+check("new visitor: bottom tabs on", btabs(undefined), true);
+check("saved settings without the key: on", btabs({ theme: "light" }), true);
+check("explicit false stays off", btabs({ bottomTabs: false }), false);
+check("explicit true on", btabs({ bottomTabs: true }), true);
+
+console.log(`${passed} passed, ${failed} failed`);
+if (failed) process.exit(1);

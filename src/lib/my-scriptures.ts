@@ -84,9 +84,9 @@ export type Addon = { id: string; trad: string; label: string; hint: string; col
 export const ADDONS: readonly Addon[] = [
   // (two add-ons, not one: the catalog's "Apocrypha" shelf also holds 1 Enoch, the Gospel of Thomas and Pistis Sophia,
   // which a Catholic Bible does not; the Catholic shelves already carry the Deuterocanon in its Old Testament places)
-  { id: "christianity:deuterocanon", trad: "christianity", label: "Deuterocanon (Catholic Old Testament)", hint: "Tobit, Judith, Wisdom, Sirach, Baruch, 1-2 Maccabees, in their Old Testament places", cols: ["catholic-ot", "catholic-nt"] },
-  { id: "christianity:apocrypha", trad: "christianity", label: "Apocrypha & early writings", hint: "3-4 Maccabees, 1-2 Esdras, Manasseh, 1 Enoch, the Gospel of Thomas, Pistis Sophia", cols: ["apocrypha"] },
-  { id: "christianity:ethiopian", trad: "christianity", label: "Enoch & the Ethiopian books", hint: "1 Enoch, Jubilees, the Meqabyan, the Sinodos, Kebra Nagast", cols: ["ethiopian-ot", "ethiopian-nt", "ethiopian-tradition"] },
+  { id: "christianity:deuterocanon", trad: "christianity", label: "Deuterocanon (Catholic Old Testament)", hint: "Tobit, Judith, Wisdom, Sirach, Baruch, Susanna, Bel and the Dragon, 1-2 Maccabees, between the Testaments", cols: ["catholic-ot", "catholic-nt"] },
+  { id: "christianity:apocrypha", trad: "christianity", label: "Apocrypha & early writings", hint: "Between the Testaments: Tobit to 4 Maccabees, 1-2 Esdras, Manasseh, 1 Enoch. Early writings: the Gospel of Thomas, Pistis Sophia", cols: ["apocrypha"] },
+  { id: "christianity:ethiopian", trad: "christianity", label: "Enoch & the Ethiopian books", hint: "1 Enoch, Jubilees and the Meqabyan between the Testaments; the Sinodos, Book of the Covenant and Kebra Nagast beyond the canon", cols: ["ethiopian-ot", "ethiopian-nt", "ethiopian-tradition"] },
   { id: "christianity:writings", trad: "christianity", label: "Other Christian writings", hint: "The Church Fathers, Augustine, Aquinas and other classics", cols: ["early-church", "christian-classics", "catholic-theology"] },
   { id: "judaism:later", trad: "judaism", label: "Mishnah, Talmud & later writings", hint: "Everything after the Hebrew Bible", except: ["torah", "neviim", "ketuvim"] },
   { id: "islam:later", trad: "islam", label: "Hadith, commentary & more", hint: "Everything beside the Qur'an", except: ["quran"] },
@@ -135,8 +135,8 @@ export type Scope = { trads: string[]; off: string[]; canon?: "any" | "protestan
  */
 export const PRESETS: readonly { id: string; label: string; short: string; hint: string; scope: Scope }[] = [
   { id: "protestant", label: "Protestant Bible (66 books)", short: "Protestant Bible", hint: "The Old and New Testaments, nothing added", scope: { trads: ["christianity"], off: ["christianity:deuterocanon", "christianity:apocrypha", "christianity:ethiopian", "christianity:writings"], canon: "protestant" } },
-  { id: "catholic", label: "Catholic Bible (with the Deuterocanon)", short: "Catholic Bible", hint: "Adds Tobit, Judith, Wisdom, Sirach, Baruch, the Maccabees", scope: { trads: ["christianity"], off: ["christianity:apocrypha", "christianity:ethiopian", "christianity:writings"], canon: "catholic" } },
-  { id: "orthodox", label: "Orthodox / Ethiopian Bible (with Enoch & Jubilees)", short: "Orthodox / Ethiopian Bible", hint: "Adds the Deuterocanon, 1 Enoch, Jubilees and the Ethiopian books; canons vary by church", scope: { trads: ["christianity"], off: ["christianity:apocrypha", "christianity:writings"], canon: "ethiopian" } },
+  { id: "catholic", label: "Catholic Bible (with the Deuterocanon)", short: "Catholic Bible", hint: "Adds Tobit, Judith, Wisdom, Sirach, Baruch and the Maccabees between the Testaments", scope: { trads: ["christianity"], off: ["christianity:apocrypha", "christianity:ethiopian", "christianity:writings"], canon: "catholic" } },
+  { id: "orthodox", label: "Orthodox / Ethiopian Bible (with Enoch & Jubilees)", short: "Orthodox / Ethiopian Bible", hint: "Adds the Deuterocanon, 1 Enoch, Jubilees, the Meqabyan and 1-2 Esdras between the Testaments; canons vary by church", scope: { trads: ["christianity"], off: ["christianity:apocrypha", "christianity:writings"], canon: "ethiopian" } },
   { id: "quran", label: "Qur'an", short: "Qur'an", hint: "Just the Qur'an", scope: { trads: ["islam"], off: ["islam:later"], canon: "any" } },
   { id: "tanakh", label: "Tanakh (Hebrew Bible)", short: "Tanakh", hint: "Torah, Prophets and Writings", scope: { trads: ["judaism"], off: ["judaism:later"], canon: "any" } },
   { id: "everything", label: "Everything", short: "Everything", hint: "Every tradition, nothing set aside", scope: { trads: [], off: [], canon: "any" } },

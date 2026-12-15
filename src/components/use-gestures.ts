@@ -44,6 +44,20 @@ export function usePinch(ref: RefObject<HTMLElement | null>, onPinch: (dir: "in"
   }, [ref]);
 }
 
+/** Release rule for a dragged sheet/drawer: close on a drag past a quarter of its size or a quick flick (px/ms); else snap back. */
+export function shouldDismissDrag(delta: number, size: number, velocity: number): boolean {
+  return delta > 0 && (delta > size * 0.25 || velocity > 0.5);
+}
+
+/** Slide time for a release; none when the reader prefers reduced motion. */
+export function dragSlideMs(): number {
+  try {
+    return matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 200;
+  } catch {
+    return 200;
+  }
+}
+
 /**
  * Swipe a panel in `direction` to dismiss it. The panel follows the finger and snaps back if the swipe
  * is short. A bottom sheet only starts dragging when its scroll area is at the top.
@@ -65,7 +79,10 @@ export function useSwipeToDismiss(
       y0 = 0,
       active = false,
       decided = false,
-      delta = 0;
+      delta = 0,
+      lastDelta = 0,
+      t0 = 0,
+      v = 0;
     const onStart = (e: TouchEvent) => {
       if (e.touches.length !== 1) return;
       x0 = e.touches[0].clientX;
@@ -73,6 +90,9 @@ export function useSwipeToDismiss(
       active = true;
       decided = false;
       delta = 0;
+      lastDelta = 0;
+      v = 0;
+      t0 = e.timeStamp;
       if (direction === "down") {
         const scroller = (e.target as HTMLElement).closest(".overflow-y-auto") as HTMLElement | null;
         if (scroller && scroller.scrollTop > 0) active = false;
@@ -93,6 +113,11 @@ export function useSwipeToDismiss(
         }
       }
       delta = direction === "left" ? Math.min(0, dx) : Math.max(0, dy);
+      // speed of the latest movement, so a flick still counts when the finger lifts
+      const dt = e.timeStamp - t0;
+      if (dt > 0) v = Math.abs(delta - lastDelta) / dt;
+      lastDelta = delta;
+      t0 = e.timeStamp;
       el.style.transition = "none";
       el.style.transform = direction === "left" ? `translateX(${delta}px)` : `translateY(${delta}px)`;
     };
@@ -100,16 +125,18 @@ export function useSwipeToDismiss(
       if (!active) return;
       active = false;
       const size = direction === "left" ? el.offsetWidth : el.offsetHeight;
-      el.style.transition = "transform 160ms ease-out";
-      if (Math.abs(delta) > size * 0.3) {
+      const ms = dragSlideMs();
+      el.style.transition = ms ? `transform ${ms}ms ease-out` : "none";
+      if (shouldDismissDrag(direction === "left" ? -delta : delta, size, v)) {
         el.style.transform = direction === "left" ? "translateX(-100%)" : "translateY(100%)";
         setTimeout(() => {
           el.style.transform = "";
           el.style.transition = "";
           cb.current();
-        }, 160);
+        }, ms);
       } else {
         el.style.transform = "";
+        if (ms) setTimeout(() => (el.style.transition = ""), ms);
       }
     };
     el.addEventListener("touchstart", onStart, { passive: true });

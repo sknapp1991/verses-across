@@ -5,7 +5,7 @@ import { findPrompt } from "@/lib/helper-showcase";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { openFeedback } from "@/lib/feedback";
-import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { OTHER_NAME, OTHER_ORIGIN, OTHER_SHORT, SITE_SIDE } from "@/lib/site";
 import { chooseSide, LIBRARY_SHELVES, SIDE_NAME, shelvesOf, sideOfWork, useSide, type Side } from "@/lib/side";
 import { recentChapters } from "@/lib/reading-position";
@@ -32,6 +32,7 @@ import { ShowingLine, useAddonsOff, useMyScriptures } from "./my-scriptures";
 import { DIRECTORY_NAME, DIRECTORY_PATH } from "@/lib/directory";
 import { countLine, flatLayer, forgetForBook, hasLayers, layerCount, layerGroups, layerId, layerLabel, layerOf, layerOpen, shownCols, soleBook, type Layer, type LayerOverrides } from "@/lib/library-layers";
 import { useCanonOverrides } from "./bible-canon";
+import { christianityShelves, isBetween } from "@/lib/between";
 
 /** Who wrote (or translated) each work, for the finder: "dante" finds the Divine Comedy, "alcott" Little Women. */
 const AUTHORS = new Map<string, { names: string[]; text: string }>();
@@ -92,17 +93,31 @@ function lastRead(side: Side, now: BookRef): { ref: BookRef; title: string } | n
 /** Stands in for "no chapter open" (the home page). */
 const NO_CHAPTER: BookRef = { work: "", book: "", chapter: 0 };
 
+/**
+ * A tradition as the menu shows it. Christianity (Verses Across) is the derived view of lib/between.ts: Old Testament,
+ * Between the Testaments, New Testament, then the writings beyond the canon, already narrowed by the reader's add-ons
+ * (`filtered`) and with no canon overrides (the Between shelf replaces the Catholic shelves). Others: their own shelves.
+ */
+type MenuView = { r: Religion; cols: Collection[]; overrides?: LayerOverrides; filtered: boolean };
+function menuView(r: Religion, overrides: LayerOverrides | undefined, off: readonly string[], ref: BookRef, showAll: boolean): MenuView {
+  const derived = r.id === "christianity" && SITE_SIDE !== "library" ? christianityShelves(r.collections, off, ref, showAll) : null;
+  if (!derived) return { r, cols: r.collections, overrides, filtered: false };
+  return { r: { ...r, layers: { ...r.layers, beyond: "Beyond the canon" } }, cols: derived, overrides: undefined, filtered: true };
+}
+
 /** (`overrides`: the reader's Bible canon, bible-canon.tsx; a book is found on its first shelf as the menu shows them) */
-function whereIs(ref: BookRef, overrides?: LayerOverrides) {
-  for (const r of catalog.religions)
-    for (const c of shownCols(r.id, r.collections, overrides))
+function whereIs(ref: BookRef, view: (r: Religion) => MenuView) {
+  for (const rr of catalog.religions) {
+    const { r, cols, overrides } = view(rr);
+    for (const c of shownCols(r.id, cols, overrides))
       for (const it of c.items)
         if (it.work === ref.work && it.id === ref.book) {
           // (the layer, when the tradition shows layers and the book isn't in Scripture: "Christianity › Beyond the canon › …")
           const layer = layerOf(r.id, c, overrides) as Layer; // (shownCols leaves hidden shelves out)
-          const shown = layer !== "scripture" && hasLayers(layerGroups(r.id, r.collections, overrides));
+          const shown = layer !== "scripture" && hasLayers(layerGroups(r.id, cols, overrides));
           return { religion: r.name, layer: shown ? layerLabel(r, layer) : null, section: c.section ?? null, collection: c.items.length === 1 ? null : c.name, chapter: chapterTitle(it, ref.chapter) };
         }
+  }
   return null;
 }
 
@@ -128,24 +143,29 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 
   // Which Bible the reader reads (bible-canon.tsx): Christianity's shelves move between the layers, or are set aside.
   const overrides = useCanonOverrides();
+  const addonsOff = useAddonsOff(); // (add-ons switched off inside a chosen tradition: no Apocrypha shelf for "just the Bible")
+  const [showAll, setShowAll] = useState(false);
+  const view = useCallback((r: Religion) => menuView(r, overrides, addonsOff, ref, showAll), [overrides, addonsOff, ref.work, ref.book, showAll]); // eslint-disable-line react-hooks/exhaustive-deps
   // The path to the current book: its first shelf only (a book on several shelves, like Pride and Prejudice in
   // Classic Novels and Romance, opens just the first; the others open if you tap them). First as the menu shows them,
   // layer by layer: Genesis opens in Scripture, not in the Catholic canon beyond it (unless that is the Scripture).
   const currentPath = useMemo(() => {
     const ids = new Set<string>();
-    for (const r of catalog.religions)
-      for (const c of shownCols(r.id, r.collections, overrides))
+    for (const rr of catalog.religions) {
+      const { r, cols, overrides: ov } = view(rr);
+      for (const c of shownCols(r.id, cols, ov))
         for (const it of c.items)
           if (it.work === ref.work && it.id === ref.book) {
             ids.add(`r:${r.id}`);
-            ids.add(layerId(r.id, layerOf(r.id, c, overrides) as Layer)); // (the book being read always opens its layer)
+            ids.add(layerId(r.id, layerOf(r.id, c, ov) as Layer)); // (the book being read always opens its layer)
             if (c.section) ids.add(`s:${r.id}/${c.section}`);
             ids.add(`c:${r.id}/${c.id}`);
             ids.add(`b:${it.work}/${it.id}`);
             return ids;
           }
+    }
     return ids;
-  }, [ref.work, ref.book, overrides]);
+  }, [ref.work, ref.book, view]);
   // Another book opened: its layer opens even if the reader had closed that layer row before (library-layers.ts).
   const bookKey = `${ref.work}/${ref.book}`;
   const [layersBook, setLayersBook] = useState(bookKey);
@@ -158,7 +178,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const { libraryAccordion, libraryLayersOpen } = useSettings();
 
   // "You are here": the shelf path to the chapter being read (first match, for a book on several shelves).
-  const here = whereIs(ref, overrides);
+  const here = whereIs(ref, view);
   // Open the path to the current chapter again (whatever was collapsed) and scroll it into view.
   const showHere = () => {
     setToggled((t) => {
@@ -202,8 +222,6 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const accordion = simple || libraryAccordion;
   // My scriptures (phase 2): only the chosen traditions (and the one being read), unless "Show all" is pressed.
   const chosen = useMyScriptures();
-  const addonsOff = useAddonsOff(); // (add-ons switched off inside a chosen tradition: no Apocrypha shelf for "just the Bible")
-  const [showAll, setShowAll] = useState(false);
   const currentTrad = [...currentPath].find((id) => id.startsWith("r:"))?.slice(2) ?? null;
   const shelfIds = shelves.map((r) => r.id);
   const shownIds = visibleTraditions(shelfIds, chosen, currentTrad, showAll);
@@ -306,6 +324,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             <Progress {...progressOf(c.items)} />
           </TreeButton>
         </InfoRow>
+        {isOpen(cid) && isBetween(c) && c.about && <p className="pb-1 pl-9 pr-2 text-xs leading-relaxed text-muted">{c.about}</p>}
         {isOpen(cid) && renderItems(c)}
       </li>
     );
@@ -354,10 +373,12 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
    * anything ("Beyond the canon · 2 shelves, 21 books"), closed until tapped; a layer of
    * one book shows that book instead. Only scripture: just its shelves.
    */
-  const renderLayers = (r: Religion) => {
-    // (a shelf the reader's add-ons set aside stays hidden, unless the book being read is on it, or "Show all" is on)
-    const shown = visibleShelves(r.id, r.collections, addonsOff, (c) => c.items.some((i) => i.work === ref.work && i.id === ref.book), showAll);
-    const groups = layerGroups(r.id, shown, overrides);
+  const renderLayers = (rr: Religion) => {
+    const { r, cols, overrides: ov, filtered } = view(rr);
+    // (a shelf the reader's add-ons set aside stays hidden, unless the book being read is on it, or "Show all" is on;
+    // Christianity's derived view has done this already)
+    const shown = filtered ? cols : visibleShelves(r.id, cols, addonsOff, (c) => c.items.some((i) => i.work === ref.work && i.id === ref.book), showAll);
+    const groups = layerGroups(r.id, shown, ov);
     if (!hasLayers(groups)) return renderShelves(r, groups.flatMap((g) => g.cols));
     // A layer row the tradition places inside Scripture (layerAfter: Christianity's deuterocanon between the Testaments).
     const placed = (layer: string) => {

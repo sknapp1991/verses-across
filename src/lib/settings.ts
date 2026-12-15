@@ -287,7 +287,7 @@ const DEFAULTS: Settings = {
   continuousLibrary: true,
   autoStudied: true,
   floatingNav: true,
-  bottomTabs: false,
+  bottomTabs: true, // on by default on Verses Across phones (owner, Dec 15); an explicit false stays off
   showProgress: true,
   privateMode: false,
   textAlign: "start",
@@ -404,7 +404,7 @@ function read(): Settings {
       continuousLibrary: (p as { continuousLibrary?: unknown }).continuousLibrary !== false,
       autoStudied: (p as { autoStudied?: unknown }).autoStudied !== false,
       floatingNav: p.floatingNav !== false,
-      bottomTabs: (p as { bottomTabs?: unknown }).bottomTabs === true,
+      bottomTabs: (p as { bottomTabs?: unknown }).bottomTabs !== false,
       showProgress: (p as { showProgress?: unknown }).showProgress !== false,
       privateMode: (p as { privateMode?: unknown }).privateMode === true,
       textAlign: (["center", "end", "justify"] as const).find((x) => x === (p as { textAlign?: unknown }).textAlign) ?? "start",
