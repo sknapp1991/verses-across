@@ -5,6 +5,7 @@
  */
 import { useSyncExternalStore } from "react";
 import { openPanel } from "./ui-store";
+import { setSnap } from "./snap-sheet";
 
 export type CommentaryRef = { work: string; book: string; chapter: number; verse: string };
 
@@ -15,6 +16,7 @@ const subs = new Set<() => void>();
 export function showCommentary(r: CommentaryRef) {
   current = r;
   subs.forEach((l) => l());
+  setSnap("commentary", "open"); // (phone: asked for outright, so the sheet starts open)
   openPanel("commentary");
 }
 

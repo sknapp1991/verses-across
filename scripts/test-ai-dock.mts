@@ -102,7 +102,7 @@ check("the window keeps no messages of its own", /useState<ChatMsg/.test(win), f
 check("the app shell renders the window once", (shell.match(/<AiWindow\b/g) ?? []).length, 1);
 truthy("the app shell's window is dockable", shell.includes("<AiWindow dockable />"));
 // rendered in the reading's row, after the side panels' Dock: one place for both frames, so no remount
-const row = shell.slice(shell.indexOf('<main className="relative min-w-0 flex-1">'), shell.indexOf("<ProgressWatcher />"));
+const row = shell.slice(shell.indexOf('<main className="relative min-w-0 flex-1"'), shell.indexOf("<ProgressWatcher />"));
 truthy("in the row beside the reading, after the Dock", /\{wide && <Dock \/>\}[\s\S]*<AiWindow dockable \/>\s*<\/div>/.test(row));
 check("one <section> frame for both (no second tree when docked)", (win.match(/<section\b/g) ?? []).length, 1);
 truthy("the app shell watches only a yes / no (no re-render per streamed word)", rule.includes("useAiDockShowing()") && !/\buseAiChat\(/.test(shell) && !/\buseAiChat\(/.test(rule));

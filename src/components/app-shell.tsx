@@ -128,6 +128,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   const onChapter = /^\/read\/[^/]+\/[^/]+\/\d+/.test(usePathname());
   const wide = useMediaQuery(WIDE_QUERY, true);
   const { xrefMode } = useSettings();
+  // Phone, reading a chapter: Original words and Commentary dock as a two-position sheet over the text (phone-sheets.tsx,
+  // mounted by the reader) instead of this modal sheet, so the book stays in view.
+  const dockedPanel = !wide && onChapter && (panel === "interlinear" || panel === "commentary");
   // Room for the Library list, the reading and a side panel together (an upright iPad hasn't): with a panel open
   // on a narrower screen the list folds away and the ☰ button opens it as a drawer instead.
   // The helper docked at the right (hub c86e65d7) takes room like a side panel. With it and another side panel both
@@ -186,7 +189,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <AiWindow dockable />
       </div>
 
-      <Modal open={!wide && !!panel} onClose={() => closePanel()} variant="sheet" label={panel ? PANEL_LABEL[panel] : "Panel"} noSwipe>
+      <Modal open={!wide && !!panel && !dockedPanel} onClose={() => closePanel()} variant="sheet" label={panel ? PANEL_LABEL[panel] : "Panel"} noSwipe>
         {panel && (
           <ResizableSheet>
             <PanelBody panel={panel} onNavigate={() => closePanel()} />

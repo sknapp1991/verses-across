@@ -39,6 +39,7 @@ import { TapModesButton } from "./tap-modes";
 import { BackChip } from "./back-chip";
 import { useMode } from "@/lib/mode";
 import { showXref, XrefPanel } from "./xref-panel";
+import { PhoneSheets } from "./phone-sheets";
 import { wordAt } from "./use-gestures";
 import { chapterMarks, getItem, highlightBg, setHighlight, toggle, useStudy } from "@/lib/study";
 import { openSheet, openVerseMenu, toast } from "@/lib/ui-store";
@@ -608,7 +609,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
       el.scrollIntoView({ block: range?.[2] ? "start" : "center" });
       // Phone, with the cross references sheet over the lower half: put the verse in the visible part above it
       // (UX study, Dec 15: the jumped-to verse sat hidden behind the sheet).
-      const sheet = document.querySelector<HTMLElement>('section[aria-label="Cross references"]');
+      const sheet = document.querySelector<HTMLElement>('section[data-snap-sheet]');
       const sc = scroller.current;
       if (sheet && sc) {
         // (data-top = where the sheet settles; its own rect is mid-animation just after it drops to the low bar)
@@ -768,9 +769,9 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
         />
       )}
       {flow && next && <ReadAlongSpacer ra={ra} />}
-      {/* room for the docked cross references sheet (phone), and the bottom tab bar when it is on (--tabbar-room: kept
+      {/* room for the docked sheet (phone: Related verses, Original words, Commentary), and the bottom tab bar when it is on (--tabbar-room: kept
           while the bar is slid away, so the text doesn't jump), so the last verses scroll above them */}
-      <div aria-hidden style={{ height: "calc(var(--xref-dock, 0px) + var(--tabbar-room, 0px))" }} />
+      <div aria-hidden style={{ height: "calc(var(--sheet-dock, 0px) + var(--tabbar-room, 0px))" }} />
       </div>
     </div>
     </div>
@@ -792,6 +793,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
     )}
     {ra.speech.open && <ReadAlongBar ra={ra} />}
     <XrefPanel bookRef={ref} versions={versions} raised={ra.speech.open} />
+    <PhoneSheets raised={ra.speech.open} />
     <VerseMenu textsFor={textsFor} versions={versions} onReadFrom={ra.supported ? ra.readFrom : undefined} />
     <LevelLegend raised={ra.speech.open} />
     <WordStudy scroller={scroller} rowsKey={rows} versions={versions} raised={ra.speech.open} />

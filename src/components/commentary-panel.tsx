@@ -31,6 +31,7 @@ import { closePanel } from "@/lib/ui-store";
 import { useSettings } from "@/lib/settings";
 import { ChatIcon, NextIcon, PrevIcon } from "./icons";
 import { PanelHeader } from "./panel-header";
+import { SheetChevron } from "./snap-sheet";
 
 type Place = { book: string; chapter: number; verse: number };
 type View = "verse" | "chapter";
@@ -54,12 +55,21 @@ function savePrefs(p: { id?: string; view?: View }) {
 const chaptersOf = (book: string) => findBook("bible", book)?.chapters;
 const placeLabel = (p: Place) => `${chapterTitle(findBook("bible", p.book), p.chapter, p.book)}:${p.verse}`;
 
-export function CommentaryPanel() {
+/** `phone`: the docked two-position sheet (snap-sheet.tsx), where `peek` is its low title bar. */
+export function CommentaryPanel({ phone = false, peek = false, onToggle }: { phone?: boolean; peek?: boolean; onToggle?: () => void } = {}) {
   const r = useCommentaryRef();
   const label = r ? `${chapterTitle(findBook(r.work, r.book), r.chapter, r.book)}:${r.verse}` : "";
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <PanelHeader icon={<ChatIcon width={18} height={18} />} title="Commentary" extra={label || undefined} onClose={() => closePanel("commentary")} closeLabel="Close Commentary" />
+      <PanelHeader
+        icon={<ChatIcon width={18} height={18} />}
+        title={phone && peek && !r ? "Tap a verse, then Commentary" : "Commentary"}
+        extra={label || undefined}
+        action={phone && onToggle ? <SheetChevron peek={peek} onToggle={onToggle} noun="commentary" /> : undefined}
+        onClose={() => closePanel("commentary")}
+        closeLabel="Close Commentary"
+        className={phone ? "pt-3" : ""}
+      />
       {r ? (
         <Body key={`${r.work}/${r.book}/${r.chapter}:${r.verse}`} start={r} />
       ) : (
@@ -136,7 +146,7 @@ function Body({ start }: { start: CommentaryRef }) {
 
   return (
     <>
-      <div ref={box} className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-3 py-3 text-sm">
+      <div ref={box} data-sheet-list className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-3 py-3 text-sm">
         {trail.length > 1 && (
           <button type="button" onClick={back} className="flex min-h-9 items-center gap-1 rounded-lg px-2 text-xs text-muted hover:bg-raised">
             <PrevIcon width={14} height={14} /> Back to {placeLabel(trail[trail.length - 2])}

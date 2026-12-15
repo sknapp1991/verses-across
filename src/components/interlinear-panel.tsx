@@ -10,8 +10,10 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { chapterTitle, findBook, readHref } from "@/lib/catalog";
 import { closePanel, openPanel } from "@/lib/ui-store";
+import { setSnap } from "@/lib/snap-sheet";
 import { PanelHeader } from "./panel-header";
 import { NextIcon, PrevIcon } from "./icons";
+import { SheetChevron } from "./snap-sheet";
 
 export type InterRef = { work: string; book: string; chapter: number; verse: string };
 type Word = [string, string, string, string, number];
@@ -19,7 +21,7 @@ type Lex = [string, string, string, string];
 
 let current: InterRef | null = null;
 const subs = new Set<() => void>();
-const useRef_ = () =>
+export const useInterlinearRef = () =>
   useSyncExternalStore(
     (l) => {
       subs.add(l);
@@ -32,6 +34,7 @@ const useRef_ = () =>
 export function showInterlinear(r: InterRef) {
   current = r;
   subs.forEach((l) => l());
+  setSnap("interlinear", "open"); // (phone: asked for outright, so the sheet starts open; its peek bar is for after)
   openPanel("interlinear");
 }
 /** The Bible books it covers: the 39 + 27 (not the Apocrypha, which has no Hebrew/Greek tagging here). */
@@ -158,8 +161,9 @@ function Concordance({ strong, word, translit, hebrew, onBack }: { strong: strin
   );
 }
 
-export function InterlinearPanel() {
-  const r = useRef_();
+/** `phone`: the docked two-position sheet (snap-sheet.tsx), where `peek` is its low title bar. */
+export function InterlinearPanel({ phone = false, peek = false, onToggle }: { phone?: boolean; peek?: boolean; onToggle?: () => void } = {}) {
+  const r = useInterlinearRef();
   const [data, setData] = useState<{ key: string; verses: Record<string, Word[]> | null; grammar: string[] } | null>(null);
   const [pick, setPick] = useState<number | null>(null);
   const [lex, setLex] = useState<{ strong: string; e: Lex | null } | null>(null);
@@ -219,12 +223,15 @@ export function InterlinearPanel() {
     <div className="flex h-full min-h-0 flex-col">
       <PanelHeader
         icon={<span className="font-serif text-base leading-none" aria-hidden>א</span>}
-        title="Interlinear"
+        // Phone: "Original words · John 3:16" (what the verse menu calls it), or a prompt until a verse is picked.
+        title={phone ? (peek && !r ? "Tap a verse, then Original words" : "Original words") : "Interlinear"}
         extra={label || undefined}
+        action={phone && onToggle ? <SheetChevron peek={peek} onToggle={onToggle} noun="original words" /> : undefined}
         onClose={() => closePanel("interlinear")}
         closeLabel="Close Interlinear"
+        className={phone ? "pt-3" : ""}
       />
-      <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-3 py-3 text-sm">
+      <div data-sheet-list className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-3 py-3 text-sm">
         {!r ? (
           <p className="text-muted">Tap a verse of the Bible, then &ldquo;Interlinear&rdquo;, to see it word by word in Hebrew or Greek.</p>
         ) : !hasInterlinear(r.work, r.book) ? (
