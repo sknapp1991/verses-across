@@ -35,6 +35,7 @@ import { DiffMark } from "./diff-mark";
 import { StudiedBox } from "./studied-box";
 import { FloatingNav } from "./floating-nav";
 import { TapModesButton } from "./tap-modes";
+import { BackChip } from "./back-chip";
 import { useMode } from "@/lib/mode";
 import { showXref, XrefPanel } from "./xref-panel";
 import { wordAt } from "./use-gestures";
@@ -604,6 +605,14 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
     if (el) {
       jumped.current = key;
       el.scrollIntoView({ block: range?.[2] ? "start" : "center" });
+      // Phone, with the cross references sheet over the lower half: put the verse in the visible part above it
+      // (UX study, Dec 15: the jumped-to verse sat hidden behind the sheet).
+      const sheet = document.querySelector<HTMLElement>('section[aria-label="Cross references"]');
+      const sc = scroller.current;
+      if (sheet && sc) {
+        const room = sheet.getBoundingClientRect().top - sc.getBoundingClientRect().top;
+        if (room > 120) sc.scrollTop += el.getBoundingClientRect().top - sc.getBoundingClientRect().top - Math.min(room * 0.3, 140);
+      }
       document.querySelectorAll(".is-target").forEach((n) => n.classList.remove("is-target"));
       const from = range ? parseInt(range[1], 10) : NaN;
       const to = range?.[2] ? parseInt(range[2], 10) : from;
@@ -758,6 +767,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
     </div>
     </div>
     <SwipeHintView hint={hint} prev={prev} next={next} />
+    <BackChip chapterKey={`${ref.work}/${ref.book}/${ref.chapter}`} />
     {pinchSize !== null && (
       <div
         role="status"

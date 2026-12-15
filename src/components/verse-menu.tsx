@@ -10,14 +10,18 @@ import { SITE_HOST, SITE_NAME, SITE_SIDE } from "@/lib/site";
 const UNIT = SITE_SIDE === "library" ? "Passage" : "Verse";
 import { useEffect, useRef, useState } from "react";
 import { ASK_SERVICES, askUrl, buildAskPrompt, type AskTranslation } from "@/lib/ask-in";
-import { catalog, chapterTitle, findBook, fullReadHref } from "@/lib/catalog";
+import { catalog, chapterTitle, DEFAULT_VERSIONS, findBook, fullReadHref, getVersion, parseVersionParam, versionsForWork } from "@/lib/catalog";
+import { fetchBook } from "@/lib/chapter-store";
+import { setMode } from "@/lib/mode";
+import { openRelated, XrefIcon } from "./xref-panel";
+import { AdvancedAsk, AdvancedTag } from "./advanced-ask";
 import { features } from "@/lib/features";
 import { getItem, highlightColours, saveNote, setHighlight, toggle, useStudy, type StudyRef } from "@/lib/study";
 import { closeVerseMenu, toast, useUi } from "@/lib/ui-store";
 import { openFeedback } from "@/lib/feedback";
 import { MAIL_CHOICES, mailWith, openEmail, setMailWith } from "@/lib/email-with";
 import { askAboutVerse, sendAi, useAiChat } from "@/lib/ai-chat";
-import { useSettings, versionColor } from "@/lib/settings";
+import { getSettings, updateSettings, useSettings, versionColor } from "@/lib/settings";
 import { renderVerseImage, shareVerseImage } from "@/lib/verse-image";
 import { ChatIcon, CloseIcon, ClockIcon, CopyIcon, HeadphonesIcon, ImageIcon, LinkIcon, MailIcon, SparkIcon, StarIcon, UsersIcon } from "./icons";
 import { useGroups } from "@/lib/groups";
@@ -202,6 +206,32 @@ function MenuBody({
     [],
   );
 
+  // Simple mode: items that live in Advanced are shown with a tag; a tap explains (inline), and Switch opens that feature.
+  const [adv, setAdv] = useState<null | "words" | "compare">(null);
+  const [cmp, setCmp] = useState(false);
+  const shownVersion = getVersion(versions[0]);
+  // Other translations of this verse, in the reader's language: the work's defaults first, then the rest (up to 3).
+  const others = versionsForWork(r.work)
+    .filter((v) => v.id !== versions[0] && !!shownVersion && v.language === shownVersion.language)
+    .sort((a, b) => Number((DEFAULT_VERSIONS[r.work] ?? []).includes(b.id)) - Number((DEFAULT_VERSIONS[r.work] ?? []).includes(a.id)))
+    .slice(0, 3);
+  const toAdvanced = (then: () => void) => {
+    saveIfChanged();
+    closeVerseMenu();
+    setMode("advanced");
+    then();
+  };
+  const switchFor = (what: "words" | "compare") =>
+    toAdvanced(() => {
+      if (what === "words") return showInterlinear({ work: r.work, book: r.book, chapter: r.chapter, verse: r.verse });
+      // Compare: Advanced needs at least two saved versions to show columns (Simple never shortens the saved list).
+      const s = getSettings();
+      const saved = parseVersionParam(r.work, s.versions[r.work]?.join(","));
+      if ((saved.length ? saved : (DEFAULT_VERSIONS[r.work] ?? [])).length < 2)
+        updateSettings({ versions: { ...s.versions, [r.work]: [versions[0], ...others.slice(0, 2).map((v) => v.id)] } });
+      toast(`Advanced mode: ${reference} in several translations, side by side`, 5000);
+    });
+
   const pill = "flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 text-sm";
   return (
     <div className="flex max-h-[85dvh] flex-col desk:max-h-[80vh]">
@@ -334,6 +364,18 @@ function MenuBody({
           <button type="button" onClick={image} disabled={drawing} className={`${pill} border-line disabled:opacity-60`}>
             <ImageIcon width={18} height={18} /> {drawing ? "Drawing…" : "Picture"}
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              saveIfChanged();
+              closeVerseMenu();
+              openRelated({ work: r.work, book: r.book, chapter: r.chapter, verse: r.verse });
+            }}
+            className={`${pill} border-line`}
+            title="Verses close in meaning to this one, in this religion or others (found by an AI similarity model)"
+          >
+            <XrefIcon /> {SITE_SIDE === "library" ? "Related passages" : "Related verses"}
+          </button>
           {!simple && hasInterlinear(r.work, r.book) && (
             <button
               type="button"
@@ -368,6 +410,43 @@ function MenuBody({
             </button>
           )}
         </div>
+        {simple && (hasInterlinear(r.work, r.book) || others.length > 0) && (
+          <div className="space-y-2">
+            <div className="flex flex-wrap gap-2">
+              {others.length > 0 && (
+                <button
+                  type="button"
+                  aria-expanded={cmp}
+                  onClick={() => {
+                    setCmp((o) => !o);
+                    setAdv(null);
+                  }}
+                  className={`${pill} border-line`}
+                >
+                  Compare translations <AdvancedTag />
+                </button>
+              )}
+              {hasInterlinear(r.work, r.book) && (
+                <button
+                  type="button"
+                  aria-expanded={adv === "words"}
+                  onClick={() => {
+                    setAdv((a) => (a === "words" ? null : "words"));
+                    setCmp(false);
+                  }}
+                  className={`${pill} border-line`}
+                >
+                  <span className="w-[18px] text-center font-serif text-base leading-none" aria-hidden>
+                    א
+                  </span>{" "}
+                  Original words (Greek/Hebrew) <AdvancedTag />
+                </button>
+              )}
+            </div>
+            {cmp && <CompareHere r={r} list={others} onSideBySide={() => { setCmp(false); setAdv("compare"); }} />}
+            {adv && <AdvancedAsk onSwitch={() => switchFor(adv)} onCancel={() => setAdv(null)} />}
+          </div>
+        )}
 
         <label className="block space-y-1">
           <span className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-faint">
@@ -467,6 +546,43 @@ function MenuBody({
           Something wrong with this verse? Report it
         </button>
       </div>
+    </div>
+  );
+}
+
+/**
+ * "Compare translations" inside Simple's verse sheet: this verse in up to 3 other translations, no mode switch
+ * (the books come from the same cache the reader uses). "See side by side" is the Advanced way.
+ */
+function CompareHere({ r, list, onSideBySide }: { r: StudyRef & { verse: string }; list: { id: string; abbr: string; name: string; dir: "ltr" | "rtl"; language: string }[]; onSideBySide: () => void }) {
+  const [got, setGot] = useState<Record<string, string | null>>({});
+  const ids = list.map((v) => v.id).join(",");
+  useEffect(() => {
+    let live = true;
+    for (const id of ids.split(",").filter(Boolean))
+      fetchBook(r.work, id, r.book)
+        .then((b) => b.chapters[String(r.chapter)]?.verses.find((x) => x.v === r.verse)?.t ?? null)
+        .catch(() => null)
+        .then((t) => live && setGot((g) => ({ ...g, [id]: t })));
+    return () => {
+      live = false;
+    };
+  }, [ids, r.work, r.book, r.chapter, r.verse]);
+  const loaded = list.every((v) => v.id in got);
+  const have = list.filter((v) => got[v.id]);
+  return (
+    <div className="space-y-2 rounded-lg border border-line bg-raised/50 p-3 text-sm">
+      {!loaded && <p className="animate-pulse text-muted">Loading…</p>}
+      {have.map((v) => (
+        <p key={v.id} dir={v.dir} lang={v.language} className="font-serif leading-snug">
+          <span className="mr-1.5 font-sans text-xs font-semibold text-accent" title={v.name}>{v.abbr}</span>
+          {got[v.id]}
+        </p>
+      ))}
+      {loaded && !have.length && <p className="text-muted">This verse isn’t in the other translations.</p>}
+      <button type="button" onClick={onSideBySide} className="inline-flex min-h-9 items-center gap-2 text-sm font-medium text-accent hover:underline">
+        See side by side <AdvancedTag />
+      </button>
     </div>
   );
 }

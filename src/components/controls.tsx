@@ -32,6 +32,7 @@ import {
 import type { Version } from "@/lib/schema";
 import { CheckIcon, CloseIcon, ColumnsIcon, GripIcon, MoonIcon, PaletteIcon, PencilIcon, RowsIcon, SunIcon, WidthIcon } from "./icons";
 import { useReaderState } from "./use-reader-state";
+import { AdvancedAsk, AdvancedTag } from "./advanced-ask";
 import { openSettings, toast } from "@/lib/ui-store";
 import { LevelMarksControl } from "./reading-levels";
 import { sideOfWork } from "@/lib/side";
@@ -1236,7 +1237,26 @@ function OneVersionChooser() {
           {all.filter((v) => v.language === lang.code).map(row)}
         </section>
       ))}
-      <p className="px-2 pt-2 text-xs text-faint">Simple mode shows one version. Advanced mode puts several side by side.</p>
+      <SeveralVersionsRow />
+    </div>
+  );
+}
+
+/** Simple's picker is one-choice: a clear row (not a footnote) says where several translations live, and switches (UX study, Dec 15). */
+function SeveralVersionsRow() {
+  const [ask, setAsk] = useState(false);
+  return (
+    <div className="space-y-2 pt-2">
+      <button
+        type="button"
+        aria-expanded={ask}
+        onClick={() => setAsk((a) => !a)}
+        className="flex min-h-12 w-full items-center gap-2 rounded-lg border border-line px-3 text-left text-sm hover:bg-raised"
+      >
+        <span className="min-w-0 flex-1">Read several translations side by side</span>
+        <AdvancedTag />
+      </button>
+      {ask && <AdvancedAsk onSwitch={() => setMode("advanced")} onCancel={() => setAsk(false)} />}
     </div>
   );
 }

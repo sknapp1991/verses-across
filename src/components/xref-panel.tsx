@@ -19,6 +19,7 @@ import { updateSettings, useMediaQuery, useSettings, WIDE_QUERY } from "@/lib/se
 import { CloseIcon, SparkIcon } from "./icons";
 import { modeButtonClass } from "./highlight-mode";
 import { PanelHeader } from "./panel-header";
+import { setBackChip } from "@/lib/back-chip";
 
 type Hit = { work: string; book: string; chapter: number; v: string; score: number };
 
@@ -39,6 +40,16 @@ export function showXref(r: Sel) {
   const has = selected.some((x) => x.verse === r.verse);
   emit(has ? selected.filter((x) => x.verse !== r.verse) : [...selected, r].sort((a, b) => parseInt(a.verse, 10) - parseInt(b.verse, 10)));
 }
+/** "Related verses" in a verse's menu: turn the panel on and show this one verse's matches (not a tap-to-toggle). */
+export function openRelated(r: Sel) {
+  updateSettings({ xrefMode: true, wordMode: false, highlightMode: false });
+  selectXref(true);
+  emit([r]);
+}
+/**
+ * The match scores run 58–100 (median 71; about 1 in 12 is 80+). Plain words instead of a bare "70%".
+ */
+const closeness = (score: number) => (score >= 80 ? "Very close" : score >= 70 ? "Close match" : "Related");
 const useXrefSelection = () =>
   useSyncExternalStore(
     (l) => {
@@ -108,7 +119,7 @@ export function XrefToggle({ full = false, tile = false, onToggle }: { full?: bo
   );
 }
 
-const XrefIcon = () => (
+export const XrefIcon = () => (
   <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d="M7 4h4v6H7zM13 14h4v6h-4z" />
     <path d="M11 7h3a3 3 0 013 3v4M13 17h-3a3 3 0 01-3-3v-4" />
@@ -463,7 +474,7 @@ function XrefBody({ bookRef, versions, phone = false }: { bookRef: BookRef; vers
                       <p className="mb-1 rounded-md border-l-2 border-accent bg-raised px-2 py-0.5 text-xs font-medium text-ink">{s.name}</p>
                       <ul className="space-y-1.5">
                         {s.hits.map((h) => (
-                          <HitRow key={`${h.work}/${h.book}/${h.chapter}:${h.v}`} h={h} versions={h.work === bookRef.work ? versions : undefined} />
+                          <HitRow key={`${h.work}/${h.book}/${h.chapter}:${h.v}`} h={h} versions={h.work === bookRef.work ? versions : undefined} from={selectionLabel(sel)} />
                         ))}
                       </ul>
                       {moreButton(s.id, s.hits.length, s.total)}
@@ -474,7 +485,7 @@ function XrefBody({ bookRef, versions, phone = false }: { bookRef: BookRef; vers
                 <>
                   <ul className="space-y-1.5">
                     {g.hits.map((h) => (
-                      <HitRow key={`${h.work}/${h.book}/${h.chapter}:${h.v}`} h={h} versions={h.work === bookRef.work ? versions : undefined} />
+                      <HitRow key={`${h.work}/${h.book}/${h.chapter}:${h.v}`} h={h} versions={h.work === bookRef.work ? versions : undefined} from={selectionLabel(sel)} />
                     ))}
                   </ul>
                   {moreButton(g.religion.id, g.hits.length, g.total)}
@@ -494,24 +505,28 @@ function XrefBody({ bookRef, versions, phone = false }: { bookRef: BookRef; vers
         )}
         <p className="text-[11px] leading-snug text-faint">
           Matched by meaning of the English text (an AI similarity model), so it finds shared themes and wording — not agreement in
-          doctrine.
+          doctrine. “Very close”, “Close match” and “Related” say how near the meaning is.
         </p>
       </div>
     </div>
   );
 }
 
-function HitRow({ h, versions }: { h: Hit; versions?: string[] }) {
+function HitRow({ h, versions, from }: { h: Hit; versions?: string[]; from: string }) {
   const text = useVerseText(h);
   const ver = getVersion(DEFAULT_VERSIONS[h.work]?.[0] ?? "");
   return (
     <li className="rounded-lg border border-line bg-raised/50 px-2 py-1.5">
       <div className="flex items-baseline gap-2">
-        <Link href={readHref(h, versions, h.v)} scroll={false} className="font-medium text-accent underline decoration-accent/40 underline-offset-2">
+        <Link
+          href={readHref(h, versions, h.v)}
+          scroll={false}
+          onClick={() => from && setBackChip(from, `${h.work}/${h.book}/${h.chapter}`)}
+          className="font-medium text-accent underline decoration-accent/40 underline-offset-2">
           {label(h)}
         </Link>
-        <span className="ml-auto shrink-0 text-[10px] tabular-nums text-faint" title="How close in meaning (0–100)">
-          {h.score}%
+        <span className="ml-auto shrink-0 text-[11px] text-faint" title={`How close in meaning to the verse you tapped (${h.score} out of 100)`}>
+          {closeness(h.score)}
         </span>
       </div>
       <p className="mt-0.5 line-clamp-4 font-serif leading-snug text-muted" dir={ver?.dir}>

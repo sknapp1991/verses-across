@@ -64,11 +64,13 @@ export function TapModesButton() {
         aria-expanded={open}
         aria-label={`Tap a verse${name ? ` (${name} is on)` : ""}: highlight, words, cross references`}
         title="Tap a verse: Highlight, Words, Cross references"
-        className={`flex h-11 w-11 items-center justify-center rounded-lg border desk:h-9 desk:w-9 ${
+        className={`flex h-11 min-w-11 items-center justify-center gap-1 rounded-lg border px-2 desk:h-9 desk:w-9 desk:px-0 ${
           on ? "border-accent bg-accent-soft text-accent" : "border-line bg-raised text-muted hover:text-ink"
         }`}
       >
         {highlightMode ? <MarkerIcon /> : wordMode ? <WordsIcon /> : xrefMode ? <XrefIcon /> : <TapIcon />}
+        {/* a word beside the hand on a phone (UX study: the icon alone didn't say what it was); the computer's bar keeps the icon */}
+        <span className="text-xs font-medium desk:hidden">Tap</span>
       </button>
       {open &&
         // Drawn at page level: the pinned bar's blur would otherwise become the card's frame.
