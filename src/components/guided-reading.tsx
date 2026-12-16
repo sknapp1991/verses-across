@@ -183,7 +183,7 @@ export function ForYouTab({ onNavigate, onTab }: { onNavigate?: () => void; onTa
       {path && (
         <Card kind="A study path">
           <PathCard path={path.item} saved={saved} onNavigate={onNavigate} />
-          {path.outside && <p className="px-1 text-xs text-faint">Nothing here is only from the scriptures you chose, so this one reads across traditions.</p>}
+          {path.outside && <p className="px-1 text-xs text-faint">This path reads across traditions, beyond the scriptures you chose.</p>}
         </Card>
       )}
 

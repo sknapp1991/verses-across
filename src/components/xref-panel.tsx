@@ -304,8 +304,11 @@ function XrefBody({ bookRef, versions, phone = false, peek = false, onToggle }: 
         onChange={(e) => updateSettings({ xrefOtherSide: e.target.checked })}
         className="h-4 w-4 accent-[var(--accent)]"
       />
-      Include the {otherSide}
-      <span className="text-faint">{pageSide === "library" ? "(the world’s scriptures)" : "(classic books: fiction, poetry, drama…)"}</span>
+      {/* One text box, so a phone wraps it as a sentence instead of two side-by-side columns. */}
+      <span className="min-w-0">
+        Include the {otherSide}{" "}
+        <span className="text-faint">{pageSide === "library" ? "(the world’s scriptures)" : "(classic books: fiction, poetry, drama…)"}</span>
+      </span>
     </label>
   );
 
@@ -380,7 +383,19 @@ function XrefBody({ bookRef, versions, phone = false, peek = false, onToggle }: 
               <span className="min-w-0 flex-1 truncate text-muted">{lookingIn.length ? lookingIn.join(", ") : "nothing ticked"}</span>
               <span className="shrink-0 font-medium text-accent">Change</span>
             </button>
-          ) : (
+          ) : null}
+          {/* The reader's own tradition switched off (e.g. only Judaism ticked while reading Genesis): one tap to add
+              it back, so its closest verses (John 1 for "Let there be light") aren't silently missing. */}
+          {!lookOpen && own && !settings.xrefSame && (
+            <button
+              type="button"
+              onClick={() => updateSettings({ xrefSame: true })}
+              className="min-h-8 text-left text-muted underline-offset-2 hover:text-ink hover:underline"
+            >
+              {own.name} is off here · <span className="font-medium text-accent">Add {own.name}</span>
+            </button>
+          )}
+          {!lookOpen ? null : (
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <p className="font-semibold uppercase tracking-wide text-faint">Look in</p>
