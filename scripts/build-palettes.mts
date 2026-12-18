@@ -30,6 +30,8 @@ export { contrast };
 /** The ten tradition hues (palette.ts Hue), as OKLCH hue angles: spread round the wheel, slate a low-chroma blue-grey. */
 const HUES: Record<string, { h: number; chroma?: number }> = {
   // (Dec 15 retune toward a Wada-like family: hues nudged earthy, chroma lowered in each look's `hues.c`)
+  // These angles are the masters (source: Claude's Corner/palettes/CHOSEN-2026-12-15.md). Check any retune against this
+  // list and that file, not against the last change, so the colours don't drift a little at a time.
   wine: { h: 18 },
   blue: { h: 260 },
   green: { h: 158 },

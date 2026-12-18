@@ -26,7 +26,7 @@
    "chaos",
    "renewal"
   ],
-  "status": "review",
+  "status": "published",
   "date": "2026-12-18",
   "summary": "Water comes first and water comes last. Genesis's dark deep, Apsu and Tiamat, Egypt's Nu and the Rig Veda's question about the waters; the floods of Noah, Utnapishtim and Manu and the fish; the Red Sea, the Jordan and Jonah; baptism and other washings; living water from Eden to Revelation; and the Ganges coming down from heaven on Shiva's hair.",
   "aiNote": "Rough draft for review: drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture is quoted from the public-domain translations on this site (King James Version, Pickthall's Qur'an, Budge's Enuma Elish, Thompson's Epic of Gilgamesh, Griffith's Rig Veda and Ramayana, Bühler's Laws of Manu, Ganguli's Mahabharata, Wilson's Vishnu Purana, Renouf's Book of the Dead, Anderson's Prose Edda, Spence's Popol Vuh, Frazer's Apollodorus). The Shatapatha Brahmana, where the story of Manu and the fish first appears, is not on this site, so it is described and not quoted. Links drawn between traditions are the essay's reading, not claims that one borrowed from another.",
@@ -65,6 +65,7 @@
   "date": "2026-12-17",
   "summary": "The Matrix wears its religious names on its sleeve: a saviour called Neo, a woman called Trinity, a last human city called Zion, a ship called the Nebuchadnezzar. So the Bible connections below are readings, set beside the verses they echo, not a key to the film.",
   "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
+  "modified": "2026-12-17",
   "cover": {
    "src": "/article-img/pop-matrix/dark-glass-wiped-clear.webp",
    "alt": "An old smoky mirror with one patch wiped clear, showing a bright sunlit landscape through it.",
