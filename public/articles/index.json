@@ -1,5 +1,47 @@
 [
  {
+  "slug": "letters-as-numbers",
+  "title": "Letters as Numbers: Gematria, Abjad and the Sefer Yetzirah",
+  "spine": "Letters as Numbers",
+  "subtitle": "Hebrew gematria and the acrostic psalms, the Sefer Yetzirah's twenty-two letters, the Greek number of the beast, Arabic abjad and its chronograms, the disconnected letters of the Qur'an and Sanskrit's number-words: why so many traditions let a letter be a number, and what people did with it.",
+  "volume": 5,
+  "traditions": [
+   "Judaism",
+   "Christianity",
+   "Islam",
+   "Hinduism",
+   "Greek religion"
+  ],
+  "themes": [
+   "numbers",
+   "letters",
+   "gematria",
+   "creation",
+   "the number of the beast",
+   "chronograms",
+   "memory",
+   "play"
+  ],
+  "status": "review",
+  "date": "2026-12-21",
+  "summary": "For centuries the Hebrews, Greeks and Arabs had no separate digits: the alphabet was the number line, so every word had a sum. Rabbis read the sum of a word as a hint, the Sefer Yetzirah built the world from twenty-two letters and ten numbers, John gave a name as 666, a Pompeii lover wrote a girl's name as 545, Arabic and Persian poets hid dates in verses, and India's astronomers and musicians spoke in number-words. It was also always a game that can find anything, and the essay says so.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture is quoted from the public-domain translations on this site (King James Version, Taylor's Pirkei Avot, Westcott's Sefer Yetzirah, Pickthall's Qur'an, the Ante-Nicene Fathers). Texts that are not on this site, including the Pompeii graffito, the Talmud and the Sanskrit number systems, are described and not quoted. Links drawn between traditions are the essay's reading, not claims that one borrowed from another.",
+  "depths": {
+   "short": {
+    "words": 594,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2341,
+    "minutes": 12
+   },
+   "long": {
+    "words": 3870,
+    "minutes": 19
+   }
+  }
+ },
+ {
   "slug": "waters",
   "title": "The Waters: Deep, Flood and River",
   "spine": "The Waters",
@@ -106,7 +148,7 @@
   "date": "2026-12-16",
   "summary": "A tree joins the three levels of the world: roots in the dark below, a trunk in our middle world, branches in the sky. Eden's tree of life and Revelation's healing leaves, the Norse ash Yggdrasil, the tree of the Buddha's awakening, the Gita's tree with its roots above, the Kabbalistic tree of the sefirot, the Maya ceiba and the cross read as a tree.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture is quoted from the public-domain translations on this site (King James Version, Bellows's Poetic Edda, Anderson's Prose Edda, Besant's Bhagavad Gita, Max Müller's Upanishads, Griffith's Rig Veda, Spence's Popol Vuh, the Ante-Nicene Fathers) and from Bhikkhu Sujato's Udana. Links drawn between traditions are the essay's reading, not claims that one borrowed from another.",
-  "modified": "2026-12-16",
+  "modified": "2026-12-18",
   "cover": {
    "src": "/article-img/world-tree/edens-two-trees.webp",
    "alt": "Two great trees in a morning garden, one with golden fruit and one with red, a river flowing between them.",
@@ -158,7 +200,7 @@
   "date": "2026-12-14",
   "summary": "The snake bites, and the snake heals. Eden's crafty serpent, the bronze serpent Moses lifted up, the nagas who shelter the Buddha and carry the world, Apophis and Jormungandr in the deep, Quetzalcoatl the feathered serpent, the ouroboros and the healer's staff: why one animal stands for poison and cure, chaos and wisdom.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture is quoted from the public-domain translations on this site (King James Version, Pickthall's Qur'an, Besant's Bhagavad Gita, Renouf's Book of the Dead, Anderson's Prose Edda, Wilson's Vishnu Purana, Ganguli's Mahabharata, Spence's Popol Vuh, Thompson's Epic of Gilgamesh, Townsend's Aesop) and from Bhikkhu Sujato's Udana and Joshua Kulp's Mishnah. Links drawn between traditions are the essay's reading, not claims that one borrowed from another.",
-  "modified": "2026-12-14",
+  "modified": "2026-12-18",
   "cover": {
    "src": "/article-img/serpent/bronze-serpent-on-pole.webp",
    "alt": "A bronze serpent on a tall pole raised over a desert camp at sunset.",
@@ -240,7 +282,7 @@
   "date": "2026-12-11",
   "summary": "We see the world in pairs: light and dark, self and other. The contemplative traditions say duality is real but not ultimate. How Arabic grammar treats two as neither one nor many, three parables that see through surface opposites, the two ways of divine love, and practices for living rooted in the One.",
   "aiNote": "The Verses Across team's own essay, edited and fact-checked with AI. Scripture is quoted from the public-domain translations on this site (King James Version, Pickthall's Qur'an, Legge's Tao Te Ching).",
-  "modified": "2026-12-11",
+  "modified": "2026-12-18",
   "cover": {
    "src": "/article-img/beyond-the-binary/barzakh-two-seas.webp",
    "alt": "Two seas of different colours meeting beside a narrow strip of sand, their waters touching but not mixing.",
@@ -311,7 +353,7 @@
   "date": "2026-12-09",
   "summary": "Genesis tells of one choice: the fruit of knowledge, then exile. What if Adam and Eve had eaten only from the tree of life? Or from life first, then knowledge? Or knowledge first, and life afterward? Three thought experiments, with parables.",
   "aiNote": "The Verses Across team's own essay, edited and fact-checked with AI. The three scenarios, proverbs and parables are the essay's own imaginative reflections, not traditional texts. Scripture is quoted from the King James Version on this site.",
-  "modified": "2026-12-09",
+  "modified": "2026-12-18",
   "cover": {
    "src": "/article-img/eden-what-if/three-paths-tree.webp",
    "alt": "One great tree dividing into three branches: a still golden garden, a dark storm, and a branch in blossom and fruit at dawn",
@@ -351,7 +393,7 @@
   "date": "2026-12-07",
   "summary": "We treat time as a commodity on a clock. The Astronomical Book of Enoch, the old base-12 and base-60 numbers, the patterns of 3, 7 and 12, music, and the evening-first day of Genesis all point to time as something living, and to ways of getting that rhythm back.",
   "aiNote": "The Verses Across team's own essay, edited and fact-checked with AI. 1 Enoch is quoted from R. H. Charles's public-domain translation on this site, and the Bible from the King James Version. The number symbolism is the essay's own reflection, not a scientific claim.",
-  "modified": "2026-12-09",
+  "modified": "2026-12-18",
   "cover": {
    "src": "/article-img/sanctity-of-rhythm/gates-of-the-sun.webp",
    "alt": "A row of great stone gateways on the horizon with the sun rising through one of them.",
@@ -390,7 +432,7 @@
   "date": "2026-12-05",
   "summary": "In 1 Enoch 8 fallen angels teach humanity metalwork, cosmetics, herb-lore and star-lore, and the world is corrupted. Read as an allegory of human ages, from the forge to the algorithm, with parallels from Greece, Mesopotamia, Genesis and India.",
   "aiNote": "The Verses Across team's own essay, edited and fact-checked with AI. 1 Enoch is quoted from R. H. Charles's public-domain translation on this site, and Genesis from the King James Version. The Watcher-to-age mapping is the essay's interpretation, not the text's.",
-  "modified": "2026-12-09",
+  "modified": "2026-12-18",
   "cover": {
    "src": "/article-img/enoch-8/watchers-workbench.webp",
    "alt": "An ancient forge-lit workbench with bronze blades, gemstones, dried herbs and a star-marked clay tablet.",
