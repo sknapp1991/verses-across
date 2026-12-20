@@ -38,10 +38,10 @@ check("Ethiopian add-on: church writings beyond the canon, Early writings not sh
 check("Ethiopian writings hold the Sinodos to Kebra Nagast", view(offOf("orthodox")).find((c) => c.id === "ethiopian-writings")!.items.length, 12);
 // the apocrypha add-on alone (Deuterocanon and Ethiopian off)
 const apoc = view(["christianity:deuterocanon", "christianity:ethiopian", "christianity:writings"]);
-check("Apocrypha add-on: biblical apocrypha Between, Thomas and Pistis Sophia in Early writings", [between(apoc)?.length, ids(apoc), apoc.find((c) => c.id === "early-writings")?.items.map((i) => i.id)], [15, ["ot", "between", "nt", "early-writings"], ["gth", "pistis-sophia"]]);
+check("Apocrypha add-on: biblical apocrypha Between, Thomas and Pistis Sophia in Early writings", [between(apoc)?.length, ids(apoc), apoc.find((c) => c.id === "early-writings")?.items.map((i) => i.id)], [16, ["ot", "between", "nt", "early-writings"], ["gth", "pistis-sophia"]]);
 check("Apocrypha add-on: 1 Enoch is Between, Thomas is not", [between(apoc)?.includes("1 Enoch"), between(apoc)?.includes("Gospel of Thomas")], [true, false]);
 const all = view([]);
-check("Everything: Between is the full union, each book once", [between(all)?.length, new Set(between(all)).size], [19, 19]);
+check("Everything: Between is the full union, each book once", [between(all)?.length, new Set(between(all)).size], [20, 20]);
 check("Everything: layers in order", layerGroups("christianity", all).map((g) => [g.layer, g.cols.map((c) => c.id)]), [
   ["scripture", ["ot", "between", "nt"]],
   ["beyond", ["ethiopian-writings", "early-writings"]],
@@ -58,7 +58,7 @@ check("Protestant reading 1 Enoch: Between keeps it", between(holdsEnoch)?.inclu
 const holdsThomas = view(offOf("protestant"), { work: "thomas", book: "gth" });
 check("Protestant reading Thomas: Early writings only", [between(holdsThomas), ids(holdsThomas)], [undefined, ["ot", "nt", "early-writings"]]);
 check("reading Genesis (also on the Catholic shelf) adds nothing", ids(view(offOf("protestant"), { work: "bible", book: "gen" })), ["ot", "nt"]);
-check("Show all keeps every group", between(view(offOf("protestant"), null, true))?.length, 19);
+check("Show all keeps every group", between(view(offOf("protestant"), null, true))?.length, 20);
 check("items keep their real ids", all.find((c) => c.id === "between")!.items.find((i) => i.name === "Tobit")!.id, "tob");
 check("no Testaments, no view", christianityShelves([{ id: "x", name: "x", items: [] }], [], null), null);
 

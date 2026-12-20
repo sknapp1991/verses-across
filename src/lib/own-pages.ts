@@ -77,6 +77,7 @@ export const BOOK_NAMES: readonly { work: string; book: string; names: readonly 
   { work: "dhammapada", book: "dhp", names: ["Dhammapada"] },
   { work: "enoch", book: "1en", names: ["Book of Enoch", "1 Enoch", "First Book of Enoch", "Ethiopic Book of Enoch"] },
   { work: "jubilees", book: "jub", names: ["Book of Jubilees", "Jubilees"] },
+  { work: "enoch2", book: "2en", names: ["2 Enoch", "Second Book of Enoch", "Slavonic Enoch", "Book of the Secrets of Enoch", "Secrets of Enoch"] },
   { work: "thomas", book: "gth", names: ["Gospel of Thomas"] },
   { work: "kebra-nagast", book: "kebra-nagast", names: ["Kebra Nagast"] },
   { work: "sepher-yetzirah", book: "sepher-yetzirah", names: ["Sefer Yetzirah", "Sepher Yetzirah"] },

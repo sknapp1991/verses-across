@@ -24,7 +24,7 @@ const key = (i: { work?: string; id: string }) => `${i.work}/${i.id}`;
 /** The Deuterocanon the Catholic Old Testament adds (Susanna and Bel are Daniel 13-14 there). */
 const DEUTERO = ["bible/tob", "bible/jdt", "bible/wis", "bible/sir", "bible/bar", "bible/sus", "bible/bel", "bible/1ma", "bible/2ma"];
 /** Between's order: the Deuterocanon, then the Orthodox extras, then Enoch, Jubilees and the Meqabyan. */
-const ORDER = [...DEUTERO, "bible/1es", "bible/2es", "bible/man", "bible/3ma", "bible/4ma", "enoch/1en", "jubilees/jub", "meqabyan/1mq", "meqabyan/2mq", "meqabyan/3mq"];
+const ORDER = [...DEUTERO, "bible/1es", "bible/2es", "bible/man", "bible/3ma", "bible/4ma", "enoch/1en", "enoch2/2en", "jubilees/jub", "meqabyan/1mq", "meqabyan/2mq", "meqabyan/3mq"];
 /** On the Apocrypha shelf but not between-the-testaments books. */
 const EARLY = ["thomas/gth", "pistis-sophia/pistis-sophia"];
 const NAMES: Record<string, string> = { "bible/sus": "Susanna", "bible/bel": "Bel and the Dragon" };

@@ -13,6 +13,7 @@
     { "id": "enoch", "name": "1 Enoch", "versification": "enoch" },
     { "id": "thomas", "name": "Gospel of Thomas", "versification": "thomas" },
     { "id": "jubilees", "name": "Jubilees", "versification": "jubilees" },
+    { "id": "enoch2", "name": "2 Enoch", "versification": "enoch2" },
     { "id": "testament-of-our-lord", "name": "Testament of Our Lord", "versification": "testament-of-our-lord" },
     { "id": "epistle-apostles", "name": "Epistle of the Apostles", "versification": "epistle-apostles" },
     { "id": "meqabyan", "name": "Meqabyan", "versification": "meqabyan" },
@@ -697,6 +698,24 @@
       "sourceUrl": "https://sacred-texts.com/bib/jub/index.htm",
       "licensed": false,
       "versification": "jubilees"
+    },
+    {
+      "id": "platt",
+      "work": "enoch2",
+      "abbr": "Platt",
+      "name": "The Book of the Secrets of Enoch (The Forgotten Books of Eden)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1926,
+      "yearNote": "the English of the Slavonic text as reprinted in The Forgotten Books of Eden, ed. Rutherford H. Platt, Jr. (1926)",
+      "translator": "from the Slavonic (as printed by Rutherford H. Platt, Jr.)",
+      "license": "Public Domain",
+      "licenseNote": "The book's 68 chapters and verse numbers as printed (chapter 48 has no verse 2); its one-line chapter summaries, where it prints one, are the chapter titles. Platt's introduction, reading note and two footnotes are left out; three plain slips are corrected (1:10, 41:2, 48:1).",
+      "attribution": "The Book of the Secrets of Enoch, from The Forgotten Books of Eden, edited by Rutherford H. Platt, Jr. (1926), public domain in the US; transcription from the Internet Sacred Text Archive.",
+      "sourceUrl": "https://sacred-texts.com/bib/fbe/index.htm",
+      "licensed": false,
+      "versification": "enoch2"
     },
     {
       "id": "cooper-maclean",
@@ -3540,6 +3559,7 @@
             { "id": "3ma", "name": "3 Maccabees", "work": "bible", "chapters": 7, "note": "A Jewish story, usually dated 1st century BCE and not about the Maccabees: Egypt's King Ptolemy IV tries to have the Jews trampled by drunken elephants. In Orthodox Bibles." },
             { "id": "4ma", "name": "4 Maccabees", "work": "bible", "chapters": 18, "note": "A Jewish philosophical speech in Greek, usually dated 1st century CE: reason masters the passions, shown by Eleazar, seven brothers and their mother. Appendix of the Greek Orthodox Bible." },
             { "id": "1en", "name": "1 Enoch", "work": "enoch", "chapters": 108, "note": "Jewish visions in Enoch's name, usually dated 3rd century BCE-1st century CE, complete only in Ge'ez: fallen angels, heavenly journeys, the Son of Man. In the Ethiopian and Eritrean Orthodox Bible." },
+            { "id": "2en", "name": "2 Enoch", "work": "enoch2", "chapters": 68, "note": "Slavonic Enoch, date debated (often 1st century CE, some say later), complete only in Old Church Slavonic: Enoch's journey through the ten heavens, God's own account of creation, and Enoch's teaching to his sons. Not in any church's Bible." },
             { "id": "gth", "name": "Gospel of Thomas", "work": "thomas", "chapters": 1, "chapterName": "Gospel of Thomas", "note": "114 sayings attributed to Jesus, usually dated 1st-2nd century; the full Coptic text was found at Nag Hammadi, Egypt, in 1945. Not in any church's Bible." },
             { "id": "pistis-sophia", "name": "Pistis Sophia", "work": "pistis-sophia", "chapters": 5, "chapterName": "Pistis Sophia, Document", "note": "A Gnostic dialogue in Coptic, usually dated 3rd century: the risen Jesus, questioned mostly by Mary Magdalene, tells of Pistis Sophia's fall and rescue. Not in any church's Bible." }
           ]

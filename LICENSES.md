@@ -784,6 +784,15 @@ From Project Gutenberg (read from its mirror).
   chapter 1's note and the colophon closes chapter 117. His preface, introduction, plates,
   footnote marks (the pages carry no footnote text), index and list of Bible passages are left out.
 
+## 2 Enoch (added Dec 20 2026, `scripts/import-enoch2.ts`)
+
+- **The Book of the Secrets of Enoch (2 Enoch)** — from The Forgotten Books of Eden, edited by Rutherford H. Platt, Jr.
+  (1926); public domain in the US (published before 1929); transcription from the Internet Sacred Text Archive
+  (bib/fbe, pages fbe108-fbe175), one text, as its terms ask. The book's 68 chapters and verse numbers as printed (chapter 48 has no verse 2);
+  its one-line chapter summaries, where it prints one, are the chapter titles. Left out: Platt's introduction, his reading note above
+  chapter I, his two footnotes and the page numbers. Three plain slips are corrected (1:10 "do mot", 41:2 and 48:1 stray commas). (An import of Morfill and Charles's own 1896 edition from the
+  Internet Archive OCR was tried first and was too rough to publish.)
+
 ## The Lotus Sutra, complete (Kern) (added Dec 8 2026, `scripts/import-world.ts lotusKern`)
 
 - **Saddharma-Pundarîka or the Lotus of the True Law** — translated from the Sanskrit by H. Kern, Sacred Books of the
