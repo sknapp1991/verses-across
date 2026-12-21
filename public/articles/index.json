@@ -1,5 +1,48 @@
 [
  {
+  "slug": "fasting",
+  "title": "Fasting: Yom Kippur, Lent, Ramadan and the Middle Way",
+  "spine": "Fasting",
+  "subtitle": "Yom Kippur's day of affliction and Isaiah's question, the forty days of Moses, Elijah and Jesus, Lent and the Orthodox year, Ramadan, al-Ghazali's three grades, Ekadashi and the Jain fast, and the Buddha's turn away from starving: why so many traditions go without, and what each says it is for.",
+  "volume": 8,
+  "traditions": [
+   "Judaism",
+   "Christianity",
+   "Islam",
+   "Hinduism",
+   "Jainism",
+   "Buddhism"
+  ],
+  "themes": [
+   "fasting",
+   "repentance",
+   "mourning",
+   "humility",
+   "the middle way",
+   "charity",
+   "ritual",
+   "the heart"
+  ],
+  "status": "review",
+  "date": "2026-12-23",
+  "summary": "People have gone without food to mourn, to repent, to ask and to prepare. The Torah tells Israel to afflict their souls on the Day of Atonement and Isaiah asks what the fast is for; Jesus fasts forty days and says to do it in secret; Muslims fast from dawn to sunset through Ramadan; al-Ghazali counts three grades, down to the fast of the heart; Hindus keep Ekadashi, Jains rank fasting first among austerities, and the Buddha gave up starving himself for a plain meal of rice and porridge. The essay sets them side by side and asks what each hunger is for.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture is quoted from the public-domain translations on this site (King James Version, the Ante-Nicene Fathers' Didache, Pickthall's Qur'an, Field's Alchemy of Happiness, Besant's Bhagavad Gita, Jacobi's Uttaradhyayana) and from Bhikkhu Sujato's Majjhima Nikaya and Dhammapada. Al-Ghazali's Revival of the Religious Sciences, the Ekadashi rules, the Jain practice of sallekhana, the rabbinic rules for Yom Kippur, Lent and Orthodox fasting, and Gandhi's fasts are described and not quoted, because those texts are not on this site or their English translations are modern. Links drawn between traditions are the essay's reading, not claims that one borrowed from another.",
+  "depths": {
+   "short": {
+    "words": 559,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2800,
+    "minutes": 14
+   },
+   "long": {
+    "words": 4571,
+    "minutes": 23
+   }
+  }
+ },
+ {
   "slug": "letters-as-numbers",
   "title": "Letters as Numbers: Gematria, Abjad and the Sefer Yetzirah",
   "spine": "Letters as Numbers",
@@ -26,6 +69,7 @@
   "date": "2026-12-21",
   "summary": "For centuries the Hebrews, Greeks and Arabs had no separate digits: the alphabet was the number line, so every word had a sum. Rabbis read the sum of a word as a hint, the Sefer Yetzirah built the world from twenty-two letters and ten numbers, John gave a name as 666, a Pompeii lover wrote a girl's name as 545, Arabic and Persian poets hid dates in verses, and India's astronomers and musicians spoke in number-words. It was also always a game that can find anything, and the essay says so.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture is quoted from the public-domain translations on this site (King James Version, Taylor's Pirkei Avot, Westcott's Sefer Yetzirah, Pickthall's Qur'an, the Ante-Nicene Fathers). Texts that are not on this site, including the Pompeii graffito, the Talmud and the Sanskrit number systems, are described and not quoted. Links drawn between traditions are the essay's reading, not claims that one borrowed from another.",
+  "modified": "2026-12-21",
   "depths": {
    "short": {
     "words": 594,
