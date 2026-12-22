@@ -167,7 +167,10 @@ const W: Work[] = [
     books: [
       { id: "works-days", name: "Works and Days", from: /^HESIOD’S WORKS AND DAYS\s*$/m, to: /^THE THEOGONY\s*$/m, head: /^HESIOD’S WORKS AND DAYS\s*$/m },
       { id: "theogony", name: "Theogony", from: /^THE THEOGONY\s*$/m, to: /^THE CATALOGUES OF WOMEN/m, head: /^THE THEOGONY\s*$/m },
-      { id: "homeric-hymns", name: "The Homeric Hymns", from: /^THE HOMERIC HYMNS\s*$/m, to: /^(HOMERICA|THE BATTLE OF FROGS)/m, head: /^([IVXL]+)\. (TO [^\n]+?)(?:\s+\d+)?\s*$/m, minLen: 80 },
+      { id: "homeric-hymns", name: "The Homeric Hymns", from: /^THE HOMERIC HYMNS\s*$/m, to: /^HOMER’S EPIGRAMS/m, head: /^([IVXL]+)\. (TO [^\n]+?)(?:\s+\d+)?\s*$/m, minLen: 80 },
+      // What follows the hymns in the source: the Epigrams, then the Epic Cycle's fragments, one chapter per poem.
+      { id: "homers-epigrams", name: "Homer’s Epigrams", from: /^HOMER’S EPIGRAMS\s*$/m, to: /^FRAGMENTS OF THE EPIC CYCLE\s*$/m, head: /^HOMER’S EPIGRAMS\s*$/m },
+      { id: "epic-cycle", name: "Fragments of the Epic Cycle", from: /^FRAGMENTS OF THE EPIC CYCLE\s*$/m, to: /^HOMERICA\s*$/m, head: /^()(THE [A-Z ]+?)\s*$/m, minLen: 80 },
     ],
   },
   { work: "aeneid", version: "dryden", gid: 228, books: [{ head: /^\s*BOOK ([IVXL]+)\s*$/m, label: "Book" }] },

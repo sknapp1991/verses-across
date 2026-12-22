@@ -28,6 +28,18 @@
   "chapters": 33
  },
  {
+  "work": "hesiod",
+  "id": "homers-epigrams",
+  "name": "Homer’s Epigrams",
+  "chapters": 1
+ },
+ {
+  "work": "hesiod",
+  "id": "epic-cycle",
+  "name": "Fragments of the Epic Cycle",
+  "chapters": 10
+ },
+ {
   "work": "aeneid",
   "id": "aeneid",
   "chapters": 12

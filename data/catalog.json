@@ -4719,7 +4719,9 @@
           "items": [
             { "id": "theogony", "name": "Theogony", "work": "hesiod", "chapters": 1, "chapterName": "Theogony" },
             { "id": "works-days", "name": "Works and Days", "work": "hesiod", "chapters": 1, "chapterName": "Works and Days" },
-            { "id": "homeric-hymns", "name": "The Homeric Hymns", "work": "hesiod", "chapters": 33, "chapterName": "Homeric Hymn" }
+            { "id": "homeric-hymns", "name": "The Homeric Hymns", "work": "hesiod", "chapters": 33, "chapterName": "Homeric Hymn" },
+            { "id": "homers-epigrams", "name": "Homer’s Epigrams", "work": "hesiod", "chapters": 1, "chapterName": "Homer’s Epigrams" },
+            { "id": "epic-cycle", "name": "Fragments of the Epic Cycle", "work": "hesiod", "chapters": 10, "chapterName": "Epic Cycle" }
           ]
         },
         {
