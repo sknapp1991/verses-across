@@ -1,0 +1,13 @@
+{
+ "slug": "tradition-islam",
+ "title": "Islam: A Doorway",
+ "spine": "Islam",
+ "subtitle": "The oneness of God, the prophets and Muhammad, the articles of faith and the Five Pillars, the Qur'an and hadith, Sufism and the Sunni, Shia and Ibadi branches, with links into the library.",
+ "volume": 9,
+ "traditions": ["Islam"],
+ "themes": ["one God", "surrender", "prophets", "mercy", "the Five Pillars", "the Qur'an", "intention", "Sufism"],
+ "status": "review",
+ "date": "2027-01-01",
+ "summary": "Islam means surrender to the one God. Muslims hold the Qur'an to be God's word, follow the example of the Prophet Muhammad and live by five pillars: testimony, prayer, alms, fasting and pilgrimage. This page describes Islam from its own books and says where to start reading.",
+ "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations come from the translations on this site: Pickthall's Qur'an, Redhouse's Masnavi and, for hadith, the site's own AI translation from the Arabic (marked where quoted; compare with a scholarly translation). Commentary, Islamic law, Shia hadith collections, Sufi practice and the branches of Islam are described and not quoted."
+}

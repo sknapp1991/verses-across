@@ -14,6 +14,7 @@
     { "id": "thomas", "name": "Gospel of Thomas", "versification": "thomas" },
     { "id": "jubilees", "name": "Jubilees", "versification": "jubilees" },
     { "id": "enoch2", "name": "2 Enoch", "versification": "enoch2" },
+    { "id": "enoch3", "name": "3 Enoch", "versification": "enoch3" },
     { "id": "testament-of-our-lord", "name": "Testament of Our Lord", "versification": "testament-of-our-lord" },
     { "id": "epistle-apostles", "name": "Epistle of the Apostles", "versification": "epistle-apostles" },
     { "id": "meqabyan", "name": "Meqabyan", "versification": "meqabyan" },
@@ -716,6 +717,24 @@
       "sourceUrl": "https://sacred-texts.com/bib/fbe/index.htm",
       "licensed": false,
       "versification": "enoch2"
+    },
+    {
+      "id": "odeberg",
+      "work": "enoch3",
+      "abbr": "Odeberg",
+      "name": "3 Enoch or the Hebrew Book of Enoch",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1928,
+      "yearNote": "Hugo Odeberg's English translation from the Hebrew (Cambridge University Press, 1928)",
+      "translator": "Hugo Odeberg",
+      "license": "Public Domain",
+      "licenseNote": "Odeberg's translation only: chapters 1-48 with his verse numbers; his chapter 48 comes in four parts (A-D), here chapters 48-51. Where he prints manuscript readings side by side, the column of manuscript A is kept. Left out: his introduction, commentary, notes, the Hebrew text, the indexes, chapter titles and the parallel additions XV B, XXII B and XXII C. Read from the Internet Archive scan and corrected by hand against the page images.",
+      "attribution": "3 Enoch or the Hebrew Book of Enoch, translated by Hugo Odeberg (Cambridge University Press, 1928), public domain in the US; Internet Archive scan 3enochorhebrewbo00unse.",
+      "sourceUrl": "https://archive.org/details/3enochorhebrewbo00unse",
+      "licensed": false,
+      "versification": "enoch3"
     },
     {
       "id": "cooper-maclean",
@@ -3560,6 +3579,7 @@
             { "id": "4ma", "name": "4 Maccabees", "work": "bible", "chapters": 18, "note": "A Jewish philosophical speech in Greek, usually dated 1st century CE: reason masters the passions, shown by Eleazar, seven brothers and their mother. Appendix of the Greek Orthodox Bible." },
             { "id": "1en", "name": "1 Enoch", "work": "enoch", "chapters": 108, "note": "Jewish visions in Enoch's name, usually dated 3rd century BCE-1st century CE, complete only in Ge'ez: fallen angels, heavenly journeys, the Son of Man. In the Ethiopian and Eritrean Orthodox Bible." },
             { "id": "2en", "name": "2 Enoch", "work": "enoch2", "chapters": 68, "note": "Slavonic Enoch, date debated (often 1st century CE, some say later), complete only in Old Church Slavonic: Enoch's journey through the ten heavens, God's own account of creation, and Enoch's teaching to his sons. Not in any church's Bible." },
+            { "id": "3en", "name": "3 Enoch", "work": "enoch3", "chapters": 51, "note": "The Hebrew Enoch or Sefer Hekhalot, a Jewish mystical work of the Hekhalot literature, date debated (Odeberg argued for the 3rd century CE; most scholars now place it around the 5th to 6th century or later): Rabbi Ishmael ascends to heaven and meets Metatron, who was once Enoch, and is shown the angels, the throne and the curtain before God. Not in any Bible." },
             { "id": "gth", "name": "Gospel of Thomas", "work": "thomas", "chapters": 1, "chapterName": "Gospel of Thomas", "note": "114 sayings attributed to Jesus, usually dated 1st-2nd century; the full Coptic text was found at Nag Hammadi, Egypt, in 1945. Not in any church's Bible." },
             { "id": "pistis-sophia", "name": "Pistis Sophia", "work": "pistis-sophia", "chapters": 5, "chapterName": "Pistis Sophia, Document", "note": "A Gnostic dialogue in Coptic, usually dated 3rd century: the risen Jesus, questioned mostly by Mary Magdalene, tells of Pistis Sophia's fall and rescue. Not in any church's Bible." }
           ]

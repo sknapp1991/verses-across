@@ -39,7 +39,7 @@ async function main() {
       // The sutra is its first paragraph (until a blank line); the commentary follows.
       const para = [m[2]];
       for (let k = i + 1; k < end && lines[k].trim(); k++) para.push(lines[k].trim());
-      verses.push({ v: String(expect), t: para.join(" ").replace(/\s+/g, " ").trim() });
+      verses.push({ v: String(expect), t: para.join(" ").replace(/\s+/g, " ").trim().replace("nom injury", "non-injury") }); // 2.30: Gutenberg typo
       expect++;
     }
     const chapter = chapterSchema.parse({ work: "yoga-sutras", version: "johnston", book: "ys", chapter: b + 1, verses });

@@ -83,6 +83,7 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   thomas: ["mattison"],
   jubilees: ["charles-jub"],
   enoch2: ["platt"],
+  enoch3: ["odeberg"],
   "testament-of-our-lord": ["cooper-maclean"],
   "epistle-apostles": ["james-epap"],
   meqabyan: ["ai-meq", "geez-meq"],

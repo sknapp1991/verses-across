@@ -793,6 +793,16 @@ From Project Gutenberg (read from its mirror).
   chapter I, his two footnotes and the page numbers. Three plain slips are corrected (1:10 "do mot", 41:2 and 48:1 stray commas). (An import of Morfill and Charles's own 1896 edition from the
   Internet Archive OCR was tried first and was too rough to publish.)
 
+## 3 Enoch (added Dec 2026, `scripts/import-enoch23.ts`)
+
+- **3 Enoch or the Hebrew Book of Enoch** — translated by Hugo Odeberg (Cambridge University Press, 1928); public domain
+  in the US (published before 1929). Internet Archive scan `3enochorhebrewbo00unse`. Odeberg's English translation only:
+  chapters 1-48 with his verse numbers; his chapter 48 comes in four parts (A-D), here chapters 48-51. Where he prints
+  manuscript readings side by side, the column of manuscript A is kept. The OCR was too rough to use as it came, so the
+  script holds a reading corrected by hand from two OCR copies and the page images. Left out: his introduction,
+  commentary and critical notes, the Hebrew text, the indexes, chapter titles and the parallel additions XV B, XXII B
+  and XXII C.
+
 ## The Lotus Sutra, complete (Kern) (added Dec 8 2026, `scripts/import-world.ts lotusKern`)
 
 - **Saddharma-Pundarîka or the Lotus of the True Law** — translated from the Sanskrit by H. Kern, Sacred Books of the
