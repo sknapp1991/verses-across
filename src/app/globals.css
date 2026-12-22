@@ -1606,3 +1606,6 @@ html[data-tabbar-hidden] .bt-bar {
 .dw-settle { transform-origin: 80px 24px; transform-box: view-box; transform: rotate(-9deg); animation: dw-settle 2.6s ease-in-out 0.9s forwards; }
 @keyframes dw-settle { 40% { transform: rotate(5deg); } 70% { transform: rotate(-2deg); } 100% { transform: rotate(0deg); } }
 @media (prefers-reduced-motion: reduce) { .dw-settle { animation: none; transform: none; } }
+.dw-ripple { transform-box: fill-box; transform-origin: center; transform: scale(0.05); opacity: 0; animation: dw-ripple 3.9s ease-out infinite; }
+@keyframes dw-ripple { 0% { transform: scale(0.05); opacity: 0.9; } 100% { transform: scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .dw-ripple { animation: none; transform: scale(0.6); opacity: 0.5; } }

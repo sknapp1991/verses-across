@@ -420,7 +420,94 @@ function Lotus() {
   );
 }
 
+/** African & Diaspora: Sankofa, the Akan heart-shaped sign, drawn in one line. */
+function Sankofa() {
+  return (
+    <Frame caption="Sankofa, one of the Adinkra signs of the Akan of Ghana. Its name is often explained as “go back and fetch it”: return for what was left behind, and carry it forward.">
+      <svg viewBox="0 0 100 100" className="h-full" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+        <path d="M50,86 C20,64 14,40 26,28 C36,18 48,26 50,36 C52,26 64,18 74,28 C86,40 80,64 50,86 Z" className="dw-line dw-wave" />
+        <path d="M26,28 C22,40 34,48 42,42 M74,28 C78,40 66,48 58,42" className="dw-line" style={{ animationDelay: "1.6s" }} />
+        <path d="M44,86 L50,96 L56,86" className="dw-line" style={{ animationDelay: "2s" }} />
+      </svg>
+    </Frame>
+  );
+}
+
+/** Indigenous: the Pleiades appear, one star at a time. */
+function Pleiades() {
+  const stars: [number, number, number][] = [
+    [30, 40, 3.2], [52, 30, 3.6], [70, 44, 3], [44, 54, 2.8], [62, 62, 2.6], [84, 34, 2.4], [38, 70, 2.2],
+  ];
+  return (
+    <Frame caption="The Pleiades. Peoples on every inhabited continent tell stories about this small cluster of stars, from the Māori, whose new year comes with Matariki’s rising, to Aboriginal Australian peoples and the nations of the Americas, each in its own way.">
+      <svg viewBox="0 0 110 100" className="h-full" fill="currentColor">
+        {stars.map(([x, y, r], i) => (
+          <circle key={i} cx={x} cy={y} r={r} className="dw-letter" style={{ animationDelay: `${0.4 + i * 0.4}s` }} />
+        ))}
+      </svg>
+    </Frame>
+  );
+}
+
+/** Philosophy & Secular: Socrates' sentence, one word at a time. */
+function Examined() {
+  const words = "the unexamined life is not worth living".split(" ");
+  return (
+    <Frame
+      caption={
+        <>
+          Socrates at his trial, in Plato’s Apology (
+          <Link href="/read/plato-dialogues/apology/1#v68" className={a}>
+            Benjamin Jowett’s translation
+          </Link>
+          ).
+        </>
+      }
+    >
+      <p className="max-w-md text-center font-serif text-2xl italic leading-snug text-ink">
+        “
+        {words.map((w, i) => (
+          <span key={i} className="dw-letter" style={{ animationDelay: `${0.3 + i * 0.3}s` }}>
+            {w}{i < words.length - 1 ? " " : ""}
+          </span>
+        ))}
+        ”
+      </p>
+    </Frame>
+  );
+}
+
+/** Psychology: rings spreading outward from a single point. */
+function Ripples() {
+  return (
+    <Frame
+      caption={
+        <>
+          William James defined religion, for his lectures, as “the feelings, acts, and experiences of individual men in
+          their solitude, so far as they apprehend themselves to stand in relation to whatever they may consider the
+          divine” (
+          <Link href="/read/varieties/varieties/2#v13" className={a}>
+            The Varieties of Religious Experience
+          </Link>
+          ).
+        </>
+      }
+    >
+      <svg viewBox="-50 -50 100 100" className="h-full" fill="none" stroke="currentColor" strokeWidth="1.2">
+        <circle r="3" fill="currentColor" stroke="none" />
+        {[0, 1, 2].map((i) => (
+          <circle key={i} r="44" className="dw-ripple" style={{ animationDelay: `${i * 1.3}s` }} />
+        ))}
+      </svg>
+    </Frame>
+  );
+}
+
 const TOUCHES: Record<string, () => ReactNode> = {
+  "tradition-african-diaspora": Sankofa,
+  "tradition-indigenous": Pleiades,
+  "tradition-philosophy-secular": Examined,
+  "tradition-psychology": Ripples,
   "tradition-greek-roman": Gnothi,
   "tradition-european": Futhark,
   "tradition-egypt-near-east": Scales,
