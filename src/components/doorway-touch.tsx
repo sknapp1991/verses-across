@@ -321,7 +321,110 @@ function Nine() {
   );
 }
 
+/** Greek & Roman: the Delphic saying, cut letter by letter. */
+function Gnothi() {
+  const letters = "ΓΝΩΘΙ ΣΑΥΤΟΝ".split("");
+  return (
+    <Frame caption={<><span lang="el">ΓΝΩΘΙ ΣΑΥΤΟΝ</span>, “know yourself”: one of the sayings ancient writers say was inscribed at Apollo’s temple at Delphi.</>}>
+      <div lang="el" className="font-serif text-3xl tracking-[0.3em] sm:text-4xl">
+        {letters.map((l, i) => (
+          <span key={i} className="dw-letter" style={{ animationDelay: `${0.2 + i * 0.18}s` }}>
+            {l === " " ? "\u00a0" : l}
+          </span>
+        ))}
+      </div>
+    </Frame>
+  );
+}
+
+/** Europe: the first six runes, which give the futhark its name. */
+function Futhark() {
+  const runes = ["ᚠ", "ᚢ", "ᚦ", "ᚨ", "ᚱ", "ᚲ"];
+  return (
+    <Frame
+      caption={
+        <>
+          ᚠᚢᚦᚨᚱᚲ: the first six runes of the oldest runic alphabet, which give it its name. In the Hovamol, Othin wins the
+          runes: “I ween that I hung on the windy tree, Hung there for nights full nine” (
+          <Link href="/read/edda/poetic-edda/2#v139" className={a}>
+            Poetic Edda
+          </Link>
+          , Henry Adams Bellows’s translation).
+        </>
+      }
+    >
+      <div className="font-serif text-5xl tracking-[0.25em]">
+        {runes.map((r, i) => (
+          <span key={i} className="dw-letter" style={{ animationDelay: `${0.3 + i * 0.35}s` }}>
+            {r}
+          </span>
+        ))}
+      </div>
+    </Frame>
+  );
+}
+
+/** Egypt: the heart and the feather of Maat, settling level on the scales. */
+function Scales() {
+  return (
+    <Frame
+      caption={
+        <>
+          In the Book of the Dead the heart is weighed against the feather of Maat, truth and right order. The dead declare,
+          “I bring to thee Right and have put a stop to Wrong” (
+          <Link href="/read/book-of-the-dead/book-of-the-dead/125#v6" className={a}>
+            Chapter 125
+          </Link>
+          , Peter Le Page Renouf’s translation).
+        </>
+      }
+    >
+      <svg viewBox="0 0 160 100" className="h-full max-w-full" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+        <path d="M80,20 L80,92 M60,92 L100,92" className="dw-line" />
+        <g className="dw-settle">
+          <path d="M30,24 L130,24" />
+          <path d="M30,24 L20,52 M30,24 L40,52 M16,52 L44,52" />
+          <path d="M130,24 L120,52 M130,24 L140,52 M116,52 L144,52" />
+          <path d="M30,46 C22,36 24,30 30,34 C36,30 38,36 30,46 Z" fill="currentColor" fillOpacity="0.2" />
+          <path d="M130,48 C126,38 128,30 133,28 M130,48 C134,40 134,34 133,28" />
+        </g>
+        <circle cx="80" cy="20" r="3" fill="currentColor" stroke="none" />
+      </svg>
+    </Frame>
+  );
+}
+
+/** Yoga: a lotus opening, untouched by the water beneath it. */
+function Lotus() {
+  const petals = [-60, -30, 0, 30, 60];
+  return (
+    <Frame
+      caption={
+        <>
+          The lotus grows from mud and rises clean above the water. The Gita uses it for acting without attachment: such a
+          person “is unaffected by sin as a lotus leaf by the waters” (
+          <Link href="/read/gita/gita/5#v10" className={a}>
+            Bhagavad Gita 5:10
+          </Link>
+          , Annie Besant’s translation).
+        </>
+      }
+    >
+      <svg viewBox="-60 -55 120 80" className="h-full max-w-full" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d="M-55,20 q14,-6 28,0 t28,0 t28,0 t28,0" className="dw-line" style={{ opacity: 0.45 }} />
+        {petals.map((deg) => (
+          <path key={deg} d="M0,10 C-12,-8 -8,-30 0,-42 C8,-30 12,-8 0,10 Z" transform={`rotate(${deg} 0 10)`} className="dw-line" style={{ animationDelay: `${0.4 + Math.abs(deg) / 30 * 0.35}s` }} />
+        ))}
+      </svg>
+    </Frame>
+  );
+}
+
 const TOUCHES: Record<string, () => ReactNode> = {
+  "tradition-greek-roman": Gnothi,
+  "tradition-european": Futhark,
+  "tradition-egypt-near-east": Scales,
+  "tradition-yoga": Lotus,
   "tradition-confucianism": Xue,
   "tradition-shinto": Torii,
   "tradition-zoroastrianism": Flame,

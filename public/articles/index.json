@@ -1,5 +1,45 @@
 [
  {
+  "slug": "tradition-egypt-near-east",
+  "title": "Ancient Egypt and the Near East: A Doorway",
+  "spine": "Ancient Egypt and the Near East",
+  "subtitle": "Order, judgment, creation and the search for life, in the texts of Egypt, Mesopotamia and their neighbours.",
+  "volume": 9,
+  "traditions": [
+   "Egyptian religion",
+   "Mesopotamian religion",
+   "Canaanite religion"
+  ],
+  "themes": [
+   "order",
+   "justice",
+   "judgment",
+   "creation",
+   "death",
+   "wisdom",
+   "kingship",
+   "friendship"
+  ],
+  "status": "review",
+  "date": "2027-01-01",
+  "summary": "For some three thousand years the peoples of Egypt, Mesopotamia and the lands around them honoured their gods, buried their dead, made laws and told of the world's beginning. This doorway reads the Book of the Dead, the Instruction of Ptah-hotep, Enuma Elish, Gilgamesh, Hammurabi's laws, the Moabite Stone and the Egyptian treaty with the Hittites.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from older public-domain translations on this site: P. Le Page Renouf completed by É. Naville (Book of the Dead), Battiscombe Gunn (Egyptian instructions), E. A. Wallis Budge (Enuma Elish), R. Campbell Thompson (Gilgamesh), C. H. W. Johns (Hammurabi), Christian D. Ginsburg (Moabite Stone) and C. W. Goodwin (treaty). Brackets and dots inside quotations are the translators'. Temple rites, funerary practice, history, Ugaritic and Hittite religion and modern revivals are described and not quoted.",
+  "depths": {
+   "short": {
+    "words": 619,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2458,
+    "minutes": 12
+   },
+   "long": {
+    "words": 3636,
+    "minutes": 18
+   }
+  }
+ },
+ {
   "slug": "tradition-bahai",
   "title": "Bahá'í Faith: A Doorway",
   "spine": "Bahá'í Faith",
@@ -147,6 +187,45 @@
    },
    "long": {
     "words": 3627,
+    "minutes": 18
+   }
+  }
+ },
+ {
+  "slug": "tradition-greek-roman",
+  "title": "Greek and Roman Religion: A Doorway",
+  "spine": "Greek and Roman",
+  "subtitle": "The gods, rites, mysteries and philosophers of ancient Greece and Rome, from their own writers.",
+  "volume": 9,
+  "traditions": [
+   "Greek religion",
+   "Roman religion"
+  ],
+  "themes": [
+   "gods",
+   "sacrifice",
+   "fate",
+   "justice",
+   "mysteries",
+   "hospitality",
+   "philosophy",
+   "virtue"
+  ],
+  "status": "review",
+  "date": "2027-01-01",
+  "summary": "The Greeks and Romans honoured many gods with offerings, festivals and stories, without a founder, creed or single holy book. This doorway draws on Homer, Hesiod, the Homeric Hymns, Plato, the Stoics and Virgil to describe what they believed and how they worshipped, at home and in public, and where the philosophers took the questions.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from public-domain translations by human translators on this site: Samuel Butler (Iliad and Odyssey), Hugh G. Evelyn-White (Hesiod and the Homeric Hymns), Benjamin Jowett (Plato), Nayán Louise Redfield (Golden Verses), Thomas Wentworth Higginson (Enchiridion), George Long (Epictetus and Marcus Aurelius) and John Dryden (Aeneid). Temple practice, festivals, oracles, Roman rites, later scholarship and modern revivals are described and not quoted.",
+  "depths": {
+   "short": {
+    "words": 605,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2429,
+    "minutes": 12
+   },
+   "long": {
+    "words": 3614,
     "minutes": 18
    }
   }
@@ -304,6 +383,46 @@
   }
  },
  {
+  "slug": "tradition-european",
+  "title": "Pre-Christian Europe: A Norse, Welsh and Finnish Doorway",
+  "spine": "European",
+  "subtitle": "What the Eddas, the Mabinogion and the Kalevala preserve, and what they cannot tell us.",
+  "volume": 9,
+  "traditions": [
+   "Norse religion",
+   "Celtic religion",
+   "Finnish religion"
+  ],
+  "themes": [
+   "creation",
+   "fate",
+   "hospitality",
+   "reputation",
+   "the other world",
+   "song",
+   "renewal",
+   "memory"
+  ],
+  "status": "review",
+  "date": "2027-01-01",
+  "summary": "Europe's pre-Christian peoples had many religions and mostly did not write them down. This doorway reads three bodies of literature written or collected after the change of faith, the Norse Eddas, the Welsh Mabinogion and the Finnish Kalevala, and keeps what the texts say apart from what scholars and modern revivals make of them.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from public-domain translations on this site: Henry Adams Bellows (Poetic Edda), Rasmus B. Anderson (Prose Edda), Lady Charlotte Guest (Mabinogion) and W. F. Kirby (Kalevala). Archaeology, Roman accounts, Celtic, Slavic and Baltic deities, worship practice and modern revivals are described and not quoted, because no text for them is on this site.",
+  "depths": {
+   "short": {
+    "words": 591,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2522,
+    "minutes": 13
+   },
+   "long": {
+    "words": 3581,
+    "minutes": 18
+   }
+  }
+ },
+ {
   "slug": "tradition-sikhism",
   "title": "Sikhism: A Doorway",
   "spine": "Sikhism",
@@ -375,6 +494,44 @@
    },
    "long": {
     "words": 3541,
+    "minutes": 18
+   }
+  }
+ },
+ {
+  "slug": "tradition-yoga",
+  "title": "Yoga: A Doorway",
+  "spine": "Yoga",
+  "subtitle": "Disciplines of mind, action, devotion and breath in the Upanishads, the Gita, the Yoga Sutras and the Hatha Yoga Pradipika.",
+  "volume": 9,
+  "traditions": [
+   "Yoga"
+  ],
+  "themes": [
+   "meditation",
+   "discipline",
+   "self",
+   "freedom",
+   "non-attachment",
+   "devotion",
+   "breath",
+   "non-injury"
+  ],
+  "status": "review",
+  "date": "2027-01-01",
+  "summary": "Yoga is a family of practices and philosophies rooted in the religious traditions of India. This doorway follows it through the Upanishads, the Bhagavad Gita, Patanjali's Yoga Sutras and the Hatha Yoga Pradipika, with a short note on modern postural yoga.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from public-domain translations on this site: F. Max Müller (Upanishads), Annie Besant (Bhagavad Gita), Charles Johnston, Swami Vivekananda and James Haughton Woods (Yoga Sutras) and Pancham Sinh (Hatha Yoga Pradipika). The history, Samkhya and Vedanta readings, Buddhist and Jain yoga and modern postural yoga are described and not quoted. This is not a practice manual.",
+  "depths": {
+   "short": {
+    "words": 587,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2458,
+    "minutes": 12
+   },
+   "long": {
+    "words": 3581,
     "minutes": 18
    }
   }

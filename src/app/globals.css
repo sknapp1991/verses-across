@@ -1603,3 +1603,6 @@ html[data-tabbar-hidden] .bt-bar {
 .dw-flicker { transform-origin: 50px 66px; transform-box: view-box; animation: dw-flicker 2.6s ease-in-out 2.2s infinite; }
 @keyframes dw-flicker { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(0.96, 1.05); } 60% { transform: scale(1.03, 0.97); } }
 @media (prefers-reduced-motion: reduce) { .dw-flicker { animation: none; } }
+.dw-settle { transform-origin: 80px 24px; transform-box: view-box; transform: rotate(-9deg); animation: dw-settle 2.6s ease-in-out 0.9s forwards; }
+@keyframes dw-settle { 40% { transform: rotate(5deg); } 70% { transform: rotate(-2deg); } 100% { transform: rotate(0deg); } }
+@media (prefers-reduced-motion: reduce) { .dw-settle { animation: none; transform: none; } }
