@@ -172,7 +172,87 @@ function Taiji() {
   );
 }
 
+/** Christianity: the fish drawn in two strokes, then its Greek letters. */
+function Ichthys() {
+  return (
+    <Frame
+      caption={
+        <>
+          <span lang="el">ΙΧΘΥΣ</span>, <i>ichthys</i>, Greek for “fish”. Early Christians read its letters as the first
+          letters of <i>Iēsous Christos, Theou Huios, Sōtēr</i>: “Jesus Christ, God’s Son, Saviour”.
+        </>
+      }
+    >
+      <svg viewBox="0 0 220 100" className="h-full max-w-full" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <path d="M20,30 Q100,-15 180,70" className="dw-line" />
+        <path d="M20,70 Q100,115 180,30" className="dw-line" style={{ animationDelay: "0.6s" }} />
+        <text x="96" y="56" textAnchor="middle" fill="currentColor" stroke="none" fontSize="17" letterSpacing="2" className="dw-fade font-serif" style={{ animationDelay: "1.6s" }} lang="el">
+          ΙΧΘΥΣ
+        </text>
+      </svg>
+    </Frame>
+  );
+}
+
+/** Sikhism: Ik Onkar, the first words of the Guru Granth Sahib. */
+function IkOnkar() {
+  return (
+    <Frame
+      caption={
+        <>
+          <span lang="pa">ੴ</span>, <i>Ik Onkar</i>: the numeral one joined to the sound of the Creator. The Guru Granth
+          Sahib opens with it: “One Universal Creator God. The Name Is Truth.” (
+          <Link href="/read/ggs/opening-banis-japji-so-dar-sohila/1" className={a}>
+            Mul Mantar
+          </Link>
+          , Sant Singh Khalsa’s translation).
+        </>
+      }
+    >
+      <span lang="pa" className="dw-fade dw-glow font-serif text-7xl leading-none">
+        ੴ
+      </span>
+    </Frame>
+  );
+}
+
+/** Jainism: creatures drift in from the water to the island that shelters them. */
+function Island() {
+  const beings = [
+    [-120, -30], [-100, 25], [-60, -40], [70, -38], [110, -20], [120, 28], [55, 40], [-45, 42],
+  ];
+  return (
+    <Frame
+      caption={
+        <>
+          “A great sage, neither injuring nor injured, becomes a shelter for all sorts of afflicted creatures, even as an
+          island, which is never covered with water” (
+          <Link href="/read/jaina/akaranga/6" className={a}>
+            Akaranga Sutra
+          </Link>
+          , Hermann Jacobi’s translation).
+        </>
+      }
+    >
+      <svg viewBox="-150 -50 300 100" className="h-full max-w-full" fill="none" stroke="currentColor" strokeWidth="1.2">
+        {[-28, 0, 28].map((y, i) => (
+          <path key={y} d={`M-150,${y} q25,-6 50,0 t50,0 t50,0 t50,0 t50,0 t50,0`} className="dw-line" style={{ animationDelay: `${i * 0.3}s`, opacity: 0.4 }} />
+        ))}
+        <ellipse rx="34" ry="20" fill="var(--panel, #fff)" className="dw-line" style={{ animationDelay: "0.8s" }} />
+        {beings.map(([x, y], i) => (
+          <g key={i} className="dw-drift" style={{ ["--dx" as string]: `${-x * 0.72}px`, ["--dy" as string]: `${-y * 0.6}px`, animationDelay: `${1.2 + i * 0.15}s` }}>
+            <circle cx={x} cy={y} r="3" fill="currentColor" stroke="none" />
+          </g>
+        ))}
+      </svg>
+    </Frame>
+  );
+}
+
 const TOUCHES: Record<string, () => ReactNode> = {
+  "tradition-christianity": Ichthys,
+  "tradition-sikhism": IkOnkar,
+  "tradition-jainism": Island,
   "tradition-judaism": Bereshit,
   "tradition-islam": Star,
   "tradition-hinduism": Om,

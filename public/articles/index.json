@@ -38,6 +38,44 @@
   }
  },
  {
+  "slug": "tradition-christianity",
+  "title": "Christianity: A Doorway",
+  "spine": "Christianity",
+  "subtitle": "Jesus, one God as Father, Son and Holy Spirit, grace and love, baptism and the Lord's Supper, the Bible and early writers, and the families of churches, with links into the library.",
+  "volume": 9,
+  "traditions": [
+   "Christianity"
+  ],
+  "themes": [
+   "Jesus",
+   "the Trinity",
+   "grace",
+   "love",
+   "resurrection",
+   "worship",
+   "the Bible",
+   "the church"
+  ],
+  "status": "review",
+  "date": "2027-01-01",
+  "summary": "Christianity follows Jesus of Nazareth, confessed as the Christ. Its people believe in one God, Father, Son and Holy Spirit, gather to read scripture and share bread and wine, and are found in many families of churches. This page describes the faith from the New Testament and early writers and says where to start reading.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Bible quotations are from the King James Version; other quotations are from the public-domain translations on this site (the Ante-Nicene Fathers' Didache, Pusey's Augustine, Justin's First Apology, Benham's Imitation of Christ, and the Apostles' Creed as printed in the Baltimore Catechism). The church families, the history, the festivals, the Ignatius letters and doctrine not tied to a quoted text are described and not quoted.",
+  "depths": {
+   "short": {
+    "words": 578,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2266,
+    "minutes": 11
+   },
+   "long": {
+    "words": 3580,
+    "minutes": 18
+   }
+  }
+ },
+ {
   "slug": "tradition-hinduism",
   "title": "Hinduism: A Doorway",
   "spine": "Hinduism",
@@ -114,6 +152,44 @@
   }
  },
  {
+  "slug": "tradition-jainism",
+  "title": "Jainism: A Doorway",
+  "spine": "Jainism",
+  "subtitle": "The Tirthankaras and Mahavira, living souls and karma, non-violence and the vows, forgiveness, worship, and the Digambara and Shvetambara branches, with links into the library.",
+  "volume": 9,
+  "traditions": [
+   "Jainism"
+  ],
+  "themes": [
+   "non-violence",
+   "the soul",
+   "karma",
+   "liberation",
+   "vows",
+   "self-control",
+   "forgiveness",
+   "many-sidedness"
+  ],
+  "status": "review",
+  "date": "2027-01-01",
+  "summary": "Jainism follows the Jinas, conquerors of the passions, the last of them in our age being Mahavira. It teaches that countless souls want to live, that karma binds them and that not harming, restraint and austerity set them free. This page describes it mostly from the old scriptures and says where to start reading.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture is quoted from Hermann Jacobi's public-domain translations of four Shvetambara sutras on this site. The Tattvartha Sutra, Digambara scriptures, many-sidedness, worship, festivals and daily practice are described and not quoted.",
+  "depths": {
+   "short": {
+    "words": 575,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2190,
+    "minutes": 11
+   },
+   "long": {
+    "words": 3521,
+    "minutes": 18
+   }
+  }
+ },
+ {
   "slug": "tradition-judaism",
   "title": "Judaism: A Doorway",
   "spine": "Judaism",
@@ -147,6 +223,82 @@
    },
    "long": {
     "words": 3655,
+    "minutes": 18
+   }
+  }
+ },
+ {
+  "slug": "tradition-sikhism",
+  "title": "Sikhism: A Doorway",
+  "spine": "Sikhism",
+  "subtitle": "The one God, truthful living, equality and the langar, the ten Gurus and the Khalsa, and the Guru Granth Sahib as living Guru, with links into the library.",
+  "volume": 9,
+  "traditions": [
+   "Sikhism"
+  ],
+  "themes": [
+   "one God",
+   "the Guru",
+   "truthful living",
+   "equality",
+   "service",
+   "the Name",
+   "the Khalsa",
+   "humility"
+  ],
+  "status": "review",
+  "date": "2027-01-01",
+  "summary": "Sikhism is the way of the disciple, taught by Guru Nanak and nine Gurus after him and carried today by the Guru Granth Sahib. It confesses one God, honors honest work, sharing and service, and seats everyone at the same meal. This page describes it from its scripture and history and says where to start reading.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture is quoted from Dr. Sant Singh Khalsa's English translation of the Guru Granth Sahib, freely distributed by its translator (no formal licence) and used here with credit. The history of the Gurus, the Khalsa discipline, worship, festivals and Sikh communities are described and not quoted.",
+  "depths": {
+   "short": {
+    "words": 579,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2302,
+    "minutes": 12
+   },
+   "long": {
+    "words": 3565,
+    "minutes": 18
+   }
+  }
+ },
+ {
+  "slug": "tradition-taoism",
+  "title": "Taoism: A Doorway",
+  "spine": "Taoism",
+  "subtitle": "The Way, water and non-forcing, the Tao Te Ching, Zhuangzi and Liezi, yin and yang, and Taoism as a living religion with its branches, with links into the library.",
+  "volume": 9,
+  "traditions": [
+   "Taoism"
+  ],
+  "themes": [
+   "the Way",
+   "non-forcing",
+   "water",
+   "simplicity",
+   "contentment",
+   "change",
+   "yin and yang",
+   "cultivation"
+  ],
+  "status": "review",
+  "date": "2027-01-01",
+  "summary": "Taoism takes its name from the Tao, the Way. Its early books praise softness, simplicity and acting without forcing, and it is also a living religion with priests, temples and practices of body and spirit. This page describes it mostly from the Tao Te Ching, Zhuangzi and Liezi and says where to start reading.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from the public-domain translations on this site: James Legge's Tao Te Ching, Herbert Giles's Zhuangzi and Lionel Giles's selections from the Liezi. The Taoist canon, the religion's history, deities, rites, practices and branches are described and not quoted.",
+  "depths": {
+   "short": {
+    "words": 595,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2359,
+    "minutes": 12
+   },
+   "long": {
+    "words": 3541,
     "minutes": 18
    }
   }

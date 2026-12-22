@@ -1592,3 +1592,11 @@ html[data-tabbar-hidden] .bt-bar {
   .dw-letter, .dw-fade, .dw-line, .dw-wave, .dw-breathe, .dw-in, .dw-out { animation: none; opacity: 1; stroke-dashoffset: 0; }
   .dw-out { display: none; }
 }
+.dw-drift { animation: dw-drift 2.4s ease-out forwards; }
+.dw-glow { animation: dw-fade 1.4s ease forwards, dw-glow 4s ease-in-out 1.4s infinite; }
+@keyframes dw-drift { to { transform: translate(var(--dx), var(--dy)); } }
+@keyframes dw-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
+@media (prefers-reduced-motion: reduce) {
+  .dw-drift { animation: none; transform: translate(var(--dx), var(--dy)); }
+  .dw-glow { animation: none; opacity: 1; }
+}
