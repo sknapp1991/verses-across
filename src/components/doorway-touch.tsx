@@ -249,7 +249,83 @@ function Island() {
   );
 }
 
+/** Confucianism: the Analects' first words, written top to bottom. */
+function Xue() {
+  const chars = ["學", "而", "時", "習", "之"];
+  return (
+    <Frame
+      caption={
+        <>
+          <span lang="zh">學而時習之</span>: the Analects’ first words. “Is it not pleasant to learn with a constant
+          perseverance and application?” (
+          <Link href="/read/analects/analects/1#v1" className={a}>
+            Analects 1.1
+          </Link>
+          , James Legge’s translation).
+        </>
+      }
+    >
+      <div lang="zh" className="flex flex-col items-center font-serif text-[1.35rem] leading-[1.1]">
+        {chars.map((c, i) => (
+          <span key={i} className="dw-letter" style={{ animationDelay: `${0.3 + i * 0.4}s` }}>
+            {c}
+          </span>
+        ))}
+      </div>
+    </Frame>
+  );
+}
+
+/** Shinto: a torii gate, drawn beam by beam. */
+function Torii() {
+  return (
+    <Frame caption="A torii marks the way from the everyday world into a shrine’s sacred ground. Visitors often bow once before passing through.">
+      <svg viewBox="0 0 160 100" className="h-full max-w-full" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round">
+        <path d="M45,30 L40,96" className="dw-line" />
+        <path d="M115,30 L120,96" className="dw-line" style={{ animationDelay: "0.3s" }} />
+        <path d="M22,18 Q80,8 138,18" className="dw-line" style={{ animationDelay: "0.7s" }} />
+        <path d="M34,34 L126,34" className="dw-line" style={{ animationDelay: "1s" }} />
+        <path d="M80,20 L80,34" className="dw-line" style={{ animationDelay: "1.3s" }} strokeWidth="3" />
+      </svg>
+    </Frame>
+  );
+}
+
+/** Zoroastrianism: a flame in its vase, never quite still. */
+function Flame() {
+  return (
+    <Frame caption="Fire, kept burning in fire temples and lit at home, is for Zoroastrians a sign of asha, truth and right order. Prayers are said facing a source of light.">
+      <svg viewBox="0 0 100 100" className="h-full" fill="none" stroke="currentColor" strokeWidth="1.6">
+        <path d="M30,70 L70,70 L62,82 L66,94 L34,94 L38,82 Z" className="dw-line" />
+        <g className="dw-flicker">
+          <path d="M50,66 C30,56 38,38 46,30 C46,40 52,42 54,34 C60,42 70,54 50,66 Z" fill="currentColor" fillOpacity="0.18" className="dw-line" style={{ animationDelay: "0.8s" }} />
+        </g>
+      </svg>
+    </Frame>
+  );
+}
+
+/** Bahá'í: a nine-pointed star drawn in one line. */
+function Nine() {
+  const pts: string[] = [];
+  for (let k = 0; k < 9; k++) {
+    const t = ((k * 4) % 9) * ((2 * Math.PI) / 9) - Math.PI / 2;
+    pts.push(`${(46 * Math.cos(t)).toFixed(1)},${(46 * Math.sin(t)).toFixed(1)}`);
+  }
+  return (
+    <Frame caption="Nine, the highest single digit, is often taken in Bahá’í writing as a sign of completeness. The nine-pointed star is a common Bahá’í symbol, and every House of Worship has nine sides.">
+      <svg viewBox="-50 -50 100 100" className="h-full" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round">
+        <polygon points={pts.join(" ")} className="dw-line dw-wave" />
+      </svg>
+    </Frame>
+  );
+}
+
 const TOUCHES: Record<string, () => ReactNode> = {
+  "tradition-confucianism": Xue,
+  "tradition-shinto": Torii,
+  "tradition-zoroastrianism": Flame,
+  "tradition-bahai": Nine,
   "tradition-christianity": Ichthys,
   "tradition-sikhism": IkOnkar,
   "tradition-jainism": Island,

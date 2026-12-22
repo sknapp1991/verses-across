@@ -1600,3 +1600,6 @@ html[data-tabbar-hidden] .bt-bar {
   .dw-drift { animation: none; transform: translate(var(--dx), var(--dy)); }
   .dw-glow { animation: none; opacity: 1; }
 }
+.dw-flicker { transform-origin: 50px 66px; transform-box: view-box; animation: dw-flicker 2.6s ease-in-out 2.2s infinite; }
+@keyframes dw-flicker { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(0.96, 1.05); } 60% { transform: scale(1.03, 0.97); } }
+@media (prefers-reduced-motion: reduce) { .dw-flicker { animation: none; } }
