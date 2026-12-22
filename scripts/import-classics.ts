@@ -44,6 +44,8 @@ type Work = {
   work: string;
   version: string;
   gid: number;
+  /** Footnote marks are bare numbers ("all 1604 the"), with the notes listed as "1604 (return)" at the end. */
+  bareNotes?: boolean;
   books: Book[];
 };
 
@@ -54,6 +56,35 @@ const titleCase = (s: string) =>
     .replace(/(^|[\s("'‘“-])([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase())
     .replace(LOWER, (w) => w.toLowerCase());
 const isCaps = (s: string) => /[A-Z]/.test(s) && !/[a-z]/.test(s);
+
+/**
+ * Takes bare footnote numbers out of a text. Only the marks of real notes go: for each "N (return)"
+ * entry, in order, the first N after the previous note's mark. So numbers in citations ("Knights
+ * 1056", "Euripides Phoen., 1750") stay, even when a note elsewhere has the same number.
+ */
+function dropBareNotes(txt: string) {
+  const end = txt.search(/^ENDNOTES\s*$/m);
+  if (end < 0) throw new Error("endnotes not found");
+  const body = txt.slice(0, end);
+  let out = "";
+  let done = 0;
+  for (const [, n] of txt.slice(end).matchAll(/^(\d+) \(return\)/gm)) {
+    const re = new RegExp(`(?<!\\d)${n}(?!\\d)`, "g");
+    re.lastIndex = done;
+    const m = re.exec(body);
+    if (!m) {
+      console.warn(`footnote ${n}: no mark found`);
+      continue;
+    }
+    let from = m.index;
+    let to = re.lastIndex;
+    if (/\s/.test(body[from - 1])) from--; // "all 1604 the", or a mark wrapped onto the next line
+    else if (body[from - 1] === "—" && body[to] === " ") to++; // "Fragment #18—1716 Strabo"
+    out += body.slice(done, from);
+    done = to;
+  }
+  return out + body.slice(done) + txt.slice(end);
+}
 
 /** A chapter's text → verses: one per paragraph, without footnotes, page marks or italics markers. */
 function verses(body: string): Verse[] {
@@ -132,6 +163,7 @@ const W: Work[] = [
     work: "hesiod",
     version: "evelyn-white",
     gid: 348,
+    bareNotes: true,
     books: [
       { id: "works-days", name: "Works and Days", from: /^HESIOD’S WORKS AND DAYS\s*$/m, to: /^THE THEOGONY\s*$/m, head: /^HESIOD’S WORKS AND DAYS\s*$/m },
       { id: "theogony", name: "Theogony", from: /^THE THEOGONY\s*$/m, to: /^THE CATALOGUES OF WOMEN/m, head: /^THE THEOGONY\s*$/m },
@@ -221,7 +253,8 @@ async function main() {
   const items: { work: string; id: string; name?: string; chapters: number }[] = [];
   for (const w of W) {
     if (want.length && !want.includes(w.work)) continue;
-    const main = gutenbergBody(await cached("classics", `pg${w.gid}.txt`, GUT(w.gid)));
+    let main = gutenbergBody(await cached("classics", `pg${w.gid}.txt`, GUT(w.gid)));
+    if (w.bareNotes) main = dropBareNotes(main);
     await resetVersion(w.work, w.version);
     for (const b of w.books) {
       const txt = b.gid ? gutenbergBody(await cached("classics", `pg${b.gid}.txt`, GUT(b.gid))) : main;
