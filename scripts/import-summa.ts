@@ -23,9 +23,9 @@
  * italics. The transcriber's few corrections from the Latin, in brackets ("[not]"), are kept.
  * scripts/check-summa.ts compares a sample of articles with the raw text.
  */
-import { readFile } from "node:fs/promises";
+import { readFile, rm } from "node:fs/promises";
 import path from "node:path";
-import { resetVersion, ROOT, writeChapter, type Verse } from "./lib/world";
+import { ROOT, writeChapter, type Verse } from "./lib/world";
 
 const RAW = path.join(ROOT, "data", "raw", "summa");
 export const PARTS = [
@@ -72,12 +72,14 @@ const FIXES: [string, string][] = [
   ["without judging, without\ndissimulation',\"", "without judging, without\ndissimulation']\""],
   ["[*Hom. ii in Rom.\nxvi, 3, we are", "[*Hom. ii in Rom.\nxvi, 3], we are"],
   ["cf. Ecclus. 15:5,\" under", "cf. Ecclus. 15:5]\" under"],
+  ["begetting power in the Father.\\\n", "begetting power in the Father.\n"], // a stray "\" at the end of I, Q. 41, Art. 6
 ];
 
 type Q = { n: number; title: string; note: string[]; arts: { n: number; title: string; paras: string[] }[]; declared: number };
 
 export async function parsePart(file: string): Promise<Q[]> {
-  let txt = (await readFile(path.join(RAW, file), "utf8")).replace(/^﻿/, "").replace(/\r\n?/g, "\n");
+  // II-II is the one file in ISO-8859-1 (its single non-ASCII byte is the "½" of Q. 61, Art. 2); the rest read as UTF-8.
+  let txt = (await readFile(path.join(RAW, file), file === "18755-8.txt" ? "latin1" : "utf8")).replace(/^﻿/, "").replace(/\r\n?/g, "\n");
   const a = txt.search(/\*\*\* ?START OF (THE|THIS) PROJECT GUTENBERG[^\n]*\n/);
   const b = txt.search(/\*\*\* ?END OF (THE|THIS) PROJECT GUTENBERG/);
   txt = txt.slice(a >= 0 ? txt.indexOf("\n", a) + 1 : 0, b >= 0 ? b : undefined);
@@ -193,7 +195,8 @@ export async function parsePart(file: string): Promise<Q[]> {
 }
 
 async function main() {
-  await resetVersion("summa", "dominican");
+  // Only this script's four books: the Supplement (summa-supp, same version) comes from another importer.
+  for (const part of PARTS) await rm(path.join(ROOT, "data", "texts", "summa", "dominican", part.book), { recursive: true, force: true });
   for (const part of PARTS) {
     const qs = await parsePart(part.file);
     const problems: string[] = [];

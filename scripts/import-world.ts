@@ -559,8 +559,10 @@ async function jaina() {
   let total = 0;
   for (const [k, at] of parts.entries()) {
     const list = a.slice(at + 1, parts[k + 1] ?? (end > 0 ? end : undefined)).filter((x) => !jainaStructure(x) && !/^[A-Z .,'-]+$/.test(x));
-    await writeChapter("jaina", "jacobi", "kalpa", k + 1, numbered(list), undefined, titleCase(a[at].replace(/\.$/, "")));
-    total += list.length;
+    // Printed rules ("_______") are dropped after numbering, so no verse changes number (links and saved verses hold).
+    const verses = numbered(list).filter((v) => !/^_+$/.test(v.t));
+    await writeChapter("jaina", "jacobi", "kalpa", k + 1, verses, undefined, titleCase(a[at].replace(/\.$/, "")));
+    total += verses.length;
   }
   report("jaina/kalpa", 3, total);
 
@@ -2934,6 +2936,19 @@ async function josephus() {
         if (new RegExp(`(?:^|[.!?;:"”’)\\]] ?|\\n)${n}\\. \\p{Lu}`, "u").test(v.t)) console.warn(`josephus: ${b.id} ${k + 1}:${v.v} still holds section ${n}`);
       }
   }
+  // in the sections only: note marks printed before their word (so not caught above), and compounds the
+  // Gutenberg file breaks at a line end ("burnt- offering"); four of those are one word
+  const marks: [string, string][] = [["curse 3against", "curse against"], ["Abraham 24came", "Abraham came"], ["day 5of Panemus", "day of Panemus"]];
+  const oneWord: [RegExp, string][] = [[/\bbefore- hand\b/g, "beforehand"], [/\bsome- what\b/g, "somewhat"], [/\bex- postulated\b/g, "expostulated"], [/\bfoot- men\b/g, "footmen"]];
+  const used = new Set<string>();
+  for (const b of all)
+    for (const c of b.chapters)
+      for (const v of c.verses) {
+        for (const [from, to] of marks) if (v.t.includes(from)) (used.add(from), (v.t = v.t.replace(from, to)));
+        for (const [re, to] of oneWord) v.t = v.t.replace(re, to);
+        v.t = v.t.replace(/(\p{L})- (?=\p{L})/gu, "$1-");
+      }
+  for (const [from] of marks) if (!used.has(from)) throw new Error(`josephus: fix not found: ${from}`);
   await resetVersion("josephus", "whiston");
   JOSEPHUS_BOOKS.length = 0;
   let total = 0;

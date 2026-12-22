@@ -354,7 +354,7 @@ const decodeHtml = (s: string) =>
   s
     .replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
-    .replace(/&(\w+);/g, (m, n: string) => ({ nbsp: " ", amp: "&", quot: '"', lt: "<", gt: ">" })[n] ?? namedEntity(n) ?? m);
+    .replace(/&(\w+);/g, (m, n: string) => ({ nbsp: " ", amp: "&", quot: '"', lt: "<", gt: ">", mdash: "—" })[n] ?? namedEntity(n) ?? m);
 
 /** One avesta.org page: chapters "CHAPTER n." with inline verse numbers "n." → verses. */
 export function pahlaviChapters(html: string, name: string) {

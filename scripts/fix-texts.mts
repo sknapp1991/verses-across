@@ -195,8 +195,12 @@ function fixVerse(key: string, lang: string, x: Verse, file: string) {
   }
 
   switch (key) {
+    case "dadestan-i-denig/west-dd":
+      t = sub("dadestan: &mdash; shown as text", t, /&mdash;/g, "—");
+      break;
     case "kojiki/chamberlain":
       t = sub("kojiki: note mark [*2a]", t, /\s?\[\*\d+[a-z]?\]/g, "");
+      t = sub("kojiki: stray note number (143:12)", t, /(?<=hanging on) 303(?= the sacrificial)/g, "");
       break;
     case "odyssey/butler-od":
       t = sub("odyssey: note number on a word (Temesa4)", t, /(?<=[a-z’'])\d{1,2}(?=[\s,.;:!?’”)]|$)/g, "");

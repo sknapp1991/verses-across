@@ -43,6 +43,12 @@ async function exists(p: string) {
   }
 }
 
+/** Typos in the eBible source files: version → [source verse, as printed, corrected]. Verse numbers never move. */
+const FIXES: Record<string, [string, string, string][]> = {
+  luther1912: [["JDG 11:25", "gerechtet 518heeft oder", "gerechtet oder"]], // stray digits and a Dutch word
+  leeser: [["PSA 5:3", "1ook up", "look up"]],
+};
+
 /** Light, meaning-preserving cleanup. Never changes words. */
 function cleanText(raw: string, stripBrackets: boolean) {
   let t = raw;
@@ -134,7 +140,12 @@ async function main() {
     }
     const k = `${book} ${ch}`;
     maxSlot.set(k, Math.max(maxSlot.get(k) ?? 0, parseInt(v)));
-    const t = cleanText(rawText, !!version.import.stripBrackets);
+    let t = cleanText(rawText, !!version.import.stripBrackets);
+    for (const [ref, from, to] of FIXES[version.id] ?? [])
+      if (ref === `${code} ${chS}:${v}`) {
+        if (!t.includes(from)) throw new Error(`${version.id} ${ref}: fix not found: ${from}`);
+        t = t.replace(from, to);
+      }
     if (!t) {
       emptySlots++; // source omits this verse (or moved it) — the reader shows a gap
       continue;

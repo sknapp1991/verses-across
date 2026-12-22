@@ -47,6 +47,23 @@ function paragraphs(html: string) {
     .filter((p) => p && !/^p\.\s*\d+$/.test(p));
 }
 
+/** The site's own navigation line, picked up with the page. */
+const SITE_NAV = /^Sacred Texts \| Hinduism$|\| Internet Sacred Text Archive /;
+
+/**
+ * Paragraphs → verses, without the site's navigation lines and the bare section number that opens many pages.
+ * Numbered before dropping them, so no verse changes number (links, cross references and saved verses hold):
+ * such a chapter simply starts at verse 2.
+ */
+function numberedText(paras: string[]) {
+  let started = false;
+  return paras.flatMap((t, i) => {
+    if (SITE_NAV.test(t) || (!started && /^\d+$/.test(t))) return [];
+    started = true;
+    return [{ v: String(i + 1), t }];
+  });
+}
+
 async function main() {
   await rm(OUT, { recursive: true, force: true });
   const books: { id: string; name: string; chapters: number }[] = [];
@@ -65,7 +82,7 @@ async function main() {
         console.warn(`missing ${p}`);
         continue;
       }
-      const verses = paragraphs(html).map((t, i) => ({ v: String(i + 1), t }));
+      const verses = numberedText(paragraphs(html));
       if (!verses.length) continue;
       ch++;
       paras += verses.length;

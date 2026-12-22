@@ -39,6 +39,8 @@ type Book = {
   gid?: number;
   /** Added to the chapter numbers in titles (Ovid's second volume starts at Book 8). */
   offset?: number;
+  /** A chapter's text stops here: what follows is publisher's or e-text matter, not the book (always at a chapter's end). */
+  cut?: RegExp;
 };
 type Work = {
   work: string;
@@ -46,6 +48,8 @@ type Work = {
   gid: number;
   /** Footnote marks are bare numbers ("all 1604 the"), with the notes listed as "1604 (return)" at the end. */
   bareNotes?: boolean;
+  /** Removes this edition's note marks from a paragraph. */
+  clean?: (t: string) => string;
   books: Book[];
 };
 
@@ -87,7 +91,7 @@ function dropBareNotes(txt: string) {
 }
 
 /** A chapter's text → verses: one per paragraph, without footnotes, page marks or italics markers. */
-function verses(body: string): Verse[] {
+function verses(body: string, clean: (t: string) => string = (t) => t): Verse[] {
   const cut = body.search(/^\s*(FOOTNOTES?|NOTES?|ENDNOTES?)[:.]?\s*$/m);
   const text = cut > 0 ? body.slice(0, cut) : body;
   return text
@@ -95,11 +99,12 @@ function verses(body: string): Verse[] {
     .map((p) => unwrap(p))
     .filter((t) => t && !/^\[(Footnote|Illustration|Sidenote)/i.test(t) && !/^\{?\d+\}?$/.test(t) && !/^[*\s.]+$/.test(t))
     .map((t) => t.replace(/\s?\[\d+[a-z]?\]/g, "").replace(/\{\d+\}/g, "").replace(/(^|\W)_(?=\S)|(?<=\S)_(?=\W|$)/g, "$1").trim())
+    .map((t) => clean(t))
     .filter(Boolean)
     .map((t, i) => ({ v: String(i + 1), t }));
 }
 
-function chapters(txt: string, b: Book) {
+function chapters(txt: string, b: Book, clean?: (t: string) => string) {
   let start = 0;
   if (b.from) {
     const all = [...txt.matchAll(new RegExp(b.from.source, b.from.flags.includes("g") ? b.from.flags : b.from.flags + "g"))];
@@ -140,7 +145,8 @@ function chapters(txt: string, b: Book) {
     const num = numeral ?? out.length + 1;
     const prefix = b.label ? `${b.label} ${num + (b.offset ?? 0)}` : "";
     const nice = title ? (isCaps(title) ? titleCase(title) : title).replace(/_/g, "") : "";
-    out.push({ title: [prefix, nice].filter(Boolean).join(": "), verses: verses(body), num: numeral });
+    const at = b.cut ? body.search(b.cut) : -1;
+    out.push({ title: [prefix, nice].filter(Boolean).join(": "), verses: verses(at >= 0 ? body.slice(0, at) : body, clean), num: numeral });
   });
   // Follow the book's own numbering: start at 1, then only the next number (a restart at 1 begins a
   // new part, as in Le Bon or Jung). Headings in an introduction or a contents list fall away.
@@ -155,10 +161,21 @@ function chapters(txt: string, b: Book) {
   return kept.filter((c) => c.verses.length);
 }
 
+/**
+ * Butler's Odyssey prints its note numbers bare, on a word or its punctuation ("East.1", "others 10—").
+ * The translation spells every real number out, so any 1-3 digit number in it is a note mark.
+ */
+const butlerNotes = (t: string) => t.replace(/(?<!\d)\s?\d{1,3}(?!\d)/g, "").trim();
+/**
+ * James's note marks "(1)"-"(363)" sit straight on a word or its punctuation. His own lists "(1) …" and
+ * the page reference "Itgân (103)" have a space (or nothing) before them and stay.
+ */
+const jamesNotes = (t: string) => t.replace(/(?<=[^\s(])\(\d{1,3}\)/g, "");
+
 const W: Work[] = [
   // ── Greek & Roman ──
   { work: "iliad", version: "butler-il", gid: 2199, books: [{ head: /^\s*BOOK ([IVXL]+)\.\s*$/m, label: "Book" }] },
-  { work: "odyssey", version: "butler-od", gid: 1727, books: [{ head: /^\s*BOOK ([IVXL]+)\.?\s*$/m, label: "Book" }] },
+  { work: "odyssey", version: "butler-od", gid: 1727, books: [{ head: /^\s*BOOK ([IVXL]+)\.?\s*$/m, label: "Book" }], clean: butlerNotes },
   {
     work: "hesiod",
     version: "evelyn-white",
@@ -179,8 +196,8 @@ const W: Work[] = [
     version: "riley",
     gid: 21765,
     books: [
-      { head: /^BOOK ([IVXL]+)\.\s*$/m, label: "Book" },
-      { id: "metamorphoses-2", name: "Metamorphoses (Books VIII–XV)", gid: 26073, head: /^BOOK THE [A-Z]+\.\s*$/m, label: "Book", offset: 7 },
+      { head: /^BOOK ([IVXL]+)\.\s*$/m, label: "Book", cut: /^\s*The Hamilton, Locke and Clark\s*$/m },
+      { id: "metamorphoses-2", name: "Metamorphoses (Books VIII–XV)", gid: 26073, head: /^BOOK THE [A-Z]+\.\s*$/m, label: "Book", offset: 7, cut: /^\s*THE END\.\s*$/m },
     ],
   },
   {
@@ -217,9 +234,9 @@ const W: Work[] = [
     version: "cotton",
     gid: 3600,
     books: [
-      { id: "montaigne-1", name: "Essays, Book I", from: /^\s*BOOK THE FIRST\s*$/m, to: /^\s*BOOK THE SECOND\s*$/m, head: /^\s*CHAPTER\s+([IVXL]+)\.?\s*$/m, titleNext: true, minLen: 150 },
-      { id: "montaigne-2", name: "Essays, Book II", from: /^\s*BOOK THE SECOND\s*$/m, to: /^\s*BOOK THE THIRD\s*$/m, head: /^\s*CHAPTER\s+([IVXL]+)\.?\s*$/m, titleNext: true, minLen: 150 },
-      { id: "montaigne-3", name: "Essays, Book III", from: /^\s*BOOK THE THIRD\s*$/m, head: /^\s*CHAPTER\s+([IVXL]+)\.?\s*$/m, titleNext: true, minLen: 150 },
+      { id: "montaigne-1", name: "Essays, Book I", from: /^\s*BOOK THE FIRST\s*$/m, to: /^\s*BOOK THE SECOND\s*$/m, head: /^\s*CHAPTER\s+([IVXL]+)\.?\s*$/m, titleNext: true, minLen: 150, cut: /^\s*ETEXT EDITOR[’']S BOOKMARKS/m },
+      { id: "montaigne-2", name: "Essays, Book II", from: /^\s*BOOK THE SECOND\s*$/m, to: /^\s*BOOK THE THIRD\s*$/m, head: /^\s*CHAPTER\s+([IVXL]+)\.?\s*$/m, titleNext: true, minLen: 150, cut: /^\s*ETEXT EDITOR[’']S BOOKMARKS/m },
+      { id: "montaigne-3", name: "Essays, Book III", from: /^\s*BOOK THE THIRD\s*$/m, head: /^\s*CHAPTER\s+([IVXL]+)\.?\s*$/m, titleNext: true, minLen: 150, cut: /^\s*ETEXT EDITOR[’']S BOOKMARKS/m },
     ],
   },
   { work: "confessions", version: "pusey", gid: 3296, books: [{ head: /^\s*BOOK ([IVXL]+)\s*$/m, label: "Book" }] },
@@ -246,7 +263,7 @@ const W: Work[] = [
   },
   // ── Psychology ──
   { work: "the-crowd", version: "le-bon", gid: 445, books: [{ head: /^\s*CHAPTER ([IVX]+)\.?\s*$/m, titleNext: true, parts: true, label: "Chapter" }] },
-  { work: "varieties", version: "james", gid: 621, books: [{ head: /^\s*LECTURES? ([IVXL]+)(?:,? (?:AND )?[IVXL]+)*\.\s*([^\n]*)$/m }] },
+  { work: "varieties", version: "james", gid: 621, books: [{ head: /^\s*LECTURES? ([IVXL]+)(?:,? (?:AND )?[IVXL]+)*\.\s*([^\n]*)$/m }], clean: jamesNotes },
   { work: "freud-intro", version: "hall", gid: 38219, books: [{ head: /^([A-Z-]+) LECTURE\s*$/m, titleNext: true }] },
   { work: "jung-unconscious", version: "hinkle", gid: 65903, books: [{ head: /^\s*CHAPTER ([IVX]+)\s*$/m, titleNext: true, minLen: 2000, parts: true }] },
 ];
@@ -261,9 +278,9 @@ async function main() {
     await resetVersion(w.work, w.version);
     for (const b of w.books) {
       const txt = b.gid ? gutenbergBody(await cached("classics", `pg${b.gid}.txt`, GUT(b.gid))) : main;
-      const chs = chapters(txt, b);
+      const chs = chapters(txt, b, w.clean);
       const id = b.id ?? w.work;
-      for (const [k, c] of chs.entries()) await writeChapter(w.work, w.version, id, k + 1, c.verses, undefined, c.title || undefined);
+      for (const [k, c] of chs.entries()) await writeChapter(w.work, w.version, id, k + 1, c.verses, undefined, c.title.replace("Philosopy", "Philosophy") || undefined); // Gutenberg's typo, Montaigne I.19
       const nv = chs.reduce((n, c) => n + c.verses.length, 0);
       console.log(`${w.work.padEnd(18)} ${id.padEnd(16)} ${String(chs.length).padStart(3)} chapters ${String(nv).padStart(6)} verses   ${chs.slice(0, 2).map((c) => c.title).join(" | ")}`);
       items.push({ work: w.work, id, name: b.name, chapters: chs.length });

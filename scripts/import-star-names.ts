@@ -32,6 +32,7 @@ const TAG = /<(?:[^>"]|"[^"]*")*>/g;
 function inline(h: string): string {
   return decodeEntities(
     h
+      .replace(/&frasl;/g, "⁄") // Allen's fractions ("11⁄12"): an entity decodeEntities does not know
       .replace(/<!--[\s\S]*?-->/g, "")
       .replace(/<A\s+CLASS="added_link"[^>]*>\s*\[[\s\S]{0,300}?\]\s*(<\/A>|(?=<\/SPAN>))/gi, "") // only a link that is just "[…]"
       .replace(/<A\s+CLASS="ref"[\s\S]*?<\/A>/gi, "")
