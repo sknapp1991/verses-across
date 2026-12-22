@@ -448,12 +448,34 @@ const titleCase = (s: string) =>
 
 /** Kojiki — Basil Hall Chamberlain (1882; 1919 reprint), sacred-texts kj.txt.gz. 180 sections. */
 async function kojiki() {
-  const p = await sacredTextsGz("kojiki", "kj.txt.gz");
+  // footnoteBlocks: Chamberlain's long notes quote poems and other translations on lines with no "^" mark.
+  const p = await sacredTextsGz("kojiki", "kj.txt.gz", { footnoteBlocks: true });
   const end = p.findIndex((x) => /^APPENDIX I\.?$/.test(x));
   const body = p.slice(0, end > 0 ? end : undefined);
-  // Headings vary: "[SECT. XIII.--…]", "[SECT XV.--…]", "SECT. XXVII.--…", "[SECT. CXX: …", one with no number.
-  const HEAD = /^\[?SECT\.?\s*([IVXLC]*)\s*[.:]?\s*[-—]*\s*([A-Z][^a-z]*?)\.?\]?$/;
+  // Headings vary: "[SECT. XIII.--…]", "[SECT XV.--…]", "SECT. XXVII.--…", "[SECT. CXX: …", one with no number,
+  // and two that lost the word: "[ XVIII.--…" and "[. CXLI.--…".
+  const HEAD = /^(?:\[?SECT\.?|\[ ?\.?(?= ?[IVXLC]+\.--))\s*([IVXLC]*)\s*[.:]?\s*[-—]*\s*([A-Z][^a-z]*?)\.?\]?$/;
   const heads = body.map((x, i) => [i, x] as const).filter(([, x]) => HEAD.test(x));
+  // Headings are all capitals. Names get the case Chamberlain prints in his text and notes ("In-giyo", "Jim-mu").
+  const { gunzipSync } = await import("node:zlib");
+  const raw = gunzipSync(await readFile(path.join(ROOT, "data", "raw", "kojiki", "kj.txt.gz"))).toString("latin1");
+  const COMPOUND = /[A-Za-z]+(?:-[A-Za-z]+)+/g;
+  const seen = new Map<string, number>();
+  for (const w of raw.match(COMPOUND) ?? []) if (w !== w.toUpperCase()) seen.set(w, (seen.get(w) ?? 0) + 1);
+  const forms = new Map([...seen].sort((a, b) => a[1] - b[1]).map(([w]) => [w.toLowerCase(), w])); // commonest wins
+  const asPrinted = (title: string) =>
+    title
+      .replace(COMPOUND, (w) => {
+        const f = forms.get(w.toLowerCase());
+        // Common nouns ("wild-goose") keep their title capitals.
+        return f && /^[A-Z]/.test(f) ? f : w.replace(/(?<=-)(Of|The|On|Like)(?=-)/g, (x) => x.toLowerCase());
+      })
+      .replace("Kan-An", "Kan-an") // two names found only in their headings
+      .replace("Shiro-Biro", "Shiro-biro")
+      .replace(/(Part\.? |\( ?)([ivx]+)(?=[.:,-])/gi, (_, a: string, n: string) => a + n.toUpperCase())
+      .replace("[part", "[Part")
+      .replace(/\bis\b/g, "Is")
+      .replace(/\)\]$/, ")");
   await resetVersion("kojiki", "chamberlain");
   let total = 0;
   let prev = 0;
@@ -462,11 +484,11 @@ async function kojiki() {
     // Misprinted numbers in the source ("XLI" for LXI, a second "CXXXV"): a number that goes backwards is the next one.
     const printed = m[1] ? roman(m[1]) : 0;
     const ch = printed > prev ? printed : prev + 1;
-    // A section whose heading the source lost (XVIII): its text stays with the one before.
+    // A section with no heading in the source (none today): its text stays with the one before.
     for (let gap = prev + 1; gap < ch; gap++)
       await writeChapter("kojiki", "chamberlain", "kojiki", gap, [], `Section ${gap} has no heading in the source text; it is included in Section ${gap - 1}.`);
-    const title = titleCase(m[2]);
-    const paras = body.slice(at + 1, k + 1 < heads.length ? heads[k + 1][0] : undefined).filter((x) => !/^\[?VOL(UME)?\.? [IVX]+/i.test(x));
+    const title = asPrinted(titleCase(m[2]));
+    const paras = body.slice(at + 1, k + 1 < heads.length ? heads[k + 1][0] : undefined).filter((x) => !/^\[?VOL(UME)?\.? [IVX]+/i.test(x) && !/^\[p\. A\d+\]$/.test(x)); // no volume headings, no appendix page mark
     await writeChapter("kojiki", "chamberlain", "kojiki", ch, numbered(paras), undefined, title);
     total += paras.length;
     prev = ch;
