@@ -1,5 +1,95 @@
 [
  {
+  "slug": "bread-and-harvest",
+  "title": "Bread and the Harvest: manna, the showbread, the Eucharist, the first fruits",
+  "spine": "Bread and the Harvest",
+  "subtitle": "Manna in the desert, the loaves before God, the first sheaf and the corners of the field, daily bread and the broken loaf, the table from heaven, food as Brahman, the Sikh free kitchen and Demeter's grief: what people have found in bread.",
+  "volume": 3,
+  "traditions": [
+   "Judaism",
+   "Christianity",
+   "Islam",
+   "Hinduism",
+   "Sikhism",
+   "Zoroastrianism",
+   "Buddhism",
+   "Greek religion",
+   "Mesopotamian religion"
+  ],
+  "themes": [
+   "bread",
+   "harvest",
+   "manna",
+   "firstfruits",
+   "the Eucharist",
+   "gleaning",
+   "hospitality",
+   "feeding the hungry"
+  ],
+  "status": "review",
+  "date": "2027-01-06",
+  "summary": "Israel asks of the manna what it is; twelve loaves stand before God and the first sheaf goes to the priest, while the corners of the field are left for the poor. Jesus teaches a prayer for daily bread and breaks a loaf at his last meal; the Qur'an tells of a table sent from heaven; an Upanishad says food is Brahman; Sikhs keep a free kitchen; a Greek hymn tells how grief stopped the grain.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture and other texts are quoted from the translations on this site (King James Version, Whiston's Josephus, the Ante-Nicene Fathers' Didache, Pickthall's Qur'an, Max Müller's Taittiriya Upanishad, Besant's Bhagavad Gita, Sant Singh Khalsa's Guru Granth Sahib, Darmesteter's Vendidad, Evelyn-White's Homeric Hymns, Rhys Davids's Jataka introduction and Thompson's Epic of Gilgamesh). Prasad, zakat and the customs of the langar are described and not quoted. Links drawn between traditions are the essay's reading, not claims that one borrowed from another.",
+  "depths": {
+   "short": {
+    "words": 590,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2335,
+    "minutes": 12
+   },
+   "long": {
+    "words": 4352,
+    "minutes": 22
+   }
+  }
+ },
+ {
+  "slug": "dove-and-raven",
+  "title": "The Dove and the Raven: the flood birds, the Spirit, Noah, Odin's ravens",
+  "spine": "The Dove and the Raven",
+  "subtitle": "Noah's window, the birds of the Gilgamesh flood, the Spirit like a dove, the ravens that fed Elijah, the raven that taught a burial, Odin's thought and memory and a pigeon in a king's lap: what people have seen in two birds.",
+  "volume": 2,
+  "traditions": [
+   "Judaism",
+   "Christianity",
+   "Islam",
+   "Hinduism",
+   "Norse religion",
+   "Mesopotamian religion",
+   "Buddhism"
+  ],
+  "themes": [
+   "the dove",
+   "the raven",
+   "the flood",
+   "the Holy Spirit",
+   "messengers",
+   "peace",
+   "providence",
+   "refuge"
+  ],
+  "status": "review",
+  "date": "2027-01-04",
+  "summary": "Noah sends a raven and a dove; an older flood story sends a dove, a swallow and a raven. The dove becomes the offering of the poor, a lover's name, the shape of the Spirit at the Jordan and a sign of peace. Ravens feed Elijah, teach a burial in the Qur'an and carry news to Odin. In the Mahabharata a king gives his own flesh for a pigeon, and a Vedic hymn asks a dove, the envoy of death, to leave.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture and other texts are quoted from the translations on this site (King James Version, Pickthall's Qur'an, Thompson's Epic of Gilgamesh, Whiston's Josephus, the Davidson Talmud, the Ante-Nicene Fathers' Justin Martyr, the Ante-Nicene Christian Library's Ignatius and Martyrdom of Polycarp, Bellows's Poetic Edda, Anderson's Prose Edda, Ganguli's Mahabharata and Griffith's Rig Veda). The spider and doves at the cave, the Buddhist tellings of King Sivi and later art are described and not quoted. Links drawn between traditions are the essay's reading, not claims that one borrowed from another.",
+  "depths": {
+   "short": {
+    "words": 551,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2339,
+    "minutes": 12
+   },
+   "long": {
+    "words": 4311,
+    "minutes": 22
+   }
+  }
+ },
+ {
   "slug": "tradition-african-diaspora",
   "title": "African and Diaspora Traditions: A Doorway",
   "spine": "African & Diaspora",
