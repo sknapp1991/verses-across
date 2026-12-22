@@ -1573,3 +1573,22 @@ html[data-tabbar-hidden] .bt-bar {
 @media (prefers-reduced-motion: reduce) {
   .trad-page-ring, .trad-page-ring circle, .trad-page-ring path { transition: none; }
 }
+
+/* Tradition doorways: each tradition article's small surprise (src/components/doorway-touch.tsx). Plain keyframes
+   (old Safari 15.6); with reduced motion everything is shown still and finished. */
+.dw-letter, .dw-fade { opacity: 0; animation: dw-fade 0.7s ease forwards; }
+.dw-fade { animation-delay: 0.2s; }
+.dw-line { stroke-dasharray: 320; stroke-dashoffset: 320; animation: dw-draw 1.8s ease forwards; }
+.dw-wave { stroke-dasharray: 900; stroke-dashoffset: 900; animation-duration: 3s; animation-delay: 0.6s; }
+.dw-breathe { animation: dw-breathe 10s ease-in-out infinite; }
+.dw-in { animation: dw-in 10s ease-in-out infinite; }
+.dw-out { animation: dw-out 10s ease-in-out infinite; }
+@keyframes dw-fade { to { opacity: 1; } }
+@keyframes dw-draw { to { stroke-dashoffset: 0; } }
+@keyframes dw-breathe { 0%, 100% { transform: scale(0.6); } 40% { transform: scale(1); } }
+@keyframes dw-in { 0%, 38% { opacity: 1; } 42%, 96% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes dw-out { 0%, 38% { opacity: 0; } 42%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .dw-letter, .dw-fade, .dw-line, .dw-wave, .dw-breathe, .dw-in, .dw-out { animation: none; opacity: 1; stroke-dashoffset: 0; }
+  .dw-out { display: none; }
+}

@@ -152,6 +152,94 @@
   }
  },
  {
+  "slug": "shepherd",
+  "title": "The Shepherd: Abel, David, Krishna the Cowherd and the Good Shepherd",
+  "spine": "The Shepherd",
+  "subtitle": "Abel's flock, Moses at the bush, David and the lion, Ezekiel's bad shepherds, the Good Shepherd, the prophets who herded sheep and Krishna holding a mountain over the cow-pens: why so many traditions picture care and leadership as keeping a herd.",
+  "volume": 6,
+  "traditions": [
+   "Judaism",
+   "Christianity",
+   "Islam",
+   "Hinduism",
+   "Zoroastrianism",
+   "Buddhism",
+   "Greek religion",
+   "Mesopotamian religion"
+  ],
+  "themes": [
+   "the shepherd",
+   "leadership",
+   "care",
+   "kingship",
+   "the lost sheep",
+   "protection",
+   "judgment",
+   "sacrifice"
+  ],
+  "status": "review",
+  "date": "2026-12-30",
+  "summary": "Kings called themselves shepherds, and prophets asked whether the flock was being fed. Abel, Moses and David keep sheep; the psalm says the Lord is my shepherd and Ezekiel condemns the shepherds who feed themselves; Jesus calls himself the good shepherd; the hadith says every prophet herded and every person is a shepherd of something; Krishna grows up a cowherd and lifts a mountain to shelter his village. The essay sets them side by side, with the hard edge left in: sheep and goats, and shepherds who only use the flock.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture and other texts are quoted from the translations on this site (King James Version, Pickthall's Qur'an, Wilson's Vishnu Purana, Besant's Bhagavad Gita, the Ante-Nicene Christian Library's Apostolic Fathers, Mills's Gathas, Bhikkhu Sujato's Majjhima Nikaya and Dhammapada, Johns's Laws of Hammurabi, Thompson's Epic of Gilgamesh, Butler's Iliad, Legge's Mencius, Jowett's Republic, Frazer's Apollodorus, Evelyn-White's Homeric Hymns, and AI translations of two hadith). Two hadith from al-Bukhari are given in our own words from the Arabic. Hammurabi's prologue, catacomb art and the Bhagavata Purana are described and not quoted, because they are not on this site. Links drawn between traditions are the essay's reading, not claims that one borrowed from another.",
+  "depths": {
+   "short": {
+    "words": 559,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2387,
+    "minutes": 12
+   },
+   "long": {
+    "words": 4574,
+    "minutes": 23
+   }
+  }
+ },
+ {
+  "slug": "weighing-of-the-soul",
+  "title": "The Weighing of the Soul: Ma'at's Feather, the Scales and the Bridge",
+  "spine": "The Weighing of the Soul",
+  "subtitle": "Job's even balance, the Egyptian heart and the feather of Ma'at, the Chinvat bridge and the maiden who is one's own conscience, the Mizan and the Sirat, the rabbis' tilted scales, Michael in Christian art, and King Yama's questions: how traditions have pictured a life being weighed.",
+  "volume": 10,
+  "traditions": [
+   "Egyptian religion",
+   "Zoroastrianism",
+   "Islam",
+   "Judaism",
+   "Christianity",
+   "Hinduism",
+   "Buddhism"
+  ],
+  "themes": [
+   "judgement",
+   "the afterlife",
+   "scales",
+   "the bridge",
+   "conscience",
+   "karma",
+   "mercy"
+  ],
+  "status": "review",
+  "date": "2026-12-28",
+  "summary": "People have long pictured judgement as a weighing. In the Egyptian Book of the Dead a heart is set against the feather of Ma'at; in Zoroastrian books the soul gives account and crosses a bridge that widens or narrows; the Qur'an speaks of a just balance that misses not a mustard seed; the rabbis say God tilts the scales toward kindness. The essay sets these beside the Bible's books and sheep and goats, Michael's scales in later art, and King Yama's questions in a Buddhist discourse, and asks what each says about fairness, hidden things and mercy.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations come from the translations on this site: the King James Version, Renouf and Naville's Book of the Dead, Mills's Gathas and Yasna, Darmesteter's Vendidad and Yashts, West's Dadestan-i Denig, Pickthall's Qur'an, Field's Alchemy of Happiness, Charles's 1 Enoch, 2 Enoch from Platt's Forgotten Books of Eden, Taylor's and Kulp's Pirkei Avot, the William Davidson Talmud, Butler's Iliad and Bhikkhu Sujato's suttas. The Egyptian judgement pictures, the Menog-i Khrad, the hadith about the Balance and the Sirat, the Testament of Abraham, Christian paintings of Michael, and Chitragupta are described and not quoted. Links drawn between traditions are the essay's reading, or are marked as what many scholars think; they are not claims of the traditions themselves.",
+  "depths": {
+   "short": {
+    "words": 569,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2509,
+    "minutes": 13
+   },
+   "long": {
+    "words": 4853,
+    "minutes": 24
+   }
+  }
+ },
+ {
   "slug": "fasting",
   "title": "Fasting: Yom Kippur, Lent, Ramadan and the Middle Way",
   "spine": "Fasting",

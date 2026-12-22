@@ -22,6 +22,7 @@ import { startActivityTracking } from "@/lib/activity";
 import { FurtherStudy, RefMention, ShareMenu, StudyGuide } from "@/components/article-study";
 import { Bookcase } from "@/components/article-bookcase";
 import { touch } from "@/lib/stamps";
+import { DoorwayTouch } from "@/components/doorway-touch";
 
 const PREF = "va-article-depth:v1"; // localStorage: the depth a reader last chose
 const EMPTY_STUDY: StudyRef[] = [];
@@ -608,6 +609,8 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
           </p>
           <h1 className="font-serif text-3xl font-semibold text-ink md:text-4xl">{article.title}</h1>
           {article.subtitle && <p className="font-serif text-lg">{article.subtitle}</p>}
+          {/* Tradition doorways: one small surprise per tradition (my brother, hub 43d342b3) */}
+          <DoorwayTouch slug={article.slug} />
           <p className="text-sm">
             The Verses Across team · {date && `${date} · `}{tier.minutes} min read
           </p>

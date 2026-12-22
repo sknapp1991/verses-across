@@ -1,0 +1,186 @@
+"use client";
+
+/**
+ * Tradition doorways (roadmap TD, my brother's Dec 10 idea, hub 43d342b3): each tradition's article carries one small
+ * surprise of its own under the title. Plain SVG + CSS animations only (old Safari 15.6 keeps working); everything
+ * settles to a still picture for readers who ask for reduced motion (globals.css, .dw-*). Decorative: the caption
+ * carries the words, the drawing is aria-hidden.
+ */
+import Link from "next/link";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+
+const a = "underline decoration-line underline-offset-2 hover:text-ink";
+
+function Frame({ children, caption }: { children: ReactNode; caption: ReactNode }) {
+  return (
+    <figure className="dw my-2 flex flex-col items-center gap-2 rounded-2xl border border-line bg-panel px-4 py-5 print:hidden">
+      <div aria-hidden className="flex h-28 w-full items-center justify-center text-ink">
+        {children}
+      </div>
+      <figcaption className="max-w-prose text-center text-sm">{caption}</figcaption>
+    </figure>
+  );
+}
+
+/** Judaism: the Torah's first word writes itself, right to left. */
+function Bereshit() {
+  const letters = ["ב", "ר", "א", "ש", "י", "ת"];
+  return (
+    <Frame
+      caption={
+        <>
+          <span lang="he">בראשית</span>, <i>bereshit</i>, “in the beginning”: the first word of the Torah (
+          <Link href="/read/tanakh/gen/1" className={a}>
+            Genesis 1:1
+          </Link>
+          ). It begins with <i>bet</i>, the second letter of the alphabet.
+        </>
+      }
+    >
+      <div dir="rtl" lang="he" className="font-serif text-6xl leading-none">
+        {letters.map((l, i) => (
+          <span key={i} className="dw-letter" style={{ animationDelay: `${0.35 + i * 0.45}s` }}>
+            {l}
+          </span>
+        ))}
+      </div>
+    </Frame>
+  );
+}
+
+/** Islam: an eight-pointed star of two squares, drawn line by line, three tiles wide. */
+function Star() {
+  const sq = "M-30,-30 L30,-30 L30,30 L-30,30 Z";
+  const tile = (x: number, d: number) => (
+    <g key={x} transform={`translate(${x},50)`}>
+      <circle r="44" className="dw-line" style={{ animationDelay: `${d}s` }} />
+      <path d={sq} className="dw-line" style={{ animationDelay: `${d + 0.3}s` }} />
+      <path d={sq} transform="rotate(45)" className="dw-line" style={{ animationDelay: `${d + 0.6}s` }} />
+      <circle r="12" className="dw-line" style={{ animationDelay: `${d + 0.9}s` }} />
+    </g>
+  );
+  return (
+    <Frame caption="Two squares, one turned, make an eight-pointed star: one of the oldest building blocks of the geometric patterns found across Islamic art, which repeat without end.">
+      <svg viewBox="0 0 300 100" className="h-full max-w-full" fill="none" stroke="currentColor" strokeWidth="1.5">
+        {[50, 150, 250].map((x, i) => tile(x, i * 0.5))}
+      </svg>
+    </Frame>
+  );
+}
+
+/** Hinduism: Om, with its sound drawn as a wave that fades into silence. */
+function Om() {
+  const pts: string[] = [];
+  for (let x = 0; x <= 240; x += 2) {
+    const amp = 18 * Math.exp(-x / 110) * Math.min(1, x / 12);
+    pts.push(`${x},${(30 + amp * Math.sin(x / 4.2)).toFixed(1)}`);
+  }
+  return (
+    <Frame
+      caption={
+        <>
+          Om, the sacred syllable spoken at the start of prayers and readings. “Let a man meditate on the syllable Om,” the
+          Chandogya Upanishad begins (
+          <Link href="/read/upanishads/chandogya/1" className={a}>
+            1.1.1
+          </Link>
+          , Max Müller’s translation).
+        </>
+      }
+    >
+      <div className="flex items-center gap-4">
+        <span lang="sa" className="dw-fade font-serif text-6xl leading-none">
+          ॐ
+        </span>
+        <svg viewBox="0 0 240 60" className="h-16 w-48 sm:w-60" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <polyline points={pts.join(" ")} className="dw-line dw-wave" />
+        </svg>
+      </div>
+    </Frame>
+  );
+}
+
+/** Buddhism: a circle to breathe with, in for four counts and out for six. Starts only when asked. */
+function Breath() {
+  const [on, setOn] = useState(false);
+  return (
+    <figure className="dw my-2 flex flex-col items-center gap-3 rounded-2xl border border-line bg-panel px-4 py-5 print:hidden">
+      <div aria-hidden className="relative flex h-28 w-28 items-center justify-center">
+        <span className={`absolute inset-0 rounded-full border border-current text-ink ${on ? "dw-breathe" : "scale-75"}`} />
+        {on && (
+          <span className="relative text-sm text-ink">
+            <span className="dw-in">in</span>
+            <span className="dw-out absolute left-1/2 top-0 -translate-x-1/2">out</span>
+          </span>
+        )}
+      </div>
+      <figcaption className="max-w-prose text-center text-sm">
+        Read at the pace of a breath: in for four, out for six. Mindfulness of breathing is taught in the{" "}
+        <Link href="/read/tipitaka/mn/118" className={a}>
+          Anapanasati Sutta (MN 118)
+        </Link>
+        .{" "}
+        <button type="button" onClick={() => setOn((x) => !x)} className={`${a} font-medium`}>
+          {on ? "Stop" : "Breathe with it"}
+        </button>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Taoism: the taiji turns as you read down the page. */
+function Taiji() {
+  const ref = useRef<SVGGElement>(null);
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const turn = () => {
+      raf = 0;
+      ref.current?.setAttribute("transform", `rotate(${(window.scrollY / 6) % 360})`);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(turn);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+  return (
+    <Frame
+      caption={
+        <>
+          Dark and light, each holding a seed of the other, turning as you read. “All things leave behind them the
+          Obscurity (out of which they have come), and go forward to embrace the Brightness” (
+          <Link href="/read/tao-te-ching/ttc/42" className={a}>
+            Tao Te Ching 42
+          </Link>
+          , James Legge’s translation).
+        </>
+      }
+    >
+      <svg viewBox="-50 -50 100 100" className="h-full">
+        <g ref={ref}>
+          <circle r="46" fill="var(--panel, #fff)" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M0,-46 A46,46 0 0,1 0,46 A23,23 0 0,1 0,0 A23,23 0 0,0 0,-46 Z" fill="currentColor" />
+          <circle cy="-23" r="6" fill="currentColor" />
+          <circle cy="23" r="6" fill="var(--panel, #fff)" />
+        </g>
+      </svg>
+    </Frame>
+  );
+}
+
+const TOUCHES: Record<string, () => ReactNode> = {
+  "tradition-judaism": Bereshit,
+  "tradition-islam": Star,
+  "tradition-hinduism": Om,
+  "tradition-buddhism": Breath,
+  "tradition-taoism": Taiji,
+};
+
+export function DoorwayTouch({ slug }: { slug: string }) {
+  const T = TOUCHES[slug];
+  return T ? <T /> : null;
+}
