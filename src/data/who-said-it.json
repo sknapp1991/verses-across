@@ -1,0 +1,960 @@
+[
+ {
+  "id": "soft-answer",
+  "text": "A soft answer turneth away wrath; but a grievous word stirreth up anger.",
+  "tradition": "Judaism",
+  "source": "Proverbs 15:1 (JPS 1917)",
+  "href": "/read/tanakh/pro/15#v1",
+  "decoys": [
+   "Christianity",
+   "Buddhism",
+   "Confucianism"
+  ]
+ },
+ {
+  "id": "enemy-bread",
+  "text": "If thine enemy be hungry, give him bread to eat, and if he be thirsty, give him water to drink;",
+  "tradition": "Judaism",
+  "source": "Proverbs 25:21 (JPS 1917)",
+  "href": "/read/tanakh/pro/25#v21",
+  "decoys": [
+   "Christianity",
+   "Islam",
+   "Sikhism"
+  ],
+  "note": "Paul quotes this line in Romans 12."
+ },
+ {
+  "id": "face-in-water",
+  "text": "As in water face answereth to face, so the heart of man to man.",
+  "tradition": "Judaism",
+  "source": "Proverbs 27:19 (JPS 1917)",
+  "href": "/read/tanakh/pro/27#v19",
+  "decoys": [
+   "Confucianism",
+   "Taoism",
+   "Hinduism"
+  ]
+ },
+ {
+  "id": "bread-on-waters",
+  "text": "Cast thy bread upon the waters, for thou shalt find it after many days.",
+  "tradition": "Judaism",
+  "source": "Ecclesiastes 11:1 (JPS 1917)",
+  "href": "/read/tanakh/ecc/11#v1",
+  "decoys": [
+   "Christianity",
+   "Zoroastrianism",
+   "Ancient Egypt"
+  ]
+ },
+ {
+  "id": "only-justly",
+  "text": "only to do justly, and to love mercy, and to walk humbly with thy God.",
+  "tradition": "Judaism",
+  "source": "Micah 6:8 (JPS 1917)",
+  "href": "/read/tanakh/mic/6#v8",
+  "decoys": [
+   "Christianity",
+   "Islam",
+   "Bahá'í"
+  ]
+ },
+ {
+  "id": "if-not-now",
+  "text": "If I am not for myself, who is for me? But if I am for my own self [only], what am I? And if not now, when?",
+  "tradition": "Judaism",
+  "source": "Pirkei Avot 1:14 (Kulp)",
+  "href": "/read/mishnah/pirkei-avot/1#v14",
+  "decoys": [
+   "Buddhism",
+   "Confucianism",
+   "Stoicism"
+  ],
+  "note": "A saying attributed to Hillel in the Mishnah."
+ },
+ {
+  "id": "love-enemies",
+  "text": "Love your enemies, bless them that curse you, do good to them that hate you",
+  "tradition": "Christianity",
+  "source": "Matthew 5:44 (King James Version)",
+  "href": "/read/bible/mat/5#v44",
+  "decoys": [
+   "Buddhism",
+   "Judaism",
+   "Sikhism"
+  ]
+ },
+ {
+  "id": "overcome-evil",
+  "text": "Be not overcome of evil, but overcome evil with good.",
+  "tradition": "Christianity",
+  "source": "Romans 12:21 (King James Version)",
+  "href": "/read/bible/rom/12#v21",
+  "decoys": [
+   "Buddhism",
+   "Zoroastrianism",
+   "Islam"
+  ]
+ },
+ {
+  "id": "glass-darkly",
+  "text": "For now we see through a glass, darkly; but then face to face",
+  "tradition": "Christianity",
+  "source": "1 Corinthians 13:12 (King James Version)",
+  "href": "/read/bible/1co/13#v12",
+  "decoys": [
+   "Judaism",
+   "Hinduism",
+   "Islam"
+  ]
+ },
+ {
+  "id": "corn-of-wheat",
+  "text": "Except a corn of wheat fall into the ground and die, it abideth alone: but if it die, it bringeth forth much fruit.",
+  "tradition": "Christianity",
+  "source": "John 12:24 (King James Version)",
+  "href": "/read/bible/jhn/12#v24",
+  "decoys": [
+   "Taoism",
+   "Ancient Egypt",
+   "Greek & Roman"
+  ]
+ },
+ {
+  "id": "perfect-love",
+  "text": "There is no fear in love; but perfect love casteth out fear",
+  "tradition": "Christianity",
+  "source": "1 John 4:18 (King James Version)",
+  "href": "/read/bible/1jn/4#v18",
+  "decoys": [
+   "Islam",
+   "Bahá'í",
+   "Sikhism"
+  ]
+ },
+ {
+  "id": "swift-to-hear",
+  "text": "let every man be swift to hear, slow to speak, slow to wrath",
+  "tradition": "Christianity",
+  "source": "James 1:19 (King James Version)",
+  "href": "/read/bible/jas/1#v19",
+  "decoys": [
+   "Judaism",
+   "Confucianism",
+   "Stoicism"
+  ]
+ },
+ {
+  "id": "light-within",
+  "text": "Light exists within a person of light, and they light up the whole world.",
+  "tradition": "Christianity",
+  "source": "Gospel of Thomas 1:24 (Mattison)",
+  "href": "/read/thomas/gth/1#v24",
+  "decoys": [
+   "Buddhism",
+   "Hinduism",
+   "Sikhism"
+  ],
+  "note": "From the Gospel of Thomas, an early sayings collection that is not part of the Bible."
+ },
+ {
+  "id": "repel-evil",
+  "text": "Repel the evil deed with one which is better, then lo! he, between whom and thee there was enmity (will become) as though he was a bosom friend.",
+  "tradition": "Islam",
+  "source": "Quran 41:34 (Pickthall)",
+  "href": "/read/quran/quran/41#v34",
+  "decoys": [
+   "Christianity",
+   "Buddhism",
+   "Sikhism"
+  ]
+ },
+ {
+  "id": "jugular",
+  "text": "We verily created man and We know what his soul whispereth to him, and We are nearer to him than his jugular vein.",
+  "tradition": "Islam",
+  "source": "Quran 50:16 (Pickthall)",
+  "href": "/read/quran/quran/50#v16",
+  "decoys": [
+   "Judaism",
+   "Sikhism",
+   "Hinduism"
+  ]
+ },
+ {
+  "id": "trees-pens",
+  "text": "And if all the trees in the earth were pens, and the sea, with seven more seas to help it, (were ink)",
+  "tradition": "Islam",
+  "source": "Quran 31:27 (Pickthall)",
+  "href": "/read/quran/quran/31#v27",
+  "decoys": [
+   "Judaism",
+   "Sikhism",
+   "Hinduism"
+  ]
+ },
+ {
+  "id": "walk-modestly",
+  "text": "are they who walk upon the earth modestly, and when the foolish ones address them answer: Peace;",
+  "tradition": "Islam",
+  "source": "Quran 25:63 (Pickthall)",
+  "href": "/read/quran/quran/25#v63",
+  "decoys": [
+   "Buddhism",
+   "Jainism",
+   "Sikhism"
+  ]
+ },
+ {
+  "id": "know-one-another",
+  "text": "and have made you nations and tribes that ye may know one another.",
+  "tradition": "Islam",
+  "source": "Quran 49:13 (Pickthall)",
+  "href": "/read/quran/quran/49#v13",
+  "decoys": [
+   "Bahá'í",
+   "Christianity",
+   "Sikhism"
+  ]
+ },
+ {
+  "id": "every-living-water",
+  "text": "the heavens and the earth were of one piece, then We parted them, and We made every living thing of water",
+  "tradition": "Islam",
+  "source": "Quran 21:30 (Pickthall)",
+  "href": "/read/quran/quran/21#v30",
+  "decoys": [
+   "Judaism",
+   "Hinduism",
+   "Ancient Egypt"
+  ]
+ },
+ {
+  "id": "worn-garments",
+  "text": "As a man, casting off worn-out garments, taketh new ones, so the dweller in the body, casting off worn-out bodies, entereth into others that are new.",
+  "tradition": "Hinduism",
+  "source": "Bhagavad Gita 2:22 (Besant)",
+  "href": "/read/gita/gita/2#v22",
+  "decoys": [
+   "Buddhism",
+   "Jainism",
+   "Sikhism"
+  ]
+ },
+ {
+  "id": "leaf-flower",
+  "text": "He who offereth to Me with devotion a leaf, a flower, a fruit, water, that I accept from the striving self",
+  "tradition": "Hinduism",
+  "source": "Bhagavad Gita 9:26 (Besant)",
+  "href": "/read/gita/gita/9#v26",
+  "decoys": [
+   "Christianity",
+   "Sikhism",
+   "Islam"
+  ]
+ },
+ {
+  "id": "action-not-fruits",
+  "text": "Thy business is with the action only, never with its fruits",
+  "tradition": "Hinduism",
+  "source": "Bhagavad Gita 2:47 (Besant)",
+  "href": "/read/gita/gita/2#v47",
+  "decoys": [
+   "Stoicism",
+   "Buddhism",
+   "Confucianism"
+  ]
+ },
+ {
+  "id": "rivers-sea",
+  "text": "As the flowing rivers disappear in the sea, losing their name and their form, thus a wise man, freed from name and form",
+  "tradition": "Hinduism",
+  "source": "Mundaka Upanishad 6:8 (Müller)",
+  "href": "/read/upanishads/mundaka/6#v8",
+  "decoys": [
+   "Buddhism",
+   "Taoism",
+   "Jainism"
+  ]
+ },
+ {
+  "id": "razor-edge",
+  "text": "The sharp edge of a razor is difficult to pass over; thus the wise say the path (to the Self) is hard.",
+  "tradition": "Hinduism",
+  "source": "Katha Upanishad 3:14 (Müller)",
+  "href": "/read/upanishads/katha/3#v14",
+  "decoys": [
+   "Buddhism",
+   "Taoism",
+   "Zoroastrianism"
+  ]
+ },
+ {
+  "id": "never-to-another",
+  "text": "One should never do that to another which one regards as injurious to one's own self.",
+  "tradition": "Hinduism",
+  "source": "Mahabharata, Book 13, section 113:2 (Ganguli)",
+  "href": "/read/mahabharata/mbh13/113#v2",
+  "decoys": [
+   "Confucianism",
+   "Jainism",
+   "Judaism"
+  ],
+  "note": "One of the many forms of the Golden Rule."
+ },
+ {
+  "id": "hate-by-love",
+  "text": "For never is hatred laid to rest by hate, it’s laid to rest by love: this is an ancient teaching.",
+  "tradition": "Buddhism",
+  "source": "Dhammapada 5 (Sujato)",
+  "href": "/read/dhammapada/dhp/1#v5",
+  "decoys": [
+   "Christianity",
+   "Sikhism",
+   "Jainism"
+  ]
+ },
+ {
+  "id": "conquer-himself",
+  "text": "The supreme conqueror is not he who conquers a million men in battle, but he who conquers a single man: himself.",
+  "tradition": "Buddhism",
+  "source": "Dhammapada 103 (Sujato)",
+  "href": "/read/dhammapada/dhp/8#v103",
+  "decoys": [
+   "Jainism",
+   "Stoicism",
+   "Taoism"
+  ]
+ },
+ {
+  "id": "drop-by-drop",
+  "text": "The pot is filled with water falling drop by drop; the attentive one is filled with goodness piled up bit by bit.",
+  "tradition": "Buddhism",
+  "source": "Dhammapada 122 (Sujato)",
+  "href": "/read/dhammapada/dhp/9#v122",
+  "decoys": [
+   "Confucianism",
+   "Zoroastrianism",
+   "Hinduism"
+  ]
+ },
+ {
+  "id": "solid-rock",
+  "text": "As the wind cannot stir a solid mass of rock, so too blame and praise do not affect the wise.",
+  "tradition": "Buddhism",
+  "source": "Dhammapada 81 (Sujato)",
+  "href": "/read/dhammapada/dhp/6#v81",
+  "decoys": [
+   "Stoicism",
+   "Confucianism",
+   "Taoism"
+  ]
+ },
+ {
+  "id": "anger-kindness",
+  "text": "Defeat anger with kindness, villainy with virtue, stinginess with giving, and lies with truth.",
+  "tradition": "Buddhism",
+  "source": "Dhammapada 223 (Sujato)",
+  "href": "/read/dhammapada/dhp/17#v223",
+  "decoys": [
+   "Christianity",
+   "Sikhism",
+   "Hinduism"
+  ]
+ },
+ {
+  "id": "bubble-mirage",
+  "text": "Look upon the world as a bubble or a mirage, then the King of Death won’t see you.",
+  "tradition": "Buddhism",
+  "source": "Dhammapada 170 (Sujato)",
+  "href": "/read/dhammapada/dhp/13#v170",
+  "decoys": [
+   "Hinduism",
+   "Taoism",
+   "Sikhism"
+  ]
+ },
+ {
+  "id": "no-enemy",
+  "text": "No one is my enemy, and no one is a stranger. I get along with everyone.",
+  "tradition": "Sikhism",
+  "source": "Guru Granth Sahib, Raag Kaanraa 6:32 (Sant Singh Khalsa)",
+  "href": "/read/ggs/raag-kaanraa/6#v32",
+  "decoys": [
+   "Buddhism",
+   "Christianity",
+   "Bahá'í"
+  ]
+ },
+ {
+  "id": "strike-back",
+  "text": "do not turn around and strike those who strike you with their fists.",
+  "tradition": "Sikhism",
+  "source": "Guru Granth Sahib, Salok of Fareed 1:9 (Sant Singh Khalsa)",
+  "href": "/read/ggs/salok-fareed-jee/1#v9",
+  "decoys": [
+   "Christianity",
+   "Buddhism",
+   "Jainism"
+  ],
+  "note": "From the verses of Sheikh Farid, a Muslim Sufi poet, included in the Guru Granth Sahib."
+ },
+ {
+  "id": "drop-ocean",
+  "text": "The drop is in the ocean, and the ocean is in the drop. Who understands, and knows this?",
+  "tradition": "Sikhism",
+  "source": "Guru Granth Sahib, Raag Raamkalee 3:51 (Sant Singh Khalsa)",
+  "href": "/read/ggs/raag-raamkalee/3#v51",
+  "decoys": [
+   "Hinduism",
+   "Islam",
+   "Taoism"
+  ]
+ },
+ {
+  "id": "truthful-living",
+  "text": "Truth is higher than everything; but higher still is truthful living.",
+  "tradition": "Sikhism",
+  "source": "Guru Granth Sahib, Siree Raag 49:24 (Sant Singh Khalsa)",
+  "href": "/read/ggs/siree-raag/49#v24",
+  "decoys": [
+   "Zoroastrianism",
+   "Bahá'í",
+   "Confucianism"
+  ]
+ },
+ {
+  "id": "air-water-earth",
+  "text": "Water is the Father, and Earth is the Great Mother of all.",
+  "tradition": "Sikhism",
+  "source": "Guru Granth Sahib, opening hymns 8:33 (Sant Singh Khalsa)",
+  "href": "/read/ggs/opening-banis-japji-so-dar-sohila/8#v33",
+  "decoys": [
+   "Hinduism",
+   "Taoism",
+   "Shinto"
+  ]
+ },
+ {
+  "id": "conquer-self",
+  "text": "Fight with your Self; why fight with external foes? He who conquers himself through himself, will obtain happiness.",
+  "tradition": "Jainism",
+  "source": "Uttaradhyayana Sutra 9:35 (Jacobi)",
+  "href": "/read/jaina/uttaradhyayana/9#v35",
+  "decoys": [
+   "Buddhism",
+   "Hinduism",
+   "Stoicism"
+  ]
+ },
+ {
+  "id": "friend-and-foe",
+  "text": "my own Self, friend and foe, according as I act well or badly.",
+  "tradition": "Jainism",
+  "source": "Uttaradhyayana Sutra 20:39 (Jacobi)",
+  "href": "/read/jaina/uttaradhyayana/20#v39",
+  "decoys": [
+   "Hinduism",
+   "Stoicism",
+   "Buddhism"
+  ]
+ },
+ {
+  "id": "life-is-dear",
+  "text": "All beings are fond of life, like pleasure, hate pain, shun destruction, like life, long to live. To all life is dear.",
+  "tradition": "Jainism",
+  "source": "Akaranga Sutra 2:16 (Jacobi)",
+  "href": "/read/jaina/akaranga/2#v16",
+  "decoys": [
+   "Buddhism",
+   "Hinduism",
+   "Confucianism"
+  ]
+ },
+ {
+  "id": "dew-drop",
+  "text": "As a dew-drop dangling on the top of a blade of Kusa-grass lasts but a short time, even so the life of men",
+  "tradition": "Jainism",
+  "source": "Uttaradhyayana Sutra 10:3 (Jacobi)",
+  "href": "/read/jaina/uttaradhyayana/10#v3",
+  "decoys": [
+   "Buddhism",
+   "Hinduism",
+   "Taoism"
+  ]
+ },
+ {
+  "id": "compassion-all",
+  "text": "A monk should have compassion on all beings, should be of a forbearing character",
+  "tradition": "Jainism",
+  "source": "Uttaradhyayana Sutra 21:13 (Jacobi)",
+  "href": "/read/jaina/uttaradhyayana/21#v13",
+  "decoys": [
+   "Buddhism",
+   "Christianity",
+   "Hinduism"
+  ]
+ },
+ {
+  "id": "softest-thing",
+  "text": "The softest thing in the world dashes against and overcomes the hardest",
+  "tradition": "Taoism",
+  "source": "Tao Te Ching 43:1 (Legge)",
+  "href": "/read/tao-te-ching/ttc/43#v1",
+  "decoys": [
+   "Buddhism",
+   "Confucianism",
+   "Stoicism"
+  ]
+ },
+ {
+  "id": "injury-kindness",
+  "text": "to consider what is small as great, and a few as many; and to recompense injury with kindness.",
+  "tradition": "Taoism",
+  "source": "Tao Te Ching 63:1 (Legge)",
+  "href": "/read/tao-te-ching/ttc/63#v1",
+  "decoys": [
+   "Christianity",
+   "Buddhism",
+   "Sikhism"
+  ]
+ },
+ {
+  "id": "good-to-not-good",
+  "text": "To those who are good (to me), I am good; and to those who are not good (to me), I am also good",
+  "tradition": "Taoism",
+  "source": "Tao Te Ching 49:2 (Legge)",
+  "href": "/read/tao-te-ching/ttc/49#v2",
+  "decoys": [
+   "Christianity",
+   "Sikhism",
+   "Buddhism"
+  ]
+ },
+ {
+  "id": "water-highest",
+  "text": "The excellence of water appears in its benefiting all things, and in its occupying, without striving (to the contrary), the low place which all men dislike.",
+  "tradition": "Taoism",
+  "source": "Tao Te Ching 8:1 (Legge)",
+  "href": "/read/tao-te-ching/ttc/8#v1",
+  "decoys": [
+   "Confucianism",
+   "Buddhism",
+   "Hinduism"
+  ]
+ },
+ {
+  "id": "still-mirror",
+  "text": "When water is still, it is like a mirror, reflecting the beard and the eyebrows.",
+  "tradition": "Taoism",
+  "source": "Zhuangzi 13:3 (Giles)",
+  "href": "/read/zhuangzi/zhuangzi/13#v3",
+  "decoys": [
+   "Confucianism",
+   "Buddhism",
+   "Shinto"
+  ]
+ },
+ {
+  "id": "not-to-others",
+  "text": "What you do not want done to yourself, do not do to others.",
+  "tradition": "Confucianism",
+  "source": "Analects 15:23 (Legge)",
+  "href": "/read/analects/analects/15#v23",
+  "decoys": [
+   "Judaism",
+   "Christianity",
+   "Hinduism"
+  ],
+  "note": "One of the many forms of the Golden Rule."
+ },
+ {
+  "id": "injury-justice",
+  "text": "Recompense injury with justice, and recompense kindness with kindness.",
+  "tradition": "Confucianism",
+  "source": "Analects 14:36 (Legge)",
+  "href": "/read/analects/analects/14#v36",
+  "decoys": [
+   "Judaism",
+   "Stoicism",
+   "Zoroastrianism"
+  ],
+  "note": "The answer given to the idea of repaying injury with kindness."
+ },
+ {
+  "id": "know-not-life",
+  "text": "While you do not know life, how can you know about death?",
+  "tradition": "Confucianism",
+  "source": "Analects 11:11 (Legge)",
+  "href": "/read/analects/analects/11#v11",
+  "decoys": [
+   "Buddhism",
+   "Taoism",
+   "Stoicism"
+  ]
+ },
+ {
+  "id": "pine-cypress",
+  "text": "When the year becomes cold, then we know how the pine and the cypress are the last to lose their leaves.",
+  "tradition": "Confucianism",
+  "source": "Analects 9:27 (Legge)",
+  "href": "/read/analects/analects/9#v27",
+  "decoys": [
+   "Taoism",
+   "Shinto",
+   "Buddhism"
+  ]
+ },
+ {
+  "id": "archer-misses",
+  "text": "When the archer misses the center of the target, he turns round and seeks for the cause of his failure in himself.",
+  "tradition": "Confucianism",
+  "source": "Doctrine of the Mean 14:5 (Legge)",
+  "href": "/read/mean/mean/14#v5",
+  "decoys": [
+   "Stoicism",
+   "Taoism",
+   "Buddhism"
+  ]
+ },
+ {
+  "id": "mind-not-present",
+  "text": "When the mind is not present, we look and do not see; we hear and do not understand",
+  "tradition": "Confucianism",
+  "source": "Great Learning 8:2 (Legge)",
+  "href": "/read/great-learning/great-learning/8#v2",
+  "decoys": [
+   "Buddhism",
+   "Stoicism",
+   "Taoism"
+  ]
+ },
+ {
+  "id": "thoughts-words-deeds",
+  "text": "We are praisers of good thoughts, of good words, and of good actions",
+  "tradition": "Zoroastrianism",
+  "source": "Yasna 35:2 (Mills)",
+  "href": "/read/yasna/yasna/35#v2",
+  "decoys": [
+   "Buddhism",
+   "Jainism",
+   "Hinduism"
+  ]
+ },
+ {
+  "id": "sows-corn",
+  "text": "He who sows corn, sows holiness",
+  "tradition": "Zoroastrianism",
+  "source": "Vendidad 3:31 (Darmesteter)",
+  "href": "/read/vendidad/vendidad/3#v31",
+  "decoys": [
+   "Ancient Egypt",
+   "Taoism",
+   "Greek & Roman"
+  ]
+ },
+ {
+  "id": "bright-flames",
+  "text": "Hear ye then with your ears; see ye the bright flames with the (eyes of the) Better Mind.",
+  "tradition": "Zoroastrianism",
+  "source": "Gathas 3:2 (Mills)",
+  "href": "/read/gathas/gathas/3#v2",
+  "decoys": [
+   "Hinduism",
+   "Judaism",
+   "Christianity"
+  ]
+ },
+ {
+  "id": "choose-aright",
+  "text": "a better thing, they two, and a worse, as to thought, as to word, and as to deed. And between these two let the wisely acting choose aright.",
+  "tradition": "Zoroastrianism",
+  "source": "Gathas 3:3 (Mills)",
+  "href": "/read/gathas/gathas/3#v3",
+  "decoys": [
+   "Buddhism",
+   "Christianity",
+   "Islam"
+  ]
+ },
+ {
+  "id": "floating-oil",
+  "text": "when the earth, young and like unto floating oil, drifted about medusa-like",
+  "tradition": "Shinto",
+  "source": "Kojiki 1:1 (Chamberlain)",
+  "href": "/read/kojiki/kojiki/1#v1",
+  "decoys": [
+   "Hinduism",
+   "Ancient Egypt",
+   "Norse"
+  ]
+ },
+ {
+  "id": "cloud-over-sea",
+  "text": "Before Heaven and Earth were produced, there was something which might be compared to a cloud floating over the sea.",
+  "tradition": "Shinto",
+  "source": "Nihongi 1:15 (Aston)",
+  "href": "/read/nihongi/nihongi/1#v15",
+  "decoys": [
+   "Taoism",
+   "Hinduism",
+   "Greek & Roman"
+  ]
+ },
+ {
+  "id": "radiant-heart",
+  "text": "Possess a pure, kindly and radiant heart, that thine may be a sovereignty ancient, imperishable and everlasting.",
+  "tradition": "Bahá'í",
+  "source": "Hidden Words 1:1 (Bahá'í World Centre translation)",
+  "href": "/read/hidden-words/hw/1#v1",
+  "decoys": [
+   "Sikhism",
+   "Islam",
+   "Christianity"
+  ]
+ },
+ {
+  "id": "rose-of-love",
+  "text": "In the garden of thy heart plant naught but the rose of love",
+  "tradition": "Bahá'í",
+  "source": "Hidden Words 2:3 (Bahá'í World Centre translation)",
+  "href": "/read/hidden-words/hw/2#v3",
+  "decoys": [
+   "Islam",
+   "Sikhism",
+   "Hinduism"
+  ]
+ },
+ {
+  "id": "noble-created",
+  "text": "Noble have I created thee, yet thou hast abased thyself. Rise then unto that for which thou wast created.",
+  "tradition": "Bahá'í",
+  "source": "Hidden Words 1:22 (Bahá'í World Centre translation)",
+  "href": "/read/hidden-words/hw/1#v22",
+  "decoys": [
+   "Christianity",
+   "Islam",
+   "Judaism"
+  ]
+ },
+ {
+  "id": "best-beloved-justice",
+  "text": "The best beloved of all things in My sight is Justice; turn not away therefrom if thou desirest Me",
+  "tradition": "Bahá'í",
+  "source": "Hidden Words 1:2 (Bahá'í World Centre translation)",
+  "href": "/read/hidden-words/hw/1#v2",
+  "decoys": [
+   "Judaism",
+   "Islam",
+   "Zoroastrianism"
+  ]
+ },
+ {
+  "id": "bread-to-hungry",
+  "text": "I have given bread to the hungry, water to the thirsty, clothes to the naked, a boat to the shipwrecked.",
+  "tradition": "Ancient Egypt",
+  "source": "Book of the Dead, chapter 125:98 (Renouf)",
+  "href": "/read/book-of-the-dead/book-of-the-dead/125#v98",
+  "decoys": [
+   "Christianity",
+   "Judaism",
+   "Islam"
+  ],
+  "note": "From the declaration a dead person makes before the gods."
+ },
+ {
+  "id": "not-proud",
+  "text": "Be not proud because thou art learned; but discourse with the ignorant man, as with the sage.",
+  "tradition": "Ancient Egypt",
+  "source": "Instruction of Ptahhotep 1:7 (Gunn)",
+  "href": "/read/ptahhotep/ptahhotep/1#v7",
+  "decoys": [
+   "Confucianism",
+   "Judaism",
+   "Stoicism"
+  ]
+ },
+ {
+  "id": "silence-profitable",
+  "text": "Silence is more profitable unto thee than abundance of speech.",
+  "tradition": "Ancient Egypt",
+  "source": "Instruction of Ptahhotep 1:32 (Gunn)",
+  "href": "/read/ptahhotep/ptahhotep/1#v32",
+  "decoys": [
+   "Judaism",
+   "Confucianism",
+   "Norse"
+  ]
+ },
+ {
+  "id": "follow-thine-heart",
+  "text": "Follow thine heart during thy lifetime; do not more than is commanded thee.",
+  "tradition": "Ancient Egypt",
+  "source": "Instruction of Ptahhotep 1:19 (Gunn)",
+  "href": "/read/ptahhotep/ptahhotep/1#v19",
+  "decoys": [
+   "Greek & Roman",
+   "Stoicism",
+   "Confucianism"
+  ]
+ },
+ {
+  "id": "what-omitted",
+  "text": "Let not sleep e’er close thy tired eyes\nWithout thou ask thyself: What have I omitted and what done?",
+  "tradition": "Greek & Roman",
+  "source": "Golden Verses of Pythagoras 3:22 (Redfield)",
+  "href": "/read/golden-verses/golden-verses/3#v22",
+  "decoys": [
+   "Stoicism",
+   "Bahá'í",
+   "Confucianism"
+  ],
+  "note": "A self-examination at bedtime, from the Pythagorean tradition."
+ },
+ {
+  "id": "half-whole",
+  "text": "They know not how much more the half is than the whole",
+  "tradition": "Greek & Roman",
+  "source": "Hesiod, Works and Days 1:4 (Evelyn-White)",
+  "href": "/read/hesiod/works-days/1#v4",
+  "decoys": [
+   "Taoism",
+   "Confucianism",
+   "Judaism"
+  ]
+ },
+ {
+  "id": "sweat-goodness",
+  "text": "between us and Goodness the gods have placed the sweat of our brows: long and steep is the path that leads to her",
+  "tradition": "Greek & Roman",
+  "source": "Hesiod, Works and Days 1:26 (Evelyn-White)",
+  "href": "/read/hesiod/works-days/1#v26",
+  "decoys": [
+   "Norse",
+   "Zoroastrianism",
+   "Ancient Egypt"
+  ]
+ },
+ {
+  "id": "die-or-live",
+  "text": "The hour of departure has arrived, and we go our ways—I to die, and you to live. Which is better God only knows.",
+  "tradition": "Greek & Roman",
+  "source": "Plato, Apology 1:75 (Jowett)",
+  "href": "/read/plato-dialogues/apology/1#v75",
+  "decoys": [
+   "Christianity",
+   "Stoicism",
+   "Judaism"
+  ],
+  "note": "Socrates at the end of his trial, as told by Plato."
+ },
+ {
+  "id": "cattle-die",
+  "text": "Cattle die, and kinsmen die,\nAnd so one dies one’s self;\nBut a noble name will never die,\nIf good renown one gets.",
+  "tradition": "Norse",
+  "source": "Poetic Edda 2:77 (Bellows)",
+  "href": "/read/edda/poetic-edda/2#v77",
+  "decoys": [
+   "Ancient Egypt",
+   "Greek & Roman",
+   "Judaism"
+  ]
+ },
+ {
+  "id": "road-to-friend",
+  "text": "But wide and straight is the way to a friend,\nThough far away he fare.",
+  "tradition": "Norse",
+  "source": "Poetic Edda 2:34 (Bellows)",
+  "href": "/read/edda/poetic-edda/2#v34",
+  "decoys": [
+   "Greek & Roman",
+   "Confucianism",
+   "Ancient Egypt"
+  ]
+ },
+ {
+  "id": "man-delight",
+  "text": "Rich did I feel when a comrade I found,\nFor man is man’s delight.",
+  "tradition": "Norse",
+  "source": "Poetic Edda 2:47 (Bellows)",
+  "href": "/read/edda/poetic-edda/2#v47",
+  "decoys": [
+   "Greek & Roman",
+   "Confucianism",
+   "Christianity"
+  ]
+ },
+ {
+  "id": "half-loaf",
+  "text": "With half a loaf and a half-filled cup\nA friend full fast I made.",
+  "tradition": "Norse",
+  "source": "Poetic Edda 2:52 (Bellows)",
+  "href": "/read/edda/poetic-edda/2#v52",
+  "decoys": [
+   "Judaism",
+   "Greek & Roman",
+   "Ancient Egypt"
+  ]
+ },
+ {
+  "id": "best-revenge",
+  "text": "The best way of avenging thyself is not to become like [the wrong-doer].",
+  "tradition": "Stoicism",
+  "source": "Meditations 6:6 (Long)",
+  "href": "/read/meditations/med/6#v6",
+  "decoys": [
+   "Christianity",
+   "Buddhism",
+   "Confucianism"
+  ]
+ },
+ {
+  "id": "emerald",
+  "text": "Whatever any one does or says, I must be emerald and keep my color.",
+  "tradition": "Stoicism",
+  "source": "Meditations 7:15 (Long)",
+  "href": "/read/meditations/med/7#v15",
+  "decoys": [
+   "Buddhism",
+   "Taoism",
+   "Greek & Roman"
+  ]
+ },
+ {
+  "id": "fountain-within",
+  "text": "Within is the fountain of good, and it will ever bubble up, if thou wilt ever dig.",
+  "tradition": "Stoicism",
+  "source": "Meditations 7:59 (Long)",
+  "href": "/read/meditations/med/7#v59",
+  "decoys": [
+   "Christianity",
+   "Hinduism",
+   "Sikhism"
+  ]
+ },
+ {
+  "id": "time-river",
+  "text": "Time is like a river made up of the events which happen, and a violent stream",
+  "tradition": "Stoicism",
+  "source": "Meditations 4:43 (Long)",
+  "href": "/read/meditations/med/4#v43",
+  "decoys": [
+   "Buddhism",
+   "Taoism",
+   "Hinduism"
+  ]
+ },
+ {
+  "id": "wish-as-happens",
+  "text": "Demand not that events should happen as you wish; but wish them to happen as they do happen, and you will go on well.",
+  "tradition": "Stoicism",
+  "source": "Enchiridion 1:8 (Higginson)",
+  "href": "/read/enchiridion/ench/1#v8",
+  "decoys": [
+   "Buddhism",
+   "Taoism",
+   "Confucianism"
+  ]
+ }
+]
