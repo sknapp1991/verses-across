@@ -7,7 +7,10 @@
  * - slow: a Slow reading passage sat with, once per passage per day (va-slow-reading:journal:v1, one entry each);
  * - compare: a chapter read for 30 seconds side by side with a second version (activity.ts), once per chapter;
  * - words: a verse whose original words were looked into (a word tapped in Original words), once per verse;
- * - returned: a chapter come back to (read or heard) 3 days or more after the first time (activity.ts days).
+ * - returned: a chapter come back to (read or heard) 3 days or more after the first time (activity.ts days);
+ * - plan: a day of a "Read this book in N days" plan read (book-plans.ts; plan-walk-bar.tsx and the Plans panel call
+ *   notePlanDay), once per plan day, at most PLAN_DAYS_PER_DAY a day on each device (so restarting a plan over and over
+ *   can't run it up).
  *
  * Private: every key is a short one-way hash (FNV-1a, 10 hex characters; unsalted, so not secret: a short list of chapters could be matched by guessing), so the record,
  * which syncs end-to-end encrypted, does not spell out what was read. Memorize keeps the day after its hash ("h:…@2026-12-23") for the daily
@@ -27,16 +30,23 @@ export const DEPTH_KEY = "va-depth:v1";
 /** Fired on window when the kept sets grow (here or from sync), so Progress re-counts. */
 export const DEPTH_EVENT = "va-depth";
 
-export type DepthKind = "path" | "memorize" | "slow" | "compare" | "words" | "returned";
-export const DEPTH_KINDS: DepthKind[] = ["path", "memorize", "slow", "compare", "words", "returned"];
+export type DepthKind = "path" | "memorize" | "slow" | "compare" | "words" | "returned" | "plan";
+export const DEPTH_KINDS: DepthKind[] = ["path", "memorize", "slow", "compare", "words", "returned", "plan"];
 export type DepthSets = Record<DepthKind, string[]>;
 export type DepthCounts = Record<DepthKind, number>;
 
 /**
- * The most kept per kind (past it a kind stops growing; it never shrinks). Sized so the whole record stays under about
- * 175 KB at worst: 1,000 × 15 bytes (path, slow), 2,000 × 26 (memorize, with its day), 2,000 × 15 (the other three).
+ * The most kept per kind (past it a kind stops growing; it never shrinks: a record already past it, kept under an older
+ * cap, keeps what it has: unionDepth). Sized so the whole record stays under about
+ * 187 KB at the true worst case (every kind full, Memorize spread over 365 distinct days; scripts/test-xp-depth.mts
+ * builds it and holds it under 190 KB): 3,650 × 26 bytes (memorize, with its day: 10 a day for a year), 1,500 × 15
+ * (compare), 1,300 × 15 (returned), 1,000 × 15 (path, slow, words), 300 × 15 (book plan days). Compare and returned
+ * were 2,000 and 1,500 until the plan days came (Dec 23). Compare began that day, but returned is filled from the whole
+ * reading history (keepDepth), so a long-time reader's record may already be past 1,300: it is kept whole, as above.
  */
-export const MAX_PER_KIND: Record<DepthKind, number> = { path: 1000, slow: 1000, memorize: 3650, compare: 2000, words: 1000, returned: 1500 };
+export const MAX_PER_KIND: Record<DepthKind, number> = { path: 1000, slow: 1000, memorize: 3650, compare: 1500, words: 1000, returned: 1300, plan: 300 };
+/** Book plan days counted a day on one device, at most (book-plans.ts; +45 XP a day at most). */
+export const PLAN_DAYS_PER_DAY = 3;
 /** Memorize counts at most this many cards a day (so at most +100 XP a day from it; Dec 23). */
 export const MEMORIZE_PER_DAY = 10;
 /** "Came back to it": read or heard again this many days or more after the first time. */
@@ -86,21 +96,36 @@ export function normalizeKey(kind: DepthKind, k: unknown): string | null {
 
 /* ---------------- the record ---------------- */
 
-export const emptyDepth = (): DepthSets => ({ path: [], memorize: [], slow: [], compare: [], words: [], returned: [] });
+export const emptyDepth = (): DepthSets => ({ path: [], memorize: [], slow: [], compare: [], words: [], returned: [], plan: [] });
+
+/** How many distinct current keys a record's list holds (what a kind already has, for the grandfathered cap). */
+function keyCount(kind: DepthKind, list: unknown): number {
+  if (!Array.isArray(list)) return 0;
+  const s = new Set<string>();
+  for (const raw of list) {
+    const v = normalizeKey(kind, raw);
+    if (v) s.add(v);
+  }
+  return s.size;
+}
 
 /**
  * Records joined, kind by kind: everything in the first, then what the next ones add, each key once, up to the kind's
  * cap (and for Memorize, up to MEMORIZE_PER_DAY a day). The first record's keys always come first, so joining never
- * gives fewer than the first had (when it is within the caps, as every kept record is).
+ * gives fewer than the first had. The cap is grandfathered: a kind that already holds more than MAX_PER_KIND (kept
+ * under an older, higher cap) keeps all it has and stops growing there, never trimmed; the same rule as sync's
+ * unionEntries (max of the cap and either side's length), so the two never disagree and nothing loops.
  */
 export function unionDepth(...records: Partial<DepthSets>[]): DepthSets {
   const out = emptyDepth();
   for (const k of DEPTH_KINDS) {
     const seen = new Set<string>();
     const perDay = new Map<string, number>();
+    let cap = MAX_PER_KIND[k];
+    for (const r of records) if (Array.isArray(r[k]) && r[k]!.length > cap) cap = Math.max(cap, keyCount(k, r[k]));
     for (const r of records)
       for (const raw of Array.isArray(r[k]) ? r[k]! : []) {
-        if (seen.size >= MAX_PER_KIND[k]) break;
+        if (seen.size >= cap) break;
         const v = normalizeKey(k, raw);
         if (!v || seen.has(v)) continue;
         if (k === "memorize") {
@@ -241,6 +266,35 @@ function save(next: DepthSets, fromSync = false): boolean {
 export function noteDepth(kind: Exclude<DepthKind, "memorize">, key: string) {
   if (!key) return;
   save(unionDepth(readDepth(), { [kind]: [hashKey(key)] }));
+}
+
+const PLAN_DAY_COUNT = "va-depth-plan-day:v1";
+/**
+ * A day of a book plan read (`key`: "<plan id>@<since>#<first>-<last chapter>", book-plan-progress.ts planDayKeys;
+ * hashed here). Once per plan day ever, and at most
+ * PLAN_DAYS_PER_DAY new ones a day on this device (`today`: local YYYY-MM-DD); a day past the cap is counted on a later
+ * day, when it is seen again. True if it was counted now.
+ */
+export function notePlanDay(key: string, today: string): boolean {
+  if (!key || !DAY.test(today)) return false;
+  const h = hashKey(key);
+  const kept = readDepth();
+  if (kept.plan.indexOf(h) >= 0) return false;
+  let count = { d: today, n: 0 };
+  try {
+    const c = obj(JSON.parse(localStorage.getItem(PLAN_DAY_COUNT) ?? "null"));
+    if (c.d === today && typeof c.n === "number") count = { d: today, n: c.n };
+  } catch {
+    /* unreadable: a fresh count */
+  }
+  if (count.n >= PLAN_DAYS_PER_DAY) return false;
+  if (!save(unionDepth(kept, { plan: [h] }))) return false;
+  try {
+    localStorage.setItem(PLAN_DAY_COUNT, JSON.stringify({ d: today, n: count.n + 1 }));
+  } catch {
+    /* private browsing */
+  }
+  return true;
 }
 
 /** A Memorize card reviewed here today (memorize.tsx): once per card per day, at most MEMORIZE_PER_DAY a day. */

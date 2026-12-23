@@ -6,8 +6,9 @@
  */
 import { useMemo } from "react";
 import type { BookRef } from "./catalog";
-import { ALL_PLANS, customPlanDef, dayNote, planDays, planStanding, useCustomPlans, useStartedPlans } from "./plans";
-import { SITE_SIDE } from "./site";
+import { spanLabel } from "./book-plans";
+import { planDone } from "./book-plan-progress";
+import { dayNote, planDays, planStanding, startedPlanDefs, useCustomPlans, useStartedPlans } from "./plans";
 import { getItem, useStudy } from "./study";
 
 export type PlanWalk = {
@@ -24,19 +25,24 @@ export type PlanWalk = {
   nextDay: number | null;
   /** The one-line note on this day (a starter plan's, or the reader's own plan's), or null. */
   note: string | null;
+  /** How many days the plan has. */
+  total: number;
+  /** A book plan's ("Read in N days", book-plans.ts) day as chapters: "chapters 5–6"; null for other plans. */
+  span: string | null;
 };
 
 const same = (a: BookRef, b: BookRef) => a.work === b.work && a.book === b.book && a.chapter === b.chapter;
 
-type Entry = { id: string; name: string; start: number; days: BookRef[][]; /** a note per day, same order as days */ notes?: (string | null)[] };
+type Entry = { id: string; name: string; start: number; days: BookRef[][]; /** a note per day, same order as days */ notes?: (string | null)[]; bookPlan?: boolean; /** this plan's own (book-plan-progress.ts planDone) */ isDone?: (r: BookRef) => boolean };
 
 /**
  * The plan (most recently started first) whose current day, or today's calendar day, holds `ref`. A finished plan
  * never shows. Days to catch up are not "today", so a chapter from an old day shows no bar.
  */
-export function walkOf(plans: Entry[], ref: BookRef, isDone: (r: BookRef) => boolean, now = Date.now()): PlanWalk | null {
+export function walkOf(plans: Entry[], ref: BookRef, defaultDone: (r: BookRef) => boolean, now = Date.now()): PlanWalk | null {
   const sorted = [...plans].sort((a, b) => b.start - a.start);
   for (const p of sorted) {
+    const isDone = p.isDone ?? defaultDone;
     const st = planStanding(p.days, p.start, isDone, now);
     if (st.next < 0) continue;
     for (const i of new Set([st.next, st.calendar])) {
@@ -54,7 +60,7 @@ export function walkOf(plans: Entry[], ref: BookRef, isDone: (r: BookRef) => boo
           nextDay = j + 1;
         }
       }
-      return { planId: p.id, name: p.name, day: i + 1, count: day.length, pos: at + 1, next, nextDay, note: p.notes?.[i] ?? null };
+      return { planId: p.id, name: p.name, day: i + 1, count: day.length, pos: at + 1, next, nextDay, note: p.notes?.[i] ?? null, total: p.days.length, span: p.bookPlan ? spanLabel(day) : null };
     }
   }
   return null;
@@ -66,8 +72,8 @@ export function usePlanWalk(ref: BookRef): PlanWalk | null {
   const mine = useCustomPlans();
   const { ready, items } = useStudy();
   const entries = useMemo<Entry[]>(() => {
-    const defs = [...mine.map(customPlanDef), ...ALL_PLANS.filter((p) => (p.side ?? "scriptures") === SITE_SIDE)].filter((p) => started[p.id]);
-    return defs.map((p) => ({ id: p.id, name: p.name, start: started[p.id].start, days: planDays(p), notes: planDays(p).map((_, i) => dayNote(p, i)) }));
+    const defs = startedPlanDefs(started, mine, true);
+    return defs.map((p) => ({ id: p.id, name: p.name, start: started[p.id].start, days: planDays(p), notes: planDays(p).map((_, i) => dayNote(p, i)), bookPlan: !!p.bookPlan, isDone: planDone(p, started[p.id].start) }));
   }, [started, mine]);
   return useMemo(
     () => (ready && entries.length ? walkOf(entries, ref, (r) => !!getItem("studied", r)) : null),

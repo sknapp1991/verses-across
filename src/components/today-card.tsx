@@ -13,12 +13,13 @@ import { chapterTitle, DEFAULT_LOCATION, DEFAULT_VERSIONS, findBook, readHref, t
 import { getSettings, useSettings } from "@/lib/settings";
 import { SITE_SIDE } from "@/lib/site";
 import { headsUpDone, markHeadsUpDone, setMode, useMode } from "@/lib/mode";
-import { ALL_PLANS, customPlanDef, dayNote, planDays, useCustomPlans, useStartedPlans, type PlanDef } from "@/lib/plans";
-import { getItem, useStudy } from "@/lib/study";
+import { dayNote, planDays, startedPlanDefs, useCustomPlans, useStartedPlans, type PlanDef } from "@/lib/plans";
+import { useStudy } from "@/lib/study";
 import { useActivity } from "@/lib/activity";
 import { dotSpoken, firstPick, isReadingDay, weekDots, weekLine, welcomeBack } from "@/lib/simple-home";
 import { showStartHere, starterById, tipsDue } from "@/lib/starter-plans";
 import { useMyScriptures } from "./my-scriptures";
+import { planDone } from "@/lib/book-plan-progress";
 import { BeforeYouStart, StartHereLink } from "./start-here";
 import { AskHelperButton } from "./ask-helper-button";
 import { SET_ME_UP_PROMPT } from "@/lib/helper-showcase";
@@ -183,15 +184,16 @@ function PlanStep() {
   const { ready } = useStudy(); // (re-renders when a chapter is ticked)
   const own = useCustomPlans(); // (the reader's own plans count too)
   const plan = useMemo(() => {
-    const mine = [...own.map(customPlanDef), ...ALL_PLANS.filter((p) => (p.side ?? "scriptures") === SITE_SIDE)].filter((p) => started[p.id]);
+    const mine = startedPlanDefs(started, own, true);
     return mine.sort((a, b) => started[b.id].start - started[a.id].start)[0] as PlanDef | undefined;
   }, [started, own]);
   const days = useMemo(() => (plan ? planDays(plan) : []), [plan]);
   if (!plan || !ready || !days.length) return null;
-  const next = days.findIndex((d) => !d.every((r) => getItem("studied", r)));
+  const done = planDone(plan, started[plan.id].start); // (a book plan: only what was read since it began)
+  const next = days.findIndex((d) => !d.every(done));
   if (next < 0) return null; // (finished: Plans & Goals says so)
   const day = days[next];
-  const go = day.find((r) => !getItem("studied", r)) ?? day[0];
+  const go = day.find((r) => !done(r)) ?? day[0];
   const note = dayNote(plan, next);
   return (
     <>

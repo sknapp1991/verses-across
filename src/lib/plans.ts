@@ -11,6 +11,7 @@ import { SITE_SIDE, type Side } from "./site";
 import { touch } from "./stamps";
 import { dayIndex } from "./local-day";
 import { STARTERS, starterDays } from "./starter-plans";
+import { bookPlanDefs, bookPlanEntry, bookPlanId, isBookPlanId, type StartMode } from "./book-plans";
 
 /** side: the site the plan's texts are on (each site offers only its own plans; scriptures when left out). */
 /** `fixedDays`: the reader's own plan, already split into days (with a note each); planDays uses it as it is. */
@@ -27,12 +28,17 @@ export type PlanDef = {
   starter?: boolean;
   /** The tradition (religion id) a starter belongs to. */
   trad?: string;
+  /** A "Read this book in N days" plan (book-plans.ts): one book at the reader's pace; stopped, not deleted. */
+  bookPlan?: boolean;
+  /** A book plan's ticks count from this time (book-plans.ts bookPlanEntry), and its XP days from `paced`. */
+  since?: number;
+  paced?: number;
 };
 
 /** A day's one-line note (starter plans and the reader's own), or null. */
 export const dayNote = (p: Pick<PlanDef, "fixedDays">, i: number): string | null => p.fixedDays?.[i]?.note?.trim() || null;
 /** The reader's own plan (made with the helper), as opposed to a built-in one: only these are deleted rather than stopped. */
-export const isOwnPlan = (p: Pick<PlanDef, "fixedDays" | "starter">) => !!p.fixedDays && !p.starter;
+export const isOwnPlan = (p: Pick<PlanDef, "fixedDays" | "starter" | "bookPlan">) => !!p.fixedDays && !p.starter && !p.bookPlan;
 
 const QURAN_VERSES = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6]; // prettier-ignore
 
@@ -94,7 +100,9 @@ export function planDays(p: PlanDef): BookRef[][] {
 /* ---------- started plans (this device) ---------- */
 
 const KEY = "gs:plans:v1";
-type Started = Record<string, { start: number }>;
+/** `split`: a book plan's chapters per day (book-plans.ts); the built-in and own plans keep only their start. */
+export type StartedEntry = { start: number; split?: number[]; since?: number; paced?: number };
+type Started = Record<string, StartedEntry>;
 let started: Started | null = null;
 const subs = new Set<() => void>();
 const EMPTY: Started = {};
@@ -131,10 +139,41 @@ export function useStartedPlans(): Started {
   );
 }
 export const startPlan = (id: string) => write({ ...read(), [id]: { start: Date.now() } });
-export const stopPlan = (id: string) => {
+/**
+ * Start "Read this book in N days" (book-plans.ts) with its split (chapters per day). `mode` (book-plans.ts
+ * bookPlanEntry): "first" counts from midnight today, "again" (read it again, start over) from now, "pace" keeps the
+ * plan under way and only changes its days.
+ */
+export const startBookPlan = (work: string, book: string, split: number[], mode: StartMode, now = Date.now()): StartedEntry => {
+  const id = bookPlanId(work, book);
+  const entry = bookPlanEntry(split, mode, now, read()[id], stoppedAt(id));
+  write({ ...read(), [id]: entry });
+  return entry;
+};
+/* When a book plan was last stopped on this device (book-plans.ts bookPlanEntry "first"); this device only, kept a day. */
+const STOPPED = "va-book-plans-stopped:v1";
+function stoppedAt(id: string): number {
+  try {
+    const v = (JSON.parse(localStorage.getItem(STOPPED) ?? "{}") as Record<string, unknown>)[id];
+    return typeof v === "number" && isFinite(v) ? v : 0;
+  } catch {
+    return 0;
+  }
+}
+export const stopPlan = (id: string, now = Date.now()) => {
   const next = { ...read() };
   delete next[id];
   write(next);
+  if (!isBookPlanId(id)) return;
+  try {
+    const all = JSON.parse(localStorage.getItem(STOPPED) ?? "{}") as Record<string, number>;
+    const kept: Record<string, number> = {};
+    for (const [k, t] of Object.entries(all)) if (typeof t === "number" && now - t < 86_400_000) kept[k] = t; // (a day is enough)
+    kept[id] = now;
+    localStorage.setItem(STOPPED, JSON.stringify(kept));
+  } catch {
+    /* private browsing: the XP rule still holds (book-plans.ts bookPlanEntry) */
+  }
 };
 /* Plans finished and then stopped (so they still count for badges and levels). "<id>@<start>" each. */
 const DONE = "va-plans-done:v1";
@@ -220,6 +259,15 @@ export const customPlanDef = (p: CustomPlan): PlanDef => ({
   chapters: () => p.days.flatMap((d) => d.refs),
   fixedDays: p.days,
 });
+
+/**
+ * Every started plan's definition, newest kinds first: the reader's own plans, then book plans ("Read in N days"), then
+ * the built-in ones. `siteOnly`: only this site's (the reader's own plans have no site, so they always count).
+ */
+export function startedPlanDefs(started: Started, mine: CustomPlan[], siteOnly = false): PlanDef[] {
+  const here = (p: PlanDef) => !siteOnly || (p.side ?? "scriptures") === SITE_SIDE;
+  return [...mine.map(customPlanDef), ...bookPlanDefs(started).filter(here), ...ALL_PLANS.filter(here)].filter((p) => started[p.id]);
+}
 
 /** 0-based day number since the plan started (calendar days, local time; lib/local-day.ts, shared with the study paths). */
 export { dayIndex };

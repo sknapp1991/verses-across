@@ -19,6 +19,11 @@ export type StudyItem = StudyRef & {
   again?: number[];
   /** "Studied again" times taken back (Undo last), so syncing with another device doesn't bring them back. */
   againUndone?: number[];
+  /**
+   * "studied": when it was ticked for a "Read in N days" plan after it was first studied (book-plan-progress.ts). Not
+   * re-reads, so they add no "studied again" XP; joined across devices like `again` (times taken back go in againUndone).
+   */
+  planAt?: number[];
   createdAt: number;
   updatedAt: number;
 };

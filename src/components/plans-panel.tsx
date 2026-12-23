@@ -6,12 +6,10 @@
  * or weekly goals or a date to finish a book (Goals stay here).
  */
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { chapterTitle, DEFAULT_VERSIONS, findBook, readHref, type BookRef } from "@/lib/catalog";
 import { useMode } from "@/lib/mode";
 import {
-  ALL_PLANS,
-  customPlanDef,
   dayNote,
   isOwnPlan,
   planDays,
@@ -21,12 +19,13 @@ import {
   recordFinished,
   removeCustomPlan,
   startPlan,
+  startedPlanDefs,
   stopPlan,
   useCustomPlans,
   useStartedPlans,
   type PlanDef,
 } from "@/lib/plans";
-import { getItem, toggle, useStudy } from "@/lib/study";
+import { useStudy } from "@/lib/study";
 import { closePanel, toast } from "@/lib/ui-store";
 import { CalendarIcon } from "./icons";
 import { GuidedTabs, ForYouTab, PathsTab, ThemesTab } from "./guided-reading";
@@ -38,6 +37,8 @@ import { TipsFold } from "./start-here";
 import { useMyScriptures } from "./my-scriptures";
 import { startersOrdered } from "@/lib/starter-plans";
 import { PanelHeader } from "./panel-header";
+import { noteBookPlanDays, planDone, setPlanTick } from "@/lib/book-plan-progress";
+import { stopAsks } from "@/lib/book-plans";
 
 const label = (r: BookRef) => chapterTitle(findBook(r.work, r.book), r.chapter, r.book);
 
@@ -67,8 +68,8 @@ function PlansTab({ onNavigate }: { onNavigate?: () => void }) {
   const mine = useCustomPlans();
   // a plan started on the other site shows here too (its readings open there); only new ones are this site's.
   // The reader's own plans (made with the helper) are listed first; they are started when saved.
-  const own = useMemo(() => mine.map(customPlanDef), [mine]);
-  const active = [...own.filter((p) => started[p.id]), ...ALL_PLANS.filter((p) => started[p.id])];
+  // (book plans, "Read in N days", come after the reader's own: book-plans.ts)
+  const active = useMemo(() => startedPlanDefs(started, mine), [started, mine]);
   const others = PLANS.filter((p) => !p.starter && !started[p.id]);
   // "New here? Start here": the starters not started yet, the reader's own tradition first
   const chosen = useMyScriptures();
@@ -129,24 +130,30 @@ function ActivePlan({ plan, start, onNavigate, fresh }: { plan: PlanDef; start: 
   useStudy(); // re-render when chapters are ticked
   const { ref, versions } = useReaderState();
   const days = useMemo(() => planDays(plan), [plan]);
-  const done = (r: BookRef) => !!getItem("studied", r);
+  // (a book plan counts only what was read since it began: book-plan-progress.ts planDone)
+  const done = planDone(plan, start);
   // Show the first day not finished yet (catch up at your own pace); "on track" compares with the calendar.
   const { finished, total, next, behind } = planStanding(days, start, done);
+  // a book plan's days read count for XP (depth.ts notePlanDay; ticked here or anywhere)
+  useEffect(() => {
+    if (plan.bookPlan && finished > 0) noteBookPlanDays(plan, start, days);
+  }, [plan, start, days, finished]);
   const today = next >= 0 ? days[next] : null;
   // The chapters the last "Mark day N as read" ticked, so it can be undone.
   const [undo, setUndo] = useState<{ day: number; refs: BookRef[]; at: number } | null>(null);
   const markDay = () => {
     if (!today) return;
     const refs = today.filter((r) => !done(r));
-    refs.forEach((r) => toggle("studied", r));
+    refs.forEach((r) => setPlanTick(plan, start, r, true));
     setUndo({ day: next + 1, refs, at: next + 1 });
   };
   const undoMark = () => {
-    undo?.refs.forEach((r) => done(r) && toggle("studied", r));
+    undo?.refs.forEach((r) => setPlanTick(plan, start, r, false));
     setUndo(null);
   };
   const href = (r: BookRef) => readHref(r, r.work === ref.work ? versions : DEFAULT_VERSIONS[r.work]);
   const [open, setOpen] = useState(false);
+  const [askStop, setAskStop] = useState(false);
 
   // Simple mode (Dec 1): no "behind", just what's left to read at your own pace
   const { simple } = useMode();
@@ -210,7 +217,7 @@ function ActivePlan({ plan, start, onNavigate, fresh }: { plan: PlanDef; start: 
                   <button
                     type="button"
                     aria-label={ok ? `Untick ${label(r)}` : `Tick ${label(r)} as read`}
-                    onClick={() => toggle("studied", r)}
+                    onClick={() => setPlanTick(plan, start, r, !ok)}
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border text-sm ${ok ? "border-accent bg-accent text-accent-ink" : "border-line"}`}
                   >
                     {ok ? "✓" : ""}
@@ -237,10 +244,32 @@ function ActivePlan({ plan, start, onNavigate, fresh }: { plan: PlanDef; start: 
         </p>
       )}
       {plan.starter && <TipsFold planId={plan.id} />}
+      {askStop ? (
+        // a book plan under way: stopping is asked inline (two taps), since a new plan of the book starts from day 1
+        <p className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-muted">
+          <span>Stop this plan? Your ticks stay, but a new plan later starts from day 1.</span>
+          <button
+            type="button"
+            onClick={() => {
+              stopPlan(plan.id);
+              toast(`Stopped ${plan.name} (your ticks are kept)`);
+            }}
+            className="min-h-10 font-semibold text-accent hover:underline"
+          >
+            Yes, stop
+          </button>
+          <button type="button" onClick={() => setAskStop(false)} className="min-h-10 text-faint hover:text-ink hover:underline">
+            Keep it
+          </button>
+        </p>
+      ) : (
       <button
         type="button"
         onClick={() => {
-          if (!today) recordFinished(plan.id, start); // finished: still counts after stopping
+          if (plan.bookPlan && stopAsks(next)) return setAskStop(true);
+          // finished: still counts after stopping (not a book plan: those are the reader's to restart at will, so their
+          // XP is per day read instead, depth.ts notePlanDay)
+          if (!today && !plan.bookPlan) recordFinished(plan.id, start);
           // the reader's own plan has nothing to restart from, so stopping it deletes it (after asking)
           if (isOwnPlan(plan)) {
             if (!window.confirm(`Delete your plan “${plan.name}”? Your ticks on its chapters are kept.`)) return;
@@ -251,10 +280,11 @@ function ActivePlan({ plan, start, onNavigate, fresh }: { plan: PlanDef; start: 
           stopPlan(plan.id);
           toast(`Stopped ${plan.name} (your ticks are kept)`);
         }}
-        className="mt-1 text-xs text-faint underline-offset-2 hover:text-ink hover:underline"
+        className="mt-1 min-h-10 text-xs text-faint underline-offset-2 hover:text-ink hover:underline"
       >
         {isOwnPlan(plan) ? "Delete this plan" : "Stop this plan"}
       </button>
+      )}
       </div>
       )}
     </section>

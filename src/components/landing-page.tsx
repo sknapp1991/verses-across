@@ -34,6 +34,8 @@ import { SITE_NAME, SITE_ORIGIN, SITE_SIDE } from "@/lib/site";
 import type { Version } from "@/lib/schema";
 import { BackLink, PageChrome } from "./page-chrome";
 import { SharePageButton } from "./share-page-button";
+import { ReadInDaysButton } from "./book-plan-button";
+import { canPlan } from "@/lib/book-plans";
 import { overviewOf } from "@/lib/book-overviews-data";
 import { overviewView } from "@/lib/book-overviews";
 import { REF_PUBLIC } from "@/lib/ref";
@@ -260,12 +262,14 @@ export async function LandingPage({ l }: { l: Page }) {
             </p>
           ))}
           {/* Start reading, and Share: this page's clean address, so a message shows its preview picture (Skylar, Dec 23) */}
-          <p className="flex flex-wrap items-center gap-2">
+          {/* Read in N days (book-plan-button.tsx, Dec 23): a book of 2 chapters or more; a plan under way, or its paces, wrap to a line of their own */}
+          <div className="flex flex-wrap items-center gap-2">
             <Link href={serverReadHref(first)} className="inline-flex min-h-11 items-center rounded-lg bg-accent px-4 font-medium text-accent-ink">
               Start reading: {chapterLabel(firstBook, 1)}
             </Link>
             <SharePageButton path={pathOf(l)} title={`${name} · ${SITE_NAME}`} text={`Read ${name} on ${SITE_NAME}`} />
-          </p>
+            {book && canPlan(l.work, book.id) && <ReadInDaysButton work={l.work} book={book.id} />}
+          </div>
         </header>
 
         {shown ? <BookOverview view={overviewView(shown, REF_PUBLIC)} /> : overview && book && !LIB ? <OverviewDraftSlot work={l.work} book={book.id} /> : null}

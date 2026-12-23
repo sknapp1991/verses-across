@@ -10,9 +10,10 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { chapterTitle, DEFAULT_VERSIONS, findBook, readHref, type BookRef } from "@/lib/catalog";
 import { GUIDED_LABEL, guidedTabs, ownPlanPrompt, pathFits, pickFitting, suggestPlan, type GuidedTab } from "@/lib/guided";
 import { lastRead } from "@/lib/last-read";
-import { ALL_PLANS, customPlanDef, PLANS, planDays, planStanding, STARTER_PLANS, startPlan, useCustomPlans, useStartedPlans, type PlanDef } from "@/lib/plans";
+import { PLANS, planDays, planStanding, STARTER_PLANS, startedPlanDefs, startPlan, useCustomPlans, useStartedPlans, type PlanDef } from "@/lib/plans";
 import { SITE_SIDE } from "@/lib/site";
-import { getItem, useStudy } from "@/lib/study";
+import { useStudy } from "@/lib/study";
+import { planDone } from "@/lib/book-plan-progress";
 import { HARD_DAYS, STUDY_PATHS, type StudyPath } from "@/lib/study-paths";
 import { dayCount, loadPaths, pathPageHref, PATHS_EVENT, progressOf, stateOf } from "@/lib/study-path-progress";
 import { startersFor } from "@/lib/starter-plans";
@@ -66,7 +67,7 @@ function ContinueCard({ plan, start, onNavigate }: { plan: PlanDef; start: numbe
   useStudy(); // re-render when chapters are ticked
   const { ref, versions } = useReaderState();
   const days = useMemo(() => planDays(plan), [plan]);
-  const done = (r: BookRef) => !!getItem("studied", r);
+  const done = planDone(plan, start);
   const { finished, total, next } = planStanding(days, start, done);
   const today = next >= 0 ? days[next] : null;
   if (!today) return null;
@@ -121,11 +122,10 @@ export function ForYouTab({ onNavigate, onTab }: { onNavigate?: () => void; onTa
   }, []);
 
   // (1) the plan in progress, else the starter for the reader's chosen scripture
-  const own = useMemo(() => mine.map(customPlanDef), [mine]);
-  const active = [...own, ...ALL_PLANS].filter((p) => started[p.id]).sort((a, b) => started[b.id].start - started[a.id].start);
+  const active = startedPlanDefs(started, mine).sort((a, b) => started[b.id].start - started[a.id].start);
   const unfinished = active.find((p) => {
     const days = planDays(p);
-    return planStanding(days, started[p.id].start, (r) => !!getItem("studied", r)).next >= 0;
+    return planStanding(days, started[p.id].start, planDone(p, started[p.id].start)).next >= 0;
   });
   const starter = STARTER_PLANS.length ? startersFor(chosen).map((s) => STARTER_PLANS.find((p) => p.id === s.id)).find((p) => p && !started[p.id]) : undefined;
 

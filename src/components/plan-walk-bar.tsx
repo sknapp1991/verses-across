@@ -4,11 +4,13 @@
  * today's reading in a started plan ("Psalms in 30 days · Day 1 · 1 of 5" and Next), and at the chapter's end a button
  * for the next reading of the plan. Ticking "Mark as studied" is the plan's own tick (same store), so there is nothing to link.
  * The bar can be closed for the rest of the visit (this tab); the button at the end stays (it is part of the chapter).
+ * A "Read in N days" book plan (book-plans.ts) shows "Day 3 of 14: chapters 5–6", and reading its chapters ticks them.
  */
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { chapterTitle, DEFAULT_VERSIONS, findBook, readHref, type BookRef } from "@/lib/catalog";
 import { usePlanWalk } from "@/lib/plan-walk";
+import { useBookPlanAutoTick } from "@/lib/book-plan-progress";
 import { CalendarIcon, ChevronRight, CloseIcon } from "./icons";
 
 const label = (r: BookRef) => chapterTitle(findBook(r.work, r.book), r.chapter, r.book);
@@ -34,6 +36,8 @@ const setOff = () => {
 const subscribe = (l: () => void) => (subs.add(l), () => void subs.delete(l));
 
 export function PlanWalkBar({ bookRef, versions }: { bookRef: BookRef; versions: string[] }) {
+  // "Read in N days" (book-plans.ts): reading a planned book's chapter ticks it (even with the line closed)
+  useBookPlanAutoTick(bookRef);
   const walk = usePlanWalk(bookRef);
   const off = useSyncExternalStore(subscribe, isOff, () => true); // (closed on the server: shows only after this device's data is read)
   if (!walk || off) return null;
@@ -41,9 +45,16 @@ export function PlanWalkBar({ bookRef, versions }: { bookRef: BookRef; versions:
     <div role="region" aria-label="Your reading plan" className="shrink-0 border-b border-line/70 bg-raised/60 text-xs text-muted">
     <div className="flex min-h-10 items-center gap-1 pl-3 pr-1">
       <CalendarIcon width={14} height={14} className="shrink-0 text-faint" aria-hidden />
-      <span className="min-w-0 flex-1 truncate">
-        {walk.name} · Day {walk.day} · {walk.pos} of {walk.count}
-      </span>
+      {walk.span ? (
+        // a book plan: "Day 3 of 14: chapters 5–6" (the plan's name is the book's, already on screen)
+        <span className="min-w-0 flex-1 truncate" title={walk.name}>
+          Day {walk.day} of {walk.total}: {walk.span}
+        </span>
+      ) : (
+        <span className="min-w-0 flex-1 truncate">
+          {walk.name} · Day {walk.day} · {walk.pos} of {walk.count}
+        </span>
+      )}
       {walk.next && (
         <Link href={hrefFor(walk.next, bookRef, versions)} className="flex min-h-10 shrink-0 items-center gap-0.5 rounded-md px-2 font-medium text-accent hover:underline" title={label(walk.next)}>
           {walk.nextDay !== walk.day ? `Day ${walk.nextDay}` : "Next"}

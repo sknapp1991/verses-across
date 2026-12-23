@@ -77,6 +77,8 @@ export type Stats = {
   depthCompare?: number;
   depthWords?: number;
   depthReturned?: number;
+  /** Days of "Read this book in N days" plans read (Dec 23; depth.ts notePlanDay, at most 3 a day). */
+  depthPlan?: number;
 };
 
 export type DeviceCounts = {
@@ -92,6 +94,7 @@ export type DeviceCounts = {
   depthCompare: number;
   depthWords: number;
   depthReturned: number;
+  depthPlan: number;
 };
 const NO_COUNTS: DeviceCounts = {
   articlesRead: 0,
@@ -106,6 +109,7 @@ const NO_COUNTS: DeviceCounts = {
   depthCompare: 0,
   depthWords: 0,
   depthReturned: 0,
+  depthPlan: 0,
 };
 /** Sent when an article is ticked, a reflection saved, or a study group joined or left (badges update at once). */
 export const PROGRESS_EVENT = "va-progress";
@@ -152,6 +156,7 @@ export function deviceCounts(): DeviceCounts {
     depthCompare: depth.compare,
     depthWords: depth.words,
     depthReturned: depth.returned,
+    depthPlan: depth.plan,
     labBadges: ALL_LAB_BADGES.filter((b) => typeof labEarned[b.id] === "string").length,
     groupBooks: Array.isArray(finished) ? finished.length : 0,
     articlesRead: art.reads,
@@ -449,6 +454,8 @@ export const XP_RULES: XpRule[] = [
   { label: "each chapter read beside a second version", xp: 15, of: (s) => s.depthCompare ?? 0, depth: true },
   { label: "each verse looked into in its original words", xp: 5, of: (s) => s.depthWords ?? 0, vaOnly: true, depth: true },
   { label: "each chapter come back to, 3 or more days later", xp: 15, of: (s) => s.depthReturned ?? 0, depth: true },
+  // "Read this book in N days" (Dec 23, book-plans.ts): each plan day read, once, at most 3 a day; never taken back
+  { label: "each day of a book plan read (up to 3 a day)", xp: 15, of: (s) => s.depthPlan ?? 0, depth: true },
 ];
 /** A rule's XP for these stats (a count that isn't a number, or below 0, gives 0: a rule can only add). */
 const ruleXp = (r: XpRule, s: Stats) => {

@@ -11,7 +11,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import articleIndex from "../../public/articles/index.json";
 import { DEFAULT_VERSIONS, readHref, type BookRef } from "@/lib/catalog";
-import { ALL_PLANS, customPlanDef, planDays, useCustomPlans, useStartedPlans } from "@/lib/plans";
+import { planDays, startedPlanDefs, useCustomPlans, useStartedPlans } from "@/lib/plans";
 import { getItem, toggle, useStudy } from "@/lib/study";
 import { loadPaths, markDayDone, migrateStoredReadMarks, PATHS_EVENT, type Saved } from "@/lib/study-path-progress";
 import { dayReadingIds, STUDY_PATHS } from "@/lib/study-paths";
@@ -23,6 +23,7 @@ import { laterLabel, laterList, plansToday, refsLabel, studyPathsToday, todaySta
 import type { LearningPath, TodayTask } from "@/lib/learning-paths";
 import { LabTopBar } from "./lab-top-bar";
 import { useNow } from "./use-now";
+import { planDone, setPlanTick } from "@/lib/book-plan-progress";
 
 const card = "rounded-2xl border border-line bg-panel p-4 sm:p-5";
 type LearningLib = typeof import("@/lib/learning-paths");
@@ -117,21 +118,25 @@ export function TodayView() {
 
   /* reading plans (Plans & Goals' own list: the reader's own plans first) */
   const planList = useMemo(() => {
-    const defs = [...mine.map(customPlanDef), ...ALL_PLANS].filter((p) => started[p.id]);
-    return defs.map((plan) => ({ plan, start: started[plan.id].start, days: planDays(plan) }));
+    const defs = startedPlanDefs(started, mine);
+    return defs.map((plan) => ({ plan, start: started[plan.id].start, days: planDays(plan), isDone: planDone(plan, started[plan.id].start) }));
   }, [mine, started]);
   const studied = (r: BookRef) => !!getItem("studied", r);
   // (study.items changes when a chapter is ticked anywhere)
   const plans = useMemo(() => (study.ready ? plansToday(planList, studied, now) : []), [planList, study, now]);
   // "Mark day N as read" ticks the day's chapters not ticked yet; Undo takes back just those (as Plans & Goals does)
+  // (a book plan ticks for itself: book-plan-progress.ts setPlanTick; other plans the plain "studied" tick)
   const [undo, setUndo] = useState<{ plan: string; day: number; refs: BookRef[] } | null>(null);
   const markPlanDay = (plan: string, day: number, refs: BookRef[]) => {
-    const ticked = refs.filter((r) => !getItem("studied", r));
-    ticked.forEach((r) => toggle("studied", r));
+    const p = planList.find((x) => x.plan.id === plan);
+    const isDone = p?.isDone ?? studied;
+    const ticked = refs.filter((r) => !isDone(r));
+    ticked.forEach((r) => (p ? setPlanTick(p.plan, p.start, r, true) : toggle("studied", r)));
     setUndo({ plan, day, refs: ticked });
   };
   const undoPlanDay = () => {
-    undo?.refs.forEach((r) => getItem("studied", r) && toggle("studied", r));
+    const p = planList.find((x) => x.plan.id === undo?.plan);
+    undo?.refs.forEach((r) => (p ? setPlanTick(p.plan, p.start, r, false) : getItem("studied", r) && toggle("studied", r)));
     setUndo(null);
   };
 

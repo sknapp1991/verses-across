@@ -112,9 +112,15 @@ export function planNextLine(next: number, calendar: number, start: number, now 
 }
 
 /** The started plans not finished, with today's reading (Plans & Goals' own reckoning, plans.ts planStanding). */
-export function plansToday(plans: { plan: PlanDef; start: number; days: BookRef[][] }[], isDone: (r: BookRef) => boolean, now = Date.now(), locale?: string): PlanToday[] {
+export function plansToday(
+  plans: { plan: PlanDef; start: number; days: BookRef[][]; /** this plan's own (a book plan's: book-plan-progress.ts planDone) */ isDone?: (r: BookRef) => boolean }[],
+  defaultDone: (r: BookRef) => boolean,
+  now = Date.now(),
+  locale?: string,
+): PlanToday[] {
   const out: PlanToday[] = [];
-  for (const { plan, start, days } of plans) {
+  for (const { plan, start, days, isDone: own } of plans) {
+    const isDone = own ?? defaultDone;
     if (!days.length) continue;
     const s = planStanding(days, start, isDone, now);
     if (s.next < 0) continue; // finished

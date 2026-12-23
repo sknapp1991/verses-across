@@ -73,7 +73,7 @@ for (const [label, xp] of OLD_RULES) {
 }
 const added = A.XP_RULES.filter((r) => !OLD_RULES.some(([l]) => l === r.label));
 check("every new line is a depth line", added.every((r) => r.depth === true), true);
-check("six depth lines", added.length, 6);
+check("seven depth lines (the six of Dec 23, and book plan days: test-book-plans.mts)", added.length, 7);
 check("every depth line adds (xp > 0)", added.every((r) => r.xp > 0), true);
 check("no new line counts volume (verses, minutes, chapters read)", added.some((r) => /verse read|minute|chapter read\b(?! beside)/.test(r.label) && !/beside|come back|original/.test(r.label)), false);
 
@@ -213,14 +213,37 @@ check("a full kind stays full, never smaller", D.unionDepth({ path: big }, { pat
 check("a full kind keeps its own keys first", D.unionDepth({ path: big }, { path: [D.hashKey("new")] }).path.indexOf(D.hashKey("new")), -1);
 check("cleanDepth drops what isn't a key", D.cleanDepth({ path: [3, "", "x".repeat(300)] }).path, []);
 
-// size: the worst case stays under 200 KB
+// size: the true worst case (every kind full; Memorize 10 a day over 365 days) stays under 190 KB
 {
   const full = D.emptyDepth();
   for (const k of D.DEPTH_KINDS)
-    for (let i = 0; full[k].length < D.MAX_PER_KIND[k]; i++) full[k].push(k === "memorize" ? D.memorizeKey(`c${i}`, `2026-${String(1 + (Math.floor(i / 10) % 12)).padStart(2, "0")}-${String(1 + (Math.floor(i / 120) % 28)).padStart(2, "0")}`) : D.hashKey(`${k}${i}`));
+    for (let i = 0; full[k].length < D.MAX_PER_KIND[k]; i++) full[k].push(k === "memorize" ? D.memorizeKey(`c${i}`, new Date(Date.UTC(2026, 0, 1 + Math.floor(i / D.MEMORIZE_PER_DAY))).toISOString().slice(0, 10)) : D.hashKey(`${k}${i}`)); // (10 a day over as many distinct days as the cap allows)
   const bytes = JSON.stringify(D.cleanDepth(full)).length;
   console.log(`  worst-case record: ${bytes} bytes`);
-  check("worst-case record under 200 KB", bytes < 200_000, true);
+  check("worst-case record under 190 KB (room under the 200 KB line)", bytes < 190_000, true);
+  check("worst case: Memorize filled over 365 distinct days", new Set(D.cleanDepth(full).memorize.map((k) => k.slice(k.indexOf("@") + 1))).size, 365);
+}
+
+// a record kept under an older, higher cap (returned was 1,500 until Dec 23; it is filled from the whole history) is
+// grandfathered: read, joined and synced, it keeps every key, so its XP never drops; it just doesn't grow past that
+{
+  const over = Array.from({ length: 1450 }, (_, i) => D.hashKey(`old-returned-${i}`));
+  check("over the cap: read back whole", D.cleanDepth({ returned: over }).returned.length, 1450);
+  check("over the cap: joined with new keys, nothing lost (and it stops growing there)", D.unionDepth({ returned: over }, { returned: [D.hashKey("new")] }).returned.length, 1450);
+  check("over the cap: another device's longer record joins whole", D.unionDepth({ returned: over.slice(0, 100) }, { returned: over }).returned.length, 1450);
+  const xp = (n: number) => A.depthXpOf({ ...oldSave, depthReturned: n } as Stats);
+  store.set(D.DEPTH_KEY, JSON.stringify({ returned: over }));
+  const kept = D.depthCounts(D.readDepth()).returned;
+  D.keepDepth({ v: 1, days: {} });
+  check("over the cap: stored, read, kept: XP never drops", [kept, D.depthCounts(D.readDepth()).returned, xp(D.depthCounts(D.readDepth()).returned) >= xp(1450)], [1450, 1450, true]);
+  // sync's join (unionEntries) uses the same rule, so the two agree and nothing loops
+  const now = { returned: JSON.stringify([...over].sort()) };
+  const merged = SM.mergeEntries(now, { returned: { at: 5, v: JSON.stringify([D.hashKey("x")]) } }, {}, { stamp: 10, keepsAll: true });
+  SM.unionEntries(merged, now, { returned: { at: 5, v: JSON.stringify([D.hashKey("x")]) } }, (k) => D.MAX_PER_KIND[k as keyof typeof D.MAX_PER_KIND]);
+  const synced = JSON.parse(merged.returned.v!) as string[];
+  D.setDepthFromSync({ returned: synced });
+  check("over the cap: sync joins the same way as the device", [synced.length, D.depthCounts(D.readDepth()).returned], [1450, 1450]);
+  store.delete(D.DEPTH_KEY);
 }
 
 // Memorize: at most 10 cards a day (+100 XP a day at most), and at most 10 kept a day (the lifetime cap isn't used up)

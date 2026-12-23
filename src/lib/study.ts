@@ -204,16 +204,25 @@ export async function mergeFromSync(remote: StudyItem[], remoteDeleted: Record<s
       const theirs = cleanAgain(it.again, it.createdAt);
       if (theirs.length) it.again = theirs;
       else delete it.again;
+      const plan = cleanAgain(it.planAt, it.createdAt).slice(-200);
+      if (plan.length) it.planAt = plan;
+      else delete it.planAt;
     }
     // Re-reads on two devices: both kept (the times, joined), whichever device saved last. Times from
     // before the mark was made (an older mark that was undone and made again) don't come back.
-    if (mine && it.kind === "studied" && (mine.again?.length || it.again?.length || mine.againUndone?.length || it.againUndone?.length)) {
+    if (mine && it.kind === "studied" && (mine.again?.length || it.again?.length || mine.againUndone?.length || it.againUndone?.length || mine.planAt?.length || it.planAt?.length)) {
       const base = mine.updatedAt < it.updatedAt ? it : mine;
       // times taken back on either device stay taken back
       const undone = cleanAgain([...(mine.againUndone ?? []), ...(it.againUndone ?? [])], 0);
       const again = cleanAgain([...(mine.again ?? []), ...(it.again ?? [])], base.createdAt).filter((t) => !undone.includes(t));
-      if (again.length !== (mine.again?.length ?? 0) || base !== mine || undone.length !== (mine.againUndone?.length ?? 0))
-        await write({ ...base, again, ...(undone.length ? { againUndone: undone } : {}), updatedAt: Math.max(mine.updatedAt, it.updatedAt) }, undefined, true);
+      // a reading plan's ticks (planAt) are joined the same way
+      const planAt = cleanAgain([...(mine.planAt ?? []), ...(it.planAt ?? [])], base.createdAt).filter((t) => !undone.includes(t)).slice(-200);
+      if (again.length !== (mine.again?.length ?? 0) || planAt.length !== (mine.planAt?.length ?? 0) || base !== mine || undone.length !== (mine.againUndone?.length ?? 0)) {
+        const { again: _a, planAt: _p, ...rest } = base;
+        void _a;
+        void _p;
+        await write({ ...rest, ...(again.length ? { again } : {}), ...(planAt.length ? { planAt } : {}), ...(undone.length ? { againUndone: undone } : {}), updatedAt: Math.max(mine.updatedAt, it.updatedAt) }, undefined, true);
+      }
       continue;
     }
     if (!mine || mine.updatedAt < it.updatedAt) await write(it, undefined, true);
@@ -283,6 +292,34 @@ export function undoStudyAgain(r: StudyRef): number {
   return again.length + 1;
 }
 
+/**
+ * Take back a "Read in N days" plan's ticks made on or after `since` (book-plan-progress.ts setPlanTick): its plan
+ * ticks from then (planAt, remembered as undone so sync doesn't bring them back), and the mark itself if it was first
+ * made then and has no re-reads. Real "Studied again" times are left alone, and so are marks from before.
+ */
+export function untickSince(r: StudyRef, since: number): Promise<void> {
+  const old = getItem("studied", r);
+  if (!old) return Promise.resolve();
+  if (old.createdAt >= since && !old.again?.length) return write(null, old.id);
+  const keepPlan = (old.planAt ?? []).filter((t) => t < since);
+  const gone = (old.planAt ?? []).filter((t) => t >= since);
+  if (!gone.length) return Promise.resolve();
+  const { planAt: _dropPlan, ...rest } = old;
+  void _dropPlan;
+  return write({ ...rest, ...(keepPlan.length ? { planAt: keepPlan } : {}), againUndone: [...(old.againUndone ?? []), ...gone].slice(-200), updatedAt: Date.now() });
+}
+
+/**
+ * Tick a chapter for a "Read in N days" plan (book-plan-progress.ts setPlanTick): a new "studied" mark, or, when it
+ * was studied before, the time in `planAt` (not a re-read: no "studied again" XP, so one tap on a day can't run it up).
+ */
+export function markForPlan(r: StudyRef): Promise<void> {
+  const old = getItem("studied", r);
+  if (!old) return write(make("studied", r));
+  const now = Date.now();
+  return write({ ...old, planAt: [...(old.planAt ?? []), now].slice(-200), updatedAt: now });
+}
+
 /** How many times a chapter has been studied (0 = not yet). */
 export const timesStudied = (it: StudyItem | undefined) => (it ? 1 + (it.again?.length ?? 0) : 0);
 
@@ -339,11 +376,14 @@ export async function importJson(text: string): Promise<number> {
     const createdAt = Number(it.createdAt) || Date.now();
     const againUndone = it.kind === "studied" ? cleanAgain(it.againUndone, 0) : [];
     const again = it.kind === "studied" ? cleanAgain(it.again, createdAt).filter((t) => !againUndone.includes(t)) : [];
+    // a reading plan's ticks (planAt), as exportJson writes them
+    const planAt = it.kind === "studied" ? cleanAgain(it.planAt, createdAt).filter((t) => !againUndone.includes(t)).slice(-200) : [];
     const clean = make(it.kind, { work: it.work, book: it.book, chapter: it.chapter, verse: it.verse ? String(it.verse) : undefined }, {
       ...(it.color ? { color: String(it.color) } : {}),
       ...(it.text ? { text: String(it.text).slice(0, 20000) } : {}),
       ...(again.length ? { again } : {}),
       ...(againUndone.length ? { againUndone } : {}),
+      ...(planAt.length ? { planAt } : {}),
       createdAt,
       updatedAt: Number(it.updatedAt) || Date.now(),
     });
