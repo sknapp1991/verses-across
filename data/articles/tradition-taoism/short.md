@@ -10,7 +10,7 @@ The favorite picture is water: it benefits all things and takes the low place ([
 
 ## The books
 
-The [*Tao Te Ching*](/read/tao-te-ching/ttc/1) is ascribed to Laozi. The [*Zhuangzi*](/read/zhuangzi/zhuangzi/2) is full of stories, such as the dream of being a butterfly and the cook who carves along the natural openings ([chapter 3](/read/zhuangzi/zhuangzi/3)). The [*Liezi*](/read/liezi/liezi/1) gathers parables about fate, dreams and death. A large later canon is not on this site.
+The [*Tao Te Ching*](/read/tao-te-ching/ttc/1) is ascribed to Laozi. The [*Zhuangzi*](/read/zhuangzi/zhuangzi/2) is full of stories, such as the dream of being a butterfly and the cook who carves along the natural openings ([chapter 3](/read/zhuangzi/zhuangzi/3)). The [*Liezi*](/read/liezi/liezi/1) gathers parables about fate, dreams and death. The [*Huainanzi*](/read/huainanzi/huainanzi/1), a wide-ranging work of the second century before the common era that draws heavily on the same ideas, is here in Chinese with an AI translation. A large later canon is not on this site.
 
 ## How it is lived
 

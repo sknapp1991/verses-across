@@ -76,6 +76,10 @@ A third book carries the name of Liezi, a master said to ride on the wind. The t
 
 One of the parables best known in China is found in the Liezi. An old man of ninety, the "Simpleton of the North Mountain," decides to move two mountains that block the road, with his family carrying off the earth. A clever old man laughs at him. The Simpleton answers that his sons will have sons and the mountains will not grow. Heaven is moved by his faith and has the mountains carried away ([book 5](/read/liezi/liezi/5)). It is a story about patience, and about who is really the simple one.
 
+## Huainanzi
+
+The *Huainanzi* was presented to the Han emperor in 139 BCE by Liu An, prince of Huainan, and the scholars of his court. It is a wide survey of the world and of government that draws heavily on the ideas of the Way, and it quotes Laozi by name. Its first chapter, "The Way at the Source," praises water and yielding: "Store up softness and you become firm; store up weakness and you become strong" ([Huainanzi 1:14](/read/huainanzi/huainanzi/1), AI translation). Our library has all twenty-one chapters in [Chinese with an AI translation beside it](/read/huainanzi/huainanzi/1); it is a machine translation, so compare it with the Chinese.
+
 ## Yin, yang and qi
 
 Taoism shares with wider Chinese thought the idea that all things are formed of *qi*, breath or vital energy, moving in the paired rhythms of *yin* and *yang*: shade and light, rest and motion, yielding and pressing. Neither is good and the other bad. Each grows into the other. Health, in body, household or state, is their balance. Chapter 2 of the *Tao Te Ching* already sees opposites as making one another: difficulty and ease, long and short, high and low ([chapter 2](/read/tao-te-ching/ttc/2)).
@@ -110,3 +114,4 @@ Running through the books is a taste for the plain: uncarved wood, undyed silk, 
 - [Zhuangzi, chapter 3](/read/zhuangzi/zhuangzi/3), the cook.
 - [Zhuangzi, chapter 17](/read/zhuangzi/zhuangzi/17), Autumn Floods.
 - [Liezi, book 1](/read/liezi/liezi/1), on beginnings and endings.
+- [Huainanzi, chapter 1](/read/huainanzi/huainanzi/1), the Way at the source (AI translation).

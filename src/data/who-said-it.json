@@ -956,5 +956,867 @@
    "Taoism",
    "Confucianism"
   ]
+ },
+ {
+  "id": "gates-of-prayer",
+  "text": "The gates of prayer are sometimes open and sometimes locked, but the gates of repentance are always open.",
+  "tradition": "Judaism",
+  "source": "Deuteronomy Rabbah 2:12 (Sefaria, 2022)",
+  "href": "/read/midrash-rabbah/devarim-rabbah/2#v12",
+  "decoys": [
+   "Christianity",
+   "Islam",
+   "Sikhism"
+  ],
+  "note": "From the Midrash Rabbah, the rabbis' reading of scripture."
+ },
+ {
+  "id": "soft-tongues",
+  "text": "just as you are selecting the soft and leaving the hard, so your tongues should be soft toward one another.",
+  "tradition": "Judaism",
+  "source": "Leviticus Rabbah 33:1 (Sefaria, 2022)",
+  "href": "/read/midrash-rabbah/vayikra-rabbah/33#v1",
+  "decoys": [
+   "Taoism",
+   "Buddhism",
+   "Confucianism"
+  ]
+ },
+ {
+  "id": "money-and-person",
+  "text": "Charity is through a person's money, works of kindness through his money and his person.",
+  "tradition": "Judaism",
+  "source": "Jerusalem Talmud, Peah 1:20 (Guggenheimer)",
+  "href": "/read/yerushalmi/peah/1#v20",
+  "decoys": [
+   "Christianity",
+   "Islam",
+   "Sikhism"
+  ]
+ },
+ {
+  "id": "heart-and-lips",
+  "text": "What he feels in his heart should be the same as the words on his lips.",
+  "tradition": "Judaism",
+  "source": "Mishneh Torah, Human Dispositions 2:6 (Touger)",
+  "href": "/read/mishneh-torah/human-dispositions/2#v6",
+  "decoys": [
+   "Confucianism",
+   "Zoroastrianism",
+   "Stoicism"
+  ],
+  "note": "From Maimonides' code of Jewish law."
+ },
+ {
+  "id": "pleasant-countenance",
+  "text": "he should give him with a pleasant countenance and with happiness, commiserating with him about his troubles",
+  "tradition": "Judaism",
+  "source": "Mishneh Torah, Gifts to the Poor 10:4 (Touger)",
+  "href": "/read/mishneh-torah/gifts-to-the-poor/10#v4",
+  "decoys": [
+   "Christianity",
+   "Islam",
+   "Buddhism"
+  ],
+  "note": "Maimonides on how to give to someone in need."
+ },
+ {
+  "id": "speak-little",
+  "text": "speak little, but do much; and receive all men with a pleasant countenance.",
+  "tradition": "Judaism",
+  "source": "Pirkei Avot 1:15 (Kulp)",
+  "href": "/read/mishnah/pirkei-avot/1#v15",
+  "decoys": [
+   "Confucianism",
+   "Jainism",
+   "Stoicism"
+  ]
+ },
+ {
+  "id": "slow-to-anger",
+  "text": "He that is slow to anger is better than the mighty; and he that ruleth his spirit than he that taketh a city.",
+  "tradition": "Judaism",
+  "source": "Proverbs 16:32 (JPS 1917)",
+  "href": "/read/tanakh/pro/16#v32",
+  "decoys": [
+   "Buddhism",
+   "Taoism",
+   "Confucianism"
+  ]
+ },
+ {
+  "id": "key-of-heaven",
+  "text": "Prayer is the key of heaven",
+  "tradition": "Christianity",
+  "source": "Catechism of the Council of Trent, Part IV 1:10 (McHugh and Callan)",
+  "href": "/read/trent-catechism/part-4/1#v10",
+  "decoys": [
+   "Judaism",
+   "Islam",
+   "Sikhism"
+  ],
+  "note": "The catechism quotes this as a saying of Saint Augustine."
+ },
+ {
+  "id": "more-blessed",
+  "text": "It is more blessed to give than to receive.",
+  "tradition": "Christianity",
+  "source": "Acts 20:35 (King James Version)",
+  "href": "/read/bible/act/20#v35",
+  "decoys": [
+   "Judaism",
+   "Islam",
+   "Sikhism"
+  ]
+ },
+ {
+  "id": "treasure-heart",
+  "text": "For where your treasure is, there will your heart be also.",
+  "tradition": "Christianity",
+  "source": "Matthew 6:21 (King James Version)",
+  "href": "/read/bible/mat/6#v21",
+  "decoys": [
+   "Islam",
+   "Buddhism",
+   "Sikhism"
+  ]
+ },
+ {
+  "id": "sun-wrath",
+  "text": "let not the sun go down upon your wrath",
+  "tradition": "Christianity",
+  "source": "Ephesians 4:26 (King James Version)",
+  "href": "/read/bible/eph/4#v26",
+  "decoys": [
+   "Judaism",
+   "Confucianism",
+   "Stoicism"
+  ]
+ },
+ {
+  "id": "hardship-ease",
+  "text": "But lo! with hardship goeth ease",
+  "tradition": "Islam",
+  "source": "Quran 94:5 (Pickthall)",
+  "href": "/read/quran/quran/94#v5",
+  "decoys": [
+   "Judaism",
+   "Sikhism",
+   "Stoicism"
+  ]
+ },
+ {
+  "id": "kind-word",
+  "text": "A kind word with forgiveness is better than almsgiving followed by injury.",
+  "tradition": "Islam",
+  "source": "Quran 2:263 (Pickthall)",
+  "href": "/read/quran/quran/2#v263",
+  "decoys": [
+   "Christianity",
+   "Judaism",
+   "Sikhism"
+  ]
+ },
+ {
+  "id": "scorn-pertness",
+  "text": "Turn not thy cheek in scorn toward folk, nor walk with pertness in the land.",
+  "tradition": "Islam",
+  "source": "Quran 31:18 (Pickthall)",
+  "href": "/read/quran/quran/31#v18",
+  "decoys": [
+   "Judaism",
+   "Zoroastrianism",
+   "Ancient Egypt"
+  ]
+ },
+ {
+  "id": "chariot-self",
+  "text": "Know the Self to be sitting in the chariot, the body to be the chariot",
+  "tradition": "Hinduism",
+  "source": "Katha Upanishad 3:3 (Müller)",
+  "href": "/read/upanishads/katha/3#v3",
+  "decoys": [
+   "Buddhism",
+   "Greek & Roman",
+   "Jainism"
+  ]
+ },
+ {
+  "id": "windless-lamp",
+  "text": "As a lamp in a windless place flickereth not",
+  "tradition": "Hinduism",
+  "source": "Bhagavad Gita 6:19 (Besant)",
+  "href": "/read/gita/gita/6#v19",
+  "decoys": [
+   "Buddhism",
+   "Taoism",
+   "Sikhism"
+  ]
+ },
+ {
+  "id": "contentment-root",
+  "text": "happiness has contentment for its root, the root of unhappiness is the contrary",
+  "tradition": "Hinduism",
+  "source": "Laws of Manu 4:12 (Bühler)",
+  "href": "/read/manu/manu/4#v12",
+  "decoys": [
+   "Buddhism",
+   "Stoicism",
+   "Confucianism"
+  ]
+ },
+ {
+  "id": "faults-of-others",
+  "text": "Don’t find fault with others, with what they’ve done or left undone.",
+  "tradition": "Buddhism",
+  "source": "Dhammapada 50 (Sujato)",
+  "href": "/read/dhammapada/dhp/4#v50",
+  "decoys": [
+   "Christianity",
+   "Confucianism",
+   "Stoicism"
+  ]
+ },
+ {
+  "id": "chariots-wear-out",
+  "text": "Fancy chariots of kings wear out, and even this body gets old. But the truth of the good never gets old",
+  "tradition": "Buddhism",
+  "source": "Dhammapada 151 (Sujato)",
+  "href": "/read/dhammapada/dhp/11#v151",
+  "decoys": [
+   "Hinduism",
+   "Ancient Egypt",
+   "Jainism"
+  ]
+ },
+ {
+  "id": "dream-phantasm",
+  "text": "the phenomena of life may be likened unto a dream, a phantasm, a bubble, a shadow, the glistening dew",
+  "tradition": "Buddhism",
+  "source": "Diamond Sutra 32:2 (Gemmell)",
+  "href": "/read/diamond-sutra/diamond-sutra/32#v2",
+  "decoys": [
+   "Hinduism",
+   "Taoism",
+   "Jainism"
+  ]
+ },
+ {
+  "id": "cotton-compassion",
+  "text": "Make compassion the cotton, contentment the thread, modesty the knot and truth the twist.",
+  "tradition": "Sikhism",
+  "source": "Guru Granth Sahib, Raag Aasaa 125:4 (Sant Singh Khalsa)",
+  "href": "/read/ggs/raag-aasaa/125#v4",
+  "decoys": [
+   "Hinduism",
+   "Jainism",
+   "Zoroastrianism"
+  ],
+  "note": "Said of the sacred thread: virtues in place of cotton."
+ },
+ {
+  "id": "conquer-mind-world",
+  "text": "conquer your own mind, and conquer the world.",
+  "tradition": "Sikhism",
+  "source": "Guru Granth Sahib, opening hymns 6:38 (Sant Singh Khalsa)",
+  "href": "/read/ggs/opening-banis-japji-so-dar-sohila/6#v38",
+  "decoys": [
+   "Buddhism",
+   "Jainism",
+   "Stoicism"
+  ]
+ },
+ {
+  "id": "sweet-speech",
+  "text": "Humility is the word, forgiveness is the virtue, and sweet speech is the magic mantra.",
+  "tradition": "Sikhism",
+  "source": "Guru Granth Sahib, Salok of Fareed 7:32 (Sant Singh Khalsa)",
+  "href": "/read/ggs/salok-fareed-jee/7#v32",
+  "decoys": [
+   "Hinduism",
+   "Buddhism",
+   "Jainism"
+  ],
+  "note": "From the verses of Sheikh Farid, a Muslim Sufi poet, included in the Guru Granth Sahib."
+ },
+ {
+  "id": "lotus-distinct",
+  "text": "The lotus originates in the water, and yet it remains distinct from the water.",
+  "tradition": "Sikhism",
+  "source": "Guru Granth Sahib, Raag Aasaa 65:46 (Sant Singh Khalsa)",
+  "href": "/read/ggs/raag-aasaa/65#v46",
+  "decoys": [
+   "Buddhism",
+   "Hinduism",
+   "Taoism"
+  ]
+ },
+ {
+  "id": "treat-all-creatures",
+  "text": "a man should wander about treating all creatures in the world so as he himself would be treated.",
+  "tradition": "Jainism",
+  "source": "Sutrakritanga 11:33 (Jacobi)",
+  "href": "/read/jaina/sutrakritanga/11#v33",
+  "decoys": [
+   "Buddhism",
+   "Confucianism",
+   "Christianity"
+  ]
+ },
+ {
+  "id": "lotus-not-wetted",
+  "text": "He who is not defiled by pleasures as a lotus growing in the water is not wetted by it",
+  "tradition": "Jainism",
+  "source": "Uttaradhyayana Sutra 25:27 (Jacobi)",
+  "href": "/read/jaina/uttaradhyayana/25#v27",
+  "decoys": [
+   "Buddhism",
+   "Hinduism",
+   "Sikhism"
+  ]
+ },
+ {
+  "id": "sees-by-himself",
+  "text": "He who sees by himself, needs no instruction.",
+  "tradition": "Jainism",
+  "source": "Akaranga Sutra 2:21 (Jacobi)",
+  "href": "/read/jaina/akaranga/2#v21",
+  "decoys": [
+   "Buddhism",
+   "Taoism",
+   "Stoicism"
+  ]
+ },
+ {
+  "id": "store-softness",
+  "text": "Store up softness and you become firm; store up weakness and you become strong.",
+  "tradition": "Taoism",
+  "source": "Huainanzi 1:14 (AI translation)",
+  "href": "/read/huainanzi/huainanzi/1#v14",
+  "decoys": [
+   "Buddhism",
+   "Confucianism",
+   "Stoicism"
+  ]
+ },
+ {
+  "id": "mirror-ugliness",
+  "text": "When a person points out our flaws we resent him, but when a mirror shows our ugliness we think it a good mirror.",
+  "tradition": "Taoism",
+  "source": "Huainanzi 14:9 (AI translation)",
+  "href": "/read/huainanzi/huainanzi/14#v9",
+  "decoys": [
+   "Confucianism",
+   "Buddhism",
+   "Stoicism"
+  ]
+ },
+ {
+  "id": "one-leaf",
+  "text": "See one leaf fall and you know the year is drawing to its end",
+  "tradition": "Taoism",
+  "source": "Huainanzi 16:53 (AI translation)",
+  "href": "/read/huainanzi/huainanzi/16#v53",
+  "decoys": [
+   "Confucianism",
+   "Shinto",
+   "Buddhism"
+  ]
+ },
+ {
+  "id": "knows-enough",
+  "text": "one who knows what is enough cannot be lured by power or profit.",
+  "tradition": "Taoism",
+  "source": "Huainanzi 14:2 (AI translation)",
+  "href": "/read/huainanzi/huainanzi/14#v2",
+  "decoys": [
+   "Buddhism",
+   "Stoicism",
+   "Confucianism"
+  ]
+ },
+ {
+  "id": "knows-himself",
+  "text": "He who knows other men is discerning; he who knows himself is intelligent.",
+  "tradition": "Taoism",
+  "source": "Tao Te Ching 33:1 (Legge)",
+  "href": "/read/tao-te-ching/ttc/33#v1",
+  "decoys": [
+   "Confucianism",
+   "Greek & Roman",
+   "Buddhism"
+  ]
+ },
+ {
+  "id": "small-great-knowledge",
+  "text": "Small knowledge has not the compass of great knowledge any more than a short year has the length of a long year.",
+  "tradition": "Taoism",
+  "source": "Zhuangzi 1:7 (Giles)",
+  "href": "/read/zhuangzi/zhuangzi/1#v7",
+  "decoys": [
+   "Confucianism",
+   "Buddhism",
+   "Greek & Roman"
+  ]
+ },
+ {
+  "id": "mind-as-mirror",
+  "text": "the perfect man employs his mind as a mirror. It grasps nothing: it refuses nothing.",
+  "tradition": "Taoism",
+  "source": "Zhuangzi 7:31 (Giles)",
+  "href": "/read/zhuangzi/zhuangzi/7#v31",
+  "decoys": [
+   "Buddhism",
+   "Hinduism",
+   "Stoicism"
+  ]
+ },
+ {
+  "id": "learning-thought",
+  "text": "Learning without thought is labour lost; thought without learning is perilous.",
+  "tradition": "Confucianism",
+  "source": "Analects 2:15 (Legge)",
+  "href": "/read/analects/analects/2#v15",
+  "decoys": [
+   "Buddhism",
+   "Greek & Roman",
+   "Judaism"
+  ]
+ },
+ {
+  "id": "men-of-worth",
+  "text": "When we see men of worth, we should think of equalling them",
+  "tradition": "Confucianism",
+  "source": "Analects 4:17 (Legge)",
+  "href": "/read/analects/analects/4#v17",
+  "decoys": [
+   "Stoicism",
+   "Judaism",
+   "Taoism"
+  ]
+ },
+ {
+  "id": "way-is-near",
+  "text": "The Way is near, yet people seek it far away.",
+  "tradition": "Confucianism",
+  "source": "Mencius 7:11 (AI translation)",
+  "href": "/read/mencius/mencius/7#v11",
+  "decoys": [
+   "Taoism",
+   "Buddhism",
+   "Sikhism"
+  ]
+ },
+ {
+  "id": "childs-heart",
+  "text": "The great man is one who does not lose the heart of a newborn child.",
+  "tradition": "Confucianism",
+  "source": "Mencius 8:12 (AI translation)",
+  "href": "/read/mencius/mencius/8#v12",
+  "decoys": [
+   "Taoism",
+   "Christianity",
+   "Buddhism"
+  ]
+ },
+ {
+  "id": "peace-over-discord",
+  "text": "may peace triumph over discord here, and generous giving over avarice, reverence over contempt",
+  "tradition": "Zoroastrianism",
+  "source": "Yasna 60:5 (Mills)",
+  "href": "/read/yasna/yasna/60#v5",
+  "decoys": [
+   "Judaism",
+   "Christianity",
+   "Buddhism"
+  ]
+ },
+ {
+  "id": "purity-next-to-life",
+  "text": "purity, is for man, next to life, the greatest good",
+  "tradition": "Zoroastrianism",
+  "source": "Vendidad 10:18 (Darmesteter)",
+  "href": "/read/vendidad/vendidad/10#v18",
+  "decoys": [
+   "Hinduism",
+   "Jainism",
+   "Shinto"
+  ]
+ },
+ {
+  "id": "eating-lives",
+  "text": "By eating every material creature lives, by not eating it dies away.",
+  "tradition": "Zoroastrianism",
+  "source": "Vendidad 3:33 (Darmesteter)",
+  "href": "/read/vendidad/vendidad/3#v33",
+  "decoys": [
+   "Hinduism",
+   "Jainism",
+   "Greek & Roman"
+  ],
+  "note": "From a chapter praising the farmer's work."
+ },
+ {
+  "id": "through-wisdom",
+  "text": "through wisdom is subjugated every evil, and through wisdom is perfected every good",
+  "tradition": "Zoroastrianism",
+  "source": "Dadestan-i Denig 4:6 (West)",
+  "href": "/read/dadestan-i-denig/dadestan-i-denig/4#v6",
+  "decoys": [
+   "Buddhism",
+   "Judaism",
+   "Greek & Roman"
+  ]
+ },
+ {
+  "id": "straightest-path",
+  "text": "Grant to us both the desire of, and the knowledge of that straightest path",
+  "tradition": "Zoroastrianism",
+  "source": "Yasna 68:13 (Mills)",
+  "href": "/read/yasna/yasna/68#v13",
+  "decoys": [
+   "Islam",
+   "Sikhism",
+   "Judaism"
+  ]
+ },
+ {
+  "id": "this-mirror",
+  "text": "Regard this mirror exactly as if it were our august spirit, and reverence it as if reverencing us.",
+  "tradition": "Shinto",
+  "source": "Kojiki 33:2 (Chamberlain)",
+  "href": "/read/kojiki/kojiki/33#v2",
+  "decoys": [
+   "Ancient Egypt",
+   "Hinduism",
+   "Taoism"
+  ],
+  "note": "A command given with a sacred mirror."
+ },
+ {
+  "id": "reed-shoot",
+  "text": "a certain thing was produced between Heaven and Earth. It was in form like a reed-shoot.",
+  "tradition": "Shinto",
+  "source": "Nihongi 1:7 (Aston)",
+  "href": "/read/nihongi/nihongi/1#v7",
+  "decoys": [
+   "Ancient Egypt",
+   "Hinduism",
+   "Greek & Roman"
+  ]
+ },
+ {
+  "id": "love-me",
+  "text": "Love Me, that I may love thee. If thou lovest Me not, My love can in no wise reach thee.",
+  "tradition": "Bahá'í",
+  "source": "Hidden Words 1:5 (Bahá'í World Centre translation)",
+  "href": "/read/hidden-words/hw/1#v5",
+  "decoys": [
+   "Christianity",
+   "Islam",
+   "Sikhism"
+  ]
+ },
+ {
+  "id": "heart-is-home",
+  "text": "Thy heart is My home; sanctify it for My descent.",
+  "tradition": "Bahá'í",
+  "source": "Hidden Words 1:59 (Bahá'í World Centre translation)",
+  "href": "/read/hidden-words/hw/1#v59",
+  "decoys": [
+   "Sikhism",
+   "Hinduism",
+   "Christianity"
+  ]
+ },
+ {
+  "id": "raiment-deeds",
+  "text": "Adorn yourselves with the raiment of goodly deeds.",
+  "tradition": "Bahá'í",
+  "source": "Kitáb-i-Aqdas, paragraph 73 (Bahá'í World Centre translation)",
+  "href": "/read/aqdas/aqdas/1#v73",
+  "decoys": [
+   "Zoroastrianism",
+   "Islam",
+   "Christianity"
+  ]
+ },
+ {
+  "id": "ponder-created",
+  "text": "Ponder at all times in your hearts how ye were created.",
+  "tradition": "Bahá'í",
+  "source": "Hidden Words 1:68 (Bahá'í World Centre translation)",
+  "href": "/read/hidden-words/hw/1#v68",
+  "decoys": [
+   "Islam",
+   "Judaism",
+   "Sikhism"
+  ]
+ },
+ {
+  "id": "gentle-praise",
+  "text": "with a gentle man praise availeth more than might.",
+  "tradition": "Ancient Egypt",
+  "source": "Instruction of Ptahhotep 1:28 (Gunn)",
+  "href": "/read/ptahhotep/ptahhotep/1#v28",
+  "decoys": [
+   "Judaism",
+   "Taoism",
+   "Stoicism"
+  ]
+ },
+ {
+  "id": "house-of-kindliness",
+  "text": "Live, therefore, in the house of kindliness, and men shall come and give gifts of themselves.",
+  "tradition": "Ancient Egypt",
+  "source": "Instruction of Ptahhotep 1:12 (Gunn)",
+  "href": "/read/ptahhotep/ptahhotep/1#v12",
+  "decoys": [
+   "Judaism",
+   "Confucianism",
+   "Buddhism"
+  ]
+ },
+ {
+  "id": "make-love",
+  "text": "If thou be among people, make for thyself love, the beginning and end of the heart.",
+  "tradition": "Ancient Egypt",
+  "source": "Instruction of Ptahhotep 1:22 (Gunn)",
+  "href": "/read/ptahhotep/ptahhotep/1#v22",
+  "decoys": [
+   "Christianity",
+   "Sikhism",
+   "Bahá'í"
+  ]
+ },
+ {
+  "id": "no-lies",
+  "text": "I am not one who telleth lies instead of truth.",
+  "tradition": "Ancient Egypt",
+  "source": "Book of the Dead, chapter 125:9 (Renouf)",
+  "href": "/read/book-of-the-dead/book-of-the-dead/125#v9",
+  "decoys": [
+   "Zoroastrianism",
+   "Judaism",
+   "Jainism"
+  ],
+  "note": "From the declaration a dead person makes before the gods."
+ },
+ {
+  "id": "days-coming-after",
+  "text": "do all things as one that remembereth the days coming after, when speech availeth not.",
+  "tradition": "Ancient Egypt",
+  "source": "Instruction of Ptahhotep 1:24 (Gunn)",
+  "href": "/read/ptahhotep/ptahhotep/1#v24",
+  "decoys": [
+   "Confucianism",
+   "Stoicism",
+   "Judaism"
+  ]
+ },
+ {
+  "id": "slow-steady",
+  "text": "Slow but steady wins the race.",
+  "tradition": "Greek & Roman",
+  "source": "Aesop's Fables, The Hare and the Tortoise 12:2 (Townsend)",
+  "href": "/read/aesop/aesop/12#v2",
+  "decoys": [
+   "Confucianism",
+   "Norse",
+   "Stoicism"
+  ]
+ },
+ {
+  "id": "unexamined",
+  "text": "the unexamined life is not worth living",
+  "tradition": "Greek & Roman",
+  "source": "Plato, Apology 1:68 (Jowett)",
+  "href": "/read/plato-dialogues/apology/1#v68",
+  "decoys": [
+   "Buddhism",
+   "Stoicism",
+   "Confucianism"
+  ],
+  "note": "Socrates at his trial, as told by Plato."
+ },
+ {
+  "id": "one-swallow",
+  "text": "it is not one swallow or one fine day that makes a spring",
+  "tradition": "Greek & Roman",
+  "source": "Aristotle, Nicomachean Ethics 1:52 (Chase)",
+  "href": "/read/nicomachean/nicomachean/1#v52",
+  "decoys": [
+   "Confucianism",
+   "Norse",
+   "Ancient Egypt"
+  ]
+ },
+ {
+  "id": "little-to-little",
+  "text": "if you add only a little to a little and do this often, soon that little will become great.",
+  "tradition": "Greek & Roman",
+  "source": "Hesiod, Works and Days 1:30 (Evelyn-White)",
+  "href": "/read/hesiod/works-days/1#v30",
+  "decoys": [
+   "Taoism",
+   "Buddhism",
+   "Norse"
+  ]
+ },
+ {
+  "id": "good-neighbour",
+  "text": "A bad neighbour is as great a plague as a good one is a great blessing",
+  "tradition": "Greek & Roman",
+  "source": "Hesiod, Works and Days 1:29 (Evelyn-White)",
+  "href": "/read/hesiod/works-days/1#v29",
+  "decoys": [
+   "Norse",
+   "Ancient Egypt",
+   "Judaism"
+  ]
+ },
+ {
+  "id": "before-reflected",
+  "text": "Speak not nor act before thou hast reflected.",
+  "tradition": "Greek & Roman",
+  "source": "Golden Verses of Pythagoras 2:9 (Redfield)",
+  "href": "/read/golden-verses/golden-verses/2#v9",
+  "decoys": [
+   "Ancient Egypt",
+   "Stoicism",
+   "Confucianism"
+  ]
+ },
+ {
+  "id": "ears-and-eyes",
+  "text": "With his ears he hears, with his eyes he watches,\nThus wary are wise men all.",
+  "tradition": "Norse",
+  "source": "Poetic Edda 2:7 (Bellows)",
+  "href": "/read/edda/poetic-edda/2#v7",
+  "decoys": [
+   "Greek & Roman",
+   "Confucianism",
+   "Ancient Egypt"
+  ]
+ },
+ {
+  "id": "brand-from-brand",
+  "text": "A brand from a brand is kindled and burned,\nAnd fire from fire begotten;\nAnd man by his speech is known to men,",
+  "tradition": "Norse",
+  "source": "Poetic Edda 2:57 (Bellows)",
+  "href": "/read/edda/poetic-edda/2#v57",
+  "decoys": [
+   "Zoroastrianism",
+   "Greek & Roman",
+   "Confucianism"
+  ]
+ },
+ {
+  "id": "mingle-thoughts",
+  "text": "If a friend thou hast whom thou fully wilt trust,\nAnd good from him wouldst get,\nThy thoughts with his mingle,",
+  "tradition": "Norse",
+  "source": "Poetic Edda 2:44 (Bellows)",
+  "href": "/read/edda/poetic-edda/2#v44",
+  "decoys": [
+   "Greek & Roman",
+   "Ancient Egypt",
+   "Judaism"
+  ]
+ },
+ {
+  "id": "knows-his-mind",
+  "text": "The head alone knows what dwells near the heart,\nA man knows his mind alone;",
+  "tradition": "Norse",
+  "source": "Poetic Edda 2:95 (Bellows)",
+  "href": "/read/edda/poetic-edda/2#v95",
+  "decoys": [
+   "Ancient Egypt",
+   "Greek & Roman",
+   "Stoicism"
+  ]
+ },
+ {
+  "id": "hut-home",
+  "text": "Better a house, though a hut it be,\nA man is master at home;",
+  "tradition": "Norse",
+  "source": "Poetic Edda 2:37 (Bellows)",
+  "href": "/read/edda/poetic-edda/2#v37",
+  "decoys": [
+   "Greek & Roman",
+   "Confucianism",
+   "Ancient Egypt"
+  ]
+ },
+ {
+  "id": "swarm-bee",
+  "text": "That which is not good for the swarm, neither is it good for the bee.",
+  "tradition": "Stoicism",
+  "source": "Meditations 6:54 (Long)",
+  "href": "/read/meditations/med/6#v54",
+  "decoys": [
+   "Confucianism",
+   "Buddhism",
+   "Greek & Roman"
+  ]
+ },
+ {
+  "id": "one-another",
+  "text": "Men exist for the sake of one another. Teach them then, or bear with them.",
+  "tradition": "Stoicism",
+  "source": "Meditations 8:59 (Long)",
+  "href": "/read/meditations/med/8#v59",
+  "decoys": [
+   "Confucianism",
+   "Christianity",
+   "Buddhism"
+  ]
+ },
+ {
+  "id": "be-such",
+  "text": "No longer talk at all about the kind of man that a good man ought to be, but be such.",
+  "tradition": "Stoicism",
+  "source": "Meditations 10:16 (Long)",
+  "href": "/read/meditations/med/10#v16",
+  "decoys": [
+   "Confucianism",
+   "Greek & Roman",
+   "Buddhism"
+  ]
+ },
+ {
+  "id": "views-of-things",
+  "text": "Men are disturbed not by things, but by the views which they take of things.",
+  "tradition": "Stoicism",
+  "source": "Enchiridion 1:5 (Higginson)",
+  "href": "/read/enchiridion/ench/1#v5",
+  "decoys": [
+   "Buddhism",
+   "Taoism",
+   "Hinduism"
+  ]
+ },
+ {
+  "id": "promontory",
+  "text": "Be like the promontory against which the waves continually break, but it stands firm",
+  "tradition": "Stoicism",
+  "source": "Meditations 4:49 (Long)",
+  "href": "/read/meditations/med/4#v49",
+  "decoys": [
+   "Buddhism",
+   "Taoism",
+   "Confucianism"
+  ]
+ },
+ {
+  "id": "has-enough",
+  "text": "He that has much desires more, and shows that he has not yet enough; but he that has enough is at rest.",
+  "tradition": "Stoicism",
+  "source": "Seneca's Morals 45:1 (L'Estrange)",
+  "href": "/read/seneca-morals/seneca-morals/45#v1",
+  "decoys": [
+   "Taoism",
+   "Buddhism",
+   "Judaism"
+  ]
  }
 ]

@@ -16,7 +16,7 @@ Each week the Sabbath runs from Friday sunset to Saturday night: "Remember the s
 
 ## The books
 
-The [Tanakh](/read/tanakh/gen/1), the Hebrew Bible, holds the Torah, the Prophets and the Writings. Rabbinic teaching is gathered in the [Mishnah](/read/mishnah/berakhot/1), set in order around 200 CE, and the [Talmud](/read/talmud/berakhot/2), the long discussion that grew from it. Later works include Maimonides' [*Guide for the Perplexed*](/read/guide-perplexed/introduction/1).
+The [Tanakh](/read/tanakh/gen/1), the Hebrew Bible, holds the Torah, the Prophets and the Writings. Rabbinic teaching is gathered in the [Mishnah](/read/mishnah/berakhot/1), set in order around 200 CE, and the [Talmud](/read/talmud/berakhot/2), the long discussion that grew from it. Also here are the [Jerusalem Talmud](/read/yerushalmi/berakhot/1) and the [Midrash Rabbah](/read/midrash-rabbah/bereshit-rabbah/1), the rabbis' searching reading of scripture. Later works include Maimonides' [*Guide for the Perplexed*](/read/guide-perplexed/introduction/1) and his code of Jewish law, the [*Mishneh Torah*](/read/mishneh-torah/foundations-of-the-torah/1).
 
 ## Its branches
 

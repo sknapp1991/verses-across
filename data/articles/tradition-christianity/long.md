@@ -60,7 +60,7 @@ The early church was made of people who did not usually share a table, and Paul 
 
 The New Testament speaks of salvation: rescue from sin and death and restored life with God. One letter says, "For by grace are ye saved through faith; and that not of yourselves: it is the gift of God: Not of works, lest any man should boast" ([Ephesians 2:8–9](/read/bible/eph/2)). Another insists that "faith, if it hath not works, is dead, being alone" ([James 2:17](/read/bible/jas/2)). How grace, faith and works fit together has been a long Christian conversation, and was central to the sixteenth-century Reformation.
 
-Paul puts love at the top: "And now abideth faith, hope, charity, these three; but the greatest of these is charity" ([1 Corinthians 13:13](/read/bible/1co/13)). "Charity" in the King James Version means love.
+Paul puts love at the top: "And now abideth faith, hope, charity, these three; but the greatest of these is charity" ([1 Corinthians 13:13](/read/bible/1co/13)). "Charity" in the King James Version means love. The [Catechism of the Council of Trent](/read/trent-catechism/preface/1), a Catholic guide for parish priests first issued in 1566, tells pastors to show that "all the works of perfect Christian virtue can have no other origin, no other end than divine love" (McHugh and Callan's 1923 translation).
 
 The hope reaches past death. The last book of the Bible pictures a renewed creation where "God shall wipe away all tears from their eyes; and there shall be no more death" ([Revelation 21:4](/read/bible/rev/21)). Christians read the details of the end in many ways.
 
@@ -98,7 +98,7 @@ Augustine of Hippo's [*Confessions*](/read/confessions/confessions/1), a long pr
 
 Christians often describe one church with many members. They also belong to distinct communions. In alphabetical order:
 
-**The Catholic Church** is in communion with the Bishop of Rome, the Pope, whom Catholics hold to be the successor of the apostle Peter. They point to words such as "thou art Peter, and upon this rock I will build my church" ([Matthew 16:18](/read/bible/mat/16)). Catholics hold that scripture and sacred tradition are handed on together and interpreted by the church's teaching office. They count seven sacraments and honor Mary and the saints, asking their prayers. It includes the Latin church and a number of Eastern Catholic churches with their own rites.
+**The Catholic Church** is in communion with the Bishop of Rome, the Pope, whom Catholics hold to be the successor of the apostle Peter. They point to words such as "thou art Peter, and upon this rock I will build my church" ([Matthew 16:18](/read/bible/mat/16)). Catholics hold that scripture and sacred tradition are handed on together and interpreted by the church's teaching office. They count seven sacraments and honor Mary and the saints, asking their prayers. It includes the Latin church and a number of Eastern Catholic churches with their own rites. The [Catechism of the Council of Trent](/read/trent-catechism/preface/1) sets out Catholic teaching as it was given to parish priests after that sixteenth-century council; it is a historic catechism, and the church has a newer one today.
 
 **The Church of the East**, today chiefly the Assyrian Church of the East and the Ancient Church of the East, grew up in the Persian Empire, worships in Syriac and in past centuries spread as far as China and India. It did not take part in the Council of Ephesus (431) or accept its condemnation of Nestorius. In the language of its Syriac teachers it confesses Christ as fully God and fully human, two natures united in one person.
 
@@ -139,6 +139,7 @@ Christians also pray for the world as part of worship. The line from the Lord's 
 - [The *Didache*](/read/ante-nicene-fathers/didache/1), how early Christians were taught to live.
 - [Augustine's *Confessions*](/read/confessions/confessions/1).
 - [*The Imitation of Christ*](/read/imitation/imitation-1/1).
+- [The Catechism of Trent on the Lord's Prayer](/read/trent-catechism/part-4/1).
 
 ## Faith and doubt
 
@@ -158,4 +159,4 @@ A good companion for any of these is the question the Gospels keep putting to th
 - Rowan Williams, *Being Christian* (2014).
 - Timothy Ware, *The Orthodox Church* (1963; later editions).
 - *Catechism of the Catholic Church* (1992).
-- On this site: the Bible in many translations, the Apostolic Fathers, the Ante-Nicene Fathers, Augustine's *Confessions* (Pusey), Aquinas' *Summa*, *The Imitation of Christ* (Benham) and the Baltimore Catechism.
+- On this site: the Bible in many translations, the Apostolic Fathers, the Ante-Nicene Fathers, Augustine's *Confessions* (Pusey), Aquinas' *Summa*, *The Imitation of Christ* (Benham), the Catechism of the Council of Trent (McHugh and Callan, 1923) and the Baltimore Catechism.

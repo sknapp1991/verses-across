@@ -16,7 +16,7 @@ Baptism with water is the doorway into the church, and the Lord's Supper remembe
 
 ## The books
 
-The Bible holds the Old Testament, shared with the Jewish people, and the twenty-seven books of the New. Churches differ on the length of the Old Testament. Later classics include Augustine's [*Confessions*](/read/confessions/confessions/1).
+The Bible holds the Old Testament, shared with the Jewish people, and the twenty-seven books of the New. Churches differ on the length of the Old Testament. Later classics include Augustine's [*Confessions*](/read/confessions/confessions/1), and among Catholic teaching books here is the [Catechism of the Council of Trent](/read/trent-catechism/preface/1).
 
 ## Its families
 
