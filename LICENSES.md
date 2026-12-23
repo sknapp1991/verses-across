@@ -367,6 +367,8 @@ Riviere, W. D. Robson-Scott) died recently enough that their translations may st
 offered here as public domain in the US. Footnotes, indexes, prefaces, editorial matter and ruled tables are left out;
 each version's note lists any other changes (for example Pragmatism's capitals set back in ordinary type).
 
+- **The Idea of the Holy**, Rudolf Otto, tr. John W. Harvey, third impression, revised with additions (Oxford University Press, 1925); public domain in the US (published 1925). From archive.org's scan of that printing (ideaofholy0000rudo_t8y9), settled against scans of the 1923 and 1929 printings, every verse read against the page images and checked by independent samples; the print's own spellings and slips are kept. Footnotes, the translator's preface and notes, the index and Appendix XII are left out.
+
 ## Gap list, batch 1: Tirukkural, Kabir, Shinran, Hujwiri, Aztec hymns (added Dec 22 2026, `scripts/import-gap-1.ts`)
 
 All public domain (published 1890-1921); editions, translators and sources are in each version's catalog attribution.
@@ -407,6 +409,21 @@ introductions and indexes are left out; slips in the e-texts are corrected (list
   Its header reads: "You may redistribute this document electronically provided no fee is charged and this header
   remains part of the document. While every attempt was made to ensure accuracy, certain errors may exist in the text.
   Please contact us if any errors are found." This site is free and charges no fee.
+
+## Garuda Purana (Hinduism, added Dec 2026)
+
+Manmatha Nath Dutt, "The Garuda Puranam" (Calcutta: Society for the Resuscitation of Indian Literature, 1908; public
+domain). Read from the Internet Archive scan `cu31924023202819` (Cornell copy); its printed pages 495-504, which that
+copy lacks, from the Google scan `garudapuranam00duttgoog`, and page 501, which both lack, from the Digital Library
+of India scan `in.ernet.dli.2015.280084`. The 248 chapters are numbered by the book's contents list (chapter 39 has
+no printed heading; several printed headings are misnumbered in the book itself). The OCR was settled word by word
+against seven other OCRs of the same type (the Google and DLI scans of the 1908 printing and five DLI scans of the
+1987 Cosmo photographic reprint), then read paragraph by paragraph against them and the page images, swept for
+non-words, rare spellings and ligatures, and read once more line by line on every page (`scripts/import-puranas.ts
+garuda`). Footnotes, running heads, page numbers and accents are left out; Dutt's spellings and print typos are kept
+as printed, except typesetting slips (a syllable lost at a line break, stray or missing spaces, stray marks). Three
+samples of 60 paragraphs against the page images found 14, 8 and then 5 defects (the last in 12,228 words), all
+corrected, and a review sample of about 6,000 words found none.
 
 ## Markandeya Purana (Hinduism, added Dec 22 2026)
 
@@ -1245,9 +1262,7 @@ the output with the Internet Archive page images. All published before 1931 (pub
 - **Agni Purana, M. N. Dutt** (C7; DLI 279469, 33600, 189132, 33602): frequent OCR errors and cropped lines.
 - **Matsya Purana** (C7; DLI 45856, 45858): OCR errors in the DLI copies; `india.history.resource.118363` (part 2)
   looks cleaner, not imported yet.
-- **Garuda Purana, M. N. Dutt** (C7; DLI 33648, 189320, 189321 and the Cornell copy `cu31924023202819`): the Cornell
-  text is readable but many chapter headings are garbled ("CMAPIEK CXC.", "CHAPTER JCLVII.") or missing (40, 81, 92
-  not found), so chapters cannot be numbered reliably by script yet.
+- **Garuda Purana, M. N. Dutt**: imported Dec 2026, see "Garuda Purana" above.
 - **Brahmavaivarta Purana, R. N. Sen** (C7; `brahmavaivartapu04allauoft`): the text layer is from a Devanagari OCR
   engine and unreadable as English.
 - **Devi Bhagavatam** (C2) and **Gill's Exposition** (C9): Sacred Texts only, one a day via Chrome; not part of this

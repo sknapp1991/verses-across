@@ -140,6 +140,8 @@ export function settle(base0: string[], pageOf: number[], witnesses0: Witness[],
         const w = rs.find((r) => r && count(r) > 100 * Math.max(1, count(best)) && lev(keyOf(r), keyOf(best), 2) <= (keyOf(best).length > 3 ? 2 : 1) && /^[A-Z]/.test(r) === /^[A-Z]/.test(best));
         if (w) best = w;
       }
+      // a capital the witnesses put on a word the base has in small letters is their misplacing, mostly at a page's turn
+      if (best !== b && best.toLowerCase() === b.toLowerCase() && /^[a-z]/.test(b) && /^[A-Z]/.test(best)) best = b;
       if (best !== b) changed++;
       const support = rs.reduce((n, r, k) => n + (r === best ? wt[k] : 0), 0);
       const rival = [...votes].some(([r, n]) => r !== best && n >= votes.get(best)!);

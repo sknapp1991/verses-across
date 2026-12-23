@@ -4811,8 +4811,6029 @@ Na'RADA|Narada
 const GARUDA_HAND = String.raw`
 `;
 
+// BEGIN GARUDA_VOTE
+// Word-by-word corrections from aligning the output against seven independent OCRs of the same typesetting (archive.org
+// garudapuranam00duttgoog and in.ernet.dli.2015.280084 of the 1908 printing; in.ernet.dli.2015.176265, 189319, 33649,
+// 176257 and 33651, the 1987 Cosmo photographic reprint in three volumes): where the other readings outvote this scan's
+// non-word with an English word of the same shape. Format as garudaRows; GP_NO_VOTE=1 writes the text they were made against.
+const GARUDA_VOTE = String.raw`
+1:1|Sarajwati.|Saraswati.
+2:3|relale|relate
+2:14|Yoga aad|Yoga and
+5:2|high-fouled|high-souled
+5:5|Pukstya,|Pulastya,
+5:5|Riddhi,ia|Riddhi
+6:2|bora|born
+6:5|Yimi,|Yami,
+6:13|Gamda|Garuda
+11:2|hearj,|heart,
+11:2|rtiroat,|throat,
+11:3|Jeight|Eight
+11:5|Accorng|According
+12:6|Vinatafs|Vinata's
+13:2|lsathern|leathern
+13:2|j:he|the
+15:2|Sdlf,|Self,
+16:1|Bhyana|Dhyana
+16:2|dkyana,|dhyana,
+18:3|Ptndaf|Pinda
+23:13|lillusion,|illusion,
+30:7|Iwdra.|Indra.
+31:7|sweet-cented|sweet-scented
+31:7|fthe|the
+31:8|Satya. Omr|Satya. Om
+31:8|Artanta.|Ananta.
+31:10|rthe|the
+32:6|perform.L|perform
+33:3|worship'I|worship
+36:1|crimfson-coloured|crimson-coloured
+42:5|Vidyjj,|Vidya,
+45:2|Narayaa|Narayana
+45:3|conch-sheB.|conch-shell.
+45:3|Antruddha|Aniruddha
+45:3|Padmanabba|Padmanabha
+45:4|formi|form
+45:4|conch-dhell.|conch-shell.
+45:5|icolosr,|colour,
+45:7|Nauayana|Narayana
+45:8|Lakshml|Lakshmi
+48:6|Nagasv|Nagas
+48:8|"Hise|"Rise
+49:8|Rfahma,|Brahma,
+50:5|Bfahmana|Brahmana
+50:11|Bhiksha|Bhikshu
+55:3|the MIechchhas|the Mlechchhas
+55:3|MIechchhas|Mlechchhas
+56:2|Varslias.|Varshas.
+61:4|ceremohies.|ceremonies.
+61:5|Moon, Suh|Moon, Sun
+61:6|Capricorrtus,|Capricornus,
+62:1|when,.n|when
+62:1|chldren;|children;
+62:3|Modn|Moon
+63:3|Thoser|Those
+65:25|miserfiiness.|miserliness.
+65:26|fore-bead|fore-head
+65:27|auspfcfousness|auspiciousness
+65:28|Fore-bead,|Fore-head,
+67:1|Fife-God,|Fire-god,
+67:2|occtflt|occult
+67:2|pfe-efninently|pre-eminently
+68:5|eopper-coloured|copper-coloured
+68:6|Greeti,|Green,
+68:7|Kurnuda|Kumuda
+69:10|at twa|at two
+71:3|flre-fly|fire-fly
+75:1|prieed|prized
+81:8|Gaudaki,|Gandaki,
+81:11|dieities|deities
+81:11|Havi,|Hari,
+82:3|Jotus|Lotus
+83:2|Rudray|Rudra
+83:13|Sbraddlha|Shraddha
+83:15|Bnahmai|Brahma
+85:1|Whethef|Whether
+85:1|bofn|born
+85:1|felations|relations
+85:1|Othef|Other
+85:1|pfeceptors,|preceptors,
+85:2|Kufukshetra|Kurukshetra
+86:2|gpd,|god,
+88:5|Jife|Life
+88:7|Manxes|Manes
+89:4|"Vou|"You
+89:6|Vaishyds|Vaishyas
+89:12|Pjtris|Pitris
+89:14|precedure,|procedure,
+92:2|beaviiful|beautiful
+93:6|new-borra|new-born
+94:7|corisecreted|consecrated
+96:6|Puratlas.|Puranas.
+96:7|xite|rite
+96:17|at ny|at any
+96:21|ownl|own
+97:1|Avater.|Water.
+98:4|Dharrna|Dharma
+99:7|conjfent|consent
+99:12|pjecious|precious
+102:2|togs|logs
+105:7|eiephant,|elephant,
+105:9|Chdndrayana|Chandrayana
+107:1|Dhrma|Dharma
+108:1|ohly|only
+108:4|chanber,|chamber,
+109:4|Whfcre|Where
+109:8|is,i|is
+110:4|gopd.|good.
+112:1|mtnds|minds
+113:4|fcetalj|foetal
+114:4|acta|acts
+115:2|does npt|does not
+117:1|"Qbeisance|"Obeisance
+117:1|tqath-brushes|tooth-brushes
+117:1|Qbeisance|Obeisance
+117:2|lqve|love
+120:1|Fhalguna,|Phalguna,
+120:1|Martdas,|Mandas,
+129:1|whicli|which
+129:1|Kaoila|Kapila
+130:1|moon'j|moon's
+130:1|moonfs|moon's
+130:2|the Bralunanas on|the Brahmanas on
+132:3|Jiappy|Happy
+133:2|royai|royal
+135:4|Cliaitra|Chaitra
+136:1|refrairii|refrain
+137:1|Godidess|Goddess
+138:3|Visudeva.|Vasudeva.
+139:12|Ndw hear|Now hear
+140:1|Biiarata|Bharata
+141:5|ye ndt|ye not
+142:1|Vibbishana,|Vibhishana,
+142:1|riayagriva,|hayagriva,
+142:3|d.iy,|day,
+142:3|withput|without
+142:3|Kaushika. Hrs|Kaushika. His
+143:2|priae|prize
+143:5|Lanki.|Lanka.
+143:6|Lakshrhana|Lakshmana
+143:7|monkeys-army,|monkey-army,
+144:2|rishna had|krishna had
+145:1|Chitrlngada|Chitrangada
+145:3|Tnen|Then
+145:4|led bv|led by
+145:4|Bliishma|Bhishma
+145:5|Bliishma,|Bhishma,
+147:2|nan-relish|non-relish
+147:8|succcesbive|successive
+150:3|suppreesed.|suppressed.
+151:1|Tomiting,|Vomiting,
+152:2|pain iu|pain in
+152:2|smen,|semen,
+155:4|cbnip'lains|complains
+156:6|resort td|resort to
+156:6|drgans|organs
+156:6|folind|found
+156:6|urinej|urine
+156:6|bprjey|barley
+156:6|burst. Pn|burst. In
+157:1|Jburning|Burning
+157:1|of dty|of dry
+158:5|bodiry|bodily
+160:13|Rroves|Proves
+162:9|swellbg|swelling
+162:9|sobtide,|subside,
+162:11|bodf.|body.
+163:3|Eiysipelas,|Erysipelas,
+163:4|origm|origin
+164:1|absencei|absence
+164:1|bcarcerated|incarcerated
+164:1|Yessela|Vessels
+164:4|reddishi|reddish
+164:4|experienced tn|experienced in
+164:7|elevatedi|elevated
+164:10|twhite,|white,
+166:3|pafsy.|palsy.
+166:4|bonesr|bones
+166:10|Kaldya|Kaliya
+167:1|ulear,|blear,
+167:4|Tvpes|Types
+168:2|abaut|about
+168:7|jwhich|which
+171:3|Doslias|Doshas
+171:3|copper-poloured|copper-coloured
+171:3|Jdestroy|Destroy
+171:6|ufri'on,|union,
+173:1|Yayu,|Vayu,
+176:1|jmilk,|milk,
+177:3|lmpotency|impotency
+179:1|diseasetis|diseases
+180:3|Viana|Vana
+181:5|Maghi|Magha
+181:10|siiifting|shifting
+181:11|latally|fatally
+182:3|tjpes|types
+183:1|covejred|covered
+183:3|nervest.|nerves.
+183:3|traiibparent|transparent
+183:5|throjgh|through
+187:1|melis|melts
+187:1|lorm|form
+189:1|Pichchhitam hrashed)|Pichchhitam thrashed)
+190:1|Ulciers|Ulcers
+190:2|bleediijg,|bleeding,
+190:2|Vlyu|Vayu
+191:3|bone-jioint.|bone-joint.
+192:3|Jhairs,|Hairs,
+192:5|(Guel)|(Gruel)
+192:5|system, aad|system, and
+192:5|(asafcetida)|(asafoetida)
+192:5|Migadbis|Magadhis
+192:5|Kaliilga|Kalinga
+192:5|Doshast|Doshas
+193:2|affe.ctionaj|affections
+193:2|samp|same
+193:2|intermiitent|intermittent
+193:3|cookrd|cooked
+194:1|slnuld|should
+195:1|firo|fire
+195:1|peripd|period
+196:3|Jiti,|Jati,
+200:1|united, bv|united, by
+200:1|SUiva,|Shiva,
+200:1|collyriutn.|collyrium.
+200:1|floweraj|flowers
+203:1|A drv|A dry
+203:1|know ker|know her
+203:2|ffowers,|flowers,
+203:2|fevr|fever
+204:1|achincr|aching
+205:1|re-producjive|re-productive
+205:1|Kumkuin,|Kumkum,
+207:2|systefn.|system.
+211:1|hral|heal
+212:2|deitv,|deity,
+214:1|(▼enom).|(▼venom).
+214:1|Plastess|Plasters
+216:1|Telieve|Relieve
+217:1|lelt.|left.
+217:1|eitjht|eight
+217:1|Vachfi,|Vacha,
+218:1|kches|itches
+218:1|Nthis|This
+218:1|Harj|Hari
+219:1|undecayrng|undecaying
+219:2|Mantrara.|Mantram.
+223:1|Brahinini|Brahmani
+225:1|Vauna.|Varuna.
+226:2|Nomas,|Homas,
+227:2|Jand|And
+227:2|(honeyl.|(honey.
+227:2|Bhringarija|Bhringaraja
+227:2|Sudhd,|Sudha,
+227:2|Rasd,|Rasa,
+229:1|twice-bora|twice-born
+229:2|Wathe|Bathe
+229:2|house-holdet|house-holder
+229:3|measurs,|measure,
+229:5|self-cpntrolled,|self-controlled,
+229:5|Hastl|Hasta
+229:7|blacky|black
+229:12|Sayjng|Saying
+229:12|lpwest|lowest
+229:12|eatintj|eating
+229:12|Risliis|Rishis
+229:12|Yaruna|Varuna
+229:14|AMitya|Aditya
+231:4|mankey|monkey
+231:4|dnly|only
+231:7|fiumbe'r|number
+232:1|Wfar|War
+232:1|Dbairma|Dharma
+232:1|Faila;.|Paila;.
+232:1|Vyftsa,|Vyasa,
+232:2|asquined|acquired
+232:2|alj,|all,
+232:2|shajl|shall
+232:2|Dinijnutive|Diminutive
+232:2|vijfy|vilify
+232:2|Rnjas|Rajas
+233:2|progenitoc|progenitor
+234:1|re-burn|re-born
+234:1|re-boni|re-born
+234:1|re-borh|re-born
+234:1|ohe,|one,
+234:1|twice-bdrh|twice-born
+234:1|speV'm;|sperm;
+234:1|Mnto|Unto
+234:1|O.akra)|Chakra)
+235:2|whire|while
+235:3|ther.|ether.
+235:4|Nescienee|Nescience
+236:1|Vedintins.|Vedantins.
+236:1|Vedinta|Vedanta
+236:1|Chandila,|Chandala,
+236:1|'idiscouises|'discourses
+236:2|Purugha,|Purusha,
+239:1|cetebrator.|celebrator.
+239:1|Janlrdana.|Janardana.
+240:1|Govindaj|Govinda
+242:3|uhmahifest,|unmanifest,
+243:1|thousand-headtd,|thousand-headed,
+243:1|mvself|myself
+243:2|Deathj|Death
+244:3|knowledge, tp|knowledge, to
+244:3|CVeisance|Obeisance
+244:3|VasMdeva,|Vasudeva,
+244:4|fiirnly|firmly
+244:4|of thv|of thy
+244:4|which js|which is
+244:4|rpceptivjty,|receptivity,
+245:1|A Prinayama|A Pranayama
+245:1|tiue,|true,
+245:1|Brainnana.|Brahmana.
+247:1|Giti|Gita
+248:1|Cease tp|Cease to
+`;
+// END GARUDA_VOTE
+
+// BEGIN GARUDA_READ
+// The proofreaders' corrections from reading every chapter against the other OCRs and the page images (Cornell leaves
+// n<leaf>, Google leaves g<leaf>). Format as garudaRows, applied after GARUDA_VOTE, in that table's verse numbering.
+const GARUDA_READ = String.raw`
+# reader A: chapters 1-58
+# chapter 1 (pages n22-n25 viewed)
+1:1|Having-adored|Having adored
+1:1|devoted ' to|devoted to
+1:1|forest of r aimisha while -making|forest of Naimisha while making
+1:1|sinless p Vishnu|sinless Vishnu
+1:1|-Sounaka|Sounaka
+1:1|having' asceticism|having asceticism
+1:1|of..sacrifices|of sacrifices
+1:3|the'quality|the quality
+# page n24: "Sankhya,*"
+1:3|the Sankhya which|the Sankhya, which
+1:3|communicated [to|communicated to
+1:3|Anasuya His|Anasuya. His
+1:3|obtained "it|obtained it
+1:3|other feats, in his|other feats. in his
+1:3|born ass Rama|born as Rama
+# chapter 2
+2:1|Why.did Vyasa" describe|Why did Vyasa describe
+2:4|Vipras,what|Vipras, what
+2:8|O VYASA,|O Vyasa,
+2:10|do not? know|do not know
+2:11|—! meditate|—I meditate
+2:11|science of all|essence of all
+2:11|I Meditate. I meditale|I meditate. I meditate
+2:11|(Qm)|(Om)
+2:11|the Yakshas,. the|the Yakshas, the
+2:11|his. feet|his feet
+2:11|exist and' whose|exist and whose
+2:11|pearls" are|pearls are
+2:11|do meditate. 1|do meditate.
+2:12|Rudra-Having|Rudra. Having
+2:12|of alt essence|of all essence
+2:13|tell uswho|tell us who
+2:13|O Hari. I|O Hari.
+2:15|OJRudra|O Rudra
+2:17|[with him|with him
+2:18|Nagas,.and|Nagas, and
+2:19|You will: release|You will release
+# chapter 4
+4:3|intellect mind, the Tattvvas|intellect, mind, the Tattwas
+4:4|Vaikdrika|Vaikarika
+# page n33: "renouned" (second renouncing), "fruts" (all OCRs, page n34)
+4:6|being renounced by him that form|being renouned by him that form
+4:6|[that said We shall|[that said 'We shall
+4:6|movement Sarpana)|movement (Sarpana)
+4:7|with fruits and roots|with fruts and roots
+4:7|region of, Brahma|region of Brahma
+# chapter 5 (footnote numbers removed, pages n36-n37)
+5:2|matchless, in beauty|matchless in beauty
+5:2|sons, Prima and|sons, Prana and
+5:2|Urjja. seven|Urjja seven
+5:3|Swadha. gave birth to Mena. and|Swadha gave birth to Mena and
+5:4|person Satarupa. bore|person Satarupa bore
+5:5|Tushtij Pushti|Tushti, Pushti
+5:5|Santi,ia Riddhi Kriti.|Santi, Riddhi, Kriti.
+5:5|Sambhutij. Smriti, Priti,2i Kshama|Sambhuti, Smriti, Priti, Kshama
+5:5|Khyati Sati,|Khyati, Sati,
+5:5|Kama Chala, Dafpa, Niyamaa and Dhritia as|Kama, Chala, Darpa, Niyama and Dhriti as
+5:5|Santosha and Pushti Lobha.7 Medha brought forth Shiutao. and Kriya, Dandamu, Laya and Vinaya and Buddhi,ia Bodhia and|Santosha and Pushti Lobha. Medha brought forth Shruta and Kriya, Dandam, Laya and Vinaya and Buddhi, Bodh and
+5:5|Vyavasayai as|Vyavasaya as
+5:5|Kirti Yacas.19|Kirti Yacas.
+5:6|Harsha.21|Harsha.
+5:6|saying" You|saying "You
+# chapter 6 (pages n37-n42)
+6:1|Hart said|Hari said
+6:1|whose sen was|whose son was
+6:1|then said" sit|then said "sit
+6:1|his tight thigh|his right thigh
+6:2|ten-thousand years|ten thousand years
+6:3|He - then|He then
+6:3|Narada saying" You|Narada saying "You
+6:3|Maheshwara, saying" Having|Maheshwara, saying "Having
+6:5|Vishwi gave|Vishwa gave
+6:6|Shishiia|Shishira
+6:6|Dh&ta|Dhata
+6:7|Pralhada/s|Pralhada's
+6:7|Van a was|Vana was
+6:11|Sinhiki Vyansha|Sinhika Vyansha
+6:13|Vinata. gave|Vinata gave
+6:13|poisonous-serpents|poisonous serpents
+6:14|to tree creepers|to trees, creepers
+6:14|Raka-has|Rakahas
+6:15|Maruts! forty nine in number viz.,|Maruts, forty nine in number, viz.,
+6:15|Ekashukra,. Dwishukra|Ekashukra, Dwishukra
+6:15|Dura-mitra|Duramitra
+6:15|Etadrikshal Mita|Etadriksha, Mita
+6:15|Labha.Kama|Labha, Kama
+# chapter 7
+7:3|Hranr|Hram
+# page n42 prints "saluation" (all OCRs)
+7:3|salutation unto the moon|saluation unto the moon
+7:4|Arghya,. water|Arghya, water
+7:4|(the withdrawal of life)..|(the withdrawal of life).
+7:5|"Om, Haim, unto the amulet,. Hum.|Om, Haim, unto the amulet, Hum.
+7:5|Ora, Him|Om, Him
+# chapter 8
+8:2|should -be drawn|should be drawn
+8:2|jvell|well
+8:2|should thus' place|should thus place
+8:2|O, Shiva|O Shiva
+# chapter 9 (pages n45-n46)
+# page n46: "Homa,*"
+9:1|Putraka Homa thrice|Putraka Homa, thrice
+9:2|pericarp 'and|pericarp and
+# page n46 prints "there on"
+9:2|meditating thereon|meditating there on
+9:3|him in. front|him in front
+9:3|should throw, flowers|should throw flowers
+# chapter 10 (page n47)
+10:1|Stkandilas|Sthandilas
+10:3|moon,' Lakshmi|moon, Lakshmi
+10:3|Durg&,|Durga,
+10:3|-.Kashtrapala|Kashtrapala
+# page n47 shows a gap inside "Mandal a"
+10:3|the- Mandal a|the Mandala
+10:4|tarn,|tam,
+# chapter 11 (pages n47-n51)
+11:1|the. bubble|the bubble
+11:1|his bathing;|his bathing.
+11:2|assignment af|assignment of
+11:2|in tire middle|in the middle
+11:3|to the hand ard|to the hand and
+11:3|Jikha|Sikha
+11:3|the Sikha and, amulet|the Sikha and amulet
+11:3|entire-' body. Eyes "should|entire body. Eyes should
+11:3|the Eight quarters|the eight quarters
+11:4|lotuses, of|lotuses of
+11:4|east &c,|east &c.,
+11:4|Sudarshana;oa a|Sudarshana of a
+11:4|assign- Shree|assign Shree
+11:5|concl.shell|conch-shell
+11:5|&c, should' be assigned He|&c., should be assigned. He
+11:5|display Mudra|display Mudra.
+11:6|Anjali ' (the|Anjali (the
+11:11|Dfiam|Dham
+11:11|the" forest flowers-.|the forest flowers.
+11:13|say" I am|say "I am
+# chapter 12 (pages n51-n54)
+12:3|mantram" Yam|mantram "Yam
+# page n52 prints "proverty" and "salutuation" (all OCRs)
+12:6|unto worldliness. Om salutation unto prosperity.|unto worldliness. Om salutation unto proverty.
+12:6|thelieart|the heart
+12:6|Um salutation unto Shikha|Um salutuation unto Shikha
+12:6|salutation '.unto|salutation unto
+12:6|unto [the club|unto the club
+12:7|Bh&m|Bham
+12:7|-salutation|salutation
+12:7|Qm unto dart|Om unto dart
+12:7|-standard, citib,|standard, club,
+12:11|OSubramanya|O Subramanya
+12:12|Swaka|Swaha
+12:13|then say]" Go|then say] "Go
+# chapter 13 (pages n54-n55): footnote came into 13:2
+13:2|taking up A mantram of invoking the various weapons and embellishments of Vishnu to one's help. thy sword|taking up thy sword
+13:3|O tortoise,!|O tortoise,
+# chapter 14
+14:2|Tu'riya,|Turiya,
+# chapter 15 (pages n57-n68 viewed)
+15:3|(Dwarf),t Vasava|(Dwarf), Vasava
+15:3|lotusnavelled|lotus-navelled
+15:3|lotus-wafsted|lotus-waisted
+15:3|iotuseyed|lotus-eyed
+15:3|friend of all aiyi the|friend of all and the
+15:4|He is. the master|He is the master
+15:4|twice-born one.|twice-born ones.
+15:5|He is ef a great|He is of a great
+15:5|He, is fond|He is fond
+15:8|He is the "best master|He is the best master
+15:8|Srfankara, the. giver|Shankara, the giver
+15:8|hcforgives|he forgives
+15:12|Ddmodara|Damodara
+15:13|He is, Pranava|He is Pranava
+15:13|and flie universal|and the universal
+15:13|He is rich", the|He is rich, the
+15:13|and is the. organiser|and is the organiser
+15:13|rfeisthe Kinnara|He is the Kinnara
+# page n67: no period printed, but clearly a broken one
+15:13|the dream itself He also|the dream itself. He also
+15:13|vital, air|vital air
+15:13|Pushkara and j the|Pushkara and the
+# chapter 16
+16:1|O Bolder|O holder
+16:2|thought" I am Brahma|thought "I am Brahma
+# page n69 prints "salutatation"
+16:11|Om salutation unto Shani|Om salutatation unto Shani
+# chapter 17 (pages n70-n71)
+17:1|Avakani|Avahani
+17:2|Danavast|Danavas
+17:3|filled with 'reverence|filled with reverence
+# chapter 18 (pages n72-n73)
+18:1|Arohna|Archna
+18:2|the'promise|the promise
+18:2|stationed "on|stationed on
+18:2|circumambulatiqp|circumambulation
+18:3|&c, should be fanned With|&c., should be fanned with
+18:3|Pranlyama|Pranayama
+18:3|lotus-of|lotus of
+18:3|the? altar|the altar
+18:4|Evamf|Evam,
+18:4|Brahma, Garuda,|Brahma, Gana,
+18:4|others-.|others.
+# chapter 19: the opening sentence of page n74 is missing from the current text
+19:1|I shall first describe the places|Suta said:—I will now describe the Praneshwara rite of Garuda narrated by Shiva. I shall first describe the places
+19:1|SPLIT|I shall first describe
+19:1|if be is|if he is
+19:1|Magha or Asbleshaf|Magha or Ashlesha
+19:2|Venus" of|Venus of
+19:6|Ytugaha|Yugaha
+19:9|Hirim|Hrim
+19:10|u, ti, a au|u, u, a au
+# chapter 20 (pages n77-n79); page n77 prints "mantrans"
+20:1|for purifying the mantra should|for purifying the mantrans should
+20:1|Vijant.|Vijam.
+20:7|then'assign|then assign
+20:19|suppressed' Then|suppressed. Then
+# chapter 22 (pages n79-n81)
+22:1|"With the astra|With the astra
+22:2|spring ling|sprinkling
+22:3|inside if he|inside it he
+# chapter 23 (pages n81-n84)
+23:2|Hirmy|Hirm,
+23:3|mantram" Salutation hhoushat."|mantram "Salutation bhoushat."
+# page n82 prints "mantran" (all OCRs)
+23:9|Som is the mantrams|Som is the mantran
+23:11|bhuta-sudgbi|bhuta-suddhi
+23:12|mantram" Salutation unto Shiva,"then|mantram "Salutation unto Shiva," then
+23:12|mantram" Om, Houm|mantram "Om, Houm
+23:12|the,sp irit|the spirit
+23:12|saying" Thou|saying "Thou
+23:12|thou art" the saviour|thou art the saviour
+23:13|shouldjbe|should be
+23:13|nature,"man|nature, man
+23:14|meditate]" He who|meditate] "He who
+# chapter 24
+24:1|assignm ent|assignment
+24:1|mantram" O Durga|mantram "O Durga
+24:4|offer-tag|offering
+# chapter 25: page n85 footnote mark and footnote came into 25:2
+25:2|salutation. a These are the personifications of the terrific power of Shiva.|salutation.
+# chapter 26
+26:2|Mourn,|Moum,
+26:4|-Hraim,|Hraim,
+26:4|of i dreadful|of dreadful
+26:4|Haim-,|Haim,
+23:1|Sura said|Suta said
+# chapter 27 (pages n87-n88)
+27:1|O Chandini 5|O Chandini!
+27:1|O Virathanarayani O Uma O thou|O Virathanarayani! O Uma! O thou
+27:1|O Roudri I O|O Roudri! O
+27:1|O Sukamundha O|O Sukamundha! O
+27:1|O Mala.!|O Mala!
+27:1|Ham, Ham Shavari|Ham, Ham! Shavari
+27:1|Sarve Vinchamegha|Sarve! Vinchamegha
+# chapter 28
+28:1|Sljta said|Suta said
+28:1|Ganga. with|Ganga with
+28:2|man tram|mantram
+28:3|Ifi the|In the
+28:3|Jamravati|Jamvavati
+# chapter 30 (pages n90-n93)
+30:1|Sota said|Suta said
+30:1|adora-' tion|adoration
+30:2|the-weapon|the weapon
+30:3|Shainkara|Shankara
+# page n92 prints "Shrum"
+30:7|Om, Shram, salutation unto Sikha|Om, Shrum, salutation unto Sikha
+30:7|'Om, Shraim|Om, Shraim
+30:7|"Om, salutation unto the club|Om, salutation unto the club
+30:7|of [forest|of forest
+30:7|Ona, salutationunto|Om, salutation unto
+30:11|great Vishnu..|great Vishnu.
+# chapter 31
+31:2|Harisaid|Hari said
+31:3|the'words|the words
+31:7|thee,the|thee, the
+31:7|flowers—-the|flowers—the
+# pages n94: "saluta-/tation" prints salutatation
+31:8|salutation unto the entire family of Achyuta|salutatation unto the entire family of Achyuta
+31:8|'Om, salutation unto the Adhara|Om, salutation unto the Adhara
+31:8|Offl,|Om,
+31:8|Prarhl|Prarha
+31:8|Jshana|Ishana
+31:10|unto the Weapon.|unto the weapon.
+31:10|carrier -and|carrier and
+31:10|serpents,. his|serpents, his
+31:10|htom,|hum,
+31:10|trident, hum,. phat|trident, hum, phat
+31:11|pa rapharnalia|parapharnalia
+31:12|author of, creation|author of creation
+31:12|again j unto the lord bf all|again unto the lord of all
+31:12|world Who|world who
+31:12|well-being bf all creatures, Who|well-being of all creatures, who
+31:12|who' is Worthy of adorations|who is worthy of adoration
+31:12|form aud whdf - gives|form and who gives
+31:12|profit arid desire|profit and desire
+31:13|should: meditate|should meditate
+31:13|should i thus|should thus
+31:13|O Shahkara, With|O Shankara, with
+31:13|yeilding: emancipation|yeilding emancipation
+31:13|Vishnu, Who reads|Vishnu, who reads
+31:13|listen to it goes|listen to it, goes
+31:13|region df|region of
+# chapter 32 (pages n98-n102)
+32:1|do "thou|do thou
+32:2|thou of good vows.'|thou of good vows!
+32:3|form Narayana. exists|form Narayana exists
+32:5|auspicious:, adoration|auspicious adoration
+32:5|prescription,. and|prescription and
+32:6|a.baddha|a baddha
+32:6|Anrv, -Kshroum,|Am, Kshroum,
+32:6|a'thousand|a thousand
+32:7|alljover|all over
+32:8|offer ' raiment|offer raiment
+32:8|the! name|the name
+32:8|mantram 'and|mantram and
+32:9|unto'.Sangkarshana|unto Sangkarshana
+32:9|known in' the|known in the
+32:10|This,is|This is
+32:10|(Having chanted|Having chanted
+32:10|Shahkara|Shankara
+32:10|bffering|offering
+32:10|all' his|all his
+32:10|who. reads|who reads
+32:10|adoration, of|adoration of
+32:10|Vishnu. /(.|Vishnu.
+# chapter 33 (pages n102-n103)
+33:1|Rljdra said|Rudra said
+33:1|Sudarsha'ftjj.-,-. -|Sudarshana.
+33:2|deity,.listen|deity, listen
+33:2|adore Hari And|adore Hari. And
+33:3|Namas..|Namas.
+33:3|shouldyneditate|should meditate
+33:3|clband|club and
+33:3|him,. O Meheshawara, Tvith|him, O Meheshawara, with
+33:3|ingredients, Haying|ingredients. Having
+33:3|freed,bf|freed of
+33:4|Sudarshana,,ef ulgqnt.|Sudarshana, effulgent
+33:4|all walked beings|all wicked beings
+33:4|Suchafera|Suchakra
+# chapter 34 (pages n103-n108)
+34:2|listen y I|listen, I
+34:9|lynbs|limbs
+34:10|mantram]" Salutation|mantram] "Salutation
+34:10|Maha-deva|Mahadeva
+34:12|With mantram" Om, Kshm,|With mantram "Om, Ksham,
+34:12|head,"he should adore-the head|head," he should adore the head
+34:12|hair,"' he|hair," he
+34:12|mail,"he|mail," he
+# page n106 prints "mantam" (all OCRs)
+34:12|With the mantram "Om, Kshoum|With the mantam "Om, Kshoum
+# chapter 35 (page n108)
+35:1|Kityana|Katyana
+35:1|conch shell|conch-shell
+# chapter 36 (pages n108-n110)
+36:1|Vyarhriti By|Vyarhriti. By
+36:1|mantram" Sayam|mantram "Sayam
+36:1|as" Prata|as "Prata
+36:1|Rik" Apohista" Jie|Rik "Apohista" he
+36:1|mind and action Taking|mind and action. Taking
+36:1|twelve times;|twelve times.
+# chapter 37 (pages n110-n111)
+37:1|mantram" Bhur|mantram "Bhur
+37:2|urtto|unto
+37:2|mantram" Bhur|mantram "Bhur
+37:2|mantram" Swar"|mantram "Swar"
+37:2|-all other|all other
+37:2|sandal wood or gold recited|sandal wood or gold, recited
+37:2|Ijved Oh Water|lived on water
+# chapter 38 (pages n111-n114)
+38:1|A. worshipper should adore Durga. in|A worshipper should adore Durga in
+38:2|laughing aloud Kill Kill.|laughing aloud Kili Kili.
+38:2|Rudra. Kill, Kili,|Rudra. Kili, Kili,
+38:2|Jump! '|Jump!
+38:2|thou Having all|thou having all
+# page n113 prints "the up" (all OCRs); "woud", "Strke" printed
+38:2|the tip and down|the up and down
+38:2|'wound, woud|wound, woud
+38:3|(honey and|honey and
+38:3|and eight, Homas|and eight Homas
+38:4|Jwentyeight|twenty-eight
+# chapter 39 (pages n114-n116)
+39:6|Om,. salutation|Om, salutation
+39:9|should;adore|should adore
+39:11|yellow-hued. preceptor|yellow-hued preceptor
+39:13|mantram] ' Om|mantram] "Om
+# chapter 40 (pages n116-n120); page n117 prints "sulutation", "worid"
+40:2|said:-—|said:—
+40:7|ham, salutation unto the preceptors|ham, sulutation unto the preceptors
+40:7|Adhlra|Adhara
+40:7|from the worlds.|from the worid.
+40:7|President of learnings Om|President of learning. Om
+40:8|tmto|unto
+40:18|raiments ornaments|raiments, ornaments
+40:18|[He 'should|[He should
+40:18|washing feet water|washing feet, water
+# chapter 42 (pages n120-n123)
+42:1|full one-year|full one year
+42:1|Ashadar Shravana|Ashada, Shravana
+42:1|all-procure|all procure
+42:1|Varna-. deva|Vamadeva
+42:1|Tatpurusha. mantram|Tatpurusha mantram
+42:1|Tantudevus|Tantudevas
+42:1|Vanhi,. Brahma|Vanhi, Brahma
+42:1|[the sacrificial thread|the sacrificial thread
+# page n121 has an opening bracket before "the sacrificial" with no closing one: a speck, dropped
+42:1|Gran-this|Granthis
+42:1|Jaya,. Vijaya|Jaya, Vijaya
+42:1|emblem' with|emblem with
+42:1|self-i-the|self—the
+42:2|image-of|image of
+42:2|fruits-of|fruits of
+42:2|Kavacha' mantram|Kavacha mantram
+42:4|O king of gods. O|O king of gods, O
+42:5|with Water|with water
+42:5|then Vidya, Tattwa|then Vidya Tattwa
+42:7|Shiva,.the|Shiva, the
+# chapter 43 (pages n123-n126); "worsipper" and "sucess" printed
+43:3|a worshipper should, place|a worsipper should place
+43:3|AUshata|Akshata
+43:8|ones, [tie should next say]"|ones. [He should next say] "
+43:11|region of Vishnu,|region of Vishnu.
+# chapter 45 (pages n128-n131)
+45:1|said:—-As|said:—As
+45:3|which is. of. three|which is of three
+45:3|mark &i Srivatsa unto Hrishjkesha|mark of Srivatsa, unto Hrishikesha
+45:3|(lotus-.navelled;)|(lotus-navelled)
+45:3|bring here. Janarddsna with his cemch-sheik.discus|bring here Janarddana with his conch-shell, discus
+45:3|lotusand conch-shelL|lotus and conch-shell.
+45:4|conch-shelL|conch-shell.
+45:5|of a. red|of a red
+45:5|a;lotus. omits eastern|a lotus on its eastern
+45:5|is lof a|is of a
+45:5|of -the cavity|of the cavity
+45:5|a j em|a jem
+45:7|Laksbmj Narayana atone|Lakshmi Narayana stone
+45:7|marks df four|marks of four
+45:7|a:garland of -forest|a garland of forest
+45:7|cow'-s|cow's
+45:8|a. single -circular marie,|a single circular mark,
+45:8|Punisottama|Purusottama
+45:8|tlie|the
+45:9|Karhandalu|Kamandalu
+45:10|emancipat ion|emancipation
+# chapter 46 (pages n131-n134)
+46:1|corners." In|corners. In
+46:1|thegodof|the god of
+46:1|god 'of disease|god of disease
+46:1|SPLIT|In the ninth room
+46:4|worshipped' outside|worshipped outside
+46:4|terrific-Visaged|terrific-visaged
+46:5|extension, "multiplication|extension, multiplication
+# chapter 47 (pages n134-n138)
+47:2|twice-the|twice the
+47:4|which-are|which are
+47:4|that breadth." The|that breadth. The
+47:6|which, should b& looked|which, should be looked
+47:6|Euspaka|Puspaka
+# chapter 48 (pages n138-n147); Kucha is printed with a cedilla c, so Kuca
+48:1|Arghya as weir raiments|Arghya as well raiments
+48:1|Then sandy procured|Then sand, procured
+48:1|for 'attaining|for attaining
+48:1|Nyagrodha,.|Nyagrodha,
+48:1|cubits-in height|cubits in height
+48:1|four sides-He|four sides. He
+48:1|dark-blue,.|dark-blue,
+48:2|mantram" Trataram Indra"|mantram "Trataram Indra"
+48:2|Astnin|Asmin
+48:2|blade of Ruga|blade of Kuca
+48:2|Astra mantram.. Beginning|Astra mantram. Beginning
+48:2|For making' good|For making good
+48:2|mantram" Yoga, Yoga"|mantram "Yoga, Yoga"
+48:2|Kuga blades|Kuca blades
+48:2|mantram" Bhadra|mantram "Bhadra
+48:2|Sarpi Then|Sarpi. Then
+48:2|Agni-Jyotr"|Agni-Jyoti"
+48:2|goddesses, vie.,|goddesses, viz.,
+48:3|light) etc, and|light) etc., and
+48:3|perfumed gam|perfumed gum
+48:4|Srisukta,"along|Srisukta, along
+# daggers after Adhyaryu and Bherundas were read as letters
+48:4|Adhyaryuf|Adhyaryu
+48:4|Bherundast|Bherundas
+48:5|with Kuga grasses|with Kuca grasses
+48:6|gods,.mantrams|gods, mantrams
+48:6|and Nagas Sessamum|and Nagas. Sessamum
+48:7|Atharvaveda|Atharva-Veda
+48:9|little-distant|little distant
+48:10|hundred ' oblations|hundred oblations
+48:10|to th guardian|to the guardian
+48:10|saying" Forgive"|saying "Forgive"
+48:10|waist, 'fans|waist, fans
+# chapter 49 (pages n147-n151)
+49:3|practices!,|practices),
+49:4|Jnana Sanyasinsf|Jnana Sanyasins
+49:4|Bhoutika. Kshatra|Bhoutika, Kshatra
+49:4|three-fold-Prathama|three-fold—Prathama
+49:4|is Worked out|is worked out
+49:5|wor ship|worship
+49:5|speak' ing|speaking
+49:5|amiability,—'these|amiability,—these
+49:7|Niyamast are|Niyamas are
+49:7|thinks" I am Brahma"|thinks "I am Brahma"
+49:8|full' of|full of
+# chapter 50
+50:1|Jsrahma said|Brahma said
+50:1|Brahma-muhurtat he|Brahma-muhurta he
+50:1|poured through Kuga reeds|poured through Kuca reeds
+50:2|through Kuga reeds|through Kuca reeds
+50:3|Kuga grass|Kuca grass
+50:3|learned, man|learned man
+50:3|And be does not|And he does not
+50:3|Sandhya,. the|Sandhya, the
+50:3|to per form|to perform
+50:3|the roost excellent|the most excellent
+50:4|with bis face|with his face
+50:4|controlled;his mind, be should|controlled his mind, he should
+50:5|yields nfruit|yields no fruit
+50:5|his prer ceptor|his preceptor
+50:5|the Mantfarfrs,|the Mantrams,
+50:5|the ' meaning|the meaning
+50:5|the Vedangas For|the Vedangas. For
+# cow-dung broken at line end; hyphenated elsewhere on the same page
+50:5|cowdung should|cow-dung should
+50:7|Mantram" flowpure water"|Mantram "flow pure water"
+50:8|palmslfull|palms full
+50:8|mountain i.e. the rising sun)|mountain (i.e. the rising sun)
+50:8|existent,"or|existent," or
+50:8|on Kuga grass|on Kuca grass
+50:8|prayer 'Om,|prayer "Om,
+50:8|libations ol water|libations of water
+50:9|adore th deities|adore the deities
+50:9|flowers afid other|flowers and other
+50:9|Mantram" Thou art Vishnu"|Mantram "Thou art Vishnu"
+50:9|art Vishnu,"perform|art Vishnu," perform
+50:10|best of sacrifices should|best of sacrificers should
+# page image n156: Bhiksha with long a
+50:11|called Bhikshu|called Bhiksha
+50:11|A 'guest|A guest
+50:11|a'great|a great
+50:11|He, who,. either|He, who, either
+50:11|born as. a hog|born as a hog
+50:12|For -abhortion|For abhortion
+# chapter 51
+51:1|given -away|given away
+51:1|priests arid accepting|priests and accepting
+51:1|Svattwik [v. one|Svattwik (v. one
+51:2|on skiri of|on skin of
+51:2|who makes, them|who makes them
+51:2|month of. Vaishaka|month of Vaishaka
+51:2|Dharma-rja-,|Dharma-raja,
+51:2|he,.who desires|he, who desires
+51:2|away. lands|away lands
+51:2|handsoijtie|handsome
+51:2|giver of. corns|giver of corns
+51:2|objects ef the|objects of the
+51:2|(lor his|(for his
+# chapter 52
+52:1|mountain;. or|mountain; or
+52:1|up his life.'|up his life.
+52:1|a sacred, shrine,|a sacred shrine,
+52:1|all to-a Brahmana|all to a Brahmana
+52:1|sin of Brahmanicide, The|sin of Brahmanicide. The
+52:1|spirituous-liquor|spirituous liquor
+52:1|religious, rites|religious rites
+# chapter 53
+53:1|Sota said|Suta said
+# chapter 54
+54:1|Hart said|Hari said
+54:1|Dyuti-man,|Dyutiman,
+# page image n165: printed lak
+54:1|over a lac of|over a lak of
+54:1|south, -while|south, while
+54:1|in / all these|in all these
+54:1|had'.nine sons|had nine sons
+54:1|tiharata's son|Bharata's son
+# chapter 55
+55:1|Harl said|Hari said
+55:1|of llavrita|of Ilavrita
+55:1|Hiranwan varsha,|Hiranwanvarsha,
+55:1|situate Kuru varsha|situate Kuruvarsha
+55:1|trees. O. Rudra|trees. O Rudra
+55:3|Mula-kas|Mulakas
+55:3|are. known|are known
+# chapter 56
+56:1|king of die insular|king of the insular
+56:3|Venu-man,|Venuman,
+56:3|Pavitra,. Sammati|Pavitra, Sammati
+56:4|mountains, were Krounch?|mountains were Krouncha,
+# page n168 is faint here; OCR layers agree on the names
+56:4|Dcavm, Mahasnaiia, T-undubhi and V-xn Ja.ikvan.|Devavrit, Mahashaila, Dundubhi and Pandarikavan.
+56:4|Kumud-'V.ti,|Kumudvati,
+56:5|the Insular continent|the insular continent
+56:5|Kusumoda,. Samodarki|Kusumoda, Samodarki
+56:5|Kumari,. Nalini|Kumari, Nalini
+56:5|were-the seven|were the seven
+56:6|Manosottara:|Manosottara.
+56:6|all sides. was|all sides was
+56:6|Lokaloka,. one|Lokaloka, one
+56:6|extent-One|extent. One
+56:6|darkness andi the|darkness and the
+# chapter 57
+57:1|Harl said|Hari said
+57:1|of the-nether|of the nether
+57:2|Vanhijyala,|Vanhijvala,
+57:2|Ushnavichi, The sinners|Ushnavichi. The sinners
+# chapter 58
+58:1|position an the|position and the
+58:1|sun ha& pine cars|sun has nine cars
+58:1|plough, 6) bull|plough, O bull
+58:1|Niyuta fi yojanas|Niyuta of yojanas
+58:1|wheel/ where the wheel!|wheel), where the wheel
+58:1|six jtfemis|six Nemis
+58:1|second' Aksha|second Aksha
+58:1|others/nave|others have
+58:1|yugaz(cycle);|yuga (cycle);
+58:1|Aksha, oa the car|Aksha, of the car
+58:1|the cydte is|the cycle is
+58:2|Samvrihaty Ushnic|Samvrihati, Ushnic
+58:2|Anumlochar Shangkapala|Anumlocha, Shangkapala
+58:2|Vishwa-' vasu|Vishwavasu
+58:2|Angstf,|Angsu,
+58:2|Jrnayu,|Urnayu,
+58:2|Kamvaia,|Kamvala,
+58:2|in the' solar|in the solar
+58:2|month of Magna|month of Magha
+58:2|Suryavarchcha-,|Suryavarchcha,
+58:4|Anukarsha,t is|Anukarsha, is
+58:4|lord 'of goblins|lord of goblins
+# page images n171-n172: 58:5-58:7 are the footnote month table run over onto p151
+58:5|*|
+58:6|*|
+58:7|*|
+# reader B: chapters 59-100
+# ch59, page images n173-n178
+59:2|Hasta. Chitra|Hasta, Chitra
+59:4|day ft the|day of the
+59:4|sixth) and|sixth, and
+59:5|downwards-,|downwards,
+59:5|installing a-king|installing a king
+59:5|fourth) sixth|fourth, sixth
+59:6|three, stars|three stars
+59:6|stars o( Vishaka|stars of Vishaka
+59:7|A mritayoga|Amritayoga
+59:7|'Rohini and|Rohini and
+59:7|Chitra,. Mars|Chitra, Mars
+59:7|(poisonous-combinations.)|(poisonous combinations.)
+59:8|Dhanistha, Hastar Ashivini|Dhanistha, Hasta, Ashivini
+59:8|if a mart|if a man
+# ch60
+60:1|produces-misery|produces misery
+60:2|Cancer, ia of|Cancer, is of
+60:2|Moon j Leo|Moon; Leo
+60:2|Jupiter., When|Jupiter. When
+# page n178 sets this sentence as its own paragraph
+60:2|SPLIT|When there are two full-moon
+60:4|is-doomed|is doomed
+60:6|isjon|is on
+# ch61, page n180-n181
+61:2|Jvara. (decrepitude)|Jvara (decrepitude)
+61:2|destined fruits."|destined fruits.
+61:3|when irr the|when in the
+61:3|to his-life;|to his life;
+61:3|in the tenth,. he|in the tenth, he
+61:6|and Taurus' and|and Taurus and
+# ch62, page n182
+62:1|Sun is m Aries|Sun is in Aries
+62:1|when I ibni, she|when, in Libra, she
+62:1|The Rash is Libra|The Rashis Libra
+62:1|T.Se installation|The installation
+62:2|Nan da. O buil-emb!emed|Nanda. O bull-emblemed
+62:2|Tiie eigth|The eigth
+62:2|call Riicta.|call Rikta.
+62:4|habiliments 'and|habiliments and
+# ch63, page n184
+63:3|become -kings.|become kings.
+63:3|three. tines on|three lines on
+63:3|On-e, who|One, who
+63:3|brolceh lines|broken lines
+63:3|happy -recipient|happy recipient
+# ch64, page n185
+64:1|unfortunate. in|unfortunate in
+64:1|minister ta her|minister to her
+# ch65, page images n187-n195
+65:4|organ, fives long|organ, lives long
+65:4|happy; where there|happy; when there
+65:4|when they/ are|when they are
+65:6|either With or|either with or
+65:6|remains oft an|remains on an
+65:6|a rnan obtains|a man obtains
+65:11|tend totvarfis the|tend towards the
+65:17|who iave hands|who have hands
+65:17|That?ilce a tiger|That like a tiger
+65:17|uneven finger,|uneven fingers,
+65:18|has Jong knots|has long knots
+65:19|tail of.a fish|tail of a fish
+65:19|on the, palms|on the palms
+65:19|the palm, of an|the palm of an
+65:21|spare chip|spare chin
+65:21|of fife,|of life,
+65:22|The -misers|The misers
+65:22|small 'nostrils|small nostrils
+65:23|like -the petals|like the petals
+65:25|are: addicted|are addicted
+65:25|dry un-perspiring|dry unperspiring
+65:26|Four, lines|Four lines
+65:26|the Fines extend|the lines extend
+65:26|thirty years-.|thirty years.
+65:27|royalty,. auspiciousness|royalty, auspiciousness
+65:27|A, pitcher-like|A pitcher-like
+65:28|of Sesh,. is|of flesh, is
+65:28|these-three should|these three should
+65:28|nails corners of|nails, corners of
+65:29|her [as a wife becomes|her [as a wife] becomes
+65:29|Wellformed ankle|Well-formed ankle
+65:29|unperspirirag palms|unperspiring palms
+65:29|Event and pointed|Even and pointed
+65:29|are most auspicious Red|are most auspicious. Red
+65:29|Eyes-like blue|Eyes like blue
+65:29|Well-formed bead|Well-formed head
+65:29|marks-in women|marks in women
+65:29|are. the signs|are the signs
+65:29|; "and if it is short.'it|; and if it is short it
+65:30|if it i& tough|if it is tough
+65:31|characteristic, marks|characteristic marks
+# ch66
+66:2|Pradyumna,,then|Pradyumna, then
+66:4|Hema-lam va|Hemalamva
+66:4|Suraati,|Sumati,
+66:5|letter of' the name|letter of the name
+66:5|the. various Tithis|the various Tithis
+66:6|is" Om, Kshoum|is "Om, Kshoum
+66:4|Keelakat Soumya|Keelaka, Soumya
+# ch67, page images n198-n201
+67:1|-Earth,|Earth,
+67:1|left nostril Rites|left nostril. Rites
+67:1|breath-Wind Would blow|breath-wind would blow
+67:1|domi nant|dominant
+67:2|Ida or' the left|Ida or the left
+67:2|effulgent With the|effulgent with the
+67:2|destruction.( Rudra )|destruction ( Rudra )
+67:2|within ft the|within it the
+67:3|taking In of|taking in of
+67:3|it out, Is done|it out, is done
+67:4|harmful Incantations|harmful incantations
+67:4|lodged In the|lodged in the
+67:4|to "a distant|to a distant
+# n200 prints "assendency"
+67:4|the ascendency of the Pingala|the assendency of the Pingala
+67:5|to. indicate|to indicate
+67:6|(mobile:) the Stbira|(mobile) the Sthira
+67:7|hold-up his-face,|hold up his face,
+67:7|putting:- his|putting his
+# n201 prints "predominence" here
+67:7|The predominance of the earth|The predominence of the earth
+67:7|stuffing; the|stuffing the
+67:8|pacif cation|pacification
+# ch68, page images n201-n207
+68:1|There livedjn ancient|There lived in ancient
+68:5|found in- Koshala|found in Koshala
+68:5|in the. country|in the country
+# n204 prints "to ther riespective"
+68:6|to the friespective|to ther riespective
+68:7|white Crystal,|white crystal,
+68:7|do Well to|do well to
+68:7|a -newly Washed|a newly washed
+68:8|shade or Colour,|shade or colour,
+68:8|A diamond [should|A diamond should
+68:8|unmitigated evil-A diamond|unmitigated evil. A diamond
+# n204 new paragraph here
+68:8|SPLIT|A diamond with one of its angles
+68:8|would. certainly being hosts|would certainly bring hosts
+# n205 fraction glyphs (fifth denominator has a broken zero)
+68:10|i,, T, TT,,l or T should|1/3, 1/6, 1/10, 1/15, 1/80 or 1/100 should
+68:10|would be foufid|would be found
+68:10|standard of Another|standard of another
+68:10|water ite test),|water in test,
+68:12|cr iterion|criterion
+68:12|immortal god.|immortal gods.
+68:13|liege subjects-.|liege subjects.
+# ch69, page images n207-n212
+69:1|Pearls-are found|Pearls are found
+69:1|found Jn the|found in the
+69:4|a rate good|a rare good
+69:5|the sky,,|the sky,
+69:5|the time„ when|the time, when
+69:5|pro tection|protection
+69:6|oceans: containing|oceans containing
+69:6|to. be the|to be the
+69:7|beams. of|beams of
+69:8|other. properties|other properties
+69:11|pearls to the Kupya|pearls of the Kupya
+69:12|tire pearl|the pearl
+69:12|a] covered|a covered
+69:13|This Is what|This is what
+# n212 prints "possesor"
+69:14|the possessor of a pearl|the possesor of a pearl
+# ch70, page images n212-n216
+70:1|The sun. god|The sun-god
+70:1|pool of Lanka)|pool of Lanka,
+70:1|(Nodes), The|(Nodes). The
+70:2|Padmaragaa|Padmaragas
+70:2|human blood, While|human blood, while
+70:3|red ®f the|red of the
+70:3|plant, While|plant, while
+70:3|Utpala htfwers,|Utpala flowers,
+70:3|bright ness|brightness
+70:3|The -colour|The colour
+70:3|brilliancy;|brilliancy.
+70:4|fetches,' an|fetches an
+70:4|lower price Brilliancy|lower price. Brilliancy
+70:5|to be Stained|to be stained
+70:5|or tough, dull|or rough, dull
+70:5|condemnable soft,|condemnable sort,
+# n215 prints "redish"
+70:6|a reddish or|a redish or
+70:6|or. discoloured-light|or discoloured light
+# ch71, page images n216-n219
+71:2|that country) was|that country was
+71:2|inland sea, hut he|inland sea, but he
+71:2|in a. fit|in a fit
+71:3|with a, hue that; marks, the|with a hue that marks the
+71:3|good luck to, its|good luck to its
+71:4|Poison., secreted|Poison, secreted
+71:4|great v serpent,|great serpent,
+71:4|incantations, is. neutralised|incantations, is neutralised
+71:5|stuffed with, powders|stuffed with powders
+71:5|through its. body|through its body
+71:5|and shoots, forth|and shoots forth
+71:5|flash of. lightning|flash of lightning
+71:5|possessed si the|possessed of the
+71:8|protective incantiohs,|protective incantions,
+# ch72
+72:1|hue that comes, upon|hue that comes upon
+72:3|who burns It,|who burns it,
+72:4|(lapis-Iazuli)|(lapis-lazuli)
+72:4|An IndraNila which|An Indra-Nila which
+72:5|weights of Indra-Nila,|weights of Indra-Nila.
+# ch73, page images n221-n223
+73:3|feathers of tjie wings|feathers of the wings
+73:4|A Vaiduryya,.belonging|A Vaiduryya, belonging
+73:4|easilyjmistaken|easily mistaken
+73:5|should bejcompared|should be compared
+73:5|price of a. Vaiduryaya|price of a Vaiduryaya
+73:5|losing' nothing|losing nothing
+73:5|in course' of|in course of
+73:5|metal, of" found|metal, or found
+73:5|Sa-mateta or ire a|Samateta or in a
+73:5|that ofan ordinary|that of an ordinary
+# ch74
+74:1|A topaz' possessed|A topaz possessed
+74:1|a woman,.and|a woman, and
+# ch75-78, page images n224-n228
+75:5|masters of 'untold|masters of untold
+76:3|life.The wild|life. The wild
+77:2|the Gunja a kind|the Gunja ( a kind
+78:1|Sltta said|Suta said
+78:1|the eofrtf plexion|the complexion
+78:1|uniform elevation: and|uniform elevation and
+78:2|number' of servants of Its|number of servants of its
+# ch81, page images n230-n233
+81:1|Suta said:—-Now|Suta said:—Now
+81:2|soul Or to|soul or to
+81:2|the case may be-, in|the case may be, in
+81:2|god Soninath|god Somnath
+81:3|Mayaipuri|Mayapuri
+81:3|Setubaridham|Setubandham
+81:5|the Vipasha,. the|the Vipasha, the
+81:5|rivers Shona,. Mahanada|rivers Shona, Mahanada
+81:5|or of, the Sun-god;|or of the Sun-god.
+81:6|done-within|done within
+81:7|the god' Hari|the god Hari
+81:7|Madhusud'ana|Madhusudana
+81:7|should he deemed|should be deemed
+81:7|SPLIT|The Maha (supreme) Vishnu
+81:9|spiritual existence, Men|spiritual existence. Men
+81:9|SPLIT|Men who make
+81:10|and acta of|and acts of
+81:10|obse-. quious cakes to, one's, departed|obsequious cakes to one's departed
+81:11|sacred to. the god|sacred to the god
+81:11|river Taj the|river Tapi, the
+81:11|sacred, hill|sacred hill
+81:11|Malia-. Lakshmi|Maha-Lakshmi
+81:11|flowing sacred; streamlet|flowing sacred streamlet
+81:11|western. Ghauts|western Ghauts
+81:11|shrines,acred to, the deities Ekavira. and; Sureshvari|shrines sacred to the deities Ekavira and Sureshvari
+81:11|Ganga-Dvarat Kushavarta|Ganga-Dvara, Kushavarta
+81:11|Vindhya.ka and, the Nil-Parvarta|Vindhyaka and the Nil-Parvarta
+81:11|human, life|human life
+81:12|Bramha. first beared, of aH these|Bramha first heared of all these
+81:12|the god, Hari|the god Hari
+81:12|characters to. Vyasa„ Daksha and to, the|characters to Vyasa, Daksha and to the
+81:12|Q Bramhan|O Bramhan
+81:12|region of B.ramha|region of Bramha
+81:12|sequel fo that sacred; topic|sequel to that sacred topic.
+# ch82, page images n233-n236
+82:1|Brahma -—Hear|Brahma:—Hear
+82:1|briefly dis-. course|briefly discourse
+82:2|impends jng fall|impending fall
+82:3|for his own Use|for his own use
+82:4|sanctified regains|sanctified remains
+82:5|"Now then,"said|"Now then," said
+82:6|grandfather af the|grandfather of the
+82:8|departed, forefathers|departed forefathers
+82:9|of to the drinking|or to the drinking
+81:1|Harid-Vara|Haridvara
+81:1|definite desire are|definite desire, are
+81:1|to Witness its|to witness its
+81:2|the Village of|the village of
+# ch83, page images n236-n246
+83:1|area of a cross and|area of a crosha and
+83:1|Gaya-Shirah lit., the head. of Gaya)|Gaya-Shirah (lit., the head of Gaya)
+83:1|debts dug by|debts due by
+83:1|particular sage' or|particular sage or
+83:2|by Witnessing the|by witnessing the
+83:2|Rudra Kaleshvara arid|Rudra, Kaleshvara and
+83:2|at Gaya, A man|at Gaya, a man
+83:2|the divine' image|the divine image
+83:3|humble arid contrite|humble and contrite
+83:3|deity arid devoutly|deity and devoutly
+83:4|and Kariakarka in|and Kanakarka in
+83:4|spirit-of devotion|spirit of devotion
+83:4|goddess Savitri,' a|goddess Savitri, a
+83:5|mace-playing. God|mace-playing God
+83:5|which he. had|which he had
+83:6|Munda-Prishtha, aman is|Munda-Prishtha, a man is
+83:11|of his' daily|of his daily
+83:12|Brahma- Yoni|Brahma-Yoni
+83:12|that I have-come|that I have come
+83:12|the Liberation of my departed manes."'|the liberation of my departed manes."
+83:13|their Liberation, from|their liberation from
+83:13|man who. performs|man who performs
+83:13|SvapusMa|Svapushta
+83:13|Mundapristha,. Leads Ms departed|Mundapristha, leads his departed
+83:14|the t;od Janarddana|the god Janarddana
+83:14|and make roe an|and make me an
+83:14|all bis departed|all his departed
+83:15|Dharma Prisbtba|Dharma Prishtha
+83:15|DharmaranyanT, Dhenukaranyami|Dharmaranyam, Dhenukaranyam
+83:19|Aravinda arid Krounchapada|Aravinda and Krounchapada
+83:21|any of, the seven|any of the seven
+83:21|is supposed, to|is supposed to
+83:25|The Bramhanas. on|The Bramhanas on
+83:26|acquire the" merit|acquire the merit
+83:27|god, -ensures|god, ensures
+# ch84, page images n246-n251
+84:1|journey) circumb'ulate his native, village|journey, circumbulate his native village
+84:1|an anchorite) take|an anchorite, take
+84:1|go on his way) refraining|go on his way, refraining
+84:1|shrines) except|shrines, except
+84:1|its performance) which|its performance, which
+84:1|to,his manes|to his manes
+84:1|a vow. of|a vow of
+84:3|celestial' grandfather|celestial grandfather
+84:3|Phalgu, ' as well|Phalgu, as well
+84:4|Dharmaranyam: ranks|Dharmaranyam ranks
+84:4|Vajapeya' sacrifice|Vajapeya sacrifice
+84:4|libations 'of|libations of
+84:8|life and ' its|life and its
+84:8|covered aver with|covered over with
+84:8|cakes, to. be|cakes, to be
+84:8|should he made|should be made
+84:9|rise to, heaven if doomed to, the tortures, of bell,|rise to heaven if doomed to the tortures of hell,
+84:10|celestial' grandfather|celestial grandfather
+84:10|Vrishoksarga|Vrishot-sarga
+84:12|child named Vishata.|child named Vishala.
+84:12|misery and waiting.|misery and wailing.
+84:12|immortal gods.'|immortal gods."
+84:13|sovereignty or earth|sovereignty on earth
+84:14|obsequious-cake|obsequious cake
+84:14|great great grandmother,' or|great great grandmother, or
+# ch85, page images n251-n254
+85:1|born in myfamily|born in my family
+85:1|or bad been consigned|or had been consigned
+85:1|re-births,"arid through the Workings|re-births, and through the workings
+85:1|thing of farest impossibility, May|thing of rarest impossibility. May
+85:1|who Were friends|who were friends
+85:1|life, of had been|life, or had been
+85:1|existence, of of those|existence, or of those
+85:1|not elated to frife in that Capacity|not related to me in that capacity
+85:1|be Staying|be staying
+85:1|taken theif birth|taken their birth
+85:1|preceptors, of father-in-law or any Other|preceptors, or father-in-law or any other
+85:1|in life, of who had died|in life, or who had died
+85:1|life, Whether they are any way related -to me of not|life, whether they are any way related to me or not
+85:1|in the Womb|in the womb
+85:1|know them of not|know them or not
+85:1|emancipa tion|emancipation
+85:1|threefold debt|three-fold debt
+85:2|to-the Dharmaranyam|to the Dharmaranyam
+# ch86, page images n254-n258
+86:2|rriacebearirtg|mace-bearing
+86:2|Vatnana|Vamana
+86:2|son of Dasaratha Krishna|son of Dasaratha), Krishna
+86:2|ornaments-,|ornaments,
+86:4|over all. impediments|over all impediments
+# ch87, page images n258-n264
+87:1|of the-gods|of the gods
+87:2|Rishabha Nichala|Rishabha, Nichala
+87:2|Purukrit- 1=ara|Purukritsara
+87:2|and -restored|and restored
+87:3|Mahataiaha,|Mahatsaha,
+87:3|Sutapf and|Sutapa and
+87:3|sons oa Outtama|sons of Outtama
+87:3|and the. Hod Hari|and the God Hari
+87:3|enemy of the gods. '|enemy of the gods.
+87:4|suzerainty x)f heaven|suzerainty of heaven
+87:4|killed by" Hari|killed by Hari
+87:5|Shuchi,, Dridhavrata|Shuchi, Dridhavrata
+87:6|Havishmatia,|Havishmana,
+87:6|Sahishna,|Sahishnu,
+87:7|Vaivasvata Maim|Vaivasvata Manu
+87:7|The "wind gods|The wind gods
+87:7|ten yishvedevas|ten Vishvedevas
+87:8|Arva-vira,|Arvavira,
+87:8|Galava,. Diptimana|Galava, Diptimana
+87:8|Su-tapas|Sutapas
+87:9|world, Iheir names|world, their names
+87:9|lord "of the|lord of the
+87:10|Bhurishrehya,|Bhurishrenya,
+87:10|Bhuridyumrta,|Bhuridyumna,
+87:10|Havishihan,|Havishman,
+87:10|of the Celestials|of the celestials
+87:10|him With one|him with one
+87:10|mace-Weapon.|mace-weapon.
+87:11|clanships, Such as|clanships, such as
+87:11|Ramagamas|Kamagamas
+87:11|Nirmarias|Nirmanas
+87:12|of the world, They|of the world. They
+87:12|Mitra vana|Mitravana
+87:12|Tapofflurtf,|Tapomurti,
+87:12|Kohitas, ' etc.|Rohitas, etc.
+87:13|advent In that|advent in that
+87:13|tttirltlmana,|Dhritimana,
+87:13|Nishanipa, NIrutsaka|Nisharupa, Nirutsaka
+87:13|divided Into|divided into
+87:14|Darlabha.|Durlabha.
+87:14|Pavittas,|Pavitras,
+87:15|Ayur- Vedas|Ayur-Vedas
+# ch88, page images n264-n267
+88:2|gods andone's departed|gods and one's departed
+88:2|uttering the' Svaha|uttering the Svaha
+88:2|thou hast' been|thou hast been
+88:2|of the" sonless|of the "sonless
+88:3|a man in-the world|a man in the world
+# page n265 prints "desisted me from"
+88:3|heretefore desisted from|heretefore desisted me from
+88:5|any charge-oa neglect|any charge of neglect
+88:5|whole Life would|whole life would
+88:7|into the kwer regions;|into the lower regions;
+88:7|blown out 'by|blown out by
+88:7|The "holy sage|The holy sage
+# ch89, page images n267-n276
+89:1|Having again' requested|Having again requested
+89:1|as follows:—." Where cart I|as follows:—"Where can I
+89:1|self irt the next World?"|self in the next world?"
+89:3|wished-for, boon|wished-for boon
+89:4|your Manes bad enjoined|your Manes had enjoined
+89:4|duly pro pitiated,|duly propitiated,
+89:5|Markandeya said;—|Markandeya said:—
+89:5|with bis head|with his head
+89:5|humble and contrite) he|humble and contrite, he
+89:6|heaven-boms|heaven-borns
+89:6|great sageswho|great sages who
+89:6|beatitude,'and|beatitude, and
+89:6|worshipped iri this|worshipped in this
+89:6|who are worship-ped|who are worshipped
+89:6|make Obeisance|make obeisance
+89:7|thought and Contemplation|thought and contemplation
+89:7|summum bonuiri|summum bonum
+89:7|from pair! arid miseries|from pain and miseries
+89:8|wished-'for|wished-for
+89:9|members of. the|members of the
+89:9|Divine Sonraplant,|Divine Soma-plant,
+89:10|divine 'order,|divine order,
+89:10|and the Mandalas.|and the Mahavalas.
+89:12|I make, obeisance|I make obeisance
+89:14|O Ruchi,.who|O Ruchi, who
+89:14|your old aer,|your old age,
+89:14|A. recitation|A recitation
+89:14|as to its procedure,|as to its precedure,
+# ch90, page n276-n277
+90:1|slender-wafsted|slender-waisted
+# ch91, page images n277-n279
+91:1|Suta said:—-The|Suta said:—The
+91:1|as Svayambhuvsia, etc,|as Svayambhuvas, etc,
+91:1|and prayer, etc;, recite|and prayer, etc., recite
+91:1|upon Mis eternal|upon His eternal
+91:1|sky does Hot constitute|sky does not constitute
+91:1|attributes Which characterise|attributes which characterise
+91:1|second or Companion,|second or companion,
+91:1|(Sattva; and|(Sattva) and
+91:1|His eternal' Self|His eternal Self
+91:1|tiameless, and|nameless, and
+91:1|(Turiya'.|(Turiya).
+91:1|experience of" I am He"|experience of "I am He"
+91:2|thought-mould of" I am He,"a man|thought-mould of "I am He," a man
+# ch92, page images n279-n281
+92:1|wielder r lotus|wielder of lotus
+92:2|million-of suns|million of suns
+92:2|alternative, trr god|alternative, the god
+92:2|of light, "and|of light, and
+92:2|calmness'of|calmness of
+92:3|etc., [of celestial|etc., of celestial
+92:5|towards-all|towards all
+92:5|originator of the the|regenator of the the
+92:5|thethreefold|the threefold
+92:7|"I am Vas'udeva,|"I am Vasudeva,
+92:7|supreme soul,"should|supreme soul," should
+# ch93, pages n281-n283
+93:1|said r—|said:—
+93:1|days'of|days of
+93:3|Parashara,'|Parashara,
+93:4|sympathy, carries, the|sympathy, carries the
+93:5|the tw ice-born|the twice-born
+93:5|hymns and! verses|hymns and verses
+93:6|Garbhadhanam lit.,|Garbhadhanam (lit.,
+93:6|Sisartta|Sisanta
+# ch94, pages n283-n287
+94:5|by saying" I am That."|by saying "I am That."
+94:9|his precep tor.|his preceptor.
+94:10|holy thread) has|holy thread, has
+94:10|spiritual degeneration:|spiritual degeneration.
+94:10|called a Vratyd) the|called a Vratya, the
+94:10|twenty, Or twenty-four|twenty, or twenty-four
+94:11|Mounji, 'or|Mounji, or
+94:11|mother's womb|mother's womb.
+94:12|should be' recited|should be recited
+94:12|the Sarrian,|the Saman,
+94:12|similar libations, The|similar libations. The
+94:12|making 'the gift|making the gift
+94:13|his-absence,|his absence,
+94:13|sacred fire'.|sacred fire.
+# ch95, pages n287-n292
+95:1|Yajnavalrya said|Yajnavalkya said
+95:1|describe the" duties|describe the duties
+95:1|to the' same|to the same
+95:2|on her person., A|on her person. A
+# page n288 starts a paragraph here
+95:2|SPLIT|A Brahmana is at liberty
+95:3|injunction" Live|injunction "Live
+95:3|householder,"to one|householder," to one
+95:6|in - marriage|in marriage
+95:6|should ' be given|should be given
+95:7|or a Saplnda|or a Sapinda
+95:8|wilfully brings; about|wilfully brings about
+95:8|purifying her-, self|purifying herself
+95:10|perfect harmony.; and|perfect harmony; and
+95:11|the commander of|the commands of
+# n291 prints "after the the catamanial"
+95:12|the catamenial|the catamanial
+95:12|any provision for|any propulsion for
+95:13|and ornaments, A woman|and ornaments. A woman
+95:15|friends artd relations|friends and relations
+# ch96, pages n292-n301
+96:1|the nantes of|the names of
+96:1|of clandestine intercourse|of clandestime intercourse
+96:2|him oft Vaishya|him on Vaishya
+96:3|Kshatriya father' is|Kshatriya father is
+96:3|a Chandakj the|a Chandala, the
+96:3|Vaishya father; is called a Magadha|Vaishya father, is called a Magadha
+96:3|Kshetrabarria.|Kshetrabama.
+96:3|a Ayag'ava.|a Ayogava.
+96:3|Mahishya father'; is|Mahishya father, is
+96:3|Shudra mothers; or the Contrary (Pratilorriaja|Shudra mothers, or the contrary (Pratilomaja
+96:3|rites or knowledge|rites or knowledge.
+96:4|all Other social|all other social
+96:5|Sandhya (worship.|Sandhya (worship).
+96:6|cooked food lit, rice)|cooked food (lit., rice)
+96:7|A,(twiceborn) householder|A (twice-born) householder
+96:7|performed ±he rite|performed the rite
+96:9|Amritjkaranam|Amritikaranam
+96:9|andishall partake of;the|and shall partake of the
+96:9|from the vow of|from the view of
+96:10|long pedestrian journey|long pedestrial journey
+96:11|(Arta-Riti)r and|(Arta-Riti), and
+96:11|load-carrier -briskly|load-carrier briskly
+96:12|practice of charities., teaching|practice of charities, teaching
+96:12|twice-" born|twice-born
+96:13|should-earn|should earn
+96:14|boiled, rice, not|boiled rice, not
+96:15|Chaturmashyam., in|Chaturmashyam, in
+96:15|grains frorii the|grains from the
+96:17|a 'river-bed|a river-bed
+96:17|is "forbidden|is forbidden
+96:17|pass urhve while|pass urine while
+96:17|any -excreted|any excreted
+96:17|glare df fire|glare of fire
+96:17|blazing "fire|blazing fire
+96:17|one's own -hands|one's own hands
+96:19|a tree. or a hill|a tree or a hill
+96:19|be regarded, as contingent|be regarded as contingent
+96:19|as Limited by|as limited by
+96:20|a,snake,|a snake,
+96:20|from a.distance as, impure|from a distance as impure
+96:20|act approved, of|act approved of
+96:20|guests (/it: chance-comers|guests (lit: chance-comers
+96:21|musician lit: lute-player)|musician (lit: lute-player)
+96:23|Kurura; Bhasa|Kurura, Bhasa
+96:23|Shuka,—-may|Shuka,—may
+96:23|after death, -as there|after death, as there
+96:23|condition 'et his "never|condition of his never
+# ch97, pages n301-n302
+97:1|Valjftavalkva said:- -O|Yajnavalkya said:—O
+97:1|means bf cleansing|means of cleansing
+97:1|stones, -as -well as|stones, as well as
+97:1|with Water. A spoon, -or|with water. A spoon, or
+97:1|maybe made pure|may be made pure
+97:1|in hot Water.|in hot water.
+97:1|may be madepure|may be made pure
+97:1|mad of sheep's|made of sheep's
+# chapter 98
+98:1|even anting the|even among the
+98:3|The horn: cases|The horn cases
+98:3|sound and' healthy|sound and healthy
+98:4|merit of njafciftg the gift ©f|merit of making the gift of
+98:4|a man. is translated|a man is translated
+98:4|even by tfye gods|even by the gods
+# chapter 99
+99:2|month of Bhdra)|month of Bhadra)
+99:3|rules of Brahmanjsm,|rules of Brahmanism,
+99:3|ungodly lit.,|ungodly (lit.,
+99:4|officiating at the ceremony, would|officiating at the ceremoney, would
+99:4|reciting the" Shannodevi" etc.|reciting the "Shannodevi" etc.
+99:4|beginning with" Yavosi" etc.|beginning with "Yavosi" etc.
+99:4|running as" Ayantu|running as "Ayantu
+99:5|running as" Pitribhyoh|running as "Pitribhyoh
+99:5|Karishye,"etc.,|Karishye," etc.,
+99:5|Madhuvata, etc.,' should|Madhuvata, etc., should
+99:5|Yathasukbam|Yathasukham
+99:6|any other, sacred|any other sacred
+99:6|Madhu Vata ritayate" (may|Madhu Vata ritayate (may
+99:6|reciting the" Om, Triptah Stha"|reciting the "Om, Triptah Stha"
+99:6|at the time. ' Oblations|at the time. Oblations
+99:7|the term" Svasti"|the term "Svasti"
+99:7|Brah-! manas|Brahmanas
+99:7|running as" Svadham|running as "Svadham
+99:7|uttering" Vachyatam"|uttering "Vachyatam"
+99:7|reciting" Pitribhyah Sradhochatyam,"and|reciting "Pitribhyah Svadhochatyam," and
+99:7|Mantra "Ora, Ashta|Mantra "Om, Ashta
+99:7|running as" Vishvedevah|running as "Vishvedevah
+99:7|the Vishv6devas|the Vishvedevas
+99:7|with" Dataro|with "Dataro
+99:7|running as" VajeY'" Vaje,"etc.|running as "Vaje," "Vaje," etc.
+99:7|Argh.-i-sprinkled|Argha-sprinkled
+# 99:7 page prints "circumbulate" and "resdiue"
+99:7|He should circumambulate|He should circumbulate
+99:7|take the residue|take the resdiue
+99:8|the term" Nandimukha"|the term "Nandimukha"
+99:8|ap-endedto|appended to
+99:9|and tha Pavitras|and the Pavitras
+99:9|invocation and" Agnoukaranam"|invocation and "Agnoukaranam"
+99:9|saying" Upatishtat&m"|saying "Upatishtatam"
+99:9|"Abhiramyatam,"whereupon|"Abhiramyatam," whereupon
+# 99:10 page prints "(departed mane for", not "(departed soul) name for"
+99:10|(departed soul) name for|(departed mane for
+99:10|with" Ya Samana,"etc.,|with "Ya Samana," etc.,
+99:11|in the vent of|in the event of
+# 99:11 page prints "ceremny"
+99:11|ceremony performed with Havishya|ceremny performed with Havishya
+99:11|jporridge|porridge
+99:12|Pretapalcsha|Pretapaksha
+99:12|coner upon him|confer upon him
+# chapter 100
+100:1|Yajjnavalkya|Yajnavalkya
+100:2|Holy Siges|Holy Sages
+100:2|(obei-' sance)|(obeisance)
+100:2|ceremony. The blades|ceremony. Then blades
+100:2|goddess Amviea|goddess Amvica
+100:2|the o-oddess|the goddess
+# reader C: chapters 101-145
+101:1|prosperity arid|prosperity and
+101:3|should he worshipped|should be worshipped
+# page n314 and throughout: space outside the quote marks
+101:3|as" Akrishnnaa Rajasa,"should|as "Akrishnnaa Rajasa," should
+101:3|with" Imam Deva,"etc.,|with "Imam Deva," etc.,
+101:3|as" Agnimurdha,"etc.,|as "Agnimurdha," etc.,
+101:3|with" Udbudhyasva,"etc.|with "Udbudhyasva," etc.
+101:3|as" Vrihaspati,"etc.,|as "Vrihaspati," etc.,
+101:3|"Anyat,"etc.,|"Anyat," etc.,
+101:3|as" Shannodevi,"etc.,|as "Shannodevi," etc.,
+101:3|as" Kayayana" etc., and" Kranvana|as "Kayayana" etc., and "Kranvana
+# page n315
+102:2|vis.,|viz.,
+102:2|amidst the fifes|amidst the fires
+103:2|Dakshin.ika|Dakshinika
+103:2|in a. village|in a village
+103:2|hospita- 'ity|hospitality
+# page n316 prints "The soul"; "Ajnavalkya" (no Y) is as printed
+104:1|The Soul of a sinner|The soul of a sinner
+104:1|necessitated' to|necessitated to
+104:1|bodies-of|bodies of
+105:1|Yajnavalkva|Yajnavalkya
+105:1|should, be jperformed|should be performed
+# page n318: Maha-Rouravam, Tamisram, Andha Tamisram (accents)
+105:1|Mahd-Rouravam, Ta'misram,|Maha-Rouravam, Tamisram,
+105:1|Andha Timisram|Andha Tamisram
+105:1|exhala tions|exhalations
+105:3|of A Brahrnana,|of a Brahmana,
+105:3|by a Brahrnana,|by a Brahmana,
+105:4|performing tfoe|performing the
+105:5|killer of a Brahrnana|killer of a Brahmana
+105:5|diet, tacking|diet, taking
+105:5|as" Somebhyo Svaha,"or|as "Somebhyo Svaha," or
+105:6|sacrifice, maybe atoned|sacrifice, may be atoned
+105:6|AH the Brahmanical|All the Brahmanical
+105:6|motive;for|motive for
+105:6|Panchagavyam lit.,|Panchagavyam (lit.,
+105:6|making" the gift|making the gift
+# page n322: new paragraph
+105:6|SPLIT|The sin, which is attached to the killing of a Kshatriya (a member
+105:7|a "single ox|a single ox
+105:7|or in decent language|or indecent language
+105:7|expiated; by|expiated by
+105:7|Brahmacharin. (|Brahmacharin (
+105:7|A maa while|A man while
+105:7|atoned far by|atoned for by
+105:7|at a. Brahmana' shall|at a Brahmana shall
+105:8|shunned from, a|shunned from a
+105:8|the" Aghamarshana Shuktam"|the "Aghamarshana Shuktam"
+105:8|as" Obeisance to Soma,"observing|as "Obeisance to Soma," observing
+105:8|sacred to' the|sacred to the
+# page n324
+105:8|Rudridhyiya|Rudradhyaya
+105:8|m.-iy|may
+105:8|the" Sahasra Shirsha"|the "Sahasra Shirsha"
+105:9|dasily|daily
+105:9|Gavatrl|Gayatri
+105:9|con tentment|contentment
+105:9|a Rrichchha|a Krichchha
+105:9|live oh a|live on a
+# page n325: Maha-Santapanam, In, Tulapurusha
+105:9|Maha-Santipanam Vratam. Irt a|Maha-Santapanam Vratam. In a
+105:9|Tuldpurusha|Tulapurusha
+# page n326-327: Udaka-kriya (accent), hyphenated words
+106:1|Udaka-kriyd|Udaka-kriya
+106:1|re citing|reciting
+106:1|Udaka-kriyi,|Udaka-kriya,
+106:1|while tne mere|while the mere
+106:1|con. sidered|considered
+# broken closing parenthesis after "first"
+106:2|by the first I the period|by the first) the period
+106:2|Kshatriya or, of|Kshatriya or of
+# page n329
+106:3|male in it or|male infant or
+106:3|political revolution or|political revolution, or
+106:4|king oa the|king of the
+# page n330
+107:1|law of-the|law of the
+107:1|birthlessones|birthless ones
+107:1|S'rutis, lit.,|S'rutis, (lit.,
+107:1|for th° redemption|for the redemption
+107:1|of 'evil|of evil
+107:1|preceding one=|preceding ones.
+107:1|rites of Sandhyd|rites of Sandhya
+107:1|Brahmana- Yatis|Brahmana-Yatis
+107:2|a ' forbidden woman,"or|a 'forbidden woman," or
+107:2|bathe at, midday|bathe at midday
+107:2|they deserve, A|they deserve. A
+107:2|gi ing|giving
+107:4|the happen! of|the happening of
+107:4|cremation ground',|cremation ground,
+107:5|A man, bitten, by|A man, bitten by
+107:6|piece-of black|piece of black
+107:6|its-sides,|its sides,
+107:6|its. mouth|its mouth
+# page n335: svargaya lokaya svaha
+107:6|Mantra,'" Asou svargaya lokaya svalia"|Mantra, "Asou svargaya lokaya svaha"
+107:6|Fre.-God|Fre-God
+107:7|Ati-Krichchha. Vrata|Ati-Krichchha Vrata
+108:1|SUTA (LomahARSHANA)|Suta (Lomaharshana)
+108:1|them ts secure iong|them to secure long
+108:1|inequitousa|inequitous,
+108:2|evil cenfpany|evil company
+# pages n337-n339
+108:2|a full, regard|a full regard
+108:2|and it is. Time|and it is Time
+108:3|propitiate the Brdhmanas|propitiate the Brahmanas
+108:3|small quantity of food|small quantites of food
+108:3|yield to tha|yield to the
+108:4|life lit.:—|life (lit.:—
+108:4|good I qualities|good qualities
+108:4|He who 'lives|He who lives
+108:4|undoubtedly injj the|undoubtedly in the
+109:1|not'lbe|not be
+109:1|a new ohc.|a new one.
+109:3|An 'intelligent|An intelligent
+109:3|iikes|likes
+109:4|separation frfim|separation from
+# pages n342-n345
+109:6|soul Only|soul only
+109:8|digestion is blow|digestion is a blow
+109:8|con nected|connected
+109:10|indeed,.re|indeed, are
+109:10|roam aboutin|roam about in
+109:12|o-athered|gathered
+109:12|even of an articulated|even of an unarticulated
+109:12|(a bell of|(a hell of
+110:2|places., No|places. No
+110:3|desires' should|desires should
+# pages n349-n353
+111:1|said:-Now|said:—Now
+111:1|creating arty hardship|creating any hardship
+111:2|Pleasant jjideed|Pleasant indeed
+111:3|in com placent|in complacent
+111:4|the Brihmanas after|the Brahmanas after
+111:4|Omk&r|Omkar
+111:4|of the Brdhmanas.|of the Brahmanas.
+111:5|Even" the Munis|Even the Munis
+111:5|have kst their|have lost their
+111:5|earth-with|earth with
+111:5|Even m defeat|Even in defeat
+111:5|moon-come|moon come
+111:5|him -who|him who
+111:5|Whoever ha not|Whoever has not
+# page n351 prints "retalliated"
+111:6|often retaliated|often retalliated
+111:6|pleasantl-y|pleasantly
+111:6|to-his|to his
+111:6|the Bra-lnnanas.|the Brahmanas.
+111:6|in battle; Even|in battle. Even
+111:6|possessedof|possessed of
+111:6|intelligence-It|intelligence. It
+112:1|said:--There|said:—There
+112:2|battle -thereafter|battle thereafter
+112:2|dedi; cate|dedicate
+113:1|and rilled as|and filled as
+113:1|shall tap, the|shall tap the
+113:1|A' little study|A little study
+113:2|true penitence arid|true penitence and
+113:2|say" help me" to|say "help me" to
+# pages n355-n359
+113:3|of the Brdhmanas;|of the Brahmanas;
+113:3|and' distinction|and distinction
+113:4|our or.-n destiny|our own destiny
+113:4|good fortune wijl|good fortune will
+113:4|(Shukrachiryya)|(Shukracharyya)
+113:4|mighty RAvana|mighty Ravana
+113:4|incarnation/ go|incarnation go
+113:4|and Sitd had|and Sita had
+113:4|Lakshmana Was|Lakshmana was
+113:6|forbea-rance|forbearance
+113:6|Neither by. prowess|Neither by prowess
+113:6|rested unanswered, A thing|rested unanswered. A thing
+113:6|wanted:—'What|wanted:—What
+113:6|right moment- A man|right moment. A man
+113:6|in a'prior|in a prior
+113:7|Why do yo/l|Why do you
+113:8|misery like& the|misery like the
+# chapters 114-115
+114:1|letters" Hari" a|letters "Hari" a
+114:2|sold to others for money, white|sold to others for money, while
+114:2|has beer incarcerated|has been incarcerated
+114:2|a. close and|a close and
+114:2|Trimulakam lit.,—|Trimulakam (lit.,—
+114:3|-Excessive water|Excessive water
+114:4|following, vis.,|following, viz.,
+114:4|annoint-ment|annointment
+114:4|(///., staying|(lit., staying
+114:7|Cominointo age|Coming into age
+114:7|O thou the foremost of the Bralimanas|O thou the foremost of the Brahmanas
+114:7|consciousness lit., mind)|consciousness (lit., mind)
+115:1|the ibw and|the low and
+115:1|and their song walking|and their sons walking
+115:1|a bad sort torments|a bad son torments
+115:1|another's wife,' and|another's wife, and
+115:2|beds and onions|beds and cushions
+115:2|water passes-off|water passes off
+115:2|A long pedestrian journey|A long pedestrial journey
+115:2|is old age. (proves|is old age (proves
+115:2|Water is-death|Water is death
+115:2|to the noble.- Honour|to the noble. Honour
+# pages n357, n361
+113:4|happiness of unhappiness|happiness or unhappiness
+114:2|to regate the|to regale the
+114:2|What is thereto surprise|What is there to surprise
+114:2|three different forms, the|three different forms), the
+# page n356 (zoomed) prints "afflected"
+113:4|life he is affected|life he is afflected
+# pages n360, n365-n366
+114:1|pleads vi counsel|pleads evil counsel
+114:7|he shall, look upon|he shall look upon
+114:7|insignificant men, Straws|insignificant men. Straws
+114:7|an elephant Benevolence|an elephant. Benevolence
+# pages n367-n374 (chapter 115)
+115:4|the malicious, are intimacy|the malicious, an intimacy
+115:4|the one-haff of|the one-half of
+115:4|The-rest is|The rest is
+115:4|changeful arid transient|changeful and transient
+115:6|the unconquered. residue|the unconquered residue
+115:7|of the. stars|of the stars
+115:7|most Important|most important
+115:7|truth-is the highest|truth is the highest
+115:7|is happy, He is|is happy. He is
+115:7|relations, He who|relations. He who
+115:7|ruined Where women|ruined where women
+115:7|AH accumulations|All accumulations
+115:7|place where" you|place where you
+115:7|be bid" adieu|be bid adieu
+115:7|country where' there|country where there
+115:7|independent living".|independent living.
+115:7|after eleven, years|after eleven years
+115:7|of Ways and means|of ways and means
+115:7|on earth) serving|on earth, serving
+115:8|A Suppliant for|A suppliant for
+115:8|A Voluptuous man|A voluptuous man
+115:8|a stranger, to sleep|a stranger to sleep
+115:8|to the slaves) to|to the slaves, to
+115:8|in love With their|in love with their
+115:8|are healthy) free,|are healthy, free,
+115:8|love of a woman A servant|love of a woman. A servant
+115:8|ousted of it, The sun|ousted of it. The sun
+115:8|gladly Unfolds|gladly unfolds
+115:8|severed from therm Conduct|severed from them. Conduct
+115:9|physical deformity)|physical deformity,
+115:9|self immolation)|self immolation,
+115:10|his boyhood;|his boyhood.
+115:10|boy( like a heron amidst swanst cannot|boy, like a heron amidst swans, cannot
+115:10|homely face:|homely face.
+115:10|all stealing:|all stealing.
+115:10|by Vishnu, the god" rial's learnt|by Vishnu. The god Hara learnt
+# page n375 (chapter 116)
+116:1|Suta said r—|Suta said:—
+116:1|of practising' those|of practising those
+116:1|by Which a mart may|by which a man may
+116:1|answer alf his prayers'.|answer all his prayers.
+116:1|lunar" phases and astral combinations".|lunar phases and astral combinations.
+116:1|live upori a|live upon a
+116:1|the day of the low,|the day of the vow,
+116:1|the satisfaction" of|the satisfaction of
+116:1|ownership-of|ownership of
+116:1|Kuvera! and|Kuvera and
+116:1|Opulence-to their|Opulence to their
+116:1|the Votary sllalf fast|the Votary shall fast
+116:1|god Brahmd which|god Brahma which
+116:1|be rewarded! with opulence an-d|be rewarded with opulence and
+116:1|Vighrresha and S'ankara',|Vighnesha and S'ankara,
+116:1|moon's wane? and|moon's wane and
+116:1|Kartikeya, en the|Kartikeya, on the
+# pages n376-n378 (chapter 117); accents not kept
+117:1|the twigs ot a|the twigs of a
+117:1|day qf worship|day of worship
+117:1|wor-r shipped|worshipped
+117:1|and. confections|and confections
+117:1|Audwvara twigs, and nutmeg should he|Audumvara twigs, and nutmeg should be
+117:1|Pradyumna should he worshipped with Cham, paka|Pradyumna should be worshipped with Champaka
+117:1|month qf Jaishtha|month of Jaishtha
+117:1|of Apdmarga,|of Apamarga.
+117:1|runs as ' Qm,|runs as "Om,
+117:1|Uma-hhadra.|Uma-bhadra.
+117:1|twigs should he dedicated to him with|twigs should be dedicated to him with
+117:1|reads as '" Om,|reads as "Om,
+117:1|origin-" n the month|origin." In the month
+117:1|the god should he worshipped with the offerings of Vakula|the god should be worshipped with the offerings of Vakula
+117:1|mani, festation|manifestation
+117:1|Rudra should he|Rudra should be
+117:1|offer-. ings|offerings
+117:1|the de'.ty.|the deity.
+117:2|has beet living|has been living
+117:2|etc,;|etc.;
+117:2|his honour, The|his honour. The
+117:2|blessings of paternity,|blessings of paternity.
+118:1|Brahma said:-Now|Brahma said:—Now
+118:1|prac, tising|practising
+118:1|Panchagavyami|Panchagavyam
+118:1|the Brihmanas each|the Brahmanas each
+118:1|follows:--"May|follows:—"May
+# page n379
+118:1|powders of freed barley|powders of fried barley
+119:1|Brahma said;—|Brahma said:—
+119:1|divine contemplation, He|divine contemplation. He
+119:1|to the god, The|to the god. The
+119:1|follows:—=" I|follows:—"I
+119:2|the Vow,|the vow,
+119:2|bits of. gold to the Brihmanas.|bits of gold to the Brahmanas.
+119:2|all wishedfor ends.|all wished-for ends.
+119:3|*|
+# pages n380-n382 (chapter 120); "woshipped" is printed
+120:1|said:-"=Now|said:—Now
+120:1|the tirade of|the mode of
+120:1|Rambha-Tfitiya-Vratam|Rambha-Tritiya-Vratam
+120:1|Mafgas'iray procure|Margas'ira, procure
+120:1|the Watered Kusha|the sacred Kusha
+120:1|goddess.Gouri|goddess Gouri
+120:1|be wofr shipped|be worshipped
+120:1|Jaishtha With|Jaishtha with
+120:1|of treadle (khanda)|of treacle (khanda)
+120:1|should be Worshipped|should be worshipped
+120:1|leaves iri the|leaves in the
+120:1|A'shad'a;|A'shad'a.
+120:1|S'ri should be worshipped in the month of 9'ravana|S'ri should be woshipped in the month of S'ravana
+120:1|The Votary shall|The votary shall
+120:1|the Vratam; The|the Vratam. The
+120:1|the hldilth of|the month of
+120:1|thus eelej brated|thus celebrated
+120:1|clarified. butter|clarified butter
+121:1|Chaturmisyam|Chaturmasyam
+121:1|first under taken|first undertaken
+121:1|follows:—-" May|follows:—"May
+121:1|now Vowed for|now vowed for
+121:2|having Worshipped|having worshipped
+# pages n383-n385; "imparatively" is printed
+122:1|imperatively obligatory|imparatively obligatory
+122:1|thy risings from|thy rising from
+122:1|As'vina tc the|As'vina to the
+122:1|month of Kctrtika.|month of Kartika.
+122:2|perfumes, retc,|perfumes, etc.,
+122:2|use of oi and|use of oil and
+122:2|without 'any apprehension|without any apprehension
+123:1|A votary'of|A votary of
+123:1|meal each] day|meal each day
+123:1|vow of silence j perform|vow of silence; perform
+123:1|A Brahrnana. votary|A Brahmana votary
+123:1|for five days incense|for five days, incense
+123:1|god Vasudeva"|god Vasudeva."
+# page n386
+123:2|the Viiva leaves|the Vilva leaves
+123:2|the Java, flowers|the Java flowers
+123:2|successively take tbe|successively take the
+123:2|entitled' to the pleasures, of tbe two|entitled to the pleasures of the two
+123:3|is imperatively obligatory|is imparatively obligatory
+123:3|visiting tbe shades|visiting the shades
+123:3|entitled to. the|entitled to the
+123:3|resume his, usual|resume his usual
+123:3|permeated, with|permeated with
+123:3|regarded, as. consigned|regarded, as consigned
+# pages n387-n388
+124:1|and Philguna,|and Phalguna,
+124:1|god Mahideva|god Mahadeva
+124:2|wore on and. night|wore on and night
+124:3|in the compass of|in the company of
+124:3|faithful dog! which|faithful dog which
+124:4|perform a Roma|perform a Homa
+# pages n389-n391; "by by" at the page turn is as printed
+125:1|dark fort nights|dark fortnights
+125:1|queen Gindhari|queen Gandhari
+125:1|sons in consequence Hence|sons in consequence. Hence
+125:1|day followingi One|day following. One
+125:1|by a Kali of|by a Kala of
+125:1|after death-|after death.
+126:1|mystic Manda-lam|mystic Mandalam
+126:1|Jamuna Mahanadi,|Jamuna, Mahanadi,
+126:1|approaches-The|approaches. The
+126:2|location, virtue',|location, virtue,
+127:1|is-called|is called
+127:1|This Bliaimi|This Bhaimi
+127:1|irreverence';|irreverence;
+127:1|so-doing One|so-doing one
+127:2|Kalindiand|Kalindi and
+# pages n392-n395; print has "beisance" (all scans) and "fore-headed"
+127:2|Kuru-Kshatra,|Kuru-Kshetra,
+127:3|to Varaha;"its lips|to Varaha;" its lips
+127:3|reads as" Om, obeisance to Krodhakriti;"its|reads as "Om, obeisance to Krodhakriti;" its
+127:3|deep-voiced one;"its|deep-voiced one;" its
+127:3|S'rivatsadhari;"its|S'rivatsadhari;" its
+127:3|thousand-headed one;"its|thousand-headed one;" its
+127:3|lord of all;"its|lord of all;" its
+127:3|"Om,. obeisance|"Om, obeisance
+127:3|universe;"its|universe;" its
+127:3|Master,"and|Master," and
+127:3|"Om, Obeisance to the hundred-motsthed|"Om, beisance to the hundred-mouthed
+127:4|apparels-containing|apparels containing
+128:1|S'Sstras|S'astras
+128:1|bellmetal,. nor|bellmetal, nor
+128:1|Brahmakrichchha- Vratam|Brahmakrichchha-Vratam
+128:1|Mantram.; and|Mantram; and
+128:1|the Dsvasya,|the Devasya,
+128:2|of si divine|of a divine
+128:2|tonsure,' investiture|tonsure, investiture
+128:2|charities" and|charities and
+128:3|(solar) 'month is com-' puted|(solar) month is computed
+128:3|twenty-se/en|twenty-seven
+128:3|the' sixth|the sixth
+# pages n396-n399; "in the mouth of Kartika" is printed
+129:1|Bkahma said|Brahma said
+129:1|of prao rising the|of practising the
+129:1|and "Urn, obeisance|and "Om, obeisance
+129:1|abjure tha use|abjure the use
+129:1|prosper-, ous|prosperous
+129:1|month of Magna,|month of Magha,
+129:1|(Ganapati))|(Ganapati)
+129:1|Padmadaushtra|Padmadanshtra
+129:1|Tne reward|The reward
+129:1|longevity!|longevity
+129:1|Japa and Horaa|Japa and Homa
+129:1|offerings 0/ Damanaka|offerings of Damanaka
+129:1|aboveaid|abovesaid
+129:2|etc.,. in either|etc., in either
+129:2|serpents-in the|serpents in the
+129:2|month of Bhadra., and|month of Bhadra, and
+129:2|ward off-the|ward off the
+129:2|iprophylasis|(prophylasis
+130:1|said.-—Similarly|said:—Similarly
+130:1|'should b worshipped|should be worshipped
+130:1|day, bean immortal|day, bear immortal
+130:1|Sun-Gd|Sun-God
+130:1|guide inthe|guide in the
+# pages n400-n404 (chapters 130-131)
+131:1|deities -S'iva,|deities S'iva,
+131:1|consisting o( fruits|consisting of fruits
+131:2|Rohini-Asmtami Vratam|Rohini-Ashtami Vratam
+131:2|Govinda,"(the|Govinda," (the
+# page n402: the "I" before "who" is a speck
+131:3|individuality, and I who,|individuality, and who,
+131:3|(lit. „the|(lit., the
+131:4|who Utters your|who utters your
+131:4|run to-my rescue|run to my rescue
+131:4|to-Krishna|to Krishna
+# chapter 132
+132:1|practised in ' my|practised in my
+132:1|eight pihchfuls of cooked, rice|eight pinchfuls of cooked rice
+132:2|rice, should, be|rice, should be
+132:2|greenish. golden|greenish golden
+132:2|the" Vang, etc.,"Vijam.|the "Vang, etc.," Vijam.
+132:2|city of, Pataliputra|city of Pataliputra
+132:2|Vira had' a wife|Vira had a wife
+132:2|One, hot day|One hot day
+132:2|began', to wander|began to wander
+132:2|the'Ganges|the Ganges
+132:2|in -quest|in quest
+132:2|lotus steins|lotus stems
+# pages n405-n406
+132:3|her severe and said" I shall|her silence and said "I shall
+132:3|fate-Vira|fate. Vira
+132:3|took ruvay his|took away his
+132:3|God of Death', Vijaya|God of Death), Vijaya
+132:3|lived there Happy|lived there happy
+132:4|*|
+133:1|said:—-He,|said:—He,
+133:1|me grieflessin life|me griefless in life
+# pages n407-n408
+133:2|A 'gift|A gift
+133:2|worshipped heron that day|worshipped her on that day
+133:2|the wangushtha-Kanishtha|the "Angushtha-Kanishtha
+133:2|"Namah.Svaha,|"Namah, Svaha,
+133:2|Chand-ogra, Charidavati, CUandarupa|Chandogra, Chandavati, Chandarupa
+133:2|like yosy dawn; Ctoandogra.|like rosy dawn; Chandogra
+133:2|and is, sacred|and is sacred
+133:2|be worshipped., The|be worshipped. The
+133:2|of the, moon's|of the moon's
+133:2|the V Kali, Kali"|the "Kali, Kali"
+# pages n409-n411
+134:2|reciting the Matntra,|reciting the Mantra,
+134:2|Bramhirviy Maheshi,|Bramhani, Maheshi,
+134:2|Chamundari Chandika,|Chamunda, Chandika,
+134:2|S'iv3r Kshama,|S'iva, Kshama,
+134:2|Svaha, iand Svadha." Then image|Svaha, and Svadha." The image
+134:2|virgins,.! maidens,|virgins, maidens,
+134:2|and Charidalas|and Chandalas
+134:2|worshipping-the|worshipping the
+134:2|cloths-, etc.,|cloths, etc.,
+134:2|Maha-Navanai, a votary ca win|Maha-Navami, a votary can win
+135:1|of ffiC: ninth|of the ninth
+135:1|of A's'vinv should|of A's'vin, should
+135:1|is field as|is held as
+135:1|This.Vratanr is called Vira Navamr.|This Vratam is called Vira Navami.
+135:2|of Chaiira,|of Chaitra,
+135:2|charmed Hfe|charmed life
+135:3|of AVvin.|of A's'vin.
+135:3|a gift ' ©f ten reows|a gift of ten cows
+135:3|the presidwvsf'Deiti'es o the|the presiding Deities of the
+135:3|the Braliinana. The merib-of-the. performance|the Brahmanas. The merit of the performance
+135:3|the, universe.. This|the universe. This
+135:3|Digdas'anii.|Digdas'ami.
+135:4|Bakiima said:—For worshipping, the|Brahma said:—For worshipping the
+135:4|day of, the|day of the
+135:4|phase ot the moon with-various|phase of the moon with various
+135:4|with' wealth|with wealth
+135:4|progt-ny,|progeny,
+135:4|celestial' saints. The-Rishis|celestial saints. The Rishis
+135:4|Pnlalia. Kratu,|Pulaha, Kratu,
+135:4|should be-, worshipped|should be worshipped
+135:4|of Dama-, naka|of Damanaka
+135:4|Ashokashtanir|Ashokashtami,
+135:4|Digdas'ami- Vrata.|Digdas'ami Vratas.
+136:1|night meal,' or a single me'alin|night meal, or a single meal in
+136:1|He should' refrain|He should refrain
+136:1|exercise; and sexual intercourse.:|exercise and sexual intercourse.
+136:2|Tlie day|The day
+# pages n411-n413 (chapters 136-137)
+136:2|god Vetmana|god Vamana
+136:2|Naividyas consisting' of|Naividyas consisting of
+136:2|Manifestation the God,|Manifestation of the God,
+136:3|",Salutation|"Salutation
+136:3|of this life Be|of this life. Be
+137:1|Brahma said;—|Brahma said:—
+137:1|Damanaka. leaves|Damanaka leaves
+137:1|TheNmerit|The merit
+137:1|follows;—-|follows:—
+# page n413: the address is set as its own paragraph
+137:1|SPLIT|"O thou who sufferest
+137:1|" O thou who sufferest|"O thou who sufferest
+137:1|Takshaka, on 'the|Takshaka, on the
+137:1|phase-of the|phase of the
+# pages n413-n414 (chapter 138); "geneology", "wasVatsapriti" are printed
+138:1|eeneo!o?v|geneology
+138:1|of I lie eternal|of the eternal
+138:1|"' The Sun God created JManu|The Sun God created Manu
+138:1|named Il, who|named Ila, who
+138:1|with IIS and|with Ila and
+138:1|Sudyumna I la had|Sudyumna Ila had
+138:1|called KaYusha|called Karusha
+138:1|son namad Marutta|son named Marutta
+# page n415
+138:3|named An ant a, and Atlanta|named Ananta, and Ananta
+138:3|called Dhirstaka Who|called Dharstaka who
+# pages n415-n418 (138:4)
+138:4|named Vish varata|named Vishvarata
+138:4|had a s&h named|had a son named
+138:4|of Dhutidumara. Thin|of Dhundumara. This
+138:4|called Maridhata who|called Mandhata who
+138:4|The. son begotten|The son begotten
+138:4|Harisb Chandra|Harish Chandra
+138:4|father of SinHhudvipa|father of Sindhudvipa
+138:4|father of ja.|father of Aja.
+138:4|four sons, via.,|four sons, viz.,
+138:4|begat PSripatra, and. Paripatra|begat Paripatra, and Paripatra
+138:4|son of Clihala and|son of Chhala and
+138:4|Sndars.ana begat|Sudars'ana begat
+138:4|of Vrihaduktba.|of Vrihaduktha.
+138:4|of Su-dhriti was|of Sudhriti was
+138:4|son of Krithata was|son of Kritirata was
+138:4|Svarnaroml, whose|Svarnaroma, whose
+138:4|Hrasvaromd, whose son was:|Hrasvaroma, whose son was
+138:4|of Kshemafi. Kshemari. begat|of Kshemari. Kshemari begat
+138:4|RSmaratha begat|Ramaratha begat
+138:4|of Sus'rtrta wa Jaya|of Sus'ruta was Jaya
+138:4|Vijava bfgat|Vijaya begat
+138:4|father of Dhriii.|father of Dhriti.
+# 139: leaves n418-n424 read on the page images
+139:1|NSra-y'ana|Narayana
+139:2|son of Arnavasu,|son of Amavasu,
+139:2|Kancban's|Kanchan's
+139:2|Janbu's|Janhu's
+139:2|Apajapaka' was|Apajapaka was
+139:3|Vriddha Was Suhotra who liad three sons, via.,|Vriddha was Suhotra who had three sons, viz.,
+139:3|Kishya,|Kashya,
+139:3|son of Brbhu|son of Bibhu
+139:3|Sukumftra|Sukumara
+139:3|Dhrista ketu,|Dhristaketu,
+139:4|son of Snhasrajit|son of Sahasrajit
+139:4|father ol Haya|father of Haya
+139:4|Bhadras'renva|Bhadras'renya
+139:4|had tour sons|had four sons
+139:5|con-duct|conduct
+139:5|three sons, via.,|three sons, viz.,
+139:5|Prithusr'rava|Prithus'rava
+139:5|S'it.igu|S'itagu
+139:5|five sons via.,|five sons viz.,
+139:5|Prrthurukma|Prithurukma
+139:5|son was Dhrhi.|son was Dhriti.
+139:6|Devavrita.were|Devavrita were
+139:6|Ayuajit|Ayutajit
+139:6|Deva( and Vi ihaspati|Deva, and Vrihaspati
+139:6|Niglma|Nighna
+139:7|God- Vishnu|God-Vishnu
+139:8|the sous of|the sons of
+# 139:9 new indented paragraph on page 401 at "Devaki became"
+139:9|SPLIT|Devaki became the mother of six
+139:9|S'aini|S'ami
+139:9|Sva)ambhoja|Svayambhoja
+139:9|father Si -.fttridika.|father of Hridika.
+139:9|The son of, Shura|The son of Shura
+139:9|Vidiiratha|Viduratha
+139:9|Shatadhanii|Shatadhanu
+139:9|another Wife|another wife
+139:9|Shriitadeva|Shrutadeva
+139:9|twti Sons|two sons
+139:9|Pritha Was|Pritha was
+139:9|begat oh the person|begat on the person
+139:9|Yudtiisthira, While|Yudhisthira, while
+139:9|king Panda|king Pandu
+139:9|Madri;|Madri,
+139:9|two stiris|two sons
+139:9|Sahadeva begot|Sahadeva, begot
+139:9|her 'person|her person
+139:9|Astovis|Ashvis
+139:9|before Marriage who was named Kama.|before marriage who was named Karna.
+139:9|Shrutadeva Was|Shrutadeva was
+139:9|Dantavakra Who|Dantavakra who
+139:9|Shishiipala|Shishupala
+139:9|begat oh his wife|begat on his wife
+139:9|Ulmaka, etc,|Ulmaka, etc.,
+139:9|Devaki becdrhe the mother of sik sons, who were himed kirtimana,|Devaki became the mother of six sons, who were named Kirtimana,
+139:9|tJdarya, Bhadraseha,|Udarya, Bhadrasena,
+139:9|and. Bhadradeva|and Bhadradeva
+139:9|si soha bf|six sons of
+139:9|Valararha|Valarama
+139:9|and krishna|and Krishna
+139:9|thousand Wives|thousand wives
+139:9|'Lakshmana|Lakshmana
+139:9|arid jarrtvavati|and Jamvavati
+139:9|Shamva Were|Shamva were
+139:9|Pradyiirrtna begat on His Wife|Pradyumna begat on his wife
+139:9|who' was|who was
+139:10|Bharya. whose|Bharya, whose
+139:10|Karnndhama|Karandhama
+139:12|of Anu. whose|of Anu, whose
+139:12|Tlie son ef|The son of
+139:12|S'hivi|Shivi
+139:12|who. was|who was
+139:12|Ana-, pala|Anapala
+139:12|Dhannaratha|Dharmaratha
+139:12|father of Kama. The son of Kama was Vrisbasena.|father of Karna. The son of Karna was Vrishasena.
+# 140: "Kauva" (140:1) and "socond" (140:3) are print typos, kept
+140:1|Ratinara, wliose|Ratinara, whose
+140:1|Vitatha, wliose|Vitatha, whose
+140:1|Trayaruni, wliose|Trayaruni, whose
+140:2|son. named|son named
+140:2|Tlie son of. Yamina|The son of Yamina
+140:2|Dlmtimana|Dhritimana
+140:2|Suparsliva|Suparshva
+140:2|was Kntu,|was Kritu,
+140:3|Sbaradvana|Sharadvana
+140:3|Sharadvjtnai|Sharadvana
+140:5|was'Shamvarana|was Shamvarana
+140:5|Kuru Sudhanu|Kuru, Sudhanu
+140:5|was. Suhotra|was Suhotra
+140:5|Vrihadtatha|Vrihadratha
+140:5|whose sou was|whose son was
+140:6|named jarasandha.|named Jarasandha.
+140:6|son of larasandha|son of Jarasandha
+140:7|SSrvabhauma|Sarvabhauma
+140:7|of A'vidhita.|of A'vadhita.
+140:7|who wasthe|who was the
+140:7|of Riksha, The|of Riksha. The
+140:7|paternity ' to|paternity to
+140:8|Vicliitraviryya. Vjchifcraviryya|Vichitraviryya. Vichitraviryya
+140:8|had by bis wife|had by his wife
+140:8|had a sen named|had a son named
+140:8|a son nanud|a son named
+140:8|Ya,lcmayi|Yandhayi
+140:8|Abhfmanyu|Abhimanyu
+140:8|Jaiiamejaya. Now hear tne|Janamejaya. Now hear me
+141:1|Harisaid;—|Hari said:—
+141:1|Mukavani,|Mukavana,
+141:2|was Udaria,|was Udana,
+141:2|whose 'son|whose son
+141:3|Manu-deva|Manudeva
+141:3|Krilajit|Kritajit
+141:3|Shuddhddana|Shuddhodana
+141:3|Seriajit, whd|Senajit, who
+141:4|princes of. Magadha|princes of Magadha
+141:4|Surapi, Whose sort|Surapi, whose son
+141:5|nor dpcati is|nor decay, is
+141:5|ether vvill be merged i the etherine|ether will be merged in the etherine
+141:5|Ahanklra|Ahankara
+141:5|un manifest|unmanifest
+141:5|Many Icings|Many kings
+141:5|Therefore Walk|Therefore walk
+141:5|work Out|work out
+142:1|and prdi tected|and protected
+142:1|advent oh this|advent on this
+142:1|the Vedfts. H several|the Vedas. His several
+142:1|Fish Tortoise, tc.|Fish Tortoise, etc.
+142:1|Fish -in|Fish in
+142:1|demon hayagriva|demon Hayagriva
+142:1|with the,gods|with the gods
+142:1|oceari ftif ambrosia|ocean for ambrosia
+142:1|Ohahvantate,|Dhanvantara,
+142:1|the propouhdfct of|the propounder of
+142:1|Dlianvantari|Dhanvantari
+142:1|wife Ska.|wife Sita.
+142:3|lived in te city|lived in the city
+142:4|authorities an a|authorities on a
+142:4|enshrouded m a|enshrouded in a
+142:4|"h is the energy|"It is the energy
+142:4|asceticism, arid|asceticism, and
+143:1|shall nan-ate|shall narrate
+143:1|R&mayanam|Ramayanam
+143:1|son of the Suh-God|son of the Sun-God
+143:1|had Jfour sons|had four sons
+143:1|Vishvami'tra|Vishvamitra
+143:1|married Urmila;.|married Urmila;
+143:1|Yudhajit When|Yudhajit. When
+143:1|oi his. dominion|of his dominion
+143:1|a period fourteen years|a period of fourteen years
+143:1|Shringabera, He|Shringabera. He
+143:2|rites of tiis father|rites of his father
+143:2|ruled the king, dom|ruled the kingdom
+143:2|Rama there after|Rama thereafter
+143:2|this Rikshasi|this Rakshasi
+143:2|expired shouting',|expired shouting,
+143:2|to the rest of Rama|to the rescue of Rama
+143:2|dark souled|dark-souled
+143:4|the fast earthly rites|the last earthly rites
+143:5|saw Shafnpati.|saw Shampati.
+143:5|to Sita. the signet|to Sita the signet
+143:5|' Do not be dejected, O Maithili,"observed|"Do not be dejected, O Maithili," observed
+143:5|Whereupon Sita. unfastened|Whereupon Sita unfastened
+143:5|her reijnest,|her request,
+143:5|thatched" roofs|thatched roofs
+143:6|Rakshasa-bero|Rakshasa-hero
+143:7|out of ah Ordeal|out of an Ordeal
+# print reads "aeriel"
+143:7|the aerial car|the aeriel car
+144:1|Putana Was engaged|Putana was engaged
+144:1|pretext ait suckling|pretext of suckling
+144:1|Krishna Sucked|Krishna sucked
+144:1|and Worshipped|and worshipped
+144:1|God lhdra|God Indra
+144:1|and Malla who|and Malla, who
+144:2|krishna had eight|Krishna had eight
+144:2|king Vana.,|king Vana.
+144:2|the atonement of Usha|the elopement of Usha
+145:1|story of th Maha bharatam.|story of the Mahabharatam.
+# print: "Krishna,s" (apostrophe set low)
+145:1|fact of Krishna espousing|fact of Krishna's espousing
+145:1|was Atri The|was Atri. The
+145:1|king of Kasbi.|king of Kashi.
+145:1|holy Vyisa.|holy Vyasa
+145:1|five sons-,|five sons,
+145:2|By a predominance of fate|By a preordinance of fate
+145:2|sons of Dhritarishtra|sons of Dhritarashtra
+145:2|(dons of Pandu)|(sons of Pandu)
+145:2|slow ts devise|slow to devise
+145:2|mighty Pandavis|mighty Pandavas
+145:3|obtained a dar named Nandi? ghosa,|obtained a car named Nandighosa,
+145:3|Kama aijd Shakuni|Karna and Shakuni
+145:4|and tlie Pandavas|and the Pandavas
+145:4|Duryodhana' s|Duryodhana's
+145:5|who bad never|who had never
+145:5|knowledge slnd purity|knowledge and purity
+145:6|'Then Drona, the preceptor ot the race' of Kuru,|Then Drona, the preceptor of the race of Kuru,
+145:6|days trie battle|days the battle
+145:6|that, Kama became|that, Karna became
+145:6|last, Kama, tossed|last, Karna, tossed
+145:7|of Draupadi, Arjuna,|of Draupadi. Arjuna,
+145:7|obsequies in. honour|obsequies in honour
+145:8|Vishv&mitra|Vishvamitra
+102:2|to his Own servants|to his own servants
+105:6|a Paraka-Vrata,|a Paraka-Vrata.
+# OCR reads i for accented a
+107:2|A Brihmana shall|A Brahmana shall
+107:3|belonging to the Brihmana,|belonging to the Brahmana,
+107:4|Garbhasriva|Garbhasrava
+# checked on pages 335, 338, 347, 348
+113:4|his own fate and even|his own fate, and even
+113:6|and manifest;—What|and manifest:—What
+115:2|a Brihman, by|a Brahman, by
+115:3|rough-haired Brahmani,|rough-haired Brahmana,
+# to check on the page images
+# page 347
+115:3|in a philanthropic cause|in a philanthrophic cause
+109:6|and stretching out, his|and stretching out his
+# pages 302, 304, 307 seen on the images
+105:7|(Vritya)|(Vratya)
+105:9|Ablution, Vow of silence|Ablution, vow of silence
+106:2|in succession.|in sucession.
+# page 321: speck after "a"
+109:6|a. non-giver|a non-giver
+# pages 330-331 images: no comma after command; colon after habits
+111:6|exert and command, success|exert and command success
+112:1|habits; He|habits: He
+# reader D: chapters 146-177
+146:1|to the' sages|to the sages
+# page n443 reads Papma with circumflex
+146:1|Pdpma|Papma
+# page n444: "the term Nidanam"
+146:1|the terra Nidanam|the term Nidanam
+146:2|the ntimi ber nature|the number nature
+146:2|involved iri a disease|involved in a disease
+146:2|Sankhyd|Sankhya
+146:2|Vik'alpa|Vikalpa
+# page n445
+146:2|winter, etc.j help|winter, etc., help
+146:2|Nirupanam;.|Nirupanam).
+146:2|(Nidanam)i etc.)|(Nidanam), etc.,
+146:2|A variety of injudicious|A vareity of injudicious
+146:2|Sharat months of|Sharat (months of
+146:2|spring (Baisha-Icha and jfaishtha)|spring (Baishakha and Jaishtha)
+146:3|natal star,' false|natal star, false
+146:3|Kapham '.produce chemical' changes|Kapham produce chemical changes
+# page n448: "cough, and discolouring"
+147:2|cough) and|cough, and
+147:2|fver,ffche deranged|fever, the deranged
+147:2|Pittam,. on account|Pittam, on account
+147:2|In ail other|In all other
+147:2|through. the potency|through the potency
+147:2|which maybe grouped|which may be grouped
+# page n450: "the patient laughs"
+147:2|the patients laughs|the patient laughs
+147:2|sensation in. the body|sensation in the body
+147:3|characterise the on& due|characterise the one due
+# page n450: lower-case "sexual"
+147:3|ungratified Sexual|ungratified sexual
+147:3|"shyness, and' a n on -relish for food:|shyness, and a non-relish for food.
+147:3|Concerted action|concerted action
+147:3|Pittam and' Kapham|Pittam and Kapham
+147:3|Incases of|In cases of
+147:5|horripila: tion|horripilation
+147:5|body..Contrary|body. Contrary
+147:6|and Chaitra) Hence|and Chaitra). Hence
+147:7|for' sevendays|for seven days
+147:8|morbificprinciples|morbific principles
+# page n453: "Chaturthaka"
+147:8|and Chaturthaki (quotodian)|and Chaturthaka (quotodian)
+147:8|lymphchyie|lymphchyle
+147:8|virulence..The disease|virulence. The disease
+# page n453: "of these days"
+147:8|of these das,|of these days,
+147:8|In this fever tne|In this fever the
+147:8|fat, mar row,|fat, marrow,
+147:8|the. knee-joints|the knee-joints
+147:8|diatheses'through|diatheses through
+# page n455: "equality"
+147:8|their t-quality|their equality
+147:8|Cliaturthaka-type|Chaturthaka-type
+147:8|any'attenuation,|any attenuation,
+147:8|The. fever|The fever
+147:10|known as' Pralepaka|known as Pralepaka
+147:11|feces of. the|feces of the
+147:11|as Ratrij vara,|as Ratrijvara,
+147:12|the. bone|the bone
+147:12|the atrooliy|the atrophy
+147:12|This type af|This type of
+147:13|perfectly" gone|perfectly gone
+# page n449: "vertigo, and thirst, etc. Somnolence, langour"
+147:2|vertigo and thirst|vertigo, and thirst
+147:2|Somnolence langour|Somnolence, langour
+# page n459
+148:1|bile-eharged|bile-charged
+148:1|of the Ayurveda The blood|of the Ayurveda. The blood
+148:1|(dyspnceai with|(dyspnoea) with
+148:1|mark the premonitory stage|mark the premonitary stage
+# page n460: printed "derenged"
+148:2|both the deranged Vayu and Kapham act|both the derenged Vayu and Kapham act
+148:2|given' to|given to
+149:1|Dhanvantarl said;—|Dhanvantari said:—
+149:1|its course The disease|its course. The disease
+149:1|in the Order of|in the order of
+149:1|of coughs Parchedness|of cough. Parchedness
+149:1|Apttonia,|Aphonia,
+149:1|may be' also|may be also
+149:2|bilious type|billious type
+149:2|are tins symptoms, Which|are the symptoms, which
+149:3|united With the|united with the
+149:3|heart While spitting; Or hawking|heart while spitting; or hawking
+149:3|joints, Supervene;|joints, supervene;
+149:3|In this Stage|In this stage
+149:3|of Ptbisis|of Pthisis
+149:3|There is"extreme|There is extreme
+149:3|dyspncoa and|dyspnoea and
+149:3|heavy meala PrOs-; tration|heavy meals. Prostration
+149:3|specific Symptoms|specific symptoms
+# page n462
+149:4|Raja Yakshrna|Raja Yakshma
+149:4|ailment trhicb|ailment which
+149:4|the ladies of old|the maladies of old
+149:4|dysjsncea,|dyspnoea,
+149:4|ends thi Etiology|ends the Etiology
+150:1|Dhanvantart said:—|Dhanvantari said:—
+150:1|(Shvasa. A case|(Shvasa). A case
+150:1|or the' enraged|or the enraged
+150:1|Urdha-. Shvasa.|Urdha-Shvasa.
+150:1|Tha enraged Vayu|The enraged Vayu
+150:1|A. wheezing|A wheezing
+150:1|obliged to, sit|obliged to sit
+150:1|of tha patient|of the patient
+# page n464: printed "epiliptic"
+150:2|fever, epileptic fits|fever, epiliptic fits
+150:3|becomes bard and|becomes hard and
+150:3|AH chance|All chance
+150:3|found to he stuffed|found to be stuffed
+# page n465: "to retire."
+150:3|prudent te retire,|prudent to retire.
+151:1|Nidi nam of Hiccough- Hiccough|Nidanam of Hiccough. Hiccough
+151:1|number 'of types|number of types
+151:1|as L.ose mentioned|as those mentioned
+151:1|are u&med as|are named as
+151:1|Ksbudra,|Kshudra,
+151:1|This typed hiccongh|This type of hiccough
+151:1|root of the threat,|root of the throat,
+151:1|labour, find abates|labour, and abates
+151:1|Delirium, Vomiting,|Delirium, vomiting,
+151:1|jthe eyebrows|the eyebrows
+151:1|which is. riot|which is not
+151:1|the afore. said|the afore-said
+# page n466 bottom: a whole line was lost (printed "Nidnam")
+152:1|the Nidnam RSja Yakshma, wasting|the Nidnam of Raja Yakshma (pulmonary consumption). The terms Raja Yakshma, wasting
+152:2|disease, ami certainly|disease, and certainly
+152:2|over-fat.igu.ing|over-fatiguing
+152:2|factors of' Raja-Yakshma|factors of Raja-Yakshma
+152:2|as amestomnses of|as amestomoses of
+# page n469 prints "orfices"
+152:2|the orifices of|the orfices of
+152:3|studded With bits|studded with bits
+152:3|Hpdrawn breath|updrawn breath
+152:3|deranged VSyd,|deranged Vayu,
+# n469 damaged; Google leaf g468 reads "Pittam should be"
+152:3|deranged Pitta.-. v"? ascribed|deranged Pittam should be ascribed
+152:3|extremities dysentery;|extremities, dysentery;
+152:3|one half qf the body, waters bash,|one half of the body, waterbash,
+152:3|Raja Yakshmi.|Raja Yakshma.
+152:3|a. pthisis patient|a pthisis patient
+152:3|by drawing, upon|by drawing upon
+152:3|take In hand|take in hand
+152:3|fully [developed,|fully developed,
+152:3|Tha voice|The voice
+152:3|deranged Vayu,. the|deranged Vayu, the
+152:3|gloss and beat,|gloss and heat,
+152:3|patient eels as|patient feels as
+152:3|in Raja' Yakshma.|in Raja-Yakshma.
+152:3|a wise physU cian|a wise physician
+152:3|symptoms Would be|symptoms would be
+152:3|blood spitting, foul-smell|blood-spitting, foul-smell
+153:1|Duaktvanfarl said:—|Dhanvantari said:—
+153:3|deranged Kapha m,|deranged Kapham,
+153:3|specific indicatioiis.|specific indications.
+154:1|Dhanvantarl said:—|Dhanvantari said:—
+154:1|the Nidinam of|the Nidanam of
+154:1|is Often found|is often found
+154:1|are th symptoms|are the symptoms
+154:1|symptoms, Which should|symptoms, which should
+154:1|Vayu arid Pittam|Vayu and Pittam
+# page n474: "help their digestion", "is but an indication of wasting or"
+154:2|help theit digestion|help their digestion
+154:2|principle)' is kutatrr indication of wastingtor consumption|principle) is but an indication of wasting or consumption
+155:1|the Nida-nam of|the Nidanam of
+155:2|acid-.digestion|acid-digestion
+155:2|in this world, A drunkard|in this world. A drunkard
+155:2|honour and dishonour or|honour and dishonour, or
+155:2|only royal 'road|only royal road
+155:3|type cjf Madatyayam|type of Madatyayam
+155:3|A Madatyaya-pfttient|A Madatyaya-patient
+155:4|epileptic fitaj dyspnoea thirst|epileptic fits, dyspnoea thirst
+155:4|of tne morbific|of the morbific
+155:4|of the body; In the Vatajatype|of the body. In the Vataja type
+155:4|types of Madttyayam|types of Madatyayam
+155:4|and. Jaints away, regaining Consciousness very soots after|and faints away, regaining consciousness very soon after
+155:4|The cdmplexibri becomes blue Or yellow|The complexion becomes blue or yellow
+155:4|eyes become red Or yellow|eyes become red or yellow,
+155:4|suffers front nausea|suffers from nausea
+155:4|are coinbhiedly exhibited|are combinedly exhibited
+# page n478: "of the morbific principles of his body"
+155:4|condition df the morbific principles! t his body|condition of the morbific principles of his body
+155:4|any serise-restoring|any sense-restoring
+155:4|The (unctions|The functions
+155:4|this disease; and|this disease, and
+155:4|on a.swoon in Madatyayam, Which|on a swoon in Madatyayam, which
+155:4|ocean of Mad&tyayam|ocean of Madatyayam
+156:1|O Sushrura,|O Sushruta,
+156:1|two classes-such as|two classes such as
+156:1|rectum. The' passage|rectum. The passage
+156:1|external orifice of|external orfice of
+156:1|outskirts of which|outskirt of which
+156:3|violent straining, at|violent straining at
+156:3|a heavy, strain|a heavy strain
+156:3|strain on, the|strain on the
+156:3|are factors, which|are factors which
+156:3|(Gen ito-urinary|(Genito-urinary
+156:3|angry. Apana,|angry Apana,
+156:3|congestion ia. those|congestion in those
+156:4|symptoms., which|symptoms, which
+156:4|of-this. disease, [axe impaired|of this disease, are impaired
+156:4|calves 'of the|calves of the
+156:4|a burning, sensation|a burning sensation
+156:4|umbilicus, ia passed,|umbilicus, is passed,
+156:4|loud reports, andjbleeding.|loud reports, and bleeding.
+156:5|condition; of|condition of
+156:5|hsemorrhoid growths|haemorrhoid growths
+156:5|becomes, thinner|becomes thinner
+156:5|pale-and sallow|pale and sallow
+156:5|and, the whole|and the whole
+156:5|worm-eaten, tree|worm-eaten tree
+156:5|regions, of the|regions of the
+156:5|deafness, ' and|deafness, and
+156:5|pain in, the|pain in the
+156:5|constantly' spits and) evinces no desire, for food/a,ndi remains, drowsy|constantly spits and evinces no desire for food, and remains drowsy
+156:5|washing, of meat, is. secreted|washing of meat, is secreted
+156:5|rectum,.|rectum.
+156:6|a some cases|In some cases
+156:6|in others. they|in others they
+156:6|due to. the|due to the
+156:6|sup, jxurate,|suppurate,
+156:6|Vayu,. the polypi|Vayu, the polypi
+156:6|hard-, and|hard, and
+156:6|Simp of them|Some of them
+156:6|Kadarnva flowers-.|Kadamva flowers,
+156:6|size and! shape|size and shape
+156:6|eructation.,|eructation,
+156:6|the heat, an-d an|the heart, and an
+156:6|in this. type|in this type
+156:6|and) much|and much
+156:6|eyes and' face oi of|eyes and face of
+156:6|make-their|make their
+156:6|of the disease, fn the|of the disease. In the
+156:6|afleshy smell|a fleshy smell
+156:6|a thi c bloody|a thick bloody
+156:6|tongues of' parrots|tongues of parrots
+156:6|epi leptic|epileptic
+156:6|foodare|food are
+156:6|passes-a|passes a
+156:6|hard undigested, feces|hard undigested feces
+156:6|coloured;green, yellow or-bloody|coloured green, yellow or bloody
+156:6|polypi-are|polypi are
+156:6|the-skin,|the skin,
+156:6|urine eyes, etc., of-the|urine, eyes, etc., of the
+156:6|type of' the disease, n. the Shleshnuaja|type of the disease. In the Shleshmaja
+156:6|thick an.d, flat|thick and flat
+156:6|felt softto|felt soft to
+156:6|by absorb ing|by absorbing
+156:6|haemorrhoids jnay|haemorrhoids may
+156:6|A case &f haemorrhoids in Which the podypi|A case of haemorrhoids in which the polypi
+156:6|growth arid are|growth and are
+156:6|on the bute or|on the outer or
+156:6|of the tectum and in Which|of the rectum, and in which
+156:6|medical treats ment. Polype Which ate|medical treatment. Polype which are
+156:6|up On the|up on the
+156:6|or On the|or on the
+156:6|and Felt|and felt
+156:6|Vyina Vayu|Vyana Vayu
+156:6|deranged kapham|deranged Kapham
+156:6|of Cbarmakilasj a|of Charmakilas, a
+156:6|felt irk the growths;|felt in the growths;
+156:6|capped, While|capped, while
+156:6|colour With the surrounding skirt. Ah|colour with the surrounding skin. An
+156:6|dis orders|disorders
+157:1|Ftifianvantaftl said:—|Dhanvantari said:—
+157:1|O Sushtuta; discourse Oh the|O Sushruta; discourse on the
+157:1|of Atlsara (dysentery) arid|of Atisara (dysentery) and
+157:1|(Liertterifc diarrhcaa.)|(Lienteric diarrhoea.)
+157:1|and kaphairt, as Well as|and Kapham, as well as
+157:1|may Be set|may be set
+157:1|Atisara, Which admits|Atisara, which admits
+157:1|quantities df water|quantities of water
+157:1|or df inordinate|or of inordinate
+157:1|lard, oil) butter, ot cakes|lard, oil, butter, or cakes
+157:1|be [likewise|be likewise
+157:1|with 2 sense|with a sense
+157:1|the Vltaja-type|the Vataja-type
+157:1|withdyspncea and|with dyspnoea and
+157:1|and a Burning|and a burning
+157:1|about the. anus|about the anus
+157:2|the VSta-Paittika-type|the Vata-Paittika-type
+157:2|of Atisira|of Atisara
+157:3|nausea vith|nausea with
+157:3|predotninence|predominence
+157:3|either Ana or|either Ama or
+157:4|internal glands fgulmas)|internal glands (gulmas)
+157:4|Vataja'-Grahini|Vataja-Grahini
+157:4|with, loud report|with loud report
+157:4|Acid eructations, with|Acid eructions, with
+157:4|vomiting, repugnance for|vomiting, reprugnance for
+157:4|charged with mucous All|charged with mucous. All
+157:4|should °e regarded|should be regarded
+158:1|discourse-on the.(Etiology|discourse on the (Etiology
+158:1|and Mutrakmchchha|and Mutrakrichchha
+158:1|of the,body such|of the body such
+158:1|penisj(urethca),|penis (urethra),
+158:1|greatest pain. - In the|greatest pain. In the
+158:1|in a give case|in a given case
+158:1|of Mutraghita may|of Mutraghata may
+158:2|the premonU tary|the premonitary
+158:2|of a. case|of a case
+158:2|bladder—accumulation? of|bladder—accumulation of
+158:2|and difficulty A long|and difficulty. A long
+158:2|of Bhallatafea fruit|of Bhallataka fruit
+158:2|In the-Kaphaja|In the Kaphaja
+158:2|become, small,|become small,
+158:2|they can-grow|they can grow
+158:3|concretions. Th deranged|concretions. The deranged
+158:3|of ttxe locality|of the locality
+# page n491: "disloged", "thence"
+158:3|thus cfisloged|thus disloged
+158:4|and hence it gradually|and thence it gradually
+158:4|of tho abdomen|of the abdomen
+158:5|in;he urinary|in the urinary
+158:5|excruciating pin,|excruciating pain,
+158:6|orfice of' the urethra|orfice of the urethra
+158:6|(of uyine)|(of urine)
+158:6|constant, and, sometimes|constant, and sometimes
+# page n492 prints "sexsual"
+158:6|A sexual intercourse|A sexsual intercourse
+158:7|tympa'nites,|tympanites,
+158:7|the colour. of oxbile, or, powdered|the colour of oxbile, or powdered
+158:7|have 'been|have been
+159:2|types of Pram eh a.|types of Prameha.
+159:3|of Mangishtha. (yellowish|of Mangishtha (yellowish
+159:3|like lard, A person|like lard. A person
+159:3|passes a copious flow Whenever|passes a copious flow whenever
+159:3|in Hasti Meha is|in Hasti-Meha is
+159:3|factor of -Madhu meha.|factor of Madhu meha.
+159:4|of -amelioration|of amelioration
+159:4|into Madliu-Meha|into Madhu-Meha
+159:4|AH cases|All cases
+159:5|case of Maha due|case of Meha due
+159:6|thus producing, the disease|thus producing the disease
+159:7|regarded as ' one|regarded as one
+159:9|turbid,,and|turbid, and
+159:9|In Lalar Meha,|In Lala-Meha,
+159:10|characterised By an|characterised by an
+159:10|large size-and|large size and
+159:10|is called Jvatinr. An abscess of the, present|is called Jvalini. An abscess of the present
+159:10|burning sensation, recalled Alaji.|burning sensation, is called Alaji.
+159:10|Masurika, white those|Masurika, while those
+159:10|seeds-on the tongue in the Tatter stage of Prameba,|seeds on the tongue in the latter stage of Prameha,
+159:10|Sarshapikav Abscesses|Sarshapika. Abscesses
+159:10|a case of Prameba, marked|a case of Prameha, marked
+159:10|a case of Prameba give|a case of Prameha give
+159:10|feature? of urine|features of urine
+159:10|a ease of Raktapittarn|a case of Raktapittam
+159:10|in-the heart|in the heart
+159:10|ar.d thickness,|and thickness,
+159:10|cool things-and|cool things and
+159:10|a patient! during|a patient during
+159:10|or Kapbam,|or Kapham,
+159:10|one person to-another.|one person to another.
+159:10|are fairy developed.|are fully developed.
+160:1|said r—Hear|said:—Hear
+160:5|occurring n the|occurring in the
+160:5|secretion., should|secretion, should
+160:5|painful prognosis An|painful prognosis. An
+160:5|the S-annipata type|the Sannipata type
+160:5|of tlie afores aid|of the aforesaid
+160:6|to afl'I intents ami purposes|to all intents and purposes
+160:6|all swellings..The|all swellings. The
+160:6|copious micturitions In the|copious micturitions. In the
+160:6|burn, ing|burning
+160:6|swelling assames|swelling assumes
+160:6|fruit Ficus Indica)|fruit (Ficus Indica)
+160:6|(due to' the|(due to the
+160:7|type ot Vriddhi|type of Vriddhi
+160:7|(Rakta Vriddhi is|(Rakta Vriddhi) is
+160:7|deranged Vay'u,|deranged Vayu,
+160:11|and Kapbab) it|and Kaphah) it
+160:12|In the ' Vataja|In the Vataja
+160:12|an cedematous|an oedematous
+160:13|or Fretful sleep|or fretful sleep
+160:13|this deseasc such|this desease such
+160:13|invariably' Proves|invariably proves
+160:13|occurs m vromftn fa found|occurs in women is found
+160:13|deranged Vay'u. Pittam|deranged Vayu, Pittam
+160:13|an excruciating; pain|an excruciating pain
+160:14|in-her system|in her system
+160:14|her abdominal' cavity|her abdominal cavity
+160:14|in the mamme,|in the mammae,
+160:14|aggravated Vayu-,|aggravated Vayu,
+160:14|the Guhnar generated|the Gulma generated
+160:14|(Vayw and Pittam),|(Vayu and Pittam).
+160:14|pain m that|pain in that
+160:14|a fetid., water-like, vaginal discharge, or teucorrheea.|a fetid, water-like, vaginal discharge, or leucorrhoea.
+160:14|of Gtilma should|of Gulma should
+160:15|appearance m the|appearance in the
+160:15|the case i e., in cases|the case (i e., in cases
+160:15|called A'na'ka.|called A'na'ha.
+160:15|knotty, arid stone-like|knotty, and stone-like
+160:15|gives-rise|gives rise
+160:15|called Pratya-shthild.|called Pratya-shthila.
+# ornament, not text
+160:16|*|
+160:7|a kind of. ring-like|a kind of ring-like
+161:1|of Udaratn (Ascites). AH diseases|of Udaram (Ascites). All diseases
+161:1|[Trabahini)|(Prabahini)
+161:1|Apana V&yu fpneumogastric|Apana Vayu (pneumogastric
+# page n507: printed "respilatory"
+161:1|the respiratory centre|the respilatory centre
+161:2|for fcod,|for food,
+# G D R2 and page read "characterestics"
+161:2|further characteristics of ascites|further characterestics of ascites
+161:2|towards dedication|towards defecation
+161:3|of theipatient,|of the patient,
+161:7|body "in its|body in its
+161:7|with El burning|with a burning
+161:8|to "appear|to appear
+161:9|/The abdomen|The abdomen
+161:9|intestines.' Th patient|intestines. Th patient
+161:10|under discussion. The-patient|under percussion. The patient
+161:11|Pittaja,' Kaphaja|Pittaja, Kaphaja
+# page n512: "Nidanam of chlorosis (Pandu), OEdema"
+162:1|O Sushrata,|O Sushruta,
+162:1|the Niddnam of chlorosis (Pdndu), (Edema|the Nidanam of chlorosis (Pandu), Oedema
+162:1|skin, ajid flesh|skin, and flesh
+162:1|yellow Pdndu) like|yellow (Pandu) like
+162:1|called Pdndu Roga|called Pandu Roga
+162:2|the dmaja type|the amaja type
+162:5|body,. and|body, and
+162:5|mucous,. and|mucous, and
+162:6|of Kdmala|of Kamala
+162:6|Kumbha Kdmali.|Kumbha Kamala.
+162:6|of Hali mak.|of Halimak.
+162:7|tend to. obstruct|tend to obstruct
+162:7|an cedematous swelling about the locality of obstruction, 'dyspnoea,|an oedematous swelling about the locality of obstruction, dyspnoea,
+162:7|to an cedematous swelling about the seat|to an oedematous swelling about the seat
+162:7|serve to 'bring|serve to bring
+162:8|is foundto be|is found to be
+# chapter end from the Google scan, pages g515-g516
+162:9|assomes m black|assumes a black
+162:9|a bumiiig sensation|a burning sensation
+162:9|pers-' piration,|perspiration,
+162:9|emits m peculiar|emits a peculiar
+162:10|assumes m grey|assumes a grey
+162:10|symptoms whidi|symptoms which
+162:11|An osdematous swelling may appear at the effect|An oedematous swelling may appear as the effect
+162:11|an expo sure to cold|an exposure to cold
+162:11|juice of BAmlUisiMm.|juice of Bhallatakam.
+162:11|long pedestrian journey|long pedestrean journey
+162:11|are narked bf extreme|are marked by extreme
+162:11|symptoms-peculiar|symptoms peculiar
+162:11|exposure 10 a breeze|exposure to a breeze
+162:11|trees, aiaelliag of|trees, smelling of
+162:11|cured, wUlo one|cured, while one
+162:11|should tie regarded as'iacarable.|should be regarded as incurable.
+# 163-165: pages g516-g524 read in full
+163:1|Diianvantari said:—|Dhanvantari said:—
+163:1|the Niddnam of|the Nidanam of
+163:1|extent, Gcdema|extent, oedema
+163:1|may -be attributed,|may be attributed,
+163:1|seats of cedematous|seats of oedematous
+163:1|(Vataja Pittaja,|(Vataja, Pittaja,
+163:1|Sannip&taja)|Sannipataja)
+163:1|deranged Vyu,|deranged Vayu,
+163:2|In the '(SLtaja type|In the Vataja type
+163:2|aching, piercing pain|aching, picreing pain
+163:2|assume ft glossy|assume a glossy
+163:2|(cattar rhal)|(cattarrhal)
+163:2|the Snnipltika type|the Sannipatika type
+163:2|manifest themselves in unison|manifest themeelves in unison
+163:2|deranged Vftyu and|deranged Vayu and
+163:2|are gon, and|are gone, and
+163:2|burnlike,|burn-like,
+163:2|insomnia, dyspncea,|insomnia, dyspnoea,
+163:2|over bis mind|over his mind
+163:2|Agni Viarpa,|Agni Viarpa.
+163:2|SPLIT|The deranged Kapham, obstructed
+163:2|patches of rrvidpelas by vitiatincf|patches of erysipelas by vitiating
+163:2|veins, lifainents,|veins, ligaments,
+163:2|oi a man oi Kanguiiiouit|of a man of sanguinous
+163:2|the aggravated' Vayu|the aggravated Vayu
+163:2|erysipelas, thus generated is called Granihi|erysipelas, thus generated is called Granthi
+163:2|Fever, dyspncea,|Fever, dyspnoea,
+163:2|deranged VSjni and|deranged Vayu and
+163:3|(sloughing) yisarpa which|(sloughing) Visarpa, which
+163:3|jerkjr movements|jerky movements
+163:3|grey co loured|grey coloured
+163:3|hot and heavy marked|hot and heavy, marked
+163:3|exposes che veins|exposes the veins
+163:3|Kardama Visarpd is|Kardama Visarpa) is
+163:4|The Viyu,|The Vayu,
+163:4|kind of erysipelas is called|kind of erysipeals is called
+163:4|charac terised|characterised
+163:4|deranged VSyu,|deranged Vayu,
+163:4|which tn without any complicatbo may yield to meaat kroataieol|which are without any complication may yield to medical treatment,
+163:4|SAoDipltika origin and emit m|Sannipatika origin and emit a
+163:4|the Mannas and|the Marmas, and
+163:4|internal Teina and laments, should be regarded as 11|internal veins and ligaments, should be regarded as incurable.
+164:1|Dhanvaniari said:—|Dhanvantari said:—
+164:1|through the Vessels|through the vessels
+164:1|(cutaneous affections) Neglected|(cutaneous affections). Neglected
+164:1|those localities which|those localities, which
+164:1|attack the kin,|attack the skin,
+164:1|body of tho patient|body of the patient
+164:2|divided bto seven|divided into seven
+164:2|deranged VlyUf Pittam,|deranged Vayu, Pittam,
+164:2|the ViUja, PitUja, Khapaja V&ta-pittaja, Vau-Shleshmaja, Pitta-shledimaja, and Slaoi pitika types.|the Vataja, Pittaja, Khapaja, Vata-pittaja, Vata-Shleshmaja, Pitta-shleshmaja, and Sannipatika types.
+164:2|Kushtluun the deranged Vt/n Pittaih and|Kushtham the deranged Vayu, Pittam and
+164:2|thongfc the|though the
+164:3|deranged VJlvu, is called Kapalla;|deranged Vayu, is called Kapala;
+164:3|called Audumvura;' and|called Audumvura; and
+164:3|deranged VSiyu and|deranged Vayu and
+164:3|and Vipadikft owe|and Vipadika owe
+164:3|deranged Vyu and|deranged Vayu and
+164:3|(Ring worm],|(Ring worm),
+164:3|PAm Shidhma|Pama Shidhma
+164:3|Charmadala ilmpertigo)|Charmadala (Impertigo)
+164:3|and Kikana Kushthas|and Kakana Kushthas
+# 164:4-6: the Google scan has page 507 (chapter 166) twice and no page 501. Cornell lacks these leaves.
+# Verse 4 ran on into page 507; verses 5 and 6 are page 507 = chapter 166, already there.
+# Page 500 text from Google leaf g520, page 501 from DLI scan in.ernet.dli.2015.280084 leaf n516 (page image).
+# Printed: "The disease which extensive patches" (a word such as "in" seems to be missing in print).
+164:4|*|The seven types such as the Pundarika etc., are called Maha Kushthas (Leprosy). The affected patches in this disease become soft and rough. Perspiration may be entirely absent, or a kind of clammy perspiration may be felt in these localities. An itching, burning sensation in the skin, attended with complete anaesthesia and contraction of the spots, marks the premonitory stage of this desease, and the patient suffers from vanishings of sight. A large number of ulcers or patches are found to appear at a time in this disease, which become permament (refuse to be healed), and an aching pain is constantly experienced in their inside. The patches, just after their appearance, are felt rough to the touch, and the deranged Vayu, Pittam and Kaphah in these spots are extremely aggravated even at a slight exciting cause. Thinness or poverty of blood, and horrlipilation are the premonitory symptoms of all types of Kushtham. The forehead of the patient, during this stage, becomes blackish, or reddish, then dry and rough. The disease which extensive patches covered over with hairs, and attended with an excruciating pain, are found to appear in certain parts of the body, is called Kapala Kushtham, which should be considered as one of the most dreadful types of leprosy. In the type known as Audumvara, the ulcerated patches assume the colour of a ripe Audumvera (ficus Indica). They become rounded in size, attended, with pain and burning, and exude a copious discharge. They appear in detachad patches and never burst, although parasites are found to germinate in their midst. The ulcerated patches, in this disease, become thick, firm (non-shifting) and glossy, and are found to exude a red and white discharge. In the type known as Mandala Kushtham (Erythema) the pitches are found to be raised, confluent, soft and yellowish marked by an itching sensation and the germniation of parasites in their inside. The type of Kushtham in which crops of black, itching, excuding postules are found to appear on the skin is called Vicharchika. These patches become of a twaney brown colour, and are felt a little raised and rough to the touch. The type in which lepirous patches, resembling the tongue of a (Rishya) deer in colour and shape, are found to appear on theskin of the body, is called Rishyajihva, marked by the germination of large number of parasites in their inside. The type in which the skin of the patient becomes dry and rough like that of an elephant is called Charmakhyam. The type in which the patches becomes hard and shining like the scales of a fish, dry, itching, flame coloured, can not bear the least touch, and is marked by the absence of perspiration, is called Kitima (keloid tumour). In the Sidhma type, the ulcers become rough in their inside and glossy on the surface. A kind of dust-like efflorescences is obtained by rubbing these patches which are found to be extremely thin and transparent, and are felt flower-like soft to the touch, marked by the absence of perspiration.
+164:5|*|
+164:6|*|
+164:7|Kiishtbam in which|Kushtham in which
+164:7|ivith red marka being|with red marks, being
+164:7|called Vip&dika. An ez eructating|called Vipadika. An excruciating
+164:7|elevated distributed|elevated, distributed
+164:7|deranged Vayu Pittam|deranged Vayu, Pittam
+164:7|known as PSmft,|known as Pama,
+164:7|known as KSkana,|known as Kakana,
+164:7|the KSikana type i at|the Kakana type is at
+# page g522/g523 prints "all tyes"
+164:7|in ' all types of|in all tyes of
+164:7|factor id each|factor in each
+164:7|with the Other two|with the other two
+164:7|and ' Kapham)|and Kapham)
+164:7|A cases o( Kustham|A cases of Kushtham
+# page g523: no new paragraph at "With the help"
+164:8|deranged Vftyu and|deranged Vayu and
+164:8|^|
+164:9|a markt-d deterioration|a marked deterioration
+164:9|disqualifyingbim to dis charge|disqualifying him to discharge
+164:10|are Donbleeding,|are non-bleeding,
+164:10|deranged VSyu,|deranged Vayu,
+164:10|the VAtajm type|the Vataja type
+164:10|copper-colouredi like|copper-coloured, like
+164:10|patches be t:ome|patches become
+164:10|organic prin ciples|organic principles
+164:10|and KilSLsa (Psoriasis)|and Kilasa (Psoriasis)
+164:10|Cases of KiUsa|Cases of Kilasa
+165:1|said:-Bodily|said:—Bodily
+165:1|varities of parasitesj|varities of parasites,
+# page g525: "Kotha"
+165:2|(Kotka) and Itches Kandu).|(Kotha) and Itches (Kandu).
+165:2|like. newly|like newly
+165:2|the Antrada, (Gnawer|the Antrada (Gnawer
+165:2|(encom passer|(encompasser
+165:2|(Darbha flower;|(Darbha flower)
+165:2|bloodcarrying. vessels,|blood-carrying vessels,
+165:2|as Kes'dda (hair-eater), Romavidhvansa|as Kes'ada (hair-eater), Roma-Vidhvansa
+165:2|and Mdtri|and Matri
+165:3|sensation -about|sensation about
+166:1|( Vita-Vyddhi).|(Vata-Vyadhi).
+166:1|lord af created beings)|lord of created beings),
+166:1|pervading one).|pervading one)
+166:1|(Dealtb)|(Dealth)
+166:2|[Prdkrita and|(Prakrita and
+166:2|Niddnam. (.(Etiology),|Nidanam (Etiology),
+166:2|the Prdkrita Karma (physiological|the Prakrita Karma (physiological
+166:2|of Vdta Vyddhi (diseases|of Vata Vyadhi (diseases
+166:2|this Prdkrita Karma.|this Prakrita Karma.
+166:2|principle of the organism|principle of the Organism
+166:3|Vdta Vyddhi located|Vata Vyadhi located
+166:3|skin.; The body|skin. The body
+166:3|and vertebraa? becomes|and vertebraae becomes
+166:3|abortion or" miscarriage|abortion or miscarriage
+166:3|of Vdta Vjadhi,|of Vata Vyadhi,
+166:3|atrophy-Lying|atrophy. Lying
+166:3|breaking er skin|breaking of skin
+166:4|A'kskepaka|A'kshepaka
+166:4|enraged V&yu,|enraged Vayu,
+166:4|templar bones and|templar bones, and
+166:5|diseases to' cure|diseases to cure
+166:5|his heart" and|his heart and
+166:7|deposits-on tne teeth|deposits on the teeth
+166:7|bending ot the|bending of the
+166:7|fits ot vertigo|fits of vertigo
+166:7|enraged Vfiyu in|enraged Vayu in
+166:8|an oveiloud tone|an overloud tone
+166:8|local Vdyu,|local Vayu,
+166:8|one aa Ekanga|one as Ekanga
+166:9|flow of Wood|flow of blood
+166:9|by several' authorities|by several authorities
+166:9|called Sarvdnga Roga.|called Sarvanga Roga.
+166:9|which are] due|which are due
+166:9|called Danddpat&naka.|called Dandapatanaka.
+166:9|arms ate lost|arms are lost
+166:9|called Avavdhuka|called Avavahuka
+166:10|of. their|of their
+166:10|type of V&ta Vyddhi|type of Vata Vyadhi
+166:10|called Kaliya Khanja.|called Kalaya Khanja.
+166:10|it as V&hya Vatam.|it as Vahya Vatam.
+166:10|Kantakam,|Kantakam.
+166:10|deranged Vayu. and|deranged Vayu and
+166:10|lower, limbs,|lower limbs,
+166:10|called Pddaharsha.|called Padaharsha.
+167:1|the Niddnam of|the Nidanam of
+167:1|as Vita Raktam.|as Vata Raktam.
+167:1|of Vdta-Raktam.|of Vata-Raktam.
+167:1|aforesaid causes; ftrst|aforesaid causes, first
+167:1|preexisting blear,|preexisting ulcar,
+167:1|of Vita-Raktam.|of Vata-Raktam.
+167:2|the V&taja type|the Vataja type
+167:2|in -the affected|in the affected
+167:3|The" swelling|The swelling
+167:4|Kapbaja types|Kaphaja types
+167:5|epileptic, fits,|epileptic fits,
+167:5|curable, "while|curable, while
+167:5|palliative treatment Cases of Vata-Raktam of which|palliative treatment. Cases of Vata-Raktam of which
+168:1|HEAR me,|Hear me,
+168:1|pustular eruptions, In the|pustular eruptions. In the
+168:1|of ptrstular|of pustular
+168:1|to-appear|to appear
+168:1|to tbe vitiation|to the vitiation
+168:2|called Maha. Saushira.|called Maha Saushira.
+168:2|deranged bloody Pittam|deranged blood, Pittam
+168:2|and ir Which the gums|and in which the gums
+168:2|the-deranged' blood|the deranged blood
+168:2|The disease" in which|The disease in which
+168:2|the gums. attended|the gums, attended
+168:3|called Krirni Dantaka.|called Krimi Dantaka.
+168:3|Kaphah and VAyu.|Kaphah and Vayu.
+168:3|the deranged VAyu, by|the deranged Vayu, by
+168:3|of the VAyu and|of the Vayu and
+168:3|(Kapdla).|(Kapala).
+168:4|deranged VAyu, the tongue|deranged Vayu, the tongue
+168:4|to the actionof|to the action of
+168:4|the throne of a|the throns of a
+168:5|super vene.|supervene.
+168:6|and Kaphali should|and Kaphah should
+168:6|of ajjujube-stone,|of a jujube-stone,
+168:6|the cesophagns,|the oesophagus,
+168:7|called Shiliyu.|called Shilayu.
+168:7|called (talaugha.|called Galaugha.
+168:8|(SarvasaraV|(Sarvasara).
+168:8|Vrinda, Shataghni, Vidart|Vrinda, Shataghni, Vidari
+169:1|NOW hear me,|Now hear me,
+169:1|the Nidanajtn of|the Nidanam of
+169:1|sensation "therein which)|sensation therein which
+169:1|Karna-shula --tOigia).|Karna-shula (Otalgia).
+169:2|of the' Pittam|of the Pittam
+169:2|called Puti-karnarn.|called Puti-karnam.
+169:4|deranged and aggravated Viyu|deranged and aggravated Vayu
+169:4|is Attributed to|is attributed to
+169:4|called Duhkhavardlianam,|called Duhkhavardhanam,
+169:5|engendered [through the|engendered through the
+170:1|(Pratisyiya) should|(Pratisyaya) should
+170:1|which the Vciyu aggravated|which the Vayu aggravated
+170:1|is called Nasap&ka.|is called Nasapaka.
+170:1|the rectum of the nostrils|the septum of the nostrils
+170:1|difficulty;of|difficulty of
+170:1|immaturejstage|immature stage
+170:1|distinct, andthe|distinct, and the
+170:1|the very 6af the|the very day the
+170:1|brought oil after|brought on after
+170:1|aggravation ofjthe|aggravation of the
+170:3|Cases of Pratis'yiya, whether|Cases of Pratis'yaya, whether
+170:3|a Sinnipitika origin. The type of Pratis'yiya|a Sannipatika origin. The type of Pratis'yaya
+170:3|Dushta (bad) Pratis'yiya (catarrh)|Dushta (bad) Pratis'yaya (catarrh).
+170:3|Rakta- Pratis'yiya the|Rakta-Pratis'yaya the
+170:3|those of Dushta Pratis'yiya type|those of Dushta Pratis'yaya type
+170:3|discharge in Dushta Pratis'yiya (Rakta Pratis'yiya according|discharge in Dushta Pratis'yaya (Rakta Pratis'yaya according
+170:3|chronic cased of Pratis'yiya|chronic cases of Pratis'yaya
+170:3|of cedematous swellings|of oedematous swellings
+171:1|eye.-;.|eye.
+171:1|extremely healed|extremely heated
+171:1|sleep br wakefulness|sleep or wakefulness
+171:1|ingestitiri|ingestion
+171:1|urination Or|urination or
+171:1|or irt anger|or in anger
+171:1|o'ver-fatiguing|over-fatiguing
+171:1|Vltaja|Vataja
+171:1|eyeaj relief|eyes, relief
+171:1|contact,- he rt viness|contact, heaviness
+171:1|Jachfymation|lachrymation
+171:2|of ' Abhishyanda|of Abhishyanda
+171:2|and Iachrymation is|and lachrymation is
+171:2|diminished, Iachrymation|diminished, lachrymation
+171:2|heat, Iachrymation|heat, lachrymation
+171:2|swelling, Iachrymation|swelling, lachrymation
+171:2|Pikka|Pakka
+171:2|enrage-ment|enragement
+171:3|regarded a incurable|regarded as incurable
+171:3|to Destroy the? eye-sight|to Destroy the eye-sight
+171:3|( attended|attended
+171:3|illusions, result|illusions result
+171:3|[afflicted, to,|afflicted, to
+171:3|objectsappear|objects appear
+171:3|ear-less'|ear-less
+171:3|tajthe|to the
+171:3|ofathe|of the
+171:3|ybile|while
+171:3|principlesextend|principles extend
+171:3|patient 80 long|patient so long
+171:4|Pittaja. form|Pittaja form
+171:4|tbe blood|the blood
+171:4|sparks of fire, flies, and rays|sparks of fire-flies, and rays
+171:4|V&taja|Vataja
+171:4|Pariml&yi|Parimlayi
+171:4|Viyu;|Vayu;
+171:6|-of slow|of slow
+171:6|lotus-petab|lotus-petals
+171:6|AdhimcLnsdrmas|Adhimansarmas
+171:6|patch of" rice-paste|patch of rice-paste
+171:6|'Nets|Nets
+171:6|Sirdjilas|Sirajalas
+171:6|Silaja Pidakas|Siraja Pidakas
+171:6|Valisas|Valasas
+171:6|and Suppuration|and suppuration
+171:6|lacltrymial|lachrymial
+171:6|places' of|places of
+171:6|P'uyasriva|P'uyasrava
+171:6|sw-lling|swelling
+171:6|whiteco!oured|white-coloured
+171:6|S'leshma-SraVa|S'leshma-Srava
+171:6|A thin',|A thin,
+171:6|tire m'eeting|the meeting
+171:6|sclerot'ic is' called Parvaui|sclerotic is called Parvani
+171:6|folds of$.he eyelids|folds of the eyelids
+171:6|grarlully|gradually
+171:7|the eyelids',|the eyelids,
+171:7|resembling;|resembling
+171:7|filled With|filled with
+171:7|jlairij|pain,
+171:7|are Called Pothakis|are called Pothakis
+171:7|Vartma-Sharkaraa,|Vartma-Sharkaras,
+171:7|Suit and copper|Soft and copper
+171:7|eye lids, attended|eye-lids, attended
+171:7|aching pain; are|aching pain, are
+171:7|Vartma- Vandhaka|Vartma-Vandhaka
+171:7|become Soft, and ted or coppercolouredj|become soft, and red or copper-coloured,
+171:7|Klishta-Vartrriaka|Klishta-Vartmaka
+171:7|S'yava- Vartma|S'yava-Vartma
+171:7|of Ihe|of the
+171:7|be'coffie|become
+171:7|Nimesha'|Nimesha
+171:8|on tire exterior|on the exterior
+171:8|get. into|get into
+171:8|S&nnipatika|Sannipatika
+172:1|S'iro roa.|S'iro roga.
+172:1|Viyu,|Vayu,
+172:1|a"pain|a pain
+172:1|Sa.nnipa.tika|Sannipatika
+172:1|para.-ites|parasites
+172:2|of. fire-churning|of fire-churning
+172:2|(Arani),|(Arani).
+# page: succom-/bing
+172:2|succors bing|succombing
+173:1|Nidinam|Nidanam
+173:1|As,rigdara|Asrigdara
+173:1|in ],the limbs|in the limbs
+173:1|Pilttam,|Pittam,
+173:1|the-deranged|the deranged
+173:1|slimy!,|slimy,
+173:1|in colour, In the|in colour. In the
+173:1|and assumes, a|and assumes a
+173:1|super-- vene|supervene
+173:1|discharge is. frothy|discharge is frothy
+# page prints "ragarded"
+173:1|should be regarded as incurable, and a physician!|should be ragarded as incurable, and a physician,
+173:2|recognised'in'practice,|recognised in practice,
+173:2|unwholesome'food,|unwholesome food,
+# closing bracket faint or missing on page
+173:3|(bleeds, attended|(bleeds), attended
+173:3|of the Vagina while|of the Vagina), while
+173:3|disease Known as|disease known as
+173:3|Kaphah: A woman|Kaphah. A woman
+173:4|'.aggravated|aggravated
+173:4|ofapus,and|of pus and
+173:4|la the Kapllaja|In the Kaphaja
+173:4|by atl itching|by an itching
+173:3|Vdmini|Vamini
+173:3|Yoni-roga should, be|Yoni-roga should be
+174:1|hear rrte,|hear me,
+174:1|discourse ort the Nidanarri|discourse on the Nidanam
+174:1|tend v to|tend to
+174:1|excessively hot or|excessively hot, or
+174:1|which is Ushered|which is ushered
+174:1|enraged VAyu,|enraged Vayu,
+174:1|obstructed across" the|obstructed across the
+174:1|its arched: neck|its arched neck
+174:1|Pratikhura, Parigha and|Pratikhura, Parigha, and
+174:1|Sankilaka.- The|Sankilaka. The
+174:1|hands and. the head|hands and the head
+174:1|the bloated, condition|the bloated condition
+175:1|hear rne,|hear me,
+175:1|of 'diseases|of diseases
+175:1|Sutiki Roga|Sutika Roga
+175:2|bodily VAyu,|bodily Vayu,
+175:2|cedematous|oedematous
+175:2|diarrhcea|diarrhoea
+175:2|viz-,|viz.,
+175:2|cedema,|oedema,
+175:2|in w eak|in weak
+175:3|the mammas,|the mammae,
+176:1|milk,] vitiatedby|milk, vitiated by
+176:1|hoarseness,.emaciation,|hoarseness, emaciation,
+176:1|stool.jurine|stool, urine
+176:1|child sucking; breast-milk|child sucking breast-milk
+176:1|of-any|of any
+176:1|Sa.nnipa.tika|Sannipatika
+176:1|Profuse teats|Profuse tears
+# page prints "foood"
+176:1|for fcxood|for foood
+176:1|incarcerated', about|incarcerated about
+176:1|parallel to. the|parallel to the
+176:1|about the leaves of infants|about the pelves of infants
+176:2|Andhaputana',|Andhaputana,
+177:1|of.Upadansa|of Upadansa
+177:1|secrete al thick|secrete a thick
+177:1|mr-dical|medical
+177:2|elongated-by|elongated by
+177:2|suffer fiom|suffer from
+177:2|Vayu and Kaphabt|Vayu and Kaphah,
+177:2|pea-st-eds|pea-seeds
+177:2|of f.l e enraged|of the enraged
+# page prints "appaer"
+177:2|are found to appear on the penis|are found to appaer on the penis
+177:2|Kumbhikis.|Kumbhikas.
+177:2|Pushknrika|Pushkarika
+177:3|ar e called|are called
+177:3|V&yu.|Vayu.
+177:3|Tvakap&ka|Tvakapaka
+177:3|crop Up on|crop up on
+177:3|its baing|its being
+177:3|organ becomes, shrivelled|organ becomes shrivelled
+177:3|incurable. impotency|incurable. Impotency
+177:3|congress with, a woman whom' one|congress with a woman whom one
+177:3|that morgan to respond to-, the|that organ to respond to the
+177:3|are casej which|are cases which
+177:3|suppression or erotic|suppression of erotic
+177:3|such as-absence|such as absence
+# printer's ornament, not text
+177:4|*|
+147:2|loss of appetite,'|loss of appetite,
+156:6|cedematous swelling|oedematous swelling
+162:3|and the ' premonitory|and the premonitory
+163:2|in the limbs),and|in the limbs), and
+168:3|the deranged Viyu and Pittam|the deranged Vayu and Pittam
+173:1|V&taja|Vataja
+# reader E: chapters 178-215
+178:1|redness of tjie eyes|redness of the eyes
+# page n566: conjuctivae (ae ligature)
+178:1|conjuctivse|conjuctivae
+178:1|attack of Masuriki (small-pox)|attack of Masurika (small-pox)
+178:1|Pittaja type of Masuriki a|Pittaja type of Masurika a
+178:1|cough; fever|cough, fever
+178:2|Tvakgata Masurijjia|Tvakgata Masurika
+# page n567: "The cuticles of these"
+178:2|The articles of these|The cuticles of these
+178:2|small gised|small sized
+178:3|Kapha h combined|Kaphah combined
+178:4|wbeeeimg|wheezing
+178:4|breathing through, the mouth|breathing through the mouth
+# page n568: oe ligature
+178:4|cedematous|oedematous
+179:1|Ajagallikas- They|Ajagallikas. They
+179:1|action of tho deranged|action of the deranged
+179:1|six 'pustules|six pustules
+179:1|Vayu aijd Pittam|Vayu and Pittam
+179:1|called Gandha maid.|called Gandha mala.
+179:1|resembling a Vidariki in shape|resembling a Vidarika in shape
+# page n570: "femoral"
+179:1|temporal regions|femoral regions
+179:1|Sannipitika origin|Sannipatika origin
+179:1|called Padadan.|called Padadari.
+179:1|painful cxyma|painful exyma
+179:1|called Jutumanit (males).|called Jutumanis (moles).
+179:1|called Nyachchlias (Chlasma)|called Nyachchhas (Chlasma)
+179:1|glanrpenis|glan-penis
+179:1|recourse to. the prepuce|recourse to the prepuce
+179:1|Niruddha-prakisha|Niruddha-prakasha
+179:1|This diseases called|This disease is called
+179:1|anus oa infants|anus of infants
+179:1|called Padmini Kantakas (Lupus),|called Padmini Kantakas (Lupus).
+180:2|is) produced|is produced
+180:2|the fact of. the|the fact of the
+180:2|Bliagandara|Bhagandara
+180:2|Unmirgi. A sore|Unmargi. A sore
+180:2|is called Unmirgi.|is called Unmargi.
+180:2|Bhaganrlara|Bhagandara
+180:2|Biragandara|Bhagandara
+# page n573: "Nadi Vrana (sinus)"
+180:3|of Nidi Vana|of Nadi Vrana
+180:3|in tlir sinuses|in the sinuses
+180:3|in the ' day|in the day
+180:3|type of Nidi Vrana|type of Nadi Vrana
+180:3|and 'ire marked|and are marked
+180:3|ehurned-like|churned-like
+181:1|Nidariam|Nidanam
+181:2|(cedertia)|(oedema)
+181:2|trees,(lit,|trees, (lit,
+181:2|metallic pdisori.|metallic poison.
+181:3|weapon,is|weapon, is
+181:4|(Hooded owes)|(Hooded ones)
+# page n575: "hybridisation"
+181:4|by horripilation, and|by hybridisation, and
+181:4|symptoms c-f the|symptoms of the
+181:7|etc,.|etc.
+181:7|Adhidania|Adhidanta
+181:7|Lodged. in the marrow|Lodged in the marrow
+# page n577: no period after "system)"
+181:7|system). it engenders|system) it engenders
+181:8|loss bf flesh, cedematous|loss of flesh, oedematous
+181:8|dyspntea|dyspnoea
+181:8|mark (he stage|mark the stage
+181:8|cutaneous affection.-,|cutaneous affections,
+181:8|and dayrsleep|and day-sleep
+181:8|such pases of|such cases of
+181:9|rubbings qf their|rubbings of their
+181:9|vehicles put of|vehicles out of
+181:10|(Kama dhenuj.|(Kama dhenu).
+181:10|that insulted, sage|that insulted sage
+181:10|called Luts. Lutas|called Lutas. Lutas
+181:10|called Irom the|called from the
+181:10|etc., prpve fata!,|etc., prove fatal,
+181:11|cedematous swellings, 'colic,|oedematous swellings, colic,
+181:11|A bite" by a domestic|A bite by a domestic
+181:11|the Stliagika species|the Sthagika species
+181:11|fever, etc,.|fever, etc.
+181:11|his svstem|his system
+182:1|the Nidinam of|the Nidanam of
+182:2|skin -of the|skin of the
+182:2|Pittaja 'form|Pittaja form
+182:3|(Hernia) ar brought|(Hernia) are brought
+182:3|Antra- Vriddhi|Antra-Vriddhi
+182:3|of locations. la the|of locations. In the
+182:3|ripe Audanwara fruit|ripe Audamvara fruit
+# page n582: Manyas; "deranged Vayu, the swelling"
+183:1|the Many&s|the Manyas
+183:1|deranged Viyu, the|deranged Vayu, the
+183:1|presence ofa little|presence of a little
+183:1|face of, the patient|face of the patient
+183:1|and afflicted, with|and afflicted with
+183:1|limbs-and|limbs and
+183:1|as v' beyond|as beyond
+183:2|and KapKar are|and Kaphah are
+183:2|followed by frsh crops|followed by fresh crops
+183:3|deranged Vayu ate, by|deranged Vayu etc., by
+183:3|blood, tat and|blood, fat and
+183:3|give-rise|give rise
+183:3|being churned' about|being churned about
+183:3|and secrete a kind of thin|and secretes a kind of thin
+183:3|In the, Pittaja|In the Pittaja
+183:3|a reddish? or|a reddish or
+183:3|transparent, hot' fluid|transparent, hot fluid
+183:3|glandular swelling, becomes|glandular swelling becomes
+183:3|is-experienced|is experienced
+183:3|of Granthi,. which|of Granthi, which
+183:3|veins and nerves. and|veins and nerves and
+183:3|them up-Such|them up. Such
+183:3|called Slraja Granthis (varicose veins,.|called S'iraja Granthis (varicose veins,
+183:4|Vayu, Pittam-, etc.,.|Vayu, Pittam, etc.,
+183:4|large siaed,|large sized,
+183:4|(Arvudas)i. The several types-of|(Arvudas). The several types of
+183:4|blood, flesh-, and|blood, flesh, and
+183:4|brought about through, the|brought about through the
+183:4|O Sushmta,|O Sushruta,
+183:5|partial suppuration They|partial suppuration. They
+183:5|a kind tl firm|a kind of firm
+183:5|the de-Tanged Vayu|the deranged Vayu
+183:5|of flesh-, should|of flesh, should
+183:5|of medicine, Suppuration|of medicine. Suppuration
+184:1|O Suahruta,|O Sushruta,
+184:1|Driraking of|Drinking of
+184:2|act-of vomiting|act of vomiting
+184:3|otherjwaste|other waste
+184:3|deranged and aggravated Viyu,|deranged and aggravated Vayu,
+184:3|dyspncea, and|dyspnoea, and
+184:3|repugnance for food.,|repugnance for food,
+# page n589: known as " wine's-burning."
+184:5|known as" wine's-burning."|known as "wine's-burning."
+184:5|bihoi.9 fever|bilious fever
+184:5|symptoms-of|symptoms of
+184:5|in the body' which|in the body which
+185:1|etc,.|etc.
+185:3|matters of diagnosis, Shivering|matters of diagnosis. Shivering
+186:1|Mudgapulse, et.,|Mudgapulse, etc.,
+186:1|talk aie the|talk are the
+186:2|and conies on|and comes on
+186:3|heat or to, the sun|heat or to the sun
+186:4|the Kapliah should|the Kaphah should
+186:4|(Kaplija Shula)|(Kaphja Shula)
+186:4|Thi-; disease|This disease
+186:5|in tlje intestines|in the intestines
+186:5|the st-veral actions|the several actions
+# page n595: "proceess" as printed
+186:6|called ParincLma Shula|called Parinama Shula
+186:6|of the progress of digestion|of the proceess of digestion
+186:6|the agency' of those|the agency of those
+186:6|type of Gastrdlgia.|type of Gastralgia.
+187:1|Dhanvanfari said:—-Now|Dhanvantari said:—Now
+187:1|somewhat Resembles|somewhat resembles
+187:1|v hich, when|which, when
+187:1|in a strong and, clearer|in a stronger and clearer
+188:1|Dhanvantari said;—Now|Dhanvantari said:—Now
+# page n598: "distate" printed both times
+188:1|with a distaste for food, cutaneous|with a distate for food, cutaneous
+188:1|lassitude with a distaste for food|lassitude with a distate for food
+188:1|An un gratified thirst|An ungratified thirst
+188:3|catarrh with, a burning|catarrh with a burning
+189:1|discourse' on|discourse on
+189:1|cut (Chhinna). Incised (Bhinna), Pierced' (Viddha)|cut (Chhinna). Incised (Bhinna), Pierced (Viddha)
+189:1|Pichchhitam thrashed)|Pichchhitam (thrashed)
+189:1|fins-topped|fine-topped
+189:1|body-with|body with
+189:1|copious -perspiration|copious perspiration
+189:1|and an. excruciating|and an excruciating
+189:1|that 'have been|that have been
+189:1|epileptic, fits, Urdhavata, pair and|epileptic, fits, Urdhavata, pain and
+189:1|as their; exciting|as their exciting
+189:1|concerted action'of|concerted action of
+189:1|hard to cure- An|hard to cure. An
+189:1|pain, '.the incidental|pain, the incidental
+189:1|'.cough,|cough,
+190:2|an ertciied stale of mind|an excited state of mind
+190:2|Raphaja ulcers|Kaphaja ulcers
+190:2|greyish colour, They|greyish colour. They
+190:2|a-sensation of|a sensation of
+191:1|(Bhagna's),|(Bhagnas),
+191:1|Vivartitarn (Retroversion)|Vivartitam (Retroversion)
+191:1|bone-ahafts|bone-shafts
+191:1|(Kanda-Bbagnas)|(Kanda-Bhagnas)
+191:1|Chhallika. (splintered)|Chhallika (splintered)
+191:3|each sicje of|each side of
+191:3|of the Vivartitani type|of the Vivartitam type
+191:3|Adhahksbiptam|Adhahkshiptam
+191:4|twelvedifferent|twelve different
+191:4|which Kinder the|which hinder the
+191:4|or plintering.|or splintering.
+# page n630: "Dhanvatari" and "threapeutics" as printed
+195:1|on the therapeutics of|on the threapeutics of
+# page n630: "vagnia" printed both times
+195:1|and in the vagina, and|and in the vagnia, and
+195:1|Pancha-pallavas, Yashtj,|Pancha-pallavas, Yashti,
+195:1|leucorrhcea. Java, flowers|leucorrhoea. Java flowers
+195:1|measure ot Jyotishmati|measure of Jyotishmati
+195:1|Chjtrakam pasted|Chitrakam pasted
+195:1|Anjanaand Abhayi taken|Anjana and Abhaya taken
+195:1|arrest tie catamenial|arrest the catamenial
+195:1|Plasters of Pitha, Langali, Apamlrga,|Plasters of Patha, Langali, Apamarga,
+195:1|Aruna, and, Kutaja|Aruna, and Kutaja
+195:1|Mitulunga and honey|Matulunga and honey
+# page n631: "decotion", "deseases" as printed
+195:1|bath in a decoction of|bath in a decotion of
+195:1|and Udicbyl proves|and Udichya proves
+195:1|beneficial in diseases due|beneficial in deseases due
+195:1|white Varsh&bhu|white Varshabhu
+195:1|disease and decay? is|disease and decay, is
+195:1|R&sna|Rasna
+195:1|Vidiri, Amrita|Vidari, Amrita
+195:1|a Shat&vari-paste|a Shatavari-paste
+195:1|and a hal'p Pala|and a halp Pala
+195:1|of Shativari and|of Shatavari and
+195:2|*|
+196:1|Dhanvantarr said|Dhanvantari said
+196:1|consists of Sh&li,|consists of Shali,
+196:1|Shringatakarn,|Shringatakam,
+196:1|TAla, and Kushmindam.|Tala, and Kushmandam.
+196:2|Amla-Iona|Amla-lona
+196:3|Mulakam. Devadaru|Mulakam, Devadaru
+196:3|vermifuginous agents. reduce|vermifuginous agents, reduce
+196:3|Varunakam, -Nimva,|Varunakam, Nimva,
+196:3|the excrementitious matter|the excrementitous matter
+196:3|in ulcers, Exclusively|in ulcers. Exclusively
+196:3|kinds of Vala.,|kinds of Vala,
+196:3|Shat&vari, Agnimantha|Shatavari, Agnimantha
+196:3|Shvadanshtra,- Eranda|Shvadanshtra, Eranda
+196:3|the deranged Viyu, and|the deranged Vayu, and
+196:3|Shatapuohpi,|Shatapushpi,
+196:3|deranged Pifctam,|deranged Pittam,
+196:3|separately given [to patients|separately given to patients
+196:3|of the [deranged Vayu|of the deranged Vayu
+196:3|Kapham, ' or in those|Kapham, or in those
+197:1|of Kantakari. and|of Kantakari and
+197:1|Chitrakam, Vali, Nirgundi|Chitrakam, Vala, Nirgundi
+197:1|Punarnavi, Guduchi|Punarnava, Guduchi
+197:1|hundred Val&s|hundred Valas
+197:1|Manjishthi,|Manjishtha,
+197:1|as Rljaballabham,|as Rajaballabham,
+197:1|the deranged Viyu,|the deranged Vayu,
+197:1|the Allowing drugs|the following drugs
+197:1|Devad&ru, Maim,|Devadaru, Mansi,
+# page n639: "Hanch backs", "enargement" as printed
+197:1|dwarfsr maimed|dwarfs, maimed
+197:1|Vyanga of Kushtham|Vyanga or Kushtham
+197:1|the enlargement of|the enargement of
+197:1|of ' from diseases|or from diseases
+197:1|viz., Shativarr,|viz., Shatavari,
+197:1|Vala:, V&saka,;|Vala, Vasaka,
+197:1|Yashtbika,|Yashthika,
+197:1|Trivrit, PSthi,|Trivrit, Patha,
+197:1|called Chftxa' kadyam|called Chitrakadyam
+197:1|Sarala, I I Indra-Varuni|Sarala, Indra-Varuni
+197:1|gentle fife|gentle fire
+197:1|called Ajamoda' Tailam|called Ajamoda Tailam
+197:1|this Ajamoda' oil|this Ajamoda oil
+198:1|Suta said:—-|Suta said:—
+# page n640: "Hara." then a new speaker line "Hari said:—"
+198:1|Hara-Hari said;—O|Hara. Hari said:—O
+198:1|SPLIT|Hari said
+198:1|the Va'taja type, A decoction|the Vataja type. A decoction
+198:1|and DaralabhdL taken|and Duralabha taken
+198:1|milk,proves|milk, proves
+199:1|Kushtham, and Murd,|Kushtham, and Mura,
+# page n642: "admixuture", "scalf" as printed
+199:1|the admixture of cow's|the admixuture of cow's
+199:1|to the scal impart|to the scalf impart
+200:1|said:--The|said:—The
+200:1|Shobhin janam|Shobhanjanam
+200:1|un doubtedly|undoubtedly
+200:1|to the 'eyes|to the eyes
+200:1|Patalam ".and|Patalam and
+200:1|and Vidari roots|and Vadari roots
+200:1|with Kanjlkam|with Kanjikam
+200:1|andapplied|and applied
+200:1|Anjanam eye-salve) applied|Anjanam (eye-salve) applied
+200:1|Om, Urn, Um, Sara, Krirn,|Om, Um, Um, Sara, Krim,
+200:1|of Yilvakam,|of Vilvakam,
+200:1|Pippali, Taaram,|Pippali, Tagaram,
+200:1|and Chakrika. pasted|and Chakrika pasted
+200:1|consi ting|consisting
+200:1|Kushtham, Eli, Yashthikam|Kushtham, Ela, Yashthikam
+200:1|Dhinyakam and honey|Dhanyakam and honey
+200:1|i° cases|in cases
+200:1|Shiiisha|Shirisha
+200:1|extinction. of worms|extinction of worms
+200:1|vjith|with
+200:1|be [applied|be applied
+200:1|yellow, colour|yellow colour
+200:1|goat's milk' and|goat's milk and
+200:1|the '. lord|the lord
+200:1|deranged VAyu.|deranged Vayu.
+200:1|fever 'with/ a|fever with a
+200:1|with 'powdered|with powdered
+200:1|cow-dung, 'taken|cow-dung, taken
+200:1|fever cf contaminated|fever of contaminated
+200:1|and Bballatakam|and Bhallatakam
+200:1|with Ashvagandha. Mulakam|with Ashvagandha, Mulakam
+200:1|juice of; the roots, of|juice of the roots of
+200:1|and Tagaram. taken|and Tagaram, taken
+200:1|Asthi-Smharakam|Asthi-Samharakam
+200:1|Sarja rasa prove. beneficial|Sarja rasa prove beneficial
+200:1|Sesame-oil saturated. with|Sesame-oil saturated with
+200:1|angina, pectoris|angina pectoris
+200:1|and arrow, wounds|and arrow wounds
+200:1|of Arnra-roots,|of Amra-roots,
+200:1|their adhesion and, asepsision|their adhesion and asepsision
+200:1|the Bengal, edition|the Bengal edition
+200:1|and M.ulakam, pasted with waster. The expressed, juice|and Mulakam, pasted with water. The expressed juice
+200:2|the expressed; juice|the expressed juice
+200:2|Shuntbi,|Shunthi,
+# page n648: "Arka"
+200:2|Aparajita, Arfya,|Aparajita, Arka,
+200:2|enthralling the! hearts|enthralling the hearts
+200:3|burn "that nest|burn that nest
+200:3|The ashes of this: burnt|The ashes of this burnt
+200:3|crows. ® Hara,|crows. O Hara,
+200:3|consisting °f goat's|consisting of goat's
+200:3|a Langalika. bulb|a Langalika bulb
+200:3|hand, [or smears|hand, or smears
+200:3|sure to"break|sure to break
+200:3|Triphala., Arjuna, Bhallatakam, i Shirisham|Triphala, Arjuna, Bhallatakam, Shirisham
+201:1|Om, Hari, Hari, SvabL|Om, Hari, Hari, Svaha.
+201:1|hypnoti-ed|hypnotised
+201:1|Sh&kotaka|Shakotaka
+201:1|Gorochond|Gorochona
+201:1|forehead Composed of|forehead composed of
+201:2|Tvarita, ihe repository|Tvarita, the repository
+201:2|Mahisugandhika|Mahasugandhika
+# page n652: footnote mark after "husband."
+201:2|no other husband Clumps of.Brahmadandi|no other husband. Clumps of Brahmadandi
+201:2|in-the manner|in the manner
+201:2|ChaniJrakala|Chandrakala
+201:2|differ ent days of a light|different days of a light
+201:2|composed of Rbchona,|composed of Rochona,
+201:2|together With water|together with water
+201:2|obedience r)f sons|obedience of sons
+# page n654: "Rakta-" at line end
+202:1|Rakta. Chandanam|Rakta-Chandanam
+202:1|vaginal eneraetas,|vaginal enemetas,
+202:1|Kushtham, Da.ru,|Kushtham, Daru,
+202:1|combina-' tion|combination
+203:1|make this-compound|make this compound
+203:1|in thiswofld as|in this world as
+203:1|to the mule re-productive|to the male re-productive
+203:1|composed of Gorochart (ox-gall)|composed of Gorochana (ox-gall)
+203:1|Vach&, Mansi|Vacha, Mansi
+203:2|a compound' consisting of Sarsliapa,|a compound consisting of Sarshapa,
+203:2|a compound' consisting of Arjuna|a compound consisting of Arjuna
+203:2|Savjarasa,|Sarjarasa,
+203:2|Sauviram. and|Sauviram, and
+203:2|of a-woman,|of a woman,
+204:1|Hart said|Hari said
+204:1|butter,. honey,|butter, honey,
+204:1|copper vessel' relieve|copper vessel relieve
+204:1|flowers-applied|flowers applied
+204:1|Pushpan&sha|Pushpanasha
+204:1|Vacha, Kishtham,|Vacha, Kushtham,
+204:1|Manahshili: pasted|Manahshila pasted
+204:1|catarrh and" acute|catarrh and acute
+204:1|solution of Lakshi forms|solution of Laksha forms
+204:1|Take Suoha,|Take Sudha,
+205:1|enabled toehold fire|enabled to hold fire
+205:1|Mustam Mari-cham or|Mustam Maricham or
+205:1|five -red flowers|five red flowers
+205:1|her own Wood,|her own blood,
+205:1|constipa-of the bowels|constipation of the bowels
+205:1|runs as Orn,|runs as Om,
+205:1|an errhine ait as|an errhine act as
+205:1|and Cliandana taken|and Chandana taken
+205:1|compound ot Harit&lam,|compound of Haritalam,
+205:1|I rikatu-powders|Trikatu-powders
+205:1|Mdk taken|Milk taken
+205:1|arrest hasmorrhage.|arrest haemorrhage.
+205:1|pasted Atarushakatn roots|pasted Atarushakam roots
+206:1|Vachi, and Patlia,|Vacha, and Patha,
+206:1|anddd to it|and add to it
+# page n660: "haemorhhage" as printed
+206:1|of liaemorhhage|of haemorhhage
+206:1|Shankhapuslipi,|Shankhapushpi,
+206:1|Sarva Vyidhin (all|Sarva Vyadhin (all
+206:1|Kushtham. Karkatam|Kushtham, Karkatam
+206:1|Vicharcliika|Vicharchika
+207:1|of Pathya' taken|of Pathya taken
+207:1|Abhayd taken|Abhaya taken
+207:1|Triphali-decoctions|Triphala-decoctions
+207:1|Yava-Kshdram|Yava-Ksharam
+207:1|Shobh&njanan,|Shobhanjanan,
+207:1|Namast6 Isha|Namaste Isha
+207:1|The purification of the organs|The lubrication of the organs
+207:1|Vikarsliini|Vikarshini
+207:2|into silver, Now|into silver. Now
+207:2|of Langalika. is|of Langalika is
+207:2|the-powders of the close of|the powders of the cropse of
+207:2|rat pastr-d together|rat pasted together
+207:2|and administert-d through|and administered through
+207:2|with KAnjikam|with Kanjikam
+207:2|Aratnika. roots|Aratnika roots
+207:2|Aparajita. roots|Aparajita roots
+208:2|members ol the softer|members of the softer
+208:2|forehead bya man|forehead by a man
+208:2|of A-ihvagandha,|of Ashvagandha,
+208:2|Mahau- 'shadham|Mahaushadham
+208:3|composed of Haridri, Tandulam|composed of Haridra, Tandulam
+208:3|together vvith Siktham|together with Siktham
+208:3|Triphate, Ahaktam,|Triphala, Alaktam,
+208:3|Haridra. Anilakam|Haridra. Amlakam
+208:3|forms of ccular|forms of occular
+209:1|A decoction of GohaTikl roots|A decoction of Gohalika roots
+209:1|urine.' Tl e same docoction|urine. The same docoction
+209:1|mixed w ith the|mixed with the
+209:1|M&lati roots|Malati roots
+209:1|Haridia., and Chitrakarn|Haridra, and Chitrakam
+209:1|fistula in an",|fistula in ano,
+209:1|soak Haridr& with|soak Haridra with
+209:1|such Haridr&s pasted|such Haridras pasted
+209:1|cases of rect d haemorrhoids|cases of rectal haemorrhoids
+209:1|composed of Haridri and|composed of Haridra and
+209:1|taken wife thrice|taken wite thrice
+209:1|Yavaksltara,|Yavakshara,
+210:1|O THOU dissipator|O Thou dissipator
+210:1|thousand ' years|thousand years
+210:1|thunder-like kardness|thunder-like hardness
+210:1|suffering-from|suffering from
+210:1|luxurious-growth|luxurious growth
+210:1|greyness. of|greyness of
+210:1|years inthe possession|years in the possession
+211:1|Apam&rga|Apamarga
+211:1|through tht passage|through the passage
+211:1|Gandhapash&nam|Gandhapashanam
+# page n673: "influnces" as printed
+211:1|off the influence of malignant stars|off the influnces of malignant stars
+212:1|a mail may|a man may
+212:1|get Mrid of|get rid of
+212:1|ensigned deity,' by|ensigned deity, by
+212:2|Vrishcliika|Vrishchika
+# page n674: "efficacacious" as printed
+212:2|they prove efficacious in|they prove efficacacious in
+212:2|with Yasyam water|with Vasyam water
+212:2|relieved of nil effects|relieved of all effects
+212:2|in Cli'orosis|in Chlorosis
+212:2|roots Uik' n with|roots taken with
+212:2|three da s in|three days in
+212:2|combination 'pasted)|combination (pasted)
+212:2|off the" influences|off the influences
+212:2|white Gunji plants|white Gunja plants
+213:1|Hari said '—Pasted|Hari said:—Pasted
+213:1|and Nagavall pasted|and Nagavala pasted
+213:1|white Punarniva taken|white Punarnava taken
+213:1|forms t)f cutaneous|forms of cutaneous
+213:1|Durva. grass|Durva grass
+213:1|Pama and dyspncea.|Pama and dyspnoea.
+213:1|Rubbino-of the body|Rubbing of the body
+213:1|Durva, rakajangha,|Durva, Kakajangha,
+213:1|pasted Kakajanghi acts|pasted Kakajangha acts
+213:1|Jaundice, Chlorosis, Hasmoptisis,|Jaundice, Chlorosis, Haemoptisis,
+214:1|one, whotakes|one, who takes
+214:1|pasted Lajjaluki,|pasted Lajjaluka,
+214:1|with Kinjikam|with Kanjikam
+214:1|Manah-shila' Karanjam|Manah-shila Karanjam
+214:1|with the Vapours|with the vapours
+214:1|Nageshvaram, ' Maricham|Nageshvaram, Maricham
+# page n679: "efiects", "remidial" as printed
+214:1|due to the effect of a poison|due to the efiects of a poison
+214:1|Daru- Haridra|Daru-Haridra
+214:1|prove remedial to spider-poisons Plasters|prove remidial to spider-poisons. Plasters
+214:1|(▼venom).|(venom).
+215:1|Bhumi Kushinda|Bhumi Kushanda
+215:1|relieve tlie breast|relieve the breast
+215:1|Kiravella roots|Karavella roots
+# page n680: "solultion", "Papa-rogam" as printed
+215:1|a solution of Tila|a solultion of Tila
+215:1|relieve Pipa-rogam.|relieve Papa-rogam.
+215:1|quantity of Laksha' through|quantity of Laksha through
+215:1|cures leucorrhcea.|cures leucorrhoea.
+215:1|powders'" of|powders of
+215:1|and Trilcantakam|and Trikantakam
+215:1|Shankinabhi, Vachi,|Shankanabhi, Vacha,
+# page n681: "conbination" as printed
+215:1|milk, in conjunction with honey|milk, in conbination with honey
+215:1|huskless Masha'pulse and|huskless Masha pulse and
+215:1|seeds, in conjunction with|seeds, in conbination with
+192:1|indigestible|indigestable
+192:1|as 'well|as well
+192:1|Doshas, Dhitus|Doshas, Dhatus
+192:1|equilibrium|equlibrium
+192:1|Dhitus;|Dhatus;
+192:1|Viyu,|Vayu,
+192:1|The Viyu|The Vayu
+192:1|or ' astringent|or astringent
+192:2|patient,,|patient,
+192:2|tempt-rament|temperament
+192:3|Sadhirana|Sadharana
+192:3|person,' youth|person, youth
+192:3|calculated. to|calculated to
+192:4|c.ure|cure
+192:4|of tbe oil or Gbrita,|of the oil or Ghrita,
+192:5|phlt-gmagougic,|phlegmagougic,
+192:5|Mudga "pulse|Mudga pulse
+192:5|Mas-ha|Masha
+192:5|Rajamcisha is n on -aphrodisiac|Rajamasha is non-aphrodisiac
+192:5|D shas.|Doshas.
+192:5|Rapham. Rushthaka|Kapham. Kushthaka
+192:5|generates the Viyu,|generates the Vayu,
+192:5|the Rapham|the Kapham
+192:5|RapU kachchha|Kapikachchha
+192:5|Siddhirtha,|Siddhartha,
+192:5|Tarkdri,|Tarkari,
+192:5|Mar kara|Markara
+192:5|and Vayu and Rapham|and Vayu and Kapham
+192:5|Rakamachi|Kakamachi
+192:5|Chlngeri|Changeri
+192:5|Rapham,|Kapham,
+192:5|Raushambha,|Kaushambha,
+192:5|Rajika engenders the Viyu|Rajika engenders the Vayu
+192:5|Raphah|Kaphah
+192:5|Rakshara|Kakshara
+192:5|anti toxic,|anti-toxic,
+192:5|destroys Vayu and Rapham.|destroys Vayu and Kapham.
+192:5|Rarabillam,|Karabillam,
+192:5|Doshas is delicious,|Doshas, is delicious,
+192:5|Kushntindam|Kushmandam
+192:5|urinary j complaints,|urinary complaints,
+192:5|Alivuni|Alavuni
+192:5|Viyu-generating,|Vayu-generating,
+192:5|Ervariika|Ervaruka
+192:5|Vivu|Vayu
+192:5|Vriksbimla|Vrikshamla
+192:5|and Viyu,|and Vayu,
+192:5|destroys the Kapham and Viyu.|destroys the Kapham and Vayu.
+192:5|Viyu-destroying; Nigarangaphalam|Vayu-destroying; Nagarangaphalam
+192:5|Mdtulunga|Matulunga
+192:5|destroys the Viyu|destroys the Vayu
+192:5|and Viyu-destroying.|and Vayu-destroying.
+192:5|Tintidipbalam|Tintidiphalam
+192:5|and subdues the deranged Viyu|and subdues the deranged Vayu
+192:5|Vakulam, is Viyu|Vakulam, is Vayu
+192:5|of the deranged Viyu|of the deranged Vayu
+192:5|Kaphah, Kapittham|Kaphah. Kapittham
+192:5|mango subdues the deranged Viyu,|mango subdues the deranged Vayu,
+192:5|spermatopoetie, amboline|spermatopoetic. Jamboline
+192:5|digested, engenders the Viyu|digested, engenders the Vayu
+192:5|Kaphah and Viyu|Kaphah and Vayu
+192:5|Pittam', Vilvanr engenders the Viyu,|Pittam, Vilvam engenders the Vayu,
+192:5|Viyu, Tilam, Rijidanam,|Vayu, Talam, Rajadanam,
+192:5|Narikelanr|Narikelam
+192:5|and spermatopoetie. Draksha,|and spermatopoetic. Draksha,
+192:5|Viyu',|Vayu,
+192:5|Ardirakam|Ardrakam
+192:5|Saiudhavam|Saindhavam
+192:5|Vayusubding.|Vayu-subding.
+192:5|impure Nitrate|(impure Nitrate
+192:5|parchifving|parchifying
+192:5|V&yu-subding;|Vayu-subding;
+192:5|subdues the Viyu|subdues the Vayu
+192:5|Kapham-Water,|Kapham. Water,
+192:5|rejuvenating, and Viyu|rejuvenating, and Vayu
+192:5|iGhritam)|(Ghritam)
+192:5|beneficial in. Jaundice,|beneficial in Jaundice,
+192:5|eedema,.|oedema,
+192:5|is. anti-corpulent, verravifuginous,|is anti-corpulent, vermifuginous,
+192:5|digestion.,|digestion,
+192:5|complairtts,|complaints,
+192:5|an'I|and
+192:5|tUc|the
+192:5|eic.|etc.
+192:5|the Viyu.|the Vayu.
+192:5|Kaphah-generating and Viyu|Kaphah-generating and Vayu
+192:5|hymnptisis,|hymoptisis,
+192:5|conquers the Kapham and Viyu.|conquers the Kapham and Vayu.
+192:5|Peyi (Gruel)|Peya (Gruel)
+192:5|restores the deranged Viyu|restores the deranged Vayu
+192:5|normal!|normal
+192:5|Peyis made|Peyas made
+192:5|is Viyu-destroying.|is Vayu-destroying.
+192:5|jusha of barley,|Jusha of barley,
+192:5|juice made with Amalaka|Juice made with Amalaka
+192:5|parchifyiug and Viyu|parchifying and Vayu
+192:5|(Anupinas)|(Anupanas)
+192:5|Anupinas,|Anupanas,
+193:1|Dhanvantaki|Dhanvantari
+193:1|Pitt am|Pittam
+193:2|JDevadaru, DhanyaUam,|Devadaru, Dhanyakam,
+193:2|coJie.|colic.
+193:2|Sindhuttlta,|Sindhuttha,
+193:2|Triphald,|Triphala,
+193:2|wiili|with
+193:2|sugar and honey,|ssugar and honey,
+193:2|Aparmirga flowers-tied|Aparmarga flowers tied
+193:2|(Tritiyakum.)|(Tritiyakam.)
+193:2|him,"proves|him," proves
+193:2|Guducbi, Triphali,|Guduchi, Triphala,
+193:2|Mridvikd|Mridvika
+193:2|Dliatri,|Dhatri,
+193:2|reme-' dial to varatisara( fever|remedial to Jvaratisara (fever
+193:2|cooled dowrt,|cooled down,
+193:2|taken with Kank proves|taken with Kana proves
+193:2|Kanft|Kana
+193:2|griping paii; -|griping pain.
+193:2|(lienteric diarrho) Grahini|(lienteric diarrhoea) Grahini
+193:2|Cliitrakam|Chitrakam
+193:2|ceiema,|oedema,
+193:2|enlargem-nt,|enlargement,
+193:2|Audbliidam,|Audbhidam,
+193:2|Simudram|Samudram
+193:2|A decoc tion|A decoction
+193:2|Tilcti,|Tikta,
+193:2|Sliyama, Pippali, ugar and honey|Shyama, Pippali, sugar and honey
+193:2|Pathya taken with sugar and honey|Pathya taken with ssugar and honey
+193:2|Vasa taken with sugar and honey|Vasa taken with ssugar and honey
+193:2|virtue- A|virtue. A
+193:2|bj taking|by taking
+193:2|A 'confection|A confection
+193:2|Ghritam'cooked|Ghritam cooked
+193:2|expressed:! juice|expressed juice
+193:2|Vidanga, Triphali and Vishva|Vidanga, Triphala and Vishva
+193:2|vomiting, Triphali taken|vomiting. Triphala taken
+193:2|Kushminda|Kushmanda
+193:2|the, same|the same
+193:2|Vataraktamfj|Vataraktam;
+193:3|Rdsna|Rasna
+193:3|asafcetida,|asafoetida,
+193:3|infusion of Triphali,|infusion of Triphala,
+193:3|Parinima|Parinama
+193:3|Triphali-powder,|Triphala-powder,
+193:3|Yavakshira,|Yavakshara,
+193:3|A'nlha.|A'naha.
+193:3|Triphali, Dhinya,|Triphala, Dhanya,
+193:3|Sliivci-Ghritam|Shiva-Ghritam
+193:3|PSshdnabheda, Eli|Pashanabheda, Ela
+193:3|strangurv,|strangury,
+193:3|concretion s|concretions
+193:3|D&rvi,|Darvi,
+193:3|Ascitespatient.|Ascites-patient.
+193:3|Punarnavi|Punarnava
+193:3|Krishni|Krishna
+193:3|Gambhirika'|Gambhirika
+193:3|Pal&sha|Palasha
+193:3|Varshdbhu,|Varshabhu,
+193:3|Shobh&njana|Shobhanjana
+193:3|/abcesses).|(abcesses).
+193:3|decoction of Triphali,|decoction of Triphala,
+193:3|Shvadanstrd,|Shvadanstra,
+193:3|and ewe ulcers.|and cure ulcers.
+193:3|with th expressed pice of Durvi|with the expressed juice of Durva
+194:1|knife! after|knife, after
+194:1|M&nsa|Mansa
+194:1|maligT nant|malignant
+194:1|Guoulu,|Guggulu,
+194:1|of Triphali,|of Triphala,
+194:1|down Triphala"|down Triphala
+194:1|charred Triphala"|charred Triphala
+194:1|Triphalci,|Triphala,
+194:1|In a! case|In a case
+194:1|mixtd|mixed
+194:1|emetics aud|emetics and
+194:1|black -pepper|black-pepper
+194:1|treacle-Plasters|treacle. Plasters
+194:1|Haridr&,|Haridra,
+194:1|eow's|cow's
+194:1|Tilam, Triphali,|Tilam, Triphala,
+194:1|Vidanga, Triphali,|Vidanga, Triphala,
+194:1|Dhitri,|Dhatri,
+194:1|This medicine is, also|This medicine is also
+194:1|decoction of Dhitri|decoction of Dhatri
+194:1|Visa, Guduchi, Triphali,|Vasa, Guduchi, Triphala,
+194:1|Durvi|Durva
+194:1|Pami,|Pama,
+194:1|Va'sa',|Vasa,
+194:1|Markara, Triphali,|Markara, Triphala,
+194:1|Pathya-,|Pathya,
+194:1|and 'treacle|and treacle
+194:1|and and Dhanyakam.|and Dhanyakam.
+194:1|Kinjika|Kanjika
+194:1|Cook 3 Kudava|Cook a Kudava
+194:1|Triphali-decoction,|Triphala-decoction,
+194:1|Pathi, Vyosha, and Rasinjanam|Patha, Vyosha, and Rasanjanam
+194:1|J&tipatram,|Jatipatram,
+194:1|inflammation, Sand|inflammation, and
+194:1|D&rvi, and Rasinjanam|Darvi, and Rasanjanam
+194:1|Daru-Haridri, Rasftnjanam,|Daru-Haridra, Rasanjanam,
+194:1|or of Triphali|or of Triphala
+194:1|aluke-warm|a luke-warm
+194:1|Drakshi,|Draksha,
+194:1|Viyu|Vayu
+194:1|typeof|type of
+194:1|SUryavartam,|Suryavartam,
+194:1|of.Saiivairchala|of Sauvarchala
+194:1|with honey: In|with honey. In
+194:1|leucorrhce thejexpressed juice of Vaka,|leucorrhoea the expressed juice of Vasaka,
+194:1|woman should' take|woman should take
+194:1|washings of rice. ' A|washings of rice. A
+# page n619: new indented paragraph "Now hear me discourse on the therapeutics of Grahani"
+193:2|SPLIT|Now hear me discourse on the therapeutics
+193:2|Parpat&ka,|Parpataka,
+193:2|Piy&la,|Piyala,
+179:1|Sannip&tika|Sannipatika
+179:1|are ' called|are called
+183:5|Mans&rvuda|Mansarvuda
+206:1|as its'(oil's) actual|as its (oil's) actual
+214:1|similarly' taken|similarly taken
+# reader F: chapters 216-248
+# 216 (page n682)
+216:1|bones '.tied|bones tied
+216:1|would Relieve itches|would relieve itches
+# 217 (pages n682-n686)
+# page: a = long a
+217:1|Plribhadrakam,|Paribhadrakam,
+217:1|Kant'ikari,|Kantikari,
+217:1|Ativali,|Ativala,
+217:1|Shvadanshtri,|Shvadanshtra,
+217:1|Vachi, Aguru,|Vacha, Aguru,
+217:1|Saindhavar,|Saindhavam,
+217:1|(PArshva|(Parshva
+217:1|relieving; otalgia|relieving otalgia
+217:1|Mul'akam|Mulakam
+217:1|Sbuktam|Shuktam
+# page n683: germination
+217:1|determination of|germination of
+217:1|medicinal I oil|medicinal oil
+217:1|admixture ©f|admixture of
+217:1|iMulakam|Mulakam
+217:1|Kush tham, Dam, Sliigru, Rsanjanam, Sauvarclialam, Yavakshara|Kushtham, Daru, Shigru, Rasanjanam, Sauvarchalam, Yavakshara
+217:1|Mdtulunga|Matulunga
+# page n684: Ksharatailas
+217:1|Kshiratailas|Ksharatailas
+217:1|Jirakam, Sauvarclialam,|Jirakam, Sauvarchalam,
+217:1|medicinal.Ghritam|medicinal Ghritam
+217:1|Sharivd,|Shariva,
+217:1|Jiti,|Jati,
+217:1|Apmarga,|Apamarga,
+217:1|ShataVari, Vachd,|Shatavari, Vacha,
+217:1|first hearing-|first hearing.
+217:1|(carbuncles)..|(carbuncles).
+217:1|Nimva, Triphali,|Nimva, Triphala,
+217:1|administered, of employed|administered, or employed
+217:1|unguent, if removes|unguent, it removes
+217:1|Prasthasof|Prasthas of
+217:1|oil Cook it|oil. Cook it
+217:1|in Gases of|in cases of
+217:1|leucorrhcea|leucorrhoea
+217:1|Jamvu,.|Jamvu,
+217:1|their, speedy, healing|their speedy healing
+# ornament
+217:2|*|
+# 218 (pages n686-n688)
+218:1|Rajani,. Patha|Rajani, Patha
+218:1|Trikatu. and common|Trikatu and common
+218:1|Siddha-rthakam,|Siddharthakam,
+218:1|Hingu,.|Hingu,
+218:1|Ptiyangu,|Priyangu,
+218:1|Trikatu. pounded|Trikatu pounded
+218:1|Kushth&m,|Kushtham,
+218:1|Baridra,|Haridra,
+218:1|with This paste|with this paste
+# page n686: no comma between iron and rust
+218:1|Katu., iron, rust,|Katu, iron rust,
+218:1|Shringi,.Punarnava,|Shringi, Punarnava,
+218:1|Patba,|Patha,
+218:1|Triphali, Vadaram|Triphala, Vadaram
+# page n687: buffalos
+218:1|cow buffalo, cows|cow buffalos, cows
+# 219 (pages n688-n691)
+219:1|said r—O|said:—O
+219:1|prophylatic formula known as Vaisbnavam|prophylatic formula known as Vaishnavam
+219:1|guard my aides,|guard my sides.
+219:1|author I the|author of the
+219:1|May ReLma|May Rama
+219:1|Rama, th& delight|Rama, the delight
+# page n690
+219:2|discus of Visudeva|discus of Vasudeva
+219:2|halo lit. spokes)|halo (lit. spokes)
+219:2|those,that|those that
+219:2|in momenta of|in moments of
+# 220 (pages n691-n692)
+220:1|I' bow down|I bow down
+220:1|pole ns|polens
+220:1|a 1 Vidyadhara.|a Vidyadhara.
+# 221 (pages n692-n693)
+221:1|with -the Shesha|with the Shesha
+221:1|May ihe boar|May the boar
+221:1|the to r-toise|the tortoise
+221:1|Nariyana, in|Narayana, in
+221:1|Mddhava,|Madhava,
+# 222 (pages n693-n698)
+222:1|coloured, quadrangle|coloured quadrangle
+222:1|Java and Vijyaya|Jaya and Vijyaya
+222:1|starting, with|starting with
+222:1|mouth;,|mouth;
+222:1|on the, crown|on the crown
+222:1|phalangesof. fingers.|phalanges of fingers.
+# page n694: "Om"
+222:1|"Otti"|"Om"
+222:2|coupled with" Om" and" Namas"|coupled with "Om" and "Namas"
+222:3|vowel letters,'|vowel letters,
+222:3|Sh&riran&ysa|Shariranaysa
+222:3|is being; saturated.|is being saturated.
+# page n695: "effulgence of clear"
+222:3|the effulgence clear,|the effulgence of clear,
+222:4|'"La"|"La"
+222:4|in it's eastern|in its eastern
+222:4|Mahibhutas|Mahabhutas
+222:4|outside! the|outside the
+222:5|Nitya.|Nitya
+222:5|worship.,|worship.
+222:5|Likewise,-|Likewise,
+222:5|exposed in, a|exposed in a
+222:5|neck. and|neck, and
+222:5|the last' in|the last in
+222:5|classjof|class of
+# 223 (pages n698-n700)
+223:1|Nityaklinnd|Nityaklinna
+223:1|Amv Hrim,|Am, Hrim,
+223:1|Narayatia.|Narayana.
+223:1|Maha-pretasani,|Maha-pretasana,
+223:1|Kraim, Nairn,|Kraim, Naim,
+223:1|Asilinga,|Asitanga,
+223:2|worshipped Jn south-east|worshipped in south-east
+223:2|and Vilini in|and Vilina in
+223:2|north-east - chamber|north-east chamber
+223:3|as Jv&lamukhi-Krama.|as Jvalamukhi-Krama.
+223:3|goddess Jvalimukhi|goddess Jvalamukhi
+223:3|JMahendrani,|Mahendrani,
+223:3|Majiendri,|Mahendri,
+223:3|By Worshipping|By worshipping
+# 224 (pages n700-n703)
+224:1|obeisance to Garia,|obeisance to Gana,
+224:1|the soothsayer should|the sooth-sayer should
+224:1|banner, carnal,|banner, camel,
+224:2|thinking "about|thinking about
+224:3|presages foss of|presages loss of
+224:3|chamber of the do? foretells|chamber of the dog foretells
+224:4|bull 'predicts|bull predicts
+224:4|of the, lion predicts|of the lion predicts
+224:5|Bull seen! in|Bull seen in
+224:7|Bannerjseen|Banner seen
+224:7|defeat. a Elephant|defeat. Elephant
+# 225 (pages n703-n704)
+225:1|water. -Shakra,|water. Shakra,
+225:1|contrary-direction.|contrary direction.
+225:1|at the clos of|at the close of
+# 226 (pages n704-n709)
+226:1|smaller-number|smaller number
+226:1|or, possessed|or possessed
+226:1|coloured like, patches|coloured like patches
+226:1|those-which|those which
+# page n705: mouse-coloured, hyphen at line end
+226:1|mnusecoloured|mousecoloured
+226:2|afflicted;with,|afflicted with,
+226:2|a Va'taja origin|a Vataja origin
+226:2|Chitra-kam,|Chitrakam,
+226:2|Kanjikam fa kind|Kanjikam (a kind
+226:2|Arlca,|Arka,
+226:2|Cbitrakatn,|Chitrakam,
+226:2|through-the medium|through the medium
+226:2|to a 'horse|to a horse
+226:2|by a Palarfl weight|by a Palam weight
+226:2|decoction ol Triphala|decoction of Triphala
+226:2|meat soup misted|meat soup mixed
+226:2|should be. given|should be given
+226:2|In all; diseases|In all diseases
+226:2|five Palam is' reached.|five Palam is reached.
+226:2|-Sixty Palam is; the|Sixty Palam is the
+226:2|ulcers,- cutaneous|ulcers, cutaneous
+226:2|(dropsical swelling)"|(dropsical swelling)
+226:2|Go'kshura|Gokshura
+226:2|colour. Th visitation|colour. The visitation
+226:2|circumstances.;|circumstances.
+226:3|con nection|connection
+226:3|of water Food|of water. Food
+226:3|Dashamulam/|Dashamulam,
+226:3|Thu I have|Thus I have
+# 227 (pages n709-n717); broken closing parentheses in the print's Latin names read as quotes or letters
+227:1|science of Ayurveda to|science of A'yurveda to
+227:1|Momardica Charanteal.|Momardica Charantea).
+227:1|Nlgavala Ts called|Nagavala is called
+227:1|called Grokshura|called Gokshura
+227:1|terestris Shitavari,|terestris). Shatavari,
+227:1|and lndivari|and Indivari
+227:1|Krishna.,|Krishna,
+227:1|Kshudri,|Kshudra,
+227:1|Mash&parni|Mashaparni
+227:1|Ashvattba|Ashvattha
+227:1|Parkati - Gardhavanda,|Parkati Gardhavanda,
+227:1|(Tliaspesia; Pahulnea). Pirtha,|(Thaspesia Pahulnea). Partha,
+227:1|Bhalldtaka|Bhallataka
+227:1|Tra yama.na|Trayamana
+227:1|Faliolosurri),|Faliolosum),
+227:1|Vahuvahd.|Vahuvaha.
+227:1|Shveta arid|Shveta and
+227:1|(Sweet" Flag).|(Sweet Flag).
+227:1|the names. of|the names of
+227:1|(Mariscus Cyprus).|(Mariscus cyprus).
+227:1|Brahmana-Yaslitika|Brahmana-Yashtika
+227:1|(curriin seeds'),|(cumin seeds),
+227:1|or Indica).,|or Indica).
+227:1|Tikta'are|Tikta are
+227:1|Katu-rohinj|Katu-rohini
+227:1|issynony. mous|is synonymous
+227:1|Prichina,|Prachina,
+227:1|Toshanasha' and°Rambha|Toshanasha and Rambha
+227:1|Pufam,|Puram,
+227:1|Shravi-and Gajabhaksbya|Shrava and Gajabhakshya
+227:2|their sjions removed.|their stones removed.
+227:2|Samangl and Kunjarl|Samanga and Kunjara
+227:2|Sitam„|Sitam,
+227:2|Gosbirsham,|Goshirsham,
+227:2|Yiri,|Vira,
+227:2|Karkatd-Shringi|Karkata-Shringi
+227:2|Tugikshiri,|Tugakshiri,
+227:2|of the Bamboo and Grapes|of the Bamboo), and Grapes
+227:2|Drakshi,|Draksha,
+227:2|(Vitis Vinifera.|(Vitis Vinifera).
+227:2|Ushir&m and Mrinilam|Ushiram and Mrinalam
+227:2|Gop'avalli|Gopavalli
+227:2|Putakd,|Putaka,
+227:2|signifying ' Night,"are the synonyms of Haridrd|signifying "Night," are the synonymes of Haridra
+227:2|Amritd,|Amrita,
+227:2|Suryabhaktd|Suryabhakta
+227:2|Pishana-bheda|Pashana-bheda
+227:2|and -Chchhatra|and Chchhatra
+227:2|Sh&Ia|Shala
+227:2|Upa.stha,|Upastha,
+227:2|Saugandha. parnika|Saugandha-parnika
+227:2|trifoliuni.|trifolium).
+227:2|synonymesof|synonymes of
+227:2|(Nymphsea|(Nymphaea
+227:2|Slioria Robusta while|Shoria Robusta), while
+227:2|Vahuvira|Vahuvara
+227:2|Slileshmataka iCordia|Shleshmataka (Cordia
+227:2|Sepistun,'.|Sepistun).
+227:2|Mrigechchhd|Mrigechchha
+227:2|Sunandalja,|Sunandaka,
+227:2|Chhatrd|Chhatra
+227:2|K&ka-jangha (Leea hirta while|Kaka-jangha (Leea hirta), while
+227:2|Polyandrum.|Polyandrum).
+227:2|Sankliini, Sukiimari,|Sankhini, Sukumari,
+227:2|Gavkkshi,|Gavakshi,
+227:2|Colocynthus while|Colocynthus), while
+227:2|phillipinesis.|phillipinesis).
+227:2|(Gamboge" thistle,|(Gamboge thistle,
+227:2|of Nagaval (Sida Spinosa while|of Nagavala (Sida Spinosa), while
+227:2|Maiabaricum)|Malabaricum)
+227:2|Tirksha-Shailam,|Tarksha-Shailam,
+227:2|name of Kharft,|name of Khara,
+227:2|a synonym of Apamarga|a synonyme of Apamarga
+227:2|Simhdsya,|Simhasya,
+227:2|Kat-phalanv (Myrica SapidaK|Kat-phalam (Myrica Sapida).
+227:2|Pushkarara and|Pushkaram and
+227:2|Puslikaramulam|Pushkaramulam
+227:2|Calendulacea.|Calendulacea).
+227:2|Tikt&lavu|Tiktalavu
+227:2|Vulgaris-)|Vulgaris.)
+227:2|is-another|is another
+227:2|Ashvamiraka|Ashvamaraka
+227:2|EIvaluk Sindhu,|Elvaluk). Sindhu,
+227:2|potashlit.|potash (lit.
+227:2|Sarjiki|Sarjika
+227:2|Natrabhesajam|Netrabhesajam
+227:2|eye-cure) ae|eye-cure) are
+227:2|Kishisha and|Kashisha and
+227:2|Naipili,|Naipali,
+227:2|arsanict,|arsanic),
+227:2|(sulpharj|(sulphar)
+227:2|Mercury-lit:—|Mercury—lit:—
+227:2|Skulvam, and MIechcha-mukham|Shulvam, and Mlechcha-mukham
+227:2|Tamram 'copper),|Tamram (copper),
+227:2|Adrisararri|Adrisaram
+227:2|essence o" rock)|essence of rock)
+227:2|(and steel'.|(and steel).
+227:2|(honey.|(honey).
+227:2|Ska, Sitopala,|Sita, Sitopala,
+227:2|Trisugandhf.|Trisugandhi.
+227:2|Chaiurjatam.|Chaturjatam.
+227:2|Pippaliirmlam,|Pippalimulam,
+227:2|Panchakolam Bhutrilanga,|Panchakolam. Bhutrilanga,
+227:2|species Shalikl,|species Shalika.
+227:2|Panicum stalicum and|Panicum stalicum), and
+227:2|and Puti are|and Puta are
+227:2|Sativiuin).|Sativium).
+227:2|Mishakas|Mashakas
+227:2|make ona Prasriti.|make one Prasriti.
+227:2|Kansapatrab|Kansapatrah
+227:2|Bbara.|Bhara.
+227:2|double. - Valam|double. Valam
+227:2|SPLIT|Valam is another
+227:2|Turaslikakam,|Turashkakam,
+227:2|'Deodara).|Deodara).
+227:2|Granthi is Another|Granthi is another
+227:2|Mdnshi.|Manshi.
+227:2|Purain,|Puram,
+227:2|(Olibanum), And|(Olibanum), and
+227:2|and Vena are the synonyms of Saireyakahj|and Vana are the synonymes of Saireyakah
+227:2|Shobanjana Jvala. and|Shobanjana, Jvala and
+227:2|Jayi, Jayanti|Jaya, Jayanti
+227:2|Moratha" te another|Moratha is another
+227:2|Sampdka|Sampaka
+227:2|Cassia Fistula,|Cassia Fistula),
+227:2|VayastM,|Vayastha,
+227:2|Chchhinmi,|Chchhinna,
+227:2|Kirdta-tikta,|Kirata-tikta,
+227:2|Kindatiktaka|Kandatiktaka
+# 228 (pages n717-n723)
+228:1|O Kdty&yana,|O Katyayana,
+228:1|singular -dual|singular dual
+228:1|added t? the|added to the
+228:1|in Prdtipadikam,|in Pratipadikam,
+228:1|verb (Lingartha.|verb (Lingartha).
+228:1|'Am,""Au,"and "Shas"|"Am," "Au," and "Shas"
+228:1|terms ' Antara" and" Antanana."" Ta"" Bhyam,"and" Bhis"|terms "Antara" and "Antarena." "Ta," "Bhyam," and "Bhis"
+228:1|of the Tritiya' (accusative|of the Tritiya (accusative
+228:1|case). Tritiya' inflexions|case). Tritiya inflexions
+228:1|Karanam lit. instrument),|Karanam (lit. instrument),
+228:1|called its Karti (doer). "Em,"" Bhyam,"and" Bhyas"|called its Karta (doer). "Em," "Bhyam," and "Bhyas"
+228:1|delectable.,"Nangsi,"" Bhyam" and" Bhyas"|delectable. "Nangsi," "Bhyam" and "Bhyas"
+228:1|"Nas,"" Us,"and" Am"|"Nas," "Us," and "Am"
+228:1|"Unga,"" Usa,"and" Sup"|"Unga," "Usa," and "Sup"
+228:1|Adhikaranam locative case). Adhikarariam|Adhikaranam (locative case). Adhikaranam
+228:1|with" Ena,"as|with "Ena," as
+228:1|Saha(with),|Saha (with),
+228:1|prefixes" Anu,"" Pari,"" Prati"|prefixes "Anu," "Pari," "Prati"
+228:1|verb" Mana,"implying|verb "Mana," implying
+228:1|objective" inflexion.|objective inflexion.
+228:1|Svaha" Vashat"|Svaha "Vashat"
+228:1|like" for that reason,"or" for that purpose" they|like "for that reason," or "for that purpose" they
+228:1|(denoting accompaniment,|(denoting accompaniment),
+228:1|ox contingency of an, event|or contingency of an event
+228:1|with;"S.vami,"Adhipali"" Ishvara"|with "Svami," Adhipali" "Ishvara"
+228:1|locative oh possessive|locative or possessive
+228:1|with" Hetu"|with "Hetu"
+228:1|substantives used, in|substantives used in
+228:2|of Prdtipadikam,|of Pratipadikam,
+228:2|and Dhalu (root). A Dhdtu|and Dhatu (root). A Dhatu
+228:2|declined i.o ten|declined in ten
+228:2|Lakiras. "Tip, Tas"' "Anti"|Lakaras. "Tip, Tas" "Anti"
+228:2|(Lat).. Sip, Thas,. Tha|(Lat). Sip, Thas, Tha
+228:2|"Mi"" Vas"|"Mi" "Vas"
+228:2|Dhve"; and|Dhve; and
+228:2|with, "Sma.n Lang|with "Sma." Lang
+228:2|bene diction|benediction
+228:2|tense L.ring|tense Lring
+228:2|(Lit) ia used|(Lit) is used
+228:2|vice, versd.|vice versa.
+228:3|'Now I shall|Now I shall
+228:3|make Vipragram, "Sa"|make Vipragram. "Sa"
+228:3|with" Idam, "makes Veeda'm, "Su" and" Uttamam" Su,ttaroam,|with "Idam," makes Veeda'm, "Su" and "Uttamam" Suttamam.
+228:3|1's.ha, make Langa-i leesha., Mana and l'sha)$ make" Manishaya"" Ganga." and" Udakam" make" Gangodakam."|I'sha make Langaleesha, Mana and I'shaya make "Manishaya" "Ganga" and "Udakam" make "Gangodakam."
+228:3|Ishyara ma Ta|Ishvara ma Ta
+228:3|Tat.Shmashinakam.|Tat.Shmashanakam.
+228:3|Bhavara-Hikhati.|Bhavamllikhati.
+228:3|Tan and Shate|Tan and Shete
+228:3|Sat and Arojianam|Sat and Archanam
+228:4|Jnina-dasksha,|Jnana-dasksha,
+228:4|Vrdhma,|Vrahma,
+228:5|Pita iPitri),|Pita (Pitri),
+228:5|Mrigabedb,|Mrigabedh,
+228:5|K&shthatat|Kashthatat
+228:5|Vlri (wateri,|Vari (water),
+228:5|(wbrnan,|(woman),
+228:5|a re married widow Dhenu|a remarried widow), Dhenu
+228:5|Mata. (mother)|Mata (mother)
+228:5|(rainy reason Ushnik|(rainy reason), Ushnik
+228:6|Karta. (master|Karta (master
+228:6|Madhutakshd and Dirgha-p&t|Madhutaksha and Dirgha-pat
+# 229 (pages n723-n738)
+229:1|their per formers.|their performers.
+229:1|Vedic Jriteaj|Vedic rites,
+229:1|and -the acts|and the acts
+229:1|noble, parentage,|noble parentage,
+229:1|near &he preceptor|near the preceptor
+229:1|of AgniHotra|of Agnihotra
+229:1|re sidence|residence
+229:1|(Vanaprastha hermit.|(Vanaprastha hermit).
+229:1|sundry lit. not|sundry (lit. not
+229:1|social order?.|social orders.
+229:2|from the. time|from the time
+229:2|own wood both|own good both
+229:2|shall Bathe|shall bathe
+229:2|of thejday|of the day
+229:2|One Mrittika' (half|One Mrittika (half
+229:2|Half Mrittiika" in|Half Mrittiika in
+229:3|seven, 10 each|seven, to each
+229:3|orifices q( the|orifices of the
+# page n726 prints "measurs"
+229:3|purifying measure,|purifying measurs,
+229:3|viz., -external|viz., external
+229:4|A Brahman a shall|A Brahmana shall
+229:4|Yaj,us|Yajus
+229:4|lips lie shall|lips he shall
+229:4|shall '.touch|shall touch
+229:4|umbilicus;.|umbilicus;
+229:4|by oe touching|by one touching
+229:4|and Ihdra|and Indra
+229:4|alone-by|alone by
+229:4|that oa© might|that one might
+229:5|cleanse His person|cleanse his person
+229:5|Apamagar Shirisha,|Apamarga, Shirisha,
+229:5|as-tooth-brushes.|as tooth-brushes.
+229:5|the teeth',|the teeth,
+229:5|day an flight,|day and night,
+229:5|in the Ganges/'|in the Ganges."
+229:5|shall'recite|shall recite
+229:5|Dash a- Pap a- H a ra.|Dasha-Papa-Hara.
+229:5|day, vis.,|day, viz.,
+229:5|the perform-ante of his Sandhya. rite,|the performance of his Sandhya rite,
+229:5|the Horn? is|the Homa is
+229:5|(Garhapntyagnii|(Garhapatyagni)
+229:5|god, Kumdra.|god, Kumara.
+229:5|Vyaliritis,|Vyahritis,
+229:5|Tripida|Tripada
+229:6|el tne Vedta|of the Vedic
+229:6|trail scribed|transcribed
+229:6|be demoted|be devoted
+229:6|(Poshya-varga.|(Poshya-varga).
+229:6|elevated, mountains.|elevated mountains.
+229:6|connected with, the|connected with the
+229:6|(Arthas!.|(Arthas).
+229:7|There are. three|There are three
+229:7|(possessions;|(possessions)
+229:7|Kshatriya. Sre money|Kshatriya are money
+229:7|courts, arid that|courts, and that
+229:7|agriculture arid trade.|agriculture and trade.
+229:7|agriculture trade, or|agriculture, trade, or
+229:7|irripedi-ments|impediments
+229:7|in Usury|in usury
+229:7|Brahmarias|Brahmanas
+229:7|are I the|are the
+229:7|acquire Wealth|acquire wealth
+229:7|Shudt-a|Shudra
+229:7|futl-bodied|full-bodied
+229:7|(vegetables',|(vegetables),
+229:7|artic les|articles
+229:7|expiation,.|expiation.
+229:8|Kamyain|Kamyam
+229:8|Nairn ittika|Naimittika
+229:10|TV bath|A bath
+229:10|Prijapatyam|Prajapatyam
+229:10|Ma"gha|Magha
+229:10|(February,. March)|(February, March)
+229:10|moon's, wane|moon's wane
+229:10|a. man|a man
+229:10|satisfied, with|satisfied with
+229:10|his-hair|his hair
+229:11|one shall) propitiate|one shall propitiate
+229:11|water, lie shall|water, he shall
+229:11|libations, of|libations of
+229:11|water in. his|water in his
+229:12|as well: as|as well as
+229:12|to. the highest|to the highest
+229:12|of water"'|of water"
+229:12|Tarpanara.|Tarpanam.
+229:12|grand refuse,|grand refuge,
+229:12|The gad Vishnu|The god Vishnu
+229:12|runs as,.|runs as,
+229:12|systems,"or|systems," or
+229:12|that, "offerings|that, offerings
+229:12|should he waived|should be waived
+229:13|and. the feeding|and the feeding
+229:13|it beans fruit|it bears fruit
+229:14|be take) after|be taken after
+229:14|a Brahrnana|a Brahmana
+229:14|unto-ambrosia;|unto ambrosia;
+229:14|The Gftrhapatya|The Garhapatya
+229:14|a roai;|a man;
+229:14|'fire and|fire and
+# 230 (pages n738-n741)
+230:1|'Now hear me,|Now hear me,
+230:1|O Sbankara,|O Shankara,
+230:1|Acts er a man|Acts of a man
+230:1|acts are bis true|acts are his true
+230:1|a man shall-, practise|a man shall, practise
+230:1|to a man j or|to a man or
+230:1|pride delusion atid|pride delusion and
+230:1|egotistic, feelings.|egotistic feelings.
+230:1|whatsoever O Hara,|whatsoever. O Hara,
+230:1|obtain frence there|obtain; hence there
+# page n740: rich
+230:1|so the fish are|so the rich are
+# 231 (pages n741-n749)
+231:1|accumulated On the|accumulated on the
+231:1|or a flee,|or a flea,
+231:1|Ch&ndrdyanam.|Chandrayanam.
+231:1|(Sh id Ratram.)|(Shad Ratram.)
+231:1|a Chanddla shall practise|a Chandala shall practise
+231:1|with a Chanddla,|with a Chandala,
+231:2|a Chanddla, before|a Chandala, before
+231:2|the Gdyatri,|the Gayatri,
+231:2|a Chanddla or|a Chandala or
+231:2|wish. to reenter|wish to reenter
+231:2|Krichchha, Vratas and three Chandrdyanash|Krichchha Vratas and three Chandrayanas,
+231:2|holy Yashishtha.|holy Vashishtha.
+231:2|failed to. completely practise a Prdjupatyqm shall regain, her|failed to completely practise a Prajapatyam shall regain her
+231:2|by a S'udra,. similarly|by a S'udra, similarly
+231:2|regain bis purity|regain his purity
+231:2|five nights! Undefiled|five nights. Undefiled
+231:2|stream of water;.|stream of water;
+231:2|all pollution constantly|all pollution; constantly
+231:2|place it "on the|place it on the
+231:2|cleansed jhis|cleansed his
+231:2|Tapta Krichehham penance by way of expiation. No|Tapta Krichchham penance by way of expiation. No
+231:2|a Shadr&tram|a Shadratram
+231:2|dry meat one shall practise a Tapta Krichehham|dry meat one shall practise a Tapta Krichchham
+231:2|practise a Tapta Krichehham by|practise a Tapta Krichchham by
+231:2|the Gtyatri|the Gayatri
+231:2|of a Brdhmana,|of a Brahmana,
+231:3|a Brail., mana|a Brahmana
+231:3|three nigl ts only.|three nights only.
+231:3|death-unclean ness|death-uncleanness
+231:3|when Br&hmanas|when Brahmanas
+231:3|of.Agni-Hotra|of Agni-Hotra
+231:3|vowist arid a|vowist and a
+231:4|A woman ih ker menses|A woman in her menses
+231:4|or a Chanddla or|or a Chandala or
+231:4|while S'udrls|while S'udras
+231:4|A Brdhmana, a|A Brahmana, a
+231:4|jackal, of monkey|jackal, or monkey
+231:4|pitcherfuls" of water should be baled out of its bed,|pitcherfuls of water should be baled out of its bed,
+231:4|practising an" expiatory|practising an expiatory
+231:4|and majce gifts|and make gifts
+231:5|a wjnedrinker,|a wine-drinker,
+231:5|in the forest j and|in the forest; and
+231:6|for a fort night,|for a fortnight,
+231:6|three twice born orders,|three twice-born orders,
+231:6|as son as|as soon as
+231:6|is double df what|is double of what
+231:6|connection, with|connection with
+231:6|p'enance,|penance,
+231:6|water On the first)|water on the first
+231:6|Tapta-Krichchha- Vratam?|Tapta-Krichchha-Vratam.
+231:6|Vratam, Which extinguishes all sin-,|Vratam, which extinguishes all sin,
+231:7|(Pinda) On the|(Pinda) on the
+231:7|go On decreasing|go on decreasing
+231:7|till 'the day|till the day
+231:7|white ccrw,|white cow,
+231:7|proportions vis.,|proportions viz.,
+231:7|four Mishas|four Mashas
+231:7|By'performing|By performing
+# 232 (pages n749-n753)
+232:1|and S'udras;.and|and S'udras; and
+232:1|peopled by-men|peopled by men
+232:1|was an-incarnation|was an incarnation
+232:1|yellow-com plexioned|yellow-complexioned
+232:1|the-duration|the duration
+232:1|of Brdhmana and|of Brahmana and
+232:1|intellect/ (comparative|intellect (comparative
+232:1|to his. own|to his own
+232:1|to Paila;. the Sama Veda, to- Jaimini;.- the|to Paila; the Sama Veda, to Jaimini; the
+232:1|to Mahimuni. To Vaishanu payana|to Mahamuni. To Vaishampayana
+232:1|Puranas, to- Suta,|Puranas, to Suta,
+232:1|god Hari.'.|god Hari.
+232:1|the creation, of|the creation of
+232:1|(Sarga, dissolution of the universe (PratU sarga.), gen.eotbgies-of|(Sarga), dissolution of the universe (Pratisarga), geneologies of
+232:1|the canals of|the annals of
+232:1|Maha 'great)|Maha (great)
+232:1|Brabmam,|Brahmam,
+232:1|Shaivam,. Bhagavatam, Bha-vkhyairn, Naradiyam-, Skandam, Laingam,. Varahalcam,|Shaivam, Bhagavatam, Bhavishyam, Naradiyam, Skandam, Laingam, Varahakam,
+232:1|Kaurmam Matsvam,|Kaurmam, Matsyam,
+232:1|minor Puranas,.|minor Puranas,
+232:1|Sanat-kumiram, Narsinham|Sanat-kumaram, Narsinham
+232:1|narrated! by the god Kumira,|narrated by the god Kumara,
+232:1|incidents narrated! by the holy Durvsa,|incidents narrated by the holy Durvasa,
+232:1|one narrated/ by the hely Nirada,|one narrated by the holy Narada,
+232:1|Vamanam., the one Belated:|Vamanam, the one related
+232:1|M&heshvaram, the Sharn.ba.rn, the Sarvartba Sanchayam, the. one|Maheshvaram, the Shambam, the Sarvartha Sanchayam, the one
+# page n751: Puranam
+232:1|Puranas. The Puranas, the Dharma|Puranas. The Puranam, the Dharma
+232:1|Nyiya (Logic', Mimansa lExegetic ohilo.- sophy) Ayurveda i Medical Science,|Nyaya (Logic), Mimansa (Exegetic philosophy) Ayurveda (Medical Science),
+232:1|(Science. of Wealth,)|(Science of Wealth,)
+232:1|Dlianurveda,|Dhanurveda
+232:1|D,vaparam,|Dvaparam,
+232:1|the w,oil.d by|the world by
+232:1|evilrsouledj|evil-souled
+232:1|of Kali when, the god Achyu,ta|of Kali when the god Achyuta
+232:1|be '.cruel|be cruel
+232:2|of nomination or knowledge,|of illumination or knowledge),
+232:2|Nescience-)|Nescience)
+232:2|found, in men.|found in men.
+232:2|abounds in, the|abounds in the
+232:2|to he the Satyam|to be the Satyam
+232:2|mind, [intellect|mind, intellect
+232:2|Q Shaunaka,|O Shaunaka,
+232:2|The age in, which|The age in which
+232:2|greed,. discontent,|greed, discontent,
+232:2|Tamas and. Rajas sufJiep|Tamas and Rajas suffer
+232:2|of being?-;—know|of beings—know
+232:2|Kali, In the|Kali. In the
+232:2|and. abusive of one another Towns|and abusive of one another. Towns
+232:2|infested, with|infested with
+232:2|viliflers|vilifiers
+232:2|Brahrnaiiag will, care|Brahmanas will care
+232:2|gratifications, of|gratifications of
+232:2|students,- and youths, Vikshus will, contract|students and youths, Vikshus will contract
+232:2|with thrir relations, Tapsvins (ascetics) will) live|with their relations, Tapasvins (ascetics) will live
+232:2|Diminutive in, size,|Diminutive in size,
+232:2|rashly in their conduct, rnen, will walk i the|rashly in their conduct, men will walk in the
+232:2|their,- masters,|their masters,
+232:2|Tapasas, (ascetics)|Tapasas (ascetics)
+232:2|clad in, the|clad in the
+232:2|and) filthy as the Bishacha., shall renounce all, ceremonial abluT. tions|and filthy as the Pishacha, shall renounce all ceremonial ablutions
+232:2|Atifchis, and cease to. offer|Atithis, and cease to offer
+232:2|departed, manes.|departed manes.
+232:2|S'udras in, their|S'udras in their
+232:2|and, will grudge the behests, of their, lords|and will grudge the behests of their lords
+232:2|M;en under the counsel, of the unsanctimonious, heretics will fall off, from|Men under the counsel of the unsanctimonious heretics will fall off from
+232:2|of Vishnu, The only|of Vishnu. The only
+232:2|feature. in the Brahmanas of Kyiliyuga, is. the|feature in the Brahmanas of Kaliyuga, is the
+232:2|will be. able to, shake off. the fetters of r,e-birth,|will be able to shake off the fetters of re-birth,
+232:2|singing the. praise|singing the praise
+232:2|by medita-. tion, in|by meditation, in
+232:2|in the Fyapara,|in the Dvapara,
+232:2|acquired w, the Kali. Yuga|acquired in the Kali Yuga
+232:2|praise of Vishnu,.|praise of Vishnu.
+# 233 (pages n753-n754)
+233:1|Slita said|Suta said
+233:1|each Kalpa. will follow a, rainless|each Kalpa will follow a rainless
+233:1|by absorbing' all|by absorbing all
+233:1|(Pata-Jas.|(Patalas).
+233:1|will-originate from the-mouth|will originate from the mouth
+233:1|Tims sleeping|Thus sleeping
+233:1|create the-universe.|create the universe.
+233:2|Natural dissolation. of the universe (Annihilation, of Nature.)|Natural dissolation of the universe (Annihilation of Nature.)
+233:2|the G-od'Hari,|the God Hari,
+233:2|with, its|with its
+233:2|own, Self.|own Self.
+233:2|have-attained|have attained
+233:2|with tfo fierce|with the fierce
+233:2|which, bring filled|which, being filled
+233:2|complex tion|completion
+233:2|the Water,|the water,
+233:2|water,"and from|water, and from
+234:1|Suta said:-Knowing|Suta said:—Knowing
+234:1|physiological; the wise one( conversant|physiological, the wise one, conversant
+234:1|in the coarse of|in the course of
+234:1|twelve days The|twelve days. The
+234:1|water Containing sesame, which his friends orrer Unto him|water containing sesame, which his friends offer unto him
+234:1|goes to heaven-, through|goes to heaven, through
+234:1|into the Womb|into the womb
+234:1|a fo'rthy gelationous|a forthy gelationous
+234:1|in its body-, which|in its body, which
+234:1|limbs, ringers etc., are found to Sprout up|limbs, fingers etc., are found to sprout up
+234:1|From the merit of his birth|From the moment of his birth
+234:1|and 'death—these|and death—these
+234:1|stages of existence-) arid human|stages of existence, and human
+234:1|a degraded 'person,|a degraded person,
+234:1|in this life-, shall|in this life, shall
+234:1|be re-born -as a gnat|be re-born as a gnat
+234:1|cotton will be re-b rn as|cotton will be re-born as
+234:1|stealer of pig-ments|stealer of pigments
+234:1|will be re born as an eunuch|will be re-born as an eunuch
+234:1|as a Harita bird j a watervstealer will be ce-b,orn|as a Harita bird; a water-stealer will be re-born
+234:1|speaking ill,of the gods|speaking ill of the gods
+234:1|service p the gods|service of the gods
+234:1|A'lyantika|A'tyantika
+235:1|cease to exist- This|cease to exist. This
+235:2|extinguish his; Karma|extinguish his Karma
+235:2|rules of self-control'.|rules of self-control).
+235:2|two kinds' of|two kinds of
+235:2|Contentment, bins won|Contentment, bliss won
+235:2|A Tight (laghu)|A light (laghu)
+235:2|ten m&tras|ten matras
+235:2|intermediate form.,|intermediate form,
+235:2|full Franayima,|full Pranayama,
+235:2|Sagarbhit Pranavama|Sagarbha Pranayama
+235:2|upon any-definite|upon any definite
+235:2|augmented beat|augmented heat
+235:2|press his. genitals|press his genitals
+235:2|conversant with, the|conversant with the
+235:2|in Pranayima to|in Pranayama to
+235:2|eight Matris.|eight Matras.
+235:2|within (his heart|within his heart
+235:2|eye brows- These|eye brows. These
+235:2|Dharana;or points|Dharana or points
+235:2|As 6re is cast|As fire is cast
+235:2|and Makara (M;,|and Makara (M),
+235:3|light whidi is|light which is
+235:3|Tanmitra of sight|Tanmatra of sight
+235:3|Tanmitra of sound|Tanmatra of sound
+235:3|devoid of tongiift|devoid of tongue
+235:4|do under -.the influence|do under the influence
+235:4|He if. not bound|He is not bound
+235:4|of intfir-uterine|of inter-uterine
+235:4|The (purification|The purification
+235:4|by meanss of|by means of
+235:4|Dhruva by "devoutly|Dhruva by devoutly
+235:4|the purification, of heart|the purification of heart
+236:1|or; the commands|or the commands
+236:1|listening to 'discourses|listening to discourses
+236:1|(Mahi Bhagavdta-.|(Maha Bhagavata).
+236:1|is a Bhigavata.|is a Bhagavata.
+236:1|upon a Brihmana|upon a Brahmana
+236:1|or adored ' by|or adored by
+236:1|To say" I am thine"|To say "I am thine"
+236:1|to say" dread not"|to say "dread not"
+236:1|the all-peivading|the all-pervading
+236:1|called Ekintins|called Ekantins
+236:1|majr it pleasure|may a pleasure
+236:1|heart, whea I|heart, when I
+236:1|the ali-pervading|the all-pervading
+236:1|He Who has faith|He, who has faith
+236:1|service, his practised|service, has practised
+236:1|all pieties even|all pieties, even
+236:2|who is not. true|who is not true
+236:2|the full-riseri,|the full-risen,
+236:2|He, vhose|He, whose
+236:2|stand On their|stand on their
+236:2|Vaishnavaswith|Vaishnavas with
+236:2|all nfen except|all men except
+236:2|ocean of phenomena of what good|ocean of phenomena. Of what good
+236:2|(contem plates)|(contemplates)
+236:2|two ambrosia! fruits, One|two ambrosial fruits, one
+236:2|rebound'in joy|rebound in joy
+236:2|the fact that). "a Vaishnava|the fact that) "a Vaishnava
+236:2|, wlio abused|, who abused
+236:2|thinking-of him and. were|thinking of him and were
+236:2|what wonder: is|what wonder is
+236:2|who, lasted with|who, lashed with
+237:1|by all-the regions|by all the regions
+237:1|the lord, wbp,|the lord, who,
+237:1|does not bpv down|does not bow down
+237:1|Chandala ilit: eater|Chandala (lit: eater
+237:1|unto NArAyana.|unto Narayana.
+237:1|the Mantra" Salutation unto Narayana"|the Mantra "Salutation unto Narayana"
+237:1|shall da well|shall do well
+237:1|two Bounds|two sounds
+238:1|sin of Brihmanicide|sin of Brahmanicide
+238:1|hell, as ' why|hell, as 'why
+239:1|greatest ®f austerities|greatest of austerities
+239:1|contemplate MAdhava|contemplate Madhava
+239:1|is the. highest|is the highest
+239:1|contemplation of VAsudeva|contemplation of Vasudeva
+239:1|destroys tit. consumes)|destroys (lit. consumes)
+239:1|The sin, winch|The sin, which
+239:1|thousand Praniyamas|thousand Pranayamas
+239:1|is tne real phase|is the real phase
+239:1|deviates [from|deviates from
+239:1|or a Noma,|or a Homa,
+239:2|of Brihmanas,|of Brahmanas,
+239:2|of Durvdsa's|of Durvasa's
+239:2|destruction of Madhu|destructor of Madhu
+239:2|Dliarand (comprehension);|Dharana (comprehension).
+239:3|Chandala's -boiled race|Chandala's boiled race
+239:3|in bis. heart...A man. constantly|in his heart...A man constantly
+240:1|a man 'is not bound|a man is not bound
+240:1|what wondenis there|what wonder is there
+240:1|becomes art awakened|becomes an awakened
+240:1|upon Govinda it is|upon Govinda; it is
+240:1|that a man( by|that a man, by
+240:1|effulgent Vishnu Consumes|effulgent Vishnu consumes
+240:1|even bis abusers|even his abusers
+240:1|son of EJamaghosa,)|son of Damaghosa,)
+240:1|such as Brahma.,|such as Brahma,
+241:3|of all Creatures.|of all creatures.
+241:3|hard as 'thunder-bolts.|hard as thunder-bolts.
+241:3|back the 'splendour|back the splendour
+241:3|upon byahankara,|upon by Shankara,
+241:5|Suta said Having|Suta said:—Having
+241:6|The MAtrik&s, whom|The Matrikas, whom
+241:7|the Matrikisto be|the Matrikas to be
+241:7|The sol-controlled|The solf-controlled
+241:7|I meditate nipon|I meditate upon
+242:2|with fcis countenance|with his countenance
+242:3|the wine of, power|the wine of power
+242:3|eternal Vishttii,|eternal Vishnu,
+242:3|of rridrtality;|of mortality;
+242:3|who cons-, tantly|who constantly
+242:3|Vishnu, Who knows|Vishnu, who knows
+242:3|without any Substitute|without any substitute
+242:3|Vishnu, Who is without|Vishnu, who is without
+242:3|sprung from ho seed|sprung from no seed
+242:3|waves I propulsions|waves (propulsions
+242:3|He; who with|He, who with
+242:3|He, whoconstantly|He, who constantly
+242:4|The bull ensigned|The bull-ensigned
+242:4|Vishnu, iiairaied by Mahadeva, tomes by|Vishnu, narrated by Mahadeva, comes by
+242:3|who Constantly|who constantly
+242:3|constantly Contemplates|constantly contemplates
+243:2|Death nothing is rare|Death; nothing is rare
+243:2|for his benefit;|for his benefit.
+243:2|premature death-a devotee|premature death—a devotee
+243:2|god Nfarayana,|god Narayana,
+244:2|describe to roe,|describe to me,
+244:3|said:—-Hear|said:—Hear
+244:3|lotus flowers-around|lotus flowers around
+244:3|who lis on|who lies on
+244:3|discus-vi aiding|discus-wielding
+244:3|the hifhe°t joy|the highest joy
+244:3|all knowledge,. to|all knowledge, to
+244:3|Keslii and|Keshi and
+244:3|Garudaensigned|Garuda-ensigned
+244:3|the sou of Devaki|the son of Devaki
+244:3|killer of Vina,|killer of Vana,
+244:3|phen omepa|phenomena
+244:4|themystic tortoise|the mystic tortoise
+244:4|of the ascendency of|of the pendency of
+# print p772 has "dieties"
+244:4|and the deities that|and the dieties that
+244:4|and the tirahmarshis|and the Brahmarshis
+244:4|Vasu-s Rudras|Vasus, Rudras
+244:4|the Gandhaivas|the Gandharvas
+244:4|Siddhas, Pitrzs,|Siddhas, Pitris,
+244:4|implements qf sacrifice|implements of sacrifice
+244:4|anima) Jn fire|animal in fire
+244:4|region of tylaha;|region of Maha;
+244:4|Self, Q Lord.|Self, O Lord.
+244:4|secpndless|secondless
+244:4|mind comprehended not|mind comprehendeth not
+244:4|with offering! of|with offerings of
+244:4|etc. E,e graciously|etc. Be graciously
+244:4|divine worship. have not been, able|divine worship. I have not been able
+244:4|inefficiency. "Day and|inefficiency. Day and
+244:4|O lord.! do not|O lord. I do not
+244:4|delight ts in thee O lord|delight is in thee, O lord
+244:4|all desires?' Who is therein the|all desires? Who is there in the
+244:5|universal preceptor,. is|universal preceptor, is
+244:5|this hymn., thrice|this hymn, thrice
+244:5|sonless man. obtains|sonless man obtains
+244:5|gets-rid|gets rid
+244:5|obtains erudition-,|obtains erudition,
+244:5|recur to. a man|recur to a man
+244:5|religious-rites|religious rites
+244:5|propelled ao do|propelled to do
+244:5|who has. not|who has not
+244:5|who resides. in|who resides in
+244:5|comprehend in. their|comprehend in their
+244:5|is the-sole|is the sole
+244:5|offerings. to! the flowers|offerings of the flowers
+244:5|all-will h.essing|all-witnessing
+244:6|whose niind|whose mind
+244:6|all de&ireaj constantly|all desires, constantly
+244:6|pure, original) secondless|pure, original, secondless
+244:6|freed frorn|freed from
+244:6|abjuring all Company takes recourse to, Vasudeva|abjuring all company takes recourse to Vasudeva
+244:6|absolute purity the lord|absolute purity, the lord
+244:6|of the universe is freed|of the universe, is freed
+244:6|emancipated self;|emancipated self.
+243:1|birthless, undecaing,|birthless, undecaying,
+243:1|be perceived' only|be perceived only
+243:1|with the inner' sense|with the inner sense
+243:1|as th Ego|as the Ego
+243:1|manifestations of Vishnuj|manifestations of Vishnu,
+245:1|Fefeahivia said|Brahma said
+245:1|discourse oh the|discourse on the
+245:1|(as lightnings in fire; and|(as lightning), in fire, and
+245:1|bodily Strength|bodily strength
+245:1|worshipped; in a special way|worshipped in a special way
+# print p776 has no "(" before "knowledge)"
+245:1|(action,) and J11S.ua knowledge)'|(action) and Jnana knowledge)
+245:1|From tlie desire|From the desire
+245:1|sound etc.',|sound etc.,
+245:1|genitals,' belly|genitals, belly
+245:1|liien's goods,'|men's goods,
+245:1|does not look' upon|does not look upon
+245:1|lustful eyes',|lustful eyes,
+245:1|who lias controlled|who has controlled
+245:1|practice of austerities'|practice of austerities
+245:1|of the iriind,|of the mind,
+245:1|(cognition on|(cognition) on
+245:1|is called Dtiyanam|is called Dhyanam
+245:1|external wqrfd,'|external world,
+245:1|state of peifect q-uisence|state of perfect quisence
+# print p776 has "opinon"
+245:1|this is the opinion|this is the opinon
+245:1|'w'her'efrom.'|'wherefrom.'
+245:1|The state' called|The state called
+245:1|perceive the object of|perceive the objects of
+245:1|(un-impregnated.)|(unimpregnated.)
+245:1|thirty-six Matris|thirty-six Matras
+245:1|twenty-four Matr&s|twenty-four Matras
+245:1|strong attach ment|strong attachment
+245:1|practising a Prinayama|practising a Pranayama
+245:2|universe except, the|universe except the
+245:2|Knowledge! is|Knowledge is
+245:2|concentration of theind|concentration of the mind
+245:2|who, illuminated; with|who, illuminated, with
+245:2|upon Hari; those/ who|upon Hari; those, who
+246:1|one is" do acts"|one is "do acts"
+246:1|other is" renounce acts."|other is "renounce acts."
+246:1|take re-. course|take recourse
+246:1|it is dis-. embodied,|it is disembodied,
+247:1|cavity of the ' heart|cavity of the heart
+247:1|(Kshetrajna that|(Kshetrajna), that
+247:1|becomes i emancipated|becomes emancipated
+248:1|said;—O Arjuna|said:—O Arjuna
+248:1|external World,|external world,
+248:1|eternal virtue-Acquisition|eternal virtue. Acquisition
+248:1|that ' I am Brahma ' lead|that 'I am Brahma' lead
+248:2|Was A said|Vyasa said
+248:2|purify-, ing,|purifying,
+248:2|absolved ol all sin|absolved of all sin
+`;
+// END GARUDA_READ
+
+// BEGIN GARUDA_CHECK
+// A second reading against the page images where the first had too few of them, and the final sample's fixes. Format
+// as garudaRows, applied after GARUDA_READ, in the numbering GARUDA_READ leaves.
+const GARUDA_CHECK = String.raw`
+# check B: chapters 59-83
+# page n184: speck above "marks", no comma (Google OCR reads none)
+63:3|Linear marks, indicate|Linear marks indicate
+# page n184 prints "Pattiça" (c with cedilla); accent dropped by the convention
+63:3|trident or Pattiga,|trident or Pattica,
+# pages n192-n193: line-end "fore-/heads", "eye-/brows"; the book writes these hyphenated
+65:24|bent down eyebrows,|bent down eye-brows,
+65:25|crescent-shaped foreheads,|crescent-shaped fore-heads,
+65:25|triangular foreheads,|triangular fore-heads,
+# page n198: capital G
+67:1|the Fire-god,|the Fire-God,
+# page n206: the dot after "of" sits below the line, a speck
+68:12|otherwise possessed of. any|otherwise possessed of any
+# page n214 prints "or" at the line end (G reads "or")
+70:5|stained, of sandy|stained, or sandy
+# page n230 has a speck over the comma; Google leaf g229 prints a plain comma
+81:1|departed souls; fully|departed souls, fully
+# page n232 ends with a full stop
+81:7|Svamitirtham,|Svamitirtham.
+# page n235 prints "substan-/cial"
+82:6|substantial tokens|substancial tokens
+# page n234 has a full stop
+82:3|of Keekata, Misguided|of Keekata. Misguided
+# page n193: comma after "marks"; no semicolon before the dash
+65:28|long marks five|long marks, five
+65:28|understanding;—these|understanding—these
+# page n175: no comma
+59:5|fifth day of a fortnight, is|fifth day of a fortnight is
+# page n230 (and Google g229): lower-case "sanctum"
+81:1|blessed Sanctum|blessed sanctum
+# page n244 (leaf of 83:21) prints a comma after "supposed"
+83:21|is supposed to discharge|is supposed, to discharge
+# page n234: lower-case "lotus"
+82:3|several Lotus flowers|several lotus flowers
+# page n244: comma-like mark after "Bramhanas" (D G R also see a mark)
+83:25|The Bramhanas on such|The Bramhanas, on such
+# page n177: line-end "Amrita-/yoga", "Vishkumbha-/yoga"; in-line forms on the page are hyphenated (Shula-yoga, Siddhi-yogas). Judgement call.
+59:7|called Amritayoga|called Amrita-yoga
+59:7|Vishkumbhayoga lasts|Vishkumbha-yoga lasts
+# page n230: line-start "sanctuaries" has an x-height s (lower-case)
+81:1|pools and Sanctuaries|pools and sanctuaries
+# page n237: comma after "deity" (same mark shape as the comma after "Gaya" on the line above)
+83:1|lotus-eyed deity is enough|lotus-eyed deity, is enough
+# check E: chapters 178-215
+# page n565: printed "Madhvalukas" (a with accent)
+178:1|Madhvilukas|Madhvalukas
+# page n574: no comma, the mark at the line start is a speck
+181:2|trees, (lit|trees (lit
+# page n581: printed "Vataja" (a with accent)
+182:2|Vitaja|Vataja
+# page n581, n582: printed "Nidanam" (a with accent)
+182:3|Niddnam|Nidanam
+183:1|Niddnam|Nidanam
+# page n589: printed "Daha" (a with accent)
+184:5|Diha|Daha
+# page n597: printed typo "amrked"
+188:1|is marked by an excruciating headache, catarrh|is amrked by an excruciating headache, catarrh
+# page n590: printed typo "etc,."
+185:1|(Urticaria) etc.|(Urticaria) etc,.
+# page n611: lower-case "hairs"
+192:3|sparse Hairs|sparse hairs
+# page n615: printed "Matsandika" (a with circumflex)
+192:5|Matsandiki|Matsandika
+# page n614: printed "Piyalam"
+192:5|Piyilam|Piyalam
+# page n605: no comma after creaking or smashing (specks)
+191:4|a creaking, sound|a creaking sound
+191:4|as well as smashing, of|as well as smashing of
+# page n580: printed "etc,." (seen on image)
+181:11|tetanus, fever, etc.|tetanus, fever, etc,.
+# page n599: no comma after "is" (speck); fine-topped hyphenated at line end
+189:1|which is, usually found|which is usually found
+# page n602: speck read as semicolon
+189:1|Erysipelas, paralysis; stiffness|Erysipelas, paralysis, stiffness
+# page n603: lower-case "one"
+190:2|also One of|also one of
+# page n607: "Proper antidotes" only begins a printed line (no paragraph indent)
+192:2|^|
+# page n613: no semicolon after "appetising"
+192:5|are appetising; and|are appetising and
+# page n615: no comma after "retained in"
+192:5|retained in, the system|retained in the system
+# page n615/n616: lower-case "curative"
+192:5|proves Curative|proves curative
+# page n616: printed typo "parchifyiug" (turned n)
+192:5|is parchifying and Vayu generating|is parchifyiug and Vayu generating
+# pages n618-n619: printed "sugar" (no doubled s)
+193:2|of ssugar and|of sugar and
+193:3|Pathya taken with ssugar|Pathya taken with sugar
+193:3|Vasa taken with ssugar|Vasa taken with sugar
+# page n619: printed "Vasa" plant; "his life."
+193:3|a Vasi plant|a Vasa plant
+193:3|despair of his life, A|despair of his life. A
+# page n619/n620: printed "acquires"
+193:3|disease and acquire a godly|disease and acquires a godly
+# page n621: comma after Krishna
+193:4|parts of Krishna and five|parts of Krishna, and five
+# page n621: printed "Nagavala" (final a with circumflex)
+193:4|Roots of Nagavali|Roots of Nagavala
+# page n628: printed "Gamvirika" (a with accent)
+194:1|Gamviriki|Gamvirika
+# page n628: "and / and Dhanyakam" is printed twice across the line break
+194:1|Ajaji, and Dhanyakam|Ajaji, and and Dhanyakam
+# page n628: speck, not a comma
+194:1|Clarified, butter|Clarified butter
+# page n628: "Triphala" (a with accent)
+194:1|Triphald, Arishta|Triphala, Arishta
+# page n630: comma after rocksalt
+194:1|and rocksalt pasted with the expressed|and rocksalt, pasted with the expressed
+# page n630: printed "Lakshana" (final a with circumflex)
+195:1|Lakshani-juice|Lakshana-juice
+# page n635: printed "Mulakam." with a full stop
+196:3|Mulakam, Devadaru|Mulakam. Devadaru
+# page n636: printed "A'mratakam"
+196:3|A'mritakam|A'mratakam
+# page n639: printed "Shatapushpa" (a with circumflex)
+197:1|viz., Shatapushpi, Devadaru|viz., Shatapushpa, Devadaru
+# page n639: "Prasarini" (a with circumflex)
+197:1|Prasirini|Prasarini
+# page n640/n641: long-a letters read as i or A: Valaka, Patha, Devadaru, Valakam
+198:2|Musta, Vilaka, Ushira and Chandana|Musta, Valaka, Ushira and Chandana
+198:2|Shunthi, VAlakam|Shunthi, Valakam
+198:2|A decoction of Vilaka, Ushira, Pathi,|A decoction of Valaka, Ushira, Patha,
+198:2|and Devadiru|and Devadaru
+# page n643: printed "Bhallatakam" (a with circumflex)
+199:2|Bhallitakam|Bhallatakam
+# page n643: comma after "Jati flowers"
+200:1|Jati flowers Usha|Jati flowers, Usha
+# page n649: printed "Pahihi, Pahihi" (a with accent) both times
+200:3|Pihihi, Pahihi|Pahihi, Pahihi
+# page n651: a damaged R, read as K
+201:2|Om Kudram|Om Rudram
+# page n652: printed "Sugandha" (a with circumflex) here, "Sugandhi" later
+201:2|paste of Sugandhi, Haridra|paste of Sugandha, Haridra
+# page n658: printed "com-possed"
+205:1|Tilak-mark composed|Tilak-mark compossed
+# page n658: printed "auspecies"
+205:1|under the auspices|under the auspecies
+# page n663: printed "By a taking" (keep); "Sugar" capital (keep). page n664: "Indra-varuni" lower v (keep)
+# page n666: "Sahadeva" (a with circumflex)
+208:2|Vacha and Sahadevi|Vacha and Sahadeva
+# page n667: "Ashvagandha", speck only; page n668: "Loss" capital L (keep)
+# page n668: speck after Haridra, not a full stop (kept)
+# page n669: printed "Danta-Sharkara" (a with circumflex)
+209:1|Danta-Sharkari|Danta-Sharkara
+# page n670: printed "taken wite thrice" shows a broken h; kept as is
+# page n672: printed "infllammation"
+211:1|pus or inflammation|pus or infllammation
+# page n673: printed "influnces" (keep); "Vrahmadandi" (keep)
+# page n673: paragraph "O Hara, Palasha" is printed indented (already separate)
+# page n674: printed "efficacacious" (keep), "month" (keep)
+# page n676: printed "composed Kharam" (keep)
+# page n677: printed "Triphala" (a with circumflex)
+213:1|Triphali and Pippali|Triphala and Pippali
+# page n671: printed "Shravana" (a with circumflex)
+210:1|month of Shrivana|month of Shravana
+# page n647: printed "Pashana-Bhedakam" (a with circumflex)
+200:1|Pishana-Bhedakam|Pashana-Bhedakam
+# page n648: a small dot after "spots", not a comma
+200:1|the spots, with strips|the spots with strips
+# check F: chapters 216-226
+# page n684: "Vishala" (long a's)
+217:1|Vishila|Vishala
+# page n685: "Vicharchika" (final long a)
+217:1|Vicharchiki|Vicharchika
+# page n692: "Narayanaya" (long a's); the current text has an ampersand
+221:1|Nar&yanaya|Narayanaya
+# pages n695 and g704 both print a period after navel (print typo, or a comma with no tail)
+222:3|heart and navel, shining|heart and navel. shining
+# page n696: space goes before the opening quote
+222:4|Mantra" Kshaum"|Mantra "Kshaum"
+# page n698: "Tripurâ Vidyâ"; the long a came in as an apostrophe
+223:1|Tripura' Vidya|Tripura Vidya
+# page n699: "Kshetrapâlas"
+223:2|Kshetrapilas|Kshetrapalas
+# page n705: "Sânnipâtika"
+226:2|Sannipitika|Sannipatika
+# page n706: printed typo "medinm" (G and D read it too)
+226:2|through the medium of water|through the medinm of water
+# page n704/n705: "mouse-" / "coloured" broken at the line end; compound like "short-eared"
+226:1|mousecoloured|mouse-coloured
+# page n707: "Sânnipâtika"
+226:2|Sinnipatika|Sannipatika
+# page n707: lower-case s (blotted), and a speck after "decoction"
+226:2|made Saturated|made saturated
+226:2|decoction' of|decoction of
+# page n709: "Triphalá"
+226:3|Triphald|Triphala
+# check Z (lead): residue found by a pattern scan after all readings
+# page g412: "the God-/dess Parvati" (Cornell leaf damaged there)
+137:2|Goddess ParVati,|Goddess Parvati,
+# page n414: line ends "Bhanandana", next line "was Vatsapriti"
+138:1|Bhanandana wasVatsapriti.|Bhanandana was Vatsapriti.
+# page n670: "with" printed with a damaged h (check E)
+209:1|taken wite thrice|taken with thrice
+# final sample (60 verses against the page images): the defects found, fixed
+# page n119: "Vayu"
+40:16|Vaytt|Vayu
+# page n477 / g476: comma at the line end
+155:4|dyspnoea thirst|dyspnoea, thirst
+# page g131: no apostrophe (speck on n130)
+45:6|Dwara'ka|Dwaraka
+# page n503 / g502: full stop
+160:10|called Gulma:|called Gulma.
+# page 501 (DLI d516): printed "effiorescences"
+164:4|efflorescences|effiorescences
+# page n573 / g582: printed "tyne"
+180:2|converted into a type of Bhagandara|converted into a tyne of Bhagandara
+# page g627: comma
+193:2|mucous stool;|mucous stool,
+# page n763 / g772: printed "hghest"; full stop after "gods"
+236:1|the highest bliss|the hghest bliss
+236:1|god of gods, May|god of gods. May
+# page g377: no stop after "shall"; "Brahmanas"; full stop after "closed"
+117:2|shall. worship|shall worship
+117:2|Brdhmanas|Brahmanas
+117:2|closed, The Vratam|closed. The Vratam
+# page g517: comma after "symptoms"
+163:3|the symptoms which mark|the symptoms, which mark
+# page n759: "Kumbhakam"
+235:2|Kumbliakam|Kumbhakam
+# review (Fable, on the page images) and lead
+229:1|Brahrtianas|Brahmanas
+240:1|his Self a matt gets|his Self a man gets
+# page n383: "barley gruel, milk, curd or ..." ... "region of Vishnu."
+121:3|barley gruel, milky curd|barley gruel, milk, curd
+121:3|the region of Vishnu,|the region of Vishnu.
+# page n657: "haemorrhage" (ae as 205:1)
+204:1|arrests hemorrhage|arrests haemorrhage
+# page n120: "mangoe" as printed
+41:3|a mango leaf|a mangoe leaf
+# page g522: comma after "sensation"
+164:5|extremely itching sensation and which|extremely itching sensation, and which
+77:1|( Himalayas )|(Himalayas)
+# speaker lines in small capitals are written in title case (the print's own spellings kept: Bramha, Ajnavalkya, Dhanvatari, Kumar)
+199:1|THE DEITY said|The Deity said
+247:1|THE GOD said|The God said
+248:1|THE GOD said|The God said
+244:3|Brahma' said|Brahma said
+# verse-final commas at 2:9, 46:1, 139:9 are printed (n26, n132, n422); 151:1 ends with a stop (n466); 46:1 "viz." (n132)
+151:1|hiccough and dyspnoea,|hiccough and dyspnoea.
+46:1|etc, viz, Apa|etc, viz. Apa
+`;
+// END GARUDA_CHECK
+
+// BEGIN GARUDA_SWEEP
+// After review: every word not in the word lists, every rare spelling of a name, every ae/oe word, and every place the
+// other OCRs still read differently, settled on the page images; plus a second line-by-line image reading of the
+// chapters the CHECK pass had not covered. Format as garudaRows, applied last, in the numbering GARUDA_CHECK leaves.
+const GARUDA_SWEEP = String.raw`
+# sweep A: chapters 1-58
+# n30: "Om, Um,"
+2:19|Om, Urn,|Om, Um,
+# n30: italic "Bhagavan.*"
+3:1|Bkagavan|Bhagavan
+# n46: Meditating "I am Vishnu"
+8:3|Meditating" I am|Meditating "I am
+# n55: "Vishalaksha" followed by a footnote dagger
+13:3|Vishalakshat do|Vishalaksha do
+# n57: "(Japa)"
+15:2|recitation Japa)|recitation (Japa)
+# n67: "Dharaka" followed by a footnote dagger
+15:13|Dharakat and|Dharaka and
+# n76: meditated "I am Garuda" / say "Destroy poison, &c."
+19:11|meditated" I am|meditated "I am
+19:11|say" Destroy|say "Destroy
+# n86 and g82: "maternal grand-fathers." and "Ham," (broken m), not "Hanj"
+23:5|maternal grand-fathers;|maternal grand-fathers.
+23:5|Hanj,|Ham,
+# n87 and g83: no semicolon after "Vagvishudhaya" (line end)
+23:6|Vagvishudhaya;|Vagvishudhaya
+# n89: with the mantram "Hram, Hrum, Sas."
+23:7|mantram" Hram|mantram "Hram
+# n94: Having meditated "I am Vishnu"
+31:7|meditated" I am|meditated "I am
+# n98: with the mantram "Am, Kshroum, Ram"
+32:6|mantram" Am|mantram "Am
+# n99: "Om, um, salutation"
+32:6|Om, urn,|Om, um,
+# n109: "water of Kuca blades" (c with cedilla; no accents kept, as 6:1)
+36:1|Kuga blades|Kuca blades
+# n92: "Om, shram, salutation unto the heart"
+30:7|Om, sham, salutation|Om, shram, salutation
+# n123: "that of wool" (the mark after "of" is a speck)
+43:2|that of' wool|that of wool
+# n128: "I shall / describe" (comma is a speck at the line start)
+45:1|I shall, describe|I shall describe
+# n129: "a small ring-like mark, is of"
+45:5|small ring-like mark is|small ring-like mark, is
+# n149: "becomes a house-/holder"; the page's word is house-holder
+49:3|becomes a householder in two ways|becomes a house-holder in two ways
+# n126: the space after the opening quote is only typesetting
+43:8|say] " For|say] "For
+# n132: "north-/west corners" (line-end hyphen of a hyphenated word)
+46:1|and northwest corners|and north-west corners
+# n133: "store-/room" (line-end hyphen)
+46:3|storeroom|store-room
+# n138: "octagon-/shaped"
+47:6|octagonshaped|octagon-shaped
+# n142: "north-/west quarter"
+48:2|northwest quarter|north-west quarter
+# n146: "from which" (lower-case w)
+48:5|from Which|from which
+# n55: "O Janarddana" (a-circumflex read as i; accents dropped)
+13:3|Janirddana|Janarddana
+# n72 and g73: "sweet-speeched" (first e partly blotted on both scans)
+18:2|sweet-speched|sweet-speeched
+# n92-n93: "pre-/ceptors", line-end hyphen; same word unhyphenated elsewhere in the print
+30:7|pre-ceptors|preceptors
+# n147: "&c., should"
+49:1|&c, should|&c., should
+# n151: "pure water" (blot over the w, not a capital)
+50:1|pure Water|pure water
+# n161: "or the kine, one should"
+52:1|the kine one should|the kine, one should
+# n145: "an auxilliary to them" (print spelling)
+48:6|an auxiliary to them|an auxilliary to them
+# sweep B: chapters 59-125
+# n196 (and Google g195): P of "Prarthiva" blotted in the print, read as B by OCR
+66:4|Brarthiva|Prarthiva
+# n252: "serpents, birds, or other"
+85:1|birds or other|birds, or other
+# n258-n259 line break "law-/giver"; elsewhere "law-giver"
+87:3|or lawgiver of|or law-giver of
+# n260: "paramount soverign"
+87:5|paramount sovereign|paramount soverign
+# n267: after "regions" only a broken comma, no upper dot
+88:7|lower regions; as|lower regions, as
+# n267: "fathers'" then a speck, no comma
+89:1|fathers', spirits|fathers' spirits
+# n268: "wished-for, boon"
+89:3|wished-for boon|wished-for, boon
+# n269: "forest-/dwellers"
+89:6|forest dwellers|forest-dwellers
+# n272: comma with a speck above, not a semicolon
+89:8|revered by the gods;|revered by the gods,
+# n273: "obeisancce to Prajapati" (print typo)
+89:12|obeisance to Prajapati|obeisancce to Prajapati
+# n279: "Now tell me, Rudra, / whatever"
+91:2|me, Rudra whatever|me, Rudra, whatever
+# n280: "reflection of that", speck only
+92:5|the reflection, of that|the reflection of that
+# n283: indented "In the day" after a short line
+94:2|SPLIT|In the day, and at morning
+# n285: "consecreted"
+94:7|consecrated Kusha|consecreted Kusha
+# n286: lower-case "sacred"
+94:11|the Sacred Mounji|the sacred Mounji
+# n287: "having had" (speck only)
+95:1|having, had|having had
+# n294: "the boys and infants" (specks, no comma)
+96:8|the boys, and infants|the boys and infants
+# n295: "(Bharavahi-Riti)"
+96:11|Bharavabi-Riti|Bharavahi-Riti
+# n301: "a laddle"
+97:1|a laddie,|a laddle,
+# n312: line break "Kush-/manda" (Kushmanda in chapter 105)
+100:2|Kush-manda|Kushmanda
+# n375: "the votary shall fast"
+116:1|the Votary shall fast|the votary shall fast
+# n375: "and opulence" lower case
+116:1|wealth and Opulence|wealth and opulence
+# n377: "A's'vina" at line end, no stop before "the god"
+117:1|A's'vina. the god|A's'vina the god
+# n379: "powders of freed barley corns"
+118:1|powders of fried barley|powders of freed barley
+# sweep C: chapters 126-150
+# n398: "Dhritarashtra"
+129:2|Dliritarashtra|Dhritarashtra
+# n397: "S'ridhara;" and"
+129:1|S'ridhara;"and|S'ridhara;" and
+# n399: colon and dash before the mantra
+130:1|reads as follows: "Om|reads as follows:—"Om
+# n400: "Bhadra", "Brahmanas"
+130:2|Bliadra|Bhadra
+130:2|Bralunanas|Brahmanas
+# n406: period after Ayodhya
+132:3|at Ayodhya, Kaushika|at Ayodhya. Kaushika
+# n407: "Vasat," (t broken)
+133:2|Svaha, Vasa, Hum|Svaha, Vasat, Hum
+# n410: the mark after S'ravana is the macron, not an apostrophe
+136:2|S'ravana', is called|S'ravana, is called
+# n412: "Pushya"
+137:1|Pusliya|Pushya
+# n412: lowercase "worshipped"
+137:2|As'vis should be Worshipped|As'vis should be worshipped
+# n417: printed with a comma, "Sudars,ana" (print typo, kept)
+138:4|Sudars'ana. Sudars'ana begat|Sudars'ana. Sudars,ana begat
+# n430: "in the world" (lowercase)
+141:5|been in the World|been in the world
+# n434: "by Rama,"
+143:2|by RSma,|by Rama,
+# n439: printed "Krishna,s" (print typo, kept)
+145:1|Krishna's espousing|Krishna,s espousing
+# n442: "seathing"
+145:6|in the scathing sea|in the seathing sea
+# n445: "usually" lowercase
+146:2|which is Usually detected|which is usually detected
+# n445: "night-/keeping" hyphenated at line end
+146:2|night keeping|night-keeping
+# n445: "bodily Vayu, which"
+146:2|bodily Vayuy which|bodily Vayu, which
+# n451: "organic Vayu"
+147:6|organic VSyu|organic Vayu
+# n451: "sporadic.*" (period before the footnote mark)
+147:4|Epidemic or sporadic|Epidemic or sporadic.
+# n452: "unattented with" (print typo; "attended" reversed the sense)
+147:7|fever attended with|fever unattented with
+# n452: "Chaitra)*" has no period after the mark
+147:6|and Chaitra). Hence|and Chaitra) Hence
+# n455: printed "succcessive"
+147:8|the successive fundamental|the succcessive fundamental
+# n456: oe ligature
+147:9|dyspncea|dyspnoea
+# n456: "(blood). viz.,"
+147:9|(blood), viz.,|(blood). viz.,
+# n441: printed "ot" (print typo)
+145:6|preceptor of the race|preceptor ot the race
+# n458: ligature "AEtiology"
+148:1|on the Etiology|on the Aetiology
+# n459: printed "passages. such" (print typo)
+148:1|downward passages, such as the anus|downward passages. such as the anus
+# n461: "throat, and a non-relish"
+149:1|in the throat and a non-relish|in the throat, and a non-relish
+# n462 and g461: "spitting, or"
+149:3|while spitting; or|while spitting, or
+# n462 and g461: "dyspnoea, and" (no hyphen)
+149:3|dyspnoea-, and|dyspnoea, and
+# n463 and g462: "distempers, if"
+149:4|distempers if|distempers, if
+# n463: ligature "AEtiology"
+149:4|ends the Etiology|ends the Aetiology
+# sweep D: chapters 151-177
+# n469 (printed 448) and Google g468: "extremities / dysentery, blood-spitting" (no comma after extremities)
+152:3|extremities, dysentery; blood|extremities dysentery, blood
+# n473 (452): print "is fouud to result" (turned n)
+154:1|is found to result|is fouud to result
+# n482 (461): "eyes and face of / of the patient" (doubled word in print)
+156:6|face of the patient|face of of the patient
+# n482 (461): "suppuration of the growths," (dot after suppuration is a speck)
+156:6|suppuration, of the growths|suppuration of the growths
+# n482 (461): "secrete a thick" (checked, no row). n483 (462): print "drawiug pain"
+156:6|drawing pain|drawiug pain
+# n483 (462): "feebler every / day", two words, no hyphen
+156:6|feebler everyday|feebler every day
+# n485 (464): "Polypi, which are found"
+156:6|Polype which are found|Polypi, which are found
+# n485 (464): "(condylomatous growths)"
+156:6|condylomatotls|condylomatous
+# n486 (465): "day-sleep," with comma at line end
+157:1|day-sleep keeping|day-sleep, keeping
+# n487 (466): "epiliptic fits"
+157:3|dyspepsia fever, epileptic|dyspepsia fever, epiliptic
+# n488 (467): "Kaphaja- / type" (hyphenated compound, as elsewhere)
+157:4|the Kaphajatype|the Kaphaja-type
+# n488 (467): no period after "charged with mucous"
+157:4|charged with mucous. All|charged with mucous All
+# n488 (467): "Sannipatika- / type"
+157:4|Sannipatikatype|Sannipatika-type
+# n489 (468): "on the AE-ligature tiology"
+158:1|the (Etiology|the Aetiology
+# n490 (469): no period after "difficulty"
+158:2|and difficulty. A long|and difficulty A long
+# n490 (469): "usually become, small,"
+158:2|usually become small|usually become, small
+# n493 (472): "Ushna Vata"
+158:7|Ushna Vaja|Ushna Vata
+# n494 (473): print "distessing symptoms"
+159:5|are the distressing symptoms, which are found to supervene|are the distessing symptoms, which are found to supervene
+# n495 (474): print "a case of Maha due to the action of the deranged Pittam"
+159:5|Meha due to the action of the deranged Pittam|Maha due to the action of the deranged Pittam
+# n502 (481): "an itiching sensation"
+160:6|with an itching sensation|with an itiching sensation
+# n505 (484) and Google g504: "in the mamme" (no ligature, one e)
+160:14|in the mammae|in the mamme
+# n508 (487): "defication"
+161:2|towards defecation|towards defication
+# n508 (487): OE ligature, "Oedematous"
+161:2|(Edematous swelling|Oedematous swelling
+161:4|edematous swelling|oedematous swelling
+# n509 (488): "Tridoshaja"
+161:4|Tridoskaja|Tridoshaja
+# n509 (488): "found to appaer"
+161:7|found to appear|found to appaer
+# n510 (489): "Parisravyo-/dara" (line-end hyphen)
+161:9|Parisravyojdara|Parisravyodara
+# n511 (490): "for food. are" (period in print)
+161:9|for food, are|for food. are
+# n511 (490): oe ligature, "oedamatous"
+161:9|cedamatous|oedamatous
+# n513 (492): "dyspnoea. earache" (period in print)
+162:2|attended with dyspnoea, earache|attended with dyspnoea. earache
+# n514 (493) and g513: "limbs and crgans" (print typo), "in this disease. gives" (period in print)
+162:6|limbs and organs|limbs and crgans
+162:6|in this disease, gives rise|in this disease. gives rise
+# n515 (494): oe ligature
+162:7|leucorrhcea|leucorrhoea
+# g520 (499): "sinful acts or Karma, are sent"
+164:1|or Karma are sent|or Karma, are sent
+# g520 (499): "the absence, or / discharge, of"
+164:1|the absence or discharge,|the absence, or discharge,
+# g523 (503): "Kush- / tham" is a line-end hyphen
+164:7|as Kush tham|as Kushtham
+# n516 (505): "affections (Kushtham)" (opening bracket faint but present)
+165:2|affections Kushtham)|affections (Kushtham)
+# n518 (507): "(AE-ligature tiology)"
+166:2|Nidanam (Etiology)|Nidanam (Aetiology)
+# n519 (508): "at other times."
+166:5|troubles at other time.|troubles at other times.
+# n525 (514): "hemicrania, epileptic, fits, vertigo" (stray print comma)
+167:5|hemicrania, epileptic fits|hemicrania, epileptic, fits
+# n528 (517): "action of the deranged Vayu" (Dalana)
+168:3|deranged Viyu|deranged Vayu
+# n530 (519): "is called Talvarvuda" and "Talupupputa" (a with circumflex)
+168:5|Tilvarvuda|Talvarvuda
+168:5|Tilupupputa|Talupupputa
+# n531 (520): print "oesophagns" (turned u)
+168:6|oesophagus|oesophagns
+# n534 (523): print "the eflects of blows" (fl for ff)
+169:2|the effect of blows|the eflects of blows
+# n539 (528): "blood-shot"
+170:3|bloodshot aspect|blood-shot aspect
+# n543 (532): "to destroy the eye-sight" (lowercase)
+171:3|to Destroy the eye-sight|to destroy the eye-sight
+# n544 (533): print "with tbe blood"
+171:4|with the blood which is the purified|with tbe blood which is the purified
+# n547 (536) and g556: print "gradully"
+171:6|gradually tend to affect|gradully tend to affect
+# n535 (524): "about the lobulus through the eflect of forcibly drawing"
+169:4|lobulus through the effect|lobulus through the eflect
+# n537 (526): "is called Nasasrava"
+170:1|Nasisrava|Nasasrava
+# n539 (528): "(Rakta- / Pratis'yaya", compound with hyphen
+170:3|(Rakta Pratis'yaya according|(Rakta-Pratis'yaya according
+# n550 (539) and Google g559: "of his / ostrils" (the n is missing in the print)
+172:1|escaping out of his nostrils. The disease|escaping out of his ostrils. The disease
+# n552 (541): "Weakness, vertigo. epileptic fits" (period in print)
+173:1|Weakness, vertigo, epileptic fits|Weakness, vertigo. epileptic fits
+# n553 (542): "Lohita-Kshaya"
+173:3|Lohita-Kshayi|Lohita-Kshaya
+# n554 (543): "Suchi-Vaktra"
+173:3|Suchi-Vaktri|Suchi-Vaktra
+# n552 (541): oe ligature throughout
+173:1|(leucorrhcea) due|(leucorrhoea) due
+173:1|Pittaja type of leucorrhcea|Pittaja type of leucorrhoea
+173:1|Vataja type of leucorrhcea|Vataja type of leucorrhoea
+173:1|Sannipatika type of leucorrhcea|Sannipatika type of leucorrhoea
+173:1|form of leucorrhcea|form of leucorrhoea
+173:1|A case of leucorrhcea|A case of leucorrhoea
+# n553 (542): oe ligature
+173:3|dysmenorrhcea|dysmenorrhoea
+# n563 (552): "Sparsha-hani" (a with circumflex)
+177:2|Sparsha-hini|Sparsha-hani
+# sweep E: chapters 178-226
+# n571: "Avapatika" (a with circumflex in print)
+179:1|called Avapitika|called Avapatika
+# n573 and g582: the p has lost its descender (looks "tyne"); broken type, not a typo
+# n618: "Katuka" (accented a in print)
+193:2|Triphala, Katuki and|Triphala, Katuka and
+# n629, n630: oe ligature in all four
+194:1|attack of leucorrhcea|attack of leucorrhoea
+194:1|type of leucorrhcea|type of leucorrhoea
+194:1|cures all forms of leucorrhcea|cures all forms of leucorrhoea
+194:1|conquer all forms of leucorrhcea|conquer all forms of leucorrhoea
+# n631: "Ashvagandha" (circumflex a in print)
+195:1|with Ashvagandhi and|with Ashvagandha and
+# n644: "O Shankara,"
+200:1|O Sliankara,|O Shankara,
+# n670: print typo "wite" (h missing), all OCRs agree
+209:1|taken with thrice|taken wite thrice
+# sweep F: chapters 227-248
+# n710 line break "(Mesua-/ferrea)": keep the hyphen
+227:1|(Mesuaferrea)|(Mesua-ferrea)
+# n711 line break "(Santalam-/albam)"
+227:2|(Santalamalbam)|(Santalam-albam)
+# n712 page: "Sarja (Indian Saltree" (bracket and t)
+227:2|Sarja Indian Sallree|Sarja (Indian Saltree
+# n714 "Shikhi-kanthabham"
+227:2|Shikhi-kanth&bham|Shikhi-kanthabham
+# n715 full stop after Mrittika
+227:2|Saurashtra Mrittika, Makshikam|Saurashtra Mrittika. Makshikam
+# n717: "case,)" (comma shape, not semicolon)
+228:1|(Dative case;)|(Dative case,)
+# n719: "predominence" as printed
+228:1|the predominance of|the predominence of
+# n723: commas after "law" and "knowledge", full stop after "conduct"; printed stop after "charity"
+229:1|scriptural law shall|scriptural law, shall
+229:1|knowledge performances|knowledge, performances
+229:1|good conduct The body|good conduct. The body
+229:1|and charity, are the cardinal|and charity. are the cardinal
+# n726: no quote mark after Mrittika
+229:3|Mrittika" (clay)|Mrittika (clay)
+# n737: "A'ditya" with apostrophe
+229:14|and Aditya (the sun)|and A'ditya (the sun)
+# n739: "Dakshinas"
+230:1|proper Dakshinis|proper Dakshinas
+# n741: print reads "flee"
+231:1|hair or a flea|hair or a flee
+# n747: "a stealer of gold" (blotted "of")
+231:5|a stealer gold|a stealer of gold
+# n748: capitals O are only the print's broken face, lower case
+231:6|cow, Or a bone|cow, or a bone
+231:6|skin, One shall|skin, one shall
+# n748: "Javakam"
+231:6|on Jivakam|on Javakam
+# n748: print reads "as son as"
+231:6|pure as soon as|pure as son as
+# n749: "lotus-sprung"
+232:1|the lotus sprung deity|the lotus-sprung deity
+# n750: "Markandeyam"
+232:1|Markandyam|Markandeyam
+# n750: "Brahma-Vaivartam," comma, no space
+232:1|Brahma- Vaivartam Kaurmam|Brahma-Vaivartam, Kaurmam
+# n751: no apostrophe
+232:1|represented' by|represented by
+# n752: "grief, delusion"
+232:2|grief delusion|grief, delusion
+# n752: print "Tapsvins"
+232:2|Tapasvins|Tapsvins
+# n752: "Pishachas"
+232:2|as the Pishacha,|as the Pishachas,
+# n756: "pig-ments" hyphenated mid-line
+234:1|of pigments or vegetables|of pig-ments or vegetables
+# n757: quote spacing
+235:1|of" me" and" mine" are|of "me" and "mine" are
+# n753: no closing parenthesis after "Patalas"
+233:1|(Patalas). Clouds|(Patalas. Clouds
+# n753: print reads "drought"
+233:2|a period of draught|a period of drought
+# n765: print reads "occean"
+236:2|this ocean of phenomena|this occean of phenomena
+# n765: comma after "death"
+236:2|the lord of death seeing|the lord of death, seeing
+# n766: "all-the" hyphen printed
+237:1|by all the regions|by all-the regions
+# n769: double quote before "why"
+238:1|as 'why have|as "why have
+# n771: print reads "comtemplation"
+239:1|divine comteniplation|divine comtemplation
+# n772: full stop before "A man"
+239:3|in his heart...A man|in his heart. A man
+# n776: "Brahmas" (printed Brahma with accent)
+241:4|thousands of Brahmis|thousands of Brahmas
+# n777: "Matrikas"
+241:7|the Mitrikis|the Matrikas
+# n766-n767: "over-/come" split across pages
+236:2|shall over come death|shall overcome death
+# n781: "by Narada first related"
+244:1|by ftarada first|by Narada first
+# n782: "Kshatriya" (broken s)
+244:3|the Khatriya race|the Kshatriya race
+# n785: comma after "endless"
+244:6|the endless originless|the endless, originless
+# n787: speck after "of", not a full stop
+245:1|quality of. Tamas|quality of Tamas
+# lead: second sample (seed 2312) defects, and a long-a check (the OCR read printed a-circumflex as i), on the page images
+# n529 / g538: "actionof" printed run together
+168:4|due to the action of the deranged Kaphah the tongue|due to the actionof the deranged Kaphah the tongue
+# g557: comma at the line end
+171:7|hard pustules of|hard pustules, of
+# n111: "Chamunda"
+38:2|Chamundi|Chamunda
+# n219: "Padma-/raga" at a line end; the book prints "Padmaraga"
+71:9|Padma-raga|Padmaraga
+# n425: "Sushanti"
+140:3|Sushinti|Sushanti
+# n274: small capitals
+89:14|The FATHERS replied|The Fathers replied
+# n530: printed "tbrough"
+168:5|present through the|present tbrough the
+# n773: worn comma
+240:1|purity and the gate|purity, and the gate
+# n663 "Vishnukranta"; n689 "Chanura"; n713 "Ashvattha"; n725 "Nivara"; n549 "Ardhavabhedaka"; n543 "Ajakajatam"
+207:1|Vishnukrinta|Vishnukranta
+219:1|Chinura|Chanura
+227:2|Ashvatthi|Ashvattha
+229:1|Nivira|Nivara
+172:1|Ardhivabhedaka|Ardhavabhedaka
+171:3|Ajakajitam|Ajakajatam
+# chapter openings printed in small capitals, written in normal case
+1:1|I SALUTE|I salute
+11:1|I WILL|I will
+172:1|HEAR me|Hear me
+173:1|HEAR me|Hear me
+176:1|NOW hear|Now hear
+# long-a check
+# page n377 (Google g376 reads "Ashada" plainly; Cornell shows a damaged accented a, not an i)
+117:1|month of Ashida|month of Ashada
+`;
+// END GARUDA_SWEEP
+
+// BEGIN GARUDA_FINAL
+// A last reading of every page in narrow bands, word by word and mark by mark (commas and stops, print typos kept as
+// printed, line-end hyphens, small capitals, long a read as i or d). Format as garudaRows, applied last, in the
+// numbering GARUDA_SWEEP leaves.
+const GARUDA_FINAL = String.raw`
+# final 1: chapters 1-45
+# leaf 22: clean
+# leaf 23: clean
+# leaf 24 (and g25): printed "Anasua." (no y)
+1:3|from Anasuya.|from Anasua.
+# leaf 25: clean
+# leaf 26: printed "Vipras,what" (no space)
+2:4|Vipras, what|Vipras,what
+# leaf 27: "non-/existent" at line end; the book prints "non-existent" mid-line a few lines up
+2:11|existent and nonexistent|existent and non-existent
+# leaves 28-29: clean
+# leaves 30-31: clean
+# leaves 32-33: clean
+# leaf 34: opening quote set close to Save
+4:6|said ' Save|said 'Save
+# leaf 35: clean
+# leaves 36-37: clean
+# leaves 38-39: clean
+# leaves 40-41: clean
+# leaves 42-43: clean
+# leaf 44 (and g45): printed "adored wlth mantrams" with no comma at the line end
+7:9|adored with mantrams,|adored wlth mantrams
+# leaf 45: clean
+# leaves 46-47: clean (n47 prints 'Mandal a' with a wide gap; left as Mandala, see report)
+# leaves 48-49: clean
+# leaves 50-51: clean
+# leaf 52: clean
+# leaf 53: "first-/born" at line end; the book prints "first-born" mid-line on n62
+12:11|the firstborn.|the first-born.
+# leaf 54: "foot-/steps" at line end; the book prints "foot-steps" mid-line on n38 (6:3)
+12:14|(three footsteps)|(three foot-steps)
+# leaf 55: clean
+# leaves 56-57: clean
+# leaves 58-59: clean
+# leaves 60-61: clean
+# leaves 62-63: clean
+# leaf 64: clean
+# leaf 65 (and g66): no comma after "car" (the mark under r is a speck on Cornell; Google clean)
+15:13|stationed on a car, and|stationed on a car and
+# leaf 66 (and g67): no comma after "stationed in a body" (Google shows a stop-like speck; Cornell bare); left as printed without comma
+15:13|stationed in a body, and the organizer|stationed in a body and the organizer
+# leaf 67: clean (stop after "dream itself" not inked in either scan; kept)
+# leaf 68: print typo "dkyana" (italic), kept as printed
+16:2|Hari's dhyana,|Hari's dkyana,
+# leaf 69: clean
+# leaves 70-71: clean
+# leaf 72: clean
+# leaf 73: "one's" ends the line with no hyphen, "self" starts the next
+18:3|bringing one's-self|bringing one's self
+# leaves 74-75: clean
+# leaves 76-77: clean
+# leaves 78-79: clean
+# leaves 80-81: clean
+# leaf 82: comma after "Hrim" at the line end
+23:7|Hram, Hrim Sas,|Hram, Hrim, Sas,
+# leaf 83: clean
+# leaf 84: clean
+# leaf 85: clean
+# leaf 86: stop after "Kuvjikayai" before the footnote mark
+26:4|unto Kuvjikayai Hrum,|unto Kuvjikayai. Hrum,
+# leaf 87: clean (Haim, Im: Cornell speck over the comma, Google plain comma)
+# leaves 88-89: clean
+# leaves 90-91: clean
+# leaves 92-93: clean
+# leaf 94: clean
+# leaf 95: comma after Om before "salutation unto Ishana"
+31:8|Om salutation unto Ishana|Om, salutation unto Ishana
+# leaf 96: clean
+# leaf 97 (and g98): comma after Vasudeva
+31:12|unto Vasudeva the author|unto Vasudeva, the author
+# leaf 98 (and g99): no comma after "this" (Cornell speck only)
+32:2|listen to this, most|listen to this most
+# leaf 99: comma after Om before "salutation unto Ananta"
+32:7|tortoise. Om salutation unto Ananta.|tortoise. Om, salutation unto Ananta.
+# leaf 100: clean
+# leaves 101-102: clean
+# leaf 103: lower-case "universe"
+33:4|protector of the Universe and|protector of the universe and
+# leaf 104: a worn comma at the baseline after "Lam" (Google lacks this page; doubt noted)
+34:8|Ram, Lam he should|Ram, Lam, he should
+# leaves 105-106: clean
+# leaves 107-108: clean
+# leaf 109: clean
+# leaf 110: lower-case "verse"
+36:1|saintly author and Verse one|saintly author and verse one
+# leaf 111: clean
+# leaf 112 (and g113): no comma after "having" (Cornell speck only)
+38:2|O thou having, thy body|O thou having thy body
+# leaves 113-114: clean
+# leaves 115-116: clean
+# leaf 117 (and g118): comma after Hari
+40:6|O Hari with water|O Hari, with water
+# leaf 118: comma after Om at the line end
+40:12|Pratistha. Om Ham,|Pratistha. Om, Ham,
+# leaves 119-120: clean
+# leaves 121-122: clean (n122 'gods, O' worn: comma on Google, kept)
+# leaves 123-124: clean
+# leaves 125-126: clean
+# leaves 127-128: clean
+# leaves 129-130: clean
+# leaf 131 (to the end of chapter 45): clean
+# final 2: chapters 46-81
+# n136: no mark after "which" (Cornell speck only; Google g137 clean)
+47:6|which, should|which should
+# n138: "temple to him," comma printed
+47:7|temple to him attains|temple to him, attains
+# n149: "three-/fold" at line end; book prints "three-fold" (next line)
+49:4|also threefold—Bhoutika|also three-fold—Bhoutika
+# n159: "Dharma-/raja" broken at line end; book prints "Dharmaraja" mid-line (n162)
+51:2|Dharma-raja|Dharmaraja
+# n171: stop after "Kartika" (Google g170 too)
+58:2|month of Kartika, Angsu|month of Kartika. Angsu
+# n178: comma after "fifteen years" (worn but present)
+60:1|fifteen years that|fifteen years, that
+# n182: "two-/fold" at line end; book prints "two-fold" mid-line (49:2, 49:4)
+62:1|with twofold|with two-fold
+# n184: comma after "Those" at line end
+63:3|kings. Those who have|kings. Those, who have
+# n186 + Google g185: a stop (not a comma) after "(Palmistry)", lowercase "by" follows; print typo kept
+65:1|(Palmistry), by|(Palmistry). by
+# n195: "fore-/finger" at line end; book prints "fore-finger" mid-line (same page, 65:29)
+65:30|than the forefinger|than the fore-finger
+# n200 + Google g199: no comma after "undertaking" (Cornell speck only)
+67:5|for undertaking, all|for undertaking all
+# n214 + Google g213: printed with a space, "bright ness"; print typo kept
+70:3|regards brightness, hardness|regards bright ness, hardness
+# n217 + Google g216: no comma after "emeralds"
+71:2|emeralds, with his|emeralds with his
+# n217 + Google g216: comma after "fire-fly"
+71:3|fire-fly should|fire-fly, should
+# n222 + Google g221: printed with a space, "purifica tion"; print typo kept (as 70:3 "bright ness")
+73:5|and purification and|and purifica tion and
+# n226 + Google g225: printed with no space, "life.The"; print typo kept
+76:3|in life. The wild|in life.The wild
+# final 3: chapters 82-105
+# n246: page shows colon "said :—"
+84:1|Brahma said;—|Brahma said:—
+# n247: "Brahma-/tirthakam" broken at line end; the book prints Brahma-tirtham with a hyphen mid-line (81, 83:9, 84:4)
+84:4|Brahmatirthakam|Brahma-tirthakam
+# n254: stray speck after "forest" at line end, not a quote
+86:1|strip of forest' which|strip of forest which
+# n256: "Vala-/bhadra" broken at line end; 86:4 prints Valabhadra mid-line
+86:3|Vala-bhadra|Valabhadra
+# n260: comma after Lekhas at line end (zoomed)
+87:6|the Lekhas and|the Lekhas, and
+# n270: "the lord of the celestials" lower-case c
+89:7|lord of the Celestials|lord of the celestials
+# n277: Google scan shows "etc.," (stop worn on Cornell)
+91:1|Svayambhuvas, etc, observe|Svayambhuvas, etc., observe
+# n279: "Said the god Hari" lower-case g
+92:2|Said the God Hari|Said the god Hari
+# n281: both Cornell and Google g280 print a stop after Shatatapa (print slip, kept like "Vrihaspati. Goutama")
+93:3|Shatatapa, Parashara|Shatatapa. Parashara
+# n307 (and g306): no comma after "after" (zoomed both scans)
+99:5|Then after, having|Then after having
+# n310: no comma after "erudition", only a speck (zoomed); Google OCR also reads "erudition and"
+99:12|erudition, and sovereignity|erudition and sovereignity
+# n322: comma after "ass" (zoomed)
+105:8|or an ass or a goat|or an ass, or a goat
+# n324: "stand-/in water", a syllable lost at a line break: written "standing", as 205:1 "constipation" (lead)
+105:9|stand-in water|standing water
+# n324: "The sin of / defiling" (word "of" at line end dropped)
+105:9|The sin defiling|The sin of defiling
+# final 4: chapters 106-138
+# leaves n326-n328 read: no rows
+# leaves n329-n336 read: no rows
+# n337 (zoomed): wrong ligatures printed: "fiow" (fi for fl) and "flght" (fl ligature, no i)
+108:2|semen flow in|semen fiow in
+108:2|the fight of time|the flght of time
+# leaves n338-n359 read: no rows
+# n360 (zoomed): lower-case "with"
+114:1|place With your|place with your
+# leaves n361-n370 read: no rows
+# leaves n371-n376 read: no rows
+# n377: "tooth-brushes" printed with the hyphen mid-line (both places)
+117:1|tree as toothbrushes.|tree as tooth-brushes.
+117:1|and toothbrushes of Karavira|and tooth-brushes of Karavira
+# leaves n378-n379 read: no rows
+# leaf n380 read: no rows
+# leaf n381 read: no rows
+# leaf n382 read: no rows
+# leaf n383 read: no rows
+# n384 and g383 both print a stray bracket "each] day" (a print typo; drop this row if stray type marks are not kept)
+123:1|single meal each day|single meal each] day
+# leaf n385 read: no rows
+# leaf n386 read: no rows
+# leaf n387 read: no rows
+# leaf n388 read: no rows
+# leaf n389 read: no rows
+# leaf n390 read: no rows
+# leaf n391 read: no rows
+# n392 and g391 both print a stop after "world" (lower-case "immensely" follows)
+127:2|the whole world, immensely|the whole world. immensely
+# leaf n393 read: no rows
+# leaf n394 read: no rows
+# leaf n395 read: no rows
+# leaf n396 read: no rows (a bracket-like mark in the right margin after 'formally' is left out)
+# leaf n397 read: no rows
+# leaf n398 read: no rows (speck after 'longevity' is not in g397)
+# n399 / g398: no comma after "worshipped"
+130:1|worshipped, under the auspices|worshipped under the auspices
+# leaf n400 read: no rows
+# leaf n401 read: no rows
+# leaf n402 read: no rows
+# leaf n403 read: no rows
+# leaf n404 read: no rows
+# leaf n405 read: no rows
+# leaf n406 read: no rows
+# leaf n407 read: no rows
+# leaf n408 read: no rows
+# leaf n409 read: no rows
+# n410 and g409 both print "BARHMA said" and "phase ot the moon" (print typos kept)
+135:4|Brahma said:—For|Barhma said:—For
+135:4|eleventh phase of the moon|eleventh phase ot the moon
+# leaf n411: n411 and g410 print lower-case "moon's"
+137:1|the Moon's increase|the moon's increase
+# n411 and g410 (both OCRs too) print "said ;—" with a semicolon; kept as a print typo (drop if the speaker-label convention wins)
+137:1|Brahma said:—The god|Brahma said;—The god
+# leaf n412: word broken "Offer/ings" at line end with no hyphen; space missing after the closing quote
+137:1|Offer ings of|Offerings of
+137:1|Damodara,"are|Damodara," are
+# leaf n413 read: no rows
+# n414 and g413 both print "wasVatsapriti" with no space (print typo kept)
+138:1|was Vatsapriti|wasVatsapriti
+# leaf n415 read: no rows
+# leaf n416 read: no rows
+# leaf n417: "Padma-/varna" is a line-end break (printed "Padmavarna" mid-line just before)
+138:4|Padma-varna|Padmavarna
+# n417 and g416: no stop printed after the line-end "Upaguru"
+138:4|Upaguru. Upaguru|Upaguru Upaguru
+# leaves n417 (rows above) and n418 top band (end of ch.138) read: no further rows
+# final 5: chapters 139-162
+# n419: comma after Turvusu (specks at margin)
+139:4|Turvusu;|Turvusu,
+# n420: Deva-/mata line-end hyphen; printed Devamata next line
+139:5|Deva-mata|Devamata
+# n422 + g421: comma after Subhadra
+139:10|wife Subhadra a son|wife Subhadra, a son
+# n428 + g427: comma after Shuchi
+141:4|Shuchi;|Shuchi,
+# n434 + g433 both show a hyphen: magic-guise
+143:2|magic guise|magic-guise
+# n438 + g431: comma after Shankara
+144:2|God Shankara when|God Shankara, when
+# n440: comma after "and"
+145:3|Yudhishthira, and through|Yudhishthira, and, through
+# n445 + g444: comma after labour
+146:2|labour;|labour,
+# n453: OCR S for long a
+147:8|deranged VSyu|deranged Vayu
+# n454 + g453: comma after abatement
+147:8|abatement the small|abatement, the small
+# n465 + g464: comma after forehead (worn, reads as semicolon on Cornell)
+150:3|the forehead and the|the forehead, and the
+# n474 + g473: comma after patient
+154:1|the patient; though|the patient, though
+# n477 + g476: printed without a space, "Vatajatype"
+155:4|In the Vataja type of Madatyayam the complexion|In the Vatajatype of Madatyayam the complexion
+# n482 + g481: stop after flowers (lower-case while follows)
+156:6|Kadamva flowers, while|Kadamva flowers. while
+# n482 + g481 + all OCRs: printed run together "afleshy"
+156:6|emit a fleshy smell|emit afleshy smell
+# n483 zoomed: printed "otber" (b, not h); print typo kept
+156:6|hosts of other distempers|hosts of otber distempers
+# n492: comma after "and"
+158:6|a constant, and sometimes|a constant, and, sometimes
+# n505 + g504: comma after Gulma
+160:14|and the Gulma generated|and the Gulma, generated
+# n507 + G D R2: printed "fcod" (print typo kept)
+161:2|non-relish for food, which|non-relish for fcod, which
+# final 6: chapters 163-189
+# g517 (page 497): "limbs),and" printed with no space
+163:3|limbs), and|limbs),and
+# g523 (page 503): "disqualifyinghim" printed with no space
+164:6|disqualifying him|disqualifyinghim
+# n519 (page 508): "the patient suffers"
+166:5|patient suffer from|patient suffers from
+# n520 (page 509): "outcome oi a blow" (Cornell and Google both show oi), "on tne teeth", "bending ot the body"
+166:6|outcome of a|outcome oi a
+166:7|on the teeth|on tne teeth
+166:7|bending of the|bending ot the
+# n524: "pre-/existing" at line end; the book prints "pre-existing" mid-line (n586, n602)
+167:1|preexisting|pre-existing
+# n525 (page 514): "(morbific principles of Vayu" (D R2 have "of")
+167:4|principles Vayu,|principles of Vayu,
+# n539 (page 528): "known asRakta-Pratis'yaya" printed with no space
+170:3|known as Rakta|known asRakta
+# n540 (page 529): "the diseases of the eyes."
+171:1|diseases of the eye.|diseases of the eyes.
+# n547 / g556 (page 536): "Puyasrava" and "Sleshma-Srava" printed without apostrophes (accent marks only)
+171:6|P'uyasrava|Puyasrava
+171:6|S'leshma-Srava|Sleshma-Srava
+# n550: "night-/fall" at line end; same page prints "night-fall" mid-line
+172:1|after nightfall, and|after night-fall, and
+# n553 / g562 (page 542): both scans print "should, be regarded"
+173:3|foregoing types of Yoni-roga should be|foregoing types of Yoni-roga should, be
+# n559: "eye-/lids" at line end; same page prints "eye-lids" mid-line
+176:1|opening its eyelids|opening its eye-lids
+# n562: "flesh-/like" at line end; the book prints "flesh-like" mid-line elsewhere (kept as is); "incurablity" printed
+# n564 (page 553): new paragraph (indented) at "Impotency and loss"
+177:3|SPLIT|Impotency and loss
+# n564 (page 553): the page prints "ar e called" with a full space (all four OCRs read "ar e")
+177:3|body, are called S|body, ar e called S
+# n583 (page 572): "cold and firm to the touch" (no comma)
+183:1|cold and firm, to the|cold and firm to the
+# n583: "Gala-/ganda" at line end; the book prints "Galaganda" mid-line (n582)
+183:1|form of Gala-ganda.|form of Galaganda.
+# n593: "night-/fall" at line end; the book prints "night-fall" mid-line (172:1, n550)
+186:2|at nightfall (evening)|at night-fall (evening)
+# n595 / g604 (page 584): both scans print "amclioration"
+186:6|marked amelioration|marked amclioration
+# final 7: chapters 190-224
+# n608: worn comma, G shows comma
+192:1|is digestant. appetising|is digestant, appetising
+# n612: lowercase c mid-line
+192:4|anti-Choleric and phlegmagougic|anti-choleric and phlegmagougic
+# n613: stop after Vayu (G too)
+192:4|deranged Vayu, Talam|deranged Vayu. Talam
+# n615: no hyphen (speck); G "Sesame oil"
+192:4|Sesame-oil is tonic|Sesame oil is tonic
+# n619: comma after Vasa (G OCR V4si, too)
+193:3|juice of Vasa taken|juice of Vasa, taken
+# n620: commas (G too)
+193:3|arrests vomiting. Triphala taken|arrests vomiting, Triphala taken
+193:3|cutaneous affections heat in the body|cutaneous affections, heat in the body
+# n622: page prints "concretion s The" (space inside word, no stop); Google lacks this leaf
+193:4|urinary concretions The|urinary concretion s The
+# n625: G "black pepper" no hyphen (Cornell speck)
+194:1|realgar and black-pepper|realgar and black pepper
+# n625: print typo "eow's", both scans
+194:1|with cow's urine cures Ring-worm|with eow's urine cures Ring-worm
+# n629: stop after paren, G clear
+194:1|of Cephalagia);|of Cephalagia).
+# line-end compounds: book prints X-roots / X-bark with hyphen mid-line (Eranda-roots n629, Shirisha-roots, Druma-bark, Bamboo-bark)
+194:1|or Phalinibark|or Phalini-bark
+194:1|Shatanga, Erandaroots|Shatanga, Eranda-roots
+195:1|juice of Ankotaroots|juice of Ankota-roots
+# n638: stray stop printed "Kantakari. and" (both scans, both OCRs)
+197:1|of Kantakari and the same|of Kantakari. and the same
+# n640: em dash, no space
+198:1|said:— Thus|said:—Thus
+# n640: stop (G too); line-end Dhanya-/kam
+198:2|febrifuge remedy, O Shankara|febrifuge remedy. O Shankara
+198:2|Dhanya-kam|Dhanyakam
+# n643: print typo "Kanjlkam" (tall l, both scans; G OCR Kinjlkam)
+200:1|pasted with Kanjikam and thickly|pasted with Kanjlkam and thickly
+# n648: no commas (G clean; Cornell specks)
+200:1|and united, by the first|and united by the first
+200:1|are healed, by applying|are healed by applying
+# n659: print drops "-tion": line ends "constipa-", next line "of the bowels" (both scans). Print typo kept
+# kept "constipation" (a syllable lost at a line break, by the lead): 205:1|constipation of the bowels, as well|constipa of the bowels, as well
+# n659: hyphen printed (G clear)
+205:1|case of scorpion bite|case of scorpion-bite
+# n661: close paren (worn), not bracket
+206:1|paralysing goddess],|paralysing goddess),
+# n661: stop printed after Kushtham (both scans)
+206:1|salt, Kushtham, Karkatam|salt, Kushtham. Karkatam
+# n664: line-end Fire-/flies; same line prints "fire-flies" with hyphen
+207:2|fire-flies. Fireflies and|fire-flies. Fire-flies and
+# n666: no comma after forehead (G clean)
+208:2|put on his forehead, by a man enables him to fascinate|put on his forehead by a man enables him to fascinate
+# n666: doubled comma printed (Cornell ",,"; G ".,")
+208:2|Haritaki, Chandanam|Haritaki,, Chandanam
+# n669: line-end hic-/cough; book prints "hic-cough" mid-line (n656, n663)
+209:1|salt relieves hiccough|salt relieves hic-cough
+# n676: line-end ring-/worm; book prints "ring-worms" mid-line (n675)
+213:1|Pama and ringworm|Pama and ring-worm
+# n683: comma (G clear; Cornell speck above)
+217:1|with Hingu; Tumvura|with Hingu, Tumvura
+# n691: semicolon (G shows ";", Cornell faint upper dot)
+220:1|Bhagavan, I meditate|Bhagavan; I meditate
+# n694: missing space printed "phalangesof" (both scans)
+222:1|the phalanges of fingers|the phalangesof fingers
+# n694: no comma after "by" (G clean; Cornell speck)
+222:1|and followed by, "Namas."|and followed by "Namas."
+# n698: turned letter printed "uuiversal" (both scans)
+222:5|fire of universal dissolution|fire of uuiversal dissolution
+# final 8: chapters 225-248
+# n703
+225:1|through the nostril is called Varuna|through the nostril, is called Varuna
+# n709: line-end Atma-/gupta; ch196 prints Atmagupta
+227:1|Atma-gupta|Atmagupta
+# n716: comma after Saireyakah (Cornell and g725)
+227:3|Saireyakah (Balaria|Saireyakah, (Balaria
+# n721
+228:4|Sam&sas|Samasas
+# n723: (Smriti): colon (Cornell and g732, capital Even follows)
+229:1|(Smriti);|(Smriti):
+# n727: comma after crown (Cornell and g736)
+229:4|on one's crown at the time|on one's crown, at the time
+# n731: etc., printed
+229:6|Puranas, etc, acquires|Puranas, etc., acquires
+# n731: comma after black (Cornell and g740)
+229:7|brown, and black which|brown, and black, which
+# n735: no comma after per-/form (Cornell and g744)
+229:11|as well as perform, the rite|as well as perform the rite
+# n739: Cornell and g748
+230:1|Those who are devoted|Those, who are devoted
+230:1|to a man or removes|to a man; or removes
+230:1|fated to obtain; hence|fated to obtain hence
+# n742: a letter (damaged a) stands between t and s in both scans
+231:1|Krichchha Vrats,|Krichchha Vratas,
+# n742: comma after S'udra (Cornell and g751)
+231:1|a S'udra under the circumstances, shall respectively|a S'udra, under the circumstances, shall respectively
+# n743: house-holders printed with mid-line hyphen; comma after himself (Cornell and g752)
+231:2|order of householders|order of house-holders
+231:2|as himself or by a dog|as himself, or by a dog
+# n748: print typo buttter (Cornell and g757)
+231:6|clarified butter, honey|clarified buttter, honey
+# n748: lower-case vessel printed
+231:6|Vessel of a man|vessel of a man
+# n748: stray ) printed after first (Cornell and g757)
+231:6|on the first three days|on the first) three days
+# n750: dulness, no apostrophe
+232:1|dul'ness|dulness
+# n752 (speckled leaf): g761 shows no comma after gods or after Kaliyuga
+232:2|of the gods, and Atithis|of the gods and Atithis
+232:2|of Kaliyuga, is the fact|of Kaliyuga is the fact
+# n753: a mark after Kalpa in Cornell and g762 (worn comma)
+233:1|each Kalpa will follow|each Kalpa, will follow
+# n763: works) (Cornell and g772)
+236:1|theological work)|theological works)
+# n764 (Google scan lacks this page): comma after order; a damaged a between such and faith
+236:2|social order or misbehaves|social order, or misbehaves
+236:2|such faith is|such a faith is
+# n778: lower-case whom printed
+242:3|Whom the mind|whom the mind
+# n779: stop after self (Google g788 reads self. ; Cornell mark is a stop with a speck)
+242:3|liberated self; The|liberated self. The
+# n781: g790 shows commas (Cornell worn)
+243:2|conquered Death; nothing|conquered Death, nothing
+243:2|recites this hymn thrice|recites this hymn, thrice
+# n785: g792 shows no comma after remembrances or obtain
+244:5|remembrances, of|remembrances of
+244:5|to obtain, in this life|to obtain in this life
+# n787: a stop is printed after Yoga, then lower-case let (Cornell and g794)
+245:1|tree of Yoga, let|tree of Yoga. let
+# lead: third sample (seed 3412) defects, fixed on the page images
+# n103 / g104: lower-case "head"
+34:3|the Head (Shirase|the head (Shirase
+# n543 / g552: worn comma at the line end (Google OCR reads a comma)
+171:3|nose-less ear-less|nose-less, ear-less
+# n739 / g748: printed stop after "Japas"
+230:1|Japas, Pujas|Japas. Pujas
+# n132: a speck (g133 clean)
+46:2|the one. beginning|the one beginning
+# n750 / g759: comma after "Garudam"
+232:1|Garudam and Brahmandam|Garudam, and Brahmandam
+# review rulings: stray or missing spaces and stray marks are typesetting, not spelling: closed up or spaced as meant
+177:3|ar e called|are called
+76:3|life.The|life. The
+2:4|Vipras,what|Vipras, what
+70:3|bright ness|brightness
+73:5|purifica tion|purification
+138:1|wasVatsapriti|was Vatsapriti
+155:4|Vatajatype|Vataja type
+156:6|afleshy|a fleshy
+163:3|limbs),and|limbs), and
+164:4|theskin|the skin
+164:6|disqualifyinghim|disqualifying him
+168:4|actionof|action of
+170:3|asRakta|as Rakta
+185:2|a re actionary|a reactionary
+193:4|concretion s The|concretions The
+222:1|phalangesof|phalanges of
+123:1|each] day|each day
+# speaker label: colon as everywhere else (the print has a semicolon here)
+137:1|Brahma said;—|Brahma said:—
+# n401: a low speck between the words, not a hyphen
+130:2|his-desires|his desires
+# checked, unchanged: 107:2 'forbidden woman," is printed so (n331); 26:4 "Haim, Im" has a comma (g88 clean; the n87 mark is a speck)
+`;
+// END GARUDA_FINAL
+
 function garudaHand(chapter: number, verses: Verse[]) {
   hand(chapter, verses, GARUDA_HAND);
+}
+
+/**
+ * A table of rows in the HAND format, plus "c:v|SPLIT|phrase" (a paragraph the OCR ran into the one before: a new
+ * verse starts at the phrase). Every row of one table names verses as numbered before the table is applied.
+ */
+function garudaRows(chapter: number, verses: Verse[], table: string) {
+  const rows = table.split("\n").filter((r) => r.startsWith(`${chapter}:`));
+  // The splits are made after the other rows (whose old text may run across the split), in the verse that holds the
+  // phrase then: hand() keeps the verses it does not empty, in order, as the new list.
+  const old = [...verses];
+  const splits = rows.filter((x) => x.split("|")[1] === "SPLIT").map((r) => ({ r, verse: verses.find((x) => x.v === r.split("|")[0].split(":")[1]) }));
+  hand(chapter, verses, rows.filter((x) => x.split("|")[1] !== "SPLIT").join("\n"));
+  const kept = old.filter((x) => x.t);
+  for (const { r, verse } of splits) {
+    const phrase = r.split("|")[2];
+    let at = verse ? old.indexOf(verse) : -1;
+    while (at > 0 && !old[at].t) at--; // joined to the verse before it
+    const i = at >= 0 ? kept.indexOf(old[at]) : -1;
+    if (i < 0 || verses[i].t.split(phrase).length !== 2) console.log(`  hand correction did not apply: ${r}`);
+    else verses[i].t = verses[i].t.replace(phrase, () => `\u0002${phrase}`);
+  }
+  const parts = verses.flatMap((x) => x.t.split("\u0002").map((t) => t.trim()).filter(Boolean));
+  verses.splice(0, verses.length, ...parts.map((t, i) => ({ v: String(i + 1), t })));
 }
 
 // ─────────────────────────────────────────── Garuda (M. N. Dutt, 1908) ───────────────────────────────────────────
@@ -4821,12 +10842,19 @@ function garudaHand(chapter: number, verses: Verse[]) {
  * Where each of the 248 chapters begins, "leaf:y" in the Cornell scan's page numbering. Nearly all are the printed
  * "CHAPTER n." lines as the OCR read them; set by hand: 39 (the book prints no heading: leaf 114 at the question that
  * opens it), 81 and 229 (headings read badly), 163-165 (in the pages taken from the second scan, "g" leaves).
+ * Checked (Dec 2026) against the book's contents list (248 chapters, with start pages; leaf = page + 21 up to page 494,
+ * page + 11 from page 505) and both scans' headings: 220 headings read as their number; the rest are OCR misreadings or
+ * the printer's own misnumberings, which the Google scan prints the same way (40 "LX", 44 "LXIV", 114 "CIV", 117 "CVII",
+ * 132 "CXXIII", 141 "CLXI", 145 "CLV"; 239 and 240 both "CCXL"); 39 has no printed heading and 229's is on the page
+ * image (n723) but not in the OCR.
  */
 const GARUDA_HEADS = `22:1002 25:1360 30:887 31:994 35:298 37:1439 42:587 44:918 45:1591 47:335 47:1682 51:1219 54:1147 55:1677 57:532 68:1344 70:1730 72:233 74:238 77:814 79:997 80:761 81:1097 84:1502 85:1668 86:1128 87:1894 88:1217 89:1772 90:1792 93:1241 98:236 102:630 103:1413 108:285 108:1848 110:718 111:665 114:1100 116:1816 120:206 120:1705 123:216 126:1814 128:992 131:1534 134:305 138:1693 147:730 151:928 158:917 161:567 163:1300 165:300 166:943 168:310 169:1488 170:1104 173:300 178:290 180:292 181:1683 183:1377 185:610 186:899 196:561 198:314 201:1825 207:1515 212:1521 216:1099 219:1052 221:1089 223:1228 224:601 225:1460 227:242 228:324 228:1653 229:753 230:400 233:1680 236:1211 246:280 251:1344 254:625 258:1774 264:1258 267:1476 276:826 277:320 279:343 281:1006 283:871 287:1020 292:1286 301:1488 302:1915 305:628 311:318 313:279 315:301 316:293 316:1834 317:1709 326:1521 330:1277 336:1172 339:1006 345:1023 349:310 352:339 354:911 360:1116 367:738 375:619 376:1206 378:1325 379:889 380:923 382:287 383:777 384:901 386:1046 388:1906 389:1347 391:314 393:1217 396:253 399:1542 401:657 404:277 406:1659 408:1424 409:1007 410:1192 411:1604 413:1692 418:663 424:259 427:599 429:1284 432:636 437:1693 439:659 443:1441 447:305 458:1348 460:1653 463:618 465:1171 466:1937 470:1178 472:307 475:478 479:1066 485:1533 489:295 493:1528 498:1614 506:1474 512:520 g516:655 g519:1519 g524:3538 517:1498 523:1255 526:995 533:1491 536:1104 540:315 549:1560 551:1704 555:643 557:717 558:1550 561:1272 565:1120 568:1657 572:696 574:290 581:319 582:1408 586:1646 590:289 592:1445 596:906 597:309 599:1531 603:884 604:939 606:620 617:1353 624:557 630:688 634:1732 638:523 640:713 641:1881 643:671 650:1712 654:282 655:569 656:1004 657:1280 660:342 662:557 665:1507 669:295 670:1299 672:273 673:1000 675:374 677:1715 679:1750 682:311 682:1840 686:990 688:276 691:269 692:285 693:1518 698:1156 700:502 703:1054 704:1381 709:301 717:337 723:491 738:1460 741:255 749:1130 753:520 754:1312 757:1553 762:1094 766:1089 768:280 769:264 772:664 774:709 776:1672 780:771 781:1796 786:1475 791:1544 793:590 794:674`.split(" ");
 
 /**
  * The Cornell copy lacks printed pages 495-504 (its leaf 515 is page 494, leaf 516 is page 505). Those ten pages are
- * taken from the Google scan's leaves 515-524, whose page images are twice the size.
+ * taken from the Google scan's leaves 515-524, whose page images are twice the size. The Google copy lacks page 501 too
+ * (its leaf 521 is a second page 507): GARUDA_READ replaces verse 164:4 with page 501 as printed in the DLI scan
+ * in.ernet.dli.2015.280084 (its leaf n516, read on the page image) and drops the repeated page (164:5-6).
  */
 async function garudaPages() {
   const own = pages(await scan("garuda", "xml"));
@@ -4950,6 +10978,11 @@ async function garuda() {
       if (/[A-Za-z]{2}/.test(t)) verses.push({ v: String(verses.length + 1), t });
     }
     garudaHand(i + 1, verses);
+    if (!process.env.GP_NO_VOTE) garudaRows(i + 1, verses, GARUDA_VOTE);
+    if (!process.env.GP_NO_VOTE && !process.env.GP_NO_READ) garudaRows(i + 1, verses, GARUDA_READ);
+    if (!process.env.GP_NO_VOTE && !process.env.GP_NO_READ && !process.env.GP_NO_CHECK) garudaRows(i + 1, verses, GARUDA_CHECK);
+    if (!process.env.GP_NO_VOTE && !process.env.GP_NO_READ && !process.env.GP_NO_CHECK && !process.env.GP_NO_SWEEP) garudaRows(i + 1, verses, GARUDA_SWEEP);
+    if (!process.env.GP_NO_VOTE && !process.env.GP_NO_READ && !process.env.GP_NO_CHECK && !process.env.GP_NO_SWEEP && !process.env.GP_NO_FINAL) garudaRows(i + 1, verses, GARUDA_FINAL);
     if (!verses.length) console.log(`  chapter ${i + 1}: no text`);
     await writeChapter("garuda-purana", "dutt-gp", "gp", i + 1, verses);
     total += verses.length;
