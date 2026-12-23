@@ -26,4 +26,17 @@ def respell(t: str, work: str = "") -> str:
     t = t.replace("&c.", "et cetera,").replace("&c", "et cetera")
     if work == "markandeya-purana":
         t = re.sub(r"([SsCc])['\u2019](?=[A-Za-z])(?!s\b)", lambda m: {"S": "Sh", "s": "sh", "C": "Ch", "c": "ch"}[m[1]], t)
+    # Dec 23 2026 (second read-aloud run): Kokoro read dotted and accented letters (ṇ ḷ ṣ š ḫ Ḥ á) as letter names and
+    # code numbers. These works were rendered with this rule; keep it or a re-render brings the gibberish back.
+    if work == "idea-of-the-holy":
+        t = re.sub("[śṣŚṢ]", "sh", unicodedata.normalize("NFC", t)).replace("ẖ", "h")
+    indic = work in ("tamil-saivite-hymns", "alvar-hymns")
+    if indic or work in ("mandaean-john-book", "tarjuman-al-ashwaq", "yezidi-books", "bijak"):
+        t = unicodedata.normalize("NFC", t).replace("\u202f", " ").replace("ᵉ", "e")
+        t = re.sub(r"[ʿʾ]", "", t)
+        t = re.sub(r"(?<=[^\W\d_])[’‘](?=[ûâîáíú])", "", t)
+        soft = "śṣšŚṢŠ" if indic else "šŚŠ"  # Semitic ṣ stays a plain s
+        t = re.sub(f"[{soft}](h?)", lambda m: "Sh" if m[0][0].isupper() else "sh", t)
+        t = t.replace("ḫ", "kh").replace("Ḫ", "Kh")
+        t = "".join(c if c in "éèÉÈ" else "".join(x for x in unicodedata.normalize("NFD", c) if not unicodedata.combining(x)) for c in t)
     return t
