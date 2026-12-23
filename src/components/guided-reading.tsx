@@ -13,7 +13,7 @@ import { lastRead } from "@/lib/last-read";
 import { ALL_PLANS, customPlanDef, PLANS, planDays, planStanding, STARTER_PLANS, startPlan, useCustomPlans, useStartedPlans, type PlanDef } from "@/lib/plans";
 import { SITE_SIDE } from "@/lib/site";
 import { getItem, useStudy } from "@/lib/study";
-import { STUDY_PATHS, type StudyPath } from "@/lib/study-paths";
+import { HARD_DAYS, STUDY_PATHS, type StudyPath } from "@/lib/study-paths";
 import { dayCount, loadPaths, pathPageHref, PATHS_EVENT, progressOf, stateOf } from "@/lib/study-path-progress";
 import { startersFor } from "@/lib/starter-plans";
 import { toast } from "@/lib/ui-store";
@@ -260,6 +260,11 @@ export function PathsTab({ onNavigate }: { onNavigate?: () => void }) {
       </ul>
       <Link href="/study-paths" onClick={onNavigate} className="inline-block px-1 text-sm font-medium text-accent hover:underline">
         Open the map of all study paths →
+      </Link>
+      {/* Hard days (/hard-days): not a course, so no lessons or progress here; a quiet card of its own */}
+      <Link href="/hard-days" onClick={onNavigate} className={cardCls}>
+        <span className="block font-serif text-base font-semibold text-ink">{HARD_DAYS.title}</span>
+        <span className="block text-xs text-muted">Passages for grief, fear, loneliness, anger, guilt and exhaustion, across the traditions.</span>
       </Link>
     </div>
   );

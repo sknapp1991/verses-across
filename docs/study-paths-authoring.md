@@ -82,3 +82,13 @@ Until it has one, a plain sprig is drawn.
 - Every quoted line is checked against the site's own text of that version.
 - One week is about one thread, with five readings that talk to each other. The group question works for people from
   different traditions.
+
+## Calm paths (Hard days)
+
+`data/study-paths/hard-days.json` is a calm path: the page `/hard-days`, not a course. It is not in `index.json` and
+not on the map, and it has no lessons, questions, marks, progress or badges. It is listed in `CALM_PATH_FILES` in
+`src/lib/study-paths.ts` instead. Its shape is `sections` (one per feeling: `id`, `title`, `entries`), and each entry is
+`readings` (the same passage in different works, e.g. Psalm 23 in the Tanakh and the Bible; the first one inside the
+reader's chosen scriptures is shown) and one short neutral `line` on what the passage is (160 characters at most).
+A reading may name a `version` to show first (the Guru Granth's English). `check-study-paths` checks every reading the
+same way as a path's, and `scripts/test-hard-days.mts` checks the quotes in the lines and the tradition filter.

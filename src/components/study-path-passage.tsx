@@ -25,16 +25,19 @@ export function StudyPathPassage({
   parts,
   href,
   label,
+  prefer,
 }: {
   parts: { work: string; book: string; chapter: number; verse?: string; endVerse?: string };
   /** The reading in the reader (with ?path=&day=), for the fallback. */
   href: string;
   label: string;
+  /** A version to try right after the reader's own, before the site's defaults (Hard days: the Guru Granth in English). */
+  prefer?: string;
 }) {
   const settings = useSettings();
   const saved = parseVersionParam(parts.work, settings.versions[parts.work]?.join(","));
   // the reader's own choice first, then the defaults (one version: the day stays short on a phone)
-  const tries = passageVersions(parts.work, saved);
+  const tries = passageVersions(parts.work, prefer ? [...saved, prefer] : saved);
   const key = `${parts.work}/${parts.book}/${parts.chapter}:${parts.verse ?? ""}-${parts.endVerse ?? ""}/${tries.join(",")}`;
   const [got, setGot] = useState<Got | null>(null);
   const [whole, setWhole] = useState(false);

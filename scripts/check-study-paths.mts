@@ -9,13 +9,15 @@
 // - an article is a known, published one; no outside links anywhere (roadmap OL)
 // - the plants (flora.json): names, a 2-4 sentence lesson, 1-3 references that resolve like readings, a "why" per path
 //   or "*"; a path's "flora" lists 3 to 6 known plants
+// - the calm paths (CALM_PATH_FILES: Hard days): not on the map; parts with an id and a title, entries with one short
+//   line and readings checked like a path's (a reading's "version", when given, must have the verses itself)
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const DIR = join(ROOT, "data", "study-paths");
-const { PATH_FILES, PATH_ORDER, STUDY_PATHS, resolveReading } = await import("../src/lib/study-paths");
+const { CALM_PATH_FILES, PATH_FILES, PATH_ORDER, STUDY_PATHS, resolveReading } = await import("../src/lib/study-paths");
 const { readingId } = await import("../src/lib/study-path-progress");
 const { passageLines, passageVersions } = await import("../src/lib/passage-lines");
 
@@ -24,9 +26,11 @@ const notes: string[] = [];
 const bad = (where: string, what: string) => problems.push(`${where}: ${what}`);
 
 /* ---- the index, the files, the imports ---- */
+const CALM = Object.keys(CALM_PATH_FILES);
 const files = readdirSync(DIR)
   .filter((f) => f.endsWith(".json") && f !== "index.json" && f !== "flora.json")
-  .map((f) => f.replace(/\.json$/, ""));
+  .map((f) => f.replace(/\.json$/, ""))
+  .filter((id) => !CALM.includes(id));
 const order: unknown = JSON.parse(readFileSync(join(DIR, "index.json"), "utf8"));
 if (!Array.isArray(order) || !order.every((x) => typeof x === "string")) bad("index.json", "must be a list of path ids");
 const ids = (order as string[]) ?? [];
@@ -78,9 +82,10 @@ const bookFile = (work: string, version: string, book: string) => {
 };
 
 /** One reading (a path's, or a plant's reference): it resolves, and its verses are in the text the day shows. Its id, or null. */
-function checkReading(rr: string, r: Record<string, unknown>): string | null {
+function checkReading(rr: string, r: Record<string, unknown>, calm = false): string | null {
   const no = (what: string) => (bad(rr, what), null);
-  keysOk(rr, r, ["work", "book", "chapter", "v", "label", "name"]);
+  keysOk(rr, r, ["work", "book", "chapter", "v", "label", "name", ...(calm ? ["version"] : [])]);
+  if (r.version !== undefined && (typeof r.version !== "string" || !passageVersions(String(r.work)).length)) return no('"version" must be a version id');
   if (typeof r.work !== "string" || typeof r.book !== "string" || !Number.isInteger(r.chapter))
     return no("needs work, book (text) and chapter (a whole number)");
   if (r.v !== undefined && (typeof r.v !== "string" || !/^\d+(-\d+)?$/.test(r.v))) return no(`"v" must be "12" or "3-8", not ${JSON.stringify(r.v)}`);
@@ -95,7 +100,9 @@ function checkReading(rr: string, r: Record<string, unknown>): string | null {
   // the text the day shows: the first version (as the day tries them) that has these verses
   let shown: { version: string; got: Set<number> } | null = null;
   let hasChapter = false;
-  for (const ver of passageVersions(reading.work)) {
+  // (a calm path's "version" is tried first, as its page does: study-path-passage.tsx `prefer`)
+  const first = typeof r.version === "string" ? [r.version] : [];
+  for (const ver of first.length ? [...first] : passageVersions(reading.work)) {
     const f = bookFile(reading.work, ver, reading.book);
     if (!f) continue;
     if (f.chapters[String(reading.chapter)]) hasChapter = true;
@@ -207,6 +214,51 @@ for (const id of files) {
   });
 }
 
+/* ---- the calm paths (Hard days): parts by feeling, one line per entry, readings checked like a path's ---- */
+for (const id of CALM) {
+  const at = `${id}.json`;
+  if (!existsSync(join(DIR, at))) {
+    bad(at, "CALM_PATH_FILES names it, but there is no file");
+    continue;
+  }
+  const raw = JSON.parse(readFileSync(join(DIR, at), "utf8")) as Record<string, unknown>;
+  if (ids.includes(id)) bad("index.json", `"${id}" is a calm path: it isn't on the map`);
+  keysOk(at, raw, ["id", "title", "blurb", "sections"]);
+  if (raw.id !== id) bad(at, `"id" is "${String(raw.id)}", but the file is ${id}.json`);
+  text(at, raw.title, "title");
+  text(at, raw.blurb, "blurb");
+  const sections = Array.isArray(raw.sections) ? (raw.sections as Record<string, unknown>[]) : [];
+  if (!sections.length) bad(at, "no sections");
+  const sids = new Set<string>();
+  sections.forEach((sec, si) => {
+    const ss = `${at} section ${si + 1}`;
+    keysOk(ss, sec, ["id", "title", "entries"]);
+    if (typeof sec.id !== "string" || !ID.test(sec.id)) bad(ss, "the id is lowercase letters, digits and hyphens");
+    else if (sids.has(sec.id)) bad(ss, `the id "${sec.id}" is used twice`);
+    else sids.add(sec.id);
+    text(ss, sec.title, "title");
+    const entries = Array.isArray(sec.entries) ? (sec.entries as Record<string, unknown>[]) : [];
+    if (!entries.length) bad(ss, "no entries");
+    const seen = new Set<string>();
+    entries.forEach((e, ei) => {
+      const ee = `${ss} entry ${ei + 1}`;
+      keysOk(ee, e, ["readings", "line"]);
+      text(ee, e.line, "line");
+      if (typeof e.line === "string" && e.line.length > 160) bad(ee, `the line is ${e.line.length} characters; keep it to one short line (160)`);
+      const rs = Array.isArray(e.readings) ? (e.readings as Record<string, unknown>[]) : [];
+      if (!rs.length) bad(ee, "no readings");
+      rs.forEach((r, ri) => {
+        readings++;
+        const rid = checkReading(`${ee} reading ${ri + 1}`, r, true);
+        if (!rid) return;
+        if (seen.has(rid)) bad(`${ee} reading ${ri + 1}`, `${rid} is also in another entry of this part`);
+        seen.add(rid);
+      });
+    });
+  });
+  if (JSON.stringify(raw) !== JSON.stringify(CALM_PATH_FILES[id])) bad(at, "differs from what src/lib/study-paths.ts loads");
+}
+
 /* ---- what the site loads is what's on disk ---- */
 for (const p of STUDY_PATHS) {
   const disk = JSON.parse(readFileSync(join(DIR, `${p.id}.json`), "utf8"));
@@ -215,5 +267,5 @@ for (const p of STUDY_PATHS) {
 
 for (const n of notes) console.log(`note: ${n}`);
 for (const p of problems) console.log(`PROBLEM ${p}`);
-console.log(`check-study-paths: ${files.length} paths, ${readings} readings, ${problems.length} problem${problems.length === 1 ? "" : "s"}`);
+console.log(`check-study-paths: ${files.length} paths, ${CALM.length} calm, ${readings} readings, ${problems.length} problem${problems.length === 1 ? "" : "s"}`);
 if (problems.length) process.exit(1);

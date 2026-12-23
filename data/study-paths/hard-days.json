@@ -1,0 +1,666 @@
+{
+  "id": "hard-days",
+  "title": "Hard days",
+  "blurb": "Passages people have turned to in grief, fear, loneliness, anger, guilt and exhaustion, each in its own tradition's words. Open the part that fits today and read as little or as much as you like.",
+  "sections": [
+    {
+      "id": "grief",
+      "title": "Grief",
+      "entries": [
+        {
+          "readings": [
+            {
+              "work": "tanakh",
+              "book": "psa",
+              "chapter": 23
+            },
+            {
+              "work": "bible",
+              "book": "psa",
+              "chapter": 23
+            }
+          ],
+          "line": "A psalm of David: the LORD as a shepherd, beside still waters and through the valley of the shadow of death."
+        },
+        {
+          "readings": [
+            {
+              "work": "tanakh",
+              "book": "psa",
+              "chapter": 34,
+              "v": "19"
+            },
+            {
+              "work": "bible",
+              "book": "psa",
+              "chapter": 34,
+              "v": "18"
+            }
+          ],
+          "line": "One verse from a psalm of David about those \"of a broken heart.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "bible",
+              "book": "jhn",
+              "chapter": 11,
+              "v": "32-36"
+            }
+          ],
+          "line": "Jesus at the grave of his friend Lazarus, with Lazarus' grieving sister Mary; it holds the verse \"Jesus wept.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "quran",
+              "book": "quran",
+              "chapter": 2,
+              "v": "155-157",
+              "name": "Al-Baqarah"
+            }
+          ],
+          "line": "Verses on loss and patience, with the words Muslims say on hearing of a death: \"unto Him we are returning.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "quran",
+              "book": "quran",
+              "chapter": 12,
+              "v": "84-86",
+              "name": "Yusuf"
+            }
+          ],
+          "line": "Jacob's grief for his lost son Joseph, from the surah that tells Joseph's story."
+        },
+        {
+          "readings": [
+            {
+              "work": "tipitaka",
+              "book": "sn47",
+              "chapter": 13,
+              "v": "2-6",
+              "name": "With Cunda"
+            }
+          ],
+          "line": "Ānanda's grief when his friend Sāriputta dies, and the Buddha's answer: \"live as your own island, your own refuge.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "gita",
+              "book": "gita",
+              "chapter": 2,
+              "v": "20-22"
+            }
+          ],
+          "line": "Krishna to Arjuna, who is overcome with grief before a battle: the self is not born and does not die."
+        },
+        {
+          "readings": [
+            {
+              "work": "ggs",
+              "book": "opening-banis-japji-so-dar-sohila",
+              "chapter": 12,
+              "v": "23-34",
+              "label": "Sohila (Guru Granth Sahib, Ang 12)",
+              "version": "khalsa"
+            }
+          ],
+          "line": "The first hymn of Sohila, the bedtime prayer, also recited at Sikh funerals."
+        }
+      ]
+    },
+    {
+      "id": "fear",
+      "title": "Fear",
+      "entries": [
+        {
+          "readings": [
+            {
+              "work": "tanakh",
+              "book": "psa",
+              "chapter": 46,
+              "v": "2-4"
+            },
+            {
+              "work": "bible",
+              "book": "psa",
+              "chapter": 46,
+              "v": "1-3"
+            }
+          ],
+          "line": "A psalm of the sons of Korah: God as \"refuge and strength,\" though the mountains shake."
+        },
+        {
+          "readings": [
+            {
+              "work": "tanakh",
+              "book": "isa",
+              "chapter": 41,
+              "v": "10"
+            },
+            {
+              "work": "bible",
+              "book": "isa",
+              "chapter": 41,
+              "v": "10"
+            }
+          ],
+          "line": "A promise spoken through the prophet Isaiah to Israel: \"Fear thou not.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "bible",
+              "book": "jhn",
+              "chapter": 14,
+              "v": "27"
+            }
+          ],
+          "line": "Jesus to his disciples on the night before his death: \"Let not your heart be troubled, neither let it be afraid.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "quran",
+              "book": "quran",
+              "chapter": 13,
+              "v": "28",
+              "name": "Ar-Ra'd"
+            }
+          ],
+          "line": "One verse on the heart at rest: \"in the remembrance of Allah do hearts find rest.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "ggs",
+              "book": "raag-bilaaval",
+              "chapter": 25,
+              "v": "33-38",
+              "label": "Raag Bilaaval, Guru Arjan (Guru Granth Sahib, Ang 819)",
+              "version": "khalsa"
+            }
+          ],
+          "line": "A hymn of Guru Arjan often sung for protection: \"The hot wind does not even touch\" one in God's care."
+        },
+        {
+          "readings": [
+            {
+              "work": "tipitaka",
+              "book": "snp",
+              "chapter": 8,
+              "label": "The Discourse on Love (Metta Sutta), Snp 1.8"
+            }
+          ],
+          "line": "The Discourse on Love, chanted in Theravada Buddhism as a blessing and a protection."
+        },
+        {
+          "readings": [
+            {
+              "work": "gita",
+              "book": "gita",
+              "chapter": 18,
+              "v": "66"
+            }
+          ],
+          "line": "Krishna's word of shelter to Arjuna near the end of the Gita: \"sorrow not.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "enchiridion",
+              "book": "ench",
+              "chapter": 1,
+              "v": "8",
+              "label": "Epictetus, The Enchiridion"
+            }
+          ],
+          "line": "The Stoic teacher Epictetus on wishing things \"to happen as they do happen.\""
+        }
+      ]
+    },
+    {
+      "id": "loneliness",
+      "title": "Loneliness",
+      "entries": [
+        {
+          "readings": [
+            {
+              "work": "tanakh",
+              "book": "psa",
+              "chapter": 139,
+              "v": "7-12"
+            },
+            {
+              "work": "bible",
+              "book": "psa",
+              "chapter": 139,
+              "v": "7-12"
+            }
+          ],
+          "line": "A psalm of David: there is nowhere to go, not heaven, the depths or the dark, where God is not."
+        },
+        {
+          "readings": [
+            {
+              "work": "tanakh",
+              "book": "isa",
+              "chapter": 49,
+              "v": "14-16"
+            },
+            {
+              "work": "bible",
+              "book": "isa",
+              "chapter": 49,
+              "v": "14-16"
+            }
+          ],
+          "line": "Zion says she is forsaken and forgotten, and the answer in Isaiah is a mother who cannot forget her child."
+        },
+        {
+          "readings": [
+            {
+              "work": "bible",
+              "book": "rom",
+              "chapter": 8,
+              "v": "38-39"
+            }
+          ],
+          "line": "From Paul's letter to the Romans: nothing \"shall be able to separate us from the love of God.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "quran",
+              "book": "quran",
+              "chapter": 93,
+              "name": "Ad-Duha"
+            }
+          ],
+          "line": "An early surah, by tradition revealed after a pause in revelation: \"Thy Lord hath not forsaken thee.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "tipitaka",
+              "book": "sn45",
+              "chapter": 2,
+              "v": "1-2",
+              "label": "Linked Discourses 45.2: Half the Spiritual Life"
+            }
+          ],
+          "line": "The Buddha to his attendant Ānanda: good friends are not half of the spiritual life but the whole of it."
+        },
+        {
+          "readings": [
+            {
+              "work": "ggs",
+              "book": "raag-maajh",
+              "chapter": 10,
+              "v": "28-33",
+              "label": "Raag Maajh, Guru Arjan (Guru Granth Sahib, Ang 103)",
+              "version": "khalsa"
+            }
+          ],
+          "line": "A hymn of Guru Arjan, the fifth Guru, that calls God father, mother, relative and brother."
+        },
+        {
+          "readings": [
+            {
+              "work": "songs-of-kabir",
+              "book": "songs-of-kabir",
+              "chapter": 1,
+              "label": "Songs of Kabir 1"
+            }
+          ],
+          "line": "A song of the weaver-poet Kabir, in Tagore's translation: \"Lo! I am beside thee.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "masnavi",
+              "book": "masnavi-1",
+              "chapter": 1,
+              "v": "1-8",
+              "label": "Rumi's Masnavi, Book I: The Song of the Reed"
+            }
+          ],
+          "line": "The opening of Rumi's Masnavi: a reed flute crying for the reed bed it was cut from."
+        },
+        {
+          "readings": [
+            {
+              "work": "hidden-words",
+              "book": "hw",
+              "chapter": 1,
+              "v": "3-4",
+              "label": "The Hidden Words, Part 1 (from the Arabic)"
+            }
+          ],
+          "line": "Two of Bahá'u'lláh's Hidden Words on love as the reason a person was made."
+        }
+      ]
+    },
+    {
+      "id": "anger",
+      "title": "Anger",
+      "entries": [
+        {
+          "readings": [
+            {
+              "work": "tanakh",
+              "book": "psa",
+              "chapter": 4,
+              "v": "5"
+            },
+            {
+              "work": "bible",
+              "book": "psa",
+              "chapter": 4,
+              "v": "4"
+            }
+          ],
+          "line": "A verse from an evening psalm of David: \"commune with your own heart upon your bed, and be still.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "bible",
+              "book": "eph",
+              "chapter": 4,
+              "v": "26"
+            }
+          ],
+          "line": "From the letter to the Ephesians: \"let not the sun go down upon your wrath.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "quran",
+              "book": "quran",
+              "chapter": 41,
+              "v": "34-35",
+              "name": "Fussilat"
+            }
+          ],
+          "line": "Verses on answering a wrong with something better, until an enemy becomes \"as though he was a bosom friend.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "dhammapada",
+              "book": "dhp",
+              "chapter": 1,
+              "v": "3-5",
+              "label": "Dhammapada 1: Pairs"
+            }
+          ],
+          "line": "From the first chapter of the Dhammapada: \"never is hatred laid to rest by hate.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "meditations",
+              "book": "med",
+              "chapter": 2,
+              "v": "1"
+            }
+          ],
+          "line": "The emperor Marcus Aurelius, writing to himself, on meeting difficult people at the start of a day."
+        },
+        {
+          "readings": [
+            {
+              "work": "kural",
+              "book": "kural",
+              "chapter": 32,
+              "v": "312-314",
+              "label": "Tirukkural 32: Not Doing Harm"
+            }
+          ],
+          "line": "From the Tirukkural, the Tamil book of ethics: answer those who have harmed you with \"a good turn.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "ggs",
+              "book": "raag-aasaa",
+              "chapter": 95,
+              "v": "5-10",
+              "label": "Raag Aasaa, Guru Amar Das (Guru Granth Sahib, Ang 441)",
+              "version": "khalsa"
+            }
+          ],
+          "line": "Guru Amar Das speaks to his own mind: \"you are the embodiment of the Divine Light.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "tao-te-ching",
+              "book": "ttc",
+              "chapter": 15,
+              "v": "3"
+            }
+          ],
+          "line": "From the Tao Te Ching: muddy water, left still, gradually becomes clear."
+        }
+      ]
+    },
+    {
+      "id": "guilt",
+      "title": "Guilt",
+      "entries": [
+        {
+          "readings": [
+            {
+              "work": "tanakh",
+              "book": "psa",
+              "chapter": 51,
+              "v": "3-14"
+            },
+            {
+              "work": "bible",
+              "book": "psa",
+              "chapter": 51,
+              "v": "1-12"
+            }
+          ],
+          "line": "David's psalm of repentance, which its heading places after the prophet Nathan came to him."
+        },
+        {
+          "readings": [
+            {
+              "work": "tanakh",
+              "book": "mic",
+              "chapter": 7,
+              "v": "18-19"
+            },
+            {
+              "work": "bible",
+              "book": "mic",
+              "chapter": 7,
+              "v": "18-19"
+            }
+          ],
+          "line": "The closing words of Micah, read at Tashlich at the Jewish New Year: sins cast \"into the depths of the sea.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "bible",
+              "book": "luk",
+              "chapter": 15,
+              "v": "11-24"
+            }
+          ],
+          "line": "Jesus' parable of the son who came home, and the father who ran to meet him."
+        },
+        {
+          "readings": [
+            {
+              "work": "quran",
+              "book": "quran",
+              "chapter": 39,
+              "v": "53",
+              "name": "Az-Zumar"
+            }
+          ],
+          "line": "A verse to those who have wronged themselves: \"Despair not of the mercy of Allah.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "dhammapada",
+              "book": "dhp",
+              "chapter": 13,
+              "v": "172-173",
+              "label": "Dhammapada 13: The World"
+            }
+          ],
+          "line": "Two verses of the Dhammapada on someone who turns from harm, \"like the moon freed from clouds.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "gita",
+              "book": "gita",
+              "chapter": 4,
+              "v": "36"
+            }
+          ],
+          "line": "Krishna to Arjuna: even the most sinful can cross over \"by the raft of wisdom.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "ggs",
+              "book": "siree-raag",
+              "chapter": 38,
+              "v": "36-41",
+              "label": "Siree Raag, Guru Arjan (Guru Granth Sahib, Ang 51)",
+              "version": "khalsa"
+            }
+          ],
+          "line": "A hymn of Guru Arjan: \"Like a foolish child, I have made mistakes,\" with God as father and mother."
+        }
+      ]
+    },
+    {
+      "id": "exhaustion",
+      "title": "Exhaustion",
+      "entries": [
+        {
+          "readings": [
+            {
+              "work": "bible",
+              "book": "mat",
+              "chapter": 11,
+              "v": "28-30"
+            }
+          ],
+          "line": "Jesus' invitation to all \"that labour and are heavy laden.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "tanakh",
+              "book": "isa",
+              "chapter": 40,
+              "v": "28-31"
+            },
+            {
+              "work": "bible",
+              "book": "isa",
+              "chapter": 40,
+              "v": "28-31"
+            }
+          ],
+          "line": "From Isaiah: strength for the faint, and for those who wait, to \"run, and not be weary.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "tanakh",
+              "book": "psa",
+              "chapter": 127,
+              "v": "1-2"
+            },
+            {
+              "work": "bible",
+              "book": "psa",
+              "chapter": 127,
+              "v": "1-2"
+            }
+          ],
+          "line": "A song of ascents: it is vain to rise early and sit up late, for God gives his beloved sleep."
+        },
+        {
+          "readings": [
+            {
+              "work": "tanakh",
+              "book": "lam",
+              "chapter": 3,
+              "v": "21-26"
+            },
+            {
+              "work": "bible",
+              "book": "lam",
+              "chapter": 3,
+              "v": "21-26"
+            }
+          ],
+          "line": "From Lamentations, written over a ruined Jerusalem: mercies that \"are new every morning.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "quran",
+              "book": "quran",
+              "chapter": 94,
+              "name": "Ash-Sharh"
+            }
+          ],
+          "line": "A short early surah about a burden lifted: \"with hardship goeth ease.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "gita",
+              "book": "gita",
+              "chapter": 2,
+              "v": "14"
+            }
+          ],
+          "line": "Krishna to Arjuna: cold and heat, pleasure and pain, \"they come and go, impermanent.\""
+        },
+        {
+          "readings": [
+            {
+              "work": "meditations",
+              "book": "med",
+              "chapter": 4,
+              "v": "3"
+            }
+          ],
+          "line": "Marcus Aurelius on the quiet retreat a person can find in their own mind at any hour."
+        },
+        {
+          "readings": [
+            {
+              "work": "ggs",
+              "book": "raag-gauree",
+              "chapter": 112,
+              "v": "21-32",
+              "label": "Sukhmani, Guru Arjan (Guru Granth Sahib, Ang 262)",
+              "version": "khalsa"
+            }
+          ],
+          "line": "The opening of Sukhmani, Guru Arjan's long hymn of peace: \"Worry and anguish shall be dispelled.\""
+        }
+      ]
+    }
+  ]
+}

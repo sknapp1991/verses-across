@@ -22,6 +22,8 @@ import mercy from "../../data/study-paths/mercy.json";
 import water from "../../data/study-paths/water.json";
 // the plants along the trails and their short lessons (hub 1f114941)
 import floraFile from "../../data/study-paths/flora.json";
+// the calm paths (below: CALM_PATH_FILES): Hard days, /hard-days
+import hardDays from "../../data/study-paths/hard-days.json";
 
 /** A chapter to read. `v` is the verses to look at (shown, and the first one is the link's anchor). */
 export type Reading = { work: string; book: string; chapter: number; v?: string; label?: string; name?: string };
@@ -133,4 +135,51 @@ export function resolvedPaths(): ResolvedPath[] {
       }),
     })),
   }));
+}
+
+/* ---------------- calm paths (Hard days) ---------------- */
+
+/*
+ * A calm path (docs/psychology-for-people-and-ai.md, rec. 9, "Hard days"): the same readings as a study path, resolved
+ * and checked the same way (resolveReading, scripts/check-study-paths.mts) and shown with the same verse card
+ * (study-path-passage.tsx), but in parts by feeling rather than lessons in order. Nothing is stored: no marks, no
+ * progress, no trail, no badges, no reflection questions, only one short neutral line on what each passage is.
+ * Not on the study path map or in STUDY_PATHS (so not in Today, lab badges or the trail). Page: /hard-days.
+ *
+ * An entry's `readings` are the same passage in different works (Psalm 23 in the Tanakh and in the Bible): the first
+ * one inside the reader's chosen scriptures is shown (lib/hard-days.ts). `version`: the version to show first after
+ * the reader's own (the Guru Granth's English, where the site's default puts the Gurmukhi first).
+ */
+export type CalmReading = Reading & { version?: string };
+export type CalmEntry = { readings: CalmReading[]; line: string };
+export type CalmSection = { id: string; title: string; entries: CalmEntry[] };
+export type CalmPath = { id: string; title: string; blurb: string; sections: CalmSection[] };
+
+/** Every calm path by id (shape checked by scripts/check-study-paths.mts). */
+export const CALM_PATH_FILES: Record<string, CalmPath> = { "hard-days": hardDays } as unknown as Record<string, CalmPath>;
+export const HARD_DAYS: CalmPath = CALM_PATH_FILES["hard-days"];
+
+/** `book`: "work/book", what the reader's chosen scriptures are checked against (helper/scope.ts allowedBooks). */
+export type ResolvedCalmReading = ResolvedReading & { book: string; version?: string };
+export type ResolvedCalmPath = Omit<CalmPath, "sections"> & {
+  sections: (Omit<CalmSection, "entries"> & { entries: { line: string; readings: ResolvedCalmReading[] }[] })[];
+};
+
+/** A calm path ready for its page (server side): a reading that doesn't resolve is left out, and so is an entry with none. */
+export function resolvedCalmPath(p: CalmPath): ResolvedCalmPath {
+  return {
+    ...p,
+    sections: p.sections.map((s) => ({
+      ...s,
+      entries: s.entries
+        .map((e) => ({
+          line: e.line,
+          readings: e.readings.flatMap((r) => {
+            const x = resolveReading(r);
+            return x ? [{ ...x, book: `${r.work}/${r.book}`, ...(r.version ? { version: r.version } : {}) }] : [];
+          }),
+        }))
+        .filter((e) => e.readings.length),
+    })),
+  };
 }

@@ -306,6 +306,11 @@ export function SuggestionsTile({ className = "" }: { className?: string }) {
                 Theme: {result.theme[1]} →
               </Link>
             )}
+            {!library && answers.want === "comfort" && (
+              <Link href="/hard-days" className="font-medium text-accent hover:underline">
+                For hard days →
+              </Link>
+            )}
             <button type="button" onClick={() => setSeed((s) => s + 1)} className="text-muted underline underline-offset-2 hover:text-ink">
               Show me others
             </button>
