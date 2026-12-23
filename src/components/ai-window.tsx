@@ -438,10 +438,12 @@ export function AiWindow({ dockable = false }: { dockable?: boolean | "page" }) 
                   {m.status}
                 </span>
               )}
+              {/* helplines, when the reader's words called for them (care.ts): beside the answer, never instead of it */}
+              {m.role === "model" && m.care && <CareCard />}
               {/* the helper's questions, plan preview and setup suggestions (helper-cards.tsx) */}
               {!!m.actions?.length && <HelperCards actions={m.actions} msg={i} live={i === chat.messages.length - 1 && !chat.busy} />}
               {/* "Would you like to explore…": follow-ups under the latest answer */}
-              {i === chat.messages.length - 1 && !chat.busy && !m.error && splitNext(m.text).next.length > 0 && (
+              {i === chat.messages.length - 1 && !chat.busy && !m.error && !m.care && splitNext(m.text).next.length > 0 && (
                 <span className="mt-2 flex flex-col items-start gap-1.5">
                   <span className="text-[11px] font-semibold uppercase tracking-wide text-faint">Explore further</span>
                   {splitNext(m.text).next.map((q) => (
@@ -842,4 +844,23 @@ function saveAnswer(at: StudyRef, question: string | undefined, answer: string) 
   const add = `${q}AI: ${stripEntities(answer).trim()}`;
   saveNote(at, prev ? `${prev}\n\n${add}` : add);
   toast(at.verse ? "Saved to the note on this verse (My Study → Notes)" : "Saved as a chapter note (My Study → Notes)", 3500);
+}
+
+/** A small, calm helpline card (Dec 22; src/lib/helper/care.ts). One clear line first, then /help for more. */
+function CareCard() {
+  return (
+    <span role="note" className="mt-2 block rounded-lg border border-line bg-raised px-3 py-2 text-sm">
+      <span className="block font-medium">Need to talk to someone now?</span>
+      <span className="mt-1 block text-muted">
+        In the US or Canada, call or text <a href="tel:988" className="font-medium text-accent underline">988</a>. Elsewhere,{" "}
+        <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer" className="font-medium text-accent underline">
+          findahelpline.com
+        </a>{" "}
+        lists free, confidential lines for most countries. In danger right now: call your local emergency number.
+      </span>
+      <Link href="/help" className="mt-1 inline-block text-xs text-accent underline">
+        More ways to get help
+      </Link>
+    </span>
+  );
 }

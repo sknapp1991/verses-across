@@ -322,6 +322,10 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
         <Link href="/whats-new" onClick={() => closePanel("settings")} className={`${btn} col-span-2`}>
           What&rsquo;s new
         </Link>
+        {/* helplines (Dec 22, care.ts): reachable here too, so Private mode readers (no helper) can find it */}
+        <Link href="/help" onClick={() => closePanel("settings")} className={`${btn} col-span-2`}>
+          Need to talk to someone?
+        </Link>
         <AskHelperButton prefill={SHOW_AROUND} send before={() => closePanel("settings")} className={`${btn} col-span-2`}>
           Ask the helper to show you around
         </AskHelperButton>

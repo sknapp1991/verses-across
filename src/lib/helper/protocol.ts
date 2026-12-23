@@ -8,6 +8,7 @@
  *                                   something for the browser to do (open a chapter, a panel…); `line` is shown, tappable to redo
  *                                   Interactive kinds (ask_choice, propose_plan, propose_settings) are cards the reader answers
  *                                   in the chat: they do nothing by themselves (src/components/helper-cards.tsx)
+ *   {"t":"care"}                    the reader's words call for the helpline card (src/lib/helper/care.ts); shown beside the answer
  *   {"t":"reset"}                   throw away the answer text so far (a refusal, or a fallback model starting over)
  *   {"t":"error","d":"…"}           a plain-words error; the answer ends
  *   {"t":"done"}                    the answer is complete
@@ -38,6 +39,7 @@ export type HelperEvent =
   | { t: "text"; d: string }
   | { t: "status"; d: string }
   | { t: "action"; action: HelperAction; line: string }
+  | { t: "care" }
   | { t: "reset" }
   | { t: "error"; d: string }
   | { t: "done" };
@@ -91,6 +93,7 @@ function isEvent(x: unknown): x is HelperEvent {
       return typeof e.d === "string";
     case "action":
       return isHelperAction(e.action) && typeof e.line === "string";
+    case "care":
     case "reset":
     case "done":
       return true;

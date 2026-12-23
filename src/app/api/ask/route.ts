@@ -25,6 +25,7 @@ import { ASK_SYSTEM as ASK_SCRIPTURES, ASK_SYSTEM_LIBRARY } from "@/lib/ai";
 import { SITE_ORIGIN, SITE_SIDE } from "@/lib/site";
 import { encodeEvent, type HelperEvent } from "@/lib/helper/protocol";
 import { HELPER_SYSTEM, pageContextText } from "@/lib/helper/prompt";
+import { CARE_RULES, careLevel } from "@/lib/helper/care";
 import { checkInput, HELPER_TOOLS, MAX_QUESTION, MAX_VERSE_BLOCK, trimHistory, type Turn } from "@/lib/helper/tools";
 import { runHelperLoop, type ToolRun } from "@/lib/helper/loop";
 import { providerOrder, runProviders, type Provider } from "@/lib/helper/fallback";
@@ -365,6 +366,9 @@ function fallbackSystem(context: Body["context"], deep: boolean): string {
     "Always wrap the names of notable people, deities and named figures, and places that a reader might want to look up in double square brackets with their English Wikipedia article title: [[Irenaeus]], [[Mount Sinai|Sinai]] (title|text shown, when they differ). Up to fifteen per answer, each the first time it appears; never references, books, concepts or groups, and never in the final 'Next:' line.",
     // The app turns this line into tappable suggestion bubbles (src/components/ai-window.tsx).
     "End with one final line in exactly this form: 'Next: <follow-up question> | <follow-up question>' — two short questions (under 12 words each) the reader might like to explore next, written as the reader would ask them.",
+    // the care rules (care.ts) before the passage, so a long passage never pushes them out of sight (Fable, Dec 22)
+    "",
+    CARE_RULES,
   ];
   if (context)
     sys.push(
@@ -454,6 +458,8 @@ function toolRunner(readAsset: ReadAsset, page: Body["page"], asked = 0) {
 }
 
 const REFUSED = "I can’t help with that one. Try asking another way, or about something else in the texts or the app.";
+/** A refusal beside the helpline card must not read as a brush-off (Fable, Dec 22). */
+const REFUSED_CARE = "I’m glad you told me, and I want you to be safe. I can’t say more about that here, but please reach one of the lines below now. You’re welcome to keep talking with me.";
 
 function claudeProvider(o: {
   system: string;
@@ -463,6 +469,8 @@ function claudeProvider(o: {
   readAsset: ReadAsset;
   page: Body["page"];
   signal: AbortSignal;
+  /** the reader's words called for the helpline card */
+  care?: boolean;
 }): Provider {
   return {
     name: "claude",
@@ -482,7 +490,7 @@ function claudeProvider(o: {
       // Usage, to the console only (Workers logs): no question text, no reader details.
       console.log("helper usage", JSON.stringify({ outcome: r.outcome, ...r.usage }));
       if (r.outcome === "refused") {
-        emit({ t: "text", d: REFUSED });
+        emit({ t: "text", d: o.care ? REFUSED_CARE : REFUSED });
         return "refused";
       }
       if (r.outcome === "failed") return "unavailable";
@@ -544,6 +552,9 @@ export async function POST(request: Request) {
   const readAsset = assetReader(request);
   const plainTurns: PlainTurn[] = turns.map((t) => ({ role: t.role === "assistant" ? "model" : "user", text: t.text }));
   const fbSystem = plainMode ? ASK_SYSTEM : fallbackSystem(b.context, deep);
+  // the helpline card (care.ts): the reader's new question or their last few messages (an answer to "are you thinking
+  // about ending your life?" is often just "yes"), whichever model answers
+  const care = !plainMode && [b.question ?? "", ...(b.history ?? []).filter((t) => t.role === "user").slice(-3).map((t) => t.text)].some((t) => careLevel(t) === 2);
   // Claude only for the helper itself (name cards use the free services, review M3), only when the rate limiter
   // answered, and only under the day's cap (counted only when Claude would be asked).
   const useClaude = order.includes("claude") && !plainMode && limiterOk && (await claudeAllowedToday());
@@ -559,6 +570,8 @@ export async function POST(request: Request) {
           readAsset,
           page: b.page,
           signal: abort.signal,
+          // the gentler refusal only when this question itself calls for the card (Fable, Dec 22)
+          care: careLevel(b.question ?? "") === 2,
         })
       : name === "gemini"
         ? { name, run: async (emit) => pipeText(await geminiText(fbSystem, plainTurns, deep), emit) }
@@ -586,6 +599,8 @@ export async function POST(request: Request) {
           /* the reader went away */
         }
       };
+      // the helpline card, from the reader's own words, whichever model answers (care.ts)
+      if (care) send({ t: "care" });
       try {
         const served = await runProviders(providers, send, (m, d) => console.error(m, d ?? ""));
         if (!served) send({ t: "error", d: "The helper is unavailable right now. Please try again in a little while." });

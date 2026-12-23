@@ -22,6 +22,7 @@ import { SITE_SIDE } from "./site";
 import { cleanChoice, cleanOff, effectiveOff, showingLabel } from "./my-scriptures";
 import { describeChanges } from "./helper/setup";
 import { isHelperAction, MAX_QUESTION, parseEvents, type HelperAction } from "./helper/protocol";
+import { careLevel } from "./helper/care";
 import { isWide, movesScreen, performAction } from "./helper-actions";
 
 /** `state`/`picked`: how the reader answered a card (a tapped choice, Save, Apply, Not now); kept with the conversation. */
@@ -38,6 +39,8 @@ export type ChatMsg = {
   actions?: ActionLine[];
   /** What it is doing right now ("Searching KJV…"), while the answer is coming. */
   status?: string;
+  /** The reader's words called for the helpline card (care.ts); shown beside this answer. */
+  care?: boolean;
 };
 export type AttachedVerse = { reference: string; at?: StudyRef; texts: { abbr: string; name: string; language: string; text: string }[] };
 export type ReadingContext = {
@@ -341,6 +344,8 @@ export async function sendAi(question: string) {
     msgs[msgs.length - 1] = { ...msgs[msgs.length - 1], ...patch };
     set({ messages: msgs }, save);
   };
+  // the helpline card also from here, so it shows even when the request fails (busy, too long, offline): Fable, Dec 22
+  if (careLevel(q) === 2) update({ care: true }, true);
   const actions: ActionLine[] = [];
   const savedPlans = new Set<string>();
   try {
@@ -376,8 +381,11 @@ export async function sendAi(question: string) {
         for (const e of events) {
           if (e.t === "text") {
             text += e.d;
-            update({ text, status: undefined });
+            // the model gave the crisis line (another language, or words the check missed): show the card too. 988 only
+            // appears in the risk rule; the gentler "distress" line names findahelpline.com and gets no card (care.ts)
+            update(/\b988\b/.test(text) ? { text, status: undefined, care: true } : { text, status: undefined });
           } else if (e.t === "status") update({ status: e.d });
+          else if (e.t === "care") update({ care: true }, true);
           else if (e.t === "reset") {
             // a refusal, or Claude failing and another service starting over: its text and its action lines go
             // (what an action already did on screen stays done)
