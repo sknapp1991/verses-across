@@ -383,6 +383,21 @@ importer).
   #14993, from the HTML edition that keeps the Nahuatl ç), both Brinton's English and the Nahuatl text he printed. Each
   was also compared with the OCR of scans of the same printings on archive.org.
 
+## Gap list, batch 3: Tamil Saivite hymns, the Mandaean Book of John, Vivekachudamani (added Dec 23 2026, `scripts/import-gap-3.ts`)
+
+All public domain in the US (published 1921-1924); editions, translators and sources are in each version's catalog
+attribution. Footnotes, note figures, translators' notes and introductions, original-language texts, appendices and
+indexes are left out. Only the OCR's departures from the print are corrected (listed in the importer); the prints' own
+misprints are kept as printed.
+
+- archive.org scans: Hymns of the Tamil Saivite Saints, tr. F. Kingsbury and G. E. Phillips (Calcutta, 1921,
+  `dli.ernet.247996`, settled against five other scans of the printing); The Gnostic John the Baptizer, G. R. S. Mead
+  (London, 1924, Part II only, selections made from Lidzbarski's German, `bwb_C0-DBT-287`, settled against three other
+  scans); Vivekachudamani of Sri Sankaracharya, tr. Swami Madhavananda (Mayavati, 1921, `vivekachudamanio00sankrich`,
+  settled against a second OCR of its page images and, for ties, the 1932 edition).
+
+Each was read in full against the page images and checked by independent samples.
+
 ## Gap list, batch 2: Yezidi sacred books, Kogoshui, Tarjuman al-Ashwaq, Kabir's Bijak (added Dec 22 2026, `scripts/import-gap-2.ts`)
 
 All public domain in the US (published 1911-1924); editions, translators and sources are in each version's catalog attribution. Footnotes, note marks, introductions, commentaries, original-language texts and indexes are left out. Only the e-texts' departures from the print are corrected (listed in the importer); the prints' own misprints are kept as printed.
