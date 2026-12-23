@@ -165,7 +165,14 @@
     { "id": "huainanzi", "name": "Huainanzi", "versification": "huainanzi" },
     { "id": "dadestan-i-denig", "name": "Dadestan-i Denig", "versification": "dadestan-i-denig" },
     { "id": "bundahishn", "name": "Bundahishn", "versification": "bundahishn" },
-    { "id": "zadspram", "name": "Selections of Zadspram", "versification": "zadspram" }
+    { "id": "zadspram", "name": "Selections of Zadspram", "versification": "zadspram" },
+    { "id": "revelations-of-divine-love", "name": "Revelations of Divine Love", "versification": "revelations-of-divine-love" },
+    { "id": "practice-of-the-presence", "name": "The Practice of the Presence of God", "versification": "practice-of-the-presence" },
+    { "id": "city-of-god", "name": "The City of God", "versification": "city-of-god" },
+    { "id": "westminster-standards", "name": "The Westminster Standards", "versification": "westminster-standards" },
+    { "id": "heidelberg-catechism", "name": "The Heidelberg Catechism", "versification": "heidelberg-catechism" },
+    { "id": "book-of-concord", "name": "The Book of Concord", "versification": "book-of-concord" },
+    { "id": "calvin-institutes", "name": "Institutes of the Christian Religion", "versification": "calvin-institutes" }
   ],
   "versions": [
     {
@@ -3678,7 +3685,14 @@
       "sourceUrl": "https://archive.org/details/yogasystemofpata00wooduoft",
       "licensed": false,
       "versification": "ys"
-    }
+    },
+    { "id": "warrack", "work": "revelations-of-divine-love", "abbr": "Warrack", "name": "Julian of Norwich, Revelations of Divine Love (Grace Warrack)", "language": "en", "kind": "native", "dir": "ltr", "year": 1901, "translator": "Grace Warrack (edited from the British Museum manuscript)", "license": "Public Domain", "licenseNote": "Warrack's version of the 14th-century text: the 86 chapters under their headlines. Verse = paragraph. Her introduction, footnotes, glossary and the scribe's postscript are left out.", "attribution": "Julian of Norwich, Revelations of Divine Love, ed. Grace Warrack (London: Methuen, 1901), public domain; Project Gutenberg #52958.", "sourceUrl": "https://www.gutenberg.org/ebooks/52958", "licensed": false, "versification": "revelations-of-divine-love"},
+    { "id": "revell", "work": "practice-of-the-presence", "abbr": "Revell", "name": "Brother Lawrence, The Practice of the Presence of God (Revell)", "language": "en", "kind": "native", "dir": "ltr", "year": 1895, "yearNote": "The printing gives no year; about 1895", "translator": "Translator not named (from the French)", "license": "Public Domain", "licenseNote": "Four conversations and fifteen letters. Verse = paragraph. A few slips in the e-text are corrected.", "attribution": "Brother Lawrence, The Practice of the Presence of God the Best Rule of a Holy Life (New York: Fleming H. Revell), public domain; Project Gutenberg #13871.", "sourceUrl": "https://www.gutenberg.org/ebooks/13871", "licensed": false, "versification": "practice-of-the-presence"},
+    { "id": "dods", "work": "city-of-god", "abbr": "Dods", "name": "Augustine, The City of God (ed. Marcus Dods)", "language": "en", "kind": "native", "dir": "ltr", "year": 1871, "translator": "Marcus Dods and others", "license": "Public Domain", "licenseNote": "All 22 books. Verse = paragraph; each book's preface opens its first chapter. The editor's chapter summaries, footnotes and indexes are left out.", "attribution": "Augustine, The City of God, ed. Marcus Dods, 2 vols (Edinburgh: T. & T. Clark, 1871), public domain; Project Gutenberg #45304 and #45305.", "sourceUrl": "https://www.gutenberg.org/ebooks/45304", "licensed": false, "versification": "city-of-god"},
+    { "id": "assembly", "work": "westminster-standards", "abbr": "Westminster", "name": "Westminster Confession and Shorter Catechism", "language": "en", "kind": "native", "dir": "ltr", "year": 1646, "yearNote": "Confession 1646; Shorter Catechism 1647", "translator": "Written in English by the Westminster Assembly", "license": "Public Domain", "licenseNote": "The 33 chapters of the Confession and the 107 questions of the Shorter Catechism, without proof texts. The Confession follows S. W. Carruthers' 1946 transcription of the 1646 manuscript; the Shorter Catechism is a Wikisource transcription in later spelling, not the exact 1647 text.", "attribution": "The Confession of Faith and the Shorter Catechism of the Westminster Assembly, public domain; text from Wikisource.", "sourceUrl": "https://en.wikisource.org/wiki/The_Confession_of_Faith_of_the_Assembly_of_Divines_at_Westminster", "licensed": false, "versification": "westminster-standards"},
+    { "id": "tiffin-1879", "work": "heidelberg-catechism", "abbr": "1879", "name": "The Heidelberg Catechism (1879 English)", "language": "en", "kind": "native", "dir": "ltr", "year": 1879, "yearNote": "Catechism 1563; this English printing 1879", "translator": "Translator not named", "license": "Public Domain", "licenseNote": "129 questions arranged by the 52 Lord's Days; verse number = question number. Proof texts are left out; a few slips in the transcription are corrected.", "attribution": "The Heidelberg Catechism (Tiffin, Ohio: E. R. Good & Bro., 1879), public domain; text from Wikisource.", "sourceUrl": "https://en.wikisource.org/wiki/The_Heidelberg_Catechism", "licensed": false, "versification": "heidelberg-catechism"},
+    { "id": "triglotta", "work": "book-of-concord", "abbr": "Triglotta", "name": "The Book of Concord (Concordia Triglotta)", "language": "en", "kind": "native", "dir": "ltr", "year": 1921, "translator": "F. Bente and W. H. T. Dau", "license": "Public Domain", "licenseNote": "Only part of the Book of Concord: the Augsburg Confession, its Apology, the Smalcald Articles and both of Luther's Catechisms; the Three Creeds, the Treatise on the Power of the Pope and the Formula of Concord are not included yet. Verse = paragraph. The e-text of the Apology begins partway into Melanchthon's greeting to the reader; its opening is missing.", "attribution": "Triglot Concordia (St. Louis: Concordia, 1921), public domain; Project Gutenberg #275, #6744, #273, #1722 (Project Wittenberg texts); Small Catechism from Wikisource.", "sourceUrl": "https://www.gutenberg.org/ebooks/6744", "licensed": false, "versification": "book-of-concord"},
+    { "id": "allen", "work": "calvin-institutes", "abbr": "Allen", "name": "Calvin, Institutes of the Christian Religion (John Allen)", "language": "en", "kind": "native", "dir": "ltr", "year": 1813, "translator": "John Allen", "license": "Public Domain", "licenseNote": "All four books and Calvin's prefaces; verses are Calvin's numbered sections. Allen's preface, notes and indexes are left out.", "attribution": "John Calvin, Institutes of the Christian Religion, tr. John Allen, 6th American ed. (Philadelphia: Presbyterian Board of Publication), public domain; Project Gutenberg #45001 and #64392.", "sourceUrl": "https://www.gutenberg.org/ebooks/45001", "licensed": false, "versification": "calvin-institutes"}
   ],
   "religions": [
     {
@@ -3972,14 +3986,57 @@
             { "id": "tertullian-praxeas", "name": "Tertullian, Against Praxeas", "work": "ante-nicene-fathers", "chapters": 31, "chapterName": "Tertullian, Against Praxeas" }
           ]
         },
-        { "id": "christian-classics", "name": "Christian Classics", "about": "Three works of Christian devotion: Augustine's Confessions (c. 397 to 400), an account of his life and conversion addressed to God; The Imitation of Christ (15th century, attributed to Thomas à Kempis), four books on the inner life; and The Cloud of Unknowing, an anonymous 14th-century English guide to contemplation.", "layer": "teaching", "items": [
+        { "id": "christian-classics", "name": "Christian Classics", "about": "Augustine's Confessions (c. 397 to 400), his life and conversion addressed to God, and his City of God (413 to 426), on the two cities of God and of the world; The Imitation of Christ (15th century, attributed to Thomas à Kempis); and The Cloud of Unknowing, an anonymous 14th-century English guide to contemplation.", "layer": "teaching", "items": [
           { "id": "confessions", "name": "Augustine, Confessions", "work": "confessions", "chapters": 13, "chapterName": "Confessions, Book" },
           { "id": "imitation-1", "name": "The Imitation of Christ, Book I", "work": "imitation", "chapters": 25, "chapterName": "Imitation of Christ I" },
           { "id": "imitation-2", "name": "The Imitation of Christ, Book II", "work": "imitation", "chapters": 12, "chapterName": "Imitation of Christ II" },
           { "id": "imitation-3", "name": "The Imitation of Christ, Book III", "work": "imitation", "chapters": 59, "chapterName": "Imitation of Christ III" },
           { "id": "imitation-4", "name": "The Imitation of Christ, Book IV", "work": "imitation", "chapters": 18, "chapterName": "Imitation of Christ IV" },
           { "id": "prologue", "name": "The Cloud of Unknowing: Prologue and Prayers", "work": "cloud-of-unknowing", "chapters": 3, "chapterName": "Part" },
-          { "id": "cloud", "name": "The Cloud of Unknowing", "work": "cloud-of-unknowing", "chapters": 75, "chapterName": "Chapter" }
+          { "id": "cloud", "name": "The Cloud of Unknowing", "work": "cloud-of-unknowing", "chapters": 75, "chapterName": "Chapter" },
+          { "id": "city-of-god-1", "name": "Augustine, The City of God, Book I", "work": "city-of-god", "chapters": 36, "chapterName": "City of God I" },
+          { "id": "city-of-god-2", "name": "Augustine, The City of God, Book II", "work": "city-of-god", "chapters": 29, "chapterName": "City of God II" },
+          { "id": "city-of-god-3", "name": "Augustine, The City of God, Book III", "work": "city-of-god", "chapters": 31, "chapterName": "City of God III" },
+          { "id": "city-of-god-4", "name": "Augustine, The City of God, Book IV", "work": "city-of-god", "chapters": 34, "chapterName": "City of God IV" },
+          { "id": "city-of-god-5", "name": "Augustine, The City of God, Book V", "work": "city-of-god", "chapters": 26, "chapterName": "City of God V" },
+          { "id": "city-of-god-6", "name": "Augustine, The City of God, Book VI", "work": "city-of-god", "chapters": 12, "chapterName": "City of God VI" },
+          { "id": "city-of-god-7", "name": "Augustine, The City of God, Book VII", "work": "city-of-god", "chapters": 35, "chapterName": "City of God VII" },
+          { "id": "city-of-god-8", "name": "Augustine, The City of God, Book VIII", "work": "city-of-god", "chapters": 27, "chapterName": "City of God VIII" },
+          { "id": "city-of-god-9", "name": "Augustine, The City of God, Book IX", "work": "city-of-god", "chapters": 23, "chapterName": "City of God IX" },
+          { "id": "city-of-god-10", "name": "Augustine, The City of God, Book X", "work": "city-of-god", "chapters": 32, "chapterName": "City of God X" },
+          { "id": "city-of-god-11", "name": "Augustine, The City of God, Book XI", "work": "city-of-god", "chapters": 34, "chapterName": "City of God XI" },
+          { "id": "city-of-god-12", "name": "Augustine, The City of God, Book XII", "work": "city-of-god", "chapters": 27, "chapterName": "City of God XII" },
+          { "id": "city-of-god-13", "name": "Augustine, The City of God, Book XIII", "work": "city-of-god", "chapters": 24, "chapterName": "City of God XIII" },
+          { "id": "city-of-god-14", "name": "Augustine, The City of God, Book XIV", "work": "city-of-god", "chapters": 28, "chapterName": "City of God XIV" },
+          { "id": "city-of-god-15", "name": "Augustine, The City of God, Book XV", "work": "city-of-god", "chapters": 27, "chapterName": "City of God XV" },
+          { "id": "city-of-god-16", "name": "Augustine, The City of God, Book XVI", "work": "city-of-god", "chapters": 43, "chapterName": "City of God XVI" },
+          { "id": "city-of-god-17", "name": "Augustine, The City of God, Book XVII", "work": "city-of-god", "chapters": 24, "chapterName": "City of God XVII" },
+          { "id": "city-of-god-18", "name": "Augustine, The City of God, Book XVIII", "work": "city-of-god", "chapters": 54, "chapterName": "City of God XVIII" },
+          { "id": "city-of-god-19", "name": "Augustine, The City of God, Book XIX", "work": "city-of-god", "chapters": 28, "chapterName": "City of God XIX" },
+          { "id": "city-of-god-20", "name": "Augustine, The City of God, Book XX", "work": "city-of-god", "chapters": 30, "chapterName": "City of God XX" },
+          { "id": "city-of-god-21", "name": "Augustine, The City of God, Book XXI", "work": "city-of-god", "chapters": 27, "chapterName": "City of God XXI" },
+          { "id": "city-of-god-22", "name": "Augustine, The City of God, Book XXII", "work": "city-of-god", "chapters": 30, "chapterName": "City of God XXII" }
+        ] },
+        { "id": "christian-mystics", "name": "Christian Mystics", "layer": "teaching", "about": "Writings on prayer and the inner life: Julian of Norwich's Revelations of Divine Love (14th century), the first book in English known to be written by a woman, and Brother Lawrence's conversations and letters on practising the presence of God (17th century).", "items": [
+          { "id": "revelations", "name": "Julian of Norwich, Revelations of Divine Love", "work": "revelations-of-divine-love", "chapters": 86, "chapterName": "Revelations, chapter" },
+          { "id": "conversations", "name": "Brother Lawrence: Conversations", "work": "practice-of-the-presence", "chapters": 4, "chapterName": "Conversation" },
+          { "id": "letters", "name": "Brother Lawrence: Letters", "work": "practice-of-the-presence", "chapters": 15, "chapterName": "Letter" }
+        ] },
+        { "id": "protestant-confessions", "name": "Protestant Confessions", "layer": "teaching", "about": "The statements that shaped Protestant belief: the Lutheran Augsburg Confession, its Apology, the Smalcald Articles and Luther's two Catechisms (from the Book of Concord), Calvin's Institutes, the Heidelberg Catechism and the Westminster Confession and Shorter Catechism.", "items": [
+          { "id": "confession", "name": "The Westminster Confession of Faith", "work": "westminster-standards", "chapters": 33, "chapterName": "Westminster Confession, chapter" },
+          { "id": "shorter-catechism", "name": "The Westminster Shorter Catechism", "work": "westminster-standards", "chapters": 1, "chapterName": "Shorter Catechism" },
+          { "id": "catechism", "name": "The Heidelberg Catechism", "work": "heidelberg-catechism", "chapters": 52, "chapterName": "Lord's Day" },
+          { "id": "augsburg-preface", "name": "Augsburg Confession: Preface", "work": "book-of-concord", "chapters": 1, "chapterName": "Augsburg Preface" },
+          { "id": "augsburg", "name": "The Augsburg Confession", "work": "book-of-concord", "chapters": 29, "chapterName": "Augsburg, article" },
+          { "id": "apology", "name": "Apology of the Augsburg Confession", "work": "book-of-concord", "chapters": 26, "chapterName": "Apology, part" },
+          { "id": "smalcald", "name": "The Smalcald Articles", "work": "book-of-concord", "chapters": 23, "chapterName": "Smalcald, part" },
+          { "id": "small-catechism", "name": "Luther's Small Catechism", "work": "book-of-concord", "chapters": 9, "chapterName": "Small Catechism, part" },
+          { "id": "large-catechism", "name": "Luther's Large Catechism", "work": "book-of-concord", "chapters": 27, "chapterName": "Large Catechism, part" },
+          { "id": "institutes-preface", "name": "Calvin, Institutes: Prefaces", "work": "calvin-institutes", "chapters": 2, "chapterName": "Preface" },
+          { "id": "institutes-1", "name": "Calvin, Institutes, Book I", "work": "calvin-institutes", "chapters": 18, "chapterName": "Institutes I" },
+          { "id": "institutes-2", "name": "Calvin, Institutes, Book II", "work": "calvin-institutes", "chapters": 17, "chapterName": "Institutes II" },
+          { "id": "institutes-3", "name": "Calvin, Institutes, Book III", "work": "calvin-institutes", "chapters": 25, "chapterName": "Institutes III" },
+          { "id": "institutes-4", "name": "Calvin, Institutes, Book IV", "work": "calvin-institutes", "chapters": 20, "chapterName": "Institutes IV" }
         ] },
         {
           "id": "ethiopian-tradition",

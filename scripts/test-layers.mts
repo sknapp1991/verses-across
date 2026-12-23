@@ -125,7 +125,7 @@ check("layer id", layerId("christianity", "beyond"), "l:christianity/beyond");
 check("Christianity", groupsOf("christianity"), [
   ["scripture", ["ot", "nt"]],
   ["beyond", ["apocrypha", "catholic-ot", "catholic-nt", "ethiopian-ot", "ethiopian-nt"]],
-  ["teaching", ["early-church", "christian-classics", "ethiopian-tradition", "catholic-theology"]],
+  ["teaching", ["early-church", "christian-classics", "christian-mystics", "protestant-confessions", "ethiopian-tradition", "catholic-theology"]],
 ]);
 // (the Catholic canon is one more row; its books are on the Testaments' shelves too, and count once)
 check("Christianity: Beyond the canon counts", countLine(layerCount(layerGroups("christianity", rel("christianity").collections)[1].cols)), "3 shelves, 100 books"); // +2 Enoch (Dec 20), +3 Enoch (Dec 22)
@@ -207,23 +207,23 @@ check(
   check("Protestant", menu("protestant"), [
     ["scripture", ["ot", "nt"]],
     ["beyond", ["apocrypha", "ethiopian-ot", "ethiopian-nt"]],
-    ["teaching", ["early-church", "christian-classics", "ethiopian-tradition", "catholic-theology"]],
+    ["teaching", ["early-church", "christian-classics", "christian-mystics", "protestant-confessions", "ethiopian-tradition", "catholic-theology"]],
   ]);
   check("Catholic: the Catholic Bible is Scripture", menu("catholic"), [
     ["scripture", ["catholic-ot", "catholic-nt"]],
     ["beyond", ["apocrypha", "ethiopian-ot", "ethiopian-nt"]],
-    ["teaching", ["early-church", "christian-classics", "ethiopian-tradition", "catholic-theology"]],
+    ["teaching", ["early-church", "christian-classics", "christian-mystics", "protestant-confessions", "ethiopian-tradition", "catholic-theology"]],
   ]);
   // (not the whole Apocrypha shelf: it holds books no church reads as Scripture, like the Gospel of Thomas)
   check("Orthodox: the shared 73 as Scripture, the extra Orthodox books beyond", menu("orthodox"), [
     ["scripture", ["catholic-ot", "catholic-nt"]],
     ["beyond", ["apocrypha", "ethiopian-ot", "ethiopian-nt"]],
-    ["teaching", ["early-church", "christian-classics", "ethiopian-tradition", "catholic-theology"]],
+    ["teaching", ["early-church", "christian-classics", "christian-mystics", "protestant-confessions", "ethiopian-tradition", "catholic-theology"]],
   ]);
   check("Ethiopian: the Ethiopian canon into Scripture", menu("ethiopian"), [
     ["scripture", ["ot", "nt", "ethiopian-ot", "ethiopian-nt"]],
     ["beyond", ["apocrypha"]],
-    ["teaching", ["early-church", "christian-classics", "ethiopian-tradition", "catholic-theology"]],
+    ["teaching", ["early-church", "christian-classics", "christian-mystics", "protestant-confessions", "ethiopian-tradition", "catholic-theology"]],
   ]);
   for (const c of CANONS) {
     const shown = layerGroups("christianity", chr.collections, canonOverrides(c.id)).flatMap((g) => g.cols);

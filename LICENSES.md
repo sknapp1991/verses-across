@@ -330,6 +330,16 @@ Brihadaranyaka, Svetasvatara, Kaushitaki, Maitrayaniya) in F. Max Müller's tran
 the East vols. 1 (1879) and 15 (1884), public domain, from the Internet Sacred Text Archive
 (`scripts/import-upanishads.ts`). Footnotes are left out. (Müller didn't translate the Mandukya.)
 
+## Christian mystics, Protestant confessions, The City of God (added Dec 22 2026, `scripts/import-christian.ts`)
+
+All public domain; editions, translators and sources are in each version's catalog attribution. Footnotes, editors'
+introductions and indexes are left out; slips in the e-texts are corrected (listed in the importer).
+- Project Gutenberg: Julian of Norwich (Warrack 1901, #52958), Brother Lawrence (Revell, #13871), Augustine's City of
+  God (Dods 1871, #45304-5), Calvin's Institutes (Allen, #45001 and #64392), most of the Book of Concord (Triglot
+  Concordia 1921, #275, #6744, #273, #1722).
+- Wikisource: Luther's Small Catechism, the Westminster Confession (Carruthers' 1946 transcription of the 1646
+  manuscript) and Shorter Catechism, the Heidelberg Catechism (1879).
+
 ## Markandeya Purana (Hinduism, added Dec 22 2026)
 
 F. Eden Pargiter, "The Markandeya Purana, translated with notes" (Bibliotheca Indica; Calcutta: Asiatic Society of

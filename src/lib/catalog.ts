@@ -74,6 +74,13 @@ export type BookEntry = CatalogItem & { religion: Religion; collection: Collecti
 export const DEFAULT_VERSIONS: Record<string, string[]> = {
   bible: ["kjv", "web", "rvr1909"],
   tanakh: ["jps1917", "mt"],
+  "revelations-of-divine-love": ["warrack"],
+  "practice-of-the-presence": ["revell"],
+  "city-of-god": ["dods"],
+  "westminster-standards": ["assembly"],
+  "heidelberg-catechism": ["tiffin-1879"],
+  "book-of-concord": ["triglotta"],
+  "calvin-institutes": ["allen"],
   dhammapada: ["sujato", "pli"],
   tipitaka: ["sc-en", "sc-pli"],
   abhidhamma: ["abh-pli"],

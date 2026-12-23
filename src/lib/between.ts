@@ -67,7 +67,7 @@ export function christianityShelves<C extends Shelf>(cols: readonly C[], off: re
     const c = byId.get(id);
     return c && take(id).length ? [{ ...c, layer: c.layer ?? "teaching" }] : [];
   };
-  const known = new Set(["ot", "nt", "apocrypha", "catholic-ot", "catholic-nt", "ethiopian-ot", "ethiopian-nt", "ethiopian-tradition", "early-church", "christian-classics", "catholic-theology"]);
+  const known = new Set(["ot", "nt", "apocrypha", "catholic-ot", "catholic-nt", "ethiopian-ot", "ethiopian-nt", "ethiopian-tradition", "early-church", "christian-classics", "catholic-theology", "christian-mystics", "protestant-confessions"]);
   return [
     { ...ot, layer: "scripture" as const },
     ...virtual(BETWEEN_ID, BETWEEN_NAME, "scripture", between, BETWEEN_LINE),
@@ -77,6 +77,8 @@ export function christianityShelves<C extends Shelf>(cols: readonly C[], off: re
     ...whole("early-church"),
     ...whole("christian-classics"),
     ...whole("catholic-theology"),
+    ...whole("christian-mystics"),
+    ...whole("protestant-confessions"),
     ...cols.filter((c) => !known.has(c.id)), // (a shelf added later keeps its own place)
   ];
 }

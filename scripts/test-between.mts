@@ -45,7 +45,7 @@ check("Everything: Between is the full union, each book once", [between(all)?.le
 check("Everything: layers in order", layerGroups("christianity", all).map((g) => [g.layer, g.cols.map((c) => c.id)]), [
   ["scripture", ["ot", "between", "nt"]],
   ["beyond", ["ethiopian-writings", "early-writings"]],
-  ["teaching", ["early-church", "christian-classics", "catholic-theology"]],
+  ["teaching", ["early-church", "christian-classics", "catholic-theology", "christian-mystics", "protestant-confessions"]],
 ]);
 check("the Catholic 48-book shelves are not in the menu", ids(all).some((i) => i.startsWith("catholic-o") || i === "catholic-nt"), false);
 check("Genesis shows once", all.filter((c) => c.items.some((i) => i.id === "gen")).map((c) => c.id), ["ot"]);
