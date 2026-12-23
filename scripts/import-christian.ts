@@ -2086,6 +2086,10 @@ const IC_READ = String.raw`
 3.1:10|and ourselves.\nT|and ourselves.
 # pdf page 132: "I was struck by the words of the Bride"
 5.1:10|struck by ¦:he words|struck by the words
+# pdf pp. 274-275: no "of" at the page turn ("the sovereign gift it is / receiving"); it came from a pencil mark
+7.2:1|the sovereign gift it is of receiving|the sovereign gift it is receiving
+# 6.4:15 "spread,will" is a type slip (no space); house style puts the space in
+6.4:15|spread,will|spread, will
 # pdf page 225: the first paragraph of the section is set as one paragraph; the OCR broke it at each line end (pencil marks in the margin)
 6.7:8|whose lives greatly\nbenefits and|whose lives greatly benefits and
 6.7:8|cannot think what\nsuch persons|cannot think what such persons
@@ -2101,7 +2105,7 @@ const IC_READ = String.raw`
 6.7:8|cannot believe that\nany one|cannot believe that any one
 6.7:8|they misunderstand their\nown minds|they misunderstand their own minds
 # pdf pages 195-196: the paragraph "I, too, do not understand this ... recalling it exactly." ends section 6; section 7 opens at its printed number, "Neither was Moses"
-6.4:6|do not comprehend them?'|do not comprehend them?'\nI, too, do not understand this, but I know that certain truths of the greatness of God remain so impressed on the spirit by this favour that, did not faith teach Who He is and that it is bound to believe He is God, the soul would henceforth worship Him as such, as did Jacob when he saw the ladder. Doubtless the Patriarch learnt other secrets he was unable to reveal, for unless he had received more interior light he could never have discovered such sublime mysteries merely by watching angels ascending and descending the steps. I am not certain whether this quotation is correct; although I have heard the passage, I cannot feel sure of recalling it exactly.
+6.4:6|do not comprehend them?'|do not comprehend them?' I, too, do not understand this, but I know that certain truths of the greatness of God remain so impressed on the spirit by this favour that, did not faith teach Who He is and that it is bound to believe He is God, the soul would henceforth worship Him as such, as did Jacob when he saw the ladder. Doubtless the Patriarch learnt other secrets he was unable to reveal, for unless he had received more interior light he could never have discovered such sublime mysteries merely by watching angels ascending and descending the steps. I am not certain whether this quotation is correct; although I have heard the passage, I cannot feel sure of recalling it exactly.
 6.4:7|I, too, do not understand this, but I know that certain truths of the greatness of God remain so impressed on the spirit by this favour that, did not faith teach Who He is and that it is bound to believe He is God, the soul would henceforth worship Him as such, as did Jacob when he saw the ladder. Doubtless the Patriarch learnt other secrets he was unable to reveal, for unless he had received more interior light he could never have discovered such sublime mysteries merely by watching angels ascending and descending the steps. I am not certain whether this quotation is correct; although I have heard the passage, I cannot feel sure of recalling it exactly.\nNeither was Moses|Neither was Moses
 # pdf page 172: one paragraph over the line ("His Majesty arouses it")
 6.2:2|His\nMajesty arouses|His Majesty arouses
@@ -2123,6 +2127,10 @@ const IC_READ = String.raw`
 
 // BEGIN DN_SPLITS
 const DN_SPLITS = String.raw`
+# pdf page 78: section 5 opens with its printed number ("5. It is necessary now"), which the OCR ran into section 4
+1.11:4|It is necessary now|5
+# pdf page 31: BOOK I. OF THE NIGHT OF SENSE: its stanza, set over its opening paragraph ("In the first stanza"), which is not part of the explanation before it
+s.2:1|In the first stanza|2|In a dark night,\nWith anxious love inflamed,\nO, happy lot!\nForth unobserved I went,\nMy house being now at rest.
 `;
 // END DN_SPLITS
 
@@ -2216,6 +2224,7 @@ s.2:1|hereinafter explain I—which|hereinafter explain—which
 1.10:1|not being at work.'|not being at work.
 # pdf page 75: "'Still,¹ I do not mean" (figure 1 is a footnote)
 1.10:8|'Still,'I do not|'Still, I do not
+# Book I ch. 11 rows use the verse numbers from before DN_SPLITS splits 1.11:4
 # pdf page 76: "of himself, 'My heart is inflamed, ... and knew not.'²"
 1.11:1|himself, My heart|himself, 'My heart
 # pdf page 76: "knew not.' That is, 'my heart hath been inflamed' in the love of contemplation ; 'my reins,' that is"
@@ -2652,6 +2661,38 @@ s.2:1|hereinafter explain I—which|hereinafter explain—which
 2.25:4|In that happy night.|In that happy night,
 # pdf page 226: as above
 2.25:4|Seeing nought myself.|Seeing nought myself,
+# a paragraph runs on where the OCR broke it (pages as in the proofreader's notes)
+1.2:4|envy and disquietude.\nThey are|envy and disquietude. They are
+1.2:10|right in anything.\nWhen others|right in anything. When others
+1.4:2|of spiritual communications.\nFor very|of spiritual communications. For very
+1.6:6|God within themselves.\nSo much|God within themselves. So much
+1.12:8|up in darkness.'\nGod enlightens|up in darkness.' God enlightens
+1.13:4|dries up and\nwithers, so|dries up and withers, so
+2.5:4|and our understanding.\nThis is|and our understanding. This is
+2.6:8|are now fulfilled:\n'Heap together|are now fulfilled: 'Heap together
+2.7:3|me with wormwood.\nAnd He|me with wormwood. And He
+2.11:8|it burn marvellously.\nThese two|it burn marvellously. These two
+2.12:5|a living understanding.\nThis is|a living understanding. This is
+2.17:10|and perfect knowledges?'\nthat is,|and perfect knowledges?' that is,
+2.24:2|contest and purgation:\nthat is,|contest and purgation: that is,
+# Book I ch. 11 rows use the verse numbers from before DN_SPLITS splits 1.11:4
+# pdf pages 77-78: the line "O happy lot!" stands over section 4, not at the end of section 3
+1.11:3|the following line:\nO happy lot!|the following line:
+1.11:4|When God establishes the soul|O happy lot!\nWhen God establishes the soul
+# pdf page 226: the closing stanza is set in five lines
+2.25:4|In secret, seen of none, Seeing nought myself,|In secret, seen of none,\nSeeing nought myself,
+2.25:4|Without other light or guide Save that|Without other light or guide\nSave that
+# pdf page 78: the line "Forth unobserved I went." stands over section 6
+1.11:4|these words:\nForth unobserved I went.|these words:
+1.11:6|This going forth of the soul|Forth unobserved I went.\nThis going forth of the soul
+# pdf page 97: "degree of union" (the letter is smudged on this copy; Columbia's copy of the same printing reads "of")
+1.14:6|degree or union|degree of union
+# commas lost where a footnote figure was cut (pdf p54, p115)
+1.6:4|is the will of God the moment|is the will of God, the moment
+2.5:9|heavy and oppressive though neither|heavy and oppressive, though neither
+# chapter notes (v 0): small capitals and a closed-up dash
+s.1:0|THE stanzas|The stanzas
+2.23:0|fourth line— describes|fourth line—describes
 `;
 // END DN_READ
 

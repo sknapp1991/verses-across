@@ -339,6 +339,10 @@ introductions and indexes are left out; slips in the e-texts are corrected (list
   Concordia 1921, #275, #6744, #273, #1722).
 - Wikisource: Luther's Small Catechism, the Westminster Confession (Carruthers' 1946 transcription of the 1646
   manuscript) and Shorter Catechism, the Heidelberg Catechism (1879).
+- Internet Archive scans, OCR settled against other printings and corrected against the page images: Theologia
+  Germanica (Winkworth, 1893; `theologiagermani00winkuoft`), Teresa of Ávila's Interior Castle (Benedictines of
+  Stanbrook, 3rd ed. 1921; `interiorcastleor00tere`), John of the Cross's Dark Night of the Soul (Lewis/Zimmerman, 1916;
+  `darknightofsoulc00john`).
 - The Book of Common Prayer (1928, Episcopal Church; public domain): transcription by Charles Wohlers, Satucket
   Software (justus.anglican.org), corrected against six archive.org scans of 1929 printings (`scripts/bcp-fixes.json`).
   Its header reads: "You may redistribute this document electronically provided no fee is charged and this header
