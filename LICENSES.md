@@ -398,6 +398,25 @@ OCR's departures from the print are corrected (listed in the importer); the prin
 
 Each was read in full against the page images and checked by independent samples.
 
+## Gap list, batch 7: Iamblichus, On the Mysteries, and Porphyry's Cave of the Nymphs and Letter to Marcella (added Dec 23 2026, `scripts/import-gap-7.ts`)
+
+Public domain (published 1821-1896); editions, translators and sources are in each version's catalog attribution.
+Introductions, prefaces, footnotes and translators' notes are left out. The prints' own misprints are kept as printed;
+the e-texts' departures from the print are put back (listed in the importer).
+
+- Project Gutenberg (Distributed Proofreaders):
+  - Iamblichus on the Mysteries of the Egyptians, Chaldeans, and Assyrians, tr. Thomas Taylor (1821; second edition,
+    London: Bertram Dobell and Reeves and Turner, 1895), #72815, compared word by word with the OCR of three scans of
+    the 1895 printing (archive.org `b24884170`, `iamblichusonmys00taylgoog`, `iamblichusonmyst0000iamb`).
+  - Porphyry, On the Cave of the Nymphs, tr. Thomas Taylor, in Select Works of Porphyry (London: Thomas Rodd, 1823),
+    #77014, compared with two OCRs of the scan `selectworksporp00taylgoog` and the OCR of the 1917 reprint
+    (`onthecaveoftheny00porpuoft`).
+- archive.org scan: Porphyry the Philosopher to his Wife Marcella, tr. Alice Zimmern (London: George Redway, 1896,
+  pp. 53-78, `cu31924029006141`, settled against two other scans of the printing) and read in full against the page
+  images.
+
+Every place where the scans agreed against the e-text was read on the page images.
+
 ## Gap list, batch 5: the Amazulu, Parts II-IV, and Plotinus' Second Ennead (added Dec 23 2026, `scripts/import-gap-5.ts`)
 
 Public domain in the United States (published 1868-1921); editions, translators and sources are in each version's
