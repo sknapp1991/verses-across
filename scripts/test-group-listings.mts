@@ -510,6 +510,43 @@ check("the cap counts listed and under review only (hidden ones don't)", r.statu
   check("message report: gone after the keep days", rows().length === 0);
 }
 
+/* ---- 10c. (Dec 23) someone removed from the group can still report (Fable): their card is gone, they still read ---- */
+{
+  const G = await makeGroup(3);
+  const [owner, other, removed] = G.ids;
+  const log = {
+    v: 1,
+    msgs: [
+      { id: "eeeeeeee-111", from: other, at: now, ct: "Q".repeat(40) },
+      { id: "eeeeeeee-222", from: other, to: owner, at: now, ct: "W".repeat(40) },
+      { id: "eeeeeeee-333", from: removed, at: now, ct: "R".repeat(40) },
+      { id: "eeeeeeee-444", from: other, to: removed, at: now, ct: "S".repeat(40) },
+    ],
+  };
+  await bucket.put(`groupchat/${G.gid}`, bytes(JSON.stringify(log)));
+  await bucket.delete(`group/${G.gid}/${removed}`);
+  await bucket.put(`group/${G.gid}/roles`, bytes(JSON.stringify({ owner, mods: {}, joined: {}, at: now, removed: { [removed]: now } })));
+  const rows = () => db.raw.prepare("SELECT * FROM group_message_reports WHERE gid = ?").all(G.gid) as Record<string, unknown>[];
+  const send = (key: string, msg: string, ip: string, e: ListingsEnv = env) =>
+    reportMessage(req(`/api/group/${G.gid}/chat/report`, { method: "POST", ip, key, body: JSON.stringify({ reason: "harassment", note: "", msg }) }), G.gid, e).then(J);
+  let x = await send(G.keys[2], "eeeeeeee-111", "198.51.100.40");
+  check("removed member: can report a message (card gone, on the removed list)", x.status === 200 && x.body?.stored === true && rows().length === 1);
+  x = await send(G.keys[2], "eeeeeeee-111", "198.51.100.41");
+  check("removed member: still one report per message", x.status === 200 && x.body?.stored === false && rows().length === 1);
+  x = await send(G.keys[2], "eeeeeeee-333", "198.51.100.42");
+  check("removed member: never their own message", x.status === 403 && rows().length === 1);
+  x = await send(G.keys[2], "eeeeeeee-222", "198.51.100.43");
+  check("removed member: not a whisper to someone else", x.status === 403 && rows().length === 1);
+  x = await send(G.keys[2], "eeeeeeee-444", "198.51.100.44");
+  check("removed member: a whisper sent to them, yes", x.status === 200 && rows().length === 2);
+  const busy: ListingsEnv = { ...env, DIRECTORY_LIMIT: { limit: async () => ({ success: false }) } };
+  x = await send(G.keys[2], "eeeeeeee-111", "198.51.100.45", busy);
+  check("removed member: the network's limit still comes first", x.status === 429);
+  await bucket.put(`group/${G.gid}/roles`, bytes(JSON.stringify({ owner, mods: {}, joined: {}, at: now })));
+  x = await send(G.keys[2], "eeeeeeee-444", "198.51.100.46");
+  check("no card and not removed (left, or let back in before reopening): told to open the group again", x.status === 403 && /Open the group again/.test(String(x.body?.error)));
+}
+
 /* ---- 11. the same tables everywhere ---- */
 const norm = (q: string) => q.replace(/\s+/g, " ").replace(/\s*([(),])\s*/g, "$1").trim();
 const sqlFile = readFileSync(new URL("../data/groups/listings.sql", import.meta.url), "utf8")

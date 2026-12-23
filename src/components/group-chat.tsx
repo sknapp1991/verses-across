@@ -8,6 +8,8 @@
  * Safety (Dec 22, docs/psychology-for-people-and-ai.md rec. 6): the group norms on top (and the leader's own line), and
  * one ⋯ menu on each message from someone else (in every mode, so Simple mode gets no new buttons): hide it, mute its
  * sender (on this device), report it. src/lib/group-safety.ts keeps the mutes and hidden messages.
+ * (Dec 23) The leader and co-leaders also get "Remove from group…" there (`onRemove`; the confirm is in
+ * groups-section.tsx), and a removed member reads on without the message box.
  */
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ensureWhisperKeys, loadChat, sendChat, type ChatLine } from "@/lib/group-chat";
@@ -60,7 +62,7 @@ export function useGroupSafety(code: string) {
  * The ⋯ on one message (Dec 22): a small menu that opens under the line (inline, so the chat's scroll box never cuts it
  * off). Real buttons; arrow keys move, Escape closes and goes back to ⋯.
  */
-function MessageMenu({ id, label, items }: { id: string; label: string; items: { label: string; onSelect: () => void }[] }) {
+export function MessageMenu({ id, label, items }: { id: string; label: string; items: { label: string; onSelect: () => void }[] }) {
   const [open, setOpen] = useState(false);
   const btnRef = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
@@ -162,7 +164,7 @@ function ReportMessage({ g, line, name, muted, onClose }: { g: MyGroup; line: Ch
     return (
       <div className="space-y-3 px-4 py-3 text-sm">
         {head("Thank you")}
-        <p>Your report is with the team. They can take an open group out of the directory; they can&rsquo;t remove someone from a group yet. Muting works right away.</p>
+        <p>Your report is with the team. They can take an open group out of the directory. The group&rsquo;s leader and co-leaders can remove someone from the group. Muting works right away.</p>
         {!muted && <p className="text-muted">Would you like to mute {name} too? Their messages will fold away on this device. You can unmute them any time.</p>}
         <div className="flex gap-2">
           {!muted && (
@@ -260,6 +262,9 @@ export function GroupChat({
   tall = false,
   norm,
   showNorms = false,
+  removed = false,
+  canRemove,
+  onRemove,
 }: {
   g: MyGroup;
   members: Member[];
@@ -268,6 +273,11 @@ export function GroupChat({
   tall?: boolean;
   norm?: string | null;
   showNorms?: boolean;
+  /** (Dec 23) I was removed from this group: read only */
+  removed?: boolean;
+  /** (Dec 23) whether I may remove this member (the same rule as the server's), and asking to (a confirm follows) */
+  canRemove?: (id: string) => boolean;
+  onRemove?: (id: string) => void;
 }) {
   const pendingVerse = usePendingVerse();
   const safety = useGroupSafety(g.code);
@@ -445,6 +455,7 @@ export function GroupChat({
             },
           },
       { label: "Report…", onSelect: () => setReporting(l) },
+      ...(onRemove && canRemove?.(l.from) && names.has(l.from) ? [{ label: `Remove ${who} from group…`, onSelect: () => onRemove(l.from) }] : []),
     ];
   };
   const closeReport = () => {
@@ -578,6 +589,12 @@ export function GroupChat({
           {err}
         </p>
       )}
+      {removed ? (
+        <p role="note" className="rounded-lg bg-raised px-3 py-2 text-xs text-muted">
+          You were removed from this group, so you can&apos;t post here. You can still read the chat, new messages included.
+        </p>
+      ) : (
+        <>
       {pendingVerse && (
         <div className="rounded-lg border border-accent/50 bg-accent-soft px-3 py-2 text-xs">
           <p className="font-semibold text-ink">📖 {pendingVerse.label}</p>
@@ -623,6 +640,8 @@ export function GroupChat({
           Send
         </button>
       </form>
+        </>
+      )}
       {/* folded away, so the panel stays tidy (my brother's ticket e233bcc5) */}
       <details className="text-[11px] text-faint">
         <summary className="cursor-pointer select-none hover:text-muted">How the chat works ⓘ</summary>
@@ -630,7 +649,8 @@ export function GroupChat({
           /w name message whispers to one person; /r replies to the last one who whispered you; Tab after /w goes to the
           next name. Anyone with this group&rsquo;s code can read the chat; a whisper only the two of you. Messages stay
           after someone leaves. The ⋯ on a message hides it, mutes its sender (only on this device; they aren&rsquo;t told) or
-          reports it to the team. Someone you muted who comes back under a new name would need muting again.
+          reports it to the team; the group&rsquo;s leader and co-leaders can also remove its sender from the group. Someone you
+          muted who comes back under a new name would need muting again.
           {g.noWhispers && " Whispers are off for you in this group (Settings), so others can’t whisper you here."}
         </p>
       </details>

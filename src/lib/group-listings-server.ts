@@ -31,6 +31,7 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { HEX64, json, sha256hex, type Bucket } from "./sync-server";
 import { readRoles } from "./group-roles-server";
+import { isRemoved } from "./group-removal";
 import { catalog, findBook, sideOfWork } from "./catalog";
 import { LIBRARY_SHELVES, SITE_SIDE, type Side } from "./site";
 import { cleanText, publicTextProblem } from "./text-guard";
@@ -607,7 +608,8 @@ export async function reportMessage(request: Request, gid: string, env: Listings
     const key = request.headers.get("x-member-key") ?? "";
     if (key.length < 32) return notIn();
     const me = await sha256hex(key);
-    if (!(await env.SYNC.head(`group/${gid}/${me}`))) return notIn();
+    // (Dec 23) or someone removed from the group: their card is gone, but they still read the chat, so they can report
+    if (!(await env.SYNC.head(`group/${gid}/${me}`)) && !isRemoved((await readRoles(env.SYNC, gid))?.roles, me)) return notIn();
     const raw = await readCapped(request, 6000);
     if (raw === null) return json({ error: "That report is too long." }, 413);
     const b = JSON.parse(raw) as Row;

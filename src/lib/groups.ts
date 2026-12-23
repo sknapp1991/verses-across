@@ -17,6 +17,7 @@ import { touch } from "./stamps";
 import { cardBadges } from "./issued-badges";
 import type { ListingInput, OwnListing, PublicListing } from "./open-groups";
 import { clearGroupSafety, type MessageReport } from "./group-safety";
+import { clearRemovedNames, isRemoved } from "./group-removal";
 import { familyShare, openShare, quietForOpen, sharesBook, type Share } from "./share-defaults";
 import { getStreakView } from "./settings";
 import { isStreakBadge } from "./streak-view";
@@ -77,10 +78,13 @@ export type Profile = {
 };
 /** `seen`: when this member's app last wrote their card (opened the group), from the server. */
 export type Member = Card & { id: string; mine: boolean; seen: number };
-/** Who runs the group, by member id (server: src/app/api/group/[gid]/roles/route.ts). Null: no owner yet. */
-export type Roles = { owner: string; mods: Record<string, number>; joined: Record<string, number>; at: number };
-/** `gid`: the group's id on the server (what badge proofs are made for). */
-export type GroupView = { meta: GroupMeta | null; metaEtag: string | null; members: Member[]; roles: Roles | null; me: string; gid: string };
+/** Who runs the group, by member id (server: rolesAction in src/lib/group-server.ts). Null: no owner yet. */
+export type Roles = { owner: string; mods: Record<string, number>; joined: Record<string, number>; at: number; removed?: Record<string, number> };
+/**
+ * `gid`: the group's id on the server (what badge proofs are made for). `removed` (Dec 23): the leader or a co-leader
+ * removed me (src/lib/group-removal.ts): I can still read, but not post or update my card.
+ */
+export type GroupView = { meta: GroupMeta | null; metaEtag: string | null; members: Member[]; roles: Roles | null; me: string; gid: string; removed: boolean };
 
 const KEY = "va-groups:v1";
 let groups: MyGroup[] | null = null;
@@ -296,7 +300,11 @@ async function publish(g: MyGroup, meta: GroupMeta | null) {
     headers: { "content-type": "application/octet-stream", "x-member-key": g.secret },
     body: (await seal(k.key, await myCard(g, meta, k.id, mid))) as BodyInit,
   });
-  if (!res.ok) throw new Error((await res.json().catch(() => null))?.error ?? "Couldn’t update the group.");
+  if (!res.ok) {
+    const j = (await res.json().catch(() => null)) as { error?: string; removed?: boolean } | null;
+    if (j?.removed) return "removed" as const; // (Dec 23) removed from the group: reading goes on
+    throw new Error(j?.error ?? "Couldn’t update the group.");
+  }
 }
 
 /** Everyone's cards (and refresh mine first). */
@@ -312,7 +320,7 @@ export async function loadGroup(g: MyGroup, opts: { publishFirst?: boolean } = {
   let meta: GroupMeta | null = null;
   if (raw?.meta) meta = await open<GroupMeta>(k.key, fromBase64(raw.meta.data)).catch(() => null);
   if (meta) noteFinished(g, meta);
-  if (opts.publishFirst !== false) {
+  if (opts.publishFirst !== false && !isRemoved(raw?.roles, await memberId(g.secret))) {
     await publish(g, meta);
     raw = await get();
   }
@@ -324,7 +332,7 @@ export async function loadGroup(g: MyGroup, opts: { publishFirst?: boolean } = {
     if (c) members.push({ ...c, id: m.id, mine: m.id === mine, seen: m.at ? Date.parse(m.at) : 0 });
   }
   members.sort((a, b) => (b.weekMins ?? -1) - (a.weekMins ?? -1) || a.name.localeCompare(b.name));
-  const view: GroupView = { meta, metaEtag: raw.meta?.etag ?? null, members, roles: raw.roles ?? null, me: mine, gid: k.id };
+  const view: GroupView = { meta, metaEtag: raw.meta?.etag ?? null, members, roles: raw.roles ?? null, me: mine, gid: k.id, removed: isRemoved(raw.roles, mine) };
   lastViews.set(g.code, view);
   viewSubs.forEach((l) => l());
   return view;
@@ -362,8 +370,9 @@ export async function updateMeta(g: MyGroup, meta: GroupMeta, etag: string | nul
   if (meta.name !== g.name) saveGroups(getGroups().map((x) => (x.code === g.code ? { ...x, name: meta.name } : x)));
 }
 
-/** A roles action (claim, mod, unmod, owner, takeover): see the server route. Throws the server's message. */
-export async function groupRole(g: MyGroup, action: "claim" | "mod" | "unmod" | "owner" | "takeover", target?: string): Promise<Roles> {
+/** A roles action (claim, mod, unmod, owner, takeover; remove, unremove: Dec 23): see src/lib/group-server.ts. Throws the server's message. */
+export type RoleAction = "claim" | "mod" | "unmod" | "owner" | "takeover" | "remove" | "unremove";
+export async function groupRole(g: MyGroup, action: RoleAction, target?: string): Promise<Roles> {
   const k = await keysFor(g.code);
   const res = await fetch(`/api/group/${k.id}/roles`, {
     method: "POST",
@@ -376,7 +385,7 @@ export async function groupRole(g: MyGroup, action: "claim" | "mod" | "unmod" | 
 }
 
 /** What I may do in a group: run it (owner, moderator), and whether I'm next in line to take it over (the same rule
- * as the server's takeover, src/app/api/group/[gid]/roles/route.ts). `ownerLeft`: the owner isn't in the group. */
+ * as the server's takeover, rolesAction in src/lib/group-server.ts). `ownerLeft`: the owner isn't in the group. */
 export function myRole(view: GroupView) {
   const r = view.roles;
   const AWAY = 30 * 86_400_000;
@@ -433,6 +442,7 @@ export async function leaveGroup(g: MyGroup) {
   if (!res || !(res.ok || res.status === 404)) throw new Error(navigator.onLine ? "Couldn’t leave the group right now. Try again." : "You’re offline. Try again when you’re back online.");
   saveGroups(getGroups().filter((x) => x.code !== g.code));
   clearGroupSafety(g.code); // (Dec 22) its mutes and hidden messages go too
+  clearRemovedNames(g.code); // (Dec 23) and the names of anyone I removed from it
 }
 
 export function updateMyGroup(code: string, patch: Partial<Pick<MyGroup, "me" | "share" | "dh" | "noWhispers">>) {

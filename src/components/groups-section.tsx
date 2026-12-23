@@ -4,7 +4,8 @@
  * streak, time this week and progress in the group's book. Plus the prompt shown when an invite link
  * is opened.
  */
-import { GroupChat, useGroupSafety } from "./group-chat";
+import { GroupChat, MessageMenu, useGroupSafety } from "./group-chat";
+import { forgetRemovedName, noteRemovedName, removedNames, removeProblem } from "@/lib/group-removal";
 import { setMuted } from "@/lib/group-safety";
 import { NORM_LINE_MAX } from "@/lib/open-groups";
 import { useStudy, type StudyItem } from "@/lib/study";
@@ -40,6 +41,7 @@ import {
   withRemoved,
   type GroupMeta,
   type GroupBook,
+  type RoleAction,
   getListing,
   listedHere,
   openHere,
@@ -586,15 +588,29 @@ function GroupCard({ g }: { g: MyGroup }) {
       void refresh(false); // (someone else changed it first: load theirs, so trying again works)
     }
   };
-  const roleDo = async (action: "claim" | "mod" | "unmod" | "owner" | "takeover", target: string | undefined, done: string, chat?: string) => {
+  const roleDo = async (action: RoleAction, target: string | undefined, done: string, chat?: string) => {
     try {
       await groupRole(g, action, target);
       toast(done);
       if (chat) void note(chat);
       void refresh(false);
+      return true;
     } catch (e) {
       toast((e as Error).message);
+      return false;
     }
+  };
+  // (Dec 23) removing a member: who the confirm is asking about; the leader and co-leaders only (src/lib/group-removal.ts)
+  const [removing, setRemoving] = useState<Member | null>(null);
+  const canRemove = (id: string) => !!view && !view.removed && !removeProblem(view.roles, view.me, id);
+  const askRemove = (id: string) => setRemoving(view?.members.find((m) => m.id === id) ?? null);
+  const doRemove = async (m: Member) => {
+    setRemoving(null);
+    noteRemovedName(g.code, m.id, m.name); // (this device only: Settings can name them for "Let back in")
+    if (!(await roleDo("remove", m.id, `${m.name} was removed from the group`))) forgetRemovedName(g.code, m.id);
+  };
+  const letBackIn = async (id: string, name: string) => {
+    if (await roleDo("unremove", id, `${name} can come back now`)) forgetRemovedName(g.code, id);
   };
   const nameOf = (id: string) => view?.members.find((m) => m.id === id)?.name ?? "someone";
   // my next chapter of the focus: the first one I haven't studied (chat v2's pinned line)
@@ -638,6 +654,29 @@ function GroupCard({ g }: { g: MyGroup }) {
       </div>
       {open && (
         <div className="space-y-3 border-t border-line px-3 py-2 text-sm">
+          {/* (Dec 23) the leader or a co-leader removed me: a calm note; reading goes on */}
+          {view?.removed && (
+            <div role="note" className="space-y-1.5 rounded-lg border border-line bg-raised px-3 py-2 text-xs text-muted">
+              <p>
+                <span className="font-semibold text-ink">You were removed from this group.</span> You can&apos;t post or update your card here any
+                more. You can still read the chat and everyone&apos;s progress, new messages included, and report a message to the team.
+              </p>
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    await leaveGroup(g);
+                    toast("The group is off your list");
+                  } catch (e) {
+                    toast((e as Error).message);
+                  }
+                }}
+                className="min-h-9 rounded-lg border border-line px-3 font-medium text-ink hover:bg-surface"
+              >
+                Take it off my list
+              </button>
+            </div>
+          )}
           {role?.takeover && view?.roles && (
             <div className="rounded-lg border border-accent/50 bg-accent-soft px-3 py-2 text-xs">
               <p className="text-ink">
@@ -741,9 +780,20 @@ function GroupCard({ g }: { g: MyGroup }) {
                   )}
                 </p>
               )}
-              {view && view.members.length >= 2 ? (
+              {view && (view.members.length >= 2 || view.removed) ? (
                 <div id={`group-chat-${g.code}`} className="scroll-mt-4">
-                  <GroupChat g={g} members={view.members} onKeysMade={onKeysMade} onStale={onStale} tall norm={typeof view.meta?.norm === "string" ? view.meta.norm.slice(0, NORM_LINE_MAX) : null} showNorms={openGroup} />
+                  <GroupChat
+                    g={g}
+                    members={view.members}
+                    onKeysMade={onKeysMade}
+                    onStale={onStale}
+                    tall
+                    norm={typeof view.meta?.norm === "string" ? view.meta.norm.slice(0, NORM_LINE_MAX) : null}
+                    showNorms={openGroup}
+                    removed={view.removed}
+                    canRemove={canRemove}
+                    onRemove={askRemove}
+                  />
                 </div>
               ) : view ? (
                 <div className="rounded-lg border border-dashed border-line px-3 py-4 text-center text-xs text-muted">
@@ -911,7 +961,7 @@ function GroupCard({ g }: { g: MyGroup }) {
                     const level = !simple && m.profile && typeof m.profile === "object" && typeof m.profile.level === "number" ? m.profile.level : null;
                     return (
                       <li key={m.id} className="py-2">
-                        <p className="flex min-w-0 items-baseline justify-between gap-2">
+                        <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-2">
                           {!simple && m.profile && typeof m.profile === "object" ? (
                             // tap a name for that person's scorecard (hub 65b00b23)
                             <button
@@ -937,7 +987,11 @@ function GroupCard({ g }: { g: MyGroup }) {
                           {r && <span className="shrink-0 rounded-full bg-accent-soft px-2 text-[10px] font-semibold text-accent">{r}</span>}
                           {/* names with level only (my brother, hub 9e229ae8); streak, time and totals are in the scorecard */}
                           {level != null && <span className="ml-auto shrink-0 text-xs font-medium tabular-nums text-muted">Lv {level}</span>}
-                        </p>
+                          {/* (Dec 23) the leader and co-leaders: ⋯ → Remove from group (a confirm follows) */}
+                          {!m.mine && canRemove(m.id) && (
+                            <MessageMenu id={`member-more-${g.code}-${m.id.slice(0, 12)}`} label={`More for ${m.name}`} items={[{ label: "Remove from group…", onSelect: () => setRemoving(m) }]} />
+                          )}
+                        </div>
                         {/* muted on this device (Dec 22, from a message's ⋯): unmute here too */}
                         {!m.mine && safety.muted.includes(m.id) && (
                           <p className="text-[11px] text-faint">
@@ -1158,6 +1212,32 @@ function GroupCard({ g }: { g: MyGroup }) {
                 </div>
               )}
 
+              {/* (Dec 23) removed people: the leader can let them back in (leader only, Fable) */}
+              {role?.owner && view?.roles?.removed && Object.keys(view.roles.removed).length > 0 && (
+                <div className="space-y-1">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-faint">Removed</p>
+                  {(() => {
+                    const known = removedNames(g.code);
+                    return Object.entries(view.roles.removed)
+                      .sort((x, y) => y[1] - x[1])
+                      .map(([id, at]) => {
+                        const name = known[id] ?? "Someone";
+                        return (
+                          <div key={id} className="flex flex-wrap items-center gap-2 text-xs">
+                            <span className="min-w-0 flex-1 truncate text-ink">
+                              {name} <span className="text-faint">· removed {new Date(at).toLocaleDateString()}</span>
+                            </span>
+                            <button type="button" onClick={() => void letBackIn(id, name)} className="text-accent underline-offset-2 hover:underline">
+                              Let back in
+                            </button>
+                          </div>
+                        );
+                      });
+                  })()}
+                  <p className="text-[11px] text-faint">Letting someone back in lets them post again under the same name; their card comes back the next time they open the group.</p>
+                </div>
+              )}
+
               {/* the open groups directory: list the group, or see that it's listed */}
               {view && <OpenGroupSettings g={g} book={book} groupName={view.meta?.name ?? g.name} state={listing} setState={setListing} />}
 
@@ -1179,6 +1259,41 @@ function GroupCard({ g }: { g: MyGroup }) {
           )}
         </div>
       )}
+      {/* (Dec 23) the in-page confirm (no window.confirm: JS dialogs block the page and fail the tests) */}
+      <Modal open={!!removing} onClose={() => setRemoving(null)} variant="card" label="Remove from group">
+        {removing && <RemoveMember name={removing.name} onRemove={() => void doRemove(removing)} onCancel={() => setRemoving(null)} />}
+      </Modal>
+    </div>
+  );
+}
+
+/** "Remove Sam from the group?": what it does and doesn't do, in plain words (docs/group-member-removal-plan.md step 1). */
+function RemoveMember({ name, onRemove, onCancel }: { name: string; onRemove: () => void; onCancel: () => void }) {
+  return (
+    <div className="space-y-3 px-4 py-3 text-sm">
+      <div className="flex items-center justify-between">
+        <h2 className="font-serif text-lg font-semibold">Remove {name} from the group?</h2>
+        <button type="button" onClick={onCancel} aria-label="Close" className="flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-raised">
+          <CloseIcon />
+        </button>
+      </div>
+      <p className="text-muted">
+        {name} won&apos;t be able to post in the chat or change their card any more, and their card comes off the list. They
+        aren&apos;t told why; their app says they were removed.
+      </p>
+      <p className="text-muted">
+        They can still read the chat and everyone&apos;s progress, new messages included. They still have the code and could join again. Moving the group to
+        a fresh code (coming later) is what fully removes someone.
+      </p>
+      <p className="text-xs text-faint">The group leader can let them back in from the group&apos;s Settings.</p>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" onClick={onRemove} className={`${btn} flex-1 bg-accent font-medium text-accent-ink`}>
+          Remove {name}
+        </button>
+        <button type="button" onClick={onCancel} className={`${btn} border border-line text-ink hover:bg-raised`}>
+          Cancel
+        </button>
+      </div>
     </div>
   );
 }
