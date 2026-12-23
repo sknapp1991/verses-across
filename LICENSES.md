@@ -339,6 +339,15 @@ Brihadaranyaka, Svetasvatara, Kaushitaki, Maitrayaniya) in F. Max Müller's tran
 the East vols. 1 (1879) and 15 (1884), public domain, from the Internet Sacred Text Archive
 (`scripts/import-upanishads.ts`). Footnotes are left out. (Müller didn't translate the Mandukya.)
 
+## Psychology shelf (added Dec 22 2026, `scripts/import-psychology.ts`)
+
+Eighteen works by William James, Sigmund Freud, C. G. Jung, Émile Durkheim, Evelyn Underhill, James H. Leuba, Auguste
+Sabatier, F. W. H. Myers and John Dewey, taken from Project Gutenberg transcriptions of their English editions, all
+first published from 1890 to 1930 and in the public domain in the United States. Some translators (James Strachey, Joan
+Riviere, W. D. Robson-Scott) died recently enough that their translations may still be in copyright elsewhere; they are
+offered here as public domain in the US. Footnotes, indexes, prefaces, editorial matter and ruled tables are left out;
+each version's note lists any other changes (for example Pragmatism's capitals set back in ordinary type).
+
 ## Gap list, batch 1: Tirukkural, Kabir, Shinran, Hujwiri, Aztec hymns (added Dec 22 2026, `scripts/import-gap-1.ts`)
 
 All public domain (published 1890-1921); editions, translators and sources are in each version's catalog attribution.
