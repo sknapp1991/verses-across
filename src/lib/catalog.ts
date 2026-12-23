@@ -100,6 +100,7 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   vivekachudamani: ["madhavananda"],
   "alvar-hymns": ["hooper"],
   "plotinus-enneads": ["mackenna"],
+  sallustius: ["murray"],
   "amazulu-unkulunkulu": ["callaway"],
   "amazulu-amatongo": ["callaway-amatongo"],
   "amazulu-diviners": ["callaway-diviners"],

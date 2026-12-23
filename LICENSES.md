@@ -383,6 +383,21 @@ importer).
   #14993, from the HTML edition that keeps the Nahuatl ç), both Brinton's English and the Nahuatl text he printed. Each
   was also compared with the OCR of scans of the same printings on archive.org.
 
+## Gap list, batch 6: Plotinus' Third Ennead and Sallustius (added Dec 23 2026, `scripts/import-gap-6.ts`)
+
+Public domain in the United States (published 1912-1921); editions, translators and sources are in each version's
+catalog attribution. Footnotes, note figures, translators' essays and original-language notes are left out. Only the
+OCR's departures from the print are corrected (listed in the importer); the prints' own misprints are kept as printed.
+
+- archive.org scans:
+  - Plotinus: Psychic and Physical Treatises, tr. Stephen MacKenna (London, 1921, the nine tractates of the Third
+    Ennead, `plotinuspsychicp00plotuoft`, settled against two other scans of the printing).
+  - Sallustius, On the Gods and the World, tr. Gilbert Murray, in Four Stages of Greek Religion (New York: Columbia
+    University Press, 1912, pp. 187-214, `fourstagesofgree00murruoft`, settled against three other scans of the
+    printing; public domain in the United States).
+
+Each was read in full against the page images and checked by independent samples.
+
 ## Gap list, batch 5: the Amazulu, Parts II-IV, and Plotinus' Second Ennead (added Dec 23 2026, `scripts/import-gap-5.ts`)
 
 Public domain in the United States (published 1868-1921); editions, translators and sources are in each version's
