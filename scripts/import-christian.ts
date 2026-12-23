@@ -300,7 +300,7 @@ const concordParas = async (id: number) =>
   paras(await pg(id)).reduce<string[]>((out, p) => {
     if (/^[a-z]/.test(p) && out.length) out[out.length - 1] += `\n${p}`;
     else out.push(p.replace(/\bLet4this\b/, "Let this").replace(/with all shine heart/, "with all thine heart").replace(/on either aide\b/, "on either side").replace(/\bchurch(discipline|customs)\b/g, "church $1")
-      .replace(/\bLueneberg\b/, "Lueneburg").replace(/\bl(?=\s+know\s+that\s+in\s+me)/, "I").replace(/(name\s+of\s+the\s+|blood\s+of\s+the\s+)lord\b/g, "$1Lord"));
+      .replace(/\bLueneberg\b/, "Lueneburg").replace(/(Dan\.\s+8,\s+)ll(\s+f\.),(?=\s+12,\s+11\))/, "$111$2;").replace(/\bl(?=\s+know\s+that\s+in\s+me)/, "I").replace(/(name\s+of\s+the\s+|blood\s+of\s+the\s+)lord\b/g, "$1Lord"));
     return out;
   }, []);
 

@@ -1,0 +1,55 @@
+"""Checks for respell.py (no dependencies): python -I scripts/tts/test_respell.py"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from respell import respell  # noqa: E402
+
+CHANGED = {
+    "Matt. vi. 19": "Matt. 6. 19",
+    "Rom. xii. 1": "Rom. 12. 1",
+    "Ps. cxix. 105": "Ps. 119. 105",
+    "Psalm cxxii. 1.": "Psalm 122. 1.",
+    "1 St. John iii. 17.": "1 St. John 3. 17.",
+    "St. Luke ii. 10, 11.": "St. Luke 2. 10, 11.",
+    "2 Cor. ix. 6, 7.": "2 Cor. 9. 6, 7.",
+    "Isa. lvii. 16, where": "Isa. 57. 16, where",
+    "(John iv. 24)": "(John 4. 24)",
+    "Luke viii. 8; vii. 6, which": "Luke 8. 8; 7. 6, which",
+    "Matt. vi. 19; vii. 3, 4; x. 2.": "Matt. 6. 19; 7. 3, 4; 10. 2.",
+    "see ch. iv.": "see ch. 4.",
+    "(chap. xii)": "(chap. 12)",
+    "Rom. XII. 1": "Rom. 12. 1",
+    "Gen. i. 1": "Gen. 1. 1",
+    "as in Rom. viii.": "as in Rom. 8.",
+    "Rev. xxi, 3": "Rev. 21, 3",
+}
+SAME = [
+    "I am the way.",
+    "In the Acts I find this.",
+    "Mark, I say unto you.",
+    "Mark I, the first",
+    "Job did not sin.",
+    "John did 3 things.",
+    "They are both civil.",
+    "Is mix, 3 to 1.",
+    "He was ill. 2 Days later",
+    "King James I. reigned.",
+    "King James I, 1603",
+    "Pope John XXIII.",
+    "Henry VIII. 5 wives",
+    "Peter III.",
+    "Roe v. Wade",
+    "John v. Smith",
+    "vi 19 editor",
+    "John i.e. the Baptist",
+    "Matt. 6. 19",
+    "the chapter I have read",
+]
+
+bad = [f"{a!r} -> {respell(a)!r}, wanted {b!r}" for a, b in CHANGED.items() if respell(a) != b]
+bad += [f"{a!r} -> {respell(a)!r}, wanted no change" for a in SAME if respell(a) != a]
+if respell("Perunduṛai Śiva Kaṇṇan", "tamil-saivite-hymns") != "Perundurai Shiva Kannan":
+    bad.append("tamil check")
+print("\n".join(bad) or f"ok: {len(CHANGED)} changed, {len(SAME)} unchanged, tamil check")
+sys.exit(1 if bad else 0)
