@@ -162,7 +162,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 }
 
 function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
-  const { libraryAccordion, libraryLayersOpen, bottomTabs, showProgress } = useSettings();
+  const { libraryAccordion, libraryLayersOpen, bottomTabs, showProgress, restDays } = useSettings();
   const helpId = useId();
   if (id === "reading")
     return (
@@ -208,6 +208,23 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
           label="Show reading progress (dots, levels)"
           hint="This week's dots, your level and quiet badge notes. Missing a day never costs you anything. Off hides all of it."
         />
+        {/* Rest days (Dec 22): a streak skips over this many missed days in any week, automatically */}
+        <Row label="Rest days a week">
+          <div role="group" aria-label="Rest days a week" className="flex gap-1 rounded-lg border border-line p-1">
+            {[0, 1, 2].map((n) => (
+              <button
+                key={n}
+                type="button"
+                aria-pressed={restDays === n}
+                onClick={() => updateSettings({ restDays: n })}
+                className={`h-11 min-w-11 rounded-md px-3 text-sm ${restDays === n ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink"}`}
+              >
+                {n}
+              </button>
+            ))}
+          </div>
+        </Row>
+        <p className="-mt-2 text-xs text-muted">A missed day is skipped over without breaking your streak, up to this many in any week. Reading an article or time in the Study lab counts as a day too.</p>
       </>
     );
   if (id === "display")

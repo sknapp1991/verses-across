@@ -146,6 +146,11 @@ export type Settings = {
    */
   showProgress: boolean;
   /**
+   * Rest days (Dec 22, Skylar: "a day grace period" for people who like streaks): how many missed days in any 7 a streak
+   * skips over without breaking, used automatically. 0, 1 (default) or 2. See activity.ts streaks().
+   */
+  restDays: number;
+  /**
    * Private mode (Skylar, Nov 10): nothing leaves this device. Ask AI is hidden, feedback becomes an email address to
    * copy, the anonymous reading counts stop, sync and study groups pause. Reading, audio, notes, word study and
    * offline downloads are unaffected (they never send anything). See src/lib/privacy.ts.
@@ -289,6 +294,7 @@ const DEFAULTS: Settings = {
   floatingNav: true,
   bottomTabs: true, // on by default on Verses Across phones (owner, Dec 15); an explicit false stays off
   showProgress: true,
+  restDays: 1,
   privateMode: false,
   textAlign: "start",
   readerFont: "reading",
@@ -406,6 +412,7 @@ function read(): Settings {
       floatingNav: p.floatingNav !== false,
       bottomTabs: (p as { bottomTabs?: unknown }).bottomTabs !== false,
       showProgress: (p as { showProgress?: unknown }).showProgress !== false,
+      restDays: ([0, 2] as const).find((x) => x === (p as { restDays?: unknown }).restDays) ?? 1,
       privateMode: (p as { privateMode?: unknown }).privateMode === true,
       textAlign: (["center", "end", "justify"] as const).find((x) => x === (p as { textAlign?: unknown }).textAlign) ?? "start",
       readerFont: (["literata", "serif", "sans", "mono"] as const).find((x) => x === (p as { readerFont?: unknown }).readerFont) ?? "reading",

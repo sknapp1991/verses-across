@@ -1013,8 +1013,13 @@ footnote markers are left out; each version's note in `data/catalog.json` says h
   © Joseph H. Peterson, avesta.org/mp/dd.htm, used under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
   Changed: West's footnotes and the page numbers left out.
 
-Held back (imported, not on the site): the Orphic Hymns (Taylor 1792; the scan's OCR is too garbled) and the
-Bundahishn (West, SBE 5; to be re-sourced from a scan of the book instead of an edited e-text with no licence).
+- **Bundahishn** — tr. E. W. West, Pahlavi Texts, Part I (Sacred Books of the East vol. 5, Oxford: Clarendon Press,
+  1880; public domain). Text from the Internet Archive scan `pahlavitexts01westuoft` (University of Toronto copy): its
+  OCR merged with a second OCR of the page images and corrected against the images
+  (`scripts/import-bundahishn-sbe.ts`). West's introduction, footnotes, running heads and page numbers are left out;
+  his italics are not marked. (Re-sourced Dec 22 2026 from the book itself, replacing an edited e-text with no licence.)
+
+Held back (imported, not on the site): the Orphic Hymns (Taylor 1792; the scan's OCR is too garbled).
 
 ## Batch B texts (added Dec 3 2026)
 

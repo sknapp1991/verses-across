@@ -360,18 +360,18 @@
   "status": "review",
   "date": "2027-01-01",
   "summary": "Christianity follows Jesus of Nazareth, confessed as the Christ. Its people believe in one God, Father, Son and Holy Spirit, gather to read scripture and share bread and wine, and are found in many families of churches. This page describes the faith from the New Testament and early writers and says where to start reading.",
-  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Bible quotations are from the King James Version; other quotations are from the public-domain translations on this site (the Ante-Nicene Fathers' Didache, Pusey's Augustine, Justin's First Apology, Benham's Imitation of Christ, and the Apostles' Creed as printed in the Baltimore Catechism). The church families, the history, the festivals, the Ignatius letters and doctrine not tied to a quoted text are described and not quoted.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Bible quotations are from the King James Version; other quotations are from the public-domain translations on this site (the Ante-Nicene Fathers' Didache, Pusey's Augustine, Justin's First Apology, Benham's Imitation of Christ, the Apostles' Creed as printed in the Baltimore Catechism, and McHugh and Callan's 1923 translation of the Catechism of the Council of Trent). The church families, the history, the festivals, the Ignatius letters and doctrine not tied to a quoted text are described and not quoted.",
   "depths": {
    "short": {
-    "words": 578,
+    "words": 594,
     "minutes": 3
    },
    "medium": {
-    "words": 2266,
-    "minutes": 11
+    "words": 2362,
+    "minutes": 12
    },
    "long": {
-    "words": 3580,
+    "words": 3687,
     "minutes": 18
    }
   }
@@ -627,19 +627,19 @@
   "status": "review",
   "date": "2027-01-01",
   "summary": "Judaism is a people, a teaching and a way of life. It confesses one God, keeps a covenant through the commandments, rests each seventh day and marks the year with feasts and fasts. This page describes it from its own books, the Tanakh, the Mishnah and the Talmud, and says where to start reading.",
-  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations come from the translations on this site: the JPS 1917 Tanakh, Charles Taylor's Pirkei Avot, Joshua Kulp's Mishnah and the William Davidson Talmud (the last two are modern open-licensed translations). The Zohar, Maimonides' thirteen principles, the branches of Judaism, the festival customs and the history after the Bible are described and not quoted.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations come from the translations on this site: the JPS 1917 Tanakh, Charles Taylor's Pirkei Avot, Joshua Kulp's Mishnah, the William Davidson Talmud and Eliyahu Touger's Mishneh Torah (the last three are modern open-licensed translations). The Zohar, Maimonides' thirteen principles, the branches of Judaism, the festival customs and the history after the Bible are described and not quoted.",
   "depths": {
    "short": {
-    "words": 569,
+    "words": 603,
     "minutes": 3
    },
    "medium": {
-    "words": 2547,
+    "words": 2691,
     "minutes": 13
    },
    "long": {
-    "words": 3655,
-    "minutes": 18
+    "words": 3813,
+    "minutes": 19
    }
   }
  },
@@ -857,18 +857,18 @@
   "status": "review",
   "date": "2027-01-01",
   "summary": "Taoism takes its name from the Tao, the Way. Its early books praise softness, simplicity and acting without forcing, and it is also a living religion with priests, temples and practices of body and spirit. This page describes it mostly from the Tao Te Ching, Zhuangzi and Liezi and says where to start reading.",
-  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from the public-domain translations on this site: James Legge's Tao Te Ching, Herbert Giles's Zhuangzi and Lionel Giles's selections from the Liezi. The Taoist canon, the religion's history, deities, rites, practices and branches are described and not quoted.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from the public-domain translations on this site: James Legge's Tao Te Ching, Herbert Giles's Zhuangzi and Lionel Giles's selections from the Liezi. The one line from the Huainanzi is from an AI translation made for this site, and is labelled so. The Taoist canon, the religion's history, deities, rites, practices and branches are described and not quoted.",
   "depths": {
    "short": {
-    "words": 595,
+    "words": 625,
     "minutes": 3
    },
    "medium": {
-    "words": 2359,
+    "words": 2478,
     "minutes": 12
    },
    "long": {
-    "words": 3541,
+    "words": 3667,
     "minutes": 18
    }
   }
@@ -907,6 +907,44 @@
    },
    "long": {
     "words": 3581,
+    "minutes": 18
+   }
+  }
+ },
+ {
+  "slug": "tradition-zoroastrianism",
+  "title": "Zoroastrianism: A Doorway",
+  "spine": "Zoroastrianism",
+  "subtitle": "Zarathustra's hymns, the choice between good and evil, and good thoughts, good words, good deeds.",
+  "volume": 9,
+  "traditions": [
+   "Zoroastrianism"
+  ],
+  "themes": [
+   "choice",
+   "truth",
+   "good and evil",
+   "purity",
+   "fire",
+   "care of creation",
+   "judgment",
+   "renewal"
+  ],
+  "status": "review",
+  "date": "2027-01-01",
+  "summary": "Zoroastrianism looks to the prophet Zarathustra and worships Ahura Mazda, the Wise Lord. Its oldest hymns ask each person to choose between a better and a worse spirit, and its confession praises the good thought, word and deed. This doorway covers the Gathas, the Avesta and later Persian books, worship and daily life, and the communities that keep the faith today.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from older public-domain or openly licensed translations on this site: L. H. Mills (Gathas and Yasna), James Darmesteter (Vendidad and Yashts) and E. W. West (Bundahishn and Selections of Zadspram). Words in parentheses inside quotations are the translator's. Daily practice, festivals, history and present-day differences are described and not quoted.",
+  "depths": {
+   "short": {
+    "words": 564,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2499,
+    "minutes": 12
+   },
+   "long": {
+    "words": 3557,
     "minutes": 18
    }
   }

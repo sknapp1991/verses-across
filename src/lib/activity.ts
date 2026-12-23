@@ -12,6 +12,7 @@
 import { useSyncExternalStore } from "react";
 import { chapterVerses, getSpeech, subscribeSpeech } from "./speech";
 import { weekStart } from "./simple-home";
+import { STORAGE_KEY } from "./theme-script";
 
 export type Day = {
   /** reading seconds */ r: number;
@@ -324,7 +325,7 @@ export function totals(a: Activity, from?: string, to?: string): Totals {
     t.versesHeard += d.hv ?? 0;
     t.chaptersHeard += d.hc?.length ?? 0;
     for (const c of d.hc ?? []) if (!t.heard.has(c) || k < t.heard.get(c)!) t.heard.set(c, k);
-    if (d.r + d.l >= 60) t.days++;
+    if (dayCounts(d)) t.days++;
     for (const w of Object.keys(d.w)) t.works.add(w);
   }
   return t;
@@ -339,29 +340,59 @@ export function periodStart(p: "day" | "week" | "month" | "year", now = new Date
   return dayKey(d);
 }
 
-/** A day counts toward a streak with at least a minute of reading or listening. */
-export function streaks(a: Activity, extraDays: Iterable<string> = []): { current: number; best: number } {
-  const active = new Set(Object.entries(a.days).filter(([, d]) => d.r + d.l >= 60).map(([k]) => k));
+/**
+ * A day counts with at least a minute of deliberate time: reading or listening to a chapter, reading an article, or the
+ * Study lab (Dec 22: before, only chapters counted, so a long article day could break a streak).
+ */
+export const dayCounts = (d: Day) => d.r + d.l + (d.a ?? 0) + (d.s ?? 0) >= 60;
+
+/** The rest days setting, read straight from saved settings (0, 1 or 2; default 1). */
+function savedRestDays(): number {
+  try {
+    const p = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}") as { restDays?: unknown };
+    return p.restDays === 0 || p.restDays === 2 ? p.restDays : 1;
+  } catch {
+    return 1;
+  }
+}
+
+/**
+ * Streaks with rest days (Dec 22, Skylar: a grace day, for people like his friend who lost 40 days to a phone switch):
+ * a missed day is skipped over without breaking the streak when fewer than `rest` days were already skipped in the 7
+ * days ending there. A rest day keeps the streak; it doesn't add to it. Today, not yet read, never breaks anything.
+ * `rest` defaults to the saved setting (Settings > Rest days); `restUsed` lists the days skipped in the current streak.
+ */
+export function streaks(
+  a: Activity,
+  extraDays: Iterable<string> = [],
+  rest: number = typeof window === "undefined" ? 1 : savedRestDays(),
+): { current: number; best: number; restUsed: string[] } {
+  const active = new Set(Object.entries(a.days).filter(([, d]) => dayCounts(d)).map(([k]) => k));
   for (const k of extraDays) active.add(k);
-  if (!active.size) return { current: 0, best: 0 };
-  const sorted = [...active].sort();
-  let best = 1;
-  let run = 1;
-  for (let i = 1; i < sorted.length; i++) {
-    const prev = new Date(`${sorted[i - 1]}T12:00:00`);
-    prev.setDate(prev.getDate() + 1);
-    run = dayKey(prev) === sorted[i] ? run + 1 : 1;
-    best = Math.max(best, run);
+  if (!active.size) return { current: 0, best: 0, restUsed: [] };
+  const first = [...active].sort()[0];
+  const todayKey = dayKey();
+  let best = 0;
+  let run = 0;
+  let rested: string[] = []; // rest days used in the current run
+  const d = new Date(`${first}T12:00:00`);
+  for (let k = dayKey(d); k <= todayKey; d.setDate(d.getDate() + 1), k = dayKey(d)) {
+    if (active.has(k)) {
+      run++;
+      best = Math.max(best, run);
+      continue;
+    }
+    if (k === todayKey) break; // today isn't over
+    const weekAgo = new Date(d);
+    weekAgo.setDate(weekAgo.getDate() - 6);
+    const recent = rested.filter((r) => r >= dayKey(weekAgo)).length;
+    if (run > 0 && recent < rest) rested.push(k);
+    else {
+      run = 0;
+      rested = [];
+    }
   }
-  // current: ending today, or yesterday (today not started yet)
-  let current = 0;
-  const d = new Date();
-  if (!active.has(dayKey(d))) d.setDate(d.getDate() - 1);
-  while (active.has(dayKey(d))) {
-    current++;
-    d.setDate(d.getDate() - 1);
-  }
-  return { current, best };
+  return { current: run, best, restUsed: run > 0 ? rested : [] };
 }
 
 export const fmtDuration = (secs: number) => {

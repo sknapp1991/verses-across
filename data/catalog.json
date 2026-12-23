@@ -163,6 +163,7 @@
     { "id": "liezi", "name": "Liezi (Lieh Tzŭ)", "versification": "liezi" },
     { "id": "huainanzi", "name": "Huainanzi", "versification": "huainanzi" },
     { "id": "dadestan-i-denig", "name": "Dadestan-i Denig", "versification": "dadestan-i-denig" },
+    { "id": "bundahishn", "name": "Bundahishn", "versification": "bundahishn" },
     { "id": "zadspram", "name": "Selections of Zadspram", "versification": "zadspram" }
   ],
   "versions": [
@@ -3616,6 +3617,23 @@
       "versification": "dadestan-i-denig"
     },
     {
+      "id": "west-bd",
+      "work": "bundahishn",
+      "abbr": "West",
+      "name": "Bundahishn (E. W. West, Sacred Books of the East 5)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1880,
+      "translator": "E. W. West, from the Pahlavi",
+      "license": "Public domain",
+      "licenseNote": "All 34 chapters of West's translation (1880), from the Internet Archive scan of the book (University of Toronto copy, pahlavitexts01westuoft): two OCRs merged and corrected against the page images. West's spellings of names are kept as printed, including where he varies. His introduction, footnotes, running heads and page numbers are left out; his italics are not marked. The translation's wording is of its time (1880), and the text is a medieval one: it is shown unaltered, as a record, not as the views of this site.",
+      "attribution": "Bundahishn, translated by E. W. West, Pahlavi Texts Part I (Sacred Books of the East, vol. 5; Oxford: Clarendon Press, 1880), public domain.",
+      "sourceUrl": "https://archive.org/details/pahlavitexts01westuoft",
+      "licensed": false,
+      "versification": "bundahishn"
+    },
+    {
       "id": "west-zs",
       "work": "zadspram",
       "abbr": "West",
@@ -4832,11 +4850,12 @@
         {
           "id": "pahlavi",
           "name": "Pahlavi Texts",
-          "about": "Two 9th-century Zoroastrian works in Middle Persian (Pahlavi): the Dadestan-i Denig, the high priest Manushchihr's answers to 92 questions on religious law, ritual and the afterlife; and the Selections of Zadspram by his brother, on creation, the life of Zarathustra and the final renovation of the world.",
+          "about": "9th-century Zoroastrian works in Middle Persian (Pahlavi): the Dadestan-i Denig, the high priest Manushchihr's answers on religious law, ritual and the afterlife; the Selections of Zadspram by his brother, on creation, Zarathustra and the renovation of the world; and the Bundahishn, the account of creation and the end of time.",
           "layer": "teaching",
           "items": [
             { "id": "dadestan-i-denig", "name": "Dadestan-i Denig (Religious Decisions)", "work": "dadestan-i-denig", "chapters": 94, "chapterName": "Dadestan-i Denig" },
-            { "id": "zadspram", "name": "Selections of Zadspram", "work": "zadspram", "chapters": 25, "chapterName": "Zadspram" }
+            { "id": "zadspram", "name": "Selections of Zadspram", "work": "zadspram", "chapters": 25, "chapterName": "Zadspram" },
+            { "id": "bundahishn", "name": "Bundahishn (Primal Creation)", "work": "bundahishn", "chapters": 34, "chapterName": "Bundahishn", "note": "The Zoroastrian account of creation, the struggle of good and evil, and the end of the world, compiled in Middle Persian in the 9th century from older tradition. West's 1880 translation; its wording is of its time." }
           ]
         }
       ]
