@@ -438,6 +438,23 @@ printed; the e-texts' departures from the print are put back (listed in the impo
 Every place where the scans agreed against the e-text was read on the page images; each text was then checked by an
 independent whole-verse sample.
 
+## Gap list, batch 9: the Awakening of Faith, and Philo's On the Creation and Allegories of the Sacred Laws (added Dec 23 2026, `scripts/import-gap-9.ts`)
+
+Public domain (published 1854 and 1900); editions, translators and sources are in each version's catalog attribution.
+Introductions, footnotes, glossaries and indexes are left out. The prints' own misprints are kept as printed (listed in
+the importer); damaged type is read as intended.
+
+- archive.org scan: Açvaghosha's Discourse on the Awakening of Faith in the Mahâyâna, tr. Teitaro Suzuki (Chicago:
+  Open Court, 1900; Suzuki died in 1966, the 1900 book is public domain in the US), the translation only
+  (`avaghoshasdisc00asva`, settled against `avaghoshasdis00asva`, `cu31924077155764`,
+  `india.history.resource.111098` and `in.ernet.dli.2015.279457`), read in full against the page images.
+- archive.org scan: The Works of Philo Judaeus, tr. C. D. Yonge, vol. 1 (London: Henry G. Bohn, 1854), On the Creation
+  of the World and the Allegories of the Sacred Laws I-III (`worksphilojudaeu01philuoft`, settled against
+  `worksofphilojuda01phil`, `worksphilojudae02yonggoog` and the 1890 reprint `worksofphilojuda01yonguoft`); every
+  doubt of the vote, hard-check failure, Greek word and non-word read on the page images.
+
+Each text was then checked by an independent whole-verse sample against the page images.
+
 ## Gap list, batch 5: the Amazulu, Parts II-IV, and Plotinus' Second Ennead (added Dec 23 2026, `scripts/import-gap-5.ts`)
 
 Public domain in the United States (published 1868-1921); editions, translators and sources are in each version's

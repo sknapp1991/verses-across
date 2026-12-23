@@ -107,6 +107,8 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   "porphyry-abstinence": ["taylor-abstinence"],
   "proclus-elements": ["taylor-elements"],
   hermetica: ["mead-hermes"],
+  "awakening-of-faith": ["suzuki-awakening"],
+  philo: ["yonge-philo"],
   "amazulu-unkulunkulu": ["callaway"],
   "amazulu-amatongo": ["callaway-amatongo"],
   "amazulu-diviners": ["callaway-diviners"],
