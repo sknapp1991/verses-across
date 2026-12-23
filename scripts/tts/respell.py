@@ -72,6 +72,8 @@ def _references(t: str) -> str:
 
 
 def respell(t: str, work: str = "") -> str:
+    # Ligatures: "Phœnician" was said "fo-nishan" and "Æschylus" "EE-shilus"; spelled out they are read properly.
+    t = t.replace("œ", "oe").replace("Œ", "Oe").replace("æ", "ae").replace("Æ", "Ae")
     t = re.sub(r"[\u0370-\u03ff\u1f00-\u1fff][\u0300-\u036f\u0370-\u03ff\u1f00-\u1fff]*", _greek, t)
     t = re.sub(r"[\u0590-\u05ff]+", "", t)
     t = re.sub(r"&c\.?(?=\s*(?:$|[\"'\u201d\u2019)]*\s+[A-Z]))", "et cetera.", t)
@@ -83,6 +85,9 @@ def respell(t: str, work: str = "") -> str:
     # code numbers. These works were rendered with this rule; keep it or a re-render brings the gibberish back.
     if work == "idea-of-the-holy":
         t = re.sub("[śṣŚṢ]", "sh", unicodedata.normalize("NFC", t)).replace("ẖ", "h")
+    # Mead's macrons: not spelled out, but "Aphroditē" came out as "AF-ro-dite"; without the mark it is said right.
+    if work == "hermetica":
+        t = unicodedata.normalize("NFC", unicodedata.normalize("NFD", t).replace("\u0304", ""))
     indic = work in ("tamil-saivite-hymns", "alvar-hymns")
     if indic or work in ("mandaean-john-book", "tarjuman-al-ashwaq", "yezidi-books", "bijak"):
         t = unicodedata.normalize("NFC", t).replace("\u202f", " ").replace("ᵉ", "e")

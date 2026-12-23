@@ -23,6 +23,8 @@ CHANGED = {
     "Gen. i. 1": "Gen. 1. 1",
     "as in Rom. viii.": "as in Rom. 8.",
     "Rev. xxi, 3": "Rev. 21, 3",
+    "Phœnicians and Œdipus": "Phoenicians and Oedipus",
+    "Æschylus on dæmons": "Aeschylus on daemons",
 }
 SAME = [
     "I am the way.",
@@ -45,11 +47,17 @@ SAME = [
     "John i.e. the Baptist",
     "Matt. 6. 19",
     "the chapter I have read",
+    "Phoenicians, Aeschylus, daemons and Oedipus",
+    "belovèd dianoëtic naïve façade",
 ]
 
 bad = [f"{a!r} -> {respell(a)!r}, wanted {b!r}" for a, b in CHANGED.items() if respell(a) != b]
 bad += [f"{a!r} -> {respell(a)!r}, wanted no change" for a in SAME if respell(a) != a]
 if respell("Perunduṛai Śiva Kaṇṇan", "tamil-saivite-hymns") != "Perundurai Shiva Kannan":
     bad.append("tamil check")
-print("\n".join(bad) or f"ok: {len(CHANGED)} changed, {len(SAME)} unchanged, tamil check")
+if respell("Heimarmenē, Erōs, Aphroditē; belovèd", "hermetica") != "Heimarmene, Eros, Aphrodite; belovèd":
+    bad.append("hermetica macron check")
+if respell("Aphroditē") != "Aphroditē":
+    bad.append("macrons kept outside hermetica")
+print("\n".join(bad) or f"ok: {len(CHANGED)} changed, {len(SAME)} unchanged, tamil check, hermetica macrons")
 sys.exit(1 if bad else 0)
