@@ -28,7 +28,7 @@ import type {
   BetaToolResultBlockParam,
   BetaToolUseBlock,
 } from "@anthropic-ai/sdk/resources/beta/messages/messages";
-import type { HelperEvent } from "./protocol";
+import type { HelperEvent, Source } from "./protocol";
 
 /** The SDK whose typed errors the loop checks (scripts/test-helper.mts builds its errors from this same copy). */
 export { Anthropic as HelperSDK };
@@ -43,7 +43,11 @@ export const OUT_OF_ROOM = "(I ran out of room; ask me to continue.)";
 export type HelperStream = AsyncIterable<BetaRawMessageStreamEvent> & { finalMessage(): Promise<BetaMessage>; abort(): void };
 export type HelperClient = { beta: { messages: { stream(params: BetaMessageStreamParams): HelperStream } } };
 
-export type ToolRun = { text: string; isError?: boolean; endTurn?: boolean; status?: string; action?: Extract<HelperEvent, { t: "action" }>["action"]; line?: string };
+/**
+ * `sources` / `citable`: our pages the result gave the model / chapters it only listed (sources.ts); they count only
+ * once the result goes back to the model (onResults).
+ */
+export type ToolRun = { text: string; isError?: boolean; endTurn?: boolean; status?: string; action?: Extract<HelperEvent, { t: "action" }>["action"]; line?: string; sources?: Source[]; citable?: Source[] };
 
 export type LoopOptions = {
   client: HelperClient;
@@ -57,9 +61,15 @@ export type LoopOptions = {
   runTool: (name: string, input: unknown) => Promise<ToolRun>;
   signal?: AbortSignal;
   log?: (msg: string, data?: unknown) => void;
+  /**
+   * The tool results of one step, called only when they are sent back to the model (so they went into the answer):
+   * not for a step that ends the turn (ask_choice) or one cut off by the reader. The route collects their sources.
+   */
+  onResults?: (runs: ToolRun[]) => void;
 };
 export type Usage = { input: number; output: number; cacheWrite: number; cacheRead: number; steps: number };
-export type LoopResult = { outcome: "ok" | "refused" | "failed"; emitted: boolean; usage: Usage; error?: unknown };
+/** `askedReader`: the turn ended on a question to the reader (ask_choice), so the answer is that question. */
+export type LoopResult = { outcome: "ok" | "refused" | "failed"; emitted: boolean; usage: Usage; error?: unknown; askedReader?: true };
 
 /** Model-internal block types that must not be echoed from before a fallback boundary (skill: model-migration.md). */
 const DROP_BEFORE_FALLBACK = new Set(["thinking", "redacted_thinking", "tool_use", "server_tool_use"]);
@@ -171,6 +181,7 @@ export async function runHelperLoop(o: LoopOptions): Promise<LoopResult> {
 
     messages.push({ role: "assistant", content: echo as BetaContentBlockParam[] });
     const results: BetaToolResultBlockParam[] = [];
+    const runs: ToolRun[] = [];
     let ended = false;
     for (const tu of toolUses) {
       let r: ToolRun;
@@ -184,10 +195,12 @@ export async function runHelperLoop(o: LoopOptions): Promise<LoopResult> {
       if (r.status) emit({ t: "status", d: r.status });
       if (r.action && r.line) emit({ t: "action", action: r.action, line: r.line });
       results.push({ type: "tool_result", tool_use_id: tu.id, content: r.text, ...(r.isError ? { is_error: true } : {}) });
+      runs.push(r);
     }
     // A question to the reader (ask_choice): the answer comes as their next message, so this one ends here.
-    if (ended) return { outcome: "ok", emitted, usage };
+    if (ended) return { outcome: "ok", emitted, usage, askedReader: true };
     messages.push({ role: "user", content: results });
+    o.onResults?.(runs);
   }
   return { outcome: "ok", emitted, usage };
 }

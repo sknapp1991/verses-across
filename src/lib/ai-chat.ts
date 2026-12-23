@@ -7,7 +7,8 @@
  * - A verse can be attached from the verse menu ("Ask about this verse": all visible translations of it).
  * - The answer streams in as events (src/lib/helper/protocol.ts): text, and actions the helper takes for the reader
  *   (open a chapter, a panel, a page; save a plan; point at a button), done here (src/lib/helper-actions.ts) and shown
- *   as short lines under the answer, tappable to redo.
+ *   as short lines under the answer, tappable to redo; and, at the end, the site's own pages the answer drew on (a
+ *   "Sources" row of links, src/lib/helper/sources.ts).
  * - The conversation is kept for this browser tab only (sessionStorage; never on the server); the window's position,
  *   size and "In depth" are kept on this device.
  */
@@ -21,7 +22,7 @@ import { catalog } from "./catalog";
 import { SITE_SIDE } from "./site";
 import { cleanChoice, cleanOff, effectiveOff, showingLabel } from "./my-scriptures";
 import { describeChanges } from "./helper/setup";
-import { isHelperAction, MAX_QUESTION, parseEvents, type HelperAction } from "./helper/protocol";
+import { isHelperAction, isSource, MAX_QUESTION, MAX_SOURCES, parseEvents, type HelperAction, type Source } from "./helper/protocol";
 import { answerHasCrisisLine, careLevel } from "./helper/care";
 
 import { isWide, movesScreen, performAction } from "./helper-actions";
@@ -42,6 +43,12 @@ export type ChatMsg = {
   status?: string;
   /** The reader's words called for the helpline card (care.ts); shown beside this answer. */
   care?: boolean;
+  /**
+   * The site's pages the answer really drew on (the server's "sources" event; sources.ts). Undefined: an answer from
+   * before Dec 23 (or still coming), whose own "Sources:" line, if any, is shown as before; an array (even empty): the
+   * app's list, and a line the model wrote anyway is hidden.
+   */
+  sources?: Source[];
 };
 export type AttachedVerse = { reference: string; at?: StudyRef; texts: { abbr: string; name: string; language: string; text: string }[] };
 export type ReadingContext = {
@@ -125,6 +132,8 @@ function load() {
             .map((m) => ({
               ...m,
               actions: Array.isArray(m.actions) ? m.actions.filter((a) => !!a && typeof a.line === "string" && isHelperAction(a.action)) : undefined,
+              // links under the answer: only well-formed ones (our own addresses) come back from storage
+              sources: Array.isArray(m.sources) ? m.sources.filter(isSource).slice(0, MAX_SOURCES) : undefined,
             }))
             .map((m) => (m.role === "model" && !m.text && !m.actions?.length ? { ...m, text: "(no answer — the page was closed)", error: true } : m))
         : [],
@@ -393,7 +402,7 @@ export async function sendAi(question: string) {
             // (what an action already did on screen stays done)
             text = "";
             actions.length = 0;
-            update({ text, actions: undefined, status: undefined });
+            update({ text, actions: undefined, sources: undefined, status: undefined });
           } else if (e.t === "action") {
             const line: ActionLine = { action: e.action, line: e.line };
             // the same plan twice in one answer (same title and number of days) is saved once
@@ -403,7 +412,8 @@ export async function sendAi(question: string) {
             if (!runAction(line, repeat)) line.failed = true;
             actions.push(line);
             update({ actions: actions.slice(), status: undefined });
-          } else if (e.t === "error") failed = e.d;
+          } else if (e.t === "sources") update({ sources: e.d.filter(isSource).slice(0, MAX_SOURCES) });
+          else if (e.t === "error") failed = e.d;
           else if (e.t === "done") finished = true;
         }
       }

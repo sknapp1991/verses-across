@@ -39,7 +39,7 @@ import {
   type WinBox,
 } from "@/lib/ai-chat";
 import { setHelperNavigate } from "@/lib/helper-actions";
-import { isCardAction } from "@/lib/helper/protocol";
+import { isCardAction, MODEL_SOURCES_LINE, type Source } from "@/lib/helper/protocol";
 import { HelperCards } from "./helper-cards";
 import { MAX_QUESTION } from "@/lib/helper/protocol";
 import { useMediaQuery, WIDE_QUERY } from "@/lib/settings";
@@ -424,6 +424,9 @@ export function AiWindow({ dockable = false }: { dockable?: boolean | "page" }) 
                 <LabPagesContext.Provider value={labPages}>
                   <Rich
                     text={splitNext(m.text).body}
+                    // the app lists the sources itself (below): a "Sources:" line the model wrote anyway is hidden,
+                    // also while the answer streams in (so it never shows and then vanishes)
+                    ownSources={!!m.sources || (chat.busy && i === chat.messages.length - 1)}
                     preferWork={m.at?.work ?? ctx?.at.work}
                     // on the finished answer only, so nothing shifts while it streams in
                     profiles={chat.busy && i === chat.messages.length - 1 ? null : profiles}
@@ -438,6 +441,10 @@ export function AiWindow({ dockable = false }: { dockable?: boolean | "page" }) 
                 <span role="status" className="mt-1 block animate-pulse text-xs text-muted">
                   {m.status}
                 </span>
+              )}
+              {/* the site's pages the answer drew on (sources.ts); hidden beside the helpline card, like "Explore further" */}
+              {!!m.sources?.length && !m.care && !m.error && !(chat.busy && i === chat.messages.length - 1) && (
+                <SourcesRow sources={m.sources} refsOpen={REF_PUBLIC || !!labPages} collapsed={simple && !wide} onPick={wide ? undefined : minimizeAi} />
               )}
               {/* helplines, when the reader's words called for them (care.ts): beside the answer, never instead of it */}
               {m.role === "model" && m.care && <CareCard />}
@@ -503,7 +510,13 @@ export function AiWindow({ dockable = false }: { dockable?: boolean | "page" }) 
               onClick={async () => {
                 const pairs = [...picked]
                   .sort((a, b) => a - b)
-                  .map((i) => ({ question: chat.messages[i - 1]?.text, ref: chat.messages[i - 1]?.ref, answer: splitNext(chat.messages[i].text).body }));
+                  .map((i) => ({
+                    question: chat.messages[i - 1]?.text,
+                    ref: chat.messages[i - 1]?.ref,
+                    answer: splitNext(chat.messages[i].text).body,
+                    // beside the helpline card the answer has no Sources row, so the shared text has none either
+                    sources: chat.messages[i].sources && (chat.messages[i].care ? [] : chat.messages[i].sources),
+                  }));
                 const text = await buildShareText(pairs, { versionsHere, workHere: ctx?.at.work, reference: ctx?.reference });
                 const res = await shareText(text, ctx ? `${ctx.reference} — ${SITE_NAME}` : SITE_NAME);
                 if (res === "copied") toast("Copied — paste it into a message or email", 3500);
@@ -651,7 +664,7 @@ export function AiWindow({ dockable = false }: { dockable?: boolean | "page" }) 
  * `profiles` (founders only, on a finished answer): the first mention of each name with a profile links to it, and a
  * Profiles row under the answer lists them (hub 65500de8).
  */
-const Rich = memo(function Rich({ text: raw, preferWork, profiles }: { text: string; preferWork?: string; profiles?: ProfileIndex | null }) {
+const Rich = memo(function Rich({ text: raw, preferWork, profiles, ownSources }: { text: string; preferWork?: string; profiles?: ProfileIndex | null; ownSources?: boolean }) {
   // A person / place mark still being written ("[[Mount Sinai|Si") stays hidden until it closes.
   const text = raw.replace(/\[\[[^\]\n]*\]?$/, "");
   // rendering runs in reading order, so the linker sees each name's first mention first
@@ -689,7 +702,8 @@ const Rich = memo(function Rich({ text: raw, preferWork, profiles }: { text: str
     if (!line.trim()) continue;
     const src = SOURCES.exec(line);
     if (src) {
-      blocks.push(<SourcesLine key={blocks.length} text={src[1]} links={refsOpen} />);
+      // (an answer from before Dec 23, with no list from the app: its own line, as before)
+      if (!ownSources) blocks.push(<SourcesLine key={blocks.length} text={src[1]} links={refsOpen} />);
       continue;
     }
     const h = /^#{1,4}\s+(.*)$/.exec(line);
@@ -718,8 +732,47 @@ const Rich = memo(function Rich({ text: raw, preferWork, profiles }: { text: str
   return <div className="space-y-2">{blocks}</div>;
 });
 
-/** The answer's "Sources:" line (helper/honesty.ts): our own reference pages only. */
-const SOURCES = /^\s*\*{0,2}Sources(?::\*{0,2}|\*{0,2}:)\s*(\S.*)$/i;
+/**
+ * The pages an answer drew on (the server's list, src/lib/helper/sources.ts): a small row of links under it, each to
+ * our own page so the reader can check it. Reference entries only where those pages are open (REF_PUBLIC, or a
+ * founder's device); none left: no row. `collapsed` (Simple mode on a phone): one quiet "Sources (3)" that opens.
+ * `onPick`: on a phone the sheet steps aside to show the page.
+ */
+function SourcesRow({ sources, refsOpen, collapsed, onPick }: { sources: Source[]; refsOpen: boolean; collapsed: boolean; onPick?: () => void }) {
+  const shown = sources.filter((s) => s.kind !== "ref" || refsOpen);
+  if (!shown.length) return null;
+  const links = shown.map((s, k) => (
+    <Fragment key={s.href}>
+      {k > 0 && (
+        <span aria-hidden className="text-faint">
+          ·
+        </span>
+      )}
+      <Link href={s.href} prefetch={false} onClick={onPick} className="text-accent underline decoration-dotted underline-offset-2 hover:decoration-solid">
+        {s.label}
+      </Link>
+    </Fragment>
+  ));
+  const label = <span className="font-semibold uppercase tracking-wide text-faint">Sources</span>;
+  if (collapsed)
+    return (
+      <details className="mt-2 text-xs text-muted">
+        <summary className="inline-flex min-h-8 cursor-pointer select-none list-none items-center gap-1 text-faint hover:text-ink [&::-webkit-details-marker]:hidden">
+          {label} <span className="underline decoration-dotted underline-offset-2">({shown.length})</span>
+        </summary>
+        <span className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1">{links}</span>
+      </details>
+    );
+  return (
+    <p className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-muted" aria-label="Sources from this site">
+      {label}
+      {links}
+    </p>
+  );
+}
+
+/** The answer's own "Sources:" line (answers from before Dec 23, helper/honesty.ts): our own reference pages only. */
+const SOURCES = MODEL_SOURCES_LINE;
 const SOURCE_LINK = /\[([^\]\n]{1,80})\]\((\/ref\/[a-z0-9][a-z0-9-]{0,80})\)/g;
 /**
  * Each [Name](/ref/slug) becomes a link to that page (where the entries are open; plain text elsewhere). Anything else

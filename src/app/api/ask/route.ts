@@ -17,6 +17,11 @@
  * (8,000 in depth; thinking counts toward it), and the agent loop takes at most 6 model calls, retries included. Claude
  * answers at most HELPER_DAILY_CAP questions a day (default 300; claudeAllowedToday); after that the fallbacks answer.
  * Name cards never use Claude. Token usage is logged to the console only.
+ * Sources (src/lib/helper/sources.ts): each service collects the site's own pages its answer drew on (any: the verse
+ * the reader attached; Claude: the passages and reference entries its tools returned, and search hits the answer
+ * cites; the fallbacks: the reference notes in their prompt, and the chapter on screen if the answer cites it), and
+ * the one that answered sends them once before "done". Never when the helpline card shows, nor for an answer that
+ * is only a question to the reader or a "no answer" line.
  * Nothing is stored here: the conversation lives in the reader's browser tab.
  */
 import { getCloudflareContext } from "@opennextjs/cloudflare";
@@ -32,6 +37,7 @@ import { FALLBACK_HONESTY_RULES, referenceNotesBlock } from "@/lib/helper/honest
 import { checkInput, HELPER_TOOLS, MAX_QUESTION, MAX_VERSE_BLOCK, trimHistory, type Turn } from "@/lib/helper/tools";
 import { runHelperLoop, type ToolRun } from "@/lib/helper/loop";
 import { providerOrder, runProviders, type Provider } from "@/lib/helper/fallback";
+import { citedChapters, sourceCollector, type SourceCollector } from "@/lib/helper/sources";
 import {
   askChoice,
   askedBefore,
@@ -45,7 +51,9 @@ import {
   proposePlan,
   proposeSettings,
   referenceLookup,
-  referenceNotes,
+  attachedVerseSource,
+  referenceNotesWithSources,
+  screenPassageSource,
   searchTexts,
   type ReadAsset,
 } from "@/lib/helper/server-tools";
@@ -491,6 +499,8 @@ function claudeProvider(o: {
   signal: AbortSignal;
   /** the reader's words called for the helpline card */
   care?: boolean;
+  /** where the pages its tools returned are collected (only results that went back to the model) */
+  sources: SourceCollector;
 }): Provider {
   return {
     name: "claude",
@@ -506,15 +516,26 @@ function claudeProvider(o: {
         emit,
         runTool: toolRunner(o.readAsset, o.page, askedBefore(o.turns)),
         signal: o.signal,
+        onResults: (runs) => {
+          for (const r of runs)
+            if (!r.isError) {
+              o.sources.add(r.sources);
+              o.sources.addIfCited(r.citable); // search hits: only chapters the answer cites
+            }
+        },
       });
       // Usage, to the console only (Workers logs): no question text, no reader details.
       console.log("helper usage", JSON.stringify({ outcome: r.outcome, ...r.usage }));
       if (r.outcome === "refused") {
+        o.sources.clear(); // the answer was thrown away
         emit({ t: "text", d: o.care ? REFUSED_CARE : REFUSED });
         return "refused";
       }
       if (r.outcome === "failed") return "unavailable";
+      // only a question to the reader (ask_choice), or nothing: no Sources row
+      if (r.askedReader) o.sources.clear();
       if (!r.emitted) {
+        o.sources.clear();
         emit({ t: "text", d: "Sorry, no answer came back. Please try again." });
       }
       return "ok";
@@ -579,18 +600,42 @@ export async function POST(request: Request) {
   // The fallbacks' prompt with our entries for the names in the question (two small static reads), built only when a
   // fallback actually answers, once per request. None when the reader may be in distress (any of their recent words
   // called for the card): then the answer is about them, not the study.
-  let fbGrounded: Promise<string> | null = null;
+  // Its sources: the attached verse, the entries in the notes, and the chapter on screen (its text went in) only if the
+  // answer cites it.
+  /** The verse the reader attached, which every service is given: always a source. */
+  const attached = b.verse ? attachedVerseSource(b.verse.reference, b.page?.work) : null;
+  let fbGrounded: Promise<{ system: string; sources: SourceCollector }> | null = null;
   const fallbackPrompt = () =>
-    (fbGrounded ??=
-      plainMode || library || care
-        ? Promise.resolve(fbSystem)
-        : referenceNotes(b.question ?? "", readAsset)
-            .catch(() => "")
-            .then((notes) => (notes ? fallbackSystem(b.context, deep, notes, b.page) : fbSystem)));
+    (fbGrounded ??= (async () => {
+      const sources = sourceCollector();
+      if (plainMode) return { system: fbSystem, sources };
+      if (attached) sources.add([attached]);
+      const screen = b.context ? screenPassageSource(b.page) : null;
+      if (screen) sources.addIfCited([screen]);
+      if (library || care) return { system: fbSystem, sources };
+      const r = await referenceNotesWithSources(b.question ?? "", readAsset).catch(() => ({ notes: "", sources: [] }));
+      if (!r.notes) return { system: fbSystem, sources };
+      sources.add(r.sources);
+      return { system: fallbackSystem(b.context, deep, r.notes, b.page), sources };
+    })());
+  /** Each service's sources, by name: the one that answers sends its own. */
+  const collected = new Map<string, SourceCollector>();
+  const fallbackRun = (name: string, text: (system: string) => Promise<ReadableStream<Uint8Array> | null>): Provider => ({
+    name,
+    run: async (emit) => {
+      const p = await fallbackPrompt();
+      collected.set(name, p.sources);
+      return pipeText(await text(p.system), emit);
+    },
+  });
   // Claude only for the helper itself (name cards use the free services, review M3), only when the rate limiter
   // answered, and only under the day's cap (counted only when Claude would be asked).
   const useClaude = order.includes("claude") && !plainMode && limiterOk && (await claudeAllowedToday());
   if (order.includes("claude") && !plainMode && !useClaude) console.log("helper: Claude skipped", JSON.stringify({ limiterOk }));
+  const claudeSources = sourceCollector();
+  // (the chapter on screen is not Claude's source: it reads what it needs with get_passage)
+  if (attached) claudeSources.add([attached]);
+  collected.set("claude", claudeSources);
   const providers: Provider[] = order.filter((n) => n !== "claude" || useClaude).map((name) =>
     name === "claude"
       ? claudeProvider({
@@ -604,10 +649,11 @@ export async function POST(request: Request) {
           signal: abort.signal,
           // the gentler refusal only when this question itself calls for the card (Fable, Dec 22)
           care: careLevel(b.question ?? "") === 2,
+          sources: claudeSources,
         })
       : name === "gemini"
-        ? { name, run: async (emit) => pipeText(await geminiText(await fallbackPrompt(), plainTurns, deep), emit) }
-        : { name, run: async (emit) => pipeText(await openaiText(await fallbackPrompt(), plainTurns, deep), emit) },
+        ? fallbackRun(name, (system) => geminiText(system, plainTurns, deep))
+        : fallbackRun(name, (system) => openaiText(system, plainTurns, deep)),
   );
 
   const enc = new TextEncoder();
@@ -633,10 +679,21 @@ export async function POST(request: Request) {
       };
       // the helpline card, from the reader's own words, whichever model answers (care.ts)
       if (care) send({ t: "care" });
+      // the answer as sent (a reset starts it again): only to check which chapters it cites, never to make a link
+      let answer = "";
+      const relay = (e: HelperEvent) => {
+        if (e.t === "text") answer += e.d;
+        else if (e.t === "reset") answer = "";
+        send(e);
+      };
       try {
-        const served = await runProviders(providers, send, (m, d) => console.error(m, d ?? ""));
+        const served = await runProviders(providers, relay, (m, d) => console.error(m, d ?? ""));
         if (!served) send({ t: "error", d: "The helper is unavailable right now. Please try again in a little while." });
-        else send({ t: "done" });
+        else {
+          // the pages the answer drew on (none beside the helpline card: then the answer is about the reader)
+          send({ t: "sources", d: care ? [] : (collected.get(served)?.list(citedChapters(answer, b.page?.work)) ?? []) });
+          send({ t: "done" });
+        }
       } catch (e) {
         console.error("helper failed", String(e).slice(0, 300));
         send({ t: "error", d: "Something went wrong. Please try again." });

@@ -9,6 +9,9 @@
  *                                   Interactive kinds (ask_choice, propose_plan, propose_settings) are cards the reader answers
  *                                   in the chat: they do nothing by themselves (src/components/helper-cards.tsx)
  *   {"t":"care"}                    the reader's words call for the helpline card (src/lib/helper/care.ts); shown beside the answer
+ *   {"t":"sources","d":[{…}]}       the site's own pages the answer really drew on (src/lib/helper/sources.ts), sent once
+ *                                   before "done": passages a tool read, reference entries, catalog pages. Empty when none.
+ *                                   Clients from before Dec 23 skip it (parseEvents drops unknown events).
  *   {"t":"reset"}                   throw away the answer text so far (a refusal, or a fallback model starting over)
  *   {"t":"error","d":"…"}           a plain-words error; the answer ends
  *   {"t":"done"}                    the answer is complete
@@ -35,11 +38,44 @@ export type HelperAction =
 /** The kinds that are cards in the chat rather than a line under the answer. */
 export const isCardAction = (a: HelperAction) => a.kind === "ask_choice" || a.kind === "propose_plan" || a.kind === "propose_settings";
 
+/**
+ * One page the answer drew on: a chapter ("passage") or one of our reference entries ("ref"). Our own addresses only
+ * (SOURCE_HREF).
+ */
+export type SourceKind = "passage" | "ref";
+export type Source = { kind: SourceKind; label: string; href: string };
+/** At most this many in one answer. */
+export const MAX_SOURCES = 6;
+/** Our own pages only: a chapter (/read/work/book/chapter, optionally ?v= versions and a #v verse) or a reference entry. */
+export const SOURCE_HREF = /^\/(?:read\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/[0-9]{1,4}(?:\?v=[A-Za-z0-9_,-]{1,200})?(?:#v[0-9]{1,4})?|ref\/[a-z0-9][a-z0-9-]{0,80})$/;
+/**
+ * A "Sources:" line the model wrote itself (one line, its end trimmed; group 1 is the rest): shown as before for an
+ * answer from before Dec 23, hidden beside the app's list (ai-window.tsx) and dropped from shared text (ai-share.ts).
+ */
+export const MODEL_SOURCES_LINE = /^\s*\*{0,2}Sources(?::\*{0,2}|\*{0,2}:)\s*(\S.*)$/i;
+const SOURCE_KINDS: readonly string[] = ["passage", "ref"];
+/** The shape of one source (from the stream, or restored from the tab's storage), checked field by field. */
+export function isSource(x: unknown): x is Source {
+  if (!x || typeof x !== "object") return false;
+  const s = x as Record<string, unknown>;
+  return (
+    typeof s.kind === "string" &&
+    SOURCE_KINDS.indexOf(s.kind) >= 0 &&
+    typeof s.label === "string" &&
+    s.label.length > 0 &&
+    s.label.length <= 120 &&
+    typeof s.href === "string" &&
+    s.href.length <= 300 &&
+    SOURCE_HREF.test(s.href)
+  );
+}
+
 export type HelperEvent =
   | { t: "text"; d: string }
   | { t: "status"; d: string }
   | { t: "action"; action: HelperAction; line: string }
   | { t: "care" }
+  | { t: "sources"; d: Source[] }
   | { t: "reset" }
   | { t: "error"; d: string }
   | { t: "done" };
@@ -93,6 +129,8 @@ function isEvent(x: unknown): x is HelperEvent {
       return typeof e.d === "string";
     case "action":
       return isHelperAction(e.action) && typeof e.line === "string";
+    case "sources":
+      return Array.isArray(e.d) && e.d.length <= MAX_SOURCES * 2 && e.d.every(isSource);
     case "care":
     case "reset":
     case "done":

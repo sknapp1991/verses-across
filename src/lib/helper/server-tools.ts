@@ -7,7 +7,7 @@
  * Tool results are short (a few hundred words at most): they go back into the conversation, so long ones cost tokens
  * on every later step.
  */
-import { booksOfWork, catalog, chapterTitle, DEFAULT_VERSIONS, findBook, getVersion, sideOfWork, versionsForWork, type BookRef } from "../catalog";
+import { booksOfWork, catalog, chapterTitle, DEFAULT_VERSIONS, findBook, getVersion, serverReadHref, sideOfWork, versionsForWork, type BookRef } from "../catalog";
 import { AUTHENTICITY_LABEL, authenticityLineForAI, workAuthenticity } from "../authenticity";
 import { findRefs } from "../refs";
 import { getLanguage } from "../languages";
@@ -15,7 +15,7 @@ import { normalizeWord, RAW_WORD, shardFile, type SearchMeta, type SearchShard }
 import { SITE_SIDE } from "../site";
 import themes from "../../../data/themes.json";
 import articles from "../../../public/articles/index.json";
-import type { HelperAction } from "./protocol";
+import type { HelperAction, Source } from "./protocol";
 import { safeInternalPath, type ToolInput } from "./tools";
 import type { PageContext } from "./prompt";
 import { allowedBooks } from "./scope";
@@ -39,7 +39,11 @@ import {
 /** Reads one static JSON file by its site path ("/texts/bible/kjv/jhn.json"); null when missing. */
 export type ReadAsset = (rel: string) => Promise<unknown | null>;
 export type ToolCtx = { readAsset: ReadAsset; page?: PageContext | null };
-export type ToolOutcome = { text: string; isError?: boolean; endTurn?: boolean; action?: HelperAction; line?: string; status?: string };
+/**
+ * For the answer's Sources row (sources.ts), only when it isn't an error: `sources` our own pages this result gave the
+ * model; `citable` chapters it only listed (search hits), which count only if the answer cites them.
+ */
+export type ToolOutcome = { text: string; isError?: boolean; endTurn?: boolean; action?: HelperAction; line?: string; status?: string; sources?: Source[]; citable?: Source[] };
 
 type BookFile = { chapters: Record<string, { verses: { v: string; t: string; cont?: string }[]; title?: string }> };
 
@@ -104,6 +108,20 @@ export function resolveRefText(text: string, preferWork?: string): BookRef | nul
 export const refLabel = (r: BookRef, verse?: string) => `${chapterTitle(findBook(r.work, r.book), r.chapter, r.book)}${verse ? `:${verse}` : ""}`;
 
 /**
+ * A chapter as a source: its label ("John 3:16-18") and its address on this site, with the versions read (no ?v= for
+ * the defaults) and the first verse asked for (#v16). Null for a chapter that isn't on this site.
+ */
+export function passageSource(ref: BookRef, versions?: string[], verses?: string): Source | null {
+  if (!onThisSite(ref.work)) return null;
+  const entry = findBook(ref.work, ref.book);
+  if (!entry?.chapters || ref.chapter < 1 || ref.chapter > entry.chapters) return null;
+  const first = verses ? /^\s*(\d{1,4})/.exec(verses)?.[1] : undefined;
+  const range = verses?.trim().replace(/\s+/g, "");
+  const label = `${refLabel(ref)}${range && /^[\d,:\u2013-]{1,20}$/.test(range) ? `:${range.replace(/\u2013/g, "-")}` : ""}`;
+  return { kind: "passage", label: label.slice(0, 120), href: serverReadHref({ work: ref.work, book: ref.book, chapter: ref.chapter }, versions?.length ? versions : undefined, first) };
+}
+
+/**
  * Version ids for a work: the ones named (ids or abbreviations), else the reader's (when they're reading that work),
  * else the work's defaults. Unknown names are reported back.
  */
@@ -141,6 +159,7 @@ export async function getPassage(input: ToolInput<"get_passage">, ctx: ToolCtx):
   const lines: string[] = [`${refLabel(ref)}${input.verses ? `:${input.verses}` : ""}`];
   if (unknown.length) lines.push(`(Not available for this work: ${unknown.join(", ")}.)`);
   const budget = Math.floor(MAX_RESULT / Math.max(1, Math.min(ids.length, 3)));
+  const read: string[] = [];
   for (const id of ids.slice(0, 3)) {
     const book = (await ctx.readAsset(`/texts/${ref.work}/${id}/${ref.book}.json`)) as BookFile | null;
     const ch = book?.chapters?.[String(ref.chapter)];
@@ -153,10 +172,15 @@ export async function getPassage(input: ToolInput<"get_passage">, ctx: ToolCtx):
       .map((v) => `${v.v} ${v.t}`)
       .join(" ");
     lines.push(`${abbr(id)} (${getLanguage(getVersion(id)?.language ?? "en").name}): ${text ? cut(text, budget) : "(no such verses)"}`);
+    if (text) read.push(id);
   }
   const disputed = authenticityLineForAI(ref.work, ids.slice(0, 3), ref.book);
   if (disputed) lines.push(`(${disputed} Say so briefly when you quote or discuss it.)`);
-  return { text: lines.join("\n"), status: `Reading ${refLabel(ref)}…` };
+  // a source only when some text came back: the versions that had it, named in the address only when the reader
+  // doesn't already have them all on screen (else the reader's own versions open, unchanged)
+  const mine = ctx.page?.work === ref.work ? (ctx.page.versions ?? []).map((v) => v.id) : [];
+  const src = read.length ? passageSource(ref, read.every((id) => mine.includes(id)) ? undefined : read, input.verses) : null;
+  return { text: lines.join("\n"), status: `Reading ${refLabel(ref)}…`, ...(src ? { sources: [src] } : {}) };
 }
 
 /* ---------- search_texts (the same index and word rules as the app's Search, src/lib/search.ts) ---------- */
@@ -238,15 +262,18 @@ export async function searchTexts(input: ToolInput<"search_texts">, ctx: ToolCtx
   if (!total) return { text: `No verses in ${abbr(version)} (${work}) contain ${terms.map((t) => t.word + (t.prefix ? "*" : "")).join(" + ")}.`, status };
   const lines = [`${total} verse${total === 1 ? "" : "s"} in ${abbr(version)} (${work}) for "${input.query}"${total > 8 ? ", first 8 in book order" : ""}:`];
   const books = new Map<string, Promise<BookFile | null>>();
+  const citable: Source[] = [];
   for (const o of found.ords.slice(0, 8)) {
     const at = ordinalToVerse(found.meta, o);
     if (!at) continue;
+    const hit = passageSource({ work, book: at.book, chapter: at.chapter }, undefined, at.v);
+    if (hit) citable.push(hit);
     if (!books.has(at.book) && books.size < 4) books.set(at.book, ctx.readAsset(`/texts/${work}/${version}/${at.book}.json`) as Promise<BookFile | null>);
     const file = await books.get(at.book);
     const t = file?.chapters?.[String(at.chapter)]?.verses.find((v) => v.v === at.v)?.t;
     lines.push(`- ${refLabel({ work, book: at.book, chapter: at.chapter }, at.v)}${t ? `: ${cut(t, 240)}` : ""}`);
   }
-  return { text: lines.join("\n"), status };
+  return { text: lines.join("\n"), status, ...(citable.length ? { citable } : {}) };
 }
 
 /* ---------- catalog_lookup ---------- */
@@ -278,6 +305,7 @@ export function catalogLookup(input: ToolInput<"catalog_lookup">): ToolOutcome {
     for (const a of articles as ArticleRow[]) if (has(a.title) || has(a.subtitle) || a.traditions?.some(has)) out.push(`Article: ${a.title} → /articles/${a.slug}`);
   if (!out.length) return { text: `Nothing on this site matches "${input.query}". Try a shorter or different word.`, status: "Looking it up…" };
   const shown = [...new Set(out)];
+  // (no sources: the model sees a line of facts about a work, not the page; sources.ts)
   return { text: cut(shown.slice(0, 15).join("\n") + (shown.length > 15 ? `\n(${shown.length - 15} more; ask more precisely)` : ""), MAX_RESULT), status: "Looking it up…" };
 }
 
@@ -433,6 +461,9 @@ async function refEntry(slug: string, readAsset: ReadAsset): Promise<RefEntry | 
   return shard?.[slug] ?? null;
 }
 
+/** One reference entry as a source: its page (/ref/slug). */
+export const refSource = (e: RefEntry): Source => ({ kind: "ref", label: e.name.slice(0, 120), href: refHref(e.slug) });
+
 /** One entry as tool text (or note text for the fallbacks), at most `room` characters. */
 export function refEntryText(e: RefEntry, room: number): string {
   const L = e.links;
@@ -470,7 +501,7 @@ export async function referenceLookup(input: ToolInput<"reference_lookup">, ctx:
   if (!found.length) return { text: `No reference entry for "${input.query}" yet.`, status };
   const room = Math.floor(REF_RESULT_MAX / found.length) - 4;
   const text = found.map((e) => refEntryText(e, room)).join("\n\n");
-  return { text: found.length > 1 ? `${found.length} entries match:\n\n${text}` : text, status };
+  return { text: found.length > 1 ? `${found.length} entries match:\n\n${text}` : text, status, sources: found.map(refSource) };
 }
 
 /**
@@ -479,8 +510,14 @@ export async function referenceLookup(input: ToolInput<"reference_lookup">, ctx:
  * six letters, count only as written names, with their capital; longer ones in any case and any language.
  */
 export async function referenceNotes(question: string, readAsset: ReadAsset): Promise<string> {
+  return (await referenceNotesWithSources(question, readAsset)).notes;
+}
+
+/** referenceNotes, and the entries in them as sources (the fallbacks' Sources row). */
+export async function referenceNotesWithSources(question: string, readAsset: ReadAsset): Promise<{ notes: string; sources: Source[] }> {
+  const none = { notes: "", sources: [] };
   const idx = await refIndex(readAsset);
-  if (!idx || !question.trim()) return "";
+  if (!idx || !question.trim()) return none;
   const q = ` ${refKey(question)} `;
   const hits: { at: number; slug: string }[] = [];
   for (const r of idx.index.rows) {
@@ -500,7 +537,25 @@ export async function referenceNotes(question: string, readAsset: ReadAsset): Pr
   }
   hits.sort((a, b) => a.at - b.at);
   const entries = (await Promise.all(hits.slice(0, 3).map((h) => refEntry(h.slug, readAsset)))).filter((e): e is RefEntry => !!e);
-  if (!entries.length) return "";
+  if (!entries.length) return none;
   const room = Math.floor(3000 / entries.length) - 4;
-  return entries.map((e) => refEntryText(e, room)).join("\n\n");
+  return { notes: entries.map((e) => refEntryText(e, room)).join("\n\n"), sources: entries.map(refSource) };
+}
+
+/**
+ * The chapter on the reader's screen as a source, for the fallbacks (its text was put into their prompt): from the
+ * page context's ids, checked against the catalog. No ?v=: the versions are the reader's own. Null without a chapter
+ * on this site.
+ */
+export function screenPassageSource(page?: PageContext | null): Source | null {
+  if (!page?.work || !page.book || !page.chapter) return null;
+  return passageSource({ work: page.work, book: page.book, chapter: page.chapter });
+}
+
+/** The verse the reader attached ("John 3:16", from the verse menu) as a source; null when it isn't a chapter here. */
+export function attachedVerseSource(reference: string, preferWork?: string): Source | null {
+  const ref = resolveRefText(reference, preferWork);
+  if (!ref) return null;
+  const verse = /:\s*(\d{1,4}(?:\s*[-\u2013]\s*\d{1,4})?)\s*$/.exec(reference)?.[1];
+  return passageSource(ref, undefined, verse);
 }
