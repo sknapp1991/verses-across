@@ -412,6 +412,22 @@ introductions and indexes are left out; slips in the e-texts are corrected (list
   remains part of the document. While every attempt was made to ensure accuracy, certain errors may exist in the text.
   Please contact us if any errors are found." This site is free and charges no fee.
 
+## Matsya Purana (Hinduism, added Dec 2026)
+
+"The Matsya Puranam", translated by a Taluqdar of Oudh, ed. B. D. Basu (The Sacred Books of the Hindus vol. XVII;
+Allahabad: Panini Office, part I 1916, part II 1917; public domain in the US). Part I is read from the Internet
+Archive's Google scan `sacredbooksofthehindusvol17matsyapuranapart11916_202002`, part II from
+`india.history.resource.118363`. The 291 chapters are numbered by the book's contents list. The OCR was settled word
+by word against twelve other OCRs of the same type (Digital Library of India scans 135360, 142294, 274264, 45856,
+461403, 283501, 274261, 45858, 135382 and `dli.csl.6246`, and the AMS Press 1974 photographic reprint), then every
+page was read against the page images (`scripts/import-puranas.ts matsya`, tables in
+`scripts/import-puranas-matsya.txt`). The translator's notes, footnotes, section headings and tables of dates, the
+sloka numbers that close each paragraph, Devanagari, the front matter and appendices, running heads, page numbers and
+accents are left out. What the book clearly prints is kept as printed, typos included; only physically damaged type
+is read as the letter intended, and typesetting slips are corrected. Four samples of 60 paragraphs read against the
+page images by checkers who did none of the proofreading found 1 defect in 11,489 words (a stray stop), corrected,
+and a review sample of 38 verses found none.
+
 ## Garuda Purana (Hinduism, added Dec 2026)
 
 Manmatha Nath Dutt, "The Garuda Puranam" (Calcutta: Society for the Resuscitation of Indian Literature, 1908; public
@@ -1262,8 +1278,7 @@ the output with the Internet Archive page images. All published before 1931 (pub
   "de" for *be*). The avesta.org e-texts of the Menog-i Khrad, Shkand-gumanig Vizar and Denkard 5, 7, 8 and 9 carry no
   licence (only "copyright © Joseph H. Peterson"), so they are not used; the Saddar page did not download.
 - **Agni Purana, M. N. Dutt** (C7; DLI 279469, 33600, 189132, 33602): frequent OCR errors and cropped lines.
-- **Matsya Purana** (C7; DLI 45856, 45858): OCR errors in the DLI copies; `india.history.resource.118363` (part 2)
-  looks cleaner, not imported yet.
+- **Matsya Purana**: imported Dec 2026, see "Matsya Purana" above.
 - **Garuda Purana, M. N. Dutt**: imported Dec 2026, see "Garuda Purana" above.
 - **Brahmavaivarta Purana, R. N. Sen** (C7; `brahmavaivartapu04allauoft`): the text layer is from a Devanagari OCR
   engine and unreadable as English.

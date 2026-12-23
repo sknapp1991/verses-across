@@ -33,6 +33,7 @@
     { "id": "vishnu-purana", "name": "Vishnu Purana", "versification": "vishnu-purana" },
     { "id": "markandeya-purana", "name": "Markandeya Purana", "versification": "markandeya-purana" },
     { "id": "garuda-purana", "name": "Garuda Purana", "versification": "garuda-purana" },
+    { "id": "matsya-purana", "name": "Matsya Purana", "versification": "matsya-purana" },
     { "id": "vedas", "name": "Vedas", "versification": "vedas" },
     { "id": "mahabharata", "name": "Mahabharata", "versification": "mahabharata" },
     { "id": "tao-te-ching", "name": "Tao Te Ching", "versification": "tao-te-ching" },
@@ -1247,6 +1248,15 @@
       "attribution": "The Garuda Puranam, translated by Manmatha Nath Dutt (Calcutta: Society for the Resuscitation of Indian Literature, 1908), public domain.",
       "sourceUrl": "https://archive.org/details/cu31924023202819",
       "licensed": false, "versification": "garuda-purana"
+    },
+    {
+      "id": "sbh-mtp", "work": "matsya-purana", "abbr": "SBH", "name": "The Matsya Purana (a Taluqdar of Oudh)",
+      "language": "en", "kind": "native", "dir": "ltr", "year": 1916, "yearNote": "Part I (chapters 1-128) 1916, Part II (chapters 129-291) 1917",
+      "translator": "A Taluqdar of Oudh",
+      "license": "Public Domain", "licenseNote": "All 291 chapters in the book's numbering (its contents list; several printed headings and closing lines misnumber the chapter); verse = paragraph, each chapter's closing line kept as its last verse. From the Internet Archive scans of the 1916 and 1917 Allahabad printings (part I the Google scan, part II the india.history.resource scan), the OCR settled against twelve other OCRs of the same type (Digital Library of India scans and the 1974 AMS Press photographic reprint) and every page read against the page images. Left out: the translator's notes, footnotes, section headings, bracketed editorial paragraphs and tables of dates, the sloka numbers that close each paragraph, Devanagari, the front matter and appendices, and accents on names. What the book clearly prints is kept as printed, typos included (\"aud\", \"bis\", \"handred\"); only physically damaged type is read as the letter intended, and typesetting slips (stray or missing spaces and marks, letters lost at a line break) are corrected.",
+      "attribution": "The Matsya Puranam, translated by a Taluqdar of Oudh, ed. B. D. Basu (The Sacred Books of the Hindus, vol. XVII; Allahabad: Panini Office, 1916-1917), public domain.",
+      "sourceUrl": "https://archive.org/details/india.history.resource.118363",
+      "licensed": false, "versification": "matsya-purana"
     },
     {
       "id": "griffith", "work": "vedas", "abbr": "Griffith", "name": "The Vedas (Ralph T. H. Griffith)",
@@ -4760,7 +4770,7 @@
           {"id": "ry5", "name": "Sundara Kanda (Beautiful)", "work": "ramayana", "chapters": 55, "chapterName": "Sundara Kanda, canto"},
           {"id": "ry6", "name": "Yuddha Kanda (War)", "work": "ramayana", "chapters": 102, "chapterName": "Yuddha Kanda, canto"}
         ] },
-        { "id": "puranas", "name": "Puranas", "about": "Three of the 18 major Puranas, Sanskrit texts of myth, history and teaching from roughly the 3rd to 10th centuries AD. The Vishnu Purana covers creation, cycles of time, the worlds, the dynasties and the life of Krishna. The Markandeya Purana is among the oldest; it holds the Devi Mahatmya, the great hymn to the Goddess. The Garuda Purana spans worship, gems, medicine, statecraft and liberation.", "layer": "beyond", "items": [
+        { "id": "puranas", "name": "Puranas", "about": "Four of the 18 major Puranas, Sanskrit texts of myth, history and teaching from roughly the 3rd to 10th centuries AD: the Vishnu (creation, cycles of time, the dynasties, Krishna's life); the Markandeya, among the oldest, with the Devi Mahatmya hymn to the Goddess; the Garuda (worship, medicine, statecraft); and the Matsya, the Fish avatar's teaching after the flood.", "layer": "beyond", "items": [
           {"id": "vp1", "name": "Vishnu Purana, Book I", "work": "vishnu-purana", "chapters": 22, "chapterName": "Vishnu Purana I, chapter"},
           {"id": "vp2", "name": "Vishnu Purana, Book II", "work": "vishnu-purana", "chapters": 16, "chapterName": "Vishnu Purana II, chapter"},
           {"id": "vp3", "name": "Vishnu Purana, Book III", "work": "vishnu-purana", "chapters": 18, "chapterName": "Vishnu Purana III, chapter"},
@@ -4768,7 +4778,8 @@
           {"id": "vp5", "name": "Vishnu Purana, Book V", "work": "vishnu-purana", "chapters": 38, "chapterName": "Vishnu Purana V, chapter"},
           {"id": "vp6", "name": "Vishnu Purana, Book VI", "work": "vishnu-purana", "chapters": 8, "chapterName": "Vishnu Purana VI, chapter"},
           {"id": "mp", "name": "Markandeya Purana", "work": "markandeya-purana", "chapters": 137, "chapterName": "Markandeya Purana, canto", "note": "Birds who tell sacred lore, the tale of the truthful king Harischandra, teachings on yoga and duty, the ages of the Manus, and the Devi Mahatmya (cantos 81-93), the great hymn to the Goddess."},
-          {"id": "gp", "name": "Garuda Purana", "work": "garuda-purana", "chapters": 248, "chapterName": "Garuda Purana, chapter", "note": "Vishnu's teaching to Garuda and Rudra: creation, worship and mantras, gems and their testing, holy places, the duties of the castes and stages of life, statecraft (the Nitisara), a long treatise on medicine (Dhanvantari's diagnosis and remedies), and at the close Yoga, the Gita in brief and liberation."}
+          {"id": "gp", "name": "Garuda Purana", "work": "garuda-purana", "chapters": 248, "chapterName": "Garuda Purana, chapter", "note": "Vishnu's teaching to Garuda and Rudra: creation, worship and mantras, gems and their testing, holy places, the duties of the castes and stages of life, statecraft (the Nitisara), a long treatise on medicine (Dhanvantari's diagnosis and remedies), and at the close Yoga, the Gita in brief and liberation."},
+          {"id": "mtp", "name": "Matsya Purana", "work": "matsya-purana", "chapters": 291, "chapterName": "Matsya Purana, chapter", "note": "The Fish incarnation's teaching to Manu after the flood: creation, the dynasties of sun and moon, Yayati, vows and gifts, holy places (Prayaga, Kasi, the Narmada), the burning of Tripura and the war with Taraka, the duties of kings, omens, building and images, and the kings of the future."}
         ] },
         { "id": "upanishads", "name": "Upanishads", "about": "Twelve principal Upanishads, Sanskrit philosophical texts that close the Vedas (hence 'Vedanta'), the oldest from c. 7th to 5th century BC. In dialogues and teachings, from the Brihadaranyaka and Chandogya to the Katha and Svetasvatara, they explore the self (atman), ultimate reality (brahman), karma and liberation.", "layer": "scripture", "items": [
           {"id": "isha", "name": "Isha Upanishad", "work": "upanishads", "chapters": 1, "chapterName": "Isha Upanishad"},

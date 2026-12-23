@@ -10990,6 +10990,286 @@ async function garuda() {
   console.log(`garuda-purana/dutt-gp: ${chapters.length} chapters, ${total} verses, ${tally.crossed} words taken from a second scan`);
 }
 
+// ─────────────────────────────────────────── Matsya (a Taluqdar of Oudh, 1916-17) ───────────────────────────────────────────
+
+/**
+ * "The Matsya Puranam", translated by a Taluqdar of Oudh (The Sacred Books of the Hindus, vol. XVII, ed. B. D. Basu;
+ * Allahabad: Panini Office, part I 1916, part II 1917). Each part is read from one scan's _djvu.xml (word positions,
+ * so that running heads, page numbers, the translator's notes in smaller type and footnotes can be told from the
+ * text): part I from the Google scan of the 1916 printing, part II from the india.history.resource scan of the 1917
+ * printing. Pages are scan page numbers (from 0); chapters run 1-291 in the book's own order (its contents list ends at
+ * 291, though part II's title page says 129-292; several printed headings and closing lines misnumber the chapter).
+ * Left out: the front matter, the "Note.—" and "N.B.—" glosses and footnotes, the appendices and the contents list,
+ * and the sloka numbers that close each paragraph ("—11-25."). Accents are dropped (Sûta, Śiva, Riṣis → Suta, Siva,
+ * Risis). Corrections are rows in scripts/import-puranas-matsya.txt (format as garudaRows; each table's rows name
+ * verses as numbered before that table), applied in order: VOTE (this scan's reading outvoted, word by word, by the
+ * other OCRs of the same type: DLI 135360, 142294, 274264, 45856 and 461403 for part I; DLI 283501, 274261, 45858,
+ * 135382, 135360, 142294, dli.csl.6246 and the AMS Press 1974 photographic reprint for part II), READ (every page read
+ * against the page images by proofreaders in bands R01-R17, each page logged "# I 23" / "# II 140"), then FINAL and
+ * CHECK (fixes after the reading and from the sample checks). MT_NO_TABLES=1 writes the text before the rows,
+ * MT_UPTO=<table> stops after that table, MT_LOG=<file> writes the parser's log and each paragraph's scan pages.
+ * The tables live in their own file because they are long (about 10,000 rows) and were written by script.
+ */
+const MATSYA_PARTS = [
+  { id: "sacredbooksofthehindusvol17matsyapuranapart11916_202002", file: "Sacred Books of the Hindus Vol 17 - Matsyapurana part 1, 1916", first: 18, last: 381, chapter: 1, indent: 100 },
+  { id: "india.history.resource.118363", file: "118363", first: 12, last: 383, chapter: 129, indent: 60 },
+] as const;
+
+async function matsyaScan(id: string, file: string, ext: "xml" | "txt") {
+  const local = path.join(ROOT, "data", "raw", "matsya", `${id}_djvu.${ext}`);
+  if (!(await access(local).then(() => true, () => false))) {
+    const res = await fetch(`https://archive.org/download/${id}/${encodeURIComponent(file)}_djvu.${ext}`);
+    if (!res.ok) throw new Error(`download ${id} ${ext}: ${res.status}`);
+    await mkdir(path.dirname(local), { recursive: true });
+    await writeFile(local, Buffer.from(await res.arrayBuffer()));
+  }
+  return readFile(local, "utf8");
+}
+
+type MLine = { l: number; top: number; h: number; t: string };
+/** The scan's pages: each line's left edge, top, letter height (median of its words of 3+ letters) and text. */
+function matsyaPages(xml: string) {
+  return xml.split("<OBJECT ").slice(1).map((o) => {
+    const tag = o.slice(0, o.indexOf(">"));
+    const lines = [...o.matchAll(/<LINE>([\s\S]*?)<\/LINE>/g)].flatMap((m): MLine[] => {
+      const ws = [...m[1].matchAll(/<WORD coords="(\d+),(\d+),(\d+),(\d+)[^"]*"[^>]*>([^<]*)<\/WORD>/g)]
+        .map((w) => ({ l: Number(w[1]), b: Number(w[2]), t: Number(w[4]), s: decode(w[5]).trim() }))
+        .filter((w) => w.s);
+      if (!ws.length) return [];
+      const hs = ws.filter((w) => /[a-zA-Z]{3}/.test(w.s)).map((w) => w.b - w.t).sort((a, b) => a - b);
+      const top = Math.min(...ws.map((w) => w.t));
+      return [{ l: Math.min(...ws.map((w) => w.l)), top, h: hs.length ? hs[hs.length >> 1] : Math.max(...ws.map((w) => w.b)) - top, t: ws.map((w) => w.s).join(" ") }];
+    });
+    return { h: Number(/height="(\d+)"/.exec(tag)?.[1] ?? 0), lines };
+  });
+}
+
+/** A chapter heading ("CHAPTER CXXIX.", centred), however the OCR read the word. */
+const MT_HEAD = /^(?:\S{1,2}\s)?[\W_]{0,3}(?:[COG](?:H|I|II)[A-Z&]{0,2}P[TfI1][EKB]\S?|CHAPTER\w?)(?=\s)/i;
+/** A chapter's closing line ("Here ends the one hundred and ..."), however the OCR read the first words. */
+const MT_END = /^\W{0,4}(?:\S{1,2}\s)?(?:[HT][a-z]{1,4}|[Hh]?[a-z]{0,2}re)[\s-]+(?:end\w?|ench|euls|eads|onds|cnds)\s+(?:the|th)\b|^\W{0,3}Here[\s-]+ends?\b/;
+/** A translator's note: "Note.—", "N.B.—" (in smaller type, to the next full-size paragraph). */
+const MT_NOTE = /^\W{0,2}(N\s?\.?\s?B\s?\.?|[NJH]ote[sd]?|Nate|Noto|Nolo|NOTE|Compare)\s?[.,:;*]?\s*[—–-]/;
+
+type MPara = { lines: string[]; sizes: number[]; page: number; to: number; end: boolean; note: boolean };
+/**
+ * One part's chapters → paragraphs (lines), without heads, page numbers, notes and ornaments. A paragraph starts at an
+ * indented line; one set in the smaller type (its lines' mean letter height under 0.9 of the body type's), or
+ * opening "Note.—"/"N.B.—"/"Compare.—" or a footnote mark, is a note. A full-size line at the top of a page that runs
+ * on after a note (the text continued over a page whose foot held a note) goes back to the paragraph before the note.
+ */
+function matsyaParse(xml: string, part: (typeof MATSYA_PARTS)[number], log: string[]) {
+  const all = matsyaPages(xml);
+  const chapters: { page: number; paras: MPara[] }[] = [];
+  // the body type's letter height over the whole part (a page of notes would mislead a page's own measure)
+  const body = median(all.slice(part.first, part.last + 1).flatMap((pg) => pg.lines.filter((l) => l.t.split(" ").length > 4).map((l) => l.h)));
+  for (let p = part.first; p <= part.last; p++) {
+    const pg = all[p];
+    let ls = pg.lines.filter((l) => !/Digitized by|^\W*(Google|LjOOQie|Tue Env|THE END)\W*$|^\W*$/.test(l.t));
+    if (!ls.length) continue;
+    // the running head (and the page number beside it) in the top band; a page number or signature at the foot
+    ls = ls.filter((l) => !(l.top < pg.h * 0.095 && (/\d/.test(l.t) || /MATSYA|PURAN|CHAPTER|MAT|^\W*\w{0,4}\W*$/i.test(l.t) || MT_HEAD.test(l.t))));
+    while (ls.length && ls[ls.length - 1].top > pg.h * 0.88 && /^[\W\dIlOo]{0,8}$/.test(ls[ls.length - 1].t.replace(/\s/g, ""))) ls = ls.slice(0, -1);
+    const margin = ls.map((l) => l.l).sort((a, b) => a - b)[Math.floor(ls.length * 0.3)] ?? 0;
+    for (const l of ls) {
+      const s = l.t;
+      const indented = l.l - margin > part.indent;
+      if (MT_HEAD.test(s) && l.l - margin > part.indent * 3 && s.length < 30) {
+        chapters.push({ page: p, paras: [] });
+        continue;
+      }
+      if (!chapters.length) continue;
+      const paras = chapters[chapters.length - 1].paras;
+      // ornaments, Devanagari read as Latin letters (set larger), lines with no word
+      // (a line of sloka numbers alone, "—54-55.", closes its paragraph)
+      if (!/[A-Za-z]{2}/.test(s) || l.h > body * 1.4) {
+        if (/\d/.test(s) && !/[A-Za-z]{2}/.test(s) && paras.length && !paras[paras.length - 1].end) {
+          paras[paras.length - 1].lines.push(s);
+          paras[paras.length - 1].to = p;
+        }
+        else log.push(`${p} junk: ${s}`);
+        continue;
+      }
+      const size = l.h / body;
+      const last = paras[paras.length - 1];
+      if (MT_END.test(s)) { paras.push({ lines: [s], sizes: [size], page: p, to: p, end: true, note: false }); continue; }
+      if (last?.end && !MT_NOTE.test(s)) {
+        // the closing line runs to its stop; what follows it before the next heading is a note
+        if (/[.]\W{0,2}$/.test(last.lines[last.lines.length - 1])) log.push(`${p} after end: ${s}`);
+        else { last.lines.push(s); last.sizes.push(size); last.to = p; }
+        continue;
+      }
+      const mark = MT_NOTE.test(s) || (size < 0.86 && /^[*•†‡]/.test(s));
+      if (!last || indented || mark) { paras.push({ lines: [s], sizes: [size], page: p, to: p, end: false, note: mark }); continue; }
+      const into = last.note && last.page !== p && size >= 0.86 ? [...paras].reverse().find((x) => !x.note && !x.end) : last;
+      if (into && into !== last) log.push(`${p} after a note, back to the text: ${s}`);
+      (into ?? last).lines.push(s);
+      (into ?? last).sizes.push(size);
+      (into ?? last).to = p;
+    }
+  }
+  // A paragraph in the smaller type is a note when it continues a note (the glosses under a "Note.—"); after a
+  // paragraph of the text it is the text itself, set small (the lists of mantras, chapters 54-55).
+  for (const c of chapters) {
+    let prevNote = false;
+    c.paras = c.paras.filter((x) => {
+      const small = !x.end && x.sizes.reduce((a, b) => a + b, 0) / x.sizes.length < 0.9;
+      // (in small type, "Note" however misread: A'ote, Kote, Nors, NotE, [Note.; or a gloss "X.—" / "X=")
+      const marked = /^\W{0,3}(?:A['’]ot[ea]|[JiN][VS]ote|flote|[KANn]ote|Nora\s?s|NOW|NoT[sE]|Not[rE]|No[rt][se]|A\sT\sot|N\.\s?B)\b|^\W{0,2}[A-Z]\w*\s?=/.test(x.lines[0]);
+      const note = x.note || (small && (prevNote || marked));
+      prevNote = note;
+      if (note) log.push(`${x.page} note: ${x.lines.join(" / ")}`);
+      else if (small) log.push(`${x.page} small type kept: ${x.lines.join(" / ")}`);
+      return !note;
+    });
+  }
+  return chapters;
+}
+
+/** The OCR's readings of the accented letters and its usual slips, word by word, then the accents dropped. */
+function matsyaGlyphs(s: string) {
+  return s
+    .replace(/‘‘|``/g, "“")
+    .replace(/’’/g, "”")
+    .replace(/[éáàäã]/g, "a") // â read with another accent
+    .replace(/[úùü]/g, "u")
+    .replace(/[íìï]/g, "i")
+    .replace(/(?<=[A-Za-z])[&4](?=[a-z]|(?![A-Za-z0-9]))/g, "a") // Brahm&, Narmad4
+    .replace(/(?<![A-Za-z])[&£$](?=[a-z])/g, "S") // &iva, $iva
+    .replace(/(?<=[A-Za-z])[$§£?^](?=[a-z])|§/g, "s") // Ri$is, Vi§nu, Dak?a, K^atriya
+    .replace(/(?<![A-Za-z])\^(?=[a-z])/g, "S") // ^ukra
+    .replace(/(?<=[a-z])q(?!u)/g, "s") // Aqtaka (ṣ)
+    .replace(/(?<=[a-z])A(?=[a-z]|(?![A-Za-z]))/g, "a") // BrAhmana
+    .replace(/(?<=[a-z])Q(?=[a-z])/g, "n") // BrahmaQa (ṇ)
+    .replace(/(?<=[a-z])S(?=[a-z]|(?![A-Za-z0-9]))/g, "a") // BrahmS, BalShaka (â)
+    .replace(/(^|[\s"“‘'(—-])0(?=[\s,!"”’']|$)(?![,.]\d)/g, "$1O")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "");
+}
+
+/**
+ * A word that is no English word, as the OCR misreads accented letters and ligatures: "ft" for â after a consonant
+ * (Nftrada) and "fi" for ñ/ṅ between a vowel and a consonant (Pafichasara, Afiga); and in small-letter words the
+ * usual slips (fl for the fi ligature, rn/m, li/h, ii/u, tb/th, b/h) where that gives an English word.
+ */
+function matsyaWord(w: string, known: (w: string) => boolean) {
+  if (known(w) || w.length < 3) return w;
+  let v = w.replace(/(?<=[^aeiouAEIOU\W\d])ft/g, "a").replace(/(?<=[aeiou])fi(?=[bcdghjklmnpqrstvwxyz])/g, "n");
+  if (v !== w || /^[A-Z]/.test(w)) return v; // (names are left to the vote and the proofreaders)
+  for (const [re, to] of [[/fl/g, "fi"], [/rn/g, "m"], [/li/g, "h"], [/ii/g, "u"], [/tb/g, "th"], [/b/g, "h"], [/h/g, "b"]] as [RegExp, string][]) {
+    // one place at a time
+    for (const m of w.matchAll(re)) {
+      v = w.slice(0, m.index) + to + w.slice(m.index! + m[0].length);
+      if (known(v)) return v;
+    }
+  }
+  return w;
+}
+
+/** The sloka numbers that close a paragraph ("—11-25.", as the OCR reads them: "—6-I11.", "— 0.", "-~3."). */
+const MT_SLOKA = /\s*(?<![\dIlO])(?:[—–]+|--?|-~)\s*-?\s*\*?([\dIlOoSdi&|]{1,3}(?:\s*[-–~]\s*[\dIlOoSdi&|]{1,3})?)\s*[.,;:]?\s*$/;
+/** The same, as the OCR garbles it: marks around the figures, the dash lost after a stop ("cry. 48.", "—12*14.", "—(2-3)."). */
+const MT_SLOKA_LOOSE = /(?:\s*(?<![\dIlO])[—–\-~^*>:]+\s*|(?<=[.!?"'’”)])\s*)\(?([\dIlO?*]{1,3}(?:\s*[-–~*>\s]\s*[\dIlO]{1,3})?)\)?\s*[.,;:*\-]*\s*$/;
+const matsyaSloka = (t: string) => {
+  for (const re of [MT_SLOKA, MT_SLOKA_LOOSE]) {
+    const m = re.exec(t);
+    if (m && /\d/.test(m[1])) return t.slice(0, m.index).trimEnd();
+  }
+  // a dash and a short tail of figures with a letter or two misread among them ("—8rl6", "—LO1", "—4_5.")
+  const m = /(?:[—–]|\s-|\s~)\s*([^\s—][^—]{0,11})$/.exec(t);
+  if (m && /\d/.test(m[1]) && (m[1].match(/[A-Za-z]/g) ?? []).length <= 2 && !/[A-Za-z]{2}|°/.test(m[1])) return t.slice(0, m.index).trimEnd();
+  return t;
+};
+
+/** Lines → one paragraph: a word broken at a line's end closed up as the book writes it unbroken. */
+function matsyaJoin(lines: string[], closed: Set<string>, hyph: Set<string>, known: (w: string) => boolean) {
+  let out = "";
+  for (const l of lines) {
+    const m = /([A-Za-z]+)[-¬]$/.exec(out);
+    const n = /^([A-Za-z]+)/.exec(l);
+    if (m && n) {
+      const a = m[1], b = n[1], j = (a + b).toLowerCase();
+      const keep = hyph.has(`${a}-${b}`.toLowerCase()) ? !closed.has(j) : closed.has(j) ? false : known(j) ? false : known(a) && known(b) && /^[a-z]/.test(b);
+      out = keep ? out.replace(/¬$/, "-") + l : out.slice(0, -1) + l;
+    } else out = out ? `${out} ${l}` : l;
+  }
+  return out;
+}
+
+/** A paragraph's text as printed, without the OCR's spacing: quotes closed up to their words, no space before a stop. */
+function matsyaTidy(t: string) {
+  return t
+    .replace(/“\s+/g, "“")
+    .replace(/\s+”/g, "”")
+    .replace(/(^|[\s—(])‘\s+(?=[A-Z])/g, "$1‘")
+    .replace(/(?<=[a-z.,!?])\s+’(?=[\s—.,;:!?]|$)/g, "’")
+    .replace(/[“”„]/g, '"')
+    .replace(/[‘’`]/g, "'")
+    .replace(/ ([,.;:!?])(?=[\s"'—)\]]|$)/g, "$1")
+    .replace(/\s*—\s*/g, "—")
+    .replace(/ {2,}/g, " ")
+    .trim();
+}
+
+/** The tables of corrections (scripts/import-puranas-matsya.txt): "@@ NAME" starts a table; rows as garudaRows. */
+async function matsyaTables() {
+  // (a missing file would write the uncorrected OCR: refuse instead)
+  const text = await readFile(path.join(ROOT, "scripts", "import-puranas-matsya.txt"), "utf8");
+  const tables: { name: string; rows: string }[] = [];
+  for (const line of text.split(/\r?\n/)) {
+    if (line.startsWith("@@ ")) tables.push({ name: line.slice(3).trim(), rows: "" });
+    else if (tables.length && /^\d+:\d+\|/.test(line)) tables[tables.length - 1].rows += line + "\n";
+  }
+  if (!tables.length) throw new Error("matsya: no tables in scripts/import-puranas-matsya.txt");
+  return tables;
+}
+
+async function matsya() {
+  const vocab = await loadVocab();
+  const known = (w: string) => vocab.has(w.toLowerCase());
+  const log: string[] = [];
+  const parsed = [];
+  for (const part of MATSYA_PARTS) {
+    const chapters = matsyaParse(await matsyaScan(part.id, part.file, "xml"), part, log);
+    console.log(`matsya part ${part.chapter === 1 ? "I" : "II"}: ${chapters.length} chapter headings`);
+    parsed.push(...chapters);
+  }
+  if (parsed.length !== 291) throw new Error(`matsya: ${parsed.length} chapters placed, 291 expected`);
+  // How the book writes a word where no line break falls in it: closed up, or with a hyphen.
+  const closed = new Set<string>(), hyph = new Set<string>();
+  for (const c of parsed) for (const p of c.paras) for (const l of p.lines) {
+    for (const w of matsyaGlyphs(l).replace(/[A-Za-z]+[-¬]$/, "").match(/[A-Za-z]+(?:-[A-Za-z]+)*/g) ?? []) (w.includes("-") ? hyph : closed).add(w.toLowerCase());
+  }
+  const tables = process.env.MT_NO_TABLES ? [] : await matsyaTables();
+  const upto = process.env.MT_UPTO ? tables.findIndex((t) => t.name === process.env.MT_UPTO) : tables.length - 1;
+  if (upto < 0 && tables.length) throw new Error(`matsya: no table named ${process.env.MT_UPTO}`);
+  await resetVersion("matsya-purana", "sbh-mtp");
+  let total = 0, splits = 0;
+  const where: string[] = [];
+  for (const [i, c] of parsed.entries()) {
+    const texts: string[] = [];
+    for (const p of c.paras) {
+      const t = matsyaTidy(matsyaJoin(p.lines.map(matsyaGlyphs), closed, hyph, known)).replace(/[A-Za-z]+/g, (w) => matsyaWord(w, known));
+      // two paragraphs the OCR ran together: a sloka number followed by a new sentence
+      const parts = t.split(/(?<=[.!?;,"'\])])\s*[—–]\s*\d{1,3}(?:\s*-\s*\d{1,3})?[.,]?\s+(?=["'A-Z(])/);
+      splits += parts.length - 1;
+      for (const x of parts) {
+        const u = p.end ? x : matsyaSloka(x);
+        if (!/[A-Za-z]{2}/.test(u)) continue;
+        texts.push(u);
+        where.push(`${i + 1}:${texts.length} ${i < 128 ? "I" : "II"} ${p.page}${p.to > p.page ? `-${p.to}` : ""}`);
+      }
+    }
+    const verses: Verse[] = texts.map((t, k) => ({ v: String(k + 1), t }));
+    for (const t of tables.slice(0, upto + 1)) garudaRows(i + 1, verses, t.rows);
+    await writeChapter("matsya-purana", "sbh-mtp", "mtp", i + 1, verses);
+    total += verses.length;
+  }
+  // (the scan pages of each paragraph, in the numbering before the tables: a guide for the proofreaders)
+  if (process.env.MT_LOG) await writeFile(process.env.MT_LOG, [...log, ...where.map((x) => `page ${x}`)].join("\n"));
+  console.log(`matsya-purana/sbh-mtp: ${parsed.length} chapters, ${total} verses (${splits} split at a sloka number), ${tables.length} tables`);
+}
+
 // ─────────────────────────────────────────── check ───────────────────────────────────────────
 
 const norm = (s: string) =>
@@ -11054,6 +11334,7 @@ async function main() {
   const [a, b] = process.argv.slice(2);
   if (a === "markandeya") await markandeya();
   else if (a === "garuda") await garuda();
+  else if (a === "matsya") await matsya();
   else if (a === "check" && (b === "markandeya" || b === "garuda")) await check(b);
   else throw new Error("usage: npx tsx scripts/import-puranas.ts markandeya | garuda | check <name>");
 }
