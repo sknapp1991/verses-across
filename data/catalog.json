@@ -1084,7 +1084,7 @@
       "id": "guggenheimer", "work": "yerushalmi", "abbr": "Guggenheimer", "name": "Jerusalem Talmud (Heinrich W. Guggenheimer)",
       "language": "en", "kind": "native", "dir": "ltr", "year": 1999, "yearNote": "De Gruyter, 1999-2015",
       "translator": "Heinrich W. Guggenheimer",
-      "license": "CC BY", "licenseNote": "Berakhot only, so far. His commentary footnotes are left out; verse labels are chapter:halakhah:segment.",
+      "license": "CC BY", "licenseNote": "All 39 tractates of his edition. His commentary footnotes are left out; verse labels are chapter:halakhah:segment; words in {curly braces} and ⟨angle brackets⟩ are marked so in his text.",
       "attribution": "The Jerusalem Talmud, translation and commentary by Heinrich W. Guggenheimer (Berlin: De Gruyter, 1999-2015), CC BY, via Sefaria; commentary omitted.",
       "sourceUrl": "https://www.sefaria.org/texts/Talmud/Yerushalmi",
       "licensed": false, "versification": "yerushalmi"
@@ -1093,7 +1093,7 @@
       "id": "yerushalmi-he", "work": "yerushalmi", "abbr": "Hebrew", "name": "Jerusalem Talmud (Hebrew/Aramaic, Guggenheimer edition)",
       "language": "he", "kind": "native", "dir": "rtl", "year": 1999, "yearNote": "De Gruyter, 1999-2015",
       "translator": "Hebrew/Aramaic original, edited by Heinrich W. Guggenheimer",
-      "license": "CC BY", "licenseNote": "Berakhot only, so far.",
+      "license": "CC BY", "licenseNote": "All 39 tractates of his edition; {curly braces} and [square brackets] are the editor's marks.",
       "attribution": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer (Berlin: De Gruyter, 1999-2015), CC BY, via Sefaria.",
       "sourceUrl": "https://www.sefaria.org/texts/Talmud/Yerushalmi",
       "licensed": false, "versification": "yerushalmi"
@@ -4161,8 +4161,54 @@
         { "id": "talmud-tahorot", "name": "Talmud · Tahorot (Purities)", "about": "Niddah, the only tractate of the Babylonian Talmud's order of Purities with Gemara: the laws of menstrual impurity, childbirth and marital separation, with related medical and legal discussion. The rest of the order has Mishnah only. Edited in Babylonia c. AD 500 to 600.", "layer": "teaching", "items": [
           {"id": "niddah", "name": "Niddah", "work": "talmud", "chapters": 73, "chapterName": "Niddah"}
         ] },
-        { "id": "yerushalmi-zeraim", "name": "Jerusalem Talmud · Zeraim (Seeds)", "about": "The Talmud of the Land of Israel, completed around AD 400: rabbinic discussion of the Mishnah, shorter and older than the Babylonian Talmud. So far Berakhot, on the Shema, daily prayer and blessings.", "layer": "teaching", "items": [
-          {"id": "berakhot", "name": "Berakhot", "work": "yerushalmi", "chapters": 9, "chapterName": "Yerushalmi Berakhot"}
+        { "id": "yerushalmi-zeraim", "name": "Jerusalem Talmud · Zeraim (Seeds)", "about": "The Talmud of the Land of Israel (the Jerusalem Talmud), completed around AD 400: rabbinic discussion of the Mishnah, shorter and older than the Babylonian Talmud. Its first order, on blessings, prayer and the farming laws of the land, has Gemara on all 11 tractates.", "layer": "teaching", "items": [
+          {"id": "berakhot", "name": "Berakhot", "work": "yerushalmi", "chapters": 9, "chapterName": "Yerushalmi Berakhot"},
+          {"id": "peah", "name": "Peah", "work": "yerushalmi", "chapters": 8, "chapterName": "Yerushalmi Peah"},
+          {"id": "demai", "name": "Demai", "work": "yerushalmi", "chapters": 7, "chapterName": "Yerushalmi Demai"},
+          {"id": "kilayim", "name": "Kilayim", "work": "yerushalmi", "chapters": 9, "chapterName": "Yerushalmi Kilayim"},
+          {"id": "sheviit", "name": "Sheviit", "work": "yerushalmi", "chapters": 10, "chapterName": "Yerushalmi Sheviit"},
+          {"id": "terumot", "name": "Terumot", "work": "yerushalmi", "chapters": 11, "chapterName": "Yerushalmi Terumot"},
+          {"id": "maasrot", "name": "Maasrot", "work": "yerushalmi", "chapters": 5, "chapterName": "Yerushalmi Maasrot"},
+          {"id": "maaser-sheni", "name": "Maaser Sheni", "work": "yerushalmi", "chapters": 5, "chapterName": "Yerushalmi Maaser Sheni"},
+          {"id": "challah", "name": "Challah", "work": "yerushalmi", "chapters": 4, "chapterName": "Yerushalmi Challah"},
+          {"id": "orlah", "name": "Orlah", "work": "yerushalmi", "chapters": 3, "chapterName": "Yerushalmi Orlah"},
+          {"id": "bikkurim", "name": "Bikkurim", "work": "yerushalmi", "chapters": 3, "chapterName": "Yerushalmi Bikkurim"}
+        ] },
+        { "id": "yerushalmi-moed", "name": "Jerusalem Talmud · Moed (Appointed Times)", "about": "The Jerusalem Talmud on the Mishnah's order of Appointed Times: the Sabbath, Passover, the Temple shekel, Yom Kippur, Sukkot, the new year, fasts, Purim and the festivals. Completed in the Land of Israel around AD 400.", "layer": "teaching", "items": [
+          {"id": "shabbat", "name": "Shabbat", "work": "yerushalmi", "chapters": 24, "chapterName": "Yerushalmi Shabbat"},
+          {"id": "eruvin", "name": "Eruvin", "work": "yerushalmi", "chapters": 10, "chapterName": "Yerushalmi Eruvin"},
+          {"id": "pesachim", "name": "Pesachim", "work": "yerushalmi", "chapters": 10, "chapterName": "Yerushalmi Pesachim"},
+          {"id": "yoma", "name": "Yoma", "work": "yerushalmi", "chapters": 8, "chapterName": "Yerushalmi Yoma"},
+          {"id": "shekalim", "name": "Shekalim", "work": "yerushalmi", "chapters": 8, "chapterName": "Yerushalmi Shekalim"},
+          {"id": "sukkah", "name": "Sukkah", "work": "yerushalmi", "chapters": 5, "chapterName": "Yerushalmi Sukkah"},
+          {"id": "rosh-hashanah", "name": "Rosh Hashanah", "work": "yerushalmi", "chapters": 4, "chapterName": "Yerushalmi Rosh Hashanah"},
+          {"id": "beitzah", "name": "Beitzah", "work": "yerushalmi", "chapters": 5, "chapterName": "Yerushalmi Beitzah"},
+          {"id": "taanit", "name": "Taanit", "work": "yerushalmi", "chapters": 4, "chapterName": "Yerushalmi Taanit"},
+          {"id": "megillah", "name": "Megillah", "work": "yerushalmi", "chapters": 4, "chapterName": "Yerushalmi Megillah"},
+          {"id": "chagigah", "name": "Chagigah", "work": "yerushalmi", "chapters": 3, "chapterName": "Yerushalmi Chagigah"},
+          {"id": "moed-katan", "name": "Moed Katan", "work": "yerushalmi", "chapters": 3, "chapterName": "Yerushalmi Moed Katan"}
+        ] },
+        { "id": "yerushalmi-nashim", "name": "Jerusalem Talmud · Nashim (Women)", "about": "The Jerusalem Talmud on the Mishnah's order of Women: levirate marriage, marriage contracts, vows, the Nazirite, the suspected adulteress, divorce and betrothal. Completed in the Land of Israel around AD 400.", "layer": "teaching", "items": [
+          {"id": "yevamot", "name": "Yevamot", "work": "yerushalmi", "chapters": 16, "chapterName": "Yerushalmi Yevamot"},
+          {"id": "sotah", "name": "Sotah", "work": "yerushalmi", "chapters": 9, "chapterName": "Yerushalmi Sotah"},
+          {"id": "ketubot", "name": "Ketubot", "work": "yerushalmi", "chapters": 13, "chapterName": "Yerushalmi Ketubot"},
+          {"id": "nedarim", "name": "Nedarim", "work": "yerushalmi", "chapters": 11, "chapterName": "Yerushalmi Nedarim"},
+          {"id": "nazir", "name": "Nazir", "work": "yerushalmi", "chapters": 9, "chapterName": "Yerushalmi Nazir"},
+          {"id": "gittin", "name": "Gittin", "work": "yerushalmi", "chapters": 9, "chapterName": "Yerushalmi Gittin"},
+          {"id": "kiddushin", "name": "Kiddushin", "work": "yerushalmi", "chapters": 4, "chapterName": "Yerushalmi Kiddushin"}
+        ] },
+        { "id": "yerushalmi-nezikin", "name": "Jerusalem Talmud · Nezikin (Damages)", "about": "The Jerusalem Talmud on civil and criminal law: damages, property, courts, oaths, idolatry, punishments and mistaken rulings. Completed in the Land of Israel around AD 400.", "layer": "teaching", "items": [
+          {"id": "bava-kamma", "name": "Bava Kamma", "work": "yerushalmi", "chapters": 10, "chapterName": "Yerushalmi Bava Kamma"},
+          {"id": "bava-metzia", "name": "Bava Metzia", "work": "yerushalmi", "chapters": 10, "chapterName": "Yerushalmi Bava Metzia"},
+          {"id": "bava-batra", "name": "Bava Batra", "work": "yerushalmi", "chapters": 10, "chapterName": "Yerushalmi Bava Batra"},
+          {"id": "sanhedrin", "name": "Sanhedrin", "work": "yerushalmi", "chapters": 11, "chapterName": "Yerushalmi Sanhedrin"},
+          {"id": "shevuot", "name": "Shevuot", "work": "yerushalmi", "chapters": 8, "chapterName": "Yerushalmi Shevuot"},
+          {"id": "avodah-zarah", "name": "Avodah Zarah", "work": "yerushalmi", "chapters": 5, "chapterName": "Yerushalmi Avodah Zarah"},
+          {"id": "makkot", "name": "Makkot", "work": "yerushalmi", "chapters": 3, "chapterName": "Yerushalmi Makkot"},
+          {"id": "horayot", "name": "Horayot", "work": "yerushalmi", "chapters": 3, "chapterName": "Yerushalmi Horayot"}
+        ] },
+        { "id": "yerushalmi-tahorot", "name": "Jerusalem Talmud · Tahorot (Purities)", "about": "Niddah, the only tractate of the order of Purities with Gemara in the Jerusalem Talmud, and it breaks off early in chapter 4: menstrual impurity and childbirth.", "layer": "teaching", "items": [
+          {"id": "niddah", "name": "Niddah", "work": "yerushalmi", "chapters": 4, "chapterName": "Yerushalmi Niddah"}
         ] },
         { "id": "midrash-rabbah", "name": "Midrash Rabbah", "about": "The great collection of rabbinic commentary on the Five Books of Moses and the Five Scrolls (Song of Songs, Ruth, Lamentations, Ecclesiastes, Esther): verse-by-verse readings, parables and stories, compiled between about the 5th and 12th centuries.", "layer": "teaching", "items": [
           {"id": "bereshit-rabbah", "name": "Genesis Rabbah · Bereshit Rabbah", "work": "midrash-rabbah", "chapters": 100, "chapterName": "Genesis Rabbah"},

@@ -290,7 +290,8 @@ All ten books via Sefaria's API (`scripts/import-sefaria-midrash.ts`); footnotes
 
 ## Jerusalem Talmud (Judaism, added Dec 2026)
 
-Tractate Berakhot via Sefaria's API (same script).
+All 39 tractates (Zeraim, Moed, Nashim, Nezikin and Niddah) via Sefaria's API (same script, with
+`--all-yerushalmi`).
 - **Guggenheimer** – English by Heinrich W. Guggenheimer (Berlin: De Gruyter, 1999-2015), **CC BY** (credit
   shown). His commentary footnotes and the formatting are removed.
 - **Hebrew** – the Hebrew/Aramaic text of his edition, **CC BY** (credit shown).

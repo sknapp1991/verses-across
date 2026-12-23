@@ -51,6 +51,8 @@ type Spec = { id: string; lang: "english" | "hebrew"; title: string; license: st
 type Node = string | null | Node[];
 type Fetched = { versions: { versionTitle: string; license?: string; text: Node }[] };
 
+class LicenceError extends Error {}
+
 /** The named versions of one ref; a version Sefaria doesn't have for it is simply missing from the result. */
 async function texts(ref: string, specs: Spec[], file: string): Promise<Map<string, Node[]>> {
   const q = specs.map((s) => `version=${encodeURIComponent(`${s.lang}|${s.title}`)}`).join("&");
@@ -59,7 +61,7 @@ async function texts(ref: string, specs: Spec[], file: string): Promise<Map<stri
   for (const s of specs) {
     const v = data.versions.find((x) => x.versionTitle === s.title);
     if (!v) continue;
-    if (v.license !== s.license) throw new Error(`${ref} / ${s.title}: licence is now "${v.license}", expected "${s.license}"`);
+    if (v.license !== s.license) throw new LicenceError(`${ref} / ${s.title}: licence is now "${v.license}", expected "${s.license}"`);
     if (Array.isArray(v.text)) out.set(s.id, v.text);
   }
   return out;
@@ -73,6 +75,9 @@ const SOURCE_FIXES: [RegExp, string][] = [
   [/<i class="footnote">i>\s*<\/i>/g, '<i class="footnote">'], // Bereshit Rabbah 17:6, a footnote closed as it opens
   [/<(?=The question arises: Venus)/, "("], // Bereshit Rabbah 10:4, a gloss opened with "<" and closed with ")"
   [/(referred to as the tail\.)\*/, "$1"], // Touger, Sanctification of the New Month 16:1, a stray asterisk
+  [/(“he who hears prayer\.”)(?=<sup class="footnote-marker">109)/, "$1&gt;"], // Yerushalmi Taanit 2:2, "<…" never closed
+  [/sup&gt;118(?=<i class="footnote">)/, ""], // Yerushalmi Terumot 7:3, a broken note marker
+  [/1<sup class="footnote-marker">00<\/sup>/, ""], // Yerushalmi Shekalim 7:3, note number 100 split in two
 ];
 
 /**
@@ -81,6 +86,20 @@ const SOURCE_FIXES: [RegExp, string][] = [
  */
 const TAG = /(<\/?(?:i|b|u|a|em|br|p|div|sup|sub|small|big|strong|span|img)(?:\s+[a-zA-Z-]+="[^"]*")*\s*\/?>)/;
 
+/**
+ * A <sup> is a note marker when a footnote follows it, or when it is only a number or sign; otherwise it is text
+ * ("y<sup>e</sup>utu", "15<sup>th</sup>", the numerator of a fraction, a full stop typed high).
+ */
+function superscript(all: string, x: string, at: number, html: string) {
+  const next = html.slice(at + all.length);
+  if (/^\s*<i class="footnote">/.test(next)) return "";
+  if (next.startsWith("/<sub")) return (/(\p{L}|<\/i>)$/u.test(html.slice(0, at)) ? " " : "") + x;
+  if (/^(G|\d+[a-z]|\\\d*)$/.test(x)) return ""; // note numbers (and a manuscript siglum) that have no note
+  if (/^[a-z]{2}\d+$/.test(x)) return x.slice(0, 2); // "22<sup>nd24</sup>"
+  if (/\p{L}/u.test(x)) return x;
+  return /^[.,]$/.test(x) ? x : (/[”’]$/.exec(x)?.[0] ?? "");
+}
+
 /** Sefaria HTML → plain text. Footnotes (which nest their own <i>…</i>) and their markers are removed whole. */
 function clean(html: string) {
   let out = "";
@@ -88,8 +107,7 @@ function clean(html: string) {
   let depth = 0;
   let afterNote = false; // a footnote was just removed: "passed.<note>If" needs its space back
   for (const [from, to] of SOURCE_FIXES) html = html.replace(from, to);
-  // A <sup> is a note marker when a footnote follows it or it has no letters; otherwise it is text (y<sup>e</sup>).
-  html = html.replace(/<sup[^<>]*>[^<]*<\/sup>(?=\s*<i class="footnote">)|<sup[^<>]*>[^<\p{L}]*<\/sup>/gu, "");
+  html = html.replace(/<sup[^<>]*>([^<]*)<\/sup>/g, superscript);
   for (const tok of html.split(TAG)) {
     const m = TAG.test(tok) ? /^<(\/?)([a-z]+)([^<>]*)>$/.exec(tok) : null;
     if (!m) {
@@ -112,7 +130,7 @@ function clean(html: string) {
       continue;
     }
     if (name === "br" || name === "p" || name === "div") out += " ";
-    if (name === "img") out += "[figure]"; // Hyamson's one drawing (the tefillin block), not reproduced
+    if (name === "img") out += "[figure]"; // Hyamson's one drawing (the tefillin block), not reproduced; Guggenheimer's plans sit in footnotes
   }
   if (skip) throw new Error(`unclosed footnote: ${html.slice(0, 200)}`);
   return out
@@ -255,7 +273,16 @@ async function yerushalmi(everything: boolean) {
       const tractate = title.replace(/^Jerusalem Talmud /, "");
       const id = slug(tractate);
       await shape("yerushalmi", title, id);
-      const done = await writeBook("yerushalmi", id, await texts(title, YERUSHALMI, path.join(rawDir("yerushalmi"), `${id}.json`)), all);
+      let got: Map<string, Node[]>;
+      try {
+        got = await texts(title, YERUSHALMI, path.join(rawDir("yerushalmi"), `${id}.json`));
+      } catch (e) {
+        if (!(e instanceof LicenceError)) throw e;
+        console.log(`SKIPPED ${e.message}`);
+        continue;
+      }
+      if (got.size < YERUSHALMI.length) console.log(`MISSING a version: ${title} has only [${[...got.keys()].join(", ")}]`);
+      const done = await writeBook("yerushalmi", id, got, all);
       books.push({ id, name: tractate, work: "yerushalmi", collection: `yerushalmi-${colId}`, collectionName: `Jerusalem Talmud · ${colName}`, chapterName: "Chapter", sefaria: title, ...done });
       console.log(`${id.padEnd(30)} ${done.chapters} chapters  [${done.versions.join(", ")}]`);
     }
