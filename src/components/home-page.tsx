@@ -28,6 +28,7 @@ import { DIRECTORY_NAME, DIRECTORY_PATH } from "@/lib/directory";
 import { openGroupChat, openJoinWithCode } from "./groups-section";
 import { useGroupsUnread } from "@/lib/group-unread";
 import { SuggestionsTile } from "./home-suggestions";
+import { SocialRow } from "./social-row";
 import { traditionTag } from "@/lib/palette";
 import { requestColoursNews } from "./colours-news";
 import { exploreList, homeNote } from "@/lib/my-scriptures";
@@ -431,6 +432,7 @@ export function HomePage() {
           </Tile>
           <SisterCard />
         </div>
+        <SocialRow className="mt-6" />
       </div>
     </div>
   );

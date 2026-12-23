@@ -15,6 +15,7 @@ import { firstPick, homeLine } from "@/lib/simple-home";
 import { directory, directoryBookCount, DIRECTORY_NAME, DIRECTORY_PATH, directoryHref } from "@/lib/directory";
 import { jsonLdHtml, pageMetadata, siteJsonLd } from "@/lib/page-meta";
 import { RootHome } from "@/components/root-home";
+import { SocialRow } from "@/components/social-row";
 
 const library = SITE_SIDE === "library";
 const start = library ? DEFAULT_LOCATION : firstPick(undefined, "");
@@ -92,6 +93,7 @@ export default function Root() {
                     </li>
                   ))}
                 </ul>
+                <SocialRow className="mt-8" />
               </div>
             </div>
           </main>
