@@ -417,6 +417,27 @@ the e-texts' departures from the print are put back (listed in the importer).
 
 Every place where the scans agreed against the e-text was read on the page images.
 
+## Gap list, batch 8: the Corpus Hermeticum and the Asclepius, Proclus' Elements of Theology, Porphyry's On Abstinence (added Dec 23 2026, `scripts/import-gap-8.ts`)
+
+Public domain (published 1816-1906); editions, translators and sources are in each version's catalog attribution.
+Introductions, commentaries, footnotes and translators' notes are left out. The prints' own misprints are kept as
+printed; the e-texts' departures from the print are put back (listed in the importer).
+
+- Project Gutenberg (Distributed Proofreaders):
+  - Porphyry, On Abstinence from Animal Food, tr. Thomas Taylor, in Select Works of Porphyry (London: Thomas Rodd,
+    1823), #77014, compared word by word with two OCRs of the scan `selectworksporp00taylgoog` and Windows' OCR of the
+    page images of a second scan (`b28747197`).
+  - Proclus, The Elements of Theology, tr. Thomas Taylor, in The Six Books of Proclus on the Theology of Plato, vol. 2
+    (London: Law and Co., 1816), #78800, compared word by word with the OCR of the scan `thomastaylor` and Windows' OCR
+    of the page images of a second copy (`taylor-theology-of-plato-en-t.-2-1816`).
+- archive.org scan: Thrice-Greatest Hermes, vol. 2, by G. R. S. Mead (London and Benares: Theosophical Publishing
+  Society, 1906; Mead died in 1933), the translations only (`thricegreatesthe02hermuoft`, settled against
+  `afx0734.0002.001.umich.edu`, `thricegreatesth02meadgoog`, `thricegreatesth02hermgoog`,
+  `MeadGRSThriceGreatestHermesVolII1906` and the 1949 reprint `20200326161719`), read in full against the page images.
+
+Every place where the scans agreed against the e-text was read on the page images; each text was then checked by an
+independent whole-verse sample.
+
 ## Gap list, batch 5: the Amazulu, Parts II-IV, and Plotinus' Second Ennead (added Dec 23 2026, `scripts/import-gap-5.ts`)
 
 Public domain in the United States (published 1868-1921); editions, translators and sources are in each version's
