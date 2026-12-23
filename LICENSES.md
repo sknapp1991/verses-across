@@ -368,6 +368,7 @@ offered here as public domain in the US. Footnotes, indexes, prefaces, editorial
 each version's note lists any other changes (for example Pragmatism's capitals set back in ordinary type).
 
 - **The Idea of the Holy**, Rudolf Otto, tr. John W. Harvey, third impression, revised with additions (Oxford University Press, 1925); public domain in the US (published 1925). From archive.org's scan of that printing (ideaofholy0000rudo_t8y9), settled against scans of the 1923 and 1929 printings, every verse read against the page images and checked by independent samples; the print's own spellings and slips are kept. Footnotes, the translator's preface and notes, the index and Appendix XII are left out.
+- **Mysticism**, Evelyn Underhill, 12th edition, revised (London: Methuen, 1930): public domain in the United States (published 1930; US term ended Jan 1 2026), and in the UK/EU (author died 1941). Settled from the OCR of archive.org `in.ernet.dli.2015.24525` against three later printings of the same setting (`mysticism0000evel_d4d6`, `_n4o3`, `_s2q6`) and the 1912 text (`mysticismstudyin0000evel_w8a5`), then read in full against the page images by six readers; footnotes, prefaces, rows of dots between paragraphs, the Appendix, bibliography and index are left out.
 
 ## Gap list, batch 1: Tirukkural, Kabir, Shinran, Hujwiri, Aztec hymns (added Dec 22 2026, `scripts/import-gap-1.ts`)
 

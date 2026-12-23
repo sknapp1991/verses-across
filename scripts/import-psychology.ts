@@ -2900,6 +2900,721 @@ assurance to the distracted surface-self."|assurance to the distracted surface-s
 breathing and circulation are much diminished."|breathing and circulation are much diminished.
 love has given place to a terrible blank."|love has given place to a terrible blank.
 in which it has union with God."|in which it has union with God.
+# proofreading pass A: every page of the band read against the page images
+# part-1/1:4 p026
+they say—-and here many|they say—and here many
+# part-1/1:6 p027
+the business of philosophy I need hardly|the business of philosophy. I need hardly
+# part-1/1:9 p028
+"reality consists in impressions and ideas.|"reality consists in impressions and ideas."
+# part-1/1:21 p032
+this "way "' is the true|this "way" is the true
+"Eyes and ears, "said Heracleitus, "are bad witnesses to those who have barbarian souls': and|"Eyes and ears," said Heracleitus, "are bad witnesses to those who have barbarian souls": and
+universe, agree that a is mad|universe, agree that he is mad
+# part-1/1:30 p036
+the Infinite is really You.'"|the Infinite is really You."
+# part-1/1:42 p041
+say with A Kempis, "Gloriari|say with À Kempis, "Gloriari
+# part-1/1:47-48 p043 verse quotation is its own paragraph; "Of Beauty" starts the next
+/"That is all
+^Ye know on earth, and all ye need
+and all ye need to know. "Of Beauty," says Plato|and all ye need to know." "Of Beauty," says Plato
+/"Of Beauty," says Plato in an immortal
+# part-1/1:49 p044 no opening quote on the page
+"Most men in the course of their lives|Most men in the course of their lives
+# part-1/1:53 p045
+to sense impressions, (6) to any process|to sense impressions, (b) to any process
+# part-1/1:55 p047
+the object of pure reason or perception."|the object of pure reason or perception.'"
+# part-1/2:3 p049
+and man, seeinginature in the terms|and man, seeing nature in the terms
+# part-1/2:11 p051
+spontaneous creative po er. The biologist's|spontaneous creative power. The biologist's
+# part-1/2:27 p057 print has a comma (misprint kept)
+part company with vitalism. It is, they think|part company with vitalism, It is, they think
+# part-1/2:32 p059
+to search it out even to its height.'|to search it out even to its height."
+# part-1/2:33 p059
+to Him, they declare, is rest;" "His very peace|to Him, they declare, is rest; "His very peace
+# part-1/2:36 p060
+Aut quid dicit aliquis, cum de te dicit"|Aut quid dicit aliquis, cum de te dicit?"
+# part-1/2:38 p061
+two great forms of being, and ask, "'What is that|two great forms of being, and ask, 'What is that
+always becoming and never Is?'" "Without necessarily|always becoming and never Is?'" Without necessarily
+# part-1/3:10 p069-070
+/The vindication of the importance of feeling in our life
+is in the last analysis the end of religion, and we have seen|is in the last analysis the end of religion," and we have seen
+# part-1/3:14-15 p071-072 page turn, not a new paragraph
++Plato as that consciousness which could apprehend
+# part-1/3:15 p072
+unhesitating apprehension of truth" which "simple|unhesitating apprehension of truth": which "simple
+# part-1/3:23 p075
+demands of the merely natural world.: The business|demands of the merely natural world. The business
+# part-1/3:29 p078
+for 'no man can serve two masters."|for 'no man can serve two masters.'"
+# part-1/3:38 p082
+researches of Murisier, t Janet, Ribot|researches of Murisier, Janet, Ribot
+# DOUBT part-1/3:39 p082 "often trivial or morbid; but" — print shows "morbid⁵ but", no semicolon visible beside the footnote figure; left as is
+# part-1/3:40 p082-083
+withhold our judgment on the meaning of the physical phenomena|withhold our judgment on the meaning of the psycho-physical phenomena
+# part-1/3:41 p083
+"mystical ill-health." Believe me, children,"|"mystical ill-health." "Believe me, children,"
+# part-1/3:48 p085
+next behind the world of sense." "Sometimes," said|next behind the world of sense. "Sometimes," said
+# part-1/3:49 p086
+"T have noticed that when one paints one should think of nothing: everything then comes better,'" says|"I have noticed that when one paints one should think of nothing: everything then comes better," says
+# part-1/3:50 p087
+the Sublime Abyss of the Unfathomable Wisdom.'|the Sublime Abyss of the Unfathomable Wisdom."
+# part-1/3:60-61 p089 "(5)" belongs at the start of the next paragraph
+life in touch with the real or transcendental world. (5)|life in touch with the real or transcendental world.
+Certain processes, of which contemplation has been taken|(5) Certain processes, of which contemplation has been taken
+
+# proofreading pass B: every page of the band read against the page images
+# part-1/4:7 p094
+higher branches of intoxication'—soon|higher branches of intoxication—soon
+# part-1/4:25 p099
+changed." He who, experiences this|changed." He who experiences this
+# part-1/4:34 p103
+and Passivity,: will fail|and Passivity, will fail
+# DOUBT part-1/4:34 p103: print may read "the mystic state,—Ineffability" (mark between comma and Ineffability is smudged); not changed
+# part-1/4:36 p103
+It is in na way concerned|It is in no way concerned
+# part-1/4:38 p103
+/Mysticism, then, is not an opinion: it is not a philosophy.
+# part-1/4:43 p104
+/(1) Mysticism is practical, not theoretical.
+# part-1/4:49 p105
+learnt of Sufiism by study|learnt of Sūfiism by study
+by study or by speech.' "Let no one suppose,"|by study or by speech." "Let no one suppose,"
+# part-1/4:52 p107
+world," says Rabi'a, "Thou dost|world," says Rābi'a, "Thou dost
+# part-1/4:56 p108
+of the theological tree," "'for I would|of the theological tree, "'for I would
+# part-1/4:58 p108
+In the words of Récéjac," Mysticism claims|In the words of Récéjac, "Mysticism claims
+as affection carries the soul. "s|as affection carries the soul."
+# part-1/4:59 p109
+thought: between A Kempis the Christian|thought: between À Kempis the Christian
+# part-1/4:60 p109 (print: no closing mark; quotation continues)
+bears evenly all that is uneven...."|bears evenly all that is uneven....
+# part-1/4:62 p109
+cannot rest save in God, above all created things."|cannot rest save in God, above all created things.
+# part-1/4:64 p109
+all goods turns himself to the giver."|all goods turns himself to the giver.
+# part-1/4:65 p109
+"He who loves knows the cry of this voice.|"... He who loves knows the cry of this voice.
+# part-1/4:70 p110
+"my deere deere Saint,'" as she calls|"my deere deere Saint," as she calls
+# part-1/4:71 p110
+styled them Confessiones Amantis. A Lover's|styled them Confessiones Amantis, A Lover's
+# part-1/4:74 p111
+conceived and loved asa a living Person|conceived and loved as a living Person
+# part-1/4:79 p112
+in this alone that I take delight.'|in this alone that I take delight.'"
+# part-1/4:80 p112
+We have said? that the full mystic|We have said that the full mystic
+# part-1/4:82 p113
+should cost us rather dear? ?"|should cost us rather dear?"
+# part-1/4:84 p114
+"T do not wish to follow thee|"I do not wish to follow thee
+# part-1/4:85 p114-115
+because he gives it up." Attainment, "says Dionysius|because he gives it up. "Attainment," says Dionysius
+# part-1/5:10 p119
+who is the first principle of all. Suso, whose|who is the first principle of all." Suso, whose
+# part-1/5:11 p120
+through Purgation and Illumination to Union. '" 'We ascend,"|through Purgation and Illumination to Union. "We ascend,"
+# part-1/5:12 p120
+essentially a "going forth "from his normal|essentially a "going forth" from his normal
+# part-1/5:14 p121
+they are ignorant that He is so.'" In other|they are ignorant that He is so." In other
+# part-1/5:21 p125
+to the Soul which shares His life.'|to the Soul which shares His life."
+# part-1/5:27 p126
+Clement of Alexandria and Ireneus, Gregory|Clement of Alexandria and Irenæus, Gregory
+# part-1/5:28 p127
+unconditioned Absolute, (6) the discovery|unconditioned Absolute, (b) the discovery
+# part-1/5:38 p129
+psychological conditions, or (6) to philosophize|psychological conditions, or (b) to philosophize
+"heresy of multiplicity'? by which|"heresy of multiplicity" by which
+# part-1/5:46 p132
+or "lonely desert of Deity ": the limitless|or "lonely desert of Deity": the limitless
+# part-1/5:50 p132 (print: no opening mark)
+"Mystical writers constantly remind us|Mystical writers constantly remind us
+# part-1/5:52 p133
+"T could wish," says St. Augustine|"I could wish," says St. Augustine
+# part-1/5:53 p134
+my understanding, and thought. What may this be?|my understanding, and thought, What may this be?
+the Keeper, and the Lover, I cannot tell.'|the Keeper, and the Lover, I cannot tell."
+# part-1/5:54 p134
+"orthodoxy reduced to mathematics"—"with an intimacy|"orthodoxy reduced to mathematics"—with an intimacy
+# part-1/5:60 p136
+limitations of our earthly existence" yet they ever seek|limitations of our earthly existence"; yet they ever seek
+# part-1/5:67 p138
+the unresting "flux of things "of Heracleitus|the unresting "flux of things" of Heracleitus
+"which is through all things everlastingly "—the|"which is through all things everlastingly"—the
+# part-1/5:68 p138-139
+the Holy Spirit, their mutual Love.": Proceeding,|the Holy Spirit, their mutual Love." Proceeding,
+Heaven is Nature filled with divine Life attracted by Desire.|Heaven is Nature filled with divine Life attracted by Desire."
+# part-1/5:69 p139
+than the Holy Spirit. "s"|than the Holy Spirit."
+# part-1/5:71 p139-140
+the soul's "last habitation, "as St. Teresa said|the soul's "last habitation," as St. Teresa said
+expressed in words, "says Suso," owing to the|expressed in words," says Suso, "owing to the
+of the sublime marvels of the Godhead! ":|of the sublime marvels of the Godhead!"
+# part-1/5:74 p141
+says Ruysbroeck finely, 'is no other than See.|says Ruysbroeck finely, "is no other than See.
+# part-1/5:86 p145
+We have already considered: the New Birth|We have already considered the New Birth
+# part-1/5:87 p145
+he stands therein in the New Birth,' and tastes|he stands therein in the New Birth, and tastes
+# part-1/6:1 p147
+—Bunyan—The Sufi Pilgrim—The Seven|—Bunyan—The Sūfi Pilgrim—The Seven
+—Dante—(z) Mutual Desire—|—Dante—(2) Mutual Desire—
+the Magnum Opus—Hunting the Greene Lyon"|the Magnum Opus—"Hunting the Greene Lyon"
+# part-1/6:4 p148
+the so-called "inner life'-—a dreary|the so-called "inner life"—a dreary
+# part-1/6:7 p149
+streaks," says the Sūfi.t "I would fain|streaks," says the Sūfi. "I would fain
+says the German contemplative." "My me is God|says the German contemplative. "My me is God
+# part-1/6:8 p149
+the objective idea "God "' is the pivot|the objective idea "God" is the pivot
+# part-1/6:14 p151
+Such is the "quest of the Grail'? when|Such is the "quest of the Grail" when
+and Bunyan's "Pilgrim's Progress "; each|and Bunyan's "Pilgrim's Progress"; each
+# DOUBT part-1/6:13-14 p151: print has a centred section numeral "I" before "The pilgrimage idea"; the book has no bare roman-numeral section verses elsewhere, so not added (also "II"/"III" later in this chapter)
+# part-1/6:17 p152
+journey to God and im God."|journey to God and in God."
+# part-1/6:31 p155
+says Eckhart, "T stand at the door and knock and wait'...|says Eckhart, "'I stand at the door and knock and wait'...
+# part-1/6:31 p156
+till we have Him in fullness of joy.'"|till we have Him in fullness of joy."
+# part-1/6:42 p157
+held within the bonds of love: 'and of the free|held within the bonds of love: and of the free
+# part-1/6:45 p157
+"T chased thee, for in this was my pleasure,"|"I chased thee, for in this was my pleasure,"
+# part-1/6:56 p161
+and is glorified in Him ": is transfigured|and is glorified in Him": is transfigured
+# part-1/6:57 p161-162
+"caught up to the divine light." "The expression of|"caught up to the divine light." The expression of
+develops into the Mater Divine gratia.|develops into the Mater Divinæ gratiæ.
+# part-1/6:64 p164-165
+which makes gold. "the smattering I have|which makes gold. "The smattering I have
+"and God may be found ever everywhere."|"and God may be found everywhere."
+# part-1/6:68 p166
+or "Philosopher's Egg "—the stuff|or "Philosopher's Egg"—the stuff
+# part-1/6:69 p167
+They call it "Mercury of the Wise "; and he|They call it "Mercury of the Wise"; and he
+the only Agent in the world for this art.' It is|the only Agent in the world for this art." It is
+# part-1/6:76 p169
+not by amiable aspiration." "The Green Lion,"|not by amiable aspiration. "The Green Lion,"
+# part-1/6:77 p169
+the object of all asceticism—+.e., Purgation.|the object of all asceticism—i.e., Purgation.
+
+# proofreading pass C: every page of the band read against the page images
+# part-1/7:7 p173
+"I want to know'" ousts|"I want to know" ousts
+# part-1/7:11 p175
+the true "ring of Gyges,'" which|the true "ring of Gyges," which
+# part-1/7:16 p177
+identified with the Burning Body of the Holy Ghost "of Christian|identified with the "Burning Body of the Holy Ghost" of Christian
+# part-1/7:26 p180
+"All these figures, and acts analogous to them," says Lévi|"... All these figures, and acts analogous to them," says Lévi
+# part-1/7:30 p182
+the "Religio Medici ":" The severe schools|the "Religio Medici": "The severe schools
+# part-2/1:1 p189
+Our ob ct is to describe|Our object is to describe
+Divine Fecundity—The '" 'great actives'—Their|Divine Fecundity—The "great actives"—Their
+# part-2/1:5 p190
+the Soul are all Eternal, "said Blake|the Soul are all Eternal," said Blake
+# part-2/1:10 p191
+the "first mystic life." "Many mystics never|the "first mystic life." Many mystics never
+# part-2/1:16 p193
+by which they enter. ...In this state|by which they enter.... In this state
+# part-2/1:18 p194
+in general, but se/f-consciousness, the|in general, but self-consciousness, the
+# part-2/1:19 p194
+to exhibit that 'Hidden Treasure which desires to be found.|to exhibit that "Hidden Treasure which desires to be found."
+# part-2/1:21 p195
+"energize enthusiastically "upon another plane|"energize enthusiastically" upon another plane
+# part-2/1:25 p196
+surrendered to this Transcendent life, becomes|surrendered to this Transcendent Life, becomes
+# part-2/2:5 p199
+occurs in human experience.'" But in the mystic|occurs in human experience." But in the mystic
+raised to the mth degree of intensity|raised to the nth degree of intensity
+are already "religious ": sometimes|are already "religious": sometimes
+# part-2/2:8 p200
+adorable reality in the world——or sometimes|adorable reality in the world—or sometimes
+# part-2/2:18 p204
+/Of this experience Von Hügel says
+# part-2/2:21 p205
+put an end to her gaiety. '" The whole town|put an end to her gaiety. "The whole town
+# part-2/2:22 p206
+in the practices of religion." "Made to love much|in the practices of religion. "Made to love much
+# part-2/2:26 p208
+completely round his garden. Optical disturbance|completely round his garden." Optical disturbance
+he applies to the "vision of the garden;|he applies to the vision of the garden;
+# part-2/2:29 p209
+hear that which no tongue can express."|hear that which no tongue can express.
+# part-2/2:30 p209
+possession of so great a joy.'" '|possession of so great a joy.'"
+# part-2/2:35 p211
+/The Memorial opens thus:—
+# part-2/2:39 p211
+abruptly turned from knowledge to love."|abruptly turned from knowledge to love.
+# part-2/2:41 p212
+Surrender—" Renonciation, totale et douce"|Surrender—"Renonciation, totale et douce"
+# part-2/2:42 p212
+after his death in 1691." He told me," says|after his death in 1691. "He told me," says
+# part-2/2:43 p213
+"flower in the crannied wall' to the" "Woods of Westermain"|"flower in the crannied wall" to the "Woods of Westermain"
+# part-2/2:48 p215
+as "Cosmic Consciousness!"——whilst it is|as "Cosmic Consciousness"—whilst it is
+# part-2/2:51 p216
+spirituality, its poetic fervour, its capacity for ardent love."|spirituality, its poetic fervour, its capacity for ardent love.
+# part-2/3:2 p220
+is the single secret spoken. "Under one symbol|is the single secret spoken." Under one symbol
+# part-2/3:7 p222
+draw all that is necessary. In self knowledge|draw all that is necessary.... In self knowledge
+# part-2/3:9 p222
+"vehemence of this showing "': of the|"vehemence of this showing": of the
+"conformable in her own measure "' to the|"conformable in her own measure" to the
+# part-2/3:10 p223
+It is an earnest of increasing life." "Let me suffer|It is an earnest of increasing life. "Let me suffer
+# part-2/3:12 p224
+"T saw full surely," says Julian|"I saw full surely," says Julian
+# part-2/3:13 p225
+and the more clear its vision, the more extreme its pain.|and the more clear its vision, the more extreme its pain."
+# part-2/3:15 p225
+"In order to overcome our desires, "says St. John|"In order to overcome our desires," says St. John
+# part-2/3:25 p228
+for it enjoyeth all creatures in God, and God in all creatures.|for it enjoyeth all creatures in God, and God in all creatures."
+# part-2/3:28 p229
+"Behold," says the Theologia Germanica," "on this sort|"Behold," says the "Theologia Germanica," "on this sort
+# part-2/3:34 p230
+such spiritual poverty. 1. The soul's contempt|such spiritual poverty. 1 The soul's contempt
+# part-2/3:35 p231
+is taught by Meister Eckhart in a more homely parable."|is taught by Meister Eckhart in a more homely parable.
+# part-2/3:66 p234
+can hardly be put to sleep." "Where can he have|can hardly be put to sleep. "Where can he have
+whereby he see into all things, "says Petersen again|whereby he see into all things," says Petersen again
+in Whom all things are is over-clouded?|in Whom all things are is over-clouded?"
+# part-2/3:67 p234
+consciousness may grow." It makes little difference|consciousness may grow. "It makes little difference
+# part-2/3:68 p234
+a penny was enough to keep her from God."|a penny was enough to keep her from God.
+# part-2/3:69 p235
+"She asked always earnestly. When shall I be|"She asked always earnestly, When shall I be
+He still answered her. When thou shalt|He still answered her, When thou shalt
+Lord? He answered. In the Desert."|Lord? He answered, In the Desert."
+said to her in the going out. Where is thy Faith?|said to her in the going out, Where is thy Faith?
+# part-2/3:72 p236
+was the veritable sweetness..' So that these|was the veritable sweetness.... So that these
+# part-2/3:74 p237 (print has a comma)
+never noticed what it was that he rode upon.|never noticed what it was that he rode upon,
+# part-2/3:75 p238 (first line of p216 is indented)
+/So, too, we are told of his spiritual daughter
+# part-2/3:76 p238
+misquoted of epigrams: 'Love, and do what you like."|misquoted of epigrams: "Love, and do what you like."
+# part-2/3:78 p239
+says Thomas a Kempis, "than the unmortified|says Thomas à Kempis, "than the unmortified
+affections of thy own heart? ...if we were|affections of thy own heart?... if we were
+# part-2/3:79 p239
+"against the grain "—resulting|"against the grain"—resulting
+# part-2/3:81 p240
+than to him who is mortified. A great life makes reply|than to him who is mortified.... A great life makes reply
+# part-2/3:89 p242
+even themselves." The soul is plunged in utter ignorance|even themselves." "The soul is plunged in utter ignorance
+# part-2/3:93 p245
+the more supernaturally will he be drawn far above all things."|the more supernaturally will he be drawn far above all things.'"
+# part-2/3:96 p246
+and æsthetic instincts, (The more nearly it approaches|and æsthetic instincts, the more nearly it approaches
+# part-2/3:100 p247
+the will of others than her own." "And while she|the will of others than her own."... "And while she
+# part-2/3:101 p247
+an excellent opportunity of mortification." "As he|an excellent opportunity of mortification. "As he
+# part-2/3:102 p248
+to have produced a partial anesthesia.|to have produced a partial anæsthesia.
+# part-2/3:106 p250
+So we are told of Rulman Merswin? that after|So we are told of Rulman Merswin that after
+# part-2/3:113 p252
+Ens and Essence of the divine light. So hard an art|Ens and Essence of the divine light." So hard an art
+# part-2/3:115 p252
+at once poetic and precise." "When Christ the Corner-Stone|at once poetic and precise. "When Christ the Corner-Stone
+
+# proofreading pass D: every page of the band read against the page images
+# part-2/4:1 p254
+—"Nature mysticism"—"Illumination and the mysteries—|—"Nature mysticism"—Illumination and the mysteries—
+# part-2/4:5 p255-256
+says Plotinus again, "'we attain|says Plotinus again, "we attain
+the root of soul.'" Such a beholding|the root of soul." Such a beholding
+# part-2/4:11 p257
+immortal eyes of man inwards ": exalt|immortal eyes of man inwards": exalt
+# part-2/4:24 p262
+activities of the mind——refusing|activities of the mind—refusing
+# part-2/4:25 p262
+/These three characteristics are:—
+# part-2/4:26 p262
+This is the "betrothal'" rather|This is the "betrothal" rather
+# part-2/4:27 p262
+significance and re ity in all|significance and reality in all
+# part-2/4:33 p264
+as our simpleness may bear it.' Where|as our simpleness may bear it." Where
+"harmony with the Infinite "—the same|"harmony with the Infinite"—the same
+# part-2/4:37 p265
+what St. John says. That He will dwell|what St. John says, That He will dwell
+# part-2/4:38 p265
+from the perishing world "' to|from the perishing world" to
+brightest part thereof. " But where|brightest part thereof." But where
+# part-2/4:40 p266
+Vestigia tua non cognoscentur."|Vestigia tua non cognoscentur.
+# part-2/4:41 p266
+movemur et sumus, "t|movemur et sumus."
+# part-2/4:46 p268
+That he said to God. It was His business|That he said to God, It was His business
+# part-2/4:48 p268-269
+the "spiritual gluttony'? condemned|the "spiritual gluttony" condemned
+be more peaceful than I?" '|be more peaceful than I?'"
+# part-2/4:52 p270
+"Non voglio quello che esce da te" When|"Non voglio quello che esce da te." When
+So Rabia, the Moslem saint:" "O my God|So Rābia, the Moslem saint: "O my God
+# part-2/4:57 p271
+atmosphere of heaven;" "Lume|atmosphere of heaven; "Lume
+# part-2/4:60 p271-272
+at the best. In Eternal Nature, or the kingdom|at the best. "In Eternal Nature, or the kingdom
+# part-2/4:64 p273
+higher than our highest" and for some|higher than our highest"; and for some
+with the utterly impalpable With such an experience|with the utterly impalpable and invisible fairness of glories which exceed all beauty." With such an experience
+/With such an experience of eternity
+# part-2/4:69 p275
+but raised to the mth degree|but raised to the nth degree
+almost "common-sense statements of|almost "common-sense" statements of
+# part-2/4:73-74 p276
+characteristic expression is— "The World is charged|characteristic expression is—"The World is charged
+/"The World is charged with the grandeur of God;
+^It will flame out, like shining from shook foil,"
+/not "turn thy thoughts into thy own soul
+shining in the meanest things."|shining in the meanest things.
+# part-2/4:75 p277
+/Thus Browning makes David declare—
+# part-2/4:79 p277
+his collected works,' there were|his collected works, there were
+# part-2/4:80 p278-279
+"powerful ful contrarium"|"powerful contrarium"
+"speak as he saw ": and|"speak as he saw": and
+seems" drunk with intellectual vision "—" a God-intoxicated man.|seems "drunk with intellectual vision"—"a God-intoxicated man."
+# part-2/4:82 p279
+as it exists in the Divine Mind."|as it exists in the Divine Mind.
+# part-2/4:84 p280
+in the Eternal Being "—know it|in the Eternal Being"—know it
+Illuminated Life, enjoying" all creatures|Illuminated Life, enjoying "all creatures
+aloud of that '" Word which|aloud of that "Word which
+# part-2/4:86 p281
+that state of 'fourfold vision"|that state of "fourfold vision"
+# part-2/4:94 p283-284
+she said, "begin thy lovely song!|she said, 'begin thy lovely song!
+# part-2/4:96 p284
+bond of love which 'binds in one book|bond of love which "binds in one book
+# part-2/4:98 p285
+of the earth which is there? ?" we seem|of the earth which is there?" we seem
+# part-2/4:99 p286
+"the steep stairway of love'" '; where|"the steep stairway of love"; where
+# part-2/5:3 p289
+not "the marks of a saint,' but|not "the marks of a saint," but
+# part-2/5:6 p290
+of which they are the scattered parts." "And we shall|of which they are the scattered parts. "And we shall
+# part-2/5:9 p291-292
+or previous knowledge.s These|or previous knowledge. These
+due to imagination raised to the mth power|due to imagination raised to the nth power
+# part-2/5:10 p292
+the "seeing self'? truly|the "seeing self" truly
+do not "come from God "—do not|do not "come from God"—do not
+# part-2/5:13 p294
+of three spinet keys' and on another occasion" the Blessed Virgin without distinction of members.|of three spinet keys" and on another occasion "the Blessed Virgin without distinction of members."
+# part-2/5:15 p294
+those "interior voices'? and "imaginary visions' which|those "interior voices" and "imaginary visions" which
+# part-2/5:23 p297
+"T am really terrified,"|"I am really terrified,"
+# part-2/5:24 p298
+The human locution the work of imagination] is|The human locution [i.e., the work of imagination] is
+# part-2/5:35 p302
+refuse it, and assent not thereto. Nearly every|refuse it, and assent not thereto." Nearly every
+morals of all taint of the unreal."|morals of all taint of the unreal.
+# part-2/5:36 p303
+as different as body and soul, sensuality and reason.|as different as body and soul, sensuality and reason."
+# part-2/5:42 p305
+do us good." 'A person who is in no way|do us good." "A person who is in no way
+# part-2/5:44 p306
+that of "interior words "; which|that of "interior words"; which
+# part-2/5:47 p307
+of "passive imaginary vision': though|of "passive imaginary vision": though
+# part-2/5:48 p307
+(a) symbolic, (ft) personal.|(a) symbolic, (b) personal.
+# part-2/5:49 p307
+prophetic mystics—e. g., St. Hildegarde|prophetic mystics—e.g., St. Hildegarde
+# part-2/5:53 p309
+usually recognized as "sane." '|usually recognized as "sane."
+# part-2/5:71 p317
+"T was myself surprised,"|"I was myself surprised,"
+# part-2/5:72 p317
+Again, "Thou didst make me write|Again, "...Thou didst make me write
+# NOTE part-2/5:38 p303: the print itself has no closing quote after "advancement." — left as printed.
+
+# proofreading pass E: every page of the band read against the page images
+# part-2/6:2 p320
+the "First Mystic Life" '; a complete|the "First Mystic Life"; a complete
+# part-2/6:12 p324
+foil." "The "eye which looks upon|foil." The "eye which looks upon
+in the "'life of the All': a deep|in the "life of the All": a deep
+# part-2/6:17 p326
+our own who is not only with us but in us.|our own who is not only with us but in us."
+# part-2/6:18 p326
+themselves." 'To mount to God," says|themselves." "To mount to God," says
+# part-2/6:19 p326-327
+"the Substance of all that is ": linking|"the Substance of all that is": linking
+"intelligible where. ": Clearly|"intelligible where." Clearly
+# part-2/6:24 p329
+ciascuna disianza.'" The true end|ciascuna disianza." The true end
+into the Light of the Majesty.'|into the Light of the Majesty."
+# part-2/6:26 p330
+to be received by the self. 'Naked orison,"|to be received by the self. "Naked orison,"
+that "sensitive nature' is not yet|that "sensitive nature" is not yet
+# part-2/6:28 p331
+St. Teresa's "Four Degrees'! with|St. Teresa's "Four Degrees" with
+# part-2/6:30 p332
+"spiritual consciousness. The "Sons of God,"|"spiritual consciousness." The "Sons of God,"
+# part-2/6:35 p335 (section heading Recollection is its own verse)
+/The beginning of the process of introversion, the first deliberate
+# part-2/6:36 p335 (quotation continues into next paragraph; no close mark)
+Light of it, which is my reason?"|Light of it, which is my reason?
+# part-2/6:45 p338 (section heading Quiet is its own verse)
+/More important for us, because more characteristically mystical
+# part-2/6:47 p339-340
+"Raunsaker of the myghte to of Godd and of His Majeste. ": Thus|"Raunsaker of the myghte of Godd and of His Majeste." Thus
+# part-2/6:54 p342
+departed but privied in Him that is All.'"|departed but privied in Him that is All."
+# part-2/6:55 p342
+"That meek darkness be thy mirror "—humble|"That meek darkness be thy mirror"—humble
+experience this birth within thyself.|experience this birth within thyself."
+# part-2/6:56 p343
+much sweetness that one hardly feels it.|much sweetness that one hardly feels it."
+# part-2/6:57 p343-344
+perversion in "Quietism ": the difference|perversion in "Quietism": the difference
+It isa a phase in the self's growth|It is a phase in the self's growth
+the real "mystic life "of man. this state is desired|the real "mystic life" of man. This state is desired
+in order that the '" "Word which is Alive"|in order that the "Word which is Alive"
+# part-2/6:68 p348
+to prove its non-mystical character.;|to prove its non-mystical character.
+# part-2/7:3 p351
+more or less complete anesthesia. These are|more or less complete anæsthesia. These are
+# part-2/7:8 p352
+soul substitutes itself for the normal self. (6) In this state|soul substitutes itself for the normal self. (b) In this state
+# part-2/7:10 p353
+"the space of an Ave Maria," they say." "My mind,"|"the space of an Ave Maria," they say. "My mind,"
+as yet I was not able to feed.'" :|as yet I was not able to feed."
+# part-2/7:13 p354
+a "fine point of spirit'? which has known|a "fine point of spirit" which has known
+Then "transcendental feeling, "waking from its sleep|Then "transcendental feeling," waking from its sleep
+# part-2/7:14 p354
+a development of the "Quiet ": a state which|a development of the "Quiet": a state which
+or "contemplation im caligine." Sometimes|or "contemplation in caligine." Sometimes
+# DOUBT part-2/7:14 p354: the print may show a grave accent on "càligine" (looks like a stray mark); left unaccented
+she "knows her own bliss': in others|she "knows her own bliss": in others
+# part-2/7:18 p355
+This is the "passive union'? of Contemplation|This is the "passive union" of Contemplation
+# part-2/7:19 p355
+seer and seen as separate things... Therefore|seer and seen as separate things.... Therefore
+# part-2/7:22 p356 (quotation runs on into next paragraph; no close mark)
+that the prophet Ezechiel saw in his visions."|that the prophet Ezechiel saw in his visions.
+# part-2/7:24 p357
+"come within the city ": have, in|"come within the city": have, in
+# part-2/7:30 p358-359 (footnote text leaked into the line)
+contemplative's perceptions of the Richard Rolle, "the Absolute. We find|contemplative's perceptions of the Absolute. We find
+# part-2/7:32 p359
+no! Without fail. No, says she.|no! Without fail, No, says she.
+# part-2/7:34 p360
+a "'vast sea,' an "unplumbed abyss"|a "vast sea," an "unplumbed abyss"
+# part-2/7:36 p361 (quotation runs on into next paragraph; no close mark)
+dwelling-place of God and His sanctuary."|dwelling-place of God and His sanctuary.
+# part-2/7:37 p361 (print has a comma here)
+as though he were one therewith."|as though he were one therewith,"
+# part-2/7:38 p361
+he can but cry with Philip," It is enough.|he can but cry with Philip, "It is enough."
+# part-2/7:39 p362
+says Maeterlinck, "'we stand suddenly|says Maeterlinck, "we stand suddenly
+# part-2/7:40 p362
+On one hand "flames and light"—-the flame|On one hand "flames and light"—the flame
+an ecstatic apprehension of the "secret plan"|an ecstatic apprehension of the "secret plan."
+# part-2/7:46 p364
+a rapturous immersion in the Uncreated Light." "Nothing more|a rapturous immersion in the Uncreated Light. "Nothing more
+# part-2/7:48 p365
+Julian's 'I saw Him and sought Him|Julian's "I saw Him and sought Him
+# part-2/7:57 p369
+is truly im that which surpasses all truth|is truly in that which surpasses all truth
+# part-2/7:58 p369
+this idea of "Divine Darkness,'" and entrance|this idea of "Divine Darkness," and entrance
+# part-2/7:59 p370
+and is im that Wholly Other which surpasses|and is in that Wholly Other which surpasses
+# part-2/7:61 p370-371
+into the "Cloud of Unknowing ": the first step|into the "Cloud of Unknowing": the first step
+full true sisters," says Hilton," fastened together in love and charity, and there is no distance of counsel betwixt them two.|full true sisters," says Hilton, "fastened together in love and charity, and there is no distance of counsel betwixt them two."
+# part-2/7:65 p371
+that is between thee and thy God. "|that is between thee and thy God."
+# part-2/7:67 p371 (dialogue runs on into next paragraphs; no close mark)
+how it is to be found of me, and entered into?"|how it is to be found of me, and entered into?
+# part-2/7:71 p372
+which we have studied in the "Quiet.|which we have studied in the "Quiet."
+# part-2/7:73 p372
+with the statements of The Cloud of Unknowing," and|with the statements of "The Cloud of Unknowing," and
+# part-2/7:78 p375
+darkness and quiet—that" hapless, happy plight."|darkness and quiet—that "hapless, happy plight."
+than the dawn of light "—the Inward Light|than the dawn of light"—the Inward Light
+the shining of noon-tide ": the self-giving|the shining of noon-tide": the self-giving
+# part-2/7:80 p376 (quotation runs on into next paragraph; no close mark)
+the more it is raised up above all created things."|the more it is raised up above all created things.
+# part-2/7:84 p377
+in his supreme" flights towards God. "Consciousness has got|in his supreme "flights towards God." Consciousness has got
+# part-2/7:90 p379
+the surface-consciousness: a "somewhat "' of which|the surface-consciousness: a "somewhat" of which
+# part-2/8:6 p381
+that there is complete anesthesia, as in the case|that there is complete anæsthesia, as in the case
+# part-2/8:6 p382
+Similar instances of ecstatic anesthesia abound|Similar instances of ecstatic anæsthesia abound
+# part-2/8:7 p382
+the short period of lucidity and (6) a longer period|the short period of lucidity and (b) a longer period
+# part-2/8:11 p384
+and often moral and intellectual chaos." Ecstasies that do not produce considerable profit either to the persons themselves or others, deserve to be suspected," says Augustine Baker," "and when|and often moral and intellectual chaos. "Ecstasies that do not produce considerable profit either to the persons themselves or others, deserve to be suspected," says Augustine Baker, "and when
+# part-2/8:12 p385
+she fled all selfhood (la proprieta) as if|she fled all selfhood (la proprietà) as if
+# part-2/8:17 p386
+Julian of Norwich: and St. Francis of Assisi? became entranced|Julian of Norwich and St. Francis of Assisi became entranced
+# part-2/8:19 p387
+gives in her 'Divine Dialogue." Here|gives in her "Divine Dialogue." Here
+# part-2/8:32 p392
+seeing we do not see understanding we not understand|seeing we do not see, understanding we not understand
+# part-2/8:39 p395
+orison. 'Tranquil and alone with God"—mingled|orison. "Tranquil and alone with God"—mingled
+"like two concentric circles "with the Divine Life," "perceiver|"like two concentric circles" with the Divine Life," "perceiver
+# part-2/8:49 p398
+equivalent of rapture. 'The difference between trance|equivalent of rapture. "The difference between trance
+# part-2/8:52 p399
+by St. Teresa when she says," "When the rapture|by St. Teresa when she says, "When the rapture
+# part-2/8:55 p400
+makes them "'" 'more living than before."|makes them "more living than before."
+# part-2/8:56 p400
+says St. Teresa," leave the soul avid|says St. Teresa, "leave the soul avid
+# part-2/8:58 p401
+it passes utterly into that other glory.'|it passes utterly into that other glory."
+
+# proofreading pass F: every page of the band read against the page images
+# part-2/9:5 p403
+We have already noticed? the chief|We have already noticed the chief
+# part-2/9:12 p406
+"T endured," she says|"I endured," she says
+# part-2/9:21 p408-409
+Psychologically, then, the Dark Night of the Soul" is due|Psychologically, then, the "Dark Night of the Soul" is due
+than it did in its mother's arms."|than it did in its mother's arms.
+# part-2/9:27 p410
+ladder to the Real. My humanity," said|ladder to the Real. "My humanity," said
+This "hard saying "might almost|This "hard saying" might almost
+# part-2/9:32 p412
+since they have God.' "'Quit all|since they have God.' 'Quit all
+# part-2/9:37 p414
+She cried, "T have chosen suffering|She cried, "I have chosen suffering
+# NOTE part-2/9:40 p416 the print itself has no closing quote after "than the body." (kept ODD)
+# part-2/9:47 p420
+self-hatred and the love of virtue.|self-hatred and the love of virtue."
+# part-2/9:48 p420
+knife of self-hatred"— here we see|knife of self-hatred"—here we see
+# part-2/9:52 p422
+where all has been annihilated.: As the schoolmen|where all has been annihilated. As the schoolmen
+sensibility and self-seeking.' When St. Paul|sensibility and self-seeking,' When St. Paul
+# part-2/9:53 p423
+ground which rests upon itself "—the ground|ground which rests upon itself"—the ground
+# part-2/9:54 p423
+"Everywhere one Being, one Life "—this|"Everywhere one Being, one Life"—this
+# part-2/9:60 p425
+the case of Suso—(r) because|the case of Suso—(1) because
+# part-2/9:62 p425-426
+deprivation is described is called" "How the Servitor|deprivation is described is called "How the Servitor
+moves to a new level of consciousness.' It followed|moves to a new level of consciousness. It followed
+# part-2/9:65 p427
+like unto that of a knight ":" and during|like unto that of a knight": "and during
+# part-2/9:76 p431
+The voice replied." "But the reward|The voice replied, "But the reward
+# part-2/9:78 p431
+We seem to see the" 'new man" invading|We seem to see the "new man" invading
+# part-2/9:79 p432
+another beside myself. "And then he said|another beside myself." And then he said
+fetch the little child that I may see it.|fetch the little child that I may see it."
+# part-2/9:82 p433
+in a sort of mental crisis." "His feeble nature|in a sort of mental crisis. "His feeble nature
+# part-2/10:3 p435
+the flower of mysticism, mysticism,-humanity's top note|the flower of mysticism, humanity's top note
+# part-2/10:9 p437
+in his own personality?—the transmutation|in his own personality—the transmutation
+# part-2/10:12 p438 (the print opens this verse with a single mark, closes with a double)
+"Trasumanar significar per verba|'Trasumanar significar per verba
+# part-2/10:20 p440
+the "shadowy preface'? when he saw|the "shadowy preface" when he saw
+# part-2/10:22 p441-442
+in support of this argument." "He became man|in support of this argument. "He became man
+changed into Mine.' "s Eckhart therefore|changed into Mine.'" Eckhart therefore
+If you do not become God for me, you do me wrong.|If you do not become God for me, you do me wrong.'"
+# part-2/10:27 p443-444
+to St. Catherine of Siena," thrown into the furnace|to St. Catherine of Siena, "thrown into the furnace
+# part-2/10:28 p445
+highest and finest distinction which we are able to feel.|highest and finest distinction which we are able to feel."
+# part-2/10:29 p445
+And this light is nothing else but an infinite gazing|And this Light is nothing else but an infinite gazing
+# part-2/10:32 p447
+/All the mystics agree that the stripping off of the I
+God for the soul, "at once avid and generous,"|God for the soul," "at once avid and generous,"
+# part-2/10:39 p449-450
+says Petersen, Thy whole Self to be mine|says Petersen, "Thy whole Self to be mine
+# part-2/10:40 p450
+"Fairest in Beauty "Whom it has known|"Fairest in Beauty" Whom it has known
+# part-2/10:41 p450 (print has "processof"; left as our text has it)
+what the Apostle says, Det enim sumus adjutores." s|what the Apostle says, Dei enim sumus adjutores."
+# part-2/10:42 p451
+she says in the same chapter," "Mary and Martha|she says in the same chapter, "Mary and Martha
+# part-2/10:47 p452-453
+In each a character of the the heroic type|In each a character of the heroic type
+# part-2/10:53 p455
+must and does take up asa a part of that heritage|must and does take up as a part of that heritage
+# part-2/10:56 p456
+The tendency of In an mysticism to regard|The tendency of Indian mysticism to regard
+# part-2/10:61 p457
+for I have chosen thee from all eternity.'|for I have chosen thee from all eternity.'"
+# part-2/10:66 p459
+non tenetur," said a Kempis: classic words|non tenetur," said à Kempis: classic words
+# part-2/10:68 p460
+"If," says Patmore," "we may credit|"If," says Patmore, "we may credit
+# part-2/10:70 p460
+with peculiar insight and delicacy." Among the delights|with peculiar insight and delicacy. "Among the delights
+# part-2/10:71 p461
+he "joying sounds. "' The music of the spheres|he "joying sounds." The music of the spheres
+# part-2/10:73 p462
+which is called the lark,' was one long march|which is called the lark," was one long march
+# part-2/10:79 p464
+The "noteworthy order "which we have patiently|The "noteworthy order" which we have patiently
+# conclusion/1:5 p468
+the law that "we behold that which we are, and hence that|the law that "we behold that which we are," and hence that
+# conclusion/1:9 p470
+its entrance into the free creative life of the Real.|its entrance into the free, creative life of the Real.
+# conclusion/1:15-17 p472: verse "Dic nobis Maria / Quid vidisti in via?" stands alone; then prose; then verse "Angelicos testes..."—; then prose
+/"Dic nobis Maria
+^Quid vidisti in via?" But they cannot say
+/But they cannot say: can only report fragments
+symbolic vision:—"|symbolic vision:—
+/not the inner content, the final divine certainty
+
+# third fresh sample (seed 8128, independent checkers): defects found, and the sweep for the same kind
+/This is the psychological explanation
+the words I have read. In ipso|the words I have read, In ipso
+artistic expression—-Automatisms|artistic expression—Automatisms
+whereby to explain——at least|whereby to explain—at least
+# Fable's review: a paragraph of its own in the print (p113), as "The Soul says:—"
+/So Christopher Hervey—
 `;
 
 /**
@@ -3003,10 +3718,12 @@ const SCANS: Record<string, ScanSpec> = {
    * edition (older text, never allowed to outvote 1930 alone). Every word doubt of the vote was read on the page images;
    * the book was swept for misreads all the OCRs share (quotation marks, accents, Latin, German, Greek, italics, note
    * marks run into the text), the verse quotations (set in small type, as the footnotes are) were set as lines from the
-   * images, and the printing's own misprints are kept. UNDERHILL_READ holds every reading taken from the images.
+   * images, and the printing's own misprints are kept. Then the whole book was read against the page images by six
+   * readers (every page, every quotation mark, paragraph break, verse line and word), and a fresh 60-paragraph sample
+   * was checked by two readers who had done none of the reading. UNDERHILL_READ holds every reading taken from the images.
    * Part One and Part Two keep their chapters; the Conclusion is a book of its own. Each chapter's first verse is
-   * Underhill's synopsis. Prefaces, the Part Two title page and epigraph, footnotes, the Appendix (a historical sketch
-   * of European mysticism), bibliography and index are left out.
+   * Underhill's synopsis. Prefaces, the Part Two title page and epigraph, footnotes, rows of dots between paragraphs,
+   * the Appendix (a historical sketch of European mysticism), bibliography and index are left out.
    */
   underhill: {
     work: "mysticism-underhill",
