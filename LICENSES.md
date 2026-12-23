@@ -330,6 +330,15 @@ Brihadaranyaka, Svetasvatara, Kaushitaki, Maitrayaniya) in F. Max Müller's tran
 the East vols. 1 (1879) and 15 (1884), public domain, from the Internet Sacred Text Archive
 (`scripts/import-upanishads.ts`). Footnotes are left out. (Müller didn't translate the Mandukya.)
 
+## Markandeya Purana (Hinduism, added Dec 22 2026)
+
+F. Eden Pargiter, "The Markandeya Purana, translated with notes" (Bibliotheca Indica; Calcutta: Asiatic Society of
+Bengal, 1904; public domain). Read from the Internet Archive scan `cu31924022991974` (Cornell copy); its OCR settled
+against three other scans of the same printing (`dli.bengal.10689.924`, `in.ernet.dli.2015.196011`,
+`in.ernet.dli.2015.188841`), corrected verse by verse against the page images, with Pargiter's own "Additions and
+Corrections" applied (`scripts/import-puranas.ts markandeya`). His notes, the accents on names and the index are left
+out; print typos are kept as printed.
+
 ## Vishnu Purana (Hinduism, added Nov 19 2026)
 
 Horace Hayman Wilson's translation, "The Vishnu Purana: A System of Hindu Mythology and Tradition" (1840, public
@@ -1155,8 +1164,6 @@ the output with the Internet Archive page images. All published before 1931 (pub
 - **Pahlavi Texts, West, the rest of SBE 18/24/37/47** (C6): the Internet Archive OCR misreads West's italics throughout ("avd",
   "de" for *be*). The avesta.org e-texts of the Menog-i Khrad, Shkand-gumanig Vizar and Denkard 5, 7, 8 and 9 carry no
   licence (only "copyright © Joseph H. Peterson"), so they are not used; the Saddar page did not download.
-- **Markandeya Purana, Pargiter** (C7; DLI `in.ernet.dli.2015.47519`): line ends cut off in the scan. A better copy
-  exists (`dli.bengal.10689.924`); not imported yet.
 - **Agni Purana, M. N. Dutt** (C7; DLI 279469, 33600, 189132, 33602): frequent OCR errors and cropped lines.
 - **Matsya Purana** (C7; DLI 45856, 45858): OCR errors in the DLI copies; `india.history.resource.118363` (part 2)
   looks cleaner, not imported yet.

@@ -506,7 +506,12 @@ async function main() {
   }
   if (all.length !== 34 || total !== 615) throw new Error("the structure differs from West's 34 chapters, 615 sections");
   await resetVersion("bundahishn", "west-bd");
-  for (const c of all) await writeChapter("bundahishn", "west-bd", "bundahishn", c.ch, c.verses);
+  // Chapter 23 (Dec 22, Skylar's OK to use judgement, after Fable's review): verse 2 is a medieval myth of a people's
+  // origin, in West's 1880 wording; kept as printed, with this note shown above the chapter.
+  const NOTES: Record<number, string> = {
+    23: "Verse 2 tells a medieval myth that traces a people to a demon and a witch, in West's 1880 wording, which uses a term now considered offensive. It is reproduced unaltered as a record of the text and its translation; this site does not endorse it.",
+  };
+  for (const c of all) await writeChapter("bundahishn", "west-bd", "bundahishn", c.ch, c.verses, NOTES[c.ch]);
 }
 
 main().catch((e) => {

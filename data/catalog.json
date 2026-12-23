@@ -31,6 +31,7 @@
     { "id": "upanishads", "name": "Upanishads", "versification": "upanishads" },
     { "id": "ramayana", "name": "Ramayana", "versification": "ramayana" },
     { "id": "vishnu-purana", "name": "Vishnu Purana", "versification": "vishnu-purana" },
+    { "id": "markandeya-purana", "name": "Markandeya Purana", "versification": "markandeya-purana" },
     { "id": "vedas", "name": "Vedas", "versification": "vedas" },
     { "id": "mahabharata", "name": "Mahabharata", "versification": "mahabharata" },
     { "id": "tao-te-ching", "name": "Tao Te Ching", "versification": "tao-te-ching" },
@@ -1180,6 +1181,15 @@
       "attribution": "Translated by Horace Hayman Wilson (1840), public domain; transcription from the Internet Sacred Text Archive.",
       "sourceUrl": "https://sacred-texts.com/hin/vp/index.htm",
       "licensed": false, "versification": "vishnu-purana"
+    },
+    {
+      "id": "pargiter-mp", "work": "markandeya-purana", "abbr": "Pargiter", "name": "The Markandeya Purana (F. E. Pargiter)",
+      "language": "en", "kind": "native", "dir": "ltr", "year": 1904,
+      "translator": "F. Eden Pargiter",
+      "license": "Public Domain", "licenseNote": "All 137 cantos in Pargiter's numbering, with his canto titles; verse = paragraph, speaker lines kept at the start of their paragraph. From the Internet Archive scan of the 1904 Calcutta printing (Cornell copy), its OCR corrected against three other scans of the same printing and the page images, with Pargiter's own printed corrections applied. His notes, accents on names and the index are not included; his spellings of names (with s' and c') are kept.",
+      "attribution": "The Markandeya Purana, translated with notes by F. Eden Pargiter (Bibliotheca Indica; Calcutta: Asiatic Society of Bengal, 1904), public domain.",
+      "sourceUrl": "https://archive.org/details/cu31924022991974",
+      "licensed": false, "versification": "markandeya-purana"
     },
     {
       "id": "griffith", "work": "vedas", "abbr": "Griffith", "name": "The Vedas (Ralph T. H. Griffith)",
@@ -4542,13 +4552,14 @@
           {"id": "ry5", "name": "Sundara Kanda (Beautiful)", "work": "ramayana", "chapters": 55, "chapterName": "Sundara Kanda, canto"},
           {"id": "ry6", "name": "Yuddha Kanda (War)", "work": "ramayana", "chapters": 102, "chapterName": "Yuddha Kanda, canto"}
         ] },
-        { "id": "puranas", "name": "Puranas", "about": "The Vishnu Purana, one of the 18 major Puranas, a Sanskrit text variously dated c. 4th to 10th century AD. Its six books cover the creation of the cosmos and cycles of time, the geography of the worlds, the Vedas and social duties, the solar and lunar dynasties, the life of Krishna, and the dissolution of the world.", "layer": "beyond", "items": [
+        { "id": "puranas", "name": "Puranas", "about": "Two of the 18 major Puranas, Sanskrit texts of myth, history and teaching from roughly the 3rd to 10th centuries AD. The Vishnu Purana covers creation, cycles of time, the worlds, the dynasties and the life of Krishna. The Markandeya Purana is among the oldest; it holds the Devi Mahatmya, the great hymn to the Goddess.", "layer": "beyond", "items": [
           {"id": "vp1", "name": "Vishnu Purana, Book I", "work": "vishnu-purana", "chapters": 22, "chapterName": "Vishnu Purana I, chapter"},
           {"id": "vp2", "name": "Vishnu Purana, Book II", "work": "vishnu-purana", "chapters": 16, "chapterName": "Vishnu Purana II, chapter"},
           {"id": "vp3", "name": "Vishnu Purana, Book III", "work": "vishnu-purana", "chapters": 18, "chapterName": "Vishnu Purana III, chapter"},
           {"id": "vp4", "name": "Vishnu Purana, Book IV", "work": "vishnu-purana", "chapters": 24, "chapterName": "Vishnu Purana IV, chapter"},
           {"id": "vp5", "name": "Vishnu Purana, Book V", "work": "vishnu-purana", "chapters": 38, "chapterName": "Vishnu Purana V, chapter"},
-          {"id": "vp6", "name": "Vishnu Purana, Book VI", "work": "vishnu-purana", "chapters": 8, "chapterName": "Vishnu Purana VI, chapter"}
+          {"id": "vp6", "name": "Vishnu Purana, Book VI", "work": "vishnu-purana", "chapters": 8, "chapterName": "Vishnu Purana VI, chapter"},
+          {"id": "mp", "name": "Markandeya Purana", "work": "markandeya-purana", "chapters": 137, "chapterName": "Markandeya Purana, canto", "note": "Birds who tell sacred lore, the tale of the truthful king Harischandra, teachings on yoga and duty, the ages of the Manus, and the Devi Mahatmya (cantos 81-93), the great hymn to the Goddess."}
         ] },
         { "id": "upanishads", "name": "Upanishads", "about": "Twelve principal Upanishads, Sanskrit philosophical texts that close the Vedas (hence 'Vedanta'), the oldest from c. 7th to 5th century BC. In dialogues and teachings, from the Brihadaranyaka and Chandogya to the Katha and Svetasvatara, they explore the self (atman), ultimate reality (brahman), karma and liberation.", "layer": "scripture", "items": [
           {"id": "isha", "name": "Isha Upanishad", "work": "upanishads", "chapters": 1, "chapterName": "Isha Upanishad"},
