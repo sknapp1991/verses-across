@@ -380,6 +380,15 @@ importer).
   #14993, from the HTML edition that keeps the Nahuatl ç), both Brinton's English and the Nahuatl text he printed. Each
   was also compared with the OCR of scans of the same printings on archive.org.
 
+## Gap list, batch 2: Yezidi sacred books, Kogoshui, Tarjuman al-Ashwaq (added Dec 22 2026, `scripts/import-gap-2.ts`)
+
+All public domain in the US (published 1911-1924); editions, translators and sources are in each version's catalog attribution. Footnotes, note marks, introductions, commentaries, original-language texts and indexes are left out. Only the e-texts' departures from the print are corrected (listed in the importer); the prints' own misprints are kept as printed.
+
+- Project Gutenberg: Devil Worship, tr. Isya Joseph (Boston, 1919, #60468, HTML edition): al-Jilwah, Mashaf Res, the poem of Sheikh Adi and the Yezidi prayer only.
+- Wikisource: Kogoshui, tr. Genchi Katō and Hikoshirō Hoshino (Tokyo, 1924), and The Tarjumán al-Ashwáq, tr. R. A. Nicholson (London, 1911), the odes only, each with the book's own errata applied.
+
+Each was compared with the OCR of archive.org scans of the same printings and checked against the page images.
+
 ## Christian mystics, Protestant confessions, The City of God (added Dec 22 2026, `scripts/import-christian.ts`)
 
 All public domain; editions, translators and sources are in each version's catalog attribution. Footnotes, editors'
