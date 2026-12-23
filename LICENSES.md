@@ -339,6 +339,25 @@ Brihadaranyaka, Svetasvatara, Kaushitaki, Maitrayaniya) in F. Max Müller's tran
 the East vols. 1 (1879) and 15 (1884), public domain, from the Internet Sacred Text Archive
 (`scripts/import-upanishads.ts`). Footnotes are left out. (Müller didn't translate the Mandukya.)
 
+## New religious movements (added Dec 23 2026, `scripts/import-nrm.ts`)
+
+- **The Book of Mormon** (1920 edition), **The Doctrine and Covenants** (1921 edition, 1923 printing; sections 1-136
+  and the Official Declaration of 1890) and **The Pearl of Great Price** (1921 edition, 1929 printing), published by The
+  Church of Jesus Christ of Latter-day Saints, Salt Lake City; public domain in the US (published before 1931). The
+  church's current text (the bcbooks/scriptures-json export; the Official Declaration from Wikisource) was checked word
+  by word against Internet Archive scans of those printings and earlier ones and brought back to their wording,
+  including passages added in 1981 and the 1921 edition's code names with the real names in brackets; spelling and
+  punctuation mostly follow the current text. No post-1930 summaries, headings, footnotes or study helps are used.
+- **Science and Health with Key to the Scriptures**, Mary Baker Eddy, final revision 1910; public domain (the 1971
+  private-law copyright extension was struck down in 1987). Project Gutenberg #3458, checked against scans of 1910, 1917
+  and 1922 printings; side headings are left out.
+- **Heaven and Hell**, Emanuel Swedenborg, tr. John C. Ager, Standard Edition (printing of 1919); public domain. Project
+  Gutenberg #17368 (a later, modernised copy) brought back to the 1919 printing's wording; footnotes and the appended
+  Arcana extracts are left out.
+- **The Holy Piby**, Robert Athlyi Rogers (Newark, N.J.): an enlarged printing, c. 1927-31, with the 1924 title page;
+  public domain (published by 1931, with a 1924 notice; no renewal found). Project Gutenberg #61962, transcribed from the
+  copy at Duke University's Rubenstein Library.
+
 ## Psychology shelf (added Dec 22 2026, `scripts/import-psychology.ts`)
 
 Eighteen works by William James, Sigmund Freud, C. G. Jung, Émile Durkheim, Evelyn Underhill, James H. Leuba, Auguste

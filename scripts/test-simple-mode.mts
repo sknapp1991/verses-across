@@ -42,6 +42,11 @@ import {
 } from "../src/lib/simple-home";
 import {
   ADDONS,
+  LATE_ADDONS,
+  migrateOff,
+  scopeOn,
+  LDS_SHELVES,
+  NEWER_SHELVES,
   PRESETS,
   accordionNext,
   chosenFirst,
@@ -433,17 +438,26 @@ check("buzz: a new day may buzz again", shouldBuzz(false, true, "2026-11-30", "2
 
 /* ---- canon / scope picker: presets and add-ons (Dec 15) ---- */
 import { readFileSync } from "node:fs";
-const CAT = JSON.parse(readFileSync(new URL("../data/catalog.json", import.meta.url), "utf8")) as { religions: { id: string; collections: { id: string; items: { work?: string; id: string; status?: string }[] }[] }[] };
+// (CATALOG_JSON: check a proposed catalog instead, e.g. one with data/raw/nrm/catalog-proposal.json merged in)
+const CAT = JSON.parse(readFileSync(process.env.CATALOG_JSON ?? new URL("../data/catalog.json", import.meta.url), "utf8")) as { religions: { id: string; collections: { id: string; items: { work?: string; id: string; status?: string }[] }[] }[] };
 const shelfIds = (r: string) => CAT.religions.find((x) => x.id === r)!.collections.map((c) => c.id);
 const books = (r: string, ids: string[]) => new Set(CAT.religions.find((x) => x.id === r)!.collections.filter((c) => ids.includes(c.id)).flatMap((c) => c.items.map((i) => `${i.work}/${i.id}`))).size;
 const PROT = PRESETS.find((p) => p.id === "protestant")!.scope.off;
-check("add-ons: every shelf id exists in the catalog", ADDONS.every((a) => (a.cols ?? a.except!).every((id) => shelfIds(a.trad).includes(id))), true);
+// (the Latter-day Saint and newer-movement shelves come with data/raw/nrm/catalog-proposal.json: checked once the
+// catalog has them, listed as pending until then)
+const PENDING = [...LDS_SHELVES, ...NEWER_SHELVES].filter((id) => !shelfIds("christianity").includes(id));
+if (PENDING.length) console.log(`(pending: shelves not in the catalog yet: ${PENDING.join(", ")})`);
+check("add-ons: every shelf id exists in the catalog", ADDONS.every((a) => (a.cols ?? a.except!).every((id) => shelfIds(a.trad).includes(id) || PENDING.includes(id))), true);
+check("add-ons: the Latter-day Saint add-on holds just its three shelves", ADDONS.find((a) => a.id === "christianity:latter-day-saint")?.cols, ["lds-book-of-mormon", "lds-doctrine-and-covenants", "lds-pearl-of-great-price"]);
+check("presets: the Bible presets set Latter-day Saint scripture aside; its own preset keeps it", PRESETS.filter((p) => p.scope.trads.includes("christianity")).map((p) => [p.id, p.scope.off.includes("christianity:latter-day-saint")]), [["protestant", true], ["catholic", true], ["orthodox", true], ["latter-day-saint", false]]);
+check("presets: Latter-day Saint = Protestant with its add-on on", presetOf(["christianity"], toggleAddon(PRESETS.find((p) => p.id === "protestant")!.scope.off, "christianity:latter-day-saint"))?.id, "latter-day-saint");
+check("hidden: Protestant sets aside the Latter-day Saint and newer-movement shelves", [...LDS_SHELVES, ...NEWER_SHELVES].every((id) => hiddenShelves("christianity", [...LDS_SHELVES, ...NEWER_SHELVES], PRESETS.find((p) => p.id === "protestant")!.scope.off).has(id)), true);
 check("add-ons: the Protestant preset's label count is the real one (39 + 27)", books("christianity", ["ot", "nt"]), 66);
 check("add-ons: old saved choices load with every add-on on", effectiveOff(["christianity"], cleanOff(undefined)), []);
 check("add-ons: unknown ids are dropped", cleanOff(["christianity:ethiopian", "zzz", "christianity:ethiopian", 3]), ["christianity:ethiopian"]);
 check("add-ons: toggle off and on", toggleAddon(toggleAddon([], "islam:later"), "islam:later"), []);
 check("add-ons: with nothing chosen (everything) none are off", effectiveOff([], PROT), []);
-check("Protestant hides apocrypha, Catholic, Ethiopian and writings shelves", [...hiddenShelves("christianity", shelfIds("christianity"), PROT)].sort(), ["apocrypha", "catholic-ot", "catholic-nt", "christian-classics", "catholic-theology", "christian-mystics", "protestant-confessions", "early-church", "ethiopian-ot", "ethiopian-nt", "ethiopian-tradition"].sort());
+check("Protestant hides apocrypha, Catholic, Ethiopian and writings shelves", [...hiddenShelves("christianity", shelfIds("christianity"), PROT)].sort(), ["apocrypha", "catholic-ot", "catholic-nt", "christian-classics", "catholic-theology", "christian-mystics", "protestant-confessions", "early-church", "ethiopian-ot", "ethiopian-nt", "ethiopian-tradition", ...[...LDS_SHELVES, ...NEWER_SHELVES].filter((id) => !PENDING.includes(id))].sort());
 check("Protestant keeps the Testaments", visibleShelves("christianity", shelfIds("christianity").map((id) => ({ id })), PROT).map((c) => c.id), ["ot", "nt"]);
 check("Orthodox/Ethiopian shows Enoch and Jubilees' shelf, not the Fathers", visibleShelves("christianity", shelfIds("christianity").map((id) => ({ id })), PRESETS.find((p) => p.id === "orthodox")!.scope.off).map((c) => c.id).includes("ethiopian-ot"), true);
 check("the shelf with the book being read stays", visibleShelves("christianity", [{ id: "ot" }, { id: "apocrypha" }], PROT, (c) => c.id === "apocrypha").map((c) => c.id), ["ot", "apocrypha"]);
@@ -463,6 +477,30 @@ check("canon: Ethiopian with its add-on off reads as any", effectiveCanon("ethio
 check("canon: Protestant is never changed", effectiveCanon("protestant", ["christianity"], PROT), "protestant");
 check("label: a preset names itself", showingLabel(["christianity"], (id) => NAME[id], "All", PROT), "Protestant Bible");
 check("label: no preset keeps the tradition name", showingLabel(["christianity"], (id) => NAME[id], "All", []), "Christianity");
+
+/* ---- late add-ons (Dec 23: Latter-day Saint scripture) for choices saved before them ---- */
+{
+  const LDSA = "christianity:latter-day-saint";
+  const OLD = (id: string) => PRESETS.find((p) => p.id === id)!.scope.off.filter((x) => x !== LDSA); // as saved before Dec 23
+  const ldsHidden = (off: string[]) => LDS_SHELVES.every((id) => hiddenShelves("christianity", [...LDS_SHELVES], off).has(id));
+  for (const id of ["protestant", "catholic", "orthodox"]) {
+    const off = migrateOff(["christianity"], OLD(id), []);
+    check(`old ${id} preset: stays ${id} (no Latter-day Saint shelves, preset still matches)`, [ldsHidden(off), presetOf(["christianity"], off)?.id], [true, id]);
+  }
+  check("old Protestant: its label still reads Protestant Bible", showingLabel(["christianity"], () => "Christianity", "All", migrateOff(["christianity"], OLD("protestant"), [])), "Protestant Bible");
+  check("old Everything reader: sees them (nothing changes)", [migrateOff([], [], []), ldsHidden(effectiveOff([], migrateOff([], [], [])))], [[], false]);
+  check("old 'all of Christianity' (nothing off): sees them", migrateOff(["christianity"], [], []), []);
+  check("old Tanakh reader: other traditions untouched", migrateOff(["judaism"], ["judaism:later"], []), ["judaism:later"]);
+  // a reader who switched it on after the add-on existed: the save records it, and an older client syncing back the
+  // same list without the id doesn't take it away
+  const optIn = OLD("protestant"); // the Protestant preset with the add-on on = the Latter-day Saint preset
+  const on = scopeOn(["christianity"], optIn, []);
+  check("opt-in: recorded at save", on, [LDSA]);
+  check("opt-in: kept after an older client syncs back", [migrateOff(["christianity"], optIn, on), presetOf(["christianity"], migrateOff(["christianity"], optIn, on))?.id], [optIn, "latter-day-saint"]);
+  check("idempotent: once, however often it runs", migrateOff(["christianity"], migrateOff(["christianity"], OLD("catholic"), []), []).filter((x) => x === LDSA).length, 1);
+  check("switching it off again clears the record", scopeOn(["christianity"], [...optIn, LDSA], on), []);
+  check("late add-ons are real add-ons", LATE_ADDONS.every((id) => ADDONS.some((a) => a.id === id)), true);
+}
 
 console.log(`${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);

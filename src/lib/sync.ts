@@ -26,9 +26,9 @@ import { getGoals, setGoals, type Goal } from "./goals";
 import { getStartedPlans, setStartedPlans } from "./plans";
 import { deriveKeys, newCode, normalizeCode, open, seal, type CodeKeys } from "./secret-code";
 import { cleanCanon, getSettings, SYNCED_SETTINGS, updateSettings, type Settings } from "./settings";
-import { cleanChoice, cleanOff } from "./my-scriptures";
+import { cleanChoice, cleanOff, cleanOn, migrateOff } from "./my-scriptures";
 import { onLocalChange, stampOf } from "./stamps";
-import { mergeEntries, noteTime, resolveByOwnTime, TOMBSTONE_DAYS, withUnknownAreas, type Entries } from "./sync-merge";
+import { mergeEntries, noteTime, resolveByOwnTime, restoreDropped, withoutUnsentEmpty, TOMBSTONE_DAYS, withUnknownAreas, type Entries } from "./sync-merge";
 import { allItems, getDeleted, mergeFromSync, onStudyChange, type StudyItem } from "./study";
 import { toast } from "./ui-store";
 import { isPrivate, PrivateModeError } from "./privacy";
@@ -262,7 +262,8 @@ function markTime(v: string): number | undefined {
 }
 
 function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries {
-  const now = localValues(area);
+  // settings' addonsOn: an empty record never synced is a default, not sent (sync-merge.ts withoutUnsentEmpty)
+  const now = area === "settings" ? withoutUnsentEmpty(localValues(area), known, ["addonsOn"]) : localValues(area);
   // A device joining an existing code: its settings (mostly defaults) shouldn't override the synced ones.
   const joining = area === "settings" && remote !== null && !Object.keys(known).length;
   const stamp = joining ? 0 : stampOf(area);
@@ -286,6 +287,8 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
     }
   // the private lab's learning-path notes carry their own time: the later-written note wins, not the later sync
   if (area === "lab") resolveByOwnTime(merged, now, remote, (k) => k.startsWith("lp:n:"), noteTime);
+  // an older client drops the opt-in record (addonsOn) it doesn't know: put this device's back (sync-merge.ts restoreDropped)
+  if (area === "settings") restoreDropped(merged, now, ["addonsOn"]);
 
   const changed = Object.keys(merged).some((k) => (merged[k].v ?? undefined) !== now[k]);
   if (changed) {
@@ -365,6 +368,16 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
         if ((patch.myScriptures as string[]).length) patch.scripturesAsked = true;
       }
       if ("addonsOff" in patch) patch.addonsOff = cleanOff(patch.addonsOff);
+      if ("addonsOn" in patch) patch.addonsOn = cleanOn(patch.addonsOn);
+      // an older client drops the late add-ons' ids and syncs its list back: read it as the choice it was
+      // (my-scriptures.ts migrateOff; idempotent, and a reader's own opt-in, addonsOn, is kept)
+      if ("addonsOff" in patch || "myScriptures" in patch || "addonsOn" in patch) {
+        const s = getSettings();
+        const chosen = (patch.myScriptures as string[] | undefined) ?? s.myScriptures;
+        const off = (patch.addonsOff as string[] | undefined) ?? s.addonsOff;
+        const fixed = migrateOff(chosen, off, (patch.addonsOn as string[] | undefined) ?? s.addonsOn);
+        if (fixed.join() !== off.join() || "addonsOff" in patch) patch.addonsOff = fixed;
+      }
       // Which Bible do you read? from another device: anything unknown reads as "any"
       if ("bibleCanon" in patch) patch.bibleCanon = cleanCanon(patch.bibleCanon);
       // (Dec 22) the streak setting from another device: anything unknown reads as never chosen

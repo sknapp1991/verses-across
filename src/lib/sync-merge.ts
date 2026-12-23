@@ -66,6 +66,30 @@ export function resolveByOwnTime(
   }
 }
 
+/**
+ * Keys an older client doesn't know (settings' addonsOn, the late add-ons' opt-in record): it merges them in, then marks
+ * them removed on its next sync, and a device joining after that would start without them. A new client never removes
+ * these keys itself, so a removal here with a real value on this device is put back, stamped just above the removal so
+ * every device takes it again. `empty` is the key's no-value JSON (nothing to put back). Changes `merged` in place.
+ */
+export function restoreDropped(merged: Entries, now: Record<string, string>, keys: readonly string[], empty = "[]"): void {
+  for (const k of keys) {
+    const e = merged[k];
+    if (e && e.v === null && now[k] !== undefined && now[k] !== empty) merged[k] = { at: e.at + 1, v: now[k] };
+  }
+}
+
+/**
+ * The other half of restoreDropped: an empty record this device never synced a value for is its default, not a choice,
+ * so it isn't sent (a device joining while an older client has the key marked removed would otherwise upload its
+ * empty default over the opt-in another device puts back). Returns `now` without those keys.
+ */
+export function withoutUnsentEmpty(now: Record<string, string>, known: Entries, keys: readonly string[], empty = "[]"): Record<string, string> {
+  const out = { ...now };
+  for (const k of keys) if (out[k] === empty && !known[k]?.v) delete out[k];
+  return out;
+}
+
 /** A learning-path note's own time: the entry is JSON of a string that holds JSON {t, x}; older plain notes have none (0). */
 export function noteTime(v: string): number {
   try {

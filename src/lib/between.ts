@@ -10,8 +10,14 @@
  * Qalementos, Didascalia, Kebra Nagast) and "Early writings" (the Gospel of Thomas, Pistis Sophia); the Church Fathers,
  * classics and Catholic theology stay in Teaching & commentary. The Catholic 48-book Old Testament and its New
  * Testament repeat books found here, so the menu leaves them out (the reader's canon no longer moves shelves around).
+ *
+ * Latter-day Saint scripture (Dec 23): the Book of Mormon, the Doctrine and Covenants and the Pearl of Great Price
+ * follow the New Testament in Scripture, as their own section ("Latter-day Saint scripture", its note saying whose
+ * scripture it is), when their add-on is on (my-scriptures.ts: on for "Everything" and the Latter-day Saint preset,
+ * off in the Protestant, Catholic and Orthodox presets). Latter-day Saints read them as scripture beside the Bible and
+ * call themselves Christian, so they are never put beyond the canon, beside the Apocrypha or the early writings.
  */
-import { hiddenShelves } from "./my-scriptures";
+import { hiddenShelves, LDS_SHELVES, NEWER_SHELVES } from "./my-scriptures";
 
 export const BETWEEN_ID = "between";
 export const BETWEEN_NAME = "Between the Testaments";
@@ -67,11 +73,17 @@ export function christianityShelves<C extends Shelf>(cols: readonly C[], off: re
     const c = byId.get(id);
     return c && take(id).length ? [{ ...c, layer: c.layer ?? "teaching" }] : [];
   };
-  const known = new Set(["ot", "nt", "apocrypha", "catholic-ot", "catholic-nt", "ethiopian-ot", "ethiopian-nt", "ethiopian-tradition", "early-church", "christian-classics", "catholic-theology", "christian-mystics", "protestant-confessions"]);
+  // Latter-day Saint scripture: its shelves as the catalog has them (section and note kept), in Scripture
+  const lds: C[] = LDS_SHELVES.flatMap((id) => {
+    const c = byId.get(id);
+    return c && take(id).length ? [{ ...c, layer: "scripture" as const }] : [];
+  });
+  const known = new Set([...LDS_SHELVES, ...NEWER_SHELVES, "ot", "nt", "apocrypha", "catholic-ot", "catholic-nt", "ethiopian-ot", "ethiopian-nt", "ethiopian-tradition", "early-church", "christian-classics", "catholic-theology", "christian-mystics", "protestant-confessions"]);
   return [
     { ...ot, layer: "scripture" as const },
     ...virtual(BETWEEN_ID, BETWEEN_NAME, "scripture", between, BETWEEN_LINE),
     { ...nt, layer: "scripture" as const },
+    ...lds,
     ...virtual("ethiopian-writings", "Ethiopian church writings", "beyond", [...take("ethiopian-nt"), ...take("ethiopian-tradition")], "The Ethiopian Orthodox church's other writings: the Sinodos, the Books of the Covenant, Qalementos, the Didascalia and the Kebra Nagast."),
     ...virtual("early-writings", "Early writings", "beyond", take("apocrypha", (x) => EARLY.includes(key(x))), "Early Christian texts outside every Bible: the Gospel of Thomas and Pistis Sophia."),
     ...whole("early-church"),
@@ -79,6 +91,7 @@ export function christianityShelves<C extends Shelf>(cols: readonly C[], off: re
     ...whole("catholic-theology"),
     ...whole("christian-mystics"),
     ...whole("protestant-confessions"),
+    ...NEWER_SHELVES.flatMap(whole), // (Christian Science, the New Church: "Newer movements", with the other writings)
     ...cols.filter((c) => !known.has(c.id)), // (a shelf added later keeps its own place)
   ];
 }

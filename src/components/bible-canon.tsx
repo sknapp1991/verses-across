@@ -9,7 +9,7 @@ import { useId, useMemo } from "react";
 import { DEFAULT_VERSIONS, scriptureShelves } from "@/lib/catalog";
 import { SITE_SIDE } from "@/lib/site";
 import { getSettings, updateSettings, useSettings } from "@/lib/settings";
-import { effectiveCanon, effectiveChoice } from "@/lib/my-scriptures";
+import { effectiveCanon, effectiveChoice, presetOf } from "@/lib/my-scriptures";
 import { CANONS, canonOverrides, canonVersions, type Canon, type LayerOverrides } from "@/lib/library-layers";
 
 /** The menu's overrides for the reader's canon (none on Library Across). */
@@ -30,9 +30,12 @@ export function setBibleCanon(bibleCanon: Canon) {
 }
 
 export function BibleCanonControl({ heading = true }: { heading?: boolean }) {
-  const { bibleCanon } = useSettings();
+  const { bibleCanon, myScriptures, addonsOff } = useSettings();
   const id = useId();
   if (SITE_SIDE === "library") return null;
+  // the Latter-day Saint preset reads the Protestant canon's 66 books: say so on that choice
+  const lds = presetOf(myScriptures, addonsOff)?.id === "latter-day-saint";
+  const labelOf = (c: (typeof CANONS)[number]) => (lds && c.id === "protestant" ? "Bible (66 books) with the Latter-day Saint standard works" : c.label);
   const now = CANONS.find((c) => c.id === bibleCanon) ?? CANONS[0];
   return (
     <div className="space-y-2">
@@ -51,7 +54,7 @@ export function BibleCanonControl({ heading = true }: { heading?: boolean }) {
             onClick={() => setBibleCanon(c.id)}
             className={`min-h-10 rounded-md px-3 text-left text-sm ${bibleCanon === c.id ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink"}`}
           >
-            {c.label}
+            {labelOf(c)}
           </button>
         ))}
       </div>

@@ -94,6 +94,12 @@ check("Judaism: Oral Torah, commentary & later writings", layerLabel(rel("judais
 check("Islam: Hadith", layerLabel(rel("islam"), "beyond"), "Hadith");
 check("Islam's teaching keeps the default", layerLabel(rel("islam"), "teaching"), "Teaching & commentary");
 check("Christianity: its own middle row", layerLabel(rel("christianity"), "beyond"), "Deuterocanon / Apocrypha");
+// Latter-day Saint scripture (Dec 23) is never filed under that label: its shelves are Scripture, in their own section
+// (checked once the catalog has them; data/raw/nrm/catalog-proposal.json)
+{
+  const lds = rel("christianity").collections.filter((c) => c.id.startsWith("lds-"));
+  if (lds.length) check("Latter-day Saint shelves: Scripture, one section, never beyond", lds.map((c) => [c.layer ?? "scripture", c.section]), lds.map(() => ["scripture", "Latter-day Saint scripture"]));
+}
 check("Christianity's teaching keeps the default", layerLabel(rel("christianity"), "teaching"), "Teaching & commentary");
 check("Confucianism: Other classics", layerLabel(rel("confucianism"), "beyond"), "Other classics");
 check("Hinduism: Epics, Puranas & law", layerLabel(rel("hinduism"), "beyond"), "Epics, Puranas & law");
@@ -122,10 +128,16 @@ check("layer id", layerId("christianity", "beyond"), "l:christianity/beyond");
 }
 
 /* ---- the catalog's placements ---- */
+// the Latter-day Saint shelves (Scripture, after the Ethiopian canon in the catalog) and the newer movements (Teaching,
+// at the end), once the catalog has them (data/raw/nrm/catalog-proposal.json)
+const present = (ids: string[]) => ids.filter((id) => rel("christianity").collections.some((c) => c.id === id));
+const L = present(["lds-book-of-mormon", "lds-doctrine-and-covenants", "lds-pearl-of-great-price"]);
+const N = present(["christian-science", "new-church"]);
+const TEACH = ["early-church", "christian-classics", "christian-mystics", "protestant-confessions", "ethiopian-tradition", "catholic-theology", ...N];
 check("Christianity", groupsOf("christianity"), [
-  ["scripture", ["ot", "nt"]],
+  ["scripture", ["ot", "nt", ...L]],
   ["beyond", ["apocrypha", "catholic-ot", "catholic-nt", "ethiopian-ot", "ethiopian-nt"]],
-  ["teaching", ["early-church", "christian-classics", "christian-mystics", "protestant-confessions", "ethiopian-tradition", "catholic-theology"]],
+  ["teaching", TEACH],
 ]);
 // (the Catholic canon is one more row; its books are on the Testaments' shelves too, and count once)
 check("Christianity: Beyond the canon counts", countLine(layerCount(layerGroups("christianity", rel("christianity").collections)[1].cols)), "3 shelves, 100 books"); // +2 Enoch (Dec 20), +3 Enoch (Dec 22)
@@ -205,25 +217,25 @@ check(
   check("isCanon", [isCanon("catholic"), isCanon("anglican"), isCanon(undefined)], [true, false, false]);
   check("Any: the menu as the catalog places it", menu("any"), groupsOf("christianity"));
   check("Protestant", menu("protestant"), [
-    ["scripture", ["ot", "nt"]],
+    ["scripture", ["ot", "nt", ...L]],
     ["beyond", ["apocrypha", "ethiopian-ot", "ethiopian-nt"]],
-    ["teaching", ["early-church", "christian-classics", "christian-mystics", "protestant-confessions", "ethiopian-tradition", "catholic-theology"]],
+    ["teaching", TEACH],
   ]);
   check("Catholic: the Catholic Bible is Scripture", menu("catholic"), [
-    ["scripture", ["catholic-ot", "catholic-nt"]],
+    ["scripture", ["catholic-ot", "catholic-nt", ...L]],
     ["beyond", ["apocrypha", "ethiopian-ot", "ethiopian-nt"]],
-    ["teaching", ["early-church", "christian-classics", "christian-mystics", "protestant-confessions", "ethiopian-tradition", "catholic-theology"]],
+    ["teaching", TEACH],
   ]);
   // (not the whole Apocrypha shelf: it holds books no church reads as Scripture, like the Gospel of Thomas)
   check("Orthodox: the shared 73 as Scripture, the extra Orthodox books beyond", menu("orthodox"), [
-    ["scripture", ["catholic-ot", "catholic-nt"]],
+    ["scripture", ["catholic-ot", "catholic-nt", ...L]],
     ["beyond", ["apocrypha", "ethiopian-ot", "ethiopian-nt"]],
-    ["teaching", ["early-church", "christian-classics", "christian-mystics", "protestant-confessions", "ethiopian-tradition", "catholic-theology"]],
+    ["teaching", TEACH],
   ]);
   check("Ethiopian: the Ethiopian canon into Scripture", menu("ethiopian"), [
-    ["scripture", ["ot", "nt", "ethiopian-ot", "ethiopian-nt"]],
+    ["scripture", ["ot", "nt", "ethiopian-ot", "ethiopian-nt", ...L]],
     ["beyond", ["apocrypha"]],
-    ["teaching", ["early-church", "christian-classics", "christian-mystics", "protestant-confessions", "ethiopian-tradition", "catholic-theology"]],
+    ["teaching", TEACH],
   ]);
   for (const c of CANONS) {
     const shown = layerGroups("christianity", chr.collections, canonOverrides(c.id)).flatMap((g) => g.cols);
@@ -231,7 +243,9 @@ check(
     check(`${c.id}: Scripture first`, layerGroups("christianity", chr.collections, canonOverrides(c.id))[0].layer, "scripture");
     check(`${c.id}: only Christianity changes`, Object.keys(canonOverrides(c.id)).every((k) => k.startsWith("christianity/")), true);
   }
-  check("Catholic: Scripture holds 73 books, Susanna and Bel with Daniel", layerCount(layerGroups("christianity", chr.collections, canonOverrides("catholic"))[0].cols).books, 75);
+  // (the Bible's books: the Latter-day Saint shelves follow in Scripture when the catalog has them; my-scriptures.ts
+  // sets them aside with the Bible presets)
+  check("Catholic: Scripture holds 73 books, Susanna and Bel with Daniel", layerCount(layerGroups("christianity", chr.collections, canonOverrides("catholic"))[0].cols.filter((c) => !L.includes(c.id))).books, 75);
   // the menu finds a book on its first shelf as shown: Genesis in Scripture whichever canon
   const firstShelf = (canon: Parameters<typeof canonOverrides>[0], book: string) => shownCols("christianity", chr.collections, canonOverrides(canon)).find((c) => c.items.some((i) => i.work === "bible" && i.id === book))?.id;
   check("Genesis: the Old Testament (Any)", firstShelf("any", "gen"), "ot");

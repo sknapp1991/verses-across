@@ -37,15 +37,17 @@ check("Ethiopian add-on: Between adds the Orthodox and Ethiopian books once each
 check("Ethiopian add-on: church writings beyond the canon, Early writings not shown", ids(orthodox).slice(3), ["ethiopian-writings"]);
 check("Ethiopian writings hold the Sinodos to Kebra Nagast", view(offOf("orthodox")).find((c) => c.id === "ethiopian-writings")!.items.length, 12);
 // the apocrypha add-on alone (Deuterocanon and Ethiopian off)
-const apoc = view(["christianity:deuterocanon", "christianity:ethiopian", "christianity:writings"]);
+const apoc = view(["christianity:deuterocanon", "christianity:ethiopian", "christianity:latter-day-saint", "christianity:writings"]);
 check("Apocrypha add-on: biblical apocrypha Between, Thomas and Pistis Sophia in Early writings", [between(apoc)?.length, ids(apoc), apoc.find((c) => c.id === "early-writings")?.items.map((i) => i.id)], [17, ["ot", "between", "nt", "early-writings"], ["gth", "pistis-sophia"]]);
 check("Apocrypha add-on: 1 Enoch is Between, Thomas is not", [between(apoc)?.includes("1 Enoch"), between(apoc)?.includes("Gospel of Thomas")], [true, false]);
 const all = view([]);
 check("Everything: Between is the full union, each book once", [between(all)?.length, new Set(between(all)).size], [21, 21]);
+// (the Latter-day Saint shelves and the newer movements, once the catalog has them: data/raw/nrm/catalog-proposal.json)
+const present = (xs: string[]) => xs.filter((id) => chr.collections.some((c) => c.id === id));
 check("Everything: layers in order", layerGroups("christianity", all).map((g) => [g.layer, g.cols.map((c) => c.id)]), [
-  ["scripture", ["ot", "between", "nt"]],
+  ["scripture", ["ot", "between", "nt", ...present(["lds-book-of-mormon", "lds-doctrine-and-covenants", "lds-pearl-of-great-price"])]],
   ["beyond", ["ethiopian-writings", "early-writings"]],
-  ["teaching", ["early-church", "christian-classics", "catholic-theology", "christian-mystics", "protestant-confessions"]],
+  ["teaching", ["early-church", "christian-classics", "catholic-theology", "christian-mystics", "protestant-confessions", ...present(["christian-science", "new-church"])]],
 ]);
 check("the Catholic 48-book shelves are not in the menu", ids(all).some((i) => i.startsWith("catholic-o") || i === "catholic-nt"), false);
 check("Genesis shows once", all.filter((c) => c.items.some((i) => i.id === "gen")).map((c) => c.id), ["ot"]);
@@ -61,6 +63,28 @@ check("reading Genesis (also on the Catholic shelf) adds nothing", ids(view(offO
 check("Show all keeps every group", between(view(offOf("protestant"), null, true))?.length, 21);
 check("items keep their real ids", all.find((c) => c.id === "between")!.items.find((i) => i.name === "Tobit")!.id, "tob");
 check("no Testaments, no view", christianityShelves([{ id: "x", name: "x", items: [] }], [], null), null);
+
+// Latter-day Saint scripture (Dec 23) and the newer movements: tested on a copy of the shelves with them added (as
+// data/raw/nrm/catalog-proposal.json places them), so this holds before and after the catalog has them
+{
+  const sec = "Latter-day Saint scripture";
+  const ldsCol = (id: string, work: string, book: string) => ({ id, name: id, layer: "scripture" as const, section: sec, note: "Scripture for Latter-day Saints, beside the Bible", items: [{ id: book, name: book, work, chapters: 1 }] });
+  const newer = (id: string, work: string) => ({ id, name: id, layer: "teaching" as const, section: "Newer movements", items: [{ id: work, name: work, work, chapters: 1 }] });
+  const base = chr.collections.filter((c) => !["lds-book-of-mormon", "lds-doctrine-and-covenants", "lds-pearl-of-great-price", "christian-science", "new-church"].includes(c.id));
+  const at = base.findIndex((c) => c.id === "nt") + 1;
+  const cols = [...base.slice(0, at), ldsCol("lds-book-of-mormon", "book-of-mormon", "1-nephi"), ldsCol("lds-doctrine-and-covenants", "doctrine-and-covenants", "dc"), ldsCol("lds-pearl-of-great-price", "pearl-of-great-price", "moses"), ...base.slice(at), newer("christian-science", "science-and-health"), newer("new-church", "heaven-and-hell")] as typeof chr.collections;
+  const v = (off: readonly string[], cur: { work: string; book: string } | null = null) => christianityShelves(cols, off, cur)!;
+  const groups = (x: ReturnType<typeof v>) => layerGroups("christianity", x).map((g) => [g.layer, g.cols.map((c) => c.id)]);
+  const LDS = ["lds-book-of-mormon", "lds-doctrine-and-covenants", "lds-pearl-of-great-price"];
+  check("LDS: Everything puts them in Scripture right after the New Testament", groups(v([]))[0], ["scripture", ["ot", "between", "nt", ...LDS]]);
+  check("LDS: never beyond the canon", groups(v([])).filter((g) => g[0] !== "scripture").flatMap((g) => g[1] as string[]).some((id) => LDS.includes(id)), false);
+  check("LDS: their section and note are kept", v([]).filter((c) => LDS.includes(c.id)).map((c) => [c.section, c.note]), LDS.map(() => [sec, "Scripture for Latter-day Saints, beside the Bible"]));
+  check("LDS preset: the Testaments and the three books, nothing between", groups(v(offOf("latter-day-saint")))[0], ["scripture", ["ot", "nt", ...LDS]]);
+  for (const id of ["protestant", "catholic", "orthodox"]) check(`${id} preset: no Latter-day Saint shelves, no newer movements`, v(offOf(id)).some((c) => LDS.includes(c.id) || c.id === "christian-science" || c.id === "new-church"), false);
+  check("Protestant reading the Book of Mormon: its shelf stays", ids(v(offOf("protestant"), { work: "book-of-mormon", book: "1-nephi" })), ["ot", "nt", "lds-book-of-mormon"]);
+  check("newer movements: in Teaching & commentary after the Protestant confessions", groups(v([])).find((g) => g[0] === "teaching")![1].slice(-3), ["protestant-confessions", "christian-science", "new-church"]);
+  check("LDS: nothing lost", cols.flatMap((c) => c.items).filter((i) => i.work).every((i) => v([]).some((c) => c.items.some((x) => x.work === i.work && x.id === i.id))), true);
+}
 
 // sheet release: close past a quarter of the height or on a flick, else snap back
 check("small slow drag snaps back", shouldDismissDrag(100, 600, 0.1), false);

@@ -80,6 +80,11 @@ export function dailyFrom<T extends { work: string }>(list: readonly T[], day: n
  * `cols`: the shelves (catalog collection ids) an add-on holds; `except`: every shelf of the tradition but these
  * (Judaism: Torah, Prophets and Writings are the base, the Mishnah, Talmud and the rest an add-on).
  */
+/** The catalog's Latter-day Saint shelves (Christianity), read as scripture by Latter-day Saints beside the Bible. */
+export const LDS_SHELVES: readonly string[] = ["lds-book-of-mormon", "lds-doctrine-and-covenants", "lds-pearl-of-great-price"];
+/** The "Newer movements" shelves (Christianity, Teaching & commentary): Christian Science and the New Church. */
+export const NEWER_SHELVES: readonly string[] = ["christian-science", "new-church"];
+
 export type Addon = { id: string; trad: string; label: string; hint: string; cols?: readonly string[]; except?: readonly string[] };
 export const ADDONS: readonly Addon[] = [
   // (two add-ons, not one: the catalog's "Apocrypha" shelf also holds 1 Enoch, the Gospel of Thomas and Pistis Sophia,
@@ -87,7 +92,10 @@ export const ADDONS: readonly Addon[] = [
   { id: "christianity:deuterocanon", trad: "christianity", label: "Deuterocanon (Catholic Old Testament)", hint: "Tobit, Judith, Wisdom, Sirach, Baruch, Susanna, Bel and the Dragon, 1-2 Maccabees, between the Testaments", cols: ["catholic-ot", "catholic-nt"] },
   { id: "christianity:apocrypha", trad: "christianity", label: "Apocrypha & early writings", hint: "Between the Testaments: Tobit to 4 Maccabees, 1-2 Esdras, Manasseh, 1 Enoch. Early writings: the Gospel of Thomas, Pistis Sophia", cols: ["apocrypha"] },
   { id: "christianity:ethiopian", trad: "christianity", label: "Enoch & the Ethiopian books", hint: "1 Enoch, Jubilees and the Meqabyan between the Testaments; the Sinodos, Book of the Covenant and Kebra Nagast beyond the canon", cols: ["ethiopian-ot", "ethiopian-nt", "ethiopian-tradition"] },
-  { id: "christianity:writings", trad: "christianity", label: "Other Christian writings", hint: "The Church Fathers, Augustine, Aquinas, the mystics, the Protestant confessions and other classics", cols: ["early-church", "christian-classics", "catholic-theology", "christian-mystics", "protestant-confessions"] },
+  // Latter-day Saint scripture (Dec 23): the Book of Mormon, the Doctrine and Covenants and the Pearl of Great Price,
+  // its own section in Scripture after the New Testament (lib/between.ts), never beside the Apocrypha
+  { id: "christianity:latter-day-saint", trad: "christianity", label: "Latter-day Saint scripture", hint: "The Book of Mormon, the Doctrine and Covenants and the Pearl of Great Price, after the New Testament", cols: LDS_SHELVES },
+  { id: "christianity:writings", trad: "christianity", label: "Other Christian writings", hint: "The Church Fathers, Augustine, Aquinas, the mystics, the Protestant confessions, other classics, and the books of newer movements (Christian Science, the New Church)", cols: ["early-church", "christian-classics", "catholic-theology", "christian-mystics", "protestant-confessions", ...NEWER_SHELVES] },
   { id: "judaism:later", trad: "judaism", label: "Mishnah, Talmud & later writings", hint: "Everything after the Hebrew Bible", except: ["torah", "neviim", "ketuvim"] },
   { id: "islam:later", trad: "islam", label: "Hadith, commentary & more", hint: "Everything beside the Qur'an", except: ["quran"] },
 ];
@@ -98,6 +106,50 @@ export const addonsFor = (trad: string) => ADDONS.filter((a) => a.trad === trad)
 export const cleanOff = (v: unknown): string[] => (Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === "string" && ADDON_IDS.has(x)))] : []);
 /** Only a choice of traditions narrows a tradition's shelves; with none chosen ("everything") every add-on is on. */
 export const effectiveOff = (chosen: readonly string[], off: readonly string[]): string[] => (chosen.length ? cleanOff(off) : []);
+/**
+ * Add-ons that came after readers had saved choices (Dec 23: Latter-day Saint scripture). A reader who narrowed a
+ * tradition before one existed (the Protestant, Catholic or Orthodox preset, or any add-on of that tradition off) never
+ * chose it, so it reads as off for them: their menu and their preset stay as they were. "Everything", or a tradition
+ * with nothing off, shows it.
+ *
+ * Why an opt-in record (`addonsOn` in settings.ts, synced) and not only a version flag: an older cached client drops
+ * the ids it doesn't know from addonsOff and syncs the list back, so "the new id is missing" can't tell an old-style
+ * list from a reader who switched the add-on on. A new client records the reader's own "on" (scopeOn) every time it
+ * saves a choice, older clients never touch that record, and the migration (migrateOff) is applied again, idempotently,
+ * wherever a choice is read or arrives from another device. Settings saved before the record existed have none: the
+ * one-time case.
+ */
+export const LATE_ADDONS: readonly string[] = ["christianity:latter-day-saint"];
+const tradOfAddon = (id: string) => id.split(":")[0];
+
+/**
+ * addonsOff with each late add-on off when the choice was made without it (idempotent). A reader's opt-in wins: an id
+ * in `on` is never off (a new client keeps the two apart at every save; this mends a device that switched it off on
+ * its own before the opt-in reached it).
+ */
+export function migrateOff(chosen: readonly string[], off: readonly string[], on: readonly string[]): string[] {
+  const out = off.filter((id) => !(LATE_ADDONS.includes(id) && on.includes(id)));
+  for (const id of LATE_ADDONS) {
+    const trad = tradOfAddon(id);
+    const narrowedHere = out.some((x) => x !== id && tradOfAddon(x) === trad);
+    if (chosen.includes(trad) && narrowedHere && !out.includes(id) && !on.includes(id)) out.push(id);
+  }
+  return out;
+}
+
+/** The opt-in record after a save: a late add-on that the saved choice shows (its tradition chosen, not off) is on by the reader's choice. */
+export function scopeOn(chosen: readonly string[], off: readonly string[], on: readonly string[]): string[] {
+  const out = new Set(on.filter((id) => LATE_ADDONS.includes(id)));
+  for (const id of LATE_ADDONS) {
+    if (chosen.includes(tradOfAddon(id)) && !off.includes(id)) out.add(id);
+    else if (off.includes(id)) out.delete(id);
+  }
+  return [...out];
+}
+
+/** Saved opt-ins: late add-on ids only. */
+export const cleanOn = (v: unknown): string[] => (Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === "string" && LATE_ADDONS.includes(x)))] : []);
+
 /** Tap an add-on: switch it off, or on again. */
 export const toggleAddon = (off: readonly string[], id: string): string[] => toggleChoice(cleanOff(off), id);
 
@@ -134,9 +186,12 @@ export type Scope = { trads: string[]; off: string[]; canon?: "any" | "protestan
  * Susanna and Bel into their own entries.
  */
 export const PRESETS: readonly { id: string; label: string; short: string; hint: string; scope: Scope }[] = [
-  { id: "protestant", label: "Protestant Bible (66 books)", short: "Protestant Bible", hint: "The Old and New Testaments, nothing added", scope: { trads: ["christianity"], off: ["christianity:deuterocanon", "christianity:apocrypha", "christianity:ethiopian", "christianity:writings"], canon: "protestant" } },
-  { id: "catholic", label: "Catholic Bible (with the Deuterocanon)", short: "Catholic Bible", hint: "Adds Tobit, Judith, Wisdom, Sirach, Baruch and the Maccabees between the Testaments", scope: { trads: ["christianity"], off: ["christianity:apocrypha", "christianity:ethiopian", "christianity:writings"], canon: "catholic" } },
-  { id: "orthodox", label: "Orthodox / Ethiopian Bible (with Enoch & Jubilees)", short: "Orthodox / Ethiopian Bible", hint: "Adds the Deuterocanon, 1 Enoch, Jubilees, the Meqabyan and 1-2 Esdras between the Testaments; canons vary by church", scope: { trads: ["christianity"], off: ["christianity:apocrypha", "christianity:writings"], canon: "ethiopian" } },
+  { id: "protestant", label: "Protestant Bible (66 books)", short: "Protestant Bible", hint: "The Old and New Testaments, nothing added", scope: { trads: ["christianity"], off: ["christianity:deuterocanon", "christianity:apocrypha", "christianity:ethiopian", "christianity:latter-day-saint", "christianity:writings"], canon: "protestant" } },
+  { id: "catholic", label: "Catholic Bible (with the Deuterocanon)", short: "Catholic Bible", hint: "Adds Tobit, Judith, Wisdom, Sirach, Baruch and the Maccabees between the Testaments", scope: { trads: ["christianity"], off: ["christianity:apocrypha", "christianity:ethiopian", "christianity:latter-day-saint", "christianity:writings"], canon: "catholic" } },
+  { id: "orthodox", label: "Orthodox / Ethiopian Bible (with Enoch & Jubilees)", short: "Orthodox / Ethiopian Bible", hint: "Adds the Deuterocanon, 1 Enoch, Jubilees, the Meqabyan and 1-2 Esdras between the Testaments; canons vary by church", scope: { trads: ["christianity"], off: ["christianity:apocrypha", "christianity:latter-day-saint", "christianity:writings"], canon: "ethiopian" } },
+  // the Latter-day Saint standard works: the Bible's 66 books (the King James Version in their printings) with the three
+  // books of Latter-day Saint scripture after the New Testament
+  { id: "latter-day-saint", label: "Latter-day Saint standard works", short: "Latter-day Saint scriptures", hint: "The Bible with the Book of Mormon, the Doctrine and Covenants and the Pearl of Great Price", scope: { trads: ["christianity"], off: ["christianity:deuterocanon", "christianity:apocrypha", "christianity:ethiopian", "christianity:writings"], canon: "protestant" } },
   { id: "quran", label: "Qur'an", short: "Qur'an", hint: "Just the Qur'an", scope: { trads: ["islam"], off: ["islam:later"], canon: "any" } },
   { id: "tanakh", label: "Tanakh (Hebrew Bible)", short: "Tanakh", hint: "Torah, Prophets and Writings", scope: { trads: ["judaism"], off: ["judaism:later"], canon: "any" } },
   { id: "everything", label: "Everything", short: "Everything", hint: "Every tradition, nothing set aside", scope: { trads: [], off: [], canon: "any" } },

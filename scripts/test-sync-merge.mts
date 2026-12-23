@@ -1,7 +1,8 @@
 // Checks for src/lib/sync-merge.ts (sync's entry-by-entry merge), above all that highlights ("marks", an area of
 // their own) survive a device still on an older version that doesn't know them.
 // Run: npx tsx scripts/test-sync-merge.mts
-import { mergeEntries, noteTime, resolveByOwnTime, TOMBSTONE_DAYS, withUnknownAreas, type Entries } from "../src/lib/sync-merge";
+import { mergeEntries, noteTime, resolveByOwnTime, restoreDropped, TOMBSTONE_DAYS, withoutUnsentEmpty, withUnknownAreas, type Entries } from "../src/lib/sync-merge";
+import { migrateOff } from "../src/lib/my-scriptures";
 let pass = 0, fail = 0;
 const check = (name: string, got: unknown, want: unknown) => {
   const g = JSON.stringify(got), w = JSON.stringify(want);
@@ -84,6 +85,63 @@ check("an older plain note has no time", noteTime(JSON.stringify("plain")), 0);
   const merged = mergeEntries(now, remote, {}, { stamp: 100 });
   resolveByOwnTime(merged, now, remote, (k) => k.startsWith("lp:n:"), noteTime);
   check("other keys keep the plain merge", merged["lp:t:spanish:0.0.0"].v, JSON.stringify("2026-12-05"));
+}
+
+/* (Dec 22) the late add-ons' opt-in record (settings' addonsOn) survives an older client that doesn't know it.
+   A (new) opts in to the Latter-day Saint works; B (old) changes another setting and marks addonsOn removed;
+   C (new) joins while it is removed; then A syncs again. Every device must end with the shelves on. */
+{
+  const LDS = "christianity:latter-day-saint";
+  const NARROW = ["christianity:deuterocanon", "christianity:apocrypha"];
+  type Dev = { s: Record<string, unknown>; known: Entries; keys: string[]; isNew: boolean; changedAt: number };
+  const NEW_KEYS = ["myScriptures", "addonsOff", "addonsOn", "fontSize"], OLD_KEYS = ["myScriptures", "addonsOff", "fontSize"];
+  let server: Entries | null = null;
+  const sync = (d: Dev) => {
+    const now: Record<string, string> = {};
+    for (const k of d.keys) now[k] = JSON.stringify(d.s[k]);
+    if (d.isNew) for (const k of Object.keys(now)) if (!(k in withoutUnsentEmpty(now, d.known, ["addonsOn"]))) delete now[k];
+    const joining = server !== null && !Object.keys(d.known).length;
+    const merged = mergeEntries(now, server, d.known, { stamp: joining ? 0 : d.changedAt });
+    if (d.isNew) restoreDropped(merged, now, ["addonsOn"]);
+    for (const k of d.keys) if (merged[k]?.v != null && merged[k].v !== now[k]) d.s[k] = JSON.parse(merged[k].v!);
+    if (d.isNew) {
+      const fixed = migrateOff(d.s.myScriptures as string[], d.s.addonsOff as string[], d.s.addonsOn as string[]);
+      if (fixed.join() !== (d.s.addonsOff as string[]).join()) { d.s.addonsOff = fixed; d.changedAt = clock; }
+    }
+    server = merged; d.known = merged;
+  };
+  let clock = 10;
+  const A: Dev = { s: { myScriptures: ["christianity"], addonsOff: NARROW, addonsOn: [LDS], fontSize: 1 }, known: {}, keys: NEW_KEYS, isNew: true, changedAt: 10 };
+  const B: Dev = { s: { myScriptures: [], addonsOff: [], fontSize: 1 }, known: {}, keys: OLD_KEYS, isNew: false, changedAt: 1 };
+  const C: Dev = { s: { myScriptures: [], addonsOff: [], addonsOn: [], fontSize: 1 }, known: {}, keys: NEW_KEYS, isNew: true, changedAt: 1 };
+  sync(A);
+  clock = 20; sync(B); B.s.fontSize = 2; B.changedAt = 20; sync(B);
+  check("opt-in: the older client marks addonsOn removed", server!.addonsOn.v, null);
+  clock = 30; sync(C); sync(C);
+  clock = 40; sync(A); sync(A);
+  clock = 50; sync(C); sync(B);
+  check("opt-in: the server holds it again", JSON.parse(server!.addonsOn.v!), [LDS]);
+  for (const [n, d] of [["A", A], ["C", C]] as const) {
+    check(`opt-in: ${n} keeps the shelves on`, (d.s.addonsOff as string[]).includes(LDS), false);
+    check(`opt-in: ${n} holds the record`, d.s.addonsOn, [LDS]);
+  }
+  check("opt-in: B's setting change still arrives", C.s.fontSize, 2);
+  check("opt-in: the rest of the choice is untouched", C.s.addonsOff, NARROW);
+  // later A switches the shelves off on purpose: that reaches C too, and nothing puts the opt-in back
+  clock = 60; A.s.addonsOff = [...NARROW, LDS]; A.s.addonsOn = []; A.changedAt = 60;
+  sync(A); clock = 70; sync(C); sync(B); sync(A); sync(C);
+  check("opt-in: switching off on purpose reaches C", (C.s.addonsOff as string[]).includes(LDS), true);
+  check("opt-in: and clears C's record", C.s.addonsOn, []);
+  check("opt-in: A stays off", (A.s.addonsOff as string[]).includes(LDS), true);
+  // the helper itself
+  const m: Entries = { addonsOn: { at: 7, v: null } };
+  restoreDropped(m, { addonsOn: '["x"]' }, ["addonsOn"]);
+  check("restoreDropped: put back just above the removal", m.addonsOn, { at: 8, v: '["x"]' });
+  const e: Entries = { addonsOn: { at: 7, v: null } };
+  restoreDropped(e, { addonsOn: "[]" }, ["addonsOn"]);
+  check("restoreDropped: an empty record is not put back", e.addonsOn.v, null);
+  check("an unsent empty record is not sent", withoutUnsentEmpty({ addonsOn: "[]", a: "1" }, {}, ["addonsOn"]), { a: "1" });
+  check("a synced record cleared on purpose is sent", withoutUnsentEmpty({ addonsOn: "[]" }, { addonsOn: { at: 1, v: '["x"]' } }, ["addonsOn"]), { addonsOn: "[]" });
 }
 
 console.log(`${pass} passed, ${fail} failed`);
