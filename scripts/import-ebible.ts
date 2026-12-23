@@ -49,13 +49,34 @@ const FIXES: Record<string, [string, string, string][]> = {
   leeser: [["PSA 5:3", "1ook up", "look up"]],
 };
 
+/**
+ * Source apparatus that is not Scripture text, removed BEFORE cleanText (each version's licenceNote says so):
+ * version → [pattern, replacement]. Words of the translation are never touched.
+ */
+const SOURCE_CLEAN: Record<string, [RegExp, string | ((m: string, ...g: string[]) => string)][]> = {
+  // Hindi IRV prints cross-references in bold italic after verses: "… सृष्टि की। (इब्रा. 1:10, इब्रा. 11:3)".
+  // Only parentheses holding nothing but Devanagari book abbreviations and chapter:verse numbers go.
+  "hin-irv": [
+    [
+      /\s*\(([^()]*)\)/gu,
+      (m, inner) => (/\d+\s?:\s?\d+/.test(inner) && /^[\p{Script=Devanagari}\p{M}.\s\d:,;\-–]+$/u.test(inner) ? "" : m),
+    ],
+  ],
+  // Vietnamese 1923 notes the Hebrew verse number in parentheses where it differs: "(030-1) Môi-se nói…".
+  "vie1923": [[/\(\d{1,3}[-:]\d+\)\s*/g, ""]],
+  // Open Urdu Contemporary Version: a right-to-left mark left over from a verse-range label ("13:38‏") starts a few verses.
+  "urd-oucv": [[/^\u200f\s*/, ""]],
+};
+
 /** Light, meaning-preserving cleanup. Never changes words. */
 function cleanText(raw: string, stripBrackets: boolean) {
   let t = raw;
   // KJV / RVR mark translator-supplied words with [brackets] (italics in print).
   if (stripBrackets) t = t.replace(/\[([^\]]*)\]/g, "$1").replace(/[[\]]/g, ""); // also brackets that span verses
   t = t.replace(/[¶]/g, "");
-  return t.replace(/\s+/g, " ").trim();
+  // Collapse whitespace, but keep the ideographic space (U+3000): the Chinese Union Version puts one before 神 as a mark
+  // of reverence ("起初，　神创造天地").
+  return t.replace(/[^\S\u3000]+/g, " ").trim();
 }
 
 async function main() {
@@ -140,7 +161,9 @@ async function main() {
     }
     const k = `${book} ${ch}`;
     maxSlot.set(k, Math.max(maxSlot.get(k) ?? 0, parseInt(v)));
-    let t = cleanText(rawText, !!version.import.stripBrackets);
+    let src = rawText;
+    for (const [re, to] of SOURCE_CLEAN[version.id] ?? []) src = typeof to === "string" ? src.replace(re, to) : src.replace(re, to);
+    let t = cleanText(src, !!version.import.stripBrackets);
     for (const [ref, from, to] of FIXES[version.id] ?? [])
       if (ref === `${code} ${chS}:${v}`) {
         if (!t.includes(from)) throw new Error(`${version.id} ${ref}: fix not found: ${from}`);

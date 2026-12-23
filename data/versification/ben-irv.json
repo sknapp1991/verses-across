@@ -1,0 +1,12 @@
+{
+  "$comment": "Maps ben-irv verse slots (as published by the source) onto the canonical \"eng\" grid used by kjv. Proposed by scripts/suggest-versification.ts and a merge check (is a missing verse's text inside its neighbour?), then reviewed by hand. Acts 8:37 and 28:29 hold the text of 8:38 and 28:30 (the verse before is left out). Value \"book c:v\" or \"book c:v-w\" (one source verse covering several canonical verses).",
+  "reference": "kjv",
+  "map": {
+    "act 8:37": "act 8:38",
+    "act 28:29": "act 28:30",
+    "1th 5:16": "1th 5:16-17",
+    "1th 5:20": "1th 5:20-21",
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1"
+  }
+}

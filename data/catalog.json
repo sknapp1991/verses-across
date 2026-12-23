@@ -153,10 +153,12 @@
     { "id": "pistis-sophia", "name": "Pistis Sophia", "versification": "pistis-sophia" },
     { "id": "summa", "name": "Summa Theologiae", "versification": "summa" },
     { "id": "baltimore-catechism", "name": "The Baltimore Catechism", "versification": "baltimore-catechism" },
+    { "id": "trent-catechism", "name": "The Catechism of the Council of Trent", "versification": "trent-catechism" },
     { "id": "gulistan", "name": "The Gulistan of Sadi", "versification": "gulistan" },
     { "id": "alchemy-happiness", "name": "The Alchemy of Happiness", "versification": "alchemy-happiness" },
     { "id": "bird-parliament", "name": "Bird-Parliament (Attar's Conference of the Birds)", "versification": "bird-parliament" },
     { "id": "liezi", "name": "Liezi (Lieh Tzŭ)", "versification": "liezi" },
+    { "id": "huainanzi", "name": "Huainanzi", "versification": "huainanzi" },
     { "id": "dadestan-i-denig", "name": "Dadestan-i Denig", "versification": "dadestan-i-denig" },
     { "id": "zadspram", "name": "Selections of Zadspram", "versification": "zadspram" }
   ],
@@ -536,6 +538,92 @@
       "sourceUrl": "https://ebible.org/Scriptures/details.php?id=hebwlc",
       "licensed": false, "versification": "eng",
       "import": { "provider": "ebible", "parts": [ { "id": "hebwlc", "collection": "ot" }, { "id": "hebsg", "collection": "nt" } ] }
+    },
+    {
+      "id": "cuv-s", "work": "bible", "abbr": "和合本 (简)", "name": "和合本 Chinese Union Version (Simplified)",
+      "language": "zh-Hans", "kind": "native", "dir": "ltr", "year": 1919, "yearNote": "1919; New Punctuation edition (新标点和合本), \"Shen\" edition (神版)",
+      "translator": "Chinese Union Version translation committees (Calvin Mateer, Chauncey Goodrich and Chinese co-translators)",
+      "license": "Public Domain",
+      "licenseNote": "Simplified characters, the \"Shen\" edition: God is 神, with a space before it as a mark of reverence. Square brackets the source puts around words the translators supplied are left off, as with the KJV's italics.",
+      "attribution": "新标点和合本 Chinese Union Version (simplified), public domain, eBible.org.",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=cmn-cu89s",
+      "licensed": false, "versification": "eng",
+      "import": { "provider": "ebible", "id": "cmn-cu89s", "stripBrackets": true }
+    },
+    {
+      "id": "cuv-t", "work": "bible", "abbr": "和合本 (繁)", "name": "和合本 Chinese Union Version (Traditional)",
+      "language": "zh-Hant", "kind": "native", "dir": "ltr", "year": 1919, "yearNote": "1919; New Punctuation edition (新標點和合本), \"Shangdi\" edition (上帝版)",
+      "translator": "Chinese Union Version translation committees (Calvin Mateer, Chauncey Goodrich and Chinese co-translators)",
+      "license": "Public Domain",
+      "licenseNote": "Traditional characters, the \"Shangdi\" edition: God is 上帝. Square brackets the source puts around words the translators supplied are left off, as with the KJV's italics.",
+      "attribution": "新標點和合本 Chinese Union Version (traditional), public domain, eBible.org.",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=cmn-cu89t",
+      "licensed": false, "versification": "eng",
+      "import": { "provider": "ebible", "id": "cmn-cu89t", "stripBrackets": true }
+    },
+    {
+      "id": "hin-irv", "work": "bible", "abbr": "IRV हिंदी", "name": "इंडियन रिवाइज्ड वर्जन (Indian Revised Version, Hindi)",
+      "language": "hi", "kind": "native", "dir": "ltr", "year": 2019, "yearNote": "2017–2019",
+      "translator": "Bridge Connectivity Solutions",
+      "license": "CC BY-SA 4.0",
+      "licenseNote": "Creative Commons Attribution-ShareAlike 4.0: free to share and adapt, with credit; anything adapted from it must carry the same licence, so Verses Across never fills gaps inside this version. Changed by Verses Across: the cross-references the source prints after verses, e.g. \"(इब्रा. 1:10)\", and the square brackets around supplied words are left out; the words of the translation are unaltered. The licensor does not endorse these changes.",
+      "attribution": "इंडियन रिवाइज्ड वर्जन (IRV) हिंदी - 2019, copyright © 2017, 2018, 2019 Bridge Connectivity Solutions, CC BY-SA 4.0, via eBible.org (cross-references removed by Verses Across).",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=hin2017",
+      "licensed": false, "versification": "eng",
+      "import": { "provider": "ebible", "id": "hin2017", "stripBrackets": true }
+    },
+    {
+      "id": "ben-irv", "work": "bible", "abbr": "IRV বাংলা", "name": "ইন্ডিয়ান রিভাইজড ভার্সন (Indian Revised Version, Bengali)",
+      "language": "bn", "kind": "native", "dir": "ltr", "year": 2019, "yearNote": "2018–2019",
+      "translator": "Bridge Connectivity Solutions",
+      "license": "CC BY-SA 4.0",
+      "licenseNote": "Creative Commons Attribution-ShareAlike 4.0: free to share and adapt, with credit; anything adapted from it must carry the same licence, so Verses Across never fills gaps inside this version. Changed by Verses Across: the square brackets around supplied words are left out; the words of the translation are unaltered. The licensor does not endorse this change.",
+      "attribution": "ইন্ডিয়ান রিভাইজড ভার্সন (IRV) - বেঙ্গলী, copyright © 2018, 2019 Bridge Connectivity Solutions Pvt. Ltd., CC BY-SA 4.0, via eBible.org.",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=benirv",
+      "licensed": false, "versification": "eng",
+      "import": { "provider": "ebible", "id": "benirv", "stripBrackets": true }
+    },
+    {
+      "id": "urd-oucv", "work": "bible", "abbr": "اردو ہم عصر", "name": "Biblica® آزادانہ اردو ہم عصر ترجمہ (Open Urdu Contemporary Version)",
+      "language": "ur", "kind": "native", "dir": "rtl", "year": 2024, "yearNote": "1999, 2005, 2022, 2024",
+      "translator": "Biblica, Inc.",
+      "license": "CC BY-SA 4.0",
+      "licenseNote": "Creative Commons Attribution-ShareAlike 4.0: free to share with credit, unchanged and under its own title; anything adapted from it must list its changes, credit the original and carry the same licence, so Verses Across never fills gaps inside this version. Shown unaltered apart from formatting. The original Work by its copyright holders is available for free at www.biblica.com and open.bible. \"Biblica\" is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.",
+      "attribution": "Biblica® Open Urdu Contemporary Version™ (Biblica® آزادانہ اردو ہم عصر ترجمہ™), copyright © 1999, 2005, 2022, 2024 by Biblica, Inc., CC BY-SA 4.0, via eBible.org.",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=urdoucv",
+      "licensed": false, "versification": "eng",
+      "import": { "provider": "ebible", "id": "urdoucv" }
+    },
+    {
+      "id": "vie1923", "work": "bible", "abbr": "KT 1923", "name": "Kinh Thánh (Vietnamese Bible, 1923/1925)",
+      "language": "vi", "kind": "native", "dir": "ltr", "year": 1925, "yearNote": "New Testament 1923, Old Testament 1925",
+      "translator": "William Cadman and co-workers (Christian and Missionary Alliance)",
+      "license": "Public Domain",
+      "licenseNote": "Public domain since 2019 (New Testament) and 2021 (Old Testament). The source's notes of the Hebrew verse number in parentheses, e.g. \"(030-1)\", are left out.",
+      "attribution": "Kinh Thánh (1923/1925), William Cadman, public domain, eBible.org.",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=vie1934",
+      "licensed": false, "versification": "eng",
+      "import": { "provider": "ebible", "id": "vie1934", "stripBrackets": true }
+    },
+    {
+      "id": "pes-opv", "work": "bible", "abbr": "ترجمه قدیم", "name": "ترجمه قدیم (Old Persian Version)",
+      "language": "fa", "kind": "native", "dir": "rtl", "year": 1895,
+      "translator": "Robert Bruce, revising Henry Martyn (NT) and William Glen (OT), with helpers (British and Foreign Bible Society)",
+      "license": "Public Domain", "licenseNote": "Bruce followed an eclectic Greek text, so John 5:4 is not in it. Genesis 21:29 and the opening lines of Job 35 and 40 are not in eBible.org's digital text and show as gaps.",
+      "attribution": "ترجمه قدیم (Old Persian Version, 1895), public domain, eBible.org.",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=pesOPV",
+      "licensed": false, "versification": "eng",
+      "import": { "provider": "ebible", "id": "pesOPV", "stripBrackets": true }
+    },
+    {
+      "id": "kulish", "work": "bible", "abbr": "Куліш", "name": "Біблія в перекладі П. Куліша та І. Пулюя (Kulish–Puluj)",
+      "language": "uk", "kind": "native", "dir": "ltr", "year": 1905,
+      "translator": "Panteleimon Kulish, Ivan Puluj and Ivan Nechui-Levytsky",
+      "license": "Public Domain", "licenseNote": "Kulish numbers some chapters as the Hebrew Bible does (Leviticus 5–6, Job 39–41, Daniel 3–4, Jonah 1–2…); his own verse numbers are shown where they differ. Leviticus 21:24 and Psalm 148:14 are not in eBible.org's digital text and show as gaps.",
+      "attribution": "Біблія в пер. П. Куліша та І. Пулюя (1905), public domain, eBible.org.",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=ukr1871",
+      "licensed": false, "versification": "eng",
+      "import": { "provider": "ebible", "id": "ukr1871", "stripBrackets": true }
     },
     {
       "id": "jps1917", "work": "tanakh", "abbr": "JPS 1917", "name": "JPS Tanakh (1917)",
@@ -3310,6 +3398,24 @@
       "versification": "pistis-sophia"
     },
     {
+      "id": "mchugh-callan",
+      "work": "trent-catechism",
+      "abbr": "McHugh-Callan",
+      "name": "Catechism of the Council of Trent for Parish Priests (McHugh & Callan)",
+      "language": "en",
+      "kind": "native",
+      "dir": "ltr",
+      "year": 1923,
+      "yearNote": "issued by order of Pope Pius V (1566); this English translation 1923",
+      "translator": "John A. McHugh, O.P. and Charles J. Callan, O.P.",
+      "license": "Public Domain",
+      "licenseNote": "The Roman Catechism of 1566, for parish priests; a historic catechism, not the current Catechism of the Catholic Church. The 1923 first edition (the 1934 revision is a different text). Its own introduction and four parts (the Creed, the Sacraments, the Decalogue, the Lord's Prayer); chapter = the printed chapter or article, verse = paragraph, section headings on their own line. The translators' introduction and notes, the sermon programme, footnotes, appendices and index are left out. Read from the scan and proofread against a second scan and the page images. Two editorial marks are added in square brackets: on p. 30 the 1923 printing drops a line of Wisdom 11:26, restored here as [How could any thing endure, if thou wouldst not? or be preserved,] (Douay wording); and [sic] follows \"Extreme Unction\" in the chapter on Confirmation, which is printed that way in 1923.",
+      "attribution": "Catechism of the Council of Trent for Parish Priests, issued by order of Pope Pius V, translated into English with notes by John A. McHugh, O.P. and Charles J. Callan, O.P. (New York: Joseph F. Wagner; London: B. Herder, 1923), public domain in the US; Internet Archive scan catechismofcounc0000jose.",
+      "sourceUrl": "https://archive.org/details/catechismofcounc0000jose",
+      "licensed": false,
+      "versification": "trent-catechism"
+    },
+    {
       "id": "baltimore",
       "work": "baltimore-catechism",
       "abbr": "Baltimore",
@@ -3398,6 +3504,8 @@
       "licensed": false,
       "versification": "bird-parliament"
     },
+    { "id": "ai-hnz", "work": "huainanzi", "abbr": "AI", "name": "Huainanzi (AI translation from the Chinese)", "language": "en", "kind": "ai", "dir": "ltr", "year": 2026, "translator": "AI translation (Claude, Anthropic) from the Classical Chinese", "license": "Verses Across (free to read and share with credit)", "attribution": "AI translation made for Verses Across from the Chinese text on zh.wikisource.org. Machine translation: compare with the Chinese. Words in [brackets] are supplied or follow a corrected reading.", "sourceUrl": "https://zh.wikisource.org/wiki/淮南子", "licensed": false, "versification": "huainanzi" },
+    { "id": "huainanzi-zh", "work": "huainanzi", "abbr": "Chinese", "name": "淮南子 (Classical Chinese)", "language": "zh", "kind": "native", "dir": "ltr", "year": -139, "yearNote": "presented 139 BCE", "translator": "Liu An and the scholars at his court (original text)", "license": "CC BY-SA 4.0", "attribution": "Chinese text from zh.wikisource.org (淮南子), CC BY-SA 4.0; the work is public domain. Changes: verse divisions, a few corrections; headings, notes and links left out.", "sourceUrl": "https://zh.wikisource.org/wiki/淮南子", "licensed": false, "versification": "huainanzi" },
     {
       "id": "giles-liezi",
       "work": "liezi",
@@ -3794,7 +3902,12 @@
             { "id": "no-1", "name": "The Baltimore Catechism No. 1", "work": "baltimore-catechism", "chapters": 33, "chapterName": "Baltimore Catechism No. 1, Lesson" },
             { "id": "no-2", "name": "The Baltimore Catechism No. 2", "work": "baltimore-catechism", "chapters": 37, "chapterName": "Baltimore Catechism No. 2, Lesson" },
             { "id": "no-3", "name": "The Baltimore Catechism No. 3", "work": "baltimore-catechism", "chapters": 38, "chapterName": "Baltimore Catechism No. 3, Lesson" },
-            { "id": "no-4", "name": "Kinkead, An Explanation of the Baltimore Catechism (No. 4)", "work": "baltimore-catechism", "chapters": 37, "chapterName": "Baltimore Catechism No. 4, Lesson" }
+            { "id": "no-4", "name": "Kinkead, An Explanation of the Baltimore Catechism (No. 4)", "work": "baltimore-catechism", "chapters": 37, "chapterName": "Baltimore Catechism No. 4, Lesson" },
+            { "id": "preface", "name": "The Catechism of Trent: Introduction", "work": "trent-catechism", "chapters": 1, "chapterName": "Catechism of Trent, Introduction" },
+            { "id": "part-1", "name": "The Catechism of Trent, Part I: The Creed", "work": "trent-catechism", "chapters": 13, "chapterName": "Catechism of Trent I" },
+            { "id": "part-2", "name": "The Catechism of Trent, Part II: The Sacraments", "work": "trent-catechism", "chapters": 8, "chapterName": "Catechism of Trent II" },
+            { "id": "part-3", "name": "The Catechism of Trent, Part III: The Decalogue", "work": "trent-catechism", "chapters": 10, "chapterName": "Catechism of Trent III" },
+            { "id": "part-4", "name": "The Catechism of Trent, Part IV: The Lord's Prayer", "work": "trent-catechism", "chapters": 10, "chapterName": "Catechism of Trent IV" }
           ]
         }
       ]
@@ -4496,12 +4609,13 @@
         {
           "id": "taoist",
           "name": "Taoist Classics",
-          "about": "Three founding texts of Taoism: the Tao Te Ching, 81 short chapters traditionally credited to Laozi (compiled c. 4th century BC), on the Way (Tao), virtue and non-action; the Zhuangzi (c. 4th to 3rd century BC), stories and dialogues on spontaneity and the relativity of views; and the Liezi, a later book of fables.",
+          "about": "Texts of Taoism: the Tao Te Ching, 81 short chapters credited to Laozi, on the Way, virtue and non-action; the Zhuangzi, stories and dialogues on spontaneity and the relativity of views; the Liezi, a later book of fables; and the Huainanzi (139 BC), 21 essays from the court of Liu An on the Way, the cosmos and government (AI translation).",
           "layer": "scripture",
           "items": [
             { "id": "ttc", "name": "Tao Te Ching", "work": "tao-te-ching", "chapters": 81, "chapterName": "Tao Te Ching" },
             { "id": "zhuangzi", "name": "Zhuangzi", "work": "zhuangzi", "chapters": 33, "chapterName": "Zhuangzi" },
-            { "id": "liezi", "name": "Liezi (selections, Giles)", "work": "liezi", "chapters": 7, "chapterName": "Liezi, Book" }
+            { "id": "liezi", "name": "Liezi (selections, Giles)", "work": "liezi", "chapters": 7, "chapterName": "Liezi, Book" },
+            { "id": "huainanzi", "name": "Huainanzi", "work": "huainanzi", "chapters": 21, "chapterName": "Huainanzi" }
           ]
         },
         {

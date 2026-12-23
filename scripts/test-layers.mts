@@ -128,7 +128,7 @@ check("Christianity", groupsOf("christianity"), [
   ["teaching", ["early-church", "christian-classics", "ethiopian-tradition", "catholic-theology"]],
 ]);
 // (the Catholic canon is one more row; its books are on the Testaments' shelves too, and count once)
-check("Christianity: Beyond the canon counts", countLine(layerCount(layerGroups("christianity", rel("christianity").collections)[1].cols)), "3 shelves, 98 books");
+check("Christianity: Beyond the canon counts", countLine(layerCount(layerGroups("christianity", rel("christianity").collections)[1].cols)), "3 shelves, 100 books"); // +2 Enoch (Dec 20), +3 Enoch (Dec 22)
 check(
   "Judaism",
   groupsOf("judaism").map(([l, c]) => [l, (c as string[]).length]),

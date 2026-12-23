@@ -82,6 +82,13 @@ async function loadBook(work: string, version: string, book: string, chapters: n
   return out;
 }
 
+/**
+ * How likely a reference verse whose number the version lacks is a real omission (vs. its text sitting inside a
+ * neighbouring verse). `--gap-prior=0.05` suits sources that print two verses as one and drop the second number
+ * (the Chinese Union Version, the Old Persian Version, Kulish), so the alignment prefers a merge.
+ */
+let gapPrior = 0.6;
+
 function align(a: V[], b: V[]) {
   const la = a.reduce((s, x) => s + x.t.length, 0);
   const lb = b.reduce((s, x) => s + x.t.length, 0);
@@ -99,7 +106,7 @@ function align(a: V[], b: V[]) {
   // the version lacks is an expected gap, and anything else must be justified by the lengths.
   const bRefs = new Set(b.map((x) => x.ref));
   const aRefs = new Set(a.map((x) => x.ref));
-  const SAME = -Math.log(0.9), SHIFTED = -Math.log(0.8), GAP_EXPECTED = -Math.log(0.6);
+  const SAME = -Math.log(0.9), SHIFTED = -Math.log(0.8), GAP_EXPECTED = -Math.log(gapPrior);
   for (let i = 0; i <= n; i++)
     for (let j = 0; j <= m; j++) {
       if (i === 0 && j === 0) continue;
@@ -135,7 +142,9 @@ function align(a: V[], b: V[]) {
 
 async function main() {
   const [refId, verId, ...flags] = process.argv.slice(2);
-  if (!refId || !verId) throw new Error("usage: suggest-versification.ts <referenceVersion> <version> [--write]");
+  if (!refId || !verId) throw new Error("usage: suggest-versification.ts <referenceVersion> <version> [--write] [--gap-prior=0.6]");
+  const gp = flags.find((f) => f.startsWith("--gap-prior="));
+  if (gp) gapPrior = Number(gp.split("=")[1]);
   const catalog = catalogSchema.parse(JSON.parse(await readFile(path.join(ROOT, "data", "catalog.json"), "utf8")));
   const ver = catalog.versions.find((v) => v.id === verId)!;
   const mapping: Record<string, string> = {};

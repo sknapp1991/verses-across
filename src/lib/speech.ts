@@ -149,7 +149,8 @@ const FALLBACK_LANG: Record<string, string> = { la: "it" };
 
 export function voicesFor(all: SpeechSynthesisVoice[], lang: string) {
   const match = (l: string) => all.filter((v) => v.lang.toLowerCase().replace("_", "-").split("-")[0] === l);
-  const own = match(lang);
+  // Device voices are tagged by language (+ region): "zh-CN", "zh_TW". Our codes can carry a script ("zh-Hans").
+  const own = match(lang.toLowerCase().split("-")[0]);
   if (own.length) return { list: own, fallback: null as string | null };
   const fb = FALLBACK_LANG[lang];
   return { list: fb ? match(fb) : [], fallback: fb ?? null };

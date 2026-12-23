@@ -1203,6 +1203,48 @@ dialog.sheet[open] {
   font-size: calc(var(--reader-size) * 1.05);
   line-height: calc(var(--reader-leading, 1.65) + 0.2);
 }
+/* Scripts with no web font of ours: the system's own fonts, nothing downloaded (CJK fonts are several MB each).
+   Names cover Windows, macOS/iOS and Android/Linux (Noto). :lang(zh) also matches zh-Hans / zh-Hant, so the
+   Classical Chinese originals and both Chinese Bibles share it; the script-specific rules after it pick glyph forms. */
+.reader-text:lang(zh) {
+  font-family: "Noto Serif CJK TC", "Source Han Serif TC", "Songti TC", "PMingLiU", "MingLiU", "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  line-height: calc(var(--reader-leading, 1.65) + 0.15);
+}
+.reader-text:lang(zh-Hans) {
+  font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", SimSun, "NSimSun", "Microsoft YaHei", serif;
+}
+.reader-text:lang(zh-Hant) {
+  font-family: "Noto Serif CJK TC", "Source Han Serif TC", "Songti TC", "PMingLiU", "MingLiU", "Microsoft JhengHei", serif;
+}
+.reader-text:lang(ko) {
+  font-family: "Noto Serif KR", "Noto Serif CJK KR", "Source Han Serif K", "AppleMyungjo", "Batang", "Malgun Gothic", "Apple SD Gothic Neo", serif;
+  line-height: calc(var(--reader-leading, 1.65) + 0.1);
+  word-break: keep-all; /* Korean wraps between words, like English */
+}
+/* Devanagari (Hindi) and Bengali: matras sit above and below the line, so a little more leading. */
+.reader-text:lang(hi) {
+  font-family: "Noto Serif Devanagari", "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", Mangal, serif;
+  font-size: calc(var(--reader-size) * 1.05);
+  line-height: calc(var(--reader-leading, 1.65) + 0.25);
+}
+.reader-text:lang(bn) {
+  font-family: "Noto Serif Bengali", "Noto Sans Bengali", "Kohinoor Bangla", "Bangla Sangam MN", "Nirmala UI", Vrinda, serif;
+  font-size: calc(var(--reader-size) * 1.05);
+  line-height: calc(var(--reader-leading, 1.65) + 0.25);
+}
+/* Persian: the Naskh web font we already ship for Arabic (it has the Persian letters), then system fonts. */
+.reader-text:lang(fa) {
+  font-family: var(--font-arabic), "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, serif;
+  font-size: calc(var(--reader-size) * 1.1);
+  line-height: calc(var(--reader-leading, 1.65) + 0.35);
+}
+/* Urdu is read in Nastaliq where the device has it (iOS/macOS, Android), else the same Naskh as Persian. Nastaliq's
+   slanting words need far more line height. */
+.reader-text:lang(ur) {
+  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", var(--font-arabic), "Noto Naskh Arabic", serif;
+  font-size: calc(var(--reader-size) * 1.1);
+  line-height: calc(var(--reader-leading, 1.65) + 0.9);
+}
 
 /* A scrolling panel inside a fixed frame (the dropdown menus): two strips in the panel's colour over its top and
    bottom 14 px, so whatever is scrolled past slides out of view softly instead of being cut off flat at the frame's

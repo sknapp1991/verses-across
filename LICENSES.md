@@ -39,6 +39,26 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Tischendorf 8th edition | Greek | 1869–72 | C. von Tischendorf; digital text G. C. Yale, ed. U. Sandborg-Petersen | Public domain | [grc-tisch](https://ebible.org/Scriptures/details.php?id=grc-tisch) |
 | Van Dyck | Arabic | 1865 | Eli Smith, Cornelius Van Dyck | Public domain | [arb-vd](https://ebible.org/Scriptures/details.php?id=arb-vd) |
 | WLC + Salkinson–Ginsburg | Hebrew | — / 1886 | Westminster Leningrad Codex (OT); Salkinson & Ginsburg (NT) | Public domain | [hebwlc](https://ebible.org/Scriptures/details.php?id=hebwlc), [hebsg](https://ebible.org/Scriptures/details.php?id=hebsg) |
+| 和合本 Chinese Union Version (Simplified, "Shen" edition) | Chinese (Simplified) | 1919 | CUV committees (C. Mateer, C. Goodrich et al.); New Punctuation edition | Public domain | [cmn-cu89s](https://ebible.org/Scriptures/details.php?id=cmn-cu89s) |
+| 和合本 Chinese Union Version (Traditional, "Shangdi" edition) | Chinese (Traditional) | 1919 | as above | Public domain | [cmn-cu89t](https://ebible.org/Scriptures/details.php?id=cmn-cu89t) |
+| Indian Revised Version (IRV) हिंदी | Hindi | 2019 | Bridge Connectivity Solutions | **CC BY-SA 4.0**: credit + share-alike (see below) | [hin2017](https://ebible.org/Scriptures/details.php?id=hin2017) |
+| Indian Revised Version (IRV) বাংলা | Bengali | 2019 | Bridge Connectivity Solutions Pvt. Ltd. | **CC BY-SA 4.0**: credit + share-alike (see below) | [benirv](https://ebible.org/Scriptures/details.php?id=benirv) |
+| Biblica® Open Urdu Contemporary Version™ | Urdu | 2024 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike, title kept (see below) | [urdoucv](https://ebible.org/Scriptures/details.php?id=urdoucv) |
+| Kinh Thánh (1923/1925) | Vietnamese | 1925 | William Cadman et al. (Christian and Missionary Alliance) | Public domain (NT since 2019, OT since 2021) | [vie1934](https://ebible.org/Scriptures/details.php?id=vie1934) |
+| ترجمه قدیم Old Persian Version | Persian | 1895 | Robert Bruce, revising Martyn (NT) and Glen (OT) | Public domain | [pesOPV](https://ebible.org/Scriptures/details.php?id=pesOPV) |
+| Біблія, Куліш–Пулюй | Ukrainian | 1905 | P. Kulish, I. Puluj, I. Nechui-Levytsky | Public domain | [ukr1871](https://ebible.org/Scriptures/details.php?id=ukr1871) |
+
+The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
+copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
+be shown and shared with credit, but anything derived from them must carry the same licence, so Verses Across never
+fills gaps inside them (gap-fills, if ever made, are translated from the Hebrew/Greek instead). Changes we made are
+listed in each version's licence note in the reader: the Hindi IRV's printed cross-references, e.g. "(इब्रा. 1:10)",
+and the square brackets around supplied words (Hindi, Bengali) are left out; the words are unaltered and the
+licensors do not endorse these changes. Biblica's terms ask that the Urdu text keep its title and copyright notice
+(both shown in the credits) and say: "The original Work by its copyright holders is available for free at
+www.biblica.com and open.bible." The Vietnamese text drops the source's notes of Hebrew verse numbers, e.g. "(030-1)".
+Where a version numbers verses differently, `data/versification/<id>.json` maps it onto the site's KJV grid; a verse a
+translation leaves out (e.g. John 5:4 in the Chinese and Persian) shows as a gap.
 
 ## Fill the gaps: AI translations of books a version lacks (roadmap row AX, added Dec 2026)
 
@@ -350,6 +370,13 @@ Sacred-texts.com now turns automated downloads away, so these come from Project 
   into that edition are removed), James Legge's English for Book I, Part I only (#10056, the only part on
   Gutenberg), and a complete **AI translation** from the Chinese made for this site (marked "AI translation"
   in the reader; free to share with credit).
+- **Huainanzi** (淮南子, presented 139 BCE), all 21 chapters — the Chinese from zh.wikisource.org (淮南子;
+  the work is public domain, the Wikisource transcription is CC BY-SA 4.0; no base edition is named there).
+  Changes: our own verse divisions, a few corrections of garbled or missing characters (some checked against
+  Project Gutenberg #24059; one rare character, 𧢻 in 11.38, written in its common form 觸), and headings, notes and
+  links left out. Our changed copy of the Chinese is shared under CC BY-SA 4.0. The English is a complete **AI
+  translation** made for this site from that Chinese (marked "AI translation" in the reader; free to share with
+  credit), with our own chapter titles; no modern English translation was used. `scripts/import-huainanzi.ts`.
 - **The Great Learning** and **The Doctrine of the Mean** — the Chinese in Zhu Xi's arrangement (Wikisource,
   四書章句集註, his notes left out) and James Legge's English (The Chinese Classics vol. 1, 2nd ed. 1893,
   Wikisource transcription), all public domain.
@@ -1036,8 +1063,6 @@ gives permission: `CCEL_PERMISSION` in `src/lib/commentary.ts` switches them on,
 - **Swete's Septuagint** (B9; `scripts/import-swete.mts`, map in `data/versification/swete.json`): the First1KGreek
   text is uncorrected OCR (Latin letters and chapter numerals in ~450 verses, truncated verses such as Exodus 20:1
   "XX"), Ecclesiastes is missing, and its licence is CC BY-SA 4.0 (attribution and share-alike), not MIT.
-- **Catechism of the Council of Trent** (B4): the Internet Archive scan is the 1934 second revised edition
-  ("Copyright, 1934, by Joseph F. Wagner"), not the 1923 first edition; a renewal check is needed before use.
 - **Telang's Bhagavadgita** and **Besant & Das** (B6): Telang's SBE transliterations come out garbled in every proper
   name ("Pa;/^avas", "Ar^ma"); in Besant & Das the Devanagari and word-for-word lines are OCR noise and fewer than
   half the verse numbers are readable.
@@ -1048,6 +1073,17 @@ gives permission: `CCEL_PERMISSION` in `src/lib/commentary.ts` switches them on,
 - **Palmer's Qur'an** (B5): not imported yet. Both Internet Archive files are SBE vol. 9 (suras 17-114), so suras
   1-16 exist only on Wikisource, whose 65 suras are unnumbered paragraphs of several verses each; it needs a
   verse-level alignment to the Hafs numbering like Rodwell's and Sale's.
+
+## Catechism of the Council of Trent (added Dec 2026, `scripts/import-trent.ts`)
+
+- **Catechism of the Council of Trent for Parish Priests**, issued by order of Pope Pius V, translated into English
+  with notes by John A. McHugh, O.P. and Charles J. Callan, O.P. (New York: Joseph F. Wagner, Inc.; London: B. Herder;
+  imprimatur 3 January 1923; "Copyright, 1923"), public domain in the US. The 1923 first edition, from the Internet
+  Archive scan `catechismofcounc0000jose` (360 ppi); the separate scan of the 1934 revision (`catechismofcounc0000pope`)
+  was used only as a second witness to find OCR errors and gutter losses, and no 1934 wording was taken (no renewal of
+  the 1934 copyright was found in the 1961-62 renewal records either). Footnotes and the translators' own matter are
+  omitted. Two editorial marks in square brackets: the line of Wisdom 11:26 the 1923 printing drops on p. 30 (Douay
+  wording), and [sic] after "Extreme Unction" in the chapter on Confirmation.
 
 ## Batch C texts (added Dec 2026)
 

@@ -51,7 +51,7 @@ type Stage = "choose" | Movement | "done";
 
 function fontFor(lang: string): CSSProperties | undefined {
   if (lang === "he") return { fontFamily: 'var(--font-hebrew), "SBL Hebrew", "Ezra SIL", serif' };
-  if (lang === "ar") return { fontFamily: 'var(--font-arabic), "Noto Naskh Arabic", serif' };
+  if (lang === "ar" || lang === "fa" || lang === "ur") return { fontFamily: 'var(--font-arabic), "Noto Naskh Arabic", serif' };
   if (lang === "el") return { fontFamily: "var(--font-greek), var(--font-serif)" };
   return undefined;
 }
