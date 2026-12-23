@@ -61,6 +61,15 @@ www.biblica.com and open.bible." The Vietnamese text drops the source's notes of
 Where a version numbers verses differently, `data/versification/<id>.json` maps it onto the site's KJV grid; a verse a
 translation leaves out (e.g. John 5:4 in the Chinese and Persian) shows as a gap.
 
+## Our AI translations: licence (Dec 22 2026, Skylar's decision)
+
+Our AI translations made from public-domain sources are released under **CC0 1.0**
+(https://creativecommons.org/publicdomain/zero/1.0/): no rights reserved, so anyone may use them for anything. We ask,
+but do not require, that they keep the label "AI translation" and credit Verses Across. This covers the Spanish, French
+and German Deuterocanon, the Galilee discourse, the Qalementos, the Mencius and the Popol Vuh. Translations made from
+share-alike sources stay **CC BY-SA 4.0**: 1-3 Meqabyan and the Sinodos (from Beta maṣāḥǝft's Ge'ez) and the Huainanzi
+(from the zh.wikisource transcription). The AI translation of the hadith is not offered for reuse outside this site.
+
 ## Fill the gaps: AI translations of books a version lacks (roadmap row AX, added Dec 2026)
 
 - **AI translation of the Deuterocanon, from the Greek Septuagint, in the style of the Reina-Valera 1909**
