@@ -1,11 +1,13 @@
 "use client";
 /**
  * Speed reader (study lab, hub 7a62bb28): any chapter on the site flashed one word at a time (rapid serial visual
- * presentation), from 60 to 1000 words a minute. Each word's focus letter, about a third of the way in, sits at the
+ * presentation), from 60 to 1500 words a minute. Each word's focus letter, about a third of the way in, sits at the
  * same spot every time, so the eye never has to move. Longer stops at the end of a sentence or a clause. Pausing shows
  * the verse in full, exactly as written, with the word marked. Arabic and other joined scripts are shown whole (never
  * cut into pieces), right to left where they are written that way. Visual reading only: no sound.
  * The last text, place, speed and the comprehension option are kept on this device.
+ * Honest about what it does (Dec 22, docs/psychology-for-people-and-ai.md rec. 10; Rayner et al. 2016): reading faster
+ * costs understanding, so it says so up front, starts at a modest 250 words a minute, and always has a plain Pause.
  */
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { adjacentChapters, booksOfWork, chapterTitle, findBook, getVersion } from "@/lib/catalog";
@@ -432,6 +434,11 @@ export function SpeedReader() {
             Words appear one by one in the same place, so your eyes can stay still. Start slow, then raise the speed a little at a time. Pause
             whenever you like to see the whole verse.
           </p>
+          {/* (Dec 22, rec. 10: honest about the trade) */}
+          <p className="rounded-lg bg-raised px-3 py-2 text-sm text-muted">
+            Reading faster means taking in less: research on speed reading finds that understanding drops as speed goes up. It&rsquo;s best for
+            going back over a passage you already know, not for a first reading.
+          </p>
         </header>
 
         {/* What to read */}
@@ -741,7 +748,7 @@ export function SpeedReader() {
                   </span>
                 </p>
               )}
-              <p className="text-[11px] text-faint">Time saved is compared with {USUAL_WPM} words a minute, a commonly cited average for adults reading silently.</p>
+              <p className="text-[11px] text-faint">Time saved is compared with {USUAL_WPM} words a minute, a commonly cited average for adults reading silently. It doesn&rsquo;t count what was missed along the way.</p>
             </div>
           )}
           {ratings.length > 0 && (

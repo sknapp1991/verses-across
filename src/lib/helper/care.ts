@@ -63,3 +63,40 @@ export function careLevel(readerText: string): 0 | 2 {
   const t = readerText.toLowerCase().replace(/[’‘]/g, "'");
   return RISK.some((r) => r.test(t)) ? 2 : 0;
 }
+
+/** Crisis lines an answer may name. Each counts only with a call/text/line word near it, and never as a year (BC/AD)
+ *  or a Strong's number, so verse numbers, dates and lexicon entries in ordinary answers don't raise the card. */
+const LINES = [
+  /988/, // US, Canada
+  /116[\s-]?123/, // Samaritans, UK and Ireland
+  /13[\s-]?11[\s-]?14/, // Lifeline Australia
+  /0800[\s-]?111[\s-]?0[\s-]?(?:111|222)/, // TelefonSeelsorge, Germany
+  /3114/, // France
+  /024/, // Spain
+  /1737/, // New Zealand
+  /741[\s-]?741/, // Crisis Text Line
+  /85258/, // Shout, UK
+  /1[\s.-]?800[\s.-]?273[\s.-]?(?:8255|TALK)/i, // the old US lifeline
+];
+// a verb right before the number ("call or text 988", "appelez le 3114"), or a crisis word anywhere near it
+const VERB_BEFORE = /\b(call|calling|text|dial|phone|ring|reach|llama|llamar|appel\w*|anruf\w*|rufen?)\b(?:\s+(?:or|and|o|ou|oder)\s+\w+)?(?:\s+(?:HOME|SHOUT|on|at|to|the|a|le|al|el|au|die|unter|number|line|lifeline|samaritans|anytime))*[\s:,]*$/i;
+const CRISIS_WORD = /\b(lifeline|hotline|helpline|crisis|suicid\w*|samaritans|línea|linea|\w*seelsorge|shout)\b/i;
+const NOT_A_LINE_BEFORE = /(strong'?s?\s*(?:hebrew|greek)?\s*(?:no\.?|number|#)?\s*[HG]?|\b[HG]|#)\s*$/i;
+const NOT_A_LINE_AFTER = /^\s*(?:B\.?C\.?E?\b|A\.?D\b|C\.?E\b|years?\b)/i;
+
+/** Does a model's answer give a crisis line (so the help card shows even when the reader's words didn't trigger it)? */
+export function answerHasCrisisLine(text: string): boolean {
+  for (const re of LINES) {
+    // no lookbehind: Safari 15.6 (my brother's test phone) can't parse it, so the left edge is checked by hand
+    const g = new RegExp(`(?:${re.source})(?![\\w-])`, re.flags.includes("i") ? "gi" : "g");
+    for (const m of text.matchAll(g)) {
+      const i = m.index ?? 0;
+      if (i > 0 && /[\w-]/.test(text[i - 1])) continue;
+      const before = text.slice(Math.max(0, i - 50), i);
+      const after = text.slice(i + m[0].length, i + m[0].length + 50);
+      if (NOT_A_LINE_BEFORE.test(before) || NOT_A_LINE_AFTER.test(after)) continue;
+      if (VERB_BEFORE.test(before) || CRISIS_WORD.test(before) || CRISIS_WORD.test(after)) return true;
+    }
+  }
+  return false;
+}

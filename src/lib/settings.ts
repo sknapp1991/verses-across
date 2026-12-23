@@ -13,6 +13,7 @@ import { isStreakView, streakViewOf, type StreakView } from "./streak-view";
 import { coloursNewsDue, paletteForcesDark, startAccent, startPalette, type UiAccent, type UiPalette } from "./palette";
 import { cleanChoice, cleanOff, cleanOn, migrateOff, scripturesCardDue, scopeOn } from "./my-scriptures";
 import { isCanon, type Canon } from "./library-layers";
+import { cleanLetterSpacing, cleanWordSpacing } from "./text-spacing";
 import { cleanCustomPalette, cleanCustomTokens, CUSTOM_TOKENS_V, deriveAll, type CustomPalette, type CustomTokens } from "./custom-palette";
 
 export type ViewMode = "column" | "stacked";
@@ -27,7 +28,7 @@ export const themeIsDark = (theme: Theme, osDark: boolean, palette?: UiPalette) 
 /** A saved study setup ("template"): versions + how they look. */
 export type TextAlign = "start" | "center" | "end" | "justify";
 /** The reading text's typeface (Hebrew, Greek and Arabic keep their own). */
-export type ReaderFont = "reading" | "literata" | "serif" | "sans" | "mono";
+export type ReaderFont = "reading" | "literata" | "readable" | "serif" | "sans" | "mono";
 export type TextContrast = "soft" | "normal" | "strong";
 /**
  * CSS font stacks for each ReaderFont (the "reading" face is Source Serif 4, loaded in the layout). Literata (Dec 2) is a
@@ -37,6 +38,10 @@ export type TextContrast = "soft" | "normal" | "strong";
 export const READER_FONTS: Record<ReaderFont, string> = {
   reading: "var(--font-serif)",
   literata: 'var(--font-literata), "Noto Serif", Georgia, serif',
+  // Atkinson Hyperlegible (Dec 22, Braille Institute, OFL): letters drawn to be told apart (I l 1, O 0, b d p q). Self-hosted
+  // in public/fonts, declared in globals.css; the browser fetches it only when text is set in it. Latin only: other
+  // scripts fall through to the sans stack.
+  readable: '"VA Atkinson Hyperlegible", var(--font-sans)',
   serif: 'Georgia, "Times New Roman", "Noto Serif", serif',
   sans: "var(--font-sans)",
   mono: 'ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace',
@@ -171,6 +176,9 @@ export type Settings = {
   lineSpacing: number;
   paraSpacing: number;
   textContrast: TextContrast;
+  /** Letter and word spacing in em (Dec 22, text-spacing.ts): 0 = off (the default). Synced. */
+  letterSpacing: number;
+  wordSpacing: number;
   /** Saved setups, in the order they were made. */
   setups: Setup[];
   /** The saved setup last switched to (so changes can be saved back into it). */
@@ -316,6 +324,8 @@ const DEFAULTS: Settings = {
   lineSpacing: LINE_SPACINGS.normal,
   paraSpacing: 1,
   textContrast: "normal",
+  letterSpacing: 0,
+  wordSpacing: 0,
   setups: [],
   activeSetup: null,
   uiMode: "advanced",
@@ -432,10 +442,12 @@ function read(): Settings {
       restDays: ([0, 2] as const).find((x) => x === (p as { restDays?: unknown }).restDays) ?? 1,
       privateMode: (p as { privateMode?: unknown }).privateMode === true,
       textAlign: (["center", "end", "justify"] as const).find((x) => x === (p as { textAlign?: unknown }).textAlign) ?? "start",
-      readerFont: (["literata", "serif", "sans", "mono"] as const).find((x) => x === (p as { readerFont?: unknown }).readerFont) ?? "reading",
+      readerFont: (["literata", "readable", "serif", "sans", "mono"] as const).find((x) => x === (p as { readerFont?: unknown }).readerFont) ?? "reading",
       lineSpacing: Object.values(LINE_SPACINGS).find((x) => x === (p as { lineSpacing?: unknown }).lineSpacing) ?? LINE_SPACINGS.normal,
       paraSpacing: PARA_SPACINGS.find((x) => x === (p as { paraSpacing?: unknown }).paraSpacing) ?? 1,
       textContrast: (["soft", "strong"] as const).find((x) => x === (p as { textContrast?: unknown }).textContrast) ?? "normal",
+      letterSpacing: cleanLetterSpacing((p as { letterSpacing?: unknown }).letterSpacing),
+      wordSpacing: cleanWordSpacing((p as { wordSpacing?: unknown }).wordSpacing),
       setups: Array.isArray(p.setups)
         ? p.setups.filter((x): x is Setup => !!x && typeof x.name === "string" && Array.isArray(x.versions)).slice(0, 30)
         : [],
@@ -493,8 +505,8 @@ export function getSettings(): Settings {
   return snapshot();
 }
 
-/** Settings that follow you to other devices with sync (sizes and layout stay per device). */
-export const SYNCED_SETTINGS = ["versions", "setups", "activeSetup", "palette", "versionColors", "langColors", "redLetter", "levelMarks", "highlightColor", "highlightExtra", "theme", "xrefOthers", "xrefOtherSide", "ttsMix", "ttsMixOrder", "ttsRecorded", "myScriptures", "addonsOff", "addonsOn", "bibleCanon", "streakView"] as const;
+/** Settings that follow you to other devices with sync (sizes and layout stay per device; letter and word spacing follow, as an access need). */
+export const SYNCED_SETTINGS = ["versions", "setups", "activeSetup", "palette", "versionColors", "langColors", "redLetter", "levelMarks", "highlightColor", "highlightExtra", "theme", "xrefOthers", "xrefOtherSide", "ttsMix", "ttsMixOrder", "ttsRecorded", "myScriptures", "addonsOff", "addonsOn", "letterSpacing", "wordSpacing", "bibleCanon", "streakView"] as const;
 
 /** A saved or synced "Which Bible do you read?" (anything unknown: "any"). */
 export const cleanCanon = (x: unknown): Canon => (isCanon(x) ? x : "any");

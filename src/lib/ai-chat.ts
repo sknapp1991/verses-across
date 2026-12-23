@@ -22,7 +22,8 @@ import { SITE_SIDE } from "./site";
 import { cleanChoice, cleanOff, effectiveOff, showingLabel } from "./my-scriptures";
 import { describeChanges } from "./helper/setup";
 import { isHelperAction, MAX_QUESTION, parseEvents, type HelperAction } from "./helper/protocol";
-import { careLevel } from "./helper/care";
+import { answerHasCrisisLine, careLevel } from "./helper/care";
+
 import { isWide, movesScreen, performAction } from "./helper-actions";
 
 /** `state`/`picked`: how the reader answered a card (a tapped choice, Save, Apply, Not now); kept with the conversation. */
@@ -381,9 +382,10 @@ export async function sendAi(question: string) {
         for (const e of events) {
           if (e.t === "text") {
             text += e.d;
-            // the model gave the crisis line (another language, or words the check missed): show the card too. 988 only
-            // appears in the risk rule; the gentler "distress" line names findahelpline.com and gets no card (care.ts)
-            update(/\b988\b/.test(text) ? { text, status: undefined, care: true } : { text, status: undefined });
+            // the model gave a crisis line (another language, or words the check missed): show the card too. These
+            // numbers only appear in the risk rule's answers; the gentler "distress" line names findahelpline.com and
+            // gets no card (care.ts)
+            update(answerHasCrisisLine(text) ? { text, status: undefined, care: true } : { text, status: undefined });
           } else if (e.t === "status") update({ status: e.d });
           else if (e.t === "care") update({ care: true }, true);
           else if (e.t === "reset") {

@@ -8,6 +8,7 @@
  * on every later step.
  */
 import { booksOfWork, catalog, chapterTitle, DEFAULT_VERSIONS, findBook, getVersion, sideOfWork, versionsForWork, type BookRef } from "../catalog";
+import { AUTHENTICITY_LABEL, authenticityLineForAI, workAuthenticity } from "../authenticity";
 import { findRefs } from "../refs";
 import { getLanguage } from "../languages";
 import { normalizeWord, RAW_WORD, shardFile, type SearchMeta, type SearchShard } from "../search-text";
@@ -153,6 +154,8 @@ export async function getPassage(input: ToolInput<"get_passage">, ctx: ToolCtx):
       .join(" ");
     lines.push(`${abbr(id)} (${getLanguage(getVersion(id)?.language ?? "en").name}): ${text ? cut(text, budget) : "(no such verses)"}`);
   }
+  const disputed = authenticityLineForAI(ref.work, ids.slice(0, 3), ref.book);
+  if (disputed) lines.push(`(${disputed} Say so briefly when you quote or discuss it.)`);
   return { text: lines.join("\n"), status: `Reading ${refLabel(ref)}…` };
 }
 
@@ -262,11 +265,12 @@ export function catalogLookup(input: ToolInput<"catalog_lookup">): ToolOutcome {
   for (const w of WORKS)
     if (w.id === q || has(w.name)) {
       const vs = versionsForWork(w.id);
-      out.push(`Work: ${w.name} (${w.id}), ${booksOfWork(w.id).length} books; versions: ${vs.slice(0, 10).map((v) => `${v.abbr}=${v.id} (${getLanguage(v.language).name})`).join(", ")}${vs.length > 10 ? ` and ${vs.length - 10} more` : ""}`);
+      const disputed = workAuthenticity(w.id);
+      out.push(`Work: ${w.name} (${w.id}), ${booksOfWork(w.id).length} books; versions: ${vs.slice(0, 10).map((v) => `${v.abbr}=${v.id} (${getLanguage(v.language).name})`).join(", ")}${vs.length > 10 ? ` and ${vs.length - 10} more` : ""}${disputed ? `; ${AUTHENTICITY_LABEL}: ${disputed.note}` : ""}`);
     }
   for (const v of catalog.versions)
     if (onThisSite(v.work) && (lc(v.abbr) === q || v.id === q || has(v.name) || lc(getLanguage(v.language).name) === q))
-      out.push(`Version: ${v.abbr} (${v.id}), ${getLanguage(v.language).name}, ${cut(v.name, 70)}; work ${v.work}`);
+      out.push(`Version: ${v.abbr} (${v.id}), ${getLanguage(v.language).name}, ${cut(v.name, 70)}; work ${v.work}${v.authenticity === "disputed" && v.authenticityNote ? `; ${AUTHENTICITY_LABEL}: ${v.authenticityNote}` : ""}`);
   for (const w of WORKS)
     for (const b of booksOfWork(w.id)) if (lc(b.name) === q || (q.length > 3 && has(b.name))) out.push(`Book: ${b.name} (work ${w.id}, book ${b.id}), ${b.chapters} chapters`);
   for (const t of themes as ThemeRow[]) if ((t.side ?? "scriptures") === SITE_SIDE && (has(t.name) || has(t.group))) out.push(`Theme: ${t.name} → /themes/${t.id}`);

@@ -3,6 +3,14 @@ import { z } from "zod";
 /** Lowercase slug used for work/version/book ids (safe for URLs and file paths). */
 export const idSchema = z.string().regex(/^[a-z0-9][a-z0-9-]*$/);
 
+/**
+ * "Authenticity disputed" (src/lib/authenticity.ts): only for a text whose provenance as a document is in doubt (a
+ * forgery, an interpolation, a text of unclear origin), never for a faith's scripture over traditional authorship. The
+ * note says why in a sentence or two, plain and neutral; the reader, the book pages, the library and Ask AI show it.
+ */
+export const authenticitySchema = z.literal("disputed");
+export const authenticityNoteSchema = z.string().min(20).max(300);
+
 export const versionSchema = z.object({
   id: idSchema,
   work: idSchema,
@@ -23,6 +31,9 @@ export const versionSchema = z.object({
   /** true = copyrighted text used under a commercial licence (none yet). */
   licensed: z.boolean(),
   versification: z.string().min(1),
+  /** This version's own text is of doubtful provenance (Ignatius's longer letters): see authenticitySchema. */
+  authenticity: authenticitySchema.optional(),
+  authenticityNote: authenticityNoteSchema.optional(),
   /**
    * A gap filler (roadmap row AX): our own labelled AI translation of books that version `of` lacks (e.g. the
    * Deuterocanon in Reina-Valera 1909), in that version's language and style. Never mixed into `of`'s own text: the
@@ -110,7 +121,18 @@ export const religionSchema = z.object({
 
 export const catalogSchema = z.object({
   $comment: z.string().optional(),
-  works: z.array(z.object({ id: idSchema, name: z.string(), versification: z.string() })),
+  works: z.array(
+    z.object({
+      id: idSchema,
+      name: z.string(),
+      versification: z.string(),
+      /** The whole work is of doubtful provenance (the Yezidi books): see authenticitySchema. */
+      authenticity: authenticitySchema.optional(),
+      authenticityNote: authenticityNoteSchema.optional(),
+      /** Only these books carry the label (the Yezidi books, not the hymns printed with them); absent = every book. */
+      authenticityBooks: z.array(idSchema).min(1).optional(),
+    }),
+  ),
   versions: z.array(versionSchema),
   religions: z.array(religionSchema),
 });

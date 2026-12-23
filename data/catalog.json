@@ -207,7 +207,7 @@
     {"id": "heaven-and-hell", "name": "Heaven and Hell", "versification": "heaven-and-hell"},
     {"id": "holy-piby", "name": "The Holy Piby", "versification": "holy-piby"}
 ,
-    {"id": "yezidi-books", "name": "The Yezidi Sacred Books (al-Jilwah and Mashaf Res)", "versification": "yezidi-books"},
+    {"id": "yezidi-books", "name": "The Yezidi Sacred Books (al-Jilwah and Mashaf Res)", "versification": "yezidi-books", "authenticity": "disputed", "authenticityBooks": ["al-jilwah", "mashaf-res"], "authenticityNote": "Al-Jilwah and Mashaf Res came to light in Arabic in the late 19th century. Many scholars think they were written down then, possibly by outsiders, though they draw on Yezidi lore. Yezidi religious tradition is above all oral, in hymns (qewls) in Kurmanji."},
     {"id": "kogoshui", "name": "Kogoshui (Gleanings from Ancient Stories)", "versification": "kogoshui"},
     {"id": "tarjuman-al-ashwaq", "name": "Tarjuman al-Ashwaq (The Interpreter of Desires)", "versification": "tarjuman-al-ashwaq"}
   ],
@@ -3505,6 +3505,8 @@
       "translator": "Alexander Roberts and James Donaldson",
       "license": "Public Domain",
       "licenseNote": "The seven letters of Ignatius only, in the longer (later, expanded) Greek form that the volume prints beside the shorter one; same chapters as the shorter form, verse = paragraph. Footnotes left out.",
+      "authenticity": "disputed",
+      "authenticityNote": "Scholars widely regard this longer form as a later reworking, probably of the late 4th century, that expands the shorter letters of Ignatius with added passages. The shorter form, the other version here, is the one most scholars read as his.",
       "attribution": "The Epistles of Ignatius (longer form), in The Writings of the Apostolic Fathers, translated by Alexander Roberts, James Donaldson and F. Crombie (Ante-Nicene Christian Library, vol. 1; Edinburgh: T. & T. Clark, 1867), public domain; Project Gutenberg #77576.",
       "sourceUrl": "https://www.gutenberg.org/ebooks/77576",
       "licensed": false,

@@ -31,6 +31,7 @@ import {
   ZOOM_MIN,
 } from "@/lib/settings";
 import type { Version } from "@/lib/schema";
+import { LETTER_SPACINGS, SPACING_NAMES, WORD_SPACINGS } from "@/lib/text-spacing";
 import { CheckIcon, CloseIcon, ColumnsIcon, GripIcon, MoonIcon, PaletteIcon, PencilIcon, RowsIcon, SunIcon, WidthIcon } from "./icons";
 import { useReaderState } from "./use-reader-state";
 import { AdvancedAsk, AdvancedTag } from "./advanced-ask";
@@ -508,6 +509,8 @@ function SavedSetupsFull() {
       lineSpacing: LINE_SPACINGS.normal,
       paraSpacing: 1,
       textContrast: "normal",
+      letterSpacing: 0,
+      wordSpacing: 0,
       textAlign: "start",
       activeSetup: null,
     });
@@ -943,6 +946,7 @@ export function AlignButton() {
 const FONTS: { id: ReaderFont; label: string }[] = [
   { id: "reading", label: "Default" },
   { id: "literata", label: "Literata" },
+  { id: "readable", label: "Readable" },
   { id: "serif", label: "Serif" },
   { id: "sans", label: "Sans" },
   { id: "mono", label: "Mono" },
@@ -1003,7 +1007,9 @@ export function TypographyControls() {
         onPick={(id) => updateSettings({ readerFont: id })}
         render={(it) => (
           <>
-            <span aria-hidden className="text-lg leading-none text-ink" style={{ fontFamily: READER_FONTS[it.id] }}>
+            {/* (Readable's sample is drawn in its own face only once picked, so the font file is fetched only then;
+                until then the plain sans stands in, which it resembles) */}
+            <span aria-hidden className="text-lg leading-none text-ink" style={{ fontFamily: it.id === "readable" && readerFont !== "readable" ? READER_FONTS.sans : READER_FONTS[it.id] }}>
               Aa
             </span>
             {it.label}
@@ -1026,6 +1032,24 @@ export function TypographyControls() {
         </div>
       </div>
       <Choices label="Text contrast" items={CONTRASTS} value={textContrast} onPick={(id) => updateSettings({ textContrast: id })} />
+    </>
+  );
+}
+
+/**
+ * Letter and word spacing (Dec 22, docs/psychology-for-people-and-ai.md rec. 10; text-spacing.ts): four steps each, off by
+ * default, up to WCAG 1.4.12's values and a little past. In Settings > Reading (both modes); synced.
+ */
+export function TextSpacingControls() {
+  const { letterSpacing, wordSpacing } = useSettings();
+  const steps = (list: readonly number[]) => list.map((id, i) => ({ id, label: SPACING_NAMES[i] }));
+  return (
+    <>
+      <Choices label="Letter spacing" items={steps(LETTER_SPACINGS)} value={letterSpacing} onPick={(id) => updateSettings({ letterSpacing: id })} />
+      <Choices label="Word spacing" items={steps(WORD_SPACINGS)} value={wordSpacing} onPick={(id) => updateSettings({ wordSpacing: id })} />
+      {(letterSpacing > 0 || wordSpacing > 0) && (
+        <p className="-mt-1 text-xs text-muted">Letter spacing is only for scripts whose letters stand apart (Latin, Greek, Cyrillic, Hebrew and others); Arabic, Hindi, Punjabi and other joined scripts get word spacing only.</p>
+      )}
     </>
   );
 }

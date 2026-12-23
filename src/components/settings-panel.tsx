@@ -32,6 +32,7 @@ import {
   PrivacyControl,
   SavedSetups,
   Switch,
+  TextSpacingControls,
   TypographyControls,
   VersionChooser,
   ViewToggle,
@@ -189,6 +190,8 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
         </Row>
         <ColoursControl />
         <TypographyControls />
+        {/* letter and word spacing (Dec 22, rec. 10): here only, not in the Aa sheet, to keep that short on phones */}
+        <TextSpacingControls />
         <RedLetterToggle />
         <ChapterSwipeControl />
         {/* Phones, Verses Across: the tab bar at the bottom (bottom-tabs.tsx); on by default */}

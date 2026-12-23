@@ -4,3 +4,5 @@
 /sw.js
   Cache-Control: no-cache
   Service-Worker-Allowed: /
+/fonts/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=31536000

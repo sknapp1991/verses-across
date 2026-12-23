@@ -12,7 +12,7 @@ export const PUBLIC_LAB_PAGES = [
   { href: "/word-journeys", title: "Word journeys", note: "Follow one Hebrew or Greek word through the whole Bible: every place it appears." },
   { href: "/aleph-alpha-alif", title: "Letters as numbers", note: "Hebrew, Greek and Arabic letters as numbers: strands, circles, a score and puzzles, and the Bible verses as tones." },
   { href: "/echoes", title: "Echoes", note: "Where later texts quote or retell earlier ones, and a map of the Bible's books by verses closest in meaning." },
-  { href: "/speed-reader", title: "Speed reader", note: "One word at a time, at the pace you choose, from slow to very fast." },
+  { href: "/speed-reader", title: "Speed reader", note: "One word at a time, at the pace you choose. Best for reviewing a passage you know." },
 ] as const;
 
 /**

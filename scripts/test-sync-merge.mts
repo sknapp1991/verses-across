@@ -3,6 +3,7 @@
 // Run: npx tsx scripts/test-sync-merge.mts
 import { mergeEntries, noteTime, resolveByOwnTime, restoreDropped, TOMBSTONE_DAYS, withoutUnsentEmpty, withUnknownAreas, type Entries } from "../src/lib/sync-merge";
 import { migrateOff } from "../src/lib/my-scriptures";
+import { cleanLetterSpacing, cleanWordSpacing, LETTER_SPACINGS, SPACING_KEYS, SPACING_OFF_JSON, WORD_SPACINGS } from "../src/lib/text-spacing";
 let pass = 0, fail = 0;
 const check = (name: string, got: unknown, want: unknown) => {
   const g = JSON.stringify(got), w = JSON.stringify(want);
@@ -142,6 +143,45 @@ check("an older plain note has no time", noteTime(JSON.stringify("plain")), 0);
   check("restoreDropped: an empty record is not put back", e.addonsOn.v, null);
   check("an unsent empty record is not sent", withoutUnsentEmpty({ addonsOn: "[]", a: "1" }, {}, ["addonsOn"]), { a: "1" });
   check("a synced record cleared on purpose is sent", withoutUnsentEmpty({ addonsOn: "[]" }, { addonsOn: { at: 1, v: '["x"]' } }, ["addonsOn"]), { addonsOn: "[]" });
+}
+
+/* (Dec 22) letter and word spacing (settings, text-spacing.ts): cleaned when read, never sent while off, and put back
+   after an older client that doesn't know them marks them removed. Same steps sync.ts mergeArea takes. */
+{
+  check("spacing: a step is kept", [cleanLetterSpacing(0.08), cleanWordSpacing(0.16)], [0.08, 0.16]);
+  check("spacing: anything else is off", [cleanLetterSpacing(0.5), cleanLetterSpacing("0.08"), cleanWordSpacing(null), cleanWordSpacing(-1)], [0, 0, 0, 0]);
+  check("spacing: the steps start at off", [LETTER_SPACINGS[0], WORD_SPACINGS[0]], [0, 0]);
+  check("spacing: up to WCAG 1.4.12's values", [Math.max(...LETTER_SPACINGS) >= 0.12, Math.max(...WORD_SPACINGS) >= 0.16], [true, true]);
+  type Dev = { s: Record<string, unknown>; known: Entries; keys: string[]; isNew: boolean; changedAt: number };
+  const NEW_KEYS = ["letterSpacing", "wordSpacing", "fontSize"], OLD_KEYS = ["fontSize"];
+  let server: Entries | null = null;
+  const sync = (d: Dev) => {
+    let now: Record<string, string> = {};
+    for (const k of d.keys) now[k] = JSON.stringify(d.s[k]);
+    if (d.isNew) now = withoutUnsentEmpty(now, d.known, SPACING_KEYS, SPACING_OFF_JSON);
+    const joining = server !== null && !Object.keys(d.known).length;
+    const merged = mergeEntries(now, server, d.known, { stamp: joining ? 0 : d.changedAt });
+    if (d.isNew) restoreDropped(merged, now, SPACING_KEYS, SPACING_OFF_JSON);
+    for (const k of d.keys) if (merged[k]?.v != null && merged[k].v !== now[k]) d.s[k] = k === "letterSpacing" ? cleanLetterSpacing(JSON.parse(merged[k].v!)) : k === "wordSpacing" ? cleanWordSpacing(JSON.parse(merged[k].v!)) : JSON.parse(merged[k].v!);
+    server = merged; d.known = merged;
+  };
+  const A: Dev = { s: { letterSpacing: 0, wordSpacing: 0, fontSize: 1 }, known: {}, keys: NEW_KEYS, isNew: true, changedAt: 1 };
+  const B: Dev = { s: { fontSize: 1 }, known: {}, keys: OLD_KEYS, isNew: false, changedAt: 1 };
+  const C: Dev = { s: { letterSpacing: 0, wordSpacing: 0, fontSize: 1 }, known: {}, keys: NEW_KEYS, isNew: true, changedAt: 1 };
+  sync(A);
+  check("spacing: left off, it isn't sent", ["letterSpacing" in server!, "wordSpacing" in server!], [false, false]);
+  A.s.letterSpacing = 0.08; A.s.wordSpacing = 0.16; A.changedAt = 10; sync(A);
+  sync(B); B.s.fontSize = 2; B.changedAt = 20; sync(B);
+  check("spacing: the older client marks it removed", server!.letterSpacing.v, null);
+  sync(A); sync(A);
+  check("spacing: the server holds it again", [JSON.parse(server!.letterSpacing.v!), JSON.parse(server!.wordSpacing.v!)], [0.08, 0.16]);
+  sync(C);
+  check("spacing: a joining device takes it", [C.s.letterSpacing, C.s.wordSpacing], [0.08, 0.16]);
+  check("spacing: B's own change still arrives", C.s.fontSize, 2);
+  // turned off on purpose later: that reaches C, and nothing puts it back
+  A.s.letterSpacing = 0; A.changedAt = 40; sync(A); sync(B); sync(A); sync(C);
+  check("spacing: turning it off reaches C", C.s.letterSpacing, 0);
+  check("spacing: word spacing is untouched", C.s.wordSpacing, 0.16);
 }
 
 console.log(`${pass} passed, ${fail} failed`);

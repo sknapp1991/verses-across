@@ -33,6 +33,7 @@ import { LevelLegend, useLevelMarks } from "./reading-levels";
 import { RedLetterCtx, useRedLetter, VerseWords } from "./red-letter";
 import { DiffMark } from "./diff-mark";
 import { StudiedBox } from "./studied-box";
+import { ChapterReflection } from "./chapter-reflection";
 import { PlanNextButton, PlanWalkBar } from "./plan-walk-bar";
 import { FloatingNav } from "./floating-nav";
 import { TapModesButton } from "./tap-modes";
@@ -57,6 +58,8 @@ import { FROM_HOME } from "./page-chrome";
 import { ShowNotesButton, VersionNote } from "./version-note";
 import { directoryHref } from "@/lib/directory";
 import { StudyPathBar } from "./study-path-bar";
+import { AuthenticityLabel } from "./authenticity-label";
+import { authenticityNotes } from "@/lib/authenticity";
 
 /** `shown`: the version whose text is in the column (the AI gap filler where it stands in for a missing book). */
 type Col = { version: Version; entry: ChapterEntry; retry: () => void; book: string; shown: Version };
@@ -677,6 +680,9 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
     "--reader-align": settings.textAlign,
     "--reader-font": READER_FONTS[settings.readerFont],
     "--reader-leading": settings.lineSpacing,
+    // (letter and word spacing, Dec 22: text-spacing.ts; off unless turned up)
+    ...(settings.letterSpacing ? { "--reader-tracking": `${settings.letterSpacing}em` } : {}),
+    ...(settings.wordSpacing ? { "--reader-wordsp": `${settings.wordSpacing}em` } : {}),
     // (× --simple-room: a little more room in Simple mode, set by globals.css from html[data-mode] before the first paint)
     "--verse-pad": `calc(${(0.625 * settings.paraSpacing).toFixed(3)}rem * var(--simple-room, 1))`,
     "--verse-pad-s": `calc(${(0.75 * settings.paraSpacing).toFixed(3)}rem * var(--simple-room, 1))`,
@@ -737,6 +743,8 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
 
       <div ref={chapterEnd} className={column ? "sticky left-0 w-[100cqw]" : ""}>
         {allLoaded && <StudiedBox bookRef={ref} title={title} />}
+        {/* an optional reflection: one gentle question and a private note (Dec 22, chapter-reflection.tsx) */}
+        {allLoaded && <ChapterReflection key={chapterId} bookRef={ref} title={title} />}
         {/* the one-time "choose your colours" card may show once this end of the chapter is in view (never mid-chapter) */}
         {allLoaded && <ColoursNewsAtChapterEnd key={chapterId} />}
         {/* the end of a Library book: books like it */}
@@ -886,6 +894,14 @@ function ChapterHeader({
         {subtitle && <p className="mt-0.5 font-serif text-base text-muted pland:mt-0 md:text-lg">{subtitle}</p>}
         {!preview && WORK_NOTES[bookRef.work] && (
           <p className="mt-1 max-w-prose text-xs italic text-muted pland:hidden">{WORK_NOTES[bookRef.work]}</p>
+        )}
+        {/* "Authenticity disputed" for the work or a version on screen (lib/authenticity.ts); a later column's note is Advanced only */}
+        {!preview && (
+          <AuthenticityLabel
+            notes={authenticityNotes(bookRef.work, versions.slice(0, 1), bookRef.book)}
+            advOnly={authenticityNotes(bookRef.work, versions, bookRef.book).filter((n) => n.version && n.version !== versions[0])}
+            className="mt-1 pland:hidden"
+          />
         )}
         {/* The versions being read: tap to add, remove or reorder them (the sheet opens at that section). */}
         {!preview && !titleOnly && (

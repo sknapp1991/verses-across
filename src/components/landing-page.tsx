@@ -28,6 +28,8 @@ import {
 import { loadOfflineIndex, themeLinksFor, type ThemeLink } from "@/lib/landing-server";
 import { jsonLdHtml, pageMetadata, SITE_IMAGE } from "@/lib/page-meta";
 import { ogImagePath } from "@/lib/seo-shared";
+import { versionAuthenticity, workAuthenticity } from "@/lib/authenticity";
+import { AuthenticityLabel } from "./authenticity-label";
 import { SITE_NAME, SITE_ORIGIN, SITE_SIDE } from "@/lib/site";
 import type { Version } from "@/lib/schema";
 import { BackLink, PageChrome } from "./page-chrome";
@@ -151,10 +153,17 @@ function Versions({ versions, counts, of }: { versions: readonly Version[]; coun
             </a>
           </p>
           {/* (not licenseNote: some hold notes for us, not readers. The same credits as the reader's "Sources & credits".) */}
+          <VersionAuthenticity id={v.id} />
         </li>
       ))}
     </ul>
   );
+}
+
+/** A disputed version's label under its credits (lib/authenticity.ts), its note without the abbreviation it sits under. */
+function VersionAuthenticity({ id }: { id: string }) {
+  const n = versionAuthenticity(id);
+  return n ? <AuthenticityLabel notes={[{ work: n.work, note: n.note }]} className="mt-1" /> : null;
 }
 
 function Themes({ list, name }: { list: ThemeLink[]; name: string }) {
@@ -230,6 +239,11 @@ export async function LandingPage({ l }: { l: Page }) {
             )}
           </nav>
           <h1 className="font-serif text-3xl font-semibold text-ink">{name}</h1>
+          {/* the whole work's "Authenticity disputed" (a version's is under its credits below) */}
+          {/* (a book's page only when the label covers that book: the Yezidi hymns don't carry it) */}
+          {workAuthenticity(l.work, l.kind === "book" ? l.book.id : undefined) && (
+            <AuthenticityLabel notes={[workAuthenticity(l.work, l.kind === "book" ? l.book.id : undefined)!]} />
+          )}
           <p>{landingIntro(l, versions, SITE_NAME, known)}</p>
           {landingNotes(l).map((n) => (
             <p key={n} className="text-sm">

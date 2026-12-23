@@ -22,6 +22,7 @@ import { useSyncExternalStore } from "react";
 import { getActivity, getOtherActivity, getOwnActivity, setOtherActivity, type Activity } from "./activity";
 import { noteRepair, studyDaysOf } from "./streak-care";
 import { isStreakView } from "./streak-view";
+import { cleanLetterSpacing, cleanWordSpacing, SPACING_KEYS, SPACING_OFF_JSON } from "./text-spacing";
 import { getGoals, setGoals, type Goal } from "./goals";
 import { getStartedPlans, setStartedPlans } from "./plans";
 import { deriveKeys, newCode, normalizeCode, open, seal, type CodeKeys } from "./secret-code";
@@ -262,8 +263,12 @@ function markTime(v: string): number | undefined {
 }
 
 function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries {
-  // settings' addonsOn: an empty record never synced is a default, not sent (sync-merge.ts withoutUnsentEmpty)
-  const now = area === "settings" ? withoutUnsentEmpty(localValues(area), known, ["addonsOn"]) : localValues(area);
+  // settings' addonsOn: an empty record never synced is a default, not sent (sync-merge.ts withoutUnsentEmpty); the same
+  // for letter and word spacing left off (Dec 22), which older clients don't know either
+  const now =
+    area === "settings"
+      ? withoutUnsentEmpty(withoutUnsentEmpty(localValues(area), known, ["addonsOn"]), known, SPACING_KEYS, SPACING_OFF_JSON)
+      : localValues(area);
   // A device joining an existing code: its settings (mostly defaults) shouldn't override the synced ones.
   const joining = area === "settings" && remote !== null && !Object.keys(known).length;
   const stamp = joining ? 0 : stampOf(area);
@@ -287,8 +292,12 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
     }
   // the private lab's learning-path notes carry their own time: the later-written note wins, not the later sync
   if (area === "lab") resolveByOwnTime(merged, now, remote, (k) => k.startsWith("lp:n:"), noteTime);
-  // an older client drops the opt-in record (addonsOn) it doesn't know: put this device's back (sync-merge.ts restoreDropped)
-  if (area === "settings") restoreDropped(merged, now, ["addonsOn"]);
+  // an older client drops the keys it doesn't know (the opt-in record addonsOn, letter and word spacing): put this device's
+  // back (sync-merge.ts restoreDropped)
+  if (area === "settings") {
+    restoreDropped(merged, now, ["addonsOn"]);
+    restoreDropped(merged, now, SPACING_KEYS, SPACING_OFF_JSON);
+  }
 
   const changed = Object.keys(merged).some((k) => (merged[k].v ?? undefined) !== now[k]);
   if (changed) {
@@ -382,6 +391,9 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
       if ("bibleCanon" in patch) patch.bibleCanon = cleanCanon(patch.bibleCanon);
       // (Dec 22) the streak setting from another device: anything unknown reads as never chosen
       if ("streakView" in patch) patch.streakView = isStreakView(patch.streakView) ? patch.streakView : null;
+      // (Dec 22) letter and word spacing from another device: only the steps offered, anything else is off
+      if ("letterSpacing" in patch) patch.letterSpacing = cleanLetterSpacing(patch.letterSpacing);
+      if ("wordSpacing" in patch) patch.wordSpacing = cleanWordSpacing(patch.wordSpacing);
       if (Object.keys(patch).length) updateSettings(patch as Partial<Settings>, true);
     }
   }

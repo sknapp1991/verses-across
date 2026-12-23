@@ -26,6 +26,7 @@ import { ASK_SYSTEM as ASK_SCRIPTURES, ASK_SYSTEM_LIBRARY } from "@/lib/ai";
 import { SITE_ORIGIN, SITE_SIDE } from "@/lib/site";
 import { encodeEvent, type HelperEvent } from "@/lib/helper/protocol";
 import { HELPER_SYSTEM, pageContextText } from "@/lib/helper/prompt";
+import { fallbackAuthenticityLines } from "@/lib/authenticity";
 import { CARE_RULES, careLevel } from "@/lib/helper/care";
 import { FALLBACK_HONESTY_RULES, referenceNotesBlock } from "@/lib/helper/honesty";
 import { checkInput, HELPER_TOOLS, MAX_QUESTION, MAX_VERSE_BLOCK, trimHistory, type Turn } from "@/lib/helper/tools";
@@ -358,7 +359,7 @@ async function pipeText(stream: ReadableStream<Uint8Array> | null, emit: (e: Hel
  * so these answers are grounded in the same entries Claude's reference_lookup returns. After the care rules, before
  * the passage.
  */
-function fallbackSystem(context: Body["context"], deep: boolean, notes = ""): string {
+function fallbackSystem(context: Body["context"], deep: boolean, notes = "", page?: Body["page"]): string {
   const sys = [
     deep
       ? ASK_SYSTEM.replace(
@@ -387,6 +388,8 @@ function fallbackSystem(context: Body["context"], deep: boolean, notes = ""): st
     sys.push(
       "",
       `The reader currently has ${context.reference} (${context.work}) open, in these versions: ${context.versions.map((v) => `${v.abbr} (${v.language}, ${v.name})`).join("; ")}.`,
+      // "Authenticity disputed" from the page context's ids (context.work is the display name), lib/authenticity.ts
+      ...fallbackAuthenticityLines(page),
       library ? "The chapter on their screen (paragraph number, then each version's text):" : "The passage on their screen (verse number, then each version's text):",
       context.passage,
     );
@@ -571,7 +574,8 @@ export async function POST(request: Request) {
   // the helpline card (care.ts): the reader's new question or their last few messages (an answer to "are you thinking
   // about ending your life?" is often just "yes"), whichever model answers
   const care = !plainMode && [b.question ?? "", ...(b.history ?? []).filter((t) => t.role === "user").slice(-3).map((t) => t.text)].some((t) => careLevel(t) === 2);
-  const fbSystem = plainMode ? ASK_SYSTEM : fallbackSystem(b.context, deep);
+  // plain mode (name cards) is public too: the same care rules, so a stranger's free text is met well (no card: plain text)
+  const fbSystem = plainMode ? `${ASK_SYSTEM}\n\n${CARE_RULES}` : fallbackSystem(b.context, deep, "", b.page);
   // The fallbacks' prompt with our entries for the names in the question (two small static reads), built only when a
   // fallback actually answers, once per request. None when the reader may be in distress (any of their recent words
   // called for the card): then the answer is about them, not the study.
@@ -582,7 +586,7 @@ export async function POST(request: Request) {
         ? Promise.resolve(fbSystem)
         : referenceNotes(b.question ?? "", readAsset)
             .catch(() => "")
-            .then((notes) => (notes ? fallbackSystem(b.context, deep, notes) : fbSystem)));
+            .then((notes) => (notes ? fallbackSystem(b.context, deep, notes, b.page) : fbSystem)));
   // Claude only for the helper itself (name cards use the free services, review M3), only when the rate limiter
   // answered, and only under the day's cap (counted only when Claude would be asked).
   const useClaude = order.includes("claude") && !plainMode && limiterOk && (await claudeAllowedToday());

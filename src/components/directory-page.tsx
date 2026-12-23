@@ -9,6 +9,7 @@ import { directory, directoryBookCount, DIRECTORY_NAME, DIRECTORY_PATH, type Dir
 import { jsonLdHtml, pageMetadata } from "@/lib/page-meta";
 import { SITE_NAME, SITE_ORIGIN, SITE_SIDE } from "@/lib/site";
 import { BackLink, PageChrome } from "./page-chrome";
+import { AUTHENTICITY_LABEL, workAuthenticity } from "@/lib/authenticity";
 
 const LIB = SITE_SIDE === "library";
 const TRADITIONS = directory();
@@ -35,6 +36,8 @@ function Shelf({ s, heading, inSection = false }: { s: DirShelf; heading: boolea
             <Link href={b.href} className="text-accent underline-offset-2 hover:underline">
               {b.name}
             </Link>
+            {/* (the reason is on the book's page, which the link opens) */}
+            {workAuthenticity(b.work, b.book) && <span className="ml-1.5 text-xs text-faint">({AUTHENTICITY_LABEL.toLowerCase()})</span>}
           </li>
         ))}
       </ul>

@@ -1303,3 +1303,9 @@ from the share-alike sources below.
 - **Estimated levels** (other words and other languages) — from word frequencies in wordfreq
   (https://github.com/rspeer/wordfreq, Robyn Speer), CC BY-SA 4.0.
 - **Archaic English forms and older meanings** — written for Verses Across.
+
+## Fonts
+
+- **Atkinson Hyperlegible** (the "Readable" font in Settings > Reading) — © 2020 Braille Institute of America, Inc.,
+  SIL Open Font License 1.1. Self-hosted in `public/fonts/atkinson-hyperlegible/` (WOFF2 files as served by Google
+  Fonts, Latin and Latin Extended, regular, bold and italics), with the licence beside them (`OFL.txt`). Unmodified.

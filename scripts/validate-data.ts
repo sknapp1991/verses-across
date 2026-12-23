@@ -25,6 +25,24 @@ async function main() {
     if (v.licensed) errors.push(`version ${v.id}: licensed versions are not allowed yet`);
   }
 
+  // "Authenticity disputed" (src/lib/authenticity.ts): the label and its note come together, the note is one or two
+  // plain sentences (the schema caps it at 300 characters), and a version isn't labelled again when its work already is.
+  const disputedWorks = new Set<string>();
+  for (const w of catalog.works) {
+    if (!!w.authenticity !== !!w.authenticityNote) errors.push(`work ${w.id}: authenticity and authenticityNote go together`);
+    if (w.authenticity) disputedWorks.add(w.id);
+    if (w.authenticityBooks && !w.authenticity) errors.push(`work ${w.id}: authenticityBooks without authenticity`);
+    for (const b of w.authenticityBooks ?? [])
+      if (!catalog.religions.some((r) => r.collections.some((c) => c.items.some((it) => it.work === w.id && it.id === b))))
+        errors.push(`work ${w.id}: authenticityBooks names ${b}, not one of its books`);
+  }
+  for (const v of catalog.versions) {
+    if (!!v.authenticity !== !!v.authenticityNote) errors.push(`version ${v.id}: authenticity and authenticityNote go together`);
+    if (v.authenticity && disputedWorks.has(v.work)) errors.push(`version ${v.id}: its work ${v.work} is already labelled authenticity disputed`);
+  }
+  for (const n of [...catalog.works, ...catalog.versions].map((x) => x.authenticityNote).filter((x): x is string => !!x))
+    if (/[\u2013\u2014]|!/.test(n) || !/[.)]$/.test(n)) errors.push(`authenticityNote "${n.slice(0, 40)}…": plain sentences, no dashes or exclamation marks`);
+
   const books = new Map<string, Map<string, number>>(); // work -> book -> chapters
   // Books only some versions have (Apocrypha / Deuterocanon): a version may lack them, or some chapters.
   const optional = new Set<string>();

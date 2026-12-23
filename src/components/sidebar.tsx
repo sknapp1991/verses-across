@@ -33,6 +33,7 @@ import { DIRECTORY_NAME, DIRECTORY_PATH } from "@/lib/directory";
 import { countLine, flatLayer, forgetForBook, hasLayers, layerCount, layerGroups, layerId, layerLabel, layerOf, layerOpen, shownCols, soleBook, type Layer, type LayerOverrides } from "@/lib/library-layers";
 import { useCanonOverrides } from "./bible-canon";
 import { christianityShelves, isBetween } from "@/lib/between";
+import { AUTHENTICITY_LABEL, workAuthenticity } from "@/lib/authenticity";
 
 /** Who wrote (or translated) each work, for the finder: "dante" finds the Divine Comedy, "alcott" Little Women. */
 const AUTHORS = new Map<string, { names: string[]; text: string }>();
@@ -854,9 +855,12 @@ function BookRow({
   const prefix = `studied:${item.work}/${item.id}/`;
   for (const [id, it] of items) if (id.startsWith(prefix)) studied.set(it.chapter, it.createdAt);
   const chapters = item.chapters!;
+  // "Authenticity disputed" (lib/authenticity.ts): a quiet word by the name, its reason behind the (i) with the shelf's note
+  const disputed = item.work ? workAuthenticity(item.work, item.id) : undefined;
+  const note = disputed ? [sub, `${AUTHENTICITY_LABEL}: ${disputed.note}`].filter(Boolean).join(" ") : sub;
   return (
     <div>
-      <InfoRow note={sub} name={item.name}>
+      <InfoRow note={note} name={item.name}>
       <button
         type="button"
         aria-expanded={open}
@@ -870,7 +874,14 @@ function BookRow({
         ) : (
           <ChevronRight width={16} height={16} className="shrink-0 text-faint" />
         )}
-        <span className="min-w-0 flex-1 py-1.5 leading-snug [overflow-wrap:anywhere]">{item.name}</span>
+        <span className="min-w-0 flex-1 py-1.5 leading-snug [overflow-wrap:anywhere]">
+          {item.name}
+          {disputed && (
+            <span className="ml-1.5 whitespace-nowrap text-[11px] font-normal text-faint" title={AUTHENTICITY_LABEL}>
+              · disputed
+            </span>
+          )}
+        </span>
         {studied.size > 0 && (
           <span
             className={`shrink-0 rounded-full px-1.5 text-[11px] font-medium tabular-nums ${
