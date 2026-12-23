@@ -1,6 +1,6 @@
 /*
  * Verses Across service worker: read offline.
- * - Scripture and search files (/texts, /search), app code (/_next/static) and icons: served from the
+ * - Scripture and search files (/texts, /search), reference entries (/ref/*.json), app code (/_next/static) and icons: served from the
  *   cache when there, refreshed in the background (stale-while-revalidate).
  * - Pages: network first; when offline, the last copy of that page (so chapters you've opened, and the
  *   app itself, keep working without a connection).
@@ -31,7 +31,7 @@ self.addEventListener("activate", (event) => {
 });
 
 const isData = (p) =>
-  p.startsWith("/texts/") || p.startsWith("/search/") || p.startsWith("/_next/static/") || /^\/(icon|apple-icon|favicon)/.test(p) || p === "/manifest.webmanifest";
+  p.startsWith("/texts/") || p.startsWith("/search/") || /^\/ref\/.+\.json$/.test(p) || p.startsWith("/_next/static/") || /^\/(icon|apple-icon|favicon)/.test(p) || p === "/manifest.webmanifest";
 
 async function staleWhileRevalidate(event, cacheName = DATA) {
   const req = event.request;

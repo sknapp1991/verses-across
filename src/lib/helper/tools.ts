@@ -4,7 +4,7 @@
  * scripts/test-helper.mts can check every piece.
  *
  * Two kinds of tool:
- *  - server tools (search_texts, get_passage, catalog_lookup) run in the Worker and return text to Claude;
+ *  - server tools (search_texts, get_passage, catalog_lookup, reference_lookup) run in the Worker and return text to Claude;
  *  - client actions (open_passage, open_panel, open_page, propose_study_plan, highlight, ask_choice, propose_settings) are done by the browser:
  *    the Worker checks and resolves them, streams an "action" event, and tells Claude "done" at once, so the
  *    loop never waits on the browser.
@@ -17,7 +17,11 @@ import type { BetaTool } from "@anthropic-ai/sdk/resources/beta/messages/message
 import type { HighlightTarget, PanelName } from "./protocol";
 export { ALLOWED_PAGES, safeInternalPath } from "./paths";
 
-export const SERVER_TOOLS = ["search_texts", "get_passage", "catalog_lookup"] as const;
+// reference_lookup (Dec 22, docs/knowledge-base-plan.md 7.1) is appended last, here and in HELPER_TOOLS, so the
+// earlier tools keep their frozen order (the prompt cache re-warms once)
+export const SERVER_TOOLS = ["search_texts", "get_passage", "catalog_lookup", "reference_lookup"] as const;
+/** reference_lookup's kinds (src/lib/ref.ts RefKind, plus "any"). */
+export const REF_LOOKUP_KINDS = ["person", "place", "deity", "spirit", "creature", "legendary", "group", "any"] as const;
 export const CLIENT_TOOLS = ["open_passage", "open_panel", "open_page", "propose_study_plan", "highlight", "ask_choice", "propose_settings"] as const;
 export type ServerToolName = (typeof SERVER_TOOLS)[number];
 export type ClientToolName = (typeof CLIENT_TOOLS)[number];
@@ -73,6 +77,7 @@ export const INPUTS = {
       .max(31),
   }),
   highlight: z.object({ target: z.enum(HIGHLIGHT_TARGETS as [HighlightTarget, ...HighlightTarget[]]) }),
+  reference_lookup: z.object({ query: shortText(80), kind: z.enum(REF_LOOKUP_KINDS).optional() }),
 } as const;
 
 export type ToolInput<N extends keyof typeof INPUTS> = z.infer<(typeof INPUTS)[N]>;
@@ -248,6 +253,20 @@ export const HELPER_TOOLS: BetaTool[] = [
       "Briefly pulses a button on the reader's screen so they can see where it is. Call this when the reader asks where a button is and showing it helps more than opening it.",
     eager_input_streaming: true,
     input_schema: { type: "object", properties: { target: { type: "string", enum: [...HIGHLIGHT_TARGETS] } }, required: ["target"] },
+  },
+  {
+    name: "reference_lookup",
+    description:
+      "The site's own reference entries for people, gods and other figures, and Bible places: a short summary we wrote, other names, where a place is today and how sure that is, key passages, and the site's pages that link to it (articles, themes, study paths, doorways), with the entry's page (/ref/<slug>). Call it before telling a reader who someone was, what a place is or where it is today, and answer from it. Any spelling or language works (Beth-el, Jerusalén). When there is no entry it says so: then say our references don't cover it.",
+    eager_input_streaming: true,
+    input_schema: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "A name: a person, god, creature or place, e.g. \"Krishna\", \"Mount Sinai\", \"Beersheba\"." },
+        kind: { type: "string", enum: [...REF_LOOKUP_KINDS], description: "Optional: limit to one kind (person also finds gods and other figures)." },
+      },
+      required: ["query"],
+    },
   },
 ];
 

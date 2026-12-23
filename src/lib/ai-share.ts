@@ -9,10 +9,17 @@ import { stripEntities } from "./entities";
 import { chapterTitle, DEFAULT_VERSIONS, findBook, getVersion } from "./catalog";
 import { fetchBook } from "./chapter-store";
 import { findRefs, type FoundRef } from "./refs";
+import { REF_PUBLIC } from "./ref";
+
+/**
+ * A "Sources:" line's [Name](/ref/slug) (helper/honesty.ts): just the name while the reference pages aren't public
+ * (REF_PUBLIC), else the name with the page's full address.
+ */
+const sourceLinks = (t: string) => t.replace(/\[([^\]\n]{1,80})\]\((\/ref\/[a-z0-9-]{1,80})\)/g, (_, name: string, path: string) => (REF_PUBLIC ? `${name} (${SITE_HOST}${path})` : name));
 
 /** Messages and email show markdown as-is: drop the **bold** / *italic* markers and ### headings. */
 const plain = (t: string) =>
-  stripEntities(t)
+  sourceLinks(stripEntities(t))
     .trim()
     .replace(/\*\*([^*]+)\*\*/g, "$1")
     .replace(/(^|[\s(])\*([^*\s][^*]*)\*(?=[\s.,;:!?)]|$)/g, "$1$2")

@@ -2,7 +2,8 @@
  * The in-app helper ("Ask", src/components/ai-window.tsx; Skylar, Dec 2: "a true interactive helper"): Anthropic's
  * Claude answers about the texts and the app, and can open things on the reader's screen. If Claude isn't set up or
  * fails, Google Gemini answers instead, then OpenAI's gpt-oss on Workers AI: silently, the reader never picks one
- * (src/lib/helper/fallback.ts). Gemini and gpt-oss get no tools: they answer from the passage on screen, as before.
+ * (src/lib/helper/fallback.ts). Gemini and gpt-oss get no tools: they answer from the passage on screen, as before,
+ * plus our reference entries for the names in the question (fallbackSystem).
  *
  * - GET → { ready }: whether any service is set up (the app hides the Ask button if none).
  * - POST { question, history, page, verse, context, depth } → the answer as NDJSON events (src/lib/helper/protocol.ts):
@@ -26,6 +27,7 @@ import { SITE_ORIGIN, SITE_SIDE } from "@/lib/site";
 import { encodeEvent, type HelperEvent } from "@/lib/helper/protocol";
 import { HELPER_SYSTEM, pageContextText } from "@/lib/helper/prompt";
 import { CARE_RULES, careLevel } from "@/lib/helper/care";
+import { FALLBACK_HONESTY_RULES, referenceNotesBlock } from "@/lib/helper/honesty";
 import { checkInput, HELPER_TOOLS, MAX_QUESTION, MAX_VERSE_BLOCK, trimHistory, type Turn } from "@/lib/helper/tools";
 import { runHelperLoop, type ToolRun } from "@/lib/helper/loop";
 import { providerOrder, runProviders, type Provider } from "@/lib/helper/fallback";
@@ -41,6 +43,8 @@ import {
   openPassage,
   proposePlan,
   proposeSettings,
+  referenceLookup,
+  referenceNotes,
   searchTexts,
   type ReadAsset,
 } from "@/lib/helper/server-tools";
@@ -348,8 +352,13 @@ async function pipeText(stream: ReadableStream<Uint8Array> | null, emit: (e: Hel
   return any ? "ok" : "unavailable";
 }
 
-/** The old system prompt for the fallback services, with the passage on screen (they have no tools). */
-function fallbackSystem(context: Body["context"], deep: boolean): string {
+/**
+ * The old system prompt for the fallback services, with the passage on screen (they have no tools). `notes`: our own
+ * reference entries for the names in the question (server-tools.ts referenceNotes; docs/knowledge-base-plan.md 7.2),
+ * so these answers are grounded in the same entries Claude's reference_lookup returns. After the care rules, before
+ * the passage.
+ */
+function fallbackSystem(context: Body["context"], deep: boolean, notes = ""): string {
   const sys = [
     deep
       ? ASK_SYSTEM.replace(
@@ -370,6 +379,10 @@ function fallbackSystem(context: Body["context"], deep: boolean): string {
     "",
     CARE_RULES,
   ];
+  // honesty and the reference notes come after the care rules (which stay first), scripture side only
+  if (!library) sys.push("", FALLBACK_HONESTY_RULES);
+  const block = library ? "" : referenceNotesBlock(notes);
+  if (block) sys.push("", block);
   if (context)
     sys.push(
       "",
@@ -450,6 +463,10 @@ function toolRunner(readAsset: ReadAsset, page: Body["page"], asked = 0) {
       case "highlight": {
         const c = checkInput(name, input);
         return c.ok ? highlightTarget(c.value) : { text: c.error, isError: true };
+      }
+      case "reference_lookup": {
+        const c = checkInput(name, input);
+        return c.ok ? referenceLookup(c.value, { readAsset, page }) : { text: c.error, isError: true };
       }
       default:
         return { text: `There is no tool called ${name}.`, isError: true };
@@ -551,10 +568,21 @@ export async function POST(request: Request) {
   request.signal?.addEventListener("abort", () => abort.abort());
   const readAsset = assetReader(request);
   const plainTurns: PlainTurn[] = turns.map((t) => ({ role: t.role === "assistant" ? "model" : "user", text: t.text }));
-  const fbSystem = plainMode ? ASK_SYSTEM : fallbackSystem(b.context, deep);
   // the helpline card (care.ts): the reader's new question or their last few messages (an answer to "are you thinking
   // about ending your life?" is often just "yes"), whichever model answers
   const care = !plainMode && [b.question ?? "", ...(b.history ?? []).filter((t) => t.role === "user").slice(-3).map((t) => t.text)].some((t) => careLevel(t) === 2);
+  const fbSystem = plainMode ? ASK_SYSTEM : fallbackSystem(b.context, deep);
+  // The fallbacks' prompt with our entries for the names in the question (two small static reads), built only when a
+  // fallback actually answers, once per request. None when the reader may be in distress (any of their recent words
+  // called for the card): then the answer is about them, not the study.
+  let fbGrounded: Promise<string> | null = null;
+  const fallbackPrompt = () =>
+    (fbGrounded ??=
+      plainMode || library || care
+        ? Promise.resolve(fbSystem)
+        : referenceNotes(b.question ?? "", readAsset)
+            .catch(() => "")
+            .then((notes) => (notes ? fallbackSystem(b.context, deep, notes) : fbSystem)));
   // Claude only for the helper itself (name cards use the free services, review M3), only when the rate limiter
   // answered, and only under the day's cap (counted only when Claude would be asked).
   const useClaude = order.includes("claude") && !plainMode && limiterOk && (await claudeAllowedToday());
@@ -574,8 +602,8 @@ export async function POST(request: Request) {
           care: careLevel(b.question ?? "") === 2,
         })
       : name === "gemini"
-        ? { name, run: async (emit) => pipeText(await geminiText(fbSystem, plainTurns, deep), emit) }
-        : { name, run: async (emit) => pipeText(await openaiText(fbSystem, plainTurns, deep), emit) },
+        ? { name, run: async (emit) => pipeText(await geminiText(await fallbackPrompt(), plainTurns, deep), emit) }
+        : { name, run: async (emit) => pipeText(await openaiText(await fallbackPrompt(), plainTurns, deep), emit) },
   );
 
   const enc = new TextEncoder();

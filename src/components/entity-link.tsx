@@ -15,6 +15,9 @@
  * lab's councils and trees, own-pages-lab.ts via LabPagesContext) opens OUR card instead (roadmap OL, hub 8c87ee80):
  * the page's title, a short line from our own data and "Open on Verses Across", with Wikipedia only as a small
  * fallback when we have no text of our own.
+ * Then our reference entries (src/lib/ref-client.ts, docs/knowledge-base-plan.md section 5: people and Bible places,
+ * /ref/<slug>): a name with an entry opens our card with its summary, before any Wikipedia lookup. While the entries
+ * aren't public (REF_PUBLIC in src/lib/ref.ts) only a founder's device looks there, like the lab's pages.
  */
 import Link from "next/link";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
@@ -22,6 +25,8 @@ import { createPortal } from "react-dom";
 import { useMediaQuery } from "@/lib/settings";
 import { ENTITY } from "@/lib/entities";
 import { ownPage, ownPageText, type LabPageIndex, type OwnPage } from "@/lib/own-pages";
+import { REF_PUBLIC } from "@/lib/ref";
+import { refPage } from "@/lib/ref-client";
 import type { ProfileTarget } from "@/lib/profile-match";
 import { openProfileWindow } from "./profile-window";
 
@@ -152,6 +157,9 @@ export function EntityLink({ title, text, context = "", profile, accent }: { tit
   const lab = useContext(LabPagesContext);
   const own = ownPage(title, text, lab);
   const [ours, setOurs] = useState<OwnPage | undefined>(undefined);
+  // our reference entry for the name (undefined: not looked up yet; null: none), when entries are open on this device
+  const refsOpen = REF_PUBLIC || !!lab;
+  const [entry, setEntry] = useState<OwnPage | null | undefined>(undefined);
 
   const place = (): Pos | null => {
     const el = link.current;
@@ -179,7 +187,15 @@ export function EntityLink({ title, text, context = "", profile, accent }: { tit
         // Wikipedia only when we have no text of our own
         if (!p.extract) void summary(title).then((s) => setData(s ?? undefined));
       });
-    else void summary(title).then((s) => (s ? s : snapshot(title, text, context))).then(setData);
+    else {
+      const wiki = () => void summary(title).then((s) => (s ? s : snapshot(title, text, context))).then(setData);
+      if (!refsOpen) wiki();
+      else
+        void refPage(title).then((p) => {
+          setEntry(p);
+          if (!p) wiki();
+        });
+    }
   };
   const hide = () => {
     setPos(null);
@@ -249,6 +265,8 @@ export function EntityLink({ title, text, context = "", profile, accent }: { tit
           >
             {own ? (
               <OwnCard page={ours} wiki={data ?? undefined} text={text} onGo={hide} />
+            ) : entry ? (
+              <OwnCard page={entry} wiki={undefined} text={text} onGo={hide} />
             ) : data === undefined ? (
               <p className="animate-pulse text-muted">Looking up {text}…</p>
             ) : data === null ? (
@@ -268,7 +286,7 @@ export function EntityLink({ title, text, context = "", profile, accent }: { tit
                 <p className="leading-snug">{clip(data.extract)}</p>
               </div>
             )}
-            {!own && (
+            {!own && !entry && (
               <p className="mt-2 flex shrink-0 flex-wrap items-center justify-between gap-2 text-[11px] text-faint">
                 {data?.ai ? (
                   <span>A short AI summary (Wikipedia has no single article for this name). It can be wrong.</span>

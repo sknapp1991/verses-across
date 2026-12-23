@@ -1,0 +1,1008 @@
+[
+ {
+  "slug": "tarshish",
+  "name": "Tarshish",
+  "other_names": [],
+  "kind": "island",
+  "modern_identification": "Huelva",
+  "identification_confidence": "likely",
+  "candidate_sites": [
+   "another name for Tartessos",
+   "Sardinia",
+   "another name for Carthage",
+   "not a proper name (name for an ore-producing region or an undefined far-off place)"
+  ],
+  "verses_naming_it": 16,
+  "books": [
+   "2 Chronicles",
+   "Psalms",
+   "Isaiah",
+   "Jeremiah",
+   "Ezekiel",
+   "Jonah"
+  ],
+  "sample_refs": [
+   "2 Chronicles 9:21",
+   "Psalm 72:10",
+   "Isaiah 23:1",
+   "Jeremiah 10:9",
+   "Ezekiel 10:9",
+   "Jonah 1:3",
+   "2 Chronicles 20:36",
+   "2 Chronicles 20:37",
+   "Isaiah 23:6",
+   "Isaiah 23:10",
+   "Isaiah 23:14",
+   "Isaiah 66:19",
+   "Ezekiel 27:12",
+   "Ezekiel 27:25"
+  ],
+  "wikidata_description": "a land mentioned in the bible",
+  "coordinates": null
+ },
+ {
+  "slug": "antioch",
+  "name": "Antioch",
+  "other_names": [],
+  "kind": "settlement",
+  "modern_identification": "Antioch on the Orontes",
+  "identification_confidence": "widely agreed",
+  "candidate_sites": [
+   "Antioch on the Orontes"
+  ],
+  "verses_naming_it": 18,
+  "books": [
+   "Acts",
+   "Galatians"
+  ],
+  "sample_refs": [
+   "Acts 6:5",
+   "Galatians 2:11",
+   "Acts 11:19",
+   "Acts 11:22",
+   "Acts 11:27",
+   "Acts 13:1",
+   "Acts 14:27",
+   "Acts 15:22",
+   "Acts 15:30",
+   "Acts 18:22"
+  ],
+  "wikidata_description": "ancient Greek city in southern Turkey",
+  "coordinates": [
+   36.2047,
+   36.1817
+  ]
+ },
+ {
+  "slug": "carmel-judah",
+  "name": "Carmel (Judah)",
+  "other_names": [
+   "Carmel",
+   "Carmelitess"
+  ],
+  "kind": "settlement",
+  "modern_identification": "Khirbet el Kirmil",
+  "identification_confidence": "widely agreed",
+  "candidate_sites": [
+   "Khirbet el Kirmil"
+  ],
+  "verses_naming_it": 14,
+  "books": [
+   "Joshua",
+   "1 Samuel",
+   "2 Samuel",
+   "1 Chronicles",
+   "2 Chronicles"
+  ],
+  "sample_refs": [
+   "Joshua 15:55",
+   "1 Samuel 15:12",
+   "2 Samuel 2:2",
+   "1 Chronicles 3:1",
+   "2 Chronicles 26:10",
+   "1 Samuel 25:2",
+   "1 Samuel 25:5",
+   "1 Samuel 25:7",
+   "1 Samuel 25:40",
+   "1 Samuel 27:3",
+   "1 Samuel 30:5",
+   "2 Samuel 3:3",
+   "2 Samuel 23:35",
+   "1 Chronicles 11:37"
+  ],
+  "wikidata_description": "Biblical city",
+  "coordinates": [
+   31.4225,
+   35.1311
+  ]
+ },
+ {
+  "slug": "gezer",
+  "name": "Gezer",
+  "other_names": [
+   "Gazer"
+  ],
+  "kind": "settlement",
+  "modern_identification": "Tel Gezer",
+  "identification_confidence": "widely agreed",
+  "candidate_sites": [
+   "Tel Gezer"
+  ],
+  "verses_naming_it": 14,
+  "books": [
+   "Joshua",
+   "Judges",
+   "2 Samuel",
+   "1 Kings",
+   "1 Chronicles"
+  ],
+  "sample_refs": [
+   "Joshua 10:33",
+   "Judges 1:29",
+   "2 Samuel 5:25",
+   "1 Kings 9:15",
+   "1 Chronicles 6:67",
+   "Joshua 12:12",
+   "Joshua 16:3",
+   "Joshua 16:10",
+   "Joshua 21:21",
+   "1 Kings 9:16",
+   "1 Kings 9:17",
+   "1 Chronicles 7:28",
+   "1 Chronicles 14:16",
+   "1 Chronicles 20:4"
+  ],
+  "wikidata_description": "archaeological site in the foothills of the Judaean Mountains",
+  "coordinates": [
+   31.8599,
+   34.9196
+  ]
+ },
+ {
+  "slug": "joppa",
+  "name": "Joppa",
+  "other_names": [
+   "Japho"
+  ],
+  "kind": "settlement",
+  "modern_identification": "Jaffa",
+  "identification_confidence": "widely agreed",
+  "candidate_sites": [
+   "Jaffa"
+  ],
+  "verses_naming_it": 14,
+  "books": [
+   "Joshua",
+   "2 Chronicles",
+   "Ezra",
+   "Jonah",
+   "Acts"
+  ],
+  "sample_refs": [
+   "Joshua 19:46",
+   "2 Chronicles 2:16",
+   "Ezra 3:7",
+   "Jonah 1:3",
+   "Acts 9:36",
+   "Acts 9:38",
+   "Acts 9:42",
+   "Acts 9:43",
+   "Acts 10:5",
+   "Acts 10:8",
+   "Acts 10:23",
+   "Acts 10:32",
+   "Acts 11:5",
+   "Acts 11:13"
+  ],
+  "wikidata_description": "southern and oldest part of Tel Aviv",
+  "coordinates": [
+   32.0522,
+   34.7531
+  ]
+ },
+ {
+  "slug": "mount-of-olives",
+  "name": "Mount of Olives",
+  "other_names": [
+   "mount Olivet",
+   "Olivet"
+  ],
+  "kind": "hill",
+  "modern_identification": "Mount of Olives",
+  "identification_confidence": "widely agreed",
+  "candidate_sites": [
+   "Mount of Olives"
+  ],
+  "verses_naming_it": 18,
+  "books": [
+   "2 Samuel",
+   "1 Kings",
+   "2 Kings",
+   "Zechariah",
+   "Matthew",
+   "Mark",
+   "Luke",
+   "John",
+   "Acts"
+  ],
+  "sample_refs": [
+   "2 Samuel 15:30",
+   "1 Kings 11:7",
+   "2 Kings 23:13",
+   "Zechariah 14:4",
+   "Matthew 21:1",
+   "Mark 11:1",
+   "Luke 19:29",
+   "John 8:1",
+   "Acts 1:12",
+   "2 Samuel 15:32",
+   "2 Samuel 16:1",
+   "Matthew 24:3",
+   "Matthew 26:30",
+   "Mark 13:3"
+  ],
+  "wikidata_description": "mountain in Jerusalem that is mentioned several times in the Bible",
+  "coordinates": [
+   31.7779,
+   35.2457
+  ]
+ },
+ {
+  "slug": "tekoa",
+  "name": "Tekoa",
+  "other_names": [
+   "Tekoah"
+  ],
+  "kind": "settlement",
+  "modern_identification": "Khirbet Teku’a",
+  "identification_confidence": "widely agreed",
+  "candidate_sites": [
+   "Khirbet Teku’a"
+  ],
+  "verses_naming_it": 14,
+  "books": [
+   "2 Samuel",
+   "1 Chronicles",
+   "2 Chronicles",
+   "Nehemiah",
+   "Jeremiah",
+   "Amos"
+  ],
+  "sample_refs": [
+   "2 Samuel 14:2",
+   "1 Chronicles 2:24",
+   "2 Chronicles 11:6",
+   "Nehemiah 3:5",
+   "Jeremiah 6:1",
+   "Amos 1:1",
+   "2 Samuel 14:4",
+   "2 Samuel 14:9",
+   "2 Samuel 23:26",
+   "1 Chronicles 4:5",
+   "1 Chronicles 11:28",
+   "1 Chronicles 27:9",
+   "2 Chronicles 20:20",
+   "Nehemiah 3:27"
+  ],
+  "wikidata_description": "municipality in Bethlehem Governorate",
+  "coordinates": [
+   31.6364,
+   35.2144
+  ]
+ },
+ {
+  "slug": "zobah",
+  "name": "Zobah",
+  "other_names": [
+   "Aram-zobah"
+  ],
+  "kind": "region",
+  "modern_identification": "Brital",
+  "identification_confidence": "likely",
+  "candidate_sites": [
+   "Zobah"
+  ],
+  "verses_naming_it": 14,
+  "books": [
+   "1 Samuel",
+   "2 Samuel",
+   "1 Kings",
+   "1 Chronicles",
+   "Psalms"
+  ],
+  "sample_refs": [
+   "1 Samuel 14:47",
+   "2 Samuel 8:3",
+   "1 Kings 11:23",
+   "1 Chronicles 11:47",
+   "Psalm 60:1",
+   "2 Samuel 8:5",
+   "2 Samuel 8:12",
+   "2 Samuel 10:6",
+   "2 Samuel 10:8",
+   "2 Samuel 23:36",
+   "1 Kings 11:24",
+   "1 Chronicles 18:5",
+   "1 Chronicles 18:9",
+   "1 Chronicles 19:6"
+  ],
+  "wikidata_description": "Aramaean kingdom",
+  "coordinates": null
+ },
+ {
+  "slug": "aroer",
+  "name": "Aroer",
+  "other_names": [],
+  "kind": "settlement",
+  "modern_identification": "Arair",
+  "identification_confidence": "widely agreed",
+  "candidate_sites": [
+   "Arair"
+  ],
+  "verses_naming_it": 13,
+  "books": [
+   "Numbers",
+   "Deuteronomy",
+   "Joshua",
+   "Judges",
+   "2 Samuel",
+   "2 Kings",
+   "1 Chronicles",
+   "Isaiah",
+   "Jeremiah"
+  ],
+  "sample_refs": [
+   "Numbers 32:34",
+   "Deuteronomy 2:36",
+   "Joshua 12:2",
+   "Judges 11:26",
+   "2 Samuel 24:5",
+   "2 Kings 10:33",
+   "1 Chronicles 5:8",
+   "Isaiah 17:2",
+   "Jeremiah 48:19",
+   "Deuteronomy 3:12",
+   "Deuteronomy 4:48",
+   "Joshua 13:9",
+   "Joshua 13:16"
+  ],
+  "wikidata_description": "biblical town",
+  "coordinates": [
+   31.4672,
+   35.5633
+  ]
+ },
+ {
+  "slug": "eden",
+  "name": "Eden",
+  "other_names": [],
+  "kind": "garden",
+  "modern_identification": null,
+  "identification_confidence": "uncertain (scholars disagree)",
+  "candidate_sites": [
+   "unknown location",
+   "in Armenia",
+   "in Babylonia",
+   "within 200 km of Ur 2"
+  ],
+  "verses_naming_it": 13,
+  "books": [
+   "Genesis",
+   "Isaiah",
+   "Ezekiel",
+   "Joel"
+  ],
+  "sample_refs": [
+   "Genesis 2:8",
+   "Isaiah 51:3",
+   "Ezekiel 28:13",
+   "Joel 2:3",
+   "Genesis 2:10",
+   "Genesis 2:15",
+   "Genesis 3:23",
+   "Genesis 3:24",
+   "Genesis 4:16",
+   "Ezekiel 31:9",
+   "Ezekiel 31:16",
+   "Ezekiel 31:18",
+   "Ezekiel 36:35"
+  ],
+  "wikidata_description": "mythological \"garden of God\" in the Bible and the Qur'an",
+  "coordinates": null
+ },
+ {
+  "slug": "geba",
+  "name": "Geba",
+  "other_names": [],
+  "kind": "settlement",
+  "modern_identification": "Jaba",
+  "identification_confidence": "likely",
+  "candidate_sites": [
+   "Jaba",
+   "another name for Gibeah 1"
+  ],
+  "verses_naming_it": 14,
+  "books": [
+   "Joshua",
+   "1 Samuel",
+   "1 Kings",
+   "1 Chronicles",
+   "2 Chronicles",
+   "Ezra",
+   "Nehemiah",
+   "Isaiah"
+  ],
+  "sample_refs": [
+   "Joshua 21:17",
+   "1 Samuel 13:3",
+   "1 Kings 15:22",
+   "1 Chronicles 6:60",
+   "2 Chronicles 16:6",
+   "Ezra 2:26",
+   "Nehemiah 7:30",
+   "Isaiah 10:29",
+   "1 Samuel 13:4",
+   "1 Samuel 13:16",
+   "1 Samuel 14:5",
+   "1 Chronicles 8:6",
+   "Nehemiah 11:31",
+   "Nehemiah 12:29"
+  ],
+  "wikidata_description": null,
+  "coordinates": null
+ },
+ {
+  "slug": "mahanaim",
+  "name": "Mahanaim",
+  "other_names": [],
+  "kind": "settlement",
+  "modern_identification": "Tell edh Dhahab el Gharbi",
+  "identification_confidence": "likely",
+  "candidate_sites": [
+   "Tell edh Dhahab el Gharbi",
+   "Tell Hejaj",
+   "Tell edh Dhahab esh Sherqiyeh",
+   "Tell er Reheil"
+  ],
+  "verses_naming_it": 16,
+  "books": [
+   "Genesis",
+   "Joshua",
+   "2 Samuel",
+   "1 Kings",
+   "1 Chronicles",
+   "Song of Solomon"
+  ],
+  "sample_refs": [
+   "Genesis 32:2",
+   "Joshua 13:26",
+   "2 Samuel 2:8",
+   "1 Kings 2:8",
+   "1 Chronicles 6:80",
+   "Song of Solomon 6:13",
+   "Joshua 13:30",
+   "Joshua 21:38",
+   "2 Samuel 2:10",
+   "2 Samuel 2:12",
+   "2 Samuel 2:29",
+   "2 Samuel 17:24",
+   "2 Samuel 17:27",
+   "2 Samuel 18:23"
+  ],
+  "wikidata_description": "Biblical location",
+  "coordinates": null
+ },
+ {
+  "slug": "rabbah",
+  "name": "Rabbah",
+  "other_names": [
+   "Rabbath"
+  ],
+  "kind": "settlement",
+  "modern_identification": "Amman",
+  "identification_confidence": "widely agreed",
+  "candidate_sites": [
+   "Amman"
+  ],
+  "verses_naming_it": 17,
+  "books": [
+   "Deuteronomy",
+   "Joshua",
+   "2 Samuel",
+   "1 Chronicles",
+   "Jeremiah",
+   "Ezekiel",
+   "Amos"
+  ],
+  "sample_refs": [
+   "Deuteronomy 3:11",
+   "Joshua 13:25",
+   "2 Samuel 11:1",
+   "1 Chronicles 20:1",
+   "Jeremiah 49:2",
+   "Ezekiel 21:20",
+   "Amos 1:14",
+   "2 Samuel 12:26",
+   "2 Samuel 12:27",
+   "2 Samuel 12:29",
+   "2 Samuel 12:31",
+   "2 Samuel 17:27",
+   "1 Chronicles 20:2",
+   "1 Chronicles 20:3"
+  ],
+  "wikidata_description": "capital of Jordan",
+  "coordinates": [
+   31.95,
+   35.9333
+  ]
+ },
+ {
+  "slug": "tirzah",
+  "name": "Tirzah",
+  "other_names": [],
+  "kind": "settlement",
+  "modern_identification": "Tell el Farah",
+  "identification_confidence": "widely agreed",
+  "candidate_sites": [
+   "Tell el Farah"
+  ],
+  "verses_naming_it": 13,
+  "books": [
+   "Joshua",
+   "1 Kings",
+   "2 Kings",
+   "Song of Solomon"
+  ],
+  "sample_refs": [
+   "Joshua 12:24",
+   "1 Kings 14:17",
+   "2 Kings 15:14",
+   "Song of Solomon 6:4",
+   "1 Kings 15:21",
+   "1 Kings 15:33",
+   "1 Kings 16:6",
+   "1 Kings 16:8",
+   "1 Kings 16:9",
+   "1 Kings 16:15",
+   "1 Kings 16:17",
+   "1 Kings 16:23",
+   "2 Kings 15:16"
+  ],
+  "wikidata_description": "ancient Samarian town",
+  "coordinates": [
+   32.2874,
+   35.3378
+  ]
+ },
+ {
+  "slug": "arnon",
+  "name": "Arnon",
+  "other_names": [
+   "Valley of the Arnon"
+  ],
+  "kind": "river",
+  "modern_identification": "Wadi Mujib",
+  "identification_confidence": "widely agreed",
+  "candidate_sites": [
+   "Wadi Mujib"
+  ],
+  "verses_naming_it": 23,
+  "books": [
+   "Numbers",
+   "Judges",
+   "Isaiah",
+   "Jeremiah",
+   "Deuteronomy",
+   "Joshua",
+   "2 Kings"
+  ],
+  "sample_refs": [
+   "Numbers 21:13",
+   "Judges 11:13",
+   "Isaiah 16:2",
+   "Jeremiah 48:20",
+   "Deuteronomy 2:24",
+   "Joshua 12:1",
+   "2 Kings 10:33",
+   "Numbers 21:14",
+   "Numbers 21:26",
+   "Numbers 22:36",
+   "Judges 11:22",
+   "Deuteronomy 2:36",
+   "Deuteronomy 3:12",
+   "Deuteronomy 4:48"
+  ],
+  "wikidata_description": "river canyon in Jordan",
+  "coordinates": [
+   31.4658,
+   35.5733
+  ]
+ },
+ {
+  "slug": "ashkelon",
+  "name": "Ashkelon",
+  "other_names": [
+   "Askelon"
+  ],
+  "kind": "settlement",
+  "modern_identification": "Tel Ashkelon",
+  "identification_confidence": "widely agreed",
+  "candidate_sites": [
+   "Tel Ashkelon"
+  ],
+  "verses_naming_it": 12,
+  "books": [
+   "Joshua",
+   "Judges",
+   "1 Samuel",
+   "2 Samuel",
+   "Jeremiah",
+   "Amos",
+   "Zephaniah",
+   "Zechariah"
+  ],
+  "sample_refs": [
+   "Joshua 13:3",
+   "Judges 1:18",
+   "1 Samuel 6:17",
+   "2 Samuel 1:20",
+   "Jeremiah 25:20",
+   "Amos 1:8",
+   "Zephaniah 2:4",
+   "Zechariah 9:5",
+   "Judges 14:19",
+   "Jeremiah 47:5",
+   "Jeremiah 47:7",
+   "Zephaniah 2:7"
+  ],
+  "wikidata_description": "city in Israel",
+  "coordinates": [
+   31.6658,
+   34.5664
+  ]
+ },
+ {
+  "slug": "cyprus",
+  "name": "Cyprus",
+  "other_names": [
+   "Chittim"
+  ],
+  "kind": "island",
+  "modern_identification": "Cyprus",
+  "identification_confidence": "widely agreed",
+  "candidate_sites": [
+   "Cyprus"
+  ],
+  "verses_naming_it": 12,
+  "books": [
+   "Isaiah",
+   "Jeremiah",
+   "Ezekiel",
+   "Acts"
+  ],
+  "sample_refs": [
+   "Isaiah 23:1",
+   "Jeremiah 2:10",
+   "Ezekiel 27:6",
+   "Acts 4:36",
+   "Isaiah 23:12",
+   "Acts 11:19",
+   "Acts 11:20",
+   "Acts 13:4",
+   "Acts 15:39",
+   "Acts 21:3",
+   "Acts 21:16",
+   "Acts 27:4"
+  ],
+  "wikidata_description": "country in the Mediterranean Sea",
+  "coordinates": [
+   35,
+   33
+  ]
+ },
+ {
+  "slug": "haran",
+  "name": "Haran",
+  "other_names": [
+   "Charran"
+  ],
+  "kind": "settlement",
+  "modern_identification": "Harran",
+  "identification_confidence": "widely agreed",
+  "candidate_sites": [
+   "Harran"
+  ],
+  "verses_naming_it": 12,
+  "books": [
+   "Genesis",
+   "2 Kings",
+   "Isaiah",
+   "Ezekiel",
+   "Acts"
+  ],
+  "sample_refs": [
+   "Genesis 11:31",
+   "2 Kings 19:12",
+   "Isaiah 37:12",
+   "Ezekiel 27:23",
+   "Acts 7:2",
+   "Genesis 11:32",
+   "Genesis 12:4",
+   "Genesis 12:5",
+   "Genesis 27:43",
+   "Genesis 28:10",
+   "Genesis 29:4",
+   "Acts 7:4"
+  ],
+  "wikidata_description": "district and town in Şanlıurfa, Turkey and ancient city in Upper Mesopotamia",
+  "coordinates": [
+   36.8708,
+   39.025
+  ]
+ },
+ {
+  "slug": "jazer",
+  "name": "Jazer",
+  "other_names": [
+   "Jaazer"
+  ],
+  "kind": "settlement",
+  "modern_identification": "Khirbet Sara",
+  "identification_confidence": "uncertain (scholars disagree)",
+  "candidate_sites": [
+   "Khirbet Sara",
+   "Khirbet Jazzir",
+   "Khirbet es Sireh",
+   "Tell el Areme"
+  ],
+  "verses_naming_it": 13,
+  "books": [
+   "Numbers",
+   "Joshua",
+   "2 Samuel",
+   "1 Chronicles",
+   "Isaiah",
+   "Jeremiah"
+  ],
+  "sample_refs": [
+   "Numbers 21:24",
+   "Joshua 13:25",
+   "2 Samuel 24:5",
+   "1 Chronicles 6:81",
+   "Isaiah 16:8",
+   "Jeremiah 48:32",
+   "Numbers 21:32",
+   "Numbers 32:1",
+   "Numbers 32:3",
+   "Numbers 32:35",
+   "Joshua 21:39",
+   "1 Chronicles 26:31",
+   "Isaiah 16:9"
+  ],
+  "wikidata_description": "Biblical city",
+  "coordinates": null
+ },
+ {
+  "slug": "megiddo",
+  "name": "Megiddo",
+  "other_names": [
+   "Megiddon"
+  ],
+  "kind": "settlement",
+  "modern_identification": "Tel Megiddo",
+  "identification_confidence": "widely agreed",
+  "candidate_sites": [
+   "Tel Megiddo"
+  ],
+  "verses_naming_it": 12,
+  "books": [
+   "Joshua",
+   "Judges",
+   "1 Kings",
+   "2 Kings",
+   "1 Chronicles",
+   "2 Chronicles",
+   "Zechariah"
+  ],
+  "sample_refs": [
+   "Joshua 12:21",
+   "Judges 1:27",
+   "1 Kings 4:12",
+   "2 Kings 9:27",
+   "1 Chronicles 7:29",
+   "2 Chronicles 35:22",
+   "Zechariah 12:11",
+   "Joshua 17:11",
+   "Judges 5:19",
+   "1 Kings 9:15",
+   "2 Kings 23:29",
+   "2 Kings 23:30"
+  ],
+  "wikidata_description": "site of an ancient city in northern Israel's Jezreel valley",
+  "coordinates": [
+   32.5853,
+   35.1844
+  ]
+ },
+ {
+  "slug": "ziklag",
+  "name": "Ziklag",
+  "other_names": [],
+  "kind": "settlement",
+  "modern_identification": "Tell esh Sharia",
+  "identification_confidence": "likely",
+  "candidate_sites": [
+   "Tell esh Sharia",
+   "Tel Halif",
+   "Tel Beer Sheva",
+   "Khirbet a Ra’i"
+  ],
+  "verses_naming_it": 13,
+  "books": [
+   "Joshua",
+   "1 Samuel",
+   "2 Samuel",
+   "1 Chronicles",
+   "Nehemiah"
+  ],
+  "sample_refs": [
+   "Joshua 15:31",
+   "1 Samuel 27:6",
+   "2 Samuel 1:1",
+   "1 Chronicles 4:30",
+   "Nehemiah 11:28",
+   "Joshua 19:5",
+   "1 Samuel 30:1",
+   "1 Samuel 30:3",
+   "1 Samuel 30:14",
+   "1 Samuel 30:26",
+   "2 Samuel 4:10",
+   "1 Chronicles 12:1",
+   "1 Chronicles 12:20"
+  ],
+  "wikidata_description": "archaeological site",
+  "coordinates": [
+   31.39,
+   34.68
+  ]
+ },
+ {
+  "slug": "bethany",
+  "name": "Bethany",
+  "other_names": [],
+  "kind": "settlement",
+  "modern_identification": "Al Eizariya",
+  "identification_confidence": "widely agreed",
+  "candidate_sites": [
+   "Al Eizariya"
+  ],
+  "verses_naming_it": 12,
+  "books": [
+   "Matthew",
+   "Mark",
+   "Luke",
+   "John"
+  ],
+  "sample_refs": [
+   "Matthew 21:17",
+   "Mark 11:1",
+   "Luke 19:29",
+   "John 11:1",
+   "Matthew 26:6",
+   "Mark 11:11",
+   "Mark 11:12",
+   "Mark 14:3",
+   "Luke 24:50",
+   "John 11:17",
+   "John 11:18",
+   "John 12:1"
+  ],
+  "wikidata_description": "village recorded in the New Testament as the home of the siblings Mary, Martha, and Lazarus, as well as that of Simon the Leper",
+  "coordinates": [
+   31.7714,
+   35.2613
+  ]
+ },
+ {
+  "slug": "debir",
+  "name": "Debir",
+  "other_names": [
+   "Kirjath-sepher"
+  ],
+  "kind": "settlement",
+  "modern_identification": "Khirbet Rabud",
+  "identification_confidence": "likely",
+  "candidate_sites": [
+   "Khirbet Rabud",
+   "Khirbet Tarrama",
+   "Tell Beit Mirsim"
+  ],
+  "verses_naming_it": 11,
+  "books": [
+   "Joshua",
+   "Judges",
+   "1 Chronicles"
+  ],
+  "sample_refs": [
+   "Joshua 10:38",
+   "Judges 1:11",
+   "1 Chronicles 6:58",
+   "Joshua 10:39",
+   "Joshua 11:21",
+   "Joshua 12:13",
+   "Joshua 15:15",
+   "Joshua 15:16",
+   "Joshua 15:49",
+   "Joshua 21:15",
+   "Judges 1:12"
+  ],
+  "wikidata_description": null,
+  "coordinates": null
+ },
+ {
+  "slug": "geshur",
+  "name": "Geshur",
+  "other_names": [],
+  "kind": "region",
+  "modern_identification": "Fiq",
+  "identification_confidence": "likely",
+  "candidate_sites": [
+   "Geshur"
+  ],
+  "verses_naming_it": 11,
+  "books": [
+   "Joshua",
+   "2 Samuel",
+   "1 Chronicles"
+  ],
+  "sample_refs": [
+   "Joshua 12:5",
+   "2 Samuel 3:3",
+   "1 Chronicles 2:23",
+   "Joshua 13:11",
+   "Joshua 13:13",
+   "2 Samuel 13:37",
+   "2 Samuel 13:38",
+   "2 Samuel 14:23",
+   "2 Samuel 14:32",
+   "2 Samuel 15:8",
+   "1 Chronicles 3:2"
+  ],
+  "wikidata_description": "ancient territory",
+  "coordinates": null
+ },
+ {
+  "slug": "goshen",
+  "name": "Goshen",
+  "other_names": [],
+  "kind": "region",
+  "modern_identification": "Qantir",
+  "identification_confidence": "widely agreed",
+  "candidate_sites": [
+   "Goshen 1"
+  ],
+  "verses_naming_it": 11,
+  "books": [
+   "Genesis",
+   "Exodus"
+  ],
+  "sample_refs": [
+   "Genesis 45:10",
+   "Exodus 8:22",
+   "Genesis 46:28",
+   "Genesis 46:29",
+   "Genesis 46:34",
+   "Genesis 47:1",
+   "Genesis 47:4",
+   "Genesis 47:6",
+   "Genesis 47:27",
+   "Genesis 50:8",
+   "Exodus 9:26"
+  ],
+  "wikidata_description": "land assigned by Pharaoh to the children of Israel when they came to sojourn in Egypt",
+  "coordinates": [
+   30.8722,
+   31.4775
+  ]
+ }
+]

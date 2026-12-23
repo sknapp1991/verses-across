@@ -1,6 +1,6 @@
 /**
- * What the helper's tools do in the Worker (src/app/api/ask/route.ts): the three server tools (search, a passage,
- * the catalog) and the checking/resolving of client actions before they go to the browser. Everything reads the
+ * What the helper's tools do in the Worker (src/app/api/ask/route.ts): the four server tools (search, a passage,
+ * the catalog, our reference entries) and the checking/resolving of client actions before they go to the browser. Everything reads the
  * site's own data: the catalog, and the static text and search files (public/texts, public/search), through
  * `readAsset` (the ASSETS binding on Cloudflare; a stub in scripts/test-helper.mts).
  *
@@ -20,6 +20,20 @@ import type { PageContext } from "./prompt";
 import { allowedBooks } from "./scope";
 import { cleanChanges, describeChanges } from "./setup";
 import { PRESETS } from "../my-scriptures";
+import {
+  buildRefLookup,
+  closeRefNames,
+  CONFIDENCE_WORDS,
+  findRefRows,
+  REF_INDEX_PATH,
+  REF_KIND_LABEL,
+  refHref,
+  refKey,
+  refShardPath,
+  type RefEntry,
+  type RefIndex,
+  type RefShard,
+} from "../ref";
 
 /** Reads one static JSON file by its site path ("/texts/bible/kjv/jhn.json"); null when missing. */
 export type ReadAsset = (rel: string) => Promise<unknown | null>;
@@ -397,4 +411,92 @@ export function proposeSettings(input: unknown, page?: PageContext | null): Tool
 
 export function highlightTarget(input: ToolInput<"highlight">): ToolOutcome {
   return done({ kind: "highlight", target: input.target }, `Showing ${TARGET_NAMES[input.target]}`);
+}
+
+/* ---------- reference_lookup (docs/knowledge-base-plan.md 7.1): our own entries, src/lib/ref.ts ---------- */
+
+const REF_RESULT_MAX = 2500;
+const lookups = new WeakMap<RefIndex, Map<string, string[]>>();
+async function refIndex(readAsset: ReadAsset): Promise<{ index: RefIndex; lookup: Map<string, string[]> } | null> {
+  const index = (await readAsset(REF_INDEX_PATH)) as RefIndex | null;
+  if (!index?.rows) return null;
+  let lookup = lookups.get(index);
+  if (!lookup) lookups.set(index, (lookup = buildRefLookup(index)));
+  return { index, lookup };
+}
+async function refEntry(slug: string, readAsset: ReadAsset): Promise<RefEntry | null> {
+  const shard = (await readAsset(refShardPath(slug))) as RefShard | null;
+  return shard?.[slug] ?? null;
+}
+
+/** One entry as tool text (or note text for the fallbacks), at most `room` characters. */
+export function refEntryText(e: RefEntry, room: number): string {
+  const L = e.links;
+  const pages = [
+    ...L.articles.slice(0, 2).map((l) => `article "${l.title}" ${l.href}`),
+    ...L.themes.slice(0, 2).map((l) => `theme "${l.title}" ${l.href}`),
+    ...L.paths.slice(0, 1).map((l) => `study path "${l.title}"`),
+    ...L.doorways.slice(0, 2).map((l) => `doorway "${l.title}"`),
+  ];
+  const head = [
+    `${e.name} (${REF_KIND_LABEL[e.kind].toLowerCase()}; ${e.tradition}). Page: ${refHref(e.slug)}`,
+    `Line: ${e.line}.`,
+    e.aka.length ? `Also called: ${e.aka.slice(0, 6).join(", ")}.` : "",
+    e.facts.modern ? `Today: ${e.facts.modern} (identification ${CONFIDENCE_WORDS[e.facts.confidence ?? 0]}, per OpenBible.info).` : "",
+    e.facts.dates ? `Dates: ${e.facts.dates}.` : "",
+    e.refs.length ? `Key passages: ${e.refs.slice(0, 8).join(", ")}.` : "",
+    L.versesTotal > e.refs.length && e.kind === "place" ? `Named in ${L.versesTotal} verses.` : "",
+    pages.length ? `Our pages: ${pages.join("; ")}.` : "",
+  ].filter(Boolean);
+  const fixed = head.join("\n").length + 12;
+  const summary = `Summary: ${cut(e.summary, Math.max(200, room - fixed))}`;
+  return cut([head[0], head[1], summary, ...head.slice(2)].join("\n"), room);
+}
+
+export async function referenceLookup(input: ToolInput<"reference_lookup">, ctx: ToolCtx): Promise<ToolOutcome> {
+  const status = `Looking up ${input.query}…`;
+  const idx = await refIndex(ctx.readAsset);
+  if (!idx) return { text: "The reference entries aren't available right now. Answer from what is widely agreed, marked as general knowledge.", status };
+  const rows = findRefRows(idx.index, idx.lookup, input.query, input.kind, 3);
+  if (!rows.length) {
+    const close = closeRefNames(idx.index, input.query);
+    return { text: `No reference entry for "${input.query}" yet.${close.length ? ` Close names we have: ${close.join(", ")}.` : ""}`, status };
+  }
+  const found = (await Promise.all(rows.map((r) => refEntry(r.s, ctx.readAsset)))).filter((e): e is RefEntry => !!e);
+  if (!found.length) return { text: `No reference entry for "${input.query}" yet.`, status };
+  const room = Math.floor(REF_RESULT_MAX / found.length) - 4;
+  const text = found.map((e) => refEntryText(e, room)).join("\n\n");
+  return { text: found.length > 1 ? `${found.length} entries match:\n\n${text}` : text, status };
+}
+
+/**
+ * Pre-retrieval for the fallback services (route.ts fallbackSystem; plan 7.2 step 3): the entries whose names appear
+ * in the reader's question, at most 3 and 3,000 characters in all. Short names (Ai, Dan, Ra), and other names under
+ * six letters, count only as written names, with their capital; longer ones in any case and any language.
+ */
+export async function referenceNotes(question: string, readAsset: ReadAsset): Promise<string> {
+  const idx = await refIndex(readAsset);
+  if (!idx || !question.trim()) return "";
+  const q = ` ${refKey(question)} `;
+  const hits: { at: number; slug: string }[] = [];
+  for (const r of idx.index.rows) {
+    let best = -1;
+    const own = [r.n, r.n.replace(/\s*\([^)]*\)\s*$/, "")];
+    for (const name of [...own, ...r.f]) {
+      const k = refKey(name);
+      if (!k) continue;
+      // short or other names (Ai, Dan, Sion, Laish) only as written names, with their capital
+      const plainAscii = /^[\x20-\x7e]*$/.test(name);
+      const strict = k.length < 4 || (plainAscii && k.length < 6 && !own.includes(name));
+      if (strict && !new RegExp(`(^|[^A-Za-z])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^A-Za-z]|$)`).test(question)) continue;
+      const at = q.indexOf(` ${k} `);
+      if (at >= 0 && (best < 0 || at < best)) best = at;
+    }
+    if (best >= 0) hits.push({ at: best, slug: r.s });
+  }
+  hits.sort((a, b) => a.at - b.at);
+  const entries = (await Promise.all(hits.slice(0, 3).map((h) => refEntry(h.slug, readAsset)))).filter((e): e is RefEntry => !!e);
+  if (!entries.length) return "";
+  const room = Math.floor(3000 / entries.length) - 4;
+  return entries.map((e) => refEntryText(e, room)).join("\n\n");
 }

@@ -17,7 +17,7 @@ import { isReaderPath } from "@/lib/section-last";
 import { SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { useMode } from "@/lib/mode";
 import { EMPTY_LINE, helperChips } from "@/lib/helper-showcase";
-import { Fragment, memo, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, memo, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { AiWord, looksForeign } from "./ai-word";
 import {
@@ -53,6 +53,7 @@ import { useLabPageIndex, useProfileIndex } from "./founder-gate";
 import { claim, entityProfile, firstMentions, newLinker, type ProfileIndex, type ProfileLinker, type ProfileTarget } from "@/lib/profile-match";
 import Link from "next/link";
 import { ENTITY, stripEntities } from "@/lib/entities";
+import { REF_PUBLIC } from "@/lib/ref";
 
 import { findRefs } from "@/lib/refs";
 import { getItem, saveNote, type StudyRef } from "@/lib/study";
@@ -656,6 +657,9 @@ const Rich = memo(function Rich({ text: raw, preferWork, profiles }: { text: str
   // rendering runs in reading order, so the linker sees each name's first mention first
   const L = profiles ? newLinker(profiles, stripEntities(text)) : undefined;
   const inline = (t: string) => inlineRich(t, preferWork, L);
+  // our reference pages in a "Sources:" line are links where the entries are open (REF_PUBLIC, or a founder's device)
+  const founder = !!useContext(LabPagesContext);
+  const refsOpen = REF_PUBLIC || founder;
   const blocks: ReactNode[] = [];
   let list: { ordered: boolean; items: string[] } | null = null;
   const flush = () => {
@@ -683,6 +687,11 @@ const Rich = memo(function Rich({ text: raw, preferWork, profiles }: { text: str
     }
     flush();
     if (!line.trim()) continue;
+    const src = SOURCES.exec(line);
+    if (src) {
+      blocks.push(<SourcesLine key={blocks.length} text={src[1]} links={refsOpen} />);
+      continue;
+    }
     const h = /^#{1,4}\s+(.*)$/.exec(line);
     blocks.push(
       h ? (
@@ -708,6 +717,37 @@ const Rich = memo(function Rich({ text: raw, preferWork, profiles }: { text: str
     );
   return <div className="space-y-2">{blocks}</div>;
 });
+
+/** The answer's "Sources:" line (helper/honesty.ts): our own reference pages only. */
+const SOURCES = /^\s*\*{0,2}Sources(?::\*{0,2}|\*{0,2}:)\s*(\S.*)$/i;
+const SOURCE_LINK = /\[([^\]\n]{1,80})\]\((\/ref\/[a-z0-9][a-z0-9-]{0,80})\)/g;
+/**
+ * Each [Name](/ref/slug) becomes a link to that page (where the entries are open; plain text elsewhere). Anything else
+ * in the line, an outside link included, stays plain text: the model can't send a reader off the site from here.
+ */
+function SourcesLine({ text, links }: { text: string; links: boolean }) {
+  const out: ReactNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(SOURCE_LINK)) {
+    if (m.index! > last) out.push(stripEntities(text.slice(last, m.index)).replace(/\[([^\]]*)\]\([^)]*\)/g, "$1"));
+    out.push(
+      links ? (
+        <Link key={m.index} href={m[2]} className="text-accent underline underline-offset-2">
+          {m[1]}
+        </Link>
+      ) : (
+        m[1]
+      ),
+    );
+    last = m.index! + m[0].length;
+  }
+  if (last < text.length) out.push(stripEntities(text.slice(last)).replace(/\[([^\]]*)\]\([^)]*\)/g, "$1"));
+  return (
+    <p className="text-xs text-muted">
+      <span className="font-semibold">Sources:</span> {out}
+    </p>
+  );
+}
 
 /** A name with a profile (founders only while private): in orange, and like the blue names it opens a short card
  * (hub 5989b768), with "Their profile" at its foot. The card is not printed, so a founder's printout or PDF never
