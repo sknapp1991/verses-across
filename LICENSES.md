@@ -383,6 +383,24 @@ importer).
   #14993, from the HTML edition that keeps the Nahuatl ç), both Brinton's English and the Nahuatl text he printed. Each
   was also compared with the OCR of scans of the same printings on archive.org.
 
+## Gap list, batch 4: Hymns of the Alvars, Plotinus' First Ennead, the Amazulu accounts of Unkulunkulu (added Dec 23 2026, `scripts/import-gap-4.ts`)
+
+Public domain in the United States (published 1868-1929); editions, translators and sources are in each version's
+catalog attribution. Footnotes, note figures, translators' introductions and comments, original-language texts,
+appendices and indexes are left out. Only the OCR's departures from the print are corrected (listed in the importer);
+the prints' own misprints are kept as printed.
+
+- archive.org scans:
+  - Hymns of the Alvars, tr. J. S. M. Hooper (Calcutta, 1929; public domain in the United States,
+    `india.history.resource.88968`, settled against four other scans of the printing).
+  - Plotinus: The Ethical Treatises, tr. Stephen MacKenna (London, 1917, the nine tractates of the First Ennead,
+    `plotinusethicalt0001step`, settled against three other scans).
+  - The Religious System of the Amazulu, Part I, Henry Callaway (Natal and London, 1868-70, the English of pp. 1-82,
+    `relamazulu00calluoft`, settled against the English column of three other scans; four chapters carry a note on
+    period wording).
+
+Each was read in full against the page images and checked by independent samples.
+
 ## Gap list, batch 3: Tamil Saivite hymns, the Mandaean Book of John, Vivekachudamani (added Dec 23 2026, `scripts/import-gap-3.ts`)
 
 All public domain in the US (published 1921-1924); editions, translators and sources are in each version's catalog
