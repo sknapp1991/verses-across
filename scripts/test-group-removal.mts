@@ -22,6 +22,16 @@
  *  - a forged or replayed hand-off is refused: another member's entry, one sealed by someone else, one copied from
  *    another group, a `by` that isn't the leader, a swapped leader key against the pin
  *  - carry: a co-leader gets their place back in the new group, once per old id; the removed id has nothing to carry
+ *
+ * Step 5 (Dec 23): the housekeeping (src/lib/group-housekeeping.ts), on a fresh bucket with real moves:
+ *  - nothing is touched for a day; then a new group a failed move left behind goes (details, card, roles, note), the
+ *    one the move stood on stays (only its note goes); the hand-off stays 90 days, then goes; the old group stays
+ *  - never removed: a new group with someone else's card, a chat, a hand-off of its own, roles without the request's
+ *    mark (a carry), anything written after the move, or whose old group can't be read; twin requests' notes (the move
+ *    stood under one of them) keep it; a stray hand-off goes after a day, one with no roles only after 90 days
+ *  - a list cut short leaves the last new group for the next run; a run stopped halfway is finished by the next
+ *  - (Fable, Dec 23) the `gone` marker after 90 days; an unreadable note; the delete and call limits; a random start
+ *    that wraps round
  */
 import { sha256hex, type Bucket } from "../src/lib/sync-server";
 import { getGroup, postChat, putCard, rolesAction, deleteCard } from "../src/lib/group-server";
@@ -30,6 +40,8 @@ import { cleanRemoved, clearRemovedNames, forgetRemovedName, isRemoved, MAX_REMO
 import { getMoved, putMeta } from "../src/lib/group-server";
 import { moveSecret, openHandoff, pairKey, sealHandoff, splitMoving, type Handoff } from "../src/lib/group-move";
 import { deriveKeys, newCode, seal } from "../src/lib/secret-code";
+import { groupHousekeeping, ORPHAN_QUIET_MS } from "../src/lib/group-housekeeping";
+import { MOVE_SETTLE_MS } from "../src/lib/group-removal";
 
 let pass = 0;
 let fail = 0;
@@ -88,9 +100,13 @@ function fakeBucket(): Bucket & { store: Map<string, Obj>; failNextRolesPut: boo
     async delete(key: string) {
       store.delete(key);
     },
-    async list({ prefix, limit = 1000 }: { prefix: string; limit?: number }) {
-      const keys = [...store.keys()].filter((k) => k.startsWith(prefix)).sort().slice(0, limit);
-      return { objects: keys.map((k) => ({ key: k, uploaded: store.get(k)!.uploaded, size: store.get(k)!.data.byteLength })) };
+    async list({ prefix, limit = 1000, cursor, startAfter }: { prefix: string; limit?: number; cursor?: string; startAfter?: string }) {
+      // (paged like R2: `cursor` is where the next page starts, `truncated` when there's more; `startAfter` a key)
+      const all = [...store.keys()].filter((k) => k.startsWith(prefix) && (!startAfter || k > startAfter)).sort();
+      const start = cursor ? Number(cursor) : 0;
+      const keys = all.slice(start, start + limit);
+      const more = start + limit < all.length;
+      return { objects: keys.map((k) => ({ key: k, uploaded: store.get(k)!.uploaded, size: store.get(k)!.data.byteLength })), truncated: more, ...(more ? { cursor: String(start + limit) } : {}) };
     },
   };
   return b;
@@ -519,6 +535,190 @@ check("damaged entries are cleaned", JSON.stringify(removedNames("G1", bad)) ===
   const r3 = await act3({ action: "move", to: k2.id, lead: btoa("z".repeat(60)), entries }, { "x-new-member-key": s2 });
   const roles3 = (await readRoles(bucket, k2.id))?.roles;
   check("the same move twice: the loser gets 412 and leaves the new group's roles in place", r3.status === 412 && roles3?.owner === id2 && roles3?.from === k.id);
+}
+
+/* ================= step 5: the housekeeping ================= */
+{
+  const hb = fakeBucket();
+  const DAY = 86_400_000;
+  const t0 = Date.now();
+  const keysOf = (prefix: string) => [...hb.store.keys()].filter((k) => k.startsWith(prefix));
+  const setOld = (key: string, at: number) => {
+    const o = hb.store.get(key)!;
+    hb.store.set(key, { ...o, uploaded: new Date(at) });
+  };
+  /** a group: the leader and a member, its details, its roles (the leader claims) */
+  const group = async () => {
+    const code = newCode();
+    const k = await deriveKeys(code, "group");
+    const L = await person();
+    const M = await person();
+    for (const p of [L, M]) await putCard(new Request(`https://example.test/api/group/${k.id}/${p.id}`, { method: "PUT", headers: { "x-member-key": p.secret }, body: card() }), k.id, p.id, hb);
+    hb.store.set(`group/${k.id}/meta`, { data: card(), uploaded: new Date(), etag: "m" });
+    const act = (extra: Record<string, unknown>, headers: Record<string, string> = {}) =>
+      rolesAction(new Request(`https://example.test/api/group/${k.id}/roles`, { method: "POST", headers: { "content-type": "application/json", "x-member-key": L.secret, ...headers }, body: JSON.stringify(extra) }), k.id, hb);
+    await act({ action: "claim" });
+    return { code, gid: k.id, L, M, act };
+  };
+  /** the leader's app's first steps of a move: the new group's details and the leader's card there */
+  const newGroup = async (L: Person) => {
+    const code2 = newCode();
+    const k2 = await deriveKeys(code2, "group");
+    const s2 = await moveSecret(L.secret, code2);
+    const id2 = await sha256hex(s2);
+    await putMeta(new Request(`https://example.test/api/group/${k2.id}`, { method: "PUT", headers: { "if-none-match": "*" }, body: card() }), k2.id, hb);
+    await putCard(new Request(`https://example.test/api/group/${k2.id}/${id2}`, { method: "PUT", headers: { "x-member-key": s2 }, body: card() }), k2.id, id2, hb);
+    return { code2, gid2: k2.id, s2, id2 };
+  };
+  const entries = (G: { L: Person; M: Person }) => ({ [G.L.id]: btoa("y".repeat(60)), [G.M.id]: btoa("w".repeat(60)) });
+  const moveTo = (G: Awaited<ReturnType<typeof group>>, n: Awaited<ReturnType<typeof newGroup>>, e: Record<string, string> = entries(G)) =>
+    G.act({ action: "move", to: n.gid2, lead: btoa("z".repeat(60)), entries: e }, { "x-new-member-key": n.s2 });
+
+  // a failed attempt (the roles really changed just before the commit), then the move that stands
+  const G = await group();
+  const failed = await newGroup(G.L);
+  const rk = `group/${G.gid}/roles`;
+  hb.beforePutOf = {
+    key: rk,
+    run: () => {
+      const cur = hb.store.get(rk)!;
+      const x = JSON.parse(new TextDecoder().decode(cur.data)) as { mods: Record<string, number> };
+      x.mods[G.M.id] = 1;
+      hb.store.set(rk, { data: new TextEncoder().encode(JSON.stringify(x)).buffer as ArrayBuffer, uploaded: new Date(), etag: crypto.randomUUID().slice(0, 8) });
+    },
+  };
+  check("housekeeping setup: a move that loses its race (412)", (await moveTo(G, failed)).status === 412);
+  check("…it leaves its new group (details, card, roles) and a note naming it", keysOf(`group/${failed.gid2}/`).length === 3 && keysOf(`groupmoving/${failed.gid2}/`).length === 1);
+  const note = JSON.parse(new TextDecoder().decode(hb.store.get(keysOf(`groupmoving/${failed.gid2}/`)[0])!.data)) as { from: string; owner: string };
+  check("…the note says where from and whose card (and nothing the old code reaches names it)", note.from === G.gid && note.owner === failed.id2 && !keysOf(`group/${G.gid}/`).concat(keysOf(`groupmoved/${G.gid}/`)).some((k) => new TextDecoder().decode(hb.store.get(k)!.data).includes(failed.gid2)));
+  // a request refused after the note (no entry for the leader): its new group has no roles
+  const refused = await newGroup(G.L);
+  const noLead = entries(G);
+  delete noLead[G.L.id];
+  check("housekeeping setup: a move refused after its note (400)", (await moveTo(G, refused, noLead)).status === 400 && keysOf(`groupmoving/${refused.gid2}/`).length === 1 && keysOf(`group/${refused.gid2}/`).length === 2);
+  const good = await newGroup(G.L);
+  check("housekeeping setup: the move that stands", (await moveTo(G, good)).status === 200);
+  const handoff = keysOf(`groupmoved/${G.gid}/`);
+  check("…one hand-off, and a note for the new group too", handoff.length === 1 && keysOf(`groupmoving/${good.gid2}/`).length === 1);
+  const oldGroup = keysOf(`group/${G.gid}/`).sort().join();
+  const goodGroup = () => keysOf(`group/${good.gid2}/`).sort().join();
+  const goodBefore = goodGroup();
+
+  let h = await groupHousekeeping(hb, t0 + 60_000);
+  check("within a day nothing is touched", h.deleted === 0 && keysOf(`group/${failed.gid2}/`).length === 3 && keysOf(`group/${refused.gid2}/`).length === 2);
+  h = await groupHousekeeping(hb, t0 + 2 * DAY);
+  check("a day on: the failed attempt's new group goes (details, card, roles, note)", keysOf(`group/${failed.gid2}/`).length === 0 && keysOf(`groupmoving/${failed.gid2}/`).length === 0);
+  check("…and the refused one's (details and card, note)", keysOf(`group/${refused.gid2}/`).length === 0 && keysOf(`groupmoving/${refused.gid2}/`).length === 0 && h.orphans === 2);
+  check("…the new group the move stood on stays whole; only its note goes", goodGroup() === goodBefore && keysOf(`groupmoving/${good.gid2}/`).length === 0);
+  check("…the hand-off and the old group stay", keysOf(`groupmoved/${G.gid}/`).join() === handoff.join() && keysOf(`group/${G.gid}/`).sort().join() === oldGroup);
+  h = await groupHousekeeping(hb, t0 + 89 * DAY);
+  check("at 89 days the hand-off is still there", keysOf(`groupmoved/${G.gid}/`).length === 1 && h.deleted === 0);
+  h = await groupHousekeeping(hb, t0 + 91 * DAY);
+  check("past 90 days the hand-off goes; the old group and the new one stay", !hb.store.has(handoff[0]) && h.handoffs === 1 && keysOf(`group/${G.gid}/`).sort().join() === oldGroup && goodGroup() === goodBefore);
+  check("…and a `gone` marker takes its place (the hub still knows the old gid moved)", keysOf(`groupmoved/${G.gid}/`).join() === `groupmoved/${G.gid}/gone`);
+  h = await groupHousekeeping(hb, t0 + 400 * DAY);
+  check("…the marker is never removed, and a later run skips it", hb.store.has(`groupmoved/${G.gid}/gone`) && h.handoffs === 0);
+
+  /* what it must never remove */
+  const later = t0 + 2 * DAY;
+  /** a note and a new group as a failed move leaves them, from group F */
+  const leftover = async (F: Awaited<ReturnType<typeof group>>, withRoles = true) => {
+    const n = await newGroup(F.L);
+    const nn = "c".repeat(16) + secret().slice(0, 16);
+    hb.store.set(`groupmoving/${n.gid2}/${nn}`, { data: new TextEncoder().encode(JSON.stringify({ v: 1, from: F.gid, owner: n.id2, at: Date.now() })).buffer as ArrayBuffer, uploaded: new Date(), etag: "n" });
+    if (withRoles) hb.store.set(`group/${n.gid2}/roles`, { data: new TextEncoder().encode(JSON.stringify({ owner: n.id2, mods: {}, joined: {}, at: 1, from: F.gid, mv: nn })).buffer as ArrayBuffer, uploaded: new Date(), etag: "r" });
+    return { ...n, nn };
+  };
+  const F = await group();
+  const control = await leftover(F);
+  const withOther = await leftover(F);
+  hb.store.set(`group/${withOther.gid2}/${"9".repeat(64)}`, { data: card(), uploaded: new Date(), etag: "o" });
+  const withChat = await leftover(F);
+  hb.store.set(`groupchat/${withChat.gid2}`, { data: card(), uploaded: new Date(), etag: "c" });
+  const withHandoff = await leftover(F);
+  hb.store.set(`groupmoved/${withHandoff.gid2}/${"d".repeat(32)}`, { data: card(), uploaded: new Date(), etag: "h" });
+  // (its own move stood: its roles name the hand-off; `mv` kept here so only the hand-off rule can keep it)
+  hb.store.set(`group/${withHandoff.gid2}/roles`, { data: new TextEncoder().encode(JSON.stringify({ owner: withHandoff.id2, mods: {}, joined: {}, at: 1, from: F.gid, mv: withHandoff.nn, moved: { at: Date.now(), n: "d".repeat(32) } })).buffer as ArrayBuffer, uploaded: new Date(), etag: "rh" });
+  const carried = await leftover(F);
+  hb.store.set(`group/${carried.gid2}/roles`, { data: new TextEncoder().encode(JSON.stringify({ owner: carried.id2, mods: {}, joined: {}, at: 1, from: F.gid })).buffer as ArrayBuffer, uploaded: new Date(), etag: "r2" });
+  const written = await leftover(F);
+  setOld(`group/${written.gid2}/meta`, Date.now() + ORPHAN_QUIET_MS + 60_000);
+  const noOld = await leftover(F);
+  const gone = "7".repeat(64);
+  const noOldNote = keysOf(`groupmoving/${noOld.gid2}/`)[0];
+  hb.store.set(noOldNote, { data: new TextEncoder().encode(JSON.stringify({ v: 1, from: gone, owner: noOld.id2, at: Date.now() })).buffer as ArrayBuffer, uploaded: new Date(), etag: "n2" });
+  // twin requests: two notes for one new group; the move stood under the second one's n
+  const T = await group();
+  const twin = await leftover(T);
+  const n2 = "e".repeat(32);
+  hb.store.set(`groupmoving/${twin.gid2}/${n2}`, { data: new TextEncoder().encode(JSON.stringify({ v: 1, from: T.gid, owner: twin.id2, at: Date.now() })).buffer as ArrayBuffer, uploaded: new Date(), etag: "n3" });
+  const tr = `group/${T.gid}/roles`;
+  const tx = JSON.parse(new TextDecoder().decode(hb.store.get(tr)!.data)) as Record<string, unknown>;
+  hb.store.set(tr, { data: new TextEncoder().encode(JSON.stringify({ ...tx, moved: { at: Date.now(), n: n2 } })).buffer as ArrayBuffer, uploaded: new Date(), etag: "t" });
+  // stray hand-offs: one that never became the move (old roles not moved), one whose group has no roles at all
+  const stray = `groupmoved/${F.gid}/${"f".repeat(32)}`;
+  hb.store.set(stray, { data: card(), uploaded: new Date(), etag: "s" });
+  const noRoles = `groupmoved/${"6".repeat(64)}/${"f".repeat(32)}`;
+  hb.store.set(noRoles, { data: card(), uploaded: new Date(), etag: "s2" });
+  hb.store.set(`groupmoved/not-a-gid/x`, { data: card(), uploaded: new Date(), etag: "s3" });
+
+  const keep = [withOther, withChat, withHandoff, carried, written, noOld, twin];
+  const snap = (n: { gid2: string }) => keysOf(`group/${n.gid2}/`).sort().join();
+  const before = keep.map(snap);
+  h = await groupHousekeeping(hb, later);
+  check("the control leftover goes (so the cases below are really kept, not missed)", keysOf(`group/${control.gid2}/`).length === 0);
+  const names = ["someone else's card", "a chat", "a hand-off of its own", "roles without the request's mark (a carry)", "something written after the move", "an old group that can't be read", "twin notes, the move stood under one"];
+  keep.forEach((n, i) => check(`kept: a new group with ${names[i]}`, snap(n) === before[i] && snap(n) !== ""));
+  check("…the twin's notes go (the move stood); the unreadable one's note stays for now", keysOf(`groupmoving/${twin.gid2}/`).length === 0 && hb.store.has(noOldNote));
+  check("a stray hand-off (never the move) goes after a day", !hb.store.has(stray));
+  check("a hand-off whose group has no roles stays until 90 days; a key that isn't ours is left alone", hb.store.has(noRoles) && hb.store.has(`groupmoved/not-a-gid/x`));
+  h = await groupHousekeeping(hb, t0 + 91 * DAY);
+  check("…after 90 days it goes, and the notes kept for groups left alone go too (the groups stay)", !hb.store.has(noRoles) && !hb.store.has(noOldNote) && snap(noOld) === before[5] && snap(withOther) === before[0]);
+  check("a fresh stray hand-off isn't touched", await (async () => {
+    hb.store.set(stray, { data: card(), uploaded: new Date(), etag: "s4" });
+    await groupHousekeeping(hb, Date.now() + 60_000);
+    return hb.store.has(stray);
+  })());
+
+  // an unreadable note: its group is left alone (the note goes after 90 days)
+  const U = await group();
+  const unread = await leftover(U);
+  const unreadNote = keysOf(`groupmoving/${unread.gid2}/`)[0];
+  hb.store.set(unreadNote, { data: new TextEncoder().encode("not json").buffer as ArrayBuffer, uploaded: new Date(), etag: "u" });
+  const unreadBefore = snap(unread);
+  await groupHousekeeping(hb, later);
+  check("an unreadable note: its new group is left alone", snap(unread) === unreadBefore && hb.store.has(unreadNote));
+  await groupHousekeeping(hb, t0 + 95 * DAY);
+  check("…after 90 days the note goes, the group still stays", snap(unread) === unreadBefore && !hb.store.has(unreadNote));
+
+  // limits: deletes and bucket calls per run; what's left is done by the next run
+  const Lm = await group();
+  const lm = [await leftover(Lm), await leftover(Lm), await leftover(Lm)];
+  h = await groupHousekeeping(hb, later + 100 * DAY, { maxDeletes: 2 });
+  check("maxDeletes: the run stops early and says so", !h.complete && h.orphans <= 1 && lm.filter((n) => snap(n) !== "").length >= 2);
+  h = await groupHousekeeping(hb, later + 100 * DAY, { maxDeletes: 1 });
+  check("maxDeletes is kept inside an item too (exactly 1 delete)", !h.complete && h.deleted === 1);
+  h = await groupHousekeeping(hb, later + 100 * DAY, { maxCalls: 3 });
+  check("maxCalls: the run stops early and says so", !h.complete && h.deleted === 0);
+  h = await groupHousekeeping(hb, later + 100 * DAY);
+  check("…the next full run finishes them", h.complete && lm.every((n) => snap(n) === ""));
+  // the lists start at a random point and wrap round: every start sees everything
+  const W = await group();
+  const wr = [await leftover(W), await leftover(W), await leftover(W), await leftover(W)];
+  h = await groupHousekeeping(hb, later + 100 * DAY, { start: wr[2].gid2.slice(0, 2) });
+  check("a run starting in the middle wraps round and removes all of them", h.complete && wr.every((n) => snap(n) === ""));
+
+  // a list cut short: the last new group in it waits for the next run; a run that stops halfway is finished next time
+  const P1 = await group();
+  const a = await leftover(P1);
+  const b = await leftover(P1);
+  h = await groupHousekeeping(hb, later + 100 * DAY, { pages: 1, pageSize: 1, start: null });
+  check("a list cut short: not complete, and nothing past where it stopped is removed", !h.complete && snap(a) !== "" && snap(b) !== "");
+  const [firstG] = [a, b].sort((x, y) => (x.gid2 < y.gid2 ? -1 : 1));
+  hb.store.delete(`group/${firstG.gid2}/meta`); // (a run that stopped after deleting some of it)
+  h = await groupHousekeeping(hb, later + 100 * DAY);
+  check("…the next full run removes both, a half-removed one included", h.complete && snap(a) === "" && snap(b) === "" && keysOf(`groupmoving/${a.gid2}/`).length === 0);
+  check("(MOVE_SETTLE_MS is a day)", MOVE_SETTLE_MS === DAY);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

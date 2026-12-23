@@ -130,6 +130,16 @@ export const MOVED_TEXT = "This group moved to a new code.";
 export const MOVED_SERVER_TEXT = "This group moved to a new code. Reload the page to follow it.";
 /** The hand-off (and the old chat) stay this long. */
 export const MOVE_KEEP_MS = 90 * 86_400_000;
+/**
+ * (Dec 23, step 4) An open group's listing waits this long after a move for the leader's app to move it to the new code
+ * (src/lib/group-listings-server.ts moveListing); joining from it is refused meanwhile, and after it the listing goes.
+ */
+export const MOVE_RELIST_GRACE_MS = 60 * 60_000;
+/**
+ * (Dec 23, step 5) A move request is long finished after this: the housekeeping (src/lib/group-housekeeping.ts) only
+ * touches a hand-off that never became the move, or a new group that was never used, once this has passed.
+ */
+export const MOVE_SETTLE_MS = 86_400_000;
 /** At most this many entries (a group holds 50 people), and these sizes (base64 letters). */
 export const MOVE_MAX_ENTRIES = 60;
 export const MOVE_ENTRY_MAX = 800;

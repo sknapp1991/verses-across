@@ -19,6 +19,7 @@ import type { ListingInput, OwnListing, PublicListing } from "./open-groups";
 import { clearGroupSafety, type MessageReport } from "./group-safety";
 import { clearRemovedNames, isRemoved, MOVED_TEXT, moveProblem } from "./group-removal";
 import { moveSecret, openHandoff, sealHandoff, splitMoving, type Handoff } from "./group-move";
+import { followListing, type ListingFollow } from "./group-listing-follow";
 import { familyShare, openShare, quietForOpen, sharesBook, type Share } from "./share-defaults";
 import { getStreakView } from "./settings";
 import { isStreakBadge } from "./streak-view";
@@ -787,7 +788,8 @@ function replaceGroup(oldCode: string, g2: MyGroup) {
 }
 
 /** What the leader is told after a move: who was handed the new code, who needs a new invite. */
-export type MoveResult = { code: string; handed: string[]; needInvite: string[]; unlisted: boolean };
+/** `listing`: what became of its open groups listing (src/lib/group-listing-follow.ts). */
+export type MoveResult = { code: string; handed: string[]; needInvite: string[]; listing: ListingFollow };
 const moveNotes = new Map<string, MoveResult>();
 /** The move's result, for the new group's card (the old card is gone by then), until the leader taps OK (this page view). */
 export const peekMoveNote = (code: string): MoveResult | null => moveNotes.get(code) ?? null;
@@ -822,24 +824,22 @@ export async function moveGroup(g0: MyGroup, view: GroupView, confirmed: string[
   }).catch(() => null);
   if (!res) throw new Error(navigator.onLine ? "Couldn’t move the group right now. Try again." : "You’re offline. Try again when you’re back online.");
   if (!res.ok) throw new Error(((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "Couldn’t move the group.");
-  // (Fable, Dec 23) an open group leaves the directory only now the move stands, so a failed move leaves it listed; the
-  // server also drops a moved group's listing on its own (joinOpen, the housekeeping)
-  let unlisted = false;
-  try {
-    const st = await getListing(g);
-    if (st.listing?.listed) {
-      await unlistGroup(g);
-      unlisted = true;
-    }
-  } catch {
-    /* not listed, or the directory isn't reachable: the server drops it when someone next asks */
+  // (Dec 23, step 4) the group's listing follows it to the new code, only now the move stands (so a failed move leaves
+  // it listed under the old code). If it can't, the old one is taken out, as before (Fable, Dec 23); the server also
+  // drops a moved group's listing on its own an hour after the move (joinOpen, the housekeeping)
+  const follow = await followListing({ fetch: (u, i) => fetch(u, i), oldGid: k1.id, newGid: k2.id, oldSecret: g.secret, newSecret: g2.secret, oldCode: g.code, newCode: code2 }).catch(
+    (): ListingFollow => "unknown",
+  );
+  if (follow === "relisted") {
+    noteListedHere(g2.code);
+    noteOpenKnown(g2.code, true);
   }
   const name = (id: string) => moving.find((m) => m.id === id)?.name ?? "Someone";
   const result: MoveResult = {
     code: code2,
     handed: Object.keys(sealed.to).filter((id) => id !== view.me).map(name),
     needInvite: [...sealed.missing.map(name), ...later.map((m) => m.name)],
-    unlisted,
+    listing: follow,
   };
   moveNotes.set(code2, result);
   replaceGroup(g.code, g2);

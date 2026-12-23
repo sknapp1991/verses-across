@@ -210,7 +210,8 @@ export default function AboutPage() {
               group&rsquo;s code, so only people with the code can see it. Leaving a group removes your card. Messages in a
               group&rsquo;s chat are encrypted the same way before they leave your device; a whisper (/w) is encrypted so
               only you and the person you whisper to can read it. The server keeps a group&rsquo;s newest 300 messages
-              (it shows none older than 90 days and removes them the next time someone writes), can&rsquo;t read any of
+              (it shows none older than 90 days and removes them the next time someone writes; a group that moved to a new code
+              takes no more messages, so its old chat stays stored, still unreadable to us, though never shown past 90 days), can&rsquo;t read any of
               them, and sees only when each was sent, by which anonymous member number, and to whom a whisper goes.
               Messages stay after you leave a group. If you report a message, we keep the reason, your note, and the
               message&rsquo;s words only if you tick the box, for 90 days, with a scrambled form of your member number so each

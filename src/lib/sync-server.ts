@@ -10,7 +10,8 @@ export type Bucket = {
   head(key: string): Promise<Omit<R2Obj, "arrayBuffer"> | null>;
   put(key: string, value: ArrayBuffer, opts?: { onlyIf?: { etagMatches?: string } }): Promise<{ httpEtag: string } | null>;
   delete(key: string): Promise<void>;
-  list(o: { prefix: string; limit?: number }): Promise<{ objects: { key: string; uploaded: Date; size: number }[] }>;
+  /** (`cursor`/`truncated`/`startAfter`: R2's paging, used by the housekeeping; the routes ask for one page) */
+  list(o: { prefix: string; limit?: number; cursor?: string; startAfter?: string }): Promise<{ objects: { key: string; uploaded: Date; size: number }[]; truncated?: boolean; cursor?: string }>;
 };
 type Limiter = { limit(o: { key: string }): Promise<{ success: boolean }> };
 

@@ -14,6 +14,9 @@
  *  - (Dec 22) reporting a chat message: members only (others told to open the group again), never one's own, a whisper only by
  *    its recipient, the words only when sent, one per member per message, real errors for members (429, 404), nothing
  *    readable about the reporter stored, pruned after 90 days
+ *  - (Dec 23, step 4) a moved group's listing waits an hour for the leader's app, then goes; the listing follows the group
+ *    to its new code (proof of both codes and both places, only the move that stood, reports kept, never a hidden one,
+ *    and a group that came from a hidden one can't be listed fresh)
  *  - the CREATE statements agree in the site, the hub and data/groups/listings.sql
  */
 import { DatabaseSync } from "node:sqlite";
@@ -35,6 +38,8 @@ import {
   joinOpen,
   listOpen,
   LISTINGS_DDL,
+  moveListing,
+  HIDDEN_HOPS,
   putListing,
   reportOpen,
   reportMessage,
@@ -45,6 +50,8 @@ import {
   type ListingsEnv,
 } from "../src/lib/group-listings-server";
 import { booksOfWork, catalog, sideOfWork } from "../src/lib/catalog";
+import { putCard, putMeta, rolesAction } from "../src/lib/group-server";
+import { followListing } from "../src/lib/group-listing-follow";
 
 let pass = 0;
 let fail = 0;
@@ -550,7 +557,8 @@ check("the cap counts listed and under review only (hidden ones don't)", r.statu
 /* ---- 10d. (Dec 23, step 2; Fable) a group that moved to a new code leaves the directory ---- */
 {
   now += 2 * 86_400_000; // (a fresh day: the day's listing counts start again)
-  const movedRoles = (g: { ids: string[] }) => bytes(JSON.stringify({ owner: g.ids[0], mods: {}, joined: {}, at: now, moved: { at: now, n: "0".repeat(32) } }));
+  // (Dec 23, step 4) moved more than an hour ago: past the wait for the leader's app to move the listing
+  const movedRoles = (g: { ids: string[] }, at = now - 2 * 3600_000) => bytes(JSON.stringify({ owner: g.ids[0], mods: {}, joined: {}, at: now, moved: { at, n: "0".repeat(32) } }));
   const M = await makeGroup(1);
   let x = await J(await PUT(M, M.keys[0], form(M.code), "198.51.100.90"));
   const mlid = String((x.body?.listing as { lid?: string } | undefined)?.lid);
@@ -571,6 +579,293 @@ check("the cap counts listed and under review only (hidden ones don't)", r.statu
   const shown = (await listOpen(req("/api/groups/open?x=moved"), env).then((r) => r.json())) as { listings: { lid: string }[] };
   check("moved: the directory's housekeeping drops a moved group's listing", !shown.listings.some((l) => l.lid === nlid) && !db.raw.prepare("SELECT 1 FROM group_listings WHERE lid = ?").get(nlid));
   check("housekeeping: moved is a reason to drop", dropReason({ members: 2, ownerSeen: new Date(now).toISOString(), moved: true }, now) === "moved");
+  // (Dec 23, step 4) just moved: the listing waits for the leader's app (an hour), it isn't broken or abandoned
+  check("housekeeping: just moved (under an hour) is no reason to drop", dropReason({ members: 2, ownerSeen: new Date(now).toISOString(), moved: true, movedAt: now - 60_000 }, now) === null);
+  check("housekeeping: moved over an hour ago is", dropReason({ members: 2, ownerSeen: new Date(now).toISOString(), moved: true, movedAt: now - 3600_001 }, now) === "moved");
+  check("housekeeping: a move time in the future counts as moved (not held)", dropReason({ members: 2, ownerSeen: new Date(now).toISOString(), moved: true, movedAt: now + 60_000 }, now) === "moved");
+  const W = await makeGroup(1);
+  x = await J(await PUT(W, W.keys[0], form(W.code), "198.51.100.94"));
+  const wlid = String((x.body?.listing as { lid?: string } | undefined)?.lid);
+  await bucket.put(`group/${W.gid}/roles`, movedRoles(W, now - 60_000));
+  x = await J(await joinOpen(req(`/api/groups/open/${wlid}/join`, { method: "POST", ip: "198.51.100.95" }), wlid, env));
+  check("just moved: joining is refused for now (409), with no code", x.status === 409 && /moving to a new code/.test(String(x.body?.error)) && !JSON.stringify(x.body).includes(W.code));
+  check("just moved: the listing is kept (for the leader's app to move it)", !!db.raw.prepare("SELECT 1 FROM group_listings WHERE lid = ?").get(wlid));
+  db.raw.prepare("UPDATE group_listings SET stats_at = NULL WHERE lid = ?").run(wlid);
+  await listOpen(req("/api/groups/open?x=moving"), env);
+  check("just moved: the directory's refresh keeps it too", !!db.raw.prepare("SELECT 1 FROM group_listings WHERE lid = ?").get(wlid));
+  now += 2 * 3600_000;
+  x = await J(await joinOpen(req(`/api/groups/open/${wlid}/join`, { method: "POST", ip: "198.51.100.96" }), wlid, env));
+  check("an hour on with no move of the listing: it goes (the fallback)", x.status === 404 && !db.raw.prepare("SELECT 1 FROM group_listings WHERE lid = ?").get(wlid));
+}
+
+/* ---- 10e. (Dec 23, step 4) the listing follows the group to its new code (real moves through moveAction) ---- */
+{
+  now += 2 * 86_400_000;
+  const P = async () => {
+    const k = secret();
+    return { key: k, id: await sha256hex(k) };
+  };
+  const enc = (v: unknown) => bytes(JSON.stringify(v));
+  const rawOf = async (key: string) => JSON.parse(new TextDecoder().decode(await (await bucket.get(key))!.arrayBuffer())) as Record<string, unknown>;
+  /** A real move (src/lib/group-server.ts moveAction): the leader's app writes the new group's details and card, then
+   * POSTs the move. Returns the new code, gid, the leader's new secret and the move's n. */
+  async function realMove(g: { gid: string; keys: string[]; ids: string[] }) {
+    const code2 = newCode();
+    const gid2 = (await deriveKeys(code2, "group")).id;
+    const lead2 = await P();
+    const meta = await putMeta(new Request(`https://versesacross.com/api/group/${gid2}`, { method: "PUT", headers: { "if-none-match": "*" }, body: bytes("y".repeat(40)) }), gid2, bucket);
+    const card = await putCard(new Request(`https://versesacross.com/api/group/${gid2}/${lead2.id}`, { method: "PUT", headers: { "x-member-key": lead2.key }, body: bytes("x".repeat(40)) }), gid2, lead2.id, bucket);
+    const res = await rolesAction(
+      new Request(`https://versesacross.com/api/group/${g.gid}/roles`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-member-key": g.keys[0], "x-new-member-key": lead2.key },
+        body: JSON.stringify({ action: "move", to: gid2, lead: btoa("z".repeat(60)), entries: { [g.ids[0]]: btoa("y".repeat(60)) } }),
+      }),
+      g.gid,
+      bucket,
+      now,
+    );
+    const n = String(((await rawOf(`group/${g.gid}/roles`)).moved as { n?: string } | undefined)?.n);
+    return { code2, gid2, lead2, n, ok: meta.ok && card.ok && res.status === 200 };
+  }
+  /** a member follows into the new group and carries their place over (this rewrites the new roles, dropping `mv`) */
+  async function carry(g: { gid: string; keys: string[] }, gid2: string) {
+    const m2 = await P();
+    await putCard(new Request(`https://versesacross.com/api/group/${gid2}/${m2.id}`, { method: "PUT", headers: { "x-member-key": m2.key }, body: bytes("x".repeat(40)) }), gid2, m2.id, bucket);
+    return rolesAction(
+      new Request(`https://versesacross.com/api/group/${gid2}/roles`, { method: "POST", headers: { "content-type": "application/json", "x-member-key": m2.key, "x-old-member-key": g.keys[1] }, body: JSON.stringify({ action: "carry" }) }),
+      gid2,
+      bucket,
+      now,
+    );
+  }
+  const MOVE = (g: { gid: string }, oldKey: string, newKey: string, body: Record<string, unknown>, ip = "198.51.100.120", e: ListingsEnv = env) =>
+    moveListing(
+      new Request(`https://versesacross.com/api/group/${g.gid}/listing`, {
+        method: "POST",
+        headers: { "cf-connecting-ip": ip, "content-type": "application/json", "x-member-key": oldKey, "x-new-member-key": newKey },
+        body: JSON.stringify(body),
+      }),
+      g.gid,
+      e,
+    ).then(J);
+  const rowOf = (lid: string) => db.raw.prepare("SELECT * FROM group_listings WHERE lid = ?").get(lid) as Record<string, unknown> | undefined;
+  const listIt = async (g: { gid: string; code: string; keys: string[] }, ip: string) => {
+    const x = await J(await PUT(g, g.keys[0], form(g.code), ip));
+    return String((x.body?.listing as { lid?: string } | undefined)?.lid);
+  };
+  /** the app's side (src/lib/group-listing-follow.ts) against the real handlers; `sent` keeps every request body */
+  type Hook = (method: string, url: string, run: () => Promise<Response>) => Promise<Response>;
+  const appFollow = (g: { gid: string; code: string; keys: string[] }, mv: { gid2: string; code2: string; lead2: { key: string } }, hook?: Hook) => {
+    const sent: string[] = [];
+    const f = async (u: string, init: RequestInit = {}) => {
+      const gid = /\/api\/group\/([a-f0-9]{64})\/listing/.exec(u)![1];
+      const method = init.method ?? "GET";
+      if (typeof init.body === "string") sent.push(init.body);
+      const run = () => {
+        const r = new Request(`https://versesacross.com${u}`, { method, headers: { ...(init.headers as Record<string, string>), "cf-connecting-ip": "198.51.100.150" }, ...(init.body ? { body: init.body } : {}) });
+        return method === "POST" ? moveListing(r, gid, env) : method === "DELETE" ? deleteListing(r, gid, env) : getListing(r, gid, env);
+      };
+      return hook ? hook(method, u, run) : run();
+    };
+    const result = followListing({ fetch: f, oldGid: g.gid, newGid: mv.gid2, oldSecret: g.keys[0], newSecret: mv.lead2.key, oldCode: g.code, newCode: mv.code2, sleep: async () => {} });
+    return result.then((r) => ({ r, sent }));
+  };
+
+  const G = await makeGroup(2);
+  const lid = await listIt(G, "198.51.100.110");
+  check("follow: an open group is listed", !!rowOf(lid));
+  await reportOpen(req(`/api/groups/open/${lid}/report`, { method: "POST", ip: "198.51.100.111", body: JSON.stringify({ reason: "spam", note: "", website: "", openMs: 5000 }) }), lid, env);
+  let x = await MOVE(G, G.keys[0], secret(), { action: "move", to: "1".repeat(64) });
+  check("follow: refused before the group has moved (409)", x.status === 409 && /hasn't moved/.test(String(x.body?.error)));
+  const mv = await realMove(G);
+  check("a real move (moveAction) stands", mv.ok);
+  check("…it leaves the note the listing checks (groupmoving/<gid2>/<n>, from the old gid)", (await rawOf(`groupmoving/${mv.gid2}/${mv.n}`)).from === G.gid);
+  check("…and the new roles carry its mark (mv = n)", (await rawOf(`group/${mv.gid2}/roles`)).mv === mv.n);
+  x = await MOVE(G, G.keys[1], mv.lead2.key, { action: "move", to: mv.gid2 });
+  check("follow: only the old group's leader (a member is refused, 403)", x.status === 403);
+  x = await MOVE(G, G.keys[0], secret(), { action: "move", to: mv.gid2 });
+  check("follow: the leader must prove their place in the new group too (403)", x.status === 403);
+  x = await MOVE(G, G.keys[0], mv.lead2.key, { action: "move", to: "not-a-gid" });
+  check("follow: the new gid must be a gid (400)", x.status === 400);
+  x = await MOVE(G, G.keys[0], mv.lead2.key, { action: "move", to: mv.gid2, code: newCode(), code2: mv.code2 });
+  check("follow: codes sent must be this group's (403)", x.status === 403 && /isn't this group's/.test(String(x.body?.error)));
+  x = await MOVE(G, G.keys[0], mv.lead2.key, { action: "move", to: mv.gid2, code: G.code, code2: newCode() });
+  check("follow: …and the new group's (403)", x.status === 403 && /isn't the new group's/.test(String(x.body?.error)));
+  const other = await makeGroup(1);
+  x = await MOVE(G, G.keys[0], other.keys[0], { action: "move", to: other.gid });
+  check("follow: a new group that didn't come from this one is refused (403)", x.status === 403 && /isn't the group this one moved to/.test(String(x.body?.error)));
+  // a leftover new group from an earlier, failed attempt (from this gid, but not the move that stood)
+  const stray = (await deriveKeys(newCode(), "group")).id;
+  const strayLead = await P();
+  await bucket.put(`group/${stray}/${strayLead.id}`, bytes("x".repeat(40)));
+  await bucket.put(`group/${stray}/roles`, enc({ owner: strayLead.id, mods: {}, joined: {}, at: now, from: G.gid, mv: "e".repeat(32) }));
+  x = await MOVE(G, G.keys[0], strayLead.key, { action: "move", to: stray });
+  check("follow: a new group from a failed earlier attempt is refused (403)", x.status === 403);
+  check("follow: an unknown action is refused", (await MOVE(G, G.keys[0], mv.lead2.key, { action: "nope", to: mv.gid2 })).status === 400);
+  const busy: ListingsEnv = { ...env, DIRECTORY_LIMIT: { limit: async () => ({ success: false }) } };
+  check("follow: the network's limit applies", (await MOVE(G, G.keys[0], mv.lead2.key, { action: "move", to: mv.gid2 }, "198.51.100.112", busy)).status === 429);
+  x = await MOVE(G, G.keys[0], mv.lead2.key, { action: "move", to: mv.gid2 });
+  check("follow: an open listing asks for the codes first (409 needCode), and nothing changes", x.status === 409 && x.body?.needCode === true && rowOf(lid)?.gid === G.gid);
+
+  const f1 = await appFollow(G, mv);
+  const r = rowOf(lid);
+  check("follow (the app): the listing moves (same lid, new gid, the new code)", f1.r === "relisted" && r?.gid === mv.gid2 && r?.code === mv.code2, f1.r);
+  check("follow: the old code isn't stored any more", !db.raw.prepare("SELECT 1 FROM group_listings WHERE code = ?").get(G.code));
+  check("follow: its report stays with it", (db.raw.prepare("SELECT COUNT(*) AS n FROM group_listing_reports WHERE lid = ?").get(lid) as { n: number }).n === 1);
+  check("follow: its numbers are the new group's", r?.members === 1);
+  check("follow: the app's first request carried no code; the codes went only after the server asked", !f1.sent[0].includes("code") && f1.sent.slice(1).some((b) => b.includes(mv.code2)));
+  x = await MOVE(G, G.keys[0], mv.lead2.key, { action: "move", to: mv.gid2 });
+  check("follow: sent twice, the second just says it's done", x.status === 200 && rowOf(lid)?.gid === mv.gid2);
+  x = await J(await joinOpen(req(`/api/groups/open/${lid}/join`, { method: "POST", ip: "198.51.100.113" }), lid, env));
+  check("follow: joining from the directory now hands out the new code", x.status === 200 && x.body?.code === mv.code2, JSON.stringify(x.body));
+  const shown = (await listOpen(req("/api/groups/open?x=follow"), env).then((res) => res.json())) as { listings: { lid: string }[] };
+  check("follow: it's in the directory, with no code or gid in the list", shown.listings.some((l) => l.lid === lid) && !JSON.stringify(shown).includes(mv.code2) && !JSON.stringify(shown).includes(mv.gid2));
+  x = await J(await getListing(req(`/api/group/${mv.gid2}/listing`, { key: mv.lead2.key }), mv.gid2, env));
+  check("follow: the new group's leader sees it listed", x.status === 200 && (x.body?.listing as { lid?: string } | null)?.lid === lid);
+  now += 60_000;
+  x = await J(await PUT({ gid: mv.gid2 }, mv.lead2.key, form(mv.code2, { name: "Psalms, moved" }), "198.51.100.114"));
+  check("follow: the new leader can update it as usual", x.status === 200 && rowOf(lid)?.name === "Psalms, moved");
+
+  // the move's note proves it once a carry has dropped the new roles' mark; without either, refused
+  const H = await makeGroup(2);
+  const hlid = await listIt(H, "198.51.100.115");
+  const mvH = await realMove(H);
+  check("a member carries over in the new group (the real carry drops `mv`)", (await carry(H, mvH.gid2)).status === 200 && !("mv" in (await rawOf(`group/${mvH.gid2}/roles`))));
+  check("follow: proven by the move's note", (await appFollow(H, mvH)).r === "relisted" && rowOf(hlid)?.gid === mvH.gid2);
+  const K = await makeGroup(2);
+  const klid = await listIt(K, "198.51.100.117");
+  const mvK = await realMove(K);
+  await carry(K, mvK.gid2);
+  bucket.store.delete(`groupmoving/${mvK.gid2}/${mvK.n}`);
+  x = await MOVE(K, K.keys[0], mvK.lead2.key, { action: "move", to: mvK.gid2, code: K.code, code2: mvK.code2 }, "198.51.100.118");
+  check("follow: with neither mark nor note it's refused, and the listing stays put", x.status === 403 && rowOf(klid)?.gid === K.gid);
+
+  // (Fable) a listing the leader took out (code forgotten) but kept for its reports: moves without the new code ever
+  // being sent, stays unlisted, and the leader is told nothing
+  const U = await makeGroup(1);
+  const ulid = await listIt(U, "198.51.100.121");
+  db.raw.prepare("UPDATE group_listings SET code = NULL, reports = 1 WHERE lid = ?").run(ulid);
+  const mvU = await realMove(U);
+  const fU = await appFollow(U, mvU);
+  check("unlisted row: it moves, still without a code", fU.r === "none" && rowOf(ulid)?.gid === mvU.gid2 && rowOf(ulid)?.code === null, fU.r);
+  check("unlisted row: neither code was ever sent", !fU.sent.some((b) => b.includes(mvU.code2) || b.includes(U.code)));
+  const U2 = await makeGroup(1);
+  const u2lid = await listIt(U2, "198.51.100.130");
+  db.raw.prepare("UPDATE group_listings SET code = NULL WHERE lid = ?").run(u2lid);
+  const mvU2 = await realMove(U2);
+  x = await MOVE(U2, U2.keys[0], mvU2.lead2.key, { action: "move", to: mvU2.gid2, code: U2.code, code2: mvU2.code2 }, "198.51.100.131");
+  check("unlisted row: a new code sent anyway isn't kept", x.status === 200 && rowOf(u2lid)?.code === null);
+
+  // (Fable) the reply lost after the move landed, and every retry failing: the app looks at the new group first
+  const L1 = await makeGroup(1);
+  const l1lid = await listIt(L1, "198.51.100.132");
+  const mvL1 = await realMove(L1);
+  let landed = false;
+  const fL1 = await appFollow(L1, mvL1, async (method, _u, run) => {
+    if (method !== "POST") return run();
+    if (!landed) {
+      const res = await run();
+      if (res.status === 200) landed = true;
+      else return res; // (the needCode answer comes through)
+    }
+    throw new TypeError("network"); // (the reply is lost; later tries fail too)
+  });
+  check("lost reply: the leader is told it moved (not 'taken out'), and it really did", fL1.r === "relisted" && landed && rowOf(l1lid)?.gid === mvL1.gid2 && rowOf(l1lid)?.code === mvL1.code2, fL1.r);
+  // the server stumbling every time: the old listing is taken out, and the leader is told so
+  const L2 = await makeGroup(1);
+  const l2lid = await listIt(L2, "198.51.100.133");
+  const mvL2 = await realMove(L2);
+  const fL2 = await appFollow(L2, mvL2, async (method, _u, run) => (method === "POST" ? new Response("{}", { status: 503 }) : run()));
+  check("server down for the move: the old listing is taken out ('unlisted')", fL2.r === "unlisted" && !rowOf(l2lid), fL2.r);
+  // (Fable) the move lands late, while the app is taking the old listing out: it looks again and says "relisted"
+  const L4 = await makeGroup(1);
+  const l4lid = await listIt(L4, "198.51.100.140");
+  const mvL4 = await realMove(L4);
+  const fL4 = await appFollow(L4, mvL4, async (method, _u, run) => {
+    if (method === "POST") return new Response("{}", { status: 503 });
+    if (method === "DELETE") await MOVE(L4, L4.keys[0], mvL4.lead2.key, { action: "move", to: mvL4.gid2, code: L4.code, code2: mvL4.code2 }, "198.51.100.141");
+    return run();
+  });
+  check("late move during the take-out: told 'relisted', and it is", fL4.r === "relisted" && rowOf(l4lid)?.gid === mvL4.gid2 && rowOf(l4lid)?.code === mvL4.code2, fL4.r);
+  // and nothing can be checked afterwards: 'unknown', nothing taken out
+  const L3 = await makeGroup(1);
+  const l3lid = await listIt(L3, "198.51.100.134");
+  const mvL3 = await realMove(L3);
+  let gets = 0;
+  const fL3 = await appFollow(L3, mvL3, async (method, _u, run) => {
+    if (method === "GET" && gets++ === 0) return run();
+    throw new TypeError("offline");
+  });
+  check("offline after the first check: 'unknown', and the old listing is left for the server's hour", fL3.r === "unknown" && rowOf(l3lid)?.gid === L3.gid, fL3.r);
+
+  // hidden by the team: it doesn't follow, and the new group can't be listed fresh either (nor after a second move)
+  const Hd = await makeGroup(1);
+  const hdlid = await listIt(Hd, "198.51.100.123");
+  db.raw.prepare("UPDATE group_listings SET status = 'hidden', code = NULL WHERE lid = ?").run(hdlid);
+  const mvHd = await realMove(Hd);
+  check("hidden: the app doesn't try ('none')", (await appFollow(Hd, mvHd)).r === "none");
+  x = await MOVE(Hd, Hd.keys[0], mvHd.lead2.key, { action: "move", to: mvHd.gid2 }, "198.51.100.124");
+  check("hidden: the listing doesn't follow (409) and stays hidden at the old gid", x.status === 409 && rowOf(hdlid)?.gid === Hd.gid && rowOf(hdlid)?.status === "hidden");
+  x = await J(await PUT({ gid: mvHd.gid2 }, mvHd.lead2.key, form(mvHd.code2), "198.51.100.125"));
+  check("hidden: the new group can't be listed fresh", x.status === 409 && /took this group out/.test(String(x.body?.error)));
+  const mvHd2 = await realMove({ gid: mvHd.gid2, keys: [mvHd.lead2.key], ids: [mvHd.lead2.id] });
+  x = await J(await PUT({ gid: mvHd2.gid2 }, mvHd2.lead2.key, form(mvHd2.code2), "198.51.100.126"));
+  check("hidden: nor after moving a second time (real moves)", mvHd2.ok && x.status === 409 && /took this group out/.test(String(x.body?.error)));
+  // (Fable) under the team's review: same, so moving can't dodge a review
+  const Rv = await makeGroup(1);
+  const rvlid = await listIt(Rv, "198.51.100.135");
+  db.raw.prepare("UPDATE group_listings SET status = 'review' WHERE lid = ?").run(rvlid);
+  const mvRv = await realMove(Rv);
+  x = await J(await PUT({ gid: mvRv.gid2 }, mvRv.lead2.key, form(mvRv.code2), "198.51.100.136"));
+  check("review: a group that moved away from a listing under review can't be listed fresh", x.status === 409 && /still looking at it/.test(String(x.body?.error)));
+  // past the hour, the review row isn't dropped and hands out nothing; if the team restores it, the next join drops it
+  now += 2 * 3600_000;
+  db.raw.prepare("UPDATE group_listings SET stats_at = NULL WHERE lid = ?").run(rvlid);
+  await listOpen(req("/api/groups/open?x=review"), env);
+  x = await J(await joinOpen(req(`/api/groups/open/${rvlid}/join`, { method: "POST", ip: "198.51.100.142" }), rvlid, env));
+  check("review, moved, past the hour: the row stays (still blocking) and no code is handed out", !!rowOf(rvlid) && x.status === 404 && !JSON.stringify(x.body).includes(Rv.code));
+  db.raw.prepare("UPDATE group_listings SET status = 'listed', mod_at = ? WHERE lid = ?").run(new Date(now).toISOString(), rvlid);
+  x = await J(await joinOpen(req(`/api/groups/open/${rvlid}/join`, { method: "POST", ip: "198.51.100.143" }), rvlid, env));
+  check("review restored by the team: the next join hands out nothing and drops it (moved)", x.status === 404 && !rowOf(rvlid) && !JSON.stringify(x.body).includes(Rv.code));
+  // a long chain: 12 moves back to a hidden listing (past the old limit of 8) is still caught; past HIDDEN_HOPS it isn't
+  const chain = async (hops: number) => {
+    const ids: string[] = [];
+    for (let i = 0; i <= hops; i++) ids.push((await deriveKeys(newCode(), "group")).id);
+    db.raw
+      .prepare("INSERT INTO group_listings (lid, gid, code, site, name, tradition, description, status, created, updated) VALUES (?, ?, NULL, 'scriptures', 'x', ?, '', 'hidden', ?, ?)")
+      .run(secret().slice(0, 16), ids[0], tradition, new Date(now).toISOString(), new Date(now).toISOString());
+    const top = await P();
+    for (let i = 1; i <= hops; i++) await bucket.put(`group/${ids[i]}/roles`, enc({ owner: i === hops ? top.id : (await P()).id, mods: {}, joined: {}, at: now, from: ids[i - 1] }));
+    const code = newCode();
+    return { top, ids, code };
+  };
+  {
+    const c = await chain(12);
+    // the top group: a real group whose roles came from the chain
+    const T = await makeGroup(1);
+    await bucket.put(`group/${T.gid}/roles`, enc({ owner: T.ids[0], mods: {}, joined: {}, at: now, from: c.ids[12] }));
+    x = await J(await PUT(T, T.keys[0], form(T.code), "198.51.100.138"));
+    check("hidden 12 moves back: still refused (more than the old 8)", x.status === 409 && /took this group out/.test(String(x.body?.error)));
+    const c2 = await chain(HIDDEN_HOPS + 1);
+    const T2 = await makeGroup(1);
+    await bucket.put(`group/${T2.gid}/roles`, enc({ owner: T2.ids[0], mods: {}, joined: {}, at: now, from: c2.ids[HIDDEN_HOPS + 1] }));
+    x = await J(await PUT(T2, T2.keys[0], form(T2.code), "198.51.100.139"));
+    check(`(documented limit) hidden more than ${HIDDEN_HOPS} moves back isn't followed`, x.status === 200);
+  }
+  const fresh = await makeGroup(1);
+  x = await J(await PUT(fresh, fresh.keys[0], form(fresh.code), "198.51.100.127"));
+  check("(a group that didn't come from a hidden one still lists)", x.status === 200);
+
+  // the new group already has a listing of its own: refused, nothing changes
+  const D = await makeGroup(1);
+  const dlid = await listIt(D, "198.51.100.128");
+  const mvD = await realMove(D);
+  db.raw
+    .prepare("INSERT INTO group_listings (lid, gid, code, site, name, tradition, description, status, created, updated) VALUES ('ffffffffffffffff', ?, NULL, 'scriptures', 'x', ?, '', 'listed', ?, ?)")
+    .run(mvD.gid2, tradition, new Date(now).toISOString(), new Date(now).toISOString());
+  x = await MOVE(D, D.keys[0], mvD.lead2.key, { action: "move", to: mvD.gid2, code: D.code, code2: mvD.code2 }, "198.51.100.129");
+  check("follow: the new group already listed: refused (409), the old row as it was", x.status === 409 && rowOf(dlid)?.gid === D.gid);
 }
 
 /* ---- 11. the same tables everywhere ---- */

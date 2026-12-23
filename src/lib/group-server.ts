@@ -32,7 +32,7 @@
  * the group).
  */
 import { body, conditionalPut, HEX64, json, sha256hex, toBase64, type Bucket } from "./sync-server";
-import { readRoles, type Roles } from "./group-roles-server";
+import { MOVING_PREFIX, readRoles, type Roles } from "./group-roles-server";
 import {
   isRemoved,
   MOVE_ENTRY_MAX,
@@ -327,9 +327,12 @@ export async function rolesAction(request: Request, gid: string, bucket: Bucket,
 /*
  * The move (Dec 23, step 2). Checked: the caller is the owner (moveProblem); the new gid is fresh (no roles, only its
  * details and the owner's new card); every entry is for someone in the group now (a card, not removed) or the owner;
- * at most 60, each a short base64 string. Written in this order, so a lost race leaves nothing that matters: the
- * hand-off under a fresh name, the new group's roles, then the old roles' `moved` mark (compare-and-set, the commit).
- * A lost compare-and-set deletes the first two. The new gid isn't stored anywhere the old code can read.
+ * at most 60, each a short base64 string. Written in this order, so a lost race leaves nothing that matters: (Dec 23,
+ * step 5) a note at groupmoving/<gid2>/<n> once the new gid is known to be this owner's fresh group, the hand-off under
+ * a fresh name, the new group's roles, then the old roles' `moved` mark (compare-and-set, the commit). A lost
+ * compare-and-set deletes the hand-off; the new group and the note stay, and the housekeeping removes that new group a
+ * day later if the move never stood (src/lib/group-housekeeping.ts). The new gid isn't stored anywhere the old code
+ * can read.
  */
 async function moveAction(
   request: Request,
@@ -349,6 +352,15 @@ async function moveAction(
   const newKey = request.headers.get("x-new-member-key") ?? "";
   if (newKey.length < 32) return json({ error: "Bad request" }, 400);
   const owner2 = await sha256hex(newKey);
+  // the new group: fresh, with the owner's details and card already there, and nothing else
+  const { objects } = await bucket.list({ prefix: `group/${to}/`, limit: 10 });
+  const names = objects.map((o) => o.key.slice(`group/${to}/`.length)).sort();
+  if (names.length !== 2 || !names.includes("meta") || !names.includes(owner2)) return json({ error: "The new group isn't ready. Try again." }, 409);
+  // (Dec 23, step 5) from here on, whatever happens, a note says this request may have left a new group behind, so the
+  // housekeeping can find it if the move doesn't stand (src/lib/group-housekeeping.ts). Kept under the NEW gid only:
+  // nothing the old code reaches names it, and no route serves it
+  const n = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, "0")).join("");
+  await bucket.put(`${MOVING_PREFIX}${to}/${n}`, enc({ v: 1, from: gid, owner: owner2, at: now }));
   if (typeof b.lead !== "string" || b.lead.length < 24 || b.lead.length > MOVE_LEAD_MAX || !B64ANY.test(b.lead)) return json({ error: "Bad request" }, 400);
   const raw = b.entries;
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return json({ error: "Bad request" }, 400);
@@ -363,17 +375,12 @@ async function moveAction(
     to2[id] = ct;
   }
   if (!to2[me]) return json({ error: "Bad request" }, 400);
-  // the new group: fresh, with the owner's details and card already there, and nothing else
-  const { objects } = await bucket.list({ prefix: `group/${to}/`, limit: 10 });
-  const names = objects.map((o) => o.key.slice(`group/${to}/`.length)).sort();
-  if (names.length !== 2 || !names.includes("meta") || !names.includes(owner2)) return json({ error: "The new group isn't ready. Try again." }, 409);
   // what carries over, by old id: co-leader times and join times, for the people in the group now (not the owner)
   const carry: Record<string, { m?: number; j: number }> = {};
   for (const id of all.keys()) {
     if (id === me || isRemoved(roles, id)) continue;
     carry[id] = { j: roles.joined[id] ?? now, ...(typeof roles.mods[id] === "number" ? { m: roles.mods[id] } : {}) };
   }
-  const n = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, "0")).join("");
   const handoffKey = `groupmoved/${gid}/${n}`;
   const roles2Key = `group/${to}/roles`;
   await bucket.put(handoffKey, enc({ v: 1, by: me, at: now, lead: b.lead, to: to2 }));

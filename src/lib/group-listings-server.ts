@@ -14,6 +14,8 @@
  *   PUT    /api/group/<gid>/listing   the leader lists it or updates it: { code, name, tradition, work, book, plan,
  *                                     description }; the gid is worked out again from the code and must match
  *   DELETE /api/group/<gid>/listing   the leader or a co-leader takes it out of the directory
+ *   POST   /api/group/<gid>/listing   (Dec 23) { action: "move", code, code2 }: the listing follows the group to its new
+ *                                     code (moveListing)
  *   GET    /api/groups/open           the directory (never a code or a gid)
  *   POST   /api/groups/open/<lid>/join    the code, to at most LISTING.joinsPerHour different people in any 60 minutes
  *                                         per listing
@@ -30,8 +32,8 @@
  */
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { HEX64, json, sha256hex, type Bucket } from "./sync-server";
-import { readRoles } from "./group-roles-server";
-import { isRemoved, MOVED_SERVER_TEXT } from "./group-removal";
+import { MOVING_PREFIX, readRoles, rolesMv } from "./group-roles-server";
+import { isRemoved, MOVE_RELIST_GRACE_MS, MOVED_SERVER_TEXT } from "./group-removal";
 import { catalog, findBook, sideOfWork } from "./catalog";
 import { LIBRARY_SHELVES, SITE_SIDE, type Side } from "./site";
 import { cleanText, publicTextProblem } from "./text-guard";
@@ -136,6 +138,10 @@ export type GroupStats = {
   chat: boolean;
   /** (Dec 23, step 2) the group moved to a new code: it can't be listed under this one. */
   moved: boolean;
+  /** (Dec 23, step 4) when it moved (null: it didn't) */
+  movedAt: number | null;
+  /** (Dec 23, step 4) a group that a move made: the old gid it came from */
+  from: string | null;
 };
 
 /** A group's numbers from the bucket's key list and times (plus its plain roles file). Nothing encrypted is opened. */
@@ -164,21 +170,30 @@ export async function groupStats(bucket: Bucket, gid: string): Promise<GroupStat
     cards: new Set(cards.keys()),
     chat: !!chat,
     moved: !!roles?.roles.moved,
+    movedAt: roles?.roles.moved?.at ?? null,
+    from: roles?.roles.from ?? null,
   };
 }
 
 const AWAY = 30 * 86_400_000;
 /**
  * Why a listing should go (housekeeping), or null: nobody left, the leader's card is gone, the leader is away 30 days,
- * or (Dec 23, step 2) the group moved to a new code (its old code would only lead to "moved").
+ * or (Dec 23, step 2) the group moved to a new code (its old code would only lead to "moved"). (Dec 23, step 4) A move
+ * isn't a broken or abandoned group: for MOVE_RELIST_GRACE_MS after it the listing is kept, so the leader's app can
+ * move it to the new code (moveListing); joining from it is refused meanwhile (joinOpen). Only after that does it go,
+ * which is the fallback when the leader's app couldn't move it. (movedAt unknown: it goes.)
  */
-export function dropReason(s: Pick<GroupStats, "members" | "ownerSeen"> & { moved?: boolean }, now: number): string | null {
-  if (s.moved) return "moved";
+export function dropReason(s: Pick<GroupStats, "members" | "ownerSeen"> & { moved?: boolean; movedAt?: number | null }, now: number): string | null {
+  if (s.moved) return movingNow(s, now) ? null : "moved";
   if (s.members === 0) return "empty";
   if (!s.ownerSeen) return "no leader";
   if (Date.parse(s.ownerSeen) < now - AWAY) return "leader away";
   return null;
 }
+
+/** (Dec 23, step 4) Moved within the last MOVE_RELIST_GRACE_MS: its listing waits for the leader's app to move it. */
+export const movingNow = (s: { moved?: boolean; movedAt?: number | null }, now: number) =>
+  !!s.moved && typeof s.movedAt === "number" && now - s.movedAt >= 0 && now - s.movedAt < MOVE_RELIST_GRACE_MS;
 
 const iso = (t: number) => new Date(t).toISOString();
 const clock = (env: ListingsEnv) => (env.now ? env.now() : Date.now());
@@ -217,7 +232,11 @@ export async function readCapped(request: Request, max: number): Promise<string 
   return new TextDecoder().decode(all);
 }
 
-/** A listing goes, with its reports and join counts. */
+/**
+ * A listing goes, with its reports and join counts. (Callers pass only listed rows. A row under the team's review is
+ * never dropped here: a moved group's review row stays, its code never handed out since joins need 'listed', and it
+ * keeps blocking a fresh listing of the new group (hiddenBefore). If the team restores it, the next join drops it.)
+ */
 const dropRow = (db: D1, lid: string) =>
   db.batch([
     db.prepare("DELETE FROM group_listings WHERE lid = ? AND status != 'hidden'").bind(lid),
@@ -230,7 +249,8 @@ async function refreshRow(env: ListingsEnv, db: D1, row: { lid: string; gid: str
   const s = await groupStats(env.SYNC!, row.gid);
   const now = clock(env);
   // (a hidden listing is kept, so the group can't be listed again by leaving and coming back)
-  if (dropReason(s, now) && row.status !== "hidden") {
+  const why = dropReason(s, now);
+  if (why && row.status !== "hidden") {
     await dropRow(db, row.lid);
     return null;
   }
@@ -326,6 +346,22 @@ export function cleanListing(b: Row, site: Side): { ok: true; v: { name: string;
   return { ok: true, v: { name, tradition, work, book, plan, description } };
 }
 
+/**
+ * (Dec 23, step 4) Whether the team hid (or is reviewing) the listing of a group this one moved from, following `from`
+ * back up to HIDDEN_HOPS moves, so moving again doesn't get round it either. A brand-new group can always be listed;
+ * this only stops a move undoing a hide. (Known: a chain longer than HIDDEN_HOPS gets past it; each move takes the
+ * leader's whole group along, so it's a lot of work for what a fresh group gives anyway.)
+ */
+export const HIDDEN_HOPS = 32;
+async function hiddenBefore(bucket: Bucket, db: D1, from: string): Promise<boolean> {
+  let gid: string | null = from;
+  for (let hop = 0; gid && hop < HIDDEN_HOPS; hop++) {
+    if (await db.prepare("SELECT 1 AS y FROM group_listings WHERE gid = ? AND status IN ('hidden', 'review')").bind(gid).first()) return true;
+    gid = (await readRoles(bucket, gid))?.roles.from ?? null;
+  }
+  return false;
+}
+
 /** PUT: the leader lists the group, or updates its listing. */
 export async function putListing(request: Request, gid: string, env: ListingsEnv): Promise<Response> {
   const c = await memberContext(request, gid, env);
@@ -356,6 +392,9 @@ export async function putListing(request: Request, gid: string, env: ListingsEnv
   const code = b.code as string;
   const existing = await c.db.prepare("SELECT lid, status, updated FROM group_listings WHERE gid = ?").bind(gid).first<{ lid: string; status: ListingStatus; updated: string }>();
   if (existing?.status === "hidden") return json({ error: "The team took this group out of the directory, so it can't be listed again." }, 409);
+  // (Dec 23, step 4) a group a move made: if the team hid the group it came from, moving doesn't get round that
+  if (!existing && s.from && (await hiddenBefore(c.bucket, c.db, s.from)))
+    return json({ error: "The team took this group out of the directory, or is still looking at it, so it can't be listed again." }, 409);
   if (existing && now - Date.parse(existing.updated) < LISTING.updateGapSec * 1000) return json({ error: "Saved a moment ago. Try again in half a minute." }, 429);
   const v = f.v;
   if (!existing) {
@@ -425,6 +464,83 @@ export async function deleteListing(request: Request, gid: string, env: Listings
   const row = await c.db.prepare("SELECT lid FROM group_listings WHERE gid = ? AND status = 'listed' AND reports = 0").bind(gid).first<{ lid: string }>();
   if (row) await dropRow(c.db, row.lid);
   return json({ ok: true });
+}
+
+/**
+ * POST /api/group/<gid>/listing { action: "move", to } (Dec 23, docs/group-member-removal-plan.md step 4): a group moved
+ * to a new code, and its leader's app moves the listing with it, so the directory hands out the new code. Sent with
+ * x-member-key (the leader's secret in the OLD group) and x-new-member-key (theirs in the new one). (Fable, Dec 23) The
+ * codes go only when the listing holds a code: the first request has none, and an open listing answers 409
+ * { needCode: true }; the app then sends { to, code, code2 }, both worked out again here to the two gids. A listing
+ * with no code (unlisted, kept for its reports) moves without the server ever seeing the new code. Checked: the old
+ * group has moved and the caller led it; the new group came from this one (`from`), the caller leads it, and
+ * it is the move that stood (its roles' `mv`, or the move's note, names the old roles' `moved.n`); the listing isn't
+ * hidden, and the new group has none. The row keeps its lid, reports and join counts; only its gid and code change.
+ *
+ * What the server learns: nothing new. A listed group's code was already stored here (it's what the directory hands
+ * out); now the new code is stored in its place and the old one is forgotten. A listing whose code was already taken
+ * out (the leader unlisted it, but reports kept the row) moves without any code, and stays unlisted. Within
+ * MOVE_RELIST_GRACE_MS of the move the old listing waits for this; after that it's dropped (the fallback).
+ */
+export async function moveListing(request: Request, gid: string, env: ListingsEnv): Promise<Response> {
+  const c = await memberContext(request, gid, env);
+  if (c instanceof Response) return c;
+  if (await limited(env.DIRECTORY_LIMIT, `publish:${personOf(request)}`)) return tooMany();
+  const raw = await readCapped(request, 1000);
+  if (raw === null) return json({ error: "Too large" }, 413);
+  let b: Row;
+  try {
+    b = JSON.parse(raw);
+    if (!b || typeof b !== "object") throw new Error();
+  } catch {
+    return json({ error: "Bad request" }, 400);
+  }
+  if (b.action !== "move") return json({ error: "Unknown action" }, 400);
+  // (Fable, Dec 23) the new group by its gid; the codes come only when the listing holds a code (it's open), and only
+  // after the server asks for them (needCode), so a group that isn't open never sends its new code here
+  const to = typeof b.to === "string" && HEX64.test(b.to) ? b.to : "";
+  if (!to || to === gid) return json({ error: "Bad request" }, 400);
+  const withCodes = b.code !== undefined || b.code2 !== undefined;
+  if (withCodes) {
+    if ((await gidFromCode(typeof b.code === "string" ? b.code : "")) !== gid) return json({ error: "That code isn't this group's." }, 403);
+    if ((await gidFromCode(typeof b.code2 === "string" ? b.code2 : "")) !== to) return json({ error: "That code isn't the new group's." }, 403);
+  }
+  const newKey = request.headers.get("x-new-member-key") ?? "";
+  if (newKey.length < 32) return json({ error: "Not allowed" }, 403);
+  const me2 = await sha256hex(newKey);
+  const old = await readRoles(c.bucket, gid);
+  if (!old?.roles.moved) return json({ error: "This group hasn't moved." }, 409);
+  if (old.roles.owner !== c.me) return json({ error: "Only the group leader can move its listing." }, 403);
+  const notTarget = () => json({ error: "That isn't the group this one moved to." }, 403);
+  const r2 = await readRoles(c.bucket, to);
+  if (!r2 || r2.roles.from !== gid || r2.roles.owner !== me2) return notTarget();
+  const n = old.roles.moved.n;
+  if ((await rolesMv(c.bucket, to)) !== n && !(await c.bucket.head(`${MOVING_PREFIX}${to}/${n}`))) return notTarget();
+  const row = await c.db.prepare("SELECT lid, status, (code IS NOT NULL) AS has_code FROM group_listings WHERE gid = ?").bind(gid).first<{ lid: string; status: ListingStatus; has_code: number }>();
+  if (!row) {
+    // (sent twice: the first already moved it)
+    const done = await c.db.prepare(`SELECT ${OWN_COLS} FROM group_listings WHERE gid = ?`).bind(to).first<OwnRow>();
+    return done ? json({ ok: true, listing: own(done) }) : json({ error: "This group isn't in the directory.", listed: false }, 404);
+  }
+  if (row.status === "hidden") return json({ error: "The team took this group out of the directory, so it can't be listed again." }, 409);
+  if (await c.db.prepare("SELECT 1 AS y FROM group_listings WHERE gid = ?").bind(to).first()) return json({ error: "The new group already has a listing." }, 409);
+  const open = !!Number(row.has_code);
+  // an open listing: the directory must hand out the new code, so it needs it (proven against both gids above)
+  if (open && !withCodes) return json({ error: "Send the codes to move an open listing.", needCode: true }, 409);
+  const s2 = await groupStats(c.bucket, to);
+  const t = iso(clock(env));
+  // compare-and-set on the old gid (and never a hidden row); the unique gid makes a second move to the same new group fail
+  const res = await c.db
+    .prepare(
+      "UPDATE group_listings SET gid = ?, code = CASE WHEN code IS NULL THEN NULL ELSE ? END, members = ?, last_active = ?, owner_seen = ?, stats_at = ?, updated = ? WHERE lid = ? AND gid = ? AND status != 'hidden'",
+    )
+    // (a listing with no code stays without one: a code sent anyway isn't kept)
+    .bind(to, open ? b.code2 : null, s2.members, s2.lastActive, s2.ownerSeen, t, t, row.lid, gid)
+    .run()
+    .catch(() => null);
+  if (!res?.meta?.changes) return json({ error: "Someone saved this listing just now. Try again." }, 409);
+  const moved = await c.db.prepare(`SELECT ${OWN_COLS} FROM group_listings WHERE lid = ?`).bind(row.lid).first<OwnRow>();
+  return json({ ok: true, listing: moved ? own(moved) : null });
 }
 
 /* ---------------- The directory ---------------- */
@@ -499,12 +615,15 @@ export async function joinOpen(request: Request, lid: string, env: ListingsEnv):
     .bind(lid, siteOf(env), LISTING.full)
     .first<{ code: string; gid: string }>();
   if (!row?.code) return json({ error: "This group isn't in the directory any more." }, 404);
-  // (Dec 23, step 2) a group that moved to a new code: its old code leads nowhere new, so the listing goes
-  if (env.SYNC && row.gid && (await readRoles(env.SYNC, row.gid))?.roles.moved) {
+  const now = clock(env);
+  // (Dec 23, step 2) a group that moved to a new code: its old code leads nowhere new. (Step 4) Just after the move the
+  // listing waits for the leader's app to move it to the new code, so joining is refused for now; after that it goes
+  const moved = env.SYNC && row.gid ? (await readRoles(env.SYNC, row.gid))?.roles.moved : undefined;
+  if (moved) {
+    if (movingNow({ moved: true, movedAt: moved.at }, now)) return json({ error: "This group is moving to a new code. Please try again in a few minutes." }, 409);
     await dropRow(db, lid);
     return json({ error: "This group isn't in the directory any more." }, 404);
   }
-  const now = clock(env);
   const since = iso(now - 3600_000);
   const who = await sha256hex(`${person}|${lid}|${await saltOf(db)}`);
   const counted = () => db.prepare("SELECT 1 AS y FROM group_listing_joins WHERE lid = ? AND who = ? AND at >= ?").bind(lid, who, since).first();

@@ -1,8 +1,9 @@
-# Removing a member from a study group: plan (steps 1-3 built Dec 23; steps 4-6 not built)
+# Removing a member from a study group: plan (steps 1-5 built Dec 23; step 6's review to come)
 
 Written Dec 22, 2026, with the first safety pass (mute, hide, "don't accept whispers", group norms, report a message;
 docs/psychology-for-people-and-ai.md rec. 6 (v)). **Step 1 (the server-side block) and steps 2-3 (the
-re-keying, and the chat history) were built Dec 23**; steps 4-6 (the directory listing following, the rest) are **not built** yet. This page says why, and how to build it.
+re-keying, and the chat history) were built Dec 23**, and so were **steps 4-5 (the directory listing following the
+move, and the housekeeping)**; step 6's Fable review of steps 4-5 is still to come. This page says why, and how.
 
 ## Why it isn't a button yet
 
@@ -83,18 +84,18 @@ everyone but Sam gets. That is the re-keying.
      same one (pinned per device, va-group-leader-key:v1).
    - Remaining risk: someone with the old code (the removed person) who also controls the server could swap the
      leader's key; the pin stops it only on devices that saw the real key first.
-   - An open group is taken out of the directory once the move stands (step 4, the listing following, isn't built);
-     the listing route refuses a moved group, and joining from the directory or the housekeeping drops its listing.
+   - An open group's listing follows it to the new code once the move stands (step 4, below); if it can't, it's taken
+     out of the directory as before. The listing route refuses a moved group, and joining from the directory or the
+     housekeeping drops its listing an hour after the move.
    - (Fable, Dec 23) Only the people the leader saw when confirming are handed the code; anyone who joined since
      (a removed person back under another name, say) needs a new invite. The new roles are written only if none are
      there, marked with the move's `n`, and a lost commit removes only what that request wrote. The commit is retried
      when only `joined` changed (a newcomer can't block a move).
-   - **Not built:** cleanup (step 5's housekeeping). Hand-offs past 90 days are refused but stay in the bucket, and an
-     unused new gid (a move that failed after writing its details and the leader's card) is never removed.
+   - Cleanup is step 5's housekeeping (built Dec 23, below).
 
 3. **The chat history.** The old log stays sealed under the old key, which Sam has: there is nothing to take back
    from what he already read. The new group starts with an empty chat and one pinned line ("The group moved to a
-   new code. Earlier messages stay in the old chat for 90 days."). Re-sealing the old messages under key2 is possible
+   new code. Earlier messages can be read in the old chat for 90 days after they were sent."). Re-sealing the old messages under key2 is possible
    on the leader's device, but it lets the leader rewrite history; leave it out.
 
 4. **Open groups.** The directory hands out the code (`group_listings.code`). On a move, the leader's app PUTs the
@@ -104,10 +105,79 @@ everyone but Sam gets. That is the re-keying.
    if we have it. It is weak (a new network gets round it), and the plan should say so. For an open group the real
    answer stays the team: reports, then Hide.
 
+   **Built Dec 23 (Fable reviewed: GO after the fixes below).** `moveListing` in src/lib/group-listings-server.ts (POST
+   /api/group/<gid>/listing `{ action: "move", to }`); the app's side is `followListing` in
+   src/lib/group-listing-follow.ts, called by `moveGroup` (src/lib/groups.ts) once the move stands; tests in
+   scripts/test-group-listings.mts (section 10e), through real moves (moveAction) and the app's side against the real
+   handlers. `moveGroup` itself (browser storage) isn't run by a script.
+   - (Fable) The codes go only when the listing is open: the first request carries the new gid alone; a listing that
+     holds a code answers 409 `{ needCode: true }`, and only then does the app send both codes (checked against both
+     gids). A row with no code moves without either code ever being sent, and a code sent anyway isn't kept.
+   - (Fable) When the move's reply doesn't clearly say yes, the app looks at the NEW group's listing before telling the
+     leader anything: moved ("relisted"), or not and the old one was in the directory, so it takes the old one out
+     ("unlisted"), or it can't check ("unknown": the leader is told the old listing goes within a couple of hours and to look in
+     Settings). Listings that weren't in the directory move quietly.
+   - Checked: x-member-key is the old group's leader, x-new-member-key leads the new group; both codes are worked out
+     again to their gids (as PUT does); the old group has moved; the new group's roles say `from` the old gid, and it is
+     the move that stood (its roles' `mv`, or the move's note `groupmoving/<gid2>/<n>`, names the old roles'
+     `moved.n`), so a leftover new group from a failed attempt can't take the listing. Not for a hidden listing, nor
+     when the new group already has one. The row keeps its lid, reports and join counts; its gid and code change by
+     compare-and-set on the old gid. Sent twice, the second answers "done".
+   - What the server learns: nothing new. The directory already stored a listed group's code (that's what it hands
+     out); now it stores the new code instead, and the old one is forgotten. A row whose code was already taken out (the
+     leader unlisted it, reports kept the row) moves with no code and stays unlisted.
+   - The race with the directory: a moved group's listing is no longer dropped at once. For an hour after the move
+     (MOVE_RELIST_GRACE_MS) it waits for the leader's app; joining from it is refused meanwhile ("moving to a new code,
+     try again in a few minutes"), and the old code is never handed out. After the hour, the old drop is the fallback.
+     The app tries 3 times (only for network errors, 429 and 5xx); if it can't, it unlists the old listing as before.
+   - Hide can't be undone by moving: a group whose `from` chain (up to HIDDEN_HOPS = 32 moves back) has a hidden
+     listing, or one under the team's review, can't be listed fresh. Known: a longer chain gets past it (each move takes
+     the whole group along, for what a brand-new group gives anyway). The site only ever drops listed rows, so a moved group's
+     listing that is under review stays (its code stored but never handed out, since joins need 'listed') and keeps
+     blocking a fresh listing. If the team restores it, the next join sees the move and drops it.
+   - **Skipped: the per-listing block list.** Nothing links a removed member id to a network: a directory join records
+     only `SHA-256(ip64 | lid | salt)` for 2 hours, and the card PUT that follows it carries no listing. Filling a block
+     list would mean recording each member's network at join time, against their member id, which the server doesn't
+     learn today. That's more than the plan's "never learn more" allows, for a block a new network gets round. The real
+     answer stays the move (the removed person never gets the new code) and, for open groups, reports and Hide.
+
 5. **Races and edge cases.** Two leaders moving at once (compare-and-set on `moved`: the first wins, the second
    device follows the hand-off); a member offline for weeks (the hand-off stays at the old gid for 90 days, then
    housekeeping clears it); the removed person being the leader (not allowed: hand the group over first); a group of
    60 cards (the GET list limit; check it).
+
+   **Built Dec 23 (not yet reviewed by Fable): the housekeeping.** src/lib/group-housekeeping.ts, run once a day at
+   03:00 UTC by the Verses Across Worker's hourly cron (custom-worker.ts; Library Across shares the bucket and has no
+   cron). Tests at the end of scripts/test-group-removal.mts. It never opens anything sealed.
+   - The move request now leaves a note, `groupmoving/<gid2>/<n>` = `{ from, owner, at }`, as soon as it knows gid2 is
+     this owner's fresh group (before any other check can fail). No route serves it; nothing the old code reaches names
+     gid2. The listing's follow (step 4) also uses it as proof.
+   - Hand-offs: the move's own (the old roles' `moved.n`) goes 90 days after the move, and (Fable) a tiny
+     `groupmoved/<gid>/gone` is left for good in its place, so the hub (list only) still counts the old gid as moved;
+     any other hand-off (a lost race that couldn't tidy up) goes a day after it was written; one whose group has no
+     readable roles after 90 days.
+   - (Fable) Limits per run: 5 pages of 1,000 keys per list, 2,000 deletes and 800 bucket calls (the Worker's
+     subrequest cap), checked on every delete as well as between items; each list starts at a random point and wraps round, so a backlog past the limits doesn't always
+     stop at the same keys.
+   - An unused new group goes only once every note for it is a day old (MOVE_SETTLE_MS), no note's move stood (the
+     `from` roles are readable and their `moved.n` isn't the note's), it holds only `meta`, the notes' owners' cards,
+     and roles carrying one of the notes' `mv`; nothing in it was written 10 minutes after the newest note; and it has
+     no chat and no hand-off of its own. Otherwise it's left alone (its notes go after 90 days). Cards, details, roles
+     are deleted first and the notes last, so a run stopped halfway is finished by the next one. A list cut short leaves
+     its last new group for the next run.
+   - The hub's Analytics (LIST ONLY, hub/src/index.ts `groups()`) counts a moved group once, under its new code (gids
+     with a hand-off, or the `gone` marker, are left out), and reports how many moved. Not tested by a script: hub/test.mjs
+     checks Analytics only against a running local hub, and its bucket is the real one, so the moved/gone rule there is
+     checked by reading the code only. The site's directory housekeeping (dropReason) treats a
+     just-moved group as moving, not broken (above).
+   - **Not covered:** a move whose request never reached the server, or stopped before the new group had both its
+     details and the leader's card, leaves those one or two objects with no note. They look exactly like a new
+     one-person group made before roles, so they're left alone. And R2 has no conditional delete: the orphan check and
+     the deletes aren't one step; that is safe only because nobody but the server knows an unused gid2 (its code lived
+     only in the leader's app, which drops it when the move fails).
+   - Left for a later decision: the old group itself (its cards, details and read-only chat) isn't removed after 90
+     days. Its chat is only pruned when someone writes to it, and nothing writes to a moved group, so the old messages
+     stay in the bucket (sealed) past the 90 days the app's line mentions.
 
 6. **Tests and review.** A script test (like scripts/test-group-listings.mts) for: only leaders can remove and move;
    the removed id can't post; the hand-off opens for every remaining member and not for the removed one; the listing

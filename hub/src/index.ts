@@ -1438,9 +1438,17 @@ async function groups(env: Env) {
   await walk("groupchat/", (gid, at) => {
     if (last.has(gid)) last.set(gid, Math.max(last.get(gid) ?? 0, at));
   });
-  const real = [...people.keys()];
+  // (Dec 23) a group that moved to a new code (its hand-off, groupmoved/<gid>/<n>, for 90 days; then the site's
+  // housekeeping leaves groupmoved/<gid>/gone for good) is the same group as its new one: counted once, under the new
+  // code, not as a second (or abandoned) group
+  const moved = new Set<string>();
+  await walk("groupmoved/", (rest) => {
+    const gid = rest.split("/")[0];
+    if (HEX64.test(gid)) moved.add(gid);
+  });
+  const real = [...people.keys()].filter((gid) => !moved.has(gid));
   const since = (d: number) => real.filter((gid) => (last.get(gid) ?? 0) >= Date.now() - d * 86_400_000).length;
-  return { ready: true as const, groups: real.length, members: [...people.values()].reduce((s, n) => s + n, 0), active7: since(7), active30: since(30), complete };
+  return { ready: true as const, groups: real.length, members: real.reduce((s, gid) => s + (people.get(gid) ?? 0), 0), active7: since(7), active30: since(30), moved: moved.size, complete };
 }
 
 /** Website feedback received in 30 days (counts only), and how much of it the spam check caught. A database error throws. */

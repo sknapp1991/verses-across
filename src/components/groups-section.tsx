@@ -848,7 +848,7 @@ function GroupCard({ g }: { g: MyGroup }) {
               {typeof view?.meta?.movedAt === "number" && (
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-accent-soft px-3 py-1.5 text-xs text-ink">
                   <span>
-                    📌 The group moved to a new code on {new Date(view.meta.movedAt).toLocaleDateString()}. Earlier messages stay readable in the old chat.
+                    📌 The group moved to a new code on {new Date(view.meta.movedAt).toLocaleDateString()}. Earlier messages can be read in the old chat for 90 days after they were sent.
                   </span>
                   {/* (the old chat keeps each message 90 days, as every chat does: past that, the viewer says it's empty) */}
                   {g.prev && (
@@ -1489,7 +1489,7 @@ function MoveGroup({ view, busy, onMove, onCancel }: { view: GroupView; busy: bo
         to now), but sees nothing new: the old group stops taking messages and updates.
       </p>
       <p className="text-muted">
-        The name, readings and focus come along. The chat starts fresh; earlier messages stay readable in the old chat. People have 90 days to open the app
+        The name, readings and focus come along. The chat starts fresh; earlier messages can be read in the old chat for 90 days after they were sent. People have 90 days to open the app
         and move over. Co-leaders who move through the app get their place back; anyone who comes in with a new invite joins as a plain member, so make them
         co-leader again.
       </p>
@@ -1517,7 +1517,11 @@ function MovedNote({ note, g, onDone }: { note: MoveResult; g: MyGroup; onDone: 
         {n ? `${n} ${n === 1 ? "person was" : "people were"} handed it; their app moves them the next time it opens the group.` : "Nobody else could be handed it through the app."}
         {m ? ` ${m} ${m === 1 ? "needs" : "need"} a new invite: ${note.needInvite.join(", ")}. Send them the link below.` : ""}
       </p>
-      {note.unlisted && <p>It was in the open groups directory under the old code, so it was taken out. You can list it again from Settings.</p>}
+      {note.listing === "relisted" && <p>Its open groups listing moved with it: the directory hands out the new code now.</p>}
+      {note.listing === "unlisted" && <p>Its open groups listing couldn&apos;t move with it, so it was taken out. You can list it again from this group&apos;s Settings.</p>}
+      {note.listing === "unknown" && (
+        <p>The app couldn&apos;t check the open groups directory. If the group was listed, the old listing goes within a couple of hours. Look in this group&apos;s Settings and list it again if you want it there.</p>
+      )}
       {m > 0 && <Invite g={g} />}
       <button type="button" onClick={onDone} className="min-h-9 rounded-lg border border-line px-3 font-medium hover:bg-surface">
         OK
