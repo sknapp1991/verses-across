@@ -455,6 +455,23 @@ the importer); damaged type is read as intended.
 
 Each text was then checked by an independent whole-verse sample against the page images.
 
+## Gap list, batch 10: New Testament Apocrypha from M. R. James (added Dec 23 2026, `scripts/import-gap-10.ts`)
+
+Public domain (published 1924; James died in 1936). The book of James's own translations; edition and source are in
+the version's catalog attribution. His introductions, footnotes and italics are left out; the 1924 printing's own
+wording and misprints are kept where later impressions changed them (listed in the importer); damaged type is read as
+intended.
+
+- archive.org scan of the first edition: The Apocryphal New Testament, tr. M. R. James (Oxford: Clarendon Press, 1924),
+  the Book of James (Protevangelium), the Gospel of Thomas (Greek text A), the Gospel of Peter and the Acts of Paul and
+  Thecla (`apocryphalnewtes0000mont_v2n2`; base: Windows' OCR of its page images, settled against archive.org's OCR of
+  the same scan and, as tie-breakers only, of the later impressions `bwb_KT-565-085` (1926),
+  `apocryphalnewtes0000mont`, `apocryphalnewtes0000mont_n1i9`, `apocryphalnewtes0000mont_y0v0` and
+  `JAMESApocryphalNewTestament1924` (corrected impressions of 1953 and after)), every line read in full against the
+  page images.
+
+Each text was then checked by an independent whole-verse sample against the page images.
+
 ## Gap list, batch 5: the Amazulu, Parts II-IV, and Plotinus' Second Ennead (added Dec 23 2026, `scripts/import-gap-5.ts`)
 
 Public domain in the United States (published 1868-1921); editions, translators and sources are in each version's

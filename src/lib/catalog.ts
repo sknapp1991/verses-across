@@ -109,6 +109,7 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   hermetica: ["mead-hermes"],
   "awakening-of-faith": ["suzuki-awakening"],
   philo: ["yonge-philo"],
+  "nt-apocrypha": ["james-ant"],
   "amazulu-unkulunkulu": ["callaway"],
   "amazulu-amatongo": ["callaway-amatongo"],
   "amazulu-diviners": ["callaway-diviners"],
