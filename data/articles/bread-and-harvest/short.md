@@ -2,6 +2,8 @@
 
 ## Bread that falls, bread that is grown
 
+![Small white flakes like frost covering desert ground at dawn around an empty clay jar, tents in the distance.](/article-img/bread-and-harvest/manna-at-dawn.webp "Manna on the ground at dawn: the people asked what it was, and each gathered enough for the day.")
+
 Bread is so ordinary that we stop seeing it, until we go without. In the desert Israel finds manna, and each has enough: "he that gathered little had no lack" ([Exodus 16:18](/read/bible/exo/16#v18)). Moses says the hunger was to teach "that man doth not live by bread only" ([Deuteronomy 8:3](/read/bible/deu/8#v3)). What was hoarded overnight bred worms, except before the day of rest. The bread taught trust one morning at a time. The same Moses praises a good land of wheat and barley, and says that when you have eaten and are full, you should bless God for it ([8:10](/read/bible/deu/8#v10)). Bread means work too: "In the sweat of thy face shalt thou eat bread" ([Genesis 3:19](/read/bible/gen/3#v19)).
 
 This study hears each tradition in its own terms. Setting one table beside another is a way of reading, not a claim that one borrowed from another.
@@ -15,6 +17,8 @@ In the tabernacle, twelve loaves stood before God, renewed every sabbath ([Levit
 In the Qur'an the due is paid "upon the harvest day" ([6:141](/read/quran/quran/6#v141)).
 
 ## Broken and shared
+
+![A round loaf broken in two on a wooden table beside a clay cup of wine, stalks of wheat and a candle.](/article-img/bread-and-harvest/broken-loaf.webp "A loaf broken and shared beside a cup of wine, as at the last meal: Take, eat: this is my body.")
 
 Jesus teaches, "Give us this day our daily bread" ([Matthew 6:11](/read/bible/mat/6#v11)), feeds a crowd with five loaves, and says, "I am the bread of life" ([John 6:35](/read/bible/jhn/6#v35)). At his last meal he breaks a loaf: "this is my body" ([Mark 14:22](/read/bible/mrk/14#v22)). An early Christian prayer pictures the grain once "scattered over the hills" and gathered into one loaf ([Didache 9](/read/ante-nicene-fathers/didache/9#v4)). The Qur'an tells of Jesus asking for "a table spread with food from heaven" ([5:114](/read/quran/quran/5#v114)).
 

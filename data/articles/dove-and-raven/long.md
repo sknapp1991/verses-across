@@ -12,6 +12,8 @@ Read the book itself, free: [the Epic of Gilgamesh, tablet 11, where a survivor 
 
 ## Noah's window
 
+![A white dove with an olive leaf in its beak flying toward an open window in the side of an ark above calm water.](/article-img/dove-and-raven/dove-with-olive-leaf.webp "The dove returning to Noah's window with an olive leaf, the sign that the waters were abated (Genesis 8:11).")
+
 The account in Genesis is patient about the sending. "And it came to pass at the end of forty days, that Noah opened the window of the ark which he had made: And he sent forth a raven, which went forth to and fro, until the waters were dried up from off the earth" ([Genesis 8:6–7](/read/bible/gen/8#v6)). The raven goes out and keeps going. The text says nothing against it. It simply does not come back with anything.
 
 Then the dove. The first time, "the dove found no rest for the sole of her foot, and she returned unto him into the ark, for the waters were on the face of the whole earth: then he put forth his hand, and took her, and pulled her in unto him into the ark" ([8:9](/read/bible/gen/8#v9)). That small motion, the hand reaching out and drawing her in, is one of the tenderest moments in the whole flood story.
@@ -90,6 +92,8 @@ The line traveled. Ignatius of Antioch, a bishop on his way to die in Rome, pass
 
 ## Ravens who feed, ravens to consider
 
+![Black ravens by a thin brook in a dry rocky ravine, a round loaf on a stone and a folded cloak beside it.](/article-img/dove-and-raven/ravens-at-the-brook.webp "Ravens bringing bread to the brook where the prophet Elijah hid in the drought (1 Kings 17:6).")
+
 The raven starts lower. The law of Moses lists it among the birds that may not be eaten: "Every raven after his kind" ([Leviticus 11:15](/read/bible/lev/11#v15)). Proverbs uses it for a grim warning about what happens to the eye that mocks a father ([Proverbs 30:17](/read/bible/pro/30#v17)). Isaiah leaves a ruined land to the owl and the raven ([Isaiah 34:11](/read/bible/isa/34#v11)).
 
 And yet this is the bird God chooses when the prophet Elijah is hiding from a hostile king during a drought. "Thou shalt drink of the brook; and I have commanded the ravens to feed thee there" ([1 Kings 17:4](/read/bible/1ki/17#v4)). Then:
@@ -123,6 +127,8 @@ One dove story that many Muslims learn as children is about the Hijra, the Proph
 The verse mentions no birds. A well-known later story says that a spider spun its web across the mouth of the cave and a pair of doves nested there, so that the pursuers judged no one could have gone in, and passed by. We do not quote it, since we have not found it among the hadith on this site, and some hadith scholars have judged the reports weak. The story is loved all the same, for what it says about the smallest and frailest things serving as a shield. The Qur'an elsewhere calls the spider's house "the frailest of all houses," as a picture of trusting in the wrong protector ([29:41](/read/quran/quran/29#v41)).
 
 ## Odin's two ravens
+
+![Two ravens flying out over misty mountains and a long fjord at sunrise, a lone tree on a rocky height.](/article-img/dove-and-raven/two-ravens-at-dawn.webp "Hugin and Munin, thought and memory, flying out over the world at dawn to bring Odin the news.")
 
 In the far north the raven sits much higher. The god Odin keeps two of them. The Poetic Edda's *Grimnismol*, spoken by Odin in disguise, puts it this way:
 

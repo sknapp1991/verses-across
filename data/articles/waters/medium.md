@@ -10,6 +10,8 @@ Read the book itself, free: [The Epic of Gilgamesh](/read/gilgamesh/gilgamesh/11
 
 ## Before the world
 
+![A dark, endless ocean under a starless sky, its surface stirred by wind, a first pale light on the horizon.](/article-img/waters/deep-before-light.webp "The deep before the world: darkness on the face of the waters, and the Spirit moving over them (Genesis 1:2).")
+
 Genesis begins with "the earth ... without form, and void; and darkness ... upon the face of the deep" (Genesis 1:2). The Hebrew word for the deep is *tehom*, and what is there is water. Creation proceeds by separating it: a firmament divides "the waters which were under the firmament from the waters which were above the firmament" (Genesis 1:7), and "Let the waters under the heaven be gathered together unto one place, and let the dry land appear" (Genesis 1:9). The sea is not destroyed; it is given a place. A psalm says God "set a bound that they may not pass over; that they turn not again to cover the earth" (Psalm 104:9).
 
 The Babylonian creation poem *Enuma Elish* starts the same way, before the heavens and earth had names. Apsu is the fresh water under the earth and Tiamat the salt sea, and "Their waters were merged into a single mass." The first gods are born in the mixing, and the poem ends with a battle. The champion Marduk splits Tiamat open:
@@ -23,6 +25,8 @@ In Egypt the first water was Nu, and the sun god comes out of it. In the *Book o
 The Rig Veda asks the question and does not answer it: "THEN was not non-existent nor existent: there was no realm of air, no sky beyond it. What covered in, and where? and what gave shelter? Was water there, unfathomed depth of water?" (Rig Veda 10.129.1, Griffith's translation). Later, the *Laws of Manu* answers: the creator "first with a thought created the waters, and placed his seed in them" (Manu 1.8). The Qur'an gives a throne on the water, "His Throne was upon the water" (Qur'an 11:7, Pickthall's translation), and says of life itself: "We made every living thing of water" (Qur'an 21:30).
 
 ## The flood
+
+![A small wooden boat tied by a long rope to the horned head of a huge fish, crossing a flood toward a mountain.](/article-img/waters/boat-and-great-fish.webp "Manu's ark towed through the flood by the horned fish of the Mahabharata, toward a Himalayan peak.")
 
 In Genesis the flood reverses creation. "The same day were all the fountains of the great deep broken up, and the windows of heaven were opened" (Genesis 7:11): the deep below and the water above, divided on the second day, break back in. The ark is the one place the old order is kept. When the waters fall, God "made a wind to pass over the earth, and the waters asswaged" (Genesis 8:1). The Hebrew word for wind, *ruach*, is the same word as the Spirit on the waters. God then promises: "neither shall all flesh be cut off any more by the waters of a flood; neither shall there any more be a flood to destroy the earth" (Genesis 9:11), and sets the rainbow as the sign.
 
@@ -55,6 +59,8 @@ The last strand runs the other way. Here water does not remove something bad; it
 That river runs back to the beginning. In Eden "a river went out of Eden to water the garden" (Genesis 2:10), and the Bible's last chapter returns to it: "a pure river of water of life, clear as crystal, proceeding out of the throne of God and of the Lamb," with the tree of life beside it (Revelation 22:1–2). The last invitation: "let him that is athirst come. And whosoever will, let him take the water of life freely" (Revelation 22:17). The same chapter's world has "no more sea" (Revelation 21:1). Many readers take that as the end of the chaos waters; others notice that the sea is gone and the river is still there.
 
 ## The river from heaven
+
+![Oil lamps in leaf cups and marigolds floating on a wide river at dusk, stone steps and temples on the banks.](/article-img/waters/lamps-on-the-river.webp "Lamps and flowers on the Ganges at dusk, the river that came down from heaven to wash the world clean.")
 
 India's most famous river has a story about water coming down from heaven. In the *Ramayana*, the sons of King Sagara lie as ashes, and their spirits cannot rest until the water of heaven touches their dust. Bhagiratha does penance for years until Brahma agrees that the river Ganga will come down. But "earth alone will never bear Those torrents hurled from upper air," and only Shiva can take the blow (Ramayana, book 1, Griffith's translation). Ganga falls in proud anger, Shiva holds her in the tangles of his hair until her pride is tamed, and then lets her out gently. She follows Bhagiratha to the sea and frees his ancestors. Griffith's verse calls her "The best of floods, the rivers' queen, Whose waters wash the wicked clean" (Ramayana, book 1, "The Descent of Ganga").
 

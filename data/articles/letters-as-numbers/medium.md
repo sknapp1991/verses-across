@@ -31,6 +31,8 @@ The alphabet is also used purely as an order. Psalm 119 is an acrostic: 22 stanz
 
 ## The Sefer Yetzirah: the world from letters and numbers
 
+![A sphere of glowing threads joining points of light, standing on a desk in a candlelit study.](/article-img/letters-as-numbers/sphere-of-gates.webp "The Sefer Yetzirah's twenty-two letters set on a sphere with 231 gates, pictured as threads of light.")
+
 The *Sefer Yetzirah*, the "Book of Formation", is a short and puzzling Hebrew text. When it was written is debated. The English version in our library is by William Wynn Westcott, from 1887. It begins by saying that God made the world "In thirty-two wonderful Paths of Wisdom" and "engrave his name by the three Sepharim," which Westcott lists as "Numbers, Letters, and Sounds" (Sefer Yetzirah 1:1).
 
 The thirty-two paths are the ten numbers (the *sefirot*) and the twenty-two letters: 10 + 22 = 32. "Twenty-two are the Letters, the Foundation of all things; there are Three Mothers, Seven Double and Twelve Simple letters" (Sefer Yetzirah 1:2), and 3 + 7 + 12 = 22. The three "mothers" are *aleph*, *mem* and *shin*, which the book links to air, water and fire (Sefer Yetzirah 2:1).
@@ -41,6 +43,8 @@ Notice what the book does not do. It does not add up letters to find a hidden wo
 
 ## Greek: isopsephy, Revelation and Pompeii
 
+![Smooth pebbles laid out in rows on a stone table beside a plain wooden board, a faded red plaster wall behind.](/article-img/letters-as-numbers/counting-pebbles.webp "Counting pebbles: the Greek word isopsephy, adding up the letters of a word, comes from the pebbles once used for counting.")
+
 The Greek word for adding up the letters of a word is *isopsephy*, from the pebbles once used for counting. It was an everyday game long before anyone wrote scripture with it in mind.
 
 Its best-known use in the Bible is in Revelation: "Here is wisdom. Let him that hath understanding count the number of the beast: for it is the number of a man; and his number is Six hundred threescore and six" (Revelation 13:18). A name is written as a number. Many names have been proposed. Among modern scholars a favorite is Nero: in Hebrew letters "Nero Caesar" is *nun*, *resh*, *vav*, *nun*, *qof*, *samekh*, *resh*, and 50 + 200 + 6 + 50 + 100 + 60 + 200 = 666. Leave out the last *nun*, as a Latin spelling would, and the sum is 616, which is the number in some early copies. Irenaeus, a bishop of the second century, knew of the variant and blamed copyists: some, he says, "have vitiated the middle number in the name, deducting the amount of fifty from it" (Against Heresies 5.30.1), and 666 − 50 = 616. He then did something more careful than most: he offered names that fit, leaned toward two, and would not commit to any. "Lateinos (ΛΑΤΕΙΝΟΣ) has the number six hundred and sixty-six" (Against Heresies 5.30.3). Check it: Λ 30 + Α 1 + Τ 300 + Ε 5 + Ι 10 + Ν 50 + Ο 70 + Σ 200 = 666. His conclusion: "It is therefore more certain, and less hazardous, to await the fulfilment of the prophecy, than to be making surmises, and casting about for any names that may present themselves, inasmuch as many names can be found possessing the number mentioned."
@@ -48,6 +52,8 @@ Its best-known use in the Bible is in Revelation: "Here is wisdom. Let him that 
 The same arithmetic ran through ordinary life. A wall at Pompeii carries a line scratched in Greek in which a young man says he loves a girl whose number was 545. The name is the puzzle, and 545 is Φ 500 + Μ 40 + Ε 5. Many names would fit, so we cannot know whose it was. Christians also noticed that "Jesus", Ἰησοῦς, is 10 + 8 + 200 + 70 + 400 + 200 = 888. And when Christ is called "Alpha and Omega, the beginning and the end, the first and the last" (Revelation 22:13), the first and last letters of the Greek number line are 1 and 800.
 
 ## Arabic: abjad, chronograms and the disconnected letters
+
+![A brass inkwell and a reed pen on a stone ledge high above a calm sea at sunset.](/article-img/letters-as-numbers/ink-and-the-sea.webp "An inkwell above the open sea, after Qur'an 18:109: the sea as ink would run dry before God's words.")
 
 The *abjad* gives every Arabic letter a value: *alif* 1, *ba* 2, *jim* 3, up to *ya* at 10, then *kaf* 20, *lam* 30, *mim* 40, and on through the tens and hundreds to *ghayn*, 1000. The values differ a little between the eastern and western Islamic world. They were used in astronomy and accounts, and by poets.
 

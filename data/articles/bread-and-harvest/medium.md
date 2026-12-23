@@ -18,6 +18,8 @@ Genesis puts bread after the garden: "In the sweat of thy face shalt thou eat br
 
 ## Manna
 
+![Small white flakes like frost covering desert ground at dawn around an empty clay jar, tents in the distance.](/article-img/bread-and-harvest/manna-at-dawn.webp "Manna on the ground at dawn: the people asked what it was, and each gathered enough for the day.")
+
 In the wilderness the people are hungry enough to miss Egypt. God says, "I will rain bread from heaven for you" ([Exodus 16:4](/read/bible/exo/16#v4)). They do not know what it is; the name is often read as the question "What is it?" Josephus explains it that way: "the particle man, in our language, is the asking of a question" ([Antiquities 3.1.6](/read/josephus/antiquities-3/1#v6)).
 
 The rules matter as much as the food. "He that gathered much had nothing over, and he that gathered little had no lack" ([16:18](/read/bible/exo/16#v18)). What is hoarded overnight breeds worms, except before the sabbath, when a double share keeps. The bread teaches trust one morning at a time, and it teaches rest. And some is saved: a pot of manna is laid up "to be kept for your generations," so that those not yet born may see the bread their ancestors lived on ([16:32](/read/bible/exo/16#v32)).
@@ -32,6 +34,8 @@ The harvest has its own feasts: "the feast of harvest, the firstfruits of thy la
 
 Josephus adds the farmer's last act: having brought his firstfruits and tithe, and about to go home, he stands before the holy house and returns thanks to God ([Antiquities 4.8.22](/read/josephus/antiquities-4/8#v22)).
 
+![A golden field of grain ripe for harvest under evening light, rolling hills beyond.](/article-img/bread-and-harvest/corners-of-the-field.webp "A field ripe for harvest; the law left its corners and gleanings for the poor and the stranger (Leviticus 23:22).")
+
 And the field is not all his. The reaper is to leave the corners and gleanings "unto the poor, and to the stranger" ([Leviticus 23:22](/read/bible/lev/23#v22)). Ruth, a widow and a foreigner, gleans in the field of Boaz, who calls her to "eat of the bread" ([Ruth 2:14](/read/bible/rut/2#v14)) and tells his men to drop extra handfuls for her on purpose ([2:16](/read/bible/rut/2#v16)). She goes home with barley, and by the end of the book she is David's great-grandmother. 
 
 ## Between sowing and reaping
@@ -43,6 +47,8 @@ Harvest is also a long wait. "He that observeth the wind shall not sow; and he t
 Jesus teaches his followers to ask, "Give us this day our daily bread" ([Matthew 6:11](/read/bible/mat/6#v11)): enough, one day at a time, as the manna came. A proverb had prayed something close: "feed me with food convenient for me" ([Proverbs 30:8](/read/bible/pro/30#v8)). The prophet puts it as a demand: "Is it not to deal thy bread to the hungry" ([Isaiah 58:7](/read/bible/isa/58#v7)). When a crowd is hungry Jesus says, "Give ye them to eat," takes five loaves and two fish, blesses, breaks and hands them out, "And they did all eat, and were filled" ([Mark 6:37–42](/read/bible/mrk/6#v37)). In John the loaves are barley, the cheaper grain, and the scraps are gathered "that nothing be lost" ([John 6:12](/read/bible/jhn/6#v12)). The talk turns to the manna their ancestors ate. Jesus answers that the true bread from heaven is his Father's gift, and says, "I am the bread of life: he that cometh to me shall never hunger" ([6:35](/read/bible/jhn/6#v35)).
 
 ## This is my body
+
+![A round loaf broken in two on a wooden table beside a clay cup of wine, stalks of wheat and a candle.](/article-img/bread-and-harvest/broken-loaf.webp "A loaf broken and shared beside a cup of wine, as at the last meal: Take, eat: this is my body.")
 
 At his last meal, "Jesus took bread, and blessed, and brake it, and gave to them, and said, Take, eat: this is my body" ([Mark 14:22](/read/bible/mrk/14#v22)). Paul draws the line from loaf to people: "we being many are one bread, and one body" ([1 Corinthians 10:17](/read/bible/1co/10#v17)). The first Christians are remembered as "breaking bread from house to house" ([Acts 2:46](/read/bible/act/2#v46)), and two travellers on the road to Emmaus know the risen Jesus only when he breaks it ([Luke 24:30–31](/read/bible/luk/24#v30)). When some at Corinth feast while others go hungry, Paul tells them to "tarry one for another" ([1 Corinthians 11:33](/read/bible/1co/11#v33)). The Didache, an early Christian handbook, prays over the broken bread:
 

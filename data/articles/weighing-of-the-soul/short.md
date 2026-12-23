@@ -8,9 +8,13 @@ Read the book itself, free: [The Egyptian Book of the Dead](/read/book-of-the-de
 
 In pictures from the Book of the Dead, the heart is weighed against the feather of Ma'at, with Anubis at the balance, Thoth recording and Ammit waiting. A spell asks the heart, "fall thou not against me in presence of him who is at the Balance" ([chapter 30B](/read/book-of-the-dead/book-of-the-dead/30)). The dead person declares, "I am not a doer of wrong to men" ([chapter 125](/read/book-of-the-dead/book-of-the-dead/125)). He also swears, "I tamper not with the tongue of the balance," and says, "I have given bread to the hungry, water to the thirsty, clothes to the naked."
 
+![A long, narrow stone bridge over a deep misty chasm at dawn, blossoms blowing across it.](/article-img/weighing-of-the-soul/bridge-at-dawn.webp "The Chinvat bridge of the Zoroastrian books: broad for the righteous, narrow as a razor's edge for the wicked.")
+
 In Zoroastrian books the soul gives account at dawn after three nights and comes to the Chinvat bridge. It "becomes a broad bridge for the righteous" and narrows for the wicked to "the edge of a razor" ([Dadestan-i Denig 21:5](/read/dadestan-i-denig/dadestan-i-denig/21)). The faithful soul meets a beautiful maiden who says, "I am thy own conscience!" ([Yasht 22:11](/read/yashts/yashts/22)). She is what the person's own thoughts, words and deeds have made.
 
 ## Islam, Judaism and Christianity
+
+![An old balance on a dark wooden table, a tiny glowing seed in one pan, light falling from above.](/article-img/weighing-of-the-soul/mustard-seed-balance.webp "A just balance for the Day of Resurrection, where even a mustard seed's weight is brought (Qur'an 21:47).")
 
 The Qur'an says, "We set a just balance for the Day of Resurrection so that no soul is wronged in aught" ([21:47](/read/quran/quran/21), Pickthall), and even "an atom's weight" will be seen ([99:7](/read/quran/quran/99)). Islamic tradition also speaks of the Sirat, a bridge over hell. Its hadith reports describe some crossing like lightning, some struggling and some falling, and go on to speak of intercession.
 

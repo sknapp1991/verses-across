@@ -1,5 +1,7 @@
 ## When every word is also a number
 
+![Smooth pebbles laid out in rows on a stone table beside a plain wooden board, a faded red plaster wall behind.](/article-img/letters-as-numbers/counting-pebbles.webp "Counting pebbles: the Greek word isopsephy, adding up the letters of a word, comes from the pebbles once used for counting.")
+
 For a long time the Hebrews, the Greeks and the Arabs had no separate digits. The alphabet was the number line: in Hebrew *aleph* is 1, *yod* is 10 and *qof* is 100, and Greek and Arabic work the same way. So every word had a sum. People noticed, and they did a great deal with it.
 
 The oldest name for the habit is *gematria*, probably from the Greek word for geometry. The Mishnah already knows it. In Pirkei Avot, one rabbi calls "canons of astronomy and Gematria" the "aftercourses of wisdom" (Pirkei Avot 3:18, Taylor's translation): the dessert, not the meal. In the last book of the Bible, the number of a name is the riddle: "Let him that hath understanding count the number of the beast: for it is the number of a man; and his number is Six hundred threescore and six" (Revelation 13:18).
@@ -7,6 +9,8 @@ The oldest name for the habit is *gematria*, probably from the Greek word for ge
 Read the book itself, free: [Sefer Yetzirah](/read/sepher-yetzirah/sepher-yetzirah/1) (Westcott's translation) in our library.
 
 ## Around the world
+
+![A brass inkwell and a reed pen on a stone ledge high above a calm sea at sunset.](/article-img/letters-as-numbers/ink-and-the-sea.webp "An inkwell above the open sea, after Qur'an 18:109: the sea as ink would run dry before God's words.")
 
 - **Hebrew.** Gematria reads a word's sum as a hint: *chai*, "life", is 8 + 10 = 18, one reason gifts are so often given in multiples of eighteen. Psalm 119 uses the alphabet another way: it has 22 stanzas of 8 verses, one stanza for each letter, 176 verses in all.
 - **The Sefer Yetzirah.** This short Hebrew book says: "Ten are the ineffable Sephiroth. Twenty-two are the Letters, the Foundation of all things" (Sefer Yetzirah 1:2, Westcott's translation). Ten numbers and twenty-two letters are the builders of the world, and 10 + 22 = 32 are the "paths of wisdom" it opens with.

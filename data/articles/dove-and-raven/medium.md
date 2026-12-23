@@ -12,6 +12,8 @@ These are birds people could know well. Doves and pigeons live close to houses a
 
 ## Noah's window
 
+![A white dove with an olive leaf in its beak flying toward an open window in the side of an ark above calm water.](/article-img/dove-and-raven/dove-with-olive-leaf.webp "The dove returning to Noah's window with an olive leaf, the sign that the waters were abated (Genesis 8:11).")
+
 The rain has stopped and the ark has come to rest. Noah opens the window. "And he sent forth a raven, which went forth to and fro, until the waters were dried up from off the earth" ([Genesis 8:7](/read/bible/gen/8#v7)). Then the dove, which "found no rest for the sole of her foot" and came back, so that Noah "put forth his hand, and took her, and pulled her in unto him into the ark" ([8:9](/read/bible/gen/8#v9)). The second time she returns with the leaf. The third time she "returned not again unto him any more" ([8:12](/read/bible/gen/8#v12)). Her not coming back is the good news.
 
 Soon Noah comes out and builds an altar, and hears that "seedtime and harvest, and cold and heat, and summer and winter, and day and night shall not cease" ([8:22](/read/bible/gen/8#v22)). The covenant's own sign is the bow in the cloud, not the dove ([9:13](/read/bible/gen/9#v13)).
@@ -54,6 +56,8 @@ Jesus also uses doves as a teaching: "be ye therefore wise as serpents, and harm
 
 ## Ravens who feed
 
+![Black ravens by a thin brook in a dry rocky ravine, a round loaf on a stone and a folded cloak beside it.](/article-img/dove-and-raven/ravens-at-the-brook.webp "Ravens bringing bread to the brook where the prophet Elijah hid in the drought (1 Kings 17:6).")
+
 The law lists the raven among birds not to be eaten ([Leviticus 11:15](/read/bible/lev/11#v15)). Proverbs uses it in a grim warning ([Proverbs 30:17](/read/bible/pro/30#v17)), and Isaiah leaves a ruined land to the owl and the raven ([Isaiah 34:11](/read/bible/isa/34#v11)). Yet God tells Elijah, hiding in a drought, "I have commanded the ravens to feed thee there," and "the ravens brought him bread and flesh in the morning, and bread and flesh in the evening" ([1 Kings 17:4–6](/read/bible/1ki/17#v4)). Some readers, surprised, have suggested the Hebrew consonants could be read as another word such as "Arabs." The text as most translations give it says ravens.
 
 Young ravens are a picture of pure need: God "giveth to the beast his food, and to the young ravens which cry" ([Psalm 147:9](/read/bible/psa/147#v9)). God asks Job, "Who provideth for the raven his food? when his young ones cry unto God" ([Job 38:41](/read/bible/job/38#v41)). And Jesus says, "Consider the ravens: for they neither sow nor reap; which neither have storehouse nor barn; and God feedeth them" ([Luke 12:24](/read/bible/luk/12#v24)). Matthew's version speaks of "the fowls of the air" in general ([Matthew 6:26](/read/bible/mat/6#v26)). Luke's names the unclean one, the one nobody would choose for a lesson about being cared for. If God feeds that one, the argument runs, he will not forget you.
@@ -70,6 +74,8 @@ The Qur'an also speaks of the Prophet and his companion in the cave: "Grieve not
 
 ## Odin's ravens
 
+![Two ravens flying out over misty mountains and a long fjord at sunrise, a lone tree on a rocky height.](/article-img/dove-and-raven/two-ravens-at-dawn.webp "Hugin and Munin, thought and memory, flying out over the world at dawn to bring Odin the news.")
+
 In the Poetic Edda, Odin says:
 
 > "O’er Mithgarth Hugin and Munin both
@@ -84,7 +90,7 @@ Ravens in these poems also belong to the battlefield, where warriors are said to
 
 ## The dove in a king's lap
 
-In the Mahabharata the gods test a king. Agni becomes a pigeon, Indra a hawk, and the pigeon drops into the king's lap asking for shelter ([Vana Parva 196](/read/mahabharata/mbh3/196), Ganguli). The hawk's case is real: it must eat. The king offers other food, and at last the hawk names a price:
+In the Mahabharata the gods test a king: Sivi in one telling, his father Usinara in another. Agni becomes a pigeon, Indra a hawk, and the pigeon drops into the king's lap asking for shelter ([Vana Parva 196](/read/mahabharata/mbh3/196), Ganguli). The hawk's case is real: it must eat. The king offers other food, and at last the hawk names a price:
 
 > "O great ruler of men, if thou hast conceived an affection for this pigeon, then cut off a portion of thine own flesh, and weigh it in a balance, against this pigeon." ([Vana Parva 131](/read/mahabharata/mbh3/131#v3))
 

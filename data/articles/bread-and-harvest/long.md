@@ -24,6 +24,8 @@ The Psalms say it gladly. God brings "forth food out of the earth; And wine that
 
 ## Manna: what is it?
 
+![Small white flakes like frost covering desert ground at dawn around an empty clay jar, tents in the distance.](/article-img/bread-and-harvest/manna-at-dawn.webp "Manna on the ground at dawn: the people asked what it was, and each gathered enough for the day.")
+
 The people of Israel have left Egypt and are in the wilderness, and they are hungry enough to miss their slavery, "when we did eat bread to the full" ([Exodus 16:3](/read/bible/exo/16#v3)). God answers: "Behold, I will rain bread from heaven for you" ([16:4](/read/bible/exo/16#v4)). In the morning there is "a small round thing, as small as the hoar frost on the ground" ([16:14](/read/bible/exo/16#v14)).
 
 The name is a question. The people do not know what it is, and many translators read their words as "What is it?" Josephus explains it that way to his Roman readers: "for the particle man, in our language, is the asking of a question. What is this?" ([Antiquities 3.1.6](/read/josephus/antiquities-3/1#v6))
@@ -64,6 +66,8 @@ Josephus gives the farmer's closing visit in his own words. When a man has broug
 
 ## The corners of the field
 
+![A golden field of grain ripe for harvest under evening light, rolling hills beyond.](/article-img/bread-and-harvest/corners-of-the-field.webp "A field ripe for harvest; the law left its corners and gleanings for the poor and the stranger (Leviticus 23:22).")
+
 In the middle of the feast laws in Leviticus sits this: "when ye reap the harvest of your land, thou shalt not make clean riddance of the corners of thy field," nor gather up the gleanings; "thou shalt leave them unto the poor, and to the stranger" ([Leviticus 23:22](/read/bible/lev/23#v22)). Deuteronomy adds the forgotten sheaf, the olives left on the bough and the last grapes ([24:19–21](/read/bible/deu/24#v19)).
 
 The book of Ruth shows the law at work. Ruth, a widow from Moab, a stranger in every sense, says to her mother-in-law, "Let me now go to the field, and glean ears of corn" ("corn" in the King James Version means grain) ([Ruth 2:2](/read/bible/rut/2#v2)). She happens on the field of Boaz, who greets his reapers with "The LORD be with you" ([2:4](/read/bible/rut/2#v4)). He tells her to stay, warns the young men to leave her alone, and at mealtime calls her over: "Come thou hither, and eat of the bread" ([2:14](/read/bible/rut/2#v14)). Then he goes past what the law requires: "let fall also some of the handfuls of purpose for her" ([2:16](/read/bible/rut/2#v16)). Ruth goes home with barley. By the end of the book she is the great-grandmother of David.
@@ -91,6 +95,8 @@ All four Gospels tell of a great crowd fed in a lonely place. The disciples want
 In John the meal becomes a long conversation. The crowd brings up the manna: "Our fathers did eat manna in the desert" ([6:31](/read/bible/jhn/6#v31)). Jesus answers that the true bread from heaven is his Father's gift, and then: "I am the bread of life: he that cometh to me shall never hunger" ([6:35](/read/bible/jhn/6#v35)).
 
 ## This is my body
+
+![A round loaf broken in two on a wooden table beside a clay cup of wine, stalks of wheat and a candle.](/article-img/bread-and-harvest/broken-loaf.webp "A loaf broken and shared beside a cup of wine, as at the last meal: Take, eat: this is my body.")
 
 On the night before his death, at a Passover meal in Mark's telling, "Jesus took bread, and blessed, and brake it, and gave to them, and said, Take, eat: this is my body" ([Mark 14:22](/read/bible/mrk/14#v22)). Paul's account, which is probably the earliest written, adds "this do in remembrance of me" ([1 Corinthians 11:24](/read/bible/1co/11#v24)). He also draws the line from the loaf to the people: "For we being many are one bread, and one body: for we are all partakers of that one bread" ([10:17](/read/bible/1co/10#v17)).
 

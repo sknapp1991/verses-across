@@ -20,7 +20,11 @@ In the Mahabharata a pigeon flees a hawk into a king's lap. The king will not gi
 
 ## The raven
 
+![Black ravens by a thin brook in a dry rocky ravine, a round loaf on a stone and a folded cloak beside it.](/article-img/dove-and-raven/ravens-at-the-brook.webp "Ravens bringing bread to the brook where the prophet Elijah hid in the drought (1 Kings 17:6).")
+
 The raven may not be eaten, yet ravens feed the prophet Elijah "bread and flesh" morning and evening ([1 Kings 17:6](/read/bible/1ki/17#v6)). Jesus says, "Consider the ravens," who neither sow nor reap, "and God feedeth them" ([Luke 12:24](/read/bible/luk/12#v24)). In the Qur'an, a raven scratching the ground shows the first killer how to bury his brother ([5:31](/read/quran/quran/5#v31)).
+
+![Two ravens flying out over misty mountains and a long fjord at sunrise, a lone tree on a rocky height.](/article-img/dove-and-raven/two-ravens-at-dawn.webp "Hugin and Munin, thought and memory, flying out over the world at dawn to bring Odin the news.")
 
 The Norse god Odin has two ravens, Hugin and Munin, who fly over the world each day and report what they see ([Gylfaginning](/read/prose-edda/gylfaginning/12#v5)). The names are usually understood as "thought" and "memory," and Odin says of them:
 

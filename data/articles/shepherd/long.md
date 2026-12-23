@@ -42,6 +42,8 @@ A psalm draws the line from the one job to the other: God "chose David also his 
 
 ## The Lord is my shepherd
 
+![A flock of sheep grazing beside still water in a green valley at evening, a wooden staff leaning on a rock.](/article-img/shepherd/still-waters.webp "Green pastures, still waters and a shepherd's staff, after Psalm 23: The LORD is my shepherd; I shall not want.")
+
 Behind the human shepherds stands another. Jacob's blessing on Joseph already speaks of "the shepherd, the stone of Israel" ([Genesis 49:24](/read/bible/gen/49)). One psalm begins, "Give ear, O Shepherd of Israel, thou that leadest Joseph like a flock" ([Psalm 80:1](/read/bible/psa/80)). The best known of all turns the image from the nation to a single person:
 
 > "The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul." ([Psalm 23:1–3](/read/bible/psa/23))
@@ -63,6 +65,8 @@ Ezekiel 34 is the longest charge. "Woe be to the shepherds of Israel that do fee
 The chapter also turns to the flock. Some of the animals push the weak aside with "side and with shoulder" ([34:21](/read/bible/ezk/34)), and God will judge between them. Then comes a promise: "I will set up one shepherd over them, and he shall feed them, even my servant David" ([34:23](/read/bible/ezk/34)). David was long dead. Jewish and Christian readers have both read this as a hope for a future king of David's line, and they differ on who that is.
 
 ## The Good Shepherd
+
+![A small lamb caught among thorny bushes on a rocky hillside at dusk, a lantern glowing on the path below.](/article-img/shepherd/lost-sheep.webp "The one lost sheep, found by lantern light: the shepherd of Luke 15 leaves the ninety-nine to look for it.")
 
 In the Gospel of Mark, Jesus sees a crowd and is moved "because they were as sheep not having a shepherd" ([Mark 6:34](/read/bible/mrk/6)). In John's Gospel he takes the title for himself:
 
@@ -107,6 +111,8 @@ Another well-known saying spreads the job to everyone. Each of you is a shepherd
 Two more sayings use the herder in other ways. A person who plays at the edge of what is forbidden is "like a shepherd who grazes his flock around a protected pasture and is about to graze in it" ([Forty Hadith of al-Nawawi 6](/read/hadith/nawawi/1?v=hadith-en-ai), an AI translation from the Arabic made for this site). And a lone herdsman can please God with no one watching: "Your Lord is delighted with a shepherd on a mountain peak who calls the adhan for the prayer and prays" ([Forty Hadith Qudsi](/read/hadith/qudsi/1?v=hadith-en-ai), the same kind of translation).
 
 ## Krishna the cowherd
+
+![A bamboo flute and a peacock feather lying in the grass of a green pasture, white cows grazing under monsoon clouds.](/article-img/shepherd/flute-and-cows.webp "A cowherd's flute and a peacock feather for Krishna among the herders, with Indra's storm clouds gathering.")
 
 In India the great herding animal is the cow, and the best-loved herdsman is Krishna. In the Vaishnava tradition he is God come down, born into a royal family and hidden for safety among cowherds. Two of his most used names, *Gopala* and *Govinda*, tie him to the cattle.
 

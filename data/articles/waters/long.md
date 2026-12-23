@@ -16,6 +16,8 @@ Water gives life and takes it. Nothing grows without it, yet the same sea that f
 
 ## Before the world: the waters of chaos
 
+![A dark, endless ocean under a starless sky, its surface stirred by wind, a first pale light on the horizon.](/article-img/waters/deep-before-light.webp "The deep before the world: darkness on the face of the waters, and the Spirit moving over them (Genesis 1:2).")
+
 ### Genesis: the deep and the Spirit
 
 Genesis begins with "the earth ... without form, and void; and darkness ... upon the face of the deep" (Genesis 1:2). The Hebrew word for the deep is *tehom*, and what is there is water. Over it "the Spirit of God moved upon the face of the waters." The Hebrew word for spirit, *ruach*, also means wind and breath.
@@ -77,6 +79,8 @@ When it is over, the ark grounds on the mountain of Nisir, and Utnapishtim sends
 They also part ways. Enlil, who sent the flood, is furious that anyone survived, and Ea scolds him that he should "visit his sin on the sinner," not on everyone. In the end Enlil blesses Utnapishtim: "Uta-Napishtim hath hitherto only been mortal," and now he and his wife will live far away, at the mouth of the rivers. The survivor gets what Gilgamesh wants and cannot have. Noah gets a covenant and a rainbow. Both stories end in a promise, but one is made to a single man, and the other to every living creature.
 
 ### Manu and the fish
+
+![A small wooden boat tied by a long rope to the horned head of a huge fish, crossing a flood toward a mountain.](/article-img/waters/boat-and-great-fish.webp "Manu's ark towed through the flood by the horned fish of the Mahabharata, toward a Himalayan peak.")
 
 In India the flood hero is Manu, the first man. The oldest telling is in the *Shatapatha Brahmana*, which is not on this site; the one in our library is in the *Mahabharata*, told by the sage Markandeya.
 
@@ -151,6 +155,8 @@ That river runs back to the beginning. In Eden, "a river went out of Eden to wat
 Revelation also says, of the new world: "there was no more sea" (Revelation 21:1). Many readers take that as the end of the chaos waters. Others notice that the sea is gone and the river is still there.
 
 ## The river from heaven: the Ganges
+
+![Oil lamps in leaf cups and marigolds floating on a wide river at dusk, stone steps and temples on the banks.](/article-img/waters/lamps-on-the-river.webp "Lamps and flowers on the Ganges at dusk, the river that came down from heaven to wash the world clean.")
 
 The most famous river in India has a story about water coming down from the heavens to the earth.
 

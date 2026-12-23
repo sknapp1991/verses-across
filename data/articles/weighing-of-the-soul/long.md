@@ -22,6 +22,8 @@ Not every ancient balance weighs conduct. In the Iliad, Zeus "balanced his golde
 
 ### The scene
 
+![A golden balance in a columned Egyptian hall, a red heart-shaped jar in one pan and a white feather in the other.](/article-img/weighing-of-the-soul/heart-and-feather.webp "The heart weighed against the feather of Ma'at, as the Book of the Dead pictures the judgement.")
+
 The Egyptian texts we now call the Book of the Dead are collections of spells and hymns written on papyrus and placed with the dead, from roughly the New Kingdom onward. Their purpose is practical: to help the dead person pass safely through the next world and live there. No two copies hold exactly the same chapters.
 
 Many copies include a picture that has become one of the best known images from the ancient world. A great balance stands in a hall. In one pan is the dead person's heart. In the other is a feather, or a small figure wearing one, the sign of Ma'at, who stands for truth, order and right. Jackal-headed Anubis attends to the balance. Thoth, the ibis-headed god of writing, stands ready to record the result. Nearby waits Ammit, a creature with the head of a crocodile, the forepart of a lion and the hindquarters of a hippopotamus, who devours the heart that fails. Beyond them Osiris, lord of the dead, sits enthroned. This is a description of the pictures; the words quoted below are from the chapters themselves.
@@ -78,6 +80,8 @@ The Dadestan-i Denig speaks of the balance plainly. Good works and sins are set 
 
 ### Wide as a road, sharp as a razor
 
+![A long, narrow stone bridge over a deep misty chasm at dawn, blossoms blowing across it.](/article-img/weighing-of-the-soul/bridge-at-dawn.webp "The Chinvat bridge of the Zoroastrian books: broad for the righteous, narrow as a razor's edge for the wicked.")
+
 After the account the soul goes on to the bridge. The Vendidad, a book of Zoroastrian law and ritual, says that at dawn after the third night the souls arrive "at the head of the Kinvad bridge, the holy bridge made by Mazda" ([Vendidad 19:29](/read/vendidad/vendidad/19), Darmesteter).
 
 The Dadestan-i Denig gives the picture that has become famous. The bridge is like a beam with many sides, some broad and some thin. "And when the souls of the righteous and wicked arrive it turns to that side which is suitable to their necessities" ([21:4](/read/dadestan-i-denig/dadestan-i-denig/21)). Then:
@@ -101,6 +105,8 @@ So there are judges, a balance and a bridge, and among them the soul comes face 
 ## Islam: the Balance and the path
 
 ### A just balance
+
+![An old balance on a dark wooden table, a tiny glowing seed in one pan, light falling from above.](/article-img/weighing-of-the-soul/mustard-seed-balance.webp "A just balance for the Day of Resurrection, where even a mustard seed's weight is brought (Qur'an 21:47).")
 
 The Arabic word for the balance is *mizan*. The Qur'an speaks of it in several places, and one of the clearest is this:
 

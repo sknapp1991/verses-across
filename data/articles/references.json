@@ -521,6 +521,35 @@
   },
   "The Dream of the Rood": {
    "wiki": "The Dream of the Rood"
+  },
+  "Antiquities of the Jews": {
+   "wiki": "Antiquities of the Jews",
+   "by": "Josephus",
+   "read": "/read/josephus/antiquities-1/1"
+  },
+  "Sefer Yetzirah": {
+   "wiki": "Sefer Yetzirah",
+   "read": "/read/sepher-yetzirah/sepher-yetzirah/1"
+  },
+  "Alchemy of Happiness": {
+   "wiki": "Kimiya-yi sa'adat",
+   "by": "al-Ghazali",
+   "aka": [
+    "The Alchemy of Happiness"
+   ],
+   "read": "/read/alchemy-happiness/alchemy/1"
+  },
+  "Enuma Elish": {
+   "wiki": "Enūma Eliš",
+   "read": "/read/enuma-elish/enuma-elish/1"
+  },
+  "Ramayana": {
+   "wiki": "Ramayana",
+   "read": "/read/ramayana/ry1/1"
+  },
+  "Laws of Manu": {
+   "wiki": "Manusmriti",
+   "read": "/read/manu/manu/1"
   }
  },
  "names": {

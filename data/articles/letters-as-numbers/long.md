@@ -47,6 +47,8 @@ Lamentations 1 to 4 are acrostics too, and so is the portrait of the capable wom
 
 ## The Sefer Yetzirah: the world from letters and numbers
 
+![A sphere of glowing threads joining points of light, standing on a desk in a candlelit study.](/article-img/letters-as-numbers/sphere-of-gates.webp "The Sefer Yetzirah's twenty-two letters set on a sphere with 231 gates, pictured as threads of light.")
+
 ### A short, strange book
 
 The *Sefer Yetzirah*, the "Book of Formation", is a short and puzzling Hebrew text. When it was written is debated, and so is who read it first. The English version in our library is by William Wynn Westcott, from 1887, which is the one this essay quotes. It begins by saying that God made the world "In thirty-two wonderful Paths of Wisdom" and "engrave his name by the three Sepharim," which Westcott lists as "Numbers, Letters, and Sounds" (Sefer Yetzirah 1:1). The thirty-two paths are the ten numbers (the *sefirot*) and the twenty-two letters: 10 + 22 = 32.
@@ -68,6 +70,8 @@ Notice what the book does not do. It does not add up letters to find a hidden wo
 ## Greek: isopsephy, Revelation and Pompeii
 
 ### Adding pebbles
+
+![Smooth pebbles laid out in rows on a stone table beside a plain wooden board, a faded red plaster wall behind.](/article-img/letters-as-numbers/counting-pebbles.webp "Counting pebbles: the Greek word isopsephy, adding up the letters of a word, comes from the pebbles once used for counting.")
 
 The Greek word for adding up the letters of a word is *isopsephy*, from the pebbles once used for counting. It was an everyday game long before anyone wrote scripture with it in mind: for riddles, flattery, graffiti and charms.
 
@@ -106,6 +110,8 @@ The poets' trick is the *chronogram*. In Arabic, Persian and Ottoman Turkish the
 The Qur'an opens twenty-nine of its 114 chapters with letters alone, called the *muqatta'at*, the "disconnected letters": "Alif. Lâm. Mîm." (Qur'an 2:1, 3:1), "Kaf. Ha. Ya. A'in. Sad." (Qur'an 19:1), "Ya Sin." (Qur'an 36:1), "Qâf" (Qur'an 50:1) and "Nûn" (Qur'an 68:1), all Pickthall's translation. Fourteen different letters appear, half the alphabet. They have been read in many ways. Many Muslim scholars have held that God alone knows their meaning; others have heard in them a call for attention or a reminder that the Book is made from the same letters as everyday speech; some Western scholars have suggested they were marks in the earliest copies. Some have counted them: *alif*, *lam* and *mim* make 1 + 30 + 40 = 71. This essay treats the counting as one more reading among many, not the meaning of the letters.
 
 ### Ink and the sea
+
+![A brass inkwell and a reed pen on a stone ledge high above a calm sea at sunset.](/article-img/letters-as-numbers/ink-and-the-sea.webp "An inkwell above the open sea, after Qur'an 18:109: the sea as ink would run dry before God's words.")
 
 The Qur'an itself speaks of how large words are: "Say: Though the sea became ink for the Words of my Lord, verily the sea would be used up before the Words of my Lord were exhausted" (Qur'an 18:109), and "if all the trees in the earth were pens, and the sea, with seven more seas to help it, (were ink), the words of Allah could not be exhausted" (Qur'an 31:27). When words are that large, it is natural that readers have looked closely at the letters. A whole discipline, the *science of letters* (*'ilm al-huruf*), grew up in the Islamic world around them. It lies outside what this site can quote, but its spirit is easy to see: attention paid to the smallest parts of a sacred text.
 

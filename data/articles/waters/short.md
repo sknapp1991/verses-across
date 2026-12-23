@@ -2,11 +2,15 @@
 
 Almost every tradition that tells how the world began starts with water. Genesis opens with "darkness ... upon the face of the deep" and "the Spirit of God moved upon the face of the waters" (Genesis 1:2). The Babylonian poem *Enuma Elish* says of its first gods that "Their waters were merged into a single mass." A hymn of the Rig Veda asks, before anything existed, "Was water there, unfathomed depth of water?" (Rig Veda 10.129.1). In Egypt the sun god comes out of Nu, the first water, and the Qur'an says "We made every living thing of water" (Qur'an 21:30).
 
+![A small wooden boat tied by a long rope to the horned head of a huge fish, crossing a flood toward a mountain.](/article-img/waters/boat-and-great-fish.webp "Manu's ark towed through the flood by the horned fish of the Mahabharata, toward a Himalayan peak.")
+
 Many of the same stories end with water too. Noah, the Babylonian Utnapishtim and the Indian Manu each ride out a flood and start the human race over. In Genesis the flood reverses creation: "all the fountains of the great deep broken up, and the windows of heaven were opened" (Genesis 7:11). The Babylonian gods are frightened of their own storm, and the goddess Ishtar asks, "Only to glut (with their bodies) the Sea as though they were fish-spawn?" In the Mahabharata, a little fish that Manu once saved grows huge, warns him, and tows his ark to a mountain.
 
 Read the book itself, free: [The Epic of Gilgamesh](/read/gilgamesh/gilgamesh/11) in our library (tablet 11 is the flood).
 
 ## Around the world
+
+![Oil lamps in leaf cups and marigolds floating on a wide river at dusk, stone steps and temples on the banks.](/article-img/waters/lamps-on-the-river.webp "Lamps and flowers on the Ganges at dusk, the river that came down from heaven to wash the world clean.")
 
 - **The crossings.** At the Red Sea "the waters were divided" (Exodus 14:21), a second creation in which dry land appears out of the water. Jonah goes down into the deep instead, and spends "three days and three nights" in the fish (Jonah 1:17).
 - **Baptism.** The Jordan already washed Naaman clean in the Hebrew Bible. The Gospels have Jesus baptized there, and Paul reads going under the water as burial and coming up as rising: "we are buried with him by baptism into death" (Romans 6:4).

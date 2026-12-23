@@ -16,6 +16,8 @@ Not every ancient balance weighs conduct. In the Iliad, Zeus "balanced his golde
 
 ## Egypt: the heart and the feather
 
+![A golden balance in a columned Egyptian hall, a red heart-shaped jar in one pan and a white feather in the other.](/article-img/weighing-of-the-soul/heart-and-feather.webp "The heart weighed against the feather of Ma'at, as the Book of the Dead pictures the judgement.")
+
 The Book of the Dead is the name for collections of spells and hymns written on papyrus and placed with the dead, from roughly the New Kingdom onward. Many copies include a famous picture. In one pan of a great balance is the dead person's heart, in the other the feather of Ma'at, who stands for truth, order and right. Jackal-headed Anubis attends to the balance, ibis-headed Thoth stands ready to record, and Ammit, part crocodile, part lion, part hippopotamus, waits to devour the heart that fails. Osiris sits enthroned beyond. This describes the pictures; the words below are from the chapters.
 
 The heart was the seat of mind and memory, so it was the best witness and the most dangerous one. A spell asks it not to testify against its owner:
@@ -30,6 +32,8 @@ The Egyptians seem to have held conduct, ritual and the right words together: th
 
 ## Zoroastrian faith: the account and the bridge
 
+![A long, narrow stone bridge over a deep misty chasm at dawn, blossoms blowing across it.](/article-img/weighing-of-the-soul/bridge-at-dawn.webp "The Chinvat bridge of the Zoroastrian books: broad for the righteous, narrow as a razor's edge for the wicked.")
+
 The oldest Zoroastrian texts, the Gathas, already speak of a bridge, the Chinvat. The wicked, "whom their own souls and their own conscience will becry", come to "the Judge's Bridge", and "in the Lie's abode for ever shall their habitation be" ([Yasna 46:11](/read/gathas/gathas/11), L. H. Mills's translation). Modern scholars translate many Gathic lines differently from Mills.
 
 Later books fill in the story. The soul stays near the body for three nights. In the words of a ninth-century Pahlavi book, the Dadestan-i Denig (E. W. West's translation), "the first night satisfaction comes to them from their good thoughts and vexation from their evil thoughts", the second the same from their words and the third from their deeds ([Dadestan-i Denig 20:2](/read/dadestan-i-denig/dadestan-i-denig/20)). Then comes dawn, and the account. The same book names those who take it: "Ohrmazd, Vohuman, Mihr, Srosh, and Rashn, and they shall make up the account of all with justice" ([31:11](/read/dadestan-i-denig/dadestan-i-denig/31)). Ohrmazd is Ahura Mazda, the Wise Lord; Mihr is Mithra, Srosh is Sraosha, and Rashn is Rashnu, the figure of justice. Rashnu is the one most often pictured with the scales; a later book not on this site, the Menog-i Khrad, describes him holding a balance that favors no one. The Dadestan-i Denig says of good works and sin that "they weigh the excess and deficiency" ([13:3](/read/dadestan-i-denig/dadestan-i-denig/13)).
@@ -39,6 +43,8 @@ Then the bridge. The Vendidad says souls arrive "at the head of the Kinvad bridg
 The most striking scene is who the soul meets. In a hymn of the Yashts a sweet wind blows, and in it comes a beautiful maiden. Asked who she is, she answers: "O thou youth of good thoughts, good words, and good deeds, of good religion, I am thy own conscience!" ([Yasht 22:11](/read/yashts/yashts/22)). The Avestan word is *daena*. She says he made her what she is: "I was lovely and thou madest me still lovelier" ([22:14](/read/yashts/yashts/22)). The wicked meet a foul wind, and the Dadestan-i Denig says their sin comes to meet them "in the frightful, polluted shape of a maiden" ([25:5](/read/dadestan-i-denig/dadestan-i-denig/25)).
 
 ## Islam: the Balance and the path
+
+![An old balance on a dark wooden table, a tiny glowing seed in one pan, light falling from above.](/article-img/weighing-of-the-soul/mustard-seed-balance.webp "A just balance for the Day of Resurrection, where even a mustard seed's weight is brought (Qur'an 21:47).")
 
 The Arabic word is *mizan*. One of the clearest passages says:
 

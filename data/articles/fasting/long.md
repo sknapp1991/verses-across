@@ -26,6 +26,8 @@ Notice that the last line is already a warning. Even in the oldest texts there i
 
 ### Yom Kippur
 
+![A curved ram's horn on a white linen cloth beside a single tall candle, on an empty table at dusk.](/article-img/fasting/horn-and-candle.webp "A ram's horn and a single candle on an empty table: Yom Kippur, kept without food from evening to evening.")
+
 The Torah gives one fast a fixed date. The tenth day of the seventh month is the Day of Atonement, and the command is repeated in two chapters:
 
 > "And this shall be a statute for ever unto you: that in the seventh month, on the tenth day of the month, ye shall afflict your souls, and do no work at all ... For on that day shall the priest make an atonement for you, to cleanse you, that ye may be clean from all your sins before the LORD." ([Leviticus 16:29–30](/read/bible/lev/16))
@@ -98,6 +100,8 @@ So the sick and the traveler are excused and make up the days later, and verse 1
 
 ### A month of days and nights
 
+![A bowl of dates and a clay cup of water by an open arched window, a crescent moon over a desert town at sunset.](/article-img/fasting/dates-at-sunset.webp "Dates and water waiting at sunset: the iftar that ends each day's fast in Ramadan.")
+
 Ramadan is the ninth month of the Islamic lunar calendar. Muslims traditionally begin it on the sighting of the new moon, and it lasts twenty-nine or thirty days. The fast runs from dawn to sunset every day. There is no food, no drink and no marital relations in the day, and the fast is also meant to keep a person from quarreling and from false speech. The day starts with a meal before dawn, called *suhur*. At sunset the fast is broken with *iftar*, and many Muslims break it, as is traditionally reported of Muhammad, with dates and water before the evening prayer. After dark many go to the mosque for the special night prayers of Ramadan. The month ends with the feast of Eid al-Fitr, and before it a charitable gift, *zakat al-fitr*, is due so that the poor can share in the feast.
 
 Because the Islamic year is lunar and about eleven days shorter than the solar year, Ramadan moves earlier through the seasons every year. It falls in winter for a stretch, when the days are short and the fast is shorter, then slides through spring into summer, when the days are long, and over a cycle of roughly thirty-three years it passes through every season. For Muslims, that means a person spends some years of life fasting in short days and some in long ones, and that the month is never tied to one season.
@@ -143,6 +147,8 @@ Jain tradition has the most developed fasting code in this study. In the Jain sc
 Lay Jains keep many fasts, and the best known season is Paryushana, in the late summer, when many fast for one day, several or all of the days. The second kind of fast, the final one, is called *sallekhana* (or *santhara*). It is a gradual giving up of food and drink by a person near the end of life, taken up with the guidance of a teacher or the community and seen by Jains as a last act of letting go, not as suicide. It has been argued over in Indian courts and in public, and this essay does not take a side. It is mentioned here because it shows how far the logic of the fast can be pushed within one tradition's own rules.
 
 ## The Buddha's middle way
+
+![A bowl of rice on a cloth beneath a great spreading tree beside a misty river at dawn.](/article-img/fasting/bowl-under-the-tree.webp "A simple bowl of rice by the river: the Buddha set aside severe fasting and ate again, the middle way.")
 
 The Buddha, before he was the Buddha, tried the extremes. The Longer Discourse with Saccaka, in Bhikkhu Sujato's translation, has him describe it in his own voice. He cut his food down: "Why don't I just take a little bit of food each time, a handful of broth made from mung beans, horse gram, chickpeas, or green gram?" He did this until his body "became severely emaciated" ([Majjhima Nikaya 36:28](/read/tipitaka/mn/36)). Then he asked himself whether it had led anywhere:
 

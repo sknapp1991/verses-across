@@ -24,6 +24,8 @@ Moses "kept the flock of Jethro his father in law" when he saw the burning bush 
 
 The same psalm says how David did the work: "he fed them according to the integrity of his heart; and guided them by the skilfulness of his hands" ([78:72](/read/bible/psa/78)). When Moses asks God for a successor, he asks in a herder's words, so that the people "be not as sheep which have no shepherd" ([Numbers 27:17](/read/bible/num/27)).
 
+![A flock of sheep grazing beside still water in a green valley at evening, a wooden staff leaning on a rock.](/article-img/shepherd/still-waters.webp "Green pastures, still waters and a shepherd's staff, after Psalm 23: The LORD is my shepherd; I shall not want.")
+
 Behind the human shepherds stands God: "The LORD is my shepherd; I shall not want" ([Psalm 23:1](/read/bible/psa/23)). It goes on to green pastures and still waters: "He restoreth my soul" ([23:3](/read/bible/psa/23)). The psalm does not promise a safe road: "though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me" ([23:4](/read/bible/psa/23)). Halfway through, the speaker stops saying "he" and starts saying "thou," at the darkest point of the way.
 
 The Bible is just as interested in shepherds who fail. Nathan confronts David with a story about a rich man who took a poor man's one ewe lamb ([2 Samuel 12](/read/bible/2sa/12)). Later, when a plague falls on the people because of his own act, David answers as a shepherd should: "but these sheep, what have they done?" ([2 Samuel 24:17](/read/bible/2sa/24)) Jeremiah cries woe on "the pastors that destroy and scatter the sheep" ([Jeremiah 23:1](/read/bible/jer/23)), and Ezekiel on "the shepherds of Israel that do feed themselves!" ([Ezekiel 34:2](/read/bible/ezk/34)) God will do the job himself:
@@ -35,6 +37,8 @@ Amos, "among the herdmen of Tekoa," says he was taken from following the flock t
 Isaiah 40, at the top of this page, speaks to people in exile: the God who comes with a strong hand is also the one who carries the lambs.
 
 ## The Good Shepherd
+
+![A small lamb caught among thorny bushes on a rocky hillside at dusk, a lantern glowing on the path below.](/article-img/shepherd/lost-sheep.webp "The one lost sheep, found by lantern light: the shepherd of Luke 15 leaves the ninety-nine to look for it.")
 
 "I am the good shepherd: the good shepherd giveth his life for the sheep" ([John 10:11](/read/bible/jhn/10)). The hired man flees from the wolf. The shepherd calls his sheep by name and has "other sheep" not of this fold ([10:16](/read/bible/jhn/10)). In Luke, a man leaves ninety-nine to find one, and "he layeth it on his shoulders, rejoicing" ([Luke 15:5](/read/bible/luk/15)).
 
@@ -59,6 +63,8 @@ In al-Bukhari's collection of hadith, in Arabic on this site at these places, th
 Another saying warns against playing at the edge of what is forbidden, "like a shepherd who grazes his flock around a protected pasture and is about to graze in it" ([Forty Hadith of al-Nawawi 6](/read/hadith/nawawi/1?v=hadith-en-ai), an AI translation made for this site). And a herdsman alone on a mountain who calls the prayer and prays delights God, with no one else watching ([Forty Hadith Qudsi](/read/hadith/qudsi/1?v=hadith-en-ai)).
 
 ## Krishna the cowherd
+
+![A bamboo flute and a peacock feather lying in the grass of a green pasture, white cows grazing under monsoon clouds.](/article-img/shepherd/flute-and-cows.webp "A cowherd's flute and a peacock feather for Krishna among the herders, with Indra's storm clouds gathering.")
 
 In India the great herding animal is the cow. The names *Gopala* and *Govinda* tie Krishna to the cattle, and the Vishnu Purana shows him and his brother as ordinary village boys, with peacock feathers in their hair, playing on cowherds' pipes.
 

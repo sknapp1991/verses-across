@@ -16,6 +16,8 @@ The texts give other reasons too. Repentance: "the people of Nineveh believed Go
 
 ## Israel: the day of affliction
 
+![A curved ram's horn on a white linen cloth beside a single tall candle, on an empty table at dusk.](/article-img/fasting/horn-and-candle.webp "A ram's horn and a single candle on an empty table: Yom Kippur, kept without food from evening to evening.")
+
 The Torah gives one fast a fixed date, the tenth day of the seventh month:
 
 > "And this shall be a statute for ever unto you: that in the seventh month, on the tenth day of the month, ye shall afflict your souls, and do no work at all ... For on that day shall the priest make an atonement for you, to cleanse you, that ye may be clean from all your sins before the LORD." ([Leviticus 16:29–30](/read/bible/lev/16))
@@ -41,6 +43,8 @@ The Didache, a short early Christian handbook often dated to the late first or e
 Later, the churches added longer seasons. Lent is the forty days before Easter; in the Western churches it begins on Ash Wednesday and, in the traditional count, leaves out Sundays. Roman Catholic rules today are light: fasting and no meat on Ash Wednesday and Good Friday, and no meat on the Fridays of Lent. The Orthodox churches keep a stricter discipline, in many traditions avoiding meat and dairy through Great Lent and fasting on Wednesdays and Fridays for much of the year.
 
 ## Islam: Ramadan
+
+![A bowl of dates and a clay cup of water by an open arched window, a crescent moon over a desert town at sunset.](/article-img/fasting/dates-at-sunset.webp "Dates and water waiting at sunset: the iftar that ends each day's fast in Ramadan.")
 
 The Qur'an places fasting inside a long line of believers:
 
@@ -73,6 +77,8 @@ In the twentieth century Mohandas Gandhi made fasting a public act, as self-puri
 Jain tradition has the most developed fasting code in this study. The *Uttaradhyayana*, in Hermann Jacobi's translation, lists fasting first among the external austerities: "1. anasana, fasting; 2. avamodarika, abstinence; 3. bhikshakarya, collecting alms; 4. rasaparityaga, abstention from dainty food; 5. kayaklesa, mortification of the flesh; 6. samlinata, taking care of one's limbs" ([30:9](/read/jaina/uttaradhyayana/30)). Fasting "is of two kinds: a. itvara, temporary, and b. maranakala, fasting which precedes, and ends with death" ([30:10](/read/jaina/uttaradhyayana/30)). Many lay Jains fast during Paryushana in late summer. The final fast, *sallekhana*, is taken up near the end of life with the guidance of a teacher or community and is seen by Jains as a last act of letting go, not as suicide. It has been argued over in Indian courts, and this essay takes no side.
 
 ## The Buddha's middle way
+
+![A bowl of rice on a cloth beneath a great spreading tree beside a misty river at dawn.](/article-img/fasting/bowl-under-the-tree.webp "A simple bowl of rice by the river: the Buddha set aside severe fasting and ate again, the middle way.")
 
 Before he was the Buddha, he tried the extremes. In the Longer Discourse with Saccaka (Bhikkhu Sujato's translation) he says: "Why don't I just take a little bit of food each time, a handful of broth made from mung beans, horse gram, chickpeas, or green gram?" He did this until his body "became severely emaciated" ([Majjhima Nikaya 36:28](/read/tipitaka/mn/36)). Then he asked: "But I have not achieved any superhuman distinction in knowledge and vision worthy of the noble ones by this severe, grueling work. Could there be another path to awakening?" ([36:30](/read/tipitaka/mn/36)) He remembered a quiet stillness as a boy under a black plum tree, and saw the problem: "I can't achieve that pleasure with a body so severely emaciated. Why don't I eat some solid food, some rice and porridge?" His five companions left, saying he had "strayed from the struggle and returned to indulgence" ([36:33](/read/tipitaka/mn/36)). Later biographies add the story of Sujata's milk-rice; the early discourse says only "rice and porridge." The Dhammapada gives the conclusion in a line: "Not nudity, nor matted hair, nor mud, nor fasting, nor lying on bare ground ... will cleanse a mortal not free of doubt" ([Dhammapada 141](/read/dhammapada/dhp/10)).
 
