@@ -7,7 +7,8 @@
 import { ProgressGlyph, ProgressIconPicker } from "./trophy-icon";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { dayKey, fmtDuration, periodStart, startActivityTracking, totals, useActivity, type Activity } from "@/lib/activity";
-import { addGoalMet, BADGES, deviceCountsKey, parseCounts, subscribeDeviceCounts, earned, goalsMetCount, levelOf, markLevel, markSeen, MAX_LEVEL, seenBadges, seenLevel, XP_RULES, xpOf, type Stats } from "@/lib/achievements";
+import { addGoalMet, BADGES, deviceCountsKey, depthXpOf, parseCounts, subscribeDeviceCounts, earned, goalsMetCount, levelOf, markLevel, markSeen, MAX_LEVEL, seenBadges, seenLevel, XP_RULES, xpOf, type Stats } from "@/lib/achievements";
+import { keepDepth } from "@/lib/depth";
 import { finishedPlans, useStartedPlans } from "@/lib/plans";
 import { catalog, chapterTitle, DEFAULT_VERSIONS, findBook, readHref, scriptureShelves } from "@/lib/catalog";
 import Link from "next/link";
@@ -718,6 +719,22 @@ function markLabXpCounted() {
     /* private mode */
   }
 }
+/** Set once depth's XP (Dec 23, depth.ts) has been counted into the announced level: no "Level up!" for the catch-up. */
+const DEPTH_XP = "va-depth-xp-counted:v1";
+function depthXpCounted() {
+  try {
+    return localStorage.getItem(DEPTH_XP) === "1";
+  } catch {
+    return true; // storage blocked: nothing is announced anyway
+  }
+}
+function markDepthXpCounted() {
+  try {
+    localStorage.setItem(DEPTH_XP, "1");
+  } catch {
+    /* private mode */
+  }
+}
 
 /** True once this page load found a first run (no badges or level seen yet): the rest of that visit announces nothing. */
 let quietThisVisit = false;
@@ -746,6 +763,9 @@ export function ProgressWatcher() {
   useEffect(() => {
     if (!ready) return;
     const t = setTimeout(() => {
+      // (Dec 23) depth already done on the study pages is kept, add-only (depth.ts), in every mode; nothing is announced
+      // for it here beyond the usual level and badge notes
+      keepDepth(a);
       if (!simple && showProgress) {
         const stats = statsNow(a, items, started);
         const now = BADGES.filter((b) => earned(b, stats)).map((b) => b.id);
@@ -770,6 +790,16 @@ export function ProgressWatcher() {
           const withoutLab = levelOf(xpOf(stats) - 100 * stats.labBadges).level;
           markLabXpCounted();
           if (lvl > was && withoutLab <= was) {
+            markLevel(lvl);
+            return;
+          }
+        }
+        // The same for depth's XP (Dec 23): a reader with study paths behind them gets it all at once, so the
+        // level catches up once, quietly. Later level-ups celebrate as before.
+        if (!depthXpCounted()) {
+          const withoutDepth = levelOf(xpOf(stats) - depthXpOf(stats)).level;
+          markDepthXpCounted();
+          if (lvl > was && withoutDepth <= was) {
             markLevel(lvl);
             return;
           }
@@ -900,7 +930,15 @@ function LevelCard({ stats }: { stats: Stats }) {
       </button>
       {how && (
         <ul className="space-y-0.5 text-xs text-muted">
-          {XP_RULES.filter((r) => !r.vaOnly || SITE_SIDE === "scriptures").map((r) => (
+          {XP_RULES.filter((r) => !r.depth && !r.hidden && (!r.vaOnly || SITE_SIDE === "scriptures")).map((r) => (
+            <li key={r.label} className="flex justify-between gap-2">
+              <span>{r.label}</span>
+              <span className="shrink-0 tabular-nums">+{r.xp.toLocaleString()}</span>
+            </li>
+          ))}
+          {/* (Dec 23) depth: slower, deeper study, each thing counted once (depth.ts) */}
+          <li className="pt-1.5 font-medium text-ink">Going deeper</li>
+          {XP_RULES.filter((r) => r.depth && !r.hidden && (!r.vaOnly || SITE_SIDE === "scriptures")).map((r) => (
             <li key={r.label} className="flex justify-between gap-2">
               <span>{r.label}</span>
               <span className="shrink-0 tabular-nums">+{r.xp.toLocaleString()}</span>

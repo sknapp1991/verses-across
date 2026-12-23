@@ -101,3 +101,39 @@ export function noteTime(v: string): number {
     return 0;
   }
 }
+
+/** A value that should be a JSON list of strings, as that list ([] when it isn't one). */
+function stringList(v: string | null | undefined): string[] {
+  if (!v) return [];
+  try {
+    const x = JSON.parse(v) as unknown;
+    return Array.isArray(x) ? x.filter((s): s is string => typeof s === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * Add-only lists (depth for experience, depth.ts, Dec 23: each entry a JSON list of keys): where this device and the
+ * synced copy both hold a list, keep the two joined (sorted, each key once), stamped just above both so every device takes
+ * it. A list is never replaced by a shorter one. `max` (a number, or one per key) keeps a list from growing past that
+ * many: this device's keys are kept first, then the synced ones fill the rest, so the result is never below either side
+ * when each side is within it. Changes `merged` in place (run it after mergeEntries with keepsAll).
+ */
+export function unionEntries(merged: Entries, now: Record<string, string>, remote: Entries | null, max: number | ((key: string) => number) = 5000): void {
+  const keys = new Set([...Object.keys(now), ...Object.keys(remote ?? {})]);
+  keys.forEach((k) => {
+    const mine = stringList(now[k]);
+    const theirs = stringList(remote?.[k]?.v);
+    if (!mine.length && !theirs.length) return;
+    const cap = Math.max(typeof max === "number" ? max : max(k), mine.length, theirs.length);
+    const kept = new Set<string>();
+    for (const v of [...mine, ...theirs]) {
+      if (kept.size >= cap) break;
+      kept.add(v);
+    }
+    const v = JSON.stringify([...kept].sort());
+    if (merged[k]?.v === v) return;
+    merged[k] = { at: Math.max(remote?.[k]?.at ?? 0, merged[k]?.at ?? 0) + 1, v };
+  });
+}

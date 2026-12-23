@@ -8,7 +8,8 @@ import { dayKey, streaks, totals, type Activity } from "./activity";
 import { findBook, scriptureShelves } from "./catalog";
 import { shelvesOf } from "./side";
 import { SITE_SIDE } from "./site";
-import { ALL_LAB_BADGES, LAB_EARNED, LAB_EVENT } from "./lab-badges";
+import { ALL_LAB_BADGES, LAB_EARNED, LAB_EVENT, RESTING_LAB_BADGES } from "./lab-badges";
+import { DEPTH_EVENT, depthCounts, readDepth } from "./depth";
 import { articleCounts } from "./article-badge-rules";
 
 /** This site's shelves: the scriptures on Verses Across, the books on Library Across (collections and breadth count these). */
@@ -65,10 +66,47 @@ export type Stats = {
   groupBooks: number;
   /** Study lab badges earned (lab-badges.ts; shown in Progress on Verses Across, my brother Nov 28). */
   labBadges: number;
+  /**
+   * Depth (Dec 23, depth.ts; kept add-only and synced): Study path lessons ticked, Memorize cards reviewed (once per card
+   * per day), Slow reading sittings, chapters read beside a second version, verses looked into in their original words,
+   * chapters come back to 3 or more days later. Optional, so a Stats made before them reads as 0.
+   */
+  depthPath?: number;
+  depthMemorize?: number;
+  depthSlow?: number;
+  depthCompare?: number;
+  depthWords?: number;
+  depthReturned?: number;
 };
 
-export type DeviceCounts = { articlesRead: number; articlesDeep: number; reflections: number; groups: number; groupBooks: number; labBadges: number };
-const NO_COUNTS: DeviceCounts = { articlesRead: 0, articlesDeep: 0, reflections: 0, groups: 0, groupBooks: 0, labBadges: 0 };
+export type DeviceCounts = {
+  articlesRead: number;
+  articlesDeep: number;
+  reflections: number;
+  groups: number;
+  groupBooks: number;
+  labBadges: number;
+  depthPath: number;
+  depthMemorize: number;
+  depthSlow: number;
+  depthCompare: number;
+  depthWords: number;
+  depthReturned: number;
+};
+const NO_COUNTS: DeviceCounts = {
+  articlesRead: 0,
+  articlesDeep: 0,
+  reflections: 0,
+  groups: 0,
+  groupBooks: 0,
+  labBadges: 0,
+  depthPath: 0,
+  depthMemorize: 0,
+  depthSlow: 0,
+  depthCompare: 0,
+  depthWords: 0,
+  depthReturned: 0,
+};
 /** Sent when an article is ticked, a reflection saved, or a study group joined or left (badges update at once). */
 export const PROGRESS_EVENT = "va-progress";
 export const progressChanged = () => typeof window !== "undefined" && window.dispatchEvent(new Event(PROGRESS_EVENT));
@@ -77,10 +115,12 @@ export const deviceCountsKey = () => JSON.stringify(deviceCounts());
 export function subscribeDeviceCounts(f: () => void) {
   window.addEventListener(PROGRESS_EVENT, f);
   window.addEventListener(LAB_EVENT, f);
+  window.addEventListener(DEPTH_EVENT, f);
   window.addEventListener("storage", f);
   return () => {
     window.removeEventListener(PROGRESS_EVENT, f);
     window.removeEventListener(LAB_EVENT, f);
+    window.removeEventListener(DEPTH_EVENT, f);
     window.removeEventListener("storage", f);
   };
 }
@@ -103,7 +143,15 @@ export function deviceCounts(): DeviceCounts {
   // Study lab badges once earned stay earned (lab-badges.ts keeps them, and sync carries them), so this only grows
   const lab = read(LAB_EARNED);
   const labEarned = lab && typeof lab === "object" ? (lab as Record<string, unknown>) : {};
+  // depth (depth.ts): what is kept there only grows (keepDepth folds the study pages' records in)
+  const depth = depthCounts(readDepth());
   return {
+    depthPath: depth.path,
+    depthMemorize: depth.memorize,
+    depthSlow: depth.slow,
+    depthCompare: depth.compare,
+    depthWords: depth.words,
+    depthReturned: depth.returned,
     labBadges: ALL_LAB_BADGES.filter((b) => typeof labEarned[b.id] === "string").length,
     groupBooks: Array.isArray(finished) ? finished.length : 0,
     articlesRead: art.reads,
@@ -362,7 +410,13 @@ export const earnedEverywhere = (s: Stats) => ALL_BADGES.filter((b) => earned(b,
 
 export const MAX_LEVEL = 60;
 /** Experience for everything counted: reading, listening, studying, notes, badges, plans and goals. */
-export const XP_RULES: { label: string; xp: number; of: (s: Stats) => number; vaOnly?: boolean }[] = [
+/**
+ * `vaOnly`: counted everywhere, listed only on Verses Across. `depth`: a line for depth (rec. 4, Dec 23). `hidden`: counted,
+ * but not listed while its page rests in the private lab (lab-badges.ts RESTING_LAB_BADGES). Lines are only ever added,
+ * and no line's XP is lowered, so no reader's XP or level goes down (scripts/test-xp-depth.mts checks it).
+ */
+export type XpRule = { label: string; xp: number; of: (s: Stats) => number; vaOnly?: boolean; depth?: boolean; hidden?: boolean };
+export const XP_RULES: XpRule[] = [
   { label: "each verse read", xp: 1, of: (s) => s.verses },
   { label: "each chapter read", xp: 10, of: (s) => s.chaptersRead },
   { label: "each chapter heard", xp: 10, of: (s) => s.chaptersHeard },
@@ -385,8 +439,25 @@ export const XP_RULES: { label: string; xp: number; of: (s: Stats) => number; va
   // The Study lab's badges (Nov 28): the same 100 as any badge. Only adds XP, so no reader's level goes down. Counted
   // on both sites (the level is the same everywhere); the line shows only on Verses Across, where the lab is.
   { label: "each Study lab badge", xp: 100, of: (s) => s.labBadges ?? 0, vaOnly: true },
+  // Depth (Dec 23, docs/psychology-for-people-and-ai.md rec. 4): slower, deeper study (depth.ts): a lesson, a chapter or a
+  // verse once ever; a Slow reading passage once a day; a Memorize card once a day, 10 cards a day at most. Only adds: an
+  // older save has 0 of each until depth.ts folds in its study paths and Slow reading journal. Reflections stay unscored
+  // on purpose (calm), and so does Hard days.
+  { label: "each Study path lesson finished", xp: 40, of: (s) => s.depthPath ?? 0, vaOnly: true, depth: true },
+  { label: "each passage sat with in Slow reading (once a day each)", xp: 30, of: (s) => s.depthSlow ?? 0, vaOnly: true, depth: true, hidden: RESTING_LAB_BADGES.has("still-waters") },
+  { label: "each Memorize card reviewed (once a day per card, up to 10 a day)", xp: 10, of: (s) => s.depthMemorize ?? 0, vaOnly: true, depth: true, hidden: RESTING_LAB_BADGES.has("by-heart") },
+  { label: "each chapter read beside a second version", xp: 15, of: (s) => s.depthCompare ?? 0, depth: true },
+  { label: "each verse looked into in its original words", xp: 5, of: (s) => s.depthWords ?? 0, vaOnly: true, depth: true },
+  { label: "each chapter come back to, 3 or more days later", xp: 15, of: (s) => s.depthReturned ?? 0, depth: true },
 ];
-export const xpOf = (s: Stats) => XP_RULES.reduce((n, r) => n + r.xp * r.of(s), 0);
+/** A rule's XP for these stats (a count that isn't a number, or below 0, gives 0: a rule can only add). */
+const ruleXp = (r: XpRule, s: Stats) => {
+  const n = r.of(s);
+  return typeof n === "number" && n > 0 && isFinite(n) ? r.xp * n : 0;
+};
+export const xpOf = (s: Stats) => XP_RULES.reduce((n, r) => n + ruleXp(r, s), 0);
+/** The part of the XP that comes from depth (Progress catches the level up quietly once when these first count). */
+export const depthXpOf = (s: Stats) => XP_RULES.reduce((n, r) => n + (r.depth ? ruleXp(r, s) : 0), 0);
 
 /** Total experience needed to reach a level (level 1 = 0; level 60 ≈ 231,000). */
 export const xpForLevel = (level: number) => (level <= 1 ? 0 : Math.round(100 * Math.pow(level - 1, 1.9)));

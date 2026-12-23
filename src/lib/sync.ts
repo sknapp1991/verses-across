@@ -17,6 +17,8 @@
  * Garland's design (garland.ts, va-garland:v1) is one entry, the newest whole design winning ("garland"; Nov 28).
  * Garland's finds (finds.ts, va-finds:v1) go entry by entry, one per find kept ("finds"; Nov 29). Finds are never
  * taken back, so a find kept on any device ends up kept on all of them.
+ * Depth for experience (depth.ts, va-depth:v1; Dec 23) goes one entry per kind, each a list of keys joined on every
+ * device ("depth", sync-merge.ts unionEntries): nothing is ever taken back, so a device never counts less than another.
  */
 import { useSyncExternalStore } from "react";
 import { getActivity, getOtherActivity, getOwnActivity, setOtherActivity, type Activity } from "./activity";
@@ -29,7 +31,8 @@ import { deriveKeys, newCode, normalizeCode, open, seal, type CodeKeys } from ".
 import { cleanCanon, getSettings, SYNCED_SETTINGS, updateSettings, type Settings } from "./settings";
 import { cleanChoice, cleanOff, cleanOn, migrateOff } from "./my-scriptures";
 import { onLocalChange, stampOf } from "./stamps";
-import { mergeEntries, noteTime, resolveByOwnTime, restoreDropped, withoutUnsentEmpty, TOMBSTONE_DAYS, withUnknownAreas, type Entries } from "./sync-merge";
+import { mergeEntries, noteTime, resolveByOwnTime, restoreDropped, unionEntries, withoutUnsentEmpty, TOMBSTONE_DAYS, withUnknownAreas, type Entries } from "./sync-merge";
+import { DEPTH_KINDS, keepDepth, MAX_PER_KIND, setDepthFromSync, type DepthKind } from "./depth";
 import { allItems, getDeleted, mergeFromSync, onStudyChange, type StudyItem } from "./study";
 import { toast } from "./ui-store";
 import { isPrivate, PrivateModeError } from "./privacy";
@@ -52,8 +55,8 @@ type Payload = {
 };
 
 /** lab: the study lab's earned badges (badge id -> day earned); badges: issued badge tokens, by badge id (Nov 26). */
-type Area = "goals" | "plans" | "settings" | "articles" | "marks" | "groups" | "lab" | "badges" | "garland" | "finds";
-const AREAS: Area[] = ["goals", "plans", "settings", "articles", "marks", "groups", "lab", "badges", "garland", "finds"];
+type Area = "goals" | "plans" | "settings" | "articles" | "marks" | "groups" | "lab" | "badges" | "garland" | "finds" | "depth";
+const AREAS: Area[] = ["goals", "plans", "settings", "articles", "marks", "groups", "lab", "badges", "garland", "finds", "depth"];
 /** Garland's storage (garland.ts; read here directly so its code stays out of this bundle). */
 const GARLAND = { key: "va-garland:v1", event: "va-garland" } as const;
 /** Garland's finds (finds.ts): `found` is find id -> when it was found; the rest of the object stays on this device. */
@@ -134,9 +137,9 @@ function deviceId(fallback?: string): string {
 
 function readEntries(): Record<Area, Entries> {
   try {
-    return { goals: {}, plans: {}, settings: {}, articles: {}, marks: {}, groups: {}, lab: {}, badges: {}, garland: {}, finds: {}, ...(JSON.parse(localStorage.getItem(ENTRIES_KEY) ?? "{}") as Partial<Record<Area, Entries>>) };
+    return { goals: {}, plans: {}, settings: {}, articles: {}, marks: {}, groups: {}, lab: {}, badges: {}, garland: {}, finds: {}, depth: {}, ...(JSON.parse(localStorage.getItem(ENTRIES_KEY) ?? "{}") as Partial<Record<Area, Entries>>) };
   } catch {
-    return { goals: {}, plans: {}, settings: {}, articles: {}, marks: {}, groups: {}, lab: {}, badges: {}, garland: {}, finds: {} };
+    return { goals: {}, plans: {}, settings: {}, articles: {}, marks: {}, groups: {}, lab: {}, badges: {}, garland: {}, finds: {}, depth: {} };
   }
 }
 function writeEntries(e: Record<Area, Entries>) {
@@ -165,6 +168,11 @@ function localValues(area: Area): Record<string, string> {
     for (const [id, m] of Object.entries(readJson<Record<string, unknown>>(ART.marks, {}))) out[id] = JSON.stringify(m);
   else if (area === "groups") for (const g of getGroups()) out[g.code] = JSON.stringify(g);
   else if (area === "lab") for (const [id, day] of Object.entries(readEarned())) out[id] = JSON.stringify(day);
+  else if (area === "depth") {
+    // each kind's keys, sorted (the same JSON for the same set on every device); the study pages' records folded in first
+    const kept = keepDepth(getActivity());
+    for (const k of DEPTH_KINDS) if (kept[k].length) out[k] = JSON.stringify([...kept[k]].sort());
+  }
   else if (area === "garland") {
     const d = readJson<unknown>(GARLAND.key, null);
     if (d && typeof d === "object") out.design = JSON.stringify(d);
@@ -240,7 +248,7 @@ async function oneIdentityPerGroup(remote: Entries | null): Promise<Entries | nu
 /** Older payloads only have whole blobs: read them as entries all stamped with the blob's time. */
 function legacyEntries(remote: Payload, area: Area): Entries {
   const out: Entries = {};
-  if (area === "articles" || area === "marks" || area === "groups" || area === "lab" || area === "badges" || area === "garland" || area === "finds") return out; // (not in older payloads)
+  if (area === "articles" || area === "marks" || area === "groups" || area === "lab" || area === "badges" || area === "garland" || area === "finds" || area === "depth") return out; // (not in older payloads)
   if (area === "goals") for (const g of remote.goals?.list ?? []) out[g.id] = { at: remote.goals.at, v: JSON.stringify(g) };
   else if (area === "plans") for (const [id, p] of Object.entries(remote.plans?.data ?? {})) out[id] = { at: remote.plans.at, v: JSON.stringify(p) };
   else for (const [k, v] of Object.entries(remote.settings?.data ?? {})) out[k] = { at: remote.settings.at, v: JSON.stringify(v ?? null) };
@@ -274,8 +282,8 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
   const stamp = joining ? 0 : stampOf(area);
   const merged = mergeEntries(now, remote, known, {
     stamp,
-    // finds are never taken back: no removal markers, and a synced removal is ignored
-    keepsAll: area === "finds",
+    // finds and depth are never taken back: no removal markers, and a synced removal is ignored
+    keepsAll: area === "finds" || area === "depth",
     // a highlight carries its own time (two devices editing different highlights never clash); its removal markers
     // are forgotten after 90 days
     ...(area === "marks"
@@ -292,6 +300,8 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
     }
   // the private lab's learning-path notes carry their own time: the later-written note wins, not the later sync
   if (area === "lab") resolveByOwnTime(merged, now, remote, (k) => k.startsWith("lp:n:"), noteTime);
+  // depth: each kind's list joined with the synced one, never the newer replacing the older (add-only)
+  if (area === "depth") unionEntries(merged, now, remote, (k) => MAX_PER_KIND[k as DepthKind] ?? 2000);
   // an older client drops the keys it doesn't know (the opt-in record addonsOn, letter and word spacing): put this device's
   // back (sync-merge.ts restoreDropped)
   if (area === "settings") {
@@ -333,6 +343,10 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
         if (typeof v === "string") earned[k] = v;
       }
       setEarnedFromSync(earned);
+    } else if (area === "depth") {
+      const theirs: Record<string, unknown> = {};
+      for (const [k, e] of live) theirs[k] = JSON.parse(e.v) as unknown;
+      setDepthFromSync(theirs); // (joined with this device's; cleaned there)
     } else if (area === "garland") {
       const d = live.find(([k]) => k === "design");
       try {

@@ -11,6 +11,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { chapterTitle, findBook, readHref } from "@/lib/catalog";
 import { closePanel, openPanel } from "@/lib/ui-store";
 import { setSnap } from "@/lib/snap-sheet";
+import { noteDepth } from "@/lib/depth";
 import { PanelHeader } from "./panel-header";
 import { NextIcon, PrevIcon } from "./icons";
 import { SheetChevron } from "./snap-sheet";
@@ -189,6 +190,11 @@ export function InterlinearPanel({ phone = false, peek = false, onToggle }: { ph
     setPick(null);
     setConc(null);
   }, [key, r?.verse]);
+  // (Dec 23, depth.ts) a word tapped in a verse's original words: that verse counts once for experience, ever
+  const wordVerse = w && r ? `${r.work}/${r.book}/${r.chapter}:${r.verse}` : "";
+  useEffect(() => {
+    if (wordVerse) noteDepth("words", wordVerse);
+  }, [wordVerse]);
   useEffect(() => {
     if (!w || !/^[HG]\d{4}/.test(w[3])) return;
     let live = true;

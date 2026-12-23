@@ -12,6 +12,7 @@
 import { useSyncExternalStore } from "react";
 import { chapterVerses, getSpeech, subscribeSpeech } from "./speech";
 import { weekStart } from "./simple-home";
+import { noteDepth } from "./depth";
 import { STORAGE_KEY } from "./theme-script";
 
 export type Day = {
@@ -278,7 +279,22 @@ function tick() {
       d.w[work] = (d.w[work] ?? 0) + secs;
     }
   });
+  // (Dec 23, depth.ts) a chapter read side by side with a second version for 30 seconds (counted only while two or more
+  // versions show), once per chapter. Simple mode shows one column whatever is chosen, so it never counts there.
+  if (reading && ch && !compared.has(ch.key) && document.documentElement.dataset.mode !== "simple") {
+    const cols = Number(document.querySelector("[data-columns]")?.getAttribute("data-columns"));
+    if (cols >= 2) {
+      const s = (compareSecs.get(ch.key) ?? 0) + secs;
+      compareSecs.set(ch.key, s);
+      if (s >= 30) {
+        compared.add(ch.key);
+        noteDepth("compare", ch.key);
+      }
+    }
+  }
 }
+const compared = new Set<string>();
+const compareSecs = new Map<string, number>();
 
 export function startActivityTracking() {
   if (started || typeof window === "undefined") return;

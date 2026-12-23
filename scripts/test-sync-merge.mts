@@ -1,7 +1,7 @@
 // Checks for src/lib/sync-merge.ts (sync's entry-by-entry merge), above all that highlights ("marks", an area of
 // their own) survive a device still on an older version that doesn't know them.
 // Run: npx tsx scripts/test-sync-merge.mts
-import { mergeEntries, noteTime, resolveByOwnTime, restoreDropped, TOMBSTONE_DAYS, withoutUnsentEmpty, withUnknownAreas, type Entries } from "../src/lib/sync-merge";
+import { mergeEntries, noteTime, resolveByOwnTime, restoreDropped, TOMBSTONE_DAYS, unionEntries, withoutUnsentEmpty, withUnknownAreas, type Entries } from "../src/lib/sync-merge";
 import { migrateOff } from "../src/lib/my-scriptures";
 import { cleanLetterSpacing, cleanWordSpacing, LETTER_SPACINGS, SPACING_KEYS, SPACING_OFF_JSON, WORD_SPACINGS } from "../src/lib/text-spacing";
 let pass = 0, fail = 0;
@@ -182,6 +182,46 @@ check("an older plain note has no time", noteTime(JSON.stringify("plain")), 0);
   A.s.letterSpacing = 0; A.changedAt = 40; sync(A); sync(B); sync(A); sync(C);
   check("spacing: turning it off reaches C", C.s.letterSpacing, 0);
   check("spacing: word spacing is untouched", C.s.wordSpacing, 0.16);
+}
+
+/* depth for experience (Dec 23, depth.ts): add-only lists, joined across devices, never lowered, an older client between */
+{
+  const L = (v: string[]) => JSON.stringify(v);
+  let server: Entries | null = null;
+  type Dev = { lists: Record<string, string[]>; known: Entries; stamp: number };
+  const sync = (d: Dev) => {
+    const now: Record<string, string> = {};
+    for (const [k, v] of Object.entries(d.lists)) if (v.length) now[k] = L([...v].sort());
+    const merged = mergeEntries(now, server, d.known, { stamp: d.stamp, keepsAll: true });
+    unionEntries(merged, now, server);
+    // the device takes the joined lists (setDepthFromSync joins again, so its own keys stay)
+    for (const [k, e] of Object.entries(merged)) if (e.v) d.lists[k] = [...new Set([...(d.lists[k] ?? []), ...(JSON.parse(e.v) as string[])])];
+    server = merged;
+    d.known = merged;
+  };
+  const size = (d: Dev, k: string) => (d.lists[k] ?? []).length;
+  const P: Dev = { lists: { path: ["p:0-0", "p:0-1"], returned: ["bible/jhn/1"] }, known: {}, stamp: 10 };
+  const Q: Dev = { lists: { path: ["q:0-0"], memorize: ["c1@2026-12-01"] }, known: {}, stamp: 20 };
+  sync(P);
+  sync(Q);
+  check("depth: the second device gets both devices' lessons", [...Q.lists.path].sort(), ["p:0-0", "p:0-1", "q:0-0"]);
+  sync(P);
+  check("depth: the first device too", [size(P, "path"), size(P, "memorize"), size(P, "returned")], [3, 1, 1]);
+  // Q clears its record (a new phone, a cleared deck) and syncs with a newer stamp: nothing is lowered anywhere
+  Q.lists = {};
+  Q.stamp = 999;
+  sync(Q);
+  check("depth: a device that lost its record gets it all back", [size(Q, "path"), size(Q, "memorize"), size(Q, "returned")], [3, 1, 1]);
+  sync(P);
+  check("depth: and the other device keeps everything", [size(P, "path"), size(P, "memorize")], [3, 1]);
+  // an older client without the area syncs in between: it carries the area through as it came
+  const olderUpload = withUnknownAreas({ goals: {} } as Record<string, Entries>, { depth: server!, goals: {} });
+  check("depth: an older client carries the area untouched", olderUpload.depth, server);
+  // a removal marker from anywhere takes nothing
+  server = { ...server!, path: { at: 5000, v: null } };
+  sync(P);
+  check("depth: a removal marker takes nothing", size(P, "path"), 3);
+  check("depth: the server holds the list again", (JSON.parse(server!.path.v!) as string[]).length, 3);
 }
 
 console.log(`${pass} passed, ${fail} failed`);

@@ -45,6 +45,7 @@ import {
   type V,
 } from "@/lib/memorize";
 import { LabTopBar } from "./lab-top-bar";
+import { noteMemorizeReview } from "@/lib/depth";
 
 const PREFS = "va-memorize-prefs";
 type Mode = "read" | "letters" | "fade" | "type";
@@ -754,6 +755,7 @@ export function Memorize() {
     if (!active) return;
     const d = today();
     setDay(d);
+    noteMemorizeReview(active.id, d); // (depth.ts: a review done here counts for XP, once per card per day, 10 a day at most)
     setDeck((prev) => ({
       cards: prev.cards.map((c) => (c.id === active.id ? { ...c, sched: review(c.sched, g, d) } : c)),
       days: markDay(prev.days, d),
