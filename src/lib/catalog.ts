@@ -81,6 +81,7 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   "heidelberg-catechism": ["tiffin-1879"],
   "book-of-concord": ["triglotta"],
   "calvin-institutes": ["allen"],
+  "book-of-common-prayer": ["us-1928"],
   dhammapada: ["sujato", "pli"],
   tipitaka: ["sc-en", "sc-pli"],
   abhidhamma: ["abh-pli"],

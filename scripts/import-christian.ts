@@ -13,22 +13,25 @@
  *              Gutenberg #275, #6744, #273, #1722; the Small Catechism from Wikisource
  *   westminster  Westminster Confession and Shorter Catechism (1646-47), Wikisource
  *   heidelberg Heidelberg Catechism (English, Tiffin, Ohio, 1879), Wikisource
- *   theologia  Theologia Germanica (Susanna Winkworth, 1893 printing), archive.org scan proofed against CCEL's copy
- *   teresa     Teresa of Avila, The Interior Castle (Stanbrook, 3rd ed. 1921), archive.org scan proofed against CCEL's copy
- *   darkNight  John of the Cross, The Dark Night of the Soul (Lewis and Zimmerman, 1916), three archive.org scans
+ *   theologia  Theologia Germanica (Susanna Winkworth, 1893 printing), archive.org scan, three more scans of the setting
+ *   teresa     Teresa of Avila, The Interior Castle (Stanbrook, 3rd ed. 1921), archive.org scan
+ *   darkNight  John of the Cross, The Dark Night of the Soul (Lewis and Zimmerman, 1916), archive.org scans
+ *              (these three: each also needs Windows OCR of its scan's pages, data/raw/christian/ocr/winocr-*.txt, and
+ *              is proofread against the page images; see "Three books from scans alone" below)
  *              (needs scripts/dark-night-lines.py; bcp needs scripts/bcp-propers.py with PyMuPDF)
  *
  *   bcp        The Book of Common Prayer (Episcopal Church, 1928): services, Collects, Catechism, Articles;
- *              transcription by Charles Wohlers, justus.anglican.org (the Psalter, Epistles and Gospels are left out)
+ *              transcription by Charles Wohlers, justus.anglican.org (the Psalter, Epistles and Gospels are left out),
+ *              corrected against six scans of 1929 printings on archive.org (scripts/bcp-fixes.json)
  *
  * Verses are paragraphs, except where the book numbers its own units (Calvin's sections). Footnotes and
  * note marks are left out. → data/texts/<work>/<version>/<book>/<n>.json
  */
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { alignTokens, englishVocab, keyOf } from "./lib/ocr-merge";
+import { alignTokens, englishVocab, keyOf, lev } from "./lib/ocr-merge";
 import { cached, decodeEntities, gutenbergBody, resetVersion, ROOT, roman, writeChapter, type Verse } from "./lib/world";
 
 const GUT = (id: number) => `https://www.gutenberg.org/cache/epub/${id}/pg${id}.txt`;
@@ -615,166 +618,503 @@ async function heidelberg() {
   await writeBook(...W, "catechism", days.map((verses, i) => ({ title: `Lord’s Day ${i + 1}`, verses })), 52);
 }
 
-// ── Theologia Germanica, tr. Susanna Winkworth: the Golden Treasury edition of 1893, from archive.org's scan ──
+// ── Three books from scans alone (Theologia Germanica, The Interior Castle, The Dark Night of the Soul) ──
+//
+// The method (as for the Bundahishn and the Markandeya): archive.org's OCR of the scan is the base; each word is settled
+// by a vote of independent readings — Windows' own OCR of the same page images (scripts/windows-ocr.ps1, run on the
+// pages of archive.org's PDF rendered at 300 dpi grey, kept as data/raw/christian/ocr/winocr-<id>.txt), other scans of
+// the same printing, and (to break ties only) other editions; what no vote settles is listed in
+// data/raw/christian/<work>-doubts.txt, and every reading settled from the page images is a row in the table at the
+// end of this part (TG_READ, IC_READ, DN_READ). No other transcription is used.
 
-const IA = async (id: string) => (await cached("christian/ocr", `${id}.txt`, `https://archive.org/download/${id}/${id}_djvu.txt`)).replace(/\r/g, "");
+const scanFile = async (name: string) => {
+  const file = path.join(ROOT, "data", "raw", "christian", "ocr", name);
+  if (!existsSync(file)) throw new Error(`${name}: missing (Windows OCR of the scan's pages: see scripts/windows-ocr.ps1)`);
+  return (await readFile(file, "utf8")).replace(/\r/g, "");
+};
 
-/** A scan's body → chapters of paragraphs (running heads, signature letters and footnotes taken out). */
-function scanChapters(raw: string) {
-  const all = raw.split("\n");
-  const start = all.findIndex((l) => /^\s*CHAPTER\s+I\s*\.?\s*$/.test(l));
-  const end = all.findIndex((l, i) => i > start && /^\s*THE\s+END\b/.test(l));
-  const blocks = all
-    .slice(start, end < 0 ? all.length : end)
-    .join("\n")
-    .split(/\n\s*\n/)
-    .map((b) => b.split("\n").map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean))
-    .filter((b) => b.length);
-  const chapters: string[][] = [];
-  for (const b of blocks) {
-    const one = b.join(" ");
-    if (/^CHAPTER ?[IVXL1]+ ?\.?$/.test(one)) chapters.push([]);
-    else if (b.length === 1 && (/Theolog\w+ Germani\w+/i.test(one) || one.replace(/[^a-z]/g, "").length < 2)) continue;
-    // a footnote: a mark, then a reference ("^ 1 Cor. xiii. 10.")
-    else if (one.length < 200 && /^[\^'’*‘¹²³0-9.]+ ?(?:[I1-3]+ )?[A-Z][a-z]+\.? [ivxlIVXL]+\b/.test(one)) continue;
-    else chapters.at(-1)?.push(b.join("\n"));
-  }
-  return chapters;
+
+type DLine = { page: number; x: number; top: number; h: number; t: string; boxes: number[][] };
+
+/** archive.org's djvu.xml → its lines, page by page (page = place in the book's PDF, from 0). */
+function djvuLines(xml: string): DLine[][] {
+  const ent = (s: string) => s.replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  return xml
+    .split("<OBJECT")
+    .slice(1)
+    .map((o, page) =>
+      [...o.matchAll(/<LINE>([\s\S]*?)<\/LINE>/g)].flatMap((m) => {
+        const ws = [...m[1].matchAll(/coords="(\d+),(\d+),(\d+),(\d+)[^"]*"[^>]*>([^<]*)</g)].map((w) => ({ b: [+w[1], +w[4], +w[3], +w[2]], t: ent(w[5]).trim() })).filter((w) => w.t);
+        if (!ws.length) return [];
+        const top = Math.min(...ws.map((w) => w.b[1]));
+        return [{ page, x: Math.min(...ws.map((w) => w.b[0])), top, h: Math.max(...ws.map((w) => w.b[3])) - top, t: ws.map((w) => w.t).join(" "), boxes: ws.map((w) => w.b) }];
+      }),
+    );
 }
 
-/** Words of a paragraph, line-end hyphens closed. */
-function scanWords(p: string, vocab: Map<string, number>) {
-  return p
-    .replace(/([A-Za-z]+)\s?-\n([a-z]+)/g, (_, a: string, b: string) => (vocab.has(keyOf(a + b)) || !(vocab.has(keyOf(a)) && vocab.has(keyOf(b))) ? a + b : `${a}-${b}`))
-    .split(/\s+/)
-    .filter((w) => w && !/^[\^*¹²³0-9]+$/.test(w));
+/** Windows OCR output (scripts/windows-ocr.ps1) → the text of each page. */
+function winPages(txt: string): Map<number, string> {
+  const out = new Map<number, string>();
+  for (const part of txt.replace(/\r/g, "").split(/^### pdf page /m).slice(1)) {
+    const n = Number(/^\d+/.exec(part)![0]);
+    out.set(n, part.split("\n").slice(1).map((l) => l.split("\t").slice(1).join("\t")).join("\n"));
+  }
+  return out;
+}
+
+const OPEN = /^["“‘'`(\[]+$/;
+/** Text → words, a line's broken word joined again, lone stops and marks attached to their word. */
+function tokens(text: string, join: (a: string, b: string) => string): string[] {
+  const t = text.replace(/([A-Za-z]+) ?[-‐¬]\s*\n\s*([a-z]+)/g, (_, a: string, b: string) => join(a, b));
+  return attach(midHyphens(t).replace(/—(?=\S)/g, "— ").split(/\s+/).filter(Boolean));
+}
+function attach(ws: string[]): string[] {
+  const out: string[] = [];
+  let pending = "";
+  for (const w of ws) {
+    if (OPEN.test(w)) pending += w;
+    else if (keyOf(w) === "" && !/\d/.test(w) && out.length && !pending) out[out.length - 1] += w;
+    else {
+      out.push(pending + w);
+      pending = "";
+    }
+  }
+  if (pending) out.push(pending);
+  return out;
+}
+
+/** The form a reading is compared in: one kind of quotation mark, no space. */
+const norm = (w: string) =>
+  w
+    .replace(/[“”″]/g, '"')
+    .replace(/[‘’`]/g, "'")
+    .replace(/''/g, '"')
+    // footnote marks: raised signs, and figures after a stop
+    .replace(/[\^*■•®°¹²³†‡]+/g, "")
+    .replace(/([.,;:!?'"\])])\d{1,2}(?=['"\])]*$)/, "$1")
+    .replace(/([.,;:!?]['"]+)[?!.]+$/, "$1");
+
+/** A witness: another reading of the same page images or printing (weight 1), or of another edition (weight 0.5, which only breaks ties). */
+type Witness = { name: string; words: string[]; weight?: number };
+type Doubt = { at: number; base: string; readings: string[]; kind: "word" | "extra" | "missing" | "dropped"; chosen: string };
+
+/**
+ * The base reading's words settled by the witnesses. Each word: the reading with the most weight (the base's own
+ * weighs 1 and wins ties); a base word no witness has, where the witnesses go straight from the word before to the
+ * word after, is dropped (margin marks, stains, footnote figures); words the witnesses have between two of the base's
+ * are put in when witnesses of weight 2 or more have them and none says otherwise — but never across a page turn,
+ * where running heads and footnotes stand. Double quotation marks are counted in the gaps between words and voted on
+ * there. Every place where the reading taken is not plainly supported is listed.
+ */
+function settle(base0: string[], pageOf: number[], witnesses0: Witness[], vocab: Map<string, number>) {
+  const B = unquote(base0, true);
+  const base = B.words;
+  const Ws = witnesses0.map((w) => unquote(w.words));
+  const wt = witnesses0.map((w) => w.weight ?? 1);
+  const witnesses = witnesses0.map((w, k) => ({ name: w.name, words: Ws[k].words }));
+  const maps = witnesses.map((w) => fill(alignTokens(base.map(keyOf), w.words.map(keyOf))));
+  const gapVote = (g: number) => {
+    // g: the gap before base word g (0..base.length)
+    const c = new Map<number, number>([[B.q[g], 1]]);
+    for (const [k, m] of maps.entries()) {
+      const a = g > 0 ? m[g - 1] : -1;
+      const b = g < base.length ? m[g] : -1;
+      if ((g === 0 || a >= 0) && (g === base.length || b >= 0) && (g === 0 || g === base.length || b === a + 1)) {
+        const x = Ws[k].q[g === 0 ? b : a + 1];
+        c.set(x, (c.get(x) ?? 0) + wt[k]);
+      }
+    }
+    let best = B.q[g];
+    for (const [x, n] of c) if (n > c.get(best)!) best = x;
+    return best;
+  };
+  const Q = (n: number) => Array<string>(n).fill('"');
+  const known = (w: string) => keyOf(w.replace(/['’]s\b/g, "")) !== "" && vocab.has(keyOf(w.replace(/['’]s\b/g, "")));
+  const doubts: Doubt[] = [];
+  const out: string[][] = base.map(() => []);
+  let changed = 0;
+  let added = 0;
+  let dropped = 0;
+  for (let i = 0; i < base.length; i++) {
+    const b = norm(base[i]);
+    if (i === 0) out[i].push(...Q(gapVote(0)));
+    // (half a word broken at a page's end, in a witness, says nothing; nor does the other half, after the page turn)
+    const half = (r: string) => keyOf(r).length < keyOf(b).length && (keyOf(b).startsWith(keyOf(r)) || keyOf(b).endsWith(keyOf(r))) && vocab.has(keyOf(b)) && (pageOf[i] !== pageOf[i + 1] || pageOf[i] !== pageOf[i - 1]);
+    const rs = maps.map((m, k) => (m[i] >= 0 ? norm(witnesses[k].words[m[i]]) : "")).map((r) => ((/[A-Za-z]-$/.test(r) && !/-$/.test(b)) || (r && half(r)) ? "" : r));
+    if (!rs.some(Boolean)) {
+      // nothing to stand against: is the place empty in the witnesses?
+      const empty = maps.reduce((n, m, k) => {
+        let a = i - 1;
+        while (a >= 0 && m[a] < 0) a--;
+        let c = i + 1;
+        while (c < base.length && m[c] < 0) c++;
+        return n + (a >= 0 && c < base.length && m[c] - m[a] === 1 && pageOf[a] === pageOf[i] ? wt[k] : 0);
+      }, 0);
+      if ((keyOf(b) === "" && !/\d/.test(b)) || empty >= 1.5) {
+        if (keyOf(b) !== "") {
+          dropped++;
+          doubts.push({ at: i, base: b, readings: rs, kind: "dropped", chosen: "" });
+        }
+      } else {
+        doubts.push({ at: i, base: b, readings: rs, kind: "extra", chosen: b });
+        out[i].push(b);
+      }
+    } else {
+      const votes = new Map<string, number>([[b, 1]]);
+      rs.forEach((r, k) => r && votes.set(r, (votes.get(r) ?? 0) + wt[k]));
+      let best = b;
+      for (const [r, n] of votes) if (n > votes.get(best)! || (n === votes.get(best)! && r !== best && !known(best) && known(r) && keyOf(best) !== keyOf(r))) best = r;
+      // a base reading that is not a word, against one that is
+      if (best === b && votes.get(b)! < 2 && !known(b) && keyOf(b) !== "") {
+        const w = rs.find((r) => r && known(r));
+        if (w) best = w;
+      }
+      // a reading that is no word (or a rare one), which the OCRs share, against a witness's common word a letter or two away ("thev", "bv")
+      const count = (w: string) => vocab.get(keyOf(w.replace(/['’]s\b/g, ""))) ?? 0;
+      if (keyOf(best).length > 1 && count(best) < 50) {
+        const w = rs.find((r) => r && count(r) > 100 * Math.max(1, count(best)) && lev(keyOf(r), keyOf(best), 2) <= (keyOf(best).length > 3 ? 2 : 1) && /^[A-Z]/.test(r) === /^[A-Z]/.test(best));
+        if (w) best = w;
+      }
+      if (best !== b) changed++;
+      const support = rs.reduce((n, r, k) => n + (r === best ? wt[k] : 0), 0);
+      const rival = [...votes].some(([r, n]) => r !== best && n >= votes.get(best)!);
+      const misread = !known(b) && known(best) && keyOf(best) !== "";
+      if (support === 0 || rival || (best !== b && support < 2 && !misread)) doubts.push({ at: i, base: b, readings: rs, kind: "word", chosen: best });
+      out[i].push(best);
+    }
+    // words the witnesses have after this one which the base lacks
+    if (i + 1 < base.length && pageOf[i] === pageOf[i + 1]) {
+      const runs = maps.map((m, k) => (m[i] >= 0 && m[i + 1] > m[i] + 1 && m[i + 1] - m[i] <= 4 ? witnesses[k].words.slice(m[i] + 1, m[i + 1]).map(norm).join(" ") : m[i] >= 0 && m[i + 1] === m[i] + 1 ? "" : null));
+      const weight = new Map<string, number>();
+      runs.forEach((r, k) => r !== null && weight.set(r, (weight.get(r) ?? 0) + wt[k]));
+      for (const [r, n] of weight) {
+        if (!r || !r.split(" ").some((w) => /[A-Za-z0-9]/.test(w))) continue;
+        const against = weight.get("") ?? 0;
+        if (n >= 2 && against < 1) {
+          out[i].push(...r.split(" "));
+          added++;
+          doubts.push({ at: i, base: "", readings: runs.map((x) => x ?? ""), kind: "missing", chosen: r });
+        } else if (n >= 1.5) {
+          doubts.push({ at: i, base: "", readings: runs.map((x) => x ?? ""), kind: "missing", chosen: "" });
+        }
+      }
+    }
+    out[i].push(...Q(gapVote(i + 1)));
+  }
+  return { out, doubts, changed, added, dropped };
+}
+
+/** Words left unpaired between two paired ones, as many on each side: paired in order (a misread word is still that word). */
+function fill(map: Int32Array) {
+  let prev = -1;
+  for (let i = 0; i <= map.length; i++) {
+    if (i < map.length && map[i] < 0) continue;
+    const a = prev;
+    const b = i;
+    if (b - a > 1) {
+      const from = a >= 0 ? map[a] : -1;
+      const to = b < map.length ? map[b] : -1;
+      if (from >= -1 && to > from && to - from === b - a) for (let k = a + 1; k < b; k++) map[k] = from + (k - a);
+    }
+    prev = i;
+  }
+  return map;
 }
 
 /**
- * The scan's words settled against a proofread transcription of the same printing. Where both agree the transcription's
- * punctuation and capitals are used; where they differ its words are taken only if the scan's are not words, spell the
- * same letters, or a second scan has them too; otherwise the scan's stand (and are listed). `c` is the transcription position.
+ * How to close a word broken at a line's end: as the same word is written where it is not broken — in this book,
+ * or in other printings (`refs`) — else by the dictionary (closed up if that is a word, or the halves are not).
  */
-function reconcile(words: string[], starts: number[], C: string[], vocab: Map<string, number>, attests: (ws: string[]) => boolean, keepExtra: (mine: string[], around: string[]) => boolean) {
-  const known = (w: string) => /^[^A-Za-z0-9]*$/.test(w) || keyOf(w).split(" ").every((k) => vocab.has(k));
-  const clean = (w: string) => !/[^A-Za-z0-9.,;:!?'’‘"“”()[\]—-]/.test(w) && !/[a-z][A-Z]/.test(w);
-  const doubts: string[] = [];
-  let taken = 0;
-  const map = alignTokens(words.map(keyOf), C.map(keyOf));
-  const out: { w: string; i: number; c: number }[] = [];
-  let i = 0;
-  let j = 0;
-  const anchor = (k: number) => map[k] >= 0 && keyOf(words[k]) === keyOf(C[map[k]]) && keyOf(words[k]) !== "";
-  while (i < words.length || j < C.length) {
-    let a = i;
-    while (a < words.length && !(anchor(a) && map[a] >= j)) a++;
-    const b = a < words.length ? map[a] : C.length;
-    const mine = words.slice(i, a);
-    const theirs = C.slice(j, b);
-    const before = out.at(-1)?.w ?? "";
-    const after = a < words.length ? words[a] : "";
-    // our brackets, which the transcription leaves out
-    const bracketed = (t: string, ours: string) => `${ours.startsWith("[") && !t.startsWith("[") ? "[" : ""}${ours.startsWith("‘") && !/^['"“‘[]/.test(t) ? "‘" : ""}${t}${ours.endsWith("]") && !t.endsWith("]") ? "]" : ""}`;
-    const list = () => doubts.push(`scan "${mine.join(" ")}" / check "${theirs.join(" ")}" after "${out.slice(-5).map((o) => o.w).join(" ")}"`);
-    if (mine.length || theirs.length) {
-      // the large first letter of a chapter is what OCR reads worst
-      const dropCap = theirs.length > 0 && theirs.length <= 2 && mine.length <= 4 && starts.some((x) => x >= i && x <= a);
-      const junk = mine.some((w) => !known(w) || !clean(w));
-      const same = mine.map(keyOf).join("") === theirs.map(keyOf).join("");
-      if (!theirs.length) {
-        if (mine.some((w) => /[A-Za-z]/.test(w)) && keepExtra(mine, [before, ...mine, after])) out.push(...mine.map((w, k) => ({ w, i: i + k, c: j })));
-        else if (mine.some((w) => /[A-Za-z]{2}/.test(w))) doubts.push(`left out "${mine.join(" ")}" after "${out.slice(-5).map((o) => o.w).join(" ")}"`);
-        if (mine.at(-1)?.endsWith("]") && out.length && !out.at(-1)!.w.includes("]")) out.at(-1)!.w += "]";
-      } else if (dropCap || junk || same || theirs.every((t) => /^(\d+\.?|I)$/.test(t)) || mine.includes("CHAPTER") || attests([before, ...theirs, after])) {
-        const t = [...theirs];
-        if (mine[0]?.startsWith("[") && !t[0].startsWith("[")) t[0] = `[${t[0]}`;
-        if (mine.at(-1)?.endsWith("]") && !t[t.length - 1].endsWith("]")) t[t.length - 1] += "]";
-        out.push(...t.map((w, k) => ({ w, i, c: j + k })));
-        taken++;
-      } else {
-        list();
-        out.push(...mine.map((w, k) => ({ w, i: i + k, c: j })));
-      }
+function hyphenRule(own: string, refs: string[], vocab: Map<string, number>) {
+  const k = (w: string) => keyOf(w).replace(/f/g, "s");
+  const hyph = new Map<string, number>();
+  const closed = new Map<string, number>();
+  for (const r of [own, ...refs]) {
+    const body = r.replace(/[A-Za-z]+[-‐¬]\s*\n\s*[a-z]+/g, " ");
+    for (const m of body.matchAll(/[A-Za-z]+(?:-[A-Za-z]+)*/g)) {
+      const parts = m[0].split("-");
+      if (parts.length === 2) hyph.set(k(parts[0]) + "|" + k(parts[1]), (hyph.get(k(parts[0]) + "|" + k(parts[1])) ?? 0) + 1);
+      else if (parts.length === 1) closed.set(k(m[0]), (closed.get(k(m[0])) ?? 0) + 1);
     }
-    if (a < words.length) out.push({ w: bracketed(C[b], words[a]), i: a, c: b });
-    i = a + 1;
-    j = b + 1;
   }
-  return { out, doubts, taken };
-}
-
-/** A second scan's three-word runs, to ask whether it has some words too. */
-function witness(raw: string) {
-  // (older printings have the long s, which their OCR reads as f)
-  const old = (w: string) => keyOf(w).replace(/f/g, "s");
-  const seen = new Set<string>();
-  const keys = raw.split(/\s+/).map(old).filter(Boolean);
-  for (let i = 0; i + 2 < keys.length; i++) seen.add(`${keys[i]} ${keys[i + 1]} ${keys[i + 2]}`);
-  return (ws: string[]) => {
-    const k = ws.map(old).filter(Boolean);
-    return k.length >= 3 && k.every((_, x) => x + 2 >= k.length || seen.has(`${k[x]} ${k[x + 1]} ${k[x + 2]}`));
+  return (a: string, b: string) => {
+    const h = hyph.get(k(a) + "|" + k(b)) ?? 0;
+    const c = closed.get(k(a + b)) ?? 0;
+    if (h > c) return `${a}-${b}`;
+    if (c > h) return a + b;
+    return vocab.has(keyOf(a + b)) || !(vocab.has(keyOf(a)) && vocab.has(keyOf(b))) ? a + b : `${a}-${b}`;
   };
 }
+
+/** A hyphen in the middle of a line that OCR set apart from its word ("well -pleasing", "creature- nature"). */
+const midHyphens = (t: string) => t.replace(/([A-Za-z]) ?- (?=[a-z])/g, "$1-").replace(/([A-Za-z]) -(?=[a-z])/g, "$1-");
+
+/** Double quotation marks set by their order in the paragraph: odd ones open (close up to the next word), even ones close. */
+function quotes(t: string) {
+  let open = false;
+  return t
+    .replace(/ ?" ?/g, (m, at: number, all: string) => {
+      open = !open;
+      const start = at === 0;
+      const end = at + m.length === all.length;
+      return open ? `${start ? "" : " "}"` : `"${end ? "" : " "}`;
+    })
+    .replace(/" ([.,;:?!)\]])/g, '"$1')
+    .replace(/([(\[]) "/g, '$1"')
+    .replace(/([—-]) "/g, '$1"')
+    .replace(/" ([—])/g, '"$1');
+}
+
+/** Words without their double quotation marks, and how many marks stand in each gap (q[g]: before word g). */
+function unquote(ws: string[], keep = false) {
+  const words: string[] = [];
+  const q: number[] = [0];
+  for (const w0 of ws) {
+    const w = norm(w0);
+    const lead = /^"*/.exec(w)![0].length;
+    const core = w.replace(/^"+/, "");
+    const inner = core.replace(/"+$/, "");
+    const trail = core.length - inner.length;
+    if (!inner.replace(/"/g, "") && !keep) {
+      q[q.length - 1] += lead + trail;
+      continue;
+    }
+    q[q.length - 1] += lead;
+    words.push(inner);
+    q.push(trail);
+  }
+  return { words, q };
+}
+
+/** Verses as tokens (a double quotation mark is a token "\""): marks a verse ends with that close nothing are moved to the next one. */
+function balance<T>(verses: T[][], str: (t: T) => string) {
+  const count = (ts: T[]) => ts.reduce((a, x) => a + str(x).split('"').length - 1, 0);
+  for (let v = 0; v + 1 < verses.length; v++) {
+    const t = verses[v];
+    let k = t.length;
+    while (k > 0 && str(t[k - 1]) === '"') k--;
+    const keep = count(t.slice(0, k)) % 2;
+    const moved = t.splice(k + keep);
+    verses[v + 1].unshift(...moved);
+  }
+  return verses;
+}
+
+/** Lines → words, each with its line: words broken at a line's end joined, lone stops and marks put with their word. */
+function lineWords(lines: { t: string; kind: string }[], join: (a: string, b: string) => string, fix: (w: string) => string = (w) => w) {
+  const words: string[] = [];
+  const lineOf: number[] = [];
+  for (const [i, l] of lines.entries()) {
+    for (const x of midHyphens(l.t).replace(/—(?=\S)/g, "— ").replace(/ +([-‐¬])$/, "$1").split(/\s+/).filter(Boolean)) {
+      words.push(fix(x));
+      lineOf.push(i);
+    }
+  }
+  const W: { w: string; line: number }[] = [];
+  for (let i = 0; i < words.length; i++) {
+    let w = words[i];
+    const l = lineOf[i];
+    if (/[A-Za-z][-‐¬]$/.test(w) && i + 1 < words.length && lineOf[i + 1] !== l && /^[a-z]/.test(words[i + 1]) && lines[lineOf[i + 1]].kind === lines[l].kind) {
+      w = fix(join(w.slice(0, -1), words[i + 1]));
+      i++;
+    }
+    if (/^["“‘'`(\[]+$/.test(w) && i + 1 < words.length) {
+      words[i + 1] = w + words[i + 1];
+      continue;
+    }
+    if (keyOf(w) === "" && !/\d/.test(w) && W.length && lineOf[i] === W.at(-1)!.line) {
+      W.at(-1)!.w += w;
+      continue;
+    }
+    W.push({ w, line: l });
+  }
+  return W;
+}
+
+/**
+ * The 1921 Interior Castle's joined "ct", which both OCRs misread ("fa6t", "refled:", "effe&s", "intelleAs"): an unknown
+ * word that becomes a known one with "ct" in the misread's place.
+ */
+function ctLigature(vocab: Map<string, number>) {
+  const MIS = /(?:[(<]5[tl]|6[tl]|\(f[lt]|cft|cfl|dt|d:|ft|fl|&|A|di|dl|ds|d|é|ét|@t|a)/g;
+  const n = (x: string) => vocab.get(keyOf(x)) ?? 0;
+  return (w: string) => {
+    if (!/[A-Za-z]/.test(w)) return w;
+    // (marks no word has: tried even when the misread spells a word, "ad:" for "act")
+    if (/[&6]|d:|[(<]5|\(f|cf[tl]|[éè]t?|@t/.test(w)) {
+      const x = w.replace(/(?:[(<]5[tl]|6[tl]|\(f[lt]|cf[tl]s?|d:|&|ét|é|@t)/, "ct");
+      if (n(x) > n(w)) return x;
+    }
+    if (vocab.has(keyOf(w))) return w;
+    for (const m of w.matchAll(MIS)) {
+      for (const len of [m[0].length]) {
+        const x = w.slice(0, m.index) + "ct" + w.slice(m.index! + len);
+        if (vocab.has(keyOf(x)) && keyOf(x).length > 2) return x;
+        const y = w.slice(0, m.index) + "c" + w.slice(m.index! + len);
+        if (/^[&é]/.test(m[0]) && /^t/.test(w.slice(m.index! + len)) && vocab.has(keyOf(y))) return y;
+      }
+    }
+    return w;
+  };
+}
+
+/** The list of what the vote left unsettled, one line each: kind, PDF page, the base's word, the witnesses', the reading kept. */
+function doubtList(r: ReturnType<typeof settle>, words: string[], pageOf: (i: number) => number) {
+  const around = (i: number) => words.slice(Math.max(0, i - 4), i + 5).map((x, k) => (k === Math.min(4, i) ? `[${x}]` : x)).join(" ");
+  return r.doubts.map((d) => `${d.kind}\tpdf page ${pageOf(d.at)}\t${d.base} → ${d.chosen || "(left out)"}\t(${d.readings.join(" | ")})\t${around(d.at)}`).join("\n");
+}
+
+/**
+ * A table of readings settled from the page images: "ref|as the vote left it|as printed", one per line ("#" lines are
+ * notes). The old text must stand exactly once in the verse (ref "c:v"; v 0 is the chapter's title or note).
+ */
+function applyRead(name: string, table: string, get: (ref: string) => { t: string; set: (t: string) => void } | undefined) {
+  let n = 0;
+  for (const row of table.split("\n")) {
+    if (!row.trim() || row.startsWith("#")) continue;
+    // ("\n" stands for a paragraph break inside a verse, "¦" for a "|" in the text)
+    const [ref, bad, good] = row.split("|").map((x) => x.replace(/¦/g, "|").replace(/\\n/g, "\n"));
+    const v = get(ref);
+    if (!v) throw new Error(`${name}: no verse ${ref}`);
+    const at = v.t.indexOf(bad);
+    if (at < 0 || v.t.indexOf(bad, at + 1) >= 0) throw new Error(`${name} ${ref}: "${bad}" ${at < 0 ? "not found" : "found twice"}`);
+    v.set(v.t.slice(0, at) + good + v.t.slice(at + bad.length));
+    n++;
+  }
+  console.log(`${name}: ${n} readings from the page images`);
+}
+
+// ── Theologia Germanica, tr. Susanna Winkworth: the Golden Treasury edition of 1893, from archive.org's scan ──
+
+const IA = async (id: string) => (await cached("christian/ocr", `${id}.txt`, `https://archive.org/download/${id}/${id}_djvu.txt`)).replace(/\r/g, "");
+const IA_XML = async (id: string) => cached("christian/ocr", `${id}_djvu.xml`, `https://archive.org/download/${id}/${id}_djvu.xml`);
+
+// each chapter opens with a large initial and small capitals: its first word, as the page images show it
+const TG_OPENINGS = "St. The What God Certain A_Master Let It We Now Christ's Many Tauler Now All Again, Behold! Of Let Now, Now, It There Moreover Now, But Now, Now, There Some But In Hence Some Moreover, Further In Now, It Now Some Here Further Now, He It Some Christ It What Now Christ Christ If".split(" ");
 
 async function theologia() {
   const W = ["theologia-germanica", "winkworth"] as const;
   await resetVersion(...W);
   const vocab = await englishVocab();
-  const base = scanChapters(await IA("theologiagermani00winkuoft"));
-  if (base.length !== 54) throw new Error(`theologia: ${base.length} chapters in the scan`);
-  // two more witnesses: the 1874 printing's scan, and a transcription of the 1893 one, used only to decide doubtful words
-  const attests = witness(await IA("theologigermanic00theouoft"));
-  const url = "https://ccel.org/ccel/t/theologia/theologia/cache/theologia.txt";
-  const check = (await cached("christian", "ccel-theologia.txt", url)).replace(/\r/g, "");
-  const from = check.search(/^ *CHAPTER I\s*$/m);
-  const checkChapters = check
-    .slice(from)
-    .split(/^ *CHAPTER [IVXL]+\s*$/m)
-    .slice(1)
-    .map((c) => c.split(/\n *_{20,}|\bTHE END\b/)[0].replace(/\[\d+\]/g, "").trim());
-  // each chapter opens with its summary, set off from the text
-  const summaries = checkChapters.map((c) => c.split(/\n\s*\n/)[0].replace(/\s+/g, " ").replace(/\.$/, ""));
-  if (checkChapters.length !== 54) throw new Error(`theologia: ${checkChapters.length} chapters in the check text`);
-  const doubts: string[] = [];
-  let taken = 0;
+  const pages = djvuLines(await IA_XML("theologiagermani00winkuoft"));
+  const first = pages.findIndex((ls) => ls.some((l) => /^CHAPTER I$/.test(l.t)));
+  const last = pages.findIndex((ls, i) => i > first && ls.some((l) => /^THE END/.test(l.t)));
+  if (first < 0 || last < 0) throw new Error("theologia: bounds of the scan");
 
-  const chapters = base.map((ps, n) => {
-    const words: string[] = [];
-    const starts: number[] = [];
-    for (const p of ps) {
-      starts.push(words.length);
-      words.push(...scanWords(p, vocab));
+  // body lines: running head, page number, signature letters and footnotes (smaller type after a wider space) left out
+  type Line = DLine & { kind: "head" | "summary" | "text"; para: boolean; chapter: number };
+  const L: Line[] = [];
+  let chapter = -1;
+  let state: "text" | "summary" = "text";
+  for (let p = first; p <= last; p++) {
+    let ls = pages[p].filter((l) => !/^THE END/.test(l.t));
+    while (ls.length && (/Theolog|Germani|^\W*\d+\W*$/.test(ls[0].t) || ls[0].t.replace(/[^A-Za-z]/g, "").length <= 2) && !/CHAPTER/.test(ls[0].t)) ls = ls.slice(1);
+    while (ls.length && ls.at(-1)!.t.replace(/[^A-Za-z0-9]/g, "").length <= 2) ls = ls.slice(0, -1);
+    for (let k = 1; k < ls.length; k++) {
+      if (state !== "summary" && ls[k].top - ls[k - 1].top > 90 && ls.slice(k).every((l) => l.h < 50 && !/CHAPTER/.test(l.t))) {
+        ls = ls.slice(0, k);
+        break;
+      }
     }
-    const C = checkChapters[n].split(/\s+/).filter(Boolean);
-    // words with nothing to stand against are running heads and footnotes, unless the other scan has them too
-    // (the last two: a line of chapter 9 which the transcription itself leaves out; all three scans have it)
-    const r = reconcile(words, starts, C, vocab, attests, (mine, around) => attests(around) || /^(the virtue of all herbs, and|structure and)$/.test(mine.join(" ")));
-    const out = r.out;
-    taken += r.taken;
-    doubts.push(...r.doubts.map((d) => `${n + 1}: ${d}`));
-    const head = summaries[n].split(" ").length;
-    const text = out.filter((o) => o.c >= head);
-    const paragraphs = starts.map((from, k) => text.filter((o) => o.i >= from && o.i < (starts[k + 1] ?? Infinity)).map((o) => o.w).join(" "));
-    const tidied = paragraphs
-      .map((t) =>
-        t
-          .replace(/[\^*¹²³]+/g, "")
-          .replace(/ +/g, " ")
-          .replace(/ ([.,;:!?])/g, "$1")
-          .trim(),
-      )
-      .filter(Boolean);
-    // a paragraph broken by a page turn is joined again
-    const joined = tidied.reduce<string[]>((acc, t) => {
-      if (acc.length && (!/[.?!"”\]]$/.test(acc.at(-1)!) || /^[a-z]/.test(t))) acc[acc.length - 1] += ` ${t}`;
-      else acc.push(t);
-      return acc;
-    }, []);
-    return { title: summaries[n], verses: numbered(joined) };
+    const xs = ls.filter((l) => l.t.length > 25).map((l) => l.x).sort((a, b) => a - b);
+    const margin = xs[Math.floor(xs.length / 4)] ?? 0;
+    for (const l of ls) {
+      const prev = L.at(-1);
+      if (/^CHAPTER\b/.test(l.t)) {
+        chapter++;
+        state = "summary";
+        L.push({ ...l, kind: "head", para: true, chapter });
+        continue;
+      }
+      // the summary (smaller type, set close) ends at a wider space, or with the page
+      if (state === "summary" && prev?.kind === "summary" && (prev.page === l.page ? l.top - prev.top > 90 : l.h >= 58)) state = "text";
+      // a paragraph is set in (but not the lines beside the large initial)
+      const since = L.filter((x) => x.chapter === chapter && x.kind === "text").length;
+      const para = state === "summary" ? prev?.kind === "head" : since === 0 || (since >= 3 && l.x - margin > 40 && !/-$/.test(prev?.t ?? ""));
+      L.push({ ...l, kind: state, para, chapter });
+    }
+  }
+  if (chapter !== 53) throw new Error(`theologia: ${chapter + 1} chapters in the scan`);
+
+  // the words, settled by Windows' OCR of the same pages and archive.org's OCR of three more copies of this setting
+  // (1893, 1907, 1913); a word broken at a line's end is closed as the 1854-74 printings write it
+  const join = hyphenRule(L.map((l) => l.t).join("\n"), [await IA("theologigermanic00theouoft"), await IA("theologiagermani00franiala"), await IA("cu31924029349002")], vocab);
+  const words = lineWords(L, join);
+  const win = winPages(await scanFile("winocr-theologiagermani00winkuoft.txt"));
+  const witnesses: Witness[] = [
+    { name: "Windows OCR", words: tokens([...Array(last - first + 1).keys()].map((k) => win.get(first + k) ?? "").join("\n"), join) },
+    { name: "1893 (DLI)", words: tokens((await cached("christian/ocr", "in.ernet.dli.2015.205085.txt", "https://archive.org/download/in.ernet.dli.2015.205085/2015.205085.Theologia-Germanica_djvu.txt")).replace(/\r/g, ""), join) },
+    { name: "1907", words: tokens(await IA("theologiagermani01fran_0"), join) },
+    { name: "1913", words: tokens(await IA("bwb_W9-DCF-679"), join) },
+  ];
+  const r = settle(words.map((x) => x.w), words.map((x) => L[x.line].page), witnesses, vocab);
+  console.log(`theologia: ${r.changed} readings settled by the vote, ${r.added} words put in, ${r.dropped} left out, ${r.doubts.length} doubts`);
+  await writeFile(path.join(ROOT, "data", "raw", "christian", "theologia-doubts.txt"), doubtList(r, words.map((x) => x.w), (i) => L[words[i].line].page));
+
+  const chapters: { title: string[]; verses: string[][] }[] = [];
+  for (const [i, x] of words.entries()) {
+    const l = L[x.line];
+    const starts = i === 0 || words[i - 1].line !== x.line;
+    if (l.kind === "head") {
+      if (starts && words.findIndex((y) => L[y.line].chapter === l.chapter && L[y.line].kind === "head") === i) chapters.push({ title: [], verses: [] });
+      continue;
+    }
+    const c = chapters.at(-1)!;
+    if (l.kind === "summary") c.title.push(...r.out[i]);
+    else {
+      if ((l.para && starts) || !c.verses.length) c.verses.push([]);
+      c.verses.at(-1)!.push(...r.out[i]);
+    }
+  }
+  // the large initial and the small capitals of each chapter's first line
+  for (const [n, c] of chapters.entries()) {
+    const v = c.verses[0];
+    const want = TG_OPENINGS[n].replace("_", " ");
+    const key = keyOf(want);
+    let k = 0;
+    while (k < 4 && !(keyOf(v[k]) && (key.endsWith(keyOf(v[k])) || (keyOf(v[k]).length > 2 && key.endsWith(keyOf(v[k]).slice(1)))))) k++;
+    if (k === 4) throw new Error(`theologia ${n + 1}: the opening word`);
+    v.splice(0, k + 1, ...want.split(" "));
+    for (let j = want.split(" ").length; j < Math.min(v.length, 8); j++) if (/^[A-Z][A-Z'’]+[.,;:!?]*$/.test(v[j]) && v[j] !== "I") v[j] = v[j][0] + v[j].slice(1).toLowerCase();
+  }
+  // double quotation marks are words of their own here, set open or shut by their order; those the OCRs lost or
+  // invented are put right first (TG_QUOTES, rows against this form of the text)
+  const raw = chapters.map((c) => {
+    balance(c.verses, (t) => t);
+    return { title: c.title.join(" "), verses: c.verses.map((v) => v.join(" ")) };
   });
-  console.log(`theologia: ${taken} readings settled, ${doubts.length} left as scanned`);
-  await writeFile(path.join(ROOT, "data", "raw", "christian", "theologia-doubts.txt"), doubts.join("\n"));
-  await writeBook(...W, "theologia", chapters, 54);
+  // paragraphs as the page images set them, first: "c:v|run" runs verse v on from the one before, "c:v|line" the same
+  // on a new line (a line of verse), "c:v|split|first words" starts a new paragraph at those words. Refs here are as
+  // the vote leaves the text; the tables after this one count the verses as they stand after it.
+  const rows = TG_PARAS.split("\n").filter((r) => r.trim() && !r.startsWith("#")).map((r) => r.split("|"));
+  for (const [ref, what, words] of rows.sort((a, b) => b[0].localeCompare(a[0], undefined, { numeric: true }))) {
+    const [c, v] = ref.split(":").map(Number);
+    const vs = raw[c - 1]?.verses;
+    if (!vs?.[v - 1] || (what !== "split" && v < 2)) throw new Error(`theologia paragraphs: no verse ${ref}`);
+    if (what === "run" || what === "line") vs.splice(v - 2, 2, `${vs[v - 2]}${what === "run" ? " " : " \n "}${vs[v - 1]}`);
+    else {
+      const at = vs[v - 1].indexOf(` ${words}`);
+      if (at < 0 || vs[v - 1].indexOf(` ${words}`, at + 1) >= 0) throw new Error(`theologia paragraphs ${ref}: "${words}"`);
+      vs.splice(v - 1, 1, vs[v - 1].slice(0, at), vs[v - 1].slice(at + 1));
+    }
+  }
+  applyRead("theologia (quotation marks)", TG_QUOTES, (ref) => {
+    const [c, v] = ref.split(":").map(Number);
+    const ch = raw[c - 1];
+    if (!ch || v < 1 || v > ch.verses.length) return undefined;
+    return { t: ch.verses[v - 1], set: (t) => (ch.verses[v - 1] = t) };
+  });
+  const text = (t: string) => quotes(t).replace(/ ?— ?/g, "—").replace(/ +/g, " ").replace(/ ?\n ?/g, "\n").trim();
+  const book = raw.map((c) => ({ title: text(c.title).replace(/\.$/, ""), verses: numbered(c.verses.map(text)) }));
+  applyRead("theologia", TG_READ, (ref) => {
+    const [c, v] = ref.split(":").map(Number);
+    const ch = book[c - 1];
+    if (!ch) return undefined;
+    if (v === 0) return { t: ch.title, set: (t) => (ch.title = t) };
+    const verse = ch.verses[v - 1];
+    return verse && { t: verse.t, set: (t) => (verse.t = t) };
+  });
+  await writeBook(...W, "theologia", book, 54);
 }
 
 // ── Teresa of Ávila, The Interior Castle (Benedictines of Stanbrook, ed. Zimmerman, 3rd ed. 1921), from archive.org's scan ──
@@ -786,101 +1126,177 @@ const sentences = (t: string) =>
   t
     .toLowerCase()
     .replace(/(^|[.?!] )([a-z])/g, (_, a: string, b: string) => a + b.toUpperCase())
-    .replace(/\b(god|lord|majesty|christ|teresa|mary|martha|blessed sacrament|his majesty)\b/g, (w) => w.replace(/\b[a-z]/g, (c) => c.toUpperCase()));
+    .replace(/\b(god|lord|majesty|christ|jesus|saviour|holy ghost|holy spirit|teresa|mary|martha|magdalen|peter|paul|blessed sacrament|his majesty|st)\b/g, (w) => w.replace(/\b[a-z]/g, (c) => c.toUpperCase()))
+    .replace(/\bi\b/g, "I");
+
+// sections whose number the OCR lost, found on the page images: [chapter (from 0, in book order), number, first words]
+const IC_SECTIONS: [number, number, string][] = [
+  [1, 15, "You must notice that the light"], [1, 21, "Indiscreet zeal about others"], [2, 2, "In this part of the castle"], [3, 11, "Do not ask for what"],
+  [4, 11, "All things obstruct us while"], [15, 10, "Something of this sort occurs"], [25, 2, "Thus she recks nothing"], [25, 10, "I, too, am astonished"],
+];
 
 async function teresa() {
   const W = ["interior-castle", "stanbrook"] as const;
   await resetVersion(...W);
   const vocab = await englishVocab();
-  const url = "https://ccel.org/ccel/t/teresa/castle2/cache/castle2.txt";
-  const check = (await cached("christian", "ccel-castle2.txt", url)).replace(/\r/g, "");
-  const body = check.slice(check.search(/^ *CHAPTER I\.\s*\n\s*\n\s*THIS CHAPTER TREATS OF THE BEAUTY/m));
-  const texts = body
-    .split(/^ *(?:ONLY CHAPTER|CHAPTER [IVX]+\.?)\s*$/m)
-    .slice(1)
-    // (the transcription runs section 2 of the second mansions into section 1)
-    .map((c) => c.replace("on this subject, numerous as they are. 2. In this", "on this subject, numerous as they are.\n\n2. In this"))
-    // the mansion's own heading, and the footnotes (a block of "[n] …" entries) that close a chapter
-    .map((c) => c.split(/\n *_{20,}/)[0].split(/\n\s*\n *\[\d+\] +(?=\S)/)[0].replace(/\[\d+\]/g, "").trim());
-  if (texts.length !== MANSIONS.reduce((a, b) => a + b)) throw new Error(`interior castle: ${texts.length} chapters in the check text`);
+  const pages = djvuLines(await IA_XML("interiorcastleor00tere"));
+  const first = pages.findIndex((ls, i) => i > 40 && ls.some((l) => /^THE FIRST MANSIONS/.test(l.t)));
+  const last = pages.findIndex((ls, i) => i > first && ls.some((l) => /^IHS$/.test(l.t)));
+  if (first < 0 || last < 0) throw new Error("interior castle: bounds of the scan");
 
-  const chapters = texts.map((t) => {
-    const ps = t.split(/\n\s*\n/).map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean);
-    // summary (in capitals), then the numbered list of points, then the text
-    const start = ps.findIndex((x, i) => i > 1 && /^1\. /.test(x));
-    if (start < 0) throw new Error(`interior castle: no start in "${t.slice(0, 60)}"`);
-    // how many sections the list of points before the text announces
-    const listed = Math.max(...ps.slice(1, start).join(" ").match(/\b\d+(?=\. )/g)!.map(Number));
-    return { summary: ps[0], listed, words: ps.slice(start).join("\n\n") };
-  });
-  const C: string[] = [];
-  const bounds: number[] = [];
-  const paraAt = new Set<number>();
-  for (const c of chapters) {
-    bounds.push(C.length);
-    for (const p of c.words.split("\n\n")) {
-      paraAt.add(C.length);
-      C.push(...p.split(" "));
+  /** Footnotes from line k to the foot: smaller type (lines about 55 apart, the body's 75), after some space. */
+  const isFoot = (ls: DLine[], k: number) => {
+    const tail = ls.slice(k);
+    // (wider space, or a note's mark: the last line of the text can be as short)
+    if (ls[k].top - ls[k - 1].top < 70 || (ls[k].top - ls[k - 1].top < 82 && !/^[^A-Za-z0-9]{1,3}\s|^[\^*"'‘’“”■•°†‡§]/.test(ls[k].t)) || ls[k].h >= 62 || tail.some((l) => /CHAPTER|MANSIONS/.test(l.t))) return false;
+    if (tail.length === 1) return true;
+    if (tail.filter((l) => l.h >= 64).length > 1 || tail[1].top - tail[0].top > 68) return false;
+    const pitch = tail.slice(1).map((l, j) => l.top - tail[j].top).sort((a, b) => a - b);
+    return pitch[Math.floor(pitch.length / 2)] <= 64;
+  };
+  type Kind = "mansion" | "head" | "summary" | "list" | "text" | "note";
+  type Line = DLine & { kind: Kind; para: boolean; chapter: number };
+  const HEAD = /^(CHAPTER\s+[IVXL1]+\S*|ONLY\s+CHAPTER)$/;
+  const L: Line[] = [];
+  let chapter = -1;
+  let state: Kind = "text";
+  for (let p = first; p <= last; p++) {
+    let ls = pages[p];
+    const end = ls.findIndex((l) => /^IHS$/.test(l.t));
+    if (end >= 0) ls = ls.slice(0, end);
+    // running head, page number
+    ls = ls.filter((l, k) => !(k < 3 && /INTERIOR\s+CASTLE|MANSIONS\s+\S{1,4}$|^CHAP[.,]|^\W*\d+\W*$/.test(l.t) && !/^THE \w+ MANSIONS$/.test(l.t)));
+    while (ls.length && /^\W*\d{1,3}\W*$/.test(ls.at(-1)!.t)) ls = ls.slice(0, -1);
+    if (state === "text" && !ls.some((l) => /CHAPTER|MANSIONS/.test(l.t))) {
+      const k = ls.findIndex((_, j) => j > 0 && isFoot(ls, j));
+      if (k > 0) ls = ls.slice(0, k);
+    }
+    const xs = ls.filter((l) => l.t.length > 25 && l.h >= 64).map((l) => l.x).sort((a, b) => a - b);
+    const margin = xs[Math.floor(xs.length / 4)] ?? 0;
+    for (const l of ls) {
+      const prev = L.at(-1);
+      if (/^THE (FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH)\s+MANSIONS$/.test(l.t)) {
+        L.push({ ...l, kind: "mansion", para: true, chapter });
+        continue;
+      }
+      // the editor's introductory note to VI. iii is not the Saint's text
+      if (/^INTRODUCTORY NOTE/.test(l.t)) state = "note";
+      if (state === "note" && !HEAD.test(l.t)) continue;
+      if (HEAD.test(l.t)) {
+        chapter++;
+        state = "summary";
+        L.push({ ...l, kind: "head", para: true, chapter });
+        continue;
+      }
+      // summary in capitals, then the list of the sections in small type, then the text
+      if (state === "summary" && !/^[^a-z]*$/.test(l.t.replace(/\b[a-z]{1,2}\b/g, ""))) state = "list";
+      if (state === "list" && (l.h >= 64 || (prev?.kind === "list" && prev.page === l.page && l.top - prev.top >= 70))) state = "text";
+      const para = state === "text" && (prev?.kind !== "text" || (l.x - margin > 30 && !/-$/.test(prev?.t ?? "")));
+      // a section's number, which OCR often breaks ("1 2.", "1 1 .", "2 . True"), closed up
+      const t = state === "text" ? l.t.replace(/^(?:[^A-Za-z0-9\s]{1,3} )?([1I]) ?([0-9Il]) ?([.,]) (?=\S)/, (_, a: string, b: string, c: string) => `1${b.replace(/[Il]/, "1")}${c} `).replace(/^(\d{1,2}) \. (?=[A-Z])/, "$1. ") : l.t;
+      L.push({ ...l, t, kind: state, para, chapter });
+    }
+    // footnotes on a page where the text began after a heading
+    if (state === "text") {
+      const onPage = L.filter((l) => l.page === p && l.kind === "text");
+      const k = onPage.findIndex((_, j) => j > 0 && isFoot(onPage, j));
+      if (k > 0) {
+        const cut = new Set(onPage.slice(k));
+        for (let j = L.length - 1; j >= 0; j--) if (cut.has(L[j])) L.splice(j, 1);
+      }
     }
   }
+  if (chapter + 1 !== MANSIONS.reduce((a, b) => a + b)) throw new Error(`interior castle: ${chapter + 1} chapters in the scan`);
 
-  const raw = await IA("interiorcastleor00tere");
-  const from = raw.search(/While\s+I\s+was\s+begging\s+our\s+Lord\s+to-day/);
-  if (from < 0) throw new Error("interior castle: start of the scan");
-  // running heads ("CHAP. I.] FIRST MANSIONS 39", "40 THE INTERIOR CASTLE [chap. i.")
-  const scan = raw
-    .slice(from - 4)
-    .split("\n")
-    .filter((l) => !/INTERIOR\s+CASTLE|MANSIONS\s+\S{1,4}\s*$|^\s*CHAP[.,]/.test(l))
-    .join("\n")
-    // the print's joined "ct" is read as "6l", "(5t", "(fl"… (the transcription has slips there too: "at" for "act")
-    .replace(/(?<=[A-Za-z])(?:[(<]5[tl]|6[tl]|\(f[lt])/g, "ct")
-    .replace(/\bafl\b/g, "act")
-    .replace(/\btew(?=\s+days)/, "few")
-    .replace(/\brespell\b/, "respect")
-    // opening quotation marks, often read as "*" and often lost in the transcription
-    .replace(/(?<=\s)[*'`‘] *(?=[A-Za-z])/g, "‘");
-  const words = scanWords(scan, vocab);
-  // the 1912 printing (second edition) as the other witness
-  const attests = witness(await IA("TheInteriorCastleOrTheMansions"));
-  const r = reconcile(words, [], C, vocab, attests, () => false);
-  console.log(`interior castle: ${r.taken} readings settled, ${r.doubts.filter((d) => d.startsWith("scan")).length} left as scanned`);
-  await writeFile(path.join(ROOT, "data", "raw", "christian", "interior-castle-doubts.txt"), r.doubts.join("\n"));
+  // the words, settled by Windows' OCR of the same pages; the 1912 and 1930 editions only break ties
+  const editions = [await IA("TheInteriorCastleOrTheMansions"), await IA("interiorcastle0000unse")];
+  const join = hyphenRule(L.map((l) => l.t).join("\n"), editions, vocab);
+  const ct0 = ctLigature(vocab);
+  // (an opening quotation mark is often read as "*")
+  const ct = (w: string) => ct0(w.replace(/^[*•■]+(?=[A-Za-z])/, "'"));
+  const words = lineWords(L, join, ct);
+  const win = winPages(await scanFile("winocr-interiorcastleor00tere.txt"));
+  const witnesses: Witness[] = [
+    { name: "Windows OCR", words: tokens([...Array(last - first + 1).keys()].map((k) => win.get(first + k) ?? "").join("\n"), join).map(ct) },
+    { name: "1912", words: tokens(editions[0], join), weight: 0.5 },
+    { name: "1930", words: tokens(editions[1], join), weight: 0.5 },
+  ];
+  const r = settle(words.map((x) => x.w), words.map((x) => L[x.line].page), witnesses, vocab);
+  console.log(`interior castle: ${r.changed} readings settled by the vote, ${r.added} words put in, ${r.dropped} left out, ${r.doubts.length} doubts`);
+  await writeFile(path.join(ROOT, "data", "raw", "christian", "interior-castle-doubts.txt"), doubtList(r, words.map((x) => x.w), (i) => L[words[i].line].page));
 
+  // chapters: summary, list of sections, sections (each opens a line with its number)
+  const NUM = /^\[?(\d{1,2}|[IlSgbiO/|]{1,2}|[1Il]\d|\d[IlSO])["'*^]*[.,:]$/;
+  const chapters: { summary: string[]; list: string[]; verses: { v: number; paras: string[][] }[] }[] = [];
+  for (const [i, x] of words.entries()) {
+    const l = L[x.line];
+    const starts = i === 0 || words[i - 1].line !== x.line;
+    if (l.kind === "mansion") continue;
+    if (l.kind === "head") {
+      if (starts && words.findIndex((y) => L[y.line].chapter === l.chapter && L[y.line].kind === "head") === i) chapters.push({ summary: [], list: [], verses: [] });
+      continue;
+    }
+    const c = chapters.at(-1)!;
+    // (this book quotes with single marks: a lone double mark is a footnote figure)
+    const toks = r.out[i].filter((w) => w !== '"');
+    if (l.kind === "summary") c.summary.push(...toks);
+    else if (l.kind === "list") c.list.push(...toks);
+    else if (toks.length || (starts && NUM.test(x.w))) {
+      const next = (c.verses.at(-1)?.v ?? 0) + 1;
+      // (junk from the margin before the number is let go; a misread figure counts as the next number; the scan's own
+      // reading of the number first, as other editions number some sections differently)
+      while (starts && toks.length > 1 && /^[^A-Za-z0-9]+$/.test(toks[0]) && /^\d/.test(toks[1])) toks.shift();
+      const own = starts ? NUM.exec(x.w) : null;
+      const num = own ?? NUM.exec(toks[0] ?? "");
+      const n = num ? (/^\d+$/.test(num[1]) ? Number(num[1]) : next) : 0;
+      // a section opens a line with its number, set in or after a finished sentence
+      const ended = /[.?!:;'"”’)\]][^A-Za-z0-9]*$/.test(L[x.line - 1]?.t ?? "") || L[x.line - 1]?.kind !== "text";
+      if (starts && num && (l.para || ended) && n >= next && n <= next + 2 && (toks.length <= 1 || /^\D/.test(toks[1] ?? ""))) c.verses.push({ v: n, paras: [toks.slice(1)] });
+      else if (!c.verses.length) c.verses.push({ v: 1, paras: [toks] });
+      else if (l.para && starts) c.verses.at(-1)!.paras.push(toks);
+      else c.verses.at(-1)!.paras.at(-1)!.push(...toks);
+    }
+  }
+  for (const [n, m, first] of IC_SECTIONS) {
+    const want = first.split(" ").map(keyOf);
+    const c = chapters[n];
+    const vi = c.verses.findIndex((v) => v.v < m && v.paras.some((p) => p.some((_, k) => want.every((w, j) => keyOf(p[k + j] ?? "") === w))));
+    if (vi < 0) throw new Error(`interior castle: section ${n}.${m} not found`);
+    const v = c.verses[vi];
+    const pi = v.paras.findIndex((p) => p.some((_, k) => want.every((w, j) => keyOf(p[k + j] ?? "") === w)));
+    const p = v.paras[pi];
+    const at = p.findIndex((_, k) => want.every((w, j) => keyOf(p[k + j] ?? "") === w));
+    // (the misread number just before)
+    const cut = at > 0 && !/[a-z]{2}/.test(p[at - 1]) ? at - 1 : at;
+    const rest = [p.slice(at), ...v.paras.slice(pi + 1)];
+    v.paras = [...v.paras.slice(0, pi), p.slice(0, cut)].filter((x) => x.length);
+    c.verses.splice(vi + 1, 0, { v: m, paras: rest });
+  }
+  const text = (ts: string[]) => ts.join(" ").replace(/ ?— ?/g, "—").replace(/ +/g, " ").trim();
+  const books = chapters.map((c, n) => {
+    const nums = c.verses.map((v) => v.v);
+    const listed = Math.max(0, ...(text(c.list).match(/\b\d{1,2}(?=\.)/g) ?? []).map(Number));
+    if (nums.some((x, k) => x !== k + 1) || nums.length !== listed) console.log(`  (interior castle ${n + 1}: sections ${nums.join(",")}; its list names ${listed})`);
+    const opening = (t: string) => t.replace(/^(\[?)([A-Z])([A-Z]+)\b/, (_, a: string, b: string, cc: string) => a + b + cc.toLowerCase());
+    return { note: sentences(text(c.summary)), verses: c.verses.map((v, k) => ({ v: String(v.v), t: (k ? (t: string) => t : opening)(v.paras.map(text).join("\n")) })) };
+  });
+  // refs "mansion.chapter:section"
+  const byRef = (ref: string) => {
+    const [mc, s] = ref.split(":");
+    const [m, c] = mc.split(".").map(Number);
+    const ch = books[MANSIONS.slice(0, m - 1).reduce((a, b) => a + b, 0) + c - 1];
+    if (!ch) return undefined;
+    if (s === "0") return { t: ch.note, set: (t: string) => (ch.note = t) };
+    const verse = ch.verses.find((x) => x.v === s);
+    return verse && { t: verse.t, set: (t: string) => (verse.t = t) };
+  };
+  applyRead("interior castle", IC_READ, byRef);
+  // (paragraph breaks left empty where the rows took out a footnote or a mark)
+  for (const b of books) for (const v of b.verses) v.t = v.t.replace(/\n{2,}/g, "\n").trim();
   let n = 0;
   for (const [m, count] of MANSIONS.entries()) {
     const book: Chapter[] = [];
-    for (let k = 0; k < count; k++, n++) {
-      const to = bounds[n + 1] ?? C.length;
-      // the print numbers its sections: each is a verse; quotations and continuations stay with theirs
-      // (the transcription sometimes runs one into the paragraph before, or drops the stop after the number)
-      const starts: number[] = [];
-      const numbers: number[] = [];
-      for (let at = bounds[n]; at < to; at++) {
-        const x = /^\[?(\d{1,2})(\.?)$/.exec(C[at]);
-        if (!x) continue;
-        const next = (numbers.at(-1) ?? 0) + 1;
-        const opens = paraAt.has(at);
-        const after = x[2] === "." && /[.!?'"”’]$/.test(C[at - 1] ?? "");
-        if ((Number(x[1]) === next && (opens || after)) || (Number(x[1]) === next + 1 && opens && x[2] === ".")) {
-          starts.push(at);
-          numbers.push(Number(x[1]));
-        }
-      }
-      const opening = (t: string) => t.replace(/^(\[?)([A-Z])([A-Z]+)\b/, (_, a: string, b: string, c: string) => a + b + c.toLowerCase());
-      const verses = starts.map((at, v) => {
-        let text = "";
-        let last = at;
-        for (const o of r.out) {
-          if (o.c <= at || o.c >= (starts[v + 1] ?? to)) continue;
-          text += `${text ? (paraAt.has(o.c) && o.c !== last ? "\n" : " ") : ""}${o.w}`;
-          last = o.c;
-        }
-        return text;
-      });
-      if (numbers.at(-1) !== chapters[n].listed || numbers.length !== chapters[n].listed) console.log(`  (mansions ${m + 1}, chapter ${k + 1}: ${verses.length} sections ending at ${numbers.at(-1)}, its list names ${chapters[n].listed})`);
-      book.push({ title: count === 1 ? "Only Chapter" : `Chapter ${k + 1}`, note: sentences(chapters[n].summary), verses: verses.map((t, v) => ({ v: String(numbers[v]), t: (v ? t : opening(t)).replace(/--/g, "—").replace(/‘(?=[^']*(?:‘|$))/g, "").replace(/‘/g, "'") })) });
-    }
+    for (let k = 0; k < count; k++, n++) book.push({ title: count === 1 ? "Only Chapter" : `Chapter ${k + 1}`, note: books[n].note, verses: books[n].verses });
     await writeBook(...W, `mansions-${m + 1}`, book, count);
   }
 }
@@ -889,42 +1305,10 @@ async function teresa() {
 
 type ScanLine = [page: number, indent: number, height: number, text: string];
 
-/**
- * One scan's words settled against two other scans of the same book: ours stand if either agrees; if the two others
- * agree against ours, or ours is not a word and theirs is, theirs is taken. Returns the new word for each of `words`.
- */
-function vote(words: string[], others: string[][], vocab: Map<string, number>) {
-  const known = (w: string) => keyOf(w) !== "" && keyOf(w).split(" ").every((k) => vocab.has(k)) && !/[^A-Za-z0-9.,;:!?'’‘"“”()[\]—-]/.test(w);
-  const maps = others.map((o) => alignTokens(words.map(keyOf), o.map(keyOf)));
-  let changed = 0;
-  const out = words.map((w, i) => {
-    const [a, b] = maps.map((m, k) => (m[i] >= 0 ? others[k][m[i]] : ""));
-    if (a && a === b && a !== w && (keyOf(a) !== "" || /^\d{1,2}\.$/.test(a))) {
-      changed++;
-      return a;
-    }
-    if ((a && keyOf(a) === keyOf(w)) || (b && keyOf(b) === keyOf(w))) return w;
-    if (a && b && keyOf(a) === keyOf(b) && known(a)) {
-      changed++;
-      return a;
-    }
-    if (!known(w)) {
-      const t = [a, b].find((x) => x && known(x));
-      if (t) {
-        changed++;
-        return t;
-      }
-    }
-    return w;
-  });
-  return { out, changed };
-}
-
 async function darkNight() {
   const W = ["dark-night-of-the-soul", "lewis-zimmerman"] as const;
   await resetVersion(...W);
   const vocab = await englishVocab();
-  await IA("darknightofsoulc00john"); // (kept beside the page layout for reference)
   const xml = path.join(ROOT, "data", "raw", "christian", "ocr", "darknight1916.xml");
   await cached("christian/ocr", "darknight1916.xml", "https://archive.org/download/darknightofsoulc00john/darknightofsoulc00john_djvu.xml");
   const lines = JSON.parse(execFileSync("python", ["-I", path.join(ROOT, "scripts", "dark-night-lines.py"), xml, "28", "227"], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] })) as ScanLine[];
@@ -944,11 +1328,8 @@ async function darkNight() {
   };
   // the few the rule cannot reach, each checked against the sentence it stands in
   const SLIPS: [string, string][] = [
-    ["llu- I'onii, iiuDibcr,", "the form, number,"], ["thcni to", "them to"], ["which sccni to", "which seem to"], ["wlii'ii they (", "when they"], ["all their iniht.", "all their might,"],
-    ["parts furni but", "parts form but"], ["material hrcs", "material fires"], ["He liatli", "He hath"], ["aff'ections", "affections"], ["impossibihty", "impossibility"], 
-    ["pre pre-eminent \\va37.", "pre-eminent way."], ["lia\\'e no share", "have no share"], [" 140 the DARK night [book ii.", ""], ["1 § II. Ch. ix. 8.", ""],
-    ["1 Wisd. xviii. 14. Cant. üi. 4. cant. iii. i.", ""], ["voice of God 1 with", "voice of God with"], ["thinking DD that", "thinking that"],
-    ["the SOUL. and the soul", "the soul, and the soul"], ["prayer.'<", "prayer.'"], ["it is contemplation-produces", "it is contemplation—produces"], ["they natually", "they naturally"], ["theyfind", "they find"],
+    ["aff'ections", "affections"], [" 140 the DARK night [book ii.", ""], ["voice of God 1 with", "voice of God with"], ["thinking DD that", "thinking that"],
+    ["the SOUL. and the soul", "the soul, and the soul"], ["it is contemplation-produces", "it is contemplation—produces"], ["theyfind", "they find"],
   ];
   // words, line by line, with words broken at a line's end joined to their first half
   const perLine = lines.map((l) => l[3].split(/\s+/).filter((w) => w && !/^[\^*■•®°¹²³]+$/.test(w)).map(ligature));
@@ -962,10 +1343,22 @@ async function darkNight() {
       perLine[i + 1].shift();
     }
   }
-  const scan = async (id: string) => (await IA(id)).replace(/(\w)-\s*\n\s*(?=[a-z])/g, "$1").split(/\s+/).filter(Boolean);
   const flat = perLine.flat();
-  const voted = vote(flat, [await scan("darknightofsoul01john"), await scan("bwb_Y0-BYN-878")], vocab);
-  console.log(`dark night: ${voted.changed} readings settled by the other scans`);
+  // the words, settled by Windows' OCR of the same pages and Columbia's scan of the same printing; the 1924 fifth
+  // edition only breaks ties
+  const join = hyphenRule(lines.map((l) => l[3]).join("\n"), [await IA("darknightofsoul01john"), await IA("bwb_Y0-BYN-878")], vocab);
+  const win = winPages(await scanFile("winocr-darknightofsoulc00john.txt"));
+  const witnesses: Witness[] = [
+    { name: "Windows OCR", words: tokens([...Array(227 - 28 + 1).keys()].map((k) => win.get(28 + k) ?? "").join("\n"), join).map(ligature) },
+    { name: "1916 (Columbia)", words: tokens(await IA("darknightofsoul01john"), join).map(ligature) },
+    { name: "1924", words: tokens(await IA("bwb_Y0-BYN-878"), join), weight: 0.5 },
+  ];
+  const pageOf = lines.flatMap((l, i) => perLine[i].map(() => l[0]));
+  const settled = settle(flat, pageOf, witnesses, vocab);
+  console.log(`dark night: ${settled.changed} readings settled by the vote, ${settled.added} words put in, ${settled.dropped} left out, ${settled.doubts.length} doubts`);
+  await writeFile(path.join(ROOT, "data", "raw", "christian", "dark-night-doubts.txt"), doubtList(settled, flat, (i) => pageOf[i]));
+  // (this book quotes with single marks: a lone double mark is a footnote figure)
+  const voted = { out: settled.out.map((ws) => ws.filter((w) => w !== '"').join(" ")) };
   let at = 0;
   const L = lines.map(([page, indent, height], i) => ({ page, indent, height, words: voted.out.slice(at, (at += perLine[i].length)) })).map((l) => ({ ...l, t: l.words.join(" ") }));
   type Line = (typeof L)[number];
@@ -1009,10 +1402,11 @@ async function darkNight() {
   }
   if (poem.length !== 8) throw new Error(`dark night: ${poem.length} stanzas`);
   const opening = paragraphs(L.slice(explanation + 1, marks[0]).filter((l) => !(/^(BOOK|OF THE NIGHT)/.test(l.t)) && !(l.indent > 300))).map(clean);
-  await writeBook(...W, "dark-night-stanzas", [
+  const front: Chapter[] = [
     { title: "The Stanzas", note: clean(paragraphs(L.slice(argument + 1, stanzas)).join(" ")), verses: numbered(poem) },
     { title: "Explanation of the Stanzas", verses: numbered(opening) },
-  ], 2);
+  ];
+  for (const c of front) for (const v of c.verses) v.t = v.t.replace(/ ?— ?/g, "—");
 
   const chapters = marks.map((from, n) => {
     const ls = L.slice(from + 1, marks[n + 1] ?? L.length).filter((l) => !/^(BOOK\b|OF THE NIGHT|OF THE SPIRIT|THE END)/.test(l.t));
@@ -1072,9 +1466,1194 @@ async function darkNight() {
     if (!hits.length) console.log(`  (dark night: the slip ${JSON.stringify(bad)} was not found)`);
     for (const v of hits) v.t = v.t.split(bad).join(good);
   }
+  for (const c of chapters) for (const v of c.verses) v.t = v.t.replace(/ ?— ?/g, "—");
+  // refs "1.c:v", "2.c:v" (the two books), "s.c:v" (the stanzas and their explanation); v 0 is the chapter's note
+  applyRead("dark night", DN_READ, (ref) => {
+    const [bc, v] = ref.split(":");
+    const [b, c] = bc.split(".");
+    const ch = b === "s" ? front[Number(c) - 1] : chapters[(b === "2" ? 14 : 0) + Number(c) - 1];
+    if (!ch) return undefined;
+    if (v === "0") return { t: ch.note ?? "", set: (t) => (ch.note = t) };
+    const verse = ch.verses.find((x) => x.v === v);
+    return verse && { t: verse.t, set: (t) => (verse.t = t) };
+  });
+  // sections the OCR ran together, parted where the page images part them: "ref|first words|its number[|lines set
+  // over it]" ("\n" for a new line)
+  for (const row of DN_SPLITS.split("\n").filter((r) => r.trim() && !r.startsWith("#"))) {
+    const [ref, words, num, over] = row.split("|").map((x) => x.replace(/\\n/g, "\n"));
+    const [bc, v] = ref.split(":");
+    const [b, c] = bc.split(".");
+    const ch = b === "s" ? front[Number(c) - 1] : chapters[(b === "2" ? 14 : 0) + Number(c) - 1];
+    const k = ch?.verses.findIndex((x) => x.v === v) ?? -1;
+    const at = k < 0 ? -1 : ch.verses[k].t.indexOf(words);
+    if (at < 1) throw new Error(`dark night: no "${words}" in ${ref}`);
+    const t = ch.verses[k].t;
+    ch.verses.splice(k, 1, { v, t: t.slice(0, at).trim() }, { v: num, t: `${over ? `${over}\n` : ""}${t.slice(at)}` });
+  }
+  for (const c of [...front, ...chapters]) for (const v of c.verses) v.t = v.t.replace(/\n{2,}/g, "\n").trim();
+  await writeBook(...W, "dark-night-stanzas", front, 2);
   await writeBook(...W, "dark-night-1", chapters.slice(0, 14), 14);
   await writeBook(...W, "dark-night-2", chapters.slice(14), 25);
 }
+
+// ── Readings settled from the page images (archive.org's PDF of each scan; "pdf page" as in the doubts files) ──
+// Format: ref|as the vote leaves it|as printed. Print typos stay as printed; footnotes are left out.
+
+// BEGIN TG_QUOTES
+const TG_QUOTES = String.raw`
+# pdf page 88: “ That which is perfect ” opens the paragraph (the OCRs lost the opening mark)
+1:2|That which is perfect "|" That which is perfect "
+# pdf page 89: these “ things which are in part,” none
+1:2|these things which are in part, "|these " things which are in part, "
+# pdf page 90: “by the soul as a creature.” We mean
+1:4|by the soul as a creature. We mean|by the soul as a creature. " We mean
+# pdf page 186: saith in sincerity, “I have no will
+28:1|in sincerity, I have no will|in sincerity, " I have no will
+# pdf page 214: "mark: when it is said" (marks beside the large initial read as a quote and "ite")
+36:1|mark: " ite when|mark: when
+# pdf page 160: "which speaketh in / you.”¹" (the closing mark after "you.")
+22:2|speaketh in "  you.|speaketh in you. "
+# pdf page 221: our answer to the question, “If a man, by putting on Christ's life
+38:2|the question, If a man|the question, " If a man
+# pdf page 281: "and set it in Paradise?”" (".f'" is a stain)
+51:1|Paradise? .f' "|Paradise? "
+`;
+// END TG_QUOTES
+
+// BEGIN TG_READ
+const TG_READ = String.raw`
+# pdf page 88: "which is perfect" (lower case; the small capitals end with the first line)
+1:1|which Is perfect|which is perfect
+# pdf page 98: his own, falleth, and toucheth (title)
+4:0|own,faUeth,|own, falleth,
+# pdf page 125: "consolation, and so the man is henceforth" (lower case; a running head had stood between)
+11:3|and so The man|and so the man
+# pdf page 132: "the truth aright.¹ [For such men" (a footnote figure read as "-")
+13:1|truth aright.-|truth aright.
+# pdf page 140: "the deceitful lusts: / . . . and that ye put on" (an ellipsis opens the next line)
+16:2|deceitful lusts: and that|deceitful lusts: ... and that
+# pdf page 141: "the nearer a man cometh thereunto" (set tight, two words)
+16:8|a man mancometh|a man cometh
+# pdf page 151: "worthy of Me.”² And if he" (a footnote figure)
+19:1|of Me." 2 And if|of Me." And if
+# pdf page 199: "something really done and accomplished,¹ there must be" (a footnote figure)
+32:1|and accomplished,' there|and accomplished, there
+# pdf page 222: the running head "Theologia Germanica 135" is not text
+38:2|chosen Theo log ia Germanica 135 in order|chosen in order
+# pdf page 232: "as Lucifer the Evil Spirit also said.¹ Now God" (a footnote figure)
+40:3|also said.-' Now|also said. Now
+# pdf page 283: "the question which was put to us is answered.¹" (a footnote figure)
+51:6|is answered.' And|is answered. And
+# pdf page 217: the title ends: "made a Partaker of the Divine Nature." (the closing mark was lost)
+37:0|of the Divine Nature|of the Divine Nature"
+`;
+// END TG_READ
+
+// BEGIN TG_PARAS
+const TG_PARAS = String.raw`
+# pdf page 127: the couplet "For this hell shall pass away, / But Heaven shall endure for aye." is one paragraph, two lines
+11:6|line
+# pdf page 160: "you.”¹" at the head of the page ends the paragraph before (not set in)
+22:3|run
+# pdf pages 199, 208, 247, 268, 309: lines set beside the large initial are not new paragraphs
+32:2|run
+34:2|run
+42:2|run
+42:3|run
+45:2|run
+54:2|run
+# pdf page 222: the paragraph runs on over the page ("This life is not chosen / in order to serve any end"); the running head stood between
+38:3|run
+`;
+// END TG_PARAS
+
+// BEGIN IC_READ
+const IC_READ = String.raw`
+# pdf page 43: footnote 1 mark after "castle,"
+1.1:2|a castle,' formed|a castle, formed
+# pdf page 43: footnote 1 text leaked as a paragraph (Way of Perfection ...); not text
+1.1:2|Way of Perfection, ch. xxviii, 9.|
+# pdf page 43: footnote 2 text leaked before "heaven there are many mansions"; not text
+1.1:2|In her Life St. Teresa likened God to a diamond (ch. xl, 14); and elsewhere (ch. xi, 10) the soul to a garden wherein our Lord takes His delight. heaven there|heaven there
+# pdf page 44: image: "Would it not be gross ignorance" (lower case)
+1.1:3|not Be gross Ignorance,|not be gross ignorance,
+# pdf page 45: footnote 7 mark after "intercourse."
+1.1:4|secret intercourse.' Think|secret intercourse. Think
+# pdf page 46: image: "make us love Him for such immense goodness"
+1.1:4|love Him rn for such men se goodness|love Him for such immense goodness
+# pdf page 46: image: "thus manifesting His greatness"
+1.1:5|manifesting greatness wherever|manifesting His greatness wherever
+# pdf page 46: footnote 8 mark after "chooses?"
+1.1:5|He chooses?' Sometimes|He chooses? Sometimes
+# pdf page 47: image: "clearly no one can" (the dashes are a margin pencil arrow)
+1.1:7|no --one can|no one can
+# pdf page 47: footnote 10 mark after "itself,"
+1.1:8|into itself,' and|into itself, and
+# pdf page 49: image: "no Chriatian may address Him" (print typo, kept as printed)
+1.1:9|no Christian may|no Chriatian may
+# pdf page 49: footnote 15 mark after "reptiles"
+1.1:11|reptiles' which|reptiles which
+# pdf page 50: summary: "A FEW RE-/MARKS" is a line-end hyphen
+1.2:0|a few re- marks|a few remarks
+# pdf page 50: summary: "AN EXPLAN-/ATION" is a line-end hyphen
+1.2:0|An explan- ation|An explanation
+# pdf page 51: image: "Before going farther, I wish you"
+1.2:1|farther, wish you|farther, I wish you
+# pdf page 51: footnote 1 mark after "sin"
+1.2:1|mortal sin' brings|mortal sin brings
+# pdf page 57: image: "we should fix our eyes on Christ our only good"
+1.2:12|shouldJix..Qur_££SjaD_.Christ|should fix our eyes on Christ
+# pdf page 57: image: "self-know-/ledge" (line-end hyphen)
+1.2:12|self-knowedge|self-knowledge
+# pdf page 60: image: "culpably"
+1.2:17|culpablv|culpably
+# pdf page 61: footnote 14 mark after "elsewhere,"
+1.2:19|elsewhere,' he works|elsewhere, he works
+# pdf page 62: footnote 16 mark after "elsewhere,"
+1.2:21|elsewhere,' I will|elsewhere, I will
+# pdf page 62: footnote 17 mark after "her;"
+1.2:21|to her;' if|to her; if
+# pdf page 62: footnote 18 mark after "itself."
+1.2:21|temptation itself.'|temptation itself.
+# pdf page 64: footnote 1 mark after "elsewhere," (OCR read it as "/")
+2.1:1|elsewhere/ for|elsewhere, for
+# pdf page 64: stray mark: the section ends "numerous as they are."
+2.1:1|they are. /|they are.
+# pdf page 70: footnote 9 mark after "dryness."
+2.1:14|dryness.'|dryness.
+# pdf page 71: image: "'Most happy she who suffers most if it be for Christ!'" (closing quote, then footnote 10)
+2.1:15|for Christ! All|for Christ!' All
+# pdf page 72: image: "'Peace, peace be unto you,'" (opening quote)
+2.1:16|them. Peace, peace|them. 'Peace, peace
+# pdf page 72: footnote 15 mark after "elsewhere"
+2.1:18|elsewhere' how|elsewhere how
+# pdf page 72: image: "to practise it" (ct ligature)
+2.1:18|pra&ise|practise
+# pdf page 73: image: "declares: 'He that loves danger shall perish by it,'" (opening quote)
+2.1:19|declares: He that|declares: 'He that
+# pdf page 73: image: "but by Me' (I am not sure" (footnote 19 after the quote)
+2.1:19|by Me"' (I am|by Me' (I am
+# pdf page 74: image: "not above his lord'; that we must" (footnote 21 between)
+2.1:20|his lord that we|his lord'; that we
+# pdf page 76: image: "I always imply: 'If they do not cease"
+3.1:2|imply: If they|imply: 'If they
+# pdf page 76: image: "'Let us die with Thee!' as St. Thomas said" (footnote 2 after the quote)
+3.1:2|with Thee! as St.|with Thee!' as St.
+# pdf page 76: footnote 3 mark after "grace."
+3.1:3|extraordinary grace.'|extraordinary grace.
+# pdf page 77: footnote line leaked ("underneath, (as he did in other cases) 'Nothing to be crossed out.'", small type at the page foot); the text runs "since my sins and evil character have brought"
+3.1:5|evil underneath, (as he did in other cases) 'Nothing to be crossed out.'|evil
+# pdf page 77: stray mark before "character" at the top of the page (see STRUCT)
+3.1:5|\ character have|character have
+# pdf page 78: image: "recall it: 'Blessed is the man" (opening quote)
+3.1:6|recall it: Blessed|recall it: 'Blessed
+# pdf page 79: image: "mentioned;" (the second ; is a pencil stroke)
+3.1:10|mentioned;;|mentioned;
+# pdf page 79: image: "induce them"
+3.1:10|induce em|induce them
+# pdf page 79: footnote 6 (Matt. xix. 21.) and a stray mark leaked; text runs "venial sin advertently)" (see STRUCT)
+3.1:10|Matt. xix. 21.\ advertently|advertently
+# pdf page 80: footnote 7 mark after "nothing."
+3.1:10|catch nothing.'|catch nothing.
+# pdf page 81: image: "suppose that our Lord has need of any works"
+3.1:12|our '~t:. o r d|our Lord has
+# pdf page 81: image: "that we 'hold ourselves for unprofitable servants,'" (opening quote)
+3.1:13|that we hold ourselves|that we 'hold ourselves
+# pdf page 81: image: "Who created us, Who gives"
+3.1:14|created us. Who gives|created us, Who gives
+# pdf page 84: footnote 1 mark after "troubles;"
+3.2:2|troubles;' indeed|troubles; indeed
+# pdf page 84: footnote 2 mark read as "y"
+3.2:2|really are. y|really are.
+# pdf page 87: margin pencil tick read as "1"
+3.2:10|I have not. 1|I have not.
+# pdf page 87: image: "sisters, for the love of God let us exert ourselves, and leave our reason and our fears in His hands," (page 87-88)
+3.2:11|sisters, the love of God let us exert ourselves, and Ieave~ouEFeis0ir and our leai:s4ft--Hts-4iaflds,|sisters, for the love of God let us exert ourselves, and leave our reason and our fears in His hands,
+# pdf page 88: image: "without self-renunciation, weighed"
+3.2:12|without ']f-rfn'"T'iti"j|without self-renunciation,
+# pdf page 90: image: "director, so as never to follow"
+3.2:18|director, as never|director, so as never
+# pdf page 91: footnote 9 mark after "see"
+3.2:19|they see';|they see;
+# pdf page 94: footnote 3 mark after "ago."
+4.1:1|years ago.'|years ago.
+# pdf page 95: image: "may be termed 'sweetness in devotion.'" (opening quote)
+4.1:4|termed sweetness in|termed 'sweetness in
+# pdf page 99: margin pencil tick read as "V"
+4.1:8|are not V the same|are not the same
+# pdf page 101: footnote 15 mark after "Canticle;"
+4.1:11|Canticle;' truly|Canticle; truly
+# pdf page 101: image: "conflict"
+4.1:11|confliCt|conflict
+# pdf page 103: footnote 1 mark after "effects."
+4.2:1|painful effects.'|painful effects.
+# pdf page 104: image: "the 'prayer of quiet,'" (opening quote)
+4.2:2|the prayer of quiet,'|the 'prayer of quiet,'
+# pdf page 105: image: "the verse 'Dilatasti cor meum,' 'Thou hast dilated my heart,' declares" (footnote 4 after heart,')
+4.2:5|verse Dilatasti cor meum,' 'Thou hast dilated my heart, declares|verse 'Dilatasti cor meum,' 'Thou hast dilated my heart,' declares
+# pdf page 106: image: "we can fancy" (lower case)
+4.2:6|we Can fancy|we can fancy
+# pdf page 108: image: "You ask me: 'How shall we receive them" (opening quote)
+4.2:8|me: How shall|me: 'How shall
+# pdf page 109: summary: "DIVINE CONSO-/LATIONS" is a line-end hyphen
+4.3:0|divine conso- lations|divine consolations
+# pdf page 110: footnote 1 mark after "elsewhere."
+4.3:1|elsewhere.' This|elsewhere. This
+# pdf page 111: image: "misled them and re-enter the castle."
+4.3:2|them and enter the castle|them and re-enter the castle
+# pdf page 112: footnote 3 mark after "elsewhere."
+4.3:3|elsewhere.' This|elsewhere. This
+# pdf page 113: image: "In my opinion, His Majesty"
+4.3:4|opinion. His Majesty|opinion, His Majesty
+# pdf page 114: image: "the mind must act until called" (ct ligature)
+4.3:5|must 2.d: until|must act until
+# pdf page 116: footnote 9 mark after "peaceful,"
+4.3:6|peaceful,' any|peaceful, any
+# pdf page 116: image: "By 'painful effort' I mean"
+4.3:6|By painful effort I mean|By 'painful effort' I mean
+# pdf page 119: a pencil mark after "His" (image: "for His sake")
+4.3:8|His' sake|His sake
+# pdf page 121: footnote 19 mark after "God."
+4.3:12|of God.' She|of God. She
+# pdf page 123: margin pencil mark read as "<"
+4.3:12|as < much|as much
+# pdf page 124: image: "very few" (footnote 1 after "few")
+5.1:2|vtvyfew|very few
+# pdf page 125: footnote 3 mark after "Order,"
+5.1:2|Order,' to|Order, to
+# pdf page 125: image: "I said 'strength of soul,' that you might understand that strength of body"
+5.1:2|'strength of soul that|'strength of soul,' that
+# pdf page 125: image: "strength of body"
+5.1:2|strength o body|strength of body
+# pdf page 126: image: "(I call it 'drowsiness' because the soul"
+5.1:3|(I drowsiness because|(I call it 'drowsiness' because
+# pdf page 127: footnote 7 mark after "dismay."
+5.1:4|dismay.'|dismay.
+# pdf page 128: footnote 9 mark after "somewhere"
+5.1:7|somewhere' that|somewhere that
+# pdf page 129: image: "half-instructed" (ct ligature)
+5.1:7|half-instrud:ed|half-instructed
+# pdf page 129: footnote 10 mark after "dear."
+5.1:7|very dear.'|very dear.
+# pdf page 131: footnote 15 mark after "sort."
+5.1:9|this sort.'|this sort.
+# pdf page 131: image: "ill-instructed" (ct ligature)
+5.1:9|ill-instru(5led|ill-instructed
+# pdf page 132: image: "'The King brought me into the cellar of wine,' (or 'placed me' I think she says)" (footnote 17 after wine,')
+5.1:10|cellar of wine, (or placed me'|cellar of wine,' (or 'placed me'
+# pdf page 133: image: "saying 'Pax vobis,' and as He emerged" (footnote 19 after the quote)
+5.1:10|'Pax vobis, and|'Pax vobis,' and
+# pdf page 134: footnote 1 mark after "us,"
+5.2:1|within us,' yet|within us, yet
+# pdf page 137: margin pencil mark read as "\"
+5.2:5|renounce \ self-love|renounce self-love
+# pdf page 137: image: "Act up to your light" (ct ligature)
+5.2:5|A6t up|Act up
+# pdf page 138: image: "a burden," (footnote 7 after the comma)
+5.2:7|a burden/ fearing|a burden, fearing
+# pdf page 140: image: "in floods of tears"
+5.2:9|in Hoods of|in floods of
+# pdf page 141: image: "charity in her'?" (footnote 10 after the question mark)
+5.2:11|in her'?'|in her'?
+# pdf page 141: the word after "bestow" is damaged (pencil); "no" as its shape shows and as the 1930 printing (same setting, same line) reads clearly
+5.2:12|could bestow greater gift|could bestow no greater gift
+# pdf page 142: image: "'With desire have I desired' this." (footnote 11 after the quote)
+5.2:12|I desired this. O Lord!|I desired' this. O Lord!
+# pdf page 142: image: "seem as nothing in com-/parison.'" (closing quote of 'No, for My ardent love ...')
+5.2:12|in comparison.|in comparison.'
+# pdf page 142: image: "There, at least, He found"
+5.2:13|at least. He found|at least, He found
+# pdf page 144: image: "produced the above effects in her"
+5.3:2|above effect in|above effects in
+# pdf page 144: footnote 3 mark after "things."
+5.3:3|in all things.'|in all things.
+# pdf page 147: footnote 9 mark after "be."
+5.3:7|might be.'|might be.
+# pdf page 148: margin pencil stroke read as "I J"; image: "a perfect charity" (page 148-149)
+5.3:8|perfect I J charity|perfect charity
+# pdf page 151: footnote 14 mark after "elsewhere,"
+5.3:12|elsewhere,' because|elsewhere, because
+# pdf page 152: footnote 1 mark after "others."
+5.4:1|and others.'|and others.
+# pdf page 153: margin pencil tick read as ">/"
+5.4:2|contemplating >/ a betrothal|contemplating a betrothal
+# pdf page 153: footnote 3 mark after "description."
+5.4:2|beyond description.'|beyond description.
+# pdf page 159: the summary ends "TRIALS." (full stop)
+6.1:0|interior trials,|interior trials.
+# pdf page 160: "said that,¹ even" (footnote 1 leaked as ')
+6.1:1|already said that,' even|already said that, even
+# pdf page 160: "entering the seventh mansions"
+6.1:3|entering th seventh|entering the seventh
+# pdf page 164: "hell she had deserved.⁹" (footnote leaked)
+6.1:14|she had deserved.' Our|she had deserved. Our
+# pdf page 165: "in our bodies.¹⁰. He" (footnote 10, then a stray printer's full stop; footnote dropped)
+6.1:15|in our bodies.' He|in our bodies. He
+# pdf page 166: "make our confessors under-stand the case" (word doubled in the text)
+6.1:18|confessors understand understand the case|confessors understand the case
+# pdf page 166: "tempest of trouble.¹⁴" (footnote leaked)
+6.1:18|tempest of trouble.'|tempest of trouble.
+# pdf page 167: "incapable of acting.¹⁵" (footnote leaked)
+6.1:19|incapable of acting.'|incapable of acting.
+# pdf page 167: "for any earthly thing¹⁷—yet so hidden" (dash lost)
+6.1:21|earthly thing yet so|earthly thing—yet so
+# pdf page 169: "accompanied by many other sufferings, some of which I will mention:" (pencil underline confused the OCR)
+6.1:27|accompanied 5yjnalTy~ther sufferings, of er mention:|accompanied by many other sufferings, some of which I will mention:
+# pdf page 170: summary "IN THEM AL-|THOUGH" (line-end hyphen kept in the note)
+6.2:0|them al- though|them although
+# pdf page 170: "before described.¹ In" (footnote leaked)
+6.2:2|before described.' In|before described. In
+# pdf pages 170-171: footnote 1 ("Mansion iv. ch. i. Life, ch. xxix. 10-15. Rel. ch. viii. 15.") leaked into the text between "His" and "Majesty" (see STRUCT: the "\n" there must go too)
+6.2:2|Mansion iv. ch. i. Life, ch. xxix. 10-15.' c- viii. 15. Majesty arouses|Majesty arouses
+# pdf page 172: "dare not stir.⁵" (footnote leaked)
+6.2:4|dare not stir.'|dare not stir.
+# pdf page 172: printed "Thy secrects and how" (printer's typo with the ct ligature; no comma)
+6.2:5|Thy secrets, and how|Thy secrects and how
+# pdf page 175: "contrary from|those who" (stray J)
+6.2:13|from J those|from those
+# pdf page 175: "state of prayer.⁹" (footnote leaked)
+6.2:13|state of prayer.'|state of prayer.
+# pdf page 180: "from the devil,¹ but listen" (footnote leaked)
+6.3:2|from the devil,' but|from the devil, but
+# pdf page 181: "spoke to the Pharisees²|—all the good" (dash lost)
+6.3:5|the Pharisees all the good|the Pharisees—all the good
+# pdf page 181: "strength of their own.³" (full stop)
+6.3:5|strength of their own,|strength of their own.
+# pdf page 186: "from the imagina-tion¹⁴ they" (footnote figure leaked)
+6.3:16|imagination 14 they|imagination they
+# pdf page 186: "comes from Him.¹⁵ This" (footnote leaked)
+6.3:17|comes from Him.' This|comes from Him. This
+# pdf page 187: "when He so chooses, He will inspire"
+6.3:18|He so chooses. He will|He so chooses, He will
+# pdf page 187: "Their powerful after-effects force us"
+6.3:19|after-effed:s force|after-effects force
+# pdf page 188: "divine locutions differ immensely"
+6.3:23|locutions dict& immensely|locutions differ immensely
+# pdf pages 188-189: "understand far|more than" (stray mark)
+6.3:24|understand far / more|understand far more
+# pdf page 191: "experience such|favours." (last word lost)
+6.3:27|may experience such|may experience such favours.
+# pdf page 192: "the King of heaven.¹ Our" (footnote leaked)
+6.4:1|King of heaven.' Our|King of heaven. Our
+# pdf page 194: "her sins are now forgiven,⁵ supposing"
+6.4:3|now forgiven/ supposing|now forgiven, supposing
+# pdf page 195: "what profit do they bring?'⁶"
+6.4:6|do they bring.?'|do they bring?'
+# pdf page 195: "comprehend them?' I, too, do not understand this" (the "I," is lost; see STRUCT for the misplaced section break)
+6.4:7|too, do not understand|I, too, do not understand
+# pdf page 195: "as did Jacob when he saw the ladder.⁷ Doubtless" (footnote leaked)
+6.4:7|saw the ladder.' Doubtless|saw the ladder. Doubtless
+# pdf page 196: section 7 begins "7. Neither was Moses" (the section number leaked into the text; see STRUCT)
+6.4:7|7. Neither was Moses|Neither was Moses
+# pdf page 196: "praise Him fervently for allowing"
+6.4:7|Him ferventlyfor allowing|Him fervently for allowing
+# pdf page 196: "museum)—belonging to a king or a great nobleman" (words lost)
+6.4:8|belonging king great nobleman|belonging to a king or a great nobleman
+# pdf page 197: "since God resides in them, He must own"
+6.4:10|resides in them. He must|resides in them, He must
+# pdf page 198: "the prayer of quiet.¹⁰" (footnote leaked)
+6.4:12|prayer of quiet.'|prayer of quiet.
+# pdf page 198: "If we hope to enjoy" (a raised speck of ink after "we", not a full stop; see UNSURE)
+6.4:14|If we. hope|If we hope
+# pdf page 200: "no breath-ing can be detected.¹⁵ This" (footnote leaked)
+6.4:17|can be detected.' This|can be detected. This
+# pdf page 200: "leaves the will so in-ebriated,¹⁷" (line-end hyphen doubled the syllable)
+6.4:18|will so in- inebriated,|will so inebriated,
+# pdf page 201: "if she wished to be despised"
+6.4:20|she wished be despised|she wished to be despised
+# pdf page 202: "I do not call them 'false' because people"
+6.4:22|call them false 'because|call them 'false' because
+# pdf page 203: "There is another form of rapture"
+6.5:1|is anotherform of|is another form of
+# pdf page 203: "I call it the 'flight of the spirit,'¹ for the soul" (quotes lost)
+6.5:1|call it the flight of the spirit, for|call it the 'flight of the spirit,' for
+# pdf page 204: "Giant to elevate our spirit.³" (footnote leaked)
+6.5:2|elevate our spirit.'|elevate our spirit.
+# pdf page 205: "she who owes much has much to|pay!⁶" (last word lost)
+6.5:4|owes much has much to|owes much has much to pay!
+# pdf page 206: "to His Father.⁷ I learnt" (footnote leaked)
+6.5:6|His Father.' I learnt|His Father. I learnt
+# pdf page 210: "keep them carelessly.¹⁷ These" (footnote leaked)
+6.5:13|them carelessly.' These|them carelessly. These
+# pdf page 210: "the greatest misfortune.¹⁸ But" (footnote leaked)
+6.5:13|greatest misfortune.' But|greatest misfortune. But
+# pdf page 213: "where thou wouldst! Have pity" (a stray speck before "Have", not a dash)
+6.6:3|wouldst! -Have pity|wouldst! Have pity
+# pdf page 213: "might pass through!⁹ Yet spare her not"
+6.6:3|pass through P Yet|pass through! Yet
+# pdf page 214: "when opportunity occurs of acting on them"
+6.6:4|occurs of ailing on them|occurs of acting on them
+# pdf page 215: "the words of St. Martin;¹⁰ should" (footnote leaked)
+6.6:6|of St. Martin;' should|of St. Martin; should
+# pdf page 218: "which is its one desire.¹⁷" (footnote leaked)
+6.6:11|its one desire.'|its one desire.
+# pdf page 218: "to feast with her¹⁸ and to see" (footnote leaked)
+6.6:12|feast with her' and|feast with her and
+# pdf page 218: "that he was the 'herald of the great King.'¹⁹ So felt" (opening quote lost; footnote leaked as ")
+6.6:12|was the herald of the great King."' So|was the 'herald of the great King.' So
+# pdf pages 222-223: "there could be none with whom|God had borne" (stray y)
+6.7:3|with whom y God|with whom God
+# pdf page 225: "who are always inflamed with love," (word lost)
+6.7:8|always inflamed love,|always inflamed with love,
+# pdf page 225: "is not possible for us while in this mortal flesh;" (pencil underline confused the OCR)
+6.7:8|is not possjJbJklorjjj__adlil£-rin this mortal flesh;|is not possible for us while in this mortal flesh;
+# pdf page 227: "As I have told you already and shall do again, His Majesty"
+6.7:10|do again. His Majesty|do again, His Majesty
+# pdf pages 227-228: "must ask all creatures 'who it was that made them;' as St. Augustine"
+6.7:11|made them; 'as St. Augustine|made them;' as St. Augustine
+# pdf page 229: "dwell on these mysteries nor frequently think about them, especially when these events are being celebrated" (pencil marks confused the OCR)
+6.7:14|mysteries M aJ\J Jio frequently|mysteries nor frequently
+# pdf page 229: "dwell on these mysteries nor frequently think about them, especially when these events are being celebrated" (pencil marks confused the OCR)
+6.7:14|especially when -j-- <'bgp events|especially when these events
+# pdf page 229: "Such a soul comprehends these mysteries, which" (word lost)
+6.7:14|soul comprehends mysteries,|soul comprehends these mysteries,
+# pdf page 230: "capable of enjoying the great graces contained in the mysteries of Jesus Christ, our only Good, which no one, however spiritual he may be, can persuade" (words lost under a pencil underline)
+6.7:15|enjoying the in the mysteries of Jesus Christ, our only which no one, however spiritual he may be. can persuade|enjoying the great graces contained in the mysteries of Jesus Christ, our only Good, which no one, however spiritual he may be, can persuade
+# pdf page 230: nothing follows "contemplating." (margin pencil marks leaked as "v/ \"; see STRUCT for the "\n" before them)
+6.7:15|v/ \|
+# pdf page 232: "go from them.¹⁵ This I cannot admit" (footnote leaked)
+6.7:17|from them.' This|from them. This
+# pdf page 232: "The mistake I formerly made¹⁶ did not lead" (footnote leaked; "not")
+6.7:18|formerly made' did pot lead|formerly made did not lead
+# pdf page 232: "ever flying about and finding no place for rest"
+6.7:18|about and g no place|about and finding no place
+# pdf page 232: "Thus I lost much time and did not advance"
+6.7:18|I lost time ¯did not|I lost much time and did not
+# pdf pages 232-233: "the advice of a servant|of God" (stray marks)
+6.7:19|a servant --j of God|a servant of God
+# pdf page 234: "in no way expecting such a favour"
+6.8:2|no way expelling such|no way expecting such
+# pdf page 234: "nor of the soul.¹ This" (footnote leaked)
+6.8:2|of the soul.' This|of the soul. This
+# pdf page 235: "'It is I, be not afraid'⁴" (closing quote lost; no full stop in print)
+6.8:3|'It is I, be not afraid|'It is I, be not afraid'
+# pdf page 236: "so very intimate⁵ that I knew" (footnote leaked)
+6.8:5|very intimate' that|very intimate that
+# pdf page 237: "the company of some saint,⁷ which"
+6.8:7|some saint/ which|some saint, which
+# pdf page 239: "unites both qualities.¹⁰ Do not" (footnote leaked)
+6.8:10|both qualities.' Do|both qualities. Do
+# pdf page 240: "believed to be her own secret" (no comma; a speck of ink after "be"; see UNSURE)
+6.8:12|to be, her own|to be her own
+# pdf page 241: "He be for ever praised. Amen." (full stop)
+6.8:12|praised. Amen,|praised. Amen.
+# pdf page 241: summary "GOD COM-|MUNICATES" (line-end hyphen kept in the note)
+6.9:0|God com- municates|God communicates
+# pdf page 242: "during His life on earth¹ or after" (footnote leaked)
+6.9:2|life on earth' or after|life on earth or after
+# pdf pages 242-243: footnotes 1-2 ("Life, ch. vii. 11. Ibid. xxix. 4.") leaked between "continue" and "looking" (see STRUCT: the "\n" there must go too)
+6.9:2|Life, ch. vii, 11, IH4 xxix, 4. looking at it|looking at it
+# pdf page 244: "'Go, accursed of my Father?'⁴" (opening quote lost)
+6.9:4|in wrath: Go, accursed|in wrath: 'Go, accursed
+# pdf page 246: "the more severe the assault,¹⁰ the more" (footnote leaked)
+6.9:8|the assault,' the more|the assault, the more
+# pdf page 250: "have little to suffer? No, indeed!" (margin pencil tick leaked as "1./")
+6.9:17|suffer? 1./ No, indeed!|suffer? No, indeed!
+# pdf page 253: "Thus you will not mistake" continues section 1 after a page turn (stray "\" leaked; see STRUCT for the "\n")
+6.10:1|\ Thus you will|Thus you will
+# pdf page 253: "them within Himself.¹ It is of great value" (full stop lost)
+6.10:2|within Himself It is|within Himself. It is
+# pdf page 254: "remember that this edifice is God Himself" (stray 1)
+6.10:3|remember that 1 this edifice|remember that this edifice
+# pdf page 254: "Can the sinner with-draw from it in order" (lower-case it)
+6.10:3|withdraw from It in order|withdraw from it in order
+# pdf page 255: "the psalm: 'Every man is a liar,'²" (opening quote lost)
+6.10:5|psalm: Every man|psalm: 'Every man
+# pdf page 255: "his question: 'What is truth?'³" (opening quote lost)
+6.10:5|question: What is truth?'|question: 'What is truth?'
+# pdf page 258: "a blow as from a fiery dart.¹ I do not" (footnote leaked)
+6.11:2|fiery dart.' I do|fiery dart. I do
+# pdf page 262: "realize how acute are spiritual pangs and how different from physical pain. Our Lord" (under a pencil underline)
+6.11:7|realize ha_ acute are spiritual pangs and how different physical pain Our Lord|realize how acute are spiritual pangs and how different from physical pain. Our Lord
+# pdf pages 263-264: "terrified at the thought," ... "until God brings it comfort.⁹ This He usually does" (footnote 9 leaked; the mark after "He" is a speck)
+6.11:9|it comfort.' This He' usually|it comfort. This He usually
+# pdf page 263: footnotes 7 (end), 8, 9 and 10 (start) leaked after "as long as He wills." (three lines of the verse; see STRUCT for the two "\n")
+6.11:9|He wills. Fuente, /.c. vol. v. 143, note 1. (Euvres, ii. 231. (Poem 36, English version.) There is a slight difference in the two relations of this occurrence. In Re/. iv. St. Teresa seems to imply that it happened on Easter Sunday evening, but here she says distinctly: 'Pascua de Resurreccion, el postrer dia,' that is, on Easter Tuesday, April 5 7 1, at Salamanca. Compare the words 'Que muero porque no muero' in the Glosa of St. Teresa. Way of Perf. ch. xlii. 2. Castle, M. vii. ch. iii. 14.|He wills.
+# pdf page 263: footnotes 7 (end), 8, 9 and 10 (start) leaked after "as long as He wills." (three lines of the verse; see STRUCT for the two "\n")
+6.11:9|Way Perf. ch. xix. 10. Excl. vi.; xii. 2.; xiv.|
+# pdf page 263: footnotes 7 (end), 8, 9 and 10 (start) leaked after "as long as He wills." (three lines of the verse; see STRUCT for the two "\n")
+6.11:9|See the two versions of the poems written by the Saint on her recovery from the trance into which she was thrown, beginning 'Vivir sin vivir in me' and the poem, 'Cuan triste es, Dios mio (Poems 2, 3, and 4, English version). See also St. Teresa's poem, 'Ya toda me|
+# pdf page 265: "of Zebedee: 'Can you drink the chalice that I shall drink?'¹³ I believe" (opening quote lost; footnote leaked as ")
+6.11:12|Zebedee: Can you drink|Zebedee: 'Can you drink
+# pdf page 265: "of Zebedee: 'Can you drink the chalice that I shall drink?'¹³ I believe" (opening quote lost; footnote leaked as ")
+6.11:12|I shall drink?"' I believe|I shall drink?' I believe
+# pdf page 266: "His mercies and His greatness?¹ It is impossible" (no quotes; footnote leaked)
+7.1:1|His 'greatness.?' It is|His greatness? It is
+# pdf page 267: "my object is to reveal His mercies for the praise and glory of His name. I hope He will grant this favour, if not for my own sake" (pencil marks confused the OCR)
+7.1:1|my Weft is to reveal mercies for the praise and lory""oMIis~name. I hope He will grant this g favour, o for my own sake|my object is to reveal His mercies for the praise and glory of His name. I hope He will grant this favour, if not for my own sake
+# pdf page 267: "for you to put no obstacle in the way of the Spiritual Marriage of the Bridegroom with your soul which brings"
+7.1:1|for you to 2utnp_obstack-iiL the-way~-0f th-Spi Marriage of the Bridegroom with your, soul which|for you to put no obstacle in the way of the Spiritual Marriage of the Bridegroom with your soul which
+# pdf page 267: "speak-ing on such a subject so far beyond anything I deserve to understand" (words lost under a pencil underline)
+7.1:2|on such subject far beyond anything I deserve -understand.|on such a subject so far beyond anything I deserve to understand.
+# pdf page 267: "let all the world revile me." (full stop)
+7.1:2|revile me, Besides|revile me. Besides
+# pdf page 268: "brings her into this His mansion or presence chamber. This is the seventh Mansion" (words lost under a pencil underline)
+7.1:3|into this His i the His er seventh Mansion|into this His mansion or presence chamber. This is the seventh Mansion
+# pdf page 268: "of the first Mansion.³ A certain" (footnote leaked)
+7.1:4|first Mansion.' A certain|first Mansion. A certain
+# pdf page 269: "these divine nuptials, He brings"
+7.1:7|divine nuptials. He brings|divine nuptials, He brings
+# pdf page 269: "superior part was affected"
+7.1:7|part was afFected and|part was affected and
+# pdf page 270: margin pencil marks leaked as "/" and "v" between "called to" and "enter" (see STRUCT for the two "\n")
+7.1:7|v enter its own centre|enter its own centre
+# pdf page 270: margin pencil marks leaked as "/" and "v" between "called to" and "enter" (see STRUCT for the two "\n")
+7.1:7|/|
+# pdf page 270: "thus preventing its knowing whence" (stray J)
+7.1:8|preventing its J knowing|preventing its knowing
+# pdf page 271: "power, and know-|ledge and are one God" (line-end hyphen; a pencil mark before "ledge")
+7.1:9|and know- 'edge and are|and knowledge and are
+# pdf page 272: "'Could she not bring back the light and see them again?'⁹ This is not in her power;" (closing quote lost; stray "vi.")
+7.1:13|see them again? This is not in her vi. power;|see them again?' This is not in her power;
+# pdf page 268: "it is fact and no fancy" (as printed) / page 274: "they seem to act in a different manner"
+7.1:15|seem to afl in|seem to act in
+# pdf page 274: "The first time God bestows this grace, He, by an imaginary vision"
+7.2:1|bestows this grace. He, by|bestows this grace, He, by
+# pdf page 275: "after His resurrection.¹ He told her" (footnote leaked)
+7.2:1|His resurrection.' He told|His resurrection. He told
+# pdf page 275: "I have told you³ that though" (footnote leaked)
+7.2:2|I have told you' that|I have told you that
+# pdf page 276: "joined in wedlock and will never separate" (no comma)
+7.2:3|in wedlock, and will|in wedlock and will
+# pdf page 276: "remains without His|company." (last word lost)
+7.2:4|remains without His|remains without His company.
+# pdf page 277: "'To me, to live is Christ and to die is gain.'⁷ This" (closing quote lost)
+7.2:6|to die is gain. This, I think|to die is gain.' This, I think
+# pdf page 278: "such as: 'O Life of my life" (opening quote lost)
+7.2:7|such as: O Life|such as: 'O Life
+# pdf page 279: "the glorious Magdalen to 'go in peace.'¹⁰ Our Lord's words act within us,¹¹ and" (quotes lost)
+7.2:9|Magdalen to go in peace. Our Lord's words a5l within us|Magdalen to 'go in peace.' Our Lord's words act within us
+# pdf page 279: "believe in Me';¹³ and He declared: 'I am in them.'¹⁴" (footnote leaked; "'I" lost)
+7.2:10|in Me';' and He declared: am in them.|in Me'; and He declared: 'I am in them.'
+# pdf page 280: "our image is engraved.¹⁵" (footnote leaked)
+7.2:11|is engraved.'|is engraved.
+# pdf page 281: "This 'centre of the soul' or 'spirit' is" (opening quote lost)
+7.2:14|This centre of the soul' or|This 'centre of the soul' or
+# pdf page 283: "now Christ lives in her.¹ Let us" (footnote leaked)
+7.3:1|lives in her.' Let|lives in her. Let
+# pdf page 283: "Let us see the difference between"
+7.3:1|see the difFerence between|see the difference between
+# pdf page 283: "and He would care for hers.'³" (closing quote lost; stray mark)
+7.3:1|would care for hers. /|would care for hers.'
+# pdf page 285: "helping, in any way, Him Who was crucified"
+7.3:5|in any way. Him Who|in any way, Him Who
+# pdf page 286: "nor is there reason to believe the soul itself has any share in it"
+7.3:7|itself has an) share|itself has any share
+# pdf page 286: "whoever has been in this state must have noticed it"
+7.3:7|must have notice it|must have noticed it
+# pdf page 287: "'Lord, what wilt Thou have me to do?'⁸ Jesus" (closing quote lost)
+7.3:8|have me to do? Jesus|have me to do?' Jesus
+# pdf page 287: "as I said,¹⁰ the dryness" (footnote leaked)
+7.3:8|as I said,' the dryness|as I said, the dryness
+# pdf page 287: "where the soul is nearly always calm" (margin pencil arrow leaked as "~>")
+7.3:8|soul is ~>nearly always calm|soul is nearly always calm
+# pdf page 289: "to receive that 'kiss of His mouth' for which the bride asked" (words lost under a pencil line)
+7.3:12|receive that of His mouth' or which|receive that 'kiss of His mouth' for which
+# pdf page 289: "the tabernacles of God¹⁴: here the dove" (colon lost)
+7.3:12|tabernacles of God here the dove|tabernacles of God: here the dove
+# pdf page 292: "Solomon, seemed the special favourites of God¹ and conversed" (footnote leaked)
+7.4:4|favourites of God' and|favourites of God and
+# pdf pages 292-293: "for: 'Blessed is the man who feareth the Lord,' as David said." (opening quote lost)
+7.4:5|for: Blessed is|for: 'Blessed is
+# pdf page 295: "making acts of the virtues"
+7.4:10|making act of the|making acts of the
+# pdf page 295: "with profit to itself, When the soul" (printed with a comma; kept as printed)
+7.4:10|profit to itself. When|profit to itself, When
+# pdf page 296: "given Him their freedom, He can sell"
+7.4:12|their freedom. He can|their freedom, He can
+# pdf page 296: "unless you acquire the virtues and practise them, you will always be dwarfs; and please God no worse" (pencil underline confused the OCR)
+7.4:13|unless you acquire t e you will alwaysFdwarfs;ahdr please God|unless you acquire the virtues and practise them, you will always be dwarfs; and please God
+# pdf page 298: "for the honour of God,¹⁰ and the desires" (footnote leaked)
+7.4:16|honour of God,' and|honour of God, and
+# pdf page 298: "strive for—to offer our petitions" (dash misread)
+7.4:17|strive for—Äo offer|strive for—to offer
+# pdf page 300: "witnessing the crucifixion.¹⁶ Then" (footnote leaked)
+7.4:20|the crucifixion.' Then|the crucifixion. Then
+# pdf page 300: "speak of it again.¹⁸ I told" (footnote leaked)
+7.4:21|of it again.' I told|of it again. I told
+# pdf page 301: "they are very good already?' What business"
+7.4:22|very good already? 'What business|very good already?' What business
+# pdf page 301: "When we do all we can, His Majesty"
+7.4:23|all we can. His Majesty|all we can, His Majesty
+# pdf page 43: one paragraph ("just as in heaven there are many mansions"); the footnotes stood between
+1.1:2|just as in\n\nheaven there|just as in heaven there
+# pdf page 66: one paragraph ("its joys which they picture as unending")
+2.1:7|its joys\nwhich they picture|its joys which they picture
+# pdf pages 76-77: one paragraph over the page turn
+3.1:5|sins and evil\ncharacter have|sins and evil character have
+# pdf pages 79-80: one paragraph ("a venial sin advertently)"); a stray mark "T" after it
+3.1:10|a venial sin\nadvertently)|a venial sin advertently)
+3.1:10|and ourselves.\nT|and ourselves.
+# pdf page 132: "I was struck by the words of the Bride"
+5.1:10|struck by ¦:he words|struck by the words
+# pdf page 225: the first paragraph of the section is set as one paragraph; the OCR broke it at each line end (pencil marks in the margin)
+6.7:8|whose lives greatly\nbenefits and|whose lives greatly benefits and
+6.7:8|cannot think what\nsuch persons|cannot think what such persons
+6.7:8|for to withdraw\nthe thoughts|for to withdraw the thoughts
+6.7:8|things like the\nangelic spirits|things like the angelic spirits
+6.7:8|inflamed with love,\nis not|inflamed with love, is not
+6.7:8|this mortal flesh;\nwe need|this mortal flesh; we need
+6.7:8|and to imitate\nthose who,|and to imitate those who,
+6.7:8|ourselves, performed such\nheroic deeds|ourselves, performed such heroic deeds
+6.7:8|less should we\nwilfully endeavour|less should we wilfully endeavour
+6.7:8|thinking of our\nonly good|thinking of our only good
+6.7:8|most sacred Humanity\nof our|most sacred Humanity of our
+6.7:8|cannot believe that\nany one|cannot believe that any one
+6.7:8|they misunderstand their\nown minds|they misunderstand their own minds
+# pdf pages 195-196: the paragraph "I, too, do not understand this ... recalling it exactly." ends section 6; section 7 opens at its printed number, "Neither was Moses"
+6.4:6|do not comprehend them?'|do not comprehend them?'\nI, too, do not understand this, but I know that certain truths of the greatness of God remain so impressed on the spirit by this favour that, did not faith teach Who He is and that it is bound to believe He is God, the soul would henceforth worship Him as such, as did Jacob when he saw the ladder. Doubtless the Patriarch learnt other secrets he was unable to reveal, for unless he had received more interior light he could never have discovered such sublime mysteries merely by watching angels ascending and descending the steps. I am not certain whether this quotation is correct; although I have heard the passage, I cannot feel sure of recalling it exactly.
+6.4:7|I, too, do not understand this, but I know that certain truths of the greatness of God remain so impressed on the spirit by this favour that, did not faith teach Who He is and that it is bound to believe He is God, the soul would henceforth worship Him as such, as did Jacob when he saw the ladder. Doubtless the Patriarch learnt other secrets he was unable to reveal, for unless he had received more interior light he could never have discovered such sublime mysteries merely by watching angels ascending and descending the steps. I am not certain whether this quotation is correct; although I have heard the passage, I cannot feel sure of recalling it exactly.\nNeither was Moses|Neither was Moses
+# pdf page 172: one paragraph over the line ("His Majesty arouses it")
+6.2:2|His\nMajesty arouses|His Majesty arouses
+# pdf page 237: one paragraph ("to continue looking at it")
+6.9:2|to continue\nlooking at it|to continue looking at it
+# pdf page 269: one paragraph ("called to enter its own centre")
+7.1:7|called to\n\nenter its own|called to enter its own
+# pdf page 253: "Thus you will not mistake" continues the paragraph over the page turn
+6.10:1|they produce.\nThus you will|they produce. Thus you will
+# pdf page 289: the number "I" of the next section ("11.") is not text
+7.3:9|with astonishment.\nI|with astonishment.
+# summaries are printed in capitals: pronouns of God and the names in them capitalised as in the text
+6.7:0|Christ and his sacred passion|Christ and His sacred Passion
+6.7:0|glorious mother of God|glorious Mother of God
+6.11:0|of seeing him as|of seeing Him as
+6.6:0|make it praise him fervently|make it praise Him fervently
+`;
+// END IC_READ
+
+// BEGIN DN_SPLITS
+const DN_SPLITS = String.raw`
+`;
+// END DN_SPLITS
+
+// BEGIN DN_READ
+const DN_READ = String.raw`
+# pdf page 28: stanza I line 1 ends with a comma
+s.1:1|In a dark night.|In a dark night,
+# pdf page 29: stanza IV line 3 ends with a comma
+s.1:4|waiting for me.|waiting for me,
+# pdf page 29: stanza V line 4 ends with a comma
+s.1:5|The lover with His beloved.|The lover with His beloved,
+# pdf page 29: stanza VIII line 3 ends with a comma
+s.1:8|Lost to all things and myself.|Lost to all things and myself,
+# pdf page 30: footnote figure 1 after "Gospel," leaked as I
+s.2:1|Gospel, I 'How|Gospel, 'How
+# pdf page 31: footnote figure 1 after "explain" leaked as I
+s.2:1|hereinafter explain I—which|hereinafter explain—which
+# pdf page 32: "this dark night." lower case, with full stop
+1.1:1|of this DARK night|of this dark night.
+# pdf page 37: "divers ceremonies ; sometimes"
+1.2:3|divers ceremonies sometimes|divers ceremonies; sometimes
+# pdf page 40: "hearts' blood" (two words)
+1.2:11|hearts'blood|hearts' blood
+# pdf page 42: the image shows "devotion ;"
+1.3:2|devotion which|devotion; which
+# pdf page 43 (top): "spiritual or temporal ;¹ because"
+1.3:4|or temporal because|or temporal; because
+# pdf page 44: chapter heading reads "...the third sin, which is luxury, spiritually understood."
+1.4:0|the third sin, which is|the third sin, which is luxury, spiritually understood.
+# pdf page 44: footnote figure 2 after "disturbances"
+1.4:2|disturbances 2 of|disturbances of
+# pdf page 45: footnote figure 1 after "constitutions"
+1.4:3|constitutions I—from|constitutions—from
+# pdf page 45: "passively ;³ this happens" (no quote mark; figure 3 is a footnote)
+1.4:3|passively 'this happens|passively; this happens
+# pdf page 46: "own manner.¹ But" (footnote figure, no closing quote)
+1.4:3|own manner.' But|own manner. But
+# pdf page 46: "each in its own way ; for, as the philosopher"
+1.4:3|own way for, as|own way; for, as
+# pdf page 47: "This is not all ; for he"
+1.4:6|not all for he|not all; for he
+# pdf page 49: footnote figure 1 after "usually"
+1.4:8|usually I by|usually by
+# pdf page 50: "is spirit :'¹ that love"
+1.4:10|is spirit ' that love|is spirit:' that love
+# pdf page 50: "matter of anger ; for when"
+1.5:1|anger for when|anger; for when
+# pdf page 50: print typo "natually" (brief: printed so)
+1.5:1|they naturally become|they natually become
+# pdf page 50: "in all they do ; trifles"
+1.5:1|they do trifles|they do; trifles
+# pdf page 53: "without rule or advice ; they try"
+1.6:2|or advice they try|or advice; they try
+# pdf page 58: "it 'rejoiceth with the truth.'² If"
+1.7:1|says, it rejoiceth with the truth. If|says, it 'rejoiceth with the truth.' If
+# pdf page 59: "gospel ; 'He that shall lose his life for My sake, shall find it.'¹ That"
+1.7:3|gospel; He that shall|gospel; 'He that shall
+# pdf page 59: the image shows the reading in the row (see the neighbouring row)
+1.7:3|shall find it. That is|shall find it.' That is
+# pdf page 60: heading "...first stanza. 'Beginning of the explanation of the dark night.'"
+1.8:0|stanza. Beginning|stanza. 'Beginning
+# pdf page 61: "many treatises —that I may pass on"
+1.8:2|treatises that I may|treatises—that I may
+# pdf page 61: "as I have said before.³ Meanwhile" (footnote figure, no quote)
+1.8:3|said before.' Meanwhile|said before. Meanwhile
+# pdf page 62 (top): "I said before,¹ in ways" (footnote figure, no quote)
+1.8:3|said before,'in ways|said before, in ways
+# pdf page 62: "written, 'Behold, ... My name.'²"
+1.8:3|written, Behold, I have|written, 'Behold, I have
+# pdf page 62: the image shows the reading in the row (see the neighbouring row)
+1.8:3|not denied My name.|not denied My name.'
+# pdf page 64-65: "that this / dryness" (J is a stray mark)
+1.9:2|this J dryness|this dryness
+# pdf page 67: "and the garlic.'² Our"
+1.9:6|garlic' Our|garlic.' Our
+# pdf page 68: the image shows "work,—'for ... labour,'—to"
+1.9:8|exterior work, for the|exterior work,—'for the
+# pdf page 68: the image shows the reading in the row (see the neighbouring row)
+1.9:8|they labour, to be|they labour,'—to be
+# pdf page 68: "'Turn away thine eyes from me, for they have made me flee away.'²"
+1.9:9|matter: Turn away|matter: 'Turn away
+# pdf page 68: the image shows the reading in the row (see the neighbouring row)
+1.9:9|flee away. For this|flee away.' For this
+# pdf page 71: "lost on this road ; thinking"
+1.10:1|this road thinking|this road; thinking
+# pdf page 72 (top): "when they cannot do this" (no bracket)
+1.10:1|when they ( cannot|when they cannot
+# pdf page 72: "nothing. This they do not" (no quote mark; "I his" is a misread of "This")
+1.10:1|'I his they do not|This they do not
+# pdf page 72: "being at work.¹" (footnote figure, no closing quote)
+1.10:1|not being at work.'|not being at work.
+# pdf page 75: "'Still,¹ I do not mean" (figure 1 is a footnote)
+1.10:8|'Still,'I do not|'Still, I do not
+# pdf page 76: "of himself, 'My heart is inflamed, ... and knew not.'²"
+1.11:1|himself, My heart|himself, 'My heart
+# pdf page 76: "knew not.' That is, 'my heart hath been inflamed' in the love of contemplation ; 'my reins,' that is"
+1.11:1|and knew not. That is, 'my heart hath been inflamed 'in the love of contemplation my reins,'that is|and knew not.' That is, 'my heart hath been inflamed' in the love of contemplation; 'my reins,' that is
+# pdf page 76: "of them, and 'I am brought to nothing, and I knew not.'"
+1.11:1|them, and I am brought|them, and 'I am brought
+# pdf page 77: "said, 'My soul hath thirsted after God, the living.'¹ It is"
+1.11:2|said, My soul hath|said, 'My soul hath
+# pdf page 77: the image shows the reading in the row (see the neighbouring row)
+1.11:2|the living. I It is|the living.' It is
+# pdf page 77: "noted that ² this thirst" (footnote figure, no dash)
+1.11:2|noted that - this|noted that this
+# pdf page 77: line heading "O happy lot !" (one mark)
+1.11:3|O happy lot!!|O happy lot!
+# pdf page 78: "therefore it sings—'O happy lot!'"
+1.11:4|sings—'O happy lot!|sings—'O happy lot!'
+# pdf page 78: section 5 begins "It is necessary" (number 5, no quote mark; see STRUCT)
+1.11:4|'5. It is necessary|It is necessary
+# pdf page 79: "find it!'¹ are words of our Lord."
+1.11:7|find it! - are|find it!' are
+# pdf page 79: "dark, and terrible—for there is no comparison"
+1.11:8|terrible for there|terrible—for there
+# pdf page 80: "swaddling clothes ; when He takes"
+1.12:1|clothes when He takes|clothes; when He takes
+# pdf page 80: "crust to eat ; when it begins"
+1.12:1|crust to eat when|crust to eat; when
+# pdf page 81: footnote figure 1 after "saying,"
+1.12:2|saying, I 'Now|saying, 'Now
+# pdf page 83: footnote figure 1 after "feet.'"
+1.12:6|feet.' I This|feet.' This
+# pdf page 83: the image shows "revealing to him 'the deep mysteries of His wisdom,'" then footnote 7
+1.12:7|him the deep mysteries of His wisdom, as|him 'the deep mysteries of His wisdom,' as
+# pdf page 84: "sensual appetite ; the fulfilment"
+1.12:8|appetite the fulfilment|appetite; the fulfilment
+# pdf page 84: "ness.'¹ God enlightens" (figure 1 is a footnote; see STRUCT for the line break)
+1.12:8|'l God enlightens|God enlightens
+# pdf page 84: "emptied and cleansed —for such it must be"
+1.12:8|cleansed for such|cleansed—for such
+# pdf page 84: "saying, 'Whom shall he teach ... from the breasts.'³"
+1.12:9|saying, Whom shall|saying, 'Whom shall
+# pdf page 84: the image shows the reading in the row (see the neighbouring row)
+1.12:9|from the breasts. The temper|from the breasts.' The temper
+# pdf page 85: "God: 'In a desert land, ... Thy strength and Thy glory.'³"
+1.12:10|God: In a desert|God: 'In a desert
+# pdf page 85: the image shows the reading in the row (see the neighbouring row)
+1.12:10|Thy glory. The Psalmist|Thy glory.' The Psalmist
+# pdf page 86: "his im agination" is one word (gap in the type)
+1.12:11|his im imagination|his imagination
+# pdf page 87: "saying, 'I was dumb, ... my sorrow was renewed.'¹"
+1.12:13|saying, I was dumb|saying, 'I was dumb
+# pdf page 87: the image shows the reading in the row (see the neighbouring row)
+1.12:13|was renewed. All|was renewed.' All
+# pdf page 87: "could not speak of it ; he was silent"
+1.12:13|speak of it he was|speak of it; he was
+# pdf page 89: "this arid and dark night"
+1.13:4|this and and dark|this arid and dark
+# pdf page 89: "seem to be destroyed ; for as the breast"
+1.13:4|destroyed for as|destroyed; for as
+# pdf page 89-90: "dries up and / withers" ("Ch. vi." is a footnote, "J" a stray mark; see STRUCT for the line break)
+1.13:4|up and Ch. vi.|up and
+# pdf page 90: the image shows the reading in the row (see the neighbouring row)
+1.13:4|J withers|withers
+# pdf page 91: "'My soul,' he saith, 'refuses to be comforted ; ... my spirit fainted.' He adds forthwith : 'I meditated ... I swept my spirit'² clean of all affections."
+1.13:7|night. My soul,'he saith, refuses|night. 'My soul,' he saith, 'refuses
+# pdf page 91: the image shows the reading in the row (see the neighbouring row)
+1.13:7|spirit fainted. He adds forthwith I meditated|spirit fainted.' He adds forthwith: 'I meditated
+# pdf page 91: the image shows the reading in the row (see the neighbouring row)
+1.13:7|my spirit - clean|my spirit' clean
+# pdf page 92-93: "the world, and the / flesh ; for when" (66 is the page number)
+1.13:11|flesh 66 for when|flesh; for when
+# pdf page 93: "from time to time, His own sweetness"
+1.13:12|to time. His own|to time, His own
+# pdf page 93: "written : 'a sacrifice to God is an afflicted spirit.'³"
+1.13:13|written: a sacrifice|written: 'a sacrifice
+# pdf page 93: the image shows the reading in the row (see the neighbouring row)
+1.13:13|afflicted spirit.|afflicted spirit.'
+# pdf page 93-94: "'Oh, happy lot, forth unobserved I went.'"
+1.13:14|'of happy lot|'Oh, happy lot
+# pdf page 94: "§ 11." and "Ch. ix. 8." are the footnotes; not text (see STRUCT for the line break)
+1.13:15|IS § II. Ch. ix.|
+# pdf page 96: "by the prophet 'the spirit of giddiness,'" then footnote 1
+1.14:4|prophet the spirit of giddiness, is|prophet 'the spirit of giddiness,' is
+# pdf page 97: "'that hath not been tried ? . . . he that hath no experience"
+1.14:5|been tried he that hath no|been tried? ... he that hath no
+# pdf page 97: "knoweth little . . . he that hath not been tried"
+1.14:5|knoweth little... he|knoweth little ... he
+# pdf page 97: "what manner of things doth he know ?' Jeremias"
+1.14:5|doth he know Jeremias|doth he know?' Jeremias
+# pdf page 98: "nor clearly out of it ; for though"
+1.14:7|out of it for though|out of it; for though
+# pdf page 98: "ways of the world." (full stop)
+1.14:7|ways of the world,|ways of the world.
+# pdf page 98: "explanation of the second night."
+1.14:8|the second night|the second night.
+# pdf page 99: the image shows "reflections ; it now rises"
+2.1:1|spiritual reflections it now|spiritual reflections; it now
+# pdf page 101: the image shows "written : 'the corruptible body . . . presseth down the mind.' [2] .Hence" (the dot before Hence is a stray mark)
+2.1:3|written: the corruptible body... presseth down the mind. - Hence|written: 'the corruptible body... presseth down the mind.' Hence
+# pdf page 104: the image shows "road of spirituality" (a speck between road and of)
+2.2:4|road.of spirituality|road of spirituality
+# pdf page 107: the image shows "as a child ; ' [1] because"
+2.3:3|as a child ' because|as a child;' because
+# pdf page 107: the image shows "according to God ; ' [3] and again"
+2.3:3|according to God ' and|according to God;' and
+# pdf page 108: the stanza lines read "O, happy lot !" (as on p31)
+2.4:1|O, happy lot I|O, happy lot!
+# pdf page 108: the image shows "in all my powers, the understanding in darkness, the will under constraint, the memory" (commas at line ends)
+2.4:1|all my powers the understanding|all my powers, the understanding
+# pdf page 108: as above
+2.4:1|under constraint the memory|under constraint, the memory
+# pdf page 109: the image shows "appetites,[1] and affections" (footnote figure)
+2.4:2|appetites, I and affections|appetites, and affections
+# pdf page 110: the image shows "mystical theology,[1] whereby"
+2.5:1|mystical theology whereby|mystical theology, whereby
+# pdf page 111-112: the image shows "a ray of darkness,[1] that is, for the unenlightened"
+2.5:4|ray of darkness that is|ray of darkness, that is
+# pdf page 112: the image shows "David also said : 'Cloud and darkness are round about Him ; ' [2] not"
+2.5:4|David also said Cloud and darkness are round about Him; not|David also said: 'Cloud and darkness are round about Him;' not
+# pdf page 113: the image shows "burdensome to myself ? ' [1] The soul"
+2.5:6|burdensome to myself? ' The|burdensome to myself?' The
+# pdf page 114: the image shows "hath touched me.' [5] Wonderful"
+2.5:9|hath touched me. Wonderful|hath touched me.' Wonderful
+# pdf page 116: the image shows "have compassed me . . . the sorrows of hell"
+2.6:1|compassed me the sorrows of hell|compassed me... the sorrows of hell
+# pdf page 118: the image shows "for its comfort ; [1] it sees"
+2.6:5|for its comfort it sees|for its comfort; it sees
+# pdf page 119: the image shows "dry away.' [1] This describes" (footnote figure)
+2.6:8|dry away.' I This|dry away.' This
+# pdf page 119: the image shows "Then the prophet" (a speck between; no full stop by sense)
+2.6:8|Then. the prophet|Then the prophet
+# pdf page 119: the image shows "saying : 'Set it also"
+2.6:8|saying: Set it also|saying: 'Set it also
+# pdf page 119: the image shows "Wisdom, 'as gold in the furnace He hath proved them' [3] feels"
+2.6:9|of Wisdom, as gold in the furnace He hath proved them 'feels|of Wisdom, 'as gold in the furnace He hath proved them' feels
+# pdf page 119: the image shows "saying of himself : 'Save me,"
+2.6:9|himself: Save me|himself: 'Save me
+# pdf page 122: the image shows "will fall short ; something"
+2.7:2|fall short something|fall short; something
+# pdf page 122: the image shows "saying thus : [3] 'I, the man"
+2.7:3|saying thus: I, the man|saying thus: 'I, the man
+# pdf page 123: the image shows "And I said : Mine end is perished"
+2.7:3|And I said peace; Mine end|And I said: Mine end
+# pdf page 123: the image shows "soul shall languish in me.' [1]"
+2.7:3|languish in me.|languish in me.'
+# pdf page 123: the image shows "into light ; ' [2] so that his light shall be as the darkness ; 'the darkness thereof so also the light thereof,' as David speaks."
+2.7:4|into light; so that|into light;' so that
+# pdf page 123: as above
+2.7:4|light thereof,'as David|light thereof,' as David
+# pdf page 124: the image shows "and 'the heart within' it 'troubled,' it is a very painful"
+2.7:4|made it to dwell in darkness|made it to 'dwell in darkness
+# pdf page 124: as above (the "I" is the footnote figure)
+2.7:4|dead of old,' 'I the spirit|dead of old,' the spirit
+# pdf page 124: as above
+2.7:4|and the heart within 'it troubled,'|and 'the heart within' it 'troubled,'
+# pdf page 125: the image shows "blessings have perished ; and when"
+2.7:7|have perished and when|have perished; and when
+# pdf page 126: the image shows "I shall never be moved.' [1]"
+2.7:7|never be moved..|never be moved.'
+# pdf page 127: the image shows "Experience cannot teach it : the blessings"
+2.7:10|cannot teach it the blessings|cannot teach it: the blessings
+# pdf page 129: the image shows "said, 'Thou hast set a cloud before Thee, that prayer may not pass.' [1] This"
+2.8:1|said, Thou hast set a cloud before Thee, that prayer may not pass. I This|said, 'Thou hast set a cloud before Thee, that prayer may not pass.' This
+# pdf page 129: the image shows "words quoted before [2]—'He hath shut"
+2.8:1|quoted before 'He hath|quoted before—'He hath
+# pdf page 129: the image shows "and ask, He excludeth my prayer.'"
+2.8:1|cry, and ask. He excludeth|cry, and ask, He excludeth
+# pdf page 129: the image shows "speak to God,[5] but, in the words of Jeremias, to put its 'mouth in the dust,' [6] suffering"
+2.8:1|to God,'but, in the words of Jeremias, to put its mouth in the dust, suffering|to God, but, in the words of Jeremias, to put its 'mouth in the dust,' suffering
+# pdf page 130: the image shows "fulfilled : 'I am brought to nothing, and I knew not.' [2] This 'knowing not' extends"
+2.8:3|fulfilled I am brought to nothing, and I knew not. This 'knowing not 'extends|fulfilled: 'I am brought to nothing, and I knew not.' This 'knowing not' extends
+# pdf page 131: the image shows "a visible object ; had it not struck"
+2.8:5|visible object had it|visible object; had it
+# pdf page 133: the image shows "there are no objects"
+2.8:5|there arc no|there are no
+# pdf page 134: the image shows "profundities of God ; ' [1] for it is"
+2.8:7|profundities of God for it is|profundities of God;' for it is
+# pdf page 134: the image shows "her clearness ; ' [2] that is"
+2.8:7|her clearness - that is|her clearness;' that is
+# pdf page 134: the image shows "anything in particular ; to abide"
+2.8:7|in particular to abide|in particular; to abide
+# pdf page 134: the image shows "of the Apostle, 'having nothing and possessing all"
+2.8:7|Apostle, having nothing|Apostle, 'having nothing
+# pdf page 136: the image shows "'the sweetness of all taste,' and 'turned to that every man would,' [1]"
+2.9:2|taste,'and turned to that|taste,' and 'turned to that
+# pdf page 137: the image shows "as it were solid,[1] because"
+2.9:4|as it were solid because|as it were solid, because
+# pdf page 138: the image shows "burning coals [2]—may" (footnote figure)
+2.9:5|burning coals 2—may|burning coals—may
+# pdf page 138: the image shows "S. Paul, 'Eye hath not seen ... for them that love Him,' [4] it is necessary"
+2.9:6|S. Paul, Eye hath|S. Paul, 'Eye hath
+# pdf page 138: as above
+2.9:6|that love Him, it is|that love Him,' it is
+# pdf page 140: the image shows "of Isaias : 'So are we become"
+2.9:9|Isaias: So are we|Isaias: 'So are we
+# pdf page 140: the image shows "have brought forth the spirit ' [1] of salvation." (closing quote set after "spirit" in the print; kept as printed)
+2.9:9|forth the spirit of salvation. Moreover|forth the spirit' of salvation. Moreover
+# pdf page 140: the image shows "'pass all understanding,' [2] it is necessary" (no dash)
+2.9:9|understanding,' - it is|understanding,' it is
+# pdf page 141: the image shows "namely : 'My soul is repelled"
+2.9:9|namely 'My soul|namely: 'My soul
+# pdf page 141: the image shows "saying, 'I am afflicted ... groaning of my heart.' [2] This roaring"
+2.9:10|saying, I am afflicted|saying, 'I am afflicted
+# pdf page 141: as above
+2.9:10|of my heart. This roaring|of my heart.' This roaring
+# pdf page 141: the image shows "words of Job : 'as overflowing waters so is my roaring.' [4] For"
+2.9:10|words of Job as overflowing waters so is my roaring. For|words of Job: 'as overflowing waters so is my roaring.' For
+# pdf page 142: the image shows "do not sleep.' [1] The mouth"
+2.9:11|sleep.' I The mouth|sleep.' The mouth
+# pdf page 142: the image shows "'My soul fadeth within myself,' saith Job, 'and the days of affliction possess me.[2] So," (no closing quote in the print; kept as printed)
+2.9:12|solid it is. My soul fadeth within myself, saith Job,|solid it is. 'My soul fadeth within myself,' saith Job,
+# pdf page 142: as above
+2.9:12|possess me.' So,|possess me. So,
+# pdf page 143: the image shows "empty and poor,[1] and regard"
+2.9:12|empty and poor and regard|empty and poor, and regard
+# pdf page 143: the image shows "Jeremias, 'I have forgotten good things.'"
+2.9:12|Jeremias, I have forgotten|Jeremias, 'I have forgotten
+# pdf page 146: the image shows "wisdom : 'My soul hath wrestled in it. . . . My belly was troubled in seeking it ; therefore shall I possess a good possession.'"
+2.10:5|wisdom: My soul hath wrestled in it. My belly|wisdom: 'My soul hath wrestled in it.... My belly
+# pdf page 146: as above
+2.10:5|a good possession.|a good possession.'
+# pdf page 148: the image shows "intervals of peace —so much so"
+2.10:10|intervals of peace so much so|intervals of peace—so much so
+# pdf page 151: the image shows "said unto Him, 'I will keep my strength for Thee ; ' [2] that is"
+2.11:4|said unto Him, I will keep my strength for Thee that is|said unto Him, 'I will keep my strength for Thee;' that is
+# pdf page 152: the image shows "namely, 'Thou shalt love ... with thy whole strength.' [1]"
+2.11:5|namely, Thou shalt love|namely, 'Thou shalt love
+# pdf page 152: as above
+2.11:5|thy whole strength.|thy whole strength.'
+# pdf page 152: the image shows "howling and crying.' [2] For the touch" (no dash)
+2.11:6|crying.' - For|crying.' For
+# pdf page 152: the image shows "O how many ways ; ' [3] that is, in desire"
+2.11:6|many ways; 'that is|many ways;' that is
+# pdf page 152: the image shows "reads, 'My soul thirsteth after Thee"
+2.11:6|reads, My soul|reads, 'My soul
+# pdf page 153: the image shows "described by holy Job : 'As a servant desireth" ("anxious love" is a doubled line from the line above)
+2.11:7|holy Job anxious love As a servant|holy Job: 'As a servant
+# pdf page 153: the image shows "I shall say, When shall I arise ?"
+2.11:7|I shall say. When|I shall say, When
+# pdf page 153: the image shows "until darkness.' [1] The soul"
+2.11:7|darkness.' I The soul|darkness.' The soul
+# pdf page 153-154: the image shows "condition : 'My soul hath desired Thee in the night ; ' that is, in misery."
+2.11:8|condition: My soul hath desired Thee in the night 'that is|condition: 'My soul hath desired Thee in the night;' that is
+# pdf page 155: "O God !' 3 for" (quote closes against the !; 3 is a footnote figure)
+2.12:1|O God! ' for|O God!' for
+# pdf page 155: "Jeremias, 'From on high He hath cast a fire in my bones, and hath taught me,' 4 show plainly"
+2.12:2|Jeremias, From on high|Jeremias, 'From on high
+# pdf page 155: as above, closing quote then space before "show"
+2.12:2|taught me,'show|taught me,' show
+# pdf page 155: "fire of love; 'words of our Lord are chaste words, silver examined by fire,' 5 for the dim"
+2.12:2|love; words of our Lord|love; 'words of our Lord
+# pdf page 155: as above
+2.12:2|by fire, 'for the dim|by fire,' for the dim
+# pdf page 156: "the words of the Wise Man, 'He hath enlightened my ignorances.' 1" (I = footnote figure)
+2.12:2|Wise Man, He hath enlightened my ignorances.' I|Wise Man, 'He hath enlightened my ignorances.'
+# pdf page 157: "contemplation is to be granted,1 must receive"
+2.12:4|to be granted must receive|to be granted, must receive
+# pdf page 158: "when he said, 'My heart waxed hot ... a fire shall burn,2 so vehemently that I thought it to be already on fire.'"
+2.12:5|said, My heart waxed|said, 'My heart waxed
+# pdf page 158: closing quote after "already on fire."
+2.12:5|already on fire.|already on fire.'
+# pdf page 160: "By the expression 'burning' we understand"
+2.13:1|'burning 'we|'burning' we
+# pdf page 160: "night of contemplation; 1 for occasionally"
+2.13:1|contemplation for occasionally|contemplation; for occasionally
+# pdf page 160: "the soul receives light—'light shineth in darkness' 2—the mystical inflowing"
+2.13:1|receives light light shineth in darkness—the mystical|receives light—'light shineth in darkness'—the mystical
+# pdf page 160: "actual union,3 but with" (no quote; 3 is a footnote figure)
+2.13:1|actual union,' but|actual union, but
+# pdf page 164: "take Him away,3 and a stone rolled"
+2.13:5|take Him away,'and|take Him away, and
+# pdf page 165: "where he had laid Him. 'If thou hast carried Him away ... and I will take Him away.' 1 She did not reflect"
+2.13:5|laid Him. If thou hast|laid Him. 'If thou hast
+# pdf page 165: as above
+2.13:5|I will take Him away. She|I will take Him away.' She
+# pdf page 165: "except that which itself seeks and loves; it considers"
+2.13:6|seeks and loves it considers|seeks and loves; it considers
+# pdf page 166: "for that which it has not —namely, union;"
+2.13:8|it has not namely, union|it has not—namely, union
+# pdf page 167: "or rather within itself; its own darkness"
+2.13:9|within itself its own|within itself; its own
+# pdf page 168: "like the eagle's,' 1 clothed with" (I = footnote figure)
+2.13:11|eagle's,' I clothed|eagle's,' clothed
+# pdf page 169: "desired to find Him alone, saying: 'Who shall give Thee to me ... and kiss Thee?' 1 It is necessary"
+2.14:1|saying: Who shall give|saying: 'Who shall give
+# pdf page 169: as above
+2.14:1|kiss Thee It is|kiss Thee?' It is
+# pdf page 170: "143" is the running-head page number; text reads "same way; to go out by night"
+2.14:1|same way; 143 to go|same way; to go
+# pdf page 170: "repose and sleep; that is, when"
+2.14:1|repose and sleep that is|repose and sleep; that is
+# pdf page 170: "of his own household!' 1"
+2.14:1|own household!|own household!'
+# pdf page 172: small-caps drop "IN this stanza" (OCR "Ix")
+2.15:1|Ix this stanza|In this stanza
+# pdf page 172: "speak hereafter.2 It sallied forth" (no hyphen)
+2.15:2|hereafter.- It|hereafter. It
+# pdf page 174: "empty and useless,1 and, moreover" (I = footnote figure)
+2.16:1|useless, I and,|useless, and,
+# pdf page 174: "has been clearly shown: for usually"
+2.16:2|clearly shown for usually|clearly shown: for usually
+# pdf page 174: "the world and the devil—who, when"
+2.16:2|and the devil who,|and the devil—who,
+# pdf page 174: "saith, 'Perdition is thine own, O Israel; only in Me is thy help.' 2 The perdition"
+2.16:3|saith, Perdition is thine own, O Israel; only in Me is thy help. The|saith, 'Perdition is thine own, O Israel; only in Me is thy help.' The
+# pdf page 175: "profitable1 for the soul" (I = footnote figure)
+2.16:5|profitable I for|profitable for
+# pdf page 175: "altogether natural; 2 and even if"
+2.16:5|altogether natural and even|altogether natural; and even
+# pdf page 177: "enter upon this question,1 and describe" (I = footnote figure)
+2.16:7|question, I and describe|question, and describe
+# pdf page 180: "'the light of which,' saith the prophet Isaias, 'is darkened in the mist thereof.'"
+2.16:13|'the light of which,'saith the prophet Isaias, is darkened|'the light of which,' saith the prophet Isaias, 'is darkened
+# pdf page 181: "in another psalm: 'Thou shalt hide them ... contradiction of tongues.' 2 These words"
+2.16:15|psalm: Thou shalt hide|psalm: 'Thou shalt hide
+# pdf page 181: as above (no hyphen)
+2.16:15|contradiction of tongues. - These|contradiction of tongues.' These
+# pdf page 181: "hidden 'in the secret of the face' of God 'from the disturbance of men,' is to be strengthened in the dim" (the print's "the" has a damaged t that looks like "fhe"; see UNSURE)
+2.16:15|secret of the face 'of God 'from the disturbance of men,'is to be strengthened in flie dim|secret of the face' of God 'from the disturbance of men,' is to be strengthened in the dim
+# pdf page 181: "To be protected in His 'tabernacle from the contradiction of" (opening quote printed before "tabernacle")
+2.16:15|in His tabernacle from the contradiction of tongues,'|in His 'tabernacle from the contradiction of tongues,'
+# pdf page 183: "Two of them—'secret' and 'ladder'—belong"
+2.17:1|'secret 'and 'ladder—belong|'secret' and 'ladder'—belong
+# pdf page 184: "according to St. Thomas,1 is infused"
+2.17:1|St. Thomas is infused|St. Thomas, is infused
+# pdf pages 184-185: "proper simili-" / "tude to describe it by"
+2.17:2|similitilde|similitude
+# pdf page 185: "it transcends every sense; the powers of the senses"
+2.17:4|every sense the powers|every sense; the powers
+# pdf page 186: "159" is the running-head page number; text "'Ah, ah, ah, Lord God.' 1 Moses"
+2.17:5|except 159 Ah, ah, ah, Lord God. Moses|except 'Ah, ah, ah, Lord God.' Moses
+# pdf page 186: "he 'durst not behold,' 3 that is"
+2.17:5|he durst not behold, that is|he 'durst not behold,' that is
+# pdf page 186: "perceive it; it remains"
+2.17:5|perceive it it remains|perceive it; it remains
+# pdf page 187-188: "elevates the soul—orderly disposing it" across the page turn; "161" is the running-head page number
+2.17:8|the SOUL. 161 orderly|the soul—orderly
+# pdf page 188: "these divine perfections 2 are neither" (no dash)
+2.17:9|perfections - are|perfections are
+# pdf page 189: "trembling of. the" — the dot is a stray speck in the print, not punctuation
+2.17:10|of. the earth|of the earth
+# pdf page 189: "and perfect knowledges?' 2 that is, the paths" (same paragraph; see STRUCT)
+2.17:10|perfect knowledges?|perfect knowledges?'
+# pdf page 190: "he says, 'Blessed is the man whose help is from Thee ... shall be seen in Sion.' 1 He is the treasure"
+2.18:1|says, Blessed is the man|says, 'Blessed is the man
+# pdf page 190: as above (I = footnote figure)
+2.18:1|in Sion. I He is|in Sion.' He is
+# pdf page 191: footnote figure 1 (S. Luke xiv. 11) after "exalted.'"
+2.18:2|exalted.' I Moreover|exalted.' Moreover
+# pdf page 194: "saying: 'My spirit hath fainted away' 3 from all things after Thy salvation"
+2.19:1|saying: My spirit hath fainted away from|saying: 'My spirit hath fainted away' from
+# pdf page 195: "says: 'I will rise; I will seek Him whom my soul loveth.' 2 This is now"
+2.19:3|says: I will rise; I will seek Him whom my soul loveth. - This|says: 'I will rise; I will seek Him whom my soul loveth.' This
+# pdf page 197: "for love'—that is" (house spacing)
+2.19:6|for love '—that|for love'—that
+# pdf page 198: "pitying thy youth . . . when thou followedst Me" (ellipsis in house style "...")
+2.19:9|thy youth when thou|thy youth... when thou
+# pdf page 199: footnote figure 1 after "courts of our Lord.'"
+2.19:10|Lord.' I On this|Lord.' On this
+# pdf page 199: "otherwise I shall die.' 2 'They suffer hunger like dogs and go round about the city.' 3 In this degree"
+2.19:10|die.' They suffer hunger like dogs and go round about the city. In|die.' 'They suffer hunger like dogs and go round about the city.' In
+# pdf page 200: "saying: 'They that hope in our Lord ... walk and not faint.' 1 To this step"
+2.20:1|saying: They that hope|saying: 'They that hope
+# pdf page 200: as above (I = footnote figure)
+2.20:1|not faint.' I To this|not faint.' To this
+# pdf page 200: "refers: 'As the hart panteth"
+2.20:1|refers: As the hart|refers: 'As the hart
+# pdf page 200: "psalm: 'without iniquity have I run,' 3 and in another psalm"
+2.20:1|psalm: without iniquity have I run, and|psalm: 'without iniquity have I run,' and
+# pdf page 201: "the words of David: 'Delight in the Lord"
+2.20:2|David: Delight in the Lord|David: 'Delight in the Lord
+# pdf page 201: "the bride: 'I found Him Whom my soul loveth"
+2.20:4|bride: I found Him|bride: 'I found Him
+# pdf page 201: "to remain here: 'Daniel, thou man of desires, stand upright.' 5 After this"
+2.20:4|here: Daniel, thou man of desires, stand upright. After|here: 'Daniel, thou man of desires, stand upright.' After
+# pdf page 203: "capable of it,2 it will be like" (no hyphen)
+2.20:6|capable of it,- it will|capable of it, it will
+# pdf page 204: "by the word 'disguised'; for the soul"
+2.21:1|word 'disguised; for|word 'disguised'; for
+# pdf page 205: "better even than by the other virtues,2—its strongest"
+2.21:4|other virtues, its strongest|other virtues,—its strongest
+# pdf page 205: "the Apostle saith, 'It is impossible to please God.' 4"
+2.21:5|saith, It is impossible|saith, 'It is impossible
+# pdf page 206: "179" is the running-head page number; "prophet: 'I will espouse thee to Me in faith.' 1"
+2.21:5|prophet: 179 I will espouse|prophet: 'I will espouse
+# pdf page 207: "'My eyes are always to our Lord,' 2 looking"
+2.21:8|our Lord,'looking|our Lord,' looking
+# pdf page 207: "'As the eyes of the handmaid on the hands of her mistress, so are our eyes to our Lord God"
+2.21:8|Psalm, As the eyes of the handmaid on the hands of her mistress, so our eyes|Psalm, 'As the eyes of the handmaid on the hands of her mistress, so are our eyes
+# pdf page 208: "to Him, 'I am black but beautiful ... brought me into His secret chamber.' 3 This robe"
+2.21:10|to Him, I am black|to Him, 'I am black
+# pdf page 208: as above
+2.21:10|His secret chamber. This robe|His secret chamber.' This robe
+# pdf page 209: "reposes: 'the seat of gold, the going up of purple,' 1 It is vested"
+2.21:10|reposes: the seat of gold, the going up of purple It is|reposes: 'the seat of gold, the going up of purple,' It is
+# pdf page 209: "S. Paul saith, 'Hope that is seen is not hope.' 2 Thus"
+2.21:11|saith, Hope that is seen is not hope. Thus|saith, 'Hope that is seen is not hope.' Thus
+# pdf page 212: "The words of the soul 'darkness and concealment' mean here"
+2.23:2|'darkness and concealment mean|'darkness and concealment' mean
+# pdf page 215: "'Behold, threescore valiants . . . compass the bed of Solomon . . . for fears by night.'"
+2.23:5|valiants compass|valiants... compass
+# pdf page 215: "these goods: 'I came down,' she says, 'into the garden"
+2.23:6|goods: I came down, she says, 'into|goods: 'I came down,' she says, 'into
+# pdf page 215: "the vineyard had flourished. . . . I knew not"
+2.23:6|flourished. I knew not|flourished.... I knew not
+# pdf page 216: "good angel 1 become known" (I = footnote figure)
+2.23:7|good angel I become|good angel become
+# pdf page 217: "'He seeth every high thing,' 2 that is" (no dash)
+2.23:9|thing,' - that is|thing,' that is
+# pdf page 219: "when the good angel 1 suffers" (I = footnote figure)
+2.23:10|good angel I suffers|good angel suffers
+# pdf page 220: "saying, 'Let Him kiss me with the kiss of His mouth.' 1"
+2.23:11|saying, Let Him kiss me with the kiss of His mouth.|saying, 'Let Him kiss me with the kiss of His mouth.'
+# pdf page 220: "saying: 'Who shall give to me Thee my brother ... or presume to assail me.' These words"
+2.23:12|saying: Who shall give|saying: 'Who shall give
+# pdf page 220: as above
+2.23:12|presume to assail me. These|presume to assail me.' These
+# pdf page 221: "with reference to this verse),3 in the hiding place"
+2.23:13|this verse),'in the hiding|this verse), in the hiding
+# pdf page 221: "the soul sings, 'In darkness and concealment.'"
+2.23:13|sings, In darkness and concealment.|sings, 'In darkness and concealment.'
+# pdf page 223: "as I said before,1 'My house being now at rest,'"
+2.24:2|as I said before 'My house|as I said before, 'My house
+# pdf page 224: "which is written, 'While quiet silence ... from the royal seats.' 1 The same truth"
+2.24:3|written, While quiet silence|written, 'While quiet silence
+# pdf page 224: as above
+2.24:3|from the royal seats. The same|from the royal seats.' The same
+# pdf page 224: "saith, 'When I had a little passed by them, I found Him whom my soul loveth.' 2"
+2.24:3|saith, When I had a little|saith, 'When I had a little
+# pdf page 224: as above
+2.24:3|whom my soul loveth.|whom my soul loveth.'
+# pdf page 224: leaked footnote line (Wisd. xviii. 14; Cant. iii. 4; Cant. iii. 1) — not text (see STRUCT for the leftover line break)
+2.24:4|1 Wisd. xviii. 14. Cant. üi. 4. Cant. iii. i.|
+# pdf page 226: closing stanza is printed with commas: "In that happy night, / In secret, seen of none, / Seeing nought myself, / Without other light or guide / Save that which in my heart was burning."
+2.25:4|In that happy night.|In that happy night,
+# pdf page 226: as above
+2.25:4|Seeing nought myself.|Seeing nought myself,
+`;
+// END DN_READ
 
 // ── The Book of Common Prayer (1928, Episcopal Church) ──
 
@@ -1082,13 +2661,31 @@ const JUSTUS = "https://justus.anglican.org/resources/bcp/1928/";
 
 const GREEK: Record<string, string> = { alpha: "α", eta: "η", kappa: "κ", mu: "μ", nu: "ν", omicron: "ο", phi: "φ", rho: "ρ", sigma: "σ", sigmaf: "ς" };
 
+/**
+ * A two-column table of who says what ("Answer. / Minister." beside the versicles): each label goes before its own line.
+ */
+function paired(row: string) {
+  const plain = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+  const cells = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1]);
+  const k = cells.findIndex((c) => /^(?:(?:Minister|Answer|Priest)\. ?)+$/.test(plain(c)));
+  if (k < 0 || !cells[k + 1]) return row;
+  const labels = cells[k].split(/<br\b[^>]*>/).map(plain);
+  while (labels.length && !labels.at(-1)) labels.pop();
+  const said = cells[k + 1].split(/<br\b[^>]*>/).filter((l) => plain(l));
+  if (labels.length > 1 && said.length !== labels.length) throw new Error(`bcp: ${labels.length} speakers for ${said.length} lines (${plain(said[0])})`);
+  return `<tr><td>${said.map((l, i) => (labels[i] ? `<em>${labels[i]}</em> ${l.replace(/^(?:\s|&nbsp;|<\/?(?:br|p|div)\b[^>]*>)+/, "")}` : l)).join("<br>")}</td></tr>`;
+}
+
 /** One of the transcription's pages → its blocks; \x02 … \x03 mark italics (the rubrics, responses and headings). */
 async function bcpBlocks(name: string) {
   let h = await cached("christian/bcp1928", `${name}.htm`, `${JUSTUS}${encodeURIComponent(name)}.htm`);
   h = h
     // a label set in its own table cell beside the answering line ("Answer." belongs to the second line, not the first)
     .replace(/<em>Answer\.&nbsp;<\/em>((?:(?!<br)[\s\S])*?<td>(?:(?!<br)[\s\S])*?)<br>/g, "$1<br><em>Answer.</em> ")
+    .replace(/<tr\b[^>]*>(?:(?!<\/?tr\b)[\s\S])*<\/tr>/g, paired)
     .replace(/<!--[\s\S]*?-->/g, "")
+    // two places where a page break of the print (a form feed) ran two psalm verses together
+    .replace(/(from me\.|unto the foolish\.)\f/g, "$1<br>")
     .replace(/\s+/g, " ")
     // the transcriber's notes in the right-hand column of the Articles
     .replace(/<td width="200"[\s\S]*?<\/td>/g, "")
@@ -1108,9 +2705,11 @@ async function bcpBlocks(name: string) {
 function uncap(s: string) {
   const cap = (w: string) => w[0] + w.slice(1).toLowerCase();
   return s
-    .replace(/^((?:¶ |\[)?)(O) (ALMIGHTY|GOD|LORD|ETERNAL|EVERLASTING|MERCIFUL|MOST|SAVIOUR|GRACIOUS|HEAVENLY|BLESSED|SOVEREIGN|HOLY)\b/, (_, a, o, w: string) => `${a}${o} ${cap(w)}`)
+    .replace(/^((?:¶ |\[)?)(O) (ALMIGHTY|GOD|LORD|FATHER|ETERNAL|EVERLASTING|MERCIFUL|MOST|SAVIOUR|GRACIOUS|HEAVENLY|BLESSED|SOVEREIGN|HOLY)\b/, (_, a, o, w: string) => `${a}${o} ${cap(w)}`)
+    .replace(/^((?:¶ |\[)?)O ([A-Z]{2,})\b/, (_, a, w: string) => `${a}O ${w.toLowerCase()}`)
     .replace(/^([IA]) ([A-Z]{2,})\b/, (_, a, w: string) => `${a} ${w.toLowerCase()}`)
-    .replace(/^((?:¶ |\[)?)([A-Z][A-Z’'-]+)\b/, (_, a, w: string) => a + cap(w));
+    // (not the Roman numerals "II.", "XIV.")
+    .replace(/^((?:¶ |\[)?)(?![IVXL]+\.)([A-Z][A-Z’'-]+)\b/, (_, a, w: string) => a + cap(w));
 }
 
 /** A heading the print sets wholly in capitals ("MORNING PRAYER.") → "Morning Prayer." */
@@ -1153,21 +2752,28 @@ function bcpVerses(blocks: string[]) {
       else held.push(t);
       continue;
     }
-    out.push([...held, t].join("\n"));
+    // a speaker set on a line of his own goes back beside what he says
+    out.push([...held, t].join("\n").replace(/^(Minister|Answer)\.\n/, "$1. "));
     held = [];
   }
   if (held.length) out.push(held.join("\n"));
   return out;
 }
 
-/** Catechism: one verse per question with its answer. */
+/** Catechism: one verse per question with its answer; the closing rubrics each on their own. */
 function byQuestion(texts: string[]) {
   const out: string[] = [];
   for (const t of texts.flatMap((x) => x.split(/\n(?=(?:Question|Catechist)\b)/))) {
     if (/^(Question|Catechist)\b/i.test(t) || !out.length) out.push(t);
     else out[out.length - 1] += `\n${t}`;
   }
-  return out;
+  return out.flatMap((t) => t.split(/\n(?=¶ )/));
+}
+
+/** Proper Prefaces: each "Upon …" rubric is a verse of its own, with the print's ¶, apart from the preface under it. */
+function prefaceRubric(t: string) {
+  const m = /^(Upon (?:Christmas|[Tt]he |Easter|Ascension|Whitsunday|All Saints)[^\n]*\.)(?:\n([\s\S]+))?$/.exec(t);
+  return m ? [`¶ ${m[1]}`, ...(m[2] ? [m[2]] : [])] : [t];
 }
 
 /** One page, cut into chapters where a later part of it begins. */
@@ -1205,6 +2811,9 @@ async function collects(): Promise<Chapter[]> {
   let collecting = false;
   let parts: { rubric: boolean; t: string }[] = [];
   let drop = "";
+  // a rubric set before a second collect for the same day ("If in any Church the Holy Communion be twice celebrated…")
+  let before: string[] = [];
+  let pending = "";
   const join = (a: string, b: string) => {
     const m = /(\w+)-$/.exec(a);
     if (!m) return `${a} ${b}`;
@@ -1214,7 +2823,8 @@ async function collects(): Promise<Chapter[]> {
     if (!collecting) return;
     const name = day.join(" ").replace(/\.$/, "");
     const texts = parts.map((p) => mend(p.rubric ? p.t : uncap(p.t)));
-    if (texts.length) out.at(-1)!.texts.push(`${name}.\n${texts[0]}`, ...texts.slice(1));
+    if (texts.length) out.at(-1)!.texts.push(...(pending ? [pending] : []), `${name}.\n${texts[0]}`, ...texts.slice(1));
+    pending = "";
     collecting = false;
     parts = [];
   };
@@ -1234,8 +2844,12 @@ async function collects(): Promise<Chapter[]> {
       headingOpen = false;
       continue;
     }
-    if (italic && size >= 11 && /^The Collects?\./.test(t)) {
+    // (Christmas Day's first "The Collect." is the one not set in italics)
+    if (size >= 11 && ((italic && /^The Collects?\./.test(t)) || t === "The Collect.")) {
       flush();
+      const lead = before.join(" ").replace(/ ¶ /, " ").replace(/^¶ /, "");
+      pending = /^If in any Church/.test(lead) ? `¶ ${mend(lead)}` : "";
+      before = [];
       collecting = true;
       headingOpen = false;
       continue;
@@ -1245,6 +2859,8 @@ async function collects(): Promise<Chapter[]> {
       headingOpen = false;
       continue;
     }
+    // (the Whitsunday rubric's first line is the one set upright)
+    before = size < 10 && (italic || t.startsWith("¶")) ? [...before, t] : [];
     if (!collecting) continue;
     if (size >= 20) {
       drop = t;
@@ -1272,22 +2888,39 @@ async function bcp() {
   const W = ["book-of-common-prayer", "us-1928"] as const;
   await resetVersion(...W);
   const rubric = /^¶/;
-  await writeBook(...W, "daily-offices", [
+  // one style of apostrophe and of "Note", then the corrections: each is [book/chapter:verse, as transcribed, as printed]
+  const fixes = JSON.parse(await readFile(path.join(ROOT, "scripts", "bcp-fixes.json"), "utf8")) as [string, string, string][];
+  let applied = 0;
+  const proofed = (book: string, chapters: Chapter[]) =>
+    chapters.map((c, i) => ({
+      ...c,
+      verses: c.verses.map((x) => {
+        let t = x.t.replace(/'/g, "’").replace(/\bNOTE\b/g, "Note");
+        for (const [ref, from, to] of fixes) {
+          if (ref !== `${book}/${i + 1}:${x.v}`) continue;
+          if (t.split(from).length !== 2) throw new Error(`bcp fix ${ref}: ${from}`);
+          t = t.replace(from, () => to);
+          applied++;
+        }
+        return { ...x, t };
+      }),
+    }));
+  await writeBook(...W, "daily-offices", proofed("daily-offices", [
     ...(await service("MP", rubric, [["Daily Morning Prayer", null]])),
     ...(await service("EP", rubric, [["Daily Evening Prayer", null]])),
     ...(await service("Litany", rubric, [["The Litany, or General Supplication", null]])),
     ...(await service("Pray&Thanks", /^PRAYERS\.$/, [["Prayers", null], ["Thanksgivings", /^THANKSGIVINGS\.$/]], (v) => v.filter((t) => !/^(PRAYERS|THANKSGIVINGS)\.$/i.test(t)))),
     ...(await service("Family_Prayer", /^MORNING PRAYER\.$/, [["Forms of Prayer to be Used in Families", null]])),
-  ], 6);
-  await writeBook(...W, "collects", await collects());
-  await writeBook(...W, "communion", await service("HC", rubric, [["The Order for Holy Communion", null], ["The Exhortations", /^EXHORTATIONS$/]], (v) => v.filter((t) => t !== "Exhortations")), 2);
-  await writeBook(...W, "offices", [
+  ]), 6);
+  await writeBook(...W, "collects", proofed("collects", await collects()));
+  await writeBook(...W, "communion", proofed("communion", await service("HC", rubric, [["The Order for Holy Communion", null], ["The Exhortations", /^EXHORTATIONS$/]], (v) => v.filter((t) => t !== "Exhortations").flatMap(prefaceRubric))), 2);
+  await writeBook(...W, "offices", proofed("offices", [
     ...(await service("Baptism", rubric, [["The Ministration of Holy Baptism", null]])),
     ...(await service("Confirnation", /^FIRST OFFICE\.$/, [["Offices of Instruction", null], ["The Order of Confirmation", /^The Order of Confirmation/]], (v) => (v[0].startsWith("The Order of") ? fromRubric(v) : v))),
     ...(await service("Marriage", rubric, [["Solemnization of Matrimony", null], ["The Thanksgiving of Women (Churching)", /^The Thanksgiving of Women/]], fromRubric)),
     ...(await service("Visitation_Sick", rubric, [["The Visitation of the Sick", null], ["The Communion of the Sick", /^The Communion of the Sick/]], fromRubric)),
     ...(await service("Burial", rubric, [["The Burial of the Dead", null], ["At the Burial of a Child", /^AT THE BURIAL OF A CHILD/]], fromRubric)),
-  ], 9);
+  ]), 9);
   const catechism = await service("Catechism", /^Q ?UESTION|^Question/i, [["A Catechism", null]], byQuestion);
   const art = await bcpBlocks("Articles");
   const bare = art.map((b) => b.replace(/[\x02\x03]/g, "").trim());
@@ -1297,10 +2930,11 @@ async function bcp() {
   for (const t of bare.slice(from + 1)) {
     if (/^The 1789 and 1892 Books/.test(t)) continue; // the transcriber's own notes
     if (/^[IVXL]+\. /.test(t)) articles.push(t);
-    else if (/[A-Za-z]/.test(t) && articles.length) articles[articles.length - 1] += `\n${uncap(mend(t))}`;
+    else if (/[A-Za-z]/.test(t) && articles.length) articles[articles.length - 1] += `\n${uncap(mend(t)).replace(/ (?=11 Of Alms)/, "\n")}`;
   }
   if (articles.length !== 39) throw new Error(`bcp: ${articles.length} articles`);
-  await writeBook(...W, "catechism-and-articles", [...catechism, { title: "Articles of Religion (1801)", verses: articles.map((t, i) => ({ v: String(i + 1), t })) }], 2);
+  await writeBook(...W, "catechism-and-articles", proofed("catechism-and-articles", [...catechism, { title: "Articles of Religion (1801)", verses: articles.map((t, i) => ({ v: String(i + 1), t })) }]), 2);
+  if (applied !== fixes.length) throw new Error(`bcp: ${applied} of ${fixes.length} fixes applied`);
 }
 
 const ALL: Record<string, () => Promise<void>> = { julian, lawrence, city, calvin, concord, westminster, heidelberg, theologia, teresa, darkNight, bcp };

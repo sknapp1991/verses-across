@@ -339,6 +339,11 @@ introductions and indexes are left out; slips in the e-texts are corrected (list
   Concordia 1921, #275, #6744, #273, #1722).
 - Wikisource: Luther's Small Catechism, the Westminster Confession (Carruthers' 1946 transcription of the 1646
   manuscript) and Shorter Catechism, the Heidelberg Catechism (1879).
+- The Book of Common Prayer (1928, Episcopal Church; public domain): transcription by Charles Wohlers, Satucket
+  Software (justus.anglican.org), corrected against six archive.org scans of 1929 printings (`scripts/bcp-fixes.json`).
+  Its header reads: "You may redistribute this document electronically provided no fee is charged and this header
+  remains part of the document. While every attempt was made to ensure accuracy, certain errors may exist in the text.
+  Please contact us if any errors are found." This site is free and charges no fee.
 
 ## Markandeya Purana (Hinduism, added Dec 22 2026)
 

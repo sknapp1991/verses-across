@@ -443,7 +443,7 @@ check("add-ons: old saved choices load with every add-on on", effectiveOff(["chr
 check("add-ons: unknown ids are dropped", cleanOff(["christianity:ethiopian", "zzz", "christianity:ethiopian", 3]), ["christianity:ethiopian"]);
 check("add-ons: toggle off and on", toggleAddon(toggleAddon([], "islam:later"), "islam:later"), []);
 check("add-ons: with nothing chosen (everything) none are off", effectiveOff([], PROT), []);
-check("Protestant hides apocrypha, Catholic, Ethiopian and writings shelves", [...hiddenShelves("christianity", shelfIds("christianity"), PROT)].sort(), ["apocrypha", "catholic-ot", "catholic-nt", "christian-classics", "catholic-theology", "early-church", "ethiopian-ot", "ethiopian-nt", "ethiopian-tradition"].sort());
+check("Protestant hides apocrypha, Catholic, Ethiopian and writings shelves", [...hiddenShelves("christianity", shelfIds("christianity"), PROT)].sort(), ["apocrypha", "catholic-ot", "catholic-nt", "christian-classics", "catholic-theology", "christian-mystics", "protestant-confessions", "early-church", "ethiopian-ot", "ethiopian-nt", "ethiopian-tradition"].sort());
 check("Protestant keeps the Testaments", visibleShelves("christianity", shelfIds("christianity").map((id) => ({ id })), PROT).map((c) => c.id), ["ot", "nt"]);
 check("Orthodox/Ethiopian shows Enoch and Jubilees' shelf, not the Fathers", visibleShelves("christianity", shelfIds("christianity").map((id) => ({ id })), PRESETS.find((p) => p.id === "orthodox")!.scope.off).map((c) => c.id).includes("ethiopian-ot"), true);
 check("the shelf with the book being read stays", visibleShelves("christianity", [{ id: "ot" }, { id: "apocrypha" }], PROT, (c) => c.id === "apocrypha").map((c) => c.id), ["ot", "apocrypha"]);
