@@ -37,14 +37,19 @@ ROOT = Path(__file__).resolve().parents[2]
 TEXTS = ROOT / "data" / "texts"
 OUT = ROOT / ".cache-audio"
 RATE = 24000
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from respell import respell  # noqa: E402
+
 GAP = 0.45  # seconds of silence between verses
 
 # Kokoro language code by our language code
 LANG = {"en": "a", "es": "e", "fr": "f", "it": "i", "pt": "p"}
 
 
-def clean(text: str) -> str:
+def clean(text: str, work: str = "", english: bool = False) -> str:
     t = re.sub(r"[\[\]{}¶*†‡]", "", text)
+    if english:
+        t = respell(t, work)  # what the English voice reads: Greek, Hebrew, "&c." (respell.py)
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -126,7 +131,7 @@ def main():
             chapter = json.loads(src.read_text(encoding="utf8"))
             pieces, timing, t = [], [], 0.0
             for verse in chapter["verses"]:
-                text = clean(verse.get("t", ""))
+                text = clean(verse.get("t", ""), a.work, (a.lang or info["language"]) == "en" and not a.voice.startswith("piper:"))
                 if not text:
                     continue
                 audio = synth(text)
