@@ -19,7 +19,9 @@
  * taken back, so a find kept on any device ends up kept on all of them.
  */
 import { useSyncExternalStore } from "react";
-import { getOtherActivity, getOwnActivity, setOtherActivity, type Activity } from "./activity";
+import { getActivity, getOtherActivity, getOwnActivity, setOtherActivity, type Activity } from "./activity";
+import { noteRepair, studyDaysOf } from "./streak-care";
+import { isStreakView } from "./streak-view";
 import { getGoals, setGoals, type Goal } from "./goals";
 import { getStartedPlans, setStartedPlans } from "./plans";
 import { deriveKeys, newCode, normalizeCode, open, seal, type CodeKeys } from "./secret-code";
@@ -365,6 +367,8 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
       if ("addonsOff" in patch) patch.addonsOff = cleanOff(patch.addonsOff);
       // Which Bible do you read? from another device: anything unknown reads as "any"
       if ("bibleCanon" in patch) patch.bibleCanon = cleanCanon(patch.bibleCanon);
+      // (Dec 22) the streak setting from another device: anything unknown reads as never chosen
+      if ("streakView" in patch) patch.streakView = isStreakView(patch.streakView) ? patch.streakView : null;
       if (Object.keys(patch).length) updateSettings(patch as Partial<Settings>, true);
     }
   }
@@ -399,7 +403,10 @@ async function mergeAndBuild(remote: Payload | null, device: string): Promise<Pa
     deleted = await mergeFromSync(remote.items ?? [], remote.deleted ?? {});
     const others = { ...getOtherActivity() };
     for (const [d, a] of Object.entries(remote.activity ?? {})) if (d !== device) others[d] = a;
+    const before = getActivity();
     setOtherActivity(others);
+    // (Dec 22) another device's days filled a gap and the streak grew: one quiet line, once (streak-care.ts)
+    noteRepair(before, getActivity(), studyDaysOf(await allItems()));
   }
   const known = readEntries();
   const entries = {} as Record<Area, Entries>; // (plus, at upload, any area a newer client added: withUnknownAreas)

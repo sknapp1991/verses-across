@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { BackupNudge } from "./backup-nudge";
+import { StreakWatcher } from "./streak-watcher";
 import { themeIsDark, updateSettings, useMediaQuery, usePaletteSync, useSettings, WIDE_QUERY } from "@/lib/settings";
 import { Modal } from "./modal";
 import { Sidebar } from "./sidebar";
@@ -198,6 +199,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       </Modal>
 
       <ProgressWatcher />
+      {/* (Dec 22) streak repair notes and the two one-time prompts to link devices */}
+      <StreakWatcher />
       <FindsSlot />
       <SyncDialog />
       <DownloadsDialog />

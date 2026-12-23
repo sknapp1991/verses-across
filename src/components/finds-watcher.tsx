@@ -3,7 +3,7 @@
  * Garland finds, found (src/lib/finds.ts): mounted app-wide, but loaded only on a founder's device until Garland
  * launches (founder-gate.tsx FindsSlot), so for every other reader this code never runs.
  * - milestones: checked whenever the stats change (once the study data has loaded);
- * - world drops: a verse favorited while reading (study.ts sends FAVORITE_EVENT; nothing listens for anyone else);
+ * - along the way: checked with the milestones (Dec 22: the random drop on favoriting a verse was removed, see finds.ts);
  * - secrets: reading at dawn (5 to 7 in the morning, local time) and one chapter read in three languages, checked
  *   while reading (the activity tracker ticks); the private lab's key is granted by the lab page itself.
  * A new find shows a quiet toast, "You found: Amber bead", with a link to the Garland.
@@ -12,12 +12,12 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FindArt } from "./find-art";
 import { useStats } from "./progress-panel";
-import { dayKey, useActivity } from "@/lib/activity";
+import { useActivity } from "@/lib/activity";
 import { DEFAULT_VERSIONS, getVersion } from "@/lib/catalog";
-import { checkMilestones, findOf, FOUND_EVENT, grant, noteLanguages, readFinds, rollWorldDrop } from "@/lib/finds";
+import { checkMilestones, findOf, FOUND_EVENT, grant, noteLanguages, readFinds } from "@/lib/finds";
 import { GARLAND_PATH } from "@/lib/private-lab";
 import { getSettings } from "@/lib/settings";
-import { FAVORITE_EVENT, useStudy } from "@/lib/study";
+import { useStudy } from "@/lib/study";
 
 /** The chapter on screen and the languages of the versions shown with it. */
 function reading(): { chapter: string; langs: string[] } | null {
@@ -59,17 +59,6 @@ export function FindsWatcher() {
     const t = setTimeout(() => setShown(null), 7000);
     return () => clearTimeout(t);
   }, [shown]);
-
-  // world drops: a verse favorited while reading
-  useEffect(() => {
-    const on = (e: Event) => {
-      const r = (e as CustomEvent<{ work: string; book: string; chapter: number; verse?: string }>).detail;
-      if (!r || !r.verse || location.pathname.indexOf("/read/") !== 0) return;
-      rollWorldDrop(`${r.work}/${r.book}/${r.chapter}:${r.verse}`, dayKey());
-    };
-    window.addEventListener(FAVORITE_EVENT, on);
-    return () => window.removeEventListener(FAVORITE_EVENT, on);
-  }, []);
 
   // secrets, while reading (the tracker ticks every few seconds; looked at every 10 seconds at most)
   useEffect(() => {

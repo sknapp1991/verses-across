@@ -249,7 +249,7 @@ export function setHighlight(r: StudyRef, color: string | null) {
   return color ? write(make("highlight", r, { color })) : write(null, itemId("highlight", r));
 }
 
-/** Sent when a verse is favorited (detail: the StudyRef). Garland's finds listen on a founder's device; for everyone else nothing does. */
+/** Sent when a verse is favorited (detail: the StudyRef). Dec 22: nothing listens now (Garland's random drop on favoriting was removed); kept for anything that may want it. */
 export const FAVORITE_EVENT = "va-favorited";
 
 /** Toggle a favorite / study-later / studied mark. Returns the new state. */

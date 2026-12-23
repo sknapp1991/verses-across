@@ -140,6 +140,13 @@ export function makeCard(p: Omit<Card, "id" | "added" | "sched">, day: string): 
   return { ...p, id, added: day, sched: newSched(day) };
 }
 
+/**
+ * Recall first (Dec 22, docs/psychology-for-people-and-ai.md rec. 3): a card seen and graded before opens on an attempt
+ * to recall it, and the words show only when the reader taps to see them. Practice testing beats rereading. A card
+ * never practised opens with its words showing, since there is nothing yet to recall. The schedule itself is unchanged.
+ */
+export const recallFirst = (c: Pick<Card, "sched">): boolean => !!c.sched.last || c.sched.reps > 0 || c.sched.lapses > 0;
+
 /** "Psalm 23:1", "Dhammapada 1:1-2", "Surah 1:1-7". */
 export function referenceOf(c: Pick<Card, "work" | "book" | "chapter" | "from" | "to">): string {
   const title = chapterTitle(findBook(c.work, c.book), c.chapter, c.book);

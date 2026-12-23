@@ -15,7 +15,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import { SITE_SIDE } from "@/lib/site";
 import { useMode } from "@/lib/mode";
 import { closePanel, openSheet, useUi } from "@/lib/ui-store";
-import { updateSettings, useSettings } from "@/lib/settings";
+import { updateSettings, useSettings, useStreakView } from "@/lib/settings";
+import { STREAK_VIEWS } from "@/lib/streak-view";
 import { settingsSections, type SettingsSection } from "@/lib/my-scriptures";
 import { PanelHeader } from "./panel-header";
 import { AskHelperButton } from "./ask-helper-button";
@@ -163,6 +164,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 
 function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
   const { libraryAccordion, libraryLayersOpen, bottomTabs, showProgress, restDays } = useSettings();
+  const streakView = useStreakView();
   const helpId = useId();
   if (id === "reading")
     return (
@@ -208,6 +210,26 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
           label="Show reading progress (dots, levels)"
           hint="This week's dots, your level and quiet badge notes. Missing a day never costs you anything. Off hides all of it."
         />
+        {/* The streak, Show / Quiet / Hidden (Dec 22, b2.2): folded in here beside "Show reading progress", no new section.
+            Never chosen: Simple Quiet, Advanced Show (streak-view.ts streakViewOf). */}
+        <Row label="Streak">
+          <div role="group" aria-label="Streak" className="flex gap-1 rounded-lg border border-line p-1">
+            {STREAK_VIEWS.map((v) => (
+              <button
+                key={v.id}
+                type="button"
+                aria-pressed={streakView === v.id}
+                onClick={() => updateSettings({ streakView: v.id })}
+                className={`h-11 min-w-11 rounded-md px-3 text-sm ${streakView === v.id ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink"}`}
+              >
+                {v.label}
+              </button>
+            ))}
+          </div>
+        </Row>
+        <p className="-mt-2 text-xs text-muted" aria-live="polite">
+          {STREAK_VIEWS.find((v) => v.id === streakView)?.hint}
+        </p>
         {/* Rest days (Dec 22): a streak skips over this many missed days in any week, automatically */}
         <Row label="Rest days a week">
           <div role="group" aria-label="Rest days a week" className="flex gap-1 rounded-lg border border-line p-1">

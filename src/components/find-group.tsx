@@ -237,8 +237,9 @@ function JoinListed({ l, onClose }: { l: PublicListing; onClose: () => void }) {
         <span className="font-semibold text-ink">Group norms:</span> {GROUP_NORMS}
       </p>
       <p className="text-xs text-faint">
-        The group sees your name, streak, time this week, chapters of the group&rsquo;s book you&rsquo;ve studied and heard, and your scorecard (level, badges and
-        totals). You can turn that off after joining. You&rsquo;ll also see the group&rsquo;s chat from the last {LISTING.chatDays} days. Open
+        {/* (Dec 22) open groups share nothing to compare by default (share-defaults.ts openShare) */}
+        To begin with, the group sees your name and the chapters of the group&rsquo;s books you&rsquo;ve studied and heard. Your streak, time, level, totals
+        and earned badges stay with you unless you choose to share them in the group&rsquo;s settings (badges the team gave you still show, unless you turn them off). You&rsquo;ll also see the group&rsquo;s chat from the last {LISTING.chatDays} days. Open
         groups are open: anyone who gets the code through this directory can read the members&rsquo; cards and the last {LISTING.chatDays} days of
         chat, even without showing up as a member.
       </p>

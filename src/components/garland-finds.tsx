@@ -5,11 +5,14 @@
  */
 import { FindArt } from "./find-art";
 import { FINDS, RARITY, useFinds, type Find } from "@/lib/finds";
+import { useStreakView } from "@/lib/settings";
 
-const HOW: Record<Find["how"], string> = { milestone: "Milestones", world: "Found while reading", secret: "Secrets" };
+const HOW: Record<Find["how"], string> = { milestone: "Milestones", world: "Along the way", secret: "Secrets" };
 
 export function GarlandFinds({ hooks, hung, editable, onHang, onTakeDown }: { level: number; hooks: number; hung: string[]; editable: boolean; onHang: (id: string) => void; onTakeDown: (place: number) => void }) {
   const found = useFinds();
+  // (Dec 22) with the streak Hidden, a streak find's hint doesn't name the streak
+  const hideStreak = useStreakView() === "hidden";
   const full = hung.slice(0, hooks).every((f) => !!f);
   const groups: Find["how"][] = ["milestone", "world", "secret"];
   return (
@@ -60,7 +63,7 @@ export function GarlandFinds({ hooks, hung, editable, onHang, onTakeDown }: { le
                         </span>
                       )}
                     </p>
-                    <p className="text-xs text-muted">{have ? f.line : f.hint}</p>
+                    <p className="text-xs text-muted">{have ? f.line : hideStreak && /streak/i.test(f.hint) ? "Found along the way, as the days add up." : f.hint}</p>
                     {have && editable && (
                       <button
                         type="button"

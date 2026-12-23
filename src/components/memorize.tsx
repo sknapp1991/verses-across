@@ -4,6 +4,8 @@
  * practiced four ways (read it, first letters, fade, type it) and brought back on a gentle SM-2-style schedule. The
  * words are always read from the site's text files, exactly as written. Bible cards can show the Hebrew or Greek
  * underneath. The deck, the schedule and the practice days live on this device only, and can be saved to a small file.
+ * Dec 22: recall first. A card practised before opens with its words covered (or as hints, in First letters and Fade);
+ * the reader tries, taps "Show the words", then grades. Grades appear only after that look (lib recallFirst()).
  * Visual only: no audio and no synthetic voice.
  */
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ChangeEvent } from "react";
@@ -26,6 +28,7 @@ import {
   markDay,
   mergeDecks,
   originalFor,
+  recallFirst,
   referenceOf,
   review,
   sameVerses,
@@ -286,6 +289,18 @@ function Practice({
   const typedScore = score.key === viewKey ? score.s : null;
   const hasOriginal = !!originalFor(card);
   const early = !isDue(card, day);
+  // Recall first (Dec 22): `looked` = the words were shown on purpose for this card (grades appear after that);
+  // `seeing` = this mode's view shows the words whole right now. A new card starts with its words showing.
+  const [looked, setLooked] = useState({ key: "", on: false, view: "" });
+  const fresh = !recallFirst(card);
+  const tried = fresh || (looked.key === card.id && looked.on) || !!typedScore;
+  const seeing = fresh ? mode === "read" : looked.key === card.id && looked.view === viewKey;
+  const textRef = useRef<HTMLDivElement>(null);
+  const showWords = () => {
+    setLooked({ key: card.id, on: true, view: viewKey });
+    // (the words appear in the practice box; move there so a screen reader reads them next)
+    setTimeout(() => textRef.current?.focus(), 0);
+  };
 
   const suggest: Grade | null = typedScore
     ? typedScore.right === typedScore.total
@@ -312,15 +327,20 @@ function Practice({
         ))}
       </div>
 
-      <div className="min-h-24 rounded-xl bg-paper p-4">
+      <div ref={textRef} tabIndex={-1} className="min-h-24 rounded-xl bg-paper p-4 outline-none">
         {ch.error ? (
           <p className="text-sm text-muted">{ch.error}</p>
         ) : !ch.verses ? (
           <p className="text-sm text-faint">Loading…</p>
         ) : !verses.length ? (
           <p className="text-sm text-muted">These verses couldn&apos;t be found in this version.</p>
-        ) : mode === "read" ? (
+        ) : seeing ? (
           <ReadText verses={verses} lang={lang} dir={dir} />
+        ) : mode === "read" ? (
+          <div className="space-y-1">
+            <p className="font-serif text-xl text-ink">Say it from memory first.</p>
+            <p className="text-sm text-muted">Out loud or in your head. Then show the words and see how you did. Stuck? First letters or Fade give a gentle hint.</p>
+          </div>
         ) : mode === "letters" ? (
           <HintText verses={verses} lang={lang} dir={dir} hidden={null} revealed={open} onReveal={reveal} />
         ) : mode === "fade" ? (
@@ -330,8 +350,8 @@ function Practice({
         )}
       </div>
 
-      {mode === "letters" && verses.length > 0 && <p className="text-xs text-muted">Each word shows its first letter. Tap a word to see it whole.</p>}
-      {mode === "fade" && verses.length > 0 && (
+      {mode === "letters" && !seeing && verses.length > 0 && <p className="text-xs text-muted">Each word shows its first letter. Tap a word to see it whole.</p>}
+      {mode === "fade" && !seeing && verses.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" className={btn} disabled={fade <= 0} onClick={() => setStep({ key: card.id, n: fade - 1 })}>
             Bring words back
@@ -353,6 +373,21 @@ function Practice({
       )}
       {hasOriginal && original && <Original card={card} />}
 
+      {!tried && (
+        <div className="space-y-2 border-t border-line pt-3">
+          <button type="button" className={btnOn} onClick={showWords} disabled={!verses.length}>
+            Show the words
+          </button>
+          <p className="text-xs text-muted">When you&apos;ve tried, look and see how you did. Then choose how well you knew it.</p>
+        </div>
+      )}
+      {tried && !seeing && mode !== "type" && verses.length > 0 && (
+        <button type="button" className={btn} onClick={showWords}>
+          Show the words
+        </button>
+      )}
+
+      {tried && (
       <div className="space-y-2 border-t border-line pt-3">
         <p className="text-sm text-muted">
           How well did you know it?
@@ -369,6 +404,7 @@ function Practice({
           ))}
         </div>
       </div>
+      )}
     </section>
   );
 }
@@ -743,8 +779,9 @@ export function Memorize() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Memorize</p>
           <h1 className="font-serif text-3xl font-semibold text-ink">Learn it by heart</h1>
           <p className="text-muted">
-            Keep a few verses close. Read them, then lean on the first letters, let the words fade, and finally type them from memory. Each
-            verse comes back when it&apos;s time, a little later each time you know it.
+            Keep a few verses close. Read a new verse first; after that, each time it comes back, try it from memory before you look, with
+            the first letters, a fade or typing if you like a hint. Each verse comes back when it&apos;s time, a little later each time you
+            know it.
           </p>
         </header>
 

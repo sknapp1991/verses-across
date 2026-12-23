@@ -97,11 +97,16 @@ who like it and never shames anyone.
      goal. Slack is the fix.
    - Implementation: in `streaks()`, a missing day between two active days is bridged when no other missing day is
      bridged within the last 7. Bridged days count toward the streak but not toward "days read".
-2. **A visibility setting**: *Show* (flame and count, celebrations), *Quiet* (a count only inside Progress, no
-   top-bar flame, no streak celebrations, not shared with groups) or *Hidden* (no streak anywhere; "days read" stays).
+2. **A visibility setting**: *Show* (flame and count, celebrations), *Quiet* (a count inside Progress, no top-bar
+   flame, no streak celebrations; still shared with groups the reader shares progress with) or *Hidden* (no streak
+   anywhere, groups included; "days read" stays).
    - Defaults: **Simple = Quiet** (Simple already shows only the weekly dots, so nothing changes). **Advanced = Show**,
      so the people who like it keep it.
-   - Groups see a member's streak only when that member has it on *Show*.
+   - Groups see a member's streak (and streak badges) when that member shares progress with the group and the streak
+     isn't *Hidden*. (Changed on purpose, Dec 22: at first only *Show* shared it, which meant a Simple-mode reader in a
+     family group, on *Quiet* by default, silently dropped out of the group's streaks. Quiet means no announcements,
+     not hidden from your own group. Open groups are protected anyway: progress sharing starts off there.) The setting
+     is synced, so linked devices agree.
    - Fold it into the existing "Show reading progress" switch as a three-way choice, so there's no new clutter.
 3. **Celebrate repair.** When sync merges days that fill a gap and the current streak grows, show one quiet line:
    "Your other device's reading filled in Tuesday. Your streak is back to 41 days." Broken streaks hurt less when they
@@ -111,7 +116,10 @@ who like it and never shames anyone.
      days count together." It links to the Sync panel, with "Not now" to dismiss for good.
    - Once, at the moment a streak of 7+ breaks while sync is off: "Were you reading on another device? Link it and the
      day fills back in."
-   - Never in Simple unless streaks are on *Show*. Reuse the polite pattern of `backup-nudge.tsx`.
+   - Shown on *Show* and *Quiet* (the owner's call, Dec 22: Simple phones default to Quiet, and the prompt exists for
+     the phone reader who lost 40 days to an unlinked device); never on *Hidden*, in Private mode or with sync on.
+     The break prompt only after a short gap (at most two days past the rest days). Reuse the polite pattern of
+     `backup-nudge.tsx`.
 5. **The 60-second threshold.** Keep the bar low: one minute is right, and Duolingo found that letting one small
    lesson count raised the share of people on a streak (per secondary sources). But count **what people actually do**:
    - one minute across chapter reading, listening, articles (`d.a`) and the Study lab (`d.s`), *or*

@@ -17,7 +17,9 @@ import { addGoal, getGoals, goalProgress, METRICS, removeGoal, useGoals, type Me
 import { StreakIcon } from "./streak-icon";
 import { getItem, toggle, useStudy } from "@/lib/study";
 import { closePanel, openPanel, toast } from "@/lib/ui-store";
-import { useSettings } from "@/lib/settings";
+import { useSettings, useStreakView } from "@/lib/settings";
+import { isStreakBadge } from "@/lib/streak-view";
+import { pendingRepair, repairLine, repairWorthTelling, writeCare } from "@/lib/streak-care";
 import { TrashIcon } from "./icons";
 import { useReaderState } from "./use-reader-state";
 import { startSync } from "@/lib/sync";
@@ -100,7 +102,21 @@ export function ProgressPanel() {
     }
     return { studied: finishedIn(studied), heard: finishedIn(heard) };
   }, [items, a, period]);
-  const got = BADGES.filter((b) => earned(b, stats));
+  // (Dec 22) Show / Quiet / Hidden: Hidden takes the streak out of Progress (headline and streak badges); days read stay
+  const streakView = useStreakView();
+  const shownBadges = streakView === "hidden" ? BADGES.filter((b) => !isStreakBadge(b.id)) : BADGES;
+  const got = shownBadges.filter((b) => earned(b, stats));
+  const daysRead = useMemo(() => ({ all: totals(a).days, month: totals(a, periodStart("month")).days }), [a]);
+  // (Dec 22) Quiet: a repair from sync is told here, once, instead of as a note over the page (streak-watcher.tsx)
+  const [repair, setRepair] = useState<string[] | null>(null);
+  useEffect(() => {
+    if (streakView !== "quiet") return;
+    const days = pendingRepair();
+    if (!days) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- a one-time note read from storage after hydration
+    setRepair(days);
+    writeCare({ repair: undefined });
+  }, [streakView]);
 
   return (
     <div className="flex h-full flex-col">
@@ -119,7 +135,17 @@ export function ProgressPanel() {
           <span className="text-accent">Guided reading →</span>
         </button>
 
-        {/* Streak headline */}
+        {/* Streak headline (Hidden, Dec 22: the days read instead, which a rest never takes away) */}
+        {streakView === "hidden" ? (
+          <div className="rounded-xl border border-line bg-raised px-4 py-3">
+            <p className="font-serif text-2xl font-semibold leading-tight text-ink">
+              {daysRead.month} {daysRead.month === 1 ? "day" : "days"} read this month
+            </p>
+            <p className="text-xs text-muted">
+              {daysRead.all} {daysRead.all === 1 ? "day" : "days"} in all
+            </p>
+          </div>
+        ) : (
         <div className="flex items-center gap-3 rounded-xl border border-line bg-raised px-4 py-3">
           <StreakIcon days={stats.streak} changeable className="text-3xl" />
           <div>
@@ -130,8 +156,10 @@ export function ProgressPanel() {
               {stats.streak ? "in a row" : "Read or listen for a minute to start a streak"}
               {stats.bestStreak > stats.streak ? ` · best ${stats.bestStreak}` : ""}
             </p>
+            {repair && repairWorthTelling(stats.streak) && <p className="mt-1 text-xs text-ink">{repairLine(repair, stats.streak)}</p>}
           </div>
         </div>
+        )}
 
         <section className="space-y-3" aria-label="Your reading">
           <div role="tablist" aria-label="Period" className="flex gap-1 overflow-x-auto">
@@ -182,10 +210,10 @@ export function ProgressPanel() {
 
         <section className="space-y-2" aria-label="Badges">
           <h3 className="flex items-baseline justify-between text-xs font-semibold uppercase tracking-wide text-faint">
-            Badges <span className="font-normal normal-case tracking-normal">{got.length} of {BADGES.length}</span>
+            Badges <span className="font-normal normal-case tracking-normal">{got.length} of {shownBadges.length}</span>
           </h3>
           <ul className="grid grid-cols-3 gap-2 min-[420px]:grid-cols-4">
-            {BADGES.map((b) => {
+            {shownBadges.map((b) => {
               const on = earned(b, stats);
               const v = Math.min(b.value(stats), b.target);
               return (
@@ -708,6 +736,8 @@ export function ProgressWatcher() {
   const { simple } = useMode();
   // Calm progress (Dec 15): "Show reading progress" off in Settings announces no levels or badges either
   const { showProgress } = useSettings();
+  // (Dec 22) streak badges are announced only with the streak on Show (still marked seen, so none pile up for later)
+  const streakView = useStreakView();
   useEffect(() => {
     startActivityTracking();
     startSync();
@@ -750,7 +780,8 @@ export function ProgressWatcher() {
           toast(levelNote(lvl, levelOf(xpOf(stats)).title, lvl === MAX_LEVEL), 4500);
           return; // a badge earned at the same moment is announced on the next check, a few seconds later
         }
-        const fresh = BADGES.filter((b) => now.includes(b.id) && !seen.has(b.id));
+        const fresh = BADGES.filter((b) => now.includes(b.id) && !seen.has(b.id) && (streakView === "show" || !isStreakBadge(b.id)));
+        if (!fresh.length && now.some((id) => !seen.has(id))) markSeen(now); // (only streak badges new: kept quiet)
         if (fresh.length) {
           markSeen(now);
           toast(`${fresh[0].icon} Badge earned: ${fresh[0].name}${fresh.length > 1 ? ` (+${fresh.length - 1} more)` : ""}`, 5000);
@@ -780,7 +811,7 @@ export function ProgressWatcher() {
       }
     }, 1500);
     return () => clearTimeout(t);
-  }, [a, items, ready, started, counts, simple, showProgress]);
+  }, [a, items, ready, started, counts, simple, showProgress, streakView]);
   return null;
 }
 

@@ -17,9 +17,12 @@ import { touch } from "./stamps";
 import { cardBadges } from "./issued-badges";
 import type { ListingInput, OwnListing, PublicListing } from "./open-groups";
 import { clearGroupSafety, type MessageReport } from "./group-safety";
+import { familyShare, openShare, quietForOpen, sharesBook, type Share } from "./share-defaults";
+import { getStreakView } from "./settings";
+import { isStreakBadge } from "./streak-view";
 
-/** `badges`: show the badges the team gave me in this group (on unless switched off; older groups lack it). */
-export type Share = { progress: boolean; reading: boolean; badges?: boolean };
+/** What I share with a group, and its defaults (Dec 22: open groups share nothing to compare by default): share-defaults.ts. */
+export type { Share };
 /** `dh`: this device's key pair for whispers in the group chat (made the first time the chat opens). `noWhispers`
  * (Dec 22, safety in groups): "Don't accept whispers" here; my card says so to the group, and whispers are hidden here. */
 export type MyGroup = { code: string; name: string; me: string; secret: string; share: Share; joined: number; dh?: { pub: JsonWebKey; priv: JsonWebKey }; noWhispers?: boolean };
@@ -65,7 +68,8 @@ export type Profile = {
   chaptersRead: number;
   chaptersHeard: number;
   studied: number;
-  bestStreak: number;
+  /** (Dec 22) Left out when the member's streak is Hidden. */
+  bestStreak?: number;
   /** All-time reading and listening, in minutes. */
   mins: number;
   traditions: number;
@@ -213,54 +217,69 @@ async function myCard(g: MyGroup, meta: GroupMeta | null, gid: string, mid: stri
     const badges = await cardBadges(gid, mid).catch(() => []);
     if (badges.length) card.badges = badges;
   }
-  if (g.share.progress) {
+  // (Dec 22) the group's books and the rest are two choices: an open group starts with the books only. Streak, time
+  // and the scorecard go only with progress shared; the streak goes unless Settings > Streak is Hidden (Quiet only
+  // means no announcements: a family group keeps seeing it).
+  const streakShared = getStreakView() !== "hidden";
+  const progress = g.share.progress;
+  const books = sharesBook(g.share);
+  if (progress || books) {
     const a = getActivity();
     const items = await allItems();
     const map = new Map(items.map((i) => [i.id, i]));
-    // each time through counts (re-reads too, as in the badges)
-    const studyDays = items.filter((i) => i.kind === "studied").flatMap((i) => [i.createdAt, ...(Array.isArray(i.again) ? i.again : [])].map((t) => dayKey(t)));
-    const t = totals(a, periodStart("week"));
-    const d = a.days[dayKey()];
-    card.streak = streaks(a, studyDays).current;
-    card.todayMins = d ? Math.round((d.r + d.l) / 60) : 0;
-    card.weekMins = Math.round((t.read + t.listen) / 60);
-    card.weekChapters = t.chapters;
-    card.studied = items.filter((i) => i.kind === "studied").length;
-    const bp = meta?.book ? bookProgress(map, meta.book.work, meta.book.book) : null;
-    card.book = bp && meta?.book ? { ...bp, of: { work: meta.book.work, book: meta.book.book } } : null;
-    if (meta?.book) {
-      // chapters of the book heard (every verse played), at any time
-      const prefix = `${meta.book.work}/${meta.book.book}/`;
-      const total = card.book?.total ?? findBook(meta.book.work, meta.book.book)?.chapters ?? 0;
-      let done = 0;
-      for (const k of totals(a).heard.keys()) if (k.startsWith(prefix)) done++;
-      card.heard = { done: Math.min(done, total), total };
-    } else card.heard = null;
-    // every book on the group's readings (the focus, up next and finished), at most 20
-    const heardKeys = [...totals(a).heard.keys()];
-    const readings = [...(meta?.book ? [meta.book] : []), ...(Array.isArray(meta?.list) ? meta!.list : [])].slice(0, 51);
-    card.books = {};
-    for (const b of readings) {
-      if (!b || typeof b.work !== "string" || typeof b.book !== "string") continue;
-      const p = bookProgress(map, b.work, b.book);
-      const total = p?.total ?? findBook(b.work, b.book)?.chapters ?? 0;
-      const prefix = `${b.work}/${b.book}/`;
-      card.books[`${b.work}/${b.book}`] = { studied: p?.done ?? 0, heard: Math.min(total, heardKeys.filter((k) => k.startsWith(prefix)).length), total };
+    if (progress) {
+      // each time through counts (re-reads too, as in the badges)
+      const studyDays = items.filter((i) => i.kind === "studied").flatMap((i) => [i.createdAt, ...(Array.isArray(i.again) ? i.again : [])].map((t) => dayKey(t)));
+      const t = totals(a, periodStart("week"));
+      const d = a.days[dayKey()];
+      if (streakShared) card.streak = streaks(a, studyDays).current;
+      card.todayMins = d ? Math.round((d.r + d.l) / 60) : 0;
+      card.weekMins = Math.round((t.read + t.listen) / 60);
+      card.weekChapters = t.chapters;
+      card.studied = items.filter((i) => i.kind === "studied").length;
     }
-    const s = statsNow(a, map);
-    const lv = levelOf(xpOf(s));
-    card.profile = {
-      level: lv.level,
-      title: lv.title,
-      badges: earnedEverywhere(s).map((b) => b.id), // as both sites count them, like the level
-      chaptersRead: s.chaptersRead,
-      chaptersHeard: s.chaptersHeard,
-      studied: s.studied,
-      bestStreak: s.bestStreak,
-      mins: Math.round((s.readSecs + s.listenSecs) / 60),
-      traditions: s.traditions,
-      booksDone: s.booksDone,
-    };
+    if (books) {
+      const bp = meta?.book ? bookProgress(map, meta.book.work, meta.book.book) : null;
+      card.book = bp && meta?.book ? { ...bp, of: { work: meta.book.work, book: meta.book.book } } : null;
+      if (meta?.book) {
+        // chapters of the book heard (every verse played), at any time
+        const prefix = `${meta.book.work}/${meta.book.book}/`;
+        const total = card.book?.total ?? findBook(meta.book.work, meta.book.book)?.chapters ?? 0;
+        let done = 0;
+        for (const k of totals(a).heard.keys()) if (k.startsWith(prefix)) done++;
+        card.heard = { done: Math.min(done, total), total };
+      } else card.heard = null;
+      // every book on the group's readings (the focus, up next and finished), at most 20
+      const heardKeys = [...totals(a).heard.keys()];
+      const readings = [...(meta?.book ? [meta.book] : []), ...(Array.isArray(meta?.list) ? meta!.list : [])].slice(0, 51);
+      card.books = {};
+      for (const b of readings) {
+        if (!b || typeof b.work !== "string" || typeof b.book !== "string") continue;
+        const p = bookProgress(map, b.work, b.book);
+        const total = p?.total ?? findBook(b.work, b.book)?.chapters ?? 0;
+        const prefix = `${b.work}/${b.book}/`;
+        card.books[`${b.work}/${b.book}`] = { studied: p?.done ?? 0, heard: Math.min(total, heardKeys.filter((k) => k.startsWith(prefix)).length), total };
+      }
+    }
+    if (progress) {
+      const s = statsNow(a, map);
+      const lv = levelOf(xpOf(s));
+      card.profile = {
+        level: lv.level,
+        title: lv.title,
+        // as both sites count them, like the level; streak badges only when the streak is shared (Fable, Dec 22)
+        badges: earnedEverywhere(s)
+          .filter((b) => streakShared || !isStreakBadge(b.id))
+          .map((b) => b.id),
+        chaptersRead: s.chaptersRead,
+        chaptersHeard: s.chaptersHeard,
+        studied: s.studied,
+        ...(streakShared ? { bestStreak: s.bestStreak } : {}),
+        mins: Math.round((s.readSecs + s.listenSecs) / 60),
+        traditions: s.traditions,
+        booksDone: s.booksDone,
+      };
+    }
   }
   if (g.share.reading) {
     const m = /^\/read\/([^/]+)\/([^/]+)\/(\d+)/.exec(location.pathname);
@@ -377,8 +396,9 @@ export const roleOf = (r: Roles | null, id: string) => (r?.owner === id ? "Group
 
 const secret = () => hex(crypto.getRandomValues(new Uint8Array(24)).buffer);
 
-export async function createGroup(name: string, me: string, book: GroupMeta["book"]): Promise<MyGroup> {
-  const g: MyGroup = { code: newCode(), name: name.trim().slice(0, 60) || "Study group", me: me.trim().slice(0, 40) || "Me", secret: secret(), share: { progress: true, reading: false }, joined: Date.now() };
+/** `open` (Dec 22): made to be listed in the directory, so it starts sharing nothing to compare (share-defaults.ts). */
+export async function createGroup(name: string, me: string, book: GroupMeta["book"], open = false): Promise<MyGroup> {
+  const g: MyGroup = { code: newCode(), name: name.trim().slice(0, 60) || "Study group", me: me.trim().slice(0, 40) || "Me", secret: secret(), share: open ? openShare() : familyShare(), joined: Date.now() };
   const meta: GroupMeta = { name: g.name, book: book ?? null, created: Date.now() };
   await updateMeta(g, meta, null);
   await publish(g, meta);
@@ -388,12 +408,12 @@ export async function createGroup(name: string, me: string, book: GroupMeta["boo
   return g;
 }
 
-/** Join with a code or invite link. Returns an error message, or null. */
-export async function joinGroup(input: string, me: string): Promise<string | null> {
+/** Join with a code or invite link. Returns an error message, or null. `open` (Dec 22): joined from the directory. */
+export async function joinGroup(input: string, me: string, open = false): Promise<string | null> {
   const code = normalizeCode(input.replace(/^.*[#&]group=/, ""));
   if (!code) return "That doesn’t look like a group code.";
   if (getGroups().some((g) => g.code === code)) return "You’re already in this group.";
-  const g: MyGroup = { code, name: "Study group", me: me.trim().slice(0, 40) || "Me", secret: secret(), share: { progress: true, reading: false }, joined: Date.now() };
+  const g: MyGroup = { code, name: "Study group", me: me.trim().slice(0, 40) || "Me", secret: secret(), share: open ? openShare() : familyShare(), joined: Date.now() };
   try {
     const view = await loadGroup(g, { publishFirst: false });
     if (!view.meta) return "That code didn’t unlock a group. Check it and try again.";
@@ -417,6 +437,18 @@ export async function leaveGroup(g: MyGroup) {
 
 export function updateMyGroup(code: string, patch: Partial<Pick<MyGroup, "me" | "share" | "dh" | "noWhispers">>) {
   saveGroups(getGroups().map((x) => (x.code === code ? { ...x, ...patch } : x)));
+}
+
+/**
+ * (Dec 22) This group turned out to be open (in the directory): if I never chose what to share, my streak, time and
+ * scorecard stop being shared here (the book's progress stays) and a one-time note says why. True when it changed.
+ */
+export function quietOpenGroup(code: string): boolean {
+  const g = getGroups().find((x) => x.code === code);
+  const next = g ? quietForOpen(g.share) : null;
+  if (!g || !next) return false;
+  updateMyGroup(code, { share: next });
+  return true;
 }
 
 export const inviteLink = (g: MyGroup) => `${location.origin}/#group=${g.code}`;
@@ -490,7 +522,22 @@ export function startGroups() {
   const refresh = () => {
     for (const g of getGroups()) void loadGroup(g).catch(() => null);
   };
-  if (getGroups().length) setTimeout(refresh, 8000);
+  // (Dec 22) before the first background update: a group sharing progress that I never chose and that is (or was) in
+  // the directory shares nothing to compare from now on (quietOpenGroup), so the card published next is the quiet one
+  const quietOpen = async () => {
+    for (const g of getGroups()) {
+      if (g.share.chosen || !g.share.progress) continue;
+      let open = openHere(g.code) || listedHere(g.code) || openKnown(g.code);
+      if (open === null) {
+        // (asked once, then remembered: a private group isn't asked again for a week)
+        const st = await getListing(g).catch(() => null);
+        if (st) noteOpenKnown(g.code, !!st.listing);
+        open = !!st?.listing;
+      }
+      if (open) quietOpenGroup(g.code);
+    }
+  };
+  if (getGroups().length) setTimeout(() => void quietOpen().catch(() => null).then(refresh), 8000);
   setInterval(() => document.visibilityState === "visible" && getGroups().length && refresh(), 5 * 60_000);
   document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && getGroups().length && refresh());
 }
@@ -553,7 +600,7 @@ export async function joinListed(lid: string, me: string): Promise<{ error: stri
   if (!code) return { error: "Couldn’t join the group." };
   noteOpenHere(code); // (Dec 22) an open group: its chat shows the norms at once, before the listing check answers
   if (getGroups().some((x) => x.code === code)) return { error: null, code }; // (already in it: just open it)
-  const err = await joinGroup(code, me);
+  const err = await joinGroup(code, me, true);
   return err ? { error: err } : { error: null, code };
 }
 
@@ -600,6 +647,34 @@ function noteOpenHere(code: string) {
     if (!all.includes(code)) localStorage.setItem(OPEN_HERE, JSON.stringify([...all, code].slice(-100)));
   } catch {
     /* fine without: the listing check still finds it */
+  }
+}
+
+/**
+ * (Dec 22) Whether a group is open (in the directory, or was), as last asked: { code: [open, when] }. Open is kept for
+ * good; "not open" for a week (a private group can be listed later), so private groups aren't asked on every start.
+ * Null: not known (or too old).
+ */
+const OPEN_KNOWN = "va-group-open-known:v1";
+const OPEN_RECHECK = 7 * 86_400_000;
+export function openKnown(code: string, now = Date.now()): boolean | null {
+  try {
+    const x = (JSON.parse(localStorage.getItem(OPEN_KNOWN) ?? "{}") as Record<string, [boolean, number]>)[code];
+    if (!Array.isArray(x) || typeof x[0] !== "boolean" || typeof x[1] !== "number") return null;
+    return x[0] || now - x[1] < OPEN_RECHECK ? x[0] : null;
+  } catch {
+    return null;
+  }
+}
+export function noteOpenKnown(code: string, open: boolean, now = Date.now()) {
+  try {
+    const all = JSON.parse(localStorage.getItem(OPEN_KNOWN) ?? "{}") as Record<string, [boolean, number]>;
+    all[code] = [open, now];
+    const keys = Object.keys(all);
+    for (const k of keys.slice(0, Math.max(0, keys.length - 100))) delete all[k];
+    localStorage.setItem(OPEN_KNOWN, JSON.stringify(all));
+  } catch {
+    /* fine without: asked again next time */
   }
 }
 

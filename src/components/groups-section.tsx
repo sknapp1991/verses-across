@@ -43,6 +43,9 @@ import {
   getListing,
   listedHere,
   openHere,
+  openKnown,
+  noteOpenKnown,
+  quietOpenGroup,
   saveListing,
   type ListingState,
 } from "@/lib/groups";
@@ -50,6 +53,7 @@ import { ListingForm, NEW_OPEN_EVENT, OpenGroupSettings } from "./open-group-set
 import { useGroupsUnread } from "@/lib/group-unread";
 import { ALL_BADGES } from "@/lib/achievements";
 import { fmtDuration } from "@/lib/activity";
+import { chose, sharesBook, type Share } from "@/lib/share-defaults";
 import { closePanel, openPanel, toast } from "@/lib/ui-store";
 import { CloseIcon, UsersIcon } from "./icons";
 import { Modal } from "./modal";
@@ -173,7 +177,7 @@ function CreateForm({ onDone, open = false }: { onDone: () => void; open?: boole
         try {
           rememberName(me.trim());
           const chosen = withBook && book ? { work: ref.work, book: ref.book } : null;
-          const g = await createGroup(name, me, chosen);
+          const g = await createGroup(name, me, chosen, open); // (Dec 22: made to be listed, so it shares nothing to compare at first)
           if (open) {
             setBusy(false);
             return setMade({ g, book: chosen });
@@ -243,7 +247,7 @@ function JoinForm({ onDone, code }: { onDone: () => void; code?: string }) {
         />
       )}
       <input value={me} onChange={(e) => setMe(e.target.value)} placeholder="Your name in the group" aria-label="Your name in the group" maxLength={40} className={field} autoFocus={!!code} />
-      <p className="text-xs text-faint">The group sees your name, streak, time this week, chapters of the group’s book you’ve studied and heard, and your scorecard (level, badges and totals). You can turn that off after joining.</p>
+      <p className="text-xs text-faint">The group sees your name, time this week, chapters of the group’s book you’ve studied and heard, and your scorecard (level, badges and totals), with your streak unless you’ve set it to Hidden. You can turn that off after joining.</p>
       {err && <p role="alert" className="text-ink">{err}</p>}
       <div className="flex gap-2">
         <button type="submit" disabled={busy} className={`${btn} flex-1 bg-accent font-medium text-accent-ink disabled:opacity-60`}>
@@ -327,7 +331,8 @@ function Scorecard({ id, m, onClose }: { id: string; m: Member; onClose: () => v
     ["Chapters read", String(n(p.chaptersRead))],
     ["Chapters heard", String(n(p.chaptersHeard))],
     ["Chapters studied", String(n(p.studied))],
-    ["Best streak", `${n(p.bestStreak)} ${n(p.bestStreak) === 1 ? "day" : "days"}`],
+    // (Dec 22) left out by a member whose streak is Hidden
+    ...(typeof p.bestStreak === "number" ? ([["Best streak", `${n(p.bestStreak)} ${n(p.bestStreak) === 1 ? "day" : "days"}`]] as [string, string][]) : []),
     ["Time reading and listening", fmtDuration(n(p.mins) * 60)],
     ["Books finished", String(n(p.booksDone))],
     ["Traditions explored", String(n(p.traditions))],
@@ -518,14 +523,34 @@ function GroupCard({ g }: { g: MyGroup }) {
   // its chat first shows (Settings asks the same); this device's own listing counts at once
   const askedListing = useRef(false);
   const chatShowing = open && view && view.members.length >= 2 && (tab ?? "chat") === "chat";
+  // (Dec 22) sharing progress here without having chosen it: ask whether the group is open as soon as the card opens
+  const shareUnchosen = !g.share.chosen && g.share.progress;
+  const openUnknown = openKnown(g.code) === null; // (remembered once asked: groups.ts openKnown)
   useEffect(() => {
-    if (!chatShowing || listing || askedListing.current) return;
+    if (!(chatShowing || (open && view && shareUnchosen && openUnknown)) || listing || askedListing.current) return;
     askedListing.current = true;
     getListing(g)
       .then(setListing)
       .catch(() => {});
-  }, [chatShowing, listing, g]);
-  const openGroup = !!listing?.listing || listedHere(g.code) || openHere(g.code);
+  }, [chatShowing, open, view, shareUnchosen, openUnknown, listing, g]);
+  useEffect(() => {
+    if (listing) noteOpenKnown(g.code, !!listing.listing);
+  }, [listing, g.code]);
+  const openGroup = !!listing?.listing || listedHere(g.code) || openHere(g.code) || openKnown(g.code) === true;
+  // (Dec 22) an open group, and I never chose what to share: my streak, time and scorecard stop being shared here (the
+  // book's progress stays), and a one-time note says why (share-defaults.ts quietForOpen)
+  useEffect(() => {
+    if (openGroup && shareUnchosen) quietOpenGroup(g.code);
+  }, [openGroup, shareUnchosen, g.code]);
+  const setShare = (patch: Partial<Share>) => {
+    updateMyGroup(g.code, { share: chose(g.share, patch) });
+    setTimeout(() => void refresh(), 0);
+  };
+  const noteSeen = () => {
+    const next: Share = { ...g.share };
+    delete next.quietNote;
+    updateMyGroup(g.code, { share: next });
+  };
   /**
    * The focus changed: a listed group's listing follows it, quietly, only on the leader's device (a co-leader's change
    * is skipped: only the leader may save the listing). Saved a moment ago (429): once more after 31 s.
@@ -638,6 +663,31 @@ function GroupCard({ g }: { g: MyGroup }) {
             </div>
           )}
 
+          {/* (Dec 22) once, after an open group's sharing was turned down for someone who never chose (share-defaults.ts) */}
+          {g.share.quietNote && (
+            <div role="note" className="space-y-2 rounded-lg border border-line bg-raised px-3 py-2 text-xs text-muted">
+              <p>
+                <span className="font-semibold text-ink">Your card is quieter here.</span> This is an open group, so people you don&apos;t know can see your
+                card. It now shows your name and your chapters of the group&apos;s books. Your streak, time, level, totals and earned badges stay with you
+                unless you choose to share them. Badges the team gave you still show unless you turn them off.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    noteSeen();
+                    setSettings(true);
+                  }}
+                  className="min-h-9 rounded-lg border border-line px-3 font-medium text-ink hover:bg-surface"
+                >
+                  Choose what to share
+                </button>
+                <button type="button" onClick={noteSeen} className="min-h-9 rounded-lg px-3 font-medium text-accent hover:underline">
+                  OK
+                </button>
+              </div>
+            </div>
+          )}
           {/* Chat · Reading · People, with Refresh and Settings as small icons (chat v2, hub 9e229ae8) */}
           <div className="flex items-center gap-1">
             <div role="tablist" aria-label={`${view?.meta?.name ?? g.name}: show`} className="flex flex-1 gap-1 rounded-lg bg-raised p-0.5">
@@ -950,17 +1000,17 @@ function GroupCard({ g }: { g: MyGroup }) {
                   className={field}
                 />
               </label>
+              {/* (Dec 22) two choices: the group's books, and the numbers to compare (open groups start with the books only) */}
               <label className="flex items-center gap-2 text-muted">
-                <input
-                  type="checkbox"
-                  checked={g.share.progress}
-                  onChange={(e) => {
-                    updateMyGroup(g.code, { share: { ...g.share, progress: e.target.checked } });
-                    setTimeout(() => void refresh(), 0);
-                  }}
-                  className="h-4 w-4 accent-[var(--accent)]"
-                />
-                Share my streak, time, progress, level and progress badges
+                <input type="checkbox" checked={sharesBook(g.share)} onChange={(e) => setShare({ book: e.target.checked })} className="h-4 w-4 accent-[var(--accent)]" />
+                Share my chapters of the group’s books
+              </label>
+              <label className="flex items-start gap-2 text-muted">
+                <input type="checkbox" checked={g.share.progress} onChange={(e) => setShare({ progress: e.target.checked })} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)]" />
+                <span>
+                  Share my time this week, level, totals and badges
+                  <span className="block text-[11px] text-faint">Your streak goes with them unless Settings › Streak is Hidden.</span>
+                </span>
               </label>
               <label className="flex items-center gap-2 text-muted">
                 <input

@@ -9,6 +9,7 @@ import { STORAGE_KEY } from "./theme-script";
 import { touch } from "./stamps";
 import { cleanTabs, isBookTab, MAX_TABS } from "./tab-kinds";
 import { deviceMode, startMode, type OpenOn, type UiMode } from "./simple-home";
+import { isStreakView, streakViewOf, type StreakView } from "./streak-view";
 import { coloursNewsDue, paletteForcesDark, startAccent, startPalette, type UiAccent, type UiPalette } from "./palette";
 import { cleanChoice, cleanOff, scripturesCardDue } from "./my-scriptures";
 import { isCanon, type Canon } from "./library-layers";
@@ -145,6 +146,13 @@ export type Settings = {
    * one tap away. Per device.
    */
   showProgress: boolean;
+  /**
+   * The streak: Show, Quiet or Hidden (Dec 22, docs/psychology-for-people-and-ai.md b2.2), set beside "Show reading
+   * progress". Null (never chosen) follows the mode: Simple Quiet, Advanced Show, and Quiet when "Show reading
+   * progress" is off (as before). Read it through streak-view.ts streakViewOf / useStreakView. Synced (Fable, Dec 22: groups
+   * sync, so linked devices must agree on what a group sees).
+   */
+  streakView: StreakView | null;
   /**
    * Rest days (Dec 22, Skylar: "a day grace period" for people who like streaks): how many missed days in any 7 a streak
    * skips over without breaking, used automatically. 0, 1 (default) or 2. See activity.ts streaks().
@@ -294,6 +302,7 @@ const DEFAULTS: Settings = {
   floatingNav: true,
   bottomTabs: true, // on by default on Verses Across phones (owner, Dec 15); an explicit false stays off
   showProgress: true,
+  streakView: null,
   restDays: 1,
   privateMode: false,
   textAlign: "start",
@@ -412,6 +421,7 @@ function read(): Settings {
       floatingNav: p.floatingNav !== false,
       bottomTabs: (p as { bottomTabs?: unknown }).bottomTabs !== false,
       showProgress: (p as { showProgress?: unknown }).showProgress !== false,
+      streakView: isStreakView((p as { streakView?: unknown }).streakView) ? (p as { streakView: StreakView }).streakView : null,
       restDays: ([0, 2] as const).find((x) => x === (p as { restDays?: unknown }).restDays) ?? 1,
       privateMode: (p as { privateMode?: unknown }).privateMode === true,
       textAlign: (["center", "end", "justify"] as const).find((x) => x === (p as { textAlign?: unknown }).textAlign) ?? "start",
@@ -475,7 +485,7 @@ export function getSettings(): Settings {
 }
 
 /** Settings that follow you to other devices with sync (sizes and layout stay per device). */
-export const SYNCED_SETTINGS = ["versions", "setups", "activeSetup", "palette", "versionColors", "langColors", "redLetter", "levelMarks", "highlightColor", "highlightExtra", "theme", "xrefOthers", "xrefOtherSide", "ttsMix", "ttsMixOrder", "ttsRecorded", "myScriptures", "addonsOff", "bibleCanon"] as const;
+export const SYNCED_SETTINGS = ["versions", "setups", "activeSetup", "palette", "versionColors", "langColors", "redLetter", "levelMarks", "highlightColor", "highlightExtra", "theme", "xrefOthers", "xrefOtherSide", "ttsMix", "ttsMixOrder", "ttsRecorded", "myScriptures", "addonsOff", "bibleCanon", "streakView"] as const;
 
 /** A saved or synced "Which Bible do you read?" (anything unknown: "any"). */
 export const cleanCanon = (x: unknown): Canon => (isCanon(x) ? x : "any");
@@ -620,3 +630,9 @@ export function useViewMode(): ViewMode {
   const narrow = useMediaQuery(NARROW_COLUMNS_QUERY, false);
   return view ?? (landscape || (wide && !narrow) ? "column" : "stacked");
 }
+
+/** The streak setting in effect (Dec 22): Show, Quiet or Hidden. See streak-view.ts streakViewOf. */
+export function useStreakView(): StreakView {
+  return streakViewOf(useSettings());
+}
+export const getStreakView = (): StreakView => streakViewOf(getSettings());
