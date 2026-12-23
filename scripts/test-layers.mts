@@ -134,7 +134,7 @@ check(
   groupsOf("judaism").map(([l, c]) => [l, (c as string[]).length]),
   [
     ["scripture", 3],
-    ["teaching", 16],
+    ["teaching", 33], // +17: Jerusalem Talmud (Zeraim), Midrash Rabbah, 15 Mishneh Torah shelves
   ],
 );
 check("Islam", groupsOf("islam"), [

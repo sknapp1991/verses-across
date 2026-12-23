@@ -102,9 +102,10 @@ export default function AboutPage() {
           <p>
             The scriptures are not ours. Every text is public domain or shared under an open licence by its translators
             and publishers, and each one is credited, with a link to its source, at the bottom of every chapter. A few are
-            shared for non-commercial use only: the William Davidson Talmud (via Sefaria) and the Bah&aacute;&rsquo;&iacute;
-            writings (&copy; Bah&aacute;&rsquo;&iacute; International Community). Please respect each text&rsquo;s own
-            licence if you copy it.
+            shared for non-commercial use only: the William Davidson Talmud, the Hebrew Midrash Rabbah (Torat Emet) and
+            Eliyahu Touger&rsquo;s Mishneh Torah (Moznaim), all via Sefaria, and the Bah&aacute;&rsquo;&iacute; writings
+            (&copy; Bah&aacute;&rsquo;&iacute; International Community). Please respect each text&rsquo;s own licence if
+            you copy it.
           </p>
           <p>
             The texts are shown as published: we change formatting only, never wording. Every translation is the work of

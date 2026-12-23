@@ -93,6 +93,10 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   qalementos: ["ai-qal", "grebaut-qal"],
   mishnah: ["kulp", "mishnah-he"],
   talmud: ["davidson", "talmud-he"],
+  yerushalmi: ["guggenheimer", "yerushalmi-he"],
+  "midrash-rabbah": ["sefaria-midrash", "midrash-he"],
+  // Touger, not the public-domain Hyamson: it has nearly every treatise, so a first visit isn't an empty column.
+  "mishneh-torah": ["touger", "mishneh-he"],
   hadith: ["hadith-ar"],
   upanishads: ["muller"],
   ramayana: ["griffith-ry"],

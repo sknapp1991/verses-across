@@ -5,9 +5,10 @@ Every text in Verses Across is public domain or carries an open licence. Each ve
 attribution is shown under the text in the reader. The table below covers the Bibles. Licences were
 checked on the eBible.org details page and catalog on 2026-11-03.
 
-**One non-commercial text:** the William Davidson Talmud (English, via Sefaria) is **CC BY-NC**. That is
-fine because Verses Across is free, with no ads and no purchases. If that ever changes, this text must
-be removed or licensed first. Every other text allows commercial use.
+**Non-commercial texts:** the William Davidson Talmud (English), the Hebrew Midrash Rabbah (Torat Emet)
+and Eliyahu Touger's English Mishneh Torah (Moznaim), all via Sefaria, are **CC BY-NC**. That is fine
+because Verses Across is free, with no ads and no purchases. If that ever changes, these texts must be
+removed or licensed first. The Bahá'í writings are also for non-commercial use only (see below).
 
 These licences cover the texts only. The app's own code is under the AGPL (see `LICENSE` and `README.md`).
 
@@ -278,6 +279,31 @@ each segment labelled "2a:3":
   Talmud (Rabbi Adin Even-Israel Steinsaltz), **CC BY-NC** via Sefaria — credit shown; allowed because
   Verses Across is non-commercial (free forever, no ads). The bold literal translation and the
   explanation woven into it are shown together as plain text.
+
+## Midrash Rabbah (Judaism, added Dec 2026)
+
+All ten books via Sefaria's API (`scripts/import-sefaria-midrash.ts`); footnotes and formatting removed.
+- **Sefaria** – "The Sefaria Midrash Rabbah, 2022", translated by Joshua Schreier (managing editor Jason
+  Rappoport), **CC BY** (credit shown).
+- **Hebrew** – "Midrash Rabbah -- TE", Torat Emet (toratemetfreeware.com), **CC BY-NC** (credit shown; allowed
+  because Verses Across is free, with no ads).
+
+## Jerusalem Talmud (Judaism, added Dec 2026)
+
+Tractate Berakhot via Sefaria's API (same script).
+- **Guggenheimer** – English by Heinrich W. Guggenheimer (Berlin: De Gruyter, 1999-2015), **CC BY** (credit
+  shown). His commentary footnotes and the formatting are removed.
+- **Hebrew** – the Hebrew/Aramaic text of his edition, **CC BY** (credit shown).
+
+## Mishneh Torah (Judaism, added Dec 2026)
+
+Maimonides' code via Sefaria's API (same script); footnotes and formatting removed.
+- **Hyamson** – Moses Hyamson, 1937-1949, public domain: introduction, Book of Knowledge, Book of Love.
+- **Glazer** – Simon Glazer, 1927, public domain: introduction, Book of Knowledge.
+- **Touger** – Eliyahu Touger, © Moznaim Publications, **CC BY-NC** (credit shown; allowed because Verses
+  Across is free, with no ads): 86 of the 88 books, and the English shown first.
+- **Hebrew** – "Wikisource Mishneh Torah", **CC BY-SA** (credit shown; shared under the same licence).
+  Wikisource's asterisk marks are removed; a few chapters and halakhot are missing there.
 
 ## Hadith (Islam, added Nov 2026)
 
