@@ -93,6 +93,7 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   kogoshui: ["kato-hoshino"],
   "tarjuman-al-ashwaq": ["nicholson-tarjuman"],
   "idea-of-the-holy": ["harvey-1925"],
+  bijak: ["ahmad-shah"],
   "rig-veda-americanus": ["brinton", "nahuatl"],
   dhammapada: ["sujato", "pli"],
   tipitaka: ["sc-en", "sc-pli"],
