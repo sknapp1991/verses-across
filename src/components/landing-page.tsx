@@ -34,6 +34,11 @@ import { SITE_NAME, SITE_ORIGIN, SITE_SIDE } from "@/lib/site";
 import type { Version } from "@/lib/schema";
 import { BackLink, PageChrome } from "./page-chrome";
 import { SharePageButton } from "./share-page-button";
+import { overviewOf } from "@/lib/book-overviews-data";
+import { overviewView } from "@/lib/book-overviews";
+import { REF_PUBLIC } from "@/lib/ref";
+import { BookOverview } from "./book-overview";
+import { OverviewDraftSlot } from "./overview-draft-slot";
 
 type Page = Exclude<Landing, { kind: "redirect" }>;
 
@@ -200,6 +205,9 @@ export async function LandingPage({ l }: { l: Page }) {
   const prev = i > 0 ? l.books[i - 1] : undefined;
   const next = i >= 0 && i < l.books.length - 1 ? l.books[i + 1] : undefined;
   const ed = LIB ? "Editions" : "Versions";
+  // the book's overview (book-overviews.ts): to everyone once published and checked; a draft only on a founder's device
+  const overview = book ? overviewOf(l.work, book.id) : undefined;
+  const shown = overview && overview.published && overview.authoring.checkedBy ? overview : undefined;
   return (
     <main className="h-app overflow-y-auto bg-paper text-muted">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd(l, title, versions)) }} />
@@ -259,6 +267,8 @@ export async function LandingPage({ l }: { l: Page }) {
             <SharePageButton path={pathOf(l)} title={`${name} · ${SITE_NAME}`} text={`Read ${name} on ${SITE_NAME}`} />
           </p>
         </header>
+
+        {shown ? <BookOverview view={overviewView(shown, REF_PUBLIC)} /> : overview && book && !LIB ? <OverviewDraftSlot work={l.work} book={book.id} /> : null}
 
         {book ? (
           <section aria-labelledby="chapters-h" className="border-t border-line pt-6">

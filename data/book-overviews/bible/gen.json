@@ -1,0 +1,184 @@
+{
+  "work": "bible",
+  "book": "gen",
+  "published": false,
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Genesis, \"beginning\", is the first book of the Torah and of the Bible. It opens with the creation of the world and the first humans, then tells of the flood and the tower of Babel. From chapter 12 it follows one family through four generations: Abraham and Sarah, Isaac and Rebekah, Jacob and his twelve sons, ending with Joseph in Egypt.",
+  "tradition": "Jewish and Christian tradition hold that Moses wrote Genesis and the four books after it. Traditional commentators such as Adam Clarke defended this, while allowing that a few lines, like the account of Moses' death at the end of Deuteronomy, were added by a later hand.",
+  "historians": "Many modern scholars think the Torah was woven together from several older sources. The classic form of this view, the documentary hypothesis published by Julius Wellhausen in 1878, named four of them (J, E, D and P) and placed the final editing in or after the Babylonian exile of the 6th century BCE. Its details are still debated: some scholars doubt that one of the sources existed, and others date the whole later.",
+  "outline": [
+    {
+      "range": "1-11",
+      "title": "Beginnings: creation, Eden, the flood, Babel"
+    },
+    {
+      "range": "12:1-25:18",
+      "title": "Abraham and Sarah"
+    },
+    {
+      "range": "25:19-36:43",
+      "title": "Isaac, Jacob and Esau"
+    },
+    {
+      "range": "37-50",
+      "title": "Joseph and his brothers"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1",
+      "why": "The opening line."
+    },
+    {
+      "ref": "1:27",
+      "why": "Humans made in the image of God."
+    },
+    {
+      "ref": "3:1-7",
+      "why": "The serpent, the fruit and the first disobedience."
+    },
+    {
+      "ref": "9:12-17",
+      "why": "The rainbow as the sign of a covenant after the flood."
+    },
+    {
+      "ref": "12:1-3",
+      "why": "Abram's call and the promise of blessing."
+    },
+    {
+      "ref": "22:1-14",
+      "why": "The binding of Isaac."
+    },
+    {
+      "ref": "28:10-17",
+      "why": "Jacob's dream of a ladder to heaven."
+    },
+    {
+      "ref": "50:20",
+      "why": "Joseph's word to his brothers on harm turned to good."
+    }
+  ],
+  "themes": [
+    "Creation and order",
+    "Blessing and promise",
+    "Covenant",
+    "Rivalry between brothers",
+    "Leaving home and wandering",
+    "Purpose hidden in human choices"
+  ],
+  "people": [
+    {
+      "name": "Adam and Eve"
+    },
+    {
+      "name": "Cain and Abel"
+    },
+    {
+      "name": "Noah"
+    },
+    {
+      "name": "Abraham and Sarah"
+    },
+    {
+      "name": "Hagar and Ishmael"
+    },
+    {
+      "name": "Isaac and Rebekah"
+    },
+    {
+      "name": "Jacob and Esau"
+    },
+    {
+      "name": "Rachel and Leah"
+    },
+    {
+      "name": "Joseph"
+    }
+  ],
+  "places": [
+    {
+      "name": "Eden",
+      "ref": "eden"
+    },
+    {
+      "name": "Haran",
+      "ref": "haran"
+    },
+    {
+      "name": "Canaan",
+      "ref": "canaan"
+    },
+    {
+      "name": "Bethel",
+      "ref": "bethel"
+    },
+    {
+      "name": "Hebron",
+      "ref": "hebron"
+    },
+    {
+      "name": "Egypt",
+      "ref": "egypt"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "exo"
+      },
+      "why": "The story continues with Joseph's descendants in Egypt."
+    },
+    {
+      "link": {
+        "work": "jubilees",
+        "book": "jub"
+      },
+      "why": "An ancient Jewish retelling of Genesis."
+    },
+    {
+      "link": {
+        "work": "enoch",
+        "book": "1en"
+      },
+      "why": "Expands the brief notes on Enoch and the \"sons of God\" (5:21-24, 6:1-4)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Genesis itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "gen"
+      }
+    },
+    {
+      "title": "Adam Clarke, Commentary on the Bible, introduction to Genesis (1810-1826)",
+      "kind": "public-domain",
+      "opened": true
+    },
+    {
+      "title": "Julius Wellhausen, Prolegomena to the History of Israel (English translation 1885)",
+      "kind": "public-domain",
+      "opened": true,
+      "url": "https://www.gutenberg.org/ebooks/4732"
+    },
+    {
+      "title": "Christine Hayes, Introduction to the Old Testament, lecture 5: Critical Approaches to the Bible (Open Yale Courses)",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://oyc.yale.edu/religious-studies/rlst-145/lecture-5"
+    },
+    {
+      "title": "John J. Collins, Introduction to the Hebrew Bible (2004)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

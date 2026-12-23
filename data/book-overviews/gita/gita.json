@@ -1,0 +1,171 @@
+{
+  "work": "gita",
+  "book": "gita",
+  "published": false,
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Bhagavad Gita, \"the Song of the Lord\", is a Sanskrit dialogue of about 700 verses in 18 chapters. On a battlefield, the warrior Arjuna loses heart at the thought of fighting his own kin, and his charioteer Krishna answers him with a teaching on duty, the undying self, and the paths of action, knowledge and devotion.",
+  "tradition": "The Gita is part of the Mahabharata, in its sixth book, the Bhishma Parva, where Sanjaya tells the dialogue to the blind king Dhritarashtra (1:1). Tradition credits the epic, and so the Gita, to the sage Vyasa. Krishna is revered by Hindus as an avatar of the god Vishnu, and in the Gita he speaks as the Lord himself (4:7-8). The great Vedanta teachers Shankara, Ramanuja and Madhva all wrote commentaries on it.",
+  "historians": "Scholars do not agree on a date. Kashinath Telang, translating it in 1882, argued that it was older than the 3rd century BCE; a recent encyclopedia article places the epic's formation around the start of the Common Era. Telang also weighed whether the Gita was an original part of the epic or a later addition, a question he called one of considerable difficulty.",
+  "outline": [
+    {
+      "range": "1",
+      "title": "Arjuna's despair on the field"
+    },
+    {
+      "range": "2",
+      "title": "The undying self and the steady mind"
+    },
+    {
+      "range": "3-6",
+      "title": "Action without attachment, knowledge and meditation"
+    },
+    {
+      "range": "7-12",
+      "title": "Krishna's nature, the vision of his universal form, and devotion"
+    },
+    {
+      "range": "13-18",
+      "title": "The field and its knower, the three qualities, and renunciation"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1",
+      "why": "The frame: the blind king asks what happened on the field."
+    },
+    {
+      "ref": "2:20",
+      "why": "The self is not born and does not die."
+    },
+    {
+      "ref": "2:47",
+      "why": "Your concern is the action, never its fruits."
+    },
+    {
+      "ref": "4:7-8",
+      "why": "Whenever righteousness declines, \"I am born from age to age.\""
+    },
+    {
+      "ref": "6:5",
+      "why": "Raise the self by the Self."
+    },
+    {
+      "ref": "9:26",
+      "why": "A leaf, a flower, a fruit or water, offered with devotion."
+    },
+    {
+      "ref": "11:32",
+      "why": "\"Time am I\": the overwhelming vision."
+    },
+    {
+      "ref": "18:66",
+      "why": "The last great call: come to Krishna alone for shelter."
+    }
+  ],
+  "themes": [
+    "Dharma: one's own duty",
+    "Action without clinging to results",
+    "The eternal self",
+    "Devotion (bhakti)",
+    "Yoga as discipline of the mind",
+    "Surrender"
+  ],
+  "people": [
+    {
+      "name": "Krishna",
+      "ref": "krishna"
+    },
+    {
+      "name": "Arjuna",
+      "ref": "arjuna"
+    },
+    {
+      "name": "Sanjaya"
+    },
+    {
+      "name": "Dhritarashtra"
+    }
+  ],
+  "places": [
+    {
+      "name": "Kurukshetra, the field of the Kurus"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "mahabharata",
+        "book": "mbh6",
+        "chapter": 25
+      },
+      "name": "Mahabharata, Bhishma Parva, section 25",
+      "why": "The Gita in its place in the epic, in Ganguli's translation."
+    },
+    {
+      "link": {
+        "work": "upanishads",
+        "book": "katha"
+      },
+      "why": "An Upanishad with close parallels on the undying self."
+    },
+    {
+      "link": {
+        "work": "yoga-sutras",
+        "book": "ys"
+      },
+      "why": "Patanjali's short classic on yoga as discipline of the mind."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Bhagavad Gita itself, in Annie Besant's translation (1922) and in Sanskrit",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "gita",
+        "book": "gita"
+      }
+    },
+    {
+      "title": "The Mahabharata, Bhishma Parva, sections 25-42, in Kisari Mohan Ganguli's translation (1883-1896)",
+      "kind": "public-domain",
+      "opened": true,
+      "link": {
+        "work": "mahabharata",
+        "book": "mbh6",
+        "chapter": 25
+      }
+    },
+    {
+      "title": "The Mahabharata, Adi Parva, section 1 (Ganguli), on Vyasa as its author",
+      "kind": "public-domain",
+      "opened": true,
+      "link": {
+        "work": "mahabharata",
+        "book": "mbh1",
+        "chapter": 1
+      }
+    },
+    {
+      "title": "Kashinath Trimbak Telang, introduction to The Bhagavadgita (Sacred Books of the East 8, 1882)",
+      "kind": "public-domain",
+      "opened": true,
+      "url": "https://archive.org/details/bhagavadgtwi00tela"
+    },
+    {
+      "title": "Shyam Ranganathan, \"Bhagavad Gita\", Internet Encyclopedia of Philosophy",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://iep.utm.edu/bhagavad/"
+    },
+    {
+      "title": "J. A. B. van Buitenen, The Bhagavadgita in the Mahabharata (1981)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

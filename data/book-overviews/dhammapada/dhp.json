@@ -1,0 +1,153 @@
+{
+  "work": "dhammapada",
+  "book": "dhp",
+  "published": false,
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Dhammapada is an anthology of 423 short verses in 26 chapters. Its title joins dhamma (the teaching) and pada (a word, a verse or a path). Its sayings cover the mind, anger, craving, heedfulness and the way to freedom from suffering, often in pairs of contrasts.",
+  "tradition": "In the Theravada tradition the verses are held to be the Buddha's own words, spoken on many occasions, and the Dhammapada belongs to the Khuddaka Nikaya, the \"minor collection\" of the Pali Canon. A commentary traditionally credited to Buddhaghosa (5th century CE) gives a story for nearly every verse, telling when and to whom it was spoken.",
+  "historians": "Many of its verses also appear elsewhere in the Pali Canon, and related collections survive in other early languages: the Gandhari Dharmapada, the Patna Dharmapada, the Udanavarga (in Sanskrit and Tibetan) and versions in Chinese, with different order and wording. The chronicles of Sri Lanka record the Pali Canon being written down there in the 1st century BCE; when this collection took its present shape cannot be dated exactly.",
+  "outline": [
+    {
+      "range": "1-2",
+      "title": "Pairs, and heedfulness"
+    },
+    {
+      "range": "3-7",
+      "title": "The mind, flowers, fools, the wise, the perfected"
+    },
+    {
+      "range": "8-13",
+      "title": "Thousands, wrongdoing, violence, old age, oneself, the world"
+    },
+    {
+      "range": "14-18",
+      "title": "Buddhas, happiness, the dear, anger, stains"
+    },
+    {
+      "range": "19-23",
+      "title": "The just, the path, miscellany, hell, the elephant"
+    },
+    {
+      "range": "24-26",
+      "title": "Craving, the monk, the brahmin"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-2",
+      "label": "Dhammapada 1-2",
+      "why": "The opening pair: \"Intention is the leader of things.\""
+    },
+    {
+      "ref": "1:5",
+      "label": "Dhammapada 5",
+      "why": "Hatred is never ended by hatred."
+    },
+    {
+      "ref": "2:21",
+      "label": "Dhammapada 21",
+      "why": "Heedfulness is the state free of death."
+    },
+    {
+      "ref": "8:103",
+      "label": "Dhammapada 103",
+      "why": "The greatest conqueror conquers himself."
+    },
+    {
+      "ref": "12:160",
+      "label": "Dhammapada 160",
+      "why": "One is one's own master."
+    },
+    {
+      "ref": "14:183",
+      "label": "Dhammapada 183",
+      "why": "Avoid evil, do good, purify the mind: the teaching of the Buddhas."
+    },
+    {
+      "ref": "17:223",
+      "label": "Dhammapada 223",
+      "why": "Overcome anger with kindness."
+    },
+    {
+      "ref": "20:277",
+      "label": "Dhammapada 277",
+      "why": "All conditioned things are impermanent."
+    }
+  ],
+  "themes": [
+    "The mind as the source",
+    "Ending hatred with love",
+    "Heedfulness",
+    "Letting go of craving",
+    "Mastery of oneself",
+    "Impermanence"
+  ],
+  "people": [
+    {
+      "name": "The Buddha"
+    }
+  ],
+  "places": [],
+  "readNext": [
+    {
+      "link": {
+        "work": "tipitaka",
+        "book": "sn56",
+        "chapter": 11
+      },
+      "name": "The first teaching (Linked Discourses 56.11)",
+      "why": "The Buddha's first teaching, on the four noble truths."
+    },
+    {
+      "link": {
+        "work": "tipitaka",
+        "book": "mn"
+      },
+      "why": "The Middle Discourses, longer teachings from the same canon."
+    },
+    {
+      "link": {
+        "work": "diamond-sutra",
+        "book": "diamond-sutra"
+      },
+      "why": "A Mahayana sutra, for a different branch of the tradition."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Dhammapada itself, in Bhikkhu Sujato's translation (2021) and in Pali",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "dhammapada",
+        "book": "dhp"
+      }
+    },
+    {
+      "title": "F. Max Müller, introduction to The Dhammapada (Sacred Books of the East 10, 1881)",
+      "kind": "public-domain",
+      "opened": true,
+      "url": "https://archive.org/details/dhammapadacollection01ml"
+    },
+    {
+      "title": "SuttaCentral, parallels for the Dhammapada, verse by verse",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://suttacentral.net/dhp1-20"
+    },
+    {
+      "title": "John Brough, The Gandhari Dharmapada (1962)",
+      "kind": "modern",
+      "opened": false
+    },
+    {
+      "title": "K. R. Norman, The Word of the Doctrine (Dhammapada) (1997)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

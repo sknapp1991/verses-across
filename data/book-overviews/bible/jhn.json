@@ -1,0 +1,198 @@
+{
+  "work": "bible",
+  "book": "jhn",
+  "published": false,
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "John is the fourth of the New Testament's gospels: an account of Jesus from his first followers by the Jordan to his death and resurrection in Jerusalem. Much of its order and material differs from Matthew, Mark and Luke, with long speeches by Jesus and a set of miracles it calls signs. It says plainly why it was written: so that readers may believe and have life (20:31).",
+  "tradition": "Christian tradition names the author as John, son of Zebedee, one of the twelve, and identifies him with \"the disciple whom Jesus loved\" (13:23, 21:20-24). The early church writer Irenaeus says John published this gospel while living at Ephesus. Older commentators such as Albert Barnes gave the common opinion of his day as late in John's long life, about 97 or 98 CE, while noting that learned men differed on the date.",
+  "historians": "The book names no author, only the beloved disciple as its witness (21:24). Who that disciple was is debated: the early tradition says John son of Zebedee, while other scholars have suggested Lazarus, Thomas or Mary Magdalene. Many scholars link the gospel with a network of churches in Asia Minor, the \"Johannine community\", in the last decades of the 1st century CE, with some material that may go back to earlier Christians in Judea.",
+  "outline": [
+    {
+      "range": "1:1-18",
+      "title": "Prologue: the Word"
+    },
+    {
+      "range": "1:19-12:50",
+      "title": "Signs and public teaching"
+    },
+    {
+      "range": "13-17",
+      "title": "The last supper and farewell words"
+    },
+    {
+      "range": "18-20",
+      "title": "Arrest, death and resurrection"
+    },
+    {
+      "range": "21",
+      "title": "Epilogue by the lake"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-5",
+      "why": "The opening: the Word, life and light."
+    },
+    {
+      "ref": "1:14",
+      "why": "The Word becomes flesh."
+    },
+    {
+      "ref": "3:16",
+      "why": "God's love for the world, from the talk with Nicodemus."
+    },
+    {
+      "ref": "11:25-26",
+      "why": "\"I am the resurrection, and the life,\" said to Martha before Lazarus is raised."
+    },
+    {
+      "ref": "13:34-35",
+      "why": "The new commandment to love one another."
+    },
+    {
+      "ref": "14:6",
+      "why": "\"I am the way, the truth, and the life.\""
+    },
+    {
+      "ref": "20:30-31",
+      "why": "The book's own statement of its purpose."
+    },
+    {
+      "ref": "21:24",
+      "why": "The closing word about the witness behind the book."
+    }
+  ],
+  "themes": [
+    "Light and darkness",
+    "Believing and life",
+    "Signs that point beyond themselves",
+    "The \"I am\" sayings",
+    "Love among the disciples",
+    "Truth and witness"
+  ],
+  "people": [
+    {
+      "name": "Jesus"
+    },
+    {
+      "name": "John the Baptist"
+    },
+    {
+      "name": "Nicodemus"
+    },
+    {
+      "name": "The Samaritan woman"
+    },
+    {
+      "name": "Lazarus, Martha and Mary"
+    },
+    {
+      "name": "Mary Magdalene"
+    },
+    {
+      "name": "Thomas"
+    },
+    {
+      "name": "Simon Peter"
+    },
+    {
+      "name": "Pontius Pilate"
+    }
+  ],
+  "places": [
+    {
+      "name": "Galilee",
+      "ref": "galilee"
+    },
+    {
+      "name": "Cana"
+    },
+    {
+      "name": "Samaria",
+      "ref": "samaria"
+    },
+    {
+      "name": "Capernaum",
+      "ref": "capernaum"
+    },
+    {
+      "name": "Bethany",
+      "ref": "bethany"
+    },
+    {
+      "name": "Jerusalem",
+      "ref": "jerusalem"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "1jn"
+      },
+      "why": "A letter that shares John's language of light, love and truth."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "gen",
+        "chapter": 1
+      },
+      "why": "\"In the beginning\": the opening John echoes."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "mrk"
+      },
+      "why": "Another of the four gospels, for comparison."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Gospel of John itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "jhn"
+      }
+    },
+    {
+      "title": "Irenaeus, Against Heresies III.1 (Ante-Nicene Fathers translation)",
+      "kind": "public-domain",
+      "opened": true,
+      "link": {
+        "work": "ante-nicene-fathers",
+        "book": "irenaeus-3",
+        "chapter": 1
+      }
+    },
+    {
+      "title": "Albert Barnes, Notes on the New Testament, preface to John (1830s)",
+      "kind": "public-domain",
+      "opened": true
+    },
+    {
+      "title": "Christopher W. Skinner, \"The Beloved Disciple\", Bible Odyssey (Society of Biblical Literature)",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://www.bibleodyssey.org/articles/the-beloved-disciple/"
+    },
+    {
+      "title": "Paul Anderson, \"The Johannine Community\", Bible Odyssey (Society of Biblical Literature)",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://www.bibleodyssey.org/articles/the-johannine-community/"
+    },
+    {
+      "title": "Raymond E. Brown, The Gospel According to John (Anchor Bible, 1966-1970)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

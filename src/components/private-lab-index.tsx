@@ -15,6 +15,10 @@ import { graduatingPainting } from "@/lib/lab-paintings-graduating";
 import { VIEWS, isViewId, type ViewId } from "@/lib/private-lab-views";
 import { PrivateLabWeb } from "./private-lab-web";
 import { LabTopBar } from "./lab-top-bar";
+import { BOOK_OVERVIEWS } from "@/lib/book-overviews-data";
+import { overviewWords } from "@/lib/book-overviews";
+import { findBook } from "@/lib/catalog";
+import { bookLandingPath } from "@/lib/landing";
 
 type View = ViewId;
 const VIEW_KEY = "private-lab-view";
@@ -128,7 +132,37 @@ export function PrivateLabIndex() {
             </ul>
           </section>
         )}
+        {view === "cards" && <OverviewDrafts />}
       </div>
     </main>
+  );
+}
+
+/**
+ * The book overviews not yet public (book-overviews.ts; roadmap ST): each opens its book's page, where a founder's
+ * device shows the draft above the chapters (overview-draft-slot.tsx).
+ */
+function OverviewDrafts() {
+  const drafts = BOOK_OVERVIEWS.filter((o) => !o.published || !o.authoring.checkedBy);
+  if (!drafts.length) return null;
+  return (
+    <section aria-labelledby="overview-drafts" className="space-y-3">
+      <h2 id="overview-drafts" className="font-serif text-2xl font-semibold text-ink">
+        Book overviews <span className="text-base font-normal text-muted">({drafts.length} drafts)</span>
+      </h2>
+      <p className="text-sm text-muted">Written with AI, waiting for a second reader. Each shows on its book&rsquo;s page, on this device only.</p>
+      <ul className="space-y-2">
+        {drafts.map((o) => (
+          <li key={`${o.work}/${o.book}`}>
+            <Link href={bookLandingPath(o.work, o.book) ?? `/read/${o.work}/${o.book}`} className="flex flex-wrap items-baseline justify-between gap-x-3 rounded-2xl border border-line bg-panel p-4 hover:bg-raised">
+              <span className="font-serif text-lg font-semibold text-ink">{findBook(o.work, o.book)?.name ?? o.book} →</span>
+              <span className="text-xs text-muted">
+                {overviewWords(o)} words · {o.authoring.checkedBy ? "checked, not published" : "not yet checked"}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

@@ -1,0 +1,145 @@
+{
+  "work": "tao-te-ching",
+  "book": "ttc",
+  "published": false,
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Tao Te Ching is a short Chinese classic of 81 brief chapters, part verse and part saying, on the Tao (the Way) and te (its virtue or power). It praises softness, simplicity and wu wei, often translated \"non-action\": acting without forcing. It speaks to rulers and to anyone, and it is one of the central texts of Taoism.",
+  "tradition": "Tradition names its author as Laozi, \"the Old Master\", said to have been keeper of the archives at the Zhou court and to have met Confucius. In the account of the historian Sima Qian (1st century BCE), Laozi left for the west and, at the border pass, wrote a book of more than five thousand characters in two parts for Yin Xi, the keeper of the pass. The Zhuangzi already quotes sayings of Laozi (Zhuangzi 33).",
+  "historians": "Sima Qian's own account goes on to record attempts to identify Laozi with other known people, and few scholars outside China accept it fully today. Many see the book as an anthology, the work of many hands over a long time, reaching a fairly stable form by about the mid 3rd century BCE. Bamboo slips from a tomb at Guodian, dated around 300 BCE, hold about 2,000 characters matching it, and two silk copies from a Mawangdui tomb sealed in 168 BCE put the te half first.",
+  "outline": [
+    {
+      "range": "1-37",
+      "title": "The Book of the Tao"
+    },
+    {
+      "range": "38-81",
+      "title": "The Book of Te"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-2",
+      "why": "The opening: \"The Tao that can be trodden is not the enduring and unchanging Tao.\""
+    },
+    {
+      "ref": "8:1",
+      "why": "The highest excellence is like water."
+    },
+    {
+      "ref": "11:1",
+      "why": "The usefulness of emptiness: the hub of a wheel."
+    },
+    {
+      "ref": "25:1-2",
+      "why": "Something undefined and complete, before Heaven and Earth, given the name Tao."
+    },
+    {
+      "ref": "33:1",
+      "why": "Knowing others and knowing oneself."
+    },
+    {
+      "ref": "64:2",
+      "why": "Great things grow from the smallest beginnings."
+    },
+    {
+      "ref": "78:1-2",
+      "why": "Nothing is softer than water, yet nothing beats it against the hard."
+    }
+  ],
+  "themes": [
+    "The nameless Way",
+    "Wu wei: acting without forcing",
+    "Softness that overcomes the hard",
+    "Simplicity and few desires",
+    "The sage as ruler",
+    "Returning to the root"
+  ],
+  "people": [
+    {
+      "name": "Laozi (Lao Tzu)"
+    },
+    {
+      "name": "Yin Xi, the keeper of the pass"
+    },
+    {
+      "name": "Confucius",
+      "ref": "confucius"
+    }
+  ],
+  "places": [],
+  "readNext": [
+    {
+      "link": {
+        "work": "zhuangzi",
+        "book": "zhuangzi"
+      },
+      "why": "The other great early Taoist book, in stories and dialogues."
+    },
+    {
+      "link": {
+        "work": "liezi",
+        "book": "liezi"
+      },
+      "why": "A later Taoist book of fables."
+    },
+    {
+      "link": {
+        "work": "analects",
+        "book": "analects"
+      },
+      "why": "The sayings of Confucius, for the other side of the conversation."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Tao Te Ching itself, in James Legge's translation (1891) and in Classical Chinese",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "tao-te-ching",
+        "book": "ttc"
+      }
+    },
+    {
+      "title": "James Legge, introduction to The Texts of Taoism (Sacred Books of the East 39, 1891), which retells Sima Qian's account",
+      "kind": "public-domain",
+      "opened": true,
+      "url": "https://archive.org/details/sacredbookschin00legggoog"
+    },
+    {
+      "title": "Zhuangzi, chapter 33, in Herbert Giles's translation",
+      "kind": "public-domain",
+      "opened": true,
+      "link": {
+        "work": "zhuangzi",
+        "book": "zhuangzi",
+        "chapter": 33
+      }
+    },
+    {
+      "title": "Alan Chan, \"Laozi\", Stanford Encyclopedia of Philosophy (revised 2025)",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://plato.stanford.edu/entries/laozi/"
+    },
+    {
+      "title": "Sima Qian, Records of the Grand Historian (Shiji), chapter 63",
+      "kind": "public-domain",
+      "opened": false
+    },
+    {
+      "title": "Robert G. Henricks, Lao-Tzu: Te-Tao Ching, a translation of the Mawangdui texts (1989)",
+      "kind": "modern",
+      "opened": false
+    },
+    {
+      "title": "Robert G. Henricks, Lao Tzu's Tao Te Ching: A Translation of the Startling New Documents Found at Guodian (2000)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

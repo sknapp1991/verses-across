@@ -1,0 +1,183 @@
+{
+  "work": "enoch",
+  "book": "1en",
+  "published": false,
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "1 Enoch is a collection of Jewish visionary writings told in the voice of Enoch, the man in Genesis who \"walked with God\" (Genesis 5:24). It tells of angels called the Watchers who came down and corrupted the earth, of Enoch's journeys through heaven and the ends of the earth, of a figure called the Son of Man, of the courses of the sun and moon, and of the world's history told in animal symbols.",
+  "tradition": "The book presents itself as Enoch's own words, written for the righteous of a later age (1:1-2). The letter of Jude in the New Testament quotes it as a prophecy of \"Enoch, the seventh from Adam\" (Jude 14-15, quoting 1:9). The Ethiopian Orthodox Church counts it among its scriptures, and it survives complete only in Ge'ez, classical Ethiopic.",
+  "historians": "Scholars read it as at least five once separate booklets joined over time. The 1917 edition of R. H. Charles's translation dated the parts from before about 165 BCE to the 1st century BCE. Aramaic copies of several of the booklets have since been found among the Dead Sea Scrolls at Qumran, and the Enoch books are now commonly dated between about the 3rd century BCE and the 1st century CE. The Parables (chapters 37-71) have not been found at Qumran, and their date is less certain.",
+  "outline": [
+    {
+      "range": "1-36",
+      "title": "The Book of the Watchers"
+    },
+    {
+      "range": "37-71",
+      "title": "The Parables (or Similitudes)"
+    },
+    {
+      "range": "72-82",
+      "title": "The Book of the Heavenly Luminaries"
+    },
+    {
+      "range": "83-90",
+      "title": "The Dream Visions"
+    },
+    {
+      "range": "91-108",
+      "title": "The Epistle of Enoch, with closing pieces on Noah's birth"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:9",
+      "why": "The verse quoted in the letter of Jude."
+    },
+    {
+      "ref": "6:1-6",
+      "why": "The Watchers swear their oath on Mount Hermon."
+    },
+    {
+      "ref": "14:8-14",
+      "why": "Enoch is carried up to the heavenly house."
+    },
+    {
+      "ref": "46:1-2",
+      "why": "The Head of Days and the Son of Man."
+    },
+    {
+      "ref": "72:1",
+      "why": "The angel Uriel shows Enoch the laws of the sun and moon."
+    },
+    {
+      "ref": "90:37-38",
+      "why": "The end of the animal history: a white bull, and all transformed."
+    },
+    {
+      "ref": "91:12-17",
+      "why": "The last \"weeks\" of the Apocalypse of Weeks, ending in a new heaven."
+    },
+    {
+      "ref": "106:1-2",
+      "why": "The wondrous birth of Noah."
+    }
+  ],
+  "themes": [
+    "Fallen angels and the spread of evil",
+    "Judgment and hope for the righteous",
+    "Hidden knowledge revealed",
+    "The order of sun, moon and stars",
+    "History as a plan",
+    "The Son of Man"
+  ],
+  "people": [
+    {
+      "name": "Enoch",
+      "ref": "enoch"
+    },
+    {
+      "name": "Methuselah"
+    },
+    {
+      "name": "Noah"
+    },
+    {
+      "name": "Semjaza and Azazel, leaders of the Watchers"
+    },
+    {
+      "name": "Uriel, Raphael, Michael and Gabriel"
+    }
+  ],
+  "places": [
+    {
+      "name": "Mount Hermon",
+      "ref": "hermon"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "gen",
+        "chapter": 5
+      },
+      "why": "The few lines on Enoch in Genesis (5:21-24, then 6:1-4)."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "jud",
+        "chapter": 1
+      },
+      "why": "The New Testament letter that quotes 1 Enoch."
+    },
+    {
+      "link": {
+        "work": "jubilees",
+        "book": "jub"
+      },
+      "why": "Another Jewish work kept in the Ethiopian canon, which also tells of the Watchers."
+    },
+    {
+      "link": {
+        "work": "enoch2",
+        "book": "2en"
+      },
+      "why": "A later and different book of Enoch's travels."
+    }
+  ],
+  "sources": [
+    {
+      "title": "1 Enoch itself, in R. H. Charles's translation (1917)",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "enoch",
+        "book": "1en"
+      }
+    },
+    {
+      "title": "W. O. E. Oesterley, introduction to R. H. Charles, The Book of Enoch (SPCK, 1917)",
+      "kind": "public-domain",
+      "opened": true,
+      "url": "https://sacred-texts.com/bib/boe/boe002.htm"
+    },
+    {
+      "title": "The Letter of Jude, verses 14-15",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "jud",
+        "chapter": 1,
+        "verse": "14"
+      }
+    },
+    {
+      "title": "Kelley Coblentz Bautch, \"Enoch\", Bible Odyssey (Society of Biblical Literature)",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://www.bibleodyssey.org/articles/enoch/"
+    },
+    {
+      "title": "Sidnie White Crawford, \"The 'Other' Bible from Qumran\", Bible Odyssey (Society of Biblical Literature)",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://www.bibleodyssey.org/articles/the-other-bible-from-qumran/"
+    },
+    {
+      "title": "J. T. Milik, The Books of Enoch: Aramaic Fragments of Qumran Cave 4 (1976)",
+      "kind": "modern",
+      "opened": false
+    },
+    {
+      "title": "George W. E. Nickelsburg, 1 Enoch 1 (Hermeneia, 2001)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}
