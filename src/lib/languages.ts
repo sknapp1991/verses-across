@@ -36,6 +36,7 @@ export const LANGUAGES: Language[] = [
   { code: "zh", name: "Classical Chinese", native: "文言", dir: "ltr" },
   { code: "pa", name: "Punjabi (Gurmukhi)", native: "ਪੰਜਾਬੀ", dir: "ltr" },
   { code: "gez", name: "Ge'ez", native: "ግዕዝ", dir: "ltr" },
+  { code: "nah", name: "Nahuatl (Classical)", native: "Nāhuatlahtōlli", dir: "ltr" },
 ];
 
 export function getLanguage(code: string): Language {

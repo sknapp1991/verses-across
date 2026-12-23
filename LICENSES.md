@@ -339,6 +339,19 @@ Brihadaranyaka, Svetasvatara, Kaushitaki, Maitrayaniya) in F. Max Müller's tran
 the East vols. 1 (1879) and 15 (1884), public domain, from the Internet Sacred Text Archive
 (`scripts/import-upanishads.ts`). Footnotes are left out. (Müller didn't translate the Mandukya.)
 
+## Gap list, batch 1: Tirukkural, Kabir, Shinran, Hujwiri, Aztec hymns (added Dec 22 2026, `scripts/import-gap-1.ts`)
+
+All public domain (published 1890-1921); editions, translators and sources are in each version's catalog attribution.
+Footnotes, introductions, glosses, variant readings, notes and indexes are left out; slips are corrected (listed in the
+importer).
+- Wikisource: The Kural or the Maxims of Tiruvalluvar, tr. V. V. S. Aiyar (Madras, 1916), settled against two more 1916
+  scans (archive.org `in.ernet.dli.2015.102804`, `.203867`) and corrected against the page images.
+- Project Gutenberg: Songs of Kabir, tr. Rabindranath Tagore (1915, #6519); Buddhist Psalms of Shinran, tr. S. Yamabe
+  and L. Adams Beck (1921, #7015, with the book's own errata applied); The Kashf al-Mahjúb of al-Hujwírí, tr. R. A.
+  Nicholson (1911, #64786, with Nicholson's own corrections applied); Rig Veda Americanus, ed. D. G. Brinton (1890,
+  #14993, from the HTML edition that keeps the Nahuatl ç), both Brinton's English and the Nahuatl text he printed. Each
+  was also compared with the OCR of scans of the same printings on archive.org.
+
 ## Christian mystics, Protestant confessions, The City of God (added Dec 22 2026, `scripts/import-christian.ts`)
 
 All public domain; editions, translators and sources are in each version's catalog attribution. Footnotes, editors'

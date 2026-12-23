@@ -145,7 +145,7 @@ check("Islam", groupsOf("islam"), [
 check("Islam: Hadith shows its books under the row", flatLayer(layerGroups("islam", rel("islam").collections)[1].cols), true);
 check("Hinduism", groupsOf("hinduism"), [
   ["scripture", ["gita", "upanishads", "rigveda", "samaveda", "yajurveda", "atharvaveda"]],
-  ["beyond", ["mahabharata", "ramayana", "puranas", "dharmashastra"]],
+  ["beyond", ["mahabharata", "ramayana", "puranas", "tamil", "bhakti", "dharmashastra"]],
   ["teaching", ["jyotisha"]],
 ]);
 check("Yoga", groupsOf("yoga"), [["scripture", ["yoga-sutras"]], ["teaching", ["hyp"]]]);
