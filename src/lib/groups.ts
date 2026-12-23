@@ -17,7 +17,8 @@ import { touch } from "./stamps";
 import { cardBadges } from "./issued-badges";
 import type { ListingInput, OwnListing, PublicListing } from "./open-groups";
 import { clearGroupSafety, type MessageReport } from "./group-safety";
-import { clearRemovedNames, isRemoved } from "./group-removal";
+import { clearRemovedNames, isRemoved, MOVED_TEXT, moveProblem } from "./group-removal";
+import { moveSecret, openHandoff, sealHandoff, splitMoving, type Handoff } from "./group-move";
 import { familyShare, openShare, quietForOpen, sharesBook, type Share } from "./share-defaults";
 import { getStreakView } from "./settings";
 import { isStreakBadge } from "./streak-view";
@@ -26,7 +27,18 @@ import { isStreakBadge } from "./streak-view";
 export type { Share };
 /** `dh`: this device's key pair for whispers in the group chat (made the first time the chat opens). `noWhispers`
  * (Dec 22, safety in groups): "Don't accept whispers" here; my card says so to the group, and whispers are hidden here. */
-export type MyGroup = { code: string; name: string; me: string; secret: string; share: Share; joined: number; dh?: { pub: JsonWebKey; priv: JsonWebKey }; noWhispers?: boolean };
+export type MyGroup = {
+  code: string;
+  name: string;
+  me: string;
+  secret: string;
+  share: Share;
+  joined: number;
+  dh?: { pub: JsonWebKey; priv: JsonWebKey };
+  noWhispers?: boolean;
+  /** (Dec 23, step 2) the group moved here from another code: the old one, to read its chat for 90 days. */
+  prev?: { code: string; secret: string; at: number };
+};
 /**
  * A group's shared settings (sealed with the group key, so the server never reads them). `book` is the book the group
  * is reading now; `list` (my brother's ticket a92da77c, Nov 23) the others: up next (no `done`), and finished
@@ -34,7 +46,8 @@ export type MyGroup = { code: string; name: string; me: string; secret: string; 
  */
 export type GroupBook = { work: string; book: string };
 /** `norm` (Dec 22): the leader's own line under the group norms at the top of the chat (at most NORM_LINE_MAX). */
-export type GroupMeta = { name: string; book?: GroupBook | null; list?: (GroupBook & { done?: number })[]; created: number; norm?: string };
+/** `movedAt` (Dec 23, step 2): the group moved to this code then; the chat shows one pinned line about it. */
+export type GroupMeta = { name: string; book?: GroupBook | null; list?: (GroupBook & { done?: number })[]; created: number; norm?: string; movedAt?: number };
 export type Card = {
   name: string;
   at: number;
@@ -79,12 +92,21 @@ export type Profile = {
 /** `seen`: when this member's app last wrote their card (opened the group), from the server. */
 export type Member = Card & { id: string; mine: boolean; seen: number };
 /** Who runs the group, by member id (server: rolesAction in src/lib/group-server.ts). Null: no owner yet. */
-export type Roles = { owner: string; mods: Record<string, number>; joined: Record<string, number>; at: number; removed?: Record<string, number> };
+export type Roles = {
+  owner: string;
+  mods: Record<string, number>;
+  joined: Record<string, number>;
+  at: number;
+  removed?: Record<string, number>;
+  /** (Dec 23, step 2) this group moved to a new code (it only reads now); `from`: the new group's old gid. */
+  moved?: { at: number };
+  from?: string;
+};
 /**
  * `gid`: the group's id on the server (what badge proofs are made for). `removed` (Dec 23): the leader or a co-leader
  * removed me (src/lib/group-removal.ts): I can still read, but not post or update my card.
  */
-export type GroupView = { meta: GroupMeta | null; metaEtag: string | null; members: Member[]; roles: Roles | null; me: string; gid: string; removed: boolean };
+export type GroupView = { meta: GroupMeta | null; metaEtag: string | null; members: Member[]; roles: Roles | null; me: string; gid: string; removed: boolean; moved: { at: number } | null };
 
 const KEY = "va-groups:v1";
 let groups: MyGroup[] | null = null;
@@ -320,7 +342,8 @@ export async function loadGroup(g: MyGroup, opts: { publishFirst?: boolean } = {
   let meta: GroupMeta | null = null;
   if (raw?.meta) meta = await open<GroupMeta>(k.key, fromBase64(raw.meta.data)).catch(() => null);
   if (meta) noteFinished(g, meta);
-  if (opts.publishFirst !== false && !isRemoved(raw?.roles, await memberId(g.secret))) {
+  // (Dec 23, step 2) a moved group only reads: nothing is published to it
+  if (opts.publishFirst !== false && !isRemoved(raw?.roles, await memberId(g.secret)) && !raw?.roles?.moved) {
     await publish(g, meta);
     raw = await get();
   }
@@ -332,7 +355,13 @@ export async function loadGroup(g: MyGroup, opts: { publishFirst?: boolean } = {
     if (c) members.push({ ...c, id: m.id, mine: m.id === mine, seen: m.at ? Date.parse(m.at) : 0 });
   }
   members.sort((a, b) => (b.weekMins ?? -1) - (a.weekMins ?? -1) || a.name.localeCompare(b.name));
-  const view: GroupView = { meta, metaEtag: raw.meta?.etag ?? null, members, roles: raw.roles ?? null, me: mine, gid: k.id, removed: isRemoved(raw.roles, mine) };
+  const moved = raw.roles?.moved && typeof raw.roles.moved.at === "number" ? { at: raw.roles.moved.at } : null;
+  const view: GroupView = { meta, metaEtag: raw.meta?.etag ?? null, members, roles: raw.roles ?? null, me: mine, gid: k.id, removed: isRemoved(raw.roles, mine), moved };
+  // (Dec 23) the leader's whisper key, as first seen here: a later hand-off must carry the same one (group-move.ts)
+  if (raw.roles && !moved) {
+    const lead = members.find((m) => m.id === raw!.roles!.owner);
+    if (lead?.pub && typeof lead.pub.x === "string" && typeof lead.pub.y === "string") pinLeader(g.code, raw.roles.owner, lead.pub.x, lead.pub.y);
+  }
   lastViews.set(g.code, view);
   viewSubs.forEach((l) => l());
   return view;
@@ -530,7 +559,8 @@ export function startGroups() {
   if (started || typeof window === "undefined") return;
   started = true;
   const refresh = () => {
-    for (const g of getGroups()) void loadGroup(g).catch(() => null);
+    // (Dec 23, step 2) a group that moved to a new code: follow it, if this device was handed the code
+    for (const g of getGroups()) void loadGroup(g).then((v) => (v.moved && !v.removed ? followMove(g, v) : null)).catch(() => null);
   };
   // (Dec 22) before the first background update: a group sharing progress that I never chose and that is (or was) in
   // the directory shares nothing to compare from now on (quietOpenGroup), so the card published next is the quiet one
@@ -704,4 +734,167 @@ export function noteListedHere(code: string) {
   } catch {
     /* fine without */
   }
+}
+
+/* ---- Moving a group to a new code (Dec 23, docs/group-member-removal-plan.md step 2; src/lib/group-move.ts) ---- */
+
+/** The leader's whisper key per group, as this device first saw it on the leader's card: { code: { id, x, y } }. */
+const LEADER_KEYS = "va-group-leader-key:v1";
+type Pin = { id: string; x: string; y: string };
+function readPins(): Record<string, Pin> {
+  try {
+    const v = JSON.parse(localStorage.getItem(LEADER_KEYS) ?? "{}");
+    return v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, Pin>) : {};
+  } catch {
+    return {};
+  }
+}
+export function pinnedLeader(code: string): Pin | null {
+  const p = readPins()[code];
+  return p && typeof p.id === "string" && typeof p.x === "string" && typeof p.y === "string" ? p : null;
+}
+/** Kept once per leader: a new leader (a hand-over) is pinned afresh; the same leader's key isn't replaced. */
+function pinLeader(code: string, id: string, x: string, y: string) {
+  const had = pinnedLeader(code);
+  if (had && had.id === id) return;
+  try {
+    const all = readPins();
+    all[code] = { id, x, y };
+    const keys = Object.keys(all);
+    for (const k of keys.slice(0, Math.max(0, keys.length - 100))) delete all[k];
+    localStorage.setItem(LEADER_KEYS, JSON.stringify(all));
+  } catch {
+    /* fine without: the hand-off is then checked without the pin */
+  }
+}
+
+/** This device's whisper key pair for a group, made now if it has none (as the chat does: src/lib/group-chat.ts). */
+async function ensureDh(code: string): Promise<MyGroup | null> {
+  const g = getGroups().find((x) => x.code === code);
+  if (!g || g.dh) return g ?? null;
+  const pair = (await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveKey"])) as CryptoKeyPair;
+  const dh = { pub: await crypto.subtle.exportKey("jwk", pair.publicKey), priv: await crypto.subtle.exportKey("jwk", pair.privateKey) };
+  if (getGroups().find((x) => x.code === code)?.dh) return getGroups().find((x) => x.code === code)!; // (made meanwhile: keep the first)
+  updateMyGroup(code, { dh });
+  return getGroups().find((x) => x.code === code) ?? null;
+}
+
+/** Put the moved group in the old one's place (or, when it's here already, just take the old one off). */
+function replaceGroup(oldCode: string, g2: MyGroup) {
+  const list = getGroups();
+  if (list.some((x) => x.code === g2.code)) saveGroups(list.filter((x) => x.code !== oldCode));
+  else saveGroups(list.map((x) => (x.code === oldCode ? g2 : x)));
+}
+
+/** What the leader is told after a move: who was handed the new code, who needs a new invite. */
+export type MoveResult = { code: string; handed: string[]; needInvite: string[]; unlisted: boolean };
+const moveNotes = new Map<string, MoveResult>();
+/** The move's result, for the new group's card (the old card is gone by then), until the leader taps OK (this page view). */
+export const peekMoveNote = (code: string): MoveResult | null => moveNotes.get(code) ?? null;
+export const dismissMoveNote = (code: string) => void moveNotes.delete(code);
+
+/**
+ * The leader moves the group to a new code. `view`: the group as the server has it now; `confirmed`: the member ids the
+ * leader saw when they said yes (Fable, Dec 23: only they are handed the code; anyone who joined since needs a new
+ * invite). Each is handed it sealed for them; people with no whisper key need a new invite. The group's details (name,
+ * readings, focus, the leader's line) go with it; the chat starts empty. Throws a plain sentence.
+ */
+export async function moveGroup(g0: MyGroup, view: GroupView, confirmed: string[]): Promise<MoveResult> {
+  const problem = moveProblem(view.roles, view.me);
+  if (problem) throw new Error(problem);
+  if (!view.meta) throw new Error("Couldn’t read the group’s details. Refresh and try again.");
+  const g = await ensureDh(g0.code);
+  if (!g?.dh) throw new Error("This group isn’t on your list any more.");
+  const k1 = await keysFor(g.code);
+  const now = Date.now();
+  const code2 = newCode();
+  const k2 = await keysFor(code2);
+  const g2: MyGroup = { ...g, code: code2, secret: await moveSecret(g.secret, code2), prev: { code: g.code, secret: g.secret, at: now } };
+  const meta2: GroupMeta = { ...view.meta, movedAt: now };
+  await updateMeta(g2, meta2, null);
+  await publish(g2, meta2);
+  const { moving, later } = splitMoving(view.members, confirmed, view.roles?.removed);
+  const sealed = await sealHandoff({ gid: k1.id, oldKey: k1.key, me: view.me, dh: g.dh, code2, members: moving.map((m) => ({ id: m.id, pub: m.pub })), at: now });
+  const res = await fetch(`/api/group/${k1.id}/roles`, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-member-key": g.secret, "x-new-member-key": g2.secret },
+    body: JSON.stringify({ action: "move", to: k2.id, lead: sealed.lead, entries: sealed.to }),
+  }).catch(() => null);
+  if (!res) throw new Error(navigator.onLine ? "Couldn’t move the group right now. Try again." : "You’re offline. Try again when you’re back online.");
+  if (!res.ok) throw new Error(((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "Couldn’t move the group.");
+  // (Fable, Dec 23) an open group leaves the directory only now the move stands, so a failed move leaves it listed; the
+  // server also drops a moved group's listing on its own (joinOpen, the housekeeping)
+  let unlisted = false;
+  try {
+    const st = await getListing(g);
+    if (st.listing?.listed) {
+      await unlistGroup(g);
+      unlisted = true;
+    }
+  } catch {
+    /* not listed, or the directory isn't reachable: the server drops it when someone next asks */
+  }
+  const name = (id: string) => moving.find((m) => m.id === id)?.name ?? "Someone";
+  const result: MoveResult = {
+    code: code2,
+    handed: Object.keys(sealed.to).filter((id) => id !== view.me).map(name),
+    needInvite: [...sealed.missing.map(name), ...later.map((m) => m.name)],
+    unlisted,
+  };
+  moveNotes.set(code2, result);
+  replaceGroup(g.code, g2);
+  clearRemovedNames(g.code);
+  return result;
+}
+
+const following = new Map<string, Promise<{ ok: true; code: string } | { ok: false; error: string }>>();
+/**
+ * A member's app found its group moved: open this device's entry in the hand-off (checked as group-move.ts says), join
+ * the new code with the same name, share choices and whisper keys (a new secret, the same on each of my devices), get
+ * back a co-leader place, and put the new group in the old one's place. Sync carries it to my other devices.
+ */
+export function followMove(g: MyGroup, view: GroupView): Promise<{ ok: true; code: string } | { ok: false; error: string }> {
+  let p = following.get(g.code);
+  if (p) return p;
+  p = (async () => {
+    try {
+      if (!view.moved || view.removed || !view.roles) return { ok: false as const, error: MOVED_TEXT };
+      if (!getGroups().some((x) => x.code === g.code)) return { ok: false as const, error: MOVED_TEXT }; // (followed already)
+      const k1 = await keysFor(g.code);
+      const res = await fetch(`/api/group/${k1.id}/moved`, { cache: "no-store", headers: { "x-member-key": g.secret } }).catch(() => null);
+      if (!res) return { ok: false as const, error: "This group moved to a new code. You’re offline, so the app will try again later." };
+      if (!res.ok) return { ok: false as const, error: ((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? MOVED_TEXT };
+      const h = (await res.json()) as Handoff;
+      const got = await openHandoff({ h, gid: k1.id, oldCode: g.code, oldKey: k1.key, me: view.me, dh: g.dh, owner: view.roles.owner, pinned: pinnedLeader(g.code) });
+      if ("error" in got) return { ok: false as const, error: got.error };
+      // the new group: it says it came from here, and its details open with the new key
+      const k2 = await keysFor(got.code);
+      const r2 = await fetch(`/api/group/${k2.id}`, { cache: "no-store" }).catch(() => null);
+      const j2 = r2?.ok ? ((await r2.json()) as { meta: { data: string } | null; roles?: Roles | null }) : null;
+      const meta2 = j2?.meta ? await open<GroupMeta>(k2.key, fromBase64(j2.meta.data)).catch(() => null) : null;
+      if (!j2 || j2.roles?.from !== k1.id || !meta2) return { ok: false as const, error: "The new group couldn’t be opened yet. The app will try again later." };
+      const g2: MyGroup = { ...g, code: got.code, name: meta2.name || g.name, secret: await moveSecret(g.secret, got.code), prev: { code: g.code, secret: g.secret, at: got.at } };
+      if (!getGroups().some((x) => x.code === got.code)) {
+        const pub = await publish(g2, meta2);
+        if (pub === "removed") return { ok: false as const, error: "You were removed from the new group." };
+        // a co-leader gets their place back (and everyone their join time); fine without
+        await fetch(`/api/group/${k2.id}/roles`, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-member-key": g2.secret, "x-old-member-key": g.secret },
+          body: JSON.stringify({ action: "carry" }),
+        }).catch(() => null);
+      }
+      replaceGroup(g.code, g2);
+      return { ok: true as const, code: got.code };
+    } catch (e) {
+      // (Fable, Dec 23) the app's Private mode, or a browser that won't let it keep anything: say how to fix it;
+      // anything else (a full group, a network error): a plain note and the invite link as the way round it
+      if (e instanceof PrivateModeError) return { ok: false as const, error: "Turn off Private mode, then open the group again." };
+      const n = (e as { name?: string }).name;
+      if (n === "QuotaExceededError" || n === "SecurityError") return { ok: false as const, error: "Turn off private browsing, then open the group again." };
+      return { ok: false as const, error: `${(e as Error).message || "The app couldn’t move you to the new code."} Ask the group leader for the new invite link.` };
+    }
+  })().finally(() => following.delete(g.code));
+  following.set(g.code, p);
+  return p;
 }

@@ -333,9 +333,12 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
       const order = getGroups().map((g) => g.code);
       const rank = (c: string) => (order.includes(c) ? order.indexOf(c) : order.length);
       live.sort(([a], [b]) => rank(a) - rank(b));
-      // a group left on another device: this device's card goes too (it may have republished it meanwhile)
-      for (const g of getGroups()) if (!live.some(([c]) => c === g.code)) void dropIdentity(g).catch(() => null);
-      setGroupsFromSync(live.map(([, e]) => JSON.parse(e.v) as MyGroup));
+      // a group left on another device: this device's card goes too (it may have republished it meanwhile). (Dec 23) Not
+      // a group that moved to a new code: its card stays in the old group, so the old chat still shows names
+      const synced = live.map(([, e]) => JSON.parse(e.v) as MyGroup);
+      const movedFrom = new Set(synced.map((x) => x.prev?.code).filter((c): c is string => typeof c === "string"));
+      for (const g of getGroups()) if (!live.some(([c]) => c === g.code) && !movedFrom.has(g.code)) void dropIdentity(g).catch(() => null);
+      setGroupsFromSync(synced);
     } else if (area === "lab") {
       const earned: Record<string, string> = {};
       for (const [k, e] of live) {

@@ -547,6 +547,32 @@ check("the cap counts listed and under review only (hidden ones don't)", r.statu
   check("no card and not removed (left, or let back in before reopening): told to open the group again", x.status === 403 && /Open the group again/.test(String(x.body?.error)));
 }
 
+/* ---- 10d. (Dec 23, step 2; Fable) a group that moved to a new code leaves the directory ---- */
+{
+  now += 2 * 86_400_000; // (a fresh day: the day's listing counts start again)
+  const movedRoles = (g: { ids: string[] }) => bytes(JSON.stringify({ owner: g.ids[0], mods: {}, joined: {}, at: now, moved: { at: now, n: "0".repeat(32) } }));
+  const M = await makeGroup(1);
+  let x = await J(await PUT(M, M.keys[0], form(M.code), "198.51.100.90"));
+  const mlid = String((x.body?.listing as { lid?: string } | undefined)?.lid);
+  check("moved: a group is listed first", x.status === 200 && (x.body?.listing as { listed?: boolean })?.listed === true, JSON.stringify(x.body));
+  await bucket.put(`group/${M.gid}/roles`, movedRoles(M));
+  x = await J(await joinOpen(req(`/api/groups/open/${mlid}/join`, { method: "POST", ip: "198.51.100.91" }), mlid, env));
+  check("moved: joining from the directory is refused and hands out no code", x.status === 404 && !JSON.stringify(x.body).includes(M.code));
+  check("moved: and the listing is gone", !db.raw.prepare("SELECT 1 FROM group_listings WHERE lid = ?").get(mlid));
+  x = await J(await PUT(M, M.keys[0], form(M.code), "198.51.100.92"));
+  check("moved: it can't be listed again under the old code", x.status === 409 && (x.body as { moved?: boolean } | null)?.moved === true);
+  // the housekeeping (a stale row worked out again from the bucket) drops it too
+  const N = await makeGroup(1);
+  x = await J(await PUT(N, N.keys[0], form(N.code), "198.51.100.93"));
+  const nlid = String((x.body?.listing as { lid?: string } | undefined)?.lid);
+  check("moved: a second group is listed", x.status === 200);
+  await bucket.put(`group/${N.gid}/roles`, movedRoles(N));
+  db.raw.prepare("UPDATE group_listings SET stats_at = NULL WHERE lid = ?").run(nlid);
+  const shown = (await listOpen(req("/api/groups/open?x=moved"), env).then((r) => r.json())) as { listings: { lid: string }[] };
+  check("moved: the directory's housekeeping drops a moved group's listing", !shown.listings.some((l) => l.lid === nlid) && !db.raw.prepare("SELECT 1 FROM group_listings WHERE lid = ?").get(nlid));
+  check("housekeeping: moved is a reason to drop", dropReason({ members: 2, ownerSeen: new Date(now).toISOString(), moved: true }, now) === "moved");
+}
+
 /* ---- 11. the same tables everywhere ---- */
 const norm = (q: string) => q.replace(/\s+/g, " ").replace(/\s*([(),])\s*/g, "$1").trim();
 const sqlFile = readFileSync(new URL("../data/groups/listings.sql", import.meta.url), "utf8")

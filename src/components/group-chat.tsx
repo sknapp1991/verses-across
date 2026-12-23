@@ -263,6 +263,7 @@ export function GroupChat({
   norm,
   showNorms = false,
   removed = false,
+  moved = false,
   canRemove,
   onRemove,
 }: {
@@ -275,6 +276,8 @@ export function GroupChat({
   showNorms?: boolean;
   /** (Dec 23) I was removed from this group: read only */
   removed?: boolean;
+  /** (Dec 23, step 2) the group moved to a new code: read only */
+  moved?: boolean;
   /** (Dec 23) whether I may remove this member (the same rule as the server's), and asking to (a confirm follows) */
   canRemove?: (id: string) => boolean;
   onRemove?: (id: string) => void;
@@ -591,7 +594,13 @@ export function GroupChat({
       )}
       {removed ? (
         <p role="note" className="rounded-lg bg-raised px-3 py-2 text-xs text-muted">
-          You were removed from this group, so you can&apos;t post here. You can still read the chat, new messages included.
+          {moved
+            ? "You were removed from this group, so you can’t post here. The group has moved to a new code, so nothing new comes here."
+            : "You were removed from this group, so you can’t post here. You can still read the chat, new messages included."}
+        </p>
+      ) : moved ? (
+        <p role="note" className="rounded-lg bg-raised px-3 py-2 text-xs text-muted">
+          This group moved to a new code, so nothing can be posted here.
         </p>
       ) : (
         <>

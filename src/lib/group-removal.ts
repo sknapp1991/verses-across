@@ -122,3 +122,45 @@ export function forgetRemovedName(code: string, id: string, store: NameStore | n
   else delete all[code];
   writeNames(all, store);
 }
+
+/* ---- Step 2 (Dec 23): moving the group to a new code (src/lib/group-move.ts has the sealing) ---- */
+
+/** The one line the app shows, and (with "Reload…") what the server answers an old app's write with. */
+export const MOVED_TEXT = "This group moved to a new code.";
+export const MOVED_SERVER_TEXT = "This group moved to a new code. Reload the page to follow it.";
+/** The hand-off (and the old chat) stay this long. */
+export const MOVE_KEEP_MS = 90 * 86_400_000;
+/** At most this many entries (a group holds 50 people), and these sizes (base64 letters). */
+export const MOVE_MAX_ENTRIES = 60;
+export const MOVE_ENTRY_MAX = 800;
+export const MOVE_LEAD_MAX = 2000;
+
+type MoveRolesLike = { owner: string; mods: Record<string, number>; removed?: Record<string, number>; moved?: { at: number } } | null | undefined;
+
+/** Why `me` can't move the group (a plain sentence), or null when they can. The leader only. */
+export function moveProblem(roles: MoveRolesLike, me: string): string | null {
+  if (!roles) return "This group has no leader yet.";
+  if (isRemoved(roles, me)) return REMOVED_TEXT;
+  if (roles.moved) return "This group already moved to a new code.";
+  if (roles.owner !== me) return "Only the group leader can move the group to a new code.";
+  return null;
+}
+
+/** Clean a stored `moved` mark ({ at, n }); anything else is null. */
+export function cleanMoved(v: unknown): { at: number; n: string } | null {
+  if (!v || typeof v !== "object") return null;
+  const m = v as { at?: unknown; n?: unknown };
+  return typeof m.at === "number" && Number.isFinite(m.at) && typeof m.n === "string" && /^[a-f0-9]{16,64}$/.test(m.n) ? { at: m.at, n: m.n } : null;
+}
+
+/** Clean a stored `carry` list (a new group's: old member id → { m?: co-leader since, j: joined }). */
+export function cleanCarry(v: unknown): Record<string, { m?: number; j: number }> {
+  const out: Record<string, { m?: number; j: number }> = {};
+  if (!v || typeof v !== "object" || Array.isArray(v)) return out;
+  for (const [id, x] of Object.entries(v as Record<string, unknown>)) {
+    const c = x as { m?: unknown; j?: unknown } | null;
+    if (!ID.test(id) || !c || typeof c !== "object" || typeof c.j !== "number") continue;
+    out[id] = { j: c.j, ...(typeof c.m === "number" ? { m: c.m } : {}) };
+  }
+  return out;
+}

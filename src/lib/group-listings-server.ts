@@ -31,7 +31,7 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { HEX64, json, sha256hex, type Bucket } from "./sync-server";
 import { readRoles } from "./group-roles-server";
-import { isRemoved } from "./group-removal";
+import { isRemoved, MOVED_SERVER_TEXT } from "./group-removal";
 import { catalog, findBook, sideOfWork } from "./catalog";
 import { LIBRARY_SHELVES, SITE_SIDE, type Side } from "./site";
 import { cleanText, publicTextProblem } from "./text-guard";
@@ -134,6 +134,8 @@ export type GroupStats = {
   mods: Record<string, number>;
   cards: Set<string>;
   chat: boolean;
+  /** (Dec 23, step 2) the group moved to a new code: it can't be listed under this one. */
+  moved: boolean;
 };
 
 /** A group's numbers from the bucket's key list and times (plus its plain roles file). Nothing encrypted is opened. */
@@ -161,12 +163,17 @@ export async function groupStats(bucket: Bucket, gid: string): Promise<GroupStat
     mods: roles?.roles.mods ?? {},
     cards: new Set(cards.keys()),
     chat: !!chat,
+    moved: !!roles?.roles.moved,
   };
 }
 
 const AWAY = 30 * 86_400_000;
-/** Why a listing should go (housekeeping), or null: nobody left, the leader's card is gone, or the leader is away 30 days. */
-export function dropReason(s: Pick<GroupStats, "members" | "ownerSeen">, now: number): string | null {
+/**
+ * Why a listing should go (housekeeping), or null: nobody left, the leader's card is gone, the leader is away 30 days,
+ * or (Dec 23, step 2) the group moved to a new code (its old code would only lead to "moved").
+ */
+export function dropReason(s: Pick<GroupStats, "members" | "ownerSeen"> & { moved?: boolean }, now: number): string | null {
+  if (s.moved) return "moved";
   if (s.members === 0) return "empty";
   if (!s.ownerSeen) return "no leader";
   if (Date.parse(s.ownerSeen) < now - AWAY) return "leader away";
@@ -337,6 +344,7 @@ export async function putListing(request: Request, gid: string, env: ListingsEnv
   // the code must be this group's: worked out again here exactly as the app does it
   if ((await gidFromCode(typeof b.code === "string" ? b.code : "")) !== gid) return json({ error: "That code isn't this group's." }, 403);
   const s = await groupStats(c.bucket, gid);
+  if (s.moved) return json({ error: MOVED_SERVER_TEXT, moved: true }, 409);
   if (!s.owner || s.owner !== c.me) return json({ error: "Only the group leader can list the group." }, 403);
   if (!s.ownerSeen) return json({ error: "Open the group once, then try again." }, 409);
   const site = siteOf(env);
@@ -487,10 +495,15 @@ export async function joinOpen(request: Request, lid: string, env: ListingsEnv):
   const db = env.STATS_DB;
   await ensureListings(db);
   const row = await db
-    .prepare("SELECT code FROM group_listings WHERE lid = ? AND site = ? AND status = 'listed' AND code IS NOT NULL AND members < ?")
+    .prepare("SELECT code, gid FROM group_listings WHERE lid = ? AND site = ? AND status = 'listed' AND code IS NOT NULL AND members < ?")
     .bind(lid, siteOf(env), LISTING.full)
-    .first<{ code: string }>();
+    .first<{ code: string; gid: string }>();
   if (!row?.code) return json({ error: "This group isn't in the directory any more." }, 404);
+  // (Dec 23, step 2) a group that moved to a new code: its old code leads nowhere new, so the listing goes
+  if (env.SYNC && row.gid && (await readRoles(env.SYNC, row.gid))?.roles.moved) {
+    await dropRow(db, lid);
+    return json({ error: "This group isn't in the directory any more." }, 404);
+  }
   const now = clock(env);
   const since = iso(now - 3600_000);
   const who = await sha256hex(`${person}|${lid}|${await saltOf(db)}`);

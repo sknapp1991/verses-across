@@ -19,18 +19,71 @@
  *                that id. They can still read, and could join again under a new id (src/lib/group-removal.ts)
  *     unremove   the owner takes someone off `removed` (owner only: Fable, Dec 23); their app puts its card back when
  *                it next opens the group
+ *     move       (Dec 23, step 2) the owner moves the group to a new code: { to: gid2, lead, entries } with
+ *                x-new-member-key (the owner's secret in gid2). The new group (its details and the owner's card,
+ *                written by the owner's app first) gets its roles; the hand-off goes to groupmoved/<gid>/<n>; the
+ *                old roles get `moved` (compare-and-set: the first move wins). From then on the old group only reads
+ *                (src/lib/group-move.ts explains the hand-off and what a member's app checks)
+ *     carry      (in the NEW group) a member proves their old id (x-old-member-key) and gets back their co-leader
+ *                place and join time from `carry`; once per old id
  *
  * Stored in the clear at group/<gid>/roles: { owner, mods: { id: since }, joined: { id: first seen }, removed?: { id:
- * when }, at }. "Active" is a member's card written within 30 days (every member's app rewrites its card when it opens
+ * when }, moved?: { at, n }, from?: gid, carry?: { oldId: { m?, j } }, at }. "Active" is a member's card written within 30 days (every member's app rewrites its card when it opens
  * the group).
  */
-import { body, HEX64, json, sha256hex, toBase64, type Bucket } from "./sync-server";
+import { body, conditionalPut, HEX64, json, sha256hex, toBase64, type Bucket } from "./sync-server";
 import { readRoles, type Roles } from "./group-roles-server";
-import { isRemoved, REMOVED_TEXT, removeProblem, unremoveProblem } from "./group-removal";
+import {
+  isRemoved,
+  MOVE_ENTRY_MAX,
+  MOVE_KEEP_MS,
+  MOVE_LEAD_MAX,
+  MOVE_MAX_ENTRIES,
+  moveProblem,
+  MOVED_SERVER_TEXT,
+  REMOVED_TEXT,
+  removeProblem,
+  unremoveProblem,
+} from "./group-removal";
 
 const AWAY = 30 * 86_400_000;
 const bare = (etag: string) => etag.replace(/^W\//, "").replace(/"/g, "");
 const removedReply = () => json({ error: REMOVED_TEXT, removed: true }, 403);
+/** (Dec 23, step 2) the group moved to a new code: it only reads now. An old app shows this line, so it says what to do. */
+const movedReply = () => json({ error: MOVED_SERVER_TEXT, moved: true }, 409);
+const enc = (v: unknown) => new TextEncoder().encode(JSON.stringify(v)).buffer as ArrayBuffer;
+const B64ANY = /^[A-Za-z0-9+/=]+$/;
+
+/** A JSON body of at most `max` bytes (refused while reading, so a huge one is never held); null when too large or bad. */
+async function cappedJson(request: Request, max: number): Promise<Record<string, unknown> | null> {
+  if (Number(request.headers.get("content-length") ?? 0) > max) return null;
+  if (!request.body) return {};
+  const reader = request.body.getReader();
+  const parts: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    parts.push(value);
+  }
+  const all = new Uint8Array(size);
+  let at = 0;
+  for (const p of parts) {
+    all.set(p, at);
+    at += p.byteLength;
+  }
+  try {
+    const v = JSON.parse(new TextDecoder().decode(all) || "{}");
+    return v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
+}
 
 /** Members (id → when their card was last written); removed ids left out, even if a card of theirs slipped back. */
 async function members(bucket: Bucket, gid: string, roles: Roles | null) {
@@ -78,6 +131,7 @@ export async function putCard(request: Request, gid: string, member: string, buc
   if (key instanceof Response) return key;
   const r = await readRoles(bucket, gid);
   if (isRemoved(r?.roles, member)) return removedReply();
+  if (r?.roles.moved) return movedReply();
   const data = await body(request, 16 * 1024);
   if (data instanceof Response) return data;
   if (!(await bucket.head(key))) {
@@ -130,7 +184,9 @@ export async function postChat(request: Request, gid: string, bucket: Bucket): P
   const secret = request.headers.get("x-member-key") ?? "";
   if (secret.length < 32) return json({ error: "Not allowed" }, 403);
   const from = await sha256hex(secret);
-  if (isRemoved((await readRoles(bucket, gid))?.roles, from)) return removedReply();
+  const roles = (await readRoles(bucket, gid))?.roles;
+  if (isRemoved(roles, from)) return removedReply();
+  if (roles?.moved) return movedReply();
   // only someone whose card is in the group
   if (!(await bucket.head(`group/${gid}/${from}`))) return json({ error: "Join the group to chat." }, 403);
   let input: { ct?: unknown; to?: unknown };
@@ -172,16 +228,21 @@ export async function rolesAction(request: Request, gid: string, bucket: Bucket,
   const key = request.headers.get("x-member-key") ?? "";
   if (key.length < 32) return json({ error: "Not allowed" }, 403);
   const me = await sha256hex(key);
-  const b = ((await request.json().catch(() => null)) ?? {}) as { action?: string; target?: string };
+  // (Dec 23) capped: a move carries up to 60 sealed entries
+  const raw = await cappedJson(request, 96 * 1024);
+  if (!raw) return json({ error: "Bad request" }, 400);
+  const b = raw as { action?: string; target?: string; to?: unknown; lead?: unknown; entries?: unknown };
   const cur = await readRoles(bucket, gid);
   if (isRemoved(cur?.roles, me)) return removedReply();
+  if (cur?.roles.moved) return movedReply();
   const all = await members(bucket, gid, cur?.roles ?? null);
   if (!all.has(me)) return json({ error: "You're not in this group." }, 403);
   const active = (id: string) => (all.get(id) ?? 0) > now - AWAY;
   const write = async (roles: Roles) => {
     const next: Roles = { ...roles, at: now };
     if (next.removed && !Object.keys(next.removed).length) delete next.removed;
-    const data = new TextEncoder().encode(JSON.stringify(next)).buffer as ArrayBuffer;
+    if (next.carry && !Object.keys(next.carry).length) delete next.carry;
+    const data = enc(next);
     const r = cur ? await bucket.put(`group/${gid}/roles`, data, { onlyIf: { etagMatches: bare(cur.etag) } }) : await bucket.put(`group/${gid}/roles`, data);
     return r ? json({ ok: true, roles: next }) : json({ error: "Someone changed the group's roles first. Try again." }, 412);
   };
@@ -246,5 +307,161 @@ export async function rolesAction(request: Request, gid: string, bucket: Bucket,
     delete removed[target];
     return write({ ...roles, removed });
   }
+  if (b.action === "move") return moveAction(request, gid, bucket, cur, all, me, b, now);
+  if (b.action === "carry") {
+    // in the new group: a member who was in the old one proves their old id and gets their place back
+    const oldKey = request.headers.get("x-old-member-key") ?? "";
+    if (!roles.from || oldKey.length < 32) return json({ error: "Nothing to carry over." }, 400);
+    const old = await sha256hex(oldKey);
+    const c = roles.carry?.[old];
+    if (!c) return json({ error: "Nothing to carry over." }, 409);
+    const carry = { ...(roles.carry ?? {}) };
+    delete carry[old];
+    const mods = { ...roles.mods };
+    if (typeof c.m === "number" && me !== roles.owner) mods[me] = c.m;
+    return write({ ...roles, mods, joined: { ...roles.joined, [me]: Math.min(c.j, roles.joined[me] ?? c.j) }, carry });
+  }
   return json({ error: "Unknown action" }, 400);
+}
+
+/*
+ * The move (Dec 23, step 2). Checked: the caller is the owner (moveProblem); the new gid is fresh (no roles, only its
+ * details and the owner's new card); every entry is for someone in the group now (a card, not removed) or the owner;
+ * at most 60, each a short base64 string. Written in this order, so a lost race leaves nothing that matters: the
+ * hand-off under a fresh name, the new group's roles, then the old roles' `moved` mark (compare-and-set, the commit).
+ * A lost compare-and-set deletes the first two. The new gid isn't stored anywhere the old code can read.
+ */
+async function moveAction(
+  request: Request,
+  gid: string,
+  bucket: Bucket,
+  cur: { roles: Roles; etag: string },
+  all: Map<string, number>,
+  me: string,
+  b: { to?: unknown; lead?: unknown; entries?: unknown },
+  now: number,
+): Promise<Response> {
+  const roles = cur.roles;
+  const problem = moveProblem(roles, me);
+  if (problem) return json({ error: problem }, 403);
+  const to = typeof b.to === "string" ? b.to : "";
+  if (!HEX64.test(to) || to === gid) return json({ error: "Bad request" }, 400);
+  const newKey = request.headers.get("x-new-member-key") ?? "";
+  if (newKey.length < 32) return json({ error: "Bad request" }, 400);
+  const owner2 = await sha256hex(newKey);
+  if (typeof b.lead !== "string" || b.lead.length < 24 || b.lead.length > MOVE_LEAD_MAX || !B64ANY.test(b.lead)) return json({ error: "Bad request" }, 400);
+  const raw = b.entries;
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return json({ error: "Bad request" }, 400);
+  const entries = Object.entries(raw as Record<string, unknown>);
+  if (!entries.length || entries.length > MOVE_MAX_ENTRIES) return json({ error: "Bad request" }, 400);
+  const to2: Record<string, string> = {};
+  for (const [id, ct] of entries) {
+    if (typeof ct !== "string" || ct.length < 24 || ct.length > MOVE_ENTRY_MAX || !B64ANY.test(ct)) return json({ error: "Bad request" }, 400);
+    // never for someone removed; only for people in the group now
+    if (isRemoved(roles, id)) return json({ error: "Someone who was removed can't be handed the new code." }, 403);
+    if (!all.has(id)) return json({ error: "The new code can only go to people in the group. Refresh and try again." }, 400);
+    to2[id] = ct;
+  }
+  if (!to2[me]) return json({ error: "Bad request" }, 400);
+  // the new group: fresh, with the owner's details and card already there, and nothing else
+  const { objects } = await bucket.list({ prefix: `group/${to}/`, limit: 10 });
+  const names = objects.map((o) => o.key.slice(`group/${to}/`.length)).sort();
+  if (names.length !== 2 || !names.includes("meta") || !names.includes(owner2)) return json({ error: "The new group isn't ready. Try again." }, 409);
+  // what carries over, by old id: co-leader times and join times, for the people in the group now (not the owner)
+  const carry: Record<string, { m?: number; j: number }> = {};
+  for (const id of all.keys()) {
+    if (id === me || isRemoved(roles, id)) continue;
+    carry[id] = { j: roles.joined[id] ?? now, ...(typeof roles.mods[id] === "number" ? { m: roles.mods[id] } : {}) };
+  }
+  const n = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, "0")).join("");
+  const handoffKey = `groupmoved/${gid}/${n}`;
+  const roles2Key = `group/${to}/roles`;
+  await bucket.put(handoffKey, enc({ v: 1, by: me, at: now, lead: b.lead, to: to2 }));
+  // (Fable, Dec 23) the new roles only if none are there, and marked with this move's `n`: a second move naming the
+  // same new gid at the same moment can't overwrite them, and this request removes only what it wrote
+  const roles2: Roles & { mv: string } = { owner: owner2, mods: {}, joined: { [owner2]: roles.joined[me] ?? now }, at: now, from: gid, mv: n, ...(Object.keys(carry).length ? { carry } : {}) };
+  const mine2 = async () => {
+    const o = await bucket.get(roles2Key);
+    if (!o) return null;
+    try {
+      return (JSON.parse(new TextDecoder().decode(await o.arrayBuffer())) as { mv?: unknown }).mv === n ? o.httpEtag : null;
+    } catch {
+      return null;
+    }
+  };
+  // a lost commit: only the hand-off goes. (Fable, Dec 23) The new roles stay: a retry always makes a new code, so they
+  // can't be reached by anyone, and never deleting them makes this path safe whatever else raced it
+  const undo = () => bucket.delete(handoffKey);
+  if (await bucket.head(roles2Key)) {
+    await bucket.delete(handoffKey);
+    return json({ error: "The new group isn't ready. Try again." }, 409);
+  }
+  await bucket.put(roles2Key, enc(roles2));
+  if (!(await mine2())) {
+    await bucket.delete(handoffKey); // (another move wrote the new roles meanwhile: theirs stay)
+    return json({ error: "The new group isn't ready. Try again." }, 409);
+  }
+  // the commit: the old roles' `moved` mark, by compare-and-set. (Fable, Dec 23) If only `joined` changed meanwhile (a
+  // newcomer's card), try again on the fresh roles, so someone joining over and over can't block a move; the newcomer
+  // simply has no entry (they need a new invite). Anything else changed: refused, nothing left behind.
+  const same = (x: Roles) =>
+    x.owner === roles.owner && !x.moved && JSON.stringify(x.mods) === JSON.stringify(roles.mods) && JSON.stringify(x.removed ?? {}) === JSON.stringify(roles.removed ?? {});
+  let base = cur;
+  let next: Roles;
+  for (let attempt = 0; ; attempt++) {
+    next = { ...base.roles, moved: { at: now, n }, at: now };
+    if (await bucket.put(`group/${gid}/roles`, enc(next), { onlyIf: { etagMatches: bare(base.etag) } })) break;
+    const again = attempt < 4 ? await readRoles(bucket, gid) : null;
+    if (!again || !same(again.roles)) {
+      await undo();
+      return json({ error: "Someone changed the group's roles first. Try again." }, 412);
+    }
+    base = again;
+  }
+  return json({ ok: true, roles: next, moved: Object.keys(to2).length - 1 });
+}
+
+/* ---------------- GET /api/group/<gid>/moved ---------------- */
+
+/**
+ * (Dec 23, step 2) The hand-off, for one member: { by, at, lead, entry } with only the caller's own entry (null when
+ * there is none: someone removed, someone with no whisper key, someone not in the group). Kept 90 days.
+ */
+export async function getMoved(request: Request, gid: string, bucket: Bucket, now = Date.now()): Promise<Response> {
+  if (!HEX64.test(gid)) return json({ error: "Not found" }, 404);
+  const key = request.headers.get("x-member-key") ?? "";
+  if (key.length < 32) return json({ error: "Not allowed" }, 403);
+  const me = await sha256hex(key);
+  const moved = (await readRoles(bucket, gid))?.roles.moved;
+  if (!moved) return json({ error: "This group hasn't moved." }, 404);
+  if (now - moved.at > MOVE_KEEP_MS) return json({ error: "The move was more than 90 days ago. Ask the group leader for the new invite link." }, 410);
+  const obj = await bucket.get(`groupmoved/${gid}/${moved.n}`);
+  if (!obj) return json({ error: "This group hasn't moved." }, 404);
+  try {
+    const h = JSON.parse(new TextDecoder().decode(await obj.arrayBuffer())) as { by?: unknown; at?: unknown; lead?: unknown; to?: Record<string, unknown> };
+    const entry = h.to && Object.prototype.hasOwnProperty.call(h.to, me) && typeof h.to[me] === "string" ? (h.to[me] as string) : null;
+    return json({ by: h.by, at: h.at, lead: h.lead, entry });
+  } catch {
+    return json({ error: "This group hasn't moved." }, 404);
+  }
+}
+
+/* ---------------- PUT /api/group/<gid> (the details) ---------------- */
+
+/**
+ * Replace the group's sealed details. Once a group has an owner, only the owner and co-leaders may; a group made before
+ * roles stays open to every member until someone claims it. (Dec 23) A moved group refuses. Moved here from the route.
+ */
+export async function putMeta(request: Request, gid: string, bucket: Bucket): Promise<Response> {
+  if (!HEX64.test(gid)) return json({ error: "Not found" }, 404);
+  const roles = await readRoles(bucket, gid);
+  if (roles) {
+    if (roles.roles.moved) return movedReply();
+    const key = request.headers.get("x-member-key") ?? "";
+    const me = key.length >= 32 ? await sha256hex(key) : "";
+    if (!me || (me !== roles.roles.owner && !(me in roles.roles.mods))) return json({ error: "Only the group leader and co-leaders can change its readings." }, 403);
+  }
+  const data = await body(request, 16 * 1024);
+  if (data instanceof Response) return data;
+  return conditionalPut(bucket, `group/${gid}/meta`, data, request);
 }

@@ -6,11 +6,12 @@
  */
 import { GroupChat, MessageMenu, useGroupSafety } from "./group-chat";
 import { forgetRemovedName, noteRemovedName, removedNames, removeProblem } from "@/lib/group-removal";
-import { setMuted } from "@/lib/group-safety";
+import { lineView, setMuted } from "@/lib/group-safety";
 import { NORM_LINE_MAX } from "@/lib/open-groups";
 import { useStudy, type StudyItem } from "@/lib/study";
 import { clearGroupFocus, GROUP_FOCUS, takeGroupFocus } from "@/lib/group-share";
-import { sendChat } from "@/lib/group-chat";
+import { loadChat, sendChat, type ChatLine } from "@/lib/group-chat";
+import { MOVED_TEXT } from "@/lib/group-removal";
 import { useMode } from "@/lib/mode";
 import { SITE_NAME } from "@/lib/site";
 import Link from "next/link";
@@ -50,6 +51,11 @@ import {
   quietOpenGroup,
   saveListing,
   type ListingState,
+  dismissMoveNote,
+  followMove,
+  moveGroup,
+  peekMoveNote,
+  type MoveResult,
 } from "@/lib/groups";
 import { ListingForm, NEW_OPEN_EVENT, OpenGroupSettings } from "./open-group-settings";
 import { useGroupsUnread } from "@/lib/group-unread";
@@ -426,7 +432,9 @@ function GroupCard({ g }: { g: MyGroup }) {
   }, []);
   // (opened at its chat from the home page: a card mounting now, or one already on screen)
   const [wantChat, setWantChat] = useState(() => takeGroupFocus(g.code));
-  const [open, setOpen] = useState(wantChat);
+  // (Dec 23, step 2) this group was just moved here from another code on this device: what the leader needs to know
+  const [moveNote, setMoveNote] = useState<MoveResult | null>(() => peekMoveNote(g.code));
+  const [open, setOpen] = useState(wantChat || !!moveNote);
   useEffect(() => {
     const on = (e: Event) => {
       if ((e as CustomEvent<string>).detail !== g.code) return;
@@ -475,7 +483,8 @@ function GroupCard({ g }: { g: MyGroup }) {
   const here = findBook(ref.work, ref.book);
   const unread = useGroupsUnread()[g.code] ?? 0;
   const list = readingList(view?.meta ?? null);
-  const role = view ? myRole(view) : null;
+  // (a group that moved to a new code only reads: nobody runs it here any more)
+  const role = view && !view.moved ? myRole(view) : null;
   const key = (b: { work: string; book: string }) => `${b.work}/${b.book}`;
   // a chip's own key: a finished one carries when (the same book read again is a second chip)
   const chipKey = (b: { work: string; book: string; done?: number }) => (b.done ? `${key(b)}@${b.done}` : key(b));
@@ -602,13 +611,56 @@ function GroupCard({ g }: { g: MyGroup }) {
   };
   // (Dec 23) removing a member: who the confirm is asking about; the leader and co-leaders only (src/lib/group-removal.ts)
   const [removing, setRemoving] = useState<Member | null>(null);
-  const canRemove = (id: string) => !!view && !view.removed && !removeProblem(view.roles, view.me, id);
+  const canRemove = (id: string) => !!view && !view.removed && !view.moved && !removeProblem(view.roles, view.me, id);
   const askRemove = (id: string) => setRemoving(view?.members.find((m) => m.id === id) ?? null);
   const doRemove = async (m: Member) => {
     setRemoving(null);
     noteRemovedName(g.code, m.id, m.name); // (this device only: Settings can name them for "Let back in")
     if (!(await roleDo("remove", m.id, `${m.name} was removed from the group`))) forgetRemovedName(g.code, m.id);
   };
+  // (Dec 23, step 2) moving the group to a new code (the leader only; src/lib/group-move.ts): the confirm, and the work
+  const [moveAsk, setMoveAsk] = useState(false);
+  const [movingNow, setMovingNow] = useState(false);
+  // `confirmed`: the people the leader saw when they said yes (Fable, Dec 23: anyone who joined since needs an invite)
+  const doMove = async (confirmed: string[]) => {
+    if (movingNow) return;
+    setMovingNow(true);
+    try {
+      // the list as the server has it now (a removal a moment ago included)
+      const fresh = await loadGroup(g, { publishFirst: false });
+      await moveGroup(g, fresh, confirmed);
+      setMoveAsk(false);
+      toast("The group moved to a new code");
+    } catch (e) {
+      toast((e as Error).message);
+    } finally {
+      setMovingNow(false);
+    }
+  };
+  const doRemoveAndMove = async (m: Member) => {
+    setRemoving(null);
+    const confirmed = (view?.members ?? []).filter((x) => !x.mine && x.id !== m.id).map((x) => x.id);
+    noteRemovedName(g.code, m.id, m.name);
+    if (!(await roleDo("remove", m.id, `${m.name} was removed from the group`))) {
+      forgetRemovedName(g.code, m.id);
+      return;
+    }
+    await doMove(confirmed);
+  };
+  // a member's app: the group moved, so follow it (or say why it can't)
+  const [follow, setFollow] = useState<string | null>(null);
+  useEffect(() => {
+    if (!view?.moved || view.removed) return;
+    let live = true;
+    void followMove(g, view).then((r) => {
+      if (r.ok) toast("This group moved to a new code. You’re in the new one now.");
+      else if (live) setFollow(r.error);
+    });
+    return () => {
+      live = false;
+    };
+  }, [view, g]);
+  const [oldChat, setOldChat] = useState(false);
   const letBackIn = async (id: string, name: string) => {
     if (await roleDo("unremove", id, `${name} can come back now`)) forgetRemovedName(g.code, id);
   };
@@ -659,7 +711,10 @@ function GroupCard({ g }: { g: MyGroup }) {
             <div role="note" className="space-y-1.5 rounded-lg border border-line bg-raised px-3 py-2 text-xs text-muted">
               <p>
                 <span className="font-semibold text-ink">You were removed from this group.</span> You can&apos;t post or update your card here any
-                more. You can still read the chat and everyone&apos;s progress, new messages included, and report a message to the team.
+                more.{" "}
+                {view.moved
+                  ? "The group has since moved to a new code, so nothing new comes here. You can still read what was here, and report a message to the team."
+                  : "You can still read the chat and everyone’s progress, new messages included, and report a message to the team."}
               </p>
               <button
                 type="button"
@@ -677,6 +732,31 @@ function GroupCard({ g }: { g: MyGroup }) {
               </button>
             </div>
           )}
+          {/* (Dec 23, step 2) the group moved to a new code: following it, or why this device can't */}
+          {view?.moved && !view.removed && (
+            <div role="note" className="space-y-1.5 rounded-lg border border-line bg-raised px-3 py-2 text-xs text-muted">
+              <p>
+                <span className="font-semibold text-ink">{MOVED_TEXT}</span> {follow ?? "Opening the new one…"}
+              </p>
+              {follow && (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      await leaveGroup(g);
+                      toast("The group is off your list");
+                    } catch (e) {
+                      toast((e as Error).message);
+                    }
+                  }}
+                  className="min-h-9 rounded-lg border border-line px-3 font-medium text-ink hover:bg-surface"
+                >
+                  Take it off my list
+                </button>
+              )}
+            </div>
+          )}
+          {moveNote && <MovedNote note={moveNote} g={g} onDone={() => { dismissMoveNote(g.code); setMoveNote(null); }} />}
           {role?.takeover && view?.roles && (
             <div className="rounded-lg border border-accent/50 bg-accent-soft px-3 py-2 text-xs">
               <p className="text-ink">
@@ -764,6 +844,21 @@ function GroupCard({ g }: { g: MyGroup }) {
           {/* ---- Chat ---- */}
           {tabNow === "chat" && (
             <>
+              {/* (Dec 23, step 2) the group moved here: one pinned line, and this device's way back to the old chat */}
+              {typeof view?.meta?.movedAt === "number" && (
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-accent-soft px-3 py-1.5 text-xs text-ink">
+                  <span>
+                    📌 The group moved to a new code on {new Date(view.meta.movedAt).toLocaleDateString()}. Earlier messages stay readable in the old chat.
+                  </span>
+                  {/* (the old chat keeps each message 90 days, as every chat does: past that, the viewer says it's empty) */}
+                  {g.prev && (
+                    <button type="button" onClick={() => setOldChat(!oldChat)} aria-expanded={oldChat} className="ml-auto font-semibold text-accent underline-offset-2 hover:underline">
+                      {oldChat ? "Hide earlier messages" : "Show earlier messages"}
+                    </button>
+                  )}
+                </div>
+              )}
+              {oldChat && g.prev && <OldChat g={g} />}
               {book && (
                 // pinned: this week's focus and my next chapter of it, one tap away
                 <p className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-accent-soft px-3 py-1.5 text-xs text-ink">
@@ -791,6 +886,7 @@ function GroupCard({ g }: { g: MyGroup }) {
                     norm={typeof view.meta?.norm === "string" ? view.meta.norm.slice(0, NORM_LINE_MAX) : null}
                     showNorms={openGroup}
                     removed={view.removed}
+                    moved={!!view.moved}
                     canRemove={canRemove}
                     onRemove={askRemove}
                   />
@@ -1238,6 +1334,16 @@ function GroupCard({ g }: { g: MyGroup }) {
                 </div>
               )}
 
+              {/* (Dec 23, step 2) the leader: move the group to a new code (what fully removes someone) */}
+              {role?.owner && view && (
+                <div className="space-y-1">
+                  <button type="button" onClick={() => setMoveAsk(true)} className="text-xs text-accent underline-offset-2 hover:underline">
+                    Move the group to a new code…
+                  </button>
+                  <p className="text-[11px] text-faint">The people here get the new code through the app (or a link from you); anyone removed doesn&apos;t.</p>
+                </div>
+              )}
+
               {/* the open groups directory: list the group, or see that it's listed */}
               {view && <OpenGroupSettings g={g} book={book} groupName={view.meta?.name ?? g.name} state={listing} setState={setListing} />}
 
@@ -1261,14 +1367,64 @@ function GroupCard({ g }: { g: MyGroup }) {
       )}
       {/* (Dec 23) the in-page confirm (no window.confirm: JS dialogs block the page and fail the tests) */}
       <Modal open={!!removing} onClose={() => setRemoving(null)} variant="card" label="Remove from group">
-        {removing && <RemoveMember name={removing.name} onRemove={() => void doRemove(removing)} onCancel={() => setRemoving(null)} />}
+        {removing && (
+          <RemoveMember
+            name={removing.name}
+            leader={!!role?.owner}
+            onRemove={() => void doRemove(removing)}
+            onRemoveAndMove={() => void doRemoveAndMove(removing)}
+            onCancel={() => setRemoving(null)}
+          />
+        )}
+      </Modal>
+      <Modal open={moveAsk} onClose={() => !movingNow && setMoveAsk(false)} variant="card" label="Move the group to a new code">
+        {moveAsk && view && (
+          <MoveGroup view={view} busy={movingNow} onMove={() => void doMove(view.members.filter((x) => !x.mine).map((x) => x.id))} onCancel={() => setMoveAsk(false)} />
+        )}
       </Modal>
     </div>
   );
 }
 
-/** "Remove Sam from the group?": what it does and doesn't do, in plain words (docs/group-member-removal-plan.md step 1). */
-function RemoveMember({ name, onRemove, onCancel }: { name: string; onRemove: () => void; onCancel: () => void }) {
+/**
+ * "Remove Sam from the group?": what it does and doesn't do, in plain words (docs/group-member-removal-plan.md steps 1
+ * and 2). The leader can also move the group to a new code at once (what fully removes someone); a co-leader can't.
+ */
+function RemoveMember({ name, leader, onRemove, onRemoveAndMove, onCancel }: { name: string; leader: boolean; onRemove: () => void; onRemoveAndMove: () => void; onCancel: () => void }) {
+  if (leader)
+    return (
+      <div className="space-y-3 px-4 py-3 text-sm">
+        <div className="flex items-center justify-between">
+          <h2 className="font-serif text-lg font-semibold">Remove {name} from the group?</h2>
+          <button type="button" onClick={onCancel} aria-label="Close" className="flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-raised">
+            <CloseIcon />
+          </button>
+        </div>
+        <p className="text-muted">
+          {name} won&apos;t be able to post in the chat or change their card any more, and their card comes off the list. They aren&apos;t told why; their
+          app says they were removed.
+        </p>
+        <p className="text-muted">
+          <span className="font-semibold text-ink">Remove and move the group:</span> everyone else moves to a new code that {name} doesn&apos;t get (unless they rejoined under another
+          name: check the People list first). {name} keeps what they already saw (the chat and everyone&apos;s progress up to now), but sees nothing new.
+        </p>
+        <p className="text-muted">
+          <span className="font-semibold text-ink">Only stop them posting:</span> they can still read the chat and everyone&apos;s progress, new messages
+          included, and they still have the code, so they could join again.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={onRemoveAndMove} className={`${btn} w-full bg-accent font-medium text-accent-ink`}>
+            Remove {name} and move the group
+          </button>
+          <button type="button" onClick={onRemove} className={`${btn} flex-1 border border-line text-ink hover:bg-raised`}>
+            Only stop them posting
+          </button>
+          <button type="button" onClick={onCancel} className={`${btn} border border-line text-ink hover:bg-raised`}>
+            Cancel
+          </button>
+        </div>
+      </div>
+    );
   return (
     <div className="space-y-3 px-4 py-3 text-sm">
       <div className="flex items-center justify-between">
@@ -1282,8 +1438,8 @@ function RemoveMember({ name, onRemove, onCancel }: { name: string; onRemove: ()
         aren&apos;t told why; their app says they were removed.
       </p>
       <p className="text-muted">
-        They can still read the chat and everyone&apos;s progress, new messages included. They still have the code and could join again. Moving the group to
-        a fresh code (coming later) is what fully removes someone.
+        They can still read the chat and everyone&apos;s progress, new messages included. They still have the code and could join again. Only the group
+        leader can move the group to a new code, which is what fully removes someone.
       </p>
       <p className="text-xs text-faint">The group leader can let them back in from the group&apos;s Settings.</p>
       <div className="flex flex-wrap gap-2">
@@ -1294,6 +1450,117 @@ function RemoveMember({ name, onRemove, onCancel }: { name: string; onRemove: ()
           Cancel
         </button>
       </div>
+    </div>
+  );
+}
+
+/**
+ * (Dec 23, step 2) "Move the group to a new code?": who gets the new code through the app, who needs a new invite, and
+ * what someone removed keeps, in plain words.
+ */
+function MoveGroup({ view, busy, onMove, onCancel }: { view: GroupView; busy: boolean; onMove: () => void; onCancel: () => void }) {
+  const others = view.members.filter((m) => !m.mine);
+  const reach = others.filter((m) => m.pub && typeof m.pub.x === "string");
+  const noKey = others.filter((m) => !(m.pub && typeof m.pub.x === "string"));
+  const removed = Object.keys(view.roles?.removed ?? {}).length;
+  const names = (l: Member[]) => l.map((m) => m.name).join(", ");
+  return (
+    <div className="space-y-3 px-4 py-3 text-sm">
+      <div className="flex items-center justify-between">
+        <h2 className="font-serif text-lg font-semibold">Move the group to a new code?</h2>
+        <button type="button" onClick={onCancel} disabled={busy} aria-label="Close" className="flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-raised">
+          <CloseIcon />
+        </button>
+      </div>
+      {reach.length > 0 && (
+        <p className="text-muted">
+          These people get the new code through the app, sealed so only their device can open it, and move the next time they open the group:{" "}
+          <span className="text-ink">{names(reach)}</span>.
+        </p>
+      )}
+      {noKey.length > 0 && (
+        <p className="text-muted">
+          <span className="text-ink">{names(noKey)}</span> {noKey.length === 1 ? "hasn’t" : "haven’t"} opened the group chat yet, so the app can&apos;t hand
+          them the code. You&apos;ll get the new invite link to send them yourself.
+        </p>
+      )}
+      <p className="text-muted">
+        {removed > 0 ? "Nobody you removed gets the new code. " : ""}Anyone without it keeps what they already saw (the old chat and everyone&apos;s progress up
+        to now), but sees nothing new: the old group stops taking messages and updates.
+      </p>
+      <p className="text-muted">
+        The name, readings and focus come along. The chat starts fresh; earlier messages stay readable in the old chat. People have 90 days to open the app
+        and move over. Co-leaders who move through the app get their place back; anyone who comes in with a new invite joins as a plain member, so make them
+        co-leader again.
+      </p>
+      <p className="text-xs text-faint">Anyone who joins after you tap Move doesn&apos;t get the code through the app; you&apos;ll get the link to send them.</p>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" onClick={onMove} disabled={busy} className={`${btn} flex-1 bg-accent font-medium text-accent-ink disabled:opacity-50`}>
+          {busy ? "Moving…" : "Move the group"}
+        </button>
+        <button type="button" onClick={onCancel} disabled={busy} className={`${btn} border border-line text-ink hover:bg-raised`}>
+          Cancel
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** (Dec 23, step 2) After a move, on the leader's device: who was handed the code, and the link for the rest. */
+function MovedNote({ note, g, onDone }: { note: MoveResult; g: MyGroup; onDone: () => void }) {
+  const n = note.handed.length;
+  const m = note.needInvite.length;
+  return (
+    <div role="note" className="space-y-2 rounded-lg border border-accent/50 bg-accent-soft px-3 py-2 text-xs text-ink">
+      <p>
+        <span className="font-semibold">The group moved to a new code.</span>{" "}
+        {n ? `${n} ${n === 1 ? "person was" : "people were"} handed it; their app moves them the next time it opens the group.` : "Nobody else could be handed it through the app."}
+        {m ? ` ${m} ${m === 1 ? "needs" : "need"} a new invite: ${note.needInvite.join(", ")}. Send them the link below.` : ""}
+      </p>
+      {note.unlisted && <p>It was in the open groups directory under the old code, so it was taken out. You can list it again from Settings.</p>}
+      {m > 0 && <Invite g={g} />}
+      <button type="button" onClick={onDone} className="min-h-9 rounded-lg border border-line px-3 font-medium hover:bg-surface">
+        OK
+      </button>
+    </div>
+  );
+}
+
+/** (Dec 23, step 2) The old chat, read only, from this device's old code (kept with the group for 90 days). */
+function OldChat({ g }: { g: MyGroup }) {
+  const prev = g.prev;
+  const safety = useGroupSafety(prev?.code ?? "");
+  const [got, setGot] = useState<{ lines: ChatLine[]; names: Map<string, string> } | string | null>(null);
+  useEffect(() => {
+    if (!prev) return;
+    const old: MyGroup = { ...g, code: prev.code, secret: prev.secret };
+    delete old.prev;
+    let live = true;
+    (async () => {
+      const v = await loadGroup(old, { publishFirst: false });
+      const r = await loadChat(old, v.members, null);
+      if (live && r !== "same") setGot({ lines: r.lines, names: new Map(v.members.map((m) => [m.id, m.mine ? "You" : m.name])) });
+    })().catch((e) => live && setGot((e as Error).message));
+    return () => {
+      live = false;
+    };
+  }, [g, prev]);
+  if (!prev) return null;
+  if (got === null) return <p className="text-xs text-muted">Loading the earlier messages…</p>;
+  if (typeof got === "string") return <p className="text-xs text-muted">{got}</p>;
+  const shown = got.lines.filter((l) => lineView(safety, l) === "show");
+  return (
+    <div className="max-h-64 space-y-1 overflow-y-auto rounded-lg border border-line px-3 py-2 text-xs" aria-label="Earlier messages (the old chat, read only)">
+      {shown.length ? (
+        shown.map((l) => (
+          <p key={l.id} className="text-ink">
+            <span className="font-semibold">{got.names.get(l.from) ?? "Someone"}</span>
+            {l.whisper ? <span className="text-faint"> (whisper)</span> : null}: {l.text} <span className="text-[11px] text-faint">{new Date(l.at).toLocaleDateString()}</span>
+          </p>
+        ))
+      ) : (
+        <p className="text-muted">No earlier messages to show.</p>
+      )}
     </div>
   );
 }

@@ -12,11 +12,24 @@
  *  - (Fable, Dec 23) a card PUT that races a removal is deleted after its write; removing again clears a slipped card
  *  - other members and roles writes keep `removed` (the card PUT's joined bookkeeping, mod, owner)
  *  - this device's names for removed ids, with the in-memory copy when storage fails
+ *
+ * Step 2 (Dec 23): the group moves to a new code (src/lib/group-move.ts, rolesAction "move"/"carry", getMoved):
+ *  - only the leader may move (a co-leader, a member and a removed id are refused); a removed id can't be handed an
+ *    entry, nor someone not in the group; the new gid must be fresh; a lost race leaves nothing behind
+ *  - the stored hand-off has no entry for the removed id; each member gets only their own entry; members open theirs
+ *    (the leader's too, for their other devices); someone with no whisper key and the removed id get none
+ *  - the old group refuses writes (card, chat, details, roles, a second move) and still reads; leaving still works
+ *  - a forged or replayed hand-off is refused: another member's entry, one sealed by someone else, one copied from
+ *    another group, a `by` that isn't the leader, a swapped leader key against the pin
+ *  - carry: a co-leader gets their place back in the new group, once per old id; the removed id has nothing to carry
  */
 import { sha256hex, type Bucket } from "../src/lib/sync-server";
 import { getGroup, postChat, putCard, rolesAction, deleteCard } from "../src/lib/group-server";
 import { readRoles } from "../src/lib/group-roles-server";
-import { cleanRemoved, clearRemovedNames, forgetRemovedName, isRemoved, MAX_REMOVED, noteRemovedName, REMOVED_NAMES_KEY, REMOVED_TEXT, removedNames, removeProblem, unremoveProblem } from "../src/lib/group-removal";
+import { cleanRemoved, clearRemovedNames, forgetRemovedName, isRemoved, MAX_REMOVED, MOVE_KEEP_MS, moveProblem, noteRemovedName, REMOVED_NAMES_KEY, REMOVED_TEXT, removedNames, removeProblem, unremoveProblem } from "../src/lib/group-removal";
+import { getMoved, putMeta } from "../src/lib/group-server";
+import { moveSecret, openHandoff, pairKey, sealHandoff, splitMoving, type Handoff } from "../src/lib/group-move";
+import { deriveKeys, newCode, seal } from "../src/lib/secret-code";
 
 let pass = 0;
 let fail = 0;
@@ -28,13 +41,16 @@ function check(name: string, ok: unknown, detail = "") {
 
 /* ---- an in-memory bucket (as in scripts/test-group-listings.mts) ---- */
 type Obj = { data: ArrayBuffer; uploaded: Date; etag: string };
-function fakeBucket(): Bucket & { store: Map<string, Obj>; failNextRolesPut: boolean; beforePut: ((key: string) => void) | null } {
+type Hook = { key: string; run: () => void } | null;
+function fakeBucket(): Bucket & { store: Map<string, Obj>; failNextRolesPut: boolean; beforePut: ((key: string) => void) | null; beforePutOf: Hook; afterPutOf: Hook } {
   const store = new Map<string, Obj>();
   const meta = (key: string, o: Obj) => ({ key, httpEtag: `"${o.etag}"`, uploaded: o.uploaded, size: o.data.byteLength });
   const b = {
     store,
     failNextRolesPut: false,
     beforePut: null as ((key: string) => void) | null,
+    beforePutOf: null as Hook, // (once, just before a write to that key)
+    afterPutOf: null as Hook, // (once, just after a write to that key)
     async get(key: string) {
       const o = store.get(key);
       return o ? { ...meta(key, o), arrayBuffer: async () => o.data } : null;
@@ -49,6 +65,11 @@ function fakeBucket(): Bucket & { store: Map<string, Obj>; failNextRolesPut: boo
         b.beforePut = null;
         f(key); // (something that lands just before this write: a removal while a card PUT read its body)
       }
+      if (b.beforePutOf?.key === key) {
+        const h = b.beforePutOf;
+        b.beforePutOf = null;
+        h.run();
+      }
       const cur = store.get(key);
       if (b.failNextRolesPut && key.endsWith("/roles")) {
         b.failNextRolesPut = false;
@@ -57,6 +78,11 @@ function fakeBucket(): Bucket & { store: Map<string, Obj>; failNextRolesPut: boo
       if (opts?.onlyIf?.etagMatches && (!cur || cur.etag !== opts.onlyIf.etagMatches)) return null;
       const o = { data: value, uploaded: new Date(), etag: crypto.randomUUID().slice(0, 8) };
       store.set(key, o);
+      if (b.afterPutOf?.key === key) {
+        const h = b.afterPutOf;
+        b.afterPutOf = null;
+        h.run();
+      }
       return { httpEtag: `"${o.etag}"` };
     },
     async delete(key: string) {
@@ -239,6 +265,261 @@ check("no storage at all: no throw, held in memory", removedNames("G1", null)[sa
 const bad = mapStore();
 bad.setItem(REMOVED_NAMES_KEY, JSON.stringify({ G1: { [sam.id]: 7, notanid: "x", [ann.id]: "Ann" } }));
 check("damaged entries are cleaned", JSON.stringify(removedNames("G1", bad)) === JSON.stringify({ [ann.id]: "Ann" }));
+
+/* ================= step 2: the group moves to a new code ================= */
+{
+  type Dh = { pub: JsonWebKey; priv: JsonWebKey };
+  const makeDh = async (): Promise<Dh> => {
+    const pair = (await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveKey"])) as CryptoKeyPair;
+    return { pub: await crypto.subtle.exportKey("jwk", pair.publicKey), priv: await crypto.subtle.exportKey("jwk", pair.privateKey) };
+  };
+  const b64 = (u: Uint8Array) => Buffer.from(u).toString("base64");
+  const code1 = newCode();
+  const k1 = await deriveKeys(code1, "group");
+  const g1 = k1.id;
+  const u1 = `https://example.test/api/group/${g1}`;
+  const P = async () => ({ ...(await person()), dh: await makeDh() });
+  const L = await P(); // the leader
+  const C = await P(); // a co-leader
+  const A = await P(); // Ann, has opened the chat
+  const B = { ...(await person()), dh: undefined as Dh | undefined }; // Ben, never opened the chat: no whisper key
+  const S = await P(); // Sam, to be removed
+  const putIn = (gid: string, p: Person, secretKey = p.secret) =>
+    putCard(new Request(`https://example.test/api/group/${gid}/${p.id}`, { method: "PUT", headers: { "x-member-key": secretKey }, body: card() }), gid, p.id, bucket);
+  const act1 = (p: Person, action: string, extra: Record<string, unknown> = {}, headers: Record<string, string> = {}) =>
+    rolesAction(new Request(`${u1}/roles`, { method: "POST", headers: { "content-type": "application/json", "x-member-key": p.secret, ...headers }, body: JSON.stringify({ action, ...extra }) }), g1, bucket);
+  for (const p of [L, C, A, B, S]) await putIn(g1, p);
+  bucket.store.set(`group/${g1}/meta`, { data: card(), uploaded: new Date(), etag: "m2" });
+  await act1(L, "claim");
+  await act1(L, "mod", { target: C.id });
+  check("move setup: Sam removed (step 1)", (await act1(L, "remove", { target: S.id })).ok);
+
+  // the new group, as the leader's app makes it first: details (if-none-match) and the leader's new card
+  const fresh = async (from: typeof L) => {
+    const code2 = newCode();
+    const k2 = await deriveKeys(code2, "group");
+    const s2 = await moveSecret(from.secret, code2);
+    const id2 = await sha256hex(s2);
+    const m = await putMeta(new Request(`https://example.test/api/group/${k2.id}`, { method: "PUT", headers: { "if-none-match": "*" }, body: card() }), k2.id, bucket);
+    const c = await putIn(k2.id, { secret: s2, id: id2 });
+    return { code2, k2, s2, id2, ok: m.ok && c.ok };
+  };
+  const n2 = await fresh(L);
+  check("the new group's details and the leader's card go in first", n2.ok);
+  check("moveSecret is the same on every device (and differs per code)", (await moveSecret(L.secret, n2.code2)) === n2.s2 && (await moveSecret(L.secret, newCode())) !== n2.s2);
+  const members = [C, A, B, S].map((p) => ({ id: p.id, pub: p.dh?.pub }));
+  const honest = await sealHandoff({ gid: g1, oldKey: k1.key, me: L.id, dh: L.dh, code2: n2.code2, members: members.filter((m) => m.id !== S.id) });
+  check("sealing: Ben (no whisper key) needs a new invite", honest.missing.length === 1 && honest.missing[0] === B.id && !(B.id in honest.to));
+  check("sealing: an entry for the leader, the co-leader and Ann", !!honest.to[L.id] && !!honest.to[C.id] && !!honest.to[A.id]);
+  const move = (p: Person, to: string, entries: Record<string, string>, newKey: string, lead = honest.lead) =>
+    act1(p, "move", { to, lead, entries }, { "x-new-member-key": newKey });
+
+  /* who may move */
+  check("moveProblem: the leader only", moveProblem({ owner: L.id, mods: { [C.id]: 1 } }, L.id) === null && /Only the group leader/.test(moveProblem({ owner: L.id, mods: { [C.id]: 1 } }, C.id) ?? ""));
+  let r = await move(C, n2.k2.id, honest.to, n2.s2);
+  check("a co-leader can't move the group (403)", r.status === 403 && /Only the group leader can move/.test((await body(r)).error ?? ""));
+  r = await move(A, n2.k2.id, honest.to, n2.s2);
+  check("a member can't move the group (403)", r.status === 403);
+  r = await move(S, n2.k2.id, honest.to, n2.s2);
+  check("the removed id can't move it (403, removed)", r.status === 403 && (await body(r)).removed === true);
+  r = await move(out, n2.k2.id, honest.to, n2.s2);
+  check("someone not in the group can't move it", r.status === 403);
+
+  /* what the leader may send */
+  const samEntry = b64(await seal(await pairKey(L.dh.priv, S.dh.pub), { v: 1, from: g1, for: S.id, code: n2.code2, at: Date.now() }));
+  r = await move(L, n2.k2.id, { ...honest.to, [S.id]: samEntry }, n2.s2);
+  check("an entry for the removed id is refused (403), plainly", r.status === 403 && /removed can't be handed/.test((await body(r)).error ?? ""));
+  r = await move(L, n2.k2.id, { ...honest.to, [out.id]: samEntry }, n2.s2);
+  check("an entry for someone not in the group is refused (400)", r.status === 400);
+  const noSelf: Record<string, string> = { ...honest.to };
+  delete noSelf[L.id];
+  check("no entry for the leader: refused", (await move(L, n2.k2.id, noSelf, n2.s2)).status === 400);
+  check("a bad entry (not base64) is refused", (await move(L, n2.k2.id, { ...honest.to, [A.id]: "not base64 at all!!!!!!!!!!!!" }, n2.s2)).status === 400);
+  check("the new gid can't be the old one", (await move(L, g1, honest.to, n2.s2)).status === 400);
+  const busy = await fresh(L);
+  bucket.store.set(`group/${busy.k2.id}/${"e".repeat(64)}`, { data: card(), uploaded: new Date(), etag: "x" });
+  check("a new gid that isn't fresh (someone else's card there) is refused", (await move(L, busy.k2.id, honest.to, busy.s2)).status === 409);
+  check("a new key that doesn't match the card there is refused", (await move(L, n2.k2.id, honest.to, secret())).status === 409);
+
+  /* a lost race: someone changes the roles (a real change) just before the commit; nothing is left behind */
+  const rolesKey1 = `group/${g1}/roles`;
+  const edit1 = (f: (x: Record<string, unknown>) => void) => {
+    const cur = bucket.store.get(rolesKey1)!;
+    const x = JSON.parse(new TextDecoder().decode(cur.data)) as Record<string, unknown>;
+    f(x);
+    bucket.store.set(rolesKey1, { data: new TextEncoder().encode(JSON.stringify(x)).buffer as ArrayBuffer, uploaded: new Date(), etag: crypto.randomUUID().slice(0, 8) });
+  };
+  bucket.beforePutOf = { key: rolesKey1, run: () => edit1((x) => void ((x.mods as Record<string, number>)[A.id] = 1)) };
+  r = await move(L, n2.k2.id, honest.to, n2.s2);
+  const left = [...bucket.store.keys()].filter((k) => k.startsWith(`groupmoved/${g1}/`));
+  // (Fable, Dec 23) the new roles are left (unreachable: a retry makes a new code); only the hand-off goes
+  check("a lost race (the roles really changed): 412, no hand-off left, the old group not moved", r.status === 412 && left.length === 0 && !(await readRoles(bucket, g1))?.roles.moved);
+  check("…the new gid's roles are left in place (never deleted)", !!bucket.store.get(`group/${n2.k2.id}/roles`));
+  bucket.store.delete(`group/${n2.k2.id}/roles`); // (only so this test can reuse the same new gid below)
+  edit1((x) => void delete (x.mods as Record<string, number>)[A.id]);
+
+  /* another move writes the new gid's roles right after this one did: this one stops, and theirs stay */
+  const roles2Key = `group/${n2.k2.id}/roles`;
+  bucket.afterPutOf = { key: roles2Key, run: () => bucket.store.set(roles2Key, { data: new TextEncoder().encode(JSON.stringify({ owner: n2.id2, mods: {}, joined: {}, at: 1, mv: "f".repeat(32) })).buffer as ArrayBuffer, uploaded: new Date(), etag: "other" }) };
+  r = await move(L, n2.k2.id, honest.to, n2.s2);
+  check("a second move to the same new gid at once: this one stops (409), the other's roles stay", r.status === 409 && bucket.store.get(roles2Key)?.etag === "other" && ![...bucket.store.keys()].some((k) => k.startsWith(`groupmoved/${g1}/`)) && !(await readRoles(bucket, g1))?.roles.moved);
+  bucket.store.delete(roles2Key);
+
+  /* the move; a newcomer's card lands just before the commit (only `joined` changes): the commit is tried again */
+  const late = await person();
+  bucket.beforePutOf = { key: rolesKey1, run: () => edit1((x) => void ((x.joined as Record<string, number>)[late.id] = Date.now())) };
+  r = await move(L, n2.k2.id, honest.to, n2.s2);
+  const mj = (await r.json()) as { ok?: boolean; moved?: number };
+  check("the leader moves the group (a newcomer joining just then doesn't block it)", r.status === 200 && mj.ok === true && mj.moved === 2);
+  check("…and the newcomer's join time is kept in the moved roles", !!(await readRoles(bucket, g1))?.roles.joined[late.id]);
+  check("a second move to the same new gid afterwards is refused, and the new roles stay", (await move(L, n2.k2.id, honest.to, n2.s2)).status === 409 && (await readRoles(bucket, n2.k2.id))?.roles.owner === n2.id2);
+  const oldRoles = (await readRoles(bucket, g1))?.roles;
+  check("the old group is marked moved", !!oldRoles?.moved);
+  const stored = JSON.parse(new TextDecoder().decode(bucket.store.get(`groupmoved/${g1}/${oldRoles!.moved!.n}`)!.data)) as { by: string; to: Record<string, string> };
+  check("the stored hand-off has no entry for the removed id (nor Ben)", !(S.id in stored.to) && !(B.id in stored.to) && stored.by === L.id);
+  check("the new gid isn't stored anywhere the old code can read", ![...bucket.store.entries()].some(([k, o]) => (k.startsWith(`group/${g1}/`) || k.startsWith(`groupmoved/${g1}/`) || k === `groupchat/${g1}`) && new TextDecoder().decode(o.data).includes(n2.k2.id)));
+  const roles2 = (await readRoles(bucket, n2.k2.id))?.roles;
+  check("the new group's roles: the leader's new id, from the old gid", roles2?.owner === n2.id2 && roles2?.from === g1);
+  check("carry: the co-leader (with their time), Ann and Ben; not Sam, not the leader", !!roles2?.carry?.[C.id]?.m && !!roles2?.carry?.[A.id] && !!roles2?.carry?.[B.id] && !roles2?.carry?.[S.id] && !roles2?.carry?.[L.id]);
+
+  /* the old group only reads now */
+  const chat1 = (p: Person) => postChat(new Request(`${u1}/chat`, { method: "POST", headers: { "x-member-key": p.secret }, body: JSON.stringify({ ct: ct() }) }), g1, bucket);
+  r = await putIn(g1, A);
+  let jj = await body(r);
+  check("the old group refuses a card (409, moved: true, says to reload)", r.status === 409 && (jj as { moved?: boolean }).moved === true && /Reload the page/.test(jj.error ?? ""));
+  check("the old group refuses a chat message", (await chat1(A)).status === 409);
+  check("the old group refuses new details", (await putMeta(new Request(u1, { method: "PUT", headers: { "x-member-key": L.secret, "if-none-match": "*" }, body: card() }), g1, bucket)).status === 409);
+  check("the old group refuses roles changes", (await act1(L, "mod", { target: A.id })).status === 409);
+  const again = await fresh(L);
+  check("a second move does nothing (409)", (await move(L, again.k2.id, honest.to, again.s2)).status === 409);
+  check("a new member can't join the old group", (await putIn(g1, await person())).status === 409);
+  r = await getGroup(g1, bucket);
+  check("the old group still reads (cards and roles)", r.status === 200 && ((await body(r)).members?.length ?? 0) === 4);
+
+  /* each member's hand-off: only their own entry */
+  const fetchH = async (p: Person, now?: number) => {
+    const res = await getMoved(new Request(`${u1}/moved`, { headers: { "x-member-key": p.secret } }), g1, bucket, now);
+    return { status: res.status, h: (await res.json()) as Handoff & { error?: string } };
+  };
+  const hA = await fetchH(A);
+  check("Ann gets her own entry only", hA.status === 200 && hA.h.entry === stored.to[A.id] && !("to" in hA.h));
+  const opened = async (p: { id: string; dh?: Dh }, h: Handoff, o: { gid?: string; key?: CryptoKey; pinned?: { id: string; x: string; y: string } | null; owner?: string } = {}) =>
+    openHandoff({ h, gid: o.gid ?? g1, oldCode: code1, oldKey: o.key ?? k1.key, me: p.id, dh: p.dh, owner: o.owner ?? L.id, pinned: o.pinned ?? null });
+  let got = await opened(A, hA.h);
+  check("Ann opens her entry: the new code", "code" in got && got.code === n2.code2);
+  const pinL = { id: L.id, x: L.dh.pub.x!, y: L.dh.pub.y! };
+  got = await opened(A, hA.h, { pinned: pinL });
+  check("…and with the leader's key pinned on her device", "code" in got && got.code === n2.code2);
+  got = await opened(C, (await fetchH(C)).h);
+  check("the co-leader opens theirs", "code" in got && got.code === n2.code2);
+  got = await opened(L, (await fetchH(L)).h);
+  check("the leader's other devices open the leader's own entry", "code" in got && got.code === n2.code2);
+  const hB = await fetchH(B);
+  got = await opened(B, hB.h);
+  check("Ben has no entry: told to ask for the new invite link", hB.h.entry === null && "error" in got && /wasn’t handed/.test(got.error));
+  const hS = await fetchH(S);
+  got = await opened(S, hS.h);
+  check("Sam (removed) gets no entry, and can't open anything", hS.status === 200 && hS.h.entry === null && "error" in got);
+  check("the hand-off needs a member key", (await getMoved(new Request(`${u1}/moved`), g1, bucket)).status === 403);
+  check("after 90 days the hand-off is gone (410)", (await fetchH(A, Date.now() + MOVE_KEEP_MS + 1000)).status === 410);
+  check("a group that never moved has no hand-off (404)", (await getMoved(new Request(`${url}/moved`, { headers: { "x-member-key": lead.secret } }), gid, bucket)).status === 404);
+
+  /* forged and replayed hand-offs */
+  got = await opened(A, { ...hA.h, entry: stored.to[C.id] });
+  check("another member's entry doesn't open for Ann", "error" in got);
+  // Sam has the old code (so the old key) and his own whisper key: he seals a hand-off to his own new code
+  const evil = newCode();
+  const forgedLead = b64(await seal(k1.key, { id: L.id, pub: S.dh.pub }));
+  const forgedEntry = b64(await seal(await pairKey(S.dh.priv, A.dh.pub), { v: 1, from: g1, for: A.id, code: evil, at: Date.now() }));
+  got = await opened(A, { ...hA.h, entry: forgedEntry });
+  check("an entry sealed by someone else (with the real leader key) doesn't open", "error" in got);
+  got = await opened(A, { ...hA.h, lead: forgedLead, entry: forgedEntry }, { pinned: pinL });
+  check("a swapped leader key is refused when Ann's device pinned the real one", "error" in got);
+  got = await opened(A, { ...hA.h, lead: forgedLead, entry: forgedEntry });
+  check("(documented risk) with no pin, a swapped leader key is believed: it takes the old code AND the server", "code" in got && got.code === evil);
+  r = await act1(S, "move", { to: n2.k2.id, lead: forgedLead, entries: { [S.id]: forgedEntry } }, { "x-new-member-key": secret() });
+  check("…and the server won't store Sam's hand-off (he isn't the leader)", r.status === 403 || r.status === 409);
+  got = await opened(A, { ...hA.h, by: C.id });
+  check("a hand-off whose `by` isn't the leader is refused", "error" in got);
+  got = await opened(A, hA.h, { owner: C.id });
+  check("a hand-off when the roles name another leader is refused", "error" in got);
+  // replayed into another group (the new one, later moved again): its lead opens there, but the entry names the old gid
+  const replayLead = b64(await seal(n2.k2.key, { id: L.id, pub: L.dh.pub }));
+  got = await opened(A, { by: L.id, at: Date.now(), lead: replayLead, entry: stored.to[A.id] }, { gid: n2.k2.id, key: n2.k2.key });
+  check("a hand-off replayed into another group is refused (it names the old gid)", "error" in got);
+  const wrongFor = b64(await seal(await pairKey(L.dh.priv, A.dh.pub), { v: 1, from: g1, for: C.id, code: n2.code2, at: Date.now() }));
+  got = await opened(A, { ...hA.h, entry: wrongFor });
+  check("an entry that names someone else is refused", "error" in got);
+  const backHome = b64(await seal(await pairKey(L.dh.priv, A.dh.pub), { v: 1, from: g1, for: A.id, code: code1, at: Date.now() }));
+  check("an entry pointing back at the old code is refused", "error" in (await opened(A, { ...hA.h, entry: backHome })));
+
+  /* following: Ann and the co-leader join the new code and carry their places over */
+  const g2 = n2.k2.id;
+  const act2 = (p: { secret: string }, action: string, oldKey?: string) =>
+    rolesAction(new Request(`https://example.test/api/group/${g2}/roles`, { method: "POST", headers: { "content-type": "application/json", "x-member-key": p.secret, ...(oldKey ? { "x-old-member-key": oldKey } : {}) }, body: JSON.stringify({ action }) }), g2, bucket);
+  const A2 = { secret: await moveSecret(A.secret, n2.code2), id: "" };
+  A2.id = await sha256hex(A2.secret);
+  const C2 = { secret: await moveSecret(C.secret, n2.code2), id: "" };
+  C2.id = await sha256hex(C2.secret);
+  check("Ann's card goes into the new group", (await putIn(g2, A2)).ok);
+  check("the co-leader's card goes in", (await putIn(g2, C2)).ok);
+  r = await act2(A2, "carry", A.secret);
+  check("Ann carries her join time over", r.status === 200 && (await readRoles(bucket, g2))!.roles.joined[A2.id] === oldRoles!.joined[A.id]);
+  r = await act2(C2, "carry", C.secret);
+  check("the co-leader is a co-leader again in the new group", r.status === 200 && C2.id in (await readRoles(bucket, g2))!.roles.mods);
+  check("carrying twice does nothing (409)", (await act2(C2, "carry", C.secret)).status === 409);
+  const S2 = await person();
+  await putIn(g2, S2);
+  check("Sam (removed) has nothing to carry, even with a card there", (await act2(S2, "carry", S.secret)).status === 409);
+  check("a carry with someone else's old key that's already used: nothing", (await act2(S2, "carry", A.secret)).status === 409);
+  check("carry needs the old key", (await act2(A2, "carry")).status === 400);
+  check("the new group takes chat (it isn't moved)", (await postChat(new Request(`https://example.test/api/group/${g2}/chat`, { method: "POST", headers: { "x-member-key": A2.secret }, body: JSON.stringify({ ct: ct() }) }), g2, bucket)).status === 200);
+  /* (Fable, Dec 23) only the people the leader confirmed are handed the code */
+  const Sam2 = { id: "5".repeat(64), name: "Sam again" };
+  const nowList = [{ id: L.id, mine: true, name: "Lee" }, { id: A.id, name: "Ann" }, { id: C.id, name: "Cy" }, Sam2, { id: S.id, name: "Sam" }];
+  const split = splitMoving(nowList, [A.id, C.id, S.id], { [S.id]: 1 });
+  check("splitMoving: the confirmed are moved; the removed never", split.moving.map((m) => m.id).join() === [A.id, C.id].join());
+  check("splitMoving: someone who joined after the leader confirmed (Sam under another name) needs an invite", split.later.length === 1 && split.later[0].id === Sam2.id);
+  check("splitMoving: someone who left since isn't moved", splitMoving([{ id: A.id }], [A.id, C.id], {}).moving.length === 1);
+
+  check("leaving the old group still works (a delete only removes)", (await deleteCard(new Request(`${u1}/${A.id}`, { method: "DELETE", headers: { "x-member-key": A.secret } }), g1, A.id, bucket)).status === 200);
+}
+
+/* (Fable, Dec 23) the same move sent twice: the twin commits first; the loser must not take the new group's roles */
+{
+  const code = newCode();
+  const k = await deriveKeys(code, "group");
+  const L3 = await person();
+  const M3 = await person();
+  const put3 = (p: Person) => putCard(new Request(`https://example.test/api/group/${k.id}/${p.id}`, { method: "PUT", headers: { "x-member-key": p.secret }, body: card() }), k.id, p.id, bucket);
+  await put3(L3);
+  await put3(M3);
+  bucket.store.set(`group/${k.id}/meta`, { data: card(), uploaded: new Date(), etag: "m3" });
+  const act3 = (extra: Record<string, unknown>, headers: Record<string, string> = {}) =>
+    rolesAction(new Request(`https://example.test/api/group/${k.id}/roles`, { method: "POST", headers: { "content-type": "application/json", "x-member-key": L3.secret, ...headers }, body: JSON.stringify(extra) }), k.id, bucket);
+  await act3({ action: "claim" });
+  const c2 = newCode();
+  const k2 = await deriveKeys(c2, "group");
+  const s2 = await moveSecret(L3.secret, c2);
+  const id2 = await sha256hex(s2);
+  await putMeta(new Request(`https://example.test/api/group/${k2.id}`, { method: "PUT", headers: { "if-none-match": "*" }, body: card() }), k2.id, bucket);
+  await putCard(new Request(`https://example.test/api/group/${k2.id}/${id2}`, { method: "PUT", headers: { "x-member-key": s2 }, body: card() }), k2.id, id2, bucket);
+  const key3 = `group/${k.id}/roles`;
+  bucket.beforePutOf = {
+    key: key3,
+    run: () => {
+      // the twin request's commit lands first (the same new gid, a different hand-off name)
+      const cur = bucket.store.get(key3)!;
+      const x = JSON.parse(new TextDecoder().decode(cur.data)) as Record<string, unknown>;
+      x.moved = { at: Date.now(), n: "a".repeat(32) };
+      bucket.store.set(key3, { data: new TextEncoder().encode(JSON.stringify(x)).buffer as ArrayBuffer, uploaded: new Date(), etag: "twin" });
+    },
+  };
+  const entries = { [L3.id]: btoa("y".repeat(60)) };
+  const r3 = await act3({ action: "move", to: k2.id, lead: btoa("z".repeat(60)), entries }, { "x-new-member-key": s2 });
+  const roles3 = (await readRoles(bucket, k2.id))?.roles;
+  check("the same move twice: the loser gets 412 and leaves the new group's roles in place", r3.status === 412 && roles3?.owner === id2 && roles3?.from === k.id);
+}
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

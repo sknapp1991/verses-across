@@ -1,8 +1,8 @@
-# Removing a member from a study group: plan (step 1 built Dec 23; steps 2-6 not built)
+# Removing a member from a study group: plan (steps 1-3 built Dec 23; steps 4-6 not built)
 
 Written Dec 22, 2026, with the first safety pass (mute, hide, "don't accept whispers", group norms, report a message;
-docs/psychology-for-people-and-ai.md rec. 6 (v)). **Step 1 (the server-side block) was built Dec 23**; the rest (the
-re-keying, size L) is **not built** yet. This page says why, and how to build it.
+docs/psychology-for-people-and-ai.md rec. 6 (v)). **Step 1 (the server-side block) and steps 2-3 (the
+re-keying, and the chat history) were built Dec 23**; steps 4-6 (the directory listing following, the rest) are **not built** yet. This page says why, and how to build it.
 
 ## Why it isn't a button yet
 
@@ -64,6 +64,33 @@ everyone but Sam gets. That is the re-keying.
      carries it to their other devices (sync.ts groups area: the old code's entry goes, the new one comes).
    - Members with no whisper key (they never opened the chat) can't be handed C2. The leader sees "3 people moved;
      2 need a new invite" and gets the invite link to send them.
+
+   **Built Dec 23 (not yet reviewed by Fable).** Sealing and checking: src/lib/group-move.ts; the shared rules and
+   texts: src/lib/group-removal.ts (`moveProblem`, `MOVED_TEXT`); the server: rolesAction `move` and `carry`,
+   `getMoved` (GET /api/group/<gid>/moved) and `putMeta` in src/lib/group-server.ts; the app: `moveGroup`,
+   `followMove` in src/lib/groups.ts; tests in scripts/test-group-removal.mts. Changes from the plan above:
+   - The hand-off is stored at `groupmoved/<gid>/<n>` (not `group/<gid>/moved`): kept out of the card list (old apps
+     would try to open it as a card, and it would count against the 60-object list), and written under a fresh name
+     before the commit, so two leader devices racing leave one hand-off. The old roles get `moved: { at, n }` by
+     compare-and-set; that is the commit. Each member is served only their own entry. gid2 is stored nowhere the old
+     code can read.
+   - Roles can't be copied by id: every member's id changes. The new roles get `from` (the old gid) and `carry` (old
+     id → co-leader time, join time); a member's app proves its old id once (`carry`) and gets its place back.
+   - The new secret is SHA-256(old secret | C2), so a member's two devices follow to one identity.
+   - Each entry is { v, from: gid, for: memberId, code, at }, and `lead` (the leader's id and whisper key, sealed with
+     the old key) goes with it. The app checks `lead` names the roles' owner, the entry opens with ECDH(mine, the
+     leader's), names this gid and me, and (when this device saw the leader's key on their card before) the key is the
+     same one (pinned per device, va-group-leader-key:v1).
+   - Remaining risk: someone with the old code (the removed person) who also controls the server could swap the
+     leader's key; the pin stops it only on devices that saw the real key first.
+   - An open group is taken out of the directory once the move stands (step 4, the listing following, isn't built);
+     the listing route refuses a moved group, and joining from the directory or the housekeeping drops its listing.
+   - (Fable, Dec 23) Only the people the leader saw when confirming are handed the code; anyone who joined since
+     (a removed person back under another name, say) needs a new invite. The new roles are written only if none are
+     there, marked with the move's `n`, and a lost commit removes only what that request wrote. The commit is retried
+     when only `joined` changed (a newcomer can't block a move).
+   - **Not built:** cleanup (step 5's housekeeping). Hand-offs past 90 days are refused but stay in the bucket, and an
+     unused new gid (a move that failed after writing its details and the leader's card) is never removed.
 
 3. **The chat history.** The old log stays sealed under the old key, which Sam has: there is nothing to take back
    from what he already read. The new group starts with an empty chat and one pinned line ("The group moved to a
