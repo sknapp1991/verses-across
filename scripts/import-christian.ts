@@ -10,7 +10,9 @@
  *   city       Augustine, The City of God (ed. Marcus Dods, 1871), Gutenberg #45304-45305
  *   calvin     Calvin, Institutes of the Christian Religion (John Allen, 1813), Gutenberg #45001, #64392
  *   concord    Augsburg Confession, Apology, Smalcald Articles, Large Catechism (Triglot Concordia, 1921),
- *              Gutenberg #275, #6744, #273, #1722; the Small Catechism from Wikisource
+ *              Gutenberg #275, #6744, #273, #1722; the Small Catechism and the Three Creeds from Wikisource; the
+ *              Treatise on the Power and Primacy of the Pope and the Formula of Concord from four archive.org scans
+ *              of the 1921 printing, with Project Wittenberg's e-texts as a witness (see "The rest of the Book of Concord")
  *   westminster  Westminster Confession and Shorter Catechism (1646-47), Wikisource
  *   heidelberg Heidelberg Catechism (English, Tiffin, Ohio, 1879), Wikisource
  *   theologia  Theologia Germanica (Susanna Winkworth, 1893 printing), archive.org scan, three more scans of the setting
@@ -497,6 +499,520 @@ async function concord() {
   const drop = /^(Part First\. The Ten Commandments\.|OF BAPTISM\.|OF THE SACRAMENT OF THE ALTAR\.|The Lord's Prayer\.)$/;
   await writeBook(...W, "small-catechism", await smallCatechism(), 9);
   await writeBook(...W, "large-catechism", lcChapters.map((c) => ({ title: c.title, verses: numbered(c.ps.filter((p) => !drop.test(p.trim())).map(concordPara)) })), heads.length);
+
+  await concordCreeds();
+  await concordScans();
+}
+
+// ── The rest of the Book of Concord: the Three Creeds, the Treatise on the Power and Primacy of the Pope, the Formula of Concord ──
+//
+// The Creeds: Wikisource's proofread transcription of the Triglotta's page (its slips put right against the scans, CREED_SLIPS).
+// The Treatise and the Formula of Concord (Epitome and Solid Declaration), by the method of the three books from scans
+// below: archive.org's OCR of the English pages of one scan of the 1921 Triglotta is the base (its layout gives the
+// paragraphs and headings); each word is settled by a vote of archive.org's OCR of three more scans of the same printing
+// and, where it has the text, Project Wittenberg's e-text of the Triglotta's English (the Treatise, the Epitome and the
+// Solid Declaration's first three articles; it has no more of the Solid Declaration). What the vote leaves unsettled is
+// listed in data/raw/christian/concord-doubts.txt; readings settled from the page images are rows in CONCORD_READ.
+// (The Triglotta's paragraph numbers stand in the Latin and German columns only; footnotes are left out.)
+
+/** Wikisource's slips (pages marked proofread), against three of the scans and Project Wittenberg. */
+const CREED_SLIPS: [string, string][] = [["hegotten", "begotten"], ["human flesh subsisting,", "human flesh subsisting."]];
+
+async function concordCreeds() {
+  const url = "https://en.wikisource.org/w/api.php?action=parse&page=Concordia_Triglotta%2FThe_Three_Creeds&prop=text&format=json&formatversion=2";
+  const all = wikiLines(JSON.parse(await cached("christian", "ws-three-creeds.json", url)).parse.text as string);
+  const heads: [RegExp, string][] = [
+    [/^The Apostles' Creed\.$/, "The Apostles’ Creed"],
+    [/^The Nicene Creed\.$/, "The Nicene Creed"],
+    [/^The Creed of Athanasius\.$/, "The Creed of Athanasius"],
+  ];
+  const chapters: { title: string; note?: string; ls: string[] }[] = [];
+  for (const l0 of all.slice(all.indexOf("THE THREE UNIVERSAL OR ECUMENICAL CREEDS."), all.indexOf("Layout 2"))) {
+    const l = CREED_SLIPS.reduce((t, [a, b]) => t.replace(a, b), l0);
+    const h = heads.find(([re]) => re.test(l));
+    if (h) chapters.push({ title: h[1], ls: [] });
+    else if (l === "Written against the Arians.") chapters.at(-1)!.note = l;
+    else if (chapters.length) chapters.at(-1)!.ls.push(l);
+  }
+  const text = chapters.flatMap((c) => c.ls).join("\n");
+  for (const [a] of CREED_SLIPS) if (!all.some((l) => l.includes(a))) throw new Error(`creeds: "${a}" is gone from the source`);
+  if (/[^\x20-\x7e\n]/.test(text)) throw new Error("creeds: a stray mark");
+  await writeBook("book-of-concord", "triglotta", "creeds", chapters.map((c) => ({ title: c.title, note: c.note, verses: numbered(c.ls) })), 3);
+}
+
+/** Four scans of the 1921 printing on archive.org; the first is the base. */
+const TRIGLOT = ["concordiatriglot0000facu", "triglottaconcord0000unse", "concordiatriglot00unse", "concordiatriglot0000unse"];
+type TLine = { page: number; col: number; x: number; top: number; right: number; h: number; t: string };
+type TPart = "treatise" | "epitome" | "solid";
+const ENGLISH_WORD = /^(the|and|of|that|which|is|to|not|this|be|with|by|it|are|we|they|he|his|for|as|have|shall)$/i;
+
+/**
+ * One scan's English pages of the Treatise and of the Formula's two parts, as lines, cached as <scan>-english.json: the running
+ * head and the signature line at the foot left out, a line's words beyond the middle of the page (a second column, or
+ * a reader's notes in the margin) set apart as column 1.
+ */
+async function triglotEnglish(id: string): Promise<Record<TPart, TLine[][]>> {
+  const file = path.join(ROOT, "data", "raw", "christian", "ocr", `${id}-english.json`);
+  if (existsSync(file)) return JSON.parse(await readFile(file, "utf8"));
+  const xml = await IA_XML(id);
+  const widths = [...xml.matchAll(/<OBJECT\b[^>]*?\bwidth="(\d+)"/g)].map((m) => Number(m[1]));
+  const pages = djvuLines(xml);
+  if (widths.length !== pages.length) throw new Error(`${id}: ${widths.length} page sizes for ${pages.length} pages`);
+  const find = (re: RegExp, from = 0) => {
+    const i = pages.findIndex((ls, k) => k >= from && ls.some((l) => re.test(l.t)));
+    if (i < 0) throw new Error(`${id}: no page with ${re}`);
+    return i;
+  };
+  // (each part's first English page holds the end of what goes before it, above the part's heading)
+  // (the Solid Declaration's English begins on the page after its title page)
+  const heads: Record<TPart, RegExp | null> = { treatise: /^OF THE POWER AND PRIMACY$/, epitome: /^OF THE SUMMARY CONTENT/, solid: null };
+  const t0 = find(heads.treatise!);
+  const f0 = find(/^SUMMARY CONTENT \[EPITOME\]/);
+  const s0 = find(/^Thorough, Pure, Correct, and Final/, f0);
+  const ranges: Record<TPart, [number, number]> = { treatise: [t0, find(/^ENCHIRIDION\.?$/i, t0)], epitome: [f0, s0], solid: [s0 + 1, find(/CATALOGU[SE] /, s0)] };
+  const median = (xs: number[]) => xs.sort((a, b) => a - b)[Math.floor(xs.length / 2)] ?? 0;
+  const out = { treatise: [], epitome: [], solid: [] } as Record<TPart, TLine[][]>;
+  for (const part of ["treatise", "epitome", "solid"] as TPart[]) {
+    let started = !heads[part];
+    for (let p = ranges[part][0]; p < ranges[part][1]; p++) {
+      const words = pages[p].flatMap((l) => l.t.split(" "));
+      if (words.filter((w) => ENGLISH_WORD.test(w)).length < 0.12 * words.length || words.length < 20) continue;
+      let ls = [...pages[p]].sort((a, b) => a.top - b.top);
+      if (!started) {
+        const h = ls.find((l) => heads[part]!.test(l.t));
+        if (!h) continue;
+        ls = ls.filter((l) => l.top >= h.top);
+        started = true;
+      }
+      const pitch = median(ls.slice(1).map((l, k) => l.top - ls[k].top).filter((d) => d > 0.5 * median(ls.map((x) => x.h))));
+      // the running head (with the page's number), set well above the text
+      const row = ls.filter((l) => l.top < ls[0].top + 0.6 * pitch);
+      const next = ls.find((l) => l.top >= ls[0].top + 0.6 * pitch);
+      if (next && next.top - ls[0].top > 1.8 * pitch && /\d{3}|Formula|Concord|Smal|Decl|Epit|Pope|Bishops/i.test(row.map((l) => l.t).join(" "))) ls = ls.filter((l) => !row.includes(l));
+      // the signature line at the foot ("Concordia Triglotta. 33")
+      const foot = ls.filter((l) => l.top > ls.at(-1)!.top - 0.6 * pitch);
+      const above = ls.filter((l) => !foot.includes(l)).at(-1);
+      if (above && /Concordia|Triglot|^\W*\d{1,3}\W*$/.test(foot.map((l) => l.t).join(" ")) && foot[0].top - above.top > 1.15 * pitch) ls = ls.filter((l) => !foot.includes(l));
+      // a line set in the right half of the page, and the words after a wide space, belong to the second column
+      const half = 0.46 * widths[p];
+      out[part].push(
+        ls.flatMap((l) => {
+          const ws = l.t.split(" ").map((t, k) => ({ t, b: l.boxes[k], col: 0 }));
+          for (const [k, w] of ws.entries()) w.col = l.x >= half || (k > 0 && (ws[k - 1].col === 1 || w.b[0] - ws[k - 1].b[2] > 2 * l.h)) ? 1 : 0;
+          return [0, 1].flatMap((col) => {
+            const c = ws.filter((w) => w.col === col);
+            if (!c.length) return [];
+            // (where the line is set from: its first word, not a speck before it)
+            const from = c.find((w) => !/^[^A-Za-z0-9"“‘'(\[]+$/.test(w.t)) ?? c[0];
+            return [{ page: p, col, x: from.b[0], top: l.top, right: Math.max(...c.map((w) => w.b[2])), h: l.h, t: c.map((w) => w.t).join(" ") }];
+          });
+        }),
+      );
+    }
+  }
+  await writeFile(file, JSON.stringify(out));
+  return out;
+}
+
+type BLine = TLine & { indent: number; centred: boolean };
+/**
+ * English pages → the lines in reading order (the left column, then the right), each with how far it is set in from
+ * the column's edge (a share of the column's width) and whether it is set in the middle; marks in the margin left out.
+ */
+function triglotBody(pages: TLine[][]): BLine[] {
+  const pct = (xs: number[], q: number) => xs.sort((a, b) => a - b)[Math.floor(xs.length * q)] ?? 0;
+  const out: BLine[] = [];
+  for (const ls of pages) {
+    let w0 = 0;
+    for (const col of [0, 1]) {
+      let cl = ls.filter((l) => l.col === col).sort((a, b) => a.top - b.top);
+      const long = cl.filter((l) => l.right - l.x > 0.5 * Math.max(0, ...cl.map((x) => x.right - x.x)));
+      // (a line or two run over into the second column: words, not the page's number or specks)
+      const few = long.length < 3;
+      if (few) cl = cl.filter((l) => /[A-Za-z]{4}/.test(l.t));
+      if (!cl.length) continue;
+      const left = few ? Math.min(...cl.map((l) => l.x)) : pct(long.map((l) => l.x), 0.25);
+      const right = few ? left + (w0 || Math.max(...cl.map((l) => l.right)) - left) : pct(long.map((l) => l.right), 0.75);
+      const w = right - left;
+      if (col === 0) w0 = w;
+      for (const l of cl) {
+        if (l.x < left - 0.04 * w && l.right - l.x < 0.3 * w) continue;
+        out.push({ ...l, indent: (l.x - left) / w, centred: l.x - left > 0.1 * w && right - l.right > 0.1 * w });
+      }
+    }
+  }
+  return out;
+}
+
+const PW = "https://www.projectwittenberg.org/etext/boc/";
+/** A Project Wittenberg e-text of the Triglotta's English: its text, without the header, the footer and the paragraph numbers ("12]"). */
+async function wittenberg(file: string) {
+  const raw = (await cached("christian", `pw-${file.replace("/", "-")}`, PW + file)).replace(/\r/g, "");
+  // (some files hold a broken first copy of the text before the whole one: the last header starts it)
+  const head = [...raw.matchAll(/\(St\. Louis: Concordia Publishing House, 1921\)[^\n]*\n/g)].at(-1);
+  const end = raw.search(/\n\s*_{20,}\s*\n\s*This text was converted/);
+  if (!head || end < 0) throw new Error(`wittenberg ${file}: header or footer`);
+  let depth = 0;
+  return raw.slice(head.index! + head[0].length, end).replace(/\[|\](?:\s)?|\b\d+\] ?/g, (m) => {
+    if (m === "[") return depth++, m;
+    // (a "]" closes an open bracket, after a figure too: "[Gal. 1, 8]")
+    if (depth) return depth--, m;
+    return "";
+  });
+}
+
+/** A heading, by the first letters of its first line: with a title, it opens a chapter (lines it runs on to, `tail`, are part of it). */
+type CHead = { key: string; title?: string; tail?: string[]; whole?: boolean; lead?: boolean };
+/** The articles' headings as each part prints them: [first letters, Epitome, Solid Declaration]. */
+const ARTICLES: [string, string, string?][] = [
+  ["oforiginalsin", "Article I: Of Original Sin"],
+  ["offreewill", "Article II: Of Free Will", "Article II: Of Free Will, or Human Powers"],
+  ["oftherighteousnessoffaith", "Article III: Of the Righteousness of Faith before God"],
+  ["ofgoodworks", "Article IV: Of Good Works"],
+  ["ofthelawandthegospel", "Article V: Of the Law and the Gospel"],
+  ["ofthethirduse", "Article VI: Of the Third Use of the Law", "Article VI: Of the Third Use of God’s Law"],
+  ["ofthe(lords|holy)supper", "Article VII: Of the Lord’s Supper", "Article VII: Of the Holy Supper"],
+  ["ofthepersonofchrist", "Article VIII: Of the Person of Christ"],
+  ["ofthedescentofchrist", "Article IX: Of the Descent of Christ to Hell"],
+  ["ofchurchrites", "Article X: Of Church Rites Which are [Commonly] Called Adiaphora or Matters of Indifference", "Article X: Of Church Rites, Which are [Commonly] Called Adiaphora, or Matters of Indifference"],
+  ["ofgodseternalforeknowledge", "Article XI: Of God’s Eternal Foreknowledge [Predestination] and Election"],
+  ["ofotherfactions", "Article XII: Of Other Factions [Heresies] and Sects, Which Never Embraced the Augsburg Confession", "Article XII: Of Other Factions [Heretics] and Sects, Which Never Embraced the Augsburg Confession"],
+];
+const SUBHEADS = ["statuscontroversiae", "affirmativa", "negativa", "antithesis"];
+/** Sub-headings in italics, as wide as a line of text: known by their words, after a finished sentence. */
+const ITALIC_HEADS = ["erroneousarticlesof", "articlesthatcannotbetolerated", "errorofthe", "errorsofthe"];
+const CONCORD_HEADS: Record<TPart, CHead[]> = {
+  treatise: [
+    { key: "ofthepowerandprimacy", title: "Of the Power and Primacy of the Pope", tail: ["ofthepope", "treatisecompiled", "assembledatsmalcald", "year"] },
+    { key: "ofthepowerandjurisdictionofbishops", title: "Of the Power and Jurisdiction of Bishops", whole: true },
+    { key: "doctorsandpreachers", title: "Doctors and Preachers Who Subscribed", tail: ["whosubscribed", "andapology"] },
+  ],
+  epitome: [{ key: "ofthesummarycontent", title: "Of the Summary Content, Rule, and Standard" }, ...ARTICLES.map(([key, title]) => ({ key, title })), ...SUBHEADS.map((key) => ({ key })), ...ITALIC_HEADS.map((key) => ({ key, lead: true }))],
+  solid: [{ key: "ofthecomprehensivesummary", title: "Of the Comprehensive Summary, Foundation, Rule, and Standard" }, ...ARTICLES.map(([key, title, solid]) => ({ key, title: solid ?? title })), ...SUBHEADS.map((key) => ({ key })), ...ITALIC_HEADS.map((key) => ({ key, lead: true }))],
+};
+const CONCORD_BOOKS: Record<TPart, [string, number, string?]> = { treatise: ["treatise", 3], epitome: ["formula-epitome", 13], solid: ["formula-solid", 14, "Preface"] };
+
+/**
+ * Words a scan's OCR lost (a whole line, or most of one), or read as specks: between two of the base's words that two
+ * witnesses or more find, where two of the witnesses have the same run of words and the base has none of four words or
+ * more, or only words no witness has, the run is put in the base in their place (the vote then settles its words as any
+ * other's); never across a page turn. Returns the base with the runs, and the list of them.
+ */
+function fillLost(base: { w: string; line: number }[], pageOf: (line: number) => number, witnesses: Witness[]) {
+  const keys = base.map((x) => digitKey(x.w));
+  const maps = witnesses.map((w) => fill(alignTokens(keys, w.words.map(digitKey))));
+  const found = base.map((_, i) => maps.filter((m) => m[i] >= 0).length);
+  const out: { w: string; line: number }[] = [];
+  const log: string[] = [];
+  const runKey = (ws: string[]) => ws.map(digitKey).join("");
+  const same = (x: string[], y: string[]) => {
+    const kx = runKey(x);
+    const ky = runKey(y);
+    return kx.length >= 12 ? lev(kx, ky, Math.ceil(kx.length / 6)) <= kx.length / 8 : kx.length > 0 && kx === ky;
+  };
+  let a = -1;
+  for (let b = 0; b <= base.length; b++) {
+    if (b < base.length && found[b] < 2) continue;
+    const between = base.slice(a + 1, b);
+    let best: string[] | null = null;
+    if (a >= 0 && b < base.length && pageOf(base[a].line) === pageOf(base[b].line) && between.every((_, k) => found[a + 1 + k] === 0)) {
+      const runs = maps.map((m, k) => (m[a] >= 0 && m[b] > m[a] + 1 && m[b] - m[a] <= 40 ? witnesses[k].words.slice(m[a] + 1, m[b]) : null));
+      for (let x = 0; x < runs.length && !best; x++) for (let y = x + 1; y < runs.length && !best; y++) if (runs[x] && runs[y] && same(runs[x]!, runs[y]!)) best = runs[x];
+      if (best && !between.length && best.length < 4) best = null;
+    }
+    if (best) {
+      log.push(`lost\tpdf page ${pageOf(base[a].line)}: ${base.slice(Math.max(0, a - 3), a + 1).map((x) => x.w).join(" ")} ${between.length ? `{${between.map((x) => x.w).join(" ")}} ` : ""}[${best.join(" ")}] ${base.slice(b, b + 3).map((x) => x.w).join(" ")}`);
+      for (const w of best) out.push({ w, line: between[0]?.line ?? base[a].line });
+    } else out.push(...between);
+    if (b < base.length) out.push(base[b]);
+    a = b;
+  }
+  return { words: out, log };
+}
+
+/**
+ * Paragraphs as the page images set them, where the scans' layout misled: "book c|split|first words" opens a paragraph
+ * at those words (a line OCR lost, put back, opened one); "book c|run|first words" runs the paragraph that opens with
+ * them on from the one before.
+ */
+const CONCORD_PARAS = `
+treatise 3|split|Philip Melanchthon subscribes with his own hand.
+treatise 3|split|John Brentz, Minister of Hall.
+treatise 2|split|From all these things it is clear
+formula-epitome 8|split|21. Hence we hereby utterly
+formula-solid 12|run|10, 32.
+`;
+
+/** Readings settled from the page images of the first scan (concordiatriglot0000facu): "book c|as the vote left it|as printed", the old text standing once in the chapter ("\\n": a new line, "¦": a "|"). */
+const CONCORD_READ = `
+treatise 2|to re store this jurisdiction|to restore this jurisdiction
+formula-solid 13|But thow hast played|But thou hast played
+formula-solid 1|unrefuted and un-overthrown.|unrefuted and unoverthrown.
+formula-solid 4|quid esset: ,,Deponite veterem hominem et induite novum ", cum dicit in consequentibus: »Quapropter|quid esset: „Deponite veterem hominem et induite novum“, cum dicit in consequentibus: „Quapropter
+formula-solid 4|loquimini veritatem. Ecce,|loquimini veritatem.“ Ecce,
+formula-solid 4|succeeding words:" Putting away lying, speak the truth. "Behold,|succeeding words: "Putting away lying, speak the truth." Behold,
+formula-solid 9|(quod est ecclesia), sew est medium|(quod est ecclesia), seu est medium
+formula-solid 9|sacramentaliter sew modo|sacramentaliter seu modo
+formula-solid 10|of the ALLOEO- SIs!|of the ALLOEOSIS!
+treatise 1|Hugubiwm,|Eugubium,
+treatise 1|he that as chief|he that is chief
+treatise 1|Tell it unto the Church.)|Tell it unto the Church.]
+treatise 2|ordaining]: J give|ordaining]: I give
+formula-epitome 2|139, 14; Eccl.|139, 14; Eccl. 12, 1.
+formula-epitome 7|2, UB ff.|2, 16 ff.
+formula-epitome 12|2 Pet. 3, 9; I. John|2 Pet. 3, 9; 1 John
+formula-solid 10|writings {and we wish|writings [and we wish
+formula-solid 13|Phil. 1, 6-[1 Pet 5, 10;|Phil. 1, 6 [1 Pet. 5, 10];
+formula-solid 2|three Ecumemcal Oreeds|three Ecumenical Creeds
+formula-solid 2|received at Smailcald|received at Smalcald
+formula-solid 4|decide it, oe. doctrine|decide it, our doctrine
+formula-solid 4|Dvveoyovrtes magaxahoduev:|Συνεργοῦντες παρακαλοῦμεν:
+formula-solid 4|than subiectwm convertendum|than subiectum convertendum
+formula-solid 5|written: Justificatio est|written: Iustificatio est
+formula-solid 5|articulo tustificationis|articulo iustificationis
+formula-solid 5|forma aut [are aut causa|forma aut pars aut causa
+formula-solid 5|Holy Ghost we are anew|Holy Ghost we are born anew
+formula-epitome 13|celebrated and said. Church.|celebrated and said.
+formula-solid 5|non eacludantur.|non excludantur.
+formula-solid 5|Hab. 2, 4; Rom. paul|Hab. 2, 4; Rom. 1, 17.
+formula-solid 7|God will me punish|God will not punish
+formula-solid 9|churches, and\\nconfess that|churches, and confess that
+formula-solid 9|4, That they are only figures|4. That they are only figures
+formula-solid 10|ddo0 voces axowwrytous moos éavtas navtdnaocw,|δύο φύσεις ἀκοινωνήτους πρὸς ἑαυτὰς παντάπασιν,
+formula-solid 10|both words, xowwvia and év@ois,|both words, κοινωνία and ἕνωσις,
+formula-solid 10|Eph. 1, 22; Heb. ONS Cor. 15, 27; John 1513;- La, 51.|Eph. 1, 22; Heb. 2, 8; 1 Cor. 15, 27; John 1, 3; 14, 51.
+formula-solid 10|in heaven and in earth.' To which|in heaven and in earth." To which
+formula-solid 12|[and for evraéia worthy|[and for εὐταξία worthy
+formula-solid 12|Acts L6xSs7. 21, 26. 572: Cor: 9; 19.|Acts 16, 3; 21, 26; 1 Cor. 9, 19.
+formula-solid 12|of an christian nature|of an unchristian nature
+formula-solid 12|a sin that "deserves to be rebuked|a sin that deserves to be rebuked
+formula-solid 13|the WHOLE WORLD,¦ 1 John|the WHOLE WORLD, 1 John
+formula-solid 13|children of God :His own glory|children of God His own glory
+formula-solid 13|Mal. 102 f:|Mal. 1, 2 f.
+formula-solid 14|what is the Augs- burg Confession|what is the Augsburg Confession
+formula-solid 14|is the chief cause" '],—which|is the chief cause"],—which
+formula-solid 12|its artieles,|its articles,
+formula-solid 9|taken, conseerated,|taken, consecrated,
+formula-solid 10|have eraftily|have craftily
+formula-solid 9|He neither ean nor|He neither can nor
+formula-solid 9|corpus mewm,|corpus meum,
+formula-solid 4|coactum omma facere|coactum omnia facere
+formula-solid 9|condemnable opiniomes|condemnable opiniones
+formula-solid 9|account of owr salvation|account of our salvation
+formula-solid 6|this propo- sition|this proposition
+formula-solid 10|Rom. 1, 4:" He is declared and proved to be a Son of God with power. "John [17, 10] calls it" glorified. "Vol. 5|Rom. 1, 4: "He is declared and proved to be a Son of God with power." John [17, 10] calls it "glorified." Vol. 5
+formula-solid 6|4, Also in some others|4. Also in some others
+formula-solid 10|Paulus quidam tisdem,|Paulus quidam iisdem,
+formula-solid 13|God loved the wortp and|God loved the WORLD and
+formula-solid 12|1, Therefore we reject and condemn as wrong|1. Therefore we reject and condemn as wrong
+formula-solid 4|l. First, the folly of the Stoics|1. First, the folly of the Stoics
+formula-solid 9|l. The first is this article of our faith|1. The first is this article of our faith
+`;
+
+const concordRows = (table: string) =>
+  table
+    .split("\n")
+    .filter((r) => r.trim() && !r.startsWith("#"))
+    .map((r) => {
+      const [ref, a, b] = r.split("|").map((x) => x.replace(/\\n/g, "\n").replace(/¦/g, "|"));
+      const [book, c] = ref.split(" ");
+      return { ref, book, c: Number(c), a, b };
+    });
+
+/** The form words are lined up by: letters, or the figures of a number ("54, 5;"). */
+const digitKey = (w: string) => keyOf(w) || w.replace(/[^0-9]/g, "");
+/**
+ * A line of OCR (or of the e-text) put in the form the readings are compared in: "i. e.," as OCR reads the italic
+ * letters ("7. ¢.,", "%.e.,", "i.é.)") written as this version writes it elsewhere; a chapter and verse as the
+ * Triglotta sets them ("10, 8", "2, 1. 5", "Cor. 2", "9 ff."); "@" (OCR's "a"); a space OCR read as a stop between two words ("which.no"),
+ * or as a hyphen before a short word ("reject-the"), given back; specks before the rest of a broken word ("‘tended").
+ */
+const idEst = (t: string) =>
+  idEst0(t)
+    .replace(/^[‘'’_,.\s]+(?=[a-z])/, "")
+    .replace(/\bete([.,;:\]])/g, "etc$1")
+    .replace(/\bwpon\b/g, "upon")
+    .replace(/(?<![\w-])im(?![\w-])/g, "in")
+    .replace(/(\d),(?=\d)/g, "$1, ")
+    .replace(/(\d)\.(?=\d)/g, "$1. ")
+    .replace(/(\d)(?=ff?\.)/g, "$1 ")
+    .replace(/([A-Za-z]\.)(?=\d)/g, "$1 ")
+    .replace(/(\w)\.\.(?=\w)/g, "$1 ")
+    .replace(/(\w)@(?=\s|$)/g, "$1 a")
+    .replace(/(^|\s)@(?=\s|$)/g, "$1a")
+    .replace(/\b([a-z]{2,}[.,])(?=[a-z]{2,}\b)/g, "$1 ")
+    .replace(/\b([a-z]{2,})-(?=(the|and|of|a|to|in|with|for|is|be|as|by|that|it)\b)/g, "$1- ");
+const idEst0 = (t: string) => t.replace(/(^|[\s(\[])[%iíl1I47|]\s?[.,]\s?[eéèê€¢@c]\s?([.,]{1,2}|[.,]?\))(?=\s|$)/g, (_, a: string, p: string) => `${a}IDEST.${p.includes(",") || p.includes(")") ? "," : ""}`);
+/** ("i.e." stands as IDEST while the words are compared: the vote would take a short common word for it) */
+const unIdEst = (t: string) => t.replace(/IDEST\./g, "i.e.");
+
+async function concordScans() {
+  const W = ["book-of-concord", "triglotta"] as const;
+  const vocab = await englishVocab();
+  const scans: Record<TPart, TLine[][]>[] = [];
+  for (const id of TRIGLOT) scans.push(await triglotEnglish(id));
+  const fe = [...Array(13).keys()].map((k) => `fc/fce${String(k).padStart(2, "0")}.asc`);
+  const pw: Record<TPart, string> = {
+    treatise: await wittenberg("tr/primacy.asc"),
+    epitome: (await Promise.all(fe.map(wittenberg))).join("\n\n"),
+    solid: (await Promise.all(["fc/fcsd01.asc", "fc/fcsd02.asc", "fc/fcsd03.asc"].map(wittenberg))).join("\n\n"),
+  };
+  const doubts: string[] = [];
+  const books: Record<string, Chapter[]> = {};
+  for (const part of ["treatise", "epitome", "solid"] as TPart[]) {
+    const [book, count, first] = CONCORD_BOOKS[part];
+    // every scan's lines (the first is the base), and their words; a paragraph opens where a line is set in from the
+    // column's edge in two of the four scans (OCR loses or misplaces a line's first letters now and then)
+    const bodies = scans.map((s) => triglotBody(s[part]).map((l) => ({ ...l, t: idEst(l.t) })));
+    const L = bodies[0];
+    const join = hyphenRule(L.map((l) => l.t).join("\n"), [...bodies.slice(1).map((b) => b.map((l) => l.t).join("\n")), pw[part]], vocab);
+    const setIn = (l: BLine) => l.indent > 0.03 && l.indent < 0.105;
+    const scanWords = bodies.map((b) => lineWords(b.map((l) => ({ ...l, kind: "t" })), join));
+    const opens = new Array<number>(L.length).fill(0);
+    {
+      // (a line's first word: the first with a letter or figure, not a speck before it)
+      const firstOf = scanWords.map((ws) => {
+        const seen = new Set<number>();
+        return ws.map((x) => digitKey(x.w) !== "" && !seen.has(x.line) && !!seen.add(x.line));
+      });
+      const keys0 = scanWords[0].map((x) => digitKey(x.w));
+      const maps = scanWords.slice(1).map((ws) => fill(alignTokens(keys0, ws.map((x) => digitKey(x.w)))));
+      for (const [i, x] of scanWords[0].entries()) {
+        if (!firstOf[0][i]) continue;
+        opens[x.line] = (setIn(L[x.line]) ? 1 : 0) + maps.reduce((n, m, k) => n + (m[i] >= 0 && firstOf[k + 1][m[i]] && setIn(bodies[k + 1][scanWords[k + 1][m[i]].line]) ? 1 : 0), 0);
+      }
+    }
+
+    // what each line is: a chapter's heading (or a line of it), a sub-heading, text opening a paragraph, text, a line of
+    // verse; a lone figure or mark just above a chapter's heading (the article's number, as OCR reads it) is let go
+    type Kind = "chapter" | "ctail" | "sub" | "para" | "text" | "verse" | "drop";
+    const heads = CONCORD_HEADS[part];
+    const match = (t: string, key: string) => {
+      const k = keyOf(t);
+      return new RegExp(`^${key}`).test(k) || (!/[(|]/.test(key) && key.length >= 8 && lev(k.slice(0, key.length), key, 2) <= 2);
+    };
+    const kinds: Kind[] = [];
+    const chapterOf: (CHead | undefined)[] = [];
+    let mode: "text" | "chead" | "sub" = "text";
+    let cur: CHead | undefined;
+    let hanging = false;
+    for (const [i, l] of L.entries()) {
+      // (headings are set in capitals, or stand alone on their line; under the subscriptions' heading the lines after
+      // a name's first are set in further, as lines of verse elsewhere)
+      const letters = l.t.replace(/[^A-Za-z]/g, "");
+      const caps = letters.length >= 4 && letters.replace(/[A-Z]/g, "").length < 0.25 * letters.length;
+      const ended = i === 0 || /[.:;?!)\]"'”’]$/.test(L[i - 1].t) || !["para", "verse", "text"].includes(kinds[i - 1]);
+      const h = heads.find((x) => match(l.t, x.key) && (x.whole ? keyOf(l.t).length <= x.key.length + 2 : x.lead ? ended && l.t.length < 60 : caps));
+      // (not after a line of text that stops in the middle of a word or sentence)
+      const opening = opens[i] >= 2 && !(i > 0 && /[A-Za-z-]$/.test(L[i - 1].t) && L[i - 1].t.length > 20 && ["para", "text"].includes(kinds[i - 1]));
+      let kind: Kind;
+      if (h?.title) {
+        kind = "chapter";
+        mode = "chead";
+        cur = h;
+        hanging = h.key === "doctorsandpreachers";
+        const j = kinds.length - 1;
+        if (j >= 0 && L[j].page === l.page && keyOf(L[j].t).length <= 5 && kinds[j] !== "chapter") kinds[j] = "drop";
+      } else if (h) {
+        kind = "sub";
+        mode = "sub";
+      } else if (/^Concordia Triglotta\.?$/.test(l.t) || (/^\W*\d{1,4}\W*$/.test(l.t) && l.indent > 0.5)) kind = "drop";
+      else if (mode === "chead" && (caps || cur?.tail?.some((t) => match(l.t, t)))) kind = "ctail";
+      else if (mode !== "text" && !opening) kind = mode === "chead" ? "ctail" : "sub";
+      else {
+        kind = mode !== "text" || opening ? "para" : !hanging && l.indent >= 0.105 ? "verse" : "text";
+        mode = "text";
+      }
+      kinds.push(kind);
+      chapterOf.push(cur);
+    }
+    // a sub-heading set in italics: up to three lines, the first opening a paragraph (or set in the middle, after a
+    // finished sentence), the last set in the middle, and a paragraph opening after them
+    if (!hanging)
+      for (let i = 1; i < L.length; i++) {
+        if (!["para", "verse", "text"].includes(kinds[i])) continue;
+        const ended = /[.:;?!)\]"'”’]$/.test(L[i - 1].t) || !["para", "verse", "text"].includes(kinds[i - 1]);
+        if (!(kinds[i] === "para" || (L[i].centred && ended))) continue;
+        for (let n = 1; n <= 3 && i + n < L.length; n++) {
+          const last = L[i + n - 1];
+          if (last.page !== L[i].page || (n > 1 && kinds[i + n - 1] === "para")) break;
+          if (last.centred && (kinds[i + n] === "para" || kinds[i + n] === "sub" || kinds[i + n] === "chapter")) {
+            for (let k = i; k < i + n; k++) kinds[k] = "sub";
+            break;
+          }
+        }
+      }
+    if (process.env.CONCORD_LINES) await writeFile(path.join(ROOT, "data", "raw", "christian", `concord-lines-${part}.txt`), L.map((l, i) => `${l.page}\t${kinds[i]}\t${opens[i]}\t${l.indent.toFixed(3)}${l.centred ? "c" : ""}\t${l.t}`).join("\n"));
+
+    const witnesses: Witness[] = [
+      ...TRIGLOT.slice(1).map((id, k) => ({ name: id, words: scanWords[k + 1].map((x) => x.w) })),
+      { name: "Project Wittenberg", words: tokens(idEst(pw[part].replace(/_/g, "")), join) },
+    ];
+    const lost = fillLost(scanWords[0], (line) => L[line].page, witnesses);
+    const words = lost.words;
+    const r = settle(words.map((x) => x.w), words.map((x) => L[x.line].page), witnesses, vocab, digitKey);
+    console.log(`${book}: ${lost.log.filter((x) => x.startsWith("lost\t")).length} lost runs put in, ${r.changed} readings settled by the vote, ${r.added} words put in, ${r.dropped} left out, ${r.doubts.length} doubts`);
+    // (not in what is left out: the chapters' headings, whose titles are set here, and the specks let go)
+    const kept = { ...r, doubts: r.doubts.filter((d) => !["chapter", "ctail", "drop"].includes(kinds[words[d.at].line])) };
+    doubts.push(`## ${book}`, ...lost.log, doubtList(kept, words.map((x) => x.w), (i) => L[words[i].line].page));
+
+    // chapters and verses
+    const chapters: { title: string; verses: { sub: string[][]; ts: string[] }[] }[] = first ? [{ title: first, verses: [] }] : [];
+    let subs: string[][] = [];
+    for (const [i, x] of words.entries()) {
+      const kind = kinds[x.line];
+      const starts = i === 0 || words[i - 1].line !== x.line;
+      if (kind === "chapter") {
+        if (starts && kinds[x.line - 1] !== "chapter") chapters.push({ title: chapterOf[x.line]!.title!, verses: [] });
+        continue;
+      }
+      if (kind === "ctail" || kind === "drop") continue;
+      const toks = r.out[i];
+      if (kind === "sub") {
+        const prev = subs.at(-1);
+        if (starts && (!prev || /[.:]["']*$/.test(prev.filter((t) => t !== '"').at(-1) ?? ""))) subs.push([]);
+        subs.at(-1)!.push(...toks);
+        continue;
+      }
+      const c = chapters.at(-1)!;
+      if ((kind === "para" && starts) || !c.verses.length || subs.length) {
+        c.verses.push({ sub: subs, ts: [] });
+        subs = [];
+      }
+      const v = c.verses.at(-1)!;
+      if (kind === "verse" && starts && v.ts.length) v.ts.push("\n");
+      v.ts.push(...toks);
+    }
+    // (specks: underscores; a stop OCR set apart from its word; a hyphen at a line's end before a capital: "Anti-Trinitarians")
+    const text = (ts: string[]) =>
+      unIdEst(quotes(ts.join(" ")).replace(/ ?— ?/g, "—").replace(/_/g, "").replace(/([A-Za-z])- (?=[A-Z][a-z])/g, "$1-").replace(/ +/g, " ").replace(/ ([!?;:,.])(?=[\s"\])]|$)/g, "$1").replace(/ ?\n ?/g, "\n").trim());
+    const texts = chapters.map((c) => {
+      const vs = c.verses.map((v) => v.ts);
+      balance(vs, (t) => t);
+      return c.verses.map((v, k) => [...v.sub.map(text), text(vs[k])].filter(Boolean).join("\n"));
+    });
+    for (const { ref, c, a, b } of concordRows(CONCORD_PARAS).filter((r) => r.book === book)) {
+      const vs = texts[c - 1];
+      const at = (vs ?? []).flatMap((t, k) => (a === "split" ? (t.split(` ${b}`).length === 2 ? [k] : []) : t.startsWith(b) ? [k] : []));
+      if (at.length !== 1 || (a === "run" && at[0] === 0)) throw new Error(`concord paragraphs ${ref} ${a} "${b}": found ${at.length} times`);
+      const k = at[0];
+      if (a === "split") vs.splice(k, 1, vs[k].slice(0, vs[k].indexOf(` ${b}`)), vs[k].slice(vs[k].indexOf(` ${b}`) + 1));
+      else vs.splice(k - 1, 2, `${vs[k - 1]} ${vs[k]}`);
+    }
+    if (texts.length !== count) throw new Error(`${book}: ${texts.length} chapters, expected ${count}`);
+    books[book] = chapters.map((c, k) => ({ title: c.title, verses: numbered(texts[k]) }));
+  }
+  await writeFile(path.join(ROOT, "data", "raw", "christian", "concord-doubts.txt"), doubts.join("\n"));
+  let read = 0;
+  for (const { ref, book, c, a, b } of concordRows(CONCORD_READ)) {
+    const vs = books[book]?.[c - 1]?.verses ?? [];
+    const hits = vs.filter((v) => v.t.includes(a));
+    if (hits.length !== 1 || hits[0].t.split(a).length !== 2) throw new Error(`concord ${ref}: "${a}" ${hits.length ? "found twice" : "not found"}`);
+    hits[0].t = hits[0].t.replace(a, () => b);
+    read++;
+  }
+  console.log(`concord: ${read} readings from the page images`);
+  for (const [book, chapters] of Object.entries(books)) await writeBook(...W, book, chapters);
 }
 
 // ── The Westminster Confession (1646) and Shorter Catechism (1647), from Wikisource ──
@@ -704,15 +1220,16 @@ type Doubt = { at: number; base: string; readings: string[]; kind: "word" | "ext
  * word after, is dropped (margin marks, stains, footnote figures); words the witnesses have between two of the base's
  * are put in when witnesses of weight 2 or more have them and none says otherwise — but never across a page turn,
  * where running heads and footnotes stand. Double quotation marks are counted in the gaps between words and voted on
- * there. Every place where the reading taken is not plainly supported is listed.
+ * there. Every place where the reading taken is not plainly supported is listed. (`key`: the form words are lined up
+ * by; the default, letters only.)
  */
-function settle(base0: string[], pageOf: number[], witnesses0: Witness[], vocab: Map<string, number>) {
+function settle(base0: string[], pageOf: number[], witnesses0: Witness[], vocab: Map<string, number>, key: (w: string) => string = keyOf) {
   const B = unquote(base0, true);
   const base = B.words;
   const Ws = witnesses0.map((w) => unquote(w.words));
   const wt = witnesses0.map((w) => w.weight ?? 1);
   const witnesses = witnesses0.map((w, k) => ({ name: w.name, words: Ws[k].words }));
-  const maps = witnesses.map((w) => fill(alignTokens(base.map(keyOf), w.words.map(keyOf))));
+  const maps = witnesses.map((w) => fill(alignTokens(base.map(key), w.words.map(key))));
   const gapVote = (g: number) => {
     // g: the gap before base word g (0..base.length)
     const c = new Map<number, number>([[B.q[g], 1]]);
