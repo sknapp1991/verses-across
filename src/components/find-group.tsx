@@ -8,7 +8,7 @@
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { bookLabel, joinListed, openListings, reportListing } from "@/lib/groups";
-import { LISTING, REPORT_REASONS, type PublicListing } from "@/lib/open-groups";
+import { GROUP_NORMS, LISTING, REPORT_REASONS, type PublicListing } from "@/lib/open-groups";
 import { PLANS } from "@/lib/plans";
 import { SITE_SIDE } from "@/lib/site";
 import { usePrivate, WHERE } from "@/lib/privacy";
@@ -91,9 +91,16 @@ export function FindGroup() {
 
   return (
     <div className="space-y-4">
-      <p className="rounded-lg border border-line px-3 py-2 text-sm">
-        Open groups are run by their members. Be kind, keep it about the reading, and report a group that isn&rsquo;t.
-      </p>
+      {/* the group norms (Dec 22, rec. 6), the same words as at the top of every group chat */}
+      <div className="rounded-lg border border-line px-3 py-2 text-sm">
+        <p>
+          <span className="font-semibold text-ink">Group norms:</span> {GROUP_NORMS}
+        </p>
+        <p className="mt-1 text-xs text-muted">
+          Open groups are run by their members. In a group, the ⋯ on a message lets you hide it, mute someone or report it. Report a group here
+          that doesn&rsquo;t keep to these.
+        </p>
+      </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <label className="space-y-1">
           <span className="text-xs text-muted">{SITE_SIDE === "library" ? "Shelf" : "Tradition"}</span>
@@ -225,6 +232,10 @@ function JoinListed({ l, onClose }: { l: PublicListing; onClose: () => void }) {
     >
       <Head title={`Join “${l.name}”`} onClose={onClose} />
       <input value={me} onChange={(e) => setMe(e.target.value)} placeholder="Your name in the group" aria-label="Your name in the group" maxLength={40} className={field} autoFocus />
+      {/* (Dec 22) the norms again, at the moment of joining */}
+      <p className="rounded-lg bg-raised px-3 py-2 text-xs text-muted">
+        <span className="font-semibold text-ink">Group norms:</span> {GROUP_NORMS}
+      </p>
       <p className="text-xs text-faint">
         The group sees your name, streak, time this week, chapters of the group&rsquo;s book you&rsquo;ve studied and heard, and your scorecard (level, badges and
         totals). You can turn that off after joining. You&rsquo;ll also see the group&rsquo;s chat from the last {LISTING.chatDays} days. Open

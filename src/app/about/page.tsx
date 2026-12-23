@@ -212,7 +212,9 @@ export default function AboutPage() {
               only you and the person you whisper to can read it. The server keeps a group&rsquo;s newest 300 messages
               (it shows none older than 90 days and removes them the next time someone writes), can&rsquo;t read any of
               them, and sees only when each was sent, by which anonymous member number, and to whom a whisper goes.
-              Messages stay after you leave a group.
+              Messages stay after you leave a group. If you report a message, we keep the reason, your note, and the
+              message&rsquo;s words only if you tick the box, for 90 days, with a scrambled form of your member number so each
+              person counts once.
             </li>
             <li>
               <strong className="text-ink">Open groups (optional).</strong> A group&rsquo;s leader can list it in the open groups

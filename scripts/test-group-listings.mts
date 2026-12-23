@@ -11,6 +11,9 @@
  *  - the security review's fixes (Nov 30): new listings a day per person and the site's daily brake (with the hub's
  *    restore), ip64, the body cap while reading, pruning, the stricter text checks
  *  - the list never carries a code or a gid
+ *  - (Dec 22) reporting a chat message: members only (others told to open the group again), never one's own, a whisper only by
+ *    its recipient, the words only when sent, one per member per message, real errors for members (429, 404), nothing
+ *    readable about the reporter stored, pruned after 90 days
  *  - the CREATE statements agree in the site, the hub and data/groups/listings.sql
  */
 import { DatabaseSync } from "node:sqlite";
@@ -34,6 +37,7 @@ import {
   LISTINGS_DDL,
   putListing,
   reportOpen,
+  reportMessage,
   resetListingsForTests,
   traditionsFor,
   type D1,
@@ -454,6 +458,57 @@ check("the 1,001st listing on a site is refused", r.status === 503, JSON.stringi
 db.raw.prepare("UPDATE group_listings SET status = 'hidden' WHERE gid LIKE 'fake%'").run();
 r = await J(await PUT(E, E.keys[0], form(E.code), "203.0.113.61"));
 check("the cap counts listed and under review only (hidden ones don't)", r.status === 200);
+
+/* ---- 10b. reporting a chat message (Dec 22, safety in groups) ---- */
+{
+  const G = await makeGroup(3);
+  const [owner, other, third] = G.ids;
+  const ct = "Q".repeat(40);
+  const log = {
+    v: 1,
+    msgs: [
+      { id: "aaaaaaaa-111", from: other, at: now, ct },
+      { id: "bbbbbbbb-222", from: other, to: third, at: now, ct: "W".repeat(40) },
+      { id: "cccccccc-333", from: owner, at: now, ct: "R".repeat(40) },
+    ],
+  };
+  await bucket.put(`groupchat/${G.gid}`, bytes(JSON.stringify(log)));
+  const rows = () => db.raw.prepare("SELECT * FROM group_message_reports WHERE gid = ? ORDER BY received, id").all(G.gid) as Record<string, unknown>[];
+  const send = (key: string, body: Record<string, unknown>, ip = "198.51.100.7", e: ListingsEnv = env) =>
+    reportMessage(req(`/api/group/${G.gid}/chat/report`, { method: "POST", ip, key, body: JSON.stringify({ reason: "harassment", note: "", ...body }) }), G.gid, e).then(J);
+  let x = await send(G.keys[0], { msg: "aaaaaaaa-111", text: "you are awful", note: "again tonight" });
+  check("message report: stored, and the reply says so", x.status === 200 && x.body?.ok === true && x.body?.stored === true);
+  let all = rows();
+  check("message report: stored with the words sent", all.length === 1 && all[0].text === "you are awful" && all[0].note === "again tonight" && all[0].reason === "harassment" && all[0].whisper === 0);
+  check("message report: a hash of the sealed message, not the reporter", all[0].ct_hash === (await sha256hex(ct)) && !JSON.stringify(all[0]).includes(owner) && !JSON.stringify(all[0]).includes(G.keys[0]) && !JSON.stringify(all[0]).includes("198.51.100.7"));
+  x = await send(G.keys[0], { msg: "aaaaaaaa-111", reason: "spam" }, "198.51.100.99");
+  check("message report: one per member per message, from any network (a repeat still gets a thank-you)", rows().length === 1 && x.status === 200 && x.body?.stored === false);
+  check("message report: who is the member's salted hash, not the network's", typeof all[0].who === "string" && all[0].who !== (await sha256hex(owner)));
+  x = await send(G.keys[0], { msg: "cccccccc-333" });
+  check("message report: not one's own message (said plainly)", rows().length === 1 && x.status === 403);
+  x = await send(G.keys[0], { msg: "bbbbbbbb-222" }, "198.51.100.8");
+  check("message report: a whisper only by the one it was sent to", rows().length === 1 && x.status === 403);
+  await send(G.keys[2], { msg: "bbbbbbbb-222", reason: "nonsense" }, "198.51.100.9");
+  all = rows();
+    const w = all.find((r) => r.msg === "bbbbbbbb-222");
+  check("message report: the whisper's recipient can, without the words; an unknown reason is 'other'", all.length === 2 && w?.whisper === 1 && w?.text === null && w?.reason === "other");
+  x = await send(secret(), { msg: "aaaaaaaa-111" }, "198.51.100.10");
+  check("message report: someone outside the group (or a lapsed card) is told to open the group again; nothing stored", rows().length === 2 && x.status === 403 && /Open the group again/.test(String(x.body?.error)));
+  await send(G.keys[1], { msg: "aaaaaaaa-111" }, "198.51.100.11");
+  x = await send(G.keys[2], { msg: "dddddddd-444" }, "198.51.100.13");
+  check("message report: a message no longer in the log is said plainly", x.status === 404 && /no longer in the chat/.test(String(x.body?.error)));
+  x = await send(G.keys[2], { msg: "../../x" }, "198.51.100.14");
+  check("message report: only messages in the log", rows().length === 2 && x.status === 404);
+  const busy: ListingsEnv = { ...env, DIRECTORY_LIMIT: { limit: async () => ({ success: false }) } };
+  x = await send(G.keys[2], { msg: "aaaaaaaa-111" }, "198.51.100.16", busy);
+  check("message report: too many is said plainly (429), nothing stored", x.status === 429 && /Too many reports/.test(String(x.body?.error)) && rows().length === 2);
+  x = await send(secret(), { msg: "aaaaaaaa-111" }, "198.51.100.17", busy);
+  check("message report: the network's limit comes first, for everyone", x.status === 429);
+  await send(G.keys[2], { msg: "aaaaaaaa-111", text: "  " }, "198.51.100.15");
+  check("message report: blank words count as none", rows().length === 3 && rows().filter((r) => r.msg === "aaaaaaaa-111" && r.text === null).length === 1);
+  await pruneListings(db, now + (LISTING.reportKeepDays + 1) * 86_400_000);
+  check("message report: gone after the keep days", rows().length === 0);
+}
 
 /* ---- 11. the same tables everywhere ---- */
 const norm = (q: string) => q.replace(/\s+/g, " ").replace(/\s*([(),])\s*/g, "$1").trim();

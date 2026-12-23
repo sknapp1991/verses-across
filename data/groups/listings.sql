@@ -68,3 +68,21 @@ CREATE TABLE IF NOT EXISTS group_listing_creates (
 );
 CREATE INDEX IF NOT EXISTS group_listing_creates_day ON group_listing_creates (site, day);
 CREATE TABLE IF NOT EXISTS group_listing_meta (k TEXT PRIMARY KEY, v TEXT NOT NULL);
+-- (Dec 22) one reported chat message, from a member of any group (listed or not). The chat is sealed: the server can't
+-- read it, so `text` is there only when the reporter chose to send the words. Never the reporter's address, and their
+-- member id only inside the salted hash `who`.
+CREATE TABLE IF NOT EXISTS group_message_reports (
+  id TEXT PRIMARY KEY,                 -- random 16 hex
+  gid TEXT NOT NULL,                   -- the group's storage id (never sent to the hub's page)
+  msg TEXT NOT NULL,                   -- the message's id in the group's chat log
+  ct_hash TEXT NOT NULL,               -- SHA-256 of the message's sealed bytes (it existed; not its words)
+  whisper INTEGER NOT NULL DEFAULT 0,  -- 1: a whisper, reported by the one it was sent to
+  received TEXT NOT NULL,              -- ISO
+  reason TEXT NOT NULL,                -- harassment | offensive | sexual | spam | unsafe | other
+  note TEXT NOT NULL DEFAULT '',       -- at most 500
+  text TEXT,                           -- the message's words as the reporter sent them (at most 1000), or NULL
+  who TEXT NOT NULL,                   -- SHA-256(member id | gid:msg | salt): one report per member per message
+  status TEXT NOT NULL DEFAULT 'new'   -- new | dismissed | actioned
+);
+CREATE INDEX IF NOT EXISTS group_message_reports_new ON group_message_reports (status, received);
+CREATE UNIQUE INDEX IF NOT EXISTS group_message_reports_who ON group_message_reports (gid, msg, who);

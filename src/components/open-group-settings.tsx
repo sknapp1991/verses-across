@@ -171,6 +171,11 @@ function WarningBody({ onClose, onContinue }: { onClose: () => void; onContinue:
             Taking the group out of the directory later <strong className="text-ink">doesn&apos;t lock out</strong> anyone who already has the code: they
             keep it.
           </li>
+          {/* (Dec 22) what members can do today, and what they can't yet */}
+          <li>
+            Everyone sees the group norms at the top of the chat, and you can add a line of your own in Settings. Members can hide a message, mute
+            someone on their own device, or report a message to the team. Removing someone from the group isn&apos;t possible yet.
+          </li>
         </ul>
         <label className="flex items-start gap-2 text-ink">
           <input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)]" />

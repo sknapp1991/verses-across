@@ -879,6 +879,23 @@ async function showApprovals() {
     }
     return card;
   });
+  // (Dec 22) reported chat messages: the words only when the reporter chose to send them; never who, never the group id
+  const mrCards = (ls && ls.messageReports ? ls.messageReports : []).map((x) => {
+    const card = h("div.card", {},
+      h("div.row", {}, h("span.status.s-Question", {}, x.whisper ? "Whisper" : "Message"), h("b.grow", {}, x.listing ? "In " + x.listing : "In a private group (not in the directory)")),
+      h("div.faint", { style: "margin-top:4px" }, x.reason + " · " + when(x.received) + (x.group_open > 1 ? " · " + x.group_open + " open reports in this group" : "")),
+      x.text ? h("div.pre", { style: "margin-top:6px" }, "Words as the reporter sent them (can't be checked): " + x.text) : h("div.faint", { style: "margin-top:6px" }, "The reporter didn't send the words (the chat is sealed; the server can't read it)."),
+      x.note ? h("div.pre.faint", { style: "margin-top:6px" }, "Note: " + x.note) : null);
+    if (ME.approver) {
+      const note = h("input", { type: "text", placeholder: "Note (why)…" });
+      card.append(h("div", { style: "margin-top:8px" }, note, h("div.row", { style: "margin-top:6px" }, ...[["done", "Done"], ["dismiss", "Dismiss"]].map(([a, label]) => h("button.btn.small" + (a === "done" ? ".primary" : ""), { type: "button", onclick: async () => {
+        card.querySelectorAll("button").forEach((b) => (b.disabled = true));
+        try { await post("/api/message-reports/" + x.id, { action: a, note: note.value }, "PATCH"); toast(label); go("approvals"); }
+        catch (err) { toast(err.message); card.querySelectorAll("button").forEach((b) => (b.disabled = false)); }
+      } }, label)))));
+    }
+    return card;
+  });
   let add = null;
   if (ME.owner) {
     const title = h("input", { type: "text", placeholder: "Title" });
@@ -904,7 +921,10 @@ async function showApprovals() {
     h("h3", {}, "Group listings (reported first)"),
     // (the numbers come from the site's LISTING, src/lib/open-groups.ts, via /api/listings)
     ls && ls.rules ? h("p.faint", {}, "Study groups listed in the open groups directory. " + ls.rules.reviewAt + " different people reporting one in " + ls.rules.reviewDays + " days takes it out of the list until you decide, and so does a site's new listings passing " + ls.rules.siteNewPerDay + " in a day (one person can list " + ls.rules.newPerDay + " a day). Hide takes it out for good; Restore puts it back (a hidden one once the leader lists it again from the group's Settings); Dismiss clears the reports.") : null,
-    !ls ? h("div.card", { style: "border-color:var(--warn)" }, "Couldn't load the group listings just now.") : lsCards.length ? h("div", {}, lsCards) : h("p.faint", {}, "No open groups yet."));
+    !ls ? h("div.card", { style: "border-color:var(--warn)" }, "Couldn't load the group listings just now.") : lsCards.length ? h("div", {}, lsCards) : h("p.faint", {}, "No open groups yet."),
+    h("h3", {}, "Reported chat messages"),
+    h("p.faint", {}, "A member reported one message in a study group's chat. Members can mute or hide on their own devices; removing someone from a group isn't built yet (docs/group-member-removal-plan.md). If the group is listed, Hide above takes it out of the directory."),
+    ls ? (mrCards.length ? h("div", {}, mrCards) : h("p.faint", {}, "No reported messages.")) : null);
 }
 
 /* ---------- Roadmap ---------- */

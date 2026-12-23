@@ -57,6 +57,31 @@ export const REPORT_REASONS = [
 ] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number]["id"];
 
+/**
+ * Reporting one chat message (Dec 22: safety in groups, docs/psychology-for-people-and-ai.md rec. 6). Stored next to the
+ * listing reports (group_message_reports); the server can't read the chat, so the words go only if the reader ticks it.
+ */
+export const MESSAGE_REPORT_REASONS = [
+  { id: "harassment", label: "Harassing or bullying" },
+  { id: "offensive", label: "Hateful or offensive" },
+  { id: "sexual", label: "Sexual" },
+  { id: "spam", label: "Spam or selling" },
+  { id: "unsafe", label: "Unsafe, or aimed at children" },
+  { id: "other", label: "Something else" },
+] as const;
+export type MessageReportReason = (typeof MESSAGE_REPORT_REASONS)[number]["id"];
+/** A chat message's words in a report, at most (the chat's own limit). */
+export const MESSAGE_TEXT_MAX = 1000;
+/** A chat message id as the chat route makes it (12 characters of a UUID). */
+export const MSG_ID = /^[0-9a-f-]{8,40}$/;
+
+/**
+ * The group norms (Dec 22, rec. 6: posted norms cut harassment and help newcomers join in, Matias 2019): shown at the top
+ * of every group chat and in the open groups directory. A leader may add one line of their own (GroupMeta.norm).
+ */
+export const GROUP_NORMS = "Be kind. Stay with the texts and the reading. Respect every tradition. No harassment, nothing sexual, no selling.";
+export const NORM_LINE_MAX = 140;
+
 /** listed: in the directory; review: reported by several people, out of the list until the team looks; hidden: taken
  * down by the team (the leader can't list it again). */
 export type ListingStatus = "listed" | "review" | "hidden";

@@ -263,6 +263,8 @@ export default {
       if (path === "/api/listings" && m === "GET") return approver || me === "claude" ? listListings(env) : bad("Only Skylar or his brother", 403);
       r = /^\/api\/listings\/([a-f0-9]{16})$/.exec(path);
       if (r && m === "PATCH") return approver ? decideListing(env, me, r[1], await req.json()) : bad("Only Skylar or his brother decide", 403);
+      r = /^\/api\/message-reports\/([a-f0-9]{16})$/.exec(path);
+      if (r && m === "PATCH") return approver ? decideMessageReport(env, me, r[1], await req.json()) : bad("Only Skylar or his brother decide", 403);
 
       // Roadmap, votes, shipped
       if (path === "/api/roadmap" && m === "GET") return roadmap(env, me, url.searchParams.get("site") === "library" ? "library" : "verses");
@@ -1117,6 +1119,9 @@ const LISTINGS_DDL = [
   "CREATE TABLE IF NOT EXISTS group_listing_creates (creator TEXT NOT NULL, site TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (creator, site, day))",
   "CREATE INDEX IF NOT EXISTS group_listing_creates_day ON group_listing_creates (site, day)",
   "CREATE TABLE IF NOT EXISTS group_listing_meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)",
+  "CREATE TABLE IF NOT EXISTS group_message_reports (id TEXT PRIMARY KEY, gid TEXT NOT NULL, msg TEXT NOT NULL, ct_hash TEXT NOT NULL, whisper INTEGER NOT NULL DEFAULT 0, received TEXT NOT NULL, reason TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', text TEXT, who TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new')",
+  "CREATE INDEX IF NOT EXISTS group_message_reports_new ON group_message_reports (status, received)",
+  "CREATE UNIQUE INDEX IF NOT EXISTS group_message_reports_who ON group_message_reports (gid, msg, who)",
 ];
 let listingsReady: Promise<unknown> | null = null;
 const ensureListings = (env: Env) =>
@@ -1134,10 +1139,29 @@ async function listListings(env: Env) {
   const { results: reports } = await env.SITE_DB.prepare(
     "SELECT id, lid, received, reason, note, status FROM group_listing_reports WHERE status = 'new' ORDER BY received DESC LIMIT 500",
   ).all();
-  const waiting = listings.filter((l) => l.status === "review" || Number(l.reports) > 0).length;
+  // (Dec 22) reported chat messages: the group's listing name when it's listed, else "a private group"; never the gid
+  // or who. `group_open` counts the open reports in the same group (reports, not people: `who` includes the message),
+  // so a pattern shows without the id.
+  const { results: messageReports } = await env.SITE_DB.prepare(
+    "SELECT r.id, r.received, r.reason, r.note, r.text, r.whisper, l.name AS listing, l.lid AS lid, (SELECT COUNT(*) FROM group_message_reports o WHERE o.gid = r.gid AND o.status = 'new') AS group_open FROM group_message_reports r LEFT JOIN group_listings l ON l.gid = r.gid WHERE r.status = 'new' ORDER BY r.received DESC LIMIT 300",
+  ).all();
+  const waiting = listings.filter((l) => l.status === "review" || Number(l.reports) > 0).length + messageReports.length;
   // the rules the page explains, from the site's LISTING (src/lib/open-groups.ts)
   const rules = { reviewAt: LISTING.reviewAt, reviewDays: LISTING.reviewDays, newPerDay: LISTING.newPerDay, siteNewPerDay: LISTING.siteNewPerDay, joinsPerHour: LISTING.joinsPerHour };
-  return json({ listings, reports, waiting, rules });
+  return json({ listings, reports, messageReports, waiting, rules });
+}
+
+/** (Dec 22) A reported chat message: done (acted on, e.g. its group hidden) or dismissed. Compare-and-set, logged. */
+async function decideMessageReport(env: Env, me: string, id: string, b: Row) {
+  await ensureListings(env);
+  const action = b.action === "done" || b.action === "dismiss" ? b.action : null;
+  if (!action) return bad("done or dismiss");
+  const res = (await env.SITE_DB.prepare("UPDATE group_message_reports SET status = ? WHERE id = ? AND status = 'new'")
+    .bind(action === "done" ? "actioned" : "dismissed", id)
+    .run()) as { meta?: { changes?: number } };
+  if (!res.meta?.changes) return bad("Already decided", 409);
+  await logged(env, `message-report:${id}`, action === "done" ? "Done" : "Dismissed", clip(b.note, 500), me, now()).run();
+  return json({ ok: true });
 }
 
 /**

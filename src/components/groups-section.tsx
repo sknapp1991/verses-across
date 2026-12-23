@@ -4,14 +4,16 @@
  * streak, time this week and progress in the group's book. Plus the prompt shown when an invite link
  * is opened.
  */
-import { GroupChat } from "./group-chat";
+import { GroupChat, useGroupSafety } from "./group-chat";
+import { setMuted } from "@/lib/group-safety";
+import { NORM_LINE_MAX } from "@/lib/open-groups";
 import { useStudy, type StudyItem } from "@/lib/study";
 import { clearGroupFocus, GROUP_FOCUS, takeGroupFocus } from "@/lib/group-share";
 import { sendChat } from "@/lib/group-chat";
 import { useMode } from "@/lib/mode";
 import { SITE_NAME } from "@/lib/site";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { chapterTitle, findBook, readHref, DEFAULT_VERSIONS } from "@/lib/catalog";
 import {
   bookLabel,
@@ -39,6 +41,8 @@ import {
   type GroupMeta,
   type GroupBook,
   getListing,
+  listedHere,
+  openHere,
   saveListing,
   type ListingState,
 } from "@/lib/groups";
@@ -435,6 +439,8 @@ function GroupCard({ g }: { g: MyGroup }) {
     if (view.members.length >= 2) setTab("chat");
   }
   const [settings, setSettings] = useState(false);
+  // (Dec 22) members I muted on this device: the People tab offers Unmute
+  const safety = useGroupSafety(g.code);
   const tabNow: GroupTab = tab ?? (view && view.members.length < 2 ? "people" : "chat");
   // whose scorecard is open (one at a time)
   const [shown, setShown] = useState<string | null>(null);
@@ -508,6 +514,18 @@ function GroupCard({ g }: { g: MyGroup }) {
   const [askOwner, setAskOwner] = useState<string | null>(null);
   // the group's listing in the open groups directory (loaded when Settings opens; see open-group-settings.tsx)
   const [listing, setListing] = useState<ListingState | null>(null);
+  // (Dec 22) the group norms show only in open groups: whether this one is (or was) in the directory, asked once when
+  // its chat first shows (Settings asks the same); this device's own listing counts at once
+  const askedListing = useRef(false);
+  const chatShowing = open && view && view.members.length >= 2 && (tab ?? "chat") === "chat";
+  useEffect(() => {
+    if (!chatShowing || listing || askedListing.current) return;
+    askedListing.current = true;
+    getListing(g)
+      .then(setListing)
+      .catch(() => {});
+  }, [chatShowing, listing, g]);
+  const openGroup = !!listing?.listing || listedHere(g.code) || openHere(g.code);
   /**
    * The focus changed: a listed group's listing follows it, quietly, only on the leader's device (a co-leader's change
    * is skipped: only the leader may save the listing). Saved a moment ago (429): once more after 31 s.
@@ -675,7 +693,7 @@ function GroupCard({ g }: { g: MyGroup }) {
               )}
               {view && view.members.length >= 2 ? (
                 <div id={`group-chat-${g.code}`} className="scroll-mt-4">
-                  <GroupChat g={g} members={view.members} onKeysMade={onKeysMade} onStale={onStale} tall />
+                  <GroupChat g={g} members={view.members} onKeysMade={onKeysMade} onStale={onStale} tall norm={typeof view.meta?.norm === "string" ? view.meta.norm.slice(0, NORM_LINE_MAX) : null} showNorms={openGroup} />
                 </div>
               ) : view ? (
                 <div className="rounded-lg border border-dashed border-line px-3 py-4 text-center text-xs text-muted">
@@ -870,6 +888,15 @@ function GroupCard({ g }: { g: MyGroup }) {
                           {/* names with level only (my brother, hub 9e229ae8); streak, time and totals are in the scorecard */}
                           {level != null && <span className="ml-auto shrink-0 text-xs font-medium tabular-nums text-muted">Lv {level}</span>}
                         </p>
+                        {/* muted on this device (Dec 22, from a message's ⋯): unmute here too */}
+                        {!m.mine && safety.muted.includes(m.id) && (
+                          <p className="text-[11px] text-faint">
+                            Muted on this device ·{" "}
+                            <button type="button" onClick={() => setMuted(g.code, m.id, false)} aria-label={`Unmute ${m.name}`} className="underline underline-offset-2 hover:text-muted">
+                              Unmute
+                            </button>
+                          </p>
+                        )}
                         {/* badges the team gave this member (only ones that verify, src/lib/issued-badges.ts): their own
                             line, wrapping, so labelled chips never push the row off-screen (hub 9e229ae8, reopened) */}
                         {m.badges && (
@@ -947,6 +974,22 @@ function GroupCard({ g }: { g: MyGroup }) {
                 />
                 Show which chapter I’m reading (so others can join)
               </label>
+              {/* (Dec 22) whispers off: my card says so (only the group can read it), and whispers to me are hidden here */}
+              <label className="flex items-start gap-2 text-muted">
+                <input
+                  type="checkbox"
+                  checked={!!g.noWhispers}
+                  onChange={(e) => {
+                    updateMyGroup(g.code, { noWhispers: e.target.checked });
+                    setTimeout(() => void refresh(), 0);
+                  }}
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)]"
+                />
+                <span>
+                  Don&apos;t accept whispers in this group
+                  <span className="block text-[11px] text-faint">The group sees that you&apos;re not taking whispers, and any that reach you stay hidden here.</span>
+                </span>
+              </label>
               {hasBadges && (
                 <label className="flex items-center gap-2 text-muted">
                   <input
@@ -984,6 +1027,27 @@ function GroupCard({ g }: { g: MyGroup }) {
                 </div>
               )}
               {view?.roles && !role?.runs && <p className="text-xs text-faint">The group leader and co-leaders choose its readings and focus.</p>}
+
+              {/* (Dec 22) the leader's own line, at the top of the chat (under the group norms in an open group) */}
+              {role?.owner && view?.meta && (
+                <label className="block space-y-1">
+                  <span className="text-xs text-muted">Your line at the top of the group chat (optional)</span>
+                  <input
+                    key={view.metaEtag ?? ""}
+                    defaultValue={typeof view.meta.norm === "string" ? view.meta.norm : ""}
+                    maxLength={NORM_LINE_MAX}
+                    placeholder="e.g. We read a chapter a week and share one thought."
+                    onBlur={(e) => {
+                      const norm = e.target.value.trim().slice(0, NORM_LINE_MAX);
+                      if (norm === (view.meta?.norm ?? "")) return;
+                      const next: GroupMeta = { ...view.meta!, norm };
+                      if (!norm) delete next.norm;
+                      void save(next, norm ? "Your line is at the top of the chat" : "Your line is gone");
+                    }}
+                    className={field}
+                  />
+                </label>
+              )}
 
               {/* a group made before roles: someone takes it on */}
               {role?.unclaimed && (

@@ -4,6 +4,8 @@
  * code can read them; the server cannot). A whisper ("/w name message") is sealed with a key only the sender and
  * the recipient can make: ECDH between this device's key pair for the group (MyGroup.dh, made the first time the
  * chat opens; its public half goes on my card) and theirs. Others in the group see nothing of it.
+ * "Don't accept whispers" (Dec 22, safety in groups): my card carries `nw`, so others' apps refuse to whisper me, and
+ * whispers that reach me anyway (an old app, or someone ignoring it) aren't shown here.
  * See src/app/api/group/[gid]/chat/route.ts.
  */
 import { getGroups, keysFor, memberId, updateMyGroup, type Member, type MyGroup } from "./groups";
@@ -83,6 +85,8 @@ export async function loadChat(g: MyGroup, members: Member[], etag: string | nul
       if (m.to) {
         // a whisper: only between the two of them
         if (m.from !== me && m.to !== me) continue;
+        // (Dec 22) "Don't accept whispers" here: whispers from others aren't shown (mine still are)
+        if (g.noWhispers && m.from !== me) continue;
         const other = byId.get(m.from === me ? m.to : m.from);
         if (!g.dh || !other?.pub) {
           stale = true;
@@ -129,6 +133,8 @@ export async function sendChat(g: MyGroup, members: Member[], input: string): Pr
     if (!hits.length) return `No one called “${said}” in this group.`;
     if (hits.length > 1) return `More than one “${said}”: use their full name.`;
     to = hits[0];
+    // (Dec 22) they turned off whispers in this group (their card says so): an honest app doesn't send one
+    if (to.nw) return `${to.name} isn’t taking whispers in this group.`;
     if (!to.pub) return `${to.name} hasn’t opened the chat yet, so a whisper can’t reach them. (If they just did, wait a moment and try again.)`;
     text = rest.slice(full.length ? full[0].name.length : said.length).trim();
     if (!text) return "To whisper: /w name your message";

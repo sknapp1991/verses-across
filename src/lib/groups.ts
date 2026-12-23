@@ -16,18 +16,21 @@ import { isPrivate, PrivateModeError } from "./privacy";
 import { touch } from "./stamps";
 import { cardBadges } from "./issued-badges";
 import type { ListingInput, OwnListing, PublicListing } from "./open-groups";
+import { clearGroupSafety, type MessageReport } from "./group-safety";
 
 /** `badges`: show the badges the team gave me in this group (on unless switched off; older groups lack it). */
 export type Share = { progress: boolean; reading: boolean; badges?: boolean };
-/** `dh`: this device's key pair for whispers in the group chat (made the first time the chat opens). */
-export type MyGroup = { code: string; name: string; me: string; secret: string; share: Share; joined: number; dh?: { pub: JsonWebKey; priv: JsonWebKey } };
+/** `dh`: this device's key pair for whispers in the group chat (made the first time the chat opens). `noWhispers`
+ * (Dec 22, safety in groups): "Don't accept whispers" here; my card says so to the group, and whispers are hidden here. */
+export type MyGroup = { code: string; name: string; me: string; secret: string; share: Share; joined: number; dh?: { pub: JsonWebKey; priv: JsonWebKey }; noWhispers?: boolean };
 /**
  * A group's shared settings (sealed with the group key, so the server never reads them). `book` is the book the group
  * is reading now; `list` (my brother's ticket a92da77c, Nov 23) the others: up next (no `done`), and finished
  * together (`done`: when). Older apps only know `book`, which stays the current one.
  */
 export type GroupBook = { work: string; book: string };
-export type GroupMeta = { name: string; book?: GroupBook | null; list?: (GroupBook & { done?: number })[]; created: number };
+/** `norm` (Dec 22): the leader's own line under the group norms at the top of the chat (at most NORM_LINE_MAX). */
+export type GroupMeta = { name: string; book?: GroupBook | null; list?: (GroupBook & { done?: number })[]; created: number; norm?: string };
 export type Card = {
   name: string;
   at: number;
@@ -47,6 +50,9 @@ export type Card = {
   reading?: { work: string; book: string; chapter: number } | null;
   /** Public key for whispers in the group chat (ECDH P-256), when this member has opened the chat. */
   pub?: JsonWebKey;
+  /** (Dec 22) This member doesn't accept whispers in this group: the chat won't send them one. Sealed like the rest of
+   * the card, so only the group sees it. */
+  nw?: true;
   /** Badges the team gave this member (src/lib/issued-badges.ts; at most 5): each signed token with the holder's proof
    * for this group and this member id. Shown only if both verify. */
   badges?: { t: string; p: string }[];
@@ -201,7 +207,7 @@ export const memberId = async (secret: string) => hex(await crypto.subtle.digest
 
 /** My card for a group, from what this device knows and what I chose to share. */
 async function myCard(g: MyGroup, meta: GroupMeta | null, gid: string, mid: string): Promise<Card> {
-  const card: Card = { name: g.me.slice(0, 40), at: Date.now(), ...(g.dh ? { pub: g.dh.pub } : {}) };
+  const card: Card = { name: g.me.slice(0, 40), at: Date.now(), ...(g.dh ? { pub: g.dh.pub } : {}), ...(g.noWhispers ? { nw: true as const } : {}) };
   // badges the team gave me, only if I show them here ("Show the badges I've been given", on by default), each with a proof
   if (g.share.badges !== false) {
     const badges = await cardBadges(gid, mid).catch(() => []);
@@ -406,9 +412,10 @@ export async function leaveGroup(g: MyGroup) {
   const res = await fetch(`/api/group/${k.id}/${await memberId(g.secret)}`, { method: "DELETE", headers: { "x-member-key": g.secret } }).catch(() => null);
   if (!res || !(res.ok || res.status === 404)) throw new Error(navigator.onLine ? "Couldn’t leave the group right now. Try again." : "You’re offline. Try again when you’re back online.");
   saveGroups(getGroups().filter((x) => x.code !== g.code));
+  clearGroupSafety(g.code); // (Dec 22) its mutes and hidden messages go too
 }
 
-export function updateMyGroup(code: string, patch: Partial<Pick<MyGroup, "me" | "share" | "dh">>) {
+export function updateMyGroup(code: string, patch: Partial<Pick<MyGroup, "me" | "share" | "dh" | "noWhispers">>) {
   saveGroups(getGroups().map((x) => (x.code === code ? { ...x, ...patch } : x)));
 }
 
@@ -544,6 +551,7 @@ export async function joinListed(lid: string, me: string): Promise<{ error: stri
   if (!res.ok || !j?.code) return { error: j?.error ?? "Couldn’t join the group." };
   const code = normalizeCode(j.code);
   if (!code) return { error: "Couldn’t join the group." };
+  noteOpenHere(code); // (Dec 22) an open group: its chat shows the norms at once, before the listing check answers
   if (getGroups().some((x) => x.code === code)) return { error: null, code }; // (already in it: just open it)
   const err = await joinGroup(code, me);
   return err ? { error: err } : { error: null, code };
@@ -554,6 +562,45 @@ export async function reportListing(lid: string, report: { reason: string; note:
   if (isPrivate()) throw new PrivateModeError("Reporting a group");
   const res = await fetch(`/api/groups/open/${lid}/report`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(report) });
   if (!res.ok) throw new Error("Couldn’t send the report. Try again.");
+}
+
+/**
+ * Report one chat message to the team (Dec 22, safety in groups; the body comes from buildMessageReport in
+ * src/lib/group-safety.ts). The member key proves I'm in the group; it isn't stored. Throws the server's message
+ * (too many reports, the message is gone…) so the dialog never thanks for a report that wasn't kept. Private mode
+ * pauses it, like every group request.
+ */
+export async function reportChatMessage(g: MyGroup, report: MessageReport) {
+  const k = await keysFor(g.code);
+  const res = await fetch(`/api/group/${k.id}/chat/report`, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-member-key": g.secret },
+    body: JSON.stringify(report),
+  }).catch(() => null);
+  if (!res) throw new Error(navigator.onLine ? "Couldn’t send the report. Try again." : "You’re offline. Try again when you’re back online.");
+  // (Fable, Dec 22: a member hears the truth, e.g. too many reports, or the message is gone)
+  if (!res.ok) throw new Error(await errorOf(res, "Couldn’t send the report. Try again."));
+  // kept (stored: true), or this member's earlier report of it (stored: false): anything else wasn't kept
+  const j = (await res.json().catch(() => null)) as { ok?: boolean; stored?: boolean } | null;
+  if (j?.ok !== true || typeof j.stored !== "boolean") throw new Error("Couldn’t send the report. Try again.");
+}
+
+/** (Dec 22) Groups known here to be open (joined from the directory): the chat shows the group norms. */
+const OPEN_HERE = "va-group-open-here:v1";
+export function openHere(code: string): boolean {
+  try {
+    return (JSON.parse(localStorage.getItem(OPEN_HERE) ?? "[]") as string[]).includes(code);
+  } catch {
+    return false;
+  }
+}
+function noteOpenHere(code: string) {
+  try {
+    const all = JSON.parse(localStorage.getItem(OPEN_HERE) ?? "[]") as string[];
+    if (!all.includes(code)) localStorage.setItem(OPEN_HERE, JSON.stringify([...all, code].slice(-100)));
+  } catch {
+    /* fine without: the listing check still finds it */
+  }
 }
 
 /** Groups this device listed (so a new leader after a hand-over is asked to look at the group's listing once). */

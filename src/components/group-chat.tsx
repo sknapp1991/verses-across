@@ -5,10 +5,17 @@
  * read. While open and visible it checks for new messages every 15 s, every 5 s for a minute after anything
  * happens, and pauses a minute if the server says too many requests (the limit is shared per network: one home's
  * or church's Wi-Fi).
+ * Safety (Dec 22, docs/psychology-for-people-and-ai.md rec. 6): the group norms on top (and the leader's own line), and
+ * one ⋯ menu on each message from someone else (in every mode, so Simple mode gets no new buttons): hide it, mute its
+ * sender (on this device), report it. src/lib/group-safety.ts keeps the mutes and hidden messages.
  */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ensureWhisperKeys, loadChat, sendChat, type ChatLine } from "@/lib/group-chat";
-import { getGroups, type Member, type MyGroup } from "@/lib/groups";
+import { getGroups, reportChatMessage, type Member, type MyGroup } from "@/lib/groups";
+import { buildMessageReport, lineView, readSafety, safetyVersion, setHidden, setMuted, subscribeSafety } from "@/lib/group-safety";
+import { GROUP_NORMS, LISTING, MESSAGE_REPORT_REASONS } from "@/lib/open-groups";
+import { Modal } from "./modal";
+import { CloseIcon } from "./icons";
 import { markChatSeen } from "@/lib/group-unread";
 import { parseVerseMessage, setPendingVerse, usePendingVerse, verseMessage } from "@/lib/group-share";
 import Link from "next/link";
@@ -43,8 +50,230 @@ const time = (t: number) => {
 const SLOW = 15_000;
 const FAST = 5_000;
 
-export function GroupChat({ g, members, onKeysMade, onStale, tall = false }: { g: MyGroup; members: Member[]; onKeysMade: () => void; onStale: () => void; tall?: boolean }) {
+/** This group's mutes and hidden messages, kept fresh when they change (on this device only). */
+export function useGroupSafety(code: string) {
+  const v = useSyncExternalStore(subscribeSafety, safetyVersion, () => -1);
+  return v < 0 ? { muted: [], hidden: [] } : readSafety(code);
+}
+
+/**
+ * The ⋯ on one message (Dec 22): a small menu that opens under the line (inline, so the chat's scroll box never cuts it
+ * off). Real buttons; arrow keys move, Escape closes and goes back to ⋯.
+ */
+function MessageMenu({ id, label, items }: { id: string; label: string; items: { label: string; onSelect: () => void }[] }) {
+  const [open, setOpen] = useState(false);
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    menu.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    const away = (e: Event) => {
+      const t = e.target as Node;
+      if (!menu.current?.contains(t) && !btnRef.current?.contains(t)) setOpen(false);
+    };
+    document.addEventListener("mousedown", away);
+    document.addEventListener("touchstart", away);
+    return () => {
+      document.removeEventListener("mousedown", away);
+      document.removeEventListener("touchstart", away);
+    };
+  }, [open]);
+  const close = () => {
+    setOpen(false);
+    btnRef.current?.focus();
+  };
+  return (
+    <>
+      <button
+        ref={btnRef}
+        id={id}
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={label}
+        title="More"
+        className="-my-2 ml-1 inline-flex h-9 w-9 items-center justify-center rounded-md align-middle text-faint hover:bg-raised hover:text-ink"
+      >
+        ⋯
+      </button>
+      {open && (
+        <div
+          ref={menu}
+          role="menu"
+          aria-label={label}
+          onKeyDown={(e) => {
+            const all = Array.from(menu.current?.querySelectorAll<HTMLButtonElement>("button") ?? []);
+            const at = all.indexOf(document.activeElement as HTMLButtonElement);
+            if (e.key === "Escape") {
+              e.preventDefault();
+              close();
+            } else if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+              e.preventDefault();
+              all[(at + 1) % all.length]?.focus();
+            } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+              e.preventDefault();
+              all[(at - 1 + all.length) % all.length]?.focus();
+            } else if (e.key === "Tab") {
+              // (Fable, Dec 22) Tab leaves the menu: closed, and focus back on its ⋯
+              e.preventDefault();
+              close();
+            }
+          }}
+          className="mt-1 flex flex-wrap gap-1.5"
+        >
+          {items.map((it) => (
+            <button
+              key={it.label}
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setOpen(false);
+                it.onSelect();
+              }}
+              className="min-h-9 rounded-full border border-line bg-panel px-3 text-xs text-ink hover:bg-raised"
+            >
+              {it.label}
+            </button>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
+/** Report one message (Dec 22): why, a note, and its words only if the reader ticks it; then an offer to mute. */
+function ReportMessage({ g, line, name, muted, onClose }: { g: MyGroup; line: ChatLine; name: string; muted: boolean; onClose: () => void }) {
+  const [reason, setReason] = useState("");
+  const [note, setNote] = useState("");
+  const [include, setInclude] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const head = (title: string) => (
+    <div className="flex items-center justify-between">
+      <h2 className="font-serif text-lg font-semibold text-ink">{title}</h2>
+      <button type="button" onClick={onClose} aria-label="Close" className="flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-raised">
+        <CloseIcon />
+      </button>
+    </div>
+  );
+  if (sent)
+    return (
+      <div className="space-y-3 px-4 py-3 text-sm">
+        {head("Thank you")}
+        <p>Your report is with the team. They can take an open group out of the directory; they can&rsquo;t remove someone from a group yet. Muting works right away.</p>
+        {!muted && <p className="text-muted">Would you like to mute {name} too? Their messages will fold away on this device. You can unmute them any time.</p>}
+        <div className="flex gap-2">
+          {!muted && (
+            <button
+              type="button"
+              onClick={() => {
+                setMuted(g.code, line.from, true);
+                onClose();
+              }}
+              className="min-h-10 flex-1 rounded-lg bg-accent px-3 text-sm font-medium text-accent-ink"
+            >
+              Mute {name}
+            </button>
+          )}
+          <button type="button" onClick={onClose} className="min-h-10 flex-1 rounded-lg border border-line px-3 text-sm text-ink hover:bg-raised">
+            {muted ? "Done" : "Not now"}
+          </button>
+        </div>
+      </div>
+    );
+  return (
+    <form
+      className="space-y-3 px-4 py-3 text-sm"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        if (!reason) return setErr("Pick what's wrong.");
+        setBusy(true);
+        setErr(null);
+        try {
+          const me = getGroups().find((x) => x.code === g.code) ?? g;
+          await reportChatMessage(me, buildMessageReport({ msgId: line.id, reason, note, includeText: include, text: line.text }));
+          setSent(true);
+        } catch (x) {
+          setErr((x as Error).message);
+        }
+        setBusy(false);
+      }}
+    >
+      {head("Report this message")}
+      <p className="line-clamp-3 rounded-lg bg-raised px-3 py-2 text-xs text-muted">
+        <span className="font-semibold text-ink">{line.whisper ? `${name} whispered` : name}:</span> {line.text}
+      </p>
+      {/* real radio buttons drawn as pills (Fable, Dec 22): arrow keys move between them, as with any radio group */}
+      <fieldset className="flex flex-wrap gap-2">
+        <legend className="sr-only">What&apos;s wrong?</legend>
+        {MESSAGE_REPORT_REASONS.map((r) => (
+          <label key={r.id} className="relative">
+            <input type="radio" name={`report-${line.id}`} value={r.id} checked={reason === r.id} onChange={() => setReason(r.id)} className="peer absolute inset-0 h-full w-full cursor-pointer opacity-0" />
+            <span
+              className={`flex min-h-9 items-center rounded-full border px-3 text-sm peer-focus-visible:ring-2 peer-focus-visible:ring-accent/60 ${reason === r.id ? "border-accent bg-accent-soft font-medium text-ink" : "border-line text-muted hover:bg-raised"}`}
+            >
+              {r.label}
+            </span>
+          </label>
+        ))}
+      </fieldset>
+      <label className="flex items-start gap-2">
+        <input type="checkbox" checked={include} onChange={(e) => setInclude(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)]" />
+        <span>
+          <span className="text-ink">Send the team the words of this message</span>
+          <span className="block text-xs text-faint">The chat is sealed, so the team can&rsquo;t read it. Only this one message goes, and only if you tick this.</span>
+        </span>
+      </label>
+      <textarea
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+        maxLength={LISTING.note}
+        rows={3}
+        placeholder="Anything the team should know (optional)"
+        aria-label="Note for the team"
+        className="w-full rounded-lg border border-line bg-raised px-3 py-2 text-base outline-none focus:ring-2 focus:ring-accent/50 md:text-sm"
+      />
+      <p className="text-xs text-faint">
+        The team sees the reason, your note, and the message&rsquo;s words if you send them. They don&rsquo;t see your name. In a whisper or a small group,
+        the other person may guess who reported.
+      </p>
+      {err && (
+        <p role="alert" className="text-ink">
+          {err}
+        </p>
+      )}
+      <button type="submit" disabled={busy} className="min-h-10 w-full rounded-lg bg-accent px-3 text-sm font-medium text-accent-ink disabled:opacity-60">
+        {busy ? "Sending…" : "Send report"}
+      </button>
+    </form>
+  );
+}
+
+/** `showNorms`: the group norms on top (open groups only; a private group shows just its leader's line, if any). */
+export function GroupChat({
+  g,
+  members,
+  onKeysMade,
+  onStale,
+  tall = false,
+  norm,
+  showNorms = false,
+}: {
+  g: MyGroup;
+  members: Member[];
+  onKeysMade: () => void;
+  onStale: () => void;
+  tall?: boolean;
+  norm?: string | null;
+  showNorms?: boolean;
+}) {
   const pendingVerse = usePendingVerse();
+  const safety = useGroupSafety(g.code);
+  // muted members' messages opened with "Show" (this time only), and the message being reported
+  const [revealed, setRevealed] = useState<string[]>([]);
+  const [reporting, setReporting] = useState<ChatLine | null>(null);
   const [lines, setLines] = useState<ChatLine[] | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
@@ -141,8 +370,9 @@ export function GroupChat({ g, members, onKeysMade, onStale, tall = false }: { g
 
   const nameOf = (id: string) => names.get(id)?.name ?? "Someone not in the list";
 
-  // Whisper partners, most recent first: those who whispered me, then those I whispered, then everyone else here.
-  const others = members.filter((m) => !m.mine);
+  // Whisper partners, most recent first: those who whispered me, then those I whispered, then everyone else here
+  // (not those who turned whispers off, Dec 22).
+  const others = members.filter((m) => !m.mine && !m.nw);
   const recent: string[] = [];
   for (const l of [...(lines ?? [])].reverse()) {
     if (!l.whisper) continue;
@@ -179,8 +409,66 @@ export function GroupChat({ g, members, onKeysMade, onStale, tall = false }: { g
     tabAt.current = (at + 1) % cycle.length;
     return `/w ${nameOf(cycle[tabAt.current])} ${msg}`;
   };
+  // focus goes somewhere real after a line folds or opens (Fable, Dec 22): its Show button, or back to its ⋯
+  const ids = (l: { id: string }) => ({ more: `more-${g.code}-${l.id}`, unhide: `unhide-${g.code}-${l.id}`, show: `show-${g.code}-${l.id}` });
+  const focusSoon = (...tryIds: string[]) =>
+    window.setTimeout(() => {
+      for (const id of tryIds) {
+        const el = document.getElementById(id);
+        if (el) return el.focus();
+      }
+    }, 60);
+  const menuFor = (l: ChatLine, who: string) => {
+    const muted = safety.muted.includes(l.from);
+    return [
+      {
+        label: "Hide this message",
+        onSelect: () => {
+          setHidden(g.code, l.id, true);
+          focusSoon(ids(l).unhide);
+        },
+      },
+      muted
+        ? {
+            label: `Unmute ${who}`,
+            onSelect: () => {
+              setMuted(g.code, l.from, false);
+              focusSoon(ids(l).more);
+            },
+          }
+        : {
+            label: `Mute ${who}`,
+            onSelect: () => {
+              setRevealed(revealed.filter((x) => lines?.find((y) => y.id === x)?.from !== l.from));
+              setMuted(g.code, l.from, true);
+              focusSoon(ids(l).show);
+            },
+          },
+      { label: "Report…", onSelect: () => setReporting(l) },
+    ];
+  };
+  const closeReport = () => {
+    const l = reporting;
+    setReporting(null);
+    if (l) focusSoon(ids(l).more, ids(l).show, ids(l).unhide);
+  };
   return (
     <div className="flex flex-col gap-2 rounded-lg border border-line px-3 py-2">
+      {/* the group norms (Dec 22) in open groups, and the leader's own line in any group */}
+      {(showNorms || !!norm?.trim()) && (
+        <div className="rounded-lg bg-raised px-3 py-1.5 text-[11px] leading-snug text-muted">
+          {showNorms && (
+            <p>
+              <span className="font-semibold text-ink">Group norms:</span> {GROUP_NORMS}
+            </p>
+          )}
+          {norm && norm.trim() && (
+            <p className={`${showNorms ? "mt-0.5 " : ""}break-words`}>
+              <span className="font-semibold text-ink">From the leader:</span> {norm.trim()}
+            </p>
+          )}
+        </div>
+      )}
       <div
         ref={list}
         role="log"
@@ -194,8 +482,54 @@ export function GroupChat({ g, members, onKeysMade, onStale, tall = false }: { g
         {lines === null && !err && <p className="text-xs text-faint">Loading the chat…</p>}
         {lines?.length === 0 && <p className="text-xs text-faint">No messages yet. Say hello! To whisper to one person: /w name message</p>}
         {lines?.map((l) => {
+          const shown = lineView(safety, l);
+          if (shown === "hidden")
+            return (
+              <p key={l.id} className="text-xs text-faint">
+                You hid this message ·{" "}
+                <button
+                  type="button"
+                  id={ids(l).unhide}
+                  onClick={() => {
+                    setHidden(g.code, l.id, false);
+                    focusSoon(ids(l).more, ids(l).show);
+                  }}
+                  className="underline underline-offset-2 hover:text-muted"
+                >
+                  Show it again
+                </button>
+              </p>
+            );
+          if (shown === "muted" && !revealed.includes(l.id))
+            return (
+              <p key={l.id} className="text-xs text-faint">
+                Message from a muted member ·{" "}
+                <button
+                  type="button"
+                  id={ids(l).show}
+                  onClick={() => {
+                    setRevealed([...revealed, l.id]);
+                    focusSoon(ids(l).more);
+                  }}
+                  className="underline underline-offset-2 hover:text-muted"
+                >
+                  Show
+                </button>{" "}
+                ·{" "}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMuted(g.code, l.from, false);
+                    focusSoon(ids(l).more);
+                  }}
+                  className="underline underline-offset-2 hover:text-muted"
+                >
+                  Unmute
+                </button>
+              </p>
+            );
           return (
-            <p key={l.id} className="break-words leading-snug" style={l.whisper ? { color: "var(--whisper)" } : undefined}>
+            <div key={l.id} className="break-words leading-snug" style={l.whisper ? { color: "var(--whisper)" } : undefined}>
               {l.whisper ? (
                 // a whisper, short as in game chat: "To Skylar" when I sent it, "Skylar whispers" when I got it
                 <span className="font-semibold">{l.mine ? `To ${nameOf(l.whisper.to)}` : `${nameOf(l.from)} whispers`}</span>
@@ -215,7 +549,9 @@ export function GroupChat({ g, members, onKeysMade, onStale, tall = false }: { g
                   </>
                 )}
               </span>
-            </p>
+              {/* hide, mute, report: someone else's message only */}
+              {!l.mine && <MessageMenu id={ids(l).more} label={`More for ${nameOf(l.from)}'s message`} items={menuFor(l, nameOf(l.from))} />}
+            </div>
           );
         })}
       </div>
@@ -293,9 +629,14 @@ export function GroupChat({ g, members, onKeysMade, onStale, tall = false }: { g
         <p id={`chat-help-${g.code}`} className="mt-1">
           /w name message whispers to one person; /r replies to the last one who whispered you; Tab after /w goes to the
           next name. Anyone with this group&rsquo;s code can read the chat; a whisper only the two of you. Messages stay
-          after someone leaves.
+          after someone leaves. The ⋯ on a message hides it, mutes its sender (only on this device; they aren&rsquo;t told) or
+          reports it to the team. Someone you muted who comes back under a new name would need muting again.
+          {g.noWhispers && " Whispers are off for you in this group (Settings), so others can’t whisper you here."}
         </p>
       </details>
+      <Modal open={!!reporting} onClose={closeReport} variant="card" label="Report a message">
+        {reporting && <ReportMessage g={g} line={reporting} name={nameOf(reporting.from)} muted={safety.muted.includes(reporting.from)} onClose={closeReport} />}
+      </Modal>
     </div>
   );
 }

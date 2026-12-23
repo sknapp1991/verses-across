@@ -19,6 +19,7 @@
  *                                         per listing
  *   POST   /api/groups/open/<lid>/report  a report; LISTING.reviewAt different people in LISTING.reviewDays days put the
  *                                         listing up for the team's review
+ *   POST   /api/group/<gid>/chat/report   (Dec 22) a member reports one chat message (reportMessage); any group
  *
  * People are told apart (for limits and counting, never stored as an address) by ip64: an IPv4 address, or the first 4
  * hextets (the /64 network) of an IPv6 one, since one IPv6 user can use a whole /64. Hashes mix it with a random salt.
@@ -33,7 +34,7 @@ import { readRoles } from "./group-roles-server";
 import { catalog, findBook, sideOfWork } from "./catalog";
 import { LIBRARY_SHELVES, SITE_SIDE, type Side } from "./site";
 import { cleanText, publicTextProblem } from "./text-guard";
-import { ALLOW_EXISTING_GROUPS, LID, LISTING, PLAN_ID, REPORT_REASONS, type ListingStatus, type OwnListing, type PublicListing } from "./open-groups";
+import { ALLOW_EXISTING_GROUPS, LID, LISTING, MESSAGE_REPORT_REASONS, MESSAGE_TEXT_MAX, MSG_ID, PLAN_ID, REPORT_REASONS, type ListingStatus, type OwnListing, type PublicListing } from "./open-groups";
 
 type Row = Record<string, unknown>;
 export type D1Result = { meta?: { changes?: number } };
@@ -68,6 +69,10 @@ export const LISTINGS_DDL = [
   "CREATE TABLE IF NOT EXISTS group_listing_creates (creator TEXT NOT NULL, site TEXT NOT NULL, day TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (creator, site, day))",
   "CREATE INDEX IF NOT EXISTS group_listing_creates_day ON group_listing_creates (site, day)",
   "CREATE TABLE IF NOT EXISTS group_listing_meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)",
+  // (Dec 22) reported chat messages, any group, listed or not: see reportMessage
+  "CREATE TABLE IF NOT EXISTS group_message_reports (id TEXT PRIMARY KEY, gid TEXT NOT NULL, msg TEXT NOT NULL, ct_hash TEXT NOT NULL, whisper INTEGER NOT NULL DEFAULT 0, received TEXT NOT NULL, reason TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', text TEXT, who TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'new')",
+  "CREATE INDEX IF NOT EXISTS group_message_reports_new ON group_message_reports (status, received)",
+  "CREATE UNIQUE INDEX IF NOT EXISTS group_message_reports_who ON group_message_reports (gid, msg, who)",
 ];
 
 let ready: Promise<unknown> | null = null;
@@ -228,10 +233,11 @@ async function refreshRow(env: ListingsEnv, db: D1, row: { lid: string; gid: str
   return s;
 }
 
-/** Old bookkeeping out: reports over 90 days old, join counts over 2 hours old, other days' create counts. */
+/** Old bookkeeping out: reports (of listings and of chat messages) over 90 days old, join counts over 2 hours old, other days' create counts. */
 export async function pruneListings(db: D1, now: number) {
   await db.batch([
     db.prepare("DELETE FROM group_listing_reports WHERE received < ?").bind(iso(now - LISTING.reportKeepDays * 86_400_000)),
+    db.prepare("DELETE FROM group_message_reports WHERE received < ?").bind(iso(now - LISTING.reportKeepDays * 86_400_000)),
     // (and each listing's count of open reports again, after the old ones went)
     db.prepare("UPDATE group_listings SET reports = (SELECT COUNT(*) FROM group_listing_reports r WHERE r.lid = group_listings.lid AND r.status = 'new') WHERE reports > 0"),
     db.prepare("DELETE FROM group_listing_joins WHERE at < ?").bind(iso(now - LISTING.joinKeepMin * 60_000)),
@@ -573,4 +579,61 @@ export async function reportOpen(request: Request, lid: string, env: ListingsEnv
     console.error("listing report failed", lid, (e as Error).message);
   }
   return ok();
+}
+
+const MSG_REASONS = new Set<string>(MESSAGE_REPORT_REASONS.map((r) => r.id));
+/**
+ * POST /api/group/<gid>/chat/report { msg, reason, note, text? } with x-member-key (Dec 22: safety in groups,
+ * docs/psychology-for-people-and-ai.md rec. 6). A member reports one chat message to the team, in any group, listed or
+ * not. Honest answers (Fable, Dec 22: real reports were being dropped silently): 429 too many (per network, checked
+ * first), 403 not in the group (as the chat route says it), 404 the message is gone, 500 not stored, and
+ * { ok: true, stored } otherwise (stored false: this member already reported it).
+ *
+ * The chat is sealed, so the server can't read the message: `text` is its words only when the reader chose to send
+ * them (as the reader sent them; nothing here can check them). Stored: the group id, the message id, a SHA-256 of its
+ * sealed bytes (proof the message existed, without its words), whether it was a whisper, the reason, the note, the
+ * words if given, and `who` = SHA-256(member id | gid:msg | salt): one report per member per message, whatever their
+ * network (the about page says so). The member key itself isn't stored. Only a message in the group's log can be
+ * reported; a whisper only by the one it was sent to; never one's own.
+ */
+export async function reportMessage(request: Request, gid: string, env: ListingsEnv): Promise<Response> {
+  try {
+    if (!HEX64.test(gid)) return json({ error: "Not found" }, 404);
+    if (!env.STATS_DB || !env.SYNC) return json({ error: "Reporting isn’t set up on this server." }, 503);
+    // (Fable, Dec 22) the network's limit first, for everyone
+    if (await limited(env.DIRECTORY_LIMIT, `report:${personOf(request)}`)) return json({ error: "Too many reports just now. Please try again in a little while." }, 429);
+    // only someone in the group, answered as the chat route answers (a lapsed card: open the group again)
+    const notIn = () => json({ error: "Open the group again, then try." }, 403);
+    const key = request.headers.get("x-member-key") ?? "";
+    if (key.length < 32) return notIn();
+    const me = await sha256hex(key);
+    if (!(await env.SYNC.head(`group/${gid}/${me}`))) return notIn();
+    const raw = await readCapped(request, 6000);
+    if (raw === null) return json({ error: "That report is too long." }, 413);
+    const b = JSON.parse(raw) as Row;
+    const msg = typeof b.msg === "string" && MSG_ID.test(b.msg) ? b.msg : null;
+    const gone = () => json({ error: "That message is no longer in the chat, so it can't be reported." }, 404);
+    if (!msg) return gone();
+    const log = await env.SYNC.get(`groupchat/${gid}`);
+    if (!log) return gone();
+    const msgs = (JSON.parse(new TextDecoder().decode(await log.arrayBuffer())) as { msgs?: { id: string; from: string; to?: string; ct: string }[] }).msgs ?? [];
+    const m = msgs.find((x) => x && x.id === msg);
+    if (!m) return gone();
+    if (m.from === me || (m.to && m.to !== me)) return json({ error: "That message can't be reported from here." }, 403);
+    const db = env.STATS_DB;
+    await ensureListings(db);
+    const reason = typeof b.reason === "string" && MSG_REASONS.has(b.reason) ? b.reason : "other";
+    const text = typeof b.text === "string" && b.text.trim() ? cleanText(b.text, MESSAGE_TEXT_MAX, true) : null;
+    const who = await sha256hex(`${me}|${gid}:${msg}|${await saltOf(db)}`);
+    const now = clock(env);
+    const res = await db
+      .prepare("INSERT OR IGNORE INTO group_message_reports (id, gid, msg, ct_hash, whisper, received, reason, note, text, who, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')")
+      .bind(randomHex(8), gid, msg, await sha256hex(String(m.ct)), m.to ? 1 : 0, iso(now), reason, cleanText(b.note, LISTING.note, true), text, who)
+      .run();
+    if (Math.random() < 0.1) await pruneListings(db, now).catch(() => {}); // (now and then)
+    return json({ ok: true, stored: !!res.meta?.changes });
+  } catch (e) {
+    console.error("message report failed", gid.slice(0, 8), (e as Error).message);
+    return json({ error: "Couldn't send the report. Try again." }, 500);
+  }
 }

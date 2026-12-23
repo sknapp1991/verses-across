@@ -8,6 +8,7 @@
  */
 import { useEffect, useSyncExternalStore } from "react";
 import { getGroups, keysFor, memberId, type MyGroup } from "./groups";
+import { readSafety, subscribeSafety } from "./group-safety";
 
 const SEEN = "va-group-chat-seen:v1"; // { [group code]: ms of the newest line shown }
 type Raw = { id: string; from: string; to?: string; at: number };
@@ -52,7 +53,9 @@ async function countFor(g: MyGroup, since: number): Promise<number> {
   const msgs = data.same ? (had?.msgs ?? []) : (data.msgs ?? []);
   if (!data.same) etags.set(g.code, { etag: data.etag, msgs: msgs.map((m) => ({ id: m.id, from: m.from, to: m.to, at: m.at })) });
   const me = await memberId(g.secret);
-  return msgs.filter((m) => m.at > since && m.from !== me && (!m.to || m.to === me)).length;
+  // (Dec 22) muted members, hidden messages and (with whispers off here) whispers don't count as new
+  const safe = readSafety(g.code);
+  return msgs.filter((m) => m.at > since && m.from !== me && (!m.to || (m.to === me && !g.noWhispers)) && !safe.muted.includes(m.from) && !safe.hidden.includes(m.id)).length;
 }
 
 let pausedUntil = 0;
@@ -87,9 +90,14 @@ export function useGroupsUnread(): Record<string, number> {
     if (running++ === 0) {
       void check();
       timer = window.setInterval(() => document.visibilityState === "visible" && void check(), 120_000);
+      // (Dec 22) a mute or hide counts at once, not at the next 2-minute check (an unchanged chat costs little: etag)
+      unsubSafety = subscribeSafety(() => void check());
     }
     return () => {
-      if (--running === 0) window.clearInterval(timer);
+      if (--running === 0) {
+        window.clearInterval(timer);
+        unsubSafety();
+      }
     };
   }, []);
   return useSyncExternalStore(
@@ -102,6 +110,7 @@ export function useGroupsUnread(): Record<string, number> {
   );
 }
 let timer = 0;
+let unsubSafety = () => {};
 const EMPTY: Record<string, number> = {};
 
 /** All unread messages across my groups. */
