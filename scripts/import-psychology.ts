@@ -357,6 +357,8 @@ const SPECS: Record<string, Spec> = {
     work: "practical-mysticism",
     version: "underhill-1914",
     gid: 21774,
+    // the e-text dropped a printed line here; restored from the 1914 scan (archive.org practicalmystici0000evel_k4z1, p. 2-3)
+    fixes: [["if I confess pears to cover", "if I confess at the outset that I have discovered a definition which to me appears to cover"]],
     books: [{ id: "practical-mysticism", from: /^CHAPTER I$/m, head: /^CHAPTER ([IVX]+)\n\n([^\n]+)$/m, title: (m) => titleCase(m[2]), expect: 10 }],
   },
 
