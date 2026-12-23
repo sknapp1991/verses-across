@@ -33,6 +33,7 @@ import { AuthenticityLabel } from "./authenticity-label";
 import { SITE_NAME, SITE_ORIGIN, SITE_SIDE } from "@/lib/site";
 import type { Version } from "@/lib/schema";
 import { BackLink, PageChrome } from "./page-chrome";
+import { SharePageButton } from "./share-page-button";
 
 type Page = Exclude<Landing, { kind: "redirect" }>;
 
@@ -250,10 +251,12 @@ export async function LandingPage({ l }: { l: Page }) {
               {n}
             </p>
           ))}
-          <p>
+          {/* Start reading, and Share: this page's clean address, so a message shows its preview picture (Skylar, Dec 23) */}
+          <p className="flex flex-wrap items-center gap-2">
             <Link href={serverReadHref(first)} className="inline-flex min-h-11 items-center rounded-lg bg-accent px-4 font-medium text-accent-ink">
               Start reading: {chapterLabel(firstBook, 1)}
             </Link>
+            <SharePageButton path={pathOf(l)} title={`${name} · ${SITE_NAME}`} text={`Read ${name} on ${SITE_NAME}`} />
           </p>
         </header>
 

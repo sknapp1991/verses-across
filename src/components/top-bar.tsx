@@ -9,7 +9,7 @@ import { isShowing, openSettings, togglePanel, useUi, type PanelId } from "@/lib
 import { useSettings } from "@/lib/settings";
 import { openSearch } from "./search-store";
 import { ChapterSwipeControl, ColoursControl, ModeControl, PrivacyControl, SavedSetups, SETUPS_ON, VersionChooser, ZoomRow } from "./controls";
-import { ADV, SIMPLE, useMode } from "@/lib/mode";
+import { SIMPLE, useMode } from "@/lib/mode";
 import { useReaderState } from "./use-reader-state";
 import { AiButton } from "./ai-button";
 import { OfflineDownloadsButton } from "./downloads-dialog";
@@ -111,7 +111,8 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
         {/* (Progress, with the level: a tile in the left menu's grid since hub 652ff0a9 A) */}
         <PanelButton id="plans" label="Guided reading" title="Guided reading: plans, study paths, themes and daily goals" icon={<CalendarIcon />} className={`hidden desk:flex ${SIMPLE}`} />
         {/* (Study groups: a tile in the left menu, with the chat's new-message count; it was a button here, Advanced only, until hub 652ff0a9) */}
-        <span className={`${ADV} hidden desk:flex`}>
+        {/* (both modes since Dec 23: Skylar wanted an easy way to share a book; it was Advanced only) */}
+        <span className="hidden desk:flex">
           <TopPopover label="Read together: share this page" title="Read together: send a link to this exact spot" icon={<ShareIcon />}>
             <ReadTogether />
           </TopPopover>

@@ -26,6 +26,7 @@ import { renderVerseImage, shareVerseImage } from "@/lib/verse-image";
 import { ChatIcon, CloseIcon, ClockIcon, CopyIcon, HeadphonesIcon, ImageIcon, LinkIcon, MailIcon, NoteIcon, SparkIcon, StarIcon, UsersIcon } from "./icons";
 import { useGroups } from "@/lib/groups";
 import { shareVerseToGroup } from "@/lib/group-share";
+import { copyLink, shareLink } from "@/lib/share-link";
 import { Modal } from "./modal";
 import { usePrivate } from "@/lib/privacy";
 import { hasInterlinear, showInterlinear } from "./interlinear-panel";
@@ -38,23 +39,7 @@ export function verseReference(r: StudyRef & { verse: string }) {
   return `${chapterTitle(findBook(r.work, r.book), r.chapter, r.book)}:${r.verse}`;
 }
 
-async function copyText(text: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    // Older browsers / insecure origins (e.g. testing over the LAN): fall back to a hidden textarea.
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand("copy");
-    ta.remove();
-    return ok;
-  }
-}
+const copyText = copyLink;
 
 export function VerseMenu({
   textsFor,
@@ -111,15 +96,12 @@ function MenuBody({
   // "Christianity · New Testament · John 3:16" / "Islam · Quran · Surah 2:255"
   const bookEntry = findBook(r.work, r.book);
   const heading = [bookEntry?.religion.name, bookEntry?.collection.name ?? workName, reference].filter(Boolean).join(" · ");
-  const shareBody = () =>
-    [
-      heading,
-      "",
-      ...texts.map((t) => (texts.length > 1 ? `${t.abbr} (${t.language}): “${t.text}”` : `“${t.text}” — ${t.abbr}`)),
-      "",
-      `Read it side by side: ${link()}`,
-      `Shared from ${SITE_NAME} · ${SITE_HOST}`,
-    ].join("\n");
+  const quotes = () => [heading, "", ...texts.map((t) => (texts.length > 1 ? `${t.abbr} (${t.language}): “${t.text}”` : `“${t.text}” — ${t.abbr}`))];
+  // copy and email: the whole message, the link inside it
+  const shareBody = () => [...quotes(), "", `Read it side by side: ${link()}`, `Shared from ${SITE_NAME} · ${SITE_HOST}`].join("\n");
+  // the share sheet: the link goes in its own url field (so Messages, WhatsApp… show the book's preview picture;
+  // Skylar, Dec 23), not in the text, where it would show twice. Android puts the url after the text.
+  const shareText = () => [...quotes(), "", `Shared from ${SITE_NAME}`].join("\n");
   const subject = `${heading} — shared from ${SITE_NAME}`;
 
   const copy = async () => {
@@ -127,16 +109,10 @@ function MenuBody({
     toast(ok ? `${UNIT} copied` : "Couldn’t copy");
   };
   const share = async () => {
-    if (navigator.share) {
-      try {
-        // title = the email subject in most share targets; the text already ends with the link.
-        await navigator.share({ title: subject, text: shareBody() });
-        return;
-      } catch (e) {
-        if ((e as Error).name === "AbortError") return; // cancelled
-      }
-    }
-    toast((await copyText(shareBody())) ? `${UNIT} and link copied` : "Couldn’t copy");
+    // title = the email subject in most share targets; url = the link, its own field (the preview card);
+    // no share sheet: the whole message copied
+    const r = await shareLink({ title: subject, text: shareText(), url: link(), copy: shareBody() });
+    if (r !== "shared") toast(r === "copied" ? `${UNIT} and link copied` : "Couldn’t copy");
   };
   // Email: in the email this reader uses (Gmail, Outlook, Yahoo or the mail app), asked once (hub 90d15e23)
   const [askMail, setAskMail] = useState(false);

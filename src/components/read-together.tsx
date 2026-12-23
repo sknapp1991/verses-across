@@ -10,6 +10,8 @@ import { toast } from "@/lib/ui-store";
 import { ChatIcon, CopyIcon, MailIcon, ShareIcon } from "./icons";
 import { openEmail, type MailWith } from "@/lib/email-with";
 import { useReaderState } from "./use-reader-state";
+import { bookPageUrl, copyLink, shareLink } from "@/lib/share-link";
+import { bookLandingPath } from "@/lib/landing";
 
 /** The verse at the top of the reading area (what a friend should land on), if any. */
 function topVerse(): string | undefined {
@@ -33,28 +35,50 @@ function useHere() {
     const url = home ? window.location.origin + "/" : fullReadHref(ref, versions, v && v !== "1" ? v : undefined);
     const where = `${chapterTitle(findBook(ref.work, ref.book), ref.chapter, ref.book)}${v && v !== "1" ? `:${v}` : ""}`;
     const text = home ? `Read with me on ${SITE_NAME}` : `Read ${where} with me on ${SITE_NAME}`;
-    return { url, text };
+    // the share sheet's title (an email's subject in most apps): "1 Enoch 1 · Verses Across"
+    const title = home ? SITE_NAME : `${where} · ${SITE_NAME}`;
+    return { url, text, title };
   };
+}
+
+/** Send a link through the share sheet (url in its own field, so the message shows the book's picture), else copy it. */
+async function sendLink(o: { title: string; text: string; url: string }) {
+  const r = await shareLink(o);
+  if (r === "copied") toast("Link copied — paste it in a message to a friend");
+  else if (r === "failed") window.prompt("Copy this link:", o.url);
 }
 
 export function useShareHere() {
   const here = useHere();
   return async () => {
-    const { url, text } = here();
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: "Read together", text, url });
-        return;
-      } catch (e) {
-        if ((e as DOMException)?.name === "AbortError") return;
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(`${text}: ${url}`);
-      toast("Link copied — paste it in a message to a friend");
-    } catch {
-      window.prompt("Copy this link:", url);
-    }
+    const { url, text, title } = here();
+    await sendLink({ title, text, url });
+  };
+}
+
+/** The book being read, as its own page (/read/enoch/1en: its intro and every chapter); null on Home or a work of one chapter. */
+function useBookPage(): { name: string; url: () => string | null } | null {
+  const { ref, home } = useReaderState();
+  if (home) return null;
+  const entry = findBook(ref.work, ref.book);
+  if (!entry || !bookLandingPath(ref.work, ref.book)) return null;
+  // (the address is worked out on the tap: it needs this window's origin)
+  return { name: entry.name, url: () => bookPageUrl(ref.work, ref.book) };
+}
+
+/**
+ * Share the whole book's page rather than this chapter (the top bar's popover; the phone's More sheet, Skylar Dec 23).
+ * null when there is no book page to share (Home, a work of one chapter): then only the chapter is offered.
+ */
+export function useShareBook(): { name: string; share: () => Promise<void> } | null {
+  const book = useBookPage();
+  if (!book) return null;
+  return {
+    name: book.name,
+    share: async () => {
+      const url = book.url();
+      if (url) await sendLink({ title: `${book.name} · ${SITE_NAME}`, text: `Read ${book.name} on ${SITE_NAME}`, url });
+    },
   };
 }
 
@@ -74,16 +98,13 @@ const MAILS: { id: MailWith; label: string }[] = [
 
 export function ReadTogether() {
   const share = useShareHere();
+  const bookPage = useShareBook();
   const here = useHere();
   const opt = "flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-line px-2 text-xs font-medium text-ink hover:bg-raised";
   const copy = async () => {
     const { url } = here();
-    try {
-      await navigator.clipboard.writeText(url);
-      toast("Link copied");
-    } catch {
-      window.prompt("Copy this link:", url);
-    }
+    if (await copyLink(url)) toast("Link copied");
+    else window.prompt("Copy this link:", url);
   };
   return (
     <div className="space-y-2 text-sm">
@@ -94,6 +115,11 @@ export function ReadTogether() {
       <button type="button" onClick={share} className="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-accent px-3 font-medium text-accent-ink">
         <ShareIcon width={16} height={16} /> Share this page
       </button>
+      {bookPage && (
+        <button type="button" onClick={() => void bookPage.share()} className={`${opt} w-full`} title={`A link to ${bookPage.name}'s own page: its intro and every chapter`}>
+          <ShareIcon width={14} height={14} /> Share the whole book: {bookPage.name}
+        </button>
+      )}
       <div className="grid grid-cols-2 gap-1.5">
         <button type="button" onClick={() => void copy()} className={`${opt} col-span-2`}>
           <CopyIcon width={14} height={14} /> Copy link

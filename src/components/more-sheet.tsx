@@ -11,7 +11,7 @@
  */
 import { openStudy } from "./link-targets";
 import { ProgressGlyph } from "./trophy-icon";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { leaveSheetFor, takeReturnSheet } from "@/lib/return-to";
 import { SITE_SIDE } from "@/lib/site";
@@ -54,7 +54,7 @@ import { XrefToggle } from "./xref-panel";
 import { RedLetterToggle } from "./red-letter";
 import { LevelMarksControl } from "./reading-levels";
 import { useLevel } from "./progress-panel";
-import { useShareHere } from "./read-together";
+import { useShareBook, useShareHere } from "./read-together";
 
 export function MoreSheet() {
   const { sheet } = useUi();
@@ -253,21 +253,29 @@ function Section({
 
 function Tiles() {
   const router = useRouter();
-  // Simple mode (src/lib/mode.ts): no Progress, Study groups, Ask AI tile (it stays in a verse's menu), Read together or Study lab
+  // Simple mode (src/lib/mode.ts): no Progress, Study groups, Ask AI tile (it stays in a verse's menu) or Study lab (Read together shows as "Share")
   const { simple } = useMode();
   const inGroup = useGroups().length > 0;
   const ai = useAiChat();
   const { privateMode } = useSettings();
   const share = useShareHere();
+  // Share on a book with its own page: a small choice, this chapter or the whole book (Skylar, Dec 23); else one tap
+  const book = useShareBook();
+  const [shareChoice, setShareChoice] = useState(false);
+  const chapterChoice = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (shareChoice) chapterChoice.current?.focus();
+  }, [shareChoice]);
   const go = (id: PanelId) => {
     closeSheet();
     openPanel(id);
   };
+  // (grid dense: the tiles after Share fill its row, and the This chapter / whole book row sits under it, no gap)
   return (
     <div
       role="group"
       aria-label="Study tools"
-      className="grid grid-cols-3 gap-2"
+      className="grid grid-flow-row-dense grid-cols-3 gap-2"
     >
       {!simple && <ProgressTile />}
       <Tile
@@ -293,16 +301,46 @@ function Tiles() {
           }}
         />
       )}
-      {!simple && (
+      {/* (Simple mode too since Dec 23, as "Share": Skylar wanted an easy way to share a book from the app) */}
       <Tile
         icon={<ShareIcon />}
-        label="Read together"
-        title="Send a friend a link to this exact spot: the same chapter and versions, at the verse you're on"
+        label={simple ? "Share" : "Read together"}
+        title={
+          book
+            ? `Send a friend a link: this chapter (at the verse you're on) or the whole of ${book.name}`
+            : "Send a friend a link to this exact spot: the same chapter and versions, at the verse you're on"
+        }
+        expanded={book ? shareChoice : undefined}
         onClick={() => {
+          if (book) return setShareChoice((o) => !o);
           closeSheet();
           void share();
         }}
       />
+      {book && shareChoice && (
+        <div role="group" aria-label="What to share" className="col-span-3 grid grid-cols-2 gap-2">
+          <button
+            ref={chapterChoice}
+            type="button"
+            onClick={() => {
+              closeSheet();
+              void share();
+            }}
+            className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-line bg-raised px-2 text-sm font-medium text-ink"
+          >
+            <ShareIcon width={16} height={16} /> This chapter
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              closeSheet();
+              void book.share();
+            }}
+            className="flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-line bg-raised px-2 text-sm font-medium text-ink"
+          >
+            <ShareIcon width={16} height={16} /> <span className="truncate">The whole book: {book.name}</span>
+          </button>
+        </div>
       )}
       <Tile
         icon={<StarIcon />}
@@ -348,12 +386,15 @@ function Tile({
   icon,
   label,
   title,
+  expanded,
   onClick,
   children,
 }: {
   icon: React.ReactNode;
   label: string;
   title?: string;
+  /** a tile that opens a choice under it (Share) */
+  expanded?: boolean;
   onClick: () => void;
   children?: React.ReactNode;
 }) {
@@ -362,6 +403,7 @@ function Tile({
       type="button"
       onClick={onClick}
       title={title}
+      aria-expanded={expanded}
       className="relative flex h-16 flex-col items-center justify-center gap-1 rounded-xl border border-line bg-raised px-1 text-xs font-medium text-ink hover:border-faint"
     >
       <span className="relative text-accent" aria-hidden>
