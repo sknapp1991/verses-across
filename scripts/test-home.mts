@@ -49,7 +49,6 @@ const keep: [RegExp, string][] = [
   [/openPanel\("plans"\)/, "pick a reading plan"],
   [/Next up: /, "next chapter"],
   [/What to read next/, "Library Across's what to read next"],
-  [/openTour\(\)/, "the tour"],
   [/href=\{DIRECTORY_PATH\}/, "All scriptures"],
   [/href="\/bible-history"/, "How the Bible came to be"],
   [/href="\/differences"/, "Why Bibles differ"],
@@ -101,6 +100,28 @@ ok(!/(bg|text|border|ring)-[a-z-]+\/\d+/.test(src.replace(/\/\/.*$/gm, "")), "no
   // (Fable's re-check: rounded corners in Warm too, no paper band under the fade, the phone's dot rule in plain CSS)
   ok(/overflow-hidden p-2 sm:flex/.test(row) && /sm:bg-transparent/.test(row), "Explore: the tile clips the painting to its corners; no paper behind the fade from 640px");
   ok(/@media \(max-width: 639\.98px\) \{\s*html\[data-palette\] \.hm-explore-dot \{\s*display: none;/.test(mine) && !/max-sm:/.test(src), "Explore: the dot hides on a phone by a plain media rule in the makeover block");
+}
+
+// the layout of the ways in (my brother, hub 44c5dfa9): the tour up top under Today; More keeps the directory, the
+// Bible's history and why Bibles differ together; About and Send feedback in a footer, the last thing on the page
+{
+  // (the tour: the link under the mode switch at the top of Home, in both modes now: today-card.tsx ModeSwitch)
+  const today = readFileSync("src/components/today-card.tsx", "utf8");
+  const sw = today.slice(today.indexOf("export function ModeSwitch"), today.indexOf("/* ---------- the one-time note"));
+  ok(/\{mode !== null && \(\s*<button type="button" onClick=\{\(\) => openTour\(\)\}[^>]*min-h-11/.test(sw) && /"Take a 30-second tour" : "Take the tour"/.test(sw), "the tour: up top under the mode switch, both modes, 44px (none until mounted: no mismatch)");
+  const top = src.slice(src.indexOf("hm-top-intro"), src.indexOf('className="hm-top-today'));
+  ok(/<ModeSwitch \/>/.test(top), "the mode switch (with the tour) is in Home's first screen");
+  const more = src.slice(src.indexOf('aria-labelledby="home-more"'), src.indexOf("</section>", src.indexOf('aria-labelledby="home-more"')));
+  ok(more.indexOf("DIRECTORY_PATH") > 0 && more.indexOf('href="/bible-history"') > more.indexOf("DIRECTORY_PATH") && more.indexOf('href="/differences"') > more.indexOf('href="/bible-history"'), "More: all scriptures, how the Bible came to be, why Bibles differ, together and in that order");
+  ok(!/openTour|href="\/about"|openFeedback/.test(more), "More: no tour, About or feedback rows");
+  const tail = src.slice(src.indexOf("<SocialRow"));
+  const foot = tail.slice(tail.indexOf("<footer"), tail.indexOf("</footer>"));
+  ok(/href="\/about"/.test(foot) && /openFeedback\(\)/.test(foot) && /className=\{FOOT\}/.test(foot), "footer: About and Send feedback, after the social row");
+  ok(/\s*<\/footer>\s*<\/div>\s*<\/div>\s*<\/div>\s*\);\s*\}/.test(tail), "footer: the last thing in Home");
+  ok(/const FOOT = "inline-flex min-h-11/.test(src), "footer: 44px links");
+  ok((src.match(/href="\/about"/g) ?? []).length === 1 && (src.match(/openFeedback\(\)/g) ?? []).length === 1 && !/openTour/.test(src), "each way in once: About and feedback in the footer, the tour only up top");
+  const root = readFileSync("src/app/page.tsx", "utf8");
+  ok(!/href: "\/about"/.test(root) && /<footer[^>]*>\s*<Link href="\/about"/.test(root), "the plain \"/\": About in a footer at the end, not among the cards");
 }
 
 // the verse of the day left the Advanced menu (my brother, hub 87b47407); Home's Today card keeps it in both modes

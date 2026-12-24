@@ -15,8 +15,12 @@
  *   Your reading (what to read next, study groups, Suggestions), Go deeper, and More;
  * - "Go deeper": Articles, the Study lab and Themes as three painted cards (my brother agreed: one strip "instead of
  *   separate scattered links"; it replaced the Themes and Articles tiles), a row each on a phone;
- * - More: the directory, the Bible's history, why Bibles differ, the tour, About and Send feedback as short rows (a
- *   grid on a desktop), then the sister site's quiet card.
+ * - More: the directory, the Bible's history and why Bibles differ as short rows (a grid on a desktop; Library Across:
+ *   the directory and Themes), then the sister site's quiet card and the social row;
+ * - the tour, a quiet link under the mode switch at the top in both modes (today-card.tsx ModeSwitch); About and
+ *   Send feedback in a quiet footer, always the last thing on the
+ *   page (my brother, hub 44c5dfa9: "this keeps like near like, and standardized layout of where about and send
+ *   feedback would be found").
  * Nothing that was here went away (scripts/preview-home.mts checks every way in); on a phone the page is shorter.
  * Library Across has no Articles or Study lab: its Themes stays a row in More, and no Go deeper strip shows.
  */
@@ -29,8 +33,7 @@ import { getSettings, useSettings } from "@/lib/settings";
 import { OTHER_NAME, OTHER_ORIGIN, SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { openFeedback } from "@/lib/feedback";
 import { openPanel } from "@/lib/ui-store";
-import { openTour } from "./tour";
-import { BookIcon, CalendarIcon, CloseIcon, ColumnsIcon, LibraryIcon, MailIcon, RocketIcon, SparkIcon, StarIcon, UsersIcon } from "./icons";
+import { BookIcon, CalendarIcon, CloseIcon, ColumnsIcon, LibraryIcon, MailIcon, SparkIcon, StarIcon, UsersIcon } from "./icons";
 import { readToday, useGroups, useLastGroupView, type MyGroup } from "@/lib/groups";
 import { useMode } from "@/lib/mode";
 import { ModeSwitch, SimpleHeadsUp, TodayCard } from "./today-card";
@@ -485,7 +488,7 @@ export function HomePage() {
 
           {/* More: the rest of the ways in, as short rows */}
           <section aria-labelledby="home-more" className="mt-8 md:mt-10" style={tone(TONES.more)}>
-            <SectionHead id="home-more" title="More" note="Every book on one page, how the Bible came to be, the tour, and who made this." />
+            <SectionHead id="home-more" title="More" note={library ? "Every book on one page, and story themes across the books." : "Every book on one page, how the Bible came to be, and why Bibles differ."} />
             <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
               <Row icon={<LibraryIcon width={16} height={16} />} title={DIRECTORY_NAME} href={DIRECTORY_PATH}>
                 {library ? `Every book on ${SITE_NAME}, shelf by shelf.` : "Every tradition and book, on one page."}
@@ -505,19 +508,28 @@ export function HomePage() {
                   Where translations part ways, and why.
                 </Row>
               )}
-              <Row icon={<RocketIcon width={16} height={16} />} title="Take the tour" onClick={() => openTour()}>
-                What you can do here, step by step.
-              </Row>
-              <Row icon={<StarIcon width={16} height={16} />} title={`About ${SITE_NAME}`} href="/about">
-                Who made it, the sources, your privacy.
-              </Row>
-              <Row icon={<MailIcon width={16} height={16} />} title="Send feedback" onClick={() => openFeedback()}>
-                Mistakes and ideas reach a real person.
-              </Row>
               <SisterCard />
             </ul>
           </section>
           <SocialRow className="mt-8" />
+          {/* About and Send feedback: always the last thing on Home, in a quiet footer of their own (my brother, hub
+              44c5dfa9), in both modes and on both sites */}
+          <footer aria-label={`About ${SITE_NAME} and feedback`} className="mt-6 border-t border-line pt-3">
+            <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 text-sm">
+              <li>
+                <Link href="/about" data-hm-target="" className={FOOT}>
+                  <StarIcon width={15} height={15} aria-hidden />
+                  About {SITE_NAME}
+                </Link>
+              </li>
+              <li>
+                <button type="button" onClick={() => openFeedback()} data-hm-target="" className={FOOT}>
+                  <MailIcon width={15} height={15} aria-hidden />
+                  Send feedback
+                </button>
+              </li>
+            </ul>
+          </footer>
         </div>
       </div>
     </div>
@@ -560,6 +572,9 @@ function TileHead({ icon, title }: { icon: ReactNode; title: string }) {
 }
 
 /** One of More's rows: an icon in the section's colour, a name and one short line; a link or a button. */
+/** The footer's two links: quiet, 44px tall. */
+const FOOT = "inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-muted underline-offset-2 outline-none hover:text-ink hover:underline focus-visible:ring-2 focus-visible:ring-accent";
+
 function Row({ icon, title, children, href, onClick }: { icon: ReactNode; title: string; children: ReactNode; href?: string; onClick?: () => void }) {
   const cls = "hm-row flex min-h-11 w-full items-start gap-3 rounded-xl bg-panel px-3 py-2.5 text-left outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none";
   const inner = (

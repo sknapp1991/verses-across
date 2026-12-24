@@ -34,7 +34,6 @@ const LINKS: { href: string; title: string; text: string }[] = library
       { href: readHref(start), title: "Start reading", text: `${startTitle}, or pick any book from the list.` },
       { href: DIRECTORY_PATH, title: DIRECTORY_NAME, text: `Every book on ${SITE_NAME}, shelf by shelf.` },
       { href: "/themes#library", title: "Themes", text: "Story themes across the books: love, war, home, the journey…" },
-      { href: "/about", title: `About ${SITE_NAME}`, text: "Who made it, where the texts come from, and how your privacy is kept." },
     ]
   : [
       { href: readHref(start), title: "Start reading", text: `${startTitle}, or pick any scripture from the list: the Bible, Quran, Torah, Gita and more.` },
@@ -44,7 +43,6 @@ const LINKS: { href: string; title: string; text: string }[] = library
       { href: "/differences", title: "Why Bibles differ", text: "Where the King James and modern translations part ways, verse by verse, and why." },
       { href: "/articles", title: "Articles", text: "Essays and research on the scriptures, with new ones often." },
       { href: "/study-lab", title: "Study lab", text: "Maps, word journeys, echoes and short guided courses." },
-      { href: "/about", title: `About ${SITE_NAME}`, text: "Who made it, where the texts come from, and how your privacy is kept." },
     ];
 
 export default function Root() {
@@ -95,6 +93,13 @@ export default function Root() {
                   ))}
                 </ul>
                 <SocialRow className="mt-8" />
+                {/* About last, in a footer of its own, as on the app's Home (home-page.tsx; my brother, hub 44c5dfa9).
+                    Send feedback is a form that needs the app, so it shows once the app's Home takes over. */}
+                <footer aria-label={`About ${SITE_NAME}`} className="mt-6 border-t border-line pt-3 text-center text-sm">
+                  <Link href="/about" className="inline-flex min-h-11 items-center px-2 text-muted underline-offset-2 hover:text-ink hover:underline">
+                    About {SITE_NAME}: who made it, where the texts come from, and your privacy
+                  </Link>
+                </footer>
               </div>
             </div>
           </main>

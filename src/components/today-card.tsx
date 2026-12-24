@@ -41,8 +41,9 @@ const versionsOf = (work: string) => getSettings().versions[work] ?? DEFAULT_VER
 /* ---------- Simple | Advanced ---------- */
 
 /**
- * The mode switch at the top of Home (both modes): a radio group, arrow keys move between the two. In Simple mode a
- * quiet "Take a 30-second tour" link sits under it (Simple never opens the tour by itself: tour.tsx).
+ * The mode switch at the top of Home (both modes): a radio group, arrow keys move between the two. A quiet tour link
+ * sits under it: "Take a 30-second tour" in Simple (Simple never opens the tour by itself: tour.tsx), "Take the tour"
+ * in Advanced (since Dec 24, my brother, hub 44c5dfa9: "move take the tour section up top"; it was a row in More).
  */
 export function ModeSwitch() {
   const mounted = useMounted();
@@ -88,9 +89,9 @@ export function ModeSwitch() {
         })}
       </div>
     </div>
-      {mode === "simple" && (
-        <button type="button" onClick={() => openTour()} className="min-h-11 text-sm text-accent underline-offset-2 hover:underline">
-          Take a 30-second tour
+      {mode !== null && (
+        <button type="button" onClick={() => openTour()} data-hm-target="" className="min-h-11 text-sm text-accent underline-offset-2 hover:underline">
+          {mode === "simple" ? "Take a 30-second tour" : "Take the tour"}
         </button>
       )}
     </div>

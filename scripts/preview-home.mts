@@ -235,6 +235,24 @@ const report: Record<string, unknown> = {};
 const fails: string[] = [];
 mkdirSync(outDir, { recursive: true });
 
+/** The bottom of Home (my brother, hub 44c5dfa9: About and Send feedback last, in their own section): the last screen,
+ * scrolled to the end, on a computer and a phone, Advanced and Simple, light. `--bottom-only [outDir]`: just these. */
+async function bottomShots(prefix = "bottom") {
+  for (const [v, mode] of [[D1440, "adv"], [PHONE, "simple"], [PHONE, "adv"]] as const) {
+    await open(v, `${base}/read?__mode=${mode}&__back=1&__dark=0`);
+    await evalJs(`(() => { const s = ${SCROLLER}; s.scrollTop = s.scrollHeight; })()`);
+    await sleep(400);
+    await shot(`${prefix}-${v.name}-${mode}.png`, v);
+  }
+}
+if (args.includes("--bottom-only")) {
+  await bottomShots();
+  ws.close();
+  edge.kill();
+  server.close();
+  process.exit(0);
+}
+
 /** The ways in Home must keep (by a link's address or a control's words), checked in each view. */
 const KEEP = `(() => {
   const main = document.querySelector("h1").closest("div[class*='overflow-y-auto']") || document.body;
@@ -417,6 +435,27 @@ if (!args.includes("--before")) {
       await shot(`${tag}.png`, v);
     }
   }
+}
+
+// the bottom of Home (hub 44c5dfa9): About and Send feedback are the last ways in on the page, in every view; the tour
+// is in the first screen
+if (!args.includes("--before")) {
+  for (const [v, mode] of [[D1440, "adv"], [D1440, "simple"], [PHONE, "simple"], [PHONE, "adv"]] as const) {
+    await open(v, `${base}/read?__mode=${mode}&__back=1&__dark=0`);
+    const b = await evalJs<{ last: string[]; tourTop: number; vh: number; footH: number[] }>(`(() => {
+      const main = document.querySelector("h1").closest("div[class*='overflow-y-auto']") || document.body;
+      const all = [...main.querySelectorAll("a[href], button")].filter((e) => e.getClientRects().length);
+      const tour = all.filter((e) => /Take (the|a 30-second) tour/.test(e.textContent))[0];
+      const f = main.querySelector("footer");
+      return { last: all.slice(-2).map((e) => e.textContent.trim()), tourTop: tour ? Math.round(tour.getBoundingClientRect().top) : -1, vh: innerHeight, footH: f ? [...f.querySelectorAll("a, button")].map((e) => Math.round(e.getBoundingClientRect().height)) : [] };
+    })()`);
+    const tag = `${v.name}-${mode}`;
+    report[`${tag}-bottom`] = b;
+    if (!(/^About /.test(b.last[0]) && b.last[1] === "Send feedback")) fails.push(`${tag}: the page doesn't end with About and Send feedback (${b.last.join(" | ")})`);
+    if (b.footH.length !== 2 || b.footH.some((h) => h < 44)) fails.push(`${tag}: footer links under 44px (${b.footH.join()})`);
+    if (b.tourTop < 0 || b.tourTop > b.vh * (v.phone ? 2 : 1.2)) fails.push(`${tag}: the tour isn't near the top (${b.tourTop}px; window ${b.vh}px)`);
+  }
+  await bottomShots();
 }
 
 // the phone must not get longer: against the heights saved by the --before run (docs/home-refresh-shots/before/report.json)
