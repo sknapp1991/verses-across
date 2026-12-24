@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { FeedbackButton } from "@/components/feedback-dialog";
 import { ORIGINS, SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { pageMetadata } from "@/lib/page-meta";
-import { Fact, HeroPainting, InfoHero, InfoPage, InfoSection } from "@/components/info-page";
-import type { HueName } from "@/lib/info-pages";
+import { Fact, InfoHero, InfoPage, InfoSection } from "@/components/info-page";
 import { LISTING } from "@/lib/open-groups";
 import { SocialRow } from "@/components/social-row";
 
@@ -18,10 +17,8 @@ export const metadata: Metadata = pageMetadata({
 const REPO = "https://github.com/sknapp1991/snoopwiggy";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  let hue: HueName = "gold";
-  for (const [t, h] of SECTIONS) if (t === title) hue = h;
   return (
-    <InfoSection id={sectionId(title)} title={title} hue={hue}>
+    <InfoSection id={sectionId(title)} title={title} plain>
       {children}
     </InfoSection>
   );
@@ -30,9 +27,9 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 const a = "underline underline-offset-2 hover:text-ink";
 
 /**
- * About, terms and privacy, on both sites. The facelift (my brother, hub 9a91230c; src/components/info-page.tsx): the
- * slim top bar with Share, a soft wash, four fact cards at the top (two lead to their parts), the parts in their
- * colours beside the rail on a computer. Every privacy item stays in full view (searchable, nothing folded). Every
+ * About, terms and privacy, on both sites. The facelift (my brother, hub 9a91230c; src/components/info-page.tsx), then
+ * toned down (same hub: "keep the about toned down though"): the slim top bar with Share, a faint wash at the top only,
+ * four quiet fact cards (two lead to their parts), plain section heads beside the rail on a computer. Every privacy item stays in full view (searchable, nothing folded). Every
  * word as it was.
  */
 export default function AboutPage() {
@@ -40,12 +37,13 @@ export default function AboutPage() {
     <InfoPage
       fallback="/"
       wash="about"
-      sections={SECTIONS.map(([t]) => ({ id: sectionId(t), label: t }))}
+      quiet
+      sections={SECTIONS.map((t) => ({ id: sectionId(t), label: t }))}
       hero={
         <InfoHero
           kicker="About, terms and privacy"
           title={<>About {SITE_NAME}&trade;</>}
-          aside={<HeroPainting src="/lab-img/tools/slow-reading.webp" width={1216} height={832} hue="teal" className="hidden aspect-[16/9] lg:block" />}
+          quiet
         >
           {LIB ? (
             <p className="text-ink">
@@ -65,8 +63,8 @@ export default function AboutPage() {
               keeps the classic books. It is free, and always will be: no ads, no purchases, no account.
             </p>
           )}
-          {/* the promises in four words, the last two a way to the part that says more */}
-          <div className="ip-facts ip-facts-4 pt-1">
+          {/* the promises in four words, quietly (one muted colour, no lift), the last two a way to the part that says more */}
+          <div className="ip-facts ip-facts-4 ip-facts-quiet pt-1">
             <Fact hue="gold" big="Free" small="and always will be" />
             <Fact hue="teal" big="No ads" small="no purchases, no account" />
             <Fact to="privacy" hue="blue" big="Private" small="no cookies or tracking" />
@@ -341,12 +339,6 @@ export default function AboutPage() {
   );
 }
 
-/** The parts, in order, each with its colour; down here so the first "The texts and recordings" in this file is its section (scripts/test-library-fixes.mts reads the file) (the facelift, my brother, hub 9a91230c: src/components/info-page.tsx). */
-const SECTIONS: [string, HueName][] = [
-  ["Copyright and license", "gold"],
-  ["The texts and recordings", "teal"],
-  ["Terms of use", "violet"],
-  ["Privacy", "blue"],
-  ["Contact", "rose"],
-];
+/** The parts, in order; down here so the first "The texts and recordings" in this file is its section (scripts/test-library-fixes.mts reads the file). */
+const SECTIONS = ["Copyright and license", "The texts and recordings", "Terms of use", "Privacy", "Contact"];
 const sectionId = (title: string) => title.toLowerCase().replace(/[^a-z]+/g, "-");

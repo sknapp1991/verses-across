@@ -46,6 +46,10 @@ const PAGES: Record<string, { body: string; c: string; name: string }> = {
   "/about": { body: renderToString(tree(About, "/about")), c: "about", name: "about" },
 };
 
+// (--only=about: just that page, e.g. for one page's own round; the server still serves all three)
+const only = (args.filter((x) => x.startsWith("--only="))[0] ?? "").slice(7);
+const LIST = Object.entries(PAGES).filter(([, p]) => !only || p.name === only);
+
 // 2. the same trees for the browser, hydrating that HTML
 const entry = path.join(tmp, "entry.tsx");
 const imp = (p: string) => JSON.stringify(path.join(root, p).replace(/\\/g, "/"));
@@ -211,7 +215,7 @@ const report: Record<string, unknown> = {};
 const fails: string[] = [];
 mkdirSync(outDir, { recursive: true });
 
-for (const [route, p] of Object.entries(PAGES)) {
+for (const [route, p] of LIST) {
   for (const v of [D1440, D1280, PHONE]) {
     for (const dark of [true, false]) {
       const tag = `${p.name}-${v.name}${dark ? "-dark" : "-light"}`;
@@ -244,7 +248,7 @@ for (const [route, p] of Object.entries(PAGES)) {
 
 if (!isBefore) {
   // the Classic palette, light and dark (and the default Warm above)
-  for (const [route, p] of Object.entries(PAGES)) {
+  for (const [route, p] of LIST) {
     for (const dark of [true, false]) {
       await open(D1440, `${base}${route}?__dark=${dark ? 1 : 0}&__pal=classic`);
       report[`${p.name}-classic-${dark ? "dark" : "light"}-palette`] = await evalJs<string>(`document.documentElement.getAttribute("data-palette")`);
@@ -255,7 +259,7 @@ if (!isBefore) {
   }
 
   // the rail: a click lights its target (the light then fades); the rail is sticky; Share is in the top bar
-  for (const [route, p] of Object.entries(PAGES)) {
+  for (const [route, p] of LIST) {
     await open(D1440, `${base}${route}`);
     const r = await evalJs<Record<string, unknown>>(`(async () => {
       const nav = document.querySelector('nav[aria-label="On this page"]');
@@ -283,7 +287,7 @@ if (!isBefore) {
 
   // arriving at a part from elsewhere (the helper's "/about#helper-privacy", ai-window.tsx): the item is lit, then fades,
   // and its bullet (.ip-list li::after) stays visible beside .lab-flash's ::before
-  {
+  if (!only || only === "about") {
     // (sampled from the start: the light comes 250ms after hydration and fades from 1.6s)
     await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] });
     await cdp("Emulation.setDeviceMetricsOverride", { width: D1440.w, height: D1440.h, deviceScaleFactor: 1, mobile: false });
@@ -313,8 +317,8 @@ if (!isBefore) {
     await open(D1440, `${base}/about#helper-privacy`, 0);
     await shot("about-1440-arrive-helper-privacy.png", D1440);
   }
-  // Why Bibles differ on a phone: the next Bible's text peeks in (about a fifth), so it's clear there is more
-  for (const v of [P360, PHONE]) {
+  // Why Bibles differ on a phone (skipped with --only= another page): the next Bible's text peeks in (about a fifth), so it's clear there is more
+  for (const v of !only || only === "differences" ? [P360, PHONE] : []) {
     await open(v, `${base}/differences`);
     const peek = await evalJs<number[]>(`[...document.querySelectorAll(".ip-trio")].slice(0, 6).map((t) => { const box = t.getBoundingClientRect(); const b = t.children[1].getBoundingClientRect(); return Math.round(((box.right - b.left) / b.width) * 100) / 100; })`);
     report[`differences-${v.name}-peek`] = peek;
@@ -324,7 +328,7 @@ if (!isBefore) {
   }
 
   // 44px targets (links and buttons that aren't in running text), keyboard: everything focusable has a visible ring
-  for (const [route, p] of Object.entries(PAGES)) {
+  for (const [route, p] of LIST) {
     for (const v of [D1440, PHONE]) {
       await open(v, `${base}${route}`);
       const small = await evalJs<string[]>(`(() => {
@@ -344,7 +348,7 @@ if (!isBefore) {
 
   // reduced motion: nothing animates
   still = true;
-  for (const [route, p] of Object.entries(PAGES)) {
+  for (const [route, p] of LIST) {
     await open(D1440, `${base}${route}`);
     const moving = await evalJs<string[]>(`[...document.querySelectorAll("[class*='ip-']")].filter((e) => { const s = getComputedStyle(e); return (s.animationName && s.animationName !== "none") || (parseFloat(s.transitionDuration) > 0 && !/^(color|opacity)$/.test(s.transitionProperty)); }).slice(0, 5).map((e) => String(e.className).slice(0, 60))`);
     report[`${p.name}-reduced-motion-moving`] = moving;

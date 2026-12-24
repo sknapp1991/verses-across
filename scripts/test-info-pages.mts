@@ -171,7 +171,13 @@ for (const [key, was] of Object.entries(before)) {
 {
   const all = renderSide("scriptures");
   for (const [route, s] of Object.entries(all)) {
-    check(`${route}: the wash`, /ip-wash/.test(s.html) && /ip-trail/.test(s.html));
+    // (About is toned down, my brother on hub 9a91230c: a faint wash at the top only, no trail, plain heads, no painting)
+    if (route === "/about") {
+      check(`${route}: a quiet wash, no trail`, /ip-wash-quiet/.test(s.html) && !/ip-trail/.test(s.html));
+      check(`${route}: plain section heads`, (s.html.match(/ip-sec-plain/g) ?? []).length === 5);
+      check(`${route}: no painting`, !/ip-paint/.test(s.html));
+      check(`${route}: quiet fact cards`, /ip-facts-quiet/.test(s.html));
+    } else check(`${route}: the wash`, /ip-wash/.test(s.html) && /ip-trail/.test(s.html));
     check(`${route}: Share in the top bar`, /aria-label="Share this page"/.test(s.html));
     check(`${route}: a section rail`, /aria-label="On this page"/.test(s.html) && /lab-rail/.test(s.html));
     check(`${route}: coloured section heads`, (s.html.match(/ip-sec-head/g) ?? []).length >= 3);

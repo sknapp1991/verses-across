@@ -53,6 +53,7 @@ export function InfoPage({
   hero,
   children,
   after,
+  quiet = false,
 }: {
   fallback: string;
   wash: "history" | "differences" | "about";
@@ -62,6 +63,8 @@ export function InfoPage({
   children: ReactNode;
   /** Full width under the columns (a closing note). */
   after?: ReactNode;
+  /** A calmer page (About; my brother, hub 9a91230c: "keep the about toned down though"): a fainter wash at the top only, no trail down the page. */
+  quiet?: boolean;
 }) {
   // arriving at a part of the page (/differences#mat-17-21 from the reader's "Not in every Bible" mark): light it, as a
   // jump from the page does (after hydration; the browser has already scrolled there)
@@ -80,8 +83,8 @@ export function InfoPage({
       <PageChrome fallback={fallback} />
       <div className="relative">
         {/* a soft wash of the page's colours behind the top, and a softer trail of them the whole way down (decoration) */}
-        <span aria-hidden className={`ip-trail ip-trail-${wash} pointer-events-none absolute inset-0`} />
-        <span aria-hidden className={`ip-wash ip-wash-${wash} pointer-events-none absolute inset-x-0 top-0 h-[40rem]`} />
+        {!quiet && <span aria-hidden className={`ip-trail ip-trail-${wash} pointer-events-none absolute inset-0`} />}
+        <span aria-hidden className={`ip-wash ip-wash-${wash} ${quiet ? "ip-wash-quiet h-[28rem]" : "h-[40rem]"} pointer-events-none absolute inset-x-0 top-0`} />
         <div className="relative mx-auto max-w-[76rem] px-4 pb-16 leading-relaxed md:px-8">
           {hero}
           <div className="mt-6 md:mt-8 lg:grid lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-12">
@@ -99,12 +102,12 @@ export function InfoPage({
 }
 
 /** The top: words on the left, `aside` (a picture, fact cards) on the right from 1024px, under the words below that. */
-export function InfoHero({ kicker, title, children, aside, asideFirstOnPhone = false }: { kicker: string; title: ReactNode; children?: ReactNode; aside?: ReactNode; asideFirstOnPhone?: boolean }) {
+export function InfoHero({ kicker, title, children, aside, asideFirstOnPhone = false, quiet = false }: { kicker: string; title: ReactNode; children?: ReactNode; aside?: ReactNode; asideFirstOnPhone?: boolean; /** a smaller title (About) */ quiet?: boolean }) {
   return (
     <header className="grid grid-cols-1 gap-6 pt-6 md:pt-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-12">
       <div className={`min-w-0 ${asideFirstOnPhone ? "order-2 lg:order-1" : ""}`}>
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">{kicker}</p>
-        <h1 className="mt-1 font-serif text-4xl font-semibold leading-tight text-ink md:text-5xl">{title}</h1>
+        <h1 className={`mt-1 font-serif font-semibold leading-tight text-ink ${quiet ? "text-3xl md:text-4xl" : "text-4xl md:text-5xl"}`}>{title}</h1>
         <div className="mt-3 space-y-3 md:text-lg">{children}</div>
       </div>
       {aside && <div className={`min-w-0 ${asideFirstOnPhone ? "order-1 lg:order-2" : ""}`}>{aside}</div>}
@@ -121,6 +124,9 @@ export function HeroPainting({ src, width, height, hue, className = "" }: { src:
     </span>
   );
 }
+
+/** A plain section's light after a jump: the palette's own accent. */
+const ACCENT = { "--g": "var(--accent)", "--g-soft": "var(--accent-soft)" } as CSSProperties;
 
 let flashTimer = 0;
 /** Every light off (this page's jumps and the rail's), so a quick second jump leaves only one lit. */
@@ -210,12 +216,16 @@ export function InfoSection({
   hue,
   art,
   wide = false,
+  plain = false,
   children,
 }: {
   id: string;
   title: string;
   num?: string;
-  hue: HueName;
+  /** Its colour; left out with `plain`. */
+  hue?: HueName;
+  /** A neutral head (About, toned down): a grey dot and rule, no band; the light after a jump in the accent colour. */
+  plain?: boolean;
   art?: string;
   /** Full width (a timeline, the Bibles side by side); otherwise a reading measure. */
   wide?: boolean;
@@ -237,8 +247,8 @@ export function InfoSection({
       aria-labelledby={`${id}-title`}
       data-fold
       data-open={open ? "1" : "0"}
-      className="ip-sec lab-flash scroll-mt-20 outline-none"
-      style={hueVars(hue)}
+      className={`ip-sec ${plain ? "ip-sec-plain" : ""} lab-flash scroll-mt-20 outline-none`}
+      style={plain || !hue ? ACCENT : hueVars(hue)}
     >
       <div className="ip-sec-head">
         {num ? (
