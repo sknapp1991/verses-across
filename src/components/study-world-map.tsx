@@ -1,42 +1,26 @@
 "use client";
 /**
- * The Study paths landing map (my brother, hub bcb361d0, Dec 13: "look more like a map... semi realistic, semi cartoonish...
- * old style maps like the LOTR or Game of Thrones intros"): an inked fantasy map of one small world. Each path has its own
- * homebase with a wooden trailhead sign (no boxes) and its own route across the land: the water path follows the river
- * from its harbour, the creation path wanders through a garden valley, the word path is a road over the hills, the mercy
- * path a country lane from a village well. One waymarker (a small stone) per lesson, spread evenly along the route;
- * lessons done are inked, the next one has a ring that gently pulses (not with reduced motion).
+ * The Study paths landing map, v2: the real world (my brother, hub 4b59c69a, Dec 23: "Love the study path map - but lets
+ * make it realistic for each religion and its particular region/starting point"). It replaces the inked fantasy world
+ * of Dec 13 (hub bcb361d0) and keeps its parchment colours, its pan and zoom, and its plain list underneath.
  *
- * The world is data (data/study-map/world.json) and its geometry lib/study-map.ts (tested: scripts/test-study-map.mts).
- * The drawing is hand-drawn-looking: seeded wobble (the same on the server and in the browser), coast ripples, hatched
- * mountains, tree clumps, a tapering river, dotted trails, hand-lettered zone names, a compass rose and a cartouche.
- * The mountains and the far north are under mist ("Unexplored"): hooks for the fog of war and the landmarks to come.
+ * - The ground is Natural Earth (study-geo-base.tsx), from the Maya highlands to Japan, fetched when the map shows.
+ * - Each reading in a path is pinned to where its tradition began, or where its own book comes from (src/lib/study-geo.ts:
+ *   Genesis at Jerusalem, the Gospels in Galilee, Revelation on Patmos, a Medinan sura at Medina, the Rig Veda in the
+ *   land of the seven rivers, the Dhammapada at Shravasti, the Kojiki at Nara...). A pin a tradition only places, or a
+ *   rough centre, says so in words ("by tradition", "approximate").
+ * - "All paths" lights every region the paths visit. Choosing a path flies the map to its places: one pin a place, the
+ *   path's journey drawn lesson by lesson as arcs between them, inked where the lessons are done, and a ring at the next
+ *   lesson's place. A pin opens a card: the place, why the readings sit there, and its lessons, each a way in.
+ * - The traditions' starting points (Lumbini, Bodh Gaya, Mecca, Amritsar, Ise...) show as small open dots once zoomed in.
  *
- * It pans and zooms: drag, wheel (around the cursor), two-finger pinch, + / - / reset, double-click or double-tap, arrow
- * keys on the focused map. The view is the SVG's own viewBox (so it is the same on the server), and `z` is how far in
- * (1 = the whole map, up to 4). Pointer events only, nothing newer than Safari 15.6 has.
- *
- * Two layers over one parchment: the drawing underneath (aria-hidden, drawn once), and over it the signs and stones (the
- * only things a screen reader or the Tab key meets), which grow a little when zoomed far out so they stay readable. A plain
- * list of the paths sits under the map, so nothing depends on panning (visible on phones; for screen readers on desktop).
+ * Pan and zoom: drag, wheel, pinch, + / - / reset, double-click or double-tap, arrow keys on the focused map; the view is
+ * the SVG viewBox. The pins are the only things the Tab key and screen readers meet in the map; everything it shows is
+ * also in the text under it. Pointer events only, nothing newer than Safari 15.6 has.
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import {
-  coastLine,
-  lakeOutline,
-  landOutline,
-  offsetLine,
-  riverRibbon,
-  rng,
-  routeOf,
-  scatter,
-  toD,
-  WORLD,
-  type Glyph,
-  type Pt,
-  type Route,
-  type WorldPath,
-} from "@/lib/study-map";
+import { GEO_H, GEO_W, REGION_BY_ID, SURE_WORD, fitPlaces, type Place, type Stop } from "@/lib/study-geo";
+import { FINE_PPU, GeoBase, Labels, RegionGlows, placeLabels, regionShape, seaLabels, startPlaces, useGeo, xy, type Geo, type Label } from "./study-geo-base";
 
 export type MapItem = {
   id: string;
@@ -47,18 +31,23 @@ export type MapItem = {
   action: string;
   sizes: number[];
   isDone: (n: number) => boolean;
+  /** The places the path visits (study-geo.ts pathStops), and each lesson's first place. */
+  stops: Stop[];
+  lessonStop: (string | null)[];
+  lessonTitles: string[];
 };
 
-const W = WORLD.width;
-const H = WORLD.height;
-const ZMAX = 4;
+const W = GEO_W;
+const H = GEO_H;
+const ZMAX = 40;
 const reduced = () => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+const n1 = (v: number) => Math.round(v * 10) / 10;
 
-/* ---------------- what each path says about itself ---------------- */
+/* ---------------- each path's standing ---------------- */
 
-type Standing = { total: number; done: number; current: number | null; finished: boolean; short: string; card: string };
+type Standing = { total: number; done: number; current: number | null; finished: boolean; card: string };
 function standing(it: MapItem): Standing {
   const total = it.sizes.reduce((a, b) => a + b, 0);
   let done = 0;
@@ -73,476 +62,138 @@ function standing(it: MapItem): Standing {
     done,
     current,
     finished,
-    short: finished ? "Walked" : done > 0 ? `${done} of ${total}` : "Start here",
     card: finished ? `All ${total} lessons done · ${it.action}` : done > 0 ? `Lesson ${current} of ${total} · ${it.action}` : `${total} lessons · ${it.action}`,
   };
 }
-/** "Creation across traditions" -> "Creation": the board is small. */
-const boardName = (t: string) => t.replace(/ across traditions$/i, "");
+/** "Creation across traditions" -> "Creation": the tabs are small. */
+const shortName = (t: string) => t.replace(/ across traditions$/i, "");
+const lessonsText = (ns: number[]) => (ns.length === 1 ? `lesson ${ns[0]}` : `lessons ${ns.join(", ")}`);
 
-/* ---------------- the drawing (once) ---------------- */
+/* ---------------- the journey: arcs between a path's places, lesson by lesson ---------------- */
 
-type Geo = {
-  coast: Pt[];
-  land: Pt[];
-  ripples: { d: string; w: number; o: number; dash: string }[];
-  shade: string;
-  ribbon: string;
-  lakes: { d: string; rx: number; cx: number; cy: number; ry: number }[];
-  glyphs: Glyph[];
-  lines: { id: string; d: string; terrain: WorldPath["terrain"] }[];
-  routes: Route[];
-};
-let geoCache: Geo | null = null;
-function geo(): Geo {
-  if (geoCache) return geoCache;
-  const routes = WORLD.paths.map((p) => routeOf(p, [20]));
-  const coast = coastLine();
-  const ripples = [
-    { d: 14, w: 1.5, o: 0.7, dash: "46 10 14 12" },
-    { d: 30, w: 1.2, o: 0.5, dash: "26 14 40 18" },
-    { d: 50, w: 1, o: 0.34, dash: "14 22 30 26" },
-    { d: 74, w: 0.9, o: 0.2, dash: "10 30 22 40" },
-  ].map((r) => ({ d: toD(offsetLine(coast, r.d)), w: r.w, o: r.o, dash: r.dash }));
-  return (geoCache = {
-    coast,
-    land: landOutline(),
-    ripples,
-    shade: toD(offsetLine(coast, -8)),
-    ribbon: toD(riverRibbon(), true),
-    lakes: WORLD.lakes.map((l) => ({ d: toD(lakeOutline(l), true), rx: l.rx, ry: l.ry, cx: l.cx, cy: l.cy })),
-    glyphs: scatter(WORLD, routes),
-    lines: routes.map((r, i) => ({ id: r.id, d: r.d, terrain: WORLD.paths[i].terrain })),
-    routes,
-  });
-}
-
-const n1 = (v: number) => Math.round(v * 10) / 10;
-
-function Mountain({ g }: { g: Glyph }) {
-  const { x, y, s } = g;
-  const k = g.v === 0 ? -0.1 : g.v === 1 ? 0.05 : 0;
-  const px = x + k * s, py = y - s;
-  const out = `M${n1(x - 0.78 * s)} ${n1(y)}L${n1(px)} ${n1(py)}L${n1(px + 0.25 * s)} ${n1(py + 0.2 * s)}L${n1(x + 0.84 * s)} ${n1(y)}`;
-  let hatch = "";
-  for (let i = 1; i <= 6; i++) {
-    const t = i / 7;
-    const ax = px + (x + 0.12 * s - px) * t, ay = py + (y - py) * t;
-    const bx = px + 0.25 * s + (x + 0.84 * s - px - 0.25 * s) * t, by = py + 0.2 * s + (y - py - 0.2 * s) * t;
-    hatch += `M${n1(ax)} ${n1(ay)}L${n1(bx)} ${n1(by)}`;
-  }
-  // a smaller peak beside it, for a range
-  const sx = x - 0.62 * s, ss = s * 0.5;
-  const small = `M${n1(sx - 0.6 * ss)} ${n1(y)}L${n1(sx)} ${n1(y - ss)}L${n1(sx + 0.7 * ss)} ${n1(y)}`;
-  return (
-    <g>
-      <path d={`${out}Z`} className="sw-land-fill sw-line" strokeWidth={1.7} />
-      <path d={`M${n1(px)} ${n1(py)}L${n1(x + 0.12 * s)} ${n1(y)}`} className="sw-line" strokeWidth={1.2} />
-      <path d={hatch} className="sw-line" strokeWidth={0.95} opacity={0.75} />
-      {g.v === 2 && <path d={small} className="sw-land-fill sw-line" strokeWidth={1.3} />}
-    </g>
-  );
-}
-function Hill({ g }: { g: Glyph }) {
-  const { x, y, s } = g;
-  const top = y - 0.8 * s;
-  // a rolling hill: the crest inked, the base left open, short strokes down the shaded flank
-  const crest = `M${n1(x - s)} ${n1(y)}C${n1(x - 0.8 * s)} ${n1(top + 0.1 * s)} ${n1(x - 0.3 * s)} ${n1(top)} ${n1(x + 0.05 * s)} ${n1(top + 0.05 * s)}C${n1(x + 0.5 * s)} ${n1(top + 0.1 * s)} ${n1(x + 0.8 * s)} ${n1(y - 0.3 * s)} ${n1(x + 1.05 * s)} ${n1(y)}`;
-  let hatch = "";
-  for (let i = 0; i < 5; i++) {
-    const hx = x + (0.08 + i * 0.17) * s;
-    hatch += `M${n1(hx)} ${n1(top + (0.16 + i * 0.03) * s + i * 0.05 * s)}v${n1(0.22 * s + i * 0.02 * s)}`;
-  }
-  return (
-    <g>
-      <path d={`${crest}Z`} className="sw-land-fill" />
-      <path d={crest} className="sw-line" strokeWidth={1.7} />
-      <path d={hatch} className="sw-line" strokeWidth={1} opacity={0.65} />
-      <path d={`M${n1(x - 0.55 * s)} ${n1(y + 2)}h${n1(0.9 * s)}`} className="sw-line" strokeWidth={0.8} opacity={0.35} />
-    </g>
-  );
-}
-function Tree({ g }: { g: Glyph }) {
-  const { x, y, s } = g;
-  const r = s * 0.5;
-  const crown = `M${n1(x - r)} ${n1(y)}C${n1(x - r * 1.5)} ${n1(y - r * 0.4)} ${n1(x - r * 1.1)} ${n1(y - r * 1.5)} ${n1(x - r * 0.3)} ${n1(y - r * 1.3)}C${n1(x - r * 0.2)} ${n1(y - r * 2.1)} ${n1(x + r * 1.1)} ${n1(y - r * 2)} ${n1(x + r * 0.9)} ${n1(y - r * 1.1)}C${n1(x + r * 1.7)} ${n1(y - r * 1.1)} ${n1(x + r * 1.5)} ${n1(y - r * 0.1)} ${n1(x + r)} ${n1(y)}Z`;
-  return (
-    <g>
-      <path d={`M${n1(x)} ${n1(y)}L${n1(x)} ${n1(y + r * 0.9)}`} className="sw-line" strokeWidth={1.4} />
-      <path d={crown} className="sw-land-fill sw-line" strokeWidth={1.4} />
-      <path d={`M${n1(x - r * 0.1)} ${n1(y - r * 0.7)}q${n1(r * 0.4)} ${n1(-r * 0.3)} ${n1(r * 0.7)} ${n1(r * 0.1)}`} className="sw-line" strokeWidth={0.8} opacity={0.7} />
-    </g>
-  );
-}
-function Reeds({ g }: { g: Glyph }) {
-  const { x, y, s } = g;
-  let d = "";
-  for (let i = -1; i <= 1; i++) d += `M${n1(x + i * s * 0.28)} ${n1(y)}q${n1(i * s * 0.1)} ${n1(-s * 0.5)} ${n1(i * s * 0.26)} ${n1(-s * 0.95)}`;
-  return (
-    <g>
-      <path d={d} className="sw-line" strokeWidth={1.2} />
-      <path d={`M${n1(x - s * 0.7)} ${n1(y + 2)}h${n1(s * 1.4)}M${n1(x - s * 0.4)} ${n1(y + 5)}h${n1(s * 0.8)}`} className="sw-line" strokeWidth={0.8} opacity={0.6} />
-    </g>
-  );
-}
-const glyph = (g: Glyph, i: number) =>
-  g.kind === "mountains" ? <Mountain key={i} g={g} /> : g.kind === "hills" ? <Hill key={i} g={g} /> : g.kind === "forest" ? <Tree key={i} g={g} /> : <Reeds key={i} g={g} />;
-
-function House({ x, y, s = 1, v = 0 }: { x: number; y: number; s?: number; v?: number }) {
-  const w = 15 * s, h = 10 * s, rh = 8 * s;
-  return (
-    <g>
-      <path d={`M${n1(x)} ${n1(y)}h${n1(w)}v${n1(-h)}h${n1(-w)}z`} className="sw-land-fill sw-line" strokeWidth={1.3} />
-      <path d={`M${n1(x - 2.5 * s)} ${n1(y - h)}L${n1(x + w / 2 + (v ? 1.5 : 0))} ${n1(y - h - rh)}L${n1(x + w + 2.5 * s)} ${n1(y - h)}Z`} className="sw-roof sw-line" strokeWidth={1.3} />
-      <path d={`M${n1(x + w * 0.4)} ${n1(y)}v${n1(-h * 0.5)}h${n1(w * 0.2)}v${n1(h * 0.5)}`} className="sw-line" strokeWidth={0.9} />
-    </g>
-  );
-}
-
-function Home({ p }: { p: WorldPath }) {
-  const { x, y, kind } = p.home;
-  if (kind === "harbour")
-    return (
-      <g>
-        <path d={`M${x - 34} ${y + 14}L${x - 86} ${y + 22}M${x - 34} ${y + 19}L${x - 84} ${y + 27}`} className="sw-line" strokeWidth={2} />
-        <path d={`M${x - 110} ${y + 26}q10 9 22 0z`} className="sw-roof sw-line" strokeWidth={1.2} />
-        <path d={`M${x - 99} ${y + 26}v-17l9 12`} className="sw-line" strokeWidth={1} />
-        <House x={x - 30} y={y - 4} s={1.05} />
-        <House x={x - 6} y={y - 12} s={1.1} v={1} />
-        <House x={x + 20} y={y - 2} />
-        <House x={x - 16} y={y + 14} s={0.9} v={1} />
-        <House x={x + 12} y={y + 18} s={0.95} />
-        <path d={`M${x + 36} ${y + 10}q8-4 16 0M${x + 40} ${y + 17}q6-3 12 0`} className="sw-line" strokeWidth={0.8} opacity={0.6} />
-      </g>
-    );
-  if (kind === "garden")
-    return (
-      <g>
-        <path d={`M${x - 46} ${y - 26}h92v52h-92z`} className="sw-line" strokeWidth={1.4} strokeDasharray="5 3" />
-        {[-14, 0, 14].map((o) => (
-          <path key={o} d={`M${x - 38} ${y + o}h76`} className="sw-line" strokeWidth={0.9} strokeDasharray="1 4" strokeLinecap="round" />
-        ))}
-        <path d={`M${x - 20} ${y - 22}v44M${x + 4} ${y - 22}v44`} className="sw-line" strokeWidth={0.7} opacity={0.5} strokeDasharray="1 5" />
-        <House x={x - 74} y={y + 8} s={1.1} />
-        <Tree g={{ kind: "forest", x: x + 62, y: y - 4, s: 18, v: 0 }} />
-        <Tree g={{ kind: "forest", x: x + 54, y: y + 24, s: 15, v: 0 }} />
-        <Tree g={{ kind: "forest", x: x - 52, y: y - 40, s: 15, v: 0 }} />
-      </g>
-    );
-  if (kind === "hill-town")
-    return (
-      <g>
-        <path d={`M${x - 70} ${y + 26}Q${x - 18} ${y - 44} ${x + 70} ${y + 26}Z`} className="sw-land-fill sw-line" strokeWidth={1.6} />
-        <path d={`M${x - 46} ${y + 16}q30 -24 80 -4M${x - 58} ${y + 23}q40 -20 100 -6`} className="sw-line" strokeWidth={0.8} opacity={0.6} />
-        <House x={x - 44} y={y + 14} s={0.85} />
-        <House x={x - 22} y={y + 2} s={0.9} v={1} />
-        <House x={x + 30} y={y + 12} s={0.85} />
-        <House x={x + 8} y={y + 22} s={0.8} v={1} />
-        {/* the tower, and the library under it */}
-        <path d={`M${x - 8} ${y - 6}V${y - 44}h18V${y - 6}Z`} className="sw-land-fill sw-line" strokeWidth={1.5} />
-        <path d={`M${x - 10} ${y - 44}v-6h4v3h4v-3h4v3h4v-3h4v6Z`} className="sw-land-fill sw-line" strokeWidth={1.2} />
-        <path d={`M${x + 1} ${y - 38}v8M${x + 1} ${y - 50}V${y - 64}l12 4l-12 4`} className="sw-line" strokeWidth={1.1} />
-      </g>
-    );
-  return (
-    <g>
-      <path d={`M${x - 60} ${y + 8}H${x + 60}M${x} ${y - 36}V${y + 50}`} className="sw-line" strokeWidth={2.2} strokeDasharray="9 5" />
-      <House x={x - 52} y={y - 4} />
-      <House x={x - 36} y={y + 28} s={0.95} v={1} />
-      <House x={x + 22} y={y - 14} s={1.05} v={1} />
-      <House x={x + 34} y={y + 30} />
-      <House x={x - 20} y={y - 28} s={0.9} />
-      {/* the well */}
-      <circle cx={x} cy={y + 8} r={7.5} className="sw-land-fill sw-line" strokeWidth={1.4} />
-      <circle cx={x} cy={y + 8} r={3.4} className="sw-water-fill sw-line" strokeWidth={0.9} />
-      <path d={`M${x - 8} ${y + 8}v-12M${x + 8} ${y + 8}v-12M${x - 11} ${y - 4}L${x} ${y - 12}L${x + 11} ${y - 4}`} className="sw-line" strokeWidth={1.1} />
-    </g>
-  );
-}
-
-function Compass({ x, y }: { x: number; y: number }) {
-  const pt = (a: number, r: number) => `${n1(x + Math.sin(a) * r)} ${n1(y - Math.cos(a) * r)}`;
-  const long = [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2];
-  return (
-    <g>
-      <circle cx={x} cy={y} r={52} className="sw-line" strokeWidth={1.6} />
-      <circle cx={x} cy={y} r={44} className="sw-line" strokeWidth={0.8} strokeDasharray="2 4" />
-      {[1, 3, 5, 7].map((i) => {
-        const a = (i * Math.PI) / 4;
-        return <path key={i} d={`M${pt(a, 6)}L${pt(a + 0.35, 18)}L${pt(a, 40)}L${pt(a - 0.35, 18)}Z`} className="sw-land-fill sw-line" strokeWidth={1.1} />;
-      })}
-      {long.map((a, i) => (
-        <g key={i}>
-          <path d={`M${pt(a, 66)}L${pt(a + 0.3, 12)}L${x} ${y}Z`} className="sw-ink-fill sw-line" strokeWidth={1.2} />
-          <path d={`M${pt(a, 66)}L${pt(a - 0.3, 12)}L${x} ${y}Z`} className="sw-land-fill sw-line" strokeWidth={1.2} />
-        </g>
-      ))}
-      <text x={x} y={y - 74} textAnchor="middle" className="sw-hand" fontSize={22}>
-        N
-      </text>
-    </g>
-  );
-}
-
-function Cartouche() {
-  const { x, y, w, h } = WORLD.cartouche;
-  return (
-    <g>
-      <path d={`M${x} ${y + 8}Q${x + w / 2} ${y - 6} ${x + w} ${y + 8}L${x + w + 8} ${y + h / 2}L${x + w} ${y + h - 8}Q${x + w / 2} ${y + h + 6} ${x} ${y + h - 8}L${x - 8} ${y + h / 2}Z`} className="sw-board-fill sw-line" strokeWidth={2.2} />
-      <path d={`M${x + 10} ${y + 16}Q${x + w / 2} ${y + 6} ${x + w - 10} ${y + 16}M${x + 10} ${y + h - 16}Q${x + w / 2} ${y + h - 6} ${x + w - 10} ${y + h - 16}`} className="sw-line" strokeWidth={0.9} />
-      <text x={x + w / 2} y={y + h / 2 + 2} textAnchor="middle" className="sw-hand" fontSize={27} letterSpacing="0.05em">
-        The Study Paths
-      </text>
-      <text x={x + w / 2} y={y + h / 2 + 24} textAnchor="middle" className="sw-hand" fontSize={13} opacity={0.8}>
-        one lesson at a time
-      </text>
-    </g>
-  );
-}
-
-/** The part of the map that never changes: parchment, sea, land, river, glyphs, trails, homebases. Drawn once. */
-function StaticLayer() {
-  const g = geo();
-  return (
-    <>
-      <defs>
-        <clipPath id="swclip">
-          <rect width={W} height={H} />
-        </clipPath>
-        <radialGradient id="swburn" cx="50%" cy="50%" r="72%">
-          <stop offset="62%" stopColor="var(--map-burn)" stopOpacity="0" />
-          <stop offset="100%" stopColor="var(--map-burn)" stopOpacity="0.55" />
-        </radialGradient>
-        <radialGradient id="swmist">
-          <stop offset="0%" stopColor="var(--map-mist)" stopOpacity="0.96" />
-          <stop offset="55%" stopColor="var(--map-mist)" stopOpacity="0.88" />
-          <stop offset="100%" stopColor="var(--map-mist)" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <g clipPath="url(#swclip)">
-        <rect width={W} height={H} className="sw-sea-fill" />
-        {g.ripples.map((r, i) => (
-          <path key={i} d={r.d} className="sw-line" strokeWidth={r.w} opacity={r.o} strokeDasharray={r.dash} />
-        ))}
-        <path d={toD(g.land, true)} className="sw-land-fill" />
-        <path d={g.shade} className="sw-line" strokeWidth={5} opacity={0.12} />
-        <path d={g.shade} className="sw-line" strokeWidth={1} opacity={0.5} strokeDasharray="2 6" />
-        <path d={toD(g.coast)} className="sw-line" strokeWidth={2.6} />
-
-        {g.lakes.map((l, i) => (
-          <g key={i}>
-            <path d={l.d} className="sw-water-fill sw-line" strokeWidth={1.8} />
-            <path d={`M${l.cx - l.rx * 0.5} ${l.cy - l.ry * 0.2}q${l.rx * 0.18} -5 ${l.rx * 0.4} 0M${l.cx - l.rx * 0.1} ${l.cy + l.ry * 0.3}q${l.rx * 0.2} -5 ${l.rx * 0.45} 0M${l.cx + l.rx * 0.2} ${l.cy - l.ry * 0.35}q${l.rx * 0.15} -4 ${l.rx * 0.3} 0`} className="sw-line" strokeWidth={0.9} opacity={0.6} />
-          </g>
-        ))}
-        <path d={g.ribbon} className="sw-water-fill sw-line" strokeWidth={1.6} />
-
-        {g.glyphs.map(glyph)}
-
-        {g.lines.map((l) => (
-          <path key={l.id} d={l.d} className={`sw-route sw-route-${l.terrain}`} />
-        ))}
-        {WORLD.paths.map((p) => (
-          <Home key={p.id} p={p} />
-        ))}
-        <Compass x={WORLD.compass.x} y={WORLD.compass.y} />
-        <Cartouche />
-        {WORLD.zones
-          .filter((z) => !z.revealed && z.mist)
-          .map((z, i) => (
-            <g key={z.id}>
-              <ellipse cx={z.mist!.cx} cy={z.mist!.cy} rx={z.mist!.rx} ry={z.mist!.ry} fill="url(#swmist)" />
-              <MistWisps cx={z.mist!.cx} cy={z.mist!.cy} rx={z.mist!.rx} ry={z.mist!.ry} seed={40 + i} />
-            </g>
-          ))}
-        <rect width={W} height={H} fill="url(#swburn)" />
-        <rect x={12} y={12} width={W - 24} height={H - 24} className="sw-line" strokeWidth={3} />
-        <rect x={20} y={20} width={W - 40} height={H - 40} className="sw-line" strokeWidth={1} />
-      </g>
-    </>
-  );
-}
-
-/** A few loose curls of mist, inked lightly over the fog. */
-function MistWisps({ cx, cy, rx, ry, seed }: { cx: number; cy: number; rx: number; ry: number; seed: number }) {
-  const r = rng(seed);
-  let d = "";
-  for (let i = 0; i < 9; i++) {
-    const x = cx + (r() - 0.5) * rx * 1.4, y = cy + (r() - 0.5) * ry * 1.3, l = 50 + r() * 70;
-    d += `M${n1(x)} ${n1(y)}q${n1(l * 0.3)} ${n1(-14 - r() * 8)} ${n1(l * 0.6)} ${n1(-2)}t${n1(l * 0.5)} ${n1(2)}`;
-  }
-  return <path d={d} className="sw-line" strokeWidth={1.1} opacity={0.38} strokeLinecap="round" />;
-}
-
-/* ---------------- the labels, signs and stones (they grow when zoomed far out) ---------------- */
-
-function ZoneLabels({ b }: { b: number }) {
-  return (
-    <g aria-hidden>
-      {WORLD.zones.map((z) => {
-        const { x, y, rot, arc } = z.label;
-        const id = `swl-${z.id}`;
-        const size = (z.revealed ? 30 : 24) * b;
-        return (
-          <g key={z.id} transform={`rotate(${rot} ${x} ${y})`}>
-            <path id={id} d={`M${x - 260} ${y}Q${x} ${y - arc * 2} ${x + 260} ${y}`} fill="none" />
-            <text className={`sw-hand sw-zone ${z.revealed ? "" : "sw-unexplored"}`} fontSize={size}>
-              <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">
-                {z.revealed ? z.name : "Unexplored"}
-              </textPath>
-            </text>
-          </g>
-        );
-      })}
-      {WORLD.seaLabels.map((s) => (
-        <text key={s.text} x={s.x} y={s.y} transform={`rotate(${s.rot} ${s.x} ${s.y})`} textAnchor="middle" className="sw-hand sw-sea" fontSize={26 * b}>
-          {s.text}
-        </text>
-      ))}
-    </g>
-  );
-}
-
-function Sign({
-  p,
-  it,
-  st,
-  b,
-  onChoose,
-  onTip,
-  refEl,
-}: {
-  p: WorldPath;
-  it: MapItem;
-  st: Standing;
-  b: number;
-  onChoose: () => void;
-  onTip: (on: boolean) => void;
-  refEl: (el: SVGGElement | null) => void;
-}) {
-  const name = boardName(it.title);
-  const bw = name.length * 9.4 + 26;
-  const dir = p.sign.flip ? -1 : 1;
-  const board = `M${2 * dir} -58H${bw * dir}L${(bw + 13) * dir} -44L${bw * dir} -30H${2 * dir}Z`;
-  const tagW = st.short.length * 7.7 + 16;
-  const act = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      onChoose();
+type Arc = { key: string; d: string; walked: boolean };
+function arcsOf(it: MapItem, byId: Record<string, Place>): Arc[] {
+  const seen = new Map<string, Arc>();
+  for (let i = 1; i < it.lessonStop.length; i++) {
+    const a = it.lessonStop[i - 1], b = it.lessonStop[i];
+    if (!a || !b || a === b) continue;
+    // the same curve both ways (so a path going back and forth draws one arc)
+    const [p, q] = a < b ? [byId[a], byId[b]] : [byId[b], byId[a]];
+    const key = `${p.id}>${q.id}`;
+    const walked = it.isDone(i + 1);
+    const had = seen.get(key);
+    if (had) {
+      had.walked = had.walked || walked;
+      continue;
     }
-  };
-  return (
-    <g
-      ref={refEl}
-      transform={`translate(${p.sign.x} ${p.sign.y}) scale(${b})`}
-      role="button"
-      tabIndex={0}
-      aria-label={`${it.title}: ${st.card}`}
-      className="sw-sign sw-hit"
-      onClick={onChoose}
-      onKeyDown={act}
-      onMouseEnter={() => onTip(true)}
-      onMouseLeave={() => onTip(false)}
-      onFocus={() => onTip(true)}
-      onBlur={() => onTip(false)}
-    >
-      <ellipse cx={0} cy={3} rx={13} ry={4} className="sw-shadow" />
-      <rect x={-2.4} y={-60} width={4.8} height={63} rx={1.2} className="sw-wood sw-line" strokeWidth={1.3} />
-      <path d={board} className="sw-wood sw-board sw-line" strokeWidth={1.7} />
-      <path d={`M${6 * dir} -52H${(bw - 4) * dir}`} className="sw-line" strokeWidth={0.7} opacity={0.35} />
-      <text x={(p.sign.flip ? -13 : 13) * 1} y={-38.5} fontSize={17} textAnchor={p.sign.flip ? "end" : "start"} className="sw-board-text">
-        {name}
-      </text>
-      <path d={`M${(p.sign.flip ? -6 : 6) * 1} -30v6`} className="sw-line" strokeWidth={1} />
-      <rect x={p.sign.flip ? -6 - tagW : 6} y={-25} width={tagW} height={17} rx={2} className="sw-wood sw-tag sw-line" strokeWidth={1.2} />
-      <text x={(p.sign.flip ? -6 - tagW : 6) + tagW / 2} y={-12.5} fontSize={11.5} textAnchor="middle" className="sw-board-text">
-        {st.short}
-      </text>
-      {/* a bigger target for a finger, and for the pointer to stay "over" the sign */}
-      <rect x={p.sign.flip ? -(bw + 16) : -4} y={-62} width={bw + 20} height={68} fill="transparent" />
-    </g>
-  );
-}
-
-function Stones({ r, it, st, b, showNums, onLesson }: { r: Route; it: MapItem; st: Standing; b: number; showNums: boolean; onLesson: (n: number) => void }) {
-  // the way walked: inked from the homebase to the last lesson done
-  let lastDone = -1;
-  for (const s of r.stones) if (it.isDone(s.n)) lastDone = s.i;
-  const walked = lastDone >= 0 ? toD(r.line.slice(0, lastDone + 2)) : "";
-  return (
-    <g>
-      {walked && <path d={walked} className="sw-walked" />}
-      {r.stones.map((s) => {
-        const done = it.isDone(s.n);
-        const cur = st.current === s.n;
-        const label = `${it.title}, lesson ${s.n}${done ? ", done" : cur ? ", next" : ""}`;
-        return (
-          <g
-            key={s.n}
-            transform={`translate(${n1(s.x)} ${n1(s.y)}) scale(${b})`}
-            role="button"
-            tabIndex={0}
-            aria-label={label}
-            className="sw-stone sw-hit"
-            onClick={() => onLesson(s.n)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                onLesson(s.n);
-              }
-            }}
-          >
-            <title>{`Lesson ${s.n}`}</title>
-            <circle r={13} fill="transparent" />
-            {cur && <circle r={12.5} className="sw-ring sw-pulse" />}
-            {s.partEnd && <ellipse cx={0} cy={-9} rx={4.2} ry={2.8} className={done ? "sw-stone-done sw-line" : "sw-stone-open sw-line"} strokeWidth={1.2} />}
-            <ellipse rx={7.2} ry={5.8} className={`${done ? "sw-stone-done" : cur ? "sw-stone-cur" : "sw-stone-open"} sw-line`} strokeWidth={1.5} />
-            {showNums && (
-              <text y={3.1} textAnchor="middle" fontSize={8.6} className={done ? "sw-num sw-num-done" : "sw-num"}>
-                {s.n}
-              </text>
-            )}
-          </g>
-        );
-      })}
-    </g>
-  );
+    const [x0, y0] = xy(p), [x1, y1] = xy(q);
+    const len = Math.hypot(x1 - x0, y1 - y0);
+    // bend toward the north (up), by a fifth of the length
+    let nx = -(y1 - y0) / (len || 1), ny = (x1 - x0) / (len || 1);
+    if (ny > 0) {
+      nx = -nx;
+      ny = -ny;
+    }
+    const k = len * 0.2;
+    const cx = (x0 + x1) / 2 + nx * k, cy = (y0 + y1) / 2 + ny * k;
+    seen.set(key, { key, d: `M${n1(x0)} ${n1(y0)}Q${n1(cx)} ${n1(cy)} ${n1(x1)} ${n1(y1)}`, walked });
+  }
+  return Array.from(seen.values());
 }
 
 /* ---------------- pan and zoom ---------------- */
 
 type View = { z: number; cx: number; cy: number };
 type Size = { w: number; h: number };
-const ppu0Of = (s: Size) => Math.min(s.w / W, s.h / H);
+/** z = 1: the map covers the box (no empty sea past its edges). */
+const ppu0Of = (s: Size) => Math.max(s.w / W, s.h / H);
 function clampView(v: View, s: Size): View {
   const z = clamp(v.z, 1, ZMAX);
   const ppu = ppu0Of(s) * z;
   const vw = s.w / ppu, vh = s.h / ppu;
   return { z, cx: vw >= W ? W / 2 : clamp(v.cx, vw / 2, W - vw / 2), cy: vh >= H ? H / 2 : clamp(v.cy, vh / 2, H - vh / 2) };
 }
-/** The first view: the whole map; on a tall phone screen, as wide as fits the height, so the signs can be read. */
-function firstView(s: Size): View {
-  if (s.w >= s.h) return { z: 1, cx: W / 2, cy: H / 2 };
-  return clampView({ z: s.h / H / ppu0Of(s), cx: 660, cy: H / 2 }, s);
+/** The view that shows these places (all of the paths' places when none). */
+function viewOf(places: Place[], s: Size): View {
+  const b = fitPlaces(places, s.w / Math.max(1, s.h), 150);
+  const ppu = Math.min(s.w / b.w, s.h / b.h);
+  return clampView({ z: ppu / ppu0Of(s), cx: b.x + b.w / 2, cy: b.y + b.h / 2 }, s);
 }
 
-export function StudyWorldMap({ items, onChoose, from, initialSize }: { items: MapItem[]; onChoose: (id: string, lesson?: number) => void; from: string | null; initialSize?: Size }) {
-  const shown = useMemo(() => WORLD.paths.map((p) => ({ p, it: items.find((x) => x.id === p.id) })).filter((x): x is { p: WorldPath; it: MapItem } => !!x.it), [items]);
-  const routes = useMemo(() => shown.map(({ p, it }) => routeOf(p, it.sizes)), [shown]);
-  const stands = shown.map(({ it }) => standing(it));
-  const drawing = useMemo(() => <StaticLayer />, []);
+export function StudyWorldMap({
+  items,
+  onChoose,
+  from,
+  initialSize,
+  initialGeo,
+}: {
+  items: MapItem[];
+  onChoose: (id: string, lesson?: number) => void;
+  from: string | null;
+  initialSize?: Size;
+  /** For previews (no fetch). */
+  initialGeo?: Geo;
+}) {
+  // which path the map shows ("" = all of them); coming back from a path, that one
+  const [sel, setSel] = useState<string>(() => (from && items.some((x) => x.id === from) ? from : ""));
+  const it = items.find((x) => x.id === sel) ?? null;
+  const stands = useMemo(() => new Map(items.map((x) => [x.id, standing(x)])), [items]);
+
+  // every place a path visits: by place, which paths and lessons
+  const all = useMemo(() => {
+    const m = new Map<string, { place: Place; paths: { it: MapItem; stop: Stop }[] }>();
+    for (const x of items)
+      for (const s of x.stops) {
+        let e = m.get(s.place.id);
+        if (!e) m.set(s.place.id, (e = { place: s.place, paths: [] }));
+        e.paths.push({ it: x, stop: s });
+      }
+    return Array.from(m.values());
+  }, [items]);
+  const byId = useMemo(() => Object.fromEntries(all.map((e) => [e.place.id, e.place])), [all]);
+  const shownPlaces = useMemo(() => (it ? it.stops.map((s) => s.place) : all.map((e) => e.place)), [it, all]);
+  const regions = useMemo(() => Array.from(new Set(shownPlaces.map((p) => p.region))), [shownPlaces]);
+  const arcs = useMemo(() => (it ? arcsOf(it, byId) : []), [it, byId]);
+  const st = it ? stands.get(it.id)! : null;
+  const curPlace = it && st && st.current ? it.lessonStop[st.current - 1] : null;
 
   const box = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState<Size>(initialSize ?? { w: W, h: H });
-  const [view, setViewState] = useState<View>(() => firstView(initialSize ?? { w: W, h: H }));
+  const [size, setSize] = useState<Size>(initialSize ?? { w: 1000, h: 500 });
+  const [view, setViewState] = useState<View>(() => viewOf(shownPlaces, initialSize ?? { w: 1000, h: 500 }));
   const viewRef = useRef(view);
   const sizeRef = useRef(size);
   const measured = useRef(false);
+  const anim = useRef<number | null>(null);
+  const stopAnim = () => {
+    if (anim.current !== null) cancelAnimationFrame(anim.current);
+    anim.current = null;
+  };
   const setView = useCallback((v: View) => {
     const c = clampView(v, sizeRef.current);
     viewRef.current = c;
     setViewState(c);
   }, []);
+  /** Fly to a view: zoomed out and back in along the way (in log zoom), ~0.7 s; at once with reduced motion. */
+  const flyTo = useCallback(
+    (to: View) => {
+      stopAnim();
+      const from0 = viewRef.current;
+      const goal = clampView(to, sizeRef.current);
+      if (reduced()) return setView(goal);
+      const t0 = performance.now();
+      const dur = 700;
+      const step = (t: number) => {
+        const k = clamp((t - t0) / dur, 0, 1);
+        const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        const lz = Math.log(from0.z) + (Math.log(goal.z) - Math.log(from0.z)) * e;
+        setView({ z: Math.exp(lz), cx: from0.cx + (goal.cx - from0.cx) * e, cy: from0.cy + (goal.cy - from0.cy) * e });
+        anim.current = k < 1 ? requestAnimationFrame(step) : null;
+      };
+      anim.current = requestAnimationFrame(step);
+    },
+    [setView],
+  );
+  useEffect(() => stopAnim, []);
 
   useIsoLayoutEffect(() => {
     const el = box.current;
@@ -554,7 +205,7 @@ export function StudyWorldMap({ items, onChoose, from, initialSize }: { items: M
       setSize({ w, h });
       if (!measured.current) {
         measured.current = true;
-        const v = firstView({ w, h });
+        const v = viewOf(shownPlaces, { w, h });
         viewRef.current = v;
         setViewState(v);
       } else setView(viewRef.current);
@@ -567,17 +218,25 @@ export function StudyWorldMap({ items, onChoose, from, initialSize }: { items: M
       window.removeEventListener("resize", measure);
       ro?.disconnect();
     };
+    // (the first view is set once; choosing a path flies there)
   }, [setView]);
+
+  const [open, setOpen] = useState<string | null>(null);
+  const choosePath = (id: string) => {
+    setSel(id);
+    setOpen(null);
+    const x = items.find((y) => y.id === id);
+    flyTo(viewOf(x ? x.stops.map((s) => s.place) : all.map((e) => e.place), sizeRef.current));
+  };
+  const home = () => flyTo(viewOf(shownPlaces, sizeRef.current));
 
   const ppu0 = ppu0Of(size);
   const ppu = ppu0 * view.z;
   const vw = size.w / ppu, vh = size.h / ppu;
   const vx = view.cx - vw / 2, vy = view.cy - vh / 2;
-  /** Signs and stones grow when zoomed far out (a phone, the whole map) so they stay readable. */
-  const boost = clamp(0.6 / ppu, 1, 2.4);
-  const showNums = ppu * boost >= 1.2;
+  const geo = useGeo(ppu >= FINE_PPU, initialGeo);
+  const uid = "world";
 
-  /** Zoom to `z` keeping the map point (ax, ay) under the screen point (sx, sy). */
   const place = useCallback(
     (z: number, ax: number, ay: number, sx: number, sy: number) => {
       const s = sizeRef.current;
@@ -596,6 +255,7 @@ export function StudyWorldMap({ items, onChoose, from, initialSize }: { items: M
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
   const zoomBy = (f: number, sx = sizeRef.current.w / 2, sy = sizeRef.current.h / 2) => {
+    stopAnim();
     const a = worldAt(sx, sy);
     place(viewRef.current.z * f, a.x, a.y, sx, sy);
   };
@@ -605,34 +265,64 @@ export function StudyWorldMap({ items, onChoose, from, initialSize }: { items: M
     const el = box.current;
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
+      // (over the place card: the card scrolls, the map stays)
+      if ((e.target as Element).closest?.(".sm-card")) return;
       e.preventDefault();
       const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
       const r = el.getBoundingClientRect();
       zoomBy(Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0018)), e.clientX - r.left, e.clientY - r.top);
     };
     el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
+    // desktop Safari's trackpad pinch comes as gesture events (no ctrl+wheel there)
+    // (iPhone and iPad Safari send them too, beside the pointers: there the two-finger pointer pinch already zooms)
+    let g0 = 1;
+    let gOn = false;
+    type GestureEv = Event & { scale: number; clientX: number; clientY: number };
+    const onGStart = (e: Event) => {
+      e.preventDefault();
+      gOn = ptrs.current.size === 0;
+      g0 = viewRef.current.z;
+    };
+    const onGChange = (e: Event) => {
+      const ge = e as GestureEv;
+      e.preventDefault();
+      if (!gOn) return;
+      const r = el.getBoundingClientRect();
+      const sx = ge.clientX - r.left, sy = ge.clientY - r.top;
+      zoomBy((g0 * ge.scale) / viewRef.current.z, sx, sy);
+    };
+    el.addEventListener("gesturestart", onGStart);
+    el.addEventListener("gesturechange", onGChange);
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("gesturestart", onGStart);
+      el.removeEventListener("gesturechange", onGChange);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // pointers: one drags, two pinch; a drag that moved is not a click
   const ptrs = useRef(new Map<number, { x: number; y: number }>());
-  const drag = useRef<{ ax: number; ay: number; sx: number; sy: number } | null>(null);
+  const drag = useRef<{ ax: number; ay: number } | null>(null);
   const pinch = useRef<{ d0: number; z0: number } | null>(null);
   const dragged = useRef(false);
   const lastTap = useRef<{ t: number; x: number; y: number } | null>(null);
   const start = useRef({ x: 0, y: 0 });
+  // (a touch's double tap zooms in onPointerEnd; the dblclick a browser may also send after it is ignored)
+  const lastPtrType = useRef("mouse");
 
   const onPointerDown = (e: React.PointerEvent) => {
-    if ((e.target as Element).closest?.(".sw-ctl")) return;
+    if ((e.target as Element).closest?.(".sw-ctl,.sm-card")) return;
+    lastPtrType.current = e.pointerType;
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    stopAnim();
     const l = local(e);
     ptrs.current.set(e.pointerId, l);
     if (ptrs.current.size === 1) {
       dragged.current = false;
       start.current = l;
       const a = worldAt(l.x, l.y);
-      drag.current = { ax: a.x, ay: a.y, sx: l.x, sy: l.y };
+      drag.current = { ax: a.x, ay: a.y };
     } else if (ptrs.current.size === 2) {
       const [p, q] = Array.from(ptrs.current.values());
       pinch.current = { d0: Math.max(10, Math.hypot(p.x - q.x, p.y - q.y)), z0: viewRef.current.z };
@@ -648,10 +338,9 @@ export function StudyWorldMap({ items, onChoose, from, initialSize }: { items: M
       const [p, q] = Array.from(ptrs.current.values());
       const mid = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
       const d = Math.hypot(p.x - q.x, p.y - q.y);
-      // the point under the middle of the fingers stays under it
       if (!drag.current) {
         const a = worldAt(mid.x, mid.y);
-        drag.current = { ax: a.x, ay: a.y, sx: mid.x, sy: mid.y };
+        drag.current = { ax: a.x, ay: a.y };
       }
       place(pinch.current.z0 * (d / pinch.current.d0), drag.current.ax, drag.current.ay, mid.x, mid.y);
       return;
@@ -665,9 +354,8 @@ export function StudyWorldMap({ items, onChoose, from, initialSize }: { items: M
       } catch {
         /* (no capture: the drag still follows the pointer over the map) */
       }
-      // (the anchor is taken again, so the map doesn't jump by the 5 pixels)
       const a = worldAt(l.x, l.y);
-      drag.current = { ax: a.x, ay: a.y, sx: l.x, sy: l.y };
+      drag.current = { ax: a.x, ay: a.y };
       return;
     }
     if (dragged.current) place(viewRef.current.z, d0.ax, d0.ay, l.x, l.y);
@@ -679,7 +367,6 @@ export function StudyWorldMap({ items, onChoose, from, initialSize }: { items: M
     if (ptrs.current.size < 2) pinch.current = null;
     if (ptrs.current.size === 0) {
       drag.current = null;
-      // (a drag that moved is not a click: cleared once the click that follows it has come and gone)
       window.setTimeout(() => {
         dragged.current = false;
       }, 60);
@@ -688,101 +375,142 @@ export function StudyWorldMap({ items, onChoose, from, initialSize }: { items: M
       } catch {
         /* (not captured) */
       }
-      // a double tap on a phone (a double click does it for a mouse)
-      if (had && e.type === "pointerup" && e.pointerType !== "mouse" && !dragged.current) {
+      if (had && e.type === "pointerup" && e.pointerType !== "mouse" && !dragged.current && !(e.target as Element).closest?.(".sm-hit")) {
         const t = e.timeStamp, prev = lastTap.current;
         if (prev && t - prev.t < 320 && Math.hypot(l.x - prev.x, l.y - prev.y) < 30) {
-          zoomIn(l.x, l.y);
+          zoomBy(2, l.x, l.y);
           lastTap.current = null;
         } else lastTap.current = { t, x: l.x, y: l.y };
       }
     } else if (ptrs.current.size === 1) {
-      // one finger left: it carries on as a drag from where it is
       const [rest] = Array.from(ptrs.current.values());
       const a = worldAt(rest.x, rest.y);
-      drag.current = { ax: a.x, ay: a.y, sx: rest.x, sy: rest.y };
+      drag.current = { ax: a.x, ay: a.y };
     }
   };
-  const zoomIn = (sx: number, sy: number) => {
-    if (viewRef.current.z >= ZMAX - 0.05) setView(firstView(sizeRef.current));
-    else zoomBy(2, sx, sy);
-  };
   const onDouble = (e: React.MouseEvent) => {
-    if ((e.target as Element).closest?.(".sw-hit,.sw-ctl")) return;
+    if ((e.target as Element).closest?.(".sm-hit,.sw-ctl,.sm-card")) return;
+    if (lastPtrType.current !== "mouse") return;
     const l = local(e);
-    zoomIn(l.x, l.y);
+    zoomBy(2, l.x, l.y);
   };
   const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape" && open) {
+      closeCard();
+      return;
+    }
     if (e.target !== e.currentTarget) return;
     const v = viewRef.current;
     const step = 0.14;
-    const move = (dx: number, dy: number) => setView({ ...v, cx: v.cx + dx * vw * step, cy: v.cy + dy * vh * step });
+    const move = (dx: number, dy: number) => {
+      stopAnim();
+      setView({ ...v, cx: v.cx + dx * vw * step, cy: v.cy + dy * vh * step });
+    };
     if (e.key === "ArrowLeft") move(-1, 0);
     else if (e.key === "ArrowRight") move(1, 0);
     else if (e.key === "ArrowUp") move(0, -1);
     else if (e.key === "ArrowDown") move(0, 1);
     else if (e.key === "+" || e.key === "=") zoomBy(1.4);
     else if (e.key === "-" || e.key === "_") zoomBy(1 / 1.4);
-    else if (e.key === "0") setView(firstView(sizeRef.current));
+    else if (e.key === "0") home();
     else return;
     e.preventDefault();
   };
 
-  // walking into a path (a short zoom and fade toward its sign) and coming back out to the map
-  const [phase, setPhase] = useState<"idle" | "leave" | "arrive">(() => (from && !reduced() ? "arrive" : "idle"));
-  // (coming back from a path: the zoom is aimed at that path's sign)
-  const [aim, setAim] = useState<{ x: number; y: number } | null>(() => {
-    const a = from && !reduced() ? WORLD.paths.find((x) => x.id === from) : null;
-    const v0 = firstView(initialSize ?? { w: W, h: H });
-    const s0 = initialSize ?? { w: W, h: H };
-    const pp0 = ppu0Of(s0) * v0.z;
-    return a ? { x: (a.sign.x - (v0.cx - s0.w / pp0 / 2)) * pp0, y: (a.sign.y - (v0.cy - s0.h / pp0 / 2)) * pp0 } : null;
-  });
-  const signs = useRef<Record<string, SVGGElement | null>>({});
-  const timer = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-  useEffect(() => {
-    if (from) signs.current[from]?.focus({ preventScroll: true });
-    if (phase !== "arrive") return;
-    let b = 0;
-    const a = requestAnimationFrame(() => {
-      b = requestAnimationFrame(() => setPhase("idle"));
-    });
-    return () => {
-      cancelAnimationFrame(a);
-      cancelAnimationFrame(b);
-    };
-    // (only on arriving)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  const choose = (id: string, lesson?: number) => {
-    if (dragged.current || phase === "leave") return;
-    if (reduced()) return onChoose(id, lesson);
-    const p = WORLD.paths.find((x) => x.id === id)!;
-    const at = lesson ? routes[shown.findIndex((x) => x.p.id === id)]?.stones[lesson - 1] ?? p.sign : p.sign;
-    setAim({ x: (at.x - vx) * ppu, y: (at.y - vy) * ppu });
-    setPhase("leave");
-    timer.current = window.setTimeout(() => onChoose(id, lesson), 340);
-  };
+  /* ---- what's drawn on top ---- */
 
-  // the small card over a sign: its path, where you are in it
-  const [tip, setTip] = useState<string | null>(null);
-  const tipAt = tip ? shown.findIndex((x) => x.p.id === tip) : -1;
+  type Pin = { place: Place; label: string; cls: string; r: number; current: boolean; aria: string };
+  const pins: Pin[] = it
+    ? it.stops.map((s) => {
+        const done = s.lessons.filter((n) => it.isDone(n)).length;
+        const cls = done === s.lessons.length ? "sm-pin-done" : done > 0 ? "sm-pin-part" : "sm-pin-open";
+        const state = done === s.lessons.length ? "all done" : done > 0 ? `${done} of ${s.lessons.length} done` : "not started";
+        return {
+          place: s.place,
+          label: s.place.name,
+          cls,
+          r: 6 + Math.min(4, s.lessons.length * 0.6),
+          current: s.place.id === curPlace,
+          aria: `${s.place.name}, ${REGION_BY_ID[s.place.region].name}: ${s.traditions.join(", ")}; ${lessonsText(s.lessons)}, ${state}`,
+        };
+      })
+    : all.map((e) => ({
+        place: e.place,
+        label: e.place.name,
+        cls: "sm-pin-open",
+        r: 5 + e.paths.length * 1.2,
+        current: false,
+        aria: `${e.place.name}, ${REGION_BY_ID[e.place.region].name}: ${e.paths.map((p) => `${shortName(p.it.title)} (${lessonsText(p.stop.lessons)})`).join("; ")}`,
+      }));
+  const regionSet = new Set(regions);
+  const pinIds = new Set(pins.map((p) => p.place.id));
+  const starts = ppu >= 1.1 ? startPlaces(regionSet).filter((p) => !pinIds.has(p.id)) : [];
 
-  const cardW = 230;
-  const card = tipAt >= 0 ? shown[tipAt] : null;
-  const cardX = card ? clamp((card.p.sign.x - vx) * ppu + (card.p.sign.flip ? -cardW + 20 : -16), 8, Math.max(8, size.w - cardW - 8)) : 0;
-  const cardY = card ? clamp((card.p.sign.y - vy) * ppu + 14 * boost, 8, Math.max(8, size.h - 96)) : 0;
+  const labels: Label[] = [];
+  // the next lesson's place first, then the rest in the path's order; then regions, starting points, seas
+  const ordered = pins.slice().sort((a, b) => Number(b.current) - Number(a.current));
+  for (const p of ordered) {
+    const [x, y] = xy(p.place);
+    labels.push({ key: `p-${p.place.id}`, x, y, text: p.label, px: 12.5, cls: "sm-place-label", dot: true });
+  }
+  for (const id of regions) {
+    const r = REGION_BY_ID[id];
+    const s = regionShape(r);
+    labels.push({ key: `r-${id}`, x: s.cx, y: s.cy - s.ry * 1.25 - 14 / ppu, text: r.name, px: 11.5, cls: "sm-region-label" });
+  }
+  for (const p of starts) {
+    const [x, y] = xy(p);
+    labels.push({ key: `s-${p.id}`, x, y, text: p.name, px: 10.5, cls: "sm-start-label", dot: true });
+  }
+  labels.push(...seaLabels(ppu));
+  const placed = placeLabels(labels, ppu, vx, vy, vw, vh);
 
-  const hot = phase !== "idle";
+  const card = open ? all.find((e) => e.place.id === open) ?? null : null;
   const vb = `${n1(vx)} ${n1(vy)} ${n1(vw)} ${n1(vh)}`;
+  // the card takes focus when it opens (by click, tap or key), and gives it back to its pin when it closes
+  const pinEls = useRef<Record<string, SVGGElement | null>>({});
+  const cardRef = useRef<HTMLDivElement>(null);
+  const closeCard = () => {
+    const id = open;
+    setOpen(null);
+    const el = id ? pinEls.current[id] : null;
+    if (el && el.isConnected) el.focus({ preventScroll: true });
+  };
+  const tapPin = (id: string) => {
+    if (dragged.current) return;
+    if (open === id) closeCard();
+    else setOpen(id);
+  };
+  useEffect(() => {
+    if (open) (cardRef.current?.querySelector<HTMLElement>(".sm-lesson-btn") ?? cardRef.current)?.focus({ preventScroll: true });
+  }, [open]);
+
   return (
     <div className="sw-wrap">
+      {/* which path the map shows */}
+      <div className="sm-bar">
+        <div role="group" aria-label="Show on the map" className="sm-tabs">
+          {[{ id: "", label: "All paths" }, ...items.map((x) => ({ id: x.id, label: shortName(x.title) }))].map((t) => (
+            <button key={t.id || "all"} type="button" aria-pressed={sel === t.id} onClick={() => choosePath(t.id)} className="sm-tab">
+              {t.label}
+            </button>
+          ))}
+        </div>
+        {it && st && (
+          <div className="sm-go">
+            <span className="sm-go-meta">{st.finished ? "The whole path is lit" : st.done > 0 ? `${st.done} of ${st.total} lit` : `${st.total} lessons`}</span>
+            <button type="button" onClick={() => onChoose(it.id)} className="sm-go-btn">
+              {it.action === "Start" ? "Start the path" : it.action} <span aria-hidden>→</span>
+            </button>
+          </div>
+        )}
+      </div>
+
       <div
         ref={box}
-        className="sw-map"
+        className="sw-map sm-map"
         role="group"
-        aria-label="Map of the study paths. Arrow keys move the map, plus and minus zoom, zero shows all of it."
+        aria-label="Map of where the readings come from. Arrow keys move the map, plus and minus zoom, zero fits the places again."
         tabIndex={0}
         onKeyDown={onKeyDown}
         onPointerDown={onPointerDown}
@@ -790,70 +518,140 @@ export function StudyWorldMap({ items, onChoose, from, initialSize }: { items: M
         onPointerUp={onPointerEnd}
         onPointerCancel={onPointerEnd}
         onDoubleClick={onDouble}
-        style={{ pointerEvents: phase === "leave" ? "none" : undefined }}
       >
-        <div
-          className="paths-zoom sw-stage"
-          style={{
-            transform: hot ? "scale(1.7)" : "scale(1)",
-            transformOrigin: aim ? `${aim.x}px ${aim.y}px` : "50% 50%",
-            opacity: hot ? 0 : 1,
-          }}
-        >
-          <svg aria-hidden focusable="false" viewBox={vb} className="sw-svg">
-            {drawing}
-          </svg>
-          <svg viewBox={vb} className="sw-svg sw-top" role="group" aria-label="Trailhead signs and waymarkers">
-            <ZoneLabels b={boost} />
-            {shown.map(({ p, it }, i) => (
-              <Stones key={p.id} r={routes[i]} it={it} st={stands[i]} b={boost} showNums={showNums} onLesson={(n) => choose(p.id, n)} />
+        <svg aria-hidden focusable="false" viewBox={vb} className="sw-svg" preserveAspectRatio="xMidYMid slice">
+          <GeoBase geo={geo} uid={uid} fine={ppu >= FINE_PPU} />
+          <RegionGlows ids={regions} uid={uid} />
+        </svg>
+        <svg viewBox={vb} className="sw-svg sw-top" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Places on the map">
+          <g aria-hidden>
+            {arcs.map((a) => (
+              <path key={a.key} d={a.d} className={a.walked ? "sm-arc sm-arc-walked" : "sm-arc"} vectorEffect="non-scaling-stroke" />
             ))}
-            {shown.map(({ p, it }, i) => (
-              <Sign
-                key={p.id}
-                p={p}
-                it={it}
-                st={stands[i]}
-                b={boost}
-                onChoose={() => choose(p.id)}
-                onTip={(on) => setTip((cur) => (on ? p.id : cur === p.id ? null : cur))}
-                refEl={(el) => {
-                  signs.current[p.id] = el;
+            {starts.map((p) => {
+              const [x, y] = xy(p);
+              return (
+                <circle key={p.id} cx={x} cy={y} r={3.2 / ppu} className="sm-start" vectorEffect="non-scaling-stroke">
+                  <title>{`${p.name}: ${p.start}`}</title>
+                </circle>
+              );
+            })}
+          </g>
+          {pins.map((p) => {
+            const [x, y] = xy(p.place);
+            const r = p.r / ppu;
+            return (
+              <g
+                key={p.place.id}
+                ref={(el) => {
+                  pinEls.current[p.place.id] = el;
                 }}
-              />
-            ))}
-          </svg>
-        </div>
+                role="button"
+                tabIndex={0}
+                aria-label={p.aria}
+                aria-expanded={open === p.place.id}
+                className="sm-hit sm-pin-g"
+                onClick={() => tapPin(p.place.id)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    tapPin(p.place.id);
+                  }
+                }}
+              >
+                <circle cx={x} cy={y} r={Math.max(r, 14 / ppu)} fill="transparent" />
+                {p.place.area && <circle cx={x} cy={y} r={r * 2.4} className="sm-area" vectorEffect="non-scaling-stroke" />}
+                {p.current && <circle cx={x} cy={y} r={r + 5 / ppu} className="sw-ring sw-pulse" vectorEffect="non-scaling-stroke" />}
+                <circle cx={x} cy={y} r={r} className={`sm-pin ${p.cls}`} vectorEffect="non-scaling-stroke" />
+              </g>
+            );
+          })}
+          <Labels list={placed} ppu={ppu} />
+        </svg>
         <div className="sw-grain" aria-hidden />
+
         {card && (
-          <div className="sw-card" role="presentation" style={{ left: cardX, top: cardY, width: cardW }}>
-            <span className="sw-card-title">{card.it.title}</span>
-            <span className="sw-card-line">{stands[tipAt].card}</span>
+          <div ref={cardRef} tabIndex={-1} className="sm-card" role="group" aria-label={`${card.place.name}: its readings and lessons`}>
+            <button type="button" className="sm-card-x" aria-label="Close" onClick={closeCard}>
+              ×
+            </button>
+            <p className="sm-card-title">{card.place.name}</p>
+            <p className="sm-card-region">
+              {REGION_BY_ID[card.place.region].name}
+              {card.place.start ? ` · ${card.place.start}` : ""}
+            </p>
+            {(it ? card.paths.filter((p) => p.it.id === it.id) : card.paths).map(({ it: x, stop }) => (
+              <div key={x.id} className="sm-card-path">
+                {!it && <p className="sm-card-ptitle">{shortName(x.title)}</p>}
+                {stop.pins.map((pn) => (
+                  <p key={pn.why} className="sm-card-why">
+                    {pn.why}
+                    {pn.sure < 2 && <span className="sm-sure"> ({SURE_WORD[pn.sure]})</span>}
+                  </p>
+                ))}
+                <ul className="sm-card-lessons">
+                  {stop.lessons.map((n) => (
+                    <li key={n}>
+                      <button type="button" onClick={() => onChoose(x.id, n)} className="sm-lesson-btn">
+                        <span aria-hidden className={x.isDone(n) ? "sm-dot sm-dot-done" : "sm-dot"} />
+                        Lesson {n}: {x.lessonTitles[n - 1]}
+                        {x.isDone(n) && <span className="sr-only"> (done)</span>}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         )}
+
         <div className="sw-ctls">
-          <button type="button" className="sw-ctl" aria-label="Zoom in" onClick={() => zoomBy(1.5)} disabled={view.z >= ZMAX - 0.01}>
+          <button type="button" className="sw-ctl" aria-label="Zoom in" onClick={() => zoomBy(1.6)} disabled={view.z >= ZMAX - 0.01}>
             +
           </button>
-          <button type="button" className="sw-ctl" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.5)} disabled={view.z <= 1.01}>
+          <button type="button" className="sw-ctl" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.6)} disabled={view.z <= 1.01}>
             &minus;
           </button>
-          <button type="button" className="sw-ctl" aria-label="Show the whole map" onClick={() => setView(firstView(sizeRef.current))}>
+          <button type="button" className="sw-ctl" aria-label="Fit the places again" onClick={home}>
             <span aria-hidden>&#x2316;</span>
           </button>
         </div>
-        <p className="sw-hint" aria-hidden>
-          Drag to roam &middot; scroll or pinch to zoom
-        </p>
+        {!card && (
+          <p className="sw-hint" aria-hidden>
+            Tap a place &middot; drag to roam &middot; pinch to zoom
+          </p>
+        )}
       </div>
-      {/* the same paths as a plain list: nothing depends on panning (shown on phones; read by screen readers on desktop) */}
+      <p className="sm-credit">Map: Natural Earth. Places are where each tradition began, or where its book is set or comes from; &ldquo;by tradition&rdquo; and &ldquo;approximate&rdquo; mark the less certain ones.</p>
+
+      {/* the same in words: nothing depends on the map */}
+      {it ? (
+        <details className="sm-places">
+          <summary>
+            Where {shortName(it.title)} goes: {it.stops.length} places
+          </summary>
+          <ol>
+            {it.stops.map((s) => (
+              <li key={s.place.id}>
+                <span className="sm-places-name">{s.place.name}</span>, {REGION_BY_ID[s.place.region].name} &middot; {s.traditions.join(", ")} &middot; {lessonsText(s.lessons)}
+                {s.pins.map((pn) => (
+                  <span key={pn.why} className="sm-places-why">
+                    {pn.why}
+                    {pn.sure < 2 ? ` (${SURE_WORD[pn.sure]})` : ""}
+                  </span>
+                ))}
+              </li>
+            ))}
+          </ol>
+        </details>
+      ) : null}
       <ul className="sw-list lg:sr-only">
-        {shown.map(({ p, it }, i) => (
-          <li key={p.id}>
-            <button type="button" onClick={() => choose(p.id)} className="sw-list-btn">
-              <span className="sw-list-title">{it.title}</span>
+        {items.map((x) => (
+          <li key={x.id}>
+            <button type="button" onClick={() => onChoose(x.id)} className="sw-list-btn">
+              <span className="sw-list-title">{x.title}</span>
               <span className="sw-list-meta">
-                {stands[i].card}
+                {stands.get(x.id)!.card} &middot; {x.stops.length} places
               </span>
             </button>
           </li>

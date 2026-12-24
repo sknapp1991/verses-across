@@ -6,7 +6,8 @@
  *
  * v3 (my brother, hub 67f64799: "each stand alone study lab item being a core/centralized view... in a single desktop
  * screen view, any navigation is built into the widget... This is a study 'path', so let's go with that theme"):
- * - The page's entry is the map of all paths (study-world-map.tsx): an inked world map, one homebase and route for each path.
+ * - The page's entry is the map of all paths (study-world-map.tsx): the real world since Dec 23 (hub 4b59c69a), each path's
+ *   readings pinned where their traditions began; each lesson shows its own places too (study-lesson-map.tsx).
  * - A path is one screen on a desktop (lg and up): on the left its trail map (study-trail.tsx: a stepping stone a lesson,
  *   a cairn closing each part, a lamp where you are), on the right a panel that scrolls by itself: the path's overview,
  *   a lesson, or a part's study group question. On a phone the trail is a strip under the top bar and the panel below it.
@@ -23,7 +24,7 @@
  * path with the lamp on the next day not done; with &view=day it opens day n itself.
  */
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { ResolvedDay, ResolvedPath, ResolvedPlant } from "@/lib/study-paths";
 import {
   dayAt,
@@ -58,6 +59,8 @@ import { FloraLesson, PlantIcon } from "./flora-lesson";
 import { LampMotes } from "./lamp-motes";
 import { dayLit, HL_RING, HlReset, HlSpan, TrailHighlight, useHlHandlers, useTrailHl } from "./trail-highlight";
 import { StudyWorldMap, type MapItem } from "./study-world-map";
+import { StudyLessonMap } from "./study-lesson-map";
+import { pathStops } from "@/lib/study-geo";
 
 function niceDate(iso?: string) {
   if (!iso) return "";
@@ -244,6 +247,9 @@ function DayView({
           {done && " · done"}
         </p>
       </header>
+
+      {/* where the readings come from, on a real map (hub 4b59c69a): it flies from place to place as the lessons change */}
+      <StudyLessonMap readings={day.readings} />
 
       {/* the readings, right here (v2): no trip to the reader and back for a few verses */}
       <section aria-label="Readings" className="space-y-4">
@@ -780,6 +786,12 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
     goDay(to.w, to.d, true, `${line}${lit}`);
   };
 
+  // each path's places (study-geo.ts), worked out once
+  const geoOf = useMemo(
+    () => paths.map((p) => ({ ...pathStops(p), lessonTitles: p.weeks.flatMap((w) => w.days.map((d) => d.title)) })),
+    [paths],
+  );
+
   const path = openPath ? paths.find((p) => p.id === openPath) : undefined;
   const pst = path ? stOf(path.id) : EMPTY;
   const pt = path ? progressOf(path, pst) : null;
@@ -793,8 +805,8 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
   const tabN = path && tabDay ? dayNumber(path, tabDay.w, tabDay.d) : 1;
   const spot = path ? `/study-paths?path=${encodeURIComponent(path.id)}&day=${tabN}${openDay ? "&view=day" : ""}` : "/study-paths";
 
-  // the map's cards: each path's title, progress and the way in
-  const mapItems: MapItem[] = paths.map((p) => {
+  // the map's cards: each path's title, progress and the way in, and its places on the real map
+  const mapItems: MapItem[] = paths.map((p, i) => {
     const st = stOf(p.id);
     const total = dayCount(p);
     const done = doneCount(p, st);
@@ -807,6 +819,7 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
       action: !t.started ? "Start" : t.finished ? "Look back" : c !== null ? `Continue: Lesson ${c}` : "Continue",
       sizes: sizesOf(p),
       isDone: doneN(p, st),
+      ...geoOf[i],
     };
   });
 
@@ -827,9 +840,10 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
     <main ref={mainRef} style={{ "--trail-col": "22rem" } as CSSProperties} className="h-app overflow-y-auto bg-paper lg:flex lg:flex-col lg:overflow-hidden">
       <LabTopBar spot={spot} />
 
-      {/* the map of all paths (hub 1f114941, redrawn as an inked world map, hub bcb361d0, Dec 13): each path has its own homebase and route */}
+      {/* the map of all paths (hub 1f114941; an inked world, hub bcb361d0; the real world, hub 4b59c69a): where each path's readings come from */}
       {!path && (
-        <div className="lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
+        // (scrolls by itself on a desktop: the map keeps the world's shape, and its places are listed under it)
+        <div className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
           <header className="mx-auto w-full max-w-3xl space-y-2 px-4 pt-6 pb-2 lg:max-w-5xl lg:pt-4 lg:text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Study paths</p>
             <h1 className="font-serif text-3xl font-semibold text-ink lg:text-2xl">Read across traditions, one lesson at a time</h1>
@@ -839,7 +853,7 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
             </p>
             <p className="text-xs text-faint">The notes compare; they do not rank. Every text is shown exactly as written, in its own words.</p>
           </header>
-          <div className="px-2 py-4 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:px-6 lg:pb-6">
+          <div className="px-2 py-4 lg:px-6 lg:pb-6">
             <StudyWorldMap items={mapItems} onChoose={(id, n) => choosePath(id, n)} from={cameFrom} />
           </div>
           <div className="mx-auto w-full max-w-3xl px-4 pb-8 lg:hidden">{footer}</div>

@@ -1274,6 +1274,10 @@ downloads are kept private (git-ignored).
 ## Batch A texts (added Dec 1 2026, `scripts/import-batch-a.ts`, `import-quran-pd.ts`, `import-summa.ts`, `import-ia-batch-a.ts`)
 
 Downloaded with Skylar's OK from Project Gutenberg's mirror (gutenberg.pglaf.org), the Internet Archive and
+- **Study paths map** (`/study-paths`, added Dec 23 2026): Natural Earth 1:10m land, lakes and rivers again (public
+  domain), clipped and simplified by `scripts/build-study-geo.mts` into `public/study-map/world.json` and
+  `detail.json`; the page says "Map: Natural Earth". Its places (`src/lib/study-geo.ts`) are compiled for this site
+  from well-known public facts, some reused from the Beyond the Bible places; the notes are our own.
 avesta.org. All public domain in the US (published before 1931) unless noted. Translators' introductions, notes and
 footnote markers are left out; each version's note in `data/catalog.json` says how it is divided.
 

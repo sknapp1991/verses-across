@@ -797,12 +797,12 @@ html.dark {
 html {
   --map-paper: #e8d6a9; --map-land: #efe0b9; --map-sea: #dfcb9c; --map-water: #bccab4; --map-mist: #f1e5c4;
   --map-ink: #4a3220; --map-ink-soft: #7d6040; --map-burn: #6b4318; --map-wood: #c9a068; --map-board-text: #2f1d0e;
-  --map-roof: #c98f62; --map-accent: #9c3b1f; --map-lit: #f0b84a; --map-stone: #f4e8c8;
+  --map-roof: #c98f62; --map-accent: #9c3b1f; --map-lit: #f0b84a; --map-stone: #f4e8c8; --map-river: #8fb0a8;
 }
 html.dark {
   --map-paper: #1b140d; --map-land: #2c2218; --map-sea: #21180f; --map-water: #2a3a3b; --map-mist: #2f261b;
   --map-ink: #d5bf93; --map-ink-soft: #a08b64; --map-burn: #000000; --map-wood: #8a6738; --map-board-text: #fbf0d5;
-  --map-roof: #6f4a30; --map-accent: #ff9f5a; --map-lit: #f2b24c; --map-stone: #4a3f30;
+  --map-roof: #6f4a30; --map-accent: #ff9f5a; --map-lit: #f2b24c; --map-stone: #4a3f30; --map-river: #4b6a6b;
 }
 .sw-wrap { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 0.75rem; }
 .sw-map {
@@ -815,7 +815,6 @@ html.dark {
 @media (min-width: 1024px) { .sw-map { height: auto; min-height: 0; flex: 1; } }
 .sw-map:active { cursor: grabbing; }
 .sw-map:focus-visible { outline: 2px solid var(--accent); }
-.sw-stage { position: absolute; inset: 0; }
 .sw-svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 /* the paper's grain: a tiny turbulence image over everything (cheap: one cached background, not a live filter) */
 .sw-grain {
@@ -823,50 +822,10 @@ html.dark {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.22  0 0 0 0 0.08  0 0 0 0.9 -0.28'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
 }
 html.dark .sw-grain { mix-blend-mode: screen; opacity: 0.1; }
-.sw-line { fill: none; stroke: var(--map-ink); stroke-linecap: round; stroke-linejoin: round; }
-.sw-land-fill { fill: var(--map-land); }
-.sw-sea-fill { fill: var(--map-sea); }
-.sw-water-fill { fill: var(--map-water); }
-.sw-ink-fill { fill: var(--map-ink); }
-.sw-board-fill { fill: var(--map-wood); }
-.sw-roof { fill: var(--map-roof); }
-.sw-wood { fill: var(--map-wood); }
-.sw-shadow { fill: rgba(40, 24, 8, 0.28); }
-.sw-board-text { fill: var(--map-board-text); font: 700 1em Georgia, "Palatino Linotype", "Book Antiqua", serif; font-style: italic; letter-spacing: 0.04em; }
-.sw-hand {
-  fill: var(--map-ink); font-family: var(--font-serif), "Palatino Linotype", Georgia, serif; font-style: italic;
-  font-variant: small-caps; letter-spacing: 0.16em; font-weight: 600;
-}
-.sw-zone { paint-order: stroke; stroke: var(--map-land); stroke-width: 5px; stroke-linejoin: round; }
-.sw-unexplored { opacity: 0.8; letter-spacing: 0.3em; fill: var(--map-ink-soft); }
-.sw-sea { fill: var(--map-ink-soft); letter-spacing: 0.34em; opacity: 0.85; }
-.sw-route { fill: none; stroke: var(--map-ink-soft); stroke-linecap: round; stroke-linejoin: round; }
-.sw-route-trail { stroke-width: 3; stroke-dasharray: 0.5 8; }
-.sw-route-bank { stroke-width: 3; stroke-dasharray: 0.5 7; }
-.sw-route-road { stroke-width: 3.2; stroke-dasharray: 13 6; }
-.sw-route-lane { stroke-width: 2.4; stroke-dasharray: 6 5; }
-.sw-walked { fill: none; stroke: var(--map-accent); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
-.sw-hit { cursor: pointer; outline: none; }
-.sw-stone-open { fill: var(--map-stone); }
-.sw-stone-cur { fill: var(--map-lit); }
-.sw-stone-done { fill: var(--map-ink); }
-.sw-num { fill: var(--map-ink); font: 700 1em Georgia, serif; pointer-events: none; }
-.sw-num-done { fill: var(--map-land); }
 .sw-ring { fill: none; stroke: var(--map-accent); stroke-width: 2.2; }
-.sw-stone:hover ellipse:last-of-type, .sw-stone:focus-visible ellipse:last-of-type { stroke: var(--map-accent); stroke-width: 2.4; }
-.sw-stone:focus-visible .sw-ring { stroke-width: 3.4; }
-.sw-sign:hover .sw-board, .sw-sign:focus-visible .sw-board { stroke: var(--map-accent); stroke-width: 3; }
-.sw-sign:hover .sw-tag, .sw-sign:focus-visible .sw-tag { stroke: var(--map-accent); }
 @keyframes sw-pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
 .sw-pulse { animation: sw-pulse 2.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .sw-pulse { animation: none; opacity: 0.8; } }
-.sw-card {
-  pointer-events: none; position: absolute; z-index: 5; display: flex; flex-direction: column; gap: 2px;
-  border: 1.5px solid var(--map-ink); border-radius: 6px; padding: 7px 10px;
-  background: var(--map-land); color: var(--map-ink); box-shadow: 0 3px 10px rgba(40, 24, 8, 0.4);
-}
-.sw-card-title { font: 700 15px/1.2 Georgia, "Palatino Linotype", serif; font-style: italic; }
-.sw-card-line { font: 13px/1.3 system-ui, sans-serif; opacity: 0.9; }
 .sw-ctls { position: absolute; right: 10px; top: 10px; z-index: 6; display: flex; flex-direction: column; gap: 6px; }
 .sw-ctl {
   display: flex; width: 38px; height: 38px; align-items: center; justify-content: center; border-radius: 8px;
@@ -888,6 +847,88 @@ html.dark .sw-grain { mix-blend-mode: screen; opacity: 0.1; }
 .sw-list-title { font-family: var(--font-serif), Georgia, serif; font-weight: 600; color: var(--ink); }
 .sw-list-meta { font-size: 0.8rem; color: var(--muted); }
 /* sw:end */
+/* The real map (hub 4b59c69a, Dec 23): study-world-map.tsx, study-lesson-map.tsx, study-geo-base.tsx */
+.sm-sea { fill: var(--map-sea); }
+.sm-land { fill: var(--map-land); }
+.sm-coast { fill: none; stroke: var(--map-ink); stroke-width: 1.1px; stroke-linejoin: round; opacity: 0.8; }
+.sm-lake { fill: var(--map-water); stroke: var(--map-ink-soft); stroke-width: 0.7px; }
+.sm-river { fill: none; stroke: var(--map-river); stroke-width: 1.4px; stroke-linecap: round; stroke-linejoin: round; }
+.sm-map { height: 50vh; min-height: 19rem; max-height: 34rem; }
+/* a desktop: the whole map's shape, so all of it fits (Mercator, Maya highlands to Japan) */
+@media (min-width: 1024px) { .sm-map { flex: none; height: auto; min-height: 20rem; max-height: calc(100vh - 15rem); aspect-ratio: 2.39 / 1; } }
+.sm-arc { fill: none; stroke: var(--map-ink-soft); stroke-width: 1.6px; stroke-dasharray: 2 5; stroke-linecap: round; opacity: 0.85; }
+.sm-arc-walked { stroke: var(--map-accent); stroke-width: 2.2px; stroke-dasharray: none; opacity: 0.8; }
+.sm-pin { stroke: var(--map-ink); stroke-width: 1.6px; }
+.sm-pin-open { fill: var(--map-stone); }
+.sm-pin-part { fill: var(--map-lit); }
+.sm-pin-done { fill: var(--map-accent); }
+.sm-pin-cur { fill: var(--map-accent); stroke: var(--map-land); stroke-width: 2px; }
+.sm-area { fill: var(--map-lit); fill-opacity: 0.18; stroke: var(--map-ink-soft); stroke-width: 1px; stroke-dasharray: 3 3; }
+.sm-start { fill: var(--map-land); stroke: var(--map-ink-soft); stroke-width: 1.3px; }
+.sm-hit { cursor: pointer; outline: none; }
+.sm-pin-g:hover .sm-pin, .sm-pin-g:focus-visible .sm-pin { stroke: var(--map-accent); stroke-width: 3px; }
+.sm-pin-g:focus-visible .sm-pin { stroke: var(--accent); }
+.sm-labels text { pointer-events: none; paint-order: stroke; stroke: var(--map-land); stroke-linejoin: round; }
+.sm-place-label { fill: var(--map-ink); font-family: var(--font-serif), Georgia, serif; font-weight: 700; }
+.sm-region-label { fill: var(--map-ink-soft); font-family: var(--font-serif), Georgia, serif; font-style: italic; letter-spacing: 0.06em; }
+.sm-start-label { fill: var(--map-ink-soft); font-family: var(--font-serif), Georgia, serif; font-style: italic; }
+.sm-sea-label { fill: var(--map-ink-soft); font-family: var(--font-serif), Georgia, serif; font-style: italic; letter-spacing: 0.18em; opacity: 0.8; }
+.sm-labels .sm-sea-label, .sm-labels .sm-river-label { stroke: var(--map-sea); }
+.sm-river-label { fill: var(--map-ink-soft); font-family: var(--font-serif), Georgia, serif; font-style: italic; opacity: 0.85; }
+.sm-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.sm-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.sm-tab {
+  min-height: 2.5rem; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); padding: 0 0.9rem;
+  color: var(--ink); font-size: 0.875rem; cursor: pointer;
+}
+.sm-tab:hover { border-color: var(--accent); }
+.sm-tab[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink, #fff); font-weight: 600; }
+.sm-go { display: flex; align-items: center; gap: 0.6rem; }
+.sm-go-meta { font-size: 0.8rem; color: var(--muted); }
+.sm-go-btn { min-height: 2.75rem; border-radius: 0.75rem; background: var(--accent); color: var(--accent-ink, #fff); padding: 0 1rem; font-weight: 600; cursor: pointer; border: 0; }
+.sm-card {
+  position: absolute; left: 10px; bottom: 10px; z-index: 7; width: min(22rem, calc(100% - 20px)); max-height: calc(100% - 20px); overflow-y: auto;
+  border: 1.5px solid var(--map-ink); border-radius: 8px; padding: 10px 12px; background: var(--map-land); color: var(--map-ink);
+  box-shadow: 0 3px 12px rgba(40, 24, 8, 0.4); cursor: auto; touch-action: pan-y;
+}
+.sm-card-x { position: absolute; right: 4px; top: 2px; width: 2.5rem; height: 2.5rem; border: 0; background: none; color: var(--map-ink); font-size: 1.4rem; cursor: pointer; }
+.sm-card-title { margin: 0 2rem 0 0; font: 700 17px/1.25 Georgia, "Palatino Linotype", serif; font-style: italic; }
+.sm-card-region { margin: 2px 0 6px; font-size: 12.5px; opacity: 0.85; }
+.sm-card-path { border-top: 1px solid var(--map-ink-soft); padding-top: 6px; margin-top: 6px; }
+.sm-card-ptitle { margin: 0 0 2px; font: 700 13.5px/1.3 Georgia, serif; }
+.sm-card-why { margin: 0 0 4px; font-size: 13px; line-height: 1.35; }
+.sm-sure { font-style: italic; opacity: 0.85; }
+.sm-card-lessons { margin: 0; padding: 0; list-style: none; }
+.sm-lesson-btn {
+  display: flex; width: 100%; min-height: 2.5rem; align-items: center; gap: 0.5rem; border: 0; background: none; padding: 2px 0;
+  color: var(--map-ink); text-align: left; font-size: 13.5px; cursor: pointer;
+}
+.sm-lesson-btn:hover { text-decoration: underline; }
+.sm-lesson-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sm-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--map-ink); background: var(--map-stone); }
+.sm-dot-done { background: var(--map-accent); }
+.sm-credit { margin: 0; font-size: 0.72rem; color: var(--faint, var(--muted)); }
+.sm-places { border: 1px solid var(--line); border-radius: 0.6rem; background: var(--panel); padding: 0.5rem 0.8rem; font-size: 0.85rem; color: var(--ink); }
+.sm-places summary { min-height: 2.25rem; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+.sm-places ol { margin: 0.25rem 0 0.25rem 1.2rem; padding: 0; display: grid; gap: 0.45rem; }
+.sm-places-name { font-weight: 600; }
+.sm-places-why { display: block; color: var(--muted); font-size: 0.8rem; }
+.sm-lesson { border: 1px solid var(--line); border-radius: 0.75rem; background: var(--panel); overflow: hidden; }
+.sm-lesson-head {
+  display: flex; width: 100%; min-height: 2.75rem; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; border: 0; background: none;
+  padding: 0.55rem 0.9rem; text-align: left; color: var(--ink); cursor: pointer;
+}
+.sm-lesson-caret { color: var(--muted); width: 0.8rem; }
+.sm-lesson-kicker { font-size: 0.8rem; font-weight: 600; }
+.sm-lesson-names { font-size: 0.8rem; color: var(--muted); }
+.sm-lesson-map { position: relative; aspect-ratio: 2 / 1; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--map-sea); }
+@supports not (aspect-ratio: 2 / 1) { .sm-lesson-map { height: 0; padding-bottom: 50%; } }
+.sm-lesson-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.sm-lesson-list { margin: 0; padding: 0.6rem 0.9rem 0.7rem; list-style: none; display: grid; gap: 0.5rem; font-size: 0.85rem; color: var(--ink); }
+.sm-lesson-place { display: block; font-weight: 600; }
+.sm-lesson-region { font-weight: 400; color: var(--muted); }
+.sm-lesson-why { display: block; color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
+.sm-lesson-label { color: var(--ink); }
 /* today's stone breathes, slowly; still with reduced motion */
 @keyframes trail-breathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.85; } }
 .trail-breathe { animation: trail-breathe 3.2s ease-in-out infinite; }

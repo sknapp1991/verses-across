@@ -1,96 +1,145 @@
-// Checks for the Study paths world map (src/lib/study-map.ts, data/study-map/world.json; my brother, hub bcb361d0, Dec 13):
-// every path has a homebase and a route, the waymarkers are evenly spread and never crowd each other, everything stays on
-// the canvas, the water path follows the river. Run: npx tsx scripts/test-study-map.mts
-import { readFileSync } from "node:fs";
-const M = await import("../src/lib/study-map");
-const { STUDY_PATHS } = await import("../src/lib/study-paths");
+// Checks for the Study paths' real map (src/lib/study-geo.ts, public/study-map/*.json; my brother, hub 4b59c69a, Dec 23;
+// it replaced the Dec 13 inked fantasy world): every place has real coordinates inside its region and on the map, every
+// pin points at a real place with a reason, every reading of every path (and of Hard days) has a place and a region, the
+// suras split between Mecca and Medina, the geometry files are there and small, and the map's code keeps to Safari 15.6.
+// Run: npx tsx scripts/test-study-map.mts
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { gzipSync } from "node:zlib";
+const G = await import("../src/lib/study-geo");
+const { resolvedPaths, resolvedCalmPath, HARD_DAYS } = await import("../src/lib/study-paths");
 
 let pass = 0, fail = 0;
 const check = (name: string, got: unknown, want: unknown) => {
   const a = JSON.stringify(got), b = JSON.stringify(want);
   if (a === b) pass++;
-  else { fail++; console.log(`FAIL ${name}: got ${a}, want ${b}`); }
+  else {
+    fail++;
+    console.log(`FAIL ${name}: got ${a}, want ${b}`);
+  }
 };
-const W = M.WORLD;
+const inBox = (lon: number, lat: number, [w, s, e, n]: number[]) => lon >= w && lon <= e && lat >= s && lat <= n;
+
+/* ---- places and regions ---- */
+check("place ids are unique", new Set(G.PLACES.map((p) => p.id)).size, G.PLACES.length);
+check("region ids are unique", new Set(G.REGIONS.map((r) => r.id)).size, G.REGIONS.length);
+for (const r of G.REGIONS) {
+  const [w, s, e, n] = r.bbox;
+  check(`${r.id}: a real box`, w < e && s < n && w >= -180 && e <= 180 && s >= -90 && n <= 90, true);
+  check(`${r.id}: on the map`, inBox(w, s, [G.GEO.west, G.GEO.south, G.GEO.east, G.GEO.north]) && inBox(e, n, [G.GEO.west, G.GEO.south, G.GEO.east, G.GEO.north]), true);
+  check(`${r.id}: has a place`, G.PLACES.some((p) => p.region === r.id), true);
+}
+for (const p of G.PLACES) {
+  const r = G.REGION_BY_ID[p.region];
+  check(`${p.id}: its region exists`, !!r, true);
+  check(`${p.id}: valid coordinates`, Number.isFinite(p.lon) && Number.isFinite(p.lat) && Math.abs(p.lon) <= 180 && Math.abs(p.lat) <= 90, true);
+  if (r) check(`${p.id}: inside ${r.id}`, inBox(p.lon, p.lat, r.bbox), true);
+  const [x, y] = G.project(p.lon, p.lat);
+  check(`${p.id}: on the map`, x > 0 && x < G.GEO_W && y > 0 && y < G.GEO_H, true);
+  // the finer coastline is there for every region the lesson maps zoom into (Balkh is a rough centre, on the world level)
+  if (!p.area) check(`${p.id}: inside a detail box`, G.DETAIL_BOXES.some((b) => inBox(p.lon, p.lat, b)), true);
+}
+
+/* ---- known coordinates (a planted check: these are well known; within ~0.05°) ---- */
+const near = (id: string, lon: number, lat: number) => {
+  const p = G.PLACE_BY_ID[id];
+  check(`${id} where it is`, !!p && Math.abs(p.lon - lon) < 0.05 && Math.abs(p.lat - lat) < 0.05, true);
+};
+near("jerusalem", 35.23, 31.78);
+near("mecca", 39.83, 21.42);
+near("bodh-gaya", 84.99, 24.7);
+near("amritsar", 74.88, 31.62);
+near("qufu", 116.99, 35.6);
+near("nara", 135.8, 34.69);
+near("reykholt", -21.29, 64.66);
+near("babylon", 44.42, 32.54);
+
+/* ---- the projection ---- */
+const [x0, y0] = G.project(G.GEO.west, G.GEO.north);
+check("north-west corner is 0,0", [Math.round(x0), Math.round(y0)], [0, 0]);
+check("east is right of west, north above south", G.project(10, 0)[0] > G.project(0, 0)[0] && G.project(0, 40)[1] < G.project(0, 20)[1], true);
+// Mercator: a degree of latitude near 64°N is about 2.3x one at the equator (shapes stay true)
+const dy = (lat: number) => G.project(0, lat)[1] - G.project(0, lat + 1)[1];
+check("Mercator stretch at 64N", Math.abs(dy(64) / dy(0) - 1 / Math.cos((64.5 * Math.PI) / 180)) < 0.05, true);
+
+/* ---- pins ---- */
+for (const pn of G.allPins()) {
+  check(`pin ${pn.place}: a real place`, !!G.PLACE_BY_ID[pn.place], true);
+  check(`pin ${pn.place}: says why`, pn.why.length > 20 && /[.)]$/.test(pn.why), true);
+  check(`pin ${pn.place}: sureness 0-2`, [0, 1, 2].includes(pn.sure), true);
+}
+check("sura 1 is Meccan", G.pinOf("quran", "quran", 1)?.place, "mecca");
+check("sura 2 is Medinan", G.pinOf("quran", "quran", 2)?.place, "medina");
+check("sura 96 is Meccan", G.pinOf("quran", "quran", 96)?.place, "mecca");
+check("sura 110 is Medinan", G.pinOf("quran", "quran", 110)?.place, "medina");
+check("Revelation on Patmos", G.pinOf("bible", "rev")?.place, "patmos");
+check("Mark in Galilee", G.pinOf("bible", "mrk")?.place, "capernaum");
+check("a Bible psalm at Jerusalem", G.pinOf("bible", "psa")?.place, "jerusalem");
+check("unknown work falls back to its tradition", G.pinOf("no-such-work", "x", 1, "Sikhism")?.place, "nankana");
+check("an unlisted NT book: the generic New Testament line", G.pinOf("bible", "rom")?.why.startsWith("A book of the New Testament"), true);
+check("a deuterocanonical book: the Second Temple line", G.pinOf("bible", "tob")?.why.startsWith("A Jewish book"), true);
+check("John at Ephesus, by tradition", [G.pinOf("bible", "jhn")?.place, G.pinOf("bible", "jhn")?.sure], ["ephesus", 1]);
+check("Zhuangzi does not get Laozi's line", /Laozi/.test(G.pinOf("zhuangzi", "x", 1, "Taoism & Chinese Folk Religion")?.why ?? ""), false);
+check("unknown work and tradition: no pin", G.pinOf("no-such-work", "x", 1, "Nowhere"), null);
+
+/* ---- every path step has a place and a region ---- */
+const paths = resolvedPaths();
 const index = JSON.parse(readFileSync("data/study-paths/index.json", "utf8")) as string[];
-const sizesOf = (id: string) => STUDY_PATHS.find((p) => p.id === id)!.weeks.map((w) => w.days.length);
-
-/* ---- every path has a homebase and a route ---- */
-check("every path in index.json is on the map", index.filter((id) => !W.paths.some((p) => p.id === id)), []);
-check("no stray path on the map", W.paths.filter((p) => !index.includes(p.id)).map((p) => p.id), []);
-check("a homebase kind each", W.paths.every((p) => ["harbour", "garden", "hill-town", "village"].includes(p.home.kind)), true);
-check("the four kinds differ", new Set(W.paths.map((p) => p.home.kind)).size, W.paths.length);
-check("the world is 1600 x 1000", [W.width, W.height], [1600, 1000]);
-
-const routes = W.paths.map((p) => M.routeOf(p, sizesOf(p.id)));
-const total = (id: string) => sizesOf(id).reduce((a, b) => a + b, 0);
-
-/* ---- waymarkers ---- */
-for (const r of routes) {
-  check(`${r.id}: one waymarker per lesson`, r.stones.length, total(r.id));
-  check(`${r.id}: numbered 1..n`, r.stones.map((s) => s.n), Array.from({ length: total(r.id) }, (_, i) => i + 1));
-  let min = Infinity;
-  for (let i = 1; i < r.stones.length; i++) min = Math.min(min, Math.hypot(r.stones[i].x - r.stones[i - 1].x, r.stones[i].y - r.stones[i - 1].y));
-  // (straight-line gap between neighbours: well apart, and the route is long enough for it)
-  check(`${r.id}: neighbours at least 30 apart (min ${Math.round(min)})`, min >= 30, true);
-  // evenly by length: the steps along the route differ by almost nothing
-  const m = M.measure(r.line);
-  const steps = r.stones.slice(1).map((s, i) => Math.round(M.measure([r.stones[i], s]).length));
-  void m;
-  check(`${r.id}: no step is more than 2.2x the shortest`, Math.max(...steps) <= Math.min(...steps) * 2.2, true);
-  check(`${r.id}: the route is long enough (${Math.round(r.length)})`, r.length > 600, true);
-  check(`${r.id}: part ends marked`, r.stones.filter((s) => s.partEnd).length, sizesOf(r.id).length - 1);
+check("all paths in index.json resolve", paths.map((p) => p.id).sort(), index.slice().sort());
+for (const p of paths) {
+  let n = 0;
+  for (const w of p.weeks)
+    for (const d of w.days) {
+      n++;
+      for (const r of d.readings) {
+        const x = G.placeReading(r);
+        check(`${p.id} lesson ${n} ${r.label}: placed`, !!x && !!x.region, true);
+      }
+      check(`${p.id} lesson ${n}: at least one place`, G.lessonPlaces(d.readings).length >= 1, true);
+    }
+  const { stops, lessonStop } = G.pathStops(p);
+  check(`${p.id}: a stop per lesson`, lessonStop.length === n && lessonStop.every((s) => !!s), true);
+  check(`${p.id}: stops cover every lesson`, Array.from(new Set(stops.flatMap((s) => s.lessons))).sort((a, b) => a - b), Array.from({ length: n }, (_, i) => i + 1));
+  check(`${p.id}: visits more than one region`, new Set(stops.map((s) => s.place.region)).size > 1, true);
 }
-// no two waymarkers anywhere on the map closer than 24 (also across paths), none near a sign
-const all = routes.flatMap((r) => r.stones.map((s) => ({ id: r.id, ...s })));
-let worst = Infinity;
-for (let i = 0; i < all.length; i++)
-  for (let j = i + 1; j < all.length; j++) if (all[i].id !== all[j].id) worst = Math.min(worst, Math.hypot(all[i].x - all[j].x, all[i].y - all[j].y));
-check(`paths keep apart (min ${Math.round(worst)})`, worst >= 60, true);
-let signMin = Infinity;
-for (const p of W.paths) for (const s of all) signMin = Math.min(signMin, Math.hypot(s.x - p.sign.x, s.y - (p.sign.y - 30)));
-check(`stones keep off the signs' boards (min ${Math.round(signMin)})`, signMin >= 28, true);
-// a different lesson count still spreads evenly (the data may change)
-const r40 = M.routeOf(W.paths[0], [10, 10, 10, 10]);
-let min40 = Infinity;
-for (let i = 1; i < r40.stones.length; i++) min40 = Math.min(min40, Math.hypot(r40.stones[i].x - r40.stones[i - 1].x, r40.stones[i].y - r40.stones[i - 1].y));
-check("40 lessons still don't overlap (stones are ~14 across)", min40 >= 14, true);
+for (const s of resolvedCalmPath(HARD_DAYS).sections)
+  for (const e of s.entries) for (const r of e.readings) check(`hard-days ${s.id} ${r.label}: placed`, !!G.placeReading(r), true);
 
-/* ---- everything on the canvas ---- */
-for (const r of routes) check(`${r.id}: route inside the canvas`, r.line.every((p) => p.x > 20 && p.x < W.width - 20 && p.y > 20 && p.y < W.height - 20), true);
-const land = M.landOutline();
-for (const r of routes) check(`${r.id}: route on land`, r.line.every((p) => M.inside(land, p.x, p.y)), true);
-for (const p of W.paths) {
-  check(`${p.id}: homebase on land`, M.inside(land, p.home.x, p.home.y), true);
-  check(`${p.id}: sign on the canvas`, p.sign.x > 100 && p.sign.x < W.width - 200 && p.sign.y > 60 && p.sign.y < W.height - 40, true);
+/* ---- fitting a view ---- */
+const pts = ["jerusalem", "babylon"].map((id) => G.PLACE_BY_ID[id]);
+const b = G.fitPlaces(pts, 2, 70);
+check("fit: aspect", Math.abs(b.w / b.h - 2) < 1e-9, true);
+check("fit: holds the places", pts.every((p) => { const [x, y] = G.project(p.lon, p.lat); return x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h; }), true);
+const wide = G.insideMap(G.fitPlaces([G.PLACE_BY_ID.qumarkaj, G.PLACE_BY_ID.nara], 2, 70));
+check("insideMap: inside", wide.x >= 0 && wide.y >= 0 && wide.x + wide.w <= G.GEO_W + 1e-6 && wide.y + wide.h <= G.GEO_H + 1e-6, true);
+
+/* ---- the geometry files ---- */
+for (const [f, maxGz] of [["world.json", 40], ["detail.json", 60]] as const) {
+  const path = `public/study-map/${f}`;
+  check(`${f} exists`, existsSync(path), true);
+  if (!existsSync(path)) continue;
+  const txt = readFileSync(path, "utf8");
+  const g = JSON.parse(txt) as { land: string; coast: string; lakes: string; rivers: string; boxes?: unknown[] };
+  check(`${f}: has land, coast, lakes, rivers`, [g.land, g.coast, g.lakes, g.rivers].every((s) => typeof s === "string" && s.length > 100), true);
+  check(`${f}: path data only`, /^[MLlz0-9 .-]+$/i.test(g.land + g.coast), true);
+  const gz = gzipSync(txt).length / 1024;
+  check(`${f}: under ${maxGz} KB gzipped (${gz.toFixed(0)})`, gz < maxGz, true);
+  void statSync;
 }
-for (const z of W.zones) check(`zone ${z.id}: label on the canvas`, z.label.x > 0 && z.label.x < W.width && z.label.y > 0 && z.label.y < W.height, true);
-check("some zones still unexplored (fog hooks)", [W.zones.some((z) => !z.revealed), W.zones.filter((z) => !z.revealed).every((z) => !!z.mist)], [true, true]);
-check("landmarks hook exists (empty for now)", Array.isArray(W.landmarks), true);
+const det = JSON.parse(readFileSync("public/study-map/detail.json", "utf8")) as { boxes: unknown[] };
+check("detail.json: one box per DETAIL_BOXES", det.boxes.length, G.DETAIL_BOXES.length);
 
-/* ---- the water path follows the river ---- */
-const river = M.riverLine();
-const water = routes.find((r) => r.id === "water")!;
-// (from the first waymarker on: the homebase itself sits on the harbour quay a little off the water)
-const walked = water.line.slice(Math.max(...water.stones.slice(0, 1).map((st) => st.i)));
-const far = Math.max(...walked.map((p) => M.distTo(river, p.x, p.y)));
-check(`water route hugs the river (farthest ${Math.round(far)})`, far <= 45, true);
-const near = Math.min(...walked.map((p) => M.distTo(river, p.x, p.y)));
-check(`...but is not in the water (nearest ${Math.round(near)})`, near >= 12, true);
-const mouth = W.river.points[W.river.points.length - 1];
-check("water homebase is at the river mouth (harbour)", [W.paths.find((p) => p.id === "water")!.home.kind, Math.hypot(W.paths.find((p) => p.id === "water")!.home.x - mouth[0], W.paths.find((p) => p.id === "water")!.home.y - mouth[1]) < 120], ["harbour", true]);
-check("the other routes keep off the river", routes.filter((r) => r.id !== "water").every((r) => r.line.every((p) => M.distTo(river, p.x, p.y) > 40)), true);
-check("river runs from the mountains (north-east) to the sea (west)", [W.river.points[0][1] < 100, W.river.points[W.river.points.length - 1][0] < 200], [true, true]);
-
-/* ---- hand wobble and glyphs are deterministic ---- */
-check("same routes every time", M.routeOf(W.paths[1], sizesOf("creation")).d, M.routeOf(W.paths[1], sizesOf("creation")).d);
-check("the rng is seeded", [M.rng(5)(), M.rng(5)()], [M.rng(5)(), M.rng(5)()]);
-const g1 = M.scatter(W, routes), g2 = M.scatter(W, routes);
-check("scatter is the same twice", g1.length === g2.length && g1.every((g, i) => g.x === g2[i].x && g.y === g2[i].y), true);
-check("glyphs placed in every region kind", ["mountains", "hills", "forest", "reeds"].every((k) => g1.some((g) => g.kind === k)), true);
-check("no glyph on a route", g1.every((g) => routes.every((r) => M.distTo(r.line, g.x, g.y) > 20)), true);
-check("no glyph in the river", g1.every((g) => M.distTo(river, g.x, g.y) > 20), true);
-check("no glyph at sea", g1.every((g) => M.inside(land, g.x, g.y)), true);
-check("lake outline closed and around its centre", (() => { const l = M.lakeOutline(W.lakes[0]); return M.inside(l, W.lakes[0].cx, W.lakes[0].cy); })(), true);
+/* ---- old Safari (15.6): none of the newer things in the map's code ---- */
+for (const f of ["src/lib/study-geo.ts", "src/components/study-geo-base.tsx", "src/components/study-world-map.tsx", "src/components/study-lesson-map.tsx"]) {
+  const src = readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
+  check(`${f}: no lookbehind`, /\(\?<[=!]/.test(src), false);
+  check(`${f}: no .at(`, /\.at\(/.test(src), false);
+  check(`${f}: no structuredClone`, /structuredClone/.test(src), false);
+  check(`${f}: no findLast / toSorted / replaceAll`, /\.(findLast|findLastIndex|toSorted|toReversed|replaceAll)\(/.test(src), false);
+  check(`${f}: no :has(`, /:has\(/.test(src), false);
+}
+const css = readFileSync("src/app/globals.css", "utf8");
+const block = css.slice(css.indexOf("/* The real map (hub 4b59c69a"), css.indexOf("/* sw:end */"));
+check("map CSS: no :has(", /:has\(/.test(block), false);
 
 console.log(`${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
