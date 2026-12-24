@@ -1,0 +1,1352 @@
+[
+ {
+  "id": "flood",
+  "title": "The great flood",
+  "group": "traditions",
+  "kind": "story",
+  "summary": "A flood covers the land, and a few are kept alive through it to begin again.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Genesis 6-9",
+    "read": "bible/gen/6:13",
+    "verses": [
+     "bible/gen/6:13",
+     "bible/gen/7:11-12",
+     "bible/gen/8:8-11",
+     "bible/gen/9:11-13"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Quran 11:25-48",
+    "read": "quran/quran/11:40",
+    "verses": [
+     "quran/quran/11:37",
+     "quran/quran/11:40-43",
+     "quran/quran/11:44"
+    ]
+   },
+   {
+    "work": "gilgamesh",
+    "where": "Epic of Gilgamesh, tablet 11 (Thompson)",
+    "read": "gilgamesh/gilgamesh/11:2",
+    "verses": [
+     "gilgamesh/gilgamesh/11:2",
+     "gilgamesh/gilgamesh/11:11"
+    ]
+   },
+   {
+    "work": "mahabharata",
+    "where": "Mahabharata, Vana Parva, section 186: Manu and the fish",
+    "read": "mahabharata/mbh3/186:3",
+    "verses": [
+     "mahabharata/mbh3/186:3",
+     "mahabharata/mbh3/186:4"
+    ]
+   },
+   {
+    "work": "metamorphoses",
+    "where": "Ovid, Metamorphoses book 1: Deucalion and Pyrrha (Riley; filed on this site under chapter 7)",
+    "read": "metamorphoses/metamorphoses/7:81-82",
+    "verses": [
+     "metamorphoses/metamorphoses/7:81-82",
+     "metamorphoses/metamorphoses/7:89"
+    ]
+   }
+  ],
+  "alike": "Waters cover the world, someone is preserved, and human life goes on afterward.",
+  "differ": "The reasons and the rescuer differ: in Genesis God judges violence and makes a covenant with Noah; in the Quran Noah is first a warning prophet and one of his sons is lost; in Gilgamesh the great gods decide on the flood and one god lets the secret slip; in the Mahabharata a fish, who reveals himself as Brahma, tows Manu's ship; in Ovid two survivors restore humanity by throwing stones.",
+  "scholars": "Scholars widely compare the Mesopotamian and Genesis flood stories and many see a shared ancient background. Believers read their own accounts in their own ways."
+ },
+ {
+  "id": "flood-popol-vuh",
+  "title": "A flood that ends a failed first people",
+  "group": "traditions",
+  "kind": "story",
+  "summary": "In the Popol Vuh, as in Genesis, a flood comes upon beings who have displeased their maker.",
+  "tellings": [
+   {
+    "work": "popol-vuh",
+    "where": "Popol Vuh, book 1 (Spence's retelling)",
+    "read": "popol-vuh/popol-vuh/1:1",
+    "verses": [
+     "popol-vuh/popol-vuh/1:1"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "Genesis 6:13 and 7:23",
+    "read": "bible/gen/6:13",
+    "verses": [
+     "bible/gen/6:13",
+     "bible/gen/7:23"
+    ]
+   }
+  ],
+  "alike": "In both, a flood is a judgment on those who turned away.",
+  "differ": "The Popol Vuh's drowned are wooden mannikins, a first attempt at people, and animals and household things turn on them; the monkeys are said to be their descendants, and no family is saved to start again. Spence's book retells the story in summary rather than translating it line by line."
+ },
+ {
+  "id": "waters-before",
+  "title": "Waters and darkness at the beginning",
+  "group": "traditions",
+  "kind": "story",
+  "summary": "Several traditions picture the start of things as deep water, darkness or an unformed mass.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Genesis 1:1-3",
+    "read": "bible/gen/1:1-3",
+    "verses": [
+     "bible/gen/1:1-3"
+    ]
+   },
+   {
+    "work": "enuma-elish",
+    "where": "Enuma Elish, tablet 1",
+    "read": "enuma-elish/enuma-elish/1:1-4",
+    "verses": [
+     "enuma-elish/enuma-elish/1:1-4",
+     "enuma-elish/enuma-elish/1:5"
+    ]
+   },
+   {
+    "work": "vedas",
+    "where": "Rig Veda 10.129",
+    "read": "vedas/rv10/129:1",
+    "verses": [
+     "vedas/rv10/129:1",
+     "vedas/rv10/129:3"
+    ]
+   },
+   {
+    "work": "kojiki",
+    "where": "Kojiki, opening (Chamberlain)",
+    "read": "kojiki/kojiki/1:1",
+    "verses": [
+     "kojiki/kojiki/1:1"
+    ]
+   },
+   {
+    "work": "metamorphoses",
+    "where": "Ovid, Metamorphoses book 1 (Riley; filed on this site under chapter 7)",
+    "read": "metamorphoses/metamorphoses/7:16-17",
+    "verses": [
+     "metamorphoses/metamorphoses/7:16-17"
+    ]
+   }
+  ],
+  "alike": "Before the ordered world there is something shapeless, often watery or dark.",
+  "differ": "Genesis names one God who speaks light into being; Enuma Elish begins with two divine waters from which gods are born; the Rig Veda asks who can really know how creation arose; the Kojiki speaks of deities appearing while the young earth drifted like floating oil; Ovid describes a god, left unnamed, sorting out the confusion.",
+  "scholars": "Scholars often compare Genesis 1 with other ancient Near Eastern creation accounts, especially Enuma Elish, noting both likenesses and sharp differences; how they relate is debated."
+ },
+ {
+  "id": "made-from-earth",
+  "title": "Humanity shaped from earth",
+  "group": "traditions",
+  "kind": "story",
+  "summary": "Several accounts say the first human beings were fashioned from something of the earth, or from another material, by a maker.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Genesis 2:7",
+    "read": "bible/gen/2:7",
+    "verses": [
+     "bible/gen/2:7"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Quran 15:26-29 and 23:12",
+    "read": "quran/quran/15:26",
+    "verses": [
+     "quran/quran/15:26",
+     "quran/quran/15:28-29",
+     "quran/quran/23:12"
+    ]
+   },
+   {
+    "work": "metamorphoses",
+    "where": "Ovid, Metamorphoses book 1 (Riley; filed on this site under chapter 7)",
+    "read": "metamorphoses/metamorphoses/7:28",
+    "verses": [
+     "metamorphoses/metamorphoses/7:28"
+    ]
+   },
+   {
+    "work": "popol-vuh",
+    "where": "Popol Vuh, book 3 (Spence's retelling)",
+    "read": "popol-vuh/popol-vuh/3:1",
+    "verses": [
+     "popol-vuh/popol-vuh/3:1"
+    ]
+   },
+   {
+    "work": "enuma-elish",
+    "where": "Enuma Elish, tablet 6",
+    "read": "enuma-elish/enuma-elish/6:3-5",
+    "verses": [
+     "enuma-elish/enuma-elish/6:3-5",
+     "enuma-elish/enuma-elish/6:25-26"
+    ]
+   }
+  ],
+  "alike": "Human beings are made on purpose, from a material, by someone greater than themselves.",
+  "differ": "The material and purpose differ: dust and God's breath in Genesis; clay and God's spirit in the Quran; earth mixed with water in Ovid; yellow and white maize in the Popol Vuh (after an earlier attempt with wooden people); and the blood of a slain god in Enuma Elish, so that people would serve the gods."
+ },
+ {
+  "id": "golden-rule",
+  "title": "The golden rule",
+  "group": "traditions",
+  "kind": "saying",
+  "summary": "Treat others as you would want to be treated: the idea appears in many scriptures and teachings.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Leviticus 19:18, Matthew 7:12, Luke 6:31, Tobit 4:15",
+    "read": "bible/mat/7:12",
+    "verses": [
+     "bible/lev/19:18",
+     "bible/mat/7:12",
+     "bible/luk/6:31",
+     "bible/tob/4:15"
+    ]
+   },
+   {
+    "work": "analects",
+    "where": "Analects 15:23 and 12:2 (Legge)",
+    "read": "analects/analects/15:23",
+    "verses": [
+     "analects/analects/15:23",
+     "analects/analects/12:2"
+    ]
+   },
+   {
+    "work": "mahabharata",
+    "where": "Mahabharata, Anushasana Parva, section 113",
+    "read": "mahabharata/mbh13/113:2",
+    "verses": [
+     "mahabharata/mbh13/113:2"
+    ]
+   },
+   {
+    "work": "hadith",
+    "where": "Forty Hadith of Nawawi, no. 13",
+    "read": "hadith/nawawi/1:13",
+    "verses": [
+     "hadith/nawawi/1:13"
+    ]
+   },
+   {
+    "work": "kural",
+    "where": "Tirukkural 316 and 318",
+    "read": "kural/kural/32:316",
+    "verses": [
+     "kural/kural/32:316",
+     "kural/kural/32:318"
+    ]
+   }
+  ],
+  "alike": "Each asks a person to measure how they treat others by what they would want, or not want, for themselves.",
+  "differ": "Some put it positively (Matthew, Luke, and the hadith's love for one's brother) and some negatively (Tobit, Confucius, the Mahabharata, the Kural). Matthew ties it to the law and the prophets; the hadith ties it to true faith. The hadith English on this site is an AI translation."
+ },
+ {
+  "id": "answering-enemies",
+  "title": "Answering enemies and injury",
+  "group": "traditions",
+  "kind": "saying",
+  "summary": "Teachers disagree and agree about how to answer someone who wrongs you.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Matthew 5:44, Proverbs 25:21, Romans 12:20-21",
+    "read": "bible/mat/5:44",
+    "verses": [
+     "bible/mat/5:44",
+     "bible/pro/25:21",
+     "bible/rom/12:20-21"
+    ]
+   },
+   {
+    "work": "tao-te-ching",
+    "where": "Tao Te Ching 63 (Legge)",
+    "read": "tao-te-ching/ttc/63:1",
+    "verses": [
+     "tao-te-ching/ttc/63:1"
+    ]
+   },
+   {
+    "work": "dhammapada",
+    "where": "Dhammapada 3-5",
+    "read": "dhammapada/dhp/1:3-5",
+    "verses": [
+     "dhammapada/dhp/1:3-5"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Quran 41:34",
+    "read": "quran/quran/41:34",
+    "verses": [
+     "quran/quran/41:34"
+    ]
+   },
+   {
+    "work": "analects",
+    "where": "Analects 14:36 (Legge)",
+    "read": "analects/analects/14:36",
+    "verses": [
+     "analects/analects/14:36"
+    ]
+   }
+  ],
+  "alike": "Many of these teach answering injury with something better than more injury.",
+  "differ": "Confucius disagrees with repaying injury with kindness: he says to repay injury with justice and kindness with kindness. The reasons also differ: imitating the Father's mercy in the Gospel context, the Way in the Tao Te Ching, ending hatred in the Dhammapada, and turning an enemy into a friend in the Quran."
+ },
+ {
+  "id": "weighed",
+  "title": "Deeds and hearts in the balance",
+  "group": "traditions",
+  "kind": "saying",
+  "summary": "The picture of a person's life being weighed appears in several scriptures.",
+  "tellings": [
+   {
+    "work": "book-of-the-dead",
+    "where": "Book of the Dead, chapter 30 (Renouf)",
+    "read": "book-of-the-dead/book-of-the-dead/30:4",
+    "verses": [
+     "book-of-the-dead/book-of-the-dead/30:4",
+     "book-of-the-dead/book-of-the-dead/30:11"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "Daniel 5:27, Job 31:6, Proverbs 21:2",
+    "read": "bible/dan/5:27",
+    "verses": [
+     "bible/dan/5:27",
+     "bible/job/31:6",
+     "bible/pro/21:2"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Quran 21:47 and 101:6-9",
+    "read": "quran/quran/21:47",
+    "verses": [
+     "quran/quran/21:47",
+     "quran/quran/101:6-9"
+    ]
+   }
+  ],
+  "alike": "A just measure shows what a life is really worth.",
+  "differ": "In the Egyptian chapter the speaker asks their own heart not to testify against them at the scale; Daniel's words are a judgment on a king; Job asks to be weighed to show his integrity; the Quran describes a balance on the Day of Resurrection that wrongs no one."
+ },
+ {
+  "id": "lasting-treasure",
+  "title": "Treasure that does not pass away",
+  "group": "traditions",
+  "kind": "saying",
+  "summary": "What people store up on earth wears out, while what is with God lasts.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Matthew 6:19-21",
+    "read": "bible/mat/6:19-20",
+    "verses": [
+     "bible/mat/6:19-20",
+     "bible/mat/6:21"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Quran 16:96",
+    "read": "quran/quran/16:96",
+    "verses": [
+     "quran/quran/16:96"
+    ]
+   },
+   {
+    "work": "thomas",
+    "where": "Gospel of Thomas, saying 76",
+    "read": "thomas/gth/1:76",
+    "verses": [
+     "thomas/gth/1:76"
+    ]
+   }
+  ],
+  "alike": "Each contrasts what perishes with what remains.",
+  "differ": "Matthew speaks of treasure in heaven and where the heart goes; the Quran of God's reward for the steadfast; Thomas joins the thought to the parable of a merchant who sells everything for one pearl."
+ },
+ {
+  "id": "two-ways",
+  "title": "Two ways to walk",
+  "group": "traditions",
+  "kind": "saying",
+  "summary": "Life is pictured as a choice between two roads or two goals.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Psalm 1, Deuteronomy 30:15-19, Matthew 7:13-14",
+    "read": "bible/psa/1:1",
+    "verses": [
+     "bible/psa/1:1-3",
+     "bible/psa/1:6",
+     "bible/deu/30:19",
+     "bible/mat/7:13-14"
+    ]
+   },
+   {
+    "work": "upanishads",
+    "where": "Katha Upanishad, the good and the pleasant (Muller)",
+    "read": "upanishads/katha/2:1-2",
+    "verses": [
+     "upanishads/katha/2:1-2"
+    ]
+   },
+   {
+    "work": "hesiod",
+    "where": "Hesiod, Works and Days, lines 286-292",
+    "read": "hesiod/works-days/1:26",
+    "verses": [
+     "hesiod/works-days/1:26"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Quran 90:10-12",
+    "read": "quran/quran/90:10-12",
+    "verses": [
+     "quran/quran/90:10-12"
+    ]
+   }
+  ],
+  "alike": "An easier way and a better, harder or wiser way stand before a person.",
+  "differ": "The Bible frames it as life with God or ruin; the Katha Upanishad contrasts the good with the pleasant; Hesiod praises effort that leads to excellence; the Quran speaks of the steep ascent, which the following verses describe as freeing a slave and feeding the hungry."
+ },
+ {
+  "id": "eye-for-eye-laws",
+  "title": "An eye for an eye in three law traditions",
+  "group": "traditions",
+  "kind": "law",
+  "summary": "Laws that set a measured penalty for injury appear in ancient Babylon and in the Torah, and are later quoted and answered.",
+  "tellings": [
+   {
+    "work": "hammurabi",
+    "where": "Code of Hammurabi, laws 196-200",
+    "read": "hammurabi/hammurabi/1:196-199",
+    "verses": [
+     "hammurabi/hammurabi/1:196-199",
+     "hammurabi/hammurabi/1:200"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "Exodus 21:23-27, Leviticus 24:19-22, Matthew 5:38-39",
+    "read": "bible/exo/21:23",
+    "verses": [
+     "bible/exo/21:23-25",
+     "bible/exo/21:26-27",
+     "bible/lev/24:19-22",
+     "bible/mat/5:38-39"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Quran 5:45",
+    "read": "quran/quran/5:45",
+    "verses": [
+     "quran/quran/5:45"
+    ]
+   }
+  ],
+  "alike": "Injury is answered in kind, so that the penalty matches the harm.",
+  "differ": "Hammurabi scales the penalty by social rank; Exodus frees a servant who loses an eye or tooth and Leviticus asks one law for stranger and native; the Quran recalls the rule in the Torah and commends forgoing it as charity; Jesus teaches not to resist the evildoer.",
+  "scholars": "Hammurabi's code is older than the Bible's law collections. Scholars have long discussed the likenesses; views differ on how, if at all, one relates to the other."
+ },
+ {
+  "id": "goring-ox",
+  "title": "The ox that gores",
+  "group": "traditions",
+  "kind": "law",
+  "summary": "Both Hammurabi and Exodus have a rule about an ox that kills someone, including when its owner had been warned.",
+  "tellings": [
+   {
+    "work": "hammurabi",
+    "where": "Code of Hammurabi, laws 250-252",
+    "read": "hammurabi/hammurabi/1:250-252",
+    "verses": [
+     "hammurabi/hammurabi/1:250-252"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "Exodus 21:28-32",
+    "read": "bible/exo/21:28-31",
+    "verses": [
+     "bible/exo/21:28-31",
+     "bible/exo/21:32"
+    ]
+   }
+  ],
+  "alike": "An owner who knew the ox was dangerous and did not restrain it is held responsible.",
+  "differ": "Hammurabi sets silver payments that depend on the victim's rank and finds no case for a first goring; Exodus has the ox stoned even the first time and allows the warned owner's life to be forfeit or ransomed.",
+  "scholars": "Many scholars note how close these two cases are and see a shared legal tradition in the ancient Near East; others stress that the Bible's version has its own aims."
+ },
+ {
+  "id": "mesha",
+  "title": "King Mesha of Moab, told from two sides",
+  "group": "traditions",
+  "kind": "history",
+  "summary": "A Moabite king named Mesha and his break with Israel are recorded both on his own stone and in 2 Kings.",
+  "tellings": [
+   {
+    "work": "mesha-stele",
+    "where": "Mesha Stele, lines 1-8",
+    "read": "mesha-stele/mesha-stele/1:1-4",
+    "verses": [
+     "mesha-stele/mesha-stele/1:1-4",
+     "mesha-stele/mesha-stele/1:5-6"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "2 Kings 3:4-5 and 3:26-27",
+    "read": "bible/2ki/3:4",
+    "verses": [
+     "bible/2ki/3:4-5",
+     "bible/2ki/3:26-27"
+    ]
+   }
+  ],
+  "alike": "Both know Mesha, king of Moab, and a struggle with the house of Omri.",
+  "differ": "The stele speaks in Mesha's voice and credits his god Chemosh with victory; 2 Kings speaks from Israel's side, tells of tribute, a rebellion after Ahab's death and a siege that ends with Israel going home.",
+  "scholars": "Most scholars date the stone to the 9th century BC and treat it as an important outside witness; how its events line up with 2 Kings 3 is debated."
+ },
+ {
+  "id": "jude-enoch",
+  "title": "Jude quotes Enoch",
+  "group": "beyond",
+  "kind": "saying",
+  "summary": "The letter of Jude quotes words it attributes to Enoch, and they closely match 1 Enoch 1:9.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Jude 14-15",
+    "read": "bible/jud/1:14-15",
+    "verses": [
+     "bible/jud/1:14-15"
+    ]
+   },
+   {
+    "work": "enoch",
+    "where": "1 Enoch 1:9 (Charles)",
+    "read": "enoch/1en/1:9",
+    "verses": [
+     "enoch/1en/1:9"
+    ]
+   }
+  ],
+  "alike": "Both speak of the Lord coming with ten thousands of holy ones to judge the ungodly.",
+  "differ": "Jude applies the words to people troubling the church; 1 Enoch opens a longer book of visions. 1 Enoch is Scripture in the Ethiopian Orthodox Church but not in most others.",
+  "scholars": "Many scholars think Jude draws on 1 Enoch; Aramaic fragments of the book were found at Qumran."
+ },
+ {
+  "id": "acts-aratus",
+  "title": "\"We are also his offspring\"",
+  "group": "beyond",
+  "kind": "saying",
+  "summary": "In Athens, Paul quotes a line he says some of the Greeks' own poets said, and it matches the poet Aratus.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Acts 17:28-29",
+    "read": "bible/act/17:28",
+    "verses": [
+     "bible/act/17:28",
+     "bible/act/17:29"
+    ]
+   },
+   {
+    "work": "phaenomena",
+    "where": "Aratus, Phaenomena, opening (Mair)",
+    "read": "phaenomena/phaenomena/1:1",
+    "verses": [
+     "phaenomena/phaenomena/1:1"
+    ]
+   }
+  ],
+  "alike": "Both say that human beings are the offspring of the divine.",
+  "differ": "Aratus is praising Zeus; Acts applies the line to the God who made the world, and goes on to argue against images of gold, silver or stone.",
+  "scholars": "The quotation is widely identified with Aratus's opening; a similar line appears in other Greek writing."
+ },
+ {
+  "id": "romans-wisdom",
+  "title": "Creator seen in creation",
+  "group": "beyond",
+  "kind": "saying",
+  "summary": "Romans and the Wisdom of Solomon both say the maker can be known from what is made, and both criticise worshipping created things.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Romans 1:20-23",
+    "read": "bible/rom/1:20-23",
+    "verses": [
+     "bible/rom/1:20-23"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "Wisdom of Solomon 13:1-5 and 13:10",
+    "read": "bible/wis/13:1",
+    "verses": [
+     "bible/wis/13:1",
+     "bible/wis/13:4-5",
+     "bible/wis/13:10"
+    ]
+   }
+  ],
+  "alike": "Both argue from the beauty and power of creation to its Maker, and speak against idols.",
+  "differ": "Wisdom is gentler about those who admire nature and harsher on idol makers; Romans uses the argument to show that all people need God's mercy. Wisdom is in Catholic and Orthodox Bibles and among the Protestant Apocrypha.",
+  "scholars": "Many scholars note how close Paul's argument is to Wisdom 13-14; this is an echo they recognise, not a proven source."
+ },
+ {
+  "id": "james-sirach",
+  "title": "Quick to hear, slow to speak",
+  "group": "beyond",
+  "kind": "saying",
+  "summary": "James and Sirach both counsel listening readily and answering with care.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "James 1:19",
+    "read": "bible/jas/1:19",
+    "verses": [
+     "bible/jas/1:19"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "Sirach 5:11",
+    "read": "bible/sir/5:11",
+    "verses": [
+     "bible/sir/5:11"
+    ]
+   }
+  ],
+  "alike": "Be swift to hear before you answer.",
+  "differ": "James adds 'slow to wrath' and speaks to a church; Sirach is a collection of a sage's practical wisdom. Sirach is Scripture for Catholic and Orthodox Christians.",
+  "scholars": "Many scholars see James as close to Jewish wisdom writing, including Sirach."
+ },
+ {
+  "id": "hebrews-wisdom",
+  "title": "The brightness of God's glory",
+  "group": "beyond",
+  "kind": "saying",
+  "summary": "Hebrews describes the Son in words like those Wisdom of Solomon uses for Wisdom.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Hebrews 1:3",
+    "read": "bible/heb/1:3",
+    "verses": [
+     "bible/heb/1:3"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "Wisdom of Solomon 7:26",
+    "read": "bible/wis/7:26",
+    "verses": [
+     "bible/wis/7:26"
+    ]
+   }
+  ],
+  "alike": "Both use the image of a brightness shining from God and an image of what God is.",
+  "differ": "Wisdom describes a feminine figure, Wisdom herself; Hebrews speaks of the Son, who made purification for sins and sat down at God's right hand.",
+  "scholars": "The same uncommon Greek word for 'brightness' appears in both, and many scholars hear an echo of Wisdom here."
+ },
+ {
+  "id": "yoke-rest",
+  "title": "Take my yoke and find rest",
+  "group": "beyond",
+  "kind": "saying",
+  "summary": "Jesus' invitation to take his yoke sounds like an invitation in Sirach to take up the yoke of wisdom.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Matthew 11:28-30",
+    "read": "bible/mat/11:28-30",
+    "verses": [
+     "bible/mat/11:28-30"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "Sirach 51:23-27",
+    "read": "bible/sir/51:23",
+    "verses": [
+     "bible/sir/51:23",
+     "bible/sir/51:26-27"
+    ]
+   }
+  ],
+  "alike": "A teacher calls learners to come, take a yoke, and find rest.",
+  "differ": "Sirach invites people to the house of learning and wisdom; in Matthew Jesus invites them to himself, as one gentle and lowly in heart.",
+  "scholars": "Many scholars recognise an echo of Sirach 51; how directly it was drawn on is uncertain."
+ },
+ {
+  "id": "maccabee-hope",
+  "title": "Refusing release for a better resurrection",
+  "group": "beyond",
+  "kind": "history",
+  "summary": "Hebrews speaks of people who were tortured and would not accept release, and 2 Maccabees tells of martyrs with such a hope.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Hebrews 11:35-36",
+    "read": "bible/heb/11:35-36",
+    "verses": [
+     "bible/heb/11:35-36"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "2 Maccabees 7:9 and 7:14",
+    "read": "bible/2ma/7:9",
+    "verses": [
+     "bible/2ma/7:9",
+     "bible/2ma/7:14"
+    ]
+   }
+  ],
+  "alike": "Faithful people endure death in the hope that God will raise them.",
+  "differ": "Hebrews names no one and lists many examples of faith; 2 Maccabees tells the story of seven brothers and their mother. 2 Maccabees is Scripture for Catholic and Orthodox Christians.",
+  "scholars": "Many scholars think Hebrews has these Maccabean martyrs in mind."
+ },
+ {
+  "id": "forgive-to-be-forgiven",
+  "title": "Forgive, and be forgiven",
+  "group": "beyond",
+  "kind": "saying",
+  "summary": "Sirach and Matthew both link forgiving others with being forgiven.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Matthew 6:14",
+    "read": "bible/mat/6:14",
+    "verses": [
+     "bible/mat/6:14"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "Sirach 28:2-3",
+    "read": "bible/sir/28:2-3",
+    "verses": [
+     "bible/sir/28:2-3"
+    ]
+   }
+  ],
+  "alike": "Forgive your neighbour, and you may ask forgiveness for yourself.",
+  "differ": "Matthew speaks of the heavenly Father forgiving those who forgive; Sirach links forgiveness to the prayer for pardon and to not holding hatred."
+ },
+ {
+  "id": "thomas-sower",
+  "title": "The sower",
+  "group": "thomas",
+  "kind": "saying",
+  "summary": "A sower scatters seed, and only some of it finds good soil.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Matthew 13:3-8, Mark 4:3-8, Luke 8:5-8",
+    "read": "bible/mat/13:3-6",
+    "verses": [
+     "bible/mat/13:3-6",
+     "bible/mat/13:7-8",
+     "bible/mrk/4:8",
+     "bible/luk/8:5-8"
+    ]
+   },
+   {
+    "work": "thomas",
+    "where": "Gospel of Thomas, saying 9",
+    "read": "thomas/gth/1:9",
+    "verses": [
+     "thomas/gth/1:9"
+    ]
+   }
+  ],
+  "alike": "The same four kinds of ground: path, rock, thorns and good soil.",
+  "differ": "Thomas gives no explanation, while the Gospels go on to interpret it; Thomas has sixty and a hundred and twenty where Matthew and Mark count thirty, sixty and a hundred.",
+  "scholars": "The Gospel of Thomas is not part of any church's Bible. Scholars disagree whether it draws on the New Testament Gospels, keeps independent memories, or both."
+ },
+ {
+  "id": "thomas-mustard",
+  "title": "The mustard seed",
+  "group": "thomas",
+  "kind": "saying",
+  "summary": "The smallest seed grows large enough to shelter birds.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Matthew 13:31-32, Mark 4:30-32, Luke 13:18-19",
+    "read": "bible/mat/13:31-32",
+    "verses": [
+     "bible/mat/13:31-32",
+     "bible/mrk/4:30-32",
+     "bible/luk/13:18-19"
+    ]
+   },
+   {
+    "work": "thomas",
+    "where": "Gospel of Thomas, saying 20",
+    "read": "thomas/gth/1:20",
+    "verses": [
+     "thomas/gth/1:20"
+    ]
+   }
+  ],
+  "alike": "The kingdom is compared to a mustard seed that becomes a shelter.",
+  "differ": "In Thomas the disciples ask the question, and the seed falls on tilled soil; the Gospels speak of a man sowing it.",
+  "scholars": "The Gospel of Thomas is not part of any church's Bible. Scholars disagree whether it draws on the New Testament Gospels, keeps independent memories, or both."
+ },
+ {
+  "id": "thomas-lamp",
+  "title": "A lamp on a stand",
+  "group": "thomas",
+  "kind": "saying",
+  "summary": "A lamp is meant to be seen, not hidden.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Matthew 5:15, Mark 4:21, Luke 11:33",
+    "read": "bible/mat/5:15",
+    "verses": [
+     "bible/mat/5:15",
+     "bible/mrk/4:21",
+     "bible/luk/11:33"
+    ]
+   },
+   {
+    "work": "thomas",
+    "where": "Gospel of Thomas, saying 33",
+    "read": "thomas/gth/1:33",
+    "verses": [
+     "thomas/gth/1:33"
+    ]
+   }
+  ],
+  "alike": "No one lights a lamp to put it out of sight.",
+  "differ": "Thomas joins it to a call to proclaim from the rooftops what one hears.",
+  "scholars": "The Gospel of Thomas is not part of any church's Bible. Scholars disagree whether it draws on the New Testament Gospels, keeps independent memories, or both."
+ },
+ {
+  "id": "thomas-log",
+  "title": "The speck and the beam",
+  "group": "thomas",
+  "kind": "saying",
+  "summary": "Look first at your own fault before correcting another's.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Matthew 7:3-5, Luke 6:41-42",
+    "read": "bible/mat/7:3-5",
+    "verses": [
+     "bible/mat/7:3-5",
+     "bible/luk/6:41-42"
+    ]
+   },
+   {
+    "work": "thomas",
+    "where": "Gospel of Thomas, saying 26",
+    "read": "thomas/gth/1:26",
+    "verses": [
+     "thomas/gth/1:26"
+    ]
+   }
+  ],
+  "alike": "Remove the beam from your own eye, then you can see to help your brother.",
+  "differ": "Matthew and Luke add the word 'hypocrite' and open with a question; Thomas states it directly.",
+  "scholars": "The Gospel of Thomas is not part of any church's Bible. Scholars disagree whether it draws on the New Testament Gospels, keeps independent memories, or both."
+ },
+ {
+  "id": "thomas-prophet",
+  "title": "A prophet at home",
+  "group": "thomas",
+  "kind": "saying",
+  "summary": "A prophet is not welcomed where people know him.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Matthew 13:57, Mark 6:4, Luke 4:24, John 4:44",
+    "read": "bible/mat/13:57",
+    "verses": [
+     "bible/mat/13:57",
+     "bible/mrk/6:4",
+     "bible/luk/4:24",
+     "bible/jhn/4:44"
+    ]
+   },
+   {
+    "work": "thomas",
+    "where": "Gospel of Thomas, saying 31",
+    "read": "thomas/gth/1:31",
+    "verses": [
+     "thomas/gth/1:31"
+    ]
+   }
+  ],
+  "alike": "A prophet is least honoured in his own home place.",
+  "differ": "Thomas adds that no doctor heals those who know them.",
+  "scholars": "The Gospel of Thomas is not part of any church's Bible. Scholars disagree whether it draws on the New Testament Gospels, keeps independent memories, or both."
+ },
+ {
+  "id": "thomas-harvest",
+  "title": "Few workers for the harvest",
+  "group": "thomas",
+  "kind": "saying",
+  "summary": "The harvest is plentiful but the workers are few.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Matthew 9:37-38, Luke 10:2",
+    "read": "bible/mat/9:37-38",
+    "verses": [
+     "bible/mat/9:37-38",
+     "bible/luk/10:2"
+    ]
+   },
+   {
+    "work": "thomas",
+    "where": "Gospel of Thomas, saying 73",
+    "read": "thomas/gth/1:73",
+    "verses": [
+     "thomas/gth/1:73"
+    ]
+   }
+  ],
+  "alike": "Jesus asks his listeners to pray for more workers.",
+  "differ": "The wording is very close; the Gospels place it at the sending out of disciples, while Thomas gives it alone.",
+  "scholars": "The Gospel of Thomas is not part of any church's Bible. Scholars disagree whether it draws on the New Testament Gospels, keeps independent memories, or both."
+ },
+ {
+  "id": "thomas-pearl",
+  "title": "The pearl of great price",
+  "group": "thomas",
+  "kind": "saying",
+  "summary": "A merchant gives up everything for one pearl.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Matthew 13:45-46",
+    "read": "bible/mat/13:45-46",
+    "verses": [
+     "bible/mat/13:45-46"
+    ]
+   },
+   {
+    "work": "thomas",
+    "where": "Gospel of Thomas, saying 76",
+    "read": "thomas/gth/1:76",
+    "verses": [
+     "thomas/gth/1:76"
+    ]
+   }
+  ],
+  "alike": "A merchant finds a single pearl and trades what he has for it.",
+  "differ": "Thomas adds an application: seek the treasure that does not perish, which no moths or worms destroy.",
+  "scholars": "The Gospel of Thomas is not part of any church's Bible. Scholars disagree whether it draws on the New Testament Gospels, keeps independent memories, or both."
+ },
+ {
+  "id": "thomas-leaven",
+  "title": "The leaven",
+  "group": "thomas",
+  "kind": "saying",
+  "summary": "A little yeast hidden in flour works through the whole.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Matthew 13:33, Luke 13:20-21",
+    "read": "bible/mat/13:33",
+    "verses": [
+     "bible/mat/13:33",
+     "bible/luk/13:20-21"
+    ]
+   },
+   {
+    "work": "thomas",
+    "where": "Gospel of Thomas, saying 96",
+    "read": "thomas/gth/1:96",
+    "verses": [
+     "thomas/gth/1:96"
+    ]
+   }
+  ],
+  "alike": "A woman hides yeast in flour and it spreads.",
+  "differ": "Thomas speaks of large loaves and the Father's kingdom; Matthew and Luke speak of three measures of meal, all leavened.",
+  "scholars": "The Gospel of Thomas is not part of any church's Bible. Scholars disagree whether it draws on the New Testament Gospels, keeps independent memories, or both."
+ },
+ {
+  "id": "thomas-sheep",
+  "title": "The lost sheep",
+  "group": "thomas",
+  "kind": "saying",
+  "summary": "A shepherd leaves ninety-nine to find the one that strayed.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Matthew 18:12-13, Luke 15:4-7",
+    "read": "bible/mat/18:12-13",
+    "verses": [
+     "bible/mat/18:12-13",
+     "bible/luk/15:4-7"
+    ]
+   },
+   {
+    "work": "thomas",
+    "where": "Gospel of Thomas, saying 107",
+    "read": "thomas/gth/1:107",
+    "verses": [
+     "thomas/gth/1:107"
+    ]
+   }
+  ],
+  "alike": "The one who was lost is sought and brings joy.",
+  "differ": "In Thomas the strayed sheep is the largest, and the shepherd says he loves it more than the others; Luke tells of joy in heaven over a sinner who repents.",
+  "scholars": "The Gospel of Thomas is not part of any church's Bible. Scholars disagree whether it draws on the New Testament Gospels, keeps independent memories, or both."
+ },
+ {
+  "id": "thomas-rich-fool",
+  "title": "The rich man who died that night",
+  "group": "thomas",
+  "kind": "saying",
+  "summary": "A man plans for his wealth and dies that same night.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Luke 12:16-21",
+    "read": "bible/luk/12:16-19",
+    "verses": [
+     "bible/luk/12:16-19",
+     "bible/luk/12:20-21"
+    ]
+   },
+   {
+    "work": "thomas",
+    "where": "Gospel of Thomas, saying 63",
+    "read": "thomas/gth/1:63",
+    "verses": [
+     "thomas/gth/1:63"
+    ]
+   }
+  ],
+  "alike": "Plans to secure life with riches are cut off suddenly.",
+  "differ": "Luke has God speak to the man and ends with being 'rich toward God'; Thomas ends with a call to listen.",
+  "scholars": "The Gospel of Thomas is not part of any church's Bible. Scholars disagree whether it draws on the New Testament Gospels, keeps independent memories, or both."
+ },
+ {
+  "id": "thomas-tenants",
+  "title": "The wicked tenants",
+  "group": "thomas",
+  "kind": "saying",
+  "summary": "Tenants of a vineyard mistreat the servants and kill the owner's son.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Matthew 21:33-39, Mark 12:1-8",
+    "read": "bible/mat/21:33-36",
+    "verses": [
+     "bible/mat/21:33-36",
+     "bible/mat/21:37-39",
+     "bible/mrk/12:1",
+     "bible/mrk/12:6-8"
+    ]
+   },
+   {
+    "work": "thomas",
+    "where": "Gospel of Thomas, saying 65",
+    "read": "thomas/gth/1:65",
+    "verses": [
+     "thomas/gth/1:65"
+    ]
+   }
+  ],
+  "alike": "An owner sends servants and then his son, and the tenants kill the son.",
+  "differ": "Thomas's version is shorter and leaves out the hedge and tower details; the saying about the rejected cornerstone follows as saying 66.",
+  "scholars": "The Gospel of Thomas is not part of any church's Bible. Scholars disagree whether it draws on the New Testament Gospels, keeps independent memories, or both."
+ },
+ {
+  "id": "thomas-caesar",
+  "title": "Render to Caesar",
+  "group": "thomas",
+  "kind": "saying",
+  "summary": "Jesus is asked about paying Caesar and answers with a saying about what belongs to whom.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Matthew 22:21, Mark 12:17",
+    "read": "bible/mat/22:21",
+    "verses": [
+     "bible/mat/22:21",
+     "bible/mrk/12:17"
+    ]
+   },
+   {
+    "work": "thomas",
+    "where": "Gospel of Thomas, saying 100",
+    "read": "thomas/gth/1:100",
+    "verses": [
+     "thomas/gth/1:100"
+    ]
+   }
+  ],
+  "alike": "Give Caesar what is Caesar's and God what is God's.",
+  "differ": "Thomas has a gold coin and adds 'give to me what belongs to me'.",
+  "scholars": "The Gospel of Thomas is not part of any church's Bible. Scholars disagree whether it draws on the New Testament Gospels, keeps independent memories, or both."
+ },
+ {
+  "id": "psalm-18-samuel",
+  "title": "David's song of deliverance, twice",
+  "group": "repeats",
+  "kind": "saying",
+  "summary": "Psalm 18 and 2 Samuel 22 give nearly the same song.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Psalm 18:1-2 and 18:6",
+    "read": "bible/psa/18:1-2",
+    "verses": [
+     "bible/psa/18:1-2",
+     "bible/psa/18:6"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "2 Samuel 22:1-3 and 22:7",
+    "read": "bible/2sa/22:1-3",
+    "verses": [
+     "bible/2sa/22:1-3",
+     "bible/2sa/22:7"
+    ]
+   }
+  ],
+  "alike": "Both praise the LORD as rock and fortress and tell of crying out in distress.",
+  "differ": "Psalm 18 begins with 'I will love thee, O LORD' and carries a title for the chief Musician; 2 Samuel sets the song within the story of David's life, and small wording differs."
+ },
+ {
+  "id": "psalm-14-53",
+  "title": "One psalm, given twice",
+  "group": "repeats",
+  "kind": "saying",
+  "summary": "Psalms 14 and 53 are largely the same.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Psalm 14",
+    "read": "bible/psa/14:1-3",
+    "verses": [
+     "bible/psa/14:1-3",
+     "bible/psa/14:5-6"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "Psalm 53",
+    "read": "bible/psa/53:1-3",
+    "verses": [
+     "bible/psa/53:1-3",
+     "bible/psa/53:5"
+    ]
+   }
+  ],
+  "alike": "Both say the fool denies God and that none does good.",
+  "differ": "Psalm 14 often says 'the LORD' where Psalm 53 says 'God', and their later verses differ: Psalm 53 speaks of scattered bones of the enemy."
+ },
+ {
+  "id": "isaiah-micah",
+  "title": "Swords into plowshares",
+  "group": "repeats",
+  "kind": "saying",
+  "summary": "Isaiah and Micah give almost the same vision of nations coming to God's mountain and ending war.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Isaiah 2:2-4",
+    "read": "bible/isa/2:2-4",
+    "verses": [
+     "bible/isa/2:2-4"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "Micah 4:1-4",
+    "read": "bible/mic/4:1-3",
+    "verses": [
+     "bible/mic/4:1-3",
+     "bible/mic/4:4"
+    ]
+   }
+  ],
+  "alike": "Nations will stream to the mountain of the LORD and learn war no more.",
+  "differ": "Micah adds that everyone will sit under their own vine and fig tree with none to make them afraid.",
+  "scholars": "Scholars have long debated whether one prophet drew on the other or both drew on a shared older oracle."
+ },
+ {
+  "id": "hezekiah-twice",
+  "title": "Sennacherib and Hezekiah, told twice",
+  "group": "repeats",
+  "kind": "history",
+  "summary": "2 Kings 18-20 and Isaiah 36-39 tell of the Assyrian threat and Hezekiah's sickness in largely the same words.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "2 Kings 18:13, 19:15-16, 19:35, 20:1",
+    "read": "bible/2ki/18:13",
+    "verses": [
+     "bible/2ki/18:13",
+     "bible/2ki/19:15-16",
+     "bible/2ki/19:35",
+     "bible/2ki/20:1"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "Isaiah 36:1, 37:15-17, 37:36, 38:1",
+    "read": "bible/isa/36:1",
+    "verses": [
+     "bible/isa/36:1",
+     "bible/isa/37:15-17",
+     "bible/isa/37:36",
+     "bible/isa/38:1"
+    ]
+   }
+  ],
+  "alike": "The same king, invasion, prayer, deliverance and illness.",
+  "differ": "2 Kings tells that Hezekiah first paid tribute (18:14-16), which Isaiah leaves out; Isaiah adds Hezekiah's poem of thanks after he recovers (38:9-20).",
+  "scholars": "Scholars discuss which book borrowed from which, or whether both used an earlier account."
+ },
+ {
+  "id": "fall-of-jerusalem-twice",
+  "title": "The fall of Jerusalem, told twice",
+  "group": "repeats",
+  "kind": "history",
+  "summary": "2 Kings 25 and Jeremiah 52 tell how Babylon took Jerusalem and burned the Temple.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "2 Kings 25:1 and 25:8-9",
+    "read": "bible/2ki/25:1",
+    "verses": [
+     "bible/2ki/25:1",
+     "bible/2ki/25:8-9"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "Jeremiah 52:4 and 52:12-13",
+    "read": "bible/jer/52:4",
+    "verses": [
+     "bible/jer/52:4",
+     "bible/jer/52:12-13"
+    ]
+   }
+  ],
+  "alike": "The same siege, the same captain of the guard and the burning of the house of the LORD.",
+  "differ": "2 Kings dates the burning to the seventh day of the fifth month and Jeremiah to the tenth."
+ },
+ {
+  "id": "psalm-108",
+  "title": "Psalm 108 and two other psalms",
+  "group": "repeats",
+  "kind": "saying",
+  "summary": "Psalm 108 joins lines from Psalm 57 and Psalm 60.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Psalm 108:1-7",
+    "read": "bible/psa/108:1-2",
+    "verses": [
+     "bible/psa/108:1-2",
+     "bible/psa/108:6-7"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "Psalm 57:7-8 and Psalm 60:5-6",
+    "read": "bible/psa/57:7-8",
+    "verses": [
+     "bible/psa/57:7-8",
+     "bible/psa/60:5-6"
+    ]
+   }
+  ],
+  "alike": "The praise of Psalm 57:7-11 and the plea of Psalm 60:5-12 appear again, nearly word for word.",
+  "differ": "Psalm 108 puts them together as one song, with small changes in wording."
+ },
+ {
+  "id": "chronicles-song",
+  "title": "The song at the ark and three psalms",
+  "group": "repeats",
+  "kind": "saying",
+  "summary": "David's thanksgiving in 1 Chronicles 16 has lines that also stand in Psalms 105, 96 and 106.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "1 Chronicles 16:8, 16:23, 16:34",
+    "read": "bible/1ch/16:8",
+    "verses": [
+     "bible/1ch/16:8",
+     "bible/1ch/16:23",
+     "bible/1ch/16:34"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "Psalms 105:1, 96:2, 106:1",
+    "read": "bible/psa/105:1",
+    "verses": [
+     "bible/psa/105:1",
+     "bible/psa/96:2",
+     "bible/psa/106:1"
+    ]
+   }
+  ],
+  "alike": "The same calls to give thanks and to sing to the LORD.",
+  "differ": "Chronicles joins parts of three psalms into one song for bringing up the ark, with small changes; Psalm 106 goes on into a long confession.",
+  "scholars": "Many scholars think the Chronicler drew on these psalms; others see a shared source of temple songs."
+ },
+ {
+  "id": "ten-commandments",
+  "title": "The Ten Commandments, twice",
+  "group": "repeats",
+  "kind": "law",
+  "summary": "The Ten Commandments are given in Exodus 20 and repeated by Moses in Deuteronomy 5.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Exodus 20:8-15",
+    "read": "bible/exo/20:8",
+    "verses": [
+     "bible/exo/20:8",
+     "bible/exo/20:11",
+     "bible/exo/20:12-15"
+    ]
+   },
+   {
+    "work": "bible",
+    "where": "Deuteronomy 5:12-19",
+    "read": "bible/deu/5:12",
+    "verses": [
+     "bible/deu/5:12",
+     "bible/deu/5:15",
+     "bible/deu/5:16-19"
+    ]
+   }
+  ],
+  "alike": "The same commands, including to honour parents and not to kill or steal.",
+  "differ": "Exodus grounds the sabbath in God's resting after creation; Deuteronomy grounds it in Israel's deliverance from slavery in Egypt."
+ }
+]

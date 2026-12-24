@@ -1,0 +1,137 @@
+{
+  "$comment": "Kindred words across traditions (Word journeys V2, docs/word-journeys-v2.md). Hand-written source: scripts/build-word-motifs.mts checks every verse against the texts on disk (the word's letters must be in the original verse; a Hebrew or Greek word must be tagged with its Strong's number in that KJV verse) and writes public/word-journeys/motifs.json with the verse texts. 'gloss', 'own' and 'compare' are short notes written with AI help, labelled as such on the page. A 'related' compare note is only for links by origin that standard dictionaries state; everything else is said to be unrelated by origin. 'lxx' asks the build to count, in our Greek Septuagint, how often the same verse has a word of the given Greek family (word starts, accents removed).",
+  "motifs": [
+    {
+      "id": "mercy",
+      "title": "Mercy and compassion",
+      "line": "How the scriptures name the kindness that stoops to someone in need.",
+      "entries": [
+        { "trad": "Hebrew Bible", "article": "tradition-judaism", "lang": "he", "word": "חֶסֶד", "translit": "chesed", "strong": "H2617", "gloss": "loyal, steadfast love; kindness that keeps faith", "own": "Often paired with God's covenant: love that keeps its promises.", "verses": [["bible", "psa", 136, "1"], ["bible", "hos", 6, "6"]] },
+        { "trad": "Hebrew Bible", "article": "tradition-judaism", "lang": "he", "word": "רַחַם · רַחֲמִים", "translit": "racham · rachamim", "strong": "H7356", "gloss": "compassion, tender mercies; womb", "own": "In the plural, rachamim, it means compassion; the same root gives rechem (womb).", "verses": [["bible", "psa", 103, "4"], ["bible", "isa", 54, "7"]] },
+        { "trad": "New Testament", "article": "tradition-christianity", "lang": "grc", "word": "ἔλεος", "translit": "eleos", "strong": "G1656", "gloss": "mercy, pity shown in action", "own": "Jesus quotes Hosea 6:6 with it: \"I will have mercy, and not sacrifice.\"", "verses": [["bible", "mat", 9, "13"], ["bible", "luk", 1, "50"]] },
+        { "trad": "Qur'an", "article": "tradition-islam", "lang": "ar", "word": "رَحْمَة", "translit": "raḥma", "match": "رحم", "gloss": "mercy, compassion", "own": "From the root r-ḥ-m, which also gives the names al-Raḥmān and al-Raḥīm in the basmala that opens every sura but one (Sura 9).", "verses": [["quran", "quran", 21, "107", "tanzil", "pickthall"], ["quran", "quran", 7, "156", "tanzil", "pickthall"]] },
+        { "trad": "Bhagavad Gita", "article": "tradition-hinduism", "lang": "sa", "word": "करुण · दया", "translit": "karuṇa · dayā", "match": "करुण|दया", "gloss": "compassionate (karuṇa, from karuṇā, compassion); compassion, kindness (dayā)", "own": "Named among the marks of the devotee dear to Krishna (12:13) and of a godlike nature (16:2).", "verses": [["gita", "gita", 12, "13", "sanskrit", "besant"], ["gita", "gita", 16, "2", "sanskrit", "besant"]] },
+        { "trad": "Guru Granth Sahib", "article": "tradition-sikhism", "lang": "pa", "word": "ਦਇਆ", "translit": "daiā", "match": "ਦਇਆ", "gloss": "compassion, mercy", "own": "In the Japji, dharma itself is \"the son of compassion.\"", "verses": [["ggs", "opening-banis-japji-so-dar-sohila", 3, "44", "ggs-gurmukhi", "khalsa"], ["ggs", "opening-banis-japji-so-dar-sohila", 6, "41", "ggs-gurmukhi", "khalsa"]] }
+      ],
+      "compare": [
+        { "kind": "related", "text": "Hebrew racham (rachamim) and Arabic raḥma come from the same Semitic root, r-ḥ-m. In both languages the root also gives the word for womb (Hebrew rechem, Arabic raḥim)." },
+        { "kind": "related", "text": "Punjabi daiā comes from Sanskrit dayā, the word in Gita 16:2." },
+        { "kind": "translation", "text": "Hebrew chesed and Greek eleos are not related by origin. Eleos is the word the Greek translators of the Septuagint most often chose for chesed, and Matthew 9:13 quotes Hosea 6:6, where the Hebrew has chesed, with eleos." }
+      ],
+      "lxx": [{ "strong": "H2617", "keys": ["H2617A"], "sense": "kindness", "stems": ["ελε"], "not": ["ελευ", "ελεγ", "ελεαζ", "ελεφ", "ελελ"], "greek": "ἔλεος (eleos)" }]
+    },
+    {
+      "id": "love",
+      "title": "Love",
+      "line": "Love between people, and love between God and people, in seven traditions' own words.",
+      "entries": [
+        { "trad": "Hebrew Bible", "article": "tradition-judaism", "lang": "he", "word": "אַהֲבָה", "translit": "ahavah", "strong": "H0160", "gloss": "love, of every kind", "own": "Used of a lover, a friend, and of God's love for his people.", "verses": [["bible", "sng", 8, "7"], ["bible", "jer", 31, "3"]] },
+        { "trad": "New Testament", "article": "tradition-christianity", "lang": "grc", "word": "ἀγάπη", "translit": "agapē", "strong": "G0026", "gloss": "love, goodwill", "own": "The letters build on it: \"God is love\" (1 John 4:8).", "verses": [["bible", "1co", 13, "13"], ["bible", "1jn", 4, "8"]] },
+        { "trad": "Qur'an", "article": "tradition-islam", "lang": "ar", "word": "يُحِبُّ", "translit": "yuḥibbu", "match": "حب", "gloss": "he loves (the verb of the root ḥ-b-b; the noun is ḥubb, love)", "own": "These verses use the verb. The Qur'an also names God al-Wadūd, the Loving (85:14), from a different root.", "verses": [["quran", "quran", 3, "31", "tanzil", "pickthall"], ["quran", "quran", 2, "195", "tanzil", "pickthall"]] },
+        { "trad": "Bhagavad Gita", "article": "tradition-hinduism", "lang": "sa", "word": "प्रिय · भक्त", "translit": "priya · bhakta", "match": "प्रिय", "gloss": "dear, beloved; devotee", "own": "Krishna calls his devotee (bhakta) dear to him (priya); bhakti, devotion, is the Gita's path of love.", "verses": [["gita", "gita", 12, "14", "sanskrit", "besant"], ["gita", "gita", 12, "20", "sanskrit", "besant"]] },
+        { "trad": "Dhammapada", "article": "tradition-buddhism", "lang": "pi", "word": "mettā", "translit": "mettā", "match": "mettā", "gloss": "loving-kindness, friendliness", "own": "The first of the four \"divine abidings\" (brahmavihāra) of Buddhist practice, with compassion (karuṇā).", "verses": [["dhammapada", "dhp", 25, "368", "pli", "sujato"]] },
+        { "trad": "Analects", "article": "tradition-confucianism", "lang": "zh", "word": "愛 · 仁", "translit": "ài · rén", "match": "愛", "gloss": "love; humaneness, goodness", "own": "Asked about rén, the central virtue, Confucius answers: \"Love people\" (愛人, 12:22).", "verses": [["analects", "analects", 1, "6", "analects-zh", "legge-an"], ["analects", "analects", 12, "22", "analects-zh", "legge-an", "樊遲問仁。子曰、愛人。", "1. Fan Ch'ih asked about benevolence. The Master said, 'It is to love all men.'"]] },
+        { "trad": "Guru Granth Sahib", "article": "tradition-sikhism", "lang": "pa", "word": "ਪ੍ਰੇਮ", "translit": "prem", "match": "ਪ੍ਰੇਮ", "gloss": "love", "own": "Guru Nanak's salok on \"this game of love\": its next line asks you to come with your head on your palm.", "verses": [["ggs", "closing-saloks-and-raagmala", 3, "3", "ggs-gurmukhi", "khalsa"], ["ggs", "closing-saloks-and-raagmala", 13, "17", "ggs-gurmukhi", "khalsa"]] }
+      ],
+      "compare": [
+        { "kind": "related", "text": "Pali mettā is the Sanskrit maitrī, from mitra, friend. Gita 12:13 (under Mercy) uses the same family, maitraḥ, \"friendly\", beside karuṇa, \"compassionate\": the two words the Buddhist tradition pairs as mettā and karuṇā." },
+        { "kind": "related", "text": "Punjabi prem comes from Sanskrit preman, love." },
+        { "kind": "translation", "text": "Hebrew ahavah and Greek agapē are not related by origin; agapē is the usual Septuagint word for ahavah." }
+      ],
+      "lxx": [{ "strong": "H0160", "stems": ["αγαπ"], "greek": "ἀγάπη (agapē)" }]
+    },
+    {
+      "id": "peace",
+      "title": "Peace",
+      "line": "Peace as a greeting, a gift, and a state of the heart.",
+      "entries": [
+        { "trad": "Hebrew Bible", "article": "tradition-judaism", "lang": "he", "word": "שָׁלוֹם", "translit": "shalom", "strong": "H7965", "gloss": "peace, wholeness, well-being", "own": "Also the everyday greeting, and a word for being whole and safe.", "verses": [["bible", "num", 6, "26"], ["bible", "isa", 9, "6"]] },
+        { "trad": "New Testament", "article": "tradition-christianity", "lang": "grc", "word": "εἰρήνη", "translit": "eirēnē", "strong": "G1515", "gloss": "peace", "own": "The letters open with \"grace and peace\"; Jesus leaves his peace to his friends.", "verses": [["bible", "jhn", 14, "27"], ["bible", "luk", 2, "14"]] },
+        { "trad": "Qur'an", "article": "tradition-islam", "lang": "ar", "word": "سَلَام", "translit": "salām", "match": "سلم", "gloss": "peace, safety; the greeting of peace", "own": "The greeting of paradise (36:58), and one of the names of God, al-Salām (59:23).", "verses": [["quran", "quran", 97, "5", "tanzil", "pickthall"], ["quran", "quran", 36, "58", "tanzil", "pickthall"]] },
+        { "trad": "Bhagavad Gita", "article": "tradition-hinduism", "lang": "sa", "word": "शान्ति", "translit": "śānti", "match": "शान्ति", "gloss": "peace, calm, stillness", "own": "The peace of one who lets desires flow in like rivers into the sea and stays unmoved.", "verses": [["gita", "gita", 2, "70", "sanskrit", "besant"], ["gita", "gita", 2, "71", "sanskrit", "besant"]] },
+        { "trad": "Dhammapada", "article": "tradition-buddhism", "lang": "pi", "word": "santi", "translit": "santi", "match": "santiparaṁ", "gloss": "peace, calm", "own": "\"No bliss beyond peace.\"", "verses": [["dhammapada", "dhp", 15, "202", "pli", "sujato"]] },
+        { "trad": "Guru Granth Sahib", "article": "tradition-sikhism", "lang": "pa", "word": "ਸਾਂਤਿ", "translit": "sānti", "match": "ਸਾਂਤਿ", "gloss": "peace, tranquility", "own": "Found through the Guru's word and the Name.", "verses": [["ggs", "closing-saloks-and-raagmala", 7, "8", "ggs-gurmukhi", "khalsa"], ["ggs", "raag-aasaa", 15, "12", "ggs-gurmukhi", "khalsa"]] }
+      ],
+      "compare": [
+        { "kind": "related", "text": "Hebrew shalom and Arabic salām come from the same Semitic root, š-l-m. The words islām and muslim come from that root too." },
+        { "kind": "related", "text": "Sanskrit śānti, Pali santi and Punjabi sānti are one word family." },
+        { "kind": "translation", "text": "Greek eirēnē is not related to shalom by origin; it is the Septuagint's usual word for it." }
+      ],
+      "lxx": [{ "strong": "H7965", "stems": ["ειρην"], "greek": "εἰρήνη (eirēnē)" }]
+    },
+    {
+      "id": "spirit",
+      "title": "Spirit and breath",
+      "line": "In several languages one word means wind, breath and spirit at once.",
+      "entries": [
+        { "trad": "Hebrew Bible", "article": "tradition-judaism", "lang": "he", "word": "רוּחַ", "translit": "ruach", "strong": "H7307", "gloss": "wind, breath, spirit", "own": "Over the waters at creation; the breath that comes from the four winds in Ezekiel's valley of bones.", "verses": [["bible", "gen", 1, "2"], ["bible", "ezk", 37, "9"]] },
+        { "trad": "New Testament", "article": "tradition-christianity", "lang": "grc", "word": "πνεῦμα", "translit": "pneuma", "strong": "G4151", "gloss": "wind, breath, spirit", "own": "John 3:8 uses it for both the wind and the Spirit in one verse.", "verses": [["bible", "jhn", 3, "8"], ["bible", "jhn", 4, "24"]] },
+        { "trad": "Qur'an", "article": "tradition-islam", "lang": "ar", "word": "رُوح", "translit": "rūḥ", "match": "روح", "gloss": "spirit, soul", "own": "\"The Spirit is by command of my Lord\" (17:85); God breathes his spirit into Adam (15:29).", "verses": [["quran", "quran", 17, "85", "tanzil", "pickthall"], ["quran", "quran", 15, "29", "tanzil", "pickthall"]] },
+        { "trad": "Bhagavad Gita", "article": "tradition-hinduism", "lang": "sa", "word": "प्राण", "translit": "prāṇa", "match": "प्राण", "gloss": "breath, life-breath", "own": "The breath offered as a sacrifice in the discipline of breathing (prāṇāyāma).", "verses": [["gita", "gita", 4, "29", "sanskrit", "besant"]] },
+        { "trad": "Tao Te Ching", "article": "tradition-taoism", "lang": "zh", "word": "氣", "translit": "qì", "match": "氣", "gloss": "breath, vapour, vital energy", "own": "All things are brought into harmony by qì (42); the sage makes the breath soft as an infant's (10).", "verses": [["tao-te-ching", "ttc", 42, "1", "ttc-zh", "legge-ttc", "道生一，一生二，二生三，三生萬物。萬物負陰而抱陽，沖氣以為和。", null], ["tao-te-ching", "ttc", 10, "1", "ttc-zh", "legge-ttc", "載營魄抱一，能無離乎﹖專氣致柔，能嬰兒乎﹖滌除玄覽，能無疵乎﹖", null]] }
+      ],
+      "compare": [
+        { "kind": "related", "text": "Hebrew ruach and Arabic rūḥ come from the same Semitic root, r-w-ḥ; Arabic rīḥ, wind, comes from it too." },
+        { "kind": "related", "text": "Greek pneuma comes from pneō, to breathe or blow." },
+        { "kind": "unrelated", "text": "Sanskrit prāṇa and Chinese qì are not related by origin to each other or to the Semitic and Greek words. What they share is the picture: breath as the sign of life." },
+        { "kind": "translation", "text": "Pneuma is the Septuagint's usual word for ruach." }
+      ],
+      "lxx": [{ "strong": "H7307", "stems": ["πνευ"], "greek": "πνεῦμα (pneuma)" }]
+    },
+    {
+      "id": "word",
+      "title": "Word",
+      "line": "The word that creates, reveals, or is spoken by God.",
+      "entries": [
+        { "trad": "Hebrew Bible", "article": "tradition-judaism", "lang": "he", "word": "דָּבָר", "translit": "davar", "strong": "H1697", "gloss": "word, speech; also matter, thing", "own": "\"The word of the LORD came\" opens many prophets' books.", "verses": [["bible", "psa", 119, "105"], ["bible", "isa", 40, "8"]] },
+        { "trad": "New Testament", "article": "tradition-christianity", "lang": "grc", "word": "λόγος", "translit": "logos", "strong": "G3056", "gloss": "word, account, reason", "own": "John's Gospel opens with the Logos who was with God and was God.", "verses": [["bible", "jhn", 1, "1"], ["bible", "jhn", 1, "14"]] },
+        { "trad": "Qur'an", "article": "tradition-islam", "lang": "ar", "word": "كَلِمَة", "translit": "kalima", "match": "كلم", "gloss": "word", "own": "The Qur'an calls Jesus \"a word from him\" (3:45) and \"His word which He conveyed unto Mary\" (4:171).", "verses": [["quran", "quran", 3, "45", "tanzil", "pickthall"], ["quran", "quran", 4, "171", "tanzil", "pickthall"]] },
+        { "trad": "Bhagavad Gita", "article": "tradition-hinduism", "lang": "sa", "word": "ओम् · अक्षर", "translit": "om · akṣara", "match": "ओम", "gloss": "the sacred syllable; syllable, imperishable", "own": "Om, \"the one syllable,\" is called brahman itself (8:13).", "verses": [["gita", "gita", 8, "13", "sanskrit", "besant"]] },
+        { "trad": "Guru Granth Sahib", "article": "tradition-sikhism", "lang": "pa", "word": "ਸਬਦੁ", "translit": "shabad", "match": "ਸਬਦ", "gloss": "word, divine word; a hymn", "own": "The Guru's word; each hymn of the Guru Granth Sahib is a shabad.", "verses": [["ggs", "opening-banis-japji-so-dar-sohila", 8, "29", "ggs-gurmukhi", "khalsa"], ["ggs", "closing-saloks-and-raagmala", 9, "9", "ggs-gurmukhi", "khalsa"]] }
+      ],
+      "compare": [
+        { "kind": "related", "text": "Punjabi shabad comes from Sanskrit śabda, sound or word." },
+        { "kind": "unrelated", "text": "Davar, logos and kalima are not related by origin. When they meet, it is through translation and through how each tradition reads its own text, not through a shared root." },
+        { "kind": "translation", "text": "The Septuagint renders davar mostly with logos or rhēma." }
+      ],
+      "lxx": [{ "strong": "H1697", "stems": ["λογ", "hρημα", "ρημα"], "not": ["λογιζ", "λογισ", "λογχ"], "greek": "λόγος (logos) or ῥῆμα (rhēma)" }]
+    },
+    {
+      "id": "light",
+      "title": "Light",
+      "line": "Light as the first thing made, as God, and as what we seek in the dark.",
+      "entries": [
+        { "trad": "Hebrew Bible", "article": "tradition-judaism", "lang": "he", "word": "אוֹר", "translit": "or", "strong": "H0216", "gloss": "light", "own": "The first thing spoken into being: \"Let there be light.\"", "verses": [["bible", "gen", 1, "3"], ["bible", "psa", 27, "1"]] },
+        { "trad": "New Testament", "article": "tradition-christianity", "lang": "grc", "word": "φῶς", "translit": "phōs", "strong": "G5457", "gloss": "light", "own": "\"I am the light of the world\" (John 8:12).", "verses": [["bible", "jhn", 8, "12"], ["bible", "jhn", 1, "5"]] },
+        { "trad": "Qur'an", "article": "tradition-islam", "lang": "ar", "word": "نُور", "translit": "nūr", "match": "نور", "gloss": "light", "own": "The Verse of Light: \"Allah is the Light of the heavens and the earth\" (24:35). Al-Nūr is also a name of God.", "verses": [["quran", "quran", 24, "35", "tanzil", "pickthall"], ["quran", "quran", 5, "15", "tanzil", "pickthall"]] },
+        { "trad": "Bhagavad Gita", "article": "tradition-hinduism", "lang": "sa", "word": "ज्योतिस्", "translit": "jyotis", "match": "ज्योति", "gloss": "light, radiance", "own": "\"The Light of all lights,\" beyond darkness, seated in every heart (13:18 in this edition).", "verses": [["gita", "gita", 13, "18", "sanskrit", "besant"]] },
+        { "trad": "Dhammapada", "article": "tradition-buddhism", "lang": "pi", "word": "padīpa", "translit": "padīpa", "match": "padīpaṁ", "gloss": "lamp, light", "own": "A lamp, not light itself: \"Swathed in darkness, would you not seek a light?\"", "verses": [["dhammapada", "dhp", 11, "146", "pli", "sujato"]] },
+        { "trad": "Guru Granth Sahib", "article": "tradition-sikhism", "lang": "pa", "word": "ਜੋਤਿ", "translit": "jot", "match": "ਜੋਤਿ", "gloss": "light, divine light", "own": "The one Light in everyone: \"Amongst all is the Light.\"", "verses": [["ggs", "opening-banis-japji-so-dar-sohila", 13, "8", "ggs-gurmukhi", "khalsa"], ["ggs", "opening-banis-japji-so-dar-sohila", 13, "10", "ggs-gurmukhi", "khalsa"]] }
+      ],
+      "compare": [
+        { "kind": "related", "text": "Punjabi jot comes from Sanskrit jyotis, the word in Gita 13:18." },
+        { "kind": "unrelated", "text": "Hebrew or, Greek phōs, Arabic nūr and Pali padīpa are not related by origin. Padīpa means a lamp, so it is a kindred picture more than a kindred word." },
+        { "kind": "translation", "text": "Phōs is the Septuagint's usual word for or." }
+      ],
+      "lxx": [{ "strong": "H0216", "stems": ["φωσ", "φωτ"], "greek": "φῶς (phōs)" }]
+    },
+    {
+      "id": "way",
+      "title": "The way",
+      "line": "The path to walk: a road, a teaching, and a way of life.",
+      "entries": [
+        { "trad": "Hebrew Bible", "article": "tradition-judaism", "lang": "he", "word": "דֶּרֶךְ", "translit": "derekh", "strong": "H1870", "gloss": "road, way, way of life", "own": "\"The LORD knoweth the way of the righteous\" (Psalm 1:6).", "verses": [["bible", "psa", 1, "6"], ["bible", "isa", 55, "8"]] },
+        { "trad": "New Testament", "article": "tradition-christianity", "lang": "grc", "word": "ὁδός", "translit": "hodos", "strong": "G3598", "gloss": "road, way, journey", "own": "\"I am the way\" (John 14:6); Acts calls the first followers of Jesus \"this way\" (9:2).", "verses": [["bible", "jhn", 14, "6"], ["bible", "act", 9, "2"]] },
+        { "trad": "Qur'an", "article": "tradition-islam", "lang": "ar", "word": "صِرَاط", "translit": "ṣirāṭ", "match": "صرط", "gloss": "path, road", "own": "\"Show us the straight path,\" from the Fatiha, said in every prayer.", "verses": [["quran", "quran", 1, "6", "tanzil", "pickthall"]] },
+        { "trad": "Tao Te Ching", "article": "tradition-taoism", "lang": "zh", "word": "道", "translit": "dào", "match": "道", "gloss": "way, road; also to speak", "own": "The book's first line plays on both senses: the dào that can be spoken (or trodden) is not the lasting dào.", "verses": [["tao-te-ching", "ttc", 1, "1", "ttc-zh", "legge-ttc", "道可道，非常道。名可名，非常名。", null]] },
+        { "trad": "Analects", "article": "tradition-confucianism", "lang": "zh", "word": "道", "translit": "dào", "match": "道", "gloss": "the right way, the Way", "own": "\"If a man in the morning hear the right way, he may die in the evening without regret\" (4:8).", "verses": [["analects", "analects", 4, "8", "analects-zh", "legge-an"]] },
+        { "trad": "Dhammapada", "article": "tradition-buddhism", "lang": "pi", "word": "magga", "translit": "magga", "match": "magg", "gloss": "path", "own": "The noble eightfold path, \"the best of paths.\"", "verses": [["dhammapada", "dhp", 20, "273", "pli", "sujato"], ["dhammapada", "dhp", 20, "274", "pli", "sujato"]] }
+      ],
+      "compare": [
+        { "kind": "unrelated", "text": "None of these words is related by origin to another, except that the Taoist and Confucian dào are the same Chinese word, read differently by the two traditions." },
+        { "kind": "translation", "text": "Hodos is the Septuagint's usual word for derekh." }
+      ],
+      "lxx": [{ "strong": "H1870", "stems": ["hοδ"], "greek": "ὁδός (hodos)" }]
+    }
+  ]
+}

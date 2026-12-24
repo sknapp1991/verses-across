@@ -21,12 +21,15 @@ import { LAB_SEO, LAB_TRY, PUBLIC_LAB_PAGES } from "../src/lib/study-lab";
 import { GRADUATING_PAGES, PRIVATE_LAB_SEGMENT } from "../src/lib/private-lab";
 import { sitemapIndexXml, sitemapPartXml, sitemapParts } from "../src/lib/sitemap-parts";
 import { SITE } from "../src/lib/seo-shared";
-import { POP_PAGES, popAnswer, popNeighbours, popPage, popPageDescription, popPageTitle } from "../src/lib/pop-pages";
+import { ASKED, POP_PAGES, VERSION_NOTE, popAnswer, popIndexable, popNeighbours, popPage, popPageDescription, popPageTitle, popVerdict } from "../src/lib/pop-pages";
+import { POP_SECTIONS } from "../src/lib/pop-culture";
+import { DEEP_DIVES } from "../src/lib/deep-dives";
 import { hasJourney, journeyHref } from "../src/lib/journey-words";
 import { mapHref, type GoDeeperMap } from "../src/lib/lab-links";
-import { echoesHref, echoesOfVerse, PARALLELS, QUOTATIONS } from "../src/lib/echoes";
+import { echoesHrefOf, echoesIn, expandRef, type EchoIndex, type QuotesFile, type StoriesFile } from "../src/lib/echoes";
 import { STUDY_PATHS } from "../src/lib/study-paths";
 import { findBook } from "../src/lib/catalog";
+import { parseSpeedRead } from "../src/lib/speed-reader";
 import { LAYER_VERSES } from "../src/lib/layer-verses";
 import type { Side } from "../src/lib/site";
 
@@ -73,7 +76,7 @@ for (const p of privatePages) ok(/robots: \{ index: false, follow: false, nocach
 for (const g of GRADUATING_PAGES) ok(NOINDEX.test(read(`src/app${g.href}/page.tsx`)), `${g.href}: still noindex`);
 
 // the sitemap: the lab part on Verses Across holds exactly the public lab; nothing private anywhere
-const POP_URLS = POP_PAGES.map((p) => `${SITE}/pop-culture-bible/${p.item.id}`);
+const POP_URLS = POP_PAGES.filter(popIndexable).map((p) => `${SITE}/pop-culture-bible/${p.item.id}`);
 for (const side of ["scriptures", "library"] as Side[]) {
   const parts = sitemapParts(side);
   const all = parts.flatMap((p) => p.entries.map((e) => e.url));
@@ -119,17 +122,125 @@ for (const p of POP_PAGES) {
   const d = popPageDescription(p);
   ok(d.length > 20 && d.length <= 170, `${p.item.id}: description ${d.length} chars`);
   for (const r of p.item.refs) {
-    const b = findBook("bible", r.book);
+    const b = findBook(r.work ?? "bible", r.book);
     ok(!!b && r.chapter >= 1 && r.chapter <= (b.chapters ?? 0), `${p.item.id}: ${r.label} is a real chapter`);
+    ok(!r.work || r.work === "bible" || !!r.version, `${p.item.id}: ${r.label} names the version it is read in`);
   }
   const a = popAnswer(p);
-  ok(/^(Yes|Close|No|Not|Both|The idea|The story)\b/.test(a) && a.endsWith("."), `${p.item.id}: opens with a plain answer (${a})`);
-  // an answer naming a verse names one of the item's own references
+  // the asked kinds (sayings, Did you know?, Beyond the Bible) open with a yes, a close or a no; films, books and songs
+  // with what ties them to the Bible (and, for themes, whose reading it is)
+  const plain = ASKED.has(p.section)
+    ? /^(Yes|Close|No|Not|Both|The idea|The story)\b/
+    : /^(The Bible behind it|A common reading|The author said so|The makers said so|Through)\b/;
+  ok(plain.test(a) && a.endsWith("."), `${p.item.id}: opens with a plain answer (${a})`);
+  ok(ASKED.has(p.section) === (popVerdict(p) !== null), `${p.item.id}: an answer mark only on the asked kinds`);
+  // an answer naming a verse names one of the item's own references ("Mishnah Sanhedrin 4:5" ends with "Sanhedrin 4:5")
   const named = /((?:[123] )?[A-Z][a-z]+(?: of [A-Z][a-z]+)? \d+:\d+(?:-\d+)?)/.exec(a)?.[1];
-  ok(!named || p.item.refs.some((r) => r.label === named), `${p.item.id}: the answer's verse (${named}) is one of its references`);
+  ok(!named || p.item.refs.some((r) => r.label === named || r.label.endsWith(` ${named}`)), `${p.item.id}: the answer's verse (${named}) is one of its references`);
+  ok(popPageTitle(p).length >= 8 && popPageTitle(p).length <= 110, `${p.item.id}: a page title (${popPageTitle(p).length} chars)`);
   const n = popNeighbours(p);
   ok(n.length === 4 && n.every((x) => x.section === p.section && x.item.id !== p.item.id), `${p.item.id}: four other sayings of its kind`);
 }
+// "Yes" only when the KJV has the saying in those words (tablet test, Dec 23: "turn the other cheek" said Yes): the
+// saying's words in a row in the KJV, lower-cased, punctuation and apostrophes dropped ("brother’s" = "brothers"). Only a
+// leading "a"/"an" may be missing ("A labour of love": "and labour of love"); a missing "at"/"the" or an extra KJV word
+// inside ("the spirit indeed is willing") makes it Close (Fable, Dec 23).
+const kjvWords = (s: string) => s.toLowerCase().replace(/[’']/g, "").split(/[^a-z0-9]+/).filter(Boolean);
+function kjvHasPhrase(saying: string, kjv: string) {
+  const want = kjvWords(saying);
+  if (want.length > 1 && (want[0] === "a" || want[0] === "an")) want.shift();
+  return ` ${kjvWords(kjv).join(" ")} `.includes(` ${want.join(" ")} `);
+}
+function kjvOf(r: { book: string; chapter: number; verse?: string; work?: string; version?: string }) {
+  // another work (Beyond the Bible): its built text, in the version the item names
+  const c =
+    r.work && r.work !== "bible"
+      ? (JSON.parse(read(`public/texts/${r.work}/${r.version}/${r.book}.json`)) as { chapters: Record<string, { verses: { v: string; t: string }[] }> }).chapters[String(r.chapter)]
+      : (JSON.parse(read(`data/texts/bible/kjv/${r.book}/${r.chapter}.json`)) as { verses: { v: string; t: string }[] });
+  if (!c) return "";
+  const [a, b] = (r.verse ?? "").split("-").map(Number);
+  return c.verses.filter((v) => !a || (+v.v >= a && +v.v <= (b || a))).map((v) => v.t).join(" ");
+}
+// the matcher itself: a planted yes and the two the tablet tester caught
+ok(kjvHasPhrase("The salt of the earth", "Ye are the salt of the earth: but if") && kjvHasPhrase("A labour of love", "and labour of love"), "kjv match: finds a phrase that is there");
+ok(!kjvHasPhrase("At the eleventh hour", "about the eleventh hour he went") && !kjvHasPhrase("The spirit is willing", "the spirit indeed is willing"), "kjv match: a missing 'at' or an extra word is not 'Yes'");
+ok(!kjvHasPhrase("Turn the other cheek", kjvOf({ book: "mat", chapter: 5, verse: "39" })) && !kjvHasPhrase("You reap what you sow", kjvOf({ book: "gal", chapter: 6, verse: "7" })), "kjv match: rejects words that are not there");
+let yes = 0;
+for (const p of POP_PAGES) {
+  if (!popAnswer(p).startsWith("Yes")) continue;
+  yes++;
+  const text = p.item.refs.map(kjvOf).join(" ");
+  ok(kjvHasPhrase(p.item.title, text), `${p.item.id}: "Yes" and the KJV has "${p.item.title}" (${p.item.refs.map((r) => r.label).join(", ")})`);
+}
+ok(yes >= 40, `"Yes" answers checked against the text: ${yes}`);
+// every quoted fragment is really there, word for word (curly and straight quotes alike): `kjv` in the first Bible
+// reference, `quote` in the first reference into another work, in the version it names (second version, Dec 23)
+const flat = (s: string) => s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, " ");
+let quotes = 0;
+for (const p of POP_PAGES) {
+  const { item } = p;
+  const bible = item.refs.find((r) => !r.work || r.work === "bible");
+  const other = item.refs.find((r) => r.work && r.work !== "bible");
+  if (item.kjv) {
+    quotes++;
+    ok(!!bible && flat(kjvOf(bible)).includes(flat(item.kjv)), `${item.id}: the KJV words are in ${bible?.label}`);
+  }
+  if (item.quote) {
+    quotes++;
+    ok(!!other && flat(kjvOf(other)).includes(flat(item.quote)), `${item.id}: the quote is in ${other?.label} (${other?.version})`);
+    ok(!!other?.version && !!VERSION_NOTE[other.version], `${item.id}: the page names ${other?.version}'s translator`);
+  }
+  // every claim of origin has something behind it: a quote checked against a text here, or a named source
+  if (ASKED.has(p.section)) ok(!!item.kjv || !!item.quote || !!item.source, `${item.id}: its answer is backed by a quote or a source`);
+  if (popVerdict(p) === "no" && !item.refs.length) ok(!!item.source, `${item.id}: a "not there" with nothing to read names where it comes from`);
+}
+ok(quotes >= 180, `quotes checked word for word: ${quotes}`);
+// words an answer puts in quotation marks are in the item's own texts ("Both" answers included: Fable, Dec 23); not for
+// "The story, not the word “good”", which names a word that isn't there
+let answerQuotes = 0;
+for (const p of POP_PAGES) {
+  const a = popAnswer(p);
+  if (/^The (story|idea)\b/.test(a)) continue;
+  const texts = flat(p.item.refs.map(kjvOf).join(" ")).toLowerCase();
+  for (const m of a.matchAll(/\u201c([^\u201d]+)\u201d/g)) {
+    answerQuotes++;
+    ok(texts.includes(flat(m[1]).toLowerCase()), `${p.item.id}: the answer's \u201c${m[1]}\u201d is in its texts`);
+  }
+}
+ok(answerQuotes >= 6, `words quoted in answers checked: ${answerQuotes}`);
+// a "Who said ...?" or "Where does ...?" question isn't answered "Yes"
+for (const p of POP_PAGES) if (/^(Who|Where)\b/.test(popPageTitle(p))) ok(!popAnswer(p).startsWith("Yes"), `${p.item.id}: a "${popPageTitle(p).split(" ")[0]}" question doesn't get "Yes"`);
+// a "not there" description says "From" the work it comes from, "Compare" only the Bible verses near it
+ok(/^From Hamlet/.test(popPageDescription(popPage("own-self")!)), `own-self: "From Hamlet" (${popPageDescription(popPage("own-self")!).slice(0, 40)})`);
+// thin pages (films, books, songs) stay out of search for now: noindex,follow, out of the sitemap
+ok(POP_PAGES.filter(popIndexable).every((p) => ASKED.has(p.section)) && POP_PAGES.some((p) => !popIndexable(p)), "only the asked kinds are indexable");
+ok(/robots: \{ index: false, follow: true \}/.test(read("src/app/pop-culture-bible/[id]/page.tsx")), "a thin page is noindex,follow");
+ok(/setTimeout\(/.test(read("src/components/pop-culture-bible.tsx")) && /try \{\s*window\.history\.replaceState/.test(read("src/components/pop-culture-bible.tsx")), "the address update is debounced and can't throw");
+// the matcher on another work: Legge's "trodden" is not "named"
+ok(!kjvHasPhrase("The Tao that can be named", kjvOf({ work: "tao-te-ching", version: "legge-ttc", book: "ttc", chapter: 1, verse: "1" })), "match: Legge's Tao Te Ching 1 doesn't say 'named'");
+ok(!popAnswer(popPage("tao-named")!).startsWith("Yes") && popVerdict(popPage("whole-world-blind")!) === "no", "Beyond the Bible: an honest Close and No");
+// Beyond the Bible: its size and breadth (not only the Bible: fairness.md P4)
+const beyond = POP_PAGES.filter((p) => p.section === "beyond");
+ok(beyond.length >= 20, `Beyond the Bible: ${beyond.length} items`);
+const works = new Set(beyond.flatMap((p) => p.item.refs.map((r) => r.work ?? "bible")));
+ok(["tao-te-ching", "dhammapada", "gita", "quran", "mishnah", "talmud", "analects", "upanishads", "yasna", "vedas"].every((w) => works.has(w)), `Beyond the Bible: ten traditions' texts (${[...works].join(", ")})`);
+ok(POP_PAGES.length === POP_SECTIONS.reduce((n, s) => n + s.items.length, 0), `every item has a page (${POP_PAGES.length})`);
+// links on: a deep dive that exists, a theme that exists, an article that exists
+const themeIds = new Set((JSON.parse(read("public/themes/index.json")) as { id: string }[]).map((t) => t.id));
+for (const { item } of POP_PAGES) {
+  if (item.dive) ok(DEEP_DIVES.some((d) => d.id === item.dive), `${item.id}: deep dive ${item.dive} exists`);
+  if (item.theme) ok(themeIds.has(item.theme), `${item.id}: theme ${item.theme} exists`);
+  if (item.article) ok(existsSync(path.join(root, "data/articles", item.article, "article.json")), `${item.id}: article ${item.article} exists`);
+}
+const list = read("src/components/pop-culture-bible.tsx");
+ok(/get\("tab"\)/.test(list) && /get\("q"\)/.test(list) && /replaceState/.test(list), "the list opens at ?tab= and ?q=, and keeps the address in step");
+ok(/articles\.includes\(item\.article\)/.test(list) && /PUBLISHED\.has\(item\.article\)/.test(read("src/app/pop-culture-bible/[id]/page.tsx")), "an article is linked only once published");
+// Safari 15.6: no lookbehind, Array.at, structuredClone or :has() in the new code
+for (const f of ["src/components/pop-culture-bible.tsx", "src/lib/pop-pages.ts", "src/lib/pop-culture.ts", "src/app/pop-culture-bible/[id]/page.tsx"]) {
+  const src = read(f);
+  ok(!/\(\?<[=!]/.test(src) && !/\.at\(/.test(src) && !/structuredClone/.test(src) && !/:has\(/.test(src), `${f}: nothing Safari 15.6 lacks`);
+}
+for (const id of ["writing-wall", "other-cheek", "reap-sow"]) ok(!popAnswer(popPage(id)!).startsWith("Yes"), `${id}: not "Yes" (the KJV says it in other words)`);
 ok(read("src/components/pop-culture-bible.tsx").includes("HAS_PAGE.has(item.id)"), "the list links each saying to its own page");
 ok(/generateStaticParams\(\) \{\s*return SITE_SIDE === "scriptures"/.test(read("src/app/pop-culture-bible/[id]/page.tsx")), "saying pages: built on Verses Across only");
 ok(/dynamicParams = false/.test(read("src/app/pop-culture-bible/[id]/page.tsx")), "saying pages: any other id is a 404");
@@ -186,11 +297,17 @@ ok(mapHref(go, "quran", "quran", 1) === null && mapHref(null, "bible", "act", 27
 ok(mapHref({ titles: {}, ch: { "bible/gen/12": { p: 1 } } }, "bible", "gen", 12) === "/time-and-place?ch=gen.12", "map: the <work>/<book>/<chapter> keys");
 ok(mapHref({ titles: {}, ch: { "gen/12": { p: 1 } } }, "bible", "gen", 12) === "/time-and-place?ch=gen.12", "map: the older file's keys still work");
 
-// Echoes (verse menu → Echoes)
+// Echoes (verse menu → Echoes): the built files the page and the menu read (scripts/build-echoes-v2.mts)
+const echoIndex = JSON.parse(read("public/echoes/v2/verses.json")) as EchoIndex;
+const QUOTATIONS = (JSON.parse(read("public/echoes/v2/quotations.json")) as QuotesFile).items;
+const PARALLELS = (JSON.parse(read("public/echoes/v2/stories.json")) as StoriesFile).items;
+const echoesHref = (ref: string) => (echoIndex[ref] ? echoesHrefOf(ref) : null);
+const echoesOfVerse = (ref: string) => echoesIn(ref, QUOTATIONS, PARALLELS);
 ok(echoesHref("bible/isa/7:14") === "/echoes?v=bible/isa/7:14" && echoesHref("bible/mat/1:23") !== null, "echoes: both sides of a quotation link");
 ok(echoesHref("quran/quran/11:37") !== null && echoesOfVerse("quran/quran/11:37").stories[0]?.id === "flood", "echoes: a verse in a story across traditions links (the flood)");
 ok(echoesHref("bible/phm/1:25") === null && echoesHref("bible/isa/7:15") === null, "echoes: a verse with none gets no link");
-for (const q of QUOTATIONS) ok(echoesOfVerse(q.from).quotes.includes(q) && echoesOfVerse(q.to).quotes.includes(q), `echoes: ${q.from} → ${q.to} found from both ends`);
+for (const q of QUOTATIONS)
+  ok([q.nt, ...q.ot].flatMap(expandRef).every((r) => echoesOfVerse(r).quotes.includes(q) && !!echoesHref(r)), `echoes: ${q.nt} ← ${q.ot.join(", ")} found from every verse of both ends`);
 const menu = read("src/components/verse-menu.tsx");
 ok(menu.indexOf("(lab.map || lab.echoes) && (") > menu.indexOf("Report it"), "verse menu: the Study lab line is last, so it can't push a button down as it arrives");
 ok(/\(lab\.map \|\| lab\.echoes\) && \(/.test(menu), "verse menu: the Study lab line shows only when there is a link");
@@ -209,7 +326,7 @@ const verseExists = (ref: string) => {
   if (!textFiles.has(file)) textFiles.set(file, existsSync(path.join(root, file)) ? JSON.parse(read(file)) : null);
   return !!textFiles.get(file)?.chapters?.[c]?.verses?.some((x) => x.v === v);
 };
-const verseRefs = [...QUOTATIONS.flatMap((q) => [q.from, q.to]), ...PARALLELS.flatMap((p) => p.tellings.flatMap((t) => t.verses))];
+const verseRefs = [...QUOTATIONS.flatMap((q) => [q.nt, ...q.ot]), ...PARALLELS.flatMap((p) => p.tellings.flatMap((t) => t.verses))].flatMap(expandRef);
 let verseChecked = 0;
 for (const ref of verseRefs) {
   const e = verseExists(ref);
@@ -221,9 +338,16 @@ for (const ref of verseRefs) {
 ok(verseChecked > 80, `echoes: verse-level targets checked (${verseChecked})`);
 // the Interlinear's word links: a real word's tag in a real verse leads to a journey (Genesis 1:1's bara, John 3:16's agapaō)
 ok(hasJourney("H1254A") && hasJourney("G0025"), "journey: words from real verses (bara H1254A in Gen 1:1, agapaō G25 in John 3:16)");
-// the saying pages' verse links land on verses that exist (the first verse of each reference)
+// the saying pages' verse links land on verses that exist (the first verse of each reference; another work's in its version)
 for (const p of POP_PAGES)
-  for (const r of p.item.refs) if (r.verse) ok(verseExists(`bible/${r.book}/${r.chapter}:${r.verse.split(/[-–]/)[0]}`) === true, `${p.item.id}: ${r.label} lands on a real verse`);
+  for (const r of p.item.refs)
+    if (r.verse)
+      ok(
+        r.work && r.work !== "bible"
+          ? kjvOf({ ...r, verse: r.verse.split(/[-–]/)[0] }) !== ""
+          : verseExists(`bible/${r.book}/${r.chapter}:${r.verse.split(/[-–]/)[0]}`) === true,
+        `${p.item.id}: ${r.label} lands on a real verse`,
+      );
 
 /* ---------- "Try this": every example opens something real ---------- */
 const journeys = (JSON.parse(read("public/places/journeys.json")) as { id: string }[]).map((j) => j.id);
@@ -247,15 +371,18 @@ for (const [tool, list] of Object.entries(LAB_TRY)) {
           return !!p && day >= 1 && day <= p.weeks.reduce((n, w) => n + w.days.length, 0) && q.get("view") === "day";
         }
         case "/word-journeys":
+          if (q.get("m")) return (JSON.parse(read("public/word-journeys/motifs.json")) as { motifs: { id: string }[] }).motifs.some((m) => m.id === q.get("m"));
           return hasJourney(`${q.get("w")![0]}${q.get("w")!.slice(1).padStart(4, "0")}`);
         case "/aleph-alpha-alif":
+          if (u.hash === "#count") return read("src/components/letters-tools.tsx").includes('id="count"') && layers.includes("<WordCounter />");
           return u.hash === "#puzzles" ? layers.includes('id="puzzles"') : LAYER_VERSES.some((v) => `#verse-${v.id}` === u.hash) && layers.includes("id={`verse-${v.id}`}");
         case "/echoes":
           return q.get("v") ? !!echoesHref(q.get("v")!) : PARALLELS.some((p) => p.id === q.get("story"));
         case "/speed-reader": {
-          const [b, c] = (q.get("ch") ?? "").split(".");
-          const book = findBook("bible", b);
-          return !!book && Number(c) >= 1 && Number(c) <= (book.chapters ?? 0);
+          // (the page's own rule: lib/speed-reader.ts parseSpeedRead)
+          const p = parseSpeedRead(u.search);
+          const book = p && findBook(p.work, p.book);
+          return !!p && !!book && p.chapter >= 1 && p.chapter <= (book.chapters ?? 0);
         }
         default:
           return false;
@@ -268,7 +395,8 @@ for (const [tool, list] of Object.entries(LAB_TRY)) {
 // the pages read the parameters the examples use
 ok(/get\("journey"\)/.test(read("src/components/time-and-place.tsx")), "Time and place reads ?journey=");
 ok(/get\("v"\)/.test(read("src/components/echoes.tsx")) && /get\("story"\)/.test(read("src/components/echoes.tsx")), "Echoes reads ?v= and ?story=");
-ok(/get\("ch"\)/.test(read("src/components/speed-reader.tsx")), "Speed reader reads ?ch=");
+// (the Speed reader reads ?ch= through parseSpeedRead since Dec 23; scripts/test-speed-reader.mts checks the rule)
+ok(/get\("ch"\)/.test(read("src/components/speed-reader.tsx")) || (/parseSpeedRead\(/.test(read("src/components/speed-reader.tsx")) && /get\("ch"\)/.test(read("src/lib/speed-reader.ts"))), "Speed reader reads ?ch=");
 const landing = read("src/components/study-lab-landing.tsx");
 ok(!landing.includes("<WhatsInside") && landing.includes("<TryThis tool={tool} />"), "the index's cards: Try this instead of the repeated What's inside");
 

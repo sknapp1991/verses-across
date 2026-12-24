@@ -9,12 +9,16 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { noteLab } from "@/lib/lab-badges";
+import { hasJourney } from "@/lib/journey-words";
 import { LabPage } from "./lab-page";
 import { askAboutVerse, openAi } from "@/lib/ai-chat";
 import { chapterTitle, findBook, readHref } from "@/lib/catalog";
 import { lettersOf, valueOf } from "@/lib/letter-values";
 import { lexicon, loadTags, spans, type LexEntry, type Tag } from "@/lib/strongs";
+import { ADV } from "@/lib/mode";
 import {
+  childrenOf,
+  derivParts,
   interChapter,
   keyOf,
   kjvBook,
@@ -26,15 +30,19 @@ import {
   OT_GROUPS,
   placesOf,
   searchWords,
+  DIVINE_NAME,
+  MOTIF_OF,
   shortStrong,
-  STARTERS,
+  THEMES,
   type BookText,
   type Found,
   type IWord,
+  type Kin,
   type Place,
   type Sense,
 } from "@/lib/word-journeys";
 import { LabTopBar } from "./lab-top-bar";
+import { WordMotifs } from "./word-motifs";
 
 const PAGE = 40;
 const fontOf = (hebrew: boolean) => ({ fontFamily: hebrew ? "var(--font-hebrew), 'SBL Hebrew', serif" : "var(--font-greek), var(--font-serif)" });
@@ -74,11 +82,26 @@ function Picker({ current, onPick }: { current: string | null; onPick: (base: st
   }, [want]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const found = res?.key === want ? res.list : undefined;
+  const [theme, setTheme] = useState(() => THEMES.find((t) => t.words.some((w) => w.id === current))?.id ?? THEMES[0].id);
+  const words = (THEMES.find((t) => t.id === theme) ?? THEMES[0]).words;
   return (
     <section className="space-y-3 rounded-2xl border border-line bg-panel p-4">
       <h2 className="font-serif text-lg font-semibold text-ink">Pick a word</h2>
+      <div role="group" aria-label="Themes" className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1">
+        {THEMES.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            aria-pressed={theme === t.id}
+            onClick={() => setTheme(t.id)}
+            className={`min-h-9 shrink-0 rounded-lg px-3 text-sm ${theme === t.id ? "bg-ink text-paper" : "text-muted hover:bg-raised hover:text-ink"}`}
+          >
+            {t.name}
+          </button>
+        ))}
+      </div>
       <div className="flex flex-wrap gap-2">
-        {STARTERS.map((s) => (
+        {words.map((s) => (
           <button
             key={s.id}
             type="button"
@@ -87,6 +110,7 @@ function Picker({ current, onPick }: { current: string | null; onPick: (base: st
             className={`min-h-9 rounded-full border px-3 text-sm ${current === s.id ? "border-accent bg-accent text-accent-ink" : "border-line text-ink hover:bg-raised"}`}
           >
             <span className="italic">{s.name}</span> <span className={current === s.id ? "" : "text-muted"}>· {s.hint}</span>
+            <span className={`ml-1 text-[10px] ${current === s.id ? "" : "text-faint"}`}>{s.id[0] === "H" ? "Heb" : "Gk"}</span>
           </button>
         ))}
       </div>
@@ -572,7 +596,7 @@ function PlaceList({
 
   const control = "min-h-9 rounded-lg border border-line bg-paper px-2 text-sm text-ink";
   return (
-    <section className="space-y-3">
+    <section id="wj-places" className="scroll-mt-4 space-y-3">
       <h2 className="font-serif text-lg font-semibold text-ink">
         Every place <span className="text-sm font-normal text-muted">({list.length.toLocaleString()})</span>
       </h2>
@@ -662,12 +686,150 @@ function PlaceList({
   );
 }
 
+/* ---------------- key places: the first, the last, and where it gathers ---------------- */
+
+function KeyPlaces({
+  places,
+  base,
+  hebrew,
+  onText,
+  top,
+  onBook,
+}: {
+  places: Place[];
+  base: string;
+  hebrew: boolean;
+  onText: (book: string, t: BookText) => void;
+  top: { id: string; n: number } | undefined;
+  onBook: (b: string) => void;
+}) {
+  const first = places[0];
+  const last = places.length > 1 ? places[places.length - 1] : undefined;
+  const [open, setOpen] = useState<string[]>(first ? [placeId(first)] : []);
+  const rows = [
+    { label: "First appearance", p: first },
+    { label: "Last appearance", p: last },
+  ].filter((r): r is { label: string; p: Place } => !!r.p);
+  const font = fontOf(hebrew);
+  return (
+    <section id="wj-key" className="scroll-mt-4 space-y-3 rounded-2xl border border-line bg-panel p-4">
+      <h2 className="font-serif text-lg font-semibold text-ink">Key places</h2>
+      <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line">
+        {rows.map(({ label, p }) => {
+          const id = placeId(p);
+          const isOpen = open.indexOf(id) >= 0;
+          return (
+            <li key={label}>
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => setOpen(isOpen ? open.filter((x) => x !== id) : open.concat(id))}
+                className="flex min-h-11 w-full flex-wrap items-baseline gap-x-2 px-3 py-2 text-left hover:bg-raised"
+              >
+                <span className="w-full text-[11px] font-semibold uppercase tracking-wide text-faint sm:w-36">{label}</span>
+                <span className="text-sm font-medium text-ink">{placeTitle(p)}</span>
+                <span lang={hebrew ? "he" : "grc"} dir={hebrew ? "rtl" : "ltr"} className="text-base text-ink" style={font}>
+                  {p.form}
+                </span>
+                <span className="min-w-0 flex-1 truncate text-xs text-muted">{p.gloss}</span>
+                <span aria-hidden className="text-xs text-faint">
+                  {isOpen ? "▴" : "▾"}
+                </span>
+              </button>
+              {isOpen && <PlaceDetail p={p} base={base} hebrew={hebrew} onText={onText} />}
+            </li>
+          );
+        })}
+      </ul>
+      {top && (
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+          <span>
+            Most often in <strong className="text-ink">{bookName(top.id)}</strong> ({top.n.toLocaleString()} verse{top.n === 1 ? "" : "s"}).
+          </span>
+          <button type="button" onClick={() => onBook(top.id)} className="min-h-9 text-sm text-accent hover:underline">
+            Show only {bookName(top.id)} →
+          </button>
+        </p>
+      )}
+    </section>
+  );
+}
+
+/* ---------------- the word family (Strong's derivations) ---------------- */
+
+function Family({ base, dict, kids, onPick }: { base: string; dict: LexEntry | null; kids: Kin[] | null; onPick: (b: string) => void }) {
+  const [all, setAll] = useState(false);
+  const deriv = dict?.deriv?.trim() ?? "";
+  if (!deriv && !kids?.length) return null;
+  const shown = kids ? (all ? kids : kids.slice(0, 8)) : [];
+  return (
+    <section id="wj-family" className="scroll-mt-4 space-y-3 rounded-2xl border border-line bg-panel p-4">
+      <h2 className="font-serif text-lg font-semibold text-ink">Word family</h2>
+      {deriv && (
+        <p className="text-sm text-ink">
+          <span className="text-muted">Where it comes from: </span>
+          {derivParts(deriv).map((x, i) =>
+            x.num && x.num !== base && hasJourney(x.num) ? (
+              <button key={i} type="button" onClick={() => onPick(x.num!)} className="font-medium text-accent hover:underline">
+                {x.t}
+              </button>
+            ) : (
+              <span key={i}>{x.t}</span>
+            ),
+          )}
+        </p>
+      )}
+      {!!kids?.length && (
+        <div className="space-y-2">
+          <p className="text-sm text-muted">Words built from it ({kids.length}):</p>
+          <ul className="flex flex-wrap gap-2">
+            {shown.map(([num, lemma, translit, gloss, n]) => (
+              <li key={num}>
+                <button
+                  type="button"
+                  onClick={() => onPick(num)}
+                  className="flex min-h-10 items-baseline gap-1.5 rounded-xl border border-line px-3 py-1 text-left text-sm hover:bg-raised"
+                >
+                  <span lang={num[0] === "H" ? "he" : "grc"} className="text-base text-ink" style={fontOf(num[0] === "H")}>
+                    {lemma}
+                  </span>
+                  <span className="italic text-ink">{translit}</span>
+                  <span className="text-muted">· {gloss}</span>
+                  <span className="text-[11px] text-faint">{n.toLocaleString()}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          {kids.length > shown.length && (
+            <button type="button" onClick={() => setAll(true)} className="min-h-9 text-sm text-accent hover:underline">
+              Show all {kids.length}
+            </button>
+          )}
+        </div>
+      )}
+      <p className="text-xs text-faint">
+        From Strong&rsquo;s dictionary (1890), which traces each word to the ones it was built from. Modern dictionaries sometimes trace words
+        differently.
+      </p>
+    </section>
+  );
+}
+
 /* ---------------- the journey ---------------- */
 
-function Journey({ base }: { base: string }) {
+const JUMPS: [string, string][] = [
+  ["wj-key", "Key places"],
+  ["wj-where", "Where it goes"],
+  ["wj-english", "In English"],
+  ["wj-family", "Family"],
+  ["wj-places", "Every place"],
+];
+
+function Journey({ base, onPick, onMotif }: { base: string; onPick: (b: string) => void; onMotif: (id: string) => void }) {
   const hebrew = base[0] === "H";
   const [senses, setSenses] = useState<Sense[] | null | undefined>(undefined);
   const [dict, setDict] = useState<LexEntry | null>(null);
+  const [kids, setKids] = useState<Kin[] | null>(null); // words built from it (Word family)
   const [off, setOff] = useState<string[]>([]); // senses switched off
   const [book, setBook] = useState<string | null>(null);
   const [tally, setTally] = useState<Tally | null>(null);
@@ -679,6 +841,7 @@ function Journey({ base }: { base: string }) {
     let live = true;
     void loadWord(base).then((s) => live && setSenses(s));
     void lexicon(plainNum(base)).then((e) => live && setDict(e));
+    void childrenOf(base).then((k) => live && setKids(k));
     return () => {
       live = false;
     };
@@ -775,9 +938,25 @@ function Journey({ base }: { base: string }) {
             {lemma}
           </span>
           <span className="text-xl italic text-ink">{translit}</span>
-          <span className="text-xs text-faint">Strong&rsquo;s {shortStrong(base)}</span>
+          <span className="text-xs text-faint">
+            {hebrew ? "Hebrew" : "Greek"} · Strong&rsquo;s {shortStrong(base)}
+          </span>
         </div>
+        {DIVINE_NAME[base] ? (
+          <p className="text-sm text-muted">{DIVINE_NAME[base]}</p>
+        ) : (
+          dict?.pron && (
+            <p className="text-sm text-muted">
+              Say it: <strong className="font-medium text-ink">{dict.pron}</strong>{" "}
+              <span className="text-xs text-faint">(Strong&rsquo;s respelling; &rsquo; follows the stressed syllable)</span>
+            </p>
+          )
+        )}
         <p className="text-lg text-ink">{head.lex?.[2] ?? head.conc?.g[0]}</p>
+        <p className="text-sm text-muted">
+          In {places.length.toLocaleString()} verse{places.length === 1 ? "" : "s"} of the {hebrew ? "Old" : "New"} Testament
+          {places[0] && <>, first in {placeTitle(places[0])}</>}.
+        </p>
         {head.lex?.[3] && (
           <details className="text-sm text-muted">
             <summary className="cursor-pointer text-accent">The longer entry</summary>
@@ -810,7 +989,7 @@ function Journey({ base }: { base: string }) {
           </div>
         )}
         {total > 0 && (
-          <p className="text-sm text-muted">
+          <p className={`${ADV} text-sm text-muted`}>
             {hebrew ? "Gematria" : "Isopsephy"} (letters as numbers): <strong className="text-ink">{total.toLocaleString()}</strong>{" "}
             <span className="text-xs text-faint">
               ={" "}
@@ -848,13 +1027,51 @@ function Journey({ base }: { base: string }) {
               ],
             })
           }
-          className="text-xs font-medium text-accent hover:underline"
+          className="min-h-9 text-xs font-medium text-accent hover:underline"
         >
           ✦ Ask AI about this word
         </button>
       </section>
 
-      <section className="space-y-3 rounded-2xl border border-line bg-panel p-4">
+      <nav aria-label="On this word" className="-mx-1 flex gap-1 overflow-x-auto px-1">
+        {JUMPS.filter(([id]) => id !== "wj-family" || !!dict?.deriv?.trim() || !!kids?.length).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })}
+            className="min-h-9 shrink-0 rounded-full border border-line px-3 text-xs text-ink hover:bg-raised"
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+
+      <KeyPlaces
+        places={places}
+        base={base}
+        hebrew={hebrew}
+        onText={gotText}
+        top={topBooks[0]}
+        onBook={(b) => {
+          setBook(b);
+          requestAnimationFrame(() => document.getElementById("wj-places")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+        }}
+      />
+
+      {MOTIF_OF[base] && (
+        <section className="space-y-2 rounded-2xl border border-accent-soft bg-panel p-4">
+          <h2 className="font-serif text-lg font-semibold text-ink">Across traditions</h2>
+          <p className="text-sm text-muted">
+            {translit || lemma} is one of the words in <strong className="text-ink">{MOTIF_OF[base].title}</strong>: the same idea in other
+            traditions&rsquo; scriptures, each word quoted in its own language, with a careful note on which words are related and which aren&rsquo;t.
+          </p>
+          <button type="button" onClick={() => onMotif(MOTIF_OF[base].id)} className="min-h-10 rounded-lg bg-accent px-4 text-sm font-medium text-accent-ink">
+            See &ldquo;{MOTIF_OF[base].title}&rdquo; across traditions →
+          </button>
+        </section>
+      )}
+
+      <section id="wj-where" className="scroll-mt-4 space-y-3 rounded-2xl border border-line bg-panel p-4">
         <h2 className="font-serif text-lg font-semibold text-ink">Where it goes</h2>
         <p className="text-sm text-muted">
           In {places.length.toLocaleString()} verse{places.length === 1 ? "" : "s"} of the {hebrew ? "Old" : "New"} Testament
@@ -882,7 +1099,7 @@ function Journey({ base }: { base: string }) {
         </div>
       </section>
 
-      <section className="space-y-3 rounded-2xl border border-line bg-panel p-4">
+      <section id="wj-english" className="scroll-mt-4 space-y-3 rounded-2xl border border-line bg-panel p-4">
         <h2 className="font-serif text-lg font-semibold text-ink">How it&rsquo;s put into English</h2>
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">The interlinear&rsquo;s word-for-word glosses</h3>
@@ -938,6 +1155,8 @@ function Journey({ base }: { base: string }) {
         </div>
       </section>
 
+      <Family base={base} dict={dict} kids={kids} onPick={onPick} />
+
       <PlaceList
         places={places}
         senses={senses.filter((x) => on.has(x.key))}
@@ -958,32 +1177,59 @@ function Journey({ base }: { base: string }) {
 
 /* ---------------- the page ---------------- */
 
+type View = "word" | "across";
+
 export function WordJourneys() {
   const [base, setBase] = useState<string | null>(null);
+  const [view, setView] = useState<View>("word");
+  const [motif, setMotif] = useState<string | null>(null);
   useEffect(() => {
-    // a shared address (?w=H2617) opens that word; read after hydration
-    const w = new URLSearchParams(window.location.search).get("w");
-    const b = w ? normStrong(w) : null;
-    if (b) setBase(b); // eslint-disable-line react-hooks/set-state-in-effect
+    // a shared address opens that word (?w=H2617) or that idea across traditions (?m=mercy, or ?view=across); read after hydration
+    const q = new URLSearchParams(window.location.search);
+    const b = q.get("w") ? normStrong(q.get("w")!) : null;
+    const m = q.get("m");
+    /* eslint-disable react-hooks/set-state-in-effect */
+    if (b) setBase(b);
+    else if (m && /^[a-z-]{2,30}$/.test(m)) {
+      setView("across");
+      setMotif(m);
+    } else if (q.get("view") === "across") setView("across");
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
   // a word journeyed, for the study lab's badges (src/lib/lab-badges.ts)
   useEffect(() => {
     if (base) noteLab("journeys", base);
   }, [base]);
-  const pick = (b: string) => {
-    setBase(b);
+  const address = (q: string) => {
     try {
-      window.history.replaceState(null, "", `?w=${shortStrong(b)}`);
+      window.history.replaceState(null, "", q ? `?${q}` : window.location.pathname);
     } catch {
       /* (an address that can't change is fine) */
     }
+  };
+  const top = () => requestAnimationFrame(() => document.getElementById("wj-top")?.scrollIntoView({ block: "start" }));
+  const pick = (b: string) => {
+    setBase(b);
+    setView("word");
+    address(`w=${shortStrong(b)}`);
     requestAnimationFrame(() => document.getElementById("wj-journey")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
+  const openMotif = (id: string | null) => {
+    setMotif(id);
+    setView("across");
+    address(id ? `m=${id}` : "view=across");
+    top();
+  };
+  const tab = (v: View) => {
+    setView(v);
+    if (v === "across") address(motif ? `m=${motif}` : "view=across");
+    else address(base ? `w=${shortStrong(base)}` : "");
   };
 
   return (
     <LabPage>
       <LabTopBar />
-      <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
+      <div id="wj-top" className="mx-auto max-w-3xl scroll-mt-4 space-y-5 px-4 py-8">
         <header className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Word journeys</p>
@@ -993,14 +1239,40 @@ export function WordJourneys() {
           </div>
           <h1 className="font-serif text-3xl font-semibold text-ink">Follow one word</h1>
           <p className="text-muted">
-            Choose a Hebrew or Greek word and follow it through the Old or New Testament: what it means, where it turns up, and how the King James
-            Version puts it into English, verse by verse.
+            Choose a Hebrew or Greek word and follow it through the Bible: what it means, where it turns up, and how the King James Version puts it into
+            English, verse by verse. Or see one idea, like mercy or light, in the words of several traditions.
           </p>
         </header>
-        <Picker current={base} onPick={pick} />
-        <div id="wj-journey" className="scroll-mt-16 space-y-5">
-          {base && <Journey key={base} base={base} />}
+        <div role="tablist" aria-label="Word journeys" className="grid grid-cols-2 gap-1 rounded-xl border border-line bg-panel p-1">
+          {(
+            [
+              ["word", "One word", "Hebrew and Greek"],
+              ["across", "Across traditions", "One idea, many words"],
+            ] as const
+          ).map(([id, label, note]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={view === id}
+              onClick={() => tab(id)}
+              className={`flex min-h-12 flex-col items-center justify-center rounded-lg px-2 text-center ${view === id ? "bg-accent text-accent-ink" : "text-ink hover:bg-raised"}`}
+            >
+              <span className="text-sm font-semibold">{label}</span>
+              <span className={`text-[11px] ${view === id ? "" : "text-muted"}`}>{note}</span>
+            </button>
+          ))}
         </div>
+        {view === "word" ? (
+          <>
+            <Picker current={base} onPick={pick} />
+            <div id="wj-journey" className="scroll-mt-4 space-y-5">
+              {base && <Journey key={base} base={base} onPick={pick} onMotif={(id) => openMotif(id)} />}
+            </div>
+          </>
+        ) : (
+          <WordMotifs open={motif} onOpen={openMotif} onFollow={pick} />
+        )}
         <footer className="space-y-1 text-xs text-faint">
           <p>
             Hebrew and Greek words, glosses, lexicon entries and where each word appears: STEP Bible (

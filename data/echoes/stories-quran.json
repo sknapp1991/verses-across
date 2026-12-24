@@ -1,0 +1,1077 @@
+[
+ {
+  "id": "creation-days",
+  "title": "Creation in six days",
+  "kind": "story",
+  "summary": "God makes the heavens and the earth in six days.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Genesis 1:1 to 2:3, and Exodus 20:11",
+    "read": "bible/gen/1:1",
+    "verses": [
+     "bible/gen/1:1",
+     "bible/gen/1:31",
+     "bible/gen/2:2-3",
+     "bible/exo/20:11"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 7:54 and 50:38",
+    "read": "quran/quran/7:54",
+    "verses": [
+     "quran/quran/7:54",
+     "quran/quran/50:38"
+    ]
+   }
+  ],
+  "alike": "Both speak of God creating the heavens and the earth in six days.",
+  "differ": "Genesis goes day by day and says God rested on the seventh, which it ties to the sabbath. The Quran says no weariness touched God, and in 7:54 that God then mounted the Throne.",
+  "scholars": "Surah 50:38 is often read alongside Genesis 2:2-3 and its language of rest; Jewish and Christian readers also do not generally understand that rest as tiredness."
+ },
+ {
+  "id": "adam-clay",
+  "title": "The making of the first human",
+  "kind": "story",
+  "summary": "God forms the first human from earth and breathes life into him.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Genesis 2:7 and 3:19",
+    "read": "bible/gen/2:7",
+    "verses": [
+     "bible/gen/2:7",
+     "bible/gen/3:19"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 15:26 to 31, and 38:71 to 76",
+    "read": "quran/quran/15:26",
+    "verses": [
+     "quran/quran/15:28-29",
+     "quran/quran/38:75-76",
+     "quran/quran/15:26"
+    ]
+   }
+  ],
+  "alike": "In both, God shapes a human from dust or clay and gives him life by breathing into him.",
+  "differ": "Genesis speaks of the breath of life, and the man becomes a living soul. The Quran says God breathed into him of His spirit, and tells that the angels were bidden to bow to him and Iblis refused, which Genesis does not tell."
+ },
+ {
+  "id": "adam-names",
+  "title": "Adam and the names",
+  "kind": "story",
+  "summary": "Names are given near the beginning of the human story, and Adam speaks them.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Genesis 2:19 to 20",
+    "read": "bible/gen/2:19",
+    "verses": [
+     "bible/gen/2:19",
+     "bible/gen/2:20"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 2:30 to 34",
+    "read": "quran/quran/2:30",
+    "verses": [
+     "quran/quran/2:31",
+     "quran/quran/2:33",
+     "quran/quran/2:30"
+    ]
+   }
+  ],
+  "alike": "In both, Adam is the one who says the names.",
+  "differ": "In Genesis, God brings the animals and Adam names them. In the Quran, God first teaches Adam all the names and he tells them to the angels; the scene with the angels has no parallel in Genesis."
+ },
+ {
+  "id": "garden",
+  "title": "The garden and the tree",
+  "kind": "story",
+  "summary": "The first man and woman live in a garden, are told not to come near a tree, eat from it, and go out from the garden.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Genesis 2 and 3",
+    "read": "bible/gen/2:8",
+    "verses": [
+     "bible/gen/2:16-17",
+     "bible/gen/3:6",
+     "bible/gen/3:23"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 2:35 to 38, and 7:19 to 25",
+    "read": "quran/quran/7:19",
+    "verses": [
+     "quran/quran/2:35",
+     "quran/quran/7:20",
+     "quran/quran/7:22-23",
+     "quran/quran/2:37"
+    ]
+   }
+  ],
+  "alike": "A garden, one forbidden tree, a tempter, eating, shame and leaving the garden.",
+  "differ": "Genesis has a serpent speak to the woman, who then gives the fruit to her husband. The Quran names Satan, who misleads them both; they ask forgiveness and God relents toward Adam."
+ },
+ {
+  "id": "brothers",
+  "title": "The two sons of Adam",
+  "kind": "story",
+  "summary": "Two brothers bring offerings, one is accepted, and the other brother kills him.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Genesis 4:1 to 16",
+    "read": "bible/gen/4:1",
+    "verses": [
+     "bible/gen/4:4-5",
+     "bible/gen/4:8",
+     "bible/gen/4:9"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 5:27 to 32",
+    "read": "quran/quran/5:27",
+    "verses": [
+     "quran/quran/5:27",
+     "quran/quran/5:28",
+     "quran/quran/5:30-31"
+    ]
+   }
+  ],
+  "alike": "Two offerings, one accepted and one not, followed by the first killing.",
+  "differ": "Genesis names them Cain and Abel; the Quran calls them the two sons of Adam. In the Quran the threatened brother says he will not raise his hand to kill, and a raven shows the killer how to hide the body.",
+  "scholars": "A raven and a burial also appear in some Jewish writings, whose dating relative to the Quran is debated. Historians discuss how these accounts relate; Muslims understand the Quran as revelation, not as drawn from earlier writings."
+ },
+ {
+  "id": "guests",
+  "title": "Abraham's guests",
+  "kind": "story",
+  "summary": "Visitors come to Abraham, he brings them food, and they bring news that his aged wife will have a son.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Genesis 18:1 to 15",
+    "read": "bible/gen/18:1",
+    "verses": [
+     "bible/gen/18:2",
+     "bible/gen/18:8",
+     "bible/gen/18:10",
+     "bible/gen/18:12"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 11:69 to 73, and 51:24 to 30",
+    "read": "quran/quran/11:69",
+    "verses": [
+     "quran/quran/11:69",
+     "quran/quran/11:71-72",
+     "quran/quran/51:26-28",
+     "quran/quran/51:29"
+    ]
+   }
+  ],
+  "alike": "A generous welcome, a calf, a promise of a son in old age, and the wife's astonishment.",
+  "differ": "In Genesis the visitors eat, and Sarah laughs on hearing she will bear a son. In the Quran they do not reach for the food; she laughs in 11:71, and 11:70 says they have been sent to the people of Lot."
+ },
+ {
+  "id": "lot",
+  "title": "Lot and the city",
+  "kind": "story",
+  "summary": "Messengers come to Lot, the men of the city press on his house, and Lot's household leaves before the city is destroyed.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Genesis 19:1 to 29",
+    "read": "bible/gen/19:1",
+    "verses": [
+     "bible/gen/19:1",
+     "bible/gen/19:4-5",
+     "bible/gen/19:15",
+     "bible/gen/19:24-26"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 11:77 to 83",
+    "read": "quran/quran/11:77",
+    "verses": [
+     "quran/quran/11:77",
+     "quran/quran/11:78",
+     "quran/quran/11:81",
+     "quran/quran/11:82"
+    ]
+   }
+  ],
+  "alike": "Guests at Lot's house, a threatening crowd, a warning to leave, and destruction from above, with Lot's wife not saved.",
+  "differ": "Genesis says she looked back and became a pillar of salt; the Quran says what strikes the people will strike her. Genesis goes on to a story about Lot and his daughters that the Quran does not tell, and Muslims hold Lot to be a prophet."
+ },
+ {
+  "id": "sacrifice",
+  "title": "Abraham and the sacrifice of his son",
+  "kind": "story",
+  "summary": "Abraham is ready to give up his son in obedience to God, and God provides an offering in the son's place.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Genesis 22:1 to 19",
+    "read": "bible/gen/22:1",
+    "verses": [
+     "bible/gen/22:2",
+     "bible/gen/22:7-8",
+     "bible/gen/22:10-12",
+     "bible/gen/22:13"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 37:99 to 111",
+    "read": "quran/quran/37:99",
+    "verses": [
+     "quran/quran/37:102",
+     "quran/quran/37:103-105",
+     "quran/quran/37:106-107"
+    ]
+   }
+  ],
+  "alike": "A father's test, his readiness to obey, a call that stops him, and a ransom for the son.",
+  "differ": "Genesis names the son Isaac, who asks where the lamb is. The Quran does not name the son; he is told of the dream and agrees. Muslim tradition mostly holds it was Ishmael, though some early commentators said Isaac."
+ },
+ {
+  "id": "joseph",
+  "title": "Joseph and his brothers",
+  "kind": "story",
+  "summary": "A dream, jealous brothers, slavery in Egypt, a false accusation, a king's dream of seven years, and a family reunited.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Genesis 37 to 50",
+    "read": "bible/gen/37:1",
+    "verses": [
+     "bible/gen/37:9",
+     "bible/gen/39:12",
+     "bible/gen/41:25-27",
+     "bible/gen/45:4"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 12, Joseph",
+    "read": "quran/quran/12:1",
+    "verses": [
+     "quran/quran/12:4",
+     "quran/quran/12:23",
+     "quran/quran/12:46-48",
+     "quran/quran/12:90"
+    ]
+   }
+  ],
+  "alike": "The same line of events from the boyhood dream to the reunion, including the seven fat cattle and seven lean ones.",
+  "differ": "Genesis spreads it over many chapters with much family and court detail. The Quran gives one surah that keeps turning to patience and trust in God; in it the torn shirt helps show Joseph told the truth, and the ruler in Egypt is called the king."
+ },
+ {
+  "id": "moses-birth",
+  "title": "The baby Moses on the river",
+  "kind": "story",
+  "summary": "Moses' mother puts her baby on the river, Pharaoh's household takes him in, and he is given back to his mother to nurse.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Exodus 2:1 to 10",
+    "read": "bible/exo/2:1",
+    "verses": [
+     "bible/exo/2:3",
+     "bible/exo/2:5-6",
+     "bible/exo/2:7-9"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 28:7 to 13, and 20:38 to 40",
+    "read": "quran/quran/28:7",
+    "verses": [
+     "quran/quran/28:7",
+     "quran/quran/28:9",
+     "quran/quran/28:11",
+     "quran/quran/28:12-13"
+    ]
+   }
+  ],
+  "alike": "A hidden child set on the water, a watching sister, a royal household, and a mother who nurses her own son again.",
+  "differ": "In Exodus it is Pharaoh's daughter who finds and adopts him; in the Quran it is Pharaoh's wife who pleads for him. The Quran tells that God inspired the mother and promised to return the child."
+ },
+ {
+  "id": "midian",
+  "title": "Moses flees to Midian",
+  "kind": "story",
+  "summary": "Moses kills an Egyptian, learns that he is in danger, flees to Midian, helps with watering a flock and marries there.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Exodus 2:11 to 22",
+    "read": "bible/exo/2:11",
+    "verses": [
+     "bible/exo/2:11-12",
+     "bible/exo/2:15",
+     "bible/exo/2:17",
+     "bible/exo/2:21"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 28:15 to 28",
+    "read": "quran/quran/28:15",
+    "verses": [
+     "quran/quran/28:15",
+     "quran/quran/28:20-21",
+     "quran/quran/28:23-24",
+     "quran/quran/28:27"
+    ]
+   }
+  ],
+  "alike": "A fight, a death, a flight, help at the water, and a marriage into the family he helped.",
+  "differ": "In the Quran Moses at once asks God's forgiveness and receives it, and agrees to work eight or ten years for the marriage. Exodus names the father Reuel and the wife Zipporah and speaks of seven daughters; the Quran speaks of two women and does not name them."
+ },
+ {
+  "id": "bush",
+  "title": "Moses at the fire",
+  "kind": "story",
+  "summary": "Moses sees a fire, comes near, is called by name and is sent to Pharaoh.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Exodus 3",
+    "read": "bible/exo/3:1",
+    "verses": [
+     "bible/exo/3:2",
+     "bible/exo/3:4-5",
+     "bible/exo/3:10"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 20:9 to 24, and 28:29 to 35",
+    "read": "quran/quran/20:9",
+    "verses": [
+     "quran/quran/20:10-12",
+     "quran/quran/20:14",
+     "quran/quran/20:24",
+     "quran/quran/28:30"
+    ]
+   }
+  ],
+  "alike": "The fire, the voice calling Moses, holy ground where he takes off his shoes, and the mission to Pharaoh.",
+  "differ": "Exodus describes a bush that burns without being consumed and gives the name I AM THAT I AM. The Quran places the call in the holy valley of Tuwa, with the voice coming from a tree (28:30). Both bring in Aaron as helper: in Exodus 4 after Moses hesitates, in the Quran at Moses' own request (20:25 to 36)."
+ },
+ {
+  "id": "signs",
+  "title": "The staff, the hand and the sorcerers",
+  "kind": "story",
+  "summary": "Moses' staff becomes a serpent, his hand turns white, and before Pharaoh the sign overcomes the court magicians.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Exodus 4:1 to 9 and 7:8 to 13",
+    "read": "bible/exo/4:1",
+    "verses": [
+     "bible/exo/4:2-3",
+     "bible/exo/4:6-7",
+     "bible/exo/7:10-12"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 20:17 to 23, and 7:106 to 126",
+    "read": "quran/quran/7:106",
+    "verses": [
+     "quran/quran/20:19-20",
+     "quran/quran/20:22",
+     "quran/quran/7:117",
+     "quran/quran/7:120-122"
+    ]
+   }
+  ],
+  "alike": "The two signs given to Moses, and his side's staff swallowing what the magicians made.",
+  "differ": "In Exodus it is Aaron's rod before Pharaoh, and Pharaoh's heart stays hard. In the Quran it is Moses' staff, and the sorcerers fall down and declare faith in the Lord of Moses and Aaron."
+ },
+ {
+  "id": "plagues",
+  "title": "The plagues on Egypt",
+  "kind": "story",
+  "summary": "Signs of hardship fall on Pharaoh's people, who ask for relief and then go back on their word.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Exodus 7 to 12",
+    "read": "bible/exo/7:14",
+    "verses": [
+     "bible/exo/7:20",
+     "bible/exo/8:6",
+     "bible/exo/10:13-14",
+     "bible/exo/8:8"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 7:130 to 135",
+    "read": "quran/quran/7:130",
+    "verses": [
+     "quran/quran/7:133",
+     "quran/quran/7:134",
+     "quran/quran/7:135"
+    ]
+   }
+  ],
+  "alike": "Blood, frogs and locusts appear in both, as do pleas to Moses to pray and broken promises.",
+  "differ": "Exodus tells ten plagues one by one, ending with the death of the firstborn, which the Quran does not mention. The Quran's list includes the flood, and 17:101 speaks of nine clear signs."
+ },
+ {
+  "id": "sea",
+  "title": "Crossing the sea",
+  "kind": "story",
+  "summary": "The sea opens for Moses and his people, and Pharaoh's army drowns.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Exodus 14",
+    "read": "bible/exo/14:1",
+    "verses": [
+     "bible/exo/14:21-22",
+     "bible/exo/14:27-28"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 26:52 to 68, 20:77 to 79, and 10:90 to 92",
+    "read": "quran/quran/26:52",
+    "verses": [
+     "quran/quran/26:61-62",
+     "quran/quran/26:63",
+     "quran/quran/26:65-66",
+     "quran/quran/10:90"
+    ]
+   }
+  ],
+  "alike": "A pursuit, a path through the sea after Moses uses his hand or staff, rescue and drowning.",
+  "differ": "Exodus speaks of a strong east wind and walls of water. In the Quran Pharaoh declares faith as he drowns, and God says his body will be saved as a sign (10:90-92)."
+ },
+ {
+  "id": "manna-quails",
+  "title": "Manna and quails",
+  "kind": "story",
+  "summary": "In the wilderness God sends manna and quails to feed the people.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Exodus 16, and Numbers 11",
+    "read": "bible/exo/16:1",
+    "verses": [
+     "bible/exo/16:13-15",
+     "bible/num/11:31"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 2:57, 7:160 and 20:80 to 81",
+    "read": "quran/quran/2:57",
+    "verses": [
+     "quran/quran/2:57",
+     "quran/quran/20:80-81"
+    ]
+   }
+  ],
+  "alike": "Food given in the desert, named as manna and quails, with warnings about how it is received.",
+  "differ": "Exodus tells how the manna was found each morning and gathered, with rules for the sabbath. The Quran mentions it briefly, along with a shading cloud, as a favour to be thankful for."
+ },
+ {
+  "id": "water-rock",
+  "title": "Water from the rock",
+  "kind": "story",
+  "summary": "The people need water, and Moses strikes a rock with his staff.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Exodus 17:1 to 7, Numbers 20, and Exodus 15:27",
+    "read": "bible/exo/17:1",
+    "verses": [
+     "bible/exo/17:6",
+     "bible/num/20:11",
+     "bible/exo/15:27"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 2:60 and 7:160",
+    "read": "quran/quran/2:60",
+    "verses": [
+     "quran/quran/2:60",
+     "quran/quran/7:160"
+    ]
+   }
+  ],
+  "alike": "Moses is told to strike, or strikes, the rock and water comes out for the people.",
+  "differ": "The Quran tells of twelve springs, one known to each tribe. The Torah's rock accounts give no number; its twelve wells are at Elim (Exodus 15:27), a separate stop with no striking of a rock."
+ },
+ {
+  "id": "mountain",
+  "title": "Moses on the mountain",
+  "kind": "story",
+  "summary": "Moses spends forty days or nights meeting God, asks to see God, and receives writing on tablets.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Exodus 31:18, 33:18 to 23, and 34",
+    "read": "bible/exo/33:18",
+    "verses": [
+     "bible/exo/33:18",
+     "bible/exo/33:20-23",
+     "bible/exo/31:18",
+     "bible/exo/34:28"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 7:142 to 145",
+    "read": "quran/quran/7:142",
+    "verses": [
+     "quran/quran/7:142",
+     "quran/quran/7:143",
+     "quran/quran/7:145"
+    ]
+   }
+  ],
+  "alike": "Moses asks to be shown God or God's glory and is told he cannot see in the way he asks; there are forty days or nights and tablets.",
+  "differ": "In Exodus Moses is set in a cleft of the rock and sees God's back as the glory passes. In the Quran God shows glory to the mountain, which crumbles, and Moses falls senseless and then turns to God in repentance."
+ },
+ {
+  "id": "calf",
+  "title": "The golden calf",
+  "kind": "story",
+  "summary": "While Moses is away, his people make a calf and worship it; he returns in anger and deals with it.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Exodus 32",
+    "read": "bible/exo/32:1",
+    "verses": [
+     "bible/exo/32:1",
+     "bible/exo/32:4",
+     "bible/exo/32:19-20"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 7:148 to 154, and 20:85 to 97",
+    "read": "quran/quran/20:85",
+    "verses": [
+     "quran/quran/20:88",
+     "quran/quran/20:90",
+     "quran/quran/7:150",
+     "quran/quran/20:97"
+    ]
+   }
+  ],
+  "alike": "A calf made from ornaments, Moses' angry return with the tablets, and the calf burned.",
+  "differ": "In Exodus Aaron fashions the calf and Moses breaks the tablets; in the Quran Moses throws the tablets down and later takes them up again (7:150, 7:154). In the Quran a man called As-Samiri leads the people astray, and Aaron warns them against it; Muslims hold that Aaron, a prophet, did not make the idol."
+ },
+ {
+  "id": "forty-years",
+  "title": "At the edge of the land: forty years",
+  "kind": "story",
+  "summary": "The people are afraid to enter the promised land, two faithful men urge them on, and they are made to wander forty years.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Numbers 13 and 14",
+    "read": "bible/num/13:1",
+    "verses": [
+     "bible/num/13:33",
+     "bible/num/14:6-9",
+     "bible/num/14:33-34"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 5:20 to 26",
+    "read": "quran/quran/5:20",
+    "verses": [
+     "quran/quran/5:21-22",
+     "quran/quran/5:23",
+     "quran/quran/5:26"
+    ]
+   }
+  ],
+  "alike": "Fear of a mighty people, two who encourage trust in God, refusal, and forty years of wandering.",
+  "differ": "Numbers names the two as Joshua and Caleb and tells of spies and their report. The Quran does not name them or mention spies, and has the people tell Moses to go and fight with his Lord while they sit."
+ },
+ {
+  "id": "korah",
+  "title": "Korah and the earth that opened",
+  "kind": "story",
+  "summary": "Korah, of Moses' people, sets himself up proudly and the earth swallows him.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Numbers 16",
+    "read": "bible/num/16:1",
+    "verses": [
+     "bible/num/16:1-3",
+     "bible/num/16:31-33"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 28:76 to 82",
+    "read": "quran/quran/28:76",
+    "verses": [
+     "quran/quran/28:76",
+     "quran/quran/28:79",
+     "quran/quran/28:81"
+    ]
+   }
+  ],
+  "alike": "A man from Moses' own people and a judgement in which the ground takes him and what is his.",
+  "differ": "In Numbers Korah leads a challenge to the leadership of Moses and Aaron. In the Quran the fault shown is pride in great wealth, which he says he got through his own knowledge."
+ },
+ {
+  "id": "saul-david",
+  "title": "Saul, the drinking test, and David and Goliath",
+  "kind": "story",
+  "summary": "Israel asks for a king, Saul is chosen, and David kills Goliath.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "1 Samuel 8 to 10 and 17; the drinking test is in Judges 7",
+    "read": "bible/1sa/8:1",
+    "verses": [
+     "bible/1sa/8:5",
+     "bible/1sa/9:2",
+     "bible/jdg/7:5-7",
+     "bible/1sa/17:49-50"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 2:246 to 251",
+    "read": "quran/quran/2:246",
+    "verses": [
+     "quran/quran/2:246",
+     "quran/quran/2:247",
+     "quran/quran/2:249",
+     "quran/quran/2:251"
+    ]
+   }
+  ],
+  "alike": "A request for a king, Saul (called Talut in Arabic) marked out by stature, a small faithful band, and David's victory over Goliath.",
+  "differ": "The Quran places a test by drinking from a river in Saul's campaign; the Bible tells of a water test under Gideon (Judges 7), and none under Saul. The Quran also tells of the ark coming as a sign of Saul's kingship.",
+  "scholars": "Readers often note the likeness to Gideon's test; how to explain it is viewed differently, and Muslims understand the Quran as revelation, not as drawn from earlier writings."
+ },
+ {
+  "id": "sheba",
+  "title": "Solomon and the Queen of Sheba",
+  "kind": "story",
+  "summary": "The ruler of Sheba comes to Solomon and is deeply struck by what she finds.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "1 Kings 10:1 to 13",
+    "read": "bible/1ki/10:1",
+    "verses": [
+     "bible/1ki/10:1",
+     "bible/1ki/10:3",
+     "bible/1ki/10:6-9"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 27:20 to 44",
+    "read": "quran/quran/27:20",
+    "verses": [
+     "quran/quran/27:22-23",
+     "quran/quran/27:29-30",
+     "quran/quran/27:42",
+     "quran/quran/27:44"
+    ]
+   }
+  ],
+  "alike": "A queen of Sheba, gifts, a testing of wisdom, and her praise or submission to God in the end.",
+  "differ": "In Kings she comes of her own accord with hard questions and goes home after blessing the Lord. In the Quran a hoopoe brings news of her, Solomon writes inviting her, her throne is brought, and she surrenders with him to God."
+ },
+ {
+  "id": "elijah",
+  "title": "Elijah and Baal",
+  "kind": "story",
+  "summary": "Elijah calls his people away from Baal to worship God.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "1 Kings 18",
+    "read": "bible/1ki/18:17",
+    "verses": [
+     "bible/1ki/18:21",
+     "bible/1ki/18:36-37",
+     "bible/1ki/18:39"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 37:123 to 132",
+    "read": "quran/quran/37:123",
+    "verses": [
+     "quran/quran/37:123-126",
+     "quran/quran/37:127-128",
+     "quran/quran/37:130"
+    ]
+   }
+  ],
+  "alike": "A messenger of God rebukes the worship of Baal and calls people back to the Lord of their forefathers.",
+  "differ": "Kings tells of the contest on Mount Carmel with fire from heaven, after which the people confess the Lord. The Quran's account is brief, has no contest, and says the people denied him, except God's devoted servants."
+ },
+ {
+  "id": "jonah",
+  "title": "Jonah and the great fish",
+  "kind": "story",
+  "summary": "A prophet flees by ship, is swallowed by a fish, is cast out, and his people turn to God.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "The book of Jonah",
+    "read": "bible/jon/1:1",
+    "verses": [
+     "bible/jon/1:3",
+     "bible/jon/1:17",
+     "bible/jon/2:10",
+     "bible/jon/3:10"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 37:139 to 148, and 10:98",
+    "read": "quran/quran/37:139",
+    "verses": [
+     "quran/quran/37:140",
+     "quran/quran/37:142-143",
+     "quran/quran/37:145-146",
+     "quran/quran/37:148"
+    ]
+   }
+  ],
+  "alike": "The ship, the fish, release onto land, a gourd plant, and a people spared because they believed.",
+  "differ": "Jonah is told as a whole book and ends with God's question to a displeased prophet about mercy. The Quran tells it in brief, says his glorifying God saved him from staying in the fish, and does not name Nineveh here."
+ },
+ {
+  "id": "job",
+  "title": "Job's patience",
+  "kind": "story",
+  "summary": "Job suffers great hardship, turns to God, and is restored with more than before.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Job 1, 2 and 42",
+    "read": "bible/job/1:1",
+    "verses": [
+     "bible/job/1:21",
+     "bible/job/2:7",
+     "bible/job/2:10",
+     "bible/job/42:10"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 21:83 to 84, and 38:41 to 44",
+    "read": "quran/quran/38:41",
+    "verses": [
+     "quran/quran/21:83",
+     "quran/quran/21:84",
+     "quran/quran/38:41-42",
+     "quran/quran/38:44"
+    ]
+   }
+  ],
+  "alike": "Affliction, faithfulness, prayer, and the return of his household and the like of it.",
+  "differ": "The book of Job is largely a long debate about why the righteous suffer. The Quran's account is short and tells of a spring at Job's foot and an oath he is to keep, which the Bible does not tell."
+ },
+ {
+  "id": "zechariah",
+  "title": "Zechariah and the birth of John",
+  "kind": "story",
+  "summary": "An elderly man with a barren wife is promised a son, John, and for a time cannot speak.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Luke 1:5 to 25 and 57 to 66",
+    "read": "bible/luk/1:5",
+    "verses": [
+     "bible/luk/1:13",
+     "bible/luk/1:18",
+     "bible/luk/1:20",
+     "bible/luk/1:63-64"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 19:2 to 15, and 3:38 to 41",
+    "read": "quran/quran/19:2",
+    "verses": [
+     "quran/quran/19:7-8",
+     "quran/quran/19:10-11",
+     "quran/quran/3:39",
+     "quran/quran/19:12"
+    ]
+   }
+  ],
+  "alike": "A prayer, the good news of a son named John, a question about old age, and a sign of silence.",
+  "differ": "In Luke the silence follows Zechariah's doubt and lasts until the child is named. In the Quran it is the sign he asks for, lasting three days or nights, and is not presented as a penalty."
+ },
+ {
+  "id": "mary-temple",
+  "title": "Mary dedicated and cared for in the sanctuary",
+  "kind": "story",
+  "summary": "Before Mary is born her mother promises the child to God; Mary grows up in the sanctuary and is fed there in a wondrous way.",
+  "tellings": [
+   {
+    "work": "nt-apocrypha",
+    "where": "Protevangelium of James 4 to 9 (not part of the Bible)",
+    "read": "nt-apocrypha/protevangelium/4:1",
+    "verses": [
+     "nt-apocrypha/protevangelium/4:1",
+     "nt-apocrypha/protevangelium/5:2",
+     "nt-apocrypha/protevangelium/8:1",
+     "nt-apocrypha/protevangelium/9:1"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 3:35 to 37 and 44",
+    "read": "quran/quran/3:35",
+    "verses": [
+     "quran/quran/3:35",
+     "quran/quran/3:36",
+     "quran/quran/3:37",
+     "quran/quran/3:44"
+    ]
+   }
+  ],
+  "alike": "A mother's vow, the birth of a daughter, a life in the holy place, food given from above, and a lot cast about who should care for her.",
+  "differ": "The Protevangelium names her parents Anna and Joachim, and the lot with rods, when she is twelve, gives her to Joseph. The Quran calls her mother the wife of 'Imran, makes Zachariah her guardian, and does not mention Joseph.",
+  "scholars": "The Protevangelium is an early Christian writing, usually dated to the second century, that is not in the Bible. Many historians note the shared themes; Muslims understand the Quran as revelation, not as drawn from earlier writings."
+ },
+ {
+  "id": "annunciation",
+  "title": "Mary and the news of a son",
+  "kind": "story",
+  "summary": "Mary is told she will have a son, asks how this can be since no man has touched her, and is told it is God's doing.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Luke 1:26 to 38",
+    "read": "bible/luk/1:26",
+    "verses": [
+     "bible/luk/1:30-31",
+     "bible/luk/1:34",
+     "bible/luk/1:35",
+     "bible/luk/1:38"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 19:16 to 21, and 3:45 to 47",
+    "read": "quran/quran/19:16",
+    "verses": [
+     "quran/quran/19:19",
+     "quran/quran/19:20",
+     "quran/quran/19:21",
+     "quran/quran/3:45"
+    ]
+   },
+   {
+    "work": "nt-apocrypha",
+    "where": "Protevangelium of James 11 (not part of the Bible)",
+    "read": "nt-apocrypha/protevangelium/11:1",
+    "verses": [
+     "nt-apocrypha/protevangelium/11:1",
+     "nt-apocrypha/protevangelium/11:2"
+    ]
+   }
+  ],
+  "alike": "A heavenly messenger, Mary's question, and the answer that God can bring this about.",
+  "differ": "Luke calls the child the Son of the Highest and Son of God. The Quran calls him the Messiah, Jesus son of Mary, a word from God, and teaches that he is not God's son. In the Protevangelium she first hears a voice while drawing water, and asks whether she will give birth as other women do."
+ },
+ {
+  "id": "birth-jesus",
+  "title": "The birth of Jesus",
+  "kind": "story",
+  "summary": "Mary gives birth to Jesus, and his birth is marked as a sign.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Luke 2:1 to 20",
+    "read": "bible/luk/2:1",
+    "verses": [
+     "bible/luk/2:6-7",
+     "bible/luk/2:10-12"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 19:22 to 34",
+    "read": "quran/quran/19:22",
+    "verses": [
+     "quran/quran/19:23",
+     "quran/quran/19:24-25",
+     "quran/quran/19:29-30",
+     "quran/quran/19:33"
+    ]
+   }
+  ],
+  "alike": "Both tell of Mary bearing Jesus away from home or in humble surroundings, and of good or wondrous words about him.",
+  "differ": "Luke has Bethlehem, a manger, shepherds and angels, with Joseph present. The Quran has a remote place, a palm tree and a stream, and the infant Jesus speaking from the cradle when Mary's people question her; it mentions no Joseph."
+ },
+ {
+  "id": "clay-birds",
+  "title": "The birds made of clay",
+  "kind": "story",
+  "summary": "Jesus shapes birds from clay and they come alive.",
+  "tellings": [
+   {
+    "work": "nt-apocrypha",
+    "where": "Infancy Gospel of Thomas 2 (not part of the Bible)",
+    "read": "nt-apocrypha/infancy-thomas/2:1",
+    "verses": [
+     "nt-apocrypha/infancy-thomas/2:2",
+     "nt-apocrypha/infancy-thomas/2:4"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 3:49 and 5:110",
+    "read": "quran/quran/3:49",
+    "verses": [
+     "quran/quran/3:49",
+     "quran/quran/5:110"
+    ]
+   }
+  ],
+  "alike": "Clay formed into birds that become living birds through Jesus.",
+  "differ": "In the Infancy Gospel he is a child of five, the story turns on the sabbath, and he claps and calls to the birds. The Quran has him breathe into the clay, stresses that it is by God's permission, and lists it among signs of his mission.",
+  "scholars": "The Infancy Gospel of Thomas is an early Christian writing that is not in the Bible. Many historians note the shared story; Muslims understand the Quran as revelation, not as drawn from earlier writings."
+ },
+ {
+  "id": "camel-needle",
+  "title": "The camel and the needle's eye",
+  "kind": "saying",
+  "summary": "A camel passing through the eye of a needle is a picture of what is very hard or will not happen.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Matthew 19:23 to 26",
+    "read": "bible/mat/19:23",
+    "verses": [
+     "bible/mat/19:24",
+     "bible/mat/19:26"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 7:40",
+    "read": "quran/quran/7:40",
+    "verses": [
+     "quran/quran/7:40"
+    ]
+   }
+  ],
+  "alike": "Both use the image of a camel and a needle's eye in speaking of who enters God's kingdom or the Garden.",
+  "differ": "Jesus says it of a rich man, and adds that with God all things are possible. The Quran says it of those who deny and scorn God's signs."
+ },
+ {
+  "id": "inherit-earth",
+  "title": "The righteous shall inherit the earth",
+  "kind": "saying",
+  "summary": "Those who are right with God are promised the earth or the land.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Psalm 37, and Matthew 5:5",
+    "read": "bible/psa/37:1",
+    "verses": [
+     "bible/psa/37:29",
+     "bible/psa/37:11",
+     "bible/mat/5:5"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 21:105",
+    "read": "quran/quran/21:105",
+    "verses": [
+     "quran/quran/21:105"
+    ]
+   }
+  ],
+  "alike": "The promise that God's righteous servants will inherit; the Quran says this was written, and the Arabic calls that writing the Zabur, the Quran's name for David's Psalms (Pickthall renders it 'the Scripture').",
+  "differ": "The Psalm speaks of dwelling in the land, and Jesus blesses the meek. Readers of each tradition differ on whether the inheritance means a land, the whole earth, or the life to come."
+ },
+ {
+  "id": "eye-for-eye",
+  "title": "An eye for an eye",
+  "kind": "law",
+  "summary": "A law of like for like: life for life, eye for eye, tooth for tooth.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Exodus 21, Leviticus 24, and Matthew 5:38 to 39",
+    "read": "bible/exo/21:22",
+    "verses": [
+     "bible/exo/21:23-25",
+     "bible/lev/24:19-20",
+     "bible/mat/5:38-39"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 5:45",
+    "read": "quran/quran/5:45",
+    "verses": [
+     "quran/quran/5:45"
+    ]
+   }
+  ],
+  "alike": "The measured response to injury; the Quran says this was prescribed for the Children of Israel in the Torah.",
+  "differ": "The Quran adds that forgoing retaliation out of charity is an expiation. Jewish tradition mostly reads the Torah's words as requiring fair money payment, and in Matthew Jesus teaches not to resist the evildoer."
+ },
+ {
+  "id": "sown-seed",
+  "title": "The seed that grows",
+  "kind": "saying",
+  "summary": "A sown seed that sprouts and stands up strong is a picture of how God's people or God's kingdom grows.",
+  "tellings": [
+   {
+    "work": "bible",
+    "where": "Mark 4:26 to 29, and Matthew 13:31 to 32",
+    "read": "bible/mrk/4:26",
+    "verses": [
+     "bible/mrk/4:26-28",
+     "bible/mat/13:31-32"
+    ]
+   },
+   {
+    "work": "quran",
+    "where": "Surah 48:29",
+    "read": "quran/quran/48:29",
+    "verses": [
+     "quran/quran/48:29"
+    ]
+   }
+  ],
+  "alike": "A growing crop as a likeness; the Quran says its likeness of the believers is found in the Gospel.",
+  "differ": "In the Gospels the picture is of the kingdom of God. In the Quran it is of Muhammad's companions, growing strong; which Gospel saying, if any one, is meant is read differently."
+ }
+]

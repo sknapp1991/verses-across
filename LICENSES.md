@@ -120,6 +120,10 @@ share-alike sources stay **CC BY-SA 4.0**: 1-3 Meqabyan and the Sinodos (from Be
   WEB's, until the site has those books.
 - **Not included:** no public-domain Almeida (Portuguese) or Delitzsch Hebrew NT is available on
   eBible.org, so Bíblia Livre (CC BY 4.0) and Salkinson–Ginsburg are used instead.
+- **Interlinear, Word journeys and the word lexicon:** STEP Bible data (TAHOT, TAGNT, TBESH, TBESG) by
+  Tyndale House, Cambridge (https://github.com/STEPBible/STEPBible-Data), CC BY 4.0, credited on the pages that
+  use it. Strong's Hebrew and Greek dictionaries (1890) via Open Scriptures, public domain. Word journeys'
+  "Across traditions" quotes only texts already listed in this file (`docs/word-journeys-v2.md`).
 
 ## Apocrypha & Deuterocanon (added Nov 2026)
 
@@ -1270,14 +1274,14 @@ downloads are kept private (git-ignored).
 - **Beyond the Bible places** (`src/lib/time-and-place-beyond.ts`): coordinates compiled for this site from
   well-known public facts (the locations of cities, temples and archaeological sites), rounded to about a kilometre; no
   outside dataset copied. Notes and route sketches are our own.
-
-## Batch A texts (added Dec 1 2026, `scripts/import-batch-a.ts`, `import-quran-pd.ts`, `import-summa.ts`, `import-ia-batch-a.ts`)
-
-Downloaded with Skylar's OK from Project Gutenberg's mirror (gutenberg.pglaf.org), the Internet Archive and
 - **Study paths map** (`/study-paths`, added Dec 23 2026): Natural Earth 1:10m land, lakes and rivers again (public
   domain), clipped and simplified by `scripts/build-study-geo.mts` into `public/study-map/world.json` and
   `detail.json`; the page says "Map: Natural Earth". Its places (`src/lib/study-geo.ts`) are compiled for this site
   from well-known public facts, some reused from the Beyond the Bible places; the notes are our own.
+
+## Batch A texts (added Dec 1 2026, `scripts/import-batch-a.ts`, `import-quran-pd.ts`, `import-summa.ts`, `import-ia-batch-a.ts`)
+
+Downloaded with Skylar's OK from Project Gutenberg's mirror (gutenberg.pglaf.org), the Internet Archive and
 avesta.org. All public domain in the US (published before 1931) unless noted. Translators' introductions, notes and
 footnote markers are left out; each version's note in `data/catalog.json` says how it is divided.
 

@@ -6,7 +6,7 @@
  * At the end (after SHARE, so it never pushes a button down when it arrives), one quiet line of Study lab links when there is something to show (Dec 23,
  * docs/recs-study-lab-dec23.md #2): "On the map" when Time and place has places for the chapter (go-deeper.json, the
  * same small file the chapter's Go deeper line loads) and "Echoes" when the verse is in a hand-picked quotation or a
- * story told across traditions (src/lib/echoes.ts, loaded only when the menu opens). Verses Across only.
+ * story told across traditions (src/lib/echoes.ts and its small verse index, loaded only when the menu opens). Verses Across only.
  */
 import { SITE_HOST, SITE_NAME, SITE_SIDE } from "@/lib/site";
 
@@ -109,7 +109,7 @@ function MenuBody({
     if (SITE_SIDE !== "scriptures") return;
     let live = true;
     void import("@/lib/echoes").then(
-      (m) => live && setLabEchoes(m.echoesHref(`${r.work}/${r.book}/${r.chapter}:${r.verse}`)),
+      (m) => m.echoesLink(`${r.work}/${r.book}/${r.chapter}:${r.verse}`).then((href) => live && setLabEchoes(href)),
       () => undefined,
     );
     return () => {

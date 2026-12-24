@@ -28,19 +28,144 @@ export const NT_GROUPS = [
   { name: "Revelation", n: 1 },
 ];
 
-/** Starting words (each checked against the lexicon and concordance, Nov 26). */
-export const STARTERS: { id: string; name: string; hint: string }[] = [
-  { id: "H2617", name: "chesed", hint: "loyal love" },
-  { id: "H7965", name: "shalom", hint: "peace" },
-  { id: "H7307", name: "ruach", hint: "spirit, wind" },
-  { id: "H0430", name: "elohim", hint: "God" },
-  { id: "H8451", name: "torah", hint: "teaching, law" },
-  { id: "G3056", name: "logos", hint: "word" },
-  { id: "G0026", name: "agapē", hint: "love" },
-  { id: "G5485", name: "charis", hint: "grace" },
-  { id: "G4102", name: "pistis", hint: "faith" },
-  { id: "G1515", name: "eirēnē", hint: "peace" },
+/**
+ * Starting words, by theme (Word journeys V2, docs/word-journeys-v2.md): each one checked by
+ * scripts/test-word-journeys.mts against the search index (it occurs, so it has a journey). The hints are short
+ * plain-English pointers, not definitions; the journey shows the lexicon's own glosses.
+ */
+export const THEMES: { id: string; name: string; words: { id: string; name: string; hint: string }[] }[] = [
+  {
+    id: "love",
+    name: "Love and mercy",
+    words: [
+      { id: "H2617", name: "chesed", hint: "loyal love" },
+      { id: "H7356", name: "racham", hint: "compassion" },
+      { id: "H0160", name: "ahavah", hint: "love" },
+      { id: "H2580", name: "chen", hint: "favour, grace" },
+      { id: "G0026", name: "agapē", hint: "love" },
+      { id: "G1656", name: "eleos", hint: "mercy" },
+      { id: "G5485", name: "charis", hint: "grace" },
+    ],
+  },
+  {
+    id: "peace",
+    name: "Peace and life",
+    words: [
+      { id: "H7965", name: "shalom", hint: "peace" },
+      { id: "H5315", name: "nephesh", hint: "soul, life" },
+      { id: "G1515", name: "eirēnē", hint: "peace" },
+      { id: "G2222", name: "zōē", hint: "life" },
+      { id: "G5590", name: "psuchē", hint: "soul, life" },
+    ],
+  },
+  {
+    id: "god",
+    name: "God and spirit",
+    words: [
+      { id: "H0430", name: "elohim", hint: "God" },
+      { id: "H3068", name: "YHWH", hint: "the LORD" },
+      { id: "H7307", name: "ruach", hint: "spirit, wind" },
+      { id: "H6918", name: "qadosh", hint: "holy" },
+      { id: "H3519", name: "kavod", hint: "glory" },
+      { id: "G4151", name: "pneuma", hint: "spirit, breath" },
+      { id: "G2962", name: "kurios", hint: "lord" },
+      { id: "G0040", name: "hagios", hint: "holy" },
+      { id: "G1391", name: "doxa", hint: "glory" },
+    ],
+  },
+  {
+    id: "word",
+    name: "Word and teaching",
+    words: [
+      { id: "H8451", name: "torah", hint: "teaching, law" },
+      { id: "H1697", name: "davar", hint: "word, thing" },
+      { id: "H0571", name: "emet", hint: "truth" },
+      { id: "G3056", name: "logos", hint: "word" },
+      { id: "G4487", name: "rhēma", hint: "spoken word" },
+      { id: "G2098", name: "euangelion", hint: "good news" },
+      { id: "G0225", name: "alētheia", hint: "truth" },
+    ],
+  },
+  {
+    id: "faith",
+    name: "Faith and hope",
+    words: [
+      { id: "H0530", name: "emunah", hint: "faithfulness" },
+      { id: "H0539", name: "aman", hint: "to be firm, believe" },
+      { id: "H0982", name: "batach", hint: "to trust" },
+      { id: "G4102", name: "pistis", hint: "faith" },
+      { id: "G1680", name: "elpis", hint: "hope" },
+    ],
+  },
+  {
+    id: "turning",
+    name: "Sin and turning",
+    words: [
+      { id: "H2403", name: "chattaah", hint: "sin, sin offering" },
+      { id: "H7725", name: "shuv", hint: "to turn, return" },
+      { id: "H3722", name: "kipper", hint: "to atone, cover" },
+      { id: "H6666", name: "tsedaqah", hint: "righteousness" },
+      { id: "G0266", name: "hamartia", hint: "sin" },
+      { id: "G3341", name: "metanoia", hint: "repentance" },
+      { id: "G1343", name: "dikaiosunē", hint: "righteousness" },
+    ],
+  },
+  {
+    id: "light",
+    name: "Light and the way",
+    words: [
+      { id: "H0216", name: "or", hint: "light" },
+      { id: "H1870", name: "derekh", hint: "way, road" },
+      { id: "G5457", name: "phōs", hint: "light" },
+      { id: "G3598", name: "hodos", hint: "way, road" },
+    ],
+  },
+  {
+    id: "covenant",
+    name: "Covenant and kingdom",
+    words: [
+      { id: "H1285", name: "berit", hint: "covenant" },
+      { id: "H4899", name: "mashiach", hint: "anointed" },
+      { id: "G1242", name: "diathēkē", hint: "covenant" },
+      { id: "G0932", name: "basileia", hint: "kingdom" },
+      { id: "G5547", name: "Christos", hint: "anointed, Christ" },
+    ],
+  },
 ];
+/** Every starting word, in theme order. */
+export const STARTERS: { id: string; name: string; hint: string }[] = THEMES.flatMap((t) => t.words);
+
+/**
+ * The divine name gets no "Say it" respelling (Fable, Dec 23): Jewish reading tradition doesn't pronounce it, and
+ * Strong's respelling ("yeh-ho-vaw'") is a 19th-century reading of the vowels of Adonai. Say how it is read instead.
+ */
+export const DIVINE_NAME: Record<string, string> = {
+  H3068: "The divine name (YHWH). Traditionally read aloud as Adonai, \u201cmy Lord\u201d; the KJV prints it LORD.",
+  H3069: "The divine name (YHWH), here written after Adonai. Traditionally read aloud as Elohim, \u201cGod\u201d; the KJV prints it GOD.",
+  H3050: "Yah, a short form of the divine name (as in hallelu-yah). How it is said aloud differs between traditions.",
+};
+
+/**
+ * The Hebrew and Greek words that are part of an "Across traditions" set (public/word-journeys/motifs.json), so a
+ * journey can point there without loading the sets. scripts/test-word-journeys.mts checks it matches the built file.
+ */
+export const MOTIF_OF: Record<string, { id: string; title: string }> = {
+  H2617: { id: "mercy", title: "Mercy and compassion" },
+  H7356: { id: "mercy", title: "Mercy and compassion" },
+  G1656: { id: "mercy", title: "Mercy and compassion" },
+  H0160: { id: "love", title: "Love" },
+  G0026: { id: "love", title: "Love" },
+  H7965: { id: "peace", title: "Peace" },
+  G1515: { id: "peace", title: "Peace" },
+  H7307: { id: "spirit", title: "Spirit and breath" },
+  G4151: { id: "spirit", title: "Spirit and breath" },
+  H1697: { id: "word", title: "Word" },
+  G3056: { id: "word", title: "Word" },
+  H0216: { id: "light", title: "Light" },
+  G5457: { id: "light", title: "Light" },
+  H1870: { id: "way", title: "The way" },
+  G3598: { id: "way", title: "The way" },
+};
 
 /** "h2617", "G26", "g0026a" → "H2617" / "G0026" (the plain number, four digits); null if it isn't one. */
 export function normStrong(s: string): string | null {
@@ -176,3 +301,65 @@ export type IWord = [string, string, string, string, number];
 
 export const kjvBook = (book: string) => getJson<BookText>(`/texts/bible/kjv/${book}.json`);
 export const interChapter = (book: string, ch: number) => getJson<Record<string, IWord[]>>(`/api/interlinear/${book}/${ch}.json`);
+
+/* ---------- the word family (Strong's derivations) and the sets across traditions ---------- */
+
+/** A word Strong's says is built from this one: [plain number, lemma, transliteration, gloss, verses]. */
+export type Kin = [string, string, string, string, number];
+/** The words built from a word (scripts/build-word-family.mts); [] when none (a shard with no parents has no file). */
+export async function childrenOf(base: string): Promise<Kin[]> {
+  const shard = `${base[0]}${Math.floor(parseInt(base.slice(1, 5), 10) / 200)}`;
+  const s = await getJson<Record<string, Kin[]>>(`/word-journeys/family/${shard}.json`);
+  if (s === null) return [];
+  return s[base] ?? [];
+}
+/** The parts of a Strong's derivation note: plain text, and the numbers it names (as plain four-digit numbers). */
+export function derivParts(deriv: string): { t: string; num?: string }[] {
+  const out: { t: string; num?: string }[] = [];
+  const re = /([HG])(\d{1,4})/g;
+  let at = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(deriv))) {
+    if (m.index > at) out.push({ t: deriv.slice(at, m.index) });
+    out.push({ t: m[0], num: m[1] + m[2].padStart(4, "0") });
+    at = m.index + m[0].length;
+  }
+  if (at < deriv.length) out.push({ t: deriv.slice(at) });
+  return out;
+}
+
+export type MotifVerse = {
+  ref: string;
+  work: string;
+  book: string;
+  ch: number;
+  v: string;
+  /** The word as this verse writes it (checked by the build). */
+  forms: string[];
+  /** part: the quote is a marked part of the verse. */
+  orig: { version: string; abbr: string; text: string; part?: boolean };
+  en: { version: string; abbr: string; text: string; part?: boolean };
+};
+export type MotifEntry = {
+  trad: string;
+  article: string;
+  lang: string;
+  word: string;
+  translit: string;
+  strong?: string;
+  count?: number;
+  gloss: string;
+  own: string;
+  verses: MotifVerse[];
+};
+export type Motif = {
+  id: string;
+  title: string;
+  line: string;
+  entries: MotifEntry[];
+  compare: { kind: "related" | "unrelated" | "translation"; text: string }[];
+  /** total: the Hebrew word's verses (in the sense, if given); of: those with Septuagint text lined up; hit: with the Greek family. */
+  lxx: { strong: string; greek: string; sense?: string; total: number; of: number; hit: number }[];
+};
+/** The sets across traditions (scripts/build-word-motifs.mts), loaded when the tab opens; null if it couldn't be had. */
+export const loadMotifs = () => getJson<{ motifs: Motif[]; credits: string[] }>("/word-journeys/motifs.json");

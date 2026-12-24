@@ -20,7 +20,7 @@ import themes from "../../public/themes/index.json";
 import articleIndex from "../../public/articles/index.json";
 import type { ArticleSummary } from "./articles";
 import { PUBLIC_LAB_PAGES } from "./study-lab";
-import { POP_PAGES, popPagePath } from "./pop-pages";
+import { POP_PAGES, popIndexable, popPagePath } from "./pop-pages";
 
 export type SitemapEntry = { url: string; lastModified?: string; priority?: number };
 export type SitemapPart = { id: string; entries: SitemapEntry[] };
@@ -93,7 +93,7 @@ export function sitemapParts(side: Side, origin = SITE): SitemapPart[] {
       ? [
           { url: `${origin}/study-lab`, priority: 0.6 },
           ...PUBLIC_LAB_PAGES.map((p) => ({ url: `${origin}${p.href}`, priority: 0.5 })),
-          ...POP_PAGES.map((p) => ({ url: `${origin}${popPagePath(p.item.id)}`, priority: 0.4 })),
+          ...POP_PAGES.filter(popIndexable).map((p) => ({ url: `${origin}${popPagePath(p.item.id)}`, priority: 0.4 })),
         ]
       : [];
 

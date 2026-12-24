@@ -10,6 +10,8 @@ import { releasedDives } from "@/lib/deep-dives";
 
 /** Deep dives that are also published articles (pop-<id>, scripts/build-deepdive-articles.mts): a preview in review stays unlinked. */
 const ARTICLE_DIVES = (articleIndex as ArticleSummary[]).filter((a) => a.status === "published" && a.slug.startsWith("pop-")).map((a) => a.slug.slice(4));
+/** The published articles an item links to (PopItem.article): one in review stays unlinked. */
+const ARTICLES = (articleIndex as ArticleSummary[]).filter((a) => a.status === "published").map((a) => a.slug);
 
 /**
  * Pop culture Bible (study lab, asked for by my brother, Nov 28): sayings, film themes, books, films and songs that
@@ -21,5 +23,5 @@ export default function Page() {
   if (SITE_SIDE !== "scriptures") notFound();
   // deep dives with a release date stay off until 7 AM ET that day (the page re-checks in the browser, and shows a
   // founder's device the rest as previews)
-  return <PopCultureBible articleDives={ARTICLE_DIVES} released={releasedDives().map((d) => d.id)} />;
+  return <PopCultureBible articleDives={ARTICLE_DIVES} articles={ARTICLES} released={releasedDives().map((d) => d.id)} />;
 }

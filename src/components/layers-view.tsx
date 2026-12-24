@@ -15,8 +15,9 @@ import { lettersOf, tokensOf, valueOf, wordsOf, type Letter, type Script } from 
 import { LAYER_GLOSSES } from "@/lib/layer-glosses";
 import { GENESIS_1 } from "@/lib/layer-gen1";
 import { LabTopBar } from "./lab-top-bar";
+import { FamousNumbers, SIZE_COLOUR, ValueTables, VerseCounter, WordCounter } from "./letters-tools";
+import { LETTER_PUZZLES, type Puzzle } from "@/lib/letter-examples";
 
-const SIZE_COLOUR = ["#f59e0b", "#60a5fa", "#c084fc", "#f472b6"]; // ones, tens, hundreds, thousands
 const sizeOf = (v: number) => (v >= 1000 ? 3 : v >= 100 ? 2 : v >= 10 ? 1 : 0);
 const firstDigit = (v: number) => Number(String(v)[0]);
 const SYSTEM: Record<Script, { name: string; how: string }> = {
@@ -106,7 +107,7 @@ const VerseText = memo(function VerseText({ text, script, lit }: { text: string;
         if (!part || /^[\s\u05BE]+$/.test(part) || !counted.has(part) || !lettersOf(part, script).length) return <span key={i}>{part}</span>;
         n++;
         return (
-          <span key={i} className={n === lit ? "rounded bg-accent/30 text-ink" : undefined}>
+          <span key={i} className={n === lit ? "rounded bg-accent-mid text-ink" : undefined}>
             {part}
           </span>
         );
@@ -422,7 +423,7 @@ function ChapterCard() {
   };
   const gloss = word !== null ? focusVerse.words[word] : undefined;
   return (
-    <section className="space-y-3 rounded-2xl border border-line bg-panel p-4">
+    <section id="verse-gen" className="scroll-mt-16 space-y-3 rounded-2xl border border-line bg-panel p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="font-serif text-xl font-semibold text-ink">
           Genesis 1{chosen.length === GENESIS_1.length ? "" : chosen.length === 1 ? `:${chosen[0]}` : ` · ${chosen.length} verses`}
@@ -717,42 +718,9 @@ function VerseCard({ v }: { v: (typeof LAYER_VERSES)[number] }) {
 
 /* ---------------- puzzles ---------------- */
 
+/** What's solved, kept on this device (lab-badges.ts reads it too); the puzzles themselves: letter-examples.ts. */
 const SOLVED_KEY = "va-layers:v1";
-type Puzzle = { id: string; ask: string; hint: string; answer: string; check: (a: string) => boolean; after: string };
-const PUZZLES: Puzzle[] = [
-  {
-    id: "86",
-    ask: "In Genesis 1:1, one word adds up to 86. Which word is it? (Type it in English.)",
-    hint: "It's the third word: the one who creates.",
-    answer: "God (Elohim, אֱלֹהִים)",
-    check: (a) => /^(god|elohim|elohiym)$/i.test(a.trim()),
-    after: "Elohim: aleph 1 + lamed 30 + he 5 + yod 10 + mem 40 = 86.",
-  },
-  {
-    id: "373",
-    ask: "John 1:1 says one word three times. What is that word's value?",
-    hint: "The Word: lambda, omicron, gamma, omicron, sigma.",
-    answer: "373",
-    check: (a) => a.trim() === "373",
-    after: "Logos: 30 + 70 + 3 + 70 + 200 = 373, said three times in one verse.",
-  },
-  {
-    id: "786",
-    ask: "What is the value of the whole first verse of the Quran?",
-    hint: "Add its 19 counted letters (the small alif isn't counted).",
-    answer: "786",
-    check: (a) => a.trim() === "786",
-    after: "786: a number some Muslims, mainly in South Asia, write in place of the Bismillah.",
-  },
-  {
-    id: "73",
-    ask: "Genesis 1:1 adds up to 2701. That's 37 times what?",
-    hint: "Divide, or try the number with 37's digits turned around.",
-    answer: "73",
-    check: (a) => a.trim() === "73",
-    after: "2701 = 37 × 73, and 37 and 73 are each other's mirror. Make of it what you will; it's arithmetic, not a message.",
-  },
-];
+const PUZZLES = LETTER_PUZZLES;
 
 function Puzzles() {
   const [solved, setSolved] = useState<string[]>([]);
@@ -806,7 +774,7 @@ function Open({ p, onSolve }: { p: Puzzle; onSolve: () => void }) {
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          if (p.check(a)) onSolve();
+          if (p.accept.test(a.trim())) onSolve();
           else setWrong(wrong + 1);
         }}
         className="flex gap-2"
@@ -853,21 +821,55 @@ export function LayersView() {
         </div>
         <h1 className="font-serif text-3xl font-semibold text-ink">Letters as numbers</h1>
         <p className="text-muted">
-          In Hebrew, Greek and Arabic every letter was also a number, so every verse has a sum and a shape (and, for the Bible
-          verses, a row of tones). Here are three first verses, exactly as written, with their letters counted the traditional ways. Each bead is a
-          letter: <span style={{ color: SIZE_COLOUR[0] }}>ones</span>, <span style={{ color: SIZE_COLOUR[1] }}>tens</span>,{" "}
+          Hebrew, Greek and Arabic once had no separate digits: the alphabet was the number line, so every word has a sum.
+          Count any word or verse here the traditional ways (Hebrew gematria, Greek isopsephy, Arabic abjad), see the famous
+          numbers, and see three first verses drawn as beads (the Bible verses also played as tones). Each bead is a letter:{" "}
+          <span style={{ color: SIZE_COLOUR[0] }}>ones</span>, <span style={{ color: SIZE_COLOUR[1] }}>tens</span>,{" "}
           <span style={{ color: SIZE_COLOUR[2] }}>hundreds</span>, <span style={{ color: SIZE_COLOUR[3] }}>a thousand</span>.
         </p>
-        <p className="text-xs text-faint">
-          This is art and puzzle built on real traditions, not a hidden code or prophecy. The texts are never changed; we only
-          count their letters.
-        </p>
+        <div className="space-y-1 rounded-xl border border-line bg-raised px-3 py-2 text-sm text-muted">
+          <p>
+            <strong className="text-ink">A traditional way of reading, not proof.</strong> In Judaism and Islam this counting is a
+            living practice, used for teaching, memory, art and devotion. As evidence it proves nothing: every number is shared by
+            many words (each count below shows how many), so with enough spellings the method can find anything.
+          </p>
+          <p className="text-xs text-faint">The texts are never changed; we only count their letters.</p>
+        </div>
+        {/* the page's parts, for a phone that would otherwise scroll a long way */}
+        <nav aria-label="On this page" className="flex flex-wrap gap-1.5 text-xs">
+          {[
+            ["#count", "Count a word"],
+            ["#verse", "Count a verse"],
+            ["#famous", "Famous numbers"],
+            ["#verse-gen", "Three first verses"],
+            ["#puzzles", "Puzzles"],
+            ["#tables", "Letter values"],
+          ].map(([href, label]) => (
+            <a key={href} href={href} className="inline-flex min-h-9 items-center rounded-full border border-line px-3 text-ink hover:bg-raised">
+              {label}
+            </a>
+          ))}
+          <Link href="/articles/letters-as-numbers" className="inline-flex min-h-9 items-center rounded-full border border-line px-3 text-accent hover:bg-raised">
+            Read the essay →
+          </Link>
+        </nav>
       </header>
+      <WordCounter />
+      <VerseCounter />
+      <FamousNumbers />
+      <h2 className="pt-2 font-serif text-2xl font-semibold text-ink">Three first verses, as beads and tones</h2>
       <ChapterCard />
       {LAYER_VERSES.filter((v) => v.id !== "gen").map((v) => (
         <VerseCard key={v.id} v={v} />
       ))}
       <Puzzles />
+      <ValueTables />
+      {/* the essay on the same subject (and it links back here: data/articles/letters-as-numbers, cross-links.ts) */}
+      <Link href="/articles/letters-as-numbers" className="block rounded-2xl border border-line bg-panel p-4 hover:bg-raised">
+        <span className="text-xs font-semibold uppercase tracking-wide text-faint">The essay</span>
+        <span className="mt-1 block font-serif text-lg font-semibold text-ink">Letters as Numbers: Gematria, Abjad and the Sefer Yetzirah</span>
+        <span className="mt-1 block text-sm text-muted">The history behind these counts, from the rabbis and Irenaeus to Persian chronograms, and why the method can find anything. →</span>
+      </Link>
       <footer className="space-y-1 text-xs text-faint">
         <p>
           Quran text from the Tanzil Project (

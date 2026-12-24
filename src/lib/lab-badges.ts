@@ -9,6 +9,7 @@
  * Old Safari safe: no .at, no structuredClone, no groupBy.
  */
 import { touch } from "./stamps";
+import { LETTER_PUZZLE_IDS } from "./letter-examples";
 
 /** The little counters some pages add (sets of things opened, and best numbers). */
 const COUNTS = "va-lab:v1";
@@ -78,7 +79,7 @@ export const ALL_LAB_BADGES: LabBadge[] = [
   { id: "cartographer", name: "Cartographer", icon: "🗺️", how: "Open 100 places in Time and place.", href: "/time-and-place" },
   { id: "echo-hunter", name: "Echo hunter", icon: "🔔", how: "Open 25 pairs of books in Echoes.", href: "/echoes" },
   { id: "swift-reader", name: "Swift reader", icon: "⚡", how: "Read a whole chapter at 600 words a minute or faster in the Speed reader.", href: "/speed-reader" },
-  { id: "letters-as-numbers", name: "Letters as numbers", icon: "🔢", how: "Solve all 4 puzzles in Letters as numbers.", href: "/aleph-alpha-alif" },
+  { id: "letters-as-numbers", name: "Letters as numbers", icon: "🔢", how: `Solve all ${LETTER_PUZZLE_IDS.length} puzzles in Letters as numbers.`, href: "/aleph-alpha-alif" },
   // more (my brother, hub 4de9ca22): public tools only, from what they already keep. Ids never change once out; new ones
   // go at the end.
   { id: "word-wanderer", name: "Word wanderer", icon: "🔤", how: "Follow 10 different words in Word journeys.", href: "/word-journeys" },
@@ -231,7 +232,8 @@ export async function labStatus(): Promise<Record<string, LabStatus>> {
   got["swift-reader"] = [Math.min(c.b.wpm ?? 0, 600), 600];
 
   const solved = readJson("va-layers:v1");
-  got["letters-as-numbers"] = [Array.isArray(solved) ? solved.filter((x, i, all) => typeof x === "string" && all.indexOf(x) === i).length : 0, 4];
+  // (the puzzles grew from 4 to 7 on Dec 23, hub fee6cfd5; a badge already earned stays earned)
+  got["letters-as-numbers"] = [Array.isArray(solved) ? LETTER_PUZZLE_IDS.filter((id) => solved.includes(id)).length : 0, LETTER_PUZZLE_IDS.length];
 
   // remember newly earned ones (kept even if the page's own data is cleared later)
   const earned = readEarned();

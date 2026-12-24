@@ -23,12 +23,19 @@ export const WORD_STUDY_MIN = 4;
 export type LabLine = { href: string; text: string };
 
 /**
- * The line at the end of an article: a Pop culture Bible article goes to that tool; a word study (at least
+ * The line at the end of an article: an article written beside one tool goes to it (ARTICLE_TOOL); a Pop culture Bible article goes to that tool; a word study (at least
  * WORD_STUDY_MIN Hebrew or Greek words in this depth's study guide, and at least half of its words) goes to Word
  * journeys, which follows exactly those two languages; anything else to the Study lab itself. (No reliable signal for
  * places yet: the guide's names don't tell a place from a person, so Time and place isn't picked.)
  */
-export function labLineFor(article: Pick<Article, "series" | "tiers">, depth: Depth): LabLine {
+/** Articles written beside one lab tool: their line names it (my brother, hub fee6cfd5: the essay and the tool link both ways). */
+export const ARTICLE_TOOL: Record<string, LabLine> = {
+  "letters-as-numbers": { href: "/aleph-alpha-alif", text: "Count any word or verse yourself in Letters as numbers" },
+};
+
+export function labLineFor(article: Pick<Article, "series" | "tiers"> & { slug?: string }, depth: Depth): LabLine {
+  const tool = article.slug ? ARTICLE_TOOL[article.slug] : undefined;
+  if (tool) return tool;
   if (article.series === POP_SERIES) return { href: "/pop-culture-bible", text: "More films, books and sayings in the Pop culture Bible" };
   const words = (article.tiers[depth]?.study ?? []).filter((r) => r.kind === "word");
   const biblical = words.filter((r) => r.lang === "Hebrew" || r.lang === "Greek").length;
