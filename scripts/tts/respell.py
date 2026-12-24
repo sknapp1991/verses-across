@@ -71,6 +71,41 @@ def _references(t: str) -> str:
     return t
 
 
+# Dec 24 2026 (third read-aloud run: Siddur, Pure Land sutras, Origin of Man, Zohar, Ramcharitmanas), each checked
+# against the voice's phonemes. Siddur: Hebrew words the voice says with an English "ch", "j" or soft g.
+_SIDDUR = {
+    "Cong.": "Congregation", "Chanukah": "Hanukkah", "Chamochah": "Kha-mokha", "Selichah": "Selikha",
+    "Selichoth": "Selikhoth", "Geulah": "Gay-oolah", "Gevurot": "Ghevurot", "Zebachim": "Zevahim", "Rachum": "Rahum",
+    "Tachanun": "Tahanun", "Malchut": "Malkhut", "Barechu": "Barkhu", "Hamapil": "Hamappeel", "Refuah": "Refooah",
+}
+# Mathers' short reference names (said as "prov", "kant", "egzod"), expanded only before a chapter number.
+_BOOKS = {
+    "Gen": "Genesis", "Exod": "Exodus", "Lev": "Leviticus", "Levit": "Leviticus", "Num": "Numbers", "Deut": "Deuteronomy",
+    "Josh": "Joshua", "Sam": "Samuel", "Chron": "Chronicles", "Est": "Esther", "Ps": "Psalm", "Psa": "Psalm",
+    "Prov": "Proverbs", "Eccl": "Ecclesiastes", "Eccles": "Ecclesiastes", "Cant": "Canticles", "Isa": "Isaiah",
+    "Is": "Isaiah", "Jer": "Jeremiah", "Lam": "Lamentations", "Ezek": "Ezekiel", "Dan": "Daniel", "Hos": "Hosea",
+    "Obad": "Obadiah", "Mic": "Micah", "Hab": "Habakkuk", "Zeph": "Zephaniah", "Zech": "Zechariah",
+    "Zach": "Zechariah", "Mal": "Malachi",
+}
+
+
+def _words(t: str, table: "dict[str, str]") -> str:
+    for a, b in table.items():
+        t = re.sub(rf"(?<![^\W\d_]){re.escape(a)}(?![^\W\d_])", b, t)
+    return t
+
+
+def _no_marks(t: str, keep: str = "") -> str:
+    return "".join(c if c in keep else "".join(x for x in unicodedata.normalize("NFD", c) if not unicodedata.combining(x))
+                   for c in unicodedata.normalize("NFC", t))
+
+
+def _say(t: str, sounds: "dict[str, str]") -> str:
+    """Kokoro's "[word](/phonemes/)" form, for names no plain respelling gets right."""
+    return re.sub(rf"(?<![^\W\d_])(?:{'|'.join(sorted(map(re.escape, sounds), key=len, reverse=True))})(?![^\W\d_])",
+                  lambda m: f"[{m[0]}](/{sounds[m[0]]}/)", t)
+
+
 def respell(t: str, work: str = "") -> str:
     # Ligatures: "Phœnician" was said "fo-nishan" and "Æschylus" "EE-shilus"; spelled out they are read properly.
     t = t.replace("œ", "oe").replace("Œ", "Oe").replace("æ", "ae").replace("Æ", "Ae")
@@ -88,6 +123,34 @@ def respell(t: str, work: str = "") -> str:
     # Mead's macrons: not spelled out, but "Aphroditē" came out as "AF-ro-dite"; without the mark it is said right.
     if work == "hermetica":
         t = unicodedata.normalize("NFC", unicodedata.normalize("NFD", t).replace("\u0304", ""))
+    # Verse and section ranges: "Deut. 6. 4—9" was read "six four nine".
+    if work in ("siddur", "zohar"):
+        t = re.sub(r"(?<=\d)\s*[-\u2013\u2014]\s*(?=\d)", " to ", t)
+    if work == "siddur":
+        t = _words(t, _SIDDUR)
+    if work == "zohar":
+        t = re.sub(r"\b([A-Z][a-z]+)\.(?=\s*\d)", lambda m: _BOOKS.get(m[1], m[1] + "."), t)
+        t = t.replace("§§", "sections ").replace("§", "section ").replace("viz.", "namely")
+        t = _words(t, {"Schimeon": "Shimeon", "Däath": "Da-ath", "II": "I I"})  # II = two letters Yod
+    # Müller and Takakusu: the circumflexes are said well and help the stress; ṅ and ñ are spelled out as code.
+    if work in ("sukhavati-larger", "amitayurdhyana"):
+        t = unicodedata.normalize("NFC", t)
+        t = t.replace("Mañgusr", "Manjushr").replace("Gaṅg", "Gang").replace("ṅ", "n").replace("ñ", "n")
+        t = t.replace("Ânanda", "Ananda").replace("Srâvaka", "Shravaka").replace("viz.", "namely")
+        t = _say(t, {"Amitâyus": "ˌʌmɪtˈɑjʊs", "Amitâyu": "ˌʌmɪtˈɑju"})
+    # Nukariya: macrons and dotted letters came out as letter names.
+    if work == "origin-of-man":
+        t = unicodedata.normalize("NFC", t).replace("ṁ", "m")
+        t = re.sub("[çÇṣśṢŚ]", lambda m: "Sh" if m[0].isupper() else "sh", t)
+        t = _no_marks(t, "éèÉÈ")
+        v = "vɪʤnjˈɑnə"
+        t = _say(t, {"Vijnana": v, "vijnana": v, "Vijnanas": v + "z", "vijnanas": v + "z"})
+    # Growse: the acute accents are mostly read well; these names were not. Indian digit grouping: "1,00,000".
+    if work == "ramcharitmanas":
+        t = unicodedata.normalize("NFC", t)
+        t = re.sub(r"\b(\d),00,000\b", r"\g<1>00,000", t)
+        t = _words(t, {"Mayá": "Maaya", "Siva": "Shiva", "Avadh": "Awadh"})
+        t = _say(t, {"Ayodhyá": "əjˈOdjə"})
     indic = work in ("tamil-saivite-hymns", "alvar-hymns")
     if indic or work in ("mandaean-john-book", "tarjuman-al-ashwaq", "yezidi-books", "bijak"):
         t = unicodedata.normalize("NFC", t).replace("\u202f", " ").replace("ᵉ", "e")

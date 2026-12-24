@@ -57,6 +57,21 @@ if respell("Perunduṛai Śiva Kaṇṇan", "tamil-saivite-hymns") != "Perundura
     bad.append("tamil check")
 if respell("Heimarmenē, Erōs, Aphroditē; belovèd", "hermetica") != "Heimarmene, Eros, Aphrodite; belovèd":
     bad.append("hermetica macron check")
+for work, a, b in (
+    ("siddur", "Cong. and Reader. On Chanukah; [Selichah]", "Congregation and Reader. On Hanukkah; [Selikha]"),
+    ("zohar", "Prov. iii. 19; Cant. v. 2; §§ 42, 47, § 29, viz. Schimeon", "Proverbs 3. 19; Canticles 5. 2; sections  42, 47, section  29, namely Shimeon"),
+    ("zohar", "He is. 2 more", "He is. 2 more"),
+    ("zohar", "§§ 38-57; II=I×I", "sections  38 to 57; I I=I×I"),
+    ("siddur", "Deut. vi. 4—9.", "Deut. 6. 4 to 9."),
+    ("amitayurdhyana", "Amitâyus", "[Amitâyus](/ˌʌmɪtˈɑjʊs/)"),
+    ("origin-of-man", "Ālaya-vijñāna", "Alaya-[vijnana](/vɪʤnjˈɑnə/)"),
+    ("sukhavati-larger", "Ânanda, Gaṅgâ, Srâvakas, Sukhâvatî", "Ananda, Gangâ, Shravakas, Sukhâvatî"),
+    ("amitayurdhyana", "Mañgusrî", "Manjushrî"),
+    ("origin-of-man", "Açvaghoṣa's Çāstra, Avataṁsaka, Dharma-lakṣaṇa", "Ashvaghosha's Shastra, Avatamsaka, Dharma-lakshana"),
+    ("ramcharitmanas", "Ráma of Ayodhyá, Siva's Mayá, 1,00,000 horses", "Ráma of [Ayodhyá](/əjˈOdjə/), Shiva's Maaya, 100,000 horses"),
+):
+    if respell(a, work) != b:
+        bad.append(f"{work}: {a!r} -> {respell(a, work)!r}, wanted {b!r}")
 if respell("Aphroditē") != "Aphroditē":
     bad.append("macrons kept outside hermetica")
 print("\n".join(bad) or f"ok: {len(CHANGED)} changed, {len(SAME)} unchanged, tamil check, hermetica macrons")
