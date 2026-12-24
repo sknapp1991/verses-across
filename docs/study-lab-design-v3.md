@@ -180,7 +180,7 @@ left to right; asked what "count any verse" is ultimately for; loves the famous 
 +--------------------------------------------------------------------------------+
 | LETTERS AS NUMBERS  Every letter is a number. Hear a verse as music. [painting]  |
 | About this tool ▾ (history + "a traditional way of reading, not proof")          |
-| START HERE (1) Hear John 1:1 as tones ── (2) Count your name ── (3) Famous nos   |
+| START HERE (1) Hear Genesis 1:1 as tones ── (2) Count your name ── (3) Famous n |
 +-------------+---------------------------------------------------+--------------+
 | RAIL        | TONES (first, big): Genesis 1:1 beads + ▶ play      | PANEL        |
 | Tones       |   tabs: Hebrew · Greek · Arabic    ← reads right-to- | Letter key   |

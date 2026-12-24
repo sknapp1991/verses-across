@@ -7,10 +7,11 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { ARABIC_LETTERS, fromLatin, GREEK_LETTERS, HEBREW_LETTERS, knownSpelling, KNOWN_SPELLINGS, letterValue, scriptOf, tokensOf, valueOf, wordsOf, type Script } from "../src/lib/letter-values";
+import { ARABIC_LETTERS, fromLatin, GREEK_LETTERS, HEBREW_LETTERS, knownSpelling, KNOWN_SPELLINGS, lettersOf, letterValue, scriptOf, tokensOf, valueOf, wordsOf, type Script } from "../src/lib/letter-values";
 import { FAMOUS, LETTER_PUZZLES, LETTER_PUZZLE_IDS, SEFER_YETZIRAH } from "../src/lib/letter-examples";
 import { LETTER_TEXTS, letterReadHref } from "../src/lib/letter-texts";
 import { labLineFor } from "../src/lib/cross-links";
+import { keyLetter, LETTER_SOUND, soundOf, TRY_WORDS } from "../src/lib/letter-sounds";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f: string) => readFileSync(path.join(root, f), "utf8");
@@ -167,7 +168,7 @@ for (const id of ["count", "verse", "famous", "tables"]) ok(read("src/components
 ok(view.includes('id="verse-gen"') && view.includes('id="puzzles"'), "#verse-gen and #puzzles exist");
 
 // ---- old Safari (15.6) and lazy data
-for (const f of ["src/components/letters-tools.tsx", "src/lib/letter-values.ts", "src/lib/letter-examples.ts", "src/lib/letter-texts.ts"]) {
+for (const f of ["src/components/letters-tools.tsx", "src/components/layers-view.tsx", "src/lib/letter-values.ts", "src/lib/letter-sounds.ts", "src/lib/letter-examples.ts", "src/lib/letter-texts.ts"]) {
   const src = read(f);
   ok(!/\(\?<[=!]/.test(src), `${f}: no lookbehind`);
   ok(!/\.at\(/.test(src) && !/structuredClone/.test(src) && !/:has\(/.test(src) && !/\.findLast\(/.test(src), `${f}: no newer APIs`);
@@ -181,6 +182,49 @@ for (const w of ["constructor", "__proto__", "toString", "hasOwnProperty"]) for 
   let fine = true;
   try { fine = typeof fromLatin(w, s) === "string" && !knownSpelling(w, s) && typeof valueOf(fromLatin(w, s), s) === "number"; } catch { fine = false; }
   ok(fine, `"${w}" in ${s} is plain letters`);
+}
+
+// ---- Study lab v3 (docs/study-lab-design-v3.md 5.2): the letter key and English-first try words
+const ROWS: Record<Script, { ch: string }[]> = { hebrew: HEBREW_LETTERS, greek: GREEK_LETTERS, arabic: ARABIC_LETTERS };
+for (const s of ["hebrew", "greek", "arabic"] as Script[]) {
+  for (const r of ROWS[s]) ok(!!soundOf(r.ch, s) && keyLetter(r.ch, s) === r.ch, `${s} ${r.ch}: the key gives its sound and its own row`);
+  eq(Object.keys(LETTER_SOUND[s]).length, ROWS[s].length, `${s}: one sound per letter in the key, no extras`);
+}
+// a letter seen in a word lights a row the key has (final sigma, accented capitals, hamza seats, ta marbuta, Persian letters)
+for (const [ch, s, row] of [["ς", "greek", "σ"], ["Ἰ", "greek", "ι"], ["\u0345", "greek", "ι"], ["أ", "arabic", "ا"], ["ة", "arabic", "ه"], ["گ", "arabic", "ك"], ["ם", "hebrew", "ם"]] as [string, Script, string][])
+  eq(keyLetter(ch, s), row, `${ch} lights the key's ${row}`);
+for (const t of [["hebrew", "בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים"], ["greek", "Ἐν ἀρχῇ ἦν ὁ λόγος"], ["arabic", "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ"]] as [Script, string][])
+  for (const l of lettersOf(t[1], t[0]).map((x) => x.ch)) ok(ROWS[t[0]].some((r) => r.ch === keyLetter(l, t[0])), `${t[0]}: the counted letter ${l} has a row in the key`);
+ok(TRY_WORDS.length >= 6 && (["hebrew", "greek", "arabic"] as Script[]).every((s) => TRY_WORDS.some((t) => t.script === s)), "try words in all three alphabets");
+for (const t of TRY_WORDS) {
+  ok(knownSpelling(t.say, t.script), `try word "${t.say}" uses its usual ${t.script} spelling`);
+  ok(/^[A-Za-z][A-Za-z ]*$/.test(t.en) && t.en.toLowerCase() !== t.say.toLowerCase() || t.en === "David", `try word "${t.say}" has its English ("${t.en}")`);
+  ok(valueOf(fromLatin(t.say, t.script), t.script) > 0, `try word "${t.say}" counts`);
+}
+{
+  const tools = read("src/components/letters-tools.tsx");
+  const page = read("src/components/layers-view.tsx");
+  // the try chip shows the English first, then the word, its Latin spelling and its value
+  const chip = tools.slice(tools.indexOf("{TRY.map("), tools.indexOf("which words make it?"));
+  ok(chip.lastIndexOf("{t.en}") > 0 && chip.lastIndexOf("{t.en}") < chip.indexOf("{word}") && chip.indexOf("{word}") < chip.lastIndexOf("{t.say}") && chip.lastIndexOf("{t.say}") < chip.lastIndexOf("valueOf(word"), "try chips read: English · word · spelling · value");
+  ok(tools.includes('id="tables"') && page.includes("aside={<LetterKey />}"), "the letter key is the side panel (#tables)");
+  ok(/letterHover\(script, l\.ch\)/.test(page) && /className="lt-b"/.test(page), "the beads light the letter key");
+  ok((tools.match(/letterHover\(/g) ?? []).length >= 4, "chips, the keyboard, the key and the Sefer Yetzirah letters light the key");
+  ok(/onFocus: \(\) => letterFocus\.set/.test(tools), "the key lights on focus too, not only on hover");
+  for (const f of FAMOUS) ok(tools.includes(`${/^[a-z]+$/.test(f.id) ? f.id : `"${f.id}"`}: { en:`), `famous ${f.id} has a plain English name on its tile`);
+  // Fable, Dec 24: a tab change (by tap or by #verse-… link) stops the tones; the Quran's tab never sounds
+  const setTabFn = page.slice(page.indexOf("const setTab = (t: Tab) => {"), page.indexOf("const [scrollTo, setScrollTo]"));
+  ok(/stopPlaying\?\.\(\)/.test(setTabFn) && setTabFn.indexOf("stopPlaying") < setTabFn.indexOf("setTabState(t)"), "a tab change stops the tones before switching");
+  const hashGo = page.slice(page.indexOf("const t = TAB_OF[window.location.hash];"), page.indexOf('window.addEventListener("hashchange", go)'));
+  ok(/stopPlaying\?\.\(\)/.test(hashGo), "a #verse-… link stops the tones too");
+  ok(/script === "arabic" \? \(\s*<span[^>]*>No tones for the Quran/.test(page), "the Quran's tab has no play button");
+  ok(page.includes("after={<LettersFooter />}"), "the footer comes after the columns, so the letter key (below 1280px) is before it");
+  ok(tools.includes("checking a claim yourself") && tools.includes("A match isn&rsquo;t a link between verses."), "Count a verse frames the same-total search honestly");
+  ok(/\{ever && <VerseCounterBody \/>\}/.test(tools), "folding the verse counter keeps its place");
+  ok(page.indexOf("<Tones ") > 0 && page.indexOf("<Tones ") < page.indexOf("<WordCounter />"), "the tones come first");
+  ok(/hidden=\{!open\}/.test(tools) && tools.includes("What it&rsquo;s for:"), "Count a verse says what it is for and stays folded until asked");
+  ok(tools.includes("export function Dir(") && (page.match(/<(Dir|ViewDir) /g) ?? []).length >= 2, "strands and words say which way they read");
+  ok(!/\.\w+\/\d{1,3}\b/.test((tools + page).replace(/\/\/[^\n]*/g, "").replace(/https?:[^\s"]+/g, "").match(/className="[^"]*"/g)?.join(" ") ?? ""), "no colour/opacity classes (Tailwind's color-mix, not in Safari 15.6)");
 }
 console.log(`${checks - fails}/${checks} checks passed`);
 if (fails) process.exit(1);

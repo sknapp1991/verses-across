@@ -1,29 +1,46 @@
 "use client";
 /**
- * The hidden layer (hub c74b9402). Three opening verses (Genesis 1:1 in Hebrew, John 1:1 in Greek, the Quran's first
- * verse in Arabic) shown exactly as written, with each counted letter as a bead on a strand, coloured by its size
- * (ones, tens, hundreds, thousands), and played as a short melody: a letter's first digit picks the note, its size the
- * octave. Then puzzles, solved only from the verses themselves; what you've solved is kept on this device.
- * Art and puzzle, built on the real traditions (gematria, isopsephy, abjad): never offered as hidden prophecy.
+ * Letters as numbers (/aleph-alpha-alif; hub c74b9402, then fee6cfd5). Three opening verses (Genesis 1 in Hebrew,
+ * John 1:1 in Greek, the Quran's first verse in Arabic) shown exactly as written, with each counted letter as a bead on
+ * a strand, coloured by its size (ones, tens, hundreds, thousands), and the Bible verses played as a short melody: a
+ * letter's first digit picks the note, its size the octave. Then counting your own name, the famous numbers, counting
+ * any verse, puzzles solved only from the verses themselves (what you've solved is kept on this device), and the
+ * letter key. Art and puzzle, built on the real traditions (gematria, isopsephy, abjad): never offered as hidden
+ * prophecy.
+ *
+ * Study lab v3 (docs/study-lab-design-v3.md 5.2, Dec 24; my brother's notes: too much up front, "numbers as tones" was
+ * 4,000 px down, English for the words, which way each script reads, what is "count any verse" for, he loves the
+ * famous numbers): on ToolShell. The tones come first, big, with Hebrew · Greek · Arabic tabs and one play button; every
+ * word has its English under it; the letter key is the side panel; the long introduction and "not proof" sit under
+ * "About this tool". The old anchors still open the same things: #count, #verse, #famous, #puzzles, #tables, and
+ * #verse-gen, #verse-jhn, #verse-fatiha (each opens its tab).
  */
 import Link from "next/link";
-import { createContext, memo, useDeferredValue, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, memo, useDeferredValue, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { LabPage } from "./lab-page";
 import { askAboutVerse, openAi } from "@/lib/ai-chat";
 import { LAYER_VERSES } from "@/lib/layer-verses";
 import { lettersOf, tokensOf, valueOf, wordsOf, type Letter, type Script } from "@/lib/letter-values";
 import { LAYER_GLOSSES } from "@/lib/layer-glosses";
 import { GENESIS_1 } from "@/lib/layer-gen1";
-import { LabTopBar } from "./lab-top-bar";
-import { FamousNumbers, SIZE_COLOUR, ValueTables, VerseCounter, WordCounter } from "./letters-tools";
+import { Dir, FamousNumbers, LANG, LetterCaption, LetterChips, LetterKey, LetterLight, letterFocus, letterHover, scrollBehavior, SIZE_COLOUR, VerseCounter, WordCounter } from "./letters-tools";
 import { LETTER_PUZZLES, type Puzzle } from "@/lib/letter-examples";
+import { FlowSection, Reveal, ToolShell, type ShellSection, type StartStep } from "./lab/tool-shell";
 
 const sizeOf = (v: number) => (v >= 1000 ? 3 : v >= 100 ? 2 : v >= 10 ? 1 : 0);
 const firstDigit = (v: number) => Number(String(v)[0]);
+/** Coordinates kept to two places, so the server's and the browser's sums draw the same picture (no hydration mismatch). */
+const r2 = (x: number) => Math.round(x * 100) / 100;
 const SYSTEM: Record<Script, { name: string; how: string }> = {
   hebrew: { name: "Gematria", how: "Hebrew letters count 1–9, then 10–90, then 100–400 (aleph 1, bet 2 … tav 400); a final letter counts as its usual form." },
   greek: { name: "Isopsephy", how: "Greek letters count 1–9, 10–90, 100–800 (alpha 1 … omega 800), with the old numerals stigma (6), koppa (90) and sampi (900); an iota written under a letter counts as an iota." },
   arabic: { name: "Abjad", how: "Arabic letters in the old abjad order count 1–9, 10–90, 100–1000 (alif 1 … ghayn 1000); vowel marks and the small alif are not counted." },
+};
+/** Each first verse in English (public domain: KJV; Pickthall's Quran, 1930), shown above the original. */
+const ENGLISH: Record<string, { text: string; from: string }> = {
+  gen: { text: "In the beginning God created the heaven and the earth.", from: "KJV" },
+  jhn: { text: "In the beginning was the Word, and the Word was with God, and the Word was God.", from: "KJV" },
+  fatiha: { text: "In the name of Allah, the Beneficent, the Merciful.", from: "Pickthall" },
 };
 
 /* ---------------- sound ---------------- */
@@ -77,13 +94,16 @@ function playStrand(letters: Letter[], onStep: (i: number) => void, speed = 1): 
   return stop;
 }
 
+/** "Hear Genesis 1:1 as tones" (the first Start step) asks the Genesis card to play. */
+const PLAY_EVENT = "va-letters:play";
+
 /** How fast the tones go (my brother's ask): kept for the page while it's open. */
 const SPEEDS = [0.5, 0.75, 1, 1.5, 2, 3];
 function Tempo({ speed, onChange }: { speed: number; onChange: (s: number) => void }) {
   return (
-    <label className="flex items-center gap-1 text-xs text-muted">
+    <label className="flex items-center gap-1.5 text-sm text-muted">
       Tempo
-      <select value={speed} onChange={(e) => onChange(Number(e.target.value))} aria-label="Tempo" className="min-h-9 rounded-lg border border-line bg-raised px-2 text-ink">
+      <select value={speed} onChange={(e) => onChange(Number(e.target.value))} aria-label="Tempo" className="min-h-11 rounded-xl border border-line bg-raised px-2 text-ink">
         {SPEEDS.map((s) => (
           <option key={s} value={s}>
             {s === 1 ? "1× (normal)" : `${s}×`}
@@ -91,6 +111,22 @@ function Tempo({ speed, onChange }: { speed: number; onChange: (s: number) => vo
         ))}
       </select>
     </label>
+  );
+}
+
+/** The one big play button. */
+function PlayButton({ playing, label, onClick }: { playing: boolean; label: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-accent pe-6 ps-2 text-base font-semibold text-accent-ink shadow-md outline-none transition hover:brightness-110 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 motion-reduce:transition-none"
+    >
+      <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full text-lg" style={{ background: "rgba(0, 0, 0, 0.14)" }}>
+        {playing ? "■" : "▶"}
+      </span>
+      {playing ? "Stop" : label}
+    </button>
   );
 }
 
@@ -130,14 +166,14 @@ const ViewCtx = createContext<{ view: View; setView: (v: View) => void }>({ view
 function ViewSwitch() {
   const { view, setView } = useContext(ViewCtx);
   return (
-    <div role="group" aria-label="View" className="inline-flex rounded-lg border border-line p-0.5">
+    <div role="group" aria-label="Draw the letters as" className="inline-flex rounded-full bg-panel p-1">
       {VIEWS.map((v) => (
         <button
           key={v.id}
           type="button"
           aria-pressed={view === v.id}
           onClick={() => setView(v.id)}
-          className={`min-h-8 rounded-md px-3 text-xs font-medium ${view === v.id ? "bg-accent text-accent-ink" : "text-muted hover:text-ink"}`}
+          className={`min-h-11 rounded-full px-4 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-accent ${view === v.id ? "bg-raised text-ink shadow-sm" : "text-muted hover:text-ink"}`}
         >
           {v.label}
         </button>
@@ -146,7 +182,23 @@ function ViewSwitch() {
   );
 }
 
-type ViewProps = { letters: Letter[]; rtl: boolean; lit: number; word: number | null; marks?: { at: number; label: string }[] };
+/** Which way the picture reads: the strand and ring follow the script; the score reads left to right, as music does. */
+function ViewDir({ script }: { script: Script }) {
+  const { view } = useContext(ViewCtx);
+  if (view === "score")
+    return (
+      <span className="inline-flex items-center gap-1 text-xs text-faint">
+        Notes run left to right, as music does
+        <span aria-hidden className="text-base leading-none text-accent-text">
+          →
+        </span>
+      </span>
+    );
+  if (view === "circle") return <span className="text-xs text-faint">Read clockwise from the top</span>;
+  return <Dir script={script} />;
+}
+
+type ViewProps = { letters: Letter[]; script: Script; rtl: boolean; lit: number; word: number | null; marks?: { at: number; label: string }[]; big?: boolean; /** false while its tab is hidden */ shown?: boolean };
 
 /**
  * Memoised: a whole chapter is ~1,700 beads (several SVG nodes each), so it re-renders only when its own props
@@ -160,7 +212,7 @@ const LetterView = memo(function LetterView(p: ViewProps) {
 const beadOpacity = (i: number, l: Letter, lit: number, word: number | null) => (lit >= 0 ? (lit === i ? 1 : 0.45) : word === null || word === l.word ? 1 : 0.25);
 
 /** A verse as a ring of beads, read clockwise from the top; several verses are rings inside each other (the first innermost). */
-function Ring({ letters, lit, word, marks = [] }: ViewProps) {
+function Ring({ letters, script, lit, word, marks = [] }: ViewProps) {
   const starts = marks.length ? marks.map((m) => m.at) : [0];
   const rings = starts.map((s, k) => ({ from: s, to: k + 1 < starts.length ? starts[k + 1] : letters.length, label: marks[k]?.label }));
   const size = 320;
@@ -168,15 +220,15 @@ function Ring({ letters, lit, word, marks = [] }: ViewProps) {
   const gap = Math.min(30, (c - 34) / Math.max(1, rings.length));
   return (
     <div className="flex justify-center">
-      <svg width="100%" style={{ maxWidth: size }} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`${letters.length} letters in ${rings.length} ring${rings.length === 1 ? "" : "s"}`}>
+      <svg width="100%" style={{ maxWidth: 380 }} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`${letters.length} letters in ${rings.length} ring${rings.length === 1 ? "" : "s"}`}>
         {rings.map((r, k) => {
           const radius = rings.length === 1 ? c - 24 : 30 + gap * (k + 1);
           const n = r.to - r.from;
           return (
             <g key={k}>
-              <circle cx={c} cy={c} r={radius} fill="none" stroke="var(--line)" strokeWidth={1} />
+              <circle cx={c} cy={c} r={r2(radius)} fill="none" stroke="var(--line)" strokeWidth={1} />
               {r.label && rings.length > 1 && (
-                <text x={c} y={c - radius - 2} fontSize={8} textAnchor="middle" fill="var(--faint)">
+                <text x={c} y={r2(c - radius - 2)} fontSize={8} textAnchor="middle" fill="var(--faint)">
                   {r.label}
                 </text>
               )}
@@ -187,17 +239,17 @@ function Ring({ letters, lit, word, marks = [] }: ViewProps) {
                 return (
                   <circle
                     key={i}
-                    cx={c + radius * Math.cos(a)}
-                    cy={c + radius * Math.sin(a)}
-                    r={((lit === i ? 2.5 : 0) + (word === l.word ? 1.2 : 0) + 2.2 + sizeOf(l.value) * big) * (rings.length > 8 ? 0.7 : 1)}
+                    {...letterHover(script, l.ch)}
+                    className="lt-b"
+                    cx={r2(c + radius * Math.cos(a))}
+                    cy={r2(c + radius * Math.sin(a))}
+                    r={r2(((lit === i ? 2.5 : 0) + (word === l.word ? 1.2 : 0) + 2.2 + sizeOf(l.value) * big) * (rings.length > 8 ? 0.7 : 1))}
                     fill={SIZE_COLOUR[sizeOf(l.value)]}
                     stroke={word === l.word ? "var(--ink)" : "none"}
                     strokeWidth={1.2}
                     opacity={beadOpacity(i, l, lit, word)}
                   >
-                    <title>
-                      {l.ch} = {l.value}
-                    </title>
+                    <title>{`${l.ch} = ${l.value}`}</title>
                   </circle>
                 );
               })}
@@ -211,10 +263,10 @@ function Ring({ letters, lit, word, marks = [] }: ViewProps) {
 
 /** The tones as notes on a two-part staff (treble above, bass below): higher notes for ones, lower for hundreds and
  * thousands; a bar line between words and a mark where each verse starts. Read left to right, as music is. */
-function Score({ letters, lit, word, marks = [] }: ViewProps) {
+function Score({ letters, script, lit, word, marks = [] }: ViewProps) {
   const semis = (l: Letter) => (3 - sizeOf(l.value)) * 12 + SCALE[firstDigit(l.value) - 1]; // above C2
   const H = 200;
-  const yOf = (s: number) => H - 12 - s * 3.1;
+  const yOf = (s: number) => r2(H - 12 - s * 3.1);
   const step = 16;
   const W = Math.max(240, letters.length * step + 40);
   const xOf = (i: number) => 30 + i * step;
@@ -245,8 +297,10 @@ function Score({ letters, lit, word, marks = [] }: ViewProps) {
           const y = yOf(semis(l));
           return (
             <g key={i} opacity={beadOpacity(i, l, lit, word)}>
-              <line x1={xOf(i) + 4.5} x2={xOf(i) + 4.5} y1={y} y2={y - 20} stroke="var(--muted)" strokeWidth={1} />
+              <line x1={xOf(i) + 4.5} x2={xOf(i) + 4.5} y1={y} y2={r2(y - 20)} stroke="var(--muted)" strokeWidth={1} />
               <ellipse
+                {...letterHover(script, l.ch)}
+                className="lt-b"
                 cx={xOf(i)}
                 cy={y}
                 rx={(lit === i ? 7 : 5.5) + (word === l.word ? 0.8 : 0)}
@@ -256,9 +310,7 @@ function Score({ letters, lit, word, marks = [] }: ViewProps) {
                 stroke={word === l.word || lit === i ? "var(--ink)" : "none"}
                 strokeWidth={1.2}
               >
-                <title>
-                  {l.ch} = {l.value}
-                </title>
+                <title>{`${l.ch} = ${l.value}`}</title>
               </ellipse>
             </g>
           );
@@ -296,40 +348,68 @@ function sayWord(text: string, script: Script): boolean {
 
 /* ---------------- the strand ---------------- */
 
-function Strand({ letters, rtl, lit, word, marks = [] }: { letters: Letter[]; rtl: boolean; lit: number; word: number | null; marks?: { at: number; label: string }[] }) {
+/**
+ * The letters as a double strand of beads, starting at the script's own start (the right end for Hebrew and Arabic),
+ * with an arrow under it pointing the way it reads. A short verse (`big`, up to 60 letters) fills the width of its
+ * column; a long one keeps its size and scrolls sideways, following the bead sounding.
+ */
+function Strand({ letters, script, rtl, lit, word, marks = [], big, shown }: ViewProps) {
   const step = letters.length > 300 ? 8 : 14;
-  const w = Math.max(240, letters.length * step + 24);
-  const h = marks.length ? 110 : 96;
+  const w = Math.max(big ? 420 : 240, letters.length * step + 24);
+  const h = (marks.length ? 110 : 96) + 16;
   const top = marks.length ? 14 : 0;
-  const x = (i: number) => (rtl ? w - 12 - i * step : 12 + i * step);
-  const y = (i: number, phase: number) => top + (h - top) / 2 + Math.sin(i * 0.55 + phase) * 26;
+  const off = (w - (letters.length - 1) * step) / 2; // (a short strand sits in the middle)
+  const x = (i: number) => (rtl ? w - off - i * step : off + i * step);
+  const y = (i: number, phase: number) => r2(top + (h - 16 - top) / 2 + Math.sin(i * 0.55 + phase) * 26);
+  const fit = big && letters.length <= 60;
   const box = useRef<HTMLDivElement>(null);
   // a right-to-left strand opens at its start (the right end); while playing, the bead sounding stays in view
   useEffect(() => {
-    if (rtl && box.current) box.current.scrollLeft = box.current.scrollWidth;
-  }, [rtl, letters.length]);
+    const el = box.current;
+    if (!rtl || !el || shown === false) return;
+    // (a strand in a hidden tab has no width: it opens at its start once its tab is shown, after that layout)
+    const id = requestAnimationFrame(() => {
+      el.scrollLeft = el.scrollWidth;
+    });
+    return () => cancelAnimationFrame(id);
+  }, [rtl, letters.length, shown]);
   useEffect(() => {
     const el = box.current;
-    if (!el || lit < 0) return;
-    el.scrollLeft = x(lit) - el.clientWidth / 2;
+    if (!el || lit < 0 || el.scrollWidth <= el.clientWidth) return;
+    el.scrollLeft = (x(lit) / w) * el.scrollWidth - el.clientWidth / 2;
   });
   // a word picked: the strand moves to it if it's out of view (my brother's video)
   useEffect(() => {
     const el = box.current;
-    if (!el || word === null) return;
+    if (!el || word === null || el.scrollWidth <= el.clientWidth) return;
     const idx = letters.map((l, i) => (l.word === word ? i : -1)).filter((i) => i >= 0);
     if (!idx.length) return;
-    const [a, z] = [x(idx[0]), x(idx[idx.length - 1])];
+    const k = el.scrollWidth / w;
+    const [a, z] = [x(idx[0]) * k, x(idx[idx.length - 1]) * k];
     const lo = Math.min(a, z) - step, hi = Math.max(a, z) + step;
-    if (lo < el.scrollLeft || hi > el.scrollLeft + el.clientWidth) el.scrollTo({ left: (lo + hi) / 2 - el.clientWidth / 2, behavior: "smooth" });
+    if (lo < el.scrollLeft || hi > el.scrollLeft + el.clientWidth) el.scrollTo({ left: (lo + hi) / 2 - el.clientWidth / 2, behavior: scrollBehavior() });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the picked word changes
   }, [word]);
+  const ends = letters.length > 1 ? [x(0), x(letters.length - 1)] : [x(0) + (rtl ? 0 : -10), x(0) + (rtl ? -10 : 10)];
+  const ay = h - 6;
   return (
     <div ref={box} className="overflow-x-auto" dir="ltr">
-      <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`${letters.length} letters as a strand`}>
+      <svg
+        width={fit ? "100%" : w}
+        height={fit ? undefined : h}
+        style={fit ? { minWidth: Math.round(w * 0.8), maxHeight: 230, display: "block" } : undefined}
+        viewBox={`0 0 ${w} ${h}`}
+        role="img"
+        aria-label={`${letters.length} letters as a strand, read ${rtl ? "right to left" : "left to right"}`}
+      >
+        <defs>
+          <marker id={`strand-arrow-${script}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="var(--faint)" />
+          </marker>
+        </defs>
         {marks.map((m) => (
           <g key={`v${m.at}`}>
-            <line x1={x(m.at) + (rtl ? step / 2 : -step / 2)} x2={x(m.at) + (rtl ? step / 2 : -step / 2)} y1={10} y2={h - 4} stroke="var(--faint)" strokeDasharray="2 3" strokeWidth={1} />
+            <line x1={x(m.at) + (rtl ? step / 2 : -step / 2)} x2={x(m.at) + (rtl ? step / 2 : -step / 2)} y1={10} y2={h - 20} stroke="var(--faint)" strokeDasharray="2 3" strokeWidth={1} />
             <text x={x(m.at)} y={10} fontSize={10} textAnchor="middle" fill="var(--muted)">
               {m.label}
             </text>
@@ -344,20 +424,113 @@ function Strand({ letters, rtl, lit, word, marks = [] }: { letters: Letter[]; rt
         {letters.map((l, i) => (
           <circle
             key={`b${i}`}
+            {...letterHover(script, l.ch)}
+            className="lt-b"
             cx={x(i)}
             cy={y(i, 0)}
-            r={(lit === i ? 2.5 : 0) + (word === l.word ? 1.5 : 0) + 3 + sizeOf(l.value) * 1.4}
+            r={r2((lit === i ? 2.5 : 0) + (word === l.word ? 1.5 : 0) + 3 + sizeOf(l.value) * 1.4)}
             fill={SIZE_COLOUR[sizeOf(l.value)]}
             stroke={word === l.word ? "var(--ink)" : "none"}
             strokeWidth={1.5}
             opacity={lit >= 0 ? (lit === i ? 1 : 0.45) : word === null || word === l.word ? 1 : 0.25}
           >
-            <title>
-              {l.ch} = {l.value}
-            </title>
+            <title>{`${l.ch} = ${l.value}`}</title>
           </circle>
         ))}
+        {/* the way it reads: a faint arrow from the first letter to the last, and "start" at the first */}
+        <line x1={ends[0]} x2={ends[1]} y1={ay} y2={ay} stroke="var(--faint)" strokeWidth={1} markerEnd={`url(#strand-arrow-${script})`} />
+        <text x={ends[0]} y={ay - 4} fontSize={9} textAnchor={rtl ? "end" : "start"} fill="var(--faint)">
+          start
+        </text>
       </svg>
+    </div>
+  );
+}
+
+/* ---------------- a verse's words, English under each ---------------- */
+
+type Gloss = { say: string; means: string };
+
+/** The words of a verse in reading order, each with its sound, its English and its value; tap one to follow it. */
+function WordRow({ words, glosses, script, picked, onPick }: { words: { text: string; value: number }[]; glosses?: Gloss[]; script: Script; picked: number | null; onPick: (i: number) => void }) {
+  return (
+    <ul dir={script === "greek" ? "ltr" : "rtl"} className="flex flex-wrap gap-1.5" aria-label="Its words, with their English">
+      {words.map((w, i) => {
+        const g = glosses?.[i];
+        return (
+          <li key={i}>
+            <button
+              type="button"
+              onClick={() => onPick(i)}
+              aria-pressed={picked === i}
+              className={`flex min-h-11 flex-col items-center rounded-2xl px-2.5 py-1.5 text-center outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${picked === i ? "bg-accent-soft" : "hover:bg-panel"}`}
+            >
+              <span lang={LANG[script]} className="font-serif text-xl leading-tight text-ink">
+                {w.text}
+              </span>
+              {g && (
+                <span dir="ltr" className="max-w-[9rem] text-xs leading-tight">
+                  <span className="block italic text-muted">{g.say}</span>
+                  <span className="block text-ink">{g.means}</span>
+                </span>
+              )}
+              <span dir="ltr" className="text-xs font-semibold tabular-nums text-faint">
+                {w.value}
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** A picked word: its letters one by one, and (Hebrew and Greek) said aloud by the device. */
+function WordDetail({ letters, script, gloss, text, ar }: { letters: Letter[]; script: Script; gloss?: Gloss; text: string; ar?: boolean }) {
+  const [noVoice, setNoVoice] = useState(false);
+  return (
+    <div aria-live="polite" className="space-y-2">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        {gloss && (
+          <p className="text-sm">
+            <span lang={LANG[script]} className="font-serif text-lg text-ink">
+              {text}
+            </span>{" "}
+            <span className="italic text-ink">{gloss.say}</span> <span className="text-muted">· {gloss.means}</span>
+          </p>
+        )}
+        {ar ? (
+          <a href="https://quran.com/1/1" target="_blank" rel="noopener" className="inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline">
+            Hear it recited on Quran.com ↗
+          </a>
+        ) : (
+          <button type="button" onClick={() => setNoVoice(!sayWord(text, script))} className="min-h-11 rounded-full bg-panel px-4 text-sm font-medium text-ink outline-none hover:bg-raised focus-visible:ring-2 focus-visible:ring-accent">
+            🔊 Say it
+          </button>
+        )}
+      </div>
+      <LetterChips letters={letters} script={script} named />
+      {noVoice && <p className="text-xs text-faint">This device has no {script === "hebrew" ? "Hebrew" : "Greek"} voice installed, so it can&rsquo;t say it.</p>}
+      {!ar && <p className="text-[11px] text-faint">Said by your device&rsquo;s voice, in today&rsquo;s {script === "hebrew" ? "Hebrew" : "Greek"} pronunciation.</p>}
+    </div>
+  );
+}
+
+/** A verse card's head: reference, its text and system, the English, the original exactly as written. */
+function VerseHead({ title, source, script, english, children }: { title: string; source: string; script: Script; english?: { text: string; from: string }; children: ReactNode }) {
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h3 className="font-serif text-2xl font-semibold text-ink">{title}</h3>
+        <span className="text-xs text-faint">{source}</span>
+      </div>
+      {english && (
+        <p className="text-lg text-ink">
+          &ldquo;{english.text}&rdquo; <span className="text-xs text-faint">({english.from})</span>
+        </p>
+      )}
+      {children}
+      <ViewDir script={script} />
     </div>
   );
 }
@@ -367,12 +540,11 @@ function Strand({ letters, rtl, lit, word, marks = [] }: { letters: Letter[]; rt
  * (the one sounding is lit), their letters make one strand marked where each verse starts, and one verse at a time
  * opens to its words: value, letters, sound and meaning, and Say it.
  */
-function ChapterCard() {
+function ChapterCard({ shown }: { shown: boolean }) {
   const [chosen, setChosen] = useState<number[]>([1]);
   const [focus, setFocus] = useState(1); // the verse whose words are shown
   const [word, setWord] = useState<number | null>(null); // a word of the focus verse
   const [lit, setLit] = useState(-1);
-  const [noVoice, setNoVoice] = useState(false);
   const [speed, setSpeed] = useState(1);
   const stop = useRef<(() => void) | null>(null);
   const list = useRef<HTMLOListElement>(null);
@@ -410,6 +582,46 @@ function ChapterCard() {
     const row = sounding ? (box?.querySelector(`[data-v="${sounding}"]`) as HTMLElement | null) : null;
     if (box && row && box.scrollHeight > box.clientHeight) box.scrollTop = row.offsetTop - box.offsetTop - box.clientHeight / 2 + row.clientHeight / 2;
   }, [sounding]);
+  const toggle = () => {
+    if (stop.current) {
+      stop.current();
+      stop.current = null;
+      return;
+    }
+    stop.current = playStrand(
+      playing,
+      (i) => {
+        setLit(i);
+        if (i === -1) stop.current = null;
+      },
+      speed,
+    );
+  };
+  // the first Start step plays this card (a tap: the browser lets it make sound)
+  const speedRef = useRef(speed);
+  useEffect(() => {
+    speedRef.current = speed;
+  });
+  useEffect(() => {
+    // (always Genesis 1:1 from its start: the verse picker and a picked word are set back first, and verse 1's letters
+    // play at once, in the same tap; the strand catches up on the next render with the same letters)
+    const on = () => {
+      stop.current?.();
+      setChosen([1]);
+      setFocus(1);
+      setWord(null);
+      stop.current = playStrand(
+        lettersOf(GENESIS_1[0].text, "hebrew"),
+        (i) => {
+          setLit(i);
+          if (i === -1) stop.current = null;
+        },
+        speedRef.current,
+      );
+    };
+    window.addEventListener(PLAY_EVENT, on);
+    return () => window.removeEventListener(PLAY_EVENT, on);
+  }, []);
   const pick = (to: (prev: number[]) => number[]) => {
     stop.current?.();
     const tidy = (list: number[]) => {
@@ -421,161 +633,116 @@ function ChapterCard() {
     if (!next.includes(focus)) setFocus(next[0] ?? 1);
     setWord(null);
   };
-  const gloss = word !== null ? focusVerse.words[word] : undefined;
+  const one = chosen.length === 1;
+  const title = `Genesis 1${chosen.length === GENESIS_1.length ? "" : one ? `:${chosen[0]}` : ` · ${chosen.length} verses`}`;
+  const wordLetters = word !== null ? lettersOf(focusVerse.text, "hebrew").filter((l) => l.word === word) : [];
   return (
-    <section id="verse-gen" className="scroll-mt-16 space-y-3 rounded-2xl border border-line bg-panel p-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-serif text-xl font-semibold text-ink">
-          Genesis 1{chosen.length === GENESIS_1.length ? "" : chosen.length === 1 ? `:${chosen[0]}` : ` · ${chosen.length} verses`}
-        </h2>
-        <span className="text-xs text-faint">Hebrew (Masoretic Text, WLC) · Gematria</span>
-      </div>
-      {/* which verses: tap to add or remove; the whole chapter, or back to one */}
-      <div className="space-y-1.5">
-        <div className="flex flex-wrap gap-1" role="group" aria-label="Verses shown">
-          {GENESIS_1.map((v) => (
-            <button
-              key={v.v}
-              type="button"
-              aria-pressed={chosen.includes(v.v)}
-              onClick={() => pick((c) => (c.includes(v.v) ? c.filter((x) => x !== v.v) : [...c, v.v]))}
-              className={`h-8 min-w-8 rounded-md border px-1 text-xs tabular-nums ${chosen.includes(v.v) ? "border-accent bg-accent text-accent-ink" : "border-line text-muted hover:bg-raised"}`}
-            >
-              {v.v}
-            </button>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-3 text-xs">
-          <button type="button" onClick={() => pick(() => GENESIS_1.map((v) => v.v))} className="font-medium text-accent hover:underline">
-            Whole chapter
-          </button>
-          <button type="button" onClick={() => pick(() => [1])} className="font-medium text-accent hover:underline">
-            Just verse 1
-          </button>
-          <span className="text-faint">Tap numbers to add or take away verses.</span>
-        </div>
-      </div>
-      {/* the chosen verses, exactly as written; the one sounding is lit; tap one to open its words */}
-      <ol ref={list} dir="rtl" lang="he" className={`relative space-y-1 ${verses.length > 6 ? "max-h-80 overflow-y-auto pe-1" : ""}`}>
-        {verses.map((v) => (
-          <li key={v.v} data-v={v.v}>
-            <button
-              type="button"
-              onClick={() => (setFocus(v.v), setWord(null))}
-              className={`flex w-full items-baseline gap-2 rounded-lg px-2 py-1 text-right ${sounding === v.v ? "bg-accent-soft" : focus === v.v && verses.length > 1 ? "bg-raised" : ""}`}
-            >
-              <span dir="ltr" className="shrink-0 text-xs tabular-nums text-faint">{v.v}</span>
-              <span className="flex-1 font-serif text-xl leading-relaxed text-ink">
-                <VerseText text={v.text} script="hebrew" lit={sounding === v.v ? soundingWord : -1} />
-              </span>
-              <span dir="ltr" className="shrink-0 text-xs tabular-nums text-faint">{valueOf(v.text, "hebrew").toLocaleString("en-US")}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
-      <ViewSwitch />
-      <LetterView letters={letters} rtl lit={lit < 0 ? -1 : letters.indexOf(playing[lit])} word={strandWord} marks={marks} />
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => {
-            if (stop.current) {
-              stop.current();
-              stop.current = null;
-              return;
-            }
-            stop.current = playStrand(
-              playing,
-              (i) => {
-                setLit(i);
-                if (i === -1) stop.current = null;
-              },
-              speed,
-            );
-          }}
-          className="min-h-10 rounded-lg bg-accent px-4 text-sm font-medium text-accent-ink"
-        >
-          {lit >= 0 ? "■ Stop" : strandWord !== null ? "▶ Play this word" : verses.length > 1 ? `▶ Play ${verses.length} verses as tones` : "▶ Play its letters as tones"}
-        </button>
-        <Tempo speed={speed} onChange={(s) => (stop.current?.(), setSpeed(s))} />
-        <span className="text-sm text-muted">
-          {letters.length.toLocaleString("en-US")} letters · {verses.reduce((n, v) => n + v.words.length, 0)} words · total{" "}
-          <strong className="tabular-nums text-ink">{total.toLocaleString("en-US")}</strong>
-        </span>
-      </div>
-      <details className="text-sm text-muted">
-        <summary className="cursor-pointer">
-          Each word&rsquo;s value{verses.length > 1 ? ` (verse ${focus}; tap a verse above for another)` : ""}
-        </summary>
-        <p className="mt-2 text-xs text-faint">Tap a word to see it on the strand, letter by letter, how it sounds and what it means.</p>
-        <ul dir="rtl" className="mt-2 flex flex-wrap gap-2">
-          {focusWords.map((w, i) => (
-            <li key={i}>
+    <section id="verse-gen" tabIndex={-1} aria-label={title} className="scroll-mt-24 space-y-4 outline-none">
+      <VerseHead title={title} source="Hebrew (Masoretic Text, WLC) · Gematria" script="hebrew" english={one && chosen[0] === 1 ? ENGLISH.gen : undefined}>
+        {/* the chosen verses, exactly as written; the one sounding is lit; tap one to open its words */}
+        <ol ref={list} dir="rtl" lang="he" className={`relative space-y-1 ${verses.length > 6 ? "max-h-80 overflow-y-auto pe-1" : ""}`}>
+          {verses.map((v) => (
+            <li key={v.v} data-v={v.v}>
               <button
                 type="button"
-                onClick={() => {
-                  stop.current?.();
-                  setNoVoice(false);
-                  setWord(word === i ? null : i);
-                }}
-                aria-pressed={word === i}
-                className={`min-h-9 rounded-lg border px-2 py-1 ${word === i ? "border-accent bg-accent-soft" : "border-line hover:bg-raised"}`}
+                onClick={() => (setFocus(v.v), setWord(null))}
+                className={`flex min-h-11 w-full items-baseline gap-2 rounded-xl px-2 py-1 text-right outline-none focus-visible:ring-2 focus-visible:ring-accent ${sounding === v.v ? "bg-accent-soft" : focus === v.v && verses.length > 1 ? "bg-panel" : ""}`}
               >
-                <span className="font-serif text-base text-ink">{w.text}</span> <span className="tabular-nums text-faint">{w.value}</span>
+                {verses.length > 1 && (
+                  <span dir="ltr" className="shrink-0 text-xs tabular-nums text-faint">
+                    {v.v}
+                  </span>
+                )}
+                <span className={`flex-1 font-serif leading-relaxed text-ink ${verses.length > 1 ? "text-xl" : "text-3xl md:text-4xl"}`}>
+                  <VerseText text={v.text} script="hebrew" lit={sounding === v.v ? soundingWord : -1} />
+                </span>
+                {verses.length > 1 && (
+                  <span dir="ltr" className="shrink-0 text-xs tabular-nums text-faint">
+                    {valueOf(v.text, "hebrew").toLocaleString("en-US")}
+                  </span>
+                )}
               </button>
             </li>
           ))}
-        </ul>
-        {word !== null && (
-          <p dir="rtl" aria-live="polite" className="mt-2 rounded-lg bg-raised px-3 py-2 font-serif text-base text-ink">
-            {lettersOf(focusVerse.text, "hebrew")
-              .filter((l) => l.word === word)
-              .map((l, i) => (
-                <span key={i} className="whitespace-nowrap">
-                  {i > 0 && <span className="text-faint"> + </span>}
-                  {l.ch} <span className="text-sm tabular-nums" style={{ color: SIZE_COLOUR[sizeOf(l.value)] }}>{l.value}</span>
-                </span>
-              ))}
-            <span className="text-faint"> = </span>
-            <strong className="tabular-nums">{focusWords[word]?.value}</strong>
-          </p>
-        )}
-        {gloss && (
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line px-3 py-2">
-            <p className="text-sm">
-              <span className="font-serif text-base text-ink">{gloss.he}</span> <span className="italic text-ink">{gloss.say}</span> <span className="text-muted">· {gloss.means}</span>
-            </p>
-            <button type="button" onClick={() => setNoVoice(!sayWord(gloss.he, "hebrew"))} className="min-h-9 rounded-lg border border-line px-3 text-xs font-medium text-ink hover:bg-raised">
-              🔊 Say it
-            </button>
-            {noVoice && <p className="w-full text-xs text-faint">This device has no Hebrew voice installed, so it can&rsquo;t say it.</p>}
-            <p className="w-full text-[11px] text-faint">Said by your device&rsquo;s voice, in today&rsquo;s Hebrew pronunciation.</p>
+        </ol>
+      </VerseHead>
+      <LetterView letters={letters} script="hebrew" rtl lit={lit < 0 ? -1 : letters.indexOf(playing[lit])} word={strandWord} marks={marks} big shown={shown} />
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <PlayButton playing={lit >= 0} label={strandWord !== null ? "Play this word" : one ? `Play ${title} as tones` : `Play ${verses.length} verses as tones`} onClick={toggle} />
+        <span className="text-muted">
+          {letters.length.toLocaleString("en-US")} letters · {verses.reduce((n, v) => n + v.words.length, 0)} words · total{" "}
+          <strong className="text-lg tabular-nums text-ink">{total.toLocaleString("en-US")}</strong>
+        </span>
+        <span className="flex flex-wrap items-center gap-3">
+          <ViewSwitch />
+          <Tempo speed={speed} onChange={(s) => (stop.current?.(), setSpeed(s))} />
+        </span>
+      </div>
+      <div className="space-y-2">
+        <p className="text-sm text-faint">
+          {verses.length > 1 ? `The words of verse ${focus} (tap a verse above for another). ` : ""}Tap a word to follow it on the strand, letter by letter, and to hear it.
+        </p>
+        <WordRow
+          words={focusWords}
+          glosses={focusVerse.words}
+          script="hebrew"
+          picked={word}
+          onPick={(i) => {
+            stop.current?.();
+            setWord(word === i ? null : i);
+          }}
+        />
+        {word !== null && <WordDetail letters={wordLetters} script="hebrew" gloss={focusVerse.words[word]} text={focusVerse.words[word]?.he ?? focusWords[word]?.text ?? ""} />}
+      </div>
+      <Reveal more={`Choose verses of Genesis 1 (${GENESIS_1.length})`} less="Hide the verse picker">
+        <div className="space-y-2">
+          <div className="flex flex-wrap gap-1" role="group" aria-label="Verses shown">
+            {GENESIS_1.map((v) => (
+              <button
+                key={v.v}
+                type="button"
+                aria-pressed={chosen.includes(v.v)}
+                onClick={() => pick((c) => (c.includes(v.v) ? c.filter((x) => x !== v.v) : [...c, v.v]))}
+                className={`min-h-11 min-w-11 rounded-full text-sm tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-accent ${chosen.includes(v.v) ? "bg-accent text-accent-ink" : "bg-panel text-muted hover:bg-raised"}`}
+              >
+                {v.v}
+              </button>
+            ))}
           </div>
-        )}
-        <p className="mt-2 text-xs">{SYSTEM.hebrew.how} A lone פ after a verse marks a new paragraph; it isn&rsquo;t a word and isn&rsquo;t counted.</p>
-      </details>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <Link href="/read/bible/gen/1" className="text-xs text-accent hover:underline">
+          <div className="flex flex-wrap items-center gap-x-5 text-sm">
+            <button type="button" onClick={() => pick(() => GENESIS_1.map((v) => v.v))} className="min-h-11 font-medium text-accent hover:underline">
+              Whole chapter
+            </button>
+            <button type="button" onClick={() => pick(() => [1])} className="min-h-11 font-medium text-accent hover:underline">
+              Just verse 1
+            </button>
+            <span className="text-faint">Tap numbers to add or take away verses.</span>
+          </div>
+        </div>
+      </Reveal>
+      <p className="text-xs text-faint">{SYSTEM.hebrew.how} A lone פ after a verse marks a new paragraph; it isn&rsquo;t a word and isn&rsquo;t counted.</p>
+      <div className="flex flex-wrap items-center gap-x-5">
+        <Link href="/read/bible/gen/1" className="inline-flex min-h-11 items-center text-sm text-accent hover:underline">
           Read Genesis 1 in context →
         </Link>
         <button
           type="button"
           onClick={() =>
             askAboutVerse({
-              reference: chosen.length === 1 ? `Genesis 1:${chosen[0]}` : `Genesis 1 (verses ${chosen.join(", ")})`,
+              reference: one ? `Genesis 1:${chosen[0]}` : `Genesis 1 (verses ${chosen.join(", ")})`,
               texts: [{ abbr: "Gematria", name: "Hebrew (Masoretic Text, WLC)", language: "Hebrew", text: verses.map((v) => v.text).join(" ") }],
             })
           }
-          className="text-xs font-medium text-accent hover:underline"
+          className="min-h-11 text-sm font-medium text-accent hover:underline"
         >
-          ✦ Ask AI about {chosen.length === 1 ? "this verse" : "these verses"}
+          ✦ Ask AI about {one ? "this verse" : "these verses"}
         </button>
       </div>
     </section>
   );
 }
 
-function VerseCard({ v }: { v: (typeof LAYER_VERSES)[number] }) {
+function VerseCard({ v, shown }: { v: (typeof LAYER_VERSES)[number]; shown: boolean }) {
   const script = v.script as Script;
   const letters = useMemo(() => lettersOf(v.text, script), [v.text, script]);
   const words = useMemo(() => wordsOf(v.text, script), [v.text, script]);
@@ -584,119 +751,68 @@ function VerseCard({ v }: { v: (typeof LAYER_VERSES)[number] }) {
   const [word, setWord] = useState<number | null>(null); // a word picked from the list (hub c74b9402, his second ask)
   const stop = useRef<(() => void) | null>(null);
   const playing = word === null ? letters : letters.filter((l) => l.word === word);
-  const gloss = word !== null ? LAYER_GLOSSES[v.id]?.[word] : undefined;
-  const [noVoice, setNoVoice] = useState(false);
+  const glosses = LAYER_GLOSSES[v.id];
   const [speed, setSpeed] = useState(1);
   useEffect(() => () => stop.current?.(), []);
   const rtl = script !== "greek";
   return (
     // (id: the Study lab index's "Try this" links here, /aleph-alpha-alif#verse-jhn)
-    <section id={`verse-${v.id}`} className="scroll-mt-16 space-y-3 rounded-2xl border border-line bg-panel p-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-serif text-xl font-semibold text-ink">{v.ref}</h2>
-        <span className="text-xs text-faint">
-          {v.lang} · {SYSTEM[script].name}
-        </span>
-      </div>
-      <p dir={rtl ? "rtl" : "ltr"} lang={script === "hebrew" ? "he" : script === "greek" ? "grc" : "ar"} className="font-serif text-2xl leading-relaxed text-ink">
-        <VerseText text={v.text} script={script} lit={lit >= 0 ? (playing[lit]?.word ?? -1) : -1} />
-      </p>
-      <ViewSwitch />
-      <LetterView letters={letters} rtl={rtl} lit={lit < 0 ? -1 : letters.indexOf(playing[lit])} word={word} />
-      <div className="flex flex-wrap items-center gap-2">
+    <section id={`verse-${v.id}`} tabIndex={-1} aria-label={v.ref} className="scroll-mt-24 space-y-4 outline-none">
+      <VerseHead title={v.ref} source={`${v.lang} · ${SYSTEM[script].name}`} script={script} english={ENGLISH[v.id]}>
+        <p dir={rtl ? "rtl" : "ltr"} lang={LANG[script]} className="font-serif text-3xl leading-relaxed text-ink md:text-4xl">
+          <VerseText text={v.text} script={script} lit={lit >= 0 ? (playing[lit]?.word ?? -1) : -1} />
+        </p>
+      </VerseHead>
+      <LetterView letters={letters} script={script} rtl={rtl} lit={lit < 0 ? -1 : letters.indexOf(playing[lit])} word={word} big shown={shown} />
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         {script === "arabic" ? (
-          <span className="text-xs text-faint">No tones for the Quran: many Muslims hold that its words shouldn&rsquo;t be set to music.</span>
+          <span className="max-w-md text-sm text-faint">No tones for the Quran: many Muslims hold that its words shouldn&rsquo;t be set to music. The beads show its letters only.</span>
         ) : (
-        <button
-          type="button"
-          onClick={() => {
-            if (stop.current) {
-              stop.current();
-              stop.current = null;
-              return;
-            }
-            stop.current = playStrand(
-              playing,
-              (i) => {
-                setLit(i);
-                if (i === -1) stop.current = null;
-              },
-              speed,
-            );
-          }}
-          className="min-h-10 rounded-lg bg-accent px-4 text-sm font-medium text-accent-ink"
-        >
-          {lit >= 0 ? "■ Stop" : word === null ? "▶ Play its letters as tones" : "▶ Play this word"}
-        </button>
+          <PlayButton
+            playing={lit >= 0}
+            label={word === null ? `Play ${v.ref} as tones` : "Play this word"}
+            onClick={() => {
+              if (stop.current) {
+                stop.current();
+                stop.current = null;
+                return;
+              }
+              stop.current = playStrand(
+                playing,
+                (i) => {
+                  setLit(i);
+                  if (i === -1) stop.current = null;
+                },
+                speed,
+              );
+            }}
+          />
         )}
-        {script !== "arabic" && <Tempo speed={speed} onChange={(s) => (stop.current?.(), setSpeed(s))} />}
-        <span className="text-sm text-muted">
-          {letters.length} letters · {words.length} words · total <strong className="tabular-nums text-ink">{total.toLocaleString("en-US")}</strong>
+        <span className="text-muted">
+          {letters.length} letters · {words.length} words · total <strong className="text-lg tabular-nums text-ink">{total.toLocaleString("en-US")}</strong>
+        </span>
+        <span className="flex flex-wrap items-center gap-3">
+          <ViewSwitch />
+          {script !== "arabic" && <Tempo speed={speed} onChange={(s) => (stop.current?.(), setSpeed(s))} />}
         </span>
       </div>
-      <details className="text-sm text-muted">
-        <summary className="cursor-pointer">Each word&rsquo;s value</summary>
-        <p className="mt-2 text-xs text-faint">Tap a word to see it on the strand, letter by letter{script === "arabic" ? "" : ", and to play it alone"}.</p>
-        <ul dir={rtl ? "rtl" : "ltr"} className="mt-2 flex flex-wrap gap-2">
-          {words.map((w, i) => (
-            <li key={i}>
-              <button
-                type="button"
-                onClick={() => {
-                  stop.current?.();
-                  setNoVoice(false);
-                  setWord(word === i ? null : i);
-                }}
-                aria-pressed={word === i}
-                className={`min-h-9 rounded-lg border px-2 py-1 ${word === i ? "border-accent bg-accent-soft" : "border-line hover:bg-raised"}`}
-              >
-                <span className="font-serif text-base text-ink">{w.text}</span> <span className="tabular-nums text-faint">{w.value}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        {word !== null && (
-          <p dir={rtl ? "rtl" : "ltr"} aria-live="polite" className="mt-2 rounded-lg bg-raised px-3 py-2 font-serif text-base text-ink">
-            {letters
-              .filter((l) => l.word === word)
-              .map((l, i) => (
-                <span key={i} className="whitespace-nowrap">
-                  {i > 0 && <span className="text-faint"> + </span>}
-                  {l.ch} <span className="text-sm tabular-nums" style={{ color: SIZE_COLOUR[sizeOf(l.value)] }}>{l.value}</span>
-                </span>
-              ))}
-            <span className="text-faint"> = </span>
-            <strong className="tabular-nums">{words[word]?.value}</strong>
-          </p>
-        )}
-        {/* the study layer: how it sounds and what it means, and the word said aloud (my brother's third ask) */}
-        {word !== null && gloss && (
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line px-3 py-2">
-            <p className="text-sm">
-              <span className="font-serif text-base text-ink">{words[word]?.text}</span> <span className="italic text-ink">{gloss.say}</span>{" "}
-              <span className="text-muted">· {gloss.means}</span>
-            </p>
-            {script === "arabic" ? (
-              <a href="https://quran.com/1/1" target="_blank" rel="noopener" className="text-xs font-medium text-accent hover:underline">
-                Hear it recited on Quran.com ↗
-              </a>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setNoVoice(!sayWord(words[word]?.text ?? "", script))}
-                className="min-h-9 rounded-lg border border-line px-3 text-xs font-medium text-ink hover:bg-raised"
-              >
-                🔊 Say it
-              </button>
-            )}
-            {noVoice && <p className="w-full text-xs text-faint">This device has no {script === "hebrew" ? "Hebrew" : "Greek"} voice installed, so it can&rsquo;t say it.</p>}
-            {script !== "arabic" && <p className="w-full text-[11px] text-faint">Said by your device&rsquo;s voice, in today&rsquo;s {script === "hebrew" ? "Hebrew" : "Greek"} pronunciation.</p>}
-          </div>
-        )}
-        <p className="mt-2 text-xs">{SYSTEM[script].how}</p>
-      </details>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-        <Link href={v.href} className="text-xs text-accent hover:underline">
+      <div className="space-y-2">
+        <p className="text-sm text-faint">Tap a word to follow it on the strand, letter by letter{script === "arabic" ? "" : ", and to hear it"}.</p>
+        <WordRow
+          words={words}
+          glosses={glosses}
+          script={script}
+          picked={word}
+          onPick={(i) => {
+            stop.current?.();
+            setWord(word === i ? null : i);
+          }}
+        />
+        {word !== null && <WordDetail letters={letters.filter((l) => l.word === word)} script={script} gloss={glosses?.[word]} text={words[word]?.text ?? ""} ar={script === "arabic"} />}
+      </div>
+      <p className="text-xs text-faint">{SYSTEM[script].how}</p>
+      <div className="flex flex-wrap items-center gap-x-5">
+        <Link href={v.href} className="inline-flex min-h-11 items-center text-sm text-accent hover:underline">
           Read it in context →
         </Link>
         <button
@@ -707,12 +823,87 @@ function VerseCard({ v }: { v: (typeof LAYER_VERSES)[number] }) {
               texts: [{ abbr: SYSTEM[script].name, name: v.lang, language: script === "hebrew" ? "Hebrew" : script === "greek" ? "Greek" : "Arabic", text: v.text }],
             })
           }
-          className="text-xs font-medium text-accent hover:underline"
+          className="min-h-11 text-sm font-medium text-accent hover:underline"
         >
           ✦ Ask AI about this verse
         </button>
       </div>
     </section>
+  );
+}
+
+/* ---------------- the tones: three first verses, as tabs ---------------- */
+
+type Tab = "gen" | "jhn" | "fatiha";
+const TABS: { id: Tab; script: Script; name: string; ref: string }[] = [
+  { id: "gen", script: "hebrew", name: "Hebrew", ref: "Genesis 1:1" },
+  { id: "jhn", script: "greek", name: "Greek", ref: "John 1:1" },
+  { id: "fatiha", script: "arabic", name: "Arabic", ref: "Quran 1:1" },
+];
+
+function Tones({ tab, setTab }: { tab: Tab; setTab: (t: Tab) => void }) {
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const go = (i: number) => {
+    const t = TABS[(i + TABS.length) % TABS.length];
+    setTab(t.id);
+    tabs.current[(i + TABS.length) % TABS.length]?.focus();
+  };
+  return (
+    <FlowSection
+      id="tones"
+      kicker="Numbers as tones"
+      title="Hear a verse as music"
+      lede={
+        <p>
+          Each letter is a bead, coloured by its size: <span style={{ color: SIZE_COLOUR[0] }}>ones</span>, <span style={{ color: SIZE_COLOUR[1] }}>tens</span>,{" "}
+          <span style={{ color: SIZE_COLOUR[2] }}>hundreds</span>, <span style={{ color: SIZE_COLOUR[3] }}>a thousand</span>. Its first digit picks the note, its size the octave.
+        </p>
+      }
+    >
+      <div role="tablist" aria-label="Which first verse" className="mb-6 grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
+        {TABS.map((t, i) => (
+          <button
+            key={t.id}
+            ref={(el) => {
+              tabs.current[i] = el;
+            }}
+            type="button"
+            role="tab"
+            id={`tones-tab-${t.id}`}
+            aria-selected={tab === t.id}
+            aria-controls={`tones-panel-${t.id}`}
+            tabIndex={tab === t.id ? 0 : -1}
+            onClick={() => setTab(t.id)}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+                e.preventDefault();
+                go(i + (e.key === "ArrowRight" ? 1 : -1));
+              } else if (e.key === "Home" || e.key === "End") {
+                e.preventDefault();
+                go(e.key === "Home" ? 0 : TABS.length - 1);
+              }
+            }}
+            className={`flex min-h-12 items-center gap-2 rounded-2xl px-3 text-left sm:rounded-full sm:px-4 outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${tab === t.id ? "bg-accent text-accent-ink shadow-md" : "bg-panel text-muted hover:bg-raised hover:text-ink"}`}
+          >
+            <span lang={LANG[t.script]} aria-hidden className="hidden font-serif text-xl sm:inline">
+              {t.script === "hebrew" ? "א" : t.script === "greek" ? "α" : "ا"}
+            </span>
+            <span className="leading-tight">
+              <span className="block text-sm font-semibold">{t.name}</span>
+              <span className="block text-xs opacity-80">
+                {t.ref} · <span aria-hidden>{t.script === "greek" ? "reads →" : "← reads"}</span>
+                <span className="sr-only">{t.script === "greek" ? "reads left to right" : "reads right to left"}</span>
+              </span>
+            </span>
+          </button>
+        ))}
+      </div>
+      {TABS.map((t) => (
+        <div key={t.id} role="tabpanel" id={`tones-panel-${t.id}`} aria-labelledby={`tones-tab-${t.id}`} hidden={tab !== t.id}>
+          {t.id === "gen" ? <ChapterCard shown={tab === t.id} /> : <VerseCard v={LAYER_VERSES.filter((x) => x.id === t.id)[0]} shown={tab === t.id} />}
+        </div>
+      ))}
+    </FlowSection>
   );
 }
 
@@ -743,16 +934,23 @@ function Puzzles() {
   };
   // one at a time: the first not solved yet
   const open = PUZZLES.findIndex((p) => !solved.includes(p.id));
+  const done = PUZZLES.filter((p) => solved.includes(p.id)).length;
   return (
-    <section id="puzzles" className="scroll-mt-16 space-y-3 rounded-2xl border border-line bg-panel p-4">
-      <h2 className="font-serif text-xl font-semibold text-ink">
-        Puzzles <span className="text-sm font-normal text-faint">{PUZZLES.filter((p) => solved.includes(p.id)).length} of {PUZZLES.length}</span>
-      </h2>
-      <ol className="space-y-3">
+    <FlowSection
+      id="puzzles"
+      kicker="Puzzles"
+      title="Solve them from the verses"
+      lede={
+        <p>
+          {done} of {PUZZLES.length} solved. One at a time; the answers are all in the verses above.
+        </p>
+      }
+    >
+      <ol className="max-w-3xl space-y-4">
         {PUZZLES.map((p, i) => (i < open || open === -1 ? <Solved key={p.id} p={p} /> : i === open ? <Open key={p.id} p={p} onSolve={() => save([...solved, p.id])} /> : null))}
       </ol>
-      {open === -1 && <p className="text-sm text-accent">All solved, for now.</p>}
-    </section>
+      {open === -1 && <p className="mt-3 text-accent">All solved, for now.</p>}
+    </FlowSection>
   );
 }
 
@@ -769,29 +967,29 @@ function Open({ p, onSolve }: { p: Puzzle; onSolve: () => void }) {
   const [a, setA] = useState("");
   const [wrong, setWrong] = useState(0);
   return (
-    <li className="space-y-2 text-sm">
-      <p className="text-ink">{p.ask}</p>
+    <li className="space-y-2">
+      <p className="text-lg text-ink">{p.ask}</p>
       <form
         onSubmit={(e) => {
           e.preventDefault();
           if (p.accept.test(a.trim())) onSolve();
           else setWrong(wrong + 1);
         }}
-        className="flex gap-2"
+        className="flex max-w-xl gap-2"
       >
-        <input value={a} onChange={(e) => setA(e.target.value)} aria-label="Your answer" className="min-h-10 min-w-0 flex-1 rounded-lg border border-line bg-raised px-3 text-ink" />
-        <button type="submit" className="min-h-10 rounded-lg border border-line px-4 text-ink hover:bg-raised">
+        <input value={a} onChange={(e) => setA(e.target.value)} aria-label="Your answer" className="min-h-11 min-w-0 flex-1 rounded-2xl border border-line bg-raised px-4 text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent" />
+        <button type="submit" className="min-h-11 rounded-full bg-accent px-5 font-medium text-accent-ink outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
           Check
         </button>
       </form>
-      {wrong > 0 && wrong < 3 && <p className="text-faint">{wrong > 1 ? `Hint: ${p.hint}` : "Not quite. Try again."}</p>}
+      {wrong > 0 && wrong < 3 && <p className="text-sm text-faint">{wrong > 1 ? `Hint: ${p.hint}` : "Not quite. Try again."}</p>}
       {/* after three misses: the answer, then on (my brother's ask) */}
       {wrong >= 3 && (
         <p className="flex flex-wrap items-center gap-2 text-ink">
           <span>
             The answer: <strong>{p.answer}</strong>
           </span>
-          <button type="button" onClick={onSolve} className="min-h-9 rounded-lg border border-line px-3 text-xs hover:bg-raised">
+          <button type="button" onClick={onSolve} className="min-h-11 rounded-full bg-panel px-4 text-sm hover:bg-raised">
             Next →
           </button>
         </p>
@@ -802,94 +1000,142 @@ function Open({ p, onSolve }: { p: Puzzle; onSolve: () => void }) {
 
 /* ---------------- the page ---------------- */
 
+const SECTIONS: ShellSection[] = [
+  { id: "tones", label: "Tones" },
+  { id: "count", label: "Your name" },
+  { id: "famous", label: "Famous numbers" },
+  { id: "verse", label: "Count a verse" },
+  { id: "puzzles", label: "Puzzles" },
+  { id: "tables", label: "Letter key" },
+];
+const TAB_OF: Record<string, Tab> = { "#verse-gen": "gen", "#verse-jhn": "jhn", "#verse-fatiha": "fatiha" };
+
 export function LayersView() {
   const [view, setView] = useState<View>("helix");
+  const [tab, setTabState] = useState<Tab>("gen");
+  const setTab = (t: Tab) => {
+    if (t !== tab) stopPlaying?.(); // (no tones carry over to another tab, least of all the Quran's)
+    setTabState(t);
+    letterFocus.script(TABS.filter((x) => x.id === t)[0].script);
+  };
+  const [scrollTo, setScrollTo] = useState("");
+  // #verse-gen, #verse-jhn, #verse-fatiha (the lab's "Try this" links): open that tab and bring it into view
+  useEffect(() => {
+    const go = () => {
+      const t = TAB_OF[window.location.hash];
+      if (!t) return;
+      stopPlaying?.();
+      setTabState(t);
+      letterFocus.script(TABS.filter((x) => x.id === t)[0].script);
+      setScrollTo(window.location.hash.slice(1));
+    };
+    go();
+    window.addEventListener("hashchange", go);
+    return () => window.removeEventListener("hashchange", go);
+  }, []);
+  useEffect(() => {
+    if (!scrollTo) return;
+    const el = document.getElementById(scrollTo);
+    el?.scrollIntoView({ block: "start" });
+    el?.focus({ preventScroll: true });
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- done once it is on the page
+    setScrollTo("");
+  }, [scrollTo, tab]);
+  const steps: StartStep[] = [
+    {
+      label: "Hear Genesis 1:1 as tones",
+      hint: "One tap: its letters as music",
+      onClick: () => {
+        setTab("gen");
+        document.getElementById("tones")?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+        // (in the same tap, so the browser lets it make sound)
+        window.dispatchEvent(new Event(PLAY_EVENT));
+      },
+    },
+    { label: "Count your name", hint: "Type it in English letters", href: "#count" },
+    { label: "Famous numbers", hint: "26, 18, 666, 786 and more", href: "#famous" },
+  ];
   return (
     <ViewCtx.Provider value={{ view, setView }}>
-    <LabPage>
-      <LabTopBar />
-      <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
-      <header className="space-y-2">
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">א · α · ا</p>
-          <span className="flex gap-2">
-            <button type="button" onClick={() => openAi()} className="min-h-9 rounded-lg border border-line px-3 text-xs font-medium text-ink hover:bg-raised">
+      <LabPage>
+        <LetterLight />
+        <ToolShell
+          inside
+          compact
+          kicker="Letters as numbers"
+          title="Every letter is a number"
+          lede="Hear a verse as music, count your own name, and meet the famous numbers."
+          painting="/aleph-alpha-alif"
+          actions={
+            <button type="button" onClick={() => openAi()} className="min-h-11 rounded-full bg-panel px-4 text-sm font-medium text-ink outline-none hover:bg-raised focus-visible:ring-2 focus-visible:ring-accent">
               ✦ Ask AI
             </button>
-            {/* (light/dark: in the lab top bar, lab-top-bar.tsx) */}
-          </span>
-        </div>
-        <h1 className="font-serif text-3xl font-semibold text-ink">Letters as numbers</h1>
-        <p className="text-muted">
-          Hebrew, Greek and Arabic once had no separate digits: the alphabet was the number line, so every word has a sum.
-          Count any word or verse here the traditional ways (Hebrew gematria, Greek isopsephy, Arabic abjad), see the famous
-          numbers, and see three first verses drawn as beads (the Bible verses also played as tones). Each bead is a letter:{" "}
-          <span style={{ color: SIZE_COLOUR[0] }}>ones</span>, <span style={{ color: SIZE_COLOUR[1] }}>tens</span>,{" "}
-          <span style={{ color: SIZE_COLOUR[2] }}>hundreds</span>, <span style={{ color: SIZE_COLOUR[3] }}>a thousand</span>.
-        </p>
-        <div className="space-y-1 rounded-xl border border-line bg-raised px-3 py-2 text-sm text-muted">
-          <p>
-            <strong className="text-ink">A traditional way of reading, not proof.</strong> In Judaism and Islam this counting is a
-            living practice, used for teaching, memory, art and devotion. As evidence it proves nothing: every number is shared by
-            many words (each count below shows how many), so with enough spellings the method can find anything.
-          </p>
-          <p className="text-xs text-faint">The texts are never changed; we only count their letters.</p>
-        </div>
-        {/* the page's parts, for a phone that would otherwise scroll a long way */}
-        <nav aria-label="On this page" className="flex flex-wrap gap-1.5 text-xs">
-          {[
-            ["#count", "Count a word"],
-            ["#verse", "Count a verse"],
-            ["#famous", "Famous numbers"],
-            ["#verse-gen", "Three first verses"],
-            ["#puzzles", "Puzzles"],
-            ["#tables", "Letter values"],
-          ].map(([href, label]) => (
-            <a key={href} href={href} className="inline-flex min-h-9 items-center rounded-full border border-line px-3 text-ink hover:bg-raised">
-              {label}
-            </a>
-          ))}
-          <Link href="/articles/letters-as-numbers" className="inline-flex min-h-9 items-center rounded-full border border-line px-3 text-accent hover:bg-raised">
-            Read the essay →
-          </Link>
-        </nav>
-      </header>
-      <WordCounter />
-      <VerseCounter />
-      <FamousNumbers />
-      <h2 className="pt-2 font-serif text-2xl font-semibold text-ink">Three first verses, as beads and tones</h2>
-      <ChapterCard />
-      {LAYER_VERSES.filter((v) => v.id !== "gen").map((v) => (
-        <VerseCard key={v.id} v={v} />
-      ))}
-      <Puzzles />
-      <ValueTables />
-      {/* the essay on the same subject (and it links back here: data/articles/letters-as-numbers, cross-links.ts) */}
-      <Link href="/articles/letters-as-numbers" className="block rounded-2xl border border-line bg-panel p-4 hover:bg-raised">
-        <span className="text-xs font-semibold uppercase tracking-wide text-faint">The essay</span>
-        <span className="mt-1 block font-serif text-lg font-semibold text-ink">Letters as Numbers: Gematria, Abjad and the Sefer Yetzirah</span>
-        <span className="mt-1 block text-sm text-muted">The history behind these counts, from the rabbis and Irenaeus to Persian chronograms, and why the method can find anything. →</span>
-      </Link>
-      <footer className="space-y-1 text-xs text-faint">
-        <p>
-          Quran text from the Tanzil Project (
-          <a href="https://tanzil.net" target="_blank" rel="noopener" className="underline">
-            tanzil.net
-          </a>
-          ), licensed CC BY 3.0, shown verbatim. Hebrew: Westminster Leningrad Codex. Greek: Textus Receptus. Hebrew words&rsquo; sounds and meanings: STEP Bible (Tyndale House, Cambridge), CC BY 4.0. Recitation:{" "}
-          <a href="https://quran.com" target="_blank" rel="noopener" className="underline">
-            Quran.com
-          </a>
-          , a project of the Quran Foundation, with thanks.
-        </p>
-        <p>
-          <Link href="/" className="text-accent hover:underline">
-            Verses Across
-          </Link>
-        </p>
-      </footer>
-      </div>
-    </LabPage>
+          }
+          about={
+            <div className="max-w-xl space-y-2 text-sm text-muted">
+              <p>
+                Hebrew, Greek and Arabic once had no separate digits: the alphabet was the number line, so every word has a sum. Count any word or verse here the
+                traditional ways (Hebrew gematria, Greek isopsephy, Arabic abjad), see the famous numbers, and see three first verses drawn as beads (the Bible
+                verses also played as tones).
+              </p>
+              <p>
+                <strong className="text-ink">A traditional way of reading, not proof.</strong> In Judaism and Islam this counting is a living practice, used for teaching,
+                memory, art and devotion. As evidence it proves nothing: every number is shared by many words (each count shows how many), so with enough spellings
+                the method can find anything.
+              </p>
+              <p className="text-xs text-faint">The texts are never changed; we only count their letters.</p>
+              <p>
+                <Link href="/articles/letters-as-numbers" className="text-accent hover:underline">
+                  Read the essay: the history behind these counts →
+                </Link>
+              </p>
+            </div>
+          }
+          steps={steps}
+          sections={SECTIONS}
+          aside={<LetterKey />}
+          after={<LettersFooter />}
+        >
+          <Tones tab={tab} setTab={setTab} />
+          <WordCounter />
+          <FamousNumbers />
+          <VerseCounter />
+          <Puzzles />
+        </ToolShell>
+        <LetterCaption />
+      </LabPage>
     </ViewCtx.Provider>
+  );
+}
+
+/** The page's foot, under the columns (so the letter key, below 1280px, comes before it): the essay and the credits. */
+function LettersFooter() {
+  return (
+          /* the essay on the same subject (and it links back here: data/articles/letters-as-numbers, cross-links.ts) */
+          <footer className="space-y-3 text-xs text-faint">
+            <span aria-hidden className="mb-6 block h-px" style={{ background: "linear-gradient(to right, var(--line), transparent 70%)" }} />
+            <Link href="/articles/letters-as-numbers" className="group block max-w-2xl">
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">The essay</span>
+              <span className="mt-1 block font-serif text-xl font-semibold text-ink group-hover:text-accent">Letters as Numbers: Gematria, Abjad and the Sefer Yetzirah →</span>
+              <span className="mt-1 block text-sm text-muted">The history behind these counts, from the rabbis and Irenaeus to Persian chronograms, and why the method can find anything.</span>
+            </Link>
+            <p className="max-w-3xl">
+              Quran text from the Tanzil Project (
+              <a href="https://tanzil.net" target="_blank" rel="noopener" className="underline">
+                tanzil.net
+              </a>
+              ), licensed CC BY 3.0, shown verbatim. Hebrew: Westminster Leningrad Codex. Greek: Textus Receptus. English: King James Version and Pickthall (public
+              domain). Hebrew words&rsquo; sounds and meanings: STEP Bible (Tyndale House, Cambridge), CC BY 4.0. Recitation:{" "}
+              <a href="https://quran.com" target="_blank" rel="noopener" className="underline">
+                Quran.com
+              </a>
+              , a project of the Quran Foundation, with thanks.
+            </p>
+            <p>
+              <Link href="/" className="text-accent hover:underline">
+                Verses Across
+              </Link>
+            </p>
+          </footer>
   );
 }
