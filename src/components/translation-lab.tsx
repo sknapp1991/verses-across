@@ -11,6 +11,7 @@ import { LabPage } from "./lab-page";
 import { askAboutVerse, sendAi } from "@/lib/ai-chat";
 import { booksOfWork, chapterTitle, findBook, getVersion, readHref, versionsForWork } from "@/lib/catalog";
 import { getLanguage } from "@/lib/languages";
+import { INTERLINEAR_V } from "@/lib/interlinear-version";
 import { noteLab } from "@/lib/lab-badges";
 import { diffWords, keysOf, tokenize, type DiffPart } from "@/lib/translation-diff";
 import { LabTopBar } from "./lab-top-bar";
@@ -91,7 +92,7 @@ function loadInter(book: string, chapter: number): Promise<Inter | null> {
   const key = `${book}/${chapter}`;
   let p = interCache.get(key);
   if (!p) {
-    p = fetch(`/api/interlinear/${key}.json`).then(
+    p = fetch(`/api/interlinear/${key}.json?v=${INTERLINEAR_V}`).then(
       (r) => (r.ok ? (r.json() as Promise<Inter>) : null),
       () => null,
     );

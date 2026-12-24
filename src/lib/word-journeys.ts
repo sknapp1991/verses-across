@@ -9,6 +9,7 @@
  * Concordance counts are verses (a word twice in one verse is listed once), in the KJV's verse numbering.
  */
 import { wordKey } from "./lexicon-key";
+import { INTERLINEAR_V } from "./interlinear-version";
 
 export const OT_BOOKS = (
   "gen exo lev num deu jos jdg rut 1sa 2sa 1ki 2ki 1ch 2ch ezr neh est job psa pro ecc sng isa jer lam ezk dan hos jol amo oba jon mic nam hab zep hag zec mal"
@@ -212,8 +213,9 @@ export type Lex = [string, string, string, string];
 export type ConcEntry = { n: number; f: string[]; g: string[]; r: string[] };
 export type Sense = { key: string; lex: Lex | null; conc: ConcEntry | null };
 
-const lexShard = (base: string) => `/api/interlinear/lex/${base[0]}${Math.floor(parseInt(base.slice(1, 5), 10) / 1000)}.json`;
-const concShard = (base: string) => `/api/interlinear/conc/${base[0]}${Math.floor(parseInt(base.slice(1, 5), 10) / 100)}.json`;
+// ?v (scripts/build-interlinear.mts): a new build's files are never mixed with last week's cached ones
+const lexShard = (base: string) => `/api/interlinear/lex/${base[0]}${Math.floor(parseInt(base.slice(1, 5), 10) / 1000)}.json?v=${INTERLINEAR_V}`;
+const concShard = (base: string) => `/api/interlinear/conc/${base[0]}${Math.floor(parseInt(base.slice(1, 5), 10) / 100)}.json?v=${INTERLINEAR_V}`;
 
 /** Every lettered entry of one number, with its lexicon line and its places. null: the data couldn't be loaded. */
 export async function loadWord(base: string): Promise<Sense[] | null> {
@@ -309,7 +311,7 @@ export type BookText = { chapters: Record<string, { verses: { v: string; t: stri
 export type IWord = [string, string, string, string, number];
 
 export const kjvBook = (book: string) => getJson<BookText>(`/texts/bible/kjv/${book}.json`);
-export const interChapter = (book: string, ch: number) => getJson<Record<string, IWord[]>>(`/api/interlinear/${book}/${ch}.json`);
+export const interChapter = (book: string, ch: number) => getJson<Record<string, IWord[]>>(`/api/interlinear/${book}/${ch}.json?v=${INTERLINEAR_V}`);
 
 /* ---------- the word family (Strong's derivations) and the sets across traditions ---------- */
 

@@ -17,6 +17,7 @@ import { noteDepth } from "@/lib/depth";
 import { hasJourney, journeyHref } from "@/lib/journey-words";
 import { SITE_SIDE } from "@/lib/site";
 import { hasQuranWords } from "@/lib/quran-words";
+import { INTERLINEAR_V } from "@/lib/interlinear-version";
 import { QuranWordsBody, QuranWordsCredit } from "./quran-words-view";
 import { PanelHeader } from "./panel-header";
 import { NextIcon, PrevIcon } from "./icons";
@@ -56,7 +57,8 @@ const cache = new Map<string, Promise<unknown>>();
 function get<T>(path: string): Promise<T | null> {
   let p = cache.get(path);
   if (!p) {
-    p = fetch(`/api/interlinear/${path}`).then(
+    // ?v (scripts/build-interlinear.mts): a new build's files are never mixed with last week's cached ones
+    p = fetch(`/api/interlinear/${path}?v=${INTERLINEAR_V}`).then(
       (r) => (r.ok ? r.json() : null),
       () => null,
     );
