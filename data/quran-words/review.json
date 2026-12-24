@@ -1,0 +1,54 @@
+{
+  "about": "Flags from the checks (scripts/quran-words/check-meaning.mts, check-consistency.mts) that a reader looked at and kept, with the reason. 'accept' lists the exact flagged words (or 'low-coverage'); a new flag in the same verse is still reported.",
+  "verses": {
+    "112:2": {
+      "accept": [
+        "everlast",
+        "refuge",
+        "low-coverage",
+        "-eternal"
+      ],
+      "why": "aṣ-ṣamad has no settled English: Pickthall 'eternally Besought of all', Rodwell and Sale 'eternal'. 'Everlasting Refuge' keeps both senses (the one turned to; the lasting one) and the word's note gives them."
+    },
+    "112:4": {
+      "accept": [
+        "anyone"
+      ],
+      "why": "Sale has 'any one' as two words; same sense."
+    },
+    "113:3": {
+      "accept": [
+        "settl"
+      ],
+      "why": "waqaba: comes on, settles, enters (Sale 'cometh on', Rodwell 'overtaketh'). Pickthall's 'is intense' is his reading; 'settles' is the plain sense; the note gives the range."
+    },
+    "113:4": {
+      "accept": [
+        "low-coverage"
+      ],
+      "why": "Pickthall 'malignant witchcraft' and Rodwell 'weird women' interpret; the Arabic says 'the (women) who blow on the knots' (Sale: 'women blowing on knots'). The note says it is understood as sorcery."
+    },
+    "114:4": {
+      "accept": [
+        "one",
+        "slink",
+        "back",
+        "-withdraw"
+      ],
+      "why": "al-khannās: Pickthall 'sneaking', Rodwell 'stealthily withdrawing'. 'The one who slinks back' is the plain sense of the root (to draw back). Rodwell and Sale 'withdrawing' is the same sense."
+    },
+    "1:4": {
+      "accept": [
+        "-king"
+      ],
+      "why": "Rodwell and Sale translate the other reading, malik 'King'; Tanzil's text has māliki 'Master, Owner' (Pickthall 'Owner'). The word's note gives both."
+    },
+    "1:7": {
+      "accept": [
+        "person:they"
+      ],
+      "why": "ʿalayhim is literally 'on them' (twice); the translations rephrase it as 'to whom' / 'against whom'."
+    }
+  },
+  "forms": {}
+}

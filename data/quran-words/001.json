@@ -1,0 +1,50 @@
+{
+  "surah": 1,
+  "by": "AI glosses (Claude), checked against Pickthall, Rodwell and Sale",
+  "written": "2026-12-24",
+  "verses": {
+    "1": [
+      ["بِسْمِ","in (the) name (of)"],
+      ["ٱللَّهِ","Allah"],
+      ["ٱلرَّحْمَـٰنِ","the All-Merciful","ar-raḥmān, from the root r-ḥ-m (mercy); a name used only of Allah"],
+      ["ٱلرَّحِيمِ","the Merciful","ar-raḥīm, from the same root r-ḥ-m (mercy)"]
+    ],
+    "2": [
+      ["ٱلْحَمْدُ","the praise"],
+      ["لِلَّهِ","(is) for Allah"],
+      ["رَبِّ","Lord (of)","rabb: lord, master, the one who raises and sustains"],
+      ["ٱلْعَـٰلَمِينَ","the worlds"]
+    ],
+    "3": [
+      ["ٱلرَّحْمَـٰنِ","the All-Merciful","ar-raḥmān, from the root r-ḥ-m (mercy); a name used only of Allah"],
+      ["ٱلرَّحِيمِ","the Merciful","ar-raḥīm, from the same root r-ḥ-m (mercy)"]
+    ],
+    "4": [
+      ["مَـٰلِكِ","Owner (of)","māliki: owner, master; another well-known reading has maliki, \"King (of)\""],
+      ["يَوْمِ","day (of)"],
+      ["ٱلدِّينِ","the judgment","ad-dīn: here the judgment or reckoning; elsewhere also religion, way of life, or what is owed"]
+    ],
+    "5": [
+      ["إِيَّاكَ","you (alone)"],
+      ["نَعْبُدُ","we worship"],
+      ["وَإِيَّاكَ","and you (alone)"],
+      ["نَسْتَعِينُ","we ask for help"]
+    ],
+    "6": [
+      ["ٱهْدِنَا","guide us"],
+      ["ٱلصِّرَٰطَ","the path"],
+      ["ٱلْمُسْتَقِيمَ","the straight"]
+    ],
+    "7": [
+      ["صِرَٰطَ","path (of)"],
+      ["ٱلَّذِينَ","those who"],
+      ["أَنْعَمْتَ","you favored"],
+      ["عَلَيْهِمْ","on them"],
+      ["غَيْرِ","not (of)","ghayr: other than, not"],
+      ["ٱلْمَغْضُوبِ","the (ones) angered","al-maghḍūb: passive, those who are the object of anger; with the next word, \"(the ones) angered with\""],
+      ["عَلَيْهِمْ","on them"],
+      ["وَلَا","and not"],
+      ["ٱلضَّآلِّينَ","those who go astray"]
+    ]
+  }
+}

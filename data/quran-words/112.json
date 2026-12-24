@@ -1,0 +1,30 @@
+{
+  "surah": 112,
+  "by": "AI glosses (Claude), checked against Pickthall, Rodwell and Sale",
+  "written": "2026-12-24",
+  "verses": {
+    "1": [
+      ["قُلْ","say"],
+      ["هُوَ","he (is)"],
+      ["ٱللَّهُ","Allah"],
+      ["أَحَدٌ","one","aḥad: one, the only one"]
+    ],
+    "2": [
+      ["ٱللَّهُ","Allah"],
+      ["ٱلصَّمَدُ","the Everlasting Refuge","aṣ-ṣamad: the one turned to in every need; also explained as the everlasting, the one without need"]
+    ],
+    "3": [
+      ["لَمْ","not"],
+      ["يَلِدْ","he begot"],
+      ["وَلَمْ","and not"],
+      ["يُولَدْ","he was begotten"]
+    ],
+    "4": [
+      ["وَلَمْ","and not"],
+      ["يَكُن","was"],
+      ["لَّهُۥ","to him"],
+      ["كُفُوًا","equal"],
+      ["أَحَدٌۢ","anyone","aḥad: with \"not\", no one, anyone"]
+    ]
+  }
+}

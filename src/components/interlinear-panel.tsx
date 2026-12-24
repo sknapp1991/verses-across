@@ -16,6 +16,8 @@ import { setSnap } from "@/lib/snap-sheet";
 import { noteDepth } from "@/lib/depth";
 import { hasJourney, journeyHref } from "@/lib/journey-words";
 import { SITE_SIDE } from "@/lib/site";
+import { hasQuranWords } from "@/lib/quran-words";
+import { QuranWordsBody, QuranWordsCredit } from "./quran-words-view";
 import { PanelHeader } from "./panel-header";
 import { NextIcon, PrevIcon } from "./icons";
 import { SheetChevron } from "./snap-sheet";
@@ -42,8 +44,13 @@ export function showInterlinear(r: InterRef) {
   setSnap("interlinear", "open"); // (phone: asked for outright, so the sheet starts open; its peek bar is for after)
   openPanel("interlinear");
 }
-/** The Bible books it covers: the 39 + 27 (not the Apocrypha, which has no Hebrew/Greek tagging here). */
-export const hasInterlinear = (work: string, book: string) => work === "bible" && findBook(work, book)?.collection.id !== undefined && ["ot", "nt"].includes(findBook(work, book)!.collection.id);
+/**
+ * What it covers: the Bible's 39 + 27 books (not the Apocrypha, which has no Hebrew/Greek tagging here), and the
+ * Quran's glossed surahs once switched on (src/lib/quran-words.ts; the chapter is needed for those).
+ */
+export const hasInterlinear = (work: string, book: string, chapter?: number) =>
+  (work === "bible" && findBook(work, book)?.collection.id !== undefined && ["ot", "nt"].includes(findBook(work, book)!.collection.id)) ||
+  (work === "quran" && hasQuranWords(chapter));
 
 const cache = new Map<string, Promise<unknown>>();
 function get<T>(path: string): Promise<T | null> {
@@ -177,8 +184,9 @@ export function InterlinearPanel({ phone = false, peek = false, onToggle }: { ph
   const [conc, setConc] = useState<{ strong: string; word: string; translit: string } | null>(null);
   const key = r ? `${r.book}/${r.chapter}` : "";
 
+  const quran = r?.work === "quran";
   useEffect(() => {
-    if (!r) return;
+    if (!r || r.work === "quran") return; // the Quran's words load in QuranWordsBody
     let live = true;
     void Promise.all([get<Record<string, Word[]>>(`${r.book}/${r.chapter}.json`), get<string[]>("grammar.json")]).then(([verses, grammar]) => {
       if (live) setData({ key, verses, grammar: grammar ?? [] });
@@ -234,7 +242,7 @@ export function InterlinearPanel({ phone = false, peek = false, onToggle }: { ph
   return (
     <div className="flex h-full min-h-0 flex-col">
       <PanelHeader
-        icon={<span className="font-serif text-base leading-none" aria-hidden>א</span>}
+        icon={<span className="font-serif text-base leading-none" aria-hidden>{quran ? "ع" : "א"}</span>}
         // Phone: "Original words · John 3:16" (what the verse menu calls it), or a prompt until a verse is picked.
         title={phone ? (peek && !r ? "Tap a verse, then Original words" : "Original words") : "Interlinear"}
         extra={label || undefined}
@@ -246,7 +254,9 @@ export function InterlinearPanel({ phone = false, peek = false, onToggle }: { ph
       <div data-sheet-list className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-3 py-3 text-sm">
         {!r ? (
           <p className="text-muted">Tap a verse of the Bible, then &ldquo;Interlinear&rdquo;, to see it word by word in Hebrew or Greek.</p>
-        ) : !hasInterlinear(r.work, r.book) ? (
+        ) : quran && hasInterlinear(r.work, r.book, r.chapter) ? (
+          <QuranWordsBody chapter={r.chapter} verse={r.verse} go={(v) => showInterlinear({ ...r, verse: v })} />
+        ) : !hasInterlinear(r.work, r.book, r.chapter) ? (
           <p className="text-muted">The interlinear covers the Old Testament (Hebrew) and the New Testament (Greek).</p>
         ) : data?.key !== key ? (
           <p role="status" className="animate-pulse text-muted">
@@ -350,7 +360,8 @@ export function InterlinearPanel({ phone = false, peek = false, onToggle }: { ph
         )}
       </div>
       {/* One line; the full credit opens on tap (it took a third of a phone sheet) */}
-      <details className="shrink-0 border-t border-line px-3 py-1.5 text-[11px] leading-snug text-faint">
+      {/* the Quran's credit only where its words show; the STEP credit only for the Bible */}
+      {quran ? (r && hasInterlinear(r.work, r.book, r.chapter) ? <QuranWordsCredit /> : null) : <details className="shrink-0 border-t border-line px-3 py-1.5 text-[11px] leading-snug text-faint">
         <summary className="cursor-pointer list-none">
           Data: STEPBible.org, Tyndale House, CC BY 4.0 <span className="underline underline-offset-2">Details</span>
         </summary>
@@ -365,7 +376,7 @@ export function InterlinearPanel({ phone = false, peek = false, onToggle }: { ph
           </a>
           ; definitions shortened.
         </p>
-      </details>
+      </details>}
     </div>
   );
 }

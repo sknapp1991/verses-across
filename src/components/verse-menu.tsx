@@ -35,6 +35,7 @@ import { copyLink, shareLink } from "@/lib/share-link";
 import { Modal } from "./modal";
 import { usePrivate } from "@/lib/privacy";
 import { hasInterlinear, showInterlinear } from "./interlinear-panel";
+import { QURAN_WORDS_MENU_TITLE } from "@/lib/quran-words";
 import { commentariesFor, hasCommentary } from "@/lib/commentary";
 import { showCommentary } from "@/lib/commentary-store";
 import Link from "next/link";
@@ -375,7 +376,7 @@ function MenuBody({
                 Compare translations <AdvancedTag />
               </button>
             )}
-            {simple && hasInterlinear(r.work, r.book) && (
+            {simple && hasInterlinear(r.work, r.book, r.chapter) && (
               <button
                 type="button"
                 aria-expanded={adv === "words"}
@@ -386,12 +387,12 @@ function MenuBody({
                 className={`${pill} border-line`}
               >
                 <span className="w-[18px] text-center font-serif text-base leading-none" aria-hidden>
-                  א
+                  {r.work === "quran" ? "ع" : "א"}
                 </span>{" "}
-                Original words (Greek/Hebrew) <AdvancedTag />
+                Original words ({r.work === "quran" ? "Arabic" : "Greek/Hebrew"}) <AdvancedTag />
               </button>
             )}
-            {!simple && hasInterlinear(r.work, r.book) && (
+            {!simple && hasInterlinear(r.work, r.book, r.chapter) && (
               <button
                 type="button"
                 onClick={() => {
@@ -400,12 +401,12 @@ function MenuBody({
                   showInterlinear({ work: r.work, book: r.book, chapter: r.chapter, verse: r.verse });
                 }}
                 className={`${pill} border-line`}
-                title="This verse word by word in Hebrew or Greek (Interlinear)"
+                title={r.work === "quran" ? QURAN_WORDS_MENU_TITLE : "This verse word by word in Hebrew or Greek (Interlinear)"}
               >
                 <span className="w-[18px] text-center font-serif text-base leading-none" aria-hidden>
-                  א
+                  {r.work === "quran" ? "ع" : "א"}
                 </span>{" "}
-                Original words (Greek/Hebrew)
+                Original words ({r.work === "quran" ? "Arabic" : "Greek/Hebrew"})
               </button>
             )}
             {hasCommentary(r.work, r.book) && (
