@@ -17,10 +17,10 @@ import { renderToString } from "react-dom/server";
 import index from "../public/themes/index.json";
 import { ThemesIndex, ThemesList } from "../src/components/themes-list";
 import { ThemeToolPage } from "../src/components/theme-view";
-import type { ThemeSummary } from "../src/lib/themes";
+import { loadThemeRefsStrict, type ThemeSummary } from "../src/lib/themes";
 import { loadThemeServer, relatedThemesServer, themeSeed } from "../src/lib/themes-server";
 import { themeQueryTitle } from "../src/lib/theme-titles";
-import { cloudSizes, groupSlug, nextInGroup, readThemesView, themeCounts, themeGroups, writeThemesView } from "../src/lib/themes-browse";
+import { cloudSizes, findChapter, groupSlug, nextInGroup, readThemesView, themeCounts, themeGroups, writeThemesView } from "../src/lib/themes-browse";
 import { readListParams, writeListParams } from "../src/lib/lab-list";
 import { sitemapParts } from "../src/lib/sitemap-parts";
 
@@ -88,12 +88,17 @@ for (let i = 0; i < lm.length; i++) {
 }
 eq(seen.size, lm.length, "next in group walks the whole group");
 // the address
-eq(readThemesView(""), "cloud", "no ?view: the cloud");
+eq(readThemesView(""), null, "no ?view: by the screen");
 eq(readThemesView("?view=list"), "list", "?view=list");
-eq(readThemesView("?view=bogus"), "cloud", "unknown view: the cloud");
+eq(readThemesView("?view=bogus"), null, "unknown view: by the screen");
+eq(readThemesView("?view=cloud"), "cloud", "?view=cloud");
 eq(writeThemesView("?g=love-and-mercy", "list"), "?g=love-and-mercy&view=list", "view written after the others");
 eq(writeThemesView("?g=x&view=list#browse", "cloud"), "?g=x#browse", "cloud leaves it out, hash kept");
 eq(writeThemesView("", "cloud"), "", "nothing to write");
+eq(writeThemesView("?view=list", "cloud", true), "?view=cloud", "a phone's cloud is written (the list is its default)");
+eq(writeThemesView("?g=x#browse", "cloud", true), "?g=x&view=cloud#browse", "a phone's cloud, with the rest kept");
+eq(writeThemesView("", "list", true), "?view=list", "a phone's list is still written");
+eq(readThemesView(writeThemesView("", "cloud", true)), "cloud", "a phone's cloud survives a reload");
 eq(writeThemesView(writeListParams("?view=list", "life-and-death", 2), "list"), "?g=life-and-death&p=2&view=list", "with ?g= and ?p=");
 eq(readListParams("?g=life-and-death&p=2", groups.map((g) => g.id)), { group: "life-and-death", page: 2 }, "?g= read back");
 eq(readListParams("?g=nope", groups.map((g) => g.id)).group, "all", "unknown group: All");
@@ -111,7 +116,43 @@ ok(html.includes('id="in-a-chapter"') && html.includes('id="th-find-input"'), "i
 ok(html.includes("one-line description was written with AI") && html.includes("Descriptions written with AI"), "index: AI labels (About, and by the cloud)");
 ok(html.includes('href="/coming-soon"'), "index: the 'coming' link");
 ok(html.includes('id="scriptures"'), "index: the old #scriptures anchor");
-ok(/aria-pressed="true"[^>]*>Cloud</.test(html), "index: the cloud is the server's view");
+// both views, CSS picking by width, so a phone's first paint is already the list
+ok(html.includes('class="th-pre-list"') && html.includes('class="th-pre-cloud"'), "index: the server renders the list and the cloud");
+ok(html.includes("Search the themes") && html.includes('id="th-spotlight"'), "index: both views are whole");
+ok(!/aria-pressed="(true|false)"[^>]*>(Cloud|List)</.test(html) && html.includes("th-pre-cloud-btn") && html.includes("th-pre-list-btn"), "index: the toggle's pressed look is CSS's until the browser picks");
+ok(/<div><script>\(function\(\)\{var v=/.test(html) || /<script>\(function\(\)\{var v=new URLSearchParams/.test(html), "index: ?view= is read before the first paint");
+const css = readFileSync("src/app/globals.css", "utf8");
+ok(/\.th-pre-cloud \{ display: none; \}/.test(css) && /min-width: 768px\) \{\s+\.th-pre-list \{ display: none; \}/.test(css), "index: CSS shows the list below md, the cloud from md");
+ok(css.includes('[data-view="cloud"] .th-pre-cloud { display: block; }') && css.includes('[data-view="list"] .th-pre-list { display: block; }'), "index: ?view= beats the width");
+ok(css.includes(".th-pre-list section > ul > li:nth-child(n + 3) { display: none; }"), "index: a phone's first paint previews two a group, as hydrated");
+
+/* ---- the chapter finder's range check ---- */
+for (const q of ["MN 999", "MN 153", "SN 12.999", "AN 4.999", "Psalm 151", "John 22", "John 99:3", "Quran 115", "Genesis 0", "1 Cor 17"]) eq(findChapter(q)?.exists, false, `${q}: no such chapter`);
+for (const q of ["MN 10", "MN 152", "SN 12.2", "Psalm 150", "John 15", "John 3:16", "Quran 2"]) eq(findChapter(q)?.exists, true, `${q}: a chapter`);
+eq([findChapter("MN 999")!.chapter, findChapter("MN 999")!.item.chapters], [999, 152], "MN 999: the number asked, and how many there are");
+for (const q of ["nonsense", "Nowhere 3", "AN 99.5", ""]) eq(findChapter(q), null, `"${q}": no book made out`);
+
+/* ---- a hung or failed refs.json isn't kept ---- */
+{
+  const real = globalThis.fetch;
+  let calls = 0;
+  let mode: "hang" | "fail" | "ok" = "hang";
+  globalThis.fetch = ((_: unknown, init?: RequestInit) => {
+    calls++;
+    if (mode === "hang") return new Promise((_ok, no) => init?.signal?.addEventListener("abort", () => no(new Error("aborted"))));
+    return Promise.resolve(new Response(mode === "ok" ? '{"a":["b"]}' : "", { status: mode === "ok" ? 200 : 500 }));
+  }) as typeof fetch;
+  const failed = (p: Promise<unknown>) => p.then(() => false, () => true);
+  ok(await failed(loadThemeRefsStrict(20)), "refs: a hung load fails");
+  mode = "fail";
+  ok(await failed(loadThemeRefsStrict(20)), "refs: a failed load fails");
+  eq(calls, 2, "refs: the retry after a timeout fetched again");
+  mode = "ok";
+  eq(await loadThemeRefsStrict(20), { a: ["b"] }, "refs: and the next one loads");
+  await loadThemeRefsStrict(20);
+  eq(calls, 3, "refs: a good load is kept");
+  globalThis.fetch = real;
+}
 ok(!html.includes("Loading"), "index: nothing loading in the server HTML");
 const libHtml = decode(render(ThemesIndex, { themes: lib }, "/themes"));
 for (const [name, h] of [["index", html], ["Library index", libHtml]] as const) {

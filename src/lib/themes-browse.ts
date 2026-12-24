@@ -4,6 +4,7 @@
  * "next theme in this group". Plain data in, plain data out (no React): safe on the server, in the browser and in
  * scripts (scripts/test-themes-v3.mts). Safari 15.6: no Array.at, no lookbehind.
  */
+import { findJump } from "./ref-jump";
 import type { ThemeSummary } from "./themes";
 
 /** The Themes painting (no new art: the trees study's "more trees" painting, threads tying many traditions together). */
@@ -72,17 +73,39 @@ export function nextInGroup(all: readonly ThemeSummary[], id: string): ThemeSumm
 
 export type ThemesView = "cloud" | "list";
 
-/** ?view=list (the cloud is the default and isn't written). An unknown value is the cloud. */
-export function readThemesView(search: string): ThemesView {
-  return new URLSearchParams(search).get("view") === "list" ? "list" : "cloud";
+/** ?view=list or ?view=cloud; null when the address doesn't say (then the screen's width does). */
+export function readThemesView(search: string): ThemesView | null {
+  const v = new URLSearchParams(search).get("view");
+  return v === "list" || v === "cloud" ? v : null;
 }
 
-/** The query string with ?view= set or removed; every other parameter (and a #hash) kept as written. */
-export function writeThemesView(search: string, view: ThemesView): string {
+/**
+ * The query string with ?view= set or removed; every other parameter (and a #hash) kept as written. The list is always
+ * written; the cloud only on a phone, where it isn't the default.
+ */
+export function writeThemesView(search: string, view: ThemesView, phone = false): string {
   const h = search.indexOf("#");
   const hash = h >= 0 ? search.slice(h) : "";
   const query = (h >= 0 ? search.slice(0, h) : search).replace(/^\?/, "");
   const kept = query.split("&").filter((part) => part !== "" && part.split("=")[0] !== "view");
-  if (view === "list") kept.push("view=list");
+  if (view === "list" || phone) kept.push(`view=${view}`);
   return (kept.length ? `?${kept.join("&")}` : "") + hash;
+}
+
+/**
+ * The chapter a typed reference names ("John 15", "MN 10"), and whether the book has it: "MN 999" is MN with no such
+ * chapter (`exists` false). Null when no book and chapter can be made out.
+ */
+export function findChapter(text: string) {
+  const q = text.trim();
+  const has = (chapter: number, chapters = 0) => chapter >= 1 && chapter <= chapters;
+  const hit = findJump(q, "bible");
+  if (hit && has(hit.chapter, hit.hit.item.chapters)) return { item: hit.hit.item, chapter: hit.chapter, exists: true };
+  // the same words with 1 for the number: if that's a chapter, only the number was wrong ("SN 12.999", "John 99:3")
+  for (const re of [/(\d+)$/, /(\d+)\s*:\s*\d+$/]) {
+    const m = re.exec(q);
+    const one = m && findJump(`${q.slice(0, m.index)}1`, "bible");
+    if (m && one && !has(Number(m[1]), one.hit.item.chapters)) return { item: one.hit.item, chapter: Number(m[1]), exists: false };
+  }
+  return null;
 }

@@ -56,15 +56,25 @@ export function loadTheme(id: string) {
 
 type ThemeRefs = Record<string, string[]>;
 let refsP: Promise<ThemeRefs> | null = null;
-/** The same, but a failed load is an error (the Study Lab drawer says so rather than "nothing here"). */
-export function loadThemeRefsStrict() {
+/** How long refs.json (~59 KB gzipped) may take before the load counts as failed: generous, so a slow phone still gets it. */
+export const REFS_TIMEOUT_MS = 30000;
+/**
+ * The same, but a failed load is an error (the Study Lab drawer says so rather than "nothing here"). A failed or hung
+ * load isn't kept: the next call fetches again.
+ */
+export function loadThemeRefsStrict(timeoutMs: number = REFS_TIMEOUT_MS) {
   if (!refsP) {
-    refsP = fetch("/themes/refs.json").then((r) => {
-      if (!r.ok) throw new Error(String(r.status));
-      return r.json() as Promise<ThemeRefs>;
-    });
-    refsP.catch(() => {
-      refsP = null;
+    const stop = new AbortController();
+    const slow = setTimeout(() => stop.abort(), timeoutMs);
+    refsP = fetch("/themes/refs.json", { signal: stop.signal })
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json() as Promise<ThemeRefs>;
+      })
+      .finally(() => clearTimeout(slow));
+    const mine = refsP;
+    mine.catch(() => {
+      if (refsP === mine) refsP = null;
     });
   }
   return refsP;

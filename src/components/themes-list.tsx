@@ -4,11 +4,12 @@
  * whole: "very blocky", "boxy, clunky", "a lot of scrolling", "more artistic/flowy", "better use of desktop screen
  * space"; docs/study-lab-design-v3.md 5.7).
  *
- *   ThemesIndex   the page: the lab top bar, a hero with a painting, "Start here" (Forgiveness, browse by group, the
+ *   ThemesIndex   the page: Themes' own top bar, a hero with a painting, "Start here" (Forgiveness, browse by group, the
  *                 themes of a chapter), the browser, and the chapter finder
  *   ThemesBrowser the browser: a rail of groups and the group's themes as a flowing word cloud (size = how many
  *                 traditions; hover or focus shows the description and "17 traditions · 81 passages"), or, with
- *                 "Cloud | List", ItemBrowser's list (descriptions, search, pages). ?g= and ?view=list keep its place.
+ *                 "Cloud | List", ItemBrowser's list (descriptions, search, pages). A phone opens on the list, a computer on
+ *                 the cloud: the server HTML holds both and CSS shows the right one. ?g= and ?view= keep its place.
  *   ChapterFinder "John 15" -> the themes its verses are in (from /themes/refs.json, loaded when asked; Verses Across)
  *   ThemesList    the plain list as it was before v3: the reader's Guided reading "Themes" tab (guided-reading.tsx)
  *                 embeds it in a narrow panel, so it keeps its old look and never touches the reader's address
@@ -21,11 +22,10 @@ import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { ALL, readListParams, writeListParams } from "@/lib/lab-list";
 import { readHref, DEFAULT_VERSIONS } from "@/lib/catalog";
-import { findJump } from "@/lib/ref-jump";
 import { sideOfWork, useSide, type Side } from "@/lib/side";
 import { chapterThemes } from "@/lib/theme-titles";
 import { loadThemeRefsStrict, type ThemeSummary } from "@/lib/themes";
-import { THEMES_PAINTING, cloudSizes, groupSlug, readThemesView, themeCounts, themeGroups, writeThemesView, type ThemesView } from "@/lib/themes-browse";
+import { THEMES_PAINTING, cloudSizes, findChapter, groupSlug, readThemesView, themeCounts, themeGroups, writeThemesView, type ThemesView } from "@/lib/themes-browse";
 import { ItemBrowser } from "./lab/item-browser";
 import { FlowSection, ToolShell, type StartStep } from "./lab/tool-shell";
 import { ThemesTopBar } from "./themes-top-bar";
@@ -116,6 +116,9 @@ export function ThemesIndex({ themes }: { themes: ThemeSummary[] }) {
 /** The cloud's five sizes (phones a step smaller, so the cloud wraps compactly). */
 const SIZE = ["text-sm md:text-base", "text-base md:text-lg", "text-lg md:text-xl", "text-xl md:text-2xl", "text-2xl md:text-3xl font-semibold"];
 
+/** Before the page is live: ?view= in the address, put on the wrapper before the first paint (globals.css .th-pre-*). */
+const VIEW_SCRIPT = `(function(){var v=new URLSearchParams(location.search).get("view");if(v==="list"||v==="cloud")document.currentScript.parentElement.setAttribute("data-view",v)})()`;
+
 /** The browser: groups in a rail, the themes as a word cloud or a list (phones: the list, which has the descriptions). */
 export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
   const lib = isLibrary(themes);
@@ -123,25 +126,32 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
   const sizes = useMemo(() => cloudSizes(themes), [themes]);
   const [group, setGroup] = useState<string>(ALL);
   const [page, setPage] = useState(1);
-  const [view, setView] = useState<ThemesView>("cloud");
+  // what the address or the toggle asked for (null: by the screen's width)
+  const [choice, setChoice] = useState<ThemesView | null>(null);
   const [ready, setReady] = useState(false);
   // only what the reader changes is written to the address (a phone's list default isn't)
   const [touched, setTouched] = useState(false);
-  const [phone, setPhone] = useState(false);
+  // a phone's width, measured once in the browser (null: not yet, as on the server)
+  const [narrow, setNarrow] = useState<boolean | null>(null);
+  // the list takes its group and page when it mounts: mounted again if the address names others
+  const [seed, setSeed] = useState(0);
+  // the view shown; null until the browser says: both are in the page, and CSS shows the list on a phone, else the cloud
+  const view: ThemesView | null = choice ?? (narrow === null ? null : narrow ? "list" : "cloud");
   const [spot, setSpot] = useState<string>("");
   const top = useRef<HTMLDivElement>(null);
   const status = useId();
 
-  // the address, read once in the browser (the page is built ahead of time): ?g=, ?p= and ?view=list
+  // the address, read once in the browser (the page is built ahead of time): ?g=, ?p= and ?view=
   useEffect(() => {
     const q = readListParams(window.location.search, groups.map((g) => g.id));
     /* eslint-disable react-hooks/set-state-in-effect -- the address is only known in the browser, after hydration */
     setGroup(q.group);
     setPage(q.page);
-    const narrow = window.matchMedia("(max-width: 767px)").matches;
-    setPhone(narrow);
+    if (q.group !== ALL || q.page > 1) setSeed(1);
     // a phone opens on the list (the cloud's descriptions show on hover, which a phone hasn't); ?view= wins
-    setView(new URLSearchParams(window.location.search).get("view") ? readThemesView(window.location.search) : narrow ? "list" : "cloud");
+    // (the same line Tailwind's md: draws)
+    setNarrow(!window.matchMedia("(min-width: 768px)").matches);
+    setChoice(readThemesView(window.location.search));
     setReady(true);
     /* eslint-enable react-hooks/set-state-in-effect */
     // (once: later changes are the page's own)
@@ -151,7 +161,7 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
   useEffect(() => {
     if (!ready || !touched) return;
     const t = setTimeout(() => {
-      const next = window.location.pathname + writeThemesView(writeListParams(window.location.search, group, view === "list" ? page : 1), view) + window.location.hash;
+      const next = window.location.pathname + writeThemesView(writeListParams(window.location.search, group, view === "list" ? page : 1), view ?? "cloud", narrow === true) + window.location.hash;
       if (next === window.location.pathname + window.location.search + window.location.hash) return;
       try {
         window.history.replaceState(window.history.state, "", next);
@@ -160,7 +170,7 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
       }
     }, 400);
     return () => clearTimeout(t);
-  }, [ready, touched, group, page, view]);
+  }, [ready, touched, group, page, view, narrow]);
 
   const choose = (g: string) => {
     setTouched(true);
@@ -203,12 +213,12 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
         <button
           key={v}
           type="button"
-          aria-pressed={view === v}
+          aria-pressed={view === null ? undefined : view === v}
           onClick={() => {
             setTouched(true);
-            setView(v);
+            setChoice(v);
           }}
-          className={`min-h-11 min-w-16 rounded-full px-4 outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${view === v ? "bg-accent-soft font-semibold text-ink" : "text-muted hover:text-ink"}`}
+          className={`min-h-11 min-w-16 rounded-full px-4 outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${view === null ? `th-pre-${v}-btn text-muted` : view === v ? "bg-accent-soft font-semibold text-ink" : "text-muted hover:text-ink"}`}
         >
           {v === "cloud" ? "Cloud" : "List"}
         </button>
@@ -217,12 +227,15 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
   );
 
   return (
-    <div>
+    <div data-view={choice ?? undefined} suppressHydrationWarning>
+      <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: VIEW_SCRIPT }} />
       {/* (the old "/themes#scriptures" and "/themes#library" still land here) */}
       <span id={lib ? "library" : "scriptures"} aria-hidden className="block scroll-mt-24" />
       <div className="mb-4 flex justify-end">{toggle}</div>
-      {view === "list" ? (
+      {view !== "cloud" && (
+        <div className={view === null ? "th-pre-list" : undefined}>
         <ItemBrowser
+          key={seed}
           items={themes}
           groups={groups}
           groupOf={(t) => groupSlug(t.group)}
@@ -230,7 +243,7 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
           keyOf={(t) => t.id}
           noun="themes"
           initial={{ group, page, query: "" }}
-          preview={phone ? 2 : 3}
+          preview={narrow === true ? 2 : 3}
           onChange={(s) => {
             setTouched(true);
             setGroup(s.group);
@@ -247,7 +260,10 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
             </Link>
           )}
         />
-      ) : (
+        </div>
+      )}
+      {view !== "list" && (
+        <div className={view === null ? "th-pre-cloud" : undefined}>
         <div className="lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8">
           <nav aria-label="Groups of themes" className="-mx-4 mb-4 px-4 lg:mx-0 lg:mb-0 lg:px-0">
             <ul className="flex gap-2 overflow-x-auto pb-1 lg:sticky lg:top-20 lg:flex-col lg:gap-0.5 lg:overflow-visible">
@@ -303,6 +319,7 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
             )}
           </div>
         </div>
+        </div>
       )}
     </div>
   );
@@ -315,34 +332,36 @@ export function ChapterFinder({ themes }: { themes: ThemeSummary[] }) {
   const [res, setRes] = useState<
     | { state: "loading" }
     | { state: "bad"; q: string }
+    | { state: "past"; book: string; chapter: number; chapters: number }
     | { state: "error" }
     | { state: "done"; label: string; href: string; list: ThemeSummary[] }
     | null
   >(null);
   const out = useRef<HTMLDivElement>(null);
-  // the latest ask only: an older load that lands late (or a timed-out one) changes nothing
+  // the latest ask only: an older load that lands late changes nothing
   const ask = useRef(0);
   const focusOut = () => window.setTimeout(() => out.current?.focus(), 0);
   const run = (text: string) => {
     const n = ++ask.current;
     // "John 15", "Psalm 23", "Quran 2", "MN 10"…; this site's works only (Verses Across: the scriptures)
-    const hit = findJump(text, "bible");
-    const work = hit?.hit.item.work;
+    const hit = findChapter(text);
+    const work = hit?.item.work;
     if (!hit || !work || sideOfWork(work) !== (lib ? "library" : "scriptures")) {
       setRes({ state: "bad", q: text });
       focusOut();
       return;
     }
-    const book = hit.hit.item.id;
-    const label = `${hit.hit.item.name} ${hit.chapter}`;
+    // (no such chapter: say so, and no Read link)
+    if (!hit.exists) {
+      setRes({ state: "past", book: hit.item.name, chapter: hit.chapter, chapters: hit.item.chapters ?? 0 });
+      focusOut();
+      return;
+    }
+    const book = hit.item.id;
+    const label = `${hit.item.name} ${hit.chapter}`;
     const href = readHref({ work, book, chapter: hit.chapter }, DEFAULT_VERSIONS[work] ?? []);
     setRes({ state: "loading" });
-    const slow = window.setTimeout(() => {
-      if (ask.current !== n) return;
-      ask.current++; // (the load, if it ever lands, is now stale)
-      setRes({ state: "error" });
-      focusOut();
-    }, 10000);
+    // (a load that hangs fails after 30 s and is forgotten, so asking again fetches again: src/lib/themes.ts)
     loadThemeRefsStrict()
       .then((refs) => {
         if (ask.current !== n) return;
@@ -355,8 +374,7 @@ export function ChapterFinder({ themes }: { themes: ThemeSummary[] }) {
         if (ask.current !== n) return;
         setRes({ state: "error" });
         focusOut();
-      })
-      .then(() => window.clearTimeout(slow));
+      });
   };
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -405,6 +423,11 @@ export function ChapterFinder({ themes }: { themes: ThemeSummary[] }) {
         {res?.state === "bad" && (
           <p className="text-sm">
             &ldquo;{res.q}&rdquo; isn&rsquo;t a chapter we can find. Type a book and a chapter number, like John 15 or Psalm 23.
+          </p>
+        )}
+        {res?.state === "past" && (
+          <p className="text-sm">
+            There&rsquo;s no chapter {res.chapter} in {res.book}: it has {res.chapters} {res.chapters === 1 ? "chapter" : "chapters"}.
           </p>
         )}
         {res?.state === "done" && (

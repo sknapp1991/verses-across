@@ -1974,3 +1974,24 @@ a.al-depth:hover .al-depth-min { color: var(--accent-text); }
   .al-knot[data-hot] { transform: none; }
 }
 /* ===== end Articles landing refresh ===== */
+
+/* /themes before the page is live (themes-list.tsx renders both views): a phone shows the list and a computer the
+   cloud, unless ?view= (data-view) says otherwise. The classes go once the browser has picked. */
+.th-pre-cloud { display: none; }
+/* (a phone's list previews two a group, a computer's three) */
+@media (max-width: 767.98px) { .th-pre-list section > ul > li:nth-child(n + 3) { display: none; } }
+.th-pre-list-btn { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+@media (min-width: 768px) {
+  .th-pre-list { display: none; }
+  .th-pre-cloud { display: block; }
+  .th-pre-list-btn { background: transparent; color: var(--muted); font-weight: 400; }
+  .th-pre-cloud-btn { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+}
+[data-view="list"] .th-pre-list { display: block; }
+[data-view="list"] .th-pre-cloud { display: none; }
+[data-view="list"] .th-pre-list-btn { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+[data-view="list"] .th-pre-cloud-btn { background: transparent; color: var(--muted); font-weight: 400; }
+[data-view="cloud"] .th-pre-list { display: none; }
+[data-view="cloud"] .th-pre-cloud { display: block; }
+[data-view="cloud"] .th-pre-cloud-btn { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
+[data-view="cloud"] .th-pre-list-btn { background: transparent; color: var(--muted); font-weight: 400; }

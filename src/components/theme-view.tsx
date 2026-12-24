@@ -281,7 +281,7 @@ export function ThemeView({ id, librarySide = false, initial }: { id: string; li
 type Named = { id: string; name: string };
 
 /**
- * A theme's whole page (src/app/themes/[id]/page.tsx): the lab top bar, a short hero (the theme's question, its
+ * A theme's whole page (src/app/themes/[id]/page.tsx): Themes' own top bar (ThemesTopBar), a short hero (the theme's question, its
  * description, the way back and on), the traditions' rail, the passages in columns, related themes and the way on.
  */
 export function ThemeToolPage({

@@ -20,8 +20,8 @@ const THEMES = (index as ThemeSummary[]).filter((t) => (t.side ?? "scriptures") 
 
 /**
  * Themes (TH): scripture themes and Library themes (public/themes/, scripts/themes/build.py); each theme opens
- * /themes/<id>. On the Study lab v3 layout (my brother, hub d8512f88; docs/study-lab-design-v3.md 5.7): the lab top bar,
- * a hero, "Start here", the groups as a word cloud or a list, and a chapter's themes (src/components/themes-list.tsx).
+ * /themes/<id>. On the Study lab v3 layout (my brother, hub d8512f88; docs/study-lab-design-v3.md 5.7): Themes' own top bar
+ * (ThemesTopBar), a hero, "Start here", the groups as a word cloud or a list, and a chapter's themes (src/components/themes-list.tsx).
  */
 export default function ThemesPage() {
   return <ThemesIndex themes={THEMES} />;

@@ -327,6 +327,30 @@ for (const v of [PHONE, DESK]) {
   // the rail jumps to a tradition and focuses it (Islam: folded on a phone until its chip is tapped)
   report[`theme-rail-jump-${v.name}`] = await evalJs<string>(`(async () => { const a = document.querySelector('nav[aria-label="On this page"] a[href="#tr-islam"]'); a.click(); await new Promise((r) => setTimeout(r, 600)); return document.activeElement && document.activeElement.id; })()`);
 }
+// which view shows, and which button looks pressed: at first paint (the bundle blocked: the server's HTML and the
+// inline ?view= script only), then hydrated. The two should read the same.
+const seen = () =>
+  evalJs<string>(`(() => { const shows = [...document.querySelectorAll("#browse input[type=search]")].some((e) => e.offsetParent) ? "list" : ""; const cloud = [...document.querySelectorAll("#th-spotlight, #browse h4")].some((e) => e.offsetParent) ? "cloud" : ""; const lit = [...document.querySelectorAll('[aria-label="Show the themes as"] button')].filter((b) => getComputedStyle(b).backgroundColor !== "rgba(0, 0, 0, 0)").map((b) => b.textContent).join(); return "shows " + shows + cloud + ", lit " + lit + ", height " + ${SCROLLER}.scrollHeight; })()`);
+await cdp("Network.enable");
+for (const v of [PHONE, DESK])
+  for (const q of ["", "&view=cloud", "&view=list"]) {
+    const url = `${base}/themes?__mode=${v.phone ? "simple" : "adv"}${q}`;
+    await cdp("Network.setBlockedURLs", { urls: ["*__bundle.js*"] });
+    await open(v, url, 1800);
+    const before = await seen();
+    await cdp("Network.setBlockedURLs", { urls: [] });
+    await open(v, url);
+    report[`paint-${v.name}${q}`] = `${before} -> ${await seen()}`;
+  }
+// a phone's choice of the cloud is kept over a reload
+await open(PHONE, `${base}/themes?__mode=simple`);
+await evalJs(`[...document.querySelectorAll('[aria-label="Show the themes as"] button')].filter((b) => b.textContent === "Cloud")[0].click()`);
+await sleep(900);
+const chosen = await evalJs<string>("location.href");
+await open(PHONE, chosen);
+report["phone-cloud-reload"] = `${new URL(chosen).search} | ${await seen()}`;
+// a chapter the book hasn't got: said plainly, no Read link
+report["finder-past"] = await evalJs<string>(`(async () => { const i = document.getElementById("th-find-input"); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, "MN 999"); i.dispatchEvent(new Event("input", { bubbles: true })); await new Promise((r) => setTimeout(r, 100)); i.form.requestSubmit(); await new Promise((r) => setTimeout(r, 500)); const o = document.querySelector("#in-a-chapter [aria-live]"); return o.textContent + " | links " + o.querySelectorAll("a").length; })()`);
 // the Guided reading panel's Themes tab (the plain list, as before): nothing of the cloud, and the address untouched
 await open(PHONE, `${base}/__panel?__mode=simple&g=keep`);
 report["panel"] = await evalJs<string>(`document.querySelectorAll('main a[href^="/themes/"]').length + " links; toggle " + !!document.querySelector('[aria-label="Show the themes as"]') + "; rail " + !!document.querySelector('nav[aria-label="Groups of themes"]') + "; address " + location.search`);
