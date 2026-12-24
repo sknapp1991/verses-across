@@ -42,6 +42,7 @@ export function ToolShell({
   aside,
   children,
   barExtra,
+  bar,
   spot,
   compact,
   inside,
@@ -52,8 +53,8 @@ export function ToolShell({
   kicker: string;
   title: string;
   lede: ReactNode;
-  /** The tool's address, for its painting (lab-paintings.ts). */
-  painting?: string;
+  /** The tool's address, for its painting (lab-paintings.ts), or a painting of its own (Themes, not a lab tool). */
+  painting?: string | { src: string; alt: string };
   /** The longer introduction, folded under the lede. */
   about?: ReactNode;
   /** Buttons beside the title (Ask AI…). */
@@ -64,6 +65,8 @@ export function ToolShell({
   aside?: ReactNode;
   children: ReactNode;
   barExtra?: ReactNode;
+  /** A top bar of the page's own instead of the lab's (Themes: not a lab tool, and on Library Across too). */
+  bar?: ReactNode;
   spot?: string;
   /** A shorter hero and a one-row "Start here", for a tool whose main picture should be on the first screen. */
   compact?: boolean;
@@ -92,7 +95,7 @@ export function ToolShell({
     // (inside: no overflow rule of its own. overflow-x: hidden would make this div a scroll container, and the sticky
     // section rail and side panel would then stick to it, which never scrolls, instead of to LabPage's <main>)
     <Frame className={`${inside ? "" : "h-app overflow-y-auto overflow-x-hidden "}bg-paper text-muted`}>
-      <LabTopBar extra={barExtra} spot={spot} />
+      {bar ?? <LabTopBar extra={barExtra} spot={spot} />}
       <ToolHero kicker={kicker} title={title} lede={lede} painting={painting} about={about} actions={actions} compact={compact} />
       <div className="mx-auto max-w-[88rem] px-4 pb-16 leading-relaxed md:px-8">
         {steps && steps.length > 0 && <StartSteps steps={steps} compact={compact} />}
@@ -108,14 +111,16 @@ export function ToolShell({
 }
 
 /** The hero band: words on the left, the painting fading in on the right (a short band above them on a phone). */
-export function ToolHero({ kicker, title, lede, painting, about, actions, compact }: { kicker: string; title: string; lede: ReactNode; painting?: string; about?: ReactNode; actions?: ReactNode; compact?: boolean }) {
-  const p = painting ? labPainting(painting) : undefined;
+export function ToolHero({ kicker, title, lede, painting, about, actions, compact }: { kicker: string; title: string; lede: ReactNode; painting?: string | { src: string; alt: string }; about?: ReactNode; actions?: ReactNode; compact?: boolean }) {
+  const p = typeof painting === "string" ? labPainting(painting) : painting;
+  // a tool's own painting is decoration (its name says it all); a painting passed in is described (Themes)
+  const described = typeof painting === "object";
   return (
     <header className="relative overflow-hidden">
       {p && (
-        <div aria-hidden className={`relative ${compact ? "h-24" : "h-36"} sm:h-44 md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[55%]`}>
+        <div aria-hidden={described ? undefined : true} className={`relative ${compact ? "h-24" : "h-36"} sm:h-44 md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[55%]`}>
           {/* eslint-disable-next-line @next/next/no-img-element -- our own painting, one small webp */}
-          <img src={p.src} alt="" width={LAB_IMG_W} height={LAB_IMG_H} decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={p.src} alt={described ? p.alt : ""} width={LAB_IMG_W} height={LAB_IMG_H} decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
           {/* the fade into the page: down on a phone, sideways on a computer (plain gradients, Safari 15.6) */}
           <span className="absolute inset-0 md:hidden" style={{ background: "linear-gradient(to bottom, transparent 35%, var(--paper))" }} />
           <span className="absolute inset-0 hidden md:block" style={{ background: "linear-gradient(to right, var(--paper), transparent 45%), linear-gradient(to top, var(--paper), transparent 30%)" }} />

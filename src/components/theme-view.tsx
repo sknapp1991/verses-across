@@ -4,22 +4,59 @@
  * books that echo it. Traditions A to Z, with philosophy and psychology in their own section after the scriptures.
  * Scriptures first, or the Library first when you're on the Library side.
  *
+ * Study lab v3 (my brother, hub d8512f88; docs/study-lab-design-v3.md 5.7): the traditions run as columns across the
+ * width (3 on a computer, 4 on a wide one, as a grid) instead of one long column, with no box around each; the page is a ToolShell
+ * with a rail of the traditions (chips on a phone) and "next theme in this group". A computer shows three passages a
+ * tradition and a phone the first, the rest folded under "N more"; a phone also shows six traditions (and yours) before
+ * "Show all 17 traditions", and three Library books, so the page stays short.
+ *
  * The page renders the passages shown at first on the server (`initial`, src/lib/themes-server.ts), so search
- * engines and first paint have the text; the full file loads here as before and fills in the "N more" lists.
+ * engines and first paint have the text (all four of each tradition, even where a phone folds three); the full file
+ * loads here as before and fills in the "N more" lists.
  */
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { DEFAULT_VERSIONS, readHref, serverReadHref } from "@/lib/catalog";
 import { useSide } from "@/lib/side";
 import { chosenFirst } from "@/lib/my-scriptures";
 import { useMyScriptures } from "./my-scriptures";
-import { loadTheme, parseRef, SHOWN_PER_BOOK, SHOWN_PER_TRADITION, THOUGHT_TRADITIONS, type SeedPassage, type Theme, type ThemeSeed } from "@/lib/themes";
+import { loadTheme, parseRef, SHOWN_PER_BOOK, SHOWN_PER_TRADITION, THOUGHT_TRADITIONS, type SeedPassage, type Theme, type ThemeSeed, type ThemeSummary } from "@/lib/themes";
+import { THEMES_PAINTING, themeCounts } from "@/lib/themes-browse";
+import { ToolShell, type ShellSection } from "./lab/tool-shell";
+import { ThemesTopBar } from "./themes-top-bar";
 
 const noop = () => () => {};
 /** false while hydrating server HTML, true after (and on client-side navigations). */
 const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
 
-function Passage({ p }: { p: SeedPassage }) {
+/** Passages shown per tradition before "N more": one on a phone, three on a computer (the page's HTML has all
+ * SHOWN_PER_TRADITION, so search engines read them; my brother: "a lot of scrolling"). */
+const PHONE_SHOWN = 1;
+const DESK_SHOWN = 3;
+/** A phone shows the reader's chosen traditions and the first six, then "Show all 17 traditions"; and 3 Library books. */
+const PHONE_TRADITIONS = 6;
+const PHONE_BOOKS = 3;
+const FOLD_LINK = "inline-flex min-h-11 items-center rounded-full bg-accent-soft px-4 text-sm font-medium text-ink outline-none hover:text-accent focus-visible:ring-2 focus-visible:ring-accent md:hidden";
+
+type Tr = ThemeSeed["traditions"][number] | Theme["traditions"][number];
+
+/** The traditions in the order the page draws them: the scriptures, then philosophy and psychology; yours first once in the browser. */
+function useOrdered(t: Theme | ThemeSeed | null | undefined) {
+  const hydrated = useHydrated();
+  const chosen = useMyScriptures();
+  const list = (t?.traditions ?? []) as Tr[];
+  const ordered = hydrated ? chosenFirst(list as { id: string }[], chosen, (tr) => tr.id) as Tr[] : list;
+  return {
+    sacred: ordered.filter((tr) => !THOUGHT_TRADITIONS.has(tr.id)),
+    thought: ordered.filter((tr) => THOUGHT_TRADITIONS.has(tr.id)),
+    // "A to Z" only while it's true: a reader's chosen traditions (some, not all of the list) move to the top
+    mineFirst: (l: Tr[]) => hydrated && l.some((tr) => chosen.includes(tr.id)) && !l.every((tr) => chosen.includes(tr.id)),
+    /** How many of the reader's chosen traditions this theme has (they come first, once in the browser). */
+    mine: hydrated ? list.filter((tr) => chosen.includes(tr.id)).length : 0,
+  };
+}
+
+function Passage({ p, className = "" }: { p: SeedPassage; className?: string }) {
   const hydrated = useHydrated();
   const r = parseRef(p.ref);
   if (!r) return null;
@@ -27,21 +64,87 @@ function Passage({ p }: { p: SeedPassage }) {
   // The server's link first (it can't know Simple mode's shorter links), then the reader's own.
   const href = (hydrated ? readHref : serverReadHref)(at, DEFAULT_VERSIONS[r.work] ?? [], r.verse);
   return (
-    <li className="space-y-1">
+    <li className={`space-y-0.5 ${className}`}>
       <p className="font-serif text-[1.05rem] leading-relaxed text-ink">{p.text}</p>
-      <Link href={href} className="text-sm font-medium text-accent underline decoration-accent/40 underline-offset-2">
+      <Link href={href} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-2">
         {r.label}
       </Link>
     </li>
   );
 }
 
+/**
+ * A tradition's (or a book's) passages: `desk` shown on a computer, `phone` on a phone, the rest behind "N more" (the
+ * ones that came with the page first, then the full file's). Opening moves the keyboard to the first new passage.
+ */
+function Passages({ seed, all, more, desk, phone, error }: { seed: SeedPassage[]; all?: SeedPassage[]; more: number; desk: number; phone: number; error?: string }) {
+  const [open, setOpen] = useState(false);
+  const list = useRef<HTMLUListElement>(null);
+  const first = seed.slice(0, SHOWN_PER_TRADITION);
+  const visDesk = Math.min(first.length, desk);
+  const visPhone = Math.min(first.length, phone);
+  const extra = all ? all.slice(first.length) : undefined;
+  const extraCount = all ? Math.max(0, all.length - first.length) : more;
+  const nDesk = first.length - visDesk + extraCount;
+  const nPhone = first.length - visPhone + extraCount;
+  const btn = "mt-2 min-h-11 items-center text-sm font-medium text-accent outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent";
+  const reveal = () => {
+    setOpen(true);
+    // the first passage that wasn't showing (a computer's or a phone's), once it is drawn
+    const wide = window.matchMedia("(min-width: 768px)").matches;
+    window.setTimeout(() => {
+      const li = list.current?.children[wide ? visDesk : visPhone] as HTMLElement | undefined;
+      const target = (li?.querySelector("a") as HTMLElement | null) ?? (list.current?.nextElementSibling as HTMLElement | null);
+      target?.focus();
+    }, 0);
+  };
+  return (
+    <>
+      <ul ref={list} className="mt-3 space-y-3">
+        {first.map((p, i) => (
+          <Passage key={p.ref} p={p} className={open || i < visPhone ? "" : i < visDesk ? "hidden md:block" : "hidden"} />
+        ))}
+        {open && extra?.map((p) => <Passage key={p.ref} p={p} />)}
+      </ul>
+      {open && extraCount > 0 && !extra && (
+        <p tabIndex={-1} className={`mt-3 text-sm outline-none ${error ? "text-red-700 dark:text-red-400" : "text-faint"}`}>
+          {error ?? "Loading…"}
+        </p>
+      )}
+      {!open &&
+        (nDesk === nPhone ? (
+          nDesk > 0 && (
+            <button type="button" data-more="all" onClick={reveal} className={`${btn} inline-flex`}>
+              {`${nDesk} more`}
+            </button>
+          )
+        ) : (
+          <>
+            {nPhone > 0 && (
+              <button type="button" data-more="phone" onClick={reveal} className={`${btn} inline-flex md:hidden`}>
+                {`${nPhone} more`}
+              </button>
+            )}
+            {nDesk > 0 && (
+              <button type="button" data-more="desk" onClick={reveal} className={`${btn} hidden md:inline-flex`}>
+                {`${nDesk} more`}
+              </button>
+            )}
+          </>
+        ))}
+    </>
+  );
+}
+
+/**
+ * Columns across the width: one on a phone, two on a tablet, three on a computer, four on a wide screen. A grid (rows
+ * line up), not CSS columns: opening "N more" grows its own row instead of reshuffling every column.
+ */
+const COLUMNS = "md:grid md:grid-cols-2 md:items-start md:gap-x-10 xl:grid-cols-3 2xl:grid-cols-4";
+
 export function ThemeView({ id, librarySide = false, initial }: { id: string; librarySide?: boolean; initial?: ThemeSeed | null }) {
   const [got, setGot] = useState<{ id: string; theme?: Theme; error?: string } | null>(null);
   const side = useSide();
-  // My scriptures (phase 2): the chosen traditions first, once in the browser (the server's order before that)
-  const hydrated = useHydrated();
-  const chosen = useMyScriptures();
   useEffect(() => {
     let live = true;
     loadTheme(id)
@@ -55,108 +158,242 @@ export function ThemeView({ id, librarySide = false, initial }: { id: string; li
   const seed = initial?.id === id ? initial : null;
   const full = cur?.theme;
   const t: Theme | ThemeSeed | undefined = full ?? seed ?? undefined;
+  const { sacred, thought, mineFirst, mine } = useOrdered(t);
+  // phones: the folds (every tradition and book is in the HTML; a computer shows them all)
+  const [allTr, setAllTr] = useState(false);
+  const [allBooks, setAllBooks] = useState(false);
+  const trLimit = Math.max(PHONE_TRADITIONS, mine);
+  const order = [...sacred, ...thought].map((tr) => tr.id);
+  const orderKey = order.join(" ");
+  // the rail's chip for a folded tradition (or a #tr- link): unfold, then go there
+  useEffect(() => {
+    const go = () => {
+      const h = window.location.hash.slice(1);
+      if (h.indexOf("tr-") !== 0 || orderKey.split(" ").indexOf(h.slice(3)) < trLimit) return;
+      setAllTr(true);
+      window.setTimeout(() => {
+        const el = document.getElementById(h);
+        if (el) {
+          el.scrollIntoView({ block: "start" });
+          el.focus({ preventScroll: true });
+        }
+      }, 0);
+    };
+    go();
+    window.addEventListener("hashchange", go);
+    return () => window.removeEventListener("hashchange", go);
+  }, [orderKey, trLimit]);
   if (!t) {
     if (!cur) return <p className="py-8 text-center text-sm text-faint">Loading the passages…</p>;
     return <p className="py-8 text-center text-sm text-red-700 dark:text-red-400">{cur.error}</p>;
   }
-  // "N more": from the full file once it's here, else the counts that came with the page
   const failed = cur?.error;
-  const rest = (passages: SeedPassage[], shown: number, more?: number) => ({
-    count: full ? Math.max(0, passages.length - shown) : (more ?? 0),
-    list: full ? passages.slice(shown) : undefined,
-  });
+  // the full list once it's here (for "N more"), else the counts that came with the page
+  const fullOf = (tr: { passages: SeedPassage[] }) => (full ? tr.passages : undefined);
+  const moreOf = (x: { passages: SeedPassage[] }, shown: number) => (full ? 0 : ((x as { more?: number }).more ?? 0) + Math.max(0, x.passages.length - shown));
 
-  // The scriptures, then philosophy and psychology in their own section; A to Z within each (the build's order),
-  // a reader's chosen traditions first once in the browser
-  const ordered = hydrated ? chosenFirst(t.traditions as { id: string }[], chosen, (tr) => tr.id) : t.traditions;
-  // "A to Z" only while it's true: a reader's chosen traditions (some, not all of the list) move to the top
-  const mineFirst = (list: typeof ordered) => hydrated && list.some((tr) => chosen.includes(tr.id)) && !list.every((tr) => chosen.includes(tr.id));
-  const section = (key: string, heading: string, list: typeof ordered) => (
-    <section key={key} className="space-y-4" aria-labelledby={`th-${key}`}>
-      <h2 id={`th-${key}`} className="font-serif text-xl font-semibold text-ink">
+  // A Library theme folds the scriptures' echoes (as before: closed until opened); a scripture theme shows them
+  const folded = (list: Tr[]) => !allTr && list.every((tr) => order.indexOf(tr.id) >= trLimit);
+  const section = (key: string, heading: string, list: Tr[]) => (
+    <section key={key} className={`space-y-5 ${folded(list) ? "hidden md:block" : ""}`} aria-labelledby={`th-${key}`}>
+      <h2 id={`th-${key}`} className="font-serif text-2xl font-semibold leading-tight text-ink">
         {heading}{" "}
         <span className="font-sans text-sm font-normal text-faint">
           · {list.length} {list.length === 1 ? "tradition" : "traditions"}
           {list.length > 1 ? (mineFirst(list) ? ", yours first, then A to Z" : ", A to Z") : ""}
         </span>
       </h2>
-      {list.map((tr0) => {
-        const tr = tr0 as (typeof t.traditions)[number];
-        const m = rest(tr.passages, SHOWN_PER_TRADITION, (tr as { more?: number }).more);
-        return (
-          <details key={tr.id} open={!librarySide} className="group rounded-2xl border border-line bg-raised/40 p-4">
-            <summary className="cursor-pointer list-none text-sm font-semibold uppercase tracking-wide text-faint">
-              <span className="mr-1 inline-block transition-transform group-open:rotate-90">›</span>
-              {tr.name}
-            </summary>
-            <ul className="mt-3 space-y-4">
-              {tr.passages.slice(0, SHOWN_PER_TRADITION).map((p) => (
-                <Passage key={p.ref} p={p} />
-              ))}
-            </ul>
-            {m.count > 0 && <More count={m.count} list={m.list} error={failed} />}
-          </details>
-        );
-      })}
+      <div className={COLUMNS}>
+        {list.map((tr) => (
+          <article key={tr.id} id={`tr-${tr.id}`} tabIndex={-1} aria-labelledby={`tr-${tr.id}-h`} className={`break-inside-avoid scroll-mt-24 pb-6 outline-none md:pb-9 ${!allTr && order.indexOf(tr.id) >= trLimit ? "hidden md:block" : ""}`}>
+            <h3 id={`tr-${tr.id}-h`} className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
+              <span>{tr.name}</span>
+              <span aria-hidden className="h-px flex-1" style={{ background: "linear-gradient(to right, var(--line), transparent)" }} />
+            </h3>
+            <Passages
+              seed={tr.passages.slice(0, SHOWN_PER_TRADITION)}
+              all={fullOf(tr)}
+              more={moreOf(tr, SHOWN_PER_TRADITION)}
+              desk={librarySide ? 0 : DESK_SHOWN}
+              phone={librarySide ? 0 : PHONE_SHOWN}
+              error={failed}
+            />
+          </article>
+        ))}
+      </div>
     </section>
   );
-  const sacred = ordered.filter((tr) => !THOUGHT_TRADITIONS.has(tr.id));
-  const thought = ordered.filter((tr) => THOUGHT_TRADITIONS.has(tr.id));
   const scriptures = (
-    <div key="s" className="space-y-8">
+    <div key="s" className="space-y-10">
       {(sacred.length > 0 || !thought.length) && section("s", librarySide ? "Echoes in the scriptures" : "In the scriptures", sacred)}
       {thought.length > 0 && section("p", librarySide ? "Echoes in philosophy and psychology" : "In philosophy and psychology", thought)}
+      {!allTr && order.length > trLimit && (
+        <button
+          type="button"
+          onClick={() => {
+            const first = order[trLimit];
+            setAllTr(true);
+            window.setTimeout(() => document.getElementById(`tr-${first}`)?.focus(), 0);
+          }}
+          className={FOLD_LINK}
+        >
+          {`Show all ${order.length} traditions`}
+        </button>
+      )}
       {!librarySide && t.hidden && t.hidden.length > 0 && (
         <p className="text-sm text-faint">Not shown here: {t.hidden.join(", ")} (no passage on this theme on the site).</p>
       )}
     </div>
   );
   const library = t.books.length ? (
-    <section key="l" className="space-y-4" aria-labelledby="th-l">
-      <h2 id="th-l" className="font-serif text-xl font-semibold text-ink">
+    <section key="l" id="th-l-sec" tabIndex={-1} className="scroll-mt-24 space-y-5 outline-none" aria-labelledby="th-l">
+      <h2 id="th-l" className="font-serif text-2xl font-semibold leading-tight text-ink">
         In the Library <span className="font-sans text-sm font-normal text-faint">· {t.books.length} {t.books.length === 1 ? "book" : "books"}</span>
       </h2>
-      {t.books.map((b) => {
-        const m = rest(b.passages, SHOWN_PER_BOOK, (b as { more?: number }).more);
-        return (
-          <div key={b.work} className="rounded-2xl border border-line bg-raised/40 p-4">
-            <p className="text-sm font-semibold text-ink">{b.title}</p>
-            <ul className="mt-3 space-y-4">
-              {b.passages.slice(0, SHOWN_PER_BOOK).map((p) => (
-                <Passage key={p.ref} p={p} />
-              ))}
-            </ul>
-            {m.count > 0 && <More count={m.count} list={m.list} error={failed} />}
-          </div>
-        );
-      })}
+      <div className={COLUMNS}>
+        {t.books.map((b, i) => (
+          <article key={b.work} id={`bk-${b.work}`} tabIndex={-1} className={`break-inside-avoid pb-6 outline-none md:pb-9 ${!allBooks && i >= PHONE_BOOKS ? "hidden md:block" : ""}`}>
+            <h3 className="font-serif text-lg font-semibold leading-snug text-ink">{b.title}</h3>
+            <Passages seed={b.passages.slice(0, SHOWN_PER_BOOK)} all={fullOf(b)} more={moreOf(b, SHOWN_PER_BOOK)} desk={SHOWN_PER_BOOK} phone={SHOWN_PER_BOOK} error={failed} />
+          </article>
+        ))}
+      </div>
+      {!allBooks && t.books.length > PHONE_BOOKS && (
+        <button
+          type="button"
+          onClick={() => {
+            const first = t.books[PHONE_BOOKS].work;
+            setAllBooks(true);
+            window.setTimeout(() => document.getElementById(`bk-${first}`)?.focus(), 0);
+          }}
+          className={FOLD_LINK}
+        >
+          {`${t.books.length - PHONE_BOOKS} more books`}
+        </button>
+      )}
     </section>
   ) : null;
   // A Library theme always leads with its books; a scripture theme with the scriptures (or the books, on the Library side)
   const booksFirst = librarySide || side === "library";
-  return <div className="space-y-8">{t.traditions.length || !librarySide ? (booksFirst ? [library, scriptures] : [scriptures, library]) : library}</div>;
+  return <div className="space-y-12">{t.traditions.length || !librarySide ? (booksFirst ? [library, scriptures] : [scriptures, library]) : library}</div>;
 }
 
-/** "N more": the list once the full theme has loaded (a tap before then waits for it). */
-function More({ count, list, error }: { count: number; list?: SeedPassage[]; error?: string }) {
-  const [open, setOpen] = useState(false);
-  if (!open)
-    return (
-      <button type="button" onClick={() => setOpen(true)} className="mt-3 min-h-9 text-sm text-accent hover:underline">
-        {count} more
-      </button>
-    );
-  if (!list)
-    return error ? (
-      <p className="mt-3 text-sm text-red-700 dark:text-red-400">{error}</p>
-    ) : (
-      <p className="mt-3 text-sm text-faint">Loading…</p>
-    );
+type Named = { id: string; name: string };
+
+/**
+ * A theme's whole page (src/app/themes/[id]/page.tsx): the lab top bar, a short hero (the theme's question, its
+ * description, the way back and on), the traditions' rail, the passages in columns, related themes and the way on.
+ */
+export function ThemeToolPage({
+  theme: t,
+  heading,
+  initial,
+  related,
+  prev,
+  next,
+  nextGroup,
+}: {
+  theme: ThemeSummary;
+  heading: string;
+  initial: ThemeSeed | null;
+  related: Named[];
+  prev?: Named;
+  next?: Named;
+  /** The next theme in the same group (round to the group's first). */
+  nextGroup?: Named;
+}) {
+  const librarySide = t.side === "library";
+  const side = useSide();
+  // the rail's traditions: from the page's own data, or the full file when the page came without it
+  const [loaded, setLoaded] = useState<Theme | null>(null);
+  useEffect(() => {
+    if (initial) return;
+    let live = true;
+    loadTheme(t.id)
+      .then((x) => live && setLoaded(x))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [t.id, initial]);
+  const data = initial ?? loaded;
+  const { sacred, thought } = useOrdered(data);
+  const trs: ShellSection[] = [...sacred, ...thought].map((tr) => ({ id: `tr-${tr.id}`, label: tr.name }));
+  const books: ShellSection[] = data && data.books.length ? [{ id: "th-l-sec", label: librarySide ? "The books" : "In the Library" }] : [];
+  const booksFirst = librarySide || side === "library";
+  const sections: ShellSection[] = [...(booksFirst ? [...books, ...trs] : [...trs, ...books]), ...(related.length ? [{ id: "related-themes-nav", label: "Related themes" }] : [])];
+  const link = "text-accent underline-offset-2 hover:underline";
   return (
-    <ul className="mt-4 space-y-4">
-      {list.map((p) => (
-        <Passage key={p.ref} p={p} />
-      ))}
-    </ul>
+    <ToolShell
+      bar={<ThemesTopBar />}
+      compact
+      kicker={`${librarySide ? "Library" : "Scriptures"} · ${t.group}${heading !== t.name ? ` · ${t.name}` : ""}`}
+      title={heading}
+      // (Library Across: no painting; this one has a lampstand among its symbols)
+      painting={librarySide ? undefined : THEMES_PAINTING}
+      lede={
+        <div className="space-y-2">
+          <p>{t.text}</p>
+          <p className="flex flex-wrap gap-x-4 text-sm">
+            <Link href="/themes" className={`inline-flex min-h-11 items-center ${link}`}>
+              ← All themes
+            </Link>
+            {nextGroup && (
+              <Link href={`/themes/${nextGroup.id}`} className={`inline-flex min-h-11 items-center ${link}`}>
+                Next in {t.group}: {nextGroup.name} →
+              </Link>
+            )}
+          </p>
+          <p className="text-xs text-faint">{themeCounts(t)}</p>
+        </div>
+      }
+      sections={sections}
+    >
+      <ThemeView id={t.id} librarySide={librarySide} initial={initial} />
+      <div className="space-y-6">
+        {related.length > 0 && (
+          <nav id="related-themes-nav" tabIndex={-1} aria-labelledby="related-themes" className="scroll-mt-24 outline-none">
+            <span aria-hidden className="mb-5 block h-px" style={{ background: "linear-gradient(to right, var(--line), transparent 70%)" }} />
+            <h2 id="related-themes" className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
+              Related themes
+            </h2>
+            <ul className="-mx-1.5 mt-1 flex flex-wrap gap-x-4">
+              {related.map((r) => (
+                <li key={r.id}>
+                  <Link href={`/themes/${r.id}`} className="inline-flex min-h-11 items-center rounded-lg px-1.5 font-serif text-lg text-ink outline-none hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent">
+                    {r.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        <nav aria-label="More themes" className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-sm">
+          {prev ? (
+            <Link href={`/themes/${prev.id}`} className={`inline-flex min-h-11 items-center ${link}`}>
+              ← {prev.name}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {nextGroup && (
+            <Link href={`/themes/${nextGroup.id}`} className="inline-flex min-h-11 items-center rounded-full bg-accent-soft px-4 font-medium text-ink outline-none hover:text-accent focus-visible:ring-2 focus-visible:ring-accent">
+              Next theme in {t.group}: {nextGroup.name} <span aria-hidden>&nbsp;→</span>
+            </Link>
+          )}
+          {next ? (
+            <Link href={`/themes/${next.id}`} className={`inline-flex min-h-11 items-center ${link}`}>
+              {next.name} →
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+        <p className="text-xs text-faint">
+          The one-line description was written with AI. The passages were found by comparing meaning, not chosen by hand, so
+          some will fit better than others.{librarySide ? "" : " The painting was made with AI."}
+        </p>
+      </div>
+    </ToolShell>
   );
 }

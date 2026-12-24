@@ -37,9 +37,15 @@ for (const id of ids) {
   const links = [...html.matchAll(/href="([^"]+)"/g)].map((m) => decode(m[1])).filter((h) => h.includes("/read/"));
   assert.ok(links.length >= tops.length, `${id}: ${links.length} reader links for ${tops.length} top passages`);
   assert.ok(links.every((h) => /\/read\/[^/]+\/[^/]+\/\d+(\?v=[^#]+)?#v[\w.:-]+$/.test(h)), `${id}: links are /read/... with #vNN`);
-  // "N more" counts come with the page
-  const more = seed.traditions.filter((t) => t.more > 0).length + seed.books.filter((b) => b.more > 0).length;
-  assert.equal((html.match(/ more<\/button>/g) ?? []).length, more, `${id}: "N more" buttons`);
+  // "N more" counts come with the page: on a computer, one per tradition or book with more than it shows (Study lab
+  // v3: 3 a tradition on a computer, the first on a phone with its own button for the rest, data-more="phone")
+  const lib = s.side === "library";
+  const more = seed.traditions.filter((t) => (lib ? t.passages.length > 0 : t.passages.length > 3) || t.more > 0).length + seed.books.filter((b) => b.more > 0).length;
+  assert.equal((html.match(/data-more="(desk|all)"/g) ?? []).length, more, `${id}: "N more" buttons on a computer`);
+  if (s.side !== "library") {
+    const phone = seed.traditions.filter((t) => t.passages.length > 1 || t.more > 0).length + seed.books.filter((b) => b.more > 0).length;
+    assert.equal((html.match(/data-more="(phone|all)"/g) ?? []).length, phone, `${id}: "N more" buttons on a phone`);
+  }
 
   const description = themeDescription(s, full);
   // (Dec 3) the theme's own one-line description first, then what the page holds (src/lib/theme-titles.ts)
@@ -61,3 +67,5 @@ const mine = THEMES.filter((t) => (t.side ?? "scriptures") === SITE_SIDE);
 const list = decode(renderToString(createElement(ThemesList, { themes: mine })));
 for (const t of mine) assert.ok(list.includes(`href="/themes/${t.id}"`) && list.includes(t.name), `index: ${t.id}`);
 console.log(`ok /themes: ${mine.length} themes in the HTML`);
+// (src/lib/study.ts keeps a BroadcastChannel open at module scope: done is done)
+process.exit(0);

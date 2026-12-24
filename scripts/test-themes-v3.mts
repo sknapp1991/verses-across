@@ -1,0 +1,227 @@
+/**
+ * Themes on the Study lab v3 layout (my brother, hub d8512f88; docs/study-lab-design-v3.md 5.7), checked without
+ * next build:
+ *  - the plain logic (src/lib/themes-browse.ts): group ids, the cloud's sizes, "next theme in this group", ?view=
+ *  - /themes's server HTML (ThemesIndex): every theme's link and name, the groups, Start here, the AI labels
+ *  - a theme page's server HTML (ThemeToolPage): the question as H1, a rail entry and a column per tradition, every
+ *    shown passage, next in group, related, previous / next, the way back
+ *  - the links into Themes from elsewhere (reader, drawer, Pop culture, sitemap) all name themes that exist
+ *  - Safari 15.6: none of the newer APIs or Tailwind's color-mix classes in the files this round touched
+ *
+ *   npx tsx scripts/test-themes-v3.mts
+ */
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createElement, type ComponentType } from "react";
+import { renderToString } from "react-dom/server";
+import index from "../public/themes/index.json";
+import { ThemesIndex, ThemesList } from "../src/components/themes-list";
+import { ThemeToolPage } from "../src/components/theme-view";
+import type { ThemeSummary } from "../src/lib/themes";
+import { loadThemeServer, relatedThemesServer, themeSeed } from "../src/lib/themes-server";
+import { themeQueryTitle } from "../src/lib/theme-titles";
+import { cloudSizes, groupSlug, nextInGroup, readThemesView, themeCounts, themeGroups, writeThemesView } from "../src/lib/themes-browse";
+import { readListParams, writeListParams } from "../src/lib/lab-list";
+import { sitemapParts } from "../src/lib/sitemap-parts";
+
+const { AppRouterContext } = await import("next/dist/shared/lib/app-router-context.shared-runtime");
+const { PathnameContext, PathParamsContext, SearchParamsContext } = await import("next/dist/shared/lib/hooks-client-context.shared-runtime");
+const noop = () => {};
+const router = { back: noop, forward: noop, refresh: noop, push: noop, replace: noop, prefetch: noop, hmrRefresh: noop };
+/** A page component's server HTML inside a stand-in app router (as scripts/preview-themes.mts does). */
+const render = (C: unknown, props: unknown, at: string) =>
+  renderToString(
+    createElement(AppRouterContext.Provider, { value: router as never }, createElement(PathnameContext.Provider, { value: at }, createElement(PathParamsContext.Provider, { value: {} }, createElement(SearchParamsContext.Provider, { value: new URLSearchParams() as never }, createElement(C as ComponentType<never>, props as never))))),
+  );
+
+let n = 0;
+const ok = (cond: unknown, what: string) => {
+  assert.ok(cond, what);
+  n++;
+};
+const eq = <T,>(a: T, b: T, what: string) => {
+  assert.deepEqual(a, b, what);
+  n++;
+};
+const decode = (s: string) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/<!-- -->/g, "");
+
+const ALL = index as ThemeSummary[];
+const scr = ALL.filter((t) => (t.side ?? "scriptures") === "scriptures");
+const lib = ALL.filter((t) => t.side === "library");
+
+/* ---- the plain logic ---- */
+eq(groupSlug("Love and mercy"), "love-and-mercy", "group slug");
+eq(groupSlug("  God & the world! "), "god-the-world", "group slug, punctuation");
+const groups = themeGroups(scr);
+eq(groups.length, new Set(scr.map((t) => t.group)).size, "every group once");
+eq(groups[0].label, scr[0].group, "groups in the list's order");
+ok(new Set(groups.map((g) => g.id)).size === groups.length, "group ids are unique");
+const sizes = cloudSizes(scr);
+const vals = [...sizes.values()];
+ok(vals.every((v) => v >= 0 && v <= 4), "sizes 0..4");
+eq(Math.max(...vals), 4, "the most traditions: the biggest size");
+eq(Math.min(...vals), 0, "the fewest: the smallest");
+const most = scr.slice().sort((a, b) => b.traditions - a.traditions)[0];
+eq(sizes.get(most.id), 4, `${most.name} is biggest`);
+eq(cloudSizes([scr[0], { ...scr[1], traditions: scr[0].traditions }]).get(scr[0].id), 2, "all the same: the middle size");
+eq(cloudSizes(lib).size, lib.length, "Library themes sized by books");
+eq(themeCounts(ALL.filter((t) => t.id === "forgiveness")[0]), "17 traditions · 8 books · 81 passages", "counts line (the ticket's example, with the books back)");
+ok(/^\d+ books? · \d+ passages?$/.test(themeCounts(lib[0])), "Library counts in books");
+// next in group: same group, same side, round to the first
+for (const t of scr) {
+  const nx = nextInGroup(ALL, t.id);
+  const same = scr.filter((x) => x.group === t.group);
+  if (same.length < 2) ok(!nx, `${t.id}: alone in its group`);
+  else {
+    ok(nx && nx.group === t.group && nx.id !== t.id && (nx.side ?? "scriptures") === "scriptures", `${t.id}: next in its group`);
+    if (same.indexOf(t) === same.length - 1) eq(nx!.id, same[0].id, `${t.id}: last goes round to the first`);
+  }
+}
+eq(nextInGroup(ALL, "nope"), undefined, "unknown theme: none");
+// walking "next in group" visits the whole group
+const lm = scr.filter((x) => x.group === "Love and mercy");
+const seen = new Set<string>();
+let at = lm[0].id;
+for (let i = 0; i < lm.length; i++) {
+  seen.add(at);
+  at = nextInGroup(ALL, at)!.id;
+}
+eq(seen.size, lm.length, "next in group walks the whole group");
+// the address
+eq(readThemesView(""), "cloud", "no ?view: the cloud");
+eq(readThemesView("?view=list"), "list", "?view=list");
+eq(readThemesView("?view=bogus"), "cloud", "unknown view: the cloud");
+eq(writeThemesView("?g=love-and-mercy", "list"), "?g=love-and-mercy&view=list", "view written after the others");
+eq(writeThemesView("?g=x&view=list#browse", "cloud"), "?g=x#browse", "cloud leaves it out, hash kept");
+eq(writeThemesView("", "cloud"), "", "nothing to write");
+eq(writeThemesView(writeListParams("?view=list", "life-and-death", 2), "list"), "?g=life-and-death&p=2&view=list", "with ?g= and ?p=");
+eq(readListParams("?g=life-and-death&p=2", groups.map((g) => g.id)), { group: "life-and-death", page: 2 }, "?g= read back");
+eq(readListParams("?g=nope", groups.map((g) => g.id)).group, "all", "unknown group: All");
+
+/* ---- /themes ---- */
+const html = decode(render(ThemesIndex, { themes: scr }, "/themes"));
+for (const t of scr) ok(html.includes(`href="/themes/${t.id}"`) && html.includes(`>${t.name}<`), `index: ${t.id} linked by name`);
+for (const g of groups) ok(html.includes(g.label), `index: group ${g.label}`);
+ok(html.includes("One theme, across traditions"), "index: the hero title");
+ok(html.includes("/lab-img/trees/more.webp"), "index: the painting");
+ok(/Start here[\s\S]*Forgiveness[\s\S]*Browse by group[\s\S]*Themes in a chapter/.test(html), "index: the three steps in order");
+ok(html.includes('href="/themes/forgiveness"'), "index: step 1 opens Forgiveness");
+ok(html.includes('href="#browse"') && html.includes('id="browse"'), "index: step 2 goes to the browser");
+ok(html.includes('id="in-a-chapter"') && html.includes('id="th-find-input"'), "index: the chapter finder");
+ok(html.includes("one-line description was written with AI") && html.includes("Descriptions written with AI"), "index: AI labels (About, and by the cloud)");
+ok(html.includes('href="/coming-soon"'), "index: the 'coming' link");
+ok(html.includes('id="scriptures"'), "index: the old #scriptures anchor");
+ok(/aria-pressed="true"[^>]*>Cloud</.test(html), "index: the cloud is the server's view");
+ok(!html.includes("Loading"), "index: nothing loading in the server HTML");
+const libHtml = decode(render(ThemesIndex, { themes: lib }, "/themes"));
+for (const [name, h] of [["index", html], ["Library index", libHtml]] as const) {
+  ok(!h.includes("/study-lab") && !h.includes("Articles or Study lab") && !h.includes("All tools"), `${name}: no lab chrome, no /study-lab link`);
+  ok(!h.includes('role="status" aria-live="polite" class="sticky'), `${name}: the spotlight doesn't re-announce`);
+}
+ok(!libHtml.includes('id="th-find-input"') && !libHtml.includes("Themes in a chapter"), "Library index: no chapter finder (it would link to the scriptures)");
+ok(!libHtml.includes("lab-img/trees/more.webp"), "Library index: no lampstand painting");
+ok(html.includes('id="th-spotlight"') && /id="th-spotlight"[\s\S]*?Forgiveness/.test(html), "index: the spotlight opens on Forgiveness (step 1)");
+ok(libHtml.includes("One theme, across the books") && lib.every((t) => libHtml.includes(`href="/themes/${t.id}"`)), "Library index: its own title, every theme");
+
+/* ---- a theme page ---- */
+for (const id of ["forgiveness", "sacrifice"]) {
+  const s = scr.filter((t) => t.id === id)[0];
+  const full = (await loadThemeServer(id))!;
+  const seed = themeSeed(full);
+  const heading = themeQueryTitle(full, 4);
+  const related = (await relatedThemesServer(s, ALL)).map((r) => ({ id: r.id, name: r.name }));
+  const nextGroup = nextInGroup(ALL, id)!;
+  const page = decode(
+    render(ThemeToolPage, { theme: s, heading, initial: seed, related, nextGroup: { id: nextGroup.id, name: nextGroup.name }, next: { id: "x-next", name: "Next one" } }, `/themes/${id}`),
+  );
+  ok(new RegExp(`<h1[^>]*>${heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</h1>`).test(page), `${id}: the question as H1`);
+  ok(page.includes(s.text), `${id}: the description`);
+  for (const tr of seed.traditions) {
+    ok(page.includes(`id="tr-${tr.id}"`) && page.includes(`href="#tr-${tr.id}"`), `${id}: ${tr.id} has a column and a rail entry`);
+    for (const p of tr.passages) ok(page.includes(p.text), `${id}: ${p.ref} in the HTML (folded on a phone, still there)`);
+  }
+  for (const b of seed.books) ok(page.includes(b.passages[0].text), `${id}: book ${b.work}`);
+  ok(page.includes(`href="/themes/${nextGroup.id}"`) && page.includes(`Next theme in ${s.group}`), `${id}: next in group`);
+  for (const r of related) ok(page.includes(`href="/themes/${r.id}"`), `${id}: related ${r.id}`);
+  ok(page.includes('href="/themes/x-next"'), `${id}: next`);
+  ok(page.includes('href="/themes"') && page.includes("← All themes"), `${id}: the way back`);
+  ok(page.includes("description was written with AI"), `${id}: AI label`);
+  ok(page.includes("md:grid-cols-2") && page.includes("xl:grid-cols-3"), `${id}: columns across the width (a grid)`);
+  ok(!page.includes("/study-lab") && !page.includes("Articles or Study lab"), `${id}: no lab chrome (Themes isn't a lab tool)`);
+  ok(page.includes('href="/themes"') && page.includes(">All themes<"), `${id}: the bar's All themes`);
+  ok(page.includes('alt="A great banyan'), `${id}: the painting is described`);
+  // a phone shows the first passage of each tradition, a computer three; the rest are in the HTML, folded
+  const phoneFolded = (page.match(/class="space-y-0.5 hidden md:block"/g) ?? []).length;
+  eq(phoneFolded, seed.traditions.reduce((k, tr) => k + Math.max(0, Math.min(3, tr.passages.length) - 1), 0), `${id}: passages 2-3 folded on a phone`);
+  // a phone shows six traditions, then "Show all N traditions"; three Library books, then "N more books"
+  const trFolded = [...page.matchAll(/<article id="tr-[^"]+"[^>]*class="([^"]*)"/g)].filter((m) => m[1].includes("hidden md:block")).length;
+  eq(trFolded, Math.max(0, seed.traditions.length - 6), `${id}: traditions after the sixth folded on a phone`);
+  ok(seed.traditions.length <= 6 || page.includes(`Show all ${seed.traditions.length} traditions`), `${id}: "Show all" traditions button`);
+  const bkFolded = [...page.matchAll(/<article id="bk-[^"]+"[^>]*class="([^"]*)"/g)].filter((m) => m[1].includes("hidden md:block")).length;
+  eq(bkFolded, Math.max(0, seed.books.length - 3), `${id}: books after the third folded on a phone`);
+  ok(seed.books.length <= 3 || page.includes(`${seed.books.length - 3} more books`), `${id}: "N more books" button`);
+  const allFolded = (page.match(/class="space-y-0.5 hidden"/g) ?? []).length;
+  eq(allFolded, seed.traditions.filter((tr) => tr.passages.length > 3).length, `${id}: the 4th folded on a computer too (still in the HTML)`);
+}
+
+/* ---- a Library theme page (Library Across) ---- */
+{
+  const s = lib[0];
+  const full = (await loadThemeServer(s.id))!;
+  const seed = themeSeed(full);
+  const page = decode(render(ThemeToolPage, { theme: s, heading: s.name, initial: seed, related: [] }, `/themes/${s.id}`));
+  ok(page.includes(`>${s.name}</h1>`), `library ${s.id}: H1`);
+  ok(!page.includes("/study-lab") && !page.includes("Articles or Study lab") && !page.includes("All tools"), `library ${s.id}: no lab chrome, no /study-lab link`);
+  ok(!page.includes("lab-img/trees/more.webp") && !page.includes("painting was made with AI"), `library ${s.id}: no lampstand painting`);
+  for (const b of seed.books) ok(page.includes(b.passages[0].text), `library ${s.id}: book ${b.work}`);
+  ok(!page.includes('id="th-s"') || page.indexOf('id="th-l-sec"') < page.indexOf('id="th-s"'), `library ${s.id}: its books first`);
+  ok(/\/read\/lit-|libraryacross\.com\/read\//.test(page), `library ${s.id}: book passages link into the reader`);
+}
+
+/* ---- the Guided reading panel's Themes tab: the plain list, as before ---- */
+{
+  const plain = decode(render(ThemesList, { themes: scr }, "/read/bible/jhn/3"));
+  for (const t of scr) ok(plain.includes(`href="/themes/${t.id}"`), `panel list: ${t.id}`);
+  ok(!plain.includes("Show the themes as") && !plain.includes("Groups of themes") && !plain.includes('id="scriptures"'), "panel list: no cloud, rail, toggle or anchor");
+  const src = readFileSync("src/components/themes-list.tsx", "utf8");
+  const body = src.slice(src.indexOf("export function ThemesList"));
+  ok(!/readListParams|writeListParams|ThemesView|location\.search/.test(body), "panel list: never reads or writes the reader's ?g= / ?p= / ?view=");
+  ok(/<ThemesList themes=\{THEMES\} \/>/.test(readFileSync("src/components/guided-reading.tsx", "utf8")), "Guided reading still embeds ThemesList");
+}
+// Themes' own bar: no section tabs (no Study lab place, window name or reader-link targeting)
+ok(!/section=/.test(readFileSync("src/components/themes-top-bar.tsx", "utf8")), "Themes' bar has no section tabs");
+
+/* ---- links into Themes from elsewhere ---- */
+const ids = new Set(ALL.map((t) => t.id));
+const refs = JSON.parse(readFileSync("public/themes/refs.json", "utf8")) as Record<string, string[]>;
+const missing = new Set<string>();
+for (const list of Object.values(refs)) for (const id of list) if (!ids.has(id)) missing.add(id);
+eq([...missing], [], "refs.json (reader's 'Appears in themes', study drawer) names only real themes");
+const names = JSON.parse(readFileSync("public/themes/names.json", "utf8")) as Record<string, string>;
+eq(Object.keys(names).filter((id) => !ids.has(id)), [], "names.json: real themes only");
+const popSrc = readFileSync("src/lib/pop-culture.ts", "utf8");
+const popThemes = [...popSrc.matchAll(/theme: "([a-z0-9-]+)"/g)].map((m) => m[1]);
+ok(popThemes.length > 0, "Pop culture has theme links");
+eq(popThemes.filter((id) => !ids.has(id)), [], "Pop culture's theme links name real themes");
+// the static links to the index (home tile, search, sidebar, the lab's "next door"…) and to theme pages by id
+for (const f of ["src/components/home-page.tsx", "src/components/search-panel.tsx", "src/components/sidebar.tsx", "src/components/study-lab-landing.tsx", "src/app/not-found.tsx", "src/components/more-sheet.tsx"])
+  ok(/["`]\/themes["#`]/.test(readFileSync(f, "utf8")), `${f} still links /themes`);
+ok(readFileSync("src/lib/study-drawer-data.ts", "utf8").includes("href: `/themes/${id}`"), "study drawer links /themes/<id>");
+ok(readFileSync("src/components/reader.tsx", "utf8").includes("href={`/themes/${t.id}`}"), "reader's 'Appears in themes' links /themes/<id>");
+// the sitemap lists every theme of the site
+for (const side of ["scriptures", "library"] as const) {
+  const sm = sitemapParts(side).filter((p) => p.id === "themes").flatMap((p) => p.entries);
+  const mine = ALL.filter((t) => (t.side ?? "scriptures") === side);
+  eq(mine.filter((t) => !sm.some((e) => e.url.endsWith(`/themes/${t.id}`))).map((t) => t.id), [], `sitemap (${side}) lists every theme`);
+}
+
+/* ---- Safari 15.6 and the color-mix rule, in this round's files ---- */
+for (const f of ["src/components/themes-list.tsx", "src/components/theme-view.tsx", "src/lib/themes-browse.ts", "src/app/themes/page.tsx", "src/app/themes/[id]/page.tsx"]) {
+  const src = readFileSync(f, "utf8");
+  ok(!/\.at\(|structuredClone|findLast|:has\(|\(\?<[=!]/.test(src), `${f}: no Array.at / structuredClone / findLast / :has / lookbehind`);
+  ok(!/\b(?:bg|text|border|ring|decoration|from|to|via|fill|stroke|outline|divide|shadow)-[a-z-]+(?:-\d+)?\/\d+\b/.test(src), `${f}: no Tailwind /NN colour opacity (color-mix)`);
+}
+
+console.log(`ok test-themes-v3: ${n} checks`);
+// (the router stand-in and the catalog leave handles open: done is done)
+process.exit(0);

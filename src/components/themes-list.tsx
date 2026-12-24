@@ -1,12 +1,445 @@
 "use client";
 /**
- * The Themes list with its own Scriptures | Library switch: scripture themes (forgiveness, the flood…) or Library
- * themes (coming of age, revenge, voyages at sea…). Opens on the side you're reading.
+ * /themes on the Study lab v3 layout (my brother, hub d8512f88: "Lets also update themes via a refresh"; on the lab as a
+ * whole: "very blocky", "boxy, clunky", "a lot of scrolling", "more artistic/flowy", "better use of desktop screen
+ * space"; docs/study-lab-design-v3.md 5.7).
+ *
+ *   ThemesIndex   the page: the lab top bar, a hero with a painting, "Start here" (Forgiveness, browse by group, the
+ *                 themes of a chapter), the browser, and the chapter finder
+ *   ThemesBrowser the browser: a rail of groups and the group's themes as a flowing word cloud (size = how many
+ *                 traditions; hover or focus shows the description and "17 traditions · 81 passages"), or, with
+ *                 "Cloud | List", ItemBrowser's list (descriptions, search, pages). ?g= and ?view=list keep its place.
+ *   ChapterFinder "John 15" -> the themes its verses are in (from /themes/refs.json, loaded when asked; Verses Across)
+ *   ThemesList    the plain list as it was before v3: the reader's Guided reading "Themes" tab (guided-reading.tsx)
+ *                 embeds it in a narrow panel, so it keeps its old look and never touches the reader's address
+ *
+ * Every theme's link is in the server HTML (the cloud's "All" view), so search engines and a first paint have the
+ * whole list. One site's themes only (Verses Across: the scriptures'; Library Across: the books').
+ * Safari 15.6: no :has, no Array.at, no color-mix.
  */
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { useSide, type Side } from "@/lib/side";
-import type { ThemeSummary } from "@/lib/themes";
+import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
+import { ALL, readListParams, writeListParams } from "@/lib/lab-list";
+import { readHref, DEFAULT_VERSIONS } from "@/lib/catalog";
+import { findJump } from "@/lib/ref-jump";
+import { sideOfWork, useSide, type Side } from "@/lib/side";
+import { chapterThemes } from "@/lib/theme-titles";
+import { loadThemeRefsStrict, type ThemeSummary } from "@/lib/themes";
+import { THEMES_PAINTING, cloudSizes, groupSlug, readThemesView, themeCounts, themeGroups, writeThemesView, type ThemesView } from "@/lib/themes-browse";
+import { ItemBrowser } from "./lab/item-browser";
+import { FlowSection, ToolShell, type StartStep } from "./lab/tool-shell";
+import { ThemesTopBar } from "./themes-top-bar";
+import { RAIL_ITEM, railItemState } from "./landing-bits";
+
+
+const smooth = (): ScrollBehavior => (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+const a = "underline underline-offset-2 hover:text-ink";
+const isLibrary = (themes: readonly ThemeSummary[]) => themes.length > 0 && themes.every((t) => t.side === "library");
+
+/** The whole /themes page. */
+export function ThemesIndex({ themes }: { themes: ThemeSummary[] }) {
+  const lib = isLibrary(themes);
+  const groups = themeGroups(themes);
+  const first = themes.filter((t) => t.id === "forgiveness")[0] ?? themes[0];
+  const steps: StartStep[] = [
+    ...(first ? [{ label: first.name, hint: lib ? `One theme, ${first.books} books side by side` : `One theme, ${first.traditions} traditions side by side`, href: `/themes/${first.id}` }] : []),
+    { label: "Browse by group", hint: `${groups.length} groups, as a word cloud or a list`, href: "#browse" },
+    // (the chapter finder is Verses Across's: on Library Across a chapter of a book has its themes at its end)
+    ...(lib
+      ? []
+      : [
+          {
+      label: "Themes in a chapter",
+      hint: "Type a chapter, see the themes its verses are in",
+      onClick: () => {
+        const sec = document.getElementById("in-a-chapter");
+        if (sec) sec.scrollIntoView({ block: "start", behavior: smooth() });
+        window.setTimeout(() => document.getElementById("th-find-input")?.focus({ preventScroll: true }), 0);
+      },
+          },
+        ]),
+  ];
+  return (
+    <ToolShell
+      bar={<ThemesTopBar index />}
+      kicker="Themes"
+      title={lib ? "One theme, across the books" : "One theme, across traditions"}
+      lede={
+        lib
+          ? `Coming of age, revenge, voyages at sea: ${themes.length} themes, each with the books that carry it most.`
+          : `Forgiveness, the flood, exile, mercy: ${themes.length} themes, each with the passages from every tradition side by side.`
+      }
+      // (Library Across: no painting; this one has a lampstand among its symbols)
+      painting={lib ? undefined : THEMES_PAINTING}
+      about={
+        <div className="max-w-xl space-y-2 text-sm">
+          <p>
+            {lib
+              ? "Themes of stories, poems and plays: the books that carry each one most, with a passage from each, and where the scriptures echo it."
+              : "One theme, every tradition: the passages that speak most closely to it in each scripture, side by side, and the Library's books that echo it."}
+          </p>
+          <p>
+            The passages are found by comparing meaning (the same method as the cross references), not chosen by hand, so
+            some will fit better than others. Each theme&rsquo;s one-line description was written with AI. Study guides,
+            quizzes and lesson plans built on these are{" "}
+            <Link href="/coming-soon" className={a}>
+              coming
+            </Link>
+            .{lib ? "" : " The painting was made with AI."}
+          </p>
+        </div>
+      }
+      steps={steps}
+    >
+      <FlowSection
+        id="browse"
+        kicker="Browse"
+        title="Every theme, by group"
+        lede={<p className="text-sm text-faint">Bigger words reach more {lib ? "books" : "traditions"}. Descriptions written with AI; passages found by meaning, not chosen by hand.</p>}
+      >
+        <ThemesBrowser themes={themes} />
+      </FlowSection>
+      {!lib && (
+      <FlowSection
+        id="in-a-chapter"
+        kicker="From your reading"
+        title="Themes in a chapter"
+        lede={<p>Type a chapter and see which themes its verses are among the strongest passages for.</p>}
+      >
+        <ChapterFinder themes={themes} />
+      </FlowSection>
+      )}
+    </ToolShell>
+  );
+}
+
+/** The cloud's five sizes (phones a step smaller, so the cloud wraps compactly). */
+const SIZE = ["text-sm md:text-base", "text-base md:text-lg", "text-lg md:text-xl", "text-xl md:text-2xl", "text-2xl md:text-3xl font-semibold"];
+
+/** The browser: groups in a rail, the themes as a word cloud or a list (phones: the list, which has the descriptions). */
+export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
+  const lib = isLibrary(themes);
+  const groups = useMemo(() => themeGroups(themes), [themes]);
+  const sizes = useMemo(() => cloudSizes(themes), [themes]);
+  const [group, setGroup] = useState<string>(ALL);
+  const [page, setPage] = useState(1);
+  const [view, setView] = useState<ThemesView>("cloud");
+  const [ready, setReady] = useState(false);
+  // only what the reader changes is written to the address (a phone's list default isn't)
+  const [touched, setTouched] = useState(false);
+  const [phone, setPhone] = useState(false);
+  const [spot, setSpot] = useState<string>("");
+  const top = useRef<HTMLDivElement>(null);
+  const status = useId();
+
+  // the address, read once in the browser (the page is built ahead of time): ?g=, ?p= and ?view=list
+  useEffect(() => {
+    const q = readListParams(window.location.search, groups.map((g) => g.id));
+    /* eslint-disable react-hooks/set-state-in-effect -- the address is only known in the browser, after hydration */
+    setGroup(q.group);
+    setPage(q.page);
+    const narrow = window.matchMedia("(max-width: 767px)").matches;
+    setPhone(narrow);
+    // a phone opens on the list (the cloud's descriptions show on hover, which a phone hasn't); ?view= wins
+    setView(new URLSearchParams(window.location.search).get("view") ? readThemesView(window.location.search) : narrow ? "list" : "cloud");
+    setReady(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
+    // (once: later changes are the page's own)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // ... and kept in step (no new history entries; debounced: Safari throws after 100 replaceState calls in 30 seconds)
+  useEffect(() => {
+    if (!ready || !touched) return;
+    const t = setTimeout(() => {
+      const next = window.location.pathname + writeThemesView(writeListParams(window.location.search, group, view === "list" ? page : 1), view) + window.location.hash;
+      if (next === window.location.pathname + window.location.search + window.location.hash) return;
+      try {
+        window.history.replaceState(window.history.state, "", next);
+      } catch {
+        // too many in a row: the address catches up on the next change
+      }
+    }, 400);
+    return () => clearTimeout(t);
+  }, [ready, touched, group, page, view]);
+
+  const choose = (g: string) => {
+    setTouched(true);
+    setGroup(g);
+    setPage(1);
+    setSpot("");
+    const el = top.current;
+    if (el) {
+      el.scrollIntoView({ block: "nearest", behavior: smooth() });
+      el.focus({ preventScroll: true });
+    }
+  };
+  const counts = useMemo(() => {
+    const c: Record<string, number> = { [ALL]: themes.length };
+    for (const t of themes) c[groupSlug(t.group)] = (c[groupSlug(t.group)] ?? 0) + 1;
+    return c;
+  }, [themes]);
+  const inView = group === ALL ? themes : themes.filter((t) => groupSlug(t.group) === group);
+  // the spotlight: the theme pointed at or focused, else Forgiveness (Start here's first step), else the group's biggest
+  const biggest = inView.slice().sort((x, y) => (sizes.get(y.id) ?? 0) - (sizes.get(x.id) ?? 0) || y.passages - x.passages)[0];
+  const lit = inView.filter((t) => t.id === spot)[0] ?? inView.filter((t) => t.id === "forgiveness")[0] ?? biggest;
+  const groupLabel = groups.filter((g) => g.id === group)[0]?.label;
+
+  const word = (t: ThemeSummary) => (
+    <li key={t.id} className="inline">
+      <Link
+        href={`/themes/${t.id}`}
+        onMouseEnter={() => setSpot(t.id)}
+        onFocus={() => setSpot(t.id)}
+        className={`inline-flex min-h-11 items-center rounded-lg px-1.5 font-serif leading-tight outline-none transition-colors hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${SIZE[sizes.get(t.id) ?? 2]} ${(sizes.get(t.id) ?? 2) < 2 ? "text-muted" : "text-ink"} ${lit && lit.id === t.id ? "md:text-accent" : ""}`}
+      >
+        {t.name}
+      </Link>
+    </li>
+  );
+
+  const toggle = (
+    <div role="group" aria-label="Show the themes as" className="inline-flex rounded-full border border-line p-0.5 text-sm">
+      {(["cloud", "list"] as const).map((v) => (
+        <button
+          key={v}
+          type="button"
+          aria-pressed={view === v}
+          onClick={() => {
+            setTouched(true);
+            setView(v);
+          }}
+          className={`min-h-11 min-w-16 rounded-full px-4 outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${view === v ? "bg-accent-soft font-semibold text-ink" : "text-muted hover:text-ink"}`}
+        >
+          {v === "cloud" ? "Cloud" : "List"}
+        </button>
+      ))}
+    </div>
+  );
+
+  return (
+    <div>
+      {/* (the old "/themes#scriptures" and "/themes#library" still land here) */}
+      <span id={lib ? "library" : "scriptures"} aria-hidden className="block scroll-mt-24" />
+      <div className="mb-4 flex justify-end">{toggle}</div>
+      {view === "list" ? (
+        <ItemBrowser
+          items={themes}
+          groups={groups}
+          groupOf={(t) => groupSlug(t.group)}
+          text={(t) => `${t.name} ${t.text} ${t.group}`}
+          keyOf={(t) => t.id}
+          noun="themes"
+          initial={{ group, page, query: "" }}
+          preview={phone ? 2 : 3}
+          onChange={(s) => {
+            setTouched(true);
+            setGroup(s.group);
+            setPage(s.page);
+          }}
+          searchLabel="Search the themes"
+          searchPlaceholder="Search themes (mercy, flood, exile…)"
+          grid="grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3"
+          render={(t) => (
+            <Link href={`/themes/${t.id}`} className="group block rounded-xl py-1 outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span className="block font-serif text-lg font-semibold leading-snug text-ink group-hover:text-accent">{t.name}</span>
+              <span className="mt-0.5 block text-sm">{t.text}</span>
+              <span className="mt-1 block text-xs text-faint">{themeCounts(t)}</span>
+            </Link>
+          )}
+        />
+      ) : (
+        <div className="lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8">
+          <nav aria-label="Groups of themes" className="-mx-4 mb-4 px-4 lg:mx-0 lg:mb-0 lg:px-0">
+            <ul className="flex gap-2 overflow-x-auto pb-1 lg:sticky lg:top-20 lg:flex-col lg:gap-0.5 lg:overflow-visible">
+              {[{ id: ALL, label: "All" }, ...groups].map((g) => (
+                <li key={g.id} className="shrink-0 lg:shrink">
+                  <button type="button" aria-pressed={g.id === group} onClick={() => choose(g.id)} className={`${RAIL_ITEM} ${railItemState(g.id === group)}`}>
+                    <span className="min-w-0 flex-1 truncate">{g.label}</span>
+                    <span className="text-xs tabular-nums text-faint">{counts[g.id] ?? 0}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div ref={top} tabIndex={-1} aria-labelledby={`${status}-h`} className="min-w-0 scroll-mt-24 outline-none md:grid md:grid-cols-[minmax(0,1fr)_16rem] md:gap-8 xl:grid-cols-[minmax(0,1fr)_20rem]">
+            <div className="min-w-0">
+              <h3 id={`${status}-h`} className="sr-only">
+                {group === ALL ? `All ${themes.length} themes` : `${groupLabel}: ${inView.length} themes`}
+              </h3>
+              {group === ALL ? (
+                <div className="space-y-6">
+                  {groups.map((g) => (
+                    <section key={g.id} aria-labelledby={`${status}-${g.id}`}>
+                      <h4 id={`${status}-${g.id}`} className="flex items-baseline gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
+                        <span>{g.label}</span>
+                        <span aria-hidden className="h-px flex-1" style={{ background: "linear-gradient(to right, var(--line), transparent)" }} />
+                      </h4>
+                      <ul className="-mx-1.5 mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0">{themes.filter((t) => t.group === g.label).map(word)}</ul>
+                    </section>
+                  ))}
+                </div>
+              ) : (
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
+                    {groupLabel} <span className="font-normal tabular-nums text-faint">· {inView.length} themes</span>
+                  </p>
+                  <ul className="-mx-1.5 mt-3 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1 py-4 md:py-8">{inView.map(word)}</ul>
+                </div>
+              )}
+            </div>
+            {/* the spotlight: what hover or focus points at (a computer); a phone's tap opens the theme itself */}
+            {lit && (
+              <div className="hidden md:block">
+                <div id="th-spotlight" className="sticky top-20 rounded-3xl bg-panel p-5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-faint">{lit.group}</p>
+                  <p className="mt-1 font-serif text-2xl font-semibold leading-tight text-ink">{lit.name}</p>
+                  <p className="mt-2 text-sm leading-relaxed">{lit.text}</p>
+                  <p className="mt-2 text-xs tabular-nums text-faint">{themeCounts(lit)}</p>
+                  <Link href={`/themes/${lit.id}`} tabIndex={-1} className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent hover:underline">
+                    Open {lit.name} <span aria-hidden>→</span>
+                  </Link>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** "John 15" -> the themes its verses are in (the same list the reader shows at the chapter's end). */
+export function ChapterFinder({ themes }: { themes: ThemeSummary[] }) {
+  const lib = isLibrary(themes);
+  const [q, setQ] = useState("");
+  const [res, setRes] = useState<
+    | { state: "loading" }
+    | { state: "bad"; q: string }
+    | { state: "error" }
+    | { state: "done"; label: string; href: string; list: ThemeSummary[] }
+    | null
+  >(null);
+  const out = useRef<HTMLDivElement>(null);
+  // the latest ask only: an older load that lands late (or a timed-out one) changes nothing
+  const ask = useRef(0);
+  const focusOut = () => window.setTimeout(() => out.current?.focus(), 0);
+  const run = (text: string) => {
+    const n = ++ask.current;
+    // "John 15", "Psalm 23", "Quran 2", "MN 10"…; this site's works only (Verses Across: the scriptures)
+    const hit = findJump(text, "bible");
+    const work = hit?.hit.item.work;
+    if (!hit || !work || sideOfWork(work) !== (lib ? "library" : "scriptures")) {
+      setRes({ state: "bad", q: text });
+      focusOut();
+      return;
+    }
+    const book = hit.hit.item.id;
+    const label = `${hit.hit.item.name} ${hit.chapter}`;
+    const href = readHref({ work, book, chapter: hit.chapter }, DEFAULT_VERSIONS[work] ?? []);
+    setRes({ state: "loading" });
+    const slow = window.setTimeout(() => {
+      if (ask.current !== n) return;
+      ask.current++; // (the load, if it ever lands, is now stale)
+      setRes({ state: "error" });
+      focusOut();
+    }, 10000);
+    loadThemeRefsStrict()
+      .then((refs) => {
+        if (ask.current !== n) return;
+        const ids = chapterThemes(refs, `${work}/${book}/${hit.chapter}`, new Set(themes.map((t) => t.id)), themes.map((t) => t.id)).map((x) => x.id);
+        const list = ids.map((id) => themes.filter((t) => t.id === id)[0]).filter((t): t is ThemeSummary => !!t);
+        setRes({ state: "done", label, href, list });
+        focusOut();
+      })
+      .catch(() => {
+        if (ask.current !== n) return;
+        setRes({ state: "error" });
+        focusOut();
+      })
+      .then(() => window.clearTimeout(slow));
+  };
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (q.trim()) run(q.trim());
+  };
+  const examples = lib ? [] : ["John 15", "Psalm 23", "Genesis 1", "Luke 15"];
+  return (
+    <div className="max-w-3xl">
+      <form onSubmit={submit} className="flex flex-wrap items-center gap-2" role="search" aria-label="Themes in a chapter">
+        <label htmlFor="th-find-input" className="sr-only">
+          A chapter, like John 15
+        </label>
+        <input
+          id="th-find-input"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={lib ? "A book and chapter" : "A chapter, like John 15"}
+          autoComplete="off"
+          className="min-h-11 min-w-0 flex-1 basis-56 rounded-full border border-line bg-panel px-4 text-ink outline-none placeholder:text-faint focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent"
+        />
+        <button type="submit" className="min-h-11 rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+          Show its themes
+        </button>
+      </form>
+      {examples.length > 0 && (
+        <p className="mt-2 flex flex-wrap items-center gap-x-1 text-sm text-faint">
+          Try:
+          {examples.map((x) => (
+            <button
+              key={x}
+              type="button"
+              onClick={() => {
+                setQ(x);
+                run(x);
+              }}
+              className="inline-flex min-h-11 items-center rounded-lg px-2 text-accent outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              {x}
+            </button>
+          ))}
+        </p>
+      )}
+      <div ref={out} tabIndex={-1} aria-live="polite" className="mt-3 outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        {res?.state === "loading" && <p className="text-sm text-faint">Looking…</p>}
+        {res?.state === "error" && <p className="text-sm text-red-700 dark:text-red-400">The themes couldn&rsquo;t be loaded in time. Check your connection and try again.</p>}
+        {res?.state === "bad" && (
+          <p className="text-sm">
+            &ldquo;{res.q}&rdquo; isn&rsquo;t a chapter we can find. Type a book and a chapter number, like John 15 or Psalm 23.
+          </p>
+        )}
+        {res?.state === "done" && (
+          <div>
+            <p className="text-sm">
+              {res.list.length ? (
+                <>
+                  <span className="font-semibold text-ink">{res.label}</span> is in {res.list.length} {res.list.length === 1 ? "theme" : "themes"}:
+                </>
+              ) : (
+                <>
+                  None of <span className="font-semibold text-ink">{res.label}</span>&rsquo;s verses is among a theme&rsquo;s strongest passages yet.
+                </>
+              )}{" "}
+              <Link href={res.href} className="font-medium text-accent hover:underline">
+                Read {res.label} →
+              </Link>
+            </p>
+            {res.list.length > 0 && (
+              <ul className="-mx-1.5 mt-1 flex flex-wrap items-baseline gap-x-3">
+                {res.list.map((t) => (
+                  <li key={t.id}>
+                    <Link href={`/themes/${t.id}`} title={t.text} className="inline-flex min-h-11 items-center rounded-lg px-1.5 font-serif text-lg text-ink outline-none hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent">
+                      {t.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export function ThemesList({ themes }: { themes: ThemeSummary[] }) {
   const pageSide = useSide();

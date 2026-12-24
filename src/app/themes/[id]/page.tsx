@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ORIGINS, SITE_NAME, SITE_SIDE } from "@/lib/site";
 import index from "../../../../public/themes/index.json";
-import { ThemeView } from "@/components/theme-view";
+import { ThemeToolPage } from "@/components/theme-view";
+import { nextInGroup } from "@/lib/themes-browse";
 import type { ThemeSummary } from "@/lib/themes";
 import { loadThemeServer, relatedThemesServer, themeDescription, themeJsonLd, themeSeed } from "@/lib/themes-server";
 import { themeQueryTitle, themeSearchTitle } from "@/lib/theme-titles";
@@ -43,65 +43,23 @@ export default async function ThemePage({ params }: Props) {
   // A theme of the other site (Verses Across / Library Across): it lives there.
   const side = t.side ?? "scriptures";
   if (side !== SITE_SIDE) permanentRedirect(`${ORIGINS[side]}/themes/${t.id}`);
-  // previous / next within the same side (scripture themes, or Library themes)
+  // previous / next within the same side (scripture themes, or Library themes), and the next in the same group
   const same = THEMES.filter((x) => x.side === t.side);
   const i = same.indexOf(t);
-  const prev = same[i - 1];
-  const next = same[i + 1];
-  const a = "underline underline-offset-2 hover:text-ink";
+  const named = (x?: ThemeSummary) => (x ? { id: x.id, name: x.name } : undefined);
+  const prev = named(same[i - 1]);
+  const next = named(same[i + 1]);
+  const nextGroup = named(nextInGroup(THEMES, t.id));
   // The passages shown at first come with the page (read at build time; the full list still loads in the browser).
   const full = await loadThemeServer(t.id);
   const ld = themeJsonLd(t);
   // Scripture themes: the H1 asks the theme's question (its name stays in the line above); "Related themes" below
   const heading = t.side !== "library" && full ? themeQueryTitle(full, 4) : t.name;
-  const related = await relatedThemesServer(t, THEMES);
+  const related = (await relatedThemesServer(t, THEMES)).map((r) => ({ id: r.id, name: r.name }));
   return (
-    <main className="h-app overflow-y-auto bg-paper text-muted">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
-      <div className="mx-auto max-w-3xl space-y-6 px-4 pb-16 pt-8 leading-relaxed md:px-8">
-        <header className="space-y-2">
-          <Link href={`/themes#${t.side}`} className={`text-sm ${a}`}>
-            ← All themes
-          </Link>
-          <p className="text-xs font-semibold uppercase tracking-wide text-faint">
-            {t.side === "library" ? "Library" : "Scriptures"} · {t.group}
-            {heading !== t.name && <> · {t.name}</>}
-          </p>
-          <h1 className="font-serif text-3xl font-semibold text-ink">{heading}</h1>
-          <p>{t.text}</p>
-        </header>
-        <ThemeView id={t.id} librarySide={t.side === "library"} initial={full && themeSeed(full)} />
-        {related.length > 0 && (
-          <nav aria-labelledby="related-themes" className="border-t border-line pt-4">
-            <h2 id="related-themes" className="text-sm font-semibold text-ink">
-              Related themes
-            </h2>
-            <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
-              {related.map((r) => (
-                <li key={r.id}>
-                  <Link href={`/themes/${r.id}`} className="text-accent underline-offset-2 hover:underline">
-                    {r.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
-        <nav className="flex justify-between gap-4 border-t border-line pt-4 text-sm">
-          {prev ? (
-            <Link href={`/themes/${prev.id}`} className={a}>
-              ← {prev.name}
-            </Link>
-          ) : (
-            <span />
-          )}
-          {next && (
-            <Link href={`/themes/${next.id}`} className={a}>
-              {next.name} →
-            </Link>
-          )}
-        </nav>
-      </div>
-    </main>
+      <ThemeToolPage theme={t} heading={heading} initial={full && themeSeed(full)} related={related} prev={prev} next={next} nextGroup={nextGroup} />
+    </>
   );
 }
