@@ -69,7 +69,8 @@ export default async function Page({ params }: Props) {
   const asked = ASKED.has(p.section);
   return (
     <main className="h-app overflow-y-auto bg-paper">
-      <LabTopBar />
+      {/* (its own Share below sends the card's answer with the link: one Share on the page, not two) */}
+      <LabTopBar share={false} />
       <article className="mx-auto max-w-2xl space-y-5 px-4 py-8">
         <header className="space-y-2">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">

@@ -17,6 +17,7 @@ import { ARTICLE_LINES, ARTICLE_SIZES, type ArticleType } from "@/lib/article-re
 import { setArticleType, useArticleType } from "@/lib/article-study";
 import { useDismiss } from "@/lib/use-dismiss";
 import { SectionTabs } from "@/components/section-tabs";
+import { BarShareButton } from "@/components/bar-share-button";
 
 /** A round 44px button in the bar. */
 export const BAR_BUTTON =
@@ -181,11 +182,12 @@ export function ArticleTopBar({
 }
 
 /** The Articles landing page's bar (Dec 6, hub 3f0f602e): the same bar as an article and the Study lab, without the
- * article-only buttons (Listen, Share, Aa): light/dark and Colours on the right (`extra` before them: the new landing
- * page's badges button). */
+ * article-only buttons (Listen, Aa): Share first (as on an article and every Study lab tool, hub fee6cfd5), then
+ * `extra` (the landing page's badges button), then Colours. */
 export function ArticlesIndexBar({ extra }: { extra?: ReactNode } = {}) {
   return (
     <SlimTopBar fallback="/read" section={{ here: "articles", spot: "/articles" }}>
+      <BarShareButton />
       {extra}
       <BarPopup id="articles-colours" label="Colours" title="Colours: the site's looks" wide icon={<PaletteIcon width={20} height={20} />}>
         {() => <ColoursControl />}

@@ -39,10 +39,10 @@ import {
   type Script,
   type Variant,
 } from "@/lib/letter-values";
-import { keyLetter, soundOf, TRY_WORDS } from "@/lib/letter-sounds";
+import { englishForSpelling, keyLetter, otherScriptsFor, soundOf, TRY_WORDS, wordForEnglish } from "@/lib/letter-sounds";
 import { FAMOUS, SEFER_YETZIRAH, type Famous } from "@/lib/letter-examples";
 import { LETTER_TEXT_OF, LETTER_TEXTS, letterReadHref, letterRefName, type LetterText } from "@/lib/letter-texts";
-import { FlowSection, Reveal } from "./lab/tool-shell";
+import { Reveal } from "./lab/tool-shell";
 
 export const SIZE_COLOUR = ["#f59e0b", "#60a5fa", "#c084fc", "#f472b6"]; // ones, tens, hundreds, thousands
 const sizeOf = (v: number) => (v >= 1000 ? 3 : v >= 100 ? 2 : v >= 10 ? 1 : 0);
@@ -63,6 +63,93 @@ export function scrollBehavior(): ScrollBehavior {
   } catch {
     return "auto";
   }
+}
+
+/* ---------------- the page's sections, each with its own colour ---------------- */
+
+/**
+ * Each section's hue (my brother, hub fee6cfd5: "better separation of text / sections in main body, headers, colors"):
+ * the tones take their script's (Hebrew amber, Greek blue, Arabic green), the others one each. Decoration only (the
+ * band, the rule, the glyph's tile): text keeps the theme's colours, so contrast holds in light and dark.
+ */
+export const HUE = {
+  hebrew: "#d97706",
+  greek: "#3b82f6",
+  arabic: "#10b981",
+  count: "#ec4899",
+  famous: "#8b5cf6",
+  verse: "#0ea5e9",
+  facts: "#f59e0b",
+} as const;
+/** A hex colour with some transparency, as rgba (no color-mix or /NN classes: Safari 15.6). */
+export const tint = (hex: string, a: number) => {
+  const v = parseInt(hex.slice(1), 16);
+  return `rgba(${(v >> 16) & 255}, ${(v >> 8) & 255}, ${v & 255}, ${a})`;
+};
+
+/**
+ * A section of the page: a soft band of its colour fading out (no box edge), a rule of the colour down its start, a
+ * glyph tile, a kicker, a large serif heading and a lede, then the content and anything folded behind "Show more".
+ * Takes FlowSection's place on this page (same id, focus target and heading id, so the rail and the anchors work).
+ */
+export function LetterSection({
+  id,
+  hue,
+  glyph,
+  kicker,
+  title,
+  lede,
+  more,
+  moreLabel = "Show more",
+  children,
+}: {
+  id: string;
+  hue: string;
+  glyph: ReactNode;
+  kicker: string;
+  title: string;
+  lede?: ReactNode;
+  more?: ReactNode;
+  moreLabel?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <section
+      id={id}
+      tabIndex={-1}
+      aria-labelledby={`${id}-title`}
+      data-hue={hue}
+      className="lt-sec relative -mx-2 scroll-mt-28 rounded-[2rem] px-4 pb-8 pt-6 outline-none sm:mx-0 md:px-8 md:pt-8"
+      style={{ background: `linear-gradient(165deg, ${tint(hue, 0.13)}, ${tint(hue, 0.04)} 40%, transparent 85%)` }}
+    >
+      <span aria-hidden className="absolute bottom-10 left-0 top-8 w-1 rounded-full" style={{ background: `linear-gradient(to bottom, ${hue}, ${tint(hue, 0)})` }} />
+      <header className="flex items-start gap-3 md:gap-4">
+        <span
+          aria-hidden
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl font-serif text-2xl leading-none text-ink md:h-12 md:w-12"
+          style={{ background: tint(hue, 0.2), boxShadow: `inset 0 0 0 1px ${tint(hue, 0.45)}` }}
+        >
+          {glyph}
+        </span>
+        <div className="min-w-0">
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+            <span aria-hidden className="inline-block h-1.5 w-6 rounded-full" style={{ background: hue }} />
+            {kicker}
+          </p>
+          <h2 id={`${id}-title`} className="mt-0.5 font-serif text-2xl font-semibold leading-tight text-ink md:text-3xl">
+            {title}
+          </h2>
+          {lede && <div className="mt-1.5 max-w-3xl">{lede}</div>}
+        </div>
+      </header>
+      {children && <div className="mt-6">{children}</div>}
+      {more && (
+        <div className="mt-4">
+          <Reveal more={moreLabel}>{more}</Reveal>
+        </div>
+      )}
+    </section>
+  );
 }
 
 /** Text typed or pasted, tidied the way the counts read it: Hebrew's precomposed letters split, Arabic's
@@ -224,7 +311,10 @@ export function LetterChips({ letters, script, total, named }: { letters: Letter
 
 /* ---------------- which words share a value ---------------- */
 
-type SumsFile = { script: Script; source: string; spellings: number; values: Record<string, [number, ...[string, number, string][]]> };
+/** A word that makes a value: its spelling, how often it appears, its first verse, and (Hebrew and Greek, from the
+ *  interlinear's most common reading of it; a few Quran words) its Latin spelling and English. */
+type SumWord = [string, number, string] | [string, number, string, string, string];
+type SumsFile = { script: Script; source: string; spellings: number; values: Record<string, [number, ...SumWord[]]> };
 const sumsCache = new Map<Script, Promise<SumsFile>>();
 function loadSums(script: Script) {
   let p = sumsCache.get(script);
@@ -283,20 +373,35 @@ export function SharedValue({ script, value, self, onPick }: { script: Script; v
       </p>
       {others.length > 0 && (
         <ul dir={rtlOf(script) ? "rtl" : "ltr"} className="flex flex-wrap gap-1.5" aria-label="The most common">
-          {others.map(([w, times, ref]) => {
+          {others.map(([w, times, ref, say, means]) => {
             const r = refOf(script, ref);
             return (
-              <li key={w} className="flex items-center gap-1 rounded-full bg-raised text-sm">
+              <li key={w} className="flex items-center gap-1 rounded-2xl bg-raised text-sm">
+                {/* the word, with its Latin spelling and English under it (his note on 888: "whats the english equivalent?") */}
                 {onPick ? (
-                  <button type="button" onClick={() => onPick(w)} className="min-h-11 rounded-full px-3 font-serif text-base text-ink hover:bg-accent-soft" lang={LANG[script]} aria-label={`Count ${w}`}>
-                    {w}
+                  <button type="button" onClick={() => onPick(w)} className="flex min-h-11 flex-col items-center justify-center rounded-2xl px-3 py-1 leading-tight hover:bg-accent-soft" aria-label={`Count ${w}${means ? `, ${say}: ${means}` : ""}`}>
+                    <span lang={LANG[script]} className="font-serif text-base text-ink">
+                      {w}
+                    </span>
+                    {means && (
+                      <span dir="ltr" className="text-[11px]">
+                        <span className="italic text-muted">{say}</span> <span className="text-ink">{means}</span>
+                      </span>
+                    )}
                   </button>
                 ) : (
-                  <span className="px-3 font-serif text-base text-ink" lang={LANG[script]}>
-                    {w}
+                  <span className="flex min-h-11 flex-col items-center justify-center px-3 py-1 leading-tight">
+                    <span lang={LANG[script]} className="font-serif text-base text-ink">
+                      {w}
+                    </span>
+                    {means && (
+                      <span dir="ltr" className="text-[11px]">
+                        <span className="italic text-muted">{say}</span> <span className="text-ink">{means}</span>
+                      </span>
+                    )}
                   </span>
                 )}
-                <Link href={r.href} dir="ltr" className="pe-3 text-[11px] text-faint hover:text-accent hover:underline" title={`${n(times)} times; first in ${r.name}`}>
+                <Link href={r.href} dir="ltr" className="flex min-h-11 items-center pe-3 text-[11px] text-faint hover:text-accent hover:underline" title={`${n(times)} times; first in ${r.name}`}>
                   {r.name}
                 </Link>
               </li>
@@ -358,19 +463,58 @@ function ScriptPicker({ value, onPick, label, compact }: { value: Script; onPick
   );
 }
 
+/** The most a word or name can be (typed, and in a shared link alike). */
+const INPUT_MAX = 120;
+
+/** The counter's state in the page's address (?w=…&s=…, &sp=1 when an English word is spelled letter by letter), kept
+ *  current so the top bar's Share sends the count as it is (my brother, hub fee6cfd5: Share in the top bar, not
+ *  "copy a link to this count"). Debounced: Safari limits replaceState calls. */
+function useCountInAddress(trimmed: string, script: Script, spell: boolean) {
+  const ready = useRef(false);
+  useEffect(() => {
+    // (the first run is the page opening: the address it came with is left alone)
+    if (!ready.current) {
+      ready.current = true;
+      return;
+    }
+    const id = window.setTimeout(() => {
+      try {
+        const q = new URLSearchParams(window.location.search);
+        q.delete("w");
+        q.delete("s");
+        q.delete("sp");
+        if (trimmed) {
+          q.set("w", trimmed.slice(0, INPUT_MAX));
+          q.set("s", script);
+          if (spell) q.set("sp", "1");
+        }
+        const search = q.toString();
+        const hash = trimmed ? "#count" : window.location.hash === "#count" ? "" : window.location.hash;
+        window.history.replaceState(window.history.state, "", `${window.location.pathname}${search ? `?${search}` : ""}${hash}`);
+      } catch {
+        /* too many history updates, or a sandboxed frame: the counter still works */
+      }
+    }, 400);
+    return () => window.clearTimeout(id);
+  }, [trimmed, script, spell]);
+}
+
 export function WordCounter() {
   const [picked, setPicked] = useState<Script>("hebrew");
   const [input, setInput] = useState("");
   const [keys, setKeys] = useState(false);
   const [pickedVariant, setVariant] = useState<Variant>("standard");
-  const [copied, setCopied] = useState(false);
+  // an English word with a word on the list ("peace") is counted as that word (שלום) unless asked to spell its letters:
+  // `spellFor` is the text (lower case) the reader chose to spell, so a new word goes back to its meaning
+  const [spellFor, setSpellFor] = useState("");
   const box = useRef<HTMLInputElement>(null);
-  // a word sent from elsewhere on the page, or opened from a link (?w=…&s=…)
+  // a word sent from elsewhere on the page, or opened from a link (?w=…&s=…&sp=1)
   useEffect(() => {
-    const take = (text: string, script: Script) => {
+    const take = (text: string, script: Script, spell = false) => {
       setPicked(script);
       setInput(text);
       setVariant("standard");
+      setSpellFor(spell ? text.trim().toLowerCase() : "");
     };
     const on = (e: Event) => {
       const d = (e as CustomEvent<{ text: string; script: Script }>).detail;
@@ -381,7 +525,7 @@ export function WordCounter() {
       const q = new URLSearchParams(window.location.search);
       const w = q.get("w");
       const s = q.get("s") as Script | null;
-      if (w) take(w.slice(0, 80), s && SCRIPTS.includes(s) ? s : (scriptOf(w) ?? "hebrew"));
+      if (w) take(w.slice(0, INPUT_MAX), s && SCRIPTS.includes(s) ? s : (scriptOf(w) ?? "hebrew"), q.get("sp") === "1");
     } catch {
       /* no query */
     }
@@ -396,18 +540,27 @@ export function WordCounter() {
   // a variant belongs to one script: switching script (by typing other letters) falls back to the standard count
   const variant: Variant = (script === "hebrew" && pickedVariant === "gadol") || (script === "arabic" && pickedVariant === "maghribi") ? pickedVariant : "standard";
   const latin = asNumber === null && hasLatin(input);
-  const letterText = latin ? fromLatin(input, script) : tidyInput(input, script);
-  const letters = useMemo(() => (asNumber === null ? lettersOf(letterText, script, variant) : []), [letterText, script, variant, asNumber]);
+  const known = latin && knownSpelling(input, script);
+  // "peace" with Hebrew picked: the Hebrew word for peace (a name or a usual spelling like "shalom" or "David" wins)
+  const meaningWord = latin && !known ? wordForEnglish(trimmed, script) : undefined;
+  const spell = !!meaningWord && spellFor === trimmed.toLowerCase();
+  const byMeaning = !!meaningWord && !spell;
+  const letterText = byMeaning ? meaningWord.word : latin ? fromLatin(input, script) : tidyInput(input, script);
+  // (a typed word is short: counted each render; the React Compiler keeps it from re-running needlessly)
+  const letters = asNumber === null ? lettersOf(letterText, script, variant) : [];
   const total = letters.reduce((a, l) => a + l.value, 0);
-  const words = useMemo(() => wordsOf(letterText, script, variant), [letterText, script, variant]);
+  const words = wordsOf(letterText, script, variant);
   const lookup = asNumber ?? total;
-  const english = latin ? TRY.find((t) => t.script === script && t.say.toLowerCase() === trimmed.toLowerCase())?.en : undefined;
+  // "shalom" -> peace: the English for a Latin spelling, both ways
+  const english = latin && !byMeaning ? englishForSpelling(trimmed, script) : undefined;
+  const elsewhere = latin && !known ? otherScriptsFor(trimmed, script) : [];
   const variantNote =
     script === "hebrew" ? (variant === "gadol" ? "Great count (mispar gadol): final letters 500–900." : "Standard count: final letters count as their usual letter.") : script === "arabic" ? (variant === "maghribi" ? "Western (Maghribi) order: ص 60, ض 90, س 300, ظ 800, غ 900, ش 1000." : "Eastern (Mashriqi) order, the most widely used.") : "Milesian numerals, with stigma 6, koppa 90 and sampi 900.";
   // the letter key shows the alphabet being counted
   useEffect(() => {
     if (trimmed) letterFocus.script(script);
   }, [script, trimmed]);
+  useCountInAddress(trimmed, script, spell);
 
   const pick = (s: Script) => {
     setPicked(s);
@@ -419,43 +572,38 @@ export function WordCounter() {
   const type = (ch: string) => {
     setInput((prev) => (hasLatin(prev) || /^\d+$/.test(prev.trim()) ? ch : prev + ch));
   };
-  const copyLink = () => {
-    const url = `${window.location.origin}/aleph-alpha-alif?w=${encodeURIComponent(trimmed)}&s=${script}#count`;
-    const done = () => (setCopied(true), setTimeout(() => setCopied(false), 2000));
-    try {
-      if (navigator.clipboard?.writeText) void navigator.clipboard.writeText(url).then(done, () => window.prompt("Copy this link", url));
-      else window.prompt("Copy this link", url);
-    } catch {
-      window.prompt("Copy this link", url);
-    }
-  };
+  const modeBtn = (on: boolean) =>
+    `min-h-11 rounded-xl px-3 text-sm font-medium leading-tight outline-none focus-visible:ring-2 focus-visible:ring-accent ${on ? "bg-accent text-accent-ink" : "text-muted hover:bg-raised hover:text-ink"}`;
 
   return (
-    <FlowSection
+    <LetterSection
       id="count"
-      kicker="Your name"
-      title="Count your name"
+      hue={HUE.count}
+      glyph="∑"
+      kicker="Count a word or name"
+      title="Count any word or name"
       lede={
         <p>
-          Type a name or word in English letters and see it spelled in Hebrew, Greek or Arabic, letter by letter, with its total. You can also paste the real
-          letters, tap them in, or type a number to see which words make it.
+          Type a word or a name in English: <em>peace</em> gives the Hebrew word for peace, <em>shalom</em>, and its total; a name is spelled in Hebrew, Greek or
+          Arabic letter by letter. You can also type <em>shalom</em> or <em>logos</em> to see what they mean, paste the real letters, tap them in, or type a number
+          to see which words make it.
         </p>
       }
     >
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="text-sm text-faint">Spell it in</span>
-          <ScriptPicker value={script} onPick={pick} label="Spell it in" />
+          <span className="text-sm text-faint">Count it in</span>
+          <ScriptPicker value={script} onPick={pick} label="Count it in" />
         </div>
         <div className="flex max-w-2xl gap-2">
           <input
             ref={box}
             value={input}
-            onChange={(e) => setInput(e.target.value.slice(0, 120))}
+            onChange={(e) => setInput(e.target.value.slice(0, INPUT_MAX))}
             dir="auto"
             lang={native ? LANG[native] : undefined}
-            placeholder={`Your name in English letters, e.g. ${script === "hebrew" ? "David" : script === "greek" ? "Petros" : "Maryam"}`}
-            aria-label="A name or word in English letters (or in Hebrew, Greek or Arabic), or a number"
+            placeholder={`A word or name in English, e.g. ${script === "hebrew" ? "peace, or David" : script === "greek" ? "word, or Petros" : "light, or Maryam"}`}
+            aria-label="A word or name in English letters (or in Hebrew, Greek or Arabic), or a number"
             autoComplete="off"
             autoCorrect="off"
             autoCapitalize="off"
@@ -563,15 +711,64 @@ export function WordCounter() {
             </>
           ) : letters.length > 0 ? (
             <>
+              {/* an English word on the list: which way it is counted, and a switch (his "Why 1 way and not the other?") */}
+              {meaningWord && (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <span className="text-sm text-faint">Counting</span>
+                  <div role="group" aria-label="Count it as" className="inline-flex gap-1 rounded-2xl bg-panel p-1">
+                    <button type="button" aria-pressed={byMeaning} onClick={() => setSpellFor("")} className={modeBtn(byMeaning)}>
+                      The {SCRIPT_NAME[script]} word for &ldquo;{trimmed}&rdquo;
+                    </button>
+                    <button type="button" aria-pressed={spell} onClick={() => setSpellFor(trimmed.toLowerCase())} className={modeBtn(spell)}>
+                      Spelling your letters
+                    </button>
+                  </div>
+                </div>
+              )}
               {latin && (
                 <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-muted">
-                  {english && <span className="font-medium text-ink">{english} ·</span>}
-                  <span className="italic">{trimmed}</span>
-                  <span aria-hidden>→</span>
-                  <span lang={LANG[script]} dir={rtlOf(script) ? "rtl" : "ltr"} className="font-serif text-2xl text-ink">
-                    {letterText}
-                  </span>
-                  <span className="text-xs text-faint">{knownSpelling(input, script) ? "(its usual spelling)" : "(our key\u2019s guess: check the letters, or tap them in)"}</span>
+                  {byMeaning ? (
+                    <>
+                      <span className="font-medium text-ink">{trimmed}</span>
+                      <span aria-hidden>→</span>
+                      <span lang={LANG[script]} dir={rtlOf(script) ? "rtl" : "ltr"} className="font-serif text-2xl text-ink">
+                        {meaningWord.word}
+                      </span>
+                      <span className="italic">{meaningWord.say}</span>
+                      <span className="text-xs text-faint">(the {SCRIPT_NAME[script]} word for {trimmed}; tap &ldquo;Spelling your letters&rdquo; to spell the English instead)</span>
+                    </>
+                  ) : (
+                    <>
+                      {english && <span className="font-medium text-ink">{english} ·</span>}
+                      <span className="italic">{trimmed}</span>
+                      <span aria-hidden>→</span>
+                      <span lang={LANG[script]} dir={rtlOf(script) ? "rtl" : "ltr"} className="font-serif text-2xl text-ink">
+                        {letterText}
+                      </span>
+                      <span className="text-xs text-faint">
+                        {known ? `(its usual spelling${english ? `: it means \u201c${english}\u201d` : ""})` : spell ? "(your letters, spelled one by one: a guess, not a word)" : "(spelling your letters: our key\u2019s guess; check the letters, or tap them in)"}
+                      </span>
+                    </>
+                  )}
+                </p>
+              )}
+              {elsewhere.length > 0 && (
+                <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+                  <span>{byMeaning ? "Also" : `\u201c${trimmed}\u201d as a word`} in</span>
+                  {elsewhere.map((w) => (
+                    <button
+                      key={w.script}
+                      type="button"
+                      onClick={() => (setPicked(w.script), setVariant("standard"), setSpellFor(""), letterFocus.script(w.script))}
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-panel px-3 outline-none hover:bg-raised focus-visible:ring-2 focus-visible:ring-accent"
+                    >
+                      {SCRIPT_NAME[w.script]}:
+                      <span lang={LANG[w.script]} dir={rtlOf(w.script) ? "rtl" : "ltr"} className="font-serif text-base text-ink">
+                        {w.word}
+                      </span>
+                      <span className="italic">{w.say}</span>
+                    </button>
+                  ))}
                 </p>
               )}
               <LetterChips letters={letters} script={script} total={total} named />
@@ -587,9 +784,6 @@ export function WordCounter() {
               )}
               <p className="text-xs text-faint">{variantNote}</p>
               {variant === "standard" && <SharedValue script={script} value={lookup} self={lettersOf(letterText, script).map((l) => l.ch).join("")} onPick={(w) => setInput(w)} />}
-              <button type="button" onClick={copyLink} className="min-h-11 text-sm font-medium text-accent outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent">
-                {copied ? "Link copied" : "Copy a link to this count"}
-              </button>
             </>
           ) : trimmed ? (
             <p className="text-muted">No {SCRIPT_NAME[script]} letters to count yet. Try the letters below the box, or another alphabet above.</p>
@@ -599,7 +793,7 @@ export function WordCounter() {
           <p className="max-w-3xl text-sm">{KEY_NOTE[script]}</p>
         </Reveal>
       </div>
-    </FlowSection>
+    </LetterSection>
   );
 }
 
@@ -636,8 +830,10 @@ export function VerseCounter() {
     return () => window.removeEventListener("hashchange", go);
   }, []);
   return (
-    <FlowSection
+    <LetterSection
       id="verse"
+      hue={HUE.verse}
+      glyph="¶"
       kicker="Count a verse"
       title="Count any verse"
       lede={
@@ -663,7 +859,7 @@ export function VerseCounter() {
       <div id="verse-counter" hidden={!open} className="pt-5">
         {ever && <VerseCounterBody />}
       </div>
-    </FlowSection>
+    </LetterSection>
   );
 }
 
@@ -997,8 +1193,10 @@ export function FamousNumbers() {
     window.setTimeout(() => document.getElementById(`famous-${id}`)?.focus(), 0);
   };
   return (
-    <FlowSection
+    <LetterSection
       id="famous"
+      hue={HUE.famous}
+      glyph="№"
       kicker="Famous numbers"
       title="The numbers people ask about"
       lede={<p>Each counted letter by letter, with what each tradition does with it. Pick one to read its story.</p>}
@@ -1058,7 +1256,7 @@ export function FamousNumbers() {
           See all {FAMOUS.length} numbers →
         </button>
       )}
-    </FlowSection>
+    </LetterSection>
   );
 }
 
@@ -1117,7 +1315,7 @@ export function LetterKey() {
   const ch = l && l.script === s ? l.ch : picked[s];
   const row = rowOf(s, ch) ?? LETTERS_OF[s][0];
   return (
-    <section id="tables" tabIndex={-1} aria-labelledby="tables-h" className="scroll-mt-24 space-y-4 rounded-3xl bg-panel p-5 outline-none xl:max-h-[calc(100vh-6rem)] xl:overflow-y-auto">
+    <section id="tables" tabIndex={-1} aria-labelledby="tables-h" className="lt-key scroll-mt-28 space-y-4 rounded-3xl bg-panel p-5 outline-none xl:overflow-y-auto">
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">Letter key</p>
         <h2 id="tables-h" className="font-serif text-xl font-semibold text-ink">

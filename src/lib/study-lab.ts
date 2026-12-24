@@ -10,7 +10,7 @@ export const PUBLIC_LAB_PAGES = [
   { href: "/time-and-place", title: "Time and place", note: "When and where the texts were written, and the places a chapter names on a map." },
   { href: "/study-paths", title: "Study paths", note: "Guided courses of lessons across traditions, at your own pace, with a question to reflect on in each." },
   { href: "/word-journeys", title: "Word journeys", note: "Follow one Hebrew or Greek word through the Bible, every place it appears, or see one idea (mercy, peace, light) in several traditions' own words." },
-  { href: "/aleph-alpha-alif", title: "Letters as numbers", note: "Count any word, name or verse in Hebrew, Greek or Arabic, see the famous numbers with honest notes, and solve puzzles." },
+  { href: "/aleph-alpha-alif", title: "Letters as numbers", note: "Count any word, name or verse in Hebrew, Greek or Arabic, see the famous numbers with honest notes, and flip through odd facts and old traditions." },
   { href: "/echoes", title: "Echoes", note: "Every New Testament quotation of the Old, and stories and sayings told in more than one tradition, side by side." },
   { href: "/speed-reader", title: "Speed reader", note: "One word at a time, at the pace you choose. Best for reviewing a passage you know." },
 ] as const;
@@ -23,7 +23,7 @@ export const LAB_GROUPS: { id: string; name: string; note: string; hrefs: string
   { id: "read-deeper", name: "Read deeper", note: "Courses, echoes between the texts, and the Bible in films and books.", hrefs: ["/study-paths", "/echoes", "/pop-culture-bible"] },
   { id: "maps-time", name: "Maps and time", note: "Where and when: places on a map and the texts in time.", hrefs: ["/time-and-place"] },
   { id: "words", name: "Words and languages", note: "Follow a Hebrew or Greek word through the Bible, or one idea across traditions.", hrefs: ["/word-journeys"] },
-  { id: "play", name: "Play and practise", note: "Letters as numbers with puzzles and tones, and reading at speed.", hrefs: ["/aleph-alpha-alif", "/speed-reader"] },
+  { id: "play", name: "Play and practise", note: "Letters as numbers with tones and \u201cDid you know\u201d cards, and reading at speed.", hrefs: ["/aleph-alpha-alif", "/speed-reader"] },
 ];
 
 /**
@@ -97,7 +97,7 @@ export const LAB_SEO: Record<string, { title: string; description: string }> = {
   },
   "/aleph-alpha-alif": {
     title: "Letters as numbers: gematria, isopsephy and abjad",
-    description: "Hebrew gematria, Greek isopsephy and Arabic abjad: count any word, name or verse of the Hebrew Bible, Greek New Testament or Quran letter by letter, with the famous numbers (26, 18, 666, 786) and puzzles.",
+    description: "Hebrew gematria, Greek isopsephy and Arabic abjad: count any word, name or verse of the Hebrew Bible, Greek New Testament or Quran letter by letter, with the famous numbers (26, 18, 666, 786) and curious facts.",
   },
   "/echoes": {
     title: "Echoes: where the New Testament quotes the Old, and stories told across traditions",

@@ -482,7 +482,7 @@ export function BibleNumbersView() {
           </ul>
           <p className="text-sm">
             <Link href={LETTERS_AS_NUMBERS_PATH} className="rounded-full border border-line bg-raised px-3 py-1 text-accent hover:underline">
-              Letters as numbers: Hebrew, Greek and Arabic letter values, with puzzles
+              Letters as numbers: Hebrew, Greek and Arabic letter values, with curious facts
             </Link>
           </p>
           <h3 className="pt-2 font-serif text-lg font-semibold text-ink">Numbers that differ between passages</h3>

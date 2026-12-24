@@ -3,16 +3,17 @@
  * Letters as numbers (/aleph-alpha-alif; hub c74b9402, then fee6cfd5). Three opening verses (Genesis 1 in Hebrew,
  * John 1:1 in Greek, the Quran's first verse in Arabic) shown exactly as written, with each counted letter as a bead on
  * a strand, coloured by its size (ones, tens, hundreds, thousands), and the Bible verses played as a short melody: a
- * letter's first digit picks the note, its size the octave. Then counting your own name, the famous numbers, counting
- * any verse, puzzles solved only from the verses themselves (what you've solved is kept on this device), and the
- * letter key. Art and puzzle, built on the real traditions (gematria, isopsephy, abjad): never offered as hidden
- * prophecy.
+ * letter's first digit picks the note, its size the octave (the Quran is shown as beads only, never played). Then
+ * counting any word or name, the famous numbers, counting any verse, the "Did you know" cards (since Dec 24, in place
+ * of the puzzles; the cards seen are kept on this device), and the letter key. Built on the real traditions (gematria,
+ * isopsephy, abjad): never offered as hidden prophecy.
  *
  * Study lab v3 (docs/study-lab-design-v3.md 5.2, Dec 24; my brother's notes: too much up front, "numbers as tones" was
  * 4,000 px down, English for the words, which way each script reads, what is "count any verse" for, he loves the
  * famous numbers): on ToolShell. The tones come first, big, with Hebrew · Greek · Arabic tabs and one play button; every
  * word has its English under it; the letter key is the side panel; the long introduction and "not proof" sit under
- * "About this tool". The old anchors still open the same things: #count, #verse, #famous, #puzzles, #tables, and
+ * "About this tool". The old anchors still open the same things: #count, #verse, #famous, #tables, #puzzles (now the
+ * "Did you know" cards, #facts), and
  * #verse-gen, #verse-jhn, #verse-fatiha (each opens its tab).
  */
 import Link from "next/link";
@@ -22,10 +23,11 @@ import { askAboutVerse, openAi } from "@/lib/ai-chat";
 import { LAYER_VERSES } from "@/lib/layer-verses";
 import { lettersOf, tokensOf, valueOf, wordsOf, type Letter, type Script } from "@/lib/letter-values";
 import { LAYER_GLOSSES } from "@/lib/layer-glosses";
+import { ENGLISH } from "@/lib/layer-english";
 import { GENESIS_1 } from "@/lib/layer-gen1";
-import { Dir, FamousNumbers, LANG, LetterCaption, LetterChips, LetterKey, LetterLight, letterFocus, letterHover, scrollBehavior, SIZE_COLOUR, VerseCounter, WordCounter } from "./letters-tools";
-import { LETTER_PUZZLES, type Puzzle } from "@/lib/letter-examples";
-import { FlowSection, Reveal, ToolShell, type ShellSection, type StartStep } from "./lab/tool-shell";
+import { Dir, FamousNumbers, HUE, LANG, LetterCaption, LetterChips, LetterKey, LetterLight, letterFocus, letterHover, LetterSection, scrollBehavior, SIZE_COLOUR, tint, VerseCounter, WordCounter } from "./letters-tools";
+import { LETTER_FACTS, LETTER_FACTS_KEY, LETTER_PUZZLES_KEY, OLD_PUZZLE_IDS, type Fact } from "@/lib/letter-examples";
+import { Reveal, ToolShell, type ShellSection, type StartStep } from "./lab/tool-shell";
 
 const sizeOf = (v: number) => (v >= 1000 ? 3 : v >= 100 ? 2 : v >= 10 ? 1 : 0);
 const firstDigit = (v: number) => Number(String(v)[0]);
@@ -36,12 +38,24 @@ const SYSTEM: Record<Script, { name: string; how: string }> = {
   greek: { name: "Isopsephy", how: "Greek letters count 1–9, 10–90, 100–800 (alpha 1 … omega 800), with the old numerals stigma (6), koppa (90) and sampi (900); an iota written under a letter counts as an iota." },
   arabic: { name: "Abjad", how: "Arabic letters in the old abjad order count 1–9, 10–90, 100–1000 (alif 1 … ghayn 1000); vowel marks and the small alif are not counted." },
 };
-/** Each first verse in English (public domain: KJV; Pickthall's Quran, 1930), shown above the original. */
-const ENGLISH: Record<string, { text: string; from: string }> = {
-  gen: { text: "In the beginning God created the heaven and the earth.", from: "KJV" },
-  jhn: { text: "In the beginning was the Word, and the Word was with God, and the Word was God.", from: "KJV" },
-  fatiha: { text: "In the name of Allah, the Beneficent, the Merciful.", from: "Pickthall" },
-};
+/** The English line, the phrase for word `lit` lit (-1: none). */
+const EnglishLine = memo(function EnglishLine({ english, lit }: { english: (typeof ENGLISH)[string]; lit: number }) {
+  return (
+    <p className="text-lg text-ink">
+      &ldquo;
+      {english.parts.map((p, i) =>
+        typeof p === "string" ? (
+          <span key={i}>{p}</span>
+        ) : (
+          <span key={i} data-en={p[1].join(" ")} className={p[1].indexOf(lit) >= 0 ? "rounded bg-accent-mid px-0.5 text-ink" : undefined}>
+            {p[0]}
+          </span>
+        ),
+      )}
+      &rdquo; <span className="text-xs text-faint">({english.from})</span>
+    </p>
+  );
+});
 
 /* ---------------- sound ---------------- */
 
@@ -163,11 +177,13 @@ const VIEWS: { id: View; label: string }[] = [
 /** The view chosen, the same for every card (the switch on any card changes them all). */
 const ViewCtx = createContext<{ view: View; setView: (v: View) => void }>({ view: "helix", setView: () => {} });
 
-function ViewSwitch() {
-  const { view, setView } = useContext(ViewCtx);
+/** `noScore`: the Quran's card, which is never set to music, offers no score (Fable, Dec 24). */
+function ViewSwitch({ noScore }: { noScore?: boolean }) {
+  const { view: chosen, setView } = useContext(ViewCtx);
+  const view = noScore && chosen === "score" ? "helix" : chosen;
   return (
     <div role="group" aria-label="Draw the letters as" className="inline-flex rounded-full bg-panel p-1">
-      {VIEWS.map((v) => (
+      {VIEWS.filter((v) => !(noScore && v.id === "score")).map((v) => (
         <button
           key={v.id}
           type="button"
@@ -185,7 +201,7 @@ function ViewSwitch() {
 /** Which way the picture reads: the strand and ring follow the script; the score reads left to right, as music does. */
 function ViewDir({ script }: { script: Script }) {
   const { view } = useContext(ViewCtx);
-  if (view === "score")
+  if (view === "score" && script !== "arabic")
     return (
       <span className="inline-flex items-center gap-1 text-xs text-faint">
         Notes run left to right, as music does
@@ -206,7 +222,8 @@ type ViewProps = { letters: Letter[]; script: Script; rtl: boolean; lit: number;
  */
 const LetterView = memo(function LetterView(p: ViewProps) {
   const { view } = useContext(ViewCtx);
-  return view === "circle" ? <Ring {...p} /> : view === "score" ? <Score {...p} /> : <Strand {...p} />;
+  // (no score for the Quran: the score is the tones written as notes; the strand stands in)
+  return view === "circle" ? <Ring {...p} /> : view === "score" && p.script !== "arabic" ? <Score {...p} /> : <Strand {...p} />;
 });
 
 const beadOpacity = (i: number, l: Letter, lit: number, word: number | null) => (lit >= 0 ? (lit === i ? 1 : 0.45) : word === null || word === l.word ? 1 : 0.25);
@@ -451,8 +468,28 @@ function Strand({ letters, script, rtl, lit, word, marks = [], big, shown }: Vie
 
 type Gloss = { say: string; means: string };
 
-/** The words of a verse in reading order, each with its sound, its English and its value; tap one to follow it. */
-function WordRow({ words, glosses, script, picked, onPick }: { words: { text: string; value: number }[]; glosses?: Gloss[]; script: Script; picked: number | null; onPick: (i: number) => void }) {
+/**
+ * The words of a verse in reading order, each with its sound, its English and its value; tap one to follow it, or point
+ * at it with a mouse (my brother, hub fee6cfd5: "add hoverover function in addition to clicking"; a touch is only a tap,
+ * so a phone's tap still picks). `sounding`: the word the tones are on, ringed.
+ */
+function WordRow({
+  words,
+  glosses,
+  script,
+  picked,
+  sounding = -1,
+  onPick,
+  onHover,
+}: {
+  words: { text: string; value: number }[];
+  glosses?: Gloss[];
+  script: Script;
+  picked: number | null;
+  sounding?: number;
+  onPick: (i: number) => void;
+  onHover?: (i: number | null) => void;
+}) {
   return (
     <ul dir={script === "greek" ? "ltr" : "rtl"} className="flex flex-wrap gap-1.5" aria-label="Its words, with their English">
       {words.map((w, i) => {
@@ -462,8 +499,10 @@ function WordRow({ words, glosses, script, picked, onPick }: { words: { text: st
             <button
               type="button"
               onClick={() => onPick(i)}
+              onPointerEnter={(e) => e.pointerType === "mouse" && onHover?.(i)}
+              onPointerLeave={(e) => e.pointerType === "mouse" && onHover?.(null)}
               aria-pressed={picked === i}
-              className={`flex min-h-11 flex-col items-center rounded-2xl px-2.5 py-1.5 text-center outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${picked === i ? "bg-accent-soft" : "hover:bg-panel"}`}
+              className={`flex min-h-11 flex-col items-center rounded-2xl px-2.5 py-1.5 text-center outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${picked === i ? "bg-accent-soft" : "hover:bg-panel"} ${sounding === i ? "ring-2 ring-accent" : ""}`}
             >
               <span lang={LANG[script]} className="font-serif text-xl leading-tight text-ink">
                 {w.text}
@@ -517,18 +556,14 @@ function WordDetail({ letters, script, gloss, text, ar }: { letters: Letter[]; s
 }
 
 /** A verse card's head: reference, its text and system, the English, the original exactly as written. */
-function VerseHead({ title, source, script, english, children }: { title: string; source: string; script: Script; english?: { text: string; from: string }; children: ReactNode }) {
+function VerseHead({ title, source, script, english, englishLit = -1, children }: { title: string; source: string; script: Script; english?: (typeof ENGLISH)[string]; englishLit?: number; children: ReactNode }) {
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 className="font-serif text-2xl font-semibold text-ink">{title}</h3>
         <span className="text-xs text-faint">{source}</span>
       </div>
-      {english && (
-        <p className="text-lg text-ink">
-          &ldquo;{english.text}&rdquo; <span className="text-xs text-faint">({english.from})</span>
-        </p>
-      )}
+      {english && <EnglishLine english={english} lit={englishLit} />}
       {children}
       <ViewDir script={script} />
     </div>
@@ -544,6 +579,7 @@ function ChapterCard({ shown }: { shown: boolean }) {
   const [chosen, setChosen] = useState<number[]>([1]);
   const [focus, setFocus] = useState(1); // the verse whose words are shown
   const [word, setWord] = useState<number | null>(null); // a word of the focus verse
+  const [hover, setHover] = useState<number | null>(null); // a word of the focus verse under the mouse
   const [lit, setLit] = useState(-1);
   const [speed, setSpeed] = useState(1);
   const stop = useRef<(() => void) | null>(null);
@@ -576,6 +612,10 @@ function ChapterCard({ shown }: { shown: boolean }) {
   const now = lit >= 0 ? (playing[lit] as (typeof letters)[number] | undefined) : undefined;
   const sounding = now?.verse;
   const soundingWord = now ? now.word - (starts[now.verse] ?? 0) : -1; // within its verse
+  // the word shown on the strand and in the English when nothing plays: the one picked, else the one pointed at
+  const shownWord = word ?? hover;
+  const viewWord = shownWord !== null && shownChosen.includes(focus) ? (starts[focus] ?? 0) + shownWord : null;
+  const wordLit = (v: number) => (sounding === v ? soundingWord : lit < 0 && focus === v && shownWord !== null ? shownWord : -1);
   // the list follows the verse sounding (only its own scroll box moves, not the page)
   useEffect(() => {
     const box = list.current;
@@ -638,7 +678,7 @@ function ChapterCard({ shown }: { shown: boolean }) {
   const wordLetters = word !== null ? lettersOf(focusVerse.text, "hebrew").filter((l) => l.word === word) : [];
   return (
     <section id="verse-gen" tabIndex={-1} aria-label={title} className="scroll-mt-24 space-y-4 outline-none">
-      <VerseHead title={title} source="Hebrew (Masoretic Text, WLC) · Gematria" script="hebrew" english={one && chosen[0] === 1 ? ENGLISH.gen : undefined}>
+      <VerseHead title={title} source="Hebrew (Masoretic Text, WLC) · Gematria" script="hebrew" english={one && chosen[0] === 1 ? ENGLISH.gen : undefined} englishLit={wordLit(1)}>
         {/* the chosen verses, exactly as written; the one sounding is lit; tap one to open its words */}
         <ol ref={list} dir="rtl" lang="he" className={`relative space-y-1 ${verses.length > 6 ? "max-h-80 overflow-y-auto pe-1" : ""}`}>
           {verses.map((v) => (
@@ -654,7 +694,7 @@ function ChapterCard({ shown }: { shown: boolean }) {
                   </span>
                 )}
                 <span className={`flex-1 font-serif leading-relaxed text-ink ${verses.length > 1 ? "text-xl" : "text-3xl md:text-4xl"}`}>
-                  <VerseText text={v.text} script="hebrew" lit={sounding === v.v ? soundingWord : -1} />
+                  <VerseText text={v.text} script="hebrew" lit={wordLit(v.v)} />
                 </span>
                 {verses.length > 1 && (
                   <span dir="ltr" className="shrink-0 text-xs tabular-nums text-faint">
@@ -666,7 +706,7 @@ function ChapterCard({ shown }: { shown: boolean }) {
           ))}
         </ol>
       </VerseHead>
-      <LetterView letters={letters} script="hebrew" rtl lit={lit < 0 ? -1 : letters.indexOf(playing[lit])} word={strandWord} marks={marks} big shown={shown} />
+      <LetterView letters={letters} script="hebrew" rtl lit={lit < 0 ? -1 : letters.indexOf(playing[lit])} word={lit < 0 ? viewWord : strandWord} marks={marks} big shown={shown} />
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <PlayButton playing={lit >= 0} label={strandWord !== null ? "Play this word" : one ? `Play ${title} as tones` : `Play ${verses.length} verses as tones`} onClick={toggle} />
         <span className="text-muted">
@@ -680,13 +720,16 @@ function ChapterCard({ shown }: { shown: boolean }) {
       </div>
       <div className="space-y-2">
         <p className="text-sm text-faint">
-          {verses.length > 1 ? `The words of verse ${focus} (tap a verse above for another). ` : ""}Tap a word to follow it on the strand, letter by letter, and to hear it.
+          {verses.length > 1 ? `The words of verse ${focus} (tap a verse above for another). ` : ""}Point at a word or tap it to follow it on the strand, letter by letter; tap
+          to hear it. While the tones play, the word sounding is ringed here and lit in the {one && chosen[0] === 1 ? "English and the " : ""}Hebrew above.
         </p>
         <WordRow
           words={focusWords}
           glosses={focusVerse.words}
           script="hebrew"
           picked={word}
+          sounding={sounding === focus ? soundingWord : -1}
+          onHover={setHover}
           onPick={(i) => {
             stop.current?.();
             setWord(word === i ? null : i);
@@ -749,8 +792,12 @@ function VerseCard({ v, shown }: { v: (typeof LAYER_VERSES)[number]; shown: bool
   const total = useMemo(() => valueOf(v.text, script), [v.text, script]);
   const [lit, setLit] = useState(-1);
   const [word, setWord] = useState<number | null>(null); // a word picked from the list (hub c74b9402, his second ask)
+  const [hover, setHover] = useState<number | null>(null); // a word under the mouse
   const stop = useRef<(() => void) | null>(null);
   const playing = word === null ? letters : letters.filter((l) => l.word === word);
+  // the word the tones are on; else the one picked or pointed at: lit in the original and the English alike
+  const shownWord = word ?? hover;
+  const wordLit = lit >= 0 ? (playing[lit]?.word ?? -1) : (shownWord ?? -1);
   const glosses = LAYER_GLOSSES[v.id];
   const [speed, setSpeed] = useState(1);
   useEffect(() => () => stop.current?.(), []);
@@ -758,15 +805,24 @@ function VerseCard({ v, shown }: { v: (typeof LAYER_VERSES)[number]; shown: bool
   return (
     // (id: the Study lab index's "Try this" links here, /aleph-alpha-alif#verse-jhn)
     <section id={`verse-${v.id}`} tabIndex={-1} aria-label={v.ref} className="scroll-mt-24 space-y-4 outline-none">
-      <VerseHead title={v.ref} source={`${v.lang} · ${SYSTEM[script].name}`} script={script} english={ENGLISH[v.id]}>
+      <VerseHead title={v.ref} source={`${v.lang} · ${SYSTEM[script].name}`} script={script} english={ENGLISH[v.id]} englishLit={wordLit}>
         <p dir={rtl ? "rtl" : "ltr"} lang={LANG[script]} className="font-serif text-3xl leading-relaxed text-ink md:text-4xl">
-          <VerseText text={v.text} script={script} lit={lit >= 0 ? (playing[lit]?.word ?? -1) : -1} />
+          <VerseText text={v.text} script={script} lit={wordLit} />
         </p>
       </VerseHead>
-      <LetterView letters={letters} script={script} rtl={rtl} lit={lit < 0 ? -1 : letters.indexOf(playing[lit])} word={word} big shown={shown} />
+      <LetterView letters={letters} script={script} rtl={rtl} lit={lit < 0 ? -1 : letters.indexOf(playing[lit])} word={lit < 0 ? shownWord : word} big shown={shown} />
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         {script === "arabic" ? (
-          <span className="max-w-md text-sm text-faint">No tones for the Quran: many Muslims hold that its words shouldn&rsquo;t be set to music. The beads show its letters only.</span>
+          // in the play button's place, shaped like it, so someone looking for play finds why (my brother, hub fee6cfd5)
+          <span role="note" className="inline-flex min-h-12 max-w-xl items-center gap-3 rounded-3xl border border-dashed border-line py-1.5 pe-5 ps-2 text-sm text-muted">
+            <span aria-hidden className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-panel text-lg text-faint">
+              ♪<span className="absolute h-0.5 w-7 rotate-45 rounded-full bg-faint" />
+            </span>
+            <span>
+              <strong className="block font-semibold text-ink">No tones for the Quran</strong>
+              Many Muslims hold that its words shouldn&rsquo;t be set to music, so it isn&rsquo;t played here. The beads show its letters only.
+            </span>
+          </span>
         ) : (
           <PlayButton
             playing={lit >= 0}
@@ -792,17 +848,21 @@ function VerseCard({ v, shown }: { v: (typeof LAYER_VERSES)[number]; shown: bool
           {letters.length} letters · {words.length} words · total <strong className="text-lg tabular-nums text-ink">{total.toLocaleString("en-US")}</strong>
         </span>
         <span className="flex flex-wrap items-center gap-3">
-          <ViewSwitch />
+          <ViewSwitch noScore={script === "arabic"} />
           {script !== "arabic" && <Tempo speed={speed} onChange={(s) => (stop.current?.(), setSpeed(s))} />}
         </span>
       </div>
       <div className="space-y-2">
-        <p className="text-sm text-faint">Tap a word to follow it on the strand, letter by letter{script === "arabic" ? "" : ", and to hear it"}.</p>
+        <p className="text-sm text-faint">
+          Point at a word or tap it to follow it on the strand, letter by letter{script === "arabic" ? "" : "; tap to hear it. While the tones play, the word sounding is ringed here and lit in the English and the " + (script === "hebrew" ? "Hebrew" : "Greek") + " above"}.
+        </p>
         <WordRow
           words={words}
           glosses={glosses}
           script={script}
           picked={word}
+          sounding={lit >= 0 ? (playing[lit]?.word ?? -1) : -1}
+          onHover={setHover}
           onPick={(i) => {
             stop.current?.();
             setWord(word === i ? null : i);
@@ -849,14 +909,18 @@ function Tones({ tab, setTab }: { tab: Tab; setTab: (t: Tab) => void }) {
     tabs.current[(i + TABS.length) % TABS.length]?.focus();
   };
   return (
-    <FlowSection
+    <LetterSection
       id="tones"
-      kicker="Numbers as tones"
-      title="Hear a verse as music"
+      hue={HUE[TABS.filter((t) => t.id === tab)[0].script]}
+      // (the Quran's tab is never music: a neutral heading there; Fable, Dec 24)
+      glyph={tab === "fatiha" ? "⁘" : "♫"}
+      kicker={tab === "fatiha" ? "Letters as beads" : "Numbers as tones"}
+      title={tab === "fatiha" ? "See a verse as beads" : "Hear a verse as music"}
       lede={
         <p>
           Each letter is a bead, coloured by its size: <span style={{ color: SIZE_COLOUR[0] }}>ones</span>, <span style={{ color: SIZE_COLOUR[1] }}>tens</span>,{" "}
-          <span style={{ color: SIZE_COLOUR[2] }}>hundreds</span>, <span style={{ color: SIZE_COLOUR[3] }}>a thousand</span>. Its first digit picks the note, its size the octave.
+          <span style={{ color: SIZE_COLOUR[2] }}>hundreds</span>, <span style={{ color: SIZE_COLOUR[3] }}>a thousand</span>.
+          {tab === "fatiha" ? " The Quran is shown as beads only, never played." : " Its first digit picks the note, its size the octave."}
         </p>
       }
     >
@@ -885,7 +949,7 @@ function Tones({ tab, setTab }: { tab: Tab; setTab: (t: Tab) => void }) {
             }}
             className={`flex min-h-12 items-center gap-2 rounded-2xl px-3 text-left sm:rounded-full sm:px-4 outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${tab === t.id ? "bg-accent text-accent-ink shadow-md" : "bg-panel text-muted hover:bg-raised hover:text-ink"}`}
           >
-            <span lang={LANG[t.script]} aria-hidden className="hidden font-serif text-xl sm:inline">
+            <span lang={LANG[t.script]} aria-hidden className="hidden h-8 w-8 items-center justify-center rounded-full font-serif text-xl sm:flex" style={{ background: tint(HUE[t.script], tab === t.id ? 0.35 : 0.2) }}>
               {t.script === "hebrew" ? "א" : t.script === "greek" ? "α" : "ا"}
             </span>
             <span className="leading-tight">
@@ -893,6 +957,7 @@ function Tones({ tab, setTab }: { tab: Tab; setTab: (t: Tab) => void }) {
               <span className="block text-xs opacity-80">
                 {t.ref} · <span aria-hidden>{t.script === "greek" ? "reads →" : "← reads"}</span>
                 <span className="sr-only">{t.script === "greek" ? "reads left to right" : "reads right to left"}</span>
+                {t.script === "arabic" && <span className="hidden sm:inline"> · no tones</span>}
               </span>
             </span>
           </button>
@@ -903,98 +968,223 @@ function Tones({ tab, setTab }: { tab: Tab; setTab: (t: Tab) => void }) {
           {t.id === "gen" ? <ChapterCard shown={tab === t.id} /> : <VerseCard v={LAYER_VERSES.filter((x) => x.id === t.id)[0]} shown={tab === t.id} />}
         </div>
       ))}
-    </FlowSection>
+    </LetterSection>
   );
 }
 
-/* ---------------- puzzles ---------------- */
+/* ---------------- did you know: the facts deck ---------------- */
 
-/** What's solved, kept on this device (lab-badges.ts reads it too); the puzzles themselves: letter-examples.ts. */
-const SOLVED_KEY = "va-layers:v1";
-const PUZZLES = LETTER_PUZZLES;
+/**
+ * The cards seen on this device: the deck's own record, plus puzzles solved before Dec 24 (same ids); all seven old
+ * puzzles solved counts as the whole deck, as the badge does (lab-badges.ts), so the two never disagree.
+ */
+function readSeen(): string[] {
+  const out: string[] = [];
+  const solved: string[] = [];
+  for (const key of [LETTER_FACTS_KEY, LETTER_PUZZLES_KEY])
+    try {
+      const a = JSON.parse(localStorage.getItem(key) ?? "[]");
+      if (Array.isArray(a))
+        for (const x of a)
+          if (typeof x === "string") {
+            if (out.indexOf(x) < 0) out.push(x);
+            if (key === LETTER_PUZZLES_KEY) solved.push(x);
+          }
+    } catch {
+      /* none yet, or no storage */
+    }
+  return OLD_PUZZLE_IDS.every((id) => solved.indexOf(id) >= 0) ? LETTER_FACTS.map((f) => f.id) : out;
+}
 
-function Puzzles() {
-  const [solved, setSolved] = useState<string[]>([]);
-  useEffect(() => {
-    try {
-      const s = JSON.parse(localStorage.getItem(SOLVED_KEY) ?? "[]");
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- this device's record is only readable after hydration
-      if (Array.isArray(s)) setSolved(s.filter((x): x is string => typeof x === "string"));
-    } catch {
-      /* none yet */
-    }
-  }, []);
-  const save = (next: string[]) => {
-    setSolved(next);
-    try {
-      localStorage.setItem(SOLVED_KEY, JSON.stringify(next));
-    } catch {
-      /* private mode */
-    }
-  };
-  // one at a time: the first not solved yet
-  const open = PUZZLES.findIndex((p) => !solved.includes(p.id));
-  const done = PUZZLES.filter((p) => solved.includes(p.id)).length;
+const TAG: Record<Fact["tag"], { label: string; says: string }> = {
+  tradition: { label: "Tradition", says: "Something a tradition wrote down: where is named on the card." },
+  curiosity: { label: "Curiosity", says: "Arithmetic people have noticed: true sums, not a message." },
+};
+
+/** "א 1 + ל 30 + … = 86": a card's word counted on the page, letter by letter (so every number is computed here). */
+function FactWordRow({ w }: { w: NonNullable<Fact["words"]>[number] }) {
+  const ls = lettersOf(w.word, w.script);
+  const total = ls.reduce((a, l) => a + l.value, 0);
   return (
-    <FlowSection
-      id="puzzles"
-      kicker="Puzzles"
-      title="Solve them from the verses"
+    <li className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+      <span lang={LANG[w.script]} dir={w.script === "greek" ? "ltr" : "rtl"} className="font-serif text-2xl text-ink">
+        {w.word}
+      </span>
+      <span className="italic text-muted">{w.say}</span>
+      <span className="text-ink">&ldquo;{w.means}&rdquo;</span>
+      <span dir="ltr" className="text-sm text-faint">
+        {ls.map((l, i) => (
+          <span key={i}>
+            {i > 0 && " + "}
+            {/* (each letter isolated, so a Hebrew letter can't turn the left-to-right sum around) */}
+            <bdi {...letterHover(w.script, l.ch)} className="lt-l rounded px-0.5" lang={LANG[w.script]}>
+              {l.ch === "\u0345" ? "ι" : l.ch}
+            </bdi>{" "}
+            {l.value}
+          </span>
+        ))}{" "}
+        = <strong className="tabular-nums text-ink">{total}</strong>
+      </span>
+    </li>
+  );
+}
+
+/**
+ * "Did you know" (my brother, hub fee6cfd5: "remove puzzles or redo ... use it to reveal odd info or flashcards/etc
+ * to cycle facts or cool tidbits"): one card at a time, Previous / Next / Surprise me, the arrow keys, and how many
+ * you've seen (kept on this device, for the badge). Each card says whether it is a tradition (with where it is written)
+ * or a curiosity, and every number on it is counted on the page.
+ */
+function Facts() {
+  const [at, setAt] = useState(0);
+  const [seen, setSeen] = useState<string[]>([]);
+  const [ready, setReady] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const looked = useRef(false); // the deck has been on screen (the first card counts as seen only then)
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- this device's record is only readable after hydration
+    setSeen(readSeen());
+    setReady(true);
+  }, []);
+  const mark = (id: string) =>
+    setSeen((prev) => {
+      if (prev.indexOf(id) >= 0) return prev;
+      const next = prev.concat(id);
+      try {
+        const own = JSON.parse(localStorage.getItem(LETTER_FACTS_KEY) ?? "[]");
+        const list = Array.isArray(own) ? own.filter((x): x is string => typeof x === "string") : [];
+        if (list.indexOf(id) < 0) localStorage.setItem(LETTER_FACTS_KEY, JSON.stringify(list.concat(id)));
+      } catch {
+        /* private mode: seen for this visit only */
+      }
+      return next;
+    });
+  // the card shown counts as seen once the deck has been on screen
+  useEffect(() => {
+    if (!ready) return;
+    const id = LETTER_FACTS[at].id;
+    if (looked.current) return mark(id);
+    const el = box.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      looked.current = true;
+      return mark(id);
+    }
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) {
+        looked.current = true;
+        mark(id);
+        io.disconnect();
+      }
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [at, ready]);
+  const go = (i: number) => setAt((i + LETTER_FACTS.length) % LETTER_FACTS.length);
+  const surprise = () => {
+    const unseen = LETTER_FACTS.map((f, i) => (seen.indexOf(f.id) < 0 && i !== at ? i : -1)).filter((i) => i >= 0);
+    const pool = unseen.length ? unseen : LETTER_FACTS.map((_, i) => i).filter((i) => i !== at);
+    go(pool[Math.floor(Math.random() * pool.length)]);
+  };
+  const f = LETTER_FACTS[at];
+  const done = LETTER_FACTS.filter((x) => seen.indexOf(x.id) >= 0).length;
+  const btn = "inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-accent";
+  return (
+    <LetterSection
+      id="facts"
+      hue={HUE.facts}
+      glyph="✧"
+      kicker="Did you know"
+      title="Odd facts and old traditions"
       lede={
         <p>
-          {done} of {PUZZLES.length} solved. One at a time; the answers are all in the verses above.
+          {LETTER_FACTS.length} cards of true, checkable tidbits: what the traditions themselves wrote down, and sums people have noticed. Every number is counted
+          here, letter by letter. Curious, not proof.
         </p>
       }
     >
-      <ol className="max-w-3xl space-y-4">
-        {PUZZLES.map((p, i) => (i < open || open === -1 ? <Solved key={p.id} p={p} /> : i === open ? <Open key={p.id} p={p} onSolve={() => save([...solved, p.id])} /> : null))}
-      </ol>
-      {open === -1 && <p className="mt-3 text-accent">All solved, for now.</p>}
-    </FlowSection>
-  );
-}
-
-function Solved({ p }: { p: Puzzle }) {
-  return (
-    <li className="text-sm">
-      <p className="text-muted line-through decoration-faint">{p.ask}</p>
-      <p className="text-ink">✓ {p.after}</p>
-    </li>
-  );
-}
-
-function Open({ p, onSolve }: { p: Puzzle; onSolve: () => void }) {
-  const [a, setA] = useState("");
-  const [wrong, setWrong] = useState(0);
-  return (
-    <li className="space-y-2">
-      <p className="text-lg text-ink">{p.ask}</p>
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          if (p.accept.test(a.trim())) onSolve();
-          else setWrong(wrong + 1);
+      {/* (the old #puzzles links land here) */}
+      <span id="puzzles" aria-hidden className="block scroll-mt-28" />
+      <div
+        ref={box}
+        className="max-w-3xl"
+        onKeyDown={(e) => {
+          if ((e.target as HTMLElement).tagName === "A") return;
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            go(at + (e.key === "ArrowRight" ? 1 : -1));
+          }
         }}
-        className="flex max-w-xl gap-2"
       >
-        <input value={a} onChange={(e) => setA(e.target.value)} aria-label="Your answer" className="min-h-11 min-w-0 flex-1 rounded-2xl border border-line bg-raised px-4 text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent" />
-        <button type="submit" className="min-h-11 rounded-full bg-accent px-5 font-medium text-accent-ink outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
-          Check
-        </button>
-      </form>
-      {wrong > 0 && wrong < 3 && <p className="text-sm text-faint">{wrong > 1 ? `Hint: ${p.hint}` : "Not quite. Try again."}</p>}
-      {/* after three misses: the answer, then on (my brother's ask) */}
-      {wrong >= 3 && (
-        <p className="flex flex-wrap items-center gap-2 text-ink">
-          <span>
-            The answer: <strong>{p.answer}</strong>
-          </span>
-          <button type="button" onClick={onSolve} className="min-h-11 rounded-full bg-panel px-4 text-sm hover:bg-raised">
-            Next →
+        <article
+          aria-roledescription="card"
+          aria-labelledby="fact-title"
+          aria-live="polite"
+          className="relative overflow-hidden rounded-[1.75rem] px-5 py-6 md:px-8 md:py-7"
+          style={{ background: `linear-gradient(150deg, ${tint(HUE.facts, 0.2)}, ${tint(HUE.facts, 0.06)} 55%, ${tint(HUE.famous, 0.08)})`, boxShadow: `inset 0 0 0 1px ${tint(HUE.facts, 0.3)}` }}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1 font-semibold uppercase tracking-[0.16em] text-ink" title={TAG[f.tag].says}>
+              <span aria-hidden className="inline-block h-2 w-2 rounded-full" style={{ background: f.tag === "tradition" ? HUE.famous : HUE.facts }} />
+              {TAG[f.tag].label}
+            </span>
+            <span className="tabular-nums text-muted">
+              Card {at + 1} of {LETTER_FACTS.length}
+            </span>
+          </div>
+          <p className="mt-4 font-serif text-4xl font-semibold leading-none tabular-nums text-ink md:text-5xl">{f.big}</p>
+          <h3 id="fact-title" className="mt-3 font-serif text-xl font-semibold leading-snug text-ink md:text-2xl">
+            {f.title}
+          </h3>
+          <p className="mt-2 text-base text-ink md:text-lg">{f.body}</p>
+          {f.words && (
+            <ul className="mt-4 space-y-1.5" aria-label="Counted here">
+              {f.words.map((w) => (
+                <FactWordRow key={w.word} w={w} />
+              ))}
+            </ul>
+          )}
+          {(f.source || f.link) && (
+            <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+              {f.source && <span className="text-muted">{f.source}</span>}
+              {f.link &&
+                (f.link.href.charAt(0) === "#" ? (
+                  <a href={f.link.href} className="inline-flex min-h-11 items-center font-medium text-accent hover:underline">
+                    {f.link.text} →
+                  </a>
+                ) : (
+                  <Link href={f.link.href} className="inline-flex min-h-11 items-center font-medium text-accent hover:underline">
+                    {f.link.text} →
+                  </Link>
+                ))}
+            </p>
+          )}
+        </article>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <button type="button" onClick={() => go(at - 1)} className={`${btn} bg-panel text-ink hover:bg-raised`} aria-label="Previous card">
+            <span aria-hidden>←</span> Previous
           </button>
-        </p>
-      )}
-    </li>
+          <button type="button" onClick={() => go(at + 1)} className={`${btn} bg-accent text-accent-ink`} aria-label="Next card">
+            Next <span aria-hidden>→</span>
+          </button>
+          <button type="button" onClick={surprise} className={`${btn} text-accent hover:underline`}>
+            Surprise me
+          </button>
+          <span className="ms-auto text-sm text-muted" aria-live="polite">
+            {ready ? (done === LETTER_FACTS.length ? `All ${done} seen` : `${done} of ${LETTER_FACTS.length} seen`) : " "}
+          </span>
+        </div>
+        {/* how far through the deck: a dot per card, filled once seen (the one shown ringed) */}
+        <div aria-hidden className="mt-3 flex flex-wrap gap-1.5">
+          {LETTER_FACTS.map((x, i) => (
+            <span
+              key={x.id}
+              className="h-2 w-2 rounded-full"
+              style={{ background: seen.indexOf(x.id) >= 0 ? HUE.facts : "var(--line)", boxShadow: i === at ? `0 0 0 2px var(--paper), 0 0 0 3px ${HUE.facts}` : undefined }}
+            />
+          ))}
+        </div>
+      </div>
+    </LetterSection>
   );
 }
 
@@ -1002,13 +1192,95 @@ function Open({ p, onSolve }: { p: Puzzle; onSolve: () => void }) {
 
 const SECTIONS: ShellSection[] = [
   { id: "tones", label: "Tones" },
-  { id: "count", label: "Your name" },
+  { id: "count", label: "Count a word" },
   { id: "famous", label: "Famous numbers" },
   { id: "verse", label: "Count a verse" },
-  { id: "puzzles", label: "Puzzles" },
+  { id: "facts", label: "Did you know" },
   { id: "tables", label: "Letter key" },
 ];
 const TAB_OF: Record<string, Tab> = { "#verse-gen": "gen", "#verse-jhn": "jhn", "#verse-fatiha": "fatiha" };
+
+/**
+ * Keeping "On this page" and the letter key in view while the page scrolls (my brother, hub fee6cfd5: "anchor 'letter
+ * key' and 'on this page' so they dont scroll past view"). They were sticky already, but at ToolShell's top-20 (80px),
+ * under a top bar ~94px tall: the rail's title went under the bar and the key's head was cut. Here, from 1024px the whole
+ * rail (its title too) sticks just below the bar, and from 1280px the key does, no taller than the screen left (it
+ * scrolls inside). --lt-bar is the bar's measured height; 94px until measured. Unlayered, so it wins over the
+ * utilities. (The same fix belongs in tool-shell.tsx for every tool: see the hand-back.)
+ */
+const STICKY_CSS = `[data-letters]{--lt-top:calc(var(--lt-bar,94px) + 0.75rem)}
+@media (min-width:1024px){[data-letters] nav[aria-label="On this page"]{position:sticky;top:var(--lt-top);align-self:start;z-index:1}[data-letters] nav[aria-label="On this page"]>ul{position:relative;top:auto}}
+@media (min-width:1280px){[data-letters] aside{top:var(--lt-top)}[data-letters] .lt-key{max-height:calc(100vh - var(--lt-top) - 1rem)}}`;
+
+/**
+ * Below 1280px the letter key is at the end of the page: a round "Key" button at the foot of the screen goes there, and
+ * then reads "Back" to return to the same place (my brother: the key should be easy to reach). On a computer the key
+ * is the side panel, always in view, and the button isn't shown.
+ */
+function KeyJump() {
+  const [from, setFrom] = useState<number | null>(null);
+  // shown once the reader is past the opening (so it never covers the hero's lede on a phone; Fable, Dec 24)
+  const [past, setPast] = useState(false);
+  const scroller = () => document.getElementById("tables")?.closest("main") as HTMLElement | null;
+  useEffect(() => {
+    const sc = scroller();
+    const tones = document.getElementById("tones");
+    if (!sc || !tones) return;
+    const on = () => setPast(tones.getBoundingClientRect().top < 140);
+    on();
+    sc.addEventListener("scroll", on, { passive: true });
+    return () => sc.removeEventListener("scroll", on);
+  }, []);
+  // once the reader scrolls well away from the key, the button is "Key" again
+  useEffect(() => {
+    if (from === null) return;
+    const sc = scroller();
+    const key = document.getElementById("tables");
+    if (!sc || !key) return;
+    const on = () => {
+      const r = key.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) setFrom(null);
+    };
+    sc.addEventListener("scroll", on, { passive: true });
+    return () => sc.removeEventListener("scroll", on);
+  }, [from]);
+  const go = () => {
+    const sc = scroller();
+    const key = document.getElementById("tables");
+    if (!sc || !key) return;
+    if (from !== null) {
+      sc.scrollTo({ top: from, behavior: scrollBehavior() });
+      setFrom(null);
+      return;
+    }
+    const top = sc.scrollTop;
+    key.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
+    key.focus({ preventScroll: true });
+    // (set after the jump starts, so its own scroll doesn't count as moving away)
+    window.setTimeout(() => setFrom(top), 50);
+  };
+  return (
+    <button
+      type="button"
+      onClick={go}
+      aria-label={from !== null ? "Back to where you were" : "Go to the letter key"}
+      className={`${past || from !== null ? "inline-flex" : "hidden"} fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom))] right-3 z-30 min-h-12 min-w-12 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-semibold text-paper shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 xl:hidden print:hidden`}
+    >
+      {from !== null ? (
+        <>
+          <span aria-hidden>↩</span> Back
+        </>
+      ) : (
+        <>
+          <span aria-hidden lang="he" className="font-serif text-lg leading-none">
+            א
+          </span>{" "}
+          Key
+        </>
+      )}
+    </button>
+  );
+}
 
 export function LayersView() {
   const [view, setView] = useState<View>("helix");
@@ -1052,19 +1324,38 @@ export function LayersView() {
         window.dispatchEvent(new Event(PLAY_EVENT));
       },
     },
-    { label: "Count your name", hint: "Type it in English letters", href: "#count" },
+    { label: "Count a word or name", hint: "Type it in English: peace, love, David", href: "#count" },
     { label: "Famous numbers", hint: "26, 18, 666, 786 and more", href: "#famous" },
   ];
+  // the top bar's height (with the Articles | Study lab tabs it is ~94px, taller than ToolShell's top-20 sticky offset,
+  // so the rail's title and the key's head slid under it): the sticky rail and key sit just below it (STICKY_CSS)
+  const wrap = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = wrap.current;
+    const bar = el?.querySelector(".sticky.top-0") as HTMLElement | null;
+    if (!el || !bar) return;
+    const set = () => el.style.setProperty("--lt-bar", `${Math.round(bar.getBoundingClientRect().height)}px`);
+    set();
+    window.addEventListener("resize", set);
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(set);
+    ro?.observe(bar);
+    return () => {
+      window.removeEventListener("resize", set);
+      ro?.disconnect();
+    };
+  }, []);
   return (
     <ViewCtx.Provider value={{ view, setView }}>
       <LabPage>
         <LetterLight />
+        <style>{STICKY_CSS}</style>
+        <div ref={wrap} data-letters="">
         <ToolShell
           inside
           compact
           kicker="Letters as numbers"
           title="Every letter is a number"
-          lede="Hear a verse as music, count your own name, and meet the famous numbers."
+          lede="Hear a verse as music, count any word or name, and meet the famous numbers."
           painting="/aleph-alpha-alif"
           actions={
             <button type="button" onClick={() => openAi()} className="min-h-11 rounded-full bg-panel px-4 text-sm font-medium text-ink outline-none hover:bg-raised focus-visible:ring-2 focus-visible:ring-accent">
@@ -1100,8 +1391,10 @@ export function LayersView() {
           <WordCounter />
           <FamousNumbers />
           <VerseCounter />
-          <Puzzles />
+          <Facts />
         </ToolShell>
+        </div>
+        <KeyJump />
         <LetterCaption />
       </LabPage>
     </ViewCtx.Provider>
@@ -1125,7 +1418,11 @@ function LettersFooter() {
                 tanzil.net
               </a>
               ), licensed CC BY 3.0, shown verbatim. Hebrew: Westminster Leningrad Codex. Greek: Textus Receptus. English: King James Version and Pickthall (public
-              domain). Hebrew words&rsquo; sounds and meanings: STEP Bible (Tyndale House, Cambridge), CC BY 4.0. Recitation:{" "}
+              domain). Hebrew and Greek words&rsquo; sounds and meanings: STEP Bible (Tyndale House, Cambridge), licensed{" "}
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" className="underline">
+                CC BY 4.0
+              </a>
+              . Recitation:{" "}
               <a href="https://quran.com" target="_blank" rel="noopener" className="underline">
                 Quran.com
               </a>

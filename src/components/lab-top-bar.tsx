@@ -8,12 +8,15 @@
  *
  * "Articles" (hub 21f5c6fa) follows from 640px up (phones keep the bar short; the index has an Articles pill).
  *
+ * Share (hub fee6cfd5) is the first button on the right on every tool: the page's address as it is now (bar-share-button.tsx).
+ *
  * All tools goes to /study-lab, or to the private lab's index on a private page. The private address never appears in
  * a public bundle: founder-gate.tsx loads it after the founder check and hands it down through LabHome.
  */
 import { useContext, useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { BarPopup, SlimTopBar } from "./article-top-bar";
+import { BarShareButton } from "./bar-share-button";
 import { LabHome } from "./lab-home";
 import { ColoursControl } from "./controls";
 import { PaletteIcon } from "./icons";
@@ -25,7 +28,7 @@ import { studyLabOpened } from "@/lib/activity";
  * comes back to (section-tabs.tsx, hub 531db170), when the page knows it better than its address does (a study path at
  * its day); left out, this page's address, read again as you leave (a lab page that keeps its place there).
  */
-export function LabTopBar({ extra, spot }: { extra?: ReactNode; spot?: string } = {}) {
+export function LabTopBar({ extra, spot, share = true }: { extra?: ReactNode; spot?: string; /** false on a page with a Share of its own that sends more (a Pop culture card's page: its answer too) */ share?: boolean } = {}) {
   const privateHome = useContext(LabHome);
   const path = usePathname() ?? "";
   // (the address with its query, once in the browser: the server renders none)
@@ -51,6 +54,8 @@ export function LabTopBar({ extra, spot }: { extra?: ReactNode; spot?: string } 
       allLabel={allLabel}
       section={{ here: "lab", spot: spot ?? auto, founderPage: !!privateHome, live: spot === undefined }}
     >
+      {/* Share first, in the same place as an article's (hub fee6cfd5); not on the private lab's pages */}
+      {share && !privateHome && <BarShareButton />}
       {extra}
       <BarPopup id="lab-colours" label="Colours" title="Colours: the site's looks" wide icon={<PaletteIcon width={20} height={20} />}>
         {() => <ColoursControl />}

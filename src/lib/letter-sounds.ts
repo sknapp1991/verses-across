@@ -131,3 +131,122 @@ export const TRY_WORDS: { en: string; say: string; script: Script }[] = [
   { en: "light", say: "nur", script: "arabic" },
   { en: "peace", say: "salam", script: "arabic" },
 ];
+
+/**
+ * "Count a word or name" both ways (my brother, hub fee6cfd5: "I type in peace. Comes up 2 letter word. They i type in
+ * shalom, yet it shows peace. Why 1 way and not the other?"): a small English-to-original word list. Typing "peace"
+ * with Hebrew picked offers שלום (shalom), and typing "shalom" shows "peace". `en` holds the English words that find it
+ * (lower case; the first is the one shown), `word` its usual spelling, `say` its Latin spelling. Every entry is checked
+ * by scripts/test-letters-numbers.mts (written in its own script, counts, and no two entries of one script share an
+ * English word).
+ */
+export type EnWord = { en: string[]; word: string; say: string; script: Script };
+export const EN_WORDS: EnWord[] = [
+  // Hebrew
+  { en: ["peace"], word: "שלום", say: "shalom", script: "hebrew" },
+  { en: ["love"], word: "אהבה", say: "ahavah", script: "hebrew" },
+  { en: ["life", "alive", "living"], word: "חי", say: "chai", script: "hebrew" },
+  { en: ["one"], word: "אחד", say: "echad", script: "hebrew" },
+  { en: ["word"], word: "דבר", say: "davar", script: "hebrew" },
+  { en: ["light"], word: "אור", say: "or", script: "hebrew" },
+  { en: ["god"], word: "אלהים", say: "Elohim", script: "hebrew" },
+  { en: ["lord"], word: "אדני", say: "Adonai", script: "hebrew" },
+  { en: ["truth"], word: "אמת", say: "emet", script: "hebrew" },
+  { en: ["kindness", "mercy", "loving kindness", "lovingkindness"], word: "חסד", say: "chesed", script: "hebrew" },
+  { en: ["king"], word: "מלך", say: "melekh", script: "hebrew" },
+  { en: ["heaven", "heavens", "sky"], word: "שמים", say: "shamayim", script: "hebrew" },
+  { en: ["earth", "land"], word: "ארץ", say: "eretz", script: "hebrew" },
+  { en: ["man", "human", "mankind"], word: "אדם", say: "adam", script: "hebrew" },
+  { en: ["spirit", "wind", "breath"], word: "רוח", say: "ruach", script: "hebrew" },
+  { en: ["law", "teaching", "instruction"], word: "תורה", say: "torah", script: "hebrew" },
+  { en: ["holy"], word: "קדוש", say: "qadosh", script: "hebrew" },
+  { en: ["blessing"], word: "ברכה", say: "berakhah", script: "hebrew" },
+  { en: ["heart"], word: "לב", say: "lev", script: "hebrew" },
+  { en: ["father"], word: "אב", say: "av", script: "hebrew" },
+  { en: ["mother"], word: "אם", say: "em", script: "hebrew" },
+  { en: ["son"], word: "בן", say: "ben", script: "hebrew" },
+  { en: ["water"], word: "מים", say: "mayim", script: "hebrew" },
+  { en: ["wisdom"], word: "חכמה", say: "chokhmah", script: "hebrew" },
+  { en: ["faith", "faithfulness"], word: "אמונה", say: "emunah", script: "hebrew" },
+  { en: ["messiah", "anointed"], word: "משיח", say: "mashiach", script: "hebrew" },
+  { en: ["wine"], word: "יין", say: "yayin", script: "hebrew" },
+  { en: ["secret"], word: "סוד", say: "sod", script: "hebrew" },
+  { en: ["serpent", "snake"], word: "נחש", say: "nachash", script: "hebrew" },
+  { en: ["nature"], word: "הטבע", say: "ha-teva", script: "hebrew" },
+  { en: ["amen"], word: "אמן", say: "amen", script: "hebrew" },
+  { en: ["beginning"], word: "ראשית", say: "reshit", script: "hebrew" },
+  // Greek
+  { en: ["word", "the word"], word: "λόγος", say: "logos", script: "greek" },
+  { en: ["love"], word: "ἀγάπη", say: "agapē", script: "greek" },
+  { en: ["god"], word: "θεός", say: "theos", script: "greek" },
+  { en: ["peace"], word: "εἰρήνη", say: "eirēnē", script: "greek" },
+  { en: ["light"], word: "φῶς", say: "phōs", script: "greek" },
+  { en: ["life"], word: "ζωή", say: "zōē", script: "greek" },
+  { en: ["truth"], word: "ἀλήθεια", say: "alētheia", script: "greek" },
+  { en: ["grace"], word: "χάρις", say: "charis", script: "greek" },
+  { en: ["faith"], word: "πίστις", say: "pistis", script: "greek" },
+  { en: ["hope"], word: "ἐλπίς", say: "elpis", script: "greek" },
+  { en: ["lord"], word: "κύριος", say: "kyrios", script: "greek" },
+  { en: ["spirit", "breath", "wind"], word: "πνεῦμα", say: "pneuma", script: "greek" },
+  { en: ["wisdom"], word: "σοφία", say: "sophia", script: "greek" },
+  { en: ["holy"], word: "ἅγιος", say: "hagios", script: "greek" },
+  { en: ["fish"], word: "ἰχθύς", say: "ichthys", script: "greek" },
+  { en: ["heaven", "sky"], word: "οὐρανός", say: "ouranos", script: "greek" },
+  { en: ["world"], word: "κόσμος", say: "kosmos", script: "greek" },
+  { en: ["son"], word: "υἱός", say: "huios", script: "greek" },
+  { en: ["father"], word: "πατήρ", say: "patēr", script: "greek" },
+  { en: ["beginning"], word: "ἀρχή", say: "archē", script: "greek" },
+  { en: ["dove"], word: "περιστερά", say: "peristera", script: "greek" },
+  { en: ["church", "assembly"], word: "ἐκκλησία", say: "ekklēsia", script: "greek" },
+  { en: ["gospel", "good news"], word: "εὐαγγέλιον", say: "euangelion", script: "greek" },
+  { en: ["saying"], word: "λέγων", say: "legōn", script: "greek" },
+  // Arabic
+  { en: ["peace"], word: "سلام", say: "salam", script: "arabic" },
+  { en: ["light"], word: "نور", say: "nur", script: "arabic" },
+  { en: ["god"], word: "الله", say: "Allah", script: "arabic" },
+  { en: ["book"], word: "كتاب", say: "kitab", script: "arabic" },
+  { en: ["truth"], word: "حق", say: "haqq", script: "arabic" },
+  { en: ["mercy"], word: "رحمة", say: "rahma", script: "arabic" },
+  { en: ["love"], word: "حب", say: "hubb", script: "arabic" },
+  { en: ["one"], word: "واحد", say: "wahid", script: "arabic" },
+  { en: ["heart"], word: "قلب", say: "qalb", script: "arabic" },
+  { en: ["knowledge"], word: "علم", say: "ilm", script: "arabic" },
+  { en: ["faith"], word: "إيمان", say: "iman", script: "arabic" },
+  { en: ["prophet"], word: "نبي", say: "nabi", script: "arabic" },
+];
+
+/** Typed text as the lists compare it: lower case, Greek and Latin marks off ("Agapē" -> "agape"), spaces tidied. */
+const plain = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[-’']/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** The original word for an English word in a script ("peace", hebrew -> שלום); undefined when the list has none. */
+export function wordForEnglish(text: string, script: Script): EnWord | undefined {
+  const t = plain(text);
+  if (!t) return undefined;
+  for (const w of EN_WORDS) if (w.script === script && w.en.indexOf(t) >= 0) return w;
+  return undefined;
+}
+
+/** The same English word in the other alphabets ("peace": Greek εἰρήνη, Arabic سلام). */
+export function otherScriptsFor(text: string, script: Script): EnWord[] {
+  const t = plain(text);
+  return t ? EN_WORDS.filter((w) => w.script !== script && w.en.indexOf(t) >= 0) : [];
+}
+
+/**
+ * The English for a word typed in Latin letters ("shalom" -> "peace", "logos" -> "word"), from the word list and the
+ * try words; undefined when neither has it.
+ */
+export function englishForSpelling(text: string, script: Script): string | undefined {
+  const t = plain(text);
+  if (!t) return undefined;
+  for (const w of EN_WORDS) if (w.script === script && plain(w.say) === t) return w.en[0];
+  for (const w of TRY_WORDS) if (w.script === script && plain(w.say) === t) return w.en;
+  return undefined;
+}

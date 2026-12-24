@@ -1,5 +1,5 @@
 /**
- * Letters as numbers (hub fee6cfd5): the famous numbers, the Sefer Yetzirah's letters and the puzzles. Every value
+ * Letters as numbers (hub fee6cfd5): the famous numbers, the Sefer Yetzirah's letters and the "Did you know" cards. Every value
  * here is computed on the page by letter-values.ts, and scripts/test-letters-numbers.mts checks each one against the
  * number written beside it, so a typo can't slip through. Notes keep what a tradition holds apart from what scholars
  * propose, and say plainly where a reading is a reading.
@@ -154,66 +154,241 @@ export const SEFER_YETZIRAH = {
   gates: (22 * 21) / 2,
 } as const;
 
-/** The puzzles, one open at a time; what's solved is kept on the device (va-layers:v1, read by lab-badges.ts too). */
-export type Puzzle = { id: string; ask: string; hint: string; answer: string; accept: RegExp; after: string };
-export const LETTER_PUZZLES: Puzzle[] = [
+/**
+ * "Did you know": a deck of cards, one fact each (my brother, hub fee6cfd5, Dec 24: "remove puzzles or redo. dont ask
+ * questions with unknown answers. rather use it to reveal odd info or flashcards ... logos 373 is interesting, genesis
+ * 37*73 is interesting"). Each card is either something a tradition itself wrote down (`tradition`, with where: the
+ * Talmud, Irenaeus, the Sefer Yetzirah, a wall at Pompeii) or plain arithmetic that people have noticed (`curiosity`).
+ * Every number on a card is computed: `words` are counted on the page (letter-values.ts) and checked against `value`
+ * by scripts/test-letters-numbers.mts, which also checks each card's sums and products. None of it is offered as proof.
+ *
+ * Ids never change once out: a card's id is what "seen" keeps (LETTER_FACTS_KEY, read by lab-badges.ts). The first
+ * seven old puzzles' ids are cards' ids, so a puzzle solved before Dec 24 counts as its card seen.
+ */
+export type FactWord = { word: string; script: Script; value: number; say: string; means: string };
+export type Fact = {
+  id: string;
+  tag: "tradition" | "curiosity";
+  /** the number or sum shown large */
+  big: string;
+  title: string;
+  body: string;
+  /** the words the card counts, shown letter by letter */
+  words?: FactWord[];
+  /** where a tradition wrote it down (tradition cards) */
+  source?: string;
+  link?: { href: string; text: string };
+};
+
+export const LETTER_FACTS: Fact[] = [
+  {
+    id: "73",
+    tag: "curiosity",
+    big: "2701 = 37 \u00d7 73",
+    title: "The Bible\u2019s first verse, and two mirrored numbers",
+    body: "Genesis 1:1 in Hebrew adds up to 2701, which is 37 times 73: two numbers that are each other\u2019s mirror. It\u2019s arithmetic people enjoy noticing, not a message.",
+    link: { href: "/read/bible/gen/1?v=kjv,hebrew#v1", text: "Genesis 1:1" },
+  },
+  {
+    id: "triangle",
+    tag: "curiosity",
+    big: "1 + 2 + \u2026 + 73 = 2701",
+    title: "A triangle of 73 rows",
+    body: "2701, the total of Genesis 1:1, is also a triangular number: stack 1, 2, 3 \u2026 up to 73 dots in rows and you have 2701 dots.",
+    link: { href: "#verse-gen", text: "See its 28 letters as beads" },
+  },
+  {
+    id: "seven",
+    tag: "curiosity",
+    big: "7 words \u00b7 28 letters",
+    title: "Sevens in the first verse",
+    body: "Genesis 1:1 has 7 words and 28 letters, which is 4 \u00d7 7, in an account built on seven days. Readers have long pointed this out; count them yourself on the strand.",
+    link: { href: "#verse-gen", text: "Count them on the strand" },
+  },
   {
     id: "86",
-    ask: "In Genesis 1:1, one word adds up to 86. Which word is it? (Type it in English.)",
-    hint: "It's the third word: the one who creates.",
-    answer: "God (Elohim, אֱלֹהִים)",
-    accept: /^(god|elohim|elohiym)$/i,
-    after: "Elohim: aleph 1 + lamed 30 + he 5 + yod 10 + mem 40 = 86.",
+    tag: "tradition",
+    big: "86",
+    title: "God, and nature",
+    body: "The third word of the Bible, Elohim (God), adds up to 86. Kabbalah, and later teachers after it, noticed that ha-teva, \u201cnature\u201d, is 86 too: God at work in the ordinary order of things.",
+    words: [
+      { word: "אלהים", script: "hebrew", value: 86, say: "Elohim", means: "God" },
+      { word: "הטבע", script: "hebrew", value: 86, say: "ha-teva", means: "nature" },
+    ],
+    source: "A traditional observation in Kabbalah, repeated by later teachers such as the Shelah (Isaiah Horowitz, 17th century).",
+    link: { href: "/read/bible/gen/1?v=kjv,hebrew#v1", text: "Genesis 1:1" },
   },
   {
     id: "373",
-    ask: "John 1:1 says one word three times. What is that word's value?",
-    hint: "The Word: lambda, omicron, gamma, omicron, sigma.",
-    answer: "373",
-    accept: /^373$/,
-    after: "Logos: 30 + 70 + 3 + 70 + 200 = 373, said three times in one verse.",
-  },
-  {
-    id: "786",
-    ask: "What is the value of the whole first verse of the Quran?",
-    hint: "Add its 19 counted letters (the small alif isn't counted).",
-    answer: "786",
-    accept: /^786$/,
-    after: "786: a number some Muslims, mainly in South Asia, write in place of the Bismillah.",
-  },
-  {
-    id: "73",
-    ask: "Genesis 1:1 adds up to 2701. That's 37 times what?",
-    hint: "Divide, or try the number with 37's digits turned around.",
-    answer: "73",
-    accept: /^73$/,
-    after: "2701 = 37 × 73, and 37 and 73 are each other's mirror. Make of it what you will; it's arithmetic, not a message.",
-  },
-  {
-    id: "13",
-    ask: "Echad (one, אחד) and ahavah (love, אהבה) add up to the same number. What is it?",
-    hint: "Aleph 1, chet 8, dalet 4. Or: aleph 1, he 5, bet 2, he 5.",
-    answer: "13",
-    accept: /^13$/,
-    after: "Both make 13. A teacher's prompt to think about love and oneness; the counter above shows many other words that make 13 too.",
+    tag: "curiosity",
+    big: "373",
+    title: "The Word, three times",
+    body: "Logos, \u201cWord\u201d, is 30 + 70 + 3 + 70 + 200 = 373, a number that reads the same both ways. John 1:1 says it three times in one verse.",
+    words: [{ word: "λόγος", script: "greek", value: 373, say: "logos", means: "word" }],
+    link: { href: "/word-journeys?w=G3056", text: "Follow logos in Word journeys" },
   },
   {
     id: "284",
-    ask: "John 1:1 ends \u201cand the Word was God\u201d: Θεός. What is Θεός worth?",
-    hint: "Theta 9, epsilon 5, omicron 70, final sigma 200.",
-    answer: "284",
-    accept: /^284$/,
-    after: "Θεός: 9 + 5 + 70 + 200 = 284.",
+    tag: "curiosity",
+    big: "284",
+    title: "God, and holy",
+    body: "In John 1:1\u2019s last words, \u201cand the Word was God\u201d, God is Theos: 284. Hagios, \u201choly\u201d, is also 284.",
+    words: [
+      { word: "θεός", script: "greek", value: 284, say: "theos", means: "God" },
+      { word: "ἅγιος", script: "greek", value: 284, say: "hagios", means: "holy" },
+    ],
+    link: { href: "/read/bible/jhn/1?v=kjv,greek#v1", text: "John 1:1" },
+  },
+  {
+    id: "dove",
+    tag: "tradition",
+    big: "1 + 800 = 801",
+    title: "Alpha and Omega, and the dove",
+    body: "Alpha (1) and omega (800) make 801, and so does peristera, \u201cdove\u201d. A second-century group read the dove at Jesus\u2019 baptism this way; Irenaeus reported it in order to argue against them.",
+    words: [
+      { word: "αω", script: "greek", value: 801, say: "alpha \u00b7 omega", means: "the first and the last" },
+      { word: "περιστερά", script: "greek", value: 801, say: "peristera", means: "dove" },
+    ],
+    source: "Irenaeus, Against Heresies 1.14.6.",
+    link: { href: "/read/ante-nicene-fathers/irenaeus-1/14#v6", text: "Read Irenaeus 1.14.6" },
+  },
+  {
+    id: "888",
+    tag: "curiosity",
+    big: "888",
+    title: "888 isn\u2019t only Jesus",
+    body: "Early Christians noticed that Iēsous, Jesus, is 888. In the Greek New Testament, other words make 888 too, such as legōn, \u201csaying\u201d. Sharing a number is common.",
+    words: [
+      { word: "Ἰησοῦς", script: "greek", value: 888, say: "Iēsous", means: "Jesus" },
+      { word: "λέγων", script: "greek", value: 888, say: "legōn", means: "saying" },
+    ],
+    link: { href: "#famous-iesous", text: "The famous number 888" },
+  },
+  {
+    id: "13",
+    tag: "tradition",
+    big: "13 + 13 = 26",
+    title: "One, and love, and the Name",
+    body: "Echad (one) and ahavah (love) are both 13. Together they make 26, the value of God\u2019s four-letter name: a favourite teaching about love and oneness.",
+    words: [
+      { word: "אחד", script: "hebrew", value: 13, say: "echad", means: "one" },
+      { word: "אהבה", script: "hebrew", value: 13, say: "ahavah", means: "love" },
+      { word: "יהוה", script: "hebrew", value: 26, say: "YHWH", means: "the divine name" },
+    ],
+    source: "A common teaching in Jewish thought.",
+    link: { href: "#famous-yhwh", text: "The famous number 26" },
+  },
+  {
+    id: "amen",
+    tag: "tradition",
+    big: "26 + 65 = 91",
+    title: "Amen holds two names",
+    body: "Amen is 91: the divine name as written (26) plus Adonai, \u201cmy Lord\u201d, the way it is read aloud (65).",
+    words: [
+      { word: "אמן", script: "hebrew", value: 91, say: "amen", means: "amen, so be it" },
+      { word: "יהוה", script: "hebrew", value: 26, say: "YHWH", means: "the divine name" },
+      { word: "אדני", script: "hebrew", value: 65, say: "Adonai", means: "my Lord" },
+    ],
+    source: "A traditional teaching, found in Kabbalistic writing.",
+  },
+  {
+    id: "wine",
+    tag: "tradition",
+    big: "70",
+    title: "Wine goes in, a secret comes out",
+    body: "Yayin, \u201cwine\u201d, is 70, and so is sod, \u201csecret\u201d. The Talmud draws the lesson: when wine goes in, a secret comes out.",
+    words: [
+      { word: "יין", script: "hebrew", value: 70, say: "yayin", means: "wine" },
+      { word: "סוד", script: "hebrew", value: 70, say: "sod", means: "secret" },
+    ],
+    source: "Talmud, Eruvin 65a.",
+    link: { href: "/read/talmud/eruvin/65#v19", text: "Read Eruvin 65a" },
+  },
+  {
+    id: "satan",
+    tag: "tradition",
+    big: "364",
+    title: "The accuser\u2019s days",
+    body: "Ha-satan, \u201cthe accuser\u201d, is 364. The Talmud reads it as his days: on 364 days of the year he may accuse, and on the one left, Yom Kippur, he may not.",
+    words: [{ word: "השטן", script: "hebrew", value: 364, say: "ha-satan", means: "the accuser" }],
+    source: "Talmud, Yoma 20a.",
+    link: { href: "/read/talmud/yoma/20#v1", text: "Read Yoma 20a" },
+  },
+  {
+    id: "318",
+    tag: "tradition",
+    big: "318",
+    title: "Abram\u2019s 318 men",
+    body: "Abram took 318 men to rescue Lot. One rabbi read the number as one man: Eliezer, his servant, whose name is 318.",
+    words: [{ word: "אליעזר", script: "hebrew", value: 318, say: "Eliezer", means: "(a name) God is help" }],
+    source: "Talmud, Nedarim 32a.",
+    link: { href: "/read/talmud/nedarim/32#v17", text: "Read Nedarim 32a" },
+  },
+  {
+    id: "serpent",
+    tag: "tradition",
+    big: "358",
+    title: "Messiah, and the serpent",
+    body: "Mashiach, \u201cMessiah\u201d, and nachash, \u201cserpent\u201d, are both 358. Jewish mystics noted the pair; some Christians set it beside the bronze serpent Moses lifted up (Numbers 21, John 3:14).",
+    words: [
+      { word: "משיח", script: "hebrew", value: 358, say: "mashiach", means: "Messiah, anointed" },
+      { word: "נחש", script: "hebrew", value: 358, say: "nachash", means: "serpent" },
+    ],
+    source: "A pairing noted in Kabbalistic writing.",
+    link: { href: "/read/bible/num/21?v=kjv,hebrew#v9", text: "Numbers 21:9" },
+  },
+  {
+    id: "15",
+    tag: "tradition",
+    big: "9 + 6 = 15",
+    title: "Why 15 isn\u2019t written 10 + 5",
+    body: "In Hebrew numerals 15 should be yod-he, 10 + 5, but those letters spell part of God\u2019s name. So 9 + 6, tet-vav, is written instead, and 16 as tet-zayin, 9 + 7.",
+    words: [
+      { word: "טו", script: "hebrew", value: 15, say: "tet \u00b7 vav", means: "15, as written" },
+      { word: "יה", script: "hebrew", value: 15, say: "yod \u00b7 he", means: "Yah, a short form of the Name" },
+    ],
+    source: "Jewish writing practice, still followed (on dates and page numbers).",
+    link: { href: "#tables", text: "The letter key" },
+  },
+  {
+    id: "786",
+    tag: "tradition",
+    big: "786",
+    title: "A number for the Bismillah",
+    body: "The Quran\u2019s first verse, \u201cIn the name of Allah, the Beneficent, the Merciful\u201d (Pickthall), adds up to 786. Some Muslims, mainly in South Asia, write 786 at the top of a letter in place of the words.",
+    source: "A custom of South Asian Muslims; others prefer to write the words themselves.",
+    link: { href: "#verse-fatiha", text: "See its letters as beads" },
+  },
+  {
+    id: "545",
+    tag: "tradition",
+    big: "545",
+    title: "A love note on a wall at Pompeii",
+    body: "Scratched on a wall at Pompeii, in Greek: \u201cI love her whose number is 545.\u201d Φ 500 + Μ 40 + Ε 5. Many names fit, so only the two of them knew.",
+    words: [{ word: "φμε", script: "greek", value: 545, say: "phi \u00b7 mu \u00b7 epsilon", means: "545, in letters" }],
+    source: "A graffito at Pompeii, before AD 79.",
+    link: { href: "/articles/letters-as-numbers", text: "Read the essay" },
   },
   {
     id: "231",
-    ask: "The Sefer Yetzirah sets the 22 letters on a sphere with a \u201cgate\u201d for every pair of letters. How many gates?",
-    hint: "Each of the 22 pairs with the 21 others, and each pair is counted once: 22 × 21 ÷ 2.",
-    answer: "231",
-    accept: /^231$/,
-    after: "231 gates, as the book itself says (Sefer Yetzirah 2:4): every pair of the twenty-two letters.",
+    tag: "tradition",
+    big: "22 \u00d7 21 \u00f7 2 = 231",
+    title: "The 231 gates",
+    body: "The Sefer Yetzirah sets the 22 Hebrew letters around a sphere and joins every pair: 231 \u201cgates\u201d, through which, it says, all things were formed.",
+    source: "Sefer Yetzirah 2:4.",
+    link: { href: "/read/sepher-yetzirah/sepher-yetzirah/2#v4", text: "Read Sefer Yetzirah 2:4" },
   },
 ];
 
-/** The ids a finished set needs (lab-badges.ts counts only these). */
-export const LETTER_PUZZLE_IDS: readonly string[] = LETTER_PUZZLES.map((p) => p.id);
+/** Every card's id (lab-badges.ts counts these: "Flip through every card"). */
+export const LETTER_FACT_IDS: readonly string[] = LETTER_FACTS.map((f) => f.id);
+
+/**
+ * The seven puzzles the section had until Dec 24 (hub fee6cfd5). A device that solved all seven keeps the badge: it
+ * counts as the whole deck seen (lab-badges.ts), so no one loses what they earned.
+ */
+export const OLD_PUZZLE_IDS: readonly string[] = ["86", "373", "786", "73", "13", "284", "231"];
+/** Where the old puzzles kept what was solved (read only now: lab-badges.ts and the deck's "seen"). */
+export const LETTER_PUZZLES_KEY = "va-layers:v1";
+/** The cards seen on this device (an array of card ids). */
+export const LETTER_FACTS_KEY = "va-letters-facts:v1";
