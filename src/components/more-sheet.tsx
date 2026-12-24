@@ -5,7 +5,8 @@
  *   – the study tools that have no button of their own on a small screen, as tiles at the top
  *     (Progress, Plans & Goals, Study groups, Ask AI, Read together, Study lab; Cross references is under "Tap a verse");
  *     Simple mode (src/lib/mode.ts) keeps Plans & Goals, Share, Themes, Articles and the Study lab (and "My group" for a
- *     reader in one): simple-home.ts moreTiles decides which show;
+ *     reader in one): simple-home.ts moreTiles decides which show; on Verses Across, Simple puts Articles, Study lab and
+ *     Themes under their own "Explore" heading (exploreTiles; hub af30dc19);
  *   – Tap a verse (Highlight, Words, Cross references), and rows to Settings and to Versions & languages.
  * openSheet("text") / openSheet("versions") open the reader's two quick sheets instead (the Aa button: text, layout
  * and reading settings; the versions chip under the chapter name: versions & languages).
@@ -18,7 +19,7 @@ import { leaveSheetFor, takeReturnSheet } from "@/lib/return-to";
 import { SITE_SIDE } from "@/lib/site";
 import { ArticlesIcon, FlaskIcon } from "./icons";
 import { useMode } from "@/lib/mode";
-import { moreTiles } from "@/lib/simple-home";
+import { exploreTiles, moreTiles, type MoreTile } from "@/lib/simple-home";
 import { useGroups } from "@/lib/groups";
 import { useRouter } from "next/navigation";
 import { closeSheet, openPanel, openSettings, openSheet, useUi, type PanelId } from "@/lib/ui-store";
@@ -264,7 +265,37 @@ function Tiles() {
   const inGroup = useGroups().length > 0;
   const ai = useAiChat();
   const { privateMode } = useSettings();
-  const shown = new Set(moreTiles({ simple, inGroup, ai: !!ai.ready && !privateMode, scriptures: SITE_SIDE === "scriptures" }));
+  const scriptures = SITE_SIDE === "scriptures";
+  const shown = new Set(moreTiles({ simple, inGroup, ai: !!ai.ready && !privateMode, scriptures }));
+  // (Simple on Verses Across: Articles, Study lab and Themes under "Explore", below the tools; hub af30dc19)
+  const explore = exploreTiles({ simple, scriptures }).filter((id) => shown.has(id));
+  const inGrid = (id: MoreTile) => shown.has(id) && !explore.includes(id);
+  // Articles, the Study lab and Themes open in the study tab (link-targets.ts); Library Across has no study tab.
+  const study = (href: string) => () => {
+    leaveSheetFor("");
+    closeSheet();
+    if (scriptures) openStudy(href, () => router.push(href));
+    else router.push(href);
+  };
+  const place: Record<"themes" | "articles" | "lab", React.ReactNode> = {
+    themes: (
+      <Tile
+        key="themes"
+        icon={<StarIcon />}
+        label="Themes"
+        title="One theme (forgiveness, the flood, exile…) across every tradition and book, side by side"
+        onClick={study("/themes")}
+      />
+    ),
+    // Articles (my brother, hub 0ce4b4a3): Verses Across only (on Library Across /articles leaves the site)
+    articles: (
+      <Tile key="articles" icon={<ArticlesIcon />} label="Articles" title="Articles: essays across the traditions, in up to three depths" onClick={study("/articles")} />
+    ),
+    // The Study lab (my brother, Nov 28): Verses Across only; in Simple mode too since Dec 23 (recs-study-lab-dec23.md #1)
+    lab: (
+      <Tile key="lab" icon={<FlaskIcon />} label="Study lab" title="Study lab: maps, word journeys, echoes and more ways into the texts" onClick={study("/study-lab")} />
+    ),
+  };
   const share = useShareHere();
   // Share on a book with its own page: a small choice, this chapter or the whole book (Skylar, Dec 23); else one tap
   const book = useShareBook();
@@ -279,6 +310,7 @@ function Tiles() {
   };
   // (grid dense: the tiles after Share fill its row, and the This chapter / whole book row sits under it, no gap)
   return (
+    <>
     <div
       role="group"
       aria-label="Study tools"
@@ -349,43 +381,19 @@ function Tiles() {
           </button>
         </div>
       )}
-      <Tile
-        icon={<StarIcon />}
-        label="Themes"
-        title="One theme (forgiveness, the flood, exile…) across every tradition and book, side by side"
-        onClick={() => {
-          leaveSheetFor("");
-          closeSheet();
-          router.push("/themes");
-        }}
-      />
-      {/* Articles (my brother, hub 0ce4b4a3): Verses Across only (on Library Across /articles leaves the site) */}
-      {shown.has("articles") && (
-        <Tile
-          icon={<ArticlesIcon />}
-          label="Articles"
-          title="Articles: essays across the traditions, in up to three depths"
-          onClick={() => {
-            leaveSheetFor("");
-            closeSheet();
-            openStudy("/articles", () => router.push("/articles")); // (in the study tab: link-targets.ts)
-          }}
-        />
-      )}
-      {/* The Study lab (my brother, Nov 28): Verses Across only; in Simple mode too since Dec 23 (recs-study-lab-dec23.md #1) */}
-      {shown.has("lab") && (
-        <Tile
-          icon={<FlaskIcon />}
-          label="Study lab"
-          title="Study lab: maps, word journeys, echoes and more ways into the texts"
-          onClick={() => {
-            leaveSheetFor("");
-            closeSheet();
-            openStudy("/study-lab", () => router.push("/study-lab"));
-          }}
-        />
-      )}
+      {inGrid("themes") && place.themes}
+      {inGrid("articles") && place.articles}
+      {inGrid("lab") && place.lab}
     </div>
+    {explore.length > 0 && (
+      <section aria-labelledby="more-explore-h" className="space-y-1.5">
+        <h3 id="more-explore-h" className="px-1 text-[11px] font-semibold uppercase tracking-wider text-faint">
+          Explore
+        </h3>
+        <div className="grid grid-cols-3 gap-2">{explore.map((id) => place[id as keyof typeof place])}</div>
+      </section>
+    )}
+    </>
   );
 }
 

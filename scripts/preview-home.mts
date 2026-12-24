@@ -374,6 +374,51 @@ if (!args.includes("--before")) {
   }
 }
 
+// Explore's tiles with the traditions' paintings (my brother, hub af30dc19): each tile a painting (decorative, the
+// tradition's doorway art) and the whole tile the link; a phone keeps them compact (a small picture beside the words,
+// no taller than the old 96px tile); 44px at least; no sideways scroll; the painting still with reduced motion.
+// Shown with every look but Classic (globals.css .trad-explore): Warm and Calm here, light and dark.
+if (!args.includes("--before")) {
+  const PHONE360: View = { name: "phone360", w: 360, h: 740, phone: true };
+  const ART = (await import("../src/components/home-page")).TRADITION_ART;
+  for (const v of [D1440, PHONE, PHONE360]) {
+    for (const [pal, dark] of [["warm", false], ["warm", true], ["calm", false], ["calm", true]] as const) {
+      if (v === PHONE360 && pal === "calm") continue;
+      const tag = `explore-${v.name}-${pal}-${dark ? "dark" : "light"}`;
+      await open(v, `${base}/read?__mode=${v.phone ? "simple" : "adv"}&__back=1&__pal=${pal}&__dark=${dark ? 1 : 0}`);
+      // (open() sets the colour scheme alone; reduced motion on top of it, for the check below)
+      await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: dark ? "dark" : "light" }, { name: "prefers-reduced-motion", value: "reduce" }] });
+      await sleep(300);
+      const e = await evalJs<{ tiles: { trad: string; href: string; src: string; alt: string | null; h: number; imgH: number; links: number; cut: boolean }[]; still: boolean; sideways: boolean } | null>(`(() => {
+        const s = document.getElementById("home-explore")?.closest("section");
+        if (!s || !s.getClientRects().length) return null;
+        const tiles = [...s.querySelectorAll("a[data-trad]")].map((a) => { const i = a.querySelector("img"); return { trad: a.getAttribute("data-trad"), href: a.getAttribute("href"), src: i ? i.getAttribute("src") : "", alt: i ? i.getAttribute("alt") : null, h: Math.round(a.getBoundingClientRect().height), imgH: i ? Math.round(i.parentElement.getBoundingClientRect().height) : 0, links: a.querySelectorAll("a").length, cut: [...a.querySelectorAll(".truncate")].some((n) => n.scrollWidth > n.clientWidth + 1) }; });
+        const i = s.querySelector(".lab-zoom");
+        const sc = ${SCROLLER};
+        s.scrollIntoView({ block: "center" });
+        return { tiles, still: !i || getComputedStyle(i).transitionDuration === "0s", sideways: document.documentElement.scrollWidth > innerWidth || sc.scrollWidth > sc.clientWidth + 1 };
+      })()`);
+      report[tag] = e;
+      if (!e) {
+        fails.push(`${tag}: no Explore row`);
+        continue;
+      }
+      if (e.tiles.length < 4) fails.push(`${tag}: ${e.tiles.length} tiles`);
+      for (const t of e.tiles) {
+        if (t.src !== `/article-img/${ART[t.trad]}.webp`) fails.push(`${tag}: ${t.trad} has ${t.src}, not its doorway painting`);
+        if (t.alt !== "") fails.push(`${tag}: ${t.trad}'s painting isn't marked decorative (alt="")`);
+        if (t.h < 44) fails.push(`${tag}: ${t.trad} is ${t.h}px tall (under 44)`);
+        if (v.phone && t.h > 96) fails.push(`${tag}: ${t.trad} is ${t.h}px tall on a phone (the old tile was 96)`);
+        if (t.cut) fails.push(`${tag}: ${t.trad}'s name is cut off`);
+        if (!/^\/read\//.test(t.href)) fails.push(`${tag}: ${t.trad} doesn't open the reader (${t.href})`);
+      }
+      if (!e.still) fails.push(`${tag}: the painting moves with reduced motion`);
+      if (e.sideways) fails.push(`${tag}: scrolls sideways`);
+      await shot(`${tag}.png`, v);
+    }
+  }
+}
+
 // the phone must not get longer: against the heights saved by the --before run (docs/home-refresh-shots/before/report.json)
 const beforeFile = path.join(path.dirname(outDir), "before", "report.json");
 if (!args.includes("--before") && existsSync(beforeFile)) {

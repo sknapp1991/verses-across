@@ -220,7 +220,7 @@ export function SlimTopBar({
   more?: ReactNode;
   /** The right-hand group (a BarPopup among them keeps the bar while it is open). */
   children?: ReactNode;
-  /** The Articles | Study lab tabs under the bar (section-tabs.tsx, hub 531db170): this page's section and address. */
+  /** The Articles | Study lab | Themes tabs under the bar (section-tabs.tsx, hubs 531db170 and af30dc19): this page's section and address. */
   section?: Parameters<typeof SectionTabs>[0];
 }) {
   // Always in place (my brother, Dec 6, hub 3f0f602e: "always be frozen in place, so it doesnt disappear when you scroll

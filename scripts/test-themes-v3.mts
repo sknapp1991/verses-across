@@ -164,7 +164,9 @@ for (const q of ["nonsense", "Nowhere 3", "AN 99.5", ""]) eq(findChapter(q), nul
 ok(!html.includes("Loading"), "index: nothing loading in the server HTML");
 const libHtml = decode(render(ThemesIndex, { themes: lib }, "/themes"));
 for (const [name, h] of [["index", html], ["Library index", libHtml]] as const) {
-  ok(!h.includes("/study-lab") && !h.includes("Articles or Study lab") && !h.includes("All tools"), `${name}: no lab chrome, no /study-lab link`);
+  // (since Dec 24, hub af30dc19: the Articles | Study lab | Themes tabs, the one /study-lab link; these render as a
+  // Verses Across build, and Library Across draws no tabs: scripts/test-nav-themes.mts --library)
+  ok(!h.includes("All tools") && (h.match(/href="\/study-lab"/g) ?? []).length === 1 && h.includes('aria-label="Articles, Study lab or Themes"'), `${name}: no lab chrome; the three section tabs`);
   ok(!h.includes('role="status" aria-live="polite" class="sticky'), `${name}: the spotlight doesn't re-announce`);
 }
 ok(!libHtml.includes('id="th-find-input"') && !libHtml.includes("Themes in a chapter"), "Library index: no chapter finder (it would link to the scriptures)");
@@ -196,7 +198,7 @@ for (const id of ["forgiveness", "sacrifice"]) {
   ok(page.includes('href="/themes"') && page.includes("← All themes"), `${id}: the way back`);
   ok(page.includes("description was written with AI"), `${id}: AI label`);
   ok(page.includes("md:grid-cols-2") && page.includes("xl:grid-cols-3"), `${id}: columns across the width (a grid)`);
-  ok(!page.includes("/study-lab") && !page.includes("Articles or Study lab"), `${id}: no lab chrome (Themes isn't a lab tool)`);
+  ok(!page.includes("All tools") && (page.match(/href="\/study-lab"/g) ?? []).length === 1 && page.includes('aria-label="Articles, Study lab or Themes"'), `${id}: no lab chrome (Themes isn't a lab tool); the three section tabs`);
   ok(page.includes('href="/themes"') && page.includes(">All themes<"), `${id}: the bar's All themes`);
   ok(page.includes('alt="A great banyan'), `${id}: the painting is described`);
   // a phone shows the first passage of each tradition, a computer three; the rest are in the HTML, folded
@@ -220,7 +222,7 @@ for (const id of ["forgiveness", "sacrifice"]) {
   const seed = themeSeed(full);
   const page = decode(render(ThemeToolPage, { theme: s, heading: s.name, initial: seed, related: [] }, `/themes/${s.id}`));
   ok(page.includes(`>${s.name}</h1>`), `library ${s.id}: H1`);
-  ok(!page.includes("/study-lab") && !page.includes("Articles or Study lab") && !page.includes("All tools"), `library ${s.id}: no lab chrome, no /study-lab link`);
+  ok(!page.includes("All tools") && (page.match(/href="\/study-lab"/g) ?? []).length === 1, `library ${s.id}: no lab chrome; the section tabs' one /study-lab link (a Verses Across build)`);
   ok(!page.includes("lab-img/trees/more.webp") && !page.includes("painting was made with AI"), `library ${s.id}: no lampstand painting`);
   for (const b of seed.books) ok(page.includes(b.passages[0].text), `library ${s.id}: book ${b.work}`);
   ok(!page.includes('id="th-s"') || page.indexOf('id="th-l-sec"') < page.indexOf('id="th-s"'), `library ${s.id}: its books first`);
@@ -237,9 +239,10 @@ for (const id of ["forgiveness", "sacrifice"]) {
   ok(!/readListParams|writeListParams|ThemesView|location\.search/.test(body), "panel list: never reads or writes the reader's ?g= / ?p= / ?view=");
   ok(/<ThemesList themes=\{THEMES\} \/>/.test(readFileSync("src/components/guided-reading.tsx", "utf8")), "Guided reading still embeds ThemesList");
 }
-// Themes' own bar: no section tabs (no Study lab place); the pages are study-tab pages all the same (round 4,
-// useReaderTab; the behaviour is checked in a browser by scripts/preview-themes.mts round 4)
-ok(!/section=/.test(readFileSync("src/components/themes-top-bar.tsx", "utf8")), "Themes' bar has no section tabs");
+// Themes' own bar: the Articles | Study lab | Themes tabs since Dec 24 (a deliberate change, hub af30dc19; they draw
+// nothing on Library Across), Themes marked; the pages name the study tab themselves (round 4, useReaderTab), so the tabs
+// don't do it twice. More in scripts/test-nav-themes.mts.
+ok(/section=\{\{ here: "themes"[^}]*studyTab: false \}\}/.test(readFileSync("src/components/themes-top-bar.tsx", "utf8")), "Themes' bar has the section tabs, Themes marked, study tab left to the pages");
 
 /* ---- links into Themes from elsewhere ---- */
 const ids = new Set(ALL.map((t) => t.id));

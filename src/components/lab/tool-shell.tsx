@@ -484,7 +484,8 @@ export function SectionNav({ sections, label = "On this page", spy: mode = "one"
  */
 export function FlowSection({ id, kicker, title, lede, more, moreLabel = "Show more", children }: { id: string; kicker?: string; title: string; lede?: ReactNode; more?: ReactNode; moreLabel?: string; children?: ReactNode }) {
   return (
-    <section id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="scroll-mt-24 outline-none">
+    // (scroll-mt: the sticky bar (--bar-h) plus the 44px section tabs plus a notch, with a little room: Fable, Dec 24)
+    <section id={id} tabIndex={-1} aria-labelledby={`${id}-title`} className="scroll-mt-[calc(var(--bar-h,3.3125rem)+2.75rem+env(safe-area-inset-top)+0.5rem)] outline-none">
       <span aria-hidden className="mb-6 block h-px" style={{ background: "linear-gradient(to right, var(--line), transparent 70%)" }} />
       {kicker && <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">{kicker}</p>}
       <h2 id={`${id}-title`} className="font-serif text-2xl font-semibold leading-tight text-ink">

@@ -29,7 +29,7 @@ import { SITE_SIDE } from "@/lib/site";
 import { nameWindow, useLinkTargets } from "./link-targets";
 import { chapterThemes, themesUnder, type ThemeRefs } from "@/lib/theme-titles";
 import { loadThemeRefsStrict, type ThemeSummary } from "@/lib/themes";
-import { THEMES_PAINTING, cloudSizes, groupSlug, groupTone, readFinder, readThemesView, suggestBooks, themeCounts, themeGroups, writeThemesView, type FinderBook, type ThemesView } from "@/lib/themes-browse";
+import { THEMES_PAINTING, cloudSizes, finderBookFor, groupSlug, groupTone, readChapterParam, readFinder, readThemesView, suggestBooks, themeCounts, themeGroups, writeThemesView, type FinderBook, type ThemesView } from "@/lib/themes-browse";
 import { ItemBrowser } from "./lab/item-browser";
 import { FlowSection, ToolShell, type StartStep } from "./lab/tool-shell";
 import { ThemesTopBar } from "./themes-top-bar";
@@ -472,7 +472,20 @@ export function ChapterFinder({ themes }: { themes: ThemeSummary[] }) {
       };
     });
   };
+  // The reader's own first search: ?ch= (the chapter the page was opened on) leaves the address, so a reload or a
+  // shared link shows what is on screen, not the chapter the verse menu sent (no new history entry).
+  const dropChapterParam = () => {
+    try {
+      const u = new URL(window.location.href);
+      if (!u.searchParams.has("ch")) return;
+      u.searchParams.delete("ch");
+      window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
+    } catch {
+      /* the address stays; nothing else depends on it */
+    }
+  };
   const run = (text: string) => {
+    dropChapterParam();
     const a = readFinder(text, side);
     if (a.kind === "chapter") {
       // (no such chapter: say so, with the book's chapters to pick from)
@@ -500,9 +513,25 @@ export function ChapterFinder({ themes }: { themes: ThemeSummary[] }) {
   const num = /\s(\d+)\s*$/.exec(typing);
   const chips = typing ? sugg.map((b) => (num ? `${b.name} ${num[1]}` : b.name)) : lib ? [] : FINDER_EXAMPLES;
   const pick = (b: FinderBook, chapter: number) => {
+    dropChapterParam();
     setQ(`${b.name} ${chapter}`);
     showChapter(b, chapter);
   };
+  // Opened on a chapter (?ch=bible/jhn/3: the verse menu's "Themes in this chapter", hub af30dc19): that chapter's
+  // themes at once, read from the address after hydration (the page is built ahead of time).
+  useEffect(() => {
+    const c = readChapterParam(window.location.search);
+    const b = c && finderBookFor(c.work, c.book, side);
+    if (!c || !b) return;
+    /* eslint-disable react-hooks/set-state-in-effect -- the address is only known in the browser */
+    setQ(`${b.name.split(" · ")[0]} ${c.chapter}`);
+    // (a chapter past the end of the book, ?ch=bible/jhn/9999: the book, with "no such chapter", as when typed)
+    if (c.chapter > b.chapters) showBook(b, undefined, c.chapter);
+    else showChapter(b, c.chapter);
+    /* eslint-enable react-hooks/set-state-in-effect */
+    // (once: later asks are the reader's own)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const themeLink = (t: ThemeSummary, count?: number) => (
     <li key={t.id}>
       <Link href={`/themes/${t.id}`} title={t.text} className="th-find-theme inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1.5 font-serif text-lg text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent">

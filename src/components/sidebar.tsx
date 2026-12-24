@@ -15,11 +15,11 @@ import { catalog, chapterTitle, DEFAULT_VERSIONS, readHref, type BookRef } from 
 import { ALL, norm, parseJump, refJump, type Hit } from "@/lib/ref-jump";
 import { DailyVerse } from "./daily-verse";
 import type { CatalogItem, Collection, Religion } from "@/lib/schema";
-import { ArticlesIcon, CalendarIcon, ChevronDown, ChevronRight, CloseIcon, CollapseIcon, ExpandIcon, FlaskIcon, GearIcon, HomeIcon, LibraryIcon, MoreIcon, PinIcon, SearchIcon, UsersIcon } from "./icons";
+import { ArticlesIcon, CalendarIcon, ChevronDown, ChevronRight, CloseIcon, CollapseIcon, ExpandIcon, FlaskIcon, GearIcon, HomeIcon, LibraryIcon, MoreIcon, PinIcon, SearchIcon, StarIcon, UsersIcon } from "./icons";
 import { usePinch } from "./use-gestures";
 import { useReaderState } from "./use-reader-state";
 import { formatStamp, useStudy } from "@/lib/study";
-import { ADV, useMode } from "@/lib/mode";
+import { ADV, SIMPLE, useMode } from "@/lib/mode";
 import { hasTraditionPage, traditionHref } from "@/lib/tradition-ids";
 import { ProgressGlyph } from "./trophy-icon";
 import { useLevel } from "./progress-panel";
@@ -484,8 +484,14 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         </label>
       </div>
 
-      {/* (not on Home: its Today card shows the verse of the day) */}
-      {!q && side === "scriptures" && !home && <DailyVerse versionsFor={(w) => (w === ref.work ? versions : (DEFAULT_VERSIONS[w] ?? []))} onNavigate={onNavigate} />}
+      {/* (not on Home: its Today card shows the verse of the day. Simple mode only since Dec 24, my brother, hub
+          87b47407: "lets remove the verse of the day from the left navigation bar in advanced mode"; hidden by CSS
+          before the first paint, so neither mode's menu jumps; Home's Today card keeps it in both modes) */}
+      {!q && side === "scriptures" && !home && (
+        <div className={SIMPLE}>
+          <DailyVerse versionsFor={(w) => (w === ref.work ? versions : (DEFAULT_VERSIONS[w] ?? []))} onNavigate={onNavigate} />
+        </div>
+      )}
       {!q && cont && (
         <Link
           href={readHref(cont.ref, cont.ref.work === ref.work ? versions : (DEFAULT_VERSIONS[cont.ref.work] ?? []))}
@@ -893,7 +899,7 @@ function BookRow({
         {studied.size > 0 && (
           <span
             className={`shrink-0 rounded-full px-1.5 text-[11px] font-medium tabular-nums ${
-              studied.size >= chapters ? "bg-green-600/15 font-semibold text-green-700 dark:text-green-400" : "bg-accent-soft text-accent"
+              studied.size >= chapters ? "bg-[rgba(22,163,74,0.15)] font-semibold text-green-700 dark:text-green-400" : "bg-accent-soft text-accent"
             }`}
             title={`${studied.size} of ${chapters} chapters studied`}
           >
@@ -947,20 +953,22 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
   const unread = totalUnread(useGroupsUnread());
   // A computer in Advanced (my brother, hub 652ff0a9): an even grid, with Groups (also for joining one), Progress
   // (with the level), Articles and the Study lab here instead of in the top bar: 4 x 2 on Verses Across, 3 x 2 on
-  // Library Across. Phones and Simple keep menuRows as it is.
+  // Library Across. Phones and Simple keep menuRows as it is. Themes beside Articles and the Study lab (my brother, hub
+  // af30dc19: the three study tabs together), Verses Across only: nine rows there, so Settings takes the last row's two
+  // columns (.menu-wide-adv in globals.css: a computer in Advanced only) and the grid stays even.
   const DESK_ADV = `hidden desk:block ${ADV}`;
   const { level } = useLevel();
   const { showProgress } = useSettings();
   const folded = useGridFolded();
-  const rows: (MenuRow | "progress" | "articles" | "lab")[] = [...menuRows(true)];
-  rows.splice(rows.indexOf("settings"), 0, "progress", ...(SITE_SIDE === "scriptures" ? (["articles", "lab"] as const) : []));
+  const rows: (MenuRow | "progress" | "articles" | "lab" | "themes")[] = [...menuRows(true)];
+  rows.splice(rows.indexOf("settings"), 0, "progress", ...(SITE_SIDE === "scriptures" ? (["articles", "lab", "themes"] as const) : []));
   const go = (f: () => void) => () => {
     onNavigate?.();
     f();
   };
   const row = "flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] font-medium text-ink hover:bg-raised desk:min-h-9 desk:gap-2 desk:rounded-lg desk:px-2 desk:text-sm";
   const icon = "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent desk:h-6 desk:w-6 desk:rounded-md";
-  const ROW: Record<MenuRow | "progress" | "articles" | "lab", { label: string; icon: React.ReactNode; act?: () => void; href?: string; cls?: string }> = {
+  const ROW: Record<MenuRow | "progress" | "articles" | "lab" | "themes", { label: string; icon: React.ReactNode; act?: () => void; href?: string; cls?: string }> = {
     home: { label: "Home", icon: <HomeIcon width={18} height={18} /> },
     study: { label: "My Study", icon: <LibraryIcon width={18} height={18} />, act: () => openPanel("study") },
     plans: { label: "Guided", icon: <CalendarIcon width={18} height={18} />, act: () => openPanel("plans") },
@@ -974,7 +982,8 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
     progress: { label: "Progress", icon: <ProgressGlyph size={18} />, act: () => openPanel("progress"), cls: DESK_ADV },
     articles: { label: "Articles", icon: <ArticlesIcon width={18} height={18} />, href: "/articles", cls: DESK_ADV },
     lab: { label: "Study lab", icon: <FlaskIcon width={18} height={18} />, href: "/study-lab", cls: DESK_ADV },
-    settings: { label: "Settings", icon: <GearIcon width={18} height={18} />, act: () => openSettings() },
+    themes: { label: "Themes", icon: <StarIcon width={18} height={18} />, href: "/themes", cls: DESK_ADV },
+    settings: { label: "Settings", icon: <GearIcon width={18} height={18} />, act: () => openSettings(), cls: SITE_SIDE === "scriptures" ? "menu-wide-adv" : undefined },
     more: { label: "More", icon: <MoreIcon width={18} height={18} />, act: () => openSheet(), cls: "desk:hidden" },
   };
   return (

@@ -1,5 +1,6 @@
 /**
- * The Articles | Study lab switcher on article and lab pages (section-tabs.tsx; my brother, hub 531db170: "just the
+ * The Articles | Study lab | Themes switcher on article, lab and Themes pages (Themes joined Dec 24, hub af30dc19: "I agree
+ * with all your suggestions") (section-tabs.tsx; my brother, hub 531db170: "just the
  * tabs should be Articles and Study lab ... the focus point is on your current lab or article, before back to menu /
  * landing page"). Each tab remembers the last page you were on in its section, on this device only
  * (va-section-last:v1): never synced, never in a feedback report (feedback.ts sends settings only) and never sent to
@@ -8,13 +9,15 @@
  * Plain functions (storage wrapped in try): safe in scripts (scripts/test-tab-kinds.mts) and on the server.
  */
 
-export type Section = "articles" | "lab";
-export type Slot = "articles" | "lab" | "founder";
+export type Section = "articles" | "lab" | "themes";
+export type Slot = "articles" | "lab" | "founder" | "themes";
 export type Spot = { href: string; at: number };
 export type SectionLast = Partial<Record<Slot, Spot>>;
 
 export const SECTION_LAST = "va-section-last:v1";
-export const LANDING: Record<Section, string> = { articles: "/articles", lab: "/study-lab" };
+export const LANDING: Record<Section, string> = { articles: "/articles", lab: "/study-lab", themes: "/themes" };
+/** The tabs, in order. */
+export const SECTIONS: readonly Section[] = ["articles", "lab", "themes"];
 
 /** A path on this site: one "/" (never "//" or "/\", which a browser reads as another site), no backslash, space or control character. */
 const PATH = /^\/(?![/\\])[^\s\\\x00-\x1f]*$/;
@@ -22,15 +25,20 @@ export const safePath = (h: unknown): h is string => typeof h === "string" && h.
 
 /** An article address: /articles or /articles/<slug>[?…]. */
 const isArticlePath = (h: string) => /^\/articles(?:[/?]|$)/.test(h);
+/** A Themes address: /themes or /themes/<id>[?…]. */
+const isThemesPath = (h: string) => /^\/themes(?:\/[a-z0-9-]+)?(?:[?]|$)/.test(h);
+/** Can `href` be kept in `slot`? Articles hold article addresses, Themes Themes addresses, the lab neither (nor
+ * anything else starting /themes, such as /themes/a/b: Fable, Dec 24). */
+const fits = (slot: Slot, h: string) => (slot === "articles" ? isArticlePath(h) : slot === "themes" ? isThemesPath(h) : !isArticlePath(h) && h.indexOf("/themes") !== 0);
 
 /** Whatever was stored, as far as it can be trusted. */
 export function cleanLast(x: unknown): SectionLast {
   const out: SectionLast = {};
   if (!x || typeof x !== "object" || Array.isArray(x)) return out;
-  for (const slot of ["articles", "lab", "founder"] as Slot[]) {
+  for (const slot of ["articles", "lab", "founder", "themes"] as Slot[]) {
     const s = (x as Record<string, unknown>)[slot] as Partial<Spot> | undefined;
     if (!s || !safePath(s.href) || typeof s.at !== "number") continue;
-    if ((slot === "articles") !== isArticlePath(s.href)) continue;
+    if (!fits(slot, s.href.split("#")[0])) continue;
     out[slot] = { href: s.href.split("#")[0], at: s.at };
   }
   return out;
@@ -39,7 +47,7 @@ export function cleanLast(x: unknown): SectionLast {
 /** `last` with `href` as the page last seen in `slot`. Unchanged (the same object) for an address that can't be kept. */
 export function withSpot(last: SectionLast, slot: Slot, href: string, at: number): SectionLast {
   const h = href.split("#")[0];
-  if (!safePath(h) || (slot === "articles") !== isArticlePath(h)) return last;
+  if (!safePath(h) || !fits(slot, h)) return last;
   if (last[slot]?.href === h) return last;
   return { ...last, [slot]: { href: h, at } };
 }
@@ -52,6 +60,7 @@ export function withSpot(last: SectionLast, slot: Slot, href: string, at: number
 export function sectionHref(section: Section, here: Section, last: SectionLast, founder: boolean): string {
   if (section === here) return LANDING[section];
   if (section === "articles") return last.articles?.href ?? LANDING.articles;
+  if (section === "themes") return last.themes?.href ?? LANDING.themes;
   const pub = last.lab;
   const own = founder ? last.founder : undefined;
   const pick = own && (!pub || own.at > pub.at) ? own : pub;

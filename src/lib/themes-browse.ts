@@ -309,3 +309,25 @@ export function readFinder(text: string, side: Side = "scriptures"): FinderAnswe
 
 /** Books to try when nothing matched (the ones people ask for). */
 export const FINDER_TRY = ["Proverbs", "Psalms", "John", "Genesis", "Malachi"];
+
+/* ---------- a chapter's themes, from outside the page (the verse menu; hub af30dc19) ---------- */
+
+/** The chapter a /themes address asks the finder for (?ch=bible/jhn/3: chapter-themes.ts chapterThemesHref), or null. Only a plain work/book/number. */
+export function readChapterParam(search: string): { work: string; book: string; chapter: number } | null {
+  let raw: string | null = null;
+  try {
+    raw = new URLSearchParams(search).get("ch");
+  } catch {
+    return null;
+  }
+  const m = raw ? /^([a-z0-9-]{1,40})\/([a-z0-9-]{1,40})\/(\d{1,4})$/.exec(raw) : null;
+  if (!m || Number(m[3]) < 1) return null;
+  return { work: m[1], book: m[2], chapter: Number(m[3]) };
+}
+
+/** The finder's book for a work and book id ("tanakh", "pro": the Tanakh's own Proverbs, not the Bible's), on this
+ * side's shelves, or null. */
+export function finderBookFor(work: string, book: string, side: Side = "scriptures"): FinderBook | null {
+  const hit = JUMP_BOOKS.filter((h) => h.item.work === work && h.item.id === book && !!h.item.chapters && sideOfWork(work) === side)[0];
+  return hit ? asBook(hit.item) : null;
+}

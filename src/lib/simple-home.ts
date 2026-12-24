@@ -165,6 +165,15 @@ export function moreTiles(o: { simple: boolean; inGroup: boolean; ai: boolean; s
   return t;
 }
 
+/**
+ * Of those, the ones the More sheet gathers under its own "Explore" heading, in the order of the study pages' tabs
+ * (section-tabs.tsx): Simple mode on Verses Across (my brother, hub af30dc19: one plain way to the three places to
+ * explore). Advanced keeps them among the other tiles; Library Across has only Themes, so it stays a tile there.
+ */
+export function exploreTiles(o: { simple: boolean; scriptures: boolean }): MoreTile[] {
+  return o.simple && o.scriptures ? ["articles", "lab", "themes"] : [];
+}
+
 /* ---------- a first chapter ---------- */
 
 /** `label`: what the Start reading button says it opens ("Start reading · Al-Fatiha"). */

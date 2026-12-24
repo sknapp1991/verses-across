@@ -7,11 +7,15 @@
  * docs/recs-study-lab-dec23.md #2): "On the map" when Time and place has places for the chapter (go-deeper.json, the
  * same small file the chapter's Go deeper line loads) and "Echoes" when the verse is in a hand-picked quotation or a
  * story told across traditions (src/lib/echoes.ts and its small verse index, loaded only when the menu opens). Verses Across only.
+ * Above it, "Themes in this chapter" (my brother, hub af30dc19), when the reader has shown that this chapter's verses are in
+ * themes (lib/chapter-themes.ts, known before the menu opens, so it never arrives late): /themes opened on the finder at
+ * this chapter, in the study tab like the other study links (app-shell.tsx). Verses Across only, as the finder is.
  */
 import { SITE_HOST, SITE_NAME, SITE_SIDE } from "@/lib/site";
 
 /** What a tapped line is called: a verse, or on Library Across a passage. */
 const UNIT = SITE_SIDE === "library" ? "Passage" : "Verse";
+import { chapterHasThemes, chapterThemesHref } from "@/lib/chapter-themes";
 import { useEffect, useRef, useState } from "react";
 import { ASK_SERVICES, askUrl, buildAskPrompt, type AskTranslation } from "@/lib/ask-in";
 import { catalog, DEFAULT_VERSIONS, findBook, fullReadHref, getVersion, parseVersionParam, versionsForWork } from "@/lib/catalog";
@@ -99,6 +103,9 @@ function MenuBody({
   const [labMap, setLabMap] = useState<string | null>(null);
   const [labEchoes, setLabEchoes] = useState<string | null>(null);
   const lab = { map: labMap, echoes: labEchoes };
+  // this chapter's themes: known from the reader's own page before the menu opened (nothing to wait for)
+  const chapterKey = `${r.work}/${r.book}/${r.chapter}`;
+  const themesHere = SITE_SIDE === "scriptures" && chapterHasThemes(chapterKey) === true;
   useEffect(() => {
     if (SITE_SIDE !== "scriptures" || r.work !== "bible") return;
     let live = true;
@@ -583,9 +590,24 @@ function MenuBody({
         >
           Something wrong with this verse? Report it
         </button>
+        {themesHere && (
+          <p className="flex flex-wrap items-center gap-x-4 border-t border-line px-1 pt-1 text-sm">
+            <Link
+              href={chapterThemesHref(chapterKey)}
+              onClick={() => {
+                saveIfChanged();
+                closeVerseMenu();
+              }}
+              className="inline-flex min-h-11 items-center text-accent underline-offset-2 hover:underline"
+              title="Themes: the themes this chapter's verses are among the strongest passages for, each across the traditions"
+            >
+              Themes in this chapter
+            </Link>
+          </p>
+        )}
         {/* (last of all, so it can't push a button down when it arrives after the menu opens) */}
         {(lab.map || lab.echoes) && (
-          <p aria-label="In the Study lab" className="flex flex-wrap items-center gap-x-4 border-t border-line px-1 pt-1 text-sm">
+          <p aria-label="In the Study lab" className={`flex flex-wrap items-center gap-x-4 px-1 pt-1 text-sm ${themesHere ? "" : "border-t border-line"}`}>
             <span className="text-xs text-faint">In the Study lab:</span>
             {lab.map && (
               <Link

@@ -73,5 +73,42 @@ ok(!/color-mix|:has\(/.test(mine.replace(/\/\*[\s\S]*?\*\//g, "")), "no color-mi
 ok(!/\.at\(|structuredClone|findLast|\(\?<[=!]/.test(src), "no Array.at, structuredClone, findLast or lookbehind (Safari 15.6)");
 ok(!/(bg|text|border|ring)-[a-z-]+\/\d+/.test(src.replace(/\/\/.*$/gm, "")), "no Tailwind /NN colour opacity (color-mix)");
 
+// Explore's tiles with the traditions' paintings (my brother, hub af30dc19): the doorway art of each tradition page, on
+// disk; decorative; the whole tile the link; compact on a phone; the hover zoom off with reduced motion (.lab-zoom)
+{
+  const block = /export const TRADITION_ART[^=]*=\s*\{([\s\S]*?)\n\};/.exec(src)?.[1] ?? "";
+  const art = Object.fromEntries([...block.matchAll(/^\s*"?([a-z-]+)"?: "([^"]+)",?$/gm)].map((m) => [m[1], m[2]]));
+  for (const t of ["christianity", "judaism", "islam", "buddhism"]) ok(!!art[t], `Explore: ${t} has a painting`);
+  // every tradition a tile can show (the colours' list in globals.css) has one, and each is its doorway article's cover
+  const trads = [...css.matchAll(/^\[data-trad="([a-z-]+)"\]/gm)].map((m) => m[1]);
+  ok(trads.length >= 20, `the traditions (${trads.length})`);
+  for (const t of trads) {
+    const a = art[t];
+    ok(!!a && existsSync(`public/article-img/${a}.webp`), `Explore: ${t}'s painting is on disk (${a})`);
+    if (!a) continue;
+    const folder = a.split("/")[0];
+    const meta = existsSync(`data/articles/${folder}/article.json`) ? (JSON.parse(readFileSync(`data/articles/${folder}/article.json`, "utf8")) as { cover?: string }) : {};
+    ok(meta.cover === `${a.split("/")[1]}.webp`, `Explore: ${t} uses its doorway page's own header (${folder} ${meta.cover})`);
+  }
+  const row = src.slice(src.indexOf("function ExploreRow"), src.indexOf("export function HomePage"));
+  ok(/<img src=\{art\} alt="" /.test(row), "Explore: the painting is decorative (alt=\"\")");
+  ok(row.indexOf("<Link") < row.indexOf("<img") && row.indexOf("<img") < row.indexOf("</Link>"), "Explore: the whole tile is the link");
+  ok(/grid-cols-\[2\.75rem_minmax\(0,1fr\)\][^"]*sm:flex sm:flex-col/.test(row) && /h-11 w-11[^"]*sm:aspect-\[16\/9\]/.test(row), "Explore: a small picture beside the words on a phone, across the top from 640px");
+  ok(/min-h-11/.test(row), "Explore: 44px at least");
+  ok(/lab-zoom/.test(row) && /prefers-reduced-motion: reduce\)[\s\S]{0,200}\.lab-zoom/.test(css), "Explore: the hover zoom is off with reduced motion");
+  ok(/\.hm-explore-art \{\s*-webkit-mask-image: linear-gradient/.test(css), "Explore: the soft fade, with Safari 15's -webkit- mask");
+  ok(/loading="lazy"/.test(row), "Explore: the paintings load lazily");
+  // (Fable's re-check: rounded corners in Warm too, no paper band under the fade, the phone's dot rule in plain CSS)
+  ok(/overflow-hidden p-2 sm:flex/.test(row) && /sm:bg-transparent/.test(row), "Explore: the tile clips the painting to its corners; no paper behind the fade from 640px");
+  ok(/@media \(max-width: 639\.98px\) \{\s*html\[data-palette\] \.hm-explore-dot \{\s*display: none;/.test(mine) && !/max-sm:/.test(src), "Explore: the dot hides on a phone by a plain media rule in the makeover block");
+}
+
+// the verse of the day left the Advanced menu (my brother, hub 87b47407); Home's Today card keeps it in both modes
+{
+  const side = readFileSync("src/components/sidebar.tsx", "utf8");
+  ok(/<div className=\{SIMPLE\}>\s*<DailyVerse /.test(side), "menu: the verse of the day only in Simple mode (hidden by CSS before the first paint)");
+  ok(/!library && <DailyVerse bare /.test(readFileSync("src/components/today-card.tsx", "utf8")), "Home: the Today card keeps the verse of the day");
+}
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

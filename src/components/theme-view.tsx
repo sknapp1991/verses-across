@@ -368,7 +368,7 @@ export function ThemeToolPage({
       // (the wash in the theme's group colour behind the top, round 4; after the bar, which must stay first)
       bar={
         <>
-          <ThemesTopBar />
+          <ThemesTopBar spot={`/themes/${t.id}`} />
           <ThemesWash tone={groupTone(t.group)} />
         </>
       }

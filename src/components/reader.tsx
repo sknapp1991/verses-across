@@ -1,4 +1,5 @@
 "use client";
+import { noteChapterThemes } from "@/lib/chapter-themes";
 import { SITE_NAME } from "@/lib/site";
 import { TextMenuButton, TextSettingsButton, ViewToggle, WidthButton } from "./controls";
 import { SkipFrontMatter } from "./skip-front-matter";
@@ -368,6 +369,10 @@ function NextChapterFlow({
  */
 export function ReaderView({ themes }: { themes?: { chapter: string; list: { id: string; name: string }[] } } = {}) {
   const { ref, entry: book, versions, setVersions } = useReaderState();
+  // (the verse menu's "Themes in this chapter" shows only for a chapter with themes: lib/chapter-themes.ts)
+  useEffect(() => {
+    if (themes) noteChapterThemes(themes.chapter, themes.list.length > 0);
+  }, [themes]);
   // Reading again: an info page opened from here (or after here) goes back here, not to the home page (page-chrome.tsx).
   useEffect(() => {
     try {

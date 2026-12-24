@@ -227,6 +227,35 @@ const EXPLORE: ExploreTile[] = [
   { trad: "islam", name: "Islam", sub: "Qur'an", ref: { work: "quran", book: "quran", chapter: 1 } },
   { trad: "buddhism", name: "Buddhism", sub: "Dhammapada", ref: { work: "dhammapada", book: "dhp", chapter: 1 } },
 ];
+/**
+ * Each tradition's painting: the header of its doorway article (/articles/tradition-…, the art of commit 110ac03a9),
+ * so a tile matches the tradition's own page (my brother, hub af30dc19: "add images for christianity judaism islam
+ * buddhism tiles"). Every tradition has one, so a My scriptures tile gets its picture too. Decorative (alt=""): the
+ * tile's words say where it goes.
+ */
+export const TRADITION_ART: Record<string, string> = {
+  christianity: "tradition-christianity/galilee-morning",
+  judaism: "tradition-judaism/jerusalem-hills",
+  islam: "tradition-islam/courtyard-dawn",
+  buddhism: "tradition-buddhism/bodhi-seat",
+  hinduism: "tradition-hinduism/temple-dawn",
+  yoga: "tradition-yoga/hermitage-dawn",
+  sikhism: "tradition-sikhism/golden-temple",
+  jainism: "tradition-jainism/marble-temple",
+  zoroastrianism: "tradition-zoroastrianism/dawn-over-iran",
+  bahai: "tradition-bahai/temple-garden",
+  taoism: "tradition-taoism/mountain-way",
+  confucianism: "tradition-confucianism/apricot-altar",
+  shinto: "tradition-shinto/torii-forest",
+  african: "tradition-african-diaspora/grove-river",
+  indigenous: "tradition-indigenous/highland-milpa",
+  secular: "tradition-philosophy-secular/lamp-and-stars",
+  "greco-roman": "tradition-greek-roman/temple-over-sea",
+  european: "tradition-european/world-ash",
+  "ancient-near-east": "tradition-egypt-near-east/two-river-lands",
+  psychology: "tradition-psychology/still-water-depths",
+};
+const artOf = (trad: string) => (TRADITION_ART[trad] ? `/article-img/${TRADITION_ART[trad]}.webp` : null);
 /** A tradition without a curated tile (My scriptures): its first readable book, at chapter 1. */
 function exploreFallback(trad: string): ExploreTile | null {
   const r = catalog.religions.find((x) => x.id === trad);
@@ -247,23 +276,54 @@ function ExploreRow() {
   return (
     <section aria-labelledby="home-explore" className="trad-explore mt-8 md:mt-10" style={tone(TONES.explore)}>
       <SectionHead id="home-explore" title="Explore" note="A tradition's first book, at chapter 1." />
+      {/* (each tile a painting and the words, the whole tile the link, as Go deeper's cards: on a phone a small
+          picture beside the words, so the row is no taller than before; from 640px the painting across the top,
+          fading into the tile; it eases in on hover, still with reduced motion: globals.css .lab-zoom) */}
       <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {tiles.map((t) => (
-          <Link
-            key={t.trad}
-            href={href(t.ref)}
-            data-trad={t.trad}
-            className="trad-tile flex min-h-24 flex-col justify-between gap-2 rounded-2xl border border-line bg-raised p-3 shadow-sm outline-none"
-          >
-            <span className="trad-tag" aria-hidden="true">
-              {traditionTag(t.trad)}
-            </span>
-            <span>
-              <span className="block font-semibold leading-tight text-ink">{t.name}</span>
-              <span className="trad-sub block text-sm text-muted">{t.sub}</span>
-            </span>
-          </Link>
-        ))}
+        {tiles.map((t) => {
+          const art = artOf(t.trad);
+          return (
+            <Link
+              key={t.trad}
+              href={href(t.ref)}
+              data-trad={t.trad}
+              className={`trad-tile hm-explore group min-h-11 rounded-2xl border border-line bg-raised shadow-sm outline-none ${
+                art ? "grid grid-cols-[2.75rem_minmax(0,1fr)] items-center gap-2 overflow-hidden p-2 sm:flex sm:flex-col sm:items-stretch sm:gap-0 sm:p-0" : "flex min-h-24 flex-col justify-between gap-2 p-3"
+              }`}
+            >
+              {art && (
+                <span className="lab-clip relative block h-11 w-11 overflow-hidden rounded-lg bg-paper sm:aspect-[16/9] sm:bg-transparent sm:h-auto sm:w-full sm:rounded-none">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- our own painting, already a small webp at its one size */}
+                  <img src={art} alt="" width={1216} height={832} loading="lazy" decoding="async" className="lab-zoom hm-explore-art absolute inset-0 h-full w-full object-cover" />
+                </span>
+              )}
+              {art ? (
+                // (the colour dot beside the name: the painting has the top now)
+                <span className="block min-w-0 sm:px-3 sm:pb-3 sm:pt-1">
+                  <span className="flex min-w-0 items-center gap-1.5">
+                    {/* (the dot from 640px: on a phone the painting beside the name says the tradition, and the name
+                        needs the room: "Christianity" at 360px) */}
+                    <span className="trad-tag hm-explore-dot" aria-hidden="true">
+                      {traditionTag(t.trad)}
+                    </span>
+                    <span className="truncate text-[0.9375rem] font-semibold leading-tight text-ink sm:text-base">{t.name}</span>
+                  </span>
+                  <span className="trad-sub block truncate text-[0.8125rem] text-muted sm:text-sm">{t.sub}</span>
+                </span>
+              ) : (
+                <>
+                  <span className="trad-tag" aria-hidden="true">
+                    {traditionTag(t.trad)}
+                  </span>
+                  <span>
+                    <span className="block font-semibold leading-tight text-ink">{t.name}</span>
+                    <span className="trad-sub block text-sm text-muted">{t.sub}</span>
+                  </span>
+                </>
+              )}
+            </Link>
+          );
+        })}
       </div>
     </section>
   );
