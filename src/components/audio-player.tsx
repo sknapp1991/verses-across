@@ -406,14 +406,16 @@ export function useReadAlong({
     const off = onWord((w) => {
       const sc = scroller.current;
       if (!w || !sc || !readingVersion) return clear();
-      const span = sc.querySelector(
+      const spans = sc.querySelectorAll<HTMLElement>(
         `[data-v="${CSS.escape(w.verse)}"] [data-ver="${CSS.escape(readingVersion)}"] [data-text]`,
-      ) as HTMLElement | null;
-      if (!span) return clear();
-      // The verse's text can be in several pieces (words of Jesus in red): count words over all of it.
+      );
+      // The verse's text can be in several pieces (words of Jesus in red; the words around a printed instruction):
+      // count words over all of it.
       const nodes: Text[] = [];
-      const walk = document.createTreeWalker(span, NodeFilter.SHOW_TEXT);
-      for (let n = walk.nextNode(); n; n = walk.nextNode()) nodes.push(n as Text);
+      spans.forEach((span) => {
+        const walk = document.createTreeWalker(span, NodeFilter.SHOW_TEXT);
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) nodes.push(n as Text);
+      });
       if (!nodes.length) return clear();
       const text = nodes.map((n) => n.data).join("");
       const all = [...text.matchAll(RAW_WORD)];

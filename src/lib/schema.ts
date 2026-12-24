@@ -139,6 +139,13 @@ export const catalogSchema = z.object({
   religions: z.array(religionSchema),
 });
 
+/**
+ * A printed instruction (rubric) that belongs with a verse but is not part of its words ("To be said three times:—",
+ * "The Reader says Kaddish, p. 37."). It is kept OUT of `t`, so search, read-aloud, copy, share and everything else
+ * that reads `t` skips it; only the reader shows it. `at` = how many lines of `t` come before it.
+ */
+export const instructionSchema = z.object({ at: z.number().int().min(0), t: z.string().min(1) });
+
 export const verseSchema = z
   .object({
     /** Canonical verse id (in the work's versification). String so split verses ("3a") are possible. */
@@ -151,8 +158,13 @@ export const verseSchema = z
     n: z.string().optional(),
     /** Continuation slot: this canonical verse's text is inside the cell at this "c:v". */
     cont: z.string().regex(/^\d+:\d+[a-z]?$/).optional(),
+    /** Instruction lines shown with the verse, in printed order: see instructionSchema. */
+    ins: z.array(instructionSchema).min(1).optional(),
   })
-  .refine((x) => (x.cont ? x.t === "" : x.t.length > 0), { message: "text required unless cont" });
+  .refine((x) => (x.cont ? x.t === "" : x.t.length > 0), { message: "text required unless cont" })
+  .refine((x) => !x.ins || (!x.cont && x.ins.every((n, i) => n.at <= x.t.split("\n").length && (!i || n.at >= x.ins![i - 1].at))), {
+    message: "instructions must stand in order, within the verse's lines",
+  });
 
 export const chapterSchema = z.object({
   work: idSchema,

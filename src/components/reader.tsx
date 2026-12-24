@@ -25,7 +25,7 @@ import {
 import { ChevronDown, ChevronLeft, ChevronRight, GripIcon, LanguagesIcon, PauseIcon, PlayIcon } from "./icons";
 import { useColumnDrag } from "./use-column-drag";
 import { openSearch } from "./search-store";
-import { NoteLine, VerseBox, VerseCtx, VerseText, type Marks, type VerseActions } from "./verse-parts";
+import { InstructedText, NoteLine, VerseBox, VerseCtx, VerseText, type Marks, type VerseActions } from "./verse-parts";
 import { VerseMenu, verseReference, type VerseText as VerseTextInfo } from "./verse-menu";
 import { VerseQuick, type QuickAt } from "./verse-quick";
 import { pickWord, WordStudy } from "./word-study";
@@ -301,7 +301,7 @@ function NextChapterFlow({
                 {entries[i]?.status === "ok" ? (
                   <p lang={vers[i]?.language} dir={vers[i]?.dir} className="reader-text" style={{ color: readerInk(vers[i] ? versionColor(settings, vers[i]!) : undefined, settings.textContrast) }}>
                     {!row.cells[i]?.cont && <span className="mr-1 font-sans text-[0.62em] font-semibold text-accent">{row.v}</span>}
-                    {row.cells[i]?.t}
+                    {row.cells[i]?.ins ? <InstructedText verse={row.cells[i]!} mark={false} /> : row.cells[i]?.t}
                   </p>
                 ) : (
                   <SkeletonLine />
@@ -342,7 +342,7 @@ function NextChapterFlow({
                       {entries[i]?.status === "ok" ? (
                         <p lang={v.language} dir={v.dir} className="reader-text" style={{ color: readerInk(versionColor(settings, v), settings.textContrast) }}>
                           {i === 0 && <span className="mr-1 font-sans text-xs font-semibold text-accent">{row.v}</span>}
-                          {row.cells[i]?.t}
+                          {row.cells[i]?.ins ? <InstructedText verse={row.cells[i]!} mark={false} /> : row.cells[i]?.t}
                         </p>
                       ) : (
                         <SkeletonLine />
@@ -1165,9 +1165,13 @@ function Cell({ verse, version, chapter, box }: { verse: Verse | null; version: 
         )
       )}
       {/* Poems keep their line breaks (only literature texts have them). */}
-      <span data-text className="whitespace-pre-line">
-        <VerseWords t={verse.t} version={version.id} chapter={chapter} v={verse.v} />
-      </span>
+      {verse.ins ? (
+        <InstructedText verse={verse} />
+      ) : (
+        <span data-text className="whitespace-pre-line">
+          <VerseWords t={verse.t} version={version.id} chapter={chapter} v={verse.v} />
+        </span>
+      )}
     </VerseText>
   );
 }

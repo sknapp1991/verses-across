@@ -11,6 +11,8 @@ import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState
 import { removeItem, type StudyItem, type StudyKind } from "@/lib/study";
 import { toast } from "@/lib/ui-store";
 import { readerInk, useSettings } from "@/lib/settings";
+import type { Verse } from "@/lib/schema";
+import { versePieces } from "@/lib/verse-lines";
 import { ClockIcon, NoteIcon, StarIcon, TrashIcon } from "./icons";
 import { useTapGestures, type TapPoint } from "./use-gestures";
 
@@ -104,6 +106,27 @@ export function VerseBox({ v, label, size = "md", m }: { v: string; label: strin
       {fav && <StarIcon width={size === "sm" ? "0.95em" : 12} height={size === "sm" ? "0.95em" : 12} fill="currentColor" strokeWidth={1.5} className="shrink-0" />}
       {m?.later && <ClockIcon width={size === "sm" ? "0.95em" : 12} height={size === "sm" ? "0.95em" : 12} strokeWidth={2.4} className="shrink-0" />}
     </button>
+  );
+}
+
+/**
+ * A verse with printed instructions (`ins`, the prayer book): the words as usual, each instruction on its own line in
+ * small italic muted type, announced as an instruction. `mark={false}` for copies that aren't the text being read
+ * (the next chapter's preview).
+ */
+export function InstructedText({ verse, mark = true }: { verse: Verse; mark?: boolean }) {
+  return versePieces(verse).map((p, i) =>
+    p.ins ? (
+      <span key={i} className="my-1 block font-sans text-[0.78em] italic leading-snug text-muted">
+        <span className="sr-only select-none">Instruction: </span>
+        {p.text}
+      </span>
+    ) : (
+      // ([data-text] holds only the verse's words: word highlighting and word taps count over these pieces)
+      <span key={i} data-text={mark ? true : undefined} className="whitespace-pre-line">
+        {p.text}
+      </span>
+    ),
   );
 }
 

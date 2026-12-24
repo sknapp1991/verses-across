@@ -7,7 +7,8 @@
  *
  * One book ("weekday"), five chapters: Morning, Afternoon and Evening Services, Grace after Meals, Prayers before
  * Retiring to Rest at Night. A verse is a prayer or printed paragraph; the print's instructions stand as lines at the
- * head of the prayer they belong to; [bracketed] headings are traditional names supplied here. English only: the
+ * head of the prayer they belong to; [bracketed] headings are traditional names supplied here. Instructions are kept out of the
+ * verse's words, in `ins` (HEADING, BODY_INSTRUCTIONS); printed headings and titles stay in the words. English only: the
  * Hebrew on the facing pages has no usable OCR. Left out: footnotes (other than the prayers printed there), the readings
  * after the morning service (pp. 87-93), the Sabbath and festival services, the rest of the book. Pirke Aboth is on the
  * site already (Mishnah, Gorfinkle 1913).
@@ -1030,6 +1031,9 @@ const FIXES = String.raw`
 160.3|Purim Katan|Purim Katon
 186.1|Thou Lord|Thou, Lord
 186.4|your days and|your days, and
+62.1| Repeat the last verse.|\nRepeat the last verse.
+94.2|add:— God, faithful King!)|add:—)\nGod, faithful King!
+208.1|add:— God, faithful King!)|add:—)\nGod, faithful King!
 `;
 
 /**
@@ -1094,6 +1098,74 @@ const EVENING_NOTE = "[The Reader's repetition of the Amidah, with the Kedushah 
 
 /** Printed below the afternoon's list (p. 94). */
 const FRIDAYS = ["Afternoon Service for Fridays.", "As above, but omitting 4, 5, 7, 8."];
+
+/**
+ * Which lines are instructions (they go to the verse's `ins`, not its words). At the head of a verse (the rubric flags
+ * r / rn, and lines supplied here) every line is one except what HEADING names: the traditional names, printed titles,
+ * psalm headings and scripture references, the labels of alternatives
+ * (ALTERNATIVE_LABELS, "On Passover—"), words said on a condition ("God, faithful King!"), and the daily psalm's "This is the First Day…", which is said aloud.
+ * A line that sends the reader to a page is always an instruction.
+ */
+const PAGE_REF = /\bpp?\. ?\d/;
+const HEADING =
+  /^(\[(?!The Reader's)|PRAYER ON |ORDER OF |HYMN OF |Shorter Form of Grace\.|Meditation before |Mishnah[.,] |Boraitha |(1 Chron\.|Exod\.|Deut\.|Numbers|Leviticus|Nehemiah) |Psalm [clxvi]+\.|Psalm for the |This is the (holy )?\S+ (Day )?|\(Psalm [clxvi]+\.\)|A (Psalm|Prayer|Song)[ ;]|(For|To) the Chief Musician|God, faithful King!$)/;
+/** Instructions standing among a prayer's own lines, each exactly as it reads (every one must be found). */
+const BODY_INSTRUCTIONS = [
+  'On Weekdays continue "Let the glory," etc., p. 28.',
+  "The last verse is repeated.",
+  'On Sabbaths and Holydays continue here "The breath," etc., p. 125.',
+  "Congregation in an undertone.",
+  "During the Ten Days of Penitence conclude the Blessing thus:—",
+  "(On Fast Days Selichoth are inserted here.)",
+  "Congregation in an undertone—",
+  "Continue—",
+  '"Accept," p. 50, to "ancient years," p. 54.',
+  'On New Moon, the Intermediate Days of Passover and Tabernacles, and on the Feast of Dedication, say "Hallel," p. 219.',
+  'At the Conclusion Service on the Day of Atonement, "seal us" is substituted for "inscribe us" in this and the following sentences.',
+  "On New Moon, Psalm civ. is read, p. 176.",
+  FRIDAYS[1], // (FRIDAYS[0] is its title, and stays in the words)
+  "(To be said three times.)",
+  "Repeat the last verse.",
+];
+
+/**
+ * Labels that only say which of several alternatives follows (the day, the service, who is speaking). They stay in the
+ * words wherever they stand: without them read-aloud and copy run the alternatives together. Each must be found.
+ */
+const ALTERNATIVE_LABELS = [
+  "Men say:—",
+  "Women say:—",
+  "On Chanukah.",
+  "On Purim.",
+  "At the Morning and Additional Services, and also on Fast Days at the Afternoon Service, say:—",
+  "At the Afternoon and Evening Services say:—",
+  "On Sunday.",
+  "On Monday.",
+  "On Tuesday.",
+  "On Wednesday.",
+  "On Thursday.",
+  "On Sabbath:—",
+  "On New Moon:—",
+  "On Festivals:—",
+  "On New Year:—",
+  "On the Intermediate Days of Tabernacles:—",
+  "On Week-days:—",
+  "On Sabbaths, Festivals, and New Moons:—",
+];
+
+/** A verse's printed lines → its words and its instructions. `heads`: how many of the lines stand at its head. */
+function split(lines: string[], heads: number, found: Set<string>) {
+  const words: string[] = [];
+  const ins: NonNullable<Verse["ins"]> = [];
+  lines.forEach((l, i) => {
+    const body = i >= heads && BODY_INSTRUCTIONS.includes(l);
+    const label = ALTERNATIVE_LABELS.includes(l);
+    if (body || label) found.add(l);
+    if (body || (!label && i < heads && (PAGE_REF.test(l) || !HEADING.test(l)))) ins.push({ at: words.length, t: l });
+    else words.push(l);
+  });
+  return { t: words.join("\n"), ...(ins.length ? { ins } : {}) };
+}
 
 type Mark = { flag: string; after?: string; name?: string };
 type Block = { ids: string[]; rubric: boolean; text: string; name?: string };
@@ -1335,19 +1407,24 @@ async function main() {
   await resetVersion("siddur", "singer");
   let all = "";
   const bad: string[] = [];
+  const found = new Set<string>();
   for (const [i, [title, its, note]] of chapters.entries()) {
-    const verses: Verse[] = its.map((v, k) => ({ v: String(k + 1), t: tidy([...v.head, v.body].join("\n")) }));
+    // the printed lines, instructions and all: what the checks below read
+    const full = its.map((v) => tidy([...v.head, v.body].join("\n")));
+    const verses: Verse[] = its.map((v, k) => ({ v: String(k + 1), ...split(full[k].split("\n"), v.head.length ? v.head.join("\n").split("\n").length : 0, found) }));
     for (const v of verses)
       try {
-        check(`${title} ${v.v} (${its[+v.v - 1].ids[0]})`, v.t);
+        check(`${title} ${v.v} (${its[+v.v - 1].ids[0]})`, full[+v.v - 1]);
       } catch (e) {
         bad.push((e as Error).message);
       }
     await writeChapter("siddur", "singer", "weekday", i + 1, verses, note, title);
-    all += verses.map((v) => v.t).join("\n") + "\n";
+    all += full.join("\n") + "\n";
     console.log(`${title.padEnd(42)} ${String(verses.length).padStart(4)} verses ${String(verses.reduce((n, v) => n + v.t.split(/\s+/).length, 0)).padStart(6)} words`);
   }
   writeFileSync(rawPath("text.txt"), all);
+  const unused = [...BODY_INSTRUCTIONS, ...ALTERNATIVE_LABELS].filter((l) => !found.has(l));
+  if (unused.length) throw new Error(`instruction or label lines not found:\n${unused.join("\n")}`);
   if (bad.length) throw new Error(`${bad.length} verses fail the checks:\n${bad.join("\n")}`);
   const lost = missing(scans, all);
   writeFileSync(rawPath("missing.txt"), lost.join("\n") + "\n");

@@ -78,7 +78,7 @@ export function gutenbergBody(txt: string) {
   return s.replace(/\r\n/g, "\n");
 }
 
-export type Verse = { v: string; t: string; to?: string; n?: string };
+export type Verse = { v: string; t: string; to?: string; n?: string; ins?: { at: number; t: string }[] };
 
 /** Clear a version's output, then write chapters with writeChapter. */
 export async function resetVersion(work: string, version: string) {
