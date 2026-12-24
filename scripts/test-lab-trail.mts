@@ -90,22 +90,26 @@ check("phone: stays in the left lane (a little sway)", pp.points.every((p) => Ma
 check("phone: a point beside every card", pp.points.length, 2 + LAB_GROUPS.length + LAB_GROUPS.reduce((n, g) => n + g.hrefs.length, 0));
 check("no groups, no trail", labTrail([], lanes, 0, 100), null);
 
-/* ---------- the landing keeps what it had ---------- */
+/* ---------- the landing keeps what it had (v3, docs/study-lab-design-v3.md) ---------- */
+// (the v3 landing draws a short path beside each group's name instead of one measured trail; labTrail above is no
+// longer used by any page: kept and tested until the v3 landing is accepted, then removed with these checks)
 const landing = read("src/components/study-lab-landing.tsx");
+const css = read("src/app/globals.css");
 check("landing: the badges button and the shelf", landing.includes("<BadgesButton articles={articles}") && landing.includes("<LabBadgesShelf />"), true);
 check("landing: Continue from lab-last, Start here on a first visit", /readLabLast\(\)/.test(landing) && landing.includes('"Start here"') && landing.includes('"Continue where you left off"'), true);
-check("landing: every group a headed section on the trail", /LAB_GROUPS\.map\(\(g, gi\)/.test(landing) && /id=\{`lab-group-\$\{g\.id\}`\}/.test(landing), true);
-check("landing: the trail is decoration", /<svg ref=\{svg\} aria-hidden/.test(landing), true);
-check("landing: reduced motion walks it in at once", landing.includes("prefers-reduced-motion: reduce"), true);
+check("landing: every group a headed section", /LAB_GROUPS\.map\(\(g, gi\)/.test(landing) && /id=\{`lab-group-\$\{g\.id\}`\}/.test(landing) && /aria-labelledby=\{`lab-group-\$\{g\.id\}-name`\}/.test(landing), true);
+check("landing: the path is decoration", /<svg aria-hidden focusable="false" viewBox="0 0 200 20"/.test(landing), true);
+check("landing: the path walks in once, at once with reduced motion", /className="lab-walk /.test(landing) && /@media \(prefers-reduced-motion: reduce\) \{ \.lab-walk \{ animation: none; \} \}/.test(css), true);
 check("landing: paintings lazy, sized", /loading=\{eager \? "eager" : "lazy"\}/.test(landing) && /width=\{LAB_IMG_W\}/.test(landing), true);
 check("landing: no private address", /lab-2bv|private-lab/.test(landing), false);
 check("landing: never imports the graduating paintings", /lab-paintings-graduating/.test(landing), false);
 check("private lab index: the graduating paintings", /graduatingPainting\(p\.href\)/.test(read("src/components/private-lab-index.tsx")), true);
 check("landing: the HTML order is the order you see (no rtl)", /direction:rtl/.test(landing), false);
-check("landing: walk-in batched and skipped on one column", /footfallBatches\(/.test(landing) && /trail\.oneColumn/.test(landing), true);
 check("landing: jump links focus their section", /tabIndex=\{-1\}/.test(landing) && /\.focus\(\{ preventScroll: true \}\)/.test(landing), true);
-check("landing: the dusty edge keeps its own dashes (not walked)", /data-at=\{0\.9\} d=\{trail\.d\}[^\n]*strokeDasharray: "2 9"/.test(landing), true);
 check("landing: the trail colours are the trail's", /var\(--trail-earth\)/.test(landing), true);
+check("landing: the lamp ends the last group's path", /\{last && <Lamp \/>\}/.test(landing), true);
+check("landing: one wide grid on a computer (groups span their tools)", /xl:grid-cols-4/.test(landing) && /SPAN\[n\]/.test(landing), true);
+check("landing: Try this folds on a phone, never on the hero", /sm:hidden/.test(landing) && /<TryThis tool=\{tool\} open \/>/.test(landing), true);
 
 console.log(`${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

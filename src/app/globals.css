@@ -949,6 +949,11 @@ html[data-mode="simple"] .tp-few > * { grid-column: auto; }
 @keyframes trail-breathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.85; } }
 .trail-breathe { animation: trail-breathe 3.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .trail-breathe { animation: none; opacity: 0.6; } }
+/* Study lab v3 landing (study-lab-landing.tsx GroupHead): each group's stretch of path walks in once, left to right
+   (a clip-path reveal, Safari 13.1+), staggered by an inline animation-delay; drawn at once with reduced motion */
+@keyframes lab-walk { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.lab-walk { overflow: visible; animation: lab-walk 1.4s ease-in-out both; }
+@media (prefers-reduced-motion: reduce) { .lab-walk { animation: none; } }
 /* The trail and the panel pointing at each other (trail-highlight.tsx): a short fade; none with reduced motion */
 .trail-hl { transition: opacity 160ms ease; }
 .trail-hl-text { border-radius: 4px; transition: background-color 160ms ease, box-shadow 160ms ease; }
