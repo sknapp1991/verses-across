@@ -2373,6 +2373,35 @@ html:not(.dark) .th-wash-at ~ div::before { opacity: 0.8; }
 }
 /* ===== end Themes, round 4 ===== */
 
+/* ===== Themes, round 5 (my brother, hub d8512f88: "all the effects are left to right line drawing. lets flair up that
+   effect. sometimes from the right. sometimes center outward. maybe 1 extra other effect"; "dont have forgiveness
+   highlighted by default"; themes-list.tsx wordEffect, data-fx). Safari 15.6: transforms, shadows and masks only. ===== */
+/* the line under a word: from the left (round 4's), from the right, or from the centre out */
+.th-word[data-fx="right"]::after { transform-origin: right center; }
+.th-word[data-fx="centre"]::after { transform-origin: center; }
+/* ... or no line: the word lifts a little inside a soft ring of its group's colour, which grows in around it */
+.th-word[data-fx="ring"] { transition: color 0.2s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.th-word[data-fx="ring"]::after { display: none; }
+.th-word[data-fx="ring"]::before {
+  inset: -0.125rem -0.25rem; -webkit-mask-image: none; mask-image: none;
+  box-shadow: inset 0 0 0 1.5px var(--g, var(--accent)), 0 0 0.875rem var(--g-soft, var(--accent-soft));
+  transform: scale(0.86); transition: opacity 0.3s ease-out, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.th-word[data-fx="ring"]:hover, .th-word[data-fx="ring"]:focus-visible { transform: translateY(-2px); }
+.th-word[data-fx="ring"]:hover::before, .th-word[data-fx="ring"]:focus-visible::before { transform: scale(1); }
+@media (min-width: 768px) {
+  .th-word[data-fx="ring"][data-lit] { transform: translateY(-2px); }
+  .th-word[data-fx="ring"][data-lit]::before { transform: scale(1); }
+}
+/* the spotlight before a theme is chosen: a quiet prompt, dashed, the panel's colour faint behind it */
+.th-spot-empty { border: 1.5px dashed var(--line); background: radial-gradient(18rem 10rem at 0 0, var(--accent-soft), transparent 75%); }
+@media (prefers-reduced-motion: reduce) {
+  .th-word[data-fx="ring"], .th-word[data-fx="ring"]::before { transition: none; }
+  .th-word[data-fx="ring"]:hover, .th-word[data-fx="ring"]:focus-visible, .th-word[data-fx="ring"][data-lit] { transform: none; }
+  .th-word[data-fx="ring"]::before, .th-word[data-fx="ring"]:hover::before, .th-word[data-fx="ring"]:focus-visible::before, .th-word[data-fx="ring"][data-lit]::before { transform: none; }
+}
+/* ===== end Themes, round 5 ===== */
+
 /* ===== Home makeover (home-page.tsx; my brother, hub af30dc19: "give the home page a refresh/make over like the
    articles / study lab / theme page") ===== */
 /* the wash behind the top: Home's own four colours (gold, teal, violet, rose), each a slow radial fade, as the Study

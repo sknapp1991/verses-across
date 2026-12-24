@@ -17,7 +17,7 @@ import { readFileSync } from "node:fs";
 import { createElement, type ComponentType } from "react";
 import { renderToString } from "react-dom/server";
 import index from "../public/themes/index.json";
-import { ThemesIndex, ThemesList } from "../src/components/themes-list";
+import { ThemesIndex, ThemesList, WORD_EFFECTS, wordEffect } from "../src/components/themes-list";
 import { ThemeToolPage } from "../src/components/theme-view";
 import { loadThemeRefsStrict, type ThemeSummary } from "../src/lib/themes";
 import { loadThemeServer, relatedThemesServer, themeSeed } from "../src/lib/themes-server";
@@ -116,8 +116,9 @@ for (const g of groups) ok(html.includes(g.label), `index: group ${g.label}`);
 ok(html.includes("One theme, across traditions"), "index: the hero title");
 ok(html.includes("/lab-img/trees/more.webp"), "index: the painting");
 // (round 4: the finder is step 2 and sits above the browser, my brother: "the search box at the bottom")
-ok(/Start here[\s\S]*Forgiveness[\s\S]*Themes in a book or chapter[\s\S]*Browse by group/.test(html), "index: the three steps in order");
-ok(html.indexOf('id="in-a-chapter"') < html.indexOf('id="browse"'), "index: the finder comes before the browser");
+// (round 5, my brother: "Move from your reading/themes in a book and chapter to the bottom")
+ok(/Start here[\s\S]*Forgiveness[\s\S]*Browse by group[\s\S]*Themes in a book or chapter/.test(html), "index: the three steps in order");
+ok(html.indexOf('id="browse"') < html.indexOf('id="in-a-chapter"') && html.lastIndexOf("<section", html.indexOf('id="in-a-chapter"')) > html.lastIndexOf('id="browse"'), "index: the finder comes after the browser, at the foot");
 ok(html.includes('href="/themes/forgiveness"'), "index: step 1 opens Forgiveness");
 ok(html.includes('href="#browse"') && html.includes('id="browse"'), "index: step 2 goes to the browser");
 ok(html.includes('id="in-a-chapter"') && html.includes('id="th-find-input"'), "index: the chapter finder");
@@ -171,7 +172,9 @@ for (const [name, h] of [["index", html], ["Library index", libHtml]] as const) 
 }
 ok(!libHtml.includes('id="th-find-input"') && !libHtml.includes("Themes in a chapter"), "Library index: no chapter finder (it would link to the scriptures)");
 ok(!libHtml.includes("lab-img/trees/more.webp"), "Library index: no lampstand painting");
-ok(html.includes('id="th-spotlight"') && /id="th-spotlight"[\s\S]*?Forgiveness/.test(html), "index: the spotlight opens on Forgiveness (step 1)");
+// (round 5, my brother: "dont have forgiveness highlighted by default": the spotlight waits with a prompt)
+ok(/<div id="th-spotlight" aria-hidden="true" class="th-spot-empty[^"]*">[\s\S]*?Hover over a theme to see it here/.test(html), "index: the spotlight starts as a prompt");
+ok(!/data-lit/.test(html), "index: no word lit at first");
 ok(libHtml.includes("One theme, across the books") && lib.every((t) => libHtml.includes(`href="/themes/${t.id}"`)), "Library index: its own title, every theme");
 
 /* ---- a theme page ---- */
@@ -451,7 +454,7 @@ for (const side of ["scriptures", "library"] as const) {
   // 6. the pop: groups rise in turn, words of a chosen group too, the spotlight's drawing; all still with reduced motion
   ok(/@keyframes th-rise/.test(r4code) && /\.th-group \{ animation: th-rise/.test(r4code), "6: the groups rise in");
   ok((html.match(/class="th-group" style="--gi:\d+"/g) ?? []).length === groups.length, "6: each group's place for the stagger");
-  ok(html.includes('class="shrink-0 th-spot-mark"'), "6: the spotlight's large faint drawing");
+  ok(/<GroupMark id=\{groupSlug\(lit\.group\)\} size=\{120\} className="th-spot-mark" \/>/.test(listSrc), "6: the spotlight's large faint drawing (once a theme is chosen)");
   const still = /@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n\}/.exec(r4code)?.[1] ?? "";
   ok(/\.th-group, \.th-group-one \.th-word-in, \.th-spot-in \{ animation: none; \}/.test(still) && /\.th-word::before, \.th-word::after, \.th-row::after/.test(still), "6: reduced motion: no rising, fading or drawing in");
   ok(!/color-mix|:has\(/.test(r4code), "CSS round 4: no color-mix, no :has");
@@ -463,6 +466,30 @@ for (const side of ["scriptures", "library"] as const) {
   const page = decode(render(ThemeToolPage, { theme: love, heading: love.name, initial: themeSeed(full), related: [{ id: "forgiveness", name: "Forgiveness" }] }, "/themes/love"));
   ok(new RegExp(`<div aria-hidden="true" class="th-wash-at" data-thg="${groupTone(love.group)}"><span class="th-wash th-wash-one"></span></div><header`).test(page), "5: a theme page's wash in its group's colour");
   ok(!/id="related-themes-nav"[^>]*><span aria-hidden="true" class="mb-5 block h-px"/.test(page), "1: no rule over Related themes");
+}
+
+/* ---- round 5 (my brother, hub d8512f88 again) ---- */
+{
+  const css = readFileSync("src/app/globals.css", "utf8");
+  const r5 = css.slice(css.indexOf("/* ===== Themes, round 5"), css.indexOf("/* ===== end Themes, round 5 ===== */"));
+  const r5code = r5.replace(/\/\*[\s\S]*?\*\//g, "");
+  const listSrc = readFileSync("src/components/themes-list.tsx", "utf8");
+  // 4. each word its own hover, by its id (the same on the server and in the browser), all four in use, mixed
+  const fx = scr.map((t) => wordEffect(t.id));
+  for (const e of WORD_EFFECTS) ok(fx.filter((x) => x === e).length >= scr.length / 8, `5.4: the ${e} effect is used (${fx.filter((x) => x === e).length} of ${scr.length})`);
+  for (const g of groups) {
+    const inG = scr.filter((t) => groupSlug(t.group) === g.id).map((t) => wordEffect(t.id));
+    ok(new Set(inG).size >= Math.min(3, inG.length), `5.4: ${g.label}: its words mix their effects (${inG.join(",")})`);
+  }
+  ok(scr.every((t) => new RegExp(`<a data-fx="${wordEffect(t.id)}" class="th-word[^"]*" href="/themes/${t.id}"`).test(html)), "5.4: every cloud word carries its effect in the server HTML");
+  ok(/\[data-fx="right"\]::after \{ transform-origin: right center; \}/.test(r5code) && /\[data-fx="centre"\]::after \{ transform-origin: center; \}/.test(r5code), "5.4: lines from the right and from the centre");
+  ok(/\[data-fx="ring"\]::after \{ display: none; \}/.test(r5code) && /\[data-fx="ring"\]:hover, \.th-word\[data-fx="ring"\]:focus-visible \{ transform: translateY\(-2px\); \}/.test(r5code), "5.4: the fourth: a lift inside a ring");
+  const still = /@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n\}/.exec(r5code)?.[1] ?? "";
+  ok(/transition: none/.test(still) && /transform: none/.test(still), "5.4: reduced motion: no lift, no growing ring");
+  ok(!/color-mix|:has\(/.test(r5code), "CSS round 5: no color-mix, no :has");
+  // 3. the spotlight beside the cloud, its top on the rail's line, stuck below the bar
+  ok(/lg:grid-cols-\[14rem_minmax\(0,1fr\)_16rem\]/.test(listSrc) && /id="th-spotlight-col" className="[^"]*md:sticky md:top-\[var\(--tool-top,[^"]*md:max-h-\[var\(--tool-room,[^"]*md:self-start/.test(listSrc), "5.3: rail | cloud | spotlight in one grid; the spotlight sticks with the measured offsets");
+  ok(/<nav aria-label="Groups of themes"[\s\S]*?id="th-spotlight-col"/.test(html), "5.3: the spotlight follows the rail and the cloud in the page");
 }
 
 /* ---- Safari 15.6 and the color-mix rule, in this round's files ---- */

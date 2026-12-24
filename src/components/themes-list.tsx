@@ -47,8 +47,8 @@ export function ThemesIndex({ themes }: { themes: ThemeSummary[] }) {
   useReaderTab();
   const groups = themeGroups(themes);
   const first = themes.filter((t) => t.id === "forgiveness")[0] ?? themes[0];
-  // (round 4, my brother: "make the search box at the bottom easier": the finder is step 2 now, and sits above the
-  // browser, so it is one short scroll from the top instead of below every group)
+  // (round 5, my brother: "Move from your reading/themes in a book and chapter to the bottom": the browser first, the
+  // finder after it, and the Start steps in the same order; the step still jumps straight to the box)
   const finderStep: StartStep = {
     label: "Themes in a book or chapter",
     hint: "Type Proverbs, or John 15. Spelling needn’t be exact",
@@ -60,9 +60,9 @@ export function ThemesIndex({ themes }: { themes: ThemeSummary[] }) {
   };
   const steps: StartStep[] = [
     ...(first ? [{ label: first.name, hint: lib ? `One theme, ${first.books} books side by side` : `One theme, ${first.traditions} traditions side by side`, href: `/themes/${first.id}` }] : []),
+    { label: "Browse by group", hint: `${groups.length} groups, as a word cloud or a list`, href: "#browse" },
     // (the chapter finder is Verses Across's: on Library Across a chapter of a book has its themes at its end)
     ...(lib ? [] : [finderStep]),
-    { label: "Browse by group", hint: `${groups.length} groups, as a word cloud or a list`, href: "#browse" },
   ];
   return (
     <ToolShell
@@ -106,6 +106,14 @@ export function ThemesIndex({ themes }: { themes: ThemeSummary[] }) {
           Without it they hang off the bottom of the window, the document itself can scroll, and "Themes in a chapter"
           scrolled it, shifting the whole page up under the top bar: my brother's "glitch in site layout/clipping") */}
       <div className="relative space-y-14">
+      <FlowSection
+        id="browse"
+        kicker="Browse"
+        title="Every theme, by group"
+        lede={<p className="text-sm text-faint">Bigger words reach more {lib ? "books" : "traditions"}. Descriptions written with AI; passages found by meaning, not chosen by hand.</p>}
+      >
+        <ThemesBrowser themes={themes} />
+      </FlowSection>
       {!lib && (
       <FlowSection
         id="in-a-chapter"
@@ -116,17 +124,22 @@ export function ThemesIndex({ themes }: { themes: ThemeSummary[] }) {
         <ChapterFinder themes={themes} />
       </FlowSection>
       )}
-      <FlowSection
-        id="browse"
-        kicker="Browse"
-        title="Every theme, by group"
-        lede={<p className="text-sm text-faint">Bigger words reach more {lib ? "books" : "traditions"}. Descriptions written with AI; passages found by meaning, not chosen by hand.</p>}
-      >
-        <ThemesBrowser themes={themes} />
-      </FlowSection>
       </div>
     </ToolShell>
   );
+}
+
+/**
+ * How a word answers the pointer (round 5, my brother: "all the effects are left to right line drawing. lets flair up
+ * that effect. sometimes from the right. sometimes center outward. maybe 1 extra other effect"): a line drawn from the
+ * left, from the right or from the centre out, or the word lifting a little inside a soft ring of its colour. Chosen
+ * from the theme's id (the same on the server and in the browser), so neighbours mix. globals.css "Themes, round 5".
+ */
+export const WORD_EFFECTS = ["left", "right", "centre", "ring"] as const;
+export function wordEffect(id: string): (typeof WORD_EFFECTS)[number] {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 1000003;
+  return WORD_EFFECTS[h % WORD_EFFECTS.length];
 }
 
 /** The cloud's five sizes (phones a step smaller, so the cloud wraps compactly). */
@@ -211,9 +224,9 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
     return c;
   }, [themes]);
   const inView = group === ALL ? themes : themes.filter((t) => groupSlug(t.group) === group);
-  // the spotlight: the theme pointed at or focused, else Forgiveness (Start here's first step), else the group's biggest
-  const biggest = inView.slice().sort((x, y) => (sizes.get(y.id) ?? 0) - (sizes.get(x.id) ?? 0) || y.passages - x.passages)[0];
-  const lit = inView.filter((t) => t.id === spot)[0] ?? inView.filter((t) => t.id === "forgiveness")[0] ?? biggest;
+  // the spotlight: the theme pointed at or focused; nothing until then (round 5, my brother: "dont have forgiveness
+  // highlighted by default"), a quiet prompt in its place
+  const lit: ThemeSummary | undefined = inView.filter((t) => t.id === spot)[0];
   const groupLabel = groups.filter((g) => g.id === group)[0]?.label;
 
   // (i: its place in its group, for the words' staggered arrival: round 4's "pop", globals.css .th-word)
@@ -221,6 +234,7 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
     <li key={t.id} className="th-word-in inline" style={{ "--i": Math.min(i, 14) } as CSSProperties}>
       <Link
         href={`/themes/${t.id}`}
+        data-fx={wordEffect(t.id)}
         onMouseEnter={() => setSpot(t.id)}
         onFocus={() => setSpot(t.id)}
         data-lit={lit && lit.id === t.id ? "" : undefined}
@@ -293,8 +307,11 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
       )}
       {view !== "list" && (
         <div className={view === null ? "th-pre-cloud" : undefined}>
-        <div className="lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8">
-          <nav aria-label="Groups of themes" className="th-rail -mx-4 mb-4 px-4 lg:mx-0 lg:mb-0 lg:px-0">
+        {/* (round 5: the rail, the cloud and the spotlight side by side in one grid, so the spotlight's top lines up with
+            the rail's, and both stick below the bar as the page scrolls: my brother, "have it in the same top plane as
+            left nav bar. and have that also anchor when scrolling") */}
+        <div className="md:grid md:grid-cols-[minmax(0,1fr)_16rem] md:gap-x-8 lg:grid-cols-[14rem_minmax(0,1fr)_16rem] xl:grid-cols-[14rem_minmax(0,1fr)_20rem]">
+          <nav aria-label="Groups of themes" className="th-rail -mx-4 mb-4 px-4 md:col-span-2 lg:col-span-1 lg:mx-0 lg:mb-0 lg:px-0">
             <ul className="flex gap-2 overflow-x-auto pb-1 lg:sticky lg:top-[var(--tool-top,4.0625rem)] lg:flex-col lg:gap-0.5 lg:overflow-visible">
               {[{ id: ALL, label: "All" }, ...groups].map((g) => (
                 <li key={g.id} className="shrink-0 lg:shrink" data-thg={tones[g.id]}>
@@ -307,7 +324,7 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
               ))}
             </ul>
           </nav>
-          <div ref={top} tabIndex={-1} aria-labelledby={`${status}-h`} className="min-w-0 scroll-mt-24 outline-none md:grid md:grid-cols-[minmax(0,1fr)_16rem] md:gap-8 xl:grid-cols-[minmax(0,1fr)_20rem]">
+          <div ref={top} tabIndex={-1} aria-labelledby={`${status}-h`} className="min-w-0 scroll-mt-24 outline-none">
             <div className="min-w-0">
               <h3 id={`${status}-h`} className="sr-only">
                 {group === ALL ? `All ${themes.length} themes` : `${groupLabel}: ${inView.length} themes`}
@@ -340,26 +357,35 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
                 </div>
               )}
             </div>
-            {/* the spotlight: what hover or focus points at (a computer); a phone's tap opens the theme itself */}
-            {lit && (
-              <div className="hidden md:block">
-                <div id="th-spotlight" data-thg={tones[groupSlug(lit.group)]} className="sticky top-[var(--tool-top,4.0625rem)] overflow-hidden rounded-3xl bg-panel p-5">
-                  {/* (a new theme fades in: round 4's "pop"; still with reduced motion) */}
-                  <div key={lit.id} className="th-spot-in">
-                    {/* its group's drawing, large and faint in the corner (decoration) */}
-                    <GroupMark id={groupSlug(lit.group)} size={120} className="th-spot-mark" />
-                    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-faint">
-                      <GroupMark id={groupSlug(lit.group)} size={16} className="th-mark" />
-                      {lit.group}
-                    </p>
-                    <p className="mt-1 font-serif text-2xl font-semibold leading-tight text-ink">{lit.name}</p>
-                    <p className="mt-2 text-sm leading-relaxed">{lit.text}</p>
-                    <p className="mt-2 text-xs tabular-nums text-faint">{themeCounts(lit)}</p>
-                    <Link href={`/themes/${lit.id}`} tabIndex={-1} className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent hover:underline">
-                      Open {lit.name} <span aria-hidden>→</span>
-                    </Link>
-                  </div>
+            </div>
+          {/* the spotlight: what hover or focus points at (a computer), stuck below the bar beside the cloud; until then a
+              prompt. A phone's tap opens the theme itself. */}
+          <div id="th-spotlight-col" className="hidden md:sticky md:top-[var(--tool-top,4.0625rem)] md:block md:max-h-[var(--tool-room,calc(100vh-5.0625rem))] md:self-start md:overflow-y-auto">
+            {lit ? (
+              <div id="th-spotlight" data-thg={tones[groupSlug(lit.group)]} className="overflow-hidden rounded-3xl bg-panel p-5">
+                {/* (a new theme fades in: round 4's "pop"; still with reduced motion) */}
+                <div key={lit.id} className="th-spot-in">
+                  {/* its group's drawing, large and faint in the corner (decoration) */}
+                  <GroupMark id={groupSlug(lit.group)} size={120} className="th-spot-mark" />
+                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-faint">
+                    <GroupMark id={groupSlug(lit.group)} size={16} className="th-mark" />
+                    {lit.group}
+                  </p>
+                  <p className="mt-1 font-serif text-2xl font-semibold leading-tight text-ink">{lit.name}</p>
+                  <p className="mt-2 text-sm leading-relaxed">{lit.text}</p>
+                  <p className="mt-2 text-xs tabular-nums text-faint">{themeCounts(lit)}</p>
+                  <Link href={`/themes/${lit.id}`} tabIndex={-1} className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent hover:underline">
+                    Open {lit.name} <span aria-hidden>→</span>
+                  </Link>
                 </div>
+              </div>
+            ) : (
+              <div id="th-spotlight" aria-hidden="true" className="th-spot-empty rounded-3xl p-5">
+                <svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="text-accent">
+                  <path d="M5 3l5.5 15 2.2-6.3L19 9.5z" />
+                </svg>
+                <p className="mt-2 font-serif text-lg font-semibold leading-snug text-ink">Hover over a theme to see it here</p>
+                <p className="mt-1 text-sm leading-relaxed">Its question, how many traditions carry it, and a way in. (Or move to one with Tab.)</p>
               </div>
             )}
           </div>
@@ -523,6 +549,9 @@ export function ChapterFinder({ themes }: { themes: ThemeSummary[] }) {
     const c = readChapterParam(window.location.search);
     const b = c && finderBookFor(c.work, c.book, side);
     if (!c || !b) return;
+    // (the finder is at the foot of the page since round 5: go there now, whatever the browser's own #in-a-chapter jump
+    // made of a page still settling; the answer takes focus when it comes)
+    document.getElementById("in-a-chapter")?.scrollIntoView({ block: "start" });
     /* eslint-disable react-hooks/set-state-in-effect -- the address is only known in the browser */
     setQ(`${b.name.split(" · ")[0]} ${c.chapter}`);
     // (a chapter past the end of the book, ?ch=bible/jhn/9999: the book, with "no such chapter", as when typed)
