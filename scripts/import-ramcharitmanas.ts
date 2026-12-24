@@ -45,11 +45,17 @@ type Book = {
   /** PDF pages (from 0) of the scan. */
   from: number;
   to: number;
+  /** The Chhands are printed as prose (Books VI and VII): no "/ " line marks. */
+  prose?: boolean;
+  /** Compounds broken at a line end which the print gives no other chance to judge: the hyphen is kept. */
+  hyphens?: string[];
   /**
    * The print's own slips in numbering its heads (each checked on the page image), "pdf page head" → the number that
    * was due, or the printed one itself where the print simply jumps. The heads are kept as printed.
    */
   oddNumbers: Record<string, number>;
+  /** Books whose Chaupáis are unnumbered and whose Chhands are printed as prose. */
+  plainHeads?: boolean;
   /**
    * Other OCR readings of this book: data/raw/ramcharitmanas/scans/<id>.txt, each cut from the line `from` finds to
    * the line `to` finds (to the end of the file where it finds none). The OCR spells these heads in its own ways, so
@@ -80,6 +86,14 @@ const BOOKS: Record<string, Book> = {
     },
     witnesses: ["rmyanaoftuls00tulauoft", "ramayanaoftulsid0000unse", "in.ernet.dli.2015.125813", "in.ernet.dli.2015.103982"].map(bookOne),
   },
+  book2: {
+    id: "rcm2",
+    from: 257,
+    to: 443,
+    oddNumbers: {},
+    plainHeads: true,
+    witnesses: later(/^\s*(BOOK\s+(II|Il)\b|AYODHY\S{1,2}\s*$)/m, /^\s*(BOOK\s+(III|Ill)\b|THE\s+FOREST\.)/m),
+  },
   book3: {
     id: "rcm3",
     from: 446,
@@ -101,6 +115,35 @@ const BOOKS: Record<string, Book> = {
     // Chhand 1–2 follows Chhand 1, and then comes Chhand 8
     oddNumbers: { "534 Chhand 1–2": 1, "549 Chhand 8": 8 },
     witnesses: later(/^\s*(BOOK\s+V\b|THE\s+BEAUTIFUL)/m, /^\s*(BOOK\s+VI\b|LANK)/m),
+  },
+  book6: {
+    id: "rcm6",
+    hyphens: ["hundred-fold", "dust-storm", "Sanat-kumára"],
+    prose: true,
+    from: 552,
+    to: 643,
+    oddNumbers: {
+      // no Chhand 36
+      "635 Chhand Tomar 37": 37,
+    },
+    // (the fourth scan spells the head "LANXA"; it breaks off early in Book VII)
+    witnesses: later(/^\s*(BOOK\s+VI\b|LAN[KX])/m, /^\s*(BOOK\s+VII\b|THE\s+SEQUEL)/m),
+  },
+  book7: {
+    id: "rcm7",
+    hyphens: ["conch-shell", "maid-servants", "fire-flies"],
+    prose: true,
+    from: 646,
+    to: 743,
+    oddNumbers: {
+      // Sorathá 5 stands where 2 was due (3, 4 and 5 follow); no Sorathá 6
+      "692 Sorathá 5": 2,
+      "708 Sorathá 7": 7,
+      // the first Sloká so headed is 4; Chhand 12 comes after the unnumbered and Bhujanga metres have had their turns
+      "720 Sloká 4": 4,
+      "742 Chhand 12": 12,
+    },
+    witnesses: later(/^\s*(BOOK\s+VII\b|THE\s+SEQUEL)/m, /^\s*\[?\s*THE\s+END/m).filter((w) => w.id !== "in.ernet.dli.2015.131627"),
   },
 };
 
@@ -140,6 +183,8 @@ const HEAD_WORDS: [RegExp, string][] = [
   [/oh[áàaâd(]|^D[o0]/, "Dohá"],
   [/[o0](rath|arth)/i, "Sorathá"],
   [/hh?an[da]/i, "Chhand"],
+  // (Books VI and VII)
+  [/^S[l1I][o0ó]k/, "Sloká"],
   [/(au|at|ou|uu|ttp).{0,3}(p|rá)/i, "Chaupái"],
 ];
 
@@ -193,19 +238,20 @@ function basePages(name: string, B: Book): Page[] {
     const out = whole.map((l, i) => {
       const near = whole.slice(Math.max(0, i - 6), i + 7).map((w) => w.x);
       const indent = l.x - Math.min(...near);
-      const t = mend(l.t);
+      const t = B.plainHeads ? mend(l.t).replace(/\|/g, "I") : mend(l.t);
       if (indent > 180 && t.length < 30) {
         const m = /^([^\d]*?)[\s.'"]*(\d{1,3}(?:\s*[-—–]+\s*\d{1,3})?)(?!\d).{0,7}$/.exec(t);
         const kind = m && HEAD_WORDS.find(([re]) => re.test(m[1]))?.[1];
         if (m && kind) {
-          chhand = kind === "Chhand";
+          chhand = kind === "Chhand" && !B.plainHeads;
           return `# ${kind} ${m[2].replace(/\s*[-—–]+\s*/, "–")}`;
         }
+        if (B.plainHeads && /^Ch.{3,7}[.,;]$/.test(t)) return "# Chaupái";
         // (a short turned-over line of verse)
         if (chhand && !/\d/.test(t)) return t;
         return `# ? ${t}`;
       }
-      if (chhand) return `${l.x - edge(i) > 30 ? "" : "/ "}${t}`;
+      if (chhand && !B.prose) return `${l.x - edge(i) > 30 ? "" : "/ "}${t}`;
       return `${indent > 35 ? "¶ " : ""}${t}`;
     });
     pages.push({ page, t: out.join("\n") });
@@ -298,7 +344,7 @@ function applyRows(name: string, table: string, pages: Page[]) {
 /** A head of the print, its paragraphs, and the print's centred notes within it (before paragraph k). */
 type Block = { page: number; head: string; paras: string[]; notes: { k: number; t: string }[] };
 
-function blocks(name: string, pages: Page[], join: (a: string, b: string) => string): Block[] {
+function blocks(name: string, pages: Page[], join: (a: string, b: string) => string, prose = false): Block[] {
   const out: Block[] = [];
   // after a centred note the text starts a new paragraph
   let fresh = false;
@@ -316,13 +362,14 @@ function blocks(name: string, pages: Page[], join: (a: string, b: string) => str
           continue;
         }
         fresh = false;
-        if (!/^(Sanskrit Invocation|(Chaupái|Dohá|Chhand|Sorathá)( \d{1,3}(–\d{1,3})?)?)$/.test(head)) throw new Error(`${name} p${p.page}: unread head "${head}"`);
+        if (!/^(Sanskrit Invocation|(Chaupái|Dohá|Chhand|Sorathá|Sloká|Totaká|Chhand Tomar|Chhand Tomara|Chhand Bhujanga-prayát)( \d{1,3}(–\d{1,3})?)?)$/.test(head)) throw new Error(`${name} p${p.page}: unread head "${head}"`);
         out.push({ page: p.page, head, paras: [], notes: [] });
         continue;
       }
       const b = out.at(-1);
       if (!b) throw new Error(`${name} p${p.page}: text before the first head: ${line}`);
-      const verse = b.head.startsWith("Chhand");
+      // (where the Chhands are prose, they keep their paragraphs like any other text)
+      const verse = b.head.startsWith("Chhand") && !prose;
       const para = verse ? line.startsWith("/ ") : line.startsWith("¶ ");
       const text = line.replace(/^(¶ |\/ )/, "");
       const at = b.paras.length - 1;
@@ -346,11 +393,13 @@ function checkNumbers(name: string, B: Book, bs: Block[]) {
   const used = new Set<string>();
   for (const b of bs) {
     // a head the print leaves unnumbered counts as the one that was due
-    if (/^(Chaupái|Dohá|Chhand|Sorathá)$/.test(b.head)) {
-      last[b.head] = (last[b.head] ?? 0) + 1;
+    if (/^(Chaupái|Dohá|Chhand|Sorathá|Sloká|Totaká|Chhand Tomar|Chhand Tomara|Chhand Bhujanga-prayát)$/.test(b.head)) {
+      const kind = b.head.startsWith("Chhand") ? "Chhand" : b.head;
+      last[kind] = (last[kind] ?? 0) + 1;
       continue;
     }
-    const m = /^(\S+) (\d+)(?:–(\d+))?$/.exec(b.head);
+    // (Books VI and VII: a Chhand in another metre, "Chhand Tomar 37", takes its turn among the Chhands)
+    const m = /^(\S+) (\d+)(?:–(\d+))?$/.exec(b.head.replace(/^Chhand (Tomara?|Bhujanga-prayát)/, "Chhand"));
     if (!m) continue;
     const key = `${b.page} ${b.head}`;
     const due = (last[m[1]] ?? 0) + 1;
@@ -371,7 +420,7 @@ function checkNumbers(name: string, B: Book, bs: Block[]) {
 }
 
 /** Words the print sets with a grave accent (each seen on the page image). */
-const PRINTED_GRAVES = /Bràhmans|Ràma|Umà|Nàrad|Jámbavàn|Trijatà|Hanumàn|Sùrpa|Raghurài/g;
+const PRINTED_GRAVES = /Bràhmans|Ràma|Umà|Nàrad|Jámbavàn|Trijatà|Hanumàn|Sùrpa|Raghurài|Kàla|Jàmbaván|Lokpàls/g;
 
 /** The figures the print has in the text of the poem (checked on the page images). */
 const FIGURES = /(?<![\d,])(84|87,000|320|4,00,000|1,00,000|25,000|10,000|1631|9th)(?!\d|,\d)/g;
@@ -410,7 +459,11 @@ function quoteFaults(paras: { at: string; t: string }[]) {
       const where = `${at} …${q.slice(Math.max(0, i - 50), i + 30)}…`;
       const opens = /[\s([—\-"']/.test(before) && /[^\s,;:.!?)\]]/.test(after) && !(/["']/.test(before) && open.at(-1)?.c === c && !/\p{L}/u.test(after));
       if (opens) {
-        if (!q.slice(0, i).trim() && open.some((o) => o.c === c)) continue;
+        if (!q.slice(0, i).trim() && open.some((o) => o.c === c)) {
+          // passed over as a speech carried on: shown with what stands open, to be checked against the image
+          console.log(`quote passed over at ${where}${open.map((o) => `\n    open: ${o.c} from ${o.where}`).join("")}`);
+          continue;
+        }
         open.push({ c, where });
         continue;
       }
@@ -442,8 +495,8 @@ async function run(name: string, prep: boolean) {
   const joinWord = hyphenRule(all, B.witnesses.map(witnessText), await englishVocab());
   // a line-end hyphen is a real one before "like", or where the print more often has the hyphen in mid line
   const midLine = (w: string) => (all.match(new RegExp(`(?<![\\p{L}-])${w}(?![\\p{L}-])`, "gu")) ?? []).length;
-  const join: typeof joinWord = (a, b) => ((b === "like" && a.length > 2) || midLine(`${a}-${b}`) > midLine(a + b) ? `${a}-${b}` : joinWord(a, b));
-  const bs = blocks(name, pages, join);
+  const join: typeof joinWord = (a, b) => (B.hyphens?.includes(`${a}-${b}`) || (b === "like" && a.length > 2) || midLine(`${a}-${b}`) > midLine(a + b) ? `${a}-${b}` : joinWord(a, b));
+  const bs = blocks(name, pages, join, B.prose);
   checkNumbers(name, B, bs);
 
   type Chapter = { title: string; verses: Verse[] };

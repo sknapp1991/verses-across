@@ -1,0 +1,10 @@
+# Quotation marks the print itself leaves unpaired, each seen on the page image. "fault<TAB>why".
+" closes nothing at 50:1	pdf 683: no opening mark before "Hearken, Umá"
+' closes nothing at 51:1	pdf 684: the apostrophe of "Ráma' history", printed so
+" closes nothing at 62:2	pdf 690: a stray mark after "Raghu-bír's"
+" closes nothing at 125:1	pdf 741: closes "a mere puddle." Siva's speech, opened at 53:1 (pdf 685, "A blessing, Sati"); the check has by then paired that opening with another of the print's unmatched marks
+# Unpaired in print but not reported by the check (a later closing mark takes it); other mismatches are in book7.slips:
+#   pdf 697 (74:1): Bhusundi continued: "Hearken ... reopens the speech begun at 68:1 and has no closing mark of its own
+# Paragraphs that open with a mark while the same mark stands open, which the check passes over (chapter:verse; all
+# seen on the page image). Each is a new speaker inside or after a speech still open: 61:2 (within Siva's, open from
+# 53:1), 83:1 (68:1, 74:1), 104:3 (within the crow's answer, open from 94:1).

@@ -1,0 +1,14 @@
+# Quotation marks the print itself leaves unpaired, each seen on the page image. "fault<TAB>why".
+' closes nothing at 13:1	pdf 563-564: the speech opens with a double mark and "a storm of hail?' " closes with a single one
+" closes nothing at 24:1	pdf 568: no opening mark before "Your cleverness, monkey"
+" closes nothing at 40:1	pdf 579: the speech resumes "'and God has provided" with a single mark and closes double
+" closes nothing at 58:1	pdf 590: no opening mark before "Ráma, Ráma!"
+" closes nothing at 59:1	pdf 591: "'O Ráma, Ráma" opens single and closes double
+" closes nothing at 60:1	pdf 591: no opening mark before "Alas, my fate"
+# Unpaired in print but not reported by the check (a later closing mark takes them); other mismatches are in book6.slips:
+#   pdf 585: "Said one: "Where are Angad ... Dwivid? "Hanumán: the mark before Hanumán is shaped and set as an opening one
+#   pdf 608: crying 'turn, turn. is never closed
+#   pdf 608: crying, "Help, help, Angad ... will devour us all. is never closed
+# Paragraphs that open with a mark while the same mark stands open, which the check passes over (chapter:verse; all
+# seen on the page image). A speech carried on: 1:4, 103:2, 103:3. A new speaker, the mark left open before it being
+# one of the print's unpaired ones: 14:1 (13:1), 50:1 and 58:1 (40:1, 43:1), 83:1 (81:3, 82:1).
