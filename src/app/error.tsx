@@ -2,9 +2,12 @@
 /** Shown when a page crashes: try again, or report it with the error attached (one tap). */
 import { useEffect } from "react";
 import { openFeedback } from "@/lib/feedback";
+import { reloadIfNewBuild } from "@/lib/new-build";
 
 export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => console.error(error), [error]);
+  // A crash right after a deploy is usually the old page meeting the new build's code: reload once (lib/new-build.ts).
+  useEffect(() => void reloadIfNewBuild(), []);
   const report = () =>
     openFeedback({ topic: "bug", error: `${error.name}: ${error.message}${error.digest ? ` (digest ${error.digest})` : ""}\n${error.stack ?? ""}`.slice(0, 3000) });
   return (
