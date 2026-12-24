@@ -115,8 +115,8 @@ for (const t of scr) ok(html.includes(`href="/themes/${t.id}"`) && html.includes
 for (const g of groups) ok(html.includes(g.label), `index: group ${g.label}`);
 ok(html.includes("One theme, across traditions"), "index: the hero title");
 ok(html.includes("/lab-img/trees/more.webp"), "index: the painting");
-// (round 4: the finder is step 2 and sits above the browser, my brother: "the search box at the bottom")
-// (round 5, my brother: "Move from your reading/themes in a book and chapter to the bottom")
+// (round 5, my brother: "Move from your reading/themes in a book and chapter to the bottom": the browser is step 2 and
+// the finder step 3, at the foot; round 4 had put the finder above the browser)
 ok(/Start here[\s\S]*Forgiveness[\s\S]*Browse by group[\s\S]*Themes in a book or chapter/.test(html), "index: the three steps in order");
 ok(html.indexOf('id="browse"') < html.indexOf('id="in-a-chapter"') && html.lastIndexOf("<section", html.indexOf('id="in-a-chapter"')) > html.lastIndexOf('id="browse"'), "index: the finder comes after the browser, at the foot");
 ok(html.includes('href="/themes/forgiveness"'), "index: step 1 opens Forgiveness");

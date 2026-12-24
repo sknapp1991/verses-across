@@ -9,7 +9,6 @@
 // (Study lab v4 landing, docs/study-lab-design-v3.md section 4b; my brother, hub 2e7c22cb.)
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
-import { spawn } from "node:child_process";
 import path from "node:path";
 import os from "node:os";
 import { createElement } from "react";
@@ -19,6 +18,7 @@ import { Scanner } from "@tailwindcss/oxide";
 import { build } from "esbuild";
 // @ts-expect-error -- ws ships no types here; only its constructor, send, on and once are used
 import WebSocket from "ws";
+import { launchEdge } from "./lib/edge-cdp";
 
 const root = process.cwd();
 const args = process.argv.slice(2);
@@ -131,16 +131,10 @@ if (serveOnly) await new Promise(() => {});
 
 // 6. headless Edge over the DevTools protocol
 const EDGE = ["C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe"].find((p) => existsSync(p))!;
-const dbg = 9200 + Math.floor(Math.random() * 500);
-const edge = spawn(EDGE, ["--headless=new", "--disable-gpu", `--remote-debugging-port=${dbg}`, `--user-data-dir=${path.join(tmp, "edge")}`, "--no-first-run", "about:blank"], { stdio: "ignore" });
+// (Edge picks its own DevTools port, and only that Edge is spoken to: scripts/lib/edge-cdp.ts)
+const { edge, pageWs } = await launchEdge(EDGE, path.join(tmp, "edge"));
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-let ver: { webSocketDebuggerUrl: string } | null = null;
-for (let i = 0; i < 50 && !ver; i++) {
-  await sleep(200);
-  ver = await fetch(`http://127.0.0.1:${dbg}/json/version`).then((r) => r.json() as Promise<{ webSocketDebuggerUrl: string }>, () => null);
-}
-const tabs = (await (await fetch(`http://127.0.0.1:${dbg}/json/list`)).json()) as { type: string; webSocketDebuggerUrl: string }[];
-const ws = new WebSocket(tabs.filter((t) => t.type === "page")[0].webSocketDebuggerUrl, { perMessageDeflate: false });
+const ws = new WebSocket(pageWs, { perMessageDeflate: false });
 await new Promise((ok) => ws.once("open", ok));
 let id = 0;
 const waiting = new Map<number, (v: unknown) => void>();

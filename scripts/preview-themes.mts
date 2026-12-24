@@ -9,7 +9,6 @@
 // (Study lab v3, docs/study-lab-design-v3.md 5.7; my brother, hub d8512f88.)
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
-import { spawn } from "node:child_process";
 import path from "node:path";
 import os from "node:os";
 import { createElement, type ComponentType } from "react";
@@ -19,12 +18,14 @@ import { Scanner } from "@tailwindcss/oxide";
 import { build } from "esbuild";
 // @ts-expect-error -- ws ships no types here; only its constructor, send, on and once are used
 import WebSocket from "ws";
+import { launchEdge, SIGNIN_PAGE } from "./lib/edge-cdp";
 
 const root = process.cwd();
 const args = process.argv.slice(2);
 const serveOnly = args.includes("--serve");
 const r3Only = args.includes("--r3");
 const r4Only = args.includes("--r4");
+const r5Only = args.includes("--r5");
 const live = args.includes("--live");
 const outDir = args.filter((a) => !a.startsWith("--"))[0] ?? "docs/study-lab-v3-shots/after";
 // (VA_PREVIEW_TMP: a folder of its own, so two runs at once don't share one Edge profile)
@@ -167,22 +168,37 @@ if (serveOnly) await new Promise(() => {});
 
 // 6. headless Edge over the DevTools protocol
 const EDGE = ["C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe"].find((p) => existsSync(p))!;
-const dbg = 9200 + Math.floor(Math.random() * 500);
-const edge = spawn(EDGE, ["--headless=new", "--disable-gpu", `--remote-debugging-port=${dbg}`, `--user-data-dir=${path.join(tmp, "edge")}`, "--no-first-run", "about:blank"], { stdio: "ignore" });
+// (Edge picks its own DevTools port, and only that Edge is spoken to: scripts/lib/edge-cdp.ts)
+const { edge, pageWs } = await launchEdge(EDGE, path.join(tmp, "edge"));
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-let ver: { webSocketDebuggerUrl: string } | null = null;
-for (let i = 0; i < 50 && !ver; i++) {
-  await sleep(200);
-  ver = await fetch(`http://127.0.0.1:${dbg}/json/version`).then((r) => r.json() as Promise<{ webSocketDebuggerUrl: string }>, () => null);
-}
-const tabs = (await (await fetch(`http://127.0.0.1:${dbg}/json/list`)).json()) as { type: string; webSocketDebuggerUrl: string }[];
-const ws = new WebSocket(tabs.filter((t) => t.type === "page")[0].webSocketDebuggerUrl, { perMessageDeflate: false });
+const ws = new WebSocket(pageWs, { perMessageDeflate: false });
 await new Promise((ok) => ws.once("open", ok));
 let id = 0;
 const waiting = new Map<number, (v: unknown) => void>();
 const logs: string[] = [];
+type SeenTarget = { targetId: string; type: string; url: string; openerId?: string };
+const seenTargets = new Map<string, SeenTarget>();
+const closedTargets = new Set<string>();
+/** Close a sign-in page Edge opened (SIGNIN_PAGE only), bring this page back to the front, and log it in full. */
+function closeSignIn(t: SeenTarget) {
+  closedTargets.add(t.targetId);
+  ws.send(JSON.stringify({ id: 900000 + Math.floor(Math.random() * 99999), method: "Target.closeTarget", params: { targetId: t.targetId } }));
+  ws.send(JSON.stringify({ id: 900000 + Math.floor(Math.random() * 99999), method: "Page.bringToFront", params: {} }));
+  const opener = t.openerId ? seenTargets.get(t.openerId) : undefined;
+  const line = `closed a sign-in page Edge opened: ${t.url} | opener ${t.openerId ? `${t.openerId} ${opener ? `${opener.type} ${opener.url}` : "(not seen)"}` : "none"}`;
+  logs.push(line);
+  console.log(line);
+}
 ws.on("message", (m: unknown) => {
   const msg = JSON.parse(String(m)) as { id?: number; result?: unknown; error?: unknown; method?: string; params?: { exceptionDetails?: { exception?: { description?: string }; text?: string }; type?: string; args?: { value?: unknown; description?: string }[] } };
+  // (a sign-in page Edge opens of its own, any time: closed at once, and this page brought back to the front; its full
+  // address and its opener logged, so where they come from can be seen. Only this script's own Edge is connected:
+  // scripts/lib/edge-cdp.ts. Every page's address is kept, to name an opener.)
+  if (msg.method === "Target.targetCreated" || msg.method === "Target.targetInfoChanged") {
+    const ti = (msg.params as unknown as { targetInfo?: SeenTarget }).targetInfo;
+    if (ti) seenTargets.set(ti.targetId, ti);
+    if (ti && ti.type === "page" && SIGNIN_PAGE.test(ti.url) && !closedTargets.has(ti.targetId)) closeSignIn(ti);
+  }
   if (msg.method === "Runtime.exceptionThrown") logs.push(`exception: ${msg.params?.exceptionDetails?.exception?.description ?? msg.params?.exceptionDetails?.text}`.slice(0, 400));
   if (msg.method === "Runtime.consoleAPICalled" && (msg.params?.type === "error" || msg.params?.type === "warning")) logs.push(`console.${msg.params.type}: ${(msg.params.args ?? []).map((a) => a.value ?? a.description).join(" ")}`.slice(0, 400));
   if (msg.id && waiting.has(msg.id)) {
@@ -202,6 +218,7 @@ const evalJs = async <T,>(expr: string): Promise<T> => {
   return r.result.value;
 };
 await cdp("Page.enable");
+await cdp("Target.setDiscoverTargets", { discover: true });
 await cdp("Runtime.enable");
 
 type View = { name: string; w: number; h: number; phone: boolean };
@@ -211,6 +228,13 @@ const WIDE: View = { name: "wide", w: 1680, h: 1000, phone: false };
 /** Reduced motion, emulated with the colour scheme (both go through one setEmulatedMedia). */
 let stillMotion = false;
 async function open(v: View, url: string, settle = 1800) {
+  // (headless Edge now and then opens a sign-in page of its own, which takes the front: this page is then in the
+  // background, where animation frames stop, so smooth scrolls and the rail's measuring stall. Close any such page
+  // (SIGNIN_PAGE only, in this script's own Edge) and bring this one to the front first.)
+  const all = (await cdp<{ targetInfos: SeenTarget[] }>("Target.getTargets")).targetInfos ?? [];
+  for (const t of all) seenTargets.set(t.targetId, t);
+  for (const t of all.filter((x) => x.type === "page" && SIGNIN_PAGE.test(x.url) && !closedTargets.has(x.targetId))) closeSignIn(t);
+  await cdp("Page.bringToFront");
   // light or dark: with nothing saved the site follows prefers-color-scheme (theme-script.ts), so emulate it (as
   // scripts/preview-articles.mts does); the class toggle in the page alone is undone by the theme script
   const light = new URL(url).searchParams.get("__dark") === "0";
@@ -486,6 +510,10 @@ async function round3() {
     const pal = await evalJs<string>(`document.documentElement.getAttribute("data-palette") + " " + getComputedStyle(document.documentElement).getPropertyValue("--t-wine").trim()`);
     await evalJs(`[...document.querySelectorAll('nav[aria-label="Groups of themes"] button')].filter((b) => b.textContent.indexOf("Love and mercy") === 0)[0].click()`);
     await sleep(700);
+    // (round 5: the spotlight is a prompt until a theme is pointed at: point at one first)
+    const wb = await evalJs<{ x: number; y: number }>(`(() => { const a = document.querySelector(".th-group a.th-word"); const b = a.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })()`);
+    await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: wb.x, y: wb.y });
+    await sleep(500);
     r[`classic-${dark}`] = await evalJs<string>(`(() => { const on = document.querySelector('nav[aria-label="Groups of themes"] button[aria-pressed="true"]'); const sp = document.getElementById("th-spotlight"); const g = document.querySelector(".th-group"); return "palette " + ${JSON.stringify("")} + " | chosen bg " + getComputedStyle(on).backgroundColor + " | spotlight bg " + getComputedStyle(sp).backgroundColor + " | band " + getComputedStyle(g).backgroundImage.slice(0, 60); })()`);
     r[`classic-${dark}`] = pal + " | " + r[`classic-${dark}`];
     check(!/chosen bg rgba\(0, 0, 0, 0\)/.test(r[`classic-${dark}`] as string) && !/spotlight bg rgba\(0, 0, 0, 0\)/.test(r[`classic-${dark}`] as string), `classic: the chosen group and the spotlight keep a fill (${r[`classic-${dark}`]})`);
@@ -541,7 +569,7 @@ async function round4() {
     r[`wash-${v.name}`] = await evalJs<string>(`(() => { const w = document.querySelector(".th-wash"); const b = w.getBoundingClientRect(); const img = document.querySelector("header img"); return "wash " + Math.round(b.top) + "+" + Math.round(b.height) + " layers " + (getComputedStyle(w).backgroundImage.match(/radial-gradient/g) || []).length + "; img mask " + (getComputedStyle(img).webkitMaskImage || getComputedStyle(img).maskImage).slice(0, 24) + "; first child " + document.querySelector("main").firstElementChild.className.slice(0, 20); })()`);
     check(/layers [4-9]/.test(r[`wash-${v.name}`] as string) && /img mask linear-gradient/.test(r[`wash-${v.name}`] as string) && /first child sticky/.test(r[`wash-${v.name}`] as string), `${v.name}: the wash (${r[`wash-${v.name}`]})`);
     await shot(`themes-r4-top-${v.name}.png`, v);
-    // 3. the finder, near the top now
+    // 3. the finder (at the foot since round 5; scrolled to first)
     await toFinder();
     await sleep(300);
     await shot(`themes-r4-finder-${v.name}.png`, v);
@@ -677,6 +705,107 @@ async function round4() {
   console.log(fails.length ? `ROUND 4: ${fails.length} FAILED\n - ${fails.join("\n - ")}` : "ROUND 4: all checks pass");
   return fails.length;
 }
+/**
+ * Round 5 (my brother, hub d8512f88 again): the finder at the foot (and ?ch= still lands on it), nothing lit at first,
+ * the spotlight on the rail's top line and pinned while scrolling, and four hover effects. Shots:
+ * docs/study-lab-v3-shots/after/themes-r5-*.png. `--r5` runs only this.
+ */
+async function round5() {
+  const r: Record<string, unknown> = {};
+  const fails: string[] = [];
+  const check = (cond: unknown, what: string) => {
+    if (!cond) fails.push(what);
+  };
+  await cdp("Page.bringToFront");
+  // 1. the order: the browser, then the finder at the foot; Start here in the same order
+  await open(DESK, `${base}/themes?__mode=adv`);
+  r["hydration"] = await evalJs<string[]>("window.__E || ['no hydration']");
+  check((r["hydration"] as string[]).length === 0, "no hydration errors");
+  r["order"] = await evalJs<string>(`(() => { const y = (id) => Math.round(document.getElementById(id).getBoundingClientRect().top + ${SCROLLER}.scrollTop); const steps = [...document.querySelectorAll('nav[aria-label="Start here"] li')].map((li) => li.textContent.replace(/^[0-9]/, "").slice(0, 26)); return "browse " + y("browse") + ", finder " + y("in-a-chapter") + ", page " + ${SCROLLER}.scrollHeight + " | steps " + steps.join(" / "); })()`);
+  check(/^browse (\d+), finder (\d+)/.test(r["order"] as string) && Number(/browse (\d+)/.exec(r["order"] as string)![1]) < Number(/finder (\d+)/.exec(r["order"] as string)![1]), `the finder comes after the browser (${r["order"]})`);
+  check(/steps Forgiveness.* \/ Browse by group.* \/ Themes in a book/.test(r["order"] as string), `Start here in the page's order (${r["order"]})`);
+  await shot("themes-r5-order-desk.png", DESK, Math.min(await height(), 4200));
+  // 2. nothing lit at first: the spotlight is a prompt
+  await evalJs(`document.getElementById("browse").scrollIntoView({ block: "start" })`);
+  await sleep(400);
+  r["empty"] = await evalJs<string>(`(() => { const sp = document.getElementById("th-spotlight"); return document.querySelectorAll(".th-word[data-lit]").length + " lit; spotlight " + sp.className.split(" ")[0] + ": " + sp.textContent.slice(0, 40); })()`);
+  check(/^0 lit; spotlight th-spot-empty: Hover over a theme/.test(r["empty"] as string), `nothing lit at first (${r["empty"]})`);
+  await shot("themes-r5-browse-empty-desk.png", DESK);
+  // 3. the spotlight's top on the rail's top line; then, scrolled well down, both pinned below the bar, and a word far
+  // down the cloud shows in it
+  const tops = () => evalJs<{ rail: number; spot: number; bar: number; cloud: number }>(`(() => { const t = (e) => Math.round(e.getBoundingClientRect().top); return { rail: t(document.querySelector('nav[aria-label="Groups of themes"] ul')), spot: t(document.getElementById("th-spotlight")), bar: Math.round(document.querySelector("main").firstElementChild.getBoundingClientRect().bottom), cloud: t(document.querySelector(".th-group")) }; })()`);
+  const t0 = await tops();
+  r["tops-start"] = t0;
+  check(Math.abs(t0.rail - t0.spot) <= 2 && Math.abs(t0.cloud - t0.rail) <= 2, `the spotlight, the rail and the cloud start on one line (${JSON.stringify(t0)})`);
+  await evalJs(`${SCROLLER}.scrollTop += 900`);
+  await sleep(500);
+  const t1 = await tops();
+  r["tops-scrolled"] = t1;
+  check(Math.abs(t1.rail - t1.spot) <= 2 && t1.spot >= t1.bar && t1.spot - t1.bar <= 20, `scrolled: the rail and the spotlight pinned together below the bar (${JSON.stringify(t1)})`);
+  const far = await evalJs<{ x: number; y: number; name: string }>(`(() => { const words = [...document.querySelectorAll(".th-group a.th-word")].filter((a) => { const b = a.getBoundingClientRect(); return b.top > innerHeight * 0.55 && b.bottom < innerHeight - 10; }); const a = words[words.length - 1]; const b = a.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2, name: a.textContent }; })()`);
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: far.x, y: far.y });
+  await sleep(700);
+  r["pinned"] = await evalJs<string>(`(() => { const sp = document.getElementById("th-spotlight"); const b = sp.getBoundingClientRect(); return sp.querySelector(".th-spot-in p:nth-of-type(2)").textContent + " | in view " + (b.top >= 0 && b.bottom <= innerHeight); })()`);
+  check(r["pinned"] === `${far.name} | in view true`, `a word far down shows in the pinned spotlight (${r["pinned"]}; pointed at ${far.name})`);
+  await shot("themes-r5-pinned-desk.png", DESK);
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: 5, y: 5 });
+  // 4. the four hovers: one word of each, its line's origin (or its lift and ring)
+  await evalJs(`${SCROLLER}.scrollTop = 0`);
+  await evalJs(`document.getElementById("browse").scrollIntoView({ block: "start" })`);
+  await sleep(400);
+  for (const fx of ["left", "right", "centre", "ring"]) {
+    const box = await evalJs<{ x: number; y: number } | null>(`(() => { const a = [...document.querySelectorAll('.th-group a.th-word[data-fx="${fx}"]')].filter((x) => { const b = x.getBoundingClientRect(); return b.top > 120 && b.bottom < innerHeight - 20; })[0]; if (!a) return null; const b = a.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })()`);
+    if (!box) {
+      check(false, `hover ${fx}: no such word on screen`);
+      continue;
+    }
+    await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: box.x, y: box.y });
+    await sleep(800);
+    r[`hover-${fx}`] = await evalJs<string>(`(() => { const a = document.querySelector(".th-word:hover"); if (!a) return "none"; const af = getComputedStyle(a, "::after"); const bf = getComputedStyle(a, "::before"); return a.getAttribute("data-fx") + " " + a.textContent + " | line " + af.display + " " + af.transformOrigin + " " + af.transform + " | glow " + bf.opacity + " ring " + (bf.boxShadow.indexOf("inset") >= 0) + " | word " + getComputedStyle(a).transform; })()`);
+    const v = r[`hover-${fx}`] as string;
+    if (fx === "ring") check(/^ring .*line none .*glow 1 ring true \| word matrix\(1, 0, 0, 1, 0, -2\)/.test(v), `hover ring: lifts inside a ring (${v})`);
+    else check(new RegExp(`^${fx} .*line block (\\S+px) .*matrix\\(1, 0, 0, 1, 0, 0\\)`).test(v), `hover ${fx}: a line drawn in (${v})`);
+    if (fx === "left") check(/line block 0px /.test(v), `hover left: from the left (${v})`);
+    if (fx === "right" || fx === "centre") check(!/line block 0px /.test(v), `hover ${fx}: not from the left (${v})`);
+    await shot(`themes-r5-hover-${fx}-desk.png`, DESK);
+    await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: 5, y: 5 });
+    await sleep(300);
+  }
+  // reduced motion: the ring word doesn't lift
+  stillMotion = true;
+  await open(DESK, `${base}/themes?__mode=adv`, 800);
+  await evalJs(`document.getElementById("browse").scrollIntoView({ block: "start" })`);
+  const rb = await evalJs<{ x: number; y: number }>(`(() => { const a = [...document.querySelectorAll('.th-group a.th-word[data-fx="ring"]')].filter((x) => x.getBoundingClientRect().top > 120)[0]; const b = a.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })()`);
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: rb.x, y: rb.y });
+  await sleep(300);
+  r["still-ring"] = await evalJs<string>(`(() => { const a = document.querySelector(".th-word:hover"); return a ? getComputedStyle(a).transform + " " + getComputedStyle(a, "::before").transform : "none"; })()`);
+  check(/^none none$/.test(r["still-ring"] as string), `reduced motion: the ring word doesn't lift or grow (${r["still-ring"]})`);
+  stillMotion = false;
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: 5, y: 5 });
+  // 1b. ?ch= (the verse menu's "Themes in this chapter") still lands on the finder, now at the foot
+  await open(DESK, `${base}/themes?__mode=adv&ch=bible/jhn/3#in-a-chapter`, 2500);
+  await sleep(1500);
+  r["deep-link"] = await evalJs<string>(`(() => { const s = document.getElementById("in-a-chapter").getBoundingClientRect(); const o = document.getElementById("th-find-out"); const ob = o.getBoundingClientRect(); return "finder top " + Math.round(s.top) + " | answer " + Math.round(ob.top) + "-" + Math.round(ob.bottom) + " of " + innerHeight + " | " + o.textContent.replace(/[ \\n]+/g, " ").slice(0, 40) + " | focus " + (document.activeElement === o); })()`);
+  check(/answer (-?\d+)-(\d+) of (\d+) \| (John 3 is in|None of John 3)/.test(r["deep-link"] as string) && (() => { const m = /answer (-?\d+)-\d+ of (\d+)/.exec(r["deep-link"] as string)!; return Number(m[1]) >= 0 && Number(m[1]) < Number(m[2]); })(), `?ch= lands on the finder's answer (${r["deep-link"]})`);
+  await shot("themes-r5-deep-link-desk.png", DESK);
+  // phones: as before (no spotlight; the list first)
+  await open(PHONE, `${base}/themes?__mode=simple`);
+  r["phone"] = await evalJs<string>(`(() => { const c = document.getElementById("th-spotlight-col"); return "spotlight shown " + !!(c && c.offsetParent) + "; sideways " + (${SCROLLER}.scrollWidth - ${SCROLLER}.clientWidth) + "; hydration " + (window.__E || []).length; })()`);
+  check(r["phone"] === "spotlight shown false; sideways 0; hydration 0", `phone: as before (${r["phone"]})`);
+  await shot("themes-r5-order-phone.png", PHONE, Math.min(await height(), 5200));
+  r["logs"] = logs.splice(0);
+  r["fails"] = fails;
+  console.log(JSON.stringify(r, null, 2));
+  console.log(fails.length ? `ROUND 5: ${fails.length} FAILED\n - ${fails.join("\n - ")}` : "ROUND 5: all checks pass");
+  return fails.length;
+}
+if (r5Only) {
+  const bad = await round5();
+  ws.close();
+  edge.kill();
+  server.close();
+  process.exit(bad ? 1 : 0);
+}
 if (r4Only) {
   const bad = await round4();
   ws.close();
@@ -798,7 +927,7 @@ await shot("themes-light-desk.png", DESK);
 await open(DESK, `${base}/themes/${THEME}?__mode=adv&__dark=0`);
 await shot(`themes-${THEME}-light-desk.png`, DESK);
 console.log(JSON.stringify(report, null, 2));
-const r3bad = (await round3()) + (await round4());
+const r3bad = (await round3()) + (await round4()) + (await round5());
 ws.close();
 edge.kill();
 server.close();
