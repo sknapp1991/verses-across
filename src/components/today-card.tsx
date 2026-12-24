@@ -89,7 +89,7 @@ export function ModeSwitch() {
       </div>
     </div>
       {mode === "simple" && (
-        <button type="button" onClick={() => openTour()} className="min-h-9 text-sm text-accent underline-offset-2 hover:underline">
+        <button type="button" onClick={() => openTour()} className="min-h-11 text-sm text-accent underline-offset-2 hover:underline">
           Take a 30-second tour
         </button>
       )}
@@ -289,7 +289,7 @@ export function TodayCard({ last }: { last: BookRef | null }) {
         </span>
       </Link>
       {mounted && !resume && (
-        <button type="button" onClick={openLibraryList} className="-mt-1 min-h-9 px-1 text-sm text-muted underline-offset-2 hover:text-ink hover:underline">
+        <button type="button" onClick={openLibraryList} className="-mt-1 min-h-11 px-1 text-sm text-muted underline-offset-2 hover:text-ink hover:underline">
           or pick another
         </button>
       )}

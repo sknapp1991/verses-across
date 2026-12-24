@@ -255,7 +255,7 @@ export function SuggestionsTile({ className = "" }: { className?: string }) {
   return (
     <div className={`flex flex-col gap-2 rounded-2xl border border-line bg-panel p-4 shadow-sm ${className}`}>
       <span className="flex items-center gap-2 font-serif text-lg font-semibold text-ink">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent" aria-hidden>
+        <span className="hm-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-lg" aria-hidden>
           ✦
         </span>
         Suggestions
@@ -275,14 +275,14 @@ export function SuggestionsTile({ className = "" }: { className?: string }) {
                 type="button"
                 aria-pressed={answers[q.id] === v}
                 onClick={() => choose(q.id, v)}
-                className={`min-h-9 rounded-full border px-3 text-sm ${answers[q.id] === v ? "border-accent bg-accent-soft text-ink" : "border-line text-muted hover:border-faint hover:text-ink"}`}
+                className={`min-h-11 rounded-full border px-3 text-sm ${answers[q.id] === v ? "border-accent bg-accent-soft text-ink" : "border-line text-muted hover:border-faint hover:text-ink"}`}
               >
                 {label}
               </button>
             ))}
           </div>
           {step! > 0 && (
-            <button type="button" onClick={() => setStep(step! - 1)} className="text-xs text-faint underline underline-offset-2 hover:text-muted">
+            <button type="button" onClick={() => setStep(step! - 1)} className="min-h-11 text-xs text-faint underline underline-offset-2 hover:text-muted">
               Back
             </button>
           )}
@@ -302,19 +302,19 @@ export function SuggestionsTile({ className = "" }: { className?: string }) {
           </ul>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
             {result.theme && (
-              <Link href={`/themes/${result.theme[0]}`} className="font-medium text-accent hover:underline">
+              <Link href={`/themes/${result.theme[0]}`} className="inline-flex min-h-11 items-center font-medium text-accent hover:underline">
                 Theme: {result.theme[1]} →
               </Link>
             )}
             {!library && answers.want === "comfort" && (
-              <Link href="/hard-days" className="font-medium text-accent hover:underline">
+              <Link href="/hard-days" className="inline-flex min-h-11 items-center font-medium text-accent hover:underline">
                 For hard days →
               </Link>
             )}
-            <button type="button" onClick={() => setSeed((s) => s + 1)} className="text-muted underline underline-offset-2 hover:text-ink">
+            <button type="button" onClick={() => setSeed((s) => s + 1)} className="min-h-11 text-muted underline underline-offset-2 hover:text-ink">
               Show me others
             </button>
-            <button type="button" onClick={() => setStep(0)} className="text-muted underline underline-offset-2 hover:text-ink">
+            <button type="button" onClick={() => setStep(0)} className="min-h-11 text-muted underline underline-offset-2 hover:text-ink">
               Change my answers
             </button>
           </div>
@@ -325,7 +325,7 @@ export function SuggestionsTile({ className = "" }: { className?: string }) {
             {library ? "Not sure what to read? Answer 4 quick questions" : "Not sure where to start? Answer 4 quick questions"} and get a few picks that fit. Your
             answers stay on this device.
           </p>
-          <button type="button" onClick={() => setStep(0)} className="min-h-10 rounded-lg bg-accent px-4 text-sm font-medium text-accent-ink">
+          <button type="button" onClick={() => setStep(0)} className="min-h-11 rounded-lg bg-accent px-4 text-sm font-medium text-accent-ink">
             Start
           </button>
         </div>

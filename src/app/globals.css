@@ -2202,3 +2202,55 @@ a.al-depth:hover .al-depth-min { color: var(--accent-text); }
   .lab-rail { background: linear-gradient(var(--line), var(--line)) 7px 0.75rem / 1px calc(100% - 1.5rem) no-repeat local; scrollbar-width: thin; }
 }
 /* ===== end Themes, round 3 ===== */
+
+/* ===== Home makeover (home-page.tsx; my brother, hub af30dc19: "give the home page a refresh/make over like the
+   articles / study lab / theme page") ===== */
+/* the wash behind the top: Home's own four colours (gold, teal, violet, rose), each a slow radial fade, as the Study
+   lab's .lab-wash and Articles' .al-wash */
+.hm-wash {
+  background:
+    radial-gradient(38rem 22rem at 82% 6%, rgba(224, 165, 72, 0.14), transparent 70%),
+    radial-gradient(30rem 20rem at 100% 40%, rgba(224, 122, 107, 0.10), transparent 70%),
+    radial-gradient(34rem 22rem at 46% 26%, rgba(79, 163, 154, 0.10), transparent 70%),
+    radial-gradient(30rem 20rem at 6% 14%, rgba(180, 138, 214, 0.11), transparent 70%);
+}
+html:not(.dark) .hm-wash { opacity: 0.8; }
+/* and on down the page, softer, drifting from side to side over the whole height */
+.hm-trail {
+  background:
+    radial-gradient(40rem 26rem at 10% 24%, rgba(79, 163, 154, 0.08), transparent 70%),
+    radial-gradient(42rem 28rem at 90% 42%, rgba(224, 165, 72, 0.08), transparent 70%),
+    radial-gradient(40rem 26rem at 14% 64%, rgba(180, 138, 214, 0.08), transparent 70%),
+    radial-gradient(42rem 28rem at 86% 84%, rgba(224, 122, 107, 0.07), transparent 70%),
+    radial-gradient(40rem 26rem at 30% 100%, rgba(79, 163, 154, 0.07), transparent 70%);
+}
+html:not(.dark) .hm-trail { opacity: 0.8; }
+/* the first screen: one column; from 1280px the name on the left and Today on the right, top-aligned */
+@media (min-width: 1280px) {
+  .hm-top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+  /* (the mode switch under the name, at its left: today-card.tsx sets it to the right from 640px) */
+  .hm-mode > div { align-items: flex-start; }
+}
+/* the Today card: a fine gold line along its top (the card itself is today-card.tsx's) */
+.hm-today #home-today { box-shadow: inset 0 3px 0 #e0a548, 0 1px 2px rgba(0, 0, 0, 0.06); }
+/* a section's dot and fine rule in its colour (--g, set on the section) */
+.hm-dot { background: var(--g, var(--accent)); box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px var(--g, var(--accent)); }
+.hm-rule { background: linear-gradient(to right, var(--g, var(--accent)), transparent); }
+/* the section's icons: its colour on a soft wash of it (no color-mix, for Safari 15) */
+.hm-icon { color: var(--g, var(--accent)); background: var(--raised); box-shadow: inset 0 0 0 1px var(--g, var(--accent)); }
+/* tiles and rows: a stripe in the section's colour; on hover a fine ring in it too */
+.hm-tile { box-shadow: inset 3px 0 0 var(--g, var(--accent)), 0 1px 2px rgba(0, 0, 0, 0.06); border: 0; }
+.hm-tile:hover { box-shadow: inset 3px 0 0 var(--g, var(--accent)), inset 0 0 0 1px var(--g, var(--accent)), 0 6px 18px rgba(0, 0, 0, 0.12); }
+.hm-row { box-shadow: inset 3px 0 0 var(--g, var(--accent)); }
+.hm-row:hover, .hm-row:focus-visible { box-shadow: inset 3px 0 0 var(--g, var(--accent)), inset 0 0 0 1px var(--g, var(--accent)); }
+.hm-sister { box-shadow: inset 0 0 0 1px var(--line); }
+/* a Go deeper card's painting: a line in its own colour along its foot */
+.hm-deep-art::after { content: ""; position: absolute; inset: auto 0 0 0; height: 3px; background: var(--g); }
+/* Simple mode has no groups tile (.adv-only): Suggestions takes its place, beside What to read next from 640px and
+   across the last two columns from 1280px, so the row has no hole (CSS, so it is right from the first paint) */
+@media (min-width: 640px) { html[data-mode="simple"] .hm-suggest { grid-column: span 1 / span 1; } }
+@media (min-width: 1280px) { html[data-mode="simple"] .hm-suggest { grid-column: span 2 / span 2; } }
+@media (prefers-reduced-motion: reduce) {
+  .hm-tile, .hm-row { transition: none; }
+}
+/* ===== end Home makeover ===== */

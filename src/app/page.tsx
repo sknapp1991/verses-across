@@ -42,7 +42,8 @@ const LINKS: { href: string; title: string; text: string }[] = library
       { href: "/themes", title: "Themes", text: "Big themes across the scriptures, with the passages that speak to them." },
       { href: "/bible-history", title: "How the Bible came to be", text: "How the books were written, chosen and argued over." },
       { href: "/differences", title: "Why Bibles differ", text: "Where the King James and modern translations part ways, verse by verse, and why." },
-      { href: "/articles", title: "Articles", text: "Articles, research and insights on the scriptures." },
+      { href: "/articles", title: "Articles", text: "Essays and research on the scriptures, with new ones often." },
+      { href: "/study-lab", title: "Study lab", text: "Maps, word journeys, echoes and short guided courses." },
       { href: "/about", title: `About ${SITE_NAME}`, text: "Who made it, where the texts come from, and how your privacy is kept." },
     ];
 
@@ -59,15 +60,15 @@ export default function Root() {
         <div className="flex min-h-0 flex-1">
           <div className="hidden w-72 shrink-0 border-r border-line bg-panel desk:block lg:w-80" />
           <main className="min-w-0 flex-1 overflow-y-auto bg-paper">
-            <div className="mx-auto max-w-3xl px-4 py-6 md:px-8 md:py-10">
+            <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 md:px-8 md:pt-10">
               {/* One heading that says what the site is (the app's Home has the same two lines: home-page.tsx) */}
-              <h1 className="font-serif text-3xl font-semibold text-ink">
+              <h1 className="min-w-0 font-serif text-4xl font-semibold leading-tight text-ink md:text-5xl">
                 {SITE_NAME}
                 <span className="sr-only">: </span>
-                <span className="mt-1 block font-sans text-base font-normal text-muted">{homeLine(library, false)}</span>
+                <span className="mt-1.5 block font-sans text-base font-normal leading-snug text-muted md:text-lg">{homeLine(library, false)}</span>
               </h1>
               {/* (the app's Home replaces everything below once JavaScript runs: .root-links keeps its room, hidden) */}
-              <div className="root-links">
+              <div className="root-links max-w-3xl">
                 <p className="mt-4 max-w-prose text-sm leading-relaxed text-muted">
                   {library
                     ? `${BOOKS} classic books on ${TRADITIONS.length} shelves, free to read with read-aloud, word help and notes. No ads, no sign-up.`

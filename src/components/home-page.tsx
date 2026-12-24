@@ -4,13 +4,24 @@
  * top (Dec 1, Simple mode refinement): the Simple | Advanced switch, Simple mode's one-time note and the Today card
  * (today-card.tsx: verse of the day with its date, Continue reading, today's plan step, this week's dots in Simple),
  * and in Simple mode, for a reader in a family group, a small group card.
- * Then a grid of tiles, 2 across (1 on a phone). The logo at top left opens it. Tiles: what to study / read next, Suggestions (a short
- * questionnaire, home-suggestions.tsx), the tour, Themes, About, Send feedback, and last a quiet card for the
- * sister site. Ticket 72cd7cf4 (the brother's idea, Skylar approved, Nov 12): kept simple to
- * build on later.
+ * The logo at top left opens it. Ticket 72cd7cf4 (my brother's idea, the owner approved, Nov 12).
+ *
+ * The makeover (my brother, hub af30dc19: "give the home page a refresh/make over like the articles / study lab / theme
+ * page? optimize for desktop and mobile"), in the Study lab's and Articles' family with its own colours:
+ * - a soft colour wash behind the top that carries on, softer, down the page (.hm-wash, .hm-trail in globals.css);
+ * - the first screen: the name and one plain line, then the Today card (Continue reading or Start reading, the verse of
+ *   the day); from 1280px side by side, the name on the left and Today on the right;
+ * - sections with coloured heads (a dot, the name, a fine rule in its colour): Explore (every palette but Classic: globals.css .trad-explore),
+ *   Your reading (what to read next, study groups, Suggestions), Go deeper, and More;
+ * - "Go deeper": Articles, the Study lab and Themes as three painted cards (my brother agreed: one strip "instead of
+ *   separate scattered links"; it replaced the Themes and Articles tiles), a row each on a phone;
+ * - More: the directory, the Bible's history, why Bibles differ, the tour, About and Send feedback as short rows (a
+ *   grid on a desktop), then the sister site's quiet card.
+ * Nothing that was here went away (scripts/preview-home.mts checks every way in); on a phone the page is shorter.
+ * Library Across has no Articles or Study lab: its Themes stays a row in More, and no Go deeper strip shows.
  */
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { FROM_HOME, HOME_RETURN } from "./page-chrome";
 import { DEFAULT_VERSIONS, catalog, chapterTitle, findBook, readHref, serverReadHref, type BookRef } from "@/lib/catalog";
 import { lastRead } from "@/lib/last-read";
@@ -19,7 +30,7 @@ import { OTHER_NAME, OTHER_ORIGIN, SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { openFeedback } from "@/lib/feedback";
 import { openPanel } from "@/lib/ui-store";
 import { openTour } from "./tour";
-import { BookIcon, CalendarIcon, CloseIcon, ColumnsIcon, LibraryIcon, NoteIcon, MailIcon, RocketIcon, SparkIcon, StarIcon, UsersIcon } from "./icons";
+import { BookIcon, CalendarIcon, CloseIcon, ColumnsIcon, LibraryIcon, MailIcon, RocketIcon, SparkIcon, StarIcon, UsersIcon } from "./icons";
 import { readToday, useGroups, useLastGroupView, type MyGroup } from "@/lib/groups";
 import { useMode } from "@/lib/mode";
 import { ModeSwitch, SimpleHeadsUp, TodayCard } from "./today-card";
@@ -46,14 +57,15 @@ function bookOf(work: string) {
 type Similar = Record<string, [string, number][]>;
 const STARTERS = ["lit-pride-and-prejudice", "lit-frankenstein", "lit-adventures-of-sherlock-holmes"];
 
+// (.hm-tile in globals.css, "Home makeover": a fine stripe in its section's colour, --g, set on the section)
 const tileCls =
-  "group flex min-h-28 w-full flex-col gap-1.5 rounded-2xl border border-line bg-panel p-4 text-left shadow-sm transition-colors hover:border-accent focus-visible:border-accent";
+  "hm-tile group flex min-h-28 w-full flex-col gap-1.5 rounded-2xl bg-panel p-4 text-left shadow-sm outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none";
 
 function Tile({ icon, title, children, href, onClick, newTab }: { icon: ReactNode; title: string; children: ReactNode; href?: string; onClick?: () => void; newTab?: boolean }) {
   const inner = (
     <>
       <span className="flex items-center gap-2 font-serif text-lg font-semibold text-ink">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">{icon}</span>
+        <span className="hm-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-lg">{icon}</span>
         {title}
         {newTab && <span className="text-sm text-faint">↗</span>}
       </span>
@@ -88,16 +100,11 @@ function GroupsTile() {
     );
   return (
     <div className={tileCls}>
-      <span className="flex items-center gap-2 font-serif text-lg font-semibold text-ink">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
-          <UsersIcon width={18} height={18} />
-        </span>
-        Study groups
-      </span>
+      <TileHead icon={<UsersIcon width={18} height={18} />} title="Study groups" />
       <ul className="space-y-1">
         {groups.slice(0, 4).map((g) => (
           <li key={g.code}>
-            <button type="button" onClick={() => openGroupChat(g.code)} className="flex min-h-9 w-full items-center gap-2 text-left text-sm font-medium text-accent hover:underline">
+            <button type="button" onClick={() => openGroupChat(g.code)} className="flex min-h-11 w-full items-center gap-2 text-left text-sm font-medium text-accent hover:underline">
               <span className="min-w-0 truncate">{g.name}</span>
               <span className="shrink-0">· chat →</span>
               {(unread[g.code] ?? 0) > 0 && (
@@ -107,7 +114,7 @@ function GroupsTile() {
           </li>
         ))}
       </ul>
-      <button type="button" onClick={() => openPanel("groups")} className="self-start text-left text-sm text-muted hover:text-ink hover:underline">
+      <button type="button" onClick={() => openPanel("groups")} className="min-h-11 self-start text-left text-sm text-muted hover:text-ink hover:underline">
         {groups.length > 4 ? `All ${groups.length} groups, or start a new one →` : "Start or join another group →"}
       </button>
     </div>
@@ -132,7 +139,7 @@ function SimpleGroupCard() {
           <GroupRow key={g.code} g={g} />
         ))}
       </ul>
-      <button type="button" onClick={openJoinWithCode} className="mt-1 min-h-9 px-1 text-left text-xs text-muted hover:text-ink hover:underline">
+      <button type="button" onClick={openJoinWithCode} className="mt-1 min-h-11 px-1 text-left text-xs text-muted hover:text-ink hover:underline">
         Have a code for another group?
       </button>
     </section>
@@ -187,7 +194,7 @@ function SisterCard() {
     sisterListeners.forEach((f) => f());
   };
   return (
-    <div className="relative flex items-start gap-3 rounded-2xl border border-line bg-raised p-3 pr-11 text-sm text-muted sm:col-span-2">
+    <li className="hm-sister relative flex items-start gap-3 rounded-2xl bg-raised p-3 pr-12 text-sm text-muted sm:col-span-2 xl:col-span-3">
       <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
         <LibraryIcon width={16} height={16} />
       </span>
@@ -200,18 +207,18 @@ function SisterCard() {
         onClick={hide}
         aria-label={`Hide the ${OTHER_NAME} card`}
         title="Hide"
-        className="absolute right-1.5 top-1.5 flex h-8 w-8 items-center justify-center rounded-lg text-faint hover:bg-panel hover:text-ink"
+        className="absolute right-0.5 top-0.5 flex h-11 w-11 items-center justify-center rounded-lg text-faint hover:bg-panel hover:text-ink"
       >
         <CloseIcon width={14} height={14} />
       </button>
-    </div>
+    </li>
   );
 }
 
 /**
  * Explore (Dec 1, with the colour palettes): four traditions as tiles in their own colour with their two-letter tag
- * (palette.ts TRADITIONS). Shown with the Warm and Calm palettes only (globals.css .trad-explore), so Classic's Home is
- * as it was. Each opens the tradition's first book at chapter 1.
+ * (palette.ts TRADITIONS). Shown with every palette but Classic (globals.css .trad-explore), so Classic's Home is as it
+ * was. Each opens the tradition's first book at chapter 1.
  */
 type ExploreTile = { trad: string; name: string; sub: string; ref: BookRef };
 const EXPLORE: ExploreTile[] = [
@@ -238,11 +245,9 @@ function ExploreRow() {
   const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
   const href = (ref: BookRef) => (mounted ? readHref(ref, getSettings().versions[ref.work] ?? DEFAULT_VERSIONS[ref.work]) : serverReadHref(ref, DEFAULT_VERSIONS[ref.work]));
   return (
-    <section aria-labelledby="home-explore" className="trad-explore mt-6">
-      <h2 id="home-explore" className="px-1 text-xs font-semibold uppercase tracking-wide text-faint">
-        Explore
-      </h2>
-      <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <section aria-labelledby="home-explore" className="trad-explore mt-8 md:mt-10" style={tone(TONES.explore)}>
+      <SectionHead id="home-explore" title="Explore" note="A tradition's first book, at chapter 1." />
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {tiles.map((t) => (
           <Link
             key={t.trad}
@@ -324,116 +329,245 @@ export function HomePage() {
   const nextChapter = last && lastEntry?.chapters && last.chapter < lastEntry.chapters ? { ...last, chapter: last.chapter + 1 } : null;
 
   return (
-    <div ref={scroller} onClickCapture={noteTile} className="absolute inset-0 overflow-y-auto overscroll-contain bg-paper">
-      <div className="mx-auto max-w-3xl px-4 py-6 md:px-8 md:py-10">
-        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
-          <div className="min-w-0">
-            {/* (one heading with its line under it, as the server's plain Home: src/app/page.tsx) */}
-            <h1 className="font-serif text-3xl font-semibold text-ink">
-              {SITE_NAME}
-              <span className="sr-only">: </span>
-              <span className="mt-1 block font-sans text-base font-normal text-muted">{homeLine(library, simple)}</span>
-            </h1>
-          </div>
-          <ModeSwitch />
-        </div>
-        {/* flex + order: on a phone the folded scriptures line comes after Today (verse of the day, Start reading); from md up it stays first, as before */}
-        <div className="mt-5 flex flex-col">
-          {note === "scriptures" && (
-            <div className="order-3 mt-3 md:order-1 md:mt-0">
-              <ScripturesCard />
-            </div>
-          )}
-          <SimpleHeadsUp blocked={note !== "headsup"} />
-          {/* Continue reading lives here now (with the verse of the day and today's plan) */}
-          <div className="order-2">
-            <TodayCard last={last && lastEntry ? last : null} />
-          </div>
-          {simple && (
-            <div className="order-4 mt-3">
-              <SimpleGroupCard />
-            </div>
-          )}
-        </div>
-        {!library && <ExploreRow />}
-        {/* dense: a single tile moves up into a hole left before a wide one, so no gaps show (hub 64e1ba05) */}
-        <div className="mt-6 grid grid-flow-row-dense grid-cols-1 gap-3 sm:grid-cols-2">
-          {library ? (
-            <div className={tileCls}>
-              <span className="flex items-center gap-2 font-serif text-lg font-semibold text-ink">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
-                  <CalendarIcon width={18} height={18} />
-                </span>
-                What to read next
-              </span>
-              <span className="text-sm text-muted">{last && lastEntry ? `Books like ${lastEntry.name.split(" · ")[0]}:` : "A few favourites to start with:"}</span>
-              <ul className="space-y-0.5 text-sm">
-                {next.map((b) => (
-                  <li key={b.work}>
-                    <Link href={readHref({ work: b.work, book: b.book, chapter: 1 }, DEFAULT_VERSIONS[b.work])} className="font-medium text-accent hover:underline">
-                      {b.name.split(" · ")[0]}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : (
-            <div className={tileCls}>
-              <span className="flex items-center gap-2 font-serif text-lg font-semibold text-ink">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
-                  <CalendarIcon width={18} height={18} />
-                </span>
-                {simple ? "What to read next" : "What to study next"}
-              </span>
-              {nextChapter && lastEntry && (
-                <Link href={readHref(nextChapter, versions(nextChapter))} className="text-sm font-medium text-accent hover:underline">
-                  Next up: {chapterTitle(lastEntry, nextChapter.chapter)} →
-                </Link>
+    <div ref={scroller} onClickCapture={noteTile} className="absolute inset-0 overflow-y-auto overflow-x-hidden overscroll-contain bg-paper">
+      <div className="relative min-h-full">
+        {/* a soft wash of Home's colours behind the top, carrying on softer down the page (decoration) */}
+        <span aria-hidden className="hm-trail pointer-events-none absolute inset-0" />
+        <span aria-hidden className="hm-wash pointer-events-none absolute inset-x-0 top-0 h-[40rem]" />
+        <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-6 md:px-8 md:pt-10">
+          {/* (.hm-top in globals.css: one column, then from 1280px the name on the left and Today on the right) */}
+          <div className="hm-top grid grid-cols-1 gap-x-10 gap-y-5">
+            <header className="hm-top-intro min-w-0">
+              <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3 xl:block">
+                {/* (one heading with its line under it, as the server's plain Home: src/app/page.tsx, same classes, so
+                    the title doesn't move when the app takes over "/") */}
+                <h1 className="min-w-0 font-serif text-4xl font-semibold leading-tight text-ink md:text-5xl">
+                  {SITE_NAME}
+                  <span className="sr-only">: </span>
+                  <span className="mt-1.5 block font-sans text-base font-normal leading-snug text-muted md:text-lg">{homeLine(library, simple)}</span>
+                </h1>
+                <div className="hm-mode xl:mt-6">
+                  <ModeSwitch />
+                </div>
+              </div>
+              {/* (a desktop's wider first screen has room for what is here; a phone goes straight to Today) */}
+              <p className="mt-5 hidden max-w-xl text-sm leading-relaxed text-muted xl:block">
+                {library
+                  ? "Free to read, with read-aloud, word help, notes and study groups. No ads, no sign-up."
+                  : "The original languages beside English translations, with read-aloud, notes, reading plans and study groups. Free, no ads, no sign-up."}
+              </p>
+            </header>
+            {/* flex + order: on a phone the folded scriptures line comes after Today (verse of the day, Start reading); from md up it stays first, as before */}
+            <div className="hm-top-today hm-today flex min-w-0 flex-col">
+              {note === "scriptures" && (
+                <div className="order-3 mt-3 md:order-1 md:mb-3 md:mt-0">
+                  <ScripturesCard />
+                </div>
               )}
-              <button type="button" onClick={() => openPanel("plans")} className="self-start text-left text-sm font-medium text-accent hover:underline">
-                Pick a reading plan to follow day by day →
-              </button>
+              <SimpleHeadsUp blocked={note !== "headsup"} />
+              {/* Continue reading lives here (with the verse of the day and today's plan): the one main thing to do */}
+              <div className="order-2">
+                <TodayCard last={last && lastEntry ? last : null} />
+              </div>
+              {simple && (
+                <div className="order-4 mt-3">
+                  <SimpleGroupCard />
+                </div>
+              )}
             </div>
-          )}
-          {/* (Advanced only: Simple mode has no study groups, src/lib/mode.ts) */}
-          <div className="adv-only contents">
-            <GroupsTile />
           </div>
-          <SuggestionsTile className="sm:col-span-2" />
-          <Tile icon={<RocketIcon width={18} height={18} />} title="Take the tour" onClick={() => openTour()}>
-            A short walk through what you can do here, one step at a time.
-          </Tile>
-          <Tile icon={<LibraryIcon width={18} height={18} />} title={DIRECTORY_NAME} href={DIRECTORY_PATH}>
-            {library ? `Every book on ${SITE_NAME}, shelf by shelf, on one page.` : "Every tradition and every book on the site, on one page."}
-          </Tile>
-          <Tile icon={<SparkIcon width={18} height={18} />} title="Themes" href={library ? "/themes#library" : "/themes"}>
-            {library ? "Story themes across the books: love, war, home, the journey…" : "Big themes across the scriptures, with the passages that speak to them."}
-          </Tile>
-          {!library && (
-            <Tile icon={<BookIcon width={18} height={18} />} title="How the Bible came to be" href="/bible-history">
-              How the books were written, chosen and argued over, from the scrolls to the councils, the splits and the Reformation.
-            </Tile>
-          )}
-          {!library && (
-            <Tile icon={<NoteIcon width={18} height={18} />} title="Articles" href="/articles">
-              Articles, research and insights on the scriptures, a new one every week.
-            </Tile>
-          )}
-          {!library && (
-            <Tile icon={<ColumnsIcon width={18} height={18} />} title="Why Bibles differ" href="/differences">
-              Where the King James and modern translations part ways, verse by verse, and why.
-            </Tile>
-          )}
-          <Tile icon={<StarIcon width={18} height={18} />} title={`About ${SITE_NAME}`} href="/about">
-            Who made it, where the texts come from, and how your privacy is kept.
-          </Tile>
-          <Tile icon={<MailIcon width={18} height={18} />} title="Send feedback" onClick={() => openFeedback()}>
-            Spotted a mistake, or have an idea? Tell us. It reaches a real person.
-          </Tile>
-          <SisterCard />
+
+          {!library && <ExploreRow />}
+
+          {/* Your reading: what to read next, study groups (Advanced), Suggestions */}
+          <section aria-labelledby="home-yours" className="mt-8 md:mt-10" style={tone(TONES.yours)}>
+            <SectionHead id="home-yours" title={simple ? "Your reading" : "Your study"} note="Where to go next, who you read with, and a few picks that fit you." />
+            {/* dense: a single tile moves up into a hole left before a wide one, so no gaps show (hub 64e1ba05) */}
+            <div className="mt-3 grid grid-flow-row-dense grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {library ? (
+                <div className={tileCls}>
+                  <TileHead icon={<CalendarIcon width={18} height={18} />} title="What to read next" />
+                  <span className="text-sm text-muted">{last && lastEntry ? `Books like ${lastEntry.name.split(" · ")[0]}:` : "A few favourites to start with:"}</span>
+                  <ul className="text-sm">
+                    {next.map((b) => (
+                      <li key={b.work}>
+                        <Link href={readHref({ work: b.work, book: b.book, chapter: 1 }, DEFAULT_VERSIONS[b.work])} className="inline-flex min-h-11 items-center font-medium text-accent hover:underline">
+                          {b.name.split(" · ")[0]}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
+                <div className={tileCls}>
+                  <TileHead icon={<CalendarIcon width={18} height={18} />} title={simple ? "What to read next" : "What to study next"} />
+                  {nextChapter && lastEntry && (
+                    <Link href={readHref(nextChapter, versions(nextChapter))} className="inline-flex min-h-11 items-center self-start text-sm font-medium text-accent hover:underline">
+                      Next up: {chapterTitle(lastEntry, nextChapter.chapter)} →
+                    </Link>
+                  )}
+                  <button type="button" onClick={() => openPanel("plans")} className="min-h-11 self-start text-left text-sm font-medium text-accent hover:underline">
+                    Pick a reading plan to follow day by day →
+                  </button>
+                </div>
+              )}
+              {/* (Advanced only: Simple mode has no study groups, src/lib/mode.ts) */}
+              <div className="adv-only contents">
+                <GroupsTile />
+              </div>
+              {/* (.hm-suggest: in Simple, with no groups tile, it fills the row beside What to read next; globals.css) */}
+              <SuggestionsTile className="hm-tile hm-suggest sm:col-span-2 xl:col-span-1" />
+            </div>
+          </section>
+
+          {/* Go deeper: Articles, the Study lab and Themes (Verses Across; Library Across keeps Themes in More) */}
+          {!library && <GoDeeper />}
+
+          {/* More: the rest of the ways in, as short rows */}
+          <section aria-labelledby="home-more" className="mt-8 md:mt-10" style={tone(TONES.more)}>
+            <SectionHead id="home-more" title="More" note="Every book on one page, how the Bible came to be, the tour, and who made this." />
+            <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+              <Row icon={<LibraryIcon width={16} height={16} />} title={DIRECTORY_NAME} href={DIRECTORY_PATH}>
+                {library ? `Every book on ${SITE_NAME}, shelf by shelf.` : "Every tradition and book, on one page."}
+              </Row>
+              {library && (
+                <Row icon={<SparkIcon width={16} height={16} />} title="Themes" href="/themes#library">
+                  Story themes across the books: love, war, home, the journey…
+                </Row>
+              )}
+              {!library && (
+                <Row icon={<BookIcon width={16} height={16} />} title="How the Bible came to be" href="/bible-history">
+                  How the books were written and chosen.
+                </Row>
+              )}
+              {!library && (
+                <Row icon={<ColumnsIcon width={16} height={16} />} title="Why Bibles differ" href="/differences">
+                  Where translations part ways, and why.
+                </Row>
+              )}
+              <Row icon={<RocketIcon width={16} height={16} />} title="Take the tour" onClick={() => openTour()}>
+                What you can do here, step by step.
+              </Row>
+              <Row icon={<StarIcon width={16} height={16} />} title={`About ${SITE_NAME}`} href="/about">
+                Who made it, the sources, your privacy.
+              </Row>
+              <Row icon={<MailIcon width={16} height={16} />} title="Send feedback" onClick={() => openFeedback()}>
+                Mistakes and ideas reach a real person.
+              </Row>
+              <SisterCard />
+            </ul>
+          </section>
+          <SocialRow className="mt-8" />
         </div>
-        <SocialRow className="mt-6" />
       </div>
     </div>
+  );
+}
+
+/* ---------- the makeover's parts ---------- */
+
+/**
+ * Each section's colour (its dot, its fine rule, its tiles' stripe): mid tones that read on light and dark paper and
+ * beside every palette's accent, Home's own set (the Study lab's gold and violet, with a rose and a teal). Decoration
+ * only; text stays in the page's ink.
+ */
+const TONES = { explore: "#4fa39a", yours: "#e0a548", deeper: "#b48ad6", more: "#e07a6b" } as const;
+const tone = (c: string) => ({ "--g": c }) as CSSProperties;
+
+/** A section's head: a dot and a fine rule in its colour, the name, and (from 640px) a short note. */
+function SectionHead({ id, title, note }: { id: string; title: string; note?: string }) {
+  return (
+    <div>
+      <div className="flex items-center gap-3">
+        <span aria-hidden className="hm-dot block h-2.5 w-2.5 shrink-0 rounded-full" />
+        <h2 id={id} className="min-w-0 font-serif text-xl font-semibold leading-tight text-ink md:text-2xl">
+          {title}
+        </h2>
+        <span aria-hidden className="hm-rule h-px min-w-0 flex-1" />
+      </div>
+      {note && <p className="mt-1 hidden text-sm text-muted sm:block">{note}</p>}
+    </div>
+  );
+}
+
+function TileHead({ icon, title }: { icon: ReactNode; title: string }) {
+  return (
+    <span className="flex items-center gap-2 font-serif text-lg font-semibold text-ink">
+      <span className="hm-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-lg">{icon}</span>
+      {title}
+    </span>
+  );
+}
+
+/** One of More's rows: an icon in the section's colour, a name and one short line; a link or a button. */
+function Row({ icon, title, children, href, onClick }: { icon: ReactNode; title: string; children: ReactNode; href?: string; onClick?: () => void }) {
+  const cls = "hm-row flex min-h-11 w-full items-start gap-3 rounded-xl bg-panel px-3 py-2.5 text-left outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none";
+  const inner = (
+    <>
+      <span className="hm-icon mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg">{icon}</span>
+      <span className="min-w-0">
+        <span className="block font-semibold leading-snug text-ink">{title}</span>
+        <span className="block text-sm leading-snug text-muted">{children}</span>
+      </span>
+    </>
+  );
+  return (
+    <li className="flex">
+      {href ? (
+        <Link href={href} data-hm-target="" className={cls}>
+          {inner}
+        </Link>
+      ) : (
+        <button type="button" onClick={onClick} data-hm-target="" className={cls}>
+          {inner}
+        </button>
+      )}
+    </li>
+  );
+}
+
+/**
+ * "Go deeper" (my brother, hub af30dc19: one strip "instead of separate scattered links"): the three study sections, each
+ * with its own painting (already on the site), one plain line and its link. Three across from 640px; on a phone a
+ * short row each, the painting beside the words. The whole card is the link; hovering it lifts the shadow and eases
+ * the painting in (still with reduced motion).
+ */
+export const GO_DEEPER: { href: string; title: string; line: string; img: string; c: string }[] = [
+  { href: "/articles", title: "Articles", line: "Essays and research on the scriptures, with new ones often.", img: "/article-img/dove-and-raven/dove-with-olive-leaf.webp", c: "#e07a6b" },
+  { href: "/study-lab", title: "Study lab", line: "Maps, word journeys, echoes and short guided courses.", img: "/lab-img/tools/study-paths.webp", c: "#e0a548" },
+  // (Themes' own painting: src/lib/themes-browse.ts THEMES_PAINTING)
+  { href: "/themes", title: "Themes", line: "Big themes, with the passages that speak to them.", img: "/lab-img/trees/more.webp", c: "#b48ad6" },
+];
+
+function GoDeeper() {
+  return (
+    <section aria-labelledby="home-deeper" className="mt-8 md:mt-10" style={tone(TONES.deeper)}>
+      <SectionHead id="home-deeper" title="Go deeper" note="Essays, study tools and themes: three ways to look closer at the texts." />
+      <ul className="mt-3 grid grid-cols-1 gap-3 sm:mt-4 sm:grid-cols-3 sm:gap-5 xl:gap-8">
+        {GO_DEEPER.map((d) => (
+          <li key={d.href} className="hm-deep group relative grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-x-4 sm:block" style={tone(d.c)}>
+            {/* (the shadow on a box of its own: .lab-clip's mask would clip it) */}
+            <span className="block rounded-2xl shadow-sm transition-shadow duration-300 group-hover:shadow-lg group-focus-within:shadow-lg motion-reduce:transition-none">
+              <span className="lab-clip hm-deep-art relative block aspect-[4/3] overflow-hidden rounded-2xl bg-raised sm:aspect-[16/9]">
+                {/* eslint-disable-next-line @next/next/no-img-element -- our own painting, already a small webp at its one size */}
+                <img src={d.img} alt="" width={1216} height={832} loading="lazy" decoding="async" className="lab-zoom absolute inset-0 h-full w-full object-cover" />
+              </span>
+            </span>
+            <div className="min-w-0 sm:pt-3">
+              <h3 className="font-serif text-xl font-semibold leading-snug text-ink">
+                <Link
+                  href={d.href}
+                  className="outline-none transition-colors after:absolute after:inset-0 after:rounded-2xl after:content-[''] group-hover:text-accent focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent motion-reduce:transition-none"
+                >
+                  {d.title}
+                  <span aria-hidden>&nbsp;→</span>
+                </Link>
+              </h3>
+              <p className="mt-1 text-sm leading-snug text-muted">{d.line}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
