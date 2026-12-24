@@ -20,7 +20,7 @@
     "import:web": "tsx scripts/import-ebible.ts web",
     "import:rvr1909": "tsx scripts/import-ebible.ts rvr1909",
     "import:all": "tsx scripts/import-ebible.ts kjv && tsx scripts/import-ebible.ts web && tsx scripts/import-ebible.ts asv && tsx scripts/import-ebible.ts ylt && tsx scripts/import-ebible.ts bbe && tsx scripts/import-ebible.ts rvr1909 && tsx scripts/import-ebible.ts lsg1910 && tsx scripts/import-ebible.ts riveduta && tsx scripts/import-ebible.ts diodati && tsx scripts/import-ebible.ts blivre && tsx scripts/import-ebible.ts luther1912 && tsx scripts/import-ebible.ts elb1905 && tsx scripts/import-ebible.ts synodal && tsx scripts/import-ebible.ts vulgate && tsx scripts/import-ebible.ts greek && tsx scripts/import-ebible.ts vandyck && tsx scripts/import-ebible.ts hebrew && tsx scripts/import-ebible.ts cuv-s && tsx scripts/import-ebible.ts cuv-t && tsx scripts/import-ebible.ts hin-irv && tsx scripts/import-ebible.ts ben-irv && tsx scripts/import-ebible.ts urd-oucv && tsx scripts/import-ebible.ts vie1923 && tsx scripts/import-ebible.ts pes-opv && tsx scripts/import-ebible.ts kulish",
-    "validate": "tsx scripts/validate-data.ts && tsx scripts/check-study-paths.mts && tsx scripts/check-book-overviews.mts",
+    "validate": "tsx scripts/validate-data.ts && tsx scripts/check-study-paths.mts && tsx scripts/check-book-overviews.mts && tsx scripts/check-chapter-summaries.mts && tsx scripts/test-chapter-summaries.mts",
     "check:paths": "tsx scripts/check-study-paths.mts",
     "typecheck": "tsc --noEmit",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",

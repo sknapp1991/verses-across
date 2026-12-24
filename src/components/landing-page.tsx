@@ -41,6 +41,8 @@ import { overviewOf } from "@/lib/book-overviews-data";
 import { overviewView } from "@/lib/book-overviews";
 import { REF_PUBLIC } from "@/lib/ref";
 import { BookOverview } from "./book-overview";
+import { chapterLinesOf } from "@/lib/chapter-summaries";
+import { ChapterList } from "./chapter-list";
 
 type Page = Exclude<Landing, { kind: "redirect" }>;
 
@@ -95,27 +97,6 @@ function jsonLd(l: Page, title: string, versions: readonly Version[]) {
       },
     ],
   };
-}
-
-function Chapters({ work, book }: { work: string; book: BookEntry }) {
-  const count = book.chapters ?? 0;
-  return (
-    <ol className="mt-2 grid grid-cols-[repeat(auto-fill,minmax(3rem,1fr))] gap-1.5 text-sm">
-      {Array.from({ length: count }, (_, i) => i + 1).map((c) => (
-        <li key={c}>
-          <Link
-            href={serverReadHref({ work, book: book.id, chapter: c })}
-            prefetch={false}
-            title={chapterLabel(book, c)}
-            aria-label={chapterLabel(book, c)}
-            className="flex min-h-11 items-center justify-center rounded-lg border border-line bg-raised text-ink hover:border-faint"
-          >
-            {c}
-          </Link>
-        </li>
-      ))}
-    </ol>
-  );
 }
 
 /** A work's books, under the shelves they're on (Old Testament, New Testament…), in reading order. */
@@ -287,7 +268,7 @@ export async function LandingPage({ l }: { l: Page }) {
             <p className="mt-1 text-sm">
               {book.chapters === 1 ? "1 chapter:" : `All ${book.chapters} chapters:`}
             </p>
-            <Chapters work={l.work} book={book} />
+            <ChapterList work={l.work} book={book} summaries={chapterLinesOf(l.work, book.id)} />
           </section>
         ) : (
           <section aria-labelledby="books-h" className="border-t border-line pt-6">
