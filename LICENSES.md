@@ -387,6 +387,16 @@ each version's note lists any other changes (for example Pragmatism's capitals s
 - **The Idea of the Holy**, Rudolf Otto, tr. John W. Harvey, third impression, revised with additions (Oxford University Press, 1925); public domain in the US (published 1925). From archive.org's scan of that printing (ideaofholy0000rudo_t8y9), settled against scans of the 1923 and 1929 printings, every verse read against the page images and checked by independent samples; the print's own spellings and slips are kept. Footnotes, the translator's preface and notes, the index and Appendix XII are left out.
 - **Mysticism**, Evelyn Underhill, 12th edition, revised (London: Methuen, 1930): public domain in the United States (published 1930; US term ended Jan 1 2026), and in the UK/EU (author died 1941). Settled from the OCR of archive.org `in.ernet.dli.2015.24525` against three later printings of the same setting (`mysticism0000evel_d4d6`, `_n4o3`, `_s2q6`) and the 1912 text (`mysticismstudyin0000evel_w8a5`), then read in full against the page images by six readers; footnotes, prefaces, rows of dots between paragraphs, the Appendix, bibliography and index are left out.
 
+## Tulsidas' Ramcharitmanas, Growse's English (added Dec 24 2026, `scripts/import-ramcharitmanas.ts`)
+
+- The Rámáyana of Tulsi Dás, translated from the original Hindi by F. S. Growse (1836-1893), 6th edition, revised and
+  corrected (Allahabad: Ram Narain Lal, 1914): public domain (first published in parts from 1876; this edition 1914). Book I,
+  Childhood (Bal Kand), so far. Base: Windows' OCR of the page images of archive.org's scan `rmyanaoftuls00tulauoft`,
+  checked against archive.org's OCR of that scan, of `ramayanaoftulsid0000unse` and `in.ernet.dli.2015.125813` (6th
+  edition) and `in.ernet.dli.2015.103982` (5th edition, 1891); pages read against the images, readings in
+  `scripts/data/ramcharitmanas/`. Growse's introduction and footnotes are left out. The print's own slips are kept,
+  among them quotation marks it leaves unpaired and heads it misnumbers or skips.
+
 ## Gap list, row 4: the Authorised Daily Prayer Book, weekday services (added Dec 23 2026, `scripts/import-siddur.ts`)
 
 - **The Authorised Daily Prayer Book of the United Hebrew Congregations of the British Empire**, with a new
