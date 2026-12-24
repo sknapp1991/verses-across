@@ -1,7 +1,7 @@
 /**
  * Checks data/social/votd-*.json (the verse-of-the-day rows handed to the social session): one row per day with no gaps,
  * each passageId ("work/book/chapter:verse") is the daily list's entry for that date (src/lib/daily.ts), and each
- * shortQuote is at most 60 characters and a verbatim substring of that verse in data/texts (a trailing "…" is ignored),
+ * shortQuote is at most 100 characters (YouTube title limit) and a verbatim substring of that verse in data/texts (a trailing "…" is ignored),
  * starting and ending at word boundaries. Exits 1 on any failure.
  *
  *   npx tsx scripts/check-votd-social.mts [file.json]
@@ -26,7 +26,7 @@ rows.forEach((r, i) => {
   const file = JSON.parse(readFileSync(path.join(ROOT, "data", "texts", d.work, r.version, d.book, `${d.chapter}.json`), "utf8"));
   const text: string = file.verses.find((v: { v: string }) => v.v === d.verse)?.t ?? "";
   const quote = r.shortQuote.replace(/…$/, "");
-  if ([...r.shortQuote].length > 60) errors.push(`${[...r.shortQuote].length} characters`);
+  if ([...r.shortQuote].length > 100) errors.push(`${[...r.shortQuote].length} characters`);
   const at = text.indexOf(quote);
   if (!quote || at < 0) errors.push("not a verbatim substring of the verse");
   else if (letter.test(text[at - 1] ?? "") || letter.test(text[at + quote.length] ?? "")) errors.push("cut inside a word");
