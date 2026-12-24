@@ -11,12 +11,19 @@
  * volumes?"; the filters folded into one calm Browse row; and the newest-first grid laid out as the ox ploughs (row 1
  * left to right, row 2 right to left, …) with a painted vine winding from card to card, newest to oldest (PlowGrid).
  * Phones keep one column, the vine down its side. The filters and their rules are articles-browse.ts's.
+ *
+ * Refresh (hub e81cf735, my brother): a header that says what is here now; the 20 doorways as a slim strip, so the
+ * newest article shows in the first screen; the vine reaching into the page's edges, with a knot where it meets each
+ * card; the vine kept when sorted by volume or tradition, each group a band in its own colour; the depth links compact
+ * enough for one line; and a search that only changes the list under it (nothing above the search box comes or goes,
+ * so it never jumps). Its own styles: "Articles landing refresh" in globals.css (al-*).
  */
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { COVER_H, COVER_W, DEPTH_LABEL, VOLUMES, volumeName, type ArticleSummary } from "@/lib/articles";
 import { coverSvg } from "@/lib/article-cover";
 import {
+  articlesSummary,
   depthHref,
   depthLinks,
   filterArticles,
@@ -30,7 +37,7 @@ import {
   toggleVolume,
   type ArticleSort,
 } from "@/lib/articles-browse";
-import { leafPath, veinPath, vinePath, type Vine } from "@/lib/plow-vine";
+import { leafPath, veinPath, vineColumns, vinePath, type Vine } from "@/lib/plow-vine";
 import { setLibraryView, suggestArticles, useLibraryView, useReadArticles, useSavedRefs } from "@/lib/article-study";
 import { isRead, seriesLine, seriesProgress, type ReadMap, type SeriesProgress } from "@/lib/article-reading";
 import { isNew, useArticleSpots, useDayNumber } from "@/lib/landing-data";
@@ -40,8 +47,8 @@ import { ArticlesIndexBar } from "./article-top-bar";
 import { PageChrome } from "./page-chrome";
 import { Bookcase } from "./article-bookcase";
 import { BadgesButton } from "./landing-badges";
-import { TraditionDoorwayGrid } from "./tradition-doorways";
-import { isTraditionDoorway, START_HERE_PATH, START_HERE_TITLE } from "@/lib/tradition-doorways";
+import { TraditionDoorwayStrip } from "./tradition-doorways";
+import { doorwayForQuery, isTraditionDoorway, START_HERE_PATH, START_HERE_TITLE } from "@/lib/tradition-doorways";
 import { BookLightArt } from "./landing-hero-art";
 import { AccentEdge, CrossLink, LIVE_CARD, NewTag, ProgressRing, WhatsInside } from "./landing-bits";
 import { RefText } from "./ref-link";
@@ -157,15 +164,22 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
   }, [articles, read]);
   const readCount = published.filter((a) => isRead(read, a.slug)).length;
 
-  // the big feature on top: the newest published article (while nothing is filtered, and not in Library view);
-  // newest first, it isn't repeated as the grid's first card
-  const feature = !filtered && !library ? newestPublished(published.filter((a) => !isTraditionDoorway(a.slug))) : undefined;
-  // the tradition doorways are in their own box above while it shows, so not listed again (they stay in the RSS feed)
+  // the big feature on top: the newest published article (not in Library view). It stays while searching or
+  // filtering (hub e81cf735: nothing above the search box comes or goes); newest first and unfiltered, it isn't repeated
+  // as the grid's first card, but a search or filter lists it like any other match.
+  const feature = !library ? newestPublished(published.filter((a) => !isTraditionDoorway(a.slug))) : undefined;
+  // the tradition doorways are in their own strip above, so not listed again unless searched or filtered (they stay in the RSS feed)
   const listed = useMemo(() => listedArticles(shown, { q, vol, trad, series, deep }), [shown, q, vol, trad, series, deep]);
   const groups = useMemo(
-    () => groupArticles(sort === "newest" && feature ? listed.filter((a) => a.slug !== feature.slug) : listed, sort, VOLUMES),
-    [listed, sort, feature],
+    () => groupArticles(sort === "newest" && feature && !filtered ? listed.filter((a) => a.slug !== feature.slug) : listed, sort, VOLUMES),
+    [listed, sort, feature, filtered],
   );
+  // what is here now, from the published list (articles-browse.ts articlesSummary; the meta description uses it too)
+  const now = useMemo(() => articlesSummary(published), [published]);
+  const doorways = now.doorways;
+  const seriesNames = [...now.series]
+    .sort((x, y) => Number(x.films) - Number(y.films))
+    .map((x) => (x.films ? `${x.label} deep dives into films` : x.label));
 
   // Continue: the article you were last part-way through; and today's suggestion (unread, like what you read)
   const last = spots.last ? published.find((a) => a.slug === spots.last!.slug) : undefined;
@@ -200,16 +214,19 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
       <ArticlesIndexBar extra={<BadgesButton articles={published} first="articles" />} />
       <PageChrome fallback="/read" />
       <div className="mx-auto max-w-[88rem] px-4 pb-16 pt-6 leading-relaxed md:px-8">
-        <header className="flex flex-wrap items-center gap-x-8 gap-y-3">
-          <BookLightArt className="h-20 w-40 shrink-0 text-faint sm:h-24 sm:w-48" />
+        <header className="al-head flex flex-wrap items-center gap-x-8 gap-y-3">
+          <BookLightArt className="al-head-art h-20 w-40 shrink-0 sm:h-24 sm:w-48" />
           <div className="min-w-0 flex-1 basis-80 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h1 className="font-serif text-3xl font-semibold text-ink">Articles</h1>
               <LibraryViewToggle />
             </div>
+            {/* what is here now (hub e81cf735): the doorways, the themes across the volumes, the series */}
             <p className="max-w-3xl">
-              Articles on the world&rsquo;s scriptures, symbols and ideas: what the traditions say, where they meet and where they
-              differ. Each comes in up to three depths: a short read, a medium one and an extensive study.
+              {doorways > 0 ? `Start with a doorway into any of ${doorways} traditions, or follow ` : "Follow "}a theme
+              {now.themes.length > 0 && ` such as ${now.themes.join(" or ")}`} from one tradition to the next.{" "}
+              {seriesNames.length > 0 && `There ${seriesNames.length > 1 ? "are series" : "is a series"} too: ${seriesNames.join(", and ")}. `}
+              {now.count} articles so far, each in up to three depths: short, medium and extensive.
             </p>
             {/* the Study lab, next door (hub 21f5c6fa; Verses Across only) */}
             {crossLinksOn(SITE_SIDE) && <CrossLink href={LAB_CROSS.href} name={LAB_CROSS.name} line={LAB_CROSS.line} />}
@@ -221,18 +238,19 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
           </div>
         </header>
 
-        {/* the 20 tradition doorways, set apart from the volumes (my brother, hub 70070689) */}
-        {!filtered && published.some((a) => isTraditionDoorway(a.slug)) && (
-          <section aria-labelledby="traditions" className="mt-6 rounded-2xl border border-accent bg-accent-soft p-3 sm:p-5">
-            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4">
-              <h2 id="traditions" className="font-serif text-xl font-semibold text-ink md:text-2xl">
+        {/* the 20 tradition doorways, set apart from the volumes (my brother, hub 70070689); a slim strip that stays put
+            whatever the search or the filters (hub e81cf735) */}
+        {doorways > 0 && (
+          <section aria-labelledby="traditions" className="al-start mt-5">
+            <div className="al-start-head">
+              <h2 id="traditions" className="min-w-0 font-serif text-lg font-semibold leading-snug text-ink md:text-xl">
                 {START_HERE_TITLE}
               </h2>
-              <Link href={START_HERE_PATH} className="inline-flex min-h-11 items-center text-sm font-medium text-accent-text hover:underline">
+              <Link href={START_HERE_PATH} className="inline-flex min-h-11 shrink-0 items-center text-sm font-medium text-accent-text hover:underline">
                 About each one →
               </Link>
             </div>
-            <TraditionDoorwayGrid articles={published} read={(slug) => isRead(read, slug)} />
+            <TraditionDoorwayStrip articles={published} read={(slug) => isRead(read, slug)} />
           </section>
         )}
 
@@ -241,7 +259,7 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
         )}
 
         {/* Continue: where you left off, and one suggestion for today */}
-        {(last || suggestion) && !filtered && (
+        {(last || suggestion) && (
           <section aria-label="Continue" className="mt-6 grid gap-3 md:grid-cols-2">
             {last && spots.last && (
               <Link
@@ -278,7 +296,7 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
 
         <div className="mt-8 min-w-0 space-y-6">
           {/* first visit: the hand-picked starting points */}
-          {starters.length > 0 && readCount === 0 && !filtered && !library && (
+          {starters.length > 0 && readCount === 0 && !library && (
             <section aria-labelledby="start-here" className="space-y-3">
               <h2 id="start-here" className="font-serif text-xl font-semibold text-ink">
                 New here? Start with these
@@ -312,6 +330,13 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
                 type="search"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
+                onKeyDown={(e) => {
+                  // Escape clears the search in every browser (as Chrome's own clearing does), focus staying here
+                  if (e.key === "Escape" && q) {
+                    e.preventDefault();
+                    setQ("");
+                  }
+                }}
                 placeholder="Search articles (a theme, a word, a tradition)…"
                 aria-label="Search articles"
                 className={`${field} min-w-0 flex-1 basis-56`}
@@ -401,6 +426,9 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
             </div>
           )}
 
+          {/* the list under the search box: at least a screen tall, so a short list of matches can't pull the page (and
+              the search box) up under the reader (hub e81cf735) */}
+          <div className="min-h-screen">
           {listed.length > 0 && library ? (
             <Bookcase articles={listed} current="" wide volumeCounts={Object.fromEntries(VOLUMES.map((v) => [v.n, perVol.get(v.n)?.all ?? 0]))} />
           ) : articles.length === 0 ? (
@@ -418,16 +446,34 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
           ) : sort === "newest" ? (
             groups.length > 0 && <PlowGrid items={groups[0].items} card={card} label={feature ? "More articles, newest first" : "Articles, newest first"} />
           ) : (
-            groups.map((g) => (
-              <section key={g.key} aria-labelledby={groupId(g.key)} className="space-y-3">
-                <h3 id={groupId(g.key)} className="flex flex-wrap items-baseline gap-x-2 font-serif text-xl font-semibold text-ink">
-                  {g.label}
-                  {g.note && <span className="font-sans text-sm font-normal text-faint">{g.note}</span>}
-                </h3>
-                <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{g.items.map((a) => card(a))}</ul>
-              </section>
-            ))
+            // by volume or tradition (hub e81cf735): each group a band in its own colour, with its own vine
+            <div className="space-y-8">
+              {groups.map((g, gi) => {
+                const v = sort === "volume" ? Number(g.key) : 0;
+                return (
+                  <section
+                    key={g.key}
+                    aria-labelledby={groupId(g.key)}
+                    data-trad={sort === "tradition" ? doorwayForQuery(g.key)?.id : undefined}
+                    className={`al-group al-hue-${v || (gi % 10) + 1}`}
+                  >
+                    <div className="al-group-head">
+                      <span aria-hidden className="al-group-swatch" />
+                      <h3 id={groupId(g.key)} className="font-serif text-xl font-semibold leading-snug text-ink md:text-2xl">
+                        {g.label}
+                      </h3>
+                      {g.note && <span className="text-sm text-faint">{g.note}</span>}
+                      <span className="al-group-count">
+                        {g.items.length} article{g.items.length === 1 ? "" : "s"}
+                      </span>
+                    </div>
+                    <PlowGrid items={g.items} card={card} label={`${g.label}, newest first`} inBand />
+                  </section>
+                );
+              })}
+            </div>
           )}
+          </div>
         </div>
       </div>
     </main>
@@ -517,6 +563,9 @@ function Feature({ a, read, started, fresh }: { a: ArticleSummary; read: boolean
           </Link>
         </h2>
         <p className="line-clamp-3 md:text-lg">{oneLine(a)}</p>
+        <p aria-hidden className="al-feature-go text-sm font-semibold text-accent-text">
+          Read it <span className="al-arrow">→</span>
+        </p>
         <p className="flex flex-wrap items-center gap-x-2 text-sm text-faint">
           <time dateTime={a.date}>{publishedOn(a.date)}</time>
           <span aria-hidden>·</span>
@@ -538,14 +587,34 @@ function Feature({ a, read, started, fresh }: { a: ArticleSummary; read: boolean
  * 2 and 3 columns is in CSS variables (so the server's HTML is already laid out, nothing moves after hydration), and
  * the HTML keeps newest-first order for screen readers and the keyboard. The vine (plow-vine.ts) is drawn once the
  * cards are measured, behind them, and grows in when the grid comes into view (not with reduced motion).
+ * Hub e81cf735: its turns reach into the page's edges (the margin `m`, from the grid's own padding), and a knot is
+ * drawn over each card's edge where the vine goes in or out; the knots of the card under the pointer or keyboard light up.
  */
-function PlowGrid({ items, card, label }: { items: ArticleSummary[]; card: (a: ArticleSummary, place: { style: CSSProperties; className: string }) => ReactNode; label: string }) {
+function PlowGrid({
+  items,
+  card,
+  label,
+  inBand = false,
+}: {
+  items: ArticleSummary[];
+  card: (a: ArticleSummary, place: { style: CSSProperties; className: string }) => ReactNode;
+  label: string;
+  /** in a group's band (sorted by volume or tradition): the vine turns inside the band, not out into the page */
+  inBand?: boolean;
+}) {
   const wrap = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const [vine, setVine] = useState<Vine | null>(null);
   const [grow, setGrow] = useState<"wait" | "go" | "done">("wait");
+  const [hot, setHot] = useState(-1);
   const key = items.map((a) => a.slug).join("|");
+  /** The card (its place in the list) an event happened in, or -1. */
+  const cardAt = (t: EventTarget | null) => {
+    const ul = list.current;
+    const li = t instanceof Element ? t.closest("li") : null;
+    return ul && li && li.parentElement === ul ? Array.prototype.indexOf.call(ul.children, li) : -1;
+  };
 
   // measure the cards (again whenever the grid changes size: a breakpoint, a card opening "What's inside", fonts)
   useEffect(() => {
@@ -562,7 +631,11 @@ function PlowGrid({ items, card, label }: { items: ArticleSummary[]; card: (a: A
           const c = li.querySelector("[data-cover]")?.getBoundingClientRect();
           return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height, ay: c ? c.top - r.top + c.height / 2 : r.height * 0.3 };
         });
-        const v = vinePath(boxes);
+        // the margin it turns in: the grid's own side padding and more, into the page's edge (one column: its side)
+        // (in a band: only as far as the grid's own padding, so it stays inside the band; plow-vine turns at 0.85 m)
+        const minX = Math.min(...boxes.map((b) => b.x));
+        const m = vineColumns(boxes) > 1 ? Math.min(76, inBand ? (minX - 8) / 0.85 : minX + 24) : 28;
+        const v = vinePath(boxes, m);
         setVine((prev) => (prev && v && prev.d === v.d && prev.leaves.length === v.leaves.length ? prev : v));
       });
     };
@@ -575,7 +648,7 @@ function PlowGrid({ items, card, label }: { items: ArticleSummary[]; card: (a: A
       ro?.disconnect();
       window.removeEventListener("resize", measure);
     };
-  }, [key]);
+  }, [key, inBand]);
 
   // grow in once, when it comes into view; at once with reduced motion or without the APIs (Safari 15.6 has them)
   useEffect(() => {
@@ -601,6 +674,7 @@ function PlowGrid({ items, card, label }: { items: ArticleSummary[]; card: (a: A
     const el = svg.current;
     if (grow !== "go" || !el) return;
     const D = Math.min(4200, 1400 + items.length * 260);
+    const all = wrap.current ?? el;
     const stems = Array.from(el.querySelectorAll<SVGPathElement>("[data-stem]"));
     const anims: Animation[] = [];
     for (const p of stems) {
@@ -608,7 +682,7 @@ function PlowGrid({ items, card, label }: { items: ArticleSummary[]; card: (a: A
       p.style.strokeDasharray = `${len} ${len}`;
       anims.push(p.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: D, easing: "ease-in-out", fill: "backwards" }));
     }
-    el.querySelectorAll<SVGGElement>("[data-at]").forEach((g) => {
+    all.querySelectorAll<SVGGElement>("[data-at]").forEach((g) => {
       const at = Number(g.dataset.at) || 0;
       anims.push(g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: at * D * 0.95, easing: "ease-out", fill: "backwards" }));
     });
@@ -633,8 +707,8 @@ function PlowGrid({ items, card, label }: { items: ArticleSummary[]; card: (a: A
         >
           <g style={{ fill: "none", stroke: "var(--vine)", strokeLinecap: "round", strokeLinejoin: "round" }}>
             {/* a soft wide stroke under a firm one, and a thin light one along it: a brush's body and edge */}
-            <path data-stem d={vine.d + vine.curl} style={{ strokeWidth: 12, strokeOpacity: 0.22 }} />
-            <path data-stem d={vine.d + vine.curl} style={{ strokeWidth: 4.5, strokeOpacity: 1 }} />
+            <path data-stem d={vine.d + vine.curl} style={{ strokeWidth: 15, strokeOpacity: 0.2 }} />
+            <path data-stem d={vine.d + vine.curl} style={{ strokeWidth: 5, strokeOpacity: 1 }} />
             <path data-stem d={vine.d} style={{ stroke: "var(--vine-leaf)", strokeWidth: 1.4, strokeOpacity: 0.8 }} />
           </g>
           {vine.leaves.map((l, i) => (
@@ -652,7 +726,15 @@ function PlowGrid({ items, card, label }: { items: ArticleSummary[]; card: (a: A
           </g>
         </svg>
       )}
-      <ul ref={list} aria-label={label} className="relative grid gap-x-8 gap-y-10 pl-6 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
+      <ul
+        ref={list}
+        aria-label={label}
+        onPointerOver={(e) => setHot(cardAt(e.target))}
+        onPointerLeave={() => setHot(-1)}
+        onFocus={(e) => setHot(cardAt(e.target))}
+        onBlur={() => setHot(-1)}
+        className="relative grid gap-x-8 gap-y-10 pl-5 sm:grid-cols-2 sm:gap-x-10 sm:px-10 lg:grid-cols-3 lg:px-12"
+      >
         {items.map((a, i) => {
           const two = plowCell(i, 2);
           const three = plowCell(i, 3);
@@ -663,6 +745,16 @@ function PlowGrid({ items, card, label }: { items: ArticleSummary[]; card: (a: A
           });
         })}
       </ul>
+      {/* the knots, over the cards' edges: each card threaded on the vine */}
+      {vine && vine.knots.length > 0 && (
+        <svg aria-hidden focusable="false" className="pointer-events-none absolute inset-0 z-20 h-full w-full overflow-visible" style={grow === "wait" ? { visibility: "hidden" } : undefined}>
+          {vine.knots.map((k, i) => (
+            <g key={i} data-at={k.at} transform={`translate(${k.x} ${k.y})`}>
+              <circle className="al-knot" data-hot={k.i === hot ? "" : undefined} r={5} />
+            </g>
+          ))}
+        </svg>
+      )}
     </div>
   );
 }
@@ -696,6 +788,7 @@ function ArticleCard({
       </span>
       <div className="flex flex-1 flex-col p-4">
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+          <span aria-hidden className={`al-vdot al-hue-${a.volume}`} />
           <span className="font-medium text-faint">{volumeName(a.volume)}</span>
           {a.status === "published" && a.date && (
             <time dateTime={a.date}>
@@ -706,9 +799,15 @@ function ArticleCard({
           {fresh && <NewTag />}
           {a.series && <span className="rounded-full border border-line px-1.5">{a.series}</span>}
           {a.status !== "published" && <span className="rounded bg-amber-500/20 px-1.5 text-ink">In review</span>}
+          {/* (Read sits up here, so the depth links below keep to one line: hub e81cf735) */}
+          {read && (
+            <span className="rounded-full border border-accent bg-accent-soft px-2 py-px text-accent">
+              <span aria-hidden>✓ </span>Read
+            </span>
+          )}
         </p>
         <p className="mt-1 font-serif text-lg font-semibold leading-snug text-ink">
-          <Link href={`/articles/${a.slug}`} className="outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent">
+          <Link href={`/articles/${a.slug}`} className="al-title outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent">
             {a.title}
           </Link>
         </p>
@@ -733,13 +832,13 @@ function ArticleCard({
             </p>
           )}
         </WhatsInside>
-        <p className="mt-auto flex flex-wrap items-center gap-2 pt-2 text-xs">
-          {read && (
-            <span className="rounded-full border border-accent bg-accent-soft px-2 py-0.5 text-accent">
-              <span aria-hidden>✓ </span>Read
+        {/* the depths, compact so the three fit one line (hub e81cf735); they wrap only on a narrow card */}
+        <p className="al-depths mt-auto pt-2 text-xs">
+          {depths.length === 1 && (
+            <span className="al-depth al-depth-one">
+              {DEPTH_LABEL[depths[0].depth]} <span className="al-depth-min">{a.depths[depths[0].depth]!.minutes} min</span>
             </span>
           )}
-          {depths.length === 1 && <span className="rounded-full border border-line px-2.5 py-0.5">{depths[0].label}</span>}
           {depths.length > 1 &&
             depths.map((d) => (
               <Link
@@ -747,9 +846,9 @@ function ArticleCard({
                 href={d.href}
                 onClick={() => setDepthIntent(a.slug, d.depth)}
                 aria-label={`Read ${a.title}: ${d.label}`}
-                className="relative z-10 inline-flex min-h-11 items-center rounded-full border border-line bg-panel px-3 py-0.5 outline-none transition hover:border-accent hover:bg-accent-soft hover:text-accent focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none"
+                className="al-depth relative z-10 outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
-                {d.label}
+                {DEPTH_LABEL[d.depth]} <span className="al-depth-min">{a.depths[d.depth]!.minutes} min</span>
               </Link>
             ))}
         </p>

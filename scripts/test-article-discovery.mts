@@ -16,7 +16,7 @@ import { sideOfWork } from "../src/lib/catalog";
 import { DESCRIPTION_MAX, shortDescription, type ArticleSummary } from "../src/lib/articles";
 import { articleFeedResponse, articleFeedXml, FEED_MAX, FEED_PATH, rssDate, xmlText } from "../src/lib/article-feed";
 import { articleTerms, matchArticles, type ArticleSearchEntry } from "../src/lib/article-search";
-import { filterArticles, isFiltered, listedArticles, NO_FILTERS } from "../src/lib/articles-browse";
+import { articlesDescription, articlesSummary, filterArticles, isFiltered, listedArticles, NO_FILTERS } from "../src/lib/articles-browse";
 import { sitemapParts } from "../src/lib/sitemap-parts";
 import { TRADITION_PAGE_IDS } from "../src/lib/tradition-ids";
 import { doorwayForQuery, doorwayHref, isTraditionDoorway, START_HERE_PATH, TRADITION_DOORWAYS } from "../src/lib/tradition-doorways";
@@ -197,8 +197,8 @@ ok(/SITE_SIDE === "scriptures" && !onLibrary/.test(panel) && panel.includes("hre
     const filters = { ...NO_FILTERS, ...f };
     return listedArticles(filterArticles(index, filters), filters).filter((a) => a.status === "published").map((a) => a.slug).filter(isTraditionDoorway);
   };
-  eq(slugs({}), [], "nothing filtered (the box shows): the doorways aren't listed again");
-  eq(slugs({ vol: 9 }).length, 20, "Volume 9 chosen (the box is hidden): all 20 listed");
+  eq(slugs({}), [], "nothing filtered: the doorways are in their strip, not listed again");
+  eq(slugs({ vol: 9 }).length, 20, "Volume 9 chosen: all 20 listed with the results");
   eq(slugs({ deep: true }).length, index.filter((a) => a.status === "published" && isTraditionDoorway(a.slug) && a.depths.long).length, "the Extensive filter keeps those that have one");
   ok(slugs({ deep: true }).length > 0, "and there are some");
   ok(!isFiltered(NO_FILTERS) && isFiltered({ ...NO_FILTERS, vol: 9 }) && isFiltered({ ...NO_FILTERS, deep: true }), "what counts as filtered");
@@ -206,6 +206,31 @@ ok(/SITE_SIDE === "scriptures" && !onLibrary/.test(panel) && panel.includes("hre
   ok(at("{door && (") > 0 && at("{door && (") < at('aria-label="Themes"') && at("{door && (") < at('aria-label="Articles"'), "the search panel: the doorway's row is above themes and articles");
   const landing = read("src/components/articles-landing.tsx");
   ok(landing.includes('aria-labelledby="traditions"') && landing.indexOf('aria-labelledby="traditions"') < landing.indexOf("<Feature a="), "the Articles page: the section is at the top");
+  // the search glitch (hub e81cf735): typing then clearing a search, or Escape, made the box above the search vanish and
+  // come back, so the search box jumped. Nothing above the search box may depend on the search or the filters now.
+  {
+    const above = landing.slice(landing.indexOf("<header"), landing.indexOf('aria-labelledby="browse"'));
+    ok(above.length > 0 && !/filtered|\bq\b|activeFilters/.test(above), "the Articles page: nothing above the search box hides or shows with a search or filter");
+    ok(/doorways > 0 && \(\s*<section aria-labelledby="traditions"/.test(landing) && landing.includes("<TraditionDoorwayStrip"), "the Articles page: the doorway strip always shows (not on `filtered`)");
+    ok(/const feature = !library \?/.test(landing), "the feature stays while searching (only Library view hides it)");
+    ok(/e\.key === "Escape" && q[\s\S]{0,80}setQ\(""\)/.test(landing), "Escape clears the search, the same in every browser");
+    ok(/<div className="min-h-screen">/.test(landing), "the list under the search keeps at least a screen's height (a short result can't pull the page up)");
+  }
+  // what is here now (hub e81cf735): the lede and the meta description come from the published list, not fixed words
+  {
+    const pub = index.filter((a) => a.status === "published");
+    const sum = articlesSummary(pub);
+    eq(sum.doorways, pub.filter((a) => isTraditionDoorway(a.slug)).length, "summary: the doorways counted from the list");
+    eq(sum.count, pub.length, "summary: every published article counted");
+    ok(sum.themes.length === 2 && sum.themes.every((t) => pub.some((a) => (a.spine || a.title).toLowerCase() === t)), `summary: its example themes are published articles (${sum.themes.join(", ")})`);
+    ok(sum.series.some((x) => x.label === "On Truth") && sum.series.some((x) => x.films), "summary: the series come from the list (On Truth; the films series)");
+    const desc = articlesDescription(pub);
+    ok(desc.length <= DESCRIPTION_MAX && desc.includes(`${sum.doorways} of the world's traditions`), `meta description from the list, at most ${DESCRIPTION_MAX} characters (${desc.length})`);
+    ok(!articlesDescription(pub.filter((a) => !isTraditionDoorway(a.slug))).includes("Doorways"), "meta description: no doorways, no doorway claim");
+    const pageSrc = read("src/app/articles/page.tsx");
+    ok(pageSrc.includes("articlesDescription(PUBLISHED)") && !/\b20 of the world/.test(pageSrc), "/articles: the meta description is built, not hard-coded");
+    ok(landing.includes("articlesSummary(published)") && !/from the serpent to fasting|across all of\s+them/.test(landing), "the lede: built from the list, no overclaim");
+  }
   ok(/<TraditionDoorwayGrid articles=\{PUBLISHED\} detail/.test(read("src/app/traditions/page.tsx")) && /path: START_HERE_PATH/.test(read("src/app/traditions/page.tsx")), "/traditions: the grid, with its own metadata");
   for (const f of ["src/components/tradition-landing.tsx", "src/components/directory-page.tsx"])
     ok(read(f).includes("doorwayHref(door, SITE_SIDE)") && read(f).includes("Start here →"), `${f}: the "New to …? Start here" link`);

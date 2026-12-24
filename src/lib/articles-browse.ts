@@ -4,7 +4,8 @@
  * the depth links on each card (Short / Medium / Extensive open the article at that depth).
  */
 import { doorwayForQuery, isTraditionDoorway } from "./tradition-doorways";
-import { DEPTH_LABEL, DEPTHS, volumeName, type ArticleSummary, type Depth } from "./articles";
+import { DEPTH_LABEL, DEPTHS, POP_SERIES, volumeName, type ArticleSummary, type Depth } from "./articles";
+import { allSeries } from "./article-reading";
 
 export type ArticleFilters = { q: string; vol: number; trad: string; series: string; deep: boolean };
 export const NO_FILTERS: ArticleFilters = { q: "", vol: 0, trad: "", series: "", deep: false };
@@ -26,12 +27,15 @@ export function filterArticles(articles: ArticleSummary[], f: ArticleFilters) {
   return door ? [...found.filter((a) => a.slug === door), ...found.filter((a) => a.slug !== door)] : found;
 }
 
-/** A search or any filter is on: the "Start here" box of tradition doorways is hidden then. */
+/**
+ * A search or any filter is on. (The "Start here" strip of tradition doorways shows either way since hub e81cf735;
+ * this decides only whether the doorways are listed again with the results, listedArticles below.)
+ */
 export const isFiltered = (f: ArticleFilters) => !!(f.q.trim() || f.vol || f.trad || f.series || f.deep);
 
 /**
- * The articles listed under the box: while it shows (nothing filtered), the doorways are only in it, not listed again;
- * once it is hidden they are listed like any other (a volume, the Extensive filter, a search).
+ * The articles listed under the search box: with nothing filtered, the doorways are only in the "Start here" strip,
+ * not listed again; with a search or filter on they are listed with the other matches (a volume, the Extensive filter).
  */
 export const listedArticles = (shown: ArticleSummary[], f: ArticleFilters) => (isFiltered(f) ? shown : shown.filter((a) => !isTraditionDoorway(a.slug)));
 
@@ -138,3 +142,38 @@ export const PLOW_COLUMNS = [
   { cols: 2, minPx: 640 },
   { cols: 3, minPx: 1024 },
 ];
+
+/* ---------- What is here now (hub e81cf735): the Articles page's lede and its meta description, from the published list ---------- */
+
+export type ArticlesSummary = { doorways: number; themes: string[]; series: { label: string; films: boolean }[]; count: number };
+
+/** "The Serpent" -> "the serpent"; "The World Tree" -> "the world tree" (a spine, for the middle of a sentence). */
+const inSentence = (s: string) => s.toLowerCase();
+
+/**
+ * What the published list holds: how many tradition doorways; two themes followed through the most traditions (not a
+ * doorway, not in a series), by their spine names; the series (On Truth, Pop culture Bible…); and the count.
+ */
+export function articlesSummary(published: ArticleSummary[]): ArticlesSummary {
+  const series = allSeries(published);
+  const inSeries = new Set(series.flatMap((s) => s.members.map((a) => a.slug)));
+  const themes = published
+    .filter((a) => !isTraditionDoorway(a.slug) && !inSeries.has(a.slug) && !a.series && a.traditions.length >= 4)
+    .sort((a, b) => b.traditions.length - a.traditions.length || a.slug.localeCompare(b.slug))
+    .slice(0, 2)
+    .map((a) => inSentence(a.spine || a.title.split(":")[0]));
+  return {
+    doorways: published.filter((a) => isTraditionDoorway(a.slug)).length,
+    themes,
+    series: series.map((s) => ({ label: s.label, films: s.label === POP_SERIES })),
+    count: published.length,
+  };
+}
+
+/** The /articles meta description, from the same summary (at most DESCRIPTION_MAX characters with today's list). */
+export function articlesDescription(published: ArticleSummary[]) {
+  const s = articlesSummary(published);
+  const films = s.series.some((x) => x.films);
+  const start = s.doorways ? `Doorways into ${s.doorways} of the world's traditions, themes traced through their scriptures and symbols` : "Themes traced through the world's scriptures and symbols";
+  return `${start}${films ? ", and film deep dives" : ""}. Each in up to three depths.`;
+}

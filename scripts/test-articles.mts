@@ -262,7 +262,7 @@ check("plough, 1 column", cells(3, 1), ["1.1", "2.1", "3.1"]);
 check("plough: every cell once", new Set(cells(30, 3)).size, 30);
 check("plough: the page's breakpoints", PLOW_COLUMNS.map((c) => c.cols), [1, 2, 3]);
 const landingSrc = readFileSync(new URL("../src/components/articles-landing.tsx", import.meta.url), "utf8");
-check("plough: the grid's classes match the breakpoints", /sm:grid-cols-2 sm:px-8 lg:grid-cols-3/.test(landingSrc) && /sm:\[grid-row-start:var\(--r2\)\][\s\S]*lg:\[grid-column-start:var\(--c3\)\]/.test(landingSrc), true);
+check("plough: the grid's classes match the breakpoints", /sm:grid-cols-2 [^"]*lg:grid-cols-3/.test(landingSrc) && /sm:\[grid-row-start:var\(--r2\)\][\s\S]*lg:\[grid-column-start:var\(--c3\)\]/.test(landingSrc), true);
 
 // the vine: boxes laid out as the page would (300×400 cards, 32px gaps)
 const grid = (n: number, cols: number): VineBox[] =>
@@ -284,6 +284,18 @@ check("vine: one column runs down the side", [...vinePath(grid(3, 1))!.d.matchAl
 const v7 = vinePath(grid(7, 3))!;
 check("vine: the oldest's flower is past its right edge", v7.bud.x > 32 + 300 && v7.bud.x < 32 + 332, true);
 check("vine: columns from boxes", vineColumns(grid(7, 3)), 3);
+// the knots (hub e81cf735): where the vine goes into or out of a card, on that card's edge; every card threaded
+{
+  const g = grid(7, 3);
+  const k = vinePath(g, 64)!.knots;
+  const onEdge = (x: number, y: number, b: VineBox) => (Math.abs(x - b.x) < 6 || Math.abs(x - b.x - b.w) < 6 || Math.abs(y - b.y) < 6 || Math.abs(y - b.y - b.h) < 6) && x > b.x - 6 && x < b.x + b.w + 6;
+  check("knots: every card has one in and one out", g.map((_, i) => k.filter((n) => n.i === i).length), [2, 2, 2, 2, 2, 2, 2]);
+  check("knots: on their card's edge", k.every((n) => onEdge(n.x, n.y, g[n.i])), true);
+  check("knots: in order along the vine", k.every((n, i) => !i || n.at >= k[i - 1].at), true);
+  check("knots: none on one column", vinePath(grid(3, 1))!.knots, []);
+  const xs = (m: number) => [...vinePath(g, m)!.d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((x) => Number(x[1]));
+  check("vine: a wider margin reaches further into the edges", Math.min(...xs(64)) < Math.min(...xs(28)) && Math.max(...xs(64)) > Math.max(...xs(28)), true);
+}
 
 
 /* ---------- Trust (recs-articles-dec23 #5): the Sources list, the AI line under the byline, Report a mistake ---------- */

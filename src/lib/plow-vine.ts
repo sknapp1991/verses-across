@@ -7,13 +7,19 @@
  * Pure geometry, so it can be tested (scripts/test-articles.mts): the cards' boxes in reading order (newest first,
  * measured in the page) in, an SVG path and its leaves out. The cards sit above the drawing, so the vine shows in the
  * gaps between them and in the margins where it turns: a string of beads, each card on it.
+ *
+ * Hub e81cf735 (my brother: "make go into edges more. let it show more as the thread between tiles"): the page gives
+ * it a wider margin (`m`, up to the page's edge), the turns reach further out, and a knot marks each place the vine
+ * goes into or comes out of a card (drawn over the cards), so every card reads as threaded on it.
  */
 
 /** A card's box, relative to the drawing; `ay` is how far down the card the vine meets it (its picture's middle). */
 export type VineBox = { x: number; y: number; w: number; h: number; ay: number };
 /** A leaf at (x, y), pointing at `a` degrees, `s` long; `at` (0–1) is how far along the vine (when it grows in). */
 export type VineLeaf = { x: number; y: number; a: number; s: number; at: number };
-export type Vine = { d: string; curl: string; leaves: VineLeaf[]; bud: { x: number; y: number; at: number }; cols: number };
+/** Where the vine goes into or comes out of card `i` (on the card's edge); `at` as for a leaf. */
+export type VineKnot = { x: number; y: number; i: number; at: number };
+export type Vine = { d: string; curl: string; leaves: VineLeaf[]; knots: VineKnot[]; bud: { x: number; y: number; at: number }; cols: number };
 
 type Pt = [number, number];
 type Seg = [Pt, Pt, Pt, Pt];
@@ -77,7 +83,7 @@ export function vinePath(boxes: VineBox[], m = 28): Vine | null {
     const left = Math.min(...boxes.map((b) => b.x));
     const right = Math.max(...boxes.map((b) => b.x + b.w));
     // a sprout in the left margin, growing into the newest card
-    const s0: Pt = [left - m * 0.7, P[0][1] + 40];
+    const s0: Pt = [left - m * 0.85, P[0][1] + 40];
     segs.push([s0, [s0[0] - 2, P[0][1] + 8], [left - 6, P[0][1]], P[0]]);
     leaf(0, 0.08, -1, 11, 40);
     leaf(0, 0.12, 1, 9, 40);
@@ -97,7 +103,7 @@ export function vinePath(boxes: VineBox[], m = 28): Vine | null {
       } else {
         // the row's end: out into the margin and round, down to the next row
         const side = a[0] > (left + right) / 2 ? 1 : -1;
-        const reach = (side > 0 ? right : left) + side * m * 0.7;
+        const reach = (side > 0 ? right : left) + side * m * 0.85;
         const k0 = (reach - a[0]) / 0.75;
         const k1 = (reach - b[0]) / 0.75;
         segs.push([a, [a[0] + k0, a[1]], [b[0] + k1, b[1]], b]);
@@ -125,12 +131,36 @@ export function vinePath(boxes: VineBox[], m = 28): Vine | null {
   }).join("");
 
   const n = segs.length;
+  // the knots (several columns): segment 0 runs into card 0, segment k from card k-1 into card k, the last out of the oldest
+  const knots: VineKnot[] = [];
+  if (cols > 1) {
+    const inside = (p: Pt, b: VineBox) => p[0] > b.x && p[0] < b.x + b.w && p[1] > b.y && p[1] < b.y + b.h;
+    const STEPS = 96;
+    segs.forEach((seg, k) => {
+      const from = k === 0 ? undefined : boxes[k - 1];
+      const to = boxes[k];
+      let was = from ? inside(seg[0], from) : false;
+      let entered = false;
+      for (let j = 1; j <= STEPS; j++) {
+        const t = j / STEPS;
+        const p = onCurve(seg, t).p;
+        if (from && was && !inside(p, from)) {
+          knots.push({ x: r1(p[0]), y: r1(p[1]), i: k - 1, at: Math.min(1, (k + t) / n) });
+          was = false;
+        }
+        if (to && !entered && inside(p, to)) {
+          knots.push({ x: r1(p[0]), y: r1(p[1]), i: k, at: Math.min(1, (k + t) / n) });
+          entered = true;
+        }
+      }
+    });
+  }
   for (const l of pending) {
     const { p, a } = onCurve(segs[l.seg], l.t);
     leaves.push({ x: r1(p[0]), y: r1(p[1]), a: Math.round(a + l.side * (l.tilt ?? 58)), s: l.s, at: Math.min(1, (l.seg + l.t) / n) });
   }
   const d = `M${pt(segs[0][0])}` + segs.map(([, c1, c2, p3]) => `C${pt(c1)} ${pt(c2)} ${pt(p3)}`).join("");
-  return { d, curl, leaves, bud: { x: r1(end[0]), y: r1(end[1]), at: 1 }, cols };
+  return { d, curl, leaves, knots, bud: { x: r1(end[0]), y: r1(end[1]), at: 1 }, cols };
 }
 
 /** A leaf's outline, pointing along +x from (0, 0), `s` long; and its middle vein. */

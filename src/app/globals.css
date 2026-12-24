@@ -1816,3 +1816,107 @@ html[data-tabbar-hidden] .bt-bar {
 .dw-ripple { transform-box: fill-box; transform-origin: center; transform: scale(0.05); opacity: 0; animation: dw-ripple 3.9s ease-out infinite; }
 @keyframes dw-ripple { 0% { transform: scale(0.05); opacity: 0.9; } 100% { transform: scale(1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .dw-ripple { animation: none; transform: scale(0.6); opacity: 0.5; } }
+
+/* ===== Articles landing refresh (hub e81cf735; articles-landing.tsx, tradition-doorways.tsx, landing-hero-art.tsx) =====
+   Prefix al-. Safari 15.6 safe: no :has(), no color-mix; every soft colour is written out. */
+
+/* Each volume's own hue, and a fallback set for tradition groups in palettes with no tradition hues (Classic):
+   fixed in every palette, like the vine, so ten volumes never "blue together". --al-h strong, --al-hs its soft band. */
+.al-hue-1 { --al-h: #b3475a; --al-hs: #fbe9ec; }
+.al-hue-2 { --al-h: #a5621b; --al-hs: #fbefe0; }
+.al-hue-3 { --al-h: #3f7d3a; --al-hs: #e8f3e4; }
+.al-hue-4 { --al-h: #2f68a8; --al-hs: #e5effa; }
+.al-hue-5 { --al-h: #6f4bb0; --al-hs: #efe9fa; }
+.al-hue-6 { --al-h: #187a74; --al-hs: #e0f3f1; }
+.al-hue-7 { --al-h: #c0502a; --al-hs: #fdeae2; }
+.al-hue-8 { --al-h: #8c700c; --al-hs: #f8f1d6; }
+.al-hue-9 { --al-h: #4b5687; --al-hs: #eaecf6; }
+.al-hue-10 { --al-h: #8a3a7a; --al-hs: #f6e7f3; }
+html.dark .al-hue-1 { --al-h: #e58d9c; --al-hs: #3a2026; }
+html.dark .al-hue-2 { --al-h: #e2a35e; --al-hs: #3a2a17; }
+html.dark .al-hue-3 { --al-h: #8cc47f; --al-hs: #1f3020; }
+html.dark .al-hue-4 { --al-h: #84b2ea; --al-hs: #1a2a3d; }
+html.dark .al-hue-5 { --al-h: #b79ced; --al-hs: #2a2140; }
+html.dark .al-hue-6 { --al-h: #6dcac2; --al-hs: #143230; }
+html.dark .al-hue-7 { --al-h: #f0936c; --al-hs: #3d2117; }
+html.dark .al-hue-8 { --al-h: #dcc053; --al-hs: #342d12; }
+html.dark .al-hue-9 { --al-h: #a9b3e6; --al-hs: #22263b; }
+html.dark .al-hue-10 { --al-h: #dc8bcb; --al-hs: #381f33; }
+
+/* the header's book: the rays lift a little on hover */
+.al-head-art { color: var(--faint); }
+.al-ray { transform-box: view-box; transform-origin: 120px 60px; transition: transform 0.5s ease-out, opacity 0.5s ease-out; }
+.al-head:hover .al-ray { transform: scale(1.08); }
+.al-head:hover .al-ray:nth-child(odd) { transform: scale(1.14); }
+
+/* "Start here": a slim strip of the 20 doorways (was a 4-row box of tiles) */
+.al-start { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 1rem; background: var(--panel); padding: 0.5rem 0.75rem 0.75rem; }
+.al-start-head { display: flex; align-items: center; justify-content: space-between; column-gap: 0.75rem; padding: 0 0.25rem; }
+/* phones: a wide box (about two rows' worth) that scrolls sideways; the chips wrap inside it in reading order */
+.al-doors-scroll { overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; padding: 0.25rem 0.125rem 0.375rem; }
+.al-doors { display: flex; flex-wrap: wrap; gap: 0.3125rem; width: 88rem; }
+@media (min-width: 768px) {
+  .al-doors-scroll { overflow: visible; padding: 0.25rem 0.125rem 0.125rem; }
+  .al-doors { width: auto; }
+}
+.al-doors > li { scroll-snap-align: start; }
+.al-door {
+  display: flex; align-items: center; gap: 0.4375rem; min-height: 2.75rem; padding: 0.25rem 0.625rem 0.25rem 0.25rem;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink);
+  font-size: 0.8125rem; font-weight: 600; line-height: 1.2; white-space: nowrap; outline: none;
+  transition: transform 0.2s ease-out, border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+.al-door-art { position: relative; flex: none; width: 2rem; height: 2rem; overflow: hidden; border-radius: 999px; box-shadow: 0 0 0 2px var(--tc, var(--accent)); background: var(--raised); }
+.al-door-art img, .al-door-art > span, .al-door-art svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease-out; }
+.al-door-read { color: var(--accent-text); }
+.al-door:hover, .al-door:focus-visible { border-color: var(--tc, var(--accent)); background: var(--tc-soft, var(--accent-soft)); transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); }
+.al-door:hover .al-door-art img, .al-door:focus-visible .al-door-art img { transform: scale(1.18); }
+.al-door:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+
+/* the cards: a dot in the volume's hue; the title underline drawn in on hover; the depth links on one line */
+.al-vdot { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--al-h); }
+.al-title { background-image: linear-gradient(var(--accent), var(--accent)); background-size: 0 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 0.35s ease-out; }
+.group:hover .al-title, .group:focus-within .al-title { background-size: 100% 2px; }
+.al-depths { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; }
+.al-depth {
+  display: inline-flex; align-items: center; gap: 0.1875rem; min-height: 2.75rem; padding: 0 0.4375rem; white-space: nowrap;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); font-weight: 600;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s, transform 0.2s ease-out;
+}
+.al-depth-one { min-height: 0; padding: 0.125rem 0.5rem; font-weight: 500; }
+.al-depth-min { font-size: 0.6875rem; font-weight: 400; color: var(--faint); }
+/* two or three narrow columns (640-1279px): the minutes go (still in each link's name), so the three stay on one line */
+@media (min-width: 640px) and (max-width: 1279px) {
+  a.al-depth .al-depth-min { display: none; }
+}
+a.al-depth:hover, a.al-depth:focus-visible { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); transform: translateY(-1px); }
+a.al-depth:hover .al-depth-min { color: var(--accent-text); }
+
+/* the feature's "Read it →" */
+.al-feature-go .al-arrow { display: inline-block; transition: transform 0.3s ease-out; }
+.group:hover .al-feature-go .al-arrow, .group:focus-within .al-feature-go .al-arrow { transform: translateX(6px); }
+
+/* the vine's knots, where it goes into or out of a card; the hovered card's light up */
+.al-knot { fill: var(--vine-leaf); stroke: var(--vine); stroke-width: 2; transform-box: fill-box; transform-origin: center; transition: transform 0.25s ease-out, fill 0.25s; }
+.al-knot[data-hot] { fill: var(--accent); stroke: var(--accent-soft); transform: scale(1.5); }
+
+/* sorted by volume or tradition: a band per group in its own hue (the tradition's, where the palette has one) */
+.al-group {
+  --gc: var(--tc, var(--al-h)); --gcs: var(--tc-soft, var(--al-hs));
+  border-top: 4px solid var(--gc); border-radius: 1.25rem; padding: 0.75rem 0 1.5rem;
+  background: linear-gradient(180deg, var(--gcs) 0, var(--paper) 14rem);
+}
+.al-group-head { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.75rem; row-gap: 0.25rem; padding: 0.25rem 1rem 1rem; }
+.al-group-swatch { flex: none; width: 0.875rem; height: 0.875rem; border-radius: 999px; background: var(--gc); box-shadow: 0 0 0 3px var(--gcs), 0 0 0 4px var(--gc); }
+.al-group-count { margin-left: auto; border-radius: 999px; border: 1px solid var(--gc); padding: 0 0.625rem; font-size: 0.75rem; line-height: 1.6; color: var(--ink); background: var(--paper); }
+
+@media (prefers-reduced-motion: reduce) {
+  .al-ray, .al-door, .al-door-art img, .al-title, .al-depth, .al-feature-go .al-arrow, .al-knot { transition: none; }
+  .al-head:hover .al-ray, .al-head:hover .al-ray:nth-child(odd) { transform: none; }
+  .al-door:hover, .al-door:focus-visible, a.al-depth:hover, a.al-depth:focus-visible { transform: none; }
+  .al-door:hover .al-door-art img { transform: none; }
+  .group:hover .al-feature-go .al-arrow, .group:focus-within .al-feature-go .al-arrow { transform: none; }
+  .al-door:focus-visible .al-door-art img { transform: none; }
+  .al-knot[data-hot] { transform: none; }
+}
+/* ===== end Articles landing refresh ===== */

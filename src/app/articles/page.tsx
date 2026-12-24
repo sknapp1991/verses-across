@@ -8,6 +8,7 @@ import type { ArticleSummary } from "@/lib/articles";
 import { startHere } from "@/lib/article-reading";
 import { START_HERE, START_HERE_NOTE } from "@/lib/articles-start-here";
 import { FEED_PATH, FEED_TITLE } from "@/lib/article-feed";
+import { articlesDescription } from "@/lib/articles-browse";
 
 /** Only published articles are listed (previews in review: /articles?preview=1 loads them in the browser). */
 const PUBLISHED = (index as ArticleSummary[]).filter((a) => a.status === "published");
@@ -18,7 +19,7 @@ const PAGE = pageMetadata({
   title: "Articles",
   ogTitle: "Articles on the world's scriptures",
   description:
-    "Articles on the world's scriptures, symbols and ideas, each in up to three depths: a short read, a medium one and an extensive study.",
+    articlesDescription(PUBLISHED), // built from the published list, as the page's lede is (hub e81cf735)
   path: "/articles",
 });
 export const metadata: Metadata = {

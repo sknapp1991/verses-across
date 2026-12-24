@@ -48,6 +48,19 @@ export const TRADITION_DOORWAYS: readonly TraditionDoorway[] = [
   d("psychology", "psychology", "Psychology and meaning", ["psychology"], "psychology"),
 ];
 
+/** A doorway's name in the Articles page's slim strip (hub e81cf735): the long ones shortened, the rest as they are. */
+const SHORT: Partial<Record<TraditionPageId, string>> = {
+  bahai: "Bah\u00e1\u2019\u00ed",
+  african: "African & diaspora",
+  indigenous: "Indigenous",
+  secular: "Philosophy",
+  "greco-roman": "Greek & Roman",
+  european: "Pre-Christian Europe",
+  "ancient-near-east": "Egypt & Near East",
+  psychology: "Psychology",
+};
+export const doorwayShortName = (t: TraditionDoorway) => SHORT[t.id] ?? t.name;
+
 const SLUGS = new Set(TRADITION_DOORWAYS.map((t) => t.slug));
 export const isTraditionDoorway = (slug: string) => SLUGS.has(slug);
 
