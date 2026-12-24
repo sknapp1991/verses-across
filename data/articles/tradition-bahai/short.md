@@ -4,11 +4,15 @@
 
 ## What the Bahá'í Faith is
 
+![A round silver mirror on a stone ledge reflecting the rising sun into a quiet room, a rose beside it.](/article-img/tradition-bahai/mirror-and-sun.webp "Bahá'ís liken each messenger of God to a clear mirror reflecting the one sun.")
+
 The Bahá'í Faith began in nineteenth-century Iran and is now found in most countries, with followers usually counted in the millions. Its founder is Bahá'u'lláh (1817–1892). He was preceded by the Báb, who announced in 1844 that a greater teacher was coming. Bahá'ís teach that there is one God, that the great religions come from that God through a series of messengers, and that humanity is one family.
 
 Read the book itself, free: [The Hidden Words](/read/hidden-words/hw/1) in our library.
 
 ## Core teachings and practice
+
+![A walled garden with flowers of many colours growing together beside one long channel of water.](/article-img/tradition-bahai/many-flowers.webp "Many colours in one garden: a picture of one human family, made from the same dust.")
 
 The community teaches the equality of women and men, the giving up of prejudice, education for every child, the agreement of science and religion, and institutions that can keep peace among nations. Each person is to seek truth personally. The Kitáb-i-Aqdas says, "Consort with all religions with amity and concord, that they may inhale from you the sweet fragrance of God" ([paragraph 144](/read/aqdas/aqdas/1#v144)).
 

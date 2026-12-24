@@ -4,6 +4,8 @@
 
 ## What this doorway covers
 
+![A marble temple on a rocky headland above a deep blue sea, olive trees in golden light.](/article-img/tradition-greek-roman/temple-over-sea.webp "A temple above the sea: the Greeks honoured their gods with altars, offerings and festivals.")
+
 For well over a thousand years the peoples of the Greek world and later of Rome honoured many gods with sacrifices, prayers, festivals, temples and stories. They had no single name for this as a "religion," no founder, no creed and no one holy book. What they had were the customs of each city and household, the poems everyone knew, and, for those who wanted to think further, the schools of the philosophers.
 
 These ways were not one thing. A farmer pouring a little wine before a meal, a whole city marching to its goddess's temple, a person being initiated into secret rites and a philosopher arguing about the nature of the gods were all part of the same world, and did not always agree.
@@ -52,6 +54,8 @@ He also praises effort. "between us and Goodness the gods have placed the sweat 
 
 ## How people worshipped
 
+![Wine poured from a bronze bowl onto a garlanded stone altar, incense smoke rising.](/article-img/tradition-greek-roman/libation-altar.webp "A libation, a garland, a little incense: the everyday offerings.")
+
 The centre of public worship was sacrifice at an altar, usually outdoors, often in front of a temple. An animal was offered with prayer; part was burned for the god and much of the rest was shared as a meal. Smaller offerings were everyday things: a poured libation of wine, milk or oil, a cake, a garland, incense.
 
 The relationship was often one of exchange and gratitude. A person asked for help, promised a gift and brought it when the help came. Shrines were filled with these offerings.
@@ -83,6 +87,8 @@ The sick might travel to a shrine of Asclepius, the healer, and sleep there in h
 Between gods and ordinary people stood the heroes: men and women of the old stories, often said to have a divine parent, who were honoured at their tombs as protectors of a place. Heracles, who laboured through great trials and was received among the gods, was the best loved. A city might claim a hero as founder, and the claim mattered for its sense of who it was.
 
 ## Mysteries
+
+![Wheat sheaves, a burning torch and a pomegranate on the step of a dark stone doorway at night.](/article-img/tradition-greek-roman/eleusis-torch.webp "Demeter's wheat and torch at Eleusis, where initiates kept silence about what they saw.")
 
 Alongside public worship were mysteries, rites into which a person was initiated and about which they were to keep silence. The most famous were at Eleusis, near Athens, in honour of Demeter and her daughter Persephone. The Homeric Hymn to Demeter tells how the daughter was carried off to the underworld, how her mother's grief stopped the crops, and how the daughter was restored for part of each year. It then says the goddess taught her rites, "awful mysteries which no one may in any way transgress or pry into or utter," and adds: "Happy is he among men upon earth who has seen these mysteries" ([Hymn to Demeter](/read/hesiod/homeric-hymns/2#v41)).
 
@@ -121,6 +127,8 @@ Plato's dialogues did much to shape later thought about the soul. In the Phaedo,
 In the Phaedrus the soul is pictured as "a pair of winged horses and a charioteer" ([Phaedrus](/read/plato-dialogues/phaedrus/1#v115)). The gods drive good horses. Human beings have one noble horse and one unruly one, and the hard work of life is to steer them upward.
 
 ## The Stoics
+
+![Morning light falling in stripes through a long empty colonnade, a city hill beyond.](/article-img/tradition-greek-roman/painted-porch.webp "A colonnade like the painted porch in Athens that gave the Stoics their name.")
 
 The Stoic school, founded in Athens around 300 BCE, taught that the world is ordered by reason, which they also called God or Zeus, and that virtue is the one real good. Two Stoic teachers in our library are widely read today.
 

@@ -2,6 +2,8 @@
 
 ## A people, a teaching and a way of life
 
+![Old limestone walls on terraced hills with olive trees, glowing at sunset.](/article-img/tradition-judaism/jerusalem-hills.webp "Limestone walls and olive trees in the Judean hills. Jerusalem stayed in Jewish prayer through all the centuries of dispersion.")
+
 Judaism is the religion of the Jewish people. It is hard to separate the three words in that sentence. There is a people, who trace themselves to Abraham, Sarah and their descendants. There is a teaching, *Torah*, which in the narrow sense means the first five books of the Bible and in the wide sense means the whole body of Jewish learning. And there is a way of life: days, meals, prayers, duties to other people, kept at home as much as in the synagogue.
 
 A person is Jewish by birth or by conversion, and many Jews who are not religious count themselves fully Jewish. So this is not only a list of beliefs. Where Jewish texts speak of what God wants, they very often speak of what a person should do.
@@ -22,6 +24,8 @@ The commandments at Sinai begin from a rescue: "I am the LORD thy God, who broug
 
 ## Covenant
 
+![A low black tent with a fire at its opening in a rocky desert under an immense starry sky.](/article-img/tradition-judaism/stars-and-tent.webp "Abraham leaves home for a land he has not seen, promised to be a blessing.")
+
 The central idea that ties God to this people is *covenant*, a binding agreement. It begins with Abraham, who is told to leave home for a land he has not seen: "And I will make of thee a great nation, and I will bless thee, and make thy name great; and be thou a blessing" ([Genesis 12:2](/read/tanakh/gen/12)), and "in thee shall all the families of the earth be blessed" (12:3). Later God says, "And I will establish My covenant between Me and thee and thy seed after thee throughout their generations for an everlasting covenant" ([Genesis 17:7](/read/tanakh/gen/17)). Its sign for males is circumcision, still performed on the eighth day of a boy's life.
 
 At Sinai the covenant is made with the whole people: "ye shall be Mine own treasure from among all peoples; for all the earth is Mine; and ye shall be unto Me a kingdom of priests, and a holy nation" ([Exodus 19:5–6](/read/tanakh/exo/19)). Jewish tradition has generally understood this chosenness as a responsibility: more is asked of Israel, not that other people matter less. The same sentence that names Israel God's treasure says all the earth belongs to God.
@@ -38,11 +42,15 @@ The Talmud tells a well-known story about the teacher Hillel. A man who was not 
 
 ## The Sabbath
 
+![Two lit candles, a braided loaf on an embroidered cloth and a silver cup on a table at dusk.](/article-img/tradition-judaism/sabbath-table.webp "Candles, wine and bread as the Sabbath begins on Friday evening.")
+
 "Remember the sabbath day, to keep it holy" ([Exodus 20:8](/read/tanakh/exo/20)). From Friday at sunset until Saturday night, observant Jews stop working. Exodus gives the reason as creation: God made the world in six days and rested on the seventh. Deuteronomy's version of the commandments gives a second reason, the memory of slavery, so that servants too may rest ([Deuteronomy 5](/read/tanakh/deu/5)). Exodus also calls it a sign: "It is a sign between Me and the children of Israel for ever" ([Exodus 31:17](/read/tanakh/exo/31)).
 
 What counts as work? The Mishnah answers with a list: "The primary labors are forty less one," beginning with sowing, plowing and reaping, and including kindling a fire and carrying from one domain to another ([Mishnah Shabbat 7:2](/read/mishnah/shabbat/7), Joshua Kulp's translation). In practice the day is filled more than emptied: candles lit before sunset, wine blessed, bread broken, a long meal, prayer, study, sleep and company. How strictly the rules are kept differs widely from one Jewish community to another.
 
 ## The year
+
+![A booth with white cloth walls and a roof of loose leafy branches under a starry sky, a table set inside.](/article-img/tradition-judaism/sukkah.webp "A booth for Sukkot, kept in autumn in memory of the years in the wilderness.")
 
 The Jewish calendar follows the moon, adjusted to the sun, so its festivals move against the civil calendar but stay in their seasons.
 

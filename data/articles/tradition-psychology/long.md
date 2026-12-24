@@ -4,6 +4,8 @@
 
 ## What this shelf is
 
+![A still lake at twilight mirroring the mountains, its clear shallows falling away into depth.](/article-img/tradition-psychology/still-water-depths.webp "Still water and what lies under it: a picture for the mind beneath deliberate thought.")
+
 Psychology asks how minds work: how we feel, remember, choose, change and suffer. It is a science with many methods, not a religion or a single school. This doorway covers one corner of it that sits close to the rest of this library: what a few writers around the year 1900 said about religious experience, dreams, symbols and the behaviour of groups, and how people look for meaning.
 
 Four books are on our shelf: William James's Varieties of Religious Experience (1902), Sigmund Freud's General Introduction to Psychoanalysis (lectures given during the First World War), C. G. Jung's Psychology of the Unconscious (1912, in Beatrice Hinkle's English translation) and Gustave Le Bon's The Crowd (1895, in an English translation of 1896).
@@ -38,6 +40,8 @@ James did not say that one temperament was holy and the other shallow. He though
 
 ### Conversion up close
 
+![A half-open door letting warm light into a dim room, a chair turned toward it.](/article-img/tradition-psychology/light-through-door.webp "James collected accounts of conversion, some sudden and some slow, like light entering a room.")
+
 James's chapters on conversion are full of first-hand stories: people who drank heavily and stopped, people who had felt worthless and found themselves accepted, people whose change came in a single night and others for whom it took years. He suggested that in sudden cases something may have been maturing below awareness, what he called the subconscious, before breaking through. He did not claim this explains it away. A door into the deeper mind, he thought, might also be a door for something higher.
 
 Among the people James draws on are the Russian novelist Leo Tolstoy, who described a time when life lost all meaning for him although he had every outward reason to be content, and John Bunyan, the English preacher who wrote of long torment before peace. James used their accounts to show that the loss of meaning can strike people who are clever, successful and well loved, and that recovery, when it comes, may feel like receiving a gift more than winning an argument.
@@ -70,6 +74,8 @@ James writes like someone talking across a table. He quotes people at length, ad
 
 ## Sigmund Freud: the hidden mind
 
+![An empty daybed couch with cushions and a chair behind it in an old study lined with small figurines.](/article-img/tradition-psychology/consulting-room.webp "The couch and the chair behind it, where Freud asked patients to say whatever came to mind.")
+
 Freud, a physician in Vienna, developed psychoanalysis, a theory of the mind and a method of treatment. His [introductory lectures](/read/freud-intro/freud-intro/1) move in three parts: slips and mistakes, then dreams, then neuroses.
 
 ### Slips
@@ -97,6 +103,8 @@ These lectures are mostly about symptoms and dreams. In other writings not in ou
 Later psychology regards Freud as a major figure whose broad insight that much happens outside awareness has lasted, while many of his particular claims are not well supported by controlled research. Psychodynamic therapies that descend from his work are still practised.
 
 ## C. G. Jung: symbols and the psyche
+
+![Worn stone steps winding down from a moonlit terrace toward a dark sea.](/article-img/tradition-psychology/moonlit-stair.webp "Steps down toward the sea by moonlight: descent and return, images Jung traced through ancient myths.")
 
 Jung, a Swiss psychiatrist, worked closely with Freud before the two broke apart. Psychology of the Unconscious, published as the break was coming, is the book in which Jung began to go his own way. It takes a young American woman's fantasies, published by another scholar, and reads them beside myths, hymns and religious images from many cultures.
 

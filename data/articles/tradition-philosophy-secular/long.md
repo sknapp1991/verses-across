@@ -4,6 +4,8 @@
 
 ## What this doorway covers
 
+![An empty desk with a lamp and a closed book before a window open on a starry sky.](/article-img/tradition-philosophy-secular/lamp-and-stars.webp "A lamp, a desk and the stars: the long habit of asking how to live.")
+
 People look for meaning in many ways. Some do it inside a religious tradition, some outside one, and many do a bit of both. This doorway is about the long habit of asking, by argument and reflection, what is real, what can be known, how to live and how to live together. It also covers humanism, agnosticism and atheism, which are ways of answering some of those questions.
 
 Philosophy is not one school and has no creed. Many philosophers have been devout believers; others have doubted or denied. This study does not set them against religious traditions or rank them. It describes what a few of them said, from books this library holds, and leaves the judging to you.
@@ -19,6 +21,8 @@ Wonder is not the same as doubt, and it is not the same as belief. It is the sta
 ## Questions about how to live
 
 ### Socrates
+
+![Firelight throwing shadows on a cave wall, a bright way out up a rocky slope.](/article-img/tradition-philosophy-secular/cave-shadows.webp "Plato's cave: shadows taken for reality, and the hard climb into the light.")
 
 Socrates of Athens left no writings. We meet him mostly through Plato, his student, who makes him the chief speaker in dialogues. In the Apology, Socrates is on trial and refuses to stop asking questions, saying that daily talk about virtue is the greatest good for a person ([Apology](/read/plato-dialogues/apology/1#v68)). He is famous for claiming that he knows less than others think, and for testing what people assume they know.
 
@@ -51,6 +55,8 @@ The Golden Verses, attributed to the followers of Pythagoras, offer another anci
 Marcus Aurelius returned often to the thought that everything passes. "The universe is transformation: life is opinion," he wrote in one note ([Meditations, Book 4](/read/meditations/med/4#v3)). The first half asks him to stop expecting things to stay; the second reminds him that how he takes events is partly in his hands. It is a short line that can be read in a minute and thought about for years.
 
 ## Reason and doubt
+
+![A round tower room with books, a chair and a small balance by a window over vineyards.](/article-img/tradition-philosophy-secular/tower-study.webp "A tower study like Montaigne's, with his question: What do I know?")
 
 ### Montaigne
 
@@ -119,6 +125,8 @@ John Stuart Mill's On Liberty defends the freedom of individuals. "Over himself,
 These writers disagree sharply. Hobbes wanted a strong sovereign; Locke wanted government limited and answerable to the people; Rousseau wanted citizens to make their own laws together; Mill worried that majorities could crush the individual. Their quarrels still shape arguments about law, religion, speech and conscience. A reader can see in them both the hope for freedom and the fear of disorder.
 
 ## Making meaning
+
+![A small tended garden at evening, a spade, a watering can and a bench with two cups.](/article-img/tradition-philosophy-secular/tended-garden.webp "Meaning can come from a garden, a friendship or an honest question carried for years.")
 
 Ralph Waldo Emerson urged his readers to "Trust thyself: every heart vibrates to that iron string" ([Self-Reliance](/read/emerson-essays/emerson-essays/2#v3)). Arthur Schopenhauer, often thought of as a pessimist, wrote practical advice on happiness, starting from what a person is as opposed to what they have or how others see them ([The Wisdom of Life](/read/wisdom-of-life/wisdom-of-life/1#v2)).
 

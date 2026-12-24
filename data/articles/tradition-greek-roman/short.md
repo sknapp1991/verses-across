@@ -10,6 +10,8 @@ Read the book itself, free: [Hesiod's Theogony](/read/hesiod/theogony/1) in our 
 
 ## Gods, worship and the dead
 
+![Wine poured from a bronze bowl onto a garlanded stone altar, incense smoke rising.](/article-img/tradition-greek-roman/libation-altar.webp "A libation, a garland, a little incense: the everyday offerings.")
+
 Zeus ruled, with Hera, Poseidon, Demeter, Athena, Apollo, Artemis and others, and countless local powers and heroes. The gods of the poets are deathless and powerful but quarrel and take sides. Worship centred on offerings at altars, from animal sacrifice shared as a meal to a little poured wine. Initiates of the mysteries at Eleusis kept silence about what they saw: "Happy is he among men upon earth who has seen these mysteries" ([Hymn to Demeter](/read/hesiod/homeric-hymns/2#v41)). In Homer most of the dead lead a dim existence in the house of Hades.
 
 Justice mattered. Hesiod calls "virgin Justice" the daughter of Zeus ([Works and Days](/read/hesiod/works-days/1#v22)), and in the Odyssey a poor swineherd says that "all strangers and beggars are from Jove" ([Odyssey 14](/read/odyssey/odyssey/14#v5)).
@@ -25,6 +27,8 @@ Homer is frank about how short life is: "Even so is it with the generations of m
 Festivals filled the year. Athenian plays were performed in honour of Dionysus, and games at Olympia honoured Zeus. People asked Apollo's oracle at Delphi about hard decisions, and the sick visited shrines of the healer Asclepius.
 
 ## The philosophers
+
+![Morning light falling in stripes through a long empty colonnade, a city hill beyond.](/article-img/tradition-greek-roman/painted-porch.webp "A colonnade like the painted porch in Athens that gave the Stoics their name.")
 
 Plato's Socrates says that "the unexamined life is not worth living" ([Apology](/read/plato-dialogues/apology/1#v68)). The Stoic Epictetus teaches: "There are things which are within our power, and there are things which are beyond our power" ([Enchiridion](/read/enchiridion/ench/1#v1)). The emperor Marcus Aurelius reminds himself that "we are made for co-operation" ([Meditations 2](/read/meditations/med/2#v1)).
 

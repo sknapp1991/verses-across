@@ -4,6 +4,8 @@
 
 ## What Shinto is
 
+![A vermilion gate opening onto a stone path through giant misty cedars.](/article-img/tradition-shinto/torii-forest.webp "A torii marks the passage from ordinary ground into the space of a shrine.")
+
 Shinto is the tradition of the kami that grew up in Japan. Kami is often translated "gods" or "deities," but the word is wider than either. It can mean the great figures of the ancient stories, the spirit of a mountain, a waterfall or an old tree, the guardian of a village, an ancestor of a family, or a remarkable person honoured after death. What these share is that they are felt to have a power or presence that calls for reverence.
 
 The name is written with two Chinese characters that mean roughly "the way of the kami." The tradition has no single founder and no one book that all followers treat as scripture. It lives mostly in places, seasons and actions: visiting a shrine, washing the hands and mouth, bowing and clapping, joining a festival, marking a child's growth.
@@ -32,6 +34,8 @@ The two books often differ. The Nihongi was written in Chinese in the manner of 
 
 ## In the beginning
 
+![A jewelled spear stirring a misty sea from the clouds, drops falling onto a new island.](/article-img/tradition-shinto/jewelled-spear.webp "Brine dripping from the jewelled spear becomes the first island.")
+
 The Kojiki opens with names. "The names of the Deities that were born in the Plain of High Heaven when the Heaven and Earth began" are listed, starting with the deity of the august centre of heaven ([Kojiki 1](/read/kojiki/kojiki/1#v1)). The young earth is compared to floating oil, drifting like a jellyfish, and something like a reed shoot sprouts up from it.
 
 The Nihongi begins with a different picture: "Of old, Heaven and Earth were not yet separated, and the In and Yō not yet divided. They formed a chaotic mass like an egg" ([Nihongi 1](/read/nihongi/nihongi/1#v1)). The clearer part rose to form heaven and the heavier settled into earth. In and Yō are the Japanese readings of yin and yang, a sign of how much the court writers had learned from China.
@@ -40,11 +44,15 @@ After several generations come a brother and sister pair, Izanagi and Izanami, w
 
 ## Death and purification
 
+![A mossy stone basin with bamboo laid across it and clear water pouring in, maple leaves around it.](/article-img/tradition-shinto/water-basin.webp "Rinsing hands and mouth at the shrine entrance, a small daily form of purification.")
+
 Izanami dies after giving birth to the fire deity. Izanagi follows her to the land of the dead, sees what he should not have seen, and flees. When he returns he says, "Nay! hideous! I have come to a hideous and polluted land,--I have! So I will perform the purification of my august person" ([Kojiki 10](/read/kojiki/kojiki/10#v1)). He goes to a river mouth and washes. From the things he throws off and from the washing itself, more kami are born. The last three are the most honoured: the Heaven-Shining deity, Amaterasu, born as he washes his left eye; Tsukuyomi, the moon deity, from his right; and Susanoo, from his nose ([Kojiki 10](/read/kojiki/kojiki/10#v4)).
 
 This story is often read as the pattern for one of Shinto's central practices. Purification, harae, is meant to remove kegare, a defilement or clouding connected with things such as death, sickness and wrongdoing. Kegare is not quite the same as sin. It is more like something that settles on a person and can be washed off. Misogi is purification by water, and the simple rinsing of hands and mouth at the entrance to a shrine is a small daily form of it.
 
 ## The sun goddess and the cave
+
+![A great boulder rolled aside with golden light bursting out, a young tree hung with a bronze disc and green beads, a rooster beside it.](/article-img/tradition-shinto/rock-cave-light.webp "The mirror and the jewels on a tree, as the cave opens and Amaterasu's light returns.")
 
 Izanagi gives Amaterasu charge of the Plain of High Heaven: "Do Thine Augustness rule the Plain-of-High-Heaven" ([Kojiki 11](/read/kojiki/kojiki/11#v1)). Her brother Susanoo, the impetuous one, causes such damage that she shuts herself in a rock cave, and the world goes dark. "Owing to this, eternal night prevailed" ([Kojiki 16](/read/kojiki/kojiki/16#v1)).
 

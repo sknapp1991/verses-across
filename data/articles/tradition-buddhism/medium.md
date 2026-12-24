@@ -2,6 +2,8 @@
 
 ## The awakened one
 
+![A sacred fig, the pipal, with heart-shaped leaves beside a misty river at first light, a cushion of dry grass at its foot.](/article-img/tradition-buddhism/bodhi-seat.webp "The tree of awakening: an empty seat of grass where the Buddha sat until he woke up.")
+
 Buddhism begins with a person who woke up. *Buddha* is a title meaning "awakened one." It belongs first to Siddhattha Gotama (in Sanskrit, Siddhartha Gautama), who lived in what is now northern India and Nepal around the fifth century before the common era. Buddhists do not hold that he was a god who made the world, or a messenger from one. They hold that he saw for himself why beings suffer and how that suffering can end, and that he taught the way so others could see it too.
 
 From India the teaching went south to Sri Lanka and Southeast Asia, north and east to China, Korea, Japan and Vietnam, and over the mountains to Tibet and Mongolia. Today several hundred million people follow it, and many others practice its meditation.
@@ -17,6 +19,8 @@ Later accounts tell how the young man grew up sheltered, met old age, sickness a
 Another discourse tells that he first hesitated to teach, thinking what he had found was "deep, hard to see, hard to understand," and then, out of compassion, looked and saw beings "with little dust in their eyes" ([Majjhima Nikaya 26](/read/tipitaka/mn/26)). He taught for some forty-five years.
 
 ## The middle way and the four truths
+
+![An old stone wheel with eight spokes in a deer park, two deer resting beside it in evening light.](/article-img/tradition-buddhism/eight-spoked-wheel.webp "The first teaching, Rolling Forth the Wheel of Dhamma, given near Varanasi in a deer park.")
 
 His first teaching, given near Varanasi to five former companions, is called *Rolling Forth the Wheel of Dhamma*. It begins by setting aside two extremes, indulgence in pleasure and self-torment: "Avoiding these two extremes, the Realized One understood the middle way of practice" ([Samyutta Nikaya 56.11](/read/tipitaka/sn56/11)).
 
@@ -70,6 +74,8 @@ The verses return again and again to what a person can do with anger and conflic
 
 ## Karma, rebirth and nirvana
 
+![Two small clay oil lamps burning side by side on a dark wooden sill at night.](/article-img/tradition-buddhism/lamp-to-lamp.webp "Rebirth is often compared to one lamp lighting another: a stream of cause and effect.")
+
 Buddhism teaches that beings are born again and again, as humans, animals and in other realms, some painful and some pleasant, none permanent. What carries forward is not an unchanging soul but a stream of cause and effect, often compared to one lamp lighting another. Good and harmful intentions shape what follows.
 
 The goal is freedom from this round, not a better place within it, though Buddhists also hope for good rebirths and act to "make merit" by giving, keeping precepts and meditating. *Nirvana* is described mostly by what is no longer there: greed, hatred and delusion. One who has reached it in this life still lives, teaches and feels bodily pain, but no longer adds to it through craving.
@@ -77,6 +83,8 @@ The goal is freedom from this round, not a better place within it, though Buddhi
 How these teachings are understood varies. Some Buddhists today take rebirth literally, as the tradition has; others attend mainly to what can be seen in this life.
 
 ## Testing for yourself
+
+![A bamboo raft left on a river bank, footprints leading away from it up a path into the hills.](/article-img/tradition-buddhism/raft-on-the-shore.webp "The teaching as a raft, for crossing over and not for holding on.")
 
 When a people called the Kalamas told the Buddha that many teachers praised their own views and ran down others, he told them not to go by tradition, logic or a teacher's standing alone, "But when you know for yourselves: ‘These things are unskillful, blameworthy, criticized by sensible people, and when you undertake them, they lead to harm and suffering’, then you should give them up" ([Anguttara Nikaya 3.65](/read/tipitaka/an3/65)).
 

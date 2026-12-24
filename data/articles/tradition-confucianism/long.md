@@ -4,6 +4,8 @@
 
 ## What Confucianism is
 
+![Apricot blossom over a stone terrace with a zither and empty study mats beside an old Chinese hall.](/article-img/tradition-confucianism/apricot-altar.webp "A place of study under the apricot trees, where tradition pictures the Master teaching.")
+
 Confucianism is a tradition of learning, conduct and ritual that takes its English name from Confucius, the Latin form of Kong Fuzi, "Master Kong." He lived in China about two and a half thousand years ago, at a time when the old royal order was breaking down and rival states fought one another. He taught that the way back to a good society ran through the character of people: how a son treats his parents, how a ruler treats his people, how a friend keeps his word, and how each person trains their own heart.
 
 The Chinese name usually used for the tradition, ru, means something like "the scholars." That name is a reminder that Confucius did not think of himself as starting something new. He saw his work as receiving and passing on what earlier sages had done. In the Analects he calls himself "A transmitter and not a maker, believing in and loving the ancients" ([Analects 7.1](/read/analects/analects/7)).
@@ -58,6 +60,8 @@ The same seriousness applies to sacrifices for ancestors. The Analects records t
 
 ## Family and filial piety
 
+![Bowls of rice and fruit, tea, candles and incense on a family altar of dark carved wood.](/article-img/tradition-confucianism/ancestor-offering.webp "Offerings for ancestors: He sacrificed to the dead, as if they were present.")
+
 For Confucians, goodness begins at home. The word xiao, filial piety, means the care, respect and loyalty that children owe their parents and, beyond them, their ancestors. One of the disciples, the philosopher Yu, asks in the first chapter whether filial and brotherly conduct are not "the root of all benevolent actions" ([Analects 1.2](/read/analects/analects/1#v2)).
 
 Supporting one's parents is not enough on its own. Confucius remarks that people nowadays think filial piety means feeding them, but even dogs and horses are fed: "without reverence, what is there to distinguish the one support given from the other?" ([Analects 2.7](/read/analects/analects/2#v7)).
@@ -80,6 +84,8 @@ About spirits and death, Confucius is reserved. A student asks about serving the
 
 ## Mencius and human nature
 
+![A mossy stone well in a village courtyard, a small cloth ball lying at its very edge.](/article-img/tradition-confucianism/child-and-well.webp "Mencius's child about to fall into a well: compassion rises before any thought of reward.")
+
 The second great name in the tradition is Mencius (Mengzi), who lived a century or more after Confucius. He is known for teaching that human nature is good. His most famous example asks the listener to imagine a sudden sight. In our AI translation from the Chinese: "Suppose people suddenly see a small child about to fall into a well: every one of them will feel alarm and compassion" ([Mencius 3.6](/read/mencius/mencius/3?v=ai-men#v6), AI translation). Mencius says this does not come from wanting favour with the parents or praise from neighbours. It shows that compassion is already in us, like a sprout that needs to grow.
 
 In a debate with a philosopher named Gaozi, he compares the goodness of human nature to water: "There is no person who is not good, just as there is no water that does not flow downward" ([Mencius 11.2](/read/mencius/mencius/11?v=ai-men#v2), AI translation). If people do wrong, he argues, it is because something has pushed them out of their natural course, as water can be splashed or dammed uphill. The work of a lifetime is to recover what was lost: "The way of learning is nothing else than seeking the strayed heart" ([Mencius 11.11](/read/mencius/mencius/11?v=ai-men#v11), AI translation).
@@ -89,6 +95,8 @@ Mencius also presses rulers hard. "The people are the most important, the altars
 A later thinker, Xunzi, argued on the other side that human nature tends toward disorder and must be shaped by ritual and study. His book is not in our library. Both men counted themselves followers of Confucius, and both believed people could become good through effort.
 
 ## Self-cultivation: the Great Learning and the Mean
+
+![A clear stream running downhill over smooth rocks among pines, misty mountains behind.](/article-img/tradition-confucianism/water-downhill.webp "Mencius: human nature tends to good as water tends to flow downward.")
 
 Two short texts, both originally chapters in the Book of Rites, became central to later Confucians.
 

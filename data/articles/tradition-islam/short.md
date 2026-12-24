@@ -6,9 +6,13 @@ Read the book itself, free: [the Qur'an, beginning with al-Fatiha](/read/quran/q
 
 ## What it teaches
 
+![A bare desert mountain with a small cave near its summit under a sky full of stars.](/article-img/tradition-islam/mountain-night.webp "A mountain near Mecca by night: tradition places the first revelation in a cave there.")
+
 God is one: "He begetteth not nor was begotten. And there is none comparable unto Him" ([112:3–4](/read/quran/quran/112)). God is merciful and near: "We are nearer to him than his jugular vein" ([50:16](/read/quran/quran/50)). Muslims believe in God, the angels, the revealed books, the messengers, the Last Day and the divine decree. Muhammad is "the Seal of the Prophets" ([33:40](/read/quran/quran/33)).
 
 ## The Five Pillars
+
+![White tents and resting camels in a broad desert valley between brown mountains at sunrise.](/article-img/tradition-islam/road-to-the-house.webp "Pilgrims' tents in a desert valley: the hajj, once in a lifetime for those able.")
 
 The testimony that there is no god but God and Muhammad is His messenger; prayer five times a day; almsgiving; the fast of Ramadan; and the pilgrimage to Mecca for those able. They are set out in a well-known report ([Forty Hadith of an-Nawawi 2](/read/hadith/nawawi/1?v=hadith-en-ai), AI translation made for this site).
 
@@ -23,6 +27,8 @@ The **Qur'an** is held to be God's word in Arabic. **Hadith** report the Prophet
 **Sunni** Muslims, the large majority, hold that the community rightly chose its leaders after the Prophet. **Shia** Muslims hold that the Prophet designated Ali, with leadership passing to Imams of his family. **Ibadi** Muslims, chiefly in Oman and parts of Africa, are a third old school.
 
 ## Mercy and the heart
+
+![A small hanging glass oil lamp glowing in a pointed niche in a plain white wall.](/article-img/tradition-islam/lamp-in-niche.webp "The Light Verse: a niche wherein is a lamp.")
 
 The Qur'an holds out hope to anyone who has gone wrong: "Despair not of the mercy of Allah, Who forgiveth all sins" ([39:53](/read/quran/quran/39)). No priest stands between a person and God. It also says, "Verily in the remembrance of Allah do hearts find rest!" ([13:28](/read/quran/quran/13)).
 

@@ -2,6 +2,8 @@
 
 ## The way of the conquerors
 
+![A carved white marble temple with many spires on a green hill at sunrise.](/article-img/tradition-jainism/marble-temple.webp "Jain temples of carved marble, several of them on hilltops that pilgrims climb.")
+
 Jainism is one of the old religions of India. Its name comes from *Jina*, "conqueror": one who has conquered not other people but the passions that bind the soul. A *Jain* follows the path the Jinas taught. There are several million Jains, most in India, with communities in East Africa, Britain, North America and elsewhere.
 
 Jains do not regard their religion as having a beginning in time. In their account, truth is taught again and again, in every age of an endless cycle, by a line of twenty-four *Tirthankaras*, "ford-makers," who find the crossing over the river of rebirth and show it to others. The first of our age is Rishabha. The twenty-third is Parshva. The twenty-fourth and last is Mahavira, "great hero," who lived in northeastern India around the sixth or fifth century before the common era, about the time of the Buddha.
@@ -15,6 +17,8 @@ Read the book itself, free: [the Uttaradhyayana Sutra](/read/jaina/uttaradhyayan
 The [*Kalpa Sutra*](/read/jaina/kalpa/1), which many Jains hear recited each year, tells the lives of the Jinas. Mahavira was born to a noble family. At about thirty he gave up property and family life, pulled out his hair and took to wandering. For twelve years he practiced meditation, fasting and endurance. In the thirteenth year, sitting under a sal tree beside a river, after fasting and deep meditation, he "reached the highest knowledge and intuition, called Kevala, which is infinite, supreme, unobstructed, unimpeded, complete, and full" ([Kalpa Sutra](/read/jaina/kalpa/1)). He taught for about thirty years, gathered a community of monks, nuns, laymen and laywomen, and at death attained final liberation. Jains hold him not as a god who made the world but as a human soul that became perfectly free and showed that others can.
 
 ## A wedding that did not happen
+
+![Goats and a sheep walking free in a meadow, the gate of their wooden pen open behind them, a wedding garland on the grass.](/article-img/tradition-jainism/open-enclosure.webp "Arishtanemi turns back from his own wedding for the sake of the penned animals.")
 
 Jains love the story of Arishtanemi, also called Neminatha, the twenty-second Tirthankara. The Uttaradhyayana tells how he set out in splendor to be married. On the way he saw animals "kept in cages and enclosures, overcome by fear and looking miserable," and asked why. His charioteer answered that they were lucky, because at the wedding they would feed many people ([lecture 22](/read/jaina/uttaradhyayana/22)). Full of compassion, the prince gave up the wedding and took up the life of a monk. His intended bride in time renounced the world as well, and the same lecture shows her as a woman of great steadiness.
 
@@ -36,6 +40,8 @@ No one else can do it for a person. "My own Self is the doer and undoer of miser
 
 ## Non-violence
 
+![A soft wool broom and a wooden bowl on a stone path, ants passing safely by.](/article-img/tradition-jainism/soft-broom.webp "A soft broom to sweep the path, so that no small creature is crushed.")
+
 *Ahimsa*, not harming, is the heart of Jain practice. The Sutrakritanga calls it the sum of wisdom: "All beings hate pains; therefore one should not kill them. This is the quintessence of wisdom: not to kill anything" ([Sutrakritanga, lecture 11](/read/jaina/sutrakritanga/11)).
 
 Because harm can be done by the mind and by speech as well as by the body, and by causing or approving as well as by doing, the discipline reaches very far. Jains are vegetarian; many avoid root vegetables, since pulling them destroys a whole plant and the small lives around it, and many do not eat after dark. Some monks and nuns wear a cloth over the mouth and sweep the ground before them with a soft broom so as not to crush small creatures. Jains have run shelters for animals and birds for centuries.
@@ -47,6 +53,8 @@ Monks and nuns take five great vows: non-violence, truthfulness, not taking what
 Laypeople take lighter forms of the same five: avoiding deliberate harm, honesty in speech and business, not stealing, faithfulness in marriage and limiting what one owns. The last is taken seriously by many; a person may set a ceiling on wealth and give away what goes beyond it. The Uttaradhyayana has a king who turns ascetic explain that "If there were numberless mountains of gold and silver, as big as Kailasa, they would not satisfy a greedy man; for his avidity is boundless like space" ([lecture 9](/read/jaina/uttaradhyayana/9)).
 
 ## The inner battle
+
+![A single dewdrop hanging from the tip of a blade of grass at sunrise.](/article-img/tradition-jainism/dew-on-grass.webp "Life is as brief as a dewdrop on a blade of kusa grass: be careful all the while.")
 
 The same chapter gives one of the best-known Jain teachings. "Though a man should conquer thousands and thousands of valiant (foes), greater will be his victory if he conquers nobody but himself." And again: "Fight with your Self; why fight with external foes? He who conquers himself through himself, will obtain happiness" ([Uttaradhyayana, lecture 9](/read/jaina/uttaradhyayana/9)). The enemies are named right after: the senses, anger, pride, delusion and greed.
 

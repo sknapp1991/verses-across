@@ -2,6 +2,8 @@
 
 ## The Way
 
+![A narrow path winding into misty mountains with pines, a waterfall and a distant pavilion.](/article-img/tradition-taoism/mountain-way.webp "The Way: a path that runs on into what cannot be named.")
+
 *Tao*, now often written *Dao*, means a way, a road, a manner of doing things. Every school of old Chinese thought spoke of the Way. In the tradition called Taoism or Daoism, the word reaches furthest: the Tao is the source of all things and the manner in which they unfold when nothing forces them.
 
 The name covers two things that belong together. There is a body of early books, above all the *Tao Te Ching* and the *Zhuangzi*, read all over the world. And there is a religion with priests, temples, rituals, gods and practices of body and spirit, alive today in China, Taiwan, Hong Kong, Southeast Asia and beyond. Followers often see the second as rooted in the first.
@@ -19,6 +21,8 @@ It opens by saying that its subject cannot be captured in words. Still it goes o
 *Te*, the second word of the title, is often translated "virtue" or "power": the quality a thing has when it follows the Tao, as water has its own strength.
 
 ## Water, softness and the low place
+
+![Water flowing round hard boulders into a low quiet pool under bending willows.](/article-img/tradition-taoism/water-low-place.webp "Water takes the low place, gives way, and still wears down what is hard.")
 
 The favorite picture is water. "The highest excellence is like (that of) water. The excellence of water appears in its benefiting all things, and in its occupying, without striving (to the contrary), the low place which all men dislike. Hence (its way) is near to (that of) the Tao" ([chapter 8](/read/tao-te-ching/ttc/8)).
 
@@ -50,6 +54,8 @@ Much of the book speaks to rulers. The best government interferes little, avoids
 
 ## Zhuangzi
 
+![A butterfly fluttering above an empty sleeping mat in a soft bamboo grove.](/article-img/tradition-taoism/butterfly-dream.webp "Zhuangzi dreams he is a butterfly, and wakes unsure which of them is dreaming.")
+
 The second great book carries the name of Zhuang Zhou, a thinker of the fourth century before the common era. It is funny, strange and quick, full of talking trees, enormous birds and craftsmen who know more than princes.
 
 Its most famous page is very short: "Once upon a time, I, Chuang Tzŭ, dreamt I was a butterfly, fluttering hither and thither, to all intents and purposes a butterfly." He wakes, and then: "Now I do not know whether I was then a man dreaming I was a butterfly, or whether I am now a butterfly dreaming I am a man" ([chapter 2](/read/zhuangzi/zhuangzi/2), Herbert Giles's translation). The story loosens our grip on fixed distinctions and points to the way all things change into one another.
@@ -61,6 +67,8 @@ A third brings the Spirit of a river face to face with the ocean, which tells hi
 Zhuangzi meets death the same way, as one more of the Tao's changes, to be met without terror.
 
 ### The useless tree and the live tortoise
+
+![A vast twisted old tree on a hillside beside a footpath, a small stone shrine at its roots.](/article-img/tradition-taoism/useless-tree.webp "The useless tree lives out its years because no carpenter wants its wood.")
 
 A craftsman passes an enormous sacred tree and will not look at it. Its wood, he says, is good for nothing: a boat made from it would sink, furniture would break. That night the tree speaks to him in a dream and points out that fruit trees are stripped and broken because of their usefulness, while it has lived out its years ([chapter 4](/read/zhuangzi/zhuangzi/4)). What the world calls useless may be what lets a thing be itself.
 

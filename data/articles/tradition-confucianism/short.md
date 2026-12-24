@@ -10,6 +10,8 @@ Read the book itself, free: [the Analects of Confucius](/read/analects/analects/
 
 ## Core teachings and practice
 
+![A mossy stone well in a village courtyard, a small cloth ball lying at its very edge.](/article-img/tradition-confucianism/child-and-well.webp "Mencius's child about to fall into a well: compassion rises before any thought of reward.")
+
 The central virtue is ren, humaneness or goodness. It means seeking to establish others as one wishes to be established oneself ([Analects 6.28](/read/analects/analects/6#v28)). It takes shape through li, ritual and courtesy, which are empty without feeling behind them: "If a man be without the virtues proper to humanity, what has he to do with the rites of propriety?" ([Analects 3.3](/read/analects/analects/3#v3)). Family comes first. Care for parents, joined with reverence, and remembrance of ancestors are basic duties.
 
 Mencius, a century or more later, taught that human nature is good, and that anyone who suddenly saw a small child about to fall into a well would feel alarm and compassion ([Mencius 3.6](/read/mencius/mencius/3?v=ai-men#v6), AI translation). Xunzi argued that nature must be shaped by ritual and study. Later thinkers, such as Zhu Xi and Wang Yangming, developed what is often called Neo-Confucianism.
@@ -25,6 +27,8 @@ Government follows the same pattern as family life. A ruler leads by example: on
 About spirits and death Confucius is reserved. "While you do not know life, how can you know about death?" ([Analects 11.11](/read/analects/analects/11#v11)). He still treats the rites for the dead with full seriousness, and the Analects records that he sacrificed to the ancestors "as if they were present" ([Analects 3.12](/read/analects/analects/3#v12)).
 
 ## Books and next readings
+
+![A clear stream running downhill over smooth rocks among pines, misty mountains behind.](/article-img/tradition-confucianism/water-downhill.webp "Mencius: human nature tends to good as water tends to flow downward.")
 
 The Four Books are the [Analects](/read/analects/analects/1), [Mencius](/read/mencius/mencius/1?v=ai-men), the [Great Learning](/read/great-learning/great-learning/1) and the [Doctrine of the Mean](/read/mean/mean/1). We also hold the [Classic of Filial Piety](/read/hsiao-king/hsiao-king/1), the [Book of Documents](/read/shu-king/shu-king/1), [religious odes](/read/shih-king/shih-king/1) from the Book of Poetry and the [I Ching](/read/i-ching/i-ching/1).
 

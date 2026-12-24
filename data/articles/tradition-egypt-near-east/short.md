@@ -10,9 +10,13 @@ Read the book itself, free: [the Egyptian Book of the Dead](/read/book-of-the-de
 
 ## Egypt
 
+![A curved Egyptian boat carrying a glowing sun disk across dark water under the stars.](/article-img/tradition-egypt-near-east/sun-barque.webp "Ra the sun crossed the sky by day and the underworld by night.")
+
 Maat, truth and right order, was at the centre. Ra was the sun, Osiris lord of the dead, Isis his wife and Horus their son. The Book of the Dead is a collection of spells to help the dead. In its 125th chapter the dead person declares, "I am not a doer of wrong to men" ([125](/read/book-of-the-dead/book-of-the-dead/125#v7)), and pictures show the heart weighed against the feather of maat. The [Instruction of Ptah-hotep](/read/ptahhotep/ptahhotep/1) advises: "Be not proud because thou art learned" ([1.7](/read/ptahhotep/ptahhotep/1#v7)).
 
 ## Mesopotamia and neighbours
+
+![A stepped mud-brick ziggurat above a walled city and date palms at dusk, a river in front.](/article-img/tradition-egypt-near-east/ziggurat-evening.webp "In Mesopotamia each city had its chief god, and the temple was that god's house.")
 
 Each city had its god, honoured in a temple as in a house. In the creation poem [Enuma Elish](/read/enuma-elish/enuma-elish/1), Marduk makes the world and humankind is made "for the service of the gods" ([Tablet 6](/read/enuma-elish/enuma-elish/6#v26)). Gilgamesh, grieving his friend, seeks a way not to die and is told to eat, wash and "Cherish the little one holding thy hand" ([Tablet 10](/read/gilgamesh/gilgamesh/10#v10)). [Hammurabi's laws](/read/hammurabi/hammurabi/1) set out justice, severe and unequal by modern measure.
 

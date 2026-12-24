@@ -2,6 +2,8 @@
 
 ## A faith centered on a person
 
+![Sunrise over a lake ringed by hills, an empty fishing boat and nets on the shore below.](/article-img/tradition-christianity/galilee-morning.webp "The lake shore in Galilee, where the Gospels set much of Jesus' teaching and healing.")
+
 Christianity is the faith of those who follow Jesus of Nazareth and confess him as the Christ, a Greek word for the Hebrew *Messiah*, the anointed one. It began among Jews in the first century in the Roman province of Judaea and spread around the Mediterranean, east into Persia and Asia, and south into Africa. Today more than two billion people are Christian, on every inhabited continent.
 
 At its center is not first a book or a law but a person, and what Christians say happened to him. Christians have differed, sometimes sharply, over how to say it, how to worship and who holds authority. This study describes what they share, then describes the main families of churches each in its own terms.
@@ -9,6 +11,8 @@ At its center is not first a book or a law but a person, and what Christians say
 Read the book itself, free: [the Gospel according to John](/read/bible/jhn/1) in our library.
 
 ## Jesus
+
+![A rock tomb in a garden at dawn, its round stone rolled aside and light within.](/article-img/tradition-christianity/empty-tomb.webp "The empty tomb: Christians hold that Jesus rose on the third day.")
 
 The four Gospels, Matthew, Mark, Luke and John, tell of Jesus' life. He was born to Mary, grew up in Galilee, was baptized by John in the Jordan, and then went about teaching, healing and eating with people of every sort, including those others avoided. He spoke in parables about the kingdom of God. In Jerusalem he was arrested, and under the Roman governor Pontius Pilate he was crucified.
 
@@ -40,6 +44,8 @@ The same writer gives the confidence that follows: nothing, "neither death, nor 
 
 ## What he taught
 
+![A small coin on a stone floor in the light of a small oil lamp, a straw broom leaning by the wall.](/article-img/tradition-christianity/lost-coin.webp "The lost coin of Luke 15: a lamp lit and the house swept until it is found.")
+
 Asked for the greatest commandment, Jesus answered from the Jewish scriptures: "Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind." Then: "the second is like unto it, Thou shalt love thy neighbour as thyself. On these two commandments hang all the law and the prophets" ([Matthew 22:37–40](/read/bible/mat/22)).
 
 The Sermon on the Mount opens with blessings that turn ordinary expectations around: "Blessed are the poor in spirit: for theirs is the kingdom of heaven" ([Matthew 5:3](/read/bible/mat/5)), and "Blessed are the peacemakers: for they shall be called the children of God" (5:9). It goes further: "Love your enemies, bless them that curse you, do good to them that hate you" (5:44).
@@ -65,6 +71,8 @@ Paul puts love at the top: "And now abideth faith, hope, charity, these three; b
 The hope reaches past death. The last book of the Bible pictures a renewed creation where "God shall wipe away all tears from their eyes; and there shall be no more death" ([Revelation 21:4](/read/bible/rev/21)). Christians read the details of the end in many ways.
 
 ## The church and its worship
+
+![A broken flat loaf, a clay cup of wine and small clay jugs on a wooden table in a stone room.](/article-img/tradition-christianity/bread-and-cup.webp "Bread and cup, from Jesus' last meal: this do in remembrance of me.")
 
 The Book of Acts describes the first believers: "they continued stedfastly in the apostles’ doctrine and fellowship, and in breaking of bread, and in prayers" ([Acts 2:42](/read/bible/act/2)). Those four things still describe much of church life.
 

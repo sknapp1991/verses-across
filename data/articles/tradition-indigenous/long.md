@@ -4,6 +4,8 @@
 
 ## Many peoples, not one religion
 
+![A field of tall maize above a calm lake and misty volcanic mountains at dawn.](/article-img/tradition-indigenous/highland-milpa.webp "Highland Guatemala, home of the K'iche' Maya, whose Popol Vuh is in our library.")
+
 "Indigenous" is a word for a great number of distinct peoples in many parts of the world, with their own languages, lands, laws and sacred ways. There is no Indigenous religion. What a Diné family holds is not what a Lakota family holds, and neither is what a Yuwaalaraay family in Australia or a K'iche' Maya community in Guatemala holds.
 
 This study therefore speaks of particular peoples. The books our library holds are few, and each needs a word about who wrote it down. Most were recorded in the late nineteenth and early twentieth centuries by outsiders or people moving between worlds, at a time when many communities were under heavy pressure to give up their languages and ceremonies. These books preserve stories that people told, and we can be grateful for that. They are also shaped by their recorders, their audience and their day. Communities' own voices and modern scholarship may differ from them.
@@ -25,6 +27,8 @@ The K'iche' are a Maya people of highland Guatemala. The Popol Vuh, sometimes ca
 Our library holds Ximénez's Spanish, an AI translation from that Spanish into English, which is the one quoted here, and a short retelling by Lewis Spence. A translation from a translation loses things, and readers who want the K'iche' should turn to modern scholars and K'iche' speakers.
 
 ### Making people
+
+![Ears of yellow corn and white corn heaped together in a woven basket.](/article-img/tradition-indigenous/yellow-and-white-corn.webp "From the yellow and white maize the makers formed human flesh, the Popol Vuh says.")
 
 At the beginning there is only still water and sky, and the Creator and Former. The makers speak the world into being and then try to make beings who will know and honour them. The animals cannot speak their names. A person of mud falls apart. People of wood walk and multiply but have no heart or mind for their makers, and they are destroyed.
 
@@ -51,6 +55,8 @@ One of the proud beings the twins bring down is Vucub-caquix, Seven Macaw, who i
 The story is still alive. Maya people in Guatemala, many of whom speak K'iche', keep calendars, ceremonies and farming customs with long roots, often alongside Christian practice.
 
 ## The Diné (Navajo)
+
+![Red mesas and sagebrush under a white dawn sky, a blue mountain far off.](/article-img/tradition-indigenous/mountains-at-dawn.webp "White arose in the east: dawn over the Southwest, homeland of the Diné.")
 
 The Diné live chiefly in the southwest of what is now the United States. Our library has Washington Matthews's Navaho Legends, published in 1897. Matthews was an army surgeon who spent years among the Diné, learned from Navajo tellers and took the work seriously. It remains his English version, gathered in his time, and there are many other tellings.
 
@@ -79,6 +85,8 @@ Not every story is solemn. In one, two friends come upon a great spider busily c
 In many of these traditions a story is tied to a particular place. A mountain, a rock, a spring or a lake is not only scenery for the tale; the tale is part of what the place is. A person walking the country may be reminded at each turn of what happened there and what that asks of people now. This is one reason the loss of land has been so much more than the loss of property. It can also mean being kept from the places where teaching happens.
 
 ## The Yuwaalaraay of Australia
+
+![A grey crane standing among reeds in a shallow lake at sunset, eucalyptus trees behind.](/article-img/tradition-indigenous/crane-at-the-water.webp "In a Yuwaalaraay story the crane Bootoolgah is the one who first makes fire.")
 
 Aboriginal and Torres Strait Islander peoples are many, with hundreds of language groups and very long histories on their lands. Their law, stories and relationship to country are often spoken of in English as the Dreaming or Dreamtime, a word that does not do justice to the many terms in their own languages. The Dreaming is not only long ago. It is the pattern that still holds land, people and animals together.
 

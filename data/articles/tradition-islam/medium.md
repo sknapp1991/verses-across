@@ -2,6 +2,8 @@
 
 ## Surrender to the one God
 
+![An empty mosque courtyard at dawn, arches, dome and minaret reflected in a still pool.](/article-img/tradition-islam/courtyard-dawn.webp "A mosque courtyard at first light, the hour of the first of the five daily prayers.")
+
 The lines above are from the opening chapter of the Qur'an, *al-Fatiha*. Muslims recite it in every cycle of the daily prayers, so a person who prays says it many times a day. It holds much of Islam in a few lines: God is merciful, God is lord of everything, there will be a judgment, worship belongs to God alone, and people need to be guided.
 
 The Arabic word *islam* means surrender or submission to God, and a *muslim* is one who surrenders. The word is related to *salam*, peace. Muslims understand it as not a new religion but the original one, the faith of Adam, Noah, Abraham, Moses and Jesus, stated for the last time through Muhammad. There are close to two billion Muslims, in every part of the world. Arabic is the language of their scripture, though most Muslims are not Arabs.
@@ -12,6 +14,8 @@ Read the book itself, free: [the Qur'an, beginning with al-Fatiha](/read/quran/q
 
 ## God
 
+![A small hanging glass oil lamp glowing in a pointed niche in a plain white wall.](/article-img/tradition-islam/lamp-in-niche.webp "The Light Verse: a niche wherein is a lamp.")
+
 The first teaching is *tawhid*, the oneness of God. One of the shortest chapters of the Qur'an says it in four lines: "Say: He is Allah, the One! Allah, the eternally Besought of all! He begetteth not nor was begotten. And there is none comparable unto Him" ([Qur'an 112:1–4](/read/quran/quran/112)). *Allah* is the Arabic word for God, used by Arabic-speaking Jews and Christians too.
 
 Nothing is like God: "Naught is as His likeness; and He is the Hearer, the Seer" ([42:11](/read/quran/quran/42)). Muslim worship therefore has no image of God. Yet God is not far off. "We are nearer to him than his jugular vein" ([50:16](/read/quran/quran/50)), and "when My servants question thee concerning Me, then surely I am nigh. I answer the prayer of the suppliant when he crieth unto Me" ([2:186](/read/quran/quran/2)).
@@ -21,6 +25,8 @@ The verse Muslims call the Throne Verse is among the most recited: "Allah! There
 Muslim tradition gathers God's names, commonly counted as ninety-nine, and the two heard most are the Merciful and the Compassionate. A *hadith qudsi*, a saying in which the Prophet reports God's own words, puts it this way: "My mercy prevails over My anger" ([Forty Hadith Qudsi 1](/read/hadith/qudsi/1?v=hadith-en-ai), an AI translation from the Arabic made for this site).
 
 ## Prophets and books
+
+![A bare desert mountain with a small cave near its summit under a sky full of stars.](/article-img/tradition-islam/mountain-night.webp "A mountain near Mecca by night: tradition places the first revelation in a cave there.")
 
 Muslims believe God has sent guidance to people again and again. The Qur'an teaches them to say: "We believe in Allah and that which is revealed unto us and that which was revealed unto Abraham, and Ishmael, and Isaac, and Jacob, and the tribes, and that which Moses and Jesus received, and that which the prophets received from their Lord. We make no distinction between any of them, and unto Him we have surrendered" ([2:136](/read/quran/quran/2)). The Torah, the Psalms and the Gospel are named as earlier scriptures. Jesus is honored as a prophet and Messiah, born of the virgin Mary; he is not held to be God or God's son.
 
@@ -45,6 +51,8 @@ The Qur'an names the same articles of faith and warns against disbelief in them 
 It also gives human beings a high task. God tells the angels, "I am about to place a viceroy in the earth" ([2:30](/read/quran/quran/2)); many Muslims read this as making people caretakers of the world. And it states why they were made: "I created the jinn and humankind only that they might worship Me" ([51:56](/read/quran/quran/51)). Worship here is wide. It includes prayer, and it includes honest work and care for others done for God's sake.
 
 ## The Five Pillars
+
+![White tents and resting camels in a broad desert valley between brown mountains at sunrise.](/article-img/tradition-islam/road-to-the-house.webp "Pilgrims' tents in a desert valley: the hajj, once in a lifetime for those able.")
 
 The same hadith of Gabriel gives the outward practice. "Islam is that you bear witness that there is no god but Allah and that Muhammad is the Messenger of Allah, that you establish the prayer, give the zakat, fast in Ramadan, and make the pilgrimage to the House if you are able to find a way there" ([Forty Hadith of an-Nawawi 2](/read/hadith/nawawi/1?v=hadith-en-ai)). These are called the Five Pillars. Another report says plainly, "Islam is built on five things" ([Nawawi 3](/read/hadith/nawawi/1?v=hadith-en-ai)).
 

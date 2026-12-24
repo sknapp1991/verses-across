@@ -7,6 +7,8 @@
 
 ## What this doorway covers
 
+![An immense ash tree filling a twilight sky, its roots reaching down to a dark well.](/article-img/tradition-european/world-ash.webp "Yggdrasil, the ash at the centre of the Norse world, green by the well of Urd.")
+
 Europe before Christianity, and in places alongside it for a long while, was home to many peoples with their own gods, rites and stories: Norse and other Germanic peoples, Celtic peoples, Finns and their neighbours, Slavs, Balts and others. Greece and Rome have a doorway of their own. They had no single religion in common, and it is safer to speak of several traditions than of one.
 
 Most of these peoples did not write their religion down. What we have comes from a few kinds of source: remarks by Roman or Christian outsiders, archaeology and place names, and poems and tales written down after the change of faith, often by Christians. The books in our library are of this last kind. They preserve a great deal, but they are not scriptures that a pagan community handed on, and they need to be read with that in mind.
@@ -67,6 +69,8 @@ The second half of the Poetic Edda turns from gods to people: Sigurd the dragon 
 
 ## Wisdom for living
 
+![An open longhouse door on a snowy night, firelight spilling out, water and a towel set ready.](/article-img/tradition-european/guest-door.webp "The Hovamol asks fire, water, towels and a welcome for a guest come in from the cold.")
+
 The same poem, the Hovamol, holds a long run of practical counsel, much of it about guests, friends, drink and caution. It praises independence: "Better a house, though a hut it be, / A man is master at home" ([Hovamol 36](/read/edda/poetic-edda/2#v36)). It values friendship kept up with gifts ([Hovamol 41](/read/edda/poetic-edda/2#v41)). And it warns against wanting to know too much: "A measure of wisdom each man shall have, / But never too much let him know" ([Hovamol 56](/read/edda/poetic-edda/2#v56)), for the one who does not see his fate ahead is freest from sorrow.
 
 The most quoted lines concern reputation. Wealth and kin pass away, and so does oneself; what lasts is the name one leaves ([Hovamol 77](/read/edda/poetic-edda/2#v77)).
@@ -97,6 +101,8 @@ The change to Christianity came at different times and in different ways: by mis
 
 ## Part two: the Welsh tales
 
+![A white horse with a golden bridle walking past a grassy mound in misty green hills.](/article-img/tradition-european/white-horse.webp "Rhiannon's horse, which none could overtake until Pwyll simply asked her to stop.")
+
 The Celtic-speaking peoples once stretched across much of Europe. About the religion of the ancient Gauls and Britons we know mostly from Roman writers, inscriptions and archaeology. The literature that survives from Wales and Ireland was written down by Christians in the Middle Ages. Our library holds the Welsh [Mabinogion](/read/mabinogion/mabinogion/6) in Lady Charlotte Guest's translation; we do not yet hold the Irish tales.
 
 The Mabinogion is a set of medieval stories. It is not a religious book and its people are not presented as worshipping gods. Many scholars have seen in some of its figures a memory of older deities; how much is there is debated.
@@ -114,6 +120,8 @@ In the tale of Math, two men skilled in enchantment make a wife for a young man 
 The last tale in Guest's collection tells of the poet [Taliesin](/read/mabinogion/mabinogion/12), who passes through many shapes before his birth as a bard and boasts in verse of all he has been and seen. It comes from a later layer than the rest, and it shows how much wonder could gather around the figure of an inspired poet. Poets held an honoured place in medieval Welsh and Irish society, and praise and satire from them were taken seriously.
 
 ## Part three: the Finnish songs
+
+![A kantele on a rock beside a still northern lake ringed with birches, a teal on the water.](/article-img/tradition-european/kantele-shore.webp "The kantele, whose playing in the Kalevala moves every living thing.")
 
 The Kalevala is different again. In the nineteenth century a doctor, Elias Lönnrot, travelled in Finland and Karelia collecting songs that singers had handed down by memory. He arranged them, with some linking lines of his own, into one long epic, first published in 1835 and in its fuller form in 1849. So it preserves very old material, but its shape is his.
 

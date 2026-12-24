@@ -4,6 +4,8 @@
 
 ## What Zoroastrianism is
 
+![Sunrise over snowy mountains, cypress trees and a clear stream on a high plateau.](/article-img/tradition-zoroastrianism/dawn-over-iran.webp "Light over the Iranian highlands, where the faith of Zarathustra arose.")
+
 Zoroastrianism is the faith that looks to the prophet Zarathustra, known in Greek as Zoroaster. It arose among Iranian peoples in very ancient times and was for more than a thousand years the leading religion of Iran, under the Persian empires and after. Today its followers are a small community, found mainly in India, where they are called Parsis and Iranis, in Iran, and in cities around the world.
 
 Its central figure of worship is Ahura Mazda, the "Wise Lord," the good creator. Its followers call themselves Mazdayasnians, worshippers of Mazda. Its best-known summary of the good life is short enough for a child to learn: good thoughts, good words, good deeds.
@@ -42,6 +44,8 @@ Later Zoroastrian writing draws the line between good and evil very sharply. Ohr
 
 ## Two spirits and a choice
 
+![A footpath forking at a standing stone, one way into a sunlit valley and the other into storm.](/article-img/tradition-zoroastrianism/two-paths.webp "Yasna 30: two spirits, and each person's own choice between them.")
+
 The most quoted hymn, Yasna 30, speaks of two primal spirits, "as to thought, as to word, and as to deed," one better and one worse, and says: "between these two let the wisely acting choose aright" ([Yasna 30.3](/read/gathas/gathas/3#v3)). The more bounteous spirit chose righteousness, and the other chose what was worst ([Yasna 30.5](/read/gathas/gathas/3#v5)). The same hymn ends by speaking of long harm for the wicked and blessing for the righteous ([Yasna 30.11](/read/gathas/gathas/3#v11)).
 
 The opening of the hymn places the choice on each person: it is a decision "man and man, each individually for himself." This emphasis on free choice runs through the tradition. A human being is not a bystander in the struggle between good and evil. What one thinks, says and does adds weight to one side or the other.
@@ -74,6 +78,8 @@ The story gives human beings a purpose. The world is a field where the struggle 
 
 ## Purity and the care of creation
 
+![An ox standing in a ploughed field of new shoots beside a water channel in morning light.](/article-img/tradition-zoroastrianism/sowing-field.webp "He who sows corn, sows holiness: farming as holy work in the Vendidad.")
+
 For Zoroastrians the good creation includes not only people but fire, water, earth, plants and animals. Keeping them clean is a religious duty. The [Vendidad](/read/vendidad/vendidad/1), a later book much concerned with purity, puts it strongly: "Purity is for man, next to life, the greatest good" ([Vendidad 5.21](/read/vendidad/vendidad/5#v21)), and it goes on to speak of the person who cleanses himself with good thoughts, words and deeds.
 
 The same book treats farming as holy work. Asked who gives the earth great joy, Ahura Mazda names the one who grows corn, grass and fruit and waters dry ground ([Vendidad 3.23](/read/vendidad/vendidad/3#v23)), and then: "He who sows corn, sows holiness" ([Vendidad 3.31](/read/vendidad/vendidad/3#v31)). It adds plainly that no one who does not eat has strength for holy work or for farming ([Vendidad 3.33](/read/vendidad/vendidad/3#v33)). Fasting as a religious discipline has generally not been encouraged.
@@ -101,6 +107,8 @@ After the Arab conquest in the seventh century, Iran gradually became mostly Mus
 In the nineteenth and twentieth centuries the Parsis became prominent in trade, industry and public life in India, and more recently many Zoroastrians from India, Iran and Pakistan have settled in North America, Britain, Australia and elsewhere.
 
 ## Fire
+
+![A steady fire in a great silver urn on a stone pedestal in a quiet temple chamber.](/article-img/tradition-zoroastrianism/sacred-fire.webp "Fire, a sign of purity and of God's presence, tended through the watches of the day.")
 
 Zoroastrians pray facing a source of light, and fire has a special place as a sign of the purity and presence of God. They do not regard themselves as worshipping fire for its own sake. In a fire temple the sacred fire is tended by priests through the watches of the day and night, fed with fragrant wood. Some of these fires have been kept burning for centuries. The chief temples are places of quiet prayer, and many are open only to members of the community.
 

@@ -2,6 +2,8 @@
 
 ## Many paths, one family
 
+![A carved stone temple tower mirrored in a stepped tank at sunrise, strings of marigolds along the walls.](/article-img/tradition-hinduism/temple-dawn.webp "A temple and its tank at sunrise, one face of a great family of traditions.")
+
 Hinduism has no single founder, no single scripture and no one body that decides what all Hindus must believe. It is a great family of traditions that grew up in India over some three thousand years and more, and that share words, stories, festivals and ways of worship. More than a billion people are Hindu, most of them in India and Nepal.
 
 The name "Hindu" comes from an old word for the land of the river Indus. Many Hindus speak of their way as *sanatana dharma*, the eternal *dharma*. *Dharma* is a large word: it means the order that holds the world up, and also the right conduct that belongs to a person in their place in it.
@@ -31,6 +33,8 @@ The oldest scriptures are the four *Vedas*: the Rig, Sama, Yajur and Atharva. Th
 The Rig Veda begins with praise of the fire that carries offerings: "I Laud Agni, the chosen Priest, God, minister of sacrifice" ([Rig Veda 1.1.1](/read/vedas/rv1/1)). Its most famous single verse, the *Gayatri*, is still recited daily by many: "May we attain that excellent glory of Savitar the God: So May he stimulate our prayers" ([Rig Veda 3.62.10](/read/vedas/rv3/62)). Savitar is the sun as giver of life. The collection ends with a prayer for agreement: "One and the same be your resolve, and be your minds of one accord" ([Rig Veda 10.191.4](/read/vedas/rv10/191)).
 
 ## The Upanishads: the Self
+
+![A clay bowl of water with salt dissolving in it, a split fig and its seeds on a reed mat.](/article-img/tradition-hinduism/salt-in-water.webp "Salt in water and the seed of a fig: a father teaches Svetaketu about the Self.")
 
 The *Upanishads* come at the end of the Vedic collections and turn from ritual to questions. What is it that, once known, makes everything else known? So a householder asks a sage in the [Mundaka Upanishad](/read/upanishads/mundaka/1).
 
@@ -78,6 +82,8 @@ The year follows a lunar calendar adjusted to the sun. *Navaratri* ends in many 
 
 ## The Bhagavad Gita
 
+![A chariot with white horses waiting on a plain at dawn between two distant lines of banners.](/article-img/tradition-hinduism/chariot-between-armies.webp "The chariot between two armies, where the Bhagavad Gita is spoken.")
+
 Inside the Mahabharata sits its best-known part, the *Bhagavad Gita*, "the Song of the Lord." On the battlefield the warrior Arjuna sees relatives and teachers in both armies and will not fight. His charioteer is Krishna, who answers him and gradually shows himself to be God.
 
 Krishna begins with the self: "He is not born, nor doth he die; nor having been, ceaseth he any more to be" ([Gita 2.20](/read/gita/gita/2), Annie Besant's translation). Then he teaches action without grasping: "Thy business is with the action only, never with its fruits; so let not the fruit of action be thy motive, nor be thou to inaction attached" ([2.47](/read/gita/gita/2)).
@@ -103,6 +109,8 @@ Teachers often speak of several paths, or *yogas*, which a person may combine.
 **The path of meditation**: discipline of body, breath and mind. Its classic text is Patanjali's [*Yoga Sutras*](/read/yoga-sutras/ys/1), whose second line defines its aim: "Yoga is the restriction of the fluctuations of mind-stuff" ([1.2](/read/yoga-sutras/ys/1?v=woods), James Haughton Woods's translation). Its eight limbs begin with moral restraints: "Non-killing, truthfulness, non-stealing, continence, and non-receiving are called Yamas" ([2.30](/read/yoga-sutras/ys/2?v=vivekananda), Swami Vivekananda's translation).
 
 ## Worship and daily life
+
+![A brass oil lamp, marigolds, leaves, a banana and a water pot on a small wooden shelf.](/article-img/tradition-hinduism/home-puja.webp "A leaf, a flower, a fruit, water: what may be offered with love at a home shrine.")
 
 At the center of Hindu worship is *puja*: offering light, water, flowers and food to an image of God, at a home shrine or in a temple. The image (*murti*) is understood as a place where God is truly present to be seen. To go and see it, and be seen, is called *darshan*. Food offered and returned is *prasad*, a blessing to share.
 

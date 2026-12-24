@@ -4,6 +4,8 @@
 
 ## Many peoples, many traditions
 
+![A green river winding through an old forest grove, golden morning light falling on the still water.](/article-img/tradition-african-diaspora/grove-river.webp "A river through an old forest grove, like the one honoured for the river orisha Oshun at Osogbo.")
+
 There is no single African religion. Africa is a continent of a great many peoples and languages, and each has had its own ways of understanding God, the spirits, the dead, the land and the good life. Alongside these, millions of Africans today are Christians or Muslims, and many draw on more than one inheritance.
 
 The word "Diaspora" here means traditions carried and remade by Africans and their descendants in the Americas, above all through the Atlantic slave trade: Haitian Vodou, Lucumí (often called Santería) in Cuba, Candomblé in Brazil and others. They have their own histories and are not simply copies of what came before.
@@ -46,6 +48,8 @@ This is a place where a reader from another background may find much to think ab
 
 ### The world from water
 
+![A rooster scratching soil on a small mound of new land in a wide water at dawn, old iron bars and a cloth beside it.](/article-img/tradition-african-diaspora/land-from-water.webp "In the Yoruba tale of Oranyan, a cock scatters soil on the water and land appears.")
+
 The first tale tells how Oranyan, youngest grandson of King Oduduwa, was away hunting when the inheritance was divided. All that was left to him was "twenty-one pieces of iron, a cock, and some soil tied up in a rag" ([The Kingdom of the Yorubas](/read/yoruba/yl/1#v1)). The earth at that time was covered with water. He spread the iron on the water, then the cloth, the soil and the cock. The bird scratched and scattered the soil, and land appeared; the iron became the metals hidden underground ([The Kingdom of the Yorubas](/read/yoruba/yl/1#v4)). His relatives wanted to live on the land, and so he became king of them all.
 
 The story is about the beginning of the world and also about kingship: the one who seemed to get the least became the greatest. Other Yoruba tellings give the making of the earth to Obatala or Oduduwa, so this is one version among several.
@@ -65,6 +69,8 @@ Some tales explain the look of things or the origin of a custom: how facial mark
 Many of the tales are animal fables, with Tortoise as a sharp-witted, greedy and often unlucky hero. In one, his friend Pigeon tricks him, then repents, and the birds come "like a wind, beating out the fire with their wings" to save him ([Tortoise and Pigeon](/read/yoruba/yl/38#v14)). Tales like these were told for enjoyment and also carried lessons about greed, promises and friendship. Other stories in the book include [Moremi](/read/yoruba/yl/10), a woman of Ile-Ife whose sacrifice saves her people, [Orisa Oko](/read/yoruba/yl/9), [the Iroko tree](/read/yoruba/yl/8), where a spirit is said to live, and [the Staff of Oranyan](/read/yoruba/yl/25).
 
 ### Promises to the unseen
+
+![A huge old tree at dusk among thatched houses, a tied cloth bundle between its roots and a small bird nearby.](/article-img/tradition-african-diaspora/iroko-tree.webp "Oluronbi and the Iroko tree: turned into a small bird, she sings of what she promised.")
 
 Several tales turn on a promise. In the story of Moremi, the land is raided by enemies who look so strange that people take them for a punishment sent by the gods. Moremi promises the god of a stream a fine sacrifice, lets herself be captured, and learns that the raiders are ordinary men dressed in grass. She returns and her people are saved. Then the god of the stream asks for her son ([Moremi](/read/yoruba/yl/10#v7)). In this telling the boy is only half dead, climbs to heaven on a rope of grass and is expected to return.
 
@@ -93,6 +99,8 @@ These few lines cannot do justice to any of them, and hundreds of other peoples 
 The same care applies across the continent. Among the Maasai of East Africa the one God is called Enkai, and prayers ask for rain, cattle and children. Among the Shona of Zimbabwe, the great God Mwari and the family's ancestral spirits have each had their place, and mbira music accompanies ceremonies that call on the ancestors. In the Horn of Africa and along the Nile, Christianity has been present since its early centuries and has its own ancient literature.
 
 ## Across the Atlantic
+
+![A hand drum on a rock beside a heavy evening sea, a small sailing ship far off on the horizon.](/article-img/tradition-african-diaspora/across-the-ocean.webp "Millions were carried across the Atlantic in slavery, and their songs and rhythms went with them.")
 
 Between the sixteenth and nineteenth centuries millions of Africans were carried in slavery to the Americas. Religious knowledge travelled with them in memory, song and rhythm. In new lands, often under Christian rule that forbade their practices, people from different nations gathered, combined what they had and made new communities. Vodou, Lucumí and Candomblé have all been persecuted and caricatured, and their practitioners still meet unfair stereotypes.
 

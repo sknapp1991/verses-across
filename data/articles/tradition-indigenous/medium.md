@@ -4,6 +4,8 @@
 
 ## Many peoples, not one religion
 
+![A field of tall maize above a calm lake and misty volcanic mountains at dawn.](/article-img/tradition-indigenous/highland-milpa.webp "Highland Guatemala, home of the K'iche' Maya, whose Popol Vuh is in our library.")
+
 "Indigenous" is a word for a great number of distinct peoples in many parts of the world, with their own languages, lands, laws and sacred ways. There is no Indigenous religion. What a Diné family holds is not what a Lakota family holds, and neither is what a Yuwaalaraay family in Australia or a K'iche' Maya community in Guatemala holds.
 
 This study therefore speaks of particular peoples. The books our library holds are few, and each needs a word about who wrote it down. Most were recorded in the late nineteenth and early twentieth centuries by outsiders or people moving between worlds, at a time when many communities were under heavy pressure to give up their languages and ceremonies. These books preserve stories that people told, and we can be grateful for that. They are also shaped by their recorders, their audience and their day. Communities' own voices and modern scholarship may differ from them.
@@ -20,6 +22,8 @@ Our library holds Ximénez's Spanish, an AI translation from that Spanish into E
 
 ### Making people
 
+![Ears of yellow corn and white corn heaped together in a woven basket.](/article-img/tradition-indigenous/yellow-and-white-corn.webp "From the yellow and white maize the makers formed human flesh, the Popol Vuh says.")
+
 At the beginning there is only still water and sky, and the Creator and Former. The makers speak the world into being and then try to make beings who will know and honour them. The animals cannot speak their names. A person of mud falls apart. People of wood walk and multiply but have no heart or mind for their makers, and they are destroyed.
 
 At last the makers find the right material. "From Paxil and from Cayala, as they were called, came the yellow ears of corn and the white ones." Animals show the way, and from the maize is made the flesh of human beings ([Part Three, Chapter 1](/read/popol-vuh-full/popol-vuh-full/25#v2), AI translation). Maize remains at the centre of Maya life and thought.
@@ -33,6 +37,8 @@ The wooden people do not last. The book says they were "finished off, destroyed 
 Much of the book follows two heroes, Hunahpu and Xbalanque. They bring down proud beings who claim more than they are, and then go down to Xibalba, the underworld, whose lords had killed their father and uncle. They play the ball game, pass through houses of darkness, knives, cold, jaguars and fire, and by wit and courage overcome the lords. Afterwards they rise as sun and moon ([Part Two, Chapter 14](/read/popol-vuh-full/popol-vuh-full/24)). The later part of the book tells of the ancestors, the first dawn and the lineages of the K'iche' rulers.
 
 ## The Diné (Navajo)
+
+![Red mesas and sagebrush under a white dawn sky, a blue mountain far off.](/article-img/tradition-indigenous/mountains-at-dawn.webp "White arose in the east: dawn over the Southwest, homeland of the Diné.")
 
 The Diné live chiefly in the southwest of what is now the United States. Our library has Washington Matthews's Navaho Legends, published in 1897. Matthews was an army surgeon who spent years among the Diné, learned from Navajo tellers and took the work seriously. It remains his English version, gathered in his time, and there are many other tellings.
 
@@ -55,6 +61,8 @@ Lakota people often use the phrase mitakuye oyasin, "all my relatives," to expre
 Not every story is solemn. In one, two friends come upon a great spider busily chipping flint into arrowheads. The impulsive one wants to hit him; the thoughtful one says to leave him, since he is doing a great good ([Unktomi and the Arrowheads](/read/sioux/sioux/18#v4)). The rest of the tale bears out the warning. In another, an old hermit who gathers medicine roots is visited night after night by a mysterious caller, follows a trail of corn and finds a cache; the people thank him as the one who discovered corn ([The Hermit, or the Gift of Corn](/read/sioux/sioux/22#v11)). Such tales are told for delight and also teach patience, respect and generosity.
 
 ## The Yuwaalaraay of Australia
+
+![A grey crane standing among reeds in a shallow lake at sunset, eucalyptus trees behind.](/article-img/tradition-indigenous/crane-at-the-water.webp "In a Yuwaalaraay story the crane Bootoolgah is the one who first makes fire.")
 
 Aboriginal and Torres Strait Islander peoples are many, with hundreds of language groups and very long histories on their lands. Their law, stories and relationship to country are often spoken of in English as the Dreaming or Dreamtime, a word that does not do justice to the many terms in their own languages. The Dreaming is not only long ago. It is the pattern that still holds land, people and animals together.
 

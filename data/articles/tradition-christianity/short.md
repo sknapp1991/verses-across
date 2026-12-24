@@ -6,11 +6,15 @@ Read the book itself, free: [the Gospel according to John](/read/bible/jhn/1) in
 
 ## What it teaches
 
+![A rock tomb in a garden at dawn, its round stone rolled aside and light within.](/article-img/tradition-christianity/empty-tomb.webp "The empty tomb: Christians hold that Jesus rose on the third day.")
+
 Christians believe in one God, Father, Son and Holy Spirit. They hold that in Jesus "the Word was made flesh, and dwelt among us" ([John 1:14](/read/bible/jhn/1)), that he was crucified under Pontius Pilate and that he rose from the dead. Paul passes on an early summary: "Christ died for our sins according to the scriptures; And that he was buried, and that he rose again the third day" ([1 Corinthians 15:3–4](/read/bible/1co/15)).
 
 Jesus named two great commandments, to love God with all one's heart and to "love thy neighbour as thyself" ([Matthew 22:39](/read/bible/mat/22)). He also said, "Love your enemies" ([Matthew 5:44](/read/bible/mat/5)). The New Testament speaks of salvation as God's gift: "by grace are ye saved through faith" ([Ephesians 2:8](/read/bible/eph/2)). It also says that "faith, if it hath not works, is dead" ([James 2:17](/read/bible/jas/2)).
 
 ## How it is lived
+
+![A broken flat loaf, a clay cup of wine and small clay jugs on a wooden table in a stone room.](/article-img/tradition-christianity/bread-and-cup.webp "Bread and cup, from Jesus' last meal: this do in remembrance of me.")
 
 Baptism with water is the doorway into the church, and the Lord's Supper remembers Jesus' last meal: "this do in remembrance of me" ([Luke 22:19](/read/bible/luk/22)). Most Christians worship on Sunday. Many follow a year that runs through Advent, Christmas, Lent, Easter and Pentecost, and many pray the prayer that begins "Our Father which art in heaven" ([Matthew 6:9](/read/bible/mat/6)).
 

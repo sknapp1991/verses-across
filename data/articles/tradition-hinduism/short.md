@@ -6,9 +6,13 @@ Read the book itself, free: [the Bhagavad Gita](/read/gita/gita/2) in our librar
 
 ## What it teaches
 
+![A clay bowl of water with salt dissolving in it, a split fig and its seeds on a reed mat.](/article-img/tradition-hinduism/salt-in-water.webp "Salt in water and the seed of a fig: a father teaches Svetaketu about the Self.")
+
 The many gods are often understood as names or faces of one, whether a personal God or *Brahman*, the ground of all being. Most schools teach that the self passes through many births, that action (*karma*) bears fruit, and that release (*moksha*) is possible. An Upanishad prays: "Lead me from the unreal to the real! Lead me from darkness to light! Lead me from death to immortality!" ([Brihadaranyaka 1.3.28](/read/upanishads/brihadaranyaka/2#v33), Max Müller).
 
 ## How it is lived
+
+![A brass oil lamp, marigolds, leaves, a banana and a water pot on a small wooden shelf.](/article-img/tradition-hinduism/home-puja.webp "A leaf, a flower, a fruit, water: what may be offered with love at a home shrine.")
 
 Teachers speak of paths of action, devotion, knowledge and meditation. In the Gita, Krishna says, "Thy business is with the action only, never with its fruits" ([2.47](/read/gita/gita/2), Besant), and accepts "a leaf, a flower, a fruit, water" given with devotion ([9.26](/read/gita/gita/9)). Worship at home and temple, festivals such as *Diwali* and *Holi*, pilgrimage and fasting shape the year.
 
@@ -27,6 +31,8 @@ The four [Vedas](/read/vedas/rv1/1) and the [Upanishads](/read/upanishads/isha/1
 Alongside release, tradition names right conduct, prosperity and love as worthy aims of a life. The Gita offers its devotee a clear portrait to grow into: one "who beareth no ill-will to any being, friendly and compassionate" ([12.13](/read/gita/gita/12), Besant). The same book speaks with wide welcome: "However men approach Me, even so do I welcome them" ([4.11](/read/gita/gita/4)).
 
 ## Stories and the Gita
+
+![A chariot with white horses waiting on a plain at dawn between two distant lines of banners.](/article-img/tradition-hinduism/chariot-between-armies.webp "The chariot between two armies, where the Bhagavad Gita is spoken.")
 
 Many Hindus meet their tradition through stories. In the *Ramayana*, Rama accepts exile to keep his father's word, Sita goes with him, and Hanuman helps to find her when she is carried off. In the Gita, set on a battlefield, the warrior Arjuna will not fight, and his charioteer Krishna answers him and shows himself to be God. "Whenever there is decay of righteousness, O Bhârata ... then I Myself come forth" ([4.7](/read/gita/gita/4)).
 

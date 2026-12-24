@@ -10,6 +10,8 @@ Read the book itself, free: [the Yoga Sutras](/read/yoga-sutras/ys/1) in our lib
 
 ## Texts and teachings
 
+![Two white horses harnessed to an empty two-wheeled chariot on a forest road, the reins running back toward it.](/article-img/tradition-yoga/reins-and-horses.webp "The Katha Upanishad: the body is a chariot, the mind the reins, the senses horses.")
+
 The Katha Upanishad pictures the self riding in a chariot, with the intellect as charioteer and "the mind the reins" ([3.3](/read/upanishads/katha/3#v3)).
 
 The Bhagavad Gita speaks of yoga as action without grasping ("equilibrium is called yoga," [2.48](/read/gita/gita/2#v48)), as seated meditation, as devotion to God and as knowledge. It admits the mind is hard to curb, "but it may be curbed by constant practice and by dispassion" ([6.35](/read/gita/gita/6#v35)).
@@ -19,6 +21,8 @@ Patanjali's Yoga Sutras define the aim: "Yoga is the restriction of the fluctuat
 The later [Hatha Yoga Pradipika](/read/hyp/hyp/1) works with body and breath as a staircase to meditation. It assumes a teacher, and some of its techniques are risky to try alone.
 
 ## What the practice aims at
+
+![A brass lamp with a perfectly still flame in a sheltered stone alcove.](/article-img/tradition-yoga/windless-lamp.webp "As a lamp in a windless place does not flicker, so is the settled mind.")
 
 The classic texts begin from a problem: people are pulled about by wanting and fearing and mistake what they are. In most of these traditions this goes on from life to life, and the hope is to be free. Patanjali says that when the mind is stilled, "the Seer comes to consciousness in his proper nature" ([1.3](/read/yoga-sutras/ys/1#v3), Johnston). His school distinguishes pure awareness from the mind; others understand the goal as union with God or with the one reality.
 

@@ -2,6 +2,8 @@
 
 ## The way of the disciple
 
+![A gilded domed shrine on white marble in the middle of a pool at dawn, reached by a long causeway.](/article-img/tradition-sikhism/golden-temple.webp "A gilded gurdwara in its pool, after the Harmandir Sahib at Amritsar, open on every side.")
+
 *Sikh* means a learner or disciple. Sikhism, which many Sikhs call *Sikhi*, is the way of those who follow the teaching of Guru Nanak and the nine Gurus after him, and who today look to their scripture, the Guru Granth Sahib, as their living Guru. It began in the Punjab, in the north of the Indian subcontinent, about five hundred years ago. There are roughly twenty-five million Sikhs, most in India, with large communities in Britain, North America and elsewhere.
 
 The word *guru* means teacher, one who leads from darkness to light. In Sikh use it names the ten human teachers, the scripture, and God as the true teacher behind both.
@@ -36,6 +38,8 @@ Effort matters, and so does gift. Sikh teaching speaks constantly of God's *nada
 
 ## Truthful living
 
+![A sickle, a tied sheaf and a cloth of flatbread at the edge of a golden wheat field.](/article-img/tradition-sikhism/honest-work.webp "Earn by honest work and share what you have: two of three practices.")
+
 Sikhism places great weight on how one lives. One line is quoted constantly: "Truth is higher than everything; but higher still is truthful living" ([ang 62](/read/ggs/siree-raag/49)).
 
 Sikhs often sum up the life in three practices.
@@ -53,6 +57,8 @@ To these is added *seva*, selfless service: "In the midst of this world, do seva
 Sikhs are householders. The Gurus did not ask their followers to leave family and work for the forest or the monastery. Holiness is to be lived at home, in the field, the shop and the office.
 
 ## Equality
+
+![Steel plates of flatbread and lentils on long floor mats in a bright hall, ready for those who come.](/article-img/tradition-sikhism/langar-rows.webp "The langar: a free meal for anyone, everyone seated at the same level.")
 
 The scripture rejects ranking people by birth. "Recognize the Lord's Light within all, and do not consider social class or status; there are no classes or castes in the world hereafter" ([ang 349](/read/ggs/raag-aasaa/3)). Guru Nanak also answers the low view of women found in his time: "From woman, man is born; within woman, man is conceived; to woman he is engaged and married" ([ang 473](/read/ggs/raag-aasaa/127)). The passage goes on to ask why she should be called bad, from whom kings are born.
 
@@ -85,6 +91,8 @@ Near its end a short seal by Guru Arjan describes the whole book as a dish set b
 Our library has the Gurmukhi text and Sant Singh Khalsa's English translation, which the translator made freely available. A translation cannot carry the music or the layers of the original, and many Sikhs hold that the Guru is the Gurmukhi itself.
 
 ## Worship and the year
+
+![A pair of tabla drums and a hand-pumped harmonium with its bellows open, on a white cloth with marigolds.](/article-img/tradition-sikhism/kirtan-instruments.webp "Drums and a little harmonium for kirtan, the singing of hymns that fills a gurdwara.")
 
 Sikh worship is mostly hearing and singing. *Kirtan*, the singing of hymns from the scripture, fills the gurdwara. The service usually includes the *Ardas*, a standing community prayer that remembers God, the Gurus and those who suffered for the faith, and closes by asking for the good of all people. A sweet food, *karah prashad*, is shared with everyone present. Sikhs have no ordained priesthood; any Sikh with the learning, woman or man, may read and lead, though practice about who does so varies between gurdwaras.
 

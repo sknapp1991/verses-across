@@ -4,6 +4,8 @@
 
 ## What the Bahá'í Faith is
 
+![A white domed house of worship in a formal garden, paths leading to it through cypresses and flowers.](/article-img/tradition-bahai/temple-garden.webp "A domed house of worship set in gardens, open to people of every faith or none.")
+
 The Bahá'í Faith is a religion that began in nineteenth-century Iran and has since spread to most countries of the world. Its followers are usually counted in the millions. Its founder is Bahá'u'lláh, a title meaning "the Glory of God," who lived from 1817 to 1892.
 
 Three ideas are often given as the heart of it. There is one God. The great religions come from that one God, who has taught humanity through a series of messengers. And the human race is one family, which is now called to live as one. Bahá'ís see Bahá'u'lláh as the messenger for this age, bringing teachings suited to a world in which all peoples are coming into contact.
@@ -22,6 +24,8 @@ His eldest son, 'Abdu'l-Bahá, was appointed to lead the community and to explai
 
 ## One God and many messengers
 
+![A round silver mirror on a stone ledge reflecting the rising sun into a quiet room, a rose beside it.](/article-img/tradition-bahai/mirror-and-sun.webp "Bahá'ís liken each messenger of God to a clear mirror reflecting the one sun.")
+
 Bahá'ís hold that God is beyond human grasp, and is known through the beings God sends, whom the writings call Manifestations of God. Abraham, Moses, the Buddha, Zoroaster, Krishna, Jesus, Muhammad, the Báb and Bahá'u'lláh are among those Bahá'ís recognise. Each is seen as reflecting the same light, the way a clear mirror reflects the sun.
 
 The teaching is often called progressive revelation. On this view the basic truths, such as love of God and of neighbour, stay the same, while social laws change as humanity grows. Bahá'ís do not expect the series to have ended forever with Bahá'u'lláh, though the Aqdas says that no new claim to a direct revelation is to be accepted before a full thousand years have passed ([paragraph 37](/read/aqdas/aqdas/1#v37)).
@@ -29,6 +33,8 @@ The teaching is often called progressive revelation. On this view the basic trut
 The Kitáb-i-Aqdas, the book of laws, begins with two duties: "The first duty prescribed by God for His servants is the recognition of Him Who is the Dayspring of His Revelation and the Fountain of His laws," followed by the duty to observe what He has ordained. "These twin duties are inseparable" ([Kitáb-i-Aqdas, paragraph 1](/read/aqdas/aqdas/1#v1)).
 
 ## The oneness of humanity
+
+![A walled garden with flowers of many colours growing together beside one long channel of water.](/article-img/tradition-bahai/many-flowers.webp "Many colours in one garden: a picture of one human family, made from the same dust.")
 
 The teaching most associated with the Bahá'í Faith is that humanity is one. The Hidden Words puts it in terms of creation: since all were made from one substance, "it is incumbent on you to be even as one soul, to walk with the same feet, eat with the same mouth and dwell in the same land" ([Arabic 68](/read/hidden-words/hw/1#v68)).
 
@@ -69,6 +75,8 @@ Character is described as something worn: "Adorn your heads with the garlands of
 Bahá'ís avoid alcohol and non-medical drugs. They also avoid partisan politics, while being encouraged to serve their societies. Education of children is a high priority. Marriage, too, has its rule: it depends on the consent of both partners and then on the permission of their parents, so that no enmity arises ([paragraph 65](/read/aqdas/aqdas/1#v65)). The Aqdas asks parents to see that both sons and daughters learn to read and write ([paragraph 48](/read/aqdas/aqdas/1#v48)) and to teach their children the sacred verses ([paragraph 150](/read/aqdas/aqdas/1#v150)).
 
 ## Community without clergy
+
+![A round table with tea, fruit and a lit lamp, a circle of empty cushions around it at evening.](/article-img/tradition-bahai/lamp-and-table.webp "The Nineteen Day Feast joins prayer, community discussion and shared refreshment.")
 
 The Bahá'í Faith has no priests or ordained clergy. Its affairs are run by elected councils at local and national levels, called Spiritual Assemblies, and by the Universal House of Justice. Elections are by secret ballot, without campaigning or nominations. The idea of a council in every place goes back to the Aqdas, which says that "in every city a House of Justice be established" ([paragraph 30](/read/aqdas/aqdas/1#v30)). There are also appointed advisers who encourage and counsel but do not rule.
 

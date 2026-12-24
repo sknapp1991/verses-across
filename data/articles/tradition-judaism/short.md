@@ -6,11 +6,15 @@ Read the book itself, free: [Pirkei Avot, the Sayings of the Fathers](/read/mish
 
 ## What it teaches
 
+![A low black tent with a fire at its opening in a rocky desert under an immense starry sky.](/article-img/tradition-judaism/stars-and-tent.webp "Abraham leaves home for a land he has not seen, promised to be a blessing.")
+
 God is one, and is to be loved "with all thy heart, and with all thy soul, and with all thy might" ([Deuteronomy 6:5](/read/tanakh/deu/6)). God made a covenant with Abraham and, at Sinai, with the whole people, who are to be "a kingdom of priests, and a holy nation" ([Exodus 19:6](/read/tanakh/exo/19)). Tradition has generally read this as a responsibility.
 
 The commandments, counted by the rabbis as 613, cover worship and daily dealings alike. "thou shalt love thy neighbour as thyself" ([Leviticus 19:18](/read/tanakh/lev/19)). Hillel put it this way: "That which is hateful to you do not do to another; that is the entire Torah, and the rest is its interpretation. Go study" ([Shabbat 31a](/read/talmud/shabbat/31), William Davidson translation).
 
 ## How it is lived
+
+![Two lit candles, a braided loaf on an embroidered cloth and a silver cup on a table at dusk.](/article-img/tradition-judaism/sabbath-table.webp "Candles, wine and bread as the Sabbath begins on Friday evening.")
 
 Each week the Sabbath runs from Friday sunset to Saturday night: "Remember the sabbath day, to keep it holy" ([Exodus 20:8](/read/tanakh/exo/20)). The year brings Passover, Shavuot and Sukkot, then Rosh Hashanah and Yom Kippur, the Day of Atonement. The Mishnah says that a wrong done to a person is not atoned on that day "until he has pacified his fellow" ([Yoma 8:9](/read/mishnah/yoma/8), Kulp).
 

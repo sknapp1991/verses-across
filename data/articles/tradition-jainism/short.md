@@ -6,9 +6,13 @@ Read the book itself, free: [the Uttaradhyayana Sutra](/read/jaina/uttaradhyayan
 
 ## What it teaches
 
+![Goats and a sheep walking free in a meadow, the gate of their wooden pen open behind them, a wedding garland on the grass.](/article-img/tradition-jainism/open-enclosure.webp "Arishtanemi turns back from his own wedding for the sake of the penned animals.")
+
 No creator made the universe; it has always existed and is full of living souls. "All beings are fond of life, like pleasure, hate pain, shun destruction, like life, long to live" ([Akaranga 2](/read/jaina/akaranga/2)). *Karma* is a fine matter that clings to the soul through passion and keeps it in rebirth. Restraint and austerity free it, and no one can do that for another: "My own Self is the doer and undoer of misery and happiness" ([Uttaradhyayana 20](/read/jaina/uttaradhyayana/20)).
 
 ## How it is lived
+
+![A soft wool broom and a wooden bowl on a stone path, ants passing safely by.](/article-img/tradition-jainism/soft-broom.webp "A soft broom to sweep the path, so that no small creature is crushed.")
 
 *Ahimsa*, not harming, is central. "This is the quintessence of wisdom: not to kill anything" ([Sutrakritanga 11](/read/jaina/sutrakritanga/11)). Jains are vegetarian. Monks and nuns take five great vows (non-violence, truth, not stealing, celibacy and non-possession), and laypeople keep lighter forms. Victory is inward: "He who conquers himself through himself, will obtain happiness" ([Uttaradhyayana 9](/read/jaina/uttaradhyayana/9)). The path is right faith, right knowledge and right conduct. At *Paryushan* many fast and ask forgiveness.
 

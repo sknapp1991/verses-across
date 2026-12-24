@@ -13,9 +13,13 @@ Read the book itself, free: [the Poetic Edda](/read/edda/poetic-edda/1) in our l
 
 ## Norse
 
+![An open longhouse door on a snowy night, firelight spilling out, water and a towel set ready.](/article-img/tradition-european/guest-door.webp "The Hovamol asks fire, water, towels and a welcome for a guest come in from the cold.")
+
 The Eddas were written down in thirteenth-century Iceland. A seeress remembers the beginning, when there was only "a yawning gap, and grass nowhere" ([Voluspo 3](/read/edda/poetic-edda/1#v3)). The gods, Odin, Thor, Frigg, Freyja and others, live under fate. The great ash Yggdrasil stands at the centre. A doom called Ragnarok is coming, after which a green earth rises and "fields unsowed bear ripened fruit" ([Voluspo 62](/read/edda/poetic-edda/1#v62)). The Hovamol gives plain counsel on hospitality: "Fire he needs who with frozen knees / Has come from the cold without" ([Hovamol 3](/read/edda/poetic-edda/2#v3)).
 
 ## Welsh and Finnish
+
+![A white horse with a golden bridle walking past a grassy mound in misty green hills.](/article-img/tradition-european/white-horse.webp "Rhiannon's horse, which none could overtake until Pwyll simply asked her to stop.")
 
 The Welsh [Mabinogion](/read/mabinogion/mabinogion/6) is medieval storytelling, not a religious book, yet another world lies close in it. A stranger says, "From Annwvyn," and names himself its king ([Pwyll](/read/mabinogion/mabinogion/6#v3)).
 

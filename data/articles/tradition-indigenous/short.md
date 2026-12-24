@@ -10,6 +10,8 @@ Read the book itself, free: [the Popol Vuh](/read/popol-vuh-full/popol-vuh-full/
 
 ## Four peoples
 
+![Ears of yellow corn and white corn heaped together in a woven basket.](/article-img/tradition-indigenous/yellow-and-white-corn.webp "From the yellow and white maize the makers formed human flesh, the Popol Vuh says.")
+
 **The K'iche' Maya** of Guatemala have the Popol Vuh, written in the sixteenth century and preserved in a Dominican friar's copy. Its makers try several times to make beings who will know and honour them, and succeed with maize: "From Paxil and from Cayala, as they were called, came the yellow ears of corn and the white ones" ([Part Three, Chapter 1](/read/popol-vuh-full/popol-vuh-full/25#v2), AI translation). Hero twins outwit the lords of the underworld.
 
 **The Diné (Navajo)** tell of emergence through worlds below into this one. Washington Matthews's 1897 collection begins: "white arose in the east, and they regarded it as day there, they say" ([The Story of the Emergence](/read/navaho/navaho/1#v1)). Harmony and balance are central.
@@ -19,6 +21,8 @@ Read the book itself, free: [the Popol Vuh](/read/popol-vuh-full/popol-vuh-full/
 **The Yuwaalaraay** of Australia told K. Langloh Parker stories that explain animals, land and water, such as how [fire came](/read/australian/alt/7). The Dreaming is not only long ago; it still holds land and people together.
 
 ## Stories and places
+
+![Red mesas and sagebrush under a white dawn sky, a blue mountain far off.](/article-img/tradition-indigenous/mountains-at-dawn.webp "White arose in the east: dawn over the Southwest, homeland of the Diné.")
 
 Before any of these books, the stories were spoken, often with rules about who may tell what and when. Many are tied to particular mountains, rocks and lakes, so that losing land can also mean losing the places where teaching happens. Some are solemn and many are funny: tricksters boast and fall, and the greedy are caught by their own greed.
 

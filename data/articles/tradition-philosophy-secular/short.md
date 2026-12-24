@@ -10,6 +10,8 @@ Read the book itself, free: [Plato's Apology](/read/plato-dialogues/apology/1) i
 
 ## Questions about how to live
 
+![Firelight throwing shadows on a cave wall, a bright way out up a rocky slope.](/article-img/tradition-philosophy-secular/cave-shadows.webp "Plato's cave: shadows taken for reality, and the hard climb into the light.")
+
 Aristotle wrote that people first began to philosophize "owing to their wonder" ([Metaphysics](/read/metaphysics/metaphysics/1#v10)). A child asking why, again and again, is doing something close to it.
 
 Socrates, as Plato shows him, tested what people thought they knew. Aristotle held that happiness is a life of virtue, built over time. Epictetus, a Stoic who had been a slave, begins: "There are things which are within our power, and there are things which are beyond our power" ([Enchiridion](/read/enchiridion/ench/1#v1)). Epicureans sought freedom from pain and fear, and Lucretius argued that "death to us Is nothing" ([On the Nature of Things](/read/lucretius/dnr/3#v34)).
@@ -18,6 +20,8 @@ The Stoics added that our judgements trouble us more than events do, and Marcus 
 
 ## Doubt and faith
 
+![A round tower room with books, a chair and a small balance by a window over vineyards.](/article-img/tradition-philosophy-secular/tower-study.webp "A tower study like Montaigne's, with his question: What do I know?")
+
 Montaigne asked "What do I know?" ([Essays](/read/montaigne/montaigne-2/11#v403)). Descartes answered doubt with "I think, therefore I am" ([Discourse](/read/discourse-method/discourse-method/4#v1)). Pascal held that "The heart has its reasons, which reason does not know" ([Pensées](/read/pensees/pensees/4#v55)). Hume pressed the problem of evil, Paine professed one God while rejecting churches, and Nietzsche asked what becomes of values when a shared belief fades.
 
 ## Agnosticism, atheism and humanism
@@ -25,6 +29,8 @@ Montaigne asked "What do I know?" ([Essays](/read/montaigne/montaigne-2/11#v403)
 An atheist does not believe in a god. An agnostic holds that the question is not known, or perhaps cannot be; T. H. Huxley coined the word. Humanism centres on human reason, compassion and responsibility, and some humanists are religious. Many non-religious people find meaning in relationships, work, nature and service.
 
 ## Living together
+
+![A small tended garden at evening, a spade, a watering can and a bench with two cups.](/article-img/tradition-philosophy-secular/tended-garden.webp "Meaning can come from a garden, a friendship or an honest question carried for years.")
 
 Mill wrote, "Over himself, over his own body and mind, the individual is sovereign" ([On Liberty](/read/on-liberty/on-liberty/1#v9)). Rousseau began: "Man is born free; and everywhere he is in chains" ([The Social Contract](/read/social-contract/social-contract/1#v1)).
 

@@ -4,6 +4,8 @@
 
 ## What yoga is
 
+![A grass-covered stone seat under a tree beside a mountain river at sunrise.](/article-img/tradition-yoga/hermitage-dawn.webp "A clean, level place to practise, as the Upanishads and the Gita describe.")
+
 Yoga is a family of practices and philosophies rooted in the religious traditions of India. The Sanskrit word is related to the English word "yoke." It can mean harnessing, joining, discipline or method. Different texts use it for different things: the stilling of the mind, the union of the self with God, a way of acting without clinging, or a training of body and breath.
 
 It is not a religion on its own with a founder and a membership. Hindus, Buddhists and Jains have each had forms of yogic practice, shaped by what each believes about the self and freedom. What they tend to share is the idea that the ordinary mind is restless and caught, that it can be trained, and that this training leads somewhere that matters. In most of the classic texts the goal is liberation.
@@ -13,6 +15,8 @@ This study describes yoga mainly by four bodies of text in our library: the Upan
 Read the book itself, free: [the Yoga Sutras](/read/yoga-sutras/ys/1) in our library.
 
 ## Early voices: the Upanishads
+
+![Two white horses harnessed to an empty two-wheeled chariot on a forest road, the reins running back toward it.](/article-img/tradition-yoga/reins-and-horses.webp "The Katha Upanishad: the body is a chariot, the mind the reins, the senses horses.")
 
 The Upanishads are the later and most philosophical part of the Vedic literature. Several of them ask how a person can know the self that lies beneath the changing senses and thoughts.
 
@@ -32,6 +36,8 @@ Other images show the same search. The Mundaka Upanishad makes the sacred syllab
 
 ## The Bhagavad Gita: yoga in the middle of life
 
+![A brass lamp with a perfectly still flame in a sheltered stone alcove.](/article-img/tradition-yoga/windless-lamp.webp "As a lamp in a windless place does not flicker, so is the settled mind.")
+
 The Gita is a dialogue on a battlefield between the warrior Arjuna and Krishna, who is revealed as God. Arjuna does not want to fight his own relatives. Krishna's answer goes far beyond that moment, and along the way it uses the word yoga in several senses.
 
 The first is a way of acting. "Thy business is with the action only, never with its fruits; so let not the fruit of action be thy motive, nor be thou to inaction attached" ([Gita 2.47](/read/gita/gita/2#v47)). Do what is yours to do, without grasping at the result. And "equilibrium is called yoga" ([Gita 2.48](/read/gita/gita/2#v48)), and "yoga is skill in action" ([Gita 2.50](/read/gita/gita/2#v50)). This is often called karma yoga.
@@ -45,6 +51,8 @@ The third thread is devotion, bhakti. Of all yogis, Krishna says, the one who wo
 A fourth is the way of knowledge, jnana yoga, seeing truly what the self is and is not. Teachers have ranked these paths differently; many hold that they support one another.
 
 ## The Yoga Sutras of Patanjali
+
+![A tied stack of palm leaves, a string of wooden beads and a water pot on a reed mat.](/article-img/tradition-yoga/palm-leaf-study.webp "A tied bundle of palm leaves and beads: the short sentences of the Yoga Sutras.")
 
 The Yoga Sutras are a short work of compact sentences, put together probably somewhere in the first few centuries of the common era. They are the root text of the Yoga school, one of the classical schools of Indian philosophy. Patanjali is its traditional author, about whom little is known.
 

@@ -6,6 +6,8 @@ Read the book itself, free: [the Dhammapada](/read/dhammapada/dhp/1) in our libr
 
 ## What it teaches
 
+![An old stone wheel with eight spokes in a deer park, two deer resting beside it in evening light.](/article-img/tradition-buddhism/eight-spoked-wheel.webp "The first teaching, Rolling Forth the Wheel of Dhamma, given near Varanasi in a deer park.")
+
 His first discourse sets out a middle way between indulgence and self-torment, and four truths: there is suffering; it arises from craving; it can end; and the way to its end is the eightfold path ([Samyutta Nikaya 56.11](/read/tipitaka/sn56/11)). "All conditions are impermanent," and "All things are not-self" ([Dhammapada 277, 279](/read/dhammapada/dhp/20)).
 
 ## How it is lived
@@ -21,6 +23,8 @@ The Pali Canon holds the monastic rules, the discourses and their analysis; see 
 **Theravada**, chiefly in Sri Lanka and Southeast Asia, keeps the Pali Canon. **Mahayana**, chiefly in East Asia and Vietnam, puts forward the *bodhisattva*, who seeks awakening for all beings, and includes Zen and Pure Land. **Vajrayana**, best known in Tibet, adds mantra, visualization and ritual received from a teacher.
 
 ## Mind and heart
+
+![Two small clay oil lamps burning side by side on a dark wooden sill at night.](/article-img/tradition-buddhism/lamp-to-lamp.webp "Rebirth is often compared to one lamp lighting another: a stream of cause and effect.")
 
 "Intention is the leader of things," the Dhammapada begins ([Dhammapada 1](/read/dhammapada/dhp/1)). What a person intends shapes what follows, in this life and in rebirths to come. The goal is *nirvana*, the fading of craving, hatred and delusion.
 
