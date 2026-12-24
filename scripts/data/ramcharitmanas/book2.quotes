@@ -1,0 +1,36 @@
+# Quotation marks the print itself leaves unpaired, each seen on the page image. "fault<TAB>why".
+" closes nothing at 3:1	pdf 260: no opening mark for the speech that ends "by your good favour."
+' closes nothing at 19:2	pdf 269: a single mark closes a speech opened with a double one
+' closes nothing at 20:1	pdf 270: the second "courage,'" has no opening mark
+" closes nothing at 49:2	pdf 288: no opening mark for the speech that ends "consider this."
+" closes nothing at 50:1	pdf 288: opens with ' and closes with "
+' closes nothing at 85:1	pdf 307: no opening mark before "Ráma left us"
+" closes nothing at 96:1	pdf 313: no opening mark before "Hearken most dear"
+" closes nothing at 113:1	pdf 322: no opening double mark before "him 'Drink' my lord."
+" closes nothing at 116:1	pdf 324: no opening mark before "May your happy wedded life"
+" closes nothing at 130:1	pdf 331-332: no opening mark before "Hearken, lord of the solar race"
+' closes nothing at 150:1	pdf 343: a closing mark stands where an opening one is due ("when he comes,' Now")
+" closes nothing at 164:1	pdf 350: no opening mark before "Now, my child"
+" closes nothing at 184:1	pdf 361: opens with ' and closes with "
+" closes nothing at 212:1	pdf 377: no opening mark before "Ráma's brother"
+" closes nothing at 264:1	pdf 407-408: no opening mark before "Well done"
+" closes nothing at 294:1	pdf 424: no opening mark before "In the presence"
+# Unpaired in print but not reported by the check (they cancel each other out, or a later paragraph reopens):
+#   pdf 263: "For a lord to visit" is never closed
+#   pdf 267: "I have been satisfied" is never closed
+#   pdf 269: "What is it you would ask?" closes with a single mark
+#   pdf 277-278: the speech opened "Bharat and Ráma" is never closed
+#   pdf 282: "Listen, Ráma" is never closed
+#   pdf 285: no opening mark before the speech that ends "commands:"
+#   pdf 289: a single mark closes a speech opened with a double one ("too much delay.'")
+#   pdf 303: no opening mark before "Raghubír, you are dearer"
+#   pdf 305: a closing mark after "my body?" though the speech goes on
+#   pdf 329: no opening mark for the speech that ends "you a place."
+#   pdf 343: an opening mark stands where a closing one is due ("never regret me. 'Lakshman")
+#   pdf 344: "Consider, my lord" is never closed
+#   pdf 348: no opening mark before "Wretched woman"
+#   pdf 379: "The clouds afford him shade" is never closed
+#   pdf 403: a stray opening mark before "On hearing the saint's speech"; none before "Ráma, you say truly"
+#   pdf 404-406: "The king of saints has already spoken" is never closed
+#   pdf 407: no opening mark before "Ràma is moved by the faith"
+#   pdf 418: the opening mark is misplaced in "Glory 'Glory;'"

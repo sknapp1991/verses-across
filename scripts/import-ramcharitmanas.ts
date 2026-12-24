@@ -90,8 +90,15 @@ const BOOKS: Record<string, Book> = {
     id: "rcm2",
     from: 257,
     to: 443,
-    oddNumbers: {},
-    plainHeads: true,
+    oddNumbers: {
+      "284 Dohá 54": 44,
+      // Chhand 4 twice, and Sorathá 4 after an unnumbered Sorathá
+      "328 Chhand 4": 4,
+      "328 Sorathá 4": 4,
+      // Sorathá 7 twice, then 9
+      "384 Sorathá 7": 8,
+    },
+    plainHeads: true, prose: true,
     witnesses: later(/^\s*(BOOK\s+(II|Il)\b|AYODHY\S{1,2}\s*$)/m, /^\s*(BOOK\s+(III|Ill)\b|THE\s+FOREST\.)/m),
   },
   book3: {
@@ -420,10 +427,10 @@ function checkNumbers(name: string, B: Book, bs: Block[]) {
 }
 
 /** Words the print sets with a grave accent (each seen on the page image). */
-const PRINTED_GRAVES = /Bràhmans|Ràma|Umà|Nàrad|Jámbavàn|Trijatà|Hanumàn|Sùrpa|Raghurài|Kàla|Jàmbaván|Lokpàls/g;
+const PRINTED_GRAVES = /Bràhmans|Ràma|Umà|Nàrad|Jámbavàn|Trijatà|Hanumàn|Sùrpa|Raghurài|Kàla|Jàmbaván|Lokpàls|Raghunàth|Kausalyà/g;
 
 /** The figures the print has in the text of the poem (checked on the page images). */
-const FIGURES = /(?<![\d,])(84|87,000|320|4,00,000|1,00,000|25,000|10,000|1631|9th)(?!\d|,\d)/g;
+const FIGURES = /(?<![\d,])(84|87,000|320|4,00,000|1,00,000|25,000|10,000|1631|9th|14(?= years))(?!\d|,\d)/g;
 
 function check(where: string, t: string) {
   const fail = (what: string) => `${where}: ${what}: ${JSON.stringify(t.slice(0, 200))}`;

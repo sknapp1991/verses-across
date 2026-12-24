@@ -391,10 +391,10 @@ each version's note lists any other changes (for example Pragmatism's capitals s
 
 - The Rámáyana of Tulsi Dás, translated from the original Hindi by F. S. Growse (1836-1893), 6th edition, revised and
   corrected (Allahabad: Ram Narain Lal, 1914): public domain (first published in parts from 1876; this edition 1914).
-  Books I and III to VII (Childhood, Forest, Kishkindha, Sundara, Lanka, the Sequel) so far. Base: Windows' OCR of the page images of
+  All seven books (Childhood, Ayodhya, Forest, Kishkindha, Sundara, Lanka, the Sequel). Base: Windows' OCR of the page images of
   archive.org's scan `rmyanaoftuls00tulauoft`, checked against archive.org's OCR of that scan, of
   `ramayanaoftulsid0000unse` and `in.ernet.dli.2015.125813` (6th edition), for Book I `in.ernet.dli.2015.103982`
-  (5th edition, 1891), and for Books III to VI `in.ernet.dli.2015.131627` (6th edition, 1922 printing); pages read
+  (5th edition, 1891), and for Books II to VI `in.ernet.dli.2015.131627` (6th edition, 1922 printing); pages read
   against the images, readings in
   `scripts/data/ramcharitmanas/`. Growse's introduction and footnotes are left out. The print's own slips are kept,
   among them quotation marks it leaves unpaired and heads it misnumbers or skips.
