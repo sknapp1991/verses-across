@@ -42,6 +42,7 @@ import { moveSecret, openHandoff, pairKey, sealHandoff, splitMoving, type Handof
 import { deriveKeys, newCode, seal } from "../src/lib/secret-code";
 import { groupHousekeeping, ORPHAN_QUIET_MS } from "../src/lib/group-housekeeping";
 import { MOVE_SETTLE_MS } from "../src/lib/group-removal";
+import { MOVE_NOTES_MAX } from "../src/lib/group-server";
 
 let pass = 0;
 let fail = 0;
@@ -401,7 +402,7 @@ check("damaged entries are cleaned", JSON.stringify(removedNames("G1", bad)) ===
   /* the old group only reads now */
   const chat1 = (p: Person) => postChat(new Request(`${u1}/chat`, { method: "POST", headers: { "x-member-key": p.secret }, body: JSON.stringify({ ct: ct() }) }), g1, bucket);
   r = await putIn(g1, A);
-  let jj = await body(r);
+  const jj = await body(r);
   check("the old group refuses a card (409, moved: true, says to reload)", r.status === 409 && (jj as { moved?: boolean }).moved === true && /Reload the page/.test(jj.error ?? ""));
   check("the old group refuses a chat message", (await chat1(A)).status === 409);
   check("the old group refuses new details", (await putMeta(new Request(u1, { method: "PUT", headers: { "x-member-key": L.secret, "if-none-match": "*" }, body: card() }), g1, bucket)).status === 409);
@@ -591,11 +592,22 @@ check("damaged entries are cleaned", JSON.stringify(removedNames("G1", bad)) ===
   check("…it leaves its new group (details, card, roles) and a note naming it", keysOf(`group/${failed.gid2}/`).length === 3 && keysOf(`groupmoving/${failed.gid2}/`).length === 1);
   const note = JSON.parse(new TextDecoder().decode(hb.store.get(keysOf(`groupmoving/${failed.gid2}/`)[0])!.data)) as { from: string; owner: string };
   check("…the note says where from and whose card (and nothing the old code reaches names it)", note.from === G.gid && note.owner === failed.id2 && !keysOf(`group/${G.gid}/`).concat(keysOf(`groupmoved/${G.gid}/`)).some((k) => new TextDecoder().decode(hb.store.get(k)!.data).includes(failed.gid2)));
-  // a request refused after the note (no entry for the leader): its new group has no roles
+  // (Dec 24, review) a request that isn't valid (no entry for the leader) is refused before any note is written
   const refused = await newGroup(G.L);
   const noLead = entries(G);
   delete noLead[G.L.id];
-  check("housekeeping setup: a move refused after its note (400)", (await moveTo(G, refused, noLead)).status === 400 && keysOf(`groupmoving/${refused.gid2}/`).length === 1 && keysOf(`group/${refused.gid2}/`).length === 2);
+  check("a move that isn't valid (400) leaves no note (checked first)", (await moveTo(G, refused, noLead)).status === 400 && keysOf(`groupmoving/${refused.gid2}/`).length === 0 && keysOf(`group/${refused.gid2}/`).length === 2);
+  check("…nor does one with a bad lead", (await G.act({ action: "move", to: refused.gid2, lead: "!", entries: entries(G) }, { "x-new-member-key": refused.s2 })).status === 400 && keysOf(`groupmoving/${refused.gid2}/`).length === 0);
+  check("…nor one handing the code to someone not in the group", (await moveTo(G, refused, { ...entries(G), ["5".repeat(64)]: btoa("q".repeat(60)) })).status === 400 && keysOf(`groupmoving/${refused.gid2}/`).length === 0);
+  // (Dec 24, review) at most MOVE_NOTES_MAX notes per new gid: past that the request is refused, with nothing written
+  const capped = await newGroup(G.L);
+  for (let i = 0; i < MOVE_NOTES_MAX; i++)
+    hb.store.set(`groupmoving/${capped.gid2}/${"b".repeat(16)}${i.toString(16).padStart(16, "0")}`, { data: new TextEncoder().encode(JSON.stringify({ v: 1, from: G.gid, owner: capped.id2, at: Date.now() })).buffer as ArrayBuffer, uploaded: new Date(), etag: "cap" });
+  const handoffsBefore = keysOf(`groupmoved/${G.gid}/`).length;
+  const cr = await moveTo(G, capped);
+  check(`past ${MOVE_NOTES_MAX} notes for one new group: refused (429), no new note, no hand-off, no roles`, cr.status === 429 && keysOf(`groupmoving/${capped.gid2}/`).length === MOVE_NOTES_MAX && keysOf(`groupmoved/${G.gid}/`).length === handoffsBefore && !hb.store.has(`group/${capped.gid2}/roles`));
+  check("…and the old group hasn't moved", !(await readRoles(hb, G.gid))?.roles.moved);
+  // (left as notes for a failed move: the housekeeping removes this new group with its 5 notes a day on)
   const good = await newGroup(G.L);
   check("housekeeping setup: the move that stands", (await moveTo(G, good)).status === 200);
   const handoff = keysOf(`groupmoved/${G.gid}/`);
@@ -605,10 +617,11 @@ check("damaged entries are cleaned", JSON.stringify(removedNames("G1", bad)) ===
   const goodBefore = goodGroup();
 
   let h = await groupHousekeeping(hb, t0 + 60_000);
-  check("within a day nothing is touched", h.deleted === 0 && keysOf(`group/${failed.gid2}/`).length === 3 && keysOf(`group/${refused.gid2}/`).length === 2);
+  check("within a day nothing is touched", h.deleted === 0 && keysOf(`group/${failed.gid2}/`).length === 3 && keysOf(`group/${refused.gid2}/`).length === 2 && keysOf(`groupmoving/${capped.gid2}/`).length === MOVE_NOTES_MAX);
   h = await groupHousekeeping(hb, t0 + 2 * DAY);
   check("a day on: the failed attempt's new group goes (details, card, roles, note)", keysOf(`group/${failed.gid2}/`).length === 0 && keysOf(`groupmoving/${failed.gid2}/`).length === 0);
-  check("…and the refused one's (details and card, note)", keysOf(`group/${refused.gid2}/`).length === 0 && keysOf(`groupmoving/${refused.gid2}/`).length === 0 && h.orphans === 2);
+  check("…the capped one's too, with all its notes", keysOf(`group/${capped.gid2}/`).length === 0 && keysOf(`groupmoving/${capped.gid2}/`).length === 0 && h.orphans === 2);
+  check("…the refused one has no note, so it's left alone (the plan's 'not covered' case)", keysOf(`group/${refused.gid2}/`).length === 2);
   check("…the new group the move stood on stays whole; only its note goes", goodGroup() === goodBefore && keysOf(`groupmoving/${good.gid2}/`).length === 0);
   check("…the hand-off and the old group stay", keysOf(`groupmoved/${G.gid}/`).join() === handoff.join() && keysOf(`group/${G.gid}/`).sort().join() === oldGroup);
   h = await groupHousekeeping(hb, t0 + 89 * DAY);
@@ -719,6 +732,94 @@ check("damaged entries are cleaned", JSON.stringify(removedNames("G1", bad)) ===
   h = await groupHousekeeping(hb, later + 100 * DAY);
   check("…the next full run removes both, a half-removed one included", h.complete && snap(a) === "" && snap(b) === "" && keysOf(`groupmoving/${a.gid2}/`).length === 0);
   check("(MOVE_SETTLE_MS is a day)", MOVE_SETTLE_MS === DAY);
+
+  /* (Dec 24, review) many notes on one new group (older data, before the cap): the run stays under its call budget */
+  {
+    const B = await group();
+    const big = await leftover(B);
+    for (let i = 0; i < 300; i++)
+      hb.store.set(`groupmoving/${big.gid2}/${"a".repeat(16)}${i.toString(16).padStart(16, "0")}`, { data: new TextEncoder().encode(JSON.stringify({ v: 1, from: B.gid, owner: big.id2, at: Date.now() })).buffer as ArrayBuffer, uploaded: new Date(), etag: "many" });
+    let calls = 0;
+    const counted: Bucket = {
+      get: (k) => (calls++, hb.get(k)),
+      head: (k) => (calls++, hb.head(k)),
+      put: (k, v, x) => (calls++, hb.put(k, v, x)),
+      delete: (k) => (calls++, hb.delete(k)),
+      list: (x) => (calls++, hb.list(x)),
+    };
+    const run = await groupHousekeeping(counted, later + 100 * DAY, { maxCalls: 50, start: null }).then(
+      (r) => r,
+      () => null,
+    );
+    check("300 notes on one new group: the run doesn't throw, stops at its call budget, and says it's not complete", !!run && !run.complete && calls <= 50 + 1, `calls ${calls}`);
+    check("…and removes nothing of it on that run", snap(big) !== "" && keysOf(`groupmoving/${big.gid2}/`).length === 301);
+    const full = await groupHousekeeping(hb, later + 100 * DAY, { maxCalls: 2000, maxDeletes: 2000 });
+    check("…a run with room enough finishes it", full.complete && snap(big) === "" && keysOf(`groupmoving/${big.gid2}/`).length === 0);
+  }
+
+  /* (Dec 24, review) a run stopped part way through dropping a twin's notes: the note of the move that stood goes last */
+  {
+    const T2 = await group();
+    const tw = await leftover(T2);
+    const stoodN = "0".repeat(32); // (sorts before the other note's n, so a plain order would drop it first)
+    hb.store.set(`groupmoving/${tw.gid2}/${stoodN}`, { data: new TextEncoder().encode(JSON.stringify({ v: 1, from: T2.gid, owner: tw.id2, at: Date.now() })).buffer as ArrayBuffer, uploaded: new Date(), etag: "tw" });
+    const r2 = `group/${T2.gid}/roles`;
+    const t2 = JSON.parse(new TextDecoder().decode(hb.store.get(r2)!.data)) as Record<string, unknown>;
+    hb.store.set(r2, { data: new TextEncoder().encode(JSON.stringify({ ...t2, moved: { at: Date.now(), n: stoodN } })).buffer as ArrayBuffer, uploaded: new Date(), etag: "t2" });
+    const twBefore = snap(tw);
+    h = await groupHousekeeping(hb, later + 100 * DAY, { maxDeletes: 1 });
+    check("twin, stopped after one delete: the losing note went, the stood note stays", !h.complete && h.notes === 1 && hb.store.has(`groupmoving/${tw.gid2}/${stoodN}`) && !hb.store.has(`groupmoving/${tw.gid2}/${tw.nn}`));
+    check("…and the live new group is untouched", snap(tw) === twBefore);
+    h = await groupHousekeeping(hb, later + 100 * DAY);
+    check("…the next run drops the last note and still keeps the live group", h.complete && keysOf(`groupmoving/${tw.gid2}/`).length === 0 && snap(tw) === twBefore);
+  }
+
+  /* (Dec 24, re-review) three notes, the stood one sorting first: stopped after two deletes, only the stood note is left */
+  {
+    const T3 = await group();
+    const t3 = await leftover(T3);
+    const stood3 = "0".repeat(32);
+    const loser2 = "f".repeat(32);
+    for (const n of [stood3, loser2])
+      hb.store.set(`groupmoving/${t3.gid2}/${n}`, { data: new TextEncoder().encode(JSON.stringify({ v: 1, from: T3.gid, owner: t3.id2, at: Date.now() })).buffer as ArrayBuffer, uploaded: new Date(), etag: "t3" });
+    const r3 = `group/${T3.gid}/roles`;
+    const x3 = JSON.parse(new TextDecoder().decode(hb.store.get(r3)!.data)) as Record<string, unknown>;
+    hb.store.set(r3, { data: new TextEncoder().encode(JSON.stringify({ ...x3, moved: { at: Date.now(), n: stood3 } })).buffer as ArrayBuffer, uploaded: new Date(), etag: "t3r" });
+    const t3Before = snap(t3);
+    h = await groupHousekeeping(hb, later + 100 * DAY, { maxDeletes: 2 });
+    check("dropNotes stopped midway (3 notes, 2 deletes): both losing notes went, the stood note is the one left", !h.complete && h.notes === 2 && keysOf(`groupmoving/${t3.gid2}/`).join() === `groupmoving/${t3.gid2}/${stood3}`);
+    check("…the live new group is untouched", snap(t3) === t3Before);
+    h = await groupHousekeeping(hb, later + 100 * DAY);
+    check("…the next run removes the stood note, keeps the group", h.complete && keysOf(`groupmoving/${t3.gid2}/`).length === 0 && snap(t3) === t3Before);
+  }
+
+  /* (Dec 24, re-review) spent() inside the note loop: the run stops between two note reads, not after reading them all */
+  {
+    const S = await group();
+    const sg = await leftover(S);
+    for (let i = 0; i < 4; i++)
+      hb.store.set(`groupmoving/${sg.gid2}/${"9".repeat(16)}${i.toString(16).padStart(16, "0")}`, { data: new TextEncoder().encode(JSON.stringify({ v: 1, from: S.gid, owner: sg.id2, at: Date.now() })).buffer as ArrayBuffer, uploaded: new Date(), etag: "sp" });
+    let calls = 0;
+    let noteReads = 0;
+    const counted: Bucket = {
+      get: (k) => (calls++, k.startsWith(`groupmoving/${sg.gid2}/`) && noteReads++, hb.get(k)),
+      head: (k) => (calls++, hb.head(k)),
+      put: (k, v, x) => (calls++, hb.put(k, v, x)),
+      delete: (k) => (calls++, hb.delete(k)),
+      list: (x) => (calls++, hb.list(x)),
+    };
+    // a dry run with room to spare: how many calls come before the first note read
+    const before = snap(sg);
+    const lists = 2; // (one list each for hand-offs and notes, everything fits in a page)
+    const r = await groupHousekeeping(counted, later + 100 * DAY, { maxCalls: lists + 2, start: null }).then(
+      (x) => x,
+      () => null,
+    );
+    check("spent() in the note loop: the run returns (no throw), not complete, within its budget", !!r && !r.complete && calls <= lists + 2, `calls ${calls}`);
+    check("…it stopped part way through the notes (read some, fewer than all 5), and deleted nothing", noteReads > 0 && noteReads < 5 && r?.deleted === 0 && snap(sg) === before, `reads ${noteReads}`);
+    h = await groupHousekeeping(hb, later + 100 * DAY);
+    check("…the next full run finishes it", h.complete && snap(sg) === "" && keysOf(`groupmoving/${sg.gid2}/`).length === 0);
+  }
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

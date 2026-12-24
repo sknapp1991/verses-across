@@ -1,9 +1,11 @@
-# Removing a member from a study group: plan (steps 1-5 built Dec 23; step 6's review to come)
+# Removing a member from a study group: plan (steps 1-5 built Dec 23; reviewed, GO after fixes, Dec 24)
 
 Written Dec 22, 2026, with the first safety pass (mute, hide, "don't accept whispers", group norms, report a message;
 docs/psychology-for-people-and-ai.md rec. 6 (v)). **Step 1 (the server-side block) and steps 2-3 (the
 re-keying, and the chat history) were built Dec 23**, and so were **steps 4-5 (the directory listing following the
-move, and the housekeeping)**; step 6's Fable review of steps 4-5 is still to come. This page says why, and how.
+move, and the housekeeping)**. Step 4 had a Fable review on Dec 23 (GO after fixes). Step 6's review of steps 4-5
+(Dec 24) came back NO on narrow points; they were fixed on Dec 24 (marked "Dec 24, review" below), and the
+re-review the same day was GO, with a few small fixes made after it. This page says why, and how.
 
 ## Why it isn't a button yet
 
@@ -66,7 +68,7 @@ everyone but Sam gets. That is the re-keying.
    - Members with no whisper key (they never opened the chat) can't be handed C2. The leader sees "3 people moved;
      2 need a new invite" and gets the invite link to send them.
 
-   **Built Dec 23 (not yet reviewed by Fable).** Sealing and checking: src/lib/group-move.ts; the shared rules and
+   **Built Dec 23 (Fable reviewed Dec 24: GO after fixes).** Sealing and checking: src/lib/group-move.ts; the shared rules and
    texts: src/lib/group-removal.ts (`moveProblem`, `MOVED_TEXT`); the server: rolesAction `move` and `carry`,
    `getMoved` (GET /api/group/<gid>/moved) and `putMeta` in src/lib/group-server.ts; the app: `moveGroup`,
    `followMove` in src/lib/groups.ts; tests in scripts/test-group-removal.mts. Changes from the plan above:
@@ -84,9 +86,11 @@ everyone but Sam gets. That is the re-keying.
      same one (pinned per device, va-group-leader-key:v1).
    - Remaining risk: someone with the old code (the removed person) who also controls the server could swap the
      leader's key; the pin stops it only on devices that saw the real key first.
-   - An open group's listing follows it to the new code once the move stands (step 4, below); if it can't, it's taken
-     out of the directory as before. The listing route refuses a moved group, and joining from the directory or the
-     housekeeping drops its listing an hour after the move.
+   - An open group's listing follows it to the new code once the move stands, if the leader chose to keep it listed
+     (step 4, below); if it can't, it's taken out of the directory as before. The listing route refuses a moved group.
+     A moved group's old listing that nothing moved or took out hands out no code; from an hour after the move, it is
+     dropped the first time someone tries to join from it or the directory refreshes it (someone browsing the
+     directory; joinOpen, listOpen). Nothing drops it on a timer.
    - (Fable, Dec 23) Only the people the leader saw when confirming are handed the code; anyone who joined since
      (a removed person back under another name, say) needs a new invite. The new roles are written only if none are
      there, marked with the move's `n`, and a lost commit removes only what that request wrote. The commit is retried
@@ -115,8 +119,29 @@ everyone but Sam gets. That is the re-keying.
      gids). A row with no code moves without either code ever being sent, and a code sent anyway isn't kept.
    - (Fable) When the move's reply doesn't clearly say yes, the app looks at the NEW group's listing before telling the
      leader anything: moved ("relisted"), or not and the old one was in the directory, so it takes the old one out
-     ("unlisted"), or it can't check ("unknown": the leader is told the old listing goes within a couple of hours and to look in
-     Settings). Listings that weren't in the directory move quietly.
+     ("unlisted"), or it can't check ("unknown": the leader is told nobody can join from the old listing, that it comes
+     out the first time someone tries to join from it or the directory refreshes it, from an hour after the move, and to
+     look in Settings). Listings that weren't in the directory move quietly.
+   - (Dec 24, review) **The leader chooses.** A listed group keeps handing its code to anyone who asks, so a listing
+     that follows the move hands the new code to the removed person too. The move's confirm (and "Remove … and move
+     the group") asks the directory first; when the group is listed, the leader picks "Take it out of the directory"
+     (the default) or "Keep it in the open directory", and keeping it says plainly: "This group is in the open
+     directory, so Sam could join again from there." Taken out, the app DELETEs the old listing after the move (the
+     new code is never sent; a row kept for reports or review stays at the old gid without a code) and the leader is
+     told "It's out of the open groups directory now, as you chose" ("takenOut"). When the check doesn't answer, the
+     confirm says a listed group comes out of the directory, and it does. The confirm texts no longer promise a
+     lockout: "the app doesn't hand the new code to Sam", plus the directory line when it stays listed. The
+     "relisted" note says anyone can join from the directory, someone removed included.
+   - (Dec 24, review) **A lost reply.** If the move stands but its reply is lost, moveGroup throws, and the leader's
+     app later follows the hand-off like any member's (followMove). Before sending, moveGroup keeps a record on the
+     leader's device (`va-group-move-mine:v1`: the new code, the directory choice, the names handed the code and
+     needing an invite; at most 20, 90 days). followMove, for the old group's leader, follows the listing as the record
+     says and shows the move's note with the needs-invite list. With no record for that very move (another of the
+     leader's devices made it), the listing is taken out and no list is shown. Known: if two of the leader's devices
+     both lose a reply, the one that follows first decides the listing, so a device with no record can override the
+     other's "keep" by taking the listing out. That is the safe side (nobody gets the new code from the directory),
+     and the leader is told it's out. The record is forgotten when the leader leaves the old group (or takes it off
+     their list) and when the move gets a definite no.
    - Checked: x-member-key is the old group's leader, x-new-member-key leads the new group; both codes are worked out
      again to their gids (as PUT does); the old group has moved; the new group's roles say `from` the old gid, and it is
      the move that stood (its roles' `mv`, or the move's note `groupmoving/<gid2>/<n>`, names the old roles'
@@ -146,11 +171,11 @@ everyone but Sam gets. That is the re-keying.
    housekeeping clears it); the removed person being the leader (not allowed: hand the group over first); a group of
    60 cards (the GET list limit; check it).
 
-   **Built Dec 23 (not yet reviewed by Fable): the housekeeping.** src/lib/group-housekeeping.ts, run once a day at
+   **Built Dec 23 (Fable reviewed Dec 24: GO after fixes): the housekeeping.** src/lib/group-housekeeping.ts, run once a day at
    03:00 UTC by the Verses Across Worker's hourly cron (custom-worker.ts; Library Across shares the bucket and has no
    cron). Tests at the end of scripts/test-group-removal.mts. It never opens anything sealed.
-   - The move request now leaves a note, `groupmoving/<gid2>/<n>` = `{ from, owner, at }`, as soon as it knows gid2 is
-     this owner's fresh group (before any other check can fail). No route serves it; nothing the old code reaches names
+   - The move request now leaves a note, `groupmoving/<gid2>/<n>` = `{ from, owner, at }`, once it knows gid2 is
+     this owner's fresh group and (Dec 24, review) the rest of the request is valid. No route serves it; nothing the old code reaches names
      gid2. The listing's follow (step 4) also uses it as proof.
    - Hand-offs: the move's own (the old roles' `moved.n`) goes 90 days after the move, and (Fable) a tiny
      `groupmoved/<gid>/gone` is left for good in its place, so the hub (list only) still counts the old gid as moved;
@@ -170,8 +195,13 @@ everyone but Sam gets. That is the re-keying.
      checks Analytics only against a running local hub, and its bucket is the real one, so the moved/gone rule there is
      checked by reading the code only. The site's directory housekeeping (dropReason) treats a
      just-moved group as moving, not broken (above).
-   - **Not covered:** a move whose request never reached the server, or stopped before the new group had both its
-     details and the leader's card, leaves those one or two objects with no note. They look exactly like a new
+   - (Dec 24, review) The note is written only once the whole request is checked (lead, entries), and at most 5
+     notes per gid2 (MOVE_NOTES_MAX; past that, 429 and nothing written). The housekeeping checks its call budget on
+     every note it reads too, and drops a stood move's own note last, so a run stopped part way keeps the proof that
+     gid2 is live. Known: a gid2 with more notes than one run's budget (only possible from before the cap) is never
+     settled; it's left alone, as are its notes.
+   - **Not covered:** a move whose request never reached the server, was refused as invalid, or stopped before the
+     new group had both its details and the leader's card, leaves those one or two objects with no note. They look exactly like a new
      one-person group made before roles, so they're left alone. And R2 has no conditional delete: the orphan check and
      the deletes aren't one step; that is safe only because nobody but the server knows an unused gid2 (its code lived
      only in the leader's app, which drops it when the move fails).
@@ -187,8 +217,8 @@ everyone but Sam gets. That is the re-keying.
 
 Step 1: S (a day; built Dec 23). Steps 2-6: L. Step 1 alone is worth shipping first, with honest words: "Sam can't post here any
 more. They can still read the chat and everyone's progress, new messages included. They still have the code and could
-join again. To lock them out fully, move the group
-to a new code."
+join again. To lock them out, move the group
+to a new code (and take it out of the open directory, if it's there)."
 
 ## Known gaps in the first safety pass (Dec 22, from Fable's review)
 

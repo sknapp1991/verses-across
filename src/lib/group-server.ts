@@ -324,11 +324,14 @@ export async function rolesAction(request: Request, gid: string, bucket: Bucket,
   return json({ error: "Unknown action" }, 400);
 }
 
+/** (Dec 24, review) At most this many move notes per new gid (each try of a move makes a new gid). */
+export const MOVE_NOTES_MAX = 5;
+
 /*
  * The move (Dec 23, step 2). Checked: the caller is the owner (moveProblem); the new gid is fresh (no roles, only its
  * details and the owner's new card); every entry is for someone in the group now (a card, not removed) or the owner;
  * at most 60, each a short base64 string. Written in this order, so a lost race leaves nothing that matters: (Dec 23,
- * step 5) a note at groupmoving/<gid2>/<n> once the new gid is known to be this owner's fresh group, the hand-off under
+ * step 5) a note at groupmoving/<gid2>/<n> once the whole request is checked (at most MOVE_NOTES_MAX), the hand-off under
  * a fresh name, the new group's roles, then the old roles' `moved` mark (compare-and-set, the commit). A lost
  * compare-and-set deletes the hand-off; the new group and the note stay, and the housekeeping removes that new group a
  * day later if the move never stood (src/lib/group-housekeeping.ts). The new gid isn't stored anywhere the old code
@@ -356,11 +359,6 @@ async function moveAction(
   const { objects } = await bucket.list({ prefix: `group/${to}/`, limit: 10 });
   const names = objects.map((o) => o.key.slice(`group/${to}/`.length)).sort();
   if (names.length !== 2 || !names.includes("meta") || !names.includes(owner2)) return json({ error: "The new group isn't ready. Try again." }, 409);
-  // (Dec 23, step 5) from here on, whatever happens, a note says this request may have left a new group behind, so the
-  // housekeeping can find it if the move doesn't stand (src/lib/group-housekeeping.ts). Kept under the NEW gid only:
-  // nothing the old code reaches names it, and no route serves it
-  const n = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, "0")).join("");
-  await bucket.put(`${MOVING_PREFIX}${to}/${n}`, enc({ v: 1, from: gid, owner: owner2, at: now }));
   if (typeof b.lead !== "string" || b.lead.length < 24 || b.lead.length > MOVE_LEAD_MAX || !B64ANY.test(b.lead)) return json({ error: "Bad request" }, 400);
   const raw = b.entries;
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return json({ error: "Bad request" }, 400);
@@ -375,6 +373,16 @@ async function moveAction(
     to2[id] = ct;
   }
   if (!to2[me]) return json({ error: "Bad request" }, 400);
+  // (Dec 23, step 5) from here on, whatever happens, a note says this request may have left a new group behind, so the
+  // housekeeping can find it if the move doesn't stand (src/lib/group-housekeeping.ts). Kept under the NEW gid only:
+  // nothing the old code reaches names it, and no route serves it. (Dec 24, review) Written only once the request is
+  // valid, and at most MOVE_NOTES_MAX per new gid: a new group is made for each try (newCode), so a few notes are
+  // plenty, and a leader resending one request can't fill the bucket or stall the housekeeping. (A request refused
+  // above leaves its new group with no note: the "not covered" case in the plan, as a request that never arrived.)
+  const { objects: had } = await bucket.list({ prefix: `${MOVING_PREFIX}${to}/`, limit: MOVE_NOTES_MAX });
+  if (had.length >= MOVE_NOTES_MAX) return json({ error: "Too many tries for this new group. Start the move again." }, 429);
+  const n = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, "0")).join("");
+  await bucket.put(`${MOVING_PREFIX}${to}/${n}`, enc({ v: 1, from: gid, owner: owner2, at: now }));
   // what carries over, by old id: co-leader times and join times, for the people in the group now (not the owner)
   const carry: Record<string, { m?: number; j: number }> = {};
   for (const id of all.keys()) {

@@ -12,10 +12,11 @@ import { useStudy, type StudyItem } from "@/lib/study";
 import { clearGroupFocus, GROUP_FOCUS, takeGroupFocus } from "@/lib/group-share";
 import { loadChat, sendChat, type ChatLine } from "@/lib/group-chat";
 import { MOVED_TEXT } from "@/lib/group-removal";
+import { keepListing } from "@/lib/group-listing-follow";
 import { useMode } from "@/lib/mode";
 import { SITE_NAME } from "@/lib/site";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { chapterTitle, findBook, readHref, DEFAULT_VERSIONS } from "@/lib/catalog";
 import {
   bookLabel,
@@ -612,7 +613,29 @@ function GroupCard({ g }: { g: MyGroup }) {
   // (Dec 23) removing a member: who the confirm is asking about; the leader and co-leaders only (src/lib/group-removal.ts)
   const [removing, setRemoving] = useState<Member | null>(null);
   const canRemove = (id: string) => !!view && !view.removed && !view.moved && !removeProblem(view.roles, view.me, id);
-  const askRemove = (id: string) => setRemoving(view?.members.find((m) => m.id === id) ?? null);
+  // (Dec 24, review) a move's confirm asks the directory first: a listed group keeps handing out its code (the new one,
+  // if the listing follows), so the leader chooses whether it stays listed. Asked fresh each time a confirm opens
+  const [dir, setDir] = useState<DirChoice>({ listed: null, keep: false });
+  const dirAsk = useRef(0);
+  const checkDir = () => {
+    const n = ++dirAsk.current;
+    setDir({ listed: null, keep: false });
+    getListing(g)
+      .then((st) => {
+        if (dirAsk.current !== n) return;
+        setListing(st);
+        setDir((d) => ({ ...d, listed: !!st.listing?.listed }));
+      })
+      .catch(() => {}); // (unknown: the confirm says it comes out of the directory if it's there, and it does)
+  };
+  const askRemove = (id: string) => {
+    if (role?.owner) checkDir();
+    setRemoving(view?.members.find((m) => m.id === id) ?? null);
+  };
+  const askMove = () => {
+    checkDir();
+    setMoveAsk(true);
+  };
   const doRemove = async (m: Member) => {
     setRemoving(null);
     noteRemovedName(g.code, m.id, m.name); // (this device only: Settings can name them for "Let back in")
@@ -628,11 +651,15 @@ function GroupCard({ g }: { g: MyGroup }) {
     try {
       // the list as the server has it now (a removal a moment ago included)
       const fresh = await loadGroup(g, { publishFirst: false });
-      await moveGroup(g, fresh, confirmed);
+      // (Dec 24, review) the listing follows only when it's listed and the leader chose to keep it there; otherwise
+      // (taken out, or the check didn't answer) it comes out of the directory
+      await moveGroup(g, fresh, confirmed, keepListing(dir.listed, dir.keep));
       setMoveAsk(false);
       toast("The group moved to a new code");
     } catch (e) {
       toast((e as Error).message);
+      // (a move that stood but whose reply was lost: the fresh view shows it moved, and the app follows it, listing too)
+      void refresh(false);
     } finally {
       setMovingNow(false);
     }
@@ -1334,13 +1361,16 @@ function GroupCard({ g }: { g: MyGroup }) {
                 </div>
               )}
 
-              {/* (Dec 23, step 2) the leader: move the group to a new code (what fully removes someone) */}
+              {/* (Dec 23, step 2) the leader: move the group to a new code (what keeps someone removed out) */}
               {role?.owner && view && (
                 <div className="space-y-1">
-                  <button type="button" onClick={() => setMoveAsk(true)} className="text-xs text-accent underline-offset-2 hover:underline">
+                  <button type="button" onClick={askMove} className="text-xs text-accent underline-offset-2 hover:underline">
                     Move the group to a new code…
                   </button>
-                  <p className="text-[11px] text-faint">The people here get the new code through the app (or a link from you); anyone removed doesn&apos;t.</p>
+                  <p className="text-[11px] text-faint">
+                    The people here get the new code through the app (or a link from you); the app doesn&apos;t hand it to anyone removed. If the group stays in
+                    the open directory, they could join again from there.
+                  </p>
                 </div>
               )}
 
@@ -1371,6 +1401,8 @@ function GroupCard({ g }: { g: MyGroup }) {
           <RemoveMember
             name={removing.name}
             leader={!!role?.owner}
+            dir={dir}
+            setKeep={(keep) => setDir((d) => ({ ...d, keep }))}
             onRemove={() => void doRemove(removing)}
             onRemoveAndMove={() => void doRemoveAndMove(removing)}
             onCancel={() => setRemoving(null)}
@@ -1379,7 +1411,7 @@ function GroupCard({ g }: { g: MyGroup }) {
       </Modal>
       <Modal open={moveAsk} onClose={() => !movingNow && setMoveAsk(false)} variant="card" label="Move the group to a new code">
         {moveAsk && view && (
-          <MoveGroup view={view} busy={movingNow} onMove={() => void doMove(view.members.filter((x) => !x.mine).map((x) => x.id))} onCancel={() => setMoveAsk(false)} />
+          <MoveGroup view={view} busy={movingNow} dir={dir} setKeep={(keep) => setDir((d) => ({ ...d, keep }))} onMove={() => void doMove(view.members.filter((x) => !x.mine).map((x) => x.id))} onCancel={() => setMoveAsk(false)} />
         )}
       </Modal>
     </div>
@@ -1387,10 +1419,68 @@ function GroupCard({ g }: { g: MyGroup }) {
 }
 
 /**
- * "Remove Sam from the group?": what it does and doesn't do, in plain words (docs/group-member-removal-plan.md steps 1
- * and 2). The leader can also move the group to a new code at once (what fully removes someone); a co-leader can't.
+ * (Dec 24, review) Whether the group is in the open directory (null: still checking, or the check didn't answer), and
+ * the leader's choice for its listing when the group moves (keep: the directory hands out the new code).
  */
-function RemoveMember({ name, leader, onRemove, onRemoveAndMove, onCancel }: { name: string; leader: boolean; onRemove: () => void; onRemoveAndMove: () => void; onCancel: () => void }) {
+type DirChoice = { listed: boolean | null; keep: boolean };
+
+/**
+ * (Dec 24, review) In a move's confirm: a listed group's directory choice, and what it means, in plain words. The
+ * directory hands its code to anyone who asks, so a listing that follows the move lets someone removed join again.
+ */
+function DirectoryChoice({ who, dir, setKeep }: { who: string | null; dir: DirChoice; setKeep: (keep: boolean) => void }) {
+  const group = useId();
+  if (dir.listed === false) return null;
+  if (dir.listed === null)
+    return (
+      <p className="text-muted">
+        If this group is in the open directory, it comes out of it, so the directory doesn&apos;t hand out the new code. You can list it again later from the
+        group&apos;s Settings.
+      </p>
+    );
+  return (
+    <fieldset className="space-y-1 rounded-lg border border-line px-2 py-1">
+      <legend className="px-1 font-semibold text-ink">This group is in the open directory</legend>
+      {[false, true].map((keep) => (
+        <label key={String(keep)} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2 hover:bg-raised">
+          <input type="radio" name={group} checked={dir.keep === keep} onChange={() => setKeep(keep)} className="h-5 w-5 shrink-0" />
+          <span className="text-ink">{keep ? "Keep it in the open directory" : "Take it out of the directory"}</span>
+        </label>
+      ))}
+      <p className="px-2 pb-1 text-muted">
+        {dir.keep
+          ? who
+            ? `This group is in the open directory, so ${who} could join again from there.`
+            : "The directory hands the new code to anyone who asks for it."
+          : "The directory won’t hand out the new code. You can list the group again later from its Settings."}
+      </p>
+    </fieldset>
+  );
+}
+
+/**
+ * "Remove Sam from the group?": what it does and doesn't do, in plain words (docs/group-member-removal-plan.md steps 1
+ * and 2). The leader can also move the group to a new code at once (what keeps them out, unless the group stays in the
+ * open directory); a co-leader can't.
+ */
+function RemoveMember({
+  name,
+  leader,
+  dir,
+  setKeep,
+  onRemove,
+  onRemoveAndMove,
+  onCancel,
+}: {
+  name: string;
+  leader: boolean;
+  dir: DirChoice;
+  setKeep: (keep: boolean) => void;
+  onRemove: () => void;
+  onRemoveAndMove: () => void;
+  onCancel: () => void;
+}) {
+  const stillListed = dir.listed === true && dir.keep;
   if (leader)
     return (
       <div className="space-y-3 px-4 py-3 text-sm">
@@ -1405,9 +1495,11 @@ function RemoveMember({ name, leader, onRemove, onRemoveAndMove, onCancel }: { n
           app says they were removed.
         </p>
         <p className="text-muted">
-          <span className="font-semibold text-ink">Remove and move the group:</span> everyone else moves to a new code that {name} doesn&apos;t get (unless they rejoined under another
-          name: check the People list first). {name} keeps what they already saw (the chat and everyone&apos;s progress up to now), but sees nothing new.
+          <span className="font-semibold text-ink">Remove and move the group:</span> everyone else moves to a new code, and the app doesn&apos;t hand it to {name}{" "}
+          (unless they rejoined under another name: check the People list first). {name} keeps what they already saw (the chat and everyone&apos;s progress up to
+          now), but sees nothing new{stillListed ? " unless they join again from the open directory" : ""}.
         </p>
+        <DirectoryChoice who={name} dir={dir} setKeep={setKeep} />
         <p className="text-muted">
           <span className="font-semibold text-ink">Only stop them posting:</span> they can still read the chat and everyone&apos;s progress, new messages
           included, and they still have the code, so they could join again.
@@ -1439,7 +1531,7 @@ function RemoveMember({ name, leader, onRemove, onRemoveAndMove, onCancel }: { n
       </p>
       <p className="text-muted">
         They can still read the chat and everyone&apos;s progress, new messages included. They still have the code and could join again. Only the group
-        leader can move the group to a new code, which is what fully removes someone.
+        leader can move the group to a new code. That keeps them out, unless the group stays in the open directory.
       </p>
       <p className="text-xs text-faint">The group leader can let them back in from the group&apos;s Settings.</p>
       <div className="flex flex-wrap gap-2">
@@ -1458,7 +1550,21 @@ function RemoveMember({ name, leader, onRemove, onRemoveAndMove, onCancel }: { n
  * (Dec 23, step 2) "Move the group to a new code?": who gets the new code through the app, who needs a new invite, and
  * what someone removed keeps, in plain words.
  */
-function MoveGroup({ view, busy, onMove, onCancel }: { view: GroupView; busy: boolean; onMove: () => void; onCancel: () => void }) {
+function MoveGroup({
+  view,
+  busy,
+  dir,
+  setKeep,
+  onMove,
+  onCancel,
+}: {
+  view: GroupView;
+  busy: boolean;
+  dir: DirChoice;
+  setKeep: (keep: boolean) => void;
+  onMove: () => void;
+  onCancel: () => void;
+}) {
   const others = view.members.filter((m) => !m.mine);
   const reach = others.filter((m) => m.pub && typeof m.pub.x === "string");
   const noKey = others.filter((m) => !(m.pub && typeof m.pub.x === "string"));
@@ -1485,9 +1591,10 @@ function MoveGroup({ view, busy, onMove, onCancel }: { view: GroupView; busy: bo
         </p>
       )}
       <p className="text-muted">
-        {removed > 0 ? "Nobody you removed gets the new code. " : ""}Anyone without it keeps what they already saw (the old chat and everyone&apos;s progress up
-        to now), but sees nothing new: the old group stops taking messages and updates.
+        {removed > 0 ? "The app doesn’t hand the new code to anyone you removed. " : ""}Anyone without it keeps what they already saw (the old chat and
+        everyone&apos;s progress up to now), but sees nothing new: the old group stops taking messages and updates.
       </p>
+      <DirectoryChoice who={removed > 0 ? "someone you removed" : null} dir={dir} setKeep={setKeep} />
       <p className="text-muted">
         The name, readings and focus come along. The chat starts fresh; earlier messages can be read in the old chat for 90 days after they were sent. People have 90 days to open the app
         and move over. Co-leaders who move through the app get their place back; anyone who comes in with a new invite joins as a plain member, so make them
@@ -1517,10 +1624,20 @@ function MovedNote({ note, g, onDone }: { note: MoveResult; g: MyGroup; onDone: 
         {n ? `${n} ${n === 1 ? "person was" : "people were"} handed it; their app moves them the next time it opens the group.` : "Nobody else could be handed it through the app."}
         {m ? ` ${m} ${m === 1 ? "needs" : "need"} a new invite: ${note.needInvite.join(", ")}. Send them the link below.` : ""}
       </p>
-      {note.listing === "relisted" && <p>Its open groups listing moved with it: the directory hands out the new code now.</p>}
+      {note.listing === "relisted" && (
+        <p>
+          Its open groups listing moved with it: the directory hands out the new code now, so anyone can join from there, including someone who was removed.
+          You can take it out from this group&apos;s Settings.
+        </p>
+      )}
+      {note.listing === "takenOut" && <p>It&apos;s out of the open groups directory now, as you chose. You can list it again from this group&apos;s Settings.</p>}
       {note.listing === "unlisted" && <p>Its open groups listing couldn&apos;t move with it, so it was taken out. You can list it again from this group&apos;s Settings.</p>}
       {note.listing === "unknown" && (
-        <p>The app couldn&apos;t check the open groups directory. If the group was listed, the old listing goes within a couple of hours. Look in this group&apos;s Settings and list it again if you want it there.</p>
+        <p>
+          The app couldn&apos;t check the open groups directory. If the group was listed, nobody can join from the old listing, and from an hour after the move
+          it comes out the first time someone tries to join from it or the directory refreshes it. Look in this group&apos;s Settings and list it again if you
+          want it there.
+        </p>
       )}
       {m > 0 && <Invite g={g} />}
       <button type="button" onClick={onDone} className="min-h-9 rounded-lg border border-line px-3 font-medium hover:bg-surface">

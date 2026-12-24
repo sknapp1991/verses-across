@@ -19,7 +19,7 @@ import type { ListingInput, OwnListing, PublicListing } from "./open-groups";
 import { clearGroupSafety, type MessageReport } from "./group-safety";
 import { clearRemovedNames, isRemoved, MOVED_TEXT, moveProblem } from "./group-removal";
 import { moveSecret, openHandoff, sealHandoff, splitMoving, type Handoff } from "./group-move";
-import { followListing, type ListingFollow } from "./group-listing-follow";
+import { followListing, leaderFollowPlan, saveMoveRecord, takeMoveRecord, type ListingFollow } from "./group-listing-follow";
 import { familyShare, openShare, quietForOpen, sharesBook, type Share } from "./share-defaults";
 import { getStreakView } from "./settings";
 import { isStreakBadge } from "./streak-view";
@@ -473,6 +473,7 @@ export async function leaveGroup(g: MyGroup) {
   saveGroups(getGroups().filter((x) => x.code !== g.code));
   clearGroupSafety(g.code); // (Dec 22) its mutes and hidden messages go too
   clearRemovedNames(g.code); // (Dec 23) and the names of anyone I removed from it
+  forgetMoveRecord(g.code); // (Dec 24, review) and this device's record of a move from it, if any
 }
 
 export function updateMyGroup(code: string, patch: Partial<Pick<MyGroup, "me" | "share" | "dh" | "noWhispers">>) {
@@ -795,13 +796,24 @@ const moveNotes = new Map<string, MoveResult>();
 export const peekMoveNote = (code: string): MoveResult | null => moveNotes.get(code) ?? null;
 export const dismissMoveNote = (code: string) => void moveNotes.delete(code);
 
+/** Where the leader's own move record lives (src/lib/group-listing-follow.ts MoveRecord); null when storage is off. */
+const recordStore = (): Pick<Storage, "getItem" | "setItem"> | null => {
+  try {
+    return typeof localStorage === "undefined" ? null : localStorage;
+  } catch {
+    return null;
+  }
+};
+
 /**
  * The leader moves the group to a new code. `view`: the group as the server has it now; `confirmed`: the member ids the
  * leader saw when they said yes (Fable, Dec 23: only they are handed the code; anyone who joined since needs a new
  * invite). Each is handed it sealed for them; people with no whisper key need a new invite. The group's details (name,
  * readings, focus, the leader's line) go with it; the chat starts empty. Throws a plain sentence.
+ * `keepListed` (Dec 24, review): the leader's choice in the confirm for a group in the open directory. True: the
+ * listing follows to the new code (so anyone, someone removed included, can join from there); false: it's taken out.
  */
-export async function moveGroup(g0: MyGroup, view: GroupView, confirmed: string[]): Promise<MoveResult> {
+export async function moveGroup(g0: MyGroup, view: GroupView, confirmed: string[], keepListed: boolean): Promise<MoveResult> {
   const problem = moveProblem(view.roles, view.me);
   if (problem) throw new Error(problem);
   if (!view.meta) throw new Error("Couldn’t read the group’s details. Refresh and try again.");
@@ -817,34 +829,60 @@ export async function moveGroup(g0: MyGroup, view: GroupView, confirmed: string[
   await publish(g2, meta2);
   const { moving, later } = splitMoving(view.members, confirmed, view.roles?.removed);
   const sealed = await sealHandoff({ gid: k1.id, oldKey: k1.key, me: view.me, dh: g.dh, code2, members: moving.map((m) => ({ id: m.id, pub: m.pub })), at: now });
+  const name = (id: string) => moving.find((m) => m.id === id)?.name ?? "Someone";
+  const handed = Object.keys(sealed.to).filter((id) => id !== view.me).map(name);
+  const needInvite = [...sealed.missing.map(name), ...later.map((m) => m.name)];
+  // (Dec 24, review) kept before sending: if the move stands but its reply is lost, this device follows the hand-off
+  // later (followMove) and uses it to follow the listing as chosen and show who needs a new invite
+  const store = recordStore();
+  if (store) saveMoveRecord(store, g.code, { code: code2, keep: keepListed, handed, needInvite, at: now });
   const res = await fetch(`/api/group/${k1.id}/roles`, {
     method: "POST",
     headers: { "content-type": "application/json", "x-member-key": g.secret, "x-new-member-key": g2.secret },
     body: JSON.stringify({ action: "move", to: k2.id, lead: sealed.lead, entries: sealed.to }),
   }).catch(() => null);
   if (!res) throw new Error(navigator.onLine ? "Couldn’t move the group right now. Try again." : "You’re offline. Try again when you’re back online.");
-  if (!res.ok) throw new Error(((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "Couldn’t move the group.");
+  if (!res.ok) {
+    // (Dec 24, review) a definite no: the move didn't stand, so the record has nothing to follow
+    if (store) takeMoveRecord(store, g.code);
+    throw new Error(((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? "Couldn’t move the group.");
+  }
   // (Dec 23, step 4) the group's listing follows it to the new code, only now the move stands (so a failed move leaves
-  // it listed under the old code). If it can't, the old one is taken out, as before (Fable, Dec 23); the server also
-  // drops a moved group's listing on its own an hour after the move (joinOpen, the housekeeping)
-  const follow = await followListing({ fetch: (u, i) => fetch(u, i), oldGid: k1.id, newGid: k2.id, oldSecret: g.secret, newSecret: g2.secret, oldCode: g.code, newCode: code2 }).catch(
+  // it listed under the old code), or (Dec 24, review) comes out of the directory, as the leader chose. If it can't
+  // follow, the old one is taken out, as before (Fable, Dec 23). An old listing nothing moved or took out hands out no
+  // code, and from an hour after the move it's dropped the first time someone tries to join from it or the directory
+  // refreshes it (joinOpen, listOpen)
+  if (store) takeMoveRecord(store, g.code);
+  const follow = await followLeaderListing(g, g2, k1.id, k2.id, keepListed);
+  const result: MoveResult = { code: code2, handed, needInvite, listing: follow };
+  moveNotes.set(code2, result);
+  replaceGroup(g.code, g2);
+  clearRemovedNames(g.code);
+  return result;
+}
+
+/** (Dec 24, review) Forget this device's record of a move from an old code (the group left, or the move refused). */
+function forgetMoveRecord(oldCode: string) {
+  const store = recordStore();
+  if (store) takeMoveRecord(store, oldCode);
+}
+
+/** This device's record of its own move from an old code, taken (it's used once). */
+function recordFor(oldCode: string) {
+  const store = recordStore();
+  return store ? takeMoveRecord(store, oldCode) : null;
+}
+
+/** The listing's follow on the leader's device (after moveGroup, or after followMove when the reply was lost). */
+async function followLeaderListing(g: MyGroup, g2: MyGroup, oldGid: string, newGid: string, keep: boolean): Promise<ListingFollow> {
+  const follow = await followListing({ fetch: (u, i) => fetch(u, i), oldGid, newGid, oldSecret: g.secret, newSecret: g2.secret, oldCode: g.code, newCode: g2.code, keep }).catch(
     (): ListingFollow => "unknown",
   );
   if (follow === "relisted") {
     noteListedHere(g2.code);
     noteOpenKnown(g2.code, true);
   }
-  const name = (id: string) => moving.find((m) => m.id === id)?.name ?? "Someone";
-  const result: MoveResult = {
-    code: code2,
-    handed: Object.keys(sealed.to).filter((id) => id !== view.me).map(name),
-    needInvite: [...sealed.missing.map(name), ...later.map((m) => m.name)],
-    listing: follow,
-  };
-  moveNotes.set(code2, result);
-  replaceGroup(g.code, g2);
-  clearRemovedNames(g.code);
-  return result;
+  return follow;
 }
 
 const following = new Map<string, Promise<{ ok: true; code: string } | { ok: false; error: string }>>();
@@ -883,6 +921,14 @@ export function followMove(g: MyGroup, view: GroupView): Promise<{ ok: true; cod
           headers: { "content-type": "application/json", "x-member-key": g2.secret, "x-old-member-key": g.secret },
           body: JSON.stringify({ action: "carry" }),
         }).catch(() => null);
+      }
+      // (Dec 24, review) the leader's own move whose reply was lost: the listing follows now (as the leader chose, when
+      // this device made the move), and the note shows who was handed the code and who needs a new invite
+      const plan = leaderFollowPlan(recordFor(g.code), got.code, view.roles.owner === view.me);
+      if (plan.follow) {
+        const listing = await followLeaderListing(g, g2, k1.id, k2.id, plan.keep);
+        if (plan.note) moveNotes.set(got.code, { code: got.code, ...plan.note, listing });
+        clearRemovedNames(g.code);
       }
       replaceGroup(g.code, g2);
       return { ok: true as const, code: got.code };

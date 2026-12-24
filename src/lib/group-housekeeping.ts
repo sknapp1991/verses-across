@@ -14,8 +14,8 @@
  *     - Old roles missing or unreadable: kept until 90 days, then removed (never served either way).
  *
  *  2. A new group a failed move left behind (group/<gid2>/: its details, the owner's card, perhaps its roles). The move
- *     request leaves a note at groupmoving/<gid2>/<n> = { from, owner, at } as soon as it knows gid2 is this owner's
- *     fresh group. Once every note for gid2 is a day old, gid2 is removed only when ALL of these hold:
+ *     request leaves a note at groupmoving/<gid2>/<n> = { from, owner, at } once it knows gid2 is this owner's
+ *     fresh group and the request is valid (at most MOVE_NOTES_MAX per gid2). Once every note for gid2 is a day old, gid2 is removed only when ALL of these hold:
  *     - no note's move stood: for each note, the `from` group's roles are readable and their `moved.n` isn't the note's
  *       n (a move that stood keeps gid2, whichever twin request's note names it);
  *     - gid2 holds nothing but `meta`, cards of the notes' owners, and roles written by one of the notes' requests
@@ -26,7 +26,9 @@
  *     Deleting goes cards, details, roles, then the notes last, so a run stopped halfway is finished by the next one.
  *
  *  Limits per run (Fable, Dec 23): pages of keys per list, deletes, and bucket calls in all (the Worker's subrequest
- *  cap); each list starts at a random point and wraps round, so a big backlog doesn't always stop at the same place.
+ *  cap), checked on every delete and (Dec 24, review) on every note read; each list starts at a random point and wraps
+ *  round, so a big backlog doesn't always stop at the same place. The move request writes at most MOVE_NOTES_MAX notes
+ *  per new gid (src/lib/group-server.ts), so one gid2's notes fit easily in a run.
  *
  *  Nothing here is opened that the server couldn't read before: the roles are plain, the notes are the server's own,
  *  and sealed objects are only listed and deleted. R2 has no conditional delete; that is safe here because nobody but
@@ -245,6 +247,9 @@ export async function groupHousekeeping(
       if (spent()) break;
       const notes: Note[] = [];
       for (const obj of listed) {
+        // (Dec 24, review) every note costs a call: past the budget the run stops here (complete: false) and the next
+        // run starts over at a random point, so one new group with many notes can't take the Worker past its cap
+        if (spent()) throw STOP;
         const n = obj.key.slice(MOVING_PREFIX.length).split("/")[1];
         const got = await bucket.get(obj.key);
         if (!got) continue;
@@ -273,15 +278,20 @@ export async function groupHousekeeping(
       if (!notes.length) continue;
       const newest = Math.max(...notes.map((x) => x.at));
       if (now - newest <= MOVE_SETTLE_MS) continue; // (a move may still be under way: wait)
-      const dropNotes = async () => {
-        for (const x of notes) await del(x.key);
-        out.notes += notes.length;
+      // (Dec 24, review) counted one by one (a run can stop between two). When a move stood, its own note goes last:
+      // a run stopped part way still holds the proof that gid2 is the live group, for the next run
+      const dropNotes = async (last: string | null = null) => {
+        const order = [...notes.filter((x) => x.n !== last), ...notes.filter((x) => x.n === last)];
+        for (const x of order) {
+          await del(x.key);
+          out.notes++;
+        }
       };
       const dropNotesWhenOld = async () => {
         if (now - newest > MOVE_KEEP_MS) await dropNotes();
       };
       // did one of these moves stand? Then gid2 is the live group: keep it, and the notes have done their work
-      let stood = false;
+      let stood: string | null = null;
       let unsure = false;
       for (const x of notes) {
         if (!x.from || !x.owner) {
@@ -290,10 +300,10 @@ export async function groupHousekeeping(
         }
         const r = await rolesOf(x.from);
         if (!r) unsure = true;
-        else if (r.moved?.n === x.n) stood = true;
+        else if (r.moved?.n === x.n) stood = x.n;
       }
       if (stood) {
-        await dropNotes();
+        await dropNotes(stood);
         continue;
       }
       if (unsure) {

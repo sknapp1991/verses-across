@@ -51,7 +51,7 @@ import {
 } from "../src/lib/group-listings-server";
 import { booksOfWork, catalog, sideOfWork } from "../src/lib/catalog";
 import { putCard, putMeta, rolesAction } from "../src/lib/group-server";
-import { followListing } from "../src/lib/group-listing-follow";
+import { followListing, keepListing, leaderFollowPlan, MOVE_RECORDS_KEY, saveMoveRecord, takeMoveRecord } from "../src/lib/group-listing-follow";
 
 let pass = 0;
 let fail = 0;
@@ -656,7 +656,7 @@ check("the cap counts listed and under review only (hidden ones don't)", r.statu
   };
   /** the app's side (src/lib/group-listing-follow.ts) against the real handlers; `sent` keeps every request body */
   type Hook = (method: string, url: string, run: () => Promise<Response>) => Promise<Response>;
-  const appFollow = (g: { gid: string; code: string; keys: string[] }, mv: { gid2: string; code2: string; lead2: { key: string } }, hook?: Hook) => {
+  const appFollow = (g: { gid: string; code: string; keys: string[] }, mv: { gid2: string; code2: string; lead2: { key: string } }, hook?: Hook, keep = true) => {
     const sent: string[] = [];
     const f = async (u: string, init: RequestInit = {}) => {
       const gid = /\/api\/group\/([a-f0-9]{64})\/listing/.exec(u)![1];
@@ -668,7 +668,7 @@ check("the cap counts listed and under review only (hidden ones don't)", r.statu
       };
       return hook ? hook(method, u, run) : run();
     };
-    const result = followListing({ fetch: f, oldGid: g.gid, newGid: mv.gid2, oldSecret: g.keys[0], newSecret: mv.lead2.key, oldCode: g.code, newCode: mv.code2, sleep: async () => {} });
+    const result = followListing({ fetch: f, oldGid: g.gid, newGid: mv.gid2, oldSecret: g.keys[0], newSecret: mv.lead2.key, oldCode: g.code, newCode: mv.code2, keep, sleep: async () => {} });
     return result.then((r) => ({ r, sent }));
   };
 
@@ -798,6 +798,90 @@ check("the cap counts listed and under review only (hidden ones don't)", r.statu
     throw new TypeError("offline");
   });
   check("offline after the first check: 'unknown', and the old listing is left for the server's hour", fL3.r === "unknown" && rowOf(l3lid)?.gid === L3.gid, fL3.r);
+
+  // (Dec 24, review) the leader's choice in the confirm: "Take it out of the directory"
+  check("choice: keep only when known to be listed and chosen", keepListing(true, true) && !keepListing(true, false) && !keepListing(null, true) && !keepListing(false, true));
+  const C1 = await makeGroup(1);
+  const c1lid = await listIt(C1, "198.51.100.160");
+  const mvC1 = await realMove(C1);
+  const fC1 = await appFollow(C1, mvC1, undefined, false);
+  check("choice 'take it out': told 'takenOut', the listing is gone, nothing at the new gid", fC1.r === "takenOut" && !rowOf(c1lid) && !db.raw.prepare("SELECT 1 FROM group_listings WHERE gid = ?").get(mvC1.gid2), fC1.r);
+  check("choice 'take it out': neither code is ever sent to the directory", !fC1.sent.some((b) => b.includes(mvC1.code2) || b.includes(C1.code)));
+  check("choice 'take it out': joining from the old listing hands out nothing", (await J(await joinOpen(req(`/api/groups/open/${c1lid}/join`, { method: "POST", ip: "198.51.100.161" }), c1lid, env))).status === 404);
+  // a listed row with a report: kept for the team, but without any code (nothing to hand out), at the old gid
+  const C2 = await makeGroup(1);
+  const c2lid = await listIt(C2, "198.51.100.162");
+  db.raw.prepare("UPDATE group_listings SET reports = 1 WHERE lid = ?").run(c2lid);
+  const mvC2 = await realMove(C2);
+  const fC2 = await appFollow(C2, mvC2, undefined, false);
+  check("choice 'take it out', reported row: kept without a code at the old gid", fC2.r === "takenOut" && rowOf(c2lid)?.code === null && rowOf(c2lid)?.gid === C2.gid, fC2.r);
+  // choice "keep it": as before, the directory hands out the new code (the confirm said a removed person could rejoin)
+  const C3 = await makeGroup(1);
+  const c3lid = await listIt(C3, "198.51.100.163");
+  const mvC3 = await realMove(C3);
+  const fC3 = await appFollow(C3, mvC3, undefined, true);
+  x = await J(await joinOpen(req(`/api/groups/open/${c3lid}/join`, { method: "POST", ip: "198.51.100.164" }), c3lid, env));
+  check("choice 'keep it': relisted, and joining hands out the new code to anyone", fC3.r === "relisted" && x.status === 200 && x.body?.code === mvC3.code2, fC3.r);
+  // (Dec 24, re-review) the first check fails but the take-out works: the leader is still told it's out
+  const C6 = await makeGroup(1);
+  const c6lid = await listIt(C6, "198.51.100.169");
+  const mvC6 = await realMove(C6);
+  let firstGet = true;
+  const fC6 = await appFollow(C6, mvC6, async (method, _u, run) => {
+    if (method === "GET" && firstGet) {
+      firstGet = false;
+      throw new TypeError("offline");
+    }
+    return run();
+  }, false);
+  check("choice 'take it out', first check lost: told 'takenOut' (not 'none'), and it's out", fC6.r === "takenOut" && !rowOf(c6lid), fC6.r);
+  // not listed, with "take it out" (the default): nothing to say
+  const C4 = await makeGroup(1);
+  const mvC4 = await realMove(C4);
+  check("choice 'take it out', never listed: 'none'", (await appFollow(C4, mvC4, undefined, false)).r === "none");
+  // the take-out can't reach the server: 'unknown' (the old listing waits for the server's fallback; joins refused)
+  const C5 = await makeGroup(1);
+  const c5lid = await listIt(C5, "198.51.100.165");
+  const mvC5 = await realMove(C5);
+  const fC5 = await appFollow(C5, mvC5, async (method, _u, run) => (method === "DELETE" ? new Response("{}", { status: 503 }) : run()), false);
+  x = await J(await joinOpen(req(`/api/groups/open/${c5lid}/join`, { method: "POST", ip: "198.51.100.166" }), c5lid, env));
+  check("choice 'take it out', server down: 'unknown', and joining is refused meanwhile with no code", fC5.r === "unknown" && x.status === 409 && !JSON.stringify(x.body).includes(mvC5.code2) && rowOf(c5lid)?.gid === C5.gid, fC5.r);
+
+  // (Dec 24, review) the move stood but its reply was lost: moveGroup threw, and the leader's app later follows the
+  // hand-off (followMove). Its record (kept before sending) says how to follow the listing and who needs an invite
+  {
+    const mem = new Map<string, string>();
+    const store = { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, v) };
+    const LR = await makeGroup(1);
+    const lrlid = await listIt(LR, "198.51.100.167");
+    const mvLR = await realMove(LR);
+    saveMoveRecord(store, LR.code, { code: mvLR.code2, keep: true, handed: ["Ann"], needInvite: ["Ben"], at: Date.now() });
+    const plan = leaderFollowPlan(takeMoveRecord(store, LR.code), mvLR.code2, true);
+    check("lost reply: the leader's plan follows the listing as chosen, with the invite list", plan.follow && plan.keep && plan.note?.needInvite.join() === "Ben" && plan.note?.handed.join() === "Ann");
+    check("lost reply: the record is used once", takeMoveRecord(store, LR.code) === null && !mem.get(MOVE_RECORDS_KEY)?.includes(LR.code));
+    const fLR = await appFollow(LR, mvLR, undefined, plan.keep);
+    check("lost reply, 'keep it': the listing follows (it no longer silently drops)", fLR.r === "relisted" && rowOf(lrlid)?.gid === mvLR.gid2, fLR.r);
+    const LT = await makeGroup(1);
+    const ltlid = await listIt(LT, "198.51.100.168");
+    const mvLT = await realMove(LT);
+    saveMoveRecord(store, LT.code, { code: mvLT.code2, keep: false, handed: [], needInvite: ["Cy"], at: Date.now() });
+    const planT = leaderFollowPlan(takeMoveRecord(store, LT.code), mvLT.code2, true);
+    const fLT = await appFollow(LT, mvLT, undefined, planT.keep);
+    check("lost reply, 'take it out': taken out as chosen", !planT.keep && fLT.r === "takenOut" && !rowOf(ltlid), fLT.r);
+    // a record from another attempt (a different new code), none at all, or not the leader
+    saveMoveRecord(store, "OLD-CODE", { code: "OTHER", keep: true, handed: ["x"], needInvite: ["y"], at: Date.now() });
+    const other = leaderFollowPlan(takeMoveRecord(store, "OLD-CODE"), "THIS", true);
+    check("lost reply: a record for another attempt isn't used (taken out, no invite list)", other.follow && !other.keep && other.note === null);
+    check("lost reply: no record on this device: taken out, no invite list", JSON.stringify(leaderFollowPlan(null, "THIS", true)) === JSON.stringify({ follow: true, keep: false, note: null }));
+    check("lost reply: a member (not the leader) doesn't touch the listing", !leaderFollowPlan({ code: "THIS", keep: true, handed: [], needInvite: [], at: Date.now() }, "THIS", false).follow);
+    saveMoveRecord(store, "STALE", { code: "S", keep: true, handed: [], needInvite: [], at: Date.now() - 91 * 86_400_000 });
+    check("lost reply: a record over 90 days old isn't used", takeMoveRecord(store, "STALE") === null);
+    for (let i = 0; i < 25; i++) saveMoveRecord(store, `C${i}`, { code: `N${i}`, keep: false, handed: [], needInvite: [], at: Date.now() });
+    check("lost reply: at most 20 records kept (the newest)", Object.keys(JSON.parse(mem.get(MOVE_RECORDS_KEY)!)).length === 20 && takeMoveRecord(store, "C24")?.code === "N24" && takeMoveRecord(store, "C0") === null);
+    const broken = { getItem: () => "{not json", setItem: () => { throw new Error("QuotaExceededError"); } };
+    saveMoveRecord(broken, "X", { code: "Y", keep: true, handed: [], needInvite: [], at: Date.now() });
+    check("lost reply: storage that won't save or read is fine (no record)", takeMoveRecord(broken, "X") === null);
+  }
 
   // hidden by the team: it doesn't follow, and the new group can't be listed fresh either (nor after a second move)
   const Hd = await makeGroup(1);
