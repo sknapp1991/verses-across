@@ -106,7 +106,7 @@ Study lab line (prompt.ts), take its badges out of RESTING_LAB_BADGES, and updat
 
 | Month | First Tue | Graduates | Why then |
 |---|---|---|---|
-| Jan | Jan 5 | Character profiles | Broad appeal; a good front door to everything else |
+| Jan | Jan 12 (moved a week, Dec 24) | Character profiles | Broad appeal; a good front door to everything else |
 | Feb | Feb 2 | Rise and fall of kingdoms | Pairs with the Time and place map |
 | Mar | Mar 2 | Feasts and the sacred calendar | Before Passover and Easter (Mar 28) |
 | Apr | Apr 6 | Tabernacle and Temples | After Easter; the Holy Week temple scenes |

@@ -3,6 +3,7 @@
  * the filters, choosing a volume, the order and the ox-plough grid (Articles v3), and
  * the depth links on each card (Short / Medium / Extensive open the article at that depth).
  */
+import { doorwayForQuery, isTraditionDoorway } from "./tradition-doorways";
 import { DEPTH_LABEL, DEPTHS, volumeName, type ArticleSummary, type Depth } from "./articles";
 
 export type ArticleFilters = { q: string; vol: number; trad: string; series: string; deep: boolean };
@@ -12,16 +13,27 @@ const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,
 
 export function filterArticles(articles: ArticleSummary[], f: ArticleFilters) {
   const words = norm(f.q.trim()).split(/\s+/).filter(Boolean);
-  return articles.filter((a) => {
+  const door = doorwayForQuery(f.q)?.slug; // a tradition's name: its doorway first
+  const found = articles.filter((a) => {
     if (f.vol && a.volume !== f.vol) return false;
     if (f.trad && !a.traditions.includes(f.trad)) return false;
     if (f.series && a.series !== f.series) return false;
     if (f.deep && !a.depths.long) return false;
     if (!words.length) return true;
     const hay = norm([a.title, a.subtitle, a.summary, a.series ?? "", ...a.themes, ...a.traditions, volumeName(a.volume)].join(" "));
-    return words.every((w) => hay.includes(w));
+    return a.slug === door || words.every((w) => hay.includes(w));
   });
+  return door ? [...found.filter((a) => a.slug === door), ...found.filter((a) => a.slug !== door)] : found;
 }
+
+/** A search or any filter is on: the "Start here" box of tradition doorways is hidden then. */
+export const isFiltered = (f: ArticleFilters) => !!(f.q.trim() || f.vol || f.trad || f.series || f.deep);
+
+/**
+ * The articles listed under the box: while it shows (nothing filtered), the doorways are only in it, not listed again;
+ * once it is hidden they are listed like any other (a volume, the Extensive filter, a search).
+ */
+export const listedArticles = (shown: ArticleSummary[], f: ArticleFilters) => (isFiltered(f) ? shown : shown.filter((a) => !isTraditionDoorway(a.slug)));
 
 /** Clicking a volume: choose it, or (when it is already the one shown) go back to all. */
 export const toggleVolume = (current: number, n: number) => (current === n ? 0 : n);

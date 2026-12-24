@@ -21,6 +21,8 @@ import {
   depthLinks,
   filterArticles,
   groupArticles,
+  isFiltered,
+  listedArticles,
   newestPublished,
   plowCell,
   setDepthIntent,
@@ -38,6 +40,8 @@ import { ArticlesIndexBar } from "./article-top-bar";
 import { PageChrome } from "./page-chrome";
 import { Bookcase } from "./article-bookcase";
 import { BadgesButton } from "./landing-badges";
+import { TraditionDoorwayGrid } from "./tradition-doorways";
+import { isTraditionDoorway, START_HERE_PATH, START_HERE_TITLE } from "@/lib/tradition-doorways";
 import { BookLightArt } from "./landing-hero-art";
 import { AccentEdge, CrossLink, LIVE_CARD, NewTag, ProgressRing, WhatsInside } from "./landing-bits";
 import { RefText } from "./ref-link";
@@ -138,7 +142,7 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
   const traditions = useMemo(() => [...new Set(articles.flatMap((a) => a.traditions))].sort(), [articles]);
   const allSeries = useMemo(() => [...new Set(articles.flatMap((a) => (a.series ? [a.series] : [])))].sort(), [articles]);
   const shown = useMemo(() => filterArticles(articles, { q, vol, trad, series, deep }), [articles, vol, trad, series, deep, q]);
-  const filtered = !!(q.trim() || vol || trad || series || deep);
+  const filtered = isFiltered({ q, vol, trad, series, deep });
   const activeFilters = [vol, trad, series, deep].filter(Boolean).length;
 
   const perVol = useMemo(() => {
@@ -155,10 +159,12 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
 
   // the big feature on top: the newest published article (while nothing is filtered, and not in Library view);
   // newest first, it isn't repeated as the grid's first card
-  const feature = !filtered && !library ? newestPublished(published) : undefined;
+  const feature = !filtered && !library ? newestPublished(published.filter((a) => !isTraditionDoorway(a.slug))) : undefined;
+  // the tradition doorways are in their own box above while it shows, so not listed again (they stay in the RSS feed)
+  const listed = useMemo(() => listedArticles(shown, { q, vol, trad, series, deep }), [shown, q, vol, trad, series, deep]);
   const groups = useMemo(
-    () => groupArticles(sort === "newest" && feature ? shown.filter((a) => a.slug !== feature.slug) : shown, sort, VOLUMES),
-    [shown, sort, feature],
+    () => groupArticles(sort === "newest" && feature ? listed.filter((a) => a.slug !== feature.slug) : listed, sort, VOLUMES),
+    [listed, sort, feature],
   );
 
   // Continue: the article you were last part-way through; and today's suggestion (unread, like what you read)
@@ -214,6 +220,21 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
             )}
           </div>
         </header>
+
+        {/* the 20 tradition doorways, set apart from the volumes (my brother, hub 70070689) */}
+        {!filtered && published.some((a) => isTraditionDoorway(a.slug)) && (
+          <section aria-labelledby="traditions" className="mt-6 rounded-2xl border border-accent bg-accent-soft p-3 sm:p-5">
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4">
+              <h2 id="traditions" className="font-serif text-xl font-semibold text-ink md:text-2xl">
+                {START_HERE_TITLE}
+              </h2>
+              <Link href={START_HERE_PATH} className="inline-flex min-h-11 items-center text-sm font-medium text-accent-text hover:underline">
+                About each one →
+              </Link>
+            </div>
+            <TraditionDoorwayGrid articles={published} read={(slug) => isRead(read, slug)} />
+          </section>
+        )}
 
         {feature && (
           <Feature a={feature} read={isRead(read, feature.slug)} started={spots.bySlug[feature.slug]} fresh={isNew(feature.date, day)} />
@@ -366,7 +387,7 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
           </section>
 
           <p role="status" className="sr-only">
-            {vol > 0 ? `Showing ${volumeName(vol)}: ${shown.length ? `${shown.length} article${shown.length === 1 ? "" : "s"}` : "no articles yet"}` : ""}
+            {vol > 0 ? `Showing ${volumeName(vol)}: ${listed.length ? `${listed.length} article${listed.length === 1 ? "" : "s"}` : "no articles yet"}` : ""}
           </p>
           {vol > 0 && (
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-accent bg-accent-soft px-4 py-2 text-sm text-ink">
@@ -380,19 +401,19 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
             </div>
           )}
 
-          {shown.length > 0 && library ? (
-            <Bookcase articles={shown} current="" wide volumeCounts={Object.fromEntries(VOLUMES.map((v) => [v.n, perVol.get(v.n)?.all ?? 0]))} />
+          {listed.length > 0 && library ? (
+            <Bookcase articles={listed} current="" wide volumeCounts={Object.fromEntries(VOLUMES.map((v) => [v.n, perVol.get(v.n)?.all ?? 0]))} />
           ) : articles.length === 0 ? (
             <section className="rounded-2xl border border-dashed border-line bg-panel px-5 py-8 text-center">
               <p className="font-serif text-xl text-ink">The first articles are on their way.</p>
               <p className="mt-2 text-sm">Each will come in up to three depths: a short read, a medium one, and an extensive study.</p>
             </section>
-          ) : shown.length === 0 && vol > 0 && !(perVol.get(vol)?.all ?? 0) ? (
+          ) : listed.length === 0 && vol > 0 && !(perVol.get(vol)?.all ?? 0) ? (
             <section className="rounded-2xl border border-dashed border-line bg-panel px-5 py-8 text-center">
               <p className="font-serif text-xl text-ink">No articles in {volumeName(vol)} yet.</p>
               <p className="mt-2 text-sm">Coming in this volume: {VOLUMES.find((v) => v.n === vol)?.scope.toLowerCase()}.</p>
             </section>
-          ) : shown.length === 0 ? (
+          ) : listed.length === 0 ? (
             <p className="text-sm">No article matches. Try fewer words or another volume.</p>
           ) : sort === "newest" ? (
             groups.length > 0 && <PlowGrid items={groups[0].items} card={card} label={feature ? "More articles, newest first" : "Articles, newest first"} />

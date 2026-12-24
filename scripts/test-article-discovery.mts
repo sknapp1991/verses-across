@@ -16,6 +16,10 @@ import { sideOfWork } from "../src/lib/catalog";
 import { DESCRIPTION_MAX, shortDescription, type ArticleSummary } from "../src/lib/articles";
 import { articleFeedResponse, articleFeedXml, FEED_MAX, FEED_PATH, rssDate, xmlText } from "../src/lib/article-feed";
 import { articleTerms, matchArticles, type ArticleSearchEntry } from "../src/lib/article-search";
+import { filterArticles, isFiltered, listedArticles, NO_FILTERS } from "../src/lib/articles-browse";
+import { sitemapParts } from "../src/lib/sitemap-parts";
+import { TRADITION_PAGE_IDS } from "../src/lib/tradition-ids";
+import { doorwayForQuery, doorwayHref, isTraditionDoorway, START_HERE_PATH, TRADITION_DOORWAYS } from "../src/lib/tradition-doorways";
 
 let checks = 0;
 let fails = 0;
@@ -174,6 +178,42 @@ eq(matchArticles(list, "fasting")[0]?.slug, "fasting", "the real list: 'fasting'
 eq(matchArticles(list, "matrix")[0]?.slug, "pop-matrix", "the real list: 'matrix' finds The Matrix");
 const panel = read("src/components/search-panel.tsx");
 ok(/SITE_SIDE === "scriptures" && !onLibrary/.test(panel) && panel.includes("href={`/articles/${a.slug}`}"), "the search panel lists articles on Verses Across, linking to /articles/<slug>");
+
+// ── "Start here: the world's traditions" (hub 70070689): the doorways set apart ──────────────────────────────────
+{
+  const doorways = [...published].filter((s) => s.startsWith("tradition-")).sort();
+  eq(TRADITION_DOORWAYS.map((t) => t.slug).sort(), doorways, "the section lists every published doorway, once");
+  eq(doorways.length, 20, "20 doorways");
+  eq(TRADITION_DOORWAYS.map((t) => t.id), [...TRADITION_PAGE_IDS], "one for each tradition page, in the menu's order");
+  eq(TRADITION_DOORWAYS.filter((t) => doorwayForQuery(t.name)?.slug !== t.slug).map((t) => t.name), [], "each name finds its own doorway");
+  eq(TRADITION_DOORWAYS.flatMap((t) => t.also.filter((n) => doorwayForQuery(n)?.slug !== t.slug)), [], "so do its other names, none shared");
+  eq(["Buddhism", "Sikh", "the Jewish religion", "What is Islam?", "Bah\u00e1\u2019\u00ed", "DAOISM"].map((q) => doorwayForQuery(q)?.slug.slice(10)), ["buddhism", "sikhism", "judaism", "islam", "bahai", "taoism"], "as people type them");
+  eq(["", "the", "fasting", "Buddhism and fasting", "John 3:16", "romans"].filter((q) => doorwayForQuery(q)), [], "other searches name no tradition");
+  for (const q of ["Buddhism", "Sikh", "Jewish", "Christianity", "Greek religion"])
+    eq(filterArticles(index, { ...NO_FILTERS, q }).filter((a) => a.status === "published")[0]?.slug, doorwayForQuery(q)!.slug, `the Articles page's search: '${q}' lists its doorway first`);
+  eq(["Bah\u00e1\u02bc\u00ed", "Bah\u00e1\u02bb\u00ed Faith", "Sikhi", "Daoists", "tao", "the Tao", "dao", "Roman religion", "Egyptian religion", "ancient Egypt"].map((q) => doorwayForQuery(q)?.slug.slice(10)), ["bahai", "bahai", "sikhism", "taoism", "taoism", "taoism", "taoism", "greek-roman", "egypt-near-east", "egypt-near-east"], "more spellings");
+  eq(["baha", "Bah\u00e1", "egypt", "Egyptian", "greek", "roman", "diaspora", "welsh", "finnish", "tao te ching"].filter((q) => doorwayForQuery(q)), [], "too wide a word names no tradition");
+  const slugs = (f: Partial<typeof NO_FILTERS>) => {
+    const filters = { ...NO_FILTERS, ...f };
+    return listedArticles(filterArticles(index, filters), filters).filter((a) => a.status === "published").map((a) => a.slug).filter(isTraditionDoorway);
+  };
+  eq(slugs({}), [], "nothing filtered (the box shows): the doorways aren't listed again");
+  eq(slugs({ vol: 9 }).length, 20, "Volume 9 chosen (the box is hidden): all 20 listed");
+  eq(slugs({ deep: true }).length, index.filter((a) => a.status === "published" && isTraditionDoorway(a.slug) && a.depths.long).length, "the Extensive filter keeps those that have one");
+  ok(slugs({ deep: true }).length > 0, "and there are some");
+  ok(!isFiltered(NO_FILTERS) && isFiltered({ ...NO_FILTERS, vol: 9 }) && isFiltered({ ...NO_FILTERS, deep: true }), "what counts as filtered");
+  const at = (s: string) => panel.indexOf(s);
+  ok(at("{door && (") > 0 && at("{door && (") < at('aria-label="Themes"') && at("{door && (") < at('aria-label="Articles"'), "the search panel: the doorway's row is above themes and articles");
+  const landing = read("src/components/articles-landing.tsx");
+  ok(landing.includes('aria-labelledby="traditions"') && landing.indexOf('aria-labelledby="traditions"') < landing.indexOf("<Feature a="), "the Articles page: the section is at the top");
+  ok(/<TraditionDoorwayGrid articles=\{PUBLISHED\} detail/.test(read("src/app/traditions/page.tsx")) && /path: START_HERE_PATH/.test(read("src/app/traditions/page.tsx")), "/traditions: the grid, with its own metadata");
+  for (const f of ["src/components/tradition-landing.tsx", "src/components/directory-page.tsx"])
+    ok(read(f).includes("doorwayHref(door, SITE_SIDE)") && read(f).includes("Start here →"), `${f}: the "New to …? Start here" link`);
+  eq(doorwayHref(TRADITION_DOORWAYS[0], "library"), "https://versesacross.com/articles/tradition-christianity", "from Library Across the link goes to Verses Across");
+  const urls = (side: "scriptures" | "library") => sitemapParts(side).flatMap((p) => p.entries.map((e) => e.url));
+  ok(urls("scriptures").some((u) => u.endsWith(START_HERE_PATH)) && !urls("library").some((u) => u.endsWith(START_HERE_PATH)), "sitemap: /traditions on Verses Across only");
+  eq(TRADITION_DOORWAYS.filter((t) => !urls("scriptures").some((u) => u.endsWith(`/articles/${t.slug}`))).map((t) => t.slug), [], "sitemap: the doorways keep their addresses");
+}
 
 console.log(`${checks - fails}/${checks} checks passed`);
 if (fails) process.exit(1);

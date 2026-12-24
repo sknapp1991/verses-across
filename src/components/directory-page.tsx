@@ -12,6 +12,7 @@ import { BackLink, PageChrome } from "./page-chrome";
 import { AUTHENTICITY_LABEL, workAuthenticity } from "@/lib/authenticity";
 import { bookByline } from "@/lib/book-match";
 import { doorwayPath, doorwaysOf } from "@/lib/restricted-doorways";
+import { doorwayHref, doorwayOfTradition, START_HERE_PATH, START_HERE_TITLE } from "@/lib/tradition-doorways";
 
 const LIB = SITE_SIDE === "library";
 const TRADITIONS = directory();
@@ -49,6 +50,19 @@ function Shelf({ s, heading, inSection = false }: { s: DirShelf; heading: boolea
   );
 }
 
+/** "New to Buddhism? Start here": the tradition's doorway article (a shelf with none shows nothing). */
+function StartHere({ id }: { id: string }) {
+  const door = doorwayOfTradition(id);
+  if (!door) return null;
+  return (
+    <p className="mt-1 text-sm">
+      <Link href={doorwayHref(door, SITE_SIDE)} className="inline-flex min-h-11 items-center font-semibold text-accent underline-offset-2 hover:underline">
+        New to {door.newTo}? Start here →
+      </Link>
+    </p>
+  );
+}
+
 export function DirectoryPage() {
   const ld = {
     "@context": "https://schema.org",
@@ -73,6 +87,13 @@ export function DirectoryPage() {
               ? `Every book on ${SITE_NAME}: ${BOOKS} books on ${TRADITIONS.length} shelves. Each link opens the book's page: its chapters and editions.`
               : `Every text on ${SITE_NAME}: ${BOOKS} books from ${TRADITIONS.length} traditions, each tradition's scripture first, then the books beyond its canon and its teaching and commentary. Each link opens the book's page: its chapters and versions.`}
           </p>
+          {!LIB && (
+            <p className="text-sm">
+              <Link href={START_HERE_PATH} className={a}>
+                {START_HERE_TITLE}
+              </Link>
+            </p>
+          )}
           <nav aria-label={LIB ? "Shelves" : "Traditions"}>
             <ul className="flex flex-wrap gap-x-3 gap-y-1.5 text-sm">
               {TRADITIONS.map((t) => (
@@ -91,6 +112,7 @@ export function DirectoryPage() {
               {t.name}
             </h2>
             {t.intro && <p className="mt-1 text-sm">{t.intro}</p>}
+            <StartHere id={t.id} />
             {t.layers.map((l, i) => (
               <div key={`${l.layer}-${i}`} className="mt-4">
                 {l.label && <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">{l.label}</h3>}

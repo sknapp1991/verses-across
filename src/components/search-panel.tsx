@@ -17,6 +17,7 @@ import { fetchBook, type BookFile } from "@/lib/chapter-store";
 import { getLanguage } from "@/lib/languages";
 import { markMatches, parseQuery, search, suggest, type SearchResult, type VerseHit } from "@/lib/search";
 import { articleTerms, loadArticleSearch, matchArticles, type ArticleMatch } from "@/lib/article-search";
+import { doorwayForQuery } from "@/lib/tradition-doorways";
 import { SITE_SIDE } from "@/lib/site";
 import { everywhereVersions, filterTraditions, queryForVersion, groupedTotal, latestOr, radioArrow, scopeLabel, scopeLine, toggleTradition, traditionChips } from "@/lib/search-scope";
 import { matchThemes, type ThemeMatch } from "@/lib/theme-search";
@@ -180,14 +181,16 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
     if (!articleKey) return;
     let live = true;
     const t = setTimeout(() => {
-      void loadArticleSearch().then((all) => live && setArticleHits({ key: articleKey, list: matchArticles(all, articleKey) }));
+      void loadArticleSearch().then((all) => live && setArticleHits({ key: articleKey, list: matchArticles(all, articleKey, 4) }));
     }, 250);
     return () => {
       live = false;
       clearTimeout(t);
     };
   }, [articleKey]);
-  const articles = articleKey && articleHits?.key === articleKey ? articleHits.list : [];
+  // a tradition's name ("Buddhism", "Sikh"): its doorway article comes first, above themes and verses
+  const door = SITE_SIDE === "scriptures" && !onLibrary ? doorwayForQuery(query) : undefined;
+  const articles = (articleKey && articleHits?.key === articleKey ? articleHits.list : []).filter((a) => a.slug !== door?.slug).slice(0, 3);
 
   // Themes whose name, group or description hold the words (Skylar, Dec 23): this site's themes only, at most four,
   // above the articles. public/themes/index.json is fetched the first time a word is searched.
@@ -379,6 +382,18 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
           >
             Go to {chapterTitle(jump.hit.item, jump.chapter)}
             {jump.verse ? `:${jump.verse}` : ""}
+          </Link>
+        )}
+
+        {door && (
+          <Link
+            href={`/articles/${door.slug}`}
+            onClick={onNavigate}
+            data-trad={door.id}
+            className="mx-1 mb-2 flex min-h-11 items-center rounded-lg border border-l-4 border-line px-3 py-2"
+            style={{ borderLeftColor: "var(--tc, var(--accent))" }}
+          >
+            <span className="block text-sm font-medium text-accent">New to {door.newTo}? Start here →</span>
           </Link>
         )}
 

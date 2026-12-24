@@ -17,6 +17,8 @@ import {
 import { findRefs } from "@/lib/refs";
 import { loadChapterServer } from "@/lib/seo";
 import { TraditionNav } from "@/components/tradition-nav";
+import { doorwayHref, doorwayOfTradition } from "@/lib/tradition-doorways";
+import { SITE_SIDE } from "@/lib/site";
 import { doorwayPath, doorwaysOf } from "@/lib/restricted-doorways";
 import { TradFigures } from "@/components/trad-figures";
 import type { TradPoint, TradRef, TraditionPage } from "@/lib/traditions";
@@ -195,6 +197,7 @@ export async function TraditionLanding({ page }: { page: TraditionPage }) {
       ? await Promise.all(passages.refs.map(passageText))
       : [];
   const nav = page.sections.map((s) => ({ id: s.id, title: s.title }));
+  const door = doorwayOfTradition(page.id);
 
   return (
     // its own scroll box, as Home has (the frame's <main> does not scroll: without it the whole window scrolled, and
@@ -221,6 +224,15 @@ export async function TraditionLanding({ page }: { page: TraditionPage }) {
           <p className="mt-3 max-w-2xl text-lg leading-snug text-muted">
             {page.tagline}
           </p>
+          {door && (
+            <Link
+              href={doorwayHref(door, SITE_SIDE)}
+              className="mt-4 inline-flex min-h-11 items-center rounded-full border-2 bg-panel px-4 py-1.5 text-sm font-semibold text-ink"
+              style={{ borderColor: "var(--tc, var(--accent))" }}
+            >
+              New to {door.newTo}? Start here →
+            </Link>
+          )}
           <dl className="mt-6 grid grid-cols-2 gap-2 md:grid-cols-3">
             {page.glance.map((g) => (
               <div

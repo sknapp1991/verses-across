@@ -55,6 +55,7 @@ function oldSitemap(side: Side): string[] {
       for (let c = 1; c <= last; c++) if (stubTarget(w.id, b.id, c) === undefined) urls.push(`${SITE}${chapterPath({ work: w.id, book: b.id, chapter: c })}`);
     }
   urls.push(`${SITE}${DIRECTORY[side]}`);
+  if (side === "scriptures") urls.push(`${SITE}/traditions`); // (hub 70070689) the tradition doorways on one page
   // (Dec 3) the works' and books' own pages
   urls.push(...landingPaths(side).map((l) => `${SITE}${l.path}`));
   // (Dec 23, docs/recs-study-lab-dec23.md #1) the public Study lab and Pop culture Bible's saying pages, Verses Across only

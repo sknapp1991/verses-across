@@ -23,6 +23,7 @@ import { PUBLIC_LAB_PAGES } from "./study-lab";
 import { POP_PAGES, popIndexable, popPagePath } from "./pop-pages";
 import { stubTarget } from "./stub-chapters";
 import { DOORWAYS, doorwayPath } from "./restricted-doorways";
+import { isTraditionDoorway, START_HERE_PATH } from "./tradition-doorways";
 
 export type SitemapEntry = { url: string; lastModified?: string; priority?: number };
 export type SitemapPart = { id: string; entries: SitemapEntry[] };
@@ -78,6 +79,8 @@ export function sitemapParts(side: Side, origin = SITE): SitemapPart[] {
     const newest = published.map((a) => a.modified || a.date).filter(Boolean).sort().pop();
     pages.push({ url: `${origin}/articles`, priority: 0.5, ...(newest ? { lastModified: newest } : {}) });
   }
+  // "Start here: the world's traditions" (src/app/traditions), the doorway articles on one page
+  if (published.some((a) => isTraditionDoorway(a.slug))) pages.push({ url: `${origin}${START_HERE_PATH}`, priority: 0.7 });
   const articleEntries: SitemapEntry[] = published.map((a) => ({
     url: `${origin}/articles/${a.slug}`,
     priority: 0.5,
