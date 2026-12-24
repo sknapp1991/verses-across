@@ -103,25 +103,26 @@ function Layer({ g }: { g: GeoFile }) {
 
 /* ---------------- labels that never pile up ---------------- */
 
-export type Label = { key: string; x: number; y: number; text: string; px: number; cls: string; /** beside a dot: try right, then left */ dot?: boolean };
+export type Label = { key: string; x: number; y: number; text: string; px: number; cls: string; /** beside a dot: try right, then left */ dot?: boolean; /** px from the dot's centre (7) */ gap?: number };
 type Placed = Label & { anchor: "start" | "end" | "middle"; lx: number; ly: number };
 
 /**
  * Greedy placement in screen space, in the order given (most important first): a label that would overlap one already
  * placed tries the other side of its dot, then is left out. `ppu`: screen pixels per map unit; `vx`, `vy`: the view's corner.
  */
-export function placeLabels(labels: Label[], ppu: number, vx: number, vy: number, vw: number, vh: number): Placed[] {
-  const taken: [number, number, number, number][] = [];
+export function placeLabels(labels: Label[], ppu: number, vx: number, vy: number, vw: number, vh: number, /** screen boxes already in use (numbered pins) */ used: [number, number, number, number][] = []): Placed[] {
+  const taken = used.slice();
   const out: Placed[] = [];
   const free = (a: [number, number, number, number]) => !taken.some((b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]);
   for (const l of labels) {
     const sx = (l.x - vx) * ppu, sy = (l.y - vy) * ppu;
     if (sx < -40 || sy < -20 || sx > vw * ppu + 40 || sy > vh * ppu + 20) continue;
     const w = l.text.length * l.px * 0.52 + 4, h = l.px * 1.15;
+    const g = l.gap ?? 7;
     const tries: { a: "start" | "end" | "middle"; box: [number, number, number, number]; dx: number }[] = l.dot
       ? [
-          { a: "start", box: [sx + 7, sy - h / 2, sx + 7 + w, sy + h / 2], dx: 7 },
-          { a: "end", box: [sx - 7 - w, sy - h / 2, sx - 7, sy + h / 2], dx: -7 },
+          { a: "start", box: [sx + g, sy - h / 2, sx + g + w, sy + h / 2], dx: g },
+          { a: "end", box: [sx - g - w, sy - h / 2, sx - g, sy + h / 2], dx: -g },
         ]
       : [{ a: "middle", box: [sx - w / 2, sy - h / 2, sx + w / 2, sy + h / 2], dx: 0 }];
     // (a label stays inside the view: the side that would run off the edge is not tried)
@@ -169,21 +170,32 @@ export function startPlaces(regions: Set<string>): Place[] {
   return PLACES.filter((p) => p.start && regions.has(p.region));
 }
 
-/** Glows under the regions given: soft amber ellipses. */
-export function RegionGlows({ ids, uid }: { ids: string[]; uid: string }) {
+/**
+ * Glows under the regions given: soft ellipses. The Study paths map also passes `heat` (0..1 a region: more lessons,
+ * a stronger glow), `color` and `hot` (the region pointed at, brighter).
+ */
+export function RegionGlows({ ids, uid, heat, color = "var(--map-lit)", hot = [] }: { ids: string[]; uid: string; heat?: Record<string, number>; color?: string; hot?: string[] }) {
   const grad = `sgg-${uid}`;
   return (
     <g aria-hidden>
       <defs>
         <radialGradient id={grad}>
-          <stop offset="0%" stopColor="var(--map-lit)" stopOpacity="0.55" />
-          <stop offset="70%" stopColor="var(--map-lit)" stopOpacity="0.18" />
-          <stop offset="100%" stopColor="var(--map-lit)" stopOpacity="0" />
+          <stop offset="0%" style={{ stopColor: color }} stopOpacity={heat ? 0.9 : 0.55} />
+          <stop offset={heat ? "55%" : "70%"} style={{ stopColor: color }} stopOpacity={heat ? 0.5 : 0.18} />
+          <stop offset="100%" style={{ stopColor: color }} stopOpacity="0" />
         </radialGradient>
       </defs>
       {REGIONS.filter((r) => ids.includes(r.id)).map((r) => {
         const s = regionShape(r);
-        return <ellipse key={r.id} cx={s.cx} cy={s.cy} rx={Math.max(s.rx, 14) * 1.25} ry={Math.max(s.ry, 14) * 1.25} fill={`url(#${grad})`} />;
+        const rx = Math.max(s.rx, 14) * 1.25, ry = Math.max(s.ry, 14) * 1.25;
+        const lit = hot.indexOf(r.id) >= 0;
+        const o = heat ? (lit ? 1 : 0.55 + 0.4 * (heat[r.id] ?? 0)) : 1;
+        return (
+          <g key={r.id} opacity={o}>
+            <ellipse cx={s.cx} cy={s.cy} rx={rx} ry={ry} fill={`url(#${grad})`} />
+            {lit && <ellipse cx={s.cx} cy={s.cy} rx={rx * 0.85} ry={ry * 0.85} className="sm-zone-ring" style={{ stroke: color }} vectorEffect="non-scaling-stroke" />}
+          </g>
+        );
       })}
     </g>
   );

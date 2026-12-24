@@ -22,7 +22,8 @@ const items = paths.map((p, i) => ({
   id: p.id,
   title: p.title,
   meta: "",
-  action: i === 1 ? "Continue: Lesson 8" : "Start",
+  state: i === 1 ? ("going" as const) : ("new" as const),
+  action: i === 1 ? "Continue: lesson 8" : "Start lesson 1",
   sizes: p.weeks.map((x) => x.days.length),
   isDone: (n: number) => i === 1 && n < 8,
   ...pathStops(p),
@@ -30,7 +31,7 @@ const items = paths.map((p, i) => ({
 }));
 const phone = w < 600;
 const size = phone ? { w: w - 20, h: Math.min(544, Math.max(304, Math.round(h * 0.5))) } : { w: w - 48, h: Math.min(Math.round((w - 48) / 2.39), h - 240) };
-const html = renderToStaticMarkup(createElement(StudyWorldMap, { items, onChoose: () => {}, from: pick, initialSize: size, initialGeo: { world, detail } }));
+const html = renderToStaticMarkup(createElement(StudyWorldMap, { items, sel: pick ?? "", initialSize: size, initialGeo: { world, detail } }));
 const page = `<!doctype html><html class="${dark ? "dark" : ""}"><head><meta charset="utf-8"><style>
 html{--paper:#fbfaf7;--panel:#f3f1ec;--ink:#1f1d1a;--line:#e2ded6;--accent:#b45309;--accent-ink:#fff;--muted:#5f5a52;--faint:#8d877d}
 html.dark{--paper:#15130f;--panel:#1c1a16;--ink:#ece7de;--line:#34302a;--accent:#f59e0b;--accent-ink:#1a1206;--muted:#b3ab9e;--faint:#847c70}

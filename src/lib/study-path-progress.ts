@@ -455,3 +455,10 @@ export function readingSteps(count: number, here: number, seen: number[]): { ste
   for (let i = 0; i < count; i++) steps.push({ i, here: i === here, seen: seen.indexOf(i) >= 0 || i === here });
   return { steps, prev: here > 0 ? here - 1 : null, next: here + 1 < count ? here + 1 : null };
 }
+
+/** A path's one button on the Study paths landing: begin it, go on (`cont`: the lesson), or look back over it. */
+export function pathButton(t: { started: boolean; finished: boolean }, cont: number | null): { state: "new" | "going" | "finished"; action: string } {
+  if (!t.started) return { state: "new", action: "Start lesson 1" };
+  if (t.finished) return { state: "finished", action: "Look back" };
+  return { state: "going", action: cont !== null ? `Continue: lesson ${cont}` : "Continue" };
+}

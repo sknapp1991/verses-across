@@ -43,6 +43,7 @@ export function ToolShell({
   children,
   barExtra,
   spot,
+  compact,
 }: {
   kicker: string;
   title: string;
@@ -60,6 +61,8 @@ export function ToolShell({
   children: ReactNode;
   barExtra?: ReactNode;
   spot?: string;
+  /** A shorter hero and a one-row "Start here", for a tool whose main picture should be on the first screen. */
+  compact?: boolean;
 }) {
   const cols = sections?.length
     ? aside
@@ -71,10 +74,10 @@ export function ToolShell({
   return (
     <main className="h-app overflow-y-auto overflow-x-hidden bg-paper text-muted">
       <LabTopBar extra={barExtra} spot={spot} />
-      <ToolHero kicker={kicker} title={title} lede={lede} painting={painting} about={about} actions={actions} />
+      <ToolHero kicker={kicker} title={title} lede={lede} painting={painting} about={about} actions={actions} compact={compact} />
       <div className="mx-auto max-w-[88rem] px-4 pb-16 leading-relaxed md:px-8">
-        {steps && steps.length > 0 && <StartSteps steps={steps} />}
-        <div className={`mt-8 lg:grid lg:gap-10 ${cols}`}>
+        {steps && steps.length > 0 && <StartSteps steps={steps} compact={compact} />}
+        <div className={`${compact ? "mt-5" : "mt-8"} lg:grid lg:gap-10 ${cols}`}>
           {sections && sections.length > 0 && <SectionNav sections={sections} />}
           <div className="min-w-0 space-y-14">{children}</div>
           {aside && <aside className="mt-10 min-w-0 xl:sticky xl:top-20 xl:mt-0 xl:self-start">{aside}</aside>}
@@ -85,12 +88,12 @@ export function ToolShell({
 }
 
 /** The hero band: words on the left, the painting fading in on the right (a short band above them on a phone). */
-export function ToolHero({ kicker, title, lede, painting, about, actions }: { kicker: string; title: string; lede: ReactNode; painting?: string; about?: ReactNode; actions?: ReactNode }) {
+export function ToolHero({ kicker, title, lede, painting, about, actions, compact }: { kicker: string; title: string; lede: ReactNode; painting?: string; about?: ReactNode; actions?: ReactNode; compact?: boolean }) {
   const p = painting ? labPainting(painting) : undefined;
   return (
     <header className="relative overflow-hidden">
       {p && (
-        <div aria-hidden className="relative h-36 sm:h-44 md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[55%]">
+        <div aria-hidden className={`relative ${compact ? "h-24" : "h-36"} sm:h-44 md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-[55%]`}>
           {/* eslint-disable-next-line @next/next/no-img-element -- our own painting, one small webp */}
           <img src={p.src} alt="" width={LAB_IMG_W} height={LAB_IMG_H} decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
           {/* the fade into the page: down on a phone, sideways on a computer (plain gradients, Safari 15.6) */}
@@ -98,7 +101,7 @@ export function ToolHero({ kicker, title, lede, painting, about, actions }: { ki
           <span className="absolute inset-0 hidden md:block" style={{ background: "linear-gradient(to right, var(--paper), transparent 45%), linear-gradient(to top, var(--paper), transparent 30%)" }} />
         </div>
       )}
-      <div className="relative mx-auto max-w-[88rem] px-4 pb-2 md:px-8 md:pb-10 md:pt-12">
+      <div className={`relative mx-auto max-w-[88rem] px-4 pb-2 md:px-8 ${compact ? "md:pb-4 md:pt-5" : "md:pb-10 md:pt-12"}`}>
         <div className={`${p ? "-mt-10 md:mt-0" : "pt-8"} max-w-2xl md:max-w-[46%]`}>
           <div className="flex items-start justify-between gap-3">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">{kicker}</p>
@@ -119,13 +122,13 @@ export function ToolHero({ kicker, title, lede, painting, about, actions }: { ki
 }
 
 /** "Start here": numbered steps; the first is the one main action, in the accent colour. */
-export function StartSteps({ steps, label = "Start here" }: { steps: StartStep[]; label?: string }) {
+export function StartSteps({ steps, label = "Start here", compact }: { steps: StartStep[]; label?: string; compact?: boolean }) {
   return (
     <nav aria-label={label} className="mt-4 md:mt-0">
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-faint">{label}</p>
-      <ol className="relative mt-3 grid gap-2 sm:auto-cols-fr sm:grid-flow-col sm:gap-4">
+      <ol className={`relative mt-3 grid gap-2 sm:auto-cols-fr sm:grid-flow-col sm:gap-4 ${compact ? "auto-cols-fr grid-flow-col" : ""}`}>
         {/* the soft line joining the steps (decoration, from 640px) */}
-        <span aria-hidden className="absolute left-5 right-5 top-5 hidden h-px sm:block" style={{ background: "linear-gradient(to right, var(--accent), var(--line) 60%, transparent)" }} />
+        <span aria-hidden className={`absolute left-5 right-5 top-5 h-px ${compact ? "hidden" : "hidden sm:block"}`} style={{ background: "linear-gradient(to right, var(--accent), var(--line) 60%, transparent)" }} />
         {steps.map((s, i) => {
           const first = i === 0;
           const inner = (
@@ -139,7 +142,7 @@ export function StartSteps({ steps, label = "Start here" }: { steps: StartStep[]
               </span>
             </>
           );
-          const cls = "group flex min-h-11 items-start gap-3 rounded-2xl py-1 pr-2 text-left outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none sm:flex-col sm:gap-2";
+          const cls = `group flex min-h-11 items-start gap-3 rounded-2xl py-1 pr-2 text-left outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${compact ? "flex-col gap-2 md:flex-row md:gap-3" : "sm:flex-col sm:gap-2"}`;
           return (
             <li key={i}>
               {s.href ? (

@@ -7,7 +7,8 @@
  * v3 (my brother, hub 67f64799: "each stand alone study lab item being a core/centralized view... in a single desktop
  * screen view, any navigation is built into the widget... This is a study 'path', so let's go with that theme"):
  * - The page's entry is the map of all paths (study-world-map.tsx): the real world since Dec 23 (hub 4b59c69a), each path's
- *   readings pinned where their traditions began; each lesson shows its own places too (study-lesson-map.tsx).
+ *   readings pinned where their traditions began; each lesson shows its own places too (study-lesson-map.tsx). Since
+ *   Dec 24 (Study lab v3) the landing is study-paths-landing.tsx: Start here, the map, and the path's lessons beside it.
  * - A path is one screen on a desktop (lg and up): on the left its trail map (study-trail.tsx: a stepping stone a lesson,
  *   a cairn closing each part, a lamp where you are), on the right a panel that scrolls by itself: the path's overview,
  *   a lesson, or a part's study group question. On a phone the trail is a strip under the top bar and the panel below it.
@@ -39,6 +40,7 @@ import {
   startedOn,
   loadPaths,
   parsePathDay,
+  pathButton,
   PATHS_EVENT,
   setActive,
   updatePaths,
@@ -58,7 +60,8 @@ import { StudyTrail } from "./study-trail";
 import { FloraLesson, PlantIcon } from "./flora-lesson";
 import { LampMotes } from "./lamp-motes";
 import { dayLit, HL_RING, HlReset, HlSpan, TrailHighlight, useHlHandlers, useTrailHl } from "./trail-highlight";
-import { StudyWorldMap, type MapItem } from "./study-world-map";
+import { shortName, type MapItem } from "./study-world-map";
+import { StudyPathsLanding } from "./study-paths-landing";
 import { StudyLessonMap } from "./study-lesson-map";
 import { pathStops } from "@/lib/study-geo";
 
@@ -243,7 +246,7 @@ function DayView({
           {day.title}
         </h2>
         <p className="text-sm text-muted">
-          Lesson {n} of {total}
+          Lesson {n} of {total} · {shortName(path.title)} path
           {done && " · done"}
         </p>
       </header>
@@ -686,6 +689,7 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
 
   // the top bar (main's first child) and its height, kept as it changes (ResizeObserver where there is one)
   useEffect(() => {
+    // (the map of all paths has its own page shell; the bar is measured once a path is open)
     const bar = mainRef.current?.firstElementChild as HTMLElement | null;
     if (!bar) return;
     const measure = () => setBarH(bar.offsetHeight);
@@ -697,7 +701,7 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
       window.removeEventListener("resize", measure);
       ro?.disconnect();
     };
-  }, []);
+  }, [openPath]);
 
   /** Every change starts from the record as saved now (updatePaths), never from this page's older copy. */
   const update = (fn: (s: Saved) => Saved) => setSaved(updatePaths(fn));
@@ -721,13 +725,13 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
   );
 
   /** `lesson`: a waymarker on the map was clicked, so that lesson opens (else the first one not done, or the overview). */
-  const choosePath = (id: string | null, lesson?: number) => {
+  const choosePath = (id: string | null, lesson?: number, overview = false) => {
     setPlantOpen(null);
     const p = id ? paths.find((x) => x.id === id) : undefined;
     // back out to the map: it zooms out from the path you were on
     setCameFrom(id ? null : openPath);
     setOpenPath(id);
-    const cur = p ? ((lesson && dayAt(p, lesson)) || currentDay(p, stOf(p.id))) : null;
+    const cur = p && !overview ? (lesson && dayAt(p, lesson)) || currentDay(p, stOf(p.id)) : null;
     setOpenDay(cur);
     setOpenWeek(null);
     setSuggest(null);
@@ -736,6 +740,11 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
     setFocusOverview(!!p && !cur); // walked in to the overview: its heading takes focus
     update((s) => ({ ...s, open: id ?? undefined }));
     toTop();
+  };
+  /** "Start lesson 1" on the landing: the path begun today, straight onto its first stone. */
+  const startPath = (id: string) => {
+    setPath(id, (st) => (st.start ? st : { ...st, start: new Date().toISOString() }));
+    choosePath(id, 1);
   };
   /** Another day in the panel. `focus`: its title takes focus (Done, Continue); the trail and ‹ › keep it where it is. */
   const goDay = (w: number, d: number, focus = false, note: string | null = null) => {
@@ -816,7 +825,7 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
       id: p.id,
       title: p.title,
       meta: `${total} lessons · ${done === total ? "the whole path is lit" : st.start || done > 0 ? `${done} of ${total} lit` : `${p.weeks.length} parts`}`,
-      action: !t.started ? "Start" : t.finished ? "Look back" : c !== null ? `Continue: Lesson ${c}` : "Continue",
+      ...pathButton(t, c),
       sizes: sizesOf(p),
       isDone: doneN(p, st),
       ...geoOf[i],
@@ -835,30 +844,26 @@ export function StudyPaths({ paths }: { paths: ResolvedPath[] }) {
     </footer>
   );
 
+  if (!path)
+    return (
+      <StudyPathsLanding
+        items={mapItems}
+        started={paths.filter((p) => { const t = progressOf(p, stOf(p.id)); return t.started && !t.finished; }).map((p) => p.id)}
+        from={cameFrom}
+        parts={Object.fromEntries(paths.map((p) => [p.id, p.weeks.map((w) => w.title)]))}
+        blurbs={Object.fromEntries(paths.map((p) => [p.id, p.blurb]))}
+        spot={spot}
+        footer={footer}
+        onStart={startPath}
+        onOpen={(id, n) => choosePath(id, n)}
+        onOverview={(id) => choosePath(id, undefined, true)}
+      />
+    );
+
   return (
     // --trail-col: the trail column's width on a desktop (the grid below, and the plant lesson beside it)
     <main ref={mainRef} style={{ "--trail-col": "22rem" } as CSSProperties} className="h-app overflow-y-auto bg-paper lg:flex lg:flex-col lg:overflow-hidden">
       <LabTopBar spot={spot} />
-
-      {/* the map of all paths (hub 1f114941; an inked world, hub bcb361d0; the real world, hub 4b59c69a): where each path's readings come from */}
-      {!path && (
-        // (scrolls by itself on a desktop: the map keeps the world's shape, and its places are listed under it)
-        <div className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
-          <header className="mx-auto w-full max-w-3xl space-y-2 px-4 pt-6 pb-2 lg:max-w-5xl lg:pt-4 lg:text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Study paths</p>
-            <h1 className="font-serif text-3xl font-semibold text-ink lg:text-2xl">Read across traditions, one lesson at a time</h1>
-            <p className="text-muted lg:text-sm">
-              Each path is a set of lessons to do at your own pace: a few short readings from different traditions, a note on why
-              they sit together, and one question to think over. Each part ends at a waymark with a question for a study group.
-            </p>
-            <p className="text-xs text-faint">The notes compare; they do not rank. Every text is shown exactly as written, in its own words.</p>
-          </header>
-          <div className="px-2 py-4 lg:px-6 lg:pb-6">
-            <StudyWorldMap items={mapItems} onChoose={(id, n) => choosePath(id, n)} from={cameFrom} />
-          </div>
-          <div className="mx-auto w-full max-w-3xl px-4 pb-8 lg:hidden">{footer}</div>
-        </div>
-      )}
 
       {path && (
         <TrailHighlight>

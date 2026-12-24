@@ -839,35 +839,43 @@ html.dark .sw-grain { mix-blend-mode: screen; opacity: 0.1; }
   pointer-events: none; position: absolute; bottom: 10px; left: 14px; z-index: 4; margin: 0; padding: 2px 8px; border-radius: 999px;
   background: var(--map-land); color: var(--map-ink-soft); font: italic 12px/1.4 Georgia, serif; opacity: 0.85;
 }
-.sw-list { margin: 0; display: grid; list-style: none; gap: 0.5rem; padding: 0; }
-.sw-list-btn {
-  display: flex; width: 100%; flex-direction: column; gap: 2px; border-radius: 0.5rem; border: 1px solid var(--line);
-  background: var(--panel); padding: 0.6rem 0.8rem; text-align: left; cursor: pointer;
-}
-.sw-list-btn:hover { border-color: var(--accent); }
-.sw-list-title { font-family: var(--font-serif), Georgia, serif; font-weight: 600; color: var(--ink); }
-.sw-list-meta { font-size: 0.8rem; color: var(--muted); }
 /* The real map (hub 4b59c69a, Dec 23): study-world-map.tsx, study-lesson-map.tsx, study-geo-base.tsx */
+/* Since Dec 24 (study-paths-landing.tsx) each path has a colour: its glow, journey, pins, card and panel. */
+.sm-c0 { --path-c: #a86412; --path-ink: #fff; }
+.sm-c1 { --path-c: #4a5cab; --path-ink: #fff; }
+.sm-c2 { --path-c: #a23f64; --path-ink: #fff; }
+.sm-c3 { --path-c: #1f7672; --path-ink: #fff; }
+html.dark .sm-c0 { --path-c: #f2b24c; --path-ink: #1c1206; }
+html.dark .sm-c1 { --path-c: #98abf2; --path-ink: #10142a; }
+html.dark .sm-c2 { --path-c: #ea8fb0; --path-ink: #2a0c17; }
+html.dark .sm-c3 { --path-c: #5ecac3; --path-ink: #06211f; }
+.sm-zone { cursor: pointer; }
+.sm-zone-ring { fill: none; stroke-width: 1.6px; stroke-dasharray: 4 5; }
+.sm-leader { stroke: var(--path-c); stroke-width: 1.4px; }
+.sm-leader-dot { fill: var(--path-c); }
+.sm-num { fill: var(--map-land); stroke: var(--path-c); stroke-width: 2px; }
+.sm-num-done { fill: var(--path-c); stroke: var(--map-land); }
+.sm-num-lit { stroke: var(--map-ink); stroke-width: 3px; }
+.sm-num-text { fill: var(--map-ink); font-weight: 700; pointer-events: none; }
+.sm-num-text.sm-num-done { fill: var(--path-ink); stroke: none; }
+.sm-pin-g:hover .sm-pin, .sm-pin-g:hover .sm-num { stroke: var(--map-ink); stroke-width: 3px; }
+.sm-pin-g:focus-visible .sm-pin, .sm-pin-g:focus-visible .sm-num { stroke: var(--accent); stroke-width: 3px; }
 .sm-sea { fill: var(--map-sea); }
 .sm-land { fill: var(--map-land); }
 .sm-coast { fill: none; stroke: var(--map-ink); stroke-width: 1.1px; stroke-linejoin: round; opacity: 0.8; }
 .sm-lake { fill: var(--map-water); stroke: var(--map-ink-soft); stroke-width: 0.7px; }
 .sm-river { fill: none; stroke: var(--map-river); stroke-width: 1.4px; stroke-linecap: round; stroke-linejoin: round; }
-.sm-map { height: 50vh; min-height: 19rem; max-height: 34rem; }
+.sm-map { height: 19rem; }
 /* a desktop: the whole map's shape, so all of it fits (Mercator, Maya highlands to Japan) */
-@media (min-width: 1024px) { .sm-map { flex: none; height: auto; min-height: 20rem; max-height: calc(100vh - 15rem); aspect-ratio: 2.39 / 1; } }
-.sm-arc { fill: none; stroke: var(--map-ink-soft); stroke-width: 1.6px; stroke-dasharray: 2 5; stroke-linecap: round; opacity: 0.85; }
-.sm-arc-walked { stroke: var(--map-accent); stroke-width: 2.2px; stroke-dasharray: none; opacity: 0.8; }
+@media (min-width: 1024px) { .sm-map { flex: none; height: auto; min-height: 0; aspect-ratio: 2.39 / 1; } }
+.sm-arc { fill: none; stroke: var(--path-c, var(--map-ink-soft)); stroke-width: 2px; stroke-dasharray: 2 5; stroke-linecap: round; opacity: 0.85; }
+.sm-arc-walked { stroke: var(--path-c, var(--map-accent)); stroke-width: 2.8px; stroke-dasharray: none; opacity: 0.8; }
 .sm-pin { stroke: var(--map-ink); stroke-width: 1.6px; }
 .sm-pin-open { fill: var(--map-stone); }
-.sm-pin-part { fill: var(--map-lit); }
-.sm-pin-done { fill: var(--map-accent); }
 .sm-pin-cur { fill: var(--map-accent); stroke: var(--map-land); stroke-width: 2px; }
 .sm-area { fill: var(--map-lit); fill-opacity: 0.18; stroke: var(--map-ink-soft); stroke-width: 1px; stroke-dasharray: 3 3; }
 .sm-start { fill: var(--map-land); stroke: var(--map-ink-soft); stroke-width: 1.3px; }
 .sm-hit { cursor: pointer; outline: none; }
-.sm-pin-g:hover .sm-pin, .sm-pin-g:focus-visible .sm-pin { stroke: var(--map-accent); stroke-width: 3px; }
-.sm-pin-g:focus-visible .sm-pin { stroke: var(--accent); }
 .sm-labels text { pointer-events: none; paint-order: stroke; stroke: var(--map-land); stroke-linejoin: round; }
 .sm-place-label { fill: var(--map-ink); font-family: var(--font-serif), Georgia, serif; font-weight: 700; }
 .sm-region-label { fill: var(--map-ink-soft); font-family: var(--font-serif), Georgia, serif; font-style: italic; letter-spacing: 0.06em; }
@@ -875,38 +883,7 @@ html.dark .sw-grain { mix-blend-mode: screen; opacity: 0.1; }
 .sm-sea-label { fill: var(--map-ink-soft); font-family: var(--font-serif), Georgia, serif; font-style: italic; letter-spacing: 0.18em; opacity: 0.8; }
 .sm-labels .sm-sea-label, .sm-labels .sm-river-label { stroke: var(--map-sea); }
 .sm-river-label { fill: var(--map-ink-soft); font-family: var(--font-serif), Georgia, serif; font-style: italic; opacity: 0.85; }
-.sm-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
-.sm-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.sm-tab {
-  min-height: 2.5rem; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); padding: 0 0.9rem;
-  color: var(--ink); font-size: 0.875rem; cursor: pointer;
-}
-.sm-tab:hover { border-color: var(--accent); }
-.sm-tab[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink, #fff); font-weight: 600; }
-.sm-go { display: flex; align-items: center; gap: 0.6rem; }
-.sm-go-meta { font-size: 0.8rem; color: var(--muted); }
-.sm-go-btn { min-height: 2.75rem; border-radius: 0.75rem; background: var(--accent); color: var(--accent-ink, #fff); padding: 0 1rem; font-weight: 600; cursor: pointer; border: 0; }
-.sm-card {
-  position: absolute; left: 10px; bottom: 10px; z-index: 7; width: min(22rem, calc(100% - 20px)); max-height: calc(100% - 20px); overflow-y: auto;
-  border: 1.5px solid var(--map-ink); border-radius: 8px; padding: 10px 12px; background: var(--map-land); color: var(--map-ink);
-  box-shadow: 0 3px 12px rgba(40, 24, 8, 0.4); cursor: auto; touch-action: pan-y;
-}
-.sm-card-x { position: absolute; right: 4px; top: 2px; width: 2.5rem; height: 2.5rem; border: 0; background: none; color: var(--map-ink); font-size: 1.4rem; cursor: pointer; }
-.sm-card-title { margin: 0 2rem 0 0; font: 700 17px/1.25 Georgia, "Palatino Linotype", serif; font-style: italic; }
-.sm-card-region { margin: 2px 0 6px; font-size: 12.5px; opacity: 0.85; }
-.sm-card-path { border-top: 1px solid var(--map-ink-soft); padding-top: 6px; margin-top: 6px; }
-.sm-card-ptitle { margin: 0 0 2px; font: 700 13.5px/1.3 Georgia, serif; }
-.sm-card-why { margin: 0 0 4px; font-size: 13px; line-height: 1.35; }
 .sm-sure { font-style: italic; opacity: 0.85; }
-.sm-card-lessons { margin: 0; padding: 0; list-style: none; }
-.sm-lesson-btn {
-  display: flex; width: 100%; min-height: 2.5rem; align-items: center; gap: 0.5rem; border: 0; background: none; padding: 2px 0;
-  color: var(--map-ink); text-align: left; font-size: 13.5px; cursor: pointer;
-}
-.sm-lesson-btn:hover { text-decoration: underline; }
-.sm-lesson-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.sm-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--map-ink); background: var(--map-stone); }
-.sm-dot-done { background: var(--map-accent); }
 .sm-credit { margin: 0; font-size: 0.72rem; color: var(--faint, var(--muted)); }
 .sm-places { border: 1px solid var(--line); border-radius: 0.6rem; background: var(--panel); padding: 0.5rem 0.8rem; font-size: 0.85rem; color: var(--ink); }
 .sm-places summary { min-height: 2.25rem; display: flex; align-items: center; cursor: pointer; font-weight: 600; }

@@ -128,8 +128,21 @@ for (const [f, maxGz] of [["world.json", 40], ["detail.json", 60]] as const) {
 const det = JSON.parse(readFileSync("public/study-map/detail.json", "utf8")) as { boxes: unknown[] };
 check("detail.json: one box per DETAIL_BOXES", det.boxes.length, G.DETAIL_BOXES.length);
 
+/* ---- the landing's one button: Start, Continue or Look back ---- */
+const { EMPTY, dayCount, progressOf, pathButton, withDayDone } = await import("../src/lib/study-path-progress");
+const one = paths[0];
+const press = (st: typeof EMPTY) => {
+  const t = progressOf(one, st);
+  return pathButton(t, t.current);
+};
+check("a path not begun", press(EMPTY), { state: "new", action: "Start lesson 1" });
+let saved = withDayDone({ paths: {} }, one.id, 0, 0, true);
+check("after lesson 1", press(saved.paths[one.id]), { state: "going", action: "Continue: lesson 2" });
+for (let w = 0; w < one.weeks.length; w++) for (let d = 0; d < one.weeks[w].days.length; d++) saved = withDayDone(saved, one.id, w, d, true);
+check("all lessons done", [Object.keys(saved.paths[one.id].done).length, press(saved.paths[one.id])], [dayCount(one), { state: "finished", action: "Look back" }]);
+
 /* ---- old Safari (15.6): none of the newer things in the map's code ---- */
-for (const f of ["src/lib/study-geo.ts", "src/components/study-geo-base.tsx", "src/components/study-world-map.tsx", "src/components/study-lesson-map.tsx"]) {
+for (const f of ["src/lib/study-geo.ts", "src/components/study-geo-base.tsx", "src/components/study-world-map.tsx", "src/components/study-paths-landing.tsx", "src/components/study-lesson-map.tsx"]) {
   const src = readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
   check(`${f}: no lookbehind`, /\(\?<[=!]/.test(src), false);
   check(`${f}: no .at(`, /\.at\(/.test(src), false);
