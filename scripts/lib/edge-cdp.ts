@@ -2,7 +2,7 @@
  * Headless Edge for the preview scripts, safely (Fable, Dec 24). Edge picks its own free DevTools port
  * (--remote-debugging-port=0) and writes it, with its browser endpoint's path, to <profile>/DevToolsActivePort; the
  * script talks only to that endpoint, and checks the browser behind it is the one it spawned. A fixed or random port
- * could land on another browser's (Skylar's own, or another session's: 9222 is the usual one), and the scripts close
+ * could land on another browser's (the owner's own, or another session's: 9222 is the usual one), and the scripts close
  * tabs.
  *
  *   const { edge, pageWs } = await launchEdge(EDGE, path.join(tmp, "edge"));
