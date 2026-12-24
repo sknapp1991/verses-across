@@ -5,12 +5,16 @@ any passage: each theme's one-line description is embedded as a search query and
 scored against it; the closest ones are kept.
 
   .venv-tts/Scripts/python.exe scripts/themes/build.py   (needs the two xref embedding caches in data/raw/)
+  .venv-tts/Scripts/python.exe scripts/themes/build.py --pick   (no GPU: re-pick from data/raw/theme-candidates.json
+                                                                 after editing data/themes-curation.json)
       → public/themes/index.json          [{id, name, group, text, traditions, books}]
         public/themes/<id>.json           {id, name, group, text, traditions: [{id, name, passages}], books: [...]}
         public/themes/refs.json           {"<work>/<book>/<chapter>:<verse>": [theme ids]}  (chips in Cross references)
 
 Per tradition the best PER_TRADITION passages (at most 2 from one chapter); for the Library the BOOKS books whose
-best paragraphs score highest (2 paragraphs each). The theme descriptions were written with AI (Claude) and are
+best paragraphs score highest (2 paragraphs each). Which candidates a tradition may show (no refuted opponent
+speaking, no fines or waste rules, no mid-sentence fragments, hand pins and hides) is scripts/themes/pick.py with
+data/themes-curation.json (Dec 23 fairness test). The theme descriptions were written with AI (Claude) and are
 labelled so on the page; the passages are the texts' own words.
 """
 import hashlib
@@ -19,6 +23,7 @@ import math
 import os
 import shutil
 import sys
+import unicodedata
 from collections import defaultdict
 
 import torch
@@ -26,6 +31,9 @@ from sentence_transformers import SentenceTransformer
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "xref"))
 import build as xref  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(__file__))
+import pick as picker  # noqa: E402
 
 ROOT = xref.ROOT
 OUT = os.path.join(ROOT, "public", "themes")
@@ -45,6 +53,10 @@ LIB_TRADITIONS = 4
 LIB_PER_TRADITION = 2
 BOOK_PARAS = 2
 EXCERPT = 420
+CAND_N = 400  # candidates kept per theme and tradition (the picker skips some; pins may sit lower)
+CAND_MIN = 0.45
+CAND = os.path.join(ROOT, "data", "raw", "theme-candidates.json")  # scored once, picked from many times (--pick)
+SKIPPED = os.path.join(ROOT, "data", "raw", "theme-skipped.tsv")  # what the rules turned away, to review
 QUERY = "Represent this sentence for searching relevant passages: "
 
 
@@ -146,38 +158,15 @@ def main():
     lib_mask = torch.tensor([w in library for w in lwork], device=dev)
     story_mask = torch.tensor([w in stories for w in lwork], device=dev)
 
-    if os.path.isdir(OUT):
-        shutil.rmtree(OUT)
-    os.makedirs(OUT)
-    chips = defaultdict(list)  # "work/book/ch:v" → [theme ids]
-    index = []
-    cands, docs = [], []
+    cands, docs, trad_cands = [], [], []
     for ti, th in enumerate(themes):
         lib_side = th.get("side") == "library"
-        per_trad = LIB_PER_TRADITION if lib_side else PER_TRADITION
         sims = (emb @ q[ti]).float()
-        traditions = []
+        tcand = {}
         for r, ix in rel_idx.items():
-            s = sims[ix]
-            val, pos = s.topk(min(200, len(ix)))
-            got, per_ch = [], defaultdict(int)
-            for sc, p in zip(val.tolist(), pos.tolist()):
-                if sc < MIN_SCORE or len(got) >= per_trad:
-                    break
-                j = ix[p].item()
-                w, b, c, v = refs[j]
-                if per_ch[(w, b, c)] >= PER_CHAPTER or len(texts[j]) < MIN_CHARS:
-                    continue  # (a one-word verse or a heading says little on its own)
-                per_ch[(w, b, c)] += 1
-                got.append({"ref": f"{w}/{b}/{c}:{v}", "text": excerpt(texts[j]), "score": round(sc * 100)})
-                chips[f"{w}/{b}/{c}:{v}"].append(th["id"])
-            if got:
-                traditions.append({"id": r, "name": rel_name.get(r, r), "passages": got, "best": got[0]["score"]})
-        traditions.sort(key=lambda x: -sum(p["score"] for p in x["passages"][:3]) / min(3, len(x["passages"])))
-        for t in traditions:
-            del t["best"]
-        if lib_side:
-            traditions = traditions[:LIB_TRADITIONS]
+            val, pos = sims[ix].topk(min(CAND_N, len(ix)))
+            tcand[r] = [(f"{w}/{b}/{c}:{v}", round(sc, 4)) for sc, p in zip(val.tolist(), pos.tolist()) if sc >= CAND_MIN for w, b, c, v in [refs[ix[p].item()]]]
+        trad_cands.append(tcand)
         # Library: books ranked by the mean of their 3 best paragraphs
         ls = (lemb @ q[ti]).float()
         ls = torch.where(story_mask if lib_side else lib_mask, ls, torch.full_like(ls, -1))
@@ -194,7 +183,7 @@ def main():
             key = lambda hits: sum(s for s, _ in hits[:3]) / 3
         ranked = sorted(per_book.items(), key=lambda kv: -key(kv[1]))[: BOOK_CANDIDATES * (3 if lib_side else 1)]
         cands.append([(w, key(hits), hits) for w, hits in ranked])
-        docs.append({**{k: v for k, v in th.items() if k != "query"}, "traditions": traditions})
+        docs.append({k: v for k, v in th.items() if k != "query"})
     # A book that echoes many themes (a broad essay on religion) is kept only for the BOOK_THEMES it fits best,
     # so each theme's books are its own, not the same few everywhere.
     # (each side on its own: a book may be in 5 scripture themes and 6 Library themes)
@@ -214,21 +203,81 @@ def main():
             for sc, j in hits[:BOOK_PARAS]:
                 _, b, c, v = lrefs[j]
                 ps.append({"ref": f"{w}/{b}/{c}:{v}", "text": excerpt(ltexts[j]), "score": round(sc * 100)})
-                chips[f"{w}/{b}/{c}:{v}"].append(doc["id"])
             books.append({"work": w, "title": title.get(w, w), "shelf": shelf_of.get(w, ""), "passages": ps})
         doc["books"] = books
-        with open(os.path.join(OUT, f"{doc['id']}.json"), "w", encoding="utf8") as fh:
-            json.dump(doc, fh, ensure_ascii=False, separators=(",", ":"))
-        traditions = doc["traditions"]
-        doc.setdefault("side", "scriptures")
-        index.append({**{k: doc[k] for k in ("id", "name", "group", "text", "side")}, "traditions": len(traditions), "books": len(books), "passages": sum(len(t["passages"]) for t in traditions) + sum(len(b["passages"]) for b in books)})
-        print(f"  {doc['name']}: {len(traditions)} traditions, {len(books)} books · " + ", ".join(t["name"] for t in traditions[:4]) + " · " + ", ".join(b["title"] for b in books[:4]), flush=True)
-    with open(os.path.join(OUT, "index.json"), "w", encoding="utf8") as fh:
+    with open(CAND, "w", encoding="utf8") as fh:
+        json.dump({"rel_name": rel_name, "docs": docs, "traditions": trad_cands}, fh, ensure_ascii=False, separators=(",", ":"))
+    del emb, lemb
+    write(themes)
+
+
+def write(themes):
+    """Choose each tradition's passages (scripts/themes/pick.py + data/themes-curation.json) and write public/themes/."""
+    cache = json.load(open(CAND, encoding="utf8"))
+    rel_name, docs, trad_cands = cache["rel_name"], cache["docs"], cache["traditions"]
+    if [d["id"] for d in docs] != [t["id"] for t in themes]:
+        sys.exit("data/themes.json changed since the candidates were scored: run without --pick")
+    cur, pat = picker.load_curation()
+    texts = picker.Texts(xref.EMBED)
+    # written to a new folder and swapped in only when every theme is done (a bad pin stops the build, never
+    # leaving public/themes half-written or empty)
+    tmp = OUT + ".new"
+    if os.path.isdir(tmp):
+        shutil.rmtree(tmp)
+    os.makedirs(tmp)
+    chips = defaultdict(list)  # "work/book/ch:v" → [theme ids]
+    index, log = [], []
+    for th, doc, tcand in zip(themes, docs, trad_cands):
+        lib_side = th.get("side") == "library"
+        got = picker.pick(th, {r: [tuple(x) for x in lst] for r, lst in tcand.items()}, texts, cur, pat,
+                          LIB_PER_TRADITION if lib_side else PER_TRADITION, PER_CHAPTER, MIN_SCORE, MIN_CHARS, log)
+        traditions = [{"id": r, "name": rel_name.get(r, r), "passages": ps} for r, ps in got.items()]
+        if lib_side:  # the Library's themes echo only a few traditions, each reviewed by hand (curation "only");
+            # a new closest tradition isn't added unreviewed (the Dec 23 review found most such echoes off-theme)
+            reviewed = {r for r, rule in cur.get("themes", {}).get(th["id"], {}).items() if rule.get("only")}
+            traditions = [x for x in traditions if x["id"] in reviewed]
+            traditions.sort(key=lambda x: -sum(p["score"] for p in x["passages"][:3]) / min(3, len(x["passages"])))
+            traditions = traditions[:LIB_TRADITIONS]
+        # A to Z by name, said so on the page: no tradition comes first by default (the page shows philosophy and
+        # psychology in their own section after the scriptures; a reader's chosen traditions move to the top there)
+        traditions.sort(key=lambda x: "".join(ch for ch in unicodedata.normalize("NFD", x["name"]) if not unicodedata.combining(ch)).casefold())
+        books = doc["books"]
+        out = {**{k: v for k, v in doc.items() if k != "books"}, "traditions": traditions, "books": books}
+        # traditions the curation hid on this theme (nothing on it on the site), named on the page ("Not shown here")
+        shown_ids = {t["id"] for t in traditions}
+        hidden = sorted({rel_name.get(r, r) for r, rule in cur.get("themes", {}).get(th["id"], {}).items() if rule.get("hide") and r not in shown_ids})
+        if hidden and not lib_side:
+            out["hidden"] = hidden
+        for t in traditions:
+            for p in t["passages"]:
+                chips[p["ref"]].append(doc["id"])
+        for bk in books:
+            for p in bk["passages"]:
+                chips[p["ref"]].append(doc["id"])
+        with open(os.path.join(tmp, f"{doc['id']}.json"), "w", encoding="utf8") as fh:
+            json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
+        out.setdefault("side", "scriptures")
+        index.append({**{k: out[k] for k in ("id", "name", "group", "text", "side")}, "traditions": len(traditions), "books": len(books), "passages": sum(len(t["passages"]) for t in traditions) + sum(len(b["passages"]) for b in books)})
+        print(f"  {out['name']}: {len(traditions)} traditions, {len(books)} books · " + ", ".join(t["name"] for t in traditions[:4]) + " · " + ", ".join(b["title"] for b in books[:4]), flush=True)
+    with open(os.path.join(tmp, "index.json"), "w", encoding="utf8") as fh:
         json.dump(index, fh, ensure_ascii=False, separators=(",", ":"))
-    with open(os.path.join(OUT, "refs.json"), "w", encoding="utf8") as fh:
+    with open(os.path.join(tmp, "refs.json"), "w", encoding="utf8") as fh:
         json.dump(chips, fh, ensure_ascii=False, separators=(",", ":"))
-    print(f"themes: {len(index)} themes, {len(chips)} passages with theme chips")
+    old = OUT + ".old"
+    if os.path.isdir(old):
+        shutil.rmtree(old)
+    if os.path.isdir(OUT):
+        os.rename(OUT, old)
+    os.rename(tmp, OUT)
+    if os.path.isdir(old):
+        shutil.rmtree(old)
+    with open(SKIPPED, "w", encoding="utf8") as fh:
+        fh.write("theme\ttradition\tref\twhy\ttext\n" + "".join("\t".join(" ".join(str(y).split()) for y in x) + "\n" for x in log))
+    print(f"themes: {len(index)} themes, {len(chips)} passages with theme chips; {len(log)} candidates skipped by the curation rules ({SKIPPED})")
 
 
 if __name__ == "__main__":
-    main()
+    if "--pick" in sys.argv:
+        write(json.load(open(os.path.join(ROOT, "data", "themes.json"), encoding="utf8")))
+    else:
+        main()

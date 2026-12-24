@@ -1,7 +1,8 @@
 "use client";
 /**
  * One theme's passages (public/themes/<id>.json): each tradition's closest passages side by side, then the Library's
- * books that echo it. Scriptures first, or the Library first when you're on the Library side.
+ * books that echo it. Traditions A to Z, with philosophy and psychology in their own section after the scriptures.
+ * Scriptures first, or the Library first when you're on the Library side.
  *
  * The page renders the passages shown at first on the server (`initial`, src/lib/themes-server.ts), so search
  * engines and first paint have the text; the full file loads here as before and fills in the "N more" lists.
@@ -12,7 +13,7 @@ import { DEFAULT_VERSIONS, readHref, serverReadHref } from "@/lib/catalog";
 import { useSide } from "@/lib/side";
 import { chosenFirst } from "@/lib/my-scriptures";
 import { useMyScriptures } from "./my-scriptures";
-import { loadTheme, parseRef, SHOWN_PER_BOOK, SHOWN_PER_TRADITION, type SeedPassage, type Theme, type ThemeSeed } from "@/lib/themes";
+import { loadTheme, parseRef, SHOWN_PER_BOOK, SHOWN_PER_TRADITION, THOUGHT_TRADITIONS, type SeedPassage, type Theme, type ThemeSeed } from "@/lib/themes";
 
 const noop = () => () => {};
 /** false while hydrating server HTML, true after (and on client-side navigations). */
@@ -65,13 +66,21 @@ export function ThemeView({ id, librarySide = false, initial }: { id: string; li
     list: full ? passages.slice(shown) : undefined,
   });
 
-  const scriptures = (
-    <section key="s" className="space-y-4" aria-labelledby="th-s">
-      <h2 id="th-s" className="font-serif text-xl font-semibold text-ink">
-        {librarySide ? "Echoes in the scriptures" : "In the scriptures"}{" "}
-        <span className="font-sans text-sm font-normal text-faint">· {t.traditions.length} {t.traditions.length === 1 ? "tradition" : "traditions"}</span>
+  // The scriptures, then philosophy and psychology in their own section; A to Z within each (the build's order),
+  // a reader's chosen traditions first once in the browser
+  const ordered = hydrated ? chosenFirst(t.traditions as { id: string }[], chosen, (tr) => tr.id) : t.traditions;
+  // "A to Z" only while it's true: a reader's chosen traditions (some, not all of the list) move to the top
+  const mineFirst = (list: typeof ordered) => hydrated && list.some((tr) => chosen.includes(tr.id)) && !list.every((tr) => chosen.includes(tr.id));
+  const section = (key: string, heading: string, list: typeof ordered) => (
+    <section key={key} className="space-y-4" aria-labelledby={`th-${key}`}>
+      <h2 id={`th-${key}`} className="font-serif text-xl font-semibold text-ink">
+        {heading}{" "}
+        <span className="font-sans text-sm font-normal text-faint">
+          · {list.length} {list.length === 1 ? "tradition" : "traditions"}
+          {list.length > 1 ? (mineFirst(list) ? ", yours first, then A to Z" : ", A to Z") : ""}
+        </span>
       </h2>
-      {(hydrated ? chosenFirst(t.traditions as { id: string }[], chosen, (tr) => tr.id) : t.traditions).map((tr0) => {
+      {list.map((tr0) => {
         const tr = tr0 as (typeof t.traditions)[number];
         const m = rest(tr.passages, SHOWN_PER_TRADITION, (tr as { more?: number }).more);
         return (
@@ -90,6 +99,17 @@ export function ThemeView({ id, librarySide = false, initial }: { id: string; li
         );
       })}
     </section>
+  );
+  const sacred = ordered.filter((tr) => !THOUGHT_TRADITIONS.has(tr.id));
+  const thought = ordered.filter((tr) => THOUGHT_TRADITIONS.has(tr.id));
+  const scriptures = (
+    <div key="s" className="space-y-8">
+      {(sacred.length > 0 || !thought.length) && section("s", librarySide ? "Echoes in the scriptures" : "In the scriptures", sacred)}
+      {thought.length > 0 && section("p", librarySide ? "Echoes in philosophy and psychology" : "In philosophy and psychology", thought)}
+      {!librarySide && t.hidden && t.hidden.length > 0 && (
+        <p className="text-sm text-faint">Not shown here: {t.hidden.join(", ")} (no passage on this theme on the site).</p>
+      )}
+    </div>
   );
   const library = t.books.length ? (
     <section key="l" className="space-y-4" aria-labelledby="th-l">

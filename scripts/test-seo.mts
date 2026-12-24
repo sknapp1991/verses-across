@@ -307,16 +307,17 @@ for (const side of ["scriptures", "library"] as Side[]) {
     ],
   };
   check("speakers: most passages first, ties to the best-known, named by their text", themeSpeakers(fake).map((s) => s.name), ["the Bible", "the Quran", "the Pali Canon", "philosophers", "Jain scripture"]);
-  check("title, 3 named", themeQueryTitle(fake, 3), "What the Bible, the Quran, the Pali Canon and 2 more traditions say about forgiveness");
+  check("title, 3 named", themeQueryTitle(fake, 3), "What the Bible, the Quran, the Pali Canon and 2 more traditions and thinkers say about forgiveness");
   check("title, 4 named", themeQueryTitle(fake, 4), "What the Bible, the Quran, the Pali Canon, philosophers and 1 more tradition say about forgiveness");
+  // (philosophers and psychologists among the unnamed: "traditions and thinkers"; only a tradition left: "tradition")
   check("title, all named", themeQueryTitle(fake, 9), "What the Bible, the Quran, the Pali Canon, philosophers and Jain scripture say about forgiveness");
   check("title, one tradition", themeQueryTitle({ name: "Prayer", traditions: [fake.traditions[2]] }), "What the Quran says about prayer");
   check("topic keeps inner capitals", themeTopic("The nature of God"), "the nature of God");
   check("topic: Know yourself", themeTopic("Know yourself"), "knowing yourself");
   // the <title>: topic first, as many names as fit in 65 characters (one at least)
-  check("search title, room for 3", themeSearchTitle(fake, 100), "Forgiveness: what the Bible, the Quran, the Pali Canon and 2 more traditions say");
-  check("search title, 65 → 2 names", themeSearchTitle(fake), "Forgiveness: what the Bible, the Quran and 3 more traditions say");
-  check("search title, tight → 1 name", themeSearchTitle(fake, 10), "Forgiveness: what the Bible and 4 more traditions say");
+  check("search title, room for 3", themeSearchTitle(fake, 100), "Forgiveness: what the Bible, the Quran, the Pali Canon and 2 more traditions and thinkers say");
+  check("search title, 65 → 1 name (2 would be 76 characters)", themeSearchTitle(fake), "Forgiveness: what the Bible and 4 more traditions and thinkers say");
+  check("search title, tight → 1 name", themeSearchTitle(fake, 10), "Forgiveness: what the Bible and 4 more traditions and thinkers say");
   check("search title, one tradition", themeSearchTitle({ name: "Prayer", traditions: [fake.traditions[2]] }), "Prayer: what the Quran says");
 
   const index = themes as ThemeSummary[];
@@ -329,7 +330,7 @@ for (const side of ["scriptures", "library"] as Side[]) {
     const t = full.get(s.id)!;
     const title = themeQueryTitle(t, 3);
     const speakers = themeSpeakers(t);
-    const more = /and (\d+) more traditions?/.exec(title);
+    const more = /and (\d+) more (?:traditions?|thinkers?)/.exec(title);
     if (!title.endsWith(`about ${themeTopic(t.name)}`) || !speakers.slice(0, 3).every((x) => title.includes(x.name)) || (more ? Number(more[1]) : 0) !== Math.max(0, speakers.length - 3)) wrong.push(s.id);
     const st = themeSearchTitle(t);
     // topic first; over 65 characters only with a single name left
@@ -338,7 +339,7 @@ for (const side of ["scriptures", "library"] as Side[]) {
     if (d.length > 160 || !d.startsWith(s.text.trim().slice(0, 40))) wrong.push(`${s.id} (description)`);
   }
   check("every scripture theme's title and description", wrong, []);
-  check("forgiveness's title", themeQueryTitle(full.get("forgiveness")!, 4), "What the Bible, the Quran, the Mahabharata, the Pali Canon and 11 more traditions say about forgiveness");
+  check("forgiveness's title", themeQueryTitle(full.get("forgiveness")!, 4), "What the Bible, the Quran, the Gita, the Talmud and 13 more traditions and thinkers say about forgiveness");
 
   // related themes: a synthetic set, then the real ones
   const shapes: ThemeShape[] = [

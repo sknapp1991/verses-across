@@ -87,7 +87,9 @@ export function themeSpeakers(t: Pick<Theme, "traditions">): Speaker[] {
       const top = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
       return { tradition: tr.id, name: (top && WORK_SPEAKER[top]) || TRADITION_SPEAKER[tr.id] || tr.name, passages: tr.passages.length };
     })
-    .sort((a, b) => b.passages - a.passages || rank(a.tradition) - rank(b.tradition) || order.get(a.tradition)! - order.get(b.tradition)!);
+    // (counted up to the 4 a page shows at first: a tradition whose passages were hand-reviewed down to 4 isn't
+    // outranked by one that kept 8 found automatically)
+    .sort((a, b) => Math.min(b.passages, 4) - Math.min(a.passages, 4) || rank(a.tradition) - rank(b.tradition) || order.get(a.tradition)! - order.get(b.tradition)!);
   // one name once (two traditions named alike would read twice)
   return named.filter((s, i) => named.findIndex((x) => x.name === s.name) === i);
 }
@@ -97,6 +99,15 @@ export function themeTopic(name: string): string {
   const special: Record<string, string> = { "Know yourself": "knowing yourself" };
   if (special[name]) return special[name];
   return /^[A-Z][a-z]/.test(name) ? name[0].toLowerCase() + name.slice(1) : name;
+}
+
+/** "13 more traditions", or "13 more traditions and thinkers" when philosophers or psychologists are among them. */
+const THINKERS = new Set(["secular", "psychology"]);
+function moreLabel(rest: Speaker[]): string {
+  const n = rest.length;
+  const thinkers = rest.filter((s) => THINKERS.has(s.tradition)).length;
+  if (n === 1) return `1 more ${thinkers ? "thinker" : "tradition"}`;
+  return `${n} more ${thinkers === n ? "thinkers" : thinkers ? "traditions and thinkers" : "traditions"}`;
 }
 
 /**
@@ -110,7 +121,7 @@ export function themeQueryTitle(t: Pick<Theme, "traditions" | "name">, shown = 4
   const topic = themeTopic(t.name);
   if (!named.length) return `${t.name} across the world's scriptures`;
   if (named.length === 1 && !more) return `What ${named[0]} says about ${topic}`;
-  const list = more ? [...named, `${more} more ${more === 1 ? "tradition" : "traditions"}`] : named;
+  const list = more ? [...named, moreLabel(speakers.slice(named.length))] : named;
   return `What ${list.slice(0, -1).join(", ")} and ${list[list.length - 1]} say about ${topic}`;
 }
 
@@ -125,7 +136,7 @@ export function themeSearchTitle(t: Pick<Theme, "traditions" | "name">, max = 65
     const named = speakers.slice(0, k).map((s) => s.name);
     const more = speakers.length - named.length;
     if (named.length === 1 && !more) return `${t.name}: what ${named[0]} says`;
-    const list = more ? [...named, `${more} more ${more === 1 ? "tradition" : "traditions"}`] : named;
+    const list = more ? [...named, moreLabel(speakers.slice(named.length))] : named;
     return `${t.name}: what ${list.slice(0, -1).join(", ")} and ${list[list.length - 1]} say`;
   };
   for (let k = Math.min(3, speakers.length); k > 1; k--) if (make(k).length <= max) return make(k);

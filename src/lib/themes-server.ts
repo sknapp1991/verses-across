@@ -74,6 +74,7 @@ export function themeSeed(t: Theme): ThemeSeed {
       passages: b.passages.slice(0, SHOWN_PER_BOOK).map(seedPassage),
       more: Math.max(0, b.passages.length - SHOWN_PER_BOOK),
     })),
+    ...(t.hidden?.length ? { hidden: t.hidden } : {}),
   };
 }
 

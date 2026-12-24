@@ -11,6 +11,8 @@ export type ThemeSummary = { id: string; name: string; group: string; text: stri
 export type Theme = Omit<ThemeSummary, "traditions" | "books" | "passages"> & {
   traditions: { id: string; name: string; passages: ThemePassage[] }[];
   books: { work: string; title: string; shelf: string; passages: ThemePassage[] }[];
+  /** Traditions with nothing on this theme on the site (data/themes-curation.json "hide"), named on the page. */
+  hidden?: string[];
 };
 /** A theme trimmed to what its page shows at first, with how many more each list has (server-rendered, themes-server.ts). */
 export type SeedPassage = Pick<ThemePassage, "ref" | "text">;
@@ -18,6 +20,8 @@ export type ThemeSeed = Omit<Theme, "traditions" | "books"> & {
   traditions: { id: string; name: string; passages: SeedPassage[]; more: number }[];
   books: { work: string; title: string; passages: SeedPassage[]; more: number }[];
 };
+/** Philosophy and psychology: on a theme page in their own section after the scriptures (not "In the scriptures"). */
+export const THOUGHT_TRADITIONS = new Set(["secular", "psychology"]);
 /** Passages shown at first per tradition / per book (the rest sit behind "N more"). */
 export const SHOWN_PER_TRADITION = 4;
 export const SHOWN_PER_BOOK = 1;
