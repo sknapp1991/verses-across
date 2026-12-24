@@ -109,3 +109,6 @@ __pycache__/
 /data/commentary/barnes/
 /public/themes.new/
 /public/themes.old/
+
+# upload packages for archive.org (scripts/build-give-back.mts), checked by scripts/check-give-back.mts
+/give-back/

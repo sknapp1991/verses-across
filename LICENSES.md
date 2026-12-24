@@ -88,17 +88,17 @@ share-alike sources stay **CC BY-SA 4.0**: 1-3 Meqabyan and the Sinodos (from Be
 - **AI translation of the Deuterocanon, from the Greek Septuagint, in the style of the Reina-Valera 1909**
   (`rvr1909-ai-deut`): Tobit, Judith, Wisdom, Sirach, Baruch (with the Letter of Jeremiah as chapter 6) and 1-2
   Maccabees, made by Claude for Verses Across from the Septuagint in Brenton's edition (public domain, eBible.org
-  grcbrent), in the vocabulary and spelling of the 1909 revision; free to share with credit. **Not part of the
+  grcbrent), in the vocabulary and spelling of the 1909 revision; CC0 1.0. **Not part of the
   Reina-Valera 1909**: shown only in its column, only for these books, only when the reader asks, always with a note
   saying what it is. `scripts/import-gap-fill.ts`, `scripts/check-gap-fill.ts`, sample second pass in
   `docs/gap-fill-deut-es.md`.
 - **AI translation into French of the Deuterocanon, from the Greek Septuagint, in the style of the Louis Segond 1910**
   (`lsg1910-ai-deut`): the same seven books from the same Greek, in the vocabulary and spelling of the Segond 1910,
-  "le Seigneur" for κύριος; free to share with credit. **Not part of the Louis Segond 1910**, shown the same way in
+  "le Seigneur" for κύριος; CC0 1.0. **Not part of the Louis Segond 1910**, shown the same way in
   its column. Sample second pass in `docs/gap-fill-deut-fr.md`.
 - **AI translation into German of the Deuterocanon, from the Greek Septuagint, in the style of the Luther Bible 1912**
   (`luther1912-ai-deut`): the same seven books from the same Greek, in the vocabulary and 1912 spelling of the Luther
-  Bible, "der HERR" for κύριος meaning God; free to share with credit. **Not part of the Luther 1912 text we carry**
+  Bible, "der HERR" for κύριος meaning God; CC0 1.0. **Not part of the Luther 1912 text we carry**
   (eBible.org's edition has no Apocrypha) and **not Luther's own translation** of these books, shown the same way in
   its column. Sample second pass in `docs/gap-fill-deut-de.md`.
 
@@ -249,8 +249,8 @@ of the Apostles).
 
 Licences in this batch, precisely: the AI translations from the Ge'ez of Beta maṣāḥǝft (1-3 Meqabyan, the three Sinodos
 parts) are derivatives of a CC BY-SA 4.0 text and are themselves **CC BY-SA 4.0** (credit and share-alike required). The
-AI translations from public-domain French (the Galilee discourse from Guerrier, the Ethiopic Clement from Grébaut) use
-the site's **standard AI-translation licence** ("Verses Across: free to read and share with credit"); the French texts
+AI translations from public-domain French (the Galilee discourse from Guerrier, the Ethiopic Clement from Grébaut) are
+**CC0 1.0** (see "Our AI translations: licence" above); the French texts
 themselves are **public domain**.
 
 - **1, 2 and 3 Meqabyan** (*Old Testament additions*; not the Greek 1-3 Maccabees). Ge'ez text: Beta maṣāḥǝft
@@ -274,14 +274,14 @@ themselves are **public domain**.
 - **The Galilee discourse** (Book of the Covenant, part 2, chapters 1-11 of the Testament in Galilee): Louis Guerrier's
   French (with S. Grébaut), *Le Testament en Galilée de Notre-Seigneur Jésus-Christ*, Patrologia Orientalis IX, 3
   (Paris: Firmin-Didot, 1913), public domain, put back together from the archive.org OCR text; and an **AI translation
-  from the French of Louis Guerrier (1913)** made for this site (free to share with credit). One unreadable word is
+  from the French of Louis Guerrier (1913)** made for this site (CC0 1.0). One unreadable word is
   "[…]"; words read from damaged OCR are marked "[?]" (`scripts/import-galilee.ts`).
 - **The Ethiopic Clement (Qalēmentos), books 1-3 of 7** (*Broader New Testament*): Sylvain Grébaut's French, "Littérature
   éthiopienne pseudo-clémentine. III. Traduction du Qalêmentos", *Revue de l'Orient Chrétien* 16-22 (1911-1921) and 26
   (1927-1928, with Alcide Roman), from Paris, ms. d'Abbadie 78; published 1911-1928, public domain; put back together
   from the archive.org OCR text of the eight volumes (his footnotes, folio references, section numbers and subtitles
   left out), shown as the version "Le Qalêmentos (S. Grébaut)". And an **AI translation from the French of Sylvain
-  Grébaut (1911–1928)** made for this site (free to share with credit, like the Galilee discourse). Grébaut's
+  Grébaut (1911–1928)** made for this site (CC0 1.0, like the Galilee discourse). Grébaut's
   translation, in the instalments we have, stops at chapter 10 of book 3 (fol. 104 of 206, "to be continued"); books 4-7 are not here. One page of
   the 1912 volume (the start of book 2) is missing from the scan; unreadable places are "[…]" and words read from
   damaged OCR "[?]". Every verse was checked a second time, English against French (`docs/ethiopian-clement-second-pass.md`);
@@ -743,7 +743,7 @@ Sacred-texts.com now turns automated downloads away, so these come from Project 
 - **Mencius** — the complete Chinese (Gutenberg #24178; two passages of Zhu Xi's commentary that slipped
   into that edition are removed), James Legge's English for Book I, Part I only (#10056, the only part on
   Gutenberg), and a complete **AI translation** from the Chinese made for this site (marked "AI translation"
-  in the reader; free to share with credit).
+  in the reader; CC0 1.0).
 - **Huainanzi** (淮南子, presented 139 BCE), all 21 chapters — the Chinese from zh.wikisource.org (淮南子;
   the work is public domain, the Wikisource transcription is CC BY-SA 4.0; no base edition is named there).
   Changes: our own verse divisions, a few corrections of garbled or missing characters (some checked against
@@ -766,8 +766,7 @@ Sacred-texts.com now turns automated downloads away, so these come from Project 
   against scans; footnotes left out. The Gathic chapters of the Yasna point to the Gathas.
 - **Popol Vuh, full text** — Francisco Ximénez's Spanish (c. 1701–1703; ed. Scherzer, Vienna 1857, public
   domain; archive.org scans, OCR corrected, Scherzer's notes left out; chapters as in Brasseur de Bourbourg,
-  1861) and an **AI translation** of it into English made for this site (marked "AI translation"; free to
-  share with credit).
+  1861) and an **AI translation** of it into English made for this site (marked "AI translation"; CC0 1.0).
 - **Popol Vuh** — Lewis Spence's 1908 retelling of its four books (#56550), public domain; not a full
   translation, and his commentary is left out.
 - **Classics from Project Gutenberg** (`scripts/import-classics.ts`, all public domain), chapter = the
