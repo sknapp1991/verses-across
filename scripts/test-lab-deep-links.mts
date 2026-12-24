@@ -21,8 +21,9 @@ import { LAB_SEO, LAB_TRY, PUBLIC_LAB_PAGES } from "../src/lib/study-lab";
 import { GRADUATING_PAGES, PRIVATE_LAB_SEGMENT } from "../src/lib/private-lab";
 import { sitemapIndexXml, sitemapPartXml, sitemapParts } from "../src/lib/sitemap-parts";
 import { SITE } from "../src/lib/seo-shared";
-import { ASKED, POP_PAGES, VERSION_NOTE, popAnswer, popIndexable, popNeighbours, popPage, popPageDescription, popPageTitle, popVerdict } from "../src/lib/pop-pages";
+import { ASKED, POP_PAGES, VERSION_NOTE, popAnswer, popIndexable, popNeighbours, popPage, popPageDescription, popPageTitle, popSearchText, popVerdict } from "../src/lib/pop-pages";
 import { POP_SECTIONS } from "../src/lib/pop-culture";
+import { filterItems, readListParams } from "../src/lib/lab-list";
 import { DEEP_DIVES } from "../src/lib/deep-dives";
 import { hasJourney, journeyHref } from "../src/lib/journey-words";
 import { mapHref, type GoDeeperMap } from "../src/lib/lab-links";
@@ -234,7 +235,23 @@ for (const { item } of POP_PAGES) {
 }
 const list = read("src/components/pop-culture-bible.tsx");
 ok(/get\("tab"\)/.test(list) && /get\("q"\)/.test(list) && /replaceState/.test(list), "the list opens at ?tab= and ?q=, and keeps the address in step");
+// third version (Dec 24): ?g= and ?p= on ItemBrowser; an older ?tab= maps onto the same group; item pages link ?g=
+ok(/readListParams\(window\.location\.search/.test(list) && /writeListParams\(/.test(list) && /u\.delete\("tab"\)/.test(list), "the list reads and writes ?g= / ?p=, and maps ?tab= onto ?g=");
+ok(read("src/app/pop-culture-bible/[id]/page.tsx").includes("/pop-culture-bible?g=${p.section}"), "saying pages: the kind's crumb opens its group");
+for (const g of [...POP_SECTIONS.map((s) => s.id), "dives"]) ok(readListParams(`?g=${g}`, [...POP_SECTIONS.map((s) => s.id), "dives"]).group === g, `?g=${g} is a group the list knows`);
 ok(/articles\.includes\(item\.article\)/.test(list) && /PUBLISHED\.has\(item\.article\)/.test(read("src/app/pop-culture-bible/[id]/page.tsx")), "an article is linked only once published");
+// search: the page folds the query and the text one way (Fable, Dec 24: these five found nothing)
+const found = (q: string) => filterItems(POP_PAGES, q, (p) => popSearchText(p.item)).map((p) => p.item.id);
+for (const [q, id] of [
+  ["3:16", "superman"],
+  ["Matthew 5:39", "other-cheek"],
+  ["eye, a tooth", "eye-for-eye"],
+  ["\u201cGod helps those who help themselves.\u201d", "god-helps"],
+  ["Mis\u00e9rables", "les-mis"],
+]) ok(found(q).includes(id), `search "${q}" finds ${id} (${found(q).slice(0, 4).join(", ")})`);
+ok(found("miserables").join() === found("Mis\u00e9rables").join(), "search: accents don't matter");
+ok(/text=\{\(p\) => popSearchText\(p\.item\)\}/.test(list) && /filterItems\(\[h\], query/.test(list), "the list and the deep dives share one search rule");
+ok(/label: "Deep dives"[^}]*href: "#deep-dives"/.test(list), "Start here's third step goes to the deep dives");
 // Safari 15.6: no lookbehind, Array.at, structuredClone or :has() in the new code
 for (const f of ["src/components/pop-culture-bible.tsx", "src/lib/pop-pages.ts", "src/lib/pop-culture.ts", "src/app/pop-culture-bible/[id]/page.tsx"]) {
   const src = read(f);

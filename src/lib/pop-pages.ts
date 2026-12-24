@@ -20,6 +20,10 @@ export const POP_PAGES: PopPage[] = POP_SECTIONS.filter((s) => (POP_PAGE_SECTION
   s.items.map((item) => ({ item, section: s.id as PopSectionId })),
 );
 
+/** What a search looks through for one item, as written: the list's one fold (lab-list.ts) is applied to both sides. */
+export const popSearchText = (i: PopItem) =>
+  [i.title, i.ask ?? "", i.by ?? "", i.note, i.kjv ?? "", i.quote ?? "", i.source ?? "", ...i.refs.map((r) => r.label)].join(" ");
+
 export const popPagePath = (id: string) => `/pop-culture-bible/${id}`;
 export const popPage = (id: string) => POP_PAGES.find((p) => p.item.id === id);
 export const popSectionName = (id: string) => POP_SECTIONS.find((s) => s.id === id)?.name ?? "";

@@ -24,9 +24,15 @@ export function fold(s: string): string {
     .trim();
 }
 
+const EDGES = /^["'.,;:!?()\[\]\u2026\u2013\u2014-]+|["'.,;:!?()\[\]\u2026\u2013\u2014-]+$/g;
+
 /** The items whose text has every word of the query (in any order); an empty query keeps them all. */
 export function filterItems<T>(items: readonly T[], query: string, text: (item: T) => string): T[] {
-  const words = fold(query).split(" ").filter(Boolean);
+  // punctuation around a word doesn't count (a pasted "quoted saying", "eye, a tooth"); inside it does ("3:16")
+  const words = fold(query)
+    .split(" ")
+    .map((w) => w.replace(EDGES, ""))
+    .filter(Boolean);
   if (!words.length) return items.slice();
   return items.filter((it) => {
     const t = fold(text(it));

@@ -26,6 +26,8 @@ const items: It[] = Array.from({ length: 40 }, (_, i) => ({ id: `i${i}`, t: `Say
 eq(filterItems(items, "", (x) => x.t).length, 40, "empty query keeps all");
 eq(filterItems(items, "TOOTH eye", (x) => x.t).length, 20, "every word, any order, any case");
 eq(filterItems(items, "tooth wall", (x) => x.t).length, 0, "all words must match");
+eq(filterItems(items, "\u201ceye, tooth.\u201d", (x) => x.t).length, 20, "punctuation around a query word doesn't count");
+eq(filterItems(["John 3:16", "John 3 16"], "(3:16)", (x) => x), ["John 3:16"], "punctuation inside a word does");
 ok(filterItems(items, "", (x) => x.t) !== items, "filter returns a new array");
 
 // groups

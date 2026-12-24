@@ -77,7 +77,7 @@ export default async function Page({ params }: Props) {
               Pop culture Bible
             </Link>{" "}
             ·{" "}
-            <Link href={`/pop-culture-bible?tab=${p.section}`} className="hover:underline">
+            <Link href={`/pop-culture-bible?g=${p.section}`} className="hover:underline">
               {popSectionName(p.section)}
             </Link>
           </p>
