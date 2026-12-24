@@ -33,7 +33,7 @@ export function VersionNote({ note, name, ai = false, boxed = false }: { note: s
   return (
     <>
       <div data-no-swipe onPointerDown={stop} className={`version-note mt-0.5 flex items-start gap-0.5 text-xs font-normal leading-snug ${boxed ? "" : "text-faint"}`}>
-        <p className={`min-w-0 flex-1 py-2 ${open ? "" : "truncate"}`} title={open ? undefined : note}>
+        <p className={`min-w-0 flex-1 py-2 ${open ? "whitespace-pre-line" : "truncate"}`} title={open ? undefined : note}>
           {note}
         </p>
         <button

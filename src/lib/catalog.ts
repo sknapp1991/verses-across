@@ -113,6 +113,8 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   "bardo-thodol": ["evans-wentz-1927"],
   "sukhavati-smaller": ["muller-sukhavati"],
   "heart-sutra": ["muller-heart"],
+  amitayurdhyana: ["takakusu-amitayus"],
+  "origin-of-man": ["nukariya-origin"],
   philo: ["yonge-philo"],
   "nt-apocrypha": ["james-ant"],
   "ot-pseudepigrapha": ["charles-apot"],

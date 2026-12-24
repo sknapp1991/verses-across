@@ -558,6 +558,26 @@ beside it are not given). Every page was read against the page images; each book
 
 Each text was then checked by an independent whole-verse sample against the page images (the SBE texts read in full).
 
+## Gap list, batch 16: the Meditation Sutra and the Origin of Man (added Dec 24 2026, `scripts/import-gap-16.ts`)
+
+- The Sutra of the Meditation on Buddha Amitâyus (Amitayur-dhyana-sutra), tr. J. Takakusu (d. 1945), in Buddhist
+  Mahâyâna Texts, Part II (Sacred Books of the East 49; Oxford: Clarendon Press, 1894): public domain (published 1894).
+  Base: Windows' OCR of the page images of archive.org's scan `buddhistmahy02cowe`, checked against archive.org's OCR
+  of that scan and of `buddhistmahayana0049vari`, `buddhistmahynate0049unse` and
+  `mlbd.buddhistmahayana0000vol-49.unse_o9r1`; every page read against the images. Footnotes are left out; the series'
+  italic letters are given as plain letters. The raised mark in "Namo'mitâbhâya" is given as an apostrophe.
+  The print's own forms are kept ("Darmadhâtu-kâya", p. 178; "Âmitâyus's", p. 185).
+- The Origin of Man (Yuan ren lun) by Tsung-mi (780-841; the translator's preface gives 774), tr. Kaiten Nukariya,
+  the appendix of The Religion of the Samurai (London: Luzac & Co., 1913): public domain in the US (published before
+  1931). Base: Project Gutenberg #5173 (its Gutenberg header and licence text are not used), its diacritics restored
+  from the page images of archive.org's scan `religionofsamura00nuka`, and compared with that scan's OCR and
+  `religionofsamura00nuka_0`'s. The translator's preface and footnotes are left out; Tsung-mi's own notes, which the
+  print sets among the footnotes marked "A.", are kept as chapter notes, without the translator's additions after
+  them. The print's own forms are kept: "Kharma", "there is anything that is not unreal", "cause of (not only) of
+  wisdom", "Buddahood", "Tathāgatha", "Craddhotdāda-çāstra", "nature within themselves are degenerated", "Rūpra-loka"
+  and "Hināyānism" (in notes), a quotation in a note on Mano-vijñāna and one on p. 243 that are never closed, and
+  "Eternal Doctrine" in the introduction where Chapter IV's title has "Real Doctrine".
+
 ## Gap list, batch 5: the Amazulu, Parts II-IV, and Plotinus' Second Ennead (added Dec 23 2026, `scripts/import-gap-5.ts`)
 
 Public domain in the United States (published 1868-1921); editions, translators and sources are in each version's
@@ -749,8 +769,7 @@ Sacred-texts.com now turns automated downloads away, so these come from Project 
   Changes: our own verse divisions, a few corrections of garbled or missing characters (some checked against
   Project Gutenberg #24059; one rare character, 𧢻 in 11.38, written in its common form 觸), and headings, notes and
   links left out. Our changed copy of the Chinese is shared under CC BY-SA 4.0. The English is a complete **AI
-  translation** made for this site from that Chinese (marked "AI translation" in the reader; free to share with
-  credit), with our own chapter titles; no modern English translation was used. `scripts/import-huainanzi.ts`.
+  translation** made for this site from that Chinese (marked "AI translation" in the reader; CC BY-SA 4.0), with our own chapter titles; no modern English translation was used. `scripts/import-huainanzi.ts`.
 - **The Great Learning** and **The Doctrine of the Mean** — the Chinese in Zhu Xi's arrangement (Wikisource,
   四書章句集註, his notes left out) and James Legge's English (The Chinese Classics vol. 1, 2nd ed. 1893,
   Wikisource transcription), all public domain.
