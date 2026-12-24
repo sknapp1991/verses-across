@@ -34,6 +34,7 @@ import { pageColor, setThemeColor } from "@/lib/theme-color";
 import { applyCustomLook, colourEditorOpen } from "@/lib/custom-look";
 import { useAiDockLayout, useViewportWidth } from "@/lib/ai-dock";
 import { listFolds } from "@/lib/dock-layout";
+import { useStudyDrawerShowing } from "@/lib/study-drawer";
 import { isStudyPath } from "@/lib/section-last";
 import { studyTarget } from "@/lib/browser-tabs";
 import { PUBLIC_LAB_PAGES } from "@/lib/study-lab";
@@ -139,7 +140,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   // the same rule the helper's width is worked out from; ai-dock.ts says when it docks).
   const vw = useViewportWidth();
   const { dockedShowing: aiDocked } = useAiDockLayout();
-  const listFolded = wide && listFolds({ vw, sidePanel: tabs.length > 0 || xrefMode, aiDocked });
+  const studyDrawer = useStudyDrawerShowing(); // (the reader's Study Lab drawer takes a side panel's room)
+  const listFolded = wide && listFolds({ vw, sidePanel: tabs.length > 0 || xrefMode || studyDrawer, aiDocked });
   // "/" opens search (desktop keyboard shortcut).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

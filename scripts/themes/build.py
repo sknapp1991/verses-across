@@ -261,6 +261,8 @@ def write(themes):
         print(f"  {out['name']}: {len(traditions)} traditions, {len(books)} books · " + ", ".join(t["name"] for t in traditions[:4]) + " · " + ", ".join(b["title"] for b in books[:4]), flush=True)
     with open(os.path.join(tmp, "index.json"), "w", encoding="utf8") as fh:
         json.dump(index, fh, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(tmp, "names.json"), "w", encoding="utf8") as fh:  # id → name (the reader's Study Lab drawer)
+        json.dump({t["id"]: t["name"] for t in index}, fh, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(tmp, "refs.json"), "w", encoding="utf8") as fh:
         json.dump(chips, fh, ensure_ascii=False, separators=(",", ":"))
     old = OUT + ".old"

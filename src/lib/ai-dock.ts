@@ -7,6 +7,7 @@
  */
 import { useSyncExternalStore } from "react";
 import { useAiDockShowing } from "./ai-chat";
+import { DRAWER_W, useStudyDrawerShowing } from "./study-drawer";
 import { AI_DOCK_MIN_W, AI_DOCK_QUERY, aiDockMax, sideDockWidth } from "./dock-layout";
 import { useSimpleHides } from "./mode";
 import { usePrivate } from "./privacy";
@@ -45,8 +46,10 @@ export function useAiDockLayout(scope: "shell" | "page" = "shell"): AiDockLayout
   const showing = useAiDockShowing();
   const privateMode = usePrivate();
   const count = scope === "page" ? 0 : tabs.filter((t) => !hides(t)).length + (xrefMode ? 1 : 0);
-  const sideW = sideDockWidth({ count, split, each: panelWidth ?? null, vw });
-  const maxW = aiDockMax({ vw, sideW, sidePanel: count > 0, list: scope === "shell" });
+  // (the reader's Study Lab drawer takes room too)
+  const drawer = useStudyDrawerShowing() && scope === "shell";
+  const sideW = sideDockWidth({ count, split, each: panelWidth ?? null, vw }) + (drawer ? DRAWER_W : 0);
+  const maxW = aiDockMax({ vw, sideW, sidePanel: count > 0 || drawer, list: scope === "shell" });
   const canDock = wide && dockWide && maxW >= AI_DOCK_MIN_W;
   return { canDock, maxW, dockedShowing: canDock && showing && !privateMode };
 }

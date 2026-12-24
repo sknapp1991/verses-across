@@ -56,14 +56,37 @@ export function loadTheme(id: string) {
 
 type ThemeRefs = Record<string, string[]>;
 let refsP: Promise<ThemeRefs> | null = null;
+/** The same, but a failed load is an error (the Study Lab drawer says so rather than "nothing here"). */
+export function loadThemeRefsStrict() {
+  if (!refsP) {
+    refsP = fetch("/themes/refs.json").then((r) => {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json() as Promise<ThemeRefs>;
+    });
+    refsP.catch(() => {
+      refsP = null;
+    });
+  }
+  return refsP;
+}
 /** Which themes a passage is one of the strongest examples of ("bible/gen/1:3" → ["creation", "light-darkness"]). */
 export function loadThemeRefs() {
-  return (refsP ??= fetch("/themes/refs.json")
-    .then((r): Promise<ThemeRefs> | ThemeRefs => (r.ok ? (r.json() as Promise<ThemeRefs>) : {}))
-    .catch(() => {
-      refsP = null;
-      return {} as ThemeRefs;
-    }));
+  return loadThemeRefsStrict().catch(() => ({}) as ThemeRefs);
+}
+
+let namesP: Promise<Record<string, string>> | null = null;
+/** Theme id → name, without the descriptions in index.json (written by scripts/themes/build.py). */
+export function loadThemeNames() {
+  if (!namesP) {
+    namesP = fetch("/themes/names.json").then((r) => {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json() as Promise<Record<string, string>>;
+    });
+    namesP.catch(() => {
+      namesP = null;
+    });
+  }
+  return namesP;
 }
 
 let indexP: Promise<ThemeSummary[]> | null = null;

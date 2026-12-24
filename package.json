@@ -12,7 +12,7 @@
   ],
   "scripts": {
     "dev": "next dev",
-    "build": "tsx scripts/prune-site.mts && tsx scripts/build-daily-push.mts && next build",
+    "build": "tsx scripts/prune-site.mts && tsx scripts/build-daily-push.mts && tsx scripts/build-pop-refs.mts && next build",
     "start": "next start",
     "lint": "eslint",
     "dev:lan": "npm run pack && next dev -H 0.0.0.0",

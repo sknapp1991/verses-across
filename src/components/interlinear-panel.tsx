@@ -62,6 +62,8 @@ function get<T>(path: string): Promise<T | null> {
   return p as Promise<T | null>;
 }
 const lexShard = (strong: string) => `lex/${strong[0]}${Math.floor(parseInt(strong.slice(1, 5), 10) / 1000)}.json`;
+/** One chapter's words, verse by verse (also the Study Lab drawer's loader). */
+export const loadInterlinearChapter = (book: string, chapter: number) => get<Record<string, Word[]>>(`${book}/${chapter}.json`);
 /** Concordance (ROADMAP ST2, scripts/build-concordance.mts): one shard per hundred Strong's numbers. */
 const concShard = (strong: string) => `conc/${strong[0]}${Math.floor(parseInt(strong.slice(1, 5), 10) / 100)}.json`;
 type Conc = { n: number; f: string[]; g: string[]; r: string[] };

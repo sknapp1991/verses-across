@@ -41,6 +41,8 @@ import { BackChip } from "./back-chip";
 import { useMode } from "@/lib/mode";
 import { showXref, XrefPanel } from "./xref-panel";
 import { PhoneSheets } from "./phone-sheets";
+import { StudyDrawer, StudyDrawerButton } from "./study-drawer";
+import { selectStudyVerse, useStudyDrawerShowing } from "@/lib/study-drawer";
 import { wordAt } from "./use-gestures";
 import { chapterMarks, getItem, highlightBg, setHighlight, toggle, useStudy } from "@/lib/study";
 import { openSheet, openVerseMenu, toast } from "@/lib/ui-store";
@@ -464,10 +466,13 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
   // Each verse keeps its marks object while its own marks are unchanged: highlighting one verse re-renders that verse.
   const marks = useSameMarks(useMemo(() => chapterMarks(study.items, ref.work, ref.book, ref.chapter), [study.items, ref.work, ref.book, ref.chapter]));
 
+  // Study Lab drawer (desktop, study-drawer.tsx): tapping a verse's text shows it there while the drawer is open.
+  const drawer = useStudyDrawerShowing();
   // The handlers change every render (they read the latest state); the context gets one object that stays the
   // same and calls the latest ones, so the verses don't all re-render on every render of the reader.
   const latest: VerseActions = {
     boxTap(v, rect) {
+      if (drawer) selectStudyVerse({ ...ref, verse: v });
       if (!rect) return openVerseMenu({ ...ref, verse: v });
       setQuick((q) => (q?.verse === v ? null : { verse: v, rect: { left: rect.left, top: rect.top, bottom: rect.bottom, width: rect.width } }));
     },
@@ -476,16 +481,20 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
       const on = toggle("later", r);
       toast(on ? `${verseReference(r)} saved to Study later` : `Removed ${verseReference(r)} from Study later`);
     },
-    openMenu: (v, focus) => openVerseMenu({ ...ref, verse: v, focus }),
+    openMenu: (v, focus) => {
+      if (drawer) selectStudyVerse({ ...ref, verse: v });
+      openVerseMenu({ ...ref, verse: v, focus });
+    },
     textTap(v, version, p) {
       const r = { ...ref, verse: v };
+      if (drawer) selectStudyVerse({ ...r, version });
       if (settings.wordMode && settings.uiMode !== "simple") void pickWord(p.x, p.y, { work: ref.work, book: ref.book, chapter: ref.chapter, v, version });
       else if (settings.xrefMode) showXref(r);
       else if (settings.highlightMode) {
         const cur = getItem("highlight", r)?.color;
         setHighlight(r, cur === settings.highlightColor ? null : settings.highlightColor);
       } else if (ra.speech.open && ra.supported) ra.readFrom(v, version); // read in the language tapped
-      else openVerseMenu({ ...r, version });
+      else if (!drawer) openVerseMenu({ ...r, version }); // (drawer open: the verse is already shown there)
     },
     textDouble(p, version) {
       const w = wordAt(p.x, p.y);
@@ -711,6 +720,9 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
 
   return (
     <>
+    {/* the reading on the left; the Study Lab drawer docks beside it (desktop), never over it */}
+    <div className="absolute inset-0 flex">
+    <div className="relative min-w-0 flex-1">
     <div className="absolute inset-0 flex flex-col">
     {/* Desktop: the chapter's name and the text settings stay at the top while the text scrolls. */}
     <ReaderToolbar title={title} subtitle={subtitle} bookRef={ref} versions={versions} prev={prev} next={next} />
@@ -832,6 +844,9 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
       onListen={ra.supported ? (v) => ra.readFrom(v) : undefined}
       onMenu={(v, focus) => openVerseMenu({ ...ref, verse: v, focus })}
     />
+    </div>
+    <StudyDrawer chapter={ref} scroller={scroller} />
+    </div>
     </>
   );
 }
@@ -1045,6 +1060,7 @@ function ReaderToolbar({ title, subtitle, bookRef, versions, prev, next }: { tit
       <div className="hidden shrink-0 desk:flex">
         <TapModesButton />
       </div>
+      <StudyDrawerButton />
       <div className="flex shrink-0 items-center gap-1">
         <span aria-hidden className="mx-1 h-6 w-px bg-line" />
         <NavIcon to={prev} versions={versions} label="Previous chapter" icon={<ChevronLeft />} small />

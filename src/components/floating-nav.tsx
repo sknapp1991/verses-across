@@ -11,6 +11,7 @@ import { chapterTitle, findBook, readHref, type BookRef } from "@/lib/catalog";
 import { NARROW_COLUMNS_QUERY, useMediaQuery, WIDE_QUERY } from "@/lib/settings";
 import { ChevronLeft, ChevronRight } from "./icons";
 import { tabbarPx, useTabbarTick } from "@/lib/tabbar";
+import { DRAWER_W, useStudyDrawerShowing } from "@/lib/study-drawer";
 
 const KEY = "gs:navpos:v1"; // { x, y } as fractions of the window (pill centre)
 type Pos = { x: number; y: number };
@@ -108,9 +109,10 @@ export function FloatingNav({ prev, next, versions, faint, raised }: { prev?: Bo
       io.disconnect();
     };
   }, [wide, chapter]);
+  const drawer = useStudyDrawerShowing(); // (keep clear of the Study Lab drawer on the right)
   if (!pos) return null;
 
-  const W = typeof window === "undefined" ? 400 : window.innerWidth;
+  const W = (typeof window === "undefined" ? 400 : window.innerWidth) - (drawer ? DRAWER_W : 0);
   const H = typeof window === "undefined" ? 800 : window.innerHeight;
   const pw = 124; // the pill's size (two 44px buttons, the grip, padding)
   const ph = 48;

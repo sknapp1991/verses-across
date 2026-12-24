@@ -18,6 +18,7 @@ import { CloseIcon, WordsIcon } from "./icons";
 import { SayAloud } from "./say-aloud";
 import { modeButtonClass } from "./highlight-mode";
 import { openSearch } from "./search-store";
+import { DRAWER_W, useStudyDrawerShowing } from "@/lib/study-drawer";
 
 export type WordPick = { work: string; book: string; chapter: number; v: string; version: string; word: string; offset: number };
 type State = { pick: WordPick; nums: string[] | null } | null;
@@ -406,6 +407,7 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
   useEffect(() => {
     if (!wordMode) closeWordStudy();
   }, [wordMode]);
+  const drawer = useStudyDrawerShowing(); // (the word card sits beside the Study Lab drawer, not over it)
   if (!wordMode) return null;
 
   // The "tap any word" note is the strip under the top bar (ModeBanner).
@@ -419,6 +421,7 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
     <section
       aria-label={`Word: ${pick.word}`}
       data-no-swipe
+      style={drawer ? { right: DRAWER_W + 16 } : undefined}
       className={`fixed inset-x-0 z-30 max-h-[50dvh] overflow-y-auto border-t border-line bg-panel px-4 pb-[calc(env(safe-area-inset-bottom)*var(--sab-on,1)+12px)] pt-3 shadow-2xl desk:inset-x-auto desk:right-4 desk:w-[380px] desk:rounded-xl desk:border ${
         raised ? "bottom-[calc(6rem+var(--tabbar-h,0px))]" : "bottom-[var(--tabbar-h,0px)] desk:bottom-4"
       }`}
