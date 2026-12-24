@@ -1,0 +1,69 @@
+# Each of these was looked up on the page image: the print itself leaves the mark open, closes it without opening it,
+# or goes on in a speech without the mark again.
+book-of-concealed-mystery 1:7	unbalanced []
+book-of-concealed-mystery 1:19	unbalanced ()
+book-of-concealed-mystery 1:31	unbalanced ()
+book-of-concealed-mystery 1:33	unbalanced ()
+book-of-concealed-mystery 1:44	unbalanced ()
+book-of-concealed-mystery 1:45	unbalanced ()
+book-of-concealed-mystery 1:47	unbalanced []
+book-of-concealed-mystery 2:26	unbalanced []
+book-of-concealed-mystery 2:26	unbalanced ()
+book-of-concealed-mystery 2:37	unbalanced ()
+book-of-concealed-mystery 2:51	unbalanced []
+book-of-concealed-mystery 2:63	unbalanced ()
+book-of-concealed-mystery 2:65	unbalanced []
+book-of-concealed-mystery 2:65	unbalanced ()
+book-of-concealed-mystery 2:67	unbalanced ()
+book-of-concealed-mystery 3:14	unbalanced []
+book-of-concealed-mystery 3:15	unbalanced ()
+book-of-concealed-mystery 3:16	unbalanced ()
+book-of-concealed-mystery 3:30	unbalanced ()
+book-of-concealed-mystery 3:34	unbalanced ()
+book-of-concealed-mystery 3:6a	unbalanced ()
+book-of-concealed-mystery 4:16	unbalanced ()
+book-of-concealed-mystery 4:19	unbalanced ()
+book-of-concealed-mystery 5:2	unbalanced []
+book-of-concealed-mystery 5:6	unbalanced []
+book-of-concealed-mystery 5:11	unbalanced ()
+book-of-concealed-mystery 5:15	unbalanced []
+book-of-concealed-mystery 5:27	unbalanced []
+book-of-concealed-mystery 5:27	unbalanced ()
+book-of-concealed-mystery 5:28	unbalanced []
+book-of-concealed-mystery 5:28	unbalanced ()
+book-of-concealed-mystery 5:32	unbalanced ()
+book-of-concealed-mystery 5:39	unbalanced ()
+greater-holy-assembly 1:16	closes ' too often: et; but the faithful in spirit concealeth the word' (Prov. xi. 13).
+greater-holy-assembly 7:77	speech open (1/0), paragraph does not reopen: And the hair is less close to the ears, lest it should cover them; bec
+greater-holy-assembly 10:193	speech open (1/0), paragraph does not reopen: Nevertheless, the four winds are aroused; those three, namely, and the
+greater-holy-assembly 11:260	open " not taken up again
+greater-holy-assembly 14:353	open ' not taken up again
+greater-holy-assembly 17:406	open ' not taken up again
+greater-holy-assembly 18:419	open ' not taken up again
+greater-holy-assembly 19:430	speech open (1/0), paragraph does not reopen: But thus have we read in the "Book of Concealed Mystery" that this ven
+greater-holy-assembly 23:491	closes ' too often:  HVA, Hoa, He, hath made us, and not we ourselves.'
+greater-holy-assembly 26:533	speech open (1/0), paragraph does not reopen: For what reason? Because they were not abolished like the others. Wher
+greater-holy-assembly 31:648	speech open (1/0), paragraph does not reopen: But toward evil, like as it is written, Isa. xxxiii. 20: "Thine eyes s
+greater-holy-assembly 32:682	speech open (1/0), paragraph does not reopen: But when that Concealed One of the Concealed Ones is not uncovered, an
+greater-holy-assembly 32:706	opens " too often: xxii. 24: "And My wrath is kindled. Deut. vi. 15: "Lest the wrath of T
+greater-holy-assembly 35:824	speech open (1/0), paragraph does not reopen: (Assuredly) "there are three (forms of the) brain in Microprosopus, an
+greater-holy-assembly 36:865	speech open (0/1), paragraph does not reopen: "And whilst He is mitigated by the disposition of the venerable and ho
+greater-holy-assembly 38:896	speech open (1/0), paragraph does not reopen: The sixth conformation. The hair goeth forth as it were in a certain t
+greater-holy-assembly 38:898	speech open (1/0), paragraph does not reopen: Therefore is it written, Lev. xix. 27: 'Thou shalt not lose the angle 
+greater-holy-assembly 39:930	speech open (1/0), paragraph does not reopen: And this is Va-Yeyetzer VIITzR, written with two Yods, I's (instead of
+greater-holy-assembly 40:973	speech open (1/0), paragraph does not reopen: Also it is written, Ps. xviii. 24: "I will be upright before Him, and 
+greater-holy-assembly 40:976	closes " too often: e he hath become perfect in the uncovering of Yod," and I will keep my
+greater-holy-assembly 40:976	closes " too often: g of Yod," and I will keep myself from the sinner."
+greater-holy-assembly 41:1010	speech open (1/0), paragraph does not reopen: But when He sitteth, certain members are extended as to this right han
+greater-holy-assembly 44:1124	speech open (1/0), paragraph does not reopen: Also it is written, Gen. vi. 8: "And Noah found grace in the eyes of T
+greater-holy-assembly 45:1140	closes ' too often: e with Tetragrammaton forty days and forty nights.' Why then do I tarr
+greater-holy-assembly 45:1162	speech open (1/0), paragraph does not reopen: Rabbi Yehudah called him the Sabbath of all the six (Rabbi).
+greater-holy-assembly 45:1181	speech open (1/0), paragraph does not reopen: (Rabbi Schimeon) said unto him: "Are therefore the just united by the 
+lesser-holy-assembly 9:385	speech open (1/0), paragraph does not reopen: I testify concerning myself, that during my whole life I have been sol
+lesser-holy-assembly 10:406	closes " too often: n the place wherewith the judgments are connected."
+lesser-holy-assembly 14:528	speech open (1/0), paragraph does not reopen: From the white brilliance proceed all those mercies and all those bene
+lesser-holy-assembly 14:543	speech open (1/0), paragraph does not reopen: Now it is said: "The eyes of Tetragammaton thy God are thereon;" in go
+lesser-holy-assembly 14:547	closes " too often: d are ever thereon from the beginning of the year." Here the word "MRS
+lesser-holy-assembly 22:745	closes " too often:  be a habitation for Himself, He hath desired Her."
+lesser-holy-assembly 22:774	speech open (1/0), paragraph does not reopen: At last he began, and said: "O my father! O my father! there were Thre
+greater-holy-assembly 31:657	unbalanced ()

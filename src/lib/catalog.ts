@@ -218,6 +218,7 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   epictetus: ["long-epictetus"],
   "cloud-of-unknowing": ["underhill"],
   "sepher-yetzirah": ["westcott"],
+  zohar: ["mathers-idra"],
   kuzari: ["hirschfeld"],
   manu: ["buhler"],
   "kebra-nagast": ["budge-kn"],

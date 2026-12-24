@@ -558,6 +558,25 @@ beside it are not given). Every page was read against the page images; each book
 
 Each text was then checked by an independent whole-verse sample against the page images (the SBE texts read in full).
 
+## Gap list row 5: the Zohar's Sifra di-Tzeniuta and two Idras (added Dec 24 2026, `scripts/import-zohar.ts`)
+
+- The Book of Concealed Mystery, the Greater Holy Assembly and the Lesser Holy Assembly, from S. L. MacGregor Mathers
+  (d. 1918), The Kabbalah Unveiled (London: George Redway, 1887): public domain (published 1887). Mathers translated
+  from Knorr von Rosenroth's Latin (Kabbala Denudata), collating the Aramaic and Hebrew, as his title page says.
+  Base: archive.org's OCR of the Wellcome Library scan `b24884443`, checked against Windows' OCR of the same page
+  images and archive.org's OCR of `kabbaladenudatak0000unse` and `kabbaladenudata00rosegoog`; every page read against
+  the images (rows in `scripts/data/zohar/`). His introduction, footnotes and the plate of the Schemahamphorasch are
+  left out; his bracketed explanations are kept. The print's small capitals in transliterations are given lower-case
+  (BRAShITh). Quotation marks and brackets the print leaves open or unmatched are kept (`scripts/data/zohar/print-open.txt`).
+- Numbering: verses are Mathers' section numbers. The "Annotation" inside Concealed Mystery, Chapter III, numbers its
+  own sections and is given as 1a-12a. Printed "55" after 34 (Concealed Mystery, Chapter V) is given as 35; "545" and "595" in the Greater Assembly as
+  345 and 395; the unnumbered paragraph after 385 as 386; the second "33" in the Lesser Assembly as 33a. The Lesser
+  Assembly has no 234. The cross figure drawn in Concealed Mystery 2:33 is given as "I / H—H / V", with a chapter note.
+- The print's own slips are kept, among them "shone\" where by" (no stop), "they hath perverted", "it is writtten",
+  "bearing inquity", "is illuminate by the light", "Those being accepted which exist not", "Tetragrammation",
+  "Tetragammaton", "Microposopus", "signatioram", "(used herewit" (the line drops its end), and scripture references given wrongly ("Num. xxiv. 18" for xiv. 18,
+  "Deut. ii. 12" for xi. 12, "Ps. cxxxii. 3" for cxxxiii. 3).
+
 ## Gap list, batch 16: the Meditation Sutra and the Origin of Man (added Dec 24 2026, `scripts/import-gap-16.ts`)
 
 - The Sutra of the Meditation on Buddha Amitâyus (Amitayur-dhyana-sutra), tr. J. Takakusu (d. 1945), in Buddhist

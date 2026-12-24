@@ -95,6 +95,7 @@
     { "id": "epictetus", "name": "Epictetus: The Discourses", "versification": "epictetus" },
     { "id": "cloud-of-unknowing", "name": "The Cloud of Unknowing", "versification": "cloud-of-unknowing" },
     { "id": "sepher-yetzirah", "name": "Sepher Yetzirah (The Book of Formation)", "versification": "sepher-yetzirah" },
+    { "id": "zohar", "name": "The Zohar", "versification": "zohar" },
     { "id": "kuzari", "name": "The Kuzari (Kitab al Khazari)", "versification": "kuzari" },
     { "id": "manu", "name": "The Laws of Manu (Manusmriti)", "versification": "manu" },
     { "id": "surya-siddhanta", "name": "Surya Siddhanta", "versification": "surya-siddhanta" },
@@ -3395,6 +3396,7 @@
       "licensed": false,
       "versification": "sepher-yetzirah"
     },
+    {"id": "mathers-idra", "work": "zohar", "abbr": "Mathers", "name": "The Zohar: Sifra di-Tzeniuta and the two Idras (S. L. MacGregor Mathers)", "language": "en", "kind": "native", "dir": "ltr", "year": 1887, "translator": "S. L. MacGregor Mathers, from the Latin of Knorr von Rosenroth", "license": "Public Domain", "licenseNote": "Sifra di-Tzeniuta and the two Idras. Tradition ascribes the Zohar to Rabbi Shimon bar Yochai (2nd century); many historians, to Moses de León, 13th-century Castile. Mathers, an occultist, not a rabbinic scholar, translated from Knorr von Rosenroth's Latin (Kabbala Denudata), which his title page says he collated with the Aramaic. [Bracketed] explanations are his. Verse = his section number.", "attribution": "The Kabbalah Unveiled, translated by S. L. MacGregor Mathers (London: George Redway, 1887), public domain; transcribed from archive.org's scan b24884443. His introduction and footnotes are left out.", "sourceUrl": "https://archive.org/details/b24884443", "licensed": false, "versification": "zohar"},
     {
       "id": "hirschfeld",
       "work": "kuzari",
@@ -4763,10 +4765,13 @@
         {
           "id": "kabbalah",
           "name": "Kabbalah",
-          "about": "Sefer Yetzirah ('Book of Formation'), a short Hebrew text traditionally attributed to Abraham and dated by scholars anywhere from c. 2nd to 9th century AD. It describes creation through 32 paths of wisdom: the ten sefirot (primal numbers) and the 22 Hebrew letters. It became a foundation of later Kabbalah.",
+          "about": "Sefer Yetzirah ('Book of Formation'), traditionally attributed to Abraham, dated by scholars c. 2nd to 9th century AD: 32 paths of wisdom, the ten sefirot and the Hebrew letters. And from the Zohar, Kabbalah's central book, ascribed by tradition to Rabbi Shimon bar Yochai (many historians: Moses de León, 13th century): the Book of Concealed Mystery and the Greater and Lesser Holy Assemblies.",
           "layer": "teaching",
           "items": [
-            { "id": "sepher-yetzirah", "name": "Sepher Yetzirah (The Book of Formation)", "work": "sepher-yetzirah", "chapters": 6, "chapterName": "Chapter" }
+            { "id": "sepher-yetzirah", "name": "Sepher Yetzirah (The Book of Formation)", "work": "sepher-yetzirah", "chapters": 6, "chapterName": "Chapter" },
+            { "id": "book-of-concealed-mystery", "name": "Zohar: The Book of Concealed Mystery (Sifra di-Tzeniuta)", "work": "zohar", "chapters": 5, "chapterName": "Concealed Mystery" },
+            { "id": "greater-holy-assembly", "name": "Zohar: The Greater Holy Assembly (Idra Rabba)", "work": "zohar", "chapters": 45, "chapterName": "Greater Holy Assembly" },
+            { "id": "lesser-holy-assembly", "name": "Zohar: The Lesser Holy Assembly (Idra Zuta)", "work": "zohar", "chapters": 22, "chapterName": "Lesser Holy Assembly" }
           ]
         }
       ]
