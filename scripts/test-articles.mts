@@ -304,7 +304,7 @@ check("vine: columns from boxes", vineColumns(grid(7, 3)), 3);
   check("versionFor: a bare link credits the translation it opens, not the one the note names", versionFor("yoga-sutras", "ys", undefined, "Woods's and Vivekananda's Yoga Sutras", true)?.id, "johnston");
   check("versionFor: a written reference, several named: the default among them first", versionFor("yoga-sutras", "ys", undefined, "Johnston's and Vivekananda's Yoga Sutras")?.id, "johnston");
   check("creditOf: a retelling is not a translation", creditOf(getVersion("spence")!), "retold by Lewis Spence");
-  check("creditOf: who told the stories is kept", creditOf(getVersion("parker")!), "collected by K. Langloh Parker, as told by the Noongahburrah (Yuwaalaraay) people");
+  check("creditOf: who told the stories is kept", creditOf(getVersion("parker")!), "collected by K. Langloh Parker, as told by the Yuwaalaraay (Euahlayi) people");
   check("creditOf: retold and collected books never say tr.", ["ogumefu", "mclaughlin", "matthews", "spence", "parker"].filter((id) => creditOf(getVersion(id)!).startsWith("tr.")), []);
   check("creditOf: the Ante-Nicene Fathers don't repeat the title", creditOf(getVersion("anf")!).includes("Ante-Nicene"), false);
   check("versionFor: a work with no English version: none", versionFor("no-such-work", "x"), undefined);
