@@ -42,7 +42,7 @@ export type ReadAsset = (rel: string) => Promise<unknown | null>;
 export type ToolCtx = { readAsset: ReadAsset; page?: PageContext | null };
 /**
  * For the answer's Sources row (sources.ts), only when it isn't an error: `sources` our own pages this result gave the
- * model; `citable` chapters it only listed (search hits), which count only if the answer cites them.
+ * model; `citable` pages it only listed (search hits, themes, articles), which count only if the answer cites them.
  */
 export type ToolOutcome = { text: string; isError?: boolean; endTurn?: boolean; action?: HelperAction; line?: string; status?: string; sources?: Source[]; citable?: Source[] };
 
@@ -295,6 +295,11 @@ export function catalogLookup(input: ToolInput<"catalog_lookup">): ToolOutcome {
   const q = lc(input.query);
   const has = (s: string | undefined) => !!s && lc(s).includes(q);
   const out: string[] = [];
+  const pages = new Map<string, Source>(); // a result line → the theme or article page it names
+  const page = (line: string, kind: "theme" | "article", label: string, href: string) => {
+    out.push(line);
+    if (safeInternalPath(href)) pages.set(line, { kind, label: label.slice(0, 120), href });
+  };
   for (const r of catalog.religions) {
     const works = [...new Set(r.collections.flatMap((c) => c.items.map((i) => i.work).filter((w): w is string => !!w && onThisSite(w))))];
     if (works.length && has(r.name)) out.push(`Tradition: ${r.name}; works: ${works.map((w) => `${catalog.works.find((x) => x.id === w)?.name ?? w} (${w})`).join(", ")}`);
@@ -310,13 +315,16 @@ export function catalogLookup(input: ToolInput<"catalog_lookup">): ToolOutcome {
       out.push(`Version: ${v.abbr} (${v.id}), ${getLanguage(v.language).name}, ${cut(v.name, 70)}; work ${v.work}${v.authenticity === "disputed" && v.authenticityNote ? `; ${AUTHENTICITY_LABEL}: ${v.authenticityNote}` : ""}`);
   for (const w of WORKS)
     for (const b of booksOfWork(w.id)) if (lc(b.name) === q || (q.length > 3 && has(b.name))) out.push(`Book: ${b.name} (work ${w.id}, book ${b.id}), ${b.chapters} chapters`);
-  for (const t of themes as ThemeRow[]) if ((t.side ?? "scriptures") === SITE_SIDE && (has(t.name) || has(t.group))) out.push(`Theme: ${t.name} → /themes/${t.id}`);
+  for (const t of themes as ThemeRow[]) if ((t.side ?? "scriptures") === SITE_SIDE && (has(t.name) || has(t.group))) page(`Theme: ${t.name} → /themes/${t.id}`, "theme", `Theme: ${t.name}`, `/themes/${t.id}`);
   if (SITE_SIDE === "scriptures")
-    for (const a of articles as ArticleRow[]) if (has(a.title) || has(a.subtitle) || a.traditions?.some(has)) out.push(`Article: ${a.title} → /articles/${a.slug}`);
+    for (const a of articles as ArticleRow[]) if (has(a.title) || has(a.subtitle) || a.traditions?.some(has)) page(`Article: ${a.title} → /articles/${a.slug}`, "article", a.title, `/articles/${a.slug}`);
   if (!out.length) return { text: `Nothing on this site matches "${input.query}". Try a shorter or different word.`, status: "Looking it up…" };
   const shown = [...new Set(out)];
-  // (no sources: the model sees a line of facts about a work, not the page; sources.ts)
-  return { text: cut(shown.slice(0, 15).join("\n") + (shown.length > 15 ? `\n(${shown.length - 15} more; ask more precisely)` : ""), MAX_RESULT), status: "Looking it up…" };
+  // Sources (sources.ts): only the themes and articles among the lines sent, and only if the answer links them. A work,
+  // version or book line is a fact about it, not a page.
+  const text = cut(shown.slice(0, 15).join("\n") + (shown.length > 15 ? `\n(${shown.length - 15} more; ask more precisely)` : ""), MAX_RESULT);
+  const citable = shown.slice(0, 15).flatMap((l) => (text.includes(l) ? (pages.get(l) ?? []) : [])); // a line cut off wasn't sent
+  return { text, status: "Looking it up…", ...(citable.length ? { citable } : {}) };
 }
 
 /* ---------- client actions: checked and resolved here, done in the browser ---------- */

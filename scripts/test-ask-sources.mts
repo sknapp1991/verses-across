@@ -6,7 +6,8 @@
  *  - the event: encoded and parsed back (split across chunks too), a bad one skipped whole, and the parser from before
  *    this change (git HEAD's protocol.ts, when it doesn't know the event) skipping it without losing the rest
  *  - the server tools: get_passage gives its chapter only when text came back; reference_lookup its entries;
- *    catalog_lookup none; search_texts its hits only as "if cited"; the attached verse; the fallbacks' notes, and the
+ *    search_texts its hits, and catalog_lookup its themes and
+ *    articles, only as "if cited" (nothing for works, versions or books); the attached verse; the fallbacks' notes, and the
  *    chapter on screen only if the answer cites it
  *  - every catalog work, book, version and reference slug makes an address SOURCE_HREF accepts
  *  - the agent loop: sources count only for results that went back to the model (not a step that ended at ask_choice)
@@ -44,9 +45,9 @@ const P = (href: string, label = href): Source => ({ kind: "passage", label, hre
 const R = (slug: string): Source => ({ kind: "ref", label: slug, href: `/ref/${slug}` });
 
 /* ---------- addresses ---------- */
-for (const good of ["/read/bible/jhn/3", "/read/bible/jhn/3?v=kjv,rvr1909#v16", "/ref/bethel", "/ref/dan-city"])
+for (const good of ["/read/bible/jhn/3", "/read/bible/jhn/3?v=kjv,rvr1909#v16", "/ref/bethel", "/ref/dan-city", "/themes/forgiveness", "/articles/what-is-grace"])
   truthy(`href ok: ${good}`, SOURCE_HREF.test(good));
-for (const bad of ["/themes/forgiveness", "/articles/what-is-grace", "/read/quran", "/read/bible/jhn", "/ref/Bethel", "https://evil.example/x", "//evil.example/x", "/read/../../etc", "javascript:alert(1)", "/api/ask", "/read/bible/jhn/3?x=1", "/ref/a b", "/ref/x#top", " /ref/x", "/ref/x\n"])
+for (const bad of ["/themes", "/themes/a/b", "/articles/x?y=1", "/read/quran", "/read/bible/jhn", "/ref/Bethel", "https://evil.example/x", "//evil.example/x", "/read/../../etc", "javascript:alert(1)", "/api/ask", "/read/bible/jhn/3?x=1", "/ref/a b", "/ref/x#top", " /ref/x", "/ref/x\n"])
   check(`href refused: ${JSON.stringify(bad)}`, SOURCE_HREF.test(bad), false);
 check("source: empty label refused", isSource({ kind: "ref", label: "", href: "/ref/x" }), false);
 check("source: unknown kind refused", isSource({ kind: "web", label: "x", href: "/ref/x" }), false);
@@ -148,7 +149,8 @@ const readAsset: ReadAsset = async (rel) => {
 }
 for (const q of ["Quran", "love", "forgiveness", "Spanish", "zzqqxx"]) {
   const r = catalogLookup({ query: q });
-  check(`catalog: no sources (a line of facts, not the page): ${q}`, [r.sources, r.citable], [undefined, undefined]);
+  check(`catalog: nothing sure (only listed): ${q}`, r.sources, undefined);
+  check(`catalog: only themes and articles can be cited: ${q}`, (r.citable ?? []).filter((s) => !/^\/(themes|articles)\//.test(s.href)), []);
 }
 {
   files["/search/kjv/meta.json"] = { version: "kjv", books: [["jhn", [2, 0, ["16", "17"]]]], shards: [""], words: 2 };
@@ -202,6 +204,8 @@ if (existsSync("public/ref/index.json")) {
   for (const v of catalog.versions) need(`/read/${v.work}/x/1?v=${v.id}`);
   if (existsSync("public/ref/index.json")) for (const r of (JSON.parse(readFileSync("public/ref/index.json", "utf8")) as { rows: { s: string }[] }).rows) need(`/ref/${r.s}`);
   check("ids: every work, book, version and entry address passes SOURCE_HREF", bad.slice(0, 10), []);
+  const refused = catalog.works.flatMap((w) => booksOfWork(w.id).map((b) => `/read/${w.id}/${b.id}/${b.chapters ?? 1}`)).filter((href) => !isSource({ kind: "passage", label: "x", href }));
+  check("ids: every chapter address passes safeInternalPath too", refused.slice(0, 10), []);
   truthy("ids: the sweep saw them all", catalog.works.length > 10 && catalog.versions.length > 10);
 }
 
@@ -314,7 +318,6 @@ async function runWith(script: Script[], runTool: (name: string, input: unknown)
 
 /* ---------- the prompts ---------- */
 truthy("prompt: the app lists sources, the model writes none", HONESTY_RULES.includes("don't write a Sources line yourself") && HELPER_SYSTEM.includes(HONESTY_RULES));
-check("prompt: catalog pages no longer named as sources", HONESTY_RULES.includes("catalog pages"), false);
 truthy("prompt: still no outside links", HONESTY_RULES.includes("Never give an outside link"));
 truthy("fallback notes: no Sources line asked for", referenceNotesBlock("x").includes("don't write a Sources line yourself") && !referenceNotesBlock("x").includes("[Name]("));
 
@@ -323,11 +326,11 @@ truthy("fallback notes: no Sources line asked for", referenceNotesBlock("x").inc
   // ai-share.ts is a browser module; its pure parts load in Node
   const share = (await import("../src/lib/ai-share")) as typeof import("../src/lib/ai-share");
   const pairs = [{ question: "Who?", answer: "Moses led them.\nSources: [Moses](/ref/moses)", sources: [P("/read/bible/exo/3", "Exodus 3"), R("moses")] }];
-  check("share: the app's line, full addresses, no entry while the pages are closed (as on screen)", share.sourcesLine(pairs[0].sources), "Sources: Exodus 3 (versesacross.com/read/bible/exo/3)");
+  check("share: the app's line, full addresses, no entry while the pages are closed (as on screen)", share.sourcesLine(pairs[0].sources), "Pages on this site: Exodus 3 (versesacross.com/read/bible/exo/3)");
   check("share: only closed entries, no line", share.sourcesLine([R("moses")]), "");
   const text = await share.buildShareText(pairs, { versionsHere: [] });
-  check("share: the model's own line replaced by the app's", text.split("Sources:").length - 1, 1);
-  truthy("share: under the answer", text.includes("A: Moses led them.\nSources: Exodus 3"));
+  check("share: the model's own line replaced by the app's", [text.split("Sources:").length - 1, text.split("Pages on this site:").length - 1], [0, 1]);
+  truthy("share: under the answer", text.includes("A: Moses led them.\nPages on this site: Exodus 3"));
   check("share: a bold model line dropped too", (await share.buildShareText([{ answer: "Hi.\n**Sources:** [Moses](/ref/moses)\nBye.", sources: [] }], { versionsHere: [] })).includes("Sources"), false);
   const old = await share.buildShareText([{ answer: "Old answer.\nSources: [Bethel](/ref/bethel)" }], { versionsHere: [] });
   truthy("share: an old answer keeps its own line", old.includes("Sources: Bethel"));

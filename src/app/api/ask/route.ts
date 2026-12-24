@@ -17,9 +17,9 @@
  * (8,000 in depth; thinking counts toward it), and the agent loop takes at most 6 model calls, retries included. Claude
  * answers at most HELPER_DAILY_CAP questions a day (default 300; claudeAllowedToday); after that the fallbacks answer.
  * Name cards never use Claude. Token usage is logged to the console only.
- * Sources (src/lib/helper/sources.ts): each service collects the site's own pages its answer drew on (any: the verse
- * the reader attached; Claude: the passages and reference entries its tools returned, and search hits the answer
- * cites; the fallbacks: the reference notes in their prompt, and the chapter on screen if the answer cites it), and
+ * Sources, shown as "Pages on this site" (src/lib/helper/sources.ts): each service collects the site's own pages its answer drew on (any: the verse
+ * the reader attached; Claude: the passages and reference entries its tools returned, and the search hits, themes
+ * and articles the answer cites; the fallbacks: the reference notes in their prompt, and the chapter on screen if the answer cites it), and
  * the one that answered sends them once before "done". Never when the helpline card shows, nor for an answer that
  * is only a question to the reader or a "no answer" line.
  * Nothing is stored here: the conversation lives in the reader's browser tab.
@@ -521,7 +521,7 @@ function claudeProvider(o: {
           for (const r of runs)
             if (!r.isError) {
               o.sources.add(r.sources);
-              o.sources.addIfCited(r.citable); // search hits: only chapters the answer cites
+              o.sources.addIfCited(r.citable); // search hits, themes, articles: only those the answer cites
             }
         },
       });

@@ -25,7 +25,11 @@ import { providerOrder, runProviders, type Provider } from "../src/lib/helper/fa
 import { HELPER_SYSTEM, pageContextText } from "../src/lib/helper/prompt";
 import { findSiteLinks } from "../src/lib/helper/answer-links";
 import { BOOK_FACTS, BOOK_FACTS_RULE, bookFactsBlock, matchBookFacts } from "../src/lib/helper/book-facts";
-import { ANSWER_LENGTH, ASK_SYSTEM, ASK_SYSTEM_LIBRARY, RESTRICTED_TEXTS_RULE } from "../src/lib/ai";
+import { ANSWER_LENGTH, ASK_SYSTEM, ASK_SYSTEM_LIBRARY, PLAIN_COMPANY_RULE, RESTRICTED_TEXTS_RULE } from "../src/lib/ai";
+import { FALLBACK_HONESTY_RULES, HONESTY_RULES } from "../src/lib/helper/honesty";
+import { CARE_RULES } from "../src/lib/helper/care";
+import { citedChapters, sourceCollector } from "../src/lib/helper/sources";
+import { isSource, type Source } from "../src/lib/helper/protocol";
 import { DOORWAYS, doorwayPath } from "../src/lib/restricted-doorways";
 import { askChoice, askedBefore, catalogLookup, getPassage, proposePlan, proposeSettings, openPage, openPanel, openPassage, resolveRef, resolveRefText, searchTexts, type ReadAsset } from "../src/lib/helper/server-tools";
 import { shardFile } from "../src/lib/search-text";
@@ -606,6 +610,56 @@ const readAsset: ReadAsset = async (rel) => (reads.push(rel), files[rel] ?? null
   truthy("prompt: nothing changes until they tap", HELPER_SYSTEM.includes("nothing is saved until they tap Save") && HELPER_SYSTEM.includes("nothing changes until they tap Apply"));
   truthy("prompt: the personal question is optional", HELPER_SYSTEM.includes("optional question") && HELPER_SYSTEM.includes("No thanks"));
   truthy("tools: the new ones are client tools, the old one is gone", ["ask_choice", "propose_study_plan", "propose_settings"].every((n) => (CLIENT_TOOLS as readonly string[]).includes(n)) && !(CLIENT_TOOLS as readonly string[]).includes("create_study_plan"));
+}
+
+/* ---------- guidelines beyond care: honesty, faith, flattery, pressure, their own people ---------- */
+{
+  const both = [HONESTY_RULES, FALLBACK_HONESTY_RULES];
+  const has = (re: RegExp) => both.every((r) => re.test(r));
+  truthy("beyond care: how sure, and say when unsure", has(/Say how sure you are/) && has(/unsure/));
+  truthy("beyond care: three voices kept apart", has(/what historians and archaeologists think/));
+  truthy("beyond care: faith is not settled here", has(/Never argue anyone into or out of faith/) && HELPER_SYSTEM.includes("never tell a reader what to believe"));
+  truthy("beyond care: hard passages", has(/Hard passages/) && has(/Don't argue for or against them yourself/));
+  truthy("beyond care: their own teacher or community", has(/a teacher or their own community/) && has(/not a religious authority/));
+  truthy("beyond care: no flattery, no pull to stay, in every prompt", has(/No flattery and no pull to stay/) && both.every((r) => r.includes(PLAIN_COMPANY_RULE)) && ASK_SYSTEM_LIBRARY.includes(PLAIN_COMPANY_RULE));
+  truthy("beyond care: in the helper's prompt, after the care rules", HELPER_SYSTEM.includes(HONESTY_RULES) && HELPER_SYSTEM.indexOf(CARE_RULES) < HELPER_SYSTEM.indexOf(PLAIN_COMPANY_RULE));
+  truthy("beyond care: no identifying details asked", has(/Don't ask for the reader's name or where they live/));
+  truthy("beyond care: the model is told what the Sources row lists", HONESTY_RULES.includes("passages, reference entries, themes and articles") && HONESTY_RULES.includes("don't write a Sources line yourself"));
+  truthy("beyond care: stopping never means closing on someone hurting", PLAIN_COMPANY_RULE.includes("This never means closing a conversation with someone who is hurting."));
+  truthy("beyond care: a qualified person, never a disclaimer to someone hurting", has(/health or legal questions/) && has(/a qualified person/) && has(/never as a disclaimer to someone hurting/));
+  truthy("beyond care: care still wins", has(/"When a reader is struggling" wins over these rules/));
+  check("beyond care: frozen (no dates or per-reader parts)", /\b20\d\d\b|\{|\}/.test(both.join("") + PLAIN_COMPANY_RULE), false);
+}
+
+/* ---------- the Sources row: built from tool results, never from the answer's words ---------- */
+{
+  const answer = "Read [Forgiveness](/themes/forgiveness), John 3:16, /themes/invented, /articles/invented, /ref/invented and https://evil.example/themes/love.";
+  const cited = citedChapters(answer, "bible");
+  check("sources: the answer alone makes none", sourceCollector().list(cited), []);
+  check("sources: an outside address cites nothing", cited.has("/themes/love"), false);
+  const r = catalogLookup({ query: "forgiveness" });
+  truthy("sources: the lookup offers its theme", r.citable?.some((s) => s.kind === "theme" && s.href === "/themes/forgiveness" && r.text.includes(s.href)));
+  truthy("sources: every offered page is in the text the model got", (r.citable ?? []).every((s) => r.text.includes(s.href)));
+  const c = sourceCollector();
+  c.addIfCited(r.citable);
+  check("sources: not named in the answer, not listed", c.list(citedChapters("Forgiveness matters.", "bible")), []);
+  check("sources: only the tool's page the answer links", c.list(cited).map((s) => s.href), ["/themes/forgiveness"]);
+  check("sources: nor from the Next: line", c.list(citedChapters("Yes.\nNext: what is in /themes/forgiveness | why?")), []);
+  // every theme and article the tool can offer, looked up by its own name
+  const themeRows = JSON.parse(readFileSync("data/themes.json", "utf8")) as { name: string; side?: string }[];
+  const articleRows = JSON.parse(readFileSync("public/articles/index.json", "utf8")) as { title: string }[];
+  const offered = [...themeRows.filter((t) => (t.side ?? "scriptures") === "scriptures").map((t) => t.name), ...articleRows.map((a) => a.title)].flatMap((query) => catalogLookup({ query }).citable ?? []);
+  truthy("sources: themes and articles are both offered", offered.some((s) => s.kind === "theme") && offered.some((s) => s.kind === "article"));
+  check("sources: every offered page passes the window's check", offered.filter((s) => isSource(s)).length, offered.length);
+  const bad = ["https://evil.example/themes/love", "//evil.example/x", "/themes/../api", "javascript:alert(1)", "/api/ask"];
+  check("sources: nothing outside the site gets through", bad.filter((href) => isSource({ kind: "theme", label: "x", href } as Source)), []);
+}
+
+/* ---------- Safari 15.6: no lookbehind or newer methods in what the browser loads ---------- */
+for (const f of ["src/lib/helper/protocol.ts", "src/lib/helper/paths.ts", "src/lib/helper/sources.ts", "src/lib/helper/answer-links.ts", "src/components/ai-window.tsx"]) {
+  const src = readFileSync(f, "utf8");
+  check(`Safari: no lookbehind in ${f}`, /\(\?<[=!]/.test(src), false);
+  check(`Safari: no newer methods in ${f}`, /\.(at|findLast|findLastIndex|toSorted|toReversed)\(|Object\.hasOwn\(|structuredClone\(/.test(src), false);
 }
 
 console.log(`${passed} passed, ${failed} failed`);

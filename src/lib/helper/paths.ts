@@ -49,7 +49,7 @@ export function safeInternalPath(raw: string): string | null {
   if (h >= 0) {
     hash = p.slice(h);
     p = p.slice(0, h);
-    if (!/^#v\d{1,3}[a-z]?$/.test(hash)) return null;
+    if (!/^#v\d{1,4}[a-z]?$/.test(hash)) return null;
   }
   if (p.length > 1) p = p.replace(/\/+$/, "");
   if ((ALLOWED_PAGES as readonly string[]).includes(p) || DOORWAY_PAGES.includes(p)) return hash ? null : p;

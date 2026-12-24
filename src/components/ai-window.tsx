@@ -738,7 +738,7 @@ const Rich = memo(function Rich({ text: raw, preferWork, profiles, ownSources }:
 /**
  * The pages an answer drew on (the server's list, src/lib/helper/sources.ts): a small row of links under it, each to
  * our own page so the reader can check it. Reference entries only where those pages are open (REF_PUBLIC, or a
- * founder's device); none left: no row. `collapsed` (Simple mode on a phone): one quiet "Sources (3)" that opens.
+ * founder's device); none left: no row. `collapsed` (Simple mode on a phone): one quiet "Pages on this site (3)" that opens.
  * `onPick`: on a phone the sheet steps aside to show the page.
  */
 function SourcesRow({ sources, refsOpen, collapsed, onPick }: { sources: Source[]; refsOpen: boolean; collapsed: boolean; onPick?: () => void }) {
@@ -756,7 +756,7 @@ function SourcesRow({ sources, refsOpen, collapsed, onPick }: { sources: Source[
       </Link>
     </Fragment>
   ));
-  const label = <span className="font-semibold uppercase tracking-wide text-faint">Sources</span>;
+  const label = <span className="font-semibold uppercase tracking-wide text-faint">Pages on this site</span>;
   if (collapsed)
     return (
       <details className="mt-2 text-xs text-muted">
@@ -767,7 +767,7 @@ function SourcesRow({ sources, refsOpen, collapsed, onPick }: { sources: Source[
       </details>
     );
   return (
-    <p className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-muted" aria-label="Sources from this site">
+    <p className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-muted" aria-label="Pages on this site">
       {label}
       {links}
     </p>

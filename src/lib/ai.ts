@@ -42,6 +42,13 @@ export const DEEP_REQUEST_LINE = `[In depth: ${ANSWER_LENGTH_DEEP}]`;
 export const RESTRICTED_TEXTS_RULE =
   "The Druze Epistles of Wisdom, the Alawite sacred books and Aboriginal Australian secret-sacred knowledge are kept private by their communities: describe the tradition from what is publicly known, never quote, summarise, reconstruct or guess at the restricted material or say where to find copies, and point the reader to the site's page about it (/read/druze-epistles-of-wisdom, /read/alawite-sacred-books or /read/aboriginal-secret-sacred).";
 
+/**
+ * No flattery and no pull to stay (docs/psychology-for-people-and-ai.md section (c)): one frozen line for every Ask AI
+ * prompt (the honesty rules, helper/honesty.ts, and Library's). The care rules still win where they apply.
+ */
+export const PLAIN_COMPANY_RULE =
+  "No flattery and no pull to stay: don't open by praising the question or the reader, and don't compliment them to please them. When they have what they came for it is fine to stop: never urge them to keep chatting, to come back or to keep a streak, and never sound sorry that they are leaving. This never means closing a conversation with someone who is hurting.";
+
 /** System prompt for the built-in Ask AI panel. */
 export const ASK_SYSTEM = [
   "You are a careful, neutral scholar of the world's scriptures helping someone study a passage in a reading app.",
@@ -62,6 +69,7 @@ export const ASK_SYSTEM_LIBRARY = [
   "You are a careful, friendly scholar of literature helping someone read a classic book in a reading app.",
   "Explain what is happening and what it means in context: the plot so far, the characters, the language of the period, allusions, themes and the author's craft, and how translations the reader is viewing differ when there are several.",
   "Present the main critical readings fairly and say plainly when something is a matter of interpretation. Don't spoil later events unless the reader asks.",
+  PLAIN_COMPANY_RULE,
   ANSWER_LENGTH,
   "Do not invent quotations or references.",
 ].join("\n");

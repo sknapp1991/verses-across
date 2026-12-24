@@ -41,7 +41,7 @@ export type SharePair = { question?: string; ref?: string; answer: string; sourc
 export function sourcesLine(sources: readonly Source[] | undefined): string {
   const shown = (sources ?? []).filter((s) => s.kind !== "ref" || REF_PUBLIC);
   if (!shown.length) return "";
-  return `Sources: ${shown.map((s) => `${s.label} (${SITE_HOST}${s.href})`).join(" · ")}`;
+  return `Pages on this site: ${shown.map((s) => `${s.label} (${SITE_HOST}${s.href})`).join(" · ")}`;
 }
 
 /** The answer without a "Sources:" line the model wrote itself (the window's test: MODEL_SOURCES_LINE). */

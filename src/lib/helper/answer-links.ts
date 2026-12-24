@@ -25,7 +25,7 @@ export const mentionsThemePath = (s: string) => s.indexOf("/themes/") >= 0;
 /** [label](address): a Markdown link; only one to our own pages is followed. */
 const MD_LINK = /\[([^\]\n]{1,80})\]\(([^\s()]{1,300})\)/g;
 /** A bare path, after a space, a bracket or a quote, ending before a space or closing punctuation ("/x?v=1", "/x.json": no link). */
-const BARE = /(^|[\s(“"'‘])(\/[a-z][a-z0-9-]{0,40}(?:\/[a-z0-9][a-z0-9-]{0,80}){0,3}(?:#v\d{1,3}[a-z]?)?)(?=[\s)”"'’]|[.,;:!?](?:[\s)”"'’]|$)|$)/g;
+const BARE = /(^|[\s(“"'‘])(\/[a-z][a-z0-9-]{0,40}(?:\/[a-z0-9][a-z0-9-]{0,80}){0,3}(?:#v\d{1,4}[a-z]?)?)(?=[\s)”"'’]|[.,;:!?](?:[\s)”"'’]|$)|$)/g;
 
 export function findSiteLinks(s: string, themes?: ReadonlySet<string> | null): SiteLink[] {
   const out: SiteLink[] = [];
