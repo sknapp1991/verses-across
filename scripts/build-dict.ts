@@ -4,6 +4,7 @@
  * linked. Used by search to look up "sacrifice" in Spanish as "sacrificio, sacrificios…".
  *
  *   npx tsx scripts/build-dict.ts            → data/dict/<version>.json   (committed; re-run after imports)
+ *   npx tsx scripts/build-dict.ts --versions=vandyck   → just these (after a search-text.ts change for one script)
  *
  * Method: per verse, the English side is the union of KJV + WEB + ASV words (so old and modern
  * spellings both map); the other side is that version's words. Very common words (the 150 most frequent
@@ -58,8 +59,10 @@ async function main() {
   const enStop = stopwords([...english.values()]);
   await mkdir(OUT, { recursive: true });
 
+  const only = process.argv.find((a) => a.startsWith("--versions="))?.slice(11).split(",").filter(Boolean);
   for (const v of catalog.versions) {
     if (v.work !== work || v.language === "en") continue;
+    if (only && !only.includes(v.id)) continue;
     const target = await load(work, v.id);
     const tStop = stopwords([...target.values()]);
     const dfE = new Map<string, number>();

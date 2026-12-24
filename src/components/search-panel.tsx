@@ -15,10 +15,10 @@ import { searchLibrary, type LibraryResult } from "@/lib/library-search";
 import { sideOfWork } from "@/lib/side";
 import { fetchBook, type BookFile } from "@/lib/chapter-store";
 import { getLanguage } from "@/lib/languages";
-import { markMatches, search, suggest, type SearchResult, type VerseHit } from "@/lib/search";
+import { markMatches, parseQuery, search, suggest, type SearchResult, type VerseHit } from "@/lib/search";
 import { articleTerms, loadArticleSearch, matchArticles, type ArticleMatch } from "@/lib/article-search";
 import { SITE_SIDE } from "@/lib/site";
-import { filterTraditions, groupedTotal, latestOr, radioArrow, scopeLabel, scopeLine, toggleTradition, traditionChips } from "@/lib/search-scope";
+import { everywhereVersions, filterTraditions, queryForVersion, groupedTotal, latestOr, radioArrow, scopeLabel, scopeLine, toggleTradition, traditionChips } from "@/lib/search-scope";
 import { matchThemes, type ThemeMatch } from "@/lib/theme-search";
 import { loadThemeIndex } from "@/lib/themes";
 import { ChevronDown, ChevronRight, CloseIcon, SearchIcon } from "./icons";
@@ -31,29 +31,23 @@ export { openSearch, useSearchUi } from "./search-store";
 
 /* ---------- every religion at once (hub 27f7e4e6) ---------- */
 
-/** One version of each scripture: its first English default (else its first default). */
-const EVERYWHERE: string[] = [
-  ...new Set(catalog.religions.flatMap((r) => r.collections.flatMap((c) => c.items.map((it) => it.work)))),
-]
-  .filter((w): w is string => !!w && sideOfWork(w) !== "library")
-  .map((w) => {
-    const d = DEFAULT_VERSIONS[w] ?? catalog.versions.filter((v) => v.work === w && !v.fillsGap).map((v) => v.id);
-    return d.find((v) => getVersion(v)?.language === "en") ?? d[0];
-  })
-  .filter((v): v is string => !!v && !!getVersion(v));
+/* (Which version of each text: everywhereVersions in src/lib/search-scope.ts, by the query's script.) */
 
 /**
  * Search each text separately (book ids repeat across them) and put the hits together, each with its work. Ten at a
  * time, and it stops early when a newer search has replaced this one (stale() turns true).
  */
-async function searchEverywhere(query: string, opts: Parameters<typeof search>[2], stale: () => boolean): Promise<SearchResult> {
+async function searchEverywhere(query: string, versions: string[], opts: Parameters<typeof search>[2], stale: () => boolean): Promise<SearchResult> {
   const parts: ({ r: SearchResult; work: string } | null)[] = [];
   let next = 0;
   const worker = async () => {
-    while (next < EVERYWHERE.length && !stale()) {
-      const v = EVERYWHERE[next++];
+    while (next < versions.length && !stale()) {
+      const v = versions[next++];
+      // (a mixed query, "love الله": each version searches the words in its own script)
+      const q = queryForVersion(query, v);
+      if (!q) continue;
       parts.push(
-        await search(query, [v], opts)
+        await search(q, [v], opts)
           .then((r) => ({ r, work: getVersion(v)!.work }))
           .catch(() => null), // (one text's index failing leaves the others)
       );
@@ -62,15 +56,26 @@ async function searchEverywhere(query: string, opts: Parameters<typeof search>[2
   await Promise.all(Array.from({ length: 10 }, worker));
   const ok = parts.filter((p): p is { r: SearchResult; work: string } => !!p);
   if (!ok.length && !stale()) throw new Error("Search is unavailable right now (are you offline?).");
-  const first = ok[0]?.r;
   return {
-    terms: first?.terms ?? [],
+    terms: parseQuery(query),
     termsByVersion: Object.assign({}, ...ok.map((p) => p.r.termsByVersion)),
     equivalents: Object.assign({}, ...ok.map((p) => p.r.equivalents)),
-    hits: ok.flatMap((p) => p.r.hits.map((h) => ({ ...h, work: p.work }))),
+    hits: mergeHits(ok.flatMap((p) => p.r.hits.map((h) => ({ ...h, work: p.work })))),
     perVersion: Object.assign({}, ...ok.map((p) => p.r.perVersion)),
     forms: [...new Set(ok.flatMap((p) => p.r.forms))],
   };
+}
+
+/** One hit per verse of a text (a mixed query searches two versions of one text: their versions are combined). */
+function mergeHits(hits: VerseHit[]): VerseHit[] {
+  const byKey = new Map<string, VerseHit>();
+  for (const h of hits) {
+    const k = `${h.work}/${h.book}/${h.chapter}/${h.v}`;
+    const had = byKey.get(k);
+    if (had) had.versions = [...new Set([...had.versions, ...h.versions])];
+    else byKey.set(k, h);
+  }
+  return [...byKey.values()];
 }
 
 /* ---------- panel ---------- */
@@ -85,8 +90,9 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
   const picked = state.versions && getVersion(state.versions[0])?.work === ref.work ? state.versions : null;
   const onLibrary = sideOfWork(ref.work) === "library";
   const everywhere = !onLibrary && state.everywhere;
-  const selected = everywhere ? EVERYWHERE : (picked ?? readerVersions);
   const [input, setInput] = useState(state.query);
+  // All texts: one version of each text, in the query's script (an Arabic word searches the Arabic Quran and Bible)
+  const selected = everywhere ? everywhereVersions(input.trim(), readerVersions) : (picked ?? readerVersions);
   // Results are stored with the query they belong to, so stale ones are simply ignored.
   const [found, setFound] = useState<{ key: string; result?: SearchResult; error?: string } | null>(null);
   const [suggested, setSuggested] = useState<{ key: string; list: { word: string; count: number }[] } | null>(null);
@@ -122,7 +128,7 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
         languageOf: (v: string) => getVersion(v)?.language ?? "en",
         exclude: new Set(excludeKey ? excludeKey.split(",") : []),
       };
-      (everywhere ? searchEverywhere(query, opts, () => !live) : search(query, versionKey.split(","), opts))
+      (everywhere ? searchEverywhere(query, versionKey.split(","), opts, () => !live) : search(query, versionKey.split(","), opts))
         .then((result) => live && setFound({ key: searchKey, result }))
         .catch((e: Error) => live && setFound({ key: searchKey, error: e.message }));
     }, 250);
@@ -280,7 +286,7 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
                   setUi({ everywhere: all });
                   inputRef.current?.focus(); // (so the word can be edited right away)
                 }}
-                title={all ? "Every religion's texts and the philosophy shelves at once, in one version of each (English where there is one)" : `Only ${scopeLabel(work)}, in the versions below`}
+                title={all ? "Every religion's texts and the philosophy shelves at once, in one version of each (English where there is one; a word typed in Arabic, Hebrew, Hindi… searches the versions in that script)" : `Only ${scopeLabel(work)}, in the versions below`}
                 className={`min-h-10 min-w-0 flex-1 truncate rounded-md px-2 ${everywhere === all ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink"}`}
               >
                 {all ? "All texts" : scopeLabel(work)}
@@ -320,7 +326,7 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
           </div>
         )}
         {everywhere ? (
-          <p className="px-1 text-xs text-faint">In: every religion&rsquo;s texts and the philosophy shelves, one version of each (English where there is one), grouped by tradition.</p>
+          <p className="px-1 text-xs text-faint">In: every religion&rsquo;s texts and the philosophy shelves, one version of each (English; Arabic, Hebrew, Hindi… if you type in them), grouped by tradition.</p>
         ) : (
           !libMode && (
             <>
@@ -620,15 +626,37 @@ function BrowseThemes({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 /**
- * All texts: one row of tradition chips (it scrolls sideways on a phone rather than taking several lines), "All"
+ * All texts: the tradition chips. On a phone one row that scrolls sideways, faded at the right edge while more chips
+ * are off-screen; from md up they wrap onto several lines (desktop test, Dec 23: the hidden scrollbar left a mouse
+ * user only ~3 of 17 traditions). "All"
  * first, its count the sum of the grouped hits. Several can be chosen; the choice lives in memory (search-store) for
  * as long as the page is open, and is not saved.
  */
 function TraditionFilter({ chips, total, chosen }: { chips: ReturnType<typeof traditionChips>; total: number; chosen: string[] }) {
   const chip = (on: boolean) =>
     `flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs ${on ? "border-accent bg-accent-soft font-medium text-accent" : "border-line text-muted hover:border-faint"}`;
+  // More chips off to the right (phones only: from md up they wrap, so nothing overflows)
+  const row = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState(false);
+  useEffect(() => {
+    const el = row.current;
+    if (!el) return;
+    const check = () => setMore(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    check();
+    el.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      el.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, [chips.length]);
   return (
-    <div role="group" aria-label="Show traditions" className="-mx-1 mb-2 flex gap-1 overflow-x-auto px-2 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <div
+      ref={row}
+      role="group"
+      aria-label="Show traditions"
+      className={`-mx-1 mb-2 flex gap-1 overflow-x-auto px-2 pb-1 [scrollbar-width:none] md:flex-wrap md:overflow-visible [&::-webkit-scrollbar]:hidden ${more ? "[mask-image:linear-gradient(to_right,black_80%,transparent)]" : ""}`}
+    >
       <button type="button" aria-pressed={!chosen.length} onClick={() => setUi({ traditions: toggleTradition(chosen, null) })} className={chip(!chosen.length)}>
         All <span className="tabular-nums opacity-75">{total.toLocaleString()}</span>
       </button>

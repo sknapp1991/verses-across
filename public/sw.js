@@ -12,9 +12,16 @@
  *   saved audio is still found offline. Requests with ?va-dl=1 (downloads in progress) skip every cache.
  * - Never cached here: /api (AI, audio streaming) unless saved as a download, anything from other sites.
  * Bump VERSION to drop old caches.
+ * - Search index files (/search) live in a cache of their own, named by SEARCH_VERSION. Bump SEARCH_VERSION whenever
+ *   the index format or the word rules change (src/lib/search-text.ts): returning visitors then drop their old shards
+ *   at once instead of matching new code against old words. Bumping it leaves page copies, scripture files and
+ *   downloads alone (bumping VERSION would also wipe the saved chapter pages that offline reading falls back on).
+ *   s2 (Dec 23): Indic vowel signs kept, Arabic / Uthmani spelling folded.
  */
 const VERSION = "v1";
+const SEARCH_VERSION = "s2";
 const DATA = `va-data-${VERSION}`;
+const SEARCH = `va-search-${SEARCH_VERSION}`;
 const PAGES = `va-pages-${VERSION}`;
 const MAX_PAGES = 80;
 const SAVED = "va-saved"; // offline downloads: scripture files
@@ -24,8 +31,14 @@ self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
-      for (const k of await caches.keys()) if (k.startsWith("va-") && ![DATA, PAGES, SAVED, AUDIO].includes(k)) await caches.delete(k);
-      await self.clients.claim();
+      try {
+        for (const k of await caches.keys()) if (k.startsWith("va-") && ![DATA, PAGES, SAVED, AUDIO, SEARCH].includes(k)) await caches.delete(k);
+        // Search files cached before SEARCH existed sit in the general cache: drop them (checked on each update; later ones go to SEARCH).
+        const data = await caches.open(DATA);
+        for (const r of await data.keys()) if (new URL(r.url).pathname.startsWith("/search/")) await data.delete(r);
+      } finally {
+        await self.clients.claim();
+      }
     })(),
   );
 });
@@ -139,6 +152,7 @@ self.addEventListener("fetch", (event) => {
   if (p === "/offline/index.json") return event.respondWith(staleWhileRevalidate(event));
   if (p.startsWith("/api/audio/") && /\.(mp3|json)$/.test(p) && !p.endsWith("index.json")) return event.respondWith(savedAudio(req));
   if (p.startsWith("/api/") || p.endsWith(".mp3") || p === "/sw.js") return;
+  if (p.startsWith("/search/")) return event.respondWith(staleWhileRevalidate(event, SEARCH));
   if (isData(p)) return event.respondWith(staleWhileRevalidate(event));
   // Prefetches carry a partial payload: never cache (or serve) them as the page.
   if (req.headers.get("Next-Router-Prefetch") || req.headers.get("Next-Router-Segment-Prefetch")) return;

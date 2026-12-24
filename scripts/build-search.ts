@@ -7,13 +7,14 @@
  *
  * Shards start as one per first letter and split by the next letter until each is under SHARD_BYTES,
  * so a lookup downloads one small file. Words are normalised with src/lib/search-text.ts (same code
- * as the browser). A verse ordinal is the verse's position when walking books (catalog order) →
+ * as the browser; after changing its word rules, bump SEARCH_VERSION in public/sw.js so returning visitors drop old
+ * shards). A verse ordinal is the verse's position when walking books (catalog order) →
  * chapters → verses exactly as stored in the packed book files.
  */
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { booksOfWork, catalog, DEFAULT_VERSIONS, sideOfWork } from "../src/lib/catalog";
-import { shardFile, words, type SearchMeta, type SearchShard } from "../src/lib/search-text";
+import { indexWords, shardFile, words, type SearchMeta, type SearchShard } from "../src/lib/search-text";
 
 const ROOT = path.resolve(__dirname, "..");
 const SRC = path.join(ROOT, "data", "texts");
@@ -111,7 +112,8 @@ async function buildVersion(work: string, version: string) {
       const regular = c.verses.every((x, i) => x.v === String(i + 1));
       counts.push(regular ? c.verses.length : c.verses.map((x) => x.v));
       for (const v of c.verses) {
-        for (const w of new Set(words(v.t))) {
+        // (indexWords: words() plus the Uthmani dagger-alif alternates, so "هذا" and "الكتاب" both find the Qur'an)
+        for (const w of new Set(indexWords(v.t))) {
           const list = postings.get(w) ?? postings.set(w, []).get(w)!;
           list.push(ordinal);
         }
@@ -243,6 +245,18 @@ async function main() {
   }
   // --versions=web,harden: rebuild just these versions' indexes (after an import); the rest is left as it is.
   const only = process.argv.find((a) => a.startsWith("--versions="))?.slice(11).split(",").filter(Boolean);
+  // --languages=hi,ar: rebuild every version in these languages (after a change to search-text.ts for one script).
+  const langs = process.argv.find((a) => a.startsWith("--languages="))?.slice(12).split(",").filter(Boolean);
+  if (langs) only?.push(...catalog.versions.filter((v) => langs.includes(v.language)).map((v) => v.id));
+  if (langs && !only) {
+    for (const v of catalog.versions.filter((x) => langs.includes(x.language))) {
+      if (!(await exists(path.join(SRC, v.work, v.id)))) continue;
+      await rm(path.join(OUT, v.id), { recursive: true, force: true });
+      const r = await buildVersion(v.work, v.id);
+      console.log(`  ${v.id.padEnd(11)} ${String(r.words).padStart(7)} words  ${String(r.verses).padStart(6)} verses  ${r.files} files  ${(r.bytes / 1e6).toFixed(2)} MB`);
+    }
+    return;
+  }
   if (only) {
     for (const v of catalog.versions.filter((x) => only.includes(x.id))) {
       await rm(path.join(OUT, v.id), { recursive: true, force: true });

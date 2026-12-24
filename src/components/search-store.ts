@@ -19,7 +19,7 @@ export type UiState = {
   exclude: string[];
   /** On a Library book: search every book in the Library (by chapter) instead of this one. */
   allBooks: boolean;
-  /** On the scriptures: search every text at once (one version of each, English where there is one). Hub 27f7e4e6. */
+  /** On the scriptures: search every text at once (one version of each, English where there is one, or in the query's script: everywhereVersions). Hub 27f7e4e6. */
   everywhere: boolean;
   /** All texts: only these traditions' results (empty = every tradition). Dec 23. */
   traditions: string[];
