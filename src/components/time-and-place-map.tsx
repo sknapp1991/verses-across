@@ -6,7 +6,7 @@
  * detail), shaded regions, routes, background dots, the main dots, and labels placed by priority so they never pile up.
  */
 import { memo, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MutableRefObject } from "react";
-import { MAP_SIZE, SURE_LABEL, project, type IndexPlace, type MapOutline, type WaterLabel } from "@/lib/time-and-place";
+import { MAP_SIZE as MAP_SIZE_RAW, SURE_LABEL, project, type IndexPlace, type MapOutline, type WaterLabel } from "@/lib/time-and-place";
 import { RELIEF, reliefBox } from "@/lib/time-and-place-terrain";
 
 /* ---------------- data loading ---------------- */
@@ -29,15 +29,25 @@ export function loadJson<T>(url: string): Promise<T | null> {
 
 /* ---------------- geometry ---------------- */
 
+/**
+ * The map's size in map units, rounded: it comes from trig (the projection) and goes into the server-drawn SVG (the sea
+ * and the view's limits), and Node and Safari may differ in the last digit (a hydration mismatch).
+ */
+const MAP_SIZE = { w: Math.round(MAP_SIZE_RAW.w * 100) / 100, h: Math.round(MAP_SIZE_RAW.h * 100) / 100 };
+
 export type Box = { x: number; y: number; w: number; h: number };
 export const ASPECT = 4 / 3;
 export const boxAround = (x: number, y: number, w: number): Box => ({ x: x - w / 2, y: y - w / ASPECT / 2, w, h: w / ASPECT });
-/** The wide view: from Italy to Persia, Asia Minor to Egypt. */
+/**
+ * The wide view: from Italy to Persia, Asia Minor to Egypt. Rounded: it is the server-drawn viewBox, and trig in two
+ * engines (Node, Safari) may differ in the last digit, which would be a hydration mismatch.
+ */
 export const WIDE: Box = (() => {
+  const r = (n: number) => Math.round(n * 100) / 100;
   const [x0, y0] = project(8, 44);
   const [x1] = project(60, 14);
-  const w = x1 - x0;
-  return { x: x0, y: y0, w, h: w / ASPECT };
+  const w = r(x1 - x0);
+  return { x: r(x0), y: r(y0), w, h: r(w / ASPECT) };
 })();
 
 export function fitBox(pts: { x?: number; y?: number }[], minW = 160): Box {
@@ -220,6 +230,8 @@ export function MapView({
   label,
   terrain = false,
   world,
+  lit = null,
+  onPoint,
 }: {
   outline: MapOutline | null;
   /** Where the map starts when it mounts. */
@@ -245,6 +257,10 @@ export function MapView({
    * outline (null: none). Fixed for the life of the map.
    */
   world?: { size: { w: number; h: number }; wide: Box; detailUrl: string | null };
+  /** A pin lit from outside (a row pointed at in a list beside the map): a soft halo, drawn on top, its name always shown. */
+  lit?: string | null;
+  /** Called when the pointer goes onto a pin (its id) and off it (null), so a list can light its row. */
+  onPoint?: (id: string | null) => void;
 }) {
   const size = world?.size ?? MAP_SIZE;
   const wideBox = world?.wide ?? WIDE;
@@ -588,8 +604,9 @@ export function MapView({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- inView follows view and u
     [dots, picked, view, u],
   );
-  // (the chosen pin is drawn last, on top of its neighbours)
-  const drawnDots = shownDots.slice().sort((a, b) => (a.id === picked ? 1 : 0) - (b.id === picked ? 1 : 0));
+  // (the chosen pin is drawn last, on top of its neighbours, and a lit one above that)
+  const rank = (id: string) => (id === lit ? 2 : id === picked ? 1 : 0);
+  const drawnDots = shownDots.slice().sort((a, b) => rank(a.id) - rank(b.id));
 
   // Glows in view (their size is in screen pixels, so they stay readable at every zoom)
   const glowId = useSvgId();
@@ -614,9 +631,7 @@ export function MapView({
     const cand: Label[] = [];
     const focusId = focus?.id;
     if (focus && focus.x !== undefined) cand.push({ id: focus.id, x: focus.x, y: focus.y!, text: focus.n, kind: "picked" });
-    const order = [...shownDots].sort(
-      (a, b) => (b.id === picked ? 1 : 0) - (a.id === picked ? 1 : 0) || b.c - a.c || (b.w ?? 0) - (a.w ?? 0),
-    );
+    const order = [...shownDots].sort((a, b) => rank(b.id) - rank(a.id) || b.c - a.c || (b.w ?? 0) - (a.w ?? 0));
     for (const p of order)
       if (p.id !== focusId)
         cand.push({
@@ -624,7 +639,7 @@ export function MapView({
           x: p.x,
           y: p.y,
           text: p.n,
-          kind: p.id === picked ? "picked" : "main",
+          kind: p.id === picked || p.id === lit ? "picked" : "main",
           italic: !!p.a,
         });
     for (const r of routes)
@@ -653,8 +668,8 @@ export function MapView({
       if (out.length >= 80) break;
     }
     return out;
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- inView follows view
-  }, [shownDots, picked, focus, bg, outline, routes, regions, view, fs, u]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- inView and rank follow view, picked and lit
+  }, [shownDots, picked, lit, focus, bg, outline, routes, regions, view, fs, u]);
 
   const shown = wantDetail && detail ? detail : outline;
   const terrainId = useSvgId();
@@ -747,9 +762,12 @@ export function MapView({
                   key={`${p.id}:${p.num ?? ""}`}
                   transform={`translate(${p.x} ${p.y})`}
                   onClick={(e) => pick(nearest(e, p))}
+                  onMouseEnter={onPoint ? () => onPoint(p.id) : undefined}
+                  onMouseLeave={onPoint ? () => onPoint(null) : undefined}
                   className="cursor-pointer"
                 >
                   <circle r={22 * u} fill="transparent" />
+                  {p.id === lit && <circle r={16 * u} className="tp-lit fill-accent stroke-accent" fillOpacity={0.28} strokeWidth={2} vectorEffect="non-scaling-stroke" />}
                   {on && (
                     <circle r={(p.num ? 12 : 10) * u} className="fill-none stroke-ink" strokeWidth={2} vectorEffect="non-scaling-stroke" />
                   )}

@@ -3,7 +3,7 @@
  * The Time and place search box (study lab, hub 7a62bb28): finds any place in the whole Bible by any name it goes
  * by, forgiving a typo or two (matchScore in src/lib/time-and-place.ts). Used above the map and twice in "How far".
  */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { SURE_LABEL, fold, matchScore, type IndexPlace } from "@/lib/time-and-place";
 
 const field = "min-h-11 w-full rounded-xl border border-line bg-paper px-3 text-ink";
@@ -18,6 +18,7 @@ export function Search({
   label = "Find a place anywhere in the Bible",
   placeholder = "Find a place: Bethlehem, Ur, Patmos…",
   only,
+  float,
 }: {
   index: IndexPlace[] | null;
   failed: boolean;
@@ -30,6 +31,11 @@ export function Search({
   placeholder?: string;
   /** Only places that pass (e.g. only places on the map). */
   only?: (p: IndexPlace) => boolean;
+  /**
+   * The list floats over the page (position: fixed under the box), for a box inside a scrolling panel that would clip
+   * it (How far). It follows the box while the page or the panel scrolls.
+   */
+  float?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -63,9 +69,25 @@ export function Search({
   };
   const open = q.length > 0 && focused;
   const listId = `${idPrefix}-results`;
+  const box = useRef<HTMLDivElement>(null);
+  const [at, setAt] = useState<{ left: number; top: number; width: number } | null>(null);
+  useEffect(() => {
+    if (!float || !open) return;
+    const place = () => {
+      const r = box.current?.getBoundingClientRect();
+      if (r) setAt({ left: Math.round(r.left), top: Math.round(r.bottom + 4), width: Math.round(r.width) });
+    };
+    place();
+    window.addEventListener("scroll", place, true);
+    window.addEventListener("resize", place);
+    return () => {
+      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("resize", place);
+    };
+  }, [float, open]);
 
   return (
-    <div className="relative">
+    <div ref={box} className="relative">
       <label className="block">
         <span className="sr-only">{label}</span>
         <input
@@ -110,7 +132,8 @@ export function Search({
       {open && (
         <div
           onMouseDown={(e) => e.preventDefault()}
-          className="absolute inset-x-0 top-full z-10 mt-1 max-h-80 overflow-y-auto rounded-xl border border-line bg-panel shadow-lg"
+          className={`${float && at ? "fixed z-20" : "absolute inset-x-0 top-full z-10 mt-1"} max-h-80 overflow-y-auto rounded-xl border border-line bg-panel shadow-lg`}
+          style={float && at ? { left: at.left, top: at.top, width: at.width, maxHeight: Math.max(160, window.innerHeight - at.top - 8) } : undefined}
         >
           {failed ? (
             <p className="p-3 text-sm text-muted">

@@ -3,14 +3,16 @@
  * How far (Time and place, study lab, hub 7a62bb28): pick two places and see the straight-line (great-circle) distance
  * between them, in kilometres and miles, and roughly how many days that is on foot. Positions are OpenBible.info's
  * best-scored locations from the place index; the line on the map follows the great circle. Inside the Levant, a height
- * profile along the line (time-and-place-profile.tsx).
+ * profile along the line (time-and-place-profile.tsx). Study lab v3 (hub 8d67bf83): the two places above the map on a
+ * phone and in the panel beside it on a computer, the answer under them (time-and-place-stage.tsx).
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { noteLab } from "@/lib/lab-badges";
 import { kmBetween, project, unproject, type IndexPlace, type MapOutline } from "@/lib/time-and-place";
 import { MapView, WIDE, fitBox, type MapApi, type MapDot, type MapRoute } from "./time-and-place-map";
 import { HeightProfile, inProfileGrid } from "./time-and-place-profile";
 import { Search } from "./time-and-place-search";
+import { MapStage, PanelTitle } from "./time-and-place-stage";
 
 /** About how far people walked in a day. */
 const KM_A_DAY = 30;
@@ -104,6 +106,7 @@ export function Distance({
   want,
   pick,
   terrain = false,
+  terrainSwitch,
 }: {
   outline: MapOutline | null;
   index: IndexPlace[] | null;
@@ -113,6 +116,8 @@ export function Distance({
   /** A dot on the map: show the place's card. */
   pick: (id: string) => void;
   terrain?: boolean;
+  /** The Terrain switch, shown under the map. */
+  terrainSwitch?: ReactNode;
 }) {
   const [aId, setAId] = useState(PICKS[0].a);
   const [bId, setBId] = useState(PICKS[0].b);
@@ -164,65 +169,49 @@ export function Distance({
     setBId(y);
   };
 
-  return (
-    <section className="space-y-4">
-      <div className="space-y-3 rounded-2xl border border-line bg-panel p-4">
-        <p className="text-sm text-muted">Pick two places to see how far apart they are.</p>
-        <div className="grid gap-2 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
-          <PlaceBox
-            which="From"
-            place={a}
-            index={index}
-            failed={failed}
-            retry={retry}
-            want={want}
-            choose={(id) => setAId(chosen(id))}
-            idPrefix="tp-far-a"
-          />
-          <button
-            onClick={() => choosePair(bId, aId)}
-            className="min-h-11 rounded-xl border border-line bg-paper px-3 text-sm text-ink hover:bg-raised"
-            aria-label="Swap the two places"
-          >
-            ⇄ Swap
-          </button>
-          <PlaceBox
-            which="To"
-            place={b}
-            index={index}
-            failed={failed}
-            retry={retry}
-            want={want}
-            choose={(id) => setBId(chosen(id))}
-            idPrefix="tp-far-b"
-          />
-        </div>
-        <div>
-          <p className="mb-1 text-xs font-semibold text-muted">Quick picks</p>
-          <ul className="flex flex-wrap gap-2">
-            {picks.map((p) => {
-              const on = p.a === aId && p.b === bId;
-              return (
-                <li key={p.label}>
-                  <button
-                    onClick={() => choosePair(p.a, p.b)}
-                    className={`min-h-9 rounded-full border px-3 text-sm ${
-                      on ? "border-accent bg-accent text-accent-ink" : "border-line bg-paper text-ink hover:bg-raised"
-                    }`}
-                  >
-                    {p.label}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+  const top = (
+    <>
+      <PanelTitle kicker="How far" view="far" sub="Pick two places to see how far apart they are.">
+        {a && b ? `${a.n} to ${b.n}` : "Two places"}
+      </PanelTitle>
+      <div className="grid gap-2 sm:grid-cols-[1fr_auto_1fr] sm:items-end lg:grid-cols-1">
+        <PlaceBox
+          which="From"
+          place={a}
+          index={index}
+          failed={failed}
+          retry={retry}
+          want={want}
+          choose={(id) => setAId(chosen(id))}
+          idPrefix="tp-far-a"
+        />
+        <button
+          onClick={() => choosePair(bId, aId)}
+          className="min-h-11 rounded-xl border border-line bg-paper px-3 text-sm text-ink hover:bg-raised"
+          aria-label="Swap the two places"
+        >
+          ⇄ Swap
+        </button>
+        <PlaceBox
+          which="To"
+          place={b}
+          index={index}
+          failed={failed}
+          retry={retry}
+          want={want}
+          choose={(id) => setBId(chosen(id))}
+          idPrefix="tp-far-b"
+        />
       </div>
+    </>
+  );
 
+  const panel = (
+    <>
       {failed ? (
-        <p className="rounded-xl bg-panel p-4 text-sm text-muted">
+        <p className="text-sm text-muted">
           The places couldn&apos;t be loaded.{" "}
-          <button className="text-accent hover:underline" onClick={retry}>
+          <button className="min-h-11 text-accent hover:underline" onClick={retry}>
             Try again
           </button>
         </p>
@@ -230,10 +219,10 @@ export function Distance({
         <p className="text-sm text-muted">Loading places…</p>
       ) : (
         both && (
-          <article className="space-y-2 rounded-2xl border border-accent bg-panel p-4" aria-live="polite">
-            <h2 className="font-serif text-xl font-semibold text-ink">
+          <article className="space-y-2" aria-live="polite">
+            <h3 className="font-serif text-xl font-semibold text-ink">
               {both[0].n} to {both[1].n}
-            </h2>
+            </h3>
             {aId === bId ? (
               <p className="text-sm text-muted">That&apos;s the same place twice. Pick another one.</p>
             ) : km < 1 ? (
@@ -288,20 +277,52 @@ export function Distance({
         )
       )}
 
-      <MapView
-        outline={outline}
-        initial={home}
-        home={home}
-        homeLabel="Back to the two places"
-        dots={dots}
-        picked={null}
-        pick={pick}
-        routes={routes}
-        controlRef={control}
-        terrain={terrain}
-        label={both ? `Map: ${both[0].n} to ${both[1].n}, ${kmLabel} in a straight line` : "Map"}
-      />
-    </section>
+      <div>
+        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-faint">Quick picks</p>
+        <ul className="flex flex-wrap gap-1.5">
+          {picks.map((p) => {
+            const on = p.a === aId && p.b === bId;
+            return (
+              <li key={p.label}>
+                <button
+                  onClick={() => choosePair(p.a, p.b)}
+                  aria-pressed={on}
+                  className={`min-h-11 rounded-full border px-3 text-sm ${
+                    on ? "border-accent bg-accent text-accent-ink" : "border-line bg-paper text-ink hover:bg-raised"
+                  }`}
+                >
+                  {p.label}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </>
+  );
+
+  return (
+    <MapStage
+      label={a && b ? `How far: ${a.n} to ${b.n}` : "How far"}
+      top={top}
+      map={
+        <MapView
+          outline={outline}
+          initial={home}
+          home={home}
+          homeLabel="Back to the two places"
+          dots={dots}
+          picked={null}
+          pick={pick}
+          routes={routes}
+          controlRef={control}
+          terrain={terrain}
+          label={both ? `Map: ${both[0].n} to ${both[1].n}, ${kmLabel} in a straight line` : "Map"}
+        />
+      }
+      below={terrainSwitch}
+      panel={panel}
+    />
   );
 }
 
@@ -356,6 +377,7 @@ function PlaceBox({
         label={`${which}: find a place`}
         placeholder="Type a place name…"
         only={onMap}
+        float
       />
     </div>
   );

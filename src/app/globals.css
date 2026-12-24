@@ -919,9 +919,12 @@ html.dark .sm-c3 { --path-c: #5ecac3; --path-ink: #06211f; }
 .tp-map text { font-family: var(--font-serif), Georgia, serif; }
 .tp-frame { box-shadow: 0 1px 3px rgba(40, 24, 8, 0.3); }
 .tp-frame::after { content: ""; pointer-events: none; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 40px rgba(80, 48, 12, 0.35); }
-/* Simple mode's two map views and "More views": three across */
-html[data-mode="simple"] .tp-few { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-html[data-mode="simple"] .tp-few > * { grid-column: auto; }
+/* Study lab v3 (time-and-place-stage.tsx): a pin lit from the panel beside the map breathes once in; still with
+   reduced motion */
+@keyframes tp-lit-in { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.tp-lit { transform-box: fill-box; transform-origin: center; animation: tp-lit-in 220ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .tp-lit { animation: none; } }
+/* tp: end */
 /* today's stone breathes, slowly; still with reduced motion */
 @keyframes trail-breathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.85; } }
 .trail-breathe { animation: trail-breathe 3.2s ease-in-out infinite; }

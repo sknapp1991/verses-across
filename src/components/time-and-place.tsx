@@ -1,20 +1,26 @@
 "use client";
 /**
- * Time and place (study lab, my brother's ticket 7a62bb28, Nov 26). Three tabs:
- * - Places: a zoomable map (src/components/time-and-place-map.tsx) in seven modes: the places a Bible chapter names,
- *   journeys played stop by stop (time-and-place-journeys.tsx), eras with the rough reach of the powers of the
- *   time (time-and-place-eras.tsx), a heat map of where a book's story happens (time-and-place-heat.tsx), and how far
- *   apart two places are, with a height profile in the Levant (time-and-place-distance.tsx, -profile.tsx). A Terrain
- *   switch shades the relief (ETOPO1, scripts/build-terrain.mts). Two more views: Beyond the Bible
- *   (time-and-place-beyond.tsx), the same kind of map for other scriptures' places, and a Globe
- *   (time-and-place-globe.tsx) that zooms down into the map. A search (time-and-place-search.tsx) finds any place in the
- *   whole Bible; a place page
- *   (time-and-place-page.tsx) lists every verse that names it. Data: OpenBible.info (CC BY 4.0) and Natural Earth,
- *   built by scripts/build-places.mts into public/places/.
+ * Time and place (study lab, my brother's ticket 7a62bb28, Nov 26; Study lab v3 layout for hub 8d67bf83, Dec 24, design
+ * in docs/study-lab-design-v3.md 5.4). On the shared tool page (lab/tool-shell.tsx): a short hero, "Start here" (Paul's
+ * second journey, the places in a chapter, a timeline), then one switch for Places | When written | When they lived
+ * beside "Find a place".
+ * - Places: a zoomable map (src/components/time-and-place-map.tsx) in seven views, chosen from a rail on a computer (a
+ *   chip row on a phone): the places a Bible chapter names, journeys played stop by stop (time-and-place-journeys.tsx),
+ *   eras with the rough reach of the powers of the time (time-and-place-eras.tsx), a heat map of where a book's story
+ *   happens (time-and-place-heat.tsx), and how far apart two places are, with a height profile in the Levant
+ *   (time-and-place-distance.tsx, -profile.tsx). A Terrain switch shades the relief (ETOPO1, scripts/build-terrain.mts).
+ *   Two more views: Beyond the Bible (time-and-place-beyond.tsx), the same kind of map for other scriptures' places, and
+ *   a Globe (time-and-place-globe.tsx) that zooms down into the map. Every view lays out the same way
+ *   (time-and-place-stage.tsx): the map in the middle, its controls and details in a panel beside it, and a place
+ *   pointed at in the panel lights its pin (and the reverse). The search (time-and-place-search.tsx) finds any place in
+ *   the whole Bible; a place page (time-and-place-page.tsx) lists every verse that names it. Data: OpenBible.info (CC BY
+ *   4.0) and Natural Earth, built by scripts/build-places.mts into public/places/.
  * - When written: the main scriptures on the site on one timeline, the tradition's own account and the usual
  *   historians' range side by side, filterable by name and tradition.
  * - When they lived (time-and-place-lives.tsx): the lives of figures from those scriptures, dated the same way, with
  *   where they lived on the map and where they appear in the texts on the site.
+ * Addresses: ?ch=act.27 (&v=7), ?journey=paul2 and #place=<id> open what they name, then ?ch, ?v and ?journey leave
+ * the address; the last view is kept in localStorage (va-time-place:v1, which characters-view.tsx also sets to "lives").
  */
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -38,13 +44,16 @@ import {
 import { TICKS, field, pct, placeFromHash, placePushed, setPlacePushed, squash, tickLabel } from "@/lib/time-and-place-axis";
 import type { JourneyStart } from "./time-and-place-journeys";
 import type { ChapterJourneys } from "@/lib/time-and-place-journeys";
-import { Legend, MapView, WIDE, boxAround, fitBox, loadJson, type MapApi, type MapDot } from "./time-and-place-map";
+import { Dot, Legend, MapView, WIDE, boxAround, fitBox, loadJson, type MapApi, type MapDot } from "./time-and-place-map";
 import { PlacePage } from "./time-and-place-page";
 import { Search } from "./time-and-place-search";
-import { LabTopBar } from "./lab-top-bar";
+import { MapStage, PanelRule, PanelTitle, StageTop, useRevealRow } from "./time-and-place-stage";
+import { ToolShell, type StartStep } from "./lab/tool-shell";
 import { foundRef, RefLink } from "./ref-link";
 
 const KJV = ["kjv"];
+/** A phone shows this many of a chapter's places until "Show all". */
+const PHONE_ROWS = 6;
 
 // The other views load only when opened (the first screen is the chapter map)
 const loading = () => <p className="text-sm text-muted">Loading…</p>;
@@ -60,11 +69,21 @@ const STORE = "va-time-place:v1";
 type Tab = "places" | "time" | "lives";
 const TABS: [Tab, string][] = [
   ["places", "Places"],
-  ["time", "When they were written"],
+  ["time", "When written"],
   ["lives", "When they lived"],
 ];
 type Mode = "chapter" | "journeys" | "eras" | "heat" | "far" | "beyond" | "globe";
 const MODES: Mode[] = ["chapter", "journeys", "eras", "heat", "far", "beyond", "globe"];
+/** The map views: name, and one line for the rail. */
+const MODE_LIST: [Mode, string, string][] = [
+  ["chapter", "By chapter", "The places a chapter names"],
+  ["journeys", "Journeys", "Routes, stop by stop"],
+  ["eras", "Eras", "The powers of each age"],
+  ["heat", "Heat map", "Where a book happens"],
+  ["far", "How far", "Between two places"],
+  ["beyond", "Beyond the Bible", "Other scriptures' places"],
+  ["globe", "Globe", "Where it all sits"],
+];
 type Saved = { tab?: Tab; mode?: Mode; book?: string; chapter?: number; terrain?: boolean; set?: string };
 
 function readSaved(): Saved | null {
@@ -73,6 +92,31 @@ function readSaved(): Saved | null {
   } catch {
     return null; // (private mode: start fresh)
   }
+}
+
+const loadPlaces = (book: string) => loadJson<BookPlaces>(`/places/${book}.json`);
+const loadOutline = () => loadJson<MapOutline>("/places/map.json");
+const loadIndex = () => loadJson<{ places: IndexPlace[] }>("/places/index.json");
+
+/**
+ * Moves the focus to what a Start step opened, once it is drawn (a view loads on demand, so it may take a moment):
+ * `sel` finds it. What scrolls into view first: on a computer the map stage (#tp-stage, so the map's top clears the
+ * sticky bar and the panel title sits beside it), on a phone the title itself (its picker is just above the map);
+ * `whole` scrolls the found element on every screen (the timeline).
+ */
+function focusSoon(sel: string, whole = false) {
+  let n = 0;
+  const t = window.setInterval(() => {
+    const el = document.querySelector<HTMLElement>(sel);
+    if (!el && ++n < 60) return;
+    window.clearInterval(t);
+    if (!el) return;
+    const reduce = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wide = typeof matchMedia !== "undefined" && matchMedia("(min-width: 1024px)").matches;
+    const stage = !whole && wide ? document.getElementById("tp-stage") : null;
+    (stage ?? el).scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+    el.focus({ preventScroll: true });
+  }, 80);
 }
 
 export function TimeAndPlace() {
@@ -84,7 +128,10 @@ export function TimeAndPlace() {
   const [beyondSet, setBeyondSet] = useState("buddha");
   const [journeyStart, setJourneyStart] = useState<JourneyStart | undefined>(undefined);
   const [askedVerse, setAskedVerse] = useState(0); // ?v= (the verse menu's "On the map")
+  const [found, setFound] = useState<string | null>(null); // a place from search, a background dot or an era dot
   const [ready, setReady] = useState(false);
+  // "Find a place" (above the views): the place list loads once the box is used (the explorer shares the same file)
+  const [search, setSearch] = useState<{ index: IndexPlace[] | null; failed: boolean; want: number }>({ index: null, failed: false, want: 0 });
 
   useEffect(() => {
     const s = readSaved();
@@ -136,21 +183,41 @@ export function TimeAndPlace() {
     }
   }, [ready, tab, mode, book, chapter, terrain, beyondSet]);
 
+  useEffect(() => {
+    if (!search.want) return;
+    let live = true;
+    loadIndex().then(
+      (d) => live && setSearch((s) => ({ ...s, index: d ? d.places : null, failed: !d })),
+      () => live && setSearch((s) => ({ ...s, failed: true })),
+    );
+    return () => {
+      live = false;
+    };
+  }, [search.want]);
+
   /**
    * Switching tabs closes an open place page first: Back if this visit opened it (so no stray history entry is left),
-   * otherwise the #place is just dropped. The tab changes once the address has.
+   * otherwise the #place is just dropped. The tab changes once the address has. A Start step or a search (`then`)
+   * closes it on the same tab too, or what it opens would sit hidden under the place page.
    */
-  const selectTab = (id: Tab) => {
-    if (id === tab) return;
+  const selectTab = (id: Tab, then?: () => void) => {
+    if (id === tab && !(then && placeFromHash())) {
+      then?.();
+      return;
+    }
+    const done = () => {
+      setTab(id);
+      then?.();
+    };
     if (placeFromHash()) {
       if (placePushed()) {
         setPlacePushed(false);
-        let done = false;
+        let fired = false;
         const go = () => {
-          if (done) return;
-          done = true;
+          if (fired) return;
+          fired = true;
           window.removeEventListener("hashchange", go);
-          setTab(id);
+          done();
         };
         window.addEventListener("hashchange", go);
         setTimeout(go, 400); // (in case the browser doesn't report it)
@@ -158,8 +225,10 @@ export function TimeAndPlace() {
         return;
       }
       history.replaceState(history.state, "", location.pathname + location.search);
+      // (replaceState fires no hashchange: tell the place page's listeners it has gone)
+      window.dispatchEvent(new Event("hashchange"));
     }
-    setTab(id);
+    done();
   };
 
   /** Tabs: the arrow keys (and Home, End) move between them, as tabs should. */
@@ -174,39 +243,97 @@ export function TimeAndPlace() {
     document.getElementById(`tp-tab-${TABS[next][0]}`)?.focus();
   };
 
+  const steps: StartStep[] = [
+    {
+      label: "Paul's 2nd journey",
+      hint: "Played stop by stop on the map",
+      onClick: () =>
+        selectTab("places", () => {
+          setMode("journeys");
+          setJourneyStart({ id: "paul2", play: true, k: Date.now() });
+          focusSoon('#tp-panel-title[data-view="journeys"]');
+        }),
+    },
+    {
+      label: "Places in a chapter",
+      hint: "Acts 27, the shipwreck",
+      onClick: () =>
+        selectTab("places", () => {
+          setMode("chapter");
+          setFound(null);
+          setBook("act");
+          setChapter(27);
+          focusSoon('#tp-panel-title[data-view="chapter"]');
+        }),
+    },
+    {
+      label: "A timeline",
+      hint: "When the scriptures were written",
+      onClick: () => selectTab("time", () => focusSoon("#tp-time-title", true)),
+    },
+  ];
+
   return (
-    <main className="h-app overflow-y-auto bg-paper">
-      <LabTopBar />
-      <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
-        <header className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Time and place</p>
-          <h1 className="font-serif text-3xl font-semibold text-ink">Where and when</h1>
-          <p className="text-muted">
+    <ToolShell
+      kicker="Time and place"
+      title="Where and when"
+      lede="Bible places on a map, and the scriptures in time."
+      painting="/time-and-place"
+      compact
+      about={
+        <div className="space-y-2 text-sm text-muted">
+          <p>
             The places of the Bible on a map, chapter by chapter, journey by journey and era by era, and when the great scriptures were
             written and when the figures in them lived, as each tradition tells it and as historians usually date it.
           </p>
-        </header>
-
-        <div className="flex gap-2" role="tablist" aria-label="Time and place" onKeyDown={tabKeys}>
-          {TABS.map(([id, label]) => (
-            <button
-              key={id}
-              id={`tp-tab-${id}`}
-              role="tab"
-              aria-controls={tab === id ? `tp-panel-${id}` : undefined}
-              aria-selected={tab === id}
-              tabIndex={tab === id ? 0 : -1}
-              onClick={() => selectTab(id)}
-              className={`min-h-11 flex-1 rounded-xl border px-2 py-1 text-sm font-semibold leading-tight ${
-                tab === id ? "border-accent bg-accent text-accent-ink" : "border-line bg-panel text-ink hover:bg-raised"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
+          <p>
+            &ldquo;Uncertain&rdquo;, &ldquo;approximate&rdquo; and &ldquo;traditional site&rdquo; mark the places whose location is not
+            agreed. The shapes of the powers in Eras are rough sketches, not borders.
+          </p>
+        </div>
+      }
+      steps={steps}
+      after={<Credits />}
+    >
+      <div id="tp-work" className="scroll-mt-20 space-y-5">
+        {/* one switch for what to look at, and the search beside it */}
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div className="flex rounded-full bg-raised p-1 md:inline-flex" role="tablist" aria-label="Time and place" onKeyDown={tabKeys}>
+            {TABS.map(([id, label]) => (
+              <button
+                key={id}
+                id={`tp-tab-${id}`}
+                role="tab"
+                aria-controls={tab === id ? `tp-panel-${id}` : undefined}
+                aria-selected={tab === id}
+                tabIndex={tab === id ? 0 : -1}
+                onClick={() => selectTab(id)}
+                className={`min-h-11 flex-1 rounded-full px-3 text-sm font-semibold leading-tight outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none md:flex-none md:px-5 ${
+                  tab === id ? "bg-accent text-accent-ink shadow" : "text-ink hover:bg-panel"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="md:w-80 lg:w-96">
+            <Search
+              index={search.index}
+              failed={search.failed}
+              retry={() => setSearch((s) => ({ ...s, failed: false, want: s.want + 1 }))}
+              want={() => setSearch((s) => (s.want ? s : { ...s, want: 1 }))}
+              choose={(id) =>
+                selectTab("places", () => {
+                  setFound(id);
+                  // (views that can't show a searched place make way for the chapter map)
+                  if (mode === "journeys" || mode === "beyond" || mode === "globe") setMode("chapter");
+                })
+              }
+            />
+          </div>
         </div>
 
-        <div role="tabpanel" id={`tp-panel-${tab}`} aria-labelledby={`tp-tab-${tab}`} tabIndex={0}>
+        <div role="tabpanel" id={`tp-panel-${tab}`} aria-labelledby={`tp-tab-${tab}`}>
           {tab === "lives" ? (
             <Lives
               showChapter={(b, c) => {
@@ -226,6 +353,8 @@ export function TimeAndPlace() {
                 setBook(b);
                 setChapter(c);
               }}
+              found={found}
+              setFound={setFound}
               terrain={terrain}
               setTerrain={setTerrain}
               beyondSet={beyondSet}
@@ -239,18 +368,12 @@ export function TimeAndPlace() {
             <Timeline />
           )}
         </div>
-
-        <Credits />
       </div>
-    </main>
+    </ToolShell>
   );
 }
 
-/* ---------------- the explorer: search, modes, place page ---------------- */
-
-const loadPlaces = (book: string) => loadJson<BookPlaces>(`/places/${book}.json`);
-const loadOutline = () => loadJson<MapOutline>("/places/map.json");
-const loadIndex = () => loadJson<{ places: IndexPlace[] }>("/places/index.json");
+/* ---------------- the explorer: the views, the place page ---------------- */
 
 function Explorer({
   mode,
@@ -258,6 +381,8 @@ function Explorer({
   book,
   chapter,
   go: goTo,
+  found,
+  setFound,
   terrain,
   setTerrain,
   beyondSet,
@@ -272,11 +397,13 @@ function Explorer({
   book: string;
   chapter: number;
   go: (book: string, chapter: number) => void;
+  found: string | null;
+  setFound: (id: string | null) => void;
   terrain: boolean;
   setTerrain: (on: boolean) => void;
   beyondSet: string;
   setBeyondSet: (id: string) => void;
-  /** the journey asked for (in the address, or from a chapter), if any */
+  /** the journey asked for (in the address, a Start step, or from a chapter), if any */
   journeyStart?: JourneyStart;
   setJourneyStart: (s: JourneyStart) => void;
   askedVerse: number;
@@ -293,7 +420,6 @@ function Explorer({
   const [wantIndex, setWantIndex] = useState(false);
   const [attempt, setAttempt] = useState(0); // bumped by "Try again"
   const [picked, setPicked] = useState<string | null>(null); // a dot in this chapter
-  const [found, setFound] = useState<string | null>(null); // a place from search, a background dot or an era dot
   const [page, setPage] = useState<string | null>(null); // the place page shown (OpenBible id)
 
   useEffect(() => {
@@ -382,23 +508,17 @@ function Explorer({
     next.click();
   };
 
-  const modes: [Mode, string][] = [
-    ["chapter", "By chapter"],
-    ["journeys", "Journeys"],
-    ["eras", "Eras"],
-    ["heat", "Heat map"],
-    ["far", "How far"],
-    ["beyond", "Beyond the Bible"],
-    ["globe", "Globe"],
-  ];
+  const foundCard = foundPlace ? (
+    <IndexCard place={foundPlace} order={order} go={(b, c) => go(b, c, foundPlace.id)} open={() => openPage(foundPlace.id)} close={() => setFound(null)} />
+  ) : null;
 
   return (
     <>
       {page &&
         (indexFailed ? (
-          <p className="rounded-xl bg-panel p-4 text-sm text-muted">
+          <p className="text-sm text-muted">
             The place couldn&apos;t be loaded.{" "}
-            <button className="text-accent hover:underline" onClick={() => setAttempt((a) => a + 1)}>
+            <button className="min-h-11 text-accent hover:underline" onClick={() => setAttempt((a) => a + 1)}>
               Try again
             </button>
           </p>
@@ -407,163 +527,158 @@ function Explorer({
         ) : !pagePlace ? (
           <p className="text-sm text-muted">
             No such place.{" "}
-            <button className="text-accent hover:underline" onClick={closePage}>
+            <button className="min-h-11 text-accent hover:underline" onClick={closePage}>
               Back to the map
             </button>
           </p>
         ) : (
-          <PlacePage
-            key={pagePlace.id}
-            place={pagePlace}
-            jerusalem={byAid.get("a15257a") ?? null}
-            order={order}
-            back={closePage}
-            showChapter={(b, c) => {
-              closePage();
-              go(b, c, pagePlace.id);
-            }}
-          />
+          <div className="max-w-3xl">
+            <PlacePage
+              key={pagePlace.id}
+              place={pagePlace}
+              jerusalem={byAid.get("a15257a") ?? null}
+              order={order}
+              back={closePage}
+              showChapter={(b, c) => {
+                closePage();
+                go(b, c, pagePlace.id);
+              }}
+            />
+          </div>
         ))}
 
       {/* (kept mounted under a place page, so a journey or an era is where you left it) */}
-      <div className="space-y-4" hidden={!!page}>
-        <Search
-          index={index}
-          failed={indexFailed}
-          retry={() => setAttempt((a) => a + 1)}
-          want={() => setWantIndex(true)}
-          choose={(id) => {
-            setFound(id);
-            setPicked(null);
-          }}
-        />
-
-        <div
-          className={`grid grid-cols-6 gap-1 rounded-xl border border-line bg-panel p-1 sm:grid-cols-7 ${allViews ? "" : "tp-few"}`}
-          role="tablist"
-          aria-label="Map view"
-          onKeyDown={modeKeys}
-        >
-          {/* (on a phone: three across, then two rows of two wider ones, so no cell is left empty) */}
-          {modes.map(([id, label], i) => (
-            <button
-              key={id}
-              role="tab"
-              aria-selected={mode === id}
-              tabIndex={mode === id ? 0 : -1}
-              onClick={() => setMode(id)}
-              className={`${allViews || i < 2 ? "" : "adv-only "}min-h-11 rounded-lg px-2 text-sm sm:col-span-1 ${i < 3 ? "col-span-2" : "col-span-3"} ${mode === id ? "bg-accent font-semibold text-accent-ink" : "text-ink hover:bg-raised"}`}
-            >
-              {label}
-            </button>
-          ))}
-          {!allViews && (
-            <button
-              onClick={(e) => {
-                const list = e.currentTarget.parentElement;
-                setMoreViews(true);
-                // (this button goes: the focus moves to the first view it opened)
-                setTimeout(() => list?.querySelectorAll<HTMLButtonElement>("[role=tab]")[2]?.focus(), 0);
-              }}
-              className="simple-only min-h-11 rounded-lg px-2 text-sm text-accent hover:bg-raised">
-              More views
-            </button>
-          )}
-        </div>
-
-        {outlineFailed && (
-          <div className="space-y-2 rounded-xl bg-panel p-4 text-sm text-muted">
-            <p>The map couldn&apos;t be loaded. Check your connection and try again.</p>
-            <button
-              onClick={() => setAttempt((a) => a + 1)}
-              className="min-h-10 rounded-lg border border-line bg-paper px-3 text-ink hover:bg-raised"
-            >
-              Try again
-            </button>
+      <div hidden={!!page} className="xl:grid xl:grid-cols-[10.5rem_minmax(0,1fr)] xl:gap-8">
+        {/* the views: a rail with a thread on a computer, a row of chips on a phone */}
+        <nav aria-label="Map views" className="-mx-4 mb-5 px-4 xl:mx-0 xl:mb-0 xl:px-0">
+          <p className="mb-2 hidden text-xs font-semibold uppercase tracking-[0.18em] text-faint xl:block">Map views</p>
+          <div className="flex gap-2 overflow-x-auto pb-1 xl:sticky xl:top-24 xl:block xl:overflow-visible xl:pb-0">
+          <div role="tablist" aria-label="Map view" onKeyDown={modeKeys} className="relative flex gap-2 xl:flex-col xl:gap-0">
+            <span aria-hidden className="absolute bottom-5 left-[7px] top-5 hidden w-px bg-line xl:block" />
+            {MODE_LIST.map(([id, label, hint], i) => {
+              const on = mode === id;
+              return (
+                <button
+                  key={id}
+                  id={`tp-mode-${id}`}
+                  role="tab"
+                  aria-selected={on}
+                  tabIndex={on ? 0 : -1}
+                  onClick={() => setMode(id)}
+                  className={`${allViews || i < 2 ? "" : "adv-only "}flex min-h-11 shrink-0 items-center gap-3 rounded-full border px-4 text-left text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none xl:rounded-none xl:border-0 xl:px-0 xl:py-1.5 ${
+                    on ? "border-accent bg-accent text-accent-ink xl:bg-transparent xl:text-ink" : "border-line bg-panel text-ink hover:bg-raised xl:bg-transparent xl:text-muted xl:hover:bg-transparent xl:hover:text-ink"
+                  }`}
+                >
+                  <span aria-hidden className={`relative z-10 hidden h-[15px] w-[15px] shrink-0 rounded-full border-2 xl:block ${on ? "border-accent bg-accent" : "border-line bg-paper"}`} />
+                  <span className="min-w-0">
+                    <span className={`block whitespace-nowrap ${on ? "font-semibold" : ""}`}>{label}</span>
+                    <span className="hidden text-xs leading-snug text-faint xl:block">{hint}</span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
-        )}
+            {/* (outside the tablist, so the arrow keys move only between views) */}
+            {!allViews && (
+              <button
+                onClick={() => {
+                  setMoreViews(true);
+                  // (this button goes: the focus moves to the first view it opened)
+                  setTimeout(() => document.getElementById("tp-mode-eras")?.focus(), 0);
+                }}
+                className="simple-only min-h-11 shrink-0 rounded-full px-3 text-sm font-medium text-accent hover:underline"
+              >
+                More views
+              </button>
+            )}
+          </div>
+        </nav>
 
-        {mode === "chapter" && (
-          <ChapterMap
-            books={books}
-            book={book}
-            chapter={chapter}
-            go={go}
-            outline={outline}
-            picked={picked}
-            setPicked={setPicked}
-            found={foundPlace}
-            setFound={setFound}
-            index={index}
-            wantIndex={() => setWantIndex(true)}
-            attempt={attempt}
-            retry={() => setAttempt((a) => a + 1)}
-            terrain={terrain}
-            setTerrain={setTerrain}
-            extras={allViews}
-            askedVerse={askedVerse}
-            verseDone={verseDone}
-            follow={(s) => {
-              setJourneyStart(s);
-              setMode("journeys");
-            }}
-          />
-        )}
-        {mode === "journeys" && (
-          <Journeys
-            key={journeyStart ? `${journeyStart.id}:${journeyStart.route ?? 0}:${journeyStart.step ?? 0}` : ""}
-            outline={outline}
-            openPlace={openPage}
-            start={journeyStart}
-          />
-        )}
-        {mode === "eras" && <Eras outline={outline} index={index} picked={found} pick={(id) => setFound(id === found ? null : id)} />}
-        {mode === "heat" && (
-          <Heat
-            outline={outline}
-            index={index}
-            indexFailed={indexFailed}
-            retryIndex={() => setAttempt((a) => a + 1)}
-            books={books}
-            pick={(id) => setFound(id === found ? null : id)}
-            openPlace={openPage}
-          />
-        )}
-        {mode === "far" && (
-          <Distance
-            outline={outline}
-            index={index}
-            failed={indexFailed}
-            retry={() => setAttempt((a) => a + 1)}
-            want={() => setWantIndex(true)}
-            pick={(id) => setFound(id === found ? null : id)}
-            terrain={terrain}
-          />
-        )}
-        {mode === "far" && <TerrainSwitch on={terrain} set={setTerrain} />}
-        {mode === "beyond" && <Beyond set={beyondSet} setSet={setBeyondSet} />}
-        {mode === "globe" && (
-          <Globe
-            books={books}
-            book={book}
-            chapter={chapter}
-            showChapter={(b, c) => go(b, c)}
-            openSet={(id) => {
-              setBeyondSet(id);
-              setMode("beyond");
-            }}
-          />
-        )}
+        <div className="min-w-0">
+          {outlineFailed && (
+            <div className="mb-4 space-y-2 text-sm text-muted">
+              <p>The map couldn&apos;t be loaded. Check your connection and try again.</p>
+              <button onClick={() => setAttempt((a) => a + 1)} className="min-h-11 rounded-lg border border-line bg-panel px-3 text-ink hover:bg-raised">
+                Try again
+              </button>
+            </div>
+          )}
 
-        {foundPlace && (
-          <IndexCard
-            place={foundPlace}
-            order={order}
-            go={(b, c) => go(b, c, foundPlace.id)}
-            open={() => openPage(foundPlace.id)}
-            close={() => setFound(null)}
-          />
-        )}
+          <StageTop.Provider value={foundCard}>
+            {mode === "chapter" && (
+              <ChapterMap
+                openPage={openPage}
+                books={books}
+                book={book}
+                chapter={chapter}
+                go={go}
+                outline={outline}
+                picked={picked}
+                setPicked={setPicked}
+                found={foundPlace}
+                setFound={setFound}
+                index={index}
+                wantIndex={() => setWantIndex(true)}
+                attempt={attempt}
+                retry={() => setAttempt((a) => a + 1)}
+                terrain={terrain}
+                setTerrain={setTerrain}
+                extras={allViews}
+                askedVerse={askedVerse}
+                verseDone={verseDone}
+                follow={(s) => {
+                  setJourneyStart(s);
+                  setMode("journeys");
+                }}
+              />
+            )}
+            {mode === "journeys" && (
+              <Journeys
+                key={journeyStart ? `${journeyStart.id}:${journeyStart.route ?? 0}:${journeyStart.step ?? 0}:${journeyStart.k ?? 0}` : ""}
+                outline={outline}
+                openPlace={openPage}
+                start={journeyStart}
+              />
+            )}
+            {mode === "eras" && <Eras outline={outline} index={index} picked={found} pick={(id) => setFound(id === found ? null : id)} />}
+            {mode === "heat" && (
+              <Heat
+                outline={outline}
+                index={index}
+                indexFailed={indexFailed}
+                retryIndex={() => setAttempt((a) => a + 1)}
+                books={books}
+                pick={(id) => setFound(id === found ? null : id)}
+                openPlace={openPage}
+              />
+            )}
+            {mode === "far" && (
+              <Distance
+                outline={outline}
+                index={index}
+                failed={indexFailed}
+                retry={() => setAttempt((a) => a + 1)}
+                want={() => setWantIndex(true)}
+                pick={(id) => setFound(id === found ? null : id)}
+                terrain={terrain}
+                terrainSwitch={<TerrainSwitch on={terrain} set={setTerrain} />}
+              />
+            )}
+            {mode === "beyond" && <Beyond set={beyondSet} setSet={setBeyondSet} />}
+            {mode === "globe" && (
+              <Globe
+                books={books}
+                book={book}
+                chapter={chapter}
+                showChapter={(b, c) => go(b, c)}
+                openSet={(id) => {
+                  setBeyondSet(id);
+                  setMode("beyond");
+                }}
+              />
+            )}
+          </StageTop.Provider>
+        </div>
       </div>
     </>
   );
@@ -572,7 +687,7 @@ function Explorer({
 /** Shaded relief under the map (hills and valleys), on or off. */
 function TerrainSwitch({ on, set }: { on: boolean; set: (on: boolean) => void }) {
   return (
-    <label className="flex min-h-9 items-center gap-2 text-xs text-ink">
+    <label className="flex min-h-11 items-center gap-2 text-xs text-ink">
       <input type="checkbox" checked={on} onChange={(e) => set(e.target.checked)} />
       Terrain (hills and valleys)
     </label>
@@ -582,6 +697,7 @@ function TerrainSwitch({ on, set }: { on: boolean; set: (on: boolean) => void })
 /* ---------------- by chapter ---------------- */
 
 function ChapterMap({
+  openPage,
   books,
   book,
   chapter,
@@ -602,6 +718,8 @@ function ChapterMap({
   verseDone,
   follow,
 }: {
+  /** Open a place page (marked as opened here, so Back closes it). */
+  openPage: (id: string) => void;
   books: { id: string; name: string }[];
   book: string;
   chapter: number;
@@ -625,10 +743,15 @@ function ChapterMap({
 }) {
   const entry = findBook("bible", book);
   const chapters = entry?.chapters ?? 1;
+  const bookName = entry?.name ?? book;
   const [data, setData] = useState<{ book: string; places: Place[] | null; journeys?: ChapterJourneys; failed?: boolean } | null>(null);
   const [kjv, setKjv] = useState<{ book: string; file: BookFile } | null>(null);
   const [showAll, setShowAll] = useState(false);
+  const [overRow, setOverRow] = useState<string | null>(null); // a name pointed at in the panel: its pin lights
+  const [overPin, setOverPin] = useState<string | null>(null); // a pin pointed at on the map: its name lights
+  const [allRows, setAllRows] = useState(""); // the chapter ("act:27") whose whole list is open on a phone
   const control = useRef<MapApi | null>(null);
+  useRevealRow(overPin);
 
   useEffect(() => {
     let live = true;
@@ -685,11 +808,24 @@ function ChapterMap({
   const verseText = (v: number) =>
     kjv?.book === book ? kjv.file.chapters[String(chapter)]?.verses.find((x) => x.v === String(v))?.t : undefined;
   const chapterHref = (v?: number) => readHref({ work: "bible", book, chapter }, ["kjv"], v ? String(v) : undefined);
+  const pick = (id: string) => {
+    setPicked(id === picked ? null : id);
+    setFound(null);
+  };
+  const rowsOpen = allRows === `${book}:${chapter}`;
+  const step = "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-paper text-lg text-ink hover:bg-raised disabled:opacity-40";
 
-  return (
-    <section className="space-y-4">
-      <div className="grid grid-cols-[1fr_auto] gap-2 sm:grid-cols-[1fr_8rem]">
-        <label className="block">
+  const top = (
+    <>
+      <PanelTitle
+        kicker="By chapter"
+        view="chapter"
+        sub={!loaded ? "Loading places…" : failed ? "" : `${inChapter.length} ${inChapter.length === 1 ? "place" : "places"} named${offMap.length ? `, ${offMap.length} not on the map` : ""}`}
+      >
+        {bookName} {chapter}
+      </PanelTitle>
+      <div className="flex gap-2">
+        <label className="block min-w-0 flex-1">
           <span className="sr-only">Book</span>
           <select className={field} value={book} onChange={(e) => go(e.target.value, 1)}>
             {books.map((b) => (
@@ -699,7 +835,10 @@ function ChapterMap({
             ))}
           </select>
         </label>
-        <label className="block">
+        <button type="button" className={step} disabled={chapter <= 1} onClick={() => go(book, chapter - 1)} aria-label={`Chapter ${chapter - 1}`}>
+          ‹
+        </button>
+        <label className="block w-[4.5rem] shrink-0">
           <span className="sr-only">Chapter</span>
           <select className={field} value={chapter} onChange={(e) => go(book, Number(e.target.value))}>
             {Array.from({ length: chapters }, (_, i) => i + 1).map((c) => (
@@ -709,33 +848,41 @@ function ChapterMap({
             ))}
           </select>
         </label>
+        <button type="button" className={step} disabled={chapter >= chapters} onClick={() => go(book, chapter + 1)} aria-label={`Chapter ${chapter + 1}`}>
+          ›
+        </button>
       </div>
+    </>
+  );
 
-      <MapView
-        outline={outline}
-        initial={loaded ? fitBox(onMap) : WIDE}
-        home={home}
-        homeLabel={focus ? `Back to ${focus.n}` : "Back to this chapter's places"}
-        dots={dots}
-        picked={picked}
-        pick={(id) => {
-          setPicked(id === picked ? null : id);
-          setFound(null);
-        }}
-        focus={focus}
-        background={showAll ? index : null}
-        pickBackground={(id) => {
-          setFound(id);
-          setPicked(null);
-        }}
-        controlRef={control}
-        terrain={terrain}
-        label={`Map of ${entry?.name ?? book} ${chapter}, ${onMap.length} places`}
-      />
+  const map = (
+    <MapView
+      outline={outline}
+      initial={loaded ? fitBox(onMap) : WIDE}
+      home={home}
+      homeLabel={focus ? `Back to ${focus.n}` : "Back to this chapter's places"}
+      dots={dots}
+      picked={picked}
+      pick={pick}
+      focus={focus}
+      background={showAll ? index : null}
+      pickBackground={(id) => {
+        setFound(id);
+        setPicked(null);
+      }}
+      controlRef={control}
+      terrain={terrain}
+      label={`Map of ${bookName} ${chapter}, ${onMap.length} places`}
+      lit={overRow}
+      onPoint={setOverPin}
+    />
+  );
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-        <Legend />
-        <label className={`${extras ? "" : "adv-only "}flex min-h-9 items-center gap-2 text-ink`}>
+  const below = (
+    <div className="flex flex-wrap items-center justify-between gap-x-4 text-xs text-muted">
+      <Legend />
+      <div className="flex flex-wrap items-center gap-x-4">
+        <label className={`${extras ? "" : "adv-only "}flex min-h-11 items-center gap-2 text-ink`}>
           <input
             type="checkbox"
             checked={showAll}
@@ -750,90 +897,126 @@ function ChapterMap({
           <TerrainSwitch on={terrain} set={setTerrain} />
         </div>
       </div>
+    </div>
+  );
 
+  const panel = failed ? (
+    <div className="space-y-2 text-sm text-muted">
+      <p>The places couldn&apos;t be loaded. Check your connection and try again.</p>
+      <button onClick={retry} className="min-h-11 rounded-lg border border-line bg-paper px-3 text-ink hover:bg-raised">
+        Try again
+      </button>
+    </div>
+  ) : !loaded ? (
+    <p className="text-sm text-muted">Loading places…</p>
+  ) : (
+    <>
+      {sel && (
+        <PlaceCard
+          place={sel}
+          chapter={chapter}
+          bookName={bookName}
+          verseText={verseText}
+          book={book}
+          go={(c) => go(book, c, sel.id)}
+          open={() => openPage(sel.id)}
+          close={() => setPicked(null)}
+        />
+      )}
       {passing.length > 0 && (
-        <ul className="flex flex-wrap gap-2" aria-label="Journeys through this chapter">
+        <ul className="space-y-1" aria-label="Journeys through this chapter">
           {passing.map((j) => (
             <li key={j.id}>
               <button
                 onClick={() => follow({ id: j.id, route: j.route, step: j.step })}
-                className="min-h-11 rounded-xl border border-accent bg-panel px-3 text-left text-sm text-ink hover:bg-raised"
+                className="flex min-h-11 w-full items-center gap-3 rounded-xl px-2 text-left text-sm text-ink hover:bg-raised"
               >
-                Follow {j.title}, stop {j.step + 1} →
+                <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-xs text-accent-ink">
+                  ▶
+                </span>
+                <span>
+                  Play {j.title}
+                  <span className="block text-xs text-faint">from stop {j.step + 1}, on the map</span>
+                </span>
               </button>
             </li>
           ))}
         </ul>
       )}
-
-      {failed ? (
-        <div className="space-y-2 rounded-xl bg-panel p-4 text-sm text-muted">
-          <p>The places couldn&apos;t be loaded. Check your connection and try again.</p>
-          <button onClick={retry} className="min-h-10 rounded-lg border border-line bg-paper px-3 text-ink hover:bg-raised">
-            Try again
-          </button>
-        </div>
-      ) : !loaded ? (
-        <p className="text-sm text-muted">Loading places…</p>
-      ) : inChapter.length === 0 ? (
-        <p className="rounded-xl bg-panel p-4 text-sm text-muted">
-          {entry?.name ?? "This book"} {chapter} names no places that can be found on a map. Try another chapter, or search above.
+      {inChapter.length === 0 ? (
+        <p className="text-sm text-muted">
+          {bookName} {chapter} names no places that can be found on a map. Try another chapter, or find a place above.
         </p>
       ) : (
-        <>
-          {sel ? (
-            <PlaceCard
-              place={sel}
-              chapter={chapter}
-              bookName={entry?.name ?? book}
-              verseText={verseText}
-              book={book}
-              go={(c) => go(book, c, sel.id)}
-              open={() => {
-                location.hash = `place=${sel.id.split("/")[0]}`;
-              }}
-              close={() => setPicked(null)}
-            />
-          ) : (
-            !found && <p className="text-sm text-muted">Tap a dot or a name to see the verses that name it. Drag and pinch to explore.</p>
-          )}
-          <div>
-            <h2 className="mb-2 text-sm font-semibold text-ink">
-              Named in {entry?.name ?? book} {chapter} ({inChapter.length})
-            </h2>
-            <ul className="flex flex-wrap gap-2">
-              {inChapter.map((p) => (
-                <li key={p.id}>
+        <div>
+          <h3 className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-faint">
+            Named in {bookName} {chapter}
+          </h3>
+          {/* on a phone: names as chips, the first few until "Show all" (CSS only, the same markup on every screen); a
+              computer has the room for every row with its verses */}
+          <ul id="tp-chapter-places" aria-label={`Places named in ${bookName} ${chapter}`} className="flex flex-wrap gap-1.5 lg:block">
+            {inChapter.map((p, i) => {
+              const vs = p.v[String(chapter)] ?? [];
+              const lit = overRow === p.id || overPin === p.id;
+              const mapped = p.x !== undefined;
+              const folded = i >= PHONE_ROWS && !rowsOpen && p.id !== picked;
+              return (
+                <li key={p.id} data-row-id={p.id} className={folded ? "hidden lg:block" : undefined}>
                   <button
-                    onClick={() => {
-                      setPicked(p.id === picked ? null : p.id);
-                      setFound(null);
-                    }}
-                    className={`min-h-9 rounded-full border px-3 text-sm ${
-                      p.id === picked ? "border-accent bg-accent text-accent-ink" : "border-line bg-panel text-ink hover:bg-raised"
-                    }`}
+                    onClick={() => pick(p.id)}
+                    onMouseEnter={mapped ? () => setOverRow(p.id) : undefined}
+                    onMouseLeave={mapped ? () => setOverRow(null) : undefined}
+                    onFocus={mapped ? () => setOverRow(p.id) : undefined}
+                    onBlur={mapped ? () => setOverRow(null) : undefined}
+                    aria-pressed={p.id === picked}
+                    data-lit={lit || undefined}
+                    className={`flex min-h-11 items-center gap-2 rounded-full border px-3 text-left text-sm outline-none transition-colors hover:bg-raised focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none lg:w-full lg:gap-3 lg:rounded-xl lg:border-0 lg:px-2 lg:py-1.5 lg:text-base ${p.id === picked ? "border-accent" : "border-line"} ${lit || p.id === picked ? "bg-raised" : ""}`}
+                    style={{ boxShadow: lit ? "inset 3px 0 0 var(--accent)" : undefined }}
                   >
-                    {p.n}
-                    {p.u ? " (not on the map)" : p.c === 0 ? " ?" : ""}
+                    <svg width="14" height="14" viewBox="-7 -7 14 14" className="tp-map shrink-0" aria-hidden>
+                      {mapped ? <Dot c={p.c} r={4.5} on={p.id === picked} /> : <circle r={3} className="fill-faint" />}
+                    </svg>
+                    <span className="min-w-0 flex-1">
+                      <span className={`block leading-snug text-ink ${p.id === picked ? "font-semibold" : ""}`}>{p.n}</span>
+                      <span className="hidden text-xs text-faint lg:block">
+                        named in {chapter}:{vs.join(", ")}
+                        {p.u ? " · not on the map" : p.c === 0 ? " · uncertain" : p.a ? " · a wider area" : ""}
+                      </span>
+                    </span>
                   </button>
                 </li>
-              ))}
-            </ul>
-            {offMap.length > 0 && <p className="mt-2 text-xs text-faint">Not on the map: {offMap.map((p) => `${p.n} (${p.u})`).join(", ")}.</p>}
-          </div>
-          <p className="text-sm">
-            <Link href={chapterHref()} className="text-accent hover:underline">
-              Read {entry?.name ?? book} {chapter} in the reader →
-            </Link>
-          </p>
-        </>
+              );
+            })}
+          </ul>
+          {inChapter.length > PHONE_ROWS && (
+            <button
+              type="button"
+              aria-expanded={rowsOpen}
+              aria-controls="tp-chapter-places"
+              onClick={() => setAllRows(rowsOpen ? "" : `${book}:${chapter}`)}
+              className="mt-1 min-h-11 text-sm font-medium text-accent hover:underline lg:hidden"
+            >
+              {rowsOpen ? "Show fewer" : `Show all ${inChapter.length}`}
+            </button>
+          )}
+          {offMap.length > 0 && <p className="mt-2 text-xs text-faint">Not on the map: {offMap.map((p) => `${p.n} (${p.u})`).join(", ")}.</p>}
+        </div>
       )}
-    </section>
+      {!sel && !found && inChapter.length > 0 && <p className="hidden text-xs text-muted lg:block">Point at a name to find its pin. Tap a pin or a name for its verses; drag and pinch to explore.</p>}
+      <p className="text-sm">
+        <Link href={chapterHref()} className="inline-flex min-h-11 items-center text-accent hover:underline">
+          Read {bookName} {chapter} in the reader →
+        </Link>
+      </p>
+    </>
   );
+
+  return <MapStage label={`${bookName} ${chapter}: its places`} top={top} map={map} below={below} panel={panel} />;
 }
 
 /* ---------------- cards ---------------- */
 
+/** A chosen place in this chapter: its verses here, other chapters that name it, its page. In the panel, no frame. */
 function PlaceCard({
   place,
   chapter,
@@ -859,13 +1042,13 @@ function PlaceCard({
     .filter((c) => c !== chapter)
     .sort((a, b) => a - b);
   return (
-    <article className="space-y-3 rounded-2xl border border-line bg-panel p-4">
+    <article className="space-y-3 border-l-2 border-accent pl-3" aria-live="polite">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="font-serif text-2xl font-semibold text-ink">{place.n}</h2>
+          <h3 className="font-serif text-xl font-semibold text-ink">{place.n}</h3>
           <Sureness place={place} />
         </div>
-        <button onClick={close} className="min-h-9 shrink-0 rounded-lg px-2 text-sm text-muted hover:bg-raised" aria-label="Close">
+        <button onClick={close} className="-mr-2 -mt-2 h-11 w-11 shrink-0 rounded-lg text-sm text-muted hover:bg-raised" aria-label="Close">
           ✕
         </button>
       </div>
@@ -886,7 +1069,7 @@ function PlaceCard({
           {elsewhere.slice(0, 24).map((c, i) => (
             <span key={c}>
               {i > 0 && ", "}
-              <button onClick={() => go(c)} className="text-accent hover:underline">
+              <button onClick={() => go(c)} className="inline-flex min-h-11 min-w-8 items-center justify-center text-accent hover:underline">
                 {c}
               </button>
             </span>
@@ -894,7 +1077,7 @@ function PlaceCard({
           {elsewhere.length > 24 ? ` and ${elsewhere.length - 24} more chapters` : ""}.
         </div>
       )}
-      <button onClick={open} className="text-sm font-semibold text-accent hover:underline">
+      <button onClick={open} className="min-h-11 text-sm font-semibold text-accent hover:underline">
         Open the place page →
       </button>
       <OpenBibleLink id={place.id} />
@@ -948,18 +1131,19 @@ function IndexCard({
   const chapters = byBook.reduce((s, [, cs]) => s + cs.length, 0);
   const shown = all ? byBook : byBook.slice(0, 8);
   return (
-    <article className="space-y-3 rounded-2xl border border-accent bg-panel p-4">
+    <article className="space-y-3 border-l-2 border-accent pl-3" aria-live="polite">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="font-serif text-2xl font-semibold text-ink">{place.n}</h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">Found</p>
+          <h2 className="font-serif text-xl font-semibold text-ink">{place.n}</h2>
           {place.k && place.k.length > 0 && <p className="text-xs text-faint">Also: {place.k.join(", ")}</p>}
           <Sureness place={place} />
         </div>
-        <button onClick={close} className="min-h-9 shrink-0 rounded-lg px-2 text-sm text-muted hover:bg-raised" aria-label="Close">
+        <button onClick={close} className="-mr-2 h-11 w-11 shrink-0 rounded-lg text-sm text-muted hover:bg-raised" aria-label="Close">
           ✕
         </button>
       </div>
-      <button onClick={open} className="text-sm font-semibold text-accent hover:underline">
+      <button onClick={open} className="min-h-11 text-sm font-semibold text-accent hover:underline">
         Open the place page →
       </button>
       <p className="text-sm text-muted">
@@ -977,14 +1161,14 @@ function IndexCard({
                   <span key={c} className="inline-flex items-center rounded-full border border-line bg-paper text-sm">
                     <button
                       onClick={() => go(b, c)}
-                      className="min-h-8 rounded-l-full px-2 text-ink hover:bg-raised"
+                      className="min-h-11 min-w-9 rounded-l-full px-2 text-ink hover:bg-raised"
                       aria-label={`${name} ${c} on the map`}
                     >
                       {c}
                     </button>
                     <Link
                       href={readHref({ work: "bible", book: b, chapter: c }, ["kjv"])}
-                      className="flex min-h-8 items-center rounded-r-full border-l border-line px-1.5 text-xs text-accent hover:bg-raised"
+                      className="flex min-h-11 items-center rounded-r-full border-l border-line px-1.5 text-xs text-accent hover:bg-raised"
                       aria-label={`Read ${name} ${c}`}
                     >
                       ↗
@@ -997,11 +1181,12 @@ function IndexCard({
         })}
       </ul>
       {byBook.length > 8 && (
-        <button onClick={() => setAll((a) => !a)} className="text-sm text-accent hover:underline">
+        <button onClick={() => setAll((a) => !a)} className="min-h-11 text-sm text-accent hover:underline">
           {all ? "Show fewer books" : `Show all ${byBook.length} books`}
         </button>
       )}
       <OpenBibleLink id={place.id} />
+      <PanelRule />
     </article>
   );
 }
@@ -1038,27 +1223,34 @@ function Timeline() {
       .sort((a, b) => a.span[0] - b.span[0] || a.span[1] - b.span[1]);
   }, [q, family]);
   return (
-    <section className="space-y-4">
-      <p className="text-sm text-muted">
-        Each line is a span of years, not a single date: many of these texts were passed on by heart and shaped over generations before they
-        were written down. Where a tradition tells its own story differently, both are given. Tap a line to read them.
-      </p>
-      <div className="grid gap-2 sm:grid-cols-2">
-        <label className="block">
-          <span className="sr-only">Filter by name</span>
-          <input type="search" className={field} placeholder="Filter: Gita, Torah, Quran…" value={q} onChange={(e) => setQ(e.target.value)} />
-        </label>
-        <label className="block">
-          <span className="sr-only">Tradition</span>
-          <select className={field} value={family} onChange={(e) => setFamily(e.target.value)}>
-            <option value="">All traditions</option>
-            {FAMILIES.map(([n]) => (
-              <option key={n} value={n}>
-                {n}
-              </option>
-            ))}
-          </select>
-        </label>
+    <section className="space-y-4" aria-labelledby="tp-time-title">
+      <div className="lg:flex lg:items-end lg:justify-between lg:gap-8">
+        <div className="max-w-2xl">
+          <h2 id="tp-time-title" tabIndex={-1} className="scroll-mt-24 font-serif text-2xl font-semibold text-ink outline-none">
+            When the scriptures were written
+          </h2>
+          <p className="mt-1 text-sm text-muted">
+            Each line is a span of years, not a single date: many of these texts were passed on by heart and shaped over generations before
+            they were written down. Where a tradition tells its own story differently, both are given. Tap a line to read them.
+          </p>
+        </div>
+        <div className="mt-3 grid shrink-0 gap-2 sm:grid-cols-2 lg:mt-0 lg:w-[30rem]">
+          <label className="block">
+            <span className="sr-only">Filter by name</span>
+            <input type="search" className={field} placeholder="Filter: Gita, Torah, Quran…" value={q} onChange={(e) => setQ(e.target.value)} />
+          </label>
+          <label className="block">
+            <span className="sr-only">Tradition</span>
+            <select className={field} value={family} onChange={(e) => setFamily(e.target.value)}>
+              <option value="">All traditions</option>
+              {FAMILIES.map(([n]) => (
+                <option key={n} value={n}>
+                  {n}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       </div>
       <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
         <li className="flex items-center gap-2">
@@ -1069,20 +1261,25 @@ function Timeline() {
         </li>
       </ul>
 
-      <div className="rounded-2xl border border-line bg-panel p-3">
-        <div className="relative mb-1 h-5 text-[10px] text-faint" aria-hidden>
-          {TICKS.map((t, i) => (
-            <span
-              key={t}
-              className="absolute top-0 whitespace-nowrap"
-              style={{
-                left: `${pct(t)}%`,
-                transform: i === 0 ? "none" : i === TICKS.length - 1 ? "translateX(-100%)" : "translateX(-50%)",
-              }}
-            >
-              {i % 2 === 0 || t === 0 ? tickLabel(t) : ""}
-            </span>
-          ))}
+      <div className="rounded-2xl bg-panel px-3 py-2 md:px-5">
+        {/* the years stay in sight under the lab's sticky bar (about 94px tall) while the rows scroll */}
+        <div className="sticky top-24 z-10 -mx-3 mb-1 h-7 bg-panel px-3 text-[10px] text-faint md:-mx-5 md:px-5" aria-hidden>
+          <div className="h-full md:pl-[16rem]">
+          <div className="relative h-full">
+            {TICKS.map((t, i) => (
+              <span
+                key={t}
+                className="absolute top-1 whitespace-nowrap"
+                style={{
+                  left: `${pct(t)}%`,
+                  transform: i === 0 ? "none" : i === TICKS.length - 1 ? "translateX(-100%)" : "translateX(-50%)",
+                }}
+              >
+                {i % 2 === 0 || t === 0 ? tickLabel(t) : ""}
+              </span>
+            ))}
+          </div>
+          </div>
         </div>
         {rows.length === 0 ? (
           <p className="p-3 text-sm text-muted">Nothing matches. Try another name or tradition.</p>
@@ -1117,45 +1314,47 @@ function TimelineRow({ w, open, toggle }: { w: Writing; open: boolean; toggle: (
   const canRead = !!findBook(w.work, w.book);
   return (
     <li>
-      <button onClick={toggle} aria-expanded={open} className="block w-full py-2 text-left hover:bg-raised">
-        <span className="flex items-baseline justify-between gap-2 px-1">
-          <span className="font-semibold text-ink">{w.title}</span>
-          <span className="shrink-0 text-xs text-muted">
+      {/* (on a computer: the name on the left, the bar across the rest of the row) */}
+      <button onClick={toggle} aria-expanded={open} className="block w-full py-2 text-left hover:bg-raised md:grid md:grid-cols-[15rem_minmax(0,1fr)] md:items-center md:gap-4">
+        <span className="flex items-baseline justify-between gap-2 px-1 md:block">
+          <span className="font-semibold text-ink md:block md:truncate">{w.title}</span>
+          <span className="shrink-0 text-xs text-muted md:block">
             {w.exact ? "" : "c. "}
             {spanLabel(w.span)}
+            <span className="hidden text-faint md:inline"> · {w.tradition}</span>
           </span>
         </span>
-        <span className="relative mt-1 block h-5">
+        <span className="relative mt-1 block h-5 md:mt-0">
           {TICKS.map((t) => (
             <span key={t} className="absolute top-0 block h-5 border-l border-line" style={{ left: `${pct(t)}%` }} aria-hidden />
           ))}
           {w.tradSpan && <Bar span={w.tradSpan} kind="trad" />}
           <Bar span={w.span} kind="sch" />
         </span>
-        <span className="block px-1 text-xs text-faint">{w.tradition}</span>
+        <span className="block px-1 text-xs text-faint md:hidden">{w.tradition}</span>
       </button>
       {open && (
-        <div className="space-y-3 px-1 pb-3">
+        <div className="space-y-3 px-1 pb-3 md:pl-[16rem]">
           {w.agreed ? (
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-accent">Tradition and historians broadly agree</p>
+            <div className="border-l-2 border-accent pl-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-accent-text">Tradition and historians broadly agree</p>
               <p className="text-sm text-ink">{w.scholarly}</p>
               {w.traditional && <p className="mt-1 text-sm text-muted">{w.traditional}</p>}
             </div>
           ) : (
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl bg-paper p-3">
+              <div className="border-l-2 border-muted pl-3">
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted">As the tradition tells it</p>
                 <p className="text-sm text-ink">{w.traditional}</p>
               </div>
-              <div className="rounded-xl bg-paper p-3">
-                <p className="text-xs font-semibold uppercase tracking-wide text-accent">As historians usually date it</p>
+              <div className="border-l-2 border-accent pl-3">
+                <p className="text-xs font-semibold uppercase tracking-wide text-accent-text">As historians usually date it</p>
                 <p className="text-sm text-ink">{w.scholarly}</p>
               </div>
             </div>
           )}
           {canRead && (
-            <Link href={readHref({ work: w.work, book: w.book, chapter: 1 })} className="text-sm text-accent hover:underline">
+            <Link href={readHref({ work: w.work, book: w.book, chapter: 1 })} className="inline-flex min-h-11 items-center text-sm text-accent hover:underline">
               Read it →
             </Link>
           )}
@@ -1167,9 +1366,29 @@ function TimelineRow({ w, open, toggle }: { w: Writing; open: boolean; toggle: (
 
 /* ---------------- sources ---------------- */
 
+/**
+ * The sources. On a phone a one-line credit stays in view and the full notes fold behind "Sources and credits" (CSS
+ * only: the same markup on the server and every screen); a computer shows them all.
+ */
 function Credits() {
+  const [open, setOpen] = useState(false);
   return (
-    <footer className="space-y-1 border-t border-line pt-4 text-xs text-faint">
+    <footer className="max-w-4xl space-y-1 border-t border-line pt-4 text-xs text-faint">
+      <p className="lg:hidden">
+        Places adapted from{" "}
+        <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+          OpenBible.info
+        </a>{" "}
+        (
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+          CC BY 4.0
+        </a>
+        ). Some locations © OpenStreetMap contributors. Maps: Natural Earth. Terrain: ETOPO1 (NOAA). Bible text: KJV.{" "}
+        <button type="button" aria-expanded={open} aria-controls="tp-credits" onClick={() => setOpen(!open)} className="inline-flex min-h-11 items-center font-medium text-accent hover:underline">
+          {open ? "Fewer details" : "Sources and credits"}
+        </button>
+      </p>
+      <div id="tp-credits" className={`space-y-1 ${open ? "" : "hidden lg:block"}`}>
       <p>
         Places:{" "}
         <a href="https://www.openbible.info/geo/" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
@@ -1226,6 +1445,7 @@ function Credits() {
       </p>
       <p>The journeys&apos; stop lists, notes and reasons for unsure sites are our own, written for this site.</p>
       <p>Bible text: King James Version.</p>
+      </div>
     </footer>
   );
 }

@@ -4,7 +4,8 @@
  * the tradition's own dating beside the usual historians' view (the same pattern as "When they were written"),
  * filterable by epoch, tradition, role and name. Tapping a figure opens a card: both datings, where they lived on the
  * map (Bible places open their place page), and the texts on the site where they appear. Data:
- * src/lib/time-and-place-lives.ts.
+ * src/lib/time-and-place-lives.ts. Study lab v3 (hub 8d67bf83): the full width of the page, the filters in one row, the
+ * name beside its bar on a computer, and the card without boxes inside boxes.
  */
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { booksOfWork, findBook } from "@/lib/catalog";
@@ -157,16 +158,16 @@ export function Lives({ showChapter }: { showChapter: (book: string, chapter: nu
         ))}
 
       <section className="space-y-4" hidden={!!page} aria-labelledby="lives-title">
-        <h2 id="lives-title" className="sr-only">
+        <h2 id="lives-title" tabIndex={-1} className="scroll-mt-24 font-serif text-2xl font-semibold text-ink outline-none">
           When they lived
         </h2>
-        <p className="text-sm text-muted">
+        <p className="-mt-2 max-w-3xl text-sm text-muted">
           Patriarchs, prophets, kings, sages, founders and gurus from the scriptures on this site. For some, historians can date a life to within
           a few years; for others there is no evidence outside the scriptures, and only the tradition&apos;s own dating is given. Tap a name to
           see both, where they lived, and where to read about them.
         </p>
-        <div className="grid grid-cols-2 gap-2">
-          <label className="col-span-2 block">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          <label className="col-span-2 block sm:col-span-3 lg:col-span-1">
             <span className="sr-only">Find a name</span>
             <input type="search" className={field} placeholder="Find: Moses, Buddha, Nanak…" value={q} onChange={(e) => setQ(e.target.value)} />
           </label>
@@ -220,8 +221,8 @@ export function Lives({ showChapter }: { showChapter: (book: string, chapter: nu
           </li>
         </ul>
 
-        <div className="rounded-2xl border border-line bg-panel p-3">
-          <div className="relative mb-1 h-5 text-[10px] text-faint" aria-hidden>
+        <div className="rounded-2xl bg-panel px-3 py-2 md:px-5">
+          <div className="relative mb-1 h-5 text-[10px] text-faint md:ml-[16rem]" aria-hidden>
             {TICKS.map((t, i) => (
               <span
                 key={t}
@@ -311,20 +312,20 @@ function LifeRow({
         onKeyDown={onKey}
         aria-expanded={open}
         aria-controls={`life-${l.id}`}
-        className="block w-full py-2 text-left hover:bg-raised"
+        className="block w-full py-2 text-left hover:bg-raised md:grid md:grid-cols-[15rem_minmax(0,1fr)] md:items-center md:gap-4"
       >
-        <span className="flex items-baseline justify-between gap-2 px-1">
-          <span className="font-semibold text-ink">{l.name}</span>
-          <span className="shrink-0 text-right text-xs text-muted">{l.when}</span>
+        <span className="flex items-baseline justify-between gap-2 px-1 md:block">
+          <span className="font-semibold text-ink md:block md:truncate">{l.name}</span>
+          <span className="shrink-0 text-right text-xs text-muted md:block md:text-left">{l.when}</span>
         </span>
-        <span className="relative mt-1 block h-5" aria-hidden>
+        <span className="relative mt-1 block h-5 md:mt-0" aria-hidden>
           {TICKS.map((t) => (
             <span key={t} className="absolute top-0 block h-5 border-l border-line" style={{ left: `${pct(t)}%` }} />
           ))}
           {l.tradSpan && <Bar span={l.tradSpan} kind="trad" />}
           {l.span && <Bar span={l.span} kind="sch" />}
         </span>
-        <span className="block px-1 text-xs text-faint">
+        <span className="block px-1 text-xs text-faint md:col-start-2">
           {l.traditions.join(", ")} · {l.roles.map((r) => ROLE_LABEL[r]).join(", ")}
         </span>
       </button>
@@ -376,7 +377,8 @@ function LifeCard({
   const texts = l.texts.filter((t) => findBook(t.work, t.book));
 
   return (
-    <article className="mb-3 space-y-4 rounded-2xl border border-accent bg-paper p-4" aria-label={l.name}>
+    <article className="mb-3 space-y-4 border-l-2 border-accent py-2 pl-4 md:ml-[16rem] lg:grid lg:grid-cols-2 lg:gap-8 lg:space-y-0" aria-label={l.name}>
+      <div className="space-y-4">
       <div>
         <h3 className="font-serif text-2xl font-semibold text-ink">{l.name}</h3>
         {l.also && <p className="text-xs text-faint">Also: {l.also}</p>}
@@ -384,25 +386,27 @@ function LifeCard({
       </div>
 
       {l.agreed ? (
-        <div className="rounded-xl bg-panel p-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-accent">Tradition and historians broadly agree</p>
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-accent-text">Tradition and historians broadly agree</p>
           <p className="text-sm text-ink">{l.scholarly}</p>
           <p className="mt-1 text-sm text-muted">{l.traditional}</p>
         </div>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl bg-panel p-3">
+          <div className="border-l-2 border-muted pl-3">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted">As the tradition tells it</p>
             <p className="text-sm text-ink">{l.traditional}</p>
           </div>
-          <div className="rounded-xl bg-panel p-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-accent">As historians see it</p>
+          <div className="border-l-2 border-accent pl-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-accent-text">As historians see it</p>
             <p className="text-sm text-ink">{l.scholarly}</p>
           </div>
         </div>
       )}
       <p className="text-xs text-faint">Sources: <RefText text={l.source} /></p>
+      </div>
 
+      <div className="space-y-4">
       <div className="space-y-2">
         <h4 className="text-sm font-semibold text-ink">Where they lived</h4>
         {mappable &&
@@ -439,7 +443,7 @@ function LifeCard({
                   <button
                     onClick={() => pick(id)}
                     aria-pressed={picked === id}
-                    className={`min-h-9 rounded-full border px-3 text-sm ${
+                    className={`min-h-11 rounded-full border px-3 text-sm ${
                       picked === id ? "border-accent bg-accent text-accent-ink" : "border-line bg-panel text-ink hover:bg-raised"
                     }`}
                   >
@@ -448,7 +452,7 @@ function LifeCard({
                 ) : p.id && byId.has(p.id) ? (
                   <button
                     onClick={() => openPage(p.id!)}
-                    className="min-h-9 rounded-full border border-line bg-panel px-3 text-sm text-ink hover:bg-raised"
+                    className="min-h-11 rounded-full border border-line bg-panel px-3 text-sm text-ink hover:bg-raised"
                   >
                     {p.n}: open the place page →
                   </button>
@@ -463,7 +467,7 @@ function LifeCard({
           })}
         </ul>
         {sel && (
-          <div className="rounded-xl bg-panel p-3 text-sm" aria-live="polite">
+          <div className="border-l-2 border-accent pl-3 text-sm" aria-live="polite">
             <p className="text-ink">
               <span className="font-semibold">{sel.n}</span>
               {sel.note ? `: ${sel.note}.` : ""}
@@ -494,6 +498,7 @@ function LifeCard({
           </ul>
         </div>
       )}
+      </div>
     </article>
   );
 }

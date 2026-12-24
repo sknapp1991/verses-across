@@ -4,7 +4,8 @@
  * It marks where the scriptures on the site come from and the Bible lands (the map's detailed box). Tapping the Bible
  * lands, or choosing a chapter, turns the globe and zooms down into the Places map for that chapter; tapping another
  * marked region opens its set in Beyond the Bible. Land: Natural Earth 1:110m (public/places/globe.json). Respects
- * prefers-reduced-motion (no animation).
+ * prefers-reduced-motion (no animation). Study lab v3 (hub 8d67bf83): the globe in the middle, the chapter picker and
+ * the marked regions in the panel beside it (time-and-place-stage.tsx).
  */
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { PROJ } from "@/lib/time-and-place";
@@ -12,6 +13,7 @@ import { GLOBE_REGIONS, type GlobeFile } from "@/lib/time-and-place-beyond";
 import { field } from "@/lib/time-and-place-axis";
 import { findBook } from "@/lib/catalog";
 import { loadJson } from "./time-and-place-map";
+import { MapStage, PanelTitle } from "./time-and-place-stage";
 
 const R = 200;
 const RAD = Math.PI / 180;
@@ -221,65 +223,63 @@ export function Globe({
   const entry = findBook("bible", b);
   const chapters = entry?.chapters ?? 1;
 
-  return (
-    <section className="space-y-4">
-      <div className="space-y-2 rounded-2xl border border-line bg-panel p-4">
-        <p className="text-sm text-muted">
-          Where the scriptures on the site come from. Drag to turn the globe. Tap the Bible lands to zoom into the map, or a marked
-          region to see its places.
-        </p>
-        <div className="grid grid-cols-[1fr_5rem] gap-2 sm:grid-cols-[1fr_6rem_auto]">
-          <label className="block">
-            <span className="sr-only">Book</span>
-            <select
-              className={field}
-              value={b}
-              onChange={(e) => {
-                setB(e.target.value);
-                setC(1);
-              }}
-            >
-              {books.map((x) => (
-                <option key={x.id} value={x.id}>
-                  {x.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="block">
-            <span className="sr-only">Chapter</span>
-            <select className={field} value={c} onChange={(e) => setC(Number(e.target.value))}>
-              {Array.from({ length: chapters }, (_, i) => i + 1).map((n) => (
-                <option key={n} value={n}>
-                  {n}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button
-            onClick={goBible}
-            disabled={busy}
-            className="col-span-2 min-h-11 rounded-xl bg-accent px-4 text-sm font-semibold text-accent-ink sm:col-span-1"
+  const top = (
+    <>
+      <PanelTitle kicker="Globe" view="globe" sub="Where the scriptures on the site come from.">
+        The world&apos;s scriptures
+      </PanelTitle>
+      <p className="text-sm text-muted">Drag to turn the globe. Tap the Bible lands to zoom into the map, or a marked region to see its places.</p>
+      <div className="grid grid-cols-[1fr_5rem] gap-2">
+        <label className="block">
+          <span className="sr-only">Book</span>
+          <select
+            className={field}
+            value={b}
+            onChange={(e) => {
+              setB(e.target.value);
+              setC(1);
+            }}
           >
-            Zoom into this chapter
-          </button>
-        </div>
+            {books.map((x) => (
+              <option key={x.id} value={x.id}>
+                {x.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="block">
+          <span className="sr-only">Chapter</span>
+          <select className={field} value={c} onChange={(e) => setC(Number(e.target.value))}>
+            {Array.from({ length: chapters }, (_, i) => i + 1).map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button onClick={goBible} disabled={busy} className="col-span-2 min-h-11 rounded-xl bg-accent px-4 text-sm font-semibold text-accent-ink">
+          Zoom into this chapter
+        </button>
       </div>
+    </>
+  );
 
+  const globe = (
+    <>
       {failed && (
-        <p className="rounded-xl bg-panel p-4 text-sm text-muted">
+        <p className="text-sm text-muted">
           The globe couldn&apos;t be loaded.{" "}
-          <button className="text-accent hover:underline" onClick={() => setAttempt((a) => a + 1)}>
+          <button className="min-h-11 text-accent hover:underline" onClick={() => setAttempt((a) => a + 1)}>
             Try again
           </button>
         </p>
       )}
 
       <div
-        className="mx-auto max-w-md overflow-hidden rounded-2xl border border-line bg-panel outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="mx-auto max-w-xl overflow-hidden rounded-2xl bg-panel outline-none focus-visible:ring-2 focus-visible:ring-accent"
         tabIndex={0}
         role="application"
-        aria-label="Globe. Drag, or use the arrow keys, to turn it. The marked regions are listed below the globe."
+        aria-label="Globe. Drag, or use the arrow keys, to turn it. The marked regions are listed beside the globe."
         onKeyDown={onKey}
       >
         <svg
@@ -345,7 +345,12 @@ export function Globe({
         </svg>
       </div>
 
-      <ul className="grid gap-2 sm:grid-cols-2">
+    </>
+  );
+
+  const panel = (
+    <>
+      <ul className="space-y-1">
         {GLOBE_REGIONS.map((r) => {
           const live = r.id === "bible" || !!r.set;
           return (
@@ -354,13 +359,13 @@ export function Globe({
                 <button
                   onClick={() => goRegion(r.id)}
                   disabled={busy}
-                  className="min-h-11 w-full rounded-xl border border-line bg-panel px-3 py-2 text-left text-sm hover:bg-raised"
+                  className="min-h-11 w-full rounded-xl px-2 py-1.5 text-left text-sm hover:bg-raised"
                 >
                   <span className="font-semibold text-ink">{r.label}</span> <span className="text-muted">{r.works}</span>
                   <span className="text-accent"> {r.id === "bible" ? "Zoom into the map →" : "See the places →"}</span>
                 </button>
               ) : (
-                <p className="px-3 py-2 text-sm">
+                <p className="px-2 py-1.5 text-sm">
                   <span className="font-semibold text-ink">{r.label}</span> <span className="text-muted">{r.works}</span>
                 </p>
               )}
@@ -372,6 +377,8 @@ export function Globe({
         The dots are rough centres of where each tradition&apos;s texts took shape, not exact places, and are shown in no order of
         importance.
       </p>
-    </section>
+    </>
   );
+
+  return <MapStage label="The globe: its regions" top={top} map={globe} panel={panel} />;
 }
