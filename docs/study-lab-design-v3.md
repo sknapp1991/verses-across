@@ -130,6 +130,43 @@ DESKTOP 1440                                                    PHONE 390
 
 Measured after: see section 8.
 
+## 4b. The landing page, v4 (my brother's second review, hub 2e7c22cb, Dec 24)
+
+His notes: no dead spaces; explain what the Study lab is; drop the Articles button; "Find your way" text ran into "..."
+and a click should highlight where it lands; the Continue picture glitched on hover, "Open and Read deeper" were
+redundant, and the three Pop culture saying links "jump rank or hierarchy"; "Try today" was awkward; the cairns and
+path belong to Study paths, not the lab; link Library Across beside Verses Across; make "Next door: Themes" better;
+"a bolder pop".
+
+- **The look: lenses.** Each tool is a lens on the texts: a round window on its painting, ringed in its group's colour
+  (Read deeper amber, Maps and time blue, Words violet, Play coral). The top's right side is the seven lenses as a
+  constellation joined by fine lines (solid inside a group, dashed between groups), each named. Group heads have a
+  small lens and a fine line in the group colour. No new art: every lens is an existing painting. The cairns, path
+  and lamp stay on Study paths only (`.lab-walk` stays in globals.css for Word journeys).
+- **The top:** "Study lab", then two plain sentences: what it is (seven tools: maps, original words, quotations,
+  courses) and who it's for (anyone; no Hebrew or Greek needed; each tool has a Start here; progress kept in this
+  browser). "Find your way" is four panels with their full notes (no ellipsis at any width). A click scrolls to the
+  group, moves focus there and lights it (`.lab-flash`: a soft fill and fine line in the group colour, on at once,
+  fading over ~1 s; instant with reduced motion). The main card sits under the constellation.
+- **Continue / Start here:** one card, one link. Hover or keyboard focus dims the picture and shows "Open". The
+  picture has its own clipped box (`.lab-clip`) and nothing scales inside it: the v3 hero scaled its painting past the
+  fade under its words, which was the glitch.
+- **No deep links:** the index links only to the seven tools, /themes, the top bar's places and the two sites. The
+  LAB_TRY examples are off the index (kept in study-lab.ts as tested deep links).
+- **Try today** is a small tag on that tool's painting in the grid (filled after hydration; nothing moves).
+- **Next door: Themes** is headed like a group and has a cloud of nine real themes where a painting would be.
+- **Footer:** Verses Across · Library Across.
+- **Measured** (scripts/preview-lab-landing.mts, hydrated headless Edge): the two top columns end together at 1280
+  and 1440 (from 1360px the words get 7/12 of the width); the grid's rows differ only by text length (20-40 px).
+  Height: 1440 desktop 2,105 -> 1,806 px; 1280 desktop 2,041 -> 1,842; phone 2,911 -> 3,204 (+293: the explanation,
+  the full notes, the phone's row of lenses and the main card's fixed height).
+- **After Fable's review:** "Most tools begin with a Start here" (Speed reader has none); the number of tools comes from
+  PUBLIC_LAB_PAGES; a second quick jump turns the first group's light off (unlightAll); the lit group lands below
+  the tab bar (scroll-mt-28); phones get the seven lenses in a short sideways row, and the main card before Find your
+  way; the main card keeps one height for every tool (15rem phone, 11.25rem from 640px; measured with
+  `--cards`); tool pictures' shadows sit outside .lab-clip's mask; the group colours live only in GROUP_COLOUR (the
+  CSS wash is tested against it). Shots: docs/study-lab-v3-shots/after/landing-v4-*.png. Checks: scripts/test-lab-landing.mts.
+
 ## 5. Per-tool redesign sketches (next rounds)
 
 Each uses ToolShell. "Rail" = SectionNav, "Panel" = the side panel (from 1280 px; under the content below that).

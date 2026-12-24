@@ -1,7 +1,7 @@
 /**
  * Articles and the Study lab link to each other (hub 21f5c6fa, src/lib/cross-links.ts):
- * - the Articles landing has the Study lab pill, the Study lab landing the Articles pill, both plain Links with the
- *   right hrefs, and the landings stay server-rendered pages;
+ * - the Articles landing has the Study lab pill (a plain Link with the right href); the Study lab landing has none since
+ *   v4 (its top bar's Articles | Study lab tabs lead there); the landings stay server-rendered pages;
  * - the end of an article: a Pop culture Bible article -> its tool, a Hebrew/Greek word study -> Word journeys,
  *   anything else -> the Study lab; the real published articles each get a line to a public lab page;
  * - the lab's top bar has "Articles" (hidden on phones);
@@ -48,7 +48,9 @@ for (const t of PUBLIC_LAB_PAGES) {
 const landing = src("src/components/articles-landing.tsx");
 const lab = src("src/components/study-lab-landing.tsx");
 ok(/crossLinksOn\(SITE_SIDE\) && <CrossLink href=\{LAB_CROSS\.href\} name=\{LAB_CROSS\.name\} line=\{LAB_CROSS\.line\} \/>/.test(landing), "Articles landing: the Study lab pill, gated on the site");
-ok(/crossLinksOn\(SITE_SIDE\) && \(\s*<div[^>]*>\s*<CrossLink href=\{ARTICLES_CROSS\.href\} name=\{ARTICLES_CROSS\.name\} line=\{ARTICLES_CROSS\.line\} \/>/.test(lab), "Study lab landing: the Articles pill, gated on the site");
+// (v4, my brother on hub 2e7c22cb: "remove 'articles: essays that read across traditions' button"; the lab top bar's
+// Articles | Study lab tabs already lead there)
+ok(!/ARTICLES_CROSS|<CrossLink/.test(lab), "Study lab landing: no Articles pill (the top bar's tabs lead there)");
 const bits = src("src/components/landing-bits.tsx");
 const crossAt = bits.indexOf("export function CrossLink");
 const crossEnd = bits.indexOf("\nexport ", crossAt + 1);

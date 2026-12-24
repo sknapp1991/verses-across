@@ -31,6 +31,8 @@ export const LAB_GROUPS: { id: string; name: string; note: string; hrefs: string
  * examples per public tool, each opening the tool on that example (no empty picker first). Every address here is
  * checked by scripts/test-lab-deep-links.mts against the tool's own data (journeys.json, STARTERS, QUOTATIONS,
  * PARALLELS, the Pop culture items, the Study paths, LAYER_VERSES), so a renamed example fails the test, not the reader.
+ * Since the v4 index (my brother, hub 2e7c22cb: "let's not have it jump rank or hierarchy") the index no longer shows
+ * them; they stay here as known-good deep links (scripts/test-word-journeys.mts uses them too).
  */
 export const LAB_TRY: Record<string, { label: string; href: string }[]> = {
   "/pop-culture-bible": [

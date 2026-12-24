@@ -455,7 +455,9 @@ ok(/get\("journey"\)/.test(read("src/components/time-and-place.tsx")), "Time and
 // (the Speed reader reads ?ch= through parseSpeedRead since Dec 23; scripts/test-speed-reader.mts checks the rule)
 ok(/get\("ch"\)/.test(read("src/components/speed-reader.tsx")) || (/parseSpeedRead\(/.test(read("src/components/speed-reader.tsx")) && /get\("ch"\)/.test(read("src/lib/speed-reader.ts"))), "Speed reader reads ?ch=");
 const landing = read("src/components/study-lab-landing.tsx");
-ok(!landing.includes("<WhatsInside") && landing.includes("<TryThis tool={tool} />"), "the index's cards: Try this instead of the repeated What's inside");
+// (v4, my brother on hub 2e7c22cb: "let's not have it jump rank or hierarchy": the index links to the tools and
+// top-level places only; LAB_TRY's examples stay checked above as known-good deep links, but aren't on the index)
+ok(!landing.includes("<WhatsInside") && !/LAB_TRY|TryThis/.test(landing), "the index's cards: no examples deep inside one tool");
 
 console.log(`${checks - fails}/${checks} checks passed`);
 if (fails) process.exit(1);
