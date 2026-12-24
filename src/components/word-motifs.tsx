@@ -2,14 +2,19 @@
 /**
  * Word journeys V2, "Across traditions" (docs/word-journeys-v2.md): one idea (mercy, peace, light…) in several
  * traditions' own words, each quoted in its own scripture, original and English, from the texts on this site
- * (public/word-journeys/motifs.json, built and checked by scripts/build-word-motifs.mts, loaded when the tab opens).
- * Each tradition's word stands on its own card in its own words; the comparison is a separate, labelled box that says
+ * (public/word-journeys/motifs.json, built and checked by scripts/build-word-motifs.mts, loaded when the page opens).
+ * Each tradition's word stands on its own in its own words; the comparison is a separate, labelled part that says
  * plainly which words are related by origin and which only share a picture. No invented etymologies.
+ *
+ * Study lab v3 (docs/study-lab-design-v3.md 5.3; my brother, hub be41a263): a section of the one page instead of a
+ * tab. The ideas are a row of chips (links, in the first HTML); the chosen idea's words stand side by side as columns
+ * across the width on a computer (3-5 a row), not stacked boxes; each word's further verses fold under "Show more".
  */
 import Link from "next/link";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
 import { readHref } from "@/lib/catalog";
-import { loadMotifs, shortStrong, type Motif, type MotifEntry } from "@/lib/word-journeys";
+import { loadMotifs, MOTIF_LIST, shortStrong, type Motif, type MotifEntry } from "@/lib/word-journeys";
+import { Reveal } from "./lab/tool-shell";
 
 /** The scripts' fonts and direction (system fonts for Devanagari, Gurmukhi and Chinese). */
 export function scriptStyle(lang: string): { dir: "rtl" | "ltr"; style?: CSSProperties } {
@@ -25,68 +30,99 @@ const KIND: Record<Motif["compare"][number]["kind"], string> = {
   translation: "Through translation",
 };
 
+/** Columns for n words: one row when it fits (up to 5), else two balanced rows (6 → 3 + 3, 7 → 4 + 3). */
+export function motifCols(n: number): string {
+  if (n <= 1) return "";
+  if (n === 2) return "sm:grid-cols-2";
+  if (n === 3) return "sm:grid-cols-2 lg:grid-cols-3";
+  if (n === 4) return "sm:grid-cols-2 lg:grid-cols-4";
+  if (n === 5) return "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5";
+  if (n === 6) return "sm:grid-cols-2 lg:grid-cols-3";
+  return "sm:grid-cols-2 lg:grid-cols-4";
+}
+
+const inPlace = (e: MouseEvent) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0);
+
+function Verse({ e, v }: { e: MotifEntry; v: MotifEntry["verses"][number] }) {
+  const os = scriptStyle(e.lang);
+  return (
+    <div className="space-y-1 border-l-2 border-accent-soft pl-3">
+      <p className="text-xs font-semibold text-faint">
+        {v.ref}
+        {(v.orig.part || v.en.part) && <span className="font-normal"> (part of the verse)</span>}
+      </p>
+      <p lang={e.lang} dir={os.dir} className={`leading-loose text-ink ${e.lang === "pi" ? "text-sm italic" : "text-lg"}`} style={os.style}>
+        {v.orig.text}
+      </p>
+      <p className="text-xs text-muted">
+        In this verse:{" "}
+        {v.forms.map((f, i) => (
+          <span key={f}>
+            {i > 0 && ", "}
+            <span lang={e.lang} dir={os.dir} className={`text-ink ${e.lang === "pi" ? "italic" : "text-sm"}`} style={os.style}>
+              {f}
+            </span>
+          </span>
+        ))}
+      </p>
+      <p className="font-serif text-sm leading-relaxed text-ink">
+        {v.en.text} <span className="text-xs text-faint">({v.en.abbr})</span>
+      </p>
+      <Link href={readHref({ work: v.work, book: v.book, chapter: v.ch }, [v.orig.version, v.en.version], v.v)} className="inline-flex min-h-11 items-center text-xs text-accent hover:underline">
+        Read it in context →
+      </Link>
+    </div>
+  );
+}
+
 function Entry({ e, onFollow }: { e: MotifEntry; onFollow: (base: string) => void }) {
   const s = scriptStyle(e.lang);
+  const [first, ...rest] = e.verses;
   return (
-    <li className="space-y-3 rounded-2xl border border-line bg-panel p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-semibold uppercase tracking-wide text-accent">{e.trad}</p>
-        <Link href={`/articles/${e.article}`} className="min-h-8 text-xs text-muted hover:text-accent hover:underline">
+    <li className="w-[85%] min-w-0 shrink-0 snap-start space-y-3 border-l border-line pl-5 sm:w-auto sm:shrink">
+      <div className="flex flex-wrap items-center justify-between gap-x-2">
+        <p className="text-xs font-semibold uppercase tracking-wide text-accent-text">{e.trad}</p>
+        <Link href={`/articles/${e.article}`} className="inline-flex min-h-11 items-center text-xs text-muted hover:text-accent hover:underline">
           About this tradition →
         </Link>
       </div>
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span lang={e.lang} dir={s.dir} className="text-3xl text-ink" style={s.style}>
-          {e.word}
-        </span>
-        {e.translit !== e.word && <span className="text-lg italic text-ink">{e.translit}</span>}
+      <div>
+        <p className="font-serif text-lg text-ink">
+          <span className="sr-only">Meaning: </span>
+          {e.gloss}
+        </p>
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span lang={e.lang} dir={s.dir} className="text-3xl text-ink" style={s.style}>
+            {e.word}
+          </span>
+          {e.translit !== e.word && <span className="text-lg italic text-ink">{e.translit}</span>}
+        </div>
       </div>
-      <p className="text-sm text-ink">
-        <span className="text-muted">Meaning: </span>
-        {e.gloss}
-      </p>
       <p className="text-sm text-muted">{e.own}</p>
-      <ul className="space-y-3">
-        {e.verses.map((v) => {
-          const os = scriptStyle(e.lang);
-          return (
-            <li key={v.ref} className="space-y-1 border-l-2 border-accent-soft pl-3">
-              <p className="text-xs font-semibold text-faint">
-                {v.ref}
-                {(v.orig.part || v.en.part) && <span className="font-normal"> (part of the verse)</span>}
-              </p>
-              <p lang={e.lang} dir={os.dir} className={`leading-loose text-ink ${e.lang === "pi" ? "text-sm italic" : "text-lg"}`} style={os.style}>
-                {v.orig.text}
-              </p>
-              <p className="text-xs text-muted">
-                In this verse:{" "}
-                {v.forms.map((f, i) => (
-                  <span key={f}>
-                    {i > 0 && ", "}
-                    <span lang={e.lang} dir={os.dir} className={`text-ink ${e.lang === "pi" ? "italic" : "text-sm"}`} style={os.style}>
-                      {f}
-                    </span>
-                  </span>
-                ))}
-              </p>
-              <p className="font-serif text-sm leading-relaxed text-ink">
-                {v.en.text} <span className="text-xs text-faint">({v.en.abbr})</span>
-              </p>
-              <Link href={readHref({ work: v.work, book: v.book, chapter: v.ch }, [v.orig.version, v.en.version], v.v)} className="inline-block min-h-8 text-xs text-accent hover:underline">
-                Read it in context →
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      {first && <Verse e={e} v={first} />}
+      {rest.length > 0 && (
+        <Reveal more={`${rest.length} more verse${rest.length === 1 ? "" : "s"}`} less="Fewer verses">
+          <div className="space-y-3">
+            {rest.map((v) => (
+              <Verse key={v.ref} e={e} v={v} />
+            ))}
+          </div>
+        </Reveal>
+      )}
       {e.strong && (
-        <button
-          type="button"
-          onClick={() => onFollow(e.strong!)}
-          className="min-h-10 w-full rounded-lg border border-accent px-3 text-sm font-medium text-accent hover:bg-accent-soft sm:w-auto"
+        <Link
+          href={`/word-journeys?w=${shortStrong(e.strong)}`}
+          prefetch={false}
+          scroll={false}
+          onClick={(ev) => {
+            if (!inPlace(ev)) return;
+            ev.preventDefault();
+            onFollow(e.strong!);
+          }}
+          className="inline-flex min-h-11 items-center rounded-full border border-accent px-4 text-sm font-medium text-accent outline-none hover:bg-accent-soft focus-visible:ring-2 focus-visible:ring-accent"
         >
           Follow {e.translit} through all {(e.count ?? 0).toLocaleString()} verses →
-        </button>
+        </Link>
       )}
     </li>
   );
@@ -94,27 +130,32 @@ function Entry({ e, onFollow }: { e: MotifEntry; onFollow: (base: string) => voi
 
 export function MotifView({ m, onFollow }: { m: Motif; onFollow: (base: string) => void }) {
   return (
-    <div className="space-y-4">
+    <div className="space-y-8">
       <header className="space-y-1">
-        <h2 className="font-serif text-2xl font-semibold text-ink">{m.title}</h2>
+        <h3 className="font-serif text-2xl font-semibold text-ink">{m.title}</h3>
         <p className="text-muted">{m.line}</p>
+        <p className="max-w-3xl pt-1 text-sm text-faint">
+          Each word below is quoted in its own scripture and language. Words with a similar meaning are not the same idea: each tradition understands
+          its word in its own way, so read each one on its own first. The notes at the end say which words are related by origin and which only share
+          a picture.
+        </p>
       </header>
-      <p className="rounded-xl border border-line bg-raised p-3 text-sm text-muted">
-        Each word below is quoted in its own scripture and language. Words with a similar meaning are not the same idea: each tradition understands
-        its word in its own way, so read each card on its own first. The box at the end says which words are related by origin and which only share
-        a picture.
+      {/* a phone: the words side by side as a row to swipe (one idea stays about one screen tall); wider: columns */}
+      <p className="text-xs text-faint sm:hidden">
+        {m.entries.length} traditions: swipe sideways for each <span aria-hidden>→</span>
       </p>
-      <ul className="space-y-3">
+      <ul className={`-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:gap-x-6 sm:gap-y-10 sm:overflow-visible sm:px-0 sm:pb-0 ${motifCols(m.entries.length)}`}>
         {m.entries.map((e) => (
           <Entry key={`${e.trad}-${e.translit}`} e={e} onFollow={onFollow} />
         ))}
       </ul>
-      <section className="space-y-3 rounded-2xl border border-line bg-panel p-4">
-        <h3 className="font-serif text-lg font-semibold text-ink">Comparing them, carefully</h3>
-        <ul className="space-y-2">
+      <section aria-label="Comparing them, carefully">
+        <Reveal more="Comparing them, carefully: which words are related, and which only share a picture" less="Hide the comparison">
+        <div className="space-y-3">
+        <ul className="grid gap-x-8 gap-y-2 lg:grid-cols-2">
           {m.compare.map((c, i) => (
             <li key={i} className="text-sm text-ink">
-              <span className={`mr-2 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ${c.kind === "related" ? "bg-accent-soft text-accent" : "border border-line text-muted"}`}>
+              <span className={`mr-2 inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold ${c.kind === "related" ? "bg-accent-soft text-accent-text" : "border border-line text-muted"}`}>
                 {KIND[c.kind]}
               </span>
               {c.text}
@@ -124,7 +165,7 @@ export function MotifView({ m, onFollow }: { m: Motif; onFollow: (base: string) 
         {m.lxx.map((l) => {
           const e = m.entries.find((x) => x.strong === l.strong);
           return (
-            <p key={l.strong} className="text-sm text-ink">
+            <p key={l.strong} className="max-w-4xl text-sm text-ink">
               <span className="mr-2 inline-block rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-muted">Counted in our texts</span>
               In {l.hit.toLocaleString()} of the {l.of.toLocaleString()} {e?.translit ?? shortStrong(l.strong)} verses
               {l.sense ? <> (in the sense &ldquo;{l.sense}&rdquo;)</> : null} we could line up with the Greek Septuagint on this site (of {l.total.toLocaleString()}
@@ -138,13 +179,15 @@ export function MotifView({ m, onFollow }: { m: Motif; onFollow: (base: string) 
             </p>
           );
         })}
+        </div>
+        </Reveal>
       </section>
     </div>
   );
 }
 
-/** The "Across traditions" tab: the sets as cards, then the one opened. */
-export function WordMotifs({ open, onOpen, onFollow }: { open: string | null; onOpen: (id: string | null) => void; onFollow: (base: string) => void }) {
+/** "Across traditions": the ideas as chips (links), then the chosen one's words as columns. */
+export function WordMotifs({ open, onOpen, onFollow }: { open: string; onOpen: (id: string) => void; onFollow: (base: string) => void }) {
   const [data, setData] = useState<{ motifs: Motif[]; credits: string[] } | null | undefined>(undefined);
   const [retry, setRetry] = useState(0);
   useEffect(() => {
@@ -155,94 +198,88 @@ export function WordMotifs({ open, onOpen, onFollow }: { open: string | null; on
     };
   }, [retry]);
 
-  if (data === undefined)
-    return (
-      <p role="status" className="animate-pulse text-muted">
-        Loading the words…
-      </p>
-    );
-  if (data === null)
-    return (
-      <p className="rounded-2xl border border-line bg-panel p-4 text-muted">
-        Couldn&rsquo;t load the words. Check the connection and{" "}
-        <button type="button" onClick={() => setRetry(retry + 1)} className="text-accent underline">
-          try again
-        </button>
-        .
-      </p>
-    );
-  const m = open ? data.motifs.find((x) => x.id === open) : undefined;
+  const list = data ? data.motifs.map((x) => ({ id: x.id, title: x.title })) : MOTIF_LIST;
+  const m = data ? (data.motifs.find((x) => x.id === open) ?? data.motifs[0]) : undefined;
   return (
-    <div className="space-y-5">
-      {m ? (
-        <>
-          <button type="button" onClick={() => onOpen(null)} className="min-h-9 text-sm text-accent hover:underline">
-            ← All ideas
-          </button>
-          <MotifView m={m} onFollow={onFollow} />
-          <nav aria-label="Other ideas" className="flex flex-wrap gap-2">
-            {data.motifs
-              .filter((x) => x.id !== m.id)
-              .map((x) => (
-                <button key={x.id} type="button" onClick={() => onOpen(x.id)} className="min-h-9 rounded-full border border-line px-3 text-sm text-ink hover:bg-raised">
-                  {x.title}
-                </button>
-              ))}
-          </nav>
-        </>
-      ) : (
-        <>
-          <p className="text-muted">
-            One idea in several traditions&rsquo; own words: the word in its own language, what it means, and where it stands in that scripture. Pick an
-            idea.
-          </p>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {data.motifs.map((x) => (
-              <li key={x.id}>
-                <button
-                  type="button"
-                  onClick={() => onOpen(x.id)}
-                  className="flex h-full min-h-24 w-full flex-col gap-1 rounded-2xl border border-line bg-panel p-4 text-left hover:border-accent"
-                >
-                  <span className="font-serif text-lg font-semibold text-ink">{x.title}</span>
-                  <span className="text-sm text-muted">{x.line}</span>
-                  <span className="mt-auto pt-1 text-xs italic text-faint">{x.entries.map((e) => e.translit).join(" · ")}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      <footer className="space-y-1 text-xs text-faint">
-        <p>
-          The meanings and notes on these cards are short summaries written with AI help. The verses are quoted exactly from the texts on this site (a
-          few marked as part of a verse; the Pali Dhammapada&rsquo;s story titles left out). A script checks each quote: for Hebrew and Greek, that the
-          King James Version&rsquo;s Strong&rsquo;s tags mark the word in that verse; for the other languages, that the verse contains the letters of
-          the forms shown under &ldquo;In this verse&rdquo;. It doesn&rsquo;t check grammar or meaning.
-        </p>
-        <p>
-          Texts:{" "}
-          {data.credits.map((c, i) => {
-            const at = c.indexOf("tanzil.net");
+    <div className="space-y-8">
+      <nav aria-label="Ideas">
+        <ul className="flex flex-wrap gap-2">
+          {list.map((x) => {
+            const on = (m?.id ?? open) === x.id;
             return (
-              <span key={c}>
-                {i > 0 && " · "}
-                {at < 0 ? (
-                  c
-                ) : (
-                  <>
-                    {c.slice(0, at)}
-                    <a href="https://tanzil.net" target="_blank" rel="noopener" className="underline">
-                      tanzil.net
-                    </a>
-                    {c.slice(at + "tanzil.net".length)}
-                  </>
-                )}
-              </span>
+              <li key={x.id}>
+                <Link
+                  href={`/word-journeys?m=${x.id}`}
+                  prefetch={false}
+                  scroll={false}
+                  aria-current={on ? "true" : undefined}
+                  onClick={(e) => {
+                    if (!inPlace(e)) return;
+                    e.preventDefault();
+                    onOpen(x.id);
+                  }}
+                  className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${on ? "border-accent bg-accent text-accent-ink" : "border-line text-ink hover:border-accent hover:bg-panel"}`}
+                >
+                  {x.title}
+                </Link>
+              </li>
             );
           })}
+        </ul>
+      </nav>
+      {data === undefined ? (
+        <p role="status" className="animate-pulse text-muted">
+          Loading the words…
         </p>
-      </footer>
+      ) : data === null ? (
+        <p className="text-muted">
+          Couldn&rsquo;t load the words. Check the connection and{" "}
+          <button type="button" onClick={() => setRetry(retry + 1)} className="text-accent underline">
+            try again
+          </button>
+          .
+        </p>
+      ) : m ? (
+        <MotifView key={m.id} m={m} onFollow={onFollow} />
+      ) : null}
+      {data && (
+        <footer className="text-xs text-faint">
+          <p>The meanings and notes are short summaries written with AI help; the verses are quoted exactly from the texts on this site.</p>
+          <details>
+            <summary className="min-h-11 cursor-pointer py-3 text-sm text-accent">How the quotes are checked, and the texts</summary>
+            <div className="space-y-1 pb-2">
+          <p>
+            The meanings and notes on these cards are short summaries written with AI help. The verses are quoted exactly from the texts on this site (a
+            few marked as part of a verse; the Pali Dhammapada&rsquo;s story titles left out). A script checks each quote: for Hebrew and Greek, that the
+            King James Version&rsquo;s Strong&rsquo;s tags mark the word in that verse; for the other languages, that the verse contains the letters of
+            the forms shown under &ldquo;In this verse&rdquo;. It doesn&rsquo;t check grammar or meaning.
+          </p>
+          <p>
+            Texts:{" "}
+            {data.credits.map((c, i) => {
+              const at = c.indexOf("tanzil.net");
+              return (
+                <span key={c}>
+                  {i > 0 && " · "}
+                  {at < 0 ? (
+                    c
+                  ) : (
+                    <>
+                      {c.slice(0, at)}
+                      <a href="https://tanzil.net" target="_blank" rel="noopener" className="underline">
+                        tanzil.net
+                      </a>
+                      {c.slice(at + "tanzil.net".length)}
+                    </>
+                  )}
+                </span>
+              );
+            })}
+          </p>
+            </div>
+          </details>
+        </footer>
+      )}
     </div>
   );
 }

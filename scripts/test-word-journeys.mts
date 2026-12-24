@@ -18,7 +18,9 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { hasJourney } from "../src/lib/journey-words";
-import { DIVINE_NAME, MOTIF_OF, OT_BOOKS, STARTERS, THEMES, derivParts, type Motif } from "../src/lib/word-journeys";
+import { DEFAULT_WORD, DIVINE_NAME, MOTIF_LIST, MOTIF_OF, NT_BOOKS, OT_BOOKS, STARTERS, THEMES, counterpartOf, derivParts, readJourneyAddress, writeJourneyAddress, type Motif } from "../src/lib/word-journeys";
+import { beadRadius, threadCell, threadPath, threadShape } from "../src/lib/word-thread";
+import { journeyHref } from "../src/lib/journey-words";
 import { bare, formsIn, stemHit, withoutHeading } from "../src/lib/word-motif-check";
 import { findBook, readHref } from "../src/lib/catalog";
 import { LAB_TRY } from "../src/lib/study-lab";
@@ -191,13 +193,26 @@ for (const x of LAB_TRY["/word-journeys"] ?? []) {
 /* ---------- the divine name: no "Say it" respelling ---------- */
 for (const n of ["H3068", "H3069", "H3050"]) ok(!!DIVINE_NAME[n], `${n}: the divine name gets a note instead of a respelling`);
 ok(/Adonai/.test(DIVINE_NAME.H3068 ?? ""), "H3068: traditionally read aloud as Adonai");
+{
+  const { DIVINE_SHOWN, shownTranslit } = await import("../src/lib/word-journeys");
+  ok(Object.keys(DIVINE_SHOWN).sort().join() === Object.keys(DIVINE_NAME).sort().join(), "every divine-name number has its shown spelling");
+  ok(shownTranslit("H3068", "yehovah") === "YHWH" && DIVINE_SHOWN.H3068 === STARTERS.find((x) => x.id === "H3068")?.name && shownTranslit("H2617", "chesed") === "chesed", "the divine name shows as YHWH (the starting word's name), never the lexicon's yehovah; other words keep theirs");
+  const p = read("src/components/word-journeys.tsx");
+  ok(/translit: shownTranslit\(base, head\.lex\?\.\[1\] \?\? ""\)/.test(p), "the card, the heading, \"More about…\" and Ask AI use the shown spelling");
+  ok(/shownTranslit\(f\.base, f\.translit\)/.test(p) && /shownTranslit\(num, translit\)/.test(p) && (p.match(/shownTranslit\(base, w\[1\]\)/g) ?? []).length === 2, "search results, the word family and a verse's word by word use the shown spelling");
+  ok(/\(DIVINE_NAME\[base\] \? t\[0\] : t\[0\]\.toLowerCase\(\)\)/.test(p) && /\(DIVINE_NAME\[base\] \? t\[0\] : t\[0\]\.toLowerCase\(\)\)/.test(read("scripts/build-word-journeys-kjv.mts")), "the KJV count keeps the divine name's capitals, on the page and in the build");
+}
+ok(!/Genesis to Malachi"|Matthew to Revelation"/.test(read("src/components/word-journeys.tsx").replace(/\? "A Hebrew word lives[^\n]*/, "")) && /from \$\{bookName\(places\[0\]\.book\)\} to \$\{bookName\(places\[places\.length - 1\]\.book\)\}/.test(read("src/components/word-journeys.tsx")), "the heading names the real first and last books");
+ok(/<span dir="ltr" className="[^"]*whitespace-nowrap[^"]*overflow-x-auto|<span dir="ltr" className="[^"]*overflow-x-auto[^"]*whitespace-nowrap/.test(read("src/components/word-journeys.tsx")) && /<bdi lang=/.test(read("src/components/word-journeys.tsx")), "the letter-value sum: one line, left to right, each letter isolated");
+ok(/aria-disabled=\{k \? undefined : true\}/.test(read("src/components/word-journeys.tsx")) && !/disabled=\{!k\}/.test(read("src/components/word-journeys.tsx")), "empty beads are reachable (aria-disabled), saying \"not in this book\"");
 
 /* ---------- the page ---------- */
-const files = ["src/components/word-journeys.tsx", "src/components/word-motifs.tsx", "src/lib/word-journeys.ts"];
+const files = ["src/components/word-journeys.tsx", "src/components/word-motifs.tsx", "src/lib/word-journeys.ts", "src/lib/word-thread.ts"];
 for (const f of files) {
   const code = read(f).replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
   ok(!/\(\?<[=!]/.test(code), `${f}: no lookbehind (Safari 15.6)`);
-  ok(!/\.at\(/.test(code) && !/structuredClone/.test(code) && !/:has\(/.test(code), `${f}: no .at(), structuredClone or :has() (Safari 15.6)`);
+  ok(!/\.at\(/.test(code) && !/structuredClone/.test(code) && !/:has\(/.test(code) && !/findLast/.test(code), `${f}: no .at(), structuredClone, findLast or :has() (Safari 15.6)`);
+  ok(!/\b(bg|text|border|ring|from|to|via|fill|stroke)-[a-z]+(-\d+)?\/\d+/.test(code), `${f}: no Tailwind /NN colour opacity (color-mix, Safari 15.6)`);
   ok(!/private-lab|\[lab\]/.test(code), `${f}: nothing from the private lab`);
 }
 const page = read("src/components/word-journeys.tsx");
@@ -206,14 +221,131 @@ ok(/written with AI help/.test(motifsView), "Across traditions: the AI-written n
 ok(/It doesn&rsquo;t check grammar or meaning/.test(motifsView) && /In this verse/.test(motifsView), "Across traditions: the footer says exactly what the check covers");
 ok(/href="https:\/\/tanzil\.net"/.test(motifsView), "Across traditions: Tanzil is credited with a link");
 ok(/doesn&rsquo;t show that one\s+translates the other/.test(motifsView), "Septuagint count: same verse, not a translation claim");
-ok(/id !== "wj-family" \|\| /.test(page), "the Family jump only when there is a family");
+ok(/hasFamily && \(/.test(page) && /const hasFamily = !!dict\?\.deriv\?\.trim\(\) \|\| !!kids\?\.length/.test(page), "Word family shows only when there is a family");
 ok(/Not related by origin/.test(motifsView) && /Related by origin/.test(motifsView), "Across traditions: comparisons say related or not");
 ok(/A rough count/.test(motifsView), "Across traditions: the Septuagint count says how it was made");
 ok(/\{v\.orig\.text\}/.test(motifsView), "Across traditions: the original verse is shown as it is (Tanzil: verbatim)");
 ok(/className=\{`\$\{ADV\} text-sm text-muted`\}/.test(page), "gematria is Advanced only (Simple stays uncluttered)");
 ok(/Strong&rsquo;s dictionary \(1890\)/.test(page) && /Modern dictionaries sometimes/.test(page), "Word family: says where the derivations come from");
-ok(/get\("m"\)/.test(page) && /view=across/.test(page), "the page opens ?m= and ?view=across");
+ok(/readJourneyAddress\(window\.location\.search\)/.test(page) && /get\("m"\)/.test(read("src/lib/word-journeys.ts")) && /"view"\) === "across"/.test(read("src/lib/word-journeys.ts")), "the page opens ?w=, ?m= and ?view=across (lib readJourneyAddress)");
 ok(/loadMotifs\(\)/.test(motifsView) && !/from "\.\.\/\.\.\/public/.test(motifsView), "the sets load when the tab opens (not bundled)");
+
+/* ---------- Study lab v3 (docs/study-lab-design-v3.md 5.3, hub be41a263) ---------- */
+// it opens on chesed, not an empty picker; the opening word doesn't earn a badge by itself
+ok(DEFAULT_WORD === "H2617" && STARTERS.some((x) => x.id === DEFAULT_WORD && x.hint === "loyal love"), "opens on chesed (loyal love), a starting word");
+ok(/useState\(DEFAULT_WORD\)/.test(page), "the page's first word is DEFAULT_WORD");
+ok(/if \(chosen\) noteLab\("journeys", base\)/.test(page), "badges: only a word someone chose counts, not the opening one");
+ok(/label: "Follow chesed \(loyal love\)"/.test(page) && /label: "Pick your own word"/.test(page) && /label: "Ideas across traditions"/.test(page), "Start here: (1) Follow chesed (2) Pick your own word (3) Ideas across traditions");
+ok(/<ToolShell[\s\S]*inside[\s\S]*asideWideOnly/.test(page) && /<ItemBrowser/.test(page) && /pageAll/.test(page), "on ToolShell (inside LabPage, panel from 1280px) with the verses in ItemBrowser pages");
+for (const id of ["wj-journey", "wj-verses", "wj-pick"]) ok(page.includes(`{ id: "${id}"`) && page.includes(`id="${id}"`), `section ${id} in the rail`);
+ok(/\["word", "One word", "\/word-journeys"\]/.test(page) && /\["across", "Across traditions", "\/word-journeys\?view=across"\]/.test(page) && /mode === "across" \?/.test(page), "two views of one page: One word | Across traditions, each a real link (?view=across)");
+ok(/label: "Ideas across traditions"[^}]*onClick: \(\) => showAcross\(\)/.test(page), "Start step 3 switches to Across traditions");
+ok(/<details>[\s\S]{0,400}Sources, credits and every starting word/.test(page), "the sources and credits fold into one line (still in the first HTML)");
+ok(/pageSize=\{size\}/.test(page) && /const PHONE_PAGE = 10;/.test(page), "phones: 10 verses a page");
+ok(/written with AI help;/.test(motifsView.replace(/<details>[\s\S]*?<\/details>/g, "")), "Across traditions: the AI label stays visible outside the fold");
+ok(/<span>\{s\.hint\}<\/span>[\s\S]{0,200}\{s\.name\}/.test(page), "word chips put the English first (loyal love · chesed)");
+ok(/href=\{hrefOf\(s\.id\)\}/.test(page) && /href=\{`\/word-journeys\?m=\$\{m\.id\}`\}/.test(page) && /<details>/.test(page), "crawlable: every starting word and idea is a real link (chips and the folded list)");
+ok(/href=\{`\/word-journeys\?m=\$\{x\.id\}`\}/.test(motifsView), "crawlable: the idea chips are links");
+// the licence and credit lines, and the divine name, exactly as reviewed
+{
+  // STEP's terms: credit "STEP Bible" linked to STEPBible.org, the licence, and say what was changed (Fable, Dec 24)
+  const flat = page.replace(/\s+/g, " ");
+  const step = (flat.match(/<a href="https:\/\/www\.STEPBible\.org"[^>]*> STEP Bible <\/a>/g) ?? []).length;
+  const cc = (flat.match(/<a href="https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/"[^>]*> CC BY 4\.0 <\/a>/g) ?? []).length;
+  ok(step === 2 && cc === 2, `STEP credit: "STEP Bible" linked to STEPBible.org and "CC BY 4.0" to the licence, in the visible line and the folded text (${step}, ${cc})`);
+  ok(flat.includes('href="https://github.com/STEPBible/STEPBible-Data"') && flat.includes("Tyndale House, Cambridge"), "STEP credit: the GitHub data link stays");
+  ok(flat.includes(". Hebrew: the Leningrad Codex. Greek: the Textus Receptus words as tagged by STEP. Verse numbers follow the KJV. Changes: STEP&rsquo;s tagged texts and lexicons are reshaped here into per-word files, verse counts and a KJV tally, and their glosses are shortened."), "STEP credit (folded): the editions and the changes made");
+  ok(flat.includes(", reshaped here into per-word files, counts and a KJV tally · KJV and Strong&rsquo;s: public domain"), "STEP credit (visible line): the changes made");
+}
+ok(page.includes("King James Version and its Strong&rsquo;s word tags (eBible.org): public domain.") && page.includes('href="https://github.com/openscriptures/strongs"'), "the KJV and Strong's credit is unchanged");
+ok(/\{DIVINE_NAME\[base\] \? \(\s*<p className="text-sm text-muted">\{DIVINE_NAME\[base\]\}<\/p>\s*\) : \(\s*dict\?\.pron &&/.test(page), "the divine name: its note instead of a \"Say it\" respelling");
+// the thread's geometry: 44px beads on a phone, few rows on a computer, a path inside its box, rounded numbers
+for (const [n, width] of [[39, 358], [27, 358], [39, 768], [27, 768], [39, 1100], [1, 358], [39, 0]] as const) {
+  const { cols, rows } = threadShape(n, width);
+  ok(cols * rows >= n && cols * (rows - 1) < n, `thread ${n} beads at ${width}px: ${rows} rows of ${cols} hold them all`);
+  if (width >= 358 && n > 4) ok(width / cols >= 44, `thread ${n} at ${width}px: beads ${Math.round(width / cols)}px wide (44px targets)`);
+  const seen = new Set<string>();
+  for (let i = 0; i < n; i++) {
+    const c = threadCell(i, cols);
+    seen.add(`${c.row},${c.col}`);
+    if (i > 0 && c.row === threadCell(i - 1, cols).row) ok(Math.abs(c.col - threadCell(i - 1, cols).col) === 1, `thread: bead ${i} is next to bead ${i - 1}`);
+    if (i > 0 && c.row !== threadCell(i - 1, cols).row) ok(c.col === threadCell(i - 1, cols).col && c.row === threadCell(i - 1, cols).row + 1, `thread: row ${c.row} starts under where row ${c.row - 1} ends (a turn)`);
+  }
+  ok(seen.size === n, `thread ${n}: every bead has its own place`);
+  const d = threadPath(n, cols);
+  const nums = (d.match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
+  const xs = nums.filter((_, i) => i % 2 === 0);
+  ok(/^M/.test(d) && (d.match(/C/g) ?? []).length === rows - 1, `thread ${n} at ${width}px: one move and a turn between rows`);
+  ok(xs.every((x) => x >= -0.5 && x <= cols + 0.5) && nums.every((x) => Number.isFinite(x) && Math.abs(Math.round(x * 100) - x * 100) < 1e-6), `thread ${n} at ${width}px: x inside -0.5..${cols + 0.5}, numbers rounded`);
+}
+ok(threadShape(39, 768).rows <= 3 && threadShape(27, 768).rows <= 2, "thread: a computer shows the Old Testament in 3 rows or fewer, the New in 2");
+ok(beadRadius(0, 100, 4, 17) === 0 && beadRadius(100, 100, 4, 17) === 17 && beadRadius(1, 100, 4, 17) >= 4 && beadRadius(25, 100, 4, 17) < beadRadius(50, 100, 4, 17), "beads: none is 0, the most is the largest, bigger with more");
+ok(beadRadius(7, 9, 4, 17) * 2 === Math.round(beadRadius(7, 9, 4, 17) * 2), "beads: radius rounded to half a pixel (no hydration drift)");
+ok(OT_BOOKS.length === 39 && NT_BOOKS.length === 27, "the thread's books: 39 + 27 = 66");
+ok(counterpartOf("H2617") === "G1656" && counterpartOf("G0026") === "H0160" && counterpartOf("H0430") === null, "the other testament's word: chesed → eleos, agapē → ahavah, none for elohim");
+// across traditions: the ideas in the first HTML match the file; 3-5 columns side by side
+ok(MOTIF_LIST.map((m) => m.id).join() === built.motifs.map((m) => m.id).join() && MOTIF_LIST.every((m) => built.motifs.some((x) => x.id === m.id && x.title === m.title)), "MOTIF_LIST: every idea in motifs.json, same order and titles");
+{
+  const { motifCols } = await import("../src/components/word-motifs");
+  for (const m of built.motifs) {
+    const c = motifCols(m.entries.length);
+    const most = Math.max(...(c.match(/(?:lg|xl):grid-cols-(\d)/g) ?? ["x-1"]).map((x) => Number(x.slice(-1))));
+    ok(most >= 3 && most <= 5, `${m.id}: ${m.entries.length} words in ${most} columns on a computer`);
+  }
+}
+// the deep links: every address the site writes still opens its word or idea
+for (const [q, want] of [
+  ["?w=H2617", { word: "H2617", motif: null, across: false }],
+  ["?w=h2617a", { word: "H2617", motif: null, across: false }],
+  ["?w=G26", { word: "G0026", motif: null, across: false }],
+  ["?w=H430", { word: "H0430", motif: null, across: false }],
+  ["?m=mercy", { word: null, motif: "mercy", across: true }],
+  ["?view=across", { word: null, motif: null, across: true }],
+  ["?m=%3Cscript%3E", { word: null, motif: null, across: false }],
+  ["?w=nonsense", { word: null, motif: null, across: false }],
+  ["", { word: null, motif: null, across: false }],
+] as const) {
+  const a = readJourneyAddress(q);
+  ok(a.word === want.word && a.motif === want.motif && a.across === want.across, `address "${q}" → ${JSON.stringify(want)} (got ${JSON.stringify({ word: a.word, motif: a.motif, across: a.across })})`);
+}
+{
+  const a = readJourneyAddress("?w=H2617&g=psa&p=3");
+  ok(a.group === "psa" && a.page === 3, "address: ?g=psa&p=3 is the verse list's book and page");
+  const b = readJourneyAddress("?g=../x&p=-2");
+  ok(b.group === null && b.page === 1, "address: a bad book or page falls back");
+}
+for (const s of STARTERS) ok(readJourneyAddress(new URL(journeyHref(s.id), "https://x").search).word === s.id, `journeyHref(${s.id}) (the Interlinear's and the drawer's link) opens ${s.name}`);
+for (const tag of ["H2617A", "H3068", "G0026", "H0430G", "G5547"]) ok(readJourneyAddress(new URL(journeyHref(tag), "https://x").search).word === tag.slice(0, 5), `journeyHref(${tag}) opens ${tag.slice(0, 5)}`);
+for (const x of LAB_TRY["/word-journeys"] ?? []) {
+  const a = readJourneyAddress(new URL(x.href, "https://x").search);
+  ok(!!a.word || (!!a.motif && MOTIF_LIST.some((m) => m.id === a.motif)), `Try this: "${x.label}" reads as a word or a known idea`);
+}
+ok(writeJourneyAddress("?view=across&utm=x#top", { word: "H2617", motif: null, group: "all", page: 1 }) === "?utm=x&w=H2617#top", "write: drops ?view=, keeps others and the hash, short form, no g=all or p=1");
+ok(writeJourneyAddress("?w=H7965&m=peace", { word: "G0026", motif: "love", group: "jhn", page: 2, across: true }) === "?w=G26&m=love&g=jhn&p=2", "write: the word, the idea and the list place");
+ok(writeJourneyAddress("?m=peace", { word: null, motif: "peace", group: "all", page: 1, across: false }) === "", "write: back in One word, no ?m=");
+ok(writeJourneyAddress("", { word: null, motif: null, across: true }) === "?view=across", "write: the Across view without a chosen idea is ?view=across");
+ok(writeJourneyAddress("", { word: null, motif: null, group: "all", page: 1 }) === "", "write: the opening state is the bare address");
+for (const t of ["?w=H2617", "?m=mercy", "?w=G26&g=jhn&p=2"]) {
+  const a = readJourneyAddress(t);
+  ok(writeJourneyAddress("", { word: a.word, motif: a.motif, group: a.group, page: a.page, across: a.across }) === t, `round trip ${t}`);
+}
+ok(writeJourneyAddress("", { ...readJourneyAddress("?view=across"), across: readJourneyAddress("?view=across").across }) === "?view=across", "round trip ?view=across");
+// the KJV's renderings, counted ahead of time (scripts/build-word-journeys-kjv.mts)
+{
+  const { KJV_TOP } = await import("../src/lib/word-journeys-kjv");
+  const src = read("src/lib/word-journeys-kjv.ts");
+  ok(Buffer.byteLength(src) < 20000, `word-journeys-kjv.ts is small (${Buffer.byteLength(src)} bytes)`);
+  for (const st of STARTERS) {
+    const e = KJV_TOP[st.id];
+    ok(!!e && e[0] > 0 && e[1] >= 0 && e[1] <= e[0] && /^[^|]+ \d+(\|[^|]+ \d+)*(\|\+\d+)?$/.test(e[2]), `KJV renderings for ${st.name} (${st.id})`);
+    if (e && haveConc) ok(e[0] === placesOf(st.id).length, `KJV renderings for ${st.name}: over all ${e[0]} verses (the concordance's)`);
+  }
+  ok(/^mercy 136\|kindness 37\|lovingkindness 26/.test(KJV_TOP.H2617?.[2] ?? ""), "chesed in the KJV: mercy, kindness, lovingkindness first");
+  ok(/^LORD \d+\|LORD’s \d+\|GOD \d+/.test(KJV_TOP.H3068?.[2] ?? ""), "the divine name in the KJV keeps its capitals (LORD, GOD), not lowercased");
+  ok(/kjvTop=\{off\.length === 0 \? KJV_TOP\[base\] : undefined\}/.test(page), "the card shows them only with every entry on (they count all entries)");
+  ok(/build-word-journeys-kjv\.mts/.test(read("scripts/build-journey-words.mts")), "built with the journey words (same concordance input)");
+}
 
 console.log(`${checks - fails}/${checks} word journey checks passed`);
 if (fails) process.exit(1);
+process.exit(0); // the imported modules leave a channel open (lib/study.ts BroadcastChannel)

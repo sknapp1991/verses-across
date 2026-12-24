@@ -2,13 +2,15 @@
  * Which Strong's numbers have a Word journey (docs/recs-study-lab-dec23.md #2): the reader's Interlinear shows "Follow
  * this word" only for a word whose journey has places, without downloading a concordance shard (up to 265 KB) per
  * tapped word. Reads the concordance (scripts/build-concordance.mts → .cache-interlinear/conc) and writes one bit per
- * number, Hebrew and Greek, as base64 in src/lib/journey-words-data.ts (~2.5 KB). Re-run after the concordance is
+ * number, Hebrew and Greek, as base64 in src/lib/journey-words-data.ts (~2.5 KB), then runs build-word-journeys-kjv.mts
+ * (the starting words' KJV renderings, src/lib/word-journeys-kjv.ts, ~5 KB). Re-run after the concordance is
  * rebuilt:
  *
  *   npx tsx scripts/build-journey-words.mts
  */
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const DIR = path.join(ROOT, ".cache-interlinear", "conc");
@@ -37,3 +39,6 @@ writeFileSync(
     `export const JOURNEY_COUNTS = { H: ${have.H.size}, G: ${have.G.size} };\n`,
 );
 console.log(`journey words: ${have.H.size} Hebrew, ${have.G.size} Greek → ${path.relative(ROOT, OUT)}`);
+// the starting words' KJV renderings for the word card (same input; Study lab v3, hub be41a263)
+// (run as its own process with the same loader: the KJV tags it reads are large, and it stays runnable alone)
+execFileSync(process.execPath, [...process.execArgv, path.join(ROOT, "scripts", "build-word-journeys-kjv.mts")], { stdio: "inherit" });

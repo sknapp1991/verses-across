@@ -41,6 +41,7 @@ export function ItemBrowser<T>({
   pageAll,
   resetKey,
   empty,
+  railScroll,
 }: {
   items: readonly T[];
   groups: readonly ListGroup[];
@@ -69,6 +70,8 @@ export function ItemBrowser<T>({
   resetKey?: string;
   /** Words (and a way out) for an empty group or list, instead of "No … yet." (e.g. when the tool's own filter hides all). */
   empty?: ReactNode;
+  /** A long rail (many groups, e.g. 30 books) scrolls inside itself on a computer instead of making the page taller. */
+  railScroll?: boolean;
 }) {
   const [group, setGroup] = useState(initial?.group ?? ALL);
   const [page, setPage] = useState(initial?.page ?? 1);
@@ -134,7 +137,7 @@ export function ItemBrowser<T>({
     <div className="lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8">
       {/* the groups: a rail on a computer, a sideways row of chips on a phone */}
       <nav aria-label={`Groups of ${noun}`} className="-mx-4 mb-4 px-4 lg:mx-0 lg:mb-0 lg:px-0">
-        <ul className="flex gap-2 overflow-x-auto pb-1 lg:sticky lg:top-20 lg:flex-col lg:gap-0.5 lg:overflow-visible">
+        <ul className={`flex gap-2 overflow-x-auto pb-1 lg:sticky lg:top-20 lg:flex-col lg:gap-0.5 ${railScroll ? "lg:max-h-[min(36rem,calc(100vh-7rem))] lg:overflow-y-auto lg:overflow-x-hidden lg:p-0.5" : "lg:overflow-visible"}`}>
           {rail.map((g) => {
             const on = g.id === group;
             const n = counts[g.id] ?? 0;

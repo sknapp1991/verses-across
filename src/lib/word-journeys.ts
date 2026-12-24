@@ -146,6 +146,15 @@ export const DIVINE_NAME: Record<string, string> = {
 };
 
 /**
+ * How the divine name is written wherever the page would show a transliteration (headings, the word card, search
+ * results, the word family, a verse's word by word): the letters, not a pronunciation (Fable, Dec 24). The KJV's own
+ * renderings of these keep its capitals (LORD, GOD) instead of being lowercased.
+ */
+export const DIVINE_SHOWN: Record<string, string> = { H3068: "YHWH", H3069: "YHWH", H3050: "Yah" };
+/** A transliteration to show: the divine name's own spelling for those numbers, else the lexicon's. */
+export const shownTranslit = (base: string, translit: string) => DIVINE_SHOWN[base] ?? translit;
+
+/**
  * The Hebrew and Greek words that are part of an "Across traditions" set (public/word-journeys/motifs.json), so a
  * journey can point there without loading the sets. scripts/test-word-journeys.mts checks it matches the built file.
  */
@@ -363,3 +372,76 @@ export type Motif = {
 };
 /** The sets across traditions (scripts/build-word-motifs.mts), loaded when the tab opens; null if it couldn't be had. */
 export const loadMotifs = () => getJson<{ motifs: Motif[]; credits: string[] }>("/word-journeys/motifs.json");
+
+/* ---------- Study lab v3 (docs/study-lab-design-v3.md 5.3): the opening word, the ideas, the address ---------- */
+
+/** The word the page opens on when the address names none: chesed, loyal love (my brother, hub be41a263). */
+export const DEFAULT_WORD = "H2617";
+
+/** The ideas across traditions, in the file's order (the chips are in the first HTML, before motifs.json loads). */
+export const MOTIF_LIST: { id: string; title: string }[] = Object.values(MOTIF_OF).filter((m, i, a) => a.findIndex((x) => x.id === m.id) === i);
+
+/** The same idea's word in the other testament (chesed → eleos), for the thread's "the New Testament is Greek" line. */
+export function counterpartOf(base: string): string | null {
+  const m = MOTIF_OF[base];
+  if (!m) return null;
+  for (const k of Object.keys(MOTIF_OF)) if (k[0] !== base[0] && MOTIF_OF[k].id === m.id) return k;
+  return null;
+}
+
+export type JourneyAddress = {
+  /** ?w=H2617 / ?w=h2617 / ?w=H2617A: the plain number, four digits. */
+  word: string | null;
+  /** ?m=mercy: that idea across traditions (an id-shaped value; the page checks it against the ideas). */
+  motif: string | null;
+  /** ?m= or the old tab address ?view=across: go to Across traditions. */
+  across: boolean;
+  /** ?g=psa: the verse list's book (ItemBrowser's group); ?p=2 its page. */
+  group: string | null;
+  page: number;
+};
+
+/** Every address the page has had (?w=, ?m=, ?view=across) and the new list place (?g=, ?p=). */
+export function readJourneyAddress(search: string): JourneyAddress {
+  const q = new URLSearchParams(search);
+  const w = q.get("w");
+  const m = q.get("m");
+  const g = q.get("g");
+  const p = Number(q.get("p") ?? "1");
+  const motif = m && /^[a-z-]{2,30}$/.test(m) ? m : null;
+  return {
+    word: w ? normStrong(w) : null,
+    motif,
+    across: !!motif || q.get("view") === "across",
+    group: g && /^[0-9a-z]{3}$/.test(g) ? g : null,
+    page: Number.isFinite(p) && p >= 1 ? Math.floor(p) : 1,
+  };
+}
+
+/**
+ * The query string for the page as it is: ?w= (only when a word was chosen), the list's ?g=/?p=, and in the Across
+ * traditions view ?m= (an idea someone chose) or else ?view=across. Every other parameter and the #hash are kept as
+ * written.
+ */
+export function writeJourneyAddress(search: string, s: { word?: string | null; motif?: string | null; group?: string | null; page?: number; across?: boolean }): string {
+  const h = search.indexOf("#");
+  const hash = h >= 0 ? search.slice(h) : "";
+  const query = (h >= 0 ? search.slice(0, h) : search).replace(/^\?/, "");
+  const ours = ["w", "m", "view", "g", "p"];
+  const kept = query.split("&").filter((part) => {
+    if (!part) return false;
+    let k = part.split("=")[0].replace(/\+/g, " ");
+    try {
+      k = decodeURIComponent(k);
+    } catch {
+      /* (kept as written) */
+    }
+    return ours.indexOf(k) < 0;
+  });
+  if (s.word) kept.push(`w=${shortStrong(s.word)}`);
+  if (s.across && s.motif) kept.push(`m=${encodeURIComponent(s.motif)}`);
+  else if (s.across) kept.push("view=across");
+  if (s.group && s.group !== "all") kept.push(`g=${encodeURIComponent(s.group)}`);
+  if (s.page && s.page > 1) kept.push(`p=${Math.floor(s.page)}`);
+  return (kept.length ? `?${kept.join("&")}` : "") + hash;
+}
