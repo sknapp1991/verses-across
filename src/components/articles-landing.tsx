@@ -236,6 +236,7 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
       <PageChrome fallback="/read" />
       <div className="relative">
       {/* a soft wash of the volumes' colours behind the top, as the Study lab has its groups' (decoration) */}
+      <span aria-hidden className="al-trail pointer-events-none absolute inset-0" />
       <span aria-hidden className="al-wash pointer-events-none absolute inset-x-0 top-0 h-[48rem]" />
       <div className="relative mx-auto max-w-[88rem] px-4 pb-16 pt-4 leading-relaxed md:px-8 md:pt-6">
         {/* the top (hub e81cf735 round 2: "better aligned with the redesign of study lab. but in its own uniqueness"):

@@ -128,6 +128,7 @@ export function StudyLabLanding({ articles }: { articles: Listed[] }) {
       <LabTopBar extra={<BadgesButton articles={articles} first="lab" />} />
       <div className="relative">
         {/* a soft wash of the four groups' colours behind the top (decoration) */}
+        <span aria-hidden className="lab-trail pointer-events-none absolute inset-0" />
         <span aria-hidden className="lab-wash pointer-events-none absolute inset-x-0 top-0 h-[44rem]" />
         <div className="relative mx-auto max-w-[88rem] px-4 pb-16 pt-6 leading-relaxed md:px-8 md:pt-10">
           {/* (.lab-top in globals.css: on a phone the name, the main card, then Find your way; from 1024px the name and
