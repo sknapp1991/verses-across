@@ -2090,6 +2090,59 @@
   }
  },
  {
+  "slug": "baptism",
+  "title": "Baptism: The Mikveh, the Jordan, the Font and the Washings of the World",
+  "spine": "Baptism",
+  "subtitle": "The Torah's purity washings and the mikveh, the convert's immersion and Qumran, John at the Jordan, water and Spirit in Acts and Paul, the Didache's living water, how the churches differ, the thief on the cross and baptism of desire, wudu and the dye of God in the Qur'an, and the washings of Mandaeans, Yezidis, Sikhs, Hindus, Buddhists, Shinto and Zoroastrians.",
+  "volume": 8,
+  "traditions": [
+   "Christianity",
+   "Judaism",
+   "Islam",
+   "Mandaean Faith",
+   "Sikhism",
+   "Hinduism",
+   "Buddhism",
+   "Shinto",
+   "Zoroastrianism",
+   "Yezidi Faith"
+  ],
+  "themes": [
+   "baptism",
+   "water",
+   "purification",
+   "the Spirit",
+   "salvation",
+   "initiation",
+   "new birth",
+   "ritual"
+  ],
+  "status": "review",
+  "date": "",
+  "description": "Mikveh and the Jordan, water and Spirit, infant or believer, the thief on the cross, wudu and the dye of God, Mandaean, Sikh and Hindu washings.",
+  "summary": "A person goes down into water and comes up again. The Torah washes away impurity and Ezekiel promises clean water and a new spirit; the rabbis immerse converts; John baptizes in the Jordan for repentance and points to a baptism of the Spirit. Acts has the Spirit come with the water, after it and before it, and the churches still differ on infants, immersion, and whether baptism saves, from the thief on the cross to baptism of desire. The Qur'an has no baptism but commands washing before prayer, and Mandaeans, Yezidis, Sikhs, Hindus, Buddhists, Shinto and Zoroastrians each have their own waters. The essay sets them side by side and takes no side.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations come from the translations on this site: the King James Version, Pickthall's Qur'an, Kulp's Mishnah, the William Davidson Talmud, Whiston's Josephus, the Ante-Nicene Fathers' Didache and Justin, Long's Epictetus, Dods's City of God, the Concordia Triglotta's Small Catechism, the Baltimore Catechism, the Westminster Confession, the Book of Mormon and Doctrine and Covenants, Mead's Mandaean Book of John, Sant Singh Khalsa's Guru Granth Sahib, Bühler's Laws of Manu, Bhikkhu Sujato's suttas, Chamberlain's Kojiki and Darmesteter's Vendidad. Short lines from Augustine's On Baptism (the Nicene and Post-Nicene Fathers translation) and from the Catechism of the Catholic Church are quoted from those works; the lines from Qatada and Ibn Abbas are the essay's own English from the Arabic of the commentaries of al-Tabari, al-Baghawi and al-Qurtubi. The Qumran Community Rule, Tertullian's On Baptism, Augustine's Retractations, the hadith on a convert's bath, and the Mandaean, Yezidi, Sikh, Hindu, Buddhist, Shinto and Zoroastrian rites are described and not quoted. Links drawn between traditions are the essay's reading, not claims that one borrowed from another.",
+  "cover": {
+   "src": "/article-img/baptism/jordan-at-dawn.webp",
+   "alt": "A quiet river bend among reeds at dawn, mist on the water, a plain wooden staff standing at the water's edge and a small white dove flying low over the water.",
+   "caption": "A river bend among the reeds at dawn: the Jordan, where John baptized and Jesus came to be baptized."
+  },
+  "depths": {
+   "short": {
+    "words": 595,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2789,
+    "minutes": 14
+   },
+   "long": {
+    "words": 5184,
+    "minutes": 26
+   }
+  }
+ },
+ {
   "slug": "pop-avatar",
   "title": "The Bible behind Avatar",
   "spine": "Avatar",
