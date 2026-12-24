@@ -1,6 +1,7 @@
 /**
  * Import the Quran (Islam):
- *   - tanzil     Arabic (Uthmani), Tanzil Project, CC BY 3.0. Shown VERBATIM (Tanzil forbids changes);
+ *   - tanzil     Arabic (Uthmani), Tanzil Project, CC BY 3.0. Shown VERBATIM (Tanzil forbids changes); the basmala
+ *                that opens verse 1 of surahs 2-114 (not 9) moves word for word to the chapter `head` (splitBasmala);
  *                credit + link in the catalog attribution.
  *   - pickthall  "The Meaning of the Glorious Koran", Marmaduke Pickthall (Knopf, 1930); public domain in
  *                the US since 1 Jan 2026. Text from Wikisource's proofread transcription of the 1930 edition
@@ -42,6 +43,32 @@ async function cached(file: string, url: string) {
 type Verses = Map<number, { t: string; n?: string; to?: string; cont?: string }>;
 
 /* ---------- Arabic (Tanzil) ---------- */
+/** Letters only (no vowel marks, small signs or tatweel): to recognise the basmala however it is pointed (95:1 and
+ *  97:1 have "بِّسْمِ" with a shadda). */
+const bare = (t: string) => t.replace(/[\u0640\u064B-\u065F\u0670\u06D6-\u06ED]/g, "");
+/**
+ * Tanzil's text prints the basmala at the start of verse 1 in surahs 2-114 (not 9). In the standard Hafs/Kufan
+ * numbering it is a verse only in al-Fatiha (1:1); elsewhere it is an unnumbered heading, and every translation
+ * we carry starts verse 1 after it. Move it, word for word (nothing in Tanzil's wording changes), into the
+ * chapter's `head` so verse 1 lines up. Returns the surahs' heads.
+ */
+function splitBasmala(ar: Map<number, Verses>): Map<number, string> {
+  const opening = ar.get(1)?.get(1)?.t;
+  if (!opening) throw new Error("tanzil: no 1:1 to recognise the basmala by");
+  const words = opening.split(/\s+/).length; // 4
+  const heads = new Map<number, string>();
+  for (const [s, vs] of ar) {
+    if (s === 1 || s === 9) continue;
+    const v1 = vs.get(1);
+    if (!v1) continue;
+    const w = v1.t.split(/\s+/);
+    if (w.length <= words || bare(w.slice(0, words).join(" ")) !== bare(opening)) throw new Error(`tanzil ${s}:1 does not open with the basmala`);
+    heads.set(s, w.slice(0, words).join(" "));
+    v1.t = w.slice(words).join(" ");
+  }
+  return heads;
+}
+
 async function arabic(): Promise<Map<number, Verses>> {
   const txt = await readFile(path.join(RAW, "tanzil", "quran-uthmani.txt"), "utf8");
   const out = new Map<number, Verses>();
@@ -233,7 +260,7 @@ async function scan(counts: Map<number, number>): Promise<Map<number, Verses>> {
   return out;
 }
 
-async function write(version: string, data: Map<number, Verses>) {
+async function write(version: string, data: Map<number, Verses>, heads?: Map<number, string>) {
   const dir = path.join(OUT, version, "quran");
   await rm(path.join(OUT, version), { recursive: true, force: true });
   await mkdir(dir, { recursive: true });
@@ -244,8 +271,12 @@ async function write(version: string, data: Map<number, Verses>) {
       .filter(([, x]) => x.t || x.cont)
       .sort((a, b) => a[0] - b[0])
       .map(([v, x]) => ({ v: String(v), t: x.t, ...(x.to ? { to: x.to } : {}), ...(x.n ? { n: x.n } : {}), ...(x.cont ? { cont: x.cont } : {}) }));
-    const ch = chapterSchema.parse({ work: "quran", version, book: "quran", chapter: s, verses });
-    await writeFile(path.join(dir, `${s}.json`), `{"work":"quran","version":"${version}","book":"quran","chapter":${s},"verses":[\n${ch.verses.map((x) => JSON.stringify(x)).join(",\n")}\n]}\n`);
+    const head = heads?.get(s);
+    const ch = chapterSchema.parse({ work: "quran", version, book: "quran", chapter: s, ...(head ? { head } : {}), verses });
+    await writeFile(
+      path.join(dir, `${s}.json`),
+      `{"work":"quran","version":"${version}","book":"quran","chapter":${s},${head ? `"head":${JSON.stringify(head)},` : ""}"verses":[\n${ch.verses.map((x) => JSON.stringify(x)).join(",\n")}\n]}\n`,
+    );
   }
 }
 
@@ -934,7 +965,9 @@ function splitHidden(vs: Verses): boolean {
 
 async function main() {
   const ar = await arabic();
-  await write("tanzil", ar);
+  const heads = splitBasmala(ar);
+  await write("tanzil", ar, heads);
+  if (process.env.QURAN_ONLY === "tanzil") return; // re-write the Arabic alone (the English needs the network caches)
   const ws = await wikisource();
   const counts = new Map([...ar.entries()].map(([k, v]) => [k, v.size]));
   counts.set(1, 7); // Pickthall's own count for Surah 1 (Bismillah as a heading)

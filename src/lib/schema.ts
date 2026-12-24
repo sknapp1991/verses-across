@@ -160,6 +160,9 @@ export const chapterSchema = z.object({
   verses: z.array(verseSchema),
   /** The chapter's own name in this version, e.g. a sutta title ("Mindfulness Meditation"). */
   title: z.string().optional(),
+  /** An unnumbered line printed before verse 1, e.g. the basmala that opens surahs 2-114 (not 9) of the Arabic
+   *  Qur'an: Tanzil's text carries it at the start of verse 1, the importer moves it here word for word. */
+  head: z.string().optional(),
   /** Why this chapter has no verses in this version (e.g. a section the source orders differently). */
   note: z.string().optional(),
 }).refine((c) => c.verses.length > 0 || !!c.note, { message: "empty chapter needs a note" });

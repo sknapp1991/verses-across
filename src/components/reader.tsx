@@ -5,7 +5,7 @@ import { SkipFrontMatter } from "./skip-front-matter";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createContext, Fragment, memo, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { alignVerses, type AlignedRow } from "@/lib/align";
+import { alignVerses, rangeLabel, type AlignedRow } from "@/lib/align";
 import { GoDeeper } from "./go-deeper";
 import { adjacentChapters, catalog, chapterTitle, findBook, gapFillFor, gapFillPlanned, getVersion, readHref, shownVersion, WORK_NOTES, type BookRef } from "@/lib/catalog";
 import { chapterKey, loadChapter, setGapFill, useChapters, type ChapterEntry } from "@/lib/chapter-store";
@@ -273,6 +273,8 @@ function NextChapterFlow({
   if (!book) return null;
   const vers = versions.map((id) => getVersion(id));
   const multi = versions.length > 1;
+  // the line a version prints before verse 1 (the Arabic basmala), as in the chapter itself
+  const heads = entries.map((e) => (e?.status === "ok" ? e.data.head : undefined));
   return (
     <div ref={box} aria-hidden>
       <div className={`border-t border-line ${column ? "sticky left-0 w-[100cqw]" : ""}`}>
@@ -287,6 +289,12 @@ function NextChapterFlow({
               {v && <VersionLabel version={v} />}
             </div>
           ))}
+          {heads.some(Boolean) &&
+            versions.map((id, i) => (
+              <div key={`head-${id}`} className={heads[i] ? "border-b border-line/60 px-3 py-[var(--verse-pad,0.625rem)] md:px-4" : ""}>
+                {heads[i] && vers[i] && <ChapterHead text={heads[i]!} version={vers[i]!} />}
+              </div>
+            ))}
           {rows.slice(0, 12).flatMap((row) =>
             versions.map((id, i) => (
               <div key={`${row.v}-${id}`} data-pv-cell className="border-b border-line/60 px-3 py-[var(--verse-pad,0.625rem)] md:px-4">
@@ -306,6 +314,18 @@ function NextChapterFlow({
         // The same layout as the chapter itself (StackedView): version labels, language colours, and a
         // placeholder line for a version still loading, so nothing pops in or moves when it becomes real.
         <ol className="mx-auto max-w-[var(--stackw)] divide-y divide-line/70 px-3 md:px-6">
+          {versions.map((id, i) =>
+            heads[i] && vers[i] ? (
+              <li key={`head-${id}`} className="px-1 py-[var(--verse-pad-s,0.75rem)]">
+                {multi && (
+                  <div className="mb-0.5 flex items-center text-[11px] uppercase tracking-wide">
+                    <VersionLabel version={vers[i]!} compact />
+                  </div>
+                )}
+                <ChapterHead text={heads[i]!} version={vers[i]!} />
+              </li>
+            ) : null,
+          )}
           {rows.slice(0, 12).map((row) => (
             <li key={row.v} className="rounded-sm px-1 py-[var(--verse-pad-s,0.75rem)]">
               <div className="min-w-0 space-y-2">
@@ -1090,9 +1110,30 @@ function VersionLabel({ version, compact = false }: { version: Version; compact?
   );
 }
 
+/** The unnumbered line a version prints before verse 1 (the basmala over a surah in the Arabic Qur'an). */
+function ChapterHead({ text, version }: { text: string; version: Version }) {
+  const settings = useSettings();
+  return (
+    <p
+      lang={version.language}
+      dir={version.dir}
+      data-chapter-head
+      className="reader-text"
+      // inline: the unlayered .reader-text rule (text-align: var(--reader-align)) beats Tailwind's text-center
+      style={{ color: readerInk(versionColor(settings, version), settings.textContrast), textAlign: "center" }}
+      title="Heading, not a numbered verse"
+    >
+      {text}
+    </p>
+  );
+}
+
+/** A loaded column's chapter head, if it has one. */
+const headOf = (c: Col) => (c.entry.status === "ok" ? c.entry.data.head : undefined);
+
 function contLabel(cont: string, chapter: number) {
   const [c, v] = cont.split(":");
-  return Number(c) === chapter ? `see v. ${v}` : `see ${cont}`;
+  return Number(c) === chapter ? `joined with v. ${v}` : `joined with ${cont}`;
 }
 
 function Cell({ verse, version, chapter, box }: { verse: Verse | null; version: Version; chapter: number; box?: React.ReactNode }) {
@@ -1105,17 +1146,23 @@ function Cell({ verse, version, chapter, box }: { verse: Verse | null; version: 
     );
   if (verse.cont)
     return (
-      <span className="text-sm italic text-faint" title="This verse is combined with an earlier one in this version">
+      <span className="text-sm italic text-faint" title="This version prints this verse together with an earlier one">
         {box}↑ {contLabel(verse.cont, chapter)}
       </span>
     );
   return (
     <VerseText v={verse.v} version={version.id} lang={version.language} dir={version.dir} color={color}>
       {box}
-      {verse.n && (
+      {verse.n ? (
         <span className="mr-1 select-none font-sans text-[0.65em] font-semibold text-faint" title={`Numbered ${verse.n} in ${version.abbr}`}>
           ({verse.n})
         </span>
+      ) : (
+        verse.to && (
+          <span className="mr-1 select-none font-sans text-[0.65em] font-semibold text-faint" title={`${version.abbr} prints these verses as one`}>
+            ({rangeLabel(verse, chapter)})
+          </span>
+        )
       )}
       {/* Poems keep their line breaks (only literature texts have them). */}
       <span data-text className="whitespace-pre-line">
@@ -1196,6 +1243,23 @@ function ColumnView({
           </div>
         ))}
       </div>
+      {/* The line a version prints before verse 1 (the Arabic basmala), only when a version that is shown has one:
+          Simple mode shows the first column only (the others are .adv-only). Columns without one get an empty
+          grid slot, no border. */}
+      {!loading && cols.some((c, i) => (i === 0 || !simple) && headOf(c)) && (
+        <div role="row" className="contents">
+          {cols.map((c, i) => {
+            const head = headOf(c);
+            return head ? (
+              <div role="cell" key={c.version.id} className={`${i > 0 ? "adv-only " : ""}border-b border-line/60 px-3 py-[var(--verse-pad,0.625rem)] md:px-4`}>
+                <ChapterHead text={head} version={c.shown} />
+              </div>
+            ) : (
+              <div role="cell" key={c.version.id} aria-hidden className={i > 0 ? "adv-only" : ""} />
+            );
+          })}
+        </div>
+      )}
       {loading
         ? cols.map((c, i) => (
             <div key={c.version.id} className={`${i > 0 ? "adv-only " : ""}px-4 py-3 md:px-5`}>
@@ -1267,6 +1331,21 @@ function StackedView({ cols, rows, marks }: { cols: Col[]; rows: AlignedRow[]; m
           </div>
         ) : null,
       )}
+      {/* only for versions that are shown: Simple mode hides every version but the first (.adv-only, as StackedRow) */}
+      {!loading &&
+        cols.map((c, i) => {
+          const head = headOf(c);
+          return head ? (
+            <div key={`head-${c.version.id}`} className={`${i > 0 ? "adv-only " : ""}border-b border-line/70 px-1 py-[var(--verse-pad-s,0.75rem)]`}>
+              {multi && (
+                <div className="mb-0.5 flex items-center text-[11px] uppercase tracking-wide">
+                  <VersionLabel version={c.shown} compact />
+                </div>
+              )}
+              <ChapterHead text={head} version={c.shown} />
+            </div>
+          ) : null;
+        })}
       {loading ? (
         <Skeleton />
       ) : (

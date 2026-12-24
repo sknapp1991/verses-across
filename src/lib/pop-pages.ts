@@ -46,11 +46,28 @@ export function popNeighbours(p: PopPage, n = 4): PopPage[] {
 }
 
 /**
- * The plain answer each page opens with (Fable's note, Dec 23): "Yes" with the verse for a saying the Bible has in
- * those words; "Close" where the KJV's words differ a little; and a short honest line where the story is there but the
- * phrase isn't, or the saying isn't in the Bible at all. Every item has one (scripts/test-lab-deep-links.mts).
+ * The plain answer each page opens with (Fable's note, Dec 23): "Yes" with the verse only for a saying the KJV has in
+ * those words (scripts/test-lab-deep-links.mts checks every "Yes" against the KJV text itself); "Close" where the KJV's
+ * words differ a little (CLOSE) or the idea and its key words are there in other words (OTHER_WORDS); and a short
+ * honest line where the story is there but the phrase isn't, or the saying isn't in the Bible at all. Every item has
+ * one. (A tablet reader's test, Dec 23, caught "Yes" on "turn the other cheek" and "reap what you sow".)
  */
-const CLOSE = new Set(["drop-bucket", "skin-teeth", "extra-mile", "nothing-new", "house-divided", "fly-ointment", "apple-eye", "leopard-spots", "wits-end", "double-edged", "sweat-brow", "thorn-flesh", "mighty-fallen", "babes", "straight-narrow"]);
+const CLOSE = new Set([
+  "drop-bucket", "skin-teeth", "extra-mile", "nothing-new", "house-divided", "fly-ointment", "apple-eye", "leopard-spots", "wits-end",
+  "double-edged", "sweat-brow", "thorn-flesh", "mighty-fallen", "babes", "straight-narrow",
+  "blind-blind", // "if the blind lead the blind"
+  "signs-times", // "the signs of the times"
+  "own-heart", // "a man after his own heart"
+  "willing-weak", // "the spirit indeed is willing"
+  "eleventh-hour", // "about the eleventh hour"
+]);
+const OTHER_WORDS = new Set([
+  "writing-wall", // a hand "wrote ... upon the plaister of the wall"; "this is the writing that was written"
+  "other-cheek", // "smite thee on thy right cheek, turn to him the other also"
+  "wolf-sheep", // "in sheep's clothing, but inwardly they are ravening wolves"
+  "feet-clay", // "his feet part of iron and part of clay"
+  "reap-sow", // "whatsoever a man soweth, that shall he also reap"
+]);
 const ANSWERS: Record<string, string> = {
   "forbidden-fruit": "The idea, not the phrase: Genesis 2:17.",
   "good-samaritan": "The story, not the word \u201cgood\u201d: Luke 10:30-37.",
@@ -71,5 +88,7 @@ export function popAnswer(p: PopPage): string {
   if (own) return own;
   if (p.section !== "sayings" || !p.item.refs.length) return "";
   const where = p.item.refs[0].label;
-  return CLOSE.has(p.item.id) ? `Close: ${where}, in slightly different words.` : `Yes: ${where}.`;
+  if (CLOSE.has(p.item.id)) return `Close: ${where}, in slightly different words.`;
+  if (OTHER_WORDS.has(p.item.id)) return `Close: ${where}, in other words.`;
+  return `Yes: ${where}.`;
 }
