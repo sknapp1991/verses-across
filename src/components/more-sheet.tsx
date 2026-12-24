@@ -4,7 +4,8 @@
  * refinement (Dec 1) every setting is on the Settings screen (settings-panel.tsx), and this sheet holds:
  *   – the study tools that have no button of their own on a small screen, as tiles at the top
  *     (Progress, Plans & Goals, Study groups, Ask AI, Read together, Study lab; Cross references is under "Tap a verse");
- *     Simple mode (src/lib/mode.ts) keeps Plans & Goals, Themes, Articles and Home (and "My group" for a reader in one);
+ *     Simple mode (src/lib/mode.ts) keeps Plans & Goals, Share, Themes, Articles and the Study lab (and "My group" for a
+ *     reader in one): simple-home.ts moreTiles decides which show;
  *   – Tap a verse (Highlight, Words, Cross references), and rows to Settings and to Versions & languages.
  * openSheet("text") / openSheet("versions") open the reader's two quick sheets instead (the Aa button: text, layout
  * and reading settings; the versions chip under the chapter name: versions & languages).
@@ -17,6 +18,7 @@ import { leaveSheetFor, takeReturnSheet } from "@/lib/return-to";
 import { SITE_SIDE } from "@/lib/site";
 import { ArticlesIcon, FlaskIcon } from "./icons";
 import { useMode } from "@/lib/mode";
+import { moreTiles } from "@/lib/simple-home";
 import { useGroups } from "@/lib/groups";
 import { useRouter } from "next/navigation";
 import { closeSheet, openPanel, openSettings, openSheet, useUi, type PanelId } from "@/lib/ui-store";
@@ -253,11 +255,13 @@ function Section({
 
 function Tiles() {
   const router = useRouter();
-  // Simple mode (src/lib/mode.ts): no Progress, Study groups, Ask AI tile (it stays in a verse's menu) or Study lab (Read together shows as "Share")
+  // Simple mode (src/lib/mode.ts): no Progress, Study groups or Ask AI tile (it stays in a verse's menu); Read together
+  // shows as "Share". Which tiles show: simple-home.ts moreTiles (scripts/test-simple-mode.mts checks it).
   const { simple } = useMode();
   const inGroup = useGroups().length > 0;
   const ai = useAiChat();
   const { privateMode } = useSettings();
+  const shown = new Set(moreTiles({ simple, inGroup, ai: !!ai.ready && !privateMode, scriptures: SITE_SIDE === "scriptures" }));
   const share = useShareHere();
   // Share on a book with its own page: a small choice, this chapter or the whole book (Skylar, Dec 23); else one tap
   const book = useShareBook();
@@ -277,21 +281,21 @@ function Tiles() {
       aria-label="Study tools"
       className="grid grid-flow-row-dense grid-cols-3 gap-2"
     >
-      {!simple && <ProgressTile />}
+      {shown.has("progress") && <ProgressTile />}
       <Tile
         icon={<CalendarIcon />}
         label="Guided reading"
         onClick={() => go("plans")}
       />
       {/* (Simple mode: only for a reader in a group, as "My group"; Dec 1) */}
-      {(!simple || inGroup) && (
+      {shown.has("groups") && (
         <Tile
           icon={<UsersIcon />}
           label={simple ? "My group" : "Study groups"}
           onClick={() => go("groups")}
         />
       )}
-      {ai.ready && !privateMode && !simple && (
+      {shown.has("ask") && (
         <Tile
           icon={<SparkIcon />}
           label="Ask the helper"
@@ -353,7 +357,7 @@ function Tiles() {
         }}
       />
       {/* Articles (my brother, hub 0ce4b4a3): Verses Across only (on Library Across /articles leaves the site) */}
-      {SITE_SIDE === "scriptures" && (
+      {shown.has("articles") && (
         <Tile
           icon={<ArticlesIcon />}
           label="Articles"
@@ -365,12 +369,12 @@ function Tiles() {
           }}
         />
       )}
-      {/* The Study lab (my brother, Nov 28): Verses Across only; its pages stay noindex */}
-      {SITE_SIDE === "scriptures" && !simple && (
+      {/* The Study lab (my brother, Nov 28): Verses Across only; in Simple mode too since Dec 23 (recs-study-lab-dec23.md #1) */}
+      {shown.has("lab") && (
         <Tile
           icon={<FlaskIcon />}
           label="Study lab"
-          title="Study lab: deeper ways into the texts, being tried out"
+          title="Study lab: maps, word journeys, echoes and more ways into the texts"
           onClick={() => {
             leaveSheetFor("");
             closeSheet();

@@ -207,6 +207,21 @@ export function SpeedReader() {
     } catch {
       /* (no storage here: start at Genesis 1) */
     }
+    // ?ch=psa.23 (the Study lab index's "Try this", Dec 23): that Bible chapter, from its start, in the usual version;
+    // then out of the address, so a reload keeps what the reader picks next
+    const asked = /^([0-9a-z]{3})\.(\d{1,3})$/.exec(new URLSearchParams(window.location.search).get("ch") ?? "");
+    const p = asked ? validPick({ work: "bible", book: asked[1], chapter: Number(asked[2]) }) : null;
+    if (asked && p && p.book === asked[1] && p.chapter === Number(asked[2])) {
+      setPick(p);
+      setPos({ key: keyOf(p), i: 0 });
+    }
+    if (asked) {
+      try {
+        window.history.replaceState(window.history.state, "", window.location.pathname);
+      } catch {
+        /* (the address keeps its query: harmless) */
+      }
+    }
     setRestored(true);
   }, [groups]);
 

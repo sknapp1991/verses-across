@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SITE_SIDE } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-meta";
+import { LAB_SEO } from "@/lib/study-lab";
 import { StudyLabLanding, type ListedArticle } from "@/components/study-lab-landing";
 import index from "../../../public/articles/index.json";
 import type { ArticleSummary } from "@/lib/articles";
 
 /**
  * The study lab (my brother's ticket 7a62bb28, Nov 26): the study layers in one place. Linked from the top bar's Study
- * lab tab since Nov 28 (Verses Across, Advanced mode); still noindex and not in the sitemap: "visible tab but hidden
- * from search view for now".
+ * lab tab since Nov 28 (Verses Across, Advanced mode); open to search and in the sitemap since Dec 23 (docs/recs-study-lab-dec23.md #1).
  */
-export const metadata: Metadata = {
-  title: "Study lab",
-  description: "Deeper ways into the texts.",
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = pageMetadata({ ...LAB_SEO["/study-lab"], path: "/study-lab" });
 
 /**
  * The published articles, cut to what the Article badges in the top bar's badges button count (slug, volume, which

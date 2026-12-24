@@ -97,7 +97,7 @@ eq(cleanLast("nope"), {}, "not an object");
 
 /* ---------- which browser tab ---------- */
 const labPaths = PUBLIC_LAB_PAGES.map((p) => p.href);
-for (const p of ["/articles", "/articles/truth-1", "/study-lab", "/study-paths", "/echoes", "/word-journeys/", "/commentary"]) ok(isStudyPath(p, labPaths), `study tab: ${p}`);
+for (const p of ["/articles", "/articles/truth-1", "/study-lab", "/study-paths", "/echoes", "/word-journeys/", "/commentary", "/pop-culture-bible/god-helps"]) ok(isStudyPath(p, labPaths), `study tab: ${p}`);
 for (const p of ["/", "/read/bible/mat/5", "/themes", "/articlesx", "/about"]) ok(!isStudyPath(p, labPaths), `not the study tab: ${p}`);
 ok(isReaderPath("/read/bible/mat/5") && isReaderPath("/read") && isReaderPath("/") && !isReaderPath("/reading") && !isReaderPath("/articles"), "reader paths");
 eq([...GRADUATING].sort(), GRADUATING_PAGES.map((p) => p.href).sort(), "section-last GRADUATING = private-lab GRADUATING_PAGES");

@@ -55,6 +55,11 @@ export type ArticleSummary = {
   /** YYYY-MM-DD: when the text last changed (article.json "modified", else the last commit to its folder; build-articles) */
   modified?: string;
   summary: string;
+  /**
+   * The search-result and share-card line, at most DESCRIPTION_MAX characters (recs-articles-dec23 #3): article.json
+   * "description", else the summary cut at a word boundary (scripts/build-articles.mts fills it in for every article).
+   */
+  description?: string;
   /** e.g. "Written with AI from the team's outline; quotations checked against the texts on this site." */
   aiNote?: string;
   depths: Partial<Record<Depth, TierInfo>>;
@@ -96,3 +101,19 @@ export const volumeName = (n: number) => VOLUMES.find((v) => v.n === n)?.name ??
 /** "3 min · 10 min · 18 min" for a card. */
 export const depthBadges = (a: ArticleSummary) =>
   DEPTHS.filter((d) => a.depths[d]).map((d) => `${DEPTH_LABEL[d]} · ${a.depths[d]!.minutes} min`);
+
+/** A meta description's most characters: search results cut at about this many. */
+export const DESCRIPTION_MAX = 155;
+
+/**
+ * A text cut to at most `max` characters at a word boundary, with "…" when cut (the description of an article that has
+ * none of its own: its summary, shortened). Counts characters, not UTF-16 units.
+ */
+export function shortDescription(text: string, max = DESCRIPTION_MAX): string {
+  const t = text.replace(/\s+/g, " ").trim();
+  const chars = Array.from(t);
+  if (chars.length <= max) return t;
+  const cut = chars.slice(0, max - 1).join(""); // (room for the "…")
+  const sp = cut.lastIndexOf(" ");
+  return `${(sp > max / 2 ? cut.slice(0, sp) : cut).replace(/[\s,;:.\-–—]+$/, "")}…`;
+}

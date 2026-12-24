@@ -145,6 +145,26 @@ export const isReadingDay = (d: { r: number; l: number; ch?: string[]; hc?: stri
 export const SIMPLE_HIDDEN_PANELS: HiddenPanel[] = ["progress", "groups", "interlinear"];
 export const simpleHides = (panel: string, inGroup: boolean) => (SIMPLE_HIDDEN_PANELS as string[]).includes(panel) && !(panel === "groups" && inGroup);
 
+/* ---------- the phone's More sheet tiles ---------- */
+
+export type MoreTile = "progress" | "plans" | "groups" | "ask" | "share" | "themes" | "articles" | "lab";
+/**
+ * The tiles at the top of the phone's More sheet (more-sheet.tsx), in order. Simple mode keeps Guided reading, Share,
+ * Themes, Articles and, since Dec 23, the Study lab (docs/recs-study-lab-dec23.md #1: phones start in Simple, so the
+ * lab was out of reach on most phones); "My group" only for a reader in one. Advanced adds Progress, Study groups and
+ * Ask the helper. Articles and the Study lab are Verses Across only. At most six in Simple: two rows of three.
+ */
+export function moreTiles(o: { simple: boolean; inGroup: boolean; ai: boolean; scriptures: boolean }): MoreTile[] {
+  const t: MoreTile[] = [];
+  if (!o.simple) t.push("progress");
+  t.push("plans");
+  if (!o.simple || o.inGroup) t.push("groups");
+  if (o.ai && !o.simple) t.push("ask");
+  t.push("share", "themes");
+  if (o.scriptures) t.push("articles", "lab");
+  return t;
+}
+
 /* ---------- a first chapter ---------- */
 
 /** `label`: what the Start reading button says it opens ("Start reading · Al-Fatiha"). */

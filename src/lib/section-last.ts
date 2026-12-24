@@ -93,7 +93,8 @@ export const GRADUATING = ["/translation-lab", "/learn-alphabets", "/memorize", 
 /** Is this path an article or Study lab page (opened from the reader in the study tab)? `labPaths`: the public tools. */
 export function isStudyPath(pathname: string, labPaths: readonly string[]): boolean {
   const p = pathname.replace(/\/+$/, "") || "/";
-  return isArticlePath(p) || p === "/study-lab" || p === "/study-paths" || labPaths.includes(p) || GRADUATING.includes(p);
+  // (Pop culture Bible's saying pages, /pop-culture-bible/<id>, since Dec 23)
+  return isArticlePath(p) || p === "/study-lab" || p === "/study-paths" || labPaths.includes(p) || GRADUATING.includes(p) || /^\/pop-culture-bible\/[a-z0-9-]+$/.test(p);
 }
 
 /** Is this path the reader's (a chapter, the reader's start, or "/", which goes on to it)? */

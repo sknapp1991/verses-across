@@ -1,7 +1,7 @@
 /**
  * The sitemap, in parts (docs/seo-plan.md plan #11 / 1.7): /sitemap.xml is an index (src/app/sitemap.xml/route.ts)
  * of /sitemap/<id>.xml files (src/app/sitemap/[part]/route.ts; plain route handlers, not the sitemap.ts convention, which claims /sitemap.xml): "pages" (home, the directory, About and the other pages),
- * "articles", "themes", and one per tradition (shelf, on Library Across) holding its works' and books' own pages
+ * "articles", "themes", "lab" (the public Study lab), and one per tradition (shelf, on Library Across) holding its works' and books' own pages
  * (/read/bible, /read/bible/jhn: src/lib/landing.ts) and its chapters. Search Console then shows
  * indexed counts per part (which traditions Google reads), and the 50,000-addresses-per-file limit is far off.
  *
@@ -19,13 +19,15 @@ import type { Side } from "./site";
 import themes from "../../public/themes/index.json";
 import articleIndex from "../../public/articles/index.json";
 import type { ArticleSummary } from "./articles";
+import { PUBLIC_LAB_PAGES } from "./study-lab";
+import { POP_PAGES, popPagePath } from "./pop-pages";
 
 export type SitemapEntry = { url: string; lastModified?: string; priority?: number };
 export type SitemapPart = { id: string; entries: SitemapEntry[] };
 
 const articles = articleIndex as ArticleSummary[];
 /** Part ids that aren't traditions (a tradition with one of these ids would clash: the test checks). */
-export const PAGE_PARTS = ["pages", "articles", "themes"] as const;
+export const PAGE_PARTS = ["pages", "articles", "themes", "lab"] as const;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const newest = (entries: SitemapEntry[]) =>
@@ -83,6 +85,18 @@ export function sitemapParts(side: Side, origin = SITE): SitemapPart[] {
     .filter((t) => ((t as { side?: string }).side ?? "scriptures") === side)
     .map((t) => ({ url: `${origin}/themes/${t.id}`, priority: 0.5 }));
 
+  // The public Study lab (Verses Across; open to search since Dec 23, docs/recs-study-lab-dec23.md #1): its index, the
+  // public tools (study-lab.ts PUBLIC_LAB_PAGES, never the private lab or the six graduating tools) and Pop culture
+  // Bible's saying pages (pop-pages.ts).
+  const labEntries: SitemapEntry[] =
+    side === "scriptures"
+      ? [
+          { url: `${origin}/study-lab`, priority: 0.6 },
+          ...PUBLIC_LAB_PAGES.map((p) => ({ url: `${origin}${p.href}`, priority: 0.5 })),
+          ...POP_PAGES.map((p) => ({ url: `${origin}${popPagePath(p.item.id)}`, priority: 0.4 })),
+        ]
+      : [];
+
   // The works' and books' own pages (src/lib/landing.ts), then the chapters, by the tradition (shelf) each book is first
   // shelved under (a work's page: its first book's).
   const byTradition = new Map<string, SitemapEntry[]>();
@@ -107,5 +121,5 @@ export function sitemapParts(side: Side, origin = SITE): SitemapPart[] {
   // in the catalog's order of traditions
   const traditionParts = catalog.religions.filter((r) => byTradition.get(r.id)?.length).map((r) => ({ id: r.id, entries: byTradition.get(r.id)! }));
 
-  return [{ id: "pages", entries: pages }, { id: "articles", entries: articleEntries }, { id: "themes", entries: themeEntries }, ...traditionParts].filter((p) => p.entries.length > 0);
+  return [{ id: "pages", entries: pages }, { id: "articles", entries: articleEntries }, { id: "themes", entries: themeEntries }, { id: "lab", entries: labEntries }, ...traditionParts].filter((p) => p.entries.length > 0);
 }

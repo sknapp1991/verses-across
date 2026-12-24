@@ -15,7 +15,8 @@ import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { buildGoDeeper } from "./build-go-deeper.mjs";
 import { writePeople } from "./build-people.mjs";
-import { COVER_H, COVER_W, type Article, type ArticleSummary, type Depth, type RelatedArticle, type StudyRef, type Tier, type TocEntry } from "../src/lib/articles";
+import type { ArticleSearchEntry } from "../src/lib/article-search";
+import { COVER_H, COVER_W, DESCRIPTION_MAX, shortDescription, type Article, type ArticleSummary, type Depth, type RelatedArticle, type StudyRef, type Tier, type TocEntry } from "../src/lib/articles";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -288,6 +289,10 @@ async function main() {
     if (meta.slug !== d.name) throw new Error(`${d.name}: slug in article.json is "${meta.slug}"`);
     if (meta.status === "draft") continue;
     if (meta.status === "published" && !/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) throw new Error(`${d.name}: a published article needs its date (YYYY-MM-DD)`);
+    // the meta description (recs-articles-dec23 #3): its own, at most DESCRIPTION_MAX characters, else the summary cut short
+    if (meta.description !== undefined && (typeof meta.description !== "string" || !meta.description.trim() || Array.from(meta.description).length > DESCRIPTION_MAX))
+      throw new Error(`${d.name}: "description" must be 1-${DESCRIPTION_MAX} characters (it is ${Array.from(String(meta.description)).length})`);
+    meta.description = meta.description?.trim() || shortDescription(meta.summary);
     const tiers: Article["tiers"] = {};
     const sources: Partial<Record<Depth, string>> = {};
     for (const depth of DEPTHS) {
@@ -339,8 +344,13 @@ async function main() {
   await mkdir(OUT, { recursive: true });
   for (const [name, body] of files) await writeFile(path.join(OUT, name), body);
   await writeFile(path.join(OUT, "index.json"), JSON.stringify(index, null, 1) + "\n");
+  // the site search's list of articles (src/lib/article-search.ts): published ones only, newest first
+  const searchList: ArticleSearchEntry[] = index
+    .filter((a) => a.status === "published")
+    .map((a) => ({ slug: a.slug, title: a.title, description: a.description ?? shortDescription(a.summary), summary: a.summary, tags: [...a.themes, ...a.traditions] }));
+  await writeFile(path.join(OUT, "search.json"), JSON.stringify(searchList) + "\n");
   console.log(`articles: ${index.filter((a) => a.status === "published").length} published, ${index.filter((a) => a.status === "review").length} in review`);
-  buildGoDeeper(); // the reader's "Go deeper" line (public/go-deeper.json) follows the articles
+  await buildGoDeeper(); // the reader's "Go deeper" line (public/go-deeper.json) follows the articles
   writePeople(); // the private lab's people profiles (src/lib/people-data.ts) follow them too
 }
 

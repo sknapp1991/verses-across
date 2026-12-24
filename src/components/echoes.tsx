@@ -5,6 +5,9 @@
  * book, then one of its links, to read the pairs), well-known Old Testament quotations in the New side by side, and
  * stories told in more than one tradition, each in its own words. Data: src/lib/echoes.ts and public/echoes
  * (scripts/build-echoes.mts). Texts load only when shown.
+ *
+ * Deep links (Dec 23, docs/recs-study-lab-dec23.md #2 and #4): ?v=bible/isa/7:14 (the verse menu's "Echoes") opens the
+ * quotations that verse is part of, or else the story across traditions that shows it; ?story=flood opens that story.
  */
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -13,7 +16,7 @@ import { LabPage } from "./lab-page";
 import { askAboutVerse, openAi } from "@/lib/ai-chat";
 import { findBook, readHref } from "@/lib/catalog";
 import { fetchBook } from "@/lib/chapter-store";
-import { ECHO_BOOKS, ECHO_VERSION, NT_START, PARALLELS, QUOTATIONS, parseVerse, type Parallel, type Quotation } from "@/lib/echoes";
+import { ECHO_BOOKS, ECHO_VERSION, NT_START, PARALLELS, QUOTATIONS, echoesOfVerse, parseVerse, type Parallel, type Quotation } from "@/lib/echoes";
 import { LabTopBar } from "./lab-top-bar";
 import { RefText, foundRef, RefLink } from "./ref-link";
 
@@ -440,13 +443,25 @@ function QuotationCard({ q, texts }: { q: Quotation; texts: ReturnType<typeof us
   );
 }
 
-function Quotations() {
+function Quotations({ verse, focus = [] }: { verse?: string; focus?: Quotation[] }) {
   const [shown, setShown] = useState(PAGE);
   const list = useMemo(() => ORDERED.slice(0, shown), [shown]);
-  const refs = useMemo(() => list.flatMap((q) => [q.from, q.to]), [list]);
+  const refs = useMemo(() => [...focus, ...list].flatMap((q) => [q.from, q.to]), [list, focus]);
   const texts = useVerses(refs);
   return (
     <section className="space-y-4">
+      {verse && focus.length > 0 && (
+        <div className="space-y-3 rounded-2xl border border-accent/40 bg-accent-soft/40 p-3">
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-accent">
+            {labelOf(verse)}: {focus.length === 1 ? "one quotation" : `${focus.length} quotations`}
+          </h2>
+          <ul className="space-y-3">
+            {focus.map((q) => (
+              <QuotationCard key={`f${q.from}${q.to}`} q={q} texts={texts} />
+            ))}
+          </ul>
+        </div>
+      )}
       <div className="space-y-2">
         <h2 className="font-serif text-2xl font-semibold text-ink">The Old Testament quoted in the New</h2>
         <p className="text-sm text-muted">
@@ -473,7 +488,7 @@ function Quotations() {
 
 function ParallelCard({ p, open, onToggle }: { p: Parallel; open: boolean; onToggle: () => void }) {
   return (
-    <li className="rounded-2xl border border-line bg-panel">
+    <li id={`story-${p.id}`} className="scroll-mt-16 rounded-2xl border border-line bg-panel">
       <button type="button" aria-expanded={open} onClick={onToggle} className="flex w-full items-start justify-between gap-3 p-4 text-left">
         <span>
           <span className="block font-serif text-xl font-semibold text-ink">{p.title}</span>
@@ -515,8 +530,12 @@ function ParallelBody({ p }: { p: Parallel }) {
   );
 }
 
-function Traditions() {
-  const [open, setOpen] = useState<string | null>(PARALLELS[0].id);
+function Traditions({ start }: { start?: string }) {
+  const [open, setOpen] = useState<string | null>(start ?? PARALLELS[0].id);
+  // a story asked for in the address: bring it into view once it's open
+  useEffect(() => {
+    if (start) document.getElementById(`story-${start}`)?.scrollIntoView({ block: "start" });
+  }, [start]);
   return (
     <section className="space-y-4">
       <div className="space-y-2">
@@ -552,6 +571,31 @@ const TABS: [Tab, string][] = [
 
 export function Echoes() {
   const [tab, setTab] = useState<Tab>("map");
+  // ?v=<verse> / ?story=<id>: read after hydration (the page is built ahead of time)
+  const [asked, setAsked] = useState<{ verse?: string; focus: Quotation[]; story?: string }>({ focus: [] });
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const v = q.get("v") ?? "";
+    const story = q.get("story") ?? "";
+    if (/^[a-z0-9-]+\/[a-z0-9-]+\/\d{1,3}:\d{1,3}$/.test(v)) {
+      const e = echoesOfVerse(v);
+      if (e.quotes.length) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only readable after hydration
+        setAsked({ verse: v, focus: e.quotes });
+        setTab("quotes");
+        return;
+      }
+      if (e.stories.length) {
+        setAsked({ focus: [], story: e.stories[0].id });
+        setTab("traditions");
+        return;
+      }
+    }
+    if (PARALLELS.some((p) => p.id === story)) {
+      setAsked({ focus: [], story });
+      setTab("traditions");
+    }
+  }, []);
   return (
     <LabPage>
       <LabTopBar />
@@ -585,8 +629,8 @@ export function Echoes() {
         </nav>
 
         {tab === "map" && <ArcMap />}
-        {tab === "quotes" && <Quotations />}
-        {tab === "traditions" && <Traditions />}
+        {tab === "quotes" && <Quotations verse={asked.verse} focus={asked.focus} />}
+        {tab === "traditions" && <Traditions key={asked.story ?? ""} start={asked.story} />}
 
         <footer className="space-y-2 border-t border-line pt-4 text-xs text-faint">
           <p>

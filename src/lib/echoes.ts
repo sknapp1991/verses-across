@@ -151,3 +151,21 @@ export const PARALLELS: Parallel[] = [
     ],
   },
 ];
+
+/**
+ * A verse's echoes on the Echoes page (Dec 23, docs/recs-study-lab-dec23.md #2: the verse menu's "Echoes" link): the
+ * hand-picked quotations it is part of (either side) and the stories told across traditions that show it. `ref` as
+ * the lists write it: "bible/isa/7:14", "quran/quran/11:37".
+ */
+export function echoesOfVerse(ref: string): { quotes: Quotation[]; stories: Parallel[] } {
+  return {
+    quotes: QUOTATIONS.filter((q) => q.from === ref || q.to === ref),
+    stories: PARALLELS.filter((p) => p.tellings.some((t) => t.verses.indexOf(ref) >= 0)),
+  };
+}
+
+/** The Echoes page opened on this verse's echoes (/echoes?v=bible/isa/7:14), or null when it has none. */
+export function echoesHref(ref: string): string | null {
+  const e = echoesOfVerse(ref);
+  return e.quotes.length || e.stories.length ? `/echoes?v=${ref}` : null;
+}

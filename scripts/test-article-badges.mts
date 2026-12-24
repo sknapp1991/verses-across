@@ -3,7 +3,8 @@
  * - the Article badges (src/lib/article-badge-rules.ts) from read ticks and reflection answers, and the six more of hub
  *   4de9ca22 (also from highlights and Study guide saves): each earned exactly at its threshold, kept in the lab's store;
  * - every public Study lab tool is in exactly one rail group (src/lib/study-lab.ts LAB_GROUPS);
- * - the reader's "Go deeper" citations (scripts/build-go-deeper.mts) find "Book C:V" and nothing looser;
+ * - the reader's "Go deeper" Bible citations (scripts/build-go-deeper.mts) find "Book C:V" and nothing looser (the other
+ *   works' links: scripts/test-article-discovery.mts);
  * - the new pages are the pages (public on hub 3f0f602e): server-rendered, no preview switch left.
  *
  *   npx tsx scripts/test-article-badges.mts
@@ -249,7 +250,12 @@ for (const [f, s] of [["articles-landing.tsx", landing], ["study-lab-landing.tsx
 }
 const go = src("src/components/go-deeper.tsx");
 ok(!/useNewLandings|landing-preview/.test(go), "Go deeper shows for everyone");
-ok(/useEffect\(\(\) => \{\s*if \(work !== "bible"\) return;[\s\S]*requestIdleCallback\(go[\s\S]*setTimeout\(go/.test(go) && /const go = \(\) => void load\(\)/.test(go), "Go deeper fetches its JSON only for a Bible chapter, after paint (when idle; a timeout on Safari 15.6)");
+{
+  // (the loader's name doesn't matter: whatever `go` calls must be the function that fetches /go-deeper.json)
+  const loader = /const go = \(\) => void (\w+)\(\)/.exec(go)?.[1] ?? "";
+  const fetches = !!loader && new RegExp(`(?:const|let|function)\\s+${loader}\\b[^;]*?fetch\\("\\/go-deeper\\.json"\\)`).test(go);
+  ok(/useEffect\(\(\) => \{\s*if \(!on\) return;[\s\S]*requestIdleCallback\(go[\s\S]*setTimeout\(go/.test(go) && fetches && /const on = SITE_SIDE === "scriptures"/.test(go), "Go deeper fetches its JSON after paint (when idle; a timeout on Safari 15.6), on Verses Across only");
+}
 ok(/buildGoDeeper\(\)/.test(src("scripts/build-articles.mts")), "build-articles runs build-go-deeper, so go-deeper.json follows the articles");
 
 console.log(`${checks - fails}/${checks} checks passed`);

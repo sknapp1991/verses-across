@@ -7,20 +7,24 @@ import index from "../../../public/articles/index.json";
 import type { ArticleSummary } from "@/lib/articles";
 import { startHere } from "@/lib/article-reading";
 import { START_HERE, START_HERE_NOTE } from "@/lib/articles-start-here";
+import { FEED_PATH, FEED_TITLE } from "@/lib/article-feed";
 
 /** Only published articles are listed (previews in review: /articles?preview=1 loads them in the browser). */
 const PUBLISHED = (index as ArticleSummary[]).filter((a) => a.status === "published");
 /** "New here? Start with these" (src/lib/articles-start-here.ts, chosen by hand): the published ones, in order. */
 const START = startHere(START_HERE, index as ArticleSummary[]).list;
 
+const PAGE = pageMetadata({
+  title: "Articles",
+  ogTitle: "Articles on the world's scriptures",
+  description:
+    "Articles on the world's scriptures, symbols and ideas, each in up to three depths: a short read, a medium one and an extensive study.",
+  path: "/articles",
+});
 export const metadata: Metadata = {
-  ...pageMetadata({
-    title: "Articles",
-    ogTitle: "Articles on the world's scriptures",
-    description:
-      "Articles on the world's scriptures, symbols and ideas, each in up to three depths: a short read, a medium one and an extensive study.",
-    path: "/articles",
-  }),
+  ...PAGE,
+  // the feed of new articles (recs-articles-dec23 #3), for feed readers to find from this page
+  alternates: { ...PAGE.alternates, types: { "application/rss+xml": [{ url: FEED_PATH, title: FEED_TITLE }] } },
   ...(PUBLISHED.length ? {} : { robots: { index: false, follow: true } }), // indexed once the first article is up
 };
 

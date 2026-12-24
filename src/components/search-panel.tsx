@@ -16,6 +16,8 @@ import { sideOfWork } from "@/lib/side";
 import { fetchBook, type BookFile } from "@/lib/chapter-store";
 import { getLanguage } from "@/lib/languages";
 import { markMatches, search, suggest, type SearchResult, type VerseHit } from "@/lib/search";
+import { articleTerms, loadArticleSearch, matchArticles, type ArticleMatch } from "@/lib/article-search";
+import { SITE_SIDE } from "@/lib/site";
 import { ChevronDown, ChevronRight, CloseIcon, SearchIcon } from "./icons";
 import { useReaderState } from "./use-reader-state";
 import { PanelHeader } from "./panel-header";
@@ -159,6 +161,23 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
   }, [suggestKey, lastWord, versionKey]);
   const suggestions = suggestKey && suggested?.key === suggestKey ? suggested.list : [];
 
+  // Articles whose title or summary hold the words (recs-articles-dec23 #3): Verses Across only, at most three, above
+  // the verses. Their small list (public/articles/search.json) is fetched the first time a word is searched.
+  const articleKey = SITE_SIDE === "scriptures" && !onLibrary && articleTerms(query).length ? query : "";
+  const [articleHits, setArticleHits] = useState<{ key: string; list: ArticleMatch[] } | null>(null);
+  useEffect(() => {
+    if (!articleKey) return;
+    let live = true;
+    const t = setTimeout(() => {
+      void loadArticleSearch().then((all) => live && setArticleHits({ key: articleKey, list: matchArticles(all, articleKey) }));
+    }, 250);
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+  }, [articleKey]);
+  const articles = articleKey && articleHits?.key === articleKey ? articleHits.list : [];
+
   const applySuggestion = (w: string) => {
     setInput(input.slice(0, input.length - lastWord.length) + w);
     inputRef.current?.focus();
@@ -298,6 +317,22 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
             Go to {chapterTitle(jump.hit.item, jump.chapter)}
             {jump.verse ? `:${jump.verse}` : ""}
           </Link>
+        )}
+
+        {articles.length > 0 && !libMode && (
+          <section aria-label="Articles" className="mx-1 mb-2 rounded-lg border border-line px-3 py-1">
+            <h3 className="pt-1 text-xs font-medium uppercase tracking-wide text-faint">Articles</h3>
+            <ul>
+              {articles.map((a) => (
+                <li key={a.slug}>
+                  <Link href={`/articles/${a.slug}`} onClick={onNavigate} className="block min-h-11 py-1.5">
+                    <span className="block text-sm font-medium text-accent">{a.title}</span>
+                    <span className="line-clamp-2 block text-xs text-muted">{a.description}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
 
         {libMode ? (

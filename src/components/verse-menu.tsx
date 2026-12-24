@@ -3,6 +3,10 @@
  * Verse action menu: three rows: MARK (highlight colours, favorite, study later, note),
  * UNDERSTAND (related, compare, original words, commentary, ask) and SHARE (copy, share, email, picture, read aloud). Bottom sheet on phones,
  * a centred card on desktop.
+ * At the end (after SHARE, so it never pushes a button down when it arrives), one quiet line of Study lab links when there is something to show (Dec 23,
+ * docs/recs-study-lab-dec23.md #2): "On the map" when Time and place has places for the chapter (go-deeper.json, the
+ * same small file the chapter's Go deeper line loads) and "Echoes" when the verse is in a hand-picked quotation or a
+ * story told across traditions (src/lib/echoes.ts, loaded only when the menu opens). Verses Across only.
  */
 import { SITE_HOST, SITE_NAME, SITE_SIDE } from "@/lib/site";
 
@@ -32,6 +36,8 @@ import { usePrivate } from "@/lib/privacy";
 import { hasInterlinear, showInterlinear } from "./interlinear-panel";
 import { commentariesFor, hasCommentary } from "@/lib/commentary";
 import { showCommentary } from "@/lib/commentary-store";
+import Link from "next/link";
+import { loadGoDeeperMap, mapHref } from "@/lib/lab-links";
 
 export type VerseText = AskTranslation & { dir: "ltr" | "rtl"; lang: string; id?: string };
 
@@ -87,6 +93,29 @@ function MenuBody({
   const [noteOpen, setNoteOpen] = useState(!!savedNote || r.focus === "note");
   const noteBox = useRef<HTMLTextAreaElement>(null);
   const [question, setQuestion] = useState("");
+  // the Study lab links for this verse: none until we know there is something to show; each resolves on its own
+  const [labMap, setLabMap] = useState<string | null>(null);
+  const [labEchoes, setLabEchoes] = useState<string | null>(null);
+  const lab = { map: labMap, echoes: labEchoes };
+  useEffect(() => {
+    if (SITE_SIDE !== "scriptures" || r.work !== "bible") return;
+    let live = true;
+    void loadGoDeeperMap().then((go) => live && setLabMap(mapHref(go, r.work, r.book, r.chapter)));
+    return () => {
+      live = false;
+    };
+  }, [r.work, r.book, r.chapter]);
+  useEffect(() => {
+    if (SITE_SIDE !== "scriptures") return;
+    let live = true;
+    void import("@/lib/echoes").then(
+      (m) => live && setLabEchoes(m.echoesHref(`${r.work}/${r.book}/${r.chapter}:${r.verse}`)),
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [r.work, r.book, r.chapter, r.verse]);
   const [pasteIn, setPasteIn] = useState<string | null>(null);
   const reference = verseReference(r);
   const texts = textsFor(r.verse);
@@ -548,6 +577,38 @@ function MenuBody({
         >
           Something wrong with this verse? Report it
         </button>
+        {/* (last of all, so it can't push a button down when it arrives after the menu opens) */}
+        {(lab.map || lab.echoes) && (
+          <p aria-label="In the Study lab" className="flex flex-wrap items-center gap-x-4 border-t border-line px-1 pt-1 text-sm">
+            <span className="text-xs text-faint">In the Study lab:</span>
+            {lab.map && (
+              <Link
+                href={lab.map}
+                onClick={() => {
+                  saveIfChanged();
+                  closeVerseMenu();
+                }}
+                className="inline-flex min-h-11 items-center text-accent underline-offset-2 hover:underline"
+                title="Time and place: the places this chapter names, on a map"
+              >
+                On the map
+              </Link>
+            )}
+            {lab.echoes && (
+              <Link
+                href={lab.echoes}
+                onClick={() => {
+                  saveIfChanged();
+                  closeVerseMenu();
+                }}
+                className="inline-flex min-h-11 items-center text-accent underline-offset-2 hover:underline"
+                title="Echoes: where this verse is quoted, or a story it is part of told in other traditions"
+              >
+                Echoes
+              </Link>
+            )}
+          </p>
+        )}
       </div>
     </div>
   );

@@ -18,11 +18,12 @@ const KJV = ["kjv"];
 const STEP_MS = 3500;
 const field = "min-h-11 w-full rounded-xl border border-line bg-paper px-3 text-ink";
 
-export function Journeys({ outline, openPlace }: { outline: MapOutline | null; openPlace: (id: string) => void }) {
+/** `start`: the journey to open on (?journey=paul2 on the page, Dec 23); an unknown id falls back to the first. */
+export function Journeys({ outline, openPlace, start }: { outline: MapOutline | null; openPlace: (id: string) => void; start?: string }) {
   const [data, setData] = useState<Journey[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [jid, setJid] = useState("abraham");
+  const [jid, setJid] = useState(start ?? "abraham");
   const [ri, setRi] = useState(0);
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);

@@ -32,6 +32,7 @@ import {
   PHONE_RULE_JS,
   rootChoice,
   simpleHides,
+  moreTiles,
   startMode,
   weekDots,
   weekLine,
@@ -205,6 +206,16 @@ check("Simple hides Study groups for a reader in no group", simpleHides("groups"
 check("Simple shows Study groups for a reader in a group", simpleHides("groups", true), false);
 check("Simple shows Plans", simpleHides("plans", false), false);
 check("Simple shows Search", simpleHides("search", false), false);
+
+/* ---- the phone's More sheet tiles (Dec 23: the Study lab in Simple too, docs/recs-study-lab-dec23.md #1) ---- */
+const tiles = (simple: boolean, inGroup = false, ai = true, scriptures = true) => moreTiles({ simple, inGroup, ai, scriptures });
+check("More sheet, Simple: Study lab shows (a deliberate change: it was Advanced-only until Dec 23)", tiles(true), ["plans", "share", "themes", "articles", "lab"]);
+check("More sheet, Simple in a group: My group too", tiles(true, true), ["plans", "groups", "share", "themes", "articles", "lab"]);
+check("More sheet, Simple: never more than two rows of three", Math.max(...[true, false].flatMap((g) => [true, false].map((a) => tiles(true, g, a).length))) <= 6, true);
+check("More sheet, Simple: still no Progress or Ask tile", tiles(true, true, true).filter((t) => t === "progress" || t === "ask"), []);
+check("More sheet, Advanced: everything", tiles(false), ["progress", "plans", "groups", "ask", "share", "themes", "articles", "lab"]);
+check("More sheet, Advanced, no helper (private mode or not ready): no Ask tile", tiles(false, false, false).includes("ask"), false);
+check("More sheet, Library Across: no Articles or Study lab", [tiles(true, false, true, false).includes("lab"), tiles(false, false, true, false).includes("articles")], [false, false]);
 
 /* ---- a first chapter ---- */
 check("first pick: no answers, English", firstPick(undefined, "en-US").book, "jhn");

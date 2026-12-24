@@ -5,6 +5,8 @@
  * in plain words; tap a word for its lexicon entry. Opened from a verse's menu ("Interlinear"); a panel in the
  * side dock (a sheet on a phone). Data: STEP Bible (Tyndale House, Cambridge; CC BY 4.0), built by
  * scripts/build-interlinear.mts and served from R2 by /api/interlinear (one chapter at a time).
+ * A tapped word whose Word journey has places links to it (/word-journeys?w=…, Dec 23: docs/recs-study-lab-dec23.md
+ * #2); which words have one is a small bit list (src/lib/journey-words.ts), so nothing more is downloaded to decide.
  */
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -12,6 +14,8 @@ import { chapterTitle, findBook, readHref } from "@/lib/catalog";
 import { closePanel, openPanel } from "@/lib/ui-store";
 import { setSnap } from "@/lib/snap-sheet";
 import { noteDepth } from "@/lib/depth";
+import { hasJourney, journeyHref } from "@/lib/journey-words";
+import { SITE_SIDE } from "@/lib/site";
 import { PanelHeader } from "./panel-header";
 import { NextIcon, PrevIcon } from "./icons";
 import { SheetChevron } from "./snap-sheet";
@@ -313,15 +317,26 @@ export function InterlinearPanel({ phone = false, peek = false, onToggle }: { ph
                   </div>
                 )}
                 <p className="text-[11px] text-faint">Strong&rsquo;s {w[3].replace(/^([HG])0*/, "$1")}</p>
-                {/^[HG]\d{4}/.test(w[3]) && !(w[3][0] === "H" && parseInt(w[3].slice(1, 5), 10) >= 9000) && (
-                  <button
-                    type="button"
-                    onClick={() => setConc({ strong: /^[HG]\d{4}[A-Z]?/.exec(w[3])![0], word: lex?.strong === w[3] && lex.e ? lex.e[0] : w[0], translit: lex?.strong === w[3] && lex.e ? lex.e[1] : w[1] })}
-                    className="min-h-9 text-xs text-accent underline-offset-2 hover:underline"
-                  >
-                    Every verse that uses this word
-                  </button>
-                )}
+                <div className="flex flex-wrap items-center gap-x-4">
+                  {/^[HG]\d{4}/.test(w[3]) && !(w[3][0] === "H" && parseInt(w[3].slice(1, 5), 10) >= 9000) && (
+                    <button
+                      type="button"
+                      onClick={() => setConc({ strong: /^[HG]\d{4}[A-Z]?/.exec(w[3])![0], word: lex?.strong === w[3] && lex.e ? lex.e[0] : w[0], translit: lex?.strong === w[3] && lex.e ? lex.e[1] : w[1] })}
+                      className="min-h-9 text-xs text-accent underline-offset-2 hover:underline"
+                    >
+                      Every verse that uses this word
+                    </button>
+                  )}
+                  {SITE_SIDE === "scriptures" && hasJourney(w[3]) && (
+                    <Link
+                      href={journeyHref(w[3])}
+                      className="inline-flex min-h-9 items-center text-xs text-accent underline-offset-2 hover:underline"
+                      title="Word journeys (Study lab): this word through the whole Old or New Testament, its meanings and how the KJV puts it"
+                    >
+                      Follow this word (Word journeys) →
+                    </Link>
+                  )}
+                </div>
               </div>
             )}
             {r && (

@@ -3,7 +3,8 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ORIGINS, SITE_SIDE } from "@/lib/site";
 import { SITE } from "@/lib/seo-shared";
 import index from "../../../../public/articles/index.json";
-import type { Article, ArticleSummary } from "@/lib/articles";
+import { shortDescription, type Article, type ArticleSummary } from "@/lib/articles";
+import { FEED_PATH, FEED_TITLE } from "@/lib/article-feed";
 import { ArticleReader } from "@/components/article-reader";
 
 const ARTICLES = index as ArticleSummary[];
@@ -23,13 +24,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!a) return {};
   // its own share picture (scripts/build-article-og.tsx; docs/seo-plan.md: the page's openGraph replaced the site's image)
   const image = { url: ogImage(a.slug), width: 1200, height: 630, alt: `${a.title}: an article on Verses Across` };
+  // the short line for search results and share cards (recs-articles-dec23 #3); the page itself shows the full summary
+  const description = a.description || shortDescription(a.summary);
   return {
     title: a.title,
-    description: a.summary,
-    alternates: { canonical: `/articles/${a.slug}` },
+    description,
+    alternates: { canonical: `/articles/${a.slug}`, types: { "application/rss+xml": [{ url: FEED_PATH, title: FEED_TITLE }] } },
     // a shared link shows the article, not the site's general card (my brother's question f677e0d7)
-    openGraph: { type: "article", title: a.title, description: a.summary, url: `${SITE}/articles/${a.slug}`, siteName: "Verses Across", publishedTime: a.date || undefined, modifiedTime: a.modified || a.date || undefined, tags: [...a.traditions, ...a.themes], images: [image] },
-    twitter: { card: "summary_large_image", title: a.title, description: a.summary, images: [image] },
+    openGraph: { type: "article", title: a.title, description, url: `${SITE}/articles/${a.slug}`, siteName: "Verses Across", publishedTime: a.date || undefined, modifiedTime: a.modified || a.date || undefined, tags: [...a.traditions, ...a.themes], images: [image] },
+    twitter: { card: "summary_large_image", title: a.title, description, images: [image] },
     ...(a.status === "published" ? {} : { robots: { index: false, follow: false } }),
   };
 }
@@ -49,7 +52,7 @@ export default async function ArticlePage({ params }: Props) {
           "@context": "https://schema.org",
           "@type": "Article",
           headline: meta.title,
-          description: meta.summary,
+          description: meta.description || shortDescription(meta.summary),
           datePublished: meta.date,
           dateModified: meta.modified || meta.date,
           url: `${SITE}/articles/${meta.slug}`,

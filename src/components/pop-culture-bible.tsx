@@ -14,6 +14,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { POP_SECTIONS, type PopItem, type PopRef } from "@/lib/pop-culture";
+import { POP_PAGES, popPagePath } from "@/lib/pop-pages";
 import { DEEP_DIVES, isReleased, libraryBookHref, releaseLabel, type DeepDive } from "@/lib/deep-dives";
 import { LabTopBar } from "./lab-top-bar";
 import { RefText, foundRef, RefLink } from "./ref-link";
@@ -21,6 +22,19 @@ import { RefText, foundRef, RefLink } from "./ref-link";
 const KJV = ["kjv"];
 /** "Matthew 5:39-41" with verse "39": the card shows the whole range the label names. */
 const refOf = (r: PopRef) => foundRef({ book: r.book, chapter: r.chapter, verse: r.verse, endVerse: r.verse ? /:\d+\s?[-–](\d+)$/.exec(r.label)?.[1] : undefined }, r.label);
+
+/** The items with a page of their own (/pop-culture-bible/<id>: the sayings and the "Did you know?" ones). */
+const HAS_PAGE = new Set(POP_PAGES.map((p) => p.item.id));
+/** An item's title, linked to its own page when it has one. */
+function ItemTitle({ item }: { item: PopItem }) {
+  return HAS_PAGE.has(item.id) ? (
+    <Link href={popPagePath(item.id)} className="hover:text-accent hover:underline">
+      {item.title}
+    </Link>
+  ) : (
+    <>{item.title}</>
+  );
+}
 
 const FACTS = POP_SECTIONS.filter((s) => s.id === "facts")[0];
 const BROWSE = POP_SECTIONS.filter((s) => s.id !== "facts");
@@ -57,7 +71,7 @@ function ItemCard({ item, section }: { item: PopItem; section?: string }) {
     <li className="rounded-2xl border border-line bg-panel p-4">
       {section && <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-faint">{section}</p>}
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="font-serif text-lg font-semibold text-ink">{item.title}</h3>
+        <h3 className="font-serif text-lg font-semibold text-ink"><ItemTitle item={item} /></h3>
         <Basis basis={item.basis} />
       </div>
       {item.by && <p className="text-sm text-muted">{item.by}</p>}
@@ -79,7 +93,7 @@ function FactStrip() {
       <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2">
         {FACTS.items.map((f) => (
           <li key={f.id} className="w-72 shrink-0 snap-start rounded-2xl border border-line bg-raised p-4">
-            <p className="font-serif font-semibold text-ink">{f.title}</p>
+            <p className="font-serif font-semibold text-ink"><ItemTitle item={f} /></p>
             <p className="mt-1 text-sm text-muted"><RefText text={f.note} /></p>
             {f.kjv && (
               <p className="mt-2 font-serif text-sm italic text-muted">

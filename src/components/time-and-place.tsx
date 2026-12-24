@@ -76,6 +76,7 @@ export function TimeAndPlace() {
   const [chapter, setChapter] = useState(27);
   const [terrain, setTerrain] = useState(false);
   const [beyondSet, setBeyondSet] = useState("buddha");
+  const [journeyStart, setJourneyStart] = useState<string | undefined>(undefined);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -100,10 +101,18 @@ export function TimeAndPlace() {
       setBook(ab.id);
       setChapter(Number(asked[2]));
     }
+    // ?journey=paul2 (the Study lab index's "Try this", Dec 23): open Journeys on that journey
+    const journey = new URLSearchParams(location.search).get("journey") ?? "";
+    if (/^[a-z0-9-]{1,30}$/.test(journey)) {
+      setTab("places");
+      setMode("journeys");
+      setJourneyStart(journey);
+    }
     // (then out of the address, so a reload or a shared link opens on what the reader chose next)
-    if (new URLSearchParams(location.search).has("ch")) {
+    if (new URLSearchParams(location.search).has("ch") || new URLSearchParams(location.search).has("journey")) {
       const q = new URLSearchParams(location.search);
       q.delete("ch");
+      q.delete("journey");
       const rest = q.toString();
       history.replaceState(history.state, "", location.pathname + (rest ? `?${rest}` : "") + location.hash);
     }
@@ -211,6 +220,7 @@ export function TimeAndPlace() {
               setTerrain={setTerrain}
               beyondSet={beyondSet}
               setBeyondSet={setBeyondSet}
+              journeyStart={journeyStart}
             />
           ) : (
             <Timeline />
@@ -239,6 +249,7 @@ function Explorer({
   setTerrain,
   beyondSet,
   setBeyondSet,
+  journeyStart,
 }: {
   mode: Mode;
   setMode: (m: Mode) => void;
@@ -249,6 +260,8 @@ function Explorer({
   setTerrain: (on: boolean) => void;
   beyondSet: string;
   setBeyondSet: (id: string) => void;
+  /** the journey asked for in the address (?journey=), if any */
+  journeyStart?: string;
 }) {
   // (the places data covers the 66 books of the Protestant canon)
   const books = useMemo(() => booksOfWork("bible").filter((b) => b.collection.id !== "apocrypha"), []);
@@ -438,7 +451,7 @@ function Explorer({
             setTerrain={setTerrain}
           />
         )}
-        {mode === "journeys" && <Journeys outline={outline} openPlace={openPage} />}
+        {mode === "journeys" && <Journeys key={journeyStart ?? ""} outline={outline} openPlace={openPage} start={journeyStart} />}
         {mode === "eras" && <Eras outline={outline} index={index} picked={found} pick={(id) => setFound(id === found ? null : id)} />}
         {mode === "heat" && (
           <Heat

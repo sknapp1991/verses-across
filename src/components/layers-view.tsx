@@ -589,7 +589,8 @@ function VerseCard({ v }: { v: (typeof LAYER_VERSES)[number] }) {
   useEffect(() => () => stop.current?.(), []);
   const rtl = script !== "greek";
   return (
-    <section className="space-y-3 rounded-2xl border border-line bg-panel p-4">
+    // (id: the Study lab index's "Try this" links here, /aleph-alpha-alif#verse-jhn)
+    <section id={`verse-${v.id}`} className="scroll-mt-16 space-y-3 rounded-2xl border border-line bg-panel p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="font-serif text-xl font-semibold text-ink">{v.ref}</h2>
         <span className="text-xs text-faint">
@@ -775,7 +776,7 @@ function Puzzles() {
   // one at a time: the first not solved yet
   const open = PUZZLES.findIndex((p) => !solved.includes(p.id));
   return (
-    <section className="space-y-3 rounded-2xl border border-line bg-panel p-4">
+    <section id="puzzles" className="scroll-mt-16 space-y-3 rounded-2xl border border-line bg-panel p-4">
       <h2 className="font-serif text-xl font-semibold text-ink">
         Puzzles <span className="text-sm font-normal text-faint">{PUZZLES.filter((p) => solved.includes(p.id)).length} of {PUZZLES.length}</span>
       </h2>

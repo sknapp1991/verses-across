@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SITE_SIDE } from "@/lib/site";
+import { pageMetadata } from "@/lib/page-meta";
+import { LAB_SEO } from "@/lib/study-lab";
 import { PopCultureBible } from "@/components/pop-culture-bible";
 import articleIndex from "../../../public/articles/index.json";
 import type { ArticleSummary } from "@/lib/articles";
@@ -11,13 +13,9 @@ const ARTICLE_DIVES = (articleIndex as ArticleSummary[]).filter((a) => a.status 
 
 /**
  * Pop culture Bible (study lab, asked for by my brother, Nov 28): sayings, film themes, books, films and songs that
- * come from the Bible, with deep dives into single films. First version. Noindex and not in the sitemap.
+ * come from the Bible, with deep dives into single films. First version. Open to search and in the sitemap since Dec 23 (docs/recs-study-lab-dec23.md #1).
  */
-export const metadata: Metadata = {
-  title: "Pop culture Bible",
-  description: "Everyday sayings, books, films and songs that come from the Bible, each linked to its verse.",
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = pageMetadata({ ...LAB_SEO["/pop-culture-bible"], path: "/pop-culture-bible" });
 
 export default function Page() {
   if (SITE_SIDE !== "scriptures") notFound();

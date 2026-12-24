@@ -10,10 +10,12 @@
  * four groups (study-lab.ts LAB_GROUPS) as stops on one footpath winding down the page, a cairn at each group, the path
  * passing each group's cards (LabTrailGrid; geometry in lab-trail.ts). Phones: the path runs down the left side.
  * The badges stay in a button in the top bar, with the full shelf (and any badges given to you) folded at the bottom.
+ * Each card's "Try this" (Dec 23, docs/recs-study-lab-dec23.md #4, in place of a "What's inside" fold that repeated the
+ * card's note): two links straight into a real example (study-lab.ts LAB_TRY), above the card's whole-card link.
  */
 import Link from "next/link";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { LAB_GROUPS, PUBLIC_LAB_PAGES } from "@/lib/study-lab";
+import { LAB_GROUPS, LAB_TRY, PUBLIC_LAB_PAGES } from "@/lib/study-lab";
 import { LAB_BADGES, LAB_EVENT, labStatus, type LabStatus } from "@/lib/lab-badges";
 import { readLabLast, useDayNumber } from "@/lib/landing-data";
 import { ARTICLES_CROSS, crossLinksOn } from "@/lib/cross-links";
@@ -23,7 +25,7 @@ import { footfallBatches, labTrail, type LabTrail, type TrailStop } from "@/lib/
 import { LabTopBar } from "./lab-top-bar";
 import { LabBadgesShelf } from "./lab-badges-shelf";
 import { BadgesButton } from "./landing-badges";
-import { AccentEdge, CrossLink, LIVE_CARD, ProgressRing, WhatsInside } from "./landing-bits";
+import { AccentEdge, CrossLink, LIVE_CARD, ProgressRing } from "./landing-bits";
 
 type Tool = (typeof PUBLIC_LAB_PAGES)[number];
 type Listed = { slug: string; volume: number; title?: string; series?: string; depths: Partial<Record<string, unknown>> };
@@ -375,6 +377,26 @@ function rightStart(n: number) {
   return "";
 }
 
+/** Two real examples, each opening the tool on it (above the whole-card link, so each can be tapped on its own). */
+function TryThis({ tool }: { tool: Tool }) {
+  const examples = LAB_TRY[tool.href] ?? [];
+  if (!examples.length) return null;
+  return (
+    <div className="relative z-10 mt-2">
+      <p className="text-[11px] font-semibold uppercase tracking-wide text-faint">Try this</p>
+      <ul>
+        {examples.map((x) => (
+          <li key={x.href}>
+            <Link href={x.href} className="inline-flex min-h-11 items-center py-1 text-sm leading-snug text-accent underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent">
+              {x.label} <span aria-hidden>&nbsp;→</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function ToolCard({ tool, status, start = "" }: { tool: Tool; status: Record<string, LabStatus> | null; start?: string }) {
   // the tool's next badge not earned yet (Far traveler after Cartographer); its last one once all are earned
   const mine = LAB_BADGES.filter((b) => b.href === tool.href);
@@ -404,18 +426,7 @@ function ToolCard({ tool, status, start = "" }: { tool: Tool; status: Record<str
           </Link>
         </p>
         <p className="mt-1.5 line-clamp-2 text-sm">{tool.note}</p>
-        <WhatsInside>
-          <p>{tool.note}</p>
-          {badge && (
-            <p>
-              <span className="font-semibold text-ink">
-                Badge: <span aria-hidden>{badge.icon}</span> {badge.name}.{" "}
-              </span>
-              {badge.how}
-              {s && !s.earned && s.need > 1 ? ` (${s.have} of ${s.need} so far)` : s?.earned ? " Earned." : ""}
-            </p>
-          )}
-        </WhatsInside>
+        <TryThis tool={tool} />
         <p className="mt-auto pt-1 text-sm font-medium text-accent">
           Open <span aria-hidden>→</span>
         </p>
