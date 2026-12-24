@@ -66,11 +66,17 @@ const MIN_W = 60;
 const DETAIL_W = 2600;
 
 const finite = (b: Box) => Number.isFinite(b.x) && Number.isFinite(b.y) && Number.isFinite(b.w) && b.w > 0;
-function clampView(v: Box, size: { w: number; h: number } = MAP_SIZE): Box {
-  const w = Math.min(size.w, Math.max(MIN_W, v.w));
-  const h = w / ASPECT;
-  const cx = Math.min(size.w, Math.max(0, v.x + v.w / 2));
-  const cy = Math.min(size.h, Math.max(0, v.y + v.h / 2));
+/**
+ * A view inside the map's limits. `base` is the screen's shape (square on a phone, else 4:3). Nothing asked for is
+ * cropped: a view too wide to be square within the map's height gets shorter, up to 4:3.
+ */
+function clampView(v: Box, size: { w: number; h: number } = MAP_SIZE, base = ASPECT): Box {
+  const w = Math.min(size.w, Math.max(MIN_W, v.w, Math.min(v.h * base, base < ASPECT ? size.h : Infinity)));
+  const h = w / Math.min(ASPECT, Math.max(base, w / size.h));
+  // (kept over the drawn map, so its cut edges never show; a view bigger than the map is centred on it)
+  const keep = (c: number, side: number, max: number) => (side >= max ? max / 2 : Math.min(max - side / 2, Math.max(side / 2, c)));
+  const cx = keep(v.x + v.w / 2, w, size.w);
+  const cy = keep(v.y + v.h / 2, h, size.h);
   return { x: cx - w / 2, y: cy - h / 2, w, h };
 }
 
@@ -119,7 +125,7 @@ export function Legend() {
     <ul className="flex flex-wrap items-center gap-x-3 gap-y-1">
       {[2, 1, 0].map((c) => (
         <li key={c} className="flex items-center gap-1">
-          <svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden>
+          <svg width="14" height="14" viewBox="-7 -7 14 14" className="tp-map" aria-hidden>
             <Dot c={c} r={4.5} />
           </svg>
           {SURE_LABEL[c]}
@@ -133,14 +139,20 @@ export function Legend() {
 type Xf = { s: number; tx: number; ty: number };
 const NO_XF: Xf = { s: 1, tx: 0, ty: 0 };
 
+/** Under this width in screen pixels (a phone) the map is square, so it has room; wider, it is 4:3. */
+const PHONE_PX = 500;
+// The parchment of the Study paths map (.sm-* and .tp-map in globals.css): sea, land, coast, lakes, rivers
 const Land = memo(function Land({ o }: { o: MapOutline }) {
-  return <path d={o.land} className="fill-paper stroke-line" strokeWidth={1} vectorEffect="non-scaling-stroke" />;
+  return <path d={o.land} className="sm-land" />;
+});
+const Coast = memo(function Coast({ o }: { o: MapOutline }) {
+  return <path d={o.land} className="sm-coast" vectorEffect="non-scaling-stroke" />;
 });
 const Water = memo(function Water({ o }: { o: MapOutline }) {
   return (
     <>
-      <path d={o.lakes} className="fill-raised stroke-line" strokeWidth={1} vectorEffect="non-scaling-stroke" />
-      <path d={o.rivers} className="fill-none stroke-line" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+      <path d={o.lakes} className="sm-lake" vectorEffect="non-scaling-stroke" />
+      <path d={o.rivers} className="sm-river" vectorEffect="non-scaling-stroke" />
     </>
   );
 });
@@ -245,6 +257,7 @@ export function MapView({
   const [detail, setDetail] = useState<MapOutline | null>(null);
   const viewRef = useRef(view);
   const pxRef = useRef(px);
+  const aspectRef = useRef(ASPECT);
   const xf = useRef<Xf>(NO_XF);
   const homeRef = useRef(home);
   const api = useRef<{
@@ -274,6 +287,11 @@ export function MapView({
     const measure = () => {
       pxRef.current = el.clientWidth || 640;
       setPx(pxRef.current);
+      const aspect = pxRef.current < PHONE_PX ? 1 : ASPECT;
+      if (aspect !== aspectRef.current) {
+        aspectRef.current = aspect;
+        setView((v) => clampView(v, sizeRef.current, aspect));
+      }
     };
     measure();
     if (typeof ResizeObserver === "undefined") return;
@@ -316,7 +334,7 @@ export function MapView({
         paint();
         return;
       }
-      setView(clampView(next, sizeRef.current)); // (the layout effect clears the transform when it's drawn)
+      setView(clampView(next, sizeRef.current, aspectRef.current)); // (the layout effect clears the transform when it's drawn)
     };
     const clampS = (s: number) => {
       const w = viewRef.current.w;
@@ -330,7 +348,7 @@ export function MapView({
       xf.current = { s, tx: cx - (cx - base.tx) * k, ty: cy - (cy - base.ty) * k };
       paint();
     };
-    const centre = () => ({ x: pxRef.current / 2, y: pxRef.current / ASPECT / 2 });
+    const centre = () => ({ x: pxRef.current / 2, y: (pxRef.current * viewRef.current.h) / viewRef.current.w / 2 });
     const local = (e: { clientX?: number; clientY?: number }) => {
       if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return centre();
       const r = el.getBoundingClientRect();
@@ -466,13 +484,13 @@ export function MapView({
     };
     const set = (b: Box) => {
       stopFlight();
-      if (finite(b)) setView(clampView(b, sizeRef.current));
+      if (finite(b)) setView(clampView(b, sizeRef.current, aspectRef.current));
     };
     /** Glide to a view with a CSS transition, then commit it. */
     const flyTo = (b0: Box) => {
       if (!finite(b0)) return;
       stopFlight();
-      const b = clampView(b0, sizeRef.current);
+      const b = clampView(b0, sizeRef.current, aspectRef.current);
       const v = viewRef.current;
       const u = v.w / pxRef.current;
       const s = v.w / b.w;
@@ -541,6 +559,16 @@ export function MapView({
   };
 
   const u = view.w / px; // map units per screen pixel
+  /** Pins have 44 px targets that overlap in a cluster: a tap goes to the pin nearest the finger. */
+  const nearest = (e: { clientX: number; clientY: number }, hit: MapDot) => {
+    const r = boxRef.current?.getBoundingClientRect();
+    if (!r || (!e.clientX && !e.clientY)) return hit.id;
+    const x = view.x + (e.clientX - r.left) * u;
+    const y = view.y + (e.clientY - r.top) * u;
+    let best = hit;
+    for (const p of shownDots) if (Math.hypot(p.x - x, p.y - y) < Math.hypot(best.x - x, best.y - y)) best = p;
+    return best.id;
+  };
   const fs = 12 * u;
   const inView = (x: number, y: number, m = 0) => x > view.x - m && x < view.x + view.w + m && y > view.y - m && y < view.y + view.h + m;
 
@@ -560,6 +588,8 @@ export function MapView({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- inView follows view and u
     [dots, picked, view, u],
   );
+  // (the chosen pin is drawn last, on top of its neighbours)
+  const drawnDots = shownDots.slice().sort((a, b) => (a.id === picked ? 1 : 0) - (b.id === picked ? 1 : 0));
 
   // Glows in view (their size is in screen pixels, so they stay readable at every zoom)
   const glowId = useSvgId();
@@ -633,26 +663,27 @@ export function MapView({
   const fineTerrain =
     view.w < DETAIL_W && view.x < lb.x + lb.w && view.x + view.w > lb.x && view.y < lb.y + lb.h && view.y + view.h > lb.y;
   const btn =
-    "flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-panel text-base font-semibold text-ink shadow hover:bg-raised";
+    "flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-panel text-base font-semibold text-ink shadow hover:bg-raised";
   const textStyle = { paintOrder: "stroke", stroke: "var(--paper)", strokeWidth: 3 * u, strokeLinejoin: "round" } as const;
 
   return (
-    <div className="relative">
+    <div className="tp-map relative">
       <div
         ref={boxRef}
         tabIndex={0}
         onKeyDown={onKey}
         role="application"
         aria-label={`${label}. Drag to move, pinch to zoom (or scroll once the map is selected); keys: plus, minus, arrows, 0 to reset.`}
-        className="relative overflow-hidden rounded-2xl border border-line bg-raised outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="tp-frame relative overflow-hidden rounded-2xl border-2 border-line bg-raised outline-none focus-visible:ring-2 focus-visible:ring-accent"
         style={{ touchAction: "none", cursor: "grab" }}
       >
         <div ref={layerRef} style={{ transformOrigin: "0 0", willChange: "transform" }}>
           <svg viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`} className="block h-auto w-full select-none" aria-hidden>
-            <rect x={-size.w} y={-size.h} width={size.w * 3} height={size.h * 3} className="fill-raised" />
+            <rect x={-size.w} y={-size.h} width={size.w * 3} height={size.h * 3} className="sm-sea" />
             {shown && <Land o={shown} />}
             {shown && terrain && !world && <Terrain land={shown.land} fine={fineTerrain} id={terrainId} />}
             {shown && <Water o={shown} />}
+            {shown && <Coast o={shown} />}
             {regions.map((g) => (
               <path
                 key={g.id}
@@ -709,16 +740,16 @@ export function MapView({
                 <circle r={2.5 * u} className="fill-faint" />
               </g>
             ))}
-            {shownDots.map((p) => {
+            {drawnDots.map((p) => {
               const on = p.id === picked;
               return (
                 <g
                   key={`${p.id}:${p.num ?? ""}`}
                   transform={`translate(${p.x} ${p.y})`}
-                  onClick={() => pick(p.id)}
+                  onClick={(e) => pick(nearest(e, p))}
                   className="cursor-pointer"
                 >
-                  <circle r={16 * u} fill="transparent" />
+                  <circle r={22 * u} fill="transparent" />
                   {on && (
                     <circle r={(p.num ? 12 : 10) * u} className="fill-none stroke-ink" strokeWidth={2} vectorEffect="non-scaling-stroke" />
                   )}

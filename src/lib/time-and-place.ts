@@ -156,6 +156,9 @@ export function matchScore(q: string, name: string): number {
 }
 
 export const SURE_LABEL = ["Uncertain", "Likely", "Widely agreed"];
+/** A journey stop whose pin isn't firm (time-and-place-journeys.ts). Here so the page needn't load the stop lists. */
+export type StopMark = "tradition" | "debated" | "approximate";
+export const MARK_LABEL: Record<StopMark, string> = { tradition: "Traditional site", debated: "Scholars debate this site", approximate: "Approximate" };
 export const SURE_NOTE = [
   "Scholars are unsure where this was; this is one proposal among others.",
   "Most sources lean towards this location.",

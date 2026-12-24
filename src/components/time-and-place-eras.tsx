@@ -98,6 +98,28 @@ export function Eras({
         regions={regions}
         label={`${era.name}: ${dots.length} places`}
       />
+
+      {/* the map in words: the lit places, the most often named first */}
+      {dots.length > 0 && (
+        <details className="rounded-xl border border-line bg-panel px-3 py-1">
+          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-ink">These places as a list</summary>
+          <ul className="flex flex-wrap gap-2 pb-2">
+            {dots
+              .slice()
+              .sort((a, b) => (b.w ?? 0) - (a.w ?? 0))
+              .slice(0, 60)
+              .map((d) => (
+                <li key={d.id}>
+                  <button onClick={() => pick(d.id)} className="min-h-11 rounded-full border border-line bg-paper px-3 text-sm text-ink hover:bg-raised">
+                    {d.n}
+                    {d.c === 0 ? " (uncertain)" : ""}
+                  </button>
+                </li>
+              ))}
+          </ul>
+          {dots.length > 60 && <p className="pb-2 text-xs text-faint">The 60 most often named of {dots.length}. Search finds the rest.</p>}
+        </details>
+      )}
     </section>
   );
 }

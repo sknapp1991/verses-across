@@ -8,8 +8,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { findBook } from "@/lib/catalog";
 import { fetchBook, type BookFile } from "@/lib/chapter-store";
 import { noteLab } from "@/lib/lab-badges";
-import { SURE_LABEL, type MapOutline } from "@/lib/time-and-place";
-import type { Journey } from "@/lib/time-and-place-journeys";
+import { MARK_LABEL, SURE_LABEL, type MapOutline } from "@/lib/time-and-place";
+import type { Journey, JourneyGroup } from "@/lib/time-and-place-journeys";
+import { ERAS } from "@/lib/time-and-place-eras";
 import { MapView, fitBox, loadJson, type MapApi, type MapDot, type MapRoute } from "./time-and-place-map";
 import { RefText, foundRef, RefLink } from "./ref-link";
 
@@ -17,15 +18,19 @@ const KJV = ["kjv"];
 
 const STEP_MS = 3500;
 const field = "min-h-11 w-full rounded-xl border border-line bg-paper px-3 text-ink";
+const GROUPS: JourneyGroup[] = ["Old Testament", "The Gospels", "Paul"];
 
-/** `start`: the journey to open on (?journey=paul2 on the page, Dec 23); an unknown id falls back to the first. */
-export function Journeys({ outline, openPlace, start }: { outline: MapOutline | null; openPlace: (id: string) => void; start?: string }) {
+/** Where to open: a journey, and if asked for from a chapter, its route and stop. */
+export type JourneyStart = { id: string; route?: number; step?: number };
+
+/** `start`: the journey to open on (?journey=paul2, or a chapter's "Follow" button); an unknown id falls back to the first. */
+export function Journeys({ outline, openPlace, start }: { outline: MapOutline | null; openPlace: (id: string) => void; start?: JourneyStart }) {
   const [data, setData] = useState<Journey[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [jid, setJid] = useState(start ?? "abraham");
-  const [ri, setRi] = useState(0);
-  const [step, setStep] = useState(0);
+  const [jid, setJid] = useState(start?.id ?? "abraham");
+  const [ri, setRi] = useState(start?.route ?? 0);
+  const [step, setStep] = useState(start?.step ?? 0);
   const [playing, setPlaying] = useState(false);
   const [texts, setTexts] = useState<Record<string, BookFile>>({});
   const control = useRef<MapApi | null>(null);
@@ -70,9 +75,10 @@ export function Journeys({ outline, openPlace, start }: { outline: MapOutline | 
     const c = control.current;
     if (!c || !stops.length) return;
     if (lastRoute.current !== routeKey) {
+      const first = !lastRoute.current;
       lastRoute.current = routeKey;
       c.set(fitBox(stops, 300));
-      return;
+      if (!(first && at > 0)) return; // (opened on a later stop: fly on to it)
     }
     const leg = at > 0 ? [stops[at - 1], stops[at]] : [stops[at]];
     c.flyTo(fitBox(leg, 320));
@@ -103,7 +109,7 @@ export function Journeys({ outline, openPlace, start }: { outline: MapOutline | 
     };
   }, [needBooks, texts]);
 
-  const dots: MapDot[] = useMemo(() => stops.map((s, i) => ({ id: `${s.id}#${i}`, n: s.n, x: s.x, y: s.y, c: s.c, num: i + 1 })), [stops]);
+  const dots: MapDot[] = useMemo(() => stops.map((s, i) => ({ id: `${s.id}#${i}`, n: s.n, x: s.x, y: s.y, c: s.mark ? 0 : s.c, num: i + 1 })), [stops]); // (a dashed pin: not firm)
   const routes: MapRoute[] = useMemo(() => {
     if (!journey || !route) return [];
     const out: MapRoute[] = [];
@@ -130,6 +136,7 @@ export function Journeys({ outline, openPlace, start }: { outline: MapOutline | 
 
   const name = (b: string) => findBook("bible", b)?.name ?? b;
   const verse = (b: string, c: number, v: number) => texts[b]?.chapters[String(c)]?.verses.find((x) => x.v === String(v))?.t;
+  const era = ERAS.find((e) => e.id === journey.era);
   const btn = "min-h-11 rounded-xl border border-line bg-panel px-3 text-sm text-ink hover:bg-raised disabled:opacity-40";
 
   return (
@@ -137,14 +144,25 @@ export function Journeys({ outline, openPlace, start }: { outline: MapOutline | 
       <label className="block">
         <span className="sr-only">Journey</span>
         <select className={field} value={journey.id} onChange={(e) => choose(e.target.value)}>
-          {data.map((j) => (
-            <option key={j.id} value={j.id}>
-              {j.title}
-            </option>
+          {GROUPS.map((g) => (
+            <optgroup key={g} label={g}>
+              {data
+                .filter((j) => j.group === g)
+                .map((j) => (
+                  <option key={j.id} value={j.id}>
+                    {j.title}
+                  </option>
+                ))}
+            </optgroup>
           ))}
         </select>
       </label>
       <p className="text-sm text-muted"><RefText text={journey.summary} /></p>
+      {era && (
+        <p className="text-xs text-muted">
+          Era: {era.name}. {era.dates}
+        </p>
+      )}
       {journey.caution && <p className="rounded-xl bg-accent-soft p-3 text-sm text-ink">{journey.caution}</p>}
       {journey.routes.length > 1 && (
         <div
@@ -170,7 +188,7 @@ export function Journeys({ outline, openPlace, start }: { outline: MapOutline | 
               aria-checked={r.id === route.id}
               tabIndex={r.id === route.id ? 0 : -1}
               onClick={() => choose(journey.id, i)}
-              className={`min-h-10 rounded-full border px-3 text-sm ${
+              className={`min-h-11 rounded-full border px-3 text-sm ${
                 r.id === route.id ? "border-accent bg-accent text-accent-ink" : "border-line bg-panel text-ink hover:bg-raised"
               }`}
             >
@@ -243,7 +261,12 @@ export function Journeys({ outline, openPlace, start }: { outline: MapOutline | 
             {at + 1}. {stop.n}
           </h3>
           {stop.note && <p className="text-ink"><RefText text={stop.note} /></p>}
-          {stop.g ? (
+          {stop.mark ? (
+            <p className="text-sm text-muted">
+              {stop.m && stop.m !== stop.n && !stop.g ? `${stop.mark === "tradition" ? "Traditionally identified with" : "Shown at"} ${stop.m}. ` : ""}
+              <span className="font-semibold text-ink">{MARK_LABEL[stop.mark]}:</span> {stop.why}
+            </p>
+          ) : stop.g ? (
             <p className="text-sm text-muted">The region of {stop.n}: the dot only marks roughly where it lay.</p>
           ) : (
             <p className="text-sm text-muted">
@@ -283,6 +306,35 @@ export function Journeys({ outline, openPlace, start }: { outline: MapOutline | 
           Open the place page for {stop.n} →
         </button>
       </article>
+
+      {/* the map in words: every stop in order */}
+      <details className="rounded-xl border border-line bg-panel px-3 py-1">
+        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-ink">All {stops.length} stops as a list</summary>
+        <ol className="space-y-1 pb-2">
+          {stops.map((s, i) => (
+            <li key={`${s.id}#${i}`}>
+              <button
+                onClick={() => {
+                  setStep(i);
+                  setPlaying(false);
+                }}
+                aria-current={i === at ? "step" : undefined}
+                className={`min-h-11 w-full rounded-lg px-2 py-1 text-left text-sm hover:bg-raised ${i === at ? "bg-raised font-semibold" : ""}`}
+              >
+                <span className="text-ink">
+                  {i + 1}. {s.n}
+                </span>{" "}
+                <span className="text-muted">
+                  {s.r.length ? `${name(s.r[0][0])} ${s.r[0][1]}:${s.r[0][2]}` : ""}
+                  {s.mark ? ` · ${MARK_LABEL[s.mark].toLowerCase()}` : ""}
+                </span>
+                {s.note && <span className="block text-muted">{s.note}</span>}
+              </button>
+            </li>
+          ))}
+        </ol>
+      </details>
+      <p className="text-xs text-faint">The lines join the stops in order. They are not the exact roads or sea lanes taken.</p>
     </section>
   );
 }

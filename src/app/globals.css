@@ -846,7 +846,6 @@ html.dark .sw-grain { mix-blend-mode: screen; opacity: 0.1; }
 .sw-list-btn:hover { border-color: var(--accent); }
 .sw-list-title { font-family: var(--font-serif), Georgia, serif; font-weight: 600; color: var(--ink); }
 .sw-list-meta { font-size: 0.8rem; color: var(--muted); }
-/* sw:end */
 /* The real map (hub 4b59c69a, Dec 23): study-world-map.tsx, study-lesson-map.tsx, study-geo-base.tsx */
 .sm-sea { fill: var(--map-sea); }
 .sm-land { fill: var(--map-land); }
@@ -929,6 +928,22 @@ html.dark .sw-grain { mix-blend-mode: screen; opacity: 0.1; }
 .sm-lesson-region { font-weight: 400; color: var(--muted); }
 .sm-lesson-why { display: block; color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
 .sm-lesson-label { color: var(--ink); }
+/* sw:end */
+/* tp: the Time and place maps (time-and-place-map.tsx, my brother, hub 8d67bf83) wear the Study paths parchment: inside
+   them the theme's colours become the --map-* ones, so dots, labels, routes and buttons follow without their own rules */
+.tp-map {
+  --paper: var(--map-land);
+  --color-paper: var(--map-land); --color-panel: var(--map-stone); --color-raised: var(--map-sea);
+  --color-line: var(--map-ink-soft); --color-ink: var(--map-ink); --color-muted: var(--map-ink); --color-faint: var(--map-ink-soft);
+  --color-accent: var(--map-accent); --color-accent-soft: var(--map-lit); --color-accent-ink: var(--map-land);
+}
+.tp-map .sm-sea { fill: var(--map-water); }
+.tp-map text { font-family: var(--font-serif), Georgia, serif; }
+.tp-frame { box-shadow: 0 1px 3px rgba(40, 24, 8, 0.3); }
+.tp-frame::after { content: ""; pointer-events: none; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 40px rgba(80, 48, 12, 0.35); }
+/* Simple mode's two map views and "More views": three across */
+html[data-mode="simple"] .tp-few { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html[data-mode="simple"] .tp-few > * { grid-column: auto; }
 /* today's stone breathes, slowly; still with reduced motion */
 @keyframes trail-breathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.85; } }
 .trail-breathe { animation: trail-breathe 3.2s ease-in-out infinite; }
@@ -1531,6 +1546,22 @@ html {
 @utility h-app {
   height: 100vh;
   height: var(--app-h, 100dvh);
+}
+
+/* Safari 15.6 has no color-mix(): Tailwind's `bg-accent/30` (a colour variable at an opacity) falls back to the SOLID
+   accent there, so text on it can't be read (a11y pass, Dec 23). These keep the see-through accent where it works and
+   fall back to the accent's own tint (--accent-soft) on old Safari. scripts/test-a11y-basics.mts fails on new
+   bg-<strong colour>/<under 50> classes: use bg-accent-soft, or one of these. */
+@utility bg-accent-mid {
+  background-color: var(--accent-soft);
+  @supports (color: color-mix(in lab, red, red)) {
+    background-color: color-mix(in oklab, var(--accent) 30%, transparent);
+  }
+}
+/* A tradition's chosen pill or heading (tradition-nav.tsx, tradition-landing.tsx): its tint on old Safari */
+.tc-tint {
+  background: var(--tc-soft, var(--accent-soft));
+  background: color-mix(in srgb, var(--tc, var(--accent)) 22%, transparent);
 }
 
 /* The tab bar's room, kept from the first paint while it waits for the saved settings (layout.tsx, tabs.tsx):

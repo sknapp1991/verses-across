@@ -14,7 +14,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { PROJ, project, type HeatFile, type IndexPlace, type Place, type PlaceFile, type WaterLabel } from "../src/lib/time-and-place";
 import { eraOf } from "../src/lib/time-and-place-eras";
-import { JOURNEYS, type Journey, type JourneyStop } from "../src/lib/time-and-place-journeys";
+import { JOURNEYS, type ChapterJourneys, type Journey, type JourneyStop } from "../src/lib/time-and-place-journeys";
 
 const RAW = "data/raw/places";
 const OUT = "public/places";
@@ -295,6 +295,8 @@ const journeys: Journey[] = JOURNEYS.map((j) => ({
   id: j.id,
   title: j.title,
   summary: j.summary,
+  group: j.group,
+  era: j.era,
   ...(j.caution ? { caution: j.caution } : {}),
   routes: j.routes.map((rt) => ({
     id: rt.id,
@@ -336,13 +338,28 @@ const journeys: Journey[] = JOURNEYS.map((j) => ({
           journeyProblems++;
         }
       }
-      return { id: ip.id, n: ip.n, ...(m ? { m } : {}), x, y, c, ...(st.modern ? {} : ip.t === "region" ? { g: 1 as const } : ip.a ? { a: 1 as const } : {}), r, ...(st.note ? { note: st.note } : {}) };
+      return { id: ip.id, n: st.name ?? ip.n, ...(m ? { m } : {}), x, y, c, ...(st.modern ? {} : st.area ? { a: 1 as const } : ip.t === "region" ? { g: 1 as const } : ip.a ? { a: 1 as const } : {}), r, ...(st.note ? { note: st.note } : {}), ...(st.mark ? { mark: st.mark, why: st.why } : {}) };
     }),
   })),
 }));
 const js = JSON.stringify(journeys);
 writeFileSync(`${OUT}/journeys.json`, js);
 console.log(`journeys: ${journeys.length}, ${(js.length / 1024).toFixed(0)} KB, ${journeyProblems} stops not named in their chapter (see notes)`);
+// Each book file says which journeys pass through its chapters (their first stop there), so By chapter needs no extra file
+const passing: Record<string, ChapterJourneys> = {};
+for (const j of journeys)
+  j.routes.forEach((rt, ri) =>
+    rt.stops.forEach((st, si) => {
+      for (const [bk, ch] of st.r) {
+        const list = ((passing[bk] ??= {})[ch] ??= []);
+        if (!list.some((e) => e[0] === j.id)) list.push([j.id, j.title, ri, si]);
+      }
+    }),
+  );
+for (const [book, byChapter] of Object.entries(passing)) {
+  if (!books[book]) throw new Error(`journeys: no places file for ${book}`);
+  writeFileSync(`${OUT}/${book}.json`, JSON.stringify({ places: books[book], journeys: byChapter }));
+}
 console.log(`place files: ${placeFiles}, ${[...index].length} in the index`);
 
 console.log(`index: ${index.length} places, ${(is.length / 1024).toFixed(0)} KB (${(gzipSync(is).length / 1024).toFixed(0)} KB gzipped)`);

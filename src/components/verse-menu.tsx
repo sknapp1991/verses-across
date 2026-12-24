@@ -101,11 +101,15 @@ function MenuBody({
   useEffect(() => {
     if (SITE_SIDE !== "scriptures" || r.work !== "bible") return;
     let live = true;
-    void loadGoDeeperMap().then((go) => live && setLabMap(mapHref(go, r.work, r.book, r.chapter)));
+    void loadGoDeeperMap().then((go) => {
+      const href = mapHref(go, r.work, r.book, r.chapter);
+      // (&v=: the map opens the place this verse names)
+      if (live) setLabMap(href ? `${href}&v=${parseInt(r.verse, 10)}` : null);
+    });
     return () => {
       live = false;
     };
-  }, [r.work, r.book, r.chapter]);
+  }, [r.work, r.book, r.chapter, r.verse]);
   useEffect(() => {
     if (SITE_SIDE !== "scriptures") return;
     let live = true;

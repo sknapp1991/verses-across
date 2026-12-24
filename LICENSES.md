@@ -1236,7 +1236,7 @@ downloads are kept private (git-ignored).
   introduction are kept; a chapter with one note for all of it covers every verse. Leviticus 19 and Psalm 108 have
   no notes in the module. Output: `public/commentary/mhc/<book>.json`, shown beside the KJV on the hidden page.
 
-## Bible places and map outline (hidden study page `/time-and-place`, added Nov 26 2026, `scripts/build-places.mts`)
+## Bible places and map outline (study page `/time-and-place`, added Nov 26 2026, `scripts/build-places.mts`)
 
 - **OpenBible.info Bible Geocoding Data** (https://github.com/openbibleinfo/Bible-Geocoding-Data,
   https://www.openbible.info/geo/); licensed CC BY 4.0
@@ -1253,6 +1253,10 @@ downloads are kept private (git-ignored).
   public domain or the Free Art License are used (never NC or ND, satellite or copyrighted images); each is shown
   with its author and licence, linked to its Commons page. Click to load: nothing is fetched from Wikimedia until
   the viewer taps "Show photo".
+- **Journeys on the Bible maps** (`src/lib/time-and-place-journeys.ts`): the stop lists, one-line notes and the
+  "traditional / debated / approximate" reasons were written for this site from the KJV text (public domain) and
+  widely known facts about each site; coordinates are OpenBible.info's (above). The maps are drawn in the site's own
+  parchment colours.
 - **Natural Earth** 1:10m land, lakes and rivers (https://www.naturalearthdata.com/, via
   github.com/nvkelso/natural-earth-vector); public domain ("No permission is needed"). Clipped to the Mediterranean
   and Near East and simplified in two levels into `public/places/map.json` and `map-detail.json`. The page says

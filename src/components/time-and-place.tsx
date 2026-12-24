@@ -16,6 +16,7 @@
  * - When they lived (time-and-place-lives.tsx): the lives of figures from those scriptures, dated the same way, with
  *   where they lived on the map and where they appear in the texts on the site.
  */
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { booksOfWork, findBook, readHref } from "@/lib/catalog";
@@ -35,13 +36,8 @@ import {
   type Writing,
 } from "@/lib/time-and-place";
 import { TICKS, field, pct, placeFromHash, placePushed, setPlacePushed, squash, tickLabel } from "@/lib/time-and-place-axis";
-import { Beyond } from "./time-and-place-beyond";
-import { Distance } from "./time-and-place-distance";
-import { Eras } from "./time-and-place-eras";
-import { Globe } from "./time-and-place-globe";
-import { Heat } from "./time-and-place-heat";
-import { Journeys } from "./time-and-place-journeys";
-import { Lives } from "./time-and-place-lives";
+import type { JourneyStart } from "./time-and-place-journeys";
+import type { ChapterJourneys } from "@/lib/time-and-place-journeys";
 import { Legend, MapView, WIDE, boxAround, fitBox, loadJson, type MapApi, type MapDot } from "./time-and-place-map";
 import { PlacePage } from "./time-and-place-page";
 import { Search } from "./time-and-place-search";
@@ -49,6 +45,16 @@ import { LabTopBar } from "./lab-top-bar";
 import { foundRef, RefLink } from "./ref-link";
 
 const KJV = ["kjv"];
+
+// The other views load only when opened (the first screen is the chapter map)
+const loading = () => <p className="text-sm text-muted">Loading…</p>;
+const Beyond = dynamic(() => import("./time-and-place-beyond").then((m) => m.Beyond), { loading });
+const Distance = dynamic(() => import("./time-and-place-distance").then((m) => m.Distance), { loading });
+const Eras = dynamic(() => import("./time-and-place-eras").then((m) => m.Eras), { loading });
+const Globe = dynamic(() => import("./time-and-place-globe").then((m) => m.Globe), { loading });
+const Heat = dynamic(() => import("./time-and-place-heat").then((m) => m.Heat), { loading });
+const Journeys = dynamic(() => import("./time-and-place-journeys").then((m) => m.Journeys), { loading });
+const Lives = dynamic(() => import("./time-and-place-lives").then((m) => m.Lives), { loading });
 
 const STORE = "va-time-place:v1";
 type Tab = "places" | "time" | "lives";
@@ -76,7 +82,8 @@ export function TimeAndPlace() {
   const [chapter, setChapter] = useState(27);
   const [terrain, setTerrain] = useState(false);
   const [beyondSet, setBeyondSet] = useState("buddha");
-  const [journeyStart, setJourneyStart] = useState<string | undefined>(undefined);
+  const [journeyStart, setJourneyStart] = useState<JourneyStart | undefined>(undefined);
+  const [askedVerse, setAskedVerse] = useState(0); // ?v= (the verse menu's "On the map")
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -100,18 +107,21 @@ export function TimeAndPlace() {
       setMode("chapter");
       setBook(ab.id);
       setChapter(Number(asked[2]));
+      const v = Number(new URLSearchParams(location.search).get("v") ?? "");
+      if (v >= 1 && v <= 200) setAskedVerse(Math.floor(v));
     }
     // ?journey=paul2 (the Study lab index's "Try this", Dec 23): open Journeys on that journey
     const journey = new URLSearchParams(location.search).get("journey") ?? "";
     if (/^[a-z0-9-]{1,30}$/.test(journey)) {
       setTab("places");
       setMode("journeys");
-      setJourneyStart(journey);
+      setJourneyStart({ id: journey });
     }
     // (then out of the address, so a reload or a shared link opens on what the reader chose next)
     if (new URLSearchParams(location.search).has("ch") || new URLSearchParams(location.search).has("journey")) {
       const q = new URLSearchParams(location.search);
       q.delete("ch");
+      q.delete("v");
       q.delete("journey");
       const rest = q.toString();
       history.replaceState(history.state, "", location.pathname + (rest ? `?${rest}` : "") + location.hash);
@@ -221,6 +231,9 @@ export function TimeAndPlace() {
               beyondSet={beyondSet}
               setBeyondSet={setBeyondSet}
               journeyStart={journeyStart}
+              setJourneyStart={setJourneyStart}
+              askedVerse={askedVerse}
+              verseDone={() => setAskedVerse(0)}
             />
           ) : (
             <Timeline />
@@ -250,6 +263,9 @@ function Explorer({
   beyondSet,
   setBeyondSet,
   journeyStart,
+  setJourneyStart,
+  askedVerse,
+  verseDone,
 }: {
   mode: Mode;
   setMode: (m: Mode) => void;
@@ -260,9 +276,13 @@ function Explorer({
   setTerrain: (on: boolean) => void;
   beyondSet: string;
   setBeyondSet: (id: string) => void;
-  /** the journey asked for in the address (?journey=), if any */
-  journeyStart?: string;
+  /** the journey asked for (in the address, or from a chapter), if any */
+  journeyStart?: JourneyStart;
+  setJourneyStart: (s: JourneyStart) => void;
+  askedVerse: number;
+  verseDone: () => void;
 }) {
+  const [moreViews, setMoreViews] = useState(false); // Simple mode shows two views until asked
   // (the places data covers the 66 books of the Protestant canon)
   const books = useMemo(() => booksOfWork("bible").filter((b) => b.collection.id !== "apocrypha"), []);
   const order = useMemo(() => new Map(books.map((b, i) => [b.id, i])), [books]);
@@ -349,6 +369,19 @@ function Explorer({
     if (opened) noteLab("places", opened.split("/")[0]);
   }, [opened]);
 
+  // (a saved view that Simple mode folds away opens the rest too)
+  const allViews = moreViews || (mode !== "chapter" && mode !== "journeys");
+  const modeKeys = (e: KeyboardEvent<HTMLDivElement>) => {
+    const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    if (!d) return;
+    const tabs = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=tab]")).filter((b) => b.offsetParent !== null);
+    const next = tabs[(tabs.indexOf(document.activeElement as HTMLButtonElement) + d + tabs.length) % tabs.length];
+    if (!next) return;
+    e.preventDefault();
+    next.focus();
+    next.click();
+  };
+
   const modes: [Mode, string][] = [
     ["chapter", "By chapter"],
     ["journeys", "Journeys"],
@@ -405,19 +438,37 @@ function Explorer({
           }}
         />
 
-        <div className="grid grid-cols-6 gap-1 rounded-xl border border-line bg-panel p-1 sm:grid-cols-7" role="tablist" aria-label="Map view">
+        <div
+          className={`grid grid-cols-6 gap-1 rounded-xl border border-line bg-panel p-1 sm:grid-cols-7 ${allViews ? "" : "tp-few"}`}
+          role="tablist"
+          aria-label="Map view"
+          onKeyDown={modeKeys}
+        >
           {/* (on a phone: three across, then two rows of two wider ones, so no cell is left empty) */}
           {modes.map(([id, label], i) => (
             <button
               key={id}
               role="tab"
               aria-selected={mode === id}
+              tabIndex={mode === id ? 0 : -1}
               onClick={() => setMode(id)}
-              className={`min-h-10 rounded-lg px-2 text-sm sm:col-span-1 ${i < 3 ? "col-span-2" : "col-span-3"} ${mode === id ? "bg-accent font-semibold text-accent-ink" : "text-ink hover:bg-raised"}`}
+              className={`${allViews || i < 2 ? "" : "adv-only "}min-h-11 rounded-lg px-2 text-sm sm:col-span-1 ${i < 3 ? "col-span-2" : "col-span-3"} ${mode === id ? "bg-accent font-semibold text-accent-ink" : "text-ink hover:bg-raised"}`}
             >
               {label}
             </button>
           ))}
+          {!allViews && (
+            <button
+              onClick={(e) => {
+                const list = e.currentTarget.parentElement;
+                setMoreViews(true);
+                // (this button goes: the focus moves to the first view it opened)
+                setTimeout(() => list?.querySelectorAll<HTMLButtonElement>("[role=tab]")[2]?.focus(), 0);
+              }}
+              className="simple-only min-h-11 rounded-lg px-2 text-sm text-accent hover:bg-raised">
+              More views
+            </button>
+          )}
         </div>
 
         {outlineFailed && (
@@ -449,9 +500,23 @@ function Explorer({
             retry={() => setAttempt((a) => a + 1)}
             terrain={terrain}
             setTerrain={setTerrain}
+            extras={allViews}
+            askedVerse={askedVerse}
+            verseDone={verseDone}
+            follow={(s) => {
+              setJourneyStart(s);
+              setMode("journeys");
+            }}
           />
         )}
-        {mode === "journeys" && <Journeys key={journeyStart ?? ""} outline={outline} openPlace={openPage} start={journeyStart} />}
+        {mode === "journeys" && (
+          <Journeys
+            key={journeyStart ? `${journeyStart.id}:${journeyStart.route ?? 0}:${journeyStart.step ?? 0}` : ""}
+            outline={outline}
+            openPlace={openPage}
+            start={journeyStart}
+          />
+        )}
         {mode === "eras" && <Eras outline={outline} index={index} picked={found} pick={(id) => setFound(id === found ? null : id)} />}
         {mode === "heat" && (
           <Heat
@@ -532,6 +597,10 @@ function ChapterMap({
   retry,
   terrain,
   setTerrain,
+  extras,
+  askedVerse,
+  verseDone,
+  follow,
 }: {
   books: { id: string; name: string }[];
   book: string;
@@ -548,10 +617,15 @@ function ChapterMap({
   retry: () => void;
   terrain: boolean;
   setTerrain: (on: boolean) => void;
+  /** show the map's extra switches (Simple mode folds them until "More views") */
+  extras: boolean;
+  askedVerse: number;
+  verseDone: () => void;
+  follow: (s: JourneyStart) => void;
 }) {
   const entry = findBook("bible", book);
   const chapters = entry?.chapters ?? 1;
-  const [data, setData] = useState<{ book: string; places: Place[] | null; failed?: boolean } | null>(null);
+  const [data, setData] = useState<{ book: string; places: Place[] | null; journeys?: ChapterJourneys; failed?: boolean } | null>(null);
   const [kjv, setKjv] = useState<{ book: string; file: BookFile } | null>(null);
   const [showAll, setShowAll] = useState(false);
   const control = useRef<MapApi | null>(null);
@@ -559,7 +633,7 @@ function ChapterMap({
   useEffect(() => {
     let live = true;
     loadPlaces(book).then(
-      (d) => live && setData({ book, places: d ? d.places : [] }),
+      (d: (BookPlaces & { journeys?: ChapterJourneys }) | null) => live && setData({ book, places: d ? d.places : [], journeys: d?.journeys }),
       () => live && setData({ book, places: null, failed: true }),
     );
     fetchBook("bible", "kjv", book)
@@ -576,6 +650,18 @@ function ChapterMap({
   const onMap = useMemo(() => inChapter.filter((p) => p.x !== undefined), [inChapter]);
   const dots: MapDot[] = useMemo(() => onMap.map((p) => ({ id: p.id, n: p.n, x: p.x!, y: p.y!, c: p.c, a: p.a })), [onMap]);
   const offMap = inChapter.filter((p) => p.x === undefined);
+  // The verse asked for (?v=): open the first place it names
+  useEffect(() => {
+    if (!askedVerse || !loaded || failed) return;
+    const hit = inChapter.find((p) => p.v[String(chapter)]?.indexOf(askedVerse) >= 0);
+    if (hit) setPicked(hit.id);
+    verseDone();
+  }, [askedVerse, loaded, failed, inChapter, chapter, setPicked, verseDone]);
+  // Journeys that pass through this chapter (listed in the book's own file: nothing more to fetch)
+  const passing = useMemo(
+    () => (loaded ? (data!.journeys?.[String(chapter)] ?? []) : []).map(([id, title, route, step]) => ({ id, title, route, step })),
+    [loaded, data, chapter],
+  );
   const sel = inChapter.find((p) => p.id === picked) ?? null;
   const selId = sel?.id;
   useEffect(() => {
@@ -649,7 +735,7 @@ function ChapterMap({
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
         <Legend />
-        <label className="flex min-h-9 items-center gap-2 text-ink">
+        <label className={`${extras ? "" : "adv-only "}flex min-h-9 items-center gap-2 text-ink`}>
           <input
             type="checkbox"
             checked={showAll}
@@ -660,8 +746,25 @@ function ChapterMap({
           />
           Show every Bible place
         </label>
-        <TerrainSwitch on={terrain} set={setTerrain} />
+        <div className={extras ? "" : "adv-only"}>
+          <TerrainSwitch on={terrain} set={setTerrain} />
+        </div>
       </div>
+
+      {passing.length > 0 && (
+        <ul className="flex flex-wrap gap-2" aria-label="Journeys through this chapter">
+          {passing.map((j) => (
+            <li key={j.id}>
+              <button
+                onClick={() => follow({ id: j.id, route: j.route, step: j.step })}
+                className="min-h-11 rounded-xl border border-accent bg-panel px-3 text-left text-sm text-ink hover:bg-raised"
+              >
+                Follow {j.title}, stop {j.step + 1} →
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {failed ? (
         <div className="space-y-2 rounded-xl bg-panel p-4 text-sm text-muted">
@@ -1082,7 +1185,11 @@ function Credits() {
           CC BY 4.0
         </a>
         . Changed here: we show only the best-scored location for each place (or a named proposal on a journey route), with a simple
-        sureness label taken from its scores, and the KJV verses that name it. Some locations © OpenStreetMap contributors (
+        sureness label taken from its scores, and the KJV verses that name it. Some locations{" "}
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+          © OpenStreetMap contributors
+        </a>{" "}
+        (
         <a
           href="https://opendatacommons.org/licenses/odbl/"
           target="_blank"
@@ -1117,6 +1224,7 @@ function Credits() {
         Beyond the Bible: places located by us from well-known public facts (where a city, temple or archaeological site is), each
         with what its location rests on. The journey lines there are rough sketches of traditional routes.
       </p>
+      <p>The journeys&apos; stop lists, notes and reasons for unsure sites are our own, written for this site.</p>
       <p>Bible text: King James Version.</p>
     </footer>
   );
