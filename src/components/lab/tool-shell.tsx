@@ -13,6 +13,11 @@
  *
  * Phones (Simple mode's home) get one column in reading order: hero, steps, sections; nothing sticky but the top bar.
  * Safari 15.6: no :has, no color-mix, no Array.at; the rail measures with plain layout reads (no observers needed).
+ *
+ * Sticky things sit just below the top bar (my brother, hub fee6cfd5: the rail's title and the key's head slid under
+ * it). The bar is 94px with the Articles | Study lab tabs and 53px without (Themes), plus a notch, so the shell
+ * measures it into --tool-bar. Everything inside can use --tool-top (where to stick) and --tool-room (the height left
+ * on screen below that); the values in the classes are what holds until the bar is measured.
  */
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -108,10 +113,30 @@ export function ToolShell({
         : "xl:grid-cols-[minmax(0,1fr)_22rem]"
       : "";
   const Frame = inside ? "div" : "main";
+  const frame = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = frame.current;
+    // the bar is the frame's first child (LabTopBar, or a bar of the page's own: both SlimTopBar)
+    const top = el?.firstElementChild as HTMLElement | null | undefined;
+    if (!el || !top) return;
+    const set = () => {
+      const h = top.getBoundingClientRect().height;
+      if (h) el.style.setProperty("--tool-bar", `${Math.round(h)}px`);
+    };
+    set();
+    window.addEventListener("resize", set);
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(set);
+    ro?.observe(top);
+    return () => {
+      window.removeEventListener("resize", set);
+      ro?.disconnect();
+    };
+  }, []);
+  const offsets = `${bar ? "[--tool-top:calc(var(--tool-bar,3.3125rem)+0.75rem)]" : "[--tool-top:calc(var(--tool-bar,5.875rem)+0.75rem)]"} [--tool-room:calc(100vh-var(--tool-top)-1rem)]`;
   return (
     // (inside: no overflow rule of its own. overflow-x: hidden would make this div a scroll container, and the sticky
     // section rail and side panel would then stick to it, which never scrolls, instead of to LabPage's <main>)
-    <Frame className={`${inside ? "" : "h-app overflow-y-auto overflow-x-hidden "}bg-paper text-muted`}>
+    <Frame ref={frame} className={`${inside ? "" : "h-app overflow-y-auto overflow-x-hidden "}${offsets} bg-paper text-muted`}>
       {bar ?? <LabTopBar extra={barExtra} spot={spot} />}
       <ToolHero kicker={kicker} title={title} lede={lede} painting={painting} about={about} actions={actions} compact={compact} />
       <div className="mx-auto max-w-[88rem] px-4 pb-16 leading-relaxed md:px-8">
@@ -119,7 +144,9 @@ export function ToolShell({
         <div className={`${compact ? "mt-5" : "mt-8"} lg:grid lg:gap-10 ${cols}`}>
           {sections && sections.length > 0 && <SectionNav sections={sections} spy={railSpy} flash={railFlash} />}
           <div className="min-w-0 space-y-14">{children}</div>
-          {aside && <aside className={`${asideWideOnly ? "hidden xl:block" : "mt-10"} min-w-0 xl:sticky xl:top-20 xl:mt-0 xl:self-start`}>{aside}</aside>}
+          {/* (no taller than the screen below the bar, scrolling itself if it must; the half-step of padding keeps a
+              panel's focus ring from being clipped) */}
+          {aside && <aside className={`${asideWideOnly ? "hidden xl:block" : "mt-10"} min-w-0 xl:sticky xl:top-[var(--tool-top)] xl:-m-0.5 xl:max-h-[var(--tool-room)] xl:self-start xl:overflow-y-auto xl:p-0.5`}>{aside}</aside>}
         </div>
         {after && <div className="mt-14 min-w-0 space-y-14">{after}</div>}
       </div>
@@ -419,11 +446,12 @@ export function SectionNav({ sections, label = "On this page", spy: mode = "one"
     }
   };
   return (
-    <nav aria-label={label} className="-mx-4 mb-8 px-4 lg:mx-0 lg:mb-0 lg:px-0">
+    // (the whole rail sticks, its title too)
+    <nav aria-label={label} className="-mx-4 mb-8 px-4 lg:sticky lg:top-[var(--tool-top,6.625rem)] lg:z-[1] lg:mx-0 lg:mb-0 lg:self-start lg:px-0">
       <p className="mb-2 hidden text-xs font-semibold uppercase tracking-[0.18em] text-faint lg:block">{label}</p>
       {/* (a computer's rail no taller than the window, scrolling itself if it must; its thread is the rail's own
           background, so it runs the whole list as the list scrolls: .lab-rail in globals.css) */}
-      <ul ref={row} className="lab-rail relative flex gap-2 overflow-x-auto pb-1 lg:sticky lg:top-20 lg:max-h-[calc(100vh-7rem)] lg:flex-col lg:gap-0 lg:overflow-y-auto lg:overflow-x-hidden lg:pb-0">
+      <ul ref={row} className="lab-rail relative flex gap-2 overflow-x-auto pb-1 lg:max-h-[calc(var(--tool-room,calc(100vh-7.625rem))-1.5rem)] lg:flex-col lg:gap-0 lg:overflow-y-auto lg:overflow-x-hidden lg:pb-0">
         {sections.map((s) => {
           const cur = s.id === on;
           // "seen": every section in view; "one": the one being read

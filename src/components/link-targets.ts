@@ -11,7 +11,10 @@
  * tabs are this site, and noopener would stop a named tab from being found again (a new one every time).
  */
 import { useEffect } from "react";
-import { openIn, studyTarget } from "@/lib/browser-tabs";
+import { openIn, siteWindowName, standalone, studyTarget } from "@/lib/browser-tabs";
+import { isReaderPath, isStudyPath } from "@/lib/section-last";
+import { SITE_SIDE } from "@/lib/site";
+import { PUBLIC_LAB_PAGES } from "@/lib/study-lab";
 
 /** While mounted: a click on a link of this site gets the window `rule` names for its path (null: as it is). */
 export function useLinkTargets(rule: (pathname: string) => string | null, enabled = true) {
@@ -30,10 +33,32 @@ export function useLinkTargets(rule: (pathname: string) => string | null, enable
   }, [rule, enabled]);
 }
 
-/** Name this browser tab, unless it already has a name (DomainMove names a site's tab after the site). */
+/**
+ * The name a tab should take when a page asks for `name` (the study tab), or null to leave it be. A tab with no name
+ * takes it; so does a tab carrying the site's own name (DomainMove names every unnamed tab after the site, before the
+ * page's own code runs) when the page is an article, Study lab or Themes page (isStudyPath): otherwise a study page
+ * opened straight into a fresh tab kept the reader's name, and its verse links replaced it instead of opening the
+ * reader's tab (Fable, Dec 24). Left be: the installed app (one window), a reader page (the reader keeps its name), and
+ * a tab with any other name (the study tab itself, or a name given elsewhere). The cost, accepted: a link back from the
+ * sister site looks for the site-named tab and opens a new one; and Back from a renamed tab shows the reader in the
+ * study-named tab (its reader links then open a fresh site-named tab).
+ */
+export function studyTabName(current: string, name: string, host: string, pathname: string, isStandalone: boolean): string | null {
+  if (isStandalone) return null;
+  if (!current) return name;
+  if (current === name) return null;
+  if (current === siteWindowName(host) && !isReaderPath(pathname) && isStudyPath(pathname, LAB_PATHS)) return name;
+  return null;
+}
+const LAB_PATHS = PUBLIC_LAB_PAGES.map((p) => p.href);
+
+/** Name this browser tab the study tab (studyTabName says when). Verses Across only: Library Across has no study tab,
+ * and its site-named tab must keep its name so links from Verses Across find it again (Fable, Dec 24). */
 export function nameWindow(name: string) {
+  if (SITE_SIDE !== "scriptures") return;
   try {
-    if (!window.name) window.name = name;
+    const next = studyTabName(window.name, name, window.location.host, window.location.pathname, standalone());
+    if (next) window.name = next;
   } catch {
     /* fine without */
   }

@@ -25,7 +25,8 @@ const args = process.argv.slice(2);
 const serveOnly = args.includes("--serve");
 const live = args.includes("--live");
 const outDir = args.filter((a) => !a.startsWith("--"))[0] ?? "docs/study-lab-v3-shots/after";
-const tmp = path.join(os.tmpdir(), "va-preview-lab-landing");
+// (VA_PREVIEW_TMP: a folder of its own, so two runs at once don't share one Edge profile)
+const tmp = process.env.VA_PREVIEW_TMP ?? path.join(os.tmpdir(), "va-preview-lab-landing");
 mkdirSync(tmp, { recursive: true });
 
 // 1. the props the server page passes (src/app/study-lab/page.tsx)
@@ -192,6 +193,18 @@ async function shot(file: string, v: View, tall?: number) {
   if (tall) await cdp("Emulation.setDeviceMetricsOverride", { width: v.w, height: v.h, deviceScaleFactor: 1, mobile: v.phone });
   console.log("  shot", file);
 }
+// --tabs: the two-tab design only (scripts/lib/tab-check.ts)
+if (args.includes("--tabs")) {
+  const { tabCheck } = await import("./lib/tab-check");
+  const t = await tabCheck({ cdp: cdp as never, evalJs, sleep, open: (u: string) => open(DESK, u, 2500) }, `${base}/study-lab?__mode=adv`, "/study-lab");
+  console.log(JSON.stringify(t.report, null, 2));
+  console.log(t.fails.length ? `TABS: ${t.fails.length} FAILED\n - ${t.fails.join("\n - ")}` : "TABS: all checks pass");
+  ws.close();
+  edge.kill();
+  server.close();
+  process.exit(t.fails.length ? 1 : 0);
+}
+
 /**
  * Empty areas on a computer: in the top, the gap under the shorter of the two columns; on the grid, for each row of
  * groups, the gap between each group's last card text and the row's lowest one (what reads as a hole).

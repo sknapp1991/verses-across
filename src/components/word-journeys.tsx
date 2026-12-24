@@ -1421,7 +1421,7 @@ export function WordJourneys() {
             // (before hydration, and under 1280px where ToolShell hides it: the panel's place is kept, so nothing moves)
             <div aria-hidden className="h-[32rem] rounded-3xl bg-panel" />
           ) : (
-            <div id="wj-card" role="region" aria-label="The word" tabIndex={-1} className="max-h-[calc(100vh-6rem)] overflow-y-auto rounded-3xl bg-panel p-6 outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <div id="wj-card" role="region" aria-label="The word" tabIndex={-1} className="max-h-[calc(var(--tool-room,calc(100vh-7.625rem))-0.25rem)] overflow-y-auto rounded-3xl bg-panel p-6 outline-none focus-visible:ring-2 focus-visible:ring-accent">
               {card}
             </div>
           )

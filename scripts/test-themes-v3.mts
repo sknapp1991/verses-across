@@ -6,6 +6,8 @@
  *  - a theme page's server HTML (ThemeToolPage): the question as H1, a rail entry and a column per tradition, every
  *    shown passage, next in group, related, previous / next, the way back
  *  - the links into Themes from elsewhere (reader, drawer, Pop culture, sitemap) all name themes that exist
+ *  - round 4: no header rules, reader links by the two-tab rule (the other site's in a new tab), the finder (books
+ *    alone, short forms, typos), eased bands, the wash and its trail, the pop, reduced motion
  *  - Safari 15.6: none of the newer APIs or Tailwind's color-mix classes in the files this round touched
  *
  *   npx tsx scripts/test-themes-v3.mts
@@ -20,7 +22,10 @@ import { ThemeToolPage } from "../src/components/theme-view";
 import { loadThemeRefsStrict, type ThemeSummary } from "../src/lib/themes";
 import { loadThemeServer, relatedThemesServer, themeSeed } from "../src/lib/themes-server";
 import { themeQueryTitle } from "../src/lib/theme-titles";
-import { GROUP_TONES, cloudSizes, findChapter, groupSlug, groupTone, nextInGroup, readThemesView, themeCounts, themeGroups, themeWayOn, writeThemesView } from "../src/lib/themes-browse";
+import { GROUP_TONES, cloudSizes, findChapter, groupSlug, groupTone, nearBooks, nextInGroup, readFinder, readThemesView, suggestBooks, themeCounts, themeGroups, themeWayOn, typoDistance, writeThemesView } from "../src/lib/themes-browse";
+import { ALL as ALL_BOOKS } from "../src/lib/ref-jump";
+import { isStudyPath } from "../src/lib/section-last";
+import { chapterThemes, themesUnder, type ThemeRefs } from "../src/lib/theme-titles";
 import { hasGroupMark } from "../src/components/theme-marks";
 import { readListParams, writeListParams } from "../src/lib/lab-list";
 import { sitemapParts } from "../src/lib/sitemap-parts";
@@ -110,7 +115,9 @@ for (const t of scr) ok(html.includes(`href="/themes/${t.id}"`) && html.includes
 for (const g of groups) ok(html.includes(g.label), `index: group ${g.label}`);
 ok(html.includes("One theme, across traditions"), "index: the hero title");
 ok(html.includes("/lab-img/trees/more.webp"), "index: the painting");
-ok(/Start here[\s\S]*Forgiveness[\s\S]*Browse by group[\s\S]*Themes in a chapter/.test(html), "index: the three steps in order");
+// (round 4: the finder is step 2 and sits above the browser, my brother: "the search box at the bottom")
+ok(/Start here[\s\S]*Forgiveness[\s\S]*Themes in a book or chapter[\s\S]*Browse by group/.test(html), "index: the three steps in order");
+ok(html.indexOf('id="in-a-chapter"') < html.indexOf('id="browse"'), "index: the finder comes before the browser");
 ok(html.includes('href="/themes/forgiveness"'), "index: step 1 opens Forgiveness");
 ok(html.includes('href="#browse"') && html.includes('id="browse"'), "index: step 2 goes to the browser");
 ok(html.includes('id="in-a-chapter"') && html.includes('id="th-find-input"'), "index: the chapter finder");
@@ -230,7 +237,8 @@ for (const id of ["forgiveness", "sacrifice"]) {
   ok(!/readListParams|writeListParams|ThemesView|location\.search/.test(body), "panel list: never reads or writes the reader's ?g= / ?p= / ?view=");
   ok(/<ThemesList themes=\{THEMES\} \/>/.test(readFileSync("src/components/guided-reading.tsx", "utf8")), "Guided reading still embeds ThemesList");
 }
-// Themes' own bar: no section tabs (no Study lab place, window name or reader-link targeting)
+// Themes' own bar: no section tabs (no Study lab place); the pages are study-tab pages all the same (round 4,
+// useReaderTab; the behaviour is checked in a browser by scripts/preview-themes.mts round 4)
 ok(!/section=/.test(readFileSync("src/components/themes-top-bar.tsx", "utf8")), "Themes' bar has no section tabs");
 
 /* ---- links into Themes from elsewhere ---- */
@@ -323,7 +331,11 @@ for (const side of ["scriptures", "library"] as const) {
   for (const m of away) ok(/target="_blank"/.test(m[1]) && /rel="noopener"/.test(m[1]), `love: ${m[1]} opens in a new tab`);
   ok(page.includes("(opens in a new tab)"), "love: the new tab is said to screen readers");
   const here = anchors(page).filter((m) => m[0].indexOf("/read/") === 0);
-  ok(here.length > 10 && here.every((m) => !/target=/.test(m[1])), `love: (${here.length}, ${here.filter((m) => /target=/.test(m[1])).length} new-tab) this site's passages open in the same tab`);
+  // (round 4: this site's passages go to the reader's named tab, as an article's verses do: no target in the HTML, the
+  // click listener (link-targets.ts) names the tab; so no "_blank" and no ↗ on them)
+  ok(here.length > 10 && here.every((m) => !/target=/.test(m[1])), `love: (${here.length}, ${here.filter((m) => /target=/.test(m[1])).length} with a target) this site's passages carry no target of their own`);
+  ok((page.match(/\(opens in a new tab\)/g) ?? []).length === away.length, "love: only the other site's links say 'new tab'");
+  ok(anchors(page).filter((m) => m[0].indexOf("/themes") === 0).every((m) => !/target=/.test(m[1])), "love: theme-to-theme links stay in the tab");
   const foot = page.slice(page.indexOf('id="related-themes-nav"'));
   const footIds = [...foot.matchAll(/href="\/themes\/([a-z0-9-]+)"/g)].map((m) => m[1]);
   eq(footIds.length, new Set(footIds).size, `love: the foot names each theme once (${footIds.join(",")})`);
@@ -337,11 +349,117 @@ for (const side of ["scriptures", "library"] as const) {
   const lAway = anchors(lpage).filter((m) => /^https:\/\/(libraryacross|versesacross)\.com/.test(m[0]));
   ok(lAway.length > 0, `library ${ls.id}: links to the other site`);
   for (const m of lAway) ok(/target="_blank"/.test(m[1]) && /rel="noopener"/.test(m[1]), `library ${ls.id}: ${m[1]} opens in a new tab`);
-  ok(anchors(lpage).filter((m) => m[0].indexOf("/read/") === 0).every((m) => !/target=/.test(m[1])), `library ${ls.id}: this site's open in the same tab`);
+  ok(anchors(lpage).filter((m) => m[0].indexOf("/read/") === 0).every((m) => !/target=/.test(m[1])), `library ${ls.id}: this site's go by the reader-tab rule (no target of their own)`);
   // the rail: the shared one, with the new options off unless asked
   const shell = readFileSync("src/components/lab/tool-shell.tsx", "utf8");
   ok(/spy: mode = "one", flash = false/.test(shell), "tool-shell: the rail's new lighting and flash are opt-in");
   ok(!/IntersectionObserver\(/.test(shell), "tool-shell: the rail measures (no observer's narrow band)");
+}
+
+/* ---- round 4 (my brother, hub d8512f88 once more) ---- */
+{
+  const css = readFileSync("src/app/globals.css", "utf8");
+  const r3 = css.slice(css.indexOf("/* ===== Themes, round 3"), css.indexOf("/* ===== end Themes, round 3 ===== */"));
+  const r4 = css.slice(css.indexOf("/* ===== Themes, round 4"), css.indexOf("/* ===== end Themes, round 4 ===== */"));
+  const r4code = r4.replace(/\/\*[\s\S]*?\*\//g, "");
+  ok(r4.length > 2000, "CSS: the Themes round 4 block");
+  // 1. "remove the little bar in the headers": the cloud's rule, and the same kind under the list's and a theme page's headings
+  ok(!html.includes("th-group-rule") && !/\.th-group-rule/.test(r3 + r4code), "1: no rule in the cloud's group headers");
+  ok(!/\.th-list section\[data-thg\] > div:first-child/.test(r3) && !/left bottom \/ 100% 2px/.test(r3), "1: no rule under the list's group headings");
+  ok(/\.th-sec-head \{ padding-bottom: 0\.25rem; \}/.test(r3), "1: no rule under a theme page's section headings");
+  ok((html.match(/class="th-group-count"/g) ?? []).length === groups.length, "1: each group header keeps its count");
+  // 2. links into the reader: the two-tab design, as Articles. The behaviour (the Themes tab stays, the reader opens in
+  // its own tab, the installed app keeps one window) is checked in a real browser: scripts/preview-themes.mts round 4.
+  // Here, the server's HTML: this site's passages carry no target of their own (a click names the reader's tab), the
+  // other site's open a new tab (checked with Love above).
+  const listSrc = readFileSync("src/components/themes-list.tsx", "utf8");
+  const finderSrc = listSrc.slice(listSrc.indexOf("export function ChapterFinder"), listSrc.indexOf("export function ThemesList"));
+  ok(isStudyPath("/themes", []) && isStudyPath("/themes/forgiveness", []) && !isStudyPath("/themesx", []), "2: Themes pages are study-tab pages (from the reader they open in the study tab)");
+  // 3. the finder: books alone, short forms, misspellings, choices, nothing; this site's only
+  const f = (q: string) => readFinder(q);
+  const bookOf = (q: string) => { const a = f(q); return a.kind === "book" || a.kind === "chapter" ? `${a.book.work}/${a.book.id}${a.kind === "chapter" ? ` ${a.chapter}${a.exists ? "" : " past"}` : ""}${a.typed ? " guessed" : ""}` : a.kind; };
+  eq(bookOf("Proverbs"), "bible/pro", "3: Proverbs alone is the book");
+  eq(bookOf("malachi"), "bible/mal", "3: malachi alone is the book");
+  eq(bookOf("Malachi 3"), "bible/mal 3", "3: Malachi 3");
+  eq(bookOf("mal 3"), "bible/mal 3", "3: mal 3");
+  eq(bookOf("1 cor 13"), "bible/1co 13", "3: 1 cor 13");
+  eq(bookOf("1 cor"), "bible/1co", "3: 1 cor alone");
+  eq(bookOf("jn 3"), "bible/jhn 3", "3: jn 3 (a short form)");
+  eq(bookOf("John 15"), "bible/jhn 15", "3: John 15, as before");
+  eq(bookOf("MN 10"), "tipitaka/mn 10", "3: MN 10, as before");
+  eq(bookOf("provrbs"), "bible/pro guessed", "3: provrbs -> Proverbs (Did you mean)");
+  eq(bookOf("porverbs 3"), "bible/pro 3 guessed", "3: porverbs 3 -> Proverbs 3 (swapped letters)");
+  eq(bookOf("isiah 53"), "bible/isa 53 guessed", "3: isiah 53 -> Isaiah 53");
+  eq(bookOf("Revelations 21"), "bible/rev 21", "3: Revelations 21 is the Bible's Revelation");
+  eq(bookOf("John 99"), "bible/jhn 99 past", "3: John 99: no such chapter");
+  eq(f("xyzzy").kind, "none", "3: nothing like a book");
+  const none = f("xyzzy");
+  ok(none.kind === "none" && none.options.length >= 4 && none.options[0].name === "Proverbs", "3: nothing found offers books to try");
+  eq(f("").kind, "none", "3: empty");
+  eq(typoDistance("porverbs", "proverbs"), 1, "3: swapped neighbours count once");
+  eq(typoDistance("provrbs", "proverbs"), 1, "3: a dropped letter");
+  ok(suggestBooks("pro")[0].name === "Proverbs" && suggestBooks("mal")[0].name === "Malachi", "3: chips while typing, the Bible's first");
+  ok(suggestBooks("prov").length === 1, "3: Tanakh's Proverbs isn't a second Proverbs chip");
+  ok(nearBooks("ab").length === 0, "3: no guesses from two letters");
+  // every Bible book by its name, and with any one letter dropped (a planted typo per letter): found
+  const bible = ALL_BOOKS.filter((h) => h.item.work === "bible" && h.item.chapters);
+  let named = 0, dropped = 0, tries = 0;
+  for (const h of bible) {
+    const a = f(h.item.name);
+    if (a.kind === "book" && a.book.id === h.item.id) named++;
+    const nm = h.item.name;
+    if (nm.replace(/\W/g, "").length < 5) continue;
+    for (let i = 1; i < nm.length; i++) {
+      if (!/[a-z]/i.test(nm[i])) continue;
+      tries++;
+      const r = f(nm.slice(0, i) + nm.slice(i + 1));
+      if ((r.kind === "book" && r.book.id === h.item.id) || (r.kind === "choose" && r.options.some((o) => o.work === "bible" && o.id === h.item.id))) dropped++;
+    }
+  }
+  eq(named, bible.length, `3: every Bible book found by its name (${named}/${bible.length})`);
+  ok(dropped / tries >= 0.98, `3: a Bible book with a letter dropped is found (${dropped}/${tries})`);
+  // a book's themes and its chapters with themes, from the real refs.json
+  const refs = JSON.parse(readFileSync("public/themes/refs.json", "utf8")) as ThemeRefs;
+  const ids = scr.map((t) => t.id);
+  const pro = themesUnder(refs, "bible/pro", new Set(ids), ids);
+  ok(pro.length >= 5, `3: Proverbs has themes across the book (${pro.length})`);
+  ok(Array.from({ length: 31 }, (_, i) => chapterThemes(refs, `bible/pro/${i + 1}`, new Set(ids), ids).length).some((n) => n > 0), "3: some of Proverbs' chapters have themes");
+  // the box, friendlier: a visible label, examples in the placeholder, chips, a hint about spelling
+  ok(/<label for="th-find-input"[^>]*>A book, or a book and a chapter<\/label>/.test(html), "3: a visible label");
+  ok(html.includes('placeholder="Proverbs, John 15, Psalm 23…"'), "3: examples in the placeholder");
+  ok(/Try:[\s\S]*>Proverbs<\/button>[\s\S]*>John 15<\/button>[\s\S]*>Malachi<\/button>/.test(html), "3: example chips");
+  ok(html.includes("Spelling needn’t be exact") || html.includes("Spelling needn&rsquo;t be exact"), "3: says spelling needn't be exact");
+  ok(/class="th-chip [^"]*min-h-11/.test(html) && /th-ch inline-flex h-11 min-w-11/.test(finderSrc), "3: chips and chapter tiles are 44px");
+  ok(/<input id="th-find-input"[^>]*maxLength="80"/.test(html) || /<input[^>]*id="th-find-input"[^>]*maxLength="80"/i.test(html), "3: the box takes 80 characters at most");
+  ok(/id="th-find-out" tabindex="-1"/.test(html) && !/id="th-find-out"[^>]*aria-live/.test(html), "3: the answer takes focus, without aria-live as well");
+  ok(/Did you mean/.test(finderSrc) && /We couldn&rsquo;t find a book called/.test(finderSrc), "3: 'Did you mean' and a helpful none-found");
+  // 4. smoother gradients: eased masks (many stops), no two-stop "to nothing" bands left in round 3
+  ok(!/transparent 7rem|transparent 8rem|var\(--panel\) 9rem/.test(r3), "4: round 3's two-stop bands are gone");
+  const bandMask = /\.th-group::after[\s\S]*?mask-image: linear-gradient\(180deg,([^;]*)\);/.exec(r4code);
+  ok(!!bandMask && (bandMask[1].match(/rgba\(/g) ?? []).length >= 8, "4: the bands fade by an eased mask (8+ stops)");
+  ok(/\.th-trad::after/.test(r4code) && /\.th-book::after/.test(r4code) && /#th-spotlight\[data-thg\]::after/.test(r4code) && /\.th-list section\[data-thg\]::after/.test(r4code), "4: groups, list, spotlight, traditions and books share the fade");
+  ok(/\.th-word::before[\s\S]*radial-gradient\(closest-side/.test(r4code) && /\.th-row::after[\s\S]*linear-gradient\(90deg/.test(r4code), "4: hover fills are soft-edged (word glow, row fade)");
+  eq((r4code.match(/(^|[^-])mask-image:/g) ?? []).length, (r4code.match(/-webkit-mask-image:/g) ?? []).length, "4: every mask has its -webkit- twin (Safari 15.6)");
+  // 5. the wash: after the bar (which stays the shell's first child), the groups' colours; a theme page's in its group's
+  ok(/<div aria-hidden="true" class="th-wash-at"><span class="th-wash"><\/span><\/div><header/.test(html), "5: /themes has the wash, right before the hero");
+  ok(/\.th-wash \{[\s\S]*radial-gradient[\s\S]*radial-gradient[\s\S]*radial-gradient[\s\S]*radial-gradient/.test(r4code) && /html:not\(\.dark\) \.th-wash \{ opacity/.test(r4code), "5: the wash's blend, softer in light mode");
+  ok(/\.th-wash-at ~ header > div:first-child > span \{ display: none; \}/.test(r4code) && /-webkit-mask-composite: source-in; mask-composite: intersect;/.test(r4code), "5: the painting fades into the wash (no paper edge)");
+  ok(/\.th-wash-at ~ div::before \{[\s\S]*?22%[\s\S]*?40%[\s\S]*?60%[\s\S]*?80%[\s\S]*?98%/.test(r4code) && /\.th-wash-at\[data-thg\] ~ div::before/.test(r4code) && /\.th-wash-at ~ div \{ isolation: isolate; \}/.test(r4code), "5: a trail of colour the whole way down (index and theme pages)");
+  // 6. the pop: groups rise in turn, words of a chosen group too, the spotlight's drawing; all still with reduced motion
+  ok(/@keyframes th-rise/.test(r4code) && /\.th-group \{ animation: th-rise/.test(r4code), "6: the groups rise in");
+  ok((html.match(/class="th-group" style="--gi:\d+"/g) ?? []).length === groups.length, "6: each group's place for the stagger");
+  ok(html.includes('class="shrink-0 th-spot-mark"'), "6: the spotlight's large faint drawing");
+  const still = /@media \(prefers-reduced-motion: reduce\) \{([\s\S]*?)\n\}/.exec(r4code)?.[1] ?? "";
+  ok(/\.th-group, \.th-group-one \.th-word-in, \.th-spot-in \{ animation: none; \}/.test(still) && /\.th-word::before, \.th-word::after, \.th-row::after/.test(still), "6: reduced motion: no rising, fading or drawing in");
+  ok(!/color-mix|:has\(/.test(r4code), "CSS round 4: no color-mix, no :has");
+}
+{
+  // a theme page: its group's wash, no rule above Related themes
+  const love = scr.filter((t) => t.id === "love")[0];
+  const full = (await loadThemeServer("love"))!;
+  const page = decode(render(ThemeToolPage, { theme: love, heading: love.name, initial: themeSeed(full), related: [{ id: "forgiveness", name: "Forgiveness" }] }, "/themes/love"));
+  ok(new RegExp(`<div aria-hidden="true" class="th-wash-at" data-thg="${groupTone(love.group)}"><span class="th-wash th-wash-one"></span></div><header`).test(page), "5: a theme page's wash in its group's colour");
+  ok(!/id="related-themes-nav"[^>]*><span aria-hidden="true" class="mb-5 block h-px"/.test(page), "1: no rule over Related themes");
 }
 
 /* ---- Safari 15.6 and the color-mix rule, in this round's files ---- */

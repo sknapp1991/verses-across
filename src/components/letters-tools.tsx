@@ -1315,7 +1315,7 @@ export function LetterKey() {
   const ch = l && l.script === s ? l.ch : picked[s];
   const row = rowOf(s, ch) ?? LETTERS_OF[s][0];
   return (
-    <section id="tables" tabIndex={-1} aria-labelledby="tables-h" className="lt-key scroll-mt-28 space-y-4 rounded-3xl bg-panel p-5 outline-none xl:overflow-y-auto">
+    <section id="tables" tabIndex={-1} aria-labelledby="tables-h" className="lt-key scroll-mt-28 space-y-4 rounded-3xl bg-panel p-5 outline-none xl:max-h-[calc(var(--tool-room,calc(100vh-7.625rem))-0.25rem)] xl:overflow-y-auto">
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">Letter key</p>
         <h2 id="tables-h" className="font-serif text-xl font-semibold text-ink">

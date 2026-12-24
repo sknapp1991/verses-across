@@ -24,9 +24,11 @@ const root = process.cwd();
 const args = process.argv.slice(2);
 const serveOnly = args.includes("--serve");
 const r3Only = args.includes("--r3");
+const r4Only = args.includes("--r4");
 const live = args.includes("--live");
 const outDir = args.filter((a) => !a.startsWith("--"))[0] ?? "docs/study-lab-v3-shots/after";
-const tmp = path.join(os.tmpdir(), "va-preview-themes");
+// (VA_PREVIEW_TMP: a folder of its own, so two runs at once don't share one Edge profile)
+const tmp = process.env.VA_PREVIEW_TMP ?? path.join(os.tmpdir(), "va-preview-themes");
 mkdirSync(tmp, { recursive: true });
 const THEME = "forgiveness";
 
@@ -292,7 +294,7 @@ async function round3() {
     // nothing may hang off <main>'s bottom (absolute screen-reader-only words did), or the document can scroll
     r[`doc-overflow-${v.name}`] = await evalJs<string>(`document.documentElement.scrollHeight + "/" + document.documentElement.clientHeight`);
     check(/^(\d+)\/\1$/.test(r[`doc-overflow-${v.name}`] as string), `${v.name}: /themes: the document itself can scroll (${r[`doc-overflow-${v.name}`]})`);
-    await evalJs(`[...document.querySelectorAll('nav[aria-label="Start here"] li')].filter((li) => /Themes in a chapter/.test(li.textContent))[0].querySelector("a, button").click()`);
+    await evalJs(`[...document.querySelectorAll('nav[aria-label="Start here"] li')].filter((li) => /Themes in a book or chapter/.test(li.textContent))[0].querySelector("a, button").click()`);
     await sleep(1400);
     const after = await layout();
     const box = await evalJs<{ top: number; bottom: number; focus: string; h: number }>(`(() => { const i = document.getElementById("th-find-input"); const b = i.getBoundingClientRect(); return { top: Math.round(b.top), bottom: Math.round(b.bottom), focus: document.activeElement && document.activeElement.id, h: innerHeight }; })()`);
@@ -304,7 +306,7 @@ async function round3() {
     check(box.focus === "th-find-input", `${v.name}: the chapter box has focus (${box.focus})`);
     await shot(`themes-r3-start-step-${v.name}.png`, v);
     // twice more (a second click on the step mustn't drift either)
-    await evalJs(`[...document.querySelectorAll('nav[aria-label="Start here"] li')].filter((li) => /Themes in a chapter/.test(li.textContent))[0].querySelector("a, button").click()`);
+    await evalJs(`[...document.querySelectorAll('nav[aria-label="Start here"] li')].filter((li) => /Themes in a book or chapter/.test(li.textContent))[0].querySelector("a, button").click()`);
     await sleep(1200);
     const again = await layout();
     check(again.others.length === 0 && again.mainTop === before.mainTop, `${v.name}: Start step, second click: ${again.others.join("; ")} main top ${again.mainTop}`);
@@ -327,8 +329,10 @@ async function round3() {
   const wordBox = await evalJs<{ x: number; y: number }>(`(() => { const a = document.querySelector('.th-group a.th-word:not([data-lit])'); a.scrollIntoView({ block: "center" }); const b = a.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })()`);
   await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: wordBox.x, y: wordBox.y });
   await sleep(500);
-  r["cloud-hover"] = await evalJs<string>(`(() => { const a = document.querySelector(".th-word:hover"); return a ? a.textContent + " bg " + getComputedStyle(a).backgroundColor + " line " + getComputedStyle(a).boxShadow.slice(0, 40) : "none"; })()`);
-  check(/bg rgb/.test(r["cloud-hover"] as string) && !/rgba\(0, 0, 0, 0\)/.test(r["cloud-hover"] as string), "cloud: hover fills a word in");
+  // (round 4: the fill is a soft glow behind the word, its ::before, and a line drawn in, its ::after)
+  await sleep(400);
+  r["cloud-hover"] = await evalJs<string>(`(() => { const a = document.querySelector(".th-word:hover"); return a ? a.textContent + " glow " + getComputedStyle(a, "::before").opacity + " bg " + getComputedStyle(a, "::before").backgroundColor + " line " + getComputedStyle(a, "::after").transform : "none"; })()`);
+  check(/glow 1 bg rgb/.test(r["cloud-hover"] as string) && !/line matrix\(0,/.test(r["cloud-hover"] as string), "cloud: hover fills a word in");
   await shot("themes-r3-hover-cloud-desk.png", DESK);
   await evalJs(`[...document.querySelectorAll('[aria-label="Show the themes as"] button')].filter((b) => b.textContent === "List")[0].click()`);
   await sleep(900);
@@ -337,8 +341,9 @@ async function round3() {
   const rowBox = await evalJs<{ x: number; y: number }>(`(() => { const a = document.querySelectorAll(".th-row")[1]; const b = a.getBoundingClientRect(); return { x: b.left + 40, y: b.top + b.height / 2 }; })()`);
   await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: rowBox.x, y: rowBox.y });
   await sleep(500);
-  r["list-hover"] = await evalJs<string>(`(() => { const a = document.querySelector(".th-row:hover"); return a ? a.textContent.slice(0, 20) + " bg " + getComputedStyle(a).backgroundColor : "none"; })()`);
-  check(/bg rgb/.test(r["list-hover"] as string) && !/rgba\(0, 0, 0, 0\)/.test(r["list-hover"] as string), "list: hover fills a row in");
+  await sleep(400);
+  r["list-hover"] = await evalJs<string>(`(() => { const a = document.querySelector(".th-row:hover"); return a ? a.textContent.slice(0, 20) + " fill " + getComputedStyle(a, "::after").opacity + " bg " + getComputedStyle(a, "::after").backgroundColor : "none"; })()`);
+  check(/fill 1 bg rgb/.test(r["list-hover"] as string), "list: hover fills a row in");
   check(await evalJs<boolean>(`document.querySelectorAll(".th-list section[data-thg] h3 svg").length >= 8`), "list: a drawing by each group's heading");
   await shot("themes-r3-list-desk.png", DESK);
   await open(PHONE, `${base}/themes?__mode=simple`);
@@ -359,8 +364,9 @@ async function round3() {
   r["love-trad-colours"] = await evalJs<number>(`new Set([...document.querySelectorAll("article.th-trad")].map((a) => getComputedStyle(a).boxShadow)).size`);
   check((r["love-trad-colours"] as number) >= 6, "love: the traditions wear different hues");
   // links to the other site open in a new tab; this site's stay
-  r["love-links"] = await evalJs<string>(`(() => { const away = [...document.querySelectorAll('main a[href^="http"]')].filter((a) => /libraryacross\.com|versesacross\.com/.test(a.href)); const bad = away.filter((a) => a.target !== "_blank" || !/noopener/.test(a.rel)); const here = [...document.querySelectorAll('main a[href^="/read/"]')]; const wrong = here.filter((a) => a.target); return away.length + " to the other site (" + bad.length + " not new-tab); " + here.length + " here (" + wrong.length + " new-tab)"; })()`);
-  check(/^[1-9]\d* to the other site \(0 not new-tab\); [1-9]\d* here \(0 new-tab\)$/.test(r["love-links"] as string), `love: new-tab links (${r["love-links"]})`);
+  r["love-links"] = await evalJs<string>(`(() => { const away = [...document.querySelectorAll('main a[href^="http"]')].filter((a) => /libraryacross\.com|versesacross\.com/.test(a.href)); const bad = away.filter((a) => a.target !== "_blank" || !/noopener/.test(a.rel)); const here = [...document.querySelectorAll('main a[href^="/read/"]')]; const wrong = here.filter((a) => a.target); return away.length + " to the other site (" + bad.length + " not new-tab); " + here.length + " here (" + wrong.length + " with a target)"; })()`);
+  // (this site's carry no target in the page: a click names the reader's tab, round 4's check below)
+  check(/^[1-9]\d* to the other site \(0 not new-tab\); [1-9]\d* here \(0 with a target\)$/.test(r["love-links"] as string), `love: new-tab links (${r["love-links"]})`);
   // the foot: no theme named twice, no text twice
   r["love-foot"] = await evalJs<string>(`(() => { const foot = [...document.querySelectorAll('#related-themes-nav a, nav[aria-label="More themes"] a')]; const ids = foot.map((a) => a.getAttribute("href")); const texts = foot.map((a) => a.textContent.replace(/[←→\\s]+/g, " ").trim()); return ids.join(",") + " | dup ids " + (ids.length - new Set(ids).size) + " | texts " + texts.join(" / "); })()`);
   check(/dup ids 0 \|/.test(r["love-foot"] as string), `love: the foot names each theme once (${r["love-foot"]})`);
@@ -505,6 +511,179 @@ async function round3() {
   console.log(fails.length ? `ROUND 3: ${fails.length} FAILED\n - ${fails.join("\n - ")}` : "ROUND 3: all checks pass");
   return fails.length;
 }
+/**
+ * Round 4 (my brother, hub d8512f88 once more): no rule in the headers, new-tab passages, the finder's makeover
+ * (Proverbs, a typo, mal 3, nothing found, a chapter tile), the wash and the pop, light, Classic and a phone. Shots:
+ * docs/study-lab-v3-shots/after/themes-r4-*.png. `--r4` runs only this.
+ */
+async function round4() {
+  const r: Record<string, unknown> = {};
+  const fails: string[] = [];
+  const check = (cond: unknown, what: string) => {
+    if (!cond) fails.push(what);
+  };
+  const ask = (q: string, wait = 1500) =>
+    evalJs<string>(`(async () => { const i = document.getElementById("th-find-input"); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, ${JSON.stringify(q)}); i.dispatchEvent(new Event("input", { bubbles: true })); await new Promise((r) => setTimeout(r, 150)); i.form.requestSubmit(); await new Promise((r) => setTimeout(r, ${wait})); const o = document.querySelector("#th-find-out"); return o.textContent.replace(/\\s+/g, " ").trim(); })()`);
+  const toFinder = () => evalJs(`document.getElementById("in-a-chapter").scrollIntoView({ block: "start" })`);
+  for (const v of [DESK, PHONE]) {
+    const mode = v.phone ? "simple" : "adv";
+    await open(v, `${base}/themes?__mode=${mode}${v.phone ? "&view=cloud" : ""}`);
+    r[`hydration-${v.name}`] = await evalJs<string[]>("window.__E || ['no hydration']");
+    check((r[`hydration-${v.name}`] as string[]).length === 0, `${v.name}: no hydration errors`);
+    r[`sideways-${v.name}`] = await sideways(v);
+    check(/^main (\d+)\/\1$/.test(r[`sideways-${v.name}`] as string), `${v.name}: nothing sideways (${r[`sideways-${v.name}`]})`);
+    r[`doc-${v.name}`] = await evalJs<string>(`document.documentElement.scrollHeight + "/" + document.documentElement.clientHeight`);
+    check(/^(\d+)\/\1$/.test(r[`doc-${v.name}`] as string), `${v.name}: the document itself can't scroll (${r[`doc-${v.name}`]})`);
+    // 1. no rule in the group headers (the cloud's; the list's has no line under it either)
+    r[`rules-${v.name}`] = await evalJs<string>(`document.querySelectorAll(".th-group-rule").length + " rules; head items " + [...(document.querySelector(".th-group-head") || { children: [] }).children].map((c) => c.className.split(" ")[0]).join(",")`);
+    check(/^0 rules; head items th-group-icon,th-group-label,th-group-count$/.test(r[`rules-${v.name}`] as string), `${v.name}: the group header is icon, name, count (${r[`rules-${v.name}`]})`);
+    // 5. the wash behind the top, and the painting fading into it
+    r[`wash-${v.name}`] = await evalJs<string>(`(() => { const w = document.querySelector(".th-wash"); const b = w.getBoundingClientRect(); const img = document.querySelector("header img"); return "wash " + Math.round(b.top) + "+" + Math.round(b.height) + " layers " + (getComputedStyle(w).backgroundImage.match(/radial-gradient/g) || []).length + "; img mask " + (getComputedStyle(img).webkitMaskImage || getComputedStyle(img).maskImage).slice(0, 24) + "; first child " + document.querySelector("main").firstElementChild.className.slice(0, 20); })()`);
+    check(/layers [4-9]/.test(r[`wash-${v.name}`] as string) && /img mask linear-gradient/.test(r[`wash-${v.name}`] as string) && /first child sticky/.test(r[`wash-${v.name}`] as string), `${v.name}: the wash (${r[`wash-${v.name}`]})`);
+    await shot(`themes-r4-top-${v.name}.png`, v);
+    // 3. the finder, near the top now
+    await toFinder();
+    await sleep(300);
+    await shot(`themes-r4-finder-${v.name}.png`, v);
+    r[`finder-proverbs-${v.name}`] = await ask("Proverbs");
+    const tiles = await evalJs<string>(`document.querySelectorAll("#in-a-chapter .th-ch").length + " tiles, " + document.querySelectorAll("#in-a-chapter .th-ch[data-has]").length + " lit; read " + [...document.querySelectorAll("#th-find-out a")].filter((a) => /^Read/.test(a.textContent)).map((a) => a.getAttribute("href")).join(" ")`);
+    r[`finder-proverbs-tiles-${v.name}`] = tiles;
+    check(/Proverbs has verses in \d+ themes/.test(r[`finder-proverbs-${v.name}`] as string), `${v.name}: Proverbs alone shows the book's themes (${r[`finder-proverbs-${v.name}`]})`);
+    check(/^31 tiles, [1-9]\d* lit; read \/read\/bible\/pro/.test(tiles), `${v.name}: Proverbs' chapters, lit where they have themes, and a Read link (${tiles})`);
+    r[`finder-small-${v.name}`] = await evalJs<string[]>(`[...document.querySelectorAll("#in-a-chapter a, #in-a-chapter button, #in-a-chapter input")].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 43.5).map((e) => e.textContent.trim().slice(0, 20) + " " + Math.round(e.getBoundingClientRect().height))`);
+    check((r[`finder-small-${v.name}`] as string[]).length === 0, `${v.name}: the finder's targets are 44px (${(r[`finder-small-${v.name}`] as string[]).join("; ")})`);
+    await toFinder();
+    await sleep(300);
+    await shot(`themes-r4-finder-proverbs-${v.name}.png`, v, v.phone ? 1500 : 1100);
+    // a chapter tile
+    r[`finder-tile-${v.name}`] = await evalJs<string>(`(async () => { document.querySelector("#in-a-chapter .th-ch[data-has]").click(); await new Promise((r) => setTimeout(r, 900)); return document.querySelector("#th-find-out").textContent.replace(/\\s+/g, " ").trim() + " | box " + document.getElementById("th-find-input").value; })()`);
+    check(/Proverbs \d+ is in \d+ themes?/.test(r[`finder-tile-${v.name}`] as string) && /All of Proverbs/.test(r[`finder-tile-${v.name}`] as string), `${v.name}: a chapter tile shows that chapter (${r[`finder-tile-${v.name}`]})`);
+    r[`finder-typo-${v.name}`] = await ask("provrbs");
+    check(/Did you mean Proverbs\?/.test(r[`finder-typo-${v.name}`] as string), `${v.name}: provrbs -> Did you mean Proverbs? (${r[`finder-typo-${v.name}`]})`);
+    await toFinder();
+    await sleep(300);
+    await shot(`themes-r4-finder-typo-${v.name}.png`, v, v.phone ? 1500 : 1100);
+    r[`finder-mal3-${v.name}`] = await ask("mal 3");
+    check(/Malachi 3 is in \d+ themes?|None of Malachi 3/.test(r[`finder-mal3-${v.name}`] as string), `${v.name}: mal 3 (${r[`finder-mal3-${v.name}`]})`);
+    r[`finder-malachi-${v.name}`] = await ask("malachi");
+    check(/Malachi/.test(r[`finder-malachi-${v.name}`] as string) && !/couldn/.test(r[`finder-malachi-${v.name}`] as string), `${v.name}: malachi (${r[`finder-malachi-${v.name}`]})`);
+    r[`finder-jude-${v.name}`] = await ask("Jude 5");
+    check(/no chapter 5 in Jude: it has one chapter\./.test(r[`finder-jude-${v.name}`] as string) && !/Pick one below/.test(r[`finder-jude-${v.name}`] as string), `${v.name}: Jude 5, a one-chapter book (${r[`finder-jude-${v.name}`]})`);
+    r[`finder-a11y-${v.name}`] = await evalJs<string>(`(() => { const o = document.getElementById("th-find-out"); return "live " + o.getAttribute("aria-live") + " focus " + (document.activeElement === o) + " max " + document.getElementById("th-find-input").maxLength; })()`);
+    check(r[`finder-a11y-${v.name}`] === "live null focus true max 80", `${v.name}: the answer takes focus, no aria-live too; 80 characters at most (${r[`finder-a11y-${v.name}`]})`);
+    r[`finder-none-${v.name}`] = await ask("xyzzy", 400);
+    check(/We couldn’t find a book called “xyzzy”[\s\S]*Try:\s*Proverbs/.test(r[`finder-none-${v.name}`] as string), `${v.name}: nothing found, with books to try (${r[`finder-none-${v.name}`]})`);
+    // chips while typing
+    r[`finder-chips-${v.name}`] = await evalJs<string>(`(async () => { const i = document.getElementById("th-find-input"); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, "pro"); i.dispatchEvent(new Event("input", { bubbles: true })); await new Promise((r) => setTimeout(r, 200)); return [...document.querySelectorAll("#in-a-chapter form + div button")].map((b) => b.textContent).join(" | "); })()`);
+    check(/^Proverbs \|/.test(r[`finder-chips-${v.name}`] as string), `${v.name}: chips while typing (${r[`finder-chips-${v.name}`]})`);
+  }
+  // 2 + 4. a theme page: every passage in a new tab, the wash in its group's colour, no rules under the headings
+  for (const v of [DESK, PHONE]) {
+    await open(v, `${base}/themes/${R3}?__mode=${v.phone ? "simple" : "adv"}`, 2500);
+    r[`love-hydration-${v.name}`] = await evalJs<string[]>("window.__E || ['no hydration']");
+    check((r[`love-hydration-${v.name}`] as string[]).length === 0, `love ${v.name}: no hydration errors`);
+    // the two-tab design, as Articles: a click on a passage names the reader's tab (site-<host>), the installed app
+    // none; the other site's open a new tab with ↗; a theme link gets no target. (A later listener cancels each click
+    // after the page's own listener has run, so nothing really opens.)
+    r[`love-links-${v.name}`] = await evalJs<string>(`(() => {
+      const stop = (e) => e.preventDefault(); document.addEventListener("click", stop);
+      const here = [...document.querySelectorAll('main a[href^="/read/"]')].filter((a) => a.offsetParent);
+      const away = [...document.querySelectorAll('main a[href^="http"]')].filter((a) => /libraryacross|versesacross/.test(a.href));
+      const theme = [...document.querySelectorAll('main a[href^="/themes/"]')].filter((a) => a.offsetParent)[0];
+      here.slice(0, 3).forEach((a) => a.click()); theme.click();
+      const named = here.slice(0, 3).map((a) => a.getAttribute("target")).join(",");
+      document.removeEventListener("click", stop);
+      return here.length + " passages, clicked -> " + named + "; away " + away.length + " (" + away.filter((a) => a.target === "_blank" && /↗/.test(a.textContent)).length + " new-tab ↗); theme link target " + theme.getAttribute("target") + "; expect site-" + location.host;
+    })()`);
+    check(new RegExp(`^[1-9]\\d* passages, clicked -> (site-[^,]+),\\1,\\1; away (\\d+) \\(\\2 new-tab ↗\\); theme link target null; expect \\1$`).test(r[`love-links-${v.name}`] as string), `love ${v.name}: links (${r[`love-links-${v.name}`]})`);
+    r[`love-heads-${v.name}`] = await evalJs<string>(`[...document.querySelectorAll(".th-sec-head")].map((h) => getComputedStyle(h).backgroundImage).join(",")`);
+    check(!/gradient/.test(r[`love-heads-${v.name}`] as string), `love ${v.name}: no rule under section headings`);
+    r[`love-wash-${v.name}`] = await evalJs<string>(`(() => { const w = document.querySelector(".th-wash-one"); return w ? w.parentElement.getAttribute("data-thg") + " " + getComputedStyle(w).backgroundImage.slice(0, 40) : "none"; })()`);
+    check(/^wine radial-gradient/.test(r[`love-wash-${v.name}`] as string), `love ${v.name}: the wash in its group's colour (${r[`love-wash-${v.name}`]})`);
+    await shot(`themes-r4-theme-${v.name}.png`, v);
+    if (!v.phone) {
+      await evalJs(`${SCROLLER}.scrollTop = 420`);
+      await shot(`themes-r4-theme-bands-desk.png`, v);
+    }
+  }
+  // 2b. the two tabs, for real (Fable's finding on round 4): which tab a passage opens in. Three tabs: a fresh one (no
+  // name: Themes names itself the study tab, so the reader opens in its own tab and Themes stays); one the site already
+  // named after itself, as DomainMove does to every unnamed tab before the page's own code runs (a study page takes it
+  // over now: link-targets.ts studyTabName; before, the passage replaced the page, on Articles and the Study lab too);
+  // and the installed app (one window: no target). A real mouse click each time; the new tab, if any, is looked for and closed.
+  const tabRun = async (label: string, before: string, inject?: string) => {
+    let script: string | undefined;
+    if (inject) script = (await cdp<{ identifier: string }>("Page.addScriptToEvaluateOnNewDocument", { source: inject })).identifier;
+    await evalJs(`window.name = ${JSON.stringify(before)}`);
+    await open(DESK, `${base}/themes/${R3}?__mode=adv`, 2500);
+    const name = await evalJs<string>("window.name");
+    const box = await evalJs<{ x: number; y: number; href: string }>(`(() => { const a = [...document.querySelectorAll('main a[href^="/read/"]')].filter((x) => x.offsetParent)[0]; a.scrollIntoView({ block: "center" }); const b = a.getBoundingClientRect(); return { x: b.left + Math.min(20, b.width / 2), y: b.top + b.height / 2, href: a.getAttribute("href") }; })()`);
+    const pagesBefore = ((await cdp<{ targetInfos: { targetId: string; type: string; url: string }[] }>("Target.getTargets")).targetInfos).filter((t) => t.type === "page").map((t) => t.targetId);
+    await cdp("Input.dispatchMouseEvent", { type: "mousePressed", x: box.x, y: box.y, button: "left", clickCount: 1 });
+    await cdp("Input.dispatchMouseEvent", { type: "mouseReleased", x: box.x, y: box.y, button: "left", clickCount: 1 });
+    await sleep(2500);
+    const after = (await cdp<{ targetInfos: { targetId: string; type: string; url: string }[] }>("Target.getTargets")).targetInfos.filter((t) => t.type === "page");
+    const fresh = after.filter((t) => pagesBefore.indexOf(t.targetId) < 0);
+    // (only reader tabs count: headless Edge now and then opens a page of its own, a sign-in "/oauth/authorize")
+    const opened = fresh.filter((t) => /^\/read\//.test(new URL(t.url).pathname));
+    const here = await evalJs<string>("location.pathname").catch(() => "?");
+    for (const t of fresh) await cdp("Target.closeTarget", { targetId: t.targetId });
+    // (this page to the front again: a page left in the background runs no CSS transitions, which later checks need)
+    await cdp("Page.bringToFront");
+    if (script) await cdp("Page.removeScriptToEvaluateOnNewDocument", { identifier: script });
+    const out = `tab named ${JSON.stringify(name)}; clicked ${box.href.split("?")[0]}; new tabs ${opened.length}${opened.length ? " (" + opened.map((t) => new URL(t.url).pathname).join(",") + ")" : ""}; this tab now ${here}`;
+    r[`tabs-${label}`] = out;
+    return { name, opened: opened.length, here, out };
+  };
+  const fresh = await tabRun("fresh", "");
+  check(fresh.name === "va-study" && fresh.opened === 1 && fresh.here === `/themes/${R3}`, `tabs: a fresh tab: Themes stays and the reader opens in its own tab (${fresh.out})`);
+  // a tab already named the study tab: left as it is, and Themes stays
+  const again = await tabRun("fresh-again", "va-study");
+  check(again.opened === 1 && again.here === `/themes/${R3}`, `tabs: the study tab again: Themes stays (${again.out})`);
+  const named = await tabRun("site-named", "", `if (!window.name) window.name = "site-" + location.host;`);
+  check(named.name === "va-study" && named.opened === 1 && named.here === `/themes/${R3}`, `tabs: a tab the site named after itself (DomainMove): Themes takes it over as the study tab, stays, and the reader opens in its own tab (${named.out})`);
+  const app = await tabRun("standalone", "", `Object.defineProperty(navigator, "standalone", { get: () => true });`);
+  check(app.opened === 0, `tabs: the installed app opens no new tab (${app.out})`);
+  await evalJs(`window.name = ""`);
+
+  // 4. hover, light mode, Classic
+  await open(DESK, `${base}/themes?__mode=adv`);
+  await evalJs(`document.getElementById("browse").scrollIntoView({ block: "start" })`);
+  await sleep(300);
+  const wordBox = await evalJs<{ x: number; y: number }>(`(() => { const a = [...document.querySelectorAll('.th-group a.th-word:not([data-lit])')][3]; const b = a.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })()`);
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: wordBox.x, y: wordBox.y });
+  await sleep(700);
+  r["hover-word"] = await evalJs<string>(`(() => { const a = document.querySelector(".th-word:hover"); return a ? a.textContent + " glow " + getComputedStyle(a, "::before").opacity + " line " + getComputedStyle(a, "::after").transform + "; spotlight " + document.querySelector("#th-spotlight .th-spot-in p:nth-of-type(2)").textContent : "none"; })()`);
+  check(/glow 1 line (none|matrix\(1, 0, 0, 1)/.test(r["hover-word"] as string), `hover: a word glows and is underlined (${r["hover-word"]})`);
+  await shot("themes-r4-cloud-desk.png", DESK);
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: 5, y: 5 });
+  for (const [dark, pal, name] of [["0", "", "light"], ["0", "classic", "classic-light"], ["1", "classic", "classic-dark"]]) {
+    await open(DESK, `${base}/themes?__mode=adv&__dark=${dark}${pal ? `&__pal=${pal}` : ""}`);
+    await shot(`themes-r4-${name}-desk.png`, DESK);
+    await evalJs(`document.getElementById("browse").scrollIntoView({ block: "start" })`);
+    await shot(`themes-r4-${name}-cloud-desk.png`, DESK);
+    await open(DESK, `${base}/themes/${R3}?__mode=adv&__dark=${dark}${pal ? `&__pal=${pal}` : ""}`, 2500);
+    await shot(`themes-r4-${name}-theme-desk.png`, DESK);
+  }
+  // 6. reduced motion: the groups are there at once
+  stillMotion = true;
+  await open(DESK, `${base}/themes?__mode=adv`, 600);
+  r["still"] = await evalJs<string>(`[...document.querySelectorAll(".th-group")].map((g) => getComputedStyle(g).animationName + "/" + getComputedStyle(g).opacity).slice(0, 3).join(" ")`);
+  check(/^none\/1 none\/1 none\/1$/.test(r["still"] as string), `reduced motion: no rising (${r["still"]})`);
+  stillMotion = false;
+  r["logs"] = logs.splice(0);
+  r["fails"] = fails;
+  console.log(JSON.stringify(r, null, 2));
+  console.log(fails.length ? `ROUND 4: ${fails.length} FAILED\n - ${fails.join("\n - ")}` : "ROUND 4: all checks pass");
+  return fails.length;
+}
+if (r4Only) {
+  const bad = await round4();
+  ws.close();
+  edge.kill();
+  server.close();
+  process.exit(bad ? 1 : 0);
+}
 if (r3Only) {
   const bad = await round3();
   ws.close();
@@ -557,8 +736,8 @@ for (const v of [PHONE, DESK]) {
   report[`step3-focus-${v.name}`] = await evalJs<string>("document.activeElement && document.activeElement.id");
   await evalJs(`[...document.querySelectorAll("#in-a-chapter button")].filter((b) => b.textContent === "John 15")[0].click()`);
   await sleep(2500);
-  report[`finder-${v.name}`] = await evalJs<string>(`(document.querySelector("#in-a-chapter [aria-live]") || {}).textContent`);
-  report[`finder-quran-${v.name}`] = await evalJs<string>(`(async () => { const i = document.getElementById("th-find-input"); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, "Quran 2"); i.dispatchEvent(new Event("input", { bubbles: true })); await new Promise((r) => setTimeout(r, 100)); i.form.requestSubmit(); await new Promise((r) => setTimeout(r, 2000)); const o = document.querySelector("#in-a-chapter [aria-live]"); return o.textContent + " | " + [...o.querySelectorAll("a")].map((a) => a.getAttribute("href")).slice(0, 2).join(" "); })()`);
+  report[`finder-${v.name}`] = await evalJs<string>(`(document.querySelector("#th-find-out") || {}).textContent`);
+  report[`finder-quran-${v.name}`] = await evalJs<string>(`(async () => { const i = document.getElementById("th-find-input"); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, "Quran 2"); i.dispatchEvent(new Event("input", { bubbles: true })); await new Promise((r) => setTimeout(r, 100)); i.form.requestSubmit(); await new Promise((r) => setTimeout(r, 2000)); const o = document.querySelector("#th-find-out"); return o.textContent + " | " + [...o.querySelectorAll("a")].map((a) => a.getAttribute("href")).slice(0, 2).join(" "); })()`);
   await shot(`themes-${v.name}-chapter.png`, v);
 
   // a theme page
@@ -607,7 +786,7 @@ const chosen = await evalJs<string>("location.href");
 await open(PHONE, chosen);
 report["phone-cloud-reload"] = `${new URL(chosen).search} | ${await seen()}`;
 // a chapter the book hasn't got: said plainly, no Read link
-report["finder-past"] = await evalJs<string>(`(async () => { const i = document.getElementById("th-find-input"); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, "MN 999"); i.dispatchEvent(new Event("input", { bubbles: true })); await new Promise((r) => setTimeout(r, 100)); i.form.requestSubmit(); await new Promise((r) => setTimeout(r, 500)); const o = document.querySelector("#in-a-chapter [aria-live]"); return o.textContent + " | links " + o.querySelectorAll("a").length; })()`);
+report["finder-past"] = await evalJs<string>(`(async () => { const i = document.getElementById("th-find-input"); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, "MN 999"); i.dispatchEvent(new Event("input", { bubbles: true })); await new Promise((r) => setTimeout(r, 100)); i.form.requestSubmit(); await new Promise((r) => setTimeout(r, 500)); const o = document.querySelector("#th-find-out"); return o.textContent + " | links " + o.querySelectorAll("a").length; })()`);
 // the Guided reading panel's Themes tab (the plain list, as before): nothing of the cloud, and the address untouched
 await open(PHONE, `${base}/__panel?__mode=simple&g=keep`);
 report["panel"] = await evalJs<string>(`document.querySelectorAll('main a[href^="/themes/"]').length + " links; toggle " + !!document.querySelector('[aria-label="Show the themes as"]') + "; rail " + !!document.querySelector('nav[aria-label="Groups of themes"]') + "; address " + location.search`);
@@ -619,7 +798,7 @@ await shot("themes-light-desk.png", DESK);
 await open(DESK, `${base}/themes/${THEME}?__mode=adv&__dark=0`);
 await shot(`themes-${THEME}-light-desk.png`, DESK);
 console.log(JSON.stringify(report, null, 2));
-const r3bad = await round3();
+const r3bad = (await round3()) + (await round4());
 ws.close();
 edge.kill();
 server.close();

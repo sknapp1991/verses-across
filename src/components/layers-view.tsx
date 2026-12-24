@@ -1201,18 +1201,6 @@ const SECTIONS: ShellSection[] = [
 const TAB_OF: Record<string, Tab> = { "#verse-gen": "gen", "#verse-jhn": "jhn", "#verse-fatiha": "fatiha" };
 
 /**
- * Keeping "On this page" and the letter key in view while the page scrolls (my brother, hub fee6cfd5: "anchor 'letter
- * key' and 'on this page' so they dont scroll past view"). They were sticky already, but at ToolShell's top-20 (80px),
- * under a top bar ~94px tall: the rail's title went under the bar and the key's head was cut. Here, from 1024px the whole
- * rail (its title too) sticks just below the bar, and from 1280px the key does, no taller than the screen left (it
- * scrolls inside). --lt-bar is the bar's measured height; 94px until measured. Unlayered, so it wins over the
- * utilities. (The same fix belongs in tool-shell.tsx for every tool: see the hand-back.)
- */
-const STICKY_CSS = `[data-letters]{--lt-top:calc(var(--lt-bar,94px) + 0.75rem)}
-@media (min-width:1024px){[data-letters] nav[aria-label="On this page"]{position:sticky;top:var(--lt-top);align-self:start;z-index:1}[data-letters] nav[aria-label="On this page"]>ul{position:relative;top:auto}}
-@media (min-width:1280px){[data-letters] aside{top:var(--lt-top)}[data-letters] .lt-key{max-height:calc(100vh - var(--lt-top) - 1rem)}}`;
-
-/**
  * Below 1280px the letter key is at the end of the page: a round "Key" button at the foot of the screen goes there, and
  * then reads "Back" to return to the same place (my brother: the key should be easy to reach). On a computer the key
  * is the side panel, always in view, and the button isn't shown.
@@ -1327,29 +1315,10 @@ export function LayersView() {
     { label: "Count a word or name", hint: "Type it in English: peace, love, David", href: "#count" },
     { label: "Famous numbers", hint: "26, 18, 666, 786 and more", href: "#famous" },
   ];
-  // the top bar's height (with the Articles | Study lab tabs it is ~94px, taller than ToolShell's top-20 sticky offset,
-  // so the rail's title and the key's head slid under it): the sticky rail and key sit just below it (STICKY_CSS)
-  const wrap = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = wrap.current;
-    const bar = el?.querySelector(".sticky.top-0") as HTMLElement | null;
-    if (!el || !bar) return;
-    const set = () => el.style.setProperty("--lt-bar", `${Math.round(bar.getBoundingClientRect().height)}px`);
-    set();
-    window.addEventListener("resize", set);
-    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(set);
-    ro?.observe(bar);
-    return () => {
-      window.removeEventListener("resize", set);
-      ro?.disconnect();
-    };
-  }, []);
   return (
     <ViewCtx.Provider value={{ view, setView }}>
       <LabPage>
         <LetterLight />
-        <style>{STICKY_CSS}</style>
-        <div ref={wrap} data-letters="">
         <ToolShell
           inside
           compact
@@ -1393,7 +1362,6 @@ export function LayersView() {
           <VerseCounter />
           <Facts />
         </ToolShell>
-        </div>
         <KeyJump />
         <LetterCaption />
       </LabPage>

@@ -19,18 +19,22 @@
  * Safari 15.6: no :has, no Array.at, no color-mix.
  */
 import Link from "next/link";
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { ALL, readListParams, writeListParams } from "@/lib/lab-list";
 import { readHref, DEFAULT_VERSIONS } from "@/lib/catalog";
-import { sideOfWork, useSide, type Side } from "@/lib/side";
-import { chapterThemes } from "@/lib/theme-titles";
+import { useSide, type Side } from "@/lib/side";
+import { enterStudyPage, readerTarget } from "@/lib/browser-tabs";
+import { isReaderPath, STUDY_WINDOW } from "@/lib/section-last";
+import { SITE_SIDE } from "@/lib/site";
+import { nameWindow, useLinkTargets } from "./link-targets";
+import { chapterThemes, themesUnder, type ThemeRefs } from "@/lib/theme-titles";
 import { loadThemeRefsStrict, type ThemeSummary } from "@/lib/themes";
-import { THEMES_PAINTING, cloudSizes, findChapter, groupSlug, groupTone, readThemesView, themeCounts, themeGroups, writeThemesView, type ThemesView } from "@/lib/themes-browse";
+import { THEMES_PAINTING, cloudSizes, groupSlug, groupTone, readFinder, readThemesView, suggestBooks, themeCounts, themeGroups, writeThemesView, type FinderBook, type ThemesView } from "@/lib/themes-browse";
 import { ItemBrowser } from "./lab/item-browser";
 import { FlowSection, ToolShell, type StartStep } from "./lab/tool-shell";
 import { ThemesTopBar } from "./themes-top-bar";
 import { RAIL_ITEM, railItemState } from "./landing-bits";
-import { GroupMark } from "./theme-marks";
+import { GroupMark, ThemesWash } from "./theme-marks";
 
 
 const smooth = (): ScrollBehavior => (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
@@ -40,29 +44,35 @@ const isLibrary = (themes: readonly ThemeSummary[]) => themes.length > 0 && them
 /** The whole /themes page. */
 export function ThemesIndex({ themes }: { themes: ThemeSummary[] }) {
   const lib = isLibrary(themes);
+  useReaderTab();
   const groups = themeGroups(themes);
   const first = themes.filter((t) => t.id === "forgiveness")[0] ?? themes[0];
+  // (round 4, my brother: "make the search box at the bottom easier": the finder is step 2 now, and sits above the
+  // browser, so it is one short scroll from the top instead of below every group)
+  const finderStep: StartStep = {
+    label: "Themes in a book or chapter",
+    hint: "Type Proverbs, or John 15. Spelling needn’t be exact",
+    onClick: () => {
+      const sec = document.getElementById("in-a-chapter");
+      if (sec) sec.scrollIntoView({ block: "start", behavior: smooth() });
+      window.setTimeout(() => document.getElementById("th-find-input")?.focus({ preventScroll: true }), 0);
+    },
+  };
   const steps: StartStep[] = [
     ...(first ? [{ label: first.name, hint: lib ? `One theme, ${first.books} books side by side` : `One theme, ${first.traditions} traditions side by side`, href: `/themes/${first.id}` }] : []),
-    { label: "Browse by group", hint: `${groups.length} groups, as a word cloud or a list`, href: "#browse" },
     // (the chapter finder is Verses Across's: on Library Across a chapter of a book has its themes at its end)
-    ...(lib
-      ? []
-      : [
-          {
-      label: "Themes in a chapter",
-      hint: "Type a chapter, see the themes its verses are in",
-      onClick: () => {
-        const sec = document.getElementById("in-a-chapter");
-        if (sec) sec.scrollIntoView({ block: "start", behavior: smooth() });
-        window.setTimeout(() => document.getElementById("th-find-input")?.focus({ preventScroll: true }), 0);
-      },
-          },
-        ]),
+    ...(lib ? [] : [finderStep]),
+    { label: "Browse by group", hint: `${groups.length} groups, as a word cloud or a list`, href: "#browse" },
   ];
   return (
     <ToolShell
-      bar={<ThemesTopBar index />}
+      // (the wash: a soft blend of the groups' colours behind the top, round 4; after the bar, which must stay first)
+      bar={
+        <>
+          <ThemesTopBar index />
+          <ThemesWash />
+        </>
+      }
       kicker="Themes"
       title={lib ? "One theme, across the books" : "One theme, across traditions"}
       lede={
@@ -96,6 +106,16 @@ export function ThemesIndex({ themes }: { themes: ThemeSummary[] }) {
           Without it they hang off the bottom of the window, the document itself can scroll, and "Themes in a chapter"
           scrolled it, shifting the whole page up under the top bar: my brother's "glitch in site layout/clipping") */}
       <div className="relative space-y-14">
+      {!lib && (
+      <FlowSection
+        id="in-a-chapter"
+        kicker="From your reading"
+        title="Themes in a book or chapter"
+        lede={<p>Type a book, or a book and a chapter, and see the themes its verses are among the strongest passages for.</p>}
+      >
+        <ChapterFinder themes={themes} />
+      </FlowSection>
+      )}
       <FlowSection
         id="browse"
         kicker="Browse"
@@ -104,16 +124,6 @@ export function ThemesIndex({ themes }: { themes: ThemeSummary[] }) {
       >
         <ThemesBrowser themes={themes} />
       </FlowSection>
-      {!lib && (
-      <FlowSection
-        id="in-a-chapter"
-        kicker="From your reading"
-        title="Themes in a chapter"
-        lede={<p>Type a chapter and see which themes its verses are among the strongest passages for.</p>}
-      >
-        <ChapterFinder themes={themes} />
-      </FlowSection>
-      )}
       </div>
     </ToolShell>
   );
@@ -206,8 +216,9 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
   const lit = inView.filter((t) => t.id === spot)[0] ?? inView.filter((t) => t.id === "forgiveness")[0] ?? biggest;
   const groupLabel = groups.filter((g) => g.id === group)[0]?.label;
 
-  const word = (t: ThemeSummary) => (
-    <li key={t.id} className="inline">
+  // (i: its place in its group, for the words' staggered arrival: round 4's "pop", globals.css .th-word)
+  const word = (t: ThemeSummary, i: number) => (
+    <li key={t.id} className="th-word-in inline" style={{ "--i": Math.min(i, 14) } as CSSProperties}>
       <Link
         href={`/themes/${t.id}`}
         onMouseEnter={() => setSpot(t.id)}
@@ -284,7 +295,7 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
         <div className={view === null ? "th-pre-cloud" : undefined}>
         <div className="lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8">
           <nav aria-label="Groups of themes" className="th-rail -mx-4 mb-4 px-4 lg:mx-0 lg:mb-0 lg:px-0">
-            <ul className="flex gap-2 overflow-x-auto pb-1 lg:sticky lg:top-20 lg:flex-col lg:gap-0.5 lg:overflow-visible">
+            <ul className="flex gap-2 overflow-x-auto pb-1 lg:sticky lg:top-[var(--tool-top,4.0625rem)] lg:flex-col lg:gap-0.5 lg:overflow-visible">
               {[{ id: ALL, label: "All" }, ...groups].map((g) => (
                 <li key={g.id} className="shrink-0 lg:shrink" data-thg={tones[g.id]}>
                   <button type="button" aria-pressed={g.id === group} onClick={() => choose(g.id)} className={`${RAIL_ITEM} ${railItemState(g.id === group)}`}>
@@ -303,14 +314,13 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
               </h3>
               {group === ALL ? (
                 <div className="space-y-5">
-                  {groups.map((g) => (
-                    <section key={g.id} data-thg={tones[g.id]} className="th-group" aria-labelledby={`${status}-${g.id}`}>
+                  {groups.map((g, gi) => (
+                    <section key={g.id} data-thg={tones[g.id]} className="th-group" style={{ "--gi": gi } as CSSProperties} aria-labelledby={`${status}-${g.id}`}>
                       <h4 id={`${status}-${g.id}`} className="th-group-head">
                         <span className="th-group-icon">
                           <GroupMark id={g.id} />
                         </span>
                         <span className="th-group-label">{g.label}</span>
-                        <span aria-hidden className="th-group-rule" />
                         <span className="th-group-count">{counts[g.id] ?? 0}<span className="sr-only"> themes</span></span>
                       </h4>
                       <ul className="-mx-1.5 mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0">{themes.filter((t) => t.group === g.label).map(word)}</ul>
@@ -318,13 +328,12 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
                   ))}
                 </div>
               ) : (
-                <div data-thg={tones[group]} className="th-group">
+                <div key={group} data-thg={tones[group]} className="th-group th-group-one">
                   <p className="th-group-head">
                     <span className="th-group-icon">
                       <GroupMark id={group} />
                     </span>
                     <span className="th-group-label">{groupLabel}</span>
-                    <span aria-hidden className="th-group-rule" />
                     <span className="th-group-count">{inView.length}<span className="sr-only"> themes</span></span>
                   </p>
                   <ul className="-mx-1.5 mt-3 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1 py-4 md:py-8">{inView.map(word)}</ul>
@@ -334,17 +343,22 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
             {/* the spotlight: what hover or focus points at (a computer); a phone's tap opens the theme itself */}
             {lit && (
               <div className="hidden md:block">
-                <div id="th-spotlight" data-thg={tones[groupSlug(lit.group)]} className="sticky top-20 rounded-3xl bg-panel p-5">
-                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-faint">
-                    <GroupMark id={groupSlug(lit.group)} size={16} className="th-mark" />
-                    {lit.group}
-                  </p>
-                  <p className="mt-1 font-serif text-2xl font-semibold leading-tight text-ink">{lit.name}</p>
-                  <p className="mt-2 text-sm leading-relaxed">{lit.text}</p>
-                  <p className="mt-2 text-xs tabular-nums text-faint">{themeCounts(lit)}</p>
-                  <Link href={`/themes/${lit.id}`} tabIndex={-1} className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent hover:underline">
-                    Open {lit.name} <span aria-hidden>→</span>
-                  </Link>
+                <div id="th-spotlight" data-thg={tones[groupSlug(lit.group)]} className="sticky top-[var(--tool-top,4.0625rem)] overflow-hidden rounded-3xl bg-panel p-5">
+                  {/* (a new theme fades in: round 4's "pop"; still with reduced motion) */}
+                  <div key={lit.id} className="th-spot-in">
+                    {/* its group's drawing, large and faint in the corner (decoration) */}
+                    <GroupMark id={groupSlug(lit.group)} size={120} className="th-spot-mark" />
+                    <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-faint">
+                      <GroupMark id={groupSlug(lit.group)} size={16} className="th-mark" />
+                      {lit.group}
+                    </p>
+                    <p className="mt-1 font-serif text-2xl font-semibold leading-tight text-ink">{lit.name}</p>
+                    <p className="mt-2 text-sm leading-relaxed">{lit.text}</p>
+                    <p className="mt-2 text-xs tabular-nums text-faint">{themeCounts(lit)}</p>
+                    <Link href={`/themes/${lit.id}`} tabIndex={-1} className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent hover:underline">
+                      Open {lit.name} <span aria-hidden>→</span>
+                    </Link>
+                  </div>
                 </div>
               </div>
             )}
@@ -356,49 +370,70 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
   );
 }
 
-/** "John 15" -> the themes its verses are in (the same list the reader shows at the chapter's end). */
+const toReader = (pathname: string) => (isReaderPath(pathname) ? readerTarget() : null);
+/**
+ * Themes is a study-tab page, exactly as an article or a Study lab page is (round 4, my brother asked why Themes' links
+ * behaved differently; the two-tab design, browser-tabs.ts and link-targets.ts): this tab is the study tab unless it
+ * already has a name, the page counts itself in as a study page (Previous page, RefLink and the helper send reader pages
+ * to the reader's tab), and links into the reader open in the reader's tab, one, reused. From the reader, Themes opens
+ * in the study tab (section-last.ts isStudyPath). The installed app stays in its one window; Library Across has no
+ * study tab. Links to the other site keep their own new tab (target="_blank", ↗); theme-to-theme links stay here.
+ * (The same calls, in the same order, as section-tabs.tsx SectionTabs.)
+ */
+export function useReaderTab() {
+  useEffect(() => {
+    nameWindow(STUDY_WINDOW);
+    return enterStudyPage();
+  }, []);
+  useLinkTargets(toReader, SITE_SIDE === "scriptures");
+}
+
+type FinderResult =
+  | { state: "loading" }
+  | { state: "error" }
+  | { state: "choose"; q: string; options: FinderBook[]; num: number }
+  | { state: "none"; q: string; options: FinderBook[] }
+  | { state: "chapter"; book: FinderBook; chapter: number; href: string; list: ThemeSummary[]; typed?: string }
+  | { state: "book"; book: FinderBook; href: string; list: { t: ThemeSummary; passages: number }[]; has: boolean[]; typed?: string; past?: number };
+
+/** Books with this many chapters or more show the first CHAPTERS_SHOWN, then "All N chapters" (Psalms has 150). */
+const CHAPTERS_SHOWN = 30;
+/** A book's themes shown before "All N themes". */
+const BOOK_THEMES_SHOWN = 12;
+const CHIP = "th-chip inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent";
+const FINDER_EXAMPLES = ["Proverbs", "John 15", "Psalm 23", "Malachi", "1 Corinthians 13"];
+
+/**
+ * The finder (round 4, my brother: "what if i dont type in something correctly. or something like proverbs. or
+ * malachi"): a chapter ("John 15", "mal 3", "1 cor 13", "MN 10") shows the themes its verses are in; a book alone
+ * ("Proverbs") the themes across the whole book and its chapters to pick from (the ones with themes lit); a misspelling
+ * ("provrbs") the closest book, said as "Did you mean Proverbs?"; nothing found, books to try. Chips under the box
+ * suggest books while typing. From /themes/refs.json, loaded when first asked (Verses Across only).
+ */
 export function ChapterFinder({ themes }: { themes: ThemeSummary[] }) {
   const lib = isLibrary(themes);
+  const side = lib ? "library" : "scriptures";
   const [q, setQ] = useState("");
-  const [res, setRes] = useState<
-    | { state: "loading" }
-    | { state: "bad"; q: string }
-    | { state: "past"; book: string; chapter: number; chapters: number }
-    | { state: "error" }
-    | { state: "done"; label: string; href: string; list: ThemeSummary[] }
-    | null
-  >(null);
+  const [res, setRes] = useState<FinderResult | null>(null);
+  const [allCh, setAllCh] = useState(false);
+  const [allTh, setAllTh] = useState(false);
   const out = useRef<HTMLDivElement>(null);
   // the latest ask only: an older load that lands late changes nothing
   const ask = useRef(0);
   const focusOut = () => window.setTimeout(() => out.current?.focus(), 0);
-  const run = (text: string) => {
+  const ids = themes.map((t) => t.id);
+  const allowed = new Set(ids);
+  const byId = (id: string) => themes.filter((t) => t.id === id)[0];
+  const hrefOf = (b: FinderBook, chapter: number) => readHref({ work: b.work, book: b.id, chapter }, DEFAULT_VERSIONS[b.work] ?? []);
+  /** Loads refs.json (once), then shows what `make` builds from it. */
+  const withRefs = (make: (refs: ThemeRefs) => FinderResult) => {
     const n = ++ask.current;
-    // "John 15", "Psalm 23", "Quran 2", "MN 10"…; this site's works only (Verses Across: the scriptures)
-    const hit = findChapter(text);
-    const work = hit?.item.work;
-    if (!hit || !work || sideOfWork(work) !== (lib ? "library" : "scriptures")) {
-      setRes({ state: "bad", q: text });
-      focusOut();
-      return;
-    }
-    // (no such chapter: say so, and no Read link)
-    if (!hit.exists) {
-      setRes({ state: "past", book: hit.item.name, chapter: hit.chapter, chapters: hit.item.chapters ?? 0 });
-      focusOut();
-      return;
-    }
-    const book = hit.item.id;
-    const label = `${hit.item.name} ${hit.chapter}`;
-    const href = readHref({ work, book, chapter: hit.chapter }, DEFAULT_VERSIONS[work] ?? []);
     setRes({ state: "loading" });
     // (a load that hangs fails after 30 s and is forgotten, so asking again fetches again: src/lib/themes.ts)
     loadThemeRefsStrict()
       .then((refs) => {
         if (ask.current !== n) return;
-        const ids = chapterThemes(refs, `${work}/${book}/${hit.chapter}`, new Set(themes.map((t) => t.id)), themes.map((t) => t.id)).map((x) => x.id);
-        const list = ids.map((id) => themes.filter((t) => t.id === id)[0]).filter((t): t is ThemeSummary => !!t);
-        setRes({ state: "done", label, href, list });
+        setRes(make(refs));
         focusOut();
       })
       .catch(() => {
@@ -407,87 +442,260 @@ export function ChapterFinder({ themes }: { themes: ThemeSummary[] }) {
         focusOut();
       });
   };
+  const showChapter = (book: FinderBook, chapter: number, typed?: string) =>
+    withRefs((refs) => ({
+      state: "chapter",
+      book,
+      chapter,
+      href: hrefOf(book, chapter),
+      typed,
+      list: chapterThemes(refs, `${book.work}/${book.id}/${chapter}`, allowed, ids)
+        .map((x) => byId(x.id))
+        .filter((t): t is ThemeSummary => !!t),
+    }));
+  const showBook = (book: FinderBook, typed?: string, past?: number) => {
+    setAllCh(false);
+    setAllTh(false);
+    withRefs((refs) => {
+      const has: boolean[] = [];
+      for (let c = 1; c <= book.chapters; c++) has.push(chapterThemes(refs, `${book.work}/${book.id}/${c}`, allowed, ids).length > 0);
+      return {
+        state: "book",
+        book,
+        href: hrefOf(book, 1),
+        typed,
+        past,
+        has,
+        list: themesUnder(refs, `${book.work}/${book.id}`, allowed, ids)
+          .map((x) => ({ t: byId(x.id), passages: x.passages }))
+          .filter((x): x is { t: ThemeSummary; passages: number } => !!x.t),
+      };
+    });
+  };
+  const run = (text: string) => {
+    const a = readFinder(text, side);
+    if (a.kind === "chapter") {
+      // (no such chapter: say so, with the book's chapters to pick from)
+      if (!a.exists) showBook(a.book, a.typed, a.chapter);
+      else showChapter(a.book, a.chapter, a.typed);
+    } else if (a.kind === "book") showBook(a.book, a.typed);
+    else {
+      ++ask.current;
+      const m = /\s(\d+)(?:\s*[:.]\s*\d+)?\s*$/.exec(text);
+      setRes(a.kind === "choose" ? { state: "choose", q: text, options: a.options, num: m ? Number(m[1]) : 0 } : { state: "none", q: text, options: a.options });
+      focusOut();
+    }
+  };
+  const go = (text: string) => {
+    setQ(text);
+    run(text);
+  };
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (q.trim()) run(q.trim());
   };
-  const examples = lib ? [] : ["John 15", "Psalm 23", "Genesis 1", "Luke 15"];
+  // while typing: books whose names start so (or come close); before, a few to try
+  const typing = q.trim();
+  const sugg = typing ? suggestBooks(typing, side).filter((b) => b.name.toLowerCase() !== typing.toLowerCase()) : [];
+  const num = /\s(\d+)\s*$/.exec(typing);
+  const chips = typing ? sugg.map((b) => (num ? `${b.name} ${num[1]}` : b.name)) : lib ? [] : FINDER_EXAMPLES;
+  const pick = (b: FinderBook, chapter: number) => {
+    setQ(`${b.name} ${chapter}`);
+    showChapter(b, chapter);
+  };
+  const themeLink = (t: ThemeSummary, count?: number) => (
+    <li key={t.id}>
+      <Link href={`/themes/${t.id}`} title={t.text} className="th-find-theme inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1.5 font-serif text-lg text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        {t.name}
+        {count !== undefined && (
+          <span className="font-sans text-xs tabular-nums text-faint">
+            {count}
+            <span className="sr-only"> {count === 1 ? "passage" : "passages"}</span>
+          </span>
+        )}
+      </Link>
+    </li>
+  );
+  const didYou = (name: string, typed?: string) =>
+    typed ? (
+      <p className="th-didyou text-sm">
+        Did you mean <span className="font-semibold text-ink">{name}</span>? Showing it for &ldquo;{typed}&rdquo;.
+      </p>
+    ) : null;
   return (
-    <div className="max-w-3xl">
-      <form onSubmit={submit} className="flex flex-wrap items-center gap-2" role="search" aria-label="Themes in a chapter">
-        <label htmlFor="th-find-input" className="sr-only">
-          A chapter, like John 15
+    <div className="th-finder max-w-4xl">
+      <form onSubmit={submit} role="search" aria-label="Themes in a book or chapter">
+        <label htmlFor="th-find-input" className="block text-sm font-medium text-ink">
+          A book, or a book and a chapter
         </label>
-        <input
-          id="th-find-input"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder={lib ? "A book and chapter" : "A chapter, like John 15"}
-          autoComplete="off"
-          className="min-h-11 min-w-0 flex-1 basis-56 rounded-full border border-line bg-panel px-4 text-ink outline-none placeholder:text-faint focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent"
-        />
-        <button type="submit" className="min-h-11 rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
-          Show its themes
-        </button>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <span className="relative flex min-w-0 flex-1 basis-56 items-center">
+            <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="pointer-events-none absolute left-4 text-faint">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="M20 20l-4.2-4.2" />
+            </svg>
+            <input
+              id="th-find-input"
+              type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder={lib ? "A book and chapter" : "Proverbs, John 15, Psalm 23…"}
+              aria-describedby="th-find-hint"
+              autoComplete="off"
+              maxLength={80}
+              autoCapitalize="words"
+              spellCheck={false}
+              enterKeyHint="search"
+              className="min-h-12 w-full min-w-0 rounded-full border border-line bg-paper pl-11 pr-4 text-base text-ink outline-none placeholder:text-faint focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent"
+            />
+          </span>
+          <button type="submit" className="min-h-12 rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+            Find themes
+          </button>
+        </div>
+        <p id="th-find-hint" className="mt-1.5 text-xs text-faint">
+          Spelling needn&rsquo;t be exact: &ldquo;provrbs&rdquo; finds Proverbs, &ldquo;mal 3&rdquo; Malachi 3.
+        </p>
       </form>
-      {examples.length > 0 && (
-        <p className="mt-2 flex flex-wrap items-center gap-x-1 text-sm text-faint">
-          Try:
-          {examples.map((x) => (
-            <button
-              key={x}
-              type="button"
-              onClick={() => {
-                setQ(x);
-                run(x);
-              }}
-              className="inline-flex min-h-11 items-center rounded-lg px-2 text-accent outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent"
-            >
+      {chips.length > 0 && (
+        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-sm text-faint">
+          <span className="mr-1">{typing ? "Books:" : "Try:"}</span>
+          {chips.map((x) => (
+            <button key={x} type="button" onClick={() => go(x)} className={CHIP}>
               {x}
             </button>
           ))}
-        </p>
+        </div>
       )}
-      <div ref={out} tabIndex={-1} aria-live="polite" className="mt-3 outline-none focus-visible:ring-2 focus-visible:ring-accent">
+      {/* (focus moves here with each answer, so a screen reader reads it then: no aria-live as well, which would read it
+          twice) */}
+      <div ref={out} id="th-find-out" tabIndex={-1} className="mt-4 rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-accent">
         {res?.state === "loading" && <p className="text-sm text-faint">Looking…</p>}
         {res?.state === "error" && <p className="text-sm text-red-700 dark:text-red-400">The themes couldn&rsquo;t be loaded in time. Check your connection and try again.</p>}
-        {res?.state === "bad" && (
-          <p className="text-sm">
-            &ldquo;{res.q}&rdquo; isn&rsquo;t a chapter we can find. Type a book and a chapter number, like John 15 or Psalm 23.
-          </p>
+        {res?.state === "none" && (
+          <div className="space-y-2 text-sm">
+            <p>
+              We couldn&rsquo;t find a book called &ldquo;<span className="text-ink">{res.q}</span>&rdquo;. Type a book&rsquo;s name, like Proverbs, or a book and a chapter, like John 15.
+            </p>
+            <p className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 text-faint">Try:</span>
+              {res.options.map((b) => (
+                <button key={b.id} type="button" onClick={() => go(b.name)} className={CHIP}>
+                  {b.name}
+                </button>
+              ))}
+            </p>
+          </div>
         )}
-        {res?.state === "past" && (
-          <p className="text-sm">
-            There&rsquo;s no chapter {res.chapter} in {res.book}: it has {res.chapters} {res.chapters === 1 ? "chapter" : "chapters"}.
-          </p>
+        {res?.state === "choose" && (
+          <div className="space-y-2 text-sm">
+            <p>
+              Did you mean one of these? (for &ldquo;<span className="text-ink">{res.q}</span>&rdquo;)
+            </p>
+            <p className="flex flex-wrap items-center gap-1.5">
+              {res.options.map((b) => (
+                <button key={`${b.work}/${b.id}`} type="button" onClick={() => go(res.num ? `${b.name} ${res.num}` : b.name)} className={CHIP}>
+                  {res.num ? `${b.name} ${res.num}` : b.name}
+                </button>
+              ))}
+            </p>
+          </div>
         )}
-        {res?.state === "done" && (
-          <div>
+        {res?.state === "chapter" && (
+          <div className="space-y-1">
+            {didYou(`${res.book.name} ${res.chapter}`, res.typed)}
             <p className="text-sm">
               {res.list.length ? (
                 <>
-                  <span className="font-semibold text-ink">{res.label}</span> is in {res.list.length} {res.list.length === 1 ? "theme" : "themes"}:
+                  <span className="font-semibold text-ink">
+                    {res.book.name} {res.chapter}
+                  </span>{" "}
+                  is in {res.list.length} {res.list.length === 1 ? "theme" : "themes"}:
                 </>
               ) : (
                 <>
-                  None of <span className="font-semibold text-ink">{res.label}</span>&rsquo;s verses is among a theme&rsquo;s strongest passages yet.
+                  None of{" "}
+                  <span className="font-semibold text-ink">
+                    {res.book.name} {res.chapter}
+                  </span>
+                  &rsquo;s verses is among a theme&rsquo;s strongest passages yet.
                 </>
-              )}{" "}
-              <Link href={res.href} className="font-medium text-accent hover:underline">
-                Read {res.label} →
+              )}
+            </p>
+            {res.list.length > 0 && <ul className="-mx-1.5 flex flex-wrap items-baseline gap-x-3">{res.list.map((t) => themeLink(t))}</ul>}
+            <p className="flex flex-wrap items-center gap-x-4 text-sm">
+              <Link href={res.href} className="inline-flex min-h-11 items-center gap-1 font-medium text-accent hover:underline">
+                Read {res.book.name} {res.chapter} <span aria-hidden>→</span>
               </Link>
+              {res.book.chapters > 1 && (
+                <button type="button" onClick={() => go(res.book.name)} className="inline-flex min-h-11 items-center font-medium text-accent outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent">
+                  All of {res.book.name}
+                </button>
+              )}
+            </p>
+          </div>
+        )}
+        {res?.state === "book" && (
+          <div className="space-y-2">
+            {didYou(res.book.name, res.typed)}
+            {res.past !== undefined && (
+              <p className="text-sm">
+                {/* (a one-chapter book, Jude or Obadiah, has no chapters to pick: its themes below are that chapter's) */}
+                There&rsquo;s no chapter {res.past} in {res.book.name}: it has {res.book.chapters === 1 ? "one chapter" : `${res.book.chapters} chapters`}.{res.book.chapters > 1 ? " Pick one below." : ""}
+              </p>
+            )}
+            <p className="text-sm">
+              {res.list.length ? (
+                <>
+                  <span className="font-semibold text-ink">{res.book.name}</span> has verses in {res.list.length} {res.list.length === 1 ? "theme" : "themes"}
+                  {res.list.length > 1 ? ", the most passages first" : ""}:
+                </>
+              ) : (
+                <>
+                  <span className="font-semibold text-ink">{res.book.name}</span> has no verse among a theme&rsquo;s strongest passages yet.
+                </>
+              )}
             </p>
             {res.list.length > 0 && (
-              <ul className="-mx-1.5 mt-1 flex flex-wrap items-baseline gap-x-3">
-                {res.list.map((t) => (
-                  <li key={t.id}>
-                    <Link href={`/themes/${t.id}`} title={t.text} className="inline-flex min-h-11 items-center rounded-lg px-1.5 font-serif text-lg text-ink outline-none hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent">
-                      {t.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <ul className="-mx-1.5 flex flex-wrap items-baseline gap-x-3">{(allTh ? res.list : res.list.slice(0, BOOK_THEMES_SHOWN)).map((x) => themeLink(x.t, x.passages))}</ul>
             )}
+            {!allTh && res.list.length > BOOK_THEMES_SHOWN && (
+              <button type="button" onClick={() => setAllTh(true)} className="inline-flex min-h-11 items-center text-sm font-medium text-accent outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent">
+                All {res.list.length} themes
+              </button>
+            )}
+            {res.book.chapters > 1 && (
+              <div className="pt-2">
+                <p className="text-sm">
+                  Or pick a chapter{res.has.some((h) => !h) && res.has.some((h) => h) ? <span className="text-faint"> (the ones with themes are lit)</span> : null}:
+                </p>
+                <ul className="mt-2 flex flex-wrap gap-1.5">
+                  {res.has.slice(0, allCh || res.book.chapters <= CHAPTERS_SHOWN + 10 ? res.has.length : CHAPTERS_SHOWN).map((h, i) => (
+                    <li key={i}>
+                      <button
+                        type="button"
+                        onClick={() => pick(res.book, i + 1)}
+                        aria-label={`${res.book.name} ${i + 1}${h ? "" : ", no themes yet"}`}
+                        data-has={h ? "" : undefined}
+                        className="th-ch inline-flex h-11 min-w-11 items-center justify-center rounded-xl px-2 text-sm tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      >
+                        {i + 1}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                {!allCh && res.book.chapters > CHAPTERS_SHOWN + 10 && (
+                  <button type="button" onClick={() => setAllCh(true)} className="mt-1 inline-flex min-h-11 items-center text-sm font-medium text-accent outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent">
+                    All {res.book.chapters} chapters
+                  </button>
+                )}
+              </div>
+            )}
+            <p className="text-sm">
+              <Link href={res.href} className="inline-flex min-h-11 items-center gap-1 font-medium text-accent hover:underline">
+                Read {res.book.name} <span aria-hidden>→</span>
+              </Link>
+            </p>
           </div>
         )}
       </div>

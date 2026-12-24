@@ -483,7 +483,7 @@ export function PopCultureBible({ articleDives = [], articles = [], released }: 
       }
       steps={steps}
       aside={
-        <div role="region" aria-label="The chosen entry" aria-live="polite" id="pop-detail" className="hidden max-h-[calc(100vh-6rem)] overflow-y-auto rounded-3xl bg-panel p-5 xl:block">
+        <div role="region" aria-label="The chosen entry" aria-live="polite" id="pop-detail" className="hidden max-h-[calc(var(--tool-room,calc(100vh-7.625rem))-0.25rem)] overflow-y-auto rounded-3xl bg-panel p-5 xl:block">
           <ItemDetail key={picked.item.id} item={picked.item} kind={popSectionName(picked.section)} articles={articles} openDive={openDive} />
         </div>
       }

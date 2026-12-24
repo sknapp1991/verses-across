@@ -14,6 +14,7 @@ import { cleanTabs, isBookTab, MAX_TABS, withoutPageTabs } from "../src/lib/tab-
 import { cleanLast, GRADUATING, isReaderPath, isStudyPath, LANDING, safePath, sectionHref, withSpot, type SectionLast } from "../src/lib/section-last";
 import { GRADUATING_PAGES } from "../src/lib/private-lab";
 import { siteWindowName } from "../src/lib/browser-tabs";
+import { studyTabName } from "../src/components/link-targets";
 import { PUBLIC_LAB_PAGES } from "../src/lib/study-lab";
 import { SCRIPTURE_WORK_IDS } from "../src/lib/catalog";
 
@@ -97,8 +98,8 @@ eq(cleanLast("nope"), {}, "not an object");
 
 /* ---------- which browser tab ---------- */
 const labPaths = PUBLIC_LAB_PAGES.map((p) => p.href);
-for (const p of ["/articles", "/articles/truth-1", "/study-lab", "/study-paths", "/echoes", "/word-journeys/", "/commentary", "/pop-culture-bible/god-helps"]) ok(isStudyPath(p, labPaths), `study tab: ${p}`);
-for (const p of ["/", "/read/bible/mat/5", "/themes", "/articlesx", "/about"]) ok(!isStudyPath(p, labPaths), `not the study tab: ${p}`);
+for (const p of ["/articles", "/articles/truth-1", "/study-lab", "/study-paths", "/echoes", "/word-journeys/", "/commentary", "/pop-culture-bible/god-helps", "/themes", "/themes/forgiveness"]) ok(isStudyPath(p, labPaths), `study tab: ${p}`);
+for (const p of ["/", "/read/bible/mat/5", "/themesx", "/themes/a/b", "/articlesx", "/about"]) ok(!isStudyPath(p, labPaths), `not the study tab: ${p}`);
 ok(isReaderPath("/read/bible/mat/5") && isReaderPath("/read") && isReaderPath("/") && !isReaderPath("/reading") && !isReaderPath("/articles"), "reader paths");
 eq([...GRADUATING].sort(), GRADUATING_PAGES.map((p) => p.href).sort(), "section-last GRADUATING = private-lab GRADUATING_PAGES");
 for (const h of GRADUATING) ok(isStudyPath(h, labPaths), `study tab: graduating ${h}`);
@@ -113,6 +114,23 @@ ok(/display-mode: standalone/.test(bt) && /readerTarget\(\): string \| null \{\n
 ok(/useLinkTargets\(toReader/.test(src("src/components/section-tabs.tsx")), "article and lab pages: reader links to the reader's tab");
 ok(!/noopener/.test(src("src/components/link-targets.ts").replace(/No rel=noopener[^.]*\./, "")), "no noopener (it would stop the named tab being reused)");
 ok(!/from "[^"]*private-lab"/.test(src("src/lib/section-last.ts")) && !/lab-2bv/.test(src("src/lib/section-last.ts")), "the reader's bundle never imports the private lab's address");
+
+// which name a tab takes when a study page asks to be the study tab (link-targets.ts studyTabName; Fable, Dec 24: a study
+// page opened straight into a fresh tab carried the site's name from DomainMove, so its verse links replaced it)
+{
+  const H = "versesacross.com";
+  const SITE = siteWindowName(H);
+  for (const p of ["/articles", "/articles/truth-1", "/study-lab", "/echoes", "/themes", "/themes/forgiveness", "/pop-culture-bible/god-helps"]) {
+    eq(studyTabName(SITE, "va-study", H, p, false), "va-study", `study tab: ${p} takes over the site-named tab`);
+    eq(studyTabName("", "va-study", H, p, false), "va-study", `study tab: ${p} names an unnamed tab`);
+    eq(studyTabName("va-study", "va-study", H, p, false), null, `study tab: ${p} leaves the study tab as it is`);
+    eq(studyTabName(SITE, "va-study", H, p, true), null, `study tab: ${p} in the installed app: one window, no renaming`);
+    eq(studyTabName("other-name", "va-study", H, p, false), null, `study tab: ${p} leaves a name given elsewhere`);
+  }
+  for (const p of ["/", "/read/bible/jhn/3", "/about", "/themesx"]) eq(studyTabName(SITE, "va-study", H, p, false), null, `the reader keeps its name: ${p}`);
+  eq(studyTabName(siteWindowName("libraryacross.com"), "va-study", H, "/articles", false), null, "the other site's name is left be");
+  ok(/nameWindow\(STUDY_WINDOW\)/.test(src("src/components/section-tabs.tsx")) && /nameWindow\(STUDY_WINDOW\)/.test(src("src/components/themes-list.tsx")), "Articles, the Study lab and Themes all ask through nameWindow");
+}
 
 console.log(`${checks - fails}/${checks} checks passed`);
 if (fails) process.exit(1);

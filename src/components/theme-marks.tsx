@@ -56,3 +56,18 @@ export const hasGroupMark = (id: string) => !!GROUP_PATHS[id];
 export function TraditionMark({ size = 28, style }: { size?: number; style?: CSSProperties }) {
   return <span aria-hidden="true" className="th-trad-mark" style={{ width: size, height: size, ...style }} />;
 }
+
+/**
+ * The soft wash of colour behind the top of Themes (round 4, my brother: "slight background gradient in likeness to
+ * articles/studylab but make unique to themes"): on /themes the groups' colours blended (globals.css .th-wash), on a
+ * theme page its own group's (`tone`, data-thg). Put it right after the top bar in ToolShell's `bar`: a zero-height
+ * anchor, so the bar stays the shell's first child and nothing moves; the CSS lays the hero and content over it and
+ * lets the hero's painting fade into it instead of into plain paper. Decoration.
+ */
+export function ThemesWash({ tone }: { tone?: string }) {
+  return (
+    <div aria-hidden="true" className="th-wash-at" data-thg={tone}>
+      <span className={tone ? "th-wash th-wash-one" : "th-wash"} />
+    </div>
+  );
+}

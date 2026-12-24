@@ -22,7 +22,8 @@ import WebSocket from "ws";
 const root = process.cwd();
 const args = process.argv.slice(2);
 const outDir = args.filter((a) => !a.startsWith("--"))[0] ?? "docs/study-lab-v3-shots/after";
-const tmp = path.join(os.tmpdir(), "va-preview-lab-rails");
+// (VA_PREVIEW_TMP: a folder of its own, so two runs at once don't share one Edge profile)
+const tmp = process.env.VA_PREVIEW_TMP ?? path.join(os.tmpdir(), "va-preview-lab-rails");
 mkdirSync(tmp, { recursive: true });
 const serveOnly = args.includes("--serve");
 
@@ -304,6 +305,22 @@ for (const v of [D1280, DESK, PHONE]) {
       await sleep(300);
     }
     await shot(`rails-${tag}.png`, v);
+  }
+}
+// The side panel (ToolShell's aside, 1280px and up) and the panel inside it: one scrollbar, not two (Fable, on the sticky
+// fix: the panels were as tall as the aside's whole room, 0.25rem more than it has inside its padding, so both scrolled)
+const D1440: View = { name: "d1440", w: 1440, h: 900, phone: false };
+const D1280b: View = { name: "d1280", w: 1280, h: 800, phone: false };
+for (const v of [D1280b, D1440]) {
+  for (const key of ["letters", "journeys", "echoes", "pop"] as (keyof typeof C)[]) {
+    const c = C[key];
+    await open(v, `${base}${c.path}?__mode=adv`, 3000);
+    const tag = `${key}-${v.name}`;
+    // scrolled down a little, so the aside is stuck below the bar
+    await evalJs(`${SCROLLER}.scrollTop = 600`);
+    await sleep(500);
+    report[`${tag}-scrollers`] = await evalJs<string>(`(() => { const a = document.querySelector("main aside"); if (!a || !a.offsetParent) return "no aside"; const all = [a, ...a.querySelectorAll("*")].filter((e) => { const o = getComputedStyle(e).overflowY; return (o === "auto" || o === "scroll") && e.scrollHeight > e.clientHeight + 1 && e.clientHeight > 40; }); return all.length + " scrolling: " + all.map((e) => (e.id || e.tagName.toLowerCase()) + " " + e.scrollHeight + "/" + e.clientHeight).join(", "); })()`);
+    check(!/^[2-9]\d* scrolling/.test(report[`${tag}-scrollers`] as string), `${tag}: one scrollbar in the side panel (${report[`${tag}-scrollers`]})`);
   }
 }
 console.log(JSON.stringify(report, null, 2));

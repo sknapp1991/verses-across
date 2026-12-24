@@ -21,10 +21,11 @@ import { useSide } from "@/lib/side";
 import { chosenFirst } from "@/lib/my-scriptures";
 import { useMyScriptures } from "./my-scriptures";
 import { loadTheme, parseRef, SHOWN_PER_BOOK, SHOWN_PER_TRADITION, THOUGHT_TRADITIONS, type SeedPassage, type Theme, type ThemeSeed, type ThemeSummary } from "@/lib/themes";
-import { THEMES_PAINTING, themeCounts } from "@/lib/themes-browse";
+import { THEMES_PAINTING, groupTone, themeCounts } from "@/lib/themes-browse";
 import { ToolShell, type ShellSection } from "./lab/tool-shell";
 import { ThemesTopBar } from "./themes-top-bar";
-import { TraditionMark } from "./theme-marks";
+import { ThemesWash, TraditionMark } from "./theme-marks";
+import { useReaderTab } from "./themes-list";
 
 const noop = () => () => {};
 /** false while hydrating server HTML, true after (and on client-side navigations). */
@@ -68,7 +69,8 @@ function Passage({ p, className = "" }: { p: SeedPassage; className?: string }) 
   // The server's link first (it can't know Simple mode's shorter links), then the reader's own.
   const href = (hydrated ? readHref : serverReadHref)(at, DEFAULT_VERSIONS[r.work] ?? [], r.verse);
   // A book of the other site (a Library book on Verses Across, a scripture on Library Across) has that site's full
-  // address: it opens in a new tab, so this page stays where it was (my brother, hub d8512f88). This site's own stay.
+  // address: it opens in a new tab, so this page stays where it was (my brother, hub d8512f88). This site's own go to
+  // the reader's tab, as an article's verses do (round 4: useReaderTab below; my brother asked why they differed).
   const away = href.indexOf("http") === 0;
   return (
     <li className={`th-passage space-y-0.5 ${className}`}>
@@ -76,7 +78,7 @@ function Passage({ p, className = "" }: { p: SeedPassage; className?: string }) 
       {away ? (
         <a href={href} target="_blank" rel="noopener" className={REF}>
           {r.label}
-          <span aria-hidden className="text-xs no-underline">↗</span>
+          <span aria-hidden className="th-out no-underline">↗</span>
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       ) : (
@@ -341,6 +343,7 @@ export function ThemeToolPage({
 }) {
   const librarySide = t.side === "library";
   const side = useSide();
+  useReaderTab();
   // the rail's traditions: from the page's own data, or the full file when the page came without it
   const [loaded, setLoaded] = useState<Theme | null>(null);
   useEffect(() => {
@@ -362,7 +365,13 @@ export function ThemeToolPage({
   const link = "text-accent underline-offset-2 hover:underline";
   return (
     <ToolShell
-      bar={<ThemesTopBar />}
+      // (the wash in the theme's group colour behind the top, round 4; after the bar, which must stay first)
+      bar={
+        <>
+          <ThemesTopBar />
+          <ThemesWash tone={groupTone(t.group)} />
+        </>
+      }
       compact
       kicker={`${librarySide ? "Library" : "Scriptures"} · ${t.group}${heading !== t.name ? ` · ${t.name}` : ""}`}
       title={heading}
@@ -396,7 +405,6 @@ export function ThemeToolPage({
       <div className="space-y-6">
         {related.length > 0 && (
           <nav id="related-themes-nav" tabIndex={-1} aria-labelledby="related-themes" className="th-flash scroll-mt-24 outline-none">
-            <span aria-hidden className="mb-5 block h-px" style={{ background: "linear-gradient(to right, var(--line), transparent 70%)" }} />
             <h2 id="related-themes" className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
               Related themes
             </h2>

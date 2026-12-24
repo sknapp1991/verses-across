@@ -28,7 +28,8 @@ const root = process.cwd();
 const args = process.argv.slice(2);
 const serveOnly = args.includes("--serve");
 const outDir = args.filter((a) => !a.startsWith("--"))[0] ?? "docs/articles-refresh-shots/after-r2";
-const tmp = path.join(os.tmpdir(), "va-preview-articles");
+// (VA_PREVIEW_TMP: a folder of its own, so two runs at once don't share one Edge profile)
+const tmp = process.env.VA_PREVIEW_TMP ?? path.join(os.tmpdir(), "va-preview-articles");
 mkdirSync(tmp, { recursive: true });
 
 // 1. the props the server page passes (src/app/articles/page.tsx)
@@ -219,6 +220,18 @@ const firstArticleTop = () =>
 const report: Record<string, unknown> = {};
 const fails: string[] = [];
 mkdirSync(outDir, { recursive: true });
+
+// --tabs: the two-tab design only (scripts/lib/tab-check.ts)
+if (args.includes("--tabs")) {
+  const { tabCheck } = await import("./lib/tab-check");
+  const t = await tabCheck({ cdp: cdp as never, evalJs, sleep, open: (u: string) => open(D1440, u, 2500) }, `${base}/articles?__mode=adv`, "/articles");
+  console.log(JSON.stringify(t.report, null, 2));
+  console.log(t.fails.length ? `TABS: ${t.fails.length} FAILED\n - ${t.fails.join("\n - ")}` : "TABS: all checks pass");
+  ws.close();
+  edge.kill();
+  server.close();
+  process.exit(t.fails.length ? 1 : 0);
+}
 
 for (const v of [D1440, D1280, PHONE]) {
   await open(v, `${base}/articles?__mode=${v.phone ? "simple" : "adv"}`);

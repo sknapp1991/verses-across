@@ -297,9 +297,11 @@ for (const t of TRY_WORDS) {
   const abar = read("src/components/article-top-bar.tsx");
   const share = read("src/components/bar-share-button.tsx");
   // 1. the rail and the key stay below the top bar while the page scrolls; below 1280px a button reaches the key
-  ok(/nav\[aria-label="On this page"\]\{position:sticky;top:var\(--lt-top\)/.test(page) && /\[data-letters\] aside\{top:var\(--lt-top\)\}/.test(page) && /\.lt-key\{max-height:calc\(100vh - var\(--lt-top\)/.test(page), "the rail and the key stick below the bar (--lt-top)");
-  ok(/setProperty\("--lt-bar"/.test(page) && page.includes('<div ref={wrap} data-letters="">'), "the bar's height is measured, for the sticky offset");
-  ok(!/xl:max-h-\[calc\(100vh-6rem\)\]/.test(tools) && tools.includes('className="lt-key '), "the key's height follows the bar, not a fixed 6rem");
+  // (the fix is the shared one now: components/lab/tool-shell.tsx, every tool)
+  const shell = read("src/components/lab/tool-shell.tsx");
+  ok(/<nav aria-label=\{label\} className="[^"]*lg:sticky lg:top-\[var\(--tool-top,/.test(shell) && /<aside className=[^>]*xl:top-\[var\(--tool-top\)\][^>]*xl:max-h-\[var\(--tool-room\)\]/.test(shell), "the rail (its title too) and the side panel stick below the bar");
+  ok(/setProperty\("--tool-bar"/.test(shell) && !/--lt-|STICKY_CSS/.test(page), "the bar's height is measured in the shell; Letters has no offset of its own");
+  ok(!/xl:max-h-\[calc\(100vh-6rem\)\]/.test(tools) && /className="lt-key [^"]*xl:max-h-\[calc\(var\(--tool-room,calc\(100vh-7\.625rem\)\)-0\.25rem\)\]/.test(tools), "the key's height follows the bar, not a fixed 6rem (less the side panel's 0.25rem of padding: one scrollbar)");
   ok(/function KeyJump\(/.test(page) && /xl:hidden print:hidden/.test(page) && page.includes("<KeyJump />") && page.includes("Back to where you were"), "below 1280px: a Key button, then Back");
   // 2. sections told apart: a band, a rule and a glyph in each section's colour; the tones in their script's
   ok(tools.includes("export function LetterSection(") && !/<FlowSection/.test(tools + page), "every section is a LetterSection");

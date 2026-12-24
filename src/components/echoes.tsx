@@ -1277,7 +1277,7 @@ export function Echoes({ quotes, stories }: { quotes: QuoteRow[]; stories: Story
         steps={steps}
         aside={
           picked ? (
-            <div id="echo-panel" role="region" aria-label="The chosen quotation" tabIndex={-1} className="hidden max-h-[calc(100vh-6rem)] overflow-y-auto rounded-3xl bg-panel p-5 outline-none focus-visible:ring-2 focus-visible:ring-accent xl:block">
+            <div id="echo-panel" role="region" aria-label="The chosen quotation" tabIndex={-1} className="hidden max-h-[calc(var(--tool-room,calc(100vh-7.625rem))-0.25rem)] overflow-y-auto rounded-3xl bg-panel p-5 outline-none focus-visible:ring-2 focus-visible:ring-accent xl:block">
               <PairDetail
                 key={picked.id}
                 q={picked}
