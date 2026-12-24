@@ -173,3 +173,96 @@ export function echoesLink(ref: string): Promise<string | null> {
     () => null,
   );
 }
+
+/* ---------------- the page's list and address (Study lab v3, docs/study-lab-design-v3.md 5.5) ---------------- */
+
+/** One quotation as the page's list shows it (no texts: those load with the file). Passed from the server. */
+export type QuoteRow = { id: string; nt: string; ot: string[]; kind: EchoKind };
+/** One story as the gallery shows it: its works in order of telling. */
+export type StoryRow = { id: string; title: string; group: StoryGroup; kind: Story["kind"]; works: string[] };
+export const quoteRows = (items: readonly Quote[]): QuoteRow[] => items.map((q) => ({ id: q.id, nt: q.nt, ot: q.ot, kind: q.kind }));
+export const storyRows = (items: readonly Story[]): StoryRow[] =>
+  items.map((s) => ({ id: s.id, title: s.title, group: s.group, kind: s.kind, works: s.tellings.map((t) => t.work).filter((w, i, a) => a.indexOf(w) === i) }));
+
+export type EchoSection = "quotes" | "stories" | "maps";
+/** What an address asks the page for (every parameter the page has ever read, plus ?kind= and ?p= from v3). */
+export type EchoesAsk = {
+  verse?: string;
+  story?: string;
+  /** the New Testament book quoting (the list's group) */
+  book?: string;
+  /** the Old Testament book quoted (a filter) */
+  from?: string;
+  kind?: EchoKind;
+  /** the list's page (1 when absent) */
+  page: number;
+  /** a story group (the gallery's group) */
+  group?: StoryGroup;
+  /** a tradition's work the stories are told in (a filter) */
+  work?: string;
+  /** where the page should open: the older ?tab= (quotes | stories | map), or what the other parameters point at */
+  section?: EchoSection;
+};
+
+export function readEchoesAddress(search: string): EchoesAsk {
+  const q = new URLSearchParams(search);
+  const get = (k: string) => q.get(k) ?? "";
+  const out: EchoesAsk = { page: 1 };
+  const v = get("v");
+  const story = get("story");
+  const book = get("book");
+  const from = get("from");
+  const kind = get("kind");
+  const group = get("group");
+  const work = get("work");
+  const p = Number(get("p") || "1");
+  if (isRef(v)) out.verse = v;
+  if (/^[a-z0-9-]{1,40}$/.test(story)) out.story = story;
+  if (ECHO_BOOKS.indexOf(book) >= NT_START) out.book = book;
+  const f = ECHO_BOOKS.indexOf(from);
+  if (f >= 0 && f < NT_START) out.from = from;
+  if (kind === "quote" || kind === "allusion") out.kind = kind;
+  if (STORY_GROUPS.some((g) => g.id === group)) out.group = group as StoryGroup;
+  if (/^[a-z0-9-]{1,40}$/.test(work)) out.work = work;
+  if (Number.isFinite(p) && p >= 1) out.page = Math.floor(p);
+  const tab = get("tab");
+  if (tab === "quotes" || tab === "stories") out.section = tab;
+  else if (tab === "map") out.section = "maps";
+  else if (out.story || out.group || out.work || (out.verse && parseVerse(out.verse).work !== "bible")) out.section = "stories";
+  else if (out.verse || out.book || out.from || out.kind || out.page > 1) out.section = "quotes";
+  return out;
+}
+
+/** The quotation a verse opens: the first that quotes from it in the New Testament, else the first that quotes it. */
+export function pairFor(verse: string, quotes: readonly { id: string; nt: string; ot: string[] }[]): string | undefined {
+  const has = (r: string) => expandRef(r).indexOf(verse) >= 0;
+  const nt = quotes.filter((q) => has(q.nt))[0];
+  if (nt) return nt.id;
+  const ot = quotes.filter((q) => q.ot.some(has))[0];
+  return ot ? ot.id : undefined;
+}
+
+/**
+ * The parameters the page keeps in its address; anything else (others' parameters) is kept as written. ?v= and ?tab= are
+ * read once and then dropped (Fable, Dec 24): a reload keeps the book and page the reader went on to, rather than
+ * jumping back to the verse's quotation.
+ */
+const OWN = ["v", "tab", "book", "from", "kind", "p", "group", "work", "story"];
+export type EchoesPlace = { book?: string; from?: string; kind?: EchoKind; page?: number; group?: string; work?: string; story?: string };
+export function writeEchoesAddress(search: string, at: EchoesPlace): string {
+  const h = search.indexOf("#");
+  const hash = h >= 0 ? search.slice(h) : "";
+  const query = (h >= 0 ? search.slice(0, h) : search).replace(/^\?/, "");
+  const kept = query.split("&").filter((part) => part !== "" && OWN.indexOf(part.split("=")[0]) < 0);
+  const add = (k: string, val: string | number | undefined) => {
+    if (val !== undefined && val !== "") kept.push(`${k}=${encodeURIComponent(String(val))}`);
+  };
+  add("book", at.book);
+  add("from", at.from);
+  add("kind", at.kind);
+  if (at.page && at.page > 1) add("p", Math.floor(at.page));
+  add("group", at.group);
+  add("work", at.work);
+  add("story", at.story);
+  return (kept.length ? `?${kept.join("&")}` : "") + hash;
+}

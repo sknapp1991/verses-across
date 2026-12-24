@@ -7,6 +7,8 @@
  *     writes public/echoes/v2/quotations.json { texts: { ref: KJV text }, items: [Quote] }   (Bible refs made full)
  *            public/echoes/v2/stories.json    { texts: { verse ref: { t, n? } }, items: [Story] }
  *            public/echoes/v2/verses.json     { verse ref: 1 quotation | 2 story | 3 both }   (the verse menu's index)
+ *            public/echoes/v2/rows.json       { quotes: [QuoteRow], stories: [StoryRow] }      (no texts: the page's list
+ *                                             and gallery, imported by src/app/echoes/page.tsx into the server HTML)
  *
  * Texts are copied from data/texts in the version Echoes shows (src/lib/echoes.ts ECHO_VERSION), so the page shows
  * exactly the site's words without loading whole books. Any missing verse stops the build (scripts/test-echoes.mts
@@ -14,7 +16,7 @@
  */
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
-import { ECHO_VERSION, expandRef, isRef, parseVerse, bibleOrder, type Quote, type Story, type StoryGroup, type EchoIndex } from "../src/lib/echoes";
+import { ECHO_VERSION, expandRef, isRef, parseVerse, bibleOrder, quoteRows, storyRows, type Quote, type Story, type StoryGroup, type EchoIndex } from "../src/lib/echoes";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const DATA = path.join(ROOT, "data", "echoes");
@@ -112,6 +114,7 @@ export const outFiles = (b: ReturnType<typeof build>) => ({
   "quotations.json": JSON.stringify({ texts: b.qTexts, items: b.quotes }),
   "stories.json": JSON.stringify({ texts: b.sTexts, items: b.stories }),
   "verses.json": JSON.stringify(b.index),
+  "rows.json": JSON.stringify({ quotes: quoteRows(b.quotes), stories: storyRows(b.stories) }),
 });
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {

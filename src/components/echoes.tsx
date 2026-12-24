@@ -10,37 +10,53 @@
  *  - Maps (Advanced only): the Bible's books linked by the checked quotations or by closeness of meaning, and a
  *    constellation of the works that share stories.
  *
- * Data: src/lib/echoes.ts and public/echoes/v2 (scripts/build-echoes-v2.mts), which carry the texts of every verse
- * shown, so nothing loads whole books; each part loads its own file when first opened.
+ * Third version (same ticket 522af5d0 reopened, Dec 24; docs/study-lab-design-v3.md 5.5: "very blocky", "a lot of
+ * scrolling", "better use of desktop screen space"): on ToolShell and ItemBrowser, master-detail. The quotations are a
+ * compact list, one line each, grouped by the New Testament book quoting (a rail of books, 20 a page); hovering or
+ * focusing a row shows the first words of both texts; choosing one opens the pair in the side panel from 1280px, or
+ * under its row below that. The filters (book quoted, kind) fold under the rail. The stories are a gallery grouped by
+ * kind of echo, and a chosen one opens full width under it. The maps (Advanced) are full width.
  *
- * Addresses: ?v=bible/isa/7:14 (the verse menu's "Echoes") shows everything that verse is part of above the tabs;
- * ?story=flood opens that story; ?tab=quotes|stories|map; ?book=mat (the quoting book) / ?from=isa (the quoted book);
- * ?group=thomas / ?work=quran (story filters).
+ * The list and the gallery come from the server without their texts (src/app/echoes/page.tsx), so the first HTML has
+ * every name and link; the texts load from public/echoes/v2 (scripts/build-echoes-v2.mts) when the page opens.
+ *
+ * Addresses (lib/echoes.ts readEchoesAddress): ?v=bible/isa/7:14 (the verse menu's and Study Lab drawer's "Echoes")
+ * names what that verse is part of above the list and opens its quotation; ?story=flood opens that story;
+ * ?tab=quotes|stories|map goes to that part; ?book=mat (the quoting book, the list's group) / ?from=isa (the quoted
+ * book) / ?kind=quote|allusion / ?p=2 (the list's page); ?group=thomas / ?work=quran (the gallery's group and filter).
  */
 import Link from "next/link";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { noteLab } from "@/lib/lab-badges";
 import { LabPage } from "./lab-page";
-import { LabTopBar } from "./lab-top-bar";
 import { askAboutVerse, openAi } from "@/lib/ai-chat";
 import { catalog, findBook, readHref } from "@/lib/catalog";
 import { ADV } from "@/lib/mode";
+import { ALL, clampPage, pageCount, type ListGroup } from "@/lib/lab-list";
+import { ItemBrowser, type BrowserState } from "./lab/item-browser";
+import { FlowSection, Reveal, ToolShell, type StartStep } from "./lab/tool-shell";
 import {
   AI_VERSIONS,
   ECHO_BOOKS,
   ECHO_VERSION,
   NT_START,
   STORY_GROUPS,
+  echoesHrefOf,
   echoesIn,
-  isRef,
+  expandRef,
   loadQuotes,
   loadStories,
+  pairFor,
   parseVerse,
+  readEchoesAddress,
+  writeEchoesAddress,
+  type EchoKind,
   type Quote,
+  type QuoteRow,
   type QuotesFile,
   type StoriesFile,
   type Story,
-  type StoryGroup,
+  type StoryRow,
 } from "@/lib/echoes";
 
 /* ---------------- names and links ---------------- */
@@ -83,13 +99,15 @@ function hrefOf(ref: string) {
   return readHref({ work: r.work, book: r.book, chapter: r.chapter }, [ECHO_VERSION[r.work] ?? "kjv"], r.verse);
 }
 const unique = (list: string[]) => list.filter((w, i, a) => a.indexOf(w) === i);
+const ntBook = (q: { nt: string }) => parseVerse(q.nt).book;
 
 /* ---------------- data ---------------- */
 
-function useFile<T>(load: () => Promise<T>) {
+function useFile<T>(load: () => Promise<T>, on = true) {
   const [got, setGot] = useState<{ data: T | null; failed: boolean }>({ data: null, failed: false });
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
+    if (!on) return;
     let live = true;
     load().then(
       (data) => live && setGot({ data, failed: false }),
@@ -98,7 +116,7 @@ function useFile<T>(load: () => Promise<T>) {
     return () => {
       live = false;
     };
-  }, [load, attempt]);
+  }, [load, attempt, on]);
   return { ...got, retry: () => setAttempt((n) => n + 1) };
 }
 
@@ -106,7 +124,7 @@ function Loading({ failed, retry, what }: { failed: boolean; retry: () => void; 
   return failed ? (
     <p className="text-sm text-muted">
       Couldn&apos;t load {what}. Check the connection and{" "}
-      <button type="button" onClick={retry} className="text-accent underline">
+      <button type="button" onClick={retry} className="inline-flex min-h-11 items-center text-accent underline">
         try again
       </button>
       .
@@ -121,7 +139,24 @@ function AiNoteLabel() {
   return <span className="whitespace-nowrap rounded bg-raised px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-faint">AI-written</span>;
 }
 
-const chip = (on: boolean) => `min-h-9 rounded-full border px-3 text-xs ${on ? "border-accent bg-accent text-accent-ink" : "border-line text-muted hover:bg-raised"}`;
+const chip = (on: boolean) => `min-h-11 rounded-full border px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-accent ${on ? "border-accent bg-accent-soft text-ink" : "border-line text-muted hover:bg-panel"}`;
+const SELECT = "min-h-11 w-full rounded-xl border border-line bg-paper px-2 text-sm text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent";
+const LINK_BTN = "inline-flex min-h-11 items-center text-sm font-medium text-accent outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent";
+
+/** A screen wide enough for the side panel (the same 1280px as ToolShell's third column). */
+const WIDE = "(min-width: 1280px)";
+function useWide() {
+  return useSyncExternalStore(
+    (changed) => {
+      const m = window.matchMedia(WIDE);
+      m.addEventListener("change", changed);
+      return () => m.removeEventListener("change", changed);
+    },
+    () => window.matchMedia(WIDE).matches,
+    () => false,
+  );
+}
+const smooth = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
 
 /* ---------------- verses ---------------- */
 
@@ -132,7 +167,7 @@ function Verse({ refId, text, n, sub }: { refId: string; text?: string; n?: stri
   return (
     <div className="min-w-0 space-y-1">
       <p className="text-xs">
-        <Link href={hrefOf(refId)} className="font-semibold text-accent hover:underline">
+        <Link href={hrefOf(refId)} prefetch={false} className="font-semibold text-accent hover:underline">
           {labelOf(refId)}
         </Link>
         <span className="text-faint">
@@ -160,251 +195,219 @@ const KIND_TITLE = {
   quote: "Given as scripture or as spoken, or so closely that indexes of quotations list it",
   allusion: "A clear echo of the words, without quoting them",
 } as const;
+type KindFilter = "all" | EchoKind;
+const PAGE = 20;
+/** The pair the panel and "Start here" open with: Isaiah 7:14 in Matthew 1:23. */
+const EXAMPLE_NT = "bible/mat/1:23";
 
-function QuoteCard({ q, texts }: { q: Quote; texts: QuotesFile["texts"] }) {
+function KindMark({ kind }: { kind: EchoKind }) {
   return (
-    <li className="space-y-3 rounded-2xl border border-line bg-panel p-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <span
-          title={KIND_TITLE[q.kind]}
-          className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${q.kind === "quote" ? "bg-accent-soft text-accent" : "border border-line text-muted"}`}
-        >
-          {KIND_LABEL[q.kind]}
-        </span>
-        <span className="text-xs text-faint">
-          {labelOf(q.nt)} {q.kind === "quote" ? "quotes" : "echoes"} {q.ot.map(labelOf).join(" and ")}
-        </span>
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-3">
-          {q.ot.map((r) => (
-            <Verse key={r} refId={r} text={texts[r]} sub="Old Testament" />
-          ))}
-        </div>
-        <Verse refId={q.nt} text={texts[q.nt]} sub="New Testament" />
-      </div>
-      {q.note && (
-        <p className="text-sm text-muted">
-          {q.note} <AiNoteLabel />
-        </p>
-      )}
-      <button
-        type="button"
-        onClick={() =>
-          ask(
-            `${labelOf(q.nt)} and ${q.ot.map(labelOf).join(", ")}`,
-            [...q.ot, q.nt].map((r) => `${labelOf(r)}: ${texts[r] ?? ""}`),
-          )
-        }
-        className="min-h-9 text-xs font-medium text-accent hover:underline"
-      >
-        ✦ Ask AI about this {q.kind === "quote" ? "quotation" : "allusion"}
-      </button>
-    </li>
+    <span title={KIND_TITLE[kind]} className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${kind === "quote" ? "bg-accent-soft text-accent" : "border border-line text-muted"}`}>
+      {KIND_LABEL[kind]}
+    </span>
   );
 }
 
-const PAGE = 12;
-type KindFilter = "all" | "quote" | "allusion";
+/** "Matthew 1:23 ← Isaiah 7:14" (and "Romans 3:10–12 ← Psalm 14:1–3, Psalm 53:1–3"). */
+const pairLabel = (q: QuoteRow) => `${labelOf(q.nt)} ← ${q.ot.map(labelOf).join(", ")}`;
+/** What the search box matches: both references, the books' names and the kind. */
+const pairSearch = (q: QuoteRow) => `${pairLabel(q)} ${KIND_LABEL[q.kind]} ${q.nt} ${q.ot.join(" ")}`;
+/** The first few words of a text, for a row's hover line. */
+const firstLine = (t: string | undefined) => {
+  if (!t) return "…";
+  const s = t.replace(/\s+/g, " ").trim();
+  return s.length > 110 ? `${s.slice(0, 108).replace(/\s+\S*$/, "")}…` : s;
+};
 
-function Quotations({ book: book0, from: from0 }: { book?: string; from?: string }) {
-  const { data, failed, retry } = useFile(loadQuotes);
-  const [book, setBook] = useState(book0 ?? "");
-  const [from, setFrom] = useState(from0 ?? "");
-  const [kind, setKind] = useState<KindFilter>("all");
-  const [shown, setShown] = useState(PAGE);
-
-  const items = useMemo(() => data?.items ?? [], [data]);
-  const counts = useMemo(() => {
-    const nt = new Map<string, number>();
-    const ot = new Map<string, number>();
-    for (const q of items) {
-      const b = parseVerse(q.nt).book;
-      nt.set(b, (nt.get(b) ?? 0) + 1);
-      for (const o of unique(q.ot.map((r) => parseVerse(r).book))) ot.set(o, (ot.get(o) ?? 0) + 1);
-    }
-    return { nt, ot };
-  }, [items]);
-  const topQuoted = useMemo(() => [...counts.ot].sort((a, b) => b[1] - a[1]).slice(0, 6), [counts]);
-  const list = useMemo(
-    () =>
-      items.filter(
-        (q) =>
-          (!book || parseVerse(q.nt).book === book) &&
-          (!from || q.ot.some((r) => parseVerse(r).book === from)) &&
-          (kind === "all" || q.kind === kind),
-      ),
-    [items, book, from, kind],
-  );
-  const quotes = items.filter((q) => q.kind === "quote").length;
-  const reset = () => setShown(PAGE);
-
-  return (
-    <section className="space-y-4">
-      <div className="space-y-2">
-        <h2 className="font-serif text-2xl font-semibold text-ink">The Old Testament in the New</h2>
-        <p className="text-sm text-muted">
-          {data ? `${quotes} quotations and ${items.length - quotes} clear allusions` : "The quotations and clear allusions"}: the
-          places where a New Testament writer quotes the Hebrew scriptures, or echoes their words without quoting. Both
-          sides in the King James Version. The wording often differs a little: the writers often quoted the Greek
-          translation of their day, or gave the sense rather than the exact words.
-        </p>
-      </div>
-
-      {!data ? (
-        <Loading failed={failed} retry={retry} what="the quotations" />
-      ) : (
-        <>
-          <div className="space-y-3 rounded-2xl border border-line bg-panel p-3">
-            <div className="grid gap-2 sm:grid-cols-2">
-              <label className="space-y-1 text-xs text-faint">
-                <span className="block">In the New Testament book</span>
-                <select
-                  value={book}
-                  onChange={(e) => {
-                    setBook(e.target.value);
-                    reset();
-                  }}
-                  className="min-h-11 w-full rounded-lg border border-line bg-paper px-2 text-sm text-ink"
-                >
-                  <option value="">Every book</option>
-                  {ECHO_BOOKS.slice(NT_START)
-                    .filter((b) => counts.nt.has(b))
-                    .map((b) => (
-                      <option key={b} value={b}>
-                        {bookName(b)} ({counts.nt.get(b)})
-                      </option>
-                    ))}
-                </select>
-              </label>
-              <label className="space-y-1 text-xs text-faint">
-                <span className="block">Quoting the Old Testament book</span>
-                <select
-                  value={from}
-                  onChange={(e) => {
-                    setFrom(e.target.value);
-                    reset();
-                  }}
-                  className="min-h-11 w-full rounded-lg border border-line bg-paper px-2 text-sm text-ink"
-                >
-                  <option value="">Every book</option>
-                  {ECHO_BOOKS.slice(0, NT_START)
-                    .filter((b) => counts.ot.has(b))
-                    .map((b) => (
-                      <option key={b} value={b}>
-                        {bookName(b)} ({counts.ot.get(b)})
-                      </option>
-                    ))}
-                </select>
-              </label>
-            </div>
-            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Kind">
-              {(
-                [
-                  ["all", "All"],
-                  ["quote", "Quotations"],
-                  ["allusion", "Allusions"],
-                ] as const
-              ).map(([k, t]) => (
-                <button
-                  key={k}
-                  type="button"
-                  aria-pressed={kind === k}
-                  onClick={() => {
-                    setKind(k);
-                    reset();
-                  }}
-                  className={chip(kind === k)}
-                >
-                  {t}
-                </button>
-              ))}
-              {(book || from || kind !== "all") && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setBook("");
-                    setFrom("");
-                    setKind("all");
-                    reset();
-                  }}
-                  className="min-h-9 px-1 text-xs text-accent hover:underline"
-                >
-                  Clear
-                </button>
-              )}
-            </div>
-            {!book && !from && (
-              <p className="text-xs text-faint">
-                Most quoted:{" "}
-                {topQuoted.map(([b, n], i) => (
-                  <span key={b}>
-                    {i > 0 && ", "}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setFrom(b);
-                        reset();
-                      }}
-                      className="text-accent hover:underline"
-                    >
-                      {bookName(b)}
-                    </button>{" "}
-                    ({n})
-                  </span>
-                ))}
-                .
-              </p>
-            )}
-            <p className="text-xs text-faint" aria-live="polite">
-              {list.length === items.length ? `${list.length} in all` : `${list.length} of ${items.length}`}
-            </p>
-          </div>
-
-          {list.length === 0 ? (
-            <p className="text-sm text-muted">None with these choices. Try another book, or clear the choices.</p>
-          ) : (
-            <ul className="space-y-3">
-              {list.slice(0, shown).map((q, i, all) => {
-                const b = parseVerse(q.nt).book;
-                const head = !book && (i === 0 || parseVerse(all[i - 1].nt).book !== b);
-                return (
-                  <QuoteGroup key={q.id} head={head ? bookName(b) : null}>
-                    <QuoteCard q={q} texts={data.texts} />
-                  </QuoteGroup>
-                );
-              })}
-            </ul>
-          )}
-          {shown < list.length && (
-            <button type="button" onClick={() => setShown(shown + PAGE)} className="min-h-11 rounded-lg border border-line px-4 text-sm text-ink hover:bg-raised">
-              Show more ({list.length - shown} left)
-            </button>
-          )}
-          <p className="text-xs text-faint">
-            &ldquo;Quotation&rdquo; means the New Testament gives the words as scripture or as spoken, or so closely that
-            indexes of quotations list it; &ldquo;allusion&rdquo; means a clear echo of the words without quoting them.
-            Faint likenesses and shared ideas are left out. The list was compiled with AI help and checked pair by pair
-            against the texts and against the OpenBible.info cross references.
-          </p>
-        </>
-      )}
-    </section>
-  );
-}
-
-function QuoteGroup({ head, children }: { head: string | null; children: ReactNode }) {
+/** One quotation as a row: one line; hover or keyboard focus shows the first line of both texts. */
+function QuoteLine({ q, on, texts, onSelect, head, headFirst, wide }: { q: QuoteRow; on: boolean; texts: QuotesFile["texts"] | null; onSelect: () => void; head?: string; headFirst?: boolean; wide: boolean }) {
+  const tip = `echo-tip-${q.id}`;
   return (
     <>
-      {head && <li className="pt-2 font-serif text-lg font-semibold text-ink first:pt-0">{head}</li>}
-      {children}
+      {head && <p className={`px-3 pb-1 font-serif text-base font-semibold text-ink ${headFirst ? "" : "pt-4"}`}>{head}</p>}
+      <div className="relative">
+        <button
+          type="button"
+          id={`echo-row-${q.id}`}
+          // (a computer: the row picks what the side panel shows; narrower: it opens the pair under itself)
+          aria-pressed={wide ? on : undefined}
+          aria-expanded={wide ? undefined : on}
+          aria-controls={!wide && on ? `echo-pair-${q.id}` : undefined}
+          aria-describedby={texts && !on ? tip : undefined}
+          onClick={onSelect}
+          className={`peer flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-sm outline-none transition hover:bg-panel focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${on ? "bg-accent-soft text-ink" : "text-ink"}`}
+        >
+          <span className="min-w-0 flex-1 truncate">
+            <span className="font-medium">{labelOf(q.nt)}</span>
+            <span aria-hidden className="px-1.5 text-accent">
+              ←
+            </span>
+            <span className="sr-only"> {q.kind === "quote" ? "quotes" : "echoes"} </span>
+            <span className="text-muted">{q.ot.map(labelOf).join(", ")}</span>
+          </span>
+          <span aria-hidden className="text-faint">
+            ·
+          </span>
+          <KindMark kind={q.kind} />
+        </button>
+        {/* the first line of both texts: on hover (a mouse) or keyboard focus, never in the way of a tap */}
+        {texts && !on && (
+          <div id={tip} role="tooltip" className="pointer-events-none absolute inset-x-2 top-full z-20 mt-1 hidden space-y-1 rounded-xl bg-raised px-3 py-2 text-xs leading-snug shadow-lg peer-hover:block peer-focus-visible:block">
+            {q.ot.map((r) => (
+              <p key={r} className="truncate">
+                <span className="font-semibold text-ink">{labelOf(r)}</span> <span className="font-serif text-muted">{firstLine(texts[r])}</span>
+              </p>
+            ))}
+            <p className="truncate">
+              <span className="font-semibold text-ink">{labelOf(q.nt)}</span> <span className="font-serif text-muted">{firstLine(texts[q.nt])}</span>
+            </p>
+          </div>
+        )}
+      </div>
     </>
+  );
+}
+
+/** A pair opened: both texts side by side, the note, Ask AI. In the side panel on a wide screen, under its row otherwise. */
+function PairDetail({ q, data, failed, retry, inPanel, onBack }: { q: QuoteRow; data: QuotesFile | null; failed: boolean; retry: () => void; inPanel?: boolean; onBack?: () => void }) {
+  const full: Quote | undefined = data ? data.items.filter((x) => x.id === q.id)[0] : undefined;
+  const texts = data?.texts;
+  return (
+    <div>
+      <div className="flex items-center justify-between gap-2">
+        <KindMark kind={q.kind} />
+        {onBack && (
+          <button type="button" onClick={onBack} className={`${LINK_BTN} text-xs`}>
+            ← Back to the list
+          </button>
+        )}
+      </div>
+      <h3 className="mt-2 font-serif text-xl font-semibold leading-snug text-ink">
+        {labelOf(q.nt)} {q.kind === "quote" ? "quotes" : "echoes"} {q.ot.map(labelOf).join(" and ")}
+      </h3>
+      {!data ? (
+        <div className="mt-3">
+          <Loading failed={failed} retry={retry} what="the texts" />
+        </div>
+      ) : (
+        <>
+          <div className={`mt-4 grid gap-4 ${inPanel ? "grid-cols-2" : "sm:grid-cols-2"}`}>
+            <div className="space-y-3">
+              {q.ot.map((r) => (
+                <Verse key={r} refId={r} text={texts?.[r]} sub="Old Testament" />
+              ))}
+            </div>
+            <div className={inPanel ? "border-l border-line pl-4" : "sm:border-l sm:border-line sm:pl-4"}>
+              <Verse refId={q.nt} text={texts?.[q.nt]} sub="New Testament" />
+            </div>
+          </div>
+          {full?.note && (
+            <p className="mt-4 text-sm text-muted">
+              {full.note} <AiNoteLabel />
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={() =>
+              ask(
+                `${labelOf(q.nt)} and ${q.ot.map(labelOf).join(", ")}`,
+                [...q.ot, q.nt].map((r) => `${labelOf(r)}: ${texts?.[r] ?? ""}`),
+              )
+            }
+            className={`${LINK_BTN} mt-1`}
+          >
+            ✦ Ask AI about this {q.kind === "quote" ? "quotation" : "allusion"}
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** The filters, folded under the book rail: the book quoted, the kind, the most quoted books. */
+function QuoteFilters({ rows, from, kind, setFrom, setKind }: { rows: QuoteRow[]; from: string; kind: KindFilter; setFrom: (b: string) => void; setKind: (k: KindFilter) => void }) {
+  const ot = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const q of rows) for (const o of unique(q.ot.map((r) => parseVerse(r).book))) m.set(o, (m.get(o) ?? 0) + 1);
+    return m;
+  }, [rows]);
+  const top = useMemo(() => [...ot].sort((a, b) => b[1] - a[1]).slice(0, 5), [ot]);
+  const on = !!from || kind !== "all";
+  return (
+    <div id="echo-filters" tabIndex={-1} className="text-sm outline-none">
+      {on && (
+        <p className="flex flex-wrap items-center gap-x-2 text-muted" aria-live="polite">
+          <span className="text-faint">Showing</span>
+          {kind !== "all" && <span className="text-ink">{kind === "quote" ? "quotations" : "allusions"}</span>}
+          {from && <span className="text-ink">from {bookName(from)}</span>}
+          <button
+            type="button"
+            onClick={() => {
+              setFrom("");
+              setKind("all");
+              // (this button goes with the filters it clears: the keyboard stays in the filters)
+              window.setTimeout(() => document.getElementById("echo-filters")?.focus(), 0);
+            }}
+            className={LINK_BTN}
+          >
+            Clear
+          </button>
+        </p>
+      )}
+      <Reveal more="Filters" less="Hide filters">
+        <div className="space-y-3">
+          <label className="block space-y-1 text-xs text-faint">
+            <span className="block">Quoting the Old Testament book</span>
+            <select value={from} onChange={(e) => setFrom(e.target.value)} className={SELECT}>
+              <option value="">Every book</option>
+              {ECHO_BOOKS.slice(0, NT_START)
+                .filter((b) => ot.has(b))
+                .map((b) => (
+                  <option key={b} value={b}>
+                    {bookName(b)} ({ot.get(b)})
+                  </option>
+                ))}
+            </select>
+          </label>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Kind">
+            {(
+              [
+                ["all", "All"],
+                ["quote", "Quotations"],
+                ["allusion", "Allusions"],
+              ] as const
+            ).map(([k, t]) => (
+              <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)} className={chip(kind === k)}>
+                {t}
+              </button>
+            ))}
+          </div>
+          {top.length > 0 && (
+            <p className="text-xs text-faint">
+              Most quoted:{" "}
+              {top.map(([b, n], i) => (
+                <span key={b}>
+                  {i > 0 && ", "}
+                  <button type="button" aria-pressed={from === b} onClick={() => setFrom(from === b ? "" : b)} className={`inline-flex min-h-11 items-center hover:underline ${from === b ? "font-semibold text-ink" : "text-accent"}`}>
+                    {bookName(b)}
+                  </button>{" "}
+                  ({n})
+                </span>
+              ))}
+              .
+            </p>
+          )}
+        </div>
+      </Reveal>
+    </div>
   );
 }
 
 /* ---------------- 2. across traditions ---------------- */
 
 const KIND_NAME: Record<Story["kind"], string> = { story: "Story", saying: "Saying", law: "Law", history: "History" };
+/** (each group's longer line shows above the gallery once that group is chosen, so "All" stays short) */
+const STORY_LIST_GROUPS: ListGroup[] = STORY_GROUPS.map((g) => ({ id: g.id, label: g.name }));
 
 function verseTexts(r: string, texts: StoriesFile["texts"]) {
   const p = parseVerse(r);
@@ -417,38 +420,69 @@ function verseTexts(r: string, texts: StoriesFile["texts"]) {
   return out;
 }
 
-function StoryCard({ s, texts, open, onToggle }: { s: Story; texts: StoriesFile["texts"]; open: boolean; onToggle: () => void }) {
-  const works = unique(s.tellings.map((t) => workName(t.work)));
+/** Ripples: the tool's mark (its painting is rings on still water), one ring per telling. */
+function Ripples({ n, on }: { n: number; on: boolean }) {
   return (
-    <li id={`story-${s.id}`} className="scroll-mt-16 rounded-2xl border border-line bg-panel">
-      <button type="button" aria-expanded={open} onClick={onToggle} className="flex min-h-11 w-full items-start justify-between gap-3 p-4 text-left">
-        <span className="min-w-0">
-          <span className="block font-serif text-xl font-semibold text-ink">{s.title}</span>
-          <span className="mt-1 block text-xs text-faint">
-            {KIND_NAME[s.kind]} · {works.join(" · ")}
-          </span>
-        </span>
-        <span className="text-xl leading-none text-accent" aria-hidden>
-          {open ? "−" : "+"}
-        </span>
-      </button>
-      {open && <StoryBody s={s} texts={texts} />}
-    </li>
+    <svg aria-hidden viewBox="0 0 40 40" className={`hidden h-9 w-9 shrink-0 sm:block ${on ? "text-accent" : "text-faint group-hover:text-accent"}`}>
+      {Array.from({ length: Math.min(4, Math.max(2, n)) }, (_, i) => (
+        <circle key={i} cx={20} cy={20} r={4 + i * 5} fill="none" stroke="currentColor" strokeWidth={1.2} strokeOpacity={1 - i * 0.2} />
+      ))}
+    </svg>
   );
 }
 
-function StoryBody({ s, texts }: { s: Story; texts: StoriesFile["texts"] }) {
+/** One story in the gallery: no frame, a ripple, its name and who tells it. */
+function StoryTile({ s, on, onOpen }: { s: StoryRow; on: boolean; onOpen: () => void }) {
+  return (
+    <button
+      type="button"
+      id={`story-tile-${s.id}`}
+      aria-pressed={on}
+      aria-controls={on ? "echo-story" : undefined}
+      onClick={onOpen}
+      className={`group flex h-full min-h-11 w-full items-start gap-3 rounded-2xl border px-2 py-2.5 text-left sm:px-3 sm:py-3 outline-none transition hover:-translate-y-0.5 hover:bg-panel focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transform-none motion-reduce:transition-none ${on ? "border-accent bg-panel" : "border-transparent"}`}
+    >
+      <Ripples n={s.works.length} on={on} />
+      <span className="min-w-0 flex-1">
+        <span className="block font-serif text-base font-semibold leading-snug text-ink">{s.title}</span>
+        <span className="mt-0.5 block truncate text-xs leading-snug text-faint" title={s.works.map(workName).join(" · ")}>
+          {KIND_NAME[s.kind]} · {s.works.map(workName).join(" · ")}
+        </span>
+      </span>
+    </button>
+  );
+}
+
+/** A story opened, full width: each telling in its own column, then what is alike and what differs. */
+function StoryView({ s, texts, onClose }: { s: Story; texts: StoriesFile["texts"]; onClose: () => void }) {
   useEffect(() => noteLab("echoes", `story:${s.id}`), [s.id]);
   const lines = s.tellings.flatMap((t) => t.verses.map((r) => `${labelOf(r)}: ${verseTexts(r, texts).map((x) => x.t).join(" ")}`));
+  const group = STORY_GROUPS.filter((g) => g.id === s.group)[0];
   return (
-    <div className="space-y-4 border-t border-line p-4">
-      <p className="text-sm text-ink">{s.summary}</p>
-      <div className={`grid gap-3 ${s.tellings.length > 1 ? "sm:grid-cols-2" : ""} ${s.tellings.length > 2 ? "lg:grid-cols-3" : ""}`}>
+    <article id="echo-story" tabIndex={-1} aria-labelledby={`story-${s.id}-title`} className="scroll-mt-24 space-y-5 outline-none">
+      {/* (the old address target, kept: #story-<id>) */}
+      <span id={`story-${s.id}`} className="block scroll-mt-24" />
+      <span aria-hidden className="block h-px" style={{ background: "linear-gradient(to right, var(--accent), var(--line) 40%, transparent)" }} />
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0 max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
+            {group ? group.name : "Across traditions"} · {KIND_NAME[s.kind]}
+          </p>
+          <h3 id={`story-${s.id}-title`} className="mt-1 font-serif text-2xl font-semibold leading-tight text-ink">
+            {s.title}
+          </h3>
+          <p className="mt-1.5 text-ink">{s.summary}</p>
+        </div>
+        <button type="button" onClick={onClose} className={LINK_BTN}>
+          Close <span aria-hidden>&nbsp;✕</span>
+        </button>
+      </header>
+      <div className={`grid gap-x-8 gap-y-6 ${s.tellings.length > 1 ? "md:grid-cols-2" : ""} ${s.tellings.length > 2 ? "xl:grid-cols-3" : ""}`}>
         {s.tellings.map((t, i) => (
-          <div key={`${t.work}${i}`} className="min-w-0 space-y-3 rounded-xl bg-raised p-3">
+          <div key={`${t.work}${i}`} className="min-w-0 space-y-3 border-l-2 border-line pl-4">
             <div className="flex flex-wrap items-baseline justify-between gap-x-2">
               <h4 className="text-sm font-semibold text-ink">{workName(t.work)}</h4>
-              <Link href={hrefOf(t.read)} className="text-xs text-accent hover:underline">
+              <Link href={hrefOf(t.read)} prefetch={false} className="inline-flex min-h-11 items-center text-xs text-accent hover:underline">
                 Read {t.where} →
               </Link>
             </div>
@@ -459,108 +493,31 @@ function StoryBody({ s, texts }: { s: Story; texts: StoriesFile["texts"] }) {
           </div>
         ))}
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-xl border border-line p-3">
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-accent">Alike</h4>
+      <div className="grid gap-x-8 gap-y-4 md:grid-cols-2">
+        <div>
+          <h4 className="text-xs font-semibold uppercase tracking-wide text-accent-text">Alike</h4>
           <p className="mt-1 text-sm text-muted">{s.alike}</p>
         </div>
-        <div className="rounded-xl border border-line p-3">
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-accent">Different</h4>
+        <div>
+          <h4 className="text-xs font-semibold uppercase tracking-wide text-accent-text">Different</h4>
           <p className="mt-1 text-sm text-muted">{s.differ}</p>
         </div>
       </div>
       {s.scholars && (
-        <p className="text-sm text-muted">
+        <p className="max-w-4xl text-sm text-muted">
           <span className="font-semibold text-ink">What scholars say: </span>
           {s.scholars}
         </p>
       )}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <button type="button" onClick={() => ask(`${s.title}: the tellings side by side`, lines)} className="min-h-9 text-xs font-medium text-accent hover:underline">
+        <button type="button" onClick={() => ask(`${s.title}: the tellings side by side`, lines)} className={LINK_BTN}>
           ✦ Ask AI about these tellings
         </button>
         <span className="text-[11px] text-faint">
           <AiNoteLabel /> Summary and notes written with AI, checked against the texts.
         </span>
       </div>
-    </div>
-  );
-}
-
-function Stories({ start, group: group0, work: work0 }: { start?: string; group?: string; work?: string }) {
-  const { data, failed, retry } = useFile(loadStories);
-  const [group, setGroup] = useState<StoryGroup | "">(STORY_GROUPS.some((g) => g.id === group0) ? (group0 as StoryGroup) : "");
-  const [work, setWork] = useState(work0 ?? "");
-  const [open, setOpen] = useState<string | null>(start ?? null);
-  const items = useMemo(() => data?.items ?? [], [data]);
-  const found = !!start && items.some((s) => s.id === start);
-  // a story asked for in the address: bring it into view once it's there
-  useEffect(() => {
-    if (found) document.getElementById(`story-${start}`)?.scrollIntoView({ block: "start" });
-  }, [found, start]);
-  const works = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const s of items) for (const w of unique(s.tellings.map((t) => t.work))) if (w !== "bible") m.set(w, (m.get(w) ?? 0) + 1);
-    return [...m].sort((a, b) => b[1] - a[1] || workName(a[0]).localeCompare(workName(b[0])));
-  }, [items]);
-  const list = items.filter((s) => (!group || s.group === group) && (!work || s.tellings.some((t) => t.work === work)));
-
-  return (
-    <section className="space-y-4">
-      <div className="space-y-2">
-        <h2 className="font-serif text-2xl font-semibold text-ink">One story, more than one telling</h2>
-        <p className="text-sm text-muted">
-          Some stories and sayings are found in more than one tradition. Here each telling is given in its own words, a
-          few lines from each, side by side, with what is alike and what is different. They are parallels to read and
-          compare, not a claim that one took from another: each tradition understands its own account in its own way.
-        </p>
-      </div>
-      {!data ? (
-        <Loading failed={failed} retry={retry} what="the stories" />
-      ) : (
-        <>
-          <div className="space-y-3 rounded-2xl border border-line bg-panel p-3">
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Kind of echo">
-              {[{ id: "" as const, name: "All" }, ...STORY_GROUPS].map((g) => {
-                const n = g.id ? items.filter((s) => s.group === g.id).length : items.length;
-                if (!n) return null;
-                return (
-                  <button key={g.id || "all"} type="button" aria-pressed={group === g.id} onClick={() => setGroup(g.id)} className={chip(group === g.id)}>
-                    {g.name} <span className="opacity-70">{n}</span>
-                  </button>
-                );
-              })}
-            </div>
-            <label className="block space-y-1 text-xs text-faint">
-              <span className="block">Told in</span>
-              <select value={work} onChange={(e) => setWork(e.target.value)} className="min-h-11 w-full rounded-lg border border-line bg-paper px-2 text-sm text-ink sm:w-auto">
-                <option value="">Any tradition</option>
-                {works.map(([w, n]) => (
-                  <option key={w} value={w}>
-                    {workName(w)} ({n})
-                  </option>
-                ))}
-              </select>
-            </label>
-            {group && <p className="text-xs text-muted">{STORY_GROUPS.find((g) => g.id === group)?.about}</p>}
-          </div>
-          {list.length === 0 ? (
-            <p className="text-sm text-muted">None with these choices.</p>
-          ) : (
-            <ul className="space-y-3">
-              {list.map((s) => (
-                <StoryCard key={s.id} s={s} texts={data.texts} open={open === s.id} onToggle={() => setOpen(open === s.id ? null : s.id)} />
-              ))}
-            </ul>
-          )}
-          <p className="text-xs text-faint">
-            Bible: King James Version. Quran: Pickthall&apos;s English (1930), with the standard verse numbers; where his
-            numbering differs, his own number is noted. Other texts are in the translations the site reads them in;
-            follow &ldquo;Read&rdquo; to see each one whole. Where a text is our own AI translation it says so.
-          </p>
-        </>
-      )}
-    </section>
+    </article>
   );
 }
 
@@ -614,7 +571,7 @@ type MapMode = "meaning" | "quotes" | "traditions";
 function Maps({ onStory }: { onStory: (id: string) => void }) {
   const [mode, setMode] = useState<MapMode>("quotes");
   return (
-    <section className="space-y-4">
+    <div className="space-y-4">
       <div className="flex flex-wrap gap-2" role="group" aria-label="Which map">
         {(
           [
@@ -631,7 +588,7 @@ function Maps({ onStory }: { onStory: (id: string) => void }) {
       {mode === "meaning" && <MeaningMap />}
       {mode === "quotes" && <QuotesMap />}
       {mode === "traditions" && <Constellation onStory={onStory} />}
-    </section>
+    </div>
   );
 }
 
@@ -670,7 +627,7 @@ function MeaningMap() {
 }
 
 function QuotesMap() {
-  const { data, failed } = useFile(loadQuotes);
+  const { data, failed, retry } = useFile(loadQuotes);
   const links = useMemo(() => {
     if (!data) return null;
     const m = new Map<string, number>();
@@ -695,21 +652,23 @@ function QuotesMap() {
       failed={failed}
       minShown={1}
       unit="quotations and allusions"
-      pair={(a, b) => (data ? <PairQuotes a={a} b={b} data={data} /> : null)}
+      pair={(a, b) => (data ? <PairQuotes a={a} b={b} data={data} retry={retry} /> : null)}
     />
   );
 }
 
-function PairQuotes({ a, b, data }: { a: string; b: string; data: QuotesFile }) {
+function PairQuotes({ a, b, data, retry }: { a: string; b: string; data: QuotesFile; retry: () => void }) {
   const list = data.items.filter((q) => {
     const n = parseVerse(q.nt).book;
     const os = q.ot.map((r) => parseVerse(r).book);
     return (n === a && os.indexOf(b) >= 0) || (n === b && os.indexOf(a) >= 0);
   });
   return (
-    <ul className="space-y-3 border-t border-line pt-3">
+    <ul className="divide-y divide-line">
       {list.map((q) => (
-        <QuoteCard key={q.id} q={q} texts={data.texts} />
+        <li key={q.id} className="py-4 first:pt-0">
+          <PairDetail q={q} data={data} failed={false} retry={retry} />
+        </li>
       ))}
     </ul>
   );
@@ -768,8 +727,8 @@ function ArcMap({
 
   return (
     <div className="space-y-4">
-      <div className="space-y-2">
-        <h2 className="font-serif text-2xl font-semibold text-ink">{title}</h2>
+      <div className="max-w-3xl space-y-1">
+        <h3 className="font-serif text-xl font-semibold text-ink">{title}</h3>
         <p className="text-sm text-muted">{intro} The Old Testament runs on the left, the New on the right.</p>
         {caveat && <p className="text-xs text-faint">{caveat}</p>}
       </div>
@@ -777,12 +736,7 @@ function ArcMap({
         <label className="sr-only" htmlFor="echo-book">
           Book
         </label>
-        <select
-          id="echo-book"
-          value={sel === null ? "" : String(sel)}
-          onChange={(e) => choose(e.target.value === "" ? null : Number(e.target.value))}
-          className="min-h-9 rounded-lg border border-line bg-panel px-2 text-sm text-ink"
-        >
+        <select id="echo-book" value={sel === null ? "" : String(sel)} onChange={(e) => choose(e.target.value === "" ? null : Number(e.target.value))} className={`${SELECT} w-auto bg-panel`}>
           <option value="">Choose a book…</option>
           <optgroup label="Old Testament">
             {ECHO_BOOKS.slice(0, NT_START).map((b, i) => (
@@ -801,12 +755,12 @@ function ArcMap({
         </select>
         {extra}
         {sel !== null && (
-          <button type="button" onClick={() => choose(null)} className="min-h-9 px-1 text-xs text-accent hover:underline">
+          <button type="button" onClick={() => choose(null)} className={`${LINK_BTN} px-1`}>
             Clear
           </button>
         )}
       </div>
-      <div className="rounded-2xl border border-line bg-panel p-2">
+      <div className="rounded-3xl bg-panel p-2 sm:p-4">
         {failed ? (
           <p className="p-4 text-sm text-muted">Couldn&apos;t load the map. Check the connection and reload.</p>
         ) : !links ? (
@@ -841,13 +795,7 @@ function ArcMap({
                 <g key={b} onClick={() => choose(i === sel ? null : i)} className="cursor-pointer">
                   <title>{bookName(b)}</title>
                   <rect x={xOf(i) - STEP / 2} y={BASE - 14} width={STEP} height={H - BASE + 14} fill="currentColor" fillOpacity={0} />
-                  <circle
-                    cx={xOf(i)}
-                    cy={BASE}
-                    r={on ? 4.5 : 1.5 + Math.sqrt(totals[i] / maxTotal) * 3.5}
-                    className={on ? "text-accent" : i < NT_START ? "text-muted" : "text-ink"}
-                    fill="currentColor"
-                  />
+                  <circle cx={xOf(i)} cy={BASE} r={on ? 4.5 : 1.5 + Math.sqrt(totals[i] / maxTotal) * 3.5} className={on ? "text-accent" : i < NT_START ? "text-muted" : "text-ink"} fill="currentColor" />
                 </g>
               );
             })}
@@ -861,42 +809,44 @@ function ArcMap({
         </div>
       </div>
       {sel !== null && links && (
-        <div className="space-y-3 rounded-2xl border border-line bg-panel p-4">
-          <h3 className="font-serif text-xl font-semibold text-ink">{bookName(ECHO_BOOKS[sel])}: its links</h3>
-          {mine.length === 0 ? (
-            <p className="text-sm text-muted">No links here.</p>
-          ) : (
-            <>
-              <ul className="space-y-1">
-                {(allLinks ? mine : mine.slice(0, 10)).map(({ j, n }) => (
-                  <li key={j}>
-                    <button
-                      type="button"
-                      aria-pressed={partner === j}
-                      onClick={() => setPartner(partner === j ? null : j)}
-                      className={`flex min-h-9 w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left text-sm ${partner === j ? "bg-accent-soft text-ink" : "text-ink hover:bg-raised"}`}
-                    >
-                      <span className="w-32 shrink-0 truncate">
-                        {bookName(ECHO_BOOKS[j])}
-                        <span className="text-faint">{j < NT_START ? " · OT" : " · NT"}</span>
-                      </span>
-                      <span className="h-2 flex-1 overflow-hidden rounded bg-raised">
-                        <span className="block h-2 rounded bg-accent" style={{ width: `${Math.max(3, (n / mine[0].n) * 100)}%` }} />
-                      </span>
-                      <span className="w-12 shrink-0 text-right text-xs text-muted">{n.toLocaleString()}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              {mine.length > 10 && (
-                <button type="button" onClick={() => setAllLinks(!allLinks)} className="text-xs text-accent hover:underline">
-                  {allLinks ? "Show the top ten" : `Show all ${mine.length} books`}
-                </button>
-              )}
-              <p className="text-xs text-faint">The number is how many {unit} link the two books. Tap one to read them.</p>
-            </>
-          )}
-          {partner !== null && pair(ECHO_BOOKS[sel], ECHO_BOOKS[partner])}
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+          <div className="space-y-3">
+            <h4 className="font-serif text-lg font-semibold text-ink">{bookName(ECHO_BOOKS[sel])}: its links</h4>
+            {mine.length === 0 ? (
+              <p className="text-sm text-muted">No links here.</p>
+            ) : (
+              <>
+                <ul className="space-y-0.5">
+                  {(allLinks ? mine : mine.slice(0, 10)).map(({ j, n }) => (
+                    <li key={j}>
+                      <button
+                        type="button"
+                        aria-pressed={partner === j}
+                        onClick={() => setPartner(partner === j ? null : j)}
+                        className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-2 py-1.5 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-accent ${partner === j ? "bg-accent-soft text-ink" : "text-ink hover:bg-panel"}`}
+                      >
+                        <span className="w-32 shrink-0 truncate">
+                          {bookName(ECHO_BOOKS[j])}
+                          <span className="text-faint">{j < NT_START ? " · OT" : " · NT"}</span>
+                        </span>
+                        <span className="h-2 flex-1 overflow-hidden rounded bg-raised">
+                          <span className="block h-2 rounded bg-accent" style={{ width: `${Math.max(3, (n / mine[0].n) * 100)}%` }} />
+                        </span>
+                        <span className="w-12 shrink-0 text-right text-xs text-muted">{n.toLocaleString()}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                {mine.length > 10 && (
+                  <button type="button" onClick={() => setAllLinks(!allLinks)} className={LINK_BTN}>
+                    {allLinks ? "Show the top ten" : `Show all ${mine.length} books`}
+                  </button>
+                )}
+                <p className="text-xs text-faint">The number is how many {unit} link the two books. Tap one to read them.</p>
+              </>
+            )}
+          </div>
+          <div className="min-w-0">{partner !== null ? pair(ECHO_BOOKS[sel], ECHO_BOOKS[partner]) : <p className="text-sm text-faint">Choose a book on the left to read the pairs.</p>}</div>
         </div>
       )}
     </div>
@@ -924,16 +874,18 @@ function MeaningPairs({ a, b }: { a: string; b: string }) {
   if (pairs === undefined) return <p className="text-sm text-faint">Loading…</p>;
   if (pairs === null) return <p className="text-sm text-muted">Couldn&apos;t load these pairs. Check the connection and try again.</p>;
   return (
-    <div className="space-y-3 border-t border-line pt-3">
+    <div className="space-y-3">
       <h4 className="text-sm font-semibold text-ink">
         {bookName(a)} and {bookName(b)}: the closest pairs
       </h4>
-      {pairs.map(([x, y, s]) => (
-        <div key={`${x}-${y}`} className="grid gap-3 rounded-xl bg-raised p-3 sm:grid-cols-2">
-          <Verse refId={`bible/${a}/${x}`} text={texts ? texts[`bible/${a}/${x}`] : "…"} />
-          <Verse refId={`bible/${b}/${y}`} text={texts ? texts[`bible/${b}/${y}`] : "…"} sub={`closeness ${s} of 100`} />
-        </div>
-      ))}
+      <ul className="divide-y divide-line">
+        {pairs.map(([x, y, s]) => (
+          <li key={`${x}-${y}`} className="grid gap-3 py-3 sm:grid-cols-2">
+            <Verse refId={`bible/${a}/${x}`} text={texts ? texts[`bible/${a}/${x}`] : "…"} />
+            <Verse refId={`bible/${b}/${y}`} text={texts ? texts[`bible/${b}/${y}`] : "…"} sub={`closeness ${s} of 100`} />
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -1003,246 +955,556 @@ function Constellation({ onStory }: { onStory: (id: string) => void }) {
   const mine = sel ? data.items.filter((s) => s.tellings.some((t) => t.work === sel)) : [];
   return (
     <div className="space-y-4">
-      <div className="space-y-2">
-        <h2 className="font-serif text-2xl font-semibold text-ink">The works that share stories</h2>
+      <div className="max-w-3xl space-y-1">
+        <h3 className="font-serif text-xl font-semibold text-ink">The works that share stories</h3>
         <p className="text-sm text-muted">
           Each dot is a book or tradition on the site; a line joins two that tell the same story or saying, thicker for
           more. Tap a dot to list its stories. A shared story is a parallel, not a sign that one took from another.
         </p>
       </div>
-      <div className="rounded-2xl border border-line bg-panel p-2">
-        <svg viewBox="-60 0 520 400" className="mx-auto block h-auto w-full max-w-lg" role="img" aria-label="Constellation of the works that share stories">
-          <g className="text-faint" stroke="currentColor">
-            {[...graph.edges].map(([k, n]) => {
-              const [a, b] = k.split("|");
-              const [x1, y1] = graph.pos.get(a)!;
-              const [x2, y2] = graph.pos.get(b)!;
-              const on = sel === a || sel === b;
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,36rem)_minmax(0,1fr)]">
+        <div className="rounded-3xl bg-panel p-2">
+          <svg viewBox="-60 0 520 400" className="mx-auto block h-auto w-full max-w-lg" role="img" aria-label="Constellation of the works that share stories">
+            <g className="text-faint" stroke="currentColor">
+              {[...graph.edges].map(([k, n]) => {
+                const [a, b] = k.split("|");
+                const [x1, y1] = graph.pos.get(a)!;
+                const [x2, y2] = graph.pos.get(b)!;
+                const on = sel === a || sel === b;
+                return <line key={k} x1={x1} y1={y1} x2={x2} y2={y2} strokeWidth={0.6 + Math.sqrt(n) * 0.9} strokeOpacity={sel ? (on ? 0.9 : 0.08) : 0.35} className={on ? "text-accent" : undefined} />;
+              })}
+            </g>
+            {[...graph.pos].map(([w, [x, y]]) => {
+              const on = sel === w;
+              const r = 4 + Math.sqrt((graph.count.get(w) ?? 1) / max) * 12;
+              const right = x >= 200;
               return (
-                <line
-                  key={k}
-                  x1={x1}
-                  y1={y1}
-                  x2={x2}
-                  y2={y2}
-                  strokeWidth={0.6 + Math.sqrt(n) * 0.9}
-                  strokeOpacity={sel ? (on ? 0.9 : 0.08) : 0.35}
-                  className={on ? "text-accent" : undefined}
-                />
+                <g key={w} onClick={() => setSel(on ? null : w)} className="cursor-pointer">
+                  <title>
+                    {workName(w)}: {graph.count.get(w)} {graph.count.get(w) === 1 ? "story" : "stories"}
+                  </title>
+                  <circle cx={x} cy={y} r={Math.max(r, 14)} fill="currentColor" fillOpacity={0} />
+                  <circle cx={x} cy={y} r={r} fill="currentColor" className={on ? "text-accent" : w === "bible" ? "text-ink" : "text-muted"} />
+                  <text x={w === "bible" ? x : x + (right ? r + 3 : -r - 3)} y={w === "bible" ? y + r + 12 : y + 3.5} textAnchor={w === "bible" ? "middle" : right ? "start" : "end"} fontSize={11} fill="currentColor" className={on ? "text-accent" : "text-ink"}>
+                    {workName(w)}
+                  </text>
+                </g>
               );
             })}
-          </g>
-          {[...graph.pos].map(([w, [x, y]]) => {
-            const on = sel === w;
-            const r = 4 + Math.sqrt((graph.count.get(w) ?? 1) / max) * 12;
-            const right = x >= 200;
-            return (
-              <g key={w} onClick={() => setSel(on ? null : w)} className="cursor-pointer">
-                <title>
-                  {workName(w)}: {graph.count.get(w)} {graph.count.get(w) === 1 ? "story" : "stories"}
-                </title>
-                <circle cx={x} cy={y} r={Math.max(r, 14)} fill="currentColor" fillOpacity={0} />
-                <circle cx={x} cy={y} r={r} fill="currentColor" className={on ? "text-accent" : w === "bible" ? "text-ink" : "text-muted"} />
-                <text
-                  x={w === "bible" ? x : x + (right ? r + 3 : -r - 3)}
-                  y={w === "bible" ? y + r + 12 : y + 3.5}
-                  textAnchor={w === "bible" ? "middle" : right ? "start" : "end"}
-                  fontSize={11}
-                  fill="currentColor"
-                  className={on ? "text-accent" : "text-ink"}
-                >
-                  {workName(w)}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
-      </div>
-      {sel && (
-        <div className="space-y-2 rounded-2xl border border-line bg-panel p-4">
-          <h3 className="font-serif text-xl font-semibold text-ink">{workName(sel)}</h3>
-          <ul className="space-y-1">
-            {mine.map((s) => (
-              <li key={s.id}>
-                <button
-                  type="button"
-                  onClick={() => onStory(s.id)}
-                  className="flex min-h-9 w-full items-baseline justify-between gap-3 rounded-lg px-2 text-left text-sm text-ink hover:bg-raised"
-                >
-                  <span>{s.title}</span>
-                  <span className="shrink-0 text-xs text-faint">{unique(s.tellings.map((t) => workName(t.work))).filter((w) => w !== workName(sel)).join(" · ")}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
+          </svg>
         </div>
-      )}
+        <div className="min-w-0 space-y-2">
+          {sel ? (
+            <>
+              <h4 className="font-serif text-lg font-semibold text-ink">{workName(sel)}</h4>
+              <ul className="space-y-0.5">
+                {mine.map((s) => (
+                  <li key={s.id}>
+                    <button type="button" onClick={() => onStory(s.id)} className="flex min-h-11 w-full items-baseline justify-between gap-3 rounded-xl px-2 py-2 text-left text-sm text-ink outline-none hover:bg-panel focus-visible:ring-2 focus-visible:ring-accent">
+                      <span>{s.title}</span>
+                      <span className="shrink-0 text-xs text-faint">
+                        {unique(s.tellings.map((t) => workName(t.work)))
+                          .filter((w) => w !== workName(sel))
+                          .join(" · ")}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="text-sm text-faint">Tap a dot to list the stories it shares.</p>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
 
 /* ---------------- a verse's echoes (?v=) ---------------- */
 
-function VerseEchoes({ verse, onStory }: { verse: string; onStory: (id: string) => void }) {
-  const q = useFile(loadQuotes);
+/** The verse an address names (?v=), and what it is part of: one line of links above the list, no box. */
+function VerseEchoes({ verse, rows, onPair, onStory }: { verse: string; rows: QuoteRow[]; onPair: (id: string) => void; onStory: (id: string) => void }) {
   const s = useFile(loadStories);
-  if (!q.data || !s.data)
-    return q.failed || s.failed ? (
-      <Loading
-        failed
-        retry={() => {
-          q.retry();
-          s.retry();
-        }}
-        what="this verse's echoes"
-      />
-    ) : (
-      <p className="text-sm text-faint">Loading {labelOf(verse)}…</p>
-    );
-  const e = echoesIn(verse, q.data.items, s.data.items);
-  if (!e.quotes.length && !e.stories.length) return <p className="text-sm text-muted">No echoes listed for {labelOf(verse)} yet.</p>;
+  const quotes = rows.filter((q) => expandRef(q.nt).indexOf(verse) >= 0 || q.ot.some((r) => expandRef(r).indexOf(verse) >= 0));
+  const stories = s.data ? echoesIn(verse, [], s.data.items).stories : [];
+  if (!s.data && s.failed) return <Loading failed retry={s.retry} what="this verse's echoes" />;
+  if (s.data && !quotes.length && !stories.length) return <p className="text-sm text-muted">No echoes listed for {labelOf(verse)} yet.</p>;
   const parts = [
-    e.quotes.length ? `${e.quotes.length} ${e.quotes.length === 1 ? "quotation" : "quotations"}` : "",
-    e.stories.length ? `${e.stories.length} ${e.stories.length === 1 ? "story" : "stories"} across traditions` : "",
+    quotes.length ? `${quotes.length} ${quotes.length === 1 ? "quotation" : "quotations"}` : "",
+    stories.length ? `${stories.length} ${stories.length === 1 ? "story" : "stories"} across traditions` : "",
   ].filter(Boolean);
   return (
-    <section className="space-y-3 rounded-2xl border border-accent/40 bg-accent-soft/40 p-3">
-      <h2 className="text-xs font-semibold uppercase tracking-wide text-accent">
-        {labelOf(verse)}: {parts.join(" and ")}
-      </h2>
-      {e.quotes.length > 0 && (
-        <ul className="space-y-3">
-          {e.quotes.map((x) => (
-            <QuoteCard key={x.id} q={x} texts={q.data!.texts} />
-          ))}
-        </ul>
-      )}
-      {e.stories.length > 0 && (
-        <ul className="space-y-1">
-          {e.stories.map((x) => (
-            <li key={x.id}>
-              <button type="button" onClick={() => onStory(x.id)} className="min-h-9 text-left text-sm text-accent hover:underline">
-                {x.title} ({unique(x.tellings.map((t) => workName(t.work))).join(", ")}) →
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+    <section aria-labelledby="echo-verse-title" className="border-l-2 border-accent pl-4">
+      <h3 id="echo-verse-title" className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
+        {labelOf(verse)}
+        {parts.length ? `: ${parts.join(" and ")}` : ""}
+      </h3>
+      <ul className="mt-1 flex flex-wrap gap-x-5">
+        {quotes.map((q) => (
+          <li key={q.id}>
+            <button type="button" onClick={() => onPair(q.id)} className={LINK_BTN}>
+              {pairLabel(q)}
+            </button>
+          </li>
+        ))}
+        {stories.map((x) => (
+          <li key={x.id}>
+            <button type="button" onClick={() => onStory(x.id)} className={LINK_BTN}>
+              {x.title} ({unique(x.tellings.map((t) => workName(t.work))).join(", ")}) →
+            </button>
+          </li>
+        ))}
+        {!s.data && <li className="flex min-h-11 items-center text-sm text-faint">Looking for stories…</li>}
+      </ul>
     </section>
   );
 }
 
 /* ---------------- the page ---------------- */
 
-type Tab = "quotes" | "stories" | "map";
-const TABS: [Tab, string][] = [
-  ["quotes", "Quotations"],
-  ["stories", "Across traditions"],
-  ["map", "Maps"],
-];
-type Asked = { verse?: string; story?: string; book?: string; from?: string; group?: string; work?: string; n: number };
+export function Echoes({ quotes, stories }: { quotes: QuoteRow[]; stories: StoryRow[] }) {
+  const wide = useWide();
+  const q = useFile(loadQuotes);
+  // the stories' texts load only once one is opened (or the address names one)
+  const [story, setStory] = useState("");
+  const [storyWanted, setStoryWanted] = useState(false);
+  const s = useFile(loadStories, storyWanted);
 
-export function Echoes() {
-  const [tab, setTab] = useState<Tab>("quotes");
-  // the address is read after hydration (the page is built ahead of time)
-  const [asked, setAsked] = useState<Asked>({ n: 0 });
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search);
-    const v = q.get("v") ?? "";
-    const story = q.get("story") ?? "";
-    const book = q.get("book") ?? "";
-    const from = q.get("from") ?? "";
-    const group = q.get("group") ?? "";
-    const work = q.get("work") ?? "";
-    const t = q.get("tab");
-    const next: Asked = { n: 1 };
-    if (isRef(v)) next.verse = v;
-    if (/^[a-z0-9-]{1,40}$/.test(story)) next.story = story;
-    if (ECHO_BOOKS.indexOf(book) >= NT_START) next.book = book;
-    if (ECHO_BOOKS.indexOf(from) >= 0 && ECHO_BOOKS.indexOf(from) < NT_START) next.from = from;
-    if (/^[a-z]{1,20}$/.test(group)) next.group = group;
-    if (/^[a-z0-9-]{1,40}$/.test(work)) next.work = work;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only readable after hydration
-    setAsked(next);
-    if (t === "quotes" || t === "stories" || t === "map") setTab(t);
-    else if (next.story || next.group || next.work || (next.verse && parseVerse(next.verse).work !== "bible")) setTab("stories");
+  // the list: where it is (ItemBrowser reports it), and `epoch` remounts it there when something outside moves it
+  const [view, setView] = useState<BrowserState>({ group: ALL, page: 1, query: "" });
+  const [epoch, setEpoch] = useState(0);
+  const [from, setFrom] = useState("");
+  const [kind, setKind] = useState<KindFilter>("all");
+  const example = useMemo(() => (quotes.filter((x) => x.nt === EXAMPLE_NT)[0] ?? quotes[0])?.id ?? "", [quotes]);
+  const [sel, setSel] = useState("");
+  const [verse, setVerse] = useState("");
+  // the gallery
+  const [sView, setSView] = useState<BrowserState>({ group: ALL, page: 1, query: "" });
+  const [sEpoch, setSEpoch] = useState(0);
+  const [work, setWork] = useState("");
+  // where the eye and the keyboard go next (an element id; each is tabIndex -1 or a button)
+  const [go, setGo] = useState<{ scroll?: string; focus?: string; block?: ScrollLogicalPosition } | null>(null);
+  const [ready, setReady] = useState(false);
+
+  const items = useMemo(() => quotes.filter((x) => (!from || x.ot.some((r) => parseVerse(r).book === from)) && (kind === "all" || x.kind === kind)), [quotes, from, kind]);
+  const groups: ListGroup[] = useMemo(() => {
+    const has = new Set(quotes.map(ntBook));
+    return ECHO_BOOKS.slice(NT_START)
+      .filter((b) => has.has(b))
+      .map((b) => ({ id: b, label: bookName(b) }));
+  }, [quotes]);
+  const storyItems = useMemo(() => (work ? stories.filter((x) => x.works.indexOf(work) >= 0) : stories), [stories, work]);
+  const works = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const x of stories) for (const w of x.works) if (w !== "bible") m.set(w, (m.get(w) ?? 0) + 1);
+    return [...m].sort((a, b) => b[1] - a[1] || workName(a[0]).localeCompare(workName(b[0])));
+  }, [stories]);
+
+  const jump = useCallback((next: BrowserState) => {
+    setView(next);
+    setEpoch((n) => n + 1);
   }, []);
-  const openStory = (id: string) => {
-    setAsked((a) => ({ verse: a.verse, story: id, n: a.n + 1 }));
-    setTab("stories");
-  };
-  const choose = (k: Tab) => {
-    setTab(k);
-    try {
-      const u = new URL(window.location.href);
-      u.searchParams.set("tab", k);
-      window.history.replaceState(window.history.state, "", u.pathname + u.search);
-    } catch {
-      /* (an address we can't rewrite: the tab still changes) */
+  /** Show one quotation: its book and page in the list, and opened (in the panel, or under its row). Filters that
+   * would hide it are cleared. */
+  const reveal = useCallback(
+    (id: string) => {
+      const shown = items.some((x) => x.id === id);
+      const list = shown ? items : quotes;
+      const row = list.filter((x) => x.id === id)[0];
+      if (!row) return;
+      if (!shown) {
+        setFrom("");
+        setKind("all");
+      }
+      const b = ntBook(row);
+      const at = list.filter((x) => ntBook(x) === b).findIndex((x) => x.id === id);
+      setSel(id);
+      jump({ group: b, page: Math.floor(at / PAGE) + 1, query: "" });
+      setGo(wide ? { scroll: "quotes", focus: "echo-panel" } : { scroll: `echo-pair-${id}`, focus: `echo-pair-${id}`, block: "center" });
+    },
+    [items, quotes, jump, wide],
+  );
+  const openStory = useCallback((id: string) => {
+    setStory(id);
+    setStoryWanted(true);
+    setGo({ scroll: "echo-story", focus: "echo-story" });
+  }, []);
+
+  // the address, read once in the browser (the page is built ahead of time): every older link still opens its place
+  useEffect(() => {
+    const a = readEchoesAddress(window.location.search);
+    /* eslint-disable react-hooks/set-state-in-effect -- the address is only known in the browser, after hydration */
+    setReady(true);
+    if (a.work) setWork(a.work);
+    if (a.group || a.work) {
+      setSView({ group: a.group ?? ALL, page: 1, query: "" });
+      setSEpoch((n) => n + 1);
     }
+    if (a.verse) setVerse(a.verse);
+    const pair = a.verse ? pairFor(a.verse, quotes) : undefined;
+    // the filters asked for, unless they would hide the verse's own quotation
+    const f = a.from ?? "";
+    const k: KindFilter = a.kind ?? "all";
+    const list = quotes.filter((x) => (!f || x.ot.some((r) => parseVerse(r).book === f)) && (k === "all" || x.kind === k));
+    const keep = !pair || list.some((x) => x.id === pair);
+    if (keep) {
+      setFrom(f);
+      setKind(k);
+    }
+    if (a.story) {
+      setStory(a.story);
+      setStoryWanted(true);
+    }
+    if (pair) {
+      const use = keep ? list : quotes;
+      const row = use.filter((x) => x.id === pair)[0];
+      const b = ntBook(row);
+      const at = use.filter((x) => ntBook(x) === b).findIndex((x) => x.id === pair);
+      setSel(pair);
+      jump({ group: b, page: Math.floor(at / PAGE) + 1, query: "" });
+    } else if (a.book || a.page > 1) {
+      // a page past the end opens the last (and the address says so once it is written back)
+      const g = a.book ?? ALL;
+      const n = keep ? list.filter((x) => g === ALL || ntBook(x) === g).length : 0;
+      jump({ group: g, page: clampPage(a.page, pageCount(n, PAGE)), query: "" });
+    }
+    /* eslint-enable react-hooks/set-state-in-effect */
+    if (a.story) setGo({ scroll: "echo-story" });
+    else if (a.section === "stories") setGo({ scroll: "stories" });
+    else if (a.section === "maps" && document.documentElement.getAttribute("data-mode") !== "simple") setGo({ scroll: "maps" });
+    else if (a.section === "quotes") setGo({ scroll: a.verse ? "echo-verse-title" : "quotes" });
+    // (once: later changes are the page's own)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // ... and kept in step, so the page can be shared as it is (no new history entries). Debounced: Safari throws after
+  // 100 replaceState calls in 30 seconds.
+  useEffect(() => {
+    if (!ready) return;
+    const t = setTimeout(() => {
+      const next =
+        window.location.pathname +
+        writeEchoesAddress(window.location.search, {
+          book: view.group === ALL ? undefined : view.group,
+          from: from || undefined,
+          kind: kind === "all" ? undefined : kind,
+          page: view.page,
+          group: sView.group === ALL ? undefined : sView.group,
+          work: work || undefined,
+          story: story || undefined,
+        }) +
+        window.location.hash;
+      if (next === window.location.pathname + window.location.search + window.location.hash) return;
+      try {
+        window.history.replaceState(window.history.state, "", next);
+      } catch {
+        // too many in a row (Safari's limit): the address catches up on the next change
+      }
+    }, 400);
+    return () => clearTimeout(t);
+  }, [ready, view, from, kind, sView, work, story]);
+
+  // bring what was opened into view and move the keyboard there, once it is on the page
+  useEffect(() => {
+    if (!go) return;
+    const target = go.scroll ? document.getElementById(go.scroll) : null;
+    const focus = go.focus ? document.getElementById(go.focus) : null;
+    if ((go.scroll && !target) || (go.focus && !focus)) return; // (not drawn yet: a later render tries again)
+    if (target) target.scrollIntoView({ block: go.block ?? "start", behavior: smooth() });
+    if (focus) focus.focus({ preventScroll: true });
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- done once it is on the page
+    setGo(null);
+  }, [go, epoch, story, s.data, q.data]);
+
+  const choose = (id: string) => {
+    if (!wide && sel === id) {
+      setSel("");
+      return;
+    }
+    setSel(id);
+    setGo(wide ? { focus: "echo-panel" } : { focus: `echo-pair-${id}` });
   };
+  // (the list goes back to page 1 by its resetKey, not a remount: the filters stay open and keep the keyboard)
+  const changeFrom = (b: string) => setFrom(b);
+  const changeKind = (k: KindFilter) => setKind(k);
+
+  const picked = quotes.filter((x) => x.id === (sel || example))[0];
+  const opened = s.data && story ? s.data.items.filter((x) => x.id === story)[0] : undefined;
+  const nQuotes = quotes.filter((x) => x.kind === "quote").length;
+  const sGroup = STORY_GROUPS.filter((g) => g.id === sView.group)[0];
+
+  const steps: StartStep[] = [
+    { label: "Isaiah 7:14 in Matthew", hint: "A prophecy and its quotation, side by side", onClick: () => reveal(example) },
+    {
+      label: "The flood across traditions",
+      hint: "One story, told in Genesis, Gilgamesh and more",
+      onClick: () => {
+        setWork("");
+        openStory("flood");
+      },
+    },
+    { label: "Pick a book", hint: "Every quotation, by the book quoting", href: "#quotes" },
+  ];
+
   return (
     <LabPage>
-      <LabTopBar />
-      <div className="mx-auto max-w-3xl space-y-5 px-4 py-8">
-        <header className="space-y-2">
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Echoes</p>
-            <button type="button" onClick={() => openAi()} className="min-h-9 rounded-lg border border-line px-3 text-xs font-medium text-ink hover:bg-raised">
-              ✦ Ask AI
-            </button>
+      <ToolShell
+        inside
+        wideAside
+        asideWideOnly
+        kicker="Echoes"
+        title="Where scriptures quote, echo and parallel one another"
+        lede="A prophet's line returns in a Gospel; a flood is told in more than one tradition."
+        painting="/echoes"
+        about={
+          <div className="max-w-xl space-y-2">
+            <p>
+              Scripture often looks back on itself: a prophet&apos;s line returns in a Gospel, a psalm is prayed again
+              from the cross. And some stories and sayings are told, each in its own way, in more than one tradition.
+            </p>
+            <p>
+              Here are {nQuotes} quotations and {quotes.length - nQuotes} clear allusions of the Old Testament in the
+              New, and {stories.length} stories and sayings told across traditions, each with both texts side by side.
+            </p>
           </div>
-          <h1 className="font-serif text-3xl font-semibold text-ink">Where scriptures quote, echo and parallel one another</h1>
-          <p className="text-muted">
-            Scripture often looks back on itself: a prophet&apos;s line returns in a Gospel, a psalm is prayed again from
-            the cross. And some stories and sayings are told, each in its own way, in more than one tradition.
-          </p>
-        </header>
-
-        {asked.verse && <VerseEchoes key={asked.verse} verse={asked.verse} onStory={openStory} />}
-
-        <nav className="flex gap-1 rounded-xl border border-line bg-panel p-1" aria-label="Parts of this page">
-          {TABS.map(([k, t]) => (
-            <button
-              key={k}
-              type="button"
-              aria-pressed={tab === k}
-              onClick={() => choose(k)}
-              className={`min-h-11 flex-1 rounded-lg px-2 text-sm ${k === "map" ? ADV : ""} ${tab === k ? "bg-accent text-accent-ink" : "text-muted hover:bg-raised"}`}
+        }
+        actions={
+          <button type="button" onClick={() => openAi()} className="min-h-11 rounded-full border border-line px-4 text-sm font-medium text-ink outline-none hover:bg-panel focus-visible:ring-2 focus-visible:ring-accent">
+            ✦ Ask AI
+          </button>
+        }
+        steps={steps}
+        aside={
+          picked ? (
+            <div id="echo-panel" role="region" aria-label="The chosen quotation" tabIndex={-1} className="hidden max-h-[calc(100vh-6rem)] overflow-y-auto rounded-3xl bg-panel p-5 outline-none focus-visible:ring-2 focus-visible:ring-accent xl:block">
+              <PairDetail
+                key={picked.id}
+                q={picked}
+                data={q.data}
+                failed={q.failed}
+                retry={q.retry}
+                inPanel
+                onBack={sel ? () => document.getElementById(`echo-row-${sel}`)?.focus() : undefined}
+              />
+            </div>
+          ) : undefined
+        }
+        after={
+          <>
+            <FlowSection
+              id="stories"
+              kicker="Across traditions"
+              title="One story, more than one telling"
+              lede="Stories and sayings told in more than one tradition, each in its own words, side by side, with what is alike and what differs. Parallels to read and compare, not a claim that one took from another: each tradition understands its own account in its own way."
+              moreLabel="About the translations"
+              more={
+                <p className="max-w-3xl text-sm text-muted">
+                  Bible: King James Version. Quran: Pickthall&apos;s English (1930), with the standard verse numbers; where
+                  his numbering differs, his own number is noted. Other texts are in the translations the site reads them
+                  in; follow &ldquo;Read&rdquo; to see each one whole. Where a text is our own AI translation it says so.
+                </p>
+              }
             >
-              {t}
-            </button>
-          ))}
-        </nav>
+              {sGroup && <p className="mb-4 max-w-3xl text-sm text-muted">{sGroup.about}</p>}
+              <ItemBrowser
+                key={`s${sEpoch}`}
+                items={storyItems}
+                groups={STORY_LIST_GROUPS}
+                groupOf={(x) => x.group}
+                text={(x) => `${x.title} ${KIND_NAME[x.kind]} ${x.works.map(workName).join(" ")}`}
+                keyOf={(x) => x.id}
+                noun="stories"
+                preview={4}
+                pageSize={12}
+                initial={sView}
+                onChange={setSView}
+                searchLabel="Search the stories"
+                searchPlaceholder="Search stories, sayings or traditions"
+                grid="grid grid-cols-2 gap-1 lg:grid-cols-3 xl:grid-cols-4"
+                railExtra={
+                  <label className="block space-y-1 text-xs text-faint">
+                    <span className="block">Told in</span>
+                    <select value={work} onChange={(e) => setWork(e.target.value)} className={SELECT}>
+                      <option value="">Any tradition</option>
+                      {works.map(([w, n]) => (
+                        <option key={w} value={w}>
+                          {workName(w)} ({n})
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                }
+                render={(x) => <StoryTile s={x} on={story === x.id} onOpen={() => (story === x.id ? setStory("") : openStory(x.id))} />}
+              />
+              {story && (
+                <div className="mt-10">
+                  {opened ? (
+                    <StoryView
+                      key={opened.id}
+                      s={opened}
+                      texts={s.data!.texts}
+                      onClose={() => {
+                        const id = story;
+                        setStory("");
+                        window.setTimeout(() => document.getElementById(`story-tile-${id}`)?.focus(), 0);
+                      }}
+                    />
+                  ) : s.data ? (
+                    <p className="text-sm text-muted">That story isn&apos;t in the list.</p>
+                  ) : (
+                    <Loading failed={s.failed} retry={s.retry} what="the story" />
+                  )}
+                </div>
+              )}
+            </FlowSection>
 
-        {tab === "quotes" && <Quotations key={`q${asked.n}`} book={asked.book} from={asked.from} />}
-        {tab === "stories" && <Stories key={`s${asked.n}`} start={asked.story} group={asked.group} work={asked.work} />}
-        {tab === "map" && <Maps onStory={openStory} />}
+            <div className={ADV}>
+              <FlowSection id="maps" kicker="Maps" title="The links, drawn" lede="The Bible's books joined by the quotations or by closeness of meaning, and the works that share stories.">
+                <Maps onStory={openStory} />
+              </FlowSection>
+            </div>
 
-        <footer className="space-y-2 border-t border-line pt-4 text-xs text-faint">
-          <p>
-            The quotations and the stories were compiled with AI help and checked against the texts, by script and by a
-            reviewing read; the short notes, summaries and &ldquo;alike&rdquo; and &ldquo;different&rdquo; lines were
-            written with AI and are marked so. Where texts resemble each other, that is shown as a parallel; any view on how they are related is
-            given as a scholarly view, not as fact. The quotations were also checked against the OpenBible.info cross
-            references (CC BY 4.0).
-          </p>
-          <p>
-            The closeness-of-meaning map uses the site&apos;s own cross references, the same ones as in the reader: for
-            each verse, the verses closest to it in meaning, worked out by Verses Across from the World English Bible
-            with the open bge-base-en-v1.5 model (BAAI); closeness of meaning is not a claim of agreement.
-          </p>
-          <p>
-            Texts: King James Version (public domain); Pickthall, The Meaning of the Glorious Koran (1930, public domain
-            in the US); and the other translations named with each passage, as the site&apos;s library lists them.
-          </p>
-          <p>
-            <Link href="/" className="text-accent hover:underline">
-              Verses Across
-            </Link>
-          </p>
-        </footer>
-      </div>
+            <footer className="space-y-2 text-xs text-faint">
+              {/* every quotation and story by its own address, folded: reachable without the list's paging (and by search engines) */}
+              <details>
+                <summary className="min-h-11 cursor-pointer py-3 text-sm text-accent">Every quotation and story, as links</summary>
+                <ul className="columns-1 gap-6 sm:columns-2 lg:columns-4">
+                  {quotes.map((x) => (
+                    <li key={x.id} className="break-inside-avoid">
+                      <Link
+                        href={echoesHrefOf(expandRef(x.nt)[0])}
+                        prefetch={false}
+                        onClick={(e) => {
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; // (a new tab: the address does it)
+                          e.preventDefault();
+                          reveal(x.id);
+                        }}
+                        className="flex min-h-11 items-center py-1 text-sm text-muted hover:text-accent hover:underline">
+                        {pairLabel(x)}
+                      </Link>
+                    </li>
+                  ))}
+                  {stories.map((x) => (
+                    <li key={x.id} className="break-inside-avoid">
+                      <Link
+                        href={`/echoes?story=${x.id}`}
+                        prefetch={false}
+                        onClick={(e) => {
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                          e.preventDefault();
+                          openStory(x.id);
+                        }}
+                        className="flex min-h-11 items-center py-1 text-sm text-muted hover:text-accent hover:underline">
+                        {x.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+              <p>
+                The quotations and the stories were compiled with AI help and checked against the texts, by script and by
+                a reviewing read; the short notes, summaries and &ldquo;alike&rdquo; and &ldquo;different&rdquo; lines were
+                written with AI and are marked so. Where texts resemble each other, that is shown as a parallel; any view on
+                how they are related is given as a scholarly view, not as fact. The quotations were also checked against
+                the OpenBible.info cross references (CC BY 4.0).
+              </p>
+              <p>
+                The closeness-of-meaning map uses the site&apos;s own cross references, the same ones as in the reader: for
+                each verse, the verses closest to it in meaning, worked out by Verses Across from the World English Bible
+                with the open bge-base-en-v1.5 model (BAAI); closeness of meaning is not a claim of agreement.
+              </p>
+              <p>
+                Texts: King James Version (public domain); Pickthall, The Meaning of the Glorious Koran (1930, public domain
+                in the US); and the other translations named with each passage, as the site&apos;s library lists them.
+              </p>
+              <p>
+                <Link href="/" className="text-accent hover:underline">
+                  Verses Across
+                </Link>
+              </p>
+            </footer>
+          </>
+        }
+      >
+        <FlowSection
+          id="quotes"
+          kicker="Quotations"
+          title="The Old Testament in the New"
+          lede={
+            <p className="text-sm">
+              {nQuotes} quotations and {quotes.length - nQuotes} clear allusions, by the New Testament book quoting. Both
+              sides in the King James Version.
+            </p>
+          }
+          moreLabel="What counts as a quotation?"
+          more={
+            <p className="max-w-3xl text-sm text-muted">
+              &ldquo;Quotation&rdquo; means the New Testament gives the words as scripture or as spoken, or so closely that
+              indexes of quotations list it; &ldquo;allusion&rdquo; means a clear echo of the words without quoting them.
+              Faint likenesses and shared ideas are left out. The wording often differs a little: the writers often quoted
+              the Greek translation of their day, or gave the sense rather than the exact words. The list was compiled
+              with AI help and checked pair by pair against the texts and against the OpenBible.info cross references.
+            </p>
+          }
+        >
+          {verse && (
+            <div className="mb-6">
+              <VerseEchoes key={verse} verse={verse} rows={quotes} onPair={reveal} onStory={openStory} />
+            </div>
+          )}
+          <ItemBrowser
+            key={epoch}
+            resetKey={`${from}|${kind}`}
+            items={items}
+            groups={groups}
+            groupOf={ntBook}
+            text={pairSearch}
+            keyOf={(x) => x.id}
+            noun="quotations"
+            pageSize={PAGE}
+            pageAll
+            initial={view}
+            onChange={setView}
+            searchLabel="Search the quotations"
+            searchPlaceholder="Search a book or verse, e.g. Isaiah 53"
+            grid="grid grid-cols-[minmax(0,1fr)] gap-0.5"
+            railExtra={<QuoteFilters rows={quotes} from={from} kind={kind} setFrom={changeFrom} setKind={changeKind} />}
+            empty={
+              from || kind !== "all" ? (
+                <>
+                  <p className="text-ink">
+                    No {kind === "all" ? "quotations or allusions" : kind === "quote" ? "quotations" : "allusions"}
+                    {from ? ` from ${bookName(from)}` : ""}
+                    {view.group === ALL ? "" : ` in ${bookName(view.group)}`}.
+                  </p>
+                  <button type="button" onClick={() => { setFrom(""); setKind("all"); window.setTimeout(() => document.getElementById("echo-filters")?.focus(), 0); }} className={`${LINK_BTN} mt-2`}>
+                    Clear the filters <span aria-hidden>&nbsp;→</span>
+                  </button>
+                </>
+              ) : undefined
+            }
+            render={(x, i, shown) => (
+              <div>
+                <QuoteLine
+                  q={x}
+                  on={sel === x.id}
+                  texts={q.data?.texts ?? null}
+                  onSelect={() => choose(x.id)}
+                  head={view.group === ALL && (i === 0 || ntBook(shown[i - 1]) !== ntBook(x)) ? bookName(ntBook(x)) : undefined}
+                  headFirst={i === 0}
+                  wide={wide}
+                />
+                {!wide && sel === x.id && (
+                  <div id={`echo-pair-${x.id}`} tabIndex={-1} role="region" aria-label={pairLabel(x)} className="mb-3 mt-1 scroll-mt-24 rounded-2xl bg-panel p-4 outline-none focus-visible:ring-2 focus-visible:ring-accent xl:hidden">
+                    <PairDetail q={x} data={q.data} failed={q.failed} retry={q.retry} />
+                  </div>
+                )}
+              </div>
+            )}
+          />
+        </FlowSection>
+      </ToolShell>
     </LabPage>
   );
 }

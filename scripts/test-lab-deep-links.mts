@@ -27,7 +27,7 @@ import { filterItems, readListParams } from "../src/lib/lab-list";
 import { DEEP_DIVES } from "../src/lib/deep-dives";
 import { hasJourney, journeyHref } from "../src/lib/journey-words";
 import { mapHref, type GoDeeperMap } from "../src/lib/lab-links";
-import { echoesHrefOf, echoesIn, expandRef, type EchoIndex, type QuotesFile, type StoriesFile } from "../src/lib/echoes";
+import { echoesHrefOf, echoesIn, expandRef, pairFor, quoteRows, readEchoesAddress, storyRows, writeEchoesAddress, type EchoIndex, type QuotesFile, type StoriesFile } from "../src/lib/echoes";
 import { STUDY_PATHS } from "../src/lib/study-paths";
 import { findBook } from "../src/lib/catalog";
 import { parseSpeedRead } from "../src/lib/speed-reader";
@@ -325,6 +325,41 @@ ok(echoesHref("quran/quran/11:37") !== null && echoesOfVerse("quran/quran/11:37"
 ok(echoesHref("bible/phm/1:25") === null && echoesHref("bible/isa/7:15") === null, "echoes: a verse with none gets no link");
 for (const q of QUOTATIONS)
   ok([q.nt, ...q.ot].flatMap(expandRef).every((r) => echoesOfVerse(r).quotes.includes(q) && !!echoesHref(r)), `echoes: ${q.nt} ← ${q.ot.join(", ")} found from every verse of both ends`);
+// Echoes v3 (docs/study-lab-design-v3.md 5.5): every address the page has been given still opens the same place
+{
+  const A = (q: string) => readEchoesAddress(q);
+  const same = (a: unknown, b: unknown, msg: string) => ok(JSON.stringify(a) === JSON.stringify(b), `${msg} (${JSON.stringify(a)})`);
+  same(A("?v=bible/isa/7:14"), { page: 1, verse: "bible/isa/7:14", section: "quotes" }, "echoes ?v= (verse menu, LAB_TRY): the quotations");
+  same(A("?story=flood"), { page: 1, story: "flood", section: "stories" }, "echoes ?story= (LAB_TRY): the stories");
+  same(A("?v=bible/gen/1:1&story=creation-days"), { page: 1, verse: "bible/gen/1:1", story: "creation-days", section: "stories" }, "echoes ?v=&story= (Study Lab drawer): the story opens");
+  same(A("?v=quran/quran/11:37"), { page: 1, verse: "quran/quran/11:37", section: "stories" }, "echoes ?v= a non-Bible verse: the stories");
+  same(A("?tab=map").section, "maps", "echoes ?tab=map: the maps");
+  same(A("?tab=stories").section, "stories", "echoes ?tab=stories");
+  same(A("?tab=quotes&v=quran/quran/11:37").section, "quotes", "echoes: ?tab= wins over what the others point at");
+  same(A("?book=mat&from=isa"), { page: 1, book: "mat", from: "isa", section: "quotes" }, "echoes ?book= ?from=");
+  same(A("?book=isa&from=mat"), { page: 1 }, "echoes: ?book= must be New Testament, ?from= Old");
+  same(A("?group=thomas&work=quran"), { page: 1, group: "thomas", work: "quran", section: "stories" }, "echoes ?group= ?work=");
+  same(A("?group=nope&kind=x&p=-2&v=<script>&story=A%20B"), { page: 1 }, "echoes: bad values are dropped");
+  same(A("?kind=allusion&p=3"), { page: 3, kind: "allusion", section: "quotes" }, "echoes ?kind= ?p= (new in v3)");
+  // a verse opens its own quotation; every quotation is reached from every verse of both ends
+  const rows = quoteRows(QUOTATIONS);
+  ok(pairFor("bible/isa/7:14", rows) === QUOTATIONS.find((q) => q.nt === "bible/mat/1:23")?.id, "echoes ?v=bible/isa/7:14 opens Matthew 1:23");
+  ok(pairFor("bible/mat/1:23", rows) === pairFor("bible/isa/7:14", rows), "echoes: both ends of Isaiah 7:14 / Matthew 1:23 open the same pair");
+  ok(pairFor("quran/quran/11:37", rows) === undefined && pairFor("bible/phm/1:25", rows) === undefined, "echoes: a verse in no quotation opens none");
+  for (const q of QUOTATIONS) {
+    const p = pairFor(expandRef(q.nt)[0], rows);
+    const hit = QUOTATIONS.find((x) => x.id === p);
+    ok(!!hit && expandRef(hit.nt).indexOf(expandRef(q.nt)[0]) >= 0, `echoes: the crawlable link for ${q.id} (${echoesHrefOf(expandRef(q.nt)[0])}) opens a quotation from that verse`);
+  }
+  ok(storyRows(PARALLELS).length === PARALLELS.length && storyRows(PARALLELS).some((s) => s.id === "flood" && s.works.includes("gilgamesh")), "echoes: the gallery's rows carry each story's works");
+  // the address the page writes back: its own parameters replaced, ?v= and others kept as written, ?tab= dropped
+  same(writeEchoesAddress("?v=bible/isa/7:14&tab=quotes", { book: "mat", page: 2 }), "?book=mat&p=2", "echoes: ?v= and ?tab= are dropped once used (a reload keeps the book and page)");
+  same(writeEchoesAddress("?utm=x&v=bible/isa/7:14", {}), "?utm=x", "echoes: others' parameters kept");
+  same(writeEchoesAddress("?book=mat&story=flood", {}), "", "echoes: back to the start clears its parameters");
+  same(writeEchoesAddress("?x=1#y", { from: "isa", kind: "quote", group: "thomas", work: "quran", story: "flood", page: 1 }), "?x=1&from=isa&kind=quote&group=thomas&work=quran&story=flood#y", "echoes: every place written; p=1 left out; others and #hash kept");
+  const back = A(writeEchoesAddress("", { book: "rom", from: "psa", kind: "allusion", page: 2, group: "quran", work: "quran", story: "flood" }));
+  same(back, { page: 2, story: "flood", book: "rom", from: "psa", kind: "allusion", group: "quran", work: "quran", section: "stories" }, "echoes: what is written reads back the same");
+}
 const menu = read("src/components/verse-menu.tsx");
 ok(menu.indexOf("(lab.map || lab.echoes) && (") > menu.indexOf("Report it"), "verse menu: the Study lab line is last, so it can't push a button down as it arrives");
 ok(/\(lab\.map \|\| lab\.echoes\) && \(/.test(menu), "verse menu: the Study lab line shows only when there is a link");
@@ -411,7 +446,12 @@ for (const [tool, list] of Object.entries(LAB_TRY)) {
 }
 // the pages read the parameters the examples use
 ok(/get\("journey"\)/.test(read("src/components/time-and-place.tsx")), "Time and place reads ?journey=");
-ok(/get\("v"\)/.test(read("src/components/echoes.tsx")) && /get\("story"\)/.test(read("src/components/echoes.tsx")), "Echoes reads ?v= and ?story=");
+{
+  // (Study lab v3: the page reads its address through lib/echoes.ts readEchoesAddress)
+  const page = read("src/components/echoes.tsx");
+  const lib = read("src/lib/echoes.ts");
+  ok(/readEchoesAddress\(window\.location\.search\)/.test(page) && /get\("v"\)/.test(lib) && /get\("story"\)/.test(lib), "Echoes reads ?v= and ?story=");
+}
 // (the Speed reader reads ?ch= through parseSpeedRead since Dec 23; scripts/test-speed-reader.mts checks the rule)
 ok(/get\("ch"\)/.test(read("src/components/speed-reader.tsx")) || (/parseSpeedRead\(/.test(read("src/components/speed-reader.tsx")) && /get\("ch"\)/.test(read("src/lib/speed-reader.ts"))), "Speed reader reads ?ch=");
 const landing = read("src/components/study-lab-landing.tsx");

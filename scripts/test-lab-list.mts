@@ -6,7 +6,7 @@
  *   npx tsx scripts/test-lab-list.mts
  */
 import { readFileSync } from "node:fs";
-import { ALL, clampPage, filterItems, fold, groupCounts, groupItems, pageButtons, pageCount, pageOf, readListParams, writeListParams } from "../src/lib/lab-list";
+import { ALL, clampPage, filterItems, fold, groupCounts, groupItems, pageButtons, pageCount, pageOf, phonePageButtons, readListParams, writeListParams } from "../src/lib/lab-list";
 
 let fails = 0;
 let checks = 0;
@@ -84,6 +84,16 @@ const proto = groupCounts([{ g: "constructor" }, { g: "toString" }], (x) => x.g)
 eq([proto.constructor, proto.toString, proto[ALL]], [1, 1, 2], "counts: no prototype keys in the way");
 const back = readListParams(writeListParams("", "a", 4), ["a"]);
 eq(back, { group: "a", page: 4 }, "round trip");
+
+// the phone's page row: first, current, last (Fable, Dec 24: the full row wrapped "›" onto its own line at 390px)
+eq(phonePageButtons(1, 26), [1, null, 26], "phone pages: first page");
+eq(phonePageButtons(2, 26), [1, 2, null, 26], "phone pages: second");
+eq(phonePageButtons(4, 26), [1, null, 4, null, 26], "phone pages: middle");
+eq(phonePageButtons(25, 26), [1, null, 25, 26], "phone pages: next to last");
+eq(phonePageButtons(26, 26), [1, null, 26], "phone pages: last");
+eq(phonePageButtons(99, 26), [1, null, 26], "phone pages: past the end is the last");
+eq(phonePageButtons(3, 5), [1, 2, 3, 4, 5], "phone pages: five or fewer, all");
+for (let n = 1; n <= 40; n++) for (let p = 1; p <= n; p++) ok(phonePageButtons(p, n).length <= 5 && phonePageButtons(p, n).indexOf(p) >= 0, `phone pages ${p}/${n}: at most 5, current shown`);
 
 // the shared components' rules (source checks: Safari 15.6 and the UI checklist)
 const read = (f: string) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");

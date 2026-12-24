@@ -111,6 +111,21 @@ export function pageButtons(page: number, pages: number): (number | null)[] {
 }
 
 /**
+ * The page buttons for a phone: the first, the current and the last, with gaps as null (1 … 4 … 12), all of them when
+ * there are 5 or fewer. At most 5 entries, so with ‹ and › the row stays one line at 390px with 44px buttons.
+ */
+export function phonePageButtons(page: number, pages: number): (number | null)[] {
+  if (pages <= 5) return Array.from({ length: pages }, (_, i) => i + 1);
+  const p = clampPage(page, pages);
+  const out: (number | null)[] = [1];
+  if (p > 2) out.push(null);
+  if (p !== 1 && p !== pages) out.push(p);
+  if (p < pages - 1) out.push(null);
+  out.push(pages);
+  return out;
+}
+
+/**
  * Reading ?g= (group) and ?p= (page) from a query string, for lists that keep their place in the address. An unknown
  * group falls back to `fallback`; the page is clamped later, once the list is known.
  */

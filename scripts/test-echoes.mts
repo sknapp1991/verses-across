@@ -114,7 +114,18 @@ const page = read("src/components/echoes.tsx") + read("src/lib/echoes.ts");
 ok(!/\.at\(|structuredClone|\(\?<[=!]|:has\(|\.findLast\(|\.toSorted\(/.test(page), "page: nothing Safari 15.6 lacks");
 ok(!/from "@\/lib\/catalog"/.test(read("src/lib/echoes.ts")), "echoes.ts: no catalog import (the verse menu loads it)");
 ok(!/import .*public\/echoes|from ".*\.json"/.test(read("src/components/echoes.tsx")), "page: data fetched, not bundled");
-ok(/get\("v"\)/.test(read("src/components/echoes.tsx")) && /get\("story"\)/.test(read("src/components/echoes.tsx")), "page: reads ?v= and ?story=");
+{
+  // the server page imports only the texts-free rows (Fable, Dec 24: the full files carry every text, ~190 KB each)
+  const server = read("src/app/echoes/page.tsx");
+  const imports = server.match(/from "[^"]*\.json"/g) ?? [];
+  ok(imports.length === 1 && /public\/echoes\/v2\/rows\.json"$/.test(imports[0]), `page.tsx: imports only public/echoes/v2/rows.json (${imports.join(", ")})`);
+  ok(!/quotations\.json|stories\.json/.test(server), "page.tsx: no quotations.json or stories.json (their texts load in the browser)");
+  const rows = JSON.parse(read("public/echoes/v2/rows.json")) as { quotes: Record<string, unknown>[]; stories: Record<string, unknown>[] };
+  ok(rows.quotes.length === b.quotes.length && rows.stories.length === b.stories.length, "rows.json: every quotation and story");
+  ok(rows.quotes.every((q) => !("note" in q) && !("texts" in q)) && rows.stories.every((x) => !("summary" in x) && !("tellings" in x)), "rows.json: no texts, notes or tellings");
+  ok(read("public/echoes/v2/rows.json").length < 60_000, "rows.json: small (under 60 KB)");
+}
+ok(/readEchoesAddress\(window\.location\.search\)/.test(read("src/components/echoes.tsx")) && /get\("v"\)/.test(read("src/lib/echoes.ts")) && /get\("story"\)/.test(read("src/lib/echoes.ts")), "page: reads ?v= and ?story= (lib/echoes.ts readEchoesAddress)");
 ok(/AI-written/.test(read("src/components/echoes.tsx")), "page: AI-written notes are labelled");
 
 console.log(`${checks - fails}/${checks} checks passed`);

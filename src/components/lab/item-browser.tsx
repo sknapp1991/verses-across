@@ -16,7 +16,7 @@
  * their own). Safari 15.6: no :has, no Array.at.
  */
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
-import { ALL, OTHER, filterItems, groupCounts, groupItems, pageButtons, pageOf, type ListGroup } from "@/lib/lab-list";
+import { ALL, OTHER, filterItems, groupCounts, groupItems, pageButtons, pageOf, phonePageButtons, type ListGroup } from "@/lib/lab-list";
 import { RAIL_ITEM, railItemState } from "../landing-bits";
 
 export type BrowserState = { group: string; page: number; query: string };
@@ -37,6 +37,10 @@ export function ItemBrowser<T>({
   searchPlaceholder = "Search…",
   grid = "grid gap-x-6 gap-y-5 sm:grid-cols-2 xl:grid-cols-3",
   allLabel = "All",
+  railExtra,
+  pageAll,
+  resetKey,
+  empty,
 }: {
   items: readonly T[];
   groups: readonly ListGroup[];
@@ -44,8 +48,8 @@ export function ItemBrowser<T>({
   /** What the search box matches (title, answer, reference…). */
   text: (item: T) => string;
   keyOf: (item: T) => string;
-  /** One item's content, inside its <li>. */
-  render: (item: T) => ReactNode;
+  /** One item's content, inside its <li> (with its place in the list shown, for a heading where a run starts). */
+  render: (item: T, index: number, shown: readonly T[]) => ReactNode;
   /** Plural, for "Showing 1–12 of 40 sayings". */
   noun?: string;
   pageSize?: number;
@@ -57,10 +61,24 @@ export function ItemBrowser<T>({
   searchPlaceholder?: string;
   grid?: string;
   allLabel?: string;
+  /** Under the groups (a rail on a computer, under the chips on a phone): a folded filter, a note. */
+  railExtra?: ReactNode;
+  /** "All" as numbered pages of every item, not each group's preview (for many small groups, e.g. 23 books). */
+  pageAll?: boolean;
+  /** When this changes (a filter outside the list), back to page 1, without remounting: what has focus keeps it. */
+  resetKey?: string;
+  /** Words (and a way out) for an empty group or list, instead of "No … yet." (e.g. when the tool's own filter hides all). */
+  empty?: ReactNode;
 }) {
   const [group, setGroup] = useState(initial?.group ?? ALL);
   const [page, setPage] = useState(initial?.page ?? 1);
   const [query, setQuery] = useState(initial?.query ?? "");
+  // a new resetKey: page 1 (state adjusted while rendering, React's pattern for "reset when a prop changes")
+  const [seenKey, setSeenKey] = useState(resetKey);
+  if (seenKey !== resetKey) {
+    setSeenKey(resetKey);
+    setPage(1);
+  }
   const top = useRef<HTMLDivElement>(null);
   const status = useId();
   const searchId = useId();
@@ -79,7 +97,7 @@ export function ItemBrowser<T>({
   const rail = useMemo(() => [{ id: ALL, label: allLabel } as ListGroup, ...groups, ...(hasOther ? [{ id: OTHER, label: "Other" }] : [])], [allLabel, groups, hasOther]);
   const searching = query.trim().length > 0;
   // "All" without a search: each group's preview; with a search, or one group: pages
-  const previews = group === ALL && !searching;
+  const previews = group === ALL && !searching && !pageAll;
   const shown = pageOf(inGroup, page, pageSize);
 
   const first = useRef(true);
@@ -130,6 +148,7 @@ export function ItemBrowser<T>({
             );
           })}
         </ul>
+        {railExtra && <div className="mt-2 lg:mt-4">{railExtra}</div>}
       </nav>
 
       <div className="min-w-0">
@@ -169,8 +188,8 @@ export function ItemBrowser<T>({
                     {g.note && <p className="text-sm">{g.note}</p>}
                   </div>
                   <ul className={grid}>
-                    {list.slice(0, preview).map((it) => (
-                      <li key={keyOf(it)}>{render(it)}</li>
+                    {list.slice(0, preview).map((it, i, part) => (
+                      <li key={keyOf(it)}>{render(it, i, part)}</li>
                     ))}
                   </ul>
                   {list.length > preview && (
@@ -183,8 +202,8 @@ export function ItemBrowser<T>({
             </div>
           ) : shown.total ? (
             <ul className={grid}>
-              {shown.items.map((it) => (
-                <li key={keyOf(it)}>{render(it)}</li>
+              {shown.items.map((it, i, part) => (
+                <li key={keyOf(it)}>{render(it, i, part)}</li>
               ))}
             </ul>
           ) : searching ? (
@@ -200,6 +219,8 @@ export function ItemBrowser<T>({
                 </button>
               )}
             </div>
+          ) : empty ? (
+            <div className="rounded-2xl bg-panel p-6 text-center">{empty}</div>
           ) : (
             <div className="rounded-2xl bg-panel p-6 text-center">
               <p className="text-ink">{group === ALL ? `No ${noun} yet.` : `No ${noun} in ${label(group)} yet.`}</p>
@@ -226,17 +247,25 @@ export function Pager({ page, pages, onPage }: { page: number; pages: number; on
       <button type="button" disabled={page <= 1} onClick={() => onPage(page - 1)} className={`${btn} text-accent hover:bg-panel disabled:text-faint disabled:opacity-50`} aria-label="Previous page">
         ‹ <span className="ml-1 hidden sm:inline">Previous</span>
       </button>
-      {pageButtons(page, pages).map((p, i) =>
-        p === null ? (
-          <span key={`gap${i}`} aria-hidden className="px-1 text-faint">
-            …
-          </span>
-        ) : (
-          <button key={p} type="button" aria-current={p === page ? "page" : undefined} aria-label={`Page ${p}`} onClick={() => onPage(p)} className={`${btn} ${p === page ? "bg-accent font-semibold text-accent-ink" : "text-ink hover:bg-panel"}`}>
-            {p}
-          </button>
-        ),
-      )}
+      {/* a phone gets first, current and last (‹ 1 … 4 … 26 ›: seven 44px places fit 358px); wider screens the full row */}
+      {[
+        { list: phonePageButtons(page, pages), cls: "contents sm:hidden" },
+        { list: pageButtons(page, pages), cls: "hidden sm:contents" },
+      ].map(({ list, cls }) => (
+        <span key={cls} className={cls}>
+          {list.map((p, i) =>
+            p === null ? (
+              <span key={`gap${i}`} aria-hidden className="px-1 text-faint">
+                …
+              </span>
+            ) : (
+              <button key={p} type="button" aria-current={p === page ? "page" : undefined} aria-label={`Page ${p}`} onClick={() => onPage(p)} className={`${btn} ${p === page ? "bg-accent font-semibold text-accent-ink" : "text-ink hover:bg-panel"}`}>
+                {p}
+              </button>
+            ),
+          )}
+        </span>
+      ))}
       <button type="button" disabled={page >= pages} onClick={() => onPage(page + 1)} className={`${btn} text-accent hover:bg-panel disabled:text-faint disabled:opacity-50`} aria-label="Next page">
         <span className="mr-1 hidden sm:inline">Next</span> ›
       </button>

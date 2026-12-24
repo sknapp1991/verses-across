@@ -44,6 +44,10 @@ export function ToolShell({
   barExtra,
   spot,
   compact,
+  inside,
+  wideAside,
+  asideWideOnly,
+  after,
 }: {
   kicker: string;
   title: string;
@@ -63,16 +67,31 @@ export function ToolShell({
   spot?: string;
   /** A shorter hero and a one-row "Start here", for a tool whose main picture should be on the first screen. */
   compact?: boolean;
+  /** Drawn inside LabPage (which owns the scrolling <main> beside Ask AI's window): a plain <div>, no <main> of its own. */
+  inside?: boolean;
+  /** A wider side panel (28rem instead of 22rem), for two texts side by side (Echoes). */
+  wideAside?: boolean;
+  /** The side panel only from 1280px (a tool that shows its details another way below that): nothing drawn under the content. */
+  asideWideOnly?: boolean;
+  /** Full-width content under the columns (a map, the page's notes). */
+  after?: ReactNode;
 }) {
   const cols = sections?.length
     ? aside
-      ? "lg:grid-cols-[11rem_minmax(0,1fr)] xl:grid-cols-[11rem_minmax(0,1fr)_22rem]"
+      ? wideAside
+        ? "lg:grid-cols-[11rem_minmax(0,1fr)] xl:grid-cols-[11rem_minmax(0,1fr)_28rem]"
+        : "lg:grid-cols-[11rem_minmax(0,1fr)] xl:grid-cols-[11rem_minmax(0,1fr)_22rem]"
       : "lg:grid-cols-[11rem_minmax(0,1fr)]"
     : aside
-      ? "xl:grid-cols-[minmax(0,1fr)_22rem]"
+      ? wideAside
+        ? "xl:grid-cols-[minmax(0,1fr)_28rem]"
+        : "xl:grid-cols-[minmax(0,1fr)_22rem]"
       : "";
+  const Frame = inside ? "div" : "main";
   return (
-    <main className="h-app overflow-y-auto overflow-x-hidden bg-paper text-muted">
+    // (inside: no overflow rule of its own. overflow-x: hidden would make this div a scroll container, and the sticky
+    // section rail and side panel would then stick to it, which never scrolls, instead of to LabPage's <main>)
+    <Frame className={`${inside ? "" : "h-app overflow-y-auto overflow-x-hidden "}bg-paper text-muted`}>
       <LabTopBar extra={barExtra} spot={spot} />
       <ToolHero kicker={kicker} title={title} lede={lede} painting={painting} about={about} actions={actions} compact={compact} />
       <div className="mx-auto max-w-[88rem] px-4 pb-16 leading-relaxed md:px-8">
@@ -80,10 +99,11 @@ export function ToolShell({
         <div className={`${compact ? "mt-5" : "mt-8"} lg:grid lg:gap-10 ${cols}`}>
           {sections && sections.length > 0 && <SectionNav sections={sections} />}
           <div className="min-w-0 space-y-14">{children}</div>
-          {aside && <aside className="mt-10 min-w-0 xl:sticky xl:top-20 xl:mt-0 xl:self-start">{aside}</aside>}
+          {aside && <aside className={`${asideWideOnly ? "hidden xl:block" : "mt-10"} min-w-0 xl:sticky xl:top-20 xl:mt-0 xl:self-start`}>{aside}</aside>}
         </div>
+        {after && <div className="mt-14 min-w-0 space-y-14">{after}</div>}
       </div>
-    </main>
+    </Frame>
   );
 }
 
