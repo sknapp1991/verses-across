@@ -25,6 +25,7 @@ import { closeSheet, openPanel, openSettings, openSheet, useUi, type PanelId } f
 import { useSettings } from "@/lib/settings";
 import { openAi, useAiChat } from "@/lib/ai-chat";
 import { Modal } from "./modal";
+import { SpeedReadRow } from "./speed-read-row";
 import {
   CalendarIcon,
   ChevronRight,
@@ -192,6 +193,8 @@ function Body({ section }: { section: string }) {
           <Section id="reading" title="Reading">
             <RedLetterToggle />
             <ChapterSwipeControl />
+            {/* the one way into the Speed reader from a chapter (Dec 23, hub 2b39107e) */}
+            <SpeedReadRow />
           </Section>
         )}
 

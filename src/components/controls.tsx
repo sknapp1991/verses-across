@@ -34,6 +34,7 @@ import type { Version } from "@/lib/schema";
 import { LETTER_SPACINGS, SPACING_NAMES, WORD_SPACINGS } from "@/lib/text-spacing";
 import { CheckIcon, CloseIcon, ColumnsIcon, GripIcon, MoonIcon, PaletteIcon, PencilIcon, RowsIcon, SunIcon, WidthIcon } from "./icons";
 import { useReaderState } from "./use-reader-state";
+import { SpeedReadRow } from "./speed-read-row";
 import { AdvancedAsk, AdvancedTag } from "./advanced-ask";
 import { openSettings, toast } from "@/lib/ui-store";
 import { LevelMarksControl } from "./reading-levels";
@@ -1083,6 +1084,7 @@ export function TextMenuButton() {
       <LevelMarksControl />
       <LanguageColors />
       <ZoomRow />
+      <SpeedReadRow />
     </ToolPopover>
   );
 }
@@ -1103,6 +1105,7 @@ export function TextSettingsButton() {
       <LevelMarksControl />
       <LanguageColors />
       <ZoomRow />
+      <SpeedReadRow />
     </ToolPopover>
   );
 }
