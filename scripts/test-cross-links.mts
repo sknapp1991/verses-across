@@ -47,7 +47,9 @@ for (const t of PUBLIC_LAB_PAGES) {
 // the landings: the pill, gated, a plain Link (no new client state), pages still server components
 const landing = src("src/components/articles-landing.tsx");
 const lab = src("src/components/study-lab-landing.tsx");
-ok(/crossLinksOn\(SITE_SIDE\) && <CrossLink href=\{LAB_CROSS\.href\} name=\{LAB_CROSS\.name\} line=\{LAB_CROSS\.line\} \/>/.test(landing), "Articles landing: the Study lab pill, gated on the site");
+// (round 2, my brother on hub e81cf735: "Forgot to remove that 'Study lab: Hands-on tools for going deeper' button"; the
+// top bar's Articles | Study lab tabs lead there, as on the Study lab landing)
+ok(!/LAB_CROSS|<CrossLink/.test(landing), "Articles landing: no Study lab pill (the top bar's tabs lead there)");
 // (v4, my brother on hub 2e7c22cb: "remove 'articles: essays that read across traditions' button"; the lab top bar's
 // Articles | Study lab tabs already lead there)
 ok(!/ARTICLES_CROSS|<CrossLink/.test(lab), "Study lab landing: no Articles pill (the top bar's tabs lead there)");

@@ -1871,7 +1871,7 @@ html[data-tabbar-hidden] .bt-bar {
 @keyframes dw-ripple { 0% { transform: scale(0.05); opacity: 0.9; } 100% { transform: scale(1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .dw-ripple { animation: none; transform: scale(0.6); opacity: 0.5; } }
 
-/* ===== Articles landing refresh (hub e81cf735; articles-landing.tsx, tradition-doorways.tsx, landing-hero-art.tsx) =====
+/* ===== Articles landing refresh (hub e81cf735, rounds 1 and 2; articles-landing.tsx, tradition-doorways.tsx, landing-hero-art.tsx) =====
    Prefix al-. Safari 15.6 safe: no :has(), no color-mix; every soft colour is written out. */
 
 /* Each volume's own hue, and a fallback set for tradition groups in palettes with no tradition hues (Classic):
@@ -1897,38 +1897,143 @@ html.dark .al-hue-8 { --al-h: #dcc053; --al-hs: #342d12; }
 html.dark .al-hue-9 { --al-h: #a9b3e6; --al-hs: #22263b; }
 html.dark .al-hue-10 { --al-h: #dc8bcb; --al-hs: #381f33; }
 
-/* the header's book: the rays lift a little on hover */
-.al-head-art { color: var(--faint); }
-.al-ray { transform-box: view-box; transform-origin: 120px 60px; transition: transform 0.5s ease-out, opacity 0.5s ease-out; }
-.al-head:hover .al-ray { transform: scale(1.08); }
-.al-head:hover .al-ray:nth-child(odd) { transform: scale(1.14); }
-
-/* "Start here": a slim strip of the 20 doorways (was a 4-row box of tiles) */
-.al-start { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 1rem; background: var(--panel); padding: 0.5rem 0.75rem 0.75rem; }
-.al-start-head { display: flex; align-items: center; justify-content: space-between; column-gap: 0.75rem; padding: 0 0.25rem; }
-/* phones: a wide box (about two rows' worth) that scrolls sideways; the chips wrap inside it in reading order */
-.al-doors-scroll { overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; padding: 0.25rem 0.125rem 0.375rem; }
-.al-doors { display: flex; flex-wrap: wrap; gap: 0.3125rem; width: 88rem; }
-@media (min-width: 768px) {
-  .al-doors-scroll { overflow: visible; padding: 0.25rem 0.125rem 0.125rem; }
-  .al-doors { width: auto; }
+/* Round 2 (hub e81cf735, my brother: "update background gradient so it is also like study lab"): a soft wash of the
+   volumes' colours behind the top (the Study lab's .lab-wash, in Articles' own tones) */
+.al-wash {
+  background:
+    radial-gradient(38rem 22rem at 80% 6%, rgba(179, 71, 90, 0.12), transparent 70%),
+    radial-gradient(30rem 20rem at 98% 44%, rgba(24, 122, 116, 0.11), transparent 70%),
+    radial-gradient(34rem 22rem at 50% 30%, rgba(165, 98, 27, 0.11), transparent 70%),
+    radial-gradient(30rem 20rem at 6% 16%, rgba(111, 75, 176, 0.10), transparent 70%);
 }
-.al-doors > li { scroll-snap-align: start; }
+html:not(.dark) .al-wash { opacity: 0.8; }
+
+/* the top: the name and its words; the fan of paintings beside them (on a phone, small beside the name) */
+.al-head { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+.al-head-side { position: absolute; right: 0; top: 0.25rem; width: 11.5rem; }
+.al-head-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.5rem 1rem; margin-top: 0.75rem; }
+@media (max-width: 1023px) {
+  /* (the switch goes under the words on a phone and a tablet: the fan alone sits beside the name) */
+  .al-head-side { position: static; width: auto; }
+  .al-head-side .al-head-art { position: absolute; right: 0; top: 0.25rem; width: 11.5rem; }
+  .al-head-tools { justify-content: flex-start; }
+}
+@media (max-width: 639px) { .al-head-side .al-head-art { width: 42%; max-width: 11.5rem; } }
+@media (min-width: 640px) and (max-width: 1023px) { .al-head-side .al-head-art { width: 15rem; } }
+@media (min-width: 1024px) {
+  .al-head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 3rem; align-items: center; }
+  .al-head-side { position: static; width: auto; }
+  .al-head-art { width: 100%; max-width: 30rem; margin-left: auto; }
+}
+/* the fan: the newest paintings like pages in a hand, each edged in its volume's colour; it opens on hover */
+.al-fan { position: relative; aspect-ratio: 2.4 / 1; pointer-events: none; }
+@supports not (aspect-ratio: 1 / 1) { .al-fan { height: 0; padding-bottom: 41.6%; } }
+.al-fan-glow { position: absolute; left: 15%; right: 15%; top: 10%; bottom: -10%; border-radius: 999px; background: radial-gradient(closest-side, var(--accent-soft), transparent); opacity: 0.9; }
+.al-fan-card {
+  position: absolute; left: 31%; bottom: 6%; width: 38%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0.6rem;
+  background: var(--raised); box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--al-h), 0 10px 24px rgba(0, 0, 0, 0.28);
+  transform-origin: 50% 140%; transform: translateX(var(--x)) rotate(var(--r));
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@supports not (aspect-ratio: 1 / 1) { .al-fan-card { height: 68%; } }
+.al-fan-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.al-head:hover .al-fan-card { transform: translateX(calc(var(--x) * 1.22)) rotate(calc(var(--r) * 1.3)); }
+/* the ten volumes' colours, under the name */
+.al-spectrum { display: flex; gap: 3px; width: 14rem; max-width: 46%; }
+.al-spectrum > span { flex: 1 1 0; height: 5px; border-radius: 999px; background: var(--al-h); }
+@media (min-width: 1024px) { .al-spectrum { max-width: none; width: 16rem; } }
+
+/* "Start here": the 20 doorways as medium tiles, two rows (round 2: between the first big box and the slim strip) */
+.al-start { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 1rem; background: var(--panel); padding: 0.375rem 0.75rem 0.75rem; }
+.al-start-head { display: flex; align-items: center; justify-content: space-between; column-gap: 0.75rem; padding: 0 0.25rem 0.25rem; }
+/* below 1024px the two rows scroll sideways (no bar: the cut-off tile shows there is more); in reading order */
+.al-doors-scroll { overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; padding: 0.25rem 0.125rem 0.375rem; scrollbar-width: none; }
+.al-doors-scroll::-webkit-scrollbar { display: none; }
+.al-doors { display: grid; grid-template-columns: repeat(10, 6.75rem); gap: 0.5rem; width: max-content; }
+@media (min-width: 1024px) {
+  .al-doors-scroll { overflow: visible; padding: 0.25rem 0 0.125rem; }
+  .al-doors { grid-template-columns: repeat(10, minmax(0, 1fr)); width: auto; }
+}
+.al-doors > li { scroll-snap-align: start; min-width: 0; }
 .al-door {
-  display: flex; align-items: center; gap: 0.4375rem; min-height: 2.75rem; padding: 0.25rem 0.625rem 0.25rem 0.25rem;
-  border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink);
-  font-size: 0.8125rem; font-weight: 600; line-height: 1.2; white-space: nowrap; outline: none;
+  position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 0; height: 100%; min-height: 0; padding: 0; overflow: hidden; outline: none; white-space: normal;
+  border: 1px solid var(--line); border-radius: 0.75rem; background: var(--paper); color: var(--ink);
   transition: transform 0.2s ease-out, border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
 }
-.al-door-art { position: relative; flex: none; width: 2rem; height: 2rem; overflow: hidden; border-radius: 999px; box-shadow: 0 0 0 2px var(--tc, var(--accent)); background: var(--raised); }
-.al-door-art img, .al-door-art > span, .al-door-art svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease-out; }
-.al-door-read { color: var(--accent-text); }
-.al-door:hover, .al-door:focus-visible { border-color: var(--tc, var(--accent)); background: var(--tc-soft, var(--accent-soft)); transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); }
-.al-door:hover .al-door-art img, .al-door:focus-visible .al-door-art img { transform: scale(1.18); }
+.al-door-art { position: relative; display: block; height: 3rem; overflow: hidden; background: var(--raised); border-bottom: 3px solid var(--tc, var(--accent)); }
+.al-door-art img, .al-door-art > span, .al-door-art svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease-out; }
+.al-door-name {
+  display: flex; flex: 1 1 auto; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.3125rem 0.375rem;
+  text-align: center; font-size: 0.8125rem; font-weight: 600; line-height: 1.2; -webkit-hyphens: manual; hyphens: manual; overflow-wrap: break-word;
+}
+.al-door-read {
+  position: absolute; right: 0.3125rem; top: 0.3125rem; display: flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem;
+  border-radius: 999px; background: var(--paper); color: var(--accent-text); font-size: 0.75rem; font-weight: 700; box-shadow: 0 0 0 1.5px var(--tc, var(--accent));
+}
+.al-door:hover, .al-door:focus-visible { border-color: var(--tc, var(--accent)); background: var(--tc-soft, var(--accent-soft)); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14); }
+.al-door:hover .al-door-art img, .al-door:focus-visible .al-door-art img { transform: scale(1.12); }
 .al-door:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+/* (a phone: a little smaller, so the newest article still starts near the first screen) */
+@media (max-width: 639px) {
+  .al-doors { grid-template-columns: repeat(10, 6.25rem); }
+  .al-door-art { height: 2.5rem; }
+  .al-door-name { min-height: 2.5rem; font-size: 0.78125rem; }
+}
+/* "About each one", opened in place under the tiles */
+.al-about-btn { display: inline-flex; flex: none; align-items: center; gap: 0.375rem; min-height: 2.75rem; padding: 0 0.25rem 0 0.5rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--accent-text); outline: none; }
+.al-about-btn:hover { text-decoration: underline; }
+.al-about-btn:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+.al-about-caret { display: inline-block; transition: transform 0.25s ease-out; }
+.al-about { margin-top: 0.75rem; border-top: 1px solid var(--line); padding: 0.75rem 0.25rem 0; }
+.al-about:not([hidden]) { animation: al-about-in 0.4s ease-out both; }
+@keyframes al-about-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.al-about-lede { max-width: 48rem; margin-bottom: 0.75rem; }
+.al-about-list { display: grid; gap: 0.5rem 1.5rem; }
+@media (min-width: 768px) { .al-about-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .al-about-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.al-about-item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.5rem 0.5rem 0.5rem 0.625rem; border-radius: 0.75rem; box-shadow: inset 3px 0 0 var(--tc, var(--accent)); transition: background-color 0.2s; }
+.al-about-item:hover, .al-about-item:focus-within { background: var(--tc-soft, var(--accent-soft)); }
+.al-about-art { position: relative; flex: none; width: 2.5rem; height: 2.5rem; margin-top: 0.125rem; overflow: hidden; border-radius: 999px; background: var(--raised); box-shadow: 0 0 0 2px var(--tc, var(--accent)); }
+.al-about-art img, .al-about-art > span, .al-about-art svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.al-about-name { display: inline-flex; align-items: center; min-height: 2.75rem; margin: -0.5rem 0 -0.375rem; font-family: var(--font-serif), Georgia, serif; font-weight: 600; color: var(--ink); outline: none; }
+.al-about-name:hover { text-decoration: underline; text-decoration-color: var(--tc, var(--accent)); text-underline-offset: 3px; }
+.al-about-name:focus-visible { box-shadow: 0 0 0 2px var(--accent); border-radius: 0.25rem; }
+.al-about-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.5rem; font-size: 0.875rem; }
+.al-about-close { min-height: 2.75rem; padding: 0 0.875rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--paper); color: var(--ink); font-weight: 500; outline: none; }
+.al-about-close:hover, .al-about-close:focus-visible { border-color: var(--accent); }
+.al-about-close:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
 
 /* the cards: a dot in the volume's hue; the title underline drawn in on hover; the depth links on one line */
-.al-vdot { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--al-h); }
+.al-vdot { display: inline-block; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--al-h); }
+/* a card's top line: one line at every width (round 2: "the read bubble gets offset sometimes from the volume and
+   date"): the volume gives way ("…"), the date and Read don't; Read at the right end, centred on the line */
+.al-meta { display: flex; align-items: center; gap: 0.5rem; min-width: 0; min-height: 1.375rem; white-space: nowrap; }
+.al-meta-vol { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.al-meta-date { flex: none; }
+.al-read {
+  display: inline-flex; flex: none; align-items: center; gap: 0.25rem; height: 1.25rem; margin-left: auto; padding: 0 0.5rem;
+  border: 1px solid var(--accent); border-radius: 999px; background: var(--accent-soft); color: var(--accent-text);
+  font-size: 0.75rem; font-weight: 500; line-height: 1;
+}
+/* a search result's synopsis (round 2: "have it tell me in a quick synopsis how love is in that article"): with a
+   mouse, over the card's painting on hover or keyboard focus; on a touch screen, under the summary */
+.al-syn { margin-top: 0.625rem; padding: 0.5rem 0.75rem; border-radius: 0.625rem; background: var(--raised); box-shadow: inset 3px 0 0 var(--accent); font-size: 0.8125rem; line-height: 1.45; }
+.al-syn-kicker { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); }
+.al-syn-text { margin-top: 0.125rem; color: var(--ink); }
+.al-syn mark { background: var(--accent-soft); color: var(--ink); font-weight: 700; border-radius: 0.2rem; box-shadow: 0 0 0 0.125rem var(--accent-soft), inset 0 -2px 0 var(--accent); }
+@media (hover: hover) {
+  .al-syn {
+    position: absolute; z-index: 15; left: 0; right: 0; top: 0; aspect-ratio: 16 / 9; margin: 0; overflow: hidden; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: center; padding: 1rem 1.25rem 1rem 1.5rem; border-radius: 0;
+    background: var(--panel); border-bottom: 1px solid var(--line); box-shadow: inset 4px 0 0 var(--accent); font-size: 0.9375rem;
+    opacity: 0; transform: translateY(6px); transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+  }
+  .al-syn-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+  .group:hover .al-syn, .group:focus-within .al-syn { opacity: 1; transform: none; }
+}
+/* the hint over the results: only where there is hovering */
+.al-search-hint { margin-top: 0.5rem; padding: 0 0.25rem; font-size: 0.8125rem; color: var(--faint); }
+@media (hover: none) { .al-search-hint { display: none; } }
 .al-title { background-image: linear-gradient(var(--accent), var(--accent)); background-size: 0 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 0.35s ease-out; }
 .group:hover .al-title, .group:focus-within .al-title { background-size: 100% 2px; }
 .al-depths { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; }
@@ -1965,8 +2070,10 @@ a.al-depth:hover .al-depth-min { color: var(--accent-text); }
 .al-group-count { margin-left: auto; border-radius: 999px; border: 1px solid var(--gc); padding: 0 0.625rem; font-size: 0.75rem; line-height: 1.6; color: var(--ink); background: var(--paper); }
 
 @media (prefers-reduced-motion: reduce) {
-  .al-ray, .al-door, .al-door-art img, .al-title, .al-depth, .al-feature-go .al-arrow, .al-knot { transition: none; }
-  .al-head:hover .al-ray, .al-head:hover .al-ray:nth-child(odd) { transform: none; }
+  .al-fan-card, .al-door, .al-door-art img, .al-title, .al-depth, .al-feature-go .al-arrow, .al-knot, .al-about-caret, .al-about-item, .al-syn { transition: none; }
+  .al-about:not([hidden]) { animation: none; }
+  .al-head:hover .al-fan-card { transform: translateX(var(--x)) rotate(var(--r)); }
+  .al-syn { transform: none; }
   .al-door:hover, .al-door:focus-visible, a.al-depth:hover, a.al-depth:focus-visible { transform: none; }
   .al-door:hover .al-door-art img { transform: none; }
   .group:hover .al-feature-go .al-arrow, .group:focus-within .al-feature-go .al-arrow { transform: none; }

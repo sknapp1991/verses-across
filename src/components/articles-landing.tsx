@@ -17,6 +17,12 @@
  * card; the vine kept when sorted by volume or tradition, each group a band in its own colour; the depth links compact
  * enough for one line; and a search that only changes the list under it (nothing above the search box comes or goes,
  * so it never jumps). Its own styles: "Articles landing refresh" in globals.css (al-*).
+ *
+ * Round 2 (my brother's second review of hub e81cf735, toward the Study lab's v4 look "in its own uniqueness"): a soft
+ * wash of the volumes' colours behind the top; a bold top (the name, a plain explanation, the ten volumes' colours as a
+ * spectrum, and the newest paintings in a fan) with no Study lab pill; the doorways as medium tiles in two rows, with
+ * "About each one" opening in place; "✓ Read" kept on the card's one-line top row; and a search synopsis on each result
+ * (where the words come in that article, from its own text). The volume and tradition bands' fade is unchanged.
  */
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -24,6 +30,7 @@ import { COVER_H, COVER_W, DEPTH_LABEL, VOLUMES, volumeName, type ArticleSummary
 import { coverSvg } from "@/lib/article-cover";
 import {
   articlesSummary,
+  byNewest,
   depthHref,
   depthLinks,
   filterArticles,
@@ -41,16 +48,15 @@ import { leafPath, veinPath, vineColumns, vinePath, type Vine } from "@/lib/plow
 import { setLibraryView, suggestArticles, useLibraryView, useReadArticles, useSavedRefs } from "@/lib/article-study";
 import { isRead, seriesLine, seriesProgress, type ReadMap, type SeriesProgress } from "@/lib/article-reading";
 import { isNew, useArticleSpots, useDayNumber } from "@/lib/landing-data";
-import { crossLinksOn, LAB_CROSS } from "@/lib/cross-links";
-import { SITE_SIDE } from "@/lib/site";
 import { ArticlesIndexBar } from "./article-top-bar";
 import { PageChrome } from "./page-chrome";
 import { Bookcase } from "./article-bookcase";
 import { BadgesButton } from "./landing-badges";
-import { TraditionDoorwayStrip } from "./tradition-doorways";
+import { TraditionDoorwayAbout, TraditionDoorwayTiles } from "./tradition-doorways";
 import { doorwayForQuery, isTraditionDoorway, START_HERE_PATH, START_HERE_TITLE } from "@/lib/tradition-doorways";
-import { BookLightArt } from "./landing-hero-art";
-import { AccentEdge, CrossLink, LIVE_CARD, NewTag, ProgressRing, WhatsInside } from "./landing-bits";
+import { ArticlesFanArt, VolumeSpectrum } from "./landing-hero-art";
+import { AccentEdge, LIVE_CARD, NewTag, ProgressRing, WhatsInside } from "./landing-bits";
+import { foldText, loadArticleText, snippetFor, snippetTerms, type Snippet } from "@/lib/article-snippet";
 import { RefText } from "./ref-link";
 
 type Start = { slug: string; note?: string };
@@ -146,6 +152,12 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
   const [sort, setSort] = useState<ArticleSort>("newest");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const filtersId = useId();
+  // "About each one": the doorways' lines, opened in place (hub e81cf735 round 2: "can it not open a new page?")
+  const [about, setAbout] = useState(false);
+  const aboutId = useId();
+  const aboutBtn = useRef<HTMLButtonElement>(null);
+  // the search's words, for each result's synopsis (where they come in the article)
+  const terms = useMemo(() => snippetTerms(q), [q]);
   const traditions = useMemo(() => [...new Set(articles.flatMap((a) => a.traditions))].sort(), [articles]);
   const allSeries = useMemo(() => [...new Set(articles.flatMap((a) => (a.series ? [a.series] : [])))].sort(), [articles]);
   const shown = useMemo(() => filterArticles(articles, { q, vol, trad, series, deep }), [articles, vol, trad, series, deep, q]);
@@ -177,6 +189,14 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
   // what is here now, from the published list (articles-browse.ts articlesSummary; the meta description uses it too)
   const now = useMemo(() => articlesSummary(published), [published]);
   const doorways = now.doorways;
+  // the header's fan: the newest paintings after the feature's own (from the server's list, so the same in every view)
+  const fan = useMemo(() => {
+    const own = published.filter((a) => !isTraditionDoorway(a.slug));
+    const top = newestPublished(own)?.slug;
+    return byNewest(own.filter((a) => a.cover && a.slug !== top))
+      .slice(0, 5)
+      .map((a) => ({ src: a.cover!.src, volume: a.volume }));
+  }, [published]);
   const seriesNames = [...now.series]
     .sort((x, y) => Number(x.films) - Number(y.films))
     .map((x) => (x.films ? `${x.label} deep dives into films` : x.label));
@@ -206,6 +226,7 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
       fresh={isNew(a.date, day)}
       series={seriesBySlug.get(a.slug)}
       place={place}
+      terms={terms}
     />
   );
 
@@ -213,44 +234,105 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
     <main className="h-app overflow-y-auto overflow-x-hidden bg-paper text-muted">
       <ArticlesIndexBar extra={<BadgesButton articles={published} first="articles" />} />
       <PageChrome fallback="/read" />
-      <div className="mx-auto max-w-[88rem] px-4 pb-16 pt-6 leading-relaxed md:px-8">
-        <header className="al-head flex flex-wrap items-center gap-x-8 gap-y-3">
-          <BookLightArt className="al-head-art h-20 w-40 shrink-0 sm:h-24 sm:w-48" />
-          <div className="min-w-0 flex-1 basis-80 space-y-2">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h1 className="font-serif text-3xl font-semibold text-ink">Articles</h1>
-              <LibraryViewToggle />
-            </div>
+      <div className="relative">
+      {/* a soft wash of the volumes' colours behind the top, as the Study lab has its groups' (decoration) */}
+      <span aria-hidden className="al-wash pointer-events-none absolute inset-x-0 top-0 h-[48rem]" />
+      <div className="relative mx-auto max-w-[88rem] px-4 pb-16 pt-4 leading-relaxed md:px-8 md:pt-6">
+        {/* the top (hub e81cf735 round 2: "better aligned with the redesign of study lab. but in its own uniqueness"):
+            the name and a plain explanation on the left; on the right the newest paintings in a fan, with the Library
+            view switch under them (on a phone the fan sits small beside the name) */}
+        <header className="al-head">
+          <div className="al-head-intro min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">Verses Across</p>
+            <h1 className="mt-1 font-serif text-5xl font-semibold leading-none text-ink md:text-6xl">Articles</h1>
+            <VolumeSpectrum className="mt-4" />
             {/* what is here now (hub e81cf735): the doorways, the themes across the volumes, the series */}
-            <p className="max-w-3xl">
-              {doorways > 0 ? `Start with a doorway into any of ${doorways} traditions, or follow ` : "Follow "}a theme
-              {now.themes.length > 0 && ` such as ${now.themes.join(" or ")}`} from one tradition to the next.{" "}
+            <p className="mt-4 max-w-2xl text-lg text-ink md:text-xl">
+              Essays that read the world&rsquo;s scriptures side by side: follow a theme
+              {now.themes.length > 0 && ` such as ${now.themes.join(" or ")}`} from one tradition to the next.
+            </p>
+            <p className="mt-2 max-w-[46rem]">
               {seriesNames.length > 0 && `There ${seriesNames.length > 1 ? "are series" : "is a series"} too: ${seriesNames.join(", and ")}. `}
               {now.count} articles so far, each in up to three depths: short, medium and extensive.
             </p>
-            {/* the Study lab, next door (hub 21f5c6fa; Verses Across only) */}
-            {crossLinksOn(SITE_SIDE) && <CrossLink href={LAB_CROSS.href} name={LAB_CROSS.name} line={LAB_CROSS.line} />}
-            {readCount > 0 && (
-              <p className="text-sm text-faint">
-                You&rsquo;ve read {readCount} of {published.length}.
-              </p>
-            )}
+          </div>
+          <div className="al-head-side">
+            <ArticlesFanArt paintings={fan} className="al-head-art" />
+            <div className="al-head-tools">
+              {readCount > 0 && (
+                <p className="text-sm text-faint">
+                  You&rsquo;ve read {readCount} of {published.length}.
+                </p>
+              )}
+              <LibraryViewToggle />
+            </div>
           </div>
         </header>
 
-        {/* the 20 tradition doorways, set apart from the volumes (my brother, hub 70070689); a slim strip that stays put
-            whatever the search or the filters (hub e81cf735) */}
+        {/* the 20 tradition doorways, set apart from the volumes (my brother, hub 70070689): medium tiles that stay put
+            whatever the search or the filters (hub e81cf735), and their lines opened in place */}
         {doorways > 0 && (
-          <section aria-labelledby="traditions" className="al-start mt-5">
+          <section aria-labelledby="traditions" className="al-start mt-4 md:mt-5">
             <div className="al-start-head">
               <h2 id="traditions" className="min-w-0 font-serif text-lg font-semibold leading-snug text-ink md:text-xl">
                 {START_HERE_TITLE}
               </h2>
-              <Link href={START_HERE_PATH} className="inline-flex min-h-11 shrink-0 items-center text-sm font-medium text-accent-text hover:underline">
-                About each one →
-              </Link>
+              <button
+                ref={aboutBtn}
+                type="button"
+                aria-expanded={about}
+                aria-controls={aboutId}
+                onClick={() => setAbout(!about)}
+                onKeyDown={(e) => {
+                  // (Escape closes it from its own button too, not only from inside the panel)
+                  if (e.key === "Escape" && about) {
+                    e.stopPropagation();
+                    setAbout(false);
+                  }
+                }}
+                className="al-about-btn"
+              >
+                {about ? "Close" : "About each one"}
+                <span aria-hidden className={`al-about-caret ${about ? "rotate-180" : ""}`}>
+                  ▾
+                </span>
+              </button>
             </div>
-            <TraditionDoorwayStrip articles={published} read={(slug) => isRead(read, slug)} />
+            <TraditionDoorwayTiles articles={published} read={(slug) => isRead(read, slug)} />
+            {/* (in the HTML even when closed, so its words and links are there for search engines and without JavaScript) */}
+            <div
+              id={aboutId}
+              hidden={!about}
+              className="al-about"
+              onKeyDown={(e) => {
+                if (e.key === "Escape") {
+                  e.stopPropagation();
+                  setAbout(false);
+                  aboutBtn.current?.focus();
+                }
+              }}
+            >
+              <p className="al-about-lede">
+                New to a tradition? Each of these is a short way in, drawn from its own texts: what it holds, how it is practised, and
+                where to start reading.
+              </p>
+              <TraditionDoorwayAbout articles={published} />
+              <p className="al-about-foot">
+                <Link href={START_HERE_PATH} className="inline-flex min-h-11 items-center font-medium text-accent-text hover:underline">
+                  All twenty on their own page →
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAbout(false);
+                    aboutBtn.current?.focus();
+                  }}
+                  className="al-about-close"
+                >
+                  Close
+                </button>
+              </p>
+            </div>
           </section>
         )}
 
@@ -429,6 +511,11 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
           {/* the list under the search box: at least a screen tall, so a short list of matches can't pull the page (and
               the search box) up under the reader (hub e81cf735) */}
           <div className="min-h-screen">
+          {terms.length > 0 && listed.length > 0 && !library && (
+            <p className="al-search-hint">
+              Point at a card to see where {terms.map((w) => `\u201c${w}\u201d`).join(" and ")} {terms.length > 1 ? "come" : "comes"} in that article.
+            </p>
+          )}
           {listed.length > 0 && library ? (
             <Bookcase articles={listed} current="" wide volumeCounts={Object.fromEntries(VOLUMES.map((v) => [v.n, perVol.get(v.n)?.all ?? 0]))} />
           ) : articles.length === 0 ? (
@@ -475,6 +562,7 @@ export function ArticlesLanding({ articles: published, startHere = [] }: { artic
           )}
           </div>
         </div>
+      </div>
       </div>
     </main>
   );
@@ -566,15 +654,16 @@ function Feature({ a, read, started, fresh }: { a: ArticleSummary; read: boolean
         <p aria-hidden className="al-feature-go text-sm font-semibold text-accent-text">
           Read it <span className="al-arrow">→</span>
         </p>
-        <p className="flex flex-wrap items-center gap-x-2 text-sm text-faint">
-          <time dateTime={a.date}>{publishedOn(a.date)}</time>
-          <span aria-hidden>·</span>
-          <span>{volumeName(a.volume)}</span>
-          {read && (
-            <span className="rounded-full border border-accent bg-accent-soft px-2 py-0.5 text-xs text-accent">
-              <span aria-hidden>✓ </span>Read
-            </span>
-          )}
+        <p className="al-meta text-sm text-faint">
+          <span aria-hidden className={`al-vdot al-hue-${a.volume}`} />
+          <span className="al-meta-vol" title={volumeName(a.volume)}>
+            {volumeName(a.volume)}
+          </span>
+          <time dateTime={a.date} className="al-meta-date">
+            <span aria-hidden>· </span>
+            {publishedOn(a.date)}
+          </time>
+          {read && <ReadMark />}
         </p>
       </div>
     </section>
@@ -759,6 +848,108 @@ function PlowGrid({
   );
 }
 
+/** "✓ Read", at the right end of a card's top line (one line at every width: hub e81cf735 round 2). */
+function ReadMark() {
+  return (
+    <span className="al-read">
+      <span aria-hidden>✓</span>
+      <span>Read</span>
+    </span>
+  );
+}
+
+/**
+ * Where the search's words come in this article (my brother, hub e81cf735 round 2: "If i hover over each respective
+ * tile, have it tell me in a quick synopsis how love is in that article"): the sentence of the article that holds them,
+ * the words marked; from its own text (article-snippet.ts), never AI. With a mouse it shows over the card's painting on
+ * hover or keyboard focus; on a touch screen it sits under the card's summary, no hover needed. The card's summary gives
+ * the sentence at once; the article's text is fetched (once) when the card is pointed at or focused, or on a touch
+ * screen when it scrolls into view, and gives a better one if it has it.
+ */
+function Synopsis({ a, terms }: { a: ArticleSummary; terms: string[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [text, setText] = useState<string | null>(null);
+  useEffect(() => {
+    const el = ref.current;
+    const li = el?.closest("li");
+    if (!el || !li) return;
+    let live = true;
+    let t = 0;
+    const go = () => {
+      window.clearTimeout(t);
+      void loadArticleText(a.slug).then((x) => live && setText(x));
+    };
+    // (a short wait on hover, so sweeping the pointer across the grid fetches nothing)
+    const soon = () => {
+      window.clearTimeout(t);
+      t = window.setTimeout(go, 160);
+    };
+    const stop = () => window.clearTimeout(t);
+    let io: IntersectionObserver | null = null;
+    const touch = window.matchMedia("(hover: none)").matches;
+    if (touch && typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver((es) => {
+        if (es.some((e) => e.isIntersecting)) {
+          io?.disconnect();
+          go();
+        }
+      });
+      io.observe(el);
+    }
+    li.addEventListener("pointerenter", soon);
+    li.addEventListener("pointerleave", stop);
+    li.addEventListener("focusin", go);
+    // (the pointer already resting on the card as the results change: no pointerenter comes, so start now)
+    if (!touch && li.matches(":hover")) soon();
+    return () => {
+      live = false;
+      window.clearTimeout(t);
+      io?.disconnect();
+      li.removeEventListener("pointerenter", soon);
+      li.removeEventListener("pointerleave", stop);
+      li.removeEventListener("focusin", go);
+    };
+  }, [a.slug]);
+  const shown = useMemo((): { s: Snippet; from: "text" | "summary" } | { label: string; value: string } | null => {
+    const fromText = text ? snippetFor(text, terms) : null;
+    const fromSummary = snippetFor([a.summary, a.subtitle, a.description ?? ""].join("\n"), terms);
+    // the article's sentence, unless the summary holds more of the words searched
+    if (fromText && (!fromSummary || fromText.terms >= fromSummary.terms)) return { s: fromText, from: "text" };
+    if (fromSummary) return { s: fromSummary, from: "summary" };
+    if (text === null) return null; // (still fetching: say so, below)
+    // not in its text or summary: where the search found it among the card's other words (as filterArticles looks)
+    const has = (x: string) => terms.some((w) => foldText(x).includes(w));
+    if (has(a.title)) return { label: "Found in the title", value: a.title };
+    if (a.series && has(a.series)) return { label: "Found in the series name", value: a.series };
+    const theme = a.themes.find(has);
+    if (theme) return { label: "One of its themes", value: theme };
+    const trad = a.traditions.find(has);
+    if (trad) return { label: "One of its traditions", value: trad };
+    if (has(volumeName(a.volume))) return { label: "Found in its volume\u2019s name", value: volumeName(a.volume) };
+    return { label: "", value: "" };
+  }, [text, terms, a]);
+  const words = terms.map((w) => `\u201c${w}\u201d`).join(" and ");
+  if (shown && "label" in shown && !shown.label) return null; // (nothing true to say: no synopsis)
+  return (
+    <div ref={ref} className="al-syn" data-from={shown && "s" in shown ? shown.from : undefined}>
+      <p className="al-syn-kicker">
+        {words} in this article
+      </p>
+      {shown && "s" in shown ? (
+        <p className="al-syn-text">
+          {shown.s.parts.map((p, i) => (p.hit ? <mark key={i}>{p.t}</mark> : <span key={i}>{p.t}</span>))}
+        </p>
+      ) : shown ? (
+        <p className="al-syn-text">
+          {shown.label}: <mark>{shown.value}</mark>
+        </p>
+      ) : (
+        <p className="al-syn-text">Finding where it comes in…</p>
+      )}
+    </div>
+  );
+}
+
 function ArticleCard({
   a,
   read,
@@ -766,6 +957,7 @@ function ArticleCard({
   fresh,
   series,
   place,
+  terms,
 }: {
   a: ArticleSummary;
   read: boolean;
@@ -773,6 +965,8 @@ function ArticleCard({
   fresh: boolean;
   series?: SeriesProgress;
   place?: { style: CSSProperties; className: string };
+  /** the search's words: the card shows where they come in the article */
+  terms: string[];
 }) {
   const depths = depthLinks(a);
   return (
@@ -780,6 +974,12 @@ function ArticleCard({
       <AccentEdge />
       <span data-cover className="relative block aspect-[16/9] overflow-hidden border-b border-line bg-raised">
         <Cover a={a} />
+        {(fresh || a.status !== "published") && (
+          <span className="absolute left-2 top-2 flex gap-1.5">
+            {fresh && <NewTag />}
+            {a.status !== "published" && <span className="rounded bg-amber-300 px-1.5 text-xs text-black">In review</span>}
+          </span>
+        )}
         {!read && started !== undefined && (
           <span className="absolute right-2 top-2">
             <ProgressRing frac={started} label={a.title} />
@@ -787,24 +987,20 @@ function ArticleCard({
         )}
       </span>
       <div className="flex flex-1 flex-col p-4">
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+        {/* one line at every width (hub e81cf735 round 2: "the read bubble gets offset sometimes from the volume and
+            date"): the volume shortens with "…" if it must; the date and Read keep their size, Read at the right end */}
+        <p className="al-meta text-xs">
           <span aria-hidden className={`al-vdot al-hue-${a.volume}`} />
-          <span className="font-medium text-faint">{volumeName(a.volume)}</span>
+          <span className="al-meta-vol font-medium text-faint" title={volumeName(a.volume)}>
+            {volumeName(a.volume)}
+          </span>
           {a.status === "published" && a.date && (
-            <time dateTime={a.date}>
+            <time dateTime={a.date} className="al-meta-date">
               <span aria-hidden>· </span>
               {publishedOn(a.date)}
             </time>
           )}
-          {fresh && <NewTag />}
-          {a.series && <span className="rounded-full border border-line px-1.5">{a.series}</span>}
-          {a.status !== "published" && <span className="rounded bg-amber-500/20 px-1.5 text-ink">In review</span>}
-          {/* (Read sits up here, so the depth links below keep to one line: hub e81cf735) */}
-          {read && (
-            <span className="rounded-full border border-accent bg-accent-soft px-2 py-px text-accent">
-              <span aria-hidden>✓ </span>Read
-            </span>
-          )}
+          {read && <ReadMark />}
         </p>
         <p className="mt-1 font-serif text-lg font-semibold leading-snug text-ink">
           <Link href={`/articles/${a.slug}`} className="al-title outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent">
@@ -812,7 +1008,8 @@ function ArticleCard({
           </Link>
         </p>
         <p className="mt-1.5 line-clamp-2 text-sm">{a.summary}</p>
-        {series && <p className="mt-1.5 text-xs">{seriesLine(series)}</p>}
+        {series ? <p className="mt-1.5 text-xs">{seriesLine(series)}</p> : a.series && <p className="mt-1.5 text-xs">{a.series}</p>}
+        {terms.length > 0 && <Synopsis a={a} terms={terms} />}
         <WhatsInside>
           <p><RefText text={a.summary} /></p>
           {a.themes.length > 0 && (

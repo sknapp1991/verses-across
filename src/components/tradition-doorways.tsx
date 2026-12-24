@@ -4,10 +4,9 @@
  * article's own cover: its painting once it has one (build-articles picks it up), the drawn pattern until then.
  * No hooks: rendered by the Articles page (client) and /traditions (server).
  *
- * The Articles page shows them as a slim strip (TraditionDoorwayStrip, hub e81cf735, my brother: the box was "too
- * big/much space on desktop. Pushes first article almost off screen"): a small round painting and a short name each,
- * wrapping into a few rows on a computer and scrolling sideways in two rows on a phone (rows in reading order). Styles: "Articles landing
- * refresh" in globals.css (al-door*).
+ * The Articles page shows them as medium tiles (TraditionDoorwayTiles; hub e81cf735: the first big grid was "too
+ * big/much space on desktop", the slim strip after it "now too small"), with "About each one" opening in place
+ * (TraditionDoorwayAbout). Styles: "Articles landing refresh" in globals.css (al-door*, al-about*).
  */
 import Link from "next/link";
 import type { ArticleSummary } from "@/lib/articles";
@@ -93,8 +92,22 @@ export function TraditionDoorwayGrid({
   );
 }
 
-/** The 20 doorways as a slim strip of small chips (the Articles page). */
-export function TraditionDoorwayStrip({
+/** A doorway's painting (its cover), or the drawn pattern until it has one. Decorative. */
+function DoorArt({ a, size }: { a: ArticleSummary; size: number }) {
+  return a.cover ? (
+    // eslint-disable-next-line @next/next/no-img-element -- our own painting, already a small webp
+    <img src={a.cover.src} alt="" loading="lazy" decoding="async" />
+  ) : (
+    <span dangerouslySetInnerHTML={{ __html: coverSvg(a, { w: size, h: size, ground: "var(--raised)", ring: "var(--line)" }) }} />
+  );
+}
+
+/**
+ * The 20 doorways as medium tiles (the Articles page, hub e81cf735 round 2, my brother: the slim strip was "now too
+ * small. Can we find a better inbetween"): a painting with its tradition's colour under it, and the short name. Two
+ * rows of ten from 1024px; below that the two rows scroll sideways (in reading order, row by row).
+ */
+export function TraditionDoorwayTiles({
   articles,
   read,
 }: {
@@ -102,7 +115,6 @@ export function TraditionDoorwayStrip({
   read?: (slug: string) => boolean;
 }) {
   const bySlug = new Map(articles.map((a) => [a.slug, a]));
-  // (a phone scrolls the strip sideways: the list wraps inside a wide box, so its rows read, and tab, left to right)
   return (
     <div className="al-doors-scroll">
       <ul className="al-doors">
@@ -110,53 +122,61 @@ export function TraditionDoorwayStrip({
           const a = bySlug.get(t.slug);
           if (!a) return null;
           const done = !!read?.(t.slug);
+          const short = doorwayShortName(t);
           return (
             <li key={t.slug} data-trad={t.id}>
-              <Link
-                href={`/articles/${t.slug}`}
-                title={a.description ?? a.summary}
-                className="al-door"
-              >
+              <Link href={`/articles/${t.slug}`} title={a.description ?? a.summary} className="al-door">
                 <span aria-hidden className="al-door-art">
-                  {a.cover ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- our own painting, already a small webp
-                    <img
-                      src={a.cover.src}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : (
-                    <span
-                      dangerouslySetInnerHTML={{
-                        __html: coverSvg(a, {
-                          w: 64,
-                          h: 64,
-                          ground: "var(--raised)",
-                          ring: "var(--line)",
-                        }),
-                      }}
-                    />
-                  )}
+                  <DoorArt a={a} size={128} />
                 </span>
                 <span className="al-door-name">
-                  {doorwayShortName(t)}
-                  {/* (the short name read aloud first, so the name heard matches the one seen) */}
-                  {doorwayShortName(t) !== t.name && (
-                    <span className="sr-only">: {t.name}</span>
-                  )}
-                  {done && (
-                    <span className="al-door-read">
-                      <span aria-hidden> ✓</span>
-                      <span className="sr-only">, read</span>
-                    </span>
-                  )}
+                  <span>
+                    {short.replace("Zoroastrianism", "Zoroas\u00adtrianism").replace("Confucianism", "Confu\u00adcianism")}
+                    {/* (the short name read aloud first, so the name heard matches the one seen) */}
+                    {short !== t.name && <span className="sr-only">: {t.name}</span>}
+                  </span>
                 </span>
+                {done && (
+                  <span className="al-door-read">
+                    <span aria-hidden>✓</span>
+                    <span className="sr-only">, read</span>
+                  </span>
+                )}
               </Link>
             </li>
           );
         })}
       </ul>
     </div>
+  );
+}
+
+/**
+ * "About each one", opened in place on the Articles page (my brother: "when clicking about each one, can it not open a
+ * new page? Lets try to keep everything within same view / panel"): each doorway's one line, and its link. The same
+ * words as /traditions, which stays its own page (linked from the panel).
+ */
+export function TraditionDoorwayAbout({ articles }: { articles: ArticleSummary[] }) {
+  const bySlug = new Map(articles.map((a) => [a.slug, a]));
+  return (
+    <ul className="al-about-list">
+      {TRADITION_DOORWAYS.map((t) => {
+        const a = bySlug.get(t.slug);
+        if (!a) return null;
+        return (
+          <li key={t.slug} data-trad={t.id} className="al-about-item">
+            <span aria-hidden className="al-about-art">
+              <DoorArt a={a} size={80} />
+            </span>
+            <span className="min-w-0">
+              <Link href={`/articles/${t.slug}`} className="al-about-name">
+                {t.name}
+              </Link>
+              <span className="block text-sm leading-snug">{a.description ?? a.summary}</span>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

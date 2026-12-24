@@ -1,72 +1,58 @@
 /**
- * The small line drawings at the top of the new Articles and Study lab landing pages (hub 3f0f602e): calm, in the
- * theme's own colours (currentColor for the lines, the accent for the light), no pictures of people. Decorative only.
+ * The art at the top of the Articles landing (the paintings fan and the volumes' spectrum, below) and the Study lab's
+ * small line drawing (hub 3f0f602e): calm, in the theme's own colours. Decorative only.
  */
+import type { CSSProperties } from "react";
+
 const common = { fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
 /*
- * Articles (redrawn for hub e81cf735, my brother: "update little render of open book & rays"): an open book with rays
- * of light rising from its pages, each ray in one of the traditions' hues (one light, many traditions; the accent where
- * a palette has none), and a sprig of the page's vine growing from its cover. The rays lift a little on hover (CSS:
- * "Articles landing refresh", al-ray; not with reduced motion). Fixed numbers, so server and browser draw the same.
+ * Articles (hub e81cf735 round 2, my brother: "Update the main articles header and render to be better aligned with
+ * the redesign of study lab. but in its own uniqueness"): the Study lab has lenses; Articles has its own paintings,
+ * fanned like pages in a hand, newest in front, each edged in its volume's colour; and under the name the ten volumes'
+ * colours as a spectrum. Fixed positions (CSS: "Articles landing refresh", al-fan*), so server and browser draw the
+ * same. The fan opens a little wider on hover (not with reduced motion). Decorative only: every article is linked below.
  */
-const RAY_HUES = ["wine", "orange", "ochre", "green", "sky", "blue", "violet", "magenta", "olive"];
-const RAYS = RAY_HUES.map((h, i) => {
-  const n = RAY_HUES.length;
-  const a = ((-162 + (i * 144) / (n - 1)) * Math.PI) / 180; // a fan from left to right, over the book
-  const len = i % 2 ? 40 : 54;
-  const w = i % 2 ? 2.6 : 3.6;
-  const ox = 120;
-  const oy = 60;
-  const [dx, dy] = [Math.cos(a), Math.sin(a)];
-  const [px, py] = [-dy, dx];
-  const r = (v: number) => Math.round(v * 10) / 10;
-  const p = (d: number, s: number) => `${r(ox + dx * d + px * s)} ${r(oy + dy * d + py * s)}`;
-  return { hue: h, d: `M${p(14, -0.6)}L${p(len, -w)}L${p(len, w)}L${p(14, 0.6)}Z`, tip: { x: r(ox + dx * (len + 5)), y: r(oy + dy * (len + 5)) } };
-});
-const sprigLeaf = (x: number, y: number, a: number, s: number) => (
-  <path
-    transform={`translate(${x} ${y}) rotate(${a})`}
-    d={`M0 0C${s * 0.28} ${-s * 0.44} ${s * 0.74} ${-s * 0.4} ${s} 0C${s * 0.72} ${s * 0.3} ${s * 0.3} ${s * 0.38} 0 0Z`}
-    style={{ fill: "var(--vine-leaf)", stroke: "var(--vine)", strokeWidth: 0.8 }}
-  />
-);
+export type FanPainting = { src: string; volume: number };
 
-export function BookLightArt({ className = "" }: { className?: string }) {
+/** Where each painting sits in the fan, from the back left to the back right; the newest is in the middle, in front. */
+const FAN = [
+  { r: -15, x: -64, z: 1 },
+  { r: -7.5, x: -33, z: 3 },
+  { r: 0, x: 0, z: 5 },
+  { r: 7.5, x: 33, z: 4 },
+  { r: 15, x: 64, z: 2 },
+];
+/** The order the paintings take their places: newest in the middle, then alternately left and right. */
+const FAN_ORDER = [2, 1, 3, 0, 4];
+
+export function ArticlesFanArt({ paintings, className = "" }: { paintings: FanPainting[]; className?: string }) {
+  const placed = paintings.slice(0, FAN.length).map((p, i) => ({ p, at: FAN[FAN_ORDER[i]] }));
   return (
-    <svg viewBox="0 0 240 120" aria-hidden focusable="false" className={className}>
-      {/* the glow behind the pages */}
-      <circle cx="120" cy="62" r="30" fill="var(--accent)" opacity="0.08" />
-      <circle cx="120" cy="62" r="16" fill="var(--accent)" opacity="0.1" />
-      <g className="al-rays">
-        {RAYS.map((r) => (
-          <g key={r.hue} className="al-ray">
-            <path d={r.d} style={{ fill: `var(--t-${r.hue}, var(--accent))`, opacity: 0.7 }} />
-            <circle cx={r.tip.x} cy={r.tip.y} r="1.5" style={{ fill: `var(--t-${r.hue}, var(--accent))` }} />
-          </g>
-        ))}
-      </g>
-      {/* the vine, from the cover's corner */}
-      <g {...common} style={{ stroke: "var(--vine)" }} strokeWidth="2">
-        <path d="M54 106C44 108 34 104 30 96S18 86 12 90" />
-        <path d="M12 90c-3 2-3 6 0 7s5-2 3-4" strokeWidth="1.4" />
-      </g>
-      {sprigLeaf(38, 104, 150, 12)}
-      {sprigLeaf(26, 92, -120, 10)}
-      {sprigLeaf(19, 88, 170, 9)}
-      <g {...common} stroke="currentColor" strokeWidth="1.75" className="text-faint">
-        {/* the two pages, curving from the spine, lit */}
-        <path d="M120 66c-14-8-38-10-62-6v42c24-4 48-2 62 6" style={{ fill: "var(--panel)" }} />
-        <path d="M120 66c14-8 38-10 62-6v42c-24-4-48-2-62 6" style={{ fill: "var(--panel)" }} />
-        <path d="M120 66v42" />
-        {/* the cover beneath */}
-        <path d="M52 64v44c26-3 52 0 68 6 16-6 42-9 68-6V64" opacity="0.6" />
-      </g>
-      <g {...common} stroke="currentColor" strokeWidth="1" opacity="0.45" className="text-faint">
-        <path d="M68 70c14-2 28-1 42 3M68 78c14-2 28-1 42 3M68 86c14-2 28-1 42 3M68 94c10-1 20-1 30 1" />
-        <path d="M130 73c14-4 28-5 42-3M130 81c14-4 28-5 42-3M130 89c14-4 28-5 42-3M142 96c10-2 20-2 30-1" />
-      </g>
-    </svg>
+    <div aria-hidden className={`al-fan ${className}`}>
+      <span className="al-fan-glow" />
+      {placed.map(({ p, at }) => (
+        <span
+          key={p.src}
+          className={`al-fan-card al-hue-${p.volume}`}
+          style={{ "--r": `${at.r}deg`, "--x": `${at.x}%`, zIndex: at.z } as CSSProperties}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- our own painting, already a small webp */}
+          <img src={p.src} alt="" decoding="async" />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** The ten volumes' colours in a row (the colours of the cards' dots and the "By volume" bands). Decorative. */
+export function VolumeSpectrum({ className = "" }: { className?: string }) {
+  return (
+    <span aria-hidden className={`al-spectrum ${className}`}>
+      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
+        <span key={n} className={`al-hue-${n}`} />
+      ))}
+    </span>
   );
 }
 

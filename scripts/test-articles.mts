@@ -16,6 +16,8 @@ import { START_HERE, START_HERE_NOTE } from "../src/lib/articles-start-here";
 import { aiLine, shelfCopy, type Article, type ArticleSummary } from "../src/lib/articles";
 import { articleSources, creditOf, linkedCites, versionFor, yearOf } from "./article-sources.mjs";
 import { catalog, findBook as catalogBook, getVersion } from "../src/lib/catalog";
+import { articlePlainText, articleTextFile, articleTextHref, sentences, snippetFor, snippetTerms } from "../src/lib/article-snippet";
+import { existsSync, readdirSync, statSync } from "node:fs";
 let pass = 0, fail = 0;
 const check = (name: string, got: unknown, want: unknown) => {
   const g = JSON.stringify(got), w = JSON.stringify(want);
@@ -373,6 +375,72 @@ check("vine: columns from boxes", vineColumns(grid(7, 3)), 3);
   check("Sources: nothing rendered for an empty list", /if \(!sources\?\.length\) return null;/.test(sourcesSrc), true);
   const shelf = shelfCopy(built[0]);
   check("shelfCopy: no summary, AI note or cover on the bookcase's copies", [shelf.summary, "aiNote" in shelf, "cover" in shelf, "description" in shelf], ["", false, false, false]);
+}
+
+/* ---------- The Articles landing, round 2 (hub e81cf735, my brother's second review) ---------- */
+{
+  const land = readFileSync("src/components/articles-landing.tsx", "utf8");
+  const css = readFileSync("src/app/globals.css", "utf8");
+  const alBlock = css.slice(css.indexOf("/* ===== Articles landing refresh"), css.indexOf("/* ===== end Articles landing refresh ===== */"));
+  const head = land.slice(land.indexOf("<header"), land.indexOf("</header>"));
+  // 1. the background wash, like the Study lab's, in the volumes' tones; light and dark
+  check("r2 wash: behind the top", /className="al-wash pointer-events-none absolute/.test(land) && /\.al-wash \{[\s\S]*radial-gradient/.test(alBlock) && /html:not\(\.dark\) \.al-wash/.test(alBlock), true);
+  // 3. no Study lab pill
+  check("r2: no Study lab pill on the Articles landing", /<CrossLink|LAB_CROSS|hands-on tools/.test(land), false);
+  // 4. the header: the name, a plain explanation, the paintings fan and the volumes' spectrum (no lens art)
+  check("r2 header: name, explanation, fan, spectrum", /<h1[^>]*>Articles<\/h1>/.test(head) && head.includes("<ArticlesFanArt paintings={fan}") && head.includes("<VolumeSpectrum") && !/BookLightArt|LabLensArt/.test(land), true);
+  check("r2 header: the fan from the server's list (not Library view or this device), so no hydration change", /const fan = useMemo\(\(\) => \{[\s\S]{0,400}\}, \[published\]\)/.test(land), true);
+  check("r2 header: the fan's paintings are the articles' own covers", /a\.cover!\.src/.test(land), true);
+  // 5. the volume and tradition fades kept as they were
+  check("r2: the group bands' fade kept", /background: linear-gradient\(180deg, var\(--gcs\) 0, var\(--paper\) 14rem\);/.test(alBlock) && /className=\{`al-group al-hue-\$\{v \|\| \(gi % 10\) \+ 1\}`\}/.test(land), true);
+  // 2. the doorways: medium tiles in two rows of ten from 1024px; About each one opens in place
+  check("r2 doorways: two rows of ten from 1024px", /@media \(min-width: 1024px\) \{[\s\S]{0,160}\.al-doors \{ grid-template-columns: repeat\(10, minmax\(0, 1fr\)\)/.test(alBlock), true);
+  check("r2 doorways: About each one is a button that opens a panel in place", /aria-expanded=\{about\}[\s\S]{0,80}aria-controls=\{aboutId\}/.test(land) && /id=\{aboutId\}\s+hidden=\{!about\}/.test(land) && land.includes("<TraditionDoorwayAbout"), true);
+  check("r2 doorways: the panel keeps a crawlable link to /traditions", /<Link href=\{START_HERE_PATH\}/.test(land.slice(land.indexOf("id={aboutId}"))), true);
+  check("r2 doorways: Escape closes the panel, focus back on its button", /e\.key === "Escape"[\s\S]{0,120}setAbout\(false\);\s*aboutBtn\.current\?\.focus\(\)/.test(land), true);
+  // 6. Read on the card's top line
+  const cardSrc = land.slice(land.indexOf("function ArticleCard("));
+  check("r2 Read: in the card's one-line top row, after the date", /<p className="al-meta text-xs">[\s\S]{0,600}\{read && <ReadMark \/>\}\s*<\/p>/.test(cardSrc), true);
+  check("r2 Read: the top row doesn't wrap; the volume gives way, Read doesn't", /\.al-meta \{[^}]*white-space: nowrap/.test(alBlock) && /\.al-meta-vol \{[^}]*text-overflow: ellipsis/.test(alBlock) && /\.al-read \{[^}]*flex: none/.test(alBlock), true);
+  // 7. the search synopsis: from the article's own text, fetched on demand, shown on hover/focus or under the card on touch
+  check("r2 synopsis: on each result while searching", /\{terms\.length > 0 && <Synopsis a=\{a\} terms=\{terms\} \/>\}/.test(land), true);
+  check("r2 synopsis: the article's own text, fetched once on hover, focus or view", /loadArticleText\(a\.slug\)/.test(land) && /addEventListener\("pointerenter"/.test(land) && /addEventListener\("focusin"/.test(land) && /IntersectionObserver/.test(cardSrc.slice(0, 1) + land.slice(land.indexOf("function Synopsis"))), true);
+  check("r2 synopsis: no match in the text says where it was found (title, series, theme, tradition, volume), never a made-up place", /Found in the title/.test(land) && /Found in the series name/.test(land) && !/Listed under/.test(land), true);
+  check("r2 synopsis: a card already under the pointer starts its fetch", /li\.matches\(":hover"\)\) soon\(\)/.test(land), true);
+  check("r2 synopsis: no AI, no API", /\/api\//.test(land.slice(land.indexOf("function Synopsis"), land.indexOf("function ArticleCard"))), false);
+  check("r2 synopsis: over the painting with a mouse, under the summary on touch", /@media \(hover: hover\) \{[\s\S]{0,200}\.al-syn \{[\s\S]{0,120}position: absolute/.test(alBlock) && /\.group:hover \.al-syn, \.group:focus-within \.al-syn \{ opacity: 1/.test(alBlock), true);
+  check("r2: reduced motion stills the fan, the panel and the synopsis", /prefers-reduced-motion: reduce\) \{[\s\S]*\.al-fan-card[\s\S]*\.al-about:not\(\[hidden\]\) \{ animation: none; \}/.test(alBlock), true);
+  check("r2: Safari 15.6 (no :has, color-mix, lookbehind in the new code)", /:has\(|color-mix/.test(alBlock.replace(/\/\*[\s\S]*?\*\//g, "")) || /\(\?<[=!]/.test(readFileSync("src/lib/article-snippet.ts", "utf8")), false);
+
+  // the snippet maker
+  check("snippetTerms: lower case, accents off, no repeats", snippetTerms("  Love  LÖVE love "), ["love"]);
+  check("articlePlainText: paragraphs a line, headings and figures out, entities decoded", articlePlainText('<h2 id="x">Heading here</h2><p>Bread is &quot;ordinary&quot;, yet it is everywhere around us.</p><figure><img src="a"><figcaption>A field ripe for the harvest.</figcaption></figure><p>Read the book itself, free: a link here and there.</p>'), 'Bread is "ordinary", yet it is everywhere around us.');
+  check("sentences: a reference goes back to its sentence", sentences("The test is fruit. (Matthew 7:16) In the New Testament the test is love."), ["The test is fruit. (Matthew 7:16)", "In the New Testament the test is love."]);
+  const sn = (t: string, q: string) => snippetFor(t, snippetTerms(q))?.parts.map((p) => (p.hit ? `[${p.t}]` : p.t)).join("") ?? null;
+  check("snippetFor: the whole word marked", sn("He said it plainly. For God so loved the world.", "love"), "For God so [loved] the world.");
+  check("snippetFor: a whole word beats a longer one", sn("A lovely day by the sea. Love is patient, love is kind.", "love"), "[Love] is patient, [love] is kind.");
+  check("snippetFor: the sentence holding every word wins", sn("Bread falls from the sky. This study walks through bread and harvest together.", "bread harvest"), "This study walks through [bread] and [harvest] together.");
+  check("snippetFor: accents ignored", sn("Zoë loved the river that ran past the house.", "zoe") === "[Zoë] loved the river that ran past the house.", true);
+  check("snippetFor: nothing found, null", sn("Nothing to see in this one sentence.", "love"), null);
+  const long = `${"Words before the place in a long sentence ".repeat(8)}where love comes in ${"and many more words after it to run on ".repeat(8)}.`;
+  const cut = sn(long, "love")!;
+  check("snippetFor: a long sentence cut around the match, … where cut", cut.length < 260 && cut.startsWith("\u2026") && cut.endsWith("\u2026") && cut.includes("[love]"), true);
+  // the text files: one per built article, small, from its fullest depth
+  {
+    const idx = JSON.parse(readFileSync("public/articles/index.json", "utf8")) as ArticleSummary[];
+    // exactly the published articles: none for one in review (its text isn't public yet)
+    const pubSlugs = idx.filter((a) => a.status === "published").map((a) => a.slug).sort();
+    const files = readdirSync("public/articles/text").map((f) => f.replace(/\.txt$/, "")).sort();
+    check("text files: exactly the published articles", files, pubSlugs);
+    check("text files: none for an article in review", idx.filter((a) => a.status !== "published" && existsSync(`public${articleTextHref(a.slug)}`)).map((a) => a.slug), []);
+    check("both writers skip articles in review", /if \(article\.status !== "published"\) continue;/.test(readFileSync("scripts/build-articles.mts", "utf8")) && /if \(a\.status !== "published"\) continue;/.test(readFileSync("scripts/build-article-text.mts", "utf8")) && /rmSync\(path\.join\(OUT, "text"\)/.test(readFileSync("scripts/build-article-text.mts", "utf8")), true);
+    const big = idx.filter((a) => existsSync(`public${articleTextHref(a.slug)}`) && statSync(`public${articleTextHref(a.slug)}`).size > 48_000).map((a) => a.slug);
+    check("text files: each small (under 48 KB before compression)", big, []);
+    const first = idx.filter((a) => a.status === "published")[0];
+    const one = JSON.parse(readFileSync(`public/articles/${first.slug}.json`, "utf8")) as Article;
+    check("text files: up to date with the built article", readFileSync(`public${articleTextHref(first.slug)}`, "utf8"), articleTextFile(one));
+    check("build-articles writes them", /articleTextFile\(article\)/.test(readFileSync("scripts/build-articles.mts", "utf8")), true);
+  }
 }
 
 console.log(`${pass} passed, ${fail} failed`);

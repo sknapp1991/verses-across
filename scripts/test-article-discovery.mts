@@ -211,7 +211,12 @@ ok(/SITE_SIDE === "scriptures" && !onLibrary/.test(panel) && panel.includes("hre
   {
     const above = landing.slice(landing.indexOf("<header"), landing.indexOf('aria-labelledby="browse"'));
     ok(above.length > 0 && !/filtered|\bq\b|activeFilters/.test(above), "the Articles page: nothing above the search box hides or shows with a search or filter");
-    ok(/doorways > 0 && \(\s*<section aria-labelledby="traditions"/.test(landing) && landing.includes("<TraditionDoorwayStrip"), "the Articles page: the doorway strip always shows (not on `filtered`)");
+    ok(/doorways > 0 && \(\s*<section aria-labelledby="traditions"/.test(landing) && landing.includes("<TraditionDoorwayTiles"), "the Articles page: the doorway tiles always show (not on `filtered`)");
+    // round 2: "About each one" opens in place (no new page), its lines and links in the HTML even when closed
+    ok(landing.includes("<TraditionDoorwayAbout articles={published} />") && /hidden=\{!about\}/.test(landing) && !/href=\{START_HERE_PATH\}[^>]*>\s*About each one/.test(landing), "the Articles page: About each one opens a panel in place, not /traditions");
+    const doors = read("src/components/tradition-doorways.tsx");
+    const aboutSrc = doors.slice(doors.indexOf("export function TraditionDoorwayAbout"));
+    ok(/href=\{`\/articles\/\$\{t\.slug\}`\}/.test(aboutSrc) && /a\.description \?\? a\.summary/.test(aboutSrc) && !/use(State|Effect)/.test(doors), "the panel: each doorway's line and its link (no hooks: /traditions renders the same file on the server)");
     ok(/const feature = !library \?/.test(landing), "the feature stays while searching (only Library view hides it)");
     ok(/e\.key === "Escape" && q[\s\S]{0,80}setQ\(""\)/.test(landing), "Escape clears the search, the same in every browser");
     ok(/<div className="min-h-screen">/.test(landing), "the list under the search keeps at least a screen's height (a short result can't pull the page up)");

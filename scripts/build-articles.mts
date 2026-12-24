@@ -17,6 +17,7 @@ import { buildGoDeeper } from "./build-go-deeper.mjs";
 import { articleSources } from "./article-sources.mjs";
 import { writePeople } from "./build-people.mjs";
 import type { ArticleSearchEntry } from "../src/lib/article-search";
+import { articleTextFile } from "../src/lib/article-snippet";
 import { COVER_H, COVER_W, DESCRIPTION_MAX, shortDescription, type Article, type ArticleSummary, type Depth, type RelatedArticle, type StudyRef, type Tier, type TocEntry } from "../src/lib/articles";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -354,6 +355,14 @@ async function main() {
   await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
   for (const [name, body] of files) await writeFile(path.join(OUT, name), body);
+  // each published article's plain text, for the landing's search synopsis (src/lib/article-snippet.ts); articles in
+  // review get none (their text isn't public until they're published)
+  await mkdir(path.join(OUT, "text"), { recursive: true });
+  for (const { article } of built) {
+    if (article.status !== "published") continue;
+    const text = articleTextFile(article);
+    if (text) await writeFile(path.join(OUT, "text", `${article.slug}.txt`), text);
+  }
   await writeFile(path.join(OUT, "index.json"), JSON.stringify(index, null, 1) + "\n");
   // the site search's list of articles (src/lib/article-search.ts): published ones only, newest first
   const searchList: ArticleSearchEntry[] = index

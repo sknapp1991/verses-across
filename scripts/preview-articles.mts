@@ -4,9 +4,12 @@
 // esbuild and hydrates it, compiles our Tailwind from the sources, and serves it with public/ (the paintings) on
 // 127.0.0.1. Then headless Edge over the DevTools protocol: where the first article starts, screenshots, sorting,
 // hovering, and the search glitch (hub e81cf735: typing then clearing a search must not move the search box).
-//   npx tsx scripts/preview-articles.mts [outDir]        (default docs/articles-refresh-shots/after)
+//   npx tsx scripts/preview-articles.mts [outDir]        (default docs/articles-refresh-shots/after-r2)
 //   npx tsx scripts/preview-articles.mts --serve         (just serve, for a look by hand)
-// Prints a JSON report; exits 1 when a check fails (hydration errors, the search box moving, sideways scrolling).
+// Round 2 (hub e81cf735): the first article under 700px at 1440x900, the doorways in two rows, "About each one" opening
+// in place (and Escape closing it), "✓ Read" on its card's top line at every width (with Read history set: ?__read=1),
+// and the search synopsis (hover a result: the sentence from the article's own text).
+// Prints a JSON report; exits 1 when a check fails (hydration errors, the search box moving, sideways scrolling, …).
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
@@ -24,7 +27,7 @@ import type { ArticleSummary } from "../src/lib/articles";
 const root = process.cwd();
 const args = process.argv.slice(2);
 const serveOnly = args.includes("--serve");
-const outDir = args.filter((a) => !a.startsWith("--"))[0] ?? "docs/articles-refresh-shots/after";
+const outDir = args.filter((a) => !a.startsWith("--"))[0] ?? "docs/articles-refresh-shots/after-r2";
 const tmp = path.join(os.tmpdir(), "va-preview-articles");
 mkdirSync(tmp, { recursive: true });
 
@@ -86,9 +89,26 @@ const { THEME_INIT_SCRIPT } = await import("../src/lib/theme-script");
 const livePage = await (await fetch("https://versesacross.com/articles")).text();
 const htmlTag = /<html[^>]*>/.exec(livePage)?.[0] ?? "<html>";
 const fontClasses = (/class="([^"]*)"/.exec(htmlTag)?.[1] ?? "").split(/\s+/).filter((c) => c && c !== "dark" && c !== "light").join(" ");
-const links = ((/<head>([\s\S]*?)<\/head>/.exec(livePage)?.[1] ?? "").match(/<link[^>]+rel="stylesheet"[^>]*>/g) ?? []).join("\n");
-const page = (mode: "simple" | "adv", dark: boolean) => `<!doctype html><html lang="en" class="${fontClasses} antialiased"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-${links}<script>${THEME_INIT_SCRIPT}</script><script>document.documentElement.classList.toggle("dark",${dark});${mode === "simple" ? 'document.documentElement.setAttribute("data-mode","simple")' : 'document.documentElement.removeAttribute("data-mode")'}</script><style>${css}</style></head>
+// the live stylesheets (fonts and all), less their rules for this page's own classes (al-*): the deployed ones would
+// leak old rules into this preview of new ones
+const sheetHrefs = ((/<head>([\s\S]*?)<\/head>/.exec(livePage)?.[1] ?? "").match(/<link[^>]+rel="stylesheet"[^>]*>/g) ?? []).map((l) => /href="([^"]+)"/.exec(l)?.[1] ?? "").filter(Boolean);
+const liveCss: string[] = [];
+for (const h of sheetHrefs) {
+  const sheet = await (await fetch(new URL(h, "https://versesacross.com"))).text().catch(() => "");
+  // (its relative font addresses made absolute: the rules now sit in the page, not in the sheet's folder)
+  const sheetUrl = new URL(h, "https://versesacross.com");
+  liveCss.push(
+    sheet
+      .replace(/[^{}]*\.al-[^{}]*\{[^{}]*\}/g, "")
+      .replace(/url\((["']?)(?!data:|https?:|\/)([^)"']+)\1\)/g, (_m, q: string, u: string) => `url(${q}${new URL(u, sheetUrl).pathname}${q})`),
+  );
+}
+const links = `<style>${liveCss.join("\n")}</style>`;
+// Read history for ?__read=1: the newest eight articles and three doorways (otherwise none: the profile is reused)
+const READ_SLUGS = [...PUBLISHED].sort((a, b) => (b.date || "").localeCompare(a.date || "")).filter((a) => !a.slug.startsWith("tradition-")).slice(0, 8).map((a) => a.slug).concat(["tradition-judaism", "tradition-buddhism", "tradition-shinto"]);
+const readScript = (on: boolean) => (on ? `localStorage.setItem("va-article-read:v1", ${JSON.stringify(JSON.stringify(Object.fromEntries(READ_SLUGS.map((s) => [s, { medium: "2026-12-20" }]))))});` : `localStorage.removeItem("va-article-read:v1");`) + `localStorage.removeItem("va-articles-view:v1");`;
+const page = (mode: "simple" | "adv", dark: boolean, read = false) => `<!doctype html><html lang="en" class="${fontClasses} antialiased"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+${links}<script>${readScript(read)}</script><script>${THEME_INIT_SCRIPT}</script><script>document.documentElement.classList.toggle("dark",${dark});${mode === "simple" ? 'document.documentElement.setAttribute("data-mode","simple")' : 'document.documentElement.removeAttribute("data-mode")'}</script><style>${css}</style></head>
 <body class="overflow-hidden"><div id="root">${body}</div><script>window.__P=${JSON.stringify(props).replace(/</g, "\\u003c")}</script><script type="module" src="/__bundle.js"></script></body></html>`;
 
 // 5. serve it
@@ -97,7 +117,7 @@ const server = createServer(async (req, res) => {
   const u = new URL(req.url ?? "/", "http://x");
   if (u.pathname === "/articles" || u.pathname === "/") {
     res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-    return res.end(page(u.searchParams.get("__mode") === "simple" ? "simple" : "adv", u.searchParams.get("__dark") !== "0"));
+    return res.end(page(u.searchParams.get("__mode") === "simple" ? "simple" : "adv", u.searchParams.get("__dark") !== "0", u.searchParams.get("__read") === "1"));
   }
   if (u.pathname === "/__bundle.js") {
     res.writeHead(200, { "content-type": "text/javascript" });
@@ -318,6 +338,134 @@ for (const w of [1024, 700]) {
 await open(PHONE, `${base}/articles?__mode=simple`);
 report["phone-strip-order"] = await evalJs<string>(`(() => { const as = [...document.querySelectorAll(".al-doors a")]; const pos = as.map((a) => { const r = a.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.left)]; }); let ok = true; for (let i = 1; i < pos.length; i++) if (pos[i][0] < pos[i - 1][0] - 2 || (Math.abs(pos[i][0] - pos[i - 1][0]) <= 2 && pos[i][1] < pos[i - 1][1])) ok = false; return (ok ? "reading order" : "NOT reading order") + ", " + new Set(pos.map((p) => p[0])).size + " rows"; })()`);
 if (!String(report["phone-strip-order"]).startsWith("reading")) fails.push("phone strip: tab order isn't the order seen");
+
+/* ---------- round 2 (hub e81cf735) ---------- */
+// the first article high, the doorways in two rows, the wash, no Study lab pill (desktop)
+for (const v of [D1440, D1280]) {
+  await open(v, `${base}/articles?__mode=adv`);
+  const top = await firstArticleTop();
+  report[`r2-${v.name}-first-article-top`] = top;
+  if (v === D1440 && (top < 0 || top > 700)) fails.push(`${v.name}: the first article starts at ${top}px (want under 700)`);
+  const rows = await evalJs<number>(`new Set([...document.querySelectorAll(".al-doors a")].map((a) => Math.round(a.getBoundingClientRect().top))).size`);
+  report[`r2-${v.name}-doorway-rows`] = rows;
+  if (rows !== 2) fails.push(`${v.name}: the doorways take ${rows} rows (want 2)`);
+  report[`r2-${v.name}-doorway-tile`] = await evalJs<string>(`(() => { const a = document.querySelector(".al-doors a"); const i = a.querySelector(".al-door-art").getBoundingClientRect(); const r = a.getBoundingClientRect(); return Math.round(r.width) + "x" + Math.round(r.height) + ", painting " + Math.round(i.width) + "x" + Math.round(i.height); })()`);
+  report[`r2-${v.name}-box-height`] = await evalJs<number>(`Math.round(document.getElementById("traditions").closest("section").getBoundingClientRect().height)`);
+}
+{
+  const txt = await evalJs<string>(`document.querySelector("main").innerText`);
+  if (/hands-on tools for going deeper/i.test(txt)) fails.push("the Study lab pill is still on the page");
+  report["r2-wash"] = await evalJs<string>(`(() => { const w = document.querySelector(".al-wash"); return w ? Math.round(w.getBoundingClientRect().height) + "px, " + (getComputedStyle(w).backgroundImage.split("radial-gradient").length - 1) + " gradients" : "none"; })()`);
+  if (report["r2-wash"] === "none") fails.push("no background wash");
+}
+
+// "About each one": opens in place (no navigation), 20 lines and a link to /traditions; Escape closes it, focus back
+for (const v of [D1440, PHONE]) {
+  await open(v, `${base}/articles?__mode=${v.phone ? "simple" : "adv"}`);
+  const btn = `document.getElementById("traditions").closest("section").querySelector("button[aria-controls]")`;
+  report[`r2-${v.name}-about-closed`] = await evalJs<string>(`(() => { const b = ${btn}; const p = document.getElementById(b.getAttribute("aria-controls")); return b.getAttribute("aria-expanded") + " " + (p.hidden ? "hidden" : "shown") + ", " + p.querySelectorAll("a[href^='/articles/tradition-']").length + " doorway links and " + p.querySelectorAll("a[href='/traditions']").length + " to /traditions in the HTML"; })()`);
+  const bb = await evalJs<{ x: number; y: number }>(`(() => { const r = ${btn}.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+  await cdp("Input.dispatchMouseEvent", { type: "mousePressed", x: bb.x, y: bb.y, button: "left", clickCount: 1 });
+  await cdp("Input.dispatchMouseEvent", { type: "mouseReleased", x: bb.x, y: bb.y, button: "left", clickCount: 1 });
+  await sleep(700);
+  const opened = await evalJs<string>(`(() => { const b = ${btn}; const p = document.getElementById(b.getAttribute("aria-controls")); return location.pathname + " " + b.getAttribute("aria-expanded") + " " + (p.hidden ? "hidden" : "shown") + " h=" + Math.round(p.getBoundingClientRect().height) + " items=" + p.querySelectorAll("li").length; })()`);
+  report[`r2-${v.name}-about-open`] = opened;
+  if (!/^\/articles true shown/.test(opened) || !/items=20/.test(opened)) fails.push(`${v.name}: About each one didn't open in place (${opened})`);
+  await evalJs(`(() => { const s = document.getElementById("traditions").closest("section"); s.scrollIntoView({ block: "start" }); ${SCROLLER}.scrollTop -= 16; })()`);
+  await sleep(500);
+  await shot(`${v.name}-traditions-open.png`, v);
+  if (v === D1440) await shot(`${v.name}-traditions-open-tall.png`, v, 1500);
+  await evalJs(`document.getElementById(${btn}.getAttribute("aria-controls")).querySelector("a").focus()`);
+  await cdp("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+  await cdp("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+  await sleep(400);
+  const closed = await evalJs<string>(`(() => { const b = ${btn}; return b.getAttribute("aria-expanded") + " " + (document.activeElement === b ? "focus on the button" : "focus elsewhere"); })()`);
+  report[`r2-${v.name}-about-escape`] = closed;
+  if (closed !== "false focus on the button") fails.push(`${v.name}: Escape didn't close About each one (${closed})`);
+  // Escape with the focus still on the button (Fable's note): open it from the keyboard, then Escape at once
+  await evalJs(`${btn}.focus()`);
+  await cdp("Input.dispatchKeyEvent", { type: "keyDown", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13, text: "\r" });
+  await cdp("Input.dispatchKeyEvent", { type: "keyUp", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
+  await sleep(400);
+  const reopened = await evalJs<string>(`${btn}.getAttribute("aria-expanded")`);
+  await cdp("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+  await cdp("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+  await sleep(400);
+  const onBtn = `${reopened} -> ${await evalJs<string>(`${btn}.getAttribute("aria-expanded")`)}`;
+  report[`r2-${v.name}-about-escape-on-button`] = onBtn;
+  if (onBtn !== "true -> false") fails.push(`${v.name}: Escape on the button didn't close the panel (${onBtn})`);
+}
+
+// "✓ Read" on the card's top line, centred with the volume and the date, at every width (Read history set)
+const readLine = `(() => { const out = []; for (const b of document.querySelectorAll("main .al-read")) { const line = b.parentElement; const r = b.getBoundingClientRect(); const v = line.querySelector(".al-meta-vol").getBoundingClientRect(); const d = line.querySelector(".al-meta-date"); const dr = d ? d.getBoundingClientRect() : v; const c = (x) => x.top + x.height / 2; out.push({ off: Math.max(Math.abs(c(r) - c(v)), Math.abs(c(r) - c(dr))), lineH: line.getBoundingClientRect().height, right: Math.round(line.getBoundingClientRect().right - r.right), clipped: line.scrollWidth > line.clientWidth + 1 }); } return out; })()`;
+for (const w of [1440, 1280, 1024, 820, 700, 390]) {
+  const v: View = w === 390 ? PHONE : { name: `w${w}`, w, h: 900, phone: false };
+  await open(v, `${base}/articles?__mode=${v.phone ? "simple" : "adv"}&__read=1`);
+  const r = await evalJs<{ off: number; lineH: number; right: number; clipped: boolean }[]>(readLine);
+  const worst = r.reduce((m, x) => Math.max(m, x.off), 0);
+  const tallest = r.reduce((m, x) => Math.max(m, x.lineH), 0);
+  report[`r2-read-${w}`] = `${r.length} Read marks; centres off by at most ${worst.toFixed(1)}px; line at most ${Math.round(tallest)}px tall; ${r.filter((x) => x.right <= 1).length} at the line's right end; ${r.filter((x) => x.clipped).length} clipped`;
+  if (!r.length) fails.push(`${w}: no Read marks with Read history set`);
+  if (worst > 1.5 || tallest > 24 || r.some((x) => x.clipped)) fails.push(`${w}: a Read mark is off its line (${report[`r2-read-${w}`]})`);
+  if (w === 1440 || w === 390) {
+    await evalJs(`(() => { const b = document.querySelectorAll("main ul[aria-label*='newest first'] .al-read")[0]; b && b.closest("li").scrollIntoView({ block: "center" }); })()`);
+    await sleep(1500);
+    await shot(`read-${v.name}.png`, v);
+  }
+}
+
+// the search synopsis: "love", hover (or focus) a result: the sentence from the article's own text, the word marked;
+// its text fetched once, only for the card pointed at
+for (const v of [D1440, PHONE]) {
+  await open(v, `${base}/articles?__mode=${v.phone ? "simple" : "adv"}`);
+  await evalJs(`document.querySelector('input[aria-label="Search articles"]').focus()`);
+  await cdp("Input.insertText", { text: "love" });
+  await sleep(900);
+  const n = await evalJs<number>(`document.querySelectorAll("main ul[aria-label*='newest first'] > li").length`);
+  report[`r2-search-${v.name}-results`] = n;
+  const fetched = () => evalJs<string[]>(`performance.getEntriesByType("resource").map((e) => e.name).filter((u) => u.includes("/articles/text/")).map((u) => u.split("/").pop())`);
+  report[`r2-search-${v.name}-texts-before-hover`] = await fetched();
+  await evalJs(`(() => { const ul = document.querySelector("main ul[aria-label*='newest first']"); ul.scrollIntoView({ block: "start" }); ${SCROLLER}.scrollTop -= 90; })()`);
+  await sleep(1200);
+  if (!v.phone) {
+    const hb2 = await evalJs<{ x: number; y: number }>(`(() => { const li = document.querySelector("main ul[aria-label*='newest first'] > li"); const r = li.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + 80 }; })()`);
+    await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: hb2.x, y: hb2.y });
+    await sleep(1400);
+  } else await sleep(1200);
+  const syn = await evalJs<{ text: string; from: string; marks: string[]; opacity: string; position: string }[]>(`[...document.querySelectorAll("main .al-syn")].map((e) => ({ text: e.innerText.replace(/\\s+/g, " ").slice(0, 260), from: e.dataset.from || "", marks: [...e.querySelectorAll("mark")].map((m) => m.textContent), opacity: getComputedStyle(e).opacity, position: getComputedStyle(e).position }))`);
+  report[`r2-search-${v.name}-synopses`] = syn.slice(0, 6);
+  report[`r2-search-${v.name}-texts-after`] = await fetched();
+  report[`r2-search-${v.name}-hover-media`] = await evalJs<string>(`matchMedia("(hover: none)").matches ? "hover: none" : "hover: hover"`);
+  if (!syn.length || !syn[0].marks.some((m) => /love/i.test(m))) fails.push(`${v.name}: the first result has no synopsis with "love" marked`);
+  if (!v.phone && (syn[0].from !== "text" || syn[0].opacity !== "1")) fails.push(`${v.name}: the hovered card's synopsis isn't the article's sentence, shown (${syn[0].from}, opacity ${syn[0].opacity})`);
+  if (!v.phone && syn.slice(1).some((x) => x.opacity !== "0")) fails.push(`${v.name}: a card not hovered shows its synopsis`);
+  await shot(`search-hover-${v.name}.png`, v);
+  if (!v.phone) {
+    // keyboard: Tab onto the second card's title shows its synopsis too
+    await evalJs(`document.querySelectorAll("main ul[aria-label*='newest first'] > li a.al-title")[1]?.focus()`);
+    await sleep(1200);
+    report["r2-search-focus"] = await evalJs<string>(`(() => { const li = document.querySelectorAll("main ul[aria-label*='newest first'] > li")[1]; const e = li && li.querySelector(".al-syn"); return e ? getComputedStyle(e).opacity + " " + (e.dataset.from || "") + ": " + e.innerText.replace(/\\s+/g, " ").slice(0, 160) : "none"; })()`);
+    if (!/^1 text/.test(String(report["r2-search-focus"]))) fails.push(`keyboard focus doesn't show the synopsis (${report["r2-search-focus"]})`);
+  }
+}
+// the pointer already resting where the first result will be, then a search (Fable's note): no pointerenter comes,
+// yet the card under it must still fetch its text and leave "Finding…"
+{
+  await open(D1440, `${base}/articles?__mode=adv`);
+  await evalJs(`(() => { const ul = document.querySelector("main ul[aria-label*='newest first']"); ul.scrollIntoView({ block: "start" }); ${SCROLLER}.scrollTop -= 90; })()`);
+  await sleep(800);
+  const p0 = await evalJs<{ x: number; y: number }>(`(() => { const r = document.querySelector("main ul[aria-label*='newest first'] > li").getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + 80 }; })()`);
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: p0.x, y: p0.y });
+  await sleep(300);
+  await evalJs(`(() => { const i = document.querySelector('input[aria-label="Search articles"]'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; set.call(i, "love"); i.dispatchEvent(new Event("input", { bubbles: true })); })()`);
+  await sleep(1800);
+  const under = await evalJs<string>(`(() => { const li = [...document.querySelectorAll("main ul[aria-label*='newest first'] > li")].find((l) => l.matches(":hover")); const e = li && li.querySelector(".al-syn"); return e ? (e.dataset.from || "none") + ": " + e.innerText.replace(/\\s+/g, " ").slice(0, 120) : "no hovered card"; })()`);
+  report["r2-search-pointer-resting"] = under;
+  if (/Finding where/.test(under)) fails.push(`the card under a resting pointer stays on "Finding…" (${under})`);
+}
+// light mode, the top
+await open(D1440, `${base}/articles?__mode=adv&__dark=0&__read=1`);
+await shot("desk1440-light-read.png", D1440);
 report.fails = fails;
 console.log(JSON.stringify(report, null, 2));
 ws.close();
