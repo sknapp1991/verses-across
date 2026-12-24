@@ -3,7 +3,8 @@ import Link from "next/link";
 import { permanentRedirect } from "next/navigation";
 import { ORIGINS, SITE_SIDE } from "@/lib/site";
 import { pageMetadata } from "@/lib/page-meta";
-import { BackLink, Fold, PageChrome } from "@/components/page-chrome";
+import { Fact, InfoHero, InfoPage, InfoSection, JumpLink, ScrollRow } from "@/components/info-page";
+import { HUE, hueVars, type HueName } from "@/lib/info-pages";
 
 export const metadata: Metadata = pageMetadata({
   title: "How the Bible came to be",
@@ -15,40 +16,63 @@ export const metadata: Metadata = pageMetadata({
 
 const a = "underline underline-offset-2 hover:text-ink";
 
-/** A timeline row: when, what. Dates before the common era are marked BCE; "c." = about. */
-const TIMELINE: [string, string][] = [
-  ["c. 1000–400 BCE", "Much of the Hebrew Bible is written, edited and gathered: the Torah, the Prophets, the Writings."],
-  ["c. 250–100 BCE", "The Septuagint: the Hebrew scriptures translated into Greek in Alexandria, with some extra books."],
-  ["c. 250 BCE–68 CE", "The Dead Sea Scrolls are copied (found from 1947 on)."],
-  ["c. 50–60 CE", "Paul writes his letters, the oldest writings in the New Testament."],
-  ["c. 65–100", "The four Gospels are written (Mark first, in the view of most scholars)."],
-  ["c. 140–144", "Marcion offers his own short canon; the church in Rome breaks with him."],
-  ["c. 180", "Irenaeus writes Against Heresies and defends exactly four Gospels."],
-  ["313", "Constantine and Licinius allow Christianity across the Roman Empire (the Edict of Milan)."],
-  ["325", "The Council of Nicaea: the Nicene Creed; Arius's teaching condemned."],
-  ["367", "Athanasius lists the 27 books of today's New Testament."],
-  ["380", "Theodosius makes Nicene Christianity the religion of the Empire."],
-  ["381", "The Council of Constantinople expands the Nicene Creed."],
-  ["382–405", "Jerome's Latin translation, later called the Vulgate."],
-  ["393, 397", "Councils at Hippo and Carthage approve a list of books, the deuterocanon included."],
-  ["431", "The Council of Ephesus condemns Nestorius; the Church of the East in Persia, self-governing since 424, does not accept it."],
-  ["451", "The Council of Chalcedon; the Oriental Orthodox churches do not accept it."],
-  ["c. 930, 1008", "The Aleppo and Leningrad Codices, the great Masoretic copies of the Hebrew Bible."],
-  ["1054", "Rome's legates and the Patriarch of Constantinople excommunicate each other: the East–West schism."],
-  ["1204", "Crusaders sack Constantinople, deepening the split."],
-  ["1415", "Jan Hus is burned at the Council of Constance."],
-  ["c. 1455", "The Gutenberg Bible, the first major book printed in Europe with movable type."],
-  ["1517", "Martin Luther's Ninety-five Theses."],
-  ["1525", "The first adult baptisms in Zurich: the Anabaptists."],
-  ["1534", "Luther's complete German Bible; England's Act of Supremacy."],
-  ["1546", "The Council of Trent confirms the Catholic canon, the deuterocanon included."],
-  ["1611", "The King James Version, with the Apocrypha between the Testaments."],
-  ["1646", "The Westminster Confession lists 66 books."],
-  ["1945, 1947", "The Nag Hammadi library and the first Dead Sea Scrolls are found."],
-  ["1965", "Rome and Constantinople lift the excommunications of 1054."],
+/** The sections, by id: each one's colour (its head, its band, its dates on the timeline). */
+type Era = "hebrew" | "septuagint" | "new-testament" | "canon" | "creeds" | "rome" | "schism" | "reformation" | "today";
+const ERA: Record<Era, HueName> = {
+  hebrew: "gold",
+  septuagint: "teal",
+  "new-testament": "rose",
+  canon: "violet",
+  creeds: "blue",
+  rome: "wine",
+  schism: "sky",
+  reformation: "orange",
+  today: "green",
+};
+/** The small round paintings of the Christian branches (public/trad-img/christianity, the tradition pages' art), where a section tells their story. */
+const BRANCH = "/trad-img/christianity";
+const ART: Partial<Record<Era, string>> = {
+  "new-testament": `${BRANCH}/root.webp`,
+  creeds: `${BRANCH}/church-of-the-east.webp`,
+  rome: `${BRANCH}/catholic.webp`,
+  schism: `${BRANCH}/eastern-orthodox.webp`,
+  reformation: `${BRANCH}/protestant.webp`,
+};
+
+/** A timeline row: when, what, and its section (for its colour). Dates before the common era are marked BCE; "c." = about. */
+const TIMELINE: [string, string, Era][] = [
+  ["c. 1000–400 BCE", "Much of the Hebrew Bible is written, edited and gathered: the Torah, the Prophets, the Writings.", "hebrew"],
+  ["c. 250–100 BCE", "The Septuagint: the Hebrew scriptures translated into Greek in Alexandria, with some extra books.", "septuagint"],
+  ["c. 250 BCE–68 CE", "The Dead Sea Scrolls are copied (found from 1947 on).", "hebrew"],
+  ["c. 50–60 CE", "Paul writes his letters, the oldest writings in the New Testament.", "new-testament"],
+  ["c. 65–100", "The four Gospels are written (Mark first, in the view of most scholars).", "new-testament"],
+  ["c. 140–144", "Marcion offers his own short canon; the church in Rome breaks with him.", "canon"],
+  ["c. 180", "Irenaeus writes Against Heresies and defends exactly four Gospels.", "canon"],
+  ["313", "Constantine and Licinius allow Christianity across the Roman Empire (the Edict of Milan).", "rome"],
+  ["325", "The Council of Nicaea: the Nicene Creed; Arius's teaching condemned.", "creeds"],
+  ["367", "Athanasius lists the 27 books of today's New Testament.", "canon"],
+  ["380", "Theodosius makes Nicene Christianity the religion of the Empire.", "rome"],
+  ["381", "The Council of Constantinople expands the Nicene Creed.", "creeds"],
+  ["382–405", "Jerome's Latin translation, later called the Vulgate.", "canon"],
+  ["393, 397", "Councils at Hippo and Carthage approve a list of books, the deuterocanon included.", "canon"],
+  ["431", "The Council of Ephesus condemns Nestorius; the Church of the East in Persia, self-governing since 424, does not accept it.", "creeds"],
+  ["451", "The Council of Chalcedon; the Oriental Orthodox churches do not accept it.", "creeds"],
+  ["c. 930, 1008", "The Aleppo and Leningrad Codices, the great Masoretic copies of the Hebrew Bible.", "hebrew"],
+  ["1054", "Rome's legates and the Patriarch of Constantinople excommunicate each other: the East–West schism.", "schism"],
+  ["1204", "Crusaders sack Constantinople, deepening the split.", "schism"],
+  ["1415", "Jan Hus is burned at the Council of Constance.", "reformation"],
+  ["c. 1455", "The Gutenberg Bible, the first major book printed in Europe with movable type.", "reformation"],
+  ["1517", "Martin Luther's Ninety-five Theses.", "reformation"],
+  ["1525", "The first adult baptisms in Zurich: the Anabaptists.", "reformation"],
+  ["1534", "Luther's complete German Bible; England's Act of Supremacy.", "reformation"],
+  ["1546", "The Council of Trent confirms the Catholic canon, the deuterocanon included.", "reformation"],
+  ["1611", "The King James Version, with the Apocrypha between the Testaments.", "reformation"],
+  ["1646", "The Westminster Confession lists 66 books.", "reformation"],
+  ["1945, 1947", "The Nag Hammadi library and the first Dead Sea Scrolls are found.", "canon"],
+  ["1965", "Rome and Constantinople lift the excommunications of 1054.", "schism"],
 ];
 
-type Section = { id: string; title: string; body: React.ReactNode };
+type Section = { id: Era; title: string; body: React.ReactNode };
 
 const SECTIONS: Section[] = [
   {
@@ -313,24 +337,92 @@ const SECTIONS: Section[] = [
   },
 ];
 
+/** The rail's name for a section: its title without the number, up to a colon (as the old "On this page" links had it). */
+const short = (title: string) => title.replace(/^\d+\.\s*/, "").split(":")[0];
+/** "1. The Hebrew Bible: scrolls before a book" -> "1" and the rest (the number goes in the head's ring, and is still read out). */
+const numbered = (title: string) => {
+  const m = /^(\d+)\.\s*/.exec(title);
+  return m ? { num: m[1], title: title.slice(m[0].length) } : { num: undefined, title };
+};
+
 /**
- * "How the Bible came to be" (ticket 030f0951, the brother's idea, Nov 12): a neutral overview of how the canon
+ * The churches branching from one root, as small round paintings on a line of time (the tradition pages' own art): a
+ * picture of the page's story beside its words, from 640px. Each painting is a mouse shortcut to its part of the page
+ * (lit on arrival); hidden from screen readers and Tab, where the rail and the sections carry the same.
+ * x and y: the centre in % of the box (16:10); d: the diameter in % of its width.
+ */
+const BRANCHES: { art: string; name: string; when: string; to: Era; x: number; y: number; d: number; hue: HueName; from?: number }[] = [
+  { art: "root", name: "The early churches", when: "", to: "new-testament", x: 12, y: 48, d: 21, hue: "rose" },
+  { art: "church-of-the-east", name: "Church of the East", when: "431", to: "creeds", x: 41, y: 14, d: 13, hue: "blue", from: 0 },
+  { art: "oriental-orthodox", name: "Oriental Orthodox", when: "451", to: "creeds", x: 43, y: 78, d: 13, hue: "blue", from: 0 },
+  { art: "eastern-orthodox", name: "Eastern Orthodox", when: "1054", to: "schism", x: 69, y: 22, d: 13, hue: "sky", from: 0 },
+  { art: "catholic", name: "Catholic", when: "1054", to: "rome", x: 67, y: 68, d: 13, hue: "wine", from: 0 },
+  { art: "protestant", name: "Protestant", when: "1517", to: "reformation", x: 89, y: 46, d: 13, hue: "orange", from: 4 },
+];
+const BOX = 16 / 10;
+function Branches() {
+  return (
+    <div aria-hidden className="ip-branches relative hidden aspect-[16/10] w-full sm:block">
+      <svg viewBox={`0 0 100 ${100 / BOX}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
+        {BRANCHES.map((b, i) => {
+          if (b.from === undefined) return null;
+          const a = BRANCHES[b.from];
+          // (a gentle curve out of the parent, then level into the branch)
+          const mx = (a.x + b.x) / 2;
+          return (
+            <path
+              key={i}
+              d={`M ${a.x} ${a.y / BOX} C ${mx} ${a.y / BOX}, ${mx} ${b.y / BOX}, ${b.x} ${b.y / BOX}`}
+              vectorEffect="non-scaling-stroke"
+              fill="none"
+              style={{ stroke: HUE[b.hue].c, strokeWidth: 2, opacity: 0.7 }}
+            />
+          );
+        })}
+      </svg>
+      {BRANCHES.map((b, i) => (
+        <JumpLink
+          key={b.art}
+          to={b.to}
+          hidden
+          className="ip-bnode group/b absolute flex flex-col items-center"
+          style={{ left: `${b.x - b.d / 2}%`, top: `${b.y - (b.d * BOX) / 2}%`, width: `${b.d}%`, animationDelay: `${i * 80}ms`, ...hueVars(b.hue) }}
+        >
+          <span className="ip-blens relative block aspect-square w-full overflow-hidden rounded-full bg-raised">
+            {/* eslint-disable-next-line @next/next/no-img-element -- our own small round painting */}
+            <img src={`${BRANCH}/${b.art}.webp`} alt="" width={192} height={192} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+          </span>
+          <span className="mt-1.5 whitespace-nowrap rounded-full bg-paper px-2 py-0.5 text-center text-xs font-medium leading-tight text-ink shadow-sm group-hover/b:text-accent">
+            {b.name}
+            {b.when && <span className="ml-1 tabular-nums text-faint">{b.when}</span>}
+          </span>
+        </JumpLink>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * "How the Bible came to be" (ticket 030f0951, my brother's idea, Nov 12): a neutral overview of how the canon
  * formed, which texts were accepted or rejected, the creeds and councils, how groups were judged heretical, and the
  * splits (451, 1054, the Reformation, Trent), with a timeline. A tile on the home page. Written with AI and
  * fact-checked (fable-reviewer); labelled on the page. Phase 4 of ROADMAP TX goes deeper (texts, sources).
+ *
+ * The facelift (my brother, hub 9a91230c; src/components/info-page.tsx): each part of the story has its colour (its
+ * head, its band, its dates on the timeline); the timeline runs in two columns on a computer and as a sideways strip of
+ * cards on a phone; four key dates as fact cards at the top lead to their parts; the churches branching from one root
+ * beside the title; the rail beside the parts on a computer. Every word as it was.
  */
 export default function BibleHistoryPage() {
   if (SITE_SIDE !== "scriptures") permanentRedirect(`${ORIGINS.scriptures}/bible-history`); // a Verses Across page
   return (
-    <main className="h-app overflow-y-auto bg-paper text-muted">
-      <PageChrome fallback="/read" />
-      <div className="mx-auto max-w-3xl space-y-8 px-4 pb-16 pt-8 leading-relaxed md:px-8">
-        <header className="space-y-3">
-          <BackLink fallback="/read" className={`text-sm ${a}`}>
-            ← Home
-          </BackLink>
-          <h1 className="font-serif text-3xl font-semibold text-ink">How the Bible came to be</h1>
-          <p>
+    <InfoPage
+      fallback="/read"
+      wash="history"
+      sections={[{ id: "timeline", label: "Timeline" }, ...SECTIONS.map((s) => ({ id: s.id, label: short(s.title) }))]}
+      hero={
+        <InfoHero kicker="Verses Across" title="How the Bible came to be" aside={<Branches />}>
+          <p className="text-ink">
             How a library of scrolls written over a thousand years became the Bible, which books were accepted, debated or left
             out, and how disagreements over books and beliefs shaped, and split, the churches.
           </p>
@@ -339,36 +431,17 @@ export default function BibleHistoryPage() {
             each side held, without taking sides. Dates are approximate where marked &ldquo;about&rdquo; or &ldquo;c.&rdquo;
             Scholars still debate many of them. Spotted a mistake? Send feedback from the home page.
           </p>
-          <nav aria-label="On this page" className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
-            <a href="#timeline" className={a}>
-              Timeline
-            </a>
-            {SECTIONS.map((s) => (
-              <a key={s.id} href={`#${s.id}`} className={a}>
-                {s.title.replace(/^\d+\.\s*/, "").split(":")[0]}
-              </a>
-            ))}
+          {/* four turning points, each a way into its part (the same dates as the timeline) */}
+          <nav aria-label="Turning points" className="ip-facts ip-facts-4 pt-1">
+            <Fact to="creeds" hue={ERA.creeds} big="325" small="Nicaea: the Nicene Creed" />
+            <Fact to="canon" hue={ERA.canon} big="367" small="Athanasius lists the 27 books" />
+            <Fact to="schism" hue={ERA.schism} big="1054" small="The East–West schism" />
+            <Fact to="reformation" hue={ERA.reformation} big="1517" small="Luther’s Ninety-five Theses" />
           </nav>
-        </header>
-
-        <Fold id="timeline" title="Timeline" small>
-          <ol className="divide-y divide-line rounded-xl border border-line bg-panel">
-            {TIMELINE.map(([when, what]) => (
-              <li key={when + what} className="grid grid-cols-[7.5rem_1fr] gap-3 px-3 py-2 text-sm sm:grid-cols-[9rem_1fr]">
-                <span className="font-medium tabular-nums text-ink">{when}</span>
-                <span>{what}</span>
-              </li>
-            ))}
-          </ol>
-        </Fold>
-
-        {SECTIONS.map((s) => (
-          <Fold key={s.id} id={s.id} title={s.title} small>
-            {s.body}
-          </Fold>
-        ))}
-
-        <footer className="border-t border-line pt-4 text-sm">
+        </InfoHero>
+      }
+      after={
+        <footer className="ip-next text-sm">
           Next on the roadmap: pages on the manuscripts themselves (the Dead Sea Scrolls, Sinaiticus, Vaticanus and more) and the
           books that didn&rsquo;t make it in. Also see{" "}
           <Link href="/differences" className={a}>
@@ -380,7 +453,43 @@ export default function BibleHistoryPage() {
           </Link>
           .
         </footer>
-      </div>
-    </main>
+      }
+    >
+      <InfoSection id="timeline" title="Timeline" hue="gold" wide>
+        {/* (two columns on a computer, a strip of cards that scrolls sideways on a phone: globals.css .ip-tl) */}
+        <ScrollRow as="ol" label="Timeline" className="ip-tl">
+          {TIMELINE.map(([when, what, era]) => (
+            <li key={when + what} style={hueVars(ERA[era])}>
+              <span aria-hidden className="ip-tl-dot" />
+              <span className="ip-tl-when">{when}</span>
+              <span className="ip-tl-what">{what}</span>
+            </li>
+          ))}
+        </ScrollRow>
+      </InfoSection>
+
+      {SECTIONS.map((s) => {
+        const t = numbered(s.title);
+        return (
+          <InfoSection key={s.id} id={s.id} title={t.title} num={t.num} hue={ERA[s.id]} art={ART[s.id]}>
+            {s.body}
+            {s.id === "today" && <Canons />}
+          </InfoSection>
+        );
+      })}
+    </InfoPage>
+  );
+}
+
+/** "One Bible, several canons" at a glance: the counts from the paragraph above as cards (a picture of it: hidden from screen readers, who just heard it). */
+function Canons() {
+  return (
+    <div aria-hidden className="ip-facts ip-facts-5 pt-2">
+      <Fact hue="gold" big="24" small="Hebrew Bible" />
+      <Fact hue="orange" big="66" small="Protestant" />
+      <Fact hue="wine" big="73" small="Catholic" />
+      <Fact hue="sky" big="73+" small="Eastern Orthodox" />
+      <Fact hue="teal" big="Widest" small="Ethiopian Orthodox" />
+    </div>
   );
 }

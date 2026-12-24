@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { FeedbackButton } from "@/components/feedback-dialog";
 import { ORIGINS, SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { pageMetadata } from "@/lib/page-meta";
-import { BackLink, Fold, PageChrome } from "@/components/page-chrome";
+import { Fact, HeroPainting, InfoHero, InfoPage, InfoSection } from "@/components/info-page";
+import type { HueName } from "@/lib/info-pages";
 import { LISTING } from "@/lib/open-groups";
 import { SocialRow } from "@/components/social-row";
 
@@ -17,27 +18,37 @@ export const metadata: Metadata = pageMetadata({
 const REPO = "https://github.com/sknapp1991/snoopwiggy";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  let hue: HueName = "gold";
+  for (const [t, h] of SECTIONS) if (t === title) hue = h;
   return (
-    <Fold id={title.toLowerCase().replace(/[^a-z]+/g, "-")} title={title} small>
+    <InfoSection id={sectionId(title)} title={title} hue={hue}>
       {children}
-    </Fold>
+    </InfoSection>
   );
 }
 
 const a = "underline underline-offset-2 hover:text-ink";
 
+/**
+ * About, terms and privacy, on both sites. The facelift (my brother, hub 9a91230c; src/components/info-page.tsx): the
+ * slim top bar with Share, a soft wash, four fact cards at the top (two lead to their parts), the parts in their
+ * colours beside the rail on a computer. Every privacy item stays in full view (searchable, nothing folded). Every
+ * word as it was.
+ */
 export default function AboutPage() {
   return (
-    <main className="h-app overflow-y-auto bg-paper text-muted">
-      <PageChrome fallback="/" />
-      <div className="mx-auto max-w-2xl space-y-10 px-4 pb-16 pt-8 leading-relaxed md:px-8">
-        <header className="space-y-3">
-          <BackLink fallback="/" className={`text-sm ${a}`}>
-            ← Back to reading
-          </BackLink>
-          <h1 className="font-serif text-3xl font-semibold text-ink">About {SITE_NAME}&trade;</h1>
+    <InfoPage
+      fallback="/"
+      wash="about"
+      sections={SECTIONS.map(([t]) => ({ id: sectionId(t), label: t }))}
+      hero={
+        <InfoHero
+          kicker="About, terms and privacy"
+          title={<>About {SITE_NAME}&trade;</>}
+          aside={<HeroPainting src="/lab-img/tools/slow-reading.webp" width={1216} height={832} hue="teal" className="hidden aspect-[16/9] lg:block" />}
+        >
           {LIB ? (
-            <p>
+            <p className="text-ink">
               Library Across lets you read the classic books (novels, poetry, drama, children&rsquo;s books, Freethought and
               Psychology) with read-aloud, word help and notes. It is the sister site of{" "}
               <a href={ORIGINS.scriptures} className={a}>
@@ -46,7 +57,7 @@ export default function AboutPage() {
               , which keeps the world&rsquo;s scriptures. It is free, and always will be: no ads, no purchases, no account.
             </p>
           ) : (
-            <p>
+            <p className="text-ink">
               Verses Across lets you read the world&rsquo;s scriptures side by side, in many languages. Its sister site{" "}
               <a href={ORIGINS.library} className={a}>
                 Library Across
@@ -54,8 +65,17 @@ export default function AboutPage() {
               keeps the classic books. It is free, and always will be: no ads, no purchases, no account.
             </p>
           )}
-        </header>
-
+          {/* the promises in four words, the last two a way to the part that says more */}
+          <div className="ip-facts ip-facts-4 pt-1">
+            <Fact hue="gold" big="Free" small="and always will be" />
+            <Fact hue="teal" big="No ads" small="no purchases, no account" />
+            <Fact to="privacy" hue="blue" big="Private" small="no cookies or tracking" />
+            <Fact to="copyright-and-license" hue="violet" big="Open" small="source, under the AGPL" />
+          </div>
+        </InfoHero>
+      }
+      after={<SocialRow />}
+    >
         <Section title="Copyright and license">
           <p>
             <strong className="text-ink">© 2026 {SITE_NAME}</strong>
@@ -135,7 +155,7 @@ export default function AboutPage() {
         </Section>
 
         <Section title="Terms of use">
-          <ul className="list-disc space-y-2 pl-5">
+          <ul className="ip-list">
             <li>You are welcome to use {SITE_NAME} for {LIB ? "reading, study, teaching" : "personal study, teaching, worship"} and sharing.</li>
             <li>
               It is provided &ldquo;as is&rdquo;, without warranty of any kind. We work hard to keep texts, verse numbers
@@ -156,7 +176,7 @@ export default function AboutPage() {
         </Section>
 
         <Section title="Privacy">
-          <ul className="list-disc space-y-2 pl-5">
+          <ul className="ip-list">
             <li>There are no accounts, ads, cookies or tracking.</li>
             <li>
               <strong className="text-ink">Private mode.</strong> Nothing is collected unless you send it (a feedback report or a
@@ -317,9 +337,16 @@ export default function AboutPage() {
             </li>
           </ul>
         </Section>
-
-        <SocialRow />
-      </div>
-    </main>
+    </InfoPage>
   );
 }
+
+/** The parts, in order, each with its colour; down here so the first "The texts and recordings" in this file is its section (scripts/test-library-fixes.mts reads the file) (the facelift, my brother, hub 9a91230c: src/components/info-page.tsx). */
+const SECTIONS: [string, HueName][] = [
+  ["Copyright and license", "gold"],
+  ["The texts and recordings", "teal"],
+  ["Terms of use", "violet"],
+  ["Privacy", "blue"],
+  ["Contact", "rose"],
+];
+const sectionId = (title: string) => title.toLowerCase().replace(/[^a-z]+/g, "-");
