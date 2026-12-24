@@ -499,7 +499,7 @@ translation) and the Assumption of Moses (Charles's), from The Apocrypha and Pse
 English, ed. R. H. Charles, vol. 2 (Oxford: Clarendon Press, 1913). Introductions, footnotes and italics are left out;
 the daggers marking corrupt words and the thick type marking emended words are not shown (the words are kept); Gray's
 second, bracketed verse numbering is left out. The print's brackets of all three kinds and its points of omission are
-kept; damaged type is read as intended.
+kept; damaged type (a broken letter) is read as intended, while a whole wrong letter is kept as printed.
 
 - archive.org scan `apocryphapseudep0002rhch_w1w3` (base: Windows' OCR of its page images, settled against
   archive.org's OCR of the same scan and of the Toronto copy of the same printing, `apocryphapseudep02charuoft`,
@@ -508,6 +508,18 @@ kept; damaged type is read as intended.
 
 An independent whole-verse sample against the page images (about 70 verses, ~1,700 words) found 1 defect (a word at a
 page's end that the vote had paired with footnote text); it and its whole class (every word at a page's edge) were fixed.
+
+## Gap list, batches 13-15: more Old Testament Pseudepigrapha from R. H. Charles (added Dec 23 2026, `scripts/import-gap-13.ts`, `-14.ts`, `-15.ts`)
+
+Published 1913, public domain in the US. From the same
+volume and scans as batch 11: the Testaments of the Twelve Patriarchs and 2 Baruch (tr. Charles), 3 Baruch (tr. Hughes)
+and the Letter of Aristeas (tr. Andrews). Introductions, footnotes, appendices and italics are left out; daggers are not
+shown (the words are kept, and chapter notes say where); the print's brackets and points of omission are kept.
+Damaged type and printer's slips are treated differently: a broken letter or stroke is read as the letter intended,
+while a whole wrong letter or mark is kept. Printer's slips kept as printed include: "spct" (Aristeas 91),
+"literature. but" (Aristeas 121) and "An in the heaven" (Testament of Levi 3:8). Parallel readings in the Testaments
+are each kept, one paragraph after another. 2 Baruch 12-14 gives the Syriac translation only (the Greek fragments set
+beside it are not given). Every page was read against the page images; each book then had a second, independent read.
 
 ## Gap list, batch 12: the Tibetan Book of the Dead, the Smaller Sukhavati Sutra and the Heart Sutra (added Dec 23 2026, `scripts/import-gap-12.ts`)
 

@@ -33,9 +33,10 @@
  * letter is kept, decided on 500 dpi crops in two scans. → data/texts/<work>/<version>/<book>/<n>.json
  */
 import { writeFileSync } from "node:fs";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { cached, resetVersion, ROOT, writeChapter, type Verse } from "./lib/world";
+import { cached, ROOT, writeChapter, type Verse } from "./lib/world";
+import { daggerNotes } from "./lib/charles-daggers";
 import { alignTokens, englishVocab, keyOf } from "./lib/ocr-merge";
 import { fill, hyphenRule, lineWords, quotes, settle, tokens, type DLine, type Witness } from "./lib/ocr-settle";
 
@@ -84,7 +85,7 @@ async function writeBook(work: string, version: string, book: string, chapters: 
     const x = chapters[c - 1]?.verses.find((y) => +y.v === v);
     if (!x || ((x.t.match(/\[/g) ?? []).length === (x.t.match(/\]/g) ?? []).length && (x.t.match(/⟨/g) ?? []).length === (x.t.match(/⟩/g) ?? []).length)) throw new Error(`${work}/${book} ${k}: listed as unbalanced brackets, but it is not`);
   }
-  for (const [i, c] of chapters.entries()) await writeChapter(work, version, book, i + 1, c.verses, c.note, c.title);
+  for (const [i, c] of daggerNotes(book, chapters).entries()) await writeChapter(work, version, book, i + 1, c.verses, c.note, c.title);
   const words = chapters.reduce((n, c) => n + c.verses.reduce((m, v) => m + v.t.split(/\s+/).length, 0), 0);
   console.log(`${work.padEnd(22)} ${version.padEnd(14)} ${book.padEnd(26)} ${String(chapters.length).padStart(3)} chapters ${String(chapters.reduce((n, c) => n + c.verses.length, 0)).padStart(5)} verses ${String(words).padStart(7)} words`);
   return words;
@@ -858,7 +859,8 @@ const ALL: Record<string, () => Promise<void>> = {
 async function main() {
   const want = process.argv.slice(2);
   for (const w of want) if (!ALL[w]) throw new Error(`unknown job ${w}`);
-  if (!want.length) await resetVersion(WORK, VERSION);
+  // (only this batch's books: later batches add books to the same version)
+  if (!want.length) for (const book of ["pss", "asm"]) await rm(path.join(ROOT, "data", "texts", WORK, VERSION, book), { recursive: true, force: true });
   for (const [name, fn] of Object.entries(ALL)) if (!want.length || want.includes(name)) await fn();
 }
 
