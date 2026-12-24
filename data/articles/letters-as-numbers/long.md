@@ -8,6 +8,8 @@ This study follows the habit through those traditions. It keeps apart what each 
 
 Read the book itself, free: [Sefer Yetzirah](/read/sepher-yetzirah/sepher-yetzirah/1) (Westcott's translation) in our library.
 
+Try it yourself: [Letters as numbers](/aleph-alpha-alif) in our Study lab counts any word, name or verse in Hebrew, Greek or Arabic, letter by letter, and shows how many other words share its number.
+
 ## Why a letter can be a number
 
 The digits we use today came from India by way of the Arab world. Before them, much of the Mediterranean wrote numbers with the letters it already had, and for a Hebrew, Greek or Arabic reader a number and a word were made of the same material.

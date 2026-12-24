@@ -14,6 +14,7 @@ import { execFileSync } from "node:child_process";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { buildGoDeeper } from "./build-go-deeper.mjs";
+import { articleSources } from "./article-sources.mjs";
 import { writePeople } from "./build-people.mjs";
 import type { ArticleSearchEntry } from "../src/lib/article-search";
 import { COVER_H, COVER_W, DESCRIPTION_MAX, shortDescription, type Article, type ArticleSummary, type Depth, type RelatedArticle, type StudyRef, type Tier, type TocEntry } from "../src/lib/articles";
@@ -310,7 +311,17 @@ async function main() {
       const built = markdown(md, cover?.src);
       // (a series article, e.g. the Pop culture Bible, names fictional people and places: no name cards for them)
       const { html, refs } = meta.series ? { html: built.html, refs: [] as StudyRef[] } : studyRefs(built.html);
-      tiers[depth] = { html, toc: built.toc, words: built.words, minutes: Math.max(1, Math.round(built.words / WPM)), study: refs } satisfies Tier;
+      // its Sources list (recs-articles-dec23 #5): the works this depth cites, in the translations it quotes
+      // (books it names that aren't on this site are already in Further study's "Books it names")
+      const { sources: cited } = articleSources(html, refs, meta.aiNote ?? "");
+      tiers[depth] = {
+        html,
+        toc: built.toc,
+        words: built.words,
+        minutes: Math.max(1, Math.round(built.words / WPM)),
+        study: refs,
+        ...(cited.length ? { sources: cited } : {}),
+      } satisfies Tier;
     }
     if (!Object.keys(tiers).length) throw new Error(`${d.name}: no depth written yet`);
     const depths = Object.fromEntries(Object.entries(tiers).map(([k, t]) => [k, { words: t!.words, minutes: t!.minutes }]));

@@ -13,7 +13,9 @@ import { byNewest, groupArticles, newestPublished, plowCell, PLOW_COLUMNS } from
 import { vineColumns, vinePath, type VineBox } from "../src/lib/plow-vine";
 import { articleCover, articlePictures, markdown } from "./build-articles.mjs";
 import { START_HERE, START_HERE_NOTE } from "../src/lib/articles-start-here";
-import type { ArticleSummary } from "../src/lib/articles";
+import { aiLine, shelfCopy, type Article, type ArticleSummary } from "../src/lib/articles";
+import { articleSources, creditOf, linkedCites, versionFor, yearOf } from "./article-sources.mjs";
+import { catalog, findBook as catalogBook, getVersion } from "../src/lib/catalog";
 let pass = 0, fail = 0;
 const check = (name: string, got: unknown, want: unknown) => {
   const g = JSON.stringify(got), w = JSON.stringify(want);
@@ -282,6 +284,84 @@ check("vine: one column runs down the side", [...vinePath(grid(3, 1))!.d.matchAl
 const v7 = vinePath(grid(7, 3))!;
 check("vine: the oldest's flower is past its right edge", v7.bud.x > 32 + 300 && v7.bud.x < 32 + 332, true);
 check("vine: columns from boxes", vineColumns(grid(7, 3)), 3);
+
+
+/* ---------- Trust (recs-articles-dec23 #5): the Sources list, the AI line under the byline, Report a mistake ---------- */
+{
+  check("aiLine: the first sentence", aiLine("Drafted with AI from the plan, then checked. Scripture is quoted from KJV."), "Drafted with AI from the plan, then checked.");
+  check("aiLine: an initial is not a sentence end", aiLine("Edited with AI by R. H. Charles's readers. More here."), "Edited with AI by R. H. Charles's readers.");
+  check("aiLine: one sentence stays whole", aiLine("Written with AI."), "Written with AI.");
+  check("aiLine: none", aiLine(undefined), "");
+  check("creditOf: a translator", creditOf({ name: "X (Pickthall)", translator: "Marmaduke Pickthall", kind: "native" }), "tr. Marmaduke Pickthall");
+  check("creditOf: written in English", creditOf({ name: "Varieties", translator: "William James (written in English)", kind: "native" }), "by William James");
+  check("creditOf: a committee uses the version's name", creditOf({ name: "King James Version", translator: "Translators commissioned by King James I", kind: "native" }), "King James Version");
+  check("creditOf: AI says so", creditOf({ name: "Hadith (AI)", translator: "AI translation (Claude, Anthropic) from the Arabic", kind: "ai" }), "AI translation (Claude, Anthropic) from the Arabic");
+  check("yearOf: a note holding the year", yearOf({ year: 1769, yearNote: "1611 translation, 1769 Oxford standard text" }), "1611 translation, 1769 Oxford standard text");
+  check("yearOf: a note without the year", yearOf({ year: 2017, yearNote: "Koren Noé Talmud, Sefaria edition" }), "2017");
+  check("versionFor: ?v= wins", versionFor("yoga-sutras", "ys", "woods")?.id, "woods");
+  check("versionFor: the AI note names Taylor", versionFor("mishnah", "pirkei-avot", undefined, "quoted from Taylor's Pirkei Avot")?.id, "taylor");
+  check("versionFor: the Qur'an in English, not the Arabic", versionFor("quran", "quran")?.id, "pickthall");
+  check("versionFor: a bare link credits the translation it opens, not the one the note names", versionFor("yoga-sutras", "ys", undefined, "Woods's and Vivekananda's Yoga Sutras", true)?.id, "johnston");
+  check("versionFor: a written reference, several named: the default among them first", versionFor("yoga-sutras", "ys", undefined, "Johnston's and Vivekananda's Yoga Sutras")?.id, "johnston");
+  check("creditOf: a retelling is not a translation", creditOf(getVersion("spence")!), "retold by Lewis Spence");
+  check("creditOf: who told the stories is kept", creditOf(getVersion("parker")!), "collected by K. Langloh Parker, as told by the Noongahburrah (Yuwaalaraay) people");
+  check("creditOf: retold and collected books never say tr.", ["ogumefu", "mclaughlin", "matthews", "spence", "parker"].filter((id) => creditOf(getVersion(id)!).startsWith("tr.")), []);
+  check("creditOf: the Ante-Nicene Fathers don't repeat the title", creditOf(getVersion("anf")!).includes("Ante-Nicene"), false);
+  check("versionFor: a work with no English version: none", versionFor("no-such-work", "x"), undefined);
+  const made = articleSources('<p>See <a href="/read/quran/quran/2#v255">2:255</a> and Genesis 1:1, John 3:16, and Mark III No 11.</p>', [], "");
+  check("articleSources: a link and written references, most cited first", made.sources.map((x) => x.work), ["bible", "quran"]);
+  check("articleSources: 'No 11' is not a book", made.sources.some((x) => x.work === "legends-jews"), false);
+  check("articleSources: nothing cited, an empty list", articleSources("<p>No scripture here.</p>").sources, []);
+  const jps = articleSources('<p><a href="/read/tanakh/gen/1">Genesis 1</a>; Exodus 20:2.</p>');
+  check("articleSources: with the JPS Tanakh quoted, Hebrew Bible references are the Tanakh's", jps.sources.map((x) => x.version), ["jps1917"]);
+
+  // every built article: each listed source is a real work, version and chapter; no empty lists are written
+  const built = JSON.parse(readFileSync("public/articles/index.json", "utf8")) as ArticleSummary[];
+  let listed = 0, empty = 0;
+  const unreal: string[] = [], missed: string[] = [];
+  for (const meta of built) {
+    const art = JSON.parse(readFileSync(`public/articles/${meta.slug}.json`, "utf8")) as Article;
+    for (const [d, t] of Object.entries(art.tiers)) {
+      if (!t) continue;
+      if (t.sources && !t.sources.length) empty++;
+      for (const x of t.sources ?? []) {
+        listed++;
+        const v = getVersion(x.version);
+        const r = /^\/read\/([^/]+)\/([^/?#]+)\/(\d+)/.exec(x.href);
+        const b = r ? catalogBook(r[1], r[2]) : undefined;
+        if (!catalog.works.some((w) => w.id === x.work) || !v || v.work !== x.work || v.language !== "en" || !x.credit || !r || r[1] !== x.work || !b || Number(r[3]) > (b.chapters ?? 0))
+          unreal.push(`${meta.slug}/${d}: ${x.work} ${x.version} ${x.href}`);
+      }
+      // every linked chapter's work is in the list (when a translation could be named)
+      for (const c of linkedCites(t.html)) {
+        if (!catalogBook(c.work, c.book) || !versionFor(c.work, c.book, c.v, art.aiNote ?? "")) continue;
+        if (!(t.sources ?? []).some((x) => x.work === c.work)) missed.push(`${meta.slug}/${d}: ${c.work}`);
+      }
+    }
+  }
+  check("Sources: every built article lists some", listed > built.length, true);
+  check("Sources: no empty list is written", empty, 0);
+  check("Sources: every listed work, version and chapter exists", unreal.slice(0, 5), []);
+  check("Sources: every linked work is listed", [...new Set(missed)].slice(0, 5), []);
+  check("Sources: Fasting lists Pickthall's Qur'an", (JSON.parse(readFileSync("public/articles/fasting.json", "utf8")) as Article).tiers.medium?.sources?.find((x) => x.work === "quran")?.credit, "tr. Marmaduke Pickthall");
+  check("aiLine: every article's note gives a line that says AI", built.filter((x) => x.aiNote && !/\bAI\b/.test(aiLine(x.aiNote))).map((x) => x.slug), []);
+
+  // the page: the AI line sits under the byline (before the text), the full note stays at the end; Sources after the
+  // text; Report a mistake opens the report form about this article (nothing is sent until the reader presses Send)
+  const reader = readFileSync("src/components/article-reader.tsx", "utf8");
+  const at = (s: string) => reader.indexOf(s);
+  check("AI line: under the byline", at("min read") > 0 && at("data-ai-line") > at("min read") && at("data-ai-line") < at("<ArticleBody"), true);
+  check("AI line: links to the full note at the end", /href="#about-this-article"/.test(reader) && at('id="about-this-article"') > at("<ArticleBody") && /\{article\.aiNote && <p>\{article\.aiNote\}<\/p>\}/.test(reader), true);
+  check("Sources: after the text", at("<ArticleSources") > at("<ArticleBody"), true);
+  check("Report a mistake: the report form, about this article", /openFeedback\(\{ topic: "text", article: \{ slug: article\.slug/.test(reader), true);
+  check("Footer: no 'public-domain' claim over a list with modern and AI translations", /public-domain translations on this site/.test(reader), false);
+  check("Bookcase fold: a plain link without JavaScript", /caseOpen \? \([\s\S]{0,120}<Bookcase[\s\S]{0,200}href="\/articles"/.test(reader), true);
+  check("Bookcase: one copy at a time, none in the server's HTML", (reader.match(/<Bookcase /g) ?? []).length === 2 && /wide === true && <Bookcase/.test(reader) && /caseOpen \? \(\s*<Bookcase/.test(reader), true);
+  const sourcesSrc = readFileSync("src/components/article-sources.tsx", "utf8");
+  check("Sources: nothing rendered for an empty list", /if \(!sources\?\.length\) return null;/.test(sourcesSrc), true);
+  const shelf = shelfCopy(built[0]);
+  check("shelfCopy: no summary, AI note or cover on the bookcase's copies", [shelf.summary, "aiNote" in shelf, "cover" in shelf, "description" in shelf], ["", false, false, false]);
+}
 
 console.log(`${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

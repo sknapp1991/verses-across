@@ -34,7 +34,27 @@ export type StudyRef = {
   read?: string;
   card?: { source: "Wikipedia" | "Wiktionary"; title: string; text: string; url: string };
 };
-export type Tier = TierInfo & { html: string; toc: TocEntry[]; study?: StudyRef[] };
+/**
+ * One work the article cites, in the translation on this site that it quotes (the "Sources" list at its end,
+ * recs-articles-dec23 #5; built by scripts/article-sources.mts from the text's own links, never typed by hand).
+ */
+export type ArticleSource = {
+  work: string;
+  /** the work's name in the catalog ("The Quran") */
+  title: string;
+  version: string;
+  /** "tr. Marmaduke Pickthall", "by William James", "AI translation (Claude, Anthropic) from the Arabic"… */
+  credit: string;
+  /** "1930", or "1611 translation, 1769 Oxford standard text" */
+  year: string;
+  /** the first chapter it cites, in our reader */
+  href: string;
+  /** the books cited, for a work of many ("Middle Discourses (Majjhima Nikāya)"), at most four, `more` past that */
+  books?: string[];
+  more?: number;
+  ai?: true;
+};
+export type Tier = TierInfo & { html: string; toc: TocEntry[]; study?: StudyRef[]; sources?: ArticleSource[] };
 export type RelatedArticle = { slug: string; title: string; volume: number; shared: string[] };
 
 export type ArticleSummary = {
@@ -70,6 +90,46 @@ export type ArticleSummary = {
    */
   cover?: { src: string; alt: string; caption?: string };
 };
+
+/**
+ * The AI note's first sentence, for the one quiet line under the byline (recs-articles-dec23 #5): "Drafted with AI from
+ * the Verses Across team's topic plan, then checked against the texts on this site." The full note stays at the end.
+ * A sentence ends at ". " before a capital, but not after an initial ("R. H. Charles").
+ */
+export function aiLine(note: string | undefined): string {
+  const t = (note ?? "").replace(/\s+/g, " ").trim();
+  if (!t) return "";
+  const re = /\.\s+(?=[A-Z])/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(t))) {
+    const before = t.slice(0, m.index);
+    if (/(?:^|[\s(])[A-Z]$/.test(before) || /\b(?:Dr|St|Mr|Mrs|Rev|tr|ed|vol|no)$/i.test(before)) continue; // an initial or an abbreviation
+    return before + ".";
+  }
+  return t;
+}
+
+/**
+ * The bookcase's copy of an article (the article page sends every published one to the browser): only what the
+ * bookcase, Up next and series progress read, so each page carries ~10 KB less (the summary, the AI note, the
+ * description and the cover stay on the article's own page).
+ */
+export function shelfCopy(a: ArticleSummary): ArticleSummary {
+  return {
+    slug: a.slug,
+    title: a.title,
+    ...(a.spine ? { spine: a.spine } : {}),
+    ...(a.subtitle ? { subtitle: a.subtitle } : {}),
+    volume: a.volume,
+    ...(a.series ? { series: a.series } : {}),
+    traditions: a.traditions,
+    themes: a.themes,
+    status: a.status,
+    date: a.date,
+    summary: "",
+    depths: a.depths,
+  };
+}
 
 /** The paintings' own size (scripts/build-articles.mts writes it on every article picture too). */
 export const COVER_W = 1216;

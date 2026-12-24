@@ -19,6 +19,8 @@ const TOPICS: { id: FeedbackTopic; label: string; hint: string }[] = [
   { id: "other", label: "Other", hint: "Tell us anything." },
 ];
 
+const ARTICLE_HINT = "What’s wrong? For example a misquote, a wrong name or date, a claim that needs a source, or something unfair to a tradition…";
+
 export function FeedbackHost() {
   const req = useFeedback();
   const privateMode = usePrivate();
@@ -34,7 +36,11 @@ export function FeedbackHost() {
 function PrivateFeedback({ req }: { req: FeedbackRequest }) {
   const [copied, setCopied] = useState(false);
   const address = "feedback@versesacross.com";
-  const subject = req.verse ? `${SITE_NAME} feedback: ${req.verse.reference}` : `${SITE_NAME} feedback`;
+  const subject = req.verse
+    ? `${SITE_NAME} feedback: ${req.verse.reference}`
+    : req.article
+      ? `${SITE_NAME}: a mistake in the article "${req.article.slug}"`
+      : `${SITE_NAME} feedback`;
   // a crash report or a prefilled message: shown to copy into the email (and put in it), since the form can't send it
   const extra = [req.message, req.error ? `Error: ${req.error}` : ""].filter(Boolean).join("\n\n");
   return (
@@ -47,7 +53,7 @@ function PrivateFeedback({ req }: { req: FeedbackRequest }) {
       </div>
       <p className="text-sm text-muted">
         Private mode is on, so this form doesn&rsquo;t send anything. Write to us from your own email instead
-        {req.verse ? <> (mention <strong className="text-ink">{req.verse.reference}</strong>)</> : null}:
+        {req.verse ? <> (mention <strong className="text-ink">{req.verse.reference}</strong>)</> : req.article ? <> (mention the article <strong className="text-ink">{req.article.title}</strong>)</> : null}:
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <span className="select-all rounded-lg border border-line bg-raised px-3 py-2 font-medium text-ink">{address}</span>
@@ -90,7 +96,8 @@ function FeedbackBody({ req }: { req: FeedbackRequest }) {
   const [website, setWebsite] = useState("");
   // Gathered once, when the form opens (what was on screen at that moment).
   const details = useMemo(() => gatherDetails(req), [req]);
-  const hint = TOPICS.find((t) => t.id === topic)!.hint;
+  // a report on an article: about its writing, not a verse's text
+  const hint = req.article && topic === "text" ? ARTICLE_HINT : TOPICS.find((t) => t.id === topic)!.hint;
 
   const payload = () => ({
     topic,
@@ -124,7 +131,9 @@ function FeedbackBody({ req }: { req: FeedbackRequest }) {
   return (
     <div className="flex max-h-[85dvh] flex-col desk:max-h-[80vh]">
       <div className="flex items-center justify-between border-b border-line py-1 pl-4 pr-1">
-        <h2 className="font-serif text-lg font-semibold">{req.verse ? `Report a problem · ${req.verse.reference}` : "Send feedback"}</h2>
+        <h2 className="font-serif text-lg font-semibold">
+          {req.verse ? `Report a problem · ${req.verse.reference}` : req.article ? `Report a mistake · ${req.article.title.split(":")[0]}` : "Send feedback"}
+        </h2>
         <button type="button" onClick={closeFeedback} aria-label="Close" className="flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-raised">
           <CloseIcon />
         </button>
@@ -192,7 +201,7 @@ function FeedbackBody({ req }: { req: FeedbackRequest }) {
             <label className="flex items-start gap-2">
               <input type="checkbox" checked={withDetails} onChange={(e) => setWithDetails(e.target.checked)} className="mt-1 h-4 w-4 accent-[var(--accent)]" />
               <span className="text-muted">
-                Include the page, {req.verse ? "the verse in each version, " : ""}your device and recent errors, so we can see what you saw
+                Include the page, {req.verse ? "the verse in each version, " : req.article ? "the article and the length you’re reading, " : ""}your device and recent errors, so we can see what you saw
               </span>
             </label>
             <details className="pl-6">

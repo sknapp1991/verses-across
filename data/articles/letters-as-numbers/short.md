@@ -8,6 +8,8 @@ The oldest name for the habit is *gematria*, probably from the Greek word for ge
 
 Read the book itself, free: [Sefer Yetzirah](/read/sepher-yetzirah/sepher-yetzirah/1) (Westcott's translation) in our library.
 
+Try it yourself: [Letters as numbers](/aleph-alpha-alif) in our Study lab counts any word, name or verse in Hebrew, Greek or Arabic, letter by letter, and shows how many other words share its number.
+
 ## Around the world
 
 ![A brass inkwell and a reed pen on a stone ledge high above a calm sea at sunset.](/article-img/letters-as-numbers/ink-and-the-sea.webp "An inkwell above the open sea, after Qur'an 18:109: the sea as ink would run dry before God's words.")

@@ -64,7 +64,7 @@ Several tales turn on a promise. In the story of Moremi, the land is raided by e
 
 In another, Oluronbi promises her first child to the spirit of the Iroko tree in return for children coming to her village, and then cannot bear to pay. She is turned into a small bird that sings of what she promised, until her husband, a wood-carver, offers the spirit a carved child in her child's place ([Oluronbi](/read/yoruba/yl/24#v9)). Stories like these weigh words heavily. What is promised to the unseen is not forgotten.
 
-### Charms, seekers and frauds
+### Charms, seekers and a deception
 
 The book also shows people consulting those thought to have secret knowledge. Orisa Oko is a poor, silent hunter who in old age lives in a cave and is sought out for advice. After his death his followers carry on a deception in his name, until it is found out ([Orisa Oko](/read/yoruba/yl/9)). The story honours the man and laughs at those who traded on his reputation. In another, a boastful hunter fights a wise elephant, changes shape again and again, and wins as a tiny fly ([Akiti the Hunter](/read/yoruba/yl/3)).
 

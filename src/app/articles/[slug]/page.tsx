@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ORIGINS, SITE_SIDE } from "@/lib/site";
 import { SITE } from "@/lib/seo-shared";
 import index from "../../../../public/articles/index.json";
-import { shortDescription, type Article, type ArticleSummary } from "@/lib/articles";
+import { shelfCopy, shortDescription, type Article, type ArticleSummary } from "@/lib/articles";
 import { FEED_PATH, FEED_TITLE } from "@/lib/article-feed";
 import { ArticleReader } from "@/components/article-reader";
 
@@ -44,7 +44,8 @@ export default async function ArticlePage({ params }: Props) {
   if (SITE_SIDE !== "scriptures") permanentRedirect(`${ORIGINS.scriptures}/articles/${slug}`);
   const article = (await import(`../../../../public/articles/${slug}.json`)).default as Article;
   // the bookcase: published articles (a preview also shows the other previews)
-  const library = ARTICLES.filter((a) => a.status === "published" || (meta.status !== "published" && a.status === "review"));
+  // (each a shelf copy: only what the bookcase, Up next and series progress read, so the page carries no summaries)
+  const library = ARTICLES.filter((a) => a.status === "published" || (meta.status !== "published" && a.status === "review")).map(shelfCopy);
   // structured data: search engines read it as an article (title, summary, date, topics)
   const ld =
     meta.status === "published"

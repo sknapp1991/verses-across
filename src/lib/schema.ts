@@ -24,6 +24,8 @@ export const versionSchema = z.object({
   year: z.number().int(),
   yearNote: z.string().optional(),
   translator: z.string().min(1),
+  /** A short credit line for article Sources when "tr. <translator>" would be wrong ("retold by Lewis Spence"). */
+  credit: z.string().min(1).optional(),
   license: z.string().min(1),
   licenseNote: z.string().optional(),
   attribution: z.string().optional(),

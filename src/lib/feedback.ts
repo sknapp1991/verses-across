@@ -8,7 +8,9 @@ import { useSyncExternalStore } from "react";
 
 export type FeedbackTopic = "text" | "audio" | "bug" | "idea" | "other";
 export type FeedbackVerse = { reference: string; texts: { abbr: string; language: string; text: string }[] };
-export type FeedbackRequest = { topic?: FeedbackTopic; verse?: FeedbackVerse; versions?: string[]; error?: string; message?: string };
+/** "Report a mistake" under an article (recs-articles-dec23 #5): which article, and the depth being read. */
+export type FeedbackArticle = { slug: string; title: string; depth: string };
+export type FeedbackRequest = { topic?: FeedbackTopic; verse?: FeedbackVerse; article?: FeedbackArticle; versions?: string[]; error?: string; message?: string };
 
 let current: FeedbackRequest | null = null;
 const subs = new Set<() => void>();
@@ -86,6 +88,7 @@ export function gatherDetails(req: FeedbackRequest) {
     title: document.title,
     ...(req.versions?.length ? { versionsOnScreen: req.versions } : {}),
     ...(req.verse ? { verse: req.verse } : {}),
+    ...(req.article ? { article: req.article } : {}),
     ...(document.querySelector('[role="region"][aria-label="Read aloud"]') ? { audioPlayerOpen: true } : {}),
     ...(req.error ? { error: req.error } : {}),
     ...(errors.length ? { recentErrors: [...errors] } : {}),

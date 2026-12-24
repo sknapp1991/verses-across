@@ -8,6 +8,8 @@ This essay follows the habit through those traditions. It keeps apart what each 
 
 Read the book itself, free: [Sefer Yetzirah](/read/sepher-yetzirah/sepher-yetzirah/1) (Westcott's translation) in our library.
 
+Try it yourself: [Letters as numbers](/aleph-alpha-alif) in our Study lab counts any word, name or verse in Hebrew, Greek or Arabic, letter by letter, and shows how many other words share its number.
+
 ## Why a letter can be a number
 
 The digits we use today came from India by way of the Arab world. Before them, much of the Mediterranean wrote numbers with the letters it already had. Greek used the first nine letters for 1 to 9, the next nine for 10 to 90 and the last nine for 100 to 900. Hebrew does the same up to 400. Arabic has the *abjad*, named for its first four letters (*alif*, *ba*, *jim*, *dal*, worth 1, 2, 3 and 4), which follows the old Semitic alphabet order and runs on to 1000.

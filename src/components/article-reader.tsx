@@ -10,7 +10,7 @@ import { RefLink } from "@/components/ref-link";
 import { AiWord, looksForeign } from "@/components/ai-word";
 import { PageChrome } from "@/components/page-chrome";
 import { ArticleTopBar } from "@/components/article-top-bar";
-import { COVER_H, COVER_W, DEPTH_LABEL, DEPTHS, SERIES, volumeName, type Article, type ArticleSummary, type Depth, type StudyRef } from "@/lib/articles";
+import { aiLine, COVER_H, COVER_W, DEPTH_LABEL, DEPTHS, SERIES, volumeName, type Article, type ArticleSummary, type Depth, type StudyRef } from "@/lib/articles";
 import type { FoundRef } from "@/lib/refs";
 import { articleStudyChanged, loadSpot, saveSpot, useArticleMarks, useArticleType, useReadArticles } from "@/lib/article-study";
 import { applyMarks, MarkTools } from "@/components/article-marks";
@@ -23,6 +23,8 @@ import { FurtherStudy, RefMention, ShareMenu, StudyGuide } from "@/components/ar
 import { Bookcase } from "@/components/article-bookcase";
 import { touch } from "@/lib/stamps";
 import { DoorwayTouch } from "@/components/doorway-touch";
+import { ArticleSources } from "@/components/article-sources";
+import { openFeedback } from "@/lib/feedback";
 
 const PREF = "va-article-depth:v1"; // localStorage: the depth a reader last chose
 const EMPTY_STUDY: StudyRef[] = [];
@@ -310,6 +312,14 @@ const PROSE =
   "space-y-4 leading-relaxed text-ink/90 [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:border-l-4 [&_blockquote]:border-line [&_blockquote]:pl-4 [&_blockquote]:italic [&_h2]:scroll-mt-[calc(var(--bar-h)+env(safe-area-inset-top)+0.75rem)] [&_h2]:pt-4 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-ink [&_h3]:scroll-mt-[calc(var(--bar-h)+env(safe-area-inset-top)+0.75rem)] [&_h3]:pt-2 [&_h3]:font-serif [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-ink [&_hr]:my-8 [&_hr]:border-line [&_li]:my-1 [&_ol]:list-decimal [&_ol]:pl-6 [&_strong]:text-ink [&_ul]:list-disc [&_ul]:pl-6 [&_h2]:clear-both [&_h3]:clear-both [&_hr]:clear-both [&_figure]:my-2 [&_figure]:overflow-hidden [&_figure]:rounded-xl [&_figure]:border [&_figure]:border-line [&_figure]:bg-panel md:[&_figure]:float-right md:[&_figure]:ml-6 md:[&_figure]:w-[46%] [&_img]:block [&_img]:h-auto [&_img]:w-full [&_figcaption]:px-3 [&_figcaption]:py-2 [&_figcaption]:text-xs [&_figcaption]:not-italic [&_figcaption]:text-muted [&_.art-table]:overflow-x-auto [&_.art-table]:rounded-xl [&_.art-table]:border [&_.art-table]:border-line [&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_th]:p-2.5 [&_th]:text-left [&_th]:align-top [&_td]:p-2.5 [&_td]:align-top [&_thead_th]:bg-panel [&_thead_th]:font-semibold [&_thead_th]:text-ink [&_tbody_tr]:border-t [&_tbody_tr]:border-line [&_tbody_th]:font-semibold [&_tbody_th]:text-ink [@media_screen]:[&.reflection-hidden_[data-reflection]]:hidden";
 
 const noSubscribe = () => () => {};
+/** The widest screens, where the bookcase stands in the left margin (the min-[1760px] classes below). */
+const WIDE = "(min-width: 1760px)";
+const wideSubscribe = (fn: () => void) => {
+  const mq = window.matchMedia(WIDE);
+  // (Safari before 14 had only addListener; 15.6 has both)
+  mq.addEventListener("change", fn);
+  return () => mq.removeEventListener("change", fn);
+};
 
 function pickDepth(article: Article): Depth {
   const have = DEPTHS.filter((d) => article.tiers[d]);
@@ -512,6 +522,12 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
   const allMarks = useArticleMarks();
   const marks = useMemo(() => Object.values(allMarks).filter((m) => m.slug === article.slug).sort((x, y) => x.at - y.at), [allMarks, article.slug]);
 
+  // The bookcase, once per page (recs-articles-dec23: the HTML carried two full copies, ~28 KB each): nothing in the
+  // server's HTML, so the article text comes first; after hydration, in the left margin on the widest screens, else
+  // in the fold at the end, filled only once the fold is opened.
+  const wide = useSyncExternalStore(wideSubscribe, () => window.matchMedia(WIDE).matches, () => null);
+  const [caseOpen, setCaseOpen] = useState(false);
+
   // the day it went out (a preview shows none: its date is a plan or a draft date; hub f61090bf)
   const date = article.status === "published" && article.date ? new Date(`${article.date}T12:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : "";
 
@@ -542,7 +558,7 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
       <div className="flex justify-center gap-8 px-4 md:px-8 min-[1760px]:pl-0">
       {library.length > 1 && (
         <aside className="sticky top-[calc(var(--bar-h)+env(safe-area-inset-top))] hidden h-[calc(var(--app-h,100dvh)-var(--bar-h)-env(safe-area-inset-top))] min-w-64 max-w-xl flex-[2] self-start overflow-y-auto overscroll-contain min-[1760px]:block print:hidden">
-          <Bookcase articles={library} current={article.slug} />
+          {wide === true && <Bookcase articles={library} current={article.slug} />}
         </aside>
       )}
       {toc && (
@@ -614,6 +630,15 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
           <p className="text-sm">
             The Verses Across team · {date && `${date} · `}{tier.minutes} min read
           </p>
+          {/* how it was made, in one quiet line (recs-articles-dec23 #5); the full note is at the end */}
+          {article.aiNote && (
+            <p className="text-sm text-faint" data-ai-line>
+              {aiLine(article.aiNote)}{" "}
+              <a href="#about-this-article" className={`${a} print:hidden`}>
+                More about how it was made
+              </a>
+            </p>
+          )}
           {have.length > 1 && (
             <div role="tablist" aria-label="Reading depth" className="inline-flex rounded-full border border-line bg-panel p-1 text-sm print:hidden">
               {have.map((d) => (
@@ -681,22 +706,48 @@ export function ArticleReader({ article, library = [] }: { article: Article; lib
 
         <FurtherStudy article={article} depth={depth} verses={verses} />
 
-        {library.length > 1 && (
-          <details className="rounded-xl border border-line bg-panel px-4 py-3 text-sm min-[1760px]:hidden print:hidden">
+        <ArticleSources sources={tier.sources} />
+
+        {library.length > 1 && wide !== true && (
+          <details
+            className="rounded-xl border border-line bg-panel px-4 py-3 text-sm min-[1760px]:hidden print:hidden"
+            onToggle={(e) => {
+              if ((e.currentTarget as HTMLDetailsElement).open) setCaseOpen(true);
+            }}
+          >
             <summary className="cursor-pointer font-medium text-ink">Bookcase: more articles</summary>
             <div className="mt-3">
-              <Bookcase articles={library} current={article.slug} />
+              {caseOpen ? (
+                <Bookcase articles={library} current={article.slug} />
+              ) : (
+                // (without JavaScript the fold opens on this, not on nothing)
+                <Link href="/articles" className={a}>
+                  All articles
+                </Link>
+              )}
             </div>
           </details>
         )}
 
-        <footer className="space-y-2 border-t border-line pt-6 text-sm">
+        <footer id="about-this-article" className="scroll-mt-20 space-y-2 border-t border-line pt-6 text-sm">
           {article.aiNote && <p>{article.aiNote}</p>}
           <p>
-            Quotations from the scriptures are from the public-domain translations on this site.{" "}
+            {tier.sources?.length ? "Quotations are from the translations on this site listed above." : "Quotations are from the translations on this site."}{" "}
             <Link href="/articles" className={a}>
               More articles
             </Link>
+          </p>
+          {/* a visible way to correct us (recs-articles-dec23 #5): the site's own report form, about this article; it
+              sends nothing until the reader writes and presses Send */}
+          <p className="print:hidden">
+            Spotted a mistake?{" "}
+            <button
+              type="button"
+              onClick={() => openFeedback({ topic: "text", article: { slug: article.slug, title: article.title, depth } })}
+              className={`${a} inline-flex min-h-11 items-center`}
+            >
+              Report a mistake in this article
+            </button>
           </p>
         </footer>
       </article>
