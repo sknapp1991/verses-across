@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ORIGINS, SITE_NAME, SITE_SIDE } from "@/lib/site";
 import index from "../../../../public/themes/index.json";
 import { ThemeToolPage } from "@/components/theme-view";
-import { nextInGroup } from "@/lib/themes-browse";
+import { nextInGroup, themeWayOn } from "@/lib/themes-browse";
 import type { ThemeSummary } from "@/lib/themes";
 import { loadThemeServer, relatedThemesServer, themeDescription, themeJsonLd, themeSeed } from "@/lib/themes-server";
 import { themeQueryTitle, themeSearchTitle } from "@/lib/theme-titles";
@@ -47,19 +47,23 @@ export default async function ThemePage({ params }: Props) {
   const same = THEMES.filter((x) => x.side === t.side);
   const i = same.indexOf(t);
   const named = (x?: ThemeSummary) => (x ? { id: x.id, name: x.name } : undefined);
-  const prev = named(same[i - 1]);
-  const next = named(same[i + 1]);
-  const nextGroup = named(nextInGroup(THEMES, t.id));
   // The passages shown at first come with the page (read at build time; the full list still loads in the browser).
   const full = await loadThemeServer(t.id);
   const ld = themeJsonLd(t);
   // Scripture themes: the H1 asks the theme's question (its name stays in the line above); "Related themes" below
   const heading = t.side !== "library" && full ? themeQueryTitle(full, 4) : t.name;
-  const related = (await relatedThemesServer(t, THEMES)).map((r) => ({ id: r.id, name: r.name }));
+  // Related themes, previous / next and the next in the group, each said once (a few extra asked for, to fill in for
+  // the ones dropped as repeats; my brother, hub d8512f88)
+  const way = themeWayOn(
+    (await relatedThemesServer(t, THEMES, 8)).map((r) => ({ id: r.id, name: r.name })),
+    named(same[i - 1]),
+    named(same[i + 1]),
+    named(nextInGroup(THEMES, t.id)),
+  );
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
-      <ThemeToolPage theme={t} heading={heading} initial={full && themeSeed(full)} related={related} prev={prev} next={next} nextGroup={nextGroup} />
+      <ThemeToolPage theme={t} heading={heading} initial={full && themeSeed(full)} {...way} />
     </>
   );
 }

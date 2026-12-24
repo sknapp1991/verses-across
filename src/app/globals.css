@@ -1995,3 +1995,82 @@ a.al-depth:hover .al-depth-min { color: var(--accent-text); }
 [data-view="cloud"] .th-pre-cloud { display: block; }
 [data-view="cloud"] .th-pre-cloud-btn { background: var(--accent-soft); color: var(--ink); font-weight: 600; }
 [data-view="cloud"] .th-pre-list-btn { background: transparent; color: var(--muted); font-weight: 400; }
+
+/* ===== Themes, round 3 (my brother, hub d8512f88: "better layout separation in cloud/list view. make headers stand out
+   more. add a little more flair. improve hover over links / line items... some color, flair, maybe tiny graphics";
+   themes-list.tsx, theme-view.tsx, theme-marks.tsx). Each group of themes wears one of the tradition tones (data-thg,
+   themes-browse.ts GROUP_TONES); each tradition on a theme page its own hue ([data-trad] --tc) and pattern
+   (.trad-landing[data-trad] --trad-pattern). Plain gradients and shadows: no color-mix, no :has (Safari 15.6). ===== */
+[data-thg="wine"] { --g: var(--t-wine); --g-soft: var(--t-wine-soft); }
+[data-thg="blue"] { --g: var(--t-blue); --g-soft: var(--t-blue-soft); }
+[data-thg="green"] { --g: var(--t-green); --g-soft: var(--t-green-soft); }
+[data-thg="orange"] { --g: var(--t-orange); --g-soft: var(--t-orange-soft); }
+[data-thg="violet"] { --g: var(--t-violet); --g-soft: var(--t-violet-soft); }
+[data-thg="ochre"] { --g: var(--t-ochre); --g-soft: var(--t-ochre-soft); }
+[data-thg="sky"] { --g: var(--t-sky); --g-soft: var(--t-sky-soft); }
+[data-thg="olive"] { --g: var(--t-olive); --g-soft: var(--t-olive-soft); }
+[data-thg="magenta"] { --g: var(--t-magenta); --g-soft: var(--t-magenta-soft); }
+[data-thg="slate"] { --g: var(--t-slate); --g-soft: var(--t-slate-soft); }
+/* the cloud: each group a soft band of its colour, a round drawing, its name, a rule and a count */
+.th-group { border-radius: 1.25rem; padding: 0.625rem 0.875rem 0.75rem; background: linear-gradient(180deg, var(--g-soft, var(--accent-soft)), transparent 7rem); box-shadow: inset 0 3px 0 var(--g, var(--accent)); }
+.th-group-head { display: flex; align-items: center; gap: 0.625rem; margin: 0; }
+.th-group-icon { flex: none; display: inline-flex; width: 2.125rem; height: 2.125rem; align-items: center; justify-content: center; border-radius: 999px; color: var(--g, var(--accent)); background: var(--paper); box-shadow: 0 0 0 2px var(--g, var(--accent)); }
+.th-group-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); }
+.th-group-rule { flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(to right, var(--g, var(--accent)), transparent); }
+.th-group-count { flex: none; border-radius: 999px; border: 1px solid var(--g, var(--accent)); padding: 0 0.6rem; font-size: 0.75rem; line-height: 1.6; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--paper); }
+.th-mark { color: var(--g, var(--accent)); }
+/* a word: its group's colour fills in behind it, with a line under it */
+.th-word { text-decoration: none; transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease; }
+.th-word:hover, .th-word:focus-visible { color: var(--ink); background: var(--g-soft, var(--accent-soft)); box-shadow: inset 0 -2px 0 var(--g, var(--accent)); }
+@media (min-width: 768px) { .th-word[data-lit] { color: var(--ink); background: var(--g-soft, var(--accent-soft)); box-shadow: inset 0 -2px 0 var(--g, var(--accent)); } }
+/* the groups' rail (cloud and list): the chosen group and the one pointed at in their own colour */
+.th-browser [data-thg] > button:hover { border-color: var(--g, var(--accent)); }
+.th-browser [data-thg] > button[aria-pressed="true"] { border-color: var(--g, var(--accent)); background: var(--g-soft, var(--accent-soft)); }
+/* the spotlight: a band of the group's colour along its top */
+#th-spotlight[data-thg] { background-color: var(--panel); background-image: linear-gradient(180deg, var(--g-soft, var(--accent-soft)), var(--panel) 9rem); box-shadow: inset 0 4px 0 var(--g, var(--accent)); }
+#th-spotlight[data-thg] > p:first-child { color: var(--ink); }
+/* the list: each group's heading on a rule of its colour; each theme a row with a bar of its colour that fills on hover */
+.th-list section[data-thg] > div:first-child { padding-bottom: 0.5rem; background: linear-gradient(to right, var(--g, var(--accent)), transparent 70%) left bottom / 100% 2px no-repeat; }
+.th-list section[data-thg] h3 .th-mark { width: 22px; height: 22px; }
+.th-row { display: block; height: 100%; border-radius: 0.875rem; padding: 0.5rem 0.75rem 0.625rem 1rem; box-shadow: inset 3px 0 0 var(--g, var(--accent)); transition: background-color 0.2s ease, box-shadow 0.2s ease; }
+.th-row:hover, .th-row:focus-visible { background: var(--g-soft, var(--accent-soft)); box-shadow: inset 5px 0 0 var(--g, var(--accent)); }
+.th-row-go { color: var(--g, var(--accent)); opacity: 0.7; transition: transform 0.2s ease, opacity 0.2s ease; }
+.th-row:hover .th-row-go, .th-row:focus-visible .th-row-go { opacity: 1; transform: translateX(3px); }
+
+/* a theme page: each section's heading on a rule, each tradition a soft band of its hue with its pattern's badge */
+.th-sec-head { padding-bottom: 0.75rem; background: linear-gradient(to right, var(--accent), var(--line) 35%, transparent) left bottom / 100% 2px no-repeat; }
+.th-swatch { display: inline-block; width: 0.625rem; height: 0.625rem; border-radius: 999px; background: var(--tc, var(--accent)); box-shadow: 0 0 0 2px var(--tc-soft, var(--accent-soft)); }
+.th-trad, .th-book { margin-bottom: 1.25rem; border-radius: 1.25rem; padding: 0.875rem 1rem 0.75rem; }
+.th-trad { background: linear-gradient(180deg, var(--tc-soft, var(--accent-soft)), transparent 8rem); box-shadow: inset 0 3px 0 var(--tc, var(--accent)); }
+.th-book { background: linear-gradient(180deg, var(--accent-soft), transparent 8rem); box-shadow: inset 0 3px 0 var(--accent); }
+.th-trad-head { color: var(--ink); }
+.th-trad-mark { position: relative; flex: none; display: inline-block; overflow: hidden; border-radius: 999px; background: var(--tc, var(--accent)); box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--tc, var(--accent)); }
+.th-trad-mark::after {
+  content: ""; position: absolute; inset: 4px; background: var(--tc-on, var(--paper)); opacity: 0.8;
+  -webkit-mask-image: var(--trad-pattern, radial-gradient(circle, #000 32%, transparent 36%)); mask-image: var(--trad-pattern, radial-gradient(circle, #000 32%, transparent 36%));
+  -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center;
+}
+/* a passage: a fine line down its left that takes the hue on hover; its reference a pill that fills in */
+.th-passage { padding-left: 0.75rem; border-left: 2px solid var(--line); transition: border-color 0.25s ease; }
+.th-passage:hover, .th-passage:focus-within { border-left-color: var(--tc, var(--accent)); }
+.th-ref { margin-left: -0.5rem; padding: 0 0.5rem; text-decoration-color: var(--tc, var(--accent)); transition: background-color 0.2s ease, color 0.2s ease; }
+.th-ref:hover, .th-ref:focus-visible { color: var(--ink); background: var(--tc-soft, var(--accent-soft)); text-decoration-thickness: 2px; }
+/* related themes: pills that fill in, the arrow nudging on */
+.th-chip { transition: background-color 0.2s ease, border-color 0.2s ease; }
+.th-chip:hover, .th-chip:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.th-chip-go { color: var(--accent); transition: transform 0.2s ease; }
+.th-chip:hover .th-chip-go, .th-chip:focus-visible .th-chip-go { transform: translateX(3px); }
+/* chosen from the rail: lit in its own hue, then a slow fade (SectionNav flash, the Study lab landing's .lab-flash) */
+.th-flash { --g: var(--tc, var(--accent)); --g-soft: var(--tc-soft, var(--accent-soft)); }
+.th-flash.lab-flash::before { transition-duration: 1.8s; }
+@media (prefers-reduced-motion: reduce) {
+  .th-word, .th-row, .th-row-go, .th-passage, .th-ref, .th-chip, .th-chip-go, .th-flash.lab-flash::before { transition: none; }
+  .th-row:hover .th-row-go, .th-row:focus-visible .th-row-go, .th-chip:hover .th-chip-go, .th-chip:focus-visible .th-chip-go { transform: none; }
+}
+/* The section rail's thread (src/components/lab/tool-shell.tsx SectionNav, every page with a rail): a computer's rail
+   may scroll itself now (no taller than the window), so the thread is a background that scrolls with the list
+   (background-attachment: local) instead of a positioned line that would stop at the rail's visible height. */
+@media (min-width: 1024px) {
+  .lab-rail { background: linear-gradient(var(--line), var(--line)) 7px 0.75rem / 1px calc(100% - 1.5rem) no-repeat local; scrollbar-width: thin; }
+}
+/* ===== end Themes, round 3 ===== */

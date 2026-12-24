@@ -23,6 +23,7 @@ import WebSocket from "ws";
 const root = process.cwd();
 const args = process.argv.slice(2);
 const serveOnly = args.includes("--serve");
+const r3Only = args.includes("--r3");
 const live = args.includes("--live");
 const outDir = args.filter((a) => !a.startsWith("--"))[0] ?? "docs/study-lab-v3-shots/after";
 const tmp = path.join(os.tmpdir(), "va-preview-themes");
@@ -36,20 +37,21 @@ const themes = index.filter((t) => (t.side ?? "scriptures") === "scriptures");
 const { loadThemeServer, relatedThemesServer, themeSeed } = await import("../src/lib/themes-server");
 const { themeQueryTitle } = await import("../src/lib/theme-titles");
 const { nextInGroup } = await import("../src/lib/themes-browse");
-const t = index.filter((x) => x.id === THEME)[0];
-const full = (await loadThemeServer(THEME))!;
-const same = index.filter((x) => x.side === t.side);
-const i = same.indexOf(t);
 const named = (x?: TS) => (x ? { id: x.id, name: x.name } : undefined);
-const themeProps = {
-  theme: t,
-  heading: themeQueryTitle(full, 4),
-  initial: themeSeed(full),
-  related: (await relatedThemesServer(t, index)).map((r) => ({ id: r.id, name: r.name })),
-  prev: named(same[i - 1]),
-  next: named(same[i + 1]),
-  nextGroup: named(nextInGroup(index, THEME)),
-};
+const { themeWayOn } = await import("../src/lib/themes-browse");
+/** The props src/app/themes/[id]/page.tsx computes for a theme. */
+async function propsOf(id: string) {
+  const t = index.filter((x) => x.id === id)[0];
+  const full = (await loadThemeServer(id))!;
+  const same = index.filter((x) => x.side === t.side);
+  const i = same.indexOf(t);
+  const way = themeWayOn((await relatedThemesServer(t, index, 8)).map((r) => ({ id: r.id, name: r.name })), named(same[i - 1]), named(same[i + 1]), named(nextInGroup(index, id)));
+  return { theme: t, heading: themeQueryTitle(full, 4), initial: themeSeed(full), ...way };
+}
+const themeProps = await propsOf(THEME);
+// round 3 (hub d8512f88 again): Love, the page my brother named
+const R3 = "love";
+const loveProps = await propsOf(R3);
 
 // 2. the server's HTML (renderToString, so the browser can hydrate it), inside a stand-in router
 const { ThemesIndex } = await import("../src/components/themes-list");
@@ -68,6 +70,7 @@ const PAGES: Record<string, { body: string; props: unknown; c: string }> = {
   "/themes": { body: renderToString(tree(ThemesIndex as ComponentType<never>, { themes }, "/themes")), props: { themes }, c: "index" },
   "/__panel": { body: renderToString(tree(Panel as ComponentType<never>, {}, "/read/bible/jhn/3")), props: {}, c: "panel" },
   [`/themes/${THEME}`]: { body: renderToString(tree(ThemeToolPage as ComponentType<never>, themeProps, `/themes/${THEME}`)), props: themeProps, c: "theme" },
+  [`/themes/${R3}`]: { body: renderToString(tree(ThemeToolPage as ComponentType<never>, loveProps, `/themes/${R3}`)), props: loveProps, c: "theme" },
 };
 
 // 3. the same trees for the browser, hydrating that HTML
@@ -119,8 +122,8 @@ const livePage = await (await fetch("https://versesacross.com/themes")).text();
 const htmlTag = /<html[^>]*>/.exec(livePage)?.[0] ?? "<html>";
 const fontClasses = (/class="([^"]*)"/.exec(htmlTag)?.[1] ?? "").split(/\s+/).filter((c) => c && c !== "dark" && c !== "light").join(" ");
 const links = ((/<head>([\s\S]*?)<\/head>/.exec(livePage)?.[1] ?? "").match(/<link[^>]+rel="stylesheet"[^>]*>/g) ?? []).join("\n");
-const page = (p: { body: string; props: unknown; c: string }, mode: "simple" | "adv", dark: boolean) => `<!doctype html><html lang="en" class="${fontClasses} antialiased"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-${links}<script>${THEME_INIT_SCRIPT}</script><script>document.documentElement.classList.toggle("dark",${dark});${mode === "simple" ? 'document.documentElement.setAttribute("data-mode","simple")' : 'document.documentElement.removeAttribute("data-mode")'}</script><style>${css}</style></head>
+const page = (p: { body: string; props: unknown; c: string }, mode: "simple" | "adv", dark: boolean, pal = "") => `<!doctype html><html lang="en" class="${fontClasses} antialiased"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+${links}<script>${pal ? `localStorage.setItem("gs:settings:v1",${JSON.stringify(JSON.stringify({ uiPalette: pal }))})` : 'localStorage.removeItem("gs:settings:v1")'}</script><script>${THEME_INIT_SCRIPT}</script><script>document.documentElement.classList.toggle("dark",${dark});${mode === "simple" ? 'document.documentElement.setAttribute("data-mode","simple")' : 'document.documentElement.removeAttribute("data-mode")'}</script><style>${css}</style></head>
 <body class="overflow-hidden"><div id="root">${p.body}</div><script>window.__C=${JSON.stringify(p.c)};window.__P=${JSON.stringify(p.props).replace(/</g, "\\u003c")}</script><script type="module" src="/__bundle.js"></script></body></html>`;
 
 // 5. serve it
@@ -130,7 +133,7 @@ const server = createServer(async (req, res) => {
   const p = PAGES[u.pathname === "/" ? "/themes" : u.pathname];
   if (p) {
     res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-    return res.end(page(p, u.searchParams.get("__mode") === "simple" ? "simple" : "adv", u.searchParams.get("__dark") !== "0"));
+    return res.end(page(p, u.searchParams.get("__mode") === "simple" ? "simple" : "adv", u.searchParams.get("__dark") !== "0", (u.searchParams.get("__pal") ?? "").replace(/[^a-z]/g, "")));
   }
   if (u.pathname === "/__bundle.js") {
     res.writeHead(200, { "content-type": "text/javascript" });
@@ -202,7 +205,14 @@ await cdp("Runtime.enable");
 type View = { name: string; w: number; h: number; phone: boolean };
 const PHONE: View = { name: "phone", w: 390, h: 844, phone: true };
 const DESK: View = { name: "desk", w: 1440, h: 900, phone: false };
+const WIDE: View = { name: "wide", w: 1680, h: 1000, phone: false };
+/** Reduced motion, emulated with the colour scheme (both go through one setEmulatedMedia). */
+let stillMotion = false;
 async function open(v: View, url: string, settle = 1800) {
+  // light or dark: with nothing saved the site follows prefers-color-scheme (theme-script.ts), so emulate it (as
+  // scripts/preview-articles.mts does); the class toggle in the page alone is undone by the theme script
+  const light = new URL(url).searchParams.get("__dark") === "0";
+  await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: light ? "light" : "dark" }, { name: "prefers-reduced-motion", value: stillMotion ? "reduce" : "no-preference" }] });
   await cdp("Emulation.setDeviceMetricsOverride", { width: v.w, height: v.h, deviceScaleFactor: 1, mobile: v.phone });
   await cdp("Emulation.setTouchEmulationEnabled", { enabled: v.phone });
   await cdp("Page.navigate", { url });
@@ -255,6 +265,253 @@ const sideways = (v: View) =>
 /** Interactive things under 44px tall (visible ones), by their text. */
 const small = () =>
   evalJs<string[]>(`[...document.querySelectorAll("main a, main button, main input")].filter((e) => e.offsetParent && e.getBoundingClientRect().height > 0 && e.getBoundingClientRect().height < 43.5 && !e.closest("header")).slice(0, 8).map((e) => (e.textContent || e.getAttribute("aria-label") || e.tagName).trim().slice(0, 30) + " " + Math.round(e.getBoundingClientRect().height))`);
+
+/**
+ * Round 3 (my brother, hub d8512f88): the Start step's jump, the rail's dot (scroll and click), the new-tab links, the
+ * way on without repeats, and the shots (docs/study-lab-v3-shots/after/themes-r3-*.png). `--r3` runs only this.
+ */
+async function round3() {
+  const r: Record<string, unknown> = {};
+  const fails: string[] = [];
+  const check = (cond: unknown, what: string) => {
+    if (!cond) fails.push(what);
+  };
+  // what's scrolled besides the page's own <main>, and where the top bar is: a jump must only scroll <main>
+  const layout = () =>
+    evalJs<{ others: string[]; barTop: number; mainTop: number; mainScroll: number; docScroll: number; sideways: number }>(`(() => {
+      const m = ${SCROLLER};
+      const others = [document.documentElement, document.body, ...document.querySelectorAll("#root, #root *")].filter((e) => e !== m && !e.matches('nav[aria-label="On this page"] ul') && (e.scrollTop > 0 || (e.scrollLeft > 0 && getComputedStyle(e).overflowX !== "auto"))).map((e) => e.tagName + "." + String(e.className).slice(0, 40) + " top " + e.scrollTop + " left " + e.scrollLeft);
+      const bar = m.querySelector("header, nav");
+      return { others, barTop: Math.round((m.firstElementChild || m).getBoundingClientRect().top), mainTop: Math.round(m.getBoundingClientRect().top), mainScroll: Math.round(m.scrollTop), docScroll: Math.round((document.scrollingElement || document.documentElement).scrollTop), sideways: m.scrollWidth - m.clientWidth };
+    })()`);
+  for (const v of [DESK, PHONE]) {
+    const mode = v.phone ? "simple" : "adv";
+    // 1. Start here, "Themes in a chapter": only <main> scrolls, nothing clipped, the box in sight and focused
+    await open(v, `${base}/themes?__mode=${mode}`);
+    const before = await layout();
+    // nothing may hang off <main>'s bottom (absolute screen-reader-only words did), or the document can scroll
+    r[`doc-overflow-${v.name}`] = await evalJs<string>(`document.documentElement.scrollHeight + "/" + document.documentElement.clientHeight`);
+    check(/^(\d+)\/\1$/.test(r[`doc-overflow-${v.name}`] as string), `${v.name}: /themes: the document itself can scroll (${r[`doc-overflow-${v.name}`]})`);
+    await evalJs(`[...document.querySelectorAll('nav[aria-label="Start here"] li')].filter((li) => /Themes in a chapter/.test(li.textContent))[0].querySelector("a, button").click()`);
+    await sleep(1400);
+    const after = await layout();
+    const box = await evalJs<{ top: number; bottom: number; focus: string; h: number }>(`(() => { const i = document.getElementById("th-find-input"); const b = i.getBoundingClientRect(); return { top: Math.round(b.top), bottom: Math.round(b.bottom), focus: document.activeElement && document.activeElement.id, h: innerHeight }; })()`);
+    r[`start-step-${v.name}`] = { before, after, box };
+    check(after.others.length === 0, `${v.name}: Start step scrolled something besides <main>: ${after.others.join("; ")}`);
+    check(after.mainTop === before.mainTop && after.docScroll === 0, `${v.name}: Start step moved the page frame (main top ${before.mainTop} -> ${after.mainTop}, document ${after.docScroll})`);
+    check(after.sideways <= 0, `${v.name}: Start step left a sideways scroll`);
+    check(box.top >= 0 && box.bottom <= box.h, `${v.name}: the chapter box is in sight (${box.top}-${box.bottom} of ${box.h})`);
+    check(box.focus === "th-find-input", `${v.name}: the chapter box has focus (${box.focus})`);
+    await shot(`themes-r3-start-step-${v.name}.png`, v);
+    // twice more (a second click on the step mustn't drift either)
+    await evalJs(`[...document.querySelectorAll('nav[aria-label="Start here"] li')].filter((li) => /Themes in a chapter/.test(li.textContent))[0].querySelector("a, button").click()`);
+    await sleep(1200);
+    const again = await layout();
+    check(again.others.length === 0 && again.mainTop === before.mainTop, `${v.name}: Start step, second click: ${again.others.join("; ")} main top ${again.mainTop}`);
+    // the other two steps, for the same
+    await open(v, `${base}/themes?__mode=${mode}`);
+    await evalJs(`document.querySelector('nav[aria-label="Start here"] a[href="#browse"]').click()`);
+    await sleep(1200);
+    const browse = await layout();
+    check(browse.others.length === 0 && browse.mainTop === before.mainTop, `${v.name}: Browse step: ${browse.others.join("; ")}`);
+  }
+
+  // 2. the cloud and the list (desk + phone), with hover
+  await open(DESK, `${base}/themes?__mode=adv`);
+  r["cloud-groups"] = await evalJs<string>(`[...document.querySelectorAll(".th-group[data-thg]")].map((g) => g.getAttribute("data-thg") + ":" + getComputedStyle(g).boxShadow.slice(0, 30)).join(" | ")`);
+  check(((r["cloud-groups"] as string).match(/\|/g) ?? []).length >= 7, "cloud: every group wears a colour");
+  check(await evalJs<boolean>(`[...document.querySelectorAll(".th-group svg")].length >= 8`), "cloud: a drawing per group");
+  await evalJs(`(() => { const n = document.querySelector('#browse'); n.scrollIntoView({ block: "start" }); })()`);
+  await shot("themes-r3-cloud-desk.png", DESK);
+  // hover a word: its group's colour fills in
+  const wordBox = await evalJs<{ x: number; y: number }>(`(() => { const a = document.querySelector('.th-group a.th-word:not([data-lit])'); a.scrollIntoView({ block: "center" }); const b = a.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })()`);
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: wordBox.x, y: wordBox.y });
+  await sleep(500);
+  r["cloud-hover"] = await evalJs<string>(`(() => { const a = document.querySelector(".th-word:hover"); return a ? a.textContent + " bg " + getComputedStyle(a).backgroundColor + " line " + getComputedStyle(a).boxShadow.slice(0, 40) : "none"; })()`);
+  check(/bg rgb/.test(r["cloud-hover"] as string) && !/rgba\(0, 0, 0, 0\)/.test(r["cloud-hover"] as string), "cloud: hover fills a word in");
+  await shot("themes-r3-hover-cloud-desk.png", DESK);
+  await evalJs(`[...document.querySelectorAll('[aria-label="Show the themes as"] button')].filter((b) => b.textContent === "List")[0].click()`);
+  await sleep(900);
+  await evalJs(`document.querySelector("#browse").scrollIntoView({ block: "start" })`);
+  await sleep(300);
+  const rowBox = await evalJs<{ x: number; y: number }>(`(() => { const a = document.querySelectorAll(".th-row")[1]; const b = a.getBoundingClientRect(); return { x: b.left + 40, y: b.top + b.height / 2 }; })()`);
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: rowBox.x, y: rowBox.y });
+  await sleep(500);
+  r["list-hover"] = await evalJs<string>(`(() => { const a = document.querySelector(".th-row:hover"); return a ? a.textContent.slice(0, 20) + " bg " + getComputedStyle(a).backgroundColor : "none"; })()`);
+  check(/bg rgb/.test(r["list-hover"] as string) && !/rgba\(0, 0, 0, 0\)/.test(r["list-hover"] as string), "list: hover fills a row in");
+  check(await evalJs<boolean>(`document.querySelectorAll(".th-list section[data-thg] h3 svg").length >= 8`), "list: a drawing by each group's heading");
+  await shot("themes-r3-list-desk.png", DESK);
+  await open(PHONE, `${base}/themes?__mode=simple`);
+  await evalJs(`document.querySelector("#browse").scrollIntoView({ block: "start" })`);
+  await shot("themes-r3-list-phone.png", PHONE);
+  await open(PHONE, `${base}/themes?__mode=simple&view=cloud`);
+  await evalJs(`document.querySelector("#browse").scrollIntoView({ block: "start" })`);
+  await shot("themes-r3-cloud-phone.png", PHONE);
+
+  // 3. a theme page (Love): colours, links, the way on
+  await open(DESK, `${base}/themes/${R3}?__mode=adv`, 2500);
+  r["love-hydration"] = await evalJs<string[]>("window.__E || ['no hydration']");
+  r["love-logs"] = logs.splice(0);
+  check((r["love-hydration"] as string[]).length === 0, "love: no hydration errors");
+  r["love-doc-overflow"] = await evalJs<string>(`document.documentElement.scrollHeight + "/" + document.documentElement.clientHeight`);
+  check(/^(\d+)\/\1$/.test(r["love-doc-overflow"] as string), `love: the document itself can scroll (${r["love-doc-overflow"]})`);
+  await shot(`themes-r3-${R3}-desk.png`, DESK);
+  r["love-trad-colours"] = await evalJs<number>(`new Set([...document.querySelectorAll("article.th-trad")].map((a) => getComputedStyle(a).boxShadow)).size`);
+  check((r["love-trad-colours"] as number) >= 6, "love: the traditions wear different hues");
+  // links to the other site open in a new tab; this site's stay
+  r["love-links"] = await evalJs<string>(`(() => { const away = [...document.querySelectorAll('main a[href^="http"]')].filter((a) => /libraryacross\.com|versesacross\.com/.test(a.href)); const bad = away.filter((a) => a.target !== "_blank" || !/noopener/.test(a.rel)); const here = [...document.querySelectorAll('main a[href^="/read/"]')]; const wrong = here.filter((a) => a.target); return away.length + " to the other site (" + bad.length + " not new-tab); " + here.length + " here (" + wrong.length + " new-tab)"; })()`);
+  check(/^[1-9]\d* to the other site \(0 not new-tab\); [1-9]\d* here \(0 new-tab\)$/.test(r["love-links"] as string), `love: new-tab links (${r["love-links"]})`);
+  // the foot: no theme named twice, no text twice
+  r["love-foot"] = await evalJs<string>(`(() => { const foot = [...document.querySelectorAll('#related-themes-nav a, nav[aria-label="More themes"] a')]; const ids = foot.map((a) => a.getAttribute("href")); const texts = foot.map((a) => a.textContent.replace(/[←→\\s]+/g, " ").trim()); return ids.join(",") + " | dup ids " + (ids.length - new Set(ids).size) + " | texts " + texts.join(" / "); })()`);
+  check(/dup ids 0 \|/.test(r["love-foot"] as string), `love: the foot names each theme once (${r["love-foot"]})`);
+  // hover a passage's reference
+  const refBox = await evalJs<{ x: number; y: number }>(`(() => { const a = document.querySelector("#tr-judaism .th-ref"); a.scrollIntoView({ block: "center" }); const b = a.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })()`);
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: refBox.x, y: refBox.y });
+  await sleep(500);
+  r["love-hover"] = await evalJs<string>(`(() => { const a = document.querySelector(".th-ref:hover"); return a ? a.textContent + " bg " + getComputedStyle(a).backgroundColor : "none"; })()`);
+  check(/bg rgb/.test(r["love-hover"] as string) && !/rgba\(0, 0, 0, 0\)/.test(r["love-hover"] as string), "love: hover fills a reference in");
+  await shot(`themes-r3-hover-${R3}-desk.png`, DESK);
+  await cdp("Input.dispatchMouseEvent", { type: "mouseMoved", x: 5, y: 5 });
+
+  // 4. the rail's dot. Scrolling down the page in steps: every tradition on screen is lit, and every one is lit at some
+  // (a wide screen too: four columns put Christianity in the first row, beside Ancient Egypt, where my brother saw it)
+  for (const vw of [WIDE, DESK]) {
+    // point; at the very bottom the last section is lit.
+    await open(vw, `${base}/themes/${R3}?__mode=adv`, 2500);
+    const STATE = `(() => {
+      const m = ${SCROLLER}; const top = m.getBoundingClientRect().top + 64; const bot = Math.min(innerHeight, m.getBoundingClientRect().bottom);
+      const rail = [...document.querySelectorAll('nav[aria-label="On this page"] a')];
+      const lit = rail.filter((a) => a.hasAttribute("data-lit")).map((a) => a.getAttribute("href").slice(1));
+      const cur = (rail.filter((a) => a.getAttribute("aria-current") === "location")[0] || { getAttribute: () => "#" }).getAttribute("href").slice(1);
+      const onScreen = rail.map((a) => a.getAttribute("href").slice(1)).filter((id) => { const e = document.getElementById(id); if (!e) return false; const b = e.getBoundingClientRect(); if (!b.height) return false; const vis = Math.min(b.bottom, bot) - Math.max(b.top, top); return vis >= Math.min(48, b.height * 0.5); });
+      return { lit, cur, onScreen, at: Math.round(m.scrollTop), end: Math.round(m.scrollHeight - m.clientHeight) };
+    })()`;
+    type St = { lit: string[]; cur: string; onScreen: string[]; at: number; end: number };
+    const everLit = new Set<string>();
+    const misses: string[] = [];
+    const all = await evalJs<string[]>(`[...document.querySelectorAll('nav[aria-label="On this page"] a')].map((a) => a.getAttribute("href").slice(1))`);
+    for (let k = 0; k < 80; k++) {
+      const st = await evalJs<St>(STATE);
+      for (const id of st.lit) everLit.add(id);
+      const unlit = st.onScreen.filter((id) => st.lit.indexOf(id) < 0);
+      if (unlit.length) misses.push(`at ${st.at}: ${unlit.join(",")} on screen but dark`);
+      if (st.lit.indexOf(st.cur) < 0) misses.push(`at ${st.at}: the current ${st.cur} isn't lit`);
+      if (st.at >= st.end) {
+        r[`rail-bottom-${vw.name}`] = st;
+        check(st.lit.indexOf(all[all.length - 1]) >= 0, `rail (${vw.name}): at the bottom the last section (${all[all.length - 1]}) is lit (${st.lit.join(",")})`);
+        break;
+      }
+      await evalJs(`${SCROLLER}.scrollTop += 220`);
+      await sleep(140);
+    }
+    r[`rail-ever-lit-${vw.name}`] = `${everLit.size} of ${all.length}`;
+    check(everLit.size === all.length, `rail (${vw.name}): every section lit at some point (missing ${all.filter((x) => !everLit.has(x)).join(",")})`);
+    check(misses.length === 0, `rail (${vw.name}): ${misses.slice(0, 4).join("; ")}`);
+    // Clicking Christianity: it stays the one lit while the page moves there and after it rests; its column lights and fades
+    await evalJs(`${SCROLLER}.scrollTop = 0`);
+    await sleep(400);
+    const samples: string[] = [];
+    await evalJs(`document.querySelector('nav[aria-label="On this page"] a[href="#tr-christianity"]').click()`);
+    for (const ms of [50, 250, 500, 900, 1400]) {
+      await sleep(ms - (samples.length ? [50, 250, 500, 900, 1400][samples.length - 1] : 0));
+      samples.push(await evalJs<string>(`(() => { const c = document.querySelector('nav[aria-label="On this page"] a[aria-current="location"]'); const art = document.getElementById("tr-christianity"); return (c ? c.getAttribute("href") : "none") + (art.hasAttribute("data-flash") ? " +flash" : ""); })()`));
+    }
+    r[`rail-click-christianity-${vw.name}`] = samples;
+    check(samples.every((x) => x.indexOf("#tr-christianity") === 0), `rail (${vw.name}): Christianity stays lit after the click (${samples.join(" ; ")})`);
+    check(samples[1].indexOf("+flash") > 0, `rail (${vw.name}): Christianity's column lights up`);
+    r[`rail-click-focus-${vw.name}`] = await evalJs<string>("document.activeElement && document.activeElement.id");
+    check(r[`rail-click-focus-${vw.name}`] === "tr-christianity", `rail (${vw.name}): focus moves to Christianity`);
+    await shot(`themes-r3-rail-christianity-${vw.name}.png`, vw);
+    await sleep(2200);
+    r[`rail-click-later-${vw.name}`] = await evalJs<string>(`(() => { const c = document.querySelector('nav[aria-label="On this page"] a[aria-current="location"]'); const art = document.getElementById("tr-christianity"); return (c ? c.getAttribute("href") : "none") + " flash " + art.hasAttribute("data-flash") + " opacity " + getComputedStyle(art, "::before").opacity; })()`);
+    check(/^#tr-christianity flash false/.test(r[`rail-click-later-${vw.name}`] as string), `rail (${vw.name}): still Christianity, the light gone (${r[`rail-click-later-${vw.name}`]})`);
+    // a nudge of the wheel while Christianity is on screen keeps it; scrolling it away moves on
+    await evalJs(`${SCROLLER}.scrollTop += 30`);
+    await sleep(300);
+    r[`rail-nudge-${vw.name}`] = await evalJs<string>(`document.querySelector('nav[aria-label="On this page"] a[aria-current="location"]').getAttribute("href")`);
+    check(r[`rail-nudge-${vw.name}`] === "#tr-christianity", `rail (${vw.name}): a small scroll keeps Christianity (${r[`rail-nudge-${vw.name}`]})`);
+  }
+  // the last tradition and the Library, clicked: each the one lit
+  for (const id of ["tr-zoroastrianism", "th-l-sec", "related-themes-nav"]) {
+    await evalJs(`document.querySelector('nav[aria-label="On this page"] a[href="#${id}"]').click()`);
+    await sleep(1300);
+    const c = await evalJs<string>(`document.querySelector('nav[aria-label="On this page"] a[aria-current="location"]').getAttribute("href")`);
+    check(c === `#${id}`, `rail: clicking ${id} keeps it lit (${c})`);
+  }
+  r["rail-frame"] = await layout();
+  check((r["rail-frame"] as { others: string[] }).others.length === 0, `rail: a jump scrolled something besides <main>`);
+  // the rail (taller than the window) keeps the lit item in sight by scrolling itself, at the bottom of the page too
+  await evalJs(`${SCROLLER}.scrollTop = ${SCROLLER}.scrollHeight`);
+  await sleep(700);
+  r["rail-in-sight"] = await evalJs<string>(`(() => { const ul = document.querySelector('nav[aria-label="On this page"] ul'); const a = ul.querySelector('a[aria-current="location"]'); const u = ul.getBoundingClientRect(); const b = a.getBoundingClientRect(); return a.getAttribute("href") + " in sight " + (b.top >= u.top - 1 && b.bottom <= u.bottom + 1 && b.bottom <= innerHeight) + " rail " + Math.round(ul.scrollTop) + "/" + (ul.scrollHeight - ul.clientHeight); })()`);
+  check(/in sight true/.test(r["rail-in-sight"] as string), `rail: the lit item is in sight (${r["rail-in-sight"]})`);
+  // reduced motion: the jump and the light are still (no fade)
+  stillMotion = true;
+  await open(DESK, `${base}/themes/${R3}?__mode=adv`, 2500);
+  await evalJs(`document.querySelector('nav[aria-label="On this page"] a[href="#tr-islam"]').click()`);
+  await sleep(100);
+  r["rail-reduced"] = await evalJs<string>(`(() => { const art = document.getElementById("tr-islam"); return document.querySelector('nav[aria-label="On this page"] a[aria-current="location"]').getAttribute("href") + " transition " + getComputedStyle(art, "::before").transitionDuration; })()`);
+  check(/^#tr-islam transition 0s/.test(r["rail-reduced"] as string), `rail: reduced motion, no fade (${r["rail-reduced"]})`);
+  stillMotion = false;
+
+  // 4b. light mode, for real (the page's background must be light): the cloud, the list, Love
+  const bg = () => evalJs<string>(`getComputedStyle(${SCROLLER}).backgroundColor`);
+  const isLight = (c: string) => { const m = /(\d+), (\d+), (\d+)/.exec(c); return !!m && (Number(m[1]) + Number(m[2]) + Number(m[3])) / 3 > 180; };
+  await open(DESK, `${base}/themes?__mode=adv&__dark=0`);
+  r["light-bg"] = await bg();
+  check(isLight(r["light-bg"] as string), `light: the page is light (${r["light-bg"]})`);
+  await evalJs(`document.querySelector("#browse").scrollIntoView({ block: "start" })`);
+  await shot("themes-r3-cloud-light.png", DESK);
+  await evalJs(`[...document.querySelectorAll('[aria-label="Show the themes as"] button')].filter((b) => b.textContent === "List")[0].click()`);
+  await sleep(900);
+  await evalJs(`document.querySelector("#browse").scrollIntoView({ block: "start" })`);
+  await shot("themes-r3-list-light.png", DESK);
+  await open(DESK, `${base}/themes/${R3}?__mode=adv&__dark=0`, 2500);
+  r["light-love-bg"] = await bg();
+  check(isLight(r["light-love-bg"] as string), `light: Love is light (${r["light-love-bg"]})`);
+  await evalJs(`${SCROLLER}.scrollTop = 380`);
+  await shot(`themes-r3-${R3}-light.png`, DESK);
+  await evalJs(`${SCROLLER}.scrollTop = 1500`);
+  await shot(`themes-r3-${R3}-light-2.png`, DESK);
+
+  // 4c. the Classic palette (no tradition tones of its own: every colour falls back to the accent), light and dark
+  for (const dark of ["0", "1"]) {
+    await open(DESK, `${base}/themes?__mode=adv&__dark=${dark}&__pal=classic`);
+    const pal = await evalJs<string>(`document.documentElement.getAttribute("data-palette") + " " + getComputedStyle(document.documentElement).getPropertyValue("--t-wine").trim()`);
+    await evalJs(`[...document.querySelectorAll('nav[aria-label="Groups of themes"] button')].filter((b) => b.textContent.indexOf("Love and mercy") === 0)[0].click()`);
+    await sleep(700);
+    r[`classic-${dark}`] = await evalJs<string>(`(() => { const on = document.querySelector('nav[aria-label="Groups of themes"] button[aria-pressed="true"]'); const sp = document.getElementById("th-spotlight"); const g = document.querySelector(".th-group"); return "palette " + ${JSON.stringify("")} + " | chosen bg " + getComputedStyle(on).backgroundColor + " | spotlight bg " + getComputedStyle(sp).backgroundColor + " | band " + getComputedStyle(g).backgroundImage.slice(0, 60); })()`);
+    r[`classic-${dark}`] = pal + " | " + r[`classic-${dark}`];
+    check(!/chosen bg rgba\(0, 0, 0, 0\)/.test(r[`classic-${dark}`] as string) && !/spotlight bg rgba\(0, 0, 0, 0\)/.test(r[`classic-${dark}`] as string), `classic: the chosen group and the spotlight keep a fill (${r[`classic-${dark}`]})`);
+    await shot(`themes-r3-cloud-classic-${dark === "0" ? "light" : "dark"}.png`, DESK);
+    await open(DESK, `${base}/themes/${R3}?__mode=adv&__dark=${dark}&__pal=classic`, 2500);
+    await evalJs(`${SCROLLER}.scrollTop = 380`);
+    await shot(`themes-r3-${R3}-classic-${dark === "0" ? "light" : "dark"}.png`, DESK);
+  }
+
+  // 5. phone: the theme page (chips), a chip chosen
+  await open(PHONE, `${base}/themes/${R3}?__mode=simple`, 2500);
+  r["love-phone-hydration"] = await evalJs<string[]>("window.__E || ['no hydration']");
+  r["love-phone-sideways"] = await sideways(PHONE);
+  r["love-phone-small"] = await small();
+  await shot(`themes-r3-${R3}-phone.png`, PHONE);
+  await evalJs(`document.querySelector('nav[aria-label="On this page"] a[href="#tr-christianity"]').click()`);
+  await sleep(1300);
+  r["love-phone-chip"] = await evalJs<string>(`document.querySelector('nav[aria-label="On this page"] a[aria-current="location"]').getAttribute("href") + " focus " + (document.activeElement && document.activeElement.id)`);
+  check(/^#tr-christianity focus tr-christianity/.test(r["love-phone-chip"] as string), `phone: the Christianity chip (${r["love-phone-chip"]})`);
+  await shot(`themes-r3-${R3}-phone-christianity.png`, PHONE);
+  r["fails"] = fails;
+  console.log(JSON.stringify(r, null, 2));
+  console.log(fails.length ? `ROUND 3: ${fails.length} FAILED\n - ${fails.join("\n - ")}` : "ROUND 3: all checks pass");
+  return fails.length;
+}
+if (r3Only) {
+  const bad = await round3();
+  ws.close();
+  edge.kill();
+  server.close();
+  process.exit(bad ? 1 : 0);
+}
 
 for (const v of [PHONE, DESK]) {
   const mode = v.phone ? "simple" : "adv";
@@ -362,7 +619,8 @@ await shot("themes-light-desk.png", DESK);
 await open(DESK, `${base}/themes/${THEME}?__mode=adv&__dark=0`);
 await shot(`themes-${THEME}-light-desk.png`, DESK);
 console.log(JSON.stringify(report, null, 2));
+const r3bad = await round3();
 ws.close();
 edge.kill();
 server.close();
-process.exit(0);
+process.exit(r3bad ? 1 : 0);

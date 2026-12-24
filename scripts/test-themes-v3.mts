@@ -20,7 +20,8 @@ import { ThemeToolPage } from "../src/components/theme-view";
 import { loadThemeRefsStrict, type ThemeSummary } from "../src/lib/themes";
 import { loadThemeServer, relatedThemesServer, themeSeed } from "../src/lib/themes-server";
 import { themeQueryTitle } from "../src/lib/theme-titles";
-import { cloudSizes, findChapter, groupSlug, nextInGroup, readThemesView, themeCounts, themeGroups, writeThemesView } from "../src/lib/themes-browse";
+import { GROUP_TONES, cloudSizes, findChapter, groupSlug, groupTone, nextInGroup, readThemesView, themeCounts, themeGroups, themeWayOn, writeThemesView } from "../src/lib/themes-browse";
+import { hasGroupMark } from "../src/components/theme-marks";
 import { readListParams, writeListParams } from "../src/lib/lab-list";
 import { sitemapParts } from "../src/lib/sitemap-parts";
 
@@ -117,7 +118,7 @@ ok(html.includes("one-line description was written with AI") && html.includes("D
 ok(html.includes('href="/coming-soon"'), "index: the 'coming' link");
 ok(html.includes('id="scriptures"'), "index: the old #scriptures anchor");
 // both views, CSS picking by width, so a phone's first paint is already the list
-ok(html.includes('class="th-pre-list"') && html.includes('class="th-pre-cloud"'), "index: the server renders the list and the cloud");
+ok(html.includes('class="th-list th-pre-list"') && html.includes('class="th-pre-cloud"'), "index: the server renders the list and the cloud");
 ok(html.includes("Search the themes") && html.includes('id="th-spotlight"'), "index: both views are whole");
 ok(!/aria-pressed="(true|false)"[^>]*>(Cloud|List)</.test(html) && html.includes("th-pre-cloud-btn") && html.includes("th-pre-list-btn"), "index: the toggle's pressed look is CSS's until the browser picks");
 ok(/<div><script>\(function\(\)\{var v=/.test(html) || /<script>\(function\(\)\{var v=new URLSearchParams/.test(html), "index: ?view= is read before the first paint");
@@ -192,7 +193,7 @@ for (const id of ["forgiveness", "sacrifice"]) {
   ok(page.includes('href="/themes"') && page.includes(">All themes<"), `${id}: the bar's All themes`);
   ok(page.includes('alt="A great banyan'), `${id}: the painting is described`);
   // a phone shows the first passage of each tradition, a computer three; the rest are in the HTML, folded
-  const phoneFolded = (page.match(/class="space-y-0.5 hidden md:block"/g) ?? []).length;
+  const phoneFolded = (page.match(/class="th-passage space-y-0.5 hidden md:block"/g) ?? []).length;
   eq(phoneFolded, seed.traditions.reduce((k, tr) => k + Math.max(0, Math.min(3, tr.passages.length) - 1), 0), `${id}: passages 2-3 folded on a phone`);
   // a phone shows six traditions, then "Show all N traditions"; three Library books, then "N more books"
   const trFolded = [...page.matchAll(/<article id="tr-[^"]+"[^>]*class="([^"]*)"/g)].filter((m) => m[1].includes("hidden md:block")).length;
@@ -201,7 +202,7 @@ for (const id of ["forgiveness", "sacrifice"]) {
   const bkFolded = [...page.matchAll(/<article id="bk-[^"]+"[^>]*class="([^"]*)"/g)].filter((m) => m[1].includes("hidden md:block")).length;
   eq(bkFolded, Math.max(0, seed.books.length - 3), `${id}: books after the third folded on a phone`);
   ok(seed.books.length <= 3 || page.includes(`${seed.books.length - 3} more books`), `${id}: "N more books" button`);
-  const allFolded = (page.match(/class="space-y-0.5 hidden"/g) ?? []).length;
+  const allFolded = (page.match(/class="th-passage space-y-0.5 hidden"/g) ?? []).length;
   eq(allFolded, seed.traditions.filter((tr) => tr.passages.length > 3).length, `${id}: the 4th folded on a computer too (still in the HTML)`);
 }
 
@@ -256,8 +257,95 @@ for (const side of ["scriptures", "library"] as const) {
   eq(mine.filter((t) => !sm.some((e) => e.url.endsWith(`/themes/${t.id}`))).map((t) => t.id), [], `sitemap (${side}) lists every theme`);
 }
 
+/* ---- round 3 (my brother, hub d8512f88 again) ---- */
+{
+  // colour and a drawing per group, on both sites; neighbours in the list never share a colour
+  for (const list of [scr, lib]) {
+    const gs = themeGroups(list);
+    for (const g of gs) {
+      ok(!!GROUP_TONES[g.id], `group ${g.label}: a colour of its own`);
+      ok(hasGroupMark(g.id), `group ${g.label}: a drawing of its own`);
+    }
+    const tones = gs.map((g, i) => groupTone(g.label, i));
+    ok(tones.every((t, i) => i === 0 || t !== tones[i - 1]), `groups (${list[0].side}): neighbours differ in colour`);
+    eq(new Set(tones).size, tones.length, `groups (${list[0].side}): every group's colour is its own`);
+  }
+  ok(/^(wine|blue|green|orange|violet|ochre|sky|olive|magenta|slate)$/.test(groupTone("Something new", 3)), "a new group still gets a tone");
+  const css = readFileSync("src/app/globals.css", "utf8");
+  const block = css.slice(css.indexOf("/* ===== Themes, round 3"), css.indexOf("/* ===== end Themes, round 3 ===== */"));
+  ok(block.length > 500, "CSS: the Themes round 3 block");
+  for (const t of ["wine", "blue", "green", "orange", "violet", "ochre", "sky", "olive", "magenta", "slate"]) ok(block.includes(`[data-thg="${t}"] { --g: var(--t-${t}); --g-soft: var(--t-${t}-soft); }`), `CSS: tone ${t}`);
+  ok(/prefers-reduced-motion: reduce\)[\s\S]*\.th-flash\.lab-flash::before \{ transition: none; \}/.test(block), "CSS: reduced motion, no fades or nudges");
+  ok(!/color-mix|:has\(/.test(block.replace(/\/\*[\s\S]*?\*\//g, "")), "CSS: no color-mix, no :has (outside comments)");
+  // the cloud and the list in the server HTML: each group's colour and drawing
+  for (const g of groups) ok(new RegExp(`<section data-thg="${GROUP_TONES[g.id]}" class="th-group"`).test(html), `index: ${g.label} in its colour`);
+  ok((html.match(/class="th-group-icon"/g) ?? []).length === groups.length, "index: a round drawing by each group's name");
+  ok(html.includes('class="th-list th-pre-list"') && /class="th-row group/.test(html), "index: the list's rows");
+  ok(/<div class="relative space-y-14">/.test(html), "index: the content is positioned (the Start step's jump can't scroll the document)");
+
+  // the way on: each theme once
+  const n1 = { id: "a", name: "A" }, n2 = { id: "b", name: "B" }, n3 = { id: "c", name: "C" };
+  const rel = [n1, n2, n3, { id: "d", name: "D" }, { id: "e", name: "E" }, { id: "f", name: "F" }, { id: "g", name: "G" }];
+  const w = themeWayOn(rel, n1, n2, n2);
+  eq(w.next, undefined, "way on: next is dropped when it is the next in the group");
+  eq(w.prev, n1, "way on: previous kept");
+  eq(w.related.map((x) => x.id), ["c", "d", "e", "f", "g"], "way on: related leaves out previous and next, keeps five");
+  eq(themeWayOn([n1, { id: "x", name: "a" }], undefined, undefined, undefined).related.map((x) => x.id), ["a"], "way on: the same name twice, once");
+  eq(themeWayOn([], n2, n3, n2).prev, undefined, "way on: previous dropped when it is the next in the group");
+  for (const t of ALL) {
+    const same = ALL.filter((x) => x.side === t.side);
+    const i = same.indexOf(t);
+    const named = (x?: ThemeSummary) => (x ? { id: x.id, name: x.name } : undefined);
+    const way = themeWayOn((await relatedThemesServer(t, ALL, 8)).map((r) => ({ id: r.id, name: r.name })), named(same[i - 1]), named(same[i + 1]), named(nextInGroup(ALL, t.id)));
+    const ids = [...way.related, way.prev, way.next, way.nextGroup].filter((x): x is { id: string; name: string } => !!x).map((x) => x.id);
+    if (new Set(ids).size !== ids.length || ids.indexOf(t.id) >= 0) ok(false, `${t.id}: the foot names a theme twice (${ids.join(",")})`);
+    n++;
+    if (way.related.length < Math.min(5, same.length - 1 - ids.length + way.related.length)) ok(false, `${t.id}: related came up short`);
+  }
+
+  // Love (the page my brother named): colours, new-tab links, the foot
+  const love = scr.filter((t) => t.id === "love")[0];
+  const full = (await loadThemeServer("love"))!;
+  const seed = themeSeed(full);
+  const same = scr;
+  const i = same.indexOf(love);
+  const named = (x?: ThemeSummary) => (x ? { id: x.id, name: x.name } : undefined);
+  const way = themeWayOn((await relatedThemesServer(love, ALL, 8)).map((r) => ({ id: r.id, name: r.name })), named(same[i - 1]), named(same[i + 1]), named(nextInGroup(ALL, "love")));
+  const page = decode(render(ThemeToolPage, { theme: love, heading: themeQueryTitle(full, 4), initial: seed, ...way }, "/themes/love"));
+  for (const tr of seed.traditions) {
+    ok(new RegExp(`<article id="tr-${tr.id}" data-trad="${tr.id}"[^>]*class="trad-landing th-trad th-flash`).test(page), `love: ${tr.id} wears its hue and pattern`);
+    ok(new RegExp(`<li class="shrink-0" data-trad="${tr.id}"><a href="#tr-${tr.id}"`).test(page), `love: ${tr.id}'s rail dot in its hue`);
+  }
+  // every link's attributes, its address first (React writes them in either order)
+  const anchors = (h: string) => [...h.matchAll(/<a ([^>]*)>/g)].map((m) => [/href="([^"]*)"/.exec(m[1])?.[1] ?? "", m[1]] as const);
+  const away = anchors(page).filter((m) => /^https:\/\/(libraryacross|versesacross)\.com/.test(m[0]));
+  ok(away.length >= 3, `love: the Library's books link to Library Across (${away.length})`);
+  for (const m of away) ok(/target="_blank"/.test(m[1]) && /rel="noopener"/.test(m[1]), `love: ${m[1]} opens in a new tab`);
+  ok(page.includes("(opens in a new tab)"), "love: the new tab is said to screen readers");
+  const here = anchors(page).filter((m) => m[0].indexOf("/read/") === 0);
+  ok(here.length > 10 && here.every((m) => !/target=/.test(m[1])), `love: (${here.length}, ${here.filter((m) => /target=/.test(m[1])).length} new-tab) this site's passages open in the same tab`);
+  const foot = page.slice(page.indexOf('id="related-themes-nav"'));
+  const footIds = [...foot.matchAll(/href="\/themes\/([a-z0-9-]+)"/g)].map((m) => m[1]);
+  eq(footIds.length, new Set(footIds).size, `love: the foot names each theme once (${footIds.join(",")})`);
+  ok(!/Next theme in[\s\S]*Next theme in/.test(foot), "love: one 'Next theme' button");
+  ok(/<div class="relative space-y-14">/.test(page), "love: the content is positioned (jumps can't scroll the document)");
+  // a Library theme: whichever site this is (the test runs as Verses Across), links to the other open in a new tab and
+  // this site's stay (on Library Across the scriptures' echoes are the ones that leave)
+  const ls = lib.filter((t) => t.id === "revenge")[0] ?? lib[0];
+  const lfull = (await loadThemeServer(ls.id))!;
+  const lpage = decode(render(ThemeToolPage, { theme: ls, heading: ls.name, initial: themeSeed(lfull), related: [] }, `/themes/${ls.id}`));
+  const lAway = anchors(lpage).filter((m) => /^https:\/\/(libraryacross|versesacross)\.com/.test(m[0]));
+  ok(lAway.length > 0, `library ${ls.id}: links to the other site`);
+  for (const m of lAway) ok(/target="_blank"/.test(m[1]) && /rel="noopener"/.test(m[1]), `library ${ls.id}: ${m[1]} opens in a new tab`);
+  ok(anchors(lpage).filter((m) => m[0].indexOf("/read/") === 0).every((m) => !/target=/.test(m[1])), `library ${ls.id}: this site's open in the same tab`);
+  // the rail: the shared one, with the new options off unless asked
+  const shell = readFileSync("src/components/lab/tool-shell.tsx", "utf8");
+  ok(/spy: mode = "one", flash = false/.test(shell), "tool-shell: the rail's new lighting and flash are opt-in");
+  ok(!/IntersectionObserver\(/.test(shell), "tool-shell: the rail measures (no observer's narrow band)");
+}
+
 /* ---- Safari 15.6 and the color-mix rule, in this round's files ---- */
-for (const f of ["src/components/themes-list.tsx", "src/components/theme-view.tsx", "src/lib/themes-browse.ts", "src/app/themes/page.tsx", "src/app/themes/[id]/page.tsx"]) {
+for (const f of ["src/components/themes-list.tsx", "src/components/theme-view.tsx", "src/components/theme-marks.tsx", "src/components/lab/tool-shell.tsx", "src/components/lab/item-browser.tsx", "src/lib/themes-browse.ts", "src/app/themes/page.tsx", "src/app/themes/[id]/page.tsx"]) {
   const src = readFileSync(f, "utf8");
   ok(!/\.at\(|structuredClone|findLast|:has\(|\(\?<[=!]/.test(src), `${f}: no Array.at / structuredClone / findLast / :has / lookbehind`);
   ok(!/\b(?:bg|text|border|ring|decoration|from|to|via|fill|stroke|outline|divide|shadow)-[a-z-]+(?:-\d+)?\/\d+\b/.test(src), `${f}: no Tailwind /NN colour opacity (color-mix)`);

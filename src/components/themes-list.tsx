@@ -25,11 +25,12 @@ import { readHref, DEFAULT_VERSIONS } from "@/lib/catalog";
 import { sideOfWork, useSide, type Side } from "@/lib/side";
 import { chapterThemes } from "@/lib/theme-titles";
 import { loadThemeRefsStrict, type ThemeSummary } from "@/lib/themes";
-import { THEMES_PAINTING, cloudSizes, findChapter, groupSlug, readThemesView, themeCounts, themeGroups, writeThemesView, type ThemesView } from "@/lib/themes-browse";
+import { THEMES_PAINTING, cloudSizes, findChapter, groupSlug, groupTone, readThemesView, themeCounts, themeGroups, writeThemesView, type ThemesView } from "@/lib/themes-browse";
 import { ItemBrowser } from "./lab/item-browser";
 import { FlowSection, ToolShell, type StartStep } from "./lab/tool-shell";
 import { ThemesTopBar } from "./themes-top-bar";
 import { RAIL_ITEM, railItemState } from "./landing-bits";
+import { GroupMark } from "./theme-marks";
 
 
 const smooth = (): ScrollBehavior => (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
@@ -91,6 +92,10 @@ export function ThemesIndex({ themes }: { themes: ThemeSummary[] }) {
       }
       steps={steps}
     >
+      {/* (relative: the screen-reader-only words below, position: absolute, stay inside the page's scrolling <main>.
+          Without it they hang off the bottom of the window, the document itself can scroll, and "Themes in a chapter"
+          scrolled it, shifting the whole page up under the top bar: my brother's "glitch in site layout/clipping") */}
+      <div className="relative space-y-14">
       <FlowSection
         id="browse"
         kicker="Browse"
@@ -109,6 +114,7 @@ export function ThemesIndex({ themes }: { themes: ThemeSummary[] }) {
         <ChapterFinder themes={themes} />
       </FlowSection>
       )}
+      </div>
     </ToolShell>
   );
 }
@@ -123,6 +129,12 @@ const VIEW_SCRIPT = `(function(){var v=new URLSearchParams(location.search).get(
 export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
   const lib = isLibrary(themes);
   const groups = useMemo(() => themeGroups(themes), [themes]);
+  // each group's colour (data-thg; round 3, my brother: "some color, flair, maybe tiny graphics")
+  const tones = useMemo(() => {
+    const m: Record<string, string> = {};
+    groups.forEach((g, i) => (m[g.id] = groupTone(g.label, i)));
+    return m;
+  }, [groups]);
   const sizes = useMemo(() => cloudSizes(themes), [themes]);
   const [group, setGroup] = useState<string>(ALL);
   const [page, setPage] = useState(1);
@@ -200,7 +212,8 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
         href={`/themes/${t.id}`}
         onMouseEnter={() => setSpot(t.id)}
         onFocus={() => setSpot(t.id)}
-        className={`inline-flex min-h-11 items-center rounded-lg px-1.5 font-serif leading-tight outline-none transition-colors hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${SIZE[sizes.get(t.id) ?? 2]} ${(sizes.get(t.id) ?? 2) < 2 ? "text-muted" : "text-ink"} ${lit && lit.id === t.id ? "md:text-accent" : ""}`}
+        data-lit={lit && lit.id === t.id ? "" : undefined}
+        className={`th-word inline-flex min-h-11 items-center rounded-lg px-1.5 font-serif leading-tight outline-none focus-visible:ring-2 focus-visible:ring-accent ${SIZE[sizes.get(t.id) ?? 2]} ${(sizes.get(t.id) ?? 2) < 2 ? "text-muted" : "text-ink"}`}
       >
         {t.name}
       </Link>
@@ -227,13 +240,13 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
   );
 
   return (
-    <div data-view={choice ?? undefined} suppressHydrationWarning>
+    <div data-view={choice ?? undefined} className="th-browser" suppressHydrationWarning>
       <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: VIEW_SCRIPT }} />
       {/* (the old "/themes#scriptures" and "/themes#library" still land here) */}
       <span id={lib ? "library" : "scriptures"} aria-hidden className="block scroll-mt-24" />
       <div className="mb-4 flex justify-end">{toggle}</div>
       {view !== "cloud" && (
-        <div className={view === null ? "th-pre-list" : undefined}>
+        <div className={view === null ? "th-list th-pre-list" : "th-list"}>
         <ItemBrowser
           key={seed}
           items={themes}
@@ -251,10 +264,15 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
           }}
           searchLabel="Search the themes"
           searchPlaceholder="Search themes (mercy, flood, exile…)"
-          grid="grid gap-x-8 gap-y-6 sm:grid-cols-2 xl:grid-cols-3"
+          grid="grid gap-x-6 gap-y-3 sm:grid-cols-2 xl:grid-cols-3"
+          groupMark={(id) => (id === ALL ? null : <GroupMark id={id} className="th-mark" />)}
+          groupAttrs={(id): Record<string, string> => (tones[id] ? { "data-thg": tones[id] } : {})}
           render={(t) => (
-            <Link href={`/themes/${t.id}`} className="group block rounded-xl py-1 outline-none focus-visible:ring-2 focus-visible:ring-accent">
-              <span className="block font-serif text-lg font-semibold leading-snug text-ink group-hover:text-accent">{t.name}</span>
+            <Link href={`/themes/${t.id}`} data-thg={tones[groupSlug(t.group)]} className="th-row group outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span className="flex items-baseline justify-between gap-2 font-serif text-lg font-semibold leading-snug text-ink">
+                {t.name}
+                <span aria-hidden className="th-row-go font-sans text-sm">→</span>
+              </span>
               <span className="mt-0.5 block text-sm">{t.text}</span>
               <span className="mt-1 block text-xs text-faint">{themeCounts(t)}</span>
             </Link>
@@ -265,11 +283,12 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
       {view !== "list" && (
         <div className={view === null ? "th-pre-cloud" : undefined}>
         <div className="lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8">
-          <nav aria-label="Groups of themes" className="-mx-4 mb-4 px-4 lg:mx-0 lg:mb-0 lg:px-0">
+          <nav aria-label="Groups of themes" className="th-rail -mx-4 mb-4 px-4 lg:mx-0 lg:mb-0 lg:px-0">
             <ul className="flex gap-2 overflow-x-auto pb-1 lg:sticky lg:top-20 lg:flex-col lg:gap-0.5 lg:overflow-visible">
               {[{ id: ALL, label: "All" }, ...groups].map((g) => (
-                <li key={g.id} className="shrink-0 lg:shrink">
+                <li key={g.id} className="shrink-0 lg:shrink" data-thg={tones[g.id]}>
                   <button type="button" aria-pressed={g.id === group} onClick={() => choose(g.id)} className={`${RAIL_ITEM} ${railItemState(g.id === group)}`}>
+                    {g.id !== ALL && <GroupMark id={g.id} className="th-mark" />}
                     <span className="min-w-0 flex-1 truncate">{g.label}</span>
                     <span className="text-xs tabular-nums text-faint">{counts[g.id] ?? 0}</span>
                   </button>
@@ -283,21 +302,30 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
                 {group === ALL ? `All ${themes.length} themes` : `${groupLabel}: ${inView.length} themes`}
               </h3>
               {group === ALL ? (
-                <div className="space-y-6">
+                <div className="space-y-5">
                   {groups.map((g) => (
-                    <section key={g.id} aria-labelledby={`${status}-${g.id}`}>
-                      <h4 id={`${status}-${g.id}`} className="flex items-baseline gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
-                        <span>{g.label}</span>
-                        <span aria-hidden className="h-px flex-1" style={{ background: "linear-gradient(to right, var(--line), transparent)" }} />
+                    <section key={g.id} data-thg={tones[g.id]} className="th-group" aria-labelledby={`${status}-${g.id}`}>
+                      <h4 id={`${status}-${g.id}`} className="th-group-head">
+                        <span className="th-group-icon">
+                          <GroupMark id={g.id} />
+                        </span>
+                        <span className="th-group-label">{g.label}</span>
+                        <span aria-hidden className="th-group-rule" />
+                        <span className="th-group-count">{counts[g.id] ?? 0}<span className="sr-only"> themes</span></span>
                       </h4>
                       <ul className="-mx-1.5 mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0">{themes.filter((t) => t.group === g.label).map(word)}</ul>
                     </section>
                   ))}
                 </div>
               ) : (
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
-                    {groupLabel} <span className="font-normal tabular-nums text-faint">· {inView.length} themes</span>
+                <div data-thg={tones[group]} className="th-group">
+                  <p className="th-group-head">
+                    <span className="th-group-icon">
+                      <GroupMark id={group} />
+                    </span>
+                    <span className="th-group-label">{groupLabel}</span>
+                    <span aria-hidden className="th-group-rule" />
+                    <span className="th-group-count">{inView.length}<span className="sr-only"> themes</span></span>
                   </p>
                   <ul className="-mx-1.5 mt-3 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1 py-4 md:py-8">{inView.map(word)}</ul>
                 </div>
@@ -306,8 +334,11 @@ export function ThemesBrowser({ themes }: { themes: ThemeSummary[] }) {
             {/* the spotlight: what hover or focus points at (a computer); a phone's tap opens the theme itself */}
             {lit && (
               <div className="hidden md:block">
-                <div id="th-spotlight" className="sticky top-20 rounded-3xl bg-panel p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-faint">{lit.group}</p>
+                <div id="th-spotlight" data-thg={tones[groupSlug(lit.group)]} className="sticky top-20 rounded-3xl bg-panel p-5">
+                  <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-faint">
+                    <GroupMark id={groupSlug(lit.group)} size={16} className="th-mark" />
+                    {lit.group}
+                  </p>
                   <p className="mt-1 font-serif text-2xl font-semibold leading-tight text-ink">{lit.name}</p>
                   <p className="mt-2 text-sm leading-relaxed">{lit.text}</p>
                   <p className="mt-2 text-xs tabular-nums text-faint">{themeCounts(lit)}</p>

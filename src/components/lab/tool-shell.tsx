@@ -12,10 +12,10 @@
  *   Reveal        the "Show more" itself (progressive disclosure: basics first, the rest when asked)
  *
  * Phones (Simple mode's home) get one column in reading order: hero, steps, sections; nothing sticky but the top bar.
- * Safari 15.6: no :has, no color-mix, no Array.at; IntersectionObserver is optional (the nav still links without it).
+ * Safari 15.6: no :has, no color-mix, no Array.at; the rail measures with plain layout reads (no observers needed).
  */
 import Link from "next/link";
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { LAB_IMG_H, LAB_IMG_W, labPainting } from "@/lib/lab-paintings";
 import { LabTopBar } from "../lab-top-bar";
 
@@ -28,7 +28,18 @@ export type StartStep = {
   onClick?: () => void;
 };
 
-export type ShellSection = { id: string; label: string };
+export type ShellSection = {
+  id: string;
+  label: string;
+  /** A tradition's id (Themes): the rail's dot takes its hue (globals.css [data-trad] --tc). */
+  trad?: string;
+};
+
+/**
+ * How the rail lights what's on screen: "one" (the section being read; the default), or "seen" (every section in view
+ * lit, the one being read ringed: for sections side by side in a grid, Themes' traditions).
+ */
+export type RailSpy = "one" | "seen";
 
 export function ToolShell({
   kicker,
@@ -49,6 +60,8 @@ export function ToolShell({
   wideAside,
   asideWideOnly,
   after,
+  railSpy,
+  railFlash,
 }: {
   kicker: string;
   title: string;
@@ -78,6 +91,10 @@ export function ToolShell({
   asideWideOnly?: boolean;
   /** Full-width content under the columns (a map, the page's notes). */
   after?: ReactNode;
+  /** The rail's lighting (SectionNav `spy`): "one" unless asked. */
+  railSpy?: RailSpy;
+  /** Light a section briefly, fading out, when it's chosen from the rail (SectionNav `flash`). Off unless asked. */
+  railFlash?: boolean;
 }) {
   const cols = sections?.length
     ? aside
@@ -100,7 +117,7 @@ export function ToolShell({
       <div className="mx-auto max-w-[88rem] px-4 pb-16 leading-relaxed md:px-8">
         {steps && steps.length > 0 && <StartSteps steps={steps} compact={compact} />}
         <div className={`${compact ? "mt-5" : "mt-8"} lg:grid lg:gap-10 ${cols}`}>
-          {sections && sections.length > 0 && <SectionNav sections={sections} />}
+          {sections && sections.length > 0 && <SectionNav sections={sections} spy={railSpy} flash={railFlash} />}
           <div className="min-w-0 space-y-14">{children}</div>
           {aside && <aside className={`${asideWideOnly ? "hidden xl:block" : "mt-10"} min-w-0 xl:sticky xl:top-20 xl:mt-0 xl:self-start`}>{aside}</aside>}
         </div>
@@ -201,55 +218,228 @@ function focusSection(id: string) {
   if (el) window.setTimeout(() => el.focus({ preventScroll: true }), 0);
 }
 
+/** The nearest ancestor that scrolls (LabPage's or ToolShell's <main>), else the page itself. */
+function scrollerOf(el: HTMLElement): HTMLElement | null {
+  for (let p = el.parentElement; p; p = p.parentElement) {
+    const o = getComputedStyle(p).overflowY;
+    if ((o === "auto" || o === "scroll") && p.scrollHeight > p.clientHeight) return p;
+  }
+  return null;
+}
+
+/** Turn off every rail light (.lab-flash, as the Study lab landing's unlightAll: a quick second click leaves one lit). */
+function unlightRail() {
+  const lit = document.querySelectorAll("[data-flash][data-rail-flash]");
+  for (let i = 0; i < lit.length; i++) lit[i].removeAttribute("data-flash");
+}
+
+/** Whether a section is held in place on screen (it, or something it's in, sticky or fixed: Letters' key in the side panel). */
+function pinned(el: HTMLElement, stop: HTMLElement | null): boolean {
+  for (let e: HTMLElement | null = el; e && e !== stop; e = e.parentElement) {
+    const p = getComputedStyle(e).position;
+    if (p === "sticky" || p === "fixed") return true;
+  }
+  return false;
+}
+
 /**
- * The page's sections: a sticky rail with a thread down it on a computer (the section in view lit, by
- * IntersectionObserver when there is one), a sideways chip row on a phone and tablet.
+ * What the rail lights, measured from where the sections are (plain layout reads on scroll, one per frame; any browser):
+ *  - seen: every section with a fair share of itself on screen (48px, or half of a short one) below the top bar
+ *  - on: the section being read: the last whose top has passed a reading line a quarter down the screen. Near the end
+ *    of the page the line slides down to the bottom, so short closing sections get their turn and the last one is lit
+ *    at the bottom. Sections side by side (a grid row) share a top: the first of the row. A section held in place
+ *    (sticky or fixed, e.g. a side panel) is lit when seen but never takes the dot this way (only by a click).
  */
-export function SectionNav({ sections, label = "On this page" }: { sections: ShellSection[]; label?: string }) {
-  const [on, setOn] = useState(sections[0]?.id ?? "");
-  // "you are here" is claimed only while the observer can keep it true (none on old browsers, and none before it runs)
-  const [spy, setSpy] = useState(false);
-  // (a tool may pass a new array each render: the observer follows the ids, not the array)
-  const ids = sections.map((s) => s.id).join("\n");
-  useEffect(() => {
-    if (typeof IntersectionObserver === "undefined" || !ids) return;
-    const list = ids.split("\n");
-    const seen = new Map<string, boolean>();
-    const io = new IntersectionObserver(
-      (es) => {
-        for (const e of es) seen.set(e.target.id, e.isIntersecting);
-        const first = list.find((id) => seen.get(id));
-        if (first) setOn(first);
-      },
-      { rootMargin: "-15% 0px -55% 0px" },
-    );
-    for (const id of list) {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
+function measureSections(list: string[]): { on: string; seen: string[] } | null {
+  let firstEl: HTMLElement | null = null;
+  for (const id of list) {
+    firstEl = document.getElementById(id);
+    if (firstEl) break;
+  }
+  if (!firstEl) return null;
+  const sc = scrollerOf(firstEl);
+  const vTop = sc ? Math.max(0, sc.getBoundingClientRect().top) : 0;
+  const vBot = sc ? Math.min(window.innerHeight, sc.getBoundingClientRect().bottom) : window.innerHeight;
+  const bandTop = vTop + 64; // under the sticky top bar
+  const se = sc ?? document.scrollingElement ?? document.documentElement;
+  const left = se.scrollHeight - se.clientHeight - se.scrollTop;
+  const p = Math.max(0, Math.min(1, 1 - left / Math.max(1, (vBot - vTop) * 0.6)));
+  const line = bandTop + (vBot - bandTop) * (0.25 + 0.75 * p);
+  const seen: string[] = [];
+  let on = "";
+  let onTop = 0;
+  for (const id of list) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    const r = el.getBoundingClientRect();
+    if (r.height === 0 && r.width === 0) continue; // folded (display: none)
+    const vis = Math.min(r.bottom, vBot) - Math.max(r.top, bandTop);
+    if (vis >= Math.min(48, r.height * 0.5)) seen.push(id);
+    // (a section held in place, as a sticky side panel, is always "past the line": it never takes the dot by scrolling)
+    if (r.top <= line + 1 && (!on || r.top > onTop + 4) && !pinned(el, sc)) {
+      on = id;
+      onTop = r.top;
     }
+  }
+  return { on: on || seen[0] || list[0], seen };
+}
+
+/**
+ * The page's sections: a sticky rail with a thread down it on a computer (the section in view lit), a sideways chip
+ * row on a phone and tablet.
+ *
+ * Round 3 (my brother on Themes, hub d8512f88: the dot "skips over or doesnt fill in all being seen. if i click
+ * christianity, the dot goes back to ancient egypt"): the rail measures where the sections are as the page scrolls
+ * (measureSections) instead of an IntersectionObserver's narrow band, so short sections and the last one light; a
+ * section chosen from the rail stays lit while the page scrolls to it and for as long as it's on screen (it isn't
+ * overridden by the section beside it); `spy="seen"` lights every section in view; `flash` lights the chosen section
+ * briefly with a slow fade (.lab-flash, as on the Study lab landing; still and quick with reduced motion).
+ */
+export function SectionNav({ sections, label = "On this page", spy: mode = "one", flash = false }: { sections: ShellSection[]; label?: string; spy?: RailSpy; flash?: boolean }) {
+  const [on, setOn] = useState(sections[0]?.id ?? "");
+  const [seen, setSeen] = useState<string[]>([]);
+  // "you are here" is claimed only while the measuring can keep it true (none before it runs)
+  const [spy, setSpy] = useState(false);
+  // a section chosen from the rail: held while the page scrolls there (`lock`), then kept while it's on screen (`chosen`)
+  const lock = useRef("");
+  const chosen = useRef("");
+  const settle = useRef(0);
+  const fade = useRef(0);
+  const measureRef = useRef<() => void>(() => {});
+  const row = useRef<HTMLUListElement>(null);
+  // (a tool may pass a new array each render: the measuring follows the ids, not the array)
+  const ids = sections.map((s) => s.id).join("\n");
+  // the last "seen" list set, so a frame that changes nothing sets nothing
+  const seenKey = useRef("");
+  useEffect(() => {
+    if (!ids) return;
+    const list = ids.split("\n");
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      if (lock.current) return;
+      const m = measureSections(list);
+      if (!m) return;
+      let cur = m.on;
+      if (chosen.current && m.seen.indexOf(chosen.current) >= 0) cur = chosen.current;
+      else chosen.current = "";
+      const next = m.seen.indexOf(cur) >= 0 ? m.seen : m.seen.concat(cur);
+      setOn(cur);
+      const key = next.join("\n");
+      if (key !== seenKey.current) {
+        seenKey.current = key;
+        setSeen(next);
+      }
+    };
+    measureRef.current = measure;
+    const schedule = () => {
+      if (!raf) raf = window.requestAnimationFrame(measure);
+    };
+    const onScroll = () => {
+      if (lock.current) {
+        // the page is still moving to the chosen section: wait until it rests
+        window.clearTimeout(settle.current);
+        settle.current = window.setTimeout(release, 160);
+        return;
+      }
+      // "one": the section clicked keeps the dot only until the reader scrolls on (then the dot follows the reading);
+      // "seen": for as long as it's on screen (the one beside it in a row mustn't take it)
+      if (mode !== "seen") chosen.current = "";
+      schedule();
+    };
+    const release = () => {
+      lock.current = "";
+      measure();
+    };
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    window.addEventListener("resize", schedule);
+    // sections growing or shrinking ("N more", a folded list opening, a late image) move the others: measure again
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(schedule);
+      for (const id of list) {
+        const el = document.getElementById(id);
+        if (el) ro.observe(el);
+      }
+    }
+    measure();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- only known in the browser, after mount
     setSpy(true);
-    return () => io.disconnect();
-  }, [ids]);
+    return () => {
+      document.removeEventListener("scroll", onScroll, { capture: true });
+      window.removeEventListener("resize", schedule);
+      if (ro) ro.disconnect();
+      if (raf) window.cancelAnimationFrame(raf);
+      window.clearTimeout(settle.current);
+      lock.current = "";
+    };
+  }, [ids, mode]);
+  useEffect(
+    () => () => {
+      window.clearTimeout(fade.current);
+    },
+    [],
+  );
+  // the rail keeps the lit item in sight: a phone's chip row sideways, a computer's rail (taller than the window, as
+  // Themes' 20 sections) up and down. Only the rail's own scroll moves, never the page.
+  useEffect(() => {
+    const ul = row.current;
+    if (!ul) return;
+    const a = ul.querySelector(`a[href="#${on}"]`) as HTMLElement | null;
+    const li = a?.parentElement;
+    if (!li) return;
+    if (ul.scrollWidth > ul.clientWidth + 1 && (li.offsetLeft < ul.scrollLeft || li.offsetLeft + li.offsetWidth > ul.scrollLeft + ul.clientWidth)) ul.scrollLeft = Math.max(0, li.offsetLeft - 16);
+    if (ul.scrollHeight > ul.clientHeight + 1 && (li.offsetTop < ul.scrollTop || li.offsetTop + li.offsetHeight > ul.scrollTop + ul.clientHeight)) ul.scrollTop = Math.max(0, li.offsetTop - ul.clientHeight / 3);
+  }, [on]);
+  const choose = (id: string) => {
+    lock.current = id;
+    chosen.current = id;
+    setOn(id);
+    seenKey.current = id;
+    setSeen([id]);
+    // no scroll at all (already there): let go soon; a scroll keeps it until the page rests (onScroll)
+    window.clearTimeout(settle.current);
+    settle.current = window.setTimeout(() => {
+      lock.current = "";
+      measureRef.current();
+    }, 700);
+    focusSection(id);
+    if (flash) {
+      const el = document.getElementById(id);
+      window.clearTimeout(fade.current);
+      unlightRail();
+      if (el) {
+        el.classList.add("lab-flash");
+        el.setAttribute("data-rail-flash", "");
+        void el.offsetWidth;
+        el.setAttribute("data-flash", "");
+        // lit while the page gets there, then a slow fade (globals.css .lab-flash)
+        fade.current = window.setTimeout(unlightRail, 1600);
+      }
+    }
+  };
   return (
     <nav aria-label={label} className="-mx-4 mb-8 px-4 lg:mx-0 lg:mb-0 lg:px-0">
       <p className="mb-2 hidden text-xs font-semibold uppercase tracking-[0.18em] text-faint lg:block">{label}</p>
-      <ul className="relative flex gap-2 overflow-x-auto pb-1 lg:sticky lg:top-20 lg:flex-col lg:gap-0 lg:overflow-visible lg:pb-0">
-        <span aria-hidden className="absolute bottom-3 left-[7px] top-3 hidden w-px bg-line lg:block" />
+      {/* (a computer's rail no taller than the window, scrolling itself if it must; its thread is the rail's own
+          background, so it runs the whole list as the list scrolls: .lab-rail in globals.css) */}
+      <ul ref={row} className="lab-rail relative flex gap-2 overflow-x-auto pb-1 lg:sticky lg:top-20 lg:max-h-[calc(100vh-7rem)] lg:flex-col lg:gap-0 lg:overflow-y-auto lg:overflow-x-hidden lg:pb-0">
         {sections.map((s) => {
-          const lit = s.id === on;
+          const cur = s.id === on;
+          // "seen": every section in view; "one": the one being read
+          const lit = cur || (mode === "seen" && seen.indexOf(s.id) >= 0);
+          const hue: CSSProperties | undefined = s.trad && lit ? { background: "var(--tc, var(--accent))", borderColor: "var(--tc, var(--accent))" } : undefined;
+          const ring: CSSProperties | undefined = cur && spy && mode === "seen" ? { boxShadow: `0 0 0 3px ${s.trad ? "var(--tc-soft, var(--accent-soft))" : "var(--accent-soft)"}` } : undefined;
           return (
-            <li key={s.id} className="shrink-0">
+            <li key={s.id} className="shrink-0" data-trad={s.trad}>
               <a
                 href={`#${s.id}`}
-                aria-current={spy && lit ? "location" : undefined}
-                onClick={() => {
-                  setOn(s.id);
-                  focusSection(s.id);
-                }}
-                className={`flex min-h-11 items-center gap-3 rounded-full border px-3 text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none lg:rounded-none lg:border-0 lg:px-0 ${lit ? "border-accent bg-accent-soft text-ink lg:bg-transparent" : "border-line bg-panel text-muted hover:text-ink lg:bg-transparent"}`}
+                aria-current={spy && cur ? "location" : undefined}
+                data-lit={lit ? "" : undefined}
+                onClick={() => choose(s.id)}
+                className={`flex min-h-11 items-center gap-3 rounded-full border px-3 text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none lg:rounded-none lg:border-0 lg:px-0 ${lit ? "border-accent bg-accent-soft text-ink lg:bg-transparent" : "border-line bg-panel text-muted hover:text-ink lg:bg-transparent"} ${cur && mode === "seen" ? "font-semibold" : ""}`}
               >
-                <span aria-hidden className={`relative z-10 hidden h-[15px] w-[15px] shrink-0 rounded-full border-2 lg:block ${lit ? "border-accent bg-accent" : "border-line bg-paper"}`} />
+                <span aria-hidden style={hue || ring ? { ...hue, ...ring } : undefined} className={`relative z-10 hidden h-[15px] w-[15px] shrink-0 rounded-full border-2 transition-colors duration-300 motion-reduce:transition-none lg:block ${lit ? "border-accent bg-accent" : "border-line bg-paper"}`} />
                 {s.label}
               </a>
             </li>

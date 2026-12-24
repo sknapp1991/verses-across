@@ -24,6 +24,7 @@ import { loadTheme, parseRef, SHOWN_PER_BOOK, SHOWN_PER_TRADITION, THOUGHT_TRADI
 import { THEMES_PAINTING, themeCounts } from "@/lib/themes-browse";
 import { ToolShell, type ShellSection } from "./lab/tool-shell";
 import { ThemesTopBar } from "./themes-top-bar";
+import { TraditionMark } from "./theme-marks";
 
 const noop = () => () => {};
 /** false while hydrating server HTML, true after (and on client-side navigations). */
@@ -56,6 +57,9 @@ function useOrdered(t: Theme | ThemeSeed | null | undefined) {
   };
 }
 
+/** The passage link's look: a pill that fills in the tradition's hue on hover (globals.css "Themes" block, .th-ref). */
+const REF = "th-ref inline-flex min-h-11 items-center gap-1 rounded-full text-sm font-medium text-accent underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-accent";
+
 function Passage({ p, className = "" }: { p: SeedPassage; className?: string }) {
   const hydrated = useHydrated();
   const r = parseRef(p.ref);
@@ -63,12 +67,23 @@ function Passage({ p, className = "" }: { p: SeedPassage; className?: string }) 
   const at = { work: r.work, book: r.book, chapter: r.chapter };
   // The server's link first (it can't know Simple mode's shorter links), then the reader's own.
   const href = (hydrated ? readHref : serverReadHref)(at, DEFAULT_VERSIONS[r.work] ?? [], r.verse);
+  // A book of the other site (a Library book on Verses Across, a scripture on Library Across) has that site's full
+  // address: it opens in a new tab, so this page stays where it was (my brother, hub d8512f88). This site's own stay.
+  const away = href.indexOf("http") === 0;
   return (
-    <li className={`space-y-0.5 ${className}`}>
+    <li className={`th-passage space-y-0.5 ${className}`}>
       <p className="font-serif text-[1.05rem] leading-relaxed text-ink">{p.text}</p>
-      <Link href={href} className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline underline-offset-2">
-        {r.label}
-      </Link>
+      {away ? (
+        <a href={href} target="_blank" rel="noopener" className={REF}>
+          {r.label}
+          <span aria-hidden className="text-xs no-underline">↗</span>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      ) : (
+        <Link href={href} className={REF}>
+          {r.label}
+        </Link>
+      )}
     </li>
   );
 }
@@ -196,19 +211,27 @@ export function ThemeView({ id, librarySide = false, initial }: { id: string; li
   const folded = (list: Tr[]) => !allTr && list.every((tr) => order.indexOf(tr.id) >= trLimit);
   const section = (key: string, heading: string, list: Tr[]) => (
     <section key={key} className={`space-y-5 ${folded(list) ? "hidden md:block" : ""}`} aria-labelledby={`th-${key}`}>
-      <h2 id={`th-${key}`} className="font-serif text-2xl font-semibold leading-tight text-ink">
-        {heading}{" "}
-        <span className="font-sans text-sm font-normal text-faint">
-          · {list.length} {list.length === 1 ? "tradition" : "traditions"}
-          {list.length > 1 ? (mineFirst(list) ? ", yours first, then A to Z" : ", A to Z") : ""}
-        </span>
-      </h2>
-      <div className={COLUMNS}>
+      <div className="th-sec-head">
+        <h2 id={`th-${key}`} className="font-serif text-2xl font-semibold leading-tight text-ink md:text-[1.75rem]">
+          {heading}{" "}
+          <span className="font-sans text-sm font-normal text-faint">
+            · {list.length} {list.length === 1 ? "tradition" : "traditions"}
+            {list.length > 1 ? (mineFirst(list) ? ", yours first, then A to Z" : ", A to Z") : ""}
+          </span>
+        </h2>
+        {/* who is in the room: a dot in each tradition's hue (decoration; the columns name them) */}
+        <p aria-hidden className="mt-2 flex flex-wrap gap-1.5">
+          {list.map((tr) => (
+            <span key={tr.id} data-trad={tr.id} className="th-swatch" />
+          ))}
+        </p>
+      </div>
+      <div className={`${COLUMNS} md:gap-y-2`}>
         {list.map((tr) => (
-          <article key={tr.id} id={`tr-${tr.id}`} tabIndex={-1} aria-labelledby={`tr-${tr.id}-h`} className={`break-inside-avoid scroll-mt-24 pb-6 outline-none md:pb-9 ${!allTr && order.indexOf(tr.id) >= trLimit ? "hidden md:block" : ""}`}>
-            <h3 id={`tr-${tr.id}-h`} className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
-              <span>{tr.name}</span>
-              <span aria-hidden className="h-px flex-1" style={{ background: "linear-gradient(to right, var(--line), transparent)" }} />
+          <article key={tr.id} id={`tr-${tr.id}`} data-trad={tr.id} tabIndex={-1} aria-labelledby={`tr-${tr.id}-h`} className={`trad-landing th-trad th-flash break-inside-avoid scroll-mt-24 outline-none ${!allTr && order.indexOf(tr.id) >= trLimit ? "hidden md:block" : ""}`}>
+            <h3 id={`tr-${tr.id}-h`} className="th-trad-head flex items-center gap-2.5 font-serif text-lg font-semibold leading-snug">
+              <TraditionMark />
+              <span className="min-w-0">{tr.name}</span>
             </h3>
             <Passages
               seed={tr.passages.slice(0, SHOWN_PER_TRADITION)}
@@ -246,14 +269,19 @@ export function ThemeView({ id, librarySide = false, initial }: { id: string; li
     </div>
   );
   const library = t.books.length ? (
-    <section key="l" id="th-l-sec" tabIndex={-1} className="scroll-mt-24 space-y-5 outline-none" aria-labelledby="th-l">
-      <h2 id="th-l" className="font-serif text-2xl font-semibold leading-tight text-ink">
-        In the Library <span className="font-sans text-sm font-normal text-faint">· {t.books.length} {t.books.length === 1 ? "book" : "books"}</span>
-      </h2>
-      <div className={COLUMNS}>
+    <section key="l" id="th-l-sec" tabIndex={-1} className="th-flash scroll-mt-24 space-y-5 outline-none" aria-labelledby="th-l">
+      <div className="th-sec-head">
+        <h2 id="th-l" className="font-serif text-2xl font-semibold leading-tight text-ink md:text-[1.75rem]">
+          In the Library <span className="font-sans text-sm font-normal text-faint">· {t.books.length} {t.books.length === 1 ? "book" : "books"}</span>
+        </h2>
+      </div>
+      <div className={`${COLUMNS} md:gap-y-2`}>
         {t.books.map((b, i) => (
-          <article key={b.work} id={`bk-${b.work}`} tabIndex={-1} className={`break-inside-avoid pb-6 outline-none md:pb-9 ${!allBooks && i >= PHONE_BOOKS ? "hidden md:block" : ""}`}>
-            <h3 className="font-serif text-lg font-semibold leading-snug text-ink">{b.title}</h3>
+          <article key={b.work} id={`bk-${b.work}`} tabIndex={-1} className={`th-book break-inside-avoid outline-none ${!allBooks && i >= PHONE_BOOKS ? "hidden md:block" : ""}`}>
+            <h3 className="flex items-start gap-2.5 font-serif text-lg font-semibold leading-snug text-ink">
+              <BookMark />
+              <span className="min-w-0">{b.title}</span>
+            </h3>
             <Passages seed={b.passages.slice(0, SHOWN_PER_BOOK)} all={fullOf(b)} more={moreOf(b, SHOWN_PER_BOOK)} desk={SHOWN_PER_BOOK} phone={SHOWN_PER_BOOK} error={failed} />
           </article>
         ))}
@@ -276,6 +304,15 @@ export function ThemeView({ id, librarySide = false, initial }: { id: string; li
   // A Library theme always leads with its books; a scripture theme with the scriptures (or the books, on the Library side)
   const booksFirst = librarySide || side === "library";
   return <div className="space-y-12">{t.traditions.length || !librarySide ? (booksFirst ? [library, scriptures] : [scriptures, library]) : library}</div>;
+}
+
+/** A small closed book (the Library's books; decoration). */
+function BookMark() {
+  return (
+    <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0 text-accent">
+      <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6" />
+    </svg>
+  );
 }
 
 type Named = { id: string; name: string };
@@ -318,7 +355,7 @@ export function ThemeToolPage({
   }, [t.id, initial]);
   const data = initial ?? loaded;
   const { sacred, thought } = useOrdered(data);
-  const trs: ShellSection[] = [...sacred, ...thought].map((tr) => ({ id: `tr-${tr.id}`, label: tr.name }));
+  const trs: ShellSection[] = [...sacred, ...thought].map((tr) => ({ id: `tr-${tr.id}`, label: tr.name, trad: tr.id }));
   const books: ShellSection[] = data && data.books.length ? [{ id: "th-l-sec", label: librarySide ? "The books" : "In the Library" }] : [];
   const booksFirst = librarySide || side === "library";
   const sections: ShellSection[] = [...(booksFirst ? [...books, ...trs] : [...trs, ...books]), ...(related.length ? [{ id: "related-themes-nav", label: "Related themes" }] : [])];
@@ -348,20 +385,27 @@ export function ThemeToolPage({
         </div>
       }
       sections={sections}
+      // every tradition in view lit (they sit side by side), and the one chosen lit briefly (my brother, hub d8512f88)
+      railSpy="seen"
+      railFlash
     >
+      {/* (relative: keeps the screen-reader-only words inside the scrolling <main>, so a jump never scrolls the document
+          itself; see themes-list.tsx ThemesIndex) */}
+      <div className="relative space-y-14">
       <ThemeView id={t.id} librarySide={librarySide} initial={initial} />
       <div className="space-y-6">
         {related.length > 0 && (
-          <nav id="related-themes-nav" tabIndex={-1} aria-labelledby="related-themes" className="scroll-mt-24 outline-none">
+          <nav id="related-themes-nav" tabIndex={-1} aria-labelledby="related-themes" className="th-flash scroll-mt-24 outline-none">
             <span aria-hidden className="mb-5 block h-px" style={{ background: "linear-gradient(to right, var(--line), transparent 70%)" }} />
             <h2 id="related-themes" className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
               Related themes
             </h2>
-            <ul className="-mx-1.5 mt-1 flex flex-wrap gap-x-4">
+            <ul className="mt-2 flex flex-wrap gap-2">
               {related.map((r) => (
                 <li key={r.id}>
-                  <Link href={`/themes/${r.id}`} className="inline-flex min-h-11 items-center rounded-lg px-1.5 font-serif text-lg text-ink outline-none hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent">
+                  <Link href={`/themes/${r.id}`} className="th-chip inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line px-4 font-serif text-lg text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent">
                     {r.name}
+                    <span aria-hidden className="th-chip-go text-sm">→</span>
                   </Link>
                 </li>
               ))}
@@ -393,6 +437,7 @@ export function ThemeToolPage({
           The one-line description was written with AI. The passages were found by comparing meaning, not chosen by hand, so
           some will fit better than others.{librarySide ? "" : " The painting was made with AI."}
         </p>
+      </div>
       </div>
     </ToolShell>
   );

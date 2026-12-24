@@ -109,3 +109,63 @@ export function findChapter(text: string) {
   }
   return null;
 }
+
+/**
+ * Round 3 (my brother, hub d8512f88: "make headers stand out more... some color, flair, maybe tiny graphics"): each
+ * group's colour, one of the site's tradition tones (globals.css --t-*; each has a -soft and an -on, and every palette,
+ * dark and light, has its own), set with data-thg (the "Themes" block in globals.css). Groups not listed take one by
+ * their place in the list.
+ */
+export const GROUP_TONES: Record<string, string> = {
+  // scriptures
+  "love-and-mercy": "wine",
+  "right-and-wrong": "blue",
+  "life-and-death": "violet",
+  "god-and-the-world": "ochre",
+  "the-spiritual-life": "sky",
+  "wisdom-and-knowledge": "olive",
+  "people-together": "orange",
+  "images-and-symbols": "magenta",
+  // Library
+  "growing-up": "green",
+  "love-and-family": "wine",
+  adventure: "sky",
+  "crime-and-justice": "slate",
+  society: "orange",
+  "ideas-and-imagination": "violet",
+  "dark-and-strange": "magenta",
+  "the-inner-life": "blue",
+};
+const SPARE_TONES = ["wine", "blue", "green", "orange", "violet", "ochre", "sky", "olive", "magenta", "slate"];
+/** A group's tone (its slug, or its label), for data-thg. */
+export function groupTone(group: string, i = 0): string {
+  const id = groupSlug(group);
+  return GROUP_TONES[id] ?? SPARE_TONES[i % SPARE_TONES.length];
+}
+
+type Named = { id: string; name: string };
+/**
+ * The way on at a theme page's foot without saying anything twice (my brother: "at bottom related themes, prevent any
+ * duplicates of text or buttons"): "next" goes when it is the next in the group (its pill says it), "previous" when it
+ * is that too, and Related themes leaves out all three and any repeat, then keeps `k`.
+ */
+export function themeWayOn(related: readonly Named[], prev?: Named, next?: Named, nextGroup?: Named, k = 5) {
+  const nx = next && nextGroup && next.id === nextGroup.id ? undefined : next;
+  const pv = prev && nextGroup && prev.id === nextGroup.id ? undefined : prev;
+  const used = new Set<string>();
+  const names = new Set<string>();
+  for (const x of [pv, nx, nextGroup]) {
+    if (!x) continue;
+    used.add(x.id);
+    names.add(x.name.toLowerCase());
+  }
+  const out: Named[] = [];
+  for (const r of related) {
+    if (out.length >= k) break;
+    if (used.has(r.id) || names.has(r.name.toLowerCase())) continue;
+    used.add(r.id);
+    names.add(r.name.toLowerCase());
+    out.push(r);
+  }
+  return { related: out, prev: pv, next: nx, nextGroup };
+}

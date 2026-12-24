@@ -42,6 +42,8 @@ export function ItemBrowser<T>({
   resetKey,
   empty,
   railScroll,
+  groupMark,
+  groupAttrs,
 }: {
   items: readonly T[];
   groups: readonly ListGroup[];
@@ -70,6 +72,10 @@ export function ItemBrowser<T>({
   resetKey?: string;
   /** Words (and a way out) for an empty group or list, instead of "No … yet." (e.g. when the tool's own filter hides all). */
   empty?: ReactNode;
+  /** Optional: a small drawing before a group's name (rail and "All" headings; Themes, round 3). */
+  groupMark?: (groupId: string) => ReactNode;
+  /** Optional: attributes for a group's rail entry and "All" section (Themes: data-thg, its colour). */
+  groupAttrs?: (groupId: string) => Record<string, string>;
   /** A long rail (many groups, e.g. 30 books) scrolls inside itself on a computer instead of making the page taller. */
   railScroll?: boolean;
 }) {
@@ -142,8 +148,9 @@ export function ItemBrowser<T>({
             const on = g.id === group;
             const n = counts[g.id] ?? 0;
             return (
-              <li key={g.id} className="shrink-0 lg:shrink">
+              <li key={g.id} className="shrink-0 lg:shrink" {...groupAttrs?.(g.id)}>
                 <button type="button" aria-pressed={on} onClick={() => choose(g.id)} title={g.note} className={`${RAIL_ITEM} ${railItemState(on)} ${n === 0 && !on ? "opacity-60" : ""}`}>
+                  {groupMark?.(g.id)}
                   <span className="min-w-0 flex-1 truncate">{g.label}</span>
                   <span className="text-xs tabular-nums text-faint">{n}</span>
                 </button>
@@ -183,9 +190,10 @@ export function ItemBrowser<T>({
           {previews ? (
             <div className="space-y-10">
               {groupItems(matched, groups, groupOf).map(({ group: g, items: list }) => (
-                <section key={g.id} aria-labelledby={`${status}-${g.id}`}>
+                <section key={g.id} aria-labelledby={`${status}-${g.id}`} {...groupAttrs?.(g.id)}>
                   <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <h3 id={`${status}-${g.id}`} className="font-serif text-lg font-semibold text-ink">
+                    <h3 id={`${status}-${g.id}`} className={`font-serif text-lg font-semibold text-ink ${groupMark ? "flex items-center gap-2" : ""}`}>
+                      {groupMark?.(g.id)}
                       {g.label}
                     </h3>
                     {g.note && <p className="text-sm">{g.note}</p>}
