@@ -1,0 +1,14 @@
+{
+  "$comment": "Maps tgl-ulb verse slots onto the canonical \"eng\" grid used by kjv, reviewed by hand against kjv: where the source joins verses (a USFM range, or a lone \"-\" beside the joined text) the cell is labelled with the range.",
+  "reference": "kjv",
+  "map": {
+    "num 14:36": "num 14:36-37",
+    "1ch 8:18": "1ch 8:17-18",
+    "1ch 8:21": "1ch 8:19-21",
+    "1ch 8:25": "1ch 8:22-25",
+    "1ch 8:27": "1ch 8:26-27",
+    "dan 4:29": "dan 4:28-29",
+    "3jn 1:15": "3jn 1:14",
+    "rev 12:18": "rev 13:1"
+  }
+}

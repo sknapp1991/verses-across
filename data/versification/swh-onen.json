@@ -1,0 +1,7 @@
+{
+  "$comment": "Maps swh-onen verse slots onto the canonical \"eng\" grid used by kjv: the source counts 3 John 14 as two verses.",
+  "reference": "kjv",
+  "map": {
+    "3jn 1:15": "3jn 1:14"
+  }
+}

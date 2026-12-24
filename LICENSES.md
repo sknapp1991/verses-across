@@ -48,6 +48,9 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 | Kinh Thánh (1923/1925) | Vietnamese | 1925 | William Cadman et al. (Christian and Missionary Alliance) | Public domain (NT since 2019, OT since 2021) | [vie1934](https://ebible.org/Scriptures/details.php?id=vie1934) |
 | ترجمه قدیم Old Persian Version | Persian | 1895 | Robert Bruce, revising Martyn (NT) and Glen (OT) | Public domain | [pesOPV](https://ebible.org/Scriptures/details.php?id=pesOPV) |
 | Біблія, Куліш–Пулюй | Ukrainian | 1905 | P. Kulish, I. Puluj, I. Nechui-Levytsky | Public domain | [ukr1871](https://ebible.org/Scriptures/details.php?id=ukr1871) |
+| Alkitab Terjemahan Sederhana Indonesia (TSI) | Indonesian | 2021 | Yayasan Alkitab BahasaKita (Albata), Pioneer Bible Translators | **CC BY-SA 4.0**: credit + share-alike (see below) | [ind](https://ebible.org/Scriptures/details.php?id=ind) |
+| Banal na Bibliya (Tagalog Unlocked Literal Bible) | Tagalog | 2018 | Door43 World Missions Community | **CC BY-SA 4.0**: credit + share-alike (see below) | [tglulb](https://ebible.org/Scriptures/details.php?id=tglulb) |
+| Biblica® Toleo Wazi Neno: Bibilia Takatifu™ | Swahili | 2015 | Biblica, Inc. | **CC BY-SA 4.0**: credit + share-alike, title kept (see below) | [swhonen](https://ebible.org/Scriptures/details.php?id=swhonen) |
 
 The eight rows from 和合本 down were added on 2026-12-22, each licence checked that day on the version's eBible.org
 copyright page. **Share-alike (CC BY-SA 4.0):** the Hindi and Bengali IRV and the Open Urdu Contemporary Version may
@@ -60,6 +63,16 @@ licensors do not endorse these changes. Biblica's terms ask that the Urdu text k
 www.biblica.com and open.bible." The Vietnamese text drops the source's notes of Hebrew verse numbers, e.g. "(030-1)".
 Where a version numbers verses differently, `data/versification/<id>.json` maps it onto the site's KJV grid; a verse a
 translation leaves out (e.g. John 5:4 in the Chinese and Persian) shows as a gap.
+
+The Indonesian, Tagalog and Swahili rows were added on 2026-12-24, each licence read that day on the version's
+eBible.org copyright page (all three state Creative Commons Attribution Share-Alike 4.0, which allows commercial use).
+They are never gap-filled. TSI has the New Testament and 21 Old Testament books so far; its joined verses are shown
+joined and its footnotes are left out. The Tagalog ULB's lone "-" placeholders (a verse given with its neighbour) become
+joined verse numbers and one stray asterisk in 2 Chronicles 3:16 is removed. The Swahili text is unaltered apart from
+formatting; as with the Urdu text, Biblica's terms ask that it keep its title and copyright notice (both shown in the
+credits) and say: "The original Work by its copyright holders is available for free at www.biblica.com and open.bible."
+Not taken: Alkitab Yang Terbuka (AYT), whose own terms limit use to non-commercial, and Tanzil's translations
+(non-commercial).
 
 ## Our AI translations: licence (Dec 22 2026, Skylar's decision)
 

@@ -47,6 +47,7 @@ async function exists(p: string) {
 const FIXES: Record<string, [string, string, string][]> = {
   luther1912: [["JDG 11:25", "gerechtet 518heeft oder", "gerechtet oder"]], // stray digits and a Dutch word
   leeser: [["PSA 5:3", "1ook up", "look up"]],
+  "tgl-ulb": [["2CH 3:16", " *", ""]], // a stray asterisk
 };
 
 /**
@@ -66,6 +67,8 @@ const SOURCE_CLEAN: Record<string, [RegExp, string | ((m: string, ...g: string[]
   "vie1923": [[/\(\d{1,3}[-:]\d+\)\s*/g, ""]],
   // Open Urdu Contemporary Version: a right-to-left mark left over from a verse-range label ("13:38‏") starts a few verses.
   "urd-oucv": [[/^\u200f\s*/, ""]],
+  // Tagalog ULB prints a lone "-" where it gave a verse's words together with its neighbour (see its versification map).
+  "tgl-ulb": [[/^\s*-\s*$/, ""]],
 };
 
 /** Light, meaning-preserving cleanup. Never changes words. */

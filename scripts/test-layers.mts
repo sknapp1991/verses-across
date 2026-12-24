@@ -140,13 +140,13 @@ check("Christianity", groupsOf("christianity"), [
   ["teaching", TEACH],
 ]);
 // (the Catholic canon is one more row; its books are on the Testaments' shelves too, and count once)
-check("Christianity: Beyond the canon counts", countLine(layerCount(layerGroups("christianity", rel("christianity").collections)[1].cols)), "3 shelves, 106 books"); // +2 Enoch (Dec 20), +3 Enoch (Dec 22), +4 James NT Apocrypha (Dec 23, gap batch 10), +2 Charles OT Pseudepigrapha (Dec 23, gap batch 11)
+check("Christianity: Beyond the canon counts", countLine(layerCount(layerGroups("christianity", rel("christianity").collections)[1].cols)), "3 shelves, 121 books"); // +2 Enoch (Dec 20), +3 Enoch (Dec 22), +4 James NT Apocrypha (Dec 23, gap batch 10), +2 Charles OT Pseudepigrapha (Dec 23, gap batch 11)
 check(
   "Judaism",
   groupsOf("judaism").map(([l, c]) => [l, (c as string[]).length]),
   [
     ["scripture", 3],
-    ["teaching", 37], // +21: Jerusalem Talmud (5 orders), Midrash Rabbah, 15 Mishneh Torah shelves
+    ["teaching", 38], // +21: Jerusalem Talmud (5 orders), Midrash Rabbah, 15 Mishneh Torah shelves; +1 Siddur (Dec 24)
   ],
 );
 check("Islam", groupsOf("islam"), [
