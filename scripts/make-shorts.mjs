@@ -3,6 +3,7 @@
  *
  *   node scripts/make-shorts.mjs <out-dir> [name ...]
  *   node scripts/make-shorts.mjs <out-dir> --votd 2026-11-08 21     (verse of the day for 21 days from that date)
+ *   ... --votd 2026-12-30 1 --hooks data/social/votd-<from>-to-<to>.json   (opens on that date's shortQuote, full screen, for ~2 s)
  *   node scripts/make-shorts.mjs --read bible psa 23 1 [--out <dir>]   (VOICED: one verse (or 1-3) read aloud with the original language on screen; needs the GPU narrator, scripts/voice/narrate.py)
  *
  * Two kinds of clip:
@@ -22,7 +23,10 @@ const READ_AT = process.argv.indexOf("--read");
 const OUT_FLAG = process.argv.indexOf("--out");
 const OUT = path.resolve(OUT_FLAG > 0 ? process.argv[OUT_FLAG + 1] : process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[2] : path.join(ROOT, ".cache-shorts"));
 const VOTD_AT = process.argv.indexOf("--votd");
-const ONLY = new Set(process.argv.slice(3).filter((a, i) => !a.startsWith("--") && (VOTD_AT < 0 || i + 3 > VOTD_AT + 2)));
+const HOOKS_AT = process.argv.indexOf("--hooks");
+if (HOOKS_AT > 0 && !process.argv[HOOKS_AT + 1]) throw new Error("--hooks needs the path of a votd json");
+const HOOKS = HOOKS_AT > 0 ? JSON.parse(readFileSync(path.resolve(process.argv[HOOKS_AT + 1]), "utf8")) : [];
+const ONLY = new Set(process.argv.slice(3).filter((a, i) => !a.startsWith("--") && (HOOKS_AT < 0 || i + 3 !== HOOKS_AT + 1) && (VOTD_AT < 0 || i + 3 > VOTD_AT + 2)));
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const APP = process.env.SHORTS_APP || "https://versesacross.com"; // the real reader to record ("app" clips); a local build also works
 const W = 540, H = 960, SCALE = 2; // CSS px x2 = 1080x1920
@@ -166,7 +170,10 @@ function votdClip(dateStr) {
     return [`${LANG[v.language] ?? v.language} · ${v.name}`, t, ["he", "ar"].includes(v.language) ? "rtl" : undefined];
   });
   const name = itemName(dv.work, dv.book).split(" · ")[0];
-  return { name: `votd-${dateStr}`, kind: "cards", kicker: "Verse of the day", title: refTitle(dv.work, dv.book, name, dv.chapter, dv.verse), cards };
+  const row = HOOKS.find((r) => r.date === dateStr); // --hooks: this date's opening quote
+  if (row && row.passageId !== `${dv.work}/${dv.book}/${dv.chapter}:${dv.verse}`) throw new Error(`--hooks ${dateStr}: ${row.passageId} is not the daily passage`);
+  if (HOOKS_AT > 0 && !row) console.warn(`--hooks has no row for ${dateStr}: made without a hook`);
+  return { ...(row && { hook: row.shortQuote }), name: `votd-${dateStr}`, kind: "cards", kicker: "Verse of the day", title: refTitle(dv.work, dv.book, name, dv.chapter, dv.verse), cards };
 }
 
 for (const c of CLIPS) for (const [full, part] of c.excerpts ?? []) if (!full.includes(part)) throw new Error(`${c.name}: excerpt not found in source: ${part}`);
@@ -234,14 +241,25 @@ const ffmpeg = (args) => new Promise((res, rej) => spawn("ffmpeg", args, { stdio
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const icon = `data:image/png;base64,${readFileSync(path.join(ROOT, "public", "icon-192.png")).toString("base64")}`;
 
+const HOOK_LEAD = 0.9; // seconds everything else waits on a hook: the first card (normally at 0.9 s) starts as the hook fades
+
+/** The opening quote (--hooks): over the whole screen from the first frame, gone about 2 s in. Smaller type for longer quotes. */
+function hookHtml(quote) {
+  const size = quote.length > 45 ? 58 : quote.length > 30 ? 66 : 74;
+  return `<style>.hook{position:absolute;inset:0;z-index:2;background:${C.paper};display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;font-size:${size}px;line-height:1.25;font-weight:700;text-wrap:balance;overflow-wrap:break-word}
+  .go .hook{animation:out .4s ease 1.6s forwards}
+  @keyframes out{to{opacity:0;visibility:hidden}}</style><div class="hook">${esc(quote)}</div>`; // 1.6 s after "go": about 1.6-2.0 s in the file (the recorder samples a little under 25 fps)
+}
+
 function cardsPage(clip) {
+  const lead = clip.hook ? HOOK_LEAD : 0;
   const step = 2.2; // seconds between cards
   const n = clip.cards.length;
   const size = n >= 5 ? 26 : n === 4 ? 29 : 34;
   const cards = clip.cards
-    .map(([label, t, dir], i) => `<div class="card" style="animation-delay:${0.9 + i * step}s"><div class="label" style="color:${HUES[i % HUES.length]}">${esc(label)}</div><div class="t${/[Ͱ-Ͽἀ-῿]/.test(t) ? " el" : ""}" dir="${dir ?? "auto"}">${esc(t)}</div></div>`)
+    .map(([label, t, dir], i) => `<div class="card" style="animation-delay:${lead + 0.9 + i * step}s"><div class="label" style="color:${HUES[i % HUES.length]}">${esc(label)}</div><div class="t${/[Ͱ-Ͽἀ-῿]/.test(t) ? " el" : ""}" dir="${dir ?? "auto"}">${esc(t)}</div></div>`)
     .join("");
-  const end = 0.9 + n * step + 2.6;
+  const end = lead + 0.9 + n * step + 2.6;
   return `<!doctype html><meta charset="utf-8"><style>
   *{box-sizing:border-box;margin:0}
   html,body{width:${W}px;height:${H}px;background:${C.paper};color:${C.ink};font-family:Georgia,"Times New Roman",serif;overflow:hidden}
@@ -264,7 +282,7 @@ function cardsPage(clip) {
   .end h2{font-size:42px} .end p{font:20px "Segoe UI",Arial,sans-serif;color:${C.muted};line-height:1.5}
   .end .url{font:600 26px "Segoe UI",Arial,sans-serif;color:${C.accent}}
   @keyframes in{to{opacity:1;transform:none}}
-  </style><body><div class="wrap"><div class="kicker">${esc(clip.kicker)}</div><h1>${esc(clip.title)}</h1><div class="cards">${cards}</div>
+  </style><body>${clip.hook ? hookHtml(clip.hook) : ""}<div class="wrap"><div class="kicker">${esc(clip.kicker)}</div><h1>${esc(clip.title)}</h1><div class="cards">${cards}</div>
   <div class="foot"><img src="${icon}"><div><b>Verses Across</b><span>versesacross.com</span></div></div></div>
   <div class="end"><img src="${icon}"><h2>Verses Across</h2><p>The world’s scriptures side by side,<br>in many languages.<br>Free · no ads · no account</p><div class="url">versesacross.com</div></div></body>`;
 }
@@ -275,7 +293,7 @@ async function makeCards(b, clip) {
   writeFileSync(file, cardsPage(clip));
   await b.send("Page.navigate", { url: pathToFileURL(file).href });
   await sleep(1200);
-  const total = 0.9 + clip.cards.length * 2.2 + 2.6 + 3.2;
+  const total = (clip.hook ? HOOK_LEAD : 0) + 0.9 + clip.cards.length * 2.2 + 2.6 + 3.2;
   return b.record(clip.name, async () => {
     await sleep(300);
     await b.ev(`document.body.classList.add("go"); true`);
@@ -468,7 +486,7 @@ const b = await browser(9371, path.join(OUT, ".frames", "profile"));
 try {
   const votd = process.argv.indexOf("--votd");
   const list = READ_AT > 0 ? [readClip(...process.argv.slice(READ_AT + 1, READ_AT + 5))] : votd > 0
-    ? Array.from({ length: Number(process.argv[votd + 2] ?? 1) }, (_, i) => {
+    ? Array.from({ length: Number(process.argv[votd + 2]?.startsWith("--") ? 1 : process.argv[votd + 2] ?? 1) }, (_, i) => {
         const [y, m, d] = process.argv[votd + 1].split("-").map(Number);
         return votdClip(new Date(Date.UTC(y, m - 1, d + i)).toISOString().slice(0, 10));
       })
