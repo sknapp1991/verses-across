@@ -102,6 +102,7 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   "alvar-hymns": ["hooper"],
   "plotinus-enneads": ["mackenna"],
   sallustius: ["murray"],
+  siddur: ["singer"],
   "iamblichus-mysteries": ["taylor-iamblichus"],
   "porphyry-cave-nymphs": ["taylor-cave"],
   "porphyry-marcella": ["zimmern-marcella"],

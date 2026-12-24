@@ -374,6 +374,22 @@ each version's note lists any other changes (for example Pragmatism's capitals s
 - **The Idea of the Holy**, Rudolf Otto, tr. John W. Harvey, third impression, revised with additions (Oxford University Press, 1925); public domain in the US (published 1925). From archive.org's scan of that printing (ideaofholy0000rudo_t8y9), settled against scans of the 1923 and 1929 printings, every verse read against the page images and checked by independent samples; the print's own spellings and slips are kept. Footnotes, the translator's preface and notes, the index and Appendix XII are left out.
 - **Mysticism**, Evelyn Underhill, 12th edition, revised (London: Methuen, 1930): public domain in the United States (published 1930; US term ended Jan 1 2026), and in the UK/EU (author died 1941). Settled from the OCR of archive.org `in.ernet.dli.2015.24525` against three later printings of the same setting (`mysticism0000evel_d4d6`, `_n4o3`, `_s2q6`) and the 1912 text (`mysticismstudyin0000evel_w8a5`), then read in full against the page images by six readers; footnotes, prefaces, rows of dots between paragraphs, the Appendix, bibliography and index are left out.
 
+## Gap list, row 4: the Authorised Daily Prayer Book, weekday services (added Dec 23 2026, `scripts/import-siddur.ts`)
+
+- **The Authorised Daily Prayer Book of the United Hebrew Congregations of the British Empire**, with a new
+  translation by the Rev. S. Singer, ninth edition (London: Eyre and Spottiswoode, 1912). Public domain in the
+  United States (published 1912; Singer died in 1906; the translation was first published in 1890). Scan:
+  archive.org `AuthorisedDailyPrayerBook9thEdition1912`. `theauthoriseddai00unknuoft` holds the same page images, so it
+  is a second OCR of that scan, not a second copy.
+- English only: the weekday Morning, Afternoon and Evening Services, Grace after Meals and the Prayers before
+  retiring to rest at night. Footnotes are left out except the prayers printed in them and one note on the
+  Ten Days of Penitence ("seal us"). Headings and lines in [square brackets] are supplied by this site (traditional
+  names, and one note that the Reader's repetition is not said in the evening).
+- Proofreading: a vote of three OCR readings of the one scan (its archive.org OCR, the second OCR above, Windows' OCR),
+  a comparison with the OCR of the 1904 printing (`authoriseddailyp00sing`), and checks on the page images where they
+  differed and at line ends without punctuation. No independent second scan of the ninth edition was used, and not every
+  word has been read against the images by eye. Every correction is a row in the importer.
+
 ## Gap list, batch 1: Tirukkural, Kabir, Shinran, Hujwiri, Aztec hymns (added Dec 22 2026, `scripts/import-gap-1.ts`)
 
 All public domain (published 1890-1921); editions, translators and sources are in each version's catalog attribution.
