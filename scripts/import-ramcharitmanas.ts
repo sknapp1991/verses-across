@@ -60,6 +60,8 @@ type Book = {
 
 /** Book I in any of the scans: from its head to the head of Book II. */
 const bookOne = (id: string) => ({ id, from: /^\s*BOOK\s+I\.?\s*$/m, to: /^\s*BOOK\s+(II|Il)\b|^\s*AYODHY\S{1,2}\s*$/im });
+/** Books III to V: one pair of patterns for all their witnesses (the 5th ed. volume held has Book I's volume only). */
+const later = (from: RegExp, to: RegExp) => ["rmyanaoftuls00tulauoft", "ramayanaoftulsid0000unse", "in.ernet.dli.2015.125813", "in.ernet.dli.2015.131627"].map((id) => ({ id, from, to }));
 const BOOKS: Record<string, Book> = {
   book1: {
     id: "rcm1",
@@ -77,6 +79,28 @@ const BOOKS: Record<string, Book> = {
       "230 Chaupái 229": 329,
     },
     witnesses: ["rmyanaoftuls00tulauoft", "ramayanaoftulsid0000unse", "in.ernet.dli.2015.125813", "in.ernet.dli.2015.103982"].map(bookOne),
+  },
+  book3: {
+    id: "rcm3",
+    from: 446,
+    to: 485,
+    oddNumbers: {},
+    witnesses: later(/^\s*(BOOK\s+(III|Ill)\b|THE\s+FOREST\.)/m, /^\s*(I\s+)?(BOOK\s+IV\b|KISHKINDH)/m),
+  },
+  book4: {
+    id: "rcm4",
+    from: 488,
+    to: 509,
+    oddNumbers: {},
+    witnesses: later(/^\s*(I\s+)?(BOOK\s+IV\b|KISHKINDH)/m, /^\s*(BOOK\s+V\b|THE\s+BEAUTIFUL)/m),
+  },
+  book5: {
+    id: "rcm5",
+    from: 512,
+    to: 549,
+    // Chhand 1–2 follows Chhand 1, and then comes Chhand 8
+    oddNumbers: { "534 Chhand 1–2": 1, "549 Chhand 8": 8 },
+    witnesses: later(/^\s*(BOOK\s+V\b|THE\s+BEAUTIFUL)/m, /^\s*(BOOK\s+VI\b|LANK)/m),
   },
 };
 
@@ -292,7 +316,7 @@ function blocks(name: string, pages: Page[], join: (a: string, b: string) => str
           continue;
         }
         fresh = false;
-        if (!/^(Sanskrit Invocation|(Chaupái|Dohá|Chhand|Sorathá) \d{1,3}(–\d{1,3})?)$/.test(head)) throw new Error(`${name} p${p.page}: unread head "${head}"`);
+        if (!/^(Sanskrit Invocation|(Chaupái|Dohá|Chhand|Sorathá)( \d{1,3}(–\d{1,3})?)?)$/.test(head)) throw new Error(`${name} p${p.page}: unread head "${head}"`);
         out.push({ page: p.page, head, paras: [], notes: [] });
         continue;
       }
@@ -321,6 +345,11 @@ function checkNumbers(name: string, B: Book, bs: Block[]) {
   const bad: string[] = [];
   const used = new Set<string>();
   for (const b of bs) {
+    // a head the print leaves unnumbered counts as the one that was due
+    if (/^(Chaupái|Dohá|Chhand|Sorathá)$/.test(b.head)) {
+      last[b.head] = (last[b.head] ?? 0) + 1;
+      continue;
+    }
     const m = /^(\S+) (\d+)(?:–(\d+))?$/.exec(b.head);
     if (!m) continue;
     const key = `${b.page} ${b.head}`;
@@ -341,6 +370,9 @@ function checkNumbers(name: string, B: Book, bs: Block[]) {
   if (bad.length) throw new Error(`${name}: numbering:\n${bad.join("\n")}`);
 }
 
+/** Words the print sets with a grave accent (each seen on the page image). */
+const PRINTED_GRAVES = /Bràhmans|Ràma|Umà|Nàrad|Jámbavàn|Trijatà|Hanumàn|Sùrpa|Raghurài/g;
+
 /** The figures the print has in the text of the poem (checked on the page images). */
 const FIGURES = /(?<![\d,])(84|87,000|320|4,00,000|1,00,000|25,000|10,000|1631|9th)(?!\d|,\d)/g;
 
@@ -348,7 +380,7 @@ function check(where: string, t: string) {
   const fail = (what: string) => `${where}: ${what}: ${JSON.stringify(t.slice(0, 200))}`;
   if (/[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u200b-\u200f\ufeff\ufffd]/.test(t)) return fail("control or stray character");
   if (/[“”‘’«»]/.test(t)) return fail("curly or angle quotes");
-  if (/\[\d+\]|_|=|\{|\}|<|>|&[a-z]+;|\^|¶|#|\\|•|■|[¢@®°|~$%*†‡/]|[åäàâ]/.test(t.replace(/Bràhmans/g, ""))) return fail("markup or an OCR mark");
+  if (/\[\d+\]|_|=|\{|\}|<|>|&[a-z]+;|\^|¶|#|\\|•|■|[¢@®°|~$%*†‡/]|[åäàâ]/.test(t.replace(PRINTED_GRAVES, ""))) return fail("markup or an OCR mark");
   if ((t.match(/\(/g) ?? []).length !== (t.match(/\)/g) ?? []).length) return fail("unbalanced round brackets");
   if (/\[|\]/.test(t) && (t.match(/\[/g) ?? []).length !== (t.match(/\]/g) ?? []).length) return fail("unbalanced square brackets");
   if (/\d/.test(t.replace(FIGURES, ""))) return fail("a figure");
@@ -418,7 +450,7 @@ async function run(name: string, prep: boolean) {
   const chapters: Chapter[] = [];
   let pending: Block[] = [];
   for (const b of bs) {
-    const m = /^Chaupái (\d+)$/.exec(b.head);
+    const m = /^Chaupái( \d+)?$/.exec(b.head);
     if (m) chapters.push({ title: "", verses: [] });
     if (!chapters.length) {
       pending.push(b);

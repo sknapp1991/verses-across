@@ -1,0 +1,10 @@
+# Quotation marks the print itself leaves unpaired, each seen on the page image. "fault<TAB>why".
+" closes nothing at 27:2	pdf 472: no opening mark for "O Hari, Hari!"
+" closes nothing at 31:1	pdf 476: no opening mark for the speech that ends "virtue and learning."
+" closes nothing at 43:2	pdf 484-485: no opening mark before "Listen, reverend sir"
+# Unpaired in print but not reported by the check (they cancel each other out, or the next paragraph reopens):
+#   pdf 449: single mark opened at "'Never, O Lord" is never closed
+#   pdf 459-460: "I will explain the whole matter in brief" is never closed
+# Paragraphs that open again with the mark of a speech already open, which the check passes over (chapter:verse):
+#   11:1 …'So be it,' said Lakshmis lord…
+#   21:1 …"Among gods, men and demons, s…

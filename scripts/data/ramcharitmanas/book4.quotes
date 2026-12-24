@@ -1,0 +1,7 @@
+# Quotation marks the print itself leaves unpaired, each seen on the page image. "fault<TAB>why".
+" closes nothing at 30:1	pdf 508: no opening mark before "You are quite competent"
+' never closed from 6:1	pdf 492: "'Wait for me a fortnight" is never closed
+# Unpaired in print but not reported by the check (they cancel each other out, or the next paragraph reopens):
+#   pdf 505: "without water to drink we shall all die. is never closed
+#   pdf 507: no opening mark before "Glory to Jatáyu"
+# Paragraphs that open again with the mark of a speech already open, which the check passes over (chapter:verse):
