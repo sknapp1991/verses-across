@@ -3,6 +3,8 @@
 // Run: npx tsx scripts/test-sync-merge.mts
 import { mergeEntries, noteTime, resolveByOwnTime, restoreDropped, TOMBSTONE_DAYS, unionEntries, withoutUnsentEmpty, withUnknownAreas, type Entries } from "../src/lib/sync-merge";
 import { migrateOff } from "../src/lib/my-scriptures";
+import { cleanPlace, nextPlace, placeTime } from "../src/lib/last-place";
+import { cleanCustomPlans } from "../src/lib/plans";
 import { cleanLetterSpacing, cleanWordSpacing, LETTER_SPACINGS, SPACING_KEYS, SPACING_OFF_JSON, WORD_SPACINGS } from "../src/lib/text-spacing";
 let pass = 0, fail = 0;
 const check = (name: string, got: unknown, want: unknown) => {
@@ -222,6 +224,84 @@ check("an older plain note has no time", noteTime(JSON.stringify("plain")), 0);
   sync(P);
   check("depth: a removal marker takes nothing", size(P, "path"), 3);
   check("depth: the server holds the list again", (JSON.parse(server!.path.v!) as string[]).length, 3);
+}
+
+/* the last place read ("place", Dec 23, user test D1): one entry per site, each with its own time, never taken back */
+{
+  const place = (k: string, at: number, v?: string) => JSON.stringify({ k, at, ...(v ? { v } : {}) });
+  const opts = (stamp: number) => ({ stamp, keepsAll: true, stampFor: (_k: string, v: string) => placeTime(v) });
+  check("place: a clean place is kept", cleanPlace({ k: "bible/jhn/5", v: "16", at: 9 }), { k: "bible/jhn/5", v: "16", at: 9 });
+  check("place: a bad verse is dropped, the chapter kept", cleanPlace({ k: "bible/jhn/5", v: "a b", at: 9 }), { k: "bible/jhn/5", at: 9 });
+  check("place: not a chapter key", [cleanPlace({ k: "bible/jhn", at: 9 }), cleanPlace({ k: "a:slug/x/1/2", at: 9 }), cleanPlace({ k: "bible/jhn/0", at: 9 })], [null, null, null]);
+  check("place: no time, or junk", [cleanPlace({ k: "bible/jhn/5" }), cleanPlace("bible/jhn/5"), cleanPlace(null)], [null, null, null]);
+  check("place: its own time is read", [placeTime(place("bible/jhn/5", 42)), placeTime("not json"), placeTime('{"k":1}')], [42, 0, 0]);
+  // phone reads John 5 at 500; the laptop last read Genesis 1 at 100 and synced long ago (its area stamp is old)
+  const phone = mergeEntries({ scriptures: place("bible/jhn/5", 500, "16") }, null, {}, opts(500));
+  const laptop = mergeEntries({ scriptures: place("bible/gen/1", 100) }, phone, { scriptures: { at: 100, v: place("bible/gen/1", 100) } }, opts(100));
+  check("place: the laptop takes the phone's newer place", laptop.scriptures.v, place("bible/jhn/5", 500, "16"));
+  // the laptop then reads on (Genesis 2 at 600, its stamp lagging): its own time wins over the phone's
+  const later = mergeEntries({ scriptures: place("bible/gen/2", 600) }, laptop, laptop, opts(100));
+  check("place: a place read later wins, whatever the area stamp", later.scriptures, { at: 600, v: place("bible/gen/2", 600) });
+  // the other site's place is its own entry: Library Across never overwrites the scriptures' place
+  const both = mergeEntries({ library: place("dickens-ac/ch/3", 700) }, later, {}, opts(700));
+  check("place: one entry per site", Object.keys(both).sort(), ["library", "scriptures"]);
+  check("place: a removal marker takes nothing", mergeEntries({ scriptures: place("bible/gen/2", 600) }, { scriptures: { at: 9999, v: null } }, later, opts(600)).scriptures.v, place("bible/gen/2", 600));
+  // an older client (no "place" area) passes it through untouched, and a later new client still reads it
+  const older = withUnknownAreas({ goals: {}, plans: {} } as Record<string, Entries>, { place: both, goals: {} });
+  check("place: an older client carries the area untouched", older.place, both);
+  check("place: a device that never had one gets it", mergeEntries({}, older.place, {}, opts(0)).scriptures.v, place("bible/gen/2", 600));
+  // the area stamp is 0 for places (sync.ts): only each place's own time counts
+  check("place: an old place doesn't win by a fresh area stamp", mergeEntries({ scriptures: place("bible/gen/1", 100) }, { scriptures: { at: 500, v: place("bible/jhn/5", 500) } }, {}, opts(0)).scriptures.v, place("bible/jhn/5", 500));
+
+  // clock skew (Fable, Dec 23): a phone whose clock runs an hour fast, then a normal read on the laptop
+  const HOUR = 3_600_000;
+  const T = 1_800_000_000_000;
+  const fast = nextPlace(undefined, "bible/jhn/5", "16", T + HOUR)!; // the phone, an hour ahead
+  const phoneUp = mergeEntries({ scriptures: JSON.stringify(fast) }, null, {}, opts(0));
+  const lap0 = mergeEntries({ scriptures: place("bible/gen/1", T - 10) }, phoneUp, {}, opts(0));
+  check("skew: the laptop takes the phone's place", JSON.parse(lap0.scriptures.v!).k, "bible/jhn/5");
+  // a minute later the laptop (right clock) reads Romans 8: its place must still be newer than the phone's
+  const lapRead = nextPlace(JSON.parse(lap0.scriptures.v!), "bible/rom/8", undefined, T + 60_000)!;
+  check("skew: a later read is stamped after the fast place", lapRead.at > fast.at, true);
+  const lap1 = mergeEntries({ scriptures: JSON.stringify(lapRead) }, phoneUp, lap0, opts(0));
+  check("skew: the later read wins on the laptop", JSON.parse(lap1.scriptures.v!).k, "bible/rom/8");
+  const phone1 = mergeEntries({ scriptures: JSON.stringify(fast) }, lap1, phoneUp, opts(0));
+  check("skew: and on the fast phone", JSON.parse(phone1.scriptures.v!).k, "bible/rom/8");
+  // without the fix (the plain clock time) it would have lost: the test can fail
+  check("skew: planted, a plain clock time loses to the fast place", T + 60_000 > fast.at, false);
+  // the same place again changes nothing; a new verse in it moves it on, keeping the chapter
+  check("place: the same chapter again is no change", nextPlace(lapRead, "bible/rom/8", undefined, T + 70_000), null);
+  check("place: a verse moves it on (still after the fast place)", nextPlace(lapRead, "bible/rom/8", "28", T + 80_000), { k: "bible/rom/8", v: "28", at: lapRead.at + 1 });
+  check("place: the same verse is no change", nextPlace({ k: "bible/rom/8", v: "28", at: 5 }, "bible/rom/8", "28", 9), null);
+  check("place: scrolling another chapter makes it the place", nextPlace({ k: "bible/rom/8", v: "28", at: 5 }, "bible/jhn/1", "3", 9), { k: "bible/jhn/1", v: "3", at: 9 });
+  check("place: not a chapter key", nextPlace(undefined, "nope", "1", 9), null);
+}
+
+/* the reader's own plans ("custom", Dec 23, user test D2): entry by entry, one per plan */
+{
+  const ref = { work: "bible", book: "jhn", chapter: 1 };
+  const plan = (id: string, created: number) => ({ id, name: `Plan ${id}`, created, days: [{ refs: [ref], note: "Read slowly" }] });
+  check("custom: well-formed plans are kept", cleanCustomPlans([plan("my-a", 1)]).length, 1);
+  check(
+    "custom: broken plans are dropped",
+    cleanCustomPlans([{ id: "x" }, { id: "y", name: "Y", days: [{ refs: [{ work: "bible", book: "jhn", chapter: 1.5 }] }] }, null, "z", plan("my-b", 2)]).map((p) => p.id),
+    ["my-b"],
+  );
+  check("custom: not a list", cleanCustomPlans({ id: "x" }), []);
+  const v = (p: ReturnType<typeof plan>) => JSON.stringify(p);
+  // the phone makes plan A (synced); the laptop, not yet synced, made plan B
+  const phone = mergeEntries({ "my-a": v(plan("my-a", 10)) }, null, {}, { stamp: 10 });
+  const laptop = mergeEntries({ "my-b": v(plan("my-b", 20)) }, phone, {}, { stamp: 20 });
+  check("custom: both devices' plans end up on the laptop", Object.keys(laptop).sort(), ["my-a", "my-b"]);
+  const phone2 = mergeEntries({ "my-a": v(plan("my-a", 10)) }, laptop, phone, { stamp: 10 });
+  check("custom: and on the phone", Object.keys(phone2).sort(), ["my-a", "my-b"]);
+  // the phone deletes plan A: the laptop's copy goes too
+  const phone3 = mergeEntries({ "my-b": v(plan("my-b", 20)) }, phone2, phone2, { stamp: 30 });
+  check("custom: a deleted plan is a removal marker", phone3["my-a"], { at: 30, v: null });
+  const laptop2 = mergeEntries({ "my-a": v(plan("my-a", 10)), "my-b": v(plan("my-b", 20)) }, phone3, laptop, { stamp: 20 });
+  check("custom: and it leaves the other device", laptop2["my-a"].v, null);
+  // an older client carries the area as it came
+  check("custom: an older client carries the area untouched", withUnknownAreas({ plans: {} } as Record<string, Entries>, { custom: phone3 }).custom, phone3);
 }
 
 console.log(`${pass} passed, ${fail} failed`);

@@ -27,6 +27,8 @@ export const ALLOWED_PAGES = [
   "/word-journeys",
   "/aleph-alpha-alif",
 ] as const;
+/** The pages about texts their communities keep private (restricted-doorways.ts; RESTRICTED_TEXTS_RULE points to them). */
+const DOORWAY_PAGES = ["/read/druze-epistles-of-wisdom", "/read/alawite-sacred-books", "/read/aboriginal-secret-sacred"];
 /** Pages with one slug after them: an article (/articles/<slug>) or a theme (/themes/<id>). */
 const SLUG_PAGES = ["/articles/", "/themes/"];
 const SLUG = /^[a-z0-9][a-z0-9-]{0,80}$/;
@@ -50,7 +52,7 @@ export function safeInternalPath(raw: string): string | null {
     if (!/^#v\d{1,3}[a-z]?$/.test(hash)) return null;
   }
   if (p.length > 1) p = p.replace(/\/+$/, "");
-  if ((ALLOWED_PAGES as readonly string[]).includes(p)) return hash ? null : p;
+  if ((ALLOWED_PAGES as readonly string[]).includes(p) || DOORWAY_PAGES.includes(p)) return hash ? null : p;
   for (const pre of SLUG_PAGES) if (p.startsWith(pre) && SLUG.test(p.slice(pre.length))) return hash ? null : p;
   if (READ.test(p)) return p + hash;
   return null;

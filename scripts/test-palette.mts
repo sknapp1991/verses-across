@@ -231,10 +231,12 @@ check("night: softened text", /--ink: #d8d4cc;/.test(nightBlock), true);
 check("night: no pure white", /#fff(fff)?\b/i.test(nightBlock), false);
 check("night: dark colour scheme", /color-scheme: dark;/.test(nightBlock), true);
 for (const p of ["sepia", "night", "olive", "seashell"]) check(`${p} shows tradition tags`, css.includes(`html[data-palette="${p}"] .trad-tag`), true);
-// Classic is exactly as it was (Dec 1): its two blocks, byte for byte
-const classicBlocks = (s: string) => s.replace(/\r\n/g, "\n").match(/\n:root \{[^}]*\}\n\n\.dark \{[^}]*\}/)?.[0] ?? "missing";
+// Classic is exactly as it was (Dec 1): its two blocks, byte for byte, but for --faint, moved to AA by the a11y pass
+// (Dec 23; scripts/test-a11y-basics.mts checks its contrast)
+const classicBlocks = (s: string) =>
+  (s.replace(/\r\n/g, "\n").match(/\n:root \{[^}]*\}\n\n\.dark \{[^}]*\}/)?.[0] ?? "missing").replace(/\n  --faint: #[0-9a-f]{6};/g, "");
 const before = execFileSync("git", ["show", "e62f01f65:src/app/globals.css"], { encoding: "utf8", cwd: new URL("..", import.meta.url) });
-check("Classic unchanged since it shipped", classicBlocks(css) === classicBlocks(before), true);
+check("Classic unchanged since it shipped (but --faint)", classicBlocks(css) === classicBlocks(before), true);
 // the generated tokens match their source
 check("build-palettes.mts output is up to date", palettesUpToDate(), true);
 check("tags are two letters and unique", tags.every((t) => /^[A-Z][a-z]$/.test(t)) && new Set(tags).size === tags.length, true);

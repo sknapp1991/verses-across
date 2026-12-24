@@ -28,7 +28,7 @@ import {
 import { loadOfflineIndex, themeLinksFor, type ThemeLink } from "@/lib/landing-server";
 import { jsonLdHtml, pageMetadata, SITE_IMAGE } from "@/lib/page-meta";
 import { ogImagePath } from "@/lib/seo-shared";
-import { versionAuthenticity, workAuthenticity } from "@/lib/authenticity";
+import { versionAuthenticity, workAuthenticity, workPageAuthenticity } from "@/lib/authenticity";
 import { AuthenticityLabel } from "./authenticity-label";
 import { bookByline } from "@/lib/book-match";
 import { SITE_NAME, SITE_ORIGIN, SITE_SIDE } from "@/lib/site";
@@ -63,6 +63,10 @@ async function pageVersions(l: Page): Promise<{ versions: Version[]; known: bool
   if (l.kind === "work") return { versions: versionsForWork(l.work), known: true, counts: l.books.length > 1 ? versionBookCounts(l.work, l.books, offline) : null };
   return { ...versionsWithBook(l.work, l.book.id, offline), counts: null };
 }
+
+/** A breadcrumb link: small text with an invisible ~28px-tall touch area (WCAG's 24px; a11y pass, Dec 23), the page
+ * unmoved, short of the back link above and of the next line when the crumbs wrap. */
+const CRUMB = "relative hover:text-muted hover:underline after:absolute after:-inset-x-1 after:-inset-y-1.5 after:content-['']";
 
 export async function landingMetadata(l: Page): Promise<Metadata> {
   const { versions } = await pageVersions(l);
@@ -221,20 +225,20 @@ export async function LandingPage({ l }: { l: Page }) {
             ← Back to reading
           </BackLink>
           <nav aria-label="Breadcrumb" className="text-xs font-medium uppercase tracking-wider text-faint">
-            <Link href={DIRECTORY_PATH} className="hover:text-muted hover:underline">
+            <Link href={DIRECTORY_PATH} className={CRUMB}>
               {DIRECTORY_NAME}
             </Link>
             {shelf && (
               <>
                 {" › "}
-                <Link href={directoryHref(shelf.religion.id)} className="hover:text-muted hover:underline">
+                <Link href={directoryHref(shelf.religion.id)} className={CRUMB}>
                   {shelf.religion.name}
                 </Link>
                 {/* the shelf too, unless a work's books fill several (the Bible: Old and New Testament…) */}
                 {(l.kind === "book" || shelf.collections.length === 1) && (
                   <>
                     {" › "}
-                    <Link href={directoryHref(shelf.religion.id, shelf.collections[0].id)} className="hover:text-muted hover:underline">
+                    <Link href={directoryHref(shelf.religion.id, shelf.collections[0].id)} className={CRUMB}>
                       {shelf.collections[0].name}
                     </Link>
                   </>
@@ -244,20 +248,20 @@ export async function LandingPage({ l }: { l: Page }) {
             {l.kind === "book" && (
               <>
                 {" › "}
-                <Link href={`/read/${l.work}`} className="hover:text-muted hover:underline">
+                <Link href={`/read/${l.work}`} className={CRUMB}>
                   {workName(l.work)}
                 </Link>
               </>
             )}
           </nav>
           <h1 className="font-serif text-3xl font-semibold text-ink">{name}</h1>
-          {/* the whole work's "Authenticity disputed" (a version's is under its credits below) */}
-          {/* (a book's page only when the label covers that book: the Yezidi hymns don't carry it) */}
-          {workAuthenticity(l.work, l.kind === "book" ? l.book.id : undefined) && (
-            <AuthenticityLabel notes={[workAuthenticity(l.work, l.kind === "book" ? l.book.id : undefined)!]} />
-          )}
           {/* a Library book's author under its title (user test Dec 23, H5) */}
           {bookByline(l.work) && <p className="-mt-2 font-serif text-lg text-muted">{bookByline(l.work)}</p>}
+          {/* the whole work's "Authenticity disputed" (a version's is under its credits below) */}
+          {/* (a book's page only when the label covers that book: the Yezidi hymns don't carry it) */}
+          {[l.kind === "book" ? workAuthenticity(l.work, l.book.id) : workPageAuthenticity(l.work, l.books.length)].map(
+            (n) => n && <AuthenticityLabel key={n.work} notes={[n]} />,
+          )}
           <p>{landingIntro(l, versions, SITE_NAME, known)}</p>
           {landingNotes(l).map((n) => (
             <p key={n} className="text-sm">

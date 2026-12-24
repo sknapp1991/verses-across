@@ -3,7 +3,8 @@
  * Reading plans: a scripture (or, on Library Across, a classic novel) split into daily readings. Progress is the "studied" mark on each chapter
  * (the same tick as "Mark as studied" at the end of a chapter, so it shows in My Study and the library).
  * The plans you've started (and when) are kept on this device, and so are the reader's own plans (made by the helper,
- * create_study_plan in src/lib/helper/tools.ts): a list of days, each with its chapters and an optional note.
+ * create_study_plan in src/lib/helper/tools.ts): a list of days, each with its chapters and an optional note. With sync
+ * on, both travel to the other devices (sync.ts: "plans" for the started ones, "custom" for the reader's own, Dec 23).
  */
 import { useSyncExternalStore } from "react";
 import { booksOfWork, type BookRef } from "./catalog";
@@ -196,7 +197,7 @@ export function recordFinished(id: string, start: number) {
   }
 }
 
-/* ---------- the reader's own plans (this device; made by the helper) ---------- */
+/* ---------- the reader's own plans (made by the helper; synced in the "custom" area) ---------- */
 
 export type CustomPlan = { id: string; name: string; created: number; days: { refs: BookRef[]; note?: string }[] };
 const CUSTOM = "va-plans-custom:v1";
@@ -204,22 +205,30 @@ let custom: CustomPlan[] | null = null;
 const NONE: CustomPlan[] = [];
 const isRef = (r: unknown): r is BookRef =>
   !!r && typeof r === "object" && typeof (r as BookRef).work === "string" && typeof (r as BookRef).book === "string" && Number.isInteger((r as BookRef).chapter);
+/** The reader's own plans that are well formed (from storage or another device); anything else is dropped. */
+export function cleanCustomPlans(v: unknown): CustomPlan[] {
+  return Array.isArray(v)
+    ? v.filter(
+        (p): p is CustomPlan =>
+          !!p && typeof p.id === "string" && typeof p.name === "string" && Array.isArray(p.days) && p.days.every((d: { refs?: unknown }) => Array.isArray(d?.refs) && d.refs.every(isRef)),
+      )
+    : [];
+}
 function readCustom(): CustomPlan[] {
   if (custom) return custom;
   try {
-    const v: unknown = JSON.parse(localStorage.getItem(CUSTOM) ?? "[]");
-    custom = Array.isArray(v)
-      ? v.filter(
-          (p): p is CustomPlan =>
-            !!p && typeof p.id === "string" && typeof p.name === "string" && Array.isArray(p.days) && p.days.every((d: { refs?: unknown }) => Array.isArray(d?.refs) && d.refs.every(isRef)),
-        )
-      : [];
+    custom = cleanCustomPlans(JSON.parse(localStorage.getItem(CUSTOM) ?? "[]"));
   } catch {
     custom = [];
   }
   return custom;
 }
-function writeCustom(next: CustomPlan[]) {
+/** Replace the reader's own plans (from sync: not a change of this device's, so no stamp). Oldest first. */
+export function setCustomPlansFromSync(list: unknown[]) {
+  writeCustom(cleanCustomPlans(list).sort((a, b) => (a.created ?? 0) - (b.created ?? 0)), true);
+}
+function writeCustom(next: CustomPlan[], fromSync = false) {
+  if (!fromSync) touch("custom"); // (sync carries it to the other devices)
   custom = next;
   try {
     localStorage.setItem(CUSTOM, JSON.stringify(next));

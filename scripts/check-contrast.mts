@@ -6,8 +6,9 @@
  * Run: npx tsx scripts/check-contrast.mts   (add --verbose to list every set)
  *
  * Text pairs need WCAG AA (4.5:1); UI parts (the accent as a button or dot, the "today" ring, the "heard" bar) need 3:1.
- * Classic is the look from before palettes and is kept as it was on purpose: its own shortfalls (its --faint) are
- * reported but never fail the run. Anything else short (any other look, or any accent pair, Classic's included) fails.
+ * Every pair must pass, Classic's included: its --faint used to be under 4.5:1 and was let through; the a11y pass
+ * (Dec 23) fixed it, and grey and faint text are now also checked on the accent and glow tints (a selected or
+ * highlighted row), where Warm dark's faint was 3.86:1.
  * The tokens are built by scripts/build-palettes.mts; this file checks them independently (its own WCAG maths).
  */
 import { readFileSync } from "node:fs";
@@ -44,7 +45,6 @@ const looks: Record<string, Record<string, string>> = {
   "night dark": { ...root, ...dark, ...block('html[data-palette="night"] {') },
 };
 const ACCENTS = ["auto", "teal", "indigo", "wine", "forest", "amber", "slate"];
-const ACCENT_TOKENS = new Set(["accent", "accent-ink", "accent-soft", "accent-text"]);
 
 const lum = (h: string) =>
   [0, 2, 4]
@@ -67,6 +67,8 @@ function pairsFor(classic: boolean): Pair[] {
     // (the site uses the accent itself as small link text in many places: every look but Classic keeps that AA)
     if (!classic) pairs.push([`accent as text/${s}`, "accent", s, 4.5]);
   }
+  // grey and faint text inside a selected or highlighted row (the accent tint, the "today"/highlight tint)
+  for (const s of ["accent-soft", "glow-soft"]) pairs.push([`muted/${s}`, "muted", s, 4.5], [`faint/${s}`, "faint", s, 4.5]);
   pairs.push(["accent-ink/accent (button)", "accent-ink", "accent", 4.5], ["accent-text/accent-soft", "accent-text", "accent-soft", 4.5], ["ink/accent-soft", "ink", "accent-soft", 4.5], ["ink/glow-soft", "ink", "glow-soft", 4.5]);
   // a chosen pill: text-accent on bg-accent-soft (controls.tsx Choices)
   if (!classic) pairs.push(["accent/accent-soft (chosen pill)", "accent", "accent-soft", 4.5]);
@@ -96,7 +98,6 @@ for (const [name, base] of Object.entries(looks)) {
     // an accent laid over Classic must pass its own pairs, the accent-as-text ones included
     const pairs = pairsFor(classic).concat(classic && acc !== "auto" ? [["paper", "panel", "raised"].map((s): Pair => [`accent as text/${s}`, "accent", s, 4.5]), [["accent/accent-soft (chosen pill)", "accent", "accent-soft", 4.5] as Pair]].flat() : []);
     const fails: string[] = [];
-    let known = 0;
     let lowest = Infinity;
     for (const [label, f, b, min] of pairs) {
       if (!t[f] || !t[b]) {
@@ -106,26 +107,24 @@ for (const [name, base] of Object.entries(looks)) {
       const r = ratio(t[f], t[b]);
       lowest = Math.min(lowest, r / min);
       if (r < min) {
-        // Classic's own (non-accent) shortfalls are kept as they were on purpose
-        if (classic && !ACCENT_TOKENS.has(f) && !ACCENT_TOKENS.has(b)) known++;
         fails.push(`${label} ${r.toFixed(2)} < ${min}`);
       }
     }
-    if (!classic) lowestAll = Math.min(lowestAll, lowest);
+    lowestAll = Math.min(lowestAll, lowest);
     total += pairs.length;
     sets++;
-    bad += fails.length - known;
-    const note = fails.length ? `${fails.length} short${known === fails.length ? " (Classic's own, kept as it was)" : ""}: ${fails.join("; ")}` : "ALL PASS";
-    if (verbose || fails.length - known > 0 || (acc === "auto" && fails.length)) console.log(`${name.padEnd(12)} + ${acc.padEnd(6)} ${pairs.length} pairs: ${note} (tightest ${lowest.toFixed(2)}x)`);
-    row.push(`${acc} ${fails.length - known ? "FAIL" : "ok"} ${lowest.toFixed(2)}x`);
+    bad += fails.length;
+    const note = fails.length ? `${fails.length} short: ${fails.join("; ")}` : "ALL PASS";
+    if (verbose || fails.length) console.log(`${name.padEnd(12)} + ${acc.padEnd(6)} ${pairs.length} pairs: ${note} (tightest ${lowest.toFixed(2)}x)`);
+    row.push(`${acc} ${fails.length ? "FAIL" : "ok"} ${lowest.toFixed(2)}x`);
   }
   summary.push(`${name.padEnd(12)} ${row.join(" | ")}`);
 }
 console.log("\nlook x mode   accents (tightest margin over the minimum)");
 for (const s of summary) console.log(s);
-console.log(`\n${sets} sets, ${total} pairs; tightest margin outside Classic's own tokens: ${lowestAll.toFixed(2)}x the minimum`);
+console.log(`\n${sets} sets, ${total} pairs; tightest margin: ${lowestAll.toFixed(2)}x the minimum`);
 if (bad) {
   console.log(`${bad} failing pairs`);
   process.exit(1);
 }
-console.log("no failing pairs (Classic's own --faint shortfall is reported above and kept on purpose)");
+console.log("no failing pairs");

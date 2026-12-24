@@ -30,6 +30,16 @@ export function workAuthenticity(work: string, book?: string): AuthenticityNote 
   return { work, note: w.authenticityNote };
 }
 
+/**
+ * The note for a work's own page, at its head: only when the label covers at least half of its `books` (the Yezidi
+ * books), so one disputed account (the Martyrdom of Ignatius) doesn't seem to mark the whole collection. That book's
+ * own page, the reader and the lists still show it.
+ */
+export function workPageAuthenticity(work: string, books: number): AuthenticityNote | undefined {
+  const covered = catalog.works.find((x) => x.id === work)?.authenticityBooks;
+  return covered && covered.length * 2 < books ? undefined : workAuthenticity(work);
+}
+
 /** A version's own note, when that version's text is disputed (not its work's). */
 export function versionAuthenticity(id: string): AuthenticityNote | undefined {
   const v = getVersion(id);

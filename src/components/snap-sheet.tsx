@@ -23,7 +23,7 @@ export function SheetChevron({ peek, onToggle, noun }: { peek: boolean; onToggle
       onClick={onToggle}
       aria-label={peek ? `Show ${noun}` : "Lower to the bottom bar"}
       aria-expanded={!peek}
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-accent/10 hover:text-ink"
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-accent-soft hover:text-ink"
     >
       <ChevronDown width={20} height={20} className={peek ? "rotate-180" : ""} />
     </button>

@@ -7,12 +7,16 @@
  * Verse text: tap = highlight (in highlight mode) / read aloud from here (player open) / menu;
  *             double-tap a word = search for it.
  */
-import { createContext, useContext, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { removeItem, type StudyItem, type StudyKind } from "@/lib/study";
 import { toast } from "@/lib/ui-store";
 import { readerInk, useSettings } from "@/lib/settings";
 import { ClockIcon, NoteIcon, StarIcon, TrashIcon } from "./icons";
 import { useTapGestures, type TapPoint } from "./use-gestures";
+
+/** The id of the one hidden how-to the verse numbers point to (rendered by VerseQuick, once per reader). */
+export const VERSE_BOX_HELP_ID = "verse-box-help";
+export const VERSE_BOX_HELP = "Opens favorite, study later, highlight, listen and note. Long-press or right-click for all options.";
 
 export type Marks = Partial<Record<StudyKind, StudyItem>>;
 
@@ -35,6 +39,13 @@ const useVerse = () => useContext(VerseCtx)!;
 export function VerseBox({ v, label, size = "md", m }: { v: string; label: string; size?: "sm" | "md"; m?: Marks }) {
   const a = useVerse();
   const el = useRef<HTMLButtonElement>(null);
+  const keyAt = useRef(0);
+  const upAt = useRef(0);
+  // The how-to hint (VERSE_BOX_HELP) is said once, on the page's first verse number only, not on every verse
+  useEffect(() => {
+    const b = el.current;
+    if (b && document.querySelector("[data-verse-box]") === b) b.setAttribute("aria-describedby", VERSE_BOX_HELP_ID);
+  }, []);
   const g = useTapGestures({
     onTap: () => a.boxTap(v, el.current?.getBoundingClientRect()),
     onDouble: () => a.boxDouble(v),
@@ -53,16 +64,39 @@ export function VerseBox({ v, label, size = "md", m }: { v: string; label: strin
       ref={el}
       type="button"
       onPointerDown={stop(g.onPointerDown)}
-      onPointerUp={stop(g.onPointerUp)}
+      onPointerUp={(e) => {
+        e.stopPropagation();
+        upAt.current = Date.now();
+        g.onPointerUp(e);
+      }}
       onPointerMove={stop(g.onPointerMove)}
       onPointerCancel={stop(g.onPointerCancel)}
       onContextMenu={stop(g.onContextMenu)}
-      onKeyDown={stop(g.onKeyDown)}
+      onKeyDown={(e) => {
+        e.stopPropagation();
+        keyAt.current = Date.now();
+        g.onKeyDown(e);
+      }}
+      // A screen reader's activate (VoiceOver / TalkBack double-tap) can arrive as a bare click with no pointer events
+      // (detail 0): open the small box then too. Real taps (detail 1+) are handled by the gestures above.
+      onClick={(e) => {
+        e.stopPropagation();
+        // (not the click a browser may add after Enter or Space, or after a tap, which the handlers above have already
+        // handled: opening twice would close the box again)
+        const now = Date.now();
+        if (e.detail === 0 && now - keyAt.current > 600 && now - upAt.current > 500) a.boxTap(v, el.current?.getBoundingClientRect());
+      }}
       data-no-swipe
-      aria-label={`Verse ${label}${fav ? ", favorite" : ""}${m?.later ? ", study later" : ""}. Tap: favorite, study later, highlight, listen. Double-tap: study later. Long-press: more.`}
+      data-verse-box={v}
+      // a short name, said for every verse; the how-to is said once, as a hint on the first number (the effect above)
+      aria-label={`Verse ${label}${fav ? ", favorite" : ""}${m?.later ? ", study later" : ""}, options`}
+      aria-haspopup="dialog"
       title="Tap: favorite, highlight, listen… · Double-tap: study later · Long-press or right-click: more"
       className={`relative inline-flex shrink-0 select-none items-center justify-center gap-0.5 rounded-md font-sans font-semibold tabular-nums text-accent transition-colors hover:bg-accent-soft after:absolute after:-inset-2.5 after:content-[''] ${
-        size === "sm" ? "mr-1 h-[1.35em] min-w-[1.35em] px-0.5 align-[0.12em] text-[0.62em] after:-inset-2" : "h-8 min-w-8 px-1 text-xs"
+        // (the touch area, a11y pass Dec 23: the small inline number is ~15px; its invisible ::after reaches ~27px
+        // wide and ~39px tall, over the gap between verses; on the right it stops at the margin (mr-1), short of the
+        // first letter)
+        size === "sm" ? "mr-1 h-[1.35em] min-w-[1.35em] px-0.5 align-[0.12em] text-[0.62em] after:-left-2 after:-right-1 after:-inset-y-3" : "h-8 min-w-8 px-1 text-xs"
       } touch-manipulation`}
     >
       {label}

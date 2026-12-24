@@ -30,7 +30,8 @@ async function main() {
   const disputedWorks = new Set<string>();
   for (const w of catalog.works) {
     if (!!w.authenticity !== !!w.authenticityNote) errors.push(`work ${w.id}: authenticity and authenticityNote go together`);
-    if (w.authenticity) disputedWorks.add(w.id);
+    // (a label limited to some books, authenticityBooks, leaves room for a version's own label on the other books)
+    if (w.authenticity && !w.authenticityBooks?.length) disputedWorks.add(w.id);
     if (w.authenticityBooks && !w.authenticity) errors.push(`work ${w.id}: authenticityBooks without authenticity`);
     for (const b of w.authenticityBooks ?? [])
       if (!catalog.religions.some((r) => r.collections.some((c) => c.items.some((it) => it.work === w.id && it.id === b))))

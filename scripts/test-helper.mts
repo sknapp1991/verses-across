@@ -25,7 +25,8 @@ import { providerOrder, runProviders, type Provider } from "../src/lib/helper/fa
 import { HELPER_SYSTEM, pageContextText } from "../src/lib/helper/prompt";
 import { findSiteLinks } from "../src/lib/helper/answer-links";
 import { BOOK_FACTS, BOOK_FACTS_RULE, bookFactsBlock, matchBookFacts } from "../src/lib/helper/book-facts";
-import { ANSWER_LENGTH, ASK_SYSTEM, ASK_SYSTEM_LIBRARY } from "../src/lib/ai";
+import { ANSWER_LENGTH, ASK_SYSTEM, ASK_SYSTEM_LIBRARY, RESTRICTED_TEXTS_RULE } from "../src/lib/ai";
+import { DOORWAYS, doorwayPath } from "../src/lib/restricted-doorways";
 import { askChoice, askedBefore, catalogLookup, getPassage, proposePlan, proposeSettings, openPage, openPanel, openPassage, resolveRef, resolveRefText, searchTexts, type ReadAsset } from "../src/lib/helper/server-tools";
 import { shardFile } from "../src/lib/search-text";
 import { allowedBooks } from "../src/lib/helper/scope";
@@ -360,6 +361,14 @@ async function loop(script: Script[], runTool?: (name: string, input: unknown) =
   check("links: no theme link before the theme list has loaded", findSiteLinks("/themes/forgiveness").length, 0);
   check("links: a rejected Markdown link shows its text only", findSiteLinks("[evil site](https://evil.example) and [Made up](/themes/nope)", THEMES).map((l) => [l.href, l.label]), [[null, "evil site"], [null, "Made up"]]);
   truthy("links: the window renders a rejected link as its text", readFileSync("src/components/ai-window.tsx", "utf8").includes(": <Fragment key={k}>{l.label}</Fragment>"));
+}
+
+/* ---------- texts a community keeps private (RESTRICTED_TEXTS_RULE, restricted-doorways.ts) ---------- */
+{
+  truthy("restricted: one frozen rule in the helper prompt and the fallbacks' prompt, none in Library's", HELPER_SYSTEM.includes(RESTRICTED_TEXTS_RULE) && ASK_SYSTEM.includes(RESTRICTED_TEXTS_RULE) && !ASK_SYSTEM_LIBRARY.includes(RESTRICTED_TEXTS_RULE));
+  truthy("restricted: never quote or reconstruct", /never quote/.test(RESTRICTED_TEXTS_RULE) && RESTRICTED_TEXTS_RULE.includes("reconstruct"));
+  check("restricted: the rule names every doorway page", DOORWAYS.map((d) => doorwayPath(d.id)).filter((p) => !RESTRICTED_TEXTS_RULE.includes(p)), []);
+  check("restricted: each is a tappable link in an answer", findSiteLinks(RESTRICTED_TEXTS_RULE).map((l) => l.href), DOORWAYS.map((d) => doorwayPath(d.id)));
 }
 
 /* ---------- who wrote it: the checked facts table (book-facts.ts; user test Dec 23, problem 2) ---------- */

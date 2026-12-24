@@ -15,7 +15,7 @@ import path from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { catalog } from "../src/lib/catalog";
-import { AUTHENTICITY_LABEL, authenticityLineForAI, authenticityNotes, disputedVersionsOf, fallbackAuthenticityLines, versionAuthenticity, workAuthenticity } from "../src/lib/authenticity";
+import { AUTHENTICITY_LABEL, authenticityLineForAI, authenticityNotes, disputedVersionsOf, fallbackAuthenticityLines, versionAuthenticity, workAuthenticity, workPageAuthenticity } from "../src/lib/authenticity";
 import { HELPER_SYSTEM, pageContextText } from "../src/lib/helper/prompt";
 import { catalogLookup, getPassage } from "../src/lib/helper/server-tools";
 import { AuthenticityLabel } from "../src/components/authenticity-label";
@@ -35,7 +35,7 @@ const read = (f: string) => readFileSync(path.join(root, f), "utf8");
 // --- which texts carry it (the reviewed list; a new one is a deliberate change to this list)
 const works = catalog.works.filter((w) => w.authenticity).map((w) => w.id);
 const versions = catalog.versions.filter((v) => v.authenticity).map((v) => v.id);
-ok(JSON.stringify(works) === JSON.stringify(["yezidi-books"]), `labelled works are the reviewed list (got ${works.join(", ")})`);
+ok(JSON.stringify(works) === JSON.stringify(["apostolic-fathers", "yezidi-books"]), `labelled works are the reviewed list (got ${works.join(", ")})`);
 ok(JSON.stringify(versions) === JSON.stringify(["ancl-longer"]), `labelled versions are the reviewed list (got ${versions.join(", ")})`);
 // a living faith's scripture is never labelled for traditional-authorship debates, nor its versions
 const NEVER = ["bible", "tanakh", "quran", "gita", "ggs", "aqdas", "hidden-words", "book-of-mormon", "doctrine-and-covenants", "pearl-of-great-price", "science-and-health", "heaven-and-hell", "holy-piby", "enoch", "thomas", "jubilees", "golden-verses", "sepher-yetzirah"];
@@ -62,12 +62,17 @@ ok(authenticityNotes("yezidi-books", ["joseph"], "yezidi-hymns").length === 0, "
 ok(!!workAuthenticity("yezidi-books") && !workAuthenticity("yezidi-books", "yezidi-hymns"), "the work's own page has it, the hymns' book page doesn't");
 ok(authenticityNotes("apostolic-fathers", ["ancl-longer"], "ignatius-romans").length === 1, "a version's note holds on any of its books");
 ok(authenticityNotes("yezidi-books").length === 1, "…with or without versions");
-ok(authenticityNotes("apostolic-fathers", ["ancl"]).length === 0, "Ignatius's shorter letters (ancl) get no label");
-const longer = authenticityNotes("apostolic-fathers", ["ancl", "ancl-longer"]);
+ok(authenticityNotes("apostolic-fathers", ["ancl"], "ignatius-romans").length === 0, "Ignatius's shorter letters (ancl) get no label");
+const longer = authenticityNotes("apostolic-fathers", ["ancl", "ancl-longer"], "ignatius-romans");
 ok(longer.length === 1 && longer[0].version === "ancl-longer" && longer[0].versionAbbr === versionAuthenticity("ancl-longer")?.versionAbbr, "the longer form gets its own note, named");
 ok(authenticityNotes("bible", ["ancl-longer"]).length === 0, "a version's note never shows on another work");
 ok(authenticityNotes("bible", ["kjv", "web"]).length === 0, "the Bible gets none");
-ok(authenticityNotes("apostolic-fathers", ["ancl-longer", "ancl-longer"]).length === 1, "a version once");
+ok(authenticityNotes("apostolic-fathers", ["ancl-longer", "ancl-longer"], "ignatius-romans").length === 1, "a version once");
+
+// the Martyrdom of Ignatius only: its book page and lists carry it, not the letters and not the whole collection's page
+ok(!!workAuthenticity("apostolic-fathers", "martyrdom-ignatius"), "the Martyrdom of Ignatius carries it");
+ok(["ignatius-romans", "1-clement", "martyrdom-polycarp"].every((b) => !workAuthenticity("apostolic-fathers", b)), "…and no other book of the Apostolic Fathers");
+ok(!workPageAuthenticity("apostolic-fathers", 18) && !!workPageAuthenticity("yezidi-books", 3), "a work's page shows it only when it covers at least half the books");
 
 // --- Ask AI
 ok(HELPER_SYSTEM.includes(`"${AUTHENTICITY_LABEL}"`) && /say so briefly/.test(HELPER_SYSTEM), "the helper's system prompt has the rule");
@@ -115,7 +120,7 @@ ok(!/\(\?<[=!]|structuredClone|\.toSorted\(|\.findLast\(|Object\.hasOwn|\.at\(-|
 // where it shows
 ok(/<AuthenticityLabel[\s\S]{0,200}authenticityNotes\(bookRef\.work/.test(read("src/components/reader.tsx")), "the reader's chapter header shows it");
 const landing = read("src/components/landing-page.tsx");
-ok(/workAuthenticity\(l\.work, l\.kind === "book" \? l\.book\.id : undefined\) && \(\s*<AuthenticityLabel/.test(landing) && /<VersionAuthenticity id=\{v\.id\} \/>/.test(landing), "the work and book pages show it (work, and each disputed version)");
+ok(/workAuthenticity\(l\.work, l\.book\.id\) : workPageAuthenticity\(l\.work, l\.books\.length\)/.test(landing) && /<AuthenticityLabel key=\{n\.work\}/.test(landing) && /<VersionAuthenticity id=\{v\.id\} \/>/.test(landing), "the work and book pages show it (work, and each disputed version)");
 ok(/workAuthenticity\(item\.work, item\.id\)/.test(read("src/components/sidebar.tsx")), "the library menu marks the book");
 ok(/workAuthenticity\(b\.work, b\.book\)/.test(read("src/components/directory-page.tsx")), "the All scriptures page marks the book");
 

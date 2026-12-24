@@ -17,6 +17,7 @@ import {
 import { findRefs } from "@/lib/refs";
 import { loadChapterServer } from "@/lib/seo";
 import { TraditionNav } from "@/components/tradition-nav";
+import { doorwayPath, doorwaysOf } from "@/lib/restricted-doorways";
 import { TradFigures } from "@/components/trad-figures";
 import type { TradPoint, TradRef, TraditionPage } from "@/lib/traditions";
 
@@ -163,8 +164,8 @@ function Tree({ root, rootImg, points }: { root: string; rootImg?: string; point
   return (
     <div className="trad-tree">
       <p
-        className="inline-flex items-center gap-2 rounded-full py-1 pr-3 text-sm font-semibold text-ink"
-        style={{ paddingLeft: rootImg ? 4 : 12, background: "color-mix(in srgb, var(--tc, var(--accent)) 22%, transparent)" }}
+        className="tc-tint inline-flex items-center gap-2 rounded-full py-1 pr-3 text-sm font-semibold text-ink"
+        style={{ paddingLeft: rootImg ? 4 : 12 }}
       >
         <Pic src={rootImg} size={36} />
         {root}
@@ -319,6 +320,21 @@ export async function TraditionLanding({ page }: { page: TraditionPage }) {
                     );
                   })}
                 </ul>
+              )}
+              {s.id === "canon" && doorwaysOf(page.id).length > 0 && (
+                <div className="mt-4">
+                  <p className="text-sm font-semibold text-ink">Kept by their communities (about only, no text)</p>
+                  <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+                    {doorwaysOf(page.id).map((d) => (
+                      <li key={d.id}>
+                        <Link href={doorwayPath(d.id)} className="block h-full rounded-xl border border-dashed border-line bg-panel px-4 py-3 hover:border-[var(--tc,var(--accent))]">
+                          <span className="font-semibold text-ink">{d.title} →</span>
+                          <span className="mt-1 block text-xs leading-relaxed text-muted">{d.summary}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
               {s.id === "timeline" && (
                 <ol

@@ -1,0 +1,24 @@
+{
+  "id": "alawite-sacred-books",
+  "religion": "islam",
+  "community": "The Alawites",
+  "title": "The Alawite sacred books",
+  "summary": "Religious writings of the Alawites, passed on to initiated members of the community.",
+  "about": [
+    "The Alawites are a community of a few million people, living mainly in the coastal mountains of Syria, with others in southern Turkey and northern Lebanon. An older name for them, Nusayris, comes from Muhammad ibn Nusayr, a 9th-century teacher in Iraq. It is a name given by outsiders that many Alawites do not use.",
+    "Their tradition grew out of early Shi'i Islam and gives a central place to Ali, the cousin and son-in-law of the Prophet Muhammad. It is listed near Islam here because of those roots. Many Alawites identify as Shi'i Muslims."
+  ],
+  "text": "Alawite religious learning includes written works in Arabic. These are part of a religious instruction given to initiated men.",
+  "why": "The community keeps these writings for its initiates, so Verses Across doesn't publish them, quote from them or link to copies.",
+  "links": [],
+  "books": [
+    "Yaron Friedman, The Nusayri-Alawis: An Introduction to the Religion, History and Identity of the Leading Minority in Syria (Brill, 2010)"
+  ],
+  "here": [
+    {
+      "label": "The Quran",
+      "href": "/read/quran",
+      "note": "The scripture of Islam, the wider setting this community grew from. It is not the text described on this page."
+    }
+  ]
+}

@@ -322,7 +322,7 @@ function RelatedPager({ slug, related }: { slug: string; related: RelatedArticle
               <span className="flex items-start justify-between gap-2">
                 <span className="block font-serif text-ink">{a.title}</span>
                 {isRead(read, a.slug) && (
-                  <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full bg-accent/10 px-2 py-0.5 text-xs text-accent">
+                  <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-xs text-accent-text">
                     <CheckIcon width={12} height={12} aria-hidden />
                     Read
                   </span>

@@ -9,6 +9,7 @@ import { getItem, highlightColours, setHighlight, toggle, useStudy, type StudyRe
 import { toast } from "@/lib/ui-store";
 import { verseReference } from "./verse-menu";
 import { ClockIcon, HeadphonesIcon, NoteIcon, StarIcon } from "./icons";
+import { VERSE_BOX_HELP, VERSE_BOX_HELP_ID } from "./verse-parts";
 
 export type QuickAt = { verse: string; rect: { left: number; top: number; bottom: number; width: number } };
 
@@ -42,6 +43,28 @@ export function VerseQuick({
     setPos({ left, top });
   }, [at]);
 
+  // Focus (a11y pass, Dec 23): when the box opens, focus moves into it (its first button), so a screen reader or
+  // keyboard user knows it opened; when it closes, focus goes back to the verse number it came from, unless
+  // something else has taken it meanwhile (the full menu opening, say).
+  const opener = useRef<HTMLElement | null>(null);
+  const verse = at?.verse;
+  useEffect(() => {
+    if (!verse) return;
+    const active = document.activeElement as HTMLElement | null;
+    opener.current = active?.dataset?.verseBox === verse ? active : document.querySelector<HTMLElement>(`[data-verse-box="${CSS.escape(verse)}"]`);
+    // (after the layout effect has placed it, so the focus never scrolls the page, which would close it)
+    const raf = requestAnimationFrame(() => box.current?.querySelector<HTMLElement>("button")?.focus({ preventScroll: true }));
+    return () => {
+      cancelAnimationFrame(raf);
+      const back = opener.current;
+      // a moment later: the box has gone, and anything that opens next (the verse menu) has had its turn
+      window.setTimeout(() => {
+        const now = document.activeElement;
+        if (back?.isConnected && (!now || now === document.body)) back.focus({ preventScroll: true });
+      }, 0);
+    };
+  }, [verse]);
+
   // Close on a tap elsewhere, Escape, scrolling or resizing.
   useEffect(() => {
     if (!at) return;
@@ -62,7 +85,13 @@ export function VerseQuick({
     };
   }, [at, onClose]);
 
-  if (!at) return null;
+  // the verse numbers' how-to, said once as a hint (aria-describedby in verse-parts.tsx); always in the page
+  const help = (
+    <span id={VERSE_BOX_HELP_ID} hidden>
+      {VERSE_BOX_HELP}
+    </span>
+  );
+  if (!at) return help;
   const r = { ...bookRef, verse: at.verse };
   const fav = !!getItem("favorite", r);
   const later = !!getItem("later", r);
@@ -71,6 +100,8 @@ export function VerseQuick({
 
   const item = "flex h-11 min-w-11 flex-col items-center justify-center gap-0.5 rounded-lg px-1.5 text-[10px] font-medium text-muted hover:bg-raised hover:text-ink";
   return (
+    <>
+    {help}
     <div
       ref={box}
       role="dialog"
@@ -158,5 +189,6 @@ export function VerseQuick({
         ))}
       </div>
     </div>
+    </>
   );
 }

@@ -2,8 +2,8 @@
  * Builds the Warm, Calm, Sepia, Night, Olive Umber and Seashell colour tokens and the six Accent choices with a perceptual method (OKLCH, the
  * way Adobe Leonardo and Radix Colors work), and writes them as plain hex into src/app/globals.css (between the
  * BEGIN/END markers) and src/lib/palette-colors.ts (the settings swatches). Safari 15.6 has no oklch(), so the browser
- * only ever sees hex. Classic (:root and .dark in globals.css) is never touched: it is read here only so the accents
- * can be checked against it.
+ * only ever sees hex. Classic (:root and .dark in globals.css) is not written by this script: it is kept by hand (its
+ * --faint was moved to AA by hand on Dec 23, the a11y pass) and read here so the accents can be checked against it.
  *
  * Run: npx tsx scripts/build-palettes.mts          (writes the two files)
  *      npx tsx scripts/build-palettes.mts --check  (exits 1 if they are not up to date)
@@ -178,8 +178,8 @@ const LOOKS: Record<"warm" | "calm" | "sepia" | "night" | "olive" | "seashell", 
       raised: [0.34, 0.022, 70],
       line: [0.41, 0.024, 70],
       text: { h: 80, c: 0.03, ink: 9, muted: 5.6, faint: 4.6 },
-      accent: { h: 55, c: 0.1, soft: [0.4, 0.045, 55] },
-      glow: { h: 75, c: 0.12, soft: [0.39, 0.045, 75] },
+      accent: { h: 55, c: 0.1, soft: [0.35, 0.045, 55] },
+      glow: { h: 75, c: 0.12, soft: [0.35, 0.045, 75] },
       heard: { h: 175, c: 0.07 },
       trad: { h: 75, c: 0.12 },
       hues: { c: 0.07, soft: [0.39, 0.035], on: [0.24, 0.03] },
@@ -244,6 +244,18 @@ function nudgeGlow(given: string, surf: string[], dark: boolean): string {
   throw new Error(`glow ${given}: no lightness reads at 3:1`);
 }
 
+/** Grey (--muted) and faint text for one look and mode: the dimmest text-hued colour that reads on paper, panel and
+ * raised at the look's own target, and at AA (4.6) on the accent and glow tints, plus any `extraTints` (the six
+ * Accent choices' tints for this look and mode). */
+function solveGreys(t: Record<string, string>, m: ModeSpec, extraTints: string[]) {
+  const toward = m.dark ? "light" : "dark";
+  const surf = [t.paper, t.panel, t.raised];
+  const tints = [t["accent-soft"], t["glow-soft"], ...extraTints];
+  const { h, c } = m.text;
+  t.muted = solve(h, c, toward, (x) => passes(x, surf, m.text.muted) && passes(x, tints, TEXT)).hex;
+  t.faint = solve(h, c, toward, (x) => passes(x, [...surf, ...tints], m.text.faint)).hex;
+}
+
 function build(m: ModeSpec): Record<string, string> {
   const t: Record<string, string> = {};
   const toward = m.dark ? "light" : "dark";
@@ -253,8 +265,6 @@ function build(m: ModeSpec): Record<string, string> {
   const surf = [t.paper, t.panel, t.raised];
   const { h, c } = m.text;
   t.ink = typeof m.text.ink === "string" ? m.text.ink : solve(h, c, toward, (x) => contrast(x, t.paper) >= (m.text.ink as number)).hex;
-  t.muted = solve(h, c, toward, (x) => passes(x, surf, m.text.muted)).hex;
-  t.faint = solve(h, c, toward, (x) => passes(x, surf, m.text.faint)).hex;
   t.line = asHex(m.line);
 
   // the accent: a button colour that also reads as small text on every surface and on its own tint
@@ -280,6 +290,10 @@ function build(m: ModeSpec): Record<string, string> {
   t["trad-soft"] = t["glow-soft"];
   t.trad = solve(m.trad.h, m.trad.c, toward, (x) => passes(x, [...surf, t["trad-soft"]], TEXT) && contrast(t.paper, x) >= TEXT).hex;
   t.heard = solve(m.heard.h, m.heard.c, toward, (x) => passes(x, surf, m.dark ? 4 : 3.4)).hex;
+  // grey and faint text: on the surfaces, and also (AA) on the tints they sit on in a selected or highlighted row
+  // (a11y pass, Dec 23: Warm dark's faint was 3.86:1 on its accent tint). solveGreys re-runs this once every accent's
+  // tint is known.
+  solveGreys(t, m, []);
 
   // the tradition hues: one shared lightness (the strictest hue's), each as colourful as the gamut allows there
   const softOf = (hh: number, cc: number) => hex([m.hues.soft[0], cc === m.hues.c ? m.hues.soft[1] : Math.min(m.hues.soft[1], 0.012), hh]);
@@ -303,7 +317,8 @@ function build(m: ModeSpec): Record<string, string> {
 /* ---------- Classic, read (never written) ---------- */
 
 const CSS_PATH = new URL("../src/app/globals.css", import.meta.url);
-const css = readFileSync(CSS_PATH, "utf8");
+// (a working copy may have CRLF line ends on Windows: the markers and blocks are matched on LF)
+const css = readFileSync(CSS_PATH, "utf8").replace(/\r\n/g, "\n");
 function classicBlock(selector: string): Record<string, string> {
   const at = css.indexOf(`\n${selector}`);
   const open = css.indexOf("{", at);
@@ -363,6 +378,16 @@ for (const [id, a] of Object.entries(ACCENT_SPECS)) {
   }
   accents[id] = out;
 }
+
+// grey and faint text also read on every Accent choice's tint for that look and mode (a highlighted row)
+for (const [id, look] of Object.entries(LOOKS))
+  for (const mode of ["light", "dark"] as const) {
+    const t = built[id][mode];
+    const spec = mode === "light" ? look.light : look.dark;
+    if (!t || !spec) continue;
+    const tints = Object.values(accents).map((a) => (mode === "dark" && a.looks[id]?.["accent-soft"]) || a[mode]["accent-soft"]);
+    solveGreys(t, spec, tints);
+  }
 
 /* ---------- write globals.css ---------- */
 

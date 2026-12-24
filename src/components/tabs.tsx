@@ -14,6 +14,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { chapterTitle, findBook, readHref, sideOfWork, tabOnThisSite, type BookRef } from "@/lib/catalog";
 import { SITE_SIDE } from "@/lib/site";
 import { getSettings, MAX_TABS, updateSettings, useSettings } from "@/lib/settings";
+import { notePlace } from "@/lib/last-place";
 import { CloseIcon } from "./icons";
 import { useReaderState } from "./use-reader-state";
 
@@ -40,6 +41,8 @@ export function useTabsSync() {
     // Read the saved tabs at the moment of the update: during hydration the rendered settings are
     // still the defaults (no tabs), and acting on those would wipe the user's saved tabs.
     const { tabs, tabsRecent } = getSettings();
+    // the last place read, which sync carries to the other devices ("Continue reading" there; last-place.ts)
+    notePlace(SITE_SIDE, current);
     const here = parse(current);
     // Most recently used first (one entry per book) — used to return to the last tab of a group.
     const recent = [bookKey(current), ...tabsRecent.filter((b) => b !== bookKey(current))].slice(0, MAX_TABS);

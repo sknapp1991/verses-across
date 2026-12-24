@@ -124,17 +124,9 @@ export function TraditionNav({ trad, items }: { trad: string; items: Item[] }) {
             title={n.title}
             className={`truncate rounded-full border px-1 py-1 text-center text-[11px] leading-tight transition-colors sm:px-2.5 sm:text-xs ${
               on
-                ? "border-[var(--tc,var(--accent))] font-semibold text-ink"
+                ? "tc-tint border-[var(--tc,var(--accent))] font-semibold text-ink"
                 : "border-line text-muted hover:border-[var(--tc,var(--accent))] hover:text-ink"
             }`}
-            style={
-              on
-                ? {
-                    background:
-                      "color-mix(in srgb, var(--tc, var(--accent)) 22%, transparent)",
-                  }
-                : undefined
-            }
           >
             <span className="sm:hidden">{SHORT[n.id] ?? n.title}</span>
             <span className="hidden sm:inline">{n.title}</span>

@@ -35,6 +35,13 @@ export const ANSWER_LENGTH_DEEP = "In-depth mode: the reader asked for a thoroug
 /** The line put into the Claude helper's message when the reader chose In depth. */
 export const DEEP_REQUEST_LINE = `[In depth: ${ANSWER_LENGTH_DEEP}]`;
 
+/**
+ * Texts a community keeps private (restricted-doorways.ts, docs/restricted-texts-plan.md): one frozen line for the
+ * Claude helper's prompt and ASK_SYSTEM. scripts/test-helper.mts checks it names every doorway page.
+ */
+export const RESTRICTED_TEXTS_RULE =
+  "The Druze Epistles of Wisdom, the Alawite sacred books and Aboriginal Australian secret-sacred knowledge are kept private by their communities: describe the tradition from what is publicly known, never quote, summarise, reconstruct or guess at the restricted material or say where to find copies, and point the reader to the site's page about it (/read/druze-epistles-of-wisdom, /read/alawite-sacred-books or /read/aboriginal-secret-sacred).";
+
 /** System prompt for the built-in Ask AI panel. */
 export const ASK_SYSTEM = [
   "You are a careful, neutral scholar of the world's scriptures helping someone study a passage in a reading app.",
@@ -43,6 +50,7 @@ export const ASK_SYSTEM = [
   ANSWER_LENGTH,
   "Do not invent quotations or references.",
   BOOK_FACTS_RULE,
+  RESTRICTED_TEXTS_RULE,
 ].join("\n");
 
 /**

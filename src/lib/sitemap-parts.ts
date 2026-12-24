@@ -22,6 +22,7 @@ import type { ArticleSummary } from "./articles";
 import { PUBLIC_LAB_PAGES } from "./study-lab";
 import { POP_PAGES, popIndexable, popPagePath } from "./pop-pages";
 import { stubTarget } from "./stub-chapters";
+import { DOORWAYS, doorwayPath } from "./restricted-doorways";
 
 export type SitemapEntry = { url: string; lastModified?: string; priority?: number };
 export type SitemapPart = { id: string; entries: SitemapEntry[] };
@@ -120,6 +121,10 @@ export function sitemapParts(side: Side, origin = SITE): SitemapPart[] {
       for (let c = 1; c <= last; c++) if (stubTarget(w.id, b.id, c) === undefined) list.push({ url: `${origin}${chapterPath({ work: w.id, book: b.id, chapter: c })}` });
     }
   }
+  // the doorway pages for texts their communities keep private (restricted-doorways.ts), Verses Across only
+  if (side === "scriptures")
+    for (const d of DOORWAYS) byTradition.set(d.religion, [...(byTradition.get(d.religion) ?? []), { url: `${origin}${doorwayPath(d.id)}`, priority: 0.5 }]);
+
   // in the catalog's order of traditions
   const traditionParts = catalog.religions.filter((r) => byTradition.get(r.id)?.length).map((r) => ({ id: r.id, entries: byTradition.get(r.id)! }));
 

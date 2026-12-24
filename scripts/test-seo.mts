@@ -25,6 +25,7 @@ import { readFileSync } from "node:fs";
 import { PUBLIC_LAB_PAGES } from "../src/lib/study-lab";
 import { POP_PAGES, popIndexable } from "../src/lib/pop-pages";
 import { stubTarget } from "../src/lib/stub-chapters";
+import { DOORWAYS, doorwayPath } from "../src/lib/restricted-doorways";
 
 let failed = 0;
 let passed = 0;
@@ -58,6 +59,8 @@ function oldSitemap(side: Side): string[] {
   urls.push(...landingPaths(side).map((l) => `${SITE}${l.path}`));
   // (Dec 23, docs/recs-study-lab-dec23.md #1) the public Study lab and Pop culture Bible's saying pages, Verses Across only
   if (side === "scriptures") urls.push(`${SITE}/study-lab`, ...PUBLIC_LAB_PAGES.map((p) => `${SITE}${p.href}`), ...POP_PAGES.filter(popIndexable).map((p) => `${SITE}/pop-culture-bible/${p.item.id}`));
+  // the doorway pages for texts their communities keep private (restricted-doorways.ts), Verses Across only
+  if (side === "scriptures") urls.push(...DOORWAYS.map((d) => `${SITE}${doorwayPath(d.id)}`));
   return urls;
 }
 

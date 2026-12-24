@@ -154,7 +154,7 @@
     { "id": "kant-pure", "name": "Critique of Pure Reason", "versification": "kant-pure" },
     { "id": "perpetual-peace", "name": "Perpetual Peace", "versification": "perpetual-peace" },
     { "id": "nihongi", "name": "Nihongi (Nihon Shoki)", "versification": "nihongi" },
-    { "id": "apostolic-fathers", "name": "The Apostolic Fathers", "versification": "apostolic-fathers" },
+    { "id": "apostolic-fathers", "name": "The Apostolic Fathers", "versification": "apostolic-fathers", "authenticity": "disputed", "authenticityBooks": ["martyrdom-ignatius"], "authenticityNote": "The Martyrdom of Ignatius: churches honor Ignatius as a martyr. This account presents itself as written by companions who saw his death; most historians date it centuries later and do not read it as an eyewitness record." },
     { "id": "ante-nicene-fathers", "name": "The Ante-Nicene Fathers", "versification": "ante-nicene-fathers" },
     { "id": "pistis-sophia", "name": "Pistis Sophia", "versification": "pistis-sophia" },
     { "id": "summa", "name": "Summa Theologiae", "versification": "summa" },
@@ -1392,8 +1392,8 @@
       "kind": "native",
       "dir": "ltr",
       "year": 1896,
-      "translator": "K. Langloh Parker, as told by the Noongahburrah (Yuwaalaraay) people",
-      "credit": "collected by K. Langloh Parker, as told by the Noongahburrah (Yuwaalaraay) people",
+      "translator": "K. Langloh Parker, as told by the Noongahburrah people of the Yuwaalaraay (Euahlayi)",
+      "credit": "collected by K. Langloh Parker, as told by the Yuwaalaraay (Euahlayi) people",
       "license": "Public Domain",
       "licenseNote": "Collected by a settler in the 1890s; the spellings and framing are hers, not the tellers'.",
       "attribution": "Collected by K. Langloh Parker (1896), public domain; Project Gutenberg #3833.",
@@ -4139,7 +4139,7 @@
         {
           "id": "early-church",
           "name": "Early Church",
-          "about": "Christian writings from after the New Testament, c. AD 90 to 220: the Apostolic Fathers (1 and 2 Clement, Ignatius, Polycarp, the Didache, Barnabas, Diognetus, the Shepherd of Hermas, Papias) and the early apologists and theologians Justin Martyr, Irenaeus (Against Heresies) and Tertullian (Apology, Against Marcion, Against Praxeas).",
+          "about": "Christian writings from after the New Testament, mostly c. AD 90 to 220, some later: the Apostolic Fathers (1 and 2 Clement, Ignatius, Polycarp, the Didache, Barnabas, Diognetus, the Shepherd of Hermas, Papias) and the early apologists and theologians Justin Martyr, Irenaeus (Against Heresies) and Tertullian (Apology, Against Marcion, Against Praxeas).",
           "layer": "teaching",
           "items": [
             { "id": "1-clement", "name": "1 Clement (Clement of Rome to the Corinthians)", "work": "apostolic-fathers", "chapters": 59, "chapterName": "1 Clement" },

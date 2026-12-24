@@ -44,7 +44,9 @@ export function BackLink({ fallback, className, children }: { fallback: string; 
   return (
     <a
       href={home ? "/read" : fallback}
-      className={className}
+      // a taller touch area round the small text (~32px, over WCAG's 24px; a11y pass, Dec 23), its padding cancelled by
+      // the margin so the page doesn't move, and kept short of what sits above and below
+      className={`inline-block -my-1.5 py-1.5 ${className ?? ""}`}
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();

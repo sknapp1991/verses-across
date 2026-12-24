@@ -62,7 +62,7 @@ export function PanelHeader({
             onClick={d.toggle}
             aria-expanded={!d.collapsed}
             title={d.collapsed ? "Open this panel" : "Fold this panel up"}
-            className="flex h-8 w-full min-w-0 items-center gap-1.5 rounded-md px-1.5 text-left font-serif text-[15px] font-semibold hover:bg-accent/10"
+            className="flex h-8 w-full min-w-0 items-center gap-1.5 rounded-md px-1.5 text-left font-serif text-[15px] font-semibold hover:bg-accent-soft"
           >
             <ChevronDown width={14} height={14} className={`shrink-0 text-muted transition-transform ${d.collapsed ? "-rotate-90" : ""}`} />
             {name}
@@ -77,7 +77,7 @@ export function PanelHeader({
         onClick={onClose}
         aria-label={closeLabel}
         title={closeLabel}
-        className={`flex shrink-0 items-center justify-center rounded-lg text-muted hover:bg-accent/10 hover:text-ink ${slim ? "h-8 w-8" : "h-11 w-11"}`}
+        className={`flex shrink-0 items-center justify-center rounded-lg text-muted hover:bg-accent-soft hover:text-ink ${slim ? "h-8 w-8" : "h-11 w-11"}`}
       >
         <CloseIcon width={slim ? 16 : 20} height={slim ? 16 : 20} />
       </button>

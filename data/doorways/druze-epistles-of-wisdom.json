@@ -1,0 +1,57 @@
+{
+  "id": "druze-epistles-of-wisdom",
+  "religion": "islam",
+  "community": "The Druze",
+  "title": "The Druze Epistles of Wisdom",
+  "summary": "The sacred letters of the Druze, kept within the community; their study and interpretation belong to its initiated members.",
+  "about": [
+    "The Druze are a community living mainly in Syria, Lebanon, Israel and Jordan, with a worldwide diaspora. Estimates run from about one to two and a half million people. They call their faith tawhid, the oneness of God.",
+    "The faith arose in the early 11th century in Fatimid Egypt, out of Ismaili Shi'i Islam. It is listed near Islam here because of those roots, not to say how Druze people identify."
+  ],
+  "text": "The Epistles of Wisdom (in Arabic, Rasa'il al-Hikma) are a collection of letters written in Arabic in the 11th century. They are the central scripture of the Druze.",
+  "why": "The community keeps this scripture within its own fold, and its study belongs to initiated members, so Verses Across doesn't publish it, quote from it or link to copies.",
+  "links": [
+    {
+      "label": "American Druze Foundation: About the Druze",
+      "url": "https://www.americandruzefoundation.org/about-the-druze/",
+      "note": "A Druze organization's own public introduction."
+    }
+  ],
+  "books": [
+    "Nejla M. Abu-Izzeddin, The Druzes: A New Study of Their History, Faith and Society (Brill, 1984)",
+    "Abbas Halabi, The Druze: A New Cultural and Historical Appreciation (Garnet, 2013)"
+  ],
+  "here": [
+    {
+      "label": "The Quran",
+      "href": "/read/quran",
+      "note": "Druze writers name it among their sources. Not the text described on this page."
+    },
+    {
+      "label": "The Tanakh (Hebrew Bible)",
+      "href": "/read/tanakh",
+      "note": "Jewish scripture, part of the Abrahamic heritage Druze writers name."
+    },
+    {
+      "label": "The Bible",
+      "href": "/read/bible",
+      "note": "Christian scripture, part of the same heritage."
+    },
+    {
+      "label": "Plato",
+      "href": "/read/plato-dialogues",
+      "note": "Greek philosophy that Druze writers name."
+    },
+    {
+      "label": "Aristotle, Metaphysics",
+      "href": "/read/metaphysics",
+      "note": "Greek philosophy that Druze writers name."
+    },
+    {
+      "label": "Plotinus, The Enneads",
+      "href": "/read/plotinus-enneads",
+      "note": "Greek philosophy that Druze writers name."
+    }
+  ],
+  "hereTitle": "Sources Druze writers name"
+}

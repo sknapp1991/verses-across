@@ -11,6 +11,7 @@ import { SITE_NAME, SITE_ORIGIN, SITE_SIDE } from "@/lib/site";
 import { BackLink, PageChrome } from "./page-chrome";
 import { AUTHENTICITY_LABEL, workAuthenticity } from "@/lib/authenticity";
 import { bookByline } from "@/lib/book-match";
+import { doorwayPath, doorwaysOf } from "@/lib/restricted-doorways";
 
 const LIB = SITE_SIDE === "library";
 const TRADITIONS = directory();
@@ -110,6 +111,20 @@ export function DirectoryPage() {
                 )}
               </div>
             ))}
+            {doorwaysOf(t.id).length > 0 && (
+              <div className="mt-4">
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-faint">Kept by their communities (about only, no text)</h3>
+                <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
+                  {doorwaysOf(t.id).map((d) => (
+                    <li key={d.id}>
+                      <Link href={doorwayPath(d.id)} className="text-accent underline-offset-2 hover:underline">
+                        {d.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </section>
         ))}
         <p className="border-t border-line pt-4 text-sm">

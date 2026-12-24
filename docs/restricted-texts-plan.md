@@ -1,4 +1,4 @@
-# Doorway pages for texts a community keeps secret (plan, not built)
+# Doorway pages for texts a community keeps secret (built, pending the owner's OK)
 
 Some sacred texts are legally public domain but their community holds them secret or restricted. Publishing
 them goes against the community's wishes, and many members find it offensive (docs/missing-texts-gap-list.md,

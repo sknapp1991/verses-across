@@ -104,7 +104,7 @@ export function SettingsPanel() {
               }}
               aria-label="Help: open About & help"
               title="Help"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg font-serif text-base font-semibold text-muted hover:bg-accent/10 hover:text-ink"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg font-serif text-base font-semibold text-muted hover:bg-accent-soft hover:text-ink"
             >
               ?
             </button>

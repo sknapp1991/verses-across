@@ -55,7 +55,7 @@ function ConfirmLink({ code }: { code: string }) {
       <h2 className="font-serif text-lg font-semibold">Connect this device to sync?</h2>
       <p className="font-mono text-ink">{code}</p>
       <p className="text-muted">
-        Your notes, highlights, favorites, progress, goals, settings, articles, reflections and study groups on this device
+        Your notes, highlights, favorites, progress, plans (your own too), goals, settings, articles, reflections, study groups and where you left off on this device
         will be combined with this code’s and shared with every device that uses it. A study group joined on two devices
         becomes one member.
       </p>
@@ -131,7 +131,7 @@ function Body() {
         {!s.on ? (
           <>
             <p className="text-muted">
-              Keep your notes, highlights, favorites, plans, goals, progress, settings, articles and study groups the same on your phone, tablet and
+              Keep your notes, highlights, favorites, plans (your own too), goals, progress, settings, articles, study groups and where you left off the same on your phone, tablet and
               computer, and safe if this browser is cleared. No account, email or name: a private code is the key.
             </p>
             <p className="text-muted">

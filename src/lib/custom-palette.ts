@@ -38,7 +38,7 @@ export type Tokens = Record<string, string>;
  * saved tokens from an older version are derived again from the picks on load (the pre-paint script still shows the
  * old ones for that first paint, which are valid colours, just from the older rules).
  */
-export const CUSTOM_TOKENS_V = 1;
+export const CUSTOM_TOKENS_V = 2; // (2, Dec 23: grey and faint text also read on the accent and glow tints)
 /** Group chat colours that globals.css sets per light/dark (:root and .dark), not per look: Custom sets them from its
  * own page, so a dark "light" set gets the dark ones. */
 export const PAGE_EXTRAS = {
@@ -167,8 +167,6 @@ export function deriveCore(set: CustomSet): Tokens {
   // grey and faint text: the dimmest text-hued colour that reads on every surface (grey aims between the text and AA)
   const tc = Math.min(I[1], 0.04);
   const mutedTarget = Math.max(TEXT, Math.min(7, (Math.min(...surf.map((s) => contrast(ink, s))) + TEXT) / 2));
-  t.muted = solveSafe(I[2], tc, toward, (x) => passes(x, surf, mutedTarget));
-  t.faint = solveSafe(I[2], tc, toward, (x) => passes(x, surf, TEXT));
   // the accent's tint, its button label (white or a deep shade of it, whichever reads better) and its small-text form
   t["accent-soft"] = tintOf(paper, ink, A[2], Math.min(A[1], dark ? 0.05 : 0.035), dark);
   const deep = hex([0.17, Math.min(0.04, A[1]), A[2]]);
@@ -179,6 +177,10 @@ export function deriveCore(set: CustomSet): Tokens {
   t["trad-soft"] = t["glow-soft"];
   t.trad = solveSafe(G[2], Math.max(G[1], 0.08), toward, (x) => passes(x, [...surf, t["trad-soft"]], TEXT) && contrast(paper, x) >= TEXT);
   t.heard = solveSafe(175, 0.08, toward, (x) => passes(x, surf, dark ? 4 : 3.4));
+  // grey and faint text: also AA on the two tints (a selected or highlighted row; a11y pass, Dec 23)
+  const tints = [t["accent-soft"], t["glow-soft"]];
+  t.muted = solveSafe(I[2], tc, toward, (x) => passes(x, surf, mutedTarget) && passes(x, tints, TEXT));
+  t.faint = solveSafe(I[2], tc, toward, (x) => passes(x, [...surf, ...tints], TEXT));
   return t;
 }
 
@@ -235,8 +237,8 @@ export interface Check {
 export const CHECKS: readonly Check[] = [
   { id: "text", label: "Text", fg: "ink", bg: ["paper"], min: 4.5 },
   { id: "cards", label: "Text on Cards", fg: "ink", bg: ["panel", "raised"], min: 4.5 },
-  { id: "muted", label: "Grey text", fg: "muted", bg: ["paper", "panel", "raised"], min: 4.5 },
-  { id: "faint", label: "Faint text", fg: "faint", bg: ["paper", "panel", "raised"], min: 4.5 },
+  { id: "muted", label: "Grey text", fg: "muted", bg: ["paper", "panel", "raised", "accent-soft", "glow-soft"], min: 4.5 },
+  { id: "faint", label: "Faint text", fg: "faint", bg: ["paper", "panel", "raised", "accent-soft", "glow-soft"], min: 4.5 },
   { id: "links", label: "Links", fg: "accent", bg: ["paper", "panel"], min: 4.5 },
   { id: "accent-text", label: "Accent text", fg: "accent-text", bg: ["paper", "panel", "raised", "accent-soft"], min: 4.5 },
   { id: "button", label: "Button labels", fg: "accent-ink", bg: ["accent"], min: 4.5 },

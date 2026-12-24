@@ -4,6 +4,10 @@
  * later returns to the same spot. Kept in its own localStorage key, separate from settings so
  * scrolling never re-renders the app. Holds the 60 most recent chapters.
  */
+import { sideOfWork } from "./catalog";
+import { notePlaceVerse } from "./last-place";
+import { SITE_SIDE } from "./site";
+
 const KEY = "gs:pos:v1";
 const MAX = 60;
 
@@ -26,6 +30,8 @@ export function savePosition(chapterKey: string, verse: string) {
   } catch {
     /* storage unavailable */
   }
+  // the last place read (its verse too), for "Continue reading" here and on the other devices; this site's books only
+  if (sideOfWork(chapterKey.split("/")[0]) === SITE_SIDE) notePlaceVerse(SITE_SIDE, chapterKey, verse);
 }
 
 export function getPosition(chapterKey: string): string | undefined {

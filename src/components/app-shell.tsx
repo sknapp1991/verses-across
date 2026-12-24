@@ -374,7 +374,7 @@ function Dock() {
         onDoubleClick={() => updateSettings({ panelWidth: null })}
         title="Drag to resize (double-click to reset)"
         aria-hidden
-        className="absolute inset-y-0 -left-1 z-10 w-2 cursor-ew-resize hover:bg-accent/30"
+        className="absolute inset-y-0 -left-1 z-10 w-2 cursor-ew-resize hover:bg-accent-mid"
       />
       {all.length > 1 && (
         <div className="flex shrink-0 items-stretch gap-1 border-b border-line bg-raised/60 p-1">

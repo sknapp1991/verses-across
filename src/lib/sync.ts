@@ -19,6 +19,10 @@
  * taken back, so a find kept on any device ends up kept on all of them.
  * Depth for experience (depth.ts, va-depth:v1; Dec 23) goes one entry per kind, each a list of keys joined on every
  * device ("depth", sync-merge.ts unionEntries): nothing is ever taken back, so a device never counts less than another.
+ * (Dec 23, user test D1/D2) The reader's own plans, made with the helper (plans.ts, va-plans-custom:v1), go entry by
+ * entry, one per plan ("custom"; only their start was synced before, so they were missing on the other device). The
+ * last place read, one per site (last-place.ts, "place"), carries its own time: the newer place wins, nothing is ever
+ * taken back. Both are areas of their own, so an older client passes them through untouched (withUnknownAreas).
  */
 import { useSyncExternalStore } from "react";
 import { getActivity, getOtherActivity, getOwnActivity, setOtherActivity, type Activity } from "./activity";
@@ -26,7 +30,9 @@ import { noteRepair, studyDaysOf } from "./streak-care";
 import { isStreakView } from "./streak-view";
 import { cleanLetterSpacing, cleanWordSpacing, SPACING_KEYS, SPACING_OFF_JSON } from "./text-spacing";
 import { getGoals, setGoals, type Goal } from "./goals";
-import { getStartedPlans, setStartedPlans } from "./plans";
+import { getCustomPlans, getStartedPlans, setCustomPlansFromSync, setStartedPlans } from "./plans";
+import { PLACE_AREA, placeTime, readPlaces, setPlacesFromSync } from "./last-place";
+import { savePosition } from "./reading-position";
 import { deriveKeys, newCode, normalizeCode, open, seal, type CodeKeys } from "./secret-code";
 import { cleanCanon, getSettings, SYNCED_SETTINGS, updateSettings, type Settings } from "./settings";
 import { cleanChoice, cleanOff, cleanOn, migrateOff } from "./my-scriptures";
@@ -55,8 +61,9 @@ type Payload = {
 };
 
 /** lab: the study lab's earned badges (badge id -> day earned); badges: issued badge tokens, by badge id (Nov 26). */
-type Area = "goals" | "plans" | "settings" | "articles" | "marks" | "groups" | "lab" | "badges" | "garland" | "finds" | "depth";
-const AREAS: Area[] = ["goals", "plans", "settings", "articles", "marks", "groups", "lab", "badges", "garland", "finds", "depth"];
+/** custom: the reader's own plans, by id; place: the last place read, by site (Dec 23). */
+type Area = "goals" | "plans" | "settings" | "articles" | "marks" | "groups" | "lab" | "badges" | "garland" | "finds" | "depth" | "custom" | "place";
+const AREAS: Area[] = ["goals", "plans", "settings", "articles", "marks", "groups", "lab", "badges", "garland", "finds", "depth", "custom", "place"];
 /** Garland's storage (garland.ts; read here directly so its code stays out of this bundle). */
 const GARLAND = { key: "va-garland:v1", event: "va-garland" } as const;
 /** Garland's finds (finds.ts): `found` is find id -> when it was found; the rest of the object stays on this device. */
@@ -137,9 +144,9 @@ function deviceId(fallback?: string): string {
 
 function readEntries(): Record<Area, Entries> {
   try {
-    return { goals: {}, plans: {}, settings: {}, articles: {}, marks: {}, groups: {}, lab: {}, badges: {}, garland: {}, finds: {}, depth: {}, ...(JSON.parse(localStorage.getItem(ENTRIES_KEY) ?? "{}") as Partial<Record<Area, Entries>>) };
+    return { goals: {}, plans: {}, settings: {}, articles: {}, marks: {}, groups: {}, lab: {}, badges: {}, garland: {}, finds: {}, depth: {}, custom: {}, place: {}, ...(JSON.parse(localStorage.getItem(ENTRIES_KEY) ?? "{}") as Partial<Record<Area, Entries>>) };
   } catch {
-    return { goals: {}, plans: {}, settings: {}, articles: {}, marks: {}, groups: {}, lab: {}, badges: {}, garland: {}, finds: {}, depth: {} };
+    return { goals: {}, plans: {}, settings: {}, articles: {}, marks: {}, groups: {}, lab: {}, badges: {}, garland: {}, finds: {}, depth: {}, custom: {}, place: {} };
   }
 }
 function writeEntries(e: Record<Area, Entries>) {
@@ -155,6 +162,8 @@ function localValues(area: Area): Record<string, string> {
   const out: Record<string, string> = {};
   if (area === "goals") for (const g of getGoals()) out[g.id] = JSON.stringify(g);
   else if (area === "plans") for (const [id, p] of Object.entries(getStartedPlans())) out[id] = JSON.stringify(p);
+  else if (area === "custom") for (const p of getCustomPlans()) out[p.id] = JSON.stringify(p);
+  else if (area === PLACE_AREA) for (const [side, p] of Object.entries(readPlaces())) out[side] = JSON.stringify(p);
   else if (area === "articles") {
     // s:<id> a saved item · r:<slug>|<depth> the day it was marked read · a:<question key> a reflection answer
     for (const [id, ref] of Object.entries(readJson<Record<string, unknown>>(ART.saved, {}))) out[`s:${id}`] = JSON.stringify(ref);
@@ -248,7 +257,7 @@ async function oneIdentityPerGroup(remote: Entries | null): Promise<Entries | nu
 /** Older payloads only have whole blobs: read them as entries all stamped with the blob's time. */
 function legacyEntries(remote: Payload, area: Area): Entries {
   const out: Entries = {};
-  if (area === "articles" || area === "marks" || area === "groups" || area === "lab" || area === "badges" || area === "garland" || area === "finds" || area === "depth") return out; // (not in older payloads)
+  if (area === "articles" || area === "marks" || area === "groups" || area === "lab" || area === "badges" || area === "garland" || area === "finds" || area === "depth" || area === "custom" || area === PLACE_AREA) return out; // (not in older payloads)
   if (area === "goals") for (const g of remote.goals?.list ?? []) out[g.id] = { at: remote.goals.at, v: JSON.stringify(g) };
   else if (area === "plans") for (const [id, p] of Object.entries(remote.plans?.data ?? {})) out[id] = { at: remote.plans.at, v: JSON.stringify(p) };
   else for (const [k, v] of Object.entries(remote.settings?.data ?? {})) out[k] = { at: remote.settings.at, v: JSON.stringify(v ?? null) };
@@ -279,11 +288,15 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
       : localValues(area);
   // A device joining an existing code: its settings (mostly defaults) shouldn't override the synced ones.
   const joining = area === "settings" && remote !== null && !Object.keys(known).length;
-  const stamp = joining ? 0 : stampOf(area);
+  // (the last place: only each place's own time counts; the area's stamp, refreshed by a read on the other site, could
+  // otherwise lift an older place of this site over a newer synced one, e.g. after sync is turned off and on)
+  const stamp = joining || area === PLACE_AREA ? 0 : stampOf(area);
   const merged = mergeEntries(now, remote, known, {
     stamp,
-    // finds and depth are never taken back: no removal markers, and a synced removal is ignored
-    keepsAll: area === "finds" || area === "depth",
+    // finds, depth and the last place are never taken back: no removal markers, and a synced removal is ignored
+    keepsAll: area === "finds" || area === "depth" || area === PLACE_AREA,
+    // the last place carries its own time: a place read later wins, whichever device synced last
+    ...(area === PLACE_AREA ? { stampFor: (_k: string, v: string) => placeTime(v) } : {}),
     // a highlight carries its own time (two devices editing different highlights never clash); its removal markers
     // are forgotten after 90 days
     ...(area === "marks"
@@ -318,6 +331,13 @@ function mergeArea(area: Area, remote: Entries | null, known: Entries): Entries 
       live.sort(([a], [b]) => rank(a) - rank(b));
       setGoals(live.map(([, e]) => JSON.parse(e.v) as Goal), true);
     } else if (area === "plans") setStartedPlans(Object.fromEntries(live.map(([k, e]) => [k, JSON.parse(e.v)])));
+    else if (area === "custom") setCustomPlansFromSync(live.map(([, e]) => JSON.parse(e.v) as unknown));
+    else if (area === PLACE_AREA) {
+      // a newer place from another device: "Continue reading" goes there, and the chapter opens at its verse
+      const theirs: Record<string, unknown> = {};
+      for (const [k, e] of live) theirs[k] = JSON.parse(e.v) as unknown;
+      for (const p of setPlacesFromSync(theirs)) if (p.v) savePosition(p.k, p.v);
+    }
     else if (area === "articles") applyArticles(live);
     else if (area === "marks") {
       const marks: Record<string, unknown> = {};
