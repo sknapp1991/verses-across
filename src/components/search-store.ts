@@ -21,8 +21,10 @@ export type UiState = {
   allBooks: boolean;
   /** On the scriptures: search every text at once (one version of each, English where there is one). Hub 27f7e4e6. */
   everywhere: boolean;
+  /** All texts: only these traditions' results (empty = every tradition). Dec 23. */
+  traditions: string[];
 };
-let ui: UiState = { query: "", versions: null, nonce: 0, crossLanguage: true, allVersions: true, exclude: [], allBooks: false, everywhere: false };
+let ui: UiState = { query: "", versions: null, nonce: 0, crossLanguage: true, allVersions: true, exclude: [], allBooks: false, everywhere: false, traditions: [] };
 const subs = new Set<() => void>();
 /** True when "All texts" was switched on only because search was opened from Home, so a chapter can put it back. */
 let everywhereFromHome = false;
@@ -31,7 +33,7 @@ export const setUi = (patch: Partial<UiState>) => {
   ui = { ...ui, ...patch };
   subs.forEach((l) => l());
 };
-const SERVER_UI: UiState = { query: "", versions: null, nonce: 0, crossLanguage: true, allVersions: true, exclude: [], allBooks: false, everywhere: false };
+const SERVER_UI: UiState = { query: "", versions: null, nonce: 0, crossLanguage: true, allVersions: true, exclude: [], allBooks: false, everywhere: false, traditions: [] };
 
 export function useSearchUi() {
   return useSyncExternalStore(

@@ -18,6 +18,9 @@ import { getLanguage } from "@/lib/languages";
 import { markMatches, search, suggest, type SearchResult, type VerseHit } from "@/lib/search";
 import { articleTerms, loadArticleSearch, matchArticles, type ArticleMatch } from "@/lib/article-search";
 import { SITE_SIDE } from "@/lib/site";
+import { filterTraditions, groupedTotal, latestOr, radioArrow, scopeLabel, scopeLine, toggleTradition, traditionChips } from "@/lib/search-scope";
+import { matchThemes, type ThemeMatch } from "@/lib/theme-search";
+import { loadThemeIndex } from "@/lib/themes";
 import { ChevronDown, ChevronRight, CloseIcon, SearchIcon } from "./icons";
 import { useReaderState } from "./use-reader-state";
 import { PanelHeader } from "./panel-header";
@@ -178,6 +181,24 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
   }, [articleKey]);
   const articles = articleKey && articleHits?.key === articleKey ? articleHits.list : [];
 
+  // Themes whose name, group or description hold the words (Skylar, Dec 23): this site's themes only, at most four,
+  // above the articles. public/themes/index.json is fetched the first time a word is searched.
+  const themeKey = articleTerms(query).length ? query : "";
+  const [themeHits, setThemeHits] = useState<{ key: string; list: ThemeMatch[] } | null>(null);
+  useEffect(() => {
+    if (!themeKey) return;
+    let live = true;
+    const t = setTimeout(() => {
+      void loadThemeIndex().then((all) => live && setThemeHits({ key: themeKey, list: matchThemes(all, themeKey, SITE_SIDE) }));
+    }, 250);
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+  }, [themeKey]);
+  // (the previous list stays while the next one loads: no flicker while typing)
+  const themes = latestOr(themeKey, themeHits);
+
   const applySuggestion = (w: string) => {
     setInput(input.slice(0, input.length - lastWord.length) + w);
     inputRef.current?.focus();
@@ -188,6 +209,11 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
   const chosen = useMyScriptures();
   const tree = useMemo(() => (result ? chosenFirst(groupHits(everywhere ? null : work, result.hits), chosen, (r) => r.id) : []), [result, work, everywhere, chosen]);
   const total = result?.hits.length ?? 0;
+  // All texts: only the chosen traditions (the groups are already per tradition, so this is just a filter).
+  const chips = everywhere ? traditionChips(tree, state.traditions) : [];
+  const filtered = useMemo(() => (everywhere ? filterTraditions(tree, state.traditions) : { shown: tree, count: total }), [everywhere, tree, state.traditions, total]);
+  const narrowedBy = everywhere && state.traditions.length > 0;
+  const shownTotal = narrowedBy ? filtered.count : total;
   // "John 3:16" typed here is a place, not a word: offer to go there, above the word results below.
   const router = useRouter();
   const anyJump = findJump(query, ref.work);
@@ -231,38 +257,62 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
           </label>
         </div>
         {!onLibrary && (
-          <div role="radiogroup" aria-label="Search in" className="flex rounded-lg border border-line bg-raised p-0.5 text-sm">
+          <div
+            role="radiogroup"
+            aria-label="Search in"
+            onKeyDown={(e) => {
+              const next = radioArrow(e.key, everywhere);
+              if (next === null) return;
+              e.preventDefault();
+              setUi({ everywhere: next });
+              (e.currentTarget.querySelectorAll("button")[next ? 1 : 0] as HTMLButtonElement | undefined)?.focus();
+            }}
+            className="flex rounded-lg border border-line bg-raised p-0.5 text-sm"
+          >
             {([false, true] as const).map((all) => (
               <button
                 key={String(all)}
                 type="button"
                 role="radio"
                 aria-checked={everywhere === all}
+                tabIndex={everywhere === all ? 0 : -1}
                 onClick={() => {
                   setUi({ everywhere: all });
                   inputRef.current?.focus(); // (so the word can be edited right away)
                 }}
-                title={all ? "Every religion's texts and the philosophy shelves at once, in one version of each (English where there is one)" : "The text you are reading, in the versions below"}
-                className={`min-h-9 flex-1 rounded-md px-2 ${everywhere === all ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink"}`}
+                title={all ? "Every religion's texts and the philosophy shelves at once, in one version of each (English where there is one)" : `Only ${scopeLabel(work)}, in the versions below`}
+                className={`min-h-10 min-w-0 flex-1 truncate rounded-md px-2 ${everywhere === all ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink"}`}
               >
-                {all ? "All texts" : "This text"}
+                {all ? "All texts" : scopeLabel(work)}
               </button>
             ))}
           </div>
         )}
         {onLibrary && (
-          <div role="radiogroup" aria-label="Search in" className="flex rounded-lg border border-line bg-raised p-0.5 text-sm">
+          <div
+            role="radiogroup"
+            aria-label="Search in"
+            onKeyDown={(e) => {
+              const next = radioArrow(e.key, state.allBooks);
+              if (next === null) return;
+              e.preventDefault();
+              setUi({ allBooks: next });
+              (e.currentTarget.querySelectorAll("button")[next ? 1 : 0] as HTMLButtonElement | undefined)?.focus();
+            }}
+            className="flex rounded-lg border border-line bg-raised p-0.5 text-sm"
+          >
             {([false, true] as const).map((all) => (
               <button
                 key={String(all)}
                 type="button"
                 role="radio"
                 aria-checked={state.allBooks === all}
+                tabIndex={state.allBooks === all ? 0 : -1}
                 onClick={() => {
                   setUi({ allBooks: all });
                   inputRef.current?.focus();
                 }}
-                className={`min-h-9 flex-1 rounded-md px-2 ${state.allBooks === all ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink"}`}
+                className={`min-h-10 flex-1 rounded-md px-2 ${state.allBooks === all ? "bg-accent-soft font-medium text-accent" : "text-muted hover:text-ink"}`}
               >
                 {all ? "All books in the Library" : "This book"}
               </button>
@@ -270,9 +320,14 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
           </div>
         )}
         {everywhere ? (
-          <p className="px-1 text-xs text-faint">In: every text, one version of each (English where there is one), grouped by religion. Tap a tradition to open it.</p>
+          <p className="px-1 text-xs text-faint">In: every religion&rsquo;s texts and the philosophy shelves, one version of each (English where there is one), grouped by tradition.</p>
         ) : (
-          !libMode && <VersionFilter work={work} selected={selected} perVersion={result?.perVersion} />
+          !libMode && (
+            <>
+              {!onLibrary && <p className="px-1 text-xs text-faint">{scopeLine(work)}</p>}
+              <VersionFilter work={work} selected={selected} perVersion={result?.perVersion} />
+            </>
+          )
         )}
       </div>
 
@@ -319,6 +374,27 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
           </Link>
         )}
 
+        {themes.length > 0 && (
+          <section aria-label="Themes" className="mx-1 mb-2 rounded-lg border border-line px-3 py-1">
+            <h3 className="pt-1 text-xs font-medium uppercase tracking-wide text-faint">Themes</h3>
+            <ul>
+              {themes.map((t) => (
+                <li key={t.id}>
+                  <Link href={`/themes/${t.id}`} onClick={onNavigate} className="block min-h-11 py-1.5">
+                    <span className="block text-sm font-medium text-accent">{t.name}</span>
+                    <span className="line-clamp-1 block text-xs text-muted">
+                      {SITE_SIDE === "library" ? `${t.books} books` : `${t.traditions} traditions`} · {t.text}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/themes" onClick={onNavigate} className="flex min-h-9 items-center text-xs text-accent hover:underline">
+              All themes →
+            </Link>
+          </section>
+        )}
+
         {articles.length > 0 && !libMode && (
           <section aria-label="Articles" className="mx-1 mb-2 rounded-lg border border-line px-3 py-1">
             <h3 className="pt-1 text-xs font-medium uppercase tracking-wide text-faint">Articles</h3>
@@ -339,14 +415,16 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
           <LibraryResults query={query} onNavigate={onNavigate} />
         ) : (
         <div aria-live="polite">
-        {!query && <Help />}
+        {!query && <Help onNavigate={onNavigate} />}
         {query && error && <p className="px-3 py-6 text-center text-sm text-red-700 dark:text-red-400">{error}</p>}
         {query && !error && result && (
           <>
             <p className="px-2 pb-2 text-sm text-muted">
               {busy ? "Searching… " : ""}
-              <span className="font-semibold text-ink tabular-nums">{total.toLocaleString()}</span>{" "}
-              {everywhere
+              <span className="font-semibold text-ink tabular-nums">{shownTotal.toLocaleString()}</span>{" "}
+              {narrowedBy
+                ? `${shownTotal === 1 ? "verse" : "verses"} in the chosen ${state.traditions.length === 1 ? "tradition" : "traditions"} (of ${total.toLocaleString()} across all texts)`
+                : everywhere
                 ? total === 1
                   ? "verse across all texts"
                   : "verses across all texts"
@@ -396,12 +474,15 @@ export function SearchPanel({ onNavigate }: { onNavigate?: () => void }) {
                 trailing * (e.g. <em>{result.terms[0]?.word}*</em>){everywhere ? "." : " or another version."}
               </p>
             )}
+            {chips.length > 1 || narrowedBy ? (
+              <TraditionFilter chips={chips} total={groupedTotal(tree)} chosen={state.traditions} />
+            ) : null}
             <ResultTree
-              tree={tree}
+              tree={filtered.shown}
               result={result}
               shown={state.allVersions && !everywhere ? selected : null}
               byTradition={everywhere}
-              total={total}
+              total={shownTotal}
               readerVersions={readerVersions}
               onNavigate={onNavigate}
             />
@@ -435,6 +516,7 @@ function LibraryResults({ query, onNavigate }: { query: string; onNavigate?: () 
   if (!query)
     return (
       <div className="space-y-2 px-3 py-4 text-sm text-muted" aria-live="polite">
+        <BrowseThemes onNavigate={onNavigate} />
         <p>Find which books mention something, e.g. <em>whale</em>, <em>lighthouse</em> or <em>dragon* gold</em>.</p>
         <p className="text-faint">Every word must be in the same chapter. Results show each book with the chapters to open.</p>
       </div>
@@ -522,10 +604,50 @@ function Toggle({ on, onChange, title, children }: { on: boolean; onChange: (v: 
   );
 }
 
-function Help() {
+/** "Browse by theme": themes are found by typing too, but an empty box shouldn't make people guess a word. */
+function BrowseThemes({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <Link href="/themes" onClick={onNavigate} className="flex min-h-11 items-center justify-between gap-2 rounded-lg border border-line px-3 py-1.5 hover:border-faint">
+      <span className="min-w-0">
+        <span className="block text-sm font-medium text-accent">Browse by theme</span>
+        <span className="block truncate text-xs text-faint">
+          {SITE_SIDE === "library" ? "Coming of age, revenge, voyages and more" : "Forgiveness, mercy and more, across traditions"}
+        </span>
+      </span>
+      <ChevronRight width={16} height={16} className="shrink-0 text-faint" />
+    </Link>
+  );
+}
+
+/**
+ * All texts: one row of tradition chips (it scrolls sideways on a phone rather than taking several lines), "All"
+ * first, its count the sum of the grouped hits. Several can be chosen; the choice lives in memory (search-store) for
+ * as long as the page is open, and is not saved.
+ */
+function TraditionFilter({ chips, total, chosen }: { chips: ReturnType<typeof traditionChips>; total: number; chosen: string[] }) {
+  const chip = (on: boolean) =>
+    `flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs ${on ? "border-accent bg-accent-soft font-medium text-accent" : "border-line text-muted hover:border-faint"}`;
+  return (
+    <div role="group" aria-label="Show traditions" className="-mx-1 mb-2 flex gap-1 overflow-x-auto px-2 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <button type="button" aria-pressed={!chosen.length} onClick={() => setUi({ traditions: toggleTradition(chosen, null) })} className={chip(!chosen.length)}>
+        All <span className="tabular-nums opacity-75">{total.toLocaleString()}</span>
+      </button>
+      {chips.map((c) => (
+        <button key={c.id} type="button" aria-pressed={c.on} onClick={() => setUi({ traditions: toggleTradition(chosen, c.id) })} className={chip(c.on)}>
+          <span data-trad={c.id} aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: "var(--tc, var(--faint))" }} />
+          <span className="whitespace-nowrap">{c.name}</span>
+          <span className="tabular-nums opacity-75">{c.count.toLocaleString()}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Help({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="space-y-2 px-3 py-4 text-sm text-muted">
-      <p>Search every word of the chosen versions.</p>
+      <BrowseThemes onNavigate={onNavigate} />
+      <p>Search every word of the chosen versions, or type a theme (e.g. <em>forgiveness</em>).</p>
       <ul className="list-disc space-y-1 pl-5 text-faint">
         <li>
           Several words find verses with <em>all</em> of them: <em>light darkness</em>
