@@ -1,0 +1,118 @@
+{
+  "work": "bible",
+  "book": "nam",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Nahum is a vivid poem announcing the fall of Nineveh, capital of the Assyrian empire. It presents God as slow to anger yet sure to bring down a violent oppressor, which is comfort for Judah.",
+  "tradition": "One of the twelve shorter prophets, it is presented as the vision of Nahum the Elkoshite. His name means comfort. Jewish and Christian readers have seen in it assurance that cruel power does not last.",
+  "historians": "Little is known about Nahum or his town. The book mentions the fall of Thebes, which happened in 663 BCE, and concerns Nineveh, which fell in 612, so many place it between those events. Other proposals run much later, even to the 2nd century BCE.",
+  "start": {
+    "ref": "1",
+    "why": "The opening portrait of God frames the rest."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "God's power and Judah's relief"
+    },
+    {
+      "range": "2",
+      "title": "The attack on Nineveh"
+    },
+    {
+      "range": "3",
+      "title": "The reasons for its fall"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:2-8",
+      "why": "A God both jealous and good."
+    },
+    {
+      "ref": "1:15",
+      "why": "Good news on the mountains."
+    },
+    {
+      "ref": "2:3-6",
+      "why": "The assault on the city."
+    },
+    {
+      "ref": "3:8-10",
+      "why": "Nineveh compared with Thebes."
+    },
+    {
+      "ref": "3:19",
+      "why": "No healing for the oppressor."
+    }
+  ],
+  "themes": [
+    "God's justice",
+    "Fall of oppressors",
+    "Comfort",
+    "Power and its limits"
+  ],
+  "people": [
+    {
+      "name": "Nahum"
+    }
+  ],
+  "places": [
+    {
+      "name": "Nineveh"
+    },
+    {
+      "name": "Assyria"
+    },
+    {
+      "name": "Thebes"
+    },
+    {
+      "name": "Judah"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "jon"
+      },
+      "why": "Nineveh is spared there."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "hab"
+      },
+      "why": "The next prophet faces Babylon."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "isa",
+        "chapter": 10
+      },
+      "why": "Assyria under judgment."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Nahum itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "nam"
+      }
+    },
+    {
+      "title": "Book of Nahum, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Nahum"
+    }
+  ]
+}

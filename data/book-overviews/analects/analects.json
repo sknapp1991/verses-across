@@ -1,0 +1,130 @@
+{
+  "work": "analects",
+  "book": "analects",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Analects gathers sayings and short conversations of Confucius and his disciples. It returns again and again to learning, humaneness, right conduct and good government, in twenty short books.",
+  "tradition": "Confucian tradition holds that the disciples of Confucius recorded and gathered his words. Zhu Xi described it as the records of his first and second generation pupils and made it one of the Four Books, which became central to Confucian learning.",
+  "historians": "Most scholars hold that large parts were composed during the Warring States period (475-221 BCE) and that the work reached its final form in the middle of the Han dynasty. Early in the Han there were differing versions, of twenty, twenty-one and twenty-two books. Some scholars have argued that the last five books are much later than the rest.",
+  "start": {
+    "ref": "1",
+    "why": "The first book opens on learning and friendship, and its sayings are short and clear."
+  },
+  "outline": [
+    {
+      "range": "1-2",
+      "title": "Learning, family duty and government"
+    },
+    {
+      "range": "3-9",
+      "title": "Ritual, humaneness and the Master"
+    },
+    {
+      "range": "10-15",
+      "title": "Conduct, disciples and public life"
+    },
+    {
+      "range": "16-20",
+      "title": "Later sayings, ending on Yao and Shun"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1",
+      "why": "The pleasure of learning and of friends."
+    },
+    {
+      "ref": "2:4",
+      "why": "The Master looks back over his life by decades."
+    },
+    {
+      "ref": "4:15",
+      "why": "One thread running through his teaching."
+    },
+    {
+      "ref": "12:1-2",
+      "why": "Two answers about perfect virtue."
+    },
+    {
+      "ref": "12:22",
+      "why": "Benevolence and knowledge."
+    },
+    {
+      "ref": "15:23",
+      "why": "One word to guide a whole life."
+    }
+  ],
+  "themes": [
+    "Learning",
+    "Humaneness",
+    "Ritual propriety",
+    "Filial duty",
+    "Government by virtue"
+  ],
+  "people": [
+    {
+      "name": "Confucius"
+    },
+    {
+      "name": "Yen Yuan"
+    },
+    {
+      "name": "Tsze-lu"
+    },
+    {
+      "name": "Tsze-kung"
+    },
+    {
+      "name": "Tsang"
+    }
+  ],
+  "places": [
+    {
+      "name": "Lu"
+    },
+    {
+      "name": "Wei"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "mencius",
+        "book": "mencius"
+      },
+      "why": "A later Confucian who develops these ideas at length."
+    },
+    {
+      "link": {
+        "work": "great-learning",
+        "book": "great-learning"
+      },
+      "why": "A short text on self-cultivation and government."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Analects itself, in James Legge's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "analects",
+        "book": "analects"
+      }
+    },
+    {
+      "title": "Analects, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Analects"
+    },
+    {
+      "title": "Edward Slingerland, Confucius: Analects (Hackett, 2003)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

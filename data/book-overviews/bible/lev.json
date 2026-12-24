@@ -1,0 +1,139 @@
+{
+  "work": "bible",
+  "book": "lev",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Leviticus is a book of instructions for worship and holy living, given mostly as God's words to Moses at Sinai. It covers offerings, the priesthood, purity, the Day of Atonement and how people are to treat one another.",
+  "tradition": "It is the third book of the Torah, called in Hebrew Vayikra, And He Called. Jewish and Christian tradition ascribe it to Moses. In Judaism its laws are studied closely and are the root of many later practices. Christians often read its sacrifices and priesthood alongside the letter to the Hebrews.",
+  "historians": "Scholars widely treat the whole book as priestly writing that grew over a long time. Most see two related layers: chapters 1-16, largely about ritual, and chapters 17-26, often called the Holiness Code, which widens holiness into ethics and daily life. Many place its final form in the Persian period, between 538 and 332 BCE, though this is disputed.",
+  "start": {
+    "ref": "19",
+    "why": "A chapter of everyday ethics that shows what the book means by being holy."
+  },
+  "outline": [
+    {
+      "range": "1-7",
+      "title": "The offerings"
+    },
+    {
+      "range": "8-10",
+      "title": "The priests are ordained"
+    },
+    {
+      "range": "11-15",
+      "title": "Purity and impurity"
+    },
+    {
+      "range": "16",
+      "title": "The Day of Atonement"
+    },
+    {
+      "range": "17-26",
+      "title": "Laws of holiness"
+    },
+    {
+      "range": "27",
+      "title": "Vows and dedications"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "10:1-3",
+      "why": "The death of Nadab and Abihu."
+    },
+    {
+      "ref": "16:29-34",
+      "why": "The yearly Day of Atonement."
+    },
+    {
+      "ref": "19:1-4",
+      "why": "The call to be holy."
+    },
+    {
+      "ref": "19:18",
+      "why": "The command to love one's neighbor."
+    },
+    {
+      "ref": "23:1-8",
+      "why": "The appointed feasts begin with the Sabbath and Passover."
+    },
+    {
+      "ref": "25:8-12",
+      "why": "The year of jubilee."
+    }
+  ],
+  "themes": [
+    "Holiness",
+    "Sacrifice and forgiveness",
+    "Purity",
+    "Justice to neighbors",
+    "Sacred time"
+  ],
+  "people": [
+    {
+      "name": "Moses"
+    },
+    {
+      "name": "Aaron"
+    },
+    {
+      "name": "Nadab and Abihu"
+    },
+    {
+      "name": "Eleazar and Ithamar"
+    }
+  ],
+  "places": [
+    {
+      "name": "Mount Sinai"
+    },
+    {
+      "name": "The Tabernacle"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "num"
+      },
+      "why": "The story resumes as the camp leaves Sinai."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "exo",
+        "chapter": 40
+      },
+      "why": "The Tabernacle set up, just before Leviticus opens."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "heb",
+        "chapter": 9
+      },
+      "why": "A Christian reflection on the priesthood and the Day of Atonement."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Leviticus itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "lev"
+      }
+    },
+    {
+      "title": "Book of Leviticus, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Leviticus"
+    }
+  ]
+}

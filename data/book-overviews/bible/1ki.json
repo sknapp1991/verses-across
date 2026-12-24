@@ -1,0 +1,154 @@
+{
+  "work": "bible",
+  "book": "1ki",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "1 Kings begins with the last days of David and the reign of Solomon, who builds the Temple in Jerusalem. The kingdom then splits into Israel and Judah, and the prophet Elijah confronts King Ahab.",
+  "tradition": "In the Nevi'im, Kings is a single book. The Talmud names the prophet Jeremiah as its writer. It judges each ruler by faithfulness to God. Both Jewish and Christian tradition hold Elijah in high honor and connect him with future hope.",
+  "historians": "Scholars see Kings as the close of a history running from Joshua onward. Many speak of a first edition in the late 7th century BCE and a final one in the mid 6th century, during the exile. It draws on older records of the kings alongside stories of prophets and wonders, and is shaped to explain why the kingdoms fell.",
+  "start": {
+    "ref": "17",
+    "why": "Elijah's story starts here and moves quickly."
+  },
+  "quotes": [
+    {
+      "text": "still small voice",
+      "work": "bible",
+      "book": "1ki",
+      "chapter": 19,
+      "verse": "12"
+    }
+  ],
+  "outline": [
+    {
+      "range": "1-11",
+      "title": "Solomon"
+    },
+    {
+      "range": "12-16",
+      "title": "The kingdom divides"
+    },
+    {
+      "range": "17-22",
+      "title": "Elijah and Ahab"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "3:5-14",
+      "why": "Solomon asks for an understanding heart."
+    },
+    {
+      "ref": "8:27-30",
+      "why": "Solomon's prayer at the Temple."
+    },
+    {
+      "ref": "12:12-17",
+      "why": "The northern tribes break away."
+    },
+    {
+      "ref": "18:36-39",
+      "why": "The contest on Mount Carmel."
+    },
+    {
+      "ref": "19:11-13",
+      "why": "The \"still small voice\" at Horeb."
+    },
+    {
+      "ref": "21:17-20",
+      "why": "Elijah faces Ahab over Naboth's vineyard."
+    }
+  ],
+  "themes": [
+    "Wisdom and its limits",
+    "The Temple",
+    "Faithfulness of rulers",
+    "Prophets against kings",
+    "Division"
+  ],
+  "people": [
+    {
+      "name": "Solomon"
+    },
+    {
+      "name": "Rehoboam"
+    },
+    {
+      "name": "Jeroboam"
+    },
+    {
+      "name": "Ahab"
+    },
+    {
+      "name": "Jezebel"
+    },
+    {
+      "name": "Elijah"
+    },
+    {
+      "name": "Naboth"
+    }
+  ],
+  "places": [
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Samaria"
+    },
+    {
+      "name": "Mount Carmel"
+    },
+    {
+      "name": "Horeb"
+    },
+    {
+      "name": "Bethel"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "2ki"
+      },
+      "why": "The story continues to the exile."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "2ch",
+        "chapter": 1
+      },
+      "why": "Another telling of Solomon's reign."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "jas",
+        "chapter": 5
+      },
+      "why": "Elijah remembered as a man of prayer."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The First Book of Kings itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "1ki"
+      }
+    },
+    {
+      "title": "Books of Kings, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Books_of_Kings"
+    }
+  ]
+}

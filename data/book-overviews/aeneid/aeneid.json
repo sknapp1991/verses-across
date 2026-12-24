@@ -1,0 +1,136 @@
+{
+  "work": "aeneid",
+  "book": "aeneid",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Aeneid is Virgil's Latin epic about Aeneas, a Trojan who escapes the fall of Troy and travels to Italy, where he becomes an ancestor of the Romans. The first half is a voyage and the second a war.",
+  "tradition": "Roman tradition honored it as Virgil's great national poem. An ancient account says that Virgil, dying, asked for the unfinished work to be burned, and that Augustus ordered that it be saved and published.",
+  "historians": "Virgil wrote it between 29 and 19 BCE, under Augustus, and it runs to nearly ten thousand lines in twelve books. It was still unfinished at his death in 19 BCE. It draws on the Homeric epics and ties Rome's origins to the legends of Troy.",
+  "start": {
+    "ref": "2",
+    "why": "Aeneas tells of the wooden horse and the last night of Troy, a gripping story on its own."
+  },
+  "outline": [
+    {
+      "range": "1-4",
+      "title": "Storm, the fall of Troy and Dido"
+    },
+    {
+      "range": "5-6",
+      "title": "Games and the journey to the dead"
+    },
+    {
+      "range": "7-9",
+      "title": "Arrival in Latium and war"
+    },
+    {
+      "range": "10-12",
+      "title": "Battles and the final duel"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:3",
+      "why": "The opening: arms and the man."
+    },
+    {
+      "ref": "2:5-6",
+      "why": "Sinon begins the tale that brings the horse into Troy."
+    },
+    {
+      "ref": "4:42-43",
+      "why": "The death of Dido."
+    },
+    {
+      "ref": "6:31",
+      "why": "His father shows him the future Romans."
+    },
+    {
+      "ref": "8:27",
+      "why": "Aeneas wonders at the shield made by Vulcan."
+    },
+    {
+      "ref": "12:81-82",
+      "why": "Turnus pleads, and Aeneas hesitates."
+    }
+  ],
+  "themes": [
+    "Duty",
+    "Fate",
+    "The founding of Rome",
+    "War and its cost",
+    "Loss"
+  ],
+  "people": [
+    {
+      "name": "Aeneas"
+    },
+    {
+      "name": "Dido"
+    },
+    {
+      "name": "Anchises"
+    },
+    {
+      "name": "Turnus"
+    },
+    {
+      "name": "Venus"
+    },
+    {
+      "name": "Juno"
+    }
+  ],
+  "places": [
+    {
+      "name": "Troy"
+    },
+    {
+      "name": "Carthage"
+    },
+    {
+      "name": "Latium"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "iliad",
+        "book": "iliad"
+      },
+      "why": "The war that Aeneas flees."
+    },
+    {
+      "link": {
+        "work": "odyssey",
+        "book": "odyssey"
+      },
+      "why": "The Greek voyage that shapes the first half."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Aeneid itself, in John Dryden's verse translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "aeneid",
+        "book": "aeneid"
+      }
+    },
+    {
+      "title": "Aeneid, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Aeneid"
+    },
+    {
+      "title": "Sarah Ruden, The Aeneid (Yale University Press, 2008)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

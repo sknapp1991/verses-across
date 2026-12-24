@@ -1,0 +1,141 @@
+{
+  "work": "bible",
+  "book": "rev",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Revelation is the last book of the New Testament, a series of visions seen by a man named John on the island of Patmos. It opens with messages to seven churches and moves through judgment and struggle to a new heaven and a new earth.",
+  "tradition": "Christian tradition has long identified the writer with John the apostle, a view found from the second century, though some early Christians questioned it. The book calls itself a revelation of Jesus Christ and a prophecy, and Christians have read its visions in many ways.",
+  "historians": "The author names himself only as John, and his identity is debated; many call him John of Patmos, a Jewish Christian prophet known to the churches he addressed. It is commonly dated to about 95 CE, in the reign of Domitian. Modern scholarship generally reads it as an apocalypse warning those churches not to blend into the culture of the Roman empire.",
+  "start": {
+    "ref": "21",
+    "why": "The closing vision of the new Jerusalem shows where the whole book is heading."
+  },
+  "outline": [
+    {
+      "range": "1-3",
+      "title": "The opening vision and seven letters"
+    },
+    {
+      "range": "4-11",
+      "title": "The throne, the seals and the trumpets"
+    },
+    {
+      "range": "12-16",
+      "title": "The dragon, the beasts and the bowls"
+    },
+    {
+      "range": "17-20",
+      "title": "The fall of Babylon and the judgment"
+    },
+    {
+      "range": "21-22",
+      "title": "The new creation"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:9-19",
+      "why": "John's vision on Patmos."
+    },
+    {
+      "ref": "3:20",
+      "why": "Standing at the door and knocking."
+    },
+    {
+      "ref": "5:6-14",
+      "why": "The Lamb and the song of praise."
+    },
+    {
+      "ref": "7:9-17",
+      "why": "The great multitude from every nation."
+    },
+    {
+      "ref": "12:1-6",
+      "why": "The woman and the dragon."
+    },
+    {
+      "ref": "21:1-5",
+      "why": "A new heaven and a new earth."
+    },
+    {
+      "ref": "22:17",
+      "why": "The invitation to come."
+    }
+  ],
+  "themes": [
+    "Faithful witness",
+    "Worship",
+    "Judgment",
+    "Hope and renewal"
+  ],
+  "people": [
+    {
+      "name": "John"
+    },
+    {
+      "name": "The Lamb"
+    },
+    {
+      "name": "The dragon"
+    },
+    {
+      "name": "The woman clothed with the sun"
+    }
+  ],
+  "places": [
+    {
+      "name": "Patmos"
+    },
+    {
+      "name": "Ephesus"
+    },
+    {
+      "name": "Smyrna"
+    },
+    {
+      "name": "Pergamum"
+    },
+    {
+      "name": "Babylon"
+    },
+    {
+      "name": "New Jerusalem"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "dan"
+      },
+      "why": "Visions that Revelation echoes often."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "ezk"
+      },
+      "why": "The source of much of its imagery."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Revelation itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "rev"
+      }
+    },
+    {
+      "title": "Book of Revelation, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Revelation"
+    }
+  ]
+}

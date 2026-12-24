@@ -1,0 +1,147 @@
+{
+  "work": "mencius",
+  "book": "mencius",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Mencius records conversations and sayings of Mengzi, known in English as Mencius, a Confucian teacher of the fourth century BCE. He talks with rulers, students and rivals about humane government and the goodness of human nature.",
+  "tradition": "Confucian tradition honors it as the teaching of Mencius (about 371 to 289 BCE), second only to Confucius in the line of the school. It was later counted among the Four Books chosen by Zhu Xi and among the Thirteen Classics.",
+  "historians": "The book presents Mencius traveling among the states of the Warring States period. A number of scholars suggest that he did not write it himself and that his disciples did. It is believed to date from the late 4th century BCE. It has seven chapters, each in two parts, shown here as fourteen.",
+  "start": {
+    "ref": "11",
+    "why": "The debates with Gaozi on human nature show his best known idea and his way of arguing."
+  },
+  "outline": [
+    {
+      "range": "1-2",
+      "title": "Talks with King Hui of Liang and King Xuan of Qi"
+    },
+    {
+      "range": "3-4",
+      "title": "Gongsun Chou: rule and character"
+    },
+    {
+      "range": "5-6",
+      "title": "Teng, and the great man"
+    },
+    {
+      "range": "7-10",
+      "title": "Li Lou and Wan Zhang: the sages of old"
+    },
+    {
+      "range": "11-12",
+      "title": "Gaozi: human nature"
+    },
+    {
+      "range": "13-14",
+      "title": "Short sayings"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1",
+      "why": "Why speak of profit? There are humaneness and righteousness."
+    },
+    {
+      "ref": "3:6",
+      "why": "Every person has a heart that cannot bear to see others suffer."
+    },
+    {
+      "ref": "11:2",
+      "why": "Human nature and water."
+    },
+    {
+      "ref": "11:8",
+      "why": "The stripped trees of Ox Mountain."
+    },
+    {
+      "ref": "11:10",
+      "why": "Fish and bear's paw: choosing what is right over life."
+    },
+    {
+      "ref": "14:14",
+      "why": "The people matter most, the ruler least."
+    }
+  ],
+  "themes": [
+    "Human nature is good",
+    "Humane government",
+    "Righteousness over profit",
+    "Cultivating the heart",
+    "The people first"
+  ],
+  "people": [
+    {
+      "name": "Mencius"
+    },
+    {
+      "name": "King Hui of Liang"
+    },
+    {
+      "name": "King Xuan of Qi"
+    },
+    {
+      "name": "Gongsun Chou"
+    },
+    {
+      "name": "Gaozi"
+    },
+    {
+      "name": "Wan Zhang"
+    }
+  ],
+  "places": [
+    {
+      "name": "Liang"
+    },
+    {
+      "name": "Qi"
+    },
+    {
+      "name": "Teng"
+    },
+    {
+      "name": "Song"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "analects",
+        "book": "analects"
+      },
+      "why": "The sayings of Confucius that Mencius builds on."
+    },
+    {
+      "link": {
+        "work": "mean",
+        "book": "mean"
+      },
+      "why": "A Confucian text on human nature and sincerity."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Mencius itself, in the site's AI translation and James Legge's",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "mencius",
+        "book": "mencius"
+      }
+    },
+    {
+      "title": "Mencius (book), Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Mencius_(book)"
+    },
+    {
+      "title": "Bryan W. Van Norden, Mengzi (Hackett, 2008)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

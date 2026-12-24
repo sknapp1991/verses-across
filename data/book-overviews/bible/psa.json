@@ -1,0 +1,149 @@
+{
+  "work": "bible",
+  "book": "psa",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Psalms is a collection of 150 prayers and songs of praise, lament, thanks, trust and teaching. It is arranged in five books, and many of its poems carry headings naming David or other figures.",
+  "tradition": "Called Tehillim, Praises, it opens the Ketuvim. Tradition closely links it with King David, and rabbinic teaching also names others, including Moses, Solomon, Asaph and the sons of Korah. It is at the core of Jewish prayer and of Christian worship, where it has been sung and prayed from the beginning.",
+  "historians": "Scholars see an anthology written over several centuries, with some psalms from before the Babylonian exile and others after it, though dating individual poems is very difficult. They generally do not take the headings as a record of authorship. Dead Sea Scrolls suggest that the order and contents of the later part were still not fixed in the 1st century CE.",
+  "start": {
+    "ref": "23",
+    "why": "A short and much loved psalm of trust."
+  },
+  "outline": [
+    {
+      "range": "1-41",
+      "title": "Book One"
+    },
+    {
+      "range": "42-72",
+      "title": "Book Two"
+    },
+    {
+      "range": "73-89",
+      "title": "Book Three"
+    },
+    {
+      "range": "90-106",
+      "title": "Book Four"
+    },
+    {
+      "range": "107-150",
+      "title": "Book Five"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-6",
+      "why": "The two ways, a doorway to the collection."
+    },
+    {
+      "ref": "22:1-5",
+      "why": "A cry of abandonment that turns to trust."
+    },
+    {
+      "ref": "23:1-6",
+      "why": "The Lord as shepherd."
+    },
+    {
+      "ref": "51:1-12",
+      "why": "A prayer for mercy and a clean heart."
+    },
+    {
+      "ref": "90:1-12",
+      "why": "Human life seen against eternity."
+    },
+    {
+      "ref": "119:105",
+      "why": "The word as a lamp."
+    },
+    {
+      "ref": "137:1-6",
+      "why": "Grief by the rivers of Babylon."
+    },
+    {
+      "ref": "150:1-6",
+      "why": "A closing burst of praise."
+    }
+  ],
+  "themes": [
+    "Praise",
+    "Lament",
+    "Trust",
+    "God as king",
+    "The law and wisdom",
+    "Zion"
+  ],
+  "people": [
+    {
+      "name": "David"
+    },
+    {
+      "name": "Asaph"
+    },
+    {
+      "name": "The sons of Korah"
+    },
+    {
+      "name": "Solomon"
+    },
+    {
+      "name": "Moses"
+    }
+  ],
+  "places": [
+    {
+      "name": "Zion"
+    },
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Babylon"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "pro"
+      },
+      "why": "Wisdom in the form of sayings."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "2sa",
+        "chapter": 22
+      },
+      "why": "A song of David that also appears among the psalms."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "lam"
+      },
+      "why": "Poetry of communal grief."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Psalms itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "psa"
+      }
+    },
+    {
+      "title": "Psalms, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Psalms"
+    }
+  ]
+}

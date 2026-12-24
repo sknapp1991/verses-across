@@ -1,0 +1,164 @@
+{
+  "work": "bible",
+  "book": "exo",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Exodus tells how the Israelites leave slavery in Egypt under Moses and become a people bound to God by covenant at Mount Sinai. It moves from the plagues and the crossing of the sea to the giving of the law and the building of the Tabernacle.",
+  "tradition": "It is the second book of the Torah, known in Hebrew as Shemot, Names. Jewish and Christian tradition hold that Moses wrote it, together with the rest of the Torah. Jews retell the departure from Egypt every year at Passover, and Christians read it as a central account of God's saving work.",
+  "historians": "Most modern scholars do not think Moses wrote it as it stands. They see it taking shape chiefly during the Babylonian exile in the 6th century BCE, from earlier written and oral traditions, with final revisions in the Persian period. Historians generally do not treat it as a direct record of how Israel began, though some historical memories may lie behind it.",
+  "start": {
+    "ref": "1",
+    "why": "The opening sets the scene of slavery and leads straight to the birth of Moses."
+  },
+  "quotes": [
+    {
+      "text": "merciful and gracious",
+      "work": "bible",
+      "book": "exo",
+      "chapter": 34,
+      "verse": "6"
+    }
+  ],
+  "outline": [
+    {
+      "range": "1-15",
+      "title": "Slavery, Moses, the plagues and the way out"
+    },
+    {
+      "range": "16-18",
+      "title": "In the wilderness"
+    },
+    {
+      "range": "19-24",
+      "title": "The covenant and laws at Sinai"
+    },
+    {
+      "range": "25-31",
+      "title": "Plans for the Tabernacle"
+    },
+    {
+      "range": "32-34",
+      "title": "The golden calf and the renewed covenant"
+    },
+    {
+      "range": "35-40",
+      "title": "The Tabernacle is built"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "3:1-15",
+      "why": "The burning bush and the revealing of God's name."
+    },
+    {
+      "ref": "12:1-14",
+      "why": "The first Passover."
+    },
+    {
+      "ref": "14:21-31",
+      "why": "The crossing of the sea."
+    },
+    {
+      "ref": "15:1-21",
+      "why": "The songs of Moses and Miriam."
+    },
+    {
+      "ref": "20:1-17",
+      "why": "The Ten Commandments."
+    },
+    {
+      "ref": "32:1-14",
+      "why": "The golden calf, and Moses pleading for the people."
+    },
+    {
+      "ref": "34:6-7",
+      "why": "God is described as \"merciful and gracious\"."
+    }
+  ],
+  "themes": [
+    "Freedom from slavery",
+    "Covenant",
+    "Law and worship",
+    "God's presence among the people",
+    "Faithfulness and failure"
+  ],
+  "people": [
+    {
+      "name": "Moses"
+    },
+    {
+      "name": "Aaron"
+    },
+    {
+      "name": "Miriam"
+    },
+    {
+      "name": "Pharaoh"
+    },
+    {
+      "name": "Jethro"
+    },
+    {
+      "name": "Zipporah"
+    }
+  ],
+  "places": [
+    {
+      "name": "Egypt"
+    },
+    {
+      "name": "Midian"
+    },
+    {
+      "name": "The Red Sea"
+    },
+    {
+      "name": "Mount Sinai"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "lev"
+      },
+      "why": "The instructions given once the Tabernacle stands."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "gen",
+        "chapter": 12
+      },
+      "why": "The promises to Abraham that Exodus looks back to."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "deu",
+        "chapter": 5
+      },
+      "why": "Moses restates the Ten Commandments."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Exodus itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "exo"
+      }
+    },
+    {
+      "title": "Book of Exodus, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Exodus"
+    }
+  ]
+}

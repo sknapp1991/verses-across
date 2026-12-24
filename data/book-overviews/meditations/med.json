@@ -1,0 +1,121 @@
+{
+  "work": "meditations",
+  "book": "med",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Meditations are the private notes of Marcus Aurelius, Roman emperor, to himself. In twelve books of short reflections he works at living by Stoic philosophy: patience, duty and calm in the face of change.",
+  "tradition": "The book bears the emperor's name and was read as counsel he wrote for his own improvement. In the manuscript behind the first printed edition it was titled To Himself.",
+  "historians": "Marcus Aurelius reigned from 161 to 180 and wrote in Greek. Parts were written on military campaign, and much may date from 170 to 180. It is unlikely that he meant it to be published, and it has no official title.",
+  "start": {
+    "ref": "2",
+    "why": "The second book opens with advice for the morning and shows his manner at once."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "Thanks to those who formed him"
+    },
+    {
+      "range": "2-3",
+      "title": "Written on campaign: time and death"
+    },
+    {
+      "range": "4-8",
+      "title": "The ruling mind and daily duty"
+    },
+    {
+      "range": "9-12",
+      "title": "Nature, others and letting go"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "2:1",
+      "why": "Meeting difficult people in the morning."
+    },
+    {
+      "ref": "4:3",
+      "why": "The mind as a place of retreat."
+    },
+    {
+      "ref": "4:49",
+      "why": "Be like the headland that the waves break on."
+    },
+    {
+      "ref": "5:1",
+      "why": "Getting up to do the work of a human being."
+    },
+    {
+      "ref": "6:6",
+      "why": "The best revenge is not to become like the wrongdoer."
+    },
+    {
+      "ref": "7:59",
+      "why": "Look within, to the fountain of good."
+    }
+  ],
+  "themes": [
+    "Self-mastery",
+    "Duty",
+    "Change and death",
+    "Nature and reason",
+    "Living with others"
+  ],
+  "people": [
+    {
+      "name": "Marcus Aurelius"
+    },
+    {
+      "name": "His grandfather Verus"
+    }
+  ],
+  "places": [
+    {
+      "name": "Carnuntum"
+    },
+    {
+      "name": "The country of the Quadi"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "republic",
+        "book": "republic"
+      },
+      "why": "Plato's long inquiry into justice."
+    },
+    {
+      "link": {
+        "work": "tao-te-ching",
+        "book": "ttc"
+      },
+      "why": "Another short book on living in accord with the way of things."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Meditations itself, in George Long's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "meditations",
+        "book": "med"
+      }
+    },
+    {
+      "title": "Meditations, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Meditations"
+    },
+    {
+      "title": "Pierre Hadot, The Inner Citadel (Harvard University Press, 1998)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "work": "book-of-mormon",
+  "book": "moroni",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Moroni is the last book of the Book of Mormon, ten short chapters by the final keeper of the record. It sets down how ordinances were performed, preserves a sermon and letters of his father Mormon, and ends with an invitation to come to Christ.",
+  "tradition": "Latter-day Saints hold that the prophet Moroni wrote it between about 400 and 421 CE, after his people had been destroyed, and hid up the plates. They teach that he later appeared to Joseph Smith and led him to them. Its closing promise about asking God whether the record is true is central to the church's invitation to readers.",
+  "historians": "The book was first printed in 1830 as part of the Book of Mormon. Mainstream historians understand it as a product of 19th-century America, written in English that imitates the style of the King James Bible. Scholars within the church read it as an ancient writer's farewell.",
+  "start": {
+    "ref": "10",
+    "why": "The farewell chapter holds the invitation the book is best known for."
+  },
+  "outline": [
+    {
+      "range": "1-6",
+      "title": "Ordinances and church life"
+    },
+    {
+      "range": "7",
+      "title": "Mormon on faith, hope and charity"
+    },
+    {
+      "range": "8-9",
+      "title": "Two letters from Mormon"
+    },
+    {
+      "range": "10",
+      "title": "Moroni's farewell"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "4:1-3",
+      "why": "The prayer over the bread."
+    },
+    {
+      "ref": "7:45-48",
+      "why": "Charity as the pure love of Christ."
+    },
+    {
+      "ref": "8:8-12",
+      "why": "Mormon on little children and baptism."
+    },
+    {
+      "ref": "10:3-5",
+      "why": "The promise about asking God."
+    },
+    {
+      "ref": "10:32-33",
+      "why": "Come unto Christ."
+    }
+  ],
+  "themes": [
+    "Faith, hope and charity",
+    "Ordinances",
+    "Perseverance",
+    "Spiritual gifts"
+  ],
+  "people": [
+    {
+      "name": "Moroni"
+    },
+    {
+      "name": "Mormon"
+    },
+    {
+      "name": "Jesus Christ"
+    }
+  ],
+  "places": [
+    {
+      "name": "Cumorah"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "book-of-mormon",
+        "book": "3-nephi"
+      },
+      "why": "Christ's ministry that Moroni's instructions look back to."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "1co",
+        "chapter": 13
+      },
+      "why": "Another well known passage on charity."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Moroni itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "book-of-mormon",
+        "book": "moroni"
+      }
+    },
+    {
+      "title": "Book of Moroni, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Moroni"
+    },
+    {
+      "title": "Book of Mormon, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Mormon"
+    },
+    {
+      "title": "Origin of the Book of Mormon, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Origin_of_the_Book_of_Mormon"
+    },
+    {
+      "title": "Historicity of the Book of Mormon, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Historicity_of_the_Book_of_Mormon"
+    },
+    {
+      "title": "Title page of the Book of Mormon (1920 edition)",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "book-of-mormon",
+        "book": "title-page"
+      }
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "work": "bible",
+  "book": "col",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Colossians is a letter in the names of Paul and Timothy to the church at Colossae in Asia Minor. It praises Christ as first over all creation, warns against teaching that adds other rules and powers, and describes a renewed way of life.",
+  "tradition": "Christian tradition receives it as a letter of the apostle Paul written from imprisonment, with his own greeting at the close (4:18). Early writers such as Irenaeus and Origen knew it as his.",
+  "historians": "Authorship has been debated since the 19th century. Many scholars think a follower of Paul wrote it, because of its vocabulary, style and developed view of Christ, while many others defend it as Paul's, perhaps through a secretary. If it is his, it dates to the 60s, or a little earlier in some accounts, and it shares several names with Philemon.",
+  "start": {
+    "ref": "3",
+    "why": "The plain description of the new life is a good place to start."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "Thanksgiving and the supremacy of Christ"
+    },
+    {
+      "range": "2",
+      "title": "Warnings against other teaching"
+    },
+    {
+      "range": "3",
+      "title": "The new life in home and community"
+    },
+    {
+      "range": "4",
+      "title": "Prayer and greetings"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:15-20",
+      "why": "Christ, the image of the unseen God."
+    },
+    {
+      "ref": "2:6-8",
+      "why": "Rooted in Christ and on guard."
+    },
+    {
+      "ref": "3:12-17",
+      "why": "Compassion, forgiveness, love and thanks."
+    },
+    {
+      "ref": "4:7-9",
+      "why": "Tychicus and Onesimus carry news."
+    }
+  ],
+  "themes": [
+    "The supremacy of Christ",
+    "Fullness",
+    "Freedom from added rules",
+    "A renewed life"
+  ],
+  "people": [
+    {
+      "name": "Paul"
+    },
+    {
+      "name": "Timothy"
+    },
+    {
+      "name": "Epaphras"
+    },
+    {
+      "name": "Tychicus"
+    },
+    {
+      "name": "Onesimus"
+    }
+  ],
+  "places": [
+    {
+      "name": "Colossae"
+    },
+    {
+      "name": "Laodicea"
+    },
+    {
+      "name": "Hierapolis"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "eph"
+      },
+      "why": "A letter that develops many of the same ideas."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "phm"
+      },
+      "why": "A personal letter linked to the same circle."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Letter to the Colossians itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "col"
+      }
+    },
+    {
+      "title": "Epistle to the Colossians, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Epistle_to_the_Colossians"
+    }
+  ]
+}

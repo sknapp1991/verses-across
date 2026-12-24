@@ -1,0 +1,109 @@
+{
+  "work": "bible",
+  "book": "jud",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Jude is a brief, forceful letter urging readers to stand up for the faith against people who were leading others astray. It draws warnings from the scriptures and other Jewish writings and ends with a well known blessing.",
+  "tradition": "The writer calls himself Jude, a servant of Jesus Christ and brother of James. Christian tradition has usually understood him to be a brother or relative of Jesus, with churches differing on the exact relationship.",
+  "historians": "Scholars debate which Jude is meant and whether the letter was written in his name by someone else. It most likely dates to the late 1st century. It quotes a book of Enoch and alludes to other Jewish writings outside the Hebrew Bible, and much of it is shared with Second Peter.",
+  "start": {
+    "ref": "1",
+    "why": "The whole letter is one short chapter."
+  },
+  "outline": [
+    {
+      "range": "1:1-4",
+      "title": "The reason for writing"
+    },
+    {
+      "range": "1:5-16",
+      "title": "Warnings from the past"
+    },
+    {
+      "range": "1:17-23",
+      "title": "Counsel to the faithful"
+    },
+    {
+      "range": "1:24-25",
+      "title": "The closing praise"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:3",
+      "why": "Contend for the faith."
+    },
+    {
+      "ref": "1:14-15",
+      "why": "The words ascribed to Enoch."
+    },
+    {
+      "ref": "1:20-23",
+      "why": "Build up faith and show mercy."
+    },
+    {
+      "ref": "1:24-25",
+      "why": "Praise to the one able to keep from falling."
+    }
+  ],
+  "themes": [
+    "Faithfulness",
+    "Judgment",
+    "Mercy"
+  ],
+  "people": [
+    {
+      "name": "Jude"
+    },
+    {
+      "name": "James"
+    },
+    {
+      "name": "Michael"
+    },
+    {
+      "name": "Enoch"
+    }
+  ],
+  "places": [
+    {
+      "name": "Sodom and Gomorrah"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "2pe"
+      },
+      "why": "A letter with many of the same images."
+    },
+    {
+      "link": {
+        "work": "enoch",
+        "book": "1en"
+      },
+      "why": "The book Jude quotes."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Letter of Jude itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "jud"
+      }
+    },
+    {
+      "title": "Epistle of Jude, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Epistle_of_Jude"
+    }
+  ]
+}

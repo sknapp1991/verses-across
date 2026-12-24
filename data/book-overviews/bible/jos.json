@@ -1,0 +1,143 @@
+{
+  "work": "bible",
+  "book": "jos",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Joshua tells how Israel crosses the Jordan under Moses' successor, fights for the land of Canaan and divides it among the tribes. It ends with Joshua's farewell and a renewal of the covenant.",
+  "tradition": "In Judaism it opens the Nevi'im, the Prophets. The Talmud says that Joshua wrote the book that bears his name. Jewish and Christian readers have seen in it God keeping the promise of the land, and many have also wrestled with its accounts of warfare.",
+  "historians": "Scholars treat the book as anonymous and as part of a longer history running from Deuteronomy to Kings. It is widely held that an early form was composed under King Josiah in the late 7th century BCE and revised in the 6th, possibly reaching completion only after the exile. Most archaeologists read the evidence as showing Israel emerging gradually within Canaan, not a sweeping conquest as narrated.",
+  "start": {
+    "ref": "1",
+    "why": "God's charge to Joshua states the book's hopes and its conditions."
+  },
+  "outline": [
+    {
+      "range": "1-5",
+      "title": "Crossing into the land"
+    },
+    {
+      "range": "6-12",
+      "title": "The campaigns"
+    },
+    {
+      "range": "13-21",
+      "title": "Dividing the land"
+    },
+    {
+      "range": "22-24",
+      "title": "Farewells and covenant"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:6-9",
+      "why": "Be strong and of good courage."
+    },
+    {
+      "ref": "2:8-14",
+      "why": "Rahab declares her faith in Israel's God."
+    },
+    {
+      "ref": "3:14-17",
+      "why": "The Jordan stops and the people cross."
+    },
+    {
+      "ref": "6:15-21",
+      "why": "The fall of Jericho."
+    },
+    {
+      "ref": "21:43-45",
+      "why": "Not one promise failed."
+    },
+    {
+      "ref": "24:14-15",
+      "why": "Joshua asks the people to choose whom they will serve."
+    }
+  ],
+  "themes": [
+    "Promise and land",
+    "Courage",
+    "Obedience to the law",
+    "War and judgment",
+    "Covenant renewal"
+  ],
+  "people": [
+    {
+      "name": "Joshua"
+    },
+    {
+      "name": "Rahab"
+    },
+    {
+      "name": "Caleb"
+    },
+    {
+      "name": "Achan"
+    },
+    {
+      "name": "Eleazar"
+    }
+  ],
+  "places": [
+    {
+      "name": "Jericho"
+    },
+    {
+      "name": "Ai"
+    },
+    {
+      "name": "Gibeon"
+    },
+    {
+      "name": "Shechem"
+    },
+    {
+      "name": "Shiloh"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "jdg"
+      },
+      "why": "What happens after Joshua's generation."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "deu",
+        "chapter": 31
+      },
+      "why": "Moses hands leadership to Joshua."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "heb",
+        "chapter": 11
+      },
+      "why": "Rahab and Jericho remembered as examples of faith."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Joshua itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "jos"
+      }
+    },
+    {
+      "title": "Book of Joshua, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Joshua"
+    }
+  ]
+}

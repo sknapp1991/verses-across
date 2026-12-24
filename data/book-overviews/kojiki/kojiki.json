@@ -1,0 +1,148 @@
+{
+  "work": "kojiki",
+  "book": "kojiki",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Kojiki, or Record of Ancient Matters, is the oldest surviving book of Japan. It moves from the beginning of heaven and earth and the deeds of the kami to the reigns of the early emperors, with songs along the way.",
+  "tradition": "The preface says that O no Yasumaro set it down at the request of Empress Genmei, to preserve the true accounts of the court. In Shinto these accounts of the kami are treasured, including the story of the Sun Goddess Amaterasu and the descent of her grandson to rule the land.",
+  "historians": "It is usually dated to 712, from its preface, and counted the oldest extant literary work of Japan. It is written in Chinese characters, with songs and poems in Old Japanese. It draws on older genealogies and tales, and its early emperors are seen as partly legendary. Scholars of the Edo period, above all Motoori Norinaga, raised it to great honor.",
+  "start": {
+    "ref": "1-19",
+    "why": "The opening tales of creation, the underworld and the Sun Goddess are vivid and connected."
+  },
+  "outline": [
+    {
+      "range": "1-43",
+      "title": "The age of the gods"
+    },
+    {
+      "range": "44-118",
+      "title": "From Emperor Jimmu to Emperor Ojin"
+    },
+    {
+      "range": "119-180",
+      "title": "From Emperor Nintoku to Empress Suiko"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1",
+      "why": "The beginning of heaven and earth."
+    },
+    {
+      "ref": "4",
+      "why": "The two creator deities meet around the heavenly pillar."
+    },
+    {
+      "ref": "16",
+      "why": "The Sun Goddess shuts herself in the rock cave."
+    },
+    {
+      "ref": "18",
+      "why": "The slaying of the eight-forked serpent."
+    },
+    {
+      "ref": "21",
+      "why": "The white hare of Inaba."
+    },
+    {
+      "ref": "33",
+      "why": "The grandson of heaven descends."
+    },
+    {
+      "ref": "80",
+      "why": "Yamato-take defeats the Kumaso chiefs."
+    }
+  ],
+  "themes": [
+    "Creation",
+    "The kami",
+    "Purity and pollution",
+    "The imperial line",
+    "Song and story"
+  ],
+  "people": [
+    {
+      "name": "Izanagi"
+    },
+    {
+      "name": "Izanami"
+    },
+    {
+      "name": "Amaterasu"
+    },
+    {
+      "name": "Susanoo"
+    },
+    {
+      "name": "Ohokuninushi"
+    },
+    {
+      "name": "Ninigi"
+    },
+    {
+      "name": "Emperor Jimmu"
+    },
+    {
+      "name": "Yamato-take"
+    }
+  ],
+  "places": [
+    {
+      "name": "Onogoro"
+    },
+    {
+      "name": "Yomi"
+    },
+    {
+      "name": "Izumo"
+    },
+    {
+      "name": "Yamato"
+    },
+    {
+      "name": "Ise"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "enuma-elish",
+        "book": "enuma-elish"
+      },
+      "why": "A Babylonian account of the gods and the making of the world."
+    },
+    {
+      "link": {
+        "work": "popol-vuh",
+        "book": "popol-vuh"
+      },
+      "why": "A Maya account of creation and ancestors."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Kojiki itself, in Basil Hall Chamberlain's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "kojiki",
+        "book": "kojiki"
+      }
+    },
+    {
+      "title": "Kojiki, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Kojiki"
+    },
+    {
+      "title": "Donald L. Philippi, Kojiki (University of Tokyo Press, 1968)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

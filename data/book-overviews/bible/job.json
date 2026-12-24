@@ -1,0 +1,151 @@
+{
+  "work": "bible",
+  "book": "job",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Job is a poetic work about a righteous man who loses his wealth, children and health and demands to know why. A prose frame surrounds long debates with his friends, and at last God answers out of a whirlwind.",
+  "tradition": "It is in the Ketuvim. A Talmudic tradition names Moses as its writer, while other rabbinic voices placed Job in various ages or read the book as a parable. Christian tradition has long held Job up as a model of patience, as the letter of James does.",
+  "historians": "The author is unknown. The language, with late Hebrew and Aramaic features, points to the Persian period, between about 540 and 330 BCE, and the poet probably built on an older tale of a man named Job. The speeches of Elihu differ in style, and it is widely believed that they were added by another writer.",
+  "start": {
+    "ref": "1",
+    "why": "The short prose opening explains what the debates are about."
+  },
+  "quotes": [
+    {
+      "text": "I know that my redeemer liveth",
+      "work": "bible",
+      "book": "job",
+      "chapter": 19,
+      "verse": "25"
+    }
+  ],
+  "outline": [
+    {
+      "range": "1-2",
+      "title": "The test"
+    },
+    {
+      "range": "3-31",
+      "title": "Job and his three friends, and a poem on wisdom"
+    },
+    {
+      "range": "32-37",
+      "title": "Elihu"
+    },
+    {
+      "range": "38:1-42:6",
+      "title": "God speaks and Job replies"
+    },
+    {
+      "range": "42:7-17",
+      "title": "Restoration"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:20-22",
+      "why": "Job's first response to loss."
+    },
+    {
+      "ref": "3:1-10",
+      "why": "Job curses the day of his birth."
+    },
+    {
+      "ref": "19:25-27",
+      "why": "\"I know that my redeemer liveth\"."
+    },
+    {
+      "ref": "28:12-28",
+      "why": "Where is wisdom to be found?"
+    },
+    {
+      "ref": "31:35-37",
+      "why": "Job's last challenge."
+    },
+    {
+      "ref": "38:1-11",
+      "why": "God answers from the whirlwind."
+    },
+    {
+      "ref": "42:1-6",
+      "why": "Job's reply."
+    }
+  ],
+  "themes": [
+    "Innocent suffering",
+    "The justice of God",
+    "Honest protest",
+    "The limits of human knowledge",
+    "Friendship and blame"
+  ],
+  "people": [
+    {
+      "name": "Job"
+    },
+    {
+      "name": "Eliphaz"
+    },
+    {
+      "name": "Bildad"
+    },
+    {
+      "name": "Zophar"
+    },
+    {
+      "name": "Elihu"
+    },
+    {
+      "name": "The adversary"
+    }
+  ],
+  "places": [
+    {
+      "name": "Land of Uz"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "ecc"
+      },
+      "why": "Another searching book about what can be known."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "psa",
+        "chapter": 88
+      },
+      "why": "A psalm of unrelieved lament."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "jas",
+        "chapter": 5
+      },
+      "why": "Job remembered for patience."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Job itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "job"
+      }
+    },
+    {
+      "title": "Book of Job, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Job"
+    }
+  ]
+}

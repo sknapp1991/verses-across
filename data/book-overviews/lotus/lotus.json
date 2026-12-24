@@ -1,0 +1,133 @@
+{
+  "work": "lotus",
+  "book": "lotus",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Lotus Sutra is one of the best loved scriptures of Mahayana Buddhism. It teaches that the many Buddhist paths are skillful means leading to one vehicle, and that the life of the Buddha is beyond measure.",
+  "tradition": "Mahayana tradition receives it as the word of the Buddha Shakyamuni, preached to a great assembly on Vulture Peak. In East Asia many Buddhists hold it to be his final and complete teaching. It is the chief scripture of the Tiantai, Tendai and Nichiren schools.",
+  "historians": "Scholars hold that it was composed in stages, though they do not agree on the dates. One proposal, by Yoshiro Tamura, puts the first stage around 50 CE and the last around 150 CE. The best known Chinese translation is by Kumarajiva. The version here is a condensed one in English, which sometimes retells and comments.",
+  "start": {
+    "ref": "3",
+    "why": "The parable of the burning house shows in story form how the Buddha leads people by skillful means."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "The assembly and the light"
+    },
+    {
+      "range": "2-9",
+      "title": "Skillful means, parables and predictions"
+    },
+    {
+      "range": "10-22",
+      "title": "The preacher, the shrine and the eternal Buddha"
+    },
+    {
+      "range": "23-28",
+      "title": "Bodhisattvas, spells and closing stories"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "2",
+      "why": "Skillful means and the one vehicle."
+    },
+    {
+      "ref": "3",
+      "why": "A father draws his children out of a burning house."
+    },
+    {
+      "ref": "4",
+      "why": "The story of a lost son restored step by step."
+    },
+    {
+      "ref": "5",
+      "why": "One rain falls on many plants."
+    },
+    {
+      "ref": "16",
+      "why": "The Buddha speaks of his life without end."
+    },
+    {
+      "ref": "25",
+      "why": "Kuan-yin hears the cries of the world."
+    }
+  ],
+  "themes": [
+    "The one vehicle",
+    "Skillful means",
+    "Buddhahood for all",
+    "The eternal Buddha",
+    "Compassion"
+  ],
+  "people": [
+    {
+      "name": "Shakyamuni Buddha"
+    },
+    {
+      "name": "Shariputra"
+    },
+    {
+      "name": "Manjushri"
+    },
+    {
+      "name": "Maitreya"
+    },
+    {
+      "name": "Devadatta"
+    },
+    {
+      "name": "Kuan-yin"
+    }
+  ],
+  "places": [
+    {
+      "name": "Rajagriha"
+    },
+    {
+      "name": "Vulture Peak"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "diamond-sutra",
+        "book": "diamond-sutra"
+      },
+      "why": "A short, much read Mahayana sutra on wisdom."
+    },
+    {
+      "link": {
+        "work": "dhammapada",
+        "book": "dhp"
+      },
+      "why": "Sayings of the Buddha from the older Pali collection."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Lotus Sutra itself, in W. E. Soothill's abridged translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "lotus",
+        "book": "lotus"
+      }
+    },
+    {
+      "title": "Lotus Sutra, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Lotus_Sutra"
+    },
+    {
+      "title": "Donald S. Lopez Jr. and Jacqueline I. Stone, Two Buddhas Seated Side by Side (Princeton University Press, 2019)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "work": "bible",
+  "book": "ecc",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Ecclesiastes is a searching reflection on what people gain from all their work under the sun. Its speaker, Kohelet, finds much that is fleeting as a breath, commends simple joys, and closes by urging reverence for God.",
+  "tradition": "It is one of the five scrolls in the Ketuvim, known as Kohelet and read in many synagogues at Sukkot. Rabbinic tradition says Solomon wrote it in old age. Christian readers have often taken it as showing that earthly things alone cannot satisfy.",
+  "historians": "The speaker is presented as a son of David and king in Jerusalem, but most scholars date the book much later than Solomon. Persian loanwords and Aramaic features point to no earlier than about 450 BCE, and it was known by about 180 BCE. Whether it belongs to the Persian or the Greek period is still debated.",
+  "start": {
+    "ref": "3",
+    "why": "The well known poem on times and seasons makes an easy entry."
+  },
+  "outline": [
+    {
+      "range": "1-2",
+      "title": "All is fleeting, and the test of pleasure and work"
+    },
+    {
+      "range": "3-6",
+      "title": "Time, toil and society"
+    },
+    {
+      "range": "7-11",
+      "title": "Wisdom for an uncertain life"
+    },
+    {
+      "range": "12",
+      "title": "Old age and the conclusion"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:2-11",
+      "why": "The theme and the endless round of things."
+    },
+    {
+      "ref": "3:1-8",
+      "why": "A time for every purpose."
+    },
+    {
+      "ref": "4:9-12",
+      "why": "Two are better than one."
+    },
+    {
+      "ref": "9:7-10",
+      "why": "Eat your bread with joy."
+    },
+    {
+      "ref": "12:1-7",
+      "why": "Remember your Creator before old age."
+    },
+    {
+      "ref": "12:13-14",
+      "why": "The closing summary."
+    }
+  ],
+  "themes": [
+    "What is fleeting",
+    "Enjoying daily gifts",
+    "Death",
+    "Limits of wisdom",
+    "Reverence for God"
+  ],
+  "people": [
+    {
+      "name": "Kohelet, the Teacher"
+    }
+  ],
+  "places": [
+    {
+      "name": "Jerusalem"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "job"
+      },
+      "why": "Another book that questions easy answers."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "pro"
+      },
+      "why": "The more confident side of wisdom teaching."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "sng"
+      },
+      "why": "The next of the books linked with Solomon."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Ecclesiastes itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "ecc"
+      }
+    },
+    {
+      "title": "Ecclesiastes, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Ecclesiastes"
+    }
+  ]
+}

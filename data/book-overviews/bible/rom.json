@@ -1,0 +1,153 @@
+{
+  "work": "bible",
+  "book": "rom",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Romans is Paul's longest letter, written to believers in Rome whom he had not yet visited. It sets out his understanding of the good news, how people are made right with God, and what this means for Jews, Gentiles and daily life together.",
+  "tradition": "Christian tradition receives it as a letter of the apostle Paul, and it stands first among his letters in the New Testament. A scribe named Tertius adds his own greeting (16:22). It has had a great place in Christian teaching on faith and grace.",
+  "historians": "Scholars agree that Paul wrote it. It is usually dated to about 55 to 57 CE and was most likely sent from Corinth, before Paul took a collection to Jerusalem and hoped to travel on to Spain. Some early copies circulated without the last one or two chapters.",
+  "start": {
+    "ref": "12",
+    "why": "The practical chapters are the easiest way in, before the long argument of the first eleven."
+  },
+  "outline": [
+    {
+      "range": "1-4",
+      "title": "Human need and being made right by faith"
+    },
+    {
+      "range": "5-8",
+      "title": "New life in Christ and the Spirit"
+    },
+    {
+      "range": "9-11",
+      "title": "Israel and the purposes of God"
+    },
+    {
+      "range": "12:1-15:13",
+      "title": "Living together in love"
+    },
+    {
+      "range": "15:14-16:27",
+      "title": "Travel plans and greetings"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:16-17",
+      "why": "The theme of the letter."
+    },
+    {
+      "ref": "3:21-26",
+      "why": "Righteousness through faith."
+    },
+    {
+      "ref": "5:1-11",
+      "why": "Peace with God and hope in suffering."
+    },
+    {
+      "ref": "8:31-39",
+      "why": "Nothing separates from the love of God."
+    },
+    {
+      "ref": "11:17-24",
+      "why": "The picture of the olive tree."
+    },
+    {
+      "ref": "12:1-2",
+      "why": "A living sacrifice and a renewed mind."
+    },
+    {
+      "ref": "13:8-10",
+      "why": "Love fulfils the law."
+    }
+  ],
+  "themes": [
+    "Grace and faith",
+    "The law",
+    "Life in the Spirit",
+    "Israel and the nations",
+    "Love of neighbour"
+  ],
+  "people": [
+    {
+      "name": "Paul"
+    },
+    {
+      "name": "Abraham"
+    },
+    {
+      "name": "Adam"
+    },
+    {
+      "name": "Phoebe"
+    },
+    {
+      "name": "Priscilla and Aquila"
+    },
+    {
+      "name": "Tertius"
+    }
+  ],
+  "places": [
+    {
+      "name": "Rome"
+    },
+    {
+      "name": "Corinth"
+    },
+    {
+      "name": "Cenchreae"
+    },
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Spain"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "gal"
+      },
+      "why": "A shorter, sharper letter on faith and the law."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "gen",
+        "chapter": 15
+      },
+      "why": "The story of Abraham's trust that Paul draws on."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "act"
+      },
+      "why": "The story of the journey that brought Paul to Rome."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Letter to the Romans itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "rom"
+      }
+    },
+    {
+      "title": "Epistle to the Romans, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Epistle_to_the_Romans"
+    }
+  ]
+}

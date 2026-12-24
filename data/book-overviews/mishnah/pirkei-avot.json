@@ -1,0 +1,129 @@
+{
+  "work": "mishnah",
+  "book": "pirkei-avot",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Pirkei Avot, often called Ethics of the Fathers, is a tractate of the Mishnah made up of sayings of the Jewish sages. It is about how to live: study, humility, justice, kindness and fear of Heaven.",
+  "tradition": "Judaism counts it as part of the Oral Torah. It opens with the chain by which Torah was handed on: from Moses at Sinai to Joshua, the elders, the prophets and the Men of the Great Assembly. Many communities study a chapter on Sabbath afternoons, and a sixth chapter is added for this.",
+  "historians": "The core was compiled around 200 CE as part of the Mishnah, whose redactor was Rabbi Judah haNasi. Its sayings are attributed to sages from about 200 BCE to shortly after 200 CE. The sixth chapter, on acquiring Torah, comes from the minor tractate Kallah.",
+  "start": {
+    "ref": "1",
+    "why": "The first chapter opens the chain of tradition and holds some of the best known sayings."
+  },
+  "outline": [
+    {
+      "range": "1-2",
+      "title": "The chain of tradition and its teachers"
+    },
+    {
+      "range": "3-4",
+      "title": "Sayings of many sages"
+    },
+    {
+      "range": "5",
+      "title": "Teachings grouped by number"
+    },
+    {
+      "range": "6",
+      "title": "The acquiring of Torah"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-2",
+      "why": "The chain from Sinai, and the three things the world stands on."
+    },
+    {
+      "ref": "1:14",
+      "why": "Hillel: if not now, when?"
+    },
+    {
+      "ref": "2:16",
+      "why": "Not yours to finish the work, nor free to leave it."
+    },
+    {
+      "ref": "3:1",
+      "why": "Know where you come from and where you are going."
+    },
+    {
+      "ref": "4:1",
+      "why": "Who is wise, mighty, rich and honored."
+    }
+  ],
+  "themes": [
+    "Torah study",
+    "Humility",
+    "Good deeds",
+    "Justice",
+    "Teachers and students"
+  ],
+  "people": [
+    {
+      "name": "Shimon the Righteous"
+    },
+    {
+      "name": "Hillel"
+    },
+    {
+      "name": "Shammai"
+    },
+    {
+      "name": "Rabban Yohanan ben Zakkai"
+    },
+    {
+      "name": "Rabbi Tarfon"
+    },
+    {
+      "name": "Rabbi Akiva"
+    },
+    {
+      "name": "Ben Zoma"
+    }
+  ],
+  "places": [
+    {
+      "name": "Mount Sinai"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "talmud",
+        "book": "berakhot"
+      },
+      "why": "The Talmud on prayer and blessings."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "pro"
+      },
+      "why": "Biblical wisdom in short sayings."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pirkei Avot itself, in Joshua Kulp's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "mishnah",
+        "book": "pirkei-avot"
+      }
+    },
+    {
+      "title": "Pirkei Avot, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Pirkei_Avot"
+    },
+    {
+      "title": "Joseph H. Hertz, Sayings of the Fathers (Behrman House, 1945)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

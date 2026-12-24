@@ -1,15 +1,21 @@
 {
   "work": "dhammapada",
   "book": "dhp",
-  "published": false,
   "authoring": {
     "by": "ai",
     "checkedBy": null,
     "checkedOn": null
   },
   "summary": "The Dhammapada is an anthology of 423 short verses in 26 chapters. Its title joins dhamma (the teaching) and pada (a word, a verse or a path). Its sayings cover the mind, anger, craving, heedfulness and the way to freedom from suffering, often in pairs of contrasts.",
-  "tradition": "In the Theravada tradition the verses are held to be the Buddha's own words, spoken on many occasions, and the Dhammapada belongs to the Khuddaka Nikaya, the \"minor collection\" of the Pali Canon. A commentary traditionally credited to Buddhaghosa (5th century CE) gives a story for nearly every verse, telling when and to whom it was spoken.",
+  "tradition": "In the Theravada tradition the verses are held to be the Buddha's own words, spoken on many occasions, and the Dhammapada belongs to the Khuddaka Nikaya, the minor collection of the Pali Canon. A commentary traditionally credited to Buddhaghosa (5th century CE) gives a story for nearly every verse, telling when and to whom it was spoken.",
   "historians": "Many of its verses also appear elsewhere in the Pali Canon, and related collections survive in other early languages: the Gandhari Dharmapada, the Patna Dharmapada, the Udanavarga (in Sanskrit and Tibetan) and versions in Chinese, with different order and wording. The chronicles of Sri Lanka record the Pali Canon being written down there in the 1st century BCE; when this collection took its present shape cannot be dated exactly.",
+  "start": {
+    "ref": "1",
+    "why": "The first chapter, on pairs of verses, states the book's central idea: what a person thinks and intends shapes what follows."
+  },
+  "quotes": [
+    {"text": "Intention is the leader of things", "work": "dhammapada", "book": "dhp", "chapter": 1, "verse": "1"}
+  ],
   "outline": [
     {
       "range": "1-2",

@@ -1,0 +1,129 @@
+{
+  "work": "popol-vuh",
+  "book": "popol-vuh",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Popol Vuh, often understood as the Book of the Community or Book of Counsel, is a sacred account of the K'iche' Maya of Guatemala. It tells of the making of the world, the deeds of hero twins, the creation of people and the history of the K'iche'.",
+  "tradition": "For the K'iche' people it is a foundational sacred narrative, carrying accounts from long before the Spanish conquest: how the makers formed human beings, and how the first ancestors and their cities began.",
+  "historians": "It was passed on orally and written down about 1550, after the conquest. The text survives through a manuscript of the Dominican priest Francisco Ximenez, made in the early 1700s with a Spanish translation beside the K'iche'. The site's English is Lewis Spence's summary of it, not a full translation.",
+  "start": {
+    "ref": "2",
+    "why": "The second book, on the twins' descent to the underworld of Xibalba, is the most gripping story."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "The first creation and the twins against the boasters"
+    },
+    {
+      "range": "2",
+      "title": "The twins and the lords of Xibalba"
+    },
+    {
+      "range": "3",
+      "title": "The making of people and early wanderings"
+    },
+    {
+      "range": "4",
+      "title": "The history of the K'iche'"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1",
+      "why": "Hurakan calls out and the earth appears."
+    },
+    {
+      "ref": "1:2",
+      "why": "The proud Vukub-Cakix."
+    },
+    {
+      "ref": "2:3",
+      "why": "The maiden Xquiq and the tree."
+    },
+    {
+      "ref": "2:12",
+      "why": "The twins reveal their names and defeat the lords."
+    },
+    {
+      "ref": "3:1",
+      "why": "The gods take counsel to create people."
+    }
+  ],
+  "themes": [
+    "Creation",
+    "Hero twins",
+    "Pride brought low",
+    "The underworld",
+    "Ancestry"
+  ],
+  "people": [
+    {
+      "name": "Hurakan"
+    },
+    {
+      "name": "Hun-Ahpu"
+    },
+    {
+      "name": "Xbalanque"
+    },
+    {
+      "name": "Xmucane"
+    },
+    {
+      "name": "Xquiq"
+    },
+    {
+      "name": "Vukub-Cakix"
+    }
+  ],
+  "places": [
+    {
+      "name": "Xibalba"
+    },
+    {
+      "name": "Tulan"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "kojiki",
+        "book": "kojiki"
+      },
+      "why": "Another account joining creation to a people's ancestors."
+    },
+    {
+      "link": {
+        "work": "enuma-elish",
+        "book": "enuma-elish"
+      },
+      "why": "A Babylonian poem of creation."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Popol Vuh itself, in Lewis Spence's retelling",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "popol-vuh",
+        "book": "popol-vuh"
+      }
+    },
+    {
+      "title": "Popol Vuh, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Popol_Vuh"
+    },
+    {
+      "title": "Dennis Tedlock, Popol Vuh (Simon and Schuster, 1985)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

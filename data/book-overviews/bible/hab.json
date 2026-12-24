@@ -1,0 +1,110 @@
+{
+  "work": "bible",
+  "book": "hab",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Habakkuk questions God about violence and injustice, and again when the answer is that Babylon will come. The book moves from complaint to patient trust and closes with a psalm.",
+  "tradition": "One of the twelve shorter prophets, it is presented as the burden that the prophet Habakkuk saw. Its line that the just shall live by faith became important in Jewish teaching and, through Paul, central for Christians.",
+  "historians": "Most scholars place its content around the reign of Jehoiakim, about 609 to 598 BCE, when Babylonian power was rising. Little is known about the prophet. Some think the psalm in chapter 3 was added later, partly because the commentary on Habakkuk among the Dead Sea Scrolls does not include it.",
+  "start": {
+    "ref": "1",
+    "why": "The bold questions at the start are easy to relate to."
+  },
+  "outline": [
+    {
+      "range": "1:1-2:1",
+      "title": "Two complaints"
+    },
+    {
+      "range": "2:2-20",
+      "title": "God's answer and five woes"
+    },
+    {
+      "range": "3",
+      "title": "A psalm of trust"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:2-4",
+      "why": "How long?"
+    },
+    {
+      "ref": "2:2-4",
+      "why": "Write the vision; the just shall live by faith."
+    },
+    {
+      "ref": "2:14",
+      "why": "The earth filled with knowledge of God's glory."
+    },
+    {
+      "ref": "2:20",
+      "why": "Let all the earth keep silence."
+    },
+    {
+      "ref": "3:17-19",
+      "why": "Joy even when the fields fail."
+    }
+  ],
+  "themes": [
+    "Honest questioning",
+    "God's justice",
+    "Patient faith",
+    "Judgment on the proud",
+    "Joy in hardship"
+  ],
+  "people": [
+    {
+      "name": "Habakkuk"
+    }
+  ],
+  "places": [
+    {
+      "name": "Babylon"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "rom",
+        "chapter": 1
+      },
+      "why": "Paul quotes the line on faith."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "job"
+      },
+      "why": "A longer struggle with God's justice."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "zep"
+      },
+      "why": "The next of the Twelve."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Habakkuk itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "hab"
+      }
+    },
+    {
+      "title": "Book of Habakkuk, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Habakkuk"
+    }
+  ]
+}

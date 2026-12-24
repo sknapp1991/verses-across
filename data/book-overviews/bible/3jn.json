@@ -1,0 +1,109 @@
+{
+  "work": "bible",
+  "book": "3jn",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Third John is a short personal letter from the elder to a man named Gaius. It praises him for welcoming travelling teachers, complains of Diotrephes, who refuses to do so, and commends Demetrius.",
+  "tradition": "Christian tradition has attributed it to John the apostle, along with the other letters of John. Because it is so brief and little quoted, it took some time to be received everywhere.",
+  "historians": "The writer calls himself only the elder. He almost certainly also wrote Second John, but who he was is not known. It was likely written near the end of the 1st century, though some have argued for an earlier date. It gives a glimpse of tensions over hospitality and authority in early churches.",
+  "start": {
+    "ref": "1",
+    "why": "The whole letter is one short chapter."
+  },
+  "outline": [
+    {
+      "range": "1:1-4",
+      "title": "Greeting and joy in Gaius"
+    },
+    {
+      "range": "1:5-8",
+      "title": "Hospitality to travellers"
+    },
+    {
+      "range": "1:9-12",
+      "title": "Diotrephes and Demetrius"
+    },
+    {
+      "range": "1:13-14",
+      "title": "Farewell"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:2-4",
+      "why": "A wish for health and joy in truth."
+    },
+    {
+      "ref": "1:5-8",
+      "why": "Fellow helpers to the truth."
+    },
+    {
+      "ref": "1:9-10",
+      "why": "The trouble with Diotrephes."
+    },
+    {
+      "ref": "1:11",
+      "why": "Follow what is good."
+    }
+  ],
+  "themes": [
+    "Hospitality",
+    "Truth",
+    "Authority in the church"
+  ],
+  "people": [
+    {
+      "name": "The elder"
+    },
+    {
+      "name": "Gaius"
+    },
+    {
+      "name": "Diotrephes"
+    },
+    {
+      "name": "Demetrius"
+    }
+  ],
+  "places": [
+    {
+      "name": "Ephesus"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "2jn"
+      },
+      "why": "The companion letter from the elder."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "phm"
+      },
+      "why": "Another short personal letter."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Third Letter of John itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "3jn"
+      }
+    },
+    {
+      "title": "Third Epistle of John, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Third_Epistle_of_John"
+    }
+  ]
+}

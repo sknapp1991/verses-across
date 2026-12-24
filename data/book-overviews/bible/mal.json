@@ -1,0 +1,131 @@
+{
+  "work": "bible",
+  "book": "mal",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Malachi challenges priests and people whose devotion has grown careless. It proceeds as a series of disputes, and ends by promising a messenger and the return of Elijah.",
+  "tradition": "It closes the Nevi'im as the last of the twelve shorter prophets. The name means my messenger, and a Talmudic tradition identifies the writer with Ezra. In Christian Bibles it ends the books before the New Testament, and the Gospels connect its messenger with John the Baptist.",
+  "historians": "The author is uncertain, and many think Malachi may be a title and not a personal name. Most scholars see several stages of editing, with most of the text from the Persian period, the oldest parts around 500 BCE, and some later changes in the Greek period. Hebrew Bibles number it in three chapters, English ones usually in four.",
+  "start": {
+    "ref": "1",
+    "why": "The first dispute shows the question and answer style."
+  },
+  "outline": [
+    {
+      "range": "1:1-2:9",
+      "title": "God's love and the priests' failure"
+    },
+    {
+      "range": "2:10-16",
+      "title": "Faithlessness in marriage and community"
+    },
+    {
+      "range": "2:17-3:18",
+      "title": "The messenger, offerings and doubts"
+    },
+    {
+      "range": "4",
+      "title": "The coming day and Elijah"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:6-8",
+      "why": "Blemished offerings."
+    },
+    {
+      "ref": "2:10",
+      "why": "One father to all."
+    },
+    {
+      "ref": "3:1-4",
+      "why": "The messenger and the refiner's fire."
+    },
+    {
+      "ref": "3:8-10",
+      "why": "Tithes and blessing."
+    },
+    {
+      "ref": "4:2",
+      "why": "The sun of righteousness."
+    },
+    {
+      "ref": "4:5-6",
+      "why": "Elijah will turn hearts."
+    }
+  ],
+  "themes": [
+    "Covenant faithfulness",
+    "Sincere worship",
+    "Family",
+    "Judgment",
+    "Expectation"
+  ],
+  "people": [
+    {
+      "name": "Malachi"
+    },
+    {
+      "name": "Levi"
+    },
+    {
+      "name": "Moses"
+    },
+    {
+      "name": "Elijah"
+    }
+  ],
+  "places": [
+    {
+      "name": "Judah"
+    },
+    {
+      "name": "Jerusalem"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "neh",
+        "chapter": 13
+      },
+      "why": "Similar problems in Jerusalem."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "mat",
+        "chapter": 11
+      },
+      "why": "The messenger applied to John the Baptist."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "zec"
+      },
+      "why": "The book just before."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Malachi itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "mal"
+      }
+    },
+    {
+      "title": "Book of Malachi, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Malachi"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "work": "book-of-the-dead",
+  "book": "book-of-the-dead",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Book of the Dead is the modern name for a body of ancient Egyptian spells meant to help a person through the world below and into the afterlife. They were usually written on papyrus and placed with the dead.",
+  "tradition": "In Egyptian understanding these were words of power for the one who had died. Their own title calls them chapters of coming forth by day. With them the dead could pass the gates, keep their heart, stand in the Hall of Righteousness and live among the blessed.",
+  "historians": "It was used from about 1550 to 50 BCE and written by many priests over about a thousand years. Some spells draw on the older Pyramid Texts and Coffin Texts. No single fixed edition existed until spells were given a standard order in the 25th and 26th Dynasties. The chapter numbers go back to the modern study begun by Lepsius in 1842.",
+  "start": {
+    "ref": "125",
+    "why": "The declaration of innocence before the judges is the best known part and speaks plainly about right conduct."
+  },
+  "outline": [
+    {
+      "range": "1-15",
+      "title": "Coming forth by day, and hymns"
+    },
+    {
+      "range": "17-63",
+      "title": "The heart, the mouth and protection"
+    },
+    {
+      "range": "64-124",
+      "title": "Going forth, transformations and the soul"
+    },
+    {
+      "range": "125",
+      "title": "The Hall of Righteousness"
+    },
+    {
+      "range": "126-186",
+      "title": "Later spells, gates, mounds and hymns"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1",
+      "why": "The opening chapter, on coming forth by day."
+    },
+    {
+      "ref": "17",
+      "why": "A long chapter with its own explanations."
+    },
+    {
+      "ref": "30",
+      "why": "A plea that the heart be not held back."
+    },
+    {
+      "ref": "89",
+      "why": "The soul is united to the body."
+    },
+    {
+      "ref": "110",
+      "why": "The Garden of Hotepit, a place of plenty."
+    },
+    {
+      "ref": "125",
+      "why": "The declarations in the Hall of Righteousness."
+    }
+  ],
+  "themes": [
+    "Death and afterlife",
+    "Judgment",
+    "The heart",
+    "Protection by words",
+    "Transformation"
+  ],
+  "people": [
+    {
+      "name": "Osiris"
+    },
+    {
+      "name": "Ra"
+    },
+    {
+      "name": "Anubis"
+    },
+    {
+      "name": "Thoth"
+    },
+    {
+      "name": "Horus"
+    }
+  ],
+  "places": [
+    {
+      "name": "The Netherworld"
+    },
+    {
+      "name": "The Hall of Righteousness"
+    },
+    {
+      "name": "The Garden of Hotepit"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "gilgamesh",
+        "book": "gilgamesh"
+      },
+      "why": "An ancient poem that wrestles with death."
+    },
+    {
+      "link": {
+        "work": "hammurabi",
+        "book": "hammurabi"
+      },
+      "why": "Another ancient text on justice, from Babylon."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of the Dead itself, in P. Le Page Renouf's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "book-of-the-dead",
+        "book": "book-of-the-dead"
+      }
+    },
+    {
+      "title": "Book of the Dead, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_the_Dead"
+    },
+    {
+      "title": "Raymond O. Faulkner, The Ancient Egyptian Book of the Dead (British Museum Press)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "work": "bible",
+  "book": "est",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Esther tells how a young Jewish woman becomes queen of Persia and, with her cousin Mordecai, defeats a plan to destroy her people. The Hebrew book never names God, and it explains the origin of the festival of Purim.",
+  "tradition": "It is one of the five scrolls in the Ketuvim, known as the Megillah, and is read aloud in synagogues at Purim. The Talmud says the men of the Great Assembly set it down from an account by Mordecai. Jewish teaching sees God at work behind events that look like chance. Christian Bibles include it among the historical books.",
+  "historians": "It is usually dated to about the 4th century BCE, and its author is unknown. King Ahasuerus is most often identified with Xerxes I. Many scholars read it as a short novel rather than a record of events. A Greek version, dated around the late 2nd to early 1st century BCE, retells the story with added material.",
+  "start": {
+    "ref": "1",
+    "why": "The story is brisk and best read straight through."
+  },
+  "outline": [
+    {
+      "range": "1-2",
+      "title": "A new queen"
+    },
+    {
+      "range": "3-4",
+      "title": "Haman's decree"
+    },
+    {
+      "range": "5-7",
+      "title": "Esther's banquets and Haman's fall"
+    },
+    {
+      "range": "8-10",
+      "title": "Deliverance and Purim"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "2:15-18",
+      "why": "Esther is made queen."
+    },
+    {
+      "ref": "3:8-11",
+      "why": "Haman's charge against the Jews."
+    },
+    {
+      "ref": "4:13-16",
+      "why": "Mordecai's appeal and Esther's resolve."
+    },
+    {
+      "ref": "7:3-6",
+      "why": "Esther names Haman."
+    },
+    {
+      "ref": "9:20-22",
+      "why": "The days of Purim are established."
+    }
+  ],
+  "themes": [
+    "Courage",
+    "Hidden providence",
+    "Reversal of fortune",
+    "Jewish survival",
+    "Festival and memory"
+  ],
+  "people": [
+    {
+      "name": "Esther"
+    },
+    {
+      "name": "Mordecai"
+    },
+    {
+      "name": "Ahasuerus"
+    },
+    {
+      "name": "Vashti"
+    },
+    {
+      "name": "Haman"
+    }
+  ],
+  "places": [
+    {
+      "name": "Susa"
+    },
+    {
+      "name": "Persia"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "dan"
+      },
+      "why": "Another story of faithfulness at a foreign court."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "neh"
+      },
+      "why": "A different Jewish official in Persia."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "gen",
+        "chapter": 37
+      },
+      "why": "Joseph, another rise in a foreign court."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Esther itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "est"
+      }
+    },
+    {
+      "title": "Book of Esther, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Esther"
+    }
+  ]
+}

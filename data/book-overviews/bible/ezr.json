@@ -1,0 +1,135 @@
+{
+  "work": "bible",
+  "book": "ezr",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Ezra tells of the return of Jewish exiles from Babylon under Persian rule. Its first part covers the rebuilding of the Temple, and its second the mission of Ezra, a priest and scribe who came to teach the law.",
+  "tradition": "It is in the Ketuvim, where Ezra and Nehemiah were long one book. Jewish tradition says Ezra wrote it and honors him as a great restorer of the Torah. Christian tradition likewise reads it as an account of God moving Persian kings to restore the people.",
+  "historians": "Scholars see many layers of editing, with letters and lists in both Hebrew and Aramaic, and most are cautious about assigning it to one author. One proposal places its final shape around 370 to 350 BCE with small later additions. The order of Ezra's and Nehemiah's missions is debated, and there is little outside evidence about Ezra himself.",
+  "start": {
+    "ref": "1",
+    "why": "The decree of Cyrus sets the whole story in motion."
+  },
+  "outline": [
+    {
+      "range": "1-2",
+      "title": "The first return"
+    },
+    {
+      "range": "3-6",
+      "title": "Rebuilding the Temple"
+    },
+    {
+      "range": "7-8",
+      "title": "Ezra's journey"
+    },
+    {
+      "range": "9-10",
+      "title": "The crisis over mixed marriages"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-4",
+      "why": "Cyrus permits the return."
+    },
+    {
+      "ref": "3:10-13",
+      "why": "Shouts and weeping at the new foundation."
+    },
+    {
+      "ref": "6:14-16",
+      "why": "The Temple is finished and dedicated."
+    },
+    {
+      "ref": "7:10",
+      "why": "Ezra sets his heart on the law."
+    },
+    {
+      "ref": "9:5-9",
+      "why": "Ezra's prayer of confession."
+    }
+  ],
+  "themes": [
+    "Return and rebuilding",
+    "The law",
+    "Opposition",
+    "Confession",
+    "Community boundaries"
+  ],
+  "people": [
+    {
+      "name": "Cyrus"
+    },
+    {
+      "name": "Zerubbabel"
+    },
+    {
+      "name": "Jeshua"
+    },
+    {
+      "name": "Darius"
+    },
+    {
+      "name": "Artaxerxes"
+    },
+    {
+      "name": "Ezra"
+    }
+  ],
+  "places": [
+    {
+      "name": "Babylon"
+    },
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Persia"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "neh"
+      },
+      "why": "The continuation of the story."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "hag"
+      },
+      "why": "A prophet who urged the rebuilding."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "2ch",
+        "chapter": 36
+      },
+      "why": "The events just before Ezra begins."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Ezra itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "ezr"
+      }
+    },
+    {
+      "title": "Book of Ezra, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Ezra"
+    }
+  ]
+}

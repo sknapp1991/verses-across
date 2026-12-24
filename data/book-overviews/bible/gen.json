@@ -1,15 +1,18 @@
 {
   "work": "bible",
   "book": "gen",
-  "published": false,
   "authoring": {
     "by": "ai",
     "checkedBy": null,
     "checkedOn": null
   },
-  "summary": "Genesis, \"beginning\", is the first book of the Torah and of the Bible. It opens with the creation of the world and the first humans, then tells of the flood and the tower of Babel. From chapter 12 it follows one family through four generations: Abraham and Sarah, Isaac and Rebekah, Jacob and his twelve sons, ending with Joseph in Egypt.",
+  "summary": "Genesis (the name means beginning) is the first book of the Torah and of the Bible. It opens with the creation of the world and the first humans, then tells of the flood and the tower of Babel. From chapter 12 it follows one family through four generations: Abraham and Sarah, Isaac and Rebekah, Jacob and his twelve sons, ending with Joseph in Egypt.",
   "tradition": "Jewish and Christian tradition hold that Moses wrote Genesis and the four books after it. Traditional commentators such as Adam Clarke defended this, while allowing that a few lines, like the account of Moses' death at the end of Deuteronomy, were added by a later hand.",
   "historians": "Many modern scholars think the Torah was woven together from several older sources. The classic form of this view, the documentary hypothesis published by Julius Wellhausen in 1878, named four of them (J, E, D and P) and placed the final editing in or after the Babylonian exile of the 6th century BCE. Its details are still debated: some scholars doubt that one of the sources existed, and others date the whole later.",
+  "start": {
+    "ref": "1",
+    "why": "The creation account opens the book and much of what follows looks back to it; chapters 1 to 11 can be read in one sitting."
+  },
   "outline": [
     {
       "range": "1-11",
@@ -145,7 +148,7 @@
         "work": "enoch",
         "book": "1en"
       },
-      "why": "Expands the brief notes on Enoch and the \"sons of God\" (5:21-24, 6:1-4)."
+      "why": "Expands the brief notes on Enoch and the sons of God (5:21-24, 6:1-4)."
     }
   ],
   "sources": [

@@ -1,0 +1,126 @@
+{
+  "work": "hammurabi",
+  "book": "hammurabi",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Code of Hammurabi is a collection of laws from ancient Babylon, set out as cases: if someone does this, then this follows. It covers courts, theft, farming, trade, marriage, injury, building, wages and slavery.",
+  "tradition": "The monument presents these as the just judgements of King Hammurabi, sixth king of the first dynasty of Babylon. The stone that carries them shows the king before Shamash, the sun god and god of justice.",
+  "historians": "It was compiled near the end of Hammurabi's reign, around 1753 BCE. The main copy is carved on a tall basalt stele, found at Susa in 1901. Earlier law collections have since been found, such as that of Ur-Nammu, so it is not the oldest. The site's text has the laws, with three sections recovered from later Assyrian copies.",
+  "start": {
+    "ref": "1:195-214",
+    "why": "The laws on injury are short, clear and show how rank shaped the penalty."
+  },
+  "outline": [
+    {
+      "range": "1:1-25",
+      "title": "Accusations, courts and theft"
+    },
+    {
+      "range": "1:26-126",
+      "title": "Service, land, water, trade and debt"
+    },
+    {
+      "range": "1:127-194",
+      "title": "Marriage, family and inheritance"
+    },
+    {
+      "range": "1:195-282",
+      "title": "Injury, work, wages and slaves"
+    },
+    {
+      "range": "2",
+      "title": "Sections from later copies"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1",
+      "why": "A false charge of sorcery carries death."
+    },
+    {
+      "ref": "1:5",
+      "why": "A judge who alters a judgement."
+    },
+    {
+      "ref": "1:48",
+      "why": "Debt relief in a year of storm or drought."
+    },
+    {
+      "ref": "1:196-197",
+      "why": "An eye for an eye, a limb for a limb."
+    },
+    {
+      "ref": "1:229",
+      "why": "A builder answers for a house that falls."
+    },
+    {
+      "ref": "1:282",
+      "why": "The last law, on a slave who denies his master."
+    }
+  ],
+  "themes": [
+    "Justice",
+    "Penalties by rank",
+    "Family and property",
+    "Work and responsibility",
+    "Royal authority"
+  ],
+  "people": [
+    {
+      "name": "Hammurabi"
+    },
+    {
+      "name": "Shamash"
+    }
+  ],
+  "places": [
+    {
+      "name": "Babylon"
+    },
+    {
+      "name": "Susa"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "tanakh",
+        "book": "exo",
+        "chapter": 21
+      },
+      "why": "Laws of the Torah that are often compared with these."
+    },
+    {
+      "link": {
+        "work": "enuma-elish",
+        "book": "enuma-elish"
+      },
+      "why": "A Babylonian poem honoring the god Marduk."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Code of Hammurabi itself, in C. H. W. Johns's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "hammurabi",
+        "book": "hammurabi"
+      }
+    },
+    {
+      "title": "Code of Hammurabi, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Code_of_Hammurabi"
+    },
+    {
+      "title": "Martha T. Roth, Law Collections from Mesopotamia and Asia Minor (Scholars Press, 1997)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

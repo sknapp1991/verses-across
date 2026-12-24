@@ -1,9 +1,11 @@
 /**
- * A book's overview on its own page (landing-page.tsx, above the chapters; src/lib/book-overviews.ts): what it is, where
- * it comes from (the tradition's view and historians' view, side by side and labelled), how it's laid out, key passages,
- * themes, people and places, what to read next, the sources actually read, and further reading (named, not leaned
- * on), under the "Written with AI" label.
- * No hooks and no browser code, so it renders the same on the server (published) and in a founder's draft preview.
+ * A book's overview on its own page (landing-page.tsx, under the title; src/lib/book-overviews.ts). Closed: what the
+ * book is, in a few sentences. Opened: where to start, where it comes from (the tradition's view and historians' view,
+ * side by side and labelled), how it's laid out, key passages, themes, people and places, what to read next, the
+ * sources actually read, and further reading (named, not leaned on), under the "Written with AI" label.
+ * A phone in Simple mode gets the short version (globals.css .ov-*): the first sentence closed; opened, without the
+ * outline, people and places and further reading.
+ * A plain <details>: no script, rendered on the server.
  */
 import Link from "next/link";
 import type { OverviewView } from "@/lib/book-overviews";
@@ -66,17 +68,32 @@ function SourceList({ title, list }: { title: string; list: OverviewView["source
 
 export function BookOverview({ view, id = "overview-h" }: { view: OverviewView; id?: string }) {
   return (
-    <section aria-labelledby={id} className="space-y-5 border-t border-line pt-6">
-      <div className="space-y-2">
-        <h2 id={id} className="font-serif text-xl font-semibold text-ink">
-          Overview
-        </h2>
-        <p>{view.summary}</p>
-        <p className="text-xs text-faint">
-          Written with AI. Sources read are listed below.{" "}
-          {view.checked ? "Checked against them by a second reader." : "Not yet checked by a second reader."}
-        </p>
-      </div>
+    <section aria-labelledby={id} className="rounded-xl border border-line px-4 pb-1 pt-3">
+      <h2 id={id} className="font-serif text-lg font-semibold text-ink">
+        Overview
+      </h2>
+      <p className="mt-1">
+        {view.lead}
+        {view.rest && <span className="ov-rest"> {view.rest}</span>}
+      </p>
+      <p className="mt-1 text-xs text-faint">Written with AI.</p>
+      <details>
+        <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-accent">More about this book</summary>
+        <div className="space-y-5 pb-3 pt-1">
+          {view.rest && <p className="ov-rest-again">{view.rest}</p>}
+          <p className="text-xs text-faint">
+            Written with AI. Sources read are listed below. {view.checked ? "Checked against them by a second reader." : "Not yet checked by a second reader."}
+          </p>
+
+          <div>
+            <h3 className={h3}>Where to start</h3>
+            <p className="mt-1 text-sm">
+              <Link href={view.start.href} prefetch={false} className={a}>
+                {view.start.label}
+              </Link>
+              <span className="block">{view.start.why}</span>
+            </p>
+          </div>
 
       <div>
         <h3 className={h3}>Where it comes from</h3>
@@ -92,7 +109,7 @@ export function BookOverview({ view, id = "overview-h" }: { view: OverviewView; 
         </div>
       </div>
 
-      <div>
+      <div className="ov-extra">
         <h3 className={h3}>How it&rsquo;s laid out</h3>
         <ol className="mt-1.5 space-y-1 text-sm">
           {view.outline.map((s) => (
@@ -132,7 +149,7 @@ export function BookOverview({ view, id = "overview-h" }: { view: OverviewView; 
       </div>
 
       {(view.people.length > 0 || view.places.length > 0) && (
-        <div className="space-y-1 text-sm">
+        <div className="ov-extra space-y-1 text-sm">
           <h3 className={h3}>People and places</h3>
           {view.people.length > 0 && (
             <p>
@@ -166,7 +183,13 @@ export function BookOverview({ view, id = "overview-h" }: { view: OverviewView; 
       )}
 
       <SourceList title="Sources" list={view.sources} />
-      {view.furtherReading.length > 0 && <SourceList title="For further reading" list={view.furtherReading} />}
+      {view.furtherReading.length > 0 && (
+            <div className="ov-extra">
+              <SourceList title="For further reading" list={view.furtherReading} />
+            </div>
+          )}
+        </div>
+      </details>
     </section>
   );
 }

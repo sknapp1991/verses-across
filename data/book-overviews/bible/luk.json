@@ -1,0 +1,151 @@
+{
+  "work": "bible",
+  "book": "luk",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Luke is the third gospel of the New Testament and the first half of a two-part work that continues in Acts. It opens by explaining that the writer set out to give an orderly account, then follows Jesus from his birth in Bethlehem to his ascension.",
+  "tradition": "Christian tradition names the author as Luke, a physician and companion of the apostle Paul (Colossians 4:14). Irenaeus, in the second century, is the first writer known to record this. Luke was not one of the twelve, and the opening lines speak of accounts handed down by eyewitnesses.",
+  "historians": "The text does not name its author. Scholars largely agree that the same person wrote Luke and Acts, an educated Greek-speaking writer, but they are divided on whether he was Luke the physician. The gospel used Mark as a source, along with other material, and is most commonly dated to about 80 to 90 CE.",
+  "start": {
+    "ref": "15",
+    "why": "Three well known parables about finding what was lost, ending with the prodigal son."
+  },
+  "outline": [
+    {
+      "range": "1-2",
+      "title": "Births of John and Jesus"
+    },
+    {
+      "range": "3:1-9:50",
+      "title": "Baptism and ministry in Galilee"
+    },
+    {
+      "range": "9:51-19:27",
+      "title": "The long journey to Jerusalem"
+    },
+    {
+      "range": "19:28-21:38",
+      "title": "Teaching in Jerusalem"
+    },
+    {
+      "range": "22-24",
+      "title": "Passion, resurrection and ascension"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:46-55",
+      "why": "Mary's song."
+    },
+    {
+      "ref": "2:1-20",
+      "why": "The birth and the shepherds."
+    },
+    {
+      "ref": "4:16-21",
+      "why": "Jesus reads from Isaiah at Nazareth."
+    },
+    {
+      "ref": "10:25-37",
+      "why": "The good Samaritan."
+    },
+    {
+      "ref": "15:11-32",
+      "why": "The prodigal son."
+    },
+    {
+      "ref": "23:39-43",
+      "why": "The words to one crucified beside him."
+    },
+    {
+      "ref": "24:13-35",
+      "why": "The walk to Emmaus."
+    }
+  ],
+  "themes": [
+    "Good news for the poor",
+    "Forgiveness and return",
+    "Prayer",
+    "The Holy Spirit",
+    "Joy"
+  ],
+  "people": [
+    {
+      "name": "Jesus"
+    },
+    {
+      "name": "Mary"
+    },
+    {
+      "name": "Elizabeth and Zechariah"
+    },
+    {
+      "name": "John the Baptist"
+    },
+    {
+      "name": "Martha and Mary"
+    },
+    {
+      "name": "Zacchaeus"
+    },
+    {
+      "name": "Peter"
+    }
+  ],
+  "places": [
+    {
+      "name": "Nazareth"
+    },
+    {
+      "name": "Bethlehem"
+    },
+    {
+      "name": "Galilee"
+    },
+    {
+      "name": "Jericho"
+    },
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Emmaus"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "act"
+      },
+      "why": "The second part of the same work."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "mrk"
+      },
+      "why": "One of the sources Luke used."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Gospel of Luke itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "luk"
+      }
+    },
+    {
+      "title": "Gospel of Luke, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Gospel_of_Luke"
+    }
+  ]
+}

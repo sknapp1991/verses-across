@@ -1,0 +1,146 @@
+{
+  "work": "odyssey",
+  "book": "odyssey",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Odyssey is an ancient Greek epic about the long way home of Odysseus, called Ulysses in this translation, after the war at Troy. Meanwhile his wife Penelope and son Telemachus hold out against suitors who have taken over his house.",
+  "tradition": "The Greeks named the poet as Homer, author also of the Iliad. The poem opens by asking the Muse to tell of the man who travelled far after sacking the citadel of Troy.",
+  "historians": "It was first composed about the 8th or 7th century BCE and was part of the Greek canon by the mid 6th century. Most scholars today think it and the Iliad were composed separately, out of long traditions of oral performance. There is no consensus on exactly when it was written down.",
+  "start": {
+    "ref": "9",
+    "why": "Odysseus begins telling his own adventures, including the famous meeting with the Cyclops."
+  },
+  "outline": [
+    {
+      "range": "1-4",
+      "title": "Telemachus looks for his father"
+    },
+    {
+      "range": "5-8",
+      "title": "Odysseus reaches the Phaeacians"
+    },
+    {
+      "range": "9-12",
+      "title": "His tale of the voyage"
+    },
+    {
+      "range": "13-16",
+      "title": "Return to Ithaca"
+    },
+    {
+      "range": "17-24",
+      "title": "The suitors and reunion"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:2",
+      "why": "The call to the Muse."
+    },
+    {
+      "ref": "9:25-29",
+      "why": "Noman and the Cyclops."
+    },
+    {
+      "ref": "11:16-17",
+      "why": "He tries to embrace his mother's shade."
+    },
+    {
+      "ref": "12:15",
+      "why": "Passing the island of the Sirens."
+    },
+    {
+      "ref": "19:30",
+      "why": "An old nurse knows him by his scar."
+    },
+    {
+      "ref": "23:19-20",
+      "why": "Penelope tests him with the secret of their bed."
+    }
+  ],
+  "themes": [
+    "Homecoming",
+    "Cunning",
+    "Loyalty",
+    "Hospitality",
+    "Recognition"
+  ],
+  "people": [
+    {
+      "name": "Odysseus (Ulysses)"
+    },
+    {
+      "name": "Penelope"
+    },
+    {
+      "name": "Telemachus"
+    },
+    {
+      "name": "Athena (Minerva)"
+    },
+    {
+      "name": "Circe"
+    },
+    {
+      "name": "Calypso"
+    },
+    {
+      "name": "Polyphemus"
+    }
+  ],
+  "places": [
+    {
+      "name": "Ithaca"
+    },
+    {
+      "name": "Troy"
+    },
+    {
+      "name": "Scheria"
+    },
+    {
+      "name": "Hades"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "iliad",
+        "book": "iliad"
+      },
+      "why": "The companion epic set at Troy."
+    },
+    {
+      "link": {
+        "work": "aeneid",
+        "book": "aeneid"
+      },
+      "why": "A Roman voyage that answers this one."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Odyssey itself, in Samuel Butler's prose translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "odyssey",
+        "book": "odyssey"
+      }
+    },
+    {
+      "title": "Odyssey, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Odyssey"
+    },
+    {
+      "title": "Emily Wilson, The Odyssey (W. W. Norton, 2017)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

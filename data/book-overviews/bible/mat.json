@@ -1,0 +1,158 @@
+{
+  "work": "bible",
+  "book": "mat",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Matthew is the first book of the New Testament, a gospel that tells of Jesus from his birth to his resurrection. It gathers much of his teaching into long speeches and often links events in his life to the Jewish scriptures.",
+  "tradition": "Christian tradition names the author as Matthew, one of the twelve apostles, called from his work as a tax collector (9:9). Early in the second century Papias of Hierapolis connected Matthew with this gospel, and the church has long placed it first among the four.",
+  "historians": "The text does not name its author, and most scholars treat it as anonymous, though the traditional view still has defenders. They generally see the writer as a Jew well versed in scripture and date the book to the last quarter of the 1st century. Most think it drew on Mark and on a lost collection of sayings often called Q, though a growing number doubt that Q existed.",
+  "start": {
+    "ref": "5",
+    "why": "The Sermon on the Mount opens here and gives the heart of the teaching."
+  },
+  "outline": [
+    {
+      "range": "1-2",
+      "title": "Family line and birth"
+    },
+    {
+      "range": "3-4",
+      "title": "Baptism, testing and first disciples"
+    },
+    {
+      "range": "5-7",
+      "title": "The Sermon on the Mount"
+    },
+    {
+      "range": "8-20",
+      "title": "Healing, parables and teaching"
+    },
+    {
+      "range": "21-25",
+      "title": "Jerusalem and the last teachings"
+    },
+    {
+      "range": "26-28",
+      "title": "Arrest, death and resurrection"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "5:3-12",
+      "why": "The blessings that open the Sermon on the Mount."
+    },
+    {
+      "ref": "6:9-13",
+      "why": "The prayer Jesus teaches his disciples."
+    },
+    {
+      "ref": "13:1-23",
+      "why": "The parable of the sower and its explanation."
+    },
+    {
+      "ref": "16:13-20",
+      "why": "Peter's confession and the words about the church."
+    },
+    {
+      "ref": "22:34-40",
+      "why": "The two great commandments."
+    },
+    {
+      "ref": "25:31-46",
+      "why": "The sheep and the goats."
+    },
+    {
+      "ref": "28:16-20",
+      "why": "The closing commission to all nations."
+    }
+  ],
+  "themes": [
+    "The kingdom of heaven",
+    "Fulfilment of scripture",
+    "Teaching and discipleship",
+    "Mercy and righteousness"
+  ],
+  "people": [
+    {
+      "name": "Jesus"
+    },
+    {
+      "name": "Mary"
+    },
+    {
+      "name": "Joseph"
+    },
+    {
+      "name": "John the Baptist"
+    },
+    {
+      "name": "Peter"
+    },
+    {
+      "name": "Judas Iscariot"
+    },
+    {
+      "name": "Pontius Pilate"
+    }
+  ],
+  "places": [
+    {
+      "name": "Bethlehem"
+    },
+    {
+      "name": "Nazareth"
+    },
+    {
+      "name": "Capernaum"
+    },
+    {
+      "name": "Galilee"
+    },
+    {
+      "name": "Jerusalem"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "mrk"
+      },
+      "why": "A shorter gospel that shares much of the same story."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "isa"
+      },
+      "why": "A prophet whom Matthew quotes often."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "act"
+      },
+      "why": "What happened to the followers of Jesus next."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Gospel of Matthew itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "mat"
+      }
+    },
+    {
+      "title": "Gospel of Matthew, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Gospel_of_Matthew"
+    }
+  ]
+}

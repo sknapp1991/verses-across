@@ -1,0 +1,126 @@
+{
+  "work": "bible",
+  "book": "jon",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Jonah is a short narrative about a prophet who runs from his mission to the great city of Nineveh. After a storm and three days in a fish he delivers his message, the city repents, and he is angry at God's mercy.",
+  "tradition": "It is one of the twelve shorter prophets in the Nevi'im, and Jews read it on the afternoon of Yom Kippur as a lesson in repentance and forgiveness. Its hero is Jonah son of Amittai, also named in Kings. In the Gospels, Jesus speaks of the sign of Jonah, and Christians link it with the resurrection.",
+  "historians": "The book names no author. Jonah son of Amittai belongs to the 8th century BCE, but most scholars think the book was written long afterward, after the exile, judging by its language. Mainstream scholars generally read it as a story rather than a report of events, often with a satirical edge.",
+  "start": {
+    "ref": "1",
+    "why": "The story is brief and best read from the beginning."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "Flight and storm"
+    },
+    {
+      "range": "2",
+      "title": "A prayer from the fish"
+    },
+    {
+      "range": "3",
+      "title": "Nineveh repents"
+    },
+    {
+      "range": "4",
+      "title": "Jonah's anger and God's question"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-3",
+      "why": "Jonah flees."
+    },
+    {
+      "ref": "2:1-9",
+      "why": "The prayer from the deep."
+    },
+    {
+      "ref": "3:5-10",
+      "why": "The city turns from its ways."
+    },
+    {
+      "ref": "4:1-4",
+      "why": "Jonah resents God's mercy."
+    },
+    {
+      "ref": "4:10-11",
+      "why": "God's closing question."
+    }
+  ],
+  "themes": [
+    "Mercy",
+    "Repentance",
+    "Running from a calling",
+    "God's care for all",
+    "Anger and compassion"
+  ],
+  "people": [
+    {
+      "name": "Jonah"
+    },
+    {
+      "name": "The sailors"
+    },
+    {
+      "name": "The king of Nineveh"
+    }
+  ],
+  "places": [
+    {
+      "name": "Joppa"
+    },
+    {
+      "name": "Tarshish"
+    },
+    {
+      "name": "Nineveh"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "nam"
+      },
+      "why": "A harsher word about Nineveh."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "mat",
+        "chapter": 12
+      },
+      "why": "The sign of Jonah."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "rut"
+      },
+      "why": "Another short story with a generous view of foreigners."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Jonah itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "jon"
+      }
+    },
+    {
+      "title": "Book of Jonah, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Jonah"
+    }
+  ]
+}

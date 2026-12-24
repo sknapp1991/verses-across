@@ -1,0 +1,131 @@
+{
+  "work": "enuma-elish",
+  "book": "enuma-elish",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Enuma Elish, named for its opening words, When on high, is a Babylonian poem about the beginning of the world. In seven tablets it tells how Marduk defeats Tiamat, makes heaven and earth from her body and becomes king of the gods.",
+  "tradition": "The poem speaks for Babylon's own worship: it honors Marduk, god of the city, as supreme and ends by proclaiming his fifty names. It may have been recited at the Akitu, the new year festival. It names no human author.",
+  "historians": "It dates from the late 2nd millennium BCE. Many date the rise of Marduk that it reflects to the Second Dynasty of Isin, though a late Kassite date has also been proposed. It was recovered from the library of Ashurbanipal at Nineveh. Some later Assyrian copies put the god Ashur in Marduk's place.",
+  "start": {
+    "ref": "1",
+    "why": "The first tablet opens with the waters before anything had a name and sets the conflict going."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "The first waters and the younger gods"
+    },
+    {
+      "range": "2-3",
+      "title": "The gods face Tiamat and choose a champion"
+    },
+    {
+      "range": "4",
+      "title": "Marduk's victory"
+    },
+    {
+      "range": "5-6",
+      "title": "The ordering of the world, humankind and Babylon"
+    },
+    {
+      "range": "7",
+      "title": "The fifty names of Marduk"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-6",
+      "why": "Apsu and Tiamat before heaven and earth were named."
+    },
+    {
+      "ref": "4:137-138",
+      "why": "Tiamat is divided and half raised as the heavens."
+    },
+    {
+      "ref": "5:12",
+      "why": "The Moon god is given charge of the night."
+    },
+    {
+      "ref": "6:1-5",
+      "why": "Marduk plans the making of humankind."
+    },
+    {
+      "ref": "7:124",
+      "why": "The fifty names are proclaimed."
+    }
+  ],
+  "themes": [
+    "Creation from conflict",
+    "Order and chaos",
+    "Kingship of Marduk",
+    "Babylon as center",
+    "The purpose of humankind"
+  ],
+  "people": [
+    {
+      "name": "Apsu"
+    },
+    {
+      "name": "Tiamat"
+    },
+    {
+      "name": "Ea"
+    },
+    {
+      "name": "Anshar"
+    },
+    {
+      "name": "Marduk"
+    },
+    {
+      "name": "Kingu"
+    }
+  ],
+  "places": [
+    {
+      "name": "Babylon"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "gilgamesh",
+        "book": "gilgamesh"
+      },
+      "why": "The other great Mesopotamian poem."
+    },
+    {
+      "link": {
+        "work": "tanakh",
+        "book": "gen",
+        "chapter": 1
+      },
+      "why": "Another account of the beginning, often read beside it."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Enuma Elish itself, in E. A. Wallis Budge's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "enuma-elish",
+        "book": "enuma-elish"
+      }
+    },
+    {
+      "title": "Enûma Eliš, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Enûma_Eliš"
+    },
+    {
+      "title": "Benjamin R. Foster, Before the Muses (CDL Press, 2005)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

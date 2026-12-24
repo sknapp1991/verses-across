@@ -1,0 +1,153 @@
+{
+  "work": "tanakh",
+  "book": "gen",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Genesis, in Hebrew Bereshit, is the first book of the Torah. It moves from the creation of the world to the family of Abraham, Isaac and Jacob, and ends with their children living in Egypt.",
+  "tradition": "Jewish tradition holds that the Torah, the five books of which Genesis is the first, was given by God through Moses. It is read through in the synagogue each year in weekly portions, and its covenant with the ancestors is basic to Jewish life and prayer.",
+  "historians": "The book names no author. Most scholars hold that it reached its final form after the Babylonian exile, possibly in the 5th century BCE, drawing on older material. Some argue for an earlier or a later date.",
+  "start": {
+    "ref": "12-25",
+    "why": "The story of Abraham and Sarah begins the family history that the rest of the Torah follows."
+  },
+  "outline": [
+    {
+      "range": "1-11",
+      "title": "Creation, the flood and the nations"
+    },
+    {
+      "range": "12-25",
+      "title": "Abraham and Sarah"
+    },
+    {
+      "range": "25-36",
+      "title": "Isaac, Jacob and Esau"
+    },
+    {
+      "range": "37-50",
+      "title": "Joseph and his brothers"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1",
+      "why": "The opening of the Torah."
+    },
+    {
+      "ref": "1:27",
+      "why": "Humanity is created in God's image."
+    },
+    {
+      "ref": "2:2-3",
+      "why": "God rests and blesses the seventh day."
+    },
+    {
+      "ref": "12:1-3",
+      "why": "The call to Abram and the promise of blessing."
+    },
+    {
+      "ref": "22:1-18",
+      "why": "The binding of Isaac."
+    },
+    {
+      "ref": "28:12",
+      "why": "Jacob's dream of a ladder."
+    },
+    {
+      "ref": "32:29",
+      "why": "Jacob is named Israel."
+    },
+    {
+      "ref": "50:20",
+      "why": "Joseph's words to his brothers."
+    }
+  ],
+  "themes": [
+    "Creation",
+    "Covenant",
+    "Blessing and the land",
+    "Family and rivalry",
+    "Providence"
+  ],
+  "people": [
+    {
+      "name": "Adam and Eve"
+    },
+    {
+      "name": "Noah"
+    },
+    {
+      "name": "Abraham and Sarah"
+    },
+    {
+      "name": "Isaac and Rebekah"
+    },
+    {
+      "name": "Jacob, Leah and Rachel"
+    },
+    {
+      "name": "Joseph"
+    }
+  ],
+  "places": [
+    {
+      "name": "Eden"
+    },
+    {
+      "name": "Ararat"
+    },
+    {
+      "name": "Canaan"
+    },
+    {
+      "name": "Beer-sheba"
+    },
+    {
+      "name": "Beth-el"
+    },
+    {
+      "name": "Egypt"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "tanakh",
+        "book": "exo"
+      },
+      "why": "The next book of the Torah."
+    },
+    {
+      "link": {
+        "work": "midrash-rabbah",
+        "book": "bereshit-rabbah"
+      },
+      "why": "Rabbinic readings of Genesis, verse by verse."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Genesis itself, in the Jewish Publication Society translation (1917)",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "tanakh",
+        "book": "gen"
+      }
+    },
+    {
+      "title": "Book of Genesis, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Genesis"
+    },
+    {
+      "title": "Nahum M. Sarna, The JPS Torah Commentary: Genesis (1989)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

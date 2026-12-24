@@ -1,0 +1,140 @@
+{
+  "work": "midrash-rabbah",
+  "book": "bereshit-rabbah",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Bereshit Rabbah, or Genesis Rabbah, is a great collection of rabbinic interpretation of the book of Genesis. It goes through the text nearly verse by verse with parables, wordplay, stories and links to other verses.",
+  "tradition": "Jewish tradition holds it in high regard among the works of midrash and attributes it to Rabbi Hoshaya, a sage of the Land of Israel in the 3rd century. The book itself opens with a teaching in his name. Its interpretations are those of the sages and are still drawn on in the study of Torah.",
+  "historians": "Scholars see it as an organized compilation of oral traditions from rabbis of the amoraic period, not the work of one author. Its final editing is often placed in the 5th century CE, with some older material and some later additions, especially near the end. Who edited it is disputed.",
+  "start": {
+    "ref": "1",
+    "why": "The first chapter on the first verse shows the style, asking what was before creation."
+  },
+  "outline": [
+    {
+      "range": "1-11",
+      "title": "The six days and the Sabbath"
+    },
+    {
+      "range": "12-22",
+      "title": "Adam, Eve, Cain and Abel"
+    },
+    {
+      "range": "23-38",
+      "title": "From Cain's line to Noah and Babel"
+    },
+    {
+      "range": "39-67",
+      "title": "Abraham and Isaac"
+    },
+    {
+      "range": "68-83",
+      "title": "Jacob and Esau"
+    },
+    {
+      "range": "84-100",
+      "title": "Joseph and his brothers"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1",
+      "why": "Rabbi Hoshaya on the Torah and the making of the world."
+    },
+    {
+      "ref": "8:3-5",
+      "why": "God consults before creating humankind."
+    },
+    {
+      "ref": "12:15",
+      "why": "The world needs both mercy and justice."
+    },
+    {
+      "ref": "38:13",
+      "why": "Abram and his father's idols."
+    },
+    {
+      "ref": "68:4",
+      "why": "What God has done since creation: making matches."
+    }
+  ],
+  "themes": [
+    "Creation",
+    "Mercy and justice",
+    "The ancestors",
+    "Reading verse with verse",
+    "Parables of the king"
+  ],
+  "people": [
+    {
+      "name": "Rabbi Hoshaya"
+    },
+    {
+      "name": "Adam"
+    },
+    {
+      "name": "Noah"
+    },
+    {
+      "name": "Abraham"
+    },
+    {
+      "name": "Jacob"
+    },
+    {
+      "name": "Joseph"
+    }
+  ],
+  "places": [
+    {
+      "name": "Eden"
+    },
+    {
+      "name": "Canaan"
+    },
+    {
+      "name": "Egypt"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "tanakh",
+        "book": "gen"
+      },
+      "why": "The book that this midrash explains."
+    },
+    {
+      "link": {
+        "work": "mishnah",
+        "book": "pirkei-avot"
+      },
+      "why": "Another collection of the sages' teaching."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bereshit Rabbah itself, in the Sefaria translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "midrash-rabbah",
+        "book": "bereshit-rabbah"
+      }
+    },
+    {
+      "title": "Genesis Rabbah, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Genesis_Rabbah"
+    },
+    {
+      "title": "H. Freedman, Midrash Rabbah: Genesis (Soncino Press, 1939)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

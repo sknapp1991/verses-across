@@ -1,0 +1,123 @@
+{
+  "work": "bible",
+  "book": "jol",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Joel begins with a devastating plague of locusts and calls everyone to fast and return to God. It then promises renewal, an outpouring of the spirit and a day of judgment on the nations.",
+  "tradition": "One of the twelve shorter prophets, it presents the word that came to Joel son of Pethuel. Jewish tradition counts the Twelve as one book in the Nevi'im. In the Christian book of Acts, Peter quotes Joel at Pentecost to explain the coming of the Holy Spirit.",
+  "historians": "The book names no king, so its date is hard to fix. Proposals run from the 9th century BCE to the 4th or later. Its many echoes of other biblical writings and its way of speaking about past events lead many to favor a later date, after the exile.",
+  "start": {
+    "ref": "2",
+    "why": "The call to return and the promise of the spirit are both here."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "The locusts"
+    },
+    {
+      "range": "2:1-17",
+      "title": "The day of the Lord and the call to return"
+    },
+    {
+      "range": "2:18-32",
+      "title": "Restoration and the spirit"
+    },
+    {
+      "range": "3",
+      "title": "Judgment of the nations"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:2-4",
+      "why": "Unheard-of devastation."
+    },
+    {
+      "ref": "2:12-13",
+      "why": "Rend your heart and not your garments."
+    },
+    {
+      "ref": "2:25",
+      "why": "The lost years restored."
+    },
+    {
+      "ref": "2:28-32",
+      "why": "The spirit poured out on all."
+    },
+    {
+      "ref": "3:9-10",
+      "why": "Plowshares into swords."
+    }
+  ],
+  "themes": [
+    "The day of the Lord",
+    "Repentance",
+    "Restoration",
+    "The spirit",
+    "Justice among nations"
+  ],
+  "people": [
+    {
+      "name": "Joel"
+    },
+    {
+      "name": "Pethuel"
+    }
+  ],
+  "places": [
+    {
+      "name": "Zion"
+    },
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Valley of Jehoshaphat"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "act",
+        "chapter": 2
+      },
+      "why": "Peter's use of Joel."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "amo"
+      },
+      "why": "Another prophet of the day of the Lord."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "zep"
+      },
+      "why": "A short book on the same theme."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Joel itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "jol"
+      }
+    },
+    {
+      "title": "Book of Joel, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Joel"
+    }
+  ]
+}

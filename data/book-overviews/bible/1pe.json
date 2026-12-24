@@ -1,0 +1,123 @@
+{
+  "work": "bible",
+  "book": "1pe",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "First Peter is a letter of encouragement to believers scattered across Asia Minor who were suffering for their faith. It speaks of a living hope, calls them a holy people and urges them to do good even when treated badly.",
+  "tradition": "The letter presents itself as written by Peter the apostle, with the help of Silvanus, and sends greetings from Babylon (5:12-13), often understood as Rome. Christian tradition has received it as Peter's.",
+  "historians": "Most scholars conclude that it expresses a tradition at Rome associated with Peter and was not written by the apostle himself, in part because of its skilled Greek. Others defend an early date and Peter's involvement. The nature of the persecution it describes, social hostility or official action, is also debated.",
+  "start": {
+    "ref": "2",
+    "why": "The pictures of living stones and a holy people carry the letter's message."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "Living hope and holy life"
+    },
+    {
+      "range": "2-3",
+      "title": "God's people among their neighbours"
+    },
+    {
+      "range": "4-5",
+      "title": "Suffering, service and farewell"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:3-9",
+      "why": "A living hope tested by fire."
+    },
+    {
+      "ref": "2:9-10",
+      "why": "A chosen people."
+    },
+    {
+      "ref": "3:15-16",
+      "why": "Ready to give a reason for hope."
+    },
+    {
+      "ref": "4:8-10",
+      "why": "Love and hospitality."
+    },
+    {
+      "ref": "5:6-7",
+      "why": "Cast your cares on God."
+    }
+  ],
+  "themes": [
+    "Hope",
+    "Suffering",
+    "Holiness",
+    "Doing good"
+  ],
+  "people": [
+    {
+      "name": "Peter"
+    },
+    {
+      "name": "Silvanus"
+    },
+    {
+      "name": "Mark"
+    }
+  ],
+  "places": [
+    {
+      "name": "Pontus"
+    },
+    {
+      "name": "Galatia"
+    },
+    {
+      "name": "Cappadocia"
+    },
+    {
+      "name": "Asia"
+    },
+    {
+      "name": "Bithynia"
+    },
+    {
+      "name": "Babylon"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "2pe"
+      },
+      "why": "The other letter in Peter's name."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "isa",
+        "chapter": 53
+      },
+      "why": "The servant passage the letter draws on."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The First Letter of Peter itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "1pe"
+      }
+    },
+    {
+      "title": "First Epistle of Peter, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/First_Epistle_of_Peter"
+    }
+  ]
+}

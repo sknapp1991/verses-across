@@ -1,0 +1,128 @@
+{
+  "work": "hadith",
+  "book": "nawawi",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Forty Hadith of Imam an-Nawawi is a short selection of forty-two sayings reported from the Prophet Muhammad, peace be upon him. Each is chosen as a foundation of Islam, and together they are often learned by heart.",
+  "tradition": "Imam an-Nawawi gathered them as great principles of the religion and set the rule that they be sound reports. Most come from Sahih al-Bukhari and Sahih Muslim. Muslims have long valued the collection as a summary of the foundations of sacred law.",
+  "historians": "Yahya ibn Sharaf an-Nawawi (1233-1277) was a jurist and hadith scholar of the Shafi'i school. The collection belongs to a wider custom of gathering forty hadith, and it is the best known example. The reports themselves come from older collections.",
+  "start": {
+    "ref": "1:1",
+    "why": "The first hadith, on intention, is short and sets the tone for the rest."
+  },
+  "outline": [
+    {
+      "range": "1:1-5",
+      "title": "Intention, faith and the pillars of Islam"
+    },
+    {
+      "range": "1:6-20",
+      "title": "The lawful, sincerity and good character"
+    },
+    {
+      "range": "1:21-34",
+      "title": "Steadfastness, good deeds and setting wrongs right"
+    },
+    {
+      "range": "1:35-42",
+      "title": "Brotherhood, mercy and forgiveness"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1",
+      "why": "Actions are by intentions."
+    },
+    {
+      "ref": "1:2",
+      "why": "The angel Gabriel asks about Islam, faith and excellence."
+    },
+    {
+      "ref": "1:13",
+      "why": "Love for your brother what you love for yourself."
+    },
+    {
+      "ref": "1:15",
+      "why": "Speak good or keep silent; honor neighbor and guest."
+    },
+    {
+      "ref": "1:19",
+      "why": "Words taught to the young Ibn Abbas: keep God in mind."
+    },
+    {
+      "ref": "1:42",
+      "why": "The breadth of God's forgiveness."
+    }
+  ],
+  "themes": [
+    "Intention",
+    "Faith and practice",
+    "Good character",
+    "Trust in God",
+    "Mercy"
+  ],
+  "people": [
+    {
+      "name": "The Prophet Muhammad"
+    },
+    {
+      "name": "Imam an-Nawawi"
+    },
+    {
+      "name": "Umar ibn al-Khattab"
+    },
+    {
+      "name": "Abu Hurayra"
+    },
+    {
+      "name": "Ibn Abbas"
+    }
+  ],
+  "places": [
+    {
+      "name": "Medina"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "hadith",
+        "book": "bukhari"
+      },
+      "why": "One of the two main sources of these reports."
+    },
+    {
+      "link": {
+        "work": "hadith",
+        "book": "muslim"
+      },
+      "why": "The other main source."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Forty Hadith of an-Nawawi itself, in Arabic and the site's AI translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "hadith",
+        "book": "nawawi"
+      }
+    },
+    {
+      "title": "Al-Nawawi's Forty Hadith, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Al-Nawawi's_Forty_Hadith"
+    },
+    {
+      "title": "Al-Nawawi, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Al-Nawawi"
+    }
+  ]
+}

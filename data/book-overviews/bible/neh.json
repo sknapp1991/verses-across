@@ -1,0 +1,135 @@
+{
+  "work": "bible",
+  "book": "neh",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Nehemiah, an official at the Persian court, goes to Jerusalem to rebuild its broken wall and set the community in order. Much of the book is told in his own voice, alongside lists and the public reading of the law led by Ezra.",
+  "tradition": "It is part of the Ketuvim, joined with Ezra as a single book in Jewish counting. The Talmud associates the combined work with Ezra, with Nehemiah completing what remained. Christians have often read Nehemiah as an example of prayerful and practical leadership.",
+  "historians": "Scholars widely think chapters 1-7 and 11-13 draw on a memoir from Nehemiah that once circulated on its own, set around 445 to 433 BCE under Artaxerxes I. A first edition of Ezra and Nehemiah together may date from the early 4th century BCE, with editing continuing later. How far the memoir can be used as history is debated.",
+  "start": {
+    "ref": "1",
+    "why": "Nehemiah's own voice draws the reader in from the first chapter."
+  },
+  "outline": [
+    {
+      "range": "1-2",
+      "title": "Nehemiah's prayer and journey"
+    },
+    {
+      "range": "3-7",
+      "title": "Building the wall"
+    },
+    {
+      "range": "8-10",
+      "title": "Reading the law and renewing the covenant"
+    },
+    {
+      "range": "11-13",
+      "title": "Resettlement, dedication and reforms"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:4-11",
+      "why": "Nehemiah's prayer."
+    },
+    {
+      "ref": "2:17-18",
+      "why": "The call to rise and build."
+    },
+    {
+      "ref": "4:15-18",
+      "why": "Building with weapons at hand."
+    },
+    {
+      "ref": "5:9-13",
+      "why": "Relief for those in debt."
+    },
+    {
+      "ref": "8:5-8",
+      "why": "The law is read and explained."
+    },
+    {
+      "ref": "12:43",
+      "why": "Joy at the dedication of the wall."
+    }
+  ],
+  "themes": [
+    "Leadership",
+    "Prayer and work",
+    "Opposition",
+    "Justice for the poor",
+    "Covenant renewal"
+  ],
+  "people": [
+    {
+      "name": "Nehemiah"
+    },
+    {
+      "name": "Ezra"
+    },
+    {
+      "name": "Sanballat"
+    },
+    {
+      "name": "Tobiah"
+    },
+    {
+      "name": "Artaxerxes"
+    }
+  ],
+  "places": [
+    {
+      "name": "Susa"
+    },
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Persia"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "est"
+      },
+      "why": "Another story set in the Persian empire."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "mal"
+      },
+      "why": "A prophetic voice often linked with this period."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "ezr"
+      },
+      "why": "The earlier half of the story."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Nehemiah itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "neh"
+      }
+    },
+    {
+      "title": "Book of Nehemiah, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Nehemiah"
+    }
+  ]
+}

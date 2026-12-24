@@ -1,0 +1,142 @@
+{
+  "work": "bible",
+  "book": "2sa",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "2 Samuel is the story of David as king, first of Judah and then of all Israel. It tells of the capture of Jerusalem, the promise of a lasting royal house, David's wrongdoing and the strife that tears his family.",
+  "tradition": "It is the second half of the book of Samuel in the Nevi'im. The Talmud holds that after Samuel's death the prophets Gad and Nathan wrote the rest. Jewish and Christian hopes for a king from David's line draw deeply on the promise in chapter 7.",
+  "historians": "Scholars treat it as part of the history from Deuteronomy to Kings, built from older sources of various ages. A widely held view places a first edition in the late 7th century BCE, with later additions during the exile and some editing even after that. It reached its present shape long after the events it describes.",
+  "start": {
+    "ref": "11",
+    "why": "The account of David and Bathsheba is a frank and gripping entry point."
+  },
+  "outline": [
+    {
+      "range": "1-8",
+      "title": "David becomes king"
+    },
+    {
+      "range": "9-20",
+      "title": "David's court and family troubles"
+    },
+    {
+      "range": "21-24",
+      "title": "Added stories, songs and lists"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:17-27",
+      "why": "David's lament for Saul and Jonathan."
+    },
+    {
+      "ref": "7:8-16",
+      "why": "The promise to David's house."
+    },
+    {
+      "ref": "11:1-5",
+      "why": "David takes Bathsheba."
+    },
+    {
+      "ref": "12:1-13",
+      "why": "Nathan confronts the king."
+    },
+    {
+      "ref": "18:33",
+      "why": "David mourns for Absalom."
+    },
+    {
+      "ref": "22:2-7",
+      "why": "David's song of deliverance."
+    }
+  ],
+  "themes": [
+    "The house of David",
+    "Power and its abuse",
+    "Repentance",
+    "Family conflict",
+    "Grief"
+  ],
+  "people": [
+    {
+      "name": "David"
+    },
+    {
+      "name": "Joab"
+    },
+    {
+      "name": "Michal"
+    },
+    {
+      "name": "Bathsheba"
+    },
+    {
+      "name": "Uriah"
+    },
+    {
+      "name": "Nathan"
+    },
+    {
+      "name": "Absalom"
+    },
+    {
+      "name": "Tamar"
+    }
+  ],
+  "places": [
+    {
+      "name": "Hebron"
+    },
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Mahanaim"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "1ki"
+      },
+      "why": "The struggle over who follows David."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "psa",
+        "chapter": 51
+      },
+      "why": "A psalm headed with Nathan's visit."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "1ch",
+        "chapter": 17
+      },
+      "why": "Chronicles retells the promise to David."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Second Book of Samuel itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "2sa"
+      }
+    },
+    {
+      "title": "Books of Samuel, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Books_of_Samuel"
+    }
+  ]
+}

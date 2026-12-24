@@ -1,0 +1,109 @@
+{
+  "work": "great-learning",
+  "book": "great-learning",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Great Learning is a short Confucian text on how cultivating oneself leads to a well ordered family, state and world. It has a brief main text followed by ten chapters of comment.",
+  "tradition": "Confucian tradition holds that the main text gives the teaching of Confucius as handed on by his disciple Zengzi, and that the comments are Zengzi's explanation. Zhu Xi made it one of the Four Books and a starting point for study.",
+  "historians": "It was originally a chapter of the Book of Rites, one of the Five Classics, before it circulated as one of the Four Books. The attributions to Confucius and Zengzi are traditional, and the text's own authorship and date are less certain. Zhu Xi held that part of the fifth comment had been lost and supplied his own.",
+  "start": {
+    "ref": "1",
+    "why": "The first chapter is the whole plan in a few lines; the rest explains it."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "The main text"
+    },
+    {
+      "range": "2-4",
+      "title": "Bright virtue, renewing the people, the highest good"
+    },
+    {
+      "range": "5-8",
+      "title": "Root and branch, knowledge, sincerity and the mind"
+    },
+    {
+      "range": "9-11",
+      "title": "Person, family, state and world"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-5",
+      "why": "The aim of learning and the chain from the world back to the self."
+    },
+    {
+      "ref": "3:1",
+      "why": "Words on a bathing tub about daily renewal."
+    },
+    {
+      "ref": "7:1-4",
+      "why": "Making one's thoughts sincere, even when alone."
+    },
+    {
+      "ref": "10:1-3",
+      "why": "Order in the state begins at home."
+    }
+  ],
+  "themes": [
+    "Self-cultivation",
+    "Sincerity",
+    "Family and state",
+    "Root and branches",
+    "Government by example"
+  ],
+  "people": [
+    {
+      "name": "Confucius"
+    },
+    {
+      "name": "Zengzi"
+    },
+    {
+      "name": "Tang"
+    }
+  ],
+  "places": [],
+  "readNext": [
+    {
+      "link": {
+        "work": "mean",
+        "book": "mean"
+      },
+      "why": "Its companion among the Four Books."
+    },
+    {
+      "link": {
+        "work": "analects",
+        "book": "analects"
+      },
+      "why": "The sayings of Confucius himself."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Great Learning itself, in James Legge's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "great-learning",
+        "book": "great-learning"
+      }
+    },
+    {
+      "title": "Great Learning, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Great_Learning"
+    },
+    {
+      "title": "Daniel K. Gardner, The Four Books (Hackett, 2007)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

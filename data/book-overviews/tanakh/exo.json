@@ -1,0 +1,149 @@
+{
+  "work": "tanakh",
+  "book": "exo",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Exodus, in Hebrew Shemot, is the second book of the Torah. It tells how God brought the Israelites out of slavery in Egypt, made a covenant with them at Sinai and came to dwell among them in the Tabernacle.",
+  "tradition": "Jewish tradition holds that the Torah was given by God through Moses. The going out from Egypt is remembered each year at Passover and daily in prayer, and the giving of the Torah at Sinai is celebrated at Shavuot.",
+  "historians": "The book names no single author. Modern scholars see it as first composed during the Babylonian exile (6th century BCE) from earlier written sources and oral traditions, with final revisions in the Persian period (5th century BCE).",
+  "start": {
+    "ref": "1-15",
+    "why": "The story from slavery to the song at the sea reads straight through."
+  },
+  "outline": [
+    {
+      "range": "1-15",
+      "title": "Slavery, Moses, the plagues and the sea"
+    },
+    {
+      "range": "16-18",
+      "title": "Through the wilderness"
+    },
+    {
+      "range": "19-24",
+      "title": "Sinai and the covenant"
+    },
+    {
+      "range": "25-31",
+      "title": "Plans for the Tabernacle"
+    },
+    {
+      "range": "32-34",
+      "title": "The golden calf and renewal"
+    },
+    {
+      "range": "35-40",
+      "title": "The Tabernacle is built"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "3:14",
+      "why": "God's name, told to Moses at the bush."
+    },
+    {
+      "ref": "12:14",
+      "why": "A day to be remembered through the generations."
+    },
+    {
+      "ref": "14:21",
+      "why": "The sea is driven back."
+    },
+    {
+      "ref": "19:5-6",
+      "why": "A kingdom of priests and a holy nation."
+    },
+    {
+      "ref": "20:1-14",
+      "why": "The Ten Commandments."
+    },
+    {
+      "ref": "25:8",
+      "why": "A sanctuary, that God may dwell among them."
+    },
+    {
+      "ref": "34:6",
+      "why": "God merciful and gracious."
+    }
+  ],
+  "themes": [
+    "Freedom from slavery",
+    "Covenant",
+    "Law",
+    "God's presence",
+    "Forgiveness"
+  ],
+  "people": [
+    {
+      "name": "Moses"
+    },
+    {
+      "name": "Aaron"
+    },
+    {
+      "name": "Miriam"
+    },
+    {
+      "name": "Pharaoh"
+    },
+    {
+      "name": "Jethro"
+    }
+  ],
+  "places": [
+    {
+      "name": "Egypt"
+    },
+    {
+      "name": "Midian"
+    },
+    {
+      "name": "The Sea of Reeds"
+    },
+    {
+      "name": "Mount Sinai"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "tanakh",
+        "book": "gen"
+      },
+      "why": "The book before it, where the family's story begins."
+    },
+    {
+      "link": {
+        "work": "mishnah",
+        "book": "pirkei-avot",
+        "chapter": 1
+      },
+      "why": "Opens with the passing on of Torah from Sinai."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Exodus itself, in the Jewish Publication Society translation (1917)",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "tanakh",
+        "book": "exo"
+      }
+    },
+    {
+      "title": "Book of Exodus, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Exodus"
+    },
+    {
+      "title": "Nahum M. Sarna, The JPS Torah Commentary: Exodus (1991)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "work": "bible",
+  "book": "isa",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Isaiah is a long prophetic book that moves from warnings to Judah and Jerusalem to words of comfort and renewal. It holds some of the best known visions of peace, of a coming ruler and of a servant of God.",
+  "tradition": "It is the first of the Latter Prophets in the Nevi'im. It presents the words of Isaiah son of Amoz in Jerusalem, and the Talmud says Hezekiah and his circle wrote it down. Christian tradition reads many passages as foretelling Jesus, while Jewish readers understand them in their own ways, often of Israel and a future redemption.",
+  "historians": "Scholars widely accept a prophet Isaiah in the 8th century BCE but not that he wrote it all. A long held view sees three main parts: chapters 1-39 rooted in his time, 40-55 by an unnamed writer during the Babylonian exile, and 56-66 from after the return. Recent study also stresses how the book holds together.",
+  "start": {
+    "ref": "40",
+    "why": "Comfort begins here, in some of the book's most memorable poetry."
+  },
+  "quotes": [
+    {
+      "text": "Comfort ye",
+      "work": "bible",
+      "book": "isa",
+      "chapter": 40,
+      "verse": "1"
+    }
+  ],
+  "outline": [
+    {
+      "range": "1-12",
+      "title": "Judgment and hope for Judah"
+    },
+    {
+      "range": "13-27",
+      "title": "Oracles about the nations and the earth"
+    },
+    {
+      "range": "28-39",
+      "title": "Trust in a time of crisis"
+    },
+    {
+      "range": "40-55",
+      "title": "Comfort for the exiles"
+    },
+    {
+      "range": "56-66",
+      "title": "After the return"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "2:2-4",
+      "why": "Swords into plowshares."
+    },
+    {
+      "ref": "6:1-8",
+      "why": "Isaiah's vision and call."
+    },
+    {
+      "ref": "9:6-7",
+      "why": "A child is born."
+    },
+    {
+      "ref": "11:1-9",
+      "why": "A shoot from Jesse and a peaceful creation."
+    },
+    {
+      "ref": "40:1-8",
+      "why": "\"Comfort ye\" my people."
+    },
+    {
+      "ref": "52:13-53:12",
+      "why": "The suffering servant."
+    },
+    {
+      "ref": "65:17-25",
+      "why": "New heavens and a new earth."
+    }
+  ],
+  "themes": [
+    "God's holiness",
+    "Justice",
+    "Trust",
+    "Comfort and return",
+    "The servant",
+    "A renewed world"
+  ],
+  "people": [
+    {
+      "name": "Isaiah"
+    },
+    {
+      "name": "Ahaz"
+    },
+    {
+      "name": "Hezekiah"
+    },
+    {
+      "name": "Sennacherib"
+    },
+    {
+      "name": "Cyrus"
+    }
+  ],
+  "places": [
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Zion"
+    },
+    {
+      "name": "Assyria"
+    },
+    {
+      "name": "Babylon"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "mic"
+      },
+      "why": "A prophet of the same century with shared words."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "2ki",
+        "chapter": 18
+      },
+      "why": "The crisis of Hezekiah's reign."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "jer"
+      },
+      "why": "The next of the great prophetic books."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Isaiah itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "isa"
+      }
+    },
+    {
+      "title": "Book of Isaiah, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Isaiah"
+    }
+  ]
+}

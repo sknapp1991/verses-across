@@ -1,0 +1,138 @@
+{
+  "work": "ggs",
+  "book": "opening-banis-japji-so-dar-sohila",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "These are the opening pages of the Guru Granth Sahib, the scripture of the Sikhs: Japji Sahib, So Dar and Sohila. They praise the one Creator and are recited daily, in the morning, at evening and before sleep.",
+  "tradition": "Sikhs revere the Guru Granth Sahib as the living Guru. Japji Sahib, the morning prayer, is the composition of Guru Nanak and opens with the Mool Mantar, the statement of who God is. So Dar belongs to the evening prayer, and Sohila, of Guru Nanak, Guru Ram Das and Guru Arjan, is said at bedtime and at funerals.",
+  "historians": "Guru Nanak lived from 1469 to 1539. Japji is generally ascribed to him, with a closing verse often attributed to Guru Angad. Guru Arjan compiled the scripture in the early 17th century, and Guru Gobind Singh's final form of it has 1,430 pages, called angs. These sections fill the first 13.",
+  "start": {
+    "ref": "1",
+    "why": "The first ang holds the Mool Mantar and the first steps of Japji."
+  },
+  "outline": [
+    {
+      "range": "1:1-8:38",
+      "title": "Japji Sahib"
+    },
+    {
+      "range": "8:39-12:22",
+      "title": "So Dar and So Purakh"
+    },
+    {
+      "range": "12:23-13:35",
+      "title": "Sohila"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-4",
+      "why": "The Mool Mantar and the verse that follows it."
+    },
+    {
+      "ref": "1:5-6",
+      "why": "Thinking and silence alone do not reach the truth."
+    },
+    {
+      "ref": "8:33",
+      "why": "Air as Guru, water as father, earth as mother."
+    },
+    {
+      "ref": "8:39",
+      "why": "So Dar: where is that door?"
+    },
+    {
+      "ref": "12:23-25",
+      "why": "Sohila opens: the house where praise is sung."
+    },
+    {
+      "ref": "13:2-3",
+      "why": "The sky as a plate of worship, with sun and moon as lamps."
+    }
+  ],
+  "themes": [
+    "The one Creator",
+    "The divine Name",
+    "Living by the divine will",
+    "Humility",
+    "Praise"
+  ],
+  "people": [
+    {
+      "name": "Guru Nanak"
+    },
+    {
+      "name": "Guru Angad"
+    },
+    {
+      "name": "Guru Ram Das"
+    },
+    {
+      "name": "Guru Arjan"
+    }
+  ],
+  "places": [
+    {
+      "name": "The Court of the Lord"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "gita",
+        "book": "gita"
+      },
+      "why": "A much loved Hindu scripture on devotion and action."
+    },
+    {
+      "link": {
+        "work": "tanakh",
+        "book": "psa"
+      },
+      "why": "Songs of praise from another tradition."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The opening banis themselves, in Sant Singh Khalsa's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "ggs",
+        "book": "opening-banis-japji-so-dar-sohila"
+      }
+    },
+    {
+      "title": "Japji Sahib, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Japji_Sahib"
+    },
+    {
+      "title": "Guru Granth Sahib, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Guru_Granth_Sahib"
+    },
+    {
+      "title": "Kirtan Sohila, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Kirtan_Sohila"
+    },
+    {
+      "title": "Rehras, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Rehras"
+    },
+    {
+      "title": "Christopher Shackle and Arvind-pal Singh Mandair, Teachings of the Sikh Gurus (Routledge, 2005)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "work": "doctrine-and-covenants",
+  "book": "dc",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Doctrine and Covenants is a Latter-day Saint book of revelations and statements about belief and church order, most of them given through Joseph Smith. This site carries the 1921 edition, in 136 sections.",
+  "tradition": "The Church of Jesus Christ of Latter-day Saints receives it as scripture: revelations from the Lord to his church in the latter days, many answering particular questions of particular people. The first section is presented as the Lord's own preface to the book.",
+  "historians": "Historians treat it as a collection of 19th-century documents, mostly dictated by Joseph Smith from the late 1820s to the 1840s. An early form, the Book of Commandments, was partly printed in 1833 before a mob destroyed the press and most copies. The book appeared as Doctrine and Covenants in 1835, and later editions added and removed material. Churches of the movement differ on some sections added in 1876. They are a main source for the early history of the church.",
+  "start": {
+    "ref": "4",
+    "why": "A very short section on serving God, widely memorised."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "The preface"
+    },
+    {
+      "range": "2-19",
+      "title": "Before the church was organised"
+    },
+    {
+      "range": "20-40",
+      "title": "The church organised in New York"
+    },
+    {
+      "range": "41-123",
+      "title": "The Ohio and Missouri years"
+    },
+    {
+      "range": "124-132",
+      "title": "Nauvoo"
+    },
+    {
+      "range": "133-136",
+      "title": "Appendix, government, martyrdom and the move west"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:37-39",
+      "why": "The standing of the revelations."
+    },
+    {
+      "ref": "4:1-7",
+      "why": "The call to serve."
+    },
+    {
+      "ref": "18:10-16",
+      "why": "The worth of souls."
+    },
+    {
+      "ref": "76:22-24",
+      "why": "A vision of the Son."
+    },
+    {
+      "ref": "89:1-9",
+      "why": "The Word of Wisdom on food and drink."
+    },
+    {
+      "ref": "93:36-37",
+      "why": "Light and truth."
+    },
+    {
+      "ref": "121:7-9",
+      "why": "Comfort in Liberty Jail."
+    },
+    {
+      "ref": "121:41-43",
+      "why": "Influence by persuasion and love."
+    }
+  ],
+  "themes": [
+    "Revelation",
+    "Priesthood and church order",
+    "Gathering and Zion",
+    "Covenants",
+    "Life after death"
+  ],
+  "people": [
+    {
+      "name": "Joseph Smith"
+    },
+    {
+      "name": "Oliver Cowdery"
+    },
+    {
+      "name": "Emma Smith"
+    },
+    {
+      "name": "Sidney Rigdon"
+    },
+    {
+      "name": "Hyrum Smith"
+    },
+    {
+      "name": "Brigham Young"
+    }
+  ],
+  "places": [
+    {
+      "name": "Fayette"
+    },
+    {
+      "name": "Kirtland"
+    },
+    {
+      "name": "Missouri"
+    },
+    {
+      "name": "Liberty"
+    },
+    {
+      "name": "Nauvoo"
+    },
+    {
+      "name": "Winter Quarters"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "pearl-of-great-price",
+        "book": "moses"
+      },
+      "why": "Another work that came through Joseph Smith in the same years."
+    },
+    {
+      "link": {
+        "work": "book-of-mormon",
+        "book": "3-nephi"
+      },
+      "why": "The account of Christ that the church holds alongside these revelations."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Doctrine and Covenants itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "doctrine-and-covenants",
+        "book": "dc"
+      }
+    },
+    {
+      "title": "Doctrine and Covenants, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Doctrine_and_Covenants"
+    }
+  ]
+}

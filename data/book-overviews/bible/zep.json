@@ -1,0 +1,126 @@
+{
+  "work": "bible",
+  "book": "zep",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Zephaniah warns of a coming day of the Lord that will sweep over Judah and the nations. It calls the humble to seek God and ends with a song of joy over a restored remnant.",
+  "tradition": "One of the twelve shorter prophets, it presents the word that came to Zephaniah in the days of King Josiah, tracing his family back to a Hezekiah. Christian and Jewish readers have both drawn on its picture of a humble people who take refuge in God.",
+  "historians": "All that is known of Zephaniah comes from the book. Some scholars think it was largely composed in Josiah's reign, in the late 7th century BCE, perhaps before his reforms. Others hold that an early core of sayings was expanded and edited during the exile or later.",
+  "start": {
+    "ref": "3",
+    "why": "The turn from warning to rejoicing is here."
+  },
+  "outline": [
+    {
+      "range": "1:1-2:3",
+      "title": "The day of the Lord"
+    },
+    {
+      "range": "2:4-15",
+      "title": "Against the nations"
+    },
+    {
+      "range": "3:1-8",
+      "title": "Against Jerusalem"
+    },
+    {
+      "range": "3:9-20",
+      "title": "Restoration and joy"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:14-18",
+      "why": "The great day is near."
+    },
+    {
+      "ref": "2:3",
+      "why": "Seek righteousness and humility."
+    },
+    {
+      "ref": "3:1-5",
+      "why": "The failings of the city's leaders."
+    },
+    {
+      "ref": "3:12-13",
+      "why": "A humble remnant."
+    },
+    {
+      "ref": "3:14-17",
+      "why": "Sing, for God is in your midst."
+    }
+  ],
+  "themes": [
+    "The day of the Lord",
+    "Humility",
+    "Judgment",
+    "A remnant",
+    "Joy"
+  ],
+  "people": [
+    {
+      "name": "Zephaniah"
+    },
+    {
+      "name": "Josiah"
+    }
+  ],
+  "places": [
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Judah"
+    },
+    {
+      "name": "Nineveh"
+    },
+    {
+      "name": "Philistia"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "2ki",
+        "chapter": 22
+      },
+      "why": "Josiah's reforms."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "jol"
+      },
+      "why": "Another book on the day of the Lord."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "hag"
+      },
+      "why": "The next of the Twelve, after the exile."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Zephaniah itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "zep"
+      }
+    },
+    {
+      "title": "Book of Zephaniah, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Zephaniah"
+    }
+  ]
+}

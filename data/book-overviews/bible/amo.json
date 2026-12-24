@@ -1,0 +1,132 @@
+{
+  "work": "bible",
+  "book": "amo",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Amos is a shepherd from Judah who goes north to denounce the comfortable and powerful of Israel. His book insists that worship without justice is empty, and it ends with a hope of rebuilding.",
+  "tradition": "One of the twelve shorter prophets in the Nevi'im, it presents the words of Amos of Tekoa in the days of Uzziah of Judah and Jeroboam II of Israel. Jewish and Christian tradition both treasure it as a voice for the poor.",
+  "historians": "Amos is generally placed in the first half of the 8th century BCE. The skilled writing suggests an educated person. Scholars have noted hymn pieces woven into the book, and in recent years some have grown more doubtful about how much its picture of the prophet's life and background can be relied on.",
+  "start": {
+    "ref": "5",
+    "why": "The demand for justice is at its clearest."
+  },
+  "outline": [
+    {
+      "range": "1-2",
+      "title": "Judgments on the nations and Israel"
+    },
+    {
+      "range": "3-6",
+      "title": "Speeches against Israel"
+    },
+    {
+      "range": "7-9",
+      "title": "Visions and a closing promise"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-2",
+      "why": "The setting and the roar from Zion."
+    },
+    {
+      "ref": "3:7-8",
+      "why": "The prophet cannot keep silent."
+    },
+    {
+      "ref": "5:21-24",
+      "why": "Let justice roll down."
+    },
+    {
+      "ref": "7:10-17",
+      "why": "The priest Amaziah orders Amos away."
+    },
+    {
+      "ref": "8:11-12",
+      "why": "A famine of hearing God's words."
+    },
+    {
+      "ref": "9:11-15",
+      "why": "David's fallen booth raised."
+    }
+  ],
+  "themes": [
+    "Social justice",
+    "Worship and ethics",
+    "Accountability of nations",
+    "The day of the Lord",
+    "Restoration"
+  ],
+  "people": [
+    {
+      "name": "Amos"
+    },
+    {
+      "name": "Amaziah"
+    },
+    {
+      "name": "Jeroboam II"
+    },
+    {
+      "name": "Uzziah"
+    }
+  ],
+  "places": [
+    {
+      "name": "Tekoa"
+    },
+    {
+      "name": "Bethel"
+    },
+    {
+      "name": "Samaria"
+    },
+    {
+      "name": "Damascus"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "hos"
+      },
+      "why": "A contemporary prophet to the same kingdom."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "mic"
+      },
+      "why": "Justice and hope from Judah."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "act",
+        "chapter": 15
+      },
+      "why": "Quotes the promise about David."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Amos itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "amo"
+      }
+    },
+    {
+      "title": "Book of Amos, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Amos"
+    }
+  ]
+}

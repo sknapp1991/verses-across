@@ -1,0 +1,129 @@
+{
+  "work": "mean",
+  "book": "mean",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Doctrine of the Mean is a Confucian text about keeping to the center, being balanced and sincere in every situation. It moves from human nature and daily conduct to the sage who stands with heaven and earth.",
+  "tradition": "Confucian tradition ascribes it to Zisi, the grandson of Confucius. It quotes the Master often, and Zhu Xi set it among the Four Books.",
+  "historians": "It was originally a chapter of the Book of Rites. Its authorship is debated: the attribution to Zisi was first questioned by the Qing scholar Cui Shu, and some modern scholars think parts were written or edited around the change from the Qin to the Han dynasty.",
+  "start": {
+    "ref": "1",
+    "why": "The opening chapter links heaven, human nature and the path in a few lines."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "Nature, the path and harmony"
+    },
+    {
+      "range": "2-11",
+      "title": "The Mean and why it is rare"
+    },
+    {
+      "range": "12-19",
+      "title": "The path near at hand; family and forebears"
+    },
+    {
+      "range": "20",
+      "title": "Government and sincerity"
+    },
+    {
+      "range": "21-33",
+      "title": "Sincerity and the sage"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-5",
+      "why": "What heaven gives, and the states of equilibrium and harmony."
+    },
+    {
+      "ref": "13:1-3",
+      "why": "The path is not far from people."
+    },
+    {
+      "ref": "15:1",
+      "why": "Far journeys begin with what is near."
+    },
+    {
+      "ref": "20:18-19",
+      "why": "Sincerity, and the study that leads to it."
+    },
+    {
+      "ref": "25:1",
+      "why": "Sincerity completes the self."
+    }
+  ],
+  "themes": [
+    "Balance and harmony",
+    "Sincerity",
+    "Watchfulness when alone",
+    "Reciprocity",
+    "Heaven and humanity"
+  ],
+  "people": [
+    {
+      "name": "Confucius"
+    },
+    {
+      "name": "Zilu"
+    },
+    {
+      "name": "Shun"
+    },
+    {
+      "name": "King Wen"
+    },
+    {
+      "name": "King Wu"
+    },
+    {
+      "name": "The Duke of Zhou"
+    },
+    {
+      "name": "Duke Ai"
+    }
+  ],
+  "places": [],
+  "readNext": [
+    {
+      "link": {
+        "work": "great-learning",
+        "book": "great-learning"
+      },
+      "why": "Its companion text on self-cultivation."
+    },
+    {
+      "link": {
+        "work": "mencius",
+        "book": "mencius"
+      },
+      "why": "More on human nature from a Confucian teacher."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Doctrine of the Mean itself, in James Legge's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "mean",
+        "book": "mean"
+      }
+    },
+    {
+      "title": "Doctrine of the Mean, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Doctrine_of_the_Mean"
+    },
+    {
+      "title": "Daniel K. Gardner, The Four Books (Hackett, 2007)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

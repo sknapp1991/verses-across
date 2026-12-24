@@ -1,0 +1,117 @@
+{
+  "work": "bible",
+  "book": "1ti",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "First Timothy is a letter of guidance in Paul's name to his younger fellow worker Timothy at Ephesus. It deals with sound teaching, prayer, the qualities of overseers and deacons, the care of widows and the danger of loving money.",
+  "tradition": "Christian tradition receives it as a letter of the apostle Paul to Timothy. With Second Timothy and Titus it is one of the Pastoral Letters, long used as guidance for those who lead churches.",
+  "historians": "Most modern scholars think the Pastoral Letters (First and Second Timothy and Titus) were written after Paul's death by a later follower in his name, citing vocabulary, style and church order unlike the undisputed letters. Some still hold that Paul wrote them, perhaps with a secretary. Dates for the group run from the late 1st century to the mid 2nd century.",
+  "start": {
+    "ref": "6",
+    "why": "The closing chapter on contentment and faithfulness speaks to any reader."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "Warnings about teaching, and Paul's own story"
+    },
+    {
+      "range": "2-3",
+      "title": "Worship and those who serve"
+    },
+    {
+      "range": "4-5",
+      "title": "Timothy's conduct and care for groups"
+    },
+    {
+      "range": "6",
+      "title": "Money, contentment and the charge"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:15-17",
+      "why": "Mercy shown to Paul and words of praise."
+    },
+    {
+      "ref": "2:1-6",
+      "why": "Prayer for all people."
+    },
+    {
+      "ref": "3:1-13",
+      "why": "Qualities of overseers and deacons."
+    },
+    {
+      "ref": "4:12-16",
+      "why": "Let no one despise your youth."
+    },
+    {
+      "ref": "6:6-10",
+      "why": "Contentment and the love of money."
+    }
+  ],
+  "themes": [
+    "Sound teaching",
+    "Order in the church",
+    "Godliness",
+    "Contentment"
+  ],
+  "people": [
+    {
+      "name": "Paul"
+    },
+    {
+      "name": "Timothy"
+    }
+  ],
+  "places": [
+    {
+      "name": "Ephesus"
+    },
+    {
+      "name": "Macedonia"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "2ti"
+      },
+      "why": "A more personal letter to Timothy."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "tit"
+      },
+      "why": "A companion letter on church leaders."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The First Letter to Timothy itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "1ti"
+      }
+    },
+    {
+      "title": "First Epistle to Timothy, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/First_Epistle_to_Timothy"
+    },
+    {
+      "title": "Pastoral epistles, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Pastoral_epistles"
+    }
+  ]
+}

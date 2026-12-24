@@ -1,0 +1,171 @@
+{
+  "work": "book-of-mormon",
+  "book": "1-nephi",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "First Nephi opens the Book of Mormon with the story of a family that leaves Jerusalem and travels to a promised land. Nephi tells of the journey through the wilderness, the building of a ship, visions given to him and his father Lehi, and quarrels with his brothers.",
+  "tradition": "The Church of Jesus Christ of Latter-day Saints holds that Nephi, a prophet who left Jerusalem around 600 BCE, wrote this account on metal plates. It teaches that Joseph Smith translated the record from golden plates by the gift and power of God, and receives the book as scripture and as history.",
+  "historians": "The Book of Mormon was first published by Joseph Smith in 1830. Mainstream historians and archaeologists understand it as a work of 19th-century America, with Smith as its author in the prevailing scholarly view, and do not treat it as an ancient record. Its English follows the style of the King James Bible, and chapters 20 and 21 closely follow Isaiah. Scholars within the church argue for ancient origins.",
+  "start": {
+    "ref": "8",
+    "why": "Lehi's dream of the tree and its fruit is the best known scene in the book."
+  },
+  "outline": [
+    {
+      "range": "1-7",
+      "title": "Lehi leaves Jerusalem, and the brass plates"
+    },
+    {
+      "range": "8-15",
+      "title": "The dream of the tree and Nephi's visions"
+    },
+    {
+      "range": "16-18",
+      "title": "The wilderness journey and the voyage"
+    },
+    {
+      "range": "19-22",
+      "title": "Nephi teaches from the prophets"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-3",
+      "why": "Nephi introduces himself and his record."
+    },
+    {
+      "ref": "3:7",
+      "why": "Nephi's resolve to go and do what is asked."
+    },
+    {
+      "ref": "8:10-12",
+      "why": "The fruit of the tree."
+    },
+    {
+      "ref": "11:21-23",
+      "why": "The meaning of the tree."
+    },
+    {
+      "ref": "16:10",
+      "why": "The round ball that guides the way."
+    },
+    {
+      "ref": "17:7-10",
+      "why": "The command to build a ship."
+    },
+    {
+      "ref": "18:23",
+      "why": "Arrival in the promised land."
+    }
+  ],
+  "themes": [
+    "Faith and obedience",
+    "Visions and revelation",
+    "Family conflict",
+    "God's care for scattered Israel"
+  ],
+  "people": [
+    {
+      "name": "Lehi"
+    },
+    {
+      "name": "Sariah"
+    },
+    {
+      "name": "Nephi"
+    },
+    {
+      "name": "Laman"
+    },
+    {
+      "name": "Lemuel"
+    },
+    {
+      "name": "Sam"
+    },
+    {
+      "name": "Laban"
+    },
+    {
+      "name": "Ishmael"
+    }
+  ],
+  "places": [
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Valley of Lemuel"
+    },
+    {
+      "name": "Bountiful"
+    },
+    {
+      "name": "The promised land"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "book-of-mormon",
+        "book": "alma"
+      },
+      "why": "The longest book, further on in the same story."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "isa",
+        "chapter": 48
+      },
+      "why": "The Isaiah chapter that appears in chapter 20."
+    }
+  ],
+  "sources": [
+    {
+      "title": "1 Nephi itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "book-of-mormon",
+        "book": "1-nephi"
+      }
+    },
+    {
+      "title": "First Nephi, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/First_Nephi"
+    },
+    {
+      "title": "Origin of the Book of Mormon, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Origin_of_the_Book_of_Mormon"
+    },
+    {
+      "title": "Historicity of the Book of Mormon, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Historicity_of_the_Book_of_Mormon"
+    },
+    {
+      "title": "Book of Mormon, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Mormon"
+    },
+    {
+      "title": "Title page of the Book of Mormon (1920 edition)",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "book-of-mormon",
+        "book": "title-page"
+      }
+    }
+  ]
+}

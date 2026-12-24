@@ -1,0 +1,147 @@
+{
+  "work": "tanakh",
+  "book": "psa",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Psalms, in Hebrew Tehillim, is a collection of 150 songs and prayers, the first book of the Ketuvim, or Writings. It holds praise, lament, thanksgiving, trust and teaching, arranged in five books.",
+  "tradition": "Jewish tradition links the book above all with King David. The Talmud says that David wrote it including pieces by ten elders, among them Adam, Abraham, Moses, Asaph and the sons of Korah. Psalms are at the heart of the daily prayers and are recited in times of joy and need.",
+  "historians": "Modern scholars do not take Davidic authorship as historical fact, though many psalms carry his name. Dating single psalms is very difficult: some are thought to be from before the exile and others after it. Scrolls from Qumran suggest that the order of the later psalms was still not fixed by the mid 1st century CE.",
+  "start": {
+    "ref": "23",
+    "why": "Six short verses of trust that many people already know in part."
+  },
+  "outline": [
+    {
+      "range": "1-41",
+      "title": "Book One"
+    },
+    {
+      "range": "42-72",
+      "title": "Book Two"
+    },
+    {
+      "range": "73-89",
+      "title": "Book Three"
+    },
+    {
+      "range": "90-106",
+      "title": "Book Four"
+    },
+    {
+      "range": "107-150",
+      "title": "Book Five"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-3",
+      "why": "Two ways, and the tree planted by water."
+    },
+    {
+      "ref": "23",
+      "why": "The Lord is my shepherd."
+    },
+    {
+      "ref": "51:12",
+      "why": "A plea for a clean heart."
+    },
+    {
+      "ref": "90:12",
+      "why": "Teach us to number our days."
+    },
+    {
+      "ref": "121",
+      "why": "A song of ascents: help from the Maker of heaven and earth."
+    },
+    {
+      "ref": "137:1",
+      "why": "By the rivers of Babylon."
+    },
+    {
+      "ref": "150",
+      "why": "Everything that breathes is called to praise."
+    }
+  ],
+  "themes": [
+    "Praise",
+    "Lament",
+    "Trust",
+    "Torah and wisdom",
+    "Zion and kingship"
+  ],
+  "people": [
+    {
+      "name": "David"
+    },
+    {
+      "name": "Asaph"
+    },
+    {
+      "name": "The sons of Korah"
+    },
+    {
+      "name": "Moses"
+    },
+    {
+      "name": "Solomon"
+    }
+  ],
+  "places": [
+    {
+      "name": "Zion"
+    },
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Babylon"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "tanakh",
+        "book": "isa"
+      },
+      "why": "Prophetic poetry with songs of comfort and praise."
+    },
+    {
+      "link": {
+        "work": "talmud",
+        "book": "berakhot"
+      },
+      "why": "The Talmud tractate on prayer and blessings."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Psalms itself, in the Jewish Publication Society translation (1917)",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "tanakh",
+        "book": "psa"
+      }
+    },
+    {
+      "title": "Psalms, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Psalms"
+    },
+    {
+      "title": "Babylonian Talmud, Bava Batra 14b-15a, Sefaria",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://www.sefaria.org/Bava_Batra.14b"
+    },
+    {
+      "title": "Robert Alter, The Book of Psalms (W. W. Norton, 2007)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

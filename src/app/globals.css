@@ -1587,6 +1587,19 @@ html[data-root-js] .root-links {
 
 /* Simple mode (src/lib/mode.ts): html[data-mode="simple"] is set before the first paint (theme-script.ts), so what it
    hides never shows first. .adv-only = Advanced only; the open-books tab bar (one book at a time); a little more room. */
+/* Book overviews (book-overview.tsx): a phone in Simple mode gets the short version */
+.ov-rest-again {
+  display: none;
+}
+@media (max-width: 767px) {
+  html[data-mode="simple"] .ov-rest,
+  html[data-mode="simple"] .ov-extra {
+    display: none;
+  }
+  html[data-mode="simple"] .ov-rest-again {
+    display: block;
+  }
+}
 html[data-mode="simple"] .adv-only,
 html[data-mode="simple"] .tabbar-slot {
   display: none !important;

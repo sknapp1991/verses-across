@@ -1,0 +1,123 @@
+{
+  "work": "bible",
+  "book": "hag",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Haggai urges the people who returned from exile to rebuild the Temple. In a few dated messages from 520 BCE he connects their hard times with the neglected house and promises that God is with them.",
+  "tradition": "One of the twelve shorter prophets, it records the word that came through Haggai to Zerubbabel the governor and Joshua the high priest. Jewish tradition counts Haggai, with Zechariah and Malachi, among the last of the prophets.",
+  "historians": "The messages are set in 520 BCE, during the reign of Darius. Because the prophet is spoken of in the third person, scholars often think a follower put them in writing, probably within a generation, though some argue for a date late in the 5th century.",
+  "start": {
+    "ref": "1",
+    "why": "The first chapter shows the message and the response."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "The call to build"
+    },
+    {
+      "range": "2:1-9",
+      "title": "The glory of the new house"
+    },
+    {
+      "range": "2:10-19",
+      "title": "Purity and blessing"
+    },
+    {
+      "range": "2:20-23",
+      "title": "A word to Zerubbabel"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:4-7",
+      "why": "Consider your ways."
+    },
+    {
+      "ref": "1:12-14",
+      "why": "The people obey and begin."
+    },
+    {
+      "ref": "2:4-5",
+      "why": "Be strong, for I am with you."
+    },
+    {
+      "ref": "2:6-9",
+      "why": "A greater glory to come."
+    },
+    {
+      "ref": "2:23",
+      "why": "Zerubbabel as a signet."
+    }
+  ],
+  "themes": [
+    "Priorities",
+    "The Temple",
+    "God's presence",
+    "Encouragement",
+    "Hope for leadership"
+  ],
+  "people": [
+    {
+      "name": "Haggai"
+    },
+    {
+      "name": "Zerubbabel"
+    },
+    {
+      "name": "Joshua the high priest"
+    },
+    {
+      "name": "Darius"
+    }
+  ],
+  "places": [
+    {
+      "name": "Jerusalem"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "zec"
+      },
+      "why": "A prophet of the same years."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "ezr",
+        "chapter": 5
+      },
+      "why": "The rebuilding told as history."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "mal"
+      },
+      "why": "The last of the Twelve."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Haggai itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "hag"
+      }
+    },
+    {
+      "title": "Book of Haggai, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Haggai"
+    }
+  ]
+}

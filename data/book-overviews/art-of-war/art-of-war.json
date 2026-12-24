@@ -1,0 +1,115 @@
+{
+  "work": "art-of-war",
+  "book": "art-of-war",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Art of War is an ancient Chinese treatise on strategy in thirteen short chapters. It teaches planning, knowledge of oneself and the enemy, adapting to conditions, and winning if possible without fighting.",
+  "tradition": "Chinese tradition ascribes it to Sun Tzu, Master Sun, a strategist of ancient China. It later stood first among the Seven Military Classics, a set formed in the Song dynasty in 1080.",
+  "historians": "It is dated to the late Spring and Autumn period, about the 5th century BCE, though some have placed it later or doubted that Sun Wu wrote it. Bamboo slips found at Yinqueshan in 1972, buried in the 2nd century BCE, hold this text and a separate one by Sun Bin.",
+  "start": {
+    "ref": "1",
+    "why": "The first chapter sets out what a commander must weigh before anything begins."
+  },
+  "outline": [
+    {
+      "range": "1-3",
+      "title": "Planning, cost and winning whole"
+    },
+    {
+      "range": "4-6",
+      "title": "Position, energy and weak points"
+    },
+    {
+      "range": "7-9",
+      "title": "Moving and managing the army"
+    },
+    {
+      "range": "10-11",
+      "title": "Terrain and situations"
+    },
+    {
+      "range": "12-13",
+      "title": "Fire and spies"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:18-19",
+      "why": "Warfare rests on deception."
+    },
+    {
+      "ref": "3:2",
+      "why": "The highest skill is to win without fighting."
+    },
+    {
+      "ref": "3:18",
+      "why": "Know the enemy and know yourself."
+    },
+    {
+      "ref": "6:29-30",
+      "why": "Be like water: avoid the strong, strike the weak."
+    },
+    {
+      "ref": "13:4",
+      "why": "Foreknowledge is what brings success."
+    }
+  ],
+  "themes": [
+    "Strategy",
+    "Knowledge and foresight",
+    "Flexibility",
+    "Leadership",
+    "The cost of war"
+  ],
+  "people": [
+    {
+      "name": "Sun Tzu"
+    }
+  ],
+  "places": [
+    {
+      "name": "Wu"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "tao-te-ching",
+        "book": "ttc"
+      },
+      "why": "A Chinese classic that also praises the way of water."
+    },
+    {
+      "link": {
+        "work": "analects",
+        "book": "analects"
+      },
+      "why": "Another classic on leadership from the same age."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Art of War itself, in Lionel Giles's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "art-of-war",
+        "book": "art-of-war"
+      }
+    },
+    {
+      "title": "The Art of War, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/The_Art_of_War"
+    },
+    {
+      "title": "Samuel B. Griffith, Sun Tzu: The Art of War (Oxford University Press, 1963)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

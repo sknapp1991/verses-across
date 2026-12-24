@@ -1,0 +1,118 @@
+{
+  "work": "bible",
+  "book": "oba",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Obadiah is the shortest book of the Hebrew Bible, a single chapter against the nation of Edom. It charges Edom with standing by and gloating when Jerusalem fell, and foresees restoration for Israel.",
+  "tradition": "It is one of the twelve shorter prophets and is presented as the vision of Obadiah. Jewish tradition identifies Edom with the line of Esau, Jacob's brother, which gives the charge the weight of betrayal within a family. Christians include it among the prophetic books.",
+  "historians": "Nothing is known of Obadiah beyond the book. Most scholars date it soon after Babylon took Jerusalem in 586 BCE, though some see it shaped by later conflicts with Edom in the 5th or 4th century. It shares material with Jeremiah chapter 49, perhaps from a common source.",
+  "start": {
+    "ref": "1",
+    "why": "The whole book takes only a few minutes to read."
+  },
+  "outline": [
+    {
+      "range": "1:1-9",
+      "title": "Edom's pride and fall"
+    },
+    {
+      "range": "1:10-14",
+      "title": "The wrong done to Jacob"
+    },
+    {
+      "range": "1:15-21",
+      "title": "The day of the Lord and restoration"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:3-4",
+      "why": "Pride brought down."
+    },
+    {
+      "ref": "1:10-12",
+      "why": "A brother who stood aside."
+    },
+    {
+      "ref": "1:15",
+      "why": "As you have done, so it will be done to you."
+    },
+    {
+      "ref": "1:21",
+      "why": "The kingdom shall be the Lord's."
+    }
+  ],
+  "themes": [
+    "Pride",
+    "Loyalty between kin",
+    "Justice",
+    "Restoration"
+  ],
+  "people": [
+    {
+      "name": "Obadiah"
+    },
+    {
+      "name": "Esau"
+    },
+    {
+      "name": "Jacob"
+    }
+  ],
+  "places": [
+    {
+      "name": "Edom"
+    },
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Mount Zion"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "jer",
+        "chapter": 49
+      },
+      "why": "Closely related words about Edom."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "gen",
+        "chapter": 27
+      },
+      "why": "The quarrel of Jacob and Esau."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "jon"
+      },
+      "why": "A very different view of a foreign nation."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Obadiah itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "oba"
+      }
+    },
+    {
+      "title": "Book of Obadiah, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Obadiah"
+    }
+  ]
+}

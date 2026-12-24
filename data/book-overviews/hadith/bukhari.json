@@ -1,0 +1,153 @@
+{
+  "work": "hadith",
+  "book": "bukhari",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Sahih al-Bukhari is a great Sunni collection of hadith, reports of the words and deeds of the Prophet Muhammad, peace be upon him. It is arranged in books by subject, beginning with revelation and ending with the oneness of God.",
+  "tradition": "Sunni Muslims hold it, together with Sahih Muslim, to be the most authentic book after the Quran. Imam al-Bukhari gathered the reports and judged each by its chain of narrators, working largely in Mecca and Medina and finishing in Bukhara. Muslim scholars developed the hadith sciences, which examine the narrators and the chain of each report and grade it as sound, fair or weak.",
+  "historians": "Al-Bukhari died in 870, and the work is dated to about 846. The printed text descends from the version passed on by his student al-Firabri. Western academic scholars often question how far hadith can show the historical events, citing the gap before compilation and the difficulty of checking chains, while others defend their early origins.",
+  "start": {
+    "ref": "1:1-7",
+    "why": "Seven reports on how revelation began, with an English translation on this site. The same chapter goes on with reports on prayer and other matters."
+  },
+  "outline": [
+    {
+      "range": "1:1-7",
+      "title": "How revelation began"
+    },
+    {
+      "range": "1:8-313",
+      "title": "Reports on prayer and other matters that this edition places here"
+    },
+    {
+      "range": "2-3",
+      "title": "Faith and knowledge"
+    },
+    {
+      "range": "4-33",
+      "title": "Purity, prayer, alms, pilgrimage and fasting"
+    },
+    {
+      "range": "34-55",
+      "title": "Trade, contracts and public dealings"
+    },
+    {
+      "range": "56-66",
+      "title": "Struggle, prophets, the Prophet's life and the Quran"
+    },
+    {
+      "range": "67-97",
+      "title": "Family, food, manners, law and belief in one God"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1",
+      "why": "Actions are judged by intentions."
+    },
+    {
+      "ref": "1:3",
+      "why": "How revelation first came, in the cave of Hira."
+    },
+    {
+      "ref": "1:6",
+      "why": "The Prophet's generosity in Ramadan."
+    },
+    {
+      "ref": "1:7",
+      "why": "Abu Sufyan before the emperor Heraclius."
+    },
+    {
+      "ref": "1:2",
+      "why": "The Prophet is asked how revelation comes to him."
+    }
+  ],
+  "themes": [
+    "Revelation",
+    "Intention",
+    "Worship",
+    "Character",
+    "Law and daily life"
+  ],
+  "people": [
+    {
+      "name": "The Prophet Muhammad"
+    },
+    {
+      "name": "Aisha"
+    },
+    {
+      "name": "Umar ibn al-Khattab"
+    },
+    {
+      "name": "Ibn Abbas"
+    },
+    {
+      "name": "Abu Hurayra"
+    },
+    {
+      "name": "Heraclius"
+    }
+  ],
+  "places": [
+    {
+      "name": "Mecca"
+    },
+    {
+      "name": "Medina"
+    },
+    {
+      "name": "Bukhara"
+    },
+    {
+      "name": "The cave of Hira"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "hadith",
+        "book": "muslim"
+      },
+      "why": "The other of the two Sahih collections."
+    },
+    {
+      "link": {
+        "work": "hadith",
+        "book": "nawawi"
+      },
+      "why": "A short selection that makes a good companion."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sahih al-Bukhari itself, with the Arabic and, for the first book, the site's AI translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "hadith",
+        "book": "bukhari"
+      }
+    },
+    {
+      "title": "Sahih al-Bukhari, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Sahih_al-Bukhari"
+    },
+    {
+      "title": "Hadith, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Hadith"
+    },
+    {
+      "title": "Jonathan A. C. Brown, Hadith: Muhammad's Legacy in the Medieval and Modern World (Oneworld, 2009)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

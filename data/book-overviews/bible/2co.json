@@ -1,0 +1,124 @@
+{
+  "work": "bible",
+  "book": "2co",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Second Corinthians is a deeply personal letter from Paul to the church at Corinth after a painful break between them. He speaks of comfort in trouble, strength in weakness, a collection for Jerusalem and the defence of his own work.",
+  "tradition": "Christian tradition receives it as a letter of the apostle Paul, sent together with Timothy to Corinth and the believers around the province of Achaia (1:1). It is treasured for what it says about suffering and reconciliation.",
+  "historians": "Scholars have little doubt that Paul wrote it, but many discuss whether it was first one letter or several joined together. The sharp change of tone at chapter 10 and the turn to the collection in chapters 8 and 9 are the main reasons. It comes from a little after First Corinthians, in the 50s of the 1st century, and refers to a tearful letter that may be lost.",
+  "start": {
+    "ref": "4",
+    "why": "Hope held in fragile vessels, a good taste of the whole letter."
+  },
+  "outline": [
+    {
+      "range": "1-2",
+      "title": "Comfort, changed plans and forgiveness"
+    },
+    {
+      "range": "3-7",
+      "title": "The new covenant and the work of reconciliation"
+    },
+    {
+      "range": "8-9",
+      "title": "The collection for Jerusalem"
+    },
+    {
+      "range": "10-13",
+      "title": "Paul defends his ministry"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:3-7",
+      "why": "The God of all comfort."
+    },
+    {
+      "ref": "4:7-12",
+      "why": "Treasure in earthen vessels."
+    },
+    {
+      "ref": "5:17-21",
+      "why": "A new creation and reconciliation."
+    },
+    {
+      "ref": "9:6-8",
+      "why": "On giving cheerfully."
+    },
+    {
+      "ref": "12:7-10",
+      "why": "The thorn and grace in weakness."
+    },
+    {
+      "ref": "13:14",
+      "why": "The closing blessing."
+    }
+  ],
+  "themes": [
+    "Comfort in suffering",
+    "Strength in weakness",
+    "Reconciliation",
+    "Generosity"
+  ],
+  "people": [
+    {
+      "name": "Paul"
+    },
+    {
+      "name": "Timothy"
+    },
+    {
+      "name": "Titus"
+    }
+  ],
+  "places": [
+    {
+      "name": "Corinth"
+    },
+    {
+      "name": "Achaia"
+    },
+    {
+      "name": "Macedonia"
+    },
+    {
+      "name": "Troas"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "1co"
+      },
+      "why": "The earlier letter to the same church."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "php"
+      },
+      "why": "Another warm and personal letter from Paul."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Second Letter to the Corinthians itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "2co"
+      }
+    },
+    {
+      "title": "Second Epistle to the Corinthians, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Second_Epistle_to_the_Corinthians"
+    }
+  ]
+}

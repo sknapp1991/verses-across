@@ -1,0 +1,136 @@
+{
+  "work": "bible",
+  "book": "ezk",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Ezekiel is the book of a priest living among the exiles in Babylon who sees visions of God's glory. It announces judgment on Jerusalem and the nations, then restoration and a new Temple.",
+  "tradition": "It is the third of the Latter Prophets. It presents Ezekiel's own account, and the Talmud says the men of the Great Assembly wrote it down. Its opening vision of the divine chariot inspired a long Jewish mystical tradition, and the Christian book of Revelation draws on its imagery.",
+  "historians": "The book dates its visions between 593 and 571 BCE. Most scholars accept that it goes back in substance to a prophet of that time, while seeing significant additions by later followers, so not every word need be his. The Greek version is somewhat shorter than the Hebrew.",
+  "start": {
+    "ref": "37",
+    "why": "The valley of dry bones is vivid and hopeful."
+  },
+  "outline": [
+    {
+      "range": "1-24",
+      "title": "Warnings to Judah and Jerusalem"
+    },
+    {
+      "range": "25-32",
+      "title": "Oracles against the nations"
+    },
+    {
+      "range": "33-39",
+      "title": "Restoration"
+    },
+    {
+      "range": "40-48",
+      "title": "The vision of a new Temple and land"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:4-14",
+      "why": "The vision of the living creatures."
+    },
+    {
+      "ref": "3:1-4",
+      "why": "The prophet eats the scroll."
+    },
+    {
+      "ref": "18:19-23",
+      "why": "Each is answerable for their own deeds."
+    },
+    {
+      "ref": "34:11-16",
+      "why": "God as shepherd."
+    },
+    {
+      "ref": "36:24-28",
+      "why": "A new heart and a new spirit."
+    },
+    {
+      "ref": "37:1-14",
+      "why": "The valley of dry bones."
+    },
+    {
+      "ref": "47:1-12",
+      "why": "The river flowing from the Temple."
+    }
+  ],
+  "themes": [
+    "God's glory",
+    "Holiness",
+    "Personal responsibility",
+    "Judgment",
+    "Renewal of the people"
+  ],
+  "people": [
+    {
+      "name": "Ezekiel"
+    },
+    {
+      "name": "Gog"
+    }
+  ],
+  "places": [
+    {
+      "name": "Babylon"
+    },
+    {
+      "name": "River Chebar"
+    },
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Tyre"
+    },
+    {
+      "name": "Egypt"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "rev"
+      },
+      "why": "Reuses many of Ezekiel's images."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "dan"
+      },
+      "why": "Another book of visions set in exile."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "jer"
+      },
+      "why": "A prophet of the same crisis, in Jerusalem."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Ezekiel itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "ezk"
+      }
+    },
+    {
+      "title": "Book of Ezekiel, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Ezekiel"
+    }
+  ]
+}

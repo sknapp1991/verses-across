@@ -1,0 +1,168 @@
+{
+  "work": "bible",
+  "book": "act",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Acts tells how the first followers of Jesus carried their message from Jerusalem out into the Roman world. It begins with the ascension and Pentecost and ends with Paul under guard in Rome, still teaching.",
+  "tradition": "Christian tradition holds that Luke, the companion of Paul, wrote Acts as the sequel to his gospel, both addressed to Theophilus. Passages that speak as we (16:10 onward in places) have been read as the writer's own memory of travelling with Paul.",
+  "historians": "The author is not named. Scholars agree that the same hand wrote the Gospel of Luke and Acts, and are divided on whether it was Luke the physician. The book is usually dated to about 80 to 90 CE. Many judge it fairly reliable by the standards of ancient history writing while noting the author's religious aims and some tensions with Paul's own letters.",
+  "start": {
+    "ref": "2",
+    "why": "Pentecost and the life of the first community set the story going."
+  },
+  "outline": [
+    {
+      "range": "1-7",
+      "title": "The first believers in Jerusalem"
+    },
+    {
+      "range": "8-12",
+      "title": "Out to Judea, Samaria and Antioch"
+    },
+    {
+      "range": "13-15",
+      "title": "First journey and the Jerusalem meeting"
+    },
+    {
+      "range": "16-20",
+      "title": "Paul's wider journeys"
+    },
+    {
+      "range": "21-28",
+      "title": "Arrest, hearings and the voyage to Rome"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:6-11",
+      "why": "The commission and the ascension."
+    },
+    {
+      "ref": "2:1-13",
+      "why": "The Spirit comes at Pentecost."
+    },
+    {
+      "ref": "7:54-60",
+      "why": "The death of Stephen."
+    },
+    {
+      "ref": "9:1-19",
+      "why": "Saul meets the risen Jesus on the Damascus road."
+    },
+    {
+      "ref": "10:34-48",
+      "why": "Peter and the household of Cornelius."
+    },
+    {
+      "ref": "15:1-21",
+      "why": "The meeting about Gentile believers."
+    },
+    {
+      "ref": "17:22-31",
+      "why": "Paul speaks at Athens."
+    },
+    {
+      "ref": "27:13-44",
+      "why": "Storm and shipwreck."
+    }
+  ],
+  "themes": [
+    "The Holy Spirit",
+    "Witness",
+    "Jews and Gentiles",
+    "Life together",
+    "Opposition and endurance"
+  ],
+  "people": [
+    {
+      "name": "Peter"
+    },
+    {
+      "name": "Stephen"
+    },
+    {
+      "name": "Philip"
+    },
+    {
+      "name": "Paul"
+    },
+    {
+      "name": "Barnabas"
+    },
+    {
+      "name": "James"
+    },
+    {
+      "name": "Lydia"
+    },
+    {
+      "name": "Priscilla and Aquila"
+    }
+  ],
+  "places": [
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Samaria"
+    },
+    {
+      "name": "Damascus"
+    },
+    {
+      "name": "Antioch"
+    },
+    {
+      "name": "Ephesus"
+    },
+    {
+      "name": "Athens"
+    },
+    {
+      "name": "Rome"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "luk"
+      },
+      "why": "The first part of the same work."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "gal"
+      },
+      "why": "Paul's own account of some of these years."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "rom"
+      },
+      "why": "A letter Paul sent ahead to Rome."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Acts of the Apostles itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "act"
+      }
+    },
+    {
+      "title": "Acts of the Apostles, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Acts_of_the_Apostles"
+    }
+  ]
+}

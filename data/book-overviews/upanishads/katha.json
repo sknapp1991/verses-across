@@ -1,0 +1,122 @@
+{
+  "work": "upanishads",
+  "book": "katha",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Katha Upanishad tells how a boy named Nachiketas is sent to the house of Death and asks him what becomes of a person after dying. Death at first tries to turn him aside, then teaches him about the Self that is not born and does not die.",
+  "tradition": "Hindu tradition holds it as shruti, revealed scripture, belonging to the Katha school of the Black Yajurveda. It is one of the principal Upanishads, and its teaching has been read in both dualist and non-dualist ways.",
+  "historians": "The author is not known. Its date is unclear and debated, but it is generally counted among the later of the early Upanishads, between about the 5th and 1st centuries BCE. It has two parts of three sections each, and the first part is considered older than the second.",
+  "start": {
+    "ref": "1",
+    "why": "The story of Nachiketas and his three wishes leads straight into the teaching."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "Nachiketas and his three boons"
+    },
+    {
+      "range": "2",
+      "title": "The good, the pleasant and the undying Self"
+    },
+    {
+      "range": "3",
+      "title": "The chariot and the path"
+    },
+    {
+      "range": "4-6",
+      "title": "Seeing the Self within and becoming free"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:20-22",
+      "why": "The third wish: what happens after death."
+    },
+    {
+      "ref": "2:1-2",
+      "why": "The good is one thing and the pleasant another."
+    },
+    {
+      "ref": "2:18-19",
+      "why": "The Self is not born and does not die."
+    },
+    {
+      "ref": "3:3-4",
+      "why": "The body as a chariot, the mind as the reins."
+    },
+    {
+      "ref": "3:14",
+      "why": "The call to rise and wake, and the razor's edge."
+    },
+    {
+      "ref": "6:14",
+      "why": "When all desires cease, the mortal becomes immortal."
+    }
+  ],
+  "themes": [
+    "Death and what lies beyond",
+    "The good and the pleasant",
+    "The deathless Self",
+    "Self-mastery",
+    "Liberation"
+  ],
+  "people": [
+    {
+      "name": "Nachiketas"
+    },
+    {
+      "name": "Vajasravasa"
+    },
+    {
+      "name": "Yama, Death"
+    }
+  ],
+  "places": [
+    {
+      "name": "The house of Death"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "upanishads",
+        "book": "mundaka"
+      },
+      "why": "More on knowledge that frees."
+    },
+    {
+      "link": {
+        "work": "gita",
+        "book": "gita",
+        "chapter": 2
+      },
+      "why": "Has lines on the undying self that closely echo Katha."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Katha Upanishad itself, in F. Max Muller's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "upanishads",
+        "book": "katha"
+      }
+    },
+    {
+      "title": "Katha Upanishad, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Katha_Upanishad"
+    },
+    {
+      "title": "Patrick Olivelle, The Early Upanisads (Oxford University Press, 1998)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

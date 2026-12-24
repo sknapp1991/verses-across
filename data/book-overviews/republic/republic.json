@@ -1,0 +1,137 @@
+{
+  "work": "republic",
+  "book": "republic",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Republic is Plato's best known work, a long conversation led by Socrates about what justice is and whether the just person is better off. To answer, the speakers build an ideal city in words.",
+  "tradition": "It has come down as a dialogue of Plato, pupil of Socrates, with Socrates as narrator and chief speaker. It has been read and argued over in the schools of philosophy from antiquity to the present.",
+  "historians": "It is Plato's work, written around 375 BCE. Socrates left no writings, and how far the views in the dialogue were his rather than Plato's is a matter of discussion. It is among the most influential works of philosophy and political thought.",
+  "start": {
+    "ref": "7",
+    "why": "The image of the cave is short, vivid and stands well by itself."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "What is justice?"
+    },
+    {
+      "range": "2-4",
+      "title": "The city and the soul"
+    },
+    {
+      "range": "5-7",
+      "title": "Philosopher rulers, the Good and the cave"
+    },
+    {
+      "range": "8-9",
+      "title": "Declining cities and souls"
+    },
+    {
+      "range": "10",
+      "title": "Poetry and the reward of the just"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:201",
+      "why": "Thrasymachus says justice is the interest of the stronger."
+    },
+    {
+      "ref": "2:17",
+      "why": "The story of the ring that makes its wearer unseen."
+    },
+    {
+      "ref": "4:256",
+      "why": "Injustice as meddling in another's work."
+    },
+    {
+      "ref": "5:424",
+      "why": "Until philosophers are kings."
+    },
+    {
+      "ref": "7:1",
+      "why": "The prisoners in the underground den."
+    },
+    {
+      "ref": "10:313",
+      "why": "The tale of Er."
+    }
+  ],
+  "themes": [
+    "Justice",
+    "The soul",
+    "Education",
+    "Knowledge and the Good",
+    "Forms of government"
+  ],
+  "people": [
+    {
+      "name": "Socrates"
+    },
+    {
+      "name": "Glaucon"
+    },
+    {
+      "name": "Adeimantus"
+    },
+    {
+      "name": "Thrasymachus"
+    },
+    {
+      "name": "Cephalus"
+    },
+    {
+      "name": "Polemarchus"
+    }
+  ],
+  "places": [
+    {
+      "name": "The Piraeus"
+    },
+    {
+      "name": "Athens"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "meditations",
+        "book": "med"
+      },
+      "why": "A Roman emperor's notes on living justly."
+    },
+    {
+      "link": {
+        "work": "analects",
+        "book": "analects"
+      },
+      "why": "Another tradition on virtue and good rule."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Republic itself, in Benjamin Jowett's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "republic",
+        "book": "republic"
+      }
+    },
+    {
+      "title": "Republic (Plato), Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Republic_(Plato)"
+    },
+    {
+      "title": "Julia Annas, An Introduction to Plato's Republic (Oxford University Press, 1981)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

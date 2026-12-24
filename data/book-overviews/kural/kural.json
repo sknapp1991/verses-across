@@ -1,0 +1,107 @@
+{
+  "work": "kural",
+  "book": "kural",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Tirukkural, or Kural, is a classic of Tamil literature made of 1,330 very short couplets, ten to a chapter. It is in three parts, on virtue, on wealth and public life, and on love.",
+  "tradition": "Tamil tradition ascribes it to the poet Valluvar, often called Thiruvalluvar, and honors it with names such as the Tamil Veda. Traditional accounts make it the last work of the third Sangam, the ancient academy of poets. It is widely loved for an ethics that speaks beyond any one community.",
+  "historians": "It has been dated anywhere from 300 BCE to the 5th century CE. Some Tamil scholars have argued for an early date, while linguistic study, including Kamil Zvelebil's, points to a time after the early bardic poets, about 450 to 500 CE. Little is securely known of Valluvar himself.",
+  "start": {
+    "ref": "8",
+    "why": "The chapter on love is warm and clear, a good first taste of the couplet form."
+  },
+  "outline": [
+    {
+      "range": "1-38",
+      "title": "Virtue: home and renunciation"
+    },
+    {
+      "range": "39-108",
+      "title": "Wealth: rulers, ministers and society"
+    },
+    {
+      "range": "109-133",
+      "title": "Love"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1",
+      "why": "As A begins the alphabet, so God begins the world."
+    },
+    {
+      "ref": "2:12",
+      "why": "Rain makes food and is itself food."
+    },
+    {
+      "ref": "8:80",
+      "why": "Without love the body is only skin and bone."
+    },
+    {
+      "ref": "10:100",
+      "why": "Harsh words are like unripe fruit."
+    },
+    {
+      "ref": "32:314",
+      "why": "Answer harm with good."
+    },
+    {
+      "ref": "79:781",
+      "why": "Nothing is so hard to gain as friendship."
+    }
+  ],
+  "themes": [
+    "Virtue",
+    "Kind speech",
+    "Non-injury",
+    "Good government",
+    "Love and friendship"
+  ],
+  "people": [
+    {
+      "name": "Valluvar"
+    }
+  ],
+  "places": [],
+  "readNext": [
+    {
+      "link": {
+        "work": "dhammapada",
+        "book": "dhp"
+      },
+      "why": "Another collection of short verses on right living."
+    },
+    {
+      "link": {
+        "work": "analects",
+        "book": "analects"
+      },
+      "why": "Sayings on virtue and government from China."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Kural itself, in V. V. S. Aiyar's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "kural",
+        "book": "kural"
+      }
+    },
+    {
+      "title": "Kural, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Kural"
+    },
+    {
+      "title": "P. S. Sundaram, Tiruvalluvar: The Kural (Penguin Classics)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "work": "bible",
+  "book": "hos",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Hosea speaks to the northern kingdom of Israel in its troubled later years. The prophet's painful marriage to Gomer becomes a picture of God's bond with an unfaithful people, moving between anger and tender love.",
+  "tradition": "It is the first of the twelve shorter prophetic books, which Jewish tradition counts as one book in the Nevi'im. It presents the word that came to Hosea son of Beeri. The Talmud says the men of the Great Assembly wrote down the Twelve. The Gospels quote Hosea, and Christians read its mercy with Christ in view.",
+  "historians": "Many scholars agree that the bulk of the book comes from around the reign of Jeroboam II in the 8th century BCE, before the northern kingdom fell in 722. Since the 1980s some have argued that editors gave it much of its unity, and they differ on how far the prophet's own words extend.",
+  "start": {
+    "ref": "11",
+    "why": "God's love for Israel as for a child, in a short and moving chapter."
+  },
+  "outline": [
+    {
+      "range": "1-3",
+      "title": "The prophet's marriage"
+    },
+    {
+      "range": "4-13",
+      "title": "Charges and warnings"
+    },
+    {
+      "range": "14",
+      "title": "A call to return"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:2-9",
+      "why": "The marriage and the children's names."
+    },
+    {
+      "ref": "2:14-20",
+      "why": "Israel is wooed again."
+    },
+    {
+      "ref": "6:4-6",
+      "why": "God desires mercy rather than sacrifice."
+    },
+    {
+      "ref": "11:1-9",
+      "why": "God cannot give the people up."
+    },
+    {
+      "ref": "14:1-7",
+      "why": "Return and healing."
+    }
+  ],
+  "themes": [
+    "Faithful love",
+    "Unfaithfulness",
+    "Knowing God",
+    "Judgment",
+    "Return"
+  ],
+  "people": [
+    {
+      "name": "Hosea"
+    },
+    {
+      "name": "Gomer"
+    },
+    {
+      "name": "Jezreel"
+    }
+  ],
+  "places": [
+    {
+      "name": "Israel"
+    },
+    {
+      "name": "Samaria"
+    },
+    {
+      "name": "Gilgal"
+    },
+    {
+      "name": "Assyria"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "amo"
+      },
+      "why": "A northern prophecy from the same century."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "mat",
+        "chapter": 9
+      },
+      "why": "Jesus cites the line on mercy and sacrifice."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "jol"
+      },
+      "why": "The next of the Twelve."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Hosea itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "hos"
+      }
+    },
+    {
+      "title": "Book of Hosea, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Hosea"
+    }
+  ]
+}

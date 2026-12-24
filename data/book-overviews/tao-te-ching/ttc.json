@@ -1,15 +1,21 @@
 {
   "work": "tao-te-ching",
   "book": "ttc",
-  "published": false,
   "authoring": {
     "by": "ai",
     "checkedBy": null,
     "checkedOn": null
   },
-  "summary": "The Tao Te Ching is a short Chinese classic of 81 brief chapters, part verse and part saying, on the Tao (the Way) and te (its virtue or power). It praises softness, simplicity and wu wei, often translated \"non-action\": acting without forcing. It speaks to rulers and to anyone, and it is one of the central texts of Taoism.",
-  "tradition": "Tradition names its author as Laozi, \"the Old Master\", said to have been keeper of the archives at the Zhou court and to have met Confucius. In the account of the historian Sima Qian (1st century BCE), Laozi left for the west and, at the border pass, wrote a book of more than five thousand characters in two parts for Yin Xi, the keeper of the pass. The Zhuangzi already quotes sayings of Laozi (Zhuangzi 33).",
+  "summary": "The Tao Te Ching is a short Chinese classic of 81 brief chapters, part verse and part saying, on the Tao (the Way) and te (its virtue or power). It praises softness, simplicity and wu wei, often translated non-action: acting without forcing. It speaks to rulers and to anyone, and it is one of the central texts of Taoism.",
+  "tradition": "Tradition names its author as Laozi, meaning the Old Master, said to have been keeper of the archives at the Zhou court and to have met Confucius. In the account of the historian Sima Qian (1st century BCE), Laozi left for the west and, at the border pass, wrote a book of more than five thousand characters in two parts for Yin Xi, the keeper of the pass. The Zhuangzi already quotes sayings of Laozi (Zhuangzi 33).",
   "historians": "Sima Qian's own account goes on to record attempts to identify Laozi with other known people, and few scholars outside China accept it fully today. Many see the book as an anthology, the work of many hands over a long time, reaching a fairly stable form by about the mid 3rd century BCE. Bamboo slips from a tomb at Guodian, dated around 300 BCE, hold about 2,000 characters matching it, and two silk copies from a Mawangdui tomb sealed in 168 BCE put the te half first.",
+  "start": {
+    "ref": "1",
+    "why": "The first chapter sets the tone; the chapters are short and can be read one at a time."
+  },
+  "quotes": [
+    {"text": "The Tao that can be trodden is not the enduring and unchanging Tao", "work": "tao-te-ching", "book": "ttc", "chapter": 1, "verse": "1"}
+  ],
   "outline": [
     {
       "range": "1-37",

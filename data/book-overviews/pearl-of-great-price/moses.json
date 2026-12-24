@@ -1,0 +1,146 @@
+{
+  "work": "pearl-of-great-price",
+  "book": "moses",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Book of Moses is an expanded account of the early chapters of Genesis in the Latter-day Saint Pearl of Great Price. It begins with visions in which Moses speaks with God, then retells the creation and fall and gives a long account of Enoch and his city of Zion.",
+  "tradition": "The church receives it as scripture revealed to Joseph Smith beginning in 1830, restoring things given to Moses that had been lost from the Bible. It is part of the work known as Smith's translation of the Bible, and it teaches that the plan of salvation and Christ were known from the beginning.",
+  "historians": "Historians see it as composed by Joseph Smith in 19th-century America, dictated as part of his revision of the King James Bible, which he began in June 1830. Chapters 2 to 5 and 8 follow Genesis closely with additions, while the visions of chapter 1 and most of the Enoch material have little or no biblical parallel. Parts were printed in church newspapers in the 1830s and 1840s.",
+  "start": {
+    "ref": "1",
+    "why": "The opening vision states the book's view of God's purpose and human worth."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "The visions of Moses"
+    },
+    {
+      "range": "2-3",
+      "title": "The creation"
+    },
+    {
+      "range": "4",
+      "title": "The fall"
+    },
+    {
+      "range": "5",
+      "title": "Adam, Eve and their children"
+    },
+    {
+      "range": "6-7",
+      "title": "Enoch and the city of Zion"
+    },
+    {
+      "range": "8",
+      "title": "Noah"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-6",
+      "why": "Moses is told he is a son of God."
+    },
+    {
+      "ref": "1:39",
+      "why": "God's work and glory."
+    },
+    {
+      "ref": "4:1-4",
+      "why": "The beginning of Satan's opposition."
+    },
+    {
+      "ref": "5:10-11",
+      "why": "Adam and Eve rejoice after leaving the garden."
+    },
+    {
+      "ref": "7:18",
+      "why": "Zion, of one heart and one mind."
+    },
+    {
+      "ref": "7:28-33",
+      "why": "God weeps over his children."
+    }
+  ],
+  "themes": [
+    "The worth of humanity",
+    "Creation and the fall",
+    "Christ from the beginning",
+    "Zion"
+  ],
+  "people": [
+    {
+      "name": "Moses"
+    },
+    {
+      "name": "Adam"
+    },
+    {
+      "name": "Eve"
+    },
+    {
+      "name": "Cain"
+    },
+    {
+      "name": "Abel"
+    },
+    {
+      "name": "Enoch"
+    },
+    {
+      "name": "Noah"
+    }
+  ],
+  "places": [
+    {
+      "name": "The garden of Eden"
+    },
+    {
+      "name": "Zion"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "gen",
+        "chapter": 1
+      },
+      "why": "The Genesis account the book expands."
+    },
+    {
+      "link": {
+        "work": "doctrine-and-covenants",
+        "book": "dc",
+        "chapter": 76
+      },
+      "why": "A vision recorded in the same period."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Moses itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "pearl-of-great-price",
+        "book": "moses"
+      }
+    },
+    {
+      "title": "Book of Moses, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Moses"
+    },
+    {
+      "title": "Joseph Smith Translation, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Joseph_Smith_Translation"
+    }
+  ]
+}

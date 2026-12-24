@@ -1,0 +1,172 @@
+{
+  "work": "book-of-mormon",
+  "book": "3-nephi",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Third Nephi tells of the visit of the risen Jesus Christ to the people of the Book of Mormon in the Americas. It begins with signs of his birth and troubled years, passes through great destruction at his death, and then records his teaching among the people.",
+  "tradition": "Latter-day Saints hold this to be a true account of Christ's ministry to other sheep of his fold, kept on plates, abridged by Mormon and translated by Joseph Smith by the gift and power of God. Many regard it as the high point of the Book of Mormon.",
+  "historians": "Published in 1830 within the Book of Mormon, it is understood by mainstream historians as composed in 19th-century America, not as a record of events in ancient America. Readers can see close use of the King James Bible: chapters 12 to 14 parallel the Sermon on the Mount, and there are long passages from Isaiah and Malachi. Church scholars hold it to be ancient.",
+  "start": {
+    "ref": "11",
+    "why": "The appearance of Christ to the gathered multitude is the centre of the book."
+  },
+  "outline": [
+    {
+      "range": "1-7",
+      "title": "Signs, robbers and the fall of order"
+    },
+    {
+      "range": "8-10",
+      "title": "Storm, darkness and a voice"
+    },
+    {
+      "range": "11-18",
+      "title": "Christ appears and teaches"
+    },
+    {
+      "range": "19-26",
+      "title": "His return and further teaching"
+    },
+    {
+      "range": "27-30",
+      "title": "The disciples, the church and closing words"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:13",
+      "why": "The word that the sign will be given."
+    },
+    {
+      "ref": "9:13-14",
+      "why": "An invitation to return and be healed."
+    },
+    {
+      "ref": "11:8-11",
+      "why": "Christ appears to the people."
+    },
+    {
+      "ref": "12:3-12",
+      "why": "Blessings like those of the Sermon on the Mount."
+    },
+    {
+      "ref": "15:21",
+      "why": "The other sheep."
+    },
+    {
+      "ref": "17:21-24",
+      "why": "Christ blesses the children."
+    },
+    {
+      "ref": "18:5-11",
+      "why": "Bread and wine in remembrance."
+    },
+    {
+      "ref": "27:27",
+      "why": "What manner of people disciples should be."
+    }
+  ],
+  "themes": [
+    "Christ among the people",
+    "Repentance",
+    "Unity without contention",
+    "Covenant and gathering"
+  ],
+  "people": [
+    {
+      "name": "Jesus Christ"
+    },
+    {
+      "name": "Nephi"
+    },
+    {
+      "name": "Lachoneus"
+    },
+    {
+      "name": "The twelve disciples"
+    },
+    {
+      "name": "Mormon"
+    }
+  ],
+  "places": [
+    {
+      "name": "Zarahemla"
+    },
+    {
+      "name": "Bountiful"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "book-of-mormon",
+        "book": "moroni"
+      },
+      "why": "The closing book of the record."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "mat",
+        "chapter": 5
+      },
+      "why": "The Sermon on the Mount, to compare."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "jhn",
+        "chapter": 10
+      },
+      "why": "The saying about other sheep."
+    }
+  ],
+  "sources": [
+    {
+      "title": "3 Nephi itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "book-of-mormon",
+        "book": "3-nephi"
+      }
+    },
+    {
+      "title": "Third Nephi, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Third_Nephi"
+    },
+    {
+      "title": "Book of Mormon, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Mormon"
+    },
+    {
+      "title": "Origin of the Book of Mormon, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Origin_of_the_Book_of_Mormon"
+    },
+    {
+      "title": "Historicity of the Book of Mormon, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Historicity_of_the_Book_of_Mormon"
+    },
+    {
+      "title": "Title page of the Book of Mormon (1920 edition)",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "book-of-mormon",
+        "book": "title-page"
+      }
+    }
+  ]
+}

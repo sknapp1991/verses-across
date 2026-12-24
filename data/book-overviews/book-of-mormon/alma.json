@@ -1,0 +1,183 @@
+{
+  "work": "book-of-mormon",
+  "book": "alma",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Alma is the longest book of the Book of Mormon, with sixty-three chapters. It follows Alma the Younger, chief judge and then preacher, through missions, debates, counsel to his sons and years of war between the Nephites and Lamanites.",
+  "tradition": "Latter-day Saints receive it as scripture drawn from ancient Nephite records, abridged by the prophet Mormon and translated by Joseph Smith by the gift and power of God. Its sermons on faith, the atonement and resurrection are much studied in the church.",
+  "historians": "The book reached print as part of the Book of Mormon in 1830. Mainstream historians place its composition in 19th-century America, with Joseph Smith as author in the prevailing scholarly view, and do not regard the events as ancient history. Scholars within the church defend it as an ancient record.",
+  "start": {
+    "ref": "32",
+    "why": "The sermon comparing faith to a seed is clear and stands well on its own."
+  },
+  "outline": [
+    {
+      "range": "1-4",
+      "title": "Early trials of the judges' rule"
+    },
+    {
+      "range": "5-16",
+      "title": "Alma and Amulek preach"
+    },
+    {
+      "range": "17-27",
+      "title": "The sons of Mosiah among the Lamanites"
+    },
+    {
+      "range": "28-35",
+      "title": "Korihor and the mission to the Zoramites"
+    },
+    {
+      "range": "36-42",
+      "title": "Counsel to three sons"
+    },
+    {
+      "range": "43-63",
+      "title": "War and the defence of liberty"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "5:14",
+      "why": "A question about being born of God."
+    },
+    {
+      "ref": "7:11-12",
+      "why": "Christ to take on the pains of his people."
+    },
+    {
+      "ref": "24:17-19",
+      "why": "Converts bury their weapons."
+    },
+    {
+      "ref": "32:21",
+      "why": "What faith is."
+    },
+    {
+      "ref": "36:17-20",
+      "why": "Alma recalls his turning."
+    },
+    {
+      "ref": "37:6",
+      "why": "Great things from small and simple things."
+    },
+    {
+      "ref": "46:12",
+      "why": "Moroni raises the title of liberty."
+    },
+    {
+      "ref": "53:20",
+      "why": "The young soldiers led by Helaman."
+    }
+  ],
+  "themes": [
+    "Conversion",
+    "Faith",
+    "Atonement and resurrection",
+    "Missionary work",
+    "War and liberty"
+  ],
+  "people": [
+    {
+      "name": "Alma the Younger"
+    },
+    {
+      "name": "Amulek"
+    },
+    {
+      "name": "Zeezrom"
+    },
+    {
+      "name": "Ammon"
+    },
+    {
+      "name": "King Lamoni"
+    },
+    {
+      "name": "Korihor"
+    },
+    {
+      "name": "Captain Moroni"
+    },
+    {
+      "name": "Helaman"
+    }
+  ],
+  "places": [
+    {
+      "name": "Zarahemla"
+    },
+    {
+      "name": "Ammonihah"
+    },
+    {
+      "name": "Jershon"
+    },
+    {
+      "name": "The land of Nephi"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "book-of-mormon",
+        "book": "3-nephi"
+      },
+      "why": "The account of Christ's visit that the story leads toward."
+    },
+    {
+      "link": {
+        "work": "book-of-mormon",
+        "book": "1-nephi"
+      },
+      "why": "The beginning of the whole record."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Alma itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "book-of-mormon",
+        "book": "alma"
+      }
+    },
+    {
+      "title": "Book of Alma, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Alma"
+    },
+    {
+      "title": "Book of Mormon, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Mormon"
+    },
+    {
+      "title": "Origin of the Book of Mormon, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Origin_of_the_Book_of_Mormon"
+    },
+    {
+      "title": "Historicity of the Book of Mormon, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Historicity_of_the_Book_of_Mormon"
+    },
+    {
+      "title": "Title page of the Book of Mormon (1920 edition)",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "book-of-mormon",
+        "book": "title-page"
+      }
+    }
+  ]
+}

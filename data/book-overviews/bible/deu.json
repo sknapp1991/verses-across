@@ -1,0 +1,148 @@
+{
+  "work": "bible",
+  "book": "deu",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Deuteronomy presents Moses speaking to Israel on the plains of Moab before they cross into the land without him. It retells the journey, restates the law and urges wholehearted love of God, ending with the death of Moses.",
+  "tradition": "It is the fifth book of the Torah, called in Hebrew Devarim, Words. Jewish and Christian tradition ascribe it to Moses. The Shema, \"Hear, O Israel\", is central to Jewish daily prayer. In the Gospels, Jesus quotes this book when asked about the greatest commandment.",
+  "historians": "Most modern scholars date the book between the 7th and 5th centuries BCE rather than to the time of Moses. It grew in stages from a core of laws, and it is closely linked with the history that runs from Joshua to Kings, to which it serves as an introduction.",
+  "start": {
+    "ref": "6",
+    "why": "The heart of the book's teaching on loving God and passing it on."
+  },
+  "quotes": [
+    {
+      "text": "Hear, O Israel",
+      "work": "bible",
+      "book": "deu",
+      "chapter": 6,
+      "verse": "4"
+    }
+  ],
+  "outline": [
+    {
+      "range": "1-4",
+      "title": "Looking back over the wilderness"
+    },
+    {
+      "range": "5-11",
+      "title": "The commandments and the call to love God"
+    },
+    {
+      "range": "12-26",
+      "title": "The laws"
+    },
+    {
+      "range": "27-30",
+      "title": "Blessings, curses and the choice"
+    },
+    {
+      "range": "31-34",
+      "title": "Songs, blessings and the death of Moses"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "5:6-21",
+      "why": "The Ten Commandments again."
+    },
+    {
+      "ref": "6:4-9",
+      "why": "The Shema and the command to teach it."
+    },
+    {
+      "ref": "8:2-3",
+      "why": "People do not live by bread alone."
+    },
+    {
+      "ref": "10:17-19",
+      "why": "God cares for the orphan, the widow and the stranger."
+    },
+    {
+      "ref": "18:15-19",
+      "why": "A prophet like Moses is promised."
+    },
+    {
+      "ref": "30:15-20",
+      "why": "Life and death set before the people."
+    },
+    {
+      "ref": "34:1-8",
+      "why": "Moses sees the land and dies."
+    }
+  ],
+  "themes": [
+    "Love and loyalty to God",
+    "Covenant and choice",
+    "Remembering",
+    "Care for the vulnerable",
+    "One place of worship"
+  ],
+  "people": [
+    {
+      "name": "Moses"
+    },
+    {
+      "name": "Joshua"
+    }
+  ],
+  "places": [
+    {
+      "name": "Moab"
+    },
+    {
+      "name": "Mount Horeb"
+    },
+    {
+      "name": "Mount Nebo"
+    },
+    {
+      "name": "Jordan River"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "jos"
+      },
+      "why": "The story continues under Joshua."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "exo",
+        "chapter": 20
+      },
+      "why": "The first giving of the commandments."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "mrk",
+        "chapter": 12
+      },
+      "why": "Jesus quotes the Shema."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Deuteronomy itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "deu"
+      }
+    },
+    {
+      "title": "Book of Deuteronomy, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Deuteronomy"
+    }
+  ]
+}

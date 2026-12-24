@@ -1,0 +1,116 @@
+{
+  "work": "bible",
+  "book": "tit",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Titus is a short letter in Paul's name to a fellow worker left in charge of the churches on Crete. It describes the character needed in elders and overseers and the conduct expected of different groups in the church.",
+  "tradition": "Christian tradition receives it as a letter of the apostle Paul to Titus, a Gentile companion mentioned in his other letters. It belongs with the two letters to Timothy among the Pastoral Letters.",
+  "historians": "Most modern scholars think the Pastoral Letters (First and Second Timothy and Titus) were written after Paul's death by a later follower in his name, citing vocabulary, style and church order unlike the undisputed letters. Some still hold that Paul wrote them, perhaps with a secretary. Dates for the group run from the late 1st century to the mid 2nd century.",
+  "start": {
+    "ref": "2",
+    "why": "It joins everyday conduct to the hope that the letter rests it on."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "Appointing elders and answering opponents"
+    },
+    {
+      "range": "2",
+      "title": "Teaching for each group"
+    },
+    {
+      "range": "3",
+      "title": "Doing good, and farewell"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:5-9",
+      "why": "What an elder should be."
+    },
+    {
+      "ref": "2:11-14",
+      "why": "The grace of God that teaches people how to live."
+    },
+    {
+      "ref": "3:3-7",
+      "why": "Saved by mercy and renewed by the Spirit."
+    },
+    {
+      "ref": "3:14",
+      "why": "Learning to do good works."
+    }
+  ],
+  "themes": [
+    "Leadership and character",
+    "Good works",
+    "Grace",
+    "Sound teaching"
+  ],
+  "people": [
+    {
+      "name": "Paul"
+    },
+    {
+      "name": "Titus"
+    },
+    {
+      "name": "Zenas"
+    },
+    {
+      "name": "Apollos"
+    }
+  ],
+  "places": [
+    {
+      "name": "Crete"
+    },
+    {
+      "name": "Nicopolis"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "1ti"
+      },
+      "why": "A longer letter with similar counsel."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "gal",
+        "chapter": 2
+      },
+      "why": "Titus in Paul's own story."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Letter to Titus itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "tit"
+      }
+    },
+    {
+      "title": "Epistle to Titus, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Epistle_to_Titus"
+    },
+    {
+      "title": "Pastoral epistles, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Pastoral_epistles"
+    }
+  ]
+}

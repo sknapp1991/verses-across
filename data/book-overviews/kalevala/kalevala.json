@@ -1,0 +1,143 @@
+{
+  "work": "kalevala",
+  "book": "kalevala",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Kalevala is the epic of Finland and Karelia, in fifty songs. It tells of the sage and singer Vainamoinen, the smith Ilmarinen and others, their rivalry with the northland of Pohjola, and the forging of the Sampo, a source of wealth.",
+  "tradition": "Its songs come from a living tradition of rune singers in Finnish, Karelian and Ingrian lands, who passed them down from one to another. Finns have long honored it as their national epic.",
+  "historians": "Elias Lonnrot, a physician and scholar, compiled it from songs gathered on field trips, shaping them into one story. A first version appeared in 1835 and the fuller one in 1849. It played a large part in the growth of Finnish national identity.",
+  "start": {
+    "ref": "1",
+    "why": "The first song tells how the world was made and how Vainamoinen was born."
+  },
+  "outline": [
+    {
+      "range": "1-10",
+      "title": "Vainamoinen and the Sampo's forging"
+    },
+    {
+      "range": "11-30",
+      "title": "Lemminkainen and the wedding in Pohjola"
+    },
+    {
+      "range": "31-36",
+      "title": "The tragedy of Kullervo"
+    },
+    {
+      "range": "37-49",
+      "title": "The struggle for the Sampo and the lights of heaven"
+    },
+    {
+      "range": "50",
+      "title": "Marjatta and the departure of Vainamoinen"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:22-24",
+      "why": "The world is formed from a bird's broken eggs."
+    },
+    {
+      "ref": "10",
+      "why": "The smith forges the Sampo."
+    },
+    {
+      "ref": "36",
+      "why": "The end of Kullervo."
+    },
+    {
+      "ref": "41:1-3",
+      "why": "Vainamoinen plays the harp."
+    },
+    {
+      "ref": "44:8-10",
+      "why": "A weeping birch offers itself for a new harp."
+    },
+    {
+      "ref": "50:12-13",
+      "why": "Marjatta and the berry."
+    }
+  ],
+  "themes": [
+    "Song and magic words",
+    "Creation",
+    "Craft",
+    "Loss and fate",
+    "Old and new"
+  ],
+  "people": [
+    {
+      "name": "Vainamoinen"
+    },
+    {
+      "name": "Ilmarinen"
+    },
+    {
+      "name": "Lemminkainen"
+    },
+    {
+      "name": "Louhi"
+    },
+    {
+      "name": "Aino"
+    },
+    {
+      "name": "Kullervo"
+    },
+    {
+      "name": "Marjatta"
+    }
+  ],
+  "places": [
+    {
+      "name": "Kalevala"
+    },
+    {
+      "name": "Pohjola"
+    },
+    {
+      "name": "Tuonela"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "edda",
+        "book": "poetic-edda"
+      },
+      "why": "Old Norse poems from a neighbouring northern world."
+    },
+    {
+      "link": {
+        "work": "odyssey",
+        "book": "odyssey"
+      },
+      "why": "Another epic of voyages and clever heroes."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Kalevala itself, in W. F. Kirby's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "kalevala",
+        "book": "kalevala"
+      }
+    },
+    {
+      "title": "Kalevala, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Kalevala"
+    },
+    {
+      "title": "Keith Bosley, The Kalevala (Oxford World's Classics)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

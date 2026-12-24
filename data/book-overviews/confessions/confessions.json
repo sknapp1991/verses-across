@@ -1,0 +1,134 @@
+{
+  "work": "confessions",
+  "book": "confessions",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Confessions is Augustine of Hippo's account of his life and conversion, written as one long prayer to God. After telling his story he turns to memory, time and the opening of Genesis.",
+  "tradition": "Christian tradition honors Augustine as a saint and teacher of the church, and reads the book as both a confession of sin and a song of praise for God's mercy. Its best known line, near the start, says that our heart is restless until it rests in God.",
+  "historians": "Augustine wrote it in Latin, in thirteen books, between about 397 and 400, soon after he became a bishop. It was composed to be read aloud. Readers have often asked how far its shaping of memories also answers critics of his quick rise in the church.",
+  "start": {
+    "ref": "8",
+    "why": "The book of his conversion in the garden is the turning point of the story."
+  },
+  "outline": [
+    {
+      "range": "1-4",
+      "title": "Childhood, youth and early search"
+    },
+    {
+      "range": "5-7",
+      "title": "Rome, Milan and new ideas"
+    },
+    {
+      "range": "8-9",
+      "title": "Conversion, baptism and his mother's death"
+    },
+    {
+      "range": "10",
+      "title": "Memory and the present self"
+    },
+    {
+      "range": "11-13",
+      "title": "Time and creation"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1",
+      "why": "The restless heart."
+    },
+    {
+      "ref": "2:9",
+      "why": "The theft of pears."
+    },
+    {
+      "ref": "8:30",
+      "why": "A child's voice says to take up and read."
+    },
+    {
+      "ref": "9:23",
+      "why": "With his mother at a window in Ostia."
+    },
+    {
+      "ref": "10:38",
+      "why": "His cry that he came to love God too late."
+    },
+    {
+      "ref": "11:17",
+      "why": "What, then, is time?"
+    }
+  ],
+  "themes": [
+    "Sin and grace",
+    "Restlessness and rest",
+    "Memory",
+    "Time",
+    "Praise"
+  ],
+  "people": [
+    {
+      "name": "Augustine"
+    },
+    {
+      "name": "Monica, his mother"
+    }
+  ],
+  "places": [
+    {
+      "name": "Thagaste"
+    },
+    {
+      "name": "Carthage"
+    },
+    {
+      "name": "Rome"
+    },
+    {
+      "name": "Milan"
+    },
+    {
+      "name": "Ostia"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "rom"
+      },
+      "why": "The letter Augustine opened in the garden."
+    },
+    {
+      "link": {
+        "work": "tanakh",
+        "book": "psa"
+      },
+      "why": "The songs whose language fills his prayer."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Confessions itself, in E. B. Pusey's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "confessions",
+        "book": "confessions"
+      }
+    },
+    {
+      "title": "Confessions (Augustine), Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Confessions_(Augustine)"
+    },
+    {
+      "title": "Peter Brown, Augustine of Hippo: A Biography (University of California Press)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "work": "bible",
+  "book": "php",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Philippians is a warm letter from Paul, written from prison to the church at Philippi in Macedonia. It thanks them for their support, urges them to be of one mind and returns again and again to joy.",
+  "tradition": "Christian tradition receives it as a letter of the apostle Paul, sent with Timothy, to a church Paul founded and stayed close to. Its passage on the humbling and raising up of Christ is often read as an early hymn.",
+  "historians": "There is general agreement that the material comes from Paul. Many scholars think it joins parts of more than one letter, because tone and subject shift sharply. Where Paul was held is debated: Rome around 62 CE is often favoured, with Ephesus or Caesarea as earlier possibilities.",
+  "start": {
+    "ref": "2",
+    "why": "The call to humility and the hymn about Christ sit at the centre of the letter."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "Thanksgiving and news from prison"
+    },
+    {
+      "range": "2",
+      "title": "Humility, and news of Timothy and Epaphroditus"
+    },
+    {
+      "range": "3",
+      "title": "Pressing on toward the goal"
+    },
+    {
+      "range": "4",
+      "title": "Peace, thanks and farewell"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:21",
+      "why": "To live is Christ."
+    },
+    {
+      "ref": "2:5-11",
+      "why": "The hymn of Christ's humbling and exaltation."
+    },
+    {
+      "ref": "3:12-14",
+      "why": "Pressing on toward the prize."
+    },
+    {
+      "ref": "4:4-9",
+      "why": "Rejoicing, prayer and what to dwell on."
+    },
+    {
+      "ref": "4:11-13",
+      "why": "Contentment in every state."
+    }
+  ],
+  "themes": [
+    "Joy",
+    "Humility",
+    "Partnership",
+    "Contentment"
+  ],
+  "people": [
+    {
+      "name": "Paul"
+    },
+    {
+      "name": "Timothy"
+    },
+    {
+      "name": "Epaphroditus"
+    },
+    {
+      "name": "Euodia and Syntyche"
+    }
+  ],
+  "places": [
+    {
+      "name": "Philippi"
+    },
+    {
+      "name": "Macedonia"
+    },
+    {
+      "name": "Rome"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "act",
+        "chapter": 16
+      },
+      "why": "How the church at Philippi began."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "phm"
+      },
+      "why": "Another short letter from prison."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Letter to the Philippians itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "php"
+      }
+    },
+    {
+      "title": "Epistle to the Philippians, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Epistle_to_the_Philippians"
+    }
+  ]
+}

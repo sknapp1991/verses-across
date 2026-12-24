@@ -1,0 +1,112 @@
+{
+  "work": "upanishads",
+  "book": "mundaka",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Mundaka Upanishad is a teaching in verse given by the sage Angiras to a householder, Saunaka. It sets a higher knowledge, by which the imperishable Brahman is known, above the lower knowledge of ritual and learning.",
+  "tradition": "Hindu tradition holds it as shruti, revealed scripture, belonging to the Atharvaveda. Its own opening traces the knowledge of Brahman from Brahma through a line of teachers to Angiras. It is one of the principal Upanishads.",
+  "historians": "The author is not known. It is a verse Upanishad of 64 verses in three parts of two sections each. Its verses are used for teaching and meditation rather than in ritual, and its exact date is not settled.",
+  "start": {
+    "ref": "1:1-6",
+    "why": "The question at the start frames everything: what, once known, makes all else known."
+  },
+  "outline": [
+    {
+      "range": "1-2",
+      "title": "The two kinds of knowledge"
+    },
+    {
+      "range": "3-4",
+      "title": "Brahman and the aim of meditation"
+    },
+    {
+      "range": "5-6",
+      "title": "The Self attained and the knower set free"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:3-4",
+      "why": "Saunaka's question and the two knowledges."
+    },
+    {
+      "ref": "2:7",
+      "why": "The frail boats of ritual."
+    },
+    {
+      "ref": "4:3-4",
+      "why": "The bow, the arrow and the target."
+    },
+    {
+      "ref": "5:1-2",
+      "why": "Two birds on one tree."
+    },
+    {
+      "ref": "6:8",
+      "why": "Like rivers losing name and form in the sea."
+    }
+  ],
+  "themes": [
+    "Higher and lower knowledge",
+    "Brahman the imperishable",
+    "Om and meditation",
+    "Freedom from grief"
+  ],
+  "people": [
+    {
+      "name": "Angiras"
+    },
+    {
+      "name": "Saunaka"
+    },
+    {
+      "name": "Atharvan"
+    },
+    {
+      "name": "Brahma"
+    }
+  ],
+  "places": [],
+  "readNext": [
+    {
+      "link": {
+        "work": "upanishads",
+        "book": "katha"
+      },
+      "why": "A story that leads to a similar teaching on the Self."
+    },
+    {
+      "link": {
+        "work": "upanishads",
+        "book": "chandogya",
+        "chapter": 98
+      },
+      "why": "A father and son talk on the one thing that explains all."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Mundaka Upanishad itself, in F. Max Muller's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "upanishads",
+        "book": "mundaka"
+      }
+    },
+    {
+      "title": "Mundaka Upanishad, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Mundaka_Upanishad"
+    },
+    {
+      "title": "Patrick Olivelle, The Early Upanisads (Oxford University Press, 1998)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

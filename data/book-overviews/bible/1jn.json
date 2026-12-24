@@ -1,0 +1,110 @@
+{
+  "work": "bible",
+  "book": "1jn",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "First John is a reflective letter about knowing God through light, truth and love. It assures its readers of life in Christ and gives tests for telling sound teaching from unsound.",
+  "tradition": "Christian tradition attributes it to John the apostle, writing at Ephesus in old age, and links it closely with the Gospel of John. It is much loved for saying that God is love.",
+  "historians": "The letter names no author. Most scholars think the three letters of John come from the same hand, but there is no agreement that it is the hand that wrote the gospel. It was probably written around 95 to 110 CE, perhaps at Ephesus, amid a dispute over whether Jesus had truly come in the flesh.",
+  "start": {
+    "ref": "4",
+    "why": "The clearest statement of the link between God's love and love for others."
+  },
+  "quotes": [
+    {
+      "text": "God is love",
+      "work": "bible",
+      "book": "1jn",
+      "chapter": 4,
+      "verse": "8"
+    }
+  ],
+  "outline": [
+    {
+      "range": "1-2",
+      "title": "Walking in the light"
+    },
+    {
+      "range": "3-4",
+      "title": "Children of God who love one another"
+    },
+    {
+      "range": "5",
+      "title": "Faith, assurance and life"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:5-10",
+      "why": "God is light; confession and forgiveness."
+    },
+    {
+      "ref": "3:16-18",
+      "why": "Love in deed and in truth."
+    },
+    {
+      "ref": "4:1-3",
+      "why": "Testing the spirits."
+    },
+    {
+      "ref": "4:7-12",
+      "why": "God is love."
+    },
+    {
+      "ref": "5:11-13",
+      "why": "That you may know you have life."
+    }
+  ],
+  "themes": [
+    "Light",
+    "Love",
+    "Truth",
+    "Assurance"
+  ],
+  "people": [
+    {
+      "name": "Jesus Christ"
+    }
+  ],
+  "places": [
+    {
+      "name": "Ephesus"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "jhn"
+      },
+      "why": "The gospel that shares its language."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "2jn"
+      },
+      "why": "A very short letter on truth and love."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The First Letter of John itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "1jn"
+      }
+    },
+    {
+      "title": "First Epistle of John, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/First_Epistle_of_John"
+    }
+  ]
+}

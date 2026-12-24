@@ -1,7 +1,6 @@
 {
   "work": "bible",
   "book": "jhn",
-  "published": false,
   "authoring": {
     "by": "ai",
     "checkedBy": null,
@@ -9,7 +8,17 @@
   },
   "summary": "John is the fourth of the New Testament's gospels: an account of Jesus from his first followers by the Jordan to his death and resurrection in Jerusalem. Much of its order and material differs from Matthew, Mark and Luke, with long speeches by Jesus and a set of miracles it calls signs. It says plainly why it was written: so that readers may believe and have life (20:31).",
   "tradition": "Christian tradition names the author as John, son of Zebedee, one of the twelve, and identifies him with \"the disciple whom Jesus loved\" (13:23, 21:20-24). The early church writer Irenaeus says John published this gospel while living at Ephesus. Older commentators such as Albert Barnes gave the common opinion of his day as late in John's long life, about 97 or 98 CE, while noting that learned men differed on the date.",
-  "historians": "The book names no author, only the beloved disciple as its witness (21:24). Who that disciple was is debated: the early tradition says John son of Zebedee, while other scholars have suggested Lazarus, Thomas or Mary Magdalene. Many scholars link the gospel with a network of churches in Asia Minor, the \"Johannine community\", in the last decades of the 1st century CE, with some material that may go back to earlier Christians in Judea.",
+  "historians": "The book names no author, only the beloved disciple as its witness (21:24). Who that disciple was is debated: the early tradition says John son of Zebedee, while other scholars have suggested Lazarus, Thomas or Mary Magdalene. Many scholars link the gospel with a network of churches in Asia Minor, the so-called Johannine community, in the last decades of the 1st century CE, with some material that may go back to earlier Christians in Judea.",
+  "start": {
+    "ref": "1",
+    "why": "Begin at the beginning: the prologue sets out the themes the rest of the book returns to."
+  },
+  "quotes": [
+    {"text": "the disciple whom Jesus loved", "work": "bible", "book": "jhn", "chapter": 21, "verse": "20"},
+    {"text": "I am the resurrection, and the life", "work": "bible", "book": "jhn", "chapter": 11, "verse": "25"},
+    {"text": "I am the way, the truth, and the life", "work": "bible", "book": "jhn", "chapter": 14, "verse": "6"},
+    {"text": "In the beginning", "work": "bible", "book": "jhn", "chapter": 1, "verse": "1"}
+  ],
   "outline": [
     {
       "range": "1:1-18",
@@ -70,7 +79,7 @@
     "Light and darkness",
     "Believing and life",
     "Signs that point beyond themselves",
-    "The \"I am\" sayings",
+    "The I am sayings",
     "Love among the disciples",
     "Truth and witness"
   ],

@@ -1,0 +1,120 @@
+{
+  "work": "bible",
+  "book": "mic",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Micah is a prophet from a small town in Judah who condemns corrupt leaders and those who seize the fields of others. His book swings between warnings and hopes, including peace among nations and a ruler from Bethlehem.",
+  "tradition": "One of the twelve shorter prophets, it presents the word that came to Micah of Moresheth in the 8th century BCE. Its summary of what God requires is often quoted in Jewish and Christian teaching, and Matthew's Gospel applies the Bethlehem saying to Jesus.",
+  "historians": "Scholars agree that the book had a long history, reaching its final stage in the Persian period or later. Some, though not all, hold that only chapters 1-3 contain material from the prophet himself, with later writers reworking and extending it around the fall of Jerusalem and after the return.",
+  "start": {
+    "ref": "6",
+    "why": "God's case against the people leads to a famous answer."
+  },
+  "outline": [
+    {
+      "range": "1-2",
+      "title": "Judgment and a promise"
+    },
+    {
+      "range": "3-5",
+      "title": "Failed leaders and a future ruler"
+    },
+    {
+      "range": "6-7",
+      "title": "God's case and closing hope"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "3:9-12",
+      "why": "Leaders rebuked and Jerusalem's ruin foretold."
+    },
+    {
+      "ref": "4:1-4",
+      "why": "Each under their own vine."
+    },
+    {
+      "ref": "5:2",
+      "why": "A ruler from Bethlehem."
+    },
+    {
+      "ref": "6:6-8",
+      "why": "Do justly, love mercy, walk humbly."
+    },
+    {
+      "ref": "7:18-20",
+      "why": "A God who pardons."
+    }
+  ],
+  "themes": [
+    "Justice",
+    "Corrupt leadership",
+    "Peace",
+    "Humility",
+    "Forgiveness"
+  ],
+  "people": [
+    {
+      "name": "Micah"
+    }
+  ],
+  "places": [
+    {
+      "name": "Moresheth"
+    },
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Samaria"
+    },
+    {
+      "name": "Bethlehem"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "isa"
+      },
+      "why": "Shares the vision of peace."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "jer",
+        "chapter": 26
+      },
+      "why": "Micah's warning is remembered."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "mat",
+        "chapter": 2
+      },
+      "why": "The Bethlehem saying applied to Jesus."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Micah itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "mic"
+      }
+    },
+    {
+      "title": "Book of Micah, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Micah"
+    }
+  ]
+}

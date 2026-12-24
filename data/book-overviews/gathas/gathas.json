@@ -1,0 +1,126 @@
+{
+  "work": "gathas",
+  "book": "gathas",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Gathas are seventeen hymns at the heart of the Avesta, the scripture of the Zoroastrians. They speak to Ahura Mazda, ask questions of him, and call each person to choose good thought, word and deed.",
+  "tradition": "Zoroastrian tradition holds them to be the words of the prophet Zarathushtra himself. They are part of the Yasna, the act of worship in which they are recited, and are held in special reverence.",
+  "historians": "They are composed in Old Avestan, among the oldest Indo-European compositions known. Nothing in them ties Zarathushtra to a dated event. Many scholars now place them close to 1000 BCE, and some allow as early as 1500 BCE; an older dating put him in the 6th century BCE. Mills's numbering here follows the Yasna chapters.",
+  "start": {
+    "ref": "3",
+    "why": "Yasna 30 sets out the two spirits and the choice each person must make, the best known teaching."
+  },
+  "outline": [
+    {
+      "range": "1-7",
+      "title": "The first Gatha (Yasna 28-34)"
+    },
+    {
+      "range": "8-11",
+      "title": "The second (Yasna 43-46)"
+    },
+    {
+      "range": "12-15",
+      "title": "The third (Yasna 47-50)"
+    },
+    {
+      "range": "16",
+      "title": "The fourth (Yasna 51)"
+    },
+    {
+      "range": "17",
+      "title": "The fifth (Yasna 53)"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:2",
+      "why": "A prayer with hands stretched out for the gifts of the spirit."
+    },
+    {
+      "ref": "2:1",
+      "why": "The soul of the cattle cries out under violence."
+    },
+    {
+      "ref": "3:2-4",
+      "why": "Hear, look and choose between the two spirits."
+    },
+    {
+      "ref": "9:3-4",
+      "why": "Questions on who set sun, stars, earth and waters in place."
+    },
+    {
+      "ref": "17:3",
+      "why": "The marriage of Zarathushtra's daughter Pouruchista."
+    }
+  ],
+  "themes": [
+    "Ahura Mazda",
+    "Asha, truth and right order",
+    "Choice between good and evil",
+    "Good thought, word and deed",
+    "The final reckoning"
+  ],
+  "people": [
+    {
+      "name": "Zarathushtra"
+    },
+    {
+      "name": "Ahura Mazda"
+    },
+    {
+      "name": "Vishtaspa"
+    },
+    {
+      "name": "Frashaoshtra"
+    },
+    {
+      "name": "Jamaspa"
+    },
+    {
+      "name": "Pouruchista"
+    }
+  ],
+  "places": [],
+  "readNext": [
+    {
+      "link": {
+        "work": "yasna",
+        "book": "yasna"
+      },
+      "why": "The rest of the Yasna, the liturgy in which the Gathas are recited."
+    },
+    {
+      "link": {
+        "work": "tanakh",
+        "book": "psa"
+      },
+      "why": "Another ancient book of hymns and prayers."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Gathas themselves, in Lawrence Mills's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "gathas",
+        "book": "gathas"
+      }
+    },
+    {
+      "title": "Gathas, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Gathas"
+    },
+    {
+      "title": "Helmut Humbach, The Gathas of Zarathushtra (Carl Winter, 1991)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

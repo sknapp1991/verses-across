@@ -1,0 +1,136 @@
+{
+  "work": "bible",
+  "book": "1co",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "First Corinthians is a letter from Paul to a divided and questioning church in the Greek city of Corinth. It takes up quarrels, sexual conduct, marriage, food offered to idols, worship, spiritual gifts and the resurrection.",
+  "tradition": "Christian tradition receives it as a letter of the apostle Paul, sent with greetings from Sosthenes (1:1) to a church Paul had founded. It is read for its teaching on the church as one body and for its chapter on love.",
+  "historians": "There is broad agreement that Paul wrote it, although a few passages have been questioned as later additions. It was probably written from Ephesus around 53 to 57 CE. It was not Paul's first letter to Corinth, since it mentions an earlier one (5:9).",
+  "start": {
+    "ref": "13",
+    "why": "The short chapter on love, one of the best known passages Paul wrote."
+  },
+  "outline": [
+    {
+      "range": "1-4",
+      "title": "Divisions and true wisdom"
+    },
+    {
+      "range": "5-7",
+      "title": "Conduct, lawsuits and marriage"
+    },
+    {
+      "range": "8-11",
+      "title": "Food, freedom and the Lord's supper"
+    },
+    {
+      "range": "12-14",
+      "title": "Spiritual gifts and worship"
+    },
+    {
+      "range": "15-16",
+      "title": "Resurrection and closing"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:18-25",
+      "why": "The cross as the wisdom of God."
+    },
+    {
+      "ref": "6:19-20",
+      "why": "The body as a temple of the Spirit."
+    },
+    {
+      "ref": "11:23-26",
+      "why": "The tradition of the Lord's supper."
+    },
+    {
+      "ref": "12:12-27",
+      "why": "One body with many members."
+    },
+    {
+      "ref": "13:1-13",
+      "why": "Love above every gift."
+    },
+    {
+      "ref": "15:3-8",
+      "why": "The list of those who saw the risen Christ."
+    }
+  ],
+  "themes": [
+    "Unity",
+    "Wisdom and the cross",
+    "Freedom and care for others",
+    "Spiritual gifts",
+    "Resurrection"
+  ],
+  "people": [
+    {
+      "name": "Paul"
+    },
+    {
+      "name": "Sosthenes"
+    },
+    {
+      "name": "Apollos"
+    },
+    {
+      "name": "Cephas"
+    },
+    {
+      "name": "Chloe"
+    },
+    {
+      "name": "Timothy"
+    }
+  ],
+  "places": [
+    {
+      "name": "Corinth"
+    },
+    {
+      "name": "Ephesus"
+    },
+    {
+      "name": "Macedonia"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "2co"
+      },
+      "why": "The continuing and more personal correspondence."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "act",
+        "chapter": 18
+      },
+      "why": "How Paul first came to Corinth."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The First Letter to the Corinthians itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "1co"
+      }
+    },
+    {
+      "title": "First Epistle to the Corinthians, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/First_Epistle_to_the_Corinthians"
+    }
+  ]
+}

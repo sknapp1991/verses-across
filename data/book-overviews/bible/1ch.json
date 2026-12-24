@@ -1,0 +1,138 @@
+{
+  "work": "bible",
+  "book": "1ch",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "1 Chronicles retells Israel's story from Adam to the end of David's reign. It opens with nine chapters of family lists and then presents David above all as the one who prepared for the Temple and its worship.",
+  "tradition": "Chronicles is one book in Hebrew, Divrei HaYamim, and closes the Ketuvim, the Writings. Jewish and Christian tradition long credited it to Ezra, with the Talmud saying that Nehemiah finished it. Christian Bibles place it after Kings.",
+  "historians": "Most scholars see the work of a writer in Jerusalem, often thought to be a Levite, sometime between about 400 and 250 BCE, drawing heavily on earlier biblical books. He is often simply called the Chronicler. Some scholars still support a link with Ezra, though the question of how Chronicles relates to Ezra and Nehemiah is debated.",
+  "start": {
+    "ref": "11",
+    "why": "The narrative about David begins in earnest here, after the long lists."
+  },
+  "outline": [
+    {
+      "range": "1-9",
+      "title": "Genealogies from Adam onward"
+    },
+    {
+      "range": "10",
+      "title": "The death of Saul"
+    },
+    {
+      "range": "11-21",
+      "title": "David's reign"
+    },
+    {
+      "range": "22-29",
+      "title": "Preparing for the Temple"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "4:9-10",
+      "why": "The prayer of Jabez."
+    },
+    {
+      "ref": "13:9-11",
+      "why": "Uzza and the ark."
+    },
+    {
+      "ref": "16:8-36",
+      "why": "A psalm of thanks as the ark arrives."
+    },
+    {
+      "ref": "17:7-14",
+      "why": "The promise to David's house."
+    },
+    {
+      "ref": "28:9-10",
+      "why": "David charges Solomon."
+    },
+    {
+      "ref": "29:10-19",
+      "why": "David's prayer: all things come from God."
+    }
+  ],
+  "themes": [
+    "Worship and the Temple",
+    "The line of David",
+    "Belonging and ancestry",
+    "Generous giving",
+    "Seeking God"
+  ],
+  "people": [
+    {
+      "name": "David"
+    },
+    {
+      "name": "Saul"
+    },
+    {
+      "name": "Joab"
+    },
+    {
+      "name": "Nathan"
+    },
+    {
+      "name": "Solomon"
+    },
+    {
+      "name": "The Levites"
+    }
+  ],
+  "places": [
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Hebron"
+    },
+    {
+      "name": "Gibeon"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "2ch"
+      },
+      "why": "The story of Solomon and Judah's kings."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "2sa"
+      },
+      "why": "The earlier account of David."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "ezr"
+      },
+      "why": "The return that follows the exile."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The First Book of Chronicles itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "1ch"
+      }
+    },
+    {
+      "title": "Books of Chronicles, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Books_of_Chronicles"
+    }
+  ]
+}

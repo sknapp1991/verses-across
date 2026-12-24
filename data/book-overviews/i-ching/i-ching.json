@@ -1,0 +1,105 @@
+{
+  "work": "i-ching",
+  "book": "i-ching",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The I Ching, or Book of Changes, is an ancient Chinese book of divination built on 64 six-line figures called hexagrams. Each has a short judgment and remarks on its lines, and later readers found in them a philosophy of change and conduct.",
+  "tradition": "Chinese tradition links the eight trigrams with the ancient sage Fuxi, who observed the patterns of the world, and the text on the hexagrams with King Wen and the Duke of Zhou. It became one of the Five Classics of Confucian learning.",
+  "historians": "It began as a divination manual in the Western Zhou period (about 1000-750 BCE). Between about 500 and 200 BCE it grew into a work of cosmology through commentaries called the Ten Wings, which are much later than the core text and come from a different society. It was made a classic in the 2nd century BCE.",
+  "start": {
+    "ref": "1-2",
+    "why": "The first two hexagrams, all solid and all broken lines, set the pattern for the rest."
+  },
+  "outline": [
+    {
+      "range": "1-30",
+      "title": "The first part, from Khien to Li"
+    },
+    {
+      "range": "31-64",
+      "title": "The second part, from Hsien to Wei Zi"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-7",
+      "why": "The creative: the dragon from hiding to going too far."
+    },
+    {
+      "ref": "2:2",
+      "why": "Hoarfrost underfoot warns of ice to come."
+    },
+    {
+      "ref": "15:1",
+      "why": "Humility brings a good end."
+    },
+    {
+      "ref": "24:1",
+      "why": "Return: things come round again."
+    },
+    {
+      "ref": "64:1",
+      "why": "The book ends on what is not yet complete."
+    }
+  ],
+  "themes": [
+    "Change",
+    "Yin and yang",
+    "Right timing",
+    "Humility and firmness",
+    "Divination"
+  ],
+  "people": [
+    {
+      "name": "Fuxi"
+    },
+    {
+      "name": "King Wen"
+    },
+    {
+      "name": "The Duke of Zhou"
+    }
+  ],
+  "places": [],
+  "readNext": [
+    {
+      "link": {
+        "work": "tao-te-ching",
+        "book": "ttc"
+      },
+      "why": "Another Chinese classic on balance and change."
+    },
+    {
+      "link": {
+        "work": "mean",
+        "book": "mean"
+      },
+      "why": "A Confucian text on keeping to the center."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The I Ching itself, in James Legge's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "i-ching",
+        "book": "i-ching"
+      }
+    },
+    {
+      "title": "I Ching, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/I_Ching"
+    },
+    {
+      "title": "Richard Wilhelm and Cary F. Baynes, The I Ching or Book of Changes (Princeton University Press)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

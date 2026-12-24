@@ -1,0 +1,109 @@
+{
+  "work": "bible",
+  "book": "2pe",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Second Peter is a short letter that calls readers to grow in faith and goodness and to beware of misleading teachers. It answers those who scoffed that the promised coming of the Lord had not happened.",
+  "tradition": "The letter presents itself as written by Simon Peter near the end of his life, recalling that he saw Jesus transfigured on the mountain (1:16-18). Christian tradition has received it as Peter's, though its acceptance came more slowly than some other books.",
+  "historians": "Most critical scholars think it was written in Peter's name by a later follower. Estimates of its date range widely, from about 60 to 150 CE, and many put it late in the 1st century or in the 2nd. Its second chapter is closely related to the Letter of Jude. The traditional view that Peter wrote it still has defenders.",
+  "start": {
+    "ref": "3",
+    "why": "The chapter on patience and the promised new heavens is the heart of the letter."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "Growing in virtue and the witness to Christ"
+    },
+    {
+      "range": "2",
+      "title": "Warnings about false teachers"
+    },
+    {
+      "range": "3",
+      "title": "The promise of the Lord's coming"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:5-8",
+      "why": "A chain of virtues to add to faith."
+    },
+    {
+      "ref": "1:16-18",
+      "why": "Memory of the holy mountain."
+    },
+    {
+      "ref": "3:8-10",
+      "why": "A thousand years as one day."
+    },
+    {
+      "ref": "3:13",
+      "why": "New heavens and a new earth."
+    }
+  ],
+  "themes": [
+    "Growth in virtue",
+    "Truthful teaching",
+    "Patience",
+    "The coming day"
+  ],
+  "people": [
+    {
+      "name": "Peter"
+    },
+    {
+      "name": "Noah"
+    },
+    {
+      "name": "Lot"
+    },
+    {
+      "name": "Balaam"
+    },
+    {
+      "name": "Paul"
+    }
+  ],
+  "places": [
+    {
+      "name": "The holy mountain"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "jud"
+      },
+      "why": "A letter that shares much of the second chapter."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "1pe"
+      },
+      "why": "The other letter in Peter's name."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Second Letter of Peter itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "2pe"
+      }
+    },
+    {
+      "title": "Second Epistle of Peter, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Second_Epistle_of_Peter"
+    }
+  ]
+}

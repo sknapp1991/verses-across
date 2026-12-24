@@ -1,0 +1,112 @@
+{
+  "work": "yoga-sutras",
+  "book": "ys",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Yoga Sutras of Patanjali is a collection of very short Sanskrit sayings on the practice of yoga. Its four books treat concentration, the means of practice, the powers that follow, and final liberation.",
+  "tradition": "Tradition names the sage Patanjali as the author. The work is a foundation of the Yoga school of Hindu philosophy. A long-standing commentary, the Yogabhashya, is traditionally ascribed to the sage Vyasa, and the sayings are usually read with it.",
+  "historians": "Scholars describe it as a compilation from earlier sources, drawing on Samkhya, Buddhism and older ascetic traditions. Proposed dates vary widely; many place it in the early centuries CE, and Philipp Maas dates it with its commentary to about 325 to 425 CE. Some scholars think Patanjali wrote that commentary himself, and that the fourth book may be a later addition.",
+  "start": {
+    "ref": "2",
+    "why": "The second book is the most practical and lays out the eight means of yoga."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "On union and concentration"
+    },
+    {
+      "range": "2",
+      "title": "The means of practice"
+    },
+    {
+      "range": "3",
+      "title": "Meditation and the powers"
+    },
+    {
+      "range": "4",
+      "title": "Liberation"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-4",
+      "why": "What union means, and the Seer in his own nature."
+    },
+    {
+      "ref": "1:12",
+      "why": "Practice and letting go."
+    },
+    {
+      "ref": "2:29",
+      "why": "The eight means of yoga, named in one line."
+    },
+    {
+      "ref": "2:46",
+      "why": "Posture, firm and without strain."
+    },
+    {
+      "ref": "3:1-4",
+      "why": "Attention, meditation and contemplation."
+    },
+    {
+      "ref": "4:34",
+      "why": "The last saying, on the freedom of pure consciousness."
+    }
+  ],
+  "themes": [
+    "Stilling the mind",
+    "Discipline and letting go",
+    "The eight limbs",
+    "The Seer and nature",
+    "Liberation"
+  ],
+  "people": [
+    {
+      "name": "Patanjali"
+    }
+  ],
+  "places": [],
+  "readNext": [
+    {
+      "link": {
+        "work": "gita",
+        "book": "gita",
+        "chapter": 6
+      },
+      "why": "A chapter of the Gita on the practice of meditation."
+    },
+    {
+      "link": {
+        "work": "upanishads",
+        "book": "katha"
+      },
+      "why": "An older teaching that pictures the senses being held in hand."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Yoga Sutras itself, in Charles Johnston's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "yoga-sutras",
+        "book": "ys"
+      }
+    },
+    {
+      "title": "Yoga Sutras of Patanjali, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Yoga_Sutras_of_Patanjali"
+    },
+    {
+      "title": "Edwin F. Bryant, The Yoga Sutras of Patanjali (North Point Press, 2009)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

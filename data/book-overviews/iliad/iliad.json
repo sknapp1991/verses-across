@@ -1,0 +1,140 @@
+{
+  "work": "iliad",
+  "book": "iliad",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Iliad is an ancient Greek epic about the anger of Achilles during the siege of Troy. It covers a few weeks of the war, from his quarrel with King Agamemnon to the funeral of Hector, the Trojan champion.",
+  "tradition": "The Greeks named the poet as Homer and held this poem and the Odyssey to be his. It opens by calling on a goddess to sing, and it was central to how Greeks learned about their gods, heroes and ideas of honor.",
+  "historians": "Most scholars place the poem in the late 8th century BCE, though some favor the 7th, and it is written in a literary Greek built on a long oral tradition. Who composed it, whether by speech or writing, and how it relates to the Odyssey are debated as the Homeric Question.",
+  "start": {
+    "ref": "1",
+    "why": "The first book sets up the quarrel that drives the whole poem."
+  },
+  "outline": [
+    {
+      "range": "1-7",
+      "title": "The quarrel and the first fighting"
+    },
+    {
+      "range": "8-15",
+      "title": "The Greeks driven back"
+    },
+    {
+      "range": "16-18",
+      "title": "Patroclus and the new armor"
+    },
+    {
+      "range": "19-22",
+      "title": "Achilles returns and Hector falls"
+    },
+    {
+      "range": "23-24",
+      "title": "Funerals and ransom"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:2",
+      "why": "The opening words on the anger of Achilles."
+    },
+    {
+      "ref": "6:31-33",
+      "why": "Hector, his wife and their baby son."
+    },
+    {
+      "ref": "9:22",
+      "why": "Achilles speaks of the two fates open to him."
+    },
+    {
+      "ref": "18:36",
+      "why": "Hephaestus, called Vulcan here, makes the great shield."
+    },
+    {
+      "ref": "22:20-25",
+      "why": "Achilles and Hector fight to the death."
+    },
+    {
+      "ref": "24:39",
+      "why": "Priam and Achilles weep together."
+    }
+  ],
+  "themes": [
+    "Anger",
+    "Honor and glory",
+    "Mortality",
+    "Gods and humans",
+    "Grief and pity"
+  ],
+  "people": [
+    {
+      "name": "Achilles"
+    },
+    {
+      "name": "Agamemnon"
+    },
+    {
+      "name": "Patroclus"
+    },
+    {
+      "name": "Hector"
+    },
+    {
+      "name": "Andromache"
+    },
+    {
+      "name": "Priam"
+    }
+  ],
+  "places": [
+    {
+      "name": "Troy"
+    },
+    {
+      "name": "The Greek ships"
+    },
+    {
+      "name": "Mount Olympus"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "odyssey",
+        "book": "odyssey"
+      },
+      "why": "The companion epic of a long way home."
+    },
+    {
+      "link": {
+        "work": "aeneid",
+        "book": "aeneid"
+      },
+      "why": "A Roman epic that takes up the story of Troy."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Iliad itself, in Samuel Butler's prose translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "iliad",
+        "book": "iliad"
+      }
+    },
+    {
+      "title": "Iliad, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Iliad"
+    },
+    {
+      "title": "Robert Fagles, The Iliad (Viking, 1990)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

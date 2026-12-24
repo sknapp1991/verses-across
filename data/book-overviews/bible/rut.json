@@ -1,0 +1,125 @@
+{
+  "work": "bible",
+  "book": "rut",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Ruth is a short story about a Moabite widow who stays with her Judean mother-in-law, Naomi, and makes a new life in Bethlehem. Her marriage to Boaz leads to her great-grandson, King David.",
+  "tradition": "It stands in the Ketuvim, the Writings, as one of the five scrolls, and is read in synagogues at Shavuot. The Talmud names Samuel as its writer. Judaism honors Ruth as a model convert. Christians place the book after Judges, and Matthew's Gospel names Ruth in the family line of Jesus.",
+  "historians": "The book names no author. Many scholars date it to the Persian period, between about 550 and 330 BCE, though the story is set much earlier. Its warmth toward a foreigner has suggested to some a voice in the arguments of that time over marriage with outsiders. Scholars differ on whether to read it as history told as a short story or as historical fiction.",
+  "start": {
+    "ref": "1",
+    "why": "The whole book is four short chapters, best read from the start in one sitting."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "Loss and return"
+    },
+    {
+      "range": "2",
+      "title": "Gleaning in the fields of Boaz"
+    },
+    {
+      "range": "3",
+      "title": "The night at the threshing floor"
+    },
+    {
+      "range": "4",
+      "title": "Marriage and a son"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:16-17",
+      "why": "Ruth's promise to stay with Naomi."
+    },
+    {
+      "ref": "2:11-12",
+      "why": "Boaz praises her loyalty."
+    },
+    {
+      "ref": "3:9-13",
+      "why": "Ruth asks Boaz to act as kinsman."
+    },
+    {
+      "ref": "4:13-17",
+      "why": "Obed is born, grandfather of David."
+    }
+  ],
+  "themes": [
+    "Loyal kindness",
+    "Welcoming the foreigner",
+    "Loss and restoration",
+    "Family duty"
+  ],
+  "people": [
+    {
+      "name": "Ruth"
+    },
+    {
+      "name": "Naomi"
+    },
+    {
+      "name": "Boaz"
+    },
+    {
+      "name": "Orpah"
+    },
+    {
+      "name": "Obed"
+    }
+  ],
+  "places": [
+    {
+      "name": "Bethlehem"
+    },
+    {
+      "name": "Moab"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "1sa"
+      },
+      "why": "The road to David's kingship."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "mat",
+        "chapter": 1
+      },
+      "why": "The family line that includes Ruth."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "jdg",
+        "chapter": 21
+      },
+      "why": "The troubled age in which the story is set ends here."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Ruth itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "rut"
+      }
+    },
+    {
+      "title": "Book of Ruth, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Ruth"
+    }
+  ]
+}

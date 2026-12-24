@@ -1,0 +1,144 @@
+{
+  "work": "bible",
+  "book": "2ki",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "2 Kings follows the two kingdoms of Israel and Judah to their ends. Elisha succeeds Elijah, Assyria conquers the north, and Babylon destroys Jerusalem and the Temple and carries people into exile.",
+  "tradition": "It is the second half of the book of Kings in the Nevi'im, which the Talmud ascribes to Jeremiah. It reads the two disasters as the result of turning from the covenant, and closes with a small sign of favor shown to the exiled king of Judah.",
+  "historians": "Scholars commonly see a first edition from the late 7th century BCE and a second, final one from the mid 6th century. It closes the longer history from Joshua onward. Stories and miracle accounts stand beside material that appears to come from royal records, and historians use the books as an important source for the period.",
+  "start": {
+    "ref": "5",
+    "why": "The healing of Naaman is a self-contained story that shows Elisha well."
+  },
+  "outline": [
+    {
+      "range": "1-8",
+      "title": "Elisha"
+    },
+    {
+      "range": "9-17",
+      "title": "Upheaval and the fall of Israel"
+    },
+    {
+      "range": "18-25",
+      "title": "Judah's last kings and the exile"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "2:9-12",
+      "why": "Elijah is taken up and Elisha takes his place."
+    },
+    {
+      "ref": "5:9-14",
+      "why": "Naaman washes in the Jordan."
+    },
+    {
+      "ref": "17:5-18",
+      "why": "Why the northern kingdom fell."
+    },
+    {
+      "ref": "19:14-19",
+      "why": "Hezekiah prays as Assyria threatens."
+    },
+    {
+      "ref": "22:8-13",
+      "why": "The book of the law is found."
+    },
+    {
+      "ref": "25:8-12",
+      "why": "Jerusalem and the Temple are destroyed."
+    }
+  ],
+  "themes": [
+    "Prophetic power",
+    "Covenant faithfulness",
+    "Reform",
+    "Judgment and exile",
+    "A remaining hope"
+  ],
+  "people": [
+    {
+      "name": "Elijah"
+    },
+    {
+      "name": "Elisha"
+    },
+    {
+      "name": "Naaman"
+    },
+    {
+      "name": "Jehu"
+    },
+    {
+      "name": "Hezekiah"
+    },
+    {
+      "name": "Isaiah"
+    },
+    {
+      "name": "Josiah"
+    },
+    {
+      "name": "Nebuchadnezzar"
+    }
+  ],
+  "places": [
+    {
+      "name": "Jordan River"
+    },
+    {
+      "name": "Samaria"
+    },
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Babylon"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "jer"
+      },
+      "why": "A prophet of Judah's last years."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "isa",
+        "chapter": 36
+      },
+      "why": "The Assyrian crisis told again."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "lam"
+      },
+      "why": "Poems of grief over Jerusalem's fall."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Second Book of Kings itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "2ki"
+      }
+    },
+    {
+      "title": "Books of Kings, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Books_of_Kings"
+    }
+  ]
+}

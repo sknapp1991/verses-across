@@ -1,0 +1,146 @@
+{
+  "work": "bible",
+  "book": "num",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Numbers follows the Israelites from Mount Sinai to the plains of Moab across a generation in the wilderness. It mixes censuses and laws with stories of complaint, revolt and renewed promise, and takes its English name from the two countings of the people.",
+  "tradition": "It is the fourth book of the Torah, called in Hebrew Bemidbar, In the Wilderness. Jewish and Christian tradition ascribe it to Moses. Its priestly blessing is still recited in Jewish and Christian worship, and Christian writers have drawn on the wilderness years as a lesson for later believers.",
+  "historians": "Scholars see a long and complex history behind the book. A common view is that its present shape comes from priestly editing of older non-priestly material, probably in the early Persian period, around the 5th century BCE. The majority hold that the Torah as a whole reached its present form after the exile, using earlier written and oral traditions.",
+  "start": {
+    "ref": "11",
+    "why": "The complaints and the sharing of the spirit give a lively way into the wilderness story."
+  },
+  "outline": [
+    {
+      "range": "1-10",
+      "title": "Counting and preparing at Sinai"
+    },
+    {
+      "range": "11-21",
+      "title": "Journey, complaints and revolts"
+    },
+    {
+      "range": "22-24",
+      "title": "Balaam"
+    },
+    {
+      "range": "25-36",
+      "title": "A new generation in Moab"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "6:22-27",
+      "why": "The priestly blessing."
+    },
+    {
+      "ref": "11:24-30",
+      "why": "The spirit rests on seventy elders, and also on Eldad and Medad."
+    },
+    {
+      "ref": "13:25-33",
+      "why": "The report of the spies."
+    },
+    {
+      "ref": "14:18-23",
+      "why": "God pardons, yet that generation will not enter the land."
+    },
+    {
+      "ref": "20:2-13",
+      "why": "Water from the rock."
+    },
+    {
+      "ref": "21:4-9",
+      "why": "The bronze serpent."
+    },
+    {
+      "ref": "24:15-19",
+      "why": "Balaam's oracle of a star out of Jacob."
+    }
+  ],
+  "themes": [
+    "Trust and complaint",
+    "Leadership and challenge",
+    "Judgment and mercy",
+    "The promised land",
+    "Order in the camp"
+  ],
+  "people": [
+    {
+      "name": "Moses"
+    },
+    {
+      "name": "Aaron"
+    },
+    {
+      "name": "Miriam"
+    },
+    {
+      "name": "Joshua"
+    },
+    {
+      "name": "Caleb"
+    },
+    {
+      "name": "Korah"
+    },
+    {
+      "name": "Balaam and Balak"
+    }
+  ],
+  "places": [
+    {
+      "name": "Wilderness of Sinai"
+    },
+    {
+      "name": "Kadesh"
+    },
+    {
+      "name": "Moab"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "deu"
+      },
+      "why": "Moses looks back on these years."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "jos"
+      },
+      "why": "The entry into the land that Numbers prepares."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "exo",
+        "chapter": 19
+      },
+      "why": "The arrival at Sinai, where this journey starts."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Numbers itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "num"
+      }
+    },
+    {
+      "title": "Book of Numbers, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Numbers"
+    }
+  ]
+}

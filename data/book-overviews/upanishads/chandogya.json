@@ -1,0 +1,154 @@
+{
+  "work": "upanishads",
+  "book": "chandogya",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Chandogya Upanishad is one of the longest Upanishads, a gathering of meditations, stories and dialogues. It begins with the sacred syllable Om and moves on to the nature of Brahman and the Self.",
+  "tradition": "Hindu tradition holds it as shruti, revealed scripture, belonging to the Samaveda, the Veda of chant. It is one of the principal Upanishads and is often cited by the schools of Vedanta, above all for the words of Uddalaka to his son, \"thou, O Svetaketu, art it\" (chapter 105).",
+  "historians": "Scholars see it as an anthology of pieces that first existed separately and were edited into one work by one or more Indian scholars. Its date is uncertain, and it is generally placed between the 8th and 6th centuries BCE. It has eight chapters, shown here as 154 short sections.",
+  "start": {
+    "ref": "98-113",
+    "why": "The talk between Uddalaka and his son Svetaketu is the most famous part and stands well on its own."
+  },
+  "quotes": [
+    {
+      "text": "thou, O Svetaketu, art it",
+      "work": "upanishads",
+      "book": "chandogya",
+      "chapter": 105,
+      "verse": "7"
+    }
+  ],
+  "outline": [
+    {
+      "range": "1-37",
+      "title": "Om and the meanings of the Saman chant"
+    },
+    {
+      "range": "38-56",
+      "title": "The sun as honey; Brahman and the heart"
+    },
+    {
+      "range": "57-73",
+      "title": "Satyakama and other teachers"
+    },
+    {
+      "range": "74-97",
+      "title": "Breath, rebirth and the universal Self"
+    },
+    {
+      "range": "98-113",
+      "title": "Uddalaka teaches Svetaketu"
+    },
+    {
+      "range": "114-139",
+      "title": "Narada and Sanatkumara: from name to the Infinite"
+    },
+    {
+      "range": "140-154",
+      "title": "The city of Brahman and Prajapati's teaching"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "51:1-3",
+      "why": "The Self within the heart, smaller than a grain and greater than the earth."
+    },
+    {
+      "ref": "60:1-5",
+      "why": "Satyakama tells the truth about his birth and is accepted."
+    },
+    {
+      "ref": "98:1-3",
+      "why": "A proud son is asked if he knows what cannot be heard."
+    },
+    {
+      "ref": "107:1-3",
+      "why": "Rivers that reach the sea."
+    },
+    {
+      "ref": "110:1-3",
+      "why": "Salt dissolved in water."
+    },
+    {
+      "ref": "136:1",
+      "why": "The Infinite is bliss."
+    }
+  ],
+  "themes": [
+    "Om and sacred song",
+    "The Self within",
+    "Brahman as all this",
+    "Teacher and student",
+    "Truthfulness"
+  ],
+  "people": [
+    {
+      "name": "Uddalaka Aruni"
+    },
+    {
+      "name": "Svetaketu"
+    },
+    {
+      "name": "Satyakama"
+    },
+    {
+      "name": "Narada"
+    },
+    {
+      "name": "Sanatkumara"
+    },
+    {
+      "name": "Prajapati"
+    },
+    {
+      "name": "Indra"
+    }
+  ],
+  "places": [
+    {
+      "name": "The land of the Panchalas"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "upanishads",
+        "book": "brihadaranyaka"
+      },
+      "why": "The other great early Upanishad."
+    },
+    {
+      "link": {
+        "work": "upanishads",
+        "book": "katha"
+      },
+      "why": "A compact teaching on the Self."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Chandogya Upanishad itself, in F. Max Muller's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "upanishads",
+        "book": "chandogya"
+      }
+    },
+    {
+      "title": "Chandogya Upanishad, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Chandogya_Upanishad"
+    },
+    {
+      "title": "Patrick Olivelle, The Early Upanisads (Oxford University Press, 1998)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

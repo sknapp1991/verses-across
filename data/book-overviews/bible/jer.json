@@ -1,0 +1,151 @@
+{
+  "work": "bible",
+  "book": "jer",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Jeremiah records the warnings, struggles and hopes of a prophet in Jerusalem during Judah's last decades. It tells of the fall of the city, and also promises restoration and a new covenant.",
+  "tradition": "It is the second of the Latter Prophets. It presents the words of Jeremiah son of Hilkiah, with his scribe Baruch writing at his direction. The prophet's honest complaints to God are much loved. Christians read the promise of a new covenant as fulfilled in Jesus.",
+  "historians": "Scholars think poetry in chapters 1-25 probably preserves sayings of Jeremiah, while the book as a whole was heavily edited and expanded by followers, perhaps including Baruch, and by later editors in the style of Deuteronomy. It survives in two forms, a Hebrew one and a Greek one that differ, which shows that the book kept developing.",
+  "start": {
+    "ref": "1",
+    "why": "The call of the young prophet introduces the person behind the book."
+  },
+  "outline": [
+    {
+      "range": "1-25",
+      "title": "Oracles against Judah"
+    },
+    {
+      "range": "26-36",
+      "title": "Conflicts, and words of hope"
+    },
+    {
+      "range": "37-45",
+      "title": "The fall of Jerusalem and after"
+    },
+    {
+      "range": "46-51",
+      "title": "Oracles about the nations"
+    },
+    {
+      "range": "52",
+      "title": "The fall retold"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:4-10",
+      "why": "Jeremiah's call."
+    },
+    {
+      "ref": "7:1-11",
+      "why": "The sermon at the Temple."
+    },
+    {
+      "ref": "18:1-10",
+      "why": "The potter and the clay."
+    },
+    {
+      "ref": "20:7-13",
+      "why": "The prophet's complaint."
+    },
+    {
+      "ref": "29:4-14",
+      "why": "A letter to the exiles."
+    },
+    {
+      "ref": "31:31-34",
+      "why": "The new covenant."
+    },
+    {
+      "ref": "36:20-28",
+      "why": "A king burns the scroll."
+    }
+  ],
+  "themes": [
+    "Covenant broken and renewed",
+    "The cost of speaking",
+    "Judgment",
+    "Hope in exile",
+    "True and false prophecy"
+  ],
+  "people": [
+    {
+      "name": "Jeremiah"
+    },
+    {
+      "name": "Baruch"
+    },
+    {
+      "name": "Josiah"
+    },
+    {
+      "name": "Jehoiakim"
+    },
+    {
+      "name": "Zedekiah"
+    },
+    {
+      "name": "Nebuchadnezzar"
+    }
+  ],
+  "places": [
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Anathoth"
+    },
+    {
+      "name": "Babylon"
+    },
+    {
+      "name": "Egypt"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "lam"
+      },
+      "why": "Poems over the city's fall."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "2ki",
+        "chapter": 24
+      },
+      "why": "The history behind these years."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "heb",
+        "chapter": 8
+      },
+      "why": "Quotes the new covenant passage."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Jeremiah itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "jer"
+      }
+    },
+    {
+      "title": "Book of Jeremiah, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Jeremiah"
+    }
+  ]
+}

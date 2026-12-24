@@ -1,0 +1,138 @@
+{
+  "work": "gilgamesh",
+  "book": "gilgamesh",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Epic of Gilgamesh is an ancient Mesopotamian poem about a king of Uruk and his friend Enkidu. After their adventures Enkidu dies, and Gilgamesh goes in search of a way to escape death.",
+  "tradition": "The Babylonian tradition names Sin-leqi-unninni as the scholar behind the standard version of the poem. It opens by presenting Gilgamesh as one who saw and learned all things, a king remembered for his wall and his long journey.",
+  "historians": "Separate Sumerian poems about Gilgamesh came first. The earliest combined version in Akkadian dates to the 18th century BCE, and the standard version to between the 13th and 10th centuries BCE. It was found on clay tablets, many from the library of Ashurbanipal, and parts are still missing.",
+  "start": {
+    "ref": "1",
+    "why": "The first tablet introduces the king and the making of Enkidu, his match."
+  },
+  "outline": [
+    {
+      "range": "1-2",
+      "title": "Gilgamesh and Enkidu meet"
+    },
+    {
+      "range": "3-5",
+      "title": "The cedar forest and Humbaba"
+    },
+    {
+      "range": "6-8",
+      "title": "Ishtar, the bull of heaven and Enkidu's death"
+    },
+    {
+      "range": "9-11",
+      "title": "The search for life and the flood"
+    },
+    {
+      "range": "12",
+      "title": "An added tablet on the world of the dead"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:8",
+      "why": "The goddess Aruru makes Enkidu."
+    },
+    {
+      "ref": "2:11-12",
+      "why": "The two heroes wrestle at the door."
+    },
+    {
+      "ref": "6:2-4",
+      "why": "Ishtar asks Gilgamesh to marry her and is refused."
+    },
+    {
+      "ref": "10:10",
+      "why": "He is told that the gods kept life for themselves."
+    },
+    {
+      "ref": "11:8-11",
+      "why": "Uta-Napishtim tells of the flood."
+    },
+    {
+      "ref": "11:20-21",
+      "why": "The plant of renewal is won and lost."
+    }
+  ],
+  "themes": [
+    "Friendship",
+    "Death and the search for life",
+    "Kingship",
+    "Gods and humanity",
+    "The flood"
+  ],
+  "people": [
+    {
+      "name": "Gilgamesh"
+    },
+    {
+      "name": "Enkidu"
+    },
+    {
+      "name": "Ishtar"
+    },
+    {
+      "name": "Humbaba"
+    },
+    {
+      "name": "Uta-Napishtim"
+    },
+    {
+      "name": "Ur-Shanabi"
+    }
+  ],
+  "places": [
+    {
+      "name": "Uruk (Erech)"
+    },
+    {
+      "name": "The Cedar Forest"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "enuma-elish",
+        "book": "enuma-elish"
+      },
+      "why": "The Babylonian poem of creation."
+    },
+    {
+      "link": {
+        "work": "tanakh",
+        "book": "gen",
+        "chapter": 6
+      },
+      "why": "The account of Noah's flood, often compared with tablet 11."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Epic of Gilgamesh itself, in R. Campbell Thompson's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "gilgamesh",
+        "book": "gilgamesh"
+      }
+    },
+    {
+      "title": "Epic of Gilgamesh, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh"
+    },
+    {
+      "title": "Andrew George, The Epic of Gilgamesh (Penguin Classics, 1999)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

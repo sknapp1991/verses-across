@@ -1,15 +1,22 @@
 {
   "work": "gita",
   "book": "gita",
-  "published": false,
   "authoring": {
     "by": "ai",
     "checkedBy": null,
     "checkedOn": null
   },
-  "summary": "The Bhagavad Gita, \"the Song of the Lord\", is a Sanskrit dialogue of about 700 verses in 18 chapters. On a battlefield, the warrior Arjuna loses heart at the thought of fighting his own kin, and his charioteer Krishna answers him with a teaching on duty, the undying self, and the paths of action, knowledge and devotion.",
+  "summary": "The Bhagavad Gita, whose title means the Song of the Lord, is a Sanskrit dialogue of about 700 verses in 18 chapters. On a battlefield, the warrior Arjuna loses heart at the thought of fighting his own kin, and his charioteer Krishna answers him with a teaching on duty, the undying self, and the paths of action, knowledge and devotion.",
   "tradition": "The Gita is part of the Mahabharata, in its sixth book, the Bhishma Parva, where Sanjaya tells the dialogue to the blind king Dhritarashtra (1:1). Tradition credits the epic, and so the Gita, to the sage Vyasa. Krishna is revered by Hindus as an avatar of the god Vishnu, and in the Gita he speaks as the Lord himself (4:7-8). The great Vedanta teachers Shankara, Ramanuja and Madhva all wrote commentaries on it.",
   "historians": "Scholars do not agree on a date. Kashinath Telang, translating it in 1882, argued that it was older than the 3rd century BCE; a recent encyclopedia article places the epic's formation around the start of the Common Era. Telang also weighed whether the Gita was an original part of the epic or a later addition, a question he called one of considerable difficulty.",
+  "start": {
+    "ref": "2",
+    "why": "The second chapter is where Krishna's teaching begins and introduces the ideas the later chapters develop."
+  },
+  "quotes": [
+    {"text": "I am born from age to age", "work": "gita", "book": "gita", "chapter": 4, "verse": "8"},
+    {"text": "Time am I", "work": "gita", "book": "gita", "chapter": 11, "verse": "32"}
+  ],
   "outline": [
     {
       "range": "1",

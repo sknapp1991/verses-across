@@ -1,0 +1,140 @@
+{
+  "work": "bible",
+  "book": "pro",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Proverbs is a collection of wise sayings and poems about how to live well. It contrasts wisdom and folly, speaks of wisdom as a woman calling in the streets, and roots understanding in reverence for God.",
+  "tradition": "It is in the Ketuvim. It opens as the proverbs of Solomon, and tradition ascribes it to him, with the Talmud saying that King Hezekiah's circle wrote it down. Christian readers have linked its figure of Wisdom with Christ.",
+  "historians": "Scholars describe a collection of collections, gathered over a very long span, so single sayings cannot be dated precisely. Chapters 1-9 are often thought the latest, from the Persian or Greek period. Part of 22:17-24:22 reworks an Egyptian wisdom text, the Instruction of Amenemope. Headings also name the men of Hezekiah, Agur and Lemuel.",
+  "start": {
+    "ref": "3",
+    "why": "A warm chapter of fatherly advice that shows the book's tone."
+  },
+  "quotes": [
+    {
+      "text": "A soft answer turneth away wrath",
+      "work": "bible",
+      "book": "pro",
+      "chapter": 15,
+      "verse": "1"
+    }
+  ],
+  "outline": [
+    {
+      "range": "1-9",
+      "title": "Invitations to wisdom"
+    },
+    {
+      "range": "10:1-22:16",
+      "title": "Sayings of Solomon"
+    },
+    {
+      "range": "22:17-24:34",
+      "title": "Words of the wise"
+    },
+    {
+      "range": "25-29",
+      "title": "Sayings copied under Hezekiah"
+    },
+    {
+      "range": "30-31",
+      "title": "Agur, Lemuel and the capable woman"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:7",
+      "why": "The starting point of knowledge."
+    },
+    {
+      "ref": "3:5-6",
+      "why": "Trust in the Lord."
+    },
+    {
+      "ref": "8:22-31",
+      "why": "Wisdom present at creation."
+    },
+    {
+      "ref": "15:1",
+      "why": "\"A soft answer turneth away wrath\"."
+    },
+    {
+      "ref": "22:6",
+      "why": "Training a child."
+    },
+    {
+      "ref": "30:7-9",
+      "why": "A prayer for neither poverty nor riches."
+    },
+    {
+      "ref": "31:10-31",
+      "why": "The capable woman."
+    }
+  ],
+  "themes": [
+    "Wisdom and folly",
+    "Reverence for God",
+    "Speech",
+    "Work and wealth",
+    "Family and friendship"
+  ],
+  "people": [
+    {
+      "name": "Solomon"
+    },
+    {
+      "name": "Hezekiah"
+    },
+    {
+      "name": "Agur"
+    },
+    {
+      "name": "King Lemuel"
+    }
+  ],
+  "places": [],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "ecc"
+      },
+      "why": "Questions what wisdom can achieve."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "jas"
+      },
+      "why": "A Christian letter rich in practical counsel."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "1ki",
+        "chapter": 3
+      },
+      "why": "Solomon asks for wisdom."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Proverbs itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "pro"
+      }
+    },
+    {
+      "title": "Book of Proverbs, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Proverbs"
+    }
+  ]
+}

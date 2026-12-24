@@ -1,0 +1,139 @@
+{
+  "work": "hadith",
+  "book": "muslim",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Sahih Muslim is one of the two most honored Sunni collections of hadith, reports of the words and deeds of the Prophet Muhammad, peace be upon him. It opens with an introduction on how reports are to be judged and then a book on faith.",
+  "tradition": "Sunni Muslims value it beside Sahih al-Bukhari as the most important source of their religion after the Quran. Imam Muslim ibn al-Hajjaj compiled it and explained in his introduction how he chose what to include. Related reports are gathered together with their different chains. Muslim scholars developed the hadith sciences, which examine the narrators and the chain of each report and grade it as sound, fair or weak.",
+  "historians": "Muslim died in 875, in the century when the great collections were made. Counts of its reports differ, running to several thousand with repetitions. Western academic scholars often question how far hadith can show the historical events, citing late compilation and the difficulty of checking chains, while others defend their early origins.",
+  "start": {
+    "ref": "1:20",
+    "why": "A man asks the Prophet about faith and Islam, a clear summary of belief and practice."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "Introduction and faith"
+    },
+    {
+      "range": "2-15",
+      "title": "Purity, prayer, alms, fasting and pilgrimage"
+    },
+    {
+      "range": "16-31",
+      "title": "Family, trade, inheritance and law"
+    },
+    {
+      "range": "32-44",
+      "title": "Public life, food, manners and the Companions"
+    },
+    {
+      "range": "45-56",
+      "title": "Virtue, knowledge, repentance, the last things and the Quran"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:4",
+      "why": "A warning against saying false things about the Prophet."
+    },
+    {
+      "ref": "1:20",
+      "why": "What faith and Islam are."
+    },
+    {
+      "ref": "1:23",
+      "why": "A man from Najd asks what is required of him."
+    },
+    {
+      "ref": "1:34",
+      "why": "Islam is built on five."
+    },
+    {
+      "ref": "1:54",
+      "why": "The Prophet at the deathbed of his uncle Abu Talib."
+    }
+  ],
+  "themes": [
+    "Faith",
+    "Truthful transmission",
+    "The five pillars",
+    "Worship",
+    "Character"
+  ],
+  "people": [
+    {
+      "name": "The Prophet Muhammad"
+    },
+    {
+      "name": "Umar ibn al-Khattab"
+    },
+    {
+      "name": "Abu Hurayra"
+    },
+    {
+      "name": "Ibn Umar"
+    },
+    {
+      "name": "Abu Talib"
+    }
+  ],
+  "places": [
+    {
+      "name": "Mecca"
+    },
+    {
+      "name": "Medina"
+    },
+    {
+      "name": "Najd"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "hadith",
+        "book": "bukhari"
+      },
+      "why": "The other of the two Sahih collections."
+    },
+    {
+      "link": {
+        "work": "hadith",
+        "book": "nawawi"
+      },
+      "why": "A short selection, much of it from the two Sahihs."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sahih Muslim itself, with the Arabic and, for the first book, the site's AI translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "hadith",
+        "book": "muslim"
+      }
+    },
+    {
+      "title": "Sahih Muslim, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Sahih_Muslim"
+    },
+    {
+      "title": "Hadith, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Hadith"
+    },
+    {
+      "title": "Jonathan A. C. Brown, Hadith: Muhammad's Legacy in the Medieval and Modern World (Oneworld, 2009)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

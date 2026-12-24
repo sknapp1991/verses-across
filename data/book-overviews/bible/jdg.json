@@ -1,0 +1,151 @@
+{
+  "work": "bible",
+  "book": "jdg",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Judges covers the time between Joshua and the first kings, when leaders called judges rose to rescue the tribes of Israel. A repeating pattern of unfaithfulness, oppression, outcry and rescue runs through it, and its last chapters show a society falling apart.",
+  "tradition": "It belongs to the Nevi'im, the Prophets. Jewish tradition in the Talmud names Samuel as its writer. Its stories of Deborah, Gideon and Samson are told in both Jewish and Christian teaching, often as examples of how God works through flawed people.",
+  "historians": "Scholars mostly see it as part of the history running from Deuteronomy to Kings, shaped around the 6th century BCE out of older tales. The Song of Deborah in chapter 5 is often thought to keep early memories from before the monarchy. How much of the rest is historical is debated, and many doubt it can be read as straightforward history.",
+  "start": {
+    "ref": "6",
+    "why": "The call of Gideon is a vivid and approachable story that shows the book's pattern."
+  },
+  "outline": [
+    {
+      "range": "1:1-3:6",
+      "title": "An unfinished conquest"
+    },
+    {
+      "range": "3:7-16:31",
+      "title": "The judges, from Othniel to Samson"
+    },
+    {
+      "range": "17-21",
+      "title": "Disorder in the tribes"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "2:16-19",
+      "why": "The pattern that the whole book follows."
+    },
+    {
+      "ref": "4:4-9",
+      "why": "Deborah judges Israel and summons Barak."
+    },
+    {
+      "ref": "5:1-12",
+      "why": "The Song of Deborah."
+    },
+    {
+      "ref": "7:2-7",
+      "why": "Gideon's army is cut to three hundred."
+    },
+    {
+      "ref": "11:30-40",
+      "why": "Jephthah's vow and his daughter."
+    },
+    {
+      "ref": "16:28-30",
+      "why": "Samson's last prayer."
+    },
+    {
+      "ref": "21:25",
+      "why": "The closing line about a time with no king."
+    }
+  ],
+  "themes": [
+    "Faithfulness and falling away",
+    "Rescue",
+    "Flawed leaders",
+    "Violence and disorder",
+    "The need for leadership"
+  ],
+  "people": [
+    {
+      "name": "Deborah"
+    },
+    {
+      "name": "Barak"
+    },
+    {
+      "name": "Jael"
+    },
+    {
+      "name": "Gideon"
+    },
+    {
+      "name": "Abimelech"
+    },
+    {
+      "name": "Jephthah"
+    },
+    {
+      "name": "Samson"
+    },
+    {
+      "name": "Delilah"
+    }
+  ],
+  "places": [
+    {
+      "name": "Mount Tabor"
+    },
+    {
+      "name": "Shechem"
+    },
+    {
+      "name": "Gaza"
+    },
+    {
+      "name": "Bethel"
+    },
+    {
+      "name": "Gibeah"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "rut"
+      },
+      "why": "A quieter story set in the same period."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "1sa"
+      },
+      "why": "The move from judges to kings."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "jos",
+        "chapter": 24
+      },
+      "why": "The covenant that Judges shows being broken."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Judges itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "jdg"
+      }
+    },
+    {
+      "title": "Book of Judges, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Judges"
+    }
+  ]
+}

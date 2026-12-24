@@ -1,0 +1,144 @@
+{
+  "work": "bible",
+  "book": "mrk",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Mark is the second gospel of the New Testament and the shortest of the four. It moves quickly from the baptism of Jesus to the empty tomb, showing him as a teacher, healer and worker of wonders whom even his own disciples struggle to understand.",
+  "tradition": "Christian tradition names the author as Mark, a companion of the apostle Peter. Papias of Hierapolis, writing early in the second century, passed on that Mark recorded what Peter had preached, acting as his interpreter.",
+  "historians": "The book does not name its author, and scholars debate who wrote it: some accept John Mark, others do not. Most hold that it is the earliest of the gospels and that the other gospel writers knew it. It is usually dated to around 70 CE, near the Jewish war with Rome, and is often placed in Rome with non-Jewish readers in view. The oldest form appears to end at 16:8, with longer endings added later.",
+  "start": {
+    "ref": "1",
+    "why": "It starts at once with the baptism and the first days of healing, and can be read in one sitting."
+  },
+  "outline": [
+    {
+      "range": "1:1-8:26",
+      "title": "Ministry in Galilee and around it"
+    },
+    {
+      "range": "8:27-10:52",
+      "title": "On the way to Jerusalem"
+    },
+    {
+      "range": "11:1-13:37",
+      "title": "Teaching in Jerusalem"
+    },
+    {
+      "range": "14:1-15:47",
+      "title": "Last supper, arrest and crucifixion"
+    },
+    {
+      "range": "16",
+      "title": "The empty tomb"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:9-11",
+      "why": "The baptism of Jesus."
+    },
+    {
+      "ref": "4:35-41",
+      "why": "The storm on the lake."
+    },
+    {
+      "ref": "8:27-33",
+      "why": "Peter names Jesus as the Messiah."
+    },
+    {
+      "ref": "10:42-45",
+      "why": "Greatness as serving others."
+    },
+    {
+      "ref": "12:28-34",
+      "why": "A scribe asks about the first commandment."
+    },
+    {
+      "ref": "15:33-39",
+      "why": "The death of Jesus and the centurion's words."
+    },
+    {
+      "ref": "16:1-8",
+      "why": "The women at the tomb."
+    }
+  ],
+  "themes": [
+    "The Son of God",
+    "A hidden identity",
+    "Following and failing",
+    "Service and suffering"
+  ],
+  "people": [
+    {
+      "name": "Jesus"
+    },
+    {
+      "name": "John the Baptist"
+    },
+    {
+      "name": "Peter"
+    },
+    {
+      "name": "James and John"
+    },
+    {
+      "name": "Mary Magdalene"
+    },
+    {
+      "name": "Pontius Pilate"
+    }
+  ],
+  "places": [
+    {
+      "name": "Galilee"
+    },
+    {
+      "name": "Capernaum"
+    },
+    {
+      "name": "Caesarea Philippi"
+    },
+    {
+      "name": "Gethsemane"
+    },
+    {
+      "name": "Jerusalem"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "mat"
+      },
+      "why": "The same story with much more teaching."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "1pe"
+      },
+      "why": "A letter in Peter's name that mentions Mark."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Gospel of Mark itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "mrk"
+      }
+    },
+    {
+      "title": "Gospel of Mark, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Gospel_of_Mark"
+    }
+  ]
+}

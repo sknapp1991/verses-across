@@ -1,0 +1,119 @@
+{
+  "work": "bible",
+  "book": "jas",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "James is a practical letter full of short, vivid counsel on how faith shows itself in conduct. It speaks about trials, the tongue, rich and poor, patience and prayer.",
+  "tradition": "The letter names its writer as James, a servant of God and of the Lord Jesus Christ. Christian tradition has usually understood this to be James the brother of Jesus, a leader of the church in Jerusalem, though its place was discussed in the early church.",
+  "historians": "Who wrote it is widely debated. Many modern scholars think it was written in James's name, pointing to its accomplished Greek and late notice by church writers, while others hold that it reflects James or his circle. Proposed dates run from the middle of the 1st century to the middle of the 2nd.",
+  "start": {
+    "ref": "1",
+    "why": "It introduces nearly every theme in short, memorable sayings."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "Trials, wisdom and doing the word"
+    },
+    {
+      "range": "2",
+      "title": "Partiality, and faith with works"
+    },
+    {
+      "range": "3-4",
+      "title": "The tongue, wisdom and quarrels"
+    },
+    {
+      "range": "5",
+      "title": "Warnings, patience and prayer"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:19-27",
+      "why": "Quick to hear, and doers of the word."
+    },
+    {
+      "ref": "2:14-17",
+      "why": "Faith without works."
+    },
+    {
+      "ref": "3:1-12",
+      "why": "The power of the tongue."
+    },
+    {
+      "ref": "4:13-15",
+      "why": "Do not boast about tomorrow."
+    },
+    {
+      "ref": "5:13-16",
+      "why": "Prayer for the sick."
+    }
+  ],
+  "themes": [
+    "Faith and action",
+    "Speech",
+    "Rich and poor",
+    "Patience",
+    "Wisdom"
+  ],
+  "people": [
+    {
+      "name": "James"
+    },
+    {
+      "name": "Abraham"
+    },
+    {
+      "name": "Rahab"
+    },
+    {
+      "name": "Job"
+    },
+    {
+      "name": "Elijah"
+    }
+  ],
+  "places": [
+    {
+      "name": "Jerusalem"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "mat",
+        "chapter": 5
+      },
+      "why": "Teaching of Jesus that James often sounds like."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "pro"
+      },
+      "why": "The older wisdom tradition it draws on."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Letter of James itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "jas"
+      }
+    },
+    {
+      "title": "Epistle of James, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Epistle_of_James"
+    }
+  ]
+}

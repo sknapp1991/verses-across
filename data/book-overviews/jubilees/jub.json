@@ -1,0 +1,141 @@
+{
+  "work": "jubilees",
+  "book": "jub",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Jubilees is an ancient Jewish work that retells Genesis and the first part of Exodus. It sets the whole story in periods of forty-nine years, called jubilees, and ties many laws and festivals to the lives of the patriarchs.",
+  "tradition": "The book presents itself as what was revealed to Moses on Mount Sinai, dictated to him by the angel of the presence. It is scripture for the Ethiopian and Eritrean Orthodox Churches and for the Jewish community of Ethiopia, the Beta Israel. Other churches and other forms of Judaism do not include it.",
+  "historians": "Its author is not known. Many reference works date it to about 160-150 BCE, though other dates have been argued. Fragments in Hebrew were found among the Dead Sea Scrolls, and the only complete text is in Ge'ez, classical Ethiopic.",
+  "start": {
+    "ref": "2",
+    "why": "The retelling of creation shows the book's way of adding to a familiar story, with the Sabbath at its center."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "Moses on Sinai"
+    },
+    {
+      "range": "2-10",
+      "title": "From creation to Noah and his sons"
+    },
+    {
+      "range": "11-23",
+      "title": "Abraham"
+    },
+    {
+      "range": "24-45",
+      "title": "Isaac, Jacob and Joseph"
+    },
+    {
+      "range": "46-50",
+      "title": "Egypt, the exodus, Passover and Sabbath"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:26-27",
+      "why": "The command to write, and the angel of the presence."
+    },
+    {
+      "ref": "2:17",
+      "why": "The Sabbath as a great sign."
+    },
+    {
+      "ref": "6:17",
+      "why": "The feast of weeks, to renew the covenant each year."
+    },
+    {
+      "ref": "6:32",
+      "why": "A year of 364 days."
+    },
+    {
+      "ref": "12",
+      "why": "Abram turns from idols."
+    },
+    {
+      "ref": "23:26-27",
+      "why": "A hope that people will return to the law and live long."
+    }
+  ],
+  "themes": [
+    "Sacred time",
+    "Covenant and law",
+    "Sabbath and festivals",
+    "Angels and evil spirits",
+    "Israel set apart"
+  ],
+  "people": [
+    {
+      "name": "Moses"
+    },
+    {
+      "name": "The angel of the presence"
+    },
+    {
+      "name": "Noah"
+    },
+    {
+      "name": "Abraham"
+    },
+    {
+      "name": "Jacob"
+    },
+    {
+      "name": "Mastema"
+    }
+  ],
+  "places": [
+    {
+      "name": "Mount Sinai"
+    },
+    {
+      "name": "Canaan"
+    },
+    {
+      "name": "Egypt"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "gen",
+        "chapter": 1
+      },
+      "why": "The account that Jubilees retells."
+    },
+    {
+      "link": {
+        "work": "enoch",
+        "book": "1en"
+      },
+      "why": "A related Jewish work also kept in the Ethiopian canon."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Jubilees itself, in R. H. Charles's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "jubilees",
+        "book": "jub"
+      }
+    },
+    {
+      "title": "Book of Jubilees, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Jubilees"
+    },
+    {
+      "title": "James C. VanderKam, Jubilees (Hermeneia, Fortress Press, 2018)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

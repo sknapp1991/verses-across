@@ -1,0 +1,154 @@
+{
+  "work": "tanakh",
+  "book": "isa",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Isaiah, in Hebrew Yeshayahu, is one of the great books of the Nevi'im, or Prophets. It joins warnings to Judah and Jerusalem with visions of justice, peace and the return of the exiles.",
+  "tradition": "Jewish tradition receives it as the prophecy of Isaiah son of Amoz, who spoke in Jerusalem in the days of the kings of Judah. The Talmud says that King Hezekiah and his circle wrote the book down. Many of its words of comfort are read in the synagogue as haftarot in the weeks after the Ninth of Av.",
+  "historians": "Scholars have found more than one period in the book. A long held view sees chapters 1-39 as rooted in Isaiah of the 8th century BCE, chapters 40-55 as the work of an unnamed prophet of the exile, and chapters 56-66 as from after the return. Recent study also stresses how the book holds together as a whole.",
+  "start": {
+    "ref": "40",
+    "why": "A fresh start in the book, opening with words of comfort to a people in exile."
+  },
+  "outline": [
+    {
+      "range": "1-12",
+      "title": "Judah and Jerusalem"
+    },
+    {
+      "range": "13-27",
+      "title": "The nations and the world"
+    },
+    {
+      "range": "28-39",
+      "title": "Woes, hopes and Hezekiah"
+    },
+    {
+      "range": "40-55",
+      "title": "Comfort and return"
+    },
+    {
+      "range": "56-66",
+      "title": "Life after the return"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:16-17",
+      "why": "Cease to do evil, learn to do well."
+    },
+    {
+      "ref": "2:4",
+      "why": "Swords beaten into plowshares."
+    },
+    {
+      "ref": "6:1-8",
+      "why": "The prophet's vision and call."
+    },
+    {
+      "ref": "11:6-9",
+      "why": "The wolf dwells with the lamb."
+    },
+    {
+      "ref": "40:1",
+      "why": "Comfort My people."
+    },
+    {
+      "ref": "52:13-53:12",
+      "why": "The servant of the Lord."
+    },
+    {
+      "ref": "58:6-7",
+      "why": "The fast God chooses."
+    }
+  ],
+  "themes": [
+    "Holiness of God",
+    "Justice",
+    "Exile and return",
+    "Zion restored",
+    "Peace among nations"
+  ],
+  "people": [
+    {
+      "name": "Isaiah"
+    },
+    {
+      "name": "Ahaz"
+    },
+    {
+      "name": "Hezekiah"
+    },
+    {
+      "name": "Sennacherib"
+    },
+    {
+      "name": "Cyrus"
+    }
+  ],
+  "places": [
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Zion"
+    },
+    {
+      "name": "Judah"
+    },
+    {
+      "name": "Assyria"
+    },
+    {
+      "name": "Babylon"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "tanakh",
+        "book": "psa"
+      },
+      "why": "Songs of praise, lament and trust."
+    },
+    {
+      "link": {
+        "work": "tanakh",
+        "book": "gen",
+        "chapter": 12
+      },
+      "why": "The call of Abraham, whom Isaiah holds up to the exiles (51:2)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Isaiah itself, in the Jewish Publication Society translation (1917)",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "tanakh",
+        "book": "isa"
+      }
+    },
+    {
+      "title": "Book of Isaiah, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Isaiah"
+    },
+    {
+      "title": "Babylonian Talmud, Bava Batra 14b-15a, Sefaria",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://www.sefaria.org/Bava_Batra.14b"
+    },
+    {
+      "title": "Shalom M. Paul, Isaiah 40-66: Translation and Commentary (Eerdmans, 2012)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

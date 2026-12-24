@@ -1,0 +1,160 @@
+{
+  "work": "quran",
+  "book": "quran",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Quran is the scripture of Islam, which Muslims receive as the word of God revealed in Arabic to the Prophet Muhammad. It has 114 chapters called surahs, made of verses called ayahs, and speaks of the oneness of God, guidance, mercy, earlier prophets and the Day of Judgment.",
+  "tradition": "In Islam the Quran is God's own speech, sent down to the Prophet Muhammad through the angel Gabriel over about 23 years in Mecca and Medina. Companions memorised and wrote down what he recited. It was gathered under the first caliph, Abu Bakr, and a standard copy was issued under the third, Uthman. Its Arabic is the Quran itself; translations are read as renderings of its meaning. Many Muslims learn the whole of it by heart.",
+  "historians": "Historians study the Quran as a text of the 7th century that emerged in western Arabia with Muhammad's preaching, and many manuscript fragments survive from before 800 CE. How and when the text reached its fixed form is discussed: some scholars see a more gradual process of collection than the traditional account, and a revisionist current since the 1970s has proposed later dates. Variant readings were also handed down, mostly with small differences.",
+  "start": {
+    "ref": "1",
+    "why": "The short opening surah, recited in the daily prayers, sums up praise and the request for guidance."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "The Opening"
+    },
+    {
+      "range": "2-9",
+      "title": "Long surahs, many from the Medina years"
+    },
+    {
+      "range": "10-56",
+      "title": "Signs, earlier prophets and the hereafter"
+    },
+    {
+      "range": "57-66",
+      "title": "A group of surahs from Medina"
+    },
+    {
+      "range": "67-114",
+      "title": "Shorter surahs, most from Mecca"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-7",
+      "why": "The Opening, a prayer for the straight path."
+    },
+    {
+      "ref": "2:255",
+      "why": "The Throne Verse, on God's knowledge and power."
+    },
+    {
+      "ref": "12:1-6",
+      "why": "The start of the story of Joseph, told in one surah."
+    },
+    {
+      "ref": "19:16-34",
+      "why": "Mary and the birth of Jesus."
+    },
+    {
+      "ref": "24:35",
+      "why": "The Light Verse."
+    },
+    {
+      "ref": "49:13",
+      "why": "Peoples made to know one another."
+    },
+    {
+      "ref": "96:1-5",
+      "why": "Held by tradition to be the first words revealed."
+    },
+    {
+      "ref": "112:1-4",
+      "why": "A short statement of God's oneness."
+    }
+  ],
+  "themes": [
+    "The oneness of God",
+    "Mercy",
+    "Guidance",
+    "Prophets and messengers",
+    "The Day of Judgment",
+    "Justice and care for the needy"
+  ],
+  "people": [
+    {
+      "name": "Muhammad"
+    },
+    {
+      "name": "Adam"
+    },
+    {
+      "name": "Noah"
+    },
+    {
+      "name": "Abraham"
+    },
+    {
+      "name": "Joseph"
+    },
+    {
+      "name": "Moses"
+    },
+    {
+      "name": "Mary"
+    },
+    {
+      "name": "Jesus"
+    }
+  ],
+  "places": [
+    {
+      "name": "Mecca"
+    },
+    {
+      "name": "Medina"
+    },
+    {
+      "name": "Sinai"
+    },
+    {
+      "name": "The Sacred Mosque"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "hadith",
+        "book": "bukhari"
+      },
+      "why": "Reports of the Prophet's words and deeds that Muslims read alongside the Quran."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "gen",
+        "chapter": 37
+      },
+      "why": "The account of Joseph in Genesis, to set beside surah 12."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Quran itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "quran",
+        "book": "quran"
+      }
+    },
+    {
+      "title": "Quran, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Quran"
+    },
+    {
+      "title": "History of the Quran, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Quran"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "work": "talmud",
+  "book": "berakhot",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Berakhot, meaning Blessings, is the first tractate of the Talmud. It starts from the question of when to recite the Shema and goes on to prayer, blessings over food and much else, mixing law with stories and reflections.",
+  "tradition": "Judaism holds the Talmud to be the great record of the Oral Torah: the Mishnah, redacted by Rabbi Judah haNasi, and the Gemara, the discussion of the sages upon it. Tradition ascribes the compiling of the Babylonian Talmud to Rav Ashi and Ravina. The laws of this tractate have shaped Jewish prayer.",
+  "historians": "The Mishnah was completed around 200 CE. The Babylonian Talmud grew from the debates of later sages in the academies of Babylonia; tradition places its compilation around 500 CE, though historians think it more likely the middle of the 6th century. The site numbers the sections by the folio pages of the printed Talmud.",
+  "start": {
+    "ref": "2",
+    "why": "It opens with the first question of the Mishnah and shows how the Gemara reasons."
+  },
+  "outline": [
+    {
+      "range": "2-13",
+      "title": "The times and manner of the Shema"
+    },
+    {
+      "range": "13-26",
+      "title": "Intention, exemptions and prayer times"
+    },
+    {
+      "range": "26-34",
+      "title": "The daily prayer"
+    },
+    {
+      "range": "35-53",
+      "title": "Blessings over food and after meals"
+    },
+    {
+      "range": "54-64",
+      "title": "Blessings for events, dreams and closing teachings"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "2",
+      "why": "From what time is the evening Shema recited?"
+    },
+    {
+      "ref": "7",
+      "why": "The sages ask what God prays."
+    },
+    {
+      "ref": "10:2-4",
+      "why": "Beruriah teaches to pray for the end of sins, not of sinners."
+    },
+    {
+      "ref": "17:4",
+      "why": "A prayer to guard the tongue."
+    },
+    {
+      "ref": "26:25-26",
+      "why": "The patriarchs and the three daily prayers."
+    },
+    {
+      "ref": "31",
+      "why": "Lessons on prayer drawn from Hannah."
+    },
+    {
+      "ref": "54",
+      "why": "A blessing for bad tidings as well as good."
+    },
+    {
+      "ref": "61:35-37",
+      "why": "Rabbi Akiva teaches Torah under Roman decree."
+    }
+  ],
+  "themes": [
+    "Prayer",
+    "Blessings",
+    "The Shema",
+    "Law and story",
+    "Love of God"
+  ],
+  "people": [
+    {
+      "name": "Rabbi Akiva"
+    },
+    {
+      "name": "Rabbi Meir"
+    },
+    {
+      "name": "Beruriah"
+    },
+    {
+      "name": "Rabbi Yohanan"
+    },
+    {
+      "name": "Rav"
+    },
+    {
+      "name": "Shmuel"
+    },
+    {
+      "name": "Hannah"
+    }
+  ],
+  "places": [
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Babylonia"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "mishnah",
+        "book": "berakhot"
+      },
+      "why": "The Mishnah that this tractate comments on."
+    },
+    {
+      "link": {
+        "work": "mishnah",
+        "book": "pirkei-avot"
+      },
+      "why": "Sayings of the sages on how to live."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tractate Berakhot itself, in the William Davidson translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "talmud",
+        "book": "berakhot"
+      }
+    },
+    {
+      "title": "Berakhot (tractate), Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Berakhot_(tractate)"
+    },
+    {
+      "title": "Talmud, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Talmud"
+    },
+    {
+      "title": "Adin Steinsaltz, Koren Talmud Bavli: Berakhot (Koren, 2012)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

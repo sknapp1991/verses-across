@@ -1,0 +1,108 @@
+{
+  "work": "upanishads",
+  "book": "isha",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Isha Upanishad is one of the shortest Upanishads, a brief poem of about eighteen verses. It opens by seeing everything that moves as hidden in the Lord, and it closes with prayers to the sun and to fire.",
+  "tradition": "Hindu tradition holds it as shruti, revealed scripture heard rather than composed by a human author. It stands as the fortieth and last chapter of the Shukla Yajurveda, and its name comes from its opening words. It is one of the principal Upanishads and a key text for the schools of Vedanta.",
+  "historians": "The author is not known. The text survives in two recensions, the Kanva and the Madhyandina, with seventeen or eighteen verses depending on the recension. Scholars group it with the Upanishads composed in verse, and its exact date is not settled.",
+  "start": {
+    "ref": "1",
+    "why": "It is short enough to read in one sitting, from the first verse to the closing prayers."
+  },
+  "outline": [
+    {
+      "range": "1:1-3",
+      "title": "Living, acting and letting go"
+    },
+    {
+      "range": "1:4-8",
+      "title": "The Self that moves and does not move"
+    },
+    {
+      "range": "1:9-14",
+      "title": "Pairs of knowledge and of cause"
+    },
+    {
+      "range": "1:15-18",
+      "title": "Prayers to Pushan and Agni"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1",
+      "why": "All that moves is to be hidden in the Lord."
+    },
+    {
+      "ref": "1:5",
+      "why": "The Self is far and also near."
+    },
+    {
+      "ref": "1:6-7",
+      "why": "Seeing all beings in the Self, and the end of sorrow."
+    },
+    {
+      "ref": "1:15",
+      "why": "The golden disk that covers the door of the True."
+    }
+  ],
+  "themes": [
+    "The Lord in all things",
+    "Action without clinging",
+    "The unity of the Self",
+    "Knowledge and its limits"
+  ],
+  "people": [
+    {
+      "name": "Pushan"
+    },
+    {
+      "name": "Agni"
+    },
+    {
+      "name": "Matarisvan"
+    }
+  ],
+  "places": [],
+  "readNext": [
+    {
+      "link": {
+        "work": "upanishads",
+        "book": "kena"
+      },
+      "why": "Another short Upanishad, asking what moves the mind and senses."
+    },
+    {
+      "link": {
+        "work": "upanishads",
+        "book": "katha"
+      },
+      "why": "A longer one, told as a talk between a boy and Death."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Isha Upanishad itself, in F. Max Muller's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "upanishads",
+        "book": "isha"
+      }
+    },
+    {
+      "title": "Isha Upanishad, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Isha_Upanishad"
+    },
+    {
+      "title": "Patrick Olivelle, The Early Upanisads (Oxford University Press, 1998)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

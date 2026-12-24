@@ -1,0 +1,122 @@
+{
+  "work": "zhuangzi",
+  "book": "zhuangzi",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Zhuangzi is one of the two founding books of Daoism, alongside the Tao Te Ching. Through stories, jokes and dialogues it praises freedom, spontaneity and living in step with the Tao, or Way.",
+  "tradition": "Tradition names the book for its author, Zhuang Zhou, known as Zhuangzi or Master Zhuang. The first seven chapters, called the inner chapters, have long been held to be wholly his own.",
+  "historians": "The work took shape in the late Warring States period (475-221 BCE). The complete text we have is a 33 chapter edition made around 300 CE by Guo Xiang from a longer one of 52. Many modern scholars still give the inner chapters to Zhuang Zhou; the others are generally seen as later layers by several hands.",
+  "start": {
+    "ref": "1",
+    "why": "The first chapter opens with a giant fish that becomes a giant bird, a fine taste of the whole book."
+  },
+  "outline": [
+    {
+      "range": "1-7",
+      "title": "The inner chapters"
+    },
+    {
+      "range": "8-22",
+      "title": "The outer chapters"
+    },
+    {
+      "range": "23-33",
+      "title": "The miscellaneous chapters"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1",
+      "why": "The great fish that turns into a bird."
+    },
+    {
+      "ref": "2:86",
+      "why": "Zhuangzi dreams he is a butterfly."
+    },
+    {
+      "ref": "3:5-8",
+      "why": "A cook whose blade stays sharp by following the Tao."
+    },
+    {
+      "ref": "17:1-3",
+      "why": "The river spirit sees the ocean."
+    },
+    {
+      "ref": "17:64-65",
+      "why": "The frog in the old well and the turtle of the sea."
+    }
+  ],
+  "themes": [
+    "The Way",
+    "Freedom and ease",
+    "Relativity of viewpoints",
+    "Life and death",
+    "Skill without strain"
+  ],
+  "people": [
+    {
+      "name": "Zhuangzi"
+    },
+    {
+      "name": "Confucius"
+    },
+    {
+      "name": "Lao Tzu"
+    },
+    {
+      "name": "Lieh Tzu"
+    },
+    {
+      "name": "Hui Tzu"
+    }
+  ],
+  "places": [
+    {
+      "name": "Lu"
+    },
+    {
+      "name": "Ch'u"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "tao-te-ching",
+        "book": "ttc"
+      },
+      "why": "The other founding book of Daoism."
+    },
+    {
+      "link": {
+        "work": "analects",
+        "book": "analects"
+      },
+      "why": "The Confucian voice that Zhuangzi often plays against."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Zhuangzi itself, in Herbert Giles's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "zhuangzi",
+        "book": "zhuangzi"
+      }
+    },
+    {
+      "title": "Zhuangzi (book), Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Zhuangzi_(book)"
+    },
+    {
+      "title": "Burton Watson, The Complete Works of Chuang Tzu (Columbia University Press, 1968)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

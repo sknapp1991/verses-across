@@ -1,0 +1,151 @@
+{
+  "work": "bible",
+  "book": "1sa",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "1 Samuel tells how Israel moves from rule by judges to rule by kings. It follows the prophet Samuel, the rise and fall of Saul, and the young David who must flee from him.",
+  "tradition": "It is part of the Nevi'im, where Samuel is one book. According to the Talmud, Samuel wrote it up to the account of his death, and the prophets Gad and Nathan completed it. Jewish and Christian tradition treat David's anointing as a turning point, linked with later hopes for his royal line.",
+  "historians": "Scholars see Samuel as part of a longer history from Deuteronomy to Kings, put together from older texts of various ages. Many hold that a first edition took shape around the reign of Josiah in the late 7th century BCE, with more added during the Babylonian exile, and that the work was largely complete by about 550 BCE.",
+  "start": {
+    "ref": "16",
+    "why": "The choosing of David begins the best known stretch of the story."
+  },
+  "outline": [
+    {
+      "range": "1-7",
+      "title": "Samuel and the ark"
+    },
+    {
+      "range": "8-15",
+      "title": "Saul becomes king and is rejected"
+    },
+    {
+      "range": "16-31",
+      "title": "David and Saul"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "2:1-10",
+      "why": "Hannah's song."
+    },
+    {
+      "ref": "3:1-10",
+      "why": "The boy Samuel is called."
+    },
+    {
+      "ref": "8:4-9",
+      "why": "The people ask for a king."
+    },
+    {
+      "ref": "16:7",
+      "why": "God looks on the heart."
+    },
+    {
+      "ref": "17:45-50",
+      "why": "David and Goliath."
+    },
+    {
+      "ref": "20:41-42",
+      "why": "David and Jonathan part."
+    },
+    {
+      "ref": "24:8-15",
+      "why": "David spares Saul."
+    }
+  ],
+  "themes": [
+    "Kingship",
+    "Prophet and king",
+    "The heart and appearances",
+    "Loyalty and jealousy",
+    "God's choosing"
+  ],
+  "people": [
+    {
+      "name": "Hannah"
+    },
+    {
+      "name": "Eli"
+    },
+    {
+      "name": "Samuel"
+    },
+    {
+      "name": "Saul"
+    },
+    {
+      "name": "Jonathan"
+    },
+    {
+      "name": "David"
+    },
+    {
+      "name": "Goliath"
+    },
+    {
+      "name": "Abigail"
+    }
+  ],
+  "places": [
+    {
+      "name": "Shiloh"
+    },
+    {
+      "name": "Ramah"
+    },
+    {
+      "name": "Gibeah"
+    },
+    {
+      "name": "Bethlehem"
+    },
+    {
+      "name": "Mount Gilboa"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "2sa"
+      },
+      "why": "David's reign follows directly."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "rut"
+      },
+      "why": "The family David comes from."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "psa",
+        "chapter": 57
+      },
+      "why": "A psalm headed with David's flight from Saul."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The First Book of Samuel itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "1sa"
+      }
+    },
+    {
+      "title": "Books of Samuel, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Books_of_Samuel"
+    }
+  ]
+}

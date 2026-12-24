@@ -1,0 +1,103 @@
+{
+  "work": "bible",
+  "book": "2jn",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Second John is one of the shortest books of the Bible, a note from someone who calls himself the elder. It asks a church, addressed as a chosen lady and her children, to keep loving one another and not to welcome teachers who deny that Jesus came in the flesh.",
+  "tradition": "Christian tradition has attributed it to John the apostle, the elder in old age, and reads it alongside First John and the gospel.",
+  "historians": "The writer does not give his name, and there is no agreement on who he was; most modern scholars do not identify him with the apostle. Its language is very close to Third John and to First John, and it is usually placed around the end of the 1st century.",
+  "start": {
+    "ref": "1",
+    "why": "The whole letter is one short chapter."
+  },
+  "outline": [
+    {
+      "range": "1:1-3",
+      "title": "Greeting to the chosen lady"
+    },
+    {
+      "range": "1:4-6",
+      "title": "Walking in love"
+    },
+    {
+      "range": "1:7-11",
+      "title": "A warning about teachers"
+    },
+    {
+      "range": "1:12-13",
+      "title": "Hopes for a visit"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:4",
+      "why": "Joy at children walking in truth."
+    },
+    {
+      "ref": "1:5-6",
+      "why": "The commandment to love."
+    },
+    {
+      "ref": "1:7",
+      "why": "Those who deny the coming in the flesh."
+    },
+    {
+      "ref": "1:12",
+      "why": "Better to speak face to face."
+    }
+  ],
+  "themes": [
+    "Truth",
+    "Love",
+    "Discernment"
+  ],
+  "people": [
+    {
+      "name": "The elder"
+    },
+    {
+      "name": "The chosen lady"
+    }
+  ],
+  "places": [
+    {
+      "name": "Ephesus"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "1jn"
+      },
+      "why": "A fuller treatment of the same concerns."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "3jn"
+      },
+      "why": "A companion note about hospitality."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Second Letter of John itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "2jn"
+      }
+    },
+    {
+      "title": "Second Epistle of John, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Second_Epistle_of_John"
+    }
+  ]
+}

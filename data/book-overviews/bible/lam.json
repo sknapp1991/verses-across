@@ -1,0 +1,120 @@
+{
+  "work": "bible",
+  "book": "lam",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Lamentations is a set of five poems grieving over Jerusalem after its destruction by Babylon in 586 BCE. It gives voice to loss, guilt and protest, with a turn toward hope at its center.",
+  "tradition": "It is one of the five scrolls in the Ketuvim, called Eikhah, How, and is read on Tisha B'Av, the fast that remembers the destruction of the Temples. Tradition ascribes it to Jeremiah, and Christian Bibles place it after his book. Some Christian churches read from it in the days before Easter.",
+  "historians": "The poems name no author. Most scholars today do not think Jeremiah wrote them, though they agree they were composed soon after the city fell. Opinions differ on whether one poet or several are at work. The first four poems are built on the letters of the Hebrew alphabet.",
+  "start": {
+    "ref": "3",
+    "why": "The central poem goes from deepest distress to remembered mercy."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "The lonely city"
+    },
+    {
+      "range": "2",
+      "title": "God's anger"
+    },
+    {
+      "range": "3",
+      "title": "One sufferer's lament and hope"
+    },
+    {
+      "range": "4",
+      "title": "The siege remembered"
+    },
+    {
+      "range": "5",
+      "title": "A communal prayer"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-4",
+      "why": "Jerusalem sits alone."
+    },
+    {
+      "ref": "2:11-13",
+      "why": "Grief for the children of the city."
+    },
+    {
+      "ref": "3:22-33",
+      "why": "Mercies new every morning."
+    },
+    {
+      "ref": "5:19-22",
+      "why": "A plea to be restored."
+    }
+  ],
+  "themes": [
+    "Grief",
+    "Sin and judgment",
+    "Honest protest",
+    "Hope in God's mercy"
+  ],
+  "people": [
+    {
+      "name": "Daughter Zion"
+    }
+  ],
+  "places": [
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Zion"
+    },
+    {
+      "name": "Judah"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "jer"
+      },
+      "why": "The prophet tradition links with these poems."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "psa",
+        "chapter": 137
+      },
+      "why": "A psalm from the same catastrophe."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "isa",
+        "chapter": 40
+      },
+      "why": "Words of comfort that answer the grief."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Book of Lamentations itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "lam"
+      }
+    },
+    {
+      "title": "Book of Lamentations, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Book_of_Lamentations"
+    }
+  ]
+}

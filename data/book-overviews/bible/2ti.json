@@ -1,0 +1,126 @@
+{
+  "work": "bible",
+  "book": "2ti",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Second Timothy is a letter in Paul's name written as from prison near the end of his life. It urges Timothy to hold on to what he has learned, to bear hardship and to keep teaching.",
+  "tradition": "Christian tradition holds it to be the last letter the apostle Paul wrote before his death, addressed to Timothy, whom he calls a beloved son. Its farewell words have long encouraged those in ministry.",
+  "historians": "Most modern scholars think the Pastoral Letters (First and Second Timothy and Titus) were written after Paul's death by a later follower in his name, citing vocabulary, style and church order unlike the undisputed letters. Some still hold that Paul wrote them, perhaps with a secretary. Dates for the group run from the late 1st century to the mid 2nd century. Of the three, this one is most often thought to have a claim to come from Paul. It reads in the manner of a farewell testament.",
+  "start": {
+    "ref": "1",
+    "why": "It opens with Paul's memory of Timothy's family and faith."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "Remembering and encouragement"
+    },
+    {
+      "range": "2",
+      "title": "Soldier, athlete and farmer"
+    },
+    {
+      "range": "3-4",
+      "title": "Hard times, scripture and farewell"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:5-7",
+      "why": "The faith of Lois and Eunice, and a spirit of power and love."
+    },
+    {
+      "ref": "2:1-7",
+      "why": "Pictures of endurance."
+    },
+    {
+      "ref": "2:11-13",
+      "why": "A saying about dying and living with Christ."
+    },
+    {
+      "ref": "3:14-17",
+      "why": "The use of the sacred writings."
+    },
+    {
+      "ref": "4:6-8",
+      "why": "I have finished my course."
+    }
+  ],
+  "themes": [
+    "Endurance",
+    "Handing on the faith",
+    "Scripture",
+    "Farewell"
+  ],
+  "people": [
+    {
+      "name": "Paul"
+    },
+    {
+      "name": "Timothy"
+    },
+    {
+      "name": "Lois"
+    },
+    {
+      "name": "Eunice"
+    },
+    {
+      "name": "Luke"
+    },
+    {
+      "name": "Mark"
+    }
+  ],
+  "places": [
+    {
+      "name": "Ephesus"
+    },
+    {
+      "name": "Rome"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "1ti"
+      },
+      "why": "The other letter to Timothy."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "act",
+        "chapter": 16
+      },
+      "why": "How Timothy joined Paul."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Second Letter to Timothy itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "2ti"
+      }
+    },
+    {
+      "title": "Second Epistle to Timothy, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Second_Epistle_to_Timothy"
+    },
+    {
+      "title": "Pastoral epistles, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Pastoral_epistles"
+    }
+  ]
+}

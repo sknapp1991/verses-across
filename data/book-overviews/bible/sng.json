@@ -1,0 +1,135 @@
+{
+  "work": "bible",
+  "book": "sng",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Song of Songs is a set of love poems in the voices of a woman, her beloved and a chorus. It dwells on longing, beauty and delight, with images of gardens, vineyards and spring.",
+  "tradition": "It is one of the five scrolls in the Ketuvim, linked by its heading with Solomon, and many Jews read it at Passover. Jewish tradition understands it as an image of the love between God and Israel. Christian tradition has read it as the love of Christ and the Church.",
+  "historians": "Author, date and origin are uncertain. Many scholars date it around the 3rd century BCE on the strength of its language, though others are not convinced that the language requires a late date. They mostly read it as poetry celebrating human love, and they debate whether it is one poem or an anthology. It has parallels with Egyptian and Mesopotamian love poetry.",
+  "start": {
+    "ref": "2",
+    "why": "The arrival of spring shows the beauty of the poetry at once."
+  },
+  "outline": [
+    {
+      "range": "1:1-2:7",
+      "title": "First exchanges of love"
+    },
+    {
+      "range": "2:8-3:5",
+      "title": "Spring and a night search"
+    },
+    {
+      "range": "3:6-5:1",
+      "title": "The procession and the garden"
+    },
+    {
+      "range": "5:2-6:3",
+      "title": "Loss and seeking"
+    },
+    {
+      "range": "6:4-8:14",
+      "title": "Praise and the strength of love"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "2:4",
+      "why": "His banner over her is love."
+    },
+    {
+      "ref": "2:10-13",
+      "why": "Rise up and come away."
+    },
+    {
+      "ref": "3:1-4",
+      "why": "A search through the city by night."
+    },
+    {
+      "ref": "4:12-15",
+      "why": "The enclosed garden."
+    },
+    {
+      "ref": "8:6-7",
+      "why": "Love is strong as death."
+    }
+  ],
+  "themes": [
+    "Love and desire",
+    "Longing and presence",
+    "Beauty",
+    "Nature",
+    "Faithfulness"
+  ],
+  "people": [
+    {
+      "name": "The woman, called the Shulamite"
+    },
+    {
+      "name": "Her beloved"
+    },
+    {
+      "name": "Daughters of Jerusalem"
+    },
+    {
+      "name": "Solomon"
+    }
+  ],
+  "places": [
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Lebanon"
+    },
+    {
+      "name": "En-gedi"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "gen",
+        "chapter": 2
+      },
+      "why": "The first garden and the first couple."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "psa",
+        "chapter": 45
+      },
+      "why": "A royal wedding song."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "hos",
+        "chapter": 2
+      },
+      "why": "God and Israel pictured as husband and wife."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Song of Songs itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "sng"
+      }
+    },
+    {
+      "title": "Song of Songs, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Song_of_Songs"
+    }
+  ]
+}

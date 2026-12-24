@@ -1,0 +1,114 @@
+{
+  "work": "upanishads",
+  "book": "kena",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Kena Upanishad is a short Upanishad that asks what power lies behind the mind, speech, sight and hearing. It answers in verse, then tells a story of the gods who meet Brahman and do not recognize it.",
+  "tradition": "Hindu tradition holds it as shruti, revealed scripture, belonging to the Samaveda. It is also called the Talavakara Upanishad, after the Brahmana in which it sits, and is counted among the principal Upanishads.",
+  "historians": "No human author is named. It was probably composed around the middle of the 1st millennium BCE. It joins verse and prose, and Paul Deussen suggested that the prose story is much older than the opening poem.",
+  "start": {
+    "ref": "1",
+    "why": "The opening questions set out what the whole Upanishad is about."
+  },
+  "outline": [
+    {
+      "range": "1",
+      "title": "What moves the mind and senses"
+    },
+    {
+      "range": "2",
+      "title": "Knowing and not knowing Brahman"
+    },
+    {
+      "range": "3",
+      "title": "The gods and the unknown being"
+    },
+    {
+      "range": "4",
+      "title": "Uma's answer and the closing teaching"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:1-2",
+      "why": "The pupil's question and the teacher's reply."
+    },
+    {
+      "ref": "1:5-9",
+      "why": "Brahman as what makes speech, thought, sight and breath possible."
+    },
+    {
+      "ref": "2:3",
+      "why": "It is understood by those who do not claim to understand it."
+    },
+    {
+      "ref": "3:1-12",
+      "why": "Fire and Wind cannot move a straw, and Indra meets Uma."
+    }
+  ],
+  "themes": [
+    "Brahman behind the senses",
+    "The limits of knowing",
+    "Humility of the gods",
+    "Penance, restraint and sacrifice"
+  ],
+  "people": [
+    {
+      "name": "The teacher and the pupil"
+    },
+    {
+      "name": "Agni"
+    },
+    {
+      "name": "Vayu"
+    },
+    {
+      "name": "Indra"
+    },
+    {
+      "name": "Uma"
+    }
+  ],
+  "places": [],
+  "readNext": [
+    {
+      "link": {
+        "work": "upanishads",
+        "book": "isha"
+      },
+      "why": "Another very short Upanishad."
+    },
+    {
+      "link": {
+        "work": "upanishads",
+        "book": "mundaka"
+      },
+      "why": "On the higher and the lower knowledge of Brahman."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Kena Upanishad itself, in F. Max Muller's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "upanishads",
+        "book": "kena"
+      }
+    },
+    {
+      "title": "Kena Upanishad, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Kena_Upanishad"
+    },
+    {
+      "title": "Patrick Olivelle, The Early Upanisads (Oxford University Press, 1998)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

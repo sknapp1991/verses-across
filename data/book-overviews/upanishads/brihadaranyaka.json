@@ -1,0 +1,133 @@
+{
+  "work": "upanishads",
+  "book": "brihadaranyaka",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "The Brihadaranyaka Upanishad is a large early Upanishad of teachings and debates about the Self, or Atman, and Brahman. Among its best known parts are the talks of the sage Yajnavalkya with his wife Maitreyi, with the woman Gargi and with King Janaka.",
+  "tradition": "Hindu tradition holds it as shruti, revealed scripture, belonging to the White Yajurveda, where it forms part of the Shatapatha Brahmana. It is one of the principal Upanishads and a key text for many schools of Hinduism.",
+  "historians": "It is one of the earliest Upanishads, estimated to have been composed about the 7th to 6th century BCE. Like the Chandogya it is seen as a collection of older pieces edited together. The Sanskrit survives in two recensions, the Madhyandina and the Kanva.",
+  "start": {
+    "ref": "9",
+    "why": "Yajnavalkya's talk with Maitreyi is clear and personal, and asks what could make us deathless."
+  },
+  "outline": [
+    {
+      "range": "1-5",
+      "title": "Creation and the Self"
+    },
+    {
+      "range": "6-11",
+      "title": "Gargya, Ajatasatru and Maitreyi"
+    },
+    {
+      "range": "12-20",
+      "title": "Debates at King Janaka's court"
+    },
+    {
+      "range": "21-26",
+      "title": "Yajnavalkya and Janaka; Maitreyi again"
+    },
+    {
+      "range": "27-41",
+      "title": "Shorter teachings"
+    },
+    {
+      "range": "42-46",
+      "title": "Closing rites and the line of teachers"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "3:10",
+      "why": "In the beginning was Brahman, which knew itself."
+    },
+    {
+      "ref": "9:2-5",
+      "why": "Maitreyi asks whether wealth can bring immortality."
+    },
+    {
+      "ref": "19:8-9",
+      "why": "The imperishable, told to Gargi."
+    },
+    {
+      "ref": "24:5",
+      "why": "As a person acts, so that person becomes."
+    },
+    {
+      "ref": "28:1-3",
+      "why": "One syllable, Da, heard as subdue, give and be merciful."
+    }
+  ],
+  "themes": [
+    "The Self and Brahman",
+    "Immortality",
+    "Action and its results",
+    "Questioning and debate"
+  ],
+  "people": [
+    {
+      "name": "Yajnavalkya"
+    },
+    {
+      "name": "Maitreyi"
+    },
+    {
+      "name": "Gargi"
+    },
+    {
+      "name": "Janaka"
+    },
+    {
+      "name": "Ajatasatru"
+    },
+    {
+      "name": "Uddalaka Aruni"
+    }
+  ],
+  "places": [
+    {
+      "name": "Videha"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "upanishads",
+        "book": "chandogya"
+      },
+      "why": "The other long early Upanishad."
+    },
+    {
+      "link": {
+        "work": "upanishads",
+        "book": "mundaka"
+      },
+      "why": "A short verse teaching on knowing Brahman."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Brihadaranyaka Upanishad itself, in F. Max Muller's translation",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "upanishads",
+        "book": "brihadaranyaka"
+      }
+    },
+    {
+      "title": "Brihadaranyaka Upanishad, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Brihadaranyaka_Upanishad"
+    },
+    {
+      "title": "Patrick Olivelle, The Early Upanisads (Oxford University Press, 1998)",
+      "kind": "modern",
+      "opened": false
+    }
+  ]
+}

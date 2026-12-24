@@ -12,9 +12,11 @@
  * "Sources" and the rest as "For further reading"; the check script requires at least one opened source beyond the
  * text itself.
  *
- * Publishing: an overview shows to everyone only with "published": true, and only once a second reader has checked it
- * (authoring.checkedBy; the check script refuses a published overview without one). Until then it shows only on a
- * founder's device, as a draft (overview-draft-slot.tsx), and is listed in the private lab.
+ * Publishing: every overview is public unless it says "draft": true. Whether a second reader has checked it against
+ * its sources (authoring.checkedBy) is said under the overview either way.
+ *
+ * Quotes: every phrase in double quotes anywhere in the prose must be inside one of "quotes", each of which names a
+ * verse of our own texts that holds those words (the check script reads the verse).
  */
 import { findBook, serverReadHref, type BookEntry } from "./catalog";
 import { bookLandingPath } from "./landing";
@@ -24,8 +26,8 @@ export type OverviewLink = { work: string; book: string; chapter?: number; verse
 export type BookOverview = {
   work: string;
   book: string;
-  /** Shown to everyone only when true (and checked); otherwise a founder's draft. */
-  published: boolean;
+  /** true: not shown anywhere on the site. */
+  draft?: boolean;
   authoring: {
     by: "ai";
     /** Who read it against its sources: null until a second reader has. */
@@ -38,6 +40,10 @@ export type BookOverview = {
   tradition: string;
   /** What historians think: dating and authorship, with their uncertainty. */
   historians: string;
+  /** Where a first-time reader could begin: a chapter or verses of this book ("1", "3:1-21"), and why. */
+  start: { ref: string; why: string };
+  /** The verses behind every double-quoted phrase above: the words as our text has them, and where. */
+  quotes?: { text: string; work: string; book: string; chapter: number; verse: string }[];
   /** Sections as ranges in this book: "1-11", "1:1-18", "25:19-36:43". */
   outline: { range: string; title: string }[];
   /** Key passages in this book: "3:16", "1:1-5"; label overrides "<Book> <ref>" (the Dhammapada's verses run on). */
@@ -98,9 +104,12 @@ function linkName(l: OverviewLink): string {
 
 export type OverviewView = {
   name: string;
-  published: boolean;
   checked: boolean;
   summary: string;
+  /** The summary's first sentence, and the rest (a phone in Simple mode starts with the first). */
+  lead: string;
+  rest: string;
+  start: { href: string; label: string; why: string };
   tradition: string;
   historians: string;
   outline: { range: string; href: string; label: string; title: string }[];
@@ -112,6 +121,13 @@ export type OverviewView = {
   sources: { title: string; kind: BookOverview["sources"][number]["kind"]; href?: string }[];
   furtherReading: { title: string; kind: BookOverview["sources"][number]["kind"]; href?: string }[];
 };
+
+/** The first sentence and the rest. (No lookbehind: Safari 15.6.) */
+export function splitSummary(s: string): { lead: string; rest: string } {
+  const m = /^[\s\S]*?[.?]["\u201d)]*(?=\s+["\u201c(]?[A-Z0-9]|\s*$)/.exec(s);
+  const lead = m ? m[0] : s;
+  return { lead, rest: s.slice(lead.length).trim() };
+}
 
 /** Everything the page draws, with its addresses worked out (book-overview.tsx; the same on the server and in a draft). */
 export function overviewView(o: BookOverview, refPublic: boolean): OverviewView {
@@ -129,9 +145,10 @@ export function overviewView(o: BookOverview, refPublic: boolean): OverviewView 
   const entry = (x: { name: string; ref?: string }) => ({ name: x.name, href: refPublic && x.ref ? `/ref/${x.ref}` : undefined });
   return {
     name,
-    published: o.published,
     checked: !!o.authoring.checkedBy,
     summary: o.summary,
+    ...splitSummary(o.summary),
+    start: { href: at(o.start.ref), label: `${name} ${o.start.ref}`, why: o.start.why },
     tradition: o.tradition,
     historians: o.historians,
     outline: o.outline.map((s) => ({ range: s.range, href: at(s.range), label: spanLabel(s.range), title: s.title })),
@@ -155,6 +172,7 @@ export function overviewWords(o: BookOverview): number {
     o.summary,
     o.tradition,
     o.historians,
+    o.start?.why ?? "",
     ...o.outline.map((s) => s.title),
     ...o.passages.map((p) => p.why),
     ...o.themes,

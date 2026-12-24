@@ -1,0 +1,141 @@
+{
+  "work": "bible",
+  "book": "2ch",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "2 Chronicles follows Judah from Solomon's building of the Temple to its destruction by Babylon. It gives special attention to worship and reform, and ends with the Persian king Cyrus inviting the exiles to go home.",
+  "tradition": "It is the second half of Divrei HaYamim, the last book of the Ketuvim, so the Hebrew Bible closes on the call to go up to Jerusalem. Jewish and Christian tradition long credited the work to Ezra. Christian Bibles place it before Ezra and Nehemiah.",
+  "historians": "Scholars commonly date Chronicles to between about 400 and 250 BCE and see it reworking earlier books, especially Samuel and Kings, for a community living under Persian or Greek rule. It concentrates on the southern kingdom and draws lessons from each reign. Its closing lines set the earliest possible date after Cyrus took Babylon in 539 BCE.",
+  "start": {
+    "ref": "20",
+    "why": "Jehoshaphat's prayer and deliverance show the book's outlook in one chapter."
+  },
+  "outline": [
+    {
+      "range": "1-9",
+      "title": "Solomon and the Temple"
+    },
+    {
+      "range": "10-28",
+      "title": "Kings of Judah, from Rehoboam to Ahaz"
+    },
+    {
+      "range": "29-32",
+      "title": "Hezekiah"
+    },
+    {
+      "range": "33-36",
+      "title": "Manasseh to the exile and the decree of Cyrus"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "6:18-21",
+      "why": "Solomon asks God to hear prayers made toward the house."
+    },
+    {
+      "ref": "7:13-15",
+      "why": "The promise to those who humble themselves and pray."
+    },
+    {
+      "ref": "20:12-17",
+      "why": "The battle is God's."
+    },
+    {
+      "ref": "30:18-20",
+      "why": "Hezekiah prays for those not ritually ready."
+    },
+    {
+      "ref": "33:12-13",
+      "why": "Manasseh repents and is restored."
+    },
+    {
+      "ref": "36:22-23",
+      "why": "The decree of Cyrus."
+    }
+  ],
+  "themes": [
+    "Seeking God",
+    "Humility and restoration",
+    "Temple worship",
+    "Reform",
+    "Return"
+  ],
+  "people": [
+    {
+      "name": "Solomon"
+    },
+    {
+      "name": "Rehoboam"
+    },
+    {
+      "name": "Jehoshaphat"
+    },
+    {
+      "name": "Hezekiah"
+    },
+    {
+      "name": "Manasseh"
+    },
+    {
+      "name": "Josiah"
+    },
+    {
+      "name": "Cyrus"
+    }
+  ],
+  "places": [
+    {
+      "name": "Jerusalem"
+    },
+    {
+      "name": "Judah"
+    },
+    {
+      "name": "Babylon"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "ezr"
+      },
+      "why": "Picks up with the decree of Cyrus."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "2ki"
+      },
+      "why": "The same years told from another angle."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "1ch"
+      },
+      "why": "The first half of the work."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Second Book of Chronicles itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "2ch"
+      }
+    },
+    {
+      "title": "Books of Chronicles, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Books_of_Chronicles"
+    }
+  ]
+}

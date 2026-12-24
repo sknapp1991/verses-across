@@ -1,0 +1,115 @@
+{
+  "work": "bible",
+  "book": "phm",
+  "authoring": {
+    "by": "ai",
+    "checkedBy": null,
+    "checkedOn": null
+  },
+  "summary": "Philemon is a brief personal letter from Paul, a prisoner, about a man named Onesimus. Paul asks Philemon to receive him back no longer as a slave only but as a beloved brother.",
+  "tradition": "Christian tradition receives it as a letter of the apostle Paul, with Timothy named beside him, to Philemon and the church that met in his house. It has often been read as a lesson in forgiveness and reconciliation.",
+  "historians": "It is counted among Paul's undisputed letters. It was written from prison, at Caesarea or Rome, somewhere around 57 to 62 CE. The letter does not condemn slavery outright, and readers have long discussed what exactly Paul was asking Philemon to do.",
+  "start": {
+    "ref": "1",
+    "why": "The whole letter is a single short chapter."
+  },
+  "outline": [
+    {
+      "range": "1:1-7",
+      "title": "Greeting and thanks"
+    },
+    {
+      "range": "1:8-21",
+      "title": "The appeal for Onesimus"
+    },
+    {
+      "range": "1:22-25",
+      "title": "A visit hoped for, and farewell"
+    }
+  ],
+  "passages": [
+    {
+      "ref": "1:4-7",
+      "why": "Thanks for Philemon's love and faith."
+    },
+    {
+      "ref": "1:8-11",
+      "why": "An appeal for the sake of love."
+    },
+    {
+      "ref": "1:15-16",
+      "why": "More than a servant, a brother."
+    },
+    {
+      "ref": "1:17-19",
+      "why": "Paul offers to repay any debt."
+    }
+  ],
+  "themes": [
+    "Reconciliation",
+    "Brotherhood",
+    "Persuasion by love"
+  ],
+  "people": [
+    {
+      "name": "Paul"
+    },
+    {
+      "name": "Timothy"
+    },
+    {
+      "name": "Philemon"
+    },
+    {
+      "name": "Apphia"
+    },
+    {
+      "name": "Onesimus"
+    },
+    {
+      "name": "Epaphras"
+    }
+  ],
+  "places": [
+    {
+      "name": "Colossae"
+    },
+    {
+      "name": "Rome"
+    }
+  ],
+  "readNext": [
+    {
+      "link": {
+        "work": "bible",
+        "book": "col"
+      },
+      "why": "A letter that also mentions Onesimus."
+    },
+    {
+      "link": {
+        "work": "bible",
+        "book": "gal",
+        "chapter": 3
+      },
+      "why": "Paul on all being one in Christ."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Letter to Philemon itself",
+      "kind": "text",
+      "opened": true,
+      "link": {
+        "work": "bible",
+        "book": "phm"
+      }
+    },
+    {
+      "title": "Epistle to Philemon, Wikipedia",
+      "kind": "modern",
+      "opened": true,
+      "url": "https://en.wikipedia.org/wiki/Epistle_to_Philemon"
+    }
+  ]
+}
