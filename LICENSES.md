@@ -472,6 +472,47 @@ intended.
 
 Each text was then checked by an independent whole-verse sample against the page images.
 
+## Gap list, batch 11: Old Testament Pseudepigrapha from R. H. Charles (added Dec 23 2026, `scripts/import-gap-11.ts`)
+
+Public domain (published 1913; G. Buchanan Gray died in 1922, R. H. Charles in 1931). The Psalms of Solomon (Gray's
+translation) and the Assumption of Moses (Charles's), from The Apocrypha and Pseudepigrapha of the Old Testament in
+English, ed. R. H. Charles, vol. 2 (Oxford: Clarendon Press, 1913). Introductions, footnotes and italics are left out;
+the daggers marking corrupt words and the thick type marking emended words are not shown (the words are kept); Gray's
+second, bracketed verse numbering is left out. The print's brackets of all three kinds and its points of omission are
+kept; damaged type is read as intended.
+
+- archive.org scan `apocryphapseudep0002rhch_w1w3` (base: Windows' OCR of its page images, settled against
+  archive.org's OCR of the same scan and of the Toronto copy of the same printing, `apocryphapseudep02charuoft`,
+  through its two OCR files `charles2` and `apocryphapseudep02charuoft`); every line read in full against the page
+  images, doubtful stops and brackets at 500 dpi in both scans.
+
+An independent whole-verse sample against the page images (about 70 verses, ~1,700 words) found 1 defect (a word at a
+page's end that the vote had paired with footnote text); it and its whole class (every word at a page's edge) were fixed.
+
+## Gap list, batch 12: the Tibetan Book of the Dead, the Smaller Sukhavati Sutra and the Heart Sutra (added Dec 23 2026, `scripts/import-gap-12.ts`)
+
+- The Tibetan Book of the Dead (Bardo Thödol), Lama Kazi Dawa-Samdup's English rendering, ed. W. Y. Evans-Wentz
+  (London: Oxford University Press, 1927): public domain in the US (published 1927). Evans-Wentz died in 1965 (Kazi
+  Dawa-Samdup in 1922), so the book may still be in copyright elsewhere; it is offered here as public domain in the US.
+  Later editions' added forewords
+  and commentary (Jung's, from 1957) are not used. Only the translated text (Book I, Book II, the Appendix of prayers
+  and the colophon); Evans-Wentz's preface, introduction, epigraphs, plates, footnotes and addenda are left out. Base:
+  Wikisource's transcription of the 1927 printing (Page:The Tibetan Book of the Dead (1927).djvu, its footnotes
+  left out; CC BY-SA text of a public-domain book, used for the public-domain wording only) and, for the 23 pages it
+  lacks, a transcription of the page images; each word settled by a vote of archive.org's OCR of the 1927 scan
+  `tibetanbookofdea0000unse_w2j5`, Windows' OCR of its page images, archive.org's OCR of
+  `the-tibetan-book-of-the-dead_202401` and of the 1957 edition `in.gov.ignca.16167`; every change, doubt and gap
+  read against the page images, and the 29 pages Wikisource has not proofread read in full. The print's own forms are
+  kept ("Tahdol", "sangsaric"); the manuscript folio bars the print sets in three places are left out with the notes.
+- The Smaller Sukhâvatî-vyûha and the Larger and Smaller Pragñâ-pâramitâ-hridaya-sûtra (Heart Sutra), tr. F. Max
+  Müller, in Buddhist Mahâyâna Texts, Part II (Sacred Books of the East 49; Oxford: Clarendon Press, 1894): public
+  domain. Transcribed from the page images of archive.org's scan `buddhistmahy02cowe`, every word checked against
+  archive.org's OCR of that scan and of `buddhistmahayana0049vari`, `buddhistmahynate0049unse` and
+  `mlbd.buddhistmahayana0000vol-49.unse_o9r1` (the Delhi photographic reprint); Müller's footnotes and his note after
+  the Sukhâvatî-vyûha are left out; the series' italic letters are given as plain letters.
+
+Each text was then checked by an independent whole-verse sample against the page images (the SBE texts read in full).
+
 ## Gap list, batch 5: the Amazulu, Parts II-IV, and Plotinus' Second Ennead (added Dec 23 2026, `scripts/import-gap-5.ts`)
 
 Public domain in the United States (published 1868-1921); editions, translators and sources are in each version's
