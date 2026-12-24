@@ -7,7 +7,8 @@
  */
 import { SITE_HOST, SITE_NAME } from "@/lib/site";
 import { stripEntities } from "./entities";
-import { chapterTitle, DEFAULT_VERSIONS, findBook, getVersion } from "./catalog";
+import { defaultVersionIds, getVersion } from "./catalog";
+import { passageRef } from "./passage-ref";
 import { fetchBook } from "./chapter-store";
 import { findRefs, type FoundRef } from "./refs";
 import { REF_PUBLIC } from "./ref";
@@ -55,7 +56,7 @@ const MAX_REFS = 15;
 const MAX_VERSES = 8; // per passage
 
 async function passageText(r: FoundRef, versionsHere: string[], workHere?: string) {
-  const id = (r.ref.work === workHere ? versionsHere[0] : undefined) ?? DEFAULT_VERSIONS[r.ref.work]?.[0];
+  const id = (r.ref.work === workHere ? versionsHere[0] : undefined) ?? defaultVersionIds(r.ref.work)[0];
   if (!id) return null;
   try {
     const book = await fetchBook(r.ref.work, id, r.ref.book);
@@ -65,7 +66,7 @@ async function passageText(r: FoundRef, versionsHere: string[], workHere?: strin
       (x) => !x.cont && x.t && parseInt(x.v, 10) >= from && parseInt(x.v, 10) <= Math.min(to, from + MAX_VERSES - 1),
     );
     if (!verses.length) return null;
-    const title = `${chapterTitle(findBook(r.ref.work, r.ref.book), r.ref.chapter, r.ref.book)}${r.verse ? `:${r.verse}${r.to ? `–${r.to}` : ""}` : ""}`;
+    const title = passageRef(r.ref, r.verse, r.to);
     const more = r.to && parseInt(r.to, 10) > from + MAX_VERSES - 1 ? " …" : "";
     const body = verses.length === 1 ? verses[0].t : verses.map((x) => `[${x.v}] ${x.t}`).join(" ");
     return `${title} (${getVersion(id)?.abbr ?? id}): ${body}${more}`;

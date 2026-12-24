@@ -38,6 +38,14 @@ export const FALLBACK_BETA = "server-side-fallback-2026-07-01";
 /** Model calls per question, retries included. */
 export const MAX_STEPS = 6;
 export const OUT_OF_ROOM = "(I ran out of room; ask me to continue.)";
+/**
+ * Working notes ("I'll check the site's themes…") must not reach the reader (user test, Dec 23). The prompt forbids
+ * them; as a backstop, each step's opening text is held back until it is longer than this, and dropped when a tool
+ * call follows it in the same step (a real answer that long streams as before; a short one shows when the step ends).
+ */
+export const HOLD_CHARS = 200;
+/** Added to the tool result after held-back text, so real words in it are not lost. */
+export const NOT_SHOWN = "(Your text before this call was not shown to the reader. If it said something the reader needs, say it again in your answer; never repeat a note about what you are looking up.)";
 
 /** What the loop needs of the SDK client (Anthropic satisfies it; the tests pass a stub). */
 export type HelperStream = AsyncIterable<BetaRawMessageStreamEvent> & { finalMessage(): Promise<BetaMessage>; abort(): void };
@@ -120,19 +128,39 @@ export async function runHelperLoop(o: LoopOptions): Promise<LoopResult> {
 
     let message: BetaMessage;
     let stepText = false;
+    // this step's opening text, held until it is clearly an answer (HOLD_CHARS) or the step ends without a tool call
+    let held = "";
+    let dropped = false; // held text was dropped: the model is told with the next tool result
+    let holding = true;
+    const send = (d: string) => {
+      emit({ t: "text", d });
+      stepText = true;
+      if (d.trim()) textSoFar = true;
+      else if (d === "\n\n") textSoFar = false; // a paragraph break: nothing new after it yet
+    };
+    const out = (d: string) => {
+      if (!holding) return send(d);
+      held += d;
+      if (held.trim().length > HOLD_CHARS) {
+        holding = false;
+        send(held);
+        held = "";
+      }
+    };
     try {
       const stream = o.client.beta.messages.stream(params);
       const stop = () => stream.abort();
       o.signal?.addEventListener("abort", stop);
       try {
         for await (const ev of stream) {
-          if (ev.type === "content_block_start" && ev.content_block.type === "text" && textSoFar) {
-            emit({ t: "text", d: "\n\n" }); // a new paragraph after a tool step or an earlier text block
-            textSoFar = false;
+          if (ev.type === "content_block_start" && ev.content_block.type === "text" && (textSoFar || held.trim())) {
+            out("\n\n"); // a new paragraph after a tool step or an earlier text block
+          } else if (ev.type === "content_block_start" && (ev.content_block.type === "tool_use" || ev.content_block.type === "server_tool_use") && holding && held) {
+            log("helper: working note held back", { chars: held.length }); // the length only, never the text
+            if (held.trim()) dropped = true;
+            held = "";
           } else if (ev.type === "content_block_delta" && ev.delta.type === "text_delta" && ev.delta.text) {
-            emit({ t: "text", d: ev.delta.text });
-            textSoFar = true;
-            stepText = true;
+            out(ev.delta.text);
           }
         }
         message = await stream.finalMessage();
@@ -168,6 +196,14 @@ export async function runHelperLoop(o: LoopOptions): Promise<LoopResult> {
     }
 
     const { echo, toolUses } = afterFallback(message.content);
+    // held text: the answer when no tool call follows (sent now), a working note when one does (dropped)
+    if (held) {
+      if (toolUses.length) {
+        log("helper: working note held back", { chars: held.length });
+        if (held.trim()) dropped = true;
+      } else send(held);
+      held = "";
+    }
     if (message.stop_reason === "pause_turn") {
       messages.push({ role: "assistant", content: echo as BetaContentBlockParam[] });
       continue;
@@ -194,7 +230,9 @@ export async function runHelperLoop(o: LoopOptions): Promise<LoopResult> {
       if (r.endTurn && !r.isError) ended = true;
       if (r.status) emit({ t: "status", d: r.status });
       if (r.action && r.line) emit({ t: "action", action: r.action, line: r.line });
-      results.push({ type: "tool_result", tool_use_id: tu.id, content: r.text, ...(r.isError ? { is_error: true } : {}) });
+      // the first result says so when the text before the call was held back (it may have been more than a note)
+      const content = dropped && !results.length ? `${r.text}\n\n${NOT_SHOWN}` : r.text;
+      results.push({ type: "tool_result", tool_use_id: tu.id, content, ...(r.isError ? { is_error: true } : {}) });
       runs.push(r);
     }
     // A question to the reader (ask_choice): the answer comes as their next message, so this one ends here.

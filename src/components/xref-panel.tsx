@@ -12,7 +12,8 @@ import { selectXref, useUi } from "@/lib/ui-store";
 import { useReaderState } from "./use-reader-state";
 import { askAboutVerse, sendAi, useAiChat } from "@/lib/ai-chat";
 import { LIBRARY_SHELVES, shelvesOf, sideOfWork } from "@/lib/side";
-import { BOOK_SHELVES, catalog, chapterTitle, isLiteratureWork, DEFAULT_VERSIONS, findBook, getVersion, readHref, type BookRef } from "@/lib/catalog";
+import { BOOK_SHELVES, catalog, isLiteratureWork, defaultVersionIds, findBook, getVersion, readHref, type BookRef } from "@/lib/catalog";
+import { passageRef } from "@/lib/passage-ref";
 import { fetchBook } from "@/lib/chapter-store";
 import { loadThemeIndex, loadThemeRefs } from "@/lib/themes";
 import { updateSettings, useMediaQuery, useSettings, WIDE_QUERY } from "@/lib/settings";
@@ -67,8 +68,8 @@ const useXrefSelection = () =>
     () => selected,
     () => EMPTY,
   );
-/** "John 3:16" or "John 3:16, 18, 20" */
-const selectionLabel = (sel: Sel[]) => (sel.length ? `${chapterTitle(findBook(sel[0].work, sel[0].book), sel[0].chapter, sel[0].book)}:${sel.map((x) => x.verse).join(", ")}` : "");
+/** "John 3:16" or "John 3:16, 18, 20" ("Frankenstein, Chapter 1, para. 2" for a Library book) */
+const selectionLabel = (sel: Sel[]) => (sel.length ? passageRef(sel[0], sel.map((x) => x.verse).join(", ")) : "");
 
 const files = new Map<string, Promise<Record<string, [string, number][]>>>();
 function loadXref(work: string, book: string) {
@@ -85,8 +86,7 @@ const parseRef = (s: string, score: number): Hit => {
   const [c, v] = cv.split(":");
   return { work, book, chapter: Number(c), v, score };
 };
-const label = (h: { work: string; book: string; chapter: number; v: string }) =>
-  `${chapterTitle(findBook(h.work, h.book), h.chapter, h.book)}:${h.v}`;
+const label = (h: { work: string; book: string; chapter: number; v: string }) => passageRef(h, h.v);
 const religionOf = (work: string, book: string) => findBook(work, book)?.religion;
 
 export function XrefToggle({ full = false, tile = false, onToggle }: { full?: boolean; tile?: boolean; onToggle?: (on: boolean) => void }) {
@@ -141,7 +141,8 @@ function useVerseText(h: Hit | null) {
   const k = h ? `${h.work}/${h.book}/${h.chapter}:${h.v}` : "";
   useEffect(() => {
     if (!h) return;
-    const id = DEFAULT_VERSIONS[h.work]?.[0];
+    // (defaultVersionIds: a Library book has no DEFAULT_VERSIONS row, so its first edition; user test Dec 23, H1)
+    const id = defaultVersionIds(h.work)[0];
     if (!id) return;
     let live = true;
     fetchBook(h.work, id, h.book)
@@ -507,7 +508,7 @@ function XrefBody({ bookRef, versions, phone = false, peek = false, onToggle }: 
 
 function HitRow({ h, versions, from }: { h: Hit; versions?: string[]; from: string }) {
   const text = useVerseText(h);
-  const ver = getVersion(DEFAULT_VERSIONS[h.work]?.[0] ?? "");
+  const ver = getVersion(defaultVersionIds(h.work)[0] ?? "");
   return (
     <li className="rounded-lg border border-line bg-raised/50 px-2 py-1.5">
       <div className="flex items-baseline gap-2">

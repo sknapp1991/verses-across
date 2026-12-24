@@ -24,6 +24,7 @@ import type { Theme, ThemeSummary } from "../src/lib/themes";
 import { readFileSync } from "node:fs";
 import { PUBLIC_LAB_PAGES } from "../src/lib/study-lab";
 import { POP_PAGES, popIndexable } from "../src/lib/pop-pages";
+import { stubTarget } from "../src/lib/stub-chapters";
 
 let failed = 0;
 let passed = 0;
@@ -49,7 +50,8 @@ function oldSitemap(side: Side): string[] {
   for (const w of catalog.works.filter((w) => sideOfWork(w.id) === side))
     for (const b of booksOfWork(w.id)) {
       const last = isLiteratureWork(w.id) ? 1 : b.chapters!;
-      for (let c = 1; c <= last; c++) urls.push(`${SITE}${chapterPath({ work: w.id, book: b.id, chapter: c })}`);
+      // (Dec 23, E1) less the Tipitaka's note-only chapters ("see chapter 304"): noindex, canonical to that chapter
+      for (let c = 1; c <= last; c++) if (stubTarget(w.id, b.id, c) === undefined) urls.push(`${SITE}${chapterPath({ work: w.id, book: b.id, chapter: c })}`);
     }
   urls.push(`${SITE}${DIRECTORY[side]}`);
   // (Dec 3) the works' and books' own pages

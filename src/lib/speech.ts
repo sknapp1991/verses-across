@@ -90,8 +90,8 @@ if (typeof document !== "undefined")
     hiddenStop = null;
     const [work, book, ch, v] = s.where.replace(":", "/").split("/");
     const time = new Date(s.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-    void Promise.all([import("./ui-store"), import("./catalog")]).then(([{ toast }, { chapterTitle, findBook }]) => {
-      const place = book ? `${chapterTitle(findBook(work, book), Number(ch), book)}${v ? `:${v}` : ""}` : "";
+    void Promise.all([import("./ui-store"), import("./passage-ref")]).then(([{ toast }, { passageRef }]) => {
+      const place = book ? passageRef({ work, book, chapter: Number(ch) }, v) : "";
       toast(`Listening stopped${place ? ` at ${place}` : ""} at ${time} while the screen was off: ${s.why}.`, 9000);
     });
   });

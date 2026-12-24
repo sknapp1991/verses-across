@@ -6,6 +6,7 @@ import raw from "../../data/catalog.json";
 import lit from "../../data/literature-catalog.json";
 import type { Catalog, CatalogItem, Collection, Religion, Version } from "./schema";
 import { LIBRARY_SHELVES, ORIGINS, SITE_SIDE, type Side } from "./site";
+import { litChapterTitle } from "./lit-labels";
 
 type LitEdition = [gid: number, language: string, abbr: string, year: number, author: string, translator: string | null, yearNote: string | null];
 type LitBook = [work: string, book: string, title: string, chapters: number, editions: LitEdition[]];
@@ -445,5 +446,8 @@ export function sortVersions(ids: string[]): string[] {
 /** "Genesis 1", "Psalm 23" (uses the book's singular chapterName when it has one). */
 export function chapterTitle(book: CatalogItem | undefined, chapter: number, fallback = ""): string {
   const name = book?.chapterName ?? book?.name ?? fallback;
+  // a Library book: its own label ("Frankenstein, Chapter 1" for file 5; the address keeps the file number)
+  const own = book?.work && isLiteratureWork(book.work) ? litChapterTitle(book.work, name, chapter) : undefined;
+  if (own) return own;
   return name.endsWith(".") ? `${name}${chapter}` : `${name} ${chapter}`; // "SN 12." + 2 → "SN 12.2"
 }

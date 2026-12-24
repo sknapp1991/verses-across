@@ -7,7 +7,8 @@
  * Tool results are short (a few hundred words at most): they go back into the conversation, so long ones cost tokens
  * on every later step.
  */
-import { booksOfWork, catalog, chapterTitle, DEFAULT_VERSIONS, findBook, getVersion, serverReadHref, sideOfWork, versionsForWork, type BookRef } from "../catalog";
+import { booksOfWork, catalog, chapterTitle, DEFAULT_VERSIONS, findBook, getVersion, isLiteratureWork, serverReadHref, sideOfWork, versionsForWork, type BookRef } from "../catalog";
+import { passageRef } from "../passage-ref";
 import { AUTHENTICITY_LABEL, authenticityLineForAI, workAuthenticity } from "../authenticity";
 import { findRefs } from "../refs";
 import { getLanguage } from "../languages";
@@ -105,7 +106,15 @@ export function resolveRefText(text: string, preferWork?: string): BookRef | nul
   return m ? resolveRef(m[1], Number(m[2]), undefined, preferWork) : null;
 }
 
-export const refLabel = (r: BookRef, verse?: string) => `${chapterTitle(findBook(r.work, r.book), r.chapter, r.book)}${verse ? `:${verse}` : ""}`;
+/**
+ * A passage as the model reads it in tool results. A Library book is named by its own label, plus the chapter number
+ * the tools take (file numbers: Frankenstein's "Chapter 1" is chapter 5), so what it reads and what it can call agree:
+ * "Frankenstein, Chapter 1, para. 2 (chapter 5 in tool calls)". Scripture as before ("John 3:16").
+ */
+export const refLabel = (r: BookRef, verse?: string) =>
+  isLiteratureWork(r.work) ? `${passageRef(r, verse)} (chapter ${r.chapter} in tool calls)` : `${chapterTitle(findBook(r.work, r.book), r.chapter, r.book)}${verse ? `:${verse}` : ""}`;
+/** The same passage as the reader sees it (source chips, status lines): no tool numbers. */
+const shownLabel = (r: BookRef, verse?: string) => (isLiteratureWork(r.work) ? passageRef(r, verse) : refLabel(r, verse));
 
 /**
  * A chapter as a source: its label ("John 3:16-18") and its address on this site, with the versions read (no ?v= for
@@ -117,7 +126,8 @@ export function passageSource(ref: BookRef, versions?: string[], verses?: string
   if (!entry?.chapters || ref.chapter < 1 || ref.chapter > entry.chapters) return null;
   const first = verses ? /^\s*(\d{1,4})/.exec(verses)?.[1] : undefined;
   const range = verses?.trim().replace(/\s+/g, "");
-  const label = `${refLabel(ref)}${range && /^[\d,:\u2013-]{1,20}$/.test(range) ? `:${range.replace(/\u2013/g, "-")}` : ""}`;
+  const ok = range && /^[\d,:\u2013-]{1,20}$/.test(range) ? range.replace(/\u2013/g, "-") : undefined;
+  const label = isLiteratureWork(ref.work) ? shownLabel(ref, ok) : `${refLabel(ref)}${ok ? `:${ok}` : ""}`;
   return { kind: "passage", label: label.slice(0, 120), href: serverReadHref({ work: ref.work, book: ref.book, chapter: ref.chapter }, versions?.length ? versions : undefined, first) };
 }
 
@@ -156,7 +166,7 @@ export async function getPassage(input: ToolInput<"get_passage">, ctx: ToolCtx):
   const ref = resolveRef(input.book, input.chapter, input.work, ctx.page?.work);
   if (!ref) return { text: `No chapter "${input.book} ${input.chapter}" on this site. Check the book name (catalog_lookup) and chapter number.`, isError: true };
   const { ids, unknown } = resolveVersions(ref.work, input.versions, ctx.page);
-  const lines: string[] = [`${refLabel(ref)}${input.verses ? `:${input.verses}` : ""}`];
+  const lines: string[] = [refLabel(ref, input.verses)]; // ("John 3:16"; a Library book also gives its tool chapter number)
   if (unknown.length) lines.push(`(Not available for this work: ${unknown.join(", ")}.)`);
   const budget = Math.floor(MAX_RESULT / Math.max(1, Math.min(ids.length, 3)));
   const read: string[] = [];
@@ -180,7 +190,7 @@ export async function getPassage(input: ToolInput<"get_passage">, ctx: ToolCtx):
   // doesn't already have them all on screen (else the reader's own versions open, unchanged)
   const mine = ctx.page?.work === ref.work ? (ctx.page.versions ?? []).map((v) => v.id) : [];
   const src = read.length ? passageSource(ref, read.every((id) => mine.includes(id)) ? undefined : read, input.verses) : null;
-  return { text: lines.join("\n"), status: `Reading ${refLabel(ref)}…`, ...(src ? { sources: [src] } : {}) };
+  return { text: lines.join("\n"), status: `Reading ${shownLabel(ref)}…`, ...(src ? { sources: [src] } : {}) };
 }
 
 /* ---------- search_texts (the same index and word rules as the app's Search, src/lib/search.ts) ---------- */
@@ -360,6 +370,22 @@ export function openPassage(input: ToolInput<"open_passage">, page?: PageContext
     const langs = [...new Set(versions.slice(1).map((id) => getLanguage(getVersion(id)?.language ?? "en").name))];
     const firstLang = getLanguage(getVersion(versions[0])?.language ?? "en").name;
     const others = langs.filter((l) => l !== firstLang);
+    // Simple mode shows only the first version (mode-versions.ts simpleVersions): never say the others are beside it.
+    // The address still carries them all, so switching to Advanced shows them side by side.
+    if (page?.mode === "simple" && versions.length > 1) {
+      const shown = versions[0];
+      const hidden = versions.slice(1).map((id) => `${abbr(id)} (${getLanguage(getVersion(id)?.language ?? "en").name})`);
+      const action: HelperAction = { kind: "open_passage", ref, ...(input.verse ? { verse: input.verse } : {}), versions };
+      const line = `Opened ${refLabel(ref, input.verse)} in ${abbr(shown)} (Simple mode shows one version)`;
+      return {
+        action,
+        line,
+        text:
+          `Done on the reader's screen: ${line}. The reader is in Simple mode, which shows one version at a time, so only ${abbr(shown)} is showing now; ${hidden.join(", ")} is NOT beside it. ` +
+          `Tell the reader that plainly in one short sentence (never say the other versions are showing), and that Advanced mode shows versions side by side. ` +
+          `If they want that, call propose_settings with mode "advanced" (a card they apply with one tap; the chapter then shows them side by side), or they can pick ${abbr(versions[1])} instead from the versions chip.`,
+      };
+    }
     extra = others.length ? ` · ${others.join(", ")} beside it` : ` · ${versions.map(abbr).join(", ")}`;
   }
   return done({ kind: "open_passage", ref, ...(input.verse ? { verse: input.verse } : {}), ...(versions ? { versions } : {}) }, `Opened ${refLabel(ref, input.verse)}${extra}`);

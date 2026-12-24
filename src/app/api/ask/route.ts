@@ -27,10 +27,11 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
-import { ASK_SYSTEM as ASK_SCRIPTURES, ASK_SYSTEM_LIBRARY } from "@/lib/ai";
+import { ANSWER_LENGTH, ANSWER_LENGTH_DEEP, ASK_SYSTEM as ASK_SCRIPTURES, ASK_SYSTEM_LIBRARY, DEEP_REQUEST_LINE } from "@/lib/ai";
 import { SITE_ORIGIN, SITE_SIDE } from "@/lib/site";
 import { encodeEvent, type HelperEvent } from "@/lib/helper/protocol";
 import { HELPER_SYSTEM, pageContextText } from "@/lib/helper/prompt";
+import { bookFactsBlock } from "@/lib/helper/book-facts";
 import { fallbackAuthenticityLines } from "@/lib/authenticity";
 import { CARE_RULES, careLevel } from "@/lib/helper/care";
 import { FALLBACK_HONESTY_RULES, referenceNotesBlock } from "@/lib/helper/honesty";
@@ -371,10 +372,10 @@ function fallbackSystem(context: Body["context"], deep: boolean, notes = "", pag
   const sys = [
     deep
       ? ASK_SYSTEM.replace(
-          "Be concise (under 300 words unless asked for more).",
+          ANSWER_LENGTH,
           library
-            ? "In-depth mode: give a thorough answer (about 600–1,000 words): the historical and literary context, the author's life and times where they matter, how the main critics read it, and connections to other parts of the book and other works."
-            : "In-depth mode: give a thorough answer (about 600–1,000 words): the historical and literary context, the key original-language words, how the main traditions and scholars read it, and connections to related passages.",
+            ? `${ANSWER_LENGTH_DEEP} Cover the historical and literary context, the author's life and times where they matter, how the main critics read it, and connections to other parts of the book and other works.`
+            : `${ANSWER_LENGTH_DEEP} Cover the historical and literary context, the key original-language words, how the main traditions and scholars read it, and connections to related passages.`,
         )
       : ASK_SYSTEM,
     library
@@ -583,7 +584,11 @@ export async function POST(request: Request) {
     const verse = b.verse
       ? cutText([`About ${b.verse.reference}:`, ...b.verse.texts.map((t) => `- ${t.abbr} (${t.language}, ${t.name}): "${t.text}"`)].join("\n"), MAX_VERSE_BLOCK) + "\n"
       : "";
-    const q = `${pageContextText(b.page)}\n${verse}${b.question || "Please explain this verse."}`;
+    // In depth (one length rule, lib/ai.ts) and the checked "who wrote it" lines for the books asked about
+    // (helper/book-facts.ts; user test Dec 23), in the reader's message so every service sees them
+    const prevQuestion = [...(b.history ?? [])].reverse().find((t) => t.role === "user")?.text ?? "";
+    const facts = b.question && !library ? bookFactsBlock(b.question, prevQuestion) : "";
+    const q = `${pageContextText(b.page)}${deep ? `\n${DEEP_REQUEST_LINE}` : ""}${facts ? `\n${facts}` : ""}\n${verse}${b.question || "Please explain this verse."}`;
     turns = trimHistory([...(b.history ?? []), { role: "user", text: q }]);
   }
   if (!turns.length) return Response.json({ error: "Bad request" }, { status: 400 });

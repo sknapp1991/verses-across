@@ -56,6 +56,8 @@ import { ENTITY, stripEntities } from "@/lib/entities";
 import { REF_PUBLIC } from "@/lib/ref";
 
 import { findRefs } from "@/lib/refs";
+import { findSiteLinks, mentionsThemePath } from "@/lib/helper/answer-links";
+import { loadThemeIndex } from "@/lib/themes";
 import { getItem, saveNote, type StudyRef } from "@/lib/study";
 import { buildShareText, shareText } from "@/lib/ai-share";
 import { CloseIcon, CopyIcon, DockRightIcon, FloatIcon, MinusIcon, NoteIcon, SendIcon, ShareIcon, SparkIcon, StopIcon, TrashIcon } from "./icons";
@@ -667,6 +669,7 @@ export function AiWindow({ dockable = false }: { dockable?: boolean | "page" }) 
 const Rich = memo(function Rich({ text: raw, preferWork, profiles, ownSources }: { text: string; preferWork?: string; profiles?: ProfileIndex | null; ownSources?: boolean }) {
   // A person / place mark still being written ("[[Mount Sinai|Si") stays hidden until it closes.
   const text = raw.replace(/\[\[[^\]\n]*\]?$/, "");
+  useThemeIds(mentionsThemePath(text));
   // rendering runs in reading order, so the linker sees each name's first mention first
   const L = profiles ? newLinker(profiles, stripEntities(text)) : undefined;
   const inline = (t: string) => inlineRich(t, preferWork, L);
@@ -876,10 +879,16 @@ const marked = (w: string, before: string) => /[^\x00-\x7F]|['’‘]/.test(w) |
 const lookupable = (w: string, before: string): "sure" | "check" | null =>
   !looksForeign(w) || w.length < 3 ? null : marked(w, before) ? "sure" : w.length >= 4 ? "check" : null;
 function withWords(s: string, preferWork?: string, L?: ProfileLinker, pre = "", post = ""): ReactNode {
-  const refs = findRefs(s, preferWork);
+  // our own pages named in the answer (/themes/forgiveness, [a theme](/themes/x)): tappable, checked paths only
+  const site = findSiteLinks(s, themeIds);
+  const inSite = (a: number, b: number) => site.some((l) => a < l.end && b > l.start);
+  const refs = findRefs(s, preferWork).filter((r) => !inSite(r.start, r.end));
   type Piece = { start: number; end: number; node: (k: number) => ReactNode };
-  const pieces: Piece[] = refs.map((r) => ({ start: r.start, end: r.end, node: (k) => <RefLink key={k} r={r} /> }));
-  const inRef = (a: number, b: number) => refs.some((r) => a < r.end && b > r.start);
+  const pieces: Piece[] = [
+    ...site.map((l) => ({ start: l.start, end: l.end, node: (k: number) => (l.href ? <SiteLink key={k} href={l.href} label={l.label} /> : <Fragment key={k}>{l.label}</Fragment>) })),
+    ...refs.map((r) => ({ start: r.start, end: r.end, node: (k: number) => <RefLink key={k} r={r} /> })),
+  ];
+  const inRef = (a: number, b: number) => inSite(a, b) || refs.some((r) => a < r.end && b > r.start);
   for (const m of s.matchAll(FOREIGN)) {
     const start = m.index + (m[1]?.length ?? 0);
     const end = m.index + m[0].length;
@@ -913,6 +922,34 @@ function withWords(s: string, preferWork?: string, L?: ProfileLinker, pre = "", 
   }
   out.push(s.slice(at));
   return out;
+}
+
+/** The theme ids (a theme path in an answer is a link only if the theme exists), loaded the first time an answer names one. */
+let themeIds: ReadonlySet<string> | null = null;
+function useThemeIds(needed: boolean) {
+  const [, loaded] = useState(0);
+  useEffect(() => {
+    if (!needed || themeIds) return;
+    let live = true;
+    void loadThemeIndex().then((list) => {
+      if (!list.length) return;
+      themeIds = new Set(list.map((t) => t.id));
+      if (live) loaded((n) => n + 1); // re-render the answer with its theme links
+    });
+    return () => {
+      live = false;
+    };
+  }, [needed]);
+}
+
+/** A page of this site named in an answer (answer-links.ts): a link; on a phone the sheet steps aside, as for a verse. */
+function SiteLink({ href, label }: { href: string; label: string }) {
+  const wide = useMediaQuery(WIDE_QUERY, true);
+  return (
+    <Link href={href} prefetch={false} onClick={wide ? undefined : minimizeAi} className="text-accent underline decoration-dotted underline-offset-2 hover:decoration-solid">
+      {label}
+    </Link>
+  );
 }
 
 /**

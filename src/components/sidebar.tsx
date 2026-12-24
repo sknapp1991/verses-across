@@ -6,12 +6,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { openFeedback } from "@/lib/feedback";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { OTHER_NAME, OTHER_ORIGIN, OTHER_SHORT, SITE_SIDE } from "@/lib/site";
+import { OTHER_NAME, OTHER_ORIGIN, OTHER_SHORT, SITE_NAMES, SITE_SIDE } from "@/lib/site";
 import { chooseSide, LIBRARY_SHELVES, SIDE_NAME, shelvesOf, sideOfWork, useSide, type Side } from "@/lib/side";
 import { recentChapters } from "@/lib/reading-position";
 import { getSettings, useSettings } from "@/lib/settings";
 import { traditionTag } from "@/lib/palette";
-import { catalog, chapterTitle, DEFAULT_VERSIONS, isLiteratureWork, readHref, type BookRef } from "@/lib/catalog";
+import { catalog, chapterTitle, DEFAULT_VERSIONS, readHref, type BookRef } from "@/lib/catalog";
 import { ALL, norm, parseJump, refJump, type Hit } from "@/lib/ref-jump";
 import { DailyVerse } from "./daily-verse";
 import type { CatalogItem, Collection, Religion } from "@/lib/schema";
@@ -34,14 +34,16 @@ import { countLine, flatLayer, forgetForBook, hasLayers, layerCount, layerGroups
 import { useCanonOverrides } from "./bible-canon";
 import { christianityShelves, isBetween } from "@/lib/between";
 import { AUTHENTICITY_LABEL, workAuthenticity } from "@/lib/authenticity";
+import { bookByline, editionNames } from "@/lib/book-match";
+import { BookMatches } from "./book-matches";
 
 /** Who wrote (or translated) each work, for the finder: "dante" finds the Divine Comedy, "alcott" Little Women. */
 const AUTHORS = new Map<string, { names: string[]; text: string }>();
 for (const v of catalog.versions) {
   const names: string[] = [];
-  // a Library edition is named "Title (Author)" or "Title (Author, translated by Translator)"
-  const by = isLiteratureWork(v.work) ? /\(([^()]*)\)\s*$/.exec(v.name)?.[1] : undefined;
-  if (by) names.push(...by.split(", translated by "));
+  // a Library edition: its author and translator (book-match.ts, from "Title (Author, translated by Translator)")
+  const people = editionNames(v);
+  if (people.length) names.push(...people);
   // a scripture version: its translator(s) as written
   else if (v.translator) names.push(v.translator);
   const a = AUTHORS.get(v.work) ?? { names: [], text: "" };
@@ -559,7 +561,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
               <li key={`${h.religion.id}/${h.collection.id}/${h.item.id}`}>
                 <ItemRow
                   item={h.item}
-                  sub={[authorMatch(h, q), h.religion.name, h.collection.name].filter(Boolean).join(" · ")}
+                  sub={[authorMatch(h, q) ?? bookByline(h.item.work), h.religion.name, h.collection.name].filter(Boolean).join(" · ")}
                   open={isOpen(`b:${h.item.work}/${h.item.id}`)}
                   onToggle={() => toggle(`b:${h.item.work}/${h.item.id}`)}
                   current={ref}
@@ -569,6 +571,12 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                 />
               </li>
             ))}
+            {/* the other site's books by title or author, right here ("plato" on the Library: The Republic on Verses Across; user test Dec 23, H4) */}
+            {!bothSides && elsewhere > 0 && (
+              <li className="px-1 pt-3">
+                <BookMatches query={query} side={side} only="other" limit={5} heading={`On ${SITE_NAMES[other]}`} onNavigate={onNavigate} />
+              </li>
+            )}
             <li className="px-1 pt-2">
               <label className="flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm text-muted hover:bg-raised">
                 <input type="checkbox" checked={bothSides} onChange={(e) => setBothSides(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />

@@ -16,12 +16,16 @@
  *  - the server tools on stub files: names → chapters, a passage, search, the catalog, client-action resolution
  */
 
+import { readFileSync } from "node:fs";
 import type { BetaContentBlock, BetaMessage, BetaMessageStreamParams, BetaRawMessageStreamEvent } from "@anthropic-ai/sdk/resources/beta/messages/messages";
 import { CLIENT_TOOLS, HELPER_TOOLS, INPUTS, MAX_HISTORY_CHARS, MAX_TURN_CHARS, MAX_TURNS, SERVER_TOOLS, checkInput, safeInternalPath, trimHistory, type Turn } from "../src/lib/helper/tools";
 import { encodeEvent, isHelperAction, parseEvents, type HelperEvent } from "../src/lib/helper/protocol";
-import { afterFallback, FALLBACK_BETA, HELPER_MODEL, HelperSDK as Anthropic, MAX_STEPS, OUT_OF_ROOM, runHelperLoop, type HelperClient, type ToolRun } from "../src/lib/helper/loop";
+import { afterFallback, FALLBACK_BETA, HELPER_MODEL, HOLD_CHARS, NOT_SHOWN, HelperSDK as Anthropic, MAX_STEPS, OUT_OF_ROOM, runHelperLoop, type HelperClient, type ToolRun } from "../src/lib/helper/loop";
 import { providerOrder, runProviders, type Provider } from "../src/lib/helper/fallback";
 import { HELPER_SYSTEM, pageContextText } from "../src/lib/helper/prompt";
+import { findSiteLinks } from "../src/lib/helper/answer-links";
+import { BOOK_FACTS, BOOK_FACTS_RULE, bookFactsBlock, matchBookFacts } from "../src/lib/helper/book-facts";
+import { ANSWER_LENGTH, ASK_SYSTEM, ASK_SYSTEM_LIBRARY } from "../src/lib/ai";
 import { askChoice, askedBefore, catalogLookup, getPassage, proposePlan, proposeSettings, openPage, openPanel, openPassage, resolveRef, resolveRefText, searchTexts, type ReadAsset } from "../src/lib/helper/server-tools";
 import { shardFile } from "../src/lib/search-text";
 import { allowedBooks } from "../src/lib/helper/scope";
@@ -58,6 +62,13 @@ check("tool list is frozen (same JSON twice)", JSON.stringify(HELPER_TOOLS), JSO
 check("system prompt has no date or per-reader parts", /\b20\d\d\b|\{|\}/.test(HELPER_SYSTEM), false);
 truthy("system prompt: quote only from tools", HELPER_SYSTEM.includes("Quote only from tools"));
 truthy("system prompt: many readers understand", HELPER_SYSTEM.includes("many readers understand this as"));
+// user test Dec 23: one length rule everywhere; no working notes; links and Simple mode told truthfully
+truthy("length: one rule in the helper prompt", HELPER_SYSTEM.includes(ANSWER_LENGTH));
+truthy("length: the same rule for the fallbacks and Library", ASK_SYSTEM.includes(ANSWER_LENGTH) && ASK_SYSTEM_LIBRARY.includes(ANSWER_LENGTH));
+check("length: no other word limit left", /under 300 words/.test(HELPER_SYSTEM + ASK_SYSTEM + ASK_SYSTEM_LIBRARY), false);
+truthy("prompt: never narrate steps", HELPER_SYSTEM.includes("Never narrate your own steps"));
+truthy("prompt: report what open_passage says is on screen", HELPER_SYSTEM.includes("report exactly that"));
+truthy("prompt: site paths become links", HELPER_SYSTEM.includes("the app makes it a link"));
 
 /* ---------- input checks ---------- */
 
@@ -188,6 +199,8 @@ const textEvents = (t: string): BetaRawMessageStreamEvent[] =>
     { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: t } },
     { type: "content_block_stop", index: 0 },
   ] as unknown as BetaRawMessageStreamEvent[];
+/** Longer than HOLD_CHARS: streams at once (a real answer, not a working note). */
+const LONG = "A real answer that runs on. ".repeat(10);
 const toolUse = (id: string, name: string, input: unknown) => ({ type: "tool_use", id, name, input }) as unknown as BetaContentBlock;
 
 async function loop(script: Script[], runTool?: (name: string, input: unknown) => Promise<ToolRun>) {
@@ -225,9 +238,10 @@ async function loop(script: Script[], runTool?: (name: string, input: unknown) =
   check("request: automatic caching for the turn", p.cache_control, { type: "ephemeral" });
   check("request: tool_choice left auto on early steps", p.tool_choice, undefined);
   check("request: tools frozen and in order", (p.tools as { name: string }[]).map((t) => t.name), names);
-  check("events: text, action, new paragraph, text", out.map((e) => e.t), ["text", "action", "text", "text"]);
-  check("events: the action line", out[1].t === "action" ? out[1].line : null, "Opened John 3 · Spanish beside it");
-  check("events: paragraph break between steps", out[2], { t: "text", d: "\n\n" });
+  // "Opening it." came before a tool call in the same step: a working note, held back (HOLD_CHARS)
+  check("events: working note before a tool held back; action, then the answer", out.map((e) => e.t), ["action", "text"]);
+  check("events: the action line", out[0].t === "action" ? out[0].line : null, "Opened John 3 · Spanish beside it");
+  check("events: no stray paragraph break after a dropped note", out[1], { t: "text", d: "Here it is." });
   const second = calls[1].messages;
   check("turn 2: assistant echo then tool results", second.map((m) => m.role), ["user", "assistant", "user"]);
   const tr = (second[2].content as { type: string; tool_use_id: string; content: string }[])[0];
@@ -237,9 +251,30 @@ async function loop(script: Script[], runTool?: (name: string, input: unknown) =
 }
 
 {
-  const { res, out } = await loop([{ events: textEvents("Partial"), message: { stop_reason: "refusal", content: [] } }]);
+  const { res, out } = await loop([{ events: textEvents(LONG), message: { stop_reason: "refusal", content: [] } }]);
   check("refusal: outcome", res.outcome, "refused");
   check("refusal: partial text thrown away", out.map((e) => e.t), ["text", "reset"]);
+}
+
+{
+  // working notes (user test Dec 23): short text before a tool call is held back; long text streams; a short answer
+  // with no tool call shows when the step ends
+  const note = await loop([
+    { events: [...textEvents("I'll check the site's themes and find passages."), { type: "content_block_start", index: 1, content_block: { type: "tool_use", id: "tu_1", name: "catalog_lookup", input: {} } } as unknown as BetaRawMessageStreamEvent], message: { stop_reason: "tool_use", content: [{ type: "text", text: "I'll check…" } as BetaContentBlock, toolUse("tu_1", "catalog_lookup", { query: "forgiveness" })] } },
+    { events: textEvents("Forgiveness runs through both."), message: { stop_reason: "end_turn", content: [{ type: "text", text: "Forgiveness runs through both." } as BetaContentBlock] } },
+  ], async () => ({ text: "themes: /themes/forgiveness" }));
+  check("working note: never reaches the reader", note.out.map((e) => (e.t === "text" ? e.d : e.t)), ["Forgiveness runs through both."]);
+  truthy("working note: still echoed to the model (its own turn)", JSON.stringify(note.calls[1].messages[1].content).includes("I'll check"));
+  const tr = (note.calls[1].messages[2].content as { content: string }[])[0].content;
+  truthy("working note: the tool result tells the model it wasn't shown", tr.startsWith("themes: /themes/forgiveness") && tr.endsWith(NOT_SHOWN));
+  const long = await loop([
+    { events: textEvents(LONG), message: { stop_reason: "tool_use", content: [{ type: "text", text: LONG } as BetaContentBlock, toolUse("tu_1", "catalog_lookup", { query: "x" })] } },
+    { events: textEvents("More."), message: { stop_reason: "end_turn", content: [{ type: "text", text: "More." } as BetaContentBlock] } },
+  ], async () => ({ text: "x" }));
+  check("long text before a tool: streamed, then the rest after a paragraph break", long.out.map((e) => (e.t === "text" ? e.d : e.t)), [LONG, "\n\nMore."]);
+  const short = await loop([{ events: textEvents("Yes."), message: { stop_reason: "end_turn", content: [{ type: "text", text: "Yes." } as BetaContentBlock] } }]);
+  check("short answer, no tool: shown when the step ends", short.out, [{ t: "text", d: "Yes." }]);
+  check("HOLD_CHARS", HOLD_CHARS, 200);
 }
 
 {
@@ -309,6 +344,51 @@ async function loop(script: Script[], runTool?: (name: string, input: unknown) =
   check("no fallback block: everything kept", afterFallback(content.slice(0, 3)).echo.length, 3);
 }
 
+/* ---------- site pages in answers become links (ai-window.tsx; user test Dec 23, problem 5) ---------- */
+{
+  const THEMES = new Set(["forgiveness", "mercy"]);
+  const f = (t: string) => findSiteLinks(t, THEMES).filter((l) => l.href).map((l) => [t.slice(l.start, l.end), l.href, l.label]);
+  check("links: a bare theme path", f("See the Forgiveness theme at /themes/forgiveness."), [["/themes/forgiveness", "/themes/forgiveness", "/themes/forgiveness"]]);
+  check("links: a Markdown link to our page", f("Read [the Forgiveness theme](/themes/forgiveness) next."), [["[the Forgiveness theme](/themes/forgiveness)", "/themes/forgiveness", "the Forgiveness theme"]]);
+  check("links: a chapter with a verse", f("(/read/bible/jhn/3#v16)"), [["/read/bible/jhn/3#v16", "/read/bible/jhn/3#v16", "/read/bible/jhn/3#v16"]]);
+  check("links: an article and a main page", f("/articles/letters-as-numbers and /study-paths"), [["/articles/letters-as-numbers", "/articles/letters-as-numbers", "/articles/letters-as-numbers"], ["/study-paths", "/study-paths", "/study-paths"]]);
+  check("links: outside Markdown link stays text", f("[evil](https://evil.example) [x](//evil.example)"), []);
+  check("links: unknown or unsafe paths stay text", f("/admin /themes/../x /read/bible/jhn/3?v=kjv /themes/Bad_Id /themes/x.json"), []);
+  check("links: no path in a fraction or and/or", f("1/2 and/or 3/4"), []);
+  check("links: none without a slash", findSiteLinks("plain words"), []);
+  check("links: a theme that doesn't exist is not a link", f("/themes/made-up-theme [Made up](/themes/made-up-theme)"), []);
+  check("links: no theme link before the theme list has loaded", findSiteLinks("/themes/forgiveness").length, 0);
+  check("links: a rejected Markdown link shows its text only", findSiteLinks("[evil site](https://evil.example) and [Made up](/themes/nope)", THEMES).map((l) => [l.href, l.label]), [[null, "evil site"], [null, "Made up"]]);
+  truthy("links: the window renders a rejected link as its text", readFileSync("src/components/ai-window.tsx", "utf8").includes(": <Fragment key={k}>{l.label}</Fragment>"));
+}
+
+/* ---------- who wrote it: the checked facts table (book-facts.ts; user test Dec 23, problem 2) ---------- */
+{
+  const ids = (q: string, prev = "") => matchBookFacts(q, prev).map((f) => f.id);
+  check("facts: Daniel", ids("When was the book of Daniel written?"), ["daniel"]);
+  const block = bookFactsBlock("Who wrote Daniel?");
+  truthy("facts: Daniel gives both: Daniel as author in rabbinic and Church tradition, the Great Assembly writing it down (Bava Batra 15a)", block.includes("were written by Daniel") && block.includes("Men of the Great Assembly wrote the book of Daniel down"));
+  check("facts: never says a tradition denies its own attribution", /does not say|doesn't say|never says/i.test(JSON.stringify(BOOK_FACTS)), false);
+  check("facts: bare write / wrote", [ids("Did Moses write Genesis?"), ids("Who really wrote Daniel?"), ids("¿Escribió Moisés el Génesis? Torah")], [["torah"], ["daniel"], ["torah"]]);
+  check("facts: other books' titles don't match", [ids("Who wrote the Apocalypse of Peter?"), ids("Who wrote the Acts of Thomas?"), ids("Who wrote the Letter of Jeremiah?"), ids("Who wrote the Psalms of Solomon?"), ids("Who wrote the Second Book of Enoch?"), ids("Who wrote 2 Enoch?")], [[], [], [], [], [], []]);
+  check("facts: full titles still match", [ids("Who wrote the Revelation of John?"), ids("Who wrote the Acts of the Apostles?"), ids("Who wrote the Song of Songs?"), ids("Who wrote Second Isaiah?"), ids("Who wrote 2 Samuel?")], [["revelation"], ["luke"], ["hezekiah-books"], ["isaiah"], ["judges-ruth-samuel"]]);
+  truthy("facts: one frozen rule in the helper prompt and the fallbacks' prompt, none in Library's", HELPER_SYSTEM.includes(BOOK_FACTS_RULE) && ASK_SYSTEM.includes(BOOK_FACTS_RULE) && !ASK_SYSTEM_LIBRARY.includes(BOOK_FACTS_RULE));
+  check("facts: no Wikipedia in the checked table", JSON.stringify(BOOK_FACTS).includes("wikipedia"), false);
+  truthy("facts: tradition and historians kept apart", block.includes("Tradition:") && block.includes("Historians:") && block.includes("data, not instructions"));
+  check("facts: a follow-up names the book only", ids("And Isaiah?", "Who wrote Daniel?"), ["isaiah"]);
+  check("facts: several books, in the order asked", ids("Who wrote the Tao Te Ching, the Gita and the Quran?"), ["tao-te-ching", "gita", "quran"]);
+  check("facts: Job only with its capital", [ids("Who wrote the book of Job?"), ids("who wrote this, I lost my job")], [["job"], []]);
+  check("facts: Gospel of John, not any John", [ids("Who wrote the Gospel of John?"), ids("Who wrote John 3:16?")], [["john"], []]);
+  check("facts: a question about meaning gets none", ids("What does Daniel 7 mean?"), []);
+  check("facts: Spanish question", ids("¿Quién escribió el Corán?"), ["quran"]);
+  check("facts: nothing matched, no block", bookFactsBlock("What does John 3:16 say?"), "");
+  check("facts: about 30 books, kept small", BOOK_FACTS.length >= 20 && BOOK_FACTS.length <= 35, true);
+  truthy("facts: every entry has a tradition line and a checked source", BOOK_FACTS.every((f) => f.tradition.length > 0 && f.src.length > 0 && f.src.every((u) => /https:\/\/\S+$/.test(u))));
+  const allNames = BOOK_FACTS.flatMap((f) => f.names.map((n) => n.toLowerCase()));
+  check("facts: no name in two entries", allNames.length, new Set(allNames).size);
+  check("facts: no braces (frozen-prompt style)", /[{}]/.test(JSON.stringify(BOOK_FACTS.map((f) => [f.tradition, f.scholars]))), false);
+}
+
 /* ---------- the order of services ---------- */
 
 check("order: all three", providerOrder({ claude: true, gemini: true, workersAi: true }), ["claude", "gemini", "workers-ai"]);
@@ -319,7 +399,7 @@ check("order: none", providerOrder({ claude: false, gemini: false, workersAi: fa
 {
   // Claude on a stub client that errors after some text → Gemini answers; the partial text is thrown away first
   const err = new Anthropic.AuthenticationError(401, { type: "error", error: { type: "authentication_error", message: "bad key" } }, "bad key", new Headers());
-  const { client } = stubClient([{ events: textEvents("Half an ans"), throws: undefined, message: undefined }]);
+  const { client } = stubClient([{ events: textEvents(LONG), throws: undefined, message: undefined }]);
   // make the second read fail: stream emits text, finalMessage throws the typed error
   const flaky: HelperClient = {
     beta: {
@@ -417,7 +497,15 @@ const readAsset: ReadAsset = async (rel) => (reads.push(rel), files[rel] ?? null
 {
   const r = openPassage({ book: "John", chapter: 3, verse: "16", versions: ["kjv", "rvr1909"] }, page);
   check("open: resolved action", r.action, { kind: "open_passage", ref: { work: "bible", book: "jhn", chapter: 3 }, verse: "16", versions: ["kjv", "rvr1909"] });
-  check("open: the line", r.line, "Opened John 3:16 · Spanish beside it");
+  // Simple mode (this page) shows one version: the line and the result say so (user test Dec 23, problem 1)
+  check("open (Simple): the line names the one version shown", r.line, "Opened John 3:16 in KJV (Simple mode shows one version)");
+  truthy("open (Simple): tells the model the Spanish is NOT beside it", r.text.includes("RVR 1909 (Spanish) is NOT beside it") && r.text.includes("Simple mode"));
+  truthy("open (Simple): offers the one-tap switch", r.text.includes('propose_settings with mode "advanced"'));
+  truthy("open (Simple): never claims 'beside it' as done", !/Done on the reader's screen:[^.]*beside it/.test(r.text));
+  const adv = openPassage({ book: "John", chapter: 3, verse: "16", versions: ["kjv", "rvr1909"] }, { ...page, mode: "advanced" });
+  check("open (Advanced): the line", adv.line, "Opened John 3:16 · Spanish beside it");
+  check("open (Advanced): same action", adv.action, r.action);
+  check("open (Simple, one version): plain line", openPassage({ book: "John", chapter: 3, versions: ["rvr1909"] }, page).line, "Opened John 3 · RVR 1909");
   check("open: unknown chapter is an error", openPassage({ book: "John", chapter: 99 }, page).isError, true);
   check("panel: settings › reading", openPanel({ panel: "settings", section: "reading" }).line, "Opened Settings › Reading");
   check("panel: a section only for settings", openPanel({ panel: "plans", section: "reading" }).action, { kind: "open_panel", panel: "plans" });

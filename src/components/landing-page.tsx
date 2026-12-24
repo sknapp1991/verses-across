@@ -30,6 +30,7 @@ import { jsonLdHtml, pageMetadata, SITE_IMAGE } from "@/lib/page-meta";
 import { ogImagePath } from "@/lib/seo-shared";
 import { versionAuthenticity, workAuthenticity } from "@/lib/authenticity";
 import { AuthenticityLabel } from "./authenticity-label";
+import { bookByline } from "@/lib/book-match";
 import { SITE_NAME, SITE_ORIGIN, SITE_SIDE } from "@/lib/site";
 import type { Version } from "@/lib/schema";
 import { BackLink, PageChrome } from "./page-chrome";
@@ -255,6 +256,8 @@ export async function LandingPage({ l }: { l: Page }) {
           {workAuthenticity(l.work, l.kind === "book" ? l.book.id : undefined) && (
             <AuthenticityLabel notes={[workAuthenticity(l.work, l.kind === "book" ? l.book.id : undefined)!]} />
           )}
+          {/* a Library book's author under its title (user test Dec 23, H5) */}
+          {bookByline(l.work) && <p className="-mt-2 font-serif text-lg text-muted">{bookByline(l.work)}</p>}
           <p>{landingIntro(l, versions, SITE_NAME, known)}</p>
           {landingNotes(l).map((n) => (
             <p key={n} className="text-sm">

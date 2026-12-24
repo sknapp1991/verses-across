@@ -29,7 +29,8 @@ export const OTHER_ORIGIN = ORIGINS[OTHER_SIDE];
 export const WORDMARK: [string, string] = SITE_SIDE === "library" ? ["#b45309", "#4d8c6f"] : ["#b8935f", "#5f8fc4"];
 
 /** What the sister site is, in a few words (the left list's footer line and the home page card, my brother Nov 28). */
-export const OTHER_SHORT = OTHER_SIDE === "library" ? "literature and fiction" : "scriptures of the world's traditions";
+// (Plato, Marcus Aurelius and the other philosophers are on Verses Across: say so, user test Dec 23 H4)
+export const OTHER_SHORT = OTHER_SIDE === "library" ? "literature and fiction" : "scriptures and philosophy of the world's traditions";
 
 /** The shelves that make up Library Across (everything else is on Verses Across). */
 export const LIBRARY_SHELVES = new Set(["literature", "fiction", "freethought", "psychology"]);

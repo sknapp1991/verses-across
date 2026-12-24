@@ -4,9 +4,10 @@
  */
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { DEFAULT_VERSIONS, getVersion, parseVersionParam, sideOfWork, sortVersions, versionsForWork } from "./catalog";
+import { catalog, DEFAULT_VERSIONS, getVersion, parseVersionParam, sideOfWork, sortVersions, versionsForWork } from "./catalog";
 import { ORIGINS, SITE_NAME, SITE_NAMES, SITE_SIDE } from "./site";
 import { landingCrumbs } from "./landing";
+import { stubTarget } from "./stub-chapters";
 import type { Chapter, Verse, Version } from "./schema";
 import { chapterPath, joinAbbrs, ogImagePath, parseChapter, seoChapterName, seoVersions, SITE, snippet } from "./seo-shared";
 
@@ -62,6 +63,15 @@ function versionsFor(work: string, v: string | undefined): Version[] {
   return picked.length ? picked.slice(0, 4) : seoVersions(work);
 }
 
+/**
+ * seoChapterName's "<chapter> · <work>" back into its parts: the work's name only when it was added after the last
+ * " · " (a Library label has its own: "Emma, Volume 1 · Chapter 1" stays whole).
+ */
+export function seoNameParts(name: string): [string, string] {
+  const cut = name.lastIndexOf(" · ");
+  return cut > 0 && catalog.works.some((x) => x.name === name.slice(cut + 3)) ? [name.slice(0, cut), name.slice(cut + 3)] : [name, ""];
+}
+
 export async function chapterMetadata(work: string, book: string, chapter: string, v?: string): Promise<Metadata> {
   const ref = parseChapter(work, book, chapter);
   if (!ref) return { robots: { index: false } };
@@ -75,7 +85,7 @@ export async function chapterMetadata(work: string, book: string, chapter: strin
   const versions = versionsFor(work, v);
   const name = seoChapterName(ref.entry, ref.chapter);
   const title = `${name} – ${joinAbbrs(versions)}`;
-  const [t, w] = name.split(" · ");
+  const [t, w] = seoNameParts(name);
   const named = w ? `${t} (${w.replace(/\s*\((.*?)\)/, ", $1")})` : t; // "John 3 (Holy Bible)", "SN 12.2 (Pali Canon, Tipiṭaka)"
   // A first verse makes the search result read like the text itself.
   const lead = versions.find((x) => x.language === "en") ?? versions[0];
@@ -86,10 +96,15 @@ export async function chapterMetadata(work: string, book: string, chapter: strin
   const description = first ? `“${snippet(first)}” ${tail}` : `Read ${tail}`;
   const url = chapterPath(ref);
   const image = { url: ogImagePath(ref), width: 1200, height: 630, alt: `${ref.entry.name} on ${SITE_NAME}` };
+  // A note-only chapter ("Part of AN 4.304–783: see chapter 304"): readers can still open it; search engines are told
+  // not to index it but to follow its link to the chapter that holds the text. Canonical, og:url and JSON-LD stay its
+  // own address (one signal: noindex), and it is not in the sitemap (sitemap-parts.ts). SEO test Dec 23, E1.
+  const stub = stubTarget(work, book, ref.chapter) !== undefined;
   return {
     title,
     description,
     alternates: { canonical: url },
+    ...(stub ? { robots: { index: false, follow: true } } : {}),
     openGraph: { type: "article", siteName: SITE_NAME, title, description, url, images: [image] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };

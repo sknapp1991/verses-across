@@ -6,7 +6,7 @@
  * Query syntax: words are ANDed ("light darkness" = verses with both); a trailing * matches a prefix
  * ("dark*" = dark, darkness, darkened …). Matching ignores case and accents / vowel points.
  */
-import { normalizeWord, RAW_WORD, shardFile, type SearchMeta, type SearchShard } from "./search-text";
+import { normalizeWord, RAW_WORD, shardFile, wordForms, type SearchMeta, type SearchShard } from "./search-text";
 
 /** `maxExtra`: for a prefix term, at most this many letters after it (equivalents: "sacrificio" → "sacrificios"). */
 export type Term = { word: string; prefix: boolean; maxExtra?: number };
@@ -209,8 +209,9 @@ export function markMatches(text: string, terms: Term[]): { text: string; hit: b
   const parts: { text: string; hit: boolean }[] = [];
   let last = 0;
   for (const m of text.matchAll(RAW_WORD)) {
-    const w = normalizeWord(m[0]);
-    if (!terms.some((t) => termMatches(t, w))) continue;
+    // (every form the word is indexed under: Uthmani "هَٰذَا" is found as "هذا" and as "هاذا")
+    const ws = wordForms(m[0]);
+    if (!terms.some((t) => ws.some((w) => termMatches(t, w)))) continue;
     if (m.index! > last) parts.push({ text: text.slice(last, m.index), hit: false });
     parts.push({ text: m[0], hit: true });
     last = m.index! + m[0].length;

@@ -10,6 +10,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { chapterTitle, DEFAULT_LOCATION, DEFAULT_VERSIONS, findBook, readHref, type BookRef } from "@/lib/catalog";
+import { chapterRange } from "@/lib/passage-ref";
 import { getSettings, useSettings } from "@/lib/settings";
 import { SITE_SIDE } from "@/lib/site";
 import { headsUpDone, markHeadsUpDone, setMode, useMode } from "@/lib/mode";
@@ -175,7 +176,7 @@ function dayLabel(refs: BookRef[]) {
   const sameBook = refs.every((r) => r.work === first.work && r.book === first.book);
   const run = sameBook && refs.every((r, i) => r.chapter === first.chapter + i);
   if (refs.length === 1 || !sameBook || !run) return refs.length === 1 ? chapterTitle(entry, first.chapter, first.book) : `${chapterTitle(entry, first.chapter, first.book)} and ${refs.length - 1} more`;
-  return `${chapterTitle(entry, first.chapter, first.book)}–${refs[refs.length - 1].chapter}`;
+  return chapterRange(first, first.chapter, refs[refs.length - 1].chapter); // a Library book: both ends by its labels
 }
 
 /** Today's reading of the most recently started plan on this site (the first day not finished, as Plans & Goals shows it). */

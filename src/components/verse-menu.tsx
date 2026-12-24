@@ -14,8 +14,9 @@ import { SITE_HOST, SITE_NAME, SITE_SIDE } from "@/lib/site";
 const UNIT = SITE_SIDE === "library" ? "Passage" : "Verse";
 import { useEffect, useRef, useState } from "react";
 import { ASK_SERVICES, askUrl, buildAskPrompt, type AskTranslation } from "@/lib/ask-in";
-import { catalog, chapterTitle, DEFAULT_VERSIONS, findBook, fullReadHref, getVersion, parseVersionParam, versionsForWork } from "@/lib/catalog";
+import { catalog, DEFAULT_VERSIONS, findBook, fullReadHref, getVersion, parseVersionParam, versionsForWork } from "@/lib/catalog";
 import { fetchBook } from "@/lib/chapter-store";
+import { passageRef } from "@/lib/passage-ref";
 import { setMode } from "@/lib/mode";
 import { openRelated, XrefIcon } from "./xref-panel";
 import { AdvancedAsk, AdvancedTag } from "./advanced-ask";
@@ -42,7 +43,7 @@ import { loadGoDeeperMap, mapHref } from "@/lib/lab-links";
 export type VerseText = AskTranslation & { dir: "ltr" | "rtl"; lang: string; id?: string };
 
 export function verseReference(r: StudyRef & { verse: string }) {
-  return `${chapterTitle(findBook(r.work, r.book), r.chapter, r.book)}:${r.verse}`;
+  return passageRef(r, r.verse); // "John 3:16", "Frankenstein, Chapter 1, para. 2"
 }
 
 const copyText = copyLink;

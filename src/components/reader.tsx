@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { createContext, Fragment, memo, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { alignVerses, rangeLabel, type AlignedRow } from "@/lib/align";
 import { GoDeeper } from "./go-deeper";
-import { adjacentChapters, catalog, chapterTitle, findBook, gapFillFor, gapFillPlanned, getVersion, readHref, shownVersion, WORK_NOTES, type BookRef } from "@/lib/catalog";
+import { adjacentChapters, catalog, chapterTitle, findBook, gapFillFor, gapFillPlanned, getVersion, isLiteratureWork, readHref, shownVersion, WORK_NOTES, type BookRef } from "@/lib/catalog";
 import { chapterKey, loadChapter, setGapFill, useChapters, type ChapterEntry } from "@/lib/chapter-store";
 import { getLanguage } from "@/lib/languages";
 import { joinAbbrs, seoChapterName } from "@/lib/seo-shared";
@@ -681,7 +681,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
   if (!valid || !book) return <NotFound />;
 
   const title = chapterTitle(book, ref.chapter);
-  const subtitle = entries.flatMap((e) => (e.status === "ok" && e.data.title ? [e.data.title] : [])).filter((t, i, a) => a.indexOf(t) === i).join(" · ");
+  const subtitle = entries.flatMap((e) => (e.status === "ok" && e.data.title ? [e.data.title] : [])).filter((t, i, a) => a.indexOf(t) === i && !(isLiteratureWork(ref.work) && title.toLowerCase().endsWith(t.toLowerCase()))).join(" · ");
   // Column width: phone portrait shows one column per swipe unless the user picked a width;
   // phone landscape and desktop use the saved width (or a sensible default) so 2–3 columns fit.
   const colMin = landscape

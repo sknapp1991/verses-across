@@ -158,7 +158,7 @@ function GroupRow({ g }: { g: MyGroup }) {
  */
 const SISTER_HIDDEN = "va-sister-card:hidden";
 const SISTER_TEXT = library
-  ? "scriptures of the world's traditions side by side, with the same reader, highlights and study groups."
+  ? "scriptures and philosophy of the world's traditions (Plato, Marcus Aurelius, Confucius…) side by side, with the same reader, highlights and study groups."
   : "literature and fiction. Classic novels, poetry, philosophy and history, with the same reader, highlights and study groups.";
 let sisterListeners: (() => void)[] = [];
 const sisterHidden = () => {

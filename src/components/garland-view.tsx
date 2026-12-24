@@ -15,7 +15,8 @@ import { GarlandArt } from "./garland-art";
 import { LockedGarland, UnlockTable } from "./garland-unlocks";
 import { useStats } from "./progress-panel";
 import { levelOf, xpForLevel, xpOf } from "@/lib/achievements";
-import { chapterTitle, DEFAULT_VERSIONS, findBook, getVersion, readHref } from "@/lib/catalog";
+import { DEFAULT_VERSIONS, getVersion, readHref } from "@/lib/catalog";
+import { passageRef } from "@/lib/passage-ref";
 import { fetchBook } from "@/lib/chapter-store";
 import { FINDS, knownFound, useFinds } from "@/lib/finds";
 import {
@@ -80,7 +81,7 @@ const PREVIEW_LEVELS: number[] = [];
 for (let l = 3; l <= GARLAND_MAX_LEVEL; l++) PREVIEW_LEVELS.push(l);
 const KIND_NAMES: Record<PieceKind, string> = { leaf: "Leaves and berries", flower: "Flowers and fruit", verse: "Pinned verse", rare: "Rare ornaments", season: "Season ornaments" };
 
-const refLabel = (r: { work: string; book: string; chapter: number; verse?: string }) => `${chapterTitle(findBook(r.work, r.book), r.chapter, r.book)}${r.verse ? `:${r.verse}` : ""}`;
+const refLabel = (r: { work: string; book: string; chapter: number; verse?: string }) => passageRef(r, r.verse);
 
 /** A verse's text in the version it was pinned from (null while loading, "" when it can't be read). */
 async function verseText(r: VerseRef): Promise<string> {

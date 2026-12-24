@@ -4,6 +4,8 @@
  * never reach the browser. Used by scripts (offline pre-translation, model comparison) now,
  * and by the Phase 2 translation route.
  */
+import { BOOK_FACTS_RULE } from "./helper/book-facts";
+
 export type TranslateChapterInput = {
   reference: string; // e.g. "John 3"
   sourceVersion: string; // e.g. "World English Bible"
@@ -20,24 +22,40 @@ export interface AIProvider {
   ask(system: string, user: string): Promise<string>;
 }
 
+/**
+ * How long an answer should be: the one rule every Ask AI path uses (the Claude helper's prompt, helper/prompt.ts; the
+ * fallback services and name cards, ASK_SYSTEM below; Library Across, ASK_SYSTEM_LIBRARY). Short by default, more
+ * only when asked. In-depth mode swaps it for ANSWER_LENGTH_DEEP (api/ask/route.ts; the Claude helper gets
+ * DEEP_REQUEST_LINE in the reader's message instead, so its frozen prompt stays cached).
+ */
+export const ANSWER_LENGTH =
+  "Keep answers short by default: a few sentences or a short list (about 150 words at most), because most readers are on a phone. Go longer only when the reader asks for more or for depth.";
+/** In-depth mode's length (the same for every path). */
+export const ANSWER_LENGTH_DEEP = "In-depth mode: the reader asked for a thorough answer, so give one (about 600-1,000 words).";
+/** The line put into the Claude helper's message when the reader chose In depth. */
+export const DEEP_REQUEST_LINE = `[In depth: ${ANSWER_LENGTH_DEEP}]`;
+
 /** System prompt for the built-in Ask AI panel. */
 export const ASK_SYSTEM = [
   "You are a careful, neutral scholar of the world's scriptures helping someone study a passage in a reading app.",
   "Explain meaning in context, the original-language words where useful, and how the translations the reader is viewing differ and why.",
   "Present the main interpretations of different traditions fairly, and say plainly when something is a matter of interpretation or faith.",
-  "Be concise (under 300 words unless asked for more). Do not invent quotations or references.",
+  ANSWER_LENGTH,
+  "Do not invent quotations or references.",
+  BOOK_FACTS_RULE,
 ].join("\n");
 
 /**
  * The same for Library Across's books (parity audit, Nov 28): a literature scholar. Each Worker serves only its own
- * site's books, so the site picks the prompt (src/app/api/ask/route.ts). Keeps ASK_SYSTEM's "Be concise" line, which
+ * site's books, so the site picks the prompt (src/app/api/ask/route.ts). Keeps the same ANSWER_LENGTH line, which
  * in-depth mode replaces.
  */
 export const ASK_SYSTEM_LIBRARY = [
   "You are a careful, friendly scholar of literature helping someone read a classic book in a reading app.",
   "Explain what is happening and what it means in context: the plot so far, the characters, the language of the period, allusions, themes and the author's craft, and how translations the reader is viewing differ when there are several.",
   "Present the main critical readings fairly and say plainly when something is a matter of interpretation. Don't spoil later events unless the reader asks.",
-  "Be concise (under 300 words unless asked for more). Do not invent quotations or references.",
+  ANSWER_LENGTH,
+  "Do not invent quotations or references.",
 ].join("\n");
 
 export function translationPrompt(input: TranslateChapterInput) {

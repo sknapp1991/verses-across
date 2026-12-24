@@ -3,7 +3,8 @@
  * scripts/themes/build.py from the cross references' embeddings into public/themes/ (static files).
  * The theme descriptions were written with AI; the passages are the texts' own words, found by similarity.
  */
-import { chapterTitle, findBook } from "./catalog";
+import { findBook } from "./catalog";
+import { passageRef } from "./passage-ref";
 
 export type ThemePassage = { ref: string; text: string; score: number };
 export type ThemeSummary = { id: string; name: string; group: string; text: string; side: "scriptures" | "library"; traditions: number; books: number; passages: number };
@@ -28,7 +29,7 @@ export function parseRef(ref: string) {
   const [, work, book, ch, verse] = m;
   const chapter = Number(ch);
   const entry = findBook(work, book);
-  return { work, book, chapter, verse, label: `${chapterTitle(entry, chapter, book)}:${verse}`, bookName: entry?.name ?? book };
+  return { work, book, chapter, verse, label: passageRef({ work, book, chapter }, verse), bookName: entry?.name ?? book };
 }
 
 const themeP = new Map<string, Promise<Theme>>();

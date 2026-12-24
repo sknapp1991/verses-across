@@ -12,6 +12,7 @@
  * Pure helpers on plain data, so scripts/test-today.mts can check them; components/today-view.tsx draws the page.
  */
 import { chapterTitle, findBook, type BookRef } from "./catalog";
+import { chapterRange, passageRef } from "./passage-ref";
 import { planStanding, type PlanDef } from "./plans";
 import { addDays, dayIndex, shortDay } from "./local-day";
 import { dayAt, pathPageHref, progressOf, readingsRead, stateOf, type PathState, type Saved } from "./study-path-progress";
@@ -149,7 +150,7 @@ export function refsLabel(refs: BookRef[]): string {
   if (refs.length === 1) return one;
   const sameBook = refs.every((r) => r.work === first.work && r.book === first.book);
   const run = sameBook && refs.every((r, i) => r.chapter === first.chapter + i);
-  return run ? `${one}–${refs[refs.length - 1].chapter}` : `${one} and ${refs.length - 1} more`;
+  return run ? chapterRange(first, first.chapter, refs[refs.length - 1].chapter) : `${one} and ${refs.length - 1} more`;
 }
 
 /* ---------------- lists (not daily) ---------------- */
@@ -164,8 +165,7 @@ export function laterList(items: Iterable<StudyItem>, max = 5): { total: number;
 
 /** "John 3:16" / "Psalm 23": a Study later item's name. */
 export function laterLabel(it: StudyItem): string {
-  const base = chapterTitle(findBook(it.work, it.book), it.chapter, it.book);
-  return it.verse ? `${base}:${it.verse}` : base;
+  return passageRef(it, it.verse); // "John 3:16"; a Library book: "Frankenstein, Chapter 1, para. 2"
 }
 
 /* ---------------- all of it ---------------- */

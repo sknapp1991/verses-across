@@ -7,7 +7,8 @@ import { useSettings } from "@/lib/settings";
 import { StudyGroup } from "./study-group";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { catalog, chapterTitle, DEFAULT_VERSIONS, findBook, readHref } from "@/lib/catalog";
+import { catalog, defaultVersionIds, findBook, readHref } from "@/lib/catalog";
+import { passageRef } from "@/lib/passage-ref";
 import { fetchBook } from "@/lib/chapter-store";
 import { downloadBackup, lastBackup } from "@/lib/backup";
 import { EXTRA_HIGHLIGHTS, formatStamp, highlightBg, highlightColours, importJson, removeItem, useStudy, type StudyItem, type StudyKind } from "@/lib/study";
@@ -367,9 +368,8 @@ function SyncLine() {
 
 function Row({ item, onNavigate }: { item: Entry; onNavigate?: () => void }) {
   const { versions, ref } = useReaderState();
-  const book = findBook(item.work, item.book);
-  const title = `${chapterTitle(book, item.chapter, item.book)}${item.verse ? `:${item.verse}` : ""}`;
-  const vs = item.work === ref.work ? versions : (DEFAULT_VERSIONS[item.work] ?? []);
+  const title = passageRef(item, item.verse);
+  const vs = item.work === ref.work ? versions : defaultVersionIds(item.work);
   const text = useVerseText(item, vs[0]);
   const bg = item.kind === "highlight" || item.kinds?.includes("highlight") ? highlightBg(item.color) : undefined;
   return (

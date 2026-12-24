@@ -21,6 +21,7 @@ import articleIndex from "../../public/articles/index.json";
 import type { ArticleSummary } from "./articles";
 import { PUBLIC_LAB_PAGES } from "./study-lab";
 import { POP_PAGES, popIndexable, popPagePath } from "./pop-pages";
+import { stubTarget } from "./stub-chapters";
 
 export type SitemapEntry = { url: string; lastModified?: string; priority?: number };
 export type SitemapPart = { id: string; entries: SitemapEntry[] };
@@ -115,7 +116,8 @@ export function sitemapParts(side: Side, origin = SITE): SitemapPart[] {
       if (page) list.push({ url: `${origin}${page}`, priority: 0.6 });
       // Literature: one address per book (every chapter would make Library Across's list very long; the chapters link on).
       const last = isLiteratureWork(w.id) ? 1 : b.chapters!;
-      for (let c = 1; c <= last; c++) list.push({ url: `${origin}${chapterPath({ work: w.id, book: b.id, chapter: c })}` });
+      // (a note-only chapter, "Part of AN 4.304–783: see chapter 304", is left out: its page points to that chapter)
+      for (let c = 1; c <= last; c++) if (stubTarget(w.id, b.id, c) === undefined) list.push({ url: `${origin}${chapterPath({ work: w.id, book: b.id, chapter: c })}` });
     }
   }
   // in the catalog's order of traditions

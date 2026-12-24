@@ -87,9 +87,15 @@ export default function AboutPage() {
                 only, never wording.
               </p>
               <p>
-                <strong className="text-ink">Audio.</strong> Recorded voices are computer voices (Kokoro, an open
-                text-to-speech model). Where there is no recording, your phone or computer&rsquo;s own built-in voice reads
-                the text aloud.
+                <strong className="text-ink">Audio.</strong> The human readings (Pride and Prejudice, Moby-Dick, Alice&rsquo;s
+                Adventures in Wonderland and other books where a reading exists) are by LibriVox volunteers, and each one names
+                its reader; LibriVox recordings are in the public domain (
+                <a href="https://librivox.org" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
+                  librivox.org
+                </a>
+                ). We cut them into chapters and leave out the spoken LibriVox introductions, so each chapter starts with the
+                text. A few books are read by a computer voice (Kokoro, an open text-to-speech model), named as such in the voice
+                menu. Where there is no recording, your phone or computer&rsquo;s own built-in voice reads the text aloud.
               </p>
             </>
           ) : (

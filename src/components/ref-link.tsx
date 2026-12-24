@@ -12,6 +12,7 @@ import { memo, Suspense, useEffect, useId, useMemo, useRef, useState, type React
 import { createPortal } from "react-dom";
 import { minimizeAi } from "@/lib/ai-chat";
 import { chapterTitle, DEFAULT_LOCATION, defaultVersionIds, findBook, getVersion, readHref } from "@/lib/catalog";
+import { passageRef } from "@/lib/passage-ref";
 import { fetchBook } from "@/lib/chapter-store";
 import { findRefs, type FoundRef } from "@/lib/refs";
 import { parsePathDay, setActive, withQuery } from "@/lib/study-path-progress";
@@ -448,7 +449,7 @@ function Preview({ r, versions, columns = false, banded = false }: { r: FoundRef
       live = false;
     };
   }, [key, r.ref.work, r.ref.book, r.ref.chapter, r.verse, r.to, versions]);
-  const title = `${chapterTitle(findBook(r.ref.work, r.ref.book), r.ref.chapter, r.ref.book)}${r.verse ? `:${r.verse}${r.to ? `–${r.to}` : ""}` : ""}`;
+  const title = passageRef(r.ref, r.verse, r.to); // "John 3:16–18"; a Library book: "Frankenstein, Chapter 1, paras. 2–4"
   const list = rows?.key === key ? rows.list : null;
   return (
     <div>

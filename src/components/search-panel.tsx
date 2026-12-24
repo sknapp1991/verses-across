@@ -25,6 +25,8 @@ import { ChevronDown, ChevronRight, CloseIcon, SearchIcon } from "./icons";
 import { useReaderState } from "./use-reader-state";
 import { PanelHeader } from "./panel-header";
 import { closeSearch, setUi, useSearchUi } from "./search-store";
+import { BookMatches } from "./book-matches";
+import { bookByline } from "@/lib/book-match";
 export { openSearch, useSearchUi } from "./search-store";
 
 /* ---------- open/close + state that survives closing the panel: search-store.ts ---------- */
@@ -538,6 +540,8 @@ function LibraryResults({ query, onNavigate }: { query: string; onNavigate?: () 
   };
   return (
     <div aria-live="polite" className="space-y-2 px-1">
+      {/* books by title or author first ("meditations", "plato"; user test Dec 23, H4) */}
+      <BookMatches query={query} heading="Books by title or author" limit={5} onNavigate={onNavigate} />
       <p className="px-1 text-sm text-muted">
         {r.books.length ? (
           <>
@@ -567,12 +571,14 @@ function LibraryResults({ query, onNavigate }: { query: string; onNavigate?: () 
                   {b.chapters.length} of {b.total} ch.
                 </span>
               </div>
+              {bookByline(b.work) && <p className="text-xs text-faint">{bookByline(b.work)}</p>}
               {b.total > 1 && (
                 <div className="mt-1.5 flex flex-wrap gap-1">
                   {shown.map((c) => (
                     <Link
                       key={c}
                       href={readHref({ work: b.work, book: b.book, chapter: c }, DEFAULT_VERSIONS[b.work] ?? [])}
+                      title={chapterTitle(findBook(b.work, b.book), c)}
                       onClick={go}
                       className="flex min-h-8 min-w-8 items-center justify-center rounded-md border border-line px-1.5 text-xs tabular-nums hover:border-accent hover:text-accent"
                     >
