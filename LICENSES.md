@@ -597,6 +597,17 @@ Each text was then checked by an independent whole-verse sample against the page
   and "Hināyānism" (in notes), a quotation in a note on Mano-vijñāna and one on p. 243 that are never closed, and
   "Eternal Doctrine" in the introduction where Chapter IV's title has "Real Doctrine".
 
+## Gap list, batch 17: the Larger Sukhâvatî-vyûha (added Dec 24 2026, `scripts/import-gap-17.ts`)
+
+- The Larger Sukhâvatî-vyûha (Sutra of Immeasurable Life), tr. F. Max Müller (d. 1900), in Buddhist Mahâyâna Texts,
+  Part II (Sacred Books of the East 49; Oxford: Clarendon Press, 1894): public domain (published 1894). Base: Windows'
+  OCR of the page images of archive.org's scan `buddhistmahy02cowe`, checked against archive.org's OCR of that scan and
+  of `buddhistmahayana0049vari`, `buddhistmahynate0049unse` and `mlbd.buddhistmahayana0000vol-49.unse_o9r1`; readings
+  taken from the page images are in `scripts/data/gap-17/`. The title heading and footnotes are left out; the series'
+  italic letters are given as plain letters. The print's own forms are kept: "handfulls", "brute-creation",
+  "thirty-two thousands", "seven times seven thousands", "our
+  obtaining difficult things" (§ 38), "—What?—How" (§ 27), and Müller's own "Simha (sic)" (§ 42) and bracketed words.
+
 ## Gap list, batch 5: the Amazulu, Parts II-IV, and Plotinus' Second Ennead (added Dec 23 2026, `scripts/import-gap-5.ts`)
 
 Public domain in the United States (published 1868-1921); editions, translators and sources are in each version's

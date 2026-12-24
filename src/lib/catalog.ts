@@ -112,6 +112,7 @@ export const DEFAULT_VERSIONS: Record<string, string[]> = {
   "awakening-of-faith": ["suzuki-awakening"],
   "bardo-thodol": ["evans-wentz-1927"],
   "sukhavati-smaller": ["muller-sukhavati"],
+  "sukhavati-larger": ["muller-sukhavati-larger"],
   "heart-sutra": ["muller-heart"],
   amitayurdhyana: ["takakusu-amitayus"],
   "origin-of-man": ["nukariya-origin"],
