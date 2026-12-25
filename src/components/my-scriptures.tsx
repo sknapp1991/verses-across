@@ -104,7 +104,7 @@ export function ScripturePicker({ value, onChange, onPreset, labelledBy }: { val
         })}
       </div>
       <div>
-        <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-faint">Or pick traditions yourself</p>
+        <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-faint">Or pick traditions yourself (which ones show)</p>
         <div role="group" aria-label="Traditions" className="flex flex-wrap gap-2">
           {TRADITION_LIST.map((t) => {
             const on = value.trads.includes(t.id);
@@ -176,8 +176,8 @@ export function MyScripturesControl() {
   return (
     <div className="space-y-2">
       <p id={id} className="text-sm text-muted">
-        What would you like to read? The menu, Home, the verse of the day, themes and search follow it. Search still finds
-        everything.
+        What would you like to read? Tap a quick choice, or pick traditions yourself. The menu, Home, the verse of the
+        day, themes and search follow it. Search still finds everything.
       </p>
       <ScripturePicker value={scope} onChange={saveScope} labelledBy={id} />
     </div>

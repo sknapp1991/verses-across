@@ -28,7 +28,7 @@ type Col = { id: string; layer?: Layer; section?: string; items: { work?: string
 /**
  * Where a shelf goes this time: an override first, else its `layer`, else scripture.
  *
- * Overrides come from the reader's "Which Bible do you read?" setting (canonOverrides below): they move shelves into
+ * Overrides come from the reader's "Which books are in your Bible?" setting (canonOverrides below): they move shelves into
  * Scripture, e.g. { "christianity/catholic-ot": "scripture" }, or set aside ("hidden") a shelf whose every book is on
  * another shelf the reader still sees. Keys are "<religion id>/<collection id>".
  */
@@ -48,7 +48,7 @@ export function layerGroups<C extends Col>(religionId: string, cols: readonly C[
  */
 export const shownCols = <C extends Col>(religionId: string, cols: readonly C[], overrides?: LayerOverrides): C[] => layerGroups(religionId, cols, overrides).flatMap((g) => g.cols);
 
-/* ---------- Which Bible do you read? (the canon setting) ---------- */
+/* ---------- Which books are in your Bible? (the canon setting) ---------- */
 
 /**
  * Christianity's canons (Skylar's brother, hub ef46f2c8): which Bible the reader reads decides which shelves are

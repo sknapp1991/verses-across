@@ -70,7 +70,7 @@ export function TapModesButton() {
       >
         {highlightMode ? <MarkerIcon /> : wordMode ? <WordsIcon /> : xrefMode ? <XrefIcon /> : <TapIcon />}
         {/* a word beside the hand on a phone (UX study: the icon alone didn't say what it was); the computer's bar keeps the icon */}
-        <span className="text-xs font-medium desk:hidden">Tap</span>
+        <span className="text-xs font-medium max-[399px]:hidden desk:hidden">Tap</span>
       </button>
       {open &&
         // Drawn at page level: the pinned bar's blur would otherwise become the card's frame.

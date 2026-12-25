@@ -23,3 +23,6 @@ export function streakViewOf(s: { streakView?: StreakView | null; showProgress: 
  * keeps it from groups: a reader on a phone in a family group shouldn't silently drop out of it.)
  */
 export const isStreakBadge = (id: string) => /^(group-)?streak-/.test(id);
+
+/** A saved or synced "Rest days a week": 0, 1 or 2 (anything else: 1, the default). Here so settings.ts and activity.ts share it. */
+export const cleanRestDays = (x: unknown): number => (x === 0 || x === 2 ? x : 1);

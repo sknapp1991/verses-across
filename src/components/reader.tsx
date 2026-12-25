@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { createContext, Fragment, memo, useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { alignVerses, rangeLabel, type AlignedRow } from "@/lib/align";
 import { GoDeeper } from "./go-deeper";
-import { adjacentChapters, catalog, chapterTitle, findBook, gapFillFor, gapFillPlanned, getVersion, isLiteratureWork, readHref, shownVersion, WORK_NOTES, type BookRef } from "@/lib/catalog";
+import { adjacentChapters, catalog, chapterTitle, findBook, gapFillFor, gapFillPlanned, getVersion, isLiteratureWork, booksOfWork, readHref, shownVersion, WORK_NOTES, type BookRef } from "@/lib/catalog";
 import { chapterKey, loadChapter, setGapFill, useChapters, type ChapterEntry } from "@/lib/chapter-store";
 import { getLanguage } from "@/lib/languages";
 import { joinAbbrs, seoChapterName } from "@/lib/seo-shared";
@@ -61,6 +61,7 @@ import { FROM_HOME } from "./page-chrome";
 import { ShowNotesButton, VersionNote } from "./version-note";
 import { directoryHref } from "@/lib/directory";
 import { StudyPathBar } from "./study-path-bar";
+import { bookLandingPath } from "@/lib/landing";
 import { AuthenticityLabel } from "./authenticity-label";
 import { authenticityNotes } from "@/lib/authenticity";
 
@@ -750,7 +751,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
       <div className={column ? "sticky left-0 w-[100cqw] desk:hidden" : "desk:hidden"}>
         <ChapterHeader title={title} subtitle={subtitle} bookRef={ref} versions={versions} prev={prev} next={next} titleOnly />
       </div>
-      <ChapterBar versions={versions} prev={prev} next={next} column={column} />
+      <ChapterBar bookRef={ref} versions={versions} prev={prev} next={next} column={column} />
       <div className={column ? "sticky left-0 w-[100cqw] px-3 desk:w-auto" : "px-3"}>
         <SkipFrontMatter work={ref.work} book={ref.book} chapter={ref.chapter} entry={book} versions={versions} />
       </div>
@@ -983,6 +984,37 @@ function ChapterHeader({
   );
 }
 
+/**
+ * The way back to a book's own page (its introduction and chapter list), for a reader who arrived deep in it from an
+ * article or a shared link. Pinned with the chapter arrows on both layouts, so it never scrolls away. Nothing for a
+ * work of one chapter (its "page" is the chapter itself).
+ */
+function ContentsLink({ bookRef, small = false }: { bookRef: BookRef; small?: boolean }) {
+  const book = findBook(bookRef.work, bookRef.book);
+  const href = bookLandingPath(bookRef.work, bookRef.book);
+  if (!book || !href || ((book.chapters ?? 0) <= 1 && booksOfWork(bookRef.work).length === 1)) return null;
+  const name = book.name.split(" · ")[0];
+  return (
+    <Link
+      href={href}
+      aria-label={`Contents: ${name}, introduction and all chapters`}
+      title={`${name}: introduction and all chapters`}
+      className={
+        small
+          ? "relative flex h-9 w-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-line bg-raised text-xs font-medium text-muted after:absolute after:-inset-1 after:content-[''] hover:text-ink @min-[48rem]:w-auto @min-[48rem]:px-2.5"
+          : "flex h-11 min-w-11 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border border-line bg-raised px-1 text-muted hover:text-ink max-[339px]:w-11 max-[339px]:px-0"
+      }
+    >
+      <svg width={small ? 16 : 18} height={small ? 16 : 18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden>
+        <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />
+      </svg>
+      <span aria-hidden className={small ? "sr-only @min-[48rem]:not-sr-only" : "text-[10px] font-medium leading-none max-[339px]:sr-only"}>
+        Contents
+      </span>
+    </Link>
+  );
+}
+
 /** Height of the pinned ChapterBar on a phone (Column view's version labels stick just below it). */
 const BAR_TOP = "top-[57px] pland:top-[45px] desk:top-0";
 
@@ -990,14 +1022,14 @@ const BAR_TOP = "top-[57px] pland:top-[45px] desk:top-0";
  * Phone: the versions chip (versions & languages), Aa (text settings) and the chapter arrows, pinned to the
  * top of the text while it scrolls, so they're always one tap away.
  */
-function ChapterBar({ versions, prev, next, column }: { versions: string[]; prev?: BookRef; next?: BookRef; column: boolean }) {
+function ChapterBar({ bookRef, versions, prev, next, column }: { bookRef: BookRef; versions: string[]; prev?: BookRef; next?: BookRef; column: boolean }) {
   const abbrs = versions.map((id) => getVersion(id)?.abbr ?? id);
   return (
     <div
       data-no-swipe
       className={`sticky top-0 z-20 h-[57px] border-b border-line bg-paper/95 backdrop-blur pland:h-[45px] desk:hidden ${column ? "left-0 w-[100cqw]" : ""}`}
     >
-      <div className="mx-auto flex h-full max-w-5xl items-center justify-between gap-2 px-4 md:px-8">
+      <div className="mx-auto flex h-full max-w-5xl items-center justify-between gap-2 px-3 md:px-8">
         <button
           type="button"
           onClick={() => openSheet("versions")}
@@ -1005,13 +1037,14 @@ function ChapterBar({ versions, prev, next, column }: { versions: string[]; prev
           className="flex min-h-11 min-w-0 items-center"
         >
           <span className="flex h-8 max-w-full items-center gap-1.5 rounded-full border border-line bg-raised pl-2.5 pr-2 text-xs font-semibold text-muted">
-            <LanguagesIcon width={14} height={14} className="shrink-0 text-accent" />
+            <LanguagesIcon width={14} height={14} className="shrink-0 text-accent max-[339px]:hidden" />
             <span className="truncate">{abbrs.join(" · ")}</span>
-            <ChevronDown width={12} height={12} className="shrink-0 text-faint" />
+            <ChevronDown width={12} height={12} className="shrink-0 text-faint max-[339px]:hidden" />
           </span>
         </button>
         {/* data-chapter-nav: while these are on screen, the floating ‹ › pill steps aside. */}
-        <div className="flex shrink-0 gap-1" data-chapter-nav>
+        <div className="flex shrink-0 gap-0.5 min-[400px]:gap-1" data-chapter-nav>
+          <ContentsLink bookRef={bookRef} />
           <TapModesButton />
           <button
             type="button"
@@ -1065,6 +1098,7 @@ function ReaderToolbar({ title, subtitle, bookRef, versions, prev, next }: { tit
         <TapModesButton />
       </div>
       <StudyDrawerButton />
+      <ContentsLink bookRef={bookRef} small />
       <div className="flex shrink-0 items-center gap-1">
         <span aria-hidden className="mx-1 h-6 w-px bg-line" />
         <NavIcon to={prev} versions={versions} label="Previous chapter" icon={<ChevronLeft />} small />

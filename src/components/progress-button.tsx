@@ -6,6 +6,7 @@
 import { ProgressGlyph } from "./trophy-icon";
 import { isShowing, togglePanel, useUi } from "@/lib/ui-store";
 import { useSettings } from "@/lib/settings";
+import { SITE_NAME } from "@/lib/site";
 import { useLevel } from "./progress-panel";
 
 export function ProgressButton() {
@@ -21,9 +22,9 @@ export function ProgressButton() {
     <button
       type="button"
       onClick={() => togglePanel("progress")}
-      aria-label={showProgress ? `Progress, level and badges (level ${level}${goal})` : "Progress, level and badges"}
+      aria-label={showProgress ? `Progress, level and badges (level ${level} on ${SITE_NAME}${goal})` : "Progress, level and badges"}
       aria-pressed={on}
-      title={showProgress ? `Progress, level and badges · Level ${level}` : "Progress, level and badges"}
+      title={showProgress ? `Progress, level and badges · Level ${level} on ${SITE_NAME}` : "Progress, level and badges"}
       className={`relative hidden h-11 w-11 items-center justify-center rounded-lg hover:bg-raised hover:text-ink desk:flex desk:border desk:border-line ${
         on ? "bg-accent-soft text-accent" : "text-muted desk:bg-raised"
       }`}

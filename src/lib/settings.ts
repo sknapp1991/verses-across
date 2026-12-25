@@ -9,7 +9,7 @@ import { STORAGE_KEY } from "./theme-script";
 import { touch } from "./stamps";
 import { cleanTabs, isBookTab, MAX_TABS } from "./tab-kinds";
 import { deviceMode, startMode, type OpenOn, type UiMode } from "./simple-home";
-import { isStreakView, streakViewOf, type StreakView } from "./streak-view";
+import { cleanRestDays, isStreakView, streakViewOf, type StreakView } from "./streak-view";
 import { coloursNewsDue, paletteForcesDark, startAccent, startPalette, type UiAccent, type UiPalette } from "./palette";
 import { cleanChoice, cleanOff, cleanOn, migrateOff, scripturesCardDue, scopeOn } from "./my-scriptures";
 import { isCanon, type Canon } from "./library-layers";
@@ -145,7 +145,7 @@ export type Settings = {
   streakView: StreakView | null;
   /**
    * Rest days (Dec 22, Skylar: "a day grace period" for people who like streaks): how many missed days in any 7 a streak
-   * skips over without breaking, used automatically. 0, 1 (default) or 2. See activity.ts streaks().
+   * skips over without breaking, used automatically. 0, 1 (default) or 2. Synced. See activity.ts streaks().
    */
   restDays: number;
   /**
@@ -226,7 +226,7 @@ export type Settings = {
   /** Advanced: the menu shows every tradition's layers open (Beyond the canon, Teaching & commentary; library-layers.ts). Simple never does. Per device. */
   libraryLayersOpen: boolean;
   /**
-   * Which Bible do you read? (library-layers.ts CANONS): which of Christianity's shelves the menu shows as Scripture.
+   * "Which books are in your Bible?" (library-layers.ts CANONS): which of Christianity's shelves the menu shows as Scripture.
    * "any" (the default) is the menu as the catalog places it. Synced (SYNCED_SETTINGS). Verses Across only.
    */
   bibleCanon: Canon;
@@ -424,7 +424,7 @@ function read(): Settings {
       bottomTabs: (p as { bottomTabs?: unknown }).bottomTabs !== false,
       showProgress: (p as { showProgress?: unknown }).showProgress !== false,
       streakView: isStreakView((p as { streakView?: unknown }).streakView) ? (p as { streakView: StreakView }).streakView : null,
-      restDays: ([0, 2] as const).find((x) => x === (p as { restDays?: unknown }).restDays) ?? 1,
+      restDays: cleanRestDays((p as { restDays?: unknown }).restDays),
       privateMode: (p as { privateMode?: unknown }).privateMode === true,
       textAlign: (["center", "end", "justify"] as const).find((x) => x === (p as { textAlign?: unknown }).textAlign) ?? "start",
       readerFont: (["literata", "readable", "serif", "sans", "mono"] as const).find((x) => x === (p as { readerFont?: unknown }).readerFont) ?? "reading",
@@ -491,9 +491,9 @@ export function getSettings(): Settings {
 }
 
 /** Settings that follow you to other devices with sync (sizes and layout stay per device; letter and word spacing follow, as an access need). */
-export const SYNCED_SETTINGS = ["versions", "setups", "activeSetup", "palette", "versionColors", "langColors", "redLetter", "levelMarks", "highlightColor", "highlightExtra", "theme", "xrefOthers", "xrefOtherSide", "ttsMix", "ttsMixOrder", "ttsRecorded", "myScriptures", "addonsOff", "addonsOn", "letterSpacing", "wordSpacing", "bibleCanon", "streakView"] as const;
+export const SYNCED_SETTINGS = ["versions", "setups", "activeSetup", "palette", "versionColors", "langColors", "redLetter", "levelMarks", "highlightColor", "highlightExtra", "theme", "xrefOthers", "xrefOtherSide", "ttsMix", "ttsMixOrder", "ttsRecorded", "myScriptures", "addonsOff", "addonsOn", "letterSpacing", "wordSpacing", "restDays", "bibleCanon", "streakView"] as const;
 
-/** A saved or synced "Which Bible do you read?" (anything unknown: "any"). */
+/** A saved or synced "Which books are in your Bible?" (anything unknown: "any"). */
 export const cleanCanon = (x: unknown): Canon => (isCanon(x) ? x : "any");
 
 export function updateSettings(patch: Partial<Settings>, fromSync = false) {

@@ -54,13 +54,22 @@ const TITLES: Record<SettingsSection, { title: string; hint: string }> = {
   display: { title: "Layout & display", hint: "Columns, width, alignment, reading levels, language colours" },
   versions: { title: "Translations & languages", hint: "Which versions show" },
   mode: { title: "Mode", hint: "Simple or Advanced, and what the app opens on" },
-  scriptures: { title: "My scriptures", hint: "Which traditions show in the menu and on Home, and which Bible you read" },
+  scriptures: { title: "My scriptures", hint: "Which traditions show, and which books your Bible has" },
   notifications: { title: "Notifications", hint: "A daily verse at the hour you pick (off unless you turn it on)" },
   privacy: { title: "Privacy", hint: "Private mode: nothing leaves this device" },
   offline: { title: "Offline & install", hint: "Read with no signal; add the app to your home screen" },
   about: { title: "About & help", hint: "The tour, feedback, help and about" },
 
 };
+
+/**
+ * Brings a section to the top of the panel by scrolling the panel only. scrollIntoView also scrolls every ancestor,
+ * the app's own overflow-hidden boxes included, which on a computer shoved the whole layout up with no way back.
+ */
+function showSection(body: HTMLElement | null, id: string) {
+  const el = body?.querySelector(`#set-${id}`);
+  if (body && el) body.scrollTop += el.getBoundingClientRect().top - body.getBoundingClientRect().top;
+}
 
 const btn = "flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-line px-3 text-sm hover:border-faint";
 
@@ -78,7 +87,7 @@ export function SettingsPanel() {
   const body = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!settingsSection) return;
-    const r = requestAnimationFrame(() => body.current?.querySelector(`#set-${settingsSection}`)?.scrollIntoView({ block: "start" }));
+    const r = requestAnimationFrame(() => showSection(body.current, settingsSection));
     return () => cancelAnimationFrame(r);
   }, [settingsSection]);
   const toggle = (s: string) =>
@@ -100,7 +109,7 @@ export function SettingsPanel() {
               type="button"
               onClick={() => {
                 setOpen((o) => new Set(o).add("about"));
-                requestAnimationFrame(() => body.current?.querySelector("#set-about")?.scrollIntoView({ block: "start" }));
+                requestAnimationFrame(() => showSection(body.current, "about"));
               }}
               aria-label="Help: open About & help"
               title="Help"
@@ -129,7 +138,7 @@ function Section({ id, open, onToggle, simpleHere, children }: { id: SettingsSec
   // (Simple's About & help also holds Install and Offline downloads)
   const hint = id === "about" && simpleHere ? "Install, offline, the tour, feedback and help" : t.hint;
   return (
-    <li id={`set-${id}`} className="scroll-mt-2">
+    <li id={`set-${id}`}>
       <h3>
         <button
           type="button"
@@ -298,7 +307,7 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
     return (
       <>
         <MyScripturesControl />
-        {/* Which Bible do you read? (both modes: it sits with My scriptures, which Simple shows too) */}
+        {/* Which books are in your Bible? (both modes: it sits with My scriptures, which Simple shows too) */}
         <BibleCanonControl />
       </>
     );

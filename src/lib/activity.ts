@@ -14,6 +14,7 @@ import { chapterVerses, getSpeech, subscribeSpeech } from "./speech";
 import { weekStart } from "./simple-home";
 import { noteDepth } from "./depth";
 import { STORAGE_KEY } from "./theme-script";
+import { cleanRestDays } from "./streak-view";
 
 export type Day = {
   /** reading seconds */ r: number;
@@ -366,7 +367,7 @@ export const dayCounts = (d: Day) => d.r + d.l + (d.a ?? 0) + (d.s ?? 0) >= 60;
 function savedRestDays(): number {
   try {
     const p = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}") as { restDays?: unknown };
-    return p.restDays === 0 || p.restDays === 2 ? p.restDays : 1;
+    return cleanRestDays(p.restDays);
   } catch {
     return 1;
   }

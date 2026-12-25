@@ -16,7 +16,7 @@ import { ProgressGlyph } from "./trophy-icon";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { leaveSheetFor, takeReturnSheet } from "@/lib/return-to";
-import { SITE_SIDE } from "@/lib/site";
+import { SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { ArticlesIcon, FlaskIcon } from "./icons";
 import { useMode } from "@/lib/mode";
 import { exploreTiles, moreTiles, type MoreTile } from "@/lib/simple-home";
@@ -444,7 +444,7 @@ function ProgressTile() {
         closeSheet();
         openPanel("progress");
       }}
-      aria-label={showProgress ? `Progress, level and badges (level ${level}${goal})` : "Progress, level and badges"}
+      aria-label={showProgress ? `Progress, level and badges (level ${level} on ${SITE_NAME}${goal})` : "Progress, level and badges"}
       className="relative flex h-16 flex-col items-center justify-center gap-1 rounded-xl border border-line bg-raised px-1 text-xs font-medium text-ink hover:border-faint"
     >
       <span

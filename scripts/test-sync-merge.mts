@@ -1,7 +1,7 @@
 // Checks for src/lib/sync-merge.ts (sync's entry-by-entry merge), above all that highlights ("marks", an area of
 // their own) survive a device still on an older version that doesn't know them.
 // Run: npx tsx scripts/test-sync-merge.mts
-import { mergeEntries, noteTime, resolveByOwnTime, restoreDropped, TOMBSTONE_DAYS, unionEntries, withoutUnsentEmpty, withUnknownAreas, type Entries } from "../src/lib/sync-merge";
+import { mergeEntries, noteTime, resolveByOwnTime, restoreDropped, restoreRestDays, withoutUnsentRestDays, TOMBSTONE_DAYS, unionEntries, withoutUnsentEmpty, withUnknownAreas, type Entries } from "../src/lib/sync-merge";
 import { migrateOff } from "../src/lib/my-scriptures";
 import { cleanPlace, nextPlace, placeTime } from "../src/lib/last-place";
 import { cleanCustomPlans } from "../src/lib/plans";
@@ -302,6 +302,34 @@ check("an older plain note has no time", noteTime(JSON.stringify("plain")), 0);
   check("custom: and it leaves the other device", laptop2["my-a"].v, null);
   // an older client carries the area as it came
   check("custom: an older client carries the area untouched", withUnknownAreas({ plans: {} } as Record<string, Entries>, { custom: phone3 }).custom, phone3);
+}
+
+/* Rest days a week (hub d0f467e1: one device showed 0, another 2): the setting now syncs */
+{
+  type D = { rest: string; known: Entries; changedAt: number; old?: boolean };
+  let server: Entries = {};
+  const sync = (d: D) => {
+    const all: Record<string, string> = d.old ? {} : { restDays: d.rest };
+    const now = d.old ? all : withoutUnsentRestDays(all, d.known);
+    const merged = mergeEntries(now, server, d.known, { stamp: d.changedAt });
+    if (!d.old) restoreRestDays(merged, now);
+    if (!d.old && merged.restDays?.v != null) d.rest = merged.restDays.v;
+    server = merged;
+    d.known = merged;
+  };
+  const A: D = { rest: "2", known: {}, changedAt: 10 };
+  const B: D = { rest: "1", known: {}, changedAt: 99 }; // (never chosen: the default, though other settings changed later)
+  sync(A); sync(B);
+  check("rest days: a default doesn't beat a choice", [A.rest, B.rest, server.restDays.v], ["2", "2", "2"]);
+  B.rest = "0"; B.changedAt = 120; sync(B); sync(A);
+  check("rest days: the later change reaches the other device", [A.rest, B.rest], ["0", "0"]);
+  A.rest = "1"; A.changedAt = 130; sync(A); sync(B);
+  check("rest days: back to the default is sent too", [A.rest, B.rest], ["1", "1"]);
+  const C: D = { rest: "1", known: {}, changedAt: 1, old: true };
+  sync(C); C.changedAt = 140; sync(C);
+  check("rest days: an older client marks it removed", server.restDays.v, null);
+  A.changedAt = 150; sync(A);
+  check("rest days: put back after an older client", server.restDays.v, "1");
 }
 
 console.log(`${pass} passed, ${fail} failed`);

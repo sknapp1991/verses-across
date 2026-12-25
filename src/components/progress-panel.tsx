@@ -12,7 +12,7 @@ import { keepDepth } from "@/lib/depth";
 import { finishedPlans, useStartedPlans } from "@/lib/plans";
 import { catalog, chapterTitle, DEFAULT_VERSIONS, findBook, readHref, scriptureShelves } from "@/lib/catalog";
 import Link from "next/link";
-import { SITE_SIDE } from "@/lib/site";
+import { OTHER_NAME, SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { shelvesOf } from "@/lib/side";
 import { addGoal, getGoals, goalProgress, METRICS, removeGoal, useGoals, type Metric } from "@/lib/goals";
 import { StreakIcon } from "./streak-icon";
@@ -909,6 +909,10 @@ function LevelCard({ stats }: { stats: Stats }) {
           </p>
         </div>
       </div>
+      {/* the two sites are separate apps, so their levels can differ (one sync code on both joins the reading) */}
+      <p className="text-xs text-muted">
+        This level counts your reading on {SITE_NAME}. {OTHER_NAME} counts its own, unless both use the same sync code.
+      </p>
       {/* badges the team gave this reader (signed, not revoked); nothing for everyone else */}
       <KeptBadgeMedals />
       <div

@@ -90,6 +90,14 @@ export function withoutUnsentEmpty(now: Record<string, string>, known: Entries, 
   return out;
 }
 
+/**
+ * Rest days a week (settings' restDays): each device has the default, 1, without ever choosing it, so an unsynced 1 is
+ * not sent (it mustn't beat another device's 0 or 2); once a value has synced, a change back to 1 is sent like any other.
+ * An older client doesn't know the key and marks it removed, so it is put back (restoreDropped, whatever its value).
+ */
+export const withoutUnsentRestDays = (now: Record<string, string>, known: Entries) => withoutUnsentEmpty(now, known, ["restDays"], "1");
+export const restoreRestDays = (merged: Entries, now: Record<string, string>) => restoreDropped(merged, now, ["restDays"], "");
+
 /** A learning-path note's own time: the entry is JSON of a string that holds JSON {t, x}; older plain notes have none (0). */
 export function noteTime(v: string): number {
   try {

@@ -17,7 +17,6 @@ import { InstallAppButton } from "./install-app";
 import { TourButton } from "./tour";
 import { ListenTopButton } from "./audio-player";
 import { RedLetterToggle } from "./red-letter";
-import { BibleCanonControl } from "./bible-canon";
 import { MoreSheet } from "./more-sheet";
 import { setPageWork } from "@/lib/side";
 import { noteVisit } from "@/lib/reading-position";
@@ -148,8 +147,6 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
             <PopHeading>Reading</PopHeading>
             <RedLetterToggle />
             <ChapterSwipeControl />
-            {/* (Verses Across only: the control hides itself on Library Across) */}
-            <BibleCanonControl />
             <PopHeading>This device</PopHeading>
             <PrivacyControl heading />
             <OfflineDownloadsButton />
