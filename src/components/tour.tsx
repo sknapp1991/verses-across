@@ -19,7 +19,7 @@ import { openDownloads } from "./downloads-dialog";
 import { BookIcon, ColumnsIcon, GearIcon, HeadphonesIcon, LanguagesIcon, LibraryIcon, SparkIcon, StarIcon, TrophyIcon } from "./icons";
 import { Modal } from "./modal";
 import { openSyncDialog } from "./sync-dialog";
-import { updateSettings } from "@/lib/settings";
+import { updateSettings, useMediaQuery, useSettings, WIDE_QUERY } from "@/lib/settings";
 import { toast } from "@/lib/ui-store";
 import { isSimple, useMode } from "@/lib/mode";
 
@@ -66,6 +66,15 @@ const put = (k: string, v: string) => {
 };
 
 /**
+ * Where things are differs by screen: a computer (the desk layout), a phone with the bottom tabs (bottom-tabs.tsx: no ☰
+ * or house in the top bar), or a phone without them. A step's "Where" line says what that reader has in front of them.
+ */
+type Device = "desk" | "tabs" | "phone";
+type Where = string | ((d: Device) => string);
+const on = (desk: string, tabs: string, phone: string) => (d: Device) => (d === "desk" ? desk : d === "tabs" ? tabs : phone);
+const SETTINGS_AT = on("Settings, in the menu on the left (or ☰ at the top)", "More in the bar at the bottom, then Settings", "The menu ☰ at the top left, then Settings");
+
+/**
  * `advanced`: a step about something Simple mode hides (src/lib/mode.ts).
  * `simple`: Simple mode's own tour (three cards, phase 2, Dec 1); Advanced's tour skips these, and Simple shows only these.
  */
@@ -73,10 +82,10 @@ type Step = {
   icon: ReactNode;
   title: string;
   body: string;
-  where: string;
+  where: Where;
   tryIt?: { label: string; go?: () => void; href?: string };
   /** The card's title and text while the helper is on (a service set up, not Private mode). */
-  withHelper?: { title: string; body: string; where: string };
+  withHelper?: { title: string; body: string; where: Where };
   advanced?: boolean;
   simple?: boolean;
 };
@@ -92,7 +101,7 @@ const ALL_STEPS: Step[] = [
       SITE_SIDE === "library"
         ? "Home opens with a big Continue reading button, today's step of your reading plan and this week's reading as dots. A quiet week is just empty dots."
         : "Home opens with today's verse, a big Continue reading button, today's step of your reading plan and this week's reading as dots. A quiet week is just empty dots.",
-    where: "Home: the house at the top, or the first row in the menu ☰.",
+    where: on("Home: the logo at the top left.", "Home: More in the bar at the bottom, then Home.", "Home: the house at the top, or the first row in the menu ☰."),
   },
   {
     icon: <StarIcon />,
@@ -101,7 +110,7 @@ const ALL_STEPS: Step[] = [
     body: SITE_SIDE === "library"
       ? "Tap any passage for its menu: highlight it, add a note, save it as a favorite, copy it or share it. It all stays on this device, in My Study."
       : "Tap any verse for its menu: highlight it, add a note, save it as a favorite, copy it or share it. It all stays on this device, in My Study.",
-    where: "Any verse while you read. My Study is a row in the menu ☰.",
+    where: on("Any verse while you read. My Study is the bookmark at the top.", "Any verse while you read. My Study is in the bar at the bottom.", "Any verse while you read. My Study is a row in the menu ☰."),
     tryIt: { label: "Open My Study", go: () => openPanel("study") },
   },
   {
@@ -111,7 +120,7 @@ const ALL_STEPS: Step[] = [
     body: SITE_SIDE === "library"
       ? "Text size, light or dark, colours, and Simple or Advanced. Nothing is lost when you switch."
       : "Text size, light or dark, colours, which scriptures show, and Simple or Advanced. Nothing is lost when you switch.",
-    where: "The menu ☰ at the top left, then Settings.",
+    where: (d) => `${SETTINGS_AT(d)}.`,
     // (Dec 3, helper-showcase.ts: the helper can take you there, so the third card says so, keeping the tour at three)
     withHelper: {
       title: "Change anything, or just ask",
@@ -120,7 +129,7 @@ const ALL_STEPS: Step[] = [
           ? "Settings has text size, light or dark, colours, and Simple or Advanced."
           : "Settings has text size, light or dark, colours, which scriptures show, and Simple or Advanced.") +
         " Tap Ask at the top and ask anything, even where something is. It'll open it for you.",
-      where: "The menu ☰ at the top left, then Settings. Ask is in the bar at the top.",
+      where: (d) => `${SETTINGS_AT(d)}. Ask is in the bar at the top.`,
     },
     tryIt: { label: "Open Settings", go: () => openSettings() },
   },
@@ -141,7 +150,7 @@ const ALL_STEPS: Step[] = [
       SITE_SIDE === "library"
         ? "Library Across has the classic books; its sister site Verses Across has the world's scriptures. Your places, highlights and notes come along when you switch."
         : "Verses Across has the world's scriptures; its sister site Library Across has the classic books (novels, poetry, drama, children's books and more). Your places, highlights and notes come along when you switch.",
-    where: "The link at the bottom of the Library list (the left panel; the menu ☰ on a phone).",
+    where: on("The link at the bottom of the Library list, in the menu on the left (or ☰ at the top).", "More in the bar at the bottom, then the link at the end of the Library list.", "The menu ☰, then the link at the bottom of the Library list."),
   },
   {
     icon: <HeadphonesIcon />,
@@ -168,7 +177,8 @@ const ALL_STEPS: Step[] = [
     body: SITE_SIDE === "library"
       ? "Tap a passage to highlight it, write a note, save it as a favorite or for later. It all stays on your device, in My Study."
       : "Tap a verse to highlight it, write a note, save it as a favorite or for later. It all stays on your device, in My Study.",
-    where: SITE_SIDE === "library" ? "Tap a passage, or open My Study (the bookmark at the top, or in the menu ☰ on a phone)." : "Tap a verse, or open My Study (the bookmark at the top, or in the menu ☰ on a phone).",
+    where: (d) =>
+      `${SITE_SIDE === "library" ? "Tap a passage" : "Tap a verse"}, or open My Study ${on("in the menu on the left (or ☰ at the top)", "in the bar at the bottom", "in the menu ☰")(d)}.`,
     tryIt: { label: "Open My Study", go: () => openPanel("study") },
   },
   {
@@ -186,14 +196,18 @@ const ALL_STEPS: Step[] = [
     title: "Levels, plans and sync",
     advanced: true,
     body: "Follow a reading plan or set a daily goal, and read with family in a study group. If you like, there are also badges and levels as you read; they stay quiet, and you can turn them off in Settings. Sync keeps your notes the same on your phone and computer, encrypted, with no account.",
-    where: "The trophy at the top (level and badges; tap the trophy in Progress to give it another icon) and the calendar (Guided reading: plans, goals, paths, themes). Sync is in My Study.",
+    where: on(
+      "In the menu on the left (or ☰ at the top), under Shortcuts: Progress (level and badges; tap the trophy there to give it another icon) and Guided (plans, goals, paths, themes). Sync is in My Study.",
+      "Guided (plans, goals, paths, themes) is in the bar at the bottom. For level and badges, tap More there, then More again, then Progress (tap the trophy in it to give it another icon). Sync is in My Study.",
+      "In the menu ☰: Guided (plans, goals, paths, themes), and More, then Progress (level and badges; tap the trophy in it to give it another icon). Sync is in My Study.",
+    ),
     tryIt: { label: "Set up sync", go: openSyncDialog },
   },
   {
     icon: <BookIcon />,
     title: "Private by default",
     body: "No account, no ads, no tracking. Nothing is collected unless you send it: a feedback report or a question to the helper. Want none of that? Private mode switches it all off, and nothing leaves your device.",
-    where: "Settings (the menu ☰ on a phone, or Display options at the top), then Privacy.",
+    where: on("Settings (in the menu on the left, or Display options at the top, then All settings), then Privacy.", "More in the bar at the bottom, then Settings, then Privacy.", "The menu ☰, then Settings, then Privacy."),
     tryIt: {
       label: "Turn on Private mode",
       go: () => {
@@ -206,7 +220,7 @@ const ALL_STEPS: Step[] = [
     icon: <BookIcon />,
     title: "Read with no signal",
     body: "Save any version, and its read-along audio, on this device. The size shows first, and you can delete it anytime.",
-    where: "Settings (the menu ☰ on a phone, or Display options at the top), then Offline & install.",
+    where: on("Settings (in the menu on the left, or Display options at the top, then All settings), then Offline & install.", "More in the bar at the bottom, then Settings, then Offline & install.", "The menu ☰, then Settings, then Offline & install."),
     tryIt: { label: "Open Offline downloads", go: openDownloads },
   },
 ];
@@ -238,6 +252,9 @@ export function Tour() {
   const privateMode = usePrivate();
   const helperOn = !!ready && !privateMode;
   const STEPS = (simple ? ALL_STEPS.filter((x) => x.simple) : ALL_STEPS.filter((x) => !x.simple)).map((x) => (helperOn && x.withHelper ? { ...x, ...x.withHelper } : x));
+  const desk = useMediaQuery(WIDE_QUERY, true);
+  const { bottomTabs } = useSettings(); // (Verses Across only: bottom-tabs.tsx)
+  const device: Device = desk ? "desk" : bottomTabs && SITE_SIDE === "scriptures" ? "tabs" : "phone";
   const [step, setStep] = useState(0);
   const [dontShow, setDontShow] = useState(true);
   const live = useRef<HTMLParagraphElement>(null);
@@ -299,7 +316,7 @@ export function Tour() {
           <p className="text-[0.95rem] leading-relaxed text-ink/90">{s.body}</p>
           <p className="rounded-lg border border-line px-3 py-2 text-sm text-muted">
             <span className="font-medium text-ink">Where: </span>
-            {s.where}
+            {typeof s.where === "function" ? s.where(device) : s.where}
           </p>
           {s.tryIt?.href && (
             <Link

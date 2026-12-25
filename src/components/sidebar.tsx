@@ -959,7 +959,10 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
   const DESK_ADV = `hidden desk:block ${ADV}`;
   const { level } = useLevel();
   const { showProgress } = useSettings();
-  const folded = useGridFolded();
+  // (only where the Shortcuts button shows: Simple hides it, so a fold made in Advanced must not hide the rows there)
+  const gridFolded = useGridFolded();
+  const { simple } = useMode();
+  const folded = gridFolded && !simple;
   const rows: (MenuRow | "progress" | "articles" | "lab" | "themes")[] = [...menuRows(true)];
   rows.splice(rows.indexOf("settings"), 0, "progress", ...(SITE_SIDE === "scriptures" ? (["articles", "lab", "themes"] as const) : []));
   const go = (f: () => void) => () => {

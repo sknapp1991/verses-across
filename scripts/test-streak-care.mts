@@ -98,7 +98,7 @@ const groupsSrc = read("src/lib/groups.ts");
 // (after review: Quiet still shares the streak with groups I share progress with; only Hidden keeps it back)
 check("streak on a card unless Hidden", /const streakShared = getStreakView\(\) !== "hidden";/.test(groupsSrc) && /if \(streakShared\) card\.streak/.test(groupsSrc), true);
 check("best streak likewise", /\.\.\.\(streakShared \? \{ bestStreak/.test(groupsSrc), true);
-check("Quiet hint says groups still see it", SV.STREAK_VIEWS.find((v) => v.id === "quiet")!.hint, "A count inside Progress and in groups you share progress with. No streak notes pop up.");
+check("Quiet hint says groups still see it", SV.STREAK_VIEWS.find((v) => v.id === "quiet")!.hint, "No streak notes pop up. Progress (in Advanced mode) shows the count, and groups you share progress with see it.");
 check("Hidden hint is honest about older apps", /older version of the app on another device may still share it/.test(SV.STREAK_VIEWS.find((v) => v.id === "hidden")!.hint), true);
 check("streak badges filtered from cards unless shared", /\.filter\(\(b\) => streakShared \|\| !isStreakBadge\(b\.id\)\)/.test(groupsSrc), true);
 check("streakView is synced", /"bibleCanon", "streakView"\] as const/.test(read("src/lib/settings.ts")), true);

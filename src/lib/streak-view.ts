@@ -5,7 +5,7 @@
 export type StreakView = "show" | "quiet" | "hidden";
 export const STREAK_VIEWS: { id: StreakView; label: string; hint: string }[] = [
   { id: "show", label: "Show", hint: "Your streak in Progress, streak badge notes, and in groups you share progress with." },
-  { id: "quiet", label: "Quiet", hint: "A count inside Progress and in groups you share progress with. No streak notes pop up." },
+  { id: "quiet", label: "Quiet", hint: "No streak notes pop up. Progress (in Advanced mode) shows the count, and groups you share progress with see it." },
   { id: "hidden", label: "Hidden", hint: "No streak anywhere, groups included (an older version of the app on another device may still share it until it updates). Progress shows the days you've read instead." },
 ];
 export const isStreakView = (x: unknown): x is StreakView => x === "show" || x === "quiet" || x === "hidden";
