@@ -28,6 +28,7 @@ import { GENESIS_1 } from "@/lib/layer-gen1";
 import { Dir, FamousNumbers, HUE, LANG, LetterCaption, LetterChips, LetterKey, LetterLight, letterFocus, letterHover, LetterSection, scrollBehavior, SIZE_COLOUR, tint, VerseCounter, WordCounter } from "./letters-tools";
 import { LETTER_FACTS, LETTER_FACTS_KEY, LETTER_PUZZLES_KEY, OLD_PUZZLE_IDS, type Fact } from "@/lib/letter-examples";
 import { Reveal, ToolShell, type ShellSection, type StartStep } from "./lab/tool-shell";
+import { OTHER_NAME, OTHER_ORIGIN, OTHER_SHORT, SITE_SIDE } from "@/lib/site";
 
 const sizeOf = (v: number) => (v >= 1000 ? 3 : v >= 100 ? 2 : v >= 10 ? 1 : 0);
 const firstDigit = (v: number) => Number(String(v)[0]);
@@ -1143,6 +1144,7 @@ function Facts() {
               ))}
             </ul>
           )}
+          {f.counted && <p className="mt-3 text-sm text-muted">{f.counted}</p>}
           {(f.source || f.link) && (
             <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
               {f.source && <span className="text-muted">{f.source}</span>}
@@ -1190,20 +1192,21 @@ function Facts() {
 
 /* ---------------- the page ---------------- */
 
-const SECTIONS: ShellSection[] = [
-  { id: "tones", label: "Tones" },
-  { id: "count", label: "Count a word" },
-  { id: "famous", label: "Famous numbers" },
-  { id: "verse", label: "Count a verse" },
-  { id: "facts", label: "Did you know" },
-  { id: "tables", label: "Letter key" },
+/** The rail's sections, each with the colour and sign of its heading tile (the tones take their tab's). */
+const sectionsFor = (tab: Tab): ShellSection[] => [
+  { id: "tones", label: "Tones", hue: HUE[TABS.filter((t) => t.id === tab)[0].script], glyph: tab === "fatiha" ? "⁘" : "♫" },
+  { id: "count", label: "Count a word", hue: HUE.count, glyph: "∑" },
+  { id: "famous", label: "Famous numbers", hue: HUE.famous, glyph: "№" },
+  { id: "verse", label: "Count a verse", hue: HUE.verse, glyph: "¶" },
+  { id: "facts", label: "Did you know", hue: HUE.facts, glyph: "✧" },
+  { id: "tables", label: "Letter key", hue: "#14b8a6", glyph: "א" },
 ];
 const TAB_OF: Record<string, Tab> = { "#verse-gen": "gen", "#verse-jhn": "jhn", "#verse-fatiha": "fatiha" };
 
 /**
- * Below 1280px the letter key is at the end of the page: a round "Key" button at the foot of the screen goes there, and
- * then reads "Back" to return to the same place (my brother: the key should be easy to reach). On a computer the key
- * is the side panel, always in view, and the button isn't shown.
+ * Below 1024px the letter key is at the end of the page: a round "Key" button at the foot of the screen goes there, and
+ * then reads "Back" to return to the same place (my brother: the key should be easy to reach). From 1024px the key is
+ * held on the right (ToolShell asideRail), always in view, and the button isn't shown.
  */
 function KeyJump() {
   const [from, setFrom] = useState<number | null>(null);
@@ -1252,7 +1255,7 @@ function KeyJump() {
       type="button"
       onClick={go}
       aria-label={from !== null ? "Back to where you were" : "Go to the letter key"}
-      className={`${past || from !== null ? "inline-flex" : "hidden"} fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom))] right-3 z-30 min-h-12 min-w-12 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-semibold text-paper shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 xl:hidden print:hidden`}
+      className={`${past || from !== null ? "inline-flex" : "hidden"} fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom))] right-3 z-30 min-h-12 min-w-12 items-center gap-1.5 rounded-full bg-ink px-4 text-sm font-semibold text-paper shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 lg:hidden print:hidden`}
     >
       {from !== null ? (
         <>
@@ -1352,8 +1355,9 @@ export function LayersView() {
             </div>
           }
           steps={steps}
-          sections={SECTIONS}
+          sections={sectionsFor(tab)}
           aside={<LetterKey />}
+          asideRail
           after={<LettersFooter />}
         >
           <Tones tab={tab} setTab={setTab} />
@@ -1369,7 +1373,8 @@ export function LayersView() {
   );
 }
 
-/** The page's foot, under the columns (so the letter key, below 1280px, comes before it): the essay and the credits. */
+/** The page's foot, under the columns (so the letter key, below 1024px, comes before it): the essay, the credits and the
+ *  way to this site and its sister, Library Across. */
 function LettersFooter() {
   return (
           /* the essay on the same subject (and it links back here: data/articles/letters-as-numbers, cross-links.ts) */
@@ -1396,10 +1401,16 @@ function LettersFooter() {
               </a>
               , a project of the Quran Foundation, with thanks.
             </p>
-            <p>
-              <Link href="/" className="text-accent hover:underline">
+            <p className="flex flex-wrap items-center gap-x-5 text-sm">
+              <Link href="/" className="inline-flex min-h-11 items-center text-accent hover:underline">
                 Verses Across
               </Link>
+              {/* a plain link, as in the sidebar: DomainMove opens the sister site in a new tab, with the saved data */}
+              {SITE_SIDE === "scriptures" && (
+                <a href={OTHER_ORIGIN + "/"} className="inline-flex min-h-11 items-center font-medium text-accent underline underline-offset-2">
+                  {OTHER_NAME}: {OTHER_SHORT} →
+                </a>
+              )}
             </p>
           </footer>
   );

@@ -2215,6 +2215,33 @@ a.al-depth:hover .al-depth-min { color: var(--accent-text); }
 }
 /* ===== end Themes, round 3 ===== */
 
+/* The rail's coloured globes (SectionNav sections with a `hue`: Letters as numbers; my brother, hub fee6cfd5: "the text
+   globes should take the colours of the tiles"). --orb is the section's colour. A glassy ball with a slow float, a halo
+   of its colour, and on the one being read a turning rim and a ring going out. Safari 15.6: no color-mix (the halo is
+   the same colour at a low opacity). Still with reduced motion. */
+.lab-orb { color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 38%), radial-gradient(circle at 70% 80%, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 62%), var(--orb); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); animation: lab-orb-float 4.5s ease-in-out infinite; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.lab-orb::before { content: ""; position: absolute; inset: -4px; border-radius: 9999px; background: var(--orb); opacity: 0.18; z-index: -1; transition: opacity 0.25s ease; }
+.lab-rail li:nth-child(2) .lab-orb { animation-delay: -0.7s; }
+.lab-rail li:nth-child(3) .lab-orb { animation-delay: -1.4s; }
+.lab-rail li:nth-child(4) .lab-orb { animation-delay: -2.1s; }
+.lab-rail li:nth-child(5) .lab-orb { animation-delay: -2.8s; }
+.lab-rail li:nth-child(6) .lab-orb { animation-delay: -3.5s; }
+.lab-rail a:hover .lab-orb, .lab-rail a:focus-visible .lab-orb { transform: scale(1.15); }
+.lab-rail a:hover .lab-orb::before, .lab-orb-on::before { opacity: 0.34; }
+.lab-orb-on { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--orb), 0 0 16px var(--orb); }
+.lab-orb-on::after { content: ""; position: absolute; inset: -4px; border-radius: 9999px; border: 2px solid var(--orb); animation: lab-orb-ring 2.2s ease-out infinite; pointer-events: none; }
+@keyframes lab-orb-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2px; } }
+@keyframes lab-orb-ring { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(1.35); opacity: 0; } }
+@media (min-width: 1024px) {
+  .lab-rail.lab-rail-orbs { background: var(--orb-thread) 25px 1.625rem / 2px calc(100% - 3.25rem) no-repeat local; padding-top: 0.75rem; padding-left: 0.625rem; padding-right: 0.25rem; padding-bottom: 0.375rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-orb, .lab-orb-on::after { animation: none; }
+  .lab-orb, .lab-orb::before { transition: none; }
+  .lab-orb-on::after { display: none; }
+  .lab-rail a:hover .lab-orb, .lab-rail a:focus-visible .lab-orb { transform: none; }
+}
+
 /* ===== Themes, round 4 (my brother, hub d8512f88: "remove the little bar in the headers... when clicking links to
    verses or library across, open in new tab... make the search box at the bottom easier... make the gradients
    smoother... slight background gradient in likeness to articles/studylab but make unique to themes... add one extra

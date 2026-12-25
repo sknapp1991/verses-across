@@ -38,6 +38,10 @@ export type ShellSection = {
   label: string;
   /** A tradition's id (Themes): the rail's dot takes its hue (globals.css [data-trad] --tc). */
   trad?: string;
+  /** A colour of the section's own (6-digit hex): the rail draws a coloured globe with `glyph` in it (Letters as
+   *  numbers: the same colour and sign as the section's heading tile; globals.css .lab-orb). */
+  hue?: string;
+  glyph?: string;
 };
 
 /**
@@ -64,6 +68,7 @@ export function ToolShell({
   inside,
   wideAside,
   asideWideOnly,
+  asideRail,
   after,
   railSpy,
   railFlash,
@@ -92,6 +97,8 @@ export function ToolShell({
   inside?: boolean;
   /** A wider side panel (28rem instead of 22rem), for two texts side by side (Echoes). */
   wideAside?: boolean;
+  /** A narrow side panel already from 1024px, held on the right (Letters as numbers' letter key; needs `sections`). */
+  asideRail?: boolean;
   /** The side panel only from 1280px (a tool that shows its details another way below that): nothing drawn under the content. */
   asideWideOnly?: boolean;
   /** Full-width content under the columns (a map, the page's notes). */
@@ -101,7 +108,9 @@ export function ToolShell({
   /** Light a section briefly, fading out, when it's chosen from the rail (SectionNav `flash`). Off unless asked. */
   railFlash?: boolean;
 }) {
-  const cols = sections?.length
+  const cols = asideRail && sections?.length && aside
+    ? "lg:grid-cols-[10rem_minmax(0,1fr)_14rem] xl:grid-cols-[11rem_minmax(0,1fr)_22rem]"
+    : sections?.length
     ? aside
       ? wideAside
         ? "lg:grid-cols-[11rem_minmax(0,1fr)] xl:grid-cols-[11rem_minmax(0,1fr)_28rem]"
@@ -141,12 +150,13 @@ export function ToolShell({
       <ToolHero kicker={kicker} title={title} lede={lede} painting={painting} about={about} actions={actions} compact={compact} />
       <div className="mx-auto max-w-[88rem] px-4 pb-16 leading-relaxed md:px-8">
         {steps && steps.length > 0 && <StartSteps steps={steps} compact={compact} />}
-        <div className={`${compact ? "mt-5" : "mt-8"} lg:grid lg:gap-10 ${cols}`}>
+        <div className={`${compact ? "mt-5" : "mt-8"} lg:grid ${asideRail ? "lg:gap-6 xl:gap-10" : "lg:gap-10"} ${cols}`}>
           {sections && sections.length > 0 && <SectionNav sections={sections} spy={railSpy} flash={railFlash} />}
           <div className="min-w-0 space-y-14">{children}</div>
           {/* (no taller than the screen below the bar, scrolling itself if it must; the half-step of padding keeps a
               panel's focus ring from being clipped) */}
-          {aside && <aside className={`${asideWideOnly ? "hidden xl:block" : "mt-10"} min-w-0 xl:sticky xl:top-[var(--tool-top)] xl:-m-0.5 xl:max-h-[var(--tool-room)] xl:self-start xl:overflow-y-auto xl:p-0.5`}>{aside}</aside>}
+          {aside && asideRail && <aside className="mt-10 min-w-0 lg:sticky lg:top-[var(--tool-top)] lg:-m-0.5 lg:max-h-[var(--tool-room)] lg:self-start lg:overflow-y-auto lg:p-0.5">{aside}</aside>}
+          {aside && !asideRail && <aside className={`${asideWideOnly ? "hidden xl:block" : "mt-10"} min-w-0 xl:sticky xl:top-[var(--tool-top)] xl:-m-0.5 xl:max-h-[var(--tool-room)] xl:self-start xl:overflow-y-auto xl:p-0.5`}>{aside}</aside>}
         </div>
         {after && <div className="mt-14 min-w-0 space-y-14">{after}</div>}
       </div>
@@ -336,6 +346,9 @@ export function SectionNav({ sections, label = "On this page", spy: mode = "one"
   const row = useRef<HTMLUListElement>(null);
   // (a tool may pass a new array each render: the measuring follows the ids, not the array)
   const ids = sections.map((s) => s.id).join("\n");
+  // coloured globes: the thread behind them runs through their colours
+  const orbs = sections.some((s) => s.hue);
+  const thread = orbs ? ({ "--orb-thread": `linear-gradient(to bottom, ${sections.map((s) => s.hue ?? "#888888").join(", ")})` } as CSSProperties) : undefined;
   // the last "seen" list set, so a frame that changes nothing sets nothing
   const seenKey = useRef("");
   useEffect(() => {
@@ -451,7 +464,7 @@ export function SectionNav({ sections, label = "On this page", spy: mode = "one"
       <p className="mb-2 hidden text-xs font-semibold uppercase tracking-[0.18em] text-faint lg:block">{label}</p>
       {/* (a computer's rail no taller than the window, scrolling itself if it must; its thread is the rail's own
           background, so it runs the whole list as the list scrolls: .lab-rail in globals.css) */}
-      <ul ref={row} className="lab-rail relative flex gap-2 overflow-x-auto pb-1 lg:max-h-[calc(var(--tool-room,calc(100vh-7.625rem))-1.5rem)] lg:flex-col lg:gap-0 lg:overflow-y-auto lg:overflow-x-hidden lg:pb-0">
+      <ul ref={row} style={thread} className={`${orbs ? "lab-rail-orbs " : ""}lab-rail relative flex gap-2 overflow-x-auto pb-1 lg:max-h-[calc(var(--tool-room,calc(100vh-7.625rem))-1.5rem)] lg:flex-col lg:gap-0 lg:overflow-y-auto lg:overflow-x-hidden lg:pb-0`}>
         {sections.map((s) => {
           const cur = s.id === on;
           // "seen": every section in view; "one": the one being read
@@ -467,7 +480,14 @@ export function SectionNav({ sections, label = "On this page", spy: mode = "one"
                 onClick={() => choose(s.id)}
                 className={`flex min-h-11 items-center gap-3 rounded-full border px-3 text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none lg:rounded-none lg:border-0 lg:px-0 ${lit ? "border-accent bg-accent-soft text-ink lg:bg-transparent" : "border-line bg-panel text-muted hover:text-ink lg:bg-transparent"} ${cur && mode === "seen" ? "font-semibold" : ""}`}
               >
-                <span aria-hidden style={hue || ring ? { ...hue, ...ring } : undefined} className={`relative z-10 hidden h-[15px] w-[15px] shrink-0 rounded-full border-2 transition-colors duration-300 motion-reduce:transition-none lg:block ${lit ? "border-accent bg-accent" : "border-line bg-paper"}`} />
+                {s.hue ? (
+                  // (the glyph sits in a globe of the section's colour; it floats, and the one being read sends out a ring)
+                  <span aria-hidden className={`lab-orb relative z-10 flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-serif text-sm leading-none lg:h-8 lg:w-8 lg:text-base ${cur ? "lab-orb-on" : ""}`} style={{ "--orb": s.hue } as CSSProperties}>
+                    <span className="relative z-10">{s.glyph}</span>
+                  </span>
+                ) : (
+                  <span aria-hidden style={hue || ring ? { ...hue, ...ring } : undefined} className={`relative z-10 hidden h-[15px] w-[15px] shrink-0 rounded-full border-2 transition-colors duration-300 motion-reduce:transition-none lg:block ${lit ? "border-accent bg-accent" : "border-line bg-paper"}`} />
+                )}
                 {s.label}
               </a>
             </li>

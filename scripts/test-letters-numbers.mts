@@ -11,7 +11,7 @@ import { ARABIC_LETTERS, fromLatin, GREEK_LETTERS, HEBREW_LETTERS, knownSpelling
 import { FAMOUS, LETTER_FACT_IDS, LETTER_FACTS, LETTER_FACTS_KEY, LETTER_PUZZLES_KEY, OLD_PUZZLE_IDS, SEFER_YETZIRAH } from "../src/lib/letter-examples";
 import { LETTER_TEXTS, letterReadHref } from "../src/lib/letter-texts";
 import { labLineFor } from "../src/lib/cross-links";
-import { EN_WORDS, englishForSpelling, keyLetter, LETTER_SOUND, otherScriptsFor, soundOf, TRY_WORDS, wordForEnglish } from "../src/lib/letter-sounds";
+import { EN_WORDS, englishForSpelling, englishForWord, keyLetter, LETTER_SOUND, otherScriptsFor, soundOf, TRY_WORDS, wordForEnglish } from "../src/lib/letter-sounds";
 import { hasJourney } from "../src/lib/journey-words";
 import { ENGLISH } from "../src/lib/layer-english";
 import { LAYER_VERSES } from "../src/lib/layer-verses";
@@ -267,11 +267,11 @@ for (const t of TRY_WORDS) {
   const tools = read("src/components/letters-tools.tsx");
   const page = read("src/components/layers-view.tsx");
   // the try chip shows the English first, then the word, its Latin spelling and its value
-  const chip = tools.slice(tools.indexOf("{TRY.map("), tools.indexOf("which words make it?"));
+  const chip = tools.slice(tools.indexOf("{TRY_WORDS.filter("), tools.indexOf("which words make it?"));
   ok(chip.lastIndexOf("{t.en}") > 0 && chip.lastIndexOf("{t.en}") < chip.indexOf("{word}") && chip.indexOf("{word}") < chip.lastIndexOf("{t.say}") && chip.lastIndexOf("{t.say}") < chip.lastIndexOf("valueOf(word"), "try chips read: English · word · spelling · value");
   ok(tools.includes('id="tables"') && page.includes("aside={<LetterKey />}"), "the letter key is the side panel (#tables)");
   ok(/letterHover\(script, l\.ch\)/.test(page) && /className="lt-b"/.test(page), "the beads light the letter key");
-  ok((tools.match(/letterHover\(/g) ?? []).length >= 4, "chips, the keyboard, the key and the Sefer Yetzirah letters light the key");
+  ok((tools.match(/letterHover\(/g) ?? []).length >= 4, "chips, the key and the Sefer Yetzirah letters light the key");
   ok(/onFocus: \(\) => letterFocus\.set/.test(tools), "the key lights on focus too, not only on hover");
   for (const f of FAMOUS) ok(tools.includes(`${/^[a-z]+$/.test(f.id) ? f.id : `"${f.id}"`}: { en:`), `famous ${f.id} has a plain English name on its tile`);
   // Fable, Dec 24: a tab change (by tap or by #verse-… link) stops the tones; the Quran's tab never sounds
@@ -280,7 +280,7 @@ for (const t of TRY_WORDS) {
   const hashGo = page.slice(page.indexOf("const t = TAB_OF[window.location.hash];"), page.indexOf('window.addEventListener("hashchange", go)'));
   ok(/stopPlaying\?\.\(\)/.test(hashGo), "a #verse-… link stops the tones too");
   ok(/script === "arabic" \? \([\s\S]{0,200}<span role="note"[\s\S]{0,900}No tones for the Quran/.test(page), "the Quran's tab has a note in the play button's place");
-  ok(page.includes("after={<LettersFooter />}"), "the footer comes after the columns, so the letter key (below 1280px) is before it");
+  ok(page.includes("after={<LettersFooter />}"), "the footer comes after the columns, so the letter key (below 1024px) is before it");
   ok(tools.includes("checking a claim yourself") && tools.includes("A match isn&rsquo;t a link between verses."), "Count a verse frames the same-total search honestly");
   ok(/\{ever && <VerseCounterBody \/>\}/.test(tools), "folding the verse counter keeps its place");
   ok(page.indexOf("<Tones ") > 0 && page.indexOf("<Tones ") < page.indexOf("<WordCounter />"), "the tones come first");
@@ -296,13 +296,13 @@ for (const t of TRY_WORDS) {
   const bar = read("src/components/lab-top-bar.tsx");
   const abar = read("src/components/article-top-bar.tsx");
   const share = read("src/components/bar-share-button.tsx");
-  // 1. the rail and the key stay below the top bar while the page scrolls; below 1280px a button reaches the key
+  // 1. the rail and the key stay below the top bar while the page scrolls; below 1024px a button reaches the key
   // (the fix is the shared one now: components/lab/tool-shell.tsx, every tool)
   const shell = read("src/components/lab/tool-shell.tsx");
   ok(/<nav aria-label=\{label\} className="[^"]*lg:sticky lg:top-\[var\(--tool-top,/.test(shell) && /<aside className=[^>]*xl:top-\[var\(--tool-top\)\][^>]*xl:max-h-\[var\(--tool-room\)\]/.test(shell), "the rail (its title too) and the side panel stick below the bar");
   ok(/setProperty\("--tool-bar"/.test(shell) && !/--lt-|STICKY_CSS/.test(page), "the bar's height is measured in the shell; Letters has no offset of its own");
-  ok(!/xl:max-h-\[calc\(100vh-6rem\)\]/.test(tools) && /className="lt-key [^"]*xl:max-h-\[calc\(var\(--tool-room,calc\(100vh-7\.625rem\)\)-0\.25rem\)\]/.test(tools), "the key's height follows the bar, not a fixed 6rem (less the side panel's 0.25rem of padding: one scrollbar)");
-  ok(/function KeyJump\(/.test(page) && /xl:hidden print:hidden/.test(page) && page.includes("<KeyJump />") && page.includes("Back to where you were"), "below 1280px: a Key button, then Back");
+  ok(!/xl:max-h-\[calc\(100vh-6rem\)\]/.test(tools) && /className="lt-key [^"]*lg:max-h-\[calc\(var\(--tool-room,calc\(100vh-7\.625rem\)\)-0\.25rem\)\]/.test(tools), "the key's height follows the bar, not a fixed 6rem (less the side panel's 0.25rem of padding: one scrollbar)");
+  ok(/function KeyJump\(/.test(page) && /lg:hidden print:hidden/.test(page) && page.includes("<KeyJump />") && page.includes("Back to where you were"), "below 1024px: a Key button, then Back");
   // 2. sections told apart: a band, a rule and a glyph in each section's colour; the tones in their script's
   ok(tools.includes("export function LetterSection(") && !/<FlowSection/.test(tools + page), "every section is a LetterSection");
   for (const [id, hue] of [["tones", "HUE[TABS"], ["count", "HUE.count"], ["famous", "HUE.famous"], ["verse", "HUE.verse"], ["facts", "HUE.facts"]]) ok(new RegExp(`id="${id}"\\s+hue=\\{${hue.replace(/[.[]/g, "\\$&")}`).test(tools + page), `#${id} has its colour`);
@@ -421,5 +421,47 @@ for (const t of TRY_WORDS) {
   ok(/tones\.getBoundingClientRect\(\)\.top < 140/.test(page) && /past \|\| from !== null \? "inline-flex" : "hidden"/.test(page), "the Key button waits until the reader is past the opening");
   ok(!/puzzles solved only from the verses/.test(page), "the page's header comment is current");
 }
+// ---- round 3 (my brother, hub fee6cfd5, Dec 24)
+{
+  const tools = read("src/components/letters-tools.tsx");
+  const page = read("src/components/layers-view.tsx");
+  const shell = read("src/components/lab/tool-shell.tsx");
+  const css = read("src/app/globals.css");
+  // 1. a word typed or picked in its own letters keeps its English
+  ok(/\{!latin && <WordEnglish script=\{script\} words=\{words\} \/>\}/.test(tools) && (tools.match(/onPick=\{pickWord\}/g) ?? []).length === 2, "a picked spelling shows its English");
+  eq(englishForWord("שָׁלוֹם", "hebrew")?.means, "peace", "pointed shalom -> peace");
+  eq(englishForWord("λόγος", "greek")?.means, "word", "λόγος -> word");
+  eq(englishForWord("سلام", "arabic")?.means, "peace", "salam -> peace");
+  eq(englishForWord("الله", "arabic")?.means, "God", "Allah is \u201cGod\u201d, with its capital");
+  eq(englishForSpelling("Allah", "arabic"), "God", "and typed in Latin letters");
+  ok(tools.includes("ownEnglishFor(script, bare) ?? englishForWord(bare, script)"), "the page's own English comes first");
+  eq(englishForWord("constructor", "hebrew"), undefined, "a prototype name has no English");
+  // 2. no letter keyboard, no choice of count
+  ok(!/Or tap the|great \(finals|western order|setKeys|setVariant|<option value="gadol"/.test(tools), "the letter keyboard and the count choice are gone");
+  // 3. the famous numbers: exactly the words counted, each with its English, adding up
+  for (const f of FAMOUS) {
+    for (const [word, value, parts] of [[f.word, f.value, f.parts], ...(f.alt ? [[f.alt.word, f.alt.value, f.alt.parts] as const] : [])] as const) {
+      eq(parts.map((p) => p.w).join("").replace(/ /g, ""), word.replace(/ /g, ""), `famous ${f.id}: the words shown are the words counted`);
+      eq(parts.reduce((a, p) => a + valueOf(p.w, f.script), 0), value, `famous ${f.id}: the words shown add up`);
+      ok(parts.every((p) => !!p.say && !!p.en), `famous ${f.id}: each counted word has its English`);
+    }
+    ok(f.counted.length > 10, `famous ${f.id} says what is counted`);
+  }
+  const oneLove = FAMOUS.find((f) => f.id === "one-love")!;
+  ok(/not counted/.test(oneLove.counted) && /traditional reading/.test(oneLove.note), "one and love: “and” isn't counted; the link is a reading");
+  ok(/not counted/.test(fact["13"].counted ?? "") && /traditional reading/.test(fact["13"].body), "13 + 13: “and” isn't counted");
+  ok(/traditional reading/.test(FAMOUS.find((f) => f.id === "eliezer")!.counted), "318 as Eliezer is a traditional reading");
+  ok(tools.includes("parts={tileParts(f)}") && page.includes("{f.counted && "), "tiles and cards show it");
+  // 4. the key held on the right from 1024px
+  ok(/asideRail/.test(page) && /lg:sticky lg:top-\[var\(--tool-top\)\]/.test(shell) && /lg:grid-cols-4 xl:grid-cols-5/.test(tools), "the key is a rail from 1024px");
+  // 5. Library Across at the foot, on Verses Across only
+  ok(/SITE_SIDE === "scriptures" && \(\s*<a href=\{OTHER_ORIGIN \+ "\/"\}/.test(page), "a Library Across link at the bottom");
+  // 6. the words to try follow the alphabet
+  ok(/TRY_WORDS\.filter\(\(t\) => t\.script === script\)/.test(tools) && /TRY_NUMBER\[script\]/.test(tools), "try words follow the alphabet");
+  for (const s of ["hebrew", "greek", "arabic"] as Script[]) ok(TRY_WORDS.filter((t) => t.script === s).length >= 4, `${s}: at least four words to try`);
+  // 7. the rail's globes, still with reduced motion
+  ok(/lab-orb/.test(shell) && /hue: HUE\.famous/.test(page) && /prefers-reduced-motion: reduce\) \{\s*\.lab-orb, \.lab-orb-on::after \{ animation: none; \}/.test(css), "coloured globes that keep still with reduced motion");
+}
+
 console.log(`${checks - fails}/${checks} checks passed`);
 if (fails) process.exit(1);

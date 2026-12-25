@@ -5,7 +5,7 @@
  * the letter it is a form of). Sounds are the usual teaching ones (Hebrew: modern Israeli; Greek: the classical
  * scholarly; Arabic: standard), kept short. Plain data: safe on the server, in the browser and in scripts.
  */
-import type { Script } from "./letter-values";
+import { bareSpelling, type Script } from "./letter-values";
 
 export const LETTER_SOUND: Record<Script, Record<string, string>> = {
   hebrew: {
@@ -128,8 +128,11 @@ export const TRY_WORDS: { en: string; say: string; script: Script }[] = [
   { en: "the Word", say: "logos", script: "greek" },
   { en: "love", say: "agape", script: "greek" },
   { en: "Jesus", say: "Iesous", script: "greek" },
+  { en: "God", say: "theos", script: "greek" },
   { en: "light", say: "nur", script: "arabic" },
   { en: "peace", say: "salam", script: "arabic" },
+  { en: "God", say: "Allah", script: "arabic" },
+  { en: "truth", say: "haqq", script: "arabic" },
 ];
 
 /**
@@ -225,11 +228,23 @@ const plain = (s: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
+/** The list's English as shown: its entries are lower case (so typing finds them); the names of God take capitals. */
+const SHOWN_EN: Record<string, string> = { god: "God", lord: "Lord" };
+const shownEnglish = (en: string) => (Object.prototype.hasOwnProperty.call(SHOWN_EN, en) ? SHOWN_EN[en] : en);
+
 /** The original word for an English word in a script ("peace", hebrew -> שלום); undefined when the list has none. */
 export function wordForEnglish(text: string, script: Script): EnWord | undefined {
   const t = plain(text);
   if (!t) return undefined;
   for (const w of EN_WORDS) if (w.script === script && w.en.indexOf(t) >= 0) return w;
+  return undefined;
+}
+
+/** The list's English for a word already in its own letters, by its counted letters ("שָׁלוֹם" -> shalom, "peace"). */
+export function englishForWord(word: string, script: Script): { say: string; means: string } | undefined {
+  const bare = bareSpelling(word, script);
+  if (!bare) return undefined;
+  for (const w of EN_WORDS) if (w.script === script && bareSpelling(w.word, script) === bare) return { say: w.say, means: shownEnglish(w.en[0]) };
   return undefined;
 }
 
@@ -246,7 +261,7 @@ export function otherScriptsFor(text: string, script: Script): EnWord[] {
 export function englishForSpelling(text: string, script: Script): string | undefined {
   const t = plain(text);
   if (!t) return undefined;
-  for (const w of EN_WORDS) if (w.script === script && plain(w.say) === t) return w.en[0];
+  for (const w of EN_WORDS) if (w.script === script && plain(w.say) === t) return shownEnglish(w.en[0]);
   for (const w of TRY_WORDS) if (w.script === script && plain(w.say) === t) return w.en;
   return undefined;
 }
