@@ -74,6 +74,20 @@ export type RefEntry = {
 };
 export type RefShard = Record<string, RefEntry>;
 
+/**
+ * data/kb/see-also.json, built offline by scripts/kb/see-also.py: for each entry, up to `k` other entries nearest by
+ * meaning (bge-base-en-v1.5, cosine, best first), only at or above the threshold (one for two places, one for the
+ * rest). Entries with none are left out. Checked by scripts/test-see-also.mts.
+ */
+export type RefSeeAlso = {
+  v: 1;
+  model: string;
+  revision: string;
+  threshold: { place: number; other: number };
+  k: number;
+  n: Record<string, [string, number][]>;
+};
+
 export const REF_INDEX_PATH = "/ref/index.json";
 /** 2 hex characters from the slug (FNV-1a), the shard an entry lives in. */
 export function refShard(slug: string): string {

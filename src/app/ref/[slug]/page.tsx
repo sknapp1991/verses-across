@@ -5,8 +5,9 @@ import { SITE_SIDE } from "@/lib/site";
 import { serverReadHref } from "@/lib/catalog";
 import { findRefs } from "@/lib/refs";
 import { pageMetadata } from "@/lib/page-meta";
-import { CONFIDENCE_WORDS, REF_KIND_LABEL, REF_PUBLIC, refShard, type RefEntry, type RefIndex, type RefLink, type RefShard } from "@/lib/ref";
+import { CONFIDENCE_WORDS, REF_KIND_LABEL, REF_PUBLIC, refHref, refShard, type RefEntry, type RefIndex, type RefIndexRow, type RefLink, type RefSeeAlso, type RefShard } from "@/lib/ref";
 import index from "../../../../public/ref/index.json";
+import seeAlso from "../../../../data/kb/see-also.json";
 
 /**
  * A reference entry (docs/knowledge-base-plan.md section 5; roadmap OL step 2): our own summary of a person or place,
@@ -16,6 +17,7 @@ import index from "../../../../public/ref/index.json";
  * pages are noindex and out of the sitemap, and only a founder's device links to them.
  */
 const ROWS = (index as RefIndex).rows;
+const SEE_ALSO = (seeAlso as unknown as RefSeeAlso).n;
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
@@ -75,6 +77,36 @@ function LinkList({ id, title, links }: { id: string; title: string; links: RefL
               {l.title}
             </Link>
             {l.note && <span className="text-faint"> · {l.note}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/**
+ * "See also": the entries nearest this one by meaning (data/kb/see-also.json, built offline by scripts/kb/see-also.py),
+ * as quiet chips. Nothing when it has none above the threshold, or when a neighbour isn't in this build's index.
+ */
+function SeeAlso({ slug }: { slug: string }) {
+  const rows = (SEE_ALSO[slug] ?? [])
+    .map(([s]) => ROWS.filter((r) => r.s === s)[0])
+    .filter((r): r is RefIndexRow => !!r);
+  if (!rows.length) return null;
+  return (
+    <section aria-labelledby="see-also" className="space-y-2 border-t border-line pt-4">
+      <h2 id="see-also" className="text-xs font-semibold uppercase tracking-wide text-faint">
+        See also
+      </h2>
+      <ul className="flex flex-wrap gap-2">
+        {rows.map((r) => (
+          <li key={r.s}>
+            <Link
+              href={refHref(r.s)}
+              className="inline-flex min-h-11 items-center rounded-full border border-line bg-panel px-4 text-sm text-accent hover:bg-raised"
+            >
+              {r.n}
+            </Link>
           </li>
         ))}
       </ul>
@@ -179,6 +211,8 @@ export default async function RefPage({ params }: Props) {
             )}
           </section>
         )}
+
+        <SeeAlso slug={e.slug} />
 
         {labels.length > 0 && (
           <details className="text-sm">
