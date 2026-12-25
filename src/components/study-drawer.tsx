@@ -40,11 +40,17 @@ export function StudyDrawerButton() {
       aria-label="Study Lab beside the text"
       title="Study Lab: echoes, original words, places and more for the verse you tap"
       onClick={() => setStudyDrawer(!open)}
-      className={`flex h-9 shrink-0 items-center justify-center rounded-lg border px-2.5 text-sm ${
+      className={`flex h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-2 text-sm ${
         open ? "border-accent bg-accent-soft text-accent" : "border-line bg-raised text-muted hover:text-ink"
       }`}
     >
-      Study Lab
+      {/* an icon like its neighbours (Width, Aa), the word only on wide screens (my brother, hub d0f467e1: the text
+          button looked clunky in the reading's bar) */}
+      <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M9 3h6M10 3v6.5L4.6 18.2A1.9 1.9 0 0 0 6.2 21h11.6a1.9 1.9 0 0 0 1.6-2.8L14 9.5V3" />
+        <path d="M7.5 15h9" />
+      </svg>
+      <span className="hidden 2xl:inline">Study Lab</span>
     </button>
   );
 }
