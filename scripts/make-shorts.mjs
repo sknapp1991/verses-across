@@ -11,12 +11,15 @@
  *     rendered from the library texts in public/texts, then an end card.
  *   - "app": the real reader on a phone-sized screen (the live site by default; SHORTS_APP=http://127.0.0.1:3100 for a local build), e.g. Words mode.
  * Texts are read from public/texts so they are exactly what the app shows; every card names its source.
- * Needs Chrome and ffmpeg.
+ * Needs Chrome and ffmpeg (and a Node that runs TypeScript imports, 22.18 or later).
+ * It starts a headless Chrome of its own on a port Chrome picks, and only ever talks to that one (scripts/lib/edge-cdp.ts):
+ * there is no port option, so it can't attach to a browser someone is using.
  */
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { launchEdge } from "./lib/edge-cdp.ts"; // (named for Edge; Chrome opens its DevTools port the same way)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const READ_AT = process.argv.indexOf("--read");
@@ -180,17 +183,13 @@ for (const c of CLIPS) for (const [full, part] of c.excerpts ?? []) if (!full.in
 
 /* ---------------- browser ---------------- */
 
-async function browser(port, profile) {
-  const chrome = spawn(CHROME, ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "about:blank"]);
-  let ws;
-  for (let i = 0; i < 50 && !ws; i++) {
-    await sleep(300);
-    try {
-      const page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page");
-      if (page) ws = new WebSocket(page.webSocketDebuggerUrl);
-    } catch {}
-  }
-  await new Promise((r) => ws.addEventListener("open", r));
+async function browser(profile) {
+  const { edge: chrome, pageWs } = await launchEdge(CHROME, profile, ["--hide-scrollbars"]);
+  const ws = new WebSocket(pageWs);
+  await new Promise((res, rej) => {
+    ws.addEventListener("open", res);
+    ws.addEventListener("error", () => (chrome.kill(), rej(new Error("couldn't connect to the Chrome this script started"))));
+  });
   let id = 0, last = null;
   const pending = new Map();
   ws.addEventListener("message", (e) => {
@@ -482,7 +481,7 @@ async function heavyJob(on) { // one line in heavy-jobs.md while the narrator ho
 /* ---------------- run ---------------- */
 
 mkdirSync(OUT, { recursive: true });
-const b = await browser(9371, path.join(OUT, ".frames", "profile"));
+const b = await browser(path.join(OUT, ".frames", "profile"));
 try {
   const votd = process.argv.indexOf("--votd");
   const list = READ_AT > 0 ? [readClip(...process.argv.slice(READ_AT + 1, READ_AT + 5))] : votd > 0

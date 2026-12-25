@@ -259,6 +259,10 @@ export const TRADITION_ART: Record<string, string> = {
   psychology: "tradition-psychology/still-water-depths",
 };
 const artOf = (trad: string) => (TRADITION_ART[trad] ? `/article-img/${TRADITION_ART[trad]}.webp` : null);
+/** Under 640px (Tailwind's sm) a tile's painting is a 44px thumbnail, so a phone gets a small copy of it
+ * (scripts/build-explore-thumbs.mts makes them; run it after changing a painting above). */
+const PHONE_ONLY = "not all and (min-width: 40rem)";
+const thumbOf = (art: string) => art.replace(/\.webp$/, "-sm.webp");
 /** A tradition without a curated tile (My scriptures): its first readable book, at chapter 1. */
 function exploreFallback(trad: string): ExploreTile | null {
   const r = catalog.religions.find((x) => x.id === trad);
@@ -296,8 +300,12 @@ function ExploreRow() {
             >
               {art && (
                 <span className="lab-clip relative block h-11 w-11 overflow-hidden rounded-lg bg-paper sm:aspect-[16/9] sm:bg-transparent sm:h-auto sm:w-full sm:rounded-none">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- our own painting, already a small webp at its one size */}
-                  <img src={art} alt="" width={1216} height={832} loading="lazy" decoding="async" className="lab-zoom hm-explore-art absolute inset-0 h-full w-full object-cover" />
+                  {/* (a phone takes the small copy, from 640px the full painting; the browser picks, so the server's
+                      HTML is the same for both) */}
+                  <picture className="absolute inset-0 block">
+                    <source media={PHONE_ONLY} srcSet={thumbOf(art)} type="image/webp" />
+                    <img src={art} alt="" width={1216} height={832} loading="lazy" decoding="async" className="lab-zoom hm-explore-art absolute inset-0 h-full w-full object-cover" />
+                  </picture>
                 </span>
               )}
               {art ? (

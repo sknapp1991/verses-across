@@ -85,6 +85,7 @@ ok(!/(bg|text|border|ring)-[a-z-]+\/\d+/.test(src.replace(/\/\/.*$/gm, "")), "no
     const a = art[t];
     ok(!!a && existsSync(`public/article-img/${a}.webp`), `Explore: ${t}'s painting is on disk (${a})`);
     if (!a) continue;
+    ok(existsSync(`public/article-img/${a}-sm.webp`), `Explore: ${t}'s phone thumbnail is on disk (${a}-sm; npx tsx scripts/build-explore-thumbs.mts)`);
     const folder = a.split("/")[0];
     const meta = existsSync(`data/articles/${folder}/article.json`) ? (JSON.parse(readFileSync(`data/articles/${folder}/article.json`, "utf8")) as { cover?: string }) : {};
     ok(meta.cover === `${a.split("/")[1]}.webp`, `Explore: ${t} uses its doorway page's own header (${folder} ${meta.cover})`);
@@ -97,6 +98,7 @@ ok(!/(bg|text|border|ring)-[a-z-]+\/\d+/.test(src.replace(/\/\/.*$/gm, "")), "no
   ok(/lab-zoom/.test(row) && /prefers-reduced-motion: reduce\)[\s\S]{0,200}\.lab-zoom/.test(css), "Explore: the hover zoom is off with reduced motion");
   ok(/\.hm-explore-art \{\s*-webkit-mask-image: linear-gradient/.test(css), "Explore: the soft fade, with Safari 15's -webkit- mask");
   ok(/loading="lazy"/.test(row), "Explore: the paintings load lazily");
+  ok(/<source media=\{PHONE_ONLY\} srcSet=\{thumbOf\(art\)\}/.test(row) && /PHONE_ONLY = "not all and \(min-width: 40rem\)"/.test(src), "Explore: a phone loads the small copy, 640px and up the full painting");
   // (Fable's re-check: rounded corners in Warm too, no paper band under the fade, the phone's dot rule in plain CSS)
   ok(/overflow-hidden p-2 sm:flex/.test(row) && /sm:bg-transparent/.test(row), "Explore: the tile clips the painting to its corners; no paper behind the fade from 640px");
   ok(/@media \(max-width: 639\.98px\) \{\s*html\[data-palette\] \.hm-explore-dot \{\s*display: none;/.test(mine) && !/max-sm:/.test(src), "Explore: the dot hides on a phone by a plain media rule in the makeover block");
