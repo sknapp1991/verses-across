@@ -6,22 +6,22 @@
  * original, word by word, with the word lit in both; the KJV's own Strong's tags say which English word stands for it.
  * Data: STEP Bible (lib/word-journeys.ts), the KJV's Strong's tags and Strong's dictionary (lib/strongs.ts).
  *
- * Study lab v3 (my brother reopened hub be41a263, "complete update and refresh on word journeys"; on the lab: "very
- * blocky", "boxy, clunky", "a lot of scrolling", "more artistic/flowy", "better use of desktop screen space"; plan in
- * docs/study-lab-design-v3.md 5.3): on ToolShell. It opens on a real word, chesed, instead of an empty picker.
- *   The journey   a golden thread through the testament's books, one bead per book sized by its verses (lib/word-thread.ts)
- *   Verses        every place, in ItemBrowser pages grouped by book (a bead opens its book here)
- *   Pick a word   themes as a rail, words as chips with the English first ("loyal love · chesed"), and search
- *   Across        one idea in several traditions' words, as columns across the width (word-motifs.tsx)
- * The word card (script, transliteration, meaning, the KJV's renderings, letter value, family) is the side panel from
- * 1280px, and sits at the top of the journey below that.
+ * Study lab v3 (my brother reopened hub be41a263; docs/study-lab-design-v3.md 5.3), and his next round on the same
+ * ticket: the word named large at the top, then a stepper that stays put while one step at a time fills the page.
+ *   1 The journey   a thread through the testament's books, one bead per book, on labelled bands of the Bible's
+ *                   sections (Torah, History…), and the word's family
+ *   2 The verses    first and last places, then every place in ItemBrowser pages grouped by book
+ *   3 Other words   families of words (lib/word-families.ts), then search and themes
+ *   Across          one idea in several traditions' words, as columns across the width (word-motifs.tsx)
+ * The word card (say it, renderings, letter value, the rest folded) is a sticky right rail from 1024px, and follows the
+ * step below that. It opens on chesed.
  *
  * Addresses (lib/word-journeys.ts readJourneyAddress): ?w=H2617 opens that word (the reader's Interlinear, the Study
  * Lab drawer and the lab's other tools link this way); ?m=mercy opens that idea across traditions; ?view=across (the old
  * tab) goes there; ?g=psa / ?p=2 the verse list's book and page. A shared address opens the page as it was.
  */
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { noteLab } from "@/lib/lab-badges";
 import { hasJourney } from "@/lib/journey-words";
 import { LabPage } from "./lab-page";
@@ -32,8 +32,9 @@ import { lexicon, loadTags, spans, type LexEntry, type Tag } from "@/lib/strongs
 import { ADV } from "@/lib/mode";
 import { ALL, type ListGroup } from "@/lib/lab-list";
 import { ItemBrowser, type BrowserState } from "./lab/item-browser";
-import { FlowSection, Reveal, ToolShell, type StartStep } from "./lab/tool-shell";
+import { FlowSection, Reveal, ToolShell } from "./lab/tool-shell";
 import { RAIL_ITEM, railItemState } from "./landing-bits";
+import { FAMILIES, familyOf, familyWord, PLAIN_HUE, SECTION_HUE, tint, type Family as Kindred } from "@/lib/word-families";
 import {
   childrenOf,
   counterpartOf,
@@ -66,13 +67,25 @@ import {
   type Place,
   type Sense,
 } from "@/lib/word-journeys";
-import { beadRadius, threadCell, threadPath, threadShape } from "@/lib/word-thread";
+import { beadRadius, threadLayout, threadPath } from "@/lib/word-thread";
 import { KJV_TOP } from "@/lib/word-journeys-kjv";
 import { WordMotifs } from "./word-motifs";
 
 /** Verses a page in the list (a phone: 10). */
 const PAGE = 20;
 const PHONE_PAGE = 10;
+/** The section a book is in ("Torah", "Gospels"…). */
+function sectionName(book: string) {
+  const ot = OT_BOOKS.indexOf(book);
+  const groups = ot >= 0 ? OT_GROUPS : NT_GROUPS;
+  let i = ot >= 0 ? ot : NT_BOOKS.indexOf(book);
+  for (const g of groups) {
+    if (i < g.n) return g.name;
+    i -= g.n;
+  }
+  return groups[groups.length - 1].name;
+}
+const hueOfBook = (book: string) => SECTION_HUE[sectionName(book)] ?? PLAIN_HUE;
 const fontOf = (hebrew: boolean) => ({ fontFamily: hebrew ? "var(--font-hebrew), 'SBL Hebrew', serif" : "var(--font-greek), var(--font-serif)" });
 const bookName = (id: string) => findBook("bible", id)?.name ?? id;
 const placeTitle = (p: Place) => `${chapterTitle(findBook("bible", p.book), p.ch, p.book)}${p.v === "0" ? " (title)" : `:${p.v}`}`;
@@ -83,6 +96,9 @@ const kjvVerse = (v: string) => (v === "0" ? "1" : v);
 const placeId = (p: Place) => `${p.book} ${p.ch}:${p.v}`;
 const domId = (p: Place) => `${p.book}-${p.ch}-${p.v}`;
 const hrefOf = (base: string) => `/word-journeys?w=${shortStrong(base)}`;
+/** A word's one spelling everywhere it is named by itself: the families' (lib/word-families.ts), else the lexicon's
+ *  (they differ for a few, listed in scripts/test-word-journeys.mts). A verse's own inflected forms keep theirs. */
+const nameOf = (base: string, translit: string) => familyWord(base)?.name ?? shownTranslit(base, translit);
 /** The KJV count: overall, the top word per book ("mercy (12)"), and the words in each verse. */
 type Tally = { done: number; of: number; words: [string, number][]; none: number; byBook: Record<string, string>; byPlace: Record<string, string[]> };
 
@@ -101,9 +117,7 @@ function useMedia(q: string) {
     () => false,
   );
 }
-/** A screen wide enough for the side panel (the same 1280px as ToolShell's third column). */
-const useWide = () => useMedia("(min-width: 1280px)");
-/** A phone (under 640px): 10 verses a page instead of 20, the list's options folded. */
+/** A phone (under 640px): 10 verses a page instead of 20. */
 const usePhone = () => useMedia("(max-width: 639px)");
 const smooth = (): ScrollBehavior => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
 /** A plain left click on a link we handle in place (a new tab or window: the address does it). */
@@ -259,7 +273,7 @@ function Picker({ current, onPick }: { current: string; onPick: (base: string) =
                     <span lang={f.base[0] === "H" ? "he" : "grc"} className="shrink-0 text-lg text-ink" style={fontOf(f.base[0] === "H")}>
                       {f.lemma}
                     </span>
-                    <span className="shrink-0 text-sm italic text-muted">{shownTranslit(f.base, f.translit)}</span>
+                    <span className="shrink-0 text-sm italic text-muted">{nameOf(f.base, f.translit)}</span>
                     <span className="shrink-0 text-[11px] text-faint">
                       {shortStrong(f.base)} · {f.verses.toLocaleString()}
                     </span>
@@ -415,7 +429,7 @@ function PlaceDetail({ p, base, hebrew, onText }: { p: Place; base: string; hebr
 /* ---------------- the golden thread ---------------- */
 
 type Group = { name: string; n: number };
-const ROW_H = 64;
+const ROW_H = 72;
 
 /**
  * One bead per book on a thread that winds across the width (lib/word-thread.ts). Pointing at a bead, or focusing it,
@@ -464,13 +478,22 @@ function Thread({
 
   const n = books.length;
   const w = width || 358;
-  const { cols, rows } = threadShape(n, w);
+  const { cols, rows, cells } = threadLayout(
+    groups.map((g) => g.n),
+    w,
+  );
   const cellW = w / cols;
   const rMax = Math.max(8, Math.min(17, Math.floor(cellW / 2) - 4));
   const max = Math.max(1, ...perBook);
   const total = places.length;
-  const path = threadPath(n, cols);
+  const path = threadPath(cells);
   const firstOn = perBook.findIndex((x) => x > 0);
+  // a section named in the legend: pointed at, or clicked (lit, then fading back)
+  const [over, setOver] = useState("");
+  const [flash, setFlash] = useState("");
+  const fade = useRef(0);
+  useEffect(() => () => window.clearTimeout(fade.current), []);
+  const lit = over || flash;
   const stop = cur >= 0 && cur < books.length ? cur : book && books.indexOf(book) >= 0 ? books.indexOf(book) : firstOn;
   // the section each book is in, and where each section starts (its name sits by its first bead)
   const starts: { name: string; at: number }[] = [];
@@ -484,6 +507,18 @@ function Thread({
     for (const x of starts) if (i >= x.at) s = x.name;
     return s;
   };
+  // each section's band behind its books, one piece for each row it runs along
+  const bands: { name: string; row: number; from: number; to: number; first: boolean }[] = [];
+  for (let i = 0; i < n; i++) {
+    const c = cells[i];
+    const name = sectionOf(i);
+    const last = bands[bands.length - 1];
+    if (last && last.name === name && last.row === c.row) {
+      last.from = Math.min(last.from, c.col);
+      last.to = Math.max(last.to, c.col);
+    } else bands.push({ name, row: c.row, from: c.col, to: c.col, first: !last || last.name !== name });
+  }
+  const pct = (x: number) => `${Math.round((x / cols) * 10000) / 100}%`;
   // (the arrows go through every book, those without the word too: they say "not in this book")
   const move = (from: number, step: number) => Math.min(n - 1, Math.max(0, from + step));
   const go = (i: number) => {
@@ -495,11 +530,40 @@ function Thread({
   const tn = tip >= 0 ? perBook[tip] : 0;
   // the line under the thread: the bead pointed at or focused, else the book chosen (what a tap shows on a phone too)
   const caption = tip >= 0 ? tip : book && books.indexOf(book) >= 0 ? books.indexOf(book) : -1;
-  const tc = tip >= 0 ? threadCell(tip, cols) : null;
+  const tc = tip >= 0 ? cells[tip] : null;
   const first = tip >= 0 ? places.find((p) => p.book === books[tip]) : undefined;
 
   return (
     <div className="px-3 sm:px-4" onMouseLeave={() => setTip(-1)}>
+    {/* the legend: each section's colour, name and count; pointing at one (or tapping it) lights its books */}
+    <ul aria-label="The sections" className="mb-3 flex flex-wrap gap-2">
+      {starts.map((s, si) => {
+        const count = perBook.slice(s.at, s.at + groups[si].n).reduce((a, b) => a + b, 0);
+        const hue = SECTION_HUE[s.name] ?? PLAIN_HUE;
+        return (
+          <li key={s.name}>
+            <button
+              type="button"
+              onMouseEnter={() => setOver(s.name)}
+              onMouseLeave={() => setOver("")}
+              onFocus={() => setOver(s.name)}
+              onBlur={() => setOver("")}
+              onClick={() => {
+                window.clearTimeout(fade.current);
+                setFlash(s.name);
+                fade.current = window.setTimeout(() => setFlash(""), 1800);
+              }}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border px-3 text-sm text-ink outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none"
+              style={{ borderColor: hue, background: tint(hue, lit === s.name ? 0.3 : 0.1) }}
+            >
+              <span aria-hidden className="h-3 w-3 rounded-full" style={{ background: hue }} />
+              {s.name}
+              <span className="text-xs tabular-nums text-muted">{count.toLocaleString()}</span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
     <div ref={box} className="relative">
       <div
         role="group"
@@ -507,6 +571,24 @@ function Thread({
         className="relative grid"
         style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridAutoRows: `${ROW_H}px` }}
       >
+        {bands.map((b) => {
+          const hue = SECTION_HUE[b.name] ?? PLAIN_HUE;
+          const narrow = b.to === b.from;
+          return (
+            <span
+              key={`${b.name}-${b.row}`}
+              aria-hidden
+              className="pointer-events-none absolute rounded-2xl transition-colors duration-700 motion-reduce:transition-none"
+              style={{ left: pct(b.from), width: pct(b.to - b.from + 1), top: b.row * ROW_H + 2, height: ROW_H - 6, background: tint(hue, lit === b.name ? 0.34 : 0.14), borderTop: `3px solid ${hue}` }}
+            >
+              {b.first && (
+                <span className={`absolute top-0.5 whitespace-nowrap text-[10px] font-bold uppercase text-ink ${narrow ? "left-1/2 -translate-x-1/2" : "left-2 tracking-[0.12em]"}`}>
+                  {narrow && b.name === "Revelation" ? "Rev." : b.name}
+                </span>
+              )}
+            </span>
+          );
+        })}
         <svg
           aria-hidden
           className="lab-walk pointer-events-none absolute top-0 h-full"
@@ -514,29 +596,15 @@ function Thread({
           viewBox={`-0.5 0 ${cols + 1} ${rows}`}
           preserveAspectRatio="none"
         >
-          <path d={path} fill="none" stroke="var(--accent)" strokeOpacity={0.18} strokeWidth={9} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-          <path d={path} fill="none" stroke="var(--accent)" strokeWidth={2.5} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <path d={path} fill="none" stroke="var(--line)" strokeWidth={4} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
-        {starts.map((s, si) => {
-          if (s.at >= n) return null;
-          const c = threadCell(s.at, cols);
-          return (
-            <span
-              key={s.name}
-              aria-hidden
-              className="pointer-events-none absolute -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.14em] text-faint"
-              style={{ left: `${Math.round(((c.col + 0.5) / cols) * 10000) / 100}%`, top: c.row * ROW_H + (si % 2 ? ROW_H - 13 : 0) }}
-            >
-              {s.name}
-            </span>
-          );
-        })}
         {books.map((id, i) => {
-          const c = threadCell(i, cols);
+          const c = cells[i];
           const k = perBook[i];
           const sel = book === id;
           const r = k ? beadRadius(k, max, 4, rMax) : 2.5;
-          const dim = !!book && !sel;
+          const hue = SECTION_HUE[sectionOf(i)] ?? PLAIN_HUE;
+          const dim = lit ? sectionOf(i) !== lit : !!book && !sel;
           return (
             <button
               key={id}
@@ -586,9 +654,9 @@ function Thread({
                   width: r * 2,
                   height: r * 2,
                   opacity: dim ? 0.4 : 1,
-                  background: k ? "radial-gradient(circle at 35% 30%, rgba(255,255,255,0.55), rgba(255,255,255,0) 50%), var(--accent)" : "var(--paper)",
-                  border: k ? undefined : "1.5px solid var(--line)",
-                  boxShadow: sel ? "0 0 0 3px var(--paper), 0 0 0 5px var(--accent)" : k ? "0 1px 4px rgba(0,0,0,0.25)" : undefined,
+                  background: k ? `radial-gradient(circle at 35% 30%, rgba(255,255,255,0.55), rgba(255,255,255,0) 50%), ${hue}` : "var(--paper)",
+                  border: k ? undefined : `1.5px solid ${hue}`,
+                  boxShadow: sel ? `0 0 0 3px var(--paper), 0 0 0 5px ${hue}` : k ? "0 1px 4px rgba(0,0,0,0.25)" : undefined,
                 }}
               />
             </button>
@@ -598,10 +666,11 @@ function Thread({
           <div
             id="wj-tip"
             role="tooltip"
-            className="pointer-events-none absolute z-20 w-56 space-y-0.5 rounded-xl bg-raised px-3 py-2 text-xs leading-snug text-muted shadow-lg"
+            className="pointer-events-none absolute z-[15] w-56 space-y-0.5 rounded-xl bg-raised px-3 py-2 text-xs leading-snug text-muted shadow-lg"
             style={{
               left: `clamp(0px, calc(${Math.round(((tc.col + 0.5) / cols) * 10000) / 100}% - 7rem), calc(100% - 14rem))`,
-              ...(tc.row === 0 ? { top: ROW_H - 4 } : { bottom: `calc(100% - ${tc.row * ROW_H + 6}px)` }),
+              // (always below its bead, so it never covers the legend; under the stuck steps)
+              top: (tc.row + 1) * ROW_H - 4,
             }}
           >
             <p className="text-sm font-semibold text-ink">
@@ -614,14 +683,14 @@ function Thread({
                 </p>
                 {topKjv?.[books[tip]] && <p>KJV most often: {topKjv[books[tip]]}</p>}
                 {first && <p>First: {placeTitle(first)}</p>}
-                <p className="text-faint">{book === books[tip] ? "Click again for every book" : "Click for its verses"}</p>
+                <p className="text-faint">{book === books[tip] ? "Click again for every book" : "Click to choose this book"}</p>
               </>
             )}
           </div>
         )}
       </div>
     </div>
-    <p aria-live="polite" className="mt-2 min-h-11 text-sm text-muted">
+    <p aria-live="polite" className="mt-2 min-h-11 px-2 text-sm text-muted">
       {caption >= 0 ? (
         <>
           <strong className="font-semibold text-ink">
@@ -631,7 +700,7 @@ function Thread({
           {topKjv?.[books[caption]] ? <> · KJV most often: {topKjv[books[caption]]}</> : null}
         </>
       ) : (
-        <span className="text-faint">Point at a bead for its count; tap or click it for that book&rsquo;s verses.</span>
+        <span className="text-faint">Each bead is a book: the bigger, the more verses. Point at or tap one.</span>
       )}
     </p>
     </div>
@@ -724,7 +793,7 @@ function Family({ base, dict, kids, onPick }: { base: string; dict: LexEntry | n
                   <span lang={num[0] === "H" ? "he" : "grc"} className="text-base text-ink" style={fontOf(num[0] === "H")}>
                     {lemma}
                   </span>
-                  <span className="italic text-muted">{shownTranslit(num, translit)}</span>
+                  <span className="italic text-muted">{nameOf(num, translit)}</span>
                   <span className="text-[11px] text-faint">{n.toLocaleString()}</span>
                 </Link>
               </li>
@@ -771,7 +840,6 @@ function WordCard({
   onSense,
   onPick,
   onMotif,
-  panel,
   kjvTop,
 }: {
   f: Facts;
@@ -782,7 +850,6 @@ function WordCard({
   onSense: (key: string, on: boolean) => void;
   onPick: (b: string) => void;
   onMotif: (id: string) => void;
-  panel: boolean;
   /** The KJV's renderings counted ahead of time (a starting word with every entry on; lib/word-journeys-kjv.ts). */
   kjvTop?: [number, number, string];
 }) {
@@ -955,12 +1022,15 @@ function WordCard({
           {hebrew ? "Hebrew" : "Greek"} · Strong&rsquo;s {shortStrong(base)}
         </p>
         <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span lang={hebrew ? "he" : "grc"} dir={hebrew ? "rtl" : "ltr"} className="text-5xl leading-tight text-ink" style={fontOf(hebrew)}>
+          <span lang={hebrew ? "he" : "grc"} dir={hebrew ? "rtl" : "ltr"} className="text-3xl leading-tight text-ink" style={fontOf(hebrew)}>
             {lemma}
           </span>
-          <span className="text-2xl italic text-ink">{translit}</span>
+          <span className="text-xl italic text-ink">{translit}</span>
         </div>
-        <p className="mt-1 font-serif text-xl text-ink">{f.gloss}</p>
+        <p className="mt-1 text-sm text-muted">
+          The lexicon&rsquo;s short gloss: <span className="font-serif text-base text-ink">{f.gloss}</span>
+          {base === "H7356" && <> (the same word can also mean {f.gloss === "womb" ? "compassion" : "womb"})</>}
+        </p>
       </div>
       {DIVINE_NAME[base] ? (
         <p className="text-sm text-muted">{DIVINE_NAME[base]}</p>
@@ -996,13 +1066,9 @@ function WordCard({
           </Link>
         )}
       </div>
-      {panel ? (
-        <div className="border-t border-line pt-5">{more}</div>
-      ) : (
-        <Reveal more={`More about ${translit || lemma}`} less="Less about this word">
-          {more}
-        </Reveal>
-      )}
+      <Reveal more={`More about ${translit || lemma}`} less="Less about this word">
+        {more}
+      </Reveal>
     </div>
   );
 }
@@ -1033,14 +1099,21 @@ function VerseRow({
   const id = domId(p);
   return (
     <>
-      {head && <p className={`px-3 pb-1 font-serif text-base font-semibold text-ink ${headFirst ? "" : "pt-4"}`}>{head}</p>}
+      {head && (
+        <p className={`flex items-center gap-2 px-3 pb-1 font-serif text-base font-semibold text-ink ${headFirst ? "" : "pt-4"}`}>
+          <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: hueOfBook(p.book) }} />
+          {head}
+          <span className="font-sans text-xs font-normal text-faint">{sectionName(p.book)}</span>
+        </p>
+      )}
       <button
         type="button"
         id={`wj-row-${id}`}
         aria-expanded={open}
         aria-controls={open ? `wj-open-${id}` : undefined}
         onClick={onToggle}
-        className={`flex min-h-11 w-full items-baseline gap-3 rounded-xl px-3 py-1.5 text-left outline-none transition hover:bg-panel focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${open ? "bg-accent-soft" : ""}`}
+        style={{ borderLeft: `3px solid ${hueOfBook(p.book)}` }}
+        className={`flex min-h-11 w-full items-baseline gap-3 rounded-r-xl px-3 py-1.5 text-left outline-none transition hover:bg-panel focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${open ? "bg-accent-soft" : ""}`}
       >
         <span className="w-28 shrink-0 text-sm text-ink">{placeTitle(p)}</span>
         <span lang={hebrew ? "he" : "grc"} dir={hebrew ? "rtl" : "ltr"} className="shrink-0 text-base text-ink" style={fontOf(hebrew)}>
@@ -1060,28 +1133,215 @@ function VerseRow({
   );
 }
 
-/* ---------------- the page ---------------- */
+/* ---------------- the word, named large ---------------- */
 
-/** Its children as they are, or (a phone) behind a "Show" fold. */
-function Folded({ fold, label, children }: { fold: boolean; label: string; children: ReactNode }) {
-  return fold ? (
-    <Reveal more={label} less={`Hide ${label.toLowerCase()}`}>
-      {children}
-    </Reveal>
-  ) : (
-    <>{children}</>
+function WordBanner({ base, hebrew, lemma, translit, meaning, journey, hue }: { base: string; hebrew: boolean; lemma: string; translit: string; meaning: string; journey: string; hue: string }) {
+  return (
+    <div className="rounded-[2rem] px-5 py-4 md:px-7 md:py-5" style={{ background: `linear-gradient(120deg, ${tint(hue, 0.26)}, ${tint(hue, 0.08)} 55%, ${tint(hue, 0)})`, borderLeft: `5px solid ${hue}` }}>
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
+        You&rsquo;re following a {hebrew ? "Hebrew" : "Greek"} word
+      </p>
+      <h2 id="wj-word" className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-ink">
+        {lemma && (
+          <span lang={hebrew ? "he" : "grc"} dir={hebrew ? "rtl" : "ltr"} className="text-5xl leading-tight md:text-6xl" style={fontOf(hebrew)}>
+            {lemma}
+          </span>
+        )}
+        <span className="font-serif text-3xl font-semibold italic md:text-4xl">{translit || shortStrong(base)}</span>
+      </h2>
+      {meaning && <p className="mt-1 font-serif text-xl text-ink md:text-2xl">&ldquo;{meaning}&rdquo;</p>}
+      <p className="mt-1 text-sm text-muted">{journey}</p>
+    </div>
   );
 }
 
+/* ---------------- the steps ---------------- */
+
+type Step = "journey" | "verses" | "pick" | "across";
+/** Dark enough for white numerals. */
+const STEP_HUE: Record<Step, string> = { journey: "#b45309", verses: "#0369a1", pick: "#be185d", across: "#6d28d9" };
+
+/**
+ * Stays where it is (stuck under the top bar once the page scrolls) while one step at a time fills the page below it.
+ * Three numbered steps and, unnumbered beside them, the ideas across traditions.
+ */
+function Stepper({ step, onStep }: { step: Step; onStep: (s: Step) => void }) {
+  const items: [Step, string][] = [
+    ["journey", "The journey"],
+    ["verses", "The verses"],
+    ["pick", "Other words"],
+    ["across", "Across traditions"],
+  ];
+  const cls = "flex min-h-14 w-full flex-col items-center justify-center gap-1 rounded-2xl border-2 px-1 py-2 text-center text-xs font-medium leading-tight text-ink outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none sm:flex-row sm:gap-2 sm:text-sm";
+  return (
+    <nav id="wj-steps" aria-label="Steps" className="sticky top-[var(--tool-bar,5.875rem)] z-20 bg-paper py-2">
+      {/* (the same width on every step, with or without the word card beside it) */}
+      <ol className="grid max-w-2xl grid-cols-4 gap-1.5 sm:gap-2">
+        {items.map(([id, label], i) => {
+          const on = step === id;
+          const style = { borderColor: on ? STEP_HUE[id] : "var(--line)", background: on ? tint(STEP_HUE[id], 0.16) : "transparent" };
+          const inner = (
+            <>
+              <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-serif text-base text-white" style={{ background: STEP_HUE[id] }}>
+                {id === "across" ? "✦" : i + 1}
+              </span>
+              {label}
+            </>
+          );
+          return (
+            <li key={id} className="min-w-0">
+              {id === "across" ? (
+                <Link
+                  href="/word-journeys?view=across"
+                  prefetch={false}
+                  scroll={false}
+                  aria-current={on ? "step" : undefined}
+                  onClick={(e) => {
+                    if (!inPlace(e)) return;
+                    e.preventDefault();
+                    onStep(id);
+                  }}
+                  className={cls}
+                  style={style}
+                >
+                  {inner}
+                </Link>
+              ) : (
+                <button type="button" aria-current={on ? "step" : undefined} onClick={() => onStep(id)} className={cls} style={style}>
+                  {inner}
+                </button>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
+
+/* ---------------- families of words ---------------- */
+
+function WordLink({ id, onPick, className, style, current, children }: { id: string; onPick: (b: string) => void; className: string; style?: CSSProperties; current?: boolean; children: ReactNode }) {
+  return (
+    <Link
+      href={hrefOf(id)}
+      prefetch={false}
+      scroll={false}
+      aria-current={current ? "true" : undefined}
+      onClick={(e) => {
+        if (!inPlace(e)) return;
+        e.preventDefault();
+        onPick(id);
+      }}
+      className={className}
+      style={style}
+    >
+      {children}
+    </Link>
+  );
+}
+
+/** Under the journey: this word's near neighbours, one tap away. */
+function Neighbours({ base, family, onPick, onAll }: { base: string; family: Kindred; onPick: (b: string) => void; onAll: () => void }) {
+  const me = family.words.find((x) => x.id === base);
+  return (
+    <div className="space-y-2 rounded-3xl p-4" style={{ background: `linear-gradient(160deg, ${tint(family.hue, 0.14)}, ${tint(family.hue, 0.02)})` }}>
+      <h3 className="font-serif text-lg font-semibold text-ink">{family.name}: words that go together</h3>
+      {me && (
+        <p className="text-sm text-muted">
+          <span className="italic text-ink">{me.name}</span>: {me.line}
+          {me.view && <span className="text-faint"> (partly interpretation)</span>}
+        </p>
+      )}
+      <ul className="flex flex-wrap gap-2">
+        {family.words
+          .filter((x) => x.id !== base)
+          .map((x) => (
+            <li key={x.id}>
+              <WordLink id={x.id} onPick={onPick} className="inline-flex min-h-11 items-center gap-2 rounded-full border bg-paper px-3 text-sm text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent" style={{ borderColor: family.hue }}>
+                <span lang={x.id[0] === "H" ? "he" : "grc"} className="text-base" style={fontOf(x.id[0] === "H")}>
+                  {x.script}
+                </span>
+                <span className="italic">{x.name}</span>
+              </WordLink>
+            </li>
+          ))}
+      </ul>
+      <button type="button" onClick={onAll} className={LINK_BTN}>
+        How they differ →
+      </button>
+    </div>
+  );
+}
+
+function Families({ base, onPick }: { base: string; onPick: (b: string) => void }) {
+  const [id, setId] = useState(() => familyOf(base)?.id ?? FAMILIES[0].id);
+  const fam = FAMILIES.find((f) => f.id === id) ?? FAMILIES[0];
+  return (
+    <div className="space-y-5">
+      <ul aria-label="Families" className="flex flex-wrap gap-2">
+        {FAMILIES.map((f) => {
+          const on = f.id === fam.id;
+          return (
+            <li key={f.id}>
+              <button
+                type="button"
+                aria-pressed={on}
+                onClick={() => setId(f.id)}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 px-3 text-sm text-ink outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none"
+                style={{ borderColor: on ? f.hue : "var(--line)", background: tint(f.hue, on ? 0.2 : 0.05) }}
+              >
+                <span aria-hidden className="h-3 w-3 rounded-full" style={{ background: f.hue }} />
+                {f.name}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="text-sm text-muted">
+        {fam.words.length} words here (the main ones, not every one). Pick any to follow it.
+      </p>
+      <ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+        {fam.words.map((x) => (
+          <li key={x.id}>
+            <WordLink
+              id={x.id}
+              onPick={onPick}
+              current={x.id === base}
+              className="block min-h-11 rounded-r-2xl px-4 py-3 outline-none transition hover:bg-panel focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none"
+              style={{ borderLeft: `4px solid ${fam.hue}`, background: x.id === base ? tint(fam.hue, 0.16) : undefined }}
+            >
+              <span className="flex flex-wrap items-baseline gap-x-3">
+                <span lang={x.id[0] === "H" ? "he" : "grc"} className="text-2xl text-ink" style={fontOf(x.id[0] === "H")}>
+                  {x.script}
+                </span>
+                <span className="font-serif text-lg italic text-ink">{x.name}</span>
+                <span className="text-[10px] uppercase tracking-wide text-faint">{x.id[0] === "H" ? "Hebrew" : "Greek"}</span>
+              </span>
+              <span className="block font-medium text-ink">{x.meaning}</span>
+              <span className="block text-sm text-muted">
+                {x.line}
+                {x.view && <span className="text-faint"> (partly interpretation)</span>}
+              </span>
+            </WordLink>
+          </li>
+        ))}
+      </ul>
+      {fam.note && <p className="max-w-3xl text-sm text-muted">{fam.note}</p>}
+    </div>
+  );
+}
+
+/* ---------------- the page ---------------- */
+
 type Sort = "canon" | "count" | "alpha";
-const SELECT = "min-h-11 w-full rounded-xl border border-line bg-paper px-2 text-sm text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent";
+const SELECT = "min-h-11 min-w-40 rounded-xl border border-line bg-paper px-2 text-sm text-ink outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 export function WordJourneys() {
-  const wide = useWide();
   const phone = usePhone();
   const size = phone ? PHONE_PAGE : PAGE;
-  // two views of one page: one word's journey, or one idea across traditions (?view=across / ?m=)
-  const [mode, setMode] = useState<"word" | "across">("word");
+  // one step of the page at a time; "across" is one idea across traditions (?view=across / ?m=)
+  const [step, setStep] = useState<Step>("journey");
   const [base, setBase] = useState(DEFAULT_WORD);
   // a word someone chose (a chip, a link, the address): only then does it count for the badges and go in the address
   const [chosen, setChosen] = useState(false);
@@ -1102,7 +1362,9 @@ export function WordJourneys() {
   const [motif, setMotif] = useState<string | null>(null);
   // a list place from the address, kept until the word's places are in
   const [pending, setPending] = useState<{ group: string | null; page: number } | null>(null);
-  const [go, setGo] = useState<{ scroll?: string; focus?: string } | null>(null);
+  // after a step is chosen: bring the new step into view (`word`: the word changed, so show its name too), and maybe
+  // move the keyboard to the step
+  const [go, setGo] = useState<{ focus?: string; word?: boolean } | null>(null);
   const [ready, setReady] = useState(false);
 
   const senses = word.senses;
@@ -1142,9 +1404,12 @@ export function WordJourneys() {
     }
     if (a.motif && MOTIF_LIST.some((m) => m.id === a.motif)) setMotif(a.motif);
     if (a.group || a.page > 1) setPending({ group: a.group, page: a.page });
-    if (a.across) setMode("across");
+    if (a.across) setStep("across");
+    else if (a.group || a.page > 1) {
+      setStep("verses");
+      setGo({});
+    }
     /* eslint-enable react-hooks/set-state-in-effect */
-    if (!a.across && a.group) setGo({ scroll: "wj-verses" });
   }, []);
 
   // a list place from the address, once the places are known (a book without the word, or a page past the end: the nearest)
@@ -1164,7 +1429,7 @@ export function WordJourneys() {
     if (!ready || pending) return;
     const t = setTimeout(() => {
       const next =
-        window.location.pathname + writeJourneyAddress(window.location.search, { word: chosen ? base : null, motif, group: view.group, page: view.page, across: mode === "across" }) + window.location.hash;
+        window.location.pathname + writeJourneyAddress(window.location.search, { word: chosen ? base : null, motif, group: view.group, page: view.page, across: step === "across" }) + window.location.hash;
       if (next === window.location.pathname + window.location.search + window.location.hash) return;
       try {
         window.history.replaceState(window.history.state, "", next);
@@ -1173,24 +1438,40 @@ export function WordJourneys() {
       }
     }, 400);
     return () => clearTimeout(t);
-  }, [ready, pending, chosen, base, motif, view, mode]);
+  }, [ready, pending, chosen, base, motif, view, step]);
 
   // a word journeyed, for the study lab's badges (src/lib/lab-badges.ts): only a word someone chose, not the opening one
   useEffect(() => {
     if (chosen) noteLab("journeys", base);
   }, [base, chosen]);
 
-  // bring what was opened into view and move the keyboard there, once it is on the page
+  // the steps stay put: only the page's own scroller moves (never scrollIntoView, which also moves the boxes around it
+  // and clips the top bar). Already scrolled past the word: the new step starts under the stuck steps, which don't move.
+  // Otherwise (or a new word): the word comes up under the top bar, the steps and the step below it.
   useEffect(() => {
     if (!go) return;
-    const target = go.scroll ? document.getElementById(go.scroll) : null;
-    const focus = go.focus ? document.getElementById(go.focus) : null;
-    if ((go.scroll && !target) || (go.focus && !focus)) return; // (not drawn yet: a later render tries again)
-    if (target) target.scrollIntoView({ block: "start", behavior: smooth() });
-    if (focus) focus.focus({ preventScroll: true });
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- done once it is on the page
+    const top = document.getElementById("wj-top");
+    const main = top?.closest("main");
+    if (top && main) {
+      const bar = parseFloat(getComputedStyle(top).getPropertyValue("--tool-bar")) || 94;
+      const r = top.getBoundingClientRect();
+      const edge = main.getBoundingClientRect().top + bar;
+      // (16px: the gap between the word and the steps)
+      const stuck = r.bottom + 16 <= edge + 1;
+      const by = stuck && !go.word ? r.bottom + 16 - edge : r.top - edge - 8;
+      if (Math.abs(by) > 2) main.scrollBy({ top: by, behavior: smooth() });
+    }
+    if (go.focus) document.getElementById(go.focus)?.focus({ preventScroll: true });
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- done once the step is on the page
     setGo(null);
-  }, [go, epoch, senses, wide, mode]);
+  }, [go]);
+
+  const PANEL: Record<Step, string> = { journey: "wj-journey", verses: "wj-verses", pick: "wj-pick", across: "wj-across" };
+  /** A step chosen; `focus`: from inside the page, so the keyboard follows to the new step. */
+  const showStep = (next: Step, focus = false, word = false) => {
+    setStep(next);
+    setGo({ focus: focus ? PANEL[next] : undefined, word });
+  };
 
   const pick = (b: string) => {
     if (b !== base) {
@@ -1203,24 +1484,14 @@ export function WordJourneys() {
       jump({ group: ALL, page: 1, query: "" });
     }
     setChosen(true);
-    setMode("word");
-    setGo({ scroll: "wj-journey", focus: "wj-journey" });
+    showStep("journey", true, true);
   };
-  /** The Across traditions view (an idea, when one is named), with the keyboard on its heading. */
-  const showAcross = (id?: string) => {
-    if (id) setMotif(id);
-    setMode("across");
-    setGo({ scroll: "wj-views", focus: "wj-across" });
+  const openMotif = (id: string) => {
+    setMotif(id);
+    showStep("across", true);
   };
-  const openMotif = (id: string) => showAcross(id);
-  const showWord = (section = "wj-journey") => {
-    setMode("word");
-    setGo({ scroll: section === "wj-journey" ? "wj-views" : section, focus: section });
-  };
-  const showBook = (id: string) => {
-    jump({ group: view.group === id ? ALL : id, page: 1, query: "" });
-    setGo({ scroll: "wj-verses", focus: "wj-verses" });
-  };
+  // a bead: choose (or let go of) its book, without moving anything; step 2 then opens on it
+  const showBook = (id: string) => jump({ group: view.group === id ? ALL : id, page: 1, query: "" });
 
   /* ----- what's known about the word ----- */
   const head = senses?.find((s) => s.lex) ?? senses?.[0];
@@ -1246,7 +1517,7 @@ export function WordJourneys() {
           on,
           places,
           lemma: head.lex?.[0] ?? head.conc?.f[0] ?? "",
-          translit: shownTranslit(base, head.lex?.[1] ?? ""),
+          translit: nameOf(base, head.lex?.[1] ?? ""),
           gloss: head.lex?.[2] ?? head.conc?.g[0] ?? "",
           longer: head.lex?.[3] ?? "",
           glosses,
@@ -1338,7 +1609,6 @@ export function WordJourneys() {
       onSense={switchSense}
       onPick={pick}
       onMotif={openMotif}
-      panel={wide}
     />
   ) : (
     <div className="space-y-2">
@@ -1372,18 +1642,24 @@ export function WordJourneys() {
     </div>
   );
 
-  const steps: StartStep[] = [
-    { label: "Follow chesed (loyal love)", hint: "Its thread through the Old Testament", onClick: () => pick(DEFAULT_WORD) },
-    { label: "Pick your own word", hint: `${STARTERS.length} to start from, or search any`, onClick: () => showWord("wj-pick") },
-    { label: "Ideas across traditions", hint: "Mercy, peace or light in several scriptures", onClick: () => showAcross() },
-  ];
   const shownMotif = motif ?? MOTIF_OF[base]?.id ?? MOTIF_LIST[0].id;
+  const known = familyWord(base);
+  const family = familyOf(base);
+  const meaning = known?.meaning ?? starter?.hint ?? facts?.gloss ?? "";
+  const bannerName = known?.name || facts?.translit || starter?.name || "";
+  const testament = hebrew ? "Old" : "New";
+  const journey = !places.length
+    ? `Its journey through the ${testament} Testament`
+    : `Its journey through the ${testament} Testament: ${places.length.toLocaleString()} verse${places.length === 1 ? "" : "s"}, ${
+        places[0].book === places[places.length - 1].book ? `in ${bookName(places[0].book)}` : `from ${bookName(places[0].book)} to ${bookName(places[places.length - 1].book)}`
+      }`;
+  const panel = "min-h-[var(--tool-room,calc(100vh-7.625rem))] space-y-6";
 
   return (
     <LabPage>
       <ToolShell
         inside
-        asideWideOnly
+        asideRail
         compact
         kicker="Word journeys"
         title="Follow one word through the Bible"
@@ -1406,22 +1682,9 @@ export function WordJourneys() {
             ✦ Ask AI
           </button>
         }
-        steps={steps}
-        sections={
-          mode === "word"
-            ? [
-                { id: "wj-journey", label: "The journey" },
-                { id: "wj-verses", label: "Verses" },
-                { id: "wj-pick", label: "Pick a word" },
-              ]
-            : undefined
-        }
         aside={
-          mode !== "word" ? undefined : !wide ? (
-            // (before hydration, and under 1280px where ToolShell hides it: the panel's place is kept, so nothing moves)
-            <div aria-hidden className="h-[32rem] rounded-3xl bg-panel" />
-          ) : (
-            <div id="wj-card" role="region" aria-label="The word" tabIndex={-1} className="max-h-[calc(var(--tool-room,calc(100vh-7.625rem))-0.25rem)] overflow-y-auto rounded-3xl bg-panel p-6 outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          step === "across" ? undefined : (
+            <div id="wj-card" role="region" aria-label="About the word" tabIndex={-1} className="rounded-3xl bg-panel p-5 outline-none focus-visible:ring-2 focus-visible:ring-accent" style={{ borderTop: `4px solid ${family?.hue ?? PLAIN_HUE}` }}>
               {card}
             </div>
           )
@@ -1513,188 +1776,141 @@ export function WordJourneys() {
           </>
         }
       >
-        <nav id="wj-views" aria-label="Views" className="scroll-mt-24">
-          <ul className="inline-flex gap-1 rounded-full bg-panel p-1">
-            {(
-              [
-                ["word", "One word", "/word-journeys"],
-                ["across", "Across traditions", "/word-journeys?view=across"],
-              ] as const
-            ).map(([id, label, href]) => (
-              <li key={id}>
-                <Link
-                  href={href}
-                  prefetch={false}
-                  scroll={false}
-                  aria-current={mode === id ? "page" : undefined}
-                  onClick={(e) => {
-                    if (!inPlace(e)) return;
-                    e.preventDefault();
-                    setMode(id);
-                  }}
-                  className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium outline-none transition focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${mode === id ? "bg-accent text-accent-ink" : "text-muted hover:text-ink"}`}
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        {mode === "across" ? (
-          <FlowSection
-            id="wj-across"
-            kicker="Across traditions"
-            title="One idea, in each scripture's own words"
-            lede={<p className="text-sm">The same idea in several traditions&rsquo; scriptures, each word quoted in its own language, with a careful note on which words are related and which aren&rsquo;t.</p>}
-          >
-            <WordMotifs open={shownMotif} onOpen={(id) => setMotif(id)} onFollow={pick} />
-          </FlowSection>
-        ) : (
-          <>
-        <FlowSection
-          id="wj-journey"
-          kicker="The journey"
-          title={
-            facts
-              ? `${facts.translit || facts.lemma}${starter ? `, ${starter.hint}` : ""}${
-                  !places.length ? "" : places[0].book === places[places.length - 1].book ? `, in ${bookName(places[0].book)}` : `, from ${bookName(places[0].book)} to ${bookName(places[places.length - 1].book)}`
-                }`
-              : "The journey"
-          }
-          lede={
-            facts ? (
-              <p className="text-sm">
-                In {places.length.toLocaleString()} verse{places.length === 1 ? "" : "s"}
-                {topBooks.length > 0 && <>, most often in {topBooks.map((b) => `${bookName(b.id)} (${b.n})`).join(", ")}</>}. One bead for each book, in order:
-                point at one for its count, tap or click it for its verses.
-              </p>
-            ) : undefined
-          }
-        >
-          <div className="space-y-8">
-            {!wide && <div className="xl:hidden">{card}</div>}
-            {facts ? (
-              <>
-                <Thread books={books} perBook={perBook} places={places} groups={groups} book={listBook} onBook={showBook} topKjv={tally?.byBook} />
-                <p className="text-sm text-muted">
-                  {hebrew ? "A Hebrew word lives in the Old Testament's 39 books; the New Testament's 27 were written in Greek." : "A Greek word lives in the New Testament's 27 books; the Old Testament's 39 were written in Hebrew."}{" "}
-                  {cp && (
-                    <Link
-                      href={hrefOf(cp.id)}
-                      prefetch={false}
-                      scroll={false}
-                      onClick={(e) => {
-                        if (!inPlace(e)) return;
-                        e.preventDefault();
-                        pick(cp.id);
-                      }}
-                      className="inline-flex min-h-11 items-center font-medium text-accent hover:underline"
-                    >
-                      Follow {cp.name}, {cp.hint} in {cp.id[0] === "H" ? "Hebrew" : "Greek"} →
-                    </Link>
-                  )}
-                </p>
-                <KeyPlaces key={base + off.join()} places={places} base={base} hebrew={hebrew} onText={gotText} />
-                {topBooks[0] && (
-                  <p className="flex flex-wrap items-center gap-x-3 text-sm text-muted">
-                    <span>
-                      Most often in <strong className="text-ink">{bookName(topBooks[0].id)}</strong> ({topBooks[0].n.toLocaleString()} verse{topBooks[0].n === 1 ? "" : "s"}).
-                    </span>
-                    <button type="button" onClick={() => showBook(topBooks[0].id)} className={LINK_BTN}>
-                      Show only {bookName(topBooks[0].id)} →
-                    </button>
-                  </p>
-                )}
-              </>
-            ) : (
-              senses === undefined && <div aria-hidden className="h-48 animate-pulse rounded-3xl bg-panel motion-reduce:animate-none" />
-            )}
+        {/* (one column: the steps stick for as long as the step below them lasts) */}
+        <div className="space-y-4">
+        <div id="wj-top">
+          <WordBanner base={base} hebrew={hebrew} lemma={facts?.lemma || known?.script || ""} translit={bannerName} meaning={meaning} journey={journey} hue={family?.hue ?? PLAIN_HUE} />
+        </div>
+        <Stepper step={step} onStep={(s) => showStep(s)} />
+        {step === "across" ? (
+          <div className={panel}>
+            <FlowSection
+              id="wj-across"
+              kicker="Across traditions"
+              title="One idea, in each scripture's own words"
+              lede={<p className="text-sm">The same idea in several traditions&rsquo; scriptures, each word quoted in its own language, with a careful note on which words are related and which aren&rsquo;t.</p>}
+            >
+              <WordMotifs open={shownMotif} onOpen={(id) => setMotif(id)} onFollow={pick} />
+            </FlowSection>
           </div>
-        </FlowSection>
-
-        <FlowSection
-          id="wj-verses"
-          kicker="Verses"
-          title={facts ? `Every place${listBook ? ` in ${bookName(listBook)}` : ""}` : "Every place"}
-          lede={facts ? <p className="text-sm">Tap a verse to see it in the KJV and the {hebrew ? "Hebrew" : "Greek"}, with the word lit in both.</p> : undefined}
-        >
-          {facts ? (
-            <>
-              {view.query.trim() && !kjvWords && (
-                <p className="mb-3 text-xs text-faint">KJV words match in verses you&rsquo;ve opened; count the KJV&rsquo;s words on the word card to match them everywhere.</p>
+        ) : step === "journey" ? (
+          <div className={panel}>
+            <FlowSection id="wj-journey" kicker="Step 1 of 3" title={`Where ${bannerName || "the word"} goes`}>
+              {facts ? (
+                <div className="space-y-5">
+                  <Thread books={books} perBook={perBook} places={places} groups={groups} book={listBook} onBook={showBook} topKjv={tally?.byBook} />
+                  <button type="button" onClick={() => showStep("verses", true)} className="inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-medium text-accent-ink shadow-md outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">
+                    {listBook ? `Read its verses in ${bookName(listBook)}` : "Read the verses"} →
+                  </button>
+                  {family && <Neighbours base={base} family={family} onPick={pick} onAll={() => showStep("pick", true)} />}
+                  <p className="text-sm text-muted">
+                    {hebrew ? "A Hebrew word lives in the Old Testament's 39 books; the New Testament's 27 were written in Greek." : "A Greek word lives in the New Testament's 27 books; the Old Testament's 39 were written in Hebrew (with a little Aramaic)."}{" "}
+                    {cp && (
+                      <WordLink id={cp.id} onPick={pick} className="inline-flex min-h-11 items-center font-medium text-accent hover:underline">
+                        Follow {cp.name}, {cp.hint} in {cp.id[0] === "H" ? "Hebrew" : "Greek"} →
+                      </WordLink>
+                    )}
+                  </p>
+                </div>
+              ) : (
+                senses === undefined && <div aria-hidden className="h-48 animate-pulse rounded-3xl bg-panel motion-reduce:animate-none" />
               )}
-              <ItemBrowser
-                key={`${base}|${epoch}`}
-                resetKey={`${sort}|${sense}|${off.join()}`}
-                items={items}
-                groups={listGroups}
-                groupOf={(p) => p.book}
-                text={verseText}
-                keyOf={placeId}
-                noun="verses"
-                pageSize={size}
-                pageAll
-                railScroll
-                initial={view}
-                onChange={setView}
-                allLabel="Every book"
-                searchLabel="Filter the places by reference or KJV word"
-                searchPlaceholder="Filter: a verse or a KJV word"
-                grid="grid grid-cols-[minmax(0,1fr)] gap-0.5"
-                railExtra={
-                  <Folded fold={phone} label="Order and entries">
-                  <div className="space-y-3">
-                    <label className="block space-y-1 text-xs text-faint">
-                      <span className="block">Order</span>
-                      <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className={SELECT}>
-                        <option value="canon">Bible order</option>
-                        <option value="count">Most first</option>
-                        <option value="alpha">A to Z by book</option>
-                      </select>
-                    </label>
-                    {facts.senses.filter((x) => on.has(x.key)).length > 1 && (
+            </FlowSection>
+          </div>
+        ) : step === "verses" ? (
+          // (the book rail and the list's jump target sit below the stuck steps as well as the bar)
+          <div className={`${panel} [&_div.scroll-mt-24]:scroll-mt-44`} style={{ "--tool-top": "calc(var(--tool-bar, 5.875rem) + 5.5rem)", "--tool-room": "calc(100vh - var(--tool-bar, 5.875rem) - 6.5rem)" } as CSSProperties}>
+            <FlowSection
+              id="wj-verses"
+              kicker="Step 2 of 3"
+              title={`Every place ${bannerName || "the word"} is found${listBook ? ` in ${bookName(listBook)}` : ""}`}
+              lede={facts ? <p className="text-sm">Tap a verse to see it in the KJV and the {hebrew ? "Hebrew" : "Greek"}, with the word lit in both.</p> : undefined}
+            >
+              {facts ? (
+                <div className="space-y-4">
+                  <KeyPlaces key={base + off.join()} places={places} base={base} hebrew={hebrew} onText={gotText} />
+                  {view.query.trim() && !kjvWords && (
+                    <p className="text-xs text-faint">KJV words match in verses you&rsquo;ve opened; count the KJV&rsquo;s words on the word card to match them everywhere.</p>
+                  )}
+                  {/* (above the list, not under the book rail: a sticky rail slid over the order menu there) */}
+                  <Reveal more="Change the order" less="Hide the order">
+                    <div className="flex flex-wrap gap-3">
                       <label className="block space-y-1 text-xs text-faint">
-                        <span className="block">Entry</span>
-                        <select value={sense} onChange={(e) => setSense(e.target.value)} className={SELECT}>
-                          <option value="">All</option>
-                          {facts.senses
-                            .filter((x) => on.has(x.key))
-                            .map((s) => (
-                              <option key={s.key} value={s.key}>
-                                {senseLabel(s)}
-                              </option>
-                            ))}
+                        <span className="block">Order</span>
+                        <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className={SELECT}>
+                          <option value="canon">Bible order</option>
+                          <option value="count">Most first</option>
+                          <option value="alpha">A to Z by book</option>
                         </select>
                       </label>
-                    )}
-                  </div>
-                  </Folded>
-                }
-                render={(p, i, shown) => (
-                  <VerseRow
-                    p={p}
-                    open={opened(p)}
-                    onToggle={() => toggle(p)}
-                    kjv={kjvWords?.[placeId(p)]}
-                    hebrew={hebrew}
-                    base={base}
-                    head={view.group === ALL && (i === 0 || shown[i - 1].book !== p.book) ? bookName(p.book) : undefined}
-                    headFirst={i === 0}
-                    onText={gotText}
-                  />
-                )}
-              />
-            </>
-          ) : (
-            <p className="text-sm text-muted">The verses appear here once the word is in.</p>
-          )}
-        </FlowSection>
-
-        <FlowSection id="wj-pick" kicker="Pick a word" title="Choose another word" lede={<p className="text-sm">Starting words by theme, English first, or search any Hebrew or Greek word.</p>}>
-          <Picker current={base} onPick={pick} />
-        </FlowSection>
-          </>
+                      {facts.senses.filter((x) => on.has(x.key)).length > 1 && (
+                        <label className="block space-y-1 text-xs text-faint">
+                          <span className="block">Entry</span>
+                          <select value={sense} onChange={(e) => setSense(e.target.value)} className={SELECT}>
+                            <option value="">All</option>
+                            {facts.senses
+                              .filter((x) => on.has(x.key))
+                              .map((s) => (
+                                <option key={s.key} value={s.key}>
+                                  {senseLabel(s)}
+                                </option>
+                              ))}
+                          </select>
+                        </label>
+                      )}
+                    </div>
+                  </Reveal>
+                <ItemBrowser
+                  key={`${base}|${epoch}`}
+                  resetKey={`${sort}|${sense}|${off.join()}`}
+                  items={items}
+                  groups={listGroups}
+                  groupOf={(p) => p.book}
+                  text={verseText}
+                  keyOf={placeId}
+                  noun="verses"
+                  pageSize={size}
+                  pageAll
+                  railScroll
+                  initial={view}
+                  onChange={setView}
+                  allLabel="Every book"
+                  searchLabel="Filter the places by reference or KJV word"
+                  searchPlaceholder="Filter: a verse or a KJV word"
+                  grid="grid grid-cols-[minmax(0,1fr)] gap-0.5"
+                  render={(p, i, shown) => (
+                    <VerseRow
+                      p={p}
+                      open={opened(p)}
+                      onToggle={() => toggle(p)}
+                      kjv={kjvWords?.[placeId(p)]}
+                      hebrew={hebrew}
+                      base={base}
+                      head={view.group === ALL && (i === 0 || shown[i - 1].book !== p.book) ? bookName(p.book) : undefined}
+                      headFirst={i === 0}
+                      onText={gotText}
+                    />
+                  )}
+                />
+                </div>
+              ) : (
+                <p className="text-sm text-muted">The verses appear here once the word is in.</p>
+              )}
+            </FlowSection>
+          </div>
+        ) : (
+          <div className={panel}>
+            <FlowSection id="wj-pick" kicker="Step 3 of 3" title="Words that go together" lede={<p className="text-sm">The Bible often has more than one word where English has one. Choose a family.</p>}>
+              <div className="space-y-6">
+                <Families key={base} base={base} onPick={pick} />
+                <Reveal more="Search any word, or browse by theme" less="Hide search and themes">
+                  <Picker current={base} onPick={pick} />
+                </Reveal>
+              </div>
+            </FlowSection>
+          </div>
         )}
+        </div>
       </ToolShell>
     </LabPage>
   );

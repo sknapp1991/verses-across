@@ -19,7 +19,7 @@ export const NT_BOOKS = "mat mrk luk jhn act rom 1co 2co gal eph php col 1th 2th
 export const OT_GROUPS = [
   { name: "Torah", n: 5 },
   { name: "History", n: 12 },
-  { name: "Wisdom", n: 5 },
+  { name: "Wisdom & Poetry", n: 5 },
   { name: "Prophets", n: 17 },
 ];
 export const NT_GROUPS = [

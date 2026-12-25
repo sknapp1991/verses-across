@@ -97,7 +97,7 @@ export function ToolShell({
   inside?: boolean;
   /** A wider side panel (28rem instead of 22rem), for two texts side by side (Echoes). */
   wideAside?: boolean;
-  /** A narrow side panel already from 1024px, held on the right (Letters as numbers' letter key; needs `sections`). */
+  /** A narrow side panel already from 1024px, held on the right (Letters as numbers' letter key; Word journeys' word card, with no `sections`). */
   asideRail?: boolean;
   /** The side panel only from 1280px (a tool that shows its details another way below that): nothing drawn under the content. */
   asideWideOnly?: boolean;
@@ -110,6 +110,8 @@ export function ToolShell({
 }) {
   const cols = asideRail && sections?.length && aside
     ? "lg:grid-cols-[10rem_minmax(0,1fr)_14rem] xl:grid-cols-[11rem_minmax(0,1fr)_22rem]"
+    : asideRail && aside
+    ? "lg:grid-cols-[minmax(0,1fr)_16rem] xl:grid-cols-[minmax(0,1fr)_22rem]"
     : sections?.length
     ? aside
       ? wideAside

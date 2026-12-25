@@ -1,49 +1,55 @@
 /**
  * Word journeys' golden thread (Study lab v3, docs/study-lab-design-v3.md 5.3; my brother, hub be41a263): one bead per
- * book, in canonical order, on a thread that winds back and forth across the width (a serpentine), so every bead keeps
- * a 44px target on a phone and the whole testament fits a few rows on a computer.
+ * book, in canonical order, on a thread that runs row by row, each section of the Bible starting its own row, so every
+ * bead keeps a 44px target on a phone and the sections read apart.
  * Plain numbers in, plain numbers and strings out (no trig, everything rounded): the same on the server and in the
  * browser, so nothing differs at hydration. Tested by scripts/test-word-journeys.mts.
  */
 
-/** Columns and rows for n beads in a width (px): as many columns as fit `cell` px each, then balanced across the rows. */
-export function threadShape(n: number, width: number, cell = 48): { cols: number; rows: number } {
-  if (n <= 0) return { cols: 1, rows: 0 };
-  const most = Math.max(4, Math.floor(Math.max(0, width) / cell));
-  const rows = Math.max(1, Math.ceil(n / most));
-  return { cols: Math.ceil(n / rows), rows };
-}
+export type ThreadCell = { row: number; col: number };
 
-/** Where bead i sits: rows go left to right, then right to left, and so on (the thread turns at the ends). */
-export function threadCell(i: number, cols: number): { row: number; col: number } {
-  const row = Math.floor(i / cols);
-  const k = i % cols;
-  return { row, col: row % 2 ? cols - 1 - k : k };
+/**
+ * Where each bead goes. Each section (`sizes`: its books, in order) starts a row of its own, and every row reads left
+ * to right (my brother, hub be41a263: the sections have to be told apart at a glance), wrapping inside a section when
+ * it is longer than the width holds at `cell` px a bead.
+ */
+export function threadLayout(sizes: number[], width: number, cell = 48): { cols: number; rows: number; cells: ThreadCell[] } {
+  const most = Math.max(4, Math.floor(Math.max(0, width) / cell));
+  const cols = Math.min(most, Math.max(4, ...sizes));
+  const cells: ThreadCell[] = [];
+  let row = 0;
+  for (const size of sizes) {
+    for (let k = 0; k < size; k++) cells.push({ row: row + Math.floor(k / cols), col: k % cols });
+    row += Math.ceil(size / cols);
+  }
+  return { cols, rows: row, cells };
 }
 
 const r2 = (x: number) => Math.round(x * 100) / 100;
 
 /**
  * The thread as an SVG path in cell units (bead i's centre is col + 0.5, row + 0.5): it comes in a little before the
- * first bead, runs along each row, turns in a soft curve at the end, and runs out a little past the last bead.
+ * first bead, runs along each row, drops into the space between rows, goes back to the left and down into the next.
  * Every x stays inside -0.5 … cols + 0.5 (the box the page draws it in).
  */
-export function threadPath(n: number, cols: number): string {
-  if (n <= 0 || cols <= 0) return "";
-  const rows = Math.ceil(n / cols);
+export function threadPath(cells: ThreadCell[]): string {
   const out: string[] = [];
-  for (let row = 0; row < rows; row++) {
-    const a = threadCell(row * cols, cols);
-    const b = threadCell(Math.min(n, (row + 1) * cols) - 1, cols);
-    const dir = row % 2 ? -1 : 1;
+  for (let i = 0; i < cells.length; ) {
+    const row = cells[i].row;
+    let last = i;
+    while (last + 1 < cells.length && cells[last + 1].row === row) last++;
     const y = row + 0.5;
-    if (row === 0) out.push(`M${r2(a.col + 0.5 - 0.4 * dir)} ${y}`);
-    out.push(`L${r2(b.col + 0.5 + (row === rows - 1 ? 0.4 * dir : 0))} ${y}`);
-    if (row < rows - 1) {
-      const x = b.col + 0.5;
-      const bend = r2(x + 0.6 * dir);
-      out.push(`C${bend} ${y} ${bend} ${y + 1} ${r2(x)} ${y + 1}`);
+    const x = cells[last].col + 0.5;
+    const end = last === cells.length - 1;
+    if (i === 0) out.push(`M0.1 ${y}`);
+    out.push(`L${r2(x + (end ? 0.4 : 0))} ${y}`);
+    if (!end) {
+      const bend = r2(x + 0.6);
+      out.push(`C${bend} ${y} ${bend} ${row + 1} ${r2(x)} ${row + 1}`);
+      out.push(`L0.5 ${row + 1}`);
+      out.push(`C-0.1 ${row + 1} -0.1 ${row + 1.5} 0.5 ${row + 1.5}`);
     }
+    i = last + 1;
   }
   return out.join(" ");
 }

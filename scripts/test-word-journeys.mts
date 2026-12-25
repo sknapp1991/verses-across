@@ -19,7 +19,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { hasJourney } from "../src/lib/journey-words";
 import { DEFAULT_WORD, DIVINE_NAME, MOTIF_LIST, MOTIF_OF, NT_BOOKS, OT_BOOKS, STARTERS, THEMES, counterpartOf, derivParts, readJourneyAddress, writeJourneyAddress, type Motif } from "../src/lib/word-journeys";
-import { beadRadius, threadCell, threadPath, threadShape } from "../src/lib/word-thread";
+import { beadRadius, threadLayout, threadPath } from "../src/lib/word-thread";
 import { journeyHref } from "../src/lib/journey-words";
 import { bare, formsIn, stemHit, withoutHeading } from "../src/lib/word-motif-check";
 import { findBook, readHref } from "../src/lib/catalog";
@@ -198,8 +198,8 @@ ok(/Adonai/.test(DIVINE_NAME.H3068 ?? ""), "H3068: traditionally read aloud as A
   ok(Object.keys(DIVINE_SHOWN).sort().join() === Object.keys(DIVINE_NAME).sort().join(), "every divine-name number has its shown spelling");
   ok(shownTranslit("H3068", "yehovah") === "YHWH" && DIVINE_SHOWN.H3068 === STARTERS.find((x) => x.id === "H3068")?.name && shownTranslit("H2617", "chesed") === "chesed", "the divine name shows as YHWH (the starting word's name), never the lexicon's yehovah; other words keep theirs");
   const p = read("src/components/word-journeys.tsx");
-  ok(/translit: shownTranslit\(base, head\.lex\?\.\[1\] \?\? ""\)/.test(p), "the card, the heading, \"More about…\" and Ask AI use the shown spelling");
-  ok(/shownTranslit\(f\.base, f\.translit\)/.test(p) && /shownTranslit\(num, translit\)/.test(p) && (p.match(/shownTranslit\(base, w\[1\]\)/g) ?? []).length === 2, "search results, the word family and a verse's word by word use the shown spelling");
+  ok(/translit: nameOf\(base, head\.lex\?\.\[1\] \?\? ""\)/.test(p) && /familyWord\(base\)\?\.name \?\? shownTranslit\(base, translit\)/.test(p), "the card, the heading, \"More about…\" and Ask AI use the shown spelling");
+  ok(/nameOf\(f\.base, f\.translit\)/.test(p) && /nameOf\(num, translit\)/.test(p) && (p.match(/shownTranslit\(base, w\[1\]\)/g) ?? []).length === 2, "search results, the word family and a verse's word by word use the shown spelling");
   ok(/\(DIVINE_NAME\[base\] \? t\[0\] : t\[0\]\.toLowerCase\(\)\)/.test(p) && /\(DIVINE_NAME\[base\] \? t\[0\] : t\[0\]\.toLowerCase\(\)\)/.test(read("scripts/build-word-journeys-kjv.mts")), "the KJV count keeps the divine name's capitals, on the page and in the build");
 }
 ok(!/Genesis to Malachi"|Matthew to Revelation"/.test(read("src/components/word-journeys.tsx").replace(/\? "A Hebrew word lives[^\n]*/, "")) && /from \$\{bookName\(places\[0\]\.book\)\} to \$\{bookName\(places\[places\.length - 1\]\.book\)\}/.test(read("src/components/word-journeys.tsx")), "the heading names the real first and last books");
@@ -207,7 +207,7 @@ ok(/<span dir="ltr" className="[^"]*whitespace-nowrap[^"]*overflow-x-auto|<span 
 ok(/aria-disabled=\{k \? undefined : true\}/.test(read("src/components/word-journeys.tsx")) && !/disabled=\{!k\}/.test(read("src/components/word-journeys.tsx")), "empty beads are reachable (aria-disabled), saying \"not in this book\"");
 
 /* ---------- the page ---------- */
-const files = ["src/components/word-journeys.tsx", "src/components/word-motifs.tsx", "src/lib/word-journeys.ts", "src/lib/word-thread.ts"];
+const files = ["src/components/word-journeys.tsx", "src/components/word-motifs.tsx", "src/lib/word-journeys.ts", "src/lib/word-thread.ts", "src/lib/word-families.ts"];
 for (const f of files) {
   const code = read(f).replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
   ok(!/\(\?<[=!]/.test(code), `${f}: no lookbehind (Safari 15.6)`);
@@ -235,11 +235,44 @@ ok(/loadMotifs\(\)/.test(motifsView) && !/from "\.\.\/\.\.\/public/.test(motifsV
 ok(DEFAULT_WORD === "H2617" && STARTERS.some((x) => x.id === DEFAULT_WORD && x.hint === "loyal love"), "opens on chesed (loyal love), a starting word");
 ok(/useState\(DEFAULT_WORD\)/.test(page), "the page's first word is DEFAULT_WORD");
 ok(/if \(chosen\) noteLab\("journeys", base\)/.test(page), "badges: only a word someone chose counts, not the opening one");
-ok(/label: "Follow chesed \(loyal love\)"/.test(page) && /label: "Pick your own word"/.test(page) && /label: "Ideas across traditions"/.test(page), "Start here: (1) Follow chesed (2) Pick your own word (3) Ideas across traditions");
-ok(/<ToolShell[\s\S]*inside[\s\S]*asideWideOnly/.test(page) && /<ItemBrowser/.test(page) && /pageAll/.test(page), "on ToolShell (inside LabPage, panel from 1280px) with the verses in ItemBrowser pages");
-for (const id of ["wj-journey", "wj-verses", "wj-pick"]) ok(page.includes(`{ id: "${id}"`) && page.includes(`id="${id}"`), `section ${id} in the rail`);
-ok(/\["word", "One word", "\/word-journeys"\]/.test(page) && /\["across", "Across traditions", "\/word-journeys\?view=across"\]/.test(page) && /mode === "across" \?/.test(page), "two views of one page: One word | Across traditions, each a real link (?view=across)");
-ok(/label: "Ideas across traditions"[^}]*onClick: \(\) => showAcross\(\)/.test(page), "Start step 3 switches to Across traditions");
+ok(/\["journey", "The journey"\],\s*\["verses", "The verses"\],\s*\["pick", "Other words"\],\s*\["across", "Across traditions"\]/.test(page), "the stepper: journey, verses, other words, and across traditions");
+ok(/<ToolShell[\s\S]*inside[\s\S]*asideRail/.test(page) && !/\ssteps=\{|\ssections=\{/.test(page) && /<ItemBrowser/.test(page) && /pageAll/.test(page), "on ToolShell (inside LabPage, the word card a right rail from 1024px) with the verses in ItemBrowser pages");
+for (const id of ["wj-journey", "wj-verses", "wj-pick", "wj-across"]) ok(page.includes(`id="${id}"`), `step panel ${id}`);
+ok((page.match(/id="wj-journey-title"/g) ?? []).length === 0 && /<h2 id="wj-word"/.test(page), "the word banner: its own heading id (FlowSection owns wj-journey-title)");
+ok(/useState<Step>\("journey"\)/.test(page) && /setStep\("across"\)/.test(page) && /setStep\("verses"\)/.test(page), "opens on the journey; ?view=across / ?m= and ?g= open their own step");
+ok(/href="\/word-journeys\?view=across"/.test(page), "Across traditions is a real link");
+ok(!/scrollIntoView/.test(page.replace(/\/\/.*$/gm, "")), "no scrollIntoView on the page (it moved the boxes around the scroller and clipped the top bar)");
+ok(!/railExtra=\{/.test(page), "the order menu is above the list, not under the sticky book rail (it slid over it)");
+
+/* ---------- families of words and section colours ---------- */
+{
+  const { FAMILIES, SECTION_HUE, familyOf } = await import("../src/lib/word-families");
+  const { OT_GROUPS, NT_GROUPS } = await import("../src/lib/word-journeys");
+  ok(FAMILIES.length >= 6 && new Set(FAMILIES.map((f) => f.id)).size === FAMILIES.length, `families (${FAMILIES.length}), ids unique`);
+  for (const f of FAMILIES) {
+    ok(/^#[0-9a-f]{6}$/.test(f.hue) && f.words.length >= 4 && new Set(f.words.map((x) => x.id)).size === f.words.length, `${f.name}: a colour and four or more words, none twice`);
+    for (const x of f.words) {
+      ok(hasJourney(x.id), `${f.name}: ${x.name} (${x.id}) has a journey`);
+      ok(index.get(x.id)?.[1].normalize("NFC") === x.script.normalize("NFC"), `${f.name}: ${x.name} is written as the index writes it (${index.get(x.id)?.[1]})`);
+      ok(x.meaning.length > 1 && x.line.length > 10, `${f.name}: ${x.name} has a meaning and a line`);
+    }
+  }
+  const love = FAMILIES.find((f) => f.id === "love")!;
+  for (const id of ["H0160", "H2617", "H7356", "G0026", "G5368"]) ok(love.words.some((x) => x.id === id), `love: ${id}`);
+  ok(!love.words.some((x) => /^(storg|er[oō]s)/i.test(x.name)) && /Neither word is in the New Testament/.test(love.note ?? ""), "love: storgē and erōs are not listed as New Testament words");
+  // one spelling per word: the family's name is shown everywhere; these are the only places it differs from the index
+  const differs: Record<string, [string, string]> = { H7999: ["shalam", "salem"], H5771: ["avon", "avan"], H6588: ["pesha", "pesah"] };
+  for (const x of FAMILIES.flatMap((f) => f.words)) {
+    const ix = index.get(x.id)?.[2];
+    const d = differs[x.id];
+    ok(d ? x.name === d[0] && ix === d[1] : x.name === ix, `${x.id}: family name "${x.name}" and the index's "${ix}" (a new difference goes in the list on purpose)`);
+    const st = STARTERS.find((y) => y.id === x.id);
+    ok(!st || st.name === x.name, `${x.id}: the starting word and the family spell it the same`);
+  }
+  ok(/const bannerName = known\?\.name \|\| facts\?\.translit/.test(page), "the banner uses the family's spelling first");
+  ok(familyOf("H2617")?.id === "love" && familyOf("H0430") === null, "familyOf: the first family; none for elohim");
+  ok([...OT_GROUPS, ...NT_GROUPS].every((g) => !!SECTION_HUE[g.name]), "every section has a colour");
+}
 ok(/<details>[\s\S]{0,400}Sources, credits and every starting word/.test(page), "the sources and credits fold into one line (still in the first HTML)");
 ok(/pageSize=\{size\}/.test(page) && /const PHONE_PAGE = 10;/.test(page), "phones: 10 verses a page");
 ok(/written with AI help;/.test(motifsView.replace(/<details>[\s\S]*?<\/details>/g, "")), "Across traditions: the AI label stays visible outside the fold");
@@ -259,26 +292,34 @@ ok(/href=\{`\/word-journeys\?m=\$\{x\.id\}`\}/.test(motifsView), "crawlable: the
 }
 ok(page.includes("King James Version and its Strong&rsquo;s word tags (eBible.org): public domain.") && page.includes('href="https://github.com/openscriptures/strongs"'), "the KJV and Strong's credit is unchanged");
 ok(/\{DIVINE_NAME\[base\] \? \(\s*<p className="text-sm text-muted">\{DIVINE_NAME\[base\]\}<\/p>\s*\) : \(\s*dict\?\.pron &&/.test(page), "the divine name: its note instead of a \"Say it\" respelling");
-// the thread's geometry: 44px beads on a phone, few rows on a computer, a path inside its box, rounded numbers
-for (const [n, width] of [[39, 358], [27, 358], [39, 768], [27, 768], [39, 1100], [1, 358], [39, 0]] as const) {
-  const { cols, rows } = threadShape(n, width);
-  ok(cols * rows >= n && cols * (rows - 1) < n, `thread ${n} beads at ${width}px: ${rows} rows of ${cols} hold them all`);
-  if (width >= 358 && n > 4) ok(width / cols >= 44, `thread ${n} at ${width}px: beads ${Math.round(width / cols)}px wide (44px targets)`);
-  const seen = new Set<string>();
-  for (let i = 0; i < n; i++) {
-    const c = threadCell(i, cols);
-    seen.add(`${c.row},${c.col}`);
-    if (i > 0 && c.row === threadCell(i - 1, cols).row) ok(Math.abs(c.col - threadCell(i - 1, cols).col) === 1, `thread: bead ${i} is next to bead ${i - 1}`);
-    if (i > 0 && c.row !== threadCell(i - 1, cols).row) ok(c.col === threadCell(i - 1, cols).col && c.row === threadCell(i - 1, cols).row + 1, `thread: row ${c.row} starts under where row ${c.row - 1} ends (a turn)`);
-  }
-  ok(seen.size === n, `thread ${n}: every bead has its own place`);
-  const d = threadPath(n, cols);
-  const nums = (d.match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
-  const xs = nums.filter((_, i) => i % 2 === 0);
-  ok(/^M/.test(d) && (d.match(/C/g) ?? []).length === rows - 1, `thread ${n} at ${width}px: one move and a turn between rows`);
-  ok(xs.every((x) => x >= -0.5 && x <= cols + 0.5) && nums.every((x) => Number.isFinite(x) && Math.abs(Math.round(x * 100) - x * 100) < 1e-6), `thread ${n} at ${width}px: x inside -0.5..${cols + 0.5}, numbers rounded`);
+// the thread's geometry: a row of its own for each section, left to right, 44px beads, a path inside its box
+{
+  const { OT_GROUPS, NT_GROUPS } = await import("../src/lib/word-journeys");
+  for (const groups of [OT_GROUPS, NT_GROUPS])
+    for (const width of [358, 768, 1100, 0]) {
+      const sizes = groups.map((g) => g.n);
+      const n = sizes.reduce((a, b) => a + b, 0);
+      const { cols, rows, cells } = threadLayout(sizes, width);
+      const what = `thread ${n} beads at ${width}px (${rows} rows of ${cols})`;
+      ok(cells.length === n && new Set(cells.map((c) => `${c.row},${c.col}`)).size === n, `${what}: every bead has its own place`);
+      if (width) ok(width / cols >= 44, `${what}: 44px targets`);
+      let at = 0;
+      for (const size of sizes) {
+        ok(cells[at].col === 0 && (at === 0 || cells[at].row === cells[at - 1].row + 1), `${what}: a section starts its own row`);
+        at += size;
+      }
+      for (let i = 1; i < n; i++) {
+        const [a, b] = [cells[i - 1], cells[i]];
+        ok(a.row === b.row ? b.col === a.col + 1 : b.row === a.row + 1 && b.col === 0, `${what}: bead ${i} reads left to right`);
+      }
+      const d = threadPath(cells);
+      const nums = (d.match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
+      const xs = nums.filter((_, i) => i % 2 === 0);
+      ok(/^M/.test(d) && (d.match(/C/g) ?? []).length === (rows - 1) * 2, `${what}: one move and a way down between rows`);
+      ok(xs.every((x) => x >= -0.5 && x <= cols + 0.5) && nums.every((x) => Number.isFinite(x) && Math.abs(Math.round(x * 100) - x * 100) < 1e-6), `${what}: x inside the box, numbers rounded`);
+    }
+  ok(threadLayout(OT_GROUPS.map((g) => g.n), 900).rows <= 5 && threadLayout(NT_GROUPS.map((g) => g.n), 900).rows <= 5, "thread: a computer shows a testament in 5 rows or fewer");
 }
-ok(threadShape(39, 768).rows <= 3 && threadShape(27, 768).rows <= 2, "thread: a computer shows the Old Testament in 3 rows or fewer, the New in 2");
 ok(beadRadius(0, 100, 4, 17) === 0 && beadRadius(100, 100, 4, 17) === 17 && beadRadius(1, 100, 4, 17) >= 4 && beadRadius(25, 100, 4, 17) < beadRadius(50, 100, 4, 17), "beads: none is 0, the most is the largest, bigger with more");
 ok(beadRadius(7, 9, 4, 17) * 2 === Math.round(beadRadius(7, 9, 4, 17) * 2), "beads: radius rounded to half a pixel (no hydration drift)");
 ok(OT_BOOKS.length === 39 && NT_BOOKS.length === 27, "the thread's books: 39 + 27 = 66");

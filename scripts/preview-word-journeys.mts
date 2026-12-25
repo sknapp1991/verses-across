@@ -162,6 +162,8 @@ const DESK: View = { name: "desk", w: 1440, h: 900, phone: false };
 async function open(v: View, url: string, settle = 1800) {
   await cdp("Emulation.setDeviceMetricsOverride", { width: v.w, height: v.h, deviceScaleFactor: 1, mobile: v.phone });
   await cdp("Emulation.setTouchEmulationEnabled", { enabled: v.phone });
+  // (the app sets light or dark from the device's preference after hydration, so the preference is emulated too)
+  await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: url.indexOf("__dark=0") >= 0 ? "light" : "dark" }] });
   await cdp("Page.navigate", { url });
   await sleep(settle);
   await evalJs(`new Promise((ok) => { let n = 0; const t = setInterval(() => { if (window.__H || ++n > 40) { clearInterval(t); ok(1); } }, 100); })`).catch(() => 0);
@@ -200,6 +202,12 @@ if (live) {
 }
 
 const THREAD = "[aria-label^='The books, in order'] button";
+/** Choose a step (1 the journey, 2 the verses, 3 other words) and say where the word and the steps came to rest. */
+const step = async (n: number) => {
+  await evalJs(`document.querySelectorAll("#wj-steps button")[${n - 1}].click()`);
+  await sleep(1500);
+  return evalJs<string>(`(() => { const t = (id) => Math.round(document.getElementById(id).getBoundingClientRect().top); return "step ${n}: steps at " + t("wj-steps") + "px, word at " + t("wj-top") + "px, scroller " + ${SCROLLER}.scrollTop + ", document " + document.scrollingElement.scrollTop; })()`);
+};
 for (const v of [PHONE, DESK]) {
   const mode = v.phone ? "simple" : "adv";
   await open(v, `${base}/word-journeys?__mode=${mode}`);
@@ -210,7 +218,7 @@ for (const v of [PHONE, DESK]) {
   report[`logs-${v.name}`] = logs.splice(0);
   if (!v.phone) report["panel-reserved"] = await evalJs<string>(`(() => { const a = document.querySelector("aside"); return a ? "aside " + Math.round(a.getBoundingClientRect().width) + "px, card " + !!document.getElementById("wj-card") : "no aside"; })()`);
   report[`hydration-errors-${v.name}`] = await evalJs<string[]>("window.__E || ['no hydration']");
-  report[`opening-${v.name}`] = await evalJs<string>(`[document.getElementById("wj-journey-title")?.textContent, document.querySelectorAll(${JSON.stringify(THREAD)}).length + " beads", (document.querySelector("#wj-verses [role=status]")||{}).textContent, location.search || "(no params)"].join(" | ")`);
+  report[`opening-${v.name}`] = await evalJs<string>(`[document.getElementById("wj-word")?.textContent, document.querySelectorAll(${JSON.stringify(THREAD)}).length + " beads", (document.querySelector("#wj-verses [role=status]")||{}).textContent, location.search || "(no params)"].join(" | ")`);
   await shot(`journeys-${v.name}.png`, v);
   await shot(`journeys-${v.name}tall.png`, v, Math.min(h, v.phone ? 3200 : 2600));
   // the thread: hover (a mouse) or focus (a phone) shows "Psalms: N verses"
@@ -228,10 +236,12 @@ for (const v of [PHONE, DESK]) {
   await shot(`journeys-${v.name}-bead.png`, v);
   // keyboard: one tab stop, arrows move along the books
   report[`bead-keys-${v.name}`] = await evalJs<string>(`(async () => { const bs = [...document.querySelectorAll(${JSON.stringify(THREAD)})]; const stops = bs.filter((b) => b.tabIndex === 0).length; const a = document.activeElement; a.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })); await new Promise((r) => setTimeout(r, 200)); return stops + " tab stop(s); after ArrowRight: " + (document.activeElement.getAttribute("aria-label") || "?"); })()`);
-  // click Psalms: its verses, focus on the list
+  // click Psalms: chosen without anything moving; step 2 opens on it
   await evalJs(`${psa}.click()`);
   await sleep(1500);
-  report[`bead-click-${v.name}`] = await evalJs<string>(`[(document.querySelector("#wj-verses [role=status]")||{}).textContent, document.getElementById("wj-verses-title")?.textContent, "focus " + (document.activeElement && document.activeElement.id)].join(" | ")`);
+  await shot(`journeys-${v.name}-chosen.png`, v);
+  report[`step2-${v.name}`] = await step(2);
+  report[`bead-click-${v.name}`] = await evalJs<string>(`[(document.querySelector("#wj-verses [role=status]")||{}).textContent, document.getElementById("wj-verses-title")?.textContent].join(" | ")`);
   await sleep(600);
   report[`bead-click-url-${v.name}`] = await evalJs<string>("location.search");
   await shot(`journeys-${v.name}-book.png`, v);
@@ -240,6 +250,15 @@ for (const v of [PHONE, DESK]) {
   await sleep(2500);
   report[`verse-open-${v.name}`] = await evalJs<string>(`(document.querySelector("[id^=wj-open-]")||{}).textContent?.slice(0, 160) || "none"`);
   await shot(`journeys-${v.name}-verse.png`, v);
+  // scrolled down the list: the steps stay stuck under the bar, and another step doesn't move them
+  await evalJs(`${SCROLLER}.scrollTop += 900`);
+  await sleep(500);
+  report[`stuck-${v.name}`] = await evalJs<number>(`Math.round(document.getElementById("wj-steps").getBoundingClientRect().top)`);
+  await shot(`journeys-${v.name}-scrolled.png`, v);
+  report[`step3-${v.name}`] = await step(3);
+  await shot(`journeys-${v.name}-families.png`, v);
+  report[`step1-${v.name}`] = await step(1);
+  await shot(`journeys-${v.name}-step1.png`, v);
   // across traditions: the columns
   await open(v, `${base}/word-journeys?__mode=${mode}&view=across`, 2500);
   await waitFor("#wj-across h3");
@@ -256,6 +275,7 @@ for (const v of [PHONE, DESK]) {
     ["w-h2617a", "w=h2617a", THREAD],
     ["m-light", "m=light", "#wj-across h3"],
     ["g-psa-p2", "w=H2617&g=psa&p=2", "[id^=wj-row-]"],
+    ["g-num", "w=H2617&g=psa", "[id^=wj-row-]"],
     ["g-past-end", "w=H2617&g=psa&p=99", "[id^=wj-row-]"],
     ["w-yhwh", "w=H3068", THREAD],
   ] as const) {
@@ -263,14 +283,14 @@ for (const v of [PHONE, DESK]) {
     await waitFor(sel);
     await sleep(1500);
     report[`deeplink-${name}-${v.name}`] = await evalJs<string>(
-      `[document.getElementById("wj-journey-title")?.textContent, (document.querySelector("#wj-across h3")||{}).textContent, (document.querySelector("#wj-verses [role=status]")||{}).textContent, location.search, name === "w-yhwh" ? ((document.body.innerText.match(/Traditionally read aloud as Adonai[^.]*\\./) || ["no Adonai note"])[0] + (document.body.innerText.indexOf("Say it:") >= 0 ? " | SAY IT SHOWN" : "")) : ""].join(" | ")`.replace("name ===", JSON.stringify(name) + " ==="),
+      `[document.getElementById("wj-word")?.textContent, (document.querySelector("#wj-across h3")||{}).textContent, (document.querySelector("#wj-verses [role=status]")||{}).textContent, location.search, name === "w-yhwh" ? ((document.body.innerText.match(/Traditionally read aloud as Adonai[^.]*\\./) || ["no Adonai note"])[0] + (document.body.innerText.indexOf("Say it:") >= 0 ? " | SAY IT SHOWN" : "")) : ""].join(" | ")`.replace("name ===", JSON.stringify(name) + " ==="),
     );
   }
   // the divine name: YHWH everywhere a transliteration would show, the KJV's capitals, the Adonai note
   await open(v, `${base}/word-journeys?__mode=${mode}&w=H3068`, 2000);
   await waitFor(THREAD);
   await sleep(1500);
-  report[`yhwh-${v.name}`] = await evalJs<string>(`[document.getElementById("wj-journey-title")?.textContent, "yehovah shown: " + /yehovah/i.test(document.body.innerText), (document.body.innerText.match(/The KJV: [^\\n]{0,80}/) || ["no KJV line"])[0]].join(" | ")`);
+  report[`yhwh-${v.name}`] = await evalJs<string>(`[document.getElementById("wj-word")?.textContent, "yehovah shown: " + /yehovah/i.test(document.body.innerText), (document.body.innerText.match(/The KJV: [^\\n]{0,80}/) || ["no KJV line"])[0]].join(" | ")`);
   if (!v.phone) await shot(`journeys-${v.name}-yhwh.png`, v);
   // the letter-value sum on one line in the panel (Advanced: a computer)
   if (!v.phone) report["gematria-line"] = await evalJs<string>(`(() => { const s = document.querySelector("#wj-card span[dir=ltr]"); if (!s) return "none"; return "height " + Math.round(s.getBoundingClientRect().height) + ", scroll " + s.scrollWidth + "/" + s.clientWidth; })()`);
@@ -279,7 +299,8 @@ for (const v of [PHONE, DESK]) {
   // pick a word from the chips: the journey changes, the address says so, focus on the journey
   await open(v, `${base}/word-journeys?__mode=${mode}`);
   await waitFor(THREAD);
-  report[`pick-${v.name}`] = await evalJs<string>(`(async () => { const a = [...document.querySelectorAll("#wj-pick a")].filter((x) => x.textContent.indexOf("peace") === 0)[0] || [...document.querySelectorAll("#wj-pick button[aria-pressed]")].filter((b) => b.textContent.indexOf("Peace") === 0)[0]; if (a.tagName === "BUTTON") { a.click(); await new Promise((r) => setTimeout(r, 300)); } const link = [...document.querySelectorAll("#wj-pick a")].filter((x) => x.textContent.indexOf("peace") === 0)[0]; const href = link.getAttribute("href"); link.click(); await new Promise((r) => setTimeout(r, 4000)); return [href, document.getElementById("wj-journey-title")?.textContent, "focus " + (document.activeElement && document.activeElement.id), location.search].join(" | "); })()`);
+  await step(3);
+  report[`pick-${v.name}`] = await evalJs<string>(`(async () => { const chip = [...document.querySelectorAll("#wj-pick button[aria-pressed]")].filter((b) => b.textContent.indexOf("Peace") === 0)[0]; chip.click(); await new Promise((r) => setTimeout(r, 300)); const link = [...document.querySelectorAll("#wj-pick a")].filter((x) => x.textContent.indexOf("shalom") >= 0)[0]; const href = link.getAttribute("href"); link.click(); await new Promise((r) => setTimeout(r, 4000)); return [href, document.getElementById("wj-word")?.textContent, "focus " + (document.activeElement && document.activeElement.id), location.search].join(" | "); })()`);
   // nothing scrolls sideways; the panel (computer) stays put
   report[`sideways-${v.name}`] = await evalJs<string>(`(() => { const m = ${SCROLLER}; return "main " + m.scrollWidth + "/" + m.clientWidth; })()`);
   if (!v.phone) report["sticky-panel"] = await evalJs<string>(`(async () => { const m = ${SCROLLER}; const p = document.getElementById("wj-card"); if (!p) return "no panel"; const out = []; for (const y of [600, 900, 1200]) { m.scrollTop = y; await new Promise((r) => setTimeout(r, 150)); out.push(y + ":" + Math.round(p.getBoundingClientRect().top)); } return out.join(" "); })()`);
@@ -291,6 +312,22 @@ await open(DESK, `${base}/word-journeys?__mode=adv&__dark=0`);
 await waitFor(THREAD);
 await sleep(800);
 await shot("journeys-light-desk.png", DESK);
+report["light-is-light"] = await evalJs<string>(`document.documentElement.classList.contains("dark") ? "STILL DARK" : "light"`);
+await step(3);
+await shot("journeys-light-desk-families.png", DESK);
+// a Greek word (the one-book sections, Acts and Revelation), dark and light, computer and phone, with a bead's tip
+for (const [name, v, dark] of [["desk", DESK, 1], ["light-desk", DESK, 0], ["phone", PHONE, 1], ["light-phone", PHONE, 0]] as const) {
+  await open(v, `${base}/word-journeys?__mode=${v.phone ? "simple" : "adv"}&__dark=${dark}&w=G26`, 2000);
+  await waitFor(THREAD);
+  await sleep(1500);
+  await evalJs(`document.querySelector(${JSON.stringify(THREAD)}).closest("#wj-journey").scrollIntoView({ block: "start" })`);
+  await evalJs(`${SCROLLER}.scrollTop -= 180`);
+  await sleep(500);
+  await shot(`journeys-greek-${name}.png`, v);
+  await evalJs(`[...document.querySelectorAll(${JSON.stringify(THREAD)})].filter((b) => b.getAttribute("aria-label").indexOf("John (") === 0)[0].focus()`);
+  await sleep(400);
+  await shot(`journeys-greek-${name}-tip.png`, v);
+}
 console.log(JSON.stringify(report, null, 2));
 ws.close();
 edge.kill();
