@@ -7,8 +7,9 @@
  * The menu's Scripture layer reads Old Testament, Between the Testaments, New Testament. Between lists the extra books
  * of the add-ons that are on (my-scriptures.ts ADDONS, off = the add-ons switched off), each book once, in a
  * traditional order. Beyond the canon then holds "Ethiopian church writings" (the Sinodos, Book of the Covenant,
- * Qalementos, Didascalia, Kebra Nagast) and "Early writings" (the Gospel of Thomas, Pistis Sophia); the Church Fathers,
- * classics and Catholic theology stay in Teaching & commentary. The Catholic 48-book Old Testament and its New
+ * Qalementos, Didascalia, Kebra Nagast) and "Early writings" (the Gospel of Thomas, Pistis Sophia, New
+ * Testament apocrypha); the Church Fathers,
+ * classics and Catholic theology stay in Teaching & commentary. New Testament apocrypha are Early writings too. The Catholic 48-book Old Testament and its New
  * Testament repeat books found here, so the menu leaves them out (the reader's canon no longer moves shelves around).
  *
  * Latter-day Saint scripture (Dec 23): the Book of Mormon, the Doctrine and Covenants and the Pearl of Great Price
@@ -31,8 +32,10 @@ const key = (i: { work?: string; id: string }) => `${i.work}/${i.id}`;
 const DEUTERO = ["bible/tob", "bible/jdt", "bible/wis", "bible/sir", "bible/bar", "bible/sus", "bible/bel", "bible/1ma", "bible/2ma"];
 /** Between's order: the Deuterocanon, then the Orthodox extras, then Enoch, Jubilees and the Meqabyan. */
 const ORDER = [...DEUTERO, "bible/1es", "bible/2es", "bible/man", "bible/3ma", "bible/4ma", "enoch/1en", "enoch2/2en", "enoch3/3en", "jubilees/jub", "meqabyan/1mq", "meqabyan/2mq", "meqabyan/3mq"];
-/** On the Apocrypha shelf but not between-the-testaments books. */
-const EARLY = ["thomas/gth", "pistis-sophia/pistis-sophia"];
+/** Works on the Apocrypha shelf that are early Christian writings, not between-the-testaments books (by work, so a
+ * book added to one later, such as another New Testament apocryphon, is sorted the same way). */
+const EARLY_WORKS = new Set(["thomas", "pistis-sophia", "nt-apocrypha"]);
+const isEarly = (i: Item) => EARLY_WORKS.has(i.work ?? "");
 const NAMES: Record<string, string> = { "bible/sus": "Susanna", "bible/bel": "Bel and the Dragon" };
 
 /**
@@ -56,7 +59,7 @@ export function christianityShelves<C extends Shelf>(cols: readonly C[], off: re
 
   const seen = new Set<string>();
   const between: Item[] = [];
-  for (const i of [...take("apocrypha", (x) => !EARLY.includes(key(x))), ...take("catholic-ot", (x) => DEUTERO.includes(key(x))), ...take("ethiopian-ot")]) {
+  for (const i of [...take("apocrypha", (x) => !isEarly(x)), ...take("catholic-ot", (x) => DEUTERO.includes(key(x))), ...take("ethiopian-ot")]) {
     if (seen.has(key(i))) continue;
     seen.add(key(i));
     between.push({ ...i, name: NAMES[key(i)] ?? i.name });
@@ -85,7 +88,7 @@ export function christianityShelves<C extends Shelf>(cols: readonly C[], off: re
     { ...nt, layer: "scripture" as const },
     ...lds,
     ...virtual("ethiopian-writings", "Ethiopian church writings", "beyond", [...take("ethiopian-nt"), ...take("ethiopian-tradition")], "The Ethiopian Orthodox church's other writings: the Sinodos, the Books of the Covenant, Qalementos, the Didascalia and the Kebra Nagast."),
-    ...virtual("early-writings", "Early writings", "beyond", take("apocrypha", (x) => EARLY.includes(key(x))), "Early Christian texts outside every Bible: the Gospel of Thomas and Pistis Sophia."),
+    ...virtual("early-writings", "Early writings", "beyond", take("apocrypha", isEarly), "Early Christian texts outside the Bibles above: the Gospel of Thomas, Pistis Sophia and New Testament apocrypha such as the Protevangelium of James."),
     ...whole("early-church"),
     ...whole("christian-classics"),
     ...whole("catholic-theology"),

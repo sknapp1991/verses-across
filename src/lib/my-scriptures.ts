@@ -90,7 +90,7 @@ export const ADDONS: readonly Addon[] = [
   // (two add-ons, not one: the catalog's "Apocrypha" shelf also holds 1 Enoch, the Gospel of Thomas and Pistis Sophia,
   // which a Catholic Bible does not; the Catholic shelves already carry the Deuterocanon in its Old Testament places)
   { id: "christianity:deuterocanon", trad: "christianity", label: "Deuterocanon (Catholic Old Testament)", hint: "Tobit, Judith, Wisdom, Sirach, Baruch, Susanna, Bel and the Dragon, 1-2 Maccabees, between the Testaments", cols: ["catholic-ot", "catholic-nt"] },
-  { id: "christianity:apocrypha", trad: "christianity", label: "Apocrypha & early writings", hint: "Between the Testaments: Tobit to 4 Maccabees, 1-2 Esdras, Manasseh, 1 Enoch. Early writings: the Gospel of Thomas, Pistis Sophia", cols: ["apocrypha"] },
+  { id: "christianity:apocrypha", trad: "christianity", label: "Apocrypha & early writings", hint: "Between the Testaments: Tobit to 4 Maccabees, 1-2 Esdras, Manasseh, 1 Enoch. Early writings: the Gospel of Thomas, Pistis Sophia, New Testament apocrypha", cols: ["apocrypha"] },
   { id: "christianity:ethiopian", trad: "christianity", label: "Enoch & the Ethiopian books", hint: "1 Enoch, Jubilees and the Meqabyan between the Testaments; the Sinodos, Book of the Covenant and Kebra Nagast beyond the canon", cols: ["ethiopian-ot", "ethiopian-nt", "ethiopian-tradition"] },
   // Latter-day Saint scripture (Dec 23): the Book of Mormon, the Doctrine and Covenants and the Pearl of Great Price,
   // its own section in Scripture after the New Testament (lib/between.ts), never beside the Apocrypha

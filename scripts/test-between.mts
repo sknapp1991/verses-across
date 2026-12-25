@@ -36,12 +36,23 @@ const orthodox = view(offOf("orthodox"));
 check("Ethiopian add-on: Between adds the Orthodox and Ethiopian books once each", between(orthodox), [...DEUTERO, "3 Ezra (1 Esdras)", "4 Ezra (2 Esdras)", "Prayer of Manasseh", "1 Enoch", "Jubilees", "1 Meqabyan", "2 Meqabyan", "3 Meqabyan"]);
 check("Ethiopian add-on: church writings beyond the canon, Early writings not shown", ids(orthodox).slice(3), ["ethiopian-writings"]);
 check("Ethiopian writings hold the Sinodos to Kebra Nagast", view(offOf("orthodox")).find((c) => c.id === "ethiopian-writings")!.items.length, 12);
+// The counts come from the catalog, so importing books doesn't break them: Between is every book of the add-ons' shelves
+// (the Catholic Old Testament only for its Deuterocanon) but the early Christian works, which go to Early writings.
+const EARLY_WORKS = ["thomas", "pistis-sophia", "nt-apocrypha"];
+const itemsOf = (id: string) => chr.collections.find((c) => c.id === id)!.items;
+const isEarly = (i: { work?: string }) => EARLY_WORKS.includes(i.work ?? "");
+const earlyIds = itemsOf("apocrypha").filter(isEarly).map((i) => i.id);
+const apocBetween = itemsOf("apocrypha").filter((i) => !isEarly(i)).map((i) => `${i.work}/${i.id}`);
+const deutero = itemsOf("catholic-ot").filter((i) => DEUTERO.includes(i.name) || ["sus", "bel"].includes(i.id)).map((i) => `${i.work}/${i.id}`);
+const fullBetween = new Set([...apocBetween, ...deutero, ...itemsOf("ethiopian-ot").map((i) => `${i.work}/${i.id}`)]).size;
+check("the catalog has books to sort", [deutero.length, apocBetween.length > 0, earlyIds.length >= 2], [DEUTERO.length, true, true]);
 // the apocrypha add-on alone (Deuterocanon and Ethiopian off)
 const apoc = view(["christianity:deuterocanon", "christianity:ethiopian", "christianity:latter-day-saint", "christianity:writings"]);
-check("Apocrypha add-on: biblical apocrypha Between, Thomas and Pistis Sophia in Early writings", [between(apoc)?.length, ids(apoc), apoc.find((c) => c.id === "early-writings")?.items.map((i) => i.id)], [17, ["ot", "between", "nt", "early-writings"], ["gth", "pistis-sophia"]]);
+check("Apocrypha add-on: biblical apocrypha Between, Thomas and Pistis Sophia in Early writings", [between(apoc)?.length, ids(apoc), apoc.find((c) => c.id === "early-writings")?.items.map((i) => i.id)], [apocBetween.length, ["ot", "between", "nt", "early-writings"], earlyIds]);
+check("New Testament apocrypha are Early writings, never Between", [view([]).find((c) => c.id === "early-writings")!.items.filter((i) => i.work === "nt-apocrypha").length, view([]).find((c) => c.id === "between")!.items.some((i) => i.work === "nt-apocrypha")], [itemsOf("apocrypha").filter((i) => i.work === "nt-apocrypha").length, false]);
 check("Apocrypha add-on: 1 Enoch is Between, Thomas is not", [between(apoc)?.includes("1 Enoch"), between(apoc)?.includes("Gospel of Thomas")], [true, false]);
 const all = view([]);
-check("Everything: Between is the full union, each book once", [between(all)?.length, new Set(between(all)).size], [21, 21]);
+check("Everything: Between is the full union, each book once", [between(all)?.length, new Set(between(all)).size], [fullBetween, fullBetween]);
 // (the Latter-day Saint shelves and the newer movements, once the catalog has them: data/raw/nrm/catalog-proposal.json)
 const present = (xs: string[]) => xs.filter((id) => chr.collections.some((c) => c.id === id));
 check("Everything: layers in order", layerGroups("christianity", all).map((g) => [g.layer, g.cols.map((c) => c.id)]), [
@@ -60,7 +71,7 @@ check("Protestant reading 1 Enoch: Between keeps it", between(holdsEnoch)?.inclu
 const holdsThomas = view(offOf("protestant"), { work: "thomas", book: "gth" });
 check("Protestant reading Thomas: Early writings only", [between(holdsThomas), ids(holdsThomas)], [undefined, ["ot", "nt", "early-writings"]]);
 check("reading Genesis (also on the Catholic shelf) adds nothing", ids(view(offOf("protestant"), { work: "bible", book: "gen" })), ["ot", "nt"]);
-check("Show all keeps every group", between(view(offOf("protestant"), null, true))?.length, 21);
+check("Show all keeps every group", between(view(offOf("protestant"), null, true))?.length, fullBetween);
 check("items keep their real ids", all.find((c) => c.id === "between")!.items.find((i) => i.name === "Tobit")!.id, "tob");
 check("no Testaments, no view", christianityShelves([{ id: "x", name: "x", items: [] }], [], null), null);
 

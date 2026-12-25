@@ -1038,6 +1038,8 @@ html.dark .lamp-glow { opacity: 0.06; }
 [data-trad="sikhism"] { --tc: var(--t-sky); --tc-soft: var(--t-sky-soft); --tc-on: var(--t-sky-on); } /* Si */
 [data-trad="jainism"] { --tc: var(--t-olive); --tc-soft: var(--t-olive-soft); --tc-on: var(--t-olive-on); } /* Ja */
 [data-trad="zoroastrianism"] { --tc: var(--t-magenta); --tc-soft: var(--t-magenta-soft); --tc-on: var(--t-magenta-on); } /* Zo */
+[data-trad="yezidi"] { --tc: var(--t-ochre); --tc-soft: var(--t-ochre-soft); --tc-on: var(--t-ochre-on); } /* Ye */
+[data-trad="mandaean"] { --tc: var(--t-green); --tc-soft: var(--t-green-soft); --tc-on: var(--t-green-on); } /* Ma */
 [data-trad="bahai"] { --tc: var(--t-slate); --tc-soft: var(--t-slate-soft); --tc-on: var(--t-slate-on); } /* Ba */
 [data-trad="taoism"] { --tc: var(--t-green); --tc-soft: var(--t-green-soft); --tc-on: var(--t-green-on); } /* Ta */
 [data-trad="confucianism"] { --tc: var(--t-ochre); --tc-soft: var(--t-ochre-soft); --tc-on: var(--t-ochre-on); } /* Co */

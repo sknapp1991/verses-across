@@ -121,6 +121,8 @@ export const TRADITIONS: Record<string, { tag: string; hue: Hue }> = {
   sikhism: { tag: "Si", hue: "sky" },
   jainism: { tag: "Ja", hue: "olive" },
   zoroastrianism: { tag: "Zo", hue: "magenta" },
+  yezidi: { tag: "Ye", hue: "ochre" },
+  mandaean: { tag: "Ma", hue: "green" },
   bahai: { tag: "Ba", hue: "slate" },
   taoism: { tag: "Ta", hue: "green" },
   confucianism: { tag: "Co", hue: "ochre" },
