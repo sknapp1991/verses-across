@@ -299,6 +299,60 @@
   }
  },
  {
+  "slug": "baptism",
+  "title": "Baptism: The Mikveh, the Jordan, the Font and the Washings of the World",
+  "spine": "Baptism",
+  "subtitle": "The Torah's purity washings and the mikveh, the convert's immersion and Qumran, John at the Jordan, water and Spirit in Acts and Paul, the Didache's living water, how the churches differ, the thief on the cross and baptism of desire, wudu and the dye of God in the Qur'an, and the washings of Mandaeans, Yezidis, Sikhs, Hindus, Buddhists, Shinto and Zoroastrians.",
+  "volume": 8,
+  "traditions": [
+   "Christianity",
+   "Judaism",
+   "Islam",
+   "Mandaean Faith",
+   "Sikhism",
+   "Hinduism",
+   "Buddhism",
+   "Shinto",
+   "Zoroastrianism",
+   "Yezidi Faith"
+  ],
+  "themes": [
+   "baptism",
+   "water",
+   "purification",
+   "the Spirit",
+   "salvation",
+   "initiation",
+   "new birth",
+   "ritual"
+  ],
+  "status": "published",
+  "date": "2026-12-24",
+  "description": "Mikveh and the Jordan, water and Spirit, infant or believer, the thief on the cross, wudu and the dye of God, Mandaean, Sikh and Hindu washings.",
+  "summary": "A person goes down into water and comes up again. The Torah washes away impurity and Ezekiel promises clean water and a new spirit; the rabbis immerse converts; John baptizes in the Jordan for repentance and points to a baptism of the Spirit. Acts has the Spirit come with the water, after it and before it, and the churches still differ on infants, immersion, and whether baptism saves, from the thief on the cross to baptism of desire. The Qur'an has no baptism but commands washing before prayer, and Mandaeans, Yezidis, Sikhs, Hindus, Buddhists, Shinto and Zoroastrians each have their own waters. The essay sets them side by side and takes no side.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations come from the translations on this site: the King James Version, Pickthall's Qur'an, Kulp's Mishnah, the William Davidson Talmud, Whiston's Josephus, the Ante-Nicene Fathers' Didache and Justin, Long's Epictetus, Dods's City of God, the Concordia Triglotta's Small Catechism, the Baltimore Catechism, the Westminster Confession, the Book of Mormon and Doctrine and Covenants, Mead's Mandaean Book of John, Sant Singh Khalsa's Guru Granth Sahib, Bühler's Laws of Manu, Bhikkhu Sujato's suttas, Chamberlain's Kojiki and Darmesteter's Vendidad. Short lines from Augustine's On Baptism (the Nicene and Post-Nicene Fathers translation) and from the Catechism of the Catholic Church are quoted from those works; the lines from Qatada and Ibn Abbas are the essay's own English from the Arabic of the commentaries of al-Tabari, al-Baghawi and al-Qurtubi. The Qumran Community Rule, Tertullian's On Baptism, Augustine's Retractations, the hadith on a convert's bath, and the Mandaean, Yezidi, Sikh, Hindu, Buddhist, Shinto and Zoroastrian rites are described and not quoted. Links drawn between traditions are the essay's reading, not claims that one borrowed from another.",
+  "modified": "2026-12-24",
+  "cover": {
+   "src": "/article-img/baptism/jordan-at-dawn.webp",
+   "alt": "A quiet river bend among reeds at dawn, mist on the water, a plain wooden staff standing at the water's edge and a small white dove flying low over the water.",
+   "caption": "A river bend among the reeds at dawn: the Jordan, where John baptized and Jesus came to be baptized."
+  },
+  "depths": {
+   "short": {
+    "words": 595,
+    "minutes": 3
+   },
+   "medium": {
+    "words": 2789,
+    "minutes": 14
+   },
+   "long": {
+    "words": 5184,
+    "minutes": 26
+   }
+  }
+ },
+ {
   "slug": "pop-shawshank",
   "title": "The Bible behind The Shawshank Redemption",
   "spine": "The Shawshank Redemption",
@@ -319,6 +373,7 @@
   "description": "The Shawshank Redemption's Bibles, one read, one quoted, one hollowed out, and its old pattern of bondage and deliverance, false piety and real hope.",
   "summary": "The word redemption is in the title, and the film is full of Bibles: one is read, one is quoted, one is hollowed out. Underneath its prison story is an old pattern of bondage and deliverance, false piety and real hope. The film is not presented as a religious parable, so the readings below are interpretation.",
   "aiNote": "The Verses Across team's own study, written and fact-checked with AI. Scripture is quoted from the King James Version on this site. Films and books belong to their owners; no clips or long quotes are used.",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/pop-shawshank/wall-with-sliver-of-sky.webp",
    "alt": "A towering stone wall with one small barred window showing a sliver of sky and a bird.",
@@ -355,7 +410,7 @@
   "description": "A doorway to African and diaspora traditions: Yoruba tales, other African peoples' ways, and Vodou, Lucumí and Candomblé described in their own terms.",
   "summary": "There is no single African religion, but many peoples with their own ways of understanding God, the spirits, the dead and the good life, and traditions remade by their descendants in the Americas. This doorway reads a small book of Yoruba tales, names other peoples of Africa, and describes Vodou, Lucumí and Candomblé in their own terms.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from one book on this site, M. I. Ogumefu's Yoruba Legends (1929), a short retelling for general readers. Everything about Ifá, Yoruba worship, other African peoples and the Diaspora traditions is described from general knowledge and not quoted, because no text for them is on this site.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-african-diaspora/grove-river.webp",
    "alt": "A green river winding through an old forest grove, golden morning light falling on the still water.",
@@ -402,7 +457,7 @@
   "description": "A doorway to ancient Egypt and the Near East: the Book of the Dead, Ptah-hotep, Enuma Elish, Gilgamesh, Hammurabi's laws and the Moabite Stone.",
   "summary": "For some three thousand years the peoples of Egypt, Mesopotamia and the lands around them honoured their gods, buried their dead, made laws and told of the world's beginning. This doorway reads the Book of the Dead, the Instruction of Ptah-hotep, Enuma Elish, Gilgamesh, Hammurabi's laws, the Moabite Stone and the Egyptian treaty with the Hittites.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from older public-domain translations on this site: P. Le Page Renouf completed by É. Naville (Book of the Dead), Battiscombe Gunn (Egyptian instructions), E. A. Wallis Budge (Enuma Elish), R. Campbell Thompson (Gilgamesh), C. H. W. Johns (Hammurabi), Christian D. Ginsburg (Moabite Stone) and C. W. Goodwin (treaty). Brackets and dots inside quotations are the translators'. Temple rites, funerary practice, history, Ugaritic and Hittite religion and modern revivals are described and not quoted.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-egypt-near-east/two-river-lands.webp",
    "alt": "Papyrus reeds and a reed boat on the Nile at sunrise, a sandstone temple on the far bank.",
@@ -447,7 +502,7 @@
   "description": "A doorway to the Bahá'í Faith: the Báb and Bahá'u'lláh, one God and one human family, The Hidden Words, the Kitáb-i-Aqdas, prayer and fasting.",
   "summary": "The Bahá'í Faith began in nineteenth-century Iran with the Báb and Bahá'u'lláh. It teaches that there is one God, that the great religions come from that God through a series of messengers, and that humanity is one family. This doorway draws on The Hidden Words and the Kitáb-i-Aqdas and describes prayer, fasting, community life without clergy and the books.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from the official Bahá'í translations on this site: The Hidden Words, translated by Shoghi Effendi, and the authorized translation of the Kitáb-i-Aqdas published by the Bahá'í World Centre. Copyright © Bahá'í International Community, quoted under the Bahá'í Reference Library terms for non-commercial use (bahai.org/legal). The history, the teachings of 'Abdu'l-Bahá and Shoghi Effendi, and community practice are described and not quoted.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-bahai/temple-garden.webp",
    "alt": "A white domed house of worship in a formal garden, paths leading to it through cypresses and flowers.",
@@ -492,7 +547,7 @@
   "description": "A doorway to Buddhism from its own texts: suffering and its end, conduct, meditation and wisdom, the three refuges, and where to start reading.",
   "summary": "Buddhism follows the teaching of an awakened one about why beings suffer and how suffering can end. Its path joins conduct, meditation and wisdom, and its followers take refuge in the Buddha, the teaching and the community. This page describes it from its own texts and says where to start reading.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture is quoted from the translations on this site: Bhikkhu Sujato's translations of the Pali discourses and Dhammapada, Kern's Lotus Sutra and Gemmell's Diamond Sutra. The life of the Buddha beyond the quoted lines, Zen, Pure Land, Vajrayana, festivals and monastic life are described and not quoted.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-buddhism/bodhi-seat.webp",
    "alt": "A sacred fig, the pipal, with heart-shaped leaves beside a misty river at first light, a cushion of dry grass at its foot.",
@@ -537,7 +592,7 @@
   "description": "A doorway to Christianity from the New Testament and early writers: Jesus as the Christ, Father, Son and Holy Spirit, bread and wine, and where to start.",
   "summary": "Christianity follows Jesus of Nazareth, confessed as the Christ. Its people believe in one God, Father, Son and Holy Spirit, gather to read scripture and share bread and wine, and are found in many families of churches. This page describes the faith from the New Testament and early writers and says where to start reading.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Bible quotations are from the King James Version; other quotations are from the public-domain translations on this site (the Ante-Nicene Fathers' Didache, Pusey's Augustine, Justin's First Apology, Benham's Imitation of Christ, the Apostles' Creed as printed in the Baltimore Catechism, and McHugh and Callan's 1923 translation of the Catechism of the Council of Trent). The church families, the history, the festivals, the Ignatius letters and doctrine not tied to a quoted text are described and not quoted.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-christianity/galilee-morning.webp",
    "alt": "Sunrise over a lake ringed by hills, an empty fishing boat and nets on the shore below.",
@@ -582,7 +637,7 @@
   "description": "A doorway to Confucianism: Confucius and the sages, humaneness and ritual, Mencius on human nature, the Four Books and Five Classics, and customs today.",
   "summary": "Confucianism looks back to Confucius and to the sages he said he was passing on. Its classics teach that a good society grows from cultivated people: children who revere their parents, rulers who lead by example, and students who never stop learning. This doorway covers humaneness and ritual, Mencius on human nature, the Four Books and Five Classics, and how the customs are kept today.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from James Legge's public-domain translations on this site (Analects, Great Learning, Doctrine of the Mean, Classic of Filial Piety, Book of Documents, Book of Poetry and I Ching). Mencius is quoted from this site's AI translation from the Chinese (Claude, Anthropic), and labelled where quoted. The history, Zhu Xi, Wang Yangming, Xunzi and present-day practice are described and not quoted.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-confucianism/apricot-altar.webp",
    "alt": "Apricot blossom over a stone terrace with a zither and empty study mats beside an old Chinese hall.",
@@ -678,7 +733,7 @@
   "description": "A doorway to Greek and Roman religion through Homer, Hesiod, the Homeric Hymns, Plato, the Stoics and Virgil: the gods, offerings and festivals.",
   "summary": "The Greeks and Romans honoured many gods with offerings, festivals and stories, without a founder, creed or single holy book. This doorway draws on Homer, Hesiod, the Homeric Hymns, Plato, the Stoics and Virgil to describe what they believed and how they worshipped, at home and in public, and where the philosophers took the questions.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from public-domain translations by human translators on this site: Samuel Butler (Iliad and Odyssey), Hugh G. Evelyn-White (Hesiod and the Homeric Hymns), Benjamin Jowett (Plato), Nayán Louise Redfield (Golden Verses), Thomas Wentworth Higginson (Enchiridion), George Long (Epictetus and Marcus Aurelius) and John Dryden (Aeneid). Temple practice, festivals, oracles, Roman rites, later scholarship and modern revivals are described and not quoted.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-greek-roman/temple-over-sea.webp",
    "alt": "A marble temple on a rocky headland above a deep blue sea, olive trees in golden light.",
@@ -723,7 +778,7 @@
   "description": "A doorway to Hinduism from its texts, the Vedas and Upanishads to the Gita and Puranas: action, devotion, knowledge and meditation, and where to start.",
   "summary": "Hinduism is a family of traditions with no single founder or scripture. Its texts run from the Vedas and Upanishads to the epics, the Gita and the Puranas, and its followers seek God by action, devotion, knowledge and meditation. This page describes it from those texts and says where to start reading.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture is quoted from the public-domain translations on this site (Griffith's Rig Veda, Müller's Upanishads, Besant's Bhagavad Gita, Bühler's Laws of Manu, Ganguli's Mahabharata, Wilson's Vishnu Purana, and Woods's and Vivekananda's Yoga Sutras). The Vedanta schools, the branches, worship, festivals and most of the story of the epics are described and not quoted.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-hinduism/temple-dawn.webp",
    "alt": "A carved stone temple tower mirrored in a stepped tank at sunrise, strings of marigolds along the walls.",
@@ -768,7 +823,7 @@
   "description": "A doorway to Indigenous traditions through the Popol Vuh and older Diné, Sioux and Yuwaalaraay collections, who recorded them, and what is left alone.",
   "summary": "There is no single Indigenous religion, but a great many distinct peoples with their own languages, lands and sacred ways. This doorway reads the Popol Vuh and older collections of Diné, Sioux and Yuwaalaraay stories, says who recorded them, and leaves restricted ceremonies alone.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from texts on this site: an AI translation (Claude, Anthropic) of the Popol Vuh from Francisco Ximénez's Spanish, Washington Matthews's Navaho Legends (1897), Marie L. McLaughlin's Myths and Legends of the Sioux (1916) and K. Langloh Parker's Australian Legendary Tales (1896). Other peoples, present-day practice and history are described and not quoted.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-indigenous/highland-milpa.webp",
    "alt": "A field of tall maize above a calm lake and misty volcanic mountains at dawn.",
@@ -813,7 +868,7 @@
   "description": "A doorway to Islam from its own books: the one God, the Qur'an, the Prophet Muhammad's example, the five pillars, and where to start reading.",
   "summary": "Islam means surrender to the one God. Muslims hold the Qur'an to be God's word, follow the example of the Prophet Muhammad and live by five pillars: testimony, prayer, alms, fasting and pilgrimage. This page describes Islam from its own books and says where to start reading.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations come from the translations on this site: Pickthall's Qur'an, Redhouse's Masnavi and, for hadith, the site's own AI translation from the Arabic (marked where quoted; compare with a scholarly translation). Commentary, Islamic law, Shia hadith collections, Sufi practice and the branches of Islam are described and not quoted.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-islam/courtyard-dawn.webp",
    "alt": "An empty mosque courtyard at dawn, arches, dome and minaret reflected in a still pool.",
@@ -858,7 +913,7 @@
   "description": "A doorway to Jainism from the old scriptures: the Jinas and Mahavira, souls and karma, not harming, restraint and austerity, and where to start reading.",
   "summary": "Jainism follows the Jinas, conquerors of the passions, the last of them in our age being Mahavira. It teaches that countless souls want to live, that karma binds them and that not harming, restraint and austerity set them free. This page describes it mostly from the old scriptures and says where to start reading.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture is quoted from Hermann Jacobi's public-domain translations of four Shvetambara sutras on this site. The Tattvartha Sutra, Digambara scriptures, many-sidedness, worship, festivals and daily practice are described and not quoted.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-jainism/marble-temple.webp",
    "alt": "A carved white marble temple with many spires on a green hill at sunrise.",
@@ -903,7 +958,7 @@
   "description": "A doorway to Judaism from the Tanakh, Mishnah and Talmud: one God, the covenant and commandments, the Sabbath, feasts and fasts, and where to start.",
   "summary": "Judaism is a people, a teaching and a way of life. It confesses one God, keeps a covenant through the commandments, rests each seventh day and marks the year with feasts and fasts. This page describes it from its own books, the Tanakh, the Mishnah and the Talmud, and says where to start reading.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations come from the translations on this site: the JPS 1917 Tanakh, Charles Taylor's Pirkei Avot, Joshua Kulp's Mishnah, the William Davidson Talmud and Eliyahu Touger's Mishneh Torah (the last three are modern open-licensed translations). The Zohar, Maimonides' thirteen principles, the branches of Judaism, the festival customs and the history after the Bible are described and not quoted.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-judaism/jerusalem-hills.webp",
    "alt": "Old limestone walls on terraced hills with olive trees, glowing at sunset.",
@@ -948,7 +1003,7 @@
   "description": "A doorway to philosophy and secular thought: Plato, Aristotle, the Stoics, Spinoza, Kant, Hume, Mill, Nietzsche and Russell, humanism and atheism.",
   "summary": "Philosophy asks by argument and reflection what is real, what can be known and how to live. This doorway reads Plato, Aristotle, the Stoics and Epicureans, Montaigne, Descartes, Pascal, Spinoza, Kant, Hume, Paine, Mill, Nietzsche and Russell, and describes humanism, agnosticism and atheism without ranking them against religions.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from public-domain translations and editions on this site, including Benjamin Jowett (Plato), D. P. Chase and W. D. Ross (Aristotle), Thomas Wentworth Higginson (Enchiridion), George Long (Marcus Aurelius), Roger L'Estrange (Seneca), W. E. Leonard (Lucretius), Charles Cotton (Montaigne), John Veitch (Descartes), W. F. Trotter (Pascal), R. H. M. Elwes (Spinoza), Thomas K. Abbott (Kant) and Thomas Common (Nietzsche), with Hume, Paine, Hobbes, Locke, Rousseau (G. D. H. Cole), Mill, Emerson and Russell. Agnosticism, atheism, humanism and the history around these writers are described and not quoted.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-philosophy-secular/lamp-and-stars.webp",
    "alt": "An empty desk with a lamp and a closed book before a window open on a starry sky.",
@@ -995,7 +1050,7 @@
   "description": "A doorway to pre-Christian Europe through the Norse Eddas, the Welsh Mabinogion and the Finnish Kalevala, kept apart from what was later made of them.",
   "summary": "Europe's pre-Christian peoples had many religions and mostly did not write them down. This doorway reads three bodies of literature written or collected after the change of faith, the Norse Eddas, the Welsh Mabinogion and the Finnish Kalevala, and keeps what the texts say apart from what scholars and modern revivals make of them.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from public-domain translations on this site: Henry Adams Bellows (Poetic Edda), Rasmus B. Anderson (Prose Edda), Lady Charlotte Guest (Mabinogion) and W. F. Kirby (Kalevala). Archaeology, Roman accounts, Celtic, Slavic and Baltic deities, worship practice and modern revivals are described and not quoted, because no text for them is on this site.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-european/world-ash.webp",
    "alt": "An immense ash tree filling a twilight sky, its roots reaching down to a dark well.",
@@ -1040,7 +1095,7 @@
   "description": "A doorway to psychology and meaning: what William James, Freud, Jung and Le Bon said of prayer, dreams, conversion and crowds, and how they are seen now.",
   "summary": "Around 1900, psychologists and writers began asking what goes on in people when they pray, dream, convert or act in a crowd. This doorway reads William James, Sigmund Freud, C. G. Jung and Gustave Le Bon, describes what each argued, and notes how later psychology regards them.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from the books on this site: William James's The Varieties of Religious Experience, Sigmund Freud's A General Introduction to Psychoanalysis (translation of 1920, preface by G. Stanley Hall), C. G. Jung's Psychology of the Unconscious (translated by Beatrice M. Hinkle) and Gustave Le Bon's The Crowd (English translation of 1896). Later psychology, Freud's other books and the authors' lives are described and not quoted.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-psychology/still-water-depths.webp",
    "alt": "A still lake at twilight mirroring the mountains, its clear shallows falling away into depth.",
@@ -1085,7 +1140,7 @@
   "description": "A doorway to Shinto: the kami, the Kojiki and Nihongi, the sun goddess drawn from her cave, purification and offerings at shrines, and its history.",
   "summary": "Shinto is the tradition of the kami that grew up in Japan, with no single founder and no one scripture. The Kojiki and Nihongi tell how the islands were born and how the sun goddess was drawn out of her cave, and those stories echo in purification, offerings and festivals at shrines. This doorway introduces the kami, the two chronicles, shrine practice and the tradition's history.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from Basil Hall Chamberlain's Kojiki and W. G. Aston's Nihongi, both public-domain translations by human translators on this site. Shrine customs, festivals, the Ise and Izumo shrines, later scholars and the history are described and not quoted.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-shinto/torii-forest.webp",
    "alt": "A vermilion gate opening onto a stone path through giant misty cedars.",
@@ -1130,7 +1185,7 @@
   "description": "A doorway to Sikhism: Guru Nanak and the Gurus, the Guru Granth Sahib, one God, honest work, sharing and service, the shared meal, and where to start.",
   "summary": "Sikhism is the way of the disciple, taught by Guru Nanak and nine Gurus after him and carried today by the Guru Granth Sahib. It confesses one God, honors honest work, sharing and service, and seats everyone at the same meal. This page describes it from its scripture and history and says where to start reading.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Scripture is quoted from Dr. Sant Singh Khalsa's English translation of the Guru Granth Sahib, freely distributed by its translator (no formal licence) and used here with credit. The history of the Gurus, the Khalsa discipline, worship, festivals and Sikh communities are described and not quoted.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-sikhism/golden-temple.webp",
    "alt": "A gilded domed shrine on white marble in the middle of a pool at dawn, reached by a long causeway.",
@@ -1175,7 +1230,7 @@
   "description": "A doorway to Taoism from the Tao Te Ching, Zhuangzi and Liezi: the Way, softness and not forcing, and the living religion of priests and temples.",
   "summary": "Taoism takes its name from the Tao, the Way. Its early books praise softness, simplicity and acting without forcing, and it is also a living religion with priests, temples and practices of body and spirit. This page describes it mostly from the Tao Te Ching, Zhuangzi and Liezi and says where to start reading.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from the public-domain translations on this site: James Legge's Tao Te Ching, Herbert Giles's Zhuangzi and Lionel Giles's selections from the Liezi. The one line from the Huainanzi is from an AI translation made for this site, and is labelled so. The Taoist canon, the religion's history, deities, rites, practices and branches are described and not quoted.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-taoism/mountain-way.webp",
    "alt": "A narrow path winding into misty mountains with pines, a waterfall and a distant pavilion.",
@@ -1220,7 +1275,7 @@
   "description": "A doorway to yoga through the Upanishads, the Bhagavad Gita, Patanjali's Yoga Sutras and the Hatha Yoga Pradipika, with a note on modern postural yoga.",
   "summary": "Yoga is a family of practices and philosophies rooted in the religious traditions of India. This doorway follows it through the Upanishads, the Bhagavad Gita, Patanjali's Yoga Sutras and the Hatha Yoga Pradipika, with a short note on modern postural yoga.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from public-domain translations on this site: F. Max Müller (Upanishads), Annie Besant (Bhagavad Gita), Charles Johnston, Swami Vivekananda and James Haughton Woods (Yoga Sutras) and Pancham Sinh (Hatha Yoga Pradipika). The history, Samkhya and Vedanta readings, Buddhist and Jain yoga and modern postural yoga are described and not quoted. This is not a practice manual.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-yoga/hermitage-dawn.webp",
    "alt": "A grass-covered stone seat under a tree beside a mountain river at sunrise.",
@@ -1265,7 +1320,7 @@
   "description": "A doorway to Zoroastrianism: Zarathustra and Ahura Mazda, the Gathas and the Avesta, good thought, word and deed, and the communities today.",
   "summary": "Zoroastrianism looks to the prophet Zarathustra and worships Ahura Mazda, the Wise Lord. Its oldest hymns ask each person to choose between a better and a worse spirit, and its confession praises the good thought, word and deed. This doorway covers the Gathas, the Avesta and later Persian books, worship and daily life, and the communities that keep the faith today.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from older public-domain or openly licensed translations on this site: L. H. Mills (Gathas and Yasna), James Darmesteter (Vendidad and Yashts) and E. W. West (Bundahishn and Selections of Zadspram). Words in parentheses inside quotations are the translator's. Daily practice, festivals, history and present-day differences are described and not quoted.",
-  "modified": "2026-12-23",
+  "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-zoroastrianism/dawn-over-iran.webp",
    "alt": "Sunrise over snowy mountains, cypress trees and a clear stream on a high plateau.",
@@ -2086,59 +2141,6 @@
    "long": {
     "words": 2877,
     "minutes": 14
-   }
-  }
- },
- {
-  "slug": "baptism",
-  "title": "Baptism: The Mikveh, the Jordan, the Font and the Washings of the World",
-  "spine": "Baptism",
-  "subtitle": "The Torah's purity washings and the mikveh, the convert's immersion and Qumran, John at the Jordan, water and Spirit in Acts and Paul, the Didache's living water, how the churches differ, the thief on the cross and baptism of desire, wudu and the dye of God in the Qur'an, and the washings of Mandaeans, Yezidis, Sikhs, Hindus, Buddhists, Shinto and Zoroastrians.",
-  "volume": 8,
-  "traditions": [
-   "Christianity",
-   "Judaism",
-   "Islam",
-   "Mandaean Faith",
-   "Sikhism",
-   "Hinduism",
-   "Buddhism",
-   "Shinto",
-   "Zoroastrianism",
-   "Yezidi Faith"
-  ],
-  "themes": [
-   "baptism",
-   "water",
-   "purification",
-   "the Spirit",
-   "salvation",
-   "initiation",
-   "new birth",
-   "ritual"
-  ],
-  "status": "review",
-  "date": "",
-  "description": "Mikveh and the Jordan, water and Spirit, infant or believer, the thief on the cross, wudu and the dye of God, Mandaean, Sikh and Hindu washings.",
-  "summary": "A person goes down into water and comes up again. The Torah washes away impurity and Ezekiel promises clean water and a new spirit; the rabbis immerse converts; John baptizes in the Jordan for repentance and points to a baptism of the Spirit. Acts has the Spirit come with the water, after it and before it, and the churches still differ on infants, immersion, and whether baptism saves, from the thief on the cross to baptism of desire. The Qur'an has no baptism but commands washing before prayer, and Mandaeans, Yezidis, Sikhs, Hindus, Buddhists, Shinto and Zoroastrians each have their own waters. The essay sets them side by side and takes no side.",
-  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations come from the translations on this site: the King James Version, Pickthall's Qur'an, Kulp's Mishnah, the William Davidson Talmud, Whiston's Josephus, the Ante-Nicene Fathers' Didache and Justin, Long's Epictetus, Dods's City of God, the Concordia Triglotta's Small Catechism, the Baltimore Catechism, the Westminster Confession, the Book of Mormon and Doctrine and Covenants, Mead's Mandaean Book of John, Sant Singh Khalsa's Guru Granth Sahib, Bühler's Laws of Manu, Bhikkhu Sujato's suttas, Chamberlain's Kojiki and Darmesteter's Vendidad. Short lines from Augustine's On Baptism (the Nicene and Post-Nicene Fathers translation) and from the Catechism of the Catholic Church are quoted from those works; the lines from Qatada and Ibn Abbas are the essay's own English from the Arabic of the commentaries of al-Tabari, al-Baghawi and al-Qurtubi. The Qumran Community Rule, Tertullian's On Baptism, Augustine's Retractations, the hadith on a convert's bath, and the Mandaean, Yezidi, Sikh, Hindu, Buddhist, Shinto and Zoroastrian rites are described and not quoted. Links drawn between traditions are the essay's reading, not claims that one borrowed from another.",
-  "cover": {
-   "src": "/article-img/baptism/jordan-at-dawn.webp",
-   "alt": "A quiet river bend among reeds at dawn, mist on the water, a plain wooden staff standing at the water's edge and a small white dove flying low over the water.",
-   "caption": "A river bend among the reeds at dawn: the Jordan, where John baptized and Jesus came to be baptized."
-  },
-  "depths": {
-   "short": {
-    "words": 595,
-    "minutes": 3
-   },
-   "medium": {
-    "words": 2789,
-    "minutes": 14
-   },
-   "long": {
-    "words": 5184,
-    "minutes": 26
    }
   }
  },
