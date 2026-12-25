@@ -68,7 +68,9 @@ def main():
                         v = str(x.get("v", "")); t = x.get("t", "") or ""
                         seen[v] += 1
                         n = num(v)
-                        if not t.strip() and n is not None:
+                        if not t.strip() and x.get("cont"):
+                            add(**loc, verse=v, kind="ok:joined-marker", detail="cont " + str(x["cont"]))
+                        elif not t.strip() and n is not None:
                             empties[(work, book, ch, ver)].append(n)
                         elif not t.strip():
                             add(**loc, verse=v, kind="empty-verse", detail="unnumbered")

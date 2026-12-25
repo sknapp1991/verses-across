@@ -1231,7 +1231,7 @@
       "language": "en", "kind": "ai", "dir": "ltr", "year": 2026,
       "translator": "AI translation (Claude, Anthropic) from the Arabic",
       "license": "Verses Across (free to read and share with credit)",
-      "licenseNote": "Book 1 only of each collection (its first 50 hadith where book 1 is longer); not a scholarly translation.",
+      "licenseNote": "Book 1 only of each collection (its first 50 hadith where book 1 is longer); not a scholarly translation. The chain of narrators (isnad) is shortened to the Companion or narrator who reports the saying, as many English editions do; the full chain is in the Arabic.",
       "attribution": "AI translation made for Verses Across from the public-domain Arabic (hadith-api, The Unlicense). Machine translation, not a scholarly translation: compare with the Arabic and with a scholarly translation.",
       "sourceUrl": "https://github.com/fawazahmed0/hadith-api",
       "licensed": false, "versification": "hadith"

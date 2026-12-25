@@ -243,6 +243,7 @@ function cleanBlock(b: string) {
     .replace(/\{\d{1,3}\}/g, "")
     .replace(/\s*\[(Pg|Page|p\.)\s*[\divxlcIVXLC]+\]\s*/g, " ") // page markers: [Pg 12], [Pg xix]
     .replace(/_(?=\S)([^_\n]{1,200}?)_/g, "$1") // _italics_ (Gutenberg's plain-text italics)
+    .replace(/<\/?(?:i|b|em|strong)>/gi, "") // a few Gutenberg texts keep HTML italics in the plain text
     .replace(/(^|\s)=(?=\S)([^=\n]+?)=(?=[\s.,;:!?]|$)/gm, "$1$2"); // =bold=
 }
 

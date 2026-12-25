@@ -1,5 +1,5 @@
 {
-  "$comment": "Maps pes-opv verse slots (as published by the source) onto the canonical \"eng\" grid used by kjv. Proposed by scripts/suggest-versification.ts (--gap-prior=0.05), then reviewed by hand (Genesis 15:19–21 set by hand; Gen 21:29, Job 35:1, 40:1 and John 5:4 are not in the source). Value \"book c:v\" or \"book c:v-w\" (one source verse covering several canonical verses).",
+  "$comment": "Maps pes-opv verse slots (as published by the source) onto the canonical \"eng\" grid used by kjv. Proposed by scripts/suggest-versification.ts (--gap-prior=0.05), then reviewed by hand (Genesis 15:19–21 set by hand; Gen 21:29, Job 35:1, 40:1 and John 5:4 are not in the source). Value \"book c:v\" or \"book c:v-w\" (one source verse covering several canonical verses). 1 Kings 10:9-17: the source splits KJV 10:9 in two and joins 10:16-17 (Dec 25 text audit).",
   "reference": "kjv",
   "map": {
     "gen 21:29": "gen 21:30",
@@ -159,6 +159,15 @@
     "rev 15:8": "rev 15:8",
     "rev 15:9": "rev 15:8",
     "gen 15:19": "gen 15:19-20",
-    "gen 15:20": "gen 15:21"
+    "gen 15:20": "gen 15:21",
+    "1ki 10:9": "1ki 10:9",
+    "1ki 10:10": "1ki 10:9",
+    "1ki 10:11": "1ki 10:10",
+    "1ki 10:12": "1ki 10:11",
+    "1ki 10:13": "1ki 10:12",
+    "1ki 10:14": "1ki 10:13",
+    "1ki 10:15": "1ki 10:14",
+    "1ki 10:16": "1ki 10:15",
+    "1ki 10:17": "1ki 10:16-17"
   }
 }

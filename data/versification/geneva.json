@@ -1,5 +1,5 @@
 {
-  "$comment": "Maps geneva verse slots (as published by the source) onto the canonical \"eng\" grid used by kjv. Proposed by scripts/suggest-versification.ts, then reviewed by hand. Value \"book c:v\" or \"book c:v-w\" (one source verse covering several canonical verses). Hand fixes: 1 Sam 20:43 joins KJV 20:42; 2 Sam 1:26 and Ps 72:19 cover the next KJV verse; 2 Cor 13:13 = KJV 13:14.",
+  "$comment": "Maps geneva verse slots (as published by the source) onto the canonical \"eng\" grid used by kjv. Proposed by scripts/suggest-versification.ts, then reviewed by hand. Value \"book c:v\" or \"book c:v-w\" (one source verse covering several canonical verses). Hand fixes: 1 Sam 20:43 joins KJV 20:42; 2 Sam 1:26 and Ps 72:19 cover the next KJV verse; 2 Cor 13:13 = KJV 13:14. Heb 13:5-8: the source splits KJV 13:5 in two and joins 13:7-8 (Dec 25 text audit).",
   "reference": "kjv",
   "map": {
     "num 13:1": "num 12:16",
@@ -342,6 +342,10 @@
     "2jn 1:12": "2jn 1:13",
     "rev 12:18": "rev 13:1",
     "2sa 1:26": "2sa 1:26-27",
-    "psa 72:19": "psa 72:19-20"
+    "psa 72:19": "psa 72:19-20",
+    "heb 13:5": "heb 13:5",
+    "heb 13:6": "heb 13:5",
+    "heb 13:7": "heb 13:6",
+    "heb 13:8": "heb 13:7-8"
   }
 }
