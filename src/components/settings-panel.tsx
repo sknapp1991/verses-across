@@ -190,7 +190,7 @@ function SectionBody({ id, simple }: { id: SettingsSection; simple: boolean }) {
         </Row>
         <ColoursControl />
         <TypographyControls />
-        {/* letter and word spacing (Dec 22, rec. 10): here only, not in the Aa sheet, to keep that short on phones */}
+        {/* Easier reading, letter and word spacing (Dec 22, rec. 10; the switch Dec 24): here only, not in the Aa sheet, to keep that short on phones */}
         <TextSpacingControls />
         <RedLetterToggle />
         <ChapterSwipeControl />

@@ -22,7 +22,7 @@ import {
   useMediaQuery,
   useSettings,
   useViewMode,
-  WIDE_QUERY, READER_FONTS, readerInk } from "@/lib/settings";
+  WIDE_QUERY, readerInk } from "@/lib/settings";
 import { ChevronDown, ChevronLeft, ChevronRight, GripIcon, LanguagesIcon, PauseIcon, PlayIcon } from "./icons";
 import { useColumnDrag } from "./use-column-drag";
 import { openSearch } from "./search-store";
@@ -712,11 +712,10 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
     "--colmin": colMin,
     "--stackw": `${settings.stackWidth ?? 48}rem`,
     "--reader-align": settings.textAlign,
-    "--reader-font": READER_FONTS[settings.readerFont],
     "--reader-leading": settings.lineSpacing,
-    // (letter and word spacing, Dec 22: text-spacing.ts; off unless turned up)
-    ...(settings.letterSpacing ? { "--reader-tracking": `${settings.letterSpacing}em` } : {}),
-    ...(settings.wordSpacing ? { "--reader-wordsp": `${settings.wordSpacing}em` } : {}),
+    // (the typeface and letter and word spacing are set on <html>, before the first paint: text-spacing.ts readingVars,
+    // theme-script.ts and app-shell.tsx; Dec 24. Not here: this render starts from the server's defaults, so the text
+    // that comes with the page would show in the default face for a moment.)
     // (× --simple-room: a little more room in Simple mode, set by globals.css from html[data-mode] before the first paint)
     "--verse-pad": `calc(${(0.625 * settings.paraSpacing).toFixed(3)}rem * var(--simple-room, 1))`,
     "--verse-pad-s": `calc(${(0.75 * settings.paraSpacing).toFixed(3)}rem * var(--simple-room, 1))`,

@@ -6,7 +6,8 @@ import { usePathname } from "next/navigation";
 import { SITE_NAME, SITE_SIDE } from "@/lib/site";
 import { BackupNudge } from "./backup-nudge";
 import { StreakWatcher } from "./streak-watcher";
-import { themeIsDark, updateSettings, useMediaQuery, usePaletteSync, useSettings, WIDE_QUERY } from "@/lib/settings";
+import { getSettings, themeIsDark, updateSettings, useMediaQuery, usePaletteSync, useSettings, WIDE_QUERY } from "@/lib/settings";
+import { READING_VARS, readingVars } from "@/lib/text-spacing";
 import { Modal } from "./modal";
 import { Sidebar } from "./sidebar";
 import { TopBar } from "./top-bar";
@@ -95,13 +96,25 @@ function usePreloadPanels() {
  * look and its dark state (theme-color.ts), and the app's Zoom (--zoom).
  */
 function useThemeSync() {
-  const { theme, appZoom, uiPalette, customTokens } = useSettings();
+  const { theme, appZoom, uiPalette, customTokens, readerFont, letterSpacing, wordSpacing } = useSettings();
   usePaletteSync(); // the colour palette, html[data-palette] (settings.ts)
   useEffect(() => {
     const root = document.documentElement;
     if (appZoom === 100) root.style.removeProperty("--zoom");
     else root.style.setProperty("--zoom", String(appZoom / 100));
   }, [appZoom]);
+  // The reading typeface and spacing on <html> (text-spacing.ts readingVars; the pre-paint script set them first). Read
+  // from the store itself, not this render: the hydrating render has the server's defaults, which would undo the first
+  // paint's values for a moment.
+  useEffect(() => {
+    const root = document.documentElement;
+    const vars = readingVars(getSettings());
+    for (const k of READING_VARS) {
+      const v = vars[k];
+      if (v) root.style.setProperty(k, v);
+      else root.style.removeProperty(k);
+    }
+  }, [readerFont, letterSpacing, wordSpacing]);
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const apply = () => {

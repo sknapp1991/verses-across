@@ -31,7 +31,7 @@ import {
   ZOOM_MIN,
 } from "@/lib/settings";
 import type { Version } from "@/lib/schema";
-import { LETTER_SPACINGS, SPACING_NAMES, WORD_SPACINGS } from "@/lib/text-spacing";
+import { easierReadingPatch, isEasierReading, LETTER_SPACINGS, SPACING_NAMES, spacingRowsShown, WORD_SPACINGS } from "@/lib/text-spacing";
 import { CheckIcon, CloseIcon, ColumnsIcon, GripIcon, MoonIcon, PaletteIcon, PencilIcon, RowsIcon, SunIcon, WidthIcon } from "./icons";
 import { useReaderState } from "./use-reader-state";
 import { SpeedReadRow } from "./speed-read-row";
@@ -1040,16 +1040,30 @@ export function TypographyControls() {
 /**
  * Letter and word spacing (Dec 22, docs/psychology-for-people-and-ai.md rec. 10; text-spacing.ts): four steps each, off by
  * default, up to WCAG 1.4.12's values and a little past. In Settings > Reading (both modes); synced.
+ * Dec 24 (reading access): an "Easier reading" switch first (the Readable font with a little more space, one tap);
+ * Simple shows only the switch, Advanced the switch and the fine rows (text-spacing.ts spacingRowsShown).
  */
 export function TextSpacingControls() {
-  const { letterSpacing, wordSpacing } = useSettings();
+  const { letterSpacing, wordSpacing, readerFont } = useSettings();
+  const { simple } = useMode();
+  const state = { readerFont, letterSpacing, wordSpacing };
   const steps = (list: readonly number[]) => list.map((id, i) => ({ id, label: SPACING_NAMES[i] }));
   return (
     <>
-      <Choices label="Letter spacing" items={steps(LETTER_SPACINGS)} value={letterSpacing} onPick={(id) => updateSettings({ letterSpacing: id })} />
-      <Choices label="Word spacing" items={steps(WORD_SPACINGS)} value={wordSpacing} onPick={(id) => updateSettings({ wordSpacing: id })} />
-      {(letterSpacing > 0 || wordSpacing > 0) && (
-        <p className="-mt-1 text-xs text-muted">Letter spacing is only for scripts whose letters stand apart (Latin, Greek, Cyrillic, Hebrew and others); Arabic, Hindi, Punjabi and other joined scripts get word spacing only.</p>
+      <Switch
+        checked={isEasierReading(state)}
+        onChange={(on) => updateSettings(easierReadingPatch(on))}
+        label="Easier reading"
+        hint="A font with letters that are easy to tell apart (Atkinson Hyperlegible), with a little more space between letters and words."
+      />
+      {spacingRowsShown(simple, state) && (
+        <>
+          <Choices label="Letter spacing" items={steps(LETTER_SPACINGS)} value={letterSpacing} onPick={(id) => updateSettings({ letterSpacing: id })} />
+          <Choices label="Word spacing" items={steps(WORD_SPACINGS)} value={wordSpacing} onPick={(id) => updateSettings({ wordSpacing: id })} />
+          {(letterSpacing > 0 || wordSpacing > 0) && (
+            <p className="-mt-1 text-xs text-muted">Letter spacing is only for scripts whose letters stand apart (Latin, Greek, Cyrillic, Ge&rsquo;ez, Chinese); Hebrew keeps its vowel points close, and Arabic, Hindi, Punjabi and other joined scripts get word spacing only.</p>
+          )}
+        </>
       )}
     </>
   );

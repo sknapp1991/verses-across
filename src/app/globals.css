@@ -1348,7 +1348,7 @@ dialog.sheet[open] {
   /* Word spacing (Dec 22, text-spacing.ts): 0 unless the reader turns it up; safe in every script */
   word-spacing: var(--reader-wordsp, 0);
 }
-/* Letter spacing only where letters stand apart (Latin, Greek, Cyrillic, Hebrew, Ge'ez, Han): an allowlist by script, so
+/* Letter spacing only where letters stand apart (Latin, Greek, Cyrillic, Ge'ez, Han; Hebrew left out for its vowel marks, Dec 24): an allowlist by script, so
    joined and Indic scripts (Arabic, Persian, Urdu, Devanagari, Bengali, Gurmukhi, and any added later) never get it, as
    it pulls their letters apart. Pali and Sanskrit are left out too (they may be in Devanagari). */
 .reader-text:lang(en),
@@ -1363,7 +1363,6 @@ dialog.sheet[open] {
 .reader-text:lang(el),
 .reader-text:lang(ru),
 .reader-text:lang(uk),
-.reader-text:lang(he),
 .reader-text:lang(gez),
 .reader-text:lang(zh) {
   letter-spacing: var(--reader-tracking, 0);
@@ -2688,3 +2687,31 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .ip-facts-quiet a.ip-fact:focus-visible { box-shadow: inset 0 0 0 1px var(--faint), 0 0 0 2px var(--accent); }
 .ip-facts-quiet a.ip-fact:hover .ip-fact-go, .ip-facts-quiet a.ip-fact:focus-visible .ip-fact-go { transform: none; }
 /* ===== end Info pages facelift ===== */
+
+/* Reading access (Dec 24): two fixes to the letter-spacing allowlist above (.reader-text:lang(...)).
+   1. Indonesian, Tagalog and Swahili are in Latin letters too, so they get the reader's letter spacing.
+   2. Hebrew comes with vowel points and cantillation marks over and under the letters; spacing the letters can pull
+      those marks off their letter in some browsers (older Safari among them), so Hebrew keeps word spacing only.
+   And joined or marked scripts set inside another language's verse (a Hebrew or Arabic word in an English note) don't
+   inherit the spacing either. Word spacing (--reader-wordsp) is safe in every script and stays. */
+.reader-text:lang(id),
+.reader-text:lang(tl),
+.reader-text:lang(sw) {
+  letter-spacing: var(--reader-tracking, 0);
+}
+.reader-text:lang(he),
+.reader-text :lang(he),
+.reader-text :lang(hbo),
+.reader-text :lang(arc),
+.reader-text :lang(ar),
+.reader-text :lang(fa),
+.reader-text :lang(ur),
+.reader-text :lang(syc),
+.reader-text :lang(syr),
+.reader-text :lang(hi),
+.reader-text :lang(bn),
+.reader-text :lang(pa),
+.reader-text :lang(sa),
+.reader-text :lang(pi) {
+  letter-spacing: 0;
+}
