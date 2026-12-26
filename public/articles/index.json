@@ -299,6 +299,94 @@
   }
  },
  {
+  "slug": "tradition-mandaean",
+  "title": "The Mandaean Faith: A Doorway",
+  "spine": "The Mandaean Faith",
+  "subtitle": "The Great Life and the world of Light, baptism in flowing water, John the Baptist, and a small people now spread across the world.",
+  "volume": 9,
+  "traditions": [
+   "Mandaean Faith"
+  ],
+  "themes": [
+   "Great Life",
+   "light",
+   "the soul",
+   "baptism",
+   "living water",
+   "John the Baptist",
+   "alms",
+   "community"
+  ],
+  "status": "review",
+  "date": "2026-12-26",
+  "description": "A doorway to the Mandaean faith: the Great Life, the soul and the world of Light, baptism in flowing water, John the Baptist and the community today.",
+  "summary": "The Mandaeans are a small and ancient people of southern Iraq and south-western Iran, now mostly living abroad. They worship the Great Life, look to the world of Light as the soul's home, honor John the Baptist and are baptized again and again in flowing water. This doorway covers their teaching, books, rites, history and present-day communities.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from G. R. S. Mead's 1924 English selections from the Mandaean Book of John, in the public domain, made from Mark Lidzbarski's German translation and not from the Mandaic. Words in square brackets or parentheses inside quotations are the translator's. Other Mandaean books, rites, festivals, history and present-day communities are described and not quoted.",
+  "cover": {
+   "src": "/article-img/tradition-mandaean/river-and-palms.webp",
+   "alt": "A broad calm river at sunrise lined with tall reeds and date palms.",
+   "caption": "Flowing water among reeds and date palms, in the style of southern Iraq."
+  },
+  "depths": {
+   "short": {
+    "words": 361,
+    "minutes": 2
+   },
+   "medium": {
+    "words": 1604,
+    "minutes": 8
+   },
+   "long": {
+    "words": 2757,
+    "minutes": 14
+   }
+  }
+ },
+ {
+  "slug": "tradition-yezidi",
+  "title": "The Yezidi Faith: A Doorway",
+  "spine": "The Yezidi Faith",
+  "subtitle": "One God and seven holy beings, the valley of Lalish, a faith carried in sung hymns, and a people who have come through genocide.",
+  "volume": 9,
+  "traditions": [
+   "Yezidi Faith"
+  ],
+  "themes": [
+   "one God",
+   "angels",
+   "oral tradition",
+   "Lalish",
+   "purity",
+   "community",
+   "persecution",
+   "survival"
+  ],
+  "status": "review",
+  "date": "2026-12-26",
+  "description": "A doorway to the Yezidi faith: one God, the Peacock Angel and why outsiders got him wrong, Lalish, the oral hymns, the 2014 genocide and life today.",
+  "summary": "The Yezidis, most of whom speak Kurmanji Kurdish and some Arabic, are a people whose faith confesses one God, who entrusted the world to seven holy beings led by Tawûsê Melek, the Peacock Angel. Their tradition lives mainly in sung hymns, in family and rank, and in the holy valley of Lalish. This doorway covers belief and practice, the disputed written books, the old slander of devil worship, the genocide of 2014 and the communities today.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from Isya Joseph's English translation of an Arabic manuscript (1919), in the public domain. It prints al-Jilwah and Mashaf Res, whose origin is disputed, with a poem in praise of Sheikh Adi and a Yezidi prayer. Belief as taught in the oral hymns, daily practice, festivals, history and present-day communities are described and not quoted.",
+  "cover": {
+   "src": "/article-img/tradition-yezidi/lalish-valley.webp",
+   "alt": "Pale stone buildings with two tall fluted cones among olive trees in a green valley.",
+   "caption": "A sanctuary valley with fluted spires, in the style of Lalish in northern Iraq."
+  },
+  "depths": {
+   "short": {
+    "words": 435,
+    "minutes": 2
+   },
+   "medium": {
+    "words": 1773,
+    "minutes": 9
+   },
+   "long": {
+    "words": 2611,
+    "minutes": 13
+   }
+  }
+ },
+ {
   "slug": "baptism",
   "title": "Baptism: The Mikveh, the Jordan, the Font and the Washings of the World",
   "spine": "Baptism",
