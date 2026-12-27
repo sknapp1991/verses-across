@@ -64,6 +64,7 @@ import { StudyPathBar } from "./study-path-bar";
 import { bookLandingPath } from "@/lib/landing";
 import { AuthenticityLabel } from "./authenticity-label";
 import { authenticityNotes } from "@/lib/authenticity";
+import { BookMoodBackdrop, BookMoodHeader, moodVars, useBookMood } from "./book-mood";
 
 /** `shown`: the version whose text is in the column (the AI gap filler where it stands in for a missing book). */
 type Col = { version: Version; entry: ChapterEntry; retry: () => void; book: string; shown: Version };
@@ -370,6 +371,8 @@ function NextChapterFlow({
  */
 export function ReaderView({ themes }: { themes?: { chapter: string; list: { id: string; name: string }[] } } = {}) {
   const { ref, entry: book, versions, setVersions } = useReaderState();
+  // preview only (?mood=1): the book's painting and colour (book-mood.tsx)
+  const mood = useBookMood(ref.work, ref.book);
   // (the verse menu's "Themes in this chapter" shows only for a chapter with themes: lib/chapter-themes.ts)
   useEffect(() => {
     if (themes) noteChapterThemes(themes.chapter, themes.list.length > 0);
@@ -727,7 +730,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
     <>
     {/* the reading on the left; the Study Lab drawer docks beside it (desktop), never over it */}
     <div className="absolute inset-0 flex">
-    <div className="relative min-w-0 flex-1">
+    <div className={`relative min-w-0 flex-1${mood ? " book-mood" : ""}`} style={mood && moodVars(mood)}>
     <div className="absolute inset-0 flex flex-col">
     {/* Desktop: the chapter's name and the text settings stay at the top while the text scrolls. */}
     <ReaderToolbar title={title} subtitle={subtitle} bookRef={ref} versions={versions} prev={prev} next={next} />
@@ -738,6 +741,7 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
     <div className="relative min-h-0 flex-1">
     {/* under the chapter's toolbar: how far through the chapter */}
     {allLoaded && <ReadingProgress scroller={scroller} end={chapterEnd} chapter={chapterId} versions={cols.length} />}
+    {mood && <BookMoodBackdrop art={mood} />}
     <div
       ref={scroller}
       style={style}
@@ -748,6 +752,11 @@ export function ReaderView({ themes }: { themes?: { chapter: string; list: { id:
       }`}
     >
       <div ref={content}>
+      {mood && (
+        <div className={column ? "sticky left-0 w-[100cqw]" : ""}>
+          <BookMoodHeader art={mood} title={title} />
+        </div>
+      )}
       <div className={column ? "sticky left-0 w-[100cqw] desk:hidden" : "desk:hidden"}>
         <ChapterHeader title={title} subtitle={subtitle} bookRef={ref} versions={versions} prev={prev} next={next} titleOnly />
       </div>
@@ -927,9 +936,9 @@ function ChapterHeader({
         )}
         {/* One <h1> per page: the chapter's name; the next chapter's preview under it is an <h2> */}
         {preview ? (
-          <h2 className="font-serif text-2xl font-semibold pland:text-xl md:text-3xl">{title}</h2>
+          <h2 className="book-mood-title font-serif text-2xl font-semibold pland:text-xl md:text-3xl">{title}</h2>
         ) : (
-          <h1 className="font-serif text-2xl font-semibold pland:text-xl md:text-3xl">{title}</h1>
+          <h1 className="book-mood-title font-serif text-2xl font-semibold pland:text-xl md:text-3xl">{title}</h1>
         )}
         {subtitle && <p className="mt-0.5 font-serif text-base text-muted pland:mt-0 md:text-lg">{subtitle}</p>}
         {!preview && WORK_NOTES[bookRef.work] && (
@@ -1080,7 +1089,7 @@ function ReaderToolbar({ title, subtitle, bookRef, versions, prev, next }: { tit
           {book.religion.name} · {book.collection.name}
         </p>
         {/* (not a heading: the chapter's own name below is the page's one <h1>) */}
-        <p className="truncate font-serif text-xl font-semibold leading-tight" title={subtitle ? `${title} · ${subtitle}` : title}>
+        <p className="book-mood-title truncate font-serif text-xl font-semibold leading-tight" title={subtitle ? `${title} · ${subtitle}` : title}>
           {title}
           {subtitle && <span className="ml-2 font-serif text-base font-normal text-muted">{subtitle}</span>}
         </p>

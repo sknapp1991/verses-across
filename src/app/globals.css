@@ -2744,3 +2744,70 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 .reader-text :lang(pi) {
   letter-spacing: 0;
 }
+
+/* Book mood, preview only (components/book-mood.tsx): on the reader's wrapper, only while ?mood=1 is remembered.
+   The accent tokens are set again here, with their --color-* twins (those are worked out on <html>, so changing
+   --accent lower down wouldn't reach the utilities). */
+.book-mood {
+  --accent: var(--mood-l);
+  --accent-text: var(--mood-l);
+  --accent-soft: var(--mood-l-soft);
+  --accent-ink: var(--mood-l-ink);
+  --color-accent: var(--mood-l);
+  --color-accent-text: var(--mood-l);
+  --color-accent-soft: var(--mood-l-soft);
+  --color-accent-ink: var(--mood-l-ink);
+  --mood-back: var(--mood-l-back);
+}
+.dark .book-mood {
+  --accent: var(--mood-d);
+  --accent-text: var(--mood-d);
+  --accent-soft: var(--mood-d-soft);
+  --accent-ink: var(--mood-d-ink);
+  --color-accent: var(--mood-d);
+  --color-accent-text: var(--mood-d);
+  --color-accent-soft: var(--mood-d-soft);
+  --color-accent-ink: var(--mood-d-ink);
+  --mood-back: var(--mood-d-back);
+}
+.book-mood .book-mood-title { color: var(--accent-text); }
+.book-mood-backdrop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  opacity: var(--mood-back);
+}
+/* soft edges: the sides fade on the box, the top and bottom on the picture */
+.book-mood-art {
+  max-width: 64rem;
+  margin: 0 auto;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+}
+.book-mood-art img {
+  display: block;
+  width: 100%;
+  height: 11rem;
+  object-fit: cover;
+  object-position: 50% 65%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 76%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 76%, transparent);
+}
+/* (cqw: the reading column's width; Safari 15.6 keeps the fixed height above) */
+@supports (width: 1cqw) {
+  .book-mood-art img { height: clamp(10rem, 40cqw, 17rem); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .book-mood-art img { height: 8rem; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .book-mood-backdrop { display: none; }
+}
+@media print {
+  .book-mood-backdrop, .book-mood-head { display: none; }
+}

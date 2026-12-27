@@ -1,0 +1,92 @@
+{
+  "bible/gen": {
+    "dir": "gen",
+    "alt": "First light breaking through heavy cloud over a dark sea",
+    "light": {
+      "accent": "#7b5e32",
+      "soft": "#f2ebe1",
+      "ink": "#ffffff",
+      "backdrop": 0.045,
+      "contrast": {
+        "accentWorstBackground": 4.7,
+        "accentOnClassicPaper": 5.77,
+        "textOnSoftWorst": 4.62,
+        "inkOnAccent": 6.02,
+        "textOverBackdropWorst": 4.64
+      }
+    },
+    "dark": {
+      "accent": "#c29e69",
+      "soft": "#382d1c",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.66,
+        "accentOnClassicPaper": 7.4,
+        "textOnSoftWorst": 4.64,
+        "inkOnAccent": 7.69,
+        "textOverBackdropWorst": 4.92
+      }
+    }
+  },
+  "bible/jhn": {
+    "dir": "jhn",
+    "alt": "A small clay lamp burning on a stone by a still lake before dawn",
+    "light": {
+      "accent": "#3d6597",
+      "soft": "#e9edf1",
+      "ink": "#ffffff",
+      "backdrop": 0.05,
+      "contrast": {
+        "accentWorstBackground": 4.63,
+        "accentOnClassicPaper": 5.74,
+        "textOnSoftWorst": 4.64,
+        "inkOnAccent": 5.99,
+        "textOverBackdropWorst": 4.6
+      }
+    },
+    "dark": {
+      "accent": "#83a4cd",
+      "soft": "#202a34",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.61,
+        "accentOnClassicPaper": 7.23,
+        "textOnSoftWorst": 5.05,
+        "inkOnAccent": 7.52,
+        "textOverBackdropWorst": 5.26
+      }
+    }
+  },
+  "enoch/1en": {
+    "dir": "1en",
+    "alt": "A sky full of stars over high snowy mountains and misty valleys",
+    "light": {
+      "accent": "#3b6691",
+      "soft": "#e8edf0",
+      "ink": "#ffffff",
+      "backdrop": 0.045,
+      "contrast": {
+        "accentWorstBackground": 4.68,
+        "accentOnClassicPaper": 5.75,
+        "textOnSoftWorst": 4.6,
+        "inkOnAccent": 6.01,
+        "textOverBackdropWorst": 4.64
+      }
+    },
+    "dark": {
+      "accent": "#80a6cb",
+      "soft": "#212b34",
+      "ink": "#100e0b",
+      "backdrop": 0.16,
+      "contrast": {
+        "accentWorstBackground": 4.63,
+        "accentOnClassicPaper": 7.27,
+        "textOnSoftWorst": 4.98,
+        "inkOnAccent": 7.55,
+        "textOverBackdropWorst": 5.0
+      }
+    }
+  }
+}
