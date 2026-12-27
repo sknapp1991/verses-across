@@ -25,8 +25,8 @@ export function useBookMood(work: string, book: string): BookArt | undefined {
       else if (asked === "0") localStorage.removeItem(KEY);
       else next = localStorage.getItem(KEY) === "1";
     } catch {}
-    // a custom colour look sets its colours inline, so the mood's contrast can't be checked against it: stay off
-    if (document.documentElement.getAttribute("data-palette") === "custom") next = false;
+    // (a custom colour look sets its colours inline, so palette.py can't check the mood against it; fine for the
+    // preview, where the owner and my brother use their own looks. Before this goes public: check or skip custom looks.)
     lastOn = next;
     setOn(next);
   }, []);
