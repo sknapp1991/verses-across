@@ -53,6 +53,11 @@ export function fetchBook(work: string, version: string, book: string): Promise<
   return loadBook(`${work}/${version}/${book}`, false);
 }
 
+/** Let go of a book's file (the print page, after laying it out: a whole Bible needn't stay in memory twice). */
+export function releaseBook(work: string, version: string, book: string) {
+  books.delete(`${work}/${version}/${book}`);
+}
+
 export function loadChapter(key: string, { retry = false } = {}) {
   const existing = cache.get(key);
   if (existing && !(retry && existing.status === "error")) return;

@@ -34,6 +34,7 @@ import {
   GearIcon,
   LanguagesIcon,
   StarIcon,
+  PdfIcon,
   ShareIcon,
   SparkIcon,
   UsersIcon,
@@ -58,7 +59,7 @@ import { XrefToggle } from "./xref-panel";
 import { RedLetterToggle } from "./red-letter";
 import { LevelMarksControl } from "./reading-levels";
 import { useLevel } from "./progress-panel";
-import { useShareBook, useShareHere } from "./read-together";
+import { usePdfBook, useShareBook, useShareHere } from "./read-together";
 
 export function MoreSheet() {
   const { sheet } = useUi();
@@ -297,8 +298,9 @@ function Tiles() {
     ),
   };
   const share = useShareHere();
-  // Share on a book with its own page: a small choice, this chapter or the whole book (Skylar, Dec 23); else one tap
+  // Share on a book with its own page: a small choice, this chapter or the whole book (the owner, Dec 23); else one tap
   const book = useShareBook();
+  const pdf = usePdfBook();
   const [shareChoice, setShareChoice] = useState(false);
   const chapterChoice = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -340,7 +342,7 @@ function Tiles() {
           }}
         />
       )}
-      {/* (Simple mode too since Dec 23, as "Share": Skylar wanted an easy way to share a book from the app) */}
+      {/* (Simple mode too since Dec 23, as "Share": the owner wanted an easy way to share a book from the app) */}
       <Tile
         icon={<ShareIcon />}
         label={simple ? "Share" : "Read together"}
@@ -380,6 +382,17 @@ function Tiles() {
             <ShareIcon width={16} height={16} /> <span className="truncate">The whole book: {book.name}</span>
           </button>
         </div>
+      )}
+      {pdf && (
+        <Tile
+          icon={<PdfIcon />}
+          label="Save as PDF"
+          title={`The whole of ${pdf.name}, ready to print or save as a PDF`}
+          onClick={() => {
+            closeSheet();
+            router.push(pdf.href);
+          }}
+        />
       )}
       {inGrid("themes") && place.themes}
       {inGrid("articles") && place.articles}

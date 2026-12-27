@@ -43,6 +43,7 @@ import { REF_PUBLIC } from "@/lib/ref";
 import { BookOverview } from "./book-overview";
 import { chapterLinesOf } from "@/lib/chapter-summaries";
 import { ChapterList } from "./chapter-list";
+import { MAX_BYTES, pdfVersionFor, printHref, selectionBytes, booksFor } from "@/lib/print-book";
 
 type Page = Exclude<Landing, { kind: "redirect" }>;
 
@@ -179,6 +180,33 @@ function Themes({ list, name }: { list: ThemeLink[]; name: string }) {
   );
 }
 
+/**
+ * "Save as PDF" for this page's book or whole work (in the first version that may be copied), and the bundle picker.
+ * A work too big for one PDF offers only the picker.
+ */
+async function PdfLinks({ l }: { l: Page }) {
+  const offline = await loadOfflineIndex();
+  const book = l.kind === "book" ? l.book.id : l.books.length === 1 ? l.books[0].id : undefined;
+  const version = pdfVersionFor(l.work, [], offline, book);
+  if (!version) return null;
+  const item = { version: version.id, ...(l.kind === "book" ? { books: [l.book.id] } : {}) };
+  const fits = !!offline && selectionBytes([booksFor(item, offline)!], offline) <= MAX_BYTES;
+  const label = l.kind === "book" ? "Save this book as PDF" : l.books.length > 1 ? `Save the whole ${theWork(l.work).replace(/^the /, "")} as PDF` : "Save as PDF";
+  const cls = "inline-flex min-h-11 items-center rounded-lg border border-line bg-raised px-4 font-medium text-ink hover:border-faint";
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {fits && (
+        <Link href={printHref([item])} prefetch={false} rel="nofollow" className={cls}>
+          {label}
+        </Link>
+      )}
+      <Link href={`/print/bundle?w=${l.work}`} prefetch={false} rel="nofollow" className={`inline-flex min-h-11 items-center px-1 text-sm ${a}`}>
+        Make a PDF bundle
+      </Link>
+    </div>
+  );
+}
+
 export async function LandingPage({ l }: { l: Page }) {
   const [{ versions, known, counts }, themes] = await Promise.all([pageVersions(l), themeLinksFor(l.work, l.kind === "book" ? l.book.id : undefined)]);
   const title = landingTitle(l, versions);
@@ -247,7 +275,7 @@ export async function LandingPage({ l }: { l: Page }) {
               {n}
             </p>
           ))}
-          {/* Start reading, and Share: this page's clean address, so a message shows its preview picture (Skylar, Dec 23) */}
+          {/* Start reading, and Share: this page's clean address, so a message shows its preview picture (the owner, Dec 23) */}
           {/* Read in N days (book-plan-button.tsx, Dec 23): a book of 2 chapters or more; a plan under way, or its paces, wrap to a line of their own */}
           <div className="flex flex-wrap items-center gap-2">
             <Link href={serverReadHref(first)} className="inline-flex min-h-11 items-center rounded-lg bg-accent px-4 font-medium text-accent-ink">
@@ -256,6 +284,7 @@ export async function LandingPage({ l }: { l: Page }) {
             <SharePageButton path={pathOf(l)} title={`${name} · ${SITE_NAME}`} text={`Read ${name} on ${SITE_NAME}`} />
             {book && canPlan(l.work, book.id) && <ReadInDaysButton work={l.work} book={book.id} />}
           </div>
+          <PdfLinks l={l} />
         </header>
 
         {overview && <BookOverview view={overviewView(overview, REF_PUBLIC)} />}

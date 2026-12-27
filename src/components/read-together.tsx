@@ -13,6 +13,7 @@ import { openEmail, type MailWith } from "@/lib/email-with";
 import { useReaderState } from "./use-reader-state";
 import { bookPageUrl, copyLink, shareLink } from "@/lib/share-link";
 import { bookLandingPath } from "@/lib/landing";
+import { pdfVersionFor, printHref } from "@/lib/print-book";
 
 /** The verse at the top of the reading area (what a friend should land on), if any. */
 function topVerse(): string | undefined {
@@ -68,7 +69,7 @@ function useBookPage(): { name: string; url: () => string | null } | null {
 }
 
 /**
- * Share the whole book's page rather than this chapter (the top bar's popover; the phone's More sheet, Skylar Dec 23).
+ * Share the whole book's page rather than this chapter (the top bar's popover; the phone's More sheet, the owner Dec 23).
  * null when there is no book page to share (Home, a work of one chapter): then only the chapter is offered.
  */
 export function useShareBook(): { name: string; share: () => Promise<void> } | null {
@@ -81,6 +82,18 @@ export function useShareBook(): { name: string; share: () => Promise<void> } | n
       if (url) await sendLink({ title: `${book.name} · ${SITE_NAME}`, text: `Read ${book.name} on ${SITE_NAME}`, url });
     },
   };
+}
+
+/**
+ * "Save as PDF" for the book being read, in the version on screen when it may be copied (else the first that may);
+ * null on Home or when no version may. The print page lets the reader change version.
+ */
+export function usePdfBook(): { name: string; href: string } | null {
+  const { ref, versions, home } = useReaderState();
+  if (home) return null;
+  const entry = findBook(ref.work, ref.book);
+  const version = entry && pdfVersionFor(ref.work, versions);
+  return entry && version ? { name: entry.name, href: printHref([{ version: version.id, books: [ref.book] }]) } : null;
 }
 
 /** Where else to send it (my brother, hub 652ff0a9: "more options to share"). Opened in a new tab; nothing is sent by us. */
@@ -100,6 +113,7 @@ const MAILS: { id: MailWith; label: string }[] = [
 export function ReadTogether() {
   const share = useShareHere();
   const bookPage = useShareBook();
+  const pdf = usePdfBook();
   const here = useHere();
   const opt = "flex min-h-9 items-center justify-center gap-1.5 rounded-lg border border-line px-2 text-xs font-medium text-ink hover:bg-raised";
   const copy = async () => {
@@ -120,6 +134,11 @@ export function ReadTogether() {
         <button type="button" onClick={() => void bookPage.share()} className={`${opt} w-full`} title={`A link to ${bookPage.name}'s own page: its intro and every chapter`}>
           <ShareIcon width={14} height={14} /> Share the whole book: {bookPage.name}
         </button>
+      )}
+      {pdf && (
+        <a href={pdf.href} className={`${opt.replace("min-h-9 ", "")} min-h-11 w-full`}>
+          Save {pdf.name} as PDF
+        </a>
       )}
       <div className="grid grid-cols-2 gap-1.5">
         <button type="button" onClick={() => void copy()} className={`${opt} col-span-2`}>

@@ -151,6 +151,9 @@ export const CalendarIcon = (p: P) => (
 export const ShareIcon = (p: P) => (
   <svg {...base(p)}><path d="M12 15V4M8 8l4-4 4 4" /><path d="M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7" /></svg>
 );
+export const PdfIcon = (p: P) => (
+  <svg {...base(p)}><path d="M6 3h9l4 4v14H5V4a1 1 0 011-1z" /><path d="M12 10v7M9 14l3 3 3-3" /></svg>
+);
 export const PencilIcon = (p: P) => (
   <svg {...base(p)}><path d="M4 20h4L19 9l-4-4L4 16v4z" /><path d="M14 6l4 4" /></svg>
 );
