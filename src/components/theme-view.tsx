@@ -26,6 +26,8 @@ import { ToolShell, type ShellSection } from "./lab/tool-shell";
 import { ThemesTopBar } from "./themes-top-bar";
 import { ThemesWash, TraditionMark } from "./theme-marks";
 import { useReaderTab } from "./themes-list";
+import { CompareControl, CompareRows, compareRowId, useCompareChoice } from "./theme-compare";
+import { COMPARE_ROWS, deepDiveHref, hasDeepDive, pairRows } from "@/lib/theme-compare";
 
 const noop = () => () => {};
 /** false while hydrating server HTML, true after (and on client-side navigations). */
@@ -159,7 +161,20 @@ function Passages({ seed, all, more, desk, phone, error }: { seed: SeedPassage[]
  */
 const COLUMNS = "md:grid md:grid-cols-2 md:items-start md:gap-x-10 xl:grid-cols-3 2xl:grid-cols-4";
 
-export function ThemeView({ id, librarySide = false, initial }: { id: string; librarySide?: boolean; initial?: ThemeSeed | null }) {
+export function ThemeView({
+  id,
+  librarySide = false,
+  initial,
+  compare = [],
+  onCompare,
+}: {
+  id: string;
+  librarySide?: boolean;
+  initial?: ThemeSeed | null;
+  /** The traditions chosen to compare (?with=, theme-compare.tsx): 2 or 3 line them up row by row instead of the columns. */
+  compare?: string[];
+  onCompare?: (ids: string[]) => void;
+}) {
   const [got, setGot] = useState<{ id: string; theme?: Theme; error?: string } | null>(null);
   const side = useSide();
   useEffect(() => {
@@ -208,6 +223,28 @@ export function ThemeView({ id, librarySide = false, initial }: { id: string; li
   // the full list once it's here (for "N more"), else the counts that came with the page
   const fullOf = (tr: { passages: SeedPassage[] }) => (full ? tr.passages : undefined);
   const moreOf = (x: { passages: SeedPassage[] }, shown: number) => (full ? 0 : ((x as { more?: number }).more ?? 0) + Math.max(0, x.passages.length - shown));
+  /** All of a tradition's passages on the theme (the full file's, or the page's plus how many more). */
+  const total = (tr: { passages: SeedPassage[] }) => tr.passages.length + (full ? 0 : ((tr as { more?: number }).more ?? 0));
+  // (only this site's own scripture theme pages have the tradition pages: themes-server.ts deepDiveSide)
+  const deep = (tr: { passages: SeedPassage[] }) => !!onCompare && !librarySide && hasDeepDive(total(tr));
+
+  // Compare: 2 or 3 traditions chosen show only those, row by row (and the control to change them, always on top)
+  const control = onCompare && !librarySide ? <CompareControl key="c" traditions={[...sacred, ...thought]} chosen={compare} onChange={onCompare} /> : null;
+  if (control && compare.length >= 2) {
+    const trs = t.traditions as Tr[];
+    return (
+      <div className="space-y-8">
+        {control}
+        <CompareRows
+          theme={id}
+          traditions={trs}
+          chosen={compare}
+          loading={!full && trs.some((tr) => compare.indexOf(tr.id) >= 0 && ((tr as { more?: number }).more ?? 0) > 0)}
+          error={failed}
+        />
+      </div>
+    );
+  }
 
   // A Library theme folds the scriptures' echoes (as before: closed until opened); a scripture theme shows them
   const folded = (list: Tr[]) => !allTr && list.every((tr) => order.indexOf(tr.id) >= trLimit);
@@ -233,7 +270,14 @@ export function ThemeView({ id, librarySide = false, initial }: { id: string; li
           <article key={tr.id} id={`tr-${tr.id}`} data-trad={tr.id} tabIndex={-1} aria-labelledby={`tr-${tr.id}-h`} className={`trad-landing th-trad th-flash break-inside-avoid scroll-mt-24 outline-none ${!allTr && order.indexOf(tr.id) >= trLimit ? "hidden md:block" : ""}`}>
             <h3 id={`tr-${tr.id}-h`} className="th-trad-head flex items-center gap-2.5 font-serif text-lg font-semibold leading-snug">
               <TraditionMark />
-              <span className="min-w-0">{tr.name}</span>
+              {deep(tr) ? (
+                // the tradition's own page on this theme: all its passages (up to 8), grouped by its texts (the owner, Dec 28)
+                <Link href={deepDiveHref(id, tr.id)} className="th-deep-head inline-flex min-h-11 min-w-0 items-center outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent" title={`${tr.name}: its ${total(tr)} passages on this theme, by its texts`}>
+                  {tr.name}
+                </Link>
+              ) : (
+                <span className="min-w-0">{tr.name}</span>
+              )}
             </h3>
             <Passages
               seed={tr.passages.slice(0, SHOWN_PER_TRADITION)}
@@ -243,6 +287,14 @@ export function ThemeView({ id, librarySide = false, initial }: { id: string; li
               phone={librarySide ? 0 : PHONE_SHOWN}
               error={failed}
             />
+            {deep(tr) && (
+              <Link href={deepDiveHref(id, tr.id)} className="th-deep-link mt-1 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-accent">
+                {`${total(tr)} passages in ${tr.name}, by its texts`}
+                <span aria-hidden className="th-chip-go">
+                  →
+                </span>
+              </Link>
+            )}
           </article>
         ))}
       </div>
@@ -305,7 +357,12 @@ export function ThemeView({ id, librarySide = false, initial }: { id: string; li
   ) : null;
   // A Library theme always leads with its books; a scripture theme with the scriptures (or the books, on the Library side)
   const booksFirst = librarySide || side === "library";
-  return <div className="space-y-12">{t.traditions.length || !librarySide ? (booksFirst ? [library, scriptures] : [scriptures, library]) : library}</div>;
+  return (
+    <div className="space-y-12">
+      {control}
+      {t.traditions.length || !librarySide ? (booksFirst ? [library, scriptures] : [scriptures, library]) : library}
+    </div>
+  );
 }
 
 /** A small closed book (the Library's books; decoration). */
@@ -358,10 +415,18 @@ export function ThemeToolPage({
   }, [t.id, initial]);
   const data = initial ?? loaded;
   const { sacred, thought } = useOrdered(data);
+  // Compare (?with=): the traditions chosen, read from the address after hydration (theme-compare.tsx)
+  const [compare, setCompare] = useCompareChoice(librarySide ? [] : (data?.traditions ?? []).map((tr) => tr.id));
+  const comparing = compare.length >= 2;
   const trs: ShellSection[] = [...sacred, ...thought].map((tr) => ({ id: `tr-${tr.id}`, label: tr.name, trad: tr.id }));
   const books: ShellSection[] = data && data.books.length ? [{ id: "th-l-sec", label: librarySide ? "The books" : "In the Library" }] : [];
   const booksFirst = librarySide || side === "library";
-  const sections: ShellSection[] = [...(booksFirst ? [...books, ...trs] : [...trs, ...books]), ...(related.length ? [{ id: "related-themes-nav", label: "Related themes" }] : [])];
+  // comparing: the rail lists the rows (each named by its first passage), lit as they come into view
+  const rows: ShellSection[] = comparing && data ? pairRows(data.traditions, compare).map((row, i) => ({ id: compareRowId(i), label: `${i + 1}. ${row[0].passage ? (parseRef(row[0].passage.ref)?.label ?? "") : row[0].name}`, trad: row[0].trad })) : [];
+  const sections: ShellSection[] = [
+    ...(comparing ? rows.slice(0, COMPARE_ROWS) : booksFirst ? [...books, ...trs] : [...trs, ...books]),
+    ...(related.length ? [{ id: "related-themes-nav", label: "Related themes" }] : []),
+  ];
   const link = "text-accent underline-offset-2 hover:underline";
   return (
     <ToolShell
@@ -401,7 +466,7 @@ export function ThemeToolPage({
       {/* (relative: keeps the screen-reader-only words inside the scrolling <main>, so a jump never scrolls the document
           itself; see themes-list.tsx ThemesIndex) */}
       <div className="relative space-y-14">
-      <ThemeView id={t.id} librarySide={librarySide} initial={initial} />
+      <ThemeView id={t.id} librarySide={librarySide} initial={initial} compare={compare} onCompare={setCompare} />
       <div className="space-y-6">
         {related.length > 0 && (
           <nav id="related-themes-nav" tabIndex={-1} aria-labelledby="related-themes" className="th-flash scroll-mt-24 outline-none">

@@ -2874,3 +2874,40 @@ html:not(.dark) .ip-wash-quiet { opacity: 0.4; }
 @media print {
   .book-mood-backdrop, .book-mood-head { display: none; }
 }
+
+/* ===== Compare on a theme (the owner, Dec 28: theme-compare.tsx, side-by-side.tsx, theme-tradition.tsx). Each
+   tradition in its own hue ([data-trad] --tc); plain gradients and shadows, no color-mix, no :has (Safari 15.6). ===== */
+/* the Compare control: a soft wash, no box */
+.th-cmp-ctl { background: radial-gradient(22rem 9rem at 0 0, var(--accent-soft), transparent 75%); }
+.th-cmp-chip { background: var(--paper); transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.th-cmp-chip:hover { border-color: var(--tc, var(--accent)); }
+.th-cmp-chip[aria-pressed="true"] { border-color: var(--tc, var(--accent)); background: var(--tc-soft, var(--accent-soft)); box-shadow: inset 0 0 0 1px var(--tc, var(--accent)); }
+/* the chosen traditions' names over their columns, each underlined in its hue */
+.th-cmp-head { box-shadow: inset 0 -2px 0 var(--tc, var(--accent)); padding-bottom: 0.375rem; }
+/* a row: a soft band fading out to the right; each passage with its tradition's bar down its left */
+.th-cmp-row { background: linear-gradient(90deg, var(--panel), transparent 85%); }
+.th-cmp-cell { box-shadow: inset 3px 0 0 var(--tc, var(--accent)); }
+.th-cmp-go:hover .th-chip-go, .th-cmp-go:focus-visible .th-chip-go { transform: translateX(3px); }
+/* a tradition's link to its own page on the theme */
+.th-deep-head { text-decoration-color: var(--tc, var(--accent)); text-underline-offset: 3px; }
+.th-deep-link:hover .th-chip-go, .th-deep-link:focus-visible .th-chip-go { transform: translateX(3px); }
+/* a tradition's page: each passage with a fine bar of its hue; a picked one lit */
+.th-deep-p { box-shadow: inset 2px 0 0 var(--tc, var(--accent)); border-radius: 0.5rem; transition: background-color 0.3s ease-out, box-shadow 0.3s ease-out; }
+.th-deep-p[data-picked] { background: var(--tc-soft, var(--accent-soft)); box-shadow: inset 4px 0 0 var(--tc, var(--accent)); }
+.th-pick-box { display: inline-block; width: 0.875rem; height: 0.875rem; border-radius: 0.25rem; border: 1.5px solid var(--tc, var(--accent)); }
+.th-pick[aria-pressed="true"] { color: var(--ink); }
+.th-pick[aria-pressed="true"] .th-pick-box { background: var(--tc, var(--accent)); }
+/* side by side: the header's wash, the tabs (phone), each column's head in its hue, the verse lit then fading */
+.sbs-wash { background: radial-gradient(30rem 8rem at 0 0, var(--accent-soft), transparent 75%); }
+.sbs-tab { box-shadow: inset 0 -2px 0 transparent; transition: box-shadow 0.2s ease; }
+.sbs-tab[aria-selected="true"] { box-shadow: inset 0 -3px 0 var(--tc, var(--accent)); }
+.sbs-head { box-shadow: inset 0 3px 0 var(--tc, var(--accent)), 0 1px 0 var(--line); }
+.sbs-verse { transition: background-color 1.4s ease-out; }
+.sbs-verse[data-lit] { background: var(--tc-soft, var(--accent-soft)); transition: none; }
+/* the passage's verse keeps a fine bar of its hue after the light fades, so it can be found again */
+.sbs-target { box-shadow: inset 3px 0 0 var(--tc, var(--accent)); }
+@media (prefers-reduced-motion: reduce) {
+  .th-cmp-chip, .th-deep-p, .sbs-tab, .sbs-verse { transition: none; }
+  .th-cmp-go:hover .th-chip-go, .th-cmp-go:focus-visible .th-chip-go, .th-deep-link:hover .th-chip-go, .th-deep-link:focus-visible .th-chip-go { transform: none; }
+}
+/* ===== end Compare on a theme ===== */

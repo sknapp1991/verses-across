@@ -11,7 +11,7 @@
  * themes (lib/chapter-themes.ts, known before the menu opens, so it never arrives late): /themes opened on the finder at
  * this chapter, in the study tab like the other study links (app-shell.tsx). Verses Across only, as the finder is.
  */
-import { SITE_HOST, SITE_NAME, SITE_SIDE } from "@/lib/site";
+import { ORIGINS, SITE_HOST, SITE_NAME, SITE_SIDE } from "@/lib/site";
 
 /** What a tapped line is called: a verse, or on Library Across a passage. */
 const UNIT = SITE_SIDE === "library" ? "Passage" : "Verse";
@@ -44,6 +44,8 @@ import { commentariesFor, hasCommentary } from "@/lib/commentary";
 import { showCommentary } from "@/lib/commentary-store";
 import Link from "next/link";
 import { loadGoDeeperMap, mapHref } from "@/lib/lab-links";
+import { loadThemeIndex, loadThemeRefs } from "@/lib/themes";
+import { themesForVerse } from "@/lib/theme-compare";
 
 export type VerseText = AskTranslation & { dir: "ltr" | "rtl"; lang: string; id?: string };
 
@@ -129,6 +131,28 @@ function MenuBody({
       live = false;
     };
   }, [r.work, r.book, r.chapter, r.verse]);
+  // "This theme in other traditions" (the owner, Dec 28): only for a verse that is one of a theme's passages (refs.json,
+  // the reverse index the Study drawer and Cross references already load), each opening the theme with this verse's
+  // tradition chosen to compare
+  const [verseThemes, setVerseThemes] = useState<{ id: string; name: string; href: string }[]>([]);
+  // (Verses Across only, and only in a chapter the reader already knows has themes: refs.json is ~0.6 MB unpacked)
+  const lookThemes = SITE_SIDE === "scriptures" && chapterHasThemes(`${r.work}/${r.book}/${r.chapter}`) === true;
+  useEffect(() => {
+    if (!lookThemes) return;
+    let live = true;
+    void Promise.all([loadThemeRefs(), loadThemeIndex()]).then(([refs, index]) => {
+      if (!live) return;
+      const list = themesForVerse(refs, `${r.work}/${r.book}/${r.chapter}:${r.verse}`, index).map((t) => ({
+        ...t,
+        // a Library Across theme opens there, as it is (no compare there)
+        href: t.side === SITE_SIDE ? t.href : `${ORIGINS.library}/themes/${t.id}`,
+      }));
+      setVerseThemes(list.slice(0, 4));
+    });
+    return () => {
+      live = false;
+    };
+  }, [lookThemes, r.work, r.book, r.chapter, r.verse]);
   const [pasteIn, setPasteIn] = useState<string | null>(null);
   const reference = verseReference(r);
   const texts = textsFor(r.verse);
@@ -635,6 +659,25 @@ function MenuBody({
                 Echoes
               </Link>
             )}
+          </p>
+        )}
+        {verseThemes.length > 0 && (
+          <p aria-label="This theme in other traditions" className={`flex flex-wrap items-center gap-x-3 px-1 pt-1 text-sm ${themesHere || lab.map || lab.echoes ? "" : "border-t border-line"}`}>
+            <span className="text-xs text-faint">This theme in other traditions:</span>
+            {verseThemes.map((t) => (
+              <Link
+                key={t.id}
+                href={t.href}
+                onClick={() => {
+                  saveIfChanged();
+                  closeVerseMenu();
+                }}
+                className="inline-flex min-h-11 items-center text-accent underline-offset-2 hover:underline"
+                title={`${t.name}: this verse beside what other traditions say on it, side by side`}
+              >
+                {t.name}
+              </Link>
+            ))}
           </p>
         )}
       </div>

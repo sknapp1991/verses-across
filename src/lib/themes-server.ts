@@ -12,6 +12,8 @@ import { SITE } from "./seo-shared";
 import { SITE_NAME } from "./site";
 import { SHOWN_PER_BOOK, SHOWN_PER_TRADITION, type SeedPassage, type Theme, type ThemePassage, type ThemeSeed, type ThemeSummary } from "./themes";
 import { relatedThemes, themeMetaDescription, themeShape } from "./theme-titles";
+import { hasDeepDive } from "./theme-compare";
+import type { Side } from "./site";
 
 const cache = new Map<string, Promise<Theme | null>>();
 
@@ -123,4 +125,25 @@ export function themeJsonLd(s: ThemeSummary) {
       },
     ],
   };
+}
+
+/**
+ * Whether a theme has tradition pages (/themes/<id>/<tradition>): scripture themes only. Library themes echo a few
+ * traditions with 2 passages each (build.py LIB_PER_TRADITION), and are about books, not faiths: none, said here
+ * rather than left to the counts.
+ */
+export const deepDiveSide = (s: Pick<ThemeSummary, "side">) => (s.side ?? "scriptures") === "scriptures";
+
+/**
+ * Every tradition page of this site (both segments: src/app/themes/[id]/[tradition]/page.tsx generateStaticParams):
+ * each scripture theme's traditions with DEEP_MIN passages or more.
+ */
+export async function deepDiveParams(side: Side, all: readonly ThemeSummary[]): Promise<{ id: string; tradition: string }[]> {
+  const mine = all.filter((s) => (s.side ?? "scriptures") === side && deepDiveSide(s));
+  const full = await Promise.all(mine.map((s) => loadThemeServer(s.id)));
+  const out: { id: string; tradition: string }[] = [];
+  mine.forEach((s, i) => {
+    for (const tr of full[i]?.traditions ?? []) if (hasDeepDive(tr.passages.length)) out.push({ id: s.id, tradition: tr.id });
+  });
+  return out;
 }
