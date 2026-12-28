@@ -8,13 +8,15 @@
  * Computer: a sticky row of the chosen traditions' names over the columns, each row a band with "Read side by side"
  * (the passages' whole chapters, /side-by-side). Phone: each row stacked as a pair (or three), each passage with its
  * tradition's name and colour bar, so a pair still reads as a pair. The honesty note stays in view: the rows pair the
- * traditions' 1st, 2nd, 3rd closest passages; nobody matched them by hand.
+ * traditions' 1st, 2nd, 3rd passages. A tradition's first ones may be its classic passages on the theme, picked in a
+ * review (marked "chosen", data/themes-curation.json); the rest are its closest by meaning. Nobody matched the rows.
  */
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { DEFAULT_VERSIONS, readHref, serverReadHref } from "@/lib/catalog";
 import { parseRef, type SeedPassage } from "@/lib/themes";
-import { COMPARE_ROWS, MAX_COMPARE, pairRows, parseWith, sideBySideHref, toggleWith, writeWith } from "@/lib/theme-compare";
+import { COMPARE_ROWS, MAX_COMPARE, chosenRows, pairRows, parseWith, sideBySideHref, toggleWith, writeWith } from "@/lib/theme-compare";
+import { PassageTags } from "./theme-marks";
 
 const noop = () => () => {};
 const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
@@ -66,7 +68,7 @@ export function CompareControl({ traditions, chosen, onChange }: { traditions: r
           {chosen.length === 0
             ? `Choose 2 or ${MAX_COMPARE} traditions to read them row by row.`
             : chosen.length === 1
-              ? `${names[0]} chosen: choose one or two more to set beside it.`
+              ? `${names[0]} picked: choose one or two more to set beside it.`
               : `${names.join(" · ")}, row by row below.`}
         </p>
       </div>
@@ -140,6 +142,7 @@ export function CompareRows({ theme, traditions, chosen, loading, error }: { the
   const cols = chosen.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2";
   const shown = all ? rows : rows.slice(0, COMPARE_ROWS);
   const names = chosen.map((id) => traditions.find((t) => t.id === id)?.name ?? id);
+  const picked = chosenRows(rows);
   const reveal = () => {
     setAll(true);
     window.setTimeout(() => document.getElementById(compareRowId(COMPARE_ROWS))?.focus(), 0);
@@ -153,9 +156,11 @@ export function CompareRows({ theme, traditions, chosen, loading, error }: { the
         </h2>
         {/* the honesty note, in compare mode too (the page's own note is at the bottom) */}
         <p className="mt-1 text-sm text-faint">
-          Row 1 sets each tradition’s closest passage to this theme beside the others’, row 2 the next closest, and so on.
-          The passages were found by AI comparing meaning, and the rows were not matched by hand, so some pairs speak to
-          each other more than others.
+          {picked.all > 0
+            ? `${picked.all === 1 ? "Row 1 pairs" : `Rows 1 to ${picked.all} pair`} passages chosen in a review as each tradition’s classics on this theme (marked “chosen”; the review was done with AI and checked against the texts)${picked.some > picked.all ? ", and a few later rows hold some" : ""}. The rest were found by AI comparing meaning, closest first. No row was matched by hand, so some pairs speak to each other more than others.`
+            : picked.some > 0
+              ? "Passages marked “chosen” were picked in a review as a tradition’s classics on this theme (the review was done with AI and checked against the texts); the rest were found by AI comparing meaning, closest first. No row was matched by hand, so some pairs speak to each other more than others."
+              : "Row 1 sets each tradition’s closest passage to this theme beside the others’, row 2 the next closest, and so on. The passages were found by AI comparing meaning, and the rows were not matched by hand, so some pairs speak to each other more than others."}
         </p>
       </div>
       {/* the traditions' names over their columns, held under the top bar while the rows scroll (computer) */}
@@ -185,7 +190,14 @@ export function CompareRows({ theme, traditions, chosen, loading, error }: { the
                           <span className="sr-only">{c.name}: </span>
                           {c.passage.text}
                         </p>
-                        <PassageRef p={c.passage} />
+                        {c.passage.chosen || c.passage.ai ? (
+                          <span className="flex flex-wrap items-center gap-x-2">
+                            <PassageRef p={c.passage} />
+                            <PassageTags p={c.passage} />
+                          </span>
+                        ) : (
+                          <PassageRef p={c.passage} />
+                        )}
                       </>
                     ) : (
                       <p className="mt-1 text-sm italic text-faint md:mt-0">
@@ -199,6 +211,7 @@ export function CompareRows({ theme, traditions, chosen, loading, error }: { the
                 <p className="mt-1 flex justify-end">
                   <Link
                     href={sideBySideHref(refs, theme)}
+                    prefetch={false}
                     className="th-cmp-go inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-accent outline-none hover:bg-accent-soft focus-visible:ring-2 focus-visible:ring-accent"
                     title="Open these passages' whole chapters next to each other, each at its verse"
                   >

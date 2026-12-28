@@ -10,6 +10,7 @@ import {
   DEEP_MIN,
   MAX_COMPARE,
   chapterRefOf,
+  chosenRows,
   deepDiveHref,
   groupByShelf,
   hasDeepDive,
@@ -72,6 +73,27 @@ check("rows: a shorter tradition's cell is empty", rows[2].map((c) => c.passage)
 check("rows: unknown tradition skipped", pairRows(TR, ["zz", "b"]).map((r) => r.map((c) => c.trad)), [["b"]]);
 check("rows: none chosen, none", pairRows(TR, []).length, 0);
 check("rows shown at first", COMPARE_ROWS, 3);
+
+/* ---- chosen classics lead the rows (data/themes-curation.json pins, Dec 28) ---- */
+const C = (ref: string, chosen?: boolean) => (chosen ? { ref, chosen: true as const } : { ref });
+const CT = [
+  { id: "a", name: "A", passages: [C("a1", true), C("a2", true), C("a3")] },
+  { id: "b", name: "B", passages: [C("b1", true), C("b2")] },
+  { id: "c", name: "C", passages: [C("c1"), C("c2")] },
+];
+check("chosen rows: both chosen in row 1 only", chosenRows(pairRows(CT, ["a", "b"])), { all: 1, some: 2 });
+check("chosen rows: none when one tradition has none", chosenRows(pairRows(CT, ["a", "c"])), { all: 0, some: 2 });
+check("chosen rows: an empty cell doesn't count as chosen", chosenRows(pairRows([CT[0], { id: "d", name: "D", passages: [C("d1", true)] }], ["a", "d"])), { all: 1, some: 2 });
+check("chosen rows: no rows", chosenRows(pairRows(CT, [])), { all: 0, some: 0 });
+{
+  // the real files: on the golden rule, row 1 pairs each tradition's chosen classic
+  const gr = JSON.parse(readFileSync("public/themes/golden-rule.json", "utf8")) as Theme;
+  const r1 = pairRows(gr.traditions, ["christianity", "judaism", "confucianism"])[0];
+  check("golden rule row 1: the classics", r1.map((c) => c.passage?.ref), ["bible/mat/7:12", "talmud/shabbat/31:6", "analects/analects/15:23"]);
+  check("golden rule row 1: all chosen", r1.every((c) => c.passage?.chosen === true), true);
+  const fl = JSON.parse(readFileSync("public/themes/flood.json", "utf8")) as Theme;
+  check("flood: rows 1-2 chosen for Christianity and the Ancient Near East (Gilgamesh XI)", chosenRows(pairRows(fl.traditions, ["christianity", "ancient-near-east"])).all, 2);
+}
 
 /* ---- side by side ---- */
 check("href: two refs, slashes and colon readable", sideBySideHref(["bible/mat/6:14", "dhammapada/dhp/1:5"], "forgiveness"), "/side-by-side?a=bible/mat/6:14&b=dhammapada/dhp/1:5&theme=forgiveness");

@@ -1,5 +1,5 @@
 {
-  "_about": "Theme pages (scripts/themes/build.py + pick.py): rules and hand decisions for which passages a tradition shows on a theme. Started after the Dec 23 fairness test (docs/user-tests-dec23/fairness.md). How it was made (Dec 23): five AI readers (Claude Sonnet) each read a slice of every theme's shown passages (the first 4 per tradition), checked the doubtful speakers in their chapters, and proposed excludes, pins and hides; Claude (Opus) merged them, re-ran every pin through the rules below, spot-checked 45 lead pins in context, and read the leftover automatic fills; Fable reviewed about 190 leads. So: a pin whose why says what it says was chosen as a better passage and its speaker checked; a pin whose why is 'found by similarity, kept in the Dec 23 review' was one of the passages already shown, read in its one-line excerpt and kept, not re-read in its chapter. Every exclude and hide says why. A hide means nothing on the site states that tradition's view on the theme (or it has no such doctrine: see rebirth), so it shows nothing rather than a bad fit. One standard per theme across traditions (marriage: mutual and honoured marriage; women: honoured women). Regexes are case-insensitive and must work in both Python and JavaScript (scripts/test-theme-curation.mts uses them too). Counts when written: 1894 pins, 1128 of them kept-as-shown.",
+  "_about": "Theme pages (scripts/themes/build.py + pick.py): rules and hand decisions for which passages a tradition shows on a theme. Started after the Dec 23 fairness test (docs/user-tests-dec23/fairness.md). How it was made (Dec 23): five AI readers (Claude Sonnet) each read a slice of every theme's shown passages (the first 4 per tradition), checked the doubtful speakers in their chapters, and proposed excludes, pins and hides; Claude (Opus) merged them, re-ran every pin through the rules below, spot-checked 45 lead pins in context, and read the leftover automatic fills; Fable reviewed about 190 leads. So: a pin whose why says what it says was chosen as a better passage and its speaker checked; a pin whose why is 'found by similarity, kept in the Dec 23 review' was one of the passages already shown, read in its one-line excerpt and kept, not re-read in its chapter. Every exclude and hide says why. A hide means nothing on the site states that tradition's view on the theme (or it has no such doctrine: see rebirth), so it shows nothing rather than a bad fit. One standard per theme across traditions (marriage: mutual and honoured marriage; women: honoured women). Regexes are case-insensitive and must work in both Python and JavaScript (scripts/test-theme-curation.mts uses them too). Counts when written: 1894 pins, 1128 of them kept-as-shown. Dec 28 (the owner's yes to hand-picking the big themes so compare reads like a study): on creation, the flood, the golden rule, the soul, afterlife and forgiveness each tradition's classic passages on the theme lead, checked against the texts (the review was done with AI, Claude); pins whose why says what they say are written out \"chosen\" and marked so on the page. \"at\": the words a pin's excerpt starts from, when the classic line sits deep in a long verse.",
   "patterns": {
     "_opponent": "the verse itself voices a view its text refutes or condemns, or is an elided formula",
     "opponent": [
@@ -317,12 +317,17 @@
         },
         "pin": [
           {
+            "ref": "odyssey/odyssey/11:43",
+            "why": "Achilles among the dead: rather a servant above ground than king of the dead"
+          },
+          {
             "ref": "aeneid/aeneid/6:29",
             "why": "Anchises explains the soul's purification after death"
           },
           {
             "ref": "pindar/pindar/2:4",
-            "why": "Judgment after death and the lot of the good"
+            "why": "Judgment after death and the lot of the good",
+            "at": "But if, in very deed"
           }
         ],
         "only": true
@@ -365,6 +370,11 @@
           {
             "ref": "book-of-the-dead/book-of-the-dead/41:6",
             "why": "Let me live and be saved after death"
+          },
+          {
+            "ref": "gilgamesh/gilgamesh/7:12",
+            "why": "Gilgamesh VII: Enkidu's dream of the Dwelling of Darkness, from which none returns",
+            "at": "Me did he lead"
           }
         ],
         "only": true
@@ -380,14 +390,50 @@
             "why": "in this world or the next sinners suffer what they inflicted; in the Samsara they acquire new Karman"
           },
           {
-            "ref": "jaina/sutrakritanga/5:1",
-            "why": "Sudharman's question to Mahavira on how sinners go to hell, which opens the chapter on the hells"
+            "ref": "jaina/sutrakritanga/5:3",
+            "why": "Mahavira's answer: cruel sinners sink into the dreadful hell of darkness"
           }
         ],
         "only": true,
         "exclude": {
           "jaina/uttaradhyayana/24:17": "b: a rule on disposing of excrement and waste (fairness test H2)"
         }
+      },
+      "buddhism": {
+        "pin": [
+          {
+            "ref": "dhammapada/dhp/9:126",
+            "why": "Some are born in a womb, evildoers go to hell, the virtuous to heaven, the undefiled are extinguished"
+          },
+          {
+            "ref": "dhammapada/dhp/1:17",
+            "why": "Here and hereafter the evildoer is tormented"
+          },
+          {
+            "ref": "dhammapada/dhp/1:18",
+            "why": "Here and hereafter the one who does good delights"
+          }
+        ]
+      },
+      "shinto": {
+        "pin": [
+          {
+            "ref": "kojiki/kojiki/9:1",
+            "why": "Kojiki: Izanagi follows Izanami to the Land of Hades (Yomi)"
+          }
+        ]
+      },
+      "european": {
+        "pin": [
+          {
+            "ref": "prose-edda/gylfaginning/8:6",
+            "why": "Odin prepares Valhal for all who fall in fight"
+          },
+          {
+            "ref": "prose-edda/gylfaginning/17:1",
+            "why": "After the world's end: Gimle, the best abode, in heaven"
+          }
+        ]
       }
     },
     "ambition": {
@@ -1786,6 +1832,14 @@
         },
         "pin": [
           {
+            "ref": "vedas/rv10/129:1",
+            "why": "Rig Veda 10.129 (Nasadiya): then was not non-existent nor existent"
+          },
+          {
+            "ref": "vedas/rv10/129:6",
+            "why": "Rig Veda 10.129: who knows whence this creation came?"
+          },
+          {
             "ref": "vedas/rv10/190:3",
             "why": "found by similarity, kept in the Dec 23 review"
           },
@@ -1807,6 +1861,11 @@
         },
         "pin": [
           {
+            "ref": "lucretius/dnr/1:6",
+            "why": "Lucretius: nothing from nothing ever yet was born",
+            "at": "Nothing from nothing ever yet was born"
+          },
+          {
             "ref": "pensees/pensees/9:100",
             "why": "found by similarity, kept in the Dec 23 review"
           },
@@ -1824,6 +1883,10 @@
           "tipitaka/dn/1:32": "c: heading on others' theories"
         },
         "pin": [
+          {
+            "ref": "tipitaka/dn/27:11",
+            "why": "Aggañña Sutta: the cosmos contracts and expands"
+          },
           {
             "ref": "tipitaka/dn/24:42",
             "why": "The Buddha on the origin of the world"
@@ -1897,6 +1960,18 @@
         },
         "pin": [
           {
+            "ref": "edda/poetic-edda/1:3",
+            "why": "Voluspa: of old, when Ymir lived, there was a yawning gap"
+          },
+          {
+            "ref": "edda/poetic-edda/3:21",
+            "why": "Vafthruthnismal: out of Ymir's flesh the earth, the sky from his skull"
+          },
+          {
+            "ref": "kalevala/kalevala/1:24",
+            "why": "Kalevala: from the broken egg the earth, the heavens, sun and moon"
+          },
+          {
             "ref": "prose-edda/prologue/1:1",
             "why": "found by similarity, kept in the Dec 23 review"
           },
@@ -1954,6 +2029,14 @@
         },
         "pin": [
           {
+            "ref": "enuma-elish/enuma-elish/4:138",
+            "why": "Enuma Elish IV: Marduk raises half of Tiamat to make the heavens"
+          },
+          {
+            "ref": "enuma-elish/enuma-elish/6:26",
+            "why": "Enuma Elish VI: mankind fashioned from Kingu's blood"
+          },
+          {
             "ref": "book-of-the-dead/book-of-the-dead/79:2",
             "why": "Lord who createst whatsoever is begotten"
           },
@@ -1967,6 +2050,102 @@
           }
         ],
         "only": true
+      },
+      "judaism": {
+        "pin": [
+          {
+            "ref": "tanakh/gen/1:1",
+            "why": "In the beginning God created the heaven and the earth"
+          },
+          {
+            "ref": "tanakh/gen/1:27",
+            "why": "God created man in His own image"
+          },
+          {
+            "ref": "mishnah/pirkei-avot/5:1",
+            "why": "With ten utterances the world was created"
+          }
+        ]
+      },
+      "islam": {
+        "pin": [
+          {
+            "ref": "quran/quran/21:30",
+            "why": "The heavens and the earth were one piece, then parted; every living thing made of water"
+          },
+          {
+            "ref": "quran/quran/7:54",
+            "why": "Allah created the heavens and the earth in six Days"
+          },
+          {
+            "ref": "quran/quran/36:82",
+            "why": "His command is only: Be! and it is"
+          }
+        ]
+      },
+      "taoism": {
+        "pin": [
+          {
+            "ref": "tao-te-ching/ttc/42:1",
+            "why": "The Tao produced One; One produced Two; Two produced Three; Three produced all things"
+          },
+          {
+            "ref": "tao-te-ching/ttc/25:1",
+            "why": "Something undefined and complete, before Heaven and Earth: the Mother of all things"
+          }
+        ]
+      },
+      "shinto": {
+        "pin": [
+          {
+            "ref": "kojiki/kojiki/1:1",
+            "why": "Kojiki: the deities born when Heaven and Earth began"
+          },
+          {
+            "ref": "nihongi/nihongi/1:1",
+            "why": "Nihongi: Heaven and Earth not yet separated, a chaotic mass like an egg"
+          }
+        ]
+      },
+      "indigenous": {
+        "pin": [
+          {
+            "ref": "popol-vuh-full/popol-vuh-full/2:2",
+            "why": "Popol Vuh: there was only the sky and the sea, before anything was made"
+          },
+          {
+            "ref": "navaho/navaho/1:1",
+            "why": "Navajo emergence story: the first world, as the colours rose in each direction"
+          }
+        ]
+      },
+      "greco-roman": {
+        "pin": [
+          {
+            "ref": "hesiod/theogony/1:8",
+            "why": "Hesiod's Theogony: at the first Chaos came to be, then Earth"
+          },
+          {
+            "ref": "metamorphoses/metamorphoses/7:16",
+            "why": "Ovid: sea, earth and heaven one face of nature, named Chaos"
+          }
+        ]
+      },
+      "sikhism": {
+        "pin": [
+          {
+            "ref": "ggs/raag-maaroo/47:23",
+            "why": "Maaroo, First Mehl: for endless eons there was only utter darkness"
+          },
+          {
+            "ref": "ggs/raag-maaroo/47:25",
+            "why": "no day or night, no moon or sun; God sat in primal Samaadhi"
+          },
+          {
+            "ref": "ggs/opening-banis-japji-so-dar-sohila/3:56",
+            "why": "Japji: You created the vast expanse of the Universe with One Word"
+          }
+        ]
       }
     },
     "crime-punishment": {
@@ -4547,7 +4726,17 @@
         "exclude": {
           "book-of-the-dead/book-of-the-dead/57:3": "b: command of water spell"
         },
-        "hide": "Gilgamesh flood tablet not found on the site"
+        "pin": [
+          {
+            "ref": "gilgamesh/gilgamesh/11:2",
+            "why": "Gilgamesh XI: Uta-Napishtim tells how the gods purposed a deluge and Ea warned him"
+          },
+          {
+            "ref": "gilgamesh/gilgamesh/11:11",
+            "why": "Gilgamesh XI: the deluge; the gods themselves afraid, Ishtar cries out"
+          }
+        ],
+        "only": true
       },
       "hinduism": {
         "exclude": {
@@ -4558,12 +4747,13 @@
         },
         "pin": [
           {
-            "ref": "mahabharata/mbh3/186:4",
-            "why": "Manu and the fish: the world flooded, the boat saved"
+            "ref": "mahabharata/mbh3/186:3",
+            "why": "The fish warns Manu of the coming doom and tells him to build an ark",
+            "at": "The mobile and immobile divisions of the creation"
           },
           {
-            "ref": "mahabharata/mbh3/186:2",
-            "why": "Opening of the Manu flood story"
+            "ref": "mahabharata/mbh3/186:4",
+            "why": "Manu and the fish: the world flooded, the boat saved"
           }
         ],
         "only": true
@@ -4577,11 +4767,11 @@
         "pin": [
           {
             "ref": "vendidad/vendidad/2:25",
-            "why": "Yima told to build the Vara to save seed of all life (from killing winter)"
+            "why": "found by similarity, kept in the Dec 23 review (a parallel: Yima's Vara shelters the seed of life from a killing winter, not a flood)"
           },
           {
             "ref": "vendidad/vendidad/2:22",
-            "why": "The warning of the fatal winter"
+            "why": "found by similarity, kept in the Dec 23 review (a parallel: Yima's Vara shelters the seed of life from a killing winter, not a flood)"
           }
         ],
         "only": true
@@ -4635,7 +4825,8 @@
         "pin": [
           {
             "ref": "metamorphoses/metamorphoses/7:80",
-            "why": "Deucalion and Pyrrha in their little ship"
+            "why": "Deucalion and Pyrrha in their little ship",
+            "at": "There a lofty mountain rises"
           }
         ],
         "only": true
@@ -4652,6 +4843,47 @@
           }
         ],
         "only": true
+      },
+      "christianity": {
+        "pin": [
+          {
+            "ref": "bible/gen/6:17",
+            "why": "God announces the flood of waters"
+          },
+          {
+            "ref": "bible/gen/9:13",
+            "why": "The rainbow, sign of the covenant after the flood"
+          },
+          {
+            "ref": "bible/heb/11:7",
+            "why": "By faith Noah prepared a ship: the New Testament reading of the story"
+          }
+        ]
+      },
+      "indigenous": {
+        "pin": [
+          {
+            "ref": "popol-vuh-full/popol-vuh-full/4:1",
+            "why": "Popol Vuh: a great flood ends the people of wood"
+          },
+          {
+            "ref": "navaho/navaho/1:46",
+            "why": "Navajo emergence story: the waters rise high as mountains"
+          }
+        ]
+      },
+      "confucianism": {
+        "pin": [
+          {
+            "ref": "shu-king/shu-king/1:11",
+            "why": "Canon of Yao: the waters of the inundation overtop the hills"
+          },
+          {
+            "ref": "mencius/mencius/6:9",
+            "why": "Mencius: in Yao's time the waters flooded the Middle Kingdom and Yu brought them under control",
+            "at": "In the time of Yao"
+          }
+        ]
       }
     },
     "forbidden-love": {
@@ -4698,12 +4930,16 @@
             "why": "Jesus: forgive others and the Father forgives you; plain scripture statement should lead, not a catechism gloss on 'as'"
           },
           {
-            "ref": "bible/col/3:13",
-            "why": "forgive each other as Christ forgave you"
+            "ref": "bible/luk/23:34",
+            "why": "Jesus on the cross: Father, forgive them"
           },
           {
             "ref": "bible/mat/18:22",
             "why": "forgive seventy times seven"
+          },
+          {
+            "ref": "bible/col/3:13",
+            "why": "forgive each other as Christ forgave you"
           },
           {
             "ref": "trent-catechism/part-4/7:33",
@@ -4888,6 +5124,10 @@
         },
         "pin": [
           {
+            "ref": "analects/analects/14:36",
+            "why": "Recompense injury with justice, and kindness with kindness"
+          },
+          {
             "ref": "analects/analects/15:23",
             "why": "reciprocity: what you do not want done to yourself, do not do to others"
           },
@@ -5024,6 +5264,22 @@
           }
         ],
         "only": true
+      },
+      "hinduism": {
+        "pin": [
+          {
+            "ref": "mahabharata/mbh3/29:3",
+            "why": "Kashyapa's verses Yudhishthira quotes: forgiveness is virtue, forgiveness is sacrifice",
+            "at": "'Forgiveness is virtue"
+          },
+          {
+            "ref": "gita/gita/16:3",
+            "why": "Gita: forgiveness among the qualities of one born with the divine properties"
+          }
+        ]
+      },
+      "shinto": {
+        "hide": "Only Prince Shotoku's Seventeen-Article Constitution (Nihongi 22) speaks to it, and its thought is Buddhist and Confucian, not a Shinto teaching on forgiveness"
       }
     },
     "freedom": {
@@ -5750,11 +6006,8 @@
         "pin": [
           {
             "ref": "leviathan/leviathan/15:60",
-            "why": "Do not that to another which thou wouldest not have done to thyself"
-          },
-          {
-            "ref": "kant-groundwork/kant-groundwork/3:53",
-            "why": "Do not use another merely as means"
+            "why": "Do not that to another which thou wouldest not have done to thyself",
+            "at": "they have been contracted into one easie sum"
           }
         ],
         "only": true
@@ -5769,7 +6022,8 @@
         "pin": [
           {
             "ref": "talmud/shabbat/31:6",
-            "why": "Hillel: what is hateful to you do not do to another; that is the whole Torah"
+            "why": "Hillel: what is hateful to you do not do to another; that is the whole Torah",
+            "at": "The same gentile came before Hillel"
           },
           {
             "ref": "tanakh/lev/19:18",
@@ -5891,7 +6145,8 @@
         "pin": [
           {
             "ref": "mahabharata/mbh13/113:2",
-            "why": "Never do to another what is injurious to oneself"
+            "why": "Never do to another what is injurious to oneself",
+            "at": "One should never do that to another"
           }
         ],
         "only": true
@@ -5963,6 +6218,10 @@
           "aqdas/aqdas/1:40": "b: possessions"
         },
         "pin": [
+          {
+            "ref": "hidden-words/hw/1:29",
+            "why": "Ascribe not to any soul that which thou wouldst not have ascribed to thee"
+          },
           {
             "ref": "hidden-words/hw/2:43",
             "why": "found by similarity, kept in the Dec 23 review"
@@ -11996,6 +12255,10 @@
         },
         "pin": [
           {
+            "ref": "tanakh/gen/2:7",
+            "why": "God breathed into his nostrils the breath of life; and man became a living soul"
+          },
+          {
             "ref": "talmud/berakhot/60:34",
             "why": "'My God, the soul You have placed within me is pure'"
           },
@@ -12024,6 +12287,10 @@
           "summa/summa-1/75:1": "a: opens with 'Objection 1: the soul is a body'"
         },
         "pin": [
+          {
+            "ref": "bible/mat/10:28",
+            "why": "Jesus: those who kill the body are not able to kill the soul"
+          },
           {
             "ref": "calvin-institutes/institutes-1/15:2",
             "why": "man is soul and body; the soul immortal and nobler"
@@ -12152,6 +12419,46 @@
           }
         ],
         "only": true
+      },
+      "islam": {
+        "pin": [
+          {
+            "ref": "quran/quran/17:85",
+            "why": "The Spirit is by command of my Lord"
+          },
+          {
+            "ref": "quran/quran/91:7",
+            "why": "By a soul and Him who perfected it"
+          },
+          {
+            "ref": "quran/quran/91:8",
+            "why": "and inspired it with conscience of wrong and right"
+          }
+        ]
+      },
+      "sikhism": {
+        "pin": [
+          {
+            "ref": "ggs/raag-aasaa/95:5",
+            "why": "O my mind, you are the embodiment of the Divine Light"
+          }
+        ]
+      },
+      "secular": {
+        "pin": [
+          {
+            "ref": "plato-dialogues/phaedo/1:325",
+            "why": "Phaedo: the soul is in the very likeness of the divine, and immortal"
+          }
+        ]
+      },
+      "yoga": {
+        "pin": [
+          {
+            "ref": "yoga-sutras/ys/1:3",
+            "why": "Yoga Sutra 1.3: then the Seer abides in his own nature"
+          }
+        ]
       }
     },
     "time": {

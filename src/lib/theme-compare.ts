@@ -58,7 +58,7 @@ export type CompareCell<P> = { trad: string; name: string; passage: P | null };
 
 /**
  * Row by row: each tradition's 1st passage side by side, then each one's 2nd, and so on (each tradition's own order:
- * closest to the theme first). A tradition with fewer passages leaves its cell empty (null) in the later rows.
+ * its chosen classics first, where a review picked them, then the closest to the theme). A tradition with fewer passages leaves its cell empty (null) in the later rows.
  */
 export function pairRows<P>(traditions: readonly { id: string; name: string; passages: readonly P[] }[], ids: readonly string[]): CompareCell<P>[][] {
   const chosen = ids.map((id) => traditions.find((t) => t.id === id)).filter((t): t is (typeof traditions)[number] => !!t);
@@ -66,6 +66,17 @@ export function pairRows<P>(traditions: readonly { id: string; name: string; pas
   const rows: CompareCell<P>[][] = [];
   for (let i = 0; i < n; i++) rows.push(chosen.map((t) => ({ trad: t.id, name: t.name, passage: i < t.passages.length ? t.passages[i] : null })));
   return rows;
+}
+
+/**
+ * How the rows stand on chosen passages (a tradition's classics, picked in a review: data/themes-curation.json pins,
+ * first in its list): `all` the leading rows whose every cell is a chosen passage (the note then says "rows 1 to N"),
+ * `some` the rows with at least one.
+ */
+export function chosenRows<P extends { chosen?: boolean }>(rows: readonly CompareCell<P>[][]): { all: number; some: number } {
+  let all = 0;
+  while (all < rows.length && rows[all].every((c) => !!c.passage && !!c.passage.chosen)) all++;
+  return { all, some: rows.filter((r) => r.some((c) => !!c.passage && !!c.passage.chosen)).length };
 }
 
 /** A query value for a ref, with its slashes and colon left readable ("bible/mat/6:14"). */

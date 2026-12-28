@@ -71,7 +71,7 @@ export default async function TraditionOnThemePage({ params }: Props) {
     <ThemeTraditionPage
       theme={{ id: s.id, name: s.name, group: s.group, text: s.text }}
       tradition={{ id: tr.id, name: tr.name }}
-      groups={groupByShelf(tr.passages.map((p) => ({ ref: p.ref, text: p.text })))}
+      groups={groupByShelf(tr.passages.map((p) => ({ ref: p.ref, text: p.text, ...(p.chosen ? { chosen: p.chosen } : {}), ...(p.ai ? { ai: p.ai } : {}) })))}
       others={t.traditions.filter((x) => x.id !== tr.id).map((x) => ({ id: x.id, name: x.name }))}
       related={rel}
     />

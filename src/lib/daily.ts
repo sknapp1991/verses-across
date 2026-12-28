@@ -198,3 +198,42 @@ export function dailyOnDay(day: number, chosen: readonly string[] = [], religion
 export const DAILY_LIST: readonly Daily[] = LIST;
 export const DAILY_LIST_V1: readonly Daily[] = LIST_V1;
 export const todayKey = (date = new Date()) => `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+
+/* ---------- the day's text, precomputed (test round Dec 28: Home's verse came from a 122 KB book file) ---------- */
+
+/**
+ * A short fingerprint of the current list (FNV-1a over its entries): the folder public/daily/<hash>/ holds one small
+ * file per entry, so a changed list gets a new folder and an old cached file can never be read for the wrong verse.
+ */
+export const DAILY_HASH = (() => {
+  let h = 0x811c9dc5;
+  const s = LIST.map((d) => `${d.work}/${d.book}/${d.chapter}/${d.verse}`).join("|");
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, "0");
+})();
+
+/**
+ * One entry's file (scripts/build-daily-verses.mts): the passage and its text in each English version of the work
+ * (and the default one), so Home shows the verse from a ~1 KB file instead of the whole book.
+ */
+export type DailyFile = { work: string; book: string; chapter: number; verse: string; t: Record<string, string> };
+
+/** The address of a passage's small file (public/daily/<hash>/<n>.json), or null when it isn't in the current list. */
+export function dailyFileUrl(d: Daily): string | null {
+  for (let i = 0; i < LIST.length; i++) {
+    const x = LIST[i];
+    if (x.work === d.work && x.book === d.book && x.chapter === d.chapter && x.verse === d.verse) return `/daily/${DAILY_HASH}/${i}.json`;
+  }
+  return null;
+}
+
+/** The text of `d` in `version` from its small file, when the file is that passage's and has that version. */
+export function textFromDailyFile(file: unknown, d: Daily, version: string): string | undefined {
+  const f = file as Partial<DailyFile> | null;
+  if (!f || f.work !== d.work || f.book !== d.book || f.chapter !== d.chapter || f.verse !== d.verse || !f.t) return undefined;
+  const t = f.t[version];
+  return typeof t === "string" && t ? t : undefined;
+}

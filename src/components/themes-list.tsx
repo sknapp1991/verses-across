@@ -90,8 +90,8 @@ export function ThemesIndex({ themes }: { themes: ThemeSummary[] }) {
               : "One theme, every tradition: the passages that speak most closely to it in each scripture, side by side, and the Library's books that echo it."}
           </p>
           <p>
-            The passages are found by comparing meaning (the same method as the cross references), not chosen by hand, so
-            some will fit better than others. Each theme&rsquo;s one-line description was written with AI. Study guides,
+            Most passages are found by comparing meaning (the same method as the cross references), so some will fit better
+            than others; where a review picked a tradition&rsquo;s classic passages on a theme, they lead and are marked &ldquo;chosen&rdquo; (the review was done with AI and checked against the texts). Each theme&rsquo;s one-line description was written with AI. Study guides,
             quizzes and lesson plans built on these are{" "}
             <Link href="/coming-soon" className={a}>
               coming
@@ -110,7 +110,7 @@ export function ThemesIndex({ themes }: { themes: ThemeSummary[] }) {
         id="browse"
         kicker="Browse"
         title="Every theme, by group"
-        lede={<p className="text-sm text-faint">Bigger words reach more {lib ? "books" : "traditions"}. Descriptions written with AI; passages found by meaning, not chosen by hand.</p>}
+        lede={<p className="text-sm text-faint">Bigger words reach more {lib ? "books" : "traditions"}. Descriptions written with AI; passages found by meaning, a tradition’s classics chosen in a review with AI where marked.</p>}
       >
         <ThemesBrowser themes={themes} />
       </FlowSection>

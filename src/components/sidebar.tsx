@@ -486,10 +486,11 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 
       {/* (not on Home: its Today card shows the verse of the day. Simple mode only since Dec 24, my brother, hub
           87b47407: "lets remove the verse of the day from the left navigation bar in advanced mode"; hidden by CSS
-          before the first paint, so neither mode's menu jumps; Home's Today card keeps it in both modes) */}
+          before the first paint, so neither mode's menu jumps; Home's Today card keeps it in both modes; `lazy`: its
+          text is fetched only once the card is on screen, so Advanced and a closed menu never ask) */}
       {!q && side === "scriptures" && !home && (
         <div className={SIMPLE}>
-          <DailyVerse versionsFor={(w) => (w === ref.work ? versions : (DEFAULT_VERSIONS[w] ?? []))} onNavigate={onNavigate} />
+          <DailyVerse lazy versionsFor={(w) => (w === ref.work ? versions : (DEFAULT_VERSIONS[w] ?? []))} onNavigate={onNavigate} />
         </div>
       )}
       {!q && cont && (
@@ -969,7 +970,8 @@ function MenuRows({ home, onNavigate }: { home: boolean; onNavigate?: () => void
     onNavigate?.();
     f();
   };
-  const row = "flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] font-medium text-ink hover:bg-raised desk:min-h-9 desk:gap-2 desk:rounded-lg desk:px-2 desk:text-sm";
+  // (desk: 6px gaps, so "Progress" and its level fit a 288px menu's half: it read "Progre…" on a tablet, test round Dec 28)
+  const row = "flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left text-[15px] font-medium text-ink hover:bg-raised desk:min-h-9 desk:gap-1.5 desk:rounded-lg desk:px-1.5 desk:text-sm";
   const icon = "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent desk:h-6 desk:w-6 desk:rounded-md";
   const ROW: Record<MenuRow | "progress" | "articles" | "lab" | "themes", { label: string; icon: React.ReactNode; act?: () => void; href?: string; cls?: string }> = {
     home: { label: "Home", icon: <HomeIcon width={18} height={18} /> },

@@ -89,11 +89,18 @@ export function ModeSwitch() {
         })}
       </div>
     </div>
-      {mode !== null && (
-        <button type="button" onClick={() => openTour()} data-hm-target="" className="min-h-11 text-sm text-accent underline-offset-2 hover:underline">
-          {mode === "simple" ? "Take a 30-second tour" : "Take the tour"}
-        </button>
-      )}
+      {/* (its room is kept before the mode is known, so Home's top doesn't grow by a row on load: test round Dec 28,
+          layout shift) */}
+      <button
+        type="button"
+        onClick={() => openTour()}
+        data-hm-target=""
+        aria-hidden={mode === null || undefined}
+        tabIndex={mode === null ? -1 : undefined}
+        className={`${mode === null ? "invisible" : ""} min-h-11 text-sm text-accent underline-offset-2 hover:underline`}
+      >
+        {mode === "simple" ? "Take a 30-second tour" : "Take the tour"}
+      </button>
     </div>
   );
 }

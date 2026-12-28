@@ -14,7 +14,7 @@ import { groupTone, THEMES_PAINTING } from "@/lib/themes-browse";
 import { MAX_COMPARE, sideBySideHref, toggleWith, writeWith, deepDiveHref, type DeepGroup } from "@/lib/theme-compare";
 import { ToolShell, type ShellSection } from "./lab/tool-shell";
 import { ThemesTopBar } from "./themes-top-bar";
-import { ThemesWash, TraditionMark } from "./theme-marks";
+import { CHOSEN_NOTE, PassageTags, ThemesWash, TraditionMark } from "./theme-marks";
 import { useReaderTab } from "./themes-list";
 
 const noop = () => () => {};
@@ -59,6 +59,8 @@ export function ThemeTraditionPage({
   useReaderTab();
   const [picked, setPicked] = useState<string[]>([]);
   const count = groups.reduce((n, g) => n + g.books.reduce((m, b) => m + b.passages.length, 0), 0);
+  // how many were picked in a review as the tradition's classics on the theme (marked "chosen")
+  const nChosen = groups.reduce((n, g) => n + g.books.reduce((m, b) => m + b.passages.filter((p) => p.chosen).length, 0), 0);
   const sections: ShellSection[] = [
     ...groups.map((g) => ({ id: `sh-${g.id}`, label: g.name, trad: tradition.id })),
     ...(others.length ? [{ id: "trad-compare", label: "Compare with another" }] : []),
@@ -81,7 +83,9 @@ export function ThemeTraditionPage({
         <div className="space-y-2">
           <p>{theme.text}</p>
           <p className="text-sm">
-            {`${count} passages in ${tradition.name} closest to this theme, found by AI comparing meaning (the closest few, not every mention), in the order its texts stand, so you can follow it from one to the next.`}
+            {nChosen
+              ? `${count} passages in ${tradition.name} on this theme (a few, not every mention), in the order its texts stand, so you can follow it from one to the next: ${nChosen === count ? "all" : nChosen} chosen in a review (done with AI, checked against the texts) as its classics on the theme${nChosen === count ? "" : ", the rest found by AI comparing meaning"}.`
+              : `${count} passages in ${tradition.name} closest to this theme, found by AI comparing meaning (the closest few, not every mention), in the order its texts stand, so you can follow it from one to the next.`}
           </p>
           <p className="flex flex-wrap gap-x-4 text-sm">
             <Link href={`/themes/${theme.id}`} className={LINK}>
@@ -114,6 +118,7 @@ export function ThemeTraditionPage({
                           <p className="font-serif text-[1.05rem] leading-relaxed text-ink">{p.text}</p>
                           <div className="flex flex-wrap items-center gap-x-3">
                             <PassageLink p={p} />
+                            <PassageTags p={p} />
                             <button
                               type="button"
                               aria-pressed={on}
@@ -141,7 +146,7 @@ export function ThemeTraditionPage({
           <div role="region" aria-label="Picked passages" aria-live="polite" className="th-pick-bar sticky bottom-3 z-20 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-line bg-paper px-4 py-2 shadow-lg">
             <p className="min-w-0 flex-1 text-sm text-ink">{picked.map(label).join(" · ")}</p>
             {picked.length >= 2 ? (
-              <Link href={sideBySideHref(picked, theme.id)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-medium text-accent-ink outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <Link prefetch={false} href={sideBySideHref(picked, theme.id)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-accent px-4 text-sm font-medium text-accent-ink outline-none focus-visible:ring-2 focus-visible:ring-accent">
                 {`Read ${picked.length} side by side`} <span aria-hidden>→</span>
               </Link>
             ) : (
@@ -194,8 +199,8 @@ export function ThemeTraditionPage({
         )}
 
         <p className="text-xs text-faint">
-          The passages were found by AI comparing meaning, not chosen by hand, so some will fit the theme better than
-          others. The theme’s one-line description was written with AI; each shelf’s note is the library’s own. The painting
+          {nChosen ? CHOSEN_NOTE : "The passages were found by AI comparing meaning, not chosen by hand."} Some will fit the
+          theme better than others. The theme’s one-line description was written with AI; each shelf’s note is the library’s own. The painting
           was made with AI.
         </p>
       </div>

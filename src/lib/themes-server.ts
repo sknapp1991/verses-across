@@ -53,7 +53,7 @@ export function loadThemeServer(id: string): Promise<Theme | null> {
   return p;
 }
 
-const seedPassage = ({ ref, text }: ThemePassage): SeedPassage => ({ ref, text });
+const seedPassage = ({ ref, text, chosen, ai }: ThemePassage): SeedPassage => ({ ref, text, ...(chosen ? { chosen } : {}), ...(ai ? { ai } : {}) });
 
 /** The theme trimmed to what the page shows at first (search engines read this; the reader sees it at once). */
 export function themeSeed(t: Theme): ThemeSeed {

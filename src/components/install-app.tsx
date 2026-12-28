@@ -19,6 +19,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { toast } from "@/lib/ui-store";
 import { CloseIcon, ShareIcon } from "./icons";
+import { FRONT_DOOR_KEY, doorVisit, installMayOffer } from "@/lib/front-door";
 
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
 
@@ -140,13 +141,15 @@ export function InstallCard() {
       if (document.visibilityState !== "visible") return;
       readMs += STEP;
       if (readMs < WAIT_MS) return;
-      let tourDone = true;
+      // After the tour, or the front door (which takes the tour's place for new readers), but never on the door's
+      // own first visit: one prompt at a time (front-door.ts installMayOffer)
+      let may = true;
       try {
-        tourDone = localStorage.getItem("va-tour:v1") === "done";
+        may = installMayOffer(localStorage.getItem("va-tour:v1") === "done", localStorage.getItem(FRONT_DOOR_KEY), doorVisit());
       } catch {
         /* private mode */
       }
-      if (!tourDone || document.querySelector("dialog[open], .news-card, .ask-hint") || document.querySelector('[aria-label="Read aloud"]')) return;
+      if (!may || document.querySelector("dialog[open], .news-card, .ask-hint") || document.querySelector('[aria-label="Read aloud"]')) return;
       window.clearInterval(t);
       setOpen(true);
     }, STEP);

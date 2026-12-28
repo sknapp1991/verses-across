@@ -6,10 +6,13 @@ Similarity alone picked badly for small traditions (Dec 23 fairness test, docs/u
 a materialist creed that a Jain sutra quotes to refute it shown as Jain teaching, "(A heretic may say)",
 a Bahá'í fine on adultery leading Forgiveness, a Jain rule on disposing of excrement leading Afterlife,
 Quran warfare verses leading "Loving enemies". So a candidate is now also checked against the curation file
-data/themes-curation.json (the rules and every hand decision live there, reviewed, with a reason each):
+data/themes-curation.json (the rules and every review decision live there, reviewed, with a reason each):
 
   exclude      a passage never shown (global, or for one theme and tradition)
-  pin          passages a tradition leads with on a theme (read in context: the tradition's own view)
+  pin          passages a tradition leads with on a theme (read in context: the tradition's own view). A pin whose
+               why says what it says was chosen (written out with "chosen": true, marked on the page); one whose why
+               starts "found by similarity" was one of the AI's own picks, kept (no mark). "at": the words its
+               excerpt starts from, when the passage sits deep in a long verse (the Mahabharata's golden rule).
   only         a reviewed tradition shows its pins and nothing else (no unreviewed passages filled in after them)
   hide         a tradition shown nothing on a theme (nothing on the site states its view: no bad fit instead)
   patterns     opponent   the verse voices a view the text refutes, a heretic, an elided formula
@@ -30,6 +33,11 @@ from collections import defaultdict
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CURATION = os.path.join(ROOT, "data", "themes-curation.json")
 TEXTS = os.path.join(ROOT, "public", "texts")
+# a pin whose why starts so was found by similarity and kept in a review, not chosen as the passage (no "chosen" mark)
+KEPT = "found by similarity"
+# versions that are AI translations (data/catalog.json kind "ai"): a passage read from one is written out "ai": true
+# and labelled "AI translation" on the page, chosen or not
+AI_VERSIONS = {v["id"] for v in json.load(open(os.path.join(ROOT, "data", "catalog.json"), encoding="utf8"))["versions"] if v.get("kind") == "ai"}
 
 
 def load_curation():
@@ -62,6 +70,18 @@ class Texts:
                 before = [(y.get("t") or "").strip() for y in vs[max(0, i - 2):i]]
                 return (x.get("t") or "").strip()[:1200], before
         return None, []
+
+    def is_ai(self, ref):
+        """Whether the version this ref's words are read from is an AI translation."""
+        return self.embed.get(ref.split("/", 1)[0], "") in AI_VERSIONS
+
+    def full(self, ref):
+        """The whole verse, spaces evened out (verse() cuts at 1,200 characters)."""
+        m = re.match(r"^([^/]+)/([^/]+)/(\d+):(.+)$", ref)
+        for x in self.chapter(m.group(1), m.group(2), int(m.group(3))):
+            if str(x["v"]) == m.group(4):
+                return " ".join((x.get("t") or "").split())
+        return ""
 
 
 LEAD_JUNK = re.compile(r"^(?:\s|\d+[.:)]?|[ivxl]+\.|\(ll?\.[^)]*\)|\([^)]{0,12}\)|['\"\u2018\u2019\u201c\u201d(\[])+", re.I)
@@ -118,7 +138,19 @@ def pick(theme, cands, texts, cur, pat, per_trad, per_chapter, min_score, min_ch
             t, _ = texts.verse(ref)
             if not t:
                 raise SystemExit(f"themes-curation: pinned {ref} ({theme['id']}/{r}) not found in the texts")
-            got.append({"ref": ref, "text": excerpt(t), "score": round(score_of.get(ref, min_score) * 100)})
+            shown = excerpt(t)
+            if pin.get("at"):
+                full = texts.full(ref)
+                i = full.find(pin["at"])
+                if i < 0:
+                    raise SystemExit(f"themes-curation: pinned {ref} ({theme['id']}/{r}) hasn't got the words {pin['at']!r}")
+                shown = ("… " if i else "") + excerpt(full[i:])
+            p = {"ref": ref, "text": shown, "score": round(score_of.get(ref, min_score) * 100)}
+            if not pin.get("why", "").startswith(KEPT):
+                p["chosen"] = True
+            if texts.is_ai(ref):
+                p["ai"] = True
+            got.append(p)
             seen.add(ref)
             said.add(key(t))
             w, b, c = ref.rsplit(":", 1)[0].rsplit("/", 2)
@@ -142,7 +174,7 @@ def pick(theme, cands, texts, cur, pat, per_trad, per_chapter, min_score, min_ch
             per_ch[(w, b, c)] += 1
             seen.add(ref)
             said.add(key(t))
-            got.append({"ref": ref, "text": excerpt(t), "score": round(sc * 100)})
+            got.append({"ref": ref, "text": excerpt(t), "score": round(sc * 100), **({"ai": True} if texts.is_ai(ref) else {})})
         if got:
             out[r] = got
     return out

@@ -71,3 +71,43 @@ export function ThemesWash({ tone }: { tone?: string }) {
     </div>
   );
 }
+
+/** What a passage marked "chosen" means, said once on each page that marks them (the notes in theme-view, -compare, -tradition). */
+export const CHOSEN_NOTE =
+  "Passages marked “chosen” were picked in a review as classic passages of their tradition on the theme (the review was done with AI and checked against the texts); the rest were found by AI comparing meaning.";
+
+/**
+ * The quiet "chosen" tag beside a passage's reference: picked in a review as one of the tradition's classic passages on
+ * the theme (data/themes-curation.json), not found by similarity. Words, not a symbol, so it reads the same everywhere.
+ */
+export function ChosenMark() {
+  return (
+    <span className="th-chosen inline-flex items-center text-xs text-faint" title="Picked in a review (done with AI, checked against the texts) as a classic passage of this tradition on the theme">
+      chosen
+      <span className="sr-only"> as a classic passage on this theme</span>
+    </span>
+  );
+}
+
+/**
+ * "AI translation" beside a passage's reference when its words come from an AI translation (data/catalog.json kind
+ * "ai": the theme build writes "ai": true), so a passage, chosen or not, never passes for a published translation.
+ */
+export function AiMark() {
+  return (
+    <span className="th-ai inline-flex items-center text-xs text-faint" title="These words are from an AI translation (the site's own), not a published one">
+      AI translation
+    </span>
+  );
+}
+
+/** The quiet tags after a passage's reference: "AI translation", then "chosen" (nothing when neither). */
+export function PassageTags({ p }: { p: { chosen?: boolean; ai?: boolean } }) {
+  if (!p.chosen && !p.ai) return null;
+  return (
+    <>
+      {p.ai && <AiMark />}
+      {p.chosen && <ChosenMark />}
+    </>
+  );
+}

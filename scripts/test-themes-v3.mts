@@ -71,7 +71,7 @@ const most = scr.slice().sort((a, b) => b.traditions - a.traditions)[0];
 eq(sizes.get(most.id), 4, `${most.name} is biggest`);
 eq(cloudSizes([scr[0], { ...scr[1], traditions: scr[0].traditions }]).get(scr[0].id), 2, "all the same: the middle size");
 eq(cloudSizes(lib).size, lib.length, "Library themes sized by books");
-eq(themeCounts(ALL.filter((t) => t.id === "forgiveness")[0]), "17 traditions · 8 books · 81 passages", "counts line (the ticket's example, with the books back)");
+eq(themeCounts(ALL.filter((t) => t.id === "forgiveness")[0]), "16 traditions · 8 books · 81 passages", "counts line (the ticket's example, with the books back)");
 ok(/^\d+ books? · \d+ passages?$/.test(themeCounts(lib[0])), "Library counts in books");
 // next in group: same group, same side, round to the first
 for (const t of scr) {

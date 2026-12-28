@@ -353,7 +353,7 @@ for (const side of ["scriptures", "library"] as Side[]) {
     if (d.length > 160 || !d.startsWith(s.text.trim().slice(0, 40))) wrong.push(`${s.id} (description)`);
   }
   check("every scripture theme's title and description", wrong, []);
-  check("forgiveness's title", themeQueryTitle(full.get("forgiveness")!, 4), "What the Bible, the Quran, the Gita, the Talmud and 13 more traditions and thinkers say about forgiveness");
+  check("forgiveness's title", themeQueryTitle(full.get("forgiveness")!, 4), "What the Bible, the Quran, the Mahabharata, the Talmud and 12 more traditions and thinkers say about forgiveness");
 
   // related themes: a synthetic set, then the real ones
   const shapes: ThemeShape[] = [

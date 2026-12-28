@@ -21,6 +21,7 @@ import { FindsSlot } from "./founder-gate";
 import { SyncDialog } from "./sync-dialog";
 import { DownloadsDialog } from "./downloads-dialog";
 import { Tour } from "./tour";
+import { FrontDoorHint } from "./front-door";
 import { GroupInvite, GroupsPanel } from "./groups-section";
 import { InstallCard } from "./install-app";
 import { ColoursNews } from "./colours-news";
@@ -140,7 +141,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { panel, toast, tabs } = useUi();
   // The phone's bottom tab bar (bottom-tabs.tsx) is fixed over the bottom of <main>. A chapter's own scroller pads its
   // end (reader.tsx); Home and the tradition pages have none, so <main> leaves the bar's room (0 when the bar is off).
-  const onChapter = /^\/read\/[^/]+\/[^/]+\/\d+/.test(usePathname());
+  const pathname = usePathname();
+  const onChapter = /^\/read\/[^/]+\/[^/]+\/\d+/.test(pathname);
   const wide = useMediaQuery(WIDE_QUERY, true);
   const { xrefMode } = useSettings();
   // Phone, reading a chapter: Original words and Commentary dock as a two-position sheet over the text (phone-sheets.tsx,
@@ -225,6 +227,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <GroupInvite />
       <InstallCard />
       <ColoursNews />
+      {SITE_SIDE === "scriptures" && <FrontDoorHint pathname={pathname} />}
       <DayFilledBuzz />
 
       {toast && <Toast key={toast.id} text={toast.text} />}

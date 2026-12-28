@@ -77,7 +77,9 @@ export default function Root() {
               <h1 className="min-w-0 font-serif text-4xl font-semibold leading-tight text-ink md:text-5xl">
                 {SITE_NAME}
                 <span className="sr-only">: </span>
-                <span className="mt-1.5 block font-sans text-base font-normal leading-snug text-muted md:text-lg">{homeLine(library, false)}</span>
+                {/* (both modes' lines, as the app's Home: CSS shows the reader's before the first paint, so nothing moves) */}
+                <span className="adv-only mt-1.5 block font-sans text-base font-normal leading-snug text-muted md:text-lg">{homeLine(library, false)}</span>
+                <span className="simple-only mt-1.5 block font-sans text-base font-normal leading-snug text-muted md:text-lg">{homeLine(library, true)}</span>
               </h1>
               {/* (the app's Home replaces everything below once JavaScript runs: .root-links keeps its room, hidden) */}
               <div className="root-links max-w-3xl">

@@ -6,7 +6,12 @@
 import { findBook } from "./catalog";
 import { passageRef } from "./passage-ref";
 
-export type ThemePassage = { ref: string; text: string; score: number };
+/**
+ * `chosen`: picked in a review as one of the tradition's classic passages on the theme, read in its text
+ * (data/themes-curation.json pins; scripts/themes/pick.py); the rest were found by AI comparing meaning. `ai`: its words
+ * are from an AI translation (labelled so on the page).
+ */
+export type ThemePassage = { ref: string; text: string; score: number; chosen?: true; ai?: true };
 export type ThemeSummary = { id: string; name: string; group: string; text: string; side: "scriptures" | "library"; traditions: number; books: number; passages: number };
 export type Theme = Omit<ThemeSummary, "traditions" | "books" | "passages"> & {
   traditions: { id: string; name: string; passages: ThemePassage[] }[];
@@ -15,7 +20,7 @@ export type Theme = Omit<ThemeSummary, "traditions" | "books" | "passages"> & {
   hidden?: string[];
 };
 /** A theme trimmed to what its page shows at first, with how many more each list has (server-rendered, themes-server.ts). */
-export type SeedPassage = Pick<ThemePassage, "ref" | "text">;
+export type SeedPassage = Pick<ThemePassage, "ref" | "text" | "chosen" | "ai">;
 export type ThemeSeed = Omit<Theme, "traditions" | "books"> & {
   traditions: { id: string; name: string; passages: SeedPassage[]; more: number }[];
   books: { work: string; title: string; passages: SeedPassage[]; more: number }[];

@@ -115,7 +115,7 @@ ok(!/(bg|text|border|ring)-[a-z-]+\/\d+/.test(src.replace(/\/\/.*$/gm, "")), "no
   // (the tour: the link under the mode switch at the top of Home, in both modes now: today-card.tsx ModeSwitch)
   const today = readFileSync("src/components/today-card.tsx", "utf8");
   const sw = today.slice(today.indexOf("export function ModeSwitch"), today.indexOf("/* ---------- the one-time note"));
-  ok(/\{mode !== null && \(\s*<button type="button" onClick=\{\(\) => openTour\(\)\}[^>]*min-h-11/.test(sw) && /"Take a 30-second tour" : "Take the tour"/.test(sw), "the tour: up top under the mode switch, both modes, 44px (none until mounted: no mismatch)");
+  ok(/onClick=\{\(\) => openTour\(\)\}[\s\S]{0,200}tabIndex=\{mode === null \? -1 : undefined\}[\s\S]{0,120}mode === null \? "invisible"[\s\S]{0,80}min-h-11/.test(sw) && /"Take a 30-second tour" : "Take the tour"/.test(sw), "the tour: up top under the mode switch, both modes, 44px (its room kept but invisible and unfocusable until the mode is known: no shift, no mismatch)");
   const top = src.slice(src.indexOf("hm-top-intro"), src.indexOf('className="hm-top-today'));
   ok(/<ModeSwitch \/>/.test(top), "the mode switch (with the tour) is in Home's first screen");
   const more = src.slice(src.indexOf('aria-labelledby="home-more"'), src.indexOf("</section>", src.indexOf('aria-labelledby="home-more"')));

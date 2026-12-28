@@ -48,6 +48,7 @@ import { SocialRow } from "./social-row";
 import { traditionTag } from "@/lib/palette";
 import { requestColoursNews } from "./colours-news";
 import { exploreList, homeNote } from "@/lib/my-scriptures";
+import { doorVisit } from "@/lib/front-door"; // (the front door's first visit: the one-time notes wait)
 import { layerOf } from "@/lib/library-layers";
 import { ScripturesCard, TRADITION_IDS, useMyScriptures } from "./my-scriptures";
 
@@ -290,7 +291,9 @@ function ExploreRow() {
       {/* (each tile a painting and the words, the whole tile the link, as Go deeper's cards: on a phone a small
           picture beside the words, so the row is no taller than before; from 640px the painting across the top,
           fading into the tile; it eases in on hover, still with reduced motion: globals.css .lab-zoom) */}
-      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {/* (four across from 640px, but two from 768 to 1023px, where the library menu takes the left and four tiles were
+          ~108px wide: "Christi…", "Buddh…" cut off on a tablet, test round Dec 28) */}
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:max-md:grid-cols-4 lg:grid-cols-4">
         {tiles.map((t) => {
           const art = artOf(t.trad);
           return (
@@ -371,7 +374,7 @@ export function HomePage() {
   // Simple mode's heads-up note, never both in one Home visit.
   const { scripturesAsked } = useSettings();
   const [cardThisVisit, setCardThisVisit] = useState(false);
-  const note = homeNote({ simple, library, scripturesDue: !scripturesAsked, headsUpDone: false, cardShownThisVisit: cardThisVisit });
+  const note = homeNote({ simple, library, scripturesDue: !scripturesAsked, headsUpDone: false, cardShownThisVisit: cardThisVisit, doorVisit: doorVisit() });
   if (note === "scriptures" && !cardThisVisit) setCardThisVisit(true);
   // Read once on the client (the server can't know this device's reading).
   const lastKey = useSyncExternalStore(noSubscribe, () => JSON.stringify(lastRead()), () => "null"); // a string: a stable snapshot
@@ -440,7 +443,9 @@ export function HomePage() {
                 <h1 className="min-w-0 font-serif text-4xl font-semibold leading-tight text-ink md:text-5xl">
                   {SITE_NAME}
                   <span className="sr-only">: </span>
-                  <span className="mt-1.5 block font-sans text-base font-normal leading-snug text-muted md:text-lg">{homeLine(library, simple)}</span>
+                  {/* both lines in the server's HTML, the right one shown by html[data-mode] before the first paint (no swap on hydration) */}
+                  <span className="adv-only mt-1.5 block font-sans text-base font-normal leading-snug text-muted md:text-lg">{homeLine(library, false)}</span>
+                  <span className="simple-only mt-1.5 block font-sans text-base font-normal leading-snug text-muted md:text-lg">{homeLine(library, true)}</span>
                 </h1>
                 <div className="hm-mode xl:mt-6">
                   <ModeSwitch />

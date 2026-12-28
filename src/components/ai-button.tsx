@@ -5,6 +5,7 @@ import { minimizeAi, openAi, useAiChat } from "@/lib/ai-chat";
 import { usePrivate } from "@/lib/privacy";
 import { askFromSearch, askHintDue, cleanHintStore, HINT_SHOW_MS, HINT_TEXT, isHomePath, OTHER_NOTE_SELECTOR, type HintStore } from "@/lib/helper-showcase";
 import { CloseIcon, SparkIcon } from "./icons";
+import { doorVisit } from "@/lib/front-door";
 
 /** Takes ?ask= off the address (a reload or a shared link doesn't ask again). */
 function dropAskParam() {
@@ -132,7 +133,7 @@ function AskHint({ anchor, helperOpen }: { anchor: RefObject<HTMLButtonElement |
         shownThisVisit,
         helperReady: !!el && el.offsetParent !== null, // (the button is on screen)
         helperOpen: openRef.current,
-        otherNote: sawOther,
+        otherNote: sawOther || doorVisit(), // (the front door's first visit: the bubble waits for a later one)
         onHome: isHomePath(window.location.pathname),
         msOnPage: visibleMs,
       });

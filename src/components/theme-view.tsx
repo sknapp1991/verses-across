@@ -24,7 +24,7 @@ import { loadTheme, parseRef, SHOWN_PER_BOOK, SHOWN_PER_TRADITION, THOUGHT_TRADI
 import { THEMES_PAINTING, groupTone, themeCounts } from "@/lib/themes-browse";
 import { ToolShell, type ShellSection } from "./lab/tool-shell";
 import { ThemesTopBar } from "./themes-top-bar";
-import { ThemesWash, TraditionMark } from "./theme-marks";
+import { CHOSEN_NOTE, PassageTags, ThemesWash, TraditionMark } from "./theme-marks";
 import { useReaderTab } from "./themes-list";
 import { CompareControl, CompareRows, compareRowId, useCompareChoice } from "./theme-compare";
 import { COMPARE_ROWS, deepDiveHref, hasDeepDive, pairRows } from "@/lib/theme-compare";
@@ -74,19 +74,27 @@ function Passage({ p, className = "" }: { p: SeedPassage; className?: string }) 
   // address: it opens in a new tab, so this page stays where it was (my brother, hub d8512f88). This site's own go to
   // the reader's tab, as an article's verses do (round 4: useReaderTab below; my brother asked why they differed).
   const away = href.indexOf("http") === 0;
+  const link = away ? (
+    <a href={href} target="_blank" rel="noopener" className={REF}>
+      {r.label}
+      <span aria-hidden className="th-out no-underline">↗</span>
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  ) : (
+    <Link href={href} className={REF}>
+      {r.label}
+    </Link>
+  );
   return (
     <li className={`th-passage space-y-0.5 ${className}`}>
       <p className="font-serif text-[1.05rem] leading-relaxed text-ink">{p.text}</p>
-      {away ? (
-        <a href={href} target="_blank" rel="noopener" className={REF}>
-          {r.label}
-          <span aria-hidden className="th-out no-underline">↗</span>
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
+      {p.chosen || p.ai ? (
+        <div className="flex flex-wrap items-center gap-x-2">
+          {link}
+          <PassageTags p={p} />
+        </div>
       ) : (
-        <Link href={href} className={REF}>
-          {r.label}
-        </Link>
+        link
       )}
     </li>
   );
@@ -418,6 +426,8 @@ export function ThemeToolPage({
   // Compare (?with=): the traditions chosen, read from the address after hydration (theme-compare.tsx)
   const [compare, setCompare] = useCompareChoice(librarySide ? [] : (data?.traditions ?? []).map((tr) => tr.id));
   const comparing = compare.length >= 2;
+  // some passages picked in a review as a tradition's classics (marked "chosen"), so the note says which are which
+  const anyChosen = !!data && data.traditions.some((tr) => tr.passages.some((p) => p.chosen));
   const trs: ShellSection[] = [...sacred, ...thought].map((tr) => ({ id: `tr-${tr.id}`, label: tr.name, trad: tr.id }));
   const books: ShellSection[] = data && data.books.length ? [{ id: "th-l-sec", label: librarySide ? "The books" : "In the Library" }] : [];
   const booksFirst = librarySide || side === "library";
@@ -507,8 +517,9 @@ export function ThemeToolPage({
           )}
         </nav>
         <p className="text-xs text-faint">
-          The one-line description was written with AI. The passages were found by comparing meaning, not chosen by hand, so
-          some will fit better than others.{librarySide ? "" : " The painting was made with AI."}
+          The one-line description was written with AI.{" "}
+          {anyChosen ? `${CHOSEN_NOTE.replace(/\.$/, "")}, so some will fit better than others.` : "The passages were found by comparing meaning, not chosen by hand, so some will fit better than others."}
+          {librarySide ? "" : " The painting was made with AI."}
         </p>
       </div>
       </div>

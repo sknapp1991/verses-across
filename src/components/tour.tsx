@@ -22,6 +22,7 @@ import { openSyncDialog } from "./sync-dialog";
 import { updateSettings, useMediaQuery, useSettings, WIDE_QUERY } from "@/lib/settings";
 import { toast } from "@/lib/ui-store";
 import { isSimple, useMode } from "@/lib/mode";
+import { FRONT_DOOR_KEY, doorVisit, tourMayAutoOpen } from "@/lib/front-door";
 
 const SunIcon = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
@@ -229,12 +230,16 @@ const ALL_STEPS: Step[] = [
 function useAutoOpen() {
   useEffect(() => {
     if (get(KEY) || get(TIPS) || get("gs:settings:v1")) return; // returning reader, or already shown
+    // The front door is a first visit's welcome (front-door.ts): the tour never opens by itself for a reader the door
+    // was for (this visit or a later one); Home's "Take a 30-second tour" link and Settings still open it.
+    if (!tourMayAutoOpen(get(FRONT_DOOR_KEY), doorVisit())) return;
     // Simple mode (Skylar, Dec 1: "keep popups to a minimum"): never by itself; Home has a "Take a 30-second tour" link
     if (isSimple()) return;
     // Only on Home (UX study, Dec 15: it popped up over a reading panel on a chapter page), and not in the first
     // moments of the visit: ten seconds, then only if nothing else is open.
     const t = setTimeout(() => {
       if (window.location.pathname !== "/") return;
+      if (!tourMayAutoOpen(get(FRONT_DOOR_KEY), doorVisit())) return; // (checked again: the door may have opened since)
       const ui = getUi();
       const panelOpen = !!ui.panel || ui.tabs.length > 0 || ui.sheet !== null || !!ui.menu || ui.settingsSection !== null;
       const busy = panelOpen || document.querySelector("dialog[open], [role=dialog]") || (document.activeElement && document.activeElement !== document.body);

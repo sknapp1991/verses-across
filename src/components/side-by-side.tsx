@@ -36,13 +36,35 @@ function versionFor(work: string, saved: Record<string, string[]>): string {
 /** How long a lit verse stays lit before it fades (the fade itself is CSS, still under reduced motion). */
 const LIT_MS = 1600;
 
-export function SideBySide({ refs, theme }: { refs: SideRef[]; theme?: { id: string; name: string } }) {
+/**
+ * `seeded`: per column, the version whose chapter came with the page (page.tsx; "" when none). A reader who reads that
+ * work in another version keeps seeing the seeded text, labelled with its own version, until theirs arrives (no
+ * "Loading" flash), and the column lands on its verse again then.
+ */
+export function SideBySide({ refs, theme, seeded = [] }: { refs: SideRef[]; theme?: { id: string; name: string }; seeded?: string[] }) {
   useReaderTab(); // "Open in the reader" goes to the reader's tab, as from a theme
   const [cols, setCols] = useState<Col[]>(() => refs.map((r) => ({ work: r.work, book: r.book, chapter: r.chapter, verse: r.verse })));
   const [active, setActive] = useState(0);
   const { versions: saved } = useSettings();
   const vers = cols.map((c) => versionFor(c.work, saved));
-  const entries = useChapters(cols.map((c, i) => chapterKey(c.work, vers[i], c.book, c.chapter)));
+  const chosen = useChapters(cols.map((c, i) => chapterKey(c.work, vers[i], c.book, c.chapter)));
+  // the seeded chapter, for a column still on its first chapter whose reader picked another version (already in the
+  // page, so nothing is fetched for it; "" = none)
+  const heldVer = cols.map((c, i) => {
+    const r = refs[i];
+    const sv = seeded[i] ?? "";
+    return sv && sv !== vers[i] && c.work === r.work && c.book === r.book && c.chapter === r.chapter ? sv : "";
+  });
+  const held = useChapters(cols.flatMap((c, i) => (heldVer[i] ? [chapterKey(c.work, heldVer[i], c.book, c.chapter)] : [])));
+  // what each column shows, and in which version
+  let h = 0;
+  const shown = cols.map((_, i) => {
+    const e = chosen[i];
+    const hv = heldVer[i];
+    const he = hv ? held[h++] : undefined;
+    return e.status === "loading" && he?.status === "ok" ? { e: he, ver: hv } : { e, ver: vers[i] };
+  });
+  const entries = shown.map((x) => x.e);
   const scrollers = useRef<(HTMLDivElement | null)[]>([]);
   // which column has already been brought to its verse (by its chapter): once each, and again after a chapter change
   const landed = useRef<string[]>([]);
@@ -76,10 +98,11 @@ export function SideBySide({ refs, theme }: { refs: SideRef[]; theme?: { id: str
   }, [cols, theme?.id]);
 
   // bring each column to its verse once its chapter is here and it's on screen (a phone's hidden column waits for its tab)
-  const statusKey = entries.map((e) => e.status).join(",");
+  const statusKey = shown.map((x) => `${x.e.status}@${x.ver}`).join(",");
   useEffect(() => {
     cols.forEach((c, i) => {
-      const key = `${chapterRefOf(c)}:${c.verse ?? ""}`;
+      // (with the version shown: when the reader's own version replaces the seeded one, the column lands again)
+      const key = `${chapterRefOf(c)}:${c.verse ?? ""}@${shown[i].ver}`;
       const box = scrollers.current[i];
       const e = entries[i];
       if (landed.current[i] === key || !box || e.status !== "ok" || !box.offsetParent) return;
@@ -118,12 +141,15 @@ export function SideBySide({ refs, theme }: { refs: SideRef[]; theme?: { id: str
       <SlimTopBar fallback="/themes" allHref={back} allLabel={theme ? `Back to ${theme.name}` : "All themes"}>
         <BarShareButton />
       </SlimTopBar>
-      <header className="sbs-wash shrink-0 px-4 pb-2 pt-3 md:px-8">
+      {/* (a phone: two short lines, the passages' names being in the tabs and each column's head right under them; the
+          test round, Dec 28: three header rows and the note took a third of the screen before the first verse) */}
+      <header className="sbs-wash shrink-0 px-4 pb-1.5 pt-2 md:px-8 md:pb-2 md:pt-3">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">Side by side{theme ? ` · ${theme.name}` : ""}</p>
-        <h1 className="font-serif text-xl font-semibold leading-snug text-ink md:text-2xl">{refs.map((r) => r.label).join(" · ")}</h1>
+        <h1 className="sr-only font-serif text-xl font-semibold leading-snug text-ink md:not-sr-only md:text-2xl">{refs.map((r) => r.label).join(" · ")}</h1>
         {theme && (
           <p className="mt-0.5 text-xs text-faint">
-            These passages were found by AI comparing meaning, not set side by side by hand, so some speak to each other more than others.
+            <span className="md:hidden">From a theme&rsquo;s lists, not paired by hand.</span>
+            <span className="hidden md:inline">These passages come from a theme&rsquo;s lists (a tradition&rsquo;s chosen classics, or passages found by AI comparing meaning), not set side by side by hand, so some speak to each other more than others.</span>
           </p>
         )}
       </header>
@@ -150,7 +176,7 @@ export function SideBySide({ refs, theme }: { refs: SideRef[]; theme?: { id: str
         {cols.map((c, i) => {
           const r = refs[i];
           const e = entries[i];
-          const v = getVersion(vers[i]);
+          const v = getVersion(shown[i].ver);
           const entry = findBook(c.work, c.book);
           const { prev, next } = adjacentChapters(c);
           const title = chapterTitle(entry, c.chapter, c.book);
@@ -169,13 +195,15 @@ export function SideBySide({ refs, theme }: { refs: SideRef[]; theme?: { id: str
                 <div className="sbs-head sticky top-0 z-10 flex items-center gap-1 bg-paper px-3 py-1.5 md:px-5">
                   <NavBtn label="Previous chapter" to={prev} onGo={(t) => go(i, t)} icon={<ChevronLeft width={20} height={20} />} />
                   <div className="min-w-0 flex-1 text-center">
-                    <p className="truncate text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted">
+                    {/* (a phone: the tab above names the tradition) */}
+                    <p className="hidden truncate text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted md:block">
                       <span aria-hidden className="th-swatch mr-1.5 align-middle" />
                       {r.tradName}
                     </p>
                     <h2 id={`sbs-h-${i}`} className="truncate font-serif text-lg font-semibold leading-tight text-ink">
                       {title}
                       {v && <span className="ml-1.5 font-sans text-xs font-normal text-faint">{v.abbr}</span>}
+                      {v?.kind === "ai" && <span className="ml-1.5 font-sans text-xs font-normal text-faint">AI translation</span>}
                     </h2>
                   </div>
                   <NavBtn label="Next chapter" to={next} onGo={(t) => go(i, t)} icon={<ChevronRight width={20} height={20} />} />

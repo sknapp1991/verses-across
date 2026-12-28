@@ -6,7 +6,10 @@
  * hidden tradition, is a penalty or a waste/impurity rule, or follows a verse that opens an opponent's speech; if a
  * pinned passage doesn't lead in the pinned order, or an "only" tradition shows anything but its pins; if a
  * tradition's first passage is an unpinned mid-sentence fragment; or if the traditions aren't A to Z
- * (no tradition first by default). The patterns are first checked on the passages that started this (planted
+ * (no tradition first by default). Dec 28: a passage is marked "chosen" exactly when it is a pin whose why says what it
+ * says (not "found by similarity"), a pin's "at" words are in its excerpt, and the big themes (creation, the flood,
+ * the golden rule, the soul, afterlife, forgiveness) lead with each tradition's classic passages, each checked for the
+ * words it was chosen for (CLASSICS below). The patterns are first checked on the passages that started this (planted
  * positives), so a broken regex can't pass quietly.
  *
  *   npx tsx scripts/test-theme-curation.mts
@@ -36,9 +39,9 @@ function verseBefore(ref: string): string | undefined {
   return i > 0 ? (vs[i - 1].t ?? "") : undefined;
 }
 
-type Passage = { ref: string; text: string; score: number };
+type Passage = { ref: string; text: string; score: number; chosen?: true; ai?: true };
 type Theme = { id: string; side?: string; traditions: { id: string; name: string; passages: Passage[] }[] };
-type Rule = { pin?: { ref: string; why: string }[]; exclude?: Record<string, string>; hide?: string; only?: boolean };
+type Rule = { pin?: { ref: string; why: string; at?: string }[]; exclude?: Record<string, string>; hide?: string; only?: boolean };
 type Curation = {
   patterns: Record<string, string[] | string>;
   penalty_ok_themes: string[];
@@ -80,8 +83,90 @@ assert.ok(!fragment("(ll. 121-139) But after earth had covered this generation")
 assert.ok(!hits(impurity, "Jesus rebuked the unclean spirit"), "unclean spirits are not an impurity rule");
 assert.ok(cur.exclude["jaina/sutrakritanga/17:18"], "the materialist creed is excluded");
 
+// a pin whose why starts so was one of the AI's own picks, kept in a review (pick.py KEPT): not marked chosen
+const KEPT = "found by similarity";
+let chosenShown = 0;
+let aiShown = 0;
+const AI_VERSIONS = new Set(
+  (JSON.parse(readFileSync(join(ROOT, "data", "catalog.json"), "utf8")) as { versions: { id: string; kind?: string }[] }).versions.filter((v) => v.kind === "ai").map((v) => v.id),
+);
+
+// The big themes' classics (Dec 28, the owner's yes to hand-picking them): theme, tradition, ref, and words the shown
+// excerpt must have (what it was chosen for). Each must be one of the tradition's first 3 passages, marked chosen.
+const CLASSICS: [string, string, string, RegExp][] = [
+  ["golden-rule", "christianity", "bible/mat/7:12", /whatever you desire for men to do to you/],
+  ["golden-rule", "judaism", "talmud/shabbat/31:6", /hateful to you do not do to another/],
+  ["golden-rule", "judaism", "tanakh/lev/19:18", /love thy neighbour as thyself/],
+  ["golden-rule", "confucianism", "analects/analects/15:23", /What you do not want done to yourself, do not do to others/],
+  ["golden-rule", "islam", "hadith/nawawi/1:13", /loves for his brother what he loves for himself/],
+  ["golden-rule", "hinduism", "mahabharata/mbh13/113:2", /never do that to another which one regards as injurious/],
+  ["golden-rule", "buddhism", "tipitaka/sn55/7:5", /how can I inflict it on someone else/],
+  ["golden-rule", "jainism", "jaina/sutrakritanga/11:33", /as he himself would be treated/],
+  ["golden-rule", "sikhism", "ggs/raag-aasaa/134:15", /As you see yourself, see others/],
+  ["golden-rule", "zoroastrianism", "dadestan-i-denig/dadestan-i-denig/94:5", /not do unto another whatever is not good for its own self/],
+  ["golden-rule", "bahai", "hidden-words/hw/1:29", /Ascribe not to any soul that which thou wouldst not have ascribed to thee/],
+  ["golden-rule", "secular", "leviathan/leviathan/15:60", /Do not that to another, which thou wouldest not have done to thy selfe/],
+  ["flood", "christianity", "bible/gen/6:17", /flood of waters/],
+  ["flood", "judaism", "tanakh/gen/7:23", /Noah only was left/],
+  ["flood", "islam", "quran/quran/11:42", /waves like mountains/],
+  ["flood", "ancient-near-east", "gilgamesh/gilgamesh/11:2", /deluge/],
+  ["flood", "ancient-near-east", "gilgamesh/gilgamesh/11:11", /Deluge/],
+  ["flood", "hinduism", "mahabharata/mbh3/186:3", /build a strong massive ark/],
+  ["flood", "greco-roman", "metamorphoses/metamorphoses/7:80", /Deucalion/],
+  ["flood", "confucianism", "shu-king/shu-king/1:11", /waters of the inundation/],
+  ["flood", "indigenous", "popol-vuh-full/popol-vuh-full/4:1", /great flood/],
+  ["flood", "european", "prose-edda/gylfaginning/4:13", /drowned therein the whole race of frost giants/],
+  ["creation", "christianity", "bible/gen/1:1", /In the beginning, God created the heavens and the earth/],
+  ["creation", "judaism", "tanakh/gen/1:1", /IN THE beginning God created the heaven and the earth/],
+  ["creation", "islam", "quran/quran/21:30", /the heavens and the earth were of one piece/],
+  ["creation", "hinduism", "vedas/rv10/129:1", /was not non-existent nor existent/],
+  ["creation", "taoism", "tao-te-ching/ttc/42:1", /The Tao produced One/],
+  ["creation", "shinto", "kojiki/kojiki/1:1", /when the Heaven and Earth began/],
+  ["creation", "indigenous", "popol-vuh-full/popol-vuh-full/2:2", /there was only the sky/],
+  ["creation", "greco-roman", "hesiod/theogony/1:8", /at the first Chaos came to be/],
+  ["creation", "european", "edda/poetic-edda/1:3", /when Ymir lived/],
+  ["creation", "ancient-near-east", "enuma-elish/enuma-elish/4:138", /shaded the heavens/],
+  ["creation", "sikhism", "ggs/raag-maaroo/47:23", /only utter darkness/],
+  ["creation", "buddhism", "tipitaka/dn/27:11", /this cosmos contracts/],
+  ["creation", "secular", "lucretius/dnr/1:6", /Nothing from nothing ever yet was born/],
+  ["the-soul", "judaism", "tanakh/gen/2:7", /man became a living soul/],
+  ["the-soul", "christianity", "bible/mat/10:28", /not able to kill the soul/],
+  ["the-soul", "islam", "quran/quran/17:85", /The Spirit is by command of my Lord/],
+  ["the-soul", "hinduism", "gita/gita/2:20", /He is not born, nor doth he die/],
+  ["the-soul", "buddhism", "tipitaka/sn22/59:2", /form is not-self/],
+  ["the-soul", "secular", "plato-dialogues/phaedo/1:325", /the soul is in the very likeness of the divine, and immortal/],
+  ["the-soul", "sikhism", "ggs/raag-aasaa/95:5", /embodiment of the Divine Light/],
+  ["afterlife", "christianity", "bible/jhn/11:25", /I am the resurrection and the life/],
+  ["afterlife", "judaism", "tanakh/dan/12:2", /sleep in the dust of the earth shall awake/],
+  ["afterlife", "islam", "quran/quran/3:185", /Every soul will taste of death/],
+  ["afterlife", "hinduism", "gita/gita/2:22", /casting off worn-out garments/],
+  ["afterlife", "buddhism", "dhammapada/dhp/9:126", /evildoers go to hell; the virtuous go to heaven/],
+  ["afterlife", "greco-roman", "odyssey/odyssey/11:43", /king of kings among the dead/],
+  ["afterlife", "zoroastrianism", "yashts/yashts/22:11", /I am thy own conscience/],
+  ["afterlife", "shinto", "kojiki/kojiki/9:1", /Land of Hades/],
+  ["afterlife", "european", "prose-edda/gylfaginning/8:6", /Valhal/],
+  ["forgiveness", "christianity", "bible/mat/6:14", /if you forgive men their trespasses/],
+  ["forgiveness", "christianity", "bible/luk/23:34", /Father, forgive them/],
+  ["forgiveness", "buddhism", "dhammapada/dhp/1:5", /never is hatred laid to rest by hate/],
+  ["forgiveness", "islam", "quran/quran/24:22", /Let them forgive and show indulgence/],
+  ["forgiveness", "hinduism", "mahabharata/mbh3/29:3", /Forgiveness is virtue; forgiveness is sacrifice/],
+  ["forgiveness", "judaism", "tanakh/mic/7:18", /pardoneth the iniquity/],
+  ["forgiveness", "sikhism", "ggs/salok-kabeer-jee/9:29", /Where there is forgiveness, there is God Himself/],
+  ["forgiveness", "taoism", "tao-te-ching/ttc/63:1", /recompense injury with kindness/],
+  ["forgiveness", "confucianism", "analects/analects/14:36", /Recompense injury with justice/],
+  ["creation", "indigenous", "navaho/navaho/1:1", /in the middle of the first world/],
+];
+
 const index = JSON.parse(readFileSync(join(ROOT, "public", "themes", "index.json"), "utf8")) as { id: string }[];
 const bad: string[] = [];
+for (const [id, trad, ref, words] of CLASSICS) {
+  const th = JSON.parse(readFileSync(join(ROOT, "public", "themes", `${id}.json`), "utf8")) as Theme;
+  const ps = th.traditions.find((t) => t.id === trad)?.passages ?? [];
+  const i = ps.findIndex((p) => p.ref === ref);
+  if (i < 0 || i > 2) bad.push(`classic ${id}/${trad}: ${ref} isn't among its first 3 passages (${ps.slice(0, 3).map((p) => p.ref).join(", ")})`);
+  else if (!ps[i].chosen) bad.push(`classic ${id}/${trad}: ${ref} isn't marked chosen`);
+  else if (!words.test(ps[i].text)) bad.push(`classic ${id}/${trad}: ${ref} doesn't show the words ${words} (${ps[i].text.slice(0, 80)})`);
+}
 let shown = 0;
 let pinsChecked = 0;
 let contextChecked = 0;
@@ -96,6 +181,18 @@ for (const { id } of index) {
       if (tr.passages[i]?.ref !== p.ref) bad.push(`${id}/${tr.id}: pin ${i + 1} ${p.ref} is not passage ${i + 1} (${tr.passages[i]?.ref})`);
     });
     const pinned = new Set((rule.pin ?? []).map((x) => x.ref));
+    // "chosen" exactly on the pins whose why says what they say; an "at" pin's excerpt starts at its words
+    for (const p of tr.passages) {
+      const pin = rule.pin?.find((x) => x.ref === p.ref);
+      const want = !!pin && !pin.why.startsWith(KEPT);
+      if (!!p.chosen !== want) bad.push(`${id}/${tr.id}: ${p.ref} ${want ? "should be" : "is"} marked chosen`);
+      if (pin?.at && !p.text.includes(pin.at)) bad.push(`${id}/${tr.id}: ${p.ref} excerpt hasn't got its "at" words (${pin.at})`);
+      if (p.chosen) chosenShown++;
+      // words read from an AI translation are labelled so ("ai": the work's theme version is kind "ai" in the catalog)
+      const isAi = AI_VERSIONS.has(EMBED[p.ref.split("/")[0]] ?? "");
+      if (!!p.ai !== isAi) bad.push(`${id}/${tr.id}: ${p.ref} ${isAi ? "is from an AI translation but isn't" : "isn't from an AI translation but is"} marked ai`);
+      if (p.ai) aiShown++;
+    }
     // "only": a reviewed tradition shows exactly its pins (less any excluded), nothing filled in after them
     if (rule.only) {
       const want = (rule.pin ?? []).map((x) => x.ref).filter((r) => !cur.exclude[r] && !rule.exclude?.[r]);
@@ -140,4 +237,4 @@ if (bad.length) {
   process.exit(1);
 }
 const hides = Object.values(cur.themes).reduce((a, t) => a + Object.values(t).filter((r) => r.hide).length, 0);
-console.log(`theme curation: ok (${index.length} themes, ${shown} passages, ${pinsChecked} pins, ${hides} hidden theme × tradition slots, ${Object.keys(cur.exclude).length} global excludes, ${contextChecked} verses-before checked)`);
+console.log(`theme curation: ok (${index.length} themes, ${shown} passages, ${pinsChecked} pins, ${hides} hidden theme × tradition slots, ${Object.keys(cur.exclude).length} global excludes, ${contextChecked} verses-before checked, ${chosenShown} marked chosen, ${aiShown} marked AI translation, ${CLASSICS.length} classics)`);

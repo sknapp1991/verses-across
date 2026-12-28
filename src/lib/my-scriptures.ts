@@ -260,8 +260,10 @@ export function scripturesCardDue(saved: { scripturesAsked?: unknown } | null): 
  * Verses Across, while due), then Simple mode's heads-up note, but not in the same Home visit as the card (answering
  * the card doesn't bring up another note in its place). Advanced shows neither.
  */
-export function homeNote(o: { simple: boolean; library: boolean; scripturesDue: boolean; headsUpDone: boolean; cardShownThisVisit: boolean }): "scriptures" | "headsup" | null {
+export function homeNote(o: { simple: boolean; library: boolean; scripturesDue: boolean; headsUpDone: boolean; cardShownThisVisit: boolean; doorVisit?: boolean }): "scriptures" | "headsup" | null {
   if (!o.simple) return null;
+  // the front door's first visit (front-door.ts doorVisit): both wait for a later visit, one prompt at a time
+  if (o.doorVisit) return null;
   if (o.scripturesDue && !o.library) return "scriptures";
   if (o.cardShownThisVisit) return null;
   return o.headsUpDone ? null : "headsup";

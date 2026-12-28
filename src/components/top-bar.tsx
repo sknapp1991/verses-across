@@ -78,10 +78,11 @@ export function TopBar({ onOpenLibrary, menuOnDesk = false }: { onOpenLibrary: (
       <button
         type="button"
         onClick={onOpenLibrary}
-        aria-label="Open library"
         className="min-w-0 flex-1 px-1 text-left font-serif text-[17px] font-semibold leading-tight desk:hidden"
       >
+        {/* (its name starts with what it shows, WCAG label-in-name; "open library" said after) */}
         <TitleKeepsNumber text={entry ? chapterTitle(entry, ref.chapter) : SITE_NAME} />
+        <span className="sr-only">, open library</span>
       </button>
 
       {/* (the Scriptures | Library switch is at the top of the Library list: on a computer the left panel, on a phone the menu) */}
@@ -265,7 +266,8 @@ function VersionsPopover({ count }: { count: number }) {
         className="flex h-11 items-center gap-2 rounded-lg border border-line bg-raised px-3 text-sm hover:border-faint"
       >
         <LanguagesIcon width={18} height={18} className="text-accent" />
-        <span className="hidden xl:inline">Versions</span>
+        {/* (the word stays for screen readers when the screen is narrow and only the icon shows) */}
+        <span className="sr-only xl:not-sr-only xl:inline">Versions</span>
         <span className="adv-only rounded-full bg-accent-soft px-1.5 text-xs font-semibold tabular-nums text-accent">{count}</span>
       </button>
       {open && (
