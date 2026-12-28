@@ -1,8 +1,8 @@
 /**
  * Self-check of the "Fill the gaps" AI translations (roadmap row AX, scripts/import-gap-fill.ts): the Deuterocanon in
  * Spanish for the Reina-Valera 1909 (rvr1909-ai-deut), in French for the Segond 1910 (lsg1910-ai-deut), in German
- * for the Luther 1912 (luther1912-ai-deut) and in Italian for the Diodati (diodati-ai-deut), against the Greek they
- * were translated from.
+ * for the Luther 1912 (luther1912-ai-deut), in Italian for the Diodati (diodati-ai-deut) and in Russian for the Synodal
+ * (synodal-ai-deut), against the Greek they were translated from.
  *
  *   npx tsx scripts/check-gap-fill.ts
  *
@@ -21,7 +21,11 @@
  *    it (Diodati 1885): no "Geova"/"Jehova"/"l'Eterno" (κύριος is "il Signore", as in Diodati's New Testament), no
  *      quotation marks, no acute accents (Diodati writes only grave: "perchè", "nè"), no curly apostrophe, no digits,
  *      modern "figlio/figli" and "aveva/avevano" (Diodati: "figliuolo/figliuoli", "avea/aveano"); the first word of
- *      each chapter in capitals; lower-case "signore" (a man, or a slip for God?) listed.
+ *      each chapter in capitals; lower-case "signore" (a man, or a slip for God?) listed;
+ *    ru (Synodal 1876, in the modern spelling of our copy): no "Иегова"/"Яхве"/"Сущий" (κύριος is "Господь", as in the
+ *      Synodal New Testament), no letter ё (our Synodal writes е), no pre-1918 letters (ѣ, і, ѳ, ѵ, final ъ), no Latin
+ *      letters (homoglyphs), no quotation marks (speech follows a colon in lower case), no en dash (the Synodal writes
+ *      a spaced hyphen), no digits; lower-case "господь"/"господи" (a slip for God?) listed.
  * 4. Numbers from a myriad (μυριάς, μύριοι): every Greek verse with one is counted, and printed with its translation
  *    when GAPFILL_MYRIADS=1, to check by eye (Judith 2:5 was wrong once: twelve myriads = 120,000).
  * Exits 1 if 1 or 2 fail or 3 finds an error.
@@ -86,6 +90,20 @@ const STYLE: Record<string, Style> = {
     ],
     look: [[/(?<!\p{L})signor[ei]?(?!\p{L})/u, 'lower-case "signore" (a man; or should it be "Signore"?)']],
     capsFirstWord: true,
+  },
+  ru: {
+    errors: [
+      [/Иегов|Яхве|Ягве|Сущий|ГОСПОД/, '"Иегова"/"Сущий" (the Greek has κύριος: "Господь")'],
+      [/[ёЁ]/, "letter ё (our Synodal writes е)"],
+      [/[ѣѢіІѳѲѵѴ]|ъ(?![а-яА-Я])/, "pre-1918 spelling (our Synodal is in the modern spelling)"],
+      [/[A-Za-z]/, "Latin letter (a homoglyph in Russian text?)"],
+      [/[\u0370-\u03FF\u1F00-\u1FFF]/, "Greek letter left in the Russian"],
+      [/[«»“”„"]/, "quotation marks (the Synodal sets speech after a colon, in lower case)"],
+      [/–/, "en dash (the Synodal writes a spaced hyphen)"],
+      [/\d/, "digits (the Synodal writes numbers in words)"],
+    ],
+    look: [[/(?<!\p{L})господ(ь|и|а|у|ом|е)(?!\p{L})/u, 'lower-case "господь" (should it be "Господь"?)']],
+    capsFirstWord: false,
   },
 };
 

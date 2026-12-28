@@ -604,6 +604,29 @@
       "import": { "provider": "ebible", "id": "russyn", "stripBrackets": true }
     },
     {
+      "id": "synodal-ai-deut",
+      "work": "bible",
+      "abbr": "AI Russian",
+      "name": "AI translation into Russian of the Deuterocanon, from the Greek Septuagint, in the style of the Synodal Bible",
+      "language": "ru",
+      "kind": "ai",
+      "dir": "ltr",
+      "year": 2026,
+      "translator": "AI translation (Claude, Anthropic) from the Greek Septuagint, in the style of the Russian Synodal Bible (1876)",
+      "license": "CC0 1.0 (no rights reserved; credit to Verses Across appreciated)",
+      "licenseNote": "NOT part of the Synodal text we carry (eBible.org's edition has the 66 books only), and not the Synodal's own translation of these books (full Synodal Bibles from 1876 print them, as non-canonical books, in their own translation): our own AI translation of Tobit, Judith, Wisdom, Sirach, Baruch (with the Letter of Jeremiah as chapter 6) and 1-2 Maccabees, made from the Greek Septuagint (Brenton's edition) in the vocabulary and the modern spelling of the Synodal as we carry it; \"Господь\" for the Greek κύριος meaning God, as the Synodal writes it in its New Testament. Shown only in the Synodal column, only for these books, and only when the reader asks for it. Verse numbers follow the Greek. The Greek additions to Esther and Daniel (Susanna, Bel and the Dragon, the Prayer of Azariah) and the other books of the Greek canon are not included yet. Machine translation: compare with the Greek and the English versions.",
+      "attribution": "AI translation (Claude) made for Verses Across from the Septuagint (Brenton's edition, public domain, eBible.org).",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=grcbrent",
+      "licensed": false,
+      "versification": "eng",
+      "fillsGap": {
+        "of": "synodal",
+        "books": ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"],
+        "offer": "Show our AI translation into Russian",
+        "note": "Shown here: our AI translation of this book from the Greek Septuagint, in the style of the Synodal Bible (\"ИИ-перевод неканонических книг с греческого текста Септуагинты, в стиле Синодального перевода\"), not the Synodal's own translation of it; not checked by a human translator. Compare with the Greek."
+      }
+    },
+    {
       "id": "vulgate", "work": "bible", "abbr": "Vulgata", "name": "Vulgata Clementina",
       "language": "la", "kind": "native", "dir": "ltr", "year": 1598, "yearNote": "Clementine edition (1592/1598) of Jerome's Vulgate",
       "translator": "Jerome; Clementine revision",

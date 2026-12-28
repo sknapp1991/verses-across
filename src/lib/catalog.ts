@@ -305,9 +305,13 @@ export function shownVersion(column: Version, gap?: string): Version {
   return g && g.fillsGap?.of === column.id ? g : column;
 }
 
-/** Deuterocanonical books whose AI translation into a version's language is planned but not made yet (says "coming"). */
+/**
+ * Deuterocanonical books whose AI translation into a version's language is planned but not made yet (says "coming").
+ * Empty since Dec 28 2026: all five (Spanish, French, German, Italian, Russian) are made. Kept, with the reader's
+ * "is coming" line, for a future planned language: add `{ versionId: "Language" }` here.
+ */
 const DEUTEROCANON = ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"];
-const GAP_PLANNED: Record<string, string> = { synodal: "Russian" };
+const GAP_PLANNED: Record<string, string> = {};
 export function gapFillPlanned(id: string, book: string): string | undefined {
   return DEUTEROCANON.includes(book) ? GAP_PLANNED[id] : undefined;
 }

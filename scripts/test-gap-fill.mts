@@ -27,8 +27,9 @@ check("Sirach in Segond 1910 has a filler", gapFillFor("lsg1910", "sir")?.id, "l
 check("Letter of Jeremiah in Segond (bar 6)", gapFillFor("lsg1910", "bar")?.id, "lsg1910-ai-deut");
 check("Segond no longer says coming", gapFillPlanned("lsg1910", "sir"), undefined);
 check("Diodati no longer says coming", gapFillPlanned("diodati", "tob"), undefined);
-check("Synodal says coming", gapFillPlanned("synodal", "1ma"), "Russian");
+check("Synodal no longer says coming", gapFillPlanned("synodal", "1ma"), undefined);
 check("nothing coming for Genesis", gapFillPlanned("synodal", "gen"), undefined);
+check("no version says coming any more", ["rvr1909", "lsg1910", "luther1912", "diodati", "synodal"].some((id) => gapFillPlanned(id, "tob")), false);
 const lsg = getVersion("lsg1910")!;
 check("Segond column with its filler credits the AI version", shownVersion(lsg, "lsg1910-ai-deut").id, "lsg1910-ai-deut");
 check("its name says AI translation into French", /^AI translation into French/.test(shownVersion(lsg, "lsg1910-ai-deut").name), true);
@@ -49,7 +50,15 @@ check("Diodati column with its filler credits the AI version", shownVersion(diod
 check("its name says AI translation into Italian", /^AI translation into Italian/.test(shownVersion(diodati, "diodati-ai-deut").name), true);
 check("the German filler is not shown as Diodati's", shownVersion(diodati, "luther1912-ai-deut").id, "diodati");
 check("the Italian filler is not shown in the Riveduta column", shownVersion(getVersion("riveduta")!, "diodati-ai-deut").id, "riveduta");
-check("no filler for the Synodal yet", gapFillFor("synodal", "tob"), undefined);
+check("Tobit in the Synodal has a filler", gapFillFor("synodal", "tob")?.id, "synodal-ai-deut");
+check("Letter of Jeremiah in the Synodal (bar 6)", gapFillFor("synodal", "bar")?.id, "synodal-ai-deut");
+check("2 Maccabees in the Synodal has a filler", gapFillFor("synodal", "2ma")?.id, "synodal-ai-deut");
+check("no filler for a book the Synodal has", gapFillFor("synodal", "gen"), undefined);
+const synodal = getVersion("synodal")!;
+check("Synodal column with its filler credits the AI version", shownVersion(synodal, "synodal-ai-deut").id, "synodal-ai-deut");
+check("its name says AI translation into Russian", /^AI translation into Russian/.test(shownVersion(synodal, "synodal-ai-deut").name), true);
+check("the Italian filler is not shown as the Synodal's", shownVersion(synodal, "diodati-ai-deut").id, "synodal");
+check("the Russian filler is not shown in the Diodati column", shownVersion(diodati, "synodal-ai-deut").id, "diodati");
 // credits follow the text shown
 check("column with the filler credits the AI version", shownVersion(rvr, "rvr1909-ai-deut").id, "rvr1909-ai-deut");
 check("the AI version is labelled AI", shownVersion(rvr, "rvr1909-ai-deut").kind, "ai");

@@ -1556,6 +1556,7 @@ function ColumnError({ col, inline = false }: { col: Col; inline?: boolean }) {
             </button>
           </>
         )}
+        {/* Never shown since Dec 28 2026 (GAP_PLANNED in catalog.ts is empty); kept for a future planned language. */}
         {planned && <> · an AI translation into {planned} is coming</>}
       </span>
     );

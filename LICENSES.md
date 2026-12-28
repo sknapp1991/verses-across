@@ -108,7 +108,7 @@ redistributable).
 Our AI translations made from public-domain sources are released under **CC0 1.0**
 (https://creativecommons.org/publicdomain/zero/1.0/): no rights reserved, so anyone may use them for anything. We ask,
 but do not require, that they keep the label "AI translation" and credit Verses Across. This covers the Spanish, French,
-German and Italian Deuterocanon, the Galilee discourse, the Qalementos, the Mencius and the Popol Vuh. Translations made from
+German, Italian and Russian Deuterocanon, the Galilee discourse, the Qalementos, the Mencius and the Popol Vuh. Translations made from
 share-alike sources stay **CC BY-SA 4.0**: 1-3 Meqabyan and the Sinodos (from Beta maṣāḥǝft's Ge'ez) and the Huainanzi
 (from the zh.wikisource transcription). The AI translation of the hadith is not offered for reuse outside this site.
 
@@ -135,6 +135,13 @@ share-alike sources stay **CC BY-SA 4.0**: 1-3 Meqabyan and the Sinodos (from Be
   "il Signore" for κύριος meaning God; CC0 1.0. **Not part of the Diodati text we carry** (eBible.org's 1885 revision
   has no Apocrypha) and **not Diodati's own translation** of these books (his 1641 Bible had them), shown the same way
   in its column. Second pass on every verse, plus a final random sample, in `docs/gap-fill-deut-it.md`.
+- **AI translation into Russian of the Deuterocanon, from the Greek Septuagint, in the style of the Synodal Bible**
+  (`synodal-ai-deut`): the same seven books from the same Greek, in the vocabulary of the Synodal (1876) and the modern
+  spelling of the copy we carry, "Господь" for κύριος meaning God; CC0 1.0. **Not part of the Synodal text we carry**
+  (eBible.org's edition has the 66 books only) and **not the Synodal's own translation** of these books (full Synodal
+  Bibles from 1876 print them as non-canonical books, in their own 19th-century translation; ours was made afresh from
+  the Greek and does not reproduce it), shown the same way in its column. Second pass on every verse, plus a final
+  random sample, in `docs/gap-fill-deut-ru.md`.
 
 ## Notes and flags
 

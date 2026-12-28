@@ -12,7 +12,7 @@ were told not to reproduce it, or any modern Italian Bible, from memory). 13 wor
 stop lost nothing). Source of truth: `data/ai-translations/deut-it/*.txt` → `scripts/import-gap-fill.ts`; check:
 `scripts/check-gap-fill.ts`. Second pass: every verse (below). Shown exactly as the Spanish, French and German ones: only in the Diodati column, only for
 these books, only after "Show our AI translation into Italian", always under "Not part of the Diodati"; not in the
-version picker. The Diodati column no longer says "coming"; only the Synodal (Russian) still does.
+version picker. The Diodati column no longer says "coming"; since the Russian (Dec 28, docs/gap-fill-deut-ru.md) none does.
 
 ## Conventions (from the Diodati 1885 on disk)
 
