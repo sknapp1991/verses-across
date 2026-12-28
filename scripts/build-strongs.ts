@@ -2,7 +2,9 @@
  * Strong's numbers for "word highlight across versions": tap a word in one Bible version and the words
  * with the same Strong's number light up in every other visible version.
  *
- *   npx tsx scripts/build-strongs.ts --extract   raw sources → data/strongs/ + data/lexicon/strongs.json (committed)
+ *   npx tsx scripts/build-strongs.ts --extract   raw sources → data/strongs/ + data/lexicon/strongs.json (committed);
+ *                                                then scripts/realign-strongs.ts web / asv / lsg1910 (eBible's machine
+ *                                                alignment of those is too often wrong) and scripts/test-strongs-key.mts
  *   npx tsx scripts/build-strongs.ts             data/strongs + data/lexicon → public/strongs + public/lexicon
  *                                                (runs in `npm run pack`, i.e. predev / prebuild; output git-ignored)
  *
@@ -623,6 +625,12 @@ async function extract() {
   await writeFile(path.join(DATA, "quality-report.txt"), lines.join("\n") + "\n");
   console.log(`wrote ${path.relative(ROOT, DATA)}/ and ${path.relative(ROOT, LEX_FILE)} (${Object.keys(lex).length} entries)`);
   if (unknownNumbers.size) console.log(`  ${[...unknownNumbers.values()].reduce((a, b) => a + b, 0)} tags with numbers not in the lexicon left out (see quality-report.txt)`);
+  // eBible's machine-aligned WEB / ASV / Segond tags are wrong too often to show as extracted (WEB Gen 1:1 "God" = H8064).
+  console.log(
+    "  NOW re-run the realignment, or WEB/ASV/LSG go back to eBible's shifted tags:\n" +
+      "    npx tsx scripts/realign-strongs.ts web && npx tsx scripts/realign-strongs.ts asv && npx tsx scripts/realign-strongs.ts lsg1910\n" +
+      "    npx tsx scripts/test-strongs-key.mts",
+  );
 }
 
 // ---------------------------------------------------------------- pack (deploy): data/ → public/

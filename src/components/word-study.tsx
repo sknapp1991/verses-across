@@ -12,7 +12,7 @@ import { findBook, getVersion } from "@/lib/catalog";
 import { derivNums, padNum, renderings, unpadNum } from "@/lib/strongs-marks";
 import { childrenOf, type Kin } from "@/lib/word-journeys";
 import { updateSettings, useSettings } from "@/lib/settings";
-import { APPROX, lexicon, loadTags, spans, TAGGED, type LexEntry } from "@/lib/strongs";
+import { APPROX, derivText, kjvRenderings, lexicon, loadTags, spans, TAGGED, type LexEntry } from "@/lib/strongs";
 import { getLanguage } from "@/lib/languages";
 import { translit } from "@/lib/translit";
 import { ALPHABET_NAME, LETTER_LANGS, lettersOf } from "@/lib/alphabets";
@@ -485,7 +485,12 @@ function useRenderings(n: string, pick: WordPick) {
 /** A Strong's number inside text, as a button that shows that word in the card. */
 function NumLink({ n, children }: { n: string; children?: React.ReactNode }) {
   return (
-    <button type="button" onClick={() => swapTo(n)} className={`sn-chip-num font-semibold hover:underline ${n[0] === "H" ? "sn-ink-h" : "sn-ink-g"}`}>
+    // (the ::after box widens the tap area to about 52×32 px without moving the text around it)
+    <button
+      type="button"
+      onClick={() => swapTo(n)}
+      className={`sn-chip-num relative font-semibold after:absolute after:-inset-x-2 after:-inset-y-2 after:content-[''] hover:underline ${n[0] === "H" ? "sn-ink-h" : "sn-ink-g"}`}
+    >
       {children ?? n}
     </button>
   );
@@ -514,6 +519,8 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
   const abbr = getVersion(pick.version)?.abbr ?? pick.version;
   const bookName = findBook(pick.work, pick.book)?.name.split(" · ")[0] ?? pick.book;
   const roots = derivNums(e?.deriv, n);
+  const deriv = derivText(e?.deriv);
+  const kjv = kjvRenderings(e?.kjv);
   return (
     <div className="text-sm">
       <p className="flex flex-wrap items-baseline gap-x-2">
@@ -527,7 +534,12 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
         <span className={`text-xs font-semibold ${hebrew ? "sn-ink-h" : "sn-ink-g"}`}>Strong’s {n}</span>
       </p>
       {e?.def && <p className="mt-0.5">{e.def}</p>}
-      {e?.kjv && <p className="mt-0.5 text-xs text-muted">KJV renders it: {e.kjv}</p>}
+      {kjv.text && (
+        <p className="mt-0.5 text-xs text-muted">
+          KJV renders it: {kjv.text}
+          {kjv.phrase && <span className="block text-faint">* only as part of a phrase, not the word on its own</span>}
+        </p>
+      )}
       {used && used.length > 0 && (
         <p className="mt-0.5 text-xs text-muted">
           In {bookName}, {abbr} has it as:{" "}
@@ -547,10 +559,10 @@ function LexBlock({ n, e, pick }: { n: string; e: LexEntry | null; pick: WordPic
           {e.orig.toLocaleString()} times in the {hebrew ? "Hebrew Old Testament" : "Greek New Testament"}
         </p>
       ) : null}
-      {e?.deriv && (
+      {deriv && (
         <p className="mt-1.5 text-xs text-muted">
           <span className="font-medium text-ink">Comes from: </span>
-          {roots.length ? <Deriv deriv={e.deriv} self={n} /> : e.deriv}
+          {roots.length ? <Deriv deriv={deriv} self={n} /> : deriv}
         </p>
       )}
       {kids && kids.length > 0 && (
@@ -622,6 +634,54 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
   const bible = pick.work === "bible";
   const untagged = bible ? versions.filter((id) => !TAGGED.has(id)).map((id) => getVersion(id)?.abbr ?? id) : [];
   const approx = APPROX.has(pick.version);
+  const lang = getVersion(pick.version)?.language ?? "en";
+  /** The English (or other language) dictionary entry; after: below the original word, with a rule above it. */
+  const english = (after: boolean) => (
+    <>
+      {dict && !base && (
+        <div className={after ? "mt-3 border-t border-line pt-2" : undefined}>
+          {after && <p className="text-xs font-semibold uppercase tracking-wide text-faint">The {getLanguage(lang).name} word</p>}
+          <Dictionary key={dict.head} card={dict} lang={lang} />
+        </div>
+      )}
+      {dict === null && !bible && (
+        <p className="mt-2 text-sm text-muted">
+          {hasWords(lang) ? "No dictionary entry for this word (often a name)." : `No dictionary for ${getLanguage(lang).name} yet.`}
+        </p>
+      )}
+    </>
+  );
+  /** The Hebrew / Greek behind the word (Strong's); rule: a line above the heading (when it follows the dictionary). */
+  const original = (rule: boolean) => (
+    <>
+      {bible && nums !== null && (nums.length > 0 || dict) && (
+        <p className={`${rule ? "mt-3 border-t border-line pt-2" : "mt-2"} text-xs font-semibold uppercase tracking-wide text-faint`}>Original word</p>
+      )}
+      {(bible ? nums === null : dict === undefined) && <p className="mt-2 text-sm text-muted">Looking up…</p>}
+      {bible && nums && nums.length === 0 && (
+        <p className="mt-2 text-sm text-muted">
+          {TAGGED.has(pick.version)
+            ? "This word isn’t linked to a Hebrew or Greek word in this version (small words and added words often aren’t)."
+            : `This version has no word links to the Hebrew and Greek. Tap the word in ${taggedNames()} to see it across versions.`}
+        </p>
+      )}
+      {bible && nums && nums.length > 0 && (
+        <div className="mt-2 space-y-3">
+          {(lex ?? nums.map((n) => [n, null] as [string, LexEntry | null])).map(([n, e]) => (
+            <LexBlock key={n} n={n} e={e} pick={pick} />
+          ))}
+          {via !== "num" && (
+            <p className="flex items-center gap-2 text-xs text-muted">
+              <span className="word-match-swatch inline-block h-3 w-6 rounded-sm" /> same word in this verse
+              <span className="word-match-soft-swatch inline-block h-3 w-6 rounded-sm" /> elsewhere in the chapter
+            </p>
+          )}
+          {approx && <p className="text-xs text-faint">Word links in this version are machine-made and can be off by a word.</p>}
+          {untagged.length > 0 && <p className="text-xs text-faint">No word links for: {untagged.join(", ")}.</p>}
+        </div>
+      )}
+    </>
+  );
   return (
     <section
       aria-label={`Word: ${pick.word}`}
@@ -649,37 +709,17 @@ export function WordStudy({ scroller, rowsKey, versions, raised }: { scroller: R
           <span aria-hidden>←</span> Back to “{pick.word}”
         </button>
       )}
-      {dict && !base && <Dictionary key={dict.head} card={dict} lang={getVersion(pick.version)?.language ?? "en"} />}
-      {dict === null && !bible && (
-        <p className="mt-2 text-sm text-muted">
-          {hasWords(getVersion(pick.version)?.language ?? "")
-            ? "No dictionary entry for this word (often a name)."
-            : `No dictionary for ${getLanguage(getVersion(pick.version)?.language ?? "en").name} yet.`}
-        </p>
-      )}
-      {bible && nums !== null && (nums.length > 0 || dict) && <p className="mt-3 border-t border-line pt-2 text-xs font-semibold uppercase tracking-wide text-faint">Original word</p>}
-      {(bible ? nums === null : dict === undefined) && <p className="mt-2 text-sm text-muted">Looking up…</p>}
-      {bible && nums && nums.length === 0 && (
-        <p className="mt-2 text-sm text-muted">
-          {TAGGED.has(pick.version)
-            ? "This word isn’t linked to a Hebrew or Greek word in this version (small words and added words often aren’t)."
-            : `This version has no word links to the Hebrew and Greek. Tap the word in ${taggedNames()} to see it across versions.`}
-        </p>
-      )}
-      {bible && nums && nums.length > 0 && (
-        <div className="mt-2 space-y-3">
-          {(lex ?? nums.map((n) => [n, null] as [string, LexEntry | null])).map(([n, e]) => (
-            <LexBlock key={n} n={n} e={e} pick={pick} />
-          ))}
-          {via !== "num" && (
-            <p className="flex items-center gap-2 text-xs text-muted">
-              <span className="word-match-swatch inline-block h-3 w-6 rounded-sm" /> same word in this verse
-              <span className="word-match-soft-swatch inline-block h-3 w-6 rounded-sm" /> elsewhere in the chapter
-            </p>
-          )}
-          {approx && <p className="text-xs text-faint">Word links in this version are machine-made and can be off by a word.</p>}
-          {untagged.length > 0 && <p className="text-xs text-faint">No word links for: {untagged.join(", ")}.</p>}
-        </div>
+      {/* Opened from a KJV+ number, the original word comes first and the English dictionary after it. */}
+      {via === "num" ? (
+        <>
+          {original(false)}
+          {english(true)}
+        </>
+      ) : (
+        <>
+          {english(false)}
+          {original(true)}
+        </>
       )}
     </section>
   );

@@ -9,7 +9,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { derivNums, numKind, numLabel, numsSpoken, padNum, renderings, shortGloss, unpadNum, uniqNums, verseMarks, versePieces, type Piece } from "../src/lib/strongs-marks";
-import { APPROX, TAGGED, type LexEntry, type Tag } from "../src/lib/strongs";
+import { APPROX, derivText, kjvRenderings, nextSlice, TAGGED, tapPad, type LexEntry, type Tag } from "../src/lib/strongs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f: string) => readFileSync(path.join(root, f), "utf8");
@@ -175,7 +175,11 @@ const markFn = sn.slice(sn.indexOf("export function snMark"), sn.indexOf("export
 ok(/<span[\s\S]*aria-hidden[\s\S]*\/>/.test(markFn) && !/on[A-Z]\w*=/.test(markFn), "a number is a plain hidden span with no handlers or text");
 ok(!/stopPropagation/.test(sn), "nothing stops the verse's own taps");
 ok(!/::after/.test(snCss) && !/position:\s*absolute/.test(snCss), "no padded hit area overlapping the words");
-ok(/r\.left - 4[\s\S]{0,80}r\.bottom \+ 4/.test(sn), "a tap counts only within a few px of the digits");
+ok(/r\.left - pad\.x[\s\S]{0,80}r\.bottom \+ pad\.y/.test(sn) && /pointer: coarse/.test(sn), "a tap counts within tapPad of the digits (wider on touch)");
+eq(tapPad(26, 12, true), { x: 4, y: 10 }, "touch: a 26×12 number gets a 34×32 target");
+eq(tapPad(14, 12, true), { x: 9, y: 10 }, "touch: a one-digit number gets a 32×32 target");
+eq(tapPad(26, 12, false), { x: 4, y: 4 }, "mouse: a few px, so a click beside it still lands on the word");
+ok(/after:-inset-x-2 after:-inset-y-2/.test(read("src/components/word-study.tsx")), "card's root links: a wider tap area that doesn't move the text");
 ok(/content:\s*attr\(data-n\)/.test(snCss), "digits drawn from data-n");
 ok(/margin-inline-start/.test(snCss), "spacing follows the writing direction (Hebrew)");
 ok(!/text-decoration:\s*underline/.test(snCss), "text-decoration longhands (Safari 15.6)");
@@ -190,8 +194,42 @@ ok(/full\.slice\(/.test(read("src/components/reading-levels.tsx")), "reading lev
 for (const f of ["top-bar", "more-sheet", "settings-panel"]) ok(read(`src/components/${f}.tsx`).includes("<StrongsToggle />"), `${f}: the switch`);
 const ctl = read("src/components/controls.tsx");
 ok(ctl.includes("<KjvPlusRow") && /function KjvPlusRow[\s\S]{0,200}SITE_SIDE === "library" \|\| uiMode === "simple"/.test(ctl), "KJV+ row in the version picker, not in Simple or the Library");
+/* ---- Psalm 119 with three versions: numbers go in a slice at a time, on-screen verses first ---- */
+{
+  const jobs = Array.from({ length: 528 }, (_, i) => ({ v: String((i % 176) + 1) }));
+  ok(/nextSlice\(queue, onScreen, SLICE\)/.test(sn) && /const SLICE = 12;/.test(sn), "the reader marks at most 12 verses per slice");
+  let slices = 0, most = 0;
+  const left = [...jobs];
+  while (left.length) {
+    const s = nextSlice(left, new Set(["100", "101", "102"]), 12);
+    for (const j of s) left.splice(left.indexOf(j), 1);
+    most = Math.max(most, s.length);
+    slices++;
+  }
+  // before: all 528 verses marked in one render (~0.75 s on the test phone); after: ≤12 per slice, 44 slices
+  eq([most, slices], [12, 44], "Ps 119 × 3 versions: verses marked per slice / slices");
+  eq(nextSlice(jobs, new Set(["100"]), 12).slice(0, 3).map((j) => j.v), ["100", "100", "100"], "the verses on screen go first (all three versions)");
+  eq(nextSlice(jobs, null, 3).map((j) => j.v), ["1", "2", "3"], "otherwise in reading order");
+  ok(/requestIdleCallback[\s\S]{0,120}setTimeout\(pump, 16\)/.test(sn), "a timer where there's no requestIdleCallback (Safari)");
+}
+
+/* ---- word card wording ---- */
+eq(derivText("from H7218 (רֹאשׁ); the head"), "H7218 (רֹאשׁ); the head", "Comes from: no doubled 'from'");
+eq(derivText("a primitive root"), "a primitive root", "a deriv without 'from' is left alone");
+eq(kjvRenderings("band, [idiom] every (man), first, [idiom] poor, top."), { text: "band, every (man)*, first, poor*, top.", phrase: true }, "Hebrew [idiom] → *");
+eq(kjvRenderings("after, X are, + grudgingly, with(-out)."), { text: "after, are*, grudgingly*, with(-out).", phrase: true }, "Greek X / + → *");
+eq(kjvRenderings("God, judges."), { text: "God, judges.", phrase: false }, "no marks, no note");
+{
+  const lex = json<Record<string, LexEntry>>("data/lexicon/strongs.json");
+  let marks = 0;
+  for (const e of Object.values(lex)) if (/\[(idiom|phrase)\]|(^|[\s,(])[X+]\s/.test(kjvRenderings(e.kjv).text)) marks++;
+  eq(marks, 0, "no [idiom], X or + left in any card's KJV list");
+  ok(!/\[idiom\]/.test(read("src/components/word-study.tsx").replace(/\/\/.*$/gm, "")), "the card prints no [idiom]");
+}
+ok(/via === "num" \? \(\s*<>\s*\{original\(false\)\}\s*\{english\(true\)\}/.test(read("src/components/word-study.tsx")), "opened from a number: the original word first, the English dictionary after");
+
 // Safari 15.6 safety in the new files
-for (const f of ["src/lib/strongs-marks.ts", "src/components/strongs-numbers.tsx"]) {
+for (const f of ["src/lib/strongs-marks.ts", "src/lib/strongs.ts", "src/components/strongs-numbers.tsx", "src/components/word-study.tsx", "scripts/realign-strongs.ts"]) {
   const src = read(f);
   ok(!/\.at\(|structuredClone|findLast|\(\?<[=!]|color-mix|:has\(/.test(src), `${f}: no newer web APIs`);
 }

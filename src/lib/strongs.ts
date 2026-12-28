@@ -4,8 +4,18 @@
  * scripts/build-strongs.ts), and the Strong's dictionary entries (public/lexicon).
  */
 
-/** Versions whose source tags words with Strong's numbers. */
-export const TAGGED = new Set(["kjv", "web", "asv", "bbe", "rvr1909", "lsg1910", "luther1912", "greek", "hebrew"]);
+/**
+ * Versions whose Strong's numbers we show (KJV+ numbers, Words-mode links, the word card's renderings).
+ * WEB and ASV were hidden on Dec 28 (eBible's machine alignment put "God" = H8064, heaven, in WEB Gen 1:1) and came
+ * back the same day only after scripts/realign-strongs.ts re-tagged them (and BBE) from the KJV's hand tagging and
+ * scripts/test-strongs-key.mts measured them at 95%+ on a hand answer key (WEB 97.7%, ASV 98.0%, BBE 97.4% of
+ * content words). Every version here must pass that test.
+ * Louis Segond 1910 (lsg1910) is left out for now: its grammar words carry wrong numbers ("je", "mon", "manquerai"
+ * = H3068, the LORD, in Ps 23:1) and its content words measured 94.8%. To bring it back: improve the French path of
+ * realign-strongs.ts, run it, and add "lsg1910" here once test-strongs-key.mts passes (it then enforces 95%).
+ * Drop a version from here, not its files, if its numbers are ever found wrong again.
+ */
+export const TAGGED = new Set(["kjv", "web", "asv", "bbe", "rvr1909", "luther1912", "greek", "hebrew"]);
 /** Machine-aligned tags: often right, sometimes off by a word. */
 export const APPROX = new Set(["web", "asv", "bbe", "lsg1910"]);
 
@@ -87,4 +97,52 @@ export function spans(text: string, tags: Tag[]): Span[] {
     pos = i + surface.length;
   }
   return out;
+}
+
+/** Strong's derivation note for "Comes from: …": its own leading "from" dropped ("from H7218" → "H7218"). */
+export function derivText(deriv: string | undefined): string {
+  return (deriv ?? "").replace(/^\s*from\s+/i, "").trim();
+}
+
+/**
+ * Strong's "KJV renders it" list in plain words. Strong's marks a rendering that is only part of a phrase (an idiom,
+ * or a word added around it) with X or + ("[idiom]" in our Hebrew data); those get a * after them instead, and
+ * phrase says whether any did (the card then explains the *).
+ */
+export function kjvRenderings(kjv: string | undefined): { text: string; phrase: boolean } {
+  const src = (kjv ?? "").trim();
+  // top-level items (commas inside brackets belong to their item: "chief(-est place, man, things)")
+  const items: string[] = [];
+  let depth = 0, from = 0;
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i];
+    if (c === "(") depth++;
+    else if (c === ")") depth = Math.max(0, depth - 1);
+    else if (c === "," && depth === 0) items.push(src.slice(from, i)), (from = i + 1);
+  }
+  items.push(src.slice(from));
+  const MARK = /\[(?:idiom|phrase)\]|(^|[\s(])[X+](?=\s)/g;
+  let phrase = false;
+  const out = items.map((raw, i) => {
+    const end = i === items.length - 1 && /\.\s*$/.test(raw) ? "." : "";
+    const item = end ? raw.replace(/\.\s*$/, "") : raw;
+    if (!item.match(MARK)) return raw.trim();
+    phrase = true;
+    const clean = item.replace(MARK, "$1").replace(/\(\s+/g, "(").replace(/\s+\)/g, ")").replace(/\(\)/g, "").replace(/\s+/g, " ").trim();
+    return `${clean}*${end}`;
+  });
+  return { text: out.join(", "), phrase };
+}
+
+/** KJV+ verses waiting for their numbers: those near the screen first, otherwise in the order they asked; the next max. */
+export function nextSlice<T extends { v: string }>(waiting: T[], near: Set<string> | null, max: number): T[] {
+  const first = near ? waiting.filter((j) => near.has(j.v)) : [];
+  const rest = near ? waiting.filter((j) => !near.has(j.v)) : waiting;
+  return [...first, ...rest].slice(0, max);
+}
+
+/** How far past a KJV+ number's own box (about 26×12 px) a tap still counts: on touch, enough for a ~32 px target. */
+export function tapPad(w: number, h: number, coarse: boolean) {
+  const target = coarse ? 32 : 0;
+  return { x: Math.max(4, (target - w) / 2), y: Math.max(4, (target - h) / 2) };
 }

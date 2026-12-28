@@ -1,7 +1,7 @@
 "use client";
 /**
  * KJV+ ("Original-word numbers", settings.strongsNums): a small Strong's number after each word that has one, in every
- * Bible on screen whose words are tagged with them (KJV, WEB, ASV, BBE, Reina-Valera 1909, Louis Segond 1910, Luther
+ * Bible on screen whose words are tagged with them (KJV, WEB, ASV, BBE, Reina-Valera 1909, Luther
  * 1912, the Greek and the Hebrew: lib/strongs.ts TAGGED). Tap a number for the word card (word-study.tsx), with the
  * same word lit across the versions for a moment; hover one on a desktop for its original word and a short meaning.
  *
@@ -11,7 +11,7 @@
  */
 import { createContext, useContext, useEffect, useState } from "react";
 import { updateSettings, useSettings } from "@/lib/settings";
-import { APPROX, lexicon, loadTags, TAGGED, type Tag } from "@/lib/strongs";
+import { APPROX, lexicon, loadTags, nextSlice, TAGGED, tapPad, type Tag } from "@/lib/strongs";
 import { numKind, numLabel, shortGloss, type Mark } from "@/lib/strongs-marks";
 import { getVersion } from "@/lib/catalog";
 import { SITE_SIDE } from "@/lib/site";
@@ -54,9 +54,69 @@ export function useStrongsMarks(work: string, book: string, versions: string[]):
   return on && got?.key === key ? got.value : NONE;
 }
 
-/** This verse's tags in this version, when the numbers are showing. */
+/*
+ * The numbers are put in a few verses at a time, the ones on screen first, between frames (Psalm 119 in three
+ * versions is ~530 verses: marking them all in one render froze scrolling for ~0.75 s). Each verse asks for its turn
+ * when its tags arrive; a slice marks at most SLICE verses, then lets the browser paint and scroll before the next.
+ */
+const SLICE = 12;
+type Job = { v: string; run: () => void };
+const queue: Job[] = [];
+let pending = false;
+let onScreen: Set<string> | null = null; // verse ids near the viewport, recomputed after a scroll
+
+function nearViewport(): Set<string> {
+  const out = new Set<string>();
+  const h = window.innerHeight;
+  for (const el of document.querySelectorAll<HTMLElement>("[data-v]")) {
+    const r = el.getBoundingClientRect();
+    if (r.bottom > -h / 2 && r.top < h * 1.5 && el.dataset.v) out.add(el.dataset.v);
+  }
+  return out;
+}
+
+function pump() {
+  pending = false;
+  if (!queue.length) return;
+  if (!onScreen) onScreen = nearViewport();
+  for (const job of nextSlice(queue, onScreen, SLICE)) {
+    queue.splice(queue.indexOf(job), 1);
+    job.run();
+  }
+  schedule();
+}
+
+let scrollHooked = false;
+function schedule() {
+  if (pending || !queue.length) return;
+  pending = true;
+  if (!scrollHooked) {
+    scrollHooked = true;
+    document.addEventListener("scroll", () => (onScreen = null), { capture: true, passive: true });
+  }
+  const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+  if (w.requestIdleCallback) w.requestIdleCallback(pump, { timeout: 120 });
+  else window.setTimeout(pump, 16); // Safari has no requestIdleCallback
+}
+
+/** This verse's tags in this version, when the numbers are showing (after the verse's turn: see above). */
 export function useVerseTags(version: string, chapter: number, v: string): Tag[] | undefined {
-  return useContext(StrongsCtx).tags.get(version)?.[`${chapter}:${v}`];
+  const tags = useContext(StrongsCtx).tags.get(version)?.[`${chapter}:${v}`];
+  const [ready, setReady] = useState<Tag[] | undefined>(undefined);
+  useEffect(() => {
+    if (!tags) return;
+    let live = true;
+    const job: Job = { v, run: () => live && setReady(tags) };
+    queue.push(job);
+    schedule();
+    return () => {
+      live = false;
+      const i = queue.indexOf(job);
+      if (i >= 0) queue.splice(i, 1);
+      setReady(undefined); // numbers off and on again: wait for a turn again, not all at once
+    };
+  }, [tags, v]);
+  return tags && ready === tags ? tags : undefined;
 }
 
 /**
@@ -78,15 +138,17 @@ export function snMark(mark: Mark, version: string, key: string) {
   );
 }
 
-/** The number under a tap: one whose box (digits plus a few px) holds the point, the nearest if two do. */
+/** The number under a tap: one whose box (digits plus padding, tapPad) holds the point, the nearest if two do. */
 export function numberAt(x: number, y: number): HTMLElement | null {
   const verse = document.elementFromPoint(x, y)?.closest("[data-ver]");
   if (!verse) return null;
+  const coarse = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
   let best: HTMLElement | null = null;
   let bestD = Infinity;
   for (const el of verse.querySelectorAll<HTMLElement>(".sn")) {
     const r = el.getBoundingClientRect();
-    if (x < r.left - 4 || x > r.right + 4 || y < r.top - 4 || y > r.bottom + 4) continue;
+    const pad = tapPad(r.width, r.height, coarse);
+    if (x < r.left - pad.x || x > r.right + pad.x || y < r.top - pad.y || y > r.bottom + pad.y) continue;
     const d = Math.abs(x - (r.left + r.right) / 2) + Math.abs(y - (r.top + r.bottom) / 2);
     if (d < bestD) {
       best = el;
@@ -213,7 +275,7 @@ export function StrongsToggle() {
       checked={strongsNums}
       onChange={(on) => updateSettings({ strongsNums: on })}
       label="Original-word numbers (KJV+)"
-      hint="A small Strong’s number after each word: tap it for the Hebrew or Greek word behind it. In the KJV, WEB, ASV, BBE, Spanish, French and German Bibles and the Greek and Hebrew"
+      hint="A small Strong’s number after each word: tap it for the Hebrew or Greek word behind it. In the KJV, WEB, ASV, BBE, Spanish and German Bibles and the Greek and Hebrew"
     />
   );
 }
