@@ -9,16 +9,18 @@
 //   tradition = a shelf in the library menu (catalog religions), Verses Across side only
 //   language  = distinct base language code (zh-Hans, zh-Hant and zh count once; --json also gives the raw codes)
 // Verses Across = works on at least one non-Library shelf; Library Across = works only on its shelves
-// (src/lib/site.ts LIBRARY_SHELVES). Works on no shelf are listed, not counted.
-import { readFileSync } from "node:fs";
+// (src/lib/site.ts LIBRARY_SHELVES). Works on no shelf are listed, not counted. (Dec 28: counts the merged catalog;
+// reading data/catalog.json alone missed Library Across's 1,100 Gutenberg books and called 9 shelved works unshelved.)
 import { LIBRARY_SHELVES } from "../src/lib/site";
+// the catalog as the app sees it: data/catalog.json plus Library Across's literature catalog (withLiterature)
+import { catalog } from "../src/lib/catalog";
 
 type Item = { id: string; work: string };
 type Religion = { id: string; name: string; collections?: { items?: Item[] }[] };
 type Version = { id: string; work: string; language: string; kind?: string };
 type Catalog = { works: { id: string; name: string }[]; versions: Version[]; religions: Religion[] };
 
-const c = JSON.parse(readFileSync("data/catalog.json", "utf8")) as Catalog;
+const c = catalog as unknown as Catalog;
 
 const shelvesOf = new Map<string, Set<string>>();
 const books = { va: 0, lib: 0 };
@@ -57,7 +59,7 @@ const date = new Date().toISOString().slice(0, 10);
 if (process.argv.includes("--json")) {
   console.log(JSON.stringify({ date, versesAcross: va, libraryAcross: lib, unshelved }, null, 2));
 } else {
-  console.log(`Counts on ${date} (from data/catalog.json)`);
+  console.log(`Counts on ${date} (the app's catalog: data/catalog.json + data/literature-catalog.json)`);
   console.log(`Verses Across: ${va.versions} versions of ${va.works} works from ${va.traditions} traditions in ${va.languages} languages; ${va.books} books (${va.aiVersions} of the versions are our own AI translations)`);
   console.log(`Library Across: ${lib.versions} versions of ${lib.works} works; ${lib.books} books`);
   if (unshelved.length) console.log(`On no shelf (not counted): ${unshelved.join(", ")}`);
