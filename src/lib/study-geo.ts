@@ -46,6 +46,7 @@ export const REGIONS: Region[] = [
   { id: "levant", name: "The Levant", who: "Judaism and Christianity", bbox: [33.8, 29.4, 36.6, 33.6] },
   { id: "med", name: "The Mediterranean", who: "Greece, Rome and the early churches", bbox: [5, 29.5, 31, 43.5] },
   { id: "anatolia", name: "Anatolia", who: "Rumi and the Mevlevi Sufis", bbox: [30, 36, 36, 40.5] },
+  { id: "iberia", name: "Spain and Portugal", who: "the Zohar, by most historians", bbox: [-9.5, 36, 3.4, 43.8] },
   { id: "danube", name: "The Danube frontier", who: "Marcus Aurelius", bbox: [14, 46.5, 20, 49.5] },
   { id: "tamil", name: "Tamilakam (South India)", who: "the Tirukkural", bbox: [76, 8, 81.5, 14] },
   { id: "egypt", name: "The Nile valley", who: "ancient Egypt", bbox: [29.5, 24.5, 33.5, 31] },
@@ -92,6 +93,7 @@ export const PLACES: Place[] = [
   { id: "memphis", name: "Memphis", region: "egypt", lon: 31.25, lat: 29.845 },
   { id: "nicopolis", name: "Nicopolis", region: "med", lon: 20.733, lat: 39.01 },
   { id: "konya", name: "Konya", region: "anatolia", lon: 32.505, lat: 37.871, start: "Rumi's tomb" },
+  { id: "guadalajara", name: "Guadalajara (Castile)", region: "iberia", lon: -3.167, lat: 40.633 },
   { id: "carnuntum", name: "Carnuntum", region: "danube", lon: 16.864, lat: 48.113 },
   { id: "mylapore", name: "Mylapore (Chennai)", region: "tamil", lon: 80.27, lat: 13.034 },
   // the Hejaz
@@ -203,6 +205,13 @@ const WORKS: Record<string, { pin: Pin; books?: Record<string, Pin> }> = {
   ggs: { pin: pin("amritsar", 2, "The Adi Granth was first installed in the Harmandir Sahib at Amritsar in 1604.") },
   "tao-te-ching": {
     pin: pin("luoyang", 1, "By tradition Laozi kept the archives of the Zhou court at Luoyang; little about him is certain."),
+  },
+  zohar: {
+    pin: pin(
+      "guadalajara",
+      0,
+      "Most historians think the Zohar was composed in Castile in the late 1200s, largely by Moses de León, who lived at Guadalajara; tradition gives its teaching to Rabbi Shimon bar Yochai of second-century Galilee.",
+    ),
   },
   analects: { pin: pin("qufu", 2, "Confucius was from Qufu, in the state of Lu, where his family temple still stands.") },
   kojiki: { pin: pin("nara", 2, "Compiled at the court in Nara and presented to the Empress Genmei in 712.") },

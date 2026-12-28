@@ -1,0 +1,100 @@
+{
+  "id": "kabbalah",
+  "title": "The hidden light: a first path into Kabbalah",
+  "blurb": "Eight lessons that read the Tanakh beside the Kabbalah texts on this site: the Sefer Yetzirah, Mathers' three sections of the Zohar, and the Mishnah passage the mystics took to heart, with a few Talmud lines quoted along the way. Each day gives the verse first and then the tradition's reading of it.",
+  "length": { "weeks": 2, "days": 4 },
+  "flora": ["almond", "acacia", "carob", "fig"],
+  "weeks": [
+    {
+      "title": "Spoken and hidden",
+      "group": "Every reading this week holds something both given and held back: a world spoken aloud, a light put away, a throne seen only in likeness, a face that stays hidden. Why might a tradition guard what it treasures most, and what does your group guard?",
+      "days": [
+        {
+          "title": "Ten and not nine",
+          "readings": [
+            { "work": "tanakh", "book": "gen", "chapter": 1 },
+            { "work": "sepher-yetzirah", "book": "sepher-yetzirah", "chapter": 1, "label": "Sefer Yetzirah 1" }
+          ],
+          "article": "tradition-kabbalah",
+          "note": "Kabbalah, \"receiving,\" is the mystical tradition within Judaism; the doorway tells its story. The verse: God speaks, and light comes before the sun is made on the fourth day. The Talmud's reading: that first light let a person \"observe from one end of the world to the other,\" and God \"concealed it\" for the righteous (Chagigah 12a, William Davidson translation). This path is named for that hidden light. The Sefer Yetzirah, a short book of uncertain date, reads creation as ten sefirot (Westcott spells them Sephiroth; here numbers and directions) and twenty-two letters: \"ten and not nine, ten and not eleven\" (1.4).",
+          "question": "Genesis 1 keeps saying \"it was good.\" What part of the made world have you looked at closely enough lately to say that about it?"
+        },
+        {
+          "title": "The breath of His mouth",
+          "readings": [
+            { "work": "tanakh", "book": "psa", "chapter": 33 },
+            { "work": "sepher-yetzirah", "book": "sepher-yetzirah", "chapter": 2, "label": "Sefer Yetzirah 2" }
+          ],
+          "article": "letters-as-numbers",
+          "note": "The verse: \"By the word of the LORD were the heavens made; and all the host of them by the breath of His mouth\" (33:6). The psalm has twenty-two verses, the number of letters in the Hebrew alphabet, though it is not an acrostic. The Sefer Yetzirah takes the idea further than the psalm does: the letters are \"formed by the voice, impressed on the air\" (2.3), and all things come from them, which it calls \"the proof that they are all but parts of one living body\" (2.6). That the letters are the building blocks is the book's own reading, not the psalm's claim.",
+          "question": "If words help hold the world together, what words do you want to keep saying over the people you love?"
+        },
+        {
+          "title": "Visions of God",
+          "readings": [
+            { "work": "tanakh", "book": "ezk", "chapter": 1 },
+            { "work": "mishnah", "book": "chagigah", "chapter": 2, "v": "1", "label": "Mishnah Chagigah 2" }
+          ],
+          "note": "The verse: a captive by the river Chebar sees a throne, fire and brightness, and hedges every phrase, ending with \"the appearance of the likeness of the glory of the LORD\" (1:28). The rabbis called this chapter the work of the chariot (merkavah) and set it apart with Genesis 1. The Mishnah allows it to be taught only to one who \"is a sage and understands of his own knowledge\" (2:1, Kulp). Kabbalists inherited that caution: go slowly, and with a teacher.",
+          "question": "Ezekiel keeps saying \"likeness\" and \"appearance.\" What do you know that you can only describe by what it was like?"
+        },
+        {
+          "title": "Thou canst not see My face",
+          "readings": [
+            { "work": "tanakh", "book": "exo", "chapter": 33, "v": "12-23" },
+            { "work": "tanakh", "book": "exo", "chapter": 34, "v": "5-8" },
+            { "work": "zohar", "book": "book-of-concealed-mystery", "chapter": 1, "v": "1-14", "label": "Zohar, Book of Concealed Mystery 1" }
+          ],
+          "note": "The verses: Moses asks, \"Show me, I pray Thee, Thy glory,\" and is told, \"thou shalt see My back; but My face shall not be seen\" (33:18, 23); then the LORD passes by and proclaims His name. The tradition's reading: kabbalists call the hidden source Ein Sof, \"without end,\" beyond any picture. The Book of Concealed Mystery, the first of Mathers' Zohar sections on this site, speaks of a head \"desired by all desires\" (1.4): \"it is incomprehensible, it is unseen\" (1.7). Many words in round brackets were added by the Latin edition Mathers worked from; his square-bracket notes are his own.",
+          "question": "Moses is shown God's goodness and told God's name, but not shown God's face. Can it help to be told that some things stay hidden?"
+        }
+      ]
+    },
+    {
+      "title": "Mercy, presence and repair",
+      "group": "Mercy and judgment, high and low, broken and restored: this week's readings keep holding opposites together instead of choosing one. Which pair speaks most to your group's life right now, and what would holding both look like?",
+      "days": [
+        {
+          "title": "He delighteth in mercy",
+          "readings": [
+            { "work": "tanakh", "book": "mic", "chapter": 7, "v": "18-20" },
+            { "work": "tanakh", "book": "psa", "chapter": 85, "v": "11-12" },
+            { "work": "zohar", "book": "greater-holy-assembly", "chapter": 11, "v": "259-276", "label": "Zohar, Greater Holy Assembly 11" }
+          ],
+          "note": "The verses: Micah closes his book with a God who \"retaineth not His anger for ever, because He delighteth in mercy\" (7:18), and the psalm pictures \"Mercy and truth are met together\" (85:11). The tradition's reading: in the Greater Holy Assembly, Rabbi Isaac counts Micah's words as \"The thirteen measurements of the mercies\" (11.259), matched with Exodus 34:6, and says they \"subdue and mitigate all the stern decrees of the judgments\" (11.276). On the Tree of Life the same balance is Hesed, lovingkindness, on the right, Gevurah, judgment, on the left, and Tiferet, beauty, joining them in the middle.",
+          "question": "Mercy and judgment are held together here. In your life right now, which one needs the other more?"
+        },
+        {
+          "title": "That I may dwell among them",
+          "readings": [
+            { "work": "tanakh", "book": "exo", "chapter": 25, "v": "1-9" },
+            { "work": "tanakh", "book": "isa", "chapter": 57, "v": "15" },
+            { "work": "zohar", "book": "greater-holy-assembly", "chapter": 44, "v": "1088-1090", "label": "Zohar, Greater Holy Assembly 44" }
+          ],
+          "note": "The verses: \"let them make Me a sanctuary, that I may dwell among them\" (Exodus 25:8), and the High and Lofty One who dwells \"with him also that is of a contrite and humble spirit\" (Isaiah 57:15). The rabbis named that dwelling the Shekhinah, from the same Hebrew root as \"dwell.\" The Talmud keeps a teaching of Rabbi Shimon bar Yochai, the Zohar's hero: \"As every place they were exiled, the Divine Presence went with them\" (Megillah 29a, William Davidson translation; the Hebrew word is Shekhinah). In Kabbalah the Shekhinah is also Malkhut, the last of the sefirot, God's presence in the world, and the Assembly sings \"all things are Thy One Body\" (44.1090).",
+          "question": "Isaiah places God's dwelling both on high and with the humble. Where have you met a sense of presence in a low place?"
+        },
+        {
+          "title": "The kings who died",
+          "readings": [
+            { "work": "tanakh", "book": "job", "chapter": 38, "v": "1-11" },
+            { "work": "tanakh", "book": "gen", "chapter": 36, "v": "31-39" },
+            { "work": "zohar", "book": "greater-holy-assembly", "chapter": 26, "v": "513-531", "label": "Zohar, Greater Holy Assembly 26" }
+          ],
+          "note": "The verses: God sets the sea a bound, \"Thus far shalt thou come, but no further\" (Job 38:11), and Genesis lists the kings of Edom, one after another reigning and dying. Kabbalists read the kings as early worlds, and the Zohar says they \"could not subsist, nor be conformed, and they were destroyed\" (26.525), yet that they were \"restored in another condition\" (26.527). In sixteenth-century Safed, Isaac Luria built on this: God first drew back (tzimtzum) to make room for a world, the vessels made for the light broke, and people help repair them (tikkun). That story is Luria's teaching, not the Zohar's; Job's picture of a world given bounds is one to hold beside it, not its source.",
+          "question": "The Zohar says the kings were destroyed, yet restored in another condition. Is there something broken in your life that might be waiting to be restored rather than thrown out?"
+        },
+        {
+          "title": "I am my beloved's",
+          "readings": [
+            { "work": "tanakh", "book": "sng", "chapter": 2 },
+            { "work": "zohar", "book": "lesser-holy-assembly", "chapter": 1, "v": "1-41", "label": "Zohar, Lesser Holy Assembly 1" },
+            { "work": "zohar", "book": "lesser-holy-assembly", "chapter": 22, "v": "764-787", "label": "Zohar, Lesser Holy Assembly 22" }
+          ],
+          "note": "The verses are a love poem: \"Rise up, my love, my fair one, and come away\" (2:10); Jewish tradition has long read the Song as the love between God and Israel. On the day of his death, in the Lesser Holy Assembly, Rabbi Shimon opens with the Song: \"I am my beloved's, and his desire is towards me\" (1.38; Song 7:11 in the Tanakh), and Rabbi Abba writes on until Rabbi Shimon's \"words ceased altogether\" (22.764). Another part of the Zohar, not on this site, likens the Torah to a beloved in a palace who shows her face a little at a time to the one who keeps coming to her gate. To go further, Arthur Green's A Guide to the Zohar and Daniel Matt's The Essential Kabbalah are gentle introductions.",
+          "question": "What would change if you came to the next text you read the way you would come to meet someone you love?"
+        }
+      ]
+    }
+  ]
+}
