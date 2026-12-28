@@ -11,14 +11,23 @@
  * Where two numbers are both defensible ("said" = G3004 / G2036, the Greek tags' two spellings of one verb) the key
  * accepts either. "-" = no original word behind it (a tag there counts as wrong); ambiguous words are left out.
  *
+ * French (lsg1910, 1,004 words): the same four chapters, Gen 1 / Ps 23 / John 1 / Rom 8 whole (Dec 28). Every entry
+ * answered by hand: each content word of the Segond verse read against the verse's Hebrew/Greek words and their
+ * Strong's numbers (data/strongs/hebrew|greek, with the lexicon's glosses); where the Greek tags skip a word
+ * (John 1:15 κέκραγεν, Rom 8:30 ἐκάλεσεν) the number was taken from the Greek text itself. "-" marks a French word
+ * with nothing behind it (Gen 1:16 the second "fit", Rom 8:29 the second "Fils"); quantifiers (tout), être/avoir and
+ * words that are only half of a phrase ("rendu" in "rendu témoignage") are left out. Frozen before the French
+ * tagger was rewritten; tuned on Gen 1 + John 1 only, Ps 23 + Rom 8 held back as an unseen check.
+ *
  * Entries marked "h" were answered by hand (not copied from the KJV); their accuracy is printed on its own, since the
  * English realignment learns from the KJV too and the copied part of the key is not independent of it.
  * Measured: accuracy = right / (right + wrong) over keyed words that carry a tag; coverage = tagged / keyed.
  */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { TAGGED } from "../src/lib/strongs";
+import { STOP_FR, unElide } from "./realign-strongs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (n: string) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : null);
@@ -70,10 +79,33 @@ if (isMain) {
     const pct = (x: number) => `${(100 * x).toFixed(1)}%`;
     console.log(`${v.padEnd(5)} accuracy ${pct(r.accuracy)} (${r.right} right, ${r.wrong} wrong)  coverage ${pct(r.coverage)} (${r.tagged} of ${r.keyed} keyed words tagged)  hand-answered words only ${pct(r.hand)} of ${r.handN}  ${TAGGED.has(v) ? "shown" : "hidden"}`);
     if (process.argv.includes("--misses")) for (const m of r.misses) console.log(`   ${m}`);
-    // every version we show must pass; a hidden one (lsg1910 for now) is only measured
+    // every version we show must pass; a hidden one is only measured
     if (TAGGED.has(v) && r.accuracy < 0.95) {
       fails++;
       console.error(`FAIL ${v} is shown but under 95% (${pct(r.accuracy)})`);
+    }
+  }
+  // French grammar words (je, mon, ma, tu, le, est, ...) never carry a number (Ps 23:1 "je", "mon" were H3068, the LORD)
+  if (!only || only.includes("lsg1910")) {
+    const fr = path.join(dir, "lsg1910");
+    let grammar = 0;
+    const seen: string[] = [];
+    for (const f of readdirSync(fr).filter((x) => x.endsWith(".json"))) {
+      const tags: Record<string, [string, ...string[]][]> = JSON.parse(readFileSync(path.join(fr, f), "utf8"));
+      for (const [k, list] of Object.entries(tags))
+        for (const [s] of list)
+          for (const w of words(s))
+            if (STOP_FR.has(unElide(w).toLowerCase())) {
+              grammar++;
+              if (seen.length < 5) seen.push(`${f} ${k} ${w}`);
+            }
+    }
+    const ps23 = JSON.parse(readFileSync(path.join(fr, "psa.json"), "utf8"))["23:1"] as [string, ...string[]][];
+    const lord = ps23.filter(([, ...n]) => n.includes("H3068")).map(([s]) => s);
+    console.log(`lsg1910 grammar words carrying a number: ${grammar}${seen.length ? ` (${seen.join(", ")})` : ""}; Ps 23:1 H3068 on: ${lord.join(", ")}`);
+    if (grammar || lord.join() !== "Éternel") {
+      fails++;
+      console.error("FAIL lsg1910: a French grammar word carries a number, or Ps 23:1's H3068 is not only on Éternel");
     }
   }
   if (fails) process.exit(1);

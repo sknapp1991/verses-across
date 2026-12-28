@@ -10,12 +10,13 @@
  * back the same day only after scripts/realign-strongs.ts re-tagged them (and BBE) from the KJV's hand tagging and
  * scripts/test-strongs-key.mts measured them at 95%+ on a hand answer key (WEB 97.7%, ASV 98.0%, BBE 97.4% of
  * content words). Every version here must pass that test.
- * Louis Segond 1910 (lsg1910) is left out for now: its grammar words carry wrong numbers ("je", "mon", "manquerai"
- * = H3068, the LORD, in Ps 23:1) and its content words measured 94.8%. To bring it back: improve the French path of
- * realign-strongs.ts, run it, and add "lsg1910" here once test-strongs-key.mts passes (it then enforces 95%).
+ * Louis Segond 1910 (lsg1910) was hidden the same day (grammar words carried wrong numbers: "je", "mon", "manquerai"
+ * = H3068, the LORD, in Ps 23:1; content words 94.8%) and came back once realign-strongs.ts tagged the French text
+ * afresh (grammar words never tagged; word habits learned from the whole Bible and through the KJV's hand tagging):
+ * 97.7% of 914 tagged content words on a hand key of Gen 1, Ps 23, John 1, Rom 8 (99.0% on the held-back half).
  * Drop a version from here, not its files, if its numbers are ever found wrong again.
  */
-export const TAGGED = new Set(["kjv", "web", "asv", "bbe", "rvr1909", "luther1912", "greek", "hebrew"]);
+export const TAGGED = new Set(["kjv", "web", "asv", "bbe", "lsg1910", "rvr1909", "luther1912", "greek", "hebrew"]);
 /** Machine-aligned tags: often right, sometimes off by a word. */
 export const APPROX = new Set(["web", "asv", "bbe", "lsg1910"]);
 
