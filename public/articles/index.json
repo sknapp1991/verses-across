@@ -367,7 +367,7 @@
   "description": "A doorway to the Mandaean faith: the Great Life, the soul and the world of Light, baptism in flowing water, John the Baptist and the community today.",
   "summary": "The Mandaeans are a small and ancient people of southern Iraq and south-western Iran, now mostly living abroad. They worship the Great Life, look to the world of Light as the soul's home, honor John the Baptist and are baptized again and again in flowing water. This doorway covers their teaching, books, rites, history and present-day communities.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from G. R. S. Mead's 1924 English selections from the Mandaean Book of John, in the public domain, made from Mark Lidzbarski's German translation and not from the Mandaic. Words in square brackets or parentheses inside quotations are the translator's. Other Mandaean books, rites, festivals, history and present-day communities are described and not quoted.",
-  "modified": "2026-12-26",
+  "modified": "2026-12-28",
   "cover": {
    "src": "/article-img/tradition-mandaean/river-and-palms.webp",
    "alt": "A broad calm river at sunrise lined with tall reeds and date palms.",
@@ -412,7 +412,7 @@
   "description": "A doorway to the Yezidi faith: one God, the Peacock Angel and why outsiders got him wrong, Lalish, the oral hymns, the 2014 genocide and life today.",
   "summary": "The Yezidis, most of whom speak Kurmanji Kurdish and some Arabic, are a people whose faith confesses one God, who entrusted the world to seven holy beings led by Tawûsê Melek, the Peacock Angel. Their tradition lives mainly in sung hymns, in family and rank, and in the holy valley of Lalish. This doorway covers belief and practice, the disputed written books, the old slander of devil worship, the genocide of 2014 and the communities today.",
   "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from Isya Joseph's English translation of an Arabic manuscript (1919), in the public domain. It prints al-Jilwah and Mashaf Res, whose origin is disputed, with a poem in praise of Sheikh Adi and a Yezidi prayer. Belief as taught in the oral hymns, daily practice, festivals, history and present-day communities are described and not quoted.",
-  "modified": "2026-12-26",
+  "modified": "2026-12-28",
   "cover": {
    "src": "/article-img/tradition-yezidi/lalish-valley.webp",
    "alt": "Pale stone buildings with two tall fluted cones among olive trees in a green valley.",
@@ -1184,7 +1184,7 @@
   "date": "2026-12-23",
   "description": "A doorway to pre-Christian Europe through the Norse Eddas, the Welsh Mabinogion and the Finnish Kalevala, kept apart from what was later made of them.",
   "summary": "Europe's pre-Christian peoples had many religions and mostly did not write them down. This doorway reads three bodies of literature written or collected after the change of faith, the Norse Eddas, the Welsh Mabinogion and the Finnish Kalevala, and keeps what the texts say apart from what scholars and modern revivals make of them.",
-  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from public-domain translations on this site: Henry Adams Bellows (Poetic Edda), Rasmus B. Anderson (Prose Edda), Lady Charlotte Guest (Mabinogion) and W. F. Kirby (Kalevala). Archaeology, Roman accounts, Celtic, Slavic and Baltic deities, worship practice and modern revivals are described and not quoted, because no text for them is on this site.",
+  "aiNote": "Drafted with AI from the Verses Across team's topic plan, then checked against the texts on this site. Quotations are from public-domain translations on this site: Henry Adams Bellows (Poetic Edda), Rasmus B. Anderson (Prose Edda), Lady Charlotte Guest (Mabinogion) and W. F. Kirby (Kalevala). The Irish and Scottish Gaelic books on this site are named and linked, not quoted. Archaeology, Roman accounts, the ancient Celtic, Slavic and Baltic deities, worship practice and modern revivals are described and not quoted.",
   "modified": "2026-12-24",
   "cover": {
    "src": "/article-img/tradition-european/world-ash.webp",
@@ -1193,16 +1193,16 @@
   },
   "depths": {
    "short": {
-    "words": 591,
+    "words": 637,
     "minutes": 3
    },
    "medium": {
-    "words": 2522,
+    "words": 2621,
     "minutes": 13
    },
    "long": {
-    "words": 3581,
-    "minutes": 18
+    "words": 3709,
+    "minutes": 19
    }
   }
  },

@@ -1,7 +1,7 @@
 {
   "id": "european",
   "name": "European Mythology",
-  "tagline": "Myths of the Norse, the Finns and the Welsh: gods, giants, heroes and otherworlds from Europe's pre-Christian past.",
+  "tagline": "Myths of the Norse, the Finns, the Welsh and the Irish: gods, giants, heroes and otherworlds from Europe's pre-Christian past.",
   "glance": [
     {
       "label": "Began",
@@ -9,15 +9,15 @@
     },
     {
       "label": "Peoples on our shelf",
-      "value": "The Norse (Scandinavians and Icelanders), the Finns and Karelians, and the Welsh"
+      "value": "The Norse (Scandinavians and Icelanders), the Finns and Karelians, the Welsh, the Irish and the Gaels of Scotland"
     },
     {
       "label": "Texts",
-      "value": "No scripture; the Poetic Edda and Prose Edda (13th-century Iceland), the Kalevala (1835 and 1849) and the Mabinogion (medieval Welsh tales)"
+      "value": "No scripture; the Poetic Edda and Prose Edda (13th-century Iceland), the Kalevala (1835 and 1849) the Mabinogion (medieval Welsh tales), two early Irish tales and the Carmina Gadelica (Scottish Gaelic prayers)"
     },
     {
       "label": "Original languages",
-      "value": "Old Norse, Finnish and Karelian, and Middle Welsh"
+      "value": "Old Norse, Finnish and Karelian, Middle Welsh, Old and Middle Irish, and Scottish Gaelic"
     },
     {
       "label": "Followers today",
@@ -25,10 +25,10 @@
     },
     {
       "label": "Main regions",
-      "value": "Scandinavia and Iceland, Finland and Karelia, and Wales"
+      "value": "Scandinavia and Iceland, Finland and Karelia, Wales, Ireland and the Scottish Highlands"
     }
   ],
-  "intro": "This shelf gathers the myths of several different European peoples. They are not one religion. The Norse, the Finns and the Welsh spoke unrelated or distantly related languages, worshipped different gods and had their own customs. What they share is that their old religions were largely replaced by Christianity, and that their myths survive mainly in texts written down later, often by Christians.\n\nThe Norse honored gods such as Odin, Thor, Frey and Freyja, and told of a world tree, Yggdrasil, joining nine worlds, and of Ragnarok, a final battle in which the world is destroyed and then rises again. Finnish and Karelian folk poetry, gathered into the Kalevala, sings of the creation of the world from an egg and of the deeds of the sage Väinämöinen and the smith Ilmarinen. The Welsh tales of the Mabinogion tell of kings and enchanters and of Annwn, the otherworld.\n\nThis page describes these traditions historically, as the religions of their peoples. Scholars debate how much of the written myths reflects pre-Christian belief and how much was shaped by the medieval and modern writers who preserved them.",
+  "intro": "This shelf gathers the myths of several different European peoples. They are not one religion. The Norse, the Finns, the Welsh and the Irish spoke unrelated or distantly related languages, worshipped different gods and had their own customs. What they share is that their old religions were largely replaced by Christianity, and that their myths survive mainly in texts written down later, often by Christians.\n\nThe Norse honored gods such as Odin, Thor, Frey and Freyja, and told of a world tree, Yggdrasil, joining nine worlds, and of Ragnarok, a final battle in which the world is destroyed and then rises again. Finnish and Karelian folk poetry, gathered into the Kalevala, sings of the creation of the world from an egg and of the deeds of the sage Väinämöinen and the smith Ilmarinen. The Welsh tales of the Mabinogion tell of kings and enchanters and of Annwn, the otherworld. Early Irish tales tell of islands of the Otherworld across the sea and of the Tuatha Dé Danann, the gods of Irish tradition.\n\nThis page describes these traditions historically, as the religions of their peoples. Scholars debate how much of the written myths reflects pre-Christian belief and how much was shaped by the medieval and modern writers who preserved them.",
   "sections": [
     {
       "id": "beliefs",
@@ -110,11 +110,13 @@
     {
       "id": "canon",
       "title": "Texts",
-      "body": "None of these traditions had a scripture. The Poetic Edda is a collection of Old Norse poems about gods and heroes, preserved mainly in an Icelandic manuscript of about 1270, the Codex Regius. It opens with the Völuspá, a seeress's vision of the world from creation to Ragnarok and rebirth, followed by the Hávamál, wisdom sayings credited to Odin. The Prose Edda, written by Snorri Sturluson around 1220, retells the myths in prose. The Kalevala is Elias Lönnrot's arrangement of Finnish and Karelian folk poems, first published in 1835 and expanded to 50 poems in 1849. The Mabinogion is a modern name for eleven medieval Welsh tales, including the Four Branches of the Mabinogi.\n\nOur texts are public-domain translations: the Poetic Edda by Henry Adams Bellows (1923), the Prose Edda by Rasmus B. Anderson, the Kalevala by W. F. Kirby (1907) and the Mabinogion by Lady Charlotte Guest (in parts from 1838 to 1845; in three volumes in 1849). Guest also included the tale of Taliesin, and her order of the tales differs from many later editions; on our pages the Four Branches are chapters 6 to 9. Verse numbers in the Poetic Edda follow Bellows's stanzas.",
+      "body": "None of these traditions had a scripture. The Poetic Edda is a collection of Old Norse poems about gods and heroes, preserved mainly in an Icelandic manuscript of about 1270, the Codex Regius. It opens with the Völuspá, a seeress's vision of the world from creation to Ragnarok and rebirth, followed by the Hávamál, wisdom sayings credited to Odin. The Prose Edda, written by Snorri Sturluson around 1220, retells the myths in prose. The Kalevala is Elias Lönnrot's arrangement of Finnish and Karelian folk poems, first published in 1835 and expanded to 50 poems in 1849. The Mabinogion is a modern name for eleven medieval Welsh tales, including the Four Branches of the Mabinogi.\n\nOur texts are public-domain translations: the Poetic Edda by Henry Adams Bellows (1923), the Prose Edda by Rasmus B. Anderson, the Kalevala by W. F. Kirby (1907) and the Mabinogion by Lady Charlotte Guest (in parts from 1838 to 1845; in three volumes in 1849). Guest also included the tale of Taliesin, and her order of the tales differs from many later editions; on our pages the Four Branches are chapters 6 to 9. Verse numbers in the Poetic Edda follow Bellows's stanzas.\n\nFrom Ireland we have The Voyage of Bran, translated by Kuno Meyer (1895), and The Second Battle of Moytura (Cath Maige Tuired), translated by Whitley Stokes (1891), both written down by Christian monks and scribes. From Scotland we have Alexander Carmichael's Carmina Gadelica (volumes 1 and 2, 1900): Gaelic Christian prayers, blessings and charms, collected in the 19th century, which keep some older folk elements.",
       "shelves": [
         "norse",
         "finnish",
-        "welsh"
+        "welsh",
+        "irish",
+        "scottish-gaelic"
       ]
     },
     {
@@ -166,7 +168,7 @@
     {
       "id": "where",
       "title": "Where it lives",
-      "body": "Norse religion was practiced in Denmark, Norway, Sweden and Iceland and in lands settled by the Vikings; Old Uppsala in Sweden and the assembly site of Thingvellir in Iceland are among its remembered places. Finnish and Karelian folk poetry was sung in Finland and in Karelia, now divided between Finland and Russia. The Mabinogion belongs to Wales. Today these myths are part of national culture and are read in schools, retold in literature, film and games, and celebrated on days such as Kalevala Day in Finland (28 February). Small modern movements, such as Heathenry in Scandinavia, Britain and North America, worship the Norse gods again."
+      "body": "Norse religion was practiced in Denmark, Norway, Sweden and Iceland and in lands settled by the Vikings; Old Uppsala in Sweden and the assembly site of Thingvellir in Iceland are among its remembered places. Finnish and Karelian folk poetry was sung in Finland and in Karelia, now divided between Finland and Russia. The Mabinogion belongs to Wales, the tales of Bran and Moytura to Ireland, and the prayers of the Carmina Gadelica to the Highlands and Islands of Scotland. Today these myths are part of national culture and are read in schools, retold in literature, film and games, and celebrated on days such as Kalevala Day in Finland (28 February). Small modern movements, such as Heathenry in Scandinavia, Britain and North America, worship the Norse gods again."
     },
     {
       "id": "practice",

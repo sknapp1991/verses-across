@@ -1,0 +1,43 @@
+# Carmina Gadelica: readings settled on the 1900 page images (archive.org carminagadelicah03carm / h04carm).
+# poem number (Carmichael's, 1-216) : stanza | as the vote left it | as printed
+# Lines the OCR ran together, and a line run over (vol 1 p. 175)
+70:1|foster-mother of Christ. Bride the daughter|foster-mother of Christ.\nBride the daughter
+70:1|son of Carmac, son of\nCarruin.|son of Carmac, son of Carruin.
+74:3|be with them, Be thy gracious|be with them,\nBe thy gracious
+# stops the OCRs lost (vol 1 p. 222)
+57:5|Hail King hail King blessed is He! blessed is He\n|Hail King! hail King! blessed is He! blessed is He!\n
+# Sea Prayer: the speakers' names in the left margin, in small capitals (vol 1 pp. 337-339)
+121:1|Helmsman Blest be the boat.|Helmsman: Blest be the boat.
+121:1|Chew God the Father|Crew: God the Father
+121:4|A 1. 1, God the Father|All: God the Father
+121:5|Helmsman What can|Helmsman: What can
+121:6|Crew No harm|Crew: No harm
+121:11|A 1,1, God the Father|All: God the Father
+121:12|Helmsman What can|Helmsman: What can
+121:13|Crew No anxiety|Crew: No anxiety
+121:18|ALL The God|All: The God
+# vol 2
+147:1|To make the ''oisnean.'|To make the 'oisnean.'
+161:2|of thousand virtues-\n|of thousand virtues—\n
+164:1|be my arm.\n|be my arm,\n
+167:2|For luck fish,|For luck of fish,
+180:2|[The name.']|[The name.]
+183:1|'A HORSE in strangles,'|'A horse in strangles,'
+183:3|'On Sunday morning?\n|'On Sunday morning?'\n
+183:4|'Ere rise of sun,\n|'Ere rise of sun,'\n
+183:5|Three pillars in the well,\n|'Three pillars in the well,'\n
+183:6|I will lift them,'|'I will lift them,'
+193:1|[glue gloc]|[gluc gloc]
+200:1|[Aodh lUna]\n[Torrjuil [Light]\n[Tascal [Health.]|[Aodh] [Una]\n[Torquil] [Light]\n[Tascal] [Health.]
+209:1|and the butterfly-|and the butterfly—
+209:2|The Son of redemption pass yesterday.'|'The Son of redemption pass yesterday.'
+209:3|''False! false! false!'!'|'False! false! false!'
+# Killmoluag: the speakers in the left margin (vol 2 p. 211)
+214:1|First Boy Uill!|First Boy: Uill!
+214:2|Second Boy In Killmoluag|Second Boy: In Killmoluag
+# quotation marks the OCR lost (faint in the print)
+159:2|without toirinn,'|without 'toirinn,'
+189:1|For the crailleach,'|For the 'crailleach,'
+201:8|for me to be calm.|for me to be calm.'
+201:9|never put hand.|never put hand.'
+127:1|For the hot disease|For the bot disease

@@ -86,6 +86,9 @@
     { "id": "legends-jews", "name": "The Legends of the Jews", "versification": "legends-jews" },
     { "id": "guide-perplexed", "name": "The Guide for the Perplexed", "versification": "guide-perplexed" },
     { "id": "mabinogion", "name": "The Mabinogion", "versification": "mabinogion" },
+    { "id": "carmina-gadelica", "name": "Carmina Gadelica", "versification": "carmina-gadelica" },
+    { "id": "voyage-of-bran", "name": "The Voyage of Bran (Imram Brain)", "versification": "voyage-of-bran" },
+    { "id": "cath-maige-tuired", "name": "The Second Battle of Moytura (Cath Maige Tuired)", "versification": "cath-maige-tuired" },
     { "id": "bustan", "name": "The Bustan of Sadi", "versification": "bustan" },
     { "id": "josephus", "name": "Josephus: Antiquities and Wars of the Jews", "versification": "josephus" },
     { "id": "aesop", "name": "Aesop's Fables", "versification": "aesop" },
@@ -3229,6 +3232,9 @@
       "licensed": false,
       "versification": "mabinogion"
     },
+    {"id": "carmichael", "work": "carmina-gadelica", "abbr": "Carmichael", "name": "Carmina Gadelica, vols 1-2 (Alexander Carmichael)", "language": "en", "kind": "native", "dir": "ltr", "year": 1900, "yearNote": "collected 1855-1899 from the people's own recital; Carmichael edited and polished what he heard, and sometimes combined versions", "translator": "Alexander Carmichael, from the Scottish Gaelic", "license": "Public Domain", "licenseNote": "Volumes 1 and 2 only (1900). Volumes 3-6 (1940-1971, edited by others) are treated as in copyright and are not used. Only Carmichael's English is given: the book prints the Scottish Gaelic on the facing page, but the scans' OCR loses its accents and cannot yet be checked line by line, so the Gaelic is left out for now, as are his notes on the reciters and customs, his Introduction and the Notes of vol 2. Words in [brackets] are his own alternative renderings, printed in the margin with an opening bracket only (closed here). Chapter = poem, in his order within each of his five sections; his own running numbers are Invocations 1-54, Seasons 55-81, Labour 82-121, Incantations 122-194, Miscellaneous 195-216. Verse = stanza; where a page turn falls at a stanza's end the break is inferred from the punctuation and the layout.", "attribution": "Carmina Gadelica: Hymns and Incantations, orally collected in the Highlands and Islands of Scotland and translated into English by Alexander Carmichael, vols 1-2 (Edinburgh: printed for the author by T. and A. Constable, 1900), public domain. Text read from archive.org's scans of the 1900 printing (carminagadelicah03carm, carminagadelicah04carm; checked against two more scans of each volume and a second OCR), with doubtful readings settled on the page images.", "sourceUrl": "https://archive.org/details/carminagadelicah03carm", "licensed": false, "versification": "carmina-gadelica"},
+    {"id": "meyer-bran", "work": "voyage-of-bran", "abbr": "Meyer", "name": "The Voyage of Bran son of Febal (Kuno Meyer)", "language": "en", "kind": "native", "dir": "ltr", "year": 1895, "translator": "Kuno Meyer, from the Old Irish", "license": "Public Domain", "licenseNote": "An Old Irish tale, thought to have been composed in the 7th or 8th century and known from manuscripts copied from the 12th century on. Like almost all early Irish literature it was written down by Christian monks: it keeps older ideas of the Otherworld across the sea and of the sea-god Manannan son of Ler, and it also has Christian verses (the woman's quatrains 26-28 and Manannan's 44-48 speak of Christ, Adam's fall and baptism). Verse = Meyer's section number; the three parts and their titles are ours, not Meyer's (the woman's song is 3-30, Manannan's 33-60) (the tale promises fifty and thirty quatrains; the manuscripts have twenty-eight each). Meyer's Irish text, variant readings and footnotes and Alfred Nutt's essays are left out.", "attribution": "The Voyage of Bran son of Febal to the Land of the Living, vol. 1, edited and translated by Kuno Meyer, with an essay by Alfred Nutt (London: David Nutt, 1895), public domain; read from archive.org's scan voyageofbransono01meye, every page checked against the images.", "sourceUrl": "https://archive.org/details/voyageofbransono01meye", "licensed": false, "versification": "voyage-of-bran"},
+    {"id": "stokes-moytura", "work": "cath-maige-tuired", "abbr": "Stokes", "name": "The Second Battle of Moytura (Whitley Stokes)", "language": "en", "kind": "native", "dir": "ltr", "year": 1891, "translator": "Whitley Stokes, from the Middle Irish", "license": "Public Domain", "licenseNote": "The tale of the Tuatha Dé Danann, the gods of early Irish tradition, and their war with the Fomorians; it survives in a single 16th-century manuscript (British Library, Harley 5280) and its language is mostly Middle Irish, with older parts. Like almost all early Irish literature it was written down by Christian scribes who kept older myth. Stokes' translation was the first in English. He left some things untranslated: the poems are given by their first words and 'etc.', and he marks gaps with dots; his (?) for uncertain words and his [square brackets] are kept, and so are the print's own slips (the speech marks « » it does not close). His Addenda et Corrigenda (February 1891) are applied. Verse = Stokes' paragraph number; the ten chapters and their titles are ours, at turns of the story. His preface, footnotes, Irish text and indexes are left out.", "attribution": "The Second Battle of Moytura, edited and translated by Whitley Stokes, Revue Celtique 12 (Paris, 1891), pp. 52-130 and 306-308, public domain; read from archive.org's scan revueceltique12pari, every page checked against the images.", "sourceUrl": "https://archive.org/details/revueceltique12pari", "licensed": false, "versification": "cath-maige-tuired"},
     {
       "id": "edwards",
       "work": "bustan",
@@ -5697,6 +5703,29 @@
           "layer": "scripture",
           "items": [
             { "id": "mabinogion", "name": "The Mabinogion", "work": "mabinogion", "chapters": 12, "chapterName": "Tale" }
+          ]
+        },
+        {
+          "id": "irish",
+          "name": "Irish",
+          "about": "Early Irish tales of the gods and the Otherworld, written down by Christian monks and scribes: the Voyage of Bran, known from manuscripts of the 12th century on, an Old Irish voyage to the islands of the Otherworld, and the Second Battle of Moytura (Cath Maige Tuired), kept in one 16th-century manuscript, the war of the Tuatha Dé Danann, Ireland's divine race, against the Fomorians.",
+          "layer": "scripture",
+          "items": [
+            { "id": "voyage-of-bran", "name": "The Voyage of Bran (Imram Brain)", "work": "voyage-of-bran", "chapters": 3, "chapterName": "Part" },
+            { "id": "cath-maige-tuired", "name": "The Second Battle of Moytura (Cath Maige Tuired)", "work": "cath-maige-tuired", "chapters": 10, "chapterName": "Part" }
+          ]
+        },
+        {
+          "id": "scottish-gaelic",
+          "name": "Scottish Gaelic",
+          "about": "Carmina Gadelica: hymns, prayers, blessings and charms of the Gaelic Highlands and Islands of Scotland, taken down by Alexander Carmichael in 1855-1899 and translated by him (1900). Christian prayers for daily life that keep older folk elements (Beltane, Bride's Day, sunwise rounds, the evil eye, healing plants); Carmichael edited and sometimes combined the versions he heard.",
+          "layer": "scripture",
+          "items": [
+            { "id": "invocations", "name": "Carmina Gadelica: Invocations", "work": "carmina-gadelica", "chapters": 54, "chapterName": "Invocations" },
+            { "id": "seasons", "name": "Carmina Gadelica: Seasons", "work": "carmina-gadelica", "chapters": 27, "chapterName": "Seasons" },
+            { "id": "labour", "name": "Carmina Gadelica: Labour", "work": "carmina-gadelica", "chapters": 40, "chapterName": "Labour" },
+            { "id": "incantations", "name": "Carmina Gadelica: Incantations", "work": "carmina-gadelica", "chapters": 73, "chapterName": "Incantations" },
+            { "id": "miscellaneous", "name": "Carmina Gadelica: Miscellaneous", "work": "carmina-gadelica", "chapters": 22, "chapterName": "Miscellaneous" }
           ]
         }
       ]

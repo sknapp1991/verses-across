@@ -422,13 +422,13 @@ Just behind these: the **Dasam Granth** and **Bhai Gurdas** (Sikh; AI, source li
 
 | Text | Best PD English | Source (verified?) | Copyright note | Size | Original | Pri | Notes |
 |---|---|---|---|---|---|---|---|
-| Irish: *Cath Maige Tuired* (Second Battle of Moytura) | Whitley Stokes, 1891 | unverified (IA search found nothing) | PD | ~15k | Old Irish | M | The Tuatha Dé Danann myth. |
-| Irish: *Voyage of Bran* | Kuno Meyer, 1895 | IA `voyageofbransono01meye` (seen) | PD | ~30k | Old Irish | M | |
+| Irish: *Cath Maige Tuired* (Second Battle of Moytura) | Whitley Stokes, 1891 | IA `revueceltique12pari` (Revue Celtique 12; done) | PD | ~15k | Old Irish | M | **Done** (on the site, `cath-maige-tuired`). The Tuatha Dé Danann myth. |
+| Irish: *Voyage of Bran* | Kuno Meyer, 1895 | IA `voyageofbransono01meye` (done) | PD | ~30k | Old Irish | M | **Done** (on the site, `voyage-of-bran`). |
 | Irish: Lady Gregory, *Gods and Fighting Men* (1904), *Cuchulain of Muirthemne* (1902) | retellings | IA `godsfightingmens00gregrich` (seen) | PD | ~150k each | - | M | Retellings: label them. The Táin is on Library Across. |
 | Irish: *Lebor Gabála Érenn* | Macalister, 1938-56 | - | Irish Texts Society, URAA restored | ~200k | Old Irish | M | AI from the Irish (CELT texts; licence to check). |
 | Welsh: Book of Taliesin, Black Book of Carmarthen (Four Ancient Books of Wales) | W. F. Skene, 1868 | IA `fourancientbooks01skenuoft` (seen) | PD | ~150k | Middle Welsh | M | |
 | Welsh Triads | Skene 1868 / Probert | unverified | PD | ~15k | Middle Welsh | L | Avoid Iolo's *Barddas* (1862) unless labelled a forgery. |
-| Scottish Gaelic: *Carmina Gadelica* vols 1-2 | A. Carmichael, 1900 | IA `carminagadelicah01carm`, `carminagadelicah03carm` (seen) | PD (1900; vols 3+ are 1940-71, not) | ~200k | Gaelic in the same book | M | Prayers and blessings, Celtic Christian. Beloved. |
+| Scottish Gaelic: *Carmina Gadelica* vols 1-2 | A. Carmichael, 1900 | IA vol 1 `carminagadelicah03carm`, vol 2 `carminagadelicah04carm` (1900; done). `h01carm`/`h02carm` are the 1928 2nd ed. | PD (1900; vols 3+ are 1940-71, not) | ~200k | Gaelic in the same book | M | **Done** (English only, `carmina-gadelica`; Gaelic still to do). Prayers and blessings, Celtic Christian. Beloved. |
 | Norse: Heimskringla (Ynglinga saga) | Samuel Laing, 1844/1889 | IA `heimskringlaorsa01snor` (seen) | PD | ~400k | Old Norse PD | L | |
 | Danish: Saxo Grammaticus books 1-9 | Oliver Elton, 1894 | IA `firstninebookso00saxo` (seen) | PD | ~150k | Latin | M | Norse gods and Hamlet's source. |
 | Germanic: Nibelungenlied | Shumway / Armour | PG #1151, #3636 (seen) | PD | ~120k | MHG | L | Library Across maybe. |

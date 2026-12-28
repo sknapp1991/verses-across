@@ -14,7 +14,7 @@
  *    "Not in every Bible" marks open).
  * 3. Safari 15.6: no Array.at, structuredClone, findLast, :has(), lookbehind or Tailwind /NN colour classes in the
  *    touched files; every mask-image with its -webkit- twin; color-mix only after a plain fallback. The CSS checked is
- *    the "Info pages facelift" block at the end of globals.css.
+ *    the "Info pages facelift" block of globals.css.
  * 4. Metadata as it was (title, description, path), and the /bible-history and /differences pages still send Library
  *    Across visitors to Verses Across.
  */
@@ -199,9 +199,14 @@ for (const [key, was] of Object.entries(before)) {
 /* ---- 3. Safari 15.6 ---- */
 const TOUCHED = ["src/app/bible-history/page.tsx", "src/app/differences/page.tsx", "src/app/about/page.tsx", "src/components/info-page.tsx"];
 const css = readFileSync("src/app/globals.css", "utf8");
-const at = css.indexOf("/* ===== Info pages facelift");
-check("globals.css: the Info pages facelift block, at the very end", at > 0 && css.indexOf("/* ===== end Info pages facelift ===== */") > at && css.trimEnd().endsWith("/* ===== end Info pages facelift ===== */"));
-const block = at > 0 ? css.slice(at) : "";
+// (later features append their own blocks after it: the block is found by its two markers, not by being last)
+const START = "/* ===== Info pages facelift";
+const END = "/* ===== end Info pages facelift ===== */";
+const at = css.indexOf(START);
+const to = css.indexOf(END);
+const block = at > 0 && to > at ? css.slice(at, to + END.length) : "";
+const bare = block.replace(/\/\*[\s\S]*?\*\//g, "");
+check("globals.css: the Info pages facelift block, once, whole (rules inside, braces balanced)", block !== "" && css.indexOf(START, at + 1) < 0 && css.indexOf(END, to + 1) < 0 && bare.includes("{") && bare.split("{").length === bare.split("}").length);
 for (const f of TOUCHED) {
   const s = readFileSync(f, "utf8").replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
   check(`${f}: no Array.at`, !/\.at\(\s*-?\d/.test(s));

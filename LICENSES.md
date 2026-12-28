@@ -570,6 +570,78 @@ beside it are not given). Every page was read against the page images; each book
 
 Each text was then checked by an independent whole-verse sample against the page images (the SBE texts read in full).
 
+## Carmina Gadelica, vols 1-2 (added Dec 28 2026, `scripts/import-carmina-gadelica.ts`)
+
+- Carmina Gadelica: Hymns and Incantations, orally collected in the Highlands and Islands of Scotland and translated
+  into English by Alexander Carmichael (1832-1912), vols 1-2 (Edinburgh: printed for the author by T. and A.
+  Constable, 1900; 300 copies). Public domain. Carmichael edited and polished what he heard, and sometimes combined versions
+  from different reciters, so these are his texts of the prayers, not verbatim records. Volumes 3-6 (1940-1971, edited by J. Carmichael Watson and Angus
+  Matheson from his papers) are treated as in copyright and are not used; nor is the second edition of vols 1-2 (1928,
+  archive.org `carminagadelicah01carm`, `carminagadelicah02carm`, which the gap list had taken for the 1900 printing).
+- Only Carmichael's English is given: the 216 numbered poems of his five sections (Invocations 1-54, Seasons 55-81,
+  Labour 82-121, Incantations 122-194, Miscellaneous 195-216). Book = section, chapter = poem in his order, verse =
+  stanza (lines kept). His notes on the reciters and customs (set in smaller type above and after the poems), his
+  Introduction, the Notes and the list of reciters in vol 2 are left out. The facing Scottish Gaelic is left out for
+  now: the OCR drops its accents and mangles its large initials, and there is no second, checked Gaelic text to vote
+  with, so it cannot yet be given reliably.
+- Text: archive.org's OCR of three scans of each volume of the 1900 printing (vol 1: `carminagadelicah03carm`,
+  `carminagadelicah10carm`, `carminagadelicah01carm_0`; vol 2: `carminagadelicah04carm`, `carminagadelicah20carm`,
+  `carminagadelicah02carm_0`), the first of each the base. The English verse lines are found by the page layout
+  (prose notes are set closer and to the full measure; a check that each English poem has as many lines as its
+  Gaelic page found the misses). Each word was settled by a vote with the other two scans and with Windows' own OCR
+  of two of the scans (archive.org's OCR reads this face's commas as full stops, the same way in all three scans:
+  Windows' OCR reads them right); 1,233 words were settled by the vote. 35 readings were settled on the page images
+  (`scripts/data/carmina-gadelica/read.txt`: lost quotation marks, the speakers' names in the Sea Prayer and
+  Killmoluag, the margin glosses of Mother's Consecration, two lines the OCR ran together). Ten whole pages (five per
+  volume, about 200 lines) were read against the page images after these fixes and agree word for word and stop for
+  stop. The sacred-texts.com transcription (neu/celt/cg1, cg2) could not be fetched as a second reading (the site
+  turns scripts away).
+- The scans are the National Library of Scotland's copies; the NLS describes its digital images as licensed CC BY-NC-SA.
+  Only the public-domain text is used here, not their images.
+- Carmichael's marginal alternative renderings are kept in [square brackets] where he prints them (with an opening
+  bracket only; closed here); small capitals opening a poem are set as ordinary letters; the print's space before
+  ; : ! ? is closed up.
+
+## Irish myth: the Voyage of Bran (Kuno Meyer) and the Second Battle of Moytura (Whitley Stokes) (added Dec 28 2026, `scripts/import-irish-myths.ts`)
+
+- **The Voyage of Bran son of Febal** (Imram Brain), translated by Kuno Meyer (1858-1919) in Kuno Meyer and Alfred
+  Nutt, The Voyage of Bran son of Febal to the Land of the Living, vol. 1 (London: David Nutt, 1895), pp. 2-34, the
+  English pages facing his Irish text. Public domain (published 1895). An Old Irish tale, thought to have been composed
+  in the 7th or 8th century and known from manuscripts copied from the 12th century on. Verse = Meyer's section
+  number (1-66); three chapters of ours, titles ours too: the woman's song (1-30), Manannan's song (31-60), the Isle of Joy, the Land
+  of Women and the return (61-66). Quatrains keep their lines. Left out: his Irish text, variant readings and
+  footnotes, and Nutt's essays (the rest of the volume).
+- **The Second Battle of Moytura** (Cath Maige Tuired), edited and translated by Whitley Stokes (1830-1909), Revue
+  Celtique 12 (Paris, 1891), pp. 52-130, with his Addenda et Corrigenda, pp. 306-308. Public domain (published 1891).
+  The only manuscript is British Library, Harley 5280, of the 16th century; the language is mostly Middle Irish, with older parts. Verse =
+  Stokes' paragraph number (1-167); the ten chapters and their titles are ours, at turns of the story. He gives the tale's poems only by
+  their first words and "etc." and marks gaps with dots; his (?) and [square brackets] are kept. Left out: his
+  preface, footnotes, Irish text and indexes. University College Cork's CELT has a transcription of Stokes, but its
+  terms do not allow republishing, so it was not used: the 1891 print was read from its scan instead.
+- Both were written down by Christian monks and scribes (Bran in manuscripts from the 12th century on, Moytura in its one 16th-century copy); they keep older myth (the Otherworld,
+  Manannan, the Tuatha De Danann) beside Christian matter (Bran's quatrains on Christ and baptism). The shelf note and
+  the licence notes say so.
+- How the text was made (the house way for scans): the base is Windows' own OCR of archive.org's page images
+  (`voyageofbransono01meye`, pdf pages 25-57; `revueceltique12pari`, pdf pages 72-126 and 321-322), with the running
+  heads, footnotes and note figures taken off by position (Meyer's notes by their raised figures, Stokes' by a
+  per-page cut read off each page). Witnesses: archive.org's own OCR of the same scans and of a second scan of each
+  printing (`voyageofbransono01scuoft`, `revueceltiqu12pari`); where both put an opening quotation mark the base
+  lacks, it is taken (47 in Bran, 83 in Moytura, listed in data/raw); every other difference is only listed. Every
+  page was then read against its image, and each correction is a row in `scripts/data/irish-myths/bran.read` (31)
+  and `moytura.read` (241, Stokes' typeface misleads OCR: "aoain" for "again", "Oiven" for "given"), "pdf
+  page|as the OCR has it|as printed"; the import fails if a row does not match exactly once. Stokes' 16 corrections
+  to the translation are rows in `moytura.errata`; his "for broth read fles" is taken as "flesh". The print's own
+  slips are kept: "so that there not a smoke" (§ 25, no "was"), "each ot them" (§ 87), "has came" (§ 68), "deprive
+  then" (§ 109), no full stop after the closing » (§ 117), "(which had been struck off Dian-cecht)" (§ 33: the
+  hand was Nuada's; the print reads so, checked on the image), and « » left unbalanced in nine
+  paragraphs (listed in the importer). A turnover bracket in the satire (§ 39) is the printer's, not Stokes', and is
+  left out; stray specks of ink read as dots are left out. Dots for words Stokes could not render follow the print
+  each time, which itself varies: "white... of" (§ 33), "him... through" (§ 165), but "security ... every fruit ..." (§ 40). Hard checks: no note figures or OCR marks, brackets and
+  quotation marks balanced (Meyer's along the whole poem), spacing (`scripts/test-irish-myths.mts`, with planted
+  mistakes).
+- Spot check: ten sections drawn at random (Bran 12, 49, 53, 63, 65; Moytura 36, 38, 64, 107, 124) were read again
+  against the page images after the import: no differences.
+
 ## The Zohar's Lekh Lekha (Nurho de Manhar) and Tomer Devorah (added Dec 28 2026, `scripts/import-zohar-demanhar.ts`, `scripts/import-tomer-devorah.ts`)
 
 - The Lekh Lekha portion of the Zohar (Genesis 12-17), in "The Sepher ha-Zohar, or Book of Light" by Nurho de Manhar

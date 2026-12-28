@@ -15,7 +15,7 @@ Most of these peoples did not write their religion down. What we have comes from
 
 In modern times there are revival movements, among them Heathenry (including Ásatrú), Druidry and Slavic and Baltic native-faith groups, which draw on these sources and on scholarship to practise anew; they are modern religions, distinct from the ancient ones.
 
-This study keeps to three bodies of literature that our library holds, Norse, Welsh and Finnish, and says plainly where it cannot speak.
+This study keeps to three bodies of literature that our library holds, Norse, Welsh and Finnish, and says plainly where it cannot speak. The library also has some Irish and Scottish Gaelic texts, noted in the Welsh part.
 
 Read the book itself, free: [the Poetic Edda](/read/edda/poetic-edda/1) in our library.
 
@@ -69,7 +69,9 @@ The Eddas say less about worship than one might wish. Other sources and archaeol
 
 ![A white horse with a golden bridle walking past a grassy mound in misty green hills.](/article-img/tradition-european/white-horse.webp "Rhiannon's horse, which none could overtake until Pwyll simply asked her to stop.")
 
-The Celtic-speaking peoples once stretched across much of Europe. About the religion of the ancient Gauls and Britons we know mostly from Roman writers, inscriptions and archaeology. The literature that survives from Wales and Ireland was written down by Christians in the Middle Ages. Our library holds the Welsh [Mabinogion](/read/mabinogion/mabinogion/6) in Lady Charlotte Guest's translation; we do not yet hold the Irish tales.
+The Celtic-speaking peoples once stretched across much of Europe. About the religion of the ancient Gauls and Britons we know mostly from Roman writers, inscriptions and archaeology. The literature that survives from Wales and Ireland was written down by Christians in the Middle Ages. Our library holds the Welsh [Mabinogion](/read/mabinogion/mabinogion/6) in Lady Charlotte Guest's translation.
+
+It also holds two Irish tales. [The Voyage of Bran](/read/voyage-of-bran/voyage-of-bran/1), in Kuno Meyer's translation of 1895, follows Bran over the sea toward islands of the Otherworld. [The Second Battle of Moytura](/read/cath-maige-tuired/cath-maige-tuired/1), in Whitley Stokes's of 1891, tells of the war of the Tuatha Dé Danann, the gods of Irish tradition, against the Fomorians. From Scotland there is Alexander Carmichael's [Carmina Gadelica](/read/carmina-gadelica/invocations/1) (1900), Gaelic prayers, blessings and charms collected in the nineteenth century. They are Christian, and keep some older folk elements.
 
 The Mabinogion is a set of medieval stories. It is not a religious book and its people are not presented as worshipping gods. Many scholars have seen in some of its figures a memory of older deities; how much is there is debated.
 
@@ -107,7 +109,7 @@ Other figures fill the poem. Lemminkainen is a reckless adventurer whose mother 
 
 ## What we cannot yet show
 
-Slavic peoples had gods such as Perun, of thunder, and Veles, of cattle and the underworld, and Baltic peoples had their own, including the thunder god Perkūnas. Little was written by those who honoured them. Our library does not yet hold a text we could quote for either, so we only name them here. The same is true of the Irish, Anglo-Saxon and continental Germanic material.
+Slavic peoples had gods such as Perun, of thunder, and Veles, of cattle and the underworld, and Baltic peoples had their own, including the thunder god Perkūnas. Little was written by those who honoured them. Our library does not yet hold a text we could quote for either, so we only name them here. The same is true of the Anglo-Saxon and continental Germanic material.
 
 ## Reading with care
 

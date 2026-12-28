@@ -107,9 +107,10 @@ for (const f of ["src/lib/lab-list.ts", "src/components/lab/item-browser.tsx", "
 const shell = read("src/components/lab/tool-shell.tsx");
 const browser = read("src/components/lab/item-browser.tsx");
 ok(/aria-expanded=\{open\}/.test(shell) && /aria-controls=\{id\}/.test(shell), "Reveal: aria-expanded and aria-controls");
-ok(/typeof IntersectionObserver === "undefined"/.test(shell), "SectionNav works without IntersectionObserver");
-ok(/aria-current=\{spy && lit \? "location" : undefined\}/.test(shell), "SectionNav: aria-current only while the observer keeps it true");
-ok(/\}, \[ids\]\);/.test(shell), "SectionNav: the observer follows the ids, not a new array each render");
+// (round 3, Dec 24: the rail measures on scroll instead of using an IntersectionObserver)
+ok(!/new IntersectionObserver/.test(shell) && /typeof ResizeObserver !== "undefined"/.test(shell), "SectionNav needs no IntersectionObserver, and works without ResizeObserver");
+ok(/const \[spy, setSpy\] = useState\(false\)/.test(shell) && /measure\(\);[\s\S]{0,120}setSpy\(true\);/.test(shell) && /aria-current=\{spy && cur \? "location" : undefined\}/.test(shell), "SectionNav: aria-current only on the section being read, and only once measuring has started");
+ok(/const ids = sections\.map\(\(s\) => s\.id\)\.join\("\\n"\);/.test(shell) && /\}, \[ids, mode\]\);/.test(shell), "SectionNav: the measuring follows the ids, not a new array each render");
 ok(/const choose = \(g: string\) => \{[\s\S]{0,80}toTop\(\);/.test(browser) && /const goPage = \(p: number\) => \{[\s\S]{0,40}toTop\(\);/.test(browser), "ItemBrowser: a new group and a new page both go back to the top, focused");
 ok(/\) : searching \? \(/.test(browser) && /No \$\{noun\} in \$\{label\(group\)\} yet\./.test(browser), "ItemBrowser: an empty group (no search) has its own words and a way to All");
 ok(/hasOther \? \[\{ id: OTHER, label: "Other" \}\]/.test(browser), "ItemBrowser: unlisted groups get an Other entry on the rail");
