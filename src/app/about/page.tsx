@@ -5,6 +5,8 @@ import { pageMetadata } from "@/lib/page-meta";
 import { Fact, InfoHero, InfoPage, InfoSection } from "@/components/info-page";
 import { LISTING } from "@/lib/open-groups";
 import { SocialRow } from "@/components/social-row";
+import { SupportBlock } from "@/components/support-block";
+import { SUPPORT_URL } from "@/lib/support";
 
 const LIB = SITE_SIDE === "library";
 
@@ -176,6 +178,12 @@ export default function AboutPage() {
         <Section title="Privacy">
           <ul className="ip-list">
             <li>There are no accounts, ads, cookies or tracking.</li>
+            {SUPPORT_URL && (
+              <li>
+                If you choose to support us (under Contact), you pay on Stripe&rsquo;s own page: we never see your card, and
+                Stripe&rsquo;s privacy policy applies there. This site loads nothing from Stripe.
+              </li>
+            )}
             <li>
               <strong className="text-ink">Private mode.</strong> Nothing is collected unless you send it (a feedback report or a
               question to the helper). To switch even that off, turn on Private mode (Settings, from the menu ☰ on a phone or Display options on a computer, then Privacy): the helper, the
@@ -334,6 +342,7 @@ export default function AboutPage() {
               </a>
             </li>
           </ul>
+          <SupportBlock />
         </Section>
     </InfoPage>
   );
