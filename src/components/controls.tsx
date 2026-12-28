@@ -1244,7 +1244,7 @@ const ORIGINALS_TITLE = "Original languages (Greek, Hebrew)";
  */
 const RECOMMENDED_VERSIONS = new Set(["web"]);
 const ENGLISH_GROUPS: [string, string[]][] = [
-  ["Modern", ["web", "bbe"]],
+  ["Modern", ["web", "bsb", "bbe"]],
   ["Literal", ["ylt", "darby"]],
 ];
 function groupEnglish(vs: Version[], lang: string): { label: string; items: Version[] }[] | null {

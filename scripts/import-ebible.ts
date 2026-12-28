@@ -7,6 +7,7 @@
  * Downloads are cached in data/raw/ (git-ignored); --force re-downloads.
  * Verify the licence on the eBible details page BEFORE adding a version to the catalog.
  */
+import { createHash } from "node:crypto";
 import { mkdir, readFile, rm, stat, writeFile, access } from "node:fs/promises";
 import path from "node:path";
 import { unzipSync, strFromU8 } from "fflate";
@@ -113,6 +114,66 @@ function usfmVerses(files: Record<string, Uint8Array>) {
   return out;
 }
 
+/**
+ * The Berean Standard Bible comes from its publisher, not eBible.org: eBible's engbsb was still an older edition on
+ * 2026-12-28 (about 1,400 verses worded differently). One verse per line, "Genesis 1:1<tab>text"; a verse the
+ * translation leaves out has no text and shows as a gap. Returned as VPL lines ("GEN 1:1 text").
+ */
+const BSB_URL = "https://bereanbible.com/bsb.txt";
+/** The file as checked on 2026-12-28 (3rd printing). The file names no printing, so its hash stands for one. */
+const BSB_SHA256 = "2ac3af1de52d4e68261cba91d85c320b7eadc6560e830d99e591767b8ff5ca96";
+const BSB_BOOKS = (
+  "gen exo lev num deu jos jdg rut 1sa 2sa 1ki 2ki 1ch 2ch ezr neh est job psa pro ecc sng isa jer lam ezk dan hos " +
+  "jol amo oba jon mic nam hab zep hag zec mal mat mrk luk jhn act rom 1co 2co gal eph php col 1th 2th 1ti 2ti tit " +
+  "phm heb jas 1pe 2pe 1jn 2jn 3jn jud rev"
+).split(" ");
+
+/** VPL lines from the publisher's text; throws unless it has the expected header and all 66 books. */
+function parseBsb(text: string) {
+  const rows = text.split(/\r?\n/);
+  const first = rows.findIndex((r) => r.startsWith("Genesis 1:1\t"));
+  if (first < 0) throw new Error("bsb.txt: Genesis 1:1 not found (has the file's layout changed?)");
+  if (!rows[first - 1]?.startsWith("Verse\tBerean Standard Bible")) throw new Error("bsb.txt: column header not found");
+  const names: string[] = [];
+  const lines: string[] = [];
+  for (const row of rows.slice(first)) {
+    if (!row) continue;
+    const m = /^(.+) (\d+:\d+)\t([^\t]*)$/.exec(row);
+    if (!m) throw new Error(`bsb.txt: unparseable line: ${row.slice(0, 80)}`);
+    if (names[names.length - 1] !== m[1]) names.push(m[1]);
+    lines.push(`${(BSB_BOOKS[names.length - 1] ?? "?").toUpperCase()} ${m[2]} ${m[3]}`);
+  }
+  if (names.length !== BSB_BOOKS.length) throw new Error(`bsb.txt: ${names.length} books, expected ${BSB_BOOKS.length}`);
+  if (names[0] !== "Genesis" || names[names.length - 1] !== "Revelation")
+    throw new Error(`bsb.txt: runs ${names[0]} to ${names[names.length - 1]}, expected Genesis to Revelation`);
+  return lines;
+}
+
+/** Downloads (or reads the cached) bsb.txt. A changed file is refused, and not cached, without --new-printing. */
+async function bsbLines(force: boolean, newPrinting: boolean) {
+  const file = path.join(RAW_DIR, "bsb.txt");
+  const download = force || !(await exists(file));
+  let bytes: Buffer;
+  if (download) {
+    console.log(`Downloading ${BSB_URL}`);
+    const res = await fetch(BSB_URL);
+    if (!res.ok) throw new Error(`download failed: ${res.status} ${BSB_URL}`);
+    bytes = Buffer.from(await res.arrayBuffer());
+  } else {
+    console.log(`Using cached ${path.relative(ROOT, file)}`);
+    bytes = await readFile(file);
+  }
+  const lines = parseBsb(bytes.toString("utf8"));
+  const sha = createHash("sha256").update(bytes).digest("hex");
+  if (sha !== BSB_SHA256) {
+    if (!newPrinting)
+      throw new Error(`bsb.txt has changed (sha256 ${sha}). Check the printing on berean.bible, then rerun with --new-printing`);
+    console.warn(`  bsb.txt is new (sha256 ${sha}): update BSB_SHA256, the printing in the catalog and LICENSES.md, and the tests`);
+  }
+  if (download) await writeFile(file, bytes);
+  return lines;
+}
+
 /** Light, meaning-preserving cleanup. Never changes words. */
 function cleanText(raw: string, stripBrackets: boolean) {
   let t = raw;
@@ -132,11 +193,11 @@ async function main() {
   const catalog = catalogSchema.parse(JSON.parse(await readFile(path.join(ROOT, "data", "catalog.json"), "utf8")));
   const version = catalog.versions.find((v) => v.id === versionId);
   if (!version) throw new Error(`version "${versionId}" not in data/catalog.json`);
-  if (version.import?.provider !== "ebible") throw new Error(`version "${versionId}" has no ebible import block`);
+  if (!version.import) throw new Error(`version "${versionId}" has no import block`);
   const imp = version.import;
   // One eBible source for the whole Bible, or one per testament (e.g. Greek: LXX OT + TR NT).
   const parts = imp.parts ?? (imp.id ? [{ id: imp.id, collection: undefined }] : []);
-  if (!parts.length) throw new Error(`version "${versionId}": import needs "id" or "parts"`);
+  if (!parts.length && imp.provider === "ebible") throw new Error(`version "${versionId}": import needs "id" or "parts"`);
 
   // Books that belong to this work, with their expected chapter counts and collection (ot/nt/...).
   const books = new Map<string, number>();
@@ -152,7 +213,7 @@ async function main() {
 
   // 1–2. Download (cached), unzip, read each source's VPL lines
   await mkdir(RAW_DIR, { recursive: true });
-  const lines: string[] = [];
+  const lines: string[] = imp.provider === "bsb" ? await bsbLines(force, flags.includes("--new-printing")) : [];
   for (const part of parts) {
     const zipPath = path.join(RAW_DIR, `${part.id}_vpl.zip`);
     const mended = VPL_MENDED[part.id];

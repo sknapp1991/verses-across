@@ -44,7 +44,8 @@ export const versionSchema = z.object({
   fillsGap: z.object({ of: idSchema, books: z.array(idSchema).min(1), offer: z.string().min(1), note: z.string().min(1) }).optional(),
   import: z
     .object({
-      provider: z.literal("ebible"),
+      /** "bsb": the Berean Standard Bible's own plain-text file (eBible's copy is an older edition). */
+      provider: z.enum(["ebible", "bsb"]),
       /** eBible translation id for a whole-Bible source… */
       id: z.string().min(1).optional(),
       /** …or one source per collection, e.g. [{id:"grcbrent",collection:"ot"},{id:"grctr",collection:"nt"}] */

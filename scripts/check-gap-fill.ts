@@ -1,7 +1,8 @@
 /**
  * Self-check of the "Fill the gaps" AI translations (roadmap row AX, scripts/import-gap-fill.ts): the Deuterocanon in
- * Spanish for the Reina-Valera 1909 (rvr1909-ai-deut), in French for the Segond 1910 (lsg1910-ai-deut) and in German
- * for the Luther 1912 (luther1912-ai-deut), against the Greek they were translated from.
+ * Spanish for the Reina-Valera 1909 (rvr1909-ai-deut), in French for the Segond 1910 (lsg1910-ai-deut), in German
+ * for the Luther 1912 (luther1912-ai-deut) and in Italian for the Diodati (diodati-ai-deut), against the Greek they
+ * were translated from.
  *
  *   npx tsx scripts/check-gap-fill.ts
  *
@@ -16,7 +17,11 @@
  *      apostrophe (no straight '), no quotation marks or guillemets; a space before ":" listed;
  *    de (Luther 1912): no "Jahwe"/"Jehova" (κύριος is "der HERR", as in Luther 1912's New Testament), no quotation
  *      marks; modern "dass"/"muss" are errors (1912: "daß", "muß"); singular "wurde" and lower-case "Herr" (a man, or a slip
- *      for "HERR") listed.
+ *      for "HERR") listed;
+ *    it (Diodati 1885): no "Geova"/"Jehova"/"l'Eterno" (κύριος is "il Signore", as in Diodati's New Testament), no
+ *      quotation marks, no acute accents (Diodati writes only grave: "perchè", "nè"), no curly apostrophe, no digits,
+ *      modern "figlio/figli" and "aveva/avevano" (Diodati: "figliuolo/figliuoli", "avea/aveano"); the first word of
+ *      each chapter in capitals; lower-case "signore" (a man, or a slip for God?) listed.
  * 4. Numbers from a myriad (μυριάς, μύριοι): every Greek verse with one is counted, and printed with its translation
  *    when GAPFILL_MYRIADS=1, to check by eye (Judith 2:5 was wrong once: twelve myriads = 120,000).
  * Exits 1 if 1 or 2 fail or 3 finds an error.
@@ -70,6 +75,18 @@ const STYLE: Record<string, Style> = {
     ],
     capsFirstWord: false,
   },
+  it: {
+    errors: [
+      [/Geova|Jehova|Iehova|Jahv|Iahv|Eterno/, '"Geova"/"l\'Eterno" (the Greek has κύριος: "il Signore")'],
+      [/[«»“”„"]/, "quotation marks (Diodati has none)"],
+      [/[éóíúáÉÓ]/, 'acute accent (Diodati 1885 writes only grave: "perchè", "nè")'],
+      [/’/, "curly apostrophe (Diodati writes ')"],
+      [/\d/, "digits (Diodati writes numbers in words)"],
+      [/(?<!\p{L})(figli|figlio|figlia|aveva|avevano)(?!\p{L})/u, 'modern "figlio"/"aveva" (Diodati: "figliuolo", "avea")'],
+    ],
+    look: [[/(?<!\p{L})signor[ei]?(?!\p{L})/u, 'lower-case "signore" (a man; or should it be "Signore"?)']],
+    capsFirstWord: true,
+  },
 };
 
 async function main() {
@@ -120,7 +137,7 @@ async function main() {
         }
         for (const sv of s.verses) if (/μυρι(?![σζ])/i.test(sv.t.normalize("NFD").replace(/\p{M}/gu, ""))) myriads.push(`${g.id}/${book} ${s.chapter}:${sv.v}: ${sv.t}\n    → ${t.verses.find((x) => x.v === sv.v)?.t ?? "(missing)"}`);
         if (style.capsFirstWord) {
-          const first = t.verses[0]?.t.match(/^[¿¡("]*(?:Y |E |O )?([A-Za-zÁÉÍÓÚÑÜáéíóúñü]+)/)?.[1] ?? "";
+          const first = t.verses[0]?.t.match(/^[¿¡("]*(?:Y |E |O )?([A-Za-zÁÉÍÓÚÑÜáéíóúñüÀÈÌÒÙàèìòù]+)/)?.[1] ?? "";
           if (first.length > 1 && first !== first.toUpperCase()) errors.push(`${g.id}/${book} ${s.chapter}: first word "${first}" not in capitals`);
         }
         total += t.verses.length;

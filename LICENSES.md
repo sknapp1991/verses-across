@@ -16,6 +16,7 @@ These licences cover the texts only. The app's own code is under the AGPL (see `
 |---|---|---|---|---|---|
 | King James Version (KJV) | English | 1611 / 1769 | Translators commissioned by King James I | Public domain outside the UK (see note) | [eng-kjv](https://ebible.org/Scriptures/details.php?id=eng-kjv) |
 | World English Bible (WEB) | English | 2020 | eBible.org (M. P. Johnson, ed.) | Public domain; name is a trademark (text unaltered) | [engwebp](https://ebible.org/Scriptures/details.php?id=engwebp) |
+| Berean Standard Bible (BSB) | English | 2023 (public domain) | Berean Bible Translation Committee | Public domain (see note) | [bsb.txt](https://bereanbible.com/bsb.txt) |
 | American Standard Version (ASV) | English | 1901 | American Revision Committee | Public domain | [eng-asv](https://ebible.org/Scriptures/details.php?id=eng-asv) |
 | Young's Literal Translation (YLT) | English | 1898 | Robert Young | Public domain | [engylt](https://ebible.org/Scriptures/details.php?id=engylt) |
 | Bible in Basic English (BBE) | English | 1965 | S. H. Hooke (ed.) | Public domain in the US (see note) | [engBBE](https://ebible.org/Scriptures/details.php?id=engBBE) |
@@ -106,8 +107,8 @@ redistributable).
 
 Our AI translations made from public-domain sources are released under **CC0 1.0**
 (https://creativecommons.org/publicdomain/zero/1.0/): no rights reserved, so anyone may use them for anything. We ask,
-but do not require, that they keep the label "AI translation" and credit Verses Across. This covers the Spanish, French
-and German Deuterocanon, the Galilee discourse, the Qalementos, the Mencius and the Popol Vuh. Translations made from
+but do not require, that they keep the label "AI translation" and credit Verses Across. This covers the Spanish, French,
+German and Italian Deuterocanon, the Galilee discourse, the Qalementos, the Mencius and the Popol Vuh. Translations made from
 share-alike sources stay **CC BY-SA 4.0**: 1-3 Meqabyan and the Sinodos (from Beta maṣāḥǝft's Ge'ez) and the Huainanzi
 (from the zh.wikisource transcription). The AI translation of the hadith is not offered for reuse outside this site.
 
@@ -129,6 +130,11 @@ share-alike sources stay **CC BY-SA 4.0**: 1-3 Meqabyan and the Sinodos (from Be
   Bible, "der HERR" for κύριος meaning God; CC0 1.0. **Not part of the Luther 1912 text we carry**
   (eBible.org's edition has no Apocrypha) and **not Luther's own translation** of these books, shown the same way in
   its column. Sample second pass in `docs/gap-fill-deut-de.md`.
+- **AI translation into Italian of the Deuterocanon, from the Greek Septuagint, in the style of the Diodati Bible**
+  (`diodati-ai-deut`): the same seven books from the same Greek, in the vocabulary and spelling of the 1885 Diodati,
+  "il Signore" for κύριος meaning God; CC0 1.0. **Not part of the Diodati text we carry** (eBible.org's 1885 revision
+  has no Apocrypha) and **not Diodati's own translation** of these books (his 1641 Bible had them), shown the same way
+  in its column. Second pass on every verse, plus a final random sample, in `docs/gap-fill-deut-it.md`.
 
 ## Notes and flags
 
@@ -137,6 +143,15 @@ share-alike sources stay **CC BY-SA 4.0**: 1-3 Meqabyan and the Sinodos (from Be
   effect outside the UK. Get legal advice before any commercial UK launch.
 - **BBE:** public domain in the US because it was published there without a copyright notice. Its status
   elsewhere is less clear. Low risk for a free site; confirm before any commercial use outside the US.
+- **BSB** (added Dec 28 2026): the publisher's terms page (https://berean.bible/terms.htm) reads: "The Berean Bible and
+  Majority Bible texts are officially dedicated to the public domain as of April 30, 2023. All uses are freely
+  permitted." Attribution is "appreciated but not required". On changed copies: "All applications that maintain the
+  verbatim text from the above Berean sites are invited to bear the Berean name. [...] For derivative works that vary
+  from the official text, we respectfully request that the Berean name is not used." The licensing page
+  (https://berean.bible/licensing.htm) says the same in its own words. The verses are the publisher's own plain-text
+  file (`bsb.txt`, 3rd printing, fetched Dec 28 2026), word for word. That file has no section headings or footnotes,
+  so none are shown. If a verse is ever changed, drop the name. eBible.org's `engbsb` was an older edition on Dec 28
+  2026, so it is not the source. The 16 verses the translation leaves out (e.g. Matthew 17:21) show as gaps.
 - **Formatting only, no wording changes:** square brackets used to mark supplied words are removed, and
   whitespace is normalised.
 - **Versification:** every version is aligned to the KJV verse grid so columns line up. The reviewed maps

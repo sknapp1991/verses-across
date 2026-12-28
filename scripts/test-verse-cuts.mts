@@ -31,6 +31,14 @@ const ENDINGS: Record<string, [string, number, number, string][]> = {
     ["gen", 35, 22, "یعقوب کے بَارہ بیٹے تھے:"],
     ["gen", 22, 23, "بھایٔی ناحوؔر سے پیدا ہویٔے۔"],
   ],
+  // Not from a VPL: the publisher's own text. The first three are worded differently in eBible.org's older engbsb,
+  // so a switch back to it fails here.
+  bsb: [
+    ["gen", 2, 14, "The name of the third river is the Tigris; it runs along the east side of Assyria. And the fourth river is the Euphrates."],
+    ["exo", 2, 1, "married a Levite woman,"],
+    ["1ch", 11, 24, "won a name along with the three mighty men."],
+    ["rev", 22, 21, "be with all the saints. Amen."],
+  ],
   // Not in VPL_CUTS_VERSES: eBible has since mended its VPL, but a stale cached zip in data/raw would bring these back.
   vandyck: [
     ["neh", 7, 73, "فِي مُدُنِهِمِ،"],
@@ -73,6 +81,26 @@ for (const [id, re] of Object.entries(LEAKS)) {
   }
   check(`${id} has no source debris`, bad.length === 0, bad.slice(0, 5).join(", "));
 }
+
+// The BSB leaves these 16 verses out; with the total, this also catches a verse lost anywhere else.
+const BSB_GAPS = (
+  "mat 17:21,mat 18:11,mat 23:14,mrk 7:16,mrk 9:44,mrk 9:46,mrk 11:26,mrk 15:28," +
+  "luk 17:36,luk 23:17,jhn 5:4,act 8:37,act 15:34,act 24:7,act 28:29,rom 16:24"
+).split(",");
+const bsb = new Set<string>();
+let bsbTotal = 0;
+for (const book of await readdir(path.join(TEXTS, "bsb"), { withFileTypes: true })) {
+  if (!book.isDirectory()) continue;
+  for (const file of await readdir(path.join(TEXTS, "bsb", book.name))) {
+    const chapter = JSON.parse(await readFile(path.join(TEXTS, "bsb", book.name, file), "utf8")) as { verses: { v: string; t: string }[] };
+    for (const x of chapter.verses) {
+      bsb.add(`${book.name} ${file.replace(".json", "")}:${x.v}`);
+      bsbTotal++;
+    }
+  }
+}
+for (const ref of BSB_GAPS) check(`bsb ${ref} is a gap`, !bsb.has(ref));
+check("bsb has 31,086 verses", bsbTotal === 31086 && bsb.size === 31086, `(${bsbTotal})`);
 
 console.log(`${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);

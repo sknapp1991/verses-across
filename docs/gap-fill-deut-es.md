@@ -12,8 +12,8 @@ Shown only in the RVR 1909 column, only for these 7 books and only when the read
 Spanish" under "This version doesn't include this book"; the column then always says "Not part of the Reina-Valera 1909"
 with what it is, and a Hide button. It is not offered as a version of its own in the version picker. For Segond,
 Luther, Diodati and the Synodal the same place says "an AI translation into French/German/Italian/Russian is coming"
-(French and German since done the same way: docs/gap-fill-deut-fr.md, docs/gap-fill-deut-de.md; Diodati and the
-Synodal still say "coming").
+(French, German and Italian since done the same way: docs/gap-fill-deut-fr.md, docs/gap-fill-deut-de.md,
+docs/gap-fill-deut-it.md; the Synodal still says "coming").
 
 ## Second pass on a sample (3 fresh reviewers, every verse against the Greek)
 

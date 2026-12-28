@@ -4,12 +4,12 @@
  * into the version's own text. First: the Deuterocanon in Spanish for the Reina-Valera 1909 ("rvr1909-ai-deut"),
  * translated by Claude from the Greek Septuagint on disk (data/texts/bible/greek, Brenton's edition; the Letter of
  * Jeremiah, Baruch 6, from the same edition's EPJ, eBible grcbrent) in the register and spelling of the RVR 1909.
- * Then the same books in French for the Segond 1910 ("lsg1910-ai-deut") and in German for the Luther 1912
- * ("luther1912-ai-deut"), docs/gap-fill-deut-fr.md and -de.md.
+ * Then the same books in French for the Segond 1910 ("lsg1910-ai-deut"), in German for the Luther 1912
+ * ("luther1912-ai-deut") and in Italian for the Diodati ("diodati-ai-deut"), docs/gap-fill-deut-fr.md, -de.md and -it.md.
  *
  * The translations (the source of truth) are text files, one line per Greek verse, "<chapter>:<verse><TAB>text",
  * with the Greek file's own verse ids (e.g. Sirach's prologue "1:1a"):
- *   data/ai-translations/deut-<es|fr|de>/<book>[-<part>].txt
+ *   data/ai-translations/deut-<es|fr|de|it>/<book>[-<part>].txt
  *
  *   npx tsx scripts/import-gap-fill.ts   → data/texts/bible/<version>/<book>/<chapter>.json
  */
@@ -24,7 +24,7 @@ const ROOT = path.resolve(__dirname, "..");
  * on disk (Brenton's edition) says; other readings go in a note. Where the Greek on disk has an evident slip, the
  * translation keeps the sense and the note says what the Greek has.
  */
-function deutNotes(language: "Spanish" | "French" | "German", extra: Record<string, string> = {}): Record<string, string> {
+function deutNotes(language: "Spanish" | "French" | "German" | "Italian", extra: Record<string, string> = {}): Record<string, string> {
   return {
     "jdt-2": `2:5: the Greek here (Brenton's Septuagint) has twelve myriads, 120,000, of horsemen; Brenton's English has 12,000, as 2:15 has for the mounted archers. The ${language} follows the Greek.`,
     "wis-2": "2:7: many translations (e.g. the KJV, Brenton) read 'spring' (ἔαρος) here; the Greek has ἀέρος, 'of the air'.",
@@ -61,6 +61,18 @@ export const GAP_SETS = [
     books: ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"],
     notes: deutNotes("German", {
       "sir-50": "50:3: the Greek here (Brenton's Septuagint) has ἠλαττώθη, 'was made less', which makes no sense of a cistern; the translation follows the sense 'was hewn out'.",
+    }),
+  },
+  {
+    // Italian, in the style of the Diodati Bible, 1885 revision (docs/gap-fill-deut-it.md): "il Signore" for κύριος, as
+    // Diodati's New Testament renders it where it means God.
+    version: "diodati-ai-deut",
+    dir: path.join(ROOT, "data", "ai-translations", "deut-it"),
+    books: ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"],
+    notes: deutNotes("Italian", {
+      "sir-50": "50:3: the Greek here (Brenton's Septuagint) has ἠλαττώθη, 'was made less', which makes no sense of a cistern; the translation follows the sense 'was dug out'.",
+      "tob-3": "3:15: the Greek here (Brenton's Septuagint) puts μηκέτι, 'no more', before 'to have pity on me' ('and no more to pity me, and to hear reproach'); the translation follows the sense 'have pity on me, and let me hear no more reproach', as Brenton's English does.",
+      "wis-12": "12:6: the Greek here (Brenton's Septuagint) has μυσταθείας σου, 'of thy ...', an evident slip (other editions read μύστας θιάσου, 'initiates of a band'); the translation follows that sense, 'the initiates in blood from the midst of their band'.",
     }),
   },
 ];

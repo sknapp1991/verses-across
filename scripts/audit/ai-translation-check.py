@@ -31,6 +31,7 @@ PAIRS = [  # (work, ai version, source version, note)
     ("bible", "rvr1909-ai-deut", "greek", "LXX source"),
     ("bible", "lsg1910-ai-deut", "greek", "LXX source"),
     ("bible", "luther1912-ai-deut", "greek", "LXX source"),
+    ("bible", "diodati-ai-deut", "greek", "LXX source"),
     ("meqabyan", "ai-meq", "geez-meq", "Ge'ez: low confidence"),
     ("sinodos", "ai-sin", "geez-sin", "Ge'ez: low confidence"),
 ]

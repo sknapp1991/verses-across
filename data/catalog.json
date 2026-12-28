@@ -291,6 +291,16 @@
       "import": { "provider": "ebible", "parts": [ { "id": "engwebp", "collection": "ot" }, { "id": "engwebp", "collection": "nt" }, { "id": "eng-web", "collection": "apocrypha" } ], "stripBrackets": false }
     },
     {
+      "id": "bsb", "work": "bible", "abbr": "BSB", "name": "Berean Standard Bible",
+      "language": "en", "kind": "native", "dir": "ltr", "year": 2023, "yearNote": "updated to 3rd Printing; public domain since 2023",
+      "translator": "Berean Bible Translation Committee",
+      "license": "Public Domain", "licenseNote": "Dedicated to the public domain by its publisher on April 30, 2023: \"All uses are freely permitted.\" The publisher asks that the Berean name not be used for a text that differs from the official one. The verses are the publisher's own plain-text file (bsb.txt, 3rd printing, fetched Dec 28 2026), word for word. That file has no section headings or footnotes, so none are shown.",
+      "attribution": "The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, unfoldingWord, Bible Aquifer, OpenBible.com, and the Berean Bible Translation Committee. This text of God's Word has been dedicated to the public domain.",
+      "sourceUrl": "https://berean.bible/downloads.htm",
+      "licensed": false, "versification": "eng",
+      "import": { "provider": "bsb" }
+    },
+    {
       "id": "asv", "work": "bible", "abbr": "ASV", "name": "American Standard Version",
       "language": "en", "kind": "native", "dir": "ltr", "year": 1901,
       "translator": "American Revision Committee",
@@ -505,6 +515,29 @@
       "sourceUrl": "https://ebible.org/Scriptures/details.php?id=ita1885",
       "licensed": false, "versification": "eng",
       "import": { "provider": "ebible", "id": "ita1885", "stripBrackets": true }
+    },
+    {
+      "id": "diodati-ai-deut",
+      "work": "bible",
+      "abbr": "AI Italian",
+      "name": "AI translation into Italian of the Deuterocanon, from the Greek Septuagint, in the style of the Diodati Bible",
+      "language": "it",
+      "kind": "ai",
+      "dir": "ltr",
+      "year": 2026,
+      "translator": "AI translation (Claude, Anthropic) from the Greek Septuagint, in the style of the Diodati Bible (1885 revision)",
+      "license": "CC0 1.0 (no rights reserved; credit to Verses Across appreciated)",
+      "licenseNote": "NOT part of the Diodati Bible text we carry (eBible.org's 1885 revision has no Apocrypha), and not Diodati's own translation of these books (his 1641 Bible carried them): our own AI translation of Tobit, Judith, Wisdom, Sirach, Baruch (with the Letter of Jeremiah as chapter 6) and 1-2 Maccabees, made from the Greek Septuagint (Brenton's edition) in the vocabulary and spelling of the 1885 Diodati; \"il Signore\" for the Greek κύριος meaning God, as Diodati writes it in his New Testament. Shown only in the Diodati column, only for these books, and only when the reader asks for it. Verse numbers follow the Greek. The Greek additions to Esther and Daniel (Susanna, Bel and the Dragon, the Prayer of Azariah) and the other books of the Greek canon are not included yet. Machine translation: compare with the Greek and the English versions.",
+      "attribution": "AI translation (Claude) made for Verses Across from the Septuagint (Brenton's edition, public domain, eBible.org).",
+      "sourceUrl": "https://ebible.org/Scriptures/details.php?id=grcbrent",
+      "licensed": false,
+      "versification": "eng",
+      "fillsGap": {
+        "of": "diodati",
+        "books": ["tob", "jdt", "wis", "sir", "bar", "1ma", "2ma"],
+        "offer": "Show our AI translation into Italian",
+        "note": "Shown here: our AI translation of this book from the Greek Septuagint, in the style of the Diodati Bible (\"Traduzione IA dei libri deuterocanonici dal greco dei Settanta, nello stile della Diodati\"), not Diodati's own translation of it; not checked by a human translator. Compare with the Greek."
+      }
     },
     {
       "id": "blivre", "work": "bible", "abbr": "BLIVRE", "name": "Bíblia Livre",
