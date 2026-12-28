@@ -1,5 +1,5 @@
 /**
- * The 20 tradition doorway articles (data/articles/tradition-*), set apart as "Start here: the world's traditions"
+ * The 21 tradition doorway articles (Kabbalah's inside Judaism) (data/articles/tradition-*), set apart as "Start here: the world's traditions"
  * (my brother, hub 70070689): the list on the Articles page and at /traditions, the first row of a search for a
  * tradition's name, and the "New to …? Start here" links. In the library menu's order (tradition-ids.ts).
  * A small plain table (no page text), so the search panel can carry it. Safari 15.6 safe.
@@ -28,6 +28,8 @@ const d = (id: TraditionPageId, slug: string, name: string, also: string[], newT
 export const TRADITION_DOORWAYS: readonly TraditionDoorway[] = [
   d("christianity", "christianity", "Christianity", ["christian", "christians"]),
   d("judaism", "judaism", "Judaism", ["jewish", "jew", "jews"]),
+  // (Kabbalah sits inside Judaism: its colour and its tradition page are Judaism's; the owner asked for it, Dec 28)
+  d("judaism", "kabbalah", "Kabbalah", ["kabbala", "kabala", "cabala", "qabalah", "kabbalist", "jewish mysticism"]),
   d("islam", "islam", "Islam", ["islamic", "muslim", "muslims"]),
   d("hinduism", "hinduism", "Hinduism", ["hindu", "hindus"]),
   d("yoga", "yoga", "Yoga", ["yogic"]),

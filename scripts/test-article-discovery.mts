@@ -19,7 +19,7 @@ import { articleTerms, matchArticles, type ArticleSearchEntry } from "../src/lib
 import { articlesDescription, articlesSummary, filterArticles, isFiltered, listedArticles, NO_FILTERS } from "../src/lib/articles-browse";
 import { sitemapParts } from "../src/lib/sitemap-parts";
 import { TRADITION_PAGE_IDS } from "../src/lib/tradition-ids";
-import { doorwayForQuery, doorwayHref, isTraditionDoorway, START_HERE_PATH, TRADITION_DOORWAYS } from "../src/lib/tradition-doorways";
+import { doorwayForQuery, doorwayHref, doorwayOfTradition, isTraditionDoorway, START_HERE_PATH, TRADITION_DOORWAYS } from "../src/lib/tradition-doorways";
 
 let checks = 0;
 let fails = 0;
@@ -183,8 +183,9 @@ ok(/SITE_SIDE === "scriptures" && !onLibrary/.test(panel) && panel.includes("hre
 {
   const doorways = [...published].filter((s) => s.startsWith("tradition-")).sort();
   eq(TRADITION_DOORWAYS.map((t) => t.slug).sort(), doorways, "the section lists every published doorway, once");
-  eq(doorways.length, 20, "20 doorways");
-  eq(TRADITION_DOORWAYS.map((t) => t.id), [...TRADITION_PAGE_IDS], "one for each tradition page, in the menu's order");
+  eq(doorways.length, 21, "21 doorways");
+  eq(TRADITION_DOORWAYS.filter((t) => t.slug !== "tradition-kabbalah").map((t) => t.id), [...TRADITION_PAGE_IDS], "one for each tradition page, in the menu's order (plus Kabbalah, inside Judaism)");
+  eq(doorwayOfTradition("judaism")?.slug, "tradition-judaism", "Judaism's page still opens Judaism's doorway, not Kabbalah's");
   eq(TRADITION_DOORWAYS.filter((t) => doorwayForQuery(t.name)?.slug !== t.slug).map((t) => t.name), [], "each name finds its own doorway");
   eq(TRADITION_DOORWAYS.flatMap((t) => t.also.filter((n) => doorwayForQuery(n)?.slug !== t.slug)), [], "so do its other names, none shared");
   eq(["Buddhism", "Sikh", "the Jewish religion", "What is Islam?", "Bah\u00e1\u2019\u00ed", "DAOISM"].map((q) => doorwayForQuery(q)?.slug.slice(10)), ["buddhism", "sikhism", "judaism", "islam", "bahai", "taoism"], "as people type them");
@@ -198,7 +199,7 @@ ok(/SITE_SIDE === "scriptures" && !onLibrary/.test(panel) && panel.includes("hre
     return listedArticles(filterArticles(index, filters), filters).filter((a) => a.status === "published").map((a) => a.slug).filter(isTraditionDoorway);
   };
   eq(slugs({}), [], "nothing filtered: the doorways are in their strip, not listed again");
-  eq(slugs({ vol: 9 }).length, 20, "Volume 9 chosen: all 20 listed with the results");
+  eq(slugs({ vol: 9 }).length, 21, "Volume 9 chosen: all 21 listed with the results");
   eq(slugs({ deep: true }).length, index.filter((a) => a.status === "published" && isTraditionDoorway(a.slug) && a.depths.long).length, "the Extensive filter keeps those that have one");
   ok(slugs({ deep: true }).length > 0, "and there are some");
   ok(!isFiltered(NO_FILTERS) && isFiltered({ ...NO_FILTERS, vol: 9 }) && isFiltered({ ...NO_FILTERS, deep: true }), "what counts as filtered");
