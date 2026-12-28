@@ -3,7 +3,7 @@
  * links to external websites"). When a marked name, [[Wikipedia title|shown text]], is something we have a page for,
  * its card opens OUR page and Wikipedia is only the fallback (src/components/entity-link.tsx).
  *
- * This map is public: the 20 tradition landing pages and books in our library whose title is the name itself. The
+ * This map is public: the 22 tradition landing pages and books in our library whose title is the name itself. The
  * private lab's pages (Councils and creeds, Sacred trees) are in own-pages-lab.ts, loaded only on a founder's device
  * (founder-gate.tsx useLabPageIndex), so no public bundle names them or the lab's address.
  *
@@ -56,6 +56,8 @@ export const TRADITION_NAMES: Record<TraditionPageId, readonly string[]> = {
   sikhism: ["Sikhism", "Sikhi"],
   jainism: ["Jainism", "Jain dharma"],
   zoroastrianism: ["Zoroastrianism", "Mazdayasna"],
+  yezidi: ["Yezidi Faith", "Yazidis", "Yezidis", "Yazidi", "Yezidi", "Yazidism", "Yezidism", "Ezidis"],
+  mandaean: ["Mandaean Faith", "Mandaeans", "Mandaean", "Mandaeism", "Mandaean religion"],
   bahai: ["Bahá'í Faith", "Bahaism"],
   taoism: ["Taoism", "Daoism"],
   confucianism: ["Confucianism"],
@@ -173,6 +175,8 @@ const TRADITION_TEXT: Record<TraditionPageId, () => Promise<{ default: unknown }
   sikhism: () => import("../../data/traditions/sikhism.json"),
   jainism: () => import("../../data/traditions/jainism.json"),
   zoroastrianism: () => import("../../data/traditions/zoroastrianism.json"),
+  yezidi: () => import("../../data/traditions/yezidi.json"),
+  mandaean: () => import("../../data/traditions/mandaean.json"),
   bahai: () => import("../../data/traditions/bahai.json"),
   taoism: () => import("../../data/traditions/taoism.json"),
   confucianism: () => import("../../data/traditions/confucianism.json"),

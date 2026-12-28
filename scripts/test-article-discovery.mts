@@ -183,7 +183,7 @@ ok(/SITE_SIDE === "scriptures" && !onLibrary/.test(panel) && panel.includes("hre
 {
   const doorways = [...published].filter((s) => s.startsWith("tradition-")).sort();
   eq(TRADITION_DOORWAYS.map((t) => t.slug).sort(), doorways, "the section lists every published doorway, once");
-  eq(doorways.length, 21, "21 doorways");
+  eq(doorways.length, 23, "23 doorways");
   eq(TRADITION_DOORWAYS.filter((t) => t.slug !== "tradition-kabbalah").map((t) => t.id), [...TRADITION_PAGE_IDS], "one for each tradition page, in the menu's order (plus Kabbalah, inside Judaism)");
   eq(doorwayOfTradition("judaism")?.slug, "tradition-judaism", "Judaism's page still opens Judaism's doorway, not Kabbalah's");
   eq(TRADITION_DOORWAYS.filter((t) => doorwayForQuery(t.name)?.slug !== t.slug).map((t) => t.name), [], "each name finds its own doorway");
@@ -199,7 +199,7 @@ ok(/SITE_SIDE === "scriptures" && !onLibrary/.test(panel) && panel.includes("hre
     return listedArticles(filterArticles(index, filters), filters).filter((a) => a.status === "published").map((a) => a.slug).filter(isTraditionDoorway);
   };
   eq(slugs({}), [], "nothing filtered: the doorways are in their strip, not listed again");
-  eq(slugs({ vol: 9 }).length, 21, "Volume 9 chosen: all 21 listed with the results");
+  eq(slugs({ vol: 9 }).length, 23, "Volume 9 chosen: all 23 listed with the results");
   eq(slugs({ deep: true }).length, index.filter((a) => a.status === "published" && isTraditionDoorway(a.slug) && a.depths.long).length, "the Extensive filter keeps those that have one");
   ok(slugs({ deep: true }).length > 0, "and there are some");
   ok(!isFiltered(NO_FILTERS) && isFiltered({ ...NO_FILTERS, vol: 9 }) && isFiltered({ ...NO_FILTERS, deep: true }), "what counts as filtered");

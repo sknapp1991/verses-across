@@ -24,7 +24,7 @@ The same piece asks an old question: "who will tell me whether there was one Kin
 
 The language of Mandaean prayer is full of light. God's realm has radiance, garments of glory, crowns, standards and vines. Beings of light are sent down as helpers and messengers. Among them the figure called *Manda d-Hayyi*, which Mead renders "Gnosis of Life," is central: the knowledge of Life that comes to teach, rescue and baptize. In the Exhortations he speaks: "FROM the Light-region have I (Life's Gnosis) come forth, from thee, thou glorious dwelling" ([Extract 9.1](/read/mandaean-john-book/typical-extracts/9#v1)).
 
-Other names recur in the selections: *Hibil*, *Shitil* and *Anōsh*, heavenly forms of the biblical Abel, Seth and Enoch, who in one piece stand by the Fisher in his boat ([Extract 1.4](/read/mandaean-john-book/typical-extracts/1#v4)). Over against the helpers stand *Ruha* and the powers of the planets, called the Seven and the Twelve, who keep the soul bound to this world.
+Other names recur in the selections: *Hibil*, *Shitil* and *Anōsh*, heavenly forms of the biblical Abel, Seth and Enosh (Mead prints "Enoch"), who in one piece stand by the Fisher in his boat ([Extract 1.4](/read/mandaean-john-book/typical-extracts/1#v4)). Over against the helpers stand *Ruha* and the powers of the planets, called the Seven and the Twelve, who keep the soul bound to this world.
 
 Another image for the source of light is a treasury. A piece spoken in the first person begins, "THE Treasury am I, Life's Treasury" ([Extract 7.2](/read/mandaean-john-book/typical-extracts/7#v2)), and in it the Treasury calls those who are in darkness toward the light.
 

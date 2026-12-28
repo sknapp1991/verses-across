@@ -246,6 +246,8 @@ export const TRADITION_ART: Record<string, string> = {
   sikhism: "tradition-sikhism/golden-temple",
   jainism: "tradition-jainism/marble-temple",
   zoroastrianism: "tradition-zoroastrianism/dawn-over-iran",
+  yezidi: "tradition-yezidi/lalish-valley",
+  mandaean: "tradition-mandaean/river-and-palms",
   bahai: "tradition-bahai/temple-garden",
   taoism: "tradition-taoism/mountain-way",
   confucianism: "tradition-confucianism/apricot-altar",

@@ -1,0 +1,275 @@
+{
+  "id": "mandaean",
+  "name": "Mandaean Faith",
+  "tagline": "A small and ancient people of the rivers of southern Iraq and Iran, now spread across the world: the Great Life, the world of Light, baptism in flowing water, and John the Baptist.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "Debated: many scholars trace it to baptizing groups near the Jordan in the first centuries CE; Mandaeans trace their faith to Adam"
+    },
+    {
+      "label": "Founder",
+      "value": "None in Mandaean belief; John the Baptist (Yahya) is honored as a great teacher, not a founder"
+    },
+    {
+      "label": "Scripture",
+      "value": "The Ginza Rabba (Great Treasure), with the Book of John and the Qolasta, prayers for the rites"
+    },
+    {
+      "label": "Original languages",
+      "value": "Mandaic, a form of Aramaic with its own script"
+    },
+    {
+      "label": "Followers today",
+      "value": "Often estimated at sixty thousand to a hundred thousand"
+    },
+    {
+      "label": "Main regions",
+      "value": "Once southern Iraq and Khuzestan in Iran; now mostly Australia, Sweden, the United States and other countries"
+    }
+  ],
+  "intro": "The Mandaeans are a small and ancient people whose old home is along the Tigris and Euphrates, in the marshes and river towns of southern Iraq and in Khuzestan in south-western Iran. Their name is usually explained from manda, \"knowledge.\" In Arabic they are often called Sabians, and many have identified them with the Sabians whom the Qur'an names, though scholars debate this. A person is born a Mandaean: the faith does not take converts.\n\nMandaeans worship the Great Life, whose realm is the world of Light. The soul comes from that world, lives in the body as a stranger, and at death journeys back toward the Light. The heart of practice is baptism, masbuta, done only in flowing water and repeated throughout life. Mandaeans honor John the Baptist, whom they call Yahya, as a great teacher and a true priest of the Life, though in their own view the faith goes back to Adam.\n\nFor many centuries Mandaeans lived in southern Iraq and Iran, often known as skilled goldsmiths and silversmiths. After 2003, war, kidnapping, killings and forced conversion in Iraq drove most of them out, and today most live abroad, where they look for clean flowing water, train priests and teach their children. They are a living community, not a survival from the ancient world, and not a Christian group because they baptize.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "What Mandaeans believe",
+      "points": [
+        {
+          "term": "The Great Life",
+          "text": "The highest source, whose realm is the world of Light, filled with beings of light who praise it."
+        },
+        {
+          "term": "Light and darkness",
+          "text": "Over against the world of Light lies the world of darkness. The world we know is a place of mixture, where light and living water have been brought down into what is dark and turbid."
+        },
+        {
+          "term": "Manda d-Hayyi",
+          "text": "The \"Knowledge of Life\" (Mead's \"Gnosis of Life\"), a being of light sent down to teach, rescue and baptize."
+        },
+        {
+          "term": "The soul",
+          "text": "The soul comes from the world of Light and is a stranger in the body. At death it journeys past watch-houses, where it is weighed and purified, toward the Light."
+        },
+        {
+          "term": "Ruha and the planets",
+          "text": "Ruha and the powers of the planets, called the Seven and the Twelve, keep the soul bound to this world."
+        },
+        {
+          "term": "Living water",
+          "text": "Flowing water is living water, a presence on earth of the rivers of the world of Light; any river used for baptism is called yardena, \"Jordan.\""
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins",
+      "body": "Mandaeans see their faith as beginning with the first man: a messenger from the Life came to teach Adam and free him from this world. In the Book of John's words, \"Adam gave ear and had faith\" (Extract 8.12).\n\nWhere and when the Mandaeans began as a people is debated. Many scholars trace them to baptizing groups in the region of the Jordan in the first centuries of the common era, followed by a move east into Mesopotamia; others give more weight to Mesopotamian roots. Scholars often group Mandaean teaching with the Gnostic movements of late antiquity. That is an outside classification; what Mandaeans stress is the Life and the way back to it. Their own story, echoed in the Book of John, tells of persecution and settlement by the Euphrates."
+    },
+    {
+      "id": "figures",
+      "title": "Key figures",
+      "points": [
+        {
+          "term": "Yahya (John the Baptist)",
+          "text": "Honored as a great teacher and a true priest of the Life. The Book of John tells of signs at his birth, his teaching, his marriage and children, and his leaving the world; its stories are not those of the Gospels."
+        },
+        {
+          "term": "Adam",
+          "text": "The first man, the first to be taught by a messenger of the Life, and so the beginning of the faith."
+        },
+        {
+          "term": "Hibil, Shitil and Anosh",
+          "text": "Heavenly forms of the biblical Abel, Seth and Enosh (Mead prints \"Enoch\"), beings of light who appear as helpers."
+        },
+        {
+          "term": "Miryai",
+          "text": "In the Book of John, a daughter of Jerusalem's priests who leaves them for the community of the faithful and settles by the Euphrates."
+        },
+        {
+          "term": "Mark Lidzbarski",
+          "text": "German scholar who translated the Book of John (1915) and the Ginza (1925) from Mandaic; Mead's English selections on our shelf were made from his German."
+        },
+        {
+          "term": "E. S. Drower",
+          "text": "British scholar who worked among Mandaeans in Iraq and Iran, recorded their rites and translated their books; her The Mandaeans of Iraq and Iran appeared in 1937."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Scripture",
+      "body": "Mandaean books are written in Mandaic, a form of Aramaic with its own script. The most important is the Ginza Rabba, the Great Treasure, with accounts of creation, moral teaching and the soul's ascent. Beside it are the Drashe d-Yahya, the Teachings or Book of John, and the Qolasta, a collection of prayers and hymns for the rites.\n\nOur library has 27 selected pieces from the Book of John in G. R. S. Mead's English of 1924. Mead worked from Mark Lidzbarski's German translation, not from the Mandaic, so these pages stand two steps from the original. Several pieces are sharply hostile to Judaism and to Christianity; they carry the memory of old conflicts between neighboring communities and are no guide to how to regard anyone today.",
+      "shelves": [
+        "john-book"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "First centuries CE (debated)",
+          "what": "Many scholars place the people's beginnings among baptizing groups near the Jordan, followed by a move east into Mesopotamia."
+        },
+        {
+          "when": "7th century onward",
+          "what": "Under Islamic rule, Mandaeans are often identified with the Sabians named in the Qur'an, an identification scholars debate."
+        },
+        {
+          "when": "16th and 17th centuries",
+          "what": "Portuguese missionaries meet Mandaeans around Basra and call them \"Christians of St John\"."
+        },
+        {
+          "when": "1915 and 1925",
+          "what": "Mark Lidzbarski publishes German translations of the Book of John and the Ginza."
+        },
+        {
+          "when": "1924",
+          "what": "G. R. S. Mead publishes his English selections from the Book of John."
+        },
+        {
+          "when": "1937",
+          "what": "E. S. Drower publishes The Mandaeans of Iraq and Iran, from years among the community."
+        },
+        {
+          "when": "After 2003",
+          "what": "War, kidnapping, killings and forced conversion in Iraq drive most Mandaeans out; communities grow abroad."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "The Mandaeans' old home is along the Tigris and Euphrates, in the marshes and river towns of southern Iraq and in Khuzestan in south-western Iran. Few remain in Iraq today. Worldwide they are often estimated at somewhere between sixty thousand and a hundred thousand, with sizeable communities now in Australia, Sweden, the United States and other countries.\n\nA Mandaean place of worship, the mandi or mashkhanna, is traditionally a small hut of reed and clay beside a pool fed from the river. In the diaspora, communities build their own halls and basins or go to a nearby river, and gather for the great feasts across long distances."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Masbuta (baptism)",
+          "text": "Done only in flowing water, in white ritual dress (the rasta): immersion three times, signing the forehead, drinking from the priest's hand, a myrtle wreath and a handclasp of truth (kushta). Unlike baptism in the churches, it is repeated throughout life."
+        },
+        {
+          "term": "Bread and water",
+          "text": "After immersion the baptized receive a small round bread, pihta, and water, mambuha, with prayers."
+        },
+        {
+          "term": "Masiqta",
+          "text": "The \"raising up\": a rite for the dead that, with prayers and a ritual meal, helps the soul on its journey to the Light."
+        },
+        {
+          "term": "Daily purity",
+          "text": "Smaller washings with their own prayers, at the river, belong to daily and weekly purity. Sunday is the holy day of the week."
+        },
+        {
+          "term": "Festivals",
+          "text": "Parwanaya, or Panja, five days usually in March when the world of Light is held to be especially near and many are baptized; a new year festival; and a day remembering John's birth."
+        },
+        {
+          "term": "How to live",
+          "text": "The Book of John warns against adultery, theft, magic and taking interest, and says, \"abandon not the weak to the strong\". Giving matters, and marriage and children are duties; celibacy is not praised."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Priests and people",
+      "root": "The Mandaean community",
+      "points": [
+        {
+          "term": "Laypeople",
+          "text": "Mandaeans by birth, who receive baptism again and again and need a priest for the rites."
+        },
+        {
+          "term": "Tarmida",
+          "text": "The ordinary priest, who learns long texts and keeps strict purity."
+        },
+        {
+          "term": "Ganzibra",
+          "text": "The \"treasurer\", a senior priest."
+        },
+        {
+          "term": "Rishama",
+          "text": "The head of the priesthood."
+        },
+        {
+          "term": "The diaspora",
+          "text": "Communities in Australia, Sweden, the United States and elsewhere, where training new priests, recording chants and teaching Mandaic matter greatly because priests and speakers are few."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "mandaean-john-book",
+          "book": "typical-extracts",
+          "chapter": 8,
+          "verse": "8",
+          "why": "The world as a place of mixture: living water poured into muddy water, light cast into darkness, the soul into the body."
+        },
+        {
+          "work": "mandaean-john-book",
+          "book": "typical-extracts",
+          "chapter": 8,
+          "verse": "12",
+          "why": "Adam, the first to be taught: hearing, believing, receiving the truth and looking up in hope are the steps of the soul's ascent."
+        },
+        {
+          "work": "mandaean-john-book",
+          "book": "john-the-baptizer",
+          "chapter": 12,
+          "verse": "4",
+          "why": "Asked what happens when the soul leaves the body, John answers: \"If the soul has kept herself perfect, she ascends in a garment of glory.\""
+        },
+        {
+          "work": "mandaean-john-book",
+          "book": "typical-extracts",
+          "chapter": 9,
+          "verse": "3",
+          "why": "From the Exhortations, counsel given as a father to his sons."
+        },
+        {
+          "work": "mandaean-john-book",
+          "book": "breach-with-judaism",
+          "chapter": 3,
+          "verse": "8",
+          "why": "The eagle to the birds holding on through the storm: \"My brothers, hold fast, be a companionship of Miryai.\""
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "The Good Shepherd",
+      "work": "mandaean-john-book",
+      "book": "typical-extracts",
+      "chapter": 5,
+      "why": "A shepherd who waters his sheep from his hand, and calls them to his boat of glory when the flood comes."
+    },
+    {
+      "label": "In the Beginning",
+      "work": "mandaean-john-book",
+      "book": "typical-extracts",
+      "chapter": 8,
+      "why": "Light and living water cast into the dark, the soul before the body, and Adam who gave ear and had faith."
+    },
+    {
+      "label": "The Song of the Poor's Exaltation",
+      "work": "mandaean-john-book",
+      "book": "typical-extracts",
+      "chapter": 10,
+      "why": "A hymn of the soul as a stranger in the world, and the helper sent with the promise of a garment of glory."
+    }
+  ],
+  "sources": [
+    "E. S. Drower, The Mandaeans of Iraq and Iran (Clarendon Press, 1937)",
+    "Kurt Rudolph, Mandaeism (Iconography of Religions, E. J. Brill, 1978)",
+    "Jorunn Jacobsen Buckley, The Mandaeans: Ancient Texts and Modern People (Oxford University Press, 2002)",
+    "Edmondo Lupieri, The Mandaeans: The Last Gnostics (Eerdmans, 2002)",
+    "Encyclopaedia Iranica, \"Mandaeans\" (Encyclopaedia Iranica Foundation)",
+    "G. R. S. Mead, The Gnostic John the Baptizer: Selections from the Mandaean John-Book (John M. Watkins, 1924), the translation on our shelf"
+  ]
+}

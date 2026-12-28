@@ -83,7 +83,7 @@ ok(!/(bg|text|border|ring)-[a-z-]+\/\d+/.test(src.replace(/\/\/.*$/gm, "")), "no
   ok(trads.length >= 20, `the traditions (${trads.length})`);
   // Traditions whose doorway article (and so its header painting) isn't written yet: listed here so the gap stays
   // visible; their tiles show without a picture meanwhile. Remove a name once its doorway is published.
-  const DOORWAY_PENDING = ["yezidi", "mandaean"];
+  const DOORWAY_PENDING: string[] = [];
   for (const t of DOORWAY_PENDING) ok(trads.includes(t) && !art[t], `Explore: ${t}'s doorway is still pending (remove it from DOORWAY_PENDING when its painting lands)`);
   for (const t of trads) {
     if (DOORWAY_PENDING.includes(t)) continue;

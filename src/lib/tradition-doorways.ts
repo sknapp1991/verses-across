@@ -1,5 +1,5 @@
 /**
- * The 21 tradition doorway articles (Kabbalah's inside Judaism) (data/articles/tradition-*), set apart as "Start here: the world's traditions"
+ * The 23 tradition doorway articles (Kabbalah's inside Judaism) (data/articles/tradition-*), set apart as "Start here: the world's traditions"
  * (my brother, hub 70070689): the list on the Articles page and at /traditions, the first row of a search for a
  * tradition's name, and the "New to …? Start here" links. In the library menu's order (tradition-ids.ts).
  * A small plain table (no page text), so the search panel can carry it. Safari 15.6 safe.
@@ -37,6 +37,8 @@ export const TRADITION_DOORWAYS: readonly TraditionDoorway[] = [
   d("sikhism", "sikhism", "Sikhism", ["sikh", "sikhs", "sikhi"]),
   d("jainism", "jainism", "Jainism", ["jain", "jains"]),
   d("zoroastrianism", "zoroastrianism", "Zoroastrianism", ["zoroastrian", "zoroastrians", "parsi", "parsis"]),
+  d("yezidi", "yezidi", "Yezidi Faith", ["yezidi", "yezidis", "yazidi", "yazidis", "ezidi", "ezidis", "yezidism", "yazidism"], "the Yezidi faith"),
+  d("mandaean", "mandaean", "Mandaean Faith", ["mandaean", "mandaeans", "mandaeism", "mandean", "mandeans"], "the Mandaean faith"),
   d("bahai", "bahai", "Bah\u00e1\u2019\u00ed Faith", ["bahai", "bahais", "baha'i", "baha'is"], "the Bah\u00e1\u2019\u00ed Faith"),
   d("taoism", "taoism", "Taoism", ["taoist", "taoists", "daoism", "daoist", "daoists", "tao", "dao"]),
   d("confucianism", "confucianism", "Confucianism", ["confucian", "confucians"]),

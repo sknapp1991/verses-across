@@ -12,6 +12,8 @@ import sikhism from "../../data/traditions/sikhism.json";
 import hinduism from "../../data/traditions/hinduism.json";
 import jainism from "../../data/traditions/jainism.json";
 import zoroastrianism from "../../data/traditions/zoroastrianism.json";
+import yezidi from "../../data/traditions/yezidi.json";
+import mandaean from "../../data/traditions/mandaean.json";
 import bahai from "../../data/traditions/bahai.json";
 import taoism from "../../data/traditions/taoism.json";
 import confucianism from "../../data/traditions/confucianism.json";
@@ -62,6 +64,8 @@ export const TRADITION_PAGES: Record<TraditionPageId, TraditionPage> = {
   hinduism: hinduism as TraditionPage,
   jainism: jainism as TraditionPage,
   zoroastrianism: zoroastrianism as TraditionPage,
+  yezidi: yezidi as TraditionPage,
+  mandaean: mandaean as TraditionPage,
   bahai: bahai as TraditionPage,
   taoism: taoism as TraditionPage,
   confucianism: confucianism as TraditionPage,

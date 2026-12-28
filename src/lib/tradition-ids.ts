@@ -13,6 +13,8 @@ export const TRADITION_PAGE_IDS = [
   "sikhism",
   "jainism",
   "zoroastrianism",
+  "yezidi",
+  "mandaean",
   "bahai",
   "taoism",
   "confucianism",

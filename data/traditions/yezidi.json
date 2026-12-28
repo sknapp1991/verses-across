@@ -1,0 +1,291 @@
+{
+  "id": "yezidi",
+  "name": "Yezidi Faith",
+  "tagline": "The faith of a people of northern Iraq and beyond: one God, seven holy beings led by the Peacock Angel, sung hymns, and the holy valley of Lalish.",
+  "glance": [
+    {
+      "label": "Began",
+      "value": "Took its known form around Sheikh Adi's community at Lalish from the 12th century; Yezidis hold their faith to be far older"
+    },
+    {
+      "label": "Founder",
+      "value": "None in Yezidi belief; Sheikh Adi ibn Musafir (died c. 1162) is its great saint and renewer"
+    },
+    {
+      "label": "Scripture",
+      "value": "Mainly oral: sacred hymns (qewls) learned by heart; two Arabic books of disputed origin"
+    },
+    {
+      "label": "Original languages",
+      "value": "Kurmanji Kurdish for the hymns; some Yezidis speak Arabic"
+    },
+    {
+      "label": "Followers today",
+      "value": "Estimates vary widely, from several hundred thousand to over a million"
+    },
+    {
+      "label": "Main regions",
+      "value": "Northern Iraq (Sinjar and Sheikhan), with communities in Syria, Turkey, Armenia, Georgia and Germany"
+    }
+  ],
+  "intro": "The Yezidis (in their own language, Êzidî) are a people most of whom speak Kurmanji Kurdish, with a faith of their own. Their homeland is in northern Iraq, around Sinjar and the district of Sheikhan, and their holiest place is the valley of Lalish, where the tomb of Sheikh Adi stands. A person is born a Yezidi: the faith does not seek or accept converts, and marriage is kept within the community.\n\nYezidis confess one God, who entrusted the care of the world to seven holy beings. Chief among them is Tawûsê Melek, the Peacock Angel. For centuries many neighbors took him for the fallen angel of their own scriptures and called the Yezidis devil worshippers. That is a misreading: for Yezidis the Peacock Angel is God's first and most trusted angel and no enemy of God, and the slander was used to justify raids, forced conversions and massacres.\n\nThe faith lives above all in sung hymns, in family and rank, and in pilgrimage to Lalish, not in a written book. In August 2014 the group calling itself the Islamic State attacked the Yezidis of Sinjar, killing thousands and enslaving thousands of women and children; a United Nations commission of inquiry concluded in 2016 that this was genocide. This page describes the faith as fairly as it can in its own terms; much of it is sung and taught by word of mouth and is described here, not quoted.",
+  "sections": [
+    {
+      "id": "beliefs",
+      "title": "What Yezidis believe",
+      "points": [
+        {
+          "term": "One God",
+          "text": "Yezidis confess one God, Xwedê, the creator, who is beyond all picturing."
+        },
+        {
+          "term": "The seven holy beings",
+          "text": "God entrusted the care of the world to seven holy beings, often called the seven angels or the Seven Mysteries."
+        },
+        {
+          "term": "Tawûsê Melek",
+          "text": "The Peacock Angel, chief of the seven, who stands between God and the world. He is God's faithful angel, not a devil: Yezidi thought generally has no devil ruling a kingdom of evil against God."
+        },
+        {
+          "term": "Holy beings on earth",
+          "text": "The holy beings are understood to have appeared in human form as saints who founded families and taught the community, among them Sheikh Adi and Sultan Ezid."
+        },
+        {
+          "term": "Creation",
+          "text": "Accounts vary in the telling. A common thread is that God first made a pearl, from which the world came forth when it broke, and that the seven shared in ordering it; Lalish belongs to the beginning of things."
+        },
+        {
+          "term": "The soul returns",
+          "text": "Yezidis commonly believe the soul returns in a new body, which they describe as changing a shirt, and that a person's deeds shape what follows."
+        }
+      ]
+    },
+    {
+      "id": "origins",
+      "title": "Origins",
+      "body": "Sheikh Adi ibn Musafir was a Muslim mystic, born in what is now Lebanon, who settled in the Lalish valley north of Mosul in the twelfth century and gathered followers. He died there around 1162. Historians think the community around him, joining with older local beliefs, grew over the following centuries into the Yezidi faith as it is known.\n\nYezidis themselves regard their faith as far older, and see Sheikh Adi as one who renewed it. These are two ways of telling the story, and they answer different questions. Yezidis often speak of themselves as descended from Adam alone, apart from Eve, which is one way of saying that they are a people set apart with their own charge."
+    },
+    {
+      "id": "figures",
+      "title": "Holy figures and leaders",
+      "points": [
+        {
+          "term": "Tawûsê Melek",
+          "text": "The Peacock Angel, first and chief of the seven holy beings, honored as God's most trusted angel."
+        },
+        {
+          "term": "Sheikh Adi ibn Musafir",
+          "text": "The 12th-century mystic who settled at Lalish, where his tomb is the center of the faith; for Yezidis a holy being in human form."
+        },
+        {
+          "term": "Sultan Ezid",
+          "text": "A holy figure of great importance in daily devotion; the Yezidis' own name is often linked with his."
+        },
+        {
+          "term": "The Mîr",
+          "text": "The hereditary prince, the community's head in worldly matters. Mir Tahsin Beg held the office for 75 years, from 1944 to 2019."
+        },
+        {
+          "term": "The Baba Sheikh",
+          "text": "The chief religious guide. After 2014 the Baba Sheikh of the time, Khurto Hajji Ismail (died 2020), led the welcome of survivors of captivity back into the community."
+        },
+        {
+          "term": "Nadia Murad",
+          "text": "A survivor of Islamic State captivity who became a leading voice for justice for the Yezidis; she shared the Nobel Peace Prize in 2018."
+        }
+      ]
+    },
+    {
+      "id": "canon",
+      "title": "Hymns and books",
+      "body": "The sacred knowledge of the Yezidis lives above all in qewls, religious hymns in Kurmanji, learned by heart and performed by trained reciters called qewals with flute and frame drum. They tell of creation, of the holy beings and saints, and of how to live. For a long time certain families were charged with keeping them, and many have been written down only in recent decades. The hymns are not on this site.\n\nTwo short books in Arabic, al-Jilwah (The Revelation) and Mashaf Res (The Black Book), came to light in the late 19th century. Their origin is disputed: many scholars think they were written down then, perhaps by outsiders, though they draw on real Yezidi lore. They should not be read as the Yezidi scripture in the way one reads the Qur'an or the Gospels, and parts of Mashaf Res should not be assumed to describe what Yezidis believe or do today. Our English is Isya Joseph's translation of 1919, which also prints a poem in praise of Sheikh Adi and the principal prayer of the Yezidis. Joseph's title carries the old phrase \"devil worship\"; Yezidis reject it.",
+      "shelves": [
+        "yezidi-books"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "events": [
+        {
+          "when": "c. 1162",
+          "what": "Sheikh Adi ibn Musafir dies at Lalish, where he had settled and gathered followers."
+        },
+        {
+          "when": "13th century onward",
+          "what": "The community around Sheikh Adi's tomb, joining with older local beliefs, grows into the Yezidi faith as it is known (the historians' account)."
+        },
+        {
+          "when": "Ottoman centuries",
+          "what": "Governors and neighboring rulers send armies into Sinjar and Sheikhan more than once; Yezidis remember a long series of persecutions, called ferman."
+        },
+        {
+          "when": "19th and early 20th centuries",
+          "what": "Many Yezidi families move north into Russian-ruled Armenia and Georgia."
+        },
+        {
+          "when": "Late 19th century",
+          "what": "The Arabic books al-Jilwah and Mashaf Res come to light; their origin is disputed."
+        },
+        {
+          "when": "1919",
+          "what": "Isya Joseph publishes his English translation of the two books, with a poem of Sheikh Adi and a Yezidi prayer."
+        },
+        {
+          "when": "1970s",
+          "what": "The Iraqi state moves many Sinjar villagers from the mountain into collective towns."
+        },
+        {
+          "when": "August 2014",
+          "what": "The Islamic State attacks Sinjar: thousands are killed, thousands of women and children taken captive, and tens of thousands trapped on Mount Sinjar."
+        },
+        {
+          "when": "2016",
+          "what": "A United Nations commission of inquiry concludes that the attack on the Yezidis was genocide."
+        },
+        {
+          "when": "2021",
+          "what": "A German court gives the first conviction anywhere for genocide against the Yezidis; the search for the missing goes on."
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "title": "Where it lives",
+      "body": "The Yezidi homeland is in northern Iraq, around Sinjar and the district of Sheikhan, with the holy valley of Lalish north of Mosul. There are older communities in Syria and Turkey, and in Armenia and Georgia, where many families moved in the 19th and early 20th centuries. Many Yezidis now live in Europe, above all in Germany.\n\nSince 2014 some families have gone back to Sinjar and many have not: homes, farms and shrines were destroyed, mines made some places dangerous, and many have spent years in camps. Some shrines have been rebuilt, and the feasts at Lalish have resumed. Small shrines with the same fluted, cone-shaped spires as Lalish stand in Yezidi villages."
+    },
+    {
+      "id": "practice",
+      "title": "Practice",
+      "points": [
+        {
+          "term": "Prayer toward the sun",
+          "text": "Many Yezidis pray facing the sun, especially at dawn and dusk."
+        },
+        {
+          "term": "Pilgrimage to Lalish",
+          "text": "A believer hopes to visit Sheikh Adi's tomb at least once. Pilgrims go barefoot in the sacred precinct and take care not to step on thresholds."
+        },
+        {
+          "term": "Mor kirin",
+          "text": "Children are sealed with water poured three times on the head, ideally from the White Spring at Lalish."
+        },
+        {
+          "term": "Brother or sister of the hereafter",
+          "text": "Each Yezidi chooses a \"brother\" or \"sister of the hereafter\" who stands by them in this life and the next."
+        },
+        {
+          "term": "Feasts and fasts",
+          "text": "Çarşema Sor, Red Wednesday, is the new year in mid-April, with colored eggs and red flowers at the door. The Feast of the Assembly brings pilgrims to Lalish for seven days in October; in December many keep three days of fasting."
+        },
+        {
+          "term": "Purity",
+          "text": "There are rules of purity about the elements, food and speech; out of reverence some words are avoided. Customs differ between regions and families."
+        }
+      ]
+    },
+    {
+      "id": "branches",
+      "title": "Ranks and communities",
+      "root": "The Yezidi community",
+      "points": [
+        {
+          "term": "Sheikhs and pirs",
+          "text": "Hereditary priestly families with duties of teaching and ritual. Each Yezidi has ties to particular sheikh and pir families."
+        },
+        {
+          "term": "Murids",
+          "text": "The lay majority. People marry within their own group."
+        },
+        {
+          "term": "Qewals",
+          "text": "Trained reciters who keep and sing the sacred hymns with flute and frame drum."
+        },
+        {
+          "term": "Iraq",
+          "text": "The heartland around Sinjar, Sheikhan and Lalish, home of the Mîr and the Baba Sheikh."
+        },
+        {
+          "term": "The Caucasus, Syria and Turkey",
+          "text": "Older communities that differ in custom and in how they describe themselves; some see themselves as ethnically Kurdish and others as a distinct people."
+        },
+        {
+          "term": "The diaspora",
+          "text": "Above all in Germany, where teachers and families are working out how to hand on a sung tradition in a new country."
+        }
+      ]
+    },
+    {
+      "id": "passages",
+      "title": "Notable passages",
+      "refs": [
+        {
+          "work": "yezidi-books",
+          "book": "yezidi-hymns",
+          "chapter": 2,
+          "verse": "6-8",
+          "why": "The opening of the principal prayer, turning to God after naming the holy figures."
+        },
+        {
+          "work": "yezidi-books",
+          "book": "yezidi-hymns",
+          "chapter": 2,
+          "verse": "23-25",
+          "why": "The prayer confesses that God is beyond all picturing: \"Lord! No one knows how thou art\"."
+        },
+        {
+          "work": "yezidi-books",
+          "book": "yezidi-hymns",
+          "chapter": 2,
+          "verse": "39-41",
+          "why": "The prayer ends in humility: \"Thou hast led us out of darkness into light\", and a plea that sin and guilt be taken away."
+        },
+        {
+          "work": "yezidi-books",
+          "book": "yezidi-hymns",
+          "chapter": 1,
+          "verse": "1",
+          "why": "The opening line of the poem in praise of Sheikh Adi, spoken in his voice. It is exalted mystical poetry, not a plain statement of doctrine."
+        },
+        {
+          "work": "yezidi-books",
+          "book": "al-jilwah",
+          "chapter": 1,
+          "verse": "1-4",
+          "why": "Al-Jilwah, whose origin is disputed: the Peacock Angel speaks, \"I was, am now, and shall have no end\"."
+        }
+      ]
+    }
+  ],
+  "startHere": [
+    {
+      "label": "The principal prayer",
+      "work": "yezidi-books",
+      "book": "yezidi-hymns",
+      "chapter": 2,
+      "why": "The warmest of these texts and the easiest to enter: a long run of titles for God, ending in humility."
+    },
+    {
+      "label": "The poem of Sheikh Adi",
+      "work": "yezidi-books",
+      "book": "yezidi-hymns",
+      "chapter": 1,
+      "why": "A long poem in the voice of the saint of Lalish, in the exalted language used of holy figures."
+    },
+    {
+      "label": "Mashaf Res (origin disputed)",
+      "work": "yezidi-books",
+      "book": "mashaf-res",
+      "chapter": 1,
+      "why": "A creation that begins with a white pearl and seven angels made on seven days; read it with the warning about its origin."
+    }
+  ],
+  "sources": [
+    "Philip G. Kreyenbroek, Yezidism: Its Background, Observances and Textual Tradition (Edwin Mellen Press, 1995)",
+    "Philip G. Kreyenbroek and Khalil Jindy Rashow, God and Sheikh Adi Are Perfect: Sacred Poems and Religious Narratives from the Yezidi Tradition (Harrassowitz, 2005)",
+    "Birgül Açıkyıldız, The Yezidis: The History of a Community, Culture and Religion (I. B. Tauris, 2010)",
+    "Encyclopaedia Iranica, \"Yazidis\" (Encyclopaedia Iranica Foundation)",
+    "UN Human Rights Council, Independent International Commission of Inquiry on the Syrian Arab Republic, \"They came to destroy\": ISIS Crimes Against the Yazidis (A/HRC/32/CRP.2, 2016)",
+    "Isya Joseph, Devil Worship: The Sacred Books and Traditions of the Yezidiz (Richard G. Badger, 1919), the translation on our shelf"
+  ]
+}
