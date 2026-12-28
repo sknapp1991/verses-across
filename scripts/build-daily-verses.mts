@@ -18,6 +18,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(readFileSync(path.join(ROOT, "data", "catalog.json"), "utf8")) as {
   versions: { id: string; work: string; language: string; fillsGap?: unknown }[];
 };
+const { SITE_SIDE } = await import("../src/lib/site");
+// Library Across: its build prunes the scriptures (scripts/prune-site.mts), so there are no texts to read, and its
+// pages never show the verse of the day (the Today card and the menu's card are Verses Across only).
+if (SITE_SIDE === "library") {
+  console.log("daily-verses: skipped (Library Across shows no verse of the day)");
+  process.exit(0);
+}
 const { DEFAULT_VERSIONS } = await import("../src/lib/catalog");
 
 /** The versions a file carries: the work's default first, then its other English ones. */
