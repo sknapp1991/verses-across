@@ -177,7 +177,7 @@ export function PageChrome({ fallback, top = true }: { fallback: string; top?: b
         <button
           type="button"
           onClick={() => anchor.current?.closest("main")?.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-5 left-1/2 z-30 -translate-x-1/2 rounded-full border border-line bg-raised/60 px-4 py-2 text-sm font-medium text-ink shadow-lg backdrop-blur-md hover:bg-raised/90"
+          className="fixed bottom-[calc(1.25rem+max(env(safe-area-inset-bottom),var(--tabbar-h,0px)))] right-4 z-30 min-h-11 rounded-full border border-line bg-raised/60 px-4 py-2 text-sm font-medium text-ink shadow-lg backdrop-blur-md hover:bg-raised/90 print:hidden lg:right-auto lg:left-1/2 lg:-translate-x-1/2"
         >
           ↑ Back to top
         </button>
@@ -190,7 +190,17 @@ export function PageChrome({ fallback, top = true }: { fallback: string; top?: b
  * "← Luke 23": a bubble at the bottom left of the info pages and articles, back to the chapter being read in this tab
  * (my brother's ticket 25de3898: after a "Not in every Bible" link there was no easy way back). One step back when
  * that chapter was the page just before (the very spot), else straight to it. Hidden when nothing was read yet.
+ * Dec 28 test round: it covered text on phones and followed the reader to unrelated pages, so it shows only on the page
+ * opened straight from the reading (gone after one more step away), has a × to put it away, and sits above the tab bar.
  */
+export const PILL_OFF = "va-back-pill-off"; // sessionStorage: "<page path>|<reading url>|<step>" of a pill put away
+
+/** Whether the bubble belongs on this page: opened straight from the reading, and not put away on this visit. */
+export function pillShows(here: string, prev: string, to: { url: string; path: string }, off: string, step: string): boolean {
+  if (prev !== to.path || here === to.path) return false;
+  return off !== `${here}|${to.url}|${step}`;
+}
+
 function BackToReading() {
   const router = useRouter();
   const [to, setTo] = useState<{ url: string; path: string; title: string } | null>(null);
@@ -198,37 +208,61 @@ function BackToReading() {
   const arrived = useRef(0);
   useEffect(() => {
     arrived.current = window.history.length;
-    try {
-      const v = JSON.parse(sessionStorage.getItem(LAST_READING) ?? "null");
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- this tab's trail is only readable after hydration
-      if (v?.url && v?.title) setTo(v);
-    } catch {
-      /* nothing to go back to */
-    }
+    // After this navigation's trail is written (nav-steps.tsx runs its effect in the layout, after this one).
+    const t = setTimeout(() => {
+      try {
+        const v = JSON.parse(sessionStorage.getItem(LAST_READING) ?? "null");
+        if (!v?.url || !v?.title || !v?.path) return;
+        const prev = sessionStorage.getItem(PREV_PATH) ?? "";
+        const off = sessionStorage.getItem(PILL_OFF) ?? "";
+        const step = sessionStorage.getItem(NAV_STEPS) ?? "";
+        if (pillShows(location.pathname, prev, v, off, step)) setTo(v);
+      } catch {
+        /* nothing to go back to */
+      }
+    }, 0);
+    return () => clearTimeout(t);
   }, []);
   if (!to) return null;
+  const putAway = () => {
+    try {
+      sessionStorage.setItem(PILL_OFF, `${location.pathname}|${to.url}|${sessionStorage.getItem(NAV_STEPS) ?? ""}`);
+    } catch {}
+    setTo(null);
+  };
   return (
-    <button
-      type="button"
-      onClick={() => {
-        let prev = "";
-        try {
-          prev = sessionStorage.getItem(PREV_PATH) ?? "";
-        } catch {}
-        if (prev === to.path && window.history.length > 1 && window.history.length === arrived.current) router.back();
-        else router.push(to.url);
-      }}
-      title={`Back to ${to.title}, where you were reading`}
-      className="fixed bottom-5 left-4 z-30 mb-[env(safe-area-inset-bottom)] flex min-h-11 max-w-[38vw] animate-[chip-in_200ms_ease-out] items-center gap-1.5 rounded-full border border-accent/50 bg-panel/90 py-2 pl-3 pr-4 text-sm font-medium sm:max-w-xs text-ink shadow-lg backdrop-blur-md hover:bg-raised print:hidden"
-    >
-      <span aria-hidden className="text-accent">
-        ←
-      </span>
-      <span className="truncate">
-        <span className="sr-only">Back to </span>
-        {to.title}
-      </span>
-    </button>
+    <div className="fixed bottom-[calc(1.25rem+max(env(safe-area-inset-bottom),var(--tabbar-h,0px)))] left-4 z-30 flex max-w-[calc(50vw-1.5rem)] animate-[chip-in_200ms_ease-out] items-center rounded-full border border-accent/50 motion-reduce:animate-none bg-panel/90 text-sm font-medium text-ink shadow-lg backdrop-blur-md print:hidden lg:max-w-xs">
+      <button
+        type="button"
+        onClick={() => {
+          let prev = "";
+          try {
+            prev = sessionStorage.getItem(PREV_PATH) ?? "";
+          } catch {}
+          if (prev === to.path && window.history.length > 1 && window.history.length === arrived.current) router.back();
+          else router.push(to.url);
+        }}
+        title={`Back to ${to.title}, where you were reading`}
+        className="flex min-h-11 min-w-0 items-center gap-1.5 rounded-l-full py-2 pl-3 pr-1 hover:text-accent"
+      >
+        <span aria-hidden className="text-accent">
+          ←
+        </span>
+        <span className="truncate">
+          <span className="sr-only">Back to </span>
+          {to.title}
+        </span>
+      </button>
+      <button
+        type="button"
+        onClick={putAway}
+        aria-label={`Hide the way back to ${to.title}`}
+        title="Hide"
+        className="flex h-11 w-10 shrink-0 items-center justify-center rounded-r-full text-base text-muted hover:text-ink"
+      >
+        <span aria-hidden>×</span>
+      </button>
+    </div>
   );
 }
 

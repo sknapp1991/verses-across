@@ -44,10 +44,43 @@ const ALIASES: Record<string, { work: string; book: string }> = {
   mt: { work: "bible", book: "mat" },
   mk: { work: "bible", book: "mrk" },
   lk: { work: "bible", book: "luk" },
+  // short forms whose prefix also starts a Midrash Rabbah title ("Deuteronomy Rabbah") or is too short to be a prefix
+  // (Fable, Dec 28); in the Tanakh the Tanakh's book of the same id is used. "Is" only with chapter:verse (findRefs).
+  deut: { work: "bible", book: "deu" },
+  dt: { work: "bible", book: "deu" },
+  exod: { work: "bible", book: "exo" },
+  ex: { work: "bible", book: "exo" },
+  prov: { work: "bible", book: "pro" },
+  ro: { work: "bible", book: "rom" },
+  is: { work: "bible", book: "isa" },
+  joh: { work: "bible", book: "jhn" },
+  eze: { work: "bible", book: "ezk" },
 };
 
 /** Ordinary words that would otherwise prefix-match a book title ("Chapters (Khandhaka)", "Long Discourses"). */
-const STOP = new Set(["chapter", "chapters", "verse", "verses", "book", "books", "part", "rule", "section", "page", "long", "middle", "short", "monks", "nuns", "the", "in", "see", "and"]);
+const STOP = new Set([
+  "chapter", "chapters", "verse", "verses", "book", "books", "part", "rule", "section", "page", "long", "middle", "short", "monks", "nuns", "the", "in", "see", "and",
+  // Plain English that starts a sentence before a number ("Over 2,500 years" once linked to Mishneh Torah's "Overview",
+  // "On 5 January" to "One Who Injures", "Catechism No. 2" to "Noah").
+  "a", "an", "about", "above", "after", "again", "against", "ago", "all", "almost", "also", "among", "any", "around", "as", "at",
+  "before", "below", "between", "but", "by", "cf", "compare", "day", "days", "during", "each", "even", "every", "for", "from",
+  "here", "his", "her", "how", "if", "into", "it", "its", "just", "like", "line", "lines", "many", "more", "most", "much", "nearly",
+  "no", "not", "note", "now", "number", "of", "on", "one", "only", "or", "other", "our", "over", "since", "some", "still", "than",
+  "that", "then", "there", "these", "this", "those", "through", "to", "under", "until", "up", "upon", "volume", "vol", "was",
+  "were", "what", "when", "where", "which", "while", "with", "year", "years", "you", "your", "step", "steps", "stage", "week",
+  "weeks", "month", "months", "hour", "hours", "age", "ages", "level", "table", "figure", "fig", "item", "tablet", "tablets",
+  "stanza", "canto", "hymn", "hymns", "ai", "chap",
+  // A genre word, not a book: "Sutra 2.30" in an article about the Yoga Sutras once linked to the Jain Sutrakritanga.
+  "sutra", "sutras",
+]);
+
+/** Whether a short name may stand for the longer book it starts: 4+ letters, or an abbreviation with a period ("Gen."). */
+function prefixOk(n: string, raw: string): boolean {
+  return n.length >= 4 || (n.length >= 3 && raw.trim().endsWith("."));
+}
+
+/** A book's name without its second name or note: "1 Samuel · Shmuel I" and "1 Samuel" are one name. */
+const baseName = (name: string) => norm(name.split(/ · | \(/)[0]);
 
 function findBook(name: string, preferWork?: string): Book | undefined {
   const n = norm(name);
@@ -61,9 +94,9 @@ function findBook(name: string, preferWork?: string): Book | undefined {
   const rank = (b: Book) => (b.work === preferWork ? 0 : b.work === "bible" ? 1 : 2);
   const exact = BOOKS.filter((b) => norm(b.name) === n || b.id === n.replace(/\s/g, "")).sort((a, b) => rank(a) - rank(b));
   if (exact[0]) return exact[0];
-  if (n.length < 2) return undefined;
+  if (!prefixOk(n, name)) return undefined;
   const prefix = BOOKS.filter((b) => norm(b.name).startsWith(n));
-  const names = new Set(prefix.map((b) => norm(b.name)));
+  const names = new Set(prefix.map((b) => baseName(b.name)));
   if (names.size !== 1) return undefined; // ambiguous ("J") or unknown
   return prefix.sort((a, b) => rank(a) - rank(b))[0];
 }
@@ -106,6 +139,7 @@ export function findRefs(text: string, preferWork?: string): FoundRef[] {
       }
     }
     if (!b) continue;
+    if (norm(name) === "is" && !m[3]) continue; // "Is 53:5", never "is 3 times"
     const chapter = Number(m[2]);
     if (chapter < 1 || chapter > b.chapters) continue;
     // A bare "Genesis 1" is a reference; "Chapter 1" or "Verse 3" is not (no such book anyway).

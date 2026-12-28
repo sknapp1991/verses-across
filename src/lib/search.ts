@@ -134,6 +134,45 @@ export type SearchOptions = {
   exclude?: Set<string>;
 };
 
+/**
+ * Cross-language equivalents (data/dict, linked by verses they share) also pick up a name's neighbours: "Zohar" stands
+ * in the same two lists as Jemuel and Ohad, so Spanish search found them and "cananea" (Dec 28 test round). When the
+ * word's own spelling is its best equivalent and it is rare in this version (in at most `rare` verses: a name,
+ * mostly), only its own spellings are searched: the word and forms of it ("abel" → "abele"), not the words beside it.
+ * A common word spelled the same in both languages (French "animal") keeps its other equivalents, and so does one whose
+ * best equivalent is another word (French "affliction": "misère" first).
+ */
+export function ownSpellings(word: string, list: string[], verses: number, rare = 30): string[] {
+  if (list[0] !== word || verses > rare) return list;
+  const near = (w: string) => {
+    if (w.startsWith(word) || word.startsWith(w)) return true;
+    let n = 0;
+    while (n < w.length && n < word.length && w[n] === word[n]) n++;
+    return n >= Math.max(4, [...word].length - 1);
+  };
+  return list.filter(near);
+}
+
+const ordsOf = (m: Map<string, number[]>) => {
+  const s = new Set<number>();
+  m.forEach((l) => l.forEach((o) => s.add(o)));
+  return s;
+};
+
+/**
+ * Which equivalents to keep (indexes into `sets`, each the verses one equivalent is found in; the best one first). A
+ * rare word's (in at most `rare` verses) later equivalents found only in verses that also have the best one are words
+ * standing beside it ("Zohar" → French "Tsochar", and not "Jemuel" or "Ohad" from the same list of sons).
+ */
+export function notNeighbours(sets: Set<number>[], rare = 30): number[] {
+  const best = sets[0];
+  return sets.flatMap((s, i) => {
+    if (i === 0 || !best || best.size > rare || !s.size) return [i];
+    for (const o of s) if (!best.has(o)) return [i];
+    return [];
+  });
+}
+
 export async function search(query: string, versions: string[], opts: SearchOptions = {}): Promise<SearchResult> {
   const terms = parseQuery(query);
   const empty = { terms, termsByVersion: {}, equivalents: {}, hits: [], perVersion: {}, forms: [] };
@@ -156,18 +195,25 @@ export async function search(query: string, versions: string[], opts: SearchOpti
             if (opts.exclude?.has(`${version}:${w}`)) continue;
             // plus close forms (plural, gender): up to 2 more letters, only for longer words
             groups[i].push({ word: w, prefix: [...w].length >= 4, maxExtra: 2 });
-            (equivalents[version] ??= []).push(w);
           }
         });
       }
-      termsByVersion[version] = groups.flat();
       const sets = await Promise.all(
-        groups.map(async (g) => {
+        groups.map(async (g, i) => {
+          const found = await Promise.all(g.map((t) => matchTerm(version, meta, t)));
+          // a rare name spelled the same here: only its own spellings (indexes into g, from 1)
+          const own = new Set(ownSpellings(g[0].word, g.slice(1).map((t) => t.word), ordsOf(found[0]).size));
+          const mine = g.flatMap((t, k) => (k > 0 && own.has(t.word) ? [k] : []));
+          // a rare word's other "equivalents" that only ever stand beside the best one are its neighbours in a list
+          const keep = notNeighbours(mine.map((k) => ordsOf(found[k]))).map((j) => mine[j]);
+          groups[i] = [g[0], ...keep.map((k) => g[k])];
           const merged = new Map<string, number[]>();
-          for (const m of await Promise.all(g.map((t) => matchTerm(version, meta, t)))) m.forEach((l, w) => merged.set(w, l));
+          for (const m of [found[0], ...keep.map((k) => found[k])]) m.forEach((l, w) => merged.set(w, l));
           return merged;
         }),
       );
+      termsByVersion[version] = groups.flat();
+      for (const g of groups) for (const t of g.slice(1)) (equivalents[version] ??= []).push(t.word);
       sets.forEach((m) => m.forEach((_, w) => forms.add(w)));
       // AND across terms, OR across the forms of one term.
       let result = null as Set<number> | null;

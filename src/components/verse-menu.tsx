@@ -16,7 +16,7 @@ import { ORIGINS, SITE_HOST, SITE_NAME, SITE_SIDE } from "@/lib/site";
 /** What a tapped line is called: a verse, or on Library Across a passage. */
 const UNIT = SITE_SIDE === "library" ? "Passage" : "Verse";
 import { chapterHasThemes, chapterThemesHref } from "@/lib/chapter-themes";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ASK_SERVICES, askUrl, buildAskPrompt, type AskTranslation } from "@/lib/ask-in";
 import { catalog, DEFAULT_VERSIONS, findBook, fullReadHref, getVersion, parseVersionParam, versionsForWork } from "@/lib/catalog";
 import { fetchBook } from "@/lib/chapter-store";
@@ -54,6 +54,17 @@ export function verseReference(r: StudyRef & { verse: string }) {
 }
 
 const copyText = copyLink;
+
+const MENU_FOCUSABLE = "a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled])";
+
+/** The number box of the verse after this one in the reader (verse-parts.tsx), or null at the chapter's end. */
+function nextVerseBox(verse: string): HTMLElement | null {
+  const boxes = Array.from(document.querySelectorAll<HTMLElement>("[data-verse-box]"));
+  const at = boxes.findIndex((b) => b.dataset.verseBox === verse);
+  if (at < 0) return null;
+  for (let i = at + 1; i < boxes.length; i++) if (boxes[i].dataset.verseBox !== verse) return boxes[i];
+  return null;
+}
 
 export function VerseMenu({
   textsFor,
@@ -279,8 +290,22 @@ function MenuBody({
 
   const groupLabel = "text-xs font-semibold uppercase tracking-wide text-faint";
   const pill = "flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border px-3 text-sm";
+  // Tab past the menu's last control: on to the next verse's number in the reader (as ref-link.tsx moves Tab into its
+  // card), instead of leaving the page. Shift+Tab and the other keys are unchanged.
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "Tab" || e.shiftKey) return;
+    const all = Array.from(e.currentTarget.querySelectorAll<HTMLElement>(MENU_FOCUSABLE)).filter((el) => el.offsetParent !== null);
+    if (all[all.length - 1] !== document.activeElement) return;
+    const next = nextVerseBox(r.verse);
+    if (!next) return;
+    e.preventDefault();
+    saveIfChanged();
+    closeVerseMenu();
+    // (after the dialog has closed and handed focus back to the verse it opened from)
+    setTimeout(() => next.focus(), 30);
+  };
   return (
-    <div className="flex max-h-[85dvh] flex-col desk:max-h-[80vh]">
+    <div onKeyDown={onKeyDown} className="flex max-h-[85dvh] flex-col desk:max-h-[80vh]">
       <div className="flex items-center justify-between border-b border-line py-1 pl-4 pr-1">
         <h2 className="font-serif text-lg font-semibold">{reference}</h2>
         <button
@@ -661,9 +686,13 @@ function MenuBody({
             )}
           </p>
         )}
+        {/* "This theme in other traditions": last of all, as it arrives after a ~0.6 MB load and must not push anything
+            down under the finger (Fable, Dec 28); its label ties it to Understand */}
         {verseThemes.length > 0 && (
-          <p aria-label="This theme in other traditions" className={`flex flex-wrap items-center gap-x-3 px-1 pt-1 text-sm ${themesHere || lab.map || lab.echoes ? "" : "border-t border-line"}`}>
-            <span className="text-xs text-faint">This theme in other traditions:</span>
+          <p aria-label="Understand: this theme in other traditions" className={`flex animate-[chip-in_200ms_ease-out] flex-wrap items-center gap-x-3 px-1 pt-1 text-sm motion-reduce:animate-none ${themesHere || lab.map || lab.echoes ? "" : "border-t border-line"}`}>
+            <span className="text-xs text-faint">
+              <span className="font-semibold uppercase tracking-wide">Understand</span> · this theme in other traditions:
+            </span>
             {verseThemes.map((t) => (
               <Link
                 key={t.id}
